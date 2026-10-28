@@ -11,6 +11,8 @@ extern unsigned char  g_92f360;
 extern unsigned char  g_9ba220;
 extern int            g_9ba228;
 extern signed char    g_92f340;
+extern unsigned char  g_9bb578;       /* 0x9BB578 */
+extern unsigned short g_9bb690;       /* 0x9BB690 */
 extern SceneFn        g_92f78c;       /* set by scene_setNext */
 extern int            g_92f788;       /* set by FUN_00156380 */
 

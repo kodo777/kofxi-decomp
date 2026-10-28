@@ -17,7 +17,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 6 | 0x30d6c0 | FUN_0030d6c0 | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | todo |  |
 | 7 | 0x130000 | FUN_00130000 | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
 | 8 | 0x1346c0 | FUN_001346c0 | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | todo |  |
-| 9 | 0x17b4e0 | FUN_0017b4e0 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | todo |  |
+| 9 | 0x17b4e0 | FUN_0017b4e0 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
 | 10 | 0x17b6b0 | FUN_0017b6b0 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | todo |  |
 | 11 | 0x306d50 | FUN_00306d50 | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | todo |  |
 | 12 | 0x306ec0 | FUN_00306ec0 | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
