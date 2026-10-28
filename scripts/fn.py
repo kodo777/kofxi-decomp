@@ -63,6 +63,12 @@ if cmd == 'next':
     if not c: sys.exit('queue empty')
     info(int(c[2], 16))
 elif cmd == 'info': info(int(sys.argv[2], 0))
+elif cmd == 'peek':
+    L, R = rows(); c = next((c for _, c in R if c[8] == 'todo'), None)
+    print(c[2] if c else 'none')
+elif cmd == 'status':
+    L, R = rows(); a = int(sys.argv[2], 0)
+    print(next((c[8] for _, c in R if int(c[2], 16) == a), 'unknown'))
 elif cmd == 'draft': print(sh([PY, '-I', 'scripts/draft.py', sys.argv[2]]).stdout)
 elif cmd == 'start':
     addr = int(sys.argv[2], 0); name = uname(addr).lower(); end = unit_end(addr)

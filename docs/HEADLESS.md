@@ -12,3 +12,9 @@ The test that worked passed the commands on the command line:
 To make plain `claude -p` and interactive runs prompt-free, the same patterns can be added to the `allow` list of `.claude/settings.json` (left to the owner of that file).
 
 Headless test result: `FUN_001a0660` (scene 5 init) matched on the first attempt, commit 06822ab, verified independently afterwards (`make verify` MATCH, progress 8/2751).
+
+## Batch runs
+`scripts/batch.sh N [attempt-limit]` loops over the queue (one `claude --model sonnet -p "/match-function ADDR"` per item, explicit `--allowedTools` as above, `--permission-mode acceptEdits`),
+logs to `logs/` (gitignored), and stops on: non-zero exit of claude (usage limit, per-item timeout `ITEM_TIMEOUT`, default 2400 s), dirty tree after an item (it first runs `fn.py recover`),
+failing `make verify`, or 3 consecutive non-matches. It ends with `make verify` and the progress line. Failed attempts are committed as `wip:` and live only in `nonmatching/`
+(outside the build), so master keeps passing `make verify`. Since 2026-10-29 the four patterns fn.py/dis.py/make/grep are in `.claude/settings.json`.
