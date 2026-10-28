@@ -46,3 +46,7 @@
 
 ## 2026-10-28 — duplicate-symbol test
 - Added scene_next (0x156340-0x15638F) as a three-function C file; matched on the first try (scene_setNext, FUN_00156350, FUN_00156380). `scripts/duptest.py` links all 8 asm/C mixes into the full image: all byte-identical, the duplicate undefined symbol is harmless for GNU ld. Matched functions in `src/`: 6.
+
+## 2026-10-28 — rodata/data boundary
+- `scripts/dataref.py` classifies code references into 0x358400-0x4056FF. Writable data clusters in 0x358400-0x3D46FF; strings dominate from 0x3D8400; 5 stray write targets above (genuine, so the layout is not two clean blocks). Estimate: `.data` 0x358400-0x3D46FF, `.rodata` 0x3D4700-0x4056FF (docs/DATA-LAYOUT.md).
+- Rodata is a real segment (`rodatabin`), C `.rodata` is no longer renamed, `section_order` is `.text .data .rodata .bss`. `make verify`: byte-identical.

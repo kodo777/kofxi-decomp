@@ -41,5 +41,5 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - The function size you pass to calibrate/linkcheck is the unpadded size (to the last delay slot); the splat range is the padded one.
 - Data that sits inside code (found: `lld`, `sc`, `scd`, `swc2`, `ldc1` junk) cannot be assembled from disassembly; `scripts/fix_asm.py` turns those lines into `.word`.
 - splat's `rodata` type can change sizes (string alignment/padding); keep unknown data as `data` until the layout is known.
-- A C object's `.rodata` (jump tables) must land at the original address: split the data region around it and rename the object's `.rodata` to the section the neighbours use.
+- A C object's `.rodata` (jump tables) must land at the original address: split the read-only region around it (`rodatabin` pieces before and after, the C file contributes `[.. , .rodata, name]`). The link orders groups as `.text`, `.data`, `.rodata` here (splat `section_order`).
 - mwccgap-built or plain CW objects link next to GNU o64 objects with `ld -m elf32ltsmip --no-check-sections`.

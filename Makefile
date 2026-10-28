@@ -24,9 +24,7 @@ build/asm/%.s.o: asm/%.s
 
 build/src/%.c.o: src/%.c src/symbols.h scripts/gap.sh
 	@mkdir -p $(dir $@)
-	scripts/gap.sh $(CCBUILD) $< $@.tmp $(CFLAGS)
-	$(OBJCOPY) --rename-section .rodata=.data,alloc,load,data,contents $@.tmp $@
-	@rm -f $@.tmp
+	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
 
 build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)
