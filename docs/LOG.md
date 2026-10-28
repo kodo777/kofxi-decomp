@@ -60,3 +60,10 @@
 ## 2026-10-28 — progress target and objdiff config
 - `make progress`: 6 / 2751 game functions, 592 / 878,912 bytes (0.07%). Negative test OK. `make objdiff-targets` builds build/target/*.o and objdiff.json (unvalidated: objdiff not installed; asking before downloading).
 - match: FUN_001a0660 (0x1A0660) = scene 5 init (FUN_00155a10, FUN_0014d1f0, FUN_0031e7f0(0,0,0), setSceneId(5), scene_change(FUN_001a06c0, p)); matched first try.
+
+## 2026-10-29 — matching loop, objdiff, first scene functions
+- objdiff-cli 3.8.3 installed and validated (R5900 `lq sq pnor mfhi1 madd paddw mtsa div1` decode identically to objdump). docs/TOOLS.md.
+- docs/QUEUE.md (scripts/gen_queue.py): 2,751 game functions, scene tier 33 + callees 124, then leaves, then the rest by size. scripts/fn.py drives start/check/done/fail. `.claude/skills/match-function`.
+- Headless `claude -p` test: matched FUN_001a0660 on its own (needs `--allowedTools`, see docs/HEADLESS.md).
+- Interactive run, 10 more scene functions matched: FUN_00163b80, 001a0700, 0017bb20, 0017b4e0, 0017b6b0, 00306d50 (3 attempts: scheduler order), 0032fc40, 0032fba0, 0032faf0, 00130000. Progress 17 / 2751 functions, 2,352 / 878,912 bytes. Patterns in docs/MATCHING-TIPS.md.
+- Not done: m2c (not installed, needs permission); names are still FUN_xxxxxxxx (purposes known only as "scene N init").
