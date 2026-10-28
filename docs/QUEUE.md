@@ -13,7 +13,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2 | 0x1a0660 | FUN_001a0660 | 96 | scene | calls5 | 0014d1f0 00155a10 scene_change setSceneId 0031e7f0 | matched | src/fun_001a0660.c |
 | 3 | 0x1a0700 | FUN_001a0700 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | matched | src/fun_001a0700.c |
 | 4 | 0x329670 | FUN_00329670 | 240 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | done before the queue existed |
-| 5 | 0x17bb20 | FUN_0017bb20 | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | todo |  |
+| 5 | 0x17bb20 | FUN_0017bb20 | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | matched | src/fun_0017bb20.c |
 | 6 | 0x30d6c0 | FUN_0030d6c0 | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | todo |  |
 | 7 | 0x130000 | FUN_00130000 | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
 | 8 | 0x1346c0 | FUN_001346c0 | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | todo |  |
