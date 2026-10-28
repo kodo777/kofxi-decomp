@@ -58,6 +58,8 @@ segments:
       - [0x9FE20, asm, game_19fd20]   # game
       - [0xA0630, c, set_scene_id]   # game
       - [0xA0660, asm, game_1a0560]   # game
+      - [0xA0760, c, fun_001a0660]   # game
+      - [0xA07C0, asm, game_1a06c0]   # game
       - [0xA5A00, asm, lib_1a5900]
       - [0x103A40, asm, game_203940]   # game
       - [0x10EE90, asm, lib_20ed90]

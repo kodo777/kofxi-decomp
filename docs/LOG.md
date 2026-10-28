@@ -59,3 +59,4 @@
 
 ## 2026-10-28 — progress target and objdiff config
 - `make progress`: 6 / 2751 game functions, 592 / 878,912 bytes (0.07%). Negative test OK. `make objdiff-targets` builds build/target/*.o and objdiff.json (unvalidated: objdiff not installed; asking before downloading).
+- match: FUN_001a0660 (0x1A0660) = scene 5 init (FUN_00155a10, FUN_0014d1f0, FUN_0031e7f0(0,0,0), setSceneId(5), scene_change(FUN_001a06c0, p)); matched first try.
