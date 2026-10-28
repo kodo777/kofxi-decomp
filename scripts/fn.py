@@ -73,7 +73,7 @@ elif cmd == 'check':
         r = make('split'); 
         if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); sys.exit('split failed')
     r = make('all')
-    if r.returncode: print('BUILD FAILED\n', (r.stdout + r.stderr)[-2500:]); sys.exit(1)
+    if r.returncode: print('BUILD FAILED\n' + '\n'.join(x for x in (r.stdout + r.stderr).split('\n') if 'MWCIncludes' not in x and 'Usage Warning' not in x and not x.startswith('Traceback') and not x.startswith('  File') and not x.startswith('    '))[-1800:]); sys.exit(1)
     v = sh(['make', '-s', 'verify']); print(v.stdout.strip().split('\n')[-1])
     r = sh([PY, '-I', 'scripts/gen_target_objs.py']); 
     if r.returncode: print(r.stdout[-600:], r.stderr[-600:])
@@ -85,7 +85,7 @@ elif cmd == 'check':
         print('%-18s match %s%%  (target %s bytes, ours %s bytes)' % (n, '%.1f' % s.get('match_percent', 0) if m is not None else 'MISSING in C', s.get('size'), Rt.get(n, {}).get('size')))
         if m == 100.0 and s.get('match_percent') == 100.0: continue
         li, ri = s.get('instructions', []), Rt.get(n, {}).get('instructions', [])
-        fmt = lambda i: ('%s %s' % (i['instruction'].get('formatted', '?'), ('[' + i.get('diff_kind', '') + ']') if i.get('diff_kind') else '')).strip()
+        fmt = lambda i: ('%s %s' % (i.get('instruction', {}).get('formatted', '-'), ('[' + i.get('diff_kind', '') + ']') if i.get('diff_kind') else '')).strip()
         for k in range(max(len(li), len(ri))):
             a = fmt(li[k]) if k < len(li) else ''; b = fmt(ri[k]) if k < len(ri) else ''
             if a != b or 'DIFF' in a + b: print('  %3d  target: %-34s ours: %s' % (k, a, b))
