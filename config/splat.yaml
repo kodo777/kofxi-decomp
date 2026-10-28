@@ -38,6 +38,8 @@ segments:
       - [0x2F050,  asm, game1a]
       - [0x4D680,  c,   chara_switch]       # FUN_0014d580 (+ its jump table in rodata)
       - [0x4D760,  asm, game1b]
+      - [0x56440,  c,   scene_next]         # 0x156340-0x15638F: three adjacent functions (duplicate-symbol test)
+      - [0x56490,  asm, game1b2]
       - [0xA0630,  c,   set_scene_id]       # setSceneId
       - [0xA0660,  asm, game1c]
       - [0xA8350,  asm, libs]

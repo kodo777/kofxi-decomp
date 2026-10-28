@@ -17,7 +17,9 @@ INA=$(realpath "$IN"); OUTA=$(realpath -m "$OUT")
 [ -f "$R/tools/compilers/$B/mwccps2.exe" ] || die "unknown compiler build '$B' (tools/compilers/$B/mwccps2.exe)"
 if [ -e "$OUTA" ] && [ "$(head -c 4 "$OUTA" | od -An -c | tr -d ' ')" != '177ELF' ]; then die "'$OUT' exists and is not an ELF object; refusing to overwrite"; fi
 [ $# -eq 0 ] && set -- -O4,p
+# splat's include/macro.inc (glabel/jlabel/dlabel/endlabel/nonmatching...) when it exists, else the minimal one used by calib/gap
+MACRO="$R/include/macro.inc"; [ -f "$MACRO" ] || MACRO="$R/calib/gap/macro.inc"
 mkdir -p "$(dirname "$OUTA")"
 exec timeout "${GAP_TIMEOUT:-300}" python3 "$R/tools/mwccgap/mwccgap.py" "$INA" "$OUTA" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
   --use-wibo --wibo-path "$R/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
-  --macro-inc-path "$R/calib/gap/macro.inc" --asm-dir-prefix "$R" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
+  --macro-inc-path "$MACRO" --asm-dir-prefix "$R" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null

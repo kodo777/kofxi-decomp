@@ -43,3 +43,6 @@
 - `scripts/gap.sh` rewritten (order BUILD IN.c OUT.o; refuses source-looking outputs; stdin from /dev/null; timeout). gaptest 7/7 on b198 and b205 with `-mabi=o64`. Commit d816dac.
 - `src/` holds the three decompiled functions (setSceneId, FUN_00329670, FUN_0014d580). Built with b198 `-O4,p -sdatathreshold 0` and placed by splat `c` subsegments; `make verify` says the image is byte-identical (sha256 ab4aa3eb...ebe4bd). Breaking one constant makes it fail, restored makes it pass.
 - Lessons in docs/BUILD-DESIGN.md and docs/MATCHING-TIPS.md. Open: INCLUDE_ASM inside the real link, rodata/data split, finer segments, the deferred reviews.
+
+## 2026-10-28 — duplicate-symbol test
+- Added scene_next (0x156340-0x15638F) as a three-function C file; matched on the first try (scene_setNext, FUN_00156350, FUN_00156380). `scripts/duptest.py` links all 8 asm/C mixes into the full image: all byte-identical, the duplicate undefined symbol is harmless for GNU ld. Matched functions in `src/`: 6.
