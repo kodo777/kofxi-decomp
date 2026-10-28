@@ -9,39 +9,39 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 
 | # | addr | name | size | tier | flags | callees | status | note |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x163b80 | FUN_00163b80 | 80 | scene | calls5 | 0014d1f0 00155a10 scene_change scene_setNext setSceneId | matched | src/fun_00163b80.c |
-| 2 | 0x1a0660 | FUN_001a0660 | 96 | scene | calls5 | 0014d1f0 00155a10 scene_change setSceneId 0031e7f0 | matched | src/fun_001a0660.c |
-| 3 | 0x1a0700 | FUN_001a0700 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | matched | src/fun_001a0700.c |
-| 4 | 0x329670 | FUN_00329670 | 240 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | done before the queue existed |
-| 5 | 0x17bb20 | FUN_0017bb20 | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | matched | src/fun_0017bb20.c |
-| 6 | 0x30d6c0 | FUN_0030d6c0 | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | todo |  |
-| 7 | 0x130000 | FUN_00130000 | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/fun_00130000.c |
-| 8 | 0x1346c0 | FUN_001346c0 | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | todo |  |
-| 9 | 0x17b4e0 | FUN_0017b4e0 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
-| 10 | 0x17b6b0 | FUN_0017b6b0 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
-| 11 | 0x306d50 | FUN_00306d50 | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
-| 12 | 0x306ec0 | FUN_00306ec0 | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
-| 13 | 0x32faf0 | FUN_0032faf0 | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | matched | src/fun_0032faf0.c |
-| 14 | 0x32fba0 | FUN_0032fba0 | 160 | scene | calls5 | 0014cc60 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
-| 15 | 0x32fc40 | FUN_0032fc40 | 144 | scene | calls6 | 0014cc60 00156380 setSceneId 001a0910 00301ae0 00301fd0 | matched | src/fun_0032fc40.c |
-| 16 | 0x353fc0 | FUN_00353fc0 | 240 | scene | calls12 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
-| 17 | 0x130b80 | FUN_00130b80 | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId 001a0cc0  | todo |  |
-| 18 | 0x130ee0 | FUN_00130ee0 | 192 | scene | calls11,rodata1 | 00130800 001558c0 task_create scene_change scene_setNext set | todo |  |
-| 19 | 0x134850 | FUN_00134850 | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 0014d1f0 001558c0 00155a | todo |  |
-| 20 | 0x30d750 | FUN_0030d750 | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | todo |  |
-| 21 | 0x1709d0 | FUN_001709d0 | 192 | scene | calls11,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
-| 22 | 0x170b20 | FUN_00170b20 | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
-| 23 | 0x328e10 | FUN_00328e10 | 160 | scene | calls8,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
-| 24 | 0x17b040 | FUN_0017b040 | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
-| 25 | 0x17b290 | FUN_0017b290 | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
-| 26 | 0x17b890 | FUN_0017b890 | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | todo |  |
-| 27 | 0x17bd10 | FUN_0017bd10 | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
-| 28 | 0x328c70 | FUN_00328c70 | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | todo |  |
-| 29 | 0x3291d0 | FUN_003291d0 | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
-| 30 | 0x329420 | FUN_00329420 | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
-| 31 | 0x15da50 | FUN_0015da50 | 176 | scene | calls8,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
-| 32 | 0x15db00 | FUN_0015db00 | 160 | scene | calls6,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
-| 33 | 0x17bf20 | FUN_0017bf20 | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | todo |  |
+| 1 | 0x163b80 | scene_Id02 | 80 | scene | calls5 | 0014d1f0 00155a10 scene_change scene_setNext setSceneId | matched | src/fun_00163b80.c |
+| 2 | 0x1a0660 | scene_Id05 | 96 | scene | calls5 | 0014d1f0 00155a10 scene_change setSceneId 0031e7f0 | matched | src/fun_001a0660.c |
+| 3 | 0x1a0700 | scene_Id06 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | matched | src/fun_001a0700.c |
+| 4 | 0x329670 | scene_Transition | 240 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | done before the queue existed |
+| 5 | 0x17bb20 | scene_AttractIntro | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | matched | src/fun_0017bb20.c |
+| 6 | 0x30d6c0 | scene_AttractDemoFight | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | todo |  |
+| 7 | 0x130000 | scene_AttractRanking | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/fun_00130000.c |
+| 8 | 0x1346c0 | scene_AttractLeaderSel | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | todo |  |
+| 9 | 0x17b4e0 | scene_Id200 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
+| 10 | 0x17b6b0 | scene_Id201 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
+| 11 | 0x306d50 | scene_Id202_A | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
+| 12 | 0x306ec0 | scene_Id202_B | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
+| 13 | 0x32faf0 | scene_Id202_C | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | matched | src/fun_0032faf0.c |
+| 14 | 0x32fba0 | scene_Id202_D | 160 | scene | calls5 | 0014cc60 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
+| 15 | 0x32fc40 | scene_Id202_E | 144 | scene | calls6 | 0014cc60 00156380 setSceneId 001a0910 00301ae0 00301fd0 | matched | src/fun_0032fc40.c |
+| 16 | 0x353fc0 | scene_Id202_F | 240 | scene | calls12 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
+| 17 | 0x130b80 | scene_Id300 | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId 001a0cc0  | todo |  |
+| 18 | 0x130ee0 | scene_CharaSelect | 192 | scene | calls11,rodata1 | 00130800 001558c0 task_create scene_change scene_setNext set | todo |  |
+| 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 0014d1f0 001558c0 00155a | todo |  |
+| 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | todo |  |
+| 21 | 0x1709d0 | scene_CntDemoA | 192 | scene | calls11,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
+| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
+| 23 | 0x328e10 | scene_GamDemo | 160 | scene | calls8,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
+| 24 | 0x17b040 | scene_Id307_A | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
+| 25 | 0x17b290 | scene_Id307_B | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
+| 26 | 0x17b890 | scene_Id307_C | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | todo |  |
+| 27 | 0x17bd10 | scene_Id307_D | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
+| 28 | 0x328c70 | scene_Id307_E | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | todo |  |
+| 29 | 0x3291d0 | scene_Id307_F | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
+| 30 | 0x329420 | scene_Id307_G | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
+| 31 | 0x15da50 | scene_LeaderSelectB | 176 | scene | calls8,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
+| 32 | 0x15db00 | scene_LeaderSelectC | 160 | scene | calls6,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
+| 33 | 0x17bf20 | scene_Id30c | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | todo |  |
 | 34 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 35 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | todo |  |
 | 36 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |

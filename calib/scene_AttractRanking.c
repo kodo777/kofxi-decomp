@@ -1,4 +1,4 @@
-/* attract ranking scene init (Ghidra FUN_00130000) */
+/* attract ranking scene init (Ghidra scene_AttractRanking) */
 typedef void (*SceneFn)(int);
 
 extern unsigned short g_prevSceneId;
@@ -19,11 +19,11 @@ extern void FUN_0031e7f0(int, int, int);
 extern void scene_setNext(SceneFn);
 extern void scene_change(SceneFn, int);
 extern void FUN_00130180(int);
-extern void FUN_00329670(int);
-extern void FUN_00163b80(int);
+extern void scene_Transition(int);
+extern void scene_Id02(int);
 extern void FUN_001300e0(int);
 
-void FUN_00130000(int p)
+void scene_AttractRanking(int p)
 {
     setSceneId(0x103);
     FUN_001a0d40();
@@ -37,9 +37,9 @@ void FUN_00130000(int p)
     scene_setLabel(s_3dc470);
     FUN_0031e7f0(0, 0, 0);
     if (g_prevSceneId == 5) {
-        scene_setNext(FUN_00329670);
+        scene_setNext(scene_Transition);
     } else {
-        scene_setNext(FUN_00163b80);
+        scene_setNext(scene_Id02);
     }
     scene_change(FUN_001300e0, p);
 }

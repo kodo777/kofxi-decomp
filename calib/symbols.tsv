@@ -1,53 +1,82 @@
-0x130000	FUN_00130000
-0x1300e0	FUN_001300e0
-0x130180	FUN_00130180
-0x1346c0	FUN_001346c0
-0x14d1f0	FUN_0014d1f0
-0x14d580	FUN_0014d580
-0x1558c0	FUN_001558c0
-0x155a10	FUN_00155a10
-0x155b50	task_create
-0x155da0	scene_change
-0x156340	scene_setNext
-0x156350	FUN_00156350
-0x156380	FUN_00156380
-0x156390	scene_setLabel
-0x163b80	FUN_00163b80
-0x1717d0	FUN_001717d0
-0x1762f0	FUN_001762f0
-0x1768a0	FUN_001768a0
-0x178450	FUN_00178450
-0x1a0530	setSceneId
-0x1a0c00	FUN_001a0c00
-0x1a0d40	FUN_001a0d40
-0x31e7f0	FUN_0031e7f0
-0x329670	FUN_00329670
-0x329760	FUN_00329760
-0x3297d0	FUN_003297d0
-0x3dc460	s_3dc460
-0x3dc470	s_3dc470
-0x4155c0	g_4155c0
-0x4155c8	g_4155c8
-0x92f340	g_92f340
-0x92f360	g_92f360
-0x92f788	g_92f788
-0x92f78c	g_92f78c
-0x9ba220	g_9ba220
-0x9ba228	g_9ba228
-0x9bd9d0	g_9bd9d0
-0x9bdaa8	g_prevSceneId
-0x9bdab0	g_sceneId
-0x9bb578	g_9bb578
-0x9bb690	g_9bb690
-0x9e9780	g_9e9780
-0x9bdad8	g_9bdad8
-0x9bda58	g_9bda58
-0x9bda59	g_9bda59
-0x9bdae0	g_9bdae0
-0x1dde7d8	g_1dde7d8
-0x1dde7e8	g_1dde7e8
-0x1dde7f8	g_1dde7f8
-0x1dde800	g_1dde800
-0x1dde808	g_1dde808
-0x1dde818	g_1dde818
-0x1dde820	g_1dde820
+0x130000	scene_AttractRanking	confirmed
+0x1300e0	FUN_001300e0	-
+0x130180	FUN_00130180	-
+0x1346c0	scene_AttractLeaderSel	confirmed
+0x14d1f0	FUN_0014d1f0	-
+0x14d580	FUN_0014d580	-
+0x1558c0	FUN_001558c0	-
+0x155a10	FUN_00155a10	-
+0x155b50	task_create	likely
+0x155da0	scene_change	confirmed
+0x156340	scene_setNext	confirmed
+0x156350	FUN_00156350	-
+0x156380	FUN_00156380	-
+0x156390	scene_setLabel	confirmed
+0x163b80	scene_Id02	confirmed
+0x1717d0	FUN_001717d0	-
+0x1762f0	FUN_001762f0	-
+0x1768a0	FUN_001768a0	-
+0x178450	FUN_00178450	-
+0x1a0530	setSceneId	confirmed
+0x1a0c00	FUN_001a0c00	-
+0x1a0d40	FUN_001a0d40	-
+0x31e7f0	FUN_0031e7f0	-
+0x329670	scene_Transition	likely
+0x329760	FUN_00329760	-
+0x3297d0	FUN_003297d0	-
+0x3dc460	s_3dc460	-
+0x3dc470	s_3dc470	-
+0x4155c0	g_4155c0	-
+0x4155c8	g_4155c8	-
+0x92f340	g_92f340	-
+0x92f360	g_92f360	-
+0x92f788	g_92f788	-
+0x92f78c	g_92f78c	-
+0x9ba220	g_9ba220	-
+0x9ba228	g_9ba228	-
+0x9bd9d0	g_9bd9d0	-
+0x9bdaa8	g_prevSceneId	confirmed
+0x9bdab0	g_sceneId	confirmed
+0x9bb578	g_9bb578	-
+0x9bb690	g_9bb690	-
+0x9e9780	g_9e9780	-
+0x9bdad8	g_9bdad8	-
+0x9bda58	g_9bda58	-
+0x9bda59	g_9bda59	-
+0x9bdae0	g_9bdae0	-
+0x1dde7d8	g_1dde7d8	-
+0x1dde7e8	g_1dde7e8	-
+0x1dde7f8	g_1dde7f8	-
+0x1dde800	g_1dde800	-
+0x1dde808	g_1dde808	-
+0x1dde818	g_1dde818	-
+0x1dde820	g_1dde820	-
+0x1a0660	scene_Id05	confirmed
+0x1a0700	scene_Id06	confirmed
+0x17bb20	scene_AttractIntro	confirmed
+0x30d6c0	scene_AttractDemoFight	confirmed
+0x17b4e0	scene_Id200	confirmed
+0x17b6b0	scene_Id201	confirmed
+0x306d50	scene_Id202_A	confirmed
+0x306ec0	scene_Id202_B	confirmed
+0x32faf0	scene_Id202_C	confirmed
+0x32fba0	scene_Id202_D	confirmed
+0x32fc40	scene_Id202_E	confirmed
+0x353fc0	scene_Id202_F	confirmed
+0x130b80	scene_Id300	confirmed
+0x130ee0	scene_CharaSelect	likely
+0x134850	scene_LeaderSelect	confirmed
+0x30d750	scene_GamePlay	confirmed
+0x1709d0	scene_CntDemoA	guess
+0x170b20	scene_CntDemoB	guess
+0x328e10	scene_GamDemo	likely
+0x15da50	scene_LeaderSelectB	likely
+0x15db00	scene_LeaderSelectC	likely
+0x17b040	scene_Id307_A	confirmed
+0x17b290	scene_Id307_B	confirmed
+0x17b890	scene_Id307_C	confirmed
+0x17bd10	scene_Id307_D	confirmed
+0x328c70	scene_Id307_E	confirmed
+0x3291d0	scene_Id307_F	confirmed
+0x329420	scene_Id307_G	confirmed
+0x17bf20	scene_Id30c	confirmed

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* scene 0x202 init, variant A' (FUN_0032faf0, 176 bytes) */
+/* scene 0x202 init, variant A' (scene_Id202_C, 176 bytes) */
 extern void FUN_0014cc60(void);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0014bc30(int);
@@ -8,7 +8,7 @@ extern void FUN_00301fd0(void);
 extern void FUN_00301ae0(int, int);
 extern void FUN_003303d0(void);
 
-void FUN_0032faf0(void)
+void scene_Id202_C(void)
 {
     g_9e9780 = 0;
     g_1dde820 = 0;
