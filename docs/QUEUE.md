@@ -28,7 +28,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 17 | 0x130b80 | scene_Id300 | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId 001a0cc0 | failed | 96.3%: only case 6/14 block differs (g_92f364 &= 0xfb): target reloads g_92f364 before sb g_92f35a=3 and does andi later; CW CSEs it with the /=4 value in a0 unless read via volatile, and volatile temp then schedules sb 35a after the load/andi. Inner switch on FUN_00342e60 matches when cases are written ascending (CW reverses chain). jump table via --rodata 0x3dc4a0-0x3dc4e0 ok. |
 | 18 | 0x130ee0 | scene_CharaSelect | 192 | scene | calls11,rodata1 | 00130800 001558c0 task_create scene_change scene_setNext set | matched | src/scene_charaselect.c |
 | 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 0014d1f0 001558c0 00155a | matched | src/scene_leaderselect.c |
-| 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | todo |  |
+| 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | matched | src/scene_gameplay.c |
 | 21 | 0x1709d0 | scene_CntDemoA | 192 | scene | calls11,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
 | 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
 | 23 | 0x328e10 | scene_GamDemo | 160 | scene | calls8,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
