@@ -65,6 +65,8 @@ segments:
       - [0x78DF0, asm, lib_178cf0]
       - [0x7A460, asm, game_17a360]   # game
       - [0x7B080, asm, game_17af80]   # game
+      - [0x7B140, c, scene_id307_a]   # game
+      - [0x7B1E0, asm, game_17b0e0]   # game
       - [0x7B5E0, c, fun_0017b4e0]   # game
       - [0x7B680, asm, game_17b580]   # game
       - [0x7B7B0, c, fun_0017b6b0]   # game
