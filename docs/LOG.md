@@ -71,3 +71,4 @@
 - Batch run 1 (scripts/batch.sh): matched scene_AttractDemoFight (0x30D6C0) unattended, then stopped on a dirty tree (regenerated symbol_addrs; batch.sh now commits it).
   Run 2 exposed two bugs in fn.py, found because the agent stopped and reported instead of working around them: `fail` truncated cfiles.tsv before reading it (now reads first, refuses an almost empty result), and
   `start --rodata 0 0` was accepted (now validated). State restored from HEAD, 18 / 2751 verified, fail path re-tested (stub unit dropped, image MATCH).
+- match: scene_AttractLeaderSel (0x1346C0) in 1 attempt; task_create takes a 5th arg (t0 = 0) that m2c omitted, check call arg count against `move t0,zero`.

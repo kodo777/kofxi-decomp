@@ -16,7 +16,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 5 | 0x17bb20 | scene_AttractIntro | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | matched | src/fun_0017bb20.c |
 | 6 | 0x30d6c0 | scene_AttractDemoFight | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | matched | src/scene_attractdemofight.c |
 | 7 | 0x130000 | scene_AttractRanking | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/fun_00130000.c |
-| 8 | 0x1346c0 | scene_AttractLeaderSel | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | todo |  |
+| 8 | 0x1346c0 | scene_AttractLeaderSel | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | matched | src/scene_attractleadersel.c |
 | 9 | 0x17b4e0 | scene_Id200 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
 | 10 | 0x17b6b0 | scene_Id201 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
 | 11 | 0x306d50 | scene_Id202_A | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
