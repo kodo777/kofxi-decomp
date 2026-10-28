@@ -42,7 +42,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
       src/, nonmatching/, calib/ and the queue), then `fn.py check <unit>` (re-splits) and `fn.py done <unit>` again. Confidence: `confirmed` = a label string, a runtime observation or a name in analysis/notes;
       `likely` = a task/class name or consistent call context; `guess` = inferred from behaviour only. Naming: `scene_*` for scene functions, `<system>_<verb>`; keep `FUN_xxxxxxxx` if unsure
       (placeholders carry confidence `-`). New globals: add `0xADDR<TAB>g_name<TAB>-` (or a real name with a confidence). Note the finding in docs/LOG.md (one line).
-   c. Commit: `git add src/<unit>.c src/symbols.h calib/symbols.tsv config/cfiles.tsv config/splat.yaml docs/QUEUE.md docs/LOG.md` (only paths that changed), message
+   c. Commit: `git add src/<unit>.c src/symbols.h calib/symbols.tsv config/cfiles.tsv config/splat.yaml config/symbol_addrs.txt docs/QUEUE.md docs/LOG.md` (only paths that changed), message
       `match: <name> (0x<ADDR>)`, plus the progress line in the body.
 7. **On failure** (N attempts used, or blocked): `python3 -I scripts/fn.py fail <unit> "what differs and what was tried"`. It moves the best attempt to
    `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml docs/QUEUE.md`
