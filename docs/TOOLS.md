@@ -51,3 +51,7 @@ Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of t
 ## mwccgap
 - https://github.com/mkst/mwccgap, shallow clone of commit `147598b36b198f267e80adbe04dd5804d070dbb3` (2026-06-21, "fix alignment calculation from sh_addralign (#42)") in `tools/mwccgap/` (git-ignored).
 - Cloned because you asked me to prove the PS2 round-trip. I read all of its Python source before running it (it compiles, assembles and rewrites ELF objects; no network access). Wrapper: `scripts/gap.sh`.
+
+## splat
+- `splat64[mips]` 0.50.1 in `.venv` (pulls spimdisasm 1.42.4, rabbitizer 1.16.2, n64img, crunch64, ...). Installed 2026-10-28 for the skeleton step you asked for. Compiler setting `MWCCPS2`, platform `ps2` (EABI64 in spimdisasm).
+- GNU as/ld/objcopy: binutils `mips64-linux-gnu-*` (system). Assembler flags `-EL -march=r5900 -mabi=o64 -G0`; link with `-m elf32ltsmip --no-check-sections`.

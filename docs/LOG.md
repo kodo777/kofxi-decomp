@@ -33,3 +33,8 @@
 ## 2026-10-28 — mwccgap jump-table round trip
 - asmgen `--jumptable`, linkcheck `--rodata`, gaptest cases `sw-asm`/`sw-c`: FUN_0014d580 (switch + 44-byte table) built through mwccgap as asm+rodata and as plain C; both match the ELF byte for byte after ideal link (function and table). Verified by `python3 -I scripts/gaptest.py` (7 cases, all pass).
 - Other session's commit 88b52f9 had already committed the earlier files; this commit adds the jump-table work on top.
+
+## 2026-10-28 — splat skeleton, all-asm image is byte-identical
+- `config/splat.yaml`: coarse segments sdk 0x100000, game1 0x12EF50, libs 0x1A8250, game2 0x2FDFF0, data 0x358400-0x4056FF (rodata+data not yet split), bss 0x405700 (size 0x19F6880), plus the ELF header (0x100 B) and trailer (0x1D8 B) as `bin` segments. Boundaries must be 16-byte-aligned function starts: GNU as aligns each .text to 16, and a boundary at 0x1A81E8 gave 8 bytes of padding and a shifted image.
+- `make split && make && make verify`: sha256 of the rebuilt file == original (ab4aa3eb...ebe4bd). 20 instructions that GNU as rejects (data in code: lld/sc/swc2/ldc1...) are patched to `.word` by `scripts/fix_asm.py`; nothing else needed patching. Header and trailer come from the original via splat's `bin` extraction (assets/, git-ignored).
+- Assembler ABI: splat's output uses o32 register names ($t4..$t7), so it needs `-mabi=o64` (64-bit GPRs, o32 names); `-mabi=eabi` rejects `$t4`.

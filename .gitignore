@@ -20,3 +20,7 @@ calib/gap/asm/
 calib/gap/mix_*.c
 calib/gap/mixpure.c
 calib/gap/sw_*.c
+assets/
+asm/
+include/
+src/auto/
