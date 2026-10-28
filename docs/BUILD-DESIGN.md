@@ -17,9 +17,9 @@ Status: mwccgap proven on PS2 for plain functions and for a function with a jump
 Takeaway: the two are not alternatives. socom2's approach (per-function scoring, no INCLUDE_ASM) is what `scripts/calibrate.py` and `scripts/linkcheck.py` already do, and is the right matching loop. mwccgap is the right tool for the final link, where the unmatched functions have to be present for a byte-identical image. I recommend using both: per-function checks during matching, mwccgap-based build for whole-binary checks.
 
 ## mwccgap on PS2: what had to change (verified)
-Command: `scripts/gap.sh BUILD OUT.o IN.c [mwcc flags]` (defaults `-O4,p`; `-sdatathreshold 0 -lang c` always). Test matrix: `python3 -I scripts/gaptest.py [BUILD] [FLAGS]`.
-- Assembler: `mips64-linux-gnu-as -march=r5900 -mabi=eabi -G0`. **`-mabi=32` is wrong**: gas expands `sd` into two `sw`. The original needs real `sd`/`sq`/`ld`/`lq` and 64-bit `daddu` moves.
-- Generated asm (scripts/asmgen.py) must use **numeric registers** (`$8`): under `-mabi=eabi`, gas reads `$t0` as register 12, objdump o32 names mean 8. It also must be generated with `objdump -M no-aliases` (otherwise `move` assembles as `or` instead of `daddu`, `nop` as is). `FUN_00130000` failed on exactly this until fixed (`daddu t0,zero,zero` vs `daddu t4,zero,zero`).
+Command: `scripts/gap.sh BUILD IN.c OUT.o [mwcc flags]` (argument order changed to mwccgap's own on 2026-10-28; see "Wrapper" below) (defaults `-O4,p`; `-sdatathreshold 0 -lang c` always). Test matrix: `python3 -I scripts/gaptest.py [BUILD] [FLAGS]`.
+- Assembler: `mips64-linux-gnu-as -march=r5900 -mabi=o64 -G0` (o64 = 64-bit GPRs with o32 register names; the first rounds used `eabi`, which also works but renames `$t4..$t7`, see below). **`-mabi=32` is wrong**: gas expands `sd` into two `sw`. The original needs real `sd`/`sq`/`ld`/`lq` and 64-bit `daddu` moves.
+- Generated asm (scripts/asmgen.py) must use **numeric registers** (`$8`): under `-mabi=eabi`/`n32`, gas reads `$t0` as register 12 (with `o64`, as in the splat build, names and numbers agree, but numeric registers cost nothing), objdump o32 names mean 8. It also must be generated with `objdump -M no-aliases` (otherwise `move` assembles as `or` instead of `daddu`, `nop` as is). `FUN_00130000` failed on exactly this until fixed (`daddu t0,zero,zero` vs `daddu t4,zero,zero`).
 - Glue: a `macro.inc` with a `glabel` macro, an `include_asm.h` with empty `INCLUDE_ASM`/`INCLUDE_RODATA`, `-i` (not `-I`) for the include path.
 - Gotchas: (1) CLI argument order is `c_file o_file`; swapping them makes it treat your source as the output file and **delete it**. (2) It reads stdin when stdin is not a tty and blocks forever; the wrapper passes `</dev/null`. (3) Paths must be absolute for wibo/mwcc.
 
@@ -32,11 +32,28 @@ Result on mwcps2-3.0.1b198-051011 `-O4,p` and on mwcps2-3.0.1b205-051227 `-O3,p`
 ## Jump table / rodata (verified)
 `FUN_0014d580` (11-case switch) as `INCLUDE_ASM` with its table as a `.rodata` symbol (`scripts/asmgen.py ... --jumptable 0x3dcf90:11`; `macro.inc` gained `dlabel`; table lines must look like `/* 0000 */ .word .L_...` because mwccgap counts rodata bytes by matching ` .word `). On b198 `-O4,p`, both the asm build and the plain-C build pass the unmasked ideal link: function 212 bytes @0x14d580 and table 44 bytes @0x3dcf90 identical to the ELF (`scripts/linkcheck.py --rodata 0x3dcf90`, `scripts/gaptest.py` cases `sw-asm`, `sw-c`). The asm object defines `jtbl_3dcf90` (global, object, 0x2C bytes) where the C object has a local `@39`; the linker sees the same bytes.
 
+## Wrapper
+`scripts/gap.sh BUILD IN.c OUT.o [flags]` refuses: input that is not an existing `*.c`; output ending in `.c .h .s .S .asm .inc .py .sh .yaml .md`; input == output; an existing output that is not an ELF object; an unknown build id. It redirects stdin from /dev/null and bounds the run with `timeout` (300 s, `GAP_TIMEOUT`). Tested: swapped arguments exit 2 without touching the source.
+
+## Whole-image rebuild with splat (verified)
+`make split && make && make verify` (Makefile, config/splat.yaml; splat64 0.50.1 with `compiler: MWCCPS2`, `platform: ps2`).
+1. **All-asm baseline** (commit f300de7): segments sdk, game1, libs, game2 (asm), data 0x358400-0x4056FF, bss, plus the 0x100-byte ELF header and 0x1D8-byte trailer as `bin` (extracted by splat from the original). Linked with splat's ld script, `objcopy -O binary`: **sha256 identical to the original ELF**. Only 20 instructions needed help (`lld`, `sc`, `scd`, `swc2`, `ldc1` found where data sits inside code), patched to `.word` by `scripts/fix_asm.py`; no silent encoding differences at all (no pseudo-op or `%hi/%lo` mismatches).
+2. **C swapped in** for `setSceneId` (0x1A0530), `FUN_00329670` (0x329670) and `FUN_0014d580` (0x14D580, with its 44-byte jump table at 0x3DCF90): `src/*.c` compiled with b198 `-O4,p -sdatathreshold 0` through `scripts/gap.sh`, placed by splat's `c` subsegments. **sha256 identical again.** A deliberate change of one constant in `set_scene_id.c` makes `make verify` fail (first diff at the expected offset), so the check is sensitive.
+
+What this covered, and what we learned about it:
+- **Alignment/ordering**: every object `.text` is 16-byte aligned (CW and GNU as), so a segment boundary must be a 16-byte-aligned function start; a boundary at 0x1A81E8 inserted 8 padding bytes and shifted the image. The padding after a C function (e.g. 12 zero bytes after `setSceneId`) is produced by the linker fill and equals the original's zeros, so the C subsegment is [function start, next function start).
+- **Extra undefined symbol** (mwccgap objects list a symbol twice): did not matter in this link (no INCLUDE_ASM function was used in the real link; the three functions are plain C). Still untested with an INCLUDE_ASM'd function in a real link.
+- **ABI flags**: CW objects (ABI none) and GNU o64 objects link together with `ld -m elf32ltsmip --no-check-sections`. `--no-check-sections` is needed because splat's trailer section has a VMA that overlaps the bss VMA (file layout vs memory layout). `-T build/undefined_syms_auto.txt -T build/undefined_funcs_auto.txt` supply splat's guessed symbols (`D_FFFF`, ...).
+- **rodata**: splat's `rodata` segment type is not byte-safe here (`.align 2` and `.asciz` padding changed the size by 0x120). The data region is therefore emitted as `data` (plain `.word`) and the Makefile renames the C objects' `.rodata` to `.data` (`objcopy --rename-section`) so the jump table lands between the asm data pieces at 0x3DCF90. This works because the whole 0x358400-0x4056FF region is one section for now. A real rodata/data split needs the boundary, which is unknown (there are no section headers).
+- **Symbols**: names in `config/symbol_addrs.txt` come from `calib/symbols.tsv` (generated by `scripts/gen_symbol_addrs.py`), so the asm and C use the same names (`setSceneId`, `scene_setNext`, `g_prevSceneId`, ...). All referenced globals were already defined by splat's bss/undefined-symbol output; no extra linker script was needed.
+- **Provenance**: ELF header and trailer (section header table, `.comment`, `.reginfo`) are copied from the original, not rebuilt. The text and data are rebuilt from asm/C.
+
 ## Not yet tested (open)
-- Whole-image link (linker script for the single RWX segment at 0x100000, `.sdata` is unused because of `-sdatathreshold 0`), function ordering and 16-byte alignment padding between functions, `mwldps2` vs GNU ld, behaviour of the duplicate undefined symbol entry.
+- A function built through `INCLUDE_ASM` inside the real link (duplicate undefined symbol entry), `mwldps2` vs GNU ld, CW-specific sections (`.sdata`, `.sbss`, `.ctor`) in objects of other functions, string literals in C (`.rodata` with several symbols).
 - Several rodata symbols per function (strings, float constants), `.data`/`.bss` splitting; rodata splitting is a splat-stage problem.
 - Large asm files and functions whose tables are shared between functions.
 
 ## Next steps
-1. Define splat segments (the "pocket" and "544 functions" reviews are deferred until then).
-2. Whole-image link experiment with a handful of functions.
+1. Finer per-file splits; then the deferred pocket and 544-function reviews (segment boundaries now exist).
+2. Find the rodata/data boundary and split them.
+3. A function with strings/float constants in C, and one via INCLUDE_ASM in the real link.

@@ -7,15 +7,26 @@ PY      := .venv/bin/python
 AS      := mips64-linux-gnu-as -EL -march=r5900 -mabi=o64 -G0 -Iinclude
 LD      := mips64-linux-gnu-ld -EL
 OBJCOPY := mips64-linux-gnu-objcopy
-ASMOBJS := build/asm/sdk.s.o build/asm/game1.s.o build/asm/libs.s.o build/asm/game2.s.o build/asm/data/data.data.s.o build/asm/data/bss.bss.s.o
+ASMSRC  := $(shell find asm -name '*.s' -not -path 'asm/nonmatchings/*' 2>/dev/null)
+ASMOBJS := $(patsubst asm/%.s,build/asm/%.s.o,$(ASMSRC))
+CSRC    := $(wildcard src/*.c)
+COBJS   := $(patsubst src/%.c,build/src/%.c.o,$(CSRC))
+CCBUILD ?= mwcps2-3.0.1b198-051011
+CFLAGS  ?= -O4,p -i $(CURDIR)/src
 BINOBJS := build/assets/elfhdr.bin.o build/assets/tail.bin.o
-OBJS    := $(ASMOBJS) $(BINOBJS)
+OBJS    := $(ASMOBJS) $(COBJS) $(BINOBJS)
 
 all: build/slps.bin
 
 build/asm/%.s.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
+
+build/src/%.c.o: src/%.c src/symbols.h scripts/gap.sh
+	@mkdir -p $(dir $@)
+	scripts/gap.sh $(CCBUILD) $< $@.tmp $(CFLAGS)
+	$(OBJCOPY) --rename-section .rodata=.data,alloc,load,data,contents $@.tmp $@
+	@rm -f $@.tmp
 
 build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)

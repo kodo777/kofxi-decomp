@@ -8,7 +8,8 @@ Patched lines are counted and listed in build/fix_asm_report.txt."""
 import os, re, subprocess, sys
 AS = ['mips64-linux-gnu-as', '-EL', '-march=r5900', '-mabi=o64', '-G0', '-Iinclude']
 CMT = re.compile(r'^(\s*)/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/\s*(.*)$')
-FILES = ['asm/sdk.s', 'asm/game1.s', 'asm/libs.s', 'asm/game2.s']          # code segments (the data segment is .word already)
+import glob
+FILES = sorted(glob.glob('asm/*.s'))          # code segments (asm/data/*.s is .word already)
 def word_of(hexbytes): return int.from_bytes(bytes.fromhex(hexbytes), 'little')
 def patch(path, lines_to_patch, why, report):
     L = open(path).read().split('\n'); n = 0

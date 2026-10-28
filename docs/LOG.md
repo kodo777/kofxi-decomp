@@ -38,3 +38,8 @@
 - `config/splat.yaml`: coarse segments sdk 0x100000, game1 0x12EF50, libs 0x1A8250, game2 0x2FDFF0, data 0x358400-0x4056FF (rodata+data not yet split), bss 0x405700 (size 0x19F6880), plus the ELF header (0x100 B) and trailer (0x1D8 B) as `bin` segments. Boundaries must be 16-byte-aligned function starts: GNU as aligns each .text to 16, and a boundary at 0x1A81E8 gave 8 bytes of padding and a shifted image.
 - `make split && make && make verify`: sha256 of the rebuilt file == original (ab4aa3eb...ebe4bd). 20 instructions that GNU as rejects (data in code: lld/sc/swc2/ldc1...) are patched to `.word` by `scripts/fix_asm.py`; nothing else needed patching. Header and trailer come from the original via splat's `bin` extraction (assets/, git-ignored).
 - Assembler ABI: splat's output uses o32 register names ($t4..$t7), so it needs `-mabi=o64` (64-bit GPRs, o32 names); `-mabi=eabi` rejects `$t4`.
+
+## 2026-10-28 — wrapper and C swap-in, image still byte-identical
+- `scripts/gap.sh` rewritten (order BUILD IN.c OUT.o; refuses source-looking outputs; stdin from /dev/null; timeout). gaptest 7/7 on b198 and b205 with `-mabi=o64`. Commit d816dac.
+- `src/` holds the three decompiled functions (setSceneId, FUN_00329670, FUN_0014d580). Built with b198 `-O4,p -sdatathreshold 0` and placed by splat `c` subsegments; `make verify` says the image is byte-identical (sha256 ab4aa3eb...ebe4bd). Breaking one constant makes it fail, restored makes it pass.
+- Lessons in docs/BUILD-DESIGN.md and docs/MATCHING-TIPS.md. Open: INCLUDE_ASM inside the real link, rodata/data split, finer segments, the deferred reviews.

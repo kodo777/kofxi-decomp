@@ -32,5 +32,14 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 ## Tools
 - `scripts/cmp.py SYMBOL BUILD "FLAGS"` shows a unified diff of the normalised instruction text (relocation operands shown as `X`). `jal 0 X` vs `jal X` lines are only the relocation display.
 - `scripts/calibrate.py` for the whole build x flags sweep, `scripts/linkcheck.py` for an unmasked check against the original with relocations resolved.
-- **mwccgap pitfalls**: argument order is `c_file o_file` (swapped, it deletes your source); it blocks if stdin is not a tty; the assembler must be `-march=r5900 -mabi=eabi` and registers numeric (see docs/BUILD-DESIGN.md).
+- **mwccgap pitfalls**: argument order is `c_file o_file` (swapped, it deletes your source); it blocks if stdin is not a tty; the assembler must be `-march=r5900 -mabi=o64` (not `32`), and generated asm should use numeric registers (see docs/BUILD-DESIGN.md). Use `scripts/gap.sh BUILD IN.c OUT.o`, which refuses the swapped order.
 - `python3 -I` ignores the script directory, so mwccgap (which imports from its own folder) must be run without `-I`.
+
+## Whole-image build (splat + GNU ld)
+- A splat segment boundary must be a **16-byte-aligned function start**; otherwise the next object is padded and everything after it shifts. (docs/BUILD-DESIGN.md)
+- A decompiled function's C subsegment runs from its start to the **next function start**, not to the end of its code: the zero padding is supplied by the linker.
+- The function size you pass to calibrate/linkcheck is the unpadded size (to the last delay slot); the splat range is the padded one.
+- Data that sits inside code (found: `lld`, `sc`, `scd`, `swc2`, `ldc1` junk) cannot be assembled from disassembly; `scripts/fix_asm.py` turns those lines into `.word`.
+- splat's `rodata` type can change sizes (string alignment/padding); keep unknown data as `data` until the layout is known.
+- A C object's `.rodata` (jump tables) must land at the original address: split the data region around it and rename the object's `.rodata` to the section the neighbours use.
+- mwccgap-built or plain CW objects link next to GNU o64 objects with `ld -m elf32ltsmip --no-check-sections`.
