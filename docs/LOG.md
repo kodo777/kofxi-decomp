@@ -29,3 +29,7 @@
 - socom2-decomp README read (first 200 KB of 228 KB): per-function scoring, no INCLUDE_ASM seen. Comparison in docs/BUILD-DESIGN.md. Recommendation: per-function scoring while matching, mwccgap for the final link.
 - Open: jump-table/rodata asm, whole-image link, splat segments. The game-pocket and 544-function reviews are deferred until the splat segments are defined (user decision).
 - Committed: scripts, docs, calib sources, .gitignore. CLAUDE.md left untracked (user file).
+
+## 2026-10-28 — mwccgap jump-table round trip
+- asmgen `--jumptable`, linkcheck `--rodata`, gaptest cases `sw-asm`/`sw-c`: FUN_0014d580 (switch + 44-byte table) built through mwccgap as asm+rodata and as plain C; both match the ELF byte for byte after ideal link (function and table). Verified by `python3 -I scripts/gaptest.py` (7 cases, all pass).
+- Other session's commit 88b52f9 had already committed the earlier files; this commit adds the jump-table work on top.

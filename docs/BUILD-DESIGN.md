@@ -1,6 +1,6 @@
 # Build design notes
 
-Status: mwccgap proven on PS2 for plain functions (below). Jump tables / rodata, whole-binary link and splat integration are NOT done.
+Status: mwccgap proven on PS2 for plain functions and for a function with a jump table in `.rodata` (below). Whole-binary link and splat integration are NOT done.
 
 ## Two approaches compared
 
@@ -29,12 +29,14 @@ Command: `scripts/gap.sh BUILD OUT.o IN.c [mwcc flags]` (defaults `-O4,p`; `-sda
 2. "ideal link": relocations resolved with the original symbol addresses (`calib/symbols.tsv`) and the function bytes compared with the ELF at its address, no masking (`scripts/linkcheck.py`).
 Result on mwcps2-3.0.1b198-051011 `-O4,p` and on mwcps2-3.0.1b205-051227 `-O3,p`: all five cases, all three functions identical to plain C and to the original bytes. One cosmetic difference remains in the symbol table: mwccgap objects carry an extra undefined entry for a symbol that the object also defines (e.g. `setSceneId`); this does not affect relocation resolution, but GNU ld/mwld behaviour on a full link is untested.
 
+## Jump table / rodata (verified)
+`FUN_0014d580` (11-case switch) as `INCLUDE_ASM` with its table as a `.rodata` symbol (`scripts/asmgen.py ... --jumptable 0x3dcf90:11`; `macro.inc` gained `dlabel`; table lines must look like `/* 0000 */ .word .L_...` because mwccgap counts rodata bytes by matching ` .word `). On b198 `-O4,p`, both the asm build and the plain-C build pass the unmasked ideal link: function 212 bytes @0x14d580 and table 44 bytes @0x3dcf90 identical to the ELF (`scripts/linkcheck.py --rodata 0x3dcf90`, `scripts/gaptest.py` cases `sw-asm`, `sw-c`). The asm object defines `jtbl_3dcf90` (global, object, 0x2C bytes) where the C object has a local `@39`; the linker sees the same bytes.
+
 ## Not yet tested (open)
-- `.rodata`/jump tables: CW puts a switch table in a 16-byte-aligned `.rodata` section with `R_MIPS_32` relocations against the function (seen in `FUN_0014d580.o`: 0x2C bytes, relocs at +0x20/+0x24/+0x28 ...). mwccgap has code for this (`INCLUDE_RODATA`, rodata in `.s`), but asmgen does not emit it and there is no test.
-- Whole-image link (linker script for the single RWX segment at 0x100000, `.sdata` is unused because of `-sdatathreshold 0`), function ordering and 16-byte alignment padding between functions, `mwldps2` vs GNU ld.
-- Large asm files, `.data`/`.bss` splitting, strings (rodata splitting is a splat-stage problem).
+- Whole-image link (linker script for the single RWX segment at 0x100000, `.sdata` is unused because of `-sdatathreshold 0`), function ordering and 16-byte alignment padding between functions, `mwldps2` vs GNU ld, behaviour of the duplicate undefined symbol entry.
+- Several rodata symbols per function (strings, float constants), `.data`/`.bss` splitting; rodata splitting is a splat-stage problem.
+- Large asm files and functions whose tables are shared between functions.
 
 ## Next steps
 1. Define splat segments (the "pocket" and "544 functions" reviews are deferred until then).
-2. asmgen: emit rodata and jump tables; test with FUN_0014d580.
-3. Whole-image link experiment with a handful of functions.
+2. Whole-image link experiment with a handful of functions.

@@ -1,8 +1,10 @@
 """Generate symbolic GNU-as source (spimdisasm-like, for mwccgap INCLUDE_ASM) for one function of the original ELF.
 Rewrites jal/j targets and lui+lo16 pairs to symbols from a symbol map; unmapped addresses are an error.
-Usage: python3 -I scripts/asmgen.py ADDR SIZE NAME [--symbols calib/symbols.tsv] > asm/NAME.s"""
+Usage: python3 -I scripts/asmgen.py ADDR SIZE NAME [--symbols calib/symbols.tsv] [--jumptable TABLE_ADDR:COUNT] > asm/NAME.s
+--jumptable: also emit the switch table (words that are code addresses inside the function) as a .rodata symbol jtbl_<addr>."""
 import re, subprocess, sys, tempfile, os
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
+JT = sys.argv[sys.argv.index('--jumptable') + 1] if '--jumptable' in sys.argv else None
+args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not (i > 1 and sys.argv[i - 1] in ('--symbols', '--jumptable'))]
 addr, size, name = int(args[0], 0), int(args[1], 0), args[2]
 symf = sys.argv[sys.argv.index('--symbols') + 1] if '--symbols' in sys.argv else 'calib/symbols.tsv'
 sym = {int(a, 0): n for a, n in (l.split('\t') for l in open(symf).read().split('\n') if l.strip())}
@@ -13,6 +15,13 @@ for l in dis.splitlines():
     if m: ins.append([int(m.group(1), 16), m.group(2), m.group(3).strip()])
 end = addr + size
 labels = set()
+jt = None
+if JT:
+    ta, tc = (int(x, 0) for x in JT.split(':'))
+    elf = open('analysis/work/SLPS_256.60', 'rb').read()
+    jt = [int.from_bytes(elf[ta - 0xFFF00 + 4 * k:ta - 0xFFF00 + 4 * k + 4], 'little') for k in range(tc)]
+    assert all(addr <= x < end for x in jt), 'jump table entry outside function'
+    sym[ta] = 'jtbl_%06x' % ta; labels.update(jt)
 REG = r'\b(zero|at|v[01]|a[0-3]|t[0-9]|s[0-8]|k[01]|gp|sp|fp|ra)\b'
 O32 = 'zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split()
 # numeric register names: with -mabi=eabi/n32 gas reads $t0 as $12, objdump (o32 names) means $8
@@ -56,5 +65,8 @@ for k, (a, op, opnd) in enumerate(ins):
     if mm and op in ('b','beq','bne','beqz','bnez','bgez','bltz','bgtz','blez','beqzl','bnezl','bgezl','bltzl','bgtzl','blezl','beql','bnel','bc1t','bc1f','bc1tl','bc1fl'):
         out.append('    ' + regs('%s %s.L_%08x' % (op, mm.group(1), int(mm.group(2), 16)))); continue
     out.append('    ' + regs((op + ' ' + opnd).strip()))
+if jt:
+    out += ['', '.section .rodata', 'dlabel jtbl_%06x' % ta]
+    out += ['/* %04X */ .word .L_%08x' % (4 * k, x) for k, x in enumerate(jt)]
 out.append('')
 print('\n'.join(out))

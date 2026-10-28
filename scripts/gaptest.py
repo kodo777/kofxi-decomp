@@ -52,4 +52,17 @@ for tag, asm in CASES.items():
     print('case %s asm=%-48s per-function bytes+relocs vs plain C: %s | ideal link vs original: %s' % (
         tag, sorted(asm), 'IDENTICAL' if allsame else 'DIFFERENT', 'ALL MATCH' if c2.returncode == 0 else 'FAIL'))
     if not allsame or c2.returncode: print(c1.stdout, c2.stdout); rc = 1
+# jump-table case: switch function with .rodata table, as INCLUDE_ASM (asm + rodata) vs plain C
+sw = open('calib/FUN_0014d580.c').read()
+swbody = sw[sw.index('int FUN_0014d580'):]
+for tag, asm in (('sw-asm', True), ('sw-c', False)):
+    src = '#include "include_asm.h"\nextern signed char g_92f340;\n' + ('INCLUDE_ASM("asm", FUN_0014d580);\n' if asm else swbody)
+    sp, so = 'calib/gap/%s.c' % tag.replace('-', '_'), 'build/gap/%s.o' % tag
+    open(sp, 'w').write(src)
+    if os.path.exists(so): os.remove(so)
+    r = subprocess.run(['scripts/gap.sh', B, so, sp] + FL.split(), capture_output=True, text=True)
+    if not os.path.exists(so): print(tag, 'FAILED', r.stderr[-900:]); rc = 1; continue
+    c2 = subprocess.run([sys.executable, '-I', 'scripts/linkcheck.py', so, '--rodata', '0x3dcf90'], capture_output=True, text=True)
+    print('case %-7s ideal link vs original (function + jump table): %s' % (tag, 'ALL MATCH' if c2.returncode == 0 else 'FAIL'))
+    if c2.returncode: print(c2.stdout); rc = 1
 sys.exit(rc)
