@@ -5,6 +5,9 @@
   check UNIT                build the unit (gap.sh), link the whole image, `make verify`, objdiff of the unit's function(s)
   done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
+  draft ADDR                m2c draft (also printed by next/info)
+  rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue)
+  recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import csv, json, os, re, subprocess, sys
@@ -50,6 +53,8 @@ def info(addr):
         w = struct.unpack_from('<I', elf, p - OFF)[0]
         if w >> 26 in (2, 3) and (w & 0x3FFFFFF) << 2 == addr: callers.append(p)
     A = starts(); print('callers:', ', '.join('%s+0x%x' % (uname(max(a for a in A if a <= p)), p - max(a for a in A if a <= p)) for p in callers) or 'none (maybe via function pointer / scene table)')
+    d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
+    print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
     print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'next':
@@ -58,6 +63,7 @@ if cmd == 'next':
     if not c: sys.exit('queue empty')
     info(int(c[2], 16))
 elif cmd == 'info': info(int(sys.argv[2], 0))
+elif cmd == 'draft': print(sh([PY, '-I', 'scripts/draft.py', sys.argv[2]]).stdout)
 elif cmd == 'start':
     addr = int(sys.argv[2], 0); name = uname(addr).lower(); end = unit_end(addr)
     ro = sys.argv[sys.argv.index('--rodata') + 1:sys.argv.index('--rodata') + 3] if '--rodata' in sys.argv else []
@@ -106,5 +112,28 @@ elif cmd == 'fail':
     r = make('split'); print(r.stderr[-400:])
     r = make('all'); print(r.stderr[-400:]); print(sh(['make', '-s', 'verify']).stdout.strip().split('\n')[-1])
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
+elif cmd == 'rename':
+    # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md
+    addr, new, conf = int(sys.argv[2], 0), sys.argv[3], sys.argv[4]
+    if conf not in ('confirmed', 'likely', 'guess'): sys.exit('confidence must be confirmed|likely|guess')
+    if not re.match(r'^[A-Za-z_]\w*$', new): sys.exit('bad identifier')
+    L = [l.split('\t') for l in open('calib/symbols.tsv').read().split('\n') if l.strip()]
+    old = None
+    for r in L:
+        if int(r[0], 0) == addr: old = r[1]; r[1:] = [new, conf]
+    if old is None: old = 'FUN_%08x' % addr; L.append([hex(addr), new, conf])
+    open('calib/symbols.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in L))
+    import glob
+    files = glob.glob('src/*.c') + glob.glob('src/*.h') + glob.glob('nonmatching/*.c') + glob.glob('calib/*.c') + glob.glob('calib/gap/*.c') + glob.glob('calib/gap/*.h')
+    for f in files:
+        t = open(f).read(); u = re.sub(r'\b%s\b' % re.escape(old), new, t)
+        if u != t: open(f, 'w').write(u)
+    q = open('docs/QUEUE.md').read(); open('docs/QUEUE.md', 'w').write(re.sub(r'(\| 0x%x \| )%s( \|)' % (addr, re.escape(old)), r'\g<1>%s\2' % new, q))
+    print('renamed %s -> %s (%s); next `fn.py check <unit>` re-splits' % (old, new, conf))
+elif cmd == 'recover':
+    # after an interrupted run: every unit whose src/<unit>.c was never committed is moved to nonmatching/ and dropped (master must build)
+    bad = [r[0] for r in cfile_rows() if r and not r[0].startswith('#') and r[0] != 'name' and sh(['git', 'status', '--porcelain', '--', 'src/%s.c' % r[0]]).stdout.startswith('??')]
+    for u in bad: print(sh([PY, '-I', 'scripts/fn.py', 'fail', u, 'interrupted run, never verified']).stdout.strip())
+    print('recovered %d unit(s)' % len(bad))
 elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
 else: print(__doc__)

@@ -1,7 +1,7 @@
 ---
 name: match-function
 description: Match the next function from docs/QUEUE.md (or a given address) to byte-identical C with the CodeWarrior PS2 compiler, verify with make verify and objdiff, then commit "match: name (addr)" or record the best attempt and move on. Use for KOF XI matching decompilation work, interactive or headless.
-allowed-tools: Read, Edit, Write, Bash(python3 -I scripts/fn.py *), Bash(python3 -I scripts/dis.py *), Bash(python3 -I scripts/progress.py*), Bash(python3 -I scripts/gen_queue.py), Bash(make *), Bash(git add *), Bash(git commit *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(grep *), Bash(ls *)
+allowed-tools: Read, Edit, Write, Bash(python3 -I scripts/fn.py *), Bash(python3 -I scripts/dis.py *), Bash(make *), Bash(git add *), Bash(git commit *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(grep *), Bash(ls *)
 ---
 
 # match-function
@@ -23,7 +23,8 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 1. **Pick**: `python3 -I scripts/fn.py next` (or `info ADDR`). It prints size, queue flags, disassembly, callers. Skip rows that are not worth it (see Skip below).
    If the row has a `rodataN` flag read docs/MATCHING-TIPS.md ("rodata") first.
 2. **Understand**: read the disassembly. Look at the callees in `src/*.c`, `src/symbols.h`, `calib/symbols.tsv` and `grep -rn FUN_xxxxxxxx src/ docs/` for what is known.
-   Draft by hand from the disassembly; if `.venv/bin/m2c` exists you may run it (`ls .venv/bin/m2c`), otherwise do not try to install it.
+   `fn.py next/info` already prints an m2c draft (`fn.py draft ADDR` to rerun). Start from it, then fix: `&D_xxxx` arguments are function addresses or `extern char s_xxxxxx[]` strings,
+   `u8/s32` temps usually become the global's own type, m2c keeps the asm order of loads/stores (see the scheduler tip in MATCHING-TIPS.md). Do not install anything.
    CodeWarrior idioms are in docs/MATCHING-TIPS.md (stack frame, `sq`/`lq` of s0, `ld/sd ra`, `move` as `daddu rd,rs,zero`, int vs short globals, etc.).
 3. **Create the unit**: `python3 -I scripts/fn.py start 0xADDR` (adds the unit to config/cfiles.tsv, writes a stub `src/fun_xxxxxxxx.c`, re-splits; ~15 s).
    For a function with a jump table / string / float constant add `--rodata START END` (the rodata bytes that belong to this function, 16-aligned).
@@ -37,14 +38,16 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    - Instruction-count differences usually mean a wrong type or a missing/extra local.
 6. **On match** (`MATCH` + 100%):
    a. `python3 -I scripts/fn.py done <unit>`  (re-verifies, updates QUEUE.md, prints the new progress line).
-   b. If the purpose is now clear, rename: add `0xADDR<TAB>newname` to `calib/symbols.tsv` (keep an existing line's address, replace its name), rename the function in
-      `src/<unit>.c` and `src/symbols.h`, run `fn.py check <unit>` again (it re-splits because the symbol file changed) and `fn.py done <unit>` again. Naming: `scene_*` for scene
-      functions, `<system>_<verb>`; keep `FUN_xxxxxxxx` if unsure. Note the finding in docs/LOG.md (one line).
+   b. If the purpose is now clear, rename with `python3 -I scripts/fn.py rename 0xADDR newName confirmed|likely|guess` (updates `calib/symbols.tsv` addr/name/confidence and every reference in
+      src/, nonmatching/, calib/ and the queue), then `fn.py check <unit>` (re-splits) and `fn.py done <unit>` again. Confidence: `confirmed` = a label string, a runtime observation or a name in analysis/notes;
+      `likely` = a task/class name or consistent call context; `guess` = inferred from behaviour only. Naming: `scene_*` for scene functions, `<system>_<verb>`; keep `FUN_xxxxxxxx` if unsure
+      (placeholders carry confidence `-`). New globals: add `0xADDR<TAB>g_name<TAB>-` (or a real name with a confidence). Note the finding in docs/LOG.md (one line).
    c. Commit: `git add src/<unit>.c src/symbols.h calib/symbols.tsv config/cfiles.tsv config/splat.yaml docs/QUEUE.md docs/LOG.md` (only paths that changed), message
       `match: <name> (0x<ADDR>)`, plus the progress line in the body.
 7. **On failure** (N attempts used, or blocked): `python3 -I scripts/fn.py fail <unit> "what differs and what was tried"`. It moves the best attempt to
    `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml docs/QUEUE.md`
-   with message `wip: <name> (0x<ADDR>) best attempt, <short reason>`. (A `wip:` commit is allowed only for these labelled non-matching attempts, never in `src/`.)
+   with message `wip: <name> (0x<ADDR>) best attempt, <short reason>`. Failed code lives only in `nonmatching/` (outside the build: the Makefile compiles `src/*.c` only), so master always passes `make verify`.
+   Never leave a half-finished unit in `src/`/`config/cfiles.tsv`; if you must stop, run `fn.py fail`.
 8. **Learn**: if something surprising decided the match (a type, a construct, an ordering rule), add 2-4 lines to docs/MATCHING-TIPS.md and commit them
    (`docs: matching tip - ...`).
 9. **Next**: unless an address was given, repeat from step 1 until the batch size asked for is done (default one function).

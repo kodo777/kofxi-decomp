@@ -7,7 +7,8 @@ JT = sys.argv[sys.argv.index('--jumptable') + 1] if '--jumptable' in sys.argv el
 args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and not (i > 1 and sys.argv[i - 1] in ('--symbols', '--jumptable'))]
 addr, size, name = int(args[0], 0), int(args[1], 0), args[2]
 symf = sys.argv[sys.argv.index('--symbols') + 1] if '--symbols' in sys.argv else 'calib/symbols.tsv'
-sym = {int(a, 0): n for a, n in (l.split('\t') for l in open(symf).read().split('\n') if l.strip())}
+AUTO = '--auto' in sys.argv   # unmapped addresses get D_xxxxxx / FUN_xxxxxxxx names (for drafting with m2c)
+sym = {int(a, 0): n for a, n in (l.split('\t')[:2] for l in open(symf).read().split('\n') if l.strip())}
 dis = subprocess.run([sys.executable, '-I', 'scripts/dis.py', hex(addr), hex(size), '--raw'], capture_output=True, text=True).stdout
 ins = []
 for l in dis.splitlines():
@@ -44,12 +45,12 @@ for k, (a, op, opnd) in enumerate(ins):
             m2 = re.match(r'(\w+),(\w+),(-?\d+)$', o2)           # addiu/ori rY,rX,imm
             if m1 and m1.group(3) == rx and op2 not in ('addiu',):
                 imm = int(m1.group(2)); full = (hi << 16) + imm
-                s = sym.get(full)
+                s = sym.get(full) or ('D_%06X' % full if AUTO else None)
                 if s is None: sys.exit('unmapped data address %#x at %#x' % (full, a2))
                 rewrite[k] = 'lui %s,%%hi(%s)' % (rx, s); rewrite[j] = '%s %s,%%lo(%s)(%s)' % (op2, m1.group(1), s, rx); break
             if m2 and m2.group(2) == rx and op2 in ('addiu', 'ori'):
                 imm = int(m2.group(3)); full = (hi << 16) + (imm if op2 == 'addiu' else imm & 0xFFFF)
-                s = sym.get(full)
+                s = sym.get(full) or ('D_%06X' % full if AUTO else None)
                 if s is None: sys.exit('unmapped address %#x at %#x' % (full, a2))
                 rewrite[k] = 'lui %s,%%hi(%s)' % (rx, s); rewrite[j] = '%s %s,%s,%%lo(%s)' % (op2, m2.group(1), rx, s); break
             if re.match(r'(jr|jalr)$', op2) and False: break
@@ -58,7 +59,7 @@ for k, (a, op, opnd) in enumerate(ins):
     if k in rewrite: out.append('    ' + regs(rewrite[k])); continue
     if op in ('jal', 'j'):
         t = int(opnd, 16)
-        s = sym.get(t)
+        s = sym.get(t) or ('FUN_%08x' % t if AUTO else None)
         if s is None: sys.exit('unmapped call target %#x at %#x' % (t, a))
         out.append('    %s %s' % (op, s)); continue
     mm = re.match(r'(.*?)(0x[0-9a-f]+)$', opnd)

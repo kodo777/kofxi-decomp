@@ -67,3 +67,11 @@ Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of t
   decoded identically to `mips64-linux-gnu-objdump -m mips:5900`. R5900 MMI/128-bit ops are supported.
 - Known cosmetic diff: `.rodata` of `chara_switch` shows 97.7% because the target object includes the 4 bytes
   of alignment padding after the 44-byte jump table (splat segments are 16-aligned). Functions are unaffected.
+
+## m2c (installed with the user's permission, 2026-10-29)
+- Source: https://github.com/matt-kempster/m2c at commit c632946b8cfbe8fce442b522dba92dfa72f1f317, installed into `.venv` with
+  `.venv/bin/pip install "git+https://github.com/matt-kempster/m2c.git@c632946b..."` (pip reports version 0.1.0). Entry point `.venv/bin/m2c`.
+- **Pitfall:** the PyPI package named `m2c` (0.4.7, by someone else) is an unrelated project. It was installed by mistake first, then removed together with
+  the dependencies it pulled in (psutil, pyyaml, watchdog). Removing pyyaml broke splat, which needs it; pyyaml was reinstalled and `make split` + `make verify` re-checked. Never `pip install m2c`.
+- Use: `python3 -I scripts/fn.py draft ADDR` (also printed by `fn.py next/info`). It writes `build/draft/<name>.s` (scripts/asmgen.py `--auto`, registers as names) and runs
+  `m2c -t mipsel-gcc-c --globals none`. R5900 `sq/lq/sd/ld` of s0/ra are handled. Output is a starting point: types are guesses (`u8`, `&D_xxxx` for function pointers) and never match CodeWarrior as is.

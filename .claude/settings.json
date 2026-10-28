@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(python3 -I scripts/fn.py *)",
+      "Bash(python3 -I scripts/dis.py *)",
+      "Bash(make *)",
+      "Bash(grep *)"
     ],
     "ask": [
       "Bash(git push *)",

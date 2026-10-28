@@ -3,7 +3,7 @@ inside the real code range [0x100000, 0x358400), with the names from calib/symbo
 from that file are added as plain names. Run scripts/fingerprint.py > build/fp.tsv first."""
 CODE_END = 0x358400
 starts = [int(l.split('\t')[0], 16) for l in open('build/fp.tsv').read().splitlines()[1:]]
-names = {int(a, 0): n for a, n in (l.split('\t') for l in open('calib/symbols.tsv').read().split('\n') if l.strip())}
+names = {int(a, 0): n for a, n in (l.split('\t')[:2] for l in open('calib/symbols.tsv').read().split('\n') if l.strip())}
 out = {}
 for s in starts:
     if s < CODE_END: out[s] = ('FUN_%08x' % s, 'func')

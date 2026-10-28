@@ -7,7 +7,7 @@ compared with the ELF, and every symbol defined in it (any name) resolves relati
 import struct, sys
 ELF = 'analysis/work/SLPS_256.60'
 symf = sys.argv[sys.argv.index('--symbols') + 1] if '--symbols' in sys.argv else 'calib/symbols.tsv'
-addr = {n: int(a, 0) for a, n in (l.split('\t') for l in open(symf).read().split('\n') if l.strip())}
+addr = {n: int(a, 0) for a, n in (l.split('\t')[:2] for l in open(symf).read().split('\n') if l.strip())}
 rod = int(sys.argv[sys.argv.index('--rodata') + 1], 0) if '--rodata' in sys.argv else None
 d = open(sys.argv[1], 'rb').read()
 orig = open(ELF, 'rb').read()
