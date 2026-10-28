@@ -50,3 +50,9 @@
 ## 2026-10-28 — rodata/data boundary
 - `scripts/dataref.py` classifies code references into 0x358400-0x4056FF. Writable data clusters in 0x358400-0x3D46FF; strings dominate from 0x3D8400; 5 stray write targets above (genuine, so the layout is not two clean blocks). Estimate: `.data` 0x358400-0x3D46FF, `.rodata` 0x3D4700-0x4056FF (docs/DATA-LAYOUT.md).
 - Rodata is a real segment (`rodatabin`), C `.rodata` is no longer renamed, `section_order` is `.text .data .rodata .bss`. `make verify`: byte-identical.
+
+## 2026-10-28 — alignment-based classification, pocket and 544 reviews, refined segments
+- New exact evidence: CodeWarrior functions start at 0 mod 16, the GCC libraries at 0/8 mod 16 (50/50). 8 mod 16 => library; `syscall` => library. Added to the HMM and as hard rules (scripts/segment.py, scripts/classify.py).
+- Pocket review done: 19 small game runs -> library (60 of them were libkernl syscall stubs), 6 library runs -> game incl. 0x16B8D0 (88 functions, 20 KB). The "544" list shrinks to 81 (not promoted). Result: 2,751 game functions, 878,912 of 2,458,616 code bytes (35.7%). Details: docs/CLASSIFICATION.md.
+- config/splat.yaml is now generated (config/splat.base.yaml + config/cfiles.tsv + classifier runs): 38 code segments (game runs chunked at ~48 KB, no real file boundaries yet) + 4 C units. `make verify`: byte-identical.
+- Makefile: implicit rules disabled (`MAKEFLAGS += -r`): a stray prerequisite made make try to "rebuild" analysis/work/SLPS_256.60 from the .c export with cc; it failed on an option and the ELF is unchanged (sha256 re-checked).

@@ -1,5 +1,6 @@
 """Two-state HMM (game=CodeWarrior-like, lib=GCC-like) over functions in address order.
-Emissions: nop-in-delay-slot count among branches+jals (binomial) and branch-likely count among branches (binomial).
+Emissions: nop-in-delay-slot count among branches+jals (binomial), branch-likely count among branches (binomial), and function start
+alignment (CodeWarrior aligns every function to 16, the GCC-built libraries only to 8: a start at 8 mod 16 is never game code).
 Parameters fitted by EM over the whole binary; transitions are sticky. Needs build/fp.tsv (scripts/fingerprint.py).
 Output: build/segments.tsv (addr, P(game), state) and a summary on stdout."""
 import math, sys
@@ -9,11 +10,12 @@ F = [list(map(int, r[1:])) for r in rows]          # words br brnop likely jal j
 n1 = [f[1] + f[4] for f in F]; k1 = [f[2] + f[5] for f in F]      # control transfers, with nop delay slot
 n2 = [f[1] for f in F]; k2 = [f[3] for f in F]                    # branches, branch-likely
 def lb(k, n, p): return k * math.log(p) + (n - k) * math.log(1 - p)
-p = {'g': [0.40, 0.06], 'l': [0.08, 0.15]}   # [P(nop slot), P(likely)]; initial guesses, refined below
+p = {'g': [0.40, 0.06, 1 - 1e-9], 'l': [0.08, 0.15, 0.5]}   # [P(nop slot), P(likely), P(start 16-aligned)]; initial guesses, refined below
+al = [a % 16 == 0 for a in A]
 stay = float(sys.argv[1]) if len(sys.argv) > 1 else 0.995
 for it in range(30):
     N = len(A)
-    em = [[lb(k1[i], n1[i], p[s][0]) + lb(k2[i], n2[i], p[s][1]) for s in 'gl'] for i in range(N)]
+    em = [[lb(k1[i], n1[i], p[s][0]) + lb(k2[i], n2[i], p[s][1]) + math.log(p[s][2] if al[i] else 1 - p[s][2]) for s in 'gl'] for i in range(N)]
     # forward-backward in log space
     ls, lc = math.log(stay), math.log(1 - stay)
     def lse(a, b): m = max(a, b); return m + math.log(math.exp(a - m) + math.exp(b - m))
@@ -32,7 +34,8 @@ for it in range(30):
         w = [q if si == 0 else 1 - q for q in post]
         p[s][0] = min(.95, max(.01, sum(w[i] * k1[i] for i in range(N)) / max(1e-9, sum(w[i] * n1[i] for i in range(N)))))
         p[s][1] = min(.95, max(.005, sum(w[i] * k2[i] for i in range(N)) / max(1e-9, sum(w[i] * n2[i] for i in range(N)))))
-print('fitted: game nop=%.3f likely=%.3f | lib nop=%.3f likely=%.3f' % (*p['g'], *p['l']))
+        if si == 1: p[s][2] = min(.99, max(.05, sum(w[i] * al[i] for i in range(N)) / max(1e-9, sum(w))))   # game stays at 1-1e-9: an 8-aligned start is never game code
+print('fitted: game nop=%.3f likely=%.3f aligned=%.3f | lib nop=%.3f likely=%.3f aligned=%.3f' % (*p['g'], *p['l']))
 with open('build/segments.tsv', 'w') as o:
     for i in range(N): o.write('%06x\t%.3f\t%s\n' % (A[i], post[i], 'game' if post[i] >= .5 else 'lib'))
 # runs

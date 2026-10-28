@@ -1,7 +1,7 @@
 # Data region layout (0x358400-0x4056FF), rodata/data boundary estimate
 
 The ELF has no section headers (the three it lists are `.comment`, `.reginfo` and an empty program block), so the boundary has to be inferred.
-Method: `scripts/dataref.py` scans all code for `lui` + (load | store | addiu/ori) pairs that point into the region (6,0xx references)
+Method: `scripts/dataref.py` scans all code for `lui` + (load | store | addiu/ori) pairs that point into the region (10511 references)
 and classifies them: load, store, address taken (with a printable-string test), and runs of code pointers (jump tables / function-pointer tables).
 
 ## Evidence

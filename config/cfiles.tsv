@@ -1,0 +1,7 @@
+# decompiled C units: name, first function start, end (next function start), optional .rodata range (vram start, end)
+# a unit is "matched" for `make progress` only for the functions it defines in C (not INCLUDE_ASM)
+name	start	end	rodata_start	rodata_end
+chara_switch	0x14d580	0x14d660	0x3dcf90	0x3dcfc0
+scene_next	0x156340	0x156390
+set_scene_id	0x1a0530	0x1a0560
+scene8_init	0x329670	0x329760

@@ -1,0 +1,62 @@
+# Game vs library classification (Phase 1 revisited, with alignment)
+
+Scripts: `scripts/fingerprint.py` -> `scripts/segment.py` (HMM) -> `scripts/classify.py` (rules, call graph, pocket review) -> `scripts/gen_splat_yaml.py`.
+`make classify` runs the first three; `make split` generates the splat segments from the result.
+
+## New evidence: function start alignment
+CodeWarrior aligns every function to 16 bytes; the GCC-built libraries align to 8. Measured: all 33 known game functions (scene functions)
+start at 0 mod 16; known library functions are 50/50 (CRI 53%, network 48%, SSL 61%, SDK 46%). Over all 9,758 functions: 6,283 start at 0 mod 16,
+3,460 at 8 mod 16, 6 at 4/12 (these 6 are `jal` targets inside a function, not functions; they are never used as cut points).
+So **a start at 8 mod 16 is certain library code**, and a long run of 16-aligned starts is very unlikely to be library (0.5^n). This is
+an exact property of the compiler, unlike the delay-slot fingerprint; it is now an emission of the HMM (game: 1-1e-9, library: fitted 0.50)
+and a hard rule in the classifier. Second hard rule: a function containing `syscall` is library (60 of the 89 syscall stubs in libkernl were
+labelled game before, because they are 16-aligned like CodeWarrior code).
+
+## Pocket review (the deferred review)
+Method (`scripts/classify.py`): every run of at most 100 functions is compared with its neighbours. If at least 80% of the edges that
+leave the run (calls in either direction, address constants) go to the other class, the run flips (library -> game only if all starts are 16-aligned).
+A final smoothing step gives any run under 500 bytes the class of its larger neighbour unless a hard rule forbids it. Decisions are listed in
+`build/classify_report.txt`; the main ones:
+- 19 small "game" runs inside the SDK/library areas (e.g. 0x10D0E0, 0x111F40 (1,592 B, 100% of 47 edges to library), 0x118250, 0x1189E0, 0x274700 (10 functions), 0x279BE0 (7,032 B), 0x2FC520 (27 functions, 960 B)) -> library.
+- 6 "library" runs inside game code -> game, among them **0x16B8D0 (88 functions, 20,640 B, all 16-aligned, 100% of 385 edges to game)**, which the old delay-slot HMM had called library, and 0x160790, 0x171B30.
+- Kept as library although surrounded by game and 16-aligned: 0x15A150 (19 functions, 5.9 KB, 94% aligned), 0x178CF0 (2 functions, 5.7 KB), 0x31B5E0 (2), 0x324E30 (3, 9.2 KB). These need a hand look when the neighbouring game files are split.
+
+## The "544 functions" review
+Before: 544 library-labelled functions had only game callers (possible game leaf helpers). With the alignment rule and the pocket review this is **81**
+(16-aligned, library-labelled, all callers game). They are not promoted to game: a library function that only game code calls (libc, SDK wrappers) looks exactly
+the same, and it is 16-aligned half of the time anyway. The 81 are listed by `scripts/classify.py` logic (`only_game_callee`); a function counts as game only when it is inside a game run.
+
+## Result
+- Functions: 9,758. Game: **2751** functions, **878,912 of 2,458,616 code bytes (35.7%)**; library: 7007 functions.
+- Cross-check against the earlier estimate (2,955 functions, 875 KB): same size, but the 8-aligned rule removed 31 impossible game functions and the
+  pocket review moved ~90 functions in both directions.
+- Remaining uncertainty: functions inside a library run that are really game code (small leaf helpers), and game code compiled with a different CodeWarrior
+  setup (it would still be 16-aligned; the 0x16B8D0 block is the example).
+
+## Runs (after review)
+| class | range | functions | bytes |
+|---|---|---|---|
+| lib | 0x100008-0x12E830 | 745 | 190504 |
+| game | 0x12E830-0x15A150 | 507 | 178464 |
+| lib | 0x15A150-0x15B880 | 19 | 5936 |
+| game | 0x15B880-0x178CF0 | 411 | 119920 |
+| lib | 0x178CF0-0x17A360 | 2 | 5744 |
+| game | 0x17A360-0x17AE9C | 13 | 2876 |
+| lib | 0x17AE9C-0x17AF80 | 1 | 228 |
+| game | 0x17AF80-0x1A5908 | 658 | 174472 |
+| lib | 0x1A5908-0x203940 | 2798 | 385080 |
+| game | 0x203940-0x20ED98 | 176 | 46168 |
+| lib | 0x20ED98-0x2FDCA0 | 3426 | 978696 |
+| game | 0x2FDCA0-0x31B5E0 | 291 | 121152 |
+| lib | 0x31B5E0-0x31C510 | 2 | 3888 |
+| game | 0x31C510-0x324E30 | 88 | 35104 |
+| lib | 0x324E30-0x327240 | 3 | 9232 |
+| game | 0x327240-0x3328A4 | 148 | 46692 |
+| lib | 0x3328A4-0x332980 | 1 | 220 |
+| game | 0x332980-0x358350 | 459 | 154064 |
+| lib | 0x358350-0x358400 | 10 | 176 |
+
+## What is NOT done: per-file splits
+`config/splat.yaml` has one segment per run, game runs cut every ~48 KB at function starts, plus the four decompiled C units. The cuts inside a game run are
+arbitrary (names `game_XXXXXX`), not real translation-unit boundaries; the real ones are unknown. Ideas for finding them: monotonic growth of the rodata
+addresses each function references (string/table pools follow link order), `.rodata` jump tables, matching functions by call-graph communities.

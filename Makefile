@@ -1,4 +1,6 @@
 # Rebuild of SLPS_256.60 from splat asm. Needs analysis/work/SLPS_256.60 (not in git) for `split` and `verify`.
+MAKEFLAGS += -r
+.SUFFIXES:
 #   make split    splat -> asm/, build/slps.ld, assets/ ; then patch un-assemblable lines (scripts/fix_asm.py)
 #   make          assemble, link, objcopy -> build/slps.bin
 #   make verify   sha256 of build/slps.bin vs the original ELF
@@ -42,7 +44,23 @@ verify: build/slps.bin
 	  if [ "$$a" = "$$b" ]; then echo "MATCH: image is byte-identical"; else echo "DIFFERENT"; \
 	  cmp $(ORIG) build/slps.bin | head -1; exit 1; fi
 
-split:
+build/fp.tsv: scripts/fingerprint.py
+	python3 -I scripts/fingerprint.py > $@
+
+build/segments.tsv: build/fp.tsv scripts/segment.py
+	python3 -I scripts/segment.py 0.995 > build/segment.log
+
+build/labels.json: build/segments.tsv scripts/classify.py
+	python3 -I scripts/classify.py
+
+# game/library classification -> splat segments (config/splat.yaml is generated)
+classify: build/labels.json
+
+config/splat.yaml: config/splat.base.yaml config/cfiles.tsv build/labels.json scripts/gen_splat_yaml.py
+	python3 -I scripts/gen_splat_yaml.py
+
+split: build/fp.tsv config/splat.yaml
+	python3 -I scripts/gen_symbol_addrs.py
 	rm -f build/fix_asm_report.txt
 	$(PY) -m splat split config/splat.yaml
 	python3 -I scripts/fix_asm.py assemble
@@ -50,4 +68,4 @@ split:
 clean:
 	rm -rf build/asm build/assets build/slps.elf build/slps.bin build/slps.map
 
-.PHONY: all verify split clean
+.PHONY: all verify split clean classify
