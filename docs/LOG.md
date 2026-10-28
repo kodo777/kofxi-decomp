@@ -68,3 +68,6 @@
 - Interactive run, 10 more scene functions matched: FUN_00163b80, 001a0700, 0017bb20, 0017b4e0, 0017b6b0, 00306d50 (3 attempts: scheduler order), 0032fc40, 0032fba0, 0032faf0, 00130000. Progress 17 / 2751 functions, 2,352 / 878,912 bytes. Patterns in docs/MATCHING-TIPS.md.
 - Not done: m2c (not installed, needs permission); names are still FUN_xxxxxxxx (purposes known only as "scene N init").
 - scene_AttractDemoFight (0x30D6C0) matched first try: setSceneId(0x102), setNext(scene_AttractRanking), label s_4035f8, timer g_9bda38=1200.
+- Batch run 1 (scripts/batch.sh): matched scene_AttractDemoFight (0x30D6C0) unattended, then stopped on a dirty tree (regenerated symbol_addrs; batch.sh now commits it).
+  Run 2 exposed two bugs in fn.py, found because the agent stopped and reported instead of working around them: `fail` truncated cfiles.tsv before reading it (now reads first, refuses an almost empty result), and
+  `start --rodata 0 0` was accepted (now validated). State restored from HEAD, 18 / 2751 verified, fail path re-tested (stub unit dropped, image MATCH).

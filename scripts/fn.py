@@ -74,6 +74,8 @@ elif cmd == 'start':
     addr = int(sys.argv[2], 0); name = uname(addr).lower(); end = unit_end(addr)
     ro = sys.argv[sys.argv.index('--rodata') + 1:sys.argv.index('--rodata') + 3] if '--rodata' in sys.argv else []
     if any(r[0] == name for r in cfile_rows()): sys.exit('unit exists')
+    if ro and not (len(ro) == 2 and 0x358400 <= int(ro[0], 0) < int(ro[1], 0) <= 0x4056FF and int(ro[0], 0) % 16 == 0 and int(ro[1], 0) % 16 == 0):
+        sys.exit('--rodata START END must be 16-aligned addresses inside 0x358400-0x4056FF; omit it for strings (use extern char s_xxxxxx[])')
     with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
     p = 'src/%s.c' % name
     if not os.path.exists(p):
@@ -114,7 +116,9 @@ elif cmd == 'fail':
     row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
     os.makedirs('nonmatching', exist_ok=True)
     open('nonmatching/%s.c' % u, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why + open('src/%s.c' % u).read()); os.remove('src/%s.c' % u)
-    open('config/cfiles.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u))
+    keep = ''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u)   # read BEFORE truncating the file
+    if keep.count('\n') < 5: sys.exit('refusing to write an almost empty cfiles.tsv')
+    open('config/cfiles.tsv', 'w').write(keep)
     r = make('split'); print(r.stderr[-400:])
     r = make('all'); print(r.stderr[-400:]); print(sh(['make', '-s', 'verify']).stdout.strip().split('\n')[-1])
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
