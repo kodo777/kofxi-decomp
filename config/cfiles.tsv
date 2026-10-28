@@ -20,3 +20,4 @@ scene_attractdemofight	0x30d6c0	0x30d750
 scene_attractleadersel	0x1346c0	0x1347f0
 scene_id202_b	0x306ec0	0x306fe0
 scene_id202_f	0x353fc0	0x3540b0
+scene_charaselect	0x130ee0	0x130fa0
