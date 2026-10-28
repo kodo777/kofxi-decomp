@@ -37,6 +37,8 @@ segments:
     subsegments:
       - [0x100, asm, lib_100000]
       - [0x2E930, asm, game_12e830]   # game
+      - [0x30100, c, fun_00130000]   # game
+      - [0x301E0, asm, game_1300e0]   # game
       - [0x3AEF0, asm, game_13adf0]   # game
       - [0x47140, asm, game_147040]   # game
       - [0x4D680, c, chara_switch]   # game
