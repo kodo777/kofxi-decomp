@@ -65,7 +65,16 @@ split: build/fp.tsv config/splat.yaml
 	$(PY) -m splat split config/splat.yaml
 	python3 -I scripts/fix_asm.py assemble
 
+# game-code progress: matched functions/bytes of the ~2,750 game functions (needs build/slps.bin, so it builds first)
+progress: build/slps.bin build/labels.json
+	python3 -I scripts/progress.py --json build/progress.json
+
+# objdiff: original-code objects per C unit + objdiff.json (objdiff itself is not installed here)
+objdiff-targets: build/labels.json
+	python3 -I scripts/gen_target_objs.py
+	python3 -I scripts/gen_objdiff.py
+
 clean:
 	rm -rf build/asm build/assets build/slps.elf build/slps.bin build/slps.map
 
-.PHONY: all verify split clean classify
+.PHONY: all verify split clean classify progress objdiff-targets

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+  "custom_make": "make",
+  "custom_args": [
+    "-s"
+  ],
+  "target_dir": "build/target",
+  "base_dir": "build/src",
+  "build_target": false,
+  "build_base": true,
+  "watch_patterns": [
+    "src/**/*.c",
+    "src/**/*.h",
+    "config/*.tsv"
+  ],
+  "ignore_patterns": [
+    "build/**/*"
+  ],
+  "progress_categories": [
+    {
+      "id": "game",
+      "name": "Game code"
+    }
+  ],
+  "units": [
+    {
+      "name": "game/chara_switch",
+      "target_path": "build/target/chara_switch.o",
+      "base_path": "build/src/chara_switch.c.o",
+      "metadata": {
+        "source_path": "src/chara_switch.c",
+        "progress_categories": [
+          "game"
+        ]
+      }
+    },
+    {
+      "name": "game/scene_next",
+      "target_path": "build/target/scene_next.o",
+      "base_path": "build/src/scene_next.c.o",
+      "metadata": {
+        "source_path": "src/scene_next.c",
+        "progress_categories": [
+          "game"
+        ]
+      }
+    },
+    {
+      "name": "game/set_scene_id",
+      "target_path": "build/target/set_scene_id.o",
+      "base_path": "build/src/set_scene_id.c.o",
+      "metadata": {
+        "source_path": "src/set_scene_id.c",
+        "progress_categories": [
+          "game"
+        ]
+      }
+    },
+    {
+      "name": "game/scene8_init",
+      "target_path": "build/target/scene8_init.o",
+      "base_path": "build/src/scene8_init.c.o",
+      "metadata": {
+        "source_path": "src/scene8_init.c",
+        "progress_categories": [
+          "game"
+        ]
+      }
+    }
+  ]
+}

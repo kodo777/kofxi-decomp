@@ -1,0 +1,39 @@
+"""Progress for GAME code only (the number we track).
+Game set   = functions labelled `game` by scripts/classify.py (build/labels.json), ~2,750 functions, ~879 KB.
+Matched    = functions in a decompiled C unit (config/cfiles.tsv) that (1) are defined in C in src/<unit>.c (not INCLUDE_ASM) and
+             (2) whose address range in the rebuilt image build/slps.bin is byte-identical to the original ELF.
+Bytes      = distance to the next function start (includes the 16-byte alignment padding), the same measure as the game total.
+Usage: python3 -I scripts/progress.py [--json build/progress.json]"""
+import csv, json, os, re, sys
+OFF = 0xFFF00
+lab = json.load(open('build/labels.json')); A = sorted(int(k, 16) for k in lab)
+CODE_HI = 0x358400
+sz = {A[i]: (A[i + 1] if i + 1 < len(A) else CODE_HI) - A[i] for i in range(len(A))}
+game = [a for a in A if lab[hex(a)] == 'game']
+names = {}
+for l in open('config/symbol_addrs.txt'):
+    m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
+    if m: names[int(m.group(2), 16)] = m.group(1)
+orig = open('analysis/work/SLPS_256.60', 'rb').read()
+img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else None
+rows = [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t') if r and not r[0].startswith('#') and r[0] != 'name']
+matched, notes = [], []
+for r in rows:
+    name, s, e = r[0], int(r[1], 0), int(r[2], 0)
+    src = re.sub(r'(?m)^\s*INCLUDE_ASM\(.*$', '', open('src/%s.c' % name).read())
+    ok_img = img is not None and img[s - OFF:e - OFF] == orig[s - OFF:e - OFF]
+    for a in A:
+        if not s <= a < e or a % 8: continue
+        n = names.get(a, 'FUN_%08x' % a)
+        in_c = re.search(r'(?m)^[^\n#]*\b%s\s*\([^;{]*\)\s*\{?\s*$' % re.escape(n), src) is not None
+        if in_c and ok_img and lab[hex(a)] == 'game': matched.append(a)
+        elif in_c and not ok_img: notes.append('%s (%s) is C but the image range differs / no image' % (n, name))
+        elif in_c and lab[hex(a)] != 'game': notes.append('%s is matched but labelled library by the classifier' % n)
+gb = sum(sz[a] for a in game); mb = sum(sz[a] for a in matched)
+out = dict(game_functions=len(game), matched_functions=len(matched), game_bytes=gb, matched_bytes=mb,
+           all_functions=len(A), code_bytes=sum(sz.values()), image_checked=img is not None)
+print('GAME CODE   functions: %d / %d matched (%.2f%%)    bytes: %d / %d (%.2f%%)' % (len(matched), len(game), 100 * len(matched) / len(game), mb, gb, 100 * mb / gb))
+print('(whole binary: %d functions, %d code bytes; library code stays as assembly)' % (len(A), sum(sz.values())))
+for n in notes: print('  note:', n)
+if img is None: print('  note: build/slps.bin missing, nothing counted as verified (run `make`)')
+if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)

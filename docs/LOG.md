@@ -56,3 +56,6 @@
 - Pocket review done: 19 small game runs -> library (60 of them were libkernl syscall stubs), 6 library runs -> game incl. 0x16B8D0 (88 functions, 20 KB). The "544" list shrinks to 81 (not promoted). Result: 2,751 game functions, 878,912 of 2,458,616 code bytes (35.7%). Details: docs/CLASSIFICATION.md.
 - config/splat.yaml is now generated (config/splat.base.yaml + config/cfiles.tsv + classifier runs): 38 code segments (game runs chunked at ~48 KB, no real file boundaries yet) + 4 C units. `make verify`: byte-identical.
 - Makefile: implicit rules disabled (`MAKEFLAGS += -r`): a stray prerequisite made make try to "rebuild" analysis/work/SLPS_256.60 from the .c export with cc; it failed on an option and the ELF is unchanged (sha256 re-checked).
+
+## 2026-10-28 — progress target and objdiff config
+- `make progress`: 6 / 2751 game functions, 592 / 878,912 bytes (0.07%). Negative test OK. `make objdiff-targets` builds build/target/*.o and objdiff.json (unvalidated: objdiff not installed; asking before downloading).
