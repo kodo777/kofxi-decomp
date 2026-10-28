@@ -30,7 +30,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 0014d1f0 001558c0 00155a | matched | src/scene_leaderselect.c |
 | 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | matched | src/scene_gameplay.c |
 | 21 | 0x1709d0 | scene_CntDemoA | 192 | scene | calls11,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_cntdemoa.c |
-| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
+| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_cntdemob.c |
 | 23 | 0x328e10 | scene_GamDemo | 160 | scene | calls8,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | todo |  |
 | 24 | 0x17b040 | scene_Id307_A | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
 | 25 | 0x17b290 | scene_Id307_B | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | todo |  |
