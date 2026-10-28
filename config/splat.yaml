@@ -77,6 +77,8 @@ segments:
       - [0x206E50, c, fun_00306d50]   # game
       - [0x206F50, asm, game_306e50]   # game
       - [0x209DA0, asm, game_309ca0]   # game
+      - [0x20D7C0, c, scene_attractdemofight]   # game
+      - [0x20D850, asm, game_30d750]   # game
       - [0x216470, asm, game_316370]   # game
       - [0x21B6E0, asm, lib_31b5e0]
       - [0x21C610, asm, game_31c510]   # game

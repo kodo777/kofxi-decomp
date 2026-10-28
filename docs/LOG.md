@@ -67,3 +67,4 @@
 - Headless `claude -p` test: matched FUN_001a0660 on its own (needs `--allowedTools`, see docs/HEADLESS.md).
 - Interactive run, 10 more scene functions matched: FUN_00163b80, 001a0700, 0017bb20, 0017b4e0, 0017b6b0, 00306d50 (3 attempts: scheduler order), 0032fc40, 0032fba0, 0032faf0, 00130000. Progress 17 / 2751 functions, 2,352 / 878,912 bytes. Patterns in docs/MATCHING-TIPS.md.
 - Not done: m2c (not installed, needs permission); names are still FUN_xxxxxxxx (purposes known only as "scene N init").
+- scene_AttractDemoFight (0x30D6C0) matched first try: setSceneId(0x102), setNext(scene_AttractRanking), label s_4035f8, timer g_9bda38=1200.
