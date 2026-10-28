@@ -1,0 +1,110 @@
+"""One entry point for the matching loop (so an unattended run needs only `python3 -I scripts/fn.py ...`, make, git add/commit).
+  next                      print the first `todo` row of docs/QUEUE.md with disassembly, callers and a C stub hint
+  info ADDR                 same for any queue address
+  start ADDR [--rodata S E] create the one-function unit: config/cfiles.tsv row, src/<unit>.c stub, re-split (make split)
+  check UNIT                build the unit (gap.sh), link the whole image, `make verify`, objdiff of the unit's function(s)
+  done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
+  fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
+  skip ADDR "reason"        marks a row `skip`
+Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
+import csv, json, os, re, subprocess, sys
+OFF = 0xFFF00
+PY = sys.executable
+def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
+def make(*a): return sh(['make', '-s', *a])
+def rows():
+    L = open('docs/QUEUE.md').read().split('\n'); out = []
+    for i, l in enumerate(L):
+        c = [x.strip() for x in l.split('|')]
+        if len(c) > 9 and c[2].startswith('0x'): out.append((i, c))
+    return L, out
+def setrow(addr, status, note):
+    L, R = rows()
+    for i, c in R:
+        if int(c[2], 16) == addr:
+            c[8], c[9] = status, note.replace('|', '/')
+            L[i] = '| ' + ' | '.join(c[1:10]) + ' |'; open('docs/QUEUE.md', 'w').write('\n'.join(L)); return
+    sys.exit('address not in queue')
+def starts():
+    lab = json.load(open('build/labels.json')); return sorted(int(k, 16) for k in lab)
+def unit_end(a):
+    return next(s for s in starts() if s > a and s % 16 == 0)
+def cfile_rows():
+    return [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t')]
+def uname(addr):
+    for l in open('config/symbol_addrs.txt'):
+        m = re.match(r'(\w+) = 0x0*%X;' % addr, l)
+        if m: return m.group(1)
+    return 'FUN_%08x' % addr
+def info(addr):
+    sz = unit_end(addr) - addr
+    print('function %s at 0x%x, %d bytes (unit range 0x%x-0x%x)' % (uname(addr), addr, sz, addr, addr + sz))
+    L, R = rows()
+    for _, c in R:
+        if int(c[2], 16) == addr: print('queue:', ' | '.join(c[1:10]))
+    print(sh([PY, '-I', 'scripts/dis.py', hex(addr), hex(sz)]).stdout.split('>:\n', 1)[-1])
+    # game callers
+    import struct
+    elf = open('analysis/work/SLPS_256.60', 'rb').read(); callers = []
+    for p in range(0x100000, 0x358400, 4):
+        w = struct.unpack_from('<I', elf, p - OFF)[0]
+        if w >> 26 in (2, 3) and (w & 0x3FFFFFF) << 2 == addr: callers.append(p)
+    A = starts(); print('callers:', ', '.join('%s+0x%x' % (uname(max(a for a in A if a <= p)), p - max(a for a in A if a <= p)) for p in callers) or 'none (maybe via function pointer / scene table)')
+    print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
+cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+if cmd == 'next':
+    L, R = rows()
+    c = next((c for _, c in R if c[8] == 'todo'), None)
+    if not c: sys.exit('queue empty')
+    info(int(c[2], 16))
+elif cmd == 'info': info(int(sys.argv[2], 0))
+elif cmd == 'start':
+    addr = int(sys.argv[2], 0); name = uname(addr).lower(); end = unit_end(addr)
+    ro = sys.argv[sys.argv.index('--rodata') + 1:sys.argv.index('--rodata') + 3] if '--rodata' in sys.argv else []
+    if any(r[0] == name for r in cfile_rows()): sys.exit('unit exists')
+    with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
+    p = 'src/%s.c' % name
+    if not os.path.exists(p):
+        open(p, 'w').write('#include "symbols.h"\n\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (uname(addr), addr, end - addr, uname(addr)))
+    r = make('split'); print(r.stdout[-300:], r.stderr[-600:]); print('unit', name, 'created:', p)
+elif cmd == 'check':
+    u = sys.argv[2]
+    if not os.path.exists('build/split.stamp') or max(os.path.getmtime(f) for f in ('config/cfiles.tsv', 'calib/symbols.tsv')) > os.path.getmtime('build/split.stamp'):
+        r = make('split'); 
+        if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); sys.exit('split failed')
+    r = make('all')
+    if r.returncode: print('BUILD FAILED\n', (r.stdout + r.stderr)[-2500:]); sys.exit(1)
+    v = sh(['make', '-s', 'verify']); print(v.stdout.strip().split('\n')[-1])
+    r = sh([PY, '-I', 'scripts/gen_target_objs.py']); 
+    if r.returncode: print(r.stdout[-600:], r.stderr[-600:])
+    d = sh(['tools/bin/objdiff-cli', 'diff', '-1', 'build/target/%s.o' % u, '-2', 'build/src/%s.c.o' % u, '-o', '-', '--format', 'json'])
+    if d.returncode: print(d.stderr[-800:]); sys.exit(1)
+    j = json.loads(d.stdout); L = {s['name']: s for s in j['left']['symbols'] if s.get('kind') == 'SYMBOL_FUNCTION'}; Rt = {s['name']: s for s in j['right']['symbols'] if s.get('kind') == 'SYMBOL_FUNCTION'}
+    for n, s in L.items():
+        m = Rt.get(n, {}).get('match_percent')
+        print('%-18s match %s%%  (target %s bytes, ours %s bytes)' % (n, '%.1f' % s.get('match_percent', 0) if m is not None else 'MISSING in C', s.get('size'), Rt.get(n, {}).get('size')))
+        if m == 100.0 and s.get('match_percent') == 100.0: continue
+        li, ri = s.get('instructions', []), Rt.get(n, {}).get('instructions', [])
+        fmt = lambda i: ('%s %s' % (i['instruction'].get('formatted', '?'), ('[' + i.get('diff_kind', '') + ']') if i.get('diff_kind') else '')).strip()
+        for k in range(max(len(li), len(ri))):
+            a = fmt(li[k]) if k < len(li) else ''; b = fmt(ri[k]) if k < len(ri) else ''
+            if a != b or 'DIFF' in a + b: print('  %3d  target: %-34s ours: %s' % (k, a, b))
+    sys.exit(0 if v.returncode == 0 else 2)
+elif cmd == 'done':
+    u = sys.argv[2]
+    v = sh(['make', '-s', 'verify'])
+    if v.returncode: sys.exit('make verify FAILED: image is not byte-identical, not marking matched\n' + v.stdout[-300:])
+    row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
+    pr = sh([PY, '-I', 'scripts/progress.py']); print(pr.stdout.strip().split('\n')[0])
+    setrow(addr, 'matched', 'src/%s.c' % u); print('queue updated; commit: match: %s (0x%X)' % (uname(addr), addr))
+elif cmd == 'fail':
+    u, why = sys.argv[2], sys.argv[3]
+    row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
+    os.makedirs('nonmatching', exist_ok=True)
+    open('nonmatching/%s.c' % u, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why + open('src/%s.c' % u).read()); os.remove('src/%s.c' % u)
+    open('config/cfiles.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u))
+    r = make('split'); print(r.stderr[-400:])
+    r = make('all'); print(r.stderr[-400:]); print(sh(['make', '-s', 'verify']).stdout.strip().split('\n')[-1])
+    setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
+elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
+else: print(__doc__)

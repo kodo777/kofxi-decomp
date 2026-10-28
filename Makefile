@@ -59,11 +59,12 @@ classify: build/labels.json
 config/splat.yaml: config/splat.base.yaml config/cfiles.tsv build/labels.json scripts/gen_splat_yaml.py
 	python3 -I scripts/gen_splat_yaml.py
 
-split: build/fp.tsv config/splat.yaml
+split: build/fp.tsv config/splat.yaml calib/symbols.tsv
 	python3 -I scripts/gen_symbol_addrs.py
 	rm -f build/fix_asm_report.txt
 	$(PY) -m splat split config/splat.yaml
 	python3 -I scripts/fix_asm.py assemble
+	touch build/split.stamp
 
 # game-code progress: matched functions/bytes of the ~2,750 game functions (needs build/slps.bin, so it builds first)
 progress: build/slps.bin build/labels.json
