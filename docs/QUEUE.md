@@ -21,7 +21,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 10 | 0x17b6b0 | FUN_0017b6b0 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
 | 11 | 0x306d50 | FUN_00306d50 | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
 | 12 | 0x306ec0 | FUN_00306ec0 | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
-| 13 | 0x32faf0 | FUN_0032faf0 | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | todo |  |
+| 13 | 0x32faf0 | FUN_0032faf0 | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | matched | src/fun_0032faf0.c |
 | 14 | 0x32fba0 | FUN_0032fba0 | 160 | scene | calls5 | 0014cc60 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
 | 15 | 0x32fc40 | FUN_0032fc40 | 144 | scene | calls6 | 0014cc60 00156380 setSceneId 001a0910 00301ae0 00301fd0 | matched | src/fun_0032fc40.c |
 | 16 | 0x353fc0 | FUN_00353fc0 | 240 | scene | calls12 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |

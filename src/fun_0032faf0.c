@@ -1,0 +1,29 @@
+#include "symbols.h"
+
+/* scene 0x202 init, variant A' (FUN_0032faf0, 176 bytes) */
+extern void FUN_0014cc60(void);
+extern void FUN_0014e3f0(int, int);
+extern void FUN_0014bc30(int);
+extern void FUN_00301fd0(void);
+extern void FUN_00301ae0(int, int);
+extern void FUN_003303d0(void);
+
+void FUN_0032faf0(void)
+{
+    g_9e9780 = 0;
+    g_1dde820 = 0;
+    g_1dde800 = 0;
+    g_1dde7f8 = 0;
+    g_1dde808 = 0;
+    g_1dde818 = 0;
+    g_1dde7e8 = 0;
+    g_1dde7d8 = 8;
+    setSceneId(0x202);
+    FUN_00156380((int)FUN_003303d0);
+    FUN_0014cc60();
+    FUN_0014e3f0(294, 0);
+    FUN_00301fd0();
+    FUN_00301ae0(0, 6);
+    FUN_00301ae0(0, 9);
+    FUN_0014bc30(1);
+}
