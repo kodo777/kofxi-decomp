@@ -1,0 +1,53 @@
+# Tools
+
+Downloaded 2026-10-28 with the user's permission. Binaries live in `tools/` (git-ignored).
+
+## wibo
+- decompals/wibo 1.2.0, `wibo-i686` (Linux i686 static): https://github.com/decompals/wibo/releases/download/1.2.0/wibo-i686
+- sha256 `2575d3b0a2f408b2c2b0850db56f1af5d005a138394a6774eba77b6708ecc304`, installed as `tools/bin/wibo`.
+- No missing-DLL failures with any compiler below; `wibo_dlls`/msvcrt was not fetched.
+
+## Python venv
+- `.venv`: rabbitizer 1.16.2, spimdisasm 1.42.4 (not used yet).
+- Disassembler: `mips64-linux-gnu-objdump -EL -m mips:5900` (system binutils), wrapped by `scripts/dis.py`.
+
+## CodeWarrior PS2 compilers
+Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of the downloaded file; the version is what the compiler prints.
+
+| id | URL | compiler exe | reported version | archive sha256 |
+|---|---|---|---|---|
+| mwcps2-2.3-991202 | https://github.com/decompme/compilers/releases/download/compilers/ps2_compilers.tar.xz | mwccmips.exe | 2.3 | `f337a65a4fbab5cf0e335efe266dcbc7cf69b19c665c6b3a8924736df151a02a` |
+| mwcps2-2.3.3-000906 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.3.3-000906.tar.gz | mwccps2.exe | 2.3.3 () | `c2a4e463f8f7b324350d6bfb26d6daed83f4d5cb46df8b20dcfec8617b22ad5d` |
+| mwcps2-2.4-001213 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz | mwccps2.exe | 2.4 (Engineering Build 0017) | `0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e` |
+| mwcps2-3.0-011126 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0-011126.tar.gz | mwccps2.exe | 3.0 | `b83fef398fd765aaeb48576dae0fa0751bf9c1496036d0d878e7a2a0e71c2a7f` |
+| mwcps2-3.0.1-020123 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz | mwccps2.exe | 3.0.1 | `72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c` |
+| mwcps2-3.0.3-020716 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.3-020716.tar.gz | mwccps2.exe | 3.0.3 | `63f89baae691403294724178efbcfc9e1b9ac48151536b6a321b17eb8f9970e5` |
+| mwcps2-3.0b22-020926 | https://github.com/decompme/compilers/releases/download/compilers/ps2_compilers.tar.xz | mwccps2.exe | 3.0 build 22 | `f337a65a4fbab5cf0e335efe266dcbc7cf69b19c665c6b3a8924736df151a02a` |
+| mwcps2-3.0b38-030307 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz | mwccps2.exe | 3.0 build 38 | `db3d0606c77d4335d2ad884a1285a4bc3b9e68cdd6161dd46d6e2a2cd3313276` |
+| mwcps2-3.0b50-030527 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b50-030527.tar.gz | mwccps2.exe | 3.0 build 50 | `74afc8c7cc13d129d3da205ebaed749a3f5eb789a321c7a669709f11d3d7c653` |
+| mwcps2-3.0b52-030722 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b52-030722.tar.gz | mwccps2.exe | 3.0 build 52 | `5c2f5f96c0a360cc6d4fc866226768f7ab9b290777bcd5cadeeba030b1d596a5` |
+| mwcps2-3.0.1b44-030325 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b44-030325.tar.gz | mwccps2.exe | 3.0.1 build 44 | `90d99e3e6272369215b317548fe2626694aa1ead57cec0251f7343d266d9b0ed` |
+| mwcps2-3.0.1b51-030512 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b51-030512.tar.gz | mwccps2.exe | 3.0.1 build 51 | `985fce55737848ce46c145cd357df247a3cd12d1c944d8cc325cfe46cde5a124` |
+| mwcps2-3.0.1b74-030811 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b74-030811.tar.gz | mwccps2.exe | 3.0.1 build 74 | `5c14bea69f68cf46498a4eab3e18ea89aff289e6e12c613c55ff2d05b06dd23c` |
+| mwcps2-3.0.1b75-030916 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b75-030916.tar.gz | mwccps2.exe | 3.0.1 build 75 | `f665dc6ce76f3551097a87cd1c36672d93cd23b10021ca412fbd23d38e3444d8` |
+| mwcps2-3.0.1b87-031208 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b87-031208.tar.gz | mwccps2.exe | 3.0.1 build 87 | `3718581319518c9a3cece4ded2951a5e7828123c069c9bbc4d854e8b1c46b718` |
+| mwcps2-3.0.1b95-040309 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b95-040309.tar.gz | mwccps2.exe | 3.0.1 build 95 | `6f9357a1e74b48e43466c8bcb7af9b1b3d69fa870eb9b37269708cd579351bbc` |
+| mwcps2-3.0.1b103-040528 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b103-040528.tar.gz | mwccps2.exe | 3.0.1 build 103 | `a6db36760445e18da840bda70f3e7b97dc563ba421d13651c121e8867013c0c9` |
+| mwcps2-3.0.1b119-040914 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b119-040914.tar.gz | mwccps2.exe | 3.0.1 build 119 | `5c6984d5d52f21b62b6bc9161749bde7bb14e136fbee41f0f4df7fcee7b06c13` |
+| mwcps2-3.0.1b145-050209 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b145-050209.tar.gz | mwccps2.exe | 3.0.1 build 145 | `d021f7d02ab63da770c13dc246637276141321ca08221ee2333a7acadf82482b` |
+| mwcps2-3.0.1b151-050317 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b151-050317.tar.gz | mwccps2.exe | 3.0.1 build 151 | `5050a211954f0828cf1c0f56333943407d20f7e85bc68b23e3c539bb5d8ee947` |
+| mwcps2-3.0.1b198-051011 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b198-051011.tar.gz | mwccps2.exe | 3.0.1 build 198 | `436af8060249e7ea0aa2dfa98a86b4667ee3716b3384cca577c52c5b68e4934a` |
+| mwcps2-3.0.1b205-051227 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b205-051227.tar.gz | mwccps2.exe | 3.0.1 build 205 | `456cdfc1894f20bcaecc627ff674222888f093c3ec37c91e4f0fe6baae3b5a9d` |
+| mwcps2-3.0.1b210-060308 | https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b210-060308.tar.gz | mwccps2.exe | 3.0.1 build 210 | `456746b70862a744a0be75585a4e163a142111843661cbb7e483230dd85502c5` |
+
+`mwcps2-2.3-991202` and `mwcps2-3.0b22-020926` share `ps2_compilers.tar.xz` (sha256 `f337a65a4fbab5cf0e335efe266dcbc7cf69b19c665c6b3a8924736df151a02a`) in values.yaml. The same archive holds three more mwcps2 builds, extracted as well:
+
+| id | compiler exe | reported version |
+|---|---|---|
+| mwcps2-3.0b22-011126 | mwccps2.exe | 3.0 |
+| mwcps2-3.0b22-020123 | mwccps2.exe | 3.0.1 |
+| mwcps2-3.0b22-020716 | mwccps2.exe | 3.0.3 |
+
+## mwccgap
+- https://github.com/mkst/mwccgap, shallow clone of commit `147598b36b198f267e80adbe04dd5804d070dbb3` (2026-06-21, "fix alignment calculation from sh_addralign (#42)") in `tools/mwccgap/` (git-ignored).
+- Cloned because you asked me to prove the PS2 round-trip. I read all of its Python source before running it (it compiles, assembles and rewrites ELF objects; no network access). Wrapper: `scripts/gap.sh`.

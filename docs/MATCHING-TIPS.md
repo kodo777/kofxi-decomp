@@ -1,0 +1,36 @@
+# Matching tips (CodeWarrior PS2 3.0.1 b198, `-O4,p -sdatathreshold 0`)
+
+Lessons from the calibration functions. Add to this as we learn. Each item names the function where it showed up.
+
+## Flags and environment
+- **Globals use `lui`+offset, so always pass `-sdatathreshold 0`.** The default puts small globals in `.sbss/.sdata` addressed through `$gp`; the original binary never does that for the game's globals. (setSceneId)
+- **Don't trust `.comment`** ("MW MIPS C Compiler 2.4.1.01"). The real compiler is a 3.0.1 build; with the calibration set only b198/b205 match. (docs/CALIBRATION.md)
+- **`,p` is required**: `-O4` and `-O3` without `,p` give different instruction counts on any function with a loop, a switch or float code. `-O3,p` == `-O4,p` on every function tried.
+- Run wibo with absolute paths. `MWCIncludes` warning is harmless.
+- `-O4,p` compiles `extern` globals to separate `lui`s per access; don't try to CSE them in source.
+
+## Reading Ghidra output
+- **Ghidra's statement order isn't reliable.** setSceneId shows `prev = cur; g_9bd9d0 = 0; cur = arg` but the source that compiles to the original is `prev = cur; cur = arg; g_9bd9d0 = 0` (the scheduler moves the byte store). Try permutations of independent stores before changing anything else.
+- Ghidra's types for globals are often wrong: `uRam004155c0 = 0` was a byte store (`sb`), `sRam009bdaa8` an unsigned halfword (`lhu`), `uRam0092f340` in a switch is a **signed char** (`lb`). Check the load/store opcode in the disassembly.
+- A `puVar[0x75]` on an `undefined2 *` is a byte offset 0xEA; Ghidra's pointer arithmetic is in element units. Keep the same element type (`unsigned short *`) in source and it compiles to the same addressing. Using `char *` + byte offsets made the compiler CSE the address (`addiu s0,s1,234`) and changed registers. (FUN_00163500)
+- Ghidra printed float constants as doubles (`0.001`, `11.8`) and as integers (`2.52234e-43` = the int 180). Look at the instruction: `lui`+`ori`+`mtc1`/`sw` of the raw bits means a float literal, `li`+`sw` an int. (FUN_001541c0)
+- Local arrays that Ghidra shows as `aiStack_20[0] = DAT_...; ...` are initialised from a rodata template through `lwc1/swc1` word copies. Write a normal initialised array: `int tbl[5] = { 0, 2, 1, 4, 3 };`. Read the values from the ELF. (FUN_0031ff10)
+- Ghidra can't recover jump tables ("Treating indirect jump as call"); when it can, it prints a `switch` with the right cases. Use it as a guide, then confirm the case count (`sltiu at,v0,11`).
+
+## Control-flow idioms
+- **CodeWarrior does emit branch-likely** (`bnel`, `beqzl`, `bltzl`) at `-O4,p`, so branch-likely is not a library fingerprint. The delay-slot nop ratio is. (FUN_0031ff10, FUN_0014d580)
+- Early `return` inside a loop became `result variable + break` in the original: `int r = 0; do { if (x == tbl[i]) { r = i; break; } i++; } while (i < 5); return r;` produced the `move v0,zero` before the loop and `move v0,a2` at the exit. A `return i;` in the loop gives different code. (FUN_0031ff10)
+- Loops: `for` and `do/while` compile the same; a `do { } while (i < N)` with an index is what matched. Pointer-increment forms needed more instructions. (FUN_0031ff10)
+- Nested `if/else` chains that return constants: whether the source uses `r = ... ; break;` or direct `return` changes the layout. In `FUN_0014d580`, case 1 matched with `if (*p >= 0 && *p < 0x422) r = 1; else r = 2;` and case 4 with `if (*p < 0x189) r = 3; else r = (*p < 0x506) ? 2 : 1;` (a plain else-if chain did not). Try `&&` merges and a ternary for the tail.
+- If-body order follows the branch polarity: the original had `if ((int)(rand*5.0f) & 1) spd = 2.6f; else spd = 11.8f;`, written the other way round it compiles to the inverse branch. Read the first branch after the test and put that case last. (FUN_001541c0)
+- Struct-with-array fields: `Emitter { Part parts[100]; int a, b; }` with a `Part *p = e->parts; ... p++;` loop gave the exact pointer-increment loop. (FUN_001541c0)
+- Float to `unsigned char`: `(unsigned char)(x * 3.0f)` generates the `c.le.s` / `bc1tl` / `sub.s` 2^31 handling; `(unsigned char)(int)(...)` would not. (FUN_001541c0)
+- `x * 2.0f + 0.5f` generates `adda.s` + `madd.s`; no special source needed. (FUN_001541c0)
+- Declaration order decides register allocation of saved registers: swapping `unsigned short *d, *s;` to `*s, *d;` swapped `s0`/`s1`. (FUN_00163500)
+- Signed vs unsigned halfword copies: `lh` vs `lhu` follows the C type, so copy via `short *` when the original loads signed. (FUN_00163500)
+
+## Tools
+- `scripts/cmp.py SYMBOL BUILD "FLAGS"` shows a unified diff of the normalised instruction text (relocation operands shown as `X`). `jal 0 X` vs `jal X` lines are only the relocation display.
+- `scripts/calibrate.py` for the whole build x flags sweep, `scripts/linkcheck.py` for an unmasked check against the original with relocations resolved.
+- **mwccgap pitfalls**: argument order is `c_file o_file` (swapped, it deletes your source); it blocks if stdin is not a tty; the assembler must be `-march=r5900 -mabi=eabi` and registers numeric (see docs/BUILD-DESIGN.md).
+- `python3 -I` ignores the script directory, so mwccgap (which imports from its own folder) must be run without `-I`.

@@ -1,0 +1,21 @@
+# CLAUDE.md rules: never commit the ELF, ISO, extracted assets or generated asm/bin
+analysis
+*.elf
+*.iso
+SLPS_256.60*
+build/
+out/
+*.o
+*.bin
+*.s
+tools/compilers/*
+!tools/compilers/.gitkeep
+tools/wibo*
+__pycache__/
+.venv/
+tools/dl/
+tools/bin/
+tools/mwccgap/
+calib/gap/asm/
+calib/gap/mix_*.c
+calib/gap/mixpure.c

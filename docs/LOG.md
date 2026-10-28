@@ -1,0 +1,31 @@
+# Progress log
+
+## 2026-10-28 — Phase 1 (calibration planning)
+- Created docs/INVENTORY.md, scripts/inventory.py, scripts/calibrate.py, .gitignore (analysis/, ELF/ISO, build output, tools/compilers/* ignored).
+- Finding: the library strings show `GCC2096 SCE3020`. Sony/CRI/OpenSSL code is probably GCC-built, so only game code is a CW candidate. This needs verification from the instructions.
+- Decision: SSL/crypto/network ranges are classified only. They are excluded from calibration per CLAUDE.md unless the user asks.
+- Blockers: no MIPS disassembler and no wibo on the host; compilers not yet in tools/compilers/. Nothing has been compiled or compared. No match has been claimed.
+
+## 2026-10-28 — Phase 1b (compilers, calibration, estimate)
+- Downloaded wibo 1.2.0 (i686) and all 23 `mwcps2-*` builds from decompme/compilers `values.yaml` plus 3 extra mwcps2 builds that share `ps2_compilers.tar.xz` (26 total). Details, versions and sha256 in docs/TOOLS.md. No missing-DLL failures.
+- Created `.venv` with rabbitizer and spimdisasm (not used yet). Disassembly is done with `mips64-linux-gnu-objdump -EL -m mips:5900` via `scripts/dis.py`.
+- Calibration sweep: 26 builds x 15 opt levels x 3 functions (`calib/`, `scripts/calibrate.py`). Result: 3.0.1 builds b119, b145, b151, b198, b205 match all three at -O3/-O4 (relocations masked); everything else fails. `.comment` 2.4.1.01 is not the compiler. Two sub-groups {119,145,151} and {198,205} differ on a richer probe. See docs/CALIBRATION.md. Needs `-sdatathreshold 0`.
+- Learned: Ghidra's statement order for `setSceneId` is not source order (store scheduling).
+- Inventory improved with codegen fingerprint + HMM + call graph. Estimate about 3,000 game functions (range 2.7k-3.5k), about 0.9 MB. See docs/INVENTORY.md (Update 2).
+- docs/BUILD-DESIGN.md: mwccgap verified from its README (PSP-oriented, PS2 unconfirmed); metrowrap unverified.
+- Nothing committed. No claim of byte-identical matching beyond the object-level, relocation-masked comparison of three functions.
+
+## 2026-10-28 — Auto-commit setup
+- CLAUDE.md: added the auto-commit rule (commit after verified milestones, specific paths only, `wip:` label for unverified work, never push).
+- .claude/settings.json: `git add` and `git commit` are allowed without prompting. `git push`, reset, rebase, `--amend`, `--no-verify`, clean, restore and similar still prompt (`ask`).
+- scripts/hooks/pre-commit (symlinked into .git/hooks): rejects the ELF/ISO, anything under analysis/ or tools/compilers/ (except .gitkeep), `*.s`/`*.bin`/`*.asm`, build/out, and any staged file whose content starts with the ELF magic. Tested against synthetic staged files; it rejects all of them and passes a clean commit.
+- First commit made with the work so far. Still no byte-identical match claimed.
+
+## 2026-10-28 — Phase 1c (second calibration round, mwccgap)
+- Added 4 calibration functions (calib/): FUN_0031ff10 (array init + search loop), FUN_0014d580 (switch + jump table), FUN_001541c0 (FP loop), FUN_00163500 (struct copies). All four now match under b198 `-O4,p` after source iteration (tips in docs/MATCHING-TIPS.md).
+- Full sweep (26 builds x 15 opts x 7 functions): only 3.0.1 b198 and b205, at `-O3,p` / `-O4,p`, match all seven. b119/b145/b151 are out (they matched the first three but not the new ones).
+- Decision: equivalence group {b198, b205} x {-O3,p, -O4,p}. Default = mwcps2-3.0.1b198-051011 with `-O4,p -sdatathreshold 0 -lang c`. Revisit only if a later function separates them.
+- mwccgap cloned (commit 147598b) and proven on PS2: five asm/C mixes of three functions give objects identical to plain C, and an unmasked "ideal link" against the ELF passes. Needed `-mabi=eabi`, numeric registers, `objdump -M no-aliases`. Pitfalls recorded (swapped arg order deletes the source; reads stdin).
+- socom2-decomp README read (first 200 KB of 228 KB): per-function scoring, no INCLUDE_ASM seen. Comparison in docs/BUILD-DESIGN.md. Recommendation: per-function scoring while matching, mwccgap for the final link.
+- Open: jump-table/rodata asm, whole-image link, splat segments. The game-pocket and 544-function reviews are deferred until the splat segments are defined (user decision).
+- Committed: scripts, docs, calib sources, .gitignore. CLAUDE.md left untracked (user file).
