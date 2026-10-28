@@ -75,3 +75,4 @@
 - scene_Id202_B (0x306EC0) matched: variant of scene_Id202_A; picks next scene via g_9e9718 / FUN_002fd280.
 - scene_CharaSelect (0x130EE0) matched first try; scene setup, sets id 0x301, next=scene_LeaderSelect, task 0x131170 (name s_3dc4e0).
 - scene_LeaderSelect (0x134850) matched first try: sets scene 0x302, skips to scene_GamePlay if FUN_001347f0() nonzero.
+- scene_GamDemo (0x328E10) matched: sets scene 0x306, creates task 0x328F50 (name s_4043d0), next scene 0x328EB0; globals 0x1DCF058/0x1DCF060 cleared.
