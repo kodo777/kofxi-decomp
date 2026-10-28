@@ -21,6 +21,15 @@ extern unsigned short g_9bb690;       /* 0x9BB690 */
 extern SceneFn        g_92f78c;       /* set by scene_setNext */
 extern int            g_92f788;       /* set by FUN_00156380 */
 
+/* scene 0x202 state block (bss 0x1DDE7D8..0x1DDE820) */
+extern int            g_1dde7d8;
+extern int            g_1dde7e8;
+extern int            g_1dde7f8;
+extern int            g_1dde800;
+extern int            g_1dde808;
+extern unsigned char  g_1dde818;
+extern unsigned char  g_1dde820;
+
 void setSceneId(unsigned short id);   /* 0x1A0530 */
 int  scene_setNext(SceneFn fn);        /* 0x156340: stores the next-scene callback in g_92f78c, returns 1 */
 int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, returns 1 */
