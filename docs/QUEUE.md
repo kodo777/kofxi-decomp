@@ -11,7 +11,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 |---|---|---|---|---|---|---|---|---|
 | 1 | 0x163b80 | FUN_00163b80 | 80 | scene | calls5 | 0014d1f0 00155a10 scene_change scene_setNext setSceneId | matched | src/fun_00163b80.c |
 | 2 | 0x1a0660 | FUN_001a0660 | 96 | scene | calls5 | 0014d1f0 00155a10 scene_change setSceneId 0031e7f0 | matched | src/fun_001a0660.c |
-| 3 | 0x1a0700 | FUN_001a0700 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | todo |  |
+| 3 | 0x1a0700 | FUN_001a0700 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | matched | src/fun_001a0700.c |
 | 4 | 0x329670 | FUN_00329670 | 240 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | done before the queue existed |
 | 5 | 0x17bb20 | FUN_0017bb20 | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | todo |  |
 | 6 | 0x30d6c0 | FUN_0030d6c0 | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | todo |  |
