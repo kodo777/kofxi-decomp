@@ -1,9 +1,23 @@
 #!/bin/sh
-# usage: scripts/gap.sh BUILD_ID OUT.o IN.c [extra mwcc flags...]   (defaults: -O4,p)
-# mwccgap with the PS2 Metrowerks compiler through wibo, GNU as for r5900.
-B=$1; O=$(realpath -m "$2"); I=$(realpath "$3"); shift 3
-[ $# -eq 0 ] && set -- -O4,p
+# Safe wrapper around mwccgap (tools/mwccgap) for the PS2 Metrowerks compiler through wibo.
+#   usage: scripts/gap.sh BUILD_ID IN.c OUT.o [extra mwcc flags...]      (default flags: -O4,p; BUILD_ID defaults via $MWCC_BUILD)
+# mwccgap's own order is `c_file o_file`; given the two swapped it deletes the C file and it blocks reading stdin when stdin is
+# not a tty. This wrapper therefore: requires IN to be an existing *.c, refuses an OUT that ends in .c/.h/.s/.S/.asm or equals IN,
+# refuses an existing OUT that is not an ELF object, redirects stdin from /dev/null, and bounds the run with timeout(1).
+set -eu
+die() { echo "gap.sh: $*" >&2; exit 2; }
+[ $# -ge 3 ] || die "usage: gap.sh BUILD_ID IN.c OUT.o [mwcc flags...]"
+B=$1; IN=$2; OUT=$3; shift 3
+case "$IN" in *.c) ;; *) die "input must be a .c file (got '$IN'); argument order is BUILD IN.c OUT.o";; esac
+case "$OUT" in *.c|*.h|*.s|*.S|*.asm|*.inc|*.py|*.sh|*.yaml|*.md) die "output '$OUT' looks like a source file; argument order is BUILD IN.c OUT.o";; esac
+[ -f "$IN" ] || die "no such input file: $IN"
 R=$(cd "$(dirname "$0")/.." && pwd)
-exec python3 "$R/tools/mwccgap/mwccgap.py" "$I" "$O" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
-  --use-wibo --wibo-path "$R/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi eabi --as-flags -G0 \
-  --macro-inc-path "$R/calib/gap/macro.inc" --asm-dir-prefix "$R/calib/gap" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
+INA=$(realpath "$IN"); OUTA=$(realpath -m "$OUT")
+[ "$INA" != "$OUTA" ] || die "input and output are the same file"
+[ -f "$R/tools/compilers/$B/mwccps2.exe" ] || die "unknown compiler build '$B' (tools/compilers/$B/mwccps2.exe)"
+if [ -e "$OUTA" ] && [ "$(head -c 4 "$OUTA" | od -An -c | tr -d ' ')" != '177ELF' ]; then die "'$OUT' exists and is not an ELF object; refusing to overwrite"; fi
+[ $# -eq 0 ] && set -- -O4,p
+mkdir -p "$(dirname "$OUTA")"
+exec timeout "${GAP_TIMEOUT:-300}" python3 "$R/tools/mwccgap/mwccgap.py" "$INA" "$OUTA" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
+  --use-wibo --wibo-path "$R/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
+  --macro-inc-path "$R/calib/gap/macro.inc" --asm-dir-prefix "$R" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null

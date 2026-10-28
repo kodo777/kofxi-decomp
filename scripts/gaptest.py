@@ -29,7 +29,7 @@ def body(name):
 def build(tag, asm):
     parts = [DECL]
     for n in ('setSceneId', 'FUN_00130000', 'FUN_00329670'):
-        parts.append('INCLUDE_ASM("asm", %s);\n' % n if n in asm else body(n))
+        parts.append('INCLUDE_ASM("calib/gap/asm", %s);\n' % n if n in asm else body(n))
     return ''.join(parts)
 CASES = {'a': {'setSceneId'}, 'b': {'FUN_00329670'}, 'c': {'setSceneId', 'FUN_00329670'}, 'd': {'FUN_00130000'}, 'e': {'setSceneId', 'FUN_00130000', 'FUN_00329670'}}
 rc = 0
@@ -41,9 +41,9 @@ for tag, asm in CASES.items():
     go, po = 'build/gap/mix_%s.o' % tag, 'build/gap/mixpure.o'
     for p in (go, po):
         if os.path.exists(p): os.remove(p)
-    r = subprocess.run(['scripts/gap.sh', B, go, gp] + FL.split(), capture_output=True, text=True)
+    r = subprocess.run(['scripts/gap.sh', B, gp, go] + FL.split(), capture_output=True, text=True)
     if not os.path.exists(go): print(tag, 'mwccgap FAILED', r.stderr[-900:]); rc = 1; continue
-    rp = subprocess.run(['scripts/gap.sh', B, po, pp] + FL.split(), capture_output=True, text=True)   # no INCLUDE_ASM -> plain compile
+    rp = subprocess.run(['scripts/gap.sh', B, pp, po] + FL.split(), capture_output=True, text=True)   # no INCLUDE_ASM -> plain compile
     if not os.path.exists(po): print(tag, 'plain-C compile FAILED', rp.stderr[-600:]); rc = 1; continue
     c1 = subprocess.run([sys.executable, '-I', 'scripts/objcmp.py', po, go], capture_output=True, text=True)
     c2 = subprocess.run([sys.executable, '-I', 'scripts/linkcheck.py', go], capture_output=True, text=True)
@@ -56,11 +56,11 @@ for tag, asm in CASES.items():
 sw = open('calib/FUN_0014d580.c').read()
 swbody = sw[sw.index('int FUN_0014d580'):]
 for tag, asm in (('sw-asm', True), ('sw-c', False)):
-    src = '#include "include_asm.h"\nextern signed char g_92f340;\n' + ('INCLUDE_ASM("asm", FUN_0014d580);\n' if asm else swbody)
+    src = '#include "include_asm.h"\nextern signed char g_92f340;\n' + ('INCLUDE_ASM("calib/gap/asm", FUN_0014d580);\n' if asm else swbody)
     sp, so = 'calib/gap/%s.c' % tag.replace('-', '_'), 'build/gap/%s.o' % tag
     open(sp, 'w').write(src)
     if os.path.exists(so): os.remove(so)
-    r = subprocess.run(['scripts/gap.sh', B, so, sp] + FL.split(), capture_output=True, text=True)
+    r = subprocess.run(['scripts/gap.sh', B, sp, so] + FL.split(), capture_output=True, text=True)
     if not os.path.exists(so): print(tag, 'FAILED', r.stderr[-900:]); rc = 1; continue
     c2 = subprocess.run([sys.executable, '-I', 'scripts/linkcheck.py', so, '--rodata', '0x3dcf90'], capture_output=True, text=True)
     print('case %-7s ideal link vs original (function + jump table): %s' % (tag, 'ALL MATCH' if c2.returncode == 0 else 'FAIL'))
