@@ -1,0 +1,14 @@
+# Unattended matching (`claude -p`)
+
+`claude -p` cannot answer permission prompts. The project allows only `git add *` / `git commit *` in `.claude/settings.json`; the skill's `allowed-tools`
+frontmatter did **not** grant the other commands in the headless test (first run: blocked at `python3 -I scripts/fn.py next`).
+The test that worked passed the commands on the command line:
+
+    claude -p "/match-function" --permission-mode acceptEdits --max-turns 60 \
+      --allowedTools "Bash(python3 -I scripts/fn.py *)" "Bash(python3 -I scripts/dis.py *)" "Bash(make *)" \
+      "Bash(git add *)" "Bash(git commit *)" "Bash(git status*)" "Bash(grep *)" "Bash(ls *)"
+
+(`--permission-mode acceptEdits` lets it Edit/Write files in the repo. No `cd`, no downloads, no destructive git, no push.)
+To make plain `claude -p` and interactive runs prompt-free, the same patterns can be added to the `allow` list of `.claude/settings.json` (left to the owner of that file).
+
+Headless test result: `FUN_001a0660` (scene 5 init) matched on the first attempt, commit 06822ab, verified independently afterwards (`make verify` MATCH, progress 8/2751).
