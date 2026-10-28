@@ -55,3 +55,15 @@ Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of t
 ## splat
 - `splat64[mips]` 0.50.1 in `.venv` (pulls spimdisasm 1.42.4, rabbitizer 1.16.2, n64img, crunch64, ...). Installed 2026-10-28 for the skeleton step you asked for. Compiler setting `MWCCPS2`, platform `ps2` (EABI64 in spimdisasm).
 - GNU as/ld/objcopy: binutils `mips64-linux-gnu-*` (system). Assembler flags `-EL -march=r5900 -mabi=o64 -G0`; link with `-m elf32ltsmip --no-check-sections`.
+
+## objdiff-cli 3.8.3 (downloaded with the user's permission, 2026-10-29)
+- URL: https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64
+- sha256: e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008
+- Installed at `tools/bin/objdiff-cli` (gitignored; copy kept in `tools/dl/objdiff/`).
+- Usage: `tools/bin/objdiff-cli diff -1 build/target/<unit>.o -2 build/src/<unit>.c.o -o - --format json <symbol>`
+  (one-shot JSON; per-symbol `match_percent`, per-instruction `formatted`/`diff_kind`).
+- Validation of `objdiff.json` and the target objects: both ends of `chara_switch` read 100% on `FUN_0014d580`.
+- R5900: a hand-assembled object with `lq sq pnor mfhi1 madd(3-op) mult(3-op) paddw mtsa div1` was
+  decoded identically to `mips64-linux-gnu-objdump -m mips:5900`. R5900 MMI/128-bit ops are supported.
+- Known cosmetic diff: `.rodata` of `chara_switch` shows 97.7% because the target object includes the 4 bytes
+  of alignment padding after the 44-byte jump table (splat segments are 16-aligned). Functions are unaffected.
