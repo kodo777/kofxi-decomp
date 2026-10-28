@@ -1,0 +1,57 @@
+---
+name: match-function
+description: Match the next function from docs/QUEUE.md (or a given address) to byte-identical C with the CodeWarrior PS2 compiler, verify with make verify and objdiff, then commit "match: name (addr)" or record the best attempt and move on. Use for KOF XI matching decompilation work, interactive or headless.
+allowed-tools: Read, Edit, Write, Bash(python3 -I scripts/fn.py *), Bash(python3 -I scripts/dis.py *), Bash(python3 -I scripts/progress.py*), Bash(python3 -I scripts/gen_queue.py), Bash(make *), Bash(git add *), Bash(git commit *), Bash(git status*), Bash(git diff*), Bash(git log*), Bash(grep *), Bash(ls *)
+---
+
+# match-function
+
+Goal: one queue item -> C in `src/` that makes `make verify` print `MATCH` (whole image sha256 identical) and objdiff 100%.
+Arguments: optional address (`/match-function 0x1a0660`) and optional attempt limit `N` (default **6** build/diff rounds).
+Without an address take the first `todo` row of docs/QUEUE.md.
+
+## Hard rules (they make unattended `claude -p` runs possible)
+- Use ONLY the commands in `allowed-tools`: `python3 -I scripts/fn.py ...`, `python3 -I scripts/dis.py`, `make`, `git add <paths>`, `git commit`, `grep`, `ls`, and Read/Edit/Write.
+  No `cd` (the working directory is the repo root), no `&&`/`;` chains, no `git checkout --`/`restore`/`reset`/`clean`, no pip/curl/wget/downloads, no `rm`.
+  If a step seems to need something else, record the reason in the queue note (`fn.py skip`/`fail`) and move on; never ask the user.
+- Never edit: `analysis/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
+- Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, `docs/MATCHING-TIPS.md`, `docs/LOG.md`.
+- `git add` specific paths only (never `-A`/`.`). Never push, never amend. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+- A match is claimed only after `fn.py check` shows `MATCH: image is byte-identical` AND objdiff `100.0%`; `fn.py done` re-runs `make verify` and refuses otherwise.
+
+## Procedure
+1. **Pick**: `python3 -I scripts/fn.py next` (or `info ADDR`). It prints size, queue flags, disassembly, callers. Skip rows that are not worth it (see Skip below).
+   If the row has a `rodataN` flag read docs/MATCHING-TIPS.md ("rodata") first.
+2. **Understand**: read the disassembly. Look at the callees in `src/*.c`, `src/symbols.h`, `calib/symbols.tsv` and `grep -rn FUN_xxxxxxxx src/ docs/` for what is known.
+   Draft by hand from the disassembly; if `.venv/bin/m2c` exists you may run it (`ls .venv/bin/m2c`), otherwise do not try to install it.
+   CodeWarrior idioms are in docs/MATCHING-TIPS.md (stack frame, `sq`/`lq` of s0, `ld/sd ra`, `move` as `daddu rd,rs,zero`, int vs short globals, etc.).
+3. **Create the unit**: `python3 -I scripts/fn.py start 0xADDR` (adds the unit to config/cfiles.tsv, writes a stub `src/fun_xxxxxxxx.c`, re-splits; ~15 s).
+   For a function with a jump table / string / float constant add `--rodata START END` (the rodata bytes that belong to this function, 16-aligned).
+4. **Write the C** in `src/<unit>.c`. Shared externs/prototypes/globals go in `src/symbols.h`; every NEW global needs its address in `calib/symbols.tsv`
+   (`0xADDR<TAB>name`), every renamed function too.
+5. **Check**: `python3 -I scripts/fn.py check <unit>`. It builds with the real compiler (gap.sh, CW b198 `-O4,p`), links the whole image, prints the `make verify` result,
+   and the objdiff table (`target:` original vs `ours:` per differing instruction).
+   - Compile error: fix the C. Treat each check as one attempt; stop after N attempts.
+   - Register/ordering differences: try the usual levers (see MATCHING-TIPS.md): declaration order of locals, `int` vs `short`/`char`, `if/else` order, `for` vs `while`,
+     temporaries, `register`, constant folding order, argument evaluation order, signed vs unsigned compare, putting a call in a condition.
+   - Instruction-count differences usually mean a wrong type or a missing/extra local.
+6. **On match** (`MATCH` + 100%):
+   a. `python3 -I scripts/fn.py done <unit>`  (re-verifies, updates QUEUE.md, prints the new progress line).
+   b. If the purpose is now clear, rename: add `0xADDR<TAB>newname` to `calib/symbols.tsv` (keep an existing line's address, replace its name), rename the function in
+      `src/<unit>.c` and `src/symbols.h`, run `fn.py check <unit>` again (it re-splits because the symbol file changed) and `fn.py done <unit>` again. Naming: `scene_*` for scene
+      functions, `<system>_<verb>`; keep `FUN_xxxxxxxx` if unsure. Note the finding in docs/LOG.md (one line).
+   c. Commit: `git add src/<unit>.c src/symbols.h calib/symbols.tsv config/cfiles.tsv config/splat.yaml docs/QUEUE.md docs/LOG.md` (only paths that changed), message
+      `match: <name> (0x<ADDR>)`, plus the progress line in the body.
+7. **On failure** (N attempts used, or blocked): `python3 -I scripts/fn.py fail <unit> "what differs and what was tried"`. It moves the best attempt to
+   `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml docs/QUEUE.md`
+   with message `wip: <name> (0x<ADDR>) best attempt, <short reason>`. (A `wip:` commit is allowed only for these labelled non-matching attempts, never in `src/`.)
+8. **Learn**: if something surprising decided the match (a type, a construct, an ordering rule), add 2-4 lines to docs/MATCHING-TIPS.md and commit them
+   (`docs: matching tip - ...`).
+9. **Next**: unless an address was given, repeat from step 1 until the batch size asked for is done (default one function).
+
+## Skip (do not spend attempts)
+`fn.py skip 0xADDR "reason"` for: functions that are really data / contain inline asm-only constructs (`mfc0`, `syscall`, `cache`), `lld/scd` sequences, more than ~400 bytes
+when the queue has smaller todo rows of the same tier, or anything under SSL/crypto/network libraries (CLAUDE.md).
+
+## Report
+End with: unit, result (matched / failed / skipped), attempts used, the progress line, the commit hash(es).
