@@ -20,7 +20,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 9 | 0x17b4e0 | scene_Id200 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
 | 10 | 0x17b6b0 | scene_Id201 | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
 | 11 | 0x306d50 | scene_Id202_A | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
-| 12 | 0x306ec0 | scene_Id202_B | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | todo |  |
+| 12 | 0x306ec0 | scene_Id202_B | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | matched | src/scene_id202_b.c |
 | 13 | 0x32faf0 | scene_Id202_C | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | matched | src/fun_0032faf0.c |
 | 14 | 0x32fba0 | scene_Id202_D | 160 | scene | calls5 | 0014cc60 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
 | 15 | 0x32fc40 | scene_Id202_E | 144 | scene | calls6 | 0014cc60 00156380 setSceneId 001a0910 00301ae0 00301fd0 | matched | src/fun_0032fc40.c |

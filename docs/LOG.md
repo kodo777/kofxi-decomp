@@ -72,3 +72,4 @@
   Run 2 exposed two bugs in fn.py, found because the agent stopped and reported instead of working around them: `fail` truncated cfiles.tsv before reading it (now reads first, refuses an almost empty result), and
   `start --rodata 0 0` was accepted (now validated). State restored from HEAD, 18 / 2751 verified, fail path re-tested (stub unit dropped, image MATCH).
 - match: scene_AttractLeaderSel (0x1346C0) in 1 attempt; task_create takes a 5th arg (t0 = 0) that m2c omitted, check call arg count against `move t0,zero`.
+- scene_Id202_B (0x306EC0) matched: variant of scene_Id202_A; picks next scene via g_9e9718 / FUN_002fd280.
