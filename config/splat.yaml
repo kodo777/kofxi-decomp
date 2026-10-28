@@ -97,6 +97,8 @@ segments:
       - [0x232A80, asm, game_332980]   # game
       - [0x23EB40, asm, game_33ea40]   # game
       - [0x24ACB0, asm, game_34abb0]   # game
+      - [0x2540C0, c, scene_id202_f]   # game
+      - [0x2541B0, asm, game_3540b0]   # game
       - [0x256F10, asm, game_356e10]   # game
       - [0x258450, asm, lib_358350]
       - [0x258500, data, data0]
