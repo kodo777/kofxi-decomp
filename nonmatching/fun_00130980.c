@@ -4,7 +4,7 @@
 extern signed char g_35c4a0[11][3];   /* 0x35C4A0 */
 extern unsigned short g_415ae0[9][4][3]; /* 0x415AE0 */
 void  FUN_00132240(void);             /* 0x132240 */
-float FUN_0019f120(void);             /* 0x19F120 */
+float rand_unitFloat(void);             /* 0x19F120 */
 
 /* FUN_00130980 0x130980, 512 bytes */
 void FUN_00130980(void)
@@ -20,7 +20,7 @@ void FUN_00130980(void)
             for (k = 0; k < 7; k++)
                 used[a + k] = 0;
         for (j = 0; j < 9; j++) {
-            unsigned char r = (int)(11.0f * FUN_0019f120());
+            unsigned char r = (int)(11.0f * rand_unitFloat());
             int t = r;
             for (n = 0; n < 11; n++, t++) {
                 unsigned char idx = t % 11;

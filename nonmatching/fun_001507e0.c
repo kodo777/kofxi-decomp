@@ -6,7 +6,7 @@ extern char g_92f310[];
 extern char g_92f320[];
 extern char g_35e660[];
 extern char g_35e710[];
-extern float FUN_0019f120(void);
+extern float rand_unitFloat(void);
 
 /* FUN_001507e0 0x1507E0, 352 bytes */
 void FUN_001507e0(void)
@@ -43,7 +43,7 @@ void FUN_001507e0(void)
         if (g_92f35b == 1) {
             n = *b;
         }
-        start = (short)(int)((float)n * FUN_0019f120());
+        start = (short)(int)((float)n * rand_unitFloat());
         j = 0;
         if (n >= 0) {
             do {
