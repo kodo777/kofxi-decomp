@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 96.3%: only case 6/14 block differs (g_settings.flags &= 0xfb): target reloads g_settings.flags before sb g_settings.playStyle=3 and does andi later; CW CSEs it with the |=4 value in a0 unless read via volatile, and volatile temp then schedules sb 35a after the load/andi. Inner switch on FUN_00342e60 matches when cases are written ascending (CW reverses chain). jump table via --rodata 0x3dc4a0-0x3dc4e0 ok. */
 #include "symbols.h"
 
 extern unsigned char g_9bda98;
@@ -30,43 +29,40 @@ void scene_ModeSetup(int p)
     g_9bda08 = 0;
     g_9bd9f8 = 0;
     g_9bda10 = 0;
-    g_settings.flags |= 4;
+    g_settings.flags |= SETF_2;
     switch (g_gameMode) {
-    case 0:
-    case 1:
+    case GM_ARCADE:
+    case GM_ARCADE_VS:
         g_settings.playStyle = 0;
         g_settings.opt0 = g_9cb270;
         g_settings.opt3 = g_9cb273;
         break;
-    case 8:
+    case GM_PRACTICE:
         g_settings.playStyle = 0;
         g_settings.opt0 = g_9cb270;
         g_settings.opt3 = g_9cb273;
         break;
-    case 2:
-    case 3:
+    case GM_SINGLE_PLAY:
+    case GM_SINGLE_PLAY_VS:
         g_settings.playStyle = 1;
         g_settings.opt0 = g_9cb270;
         g_settings.opt4 = g_9cb274;
         g_settings.opt3 = g_9cb273;
         break;
-    case 4:
-    case 5:
+    case GM_TEAM_PLAY:
+    case GM_TEAM_PLAY_VS:
         g_settings.playStyle = 2;
         g_settings.opt0 = g_9cb270;
         g_settings.opt3 = g_9cb273;
         break;
-    case 6:
-    case 14:
-        {
-            unsigned char t = *(volatile unsigned char *)&g_settings.flags;
-            g_settings.playStyle = 3;
-            g_settings.flags = t & 0xfb;
-        }
+    case GM_ENDLESS:
+    case GM_NETWORK_14:
+        g_settings.flags &= ~SETF_2;
+        g_settings.playStyle = 3;
         g_settings.opt0 = g_9cb270;
         g_settings.opt3 = 0;
         break;
-    case 13:
+    case GM_NETWORK_13:
         switch (FUN_00342e60()) {
         case 0:
         case 1:
