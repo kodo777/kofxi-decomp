@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 98.7%, same size; only register allocation differs (target prev=a0, sz+8=v1, compare temps v0/at; ours prev=a4, sz+8=a0). Tried lim local, decl order, goto structure, reusing n, b/prev init order */
+/* NON-MATCHING best attempt: 98.7%: unchanged after retry: prev gets a4 and sz+8 a0 (target prev=a0, sz+8=v1, size/compare temps v0/at). Retry tried: prev loaded first then b=prev, cached b->size local, separate count var (n not reused), chained b=prev=head, structured for(;;) without goto; all identical 98.7%. Not struct-related. */
 #include "symbols.h"
 
 typedef struct HB { struct HB *next; int size; } HB;
