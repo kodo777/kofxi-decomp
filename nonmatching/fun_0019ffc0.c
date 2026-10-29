@@ -1,0 +1,129 @@
+/* NON-MATCHING best attempt: 95.7% (548 vs 544 bytes): compiler reloads li a1,255 before the first call (original reuses a1 from the top); sll order of n*0x248 differs. Tried 73*8, local ff var (int/uchar), prototyped callees. */
+#include "symbols.h"
+
+extern unsigned char g_92f35a;
+extern void FUN_0019fe60(int, int);
+extern void FUN_0019ff00(int);
+
+typedef struct Sub {
+    unsigned char b[0x14C];
+} Sub;
+
+/* FUN_0019ffc0 0x19FFC0, 544 bytes */
+void FUN_0019ffc0(int n)
+{
+    unsigned char *p = g_9bdb50 + n * 73 * 8;
+    unsigned char *a3;
+    int *a2;
+    int *v1;
+    int i;
+    int j;
+    unsigned char ff = 0xFF;
+
+    i = 0;
+    p[0] = 0;
+    a3 = p;
+    p[1] = 0;
+    a2 = (int *)p;
+    p[2] = 0;
+    p[3] = 0;
+    p[4] = ff;
+    p[6] = ff;
+    p[7] = 0;
+    p[8] = 0;
+    p[9] = 0;
+    *(int *)(p + 0xC) = 0;
+    p[0x10] = 0;
+    *(unsigned short *)(p + 0x12) = 0;
+    *(unsigned short *)(p + 0x14) = 0;
+    *(unsigned short *)(p + 0x16) = 0;
+    *(unsigned short *)(p + 0x18) = 0;
+    *(unsigned short *)(p + 0x1A) = 0;
+    *(int *)(p + 0x44) = 0;
+    *(int *)(p + 0x48) = 0;
+    *(int *)(p + 0x4C) = 0;
+    p[0x50] = 0;
+    p[5] = 3;
+    p[0x2B] = 0;
+    *(int *)(p + 0x64) = 0;
+    *(int *)(p + 0x68) = 0;
+    *(unsigned short *)(p + 0x1C) = 0;
+    *(unsigned short *)(p + 0x1E) = 0;
+    *(unsigned short *)(p + 0x20) = 0;
+    *(unsigned short *)(p + 0x22) = 0;
+    *(unsigned short *)(p + 0x24) = 0;
+    *(unsigned short *)(p + 0x26) = 0;
+    do {
+        a3[0x14C] = 0xFF;
+        a3[0x14D] = 0xFF;
+        a3[0x14E] = 0xFF;
+        a3[0x14F] = 0xFF;
+        a3[0x150] = 0xFF;
+        a3[0x151] = 0xFF;
+        a3[0x152] = 0xFF;
+        a3[0x153] = 0xFF;
+        *(unsigned short *)(a3 + 0x154) = 0;
+        *(unsigned short *)(a3 + 0x156) = 0;
+        *(short *)(a3 + 0x158) = -1;
+        *(short *)(a3 + 0x15A) = -1;
+        a3[0x15C] = 0xFF;
+        a3[0x15D] = 0xFF;
+        *(int *)(a3 + 0x160) = 0;
+        a3[0x164] = 0;
+        a3[0x165] = 0;
+        *(unsigned short *)(a3 + 0x166) = 0;
+        *(unsigned short *)(a3 + 0x168) = 0;
+        (p + i)[0x28] = 0xFF;
+        i++;
+        a3 += 0x20;
+        a2[0x6C / 4] = 0;
+        a2[0x78 / 4] = 0;
+        a2[0x140 / 4] = 0;
+        a2++;
+    } while (i < 3);
+    *(int *)(p + 0x90) = 0;
+    j = 0;
+    *(int *)(p + 0xA8) = 0;
+    v1 = (int *)p;
+    *(int *)(p + 0x94) = 0;
+    *(int *)(p + 0xAC) = 0;
+    *(int *)(p + 0x98) = 0;
+    *(int *)(p + 0xB0) = 0;
+    *(int *)(p + 0x9C) = 0;
+    *(int *)(p + 0xB4) = 0;
+    *(int *)(p + 0xA0) = 0;
+    *(int *)(p + 0xB8) = 0;
+    *(int *)(p + 0xA4) = 0;
+    *(int *)(p + 0xBC) = 0;
+    do {
+        v1[0xC0 / 4] = 0;
+        j += 8;
+        v1[0x100 / 4] = 0;
+        v1[0xC4 / 4] = 0;
+        v1[0x104 / 4] = 0;
+        v1[0xC8 / 4] = 0;
+        v1[0x108 / 4] = 0;
+        v1[0xCC / 4] = 0;
+        v1[0x10C / 4] = 0;
+        v1[0xD0 / 4] = 0;
+        v1[0x110 / 4] = 0;
+        v1[0xD4 / 4] = 0;
+        v1[0x114 / 4] = 0;
+        v1[0xD8 / 4] = 0;
+        v1[0x118 / 4] = 0;
+        v1[0xDC / 4] = 0;
+        v1[0x11C / 4] = 0;
+        v1 += 8;
+    } while (j < 16);
+    *(int *)(p + 0x38) = 0;
+    p[0x40] = 0;
+    *(int *)(p + 0x3C) = 0;
+    p[0x41] = 0;
+    FUN_0019fe60(n, ff);
+    FUN_0019ff00(n);
+    p[0x242] = 0;
+    *(int *)(p + 0x244) = 0;
+    if (g_92f35a == 1 || g_92f35a == 3) {
+        p[5] = 1;
+    }
+}
