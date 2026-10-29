@@ -1,0 +1,20 @@
+#include "symbols.h"
+
+extern void FUN_001b04a0(int p);
+extern void FUN_00197ff0(void);
+extern int g_9bd3a0;
+extern int g_9bd3b0[32];
+
+/* FUN_00197f80 0x197F80, 112 bytes */
+void FUN_00197f80(void)
+{
+    int i;
+    for (i = 0; i < 32; i++) {
+        if (g_9bd3b0[i] != 0) {
+            FUN_001b04a0(g_9bd3b0[i]);
+            g_9bd3b0[i] = 0;
+        }
+    }
+    FUN_00197ff0();
+    g_9bd3a0 = 0;
+}
