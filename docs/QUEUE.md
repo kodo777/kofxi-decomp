@@ -95,7 +95,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 84 | 0x19b800 | FUN_0019b800 | 16 | scene-d2 | - |  | matched | src/fun_0019b800.c |
 | 85 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
 | 86 | 0x19f320 | FUN_0019f320 | 16 | scene-d2 | - |  | matched | src/fun_0019f320.c |
-| 87 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | todo |  |
+| 87 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | failed | best 92.2%: 688 vs 664 bytes. Saved-reg order differs (s5/s4 arg moves, s2/s3 base pointers swap), case 2 loop uses a0/a3 copy in the original but s2 directly in ours; switch order 1,2,3,4,-1 matches the compare chain. Slot struct stride 0x22E at 0x9B48C0. |
 | 88 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | todo |  |
 | 89 | 0x1785c0 | FUN_001785c0 | 16 | scene-d2 | - |  | todo |  |
 | 90 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | todo |  |
