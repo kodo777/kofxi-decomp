@@ -51,6 +51,12 @@ extern unsigned char  g_9bda90[];     /* 0x9BDA90, per-slot bytes */
 void FUN_001a0400(int slot);          /* 0x1A0400 */
 void FUN_0019ffc0(int slot);         /* 0x19FFC0 */
 
+extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */
+extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
+void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
+void FUN_00301ac0(int a);
+void FUN_00302020(void);
+
 /* entry pool (FUN_00155a10) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
 typedef struct Blk { int a; int b; } Blk;
