@@ -126,3 +126,8 @@ extern unsigned char  g_9e95c0;       /* 0x9E95C0 */
 extern unsigned char  g_9e95c8;       /* 0x9E95C8 */
 #endif
 extern unsigned char g_unk_1cb0c70[];
+extern int g_1cb0c80;
+extern int g_1cb0c90;
+extern unsigned short g_9cec80;
+extern unsigned char g_3d1870[];
+extern char s_4031d0[], s_4031e0[], s_4031f8[], s_403210[], s_403230[], s_403250[];

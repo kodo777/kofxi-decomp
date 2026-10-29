@@ -81,7 +81,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 70 | 0x156380 | FUN_00156380 | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 71 | 0x14cc60 | FUN_0014cc60 | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
 | 72 | 0x301fd0 | FUN_00301fd0 | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
-| 73 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | todo |  |
+| 73 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | failed | C written (switch, 13-entry jtbl 0x403260, rodata 0x403260-0x4032a0) but unmatched/unverified: gen_splat_yaml.py drops the c unit fun_00301fd0 when a unit ends exactly where another starts (asm cut at e overwrites cut[s]); needs cfiles.tsv row order or generator fix (outside allowed edit list). Also D_00403298 symbol needed if rodata range covers 0x403298. |
 | 74 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | todo |  |
 | 75 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | todo |  |
 | 76 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | todo |  |
