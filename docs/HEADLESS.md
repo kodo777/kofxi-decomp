@@ -18,3 +18,6 @@ Headless test result: `FUN_001a0660` (scene 5 init) matched on the first attempt
 logs to `logs/` (gitignored), and stops on: non-zero exit of claude (usage limit, per-item timeout `ITEM_TIMEOUT`, default 2400 s), dirty tree after an item (it first runs `fn.py recover`),
 failing `make verify`, or 3 consecutive non-matches. It ends with `make verify` and the progress line. Failed attempts are committed as `wip:` and live only in `nonmatching/`
 (outside the build), so master keeps passing `make verify`. Since 2026-10-29 the four patterns fn.py/dis.py/make/grep are in `.claude/settings.json`.
+
+## batch.sh exit codes
+0 all N items ran (or queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed; 6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout. The agent keeps scratch files in `tmp/` (gitignored); batch.sh's stray-suffix cleanup is only a backstop.

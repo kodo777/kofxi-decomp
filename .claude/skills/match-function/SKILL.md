@@ -16,7 +16,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
   If a step seems to need something else, record the reason in the queue note (`fn.py skip`/`fail`) and move on; never ask the user.
 - Never edit: `analysis/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
 - Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, `docs/MATCHING-TIPS.md`, `docs/LOG.md`.
-- Edit files in place with Edit; never create scratch/backup files (`*.new`, `*.bak`) in the repo: you cannot delete them and the batch stops on a dirty tree.
+- Edit files in place with Edit. Put any scratch or backup file in `tmp/` (gitignored); never create `*.new`, `*.bak`, `*.tmp` or stray units elsewhere in the repo. Use `fn.py start` only with an address copied from the queue row, with its full digits (`0x14aa00`, not `0xaa00`).
 - `git add` specific paths only (never `-A`/`.`). Never push, never amend. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 - A match is claimed only after `fn.py check` shows `MATCH: image is byte-identical` AND objdiff `100.0%`; `fn.py done` re-runs `make verify` and refuses otherwise.
 
