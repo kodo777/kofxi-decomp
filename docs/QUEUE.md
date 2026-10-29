@@ -67,7 +67,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 56 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | 0019f120 | failed | best 91.5%: first clear loop uses v0/v1 in target but v1/a0 in ours (extra addiu hoist, s4 save order); temps t0/t1 vs a4/a6; tried do-while, pointer-walking, decl order (reverse decl -> s-reg), j=0 after call, separate k counter |
 | 57 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 0019f120 | failed | 98.6%: logic and size identical; only register allocation differs (target s0=j,s1=dst ptr,s2=base ptr,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j; t-regs vs a-regs for inner temps). Tried decl orders, zeroing loop as a+=7 nested k loop, int cast of float. |
 | 58 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 001a49d0 001a5870 | matched | src/fun_001a4b00.c |
-| 59 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | 001a4db0 | todo |  |
+| 59 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | 001a4db0 | matched | src/fun_0032d220.c |
 | 60 | 0x32c7d0 | FUN_0032c7d0 | 192 | scene-d1 | calls4 | 0018d430 0018d5a0 0018f460 0032d1e0 | todo |  |
 | 61 | 0x339fd0 | FUN_00339fd0 | 32 | scene-d1 | calls1 | 00339e90 | todo |  |
 | 62 | 0x156350 | FUN_00156350 | 48 | scene-d1 | calls2 | scene_setNext 00156380 | matched | done before the queue existed |
