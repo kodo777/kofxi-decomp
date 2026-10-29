@@ -133,7 +133,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 122 | 0x14cef0 | FUN_0014cef0 | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
 | 123 | 0x14cb20 | FUN_0014cb20 | 96 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
 | 124 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | failed | CW constant-folds 999.0f/255.0f*250.0f (ours 108 vs 140 bytes); original keeps div.s of lui-immediates. Tried literals, locals, static inline helper, int casts; none stop the fold. |
-| 125 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | todo |  |
+| 125 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | failed | CW constant-folds 999.0f/255.0f (ours 160 vs 188 bytes); original does runtime div.s of lui-immediates. Tried float literals, float locals, int locals cast to float; same blocker as FUN_0014aaf0 |
 | 126 | 0x14ce20 | FUN_0014ce20 | 208 | scene-d2 | - |  | todo |  |
 | 127 | 0x14cb80 | FUN_0014cb80 | 224 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bbe20 | todo |  |
 | 128 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | todo |  |
