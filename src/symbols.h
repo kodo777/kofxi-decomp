@@ -84,4 +84,8 @@ extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */
 extern int            g_3663c8;       /* 0x3663C8 */
+extern unsigned short g_415a98;       /* 0x415A98 */
+extern unsigned short g_9bec80;       /* 0x9BEC80 */
+extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
+int  FUN_00342e60(void);              /* 0x342E60 */
 #endif
