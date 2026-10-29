@@ -271,3 +271,7 @@
 0x1D11518	g_1d11518	-
 0x1D11520	g_1d11520	-
 0x1D11528	g_1d11528	-
+0x1224C0	fptodp	guess
+0x122C28	dpdiv	guess
+0x123048	dptofp	guess
+0x19f120	rand_unitFloat	guess
