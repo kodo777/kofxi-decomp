@@ -104,6 +104,8 @@ extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */
 extern int            g_3663c8;       /* 0x3663C8 */
 extern unsigned short g_415a98;       /* 0x415A98 */
+extern signed char    g_35c550[];     /* 0x35C550, 10-byte entries */
+extern int            g_9ba210;       /* 0x9BA210 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
 int  FUN_00342e60(void);              /* 0x342E60 */
