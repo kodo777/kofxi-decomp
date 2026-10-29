@@ -47,8 +47,8 @@ segments:
       - [0x310A0, asm, game_130fa0]   # game
       - [0x34760, c, fun_00134660]   # game
       - [0x347C0, asm, game_1346c0]   # game
-      - [0x348F0, asm, game_1347f0]   # game
-      - [0x34950, c, scene_leaderselect]   # game
+      - [0x348F0, c, fun_001347f0]   # game
+      - [0x34950, asm, game_134850]   # game
       - [0x34A30, asm, game_134930]   # game
       - [0x3AEF0, asm, game_13adf0]   # game
       - [0x47140, asm, game_147040]   # game
