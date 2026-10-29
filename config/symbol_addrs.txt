@@ -9833,6 +9833,7 @@ g_sceneId = 0x9BDAB0;
 g_9bdad8 = 0x9BDAD8;
 g_9bdae0 = 0x9BDAE0;
 g_9bdb00 = 0x9BDB00;
+g_9bdb08 = 0x9BDB08;
 g_9cb269 = 0x9CB269;
 g_9cb270 = 0x9CB270;
 g_9cb273 = 0x9CB273;

@@ -33,6 +33,9 @@ extern int            g_1dde808;
 extern unsigned char  g_1dde818;
 extern unsigned char  g_1dde820;
 
+extern unsigned char  g_9bdb08;       /* 0x9BDB08, per-slot pending bits */
+void FUN_0019ffc0(int slot);          /* 0x19FFC0 */
+
 /* entry pool (FUN_00155a10) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
 typedef struct Blk { int a; int b; } Blk;

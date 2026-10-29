@@ -84,3 +84,4 @@
 - scene_Id307_E (0x328C70) matched first try; same shape as 307_D, scene_change target is FUN_00328d00.
 - scene_Id30c (0x17BF20) matched: setSceneId(0x30C) init, setNext(0x19D740), change(0x17BFA0)
 - match: FUN_0014d1f0 (0x14D1F0) = loop over 14 slots (stride 0x4180 at 0x415DC0) calling FUN_001b9280/FUN_0014ca70 unless id&0xFFF in {0x125,0x126,0x13E}, then clears flags; struct with pad sized to stride; matched on 2nd check.
+- match: FUN_001a0d40 (0x1A0D40) = loops slots 0..3, for each bit set in g_9bdb08 calls FUN_0019ffc0(slot) and clears the bit; matched first try.
