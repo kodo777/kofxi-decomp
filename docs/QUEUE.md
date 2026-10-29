@@ -125,7 +125,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 114 | 0x3019d0 | FUN_003019d0 | 240 | scene-d2 | calls3 | 001014c8 00301ac0 00302020 | failed | 79.8%: same instruction count; ours CSEs slot*4 into s1 (sll s1,s1,2) and schedules differently, target recomputes sll v0/a0 from s1 each time. Tried int/uchar param, array index vs byte offset, shifts vs mul |
 | 115 | 0x1a3f30 | FUN_001a3f30 | 416 | scene-d2 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | failed | 97.3%: adr = base+off-(tbl<<11) operand order (target adds s2+s1 first), hoisted &f8/&f18 pointers in s3/s4 swapped, addiu %lo placement in search loop; also original loop is 'while *p==0' bug (use !*p) |
 | 116 | 0x18d710 | FUN_0018d710 | 16 | scene-d2 | - |  | matched | src/fun_0018d710.c |
-| 117 | 0x18d730 | FUN_0018d730 | 16 | scene-d2 | - |  | todo |  |
+| 117 | 0x18d730 | FUN_0018d730 | 16 | scene-d2 | - |  | matched | src/fun_0018d730.c |
 | 118 | 0x189fe0 | FUN_00189fe0 | 48 | scene-d2 | calls1 | 00189f20 | todo |  |
 | 119 | 0x18a210 | FUN_0018a210 | 64 | scene-d2 | - |  | todo |  |
 | 120 | 0x189f20 | FUN_00189f20 | 64 | scene-d2 | - |  | todo |  |
