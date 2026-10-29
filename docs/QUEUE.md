@@ -84,7 +84,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 73 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | failed | C written (switch, 13-entry jtbl 0x403260, rodata 0x403260-0x4032a0) but unmatched/unverified: gen_splat_yaml.py drops the c unit fun_00301fd0 when a unit ends exactly where another starts (asm cut at e overwrites cut[s]); needs cfiles.tsv row order or generator fix (outside allowed edit list). Also D_00403298 symbol needed if rodata range covers 0x403298. |
 | 74 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | skip | 7856 bytes (>400), 23 calls + fpu; too large for the attempt budget while smaller todo rows exist |
 | 75 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
-| 76 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | todo |  |
+| 76 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
 | 77 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | todo |  |
 | 78 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 0019f1 | todo |  |
 | 79 | 0x197ff0 | FUN_00197ff0 | 144 | scene-d1 | - |  | todo |  |
