@@ -9,6 +9,7 @@
   rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue)
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
+  gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import csv, json, os, re, subprocess, sys
@@ -165,6 +166,10 @@ elif cmd == 'recover':
     for u in bad: print(sh([PY, '-I', 'scripts/fn.py', 'fail', u, 'interrupted run, never verified']).stdout.strip())
     print('recovered %d unit(s)' % len(bad))
 elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
+elif cmd == 'gcc':
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
+    setrow(a, 'gcc-unit', sys.argv[3] + ('' if c[8] == 'gcc-unit' or not c[9] else ' | was %s: %s' % (c[8], c[9]) ))
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)

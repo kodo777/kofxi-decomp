@@ -144,3 +144,5 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 ## 2026-10-30 reclassification without branch-likely
 - segment.py no longer uses branch-likely (env switches SEG_LIKELY / SEG_NOP). Result: 0 library->game, 57 game->library (details and the rejected alignment-only variant in docs/CLASSIFICATION.md). Queue regenerated (2676 items, 117 matched / 22 failed kept), splat regenerated, make verify MATCH.
 - The earlier batch (scripts/batch.sh 10) stopped after 3 non-matches: 0x14d2f0 failed, 0x17c410 failed (sonnet 99.5%, opus retry failed too), 0x17c330 failed (sonnet 93.6%, opus retry failed). 0 matched, 2 Opus retries.
+- GCC-pattern scan: `break 0,7` in 20 game functions -> docs/GCC-UNITS.md (15 address groups). 18 queue rows marked `gcc-unit` (new `fn.py gcc ADDR reason`; `next` only takes `todo`). Cluster inference refuted: matched CW function 0x341080 sits between trap functions in G15, so only functions that contain the trap are marked.
+- Requeued FUN_0014aa00/14aaf0/14ab80 as C-shape problems (note: try runtime divisors).
