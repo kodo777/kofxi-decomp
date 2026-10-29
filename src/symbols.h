@@ -50,4 +50,13 @@ extern int            g_1da2a00;
 extern int            g_1da2a04;
 extern int            g_1da2a08;
 extern int            g_1da2a0c;
+extern char           s_3def10[];     /* 0x3DEF10 */
+extern char           s_3660a8[];     /* 0x3660A8 */
+extern unsigned short g_3660ac;       /* 0x3660AC */
+extern short          g_3660b2;       /* 0x3660B2 */
+extern char           g_9bd540[];     /* 0x9BD540 */
+int  FUN_0019f750(char *a, char *b);  /* 0x19F750 */
+void FUN_0019f330(int a);             /* 0x19F330 */
+void FUN_0019f320(int a, int b, char *c);  /* 0x19F320 */
+void FUN_0019b800(int a);             /* 0x19B800 */
 #endif

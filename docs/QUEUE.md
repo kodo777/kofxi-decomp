@@ -48,7 +48,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 37 | 0x14d1f0 | FUN_0014d1f0 | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
 | 38 | 0x155a10 | FUN_00155a10 | 320 | scene-d1 | calls1 | 0019f5b0 | failed | 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
 | 39 | 0x31e7f0 | FUN_0031e7f0 | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
-| 40 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | todo |  |
+| 40 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
 | 41 | 0x178450 | FUN_00178450 | 16 | scene-d1 | - |  | todo |  |
 | 42 | 0x1717d0 | FUN_001717d0 | 64 | scene-d1 | calls1 | 00171810 | todo |  |
 | 43 | 0x1762f0 | FUN_001762f0 | 64 | scene-d1 | calls1 | 0019f5b0 | todo |  |
