@@ -71,4 +71,15 @@ extern unsigned char  g_4155d0;       /* 0x4155D0 */
 extern char           g_92f7a2[];     /* 0x92F7A2 */
 extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
+void FUN_0031e7f0(int a, int b, int c);  /* 0x31E7F0 */
+void FUN_00155a10(void);              /* 0x155A10 */
+void FUN_0014cc60(void);              /* 0x14CC60 */
+void FUN_0014d1f0(void);              /* 0x14D1F0 */
+void FUN_00197f80(void);              /* 0x197F80 */
+void FUN_0019f540(void);              /* 0x19F540 */
+void FUN_00303640(void);              /* 0x303640 */
+extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
+extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
+extern int            g_3663c0;       /* 0x3663C0 */
+extern int            g_3663c8;       /* 0x3663C8 */
 #endif
