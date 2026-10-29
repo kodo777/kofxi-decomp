@@ -5,7 +5,7 @@ import re, subprocess, sys, os
 B = sys.argv[1] if len(sys.argv) > 1 else 'mwcps2-3.0.1b198-051011'
 FL = sys.argv[2] if len(sys.argv) > 2 else '-O4,p'
 R = os.getcwd()
-SRC = {n: open('calib/%s.c' % n).read() for n in ('setSceneId', 'scene_Transition', 'scene_AttractRanking')}
+SRC = {n: open('calib/%s.c' % n).read() for n in ('setSceneId', 'scene_TitleToDemo', 'scene_AttractRanking')}
 def strip_decls(t): return t
 # hand-merged declarations so that all functions share one translation unit
 DECL = '''#include "include_asm.h"
@@ -18,9 +18,9 @@ extern void setSceneId(unsigned short);
 extern void FUN_001717d0(void); extern void FUN_00155a10(void); extern void FUN_0014d1f0(void); extern void FUN_001a0c00(void);
 extern void FUN_0031e7f0(int, int, int); extern void scene_setNext(SceneFn); extern void FUN_001762f0(void);
 extern void FUN_001768a0(int, int); extern void FUN_00178450(void); extern void scene_change(SceneFn, int);
-extern void scene_Id02(int); extern void scene_AttractLeaderSel(int); extern void FUN_00329760(int); extern void FUN_003297d0(int);
+extern void scene_ReturnToTitle(int); extern void scene_AttractLeaderSel(int); extern void FUN_00329760(int); extern void FUN_003297d0(int);
 extern void FUN_001a0d40(void); extern void FUN_001558c0(void); extern void task_create(SceneFn, char *, int, int, int);
-extern void scene_setLabel(char *); extern void FUN_00130180(int); extern void scene_Transition(int); extern void FUN_001300e0(int);
+extern void scene_setLabel(char *); extern void FUN_00130180(int); extern void scene_TitleToDemo(int); extern void FUN_001300e0(int);
 '''
 def body(name):
     t = SRC[name]
@@ -28,12 +28,12 @@ def body(name):
     return t[i:]
 def build(tag, asm):
     parts = [DECL]
-    for n in ('setSceneId', 'scene_AttractRanking', 'scene_Transition'):
+    for n in ('setSceneId', 'scene_AttractRanking', 'scene_TitleToDemo'):
         parts.append('INCLUDE_ASM("calib/gap/asm", %s);\n' % n if n in asm else body(n))
     return ''.join(parts)
-CASES = {'a': {'setSceneId'}, 'b': {'scene_Transition'}, 'c': {'setSceneId', 'scene_Transition'}, 'd': {'scene_AttractRanking'}, 'e': {'setSceneId', 'scene_AttractRanking', 'scene_Transition'}}
+CASES = {'a': {'setSceneId'}, 'b': {'scene_TitleToDemo'}, 'c': {'setSceneId', 'scene_TitleToDemo'}, 'd': {'scene_AttractRanking'}, 'e': {'setSceneId', 'scene_AttractRanking', 'scene_TitleToDemo'}}
 rc = 0
-CASES_FUNCS = ('setSceneId', 'scene_AttractRanking', 'scene_Transition')
+CASES_FUNCS = ('setSceneId', 'scene_AttractRanking', 'scene_TitleToDemo')
 os.makedirs('build/gap', exist_ok=True)
 for tag, asm in CASES.items():
     gp, pp = 'calib/gap/mix_%s.c' % tag, 'calib/gap/mixpure.c'

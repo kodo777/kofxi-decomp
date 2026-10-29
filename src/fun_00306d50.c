@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* scene 0x202 init, variant A (scene_Id202_A, 256 bytes) */
+/* scene 0x202 init, variant A (scene_MainMenu_A, 256 bytes) */
 extern void FUN_00155a10(void);
 extern void FUN_0014d1f0(void);
 extern void FUN_001a4b00(void);
@@ -16,9 +16,9 @@ extern void FUN_001a1c70(void);
 extern void FUN_0031e7f0(int, int, int);
 extern int  FUN_002fd280(void);
 extern void FUN_002ff690(void);
-extern void scene_Id202_E();
+extern void scene_MainMenu_E();
 
-void scene_Id202_A(void)
+void scene_MainMenu_A(void)
 {
     FUN_00155a10();
     FUN_0014d1f0();
@@ -42,8 +42,8 @@ void scene_Id202_A(void)
     FUN_001a1c70();
     FUN_0031e7f0(0, 0, 0);
     if (FUN_002fd280()) {
-        FUN_00156350((int)FUN_002ff690, (SceneFn)scene_Id202_E);
+        FUN_00156350((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
     } else {
-        scene_Id202_E();
+        scene_MainMenu_E();
     }
 }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* scene 0x201 init (scene_Id201, 192 bytes) */
+/* scene 0x201 init (scene_TitleMenu, 192 bytes) */
 extern void FUN_001717d0(void);
 extern void FUN_00155a10(void);
 extern void FUN_001a0c00(void);
@@ -11,10 +11,10 @@ extern void FUN_00178450(void);
 extern void FUN_0032d220(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void scene_Id02(int);
+extern void scene_ReturnToTitle(int);
 extern void FUN_0017b770(int);
 
-void scene_Id201(int p)
+void scene_TitleMenu(int p)
 {
     FUN_00155a10();
     FUN_001717d0();
@@ -22,10 +22,10 @@ void scene_Id201(int p)
     FUN_001a4b00();
     FUN_0032c7d0();
     FUN_0031e7f0(0, 0, 0);
-    g_9e9780 = 0;
+    g_gameMode = GM_ARCADE;
     g_9bdad8 = 0;
     setSceneId(0x201);
-    scene_setNext(scene_Id02);
+    scene_setNext(scene_ReturnToTitle);
     FUN_001a0c00();
     g_9bb690 = 0;
     FUN_001762f0();

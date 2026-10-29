@@ -8,7 +8,7 @@ extern unsigned short g_9bb6b0[];
 extern unsigned short g_9bb6b8[];
 extern unsigned char  g_9bb6a8[];
 extern unsigned short g_9bb6c0[];
-extern unsigned char  g_9e9780;
+extern unsigned char  g_gameMode;
 extern int FUN_0017c330(int);
 extern int FUN_0017c410(int);
 
@@ -23,7 +23,7 @@ void FUN_0017c0a0(void)
     for (i = 0; i < g_9bdaa0; i++) {
         for (j = 0; j < 2; j++) {
             if ((g_9bdb00 & (1 << i)) && (g_9bda88 & (1 << j))) {
-                if (g_9e9780 == 6) {
+                if (g_gameMode == GM_ENDLESS) {
                     if (FUN_0017c410(*(unsigned short *)(g_9bdb50 + i * 0x248 + 0x14)) < 10) {
                         (&g_9bda58)[i] |= 2;
                         g_9bb6d0[i * 80 + 0x24] = 0;

@@ -1,6 +1,7 @@
 /* Declarations shared by the decompiled sources. Names come from config/symbol_addrs.txt (== calib/symbols.tsv for the ones we named). */
 #ifndef SYMBOLS_H
 #define SYMBOLS_H
+#include "gamemode.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -14,7 +15,7 @@ extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
 extern signed char    g_92f340;
-extern unsigned char  g_9e9780;       /* 0x9E9780 */
+extern unsigned char  g_gameMode;       /* 0x9E9780 */
 extern unsigned char  g_9cb286;       /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned char  g_9bdb50[];     /* 0x9BDB50, 4 entries of 0x248 bytes */

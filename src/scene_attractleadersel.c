@@ -51,7 +51,7 @@ void scene_AttractLeaderSel(int p)
     FUN_001507e0();
     FUN_00130980(0);
     FUN_00130840(0);
-    g_9e9780 = 0;
+    g_gameMode = GM_ARCADE;
     g_92f35a = 0;
     g_92f35b = g_9cb270;
     g_92f35c = g_9cb273;

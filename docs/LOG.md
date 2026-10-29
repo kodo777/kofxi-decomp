@@ -102,3 +102,6 @@
 - 0x171AD0 FUN_00171ad0 matched: zeroes 12 halfwords (skipping +0xC) of slot i in array D_9B48C0, stride 0x22E; plain struct-pointer stores matched first try.
 - 0x14CEF0 FUN_0014cef0 matched: returns 0xff if slot (g_415dc0, stride 0x4180) byte 0 is set, else the unmasked arg; param must be int (index uses a & 0xff).
 - 0x19FE60 FUN_0019fe60 matched: zeroes 6 x 3 halfwords at slot(g_9bdb50, stride 0x248)+0x1ac; needed manual 5x-unrolled do-while with char* p += 30 and Slot* cast per iteration, then remainder v[i].
+
+## 2026-10-29 scene and mode names (from analysis/notes/scene-observations.md)
+Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExit (0x5), scene_TitleToDemo (0x8), scene_AttractTitle (0x100), scene_TitleMenu (0x201), scene_MainMenu_A..F (0x202), scene_ModeSetup (0x300, was Id300), scene_CharaSelect, scene_Continue (0x304, likely), scene_GameOver (0x306, likely), scene_WinQuote_A/B (0x308, likely), scene_NameEntry (0x30C). 0x9E9780 is now g_gameMode with enum GameMode in include/gamemode.h (Makefile gets `-i include`); matched code uses GM_* constants. 0x006, 0x200, 0x305, 0x307 stay unnamed (see Still unknown in the notes). make verify MATCH; gaptest and duptest pass (calib names updated).

@@ -1,6 +1,6 @@
 src	symbol	addr	size
 calib/setSceneId.c	setSceneId	0x1A0530	0x24
-calib/scene_Transition.c	scene_Transition	0x329670	0xec
+calib/scene_TitleToDemo.c	scene_TitleToDemo	0x329670	0xec
 calib/scene_AttractRanking.c	scene_AttractRanking	0x130000	0xe0
 calib/FUN_0031ff10.c	FUN_0031ff10	0x31FF10	0x78
 calib/FUN_0014d580.c	FUN_0014d580	0x14D580	0xd4

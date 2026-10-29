@@ -4,14 +4,14 @@
 void FUN_00130840(void)
 {
     g_415a98 = 0;
-    if (g_9e9780 == 13 && FUN_00342e60() == 0)
+    if (g_gameMode == GM_NETWORK_13 && FUN_00342e60() == 0)
         return;
     g_415a98 = g_9bec80 & 0x1f;
     g_415a98 = g_415a98 | (unsigned short)(g_9bec80 & 0x3f80);
-    if (g_9e9780 == 13 && FUN_00342e60() == 1)
+    if (g_gameMode == GM_NETWORK_13 && FUN_00342e60() == 1)
         return;
     g_415a98 = g_415a98 | (unsigned short)(g_9bec80 & 0x60);
-    if (g_9e9780 == 7) {
+    if (g_gameMode == GM_CHALLENGE) {
         if (g_1dfbee4 & 0x200)
             g_415a98 = g_415a98 | 0x80;
         if (g_1dfbee4 & 0x400)

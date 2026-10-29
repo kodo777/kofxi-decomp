@@ -14,7 +14,7 @@ ASMOBJS := $(patsubst asm/%.s,build/asm/%.s.o,$(ASMSRC))
 CSRC    := $(wildcard src/*.c)
 COBJS   := $(patsubst src/%.c,build/src/%.c.o,$(CSRC))
 CCBUILD ?= mwcps2-3.0.1b198-051011
-CFLAGS  ?= -O4,p -i $(CURDIR)/src
+CFLAGS  ?= -O4,p -i $(CURDIR)/src -i $(CURDIR)/include
 BINOBJS := build/assets/elfhdr.bin.o build/assets/tail.bin.o
 OBJS    := $(ASMOBJS) $(COBJS) $(BINOBJS)
 
@@ -24,7 +24,7 @@ build/asm/%.s.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
 
-build/src/%.c.o: src/%.c src/symbols.h scripts/gap.sh
+build/src/%.c.o: src/%.c src/symbols.h include/gamemode.h scripts/gap.sh
 	@mkdir -p $(dir $@)
 	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
 

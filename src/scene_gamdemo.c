@@ -13,8 +13,8 @@ extern void FUN_00328eb0(int);
 extern void FUN_00328f50(void);
 extern void *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
-/* scene_GamDemo 0x328E10, 160 bytes */
-void scene_GamDemo(int p)
+/* scene_GameOver 0x328E10, 160 bytes */
+void scene_GameOver(int p)
 {
     FUN_0031e7f0(0, 0, 0);
     FUN_001558c0();

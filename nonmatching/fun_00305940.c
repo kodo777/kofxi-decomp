@@ -7,7 +7,7 @@ void FUN_00305940(void)
     unsigned short a, b;
 
     FUN_001a3180();
-    switch (g_9e9780) {
+    switch (g_gameMode) {
     case 8:
         a = g_9bea22;
         b = g_9bea2e;

@@ -1,4 +1,4 @@
-/* scene 8: transition scene (Ghidra scene_Transition) */
+/* scene 8: transition scene (Ghidra scene_TitleToDemo) */
 typedef void (*SceneFn)(int);
 
 extern unsigned short g_prevSceneId;
@@ -17,12 +17,12 @@ extern void FUN_001762f0(void);
 extern void FUN_001768a0(int, int);
 extern void FUN_00178450(void);
 extern void scene_change(SceneFn, int);
-extern void scene_Id02(int);
+extern void scene_ReturnToTitle(int);
 extern void scene_AttractLeaderSel(int);
 extern void FUN_00329760(int);
 extern void FUN_003297d0(int);
 
-void scene_Transition(int p)
+void scene_TitleToDemo(int p)
 {
     FUN_001717d0();
     FUN_00155a10();
@@ -31,7 +31,7 @@ void scene_Transition(int p)
     FUN_0031e7f0(0, 0, 0);
     setSceneId(8);
     if (g_prevSceneId == 0) {
-        scene_setNext(scene_Id02);
+        scene_setNext(scene_ReturnToTitle);
     } else {
         scene_setNext(scene_AttractLeaderSel);
     }

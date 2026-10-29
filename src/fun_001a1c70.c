@@ -7,7 +7,7 @@ extern void FUN_0033ba10(void);
 /* FUN_001a1c70 0x1A1C70, 160 bytes */
 void FUN_001a1c70(void)
 {
-    g_9e9780 = 0;
+    g_gameMode = GM_ARCADE;
     g_9e9738 = 0;
     g_9e9770 = 0;
     g_9e9758 = 0;

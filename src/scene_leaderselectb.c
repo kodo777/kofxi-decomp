@@ -15,7 +15,7 @@ extern void FUN_0015dba0(int);
 extern void FUN_0019d740(int);
 extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 
-void scene_LeaderSelectB(int p)
+void scene_WinQuote_A(int p)
 {
     setSceneId(0x308);
     FUN_001a0d40();

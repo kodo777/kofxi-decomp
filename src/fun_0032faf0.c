@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* scene 0x202 init, variant A' (scene_Id202_C, 176 bytes) */
+/* scene 0x202 init, variant A' (scene_MainMenu_C, 176 bytes) */
 extern void FUN_0014cc60(void);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0014bc30(int);
@@ -8,9 +8,9 @@ extern void FUN_00301fd0(void);
 extern void FUN_00301ae0(int, int);
 extern void FUN_003303d0(void);
 
-void scene_Id202_C(void)
+void scene_MainMenu_C(void)
 {
-    g_9e9780 = 0;
+    g_gameMode = GM_ARCADE;
     g_1dde820 = 0;
     g_1dde800 = 0;
     g_1dde7f8 = 0;

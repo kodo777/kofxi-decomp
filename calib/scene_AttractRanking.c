@@ -19,8 +19,8 @@ extern void FUN_0031e7f0(int, int, int);
 extern void scene_setNext(SceneFn);
 extern void scene_change(SceneFn, int);
 extern void FUN_00130180(int);
-extern void scene_Transition(int);
-extern void scene_Id02(int);
+extern void scene_TitleToDemo(int);
+extern void scene_ReturnToTitle(int);
 extern void FUN_001300e0(int);
 
 void scene_AttractRanking(int p)
@@ -37,9 +37,9 @@ void scene_AttractRanking(int p)
     scene_setLabel(s_3dc470);
     FUN_0031e7f0(0, 0, 0);
     if (g_prevSceneId == 5) {
-        scene_setNext(scene_Transition);
+        scene_setNext(scene_TitleToDemo);
     } else {
-        scene_setNext(scene_Id02);
+        scene_setNext(scene_ReturnToTitle);
     }
     scene_change(FUN_001300e0, p);
 }

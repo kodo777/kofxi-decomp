@@ -17,7 +17,7 @@ unsigned char FUN_0013b010(unsigned char a, unsigned char b)
     Flags fl = { 0 };
     int i, j;
 
-    if (g_9e9780 == 13) {
+    if (g_gameMode == 13) {
         return b;
     }
     for (i = 0; i < 4; i++) {

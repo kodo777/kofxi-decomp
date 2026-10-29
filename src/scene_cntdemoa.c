@@ -16,7 +16,7 @@ extern void FUN_00170cb0(void);
 extern void FUN_00170a90(int);
 extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 
-void scene_CntDemoA(int p)
+void scene_Continue(int p)
 {
     FUN_0031e7f0(0, 0, 0);
     FUN_001a0d40();

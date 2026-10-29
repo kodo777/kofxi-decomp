@@ -9,7 +9,7 @@ void FUN_00306fe0(void)
 
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 6; j++) {
-            if (g_9e9780 == s_404658[i][j]) {
+            if (g_gameMode == s_404658[i][j]) {
                 g_1dde800 = j;
                 g_1dde7f8 = i;
                 return;

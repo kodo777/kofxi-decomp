@@ -25,7 +25,7 @@ extern void FUN_0031e7f0(int, int, int);
 extern int  FUN_00342e60(void);
 extern void FUN_00130e30(int);
 
-void scene_Id300(int p)
+void scene_ModeSetup(int p)
 {
     FUN_001a0d40();
     FUN_001a0cc0();
@@ -36,7 +36,7 @@ void scene_Id300(int p)
     g_9bd9f8 = 0;
     g_9bda10 = 0;
     g_92f364 |= 4;
-    switch (g_9e9780) {
+    switch (g_gameMode) {
     case 0:
     case 1:
         g_92f35a = 0;

@@ -14,8 +14,8 @@ extern void FUN_00358030(void);
 extern void FUN_003540b0(void);
 extern unsigned short g_9e9718;
 
-/* scene_Id202_F 0x353FC0, 240 bytes */
-void scene_Id202_F(void)
+/* scene_MainMenu_F 0x353FC0, 240 bytes */
+void scene_MainMenu_F(void)
 {
     FUN_00155a10();
     FUN_0014d1f0();
@@ -34,7 +34,7 @@ void scene_Id202_F(void)
     FUN_001a0b80(0);
     FUN_001a0b80(1);
     setSceneId(0x202);
-    g_9e9780 = 7;
+    g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {
         FUN_00156380((int)FUN_00358030);
     } else {
