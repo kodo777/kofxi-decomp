@@ -30,6 +30,11 @@ extern int            g_92f788;       /* set by FUN_00156380 */
 
 /* scene 0x202 state block (bss 0x1DDE7D8..0x1DDE820) */
 extern int            g_1dde7d8;
+extern int            g_1ddea60;
+extern int            g_1ddea64;
+extern int            g_1ddea68;
+extern int            g_1ddea74;
+extern int            g_1ddea7c;
 extern int            g_1dde7e8;
 extern int            g_1dde7f8;
 extern int            g_1dde800;
