@@ -17,6 +17,6 @@ void FUN_001a0910(void)
     g_9bdb08 = 0;
     g_9bdae8 = 0;
     for (i = 0; i < g_9bdaa0; i++) {
-        g_9bdb50[i * 0x248 + 10] = 0;
+        g_sides[i].b0a = 0;
     }
 }

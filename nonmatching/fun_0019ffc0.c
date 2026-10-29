@@ -11,7 +11,7 @@ typedef struct Sub {
 /* FUN_0019ffc0 0x19FFC0, 544 bytes */
 void FUN_0019ffc0(int n)
 {
-    unsigned char *p = g_9bdb50 + n * 73 * 8;
+    unsigned char *p = ((unsigned char *)g_sides) + n * 73 * 8;
     unsigned char *a3;
     int *a2;
     int *v1;

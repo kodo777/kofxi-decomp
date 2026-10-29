@@ -22,7 +22,7 @@ unsigned char FUN_0013b010(unsigned char a, unsigned char b)
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
-            unsigned char *e = g_9bdb50 + i * 0x248 + j * 0x20;
+            unsigned char *e = ((unsigned char *)g_sides) + i * 0x248 + j * 0x20;
             if (e[0x150] == a && e[0x151] == b) {
                 found = 1;
                 fl.b[e[0x151]] = 1;

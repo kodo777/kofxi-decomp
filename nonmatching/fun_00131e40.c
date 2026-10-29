@@ -71,17 +71,17 @@ int FUN_00131e40(int player, int id_, int flag)
     }
     if (r == 0 && !(g_9ba210 & 0x80)) {
         for (i = 0; i < 3; i++) {
-            if (id == g_9bdb50[player * 584 + i * 32 + 0x150]) r = 1;
+            if (id == ((unsigned char *)g_sides)[player * 584 + i * 32 + 0x150]) r = 1;
         }
     }
     if (r == 0 && id == 47) {
         for (i = 0; i < 3; i++) {
-            if (g_9bdb50[player * 584 + i * 32 + 0x150] == 30) r = 1;
+            if (((unsigned char *)g_sides)[player * 584 + i * 32 + 0x150] == 30) r = 1;
         }
     }
     if (r == 0 && id == 30) {
         for (i = 0; i < 3; i++) {
-            if (g_9bdb50[player * 584 + i * 32 + 0x150] == 47) r = 1;
+            if (((unsigned char *)g_sides)[player * 584 + i * 32 + 0x150] == 47) r = 1;
         }
     }
     return r;

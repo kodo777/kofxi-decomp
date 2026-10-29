@@ -6,7 +6,7 @@ extern void FUN_00171ad0(int a);
 void FUN_0033a5f0(void)
 {
     int i, j;
-    int *p = (int *)g_9bdb50;
+    int *p = (int *)g_sides;   /* int view of Side: p[25..47], p[48..71], p[80..82]; p += 146 is one Side */
     int *q;
 
     for (i = 0; i < 4; i++) {

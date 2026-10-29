@@ -24,8 +24,8 @@ void FUN_0017c0a0(void)
         for (j = 0; j < 2; j++) {
             if ((g_9bdb00 & (1 << i)) && (g_9bda88 & (1 << j))) {
                 if (g_gameMode == GM_ENDLESS) {
-                    if (FUN_0017c410(*(unsigned short *)(g_9bdb50 + i * 0x248 + 0x14)) < 10) {
-                        (&g_9bda58)[i] |= 2;
+                    if (FUN_0017c410(g_sides[i].h14) < 10) {
+                        g_9bda58[i] |= 2;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;
                         g_9bb6b8[i] = 0;
@@ -33,8 +33,8 @@ void FUN_0017c0a0(void)
                         g_9bb6c0[i] = 0;
                     }
                 } else if (j == 0) {
-                    if (FUN_0017c330(*(int *)(g_9bdb50 + i * 0x248 + 0x44)) < 10) {
-                        (&g_9bda58)[i] |= 1;
+                    if (FUN_0017c330(g_sides[i].i44) < 10) {
+                        g_9bda58[i] |= 1;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;
                         g_9bb6b8[i] = 0;
@@ -42,8 +42,8 @@ void FUN_0017c0a0(void)
                         g_9bb6c0[i] = 0;
                     }
                 } else {
-                    if (FUN_0017c410(*(unsigned short *)(g_9bdb50 + i * 0x248 + 0x14)) < 10) {
-                        (&g_9bda58)[i] |= 2;
+                    if (FUN_0017c410(g_sides[i].h14) < 10) {
+                        g_9bda58[i] |= 2;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;
                         g_9bb6b8[i] = 0;

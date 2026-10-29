@@ -22,6 +22,6 @@ void FUN_001a1c70(void)
     FUN_00301fd0();
     FUN_00341080();
     FUN_0033ba10();
-    g_9bda58 = 0;
-    g_9bda59 = 0;
+    g_9bda58[0] = 0;
+    g_9bda58[1] = 0;
 }

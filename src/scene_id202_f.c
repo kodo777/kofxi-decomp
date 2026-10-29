@@ -26,8 +26,8 @@ void scene_MainMenu_F(void)
     FUN_001a0430();
     FUN_0033a5f0();
     g_9bdae0 |= 2;
-    g_9bda58 = 0;
-    g_9bda59 = 0;
+    g_9bda58[0] = 0;
+    g_9bda58[1] = 0;
     FUN_001a1c70();
     FUN_001a4b00();
     FUN_0032c7d0();

@@ -3,6 +3,7 @@
 #define SYMBOLS_H
 #include "gamemode.h"
 #include "settings.h"
+#include "scene.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -18,11 +19,8 @@ extern signed char    g_92f340;
 extern unsigned char  g_gameMode;       /* 0x9E9780 */
 extern unsigned char  g_9cb286;       /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
-extern unsigned char  g_9bdb50[];     /* 0x9BDB50, 4 entries of 0x248 bytes */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
-extern unsigned char  g_9bda58;       /* 0x9BDA58 */
-extern unsigned char  g_9bda59;       /* 0x9BDA59 */
 extern unsigned char  g_9bdae0;       /* 0x9BDAE0, flag byte */
 extern unsigned char  g_9bb578;       /* 0x9BB578 */
 extern unsigned char  g_9bec90[];     /* 0x9BEC90 */
@@ -181,6 +179,5 @@ void FUN_001297c8();
 int FUN_001a4b80(int a);
 void FUN_001a3db0(void *a, int b);
 void FUN_00309710(void);
-extern short g_9bdca4[][292]; /* 0x9BDCA4 */
 extern unsigned char  g_9cb26b;       /* 0x9CB26B */
 extern int            g_35e0e0[];     /* 0x35E0E0 */
