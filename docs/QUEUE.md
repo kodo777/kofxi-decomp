@@ -136,7 +136,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 125 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | failed | CW constant-folds 999.0f/255.0f (ours 160 vs 188 bytes); original does runtime div.s of lui-immediates. Tried float literals, float locals, int locals cast to float; same blocker as FUN_0014aaf0 |
 | 126 | 0x14ce20 | FUN_0014ce20 | 208 | scene-d2 | - |  | failed | 99.4%: only tail compare differs (target lhu v0/andi v1/slt v0,v1 + bnezl; ours swaps regs, inverts branch). volatile Pair best on stack + separate g_35e3b0/g_35e3b2 shorts needed; tried < and >= forms |
 | 127 | 0x14cb80 | FUN_0014cb80 | 224 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bbe20 | failed | 90.8%: only register allocation differs (target keeps idx in a2 / table base in a1, ours a1/a0); tried idx local, inline, int vs uchar param, byte-offset, 3 separate u16 arrays |
-| 128 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | todo |  |
+| 128 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | failed | CW folds 999.0f/255.0f (original keeps runtime div.s of lui immediates); same blocker as 0x14AAF0/0x14AB80; 2 attempts, also id-compare shape/regalloc differ |
 | 129 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | todo |  |
 | 130 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | todo |  |
 | 131 | 0x14d2f0 | FUN_0014d2f0 | 656 | scene-d2 | rodata1 |  | todo |  |
