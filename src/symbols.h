@@ -53,7 +53,7 @@ extern Ent           *g_9b07e0[256];  /* 0x9B07E0 */
 extern struct Task   *g_9affd0[256][2];  /* 0x9AFFD0, per-id task list head/tail */
 extern Blk            g_92f7c0;       /* 0x92F7C0 */
 extern Blk           *g_92f7b8;       /* 0x92F7B8 */
-extern short          g_9b07d0;       /* 0x9B07D0 */
+extern unsigned short g_9b07d0;      /* 0x9B07D0 */
 void *mem_setWords(void *dst, int v, int n);  /* 0x19F5B0 */
 
 void setSceneId(unsigned short id);   /* 0x1A0530 */

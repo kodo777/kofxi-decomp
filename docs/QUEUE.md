@@ -102,7 +102,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 91 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | failed | 95.7% (548 vs 544 bytes): compiler reloads li a1,255 before the first call (original reuses a1 from the top); sll order of n*0x248 differs. Tried 73*8, local ff var (int/uchar), prototyped callees. |
 | 92 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
 | 93 | 0x303640 | FUN_00303640 | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
-| 94 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | todo |  |
+| 94 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
 | 95 | 0x156000 | FUN_00156000 | 64 | scene-d2 | - |  | todo |  |
 | 96 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | todo |  |
 | 97 | 0x19f120 | FUN_0019f120 | 96 | scene-d2 | calls4,fpu | 001224c0 00122c28 00123048 00128ef8 | todo |  |
