@@ -35,7 +35,9 @@ extern int            g_1dde808;
 extern unsigned char  g_1dde818;
 extern unsigned char  g_1dde820;
 
-extern unsigned char  g_9bdb08;       /* 0x9BDB08, per-slot pending bits */
+extern unsigned char  g_9bdab8[];     /* 0x9BDAB8, per-slot bytes */
+extern unsigned char  g_9bdb00;       /* 0x9BDB00, per-slot bit mask */
+extern unsigned char  g_9bdb08;      /* 0x9BDB08, per-slot pending bits */
 void FUN_0019ffc0(int slot);          /* 0x19FFC0 */
 
 /* entry pool (FUN_00155a10) */
