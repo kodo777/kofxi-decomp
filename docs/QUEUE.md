@@ -143,7 +143,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 132 | 0x13b420 | FUN_0013b420 | 64 | scene-d2 | calls3 | 00137130 0013b290 0013b360 | matched | src/fun_0013b420.c |
 | 133 | 0x19fe60 | FUN_0019fe60 | 160 | scene-d2 | - |  | matched | src/fun_0019fe60.c |
 | 134 | 0x13b150 | FUN_0013b150 | 160 | scene-d2 | - |  | matched | src/fun_0013b150.c |
-| 135 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | todo |  |
+| 135 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | matched | src/fun_0014af50.c |
 | 136 | 0x137130 | FUN_00137130 | 304 | scene-d2 | calls2 | 0013b010 0013b150 | todo |  |
 | 137 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | todo |  |
 | 138 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | todo |  |
