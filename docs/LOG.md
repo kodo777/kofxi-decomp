@@ -139,3 +139,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
   - GCC's default for `%` is `bnez; div; break 7` exactly like FUN_001507e0's target (CW emits none in 390 variants). So 1507e0 is consistent with GCC output or a GCC-built TU, but the CW-shaped C cannot be checked against it without rewriting.
   - GCC folds 999.0f/255.0f too (len24 vs 36 for 14aaf0), so the unfolded float divides are NOT explained by GCC; more likely the operands are runtime values in the original source (macros over variables / non-const globals).
   - Branch-likely is not a GCC marker here: 16 matched CW units contain beql/bnel, so that fingerprint (docs/INVENTORY.md) is wrong for this CW build.
+- decomp-permuter set up (see docs/TOOLS.md); smoke test on FUN_0019ffc0 ran (base score 275). Started scripts/permute_all.sh 2 4 in the background (2 h each on 0019ffc0, 130980, 156070, 1a3f30).
