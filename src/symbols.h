@@ -158,3 +158,16 @@ void FUN_0011da08(int a, int b, char *c);  /* 0x11DA08 */
 
 extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
 void FUN_0033ba10(void);  /* 0x33BA10 */
+extern int g_9bda20;
+extern unsigned short g_92f108, g_92f10a, g_9bdb3c, g_9bdb20, g_9bdb3e, g_9bdb22;
+extern short g_92f348;
+extern unsigned char g_9bd9c8;
+extern int g_1d31e50;
+extern char s_3dd148[];
+void FUN_001a4b00(void);
+void FUN_0032c7d0(void);
+void FUN_00152b10(void);
+void FUN_001297c8(void *a, char *b, int c, int d);
+int FUN_001a4b80(int a);
+void FUN_001a3db0(void *a, int b);
+void FUN_00309710(void);
