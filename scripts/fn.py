@@ -71,7 +71,9 @@ elif cmd == 'status':
     print(next((c[8] for _, c in R if int(c[2], 16) == a), 'unknown'))
 elif cmd == 'draft': print(sh([PY, '-I', 'scripts/draft.py', sys.argv[2]]).stdout)
 elif cmd == 'start':
-    addr = int(sys.argv[2], 0); name = uname(addr).lower(); end = unit_end(addr)
+    addr = int(sys.argv[2], 0)
+    if not any(int(c[2], 16) == addr for _, c in rows()[1]): sys.exit('0x%X is not an address in docs/QUEUE.md (mistyped? e.g. 0xaa00 for 0x14aa00); refusing to create a unit' % addr)
+    name = uname(addr).lower(); end = unit_end(addr)
     ro = sys.argv[sys.argv.index('--rodata') + 1:sys.argv.index('--rodata') + 3] if '--rodata' in sys.argv else []
     if any(r[0] == name for r in cfile_rows()): sys.exit('unit exists')
     if ro and not (len(ro) == 2 and 0x358400 <= int(ro[0], 0) < int(ro[1], 0) <= 0x4056FF and int(ro[0], 0) % 16 == 0 and int(ro[1], 0) % 16 == 0):
