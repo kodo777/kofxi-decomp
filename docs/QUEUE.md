@@ -93,7 +93,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 82 | 0x19f5b0 | mem_setWords | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f5b0.c |
 | 83 | 0x19f750 | FUN_0019f750 | 16 | scene-d2 | - |  | matched | src/fun_0019f750.c |
 | 84 | 0x19b800 | FUN_0019b800 | 16 | scene-d2 | - |  | matched | src/fun_0019b800.c |
-| 85 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | todo |  |
+| 85 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
 | 86 | 0x19f320 | FUN_0019f320 | 16 | scene-d2 | - |  | todo |  |
 | 87 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | todo |  |
 | 88 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | todo |  |
