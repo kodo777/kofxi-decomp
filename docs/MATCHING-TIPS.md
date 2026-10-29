@@ -54,3 +54,4 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - Callees with unknown signatures: declare the minimum from the call site (`move a0,zero; move a1,zero; move a2,zero` => `(int,int,int)`); no return value use => `void`.
 - Workflow facts: one-function units (`scripts/fn.py start`) work because the unit range runs to the next 16-aligned function start; a new global needs a `calib/symbols.tsv` line before the link resolves it.
 - CW emits `switch` compare chains in reverse source order: to get tests 4,3,2,1,0 write `case 0: case 1: ... case 4:` ascending (scene_Id300 inner switch).
+- Constant-trip-count `for` loops get unrolled by CW; to keep the loop as in the original, use `do { ...; i += 6; ...; p += 6; } while (i < 7);` with a separate pointer and counter (FUN_00301fd0).

@@ -143,6 +143,8 @@ segments:
       - [0x103A40, asm, game_203940]   # game
       - [0x10EE90, asm, lib_20ed90]
       - [0x1FDDA0, asm, game_2fdca0]   # game
+      - [0x2020D0, c, fun_00301fd0]   # game
+      - [0x202120, asm, game_302020]   # game
       - [0x206E50, c, fun_00306d50]   # game
       - [0x206F50, asm, game_306e50]   # game
       - [0x206FC0, c, scene_id202_b]   # game

@@ -125,3 +125,4 @@ extern int            g_9bd590;       /* 0x9BD590 */
 extern unsigned char  g_9e95c0;       /* 0x9E95C0 */
 extern unsigned char  g_9e95c8;       /* 0x9E95C8 */
 #endif
+extern unsigned char g_unk_1cb0c70[];
