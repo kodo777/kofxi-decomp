@@ -126,6 +126,8 @@ segments:
       - [0x7C1A0, c, fun_0017c0a0]   # game
       - [0x7C3B0, asm, game_17c2b0]   # game
       - [0x87100, asm, game_187000]   # game
+      - [0x8A0E0, c, fun_00189fe0]   # game
+      - [0x8A110, asm, game_18a010]   # game
       - [0x8D530, c, fun_0018d430]   # game
       - [0x8D5F0, asm, game_18d4f0]   # game
       - [0x8D6A0, c, fun_0018d5a0]   # game
