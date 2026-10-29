@@ -30,6 +30,17 @@ extern int            g_1dde808;
 extern unsigned char  g_1dde818;
 extern unsigned char  g_1dde820;
 
+/* entry pool (FUN_00155a10) */
+typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
+typedef struct Blk { int a; int b; } Blk;
+extern Ent            g_9b0be0[256];  /* 0x9B0BE0 */
+extern Ent           *g_9b07e0[256];  /* 0x9B07E0 */
+extern int            g_9affd0[256][2];  /* 0x9AFFD0 */
+extern Blk            g_92f7c0;       /* 0x92F7C0 */
+extern Blk           *g_92f7b8;       /* 0x92F7B8 */
+extern short          g_9b07d0;       /* 0x9B07D0 */
+void *FUN_0019f5b0(void *dst, int v, int n);  /* 0x19F5B0 */
+
 void setSceneId(unsigned short id);   /* 0x1A0530 */
 int  scene_setNext(SceneFn fn);        /* 0x156340: stores the next-scene callback in g_92f78c, returns 1 */
 int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, returns 1 */
