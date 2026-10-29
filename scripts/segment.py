@@ -1,9 +1,10 @@
 """Two-state HMM (game=CodeWarrior-like, lib=GCC-like) over functions in address order.
-Emissions: nop-in-delay-slot count among branches+jals (binomial), branch-likely count among branches (binomial), and function start
-alignment (CodeWarrior aligns every function to 16, the GCC-built libraries only to 8: a start at 8 mod 16 is never game code).
+Emissions: nop-in-delay-slot count among branches+jals (binomial), optionally branch-likely count among branches (binomial; off by default,
+CW emits beql/bnel too, 16 matched CW units contain them), and function start alignment (CodeWarrior aligns every function to 16, the GCC-built libraries only to 8: a start at 8 mod 16 is never game code).
 Parameters fitted by EM over the whole binary; transitions are sticky. Needs build/fp.tsv (scripts/fingerprint.py).
 Output: build/segments.tsv (addr, P(game), state) and a summary on stdout."""
-import math, sys
+import math, os, sys
+USE_LIKELY = os.environ.get('SEG_LIKELY') == '1'; USE_NOP = os.environ.get('SEG_NOP', '1') == '1'
 rows = [l.split('\t') for l in open('build/fp.tsv').read().splitlines()[1:]]
 A = [int(r[0], 16) for r in rows]
 F = [list(map(int, r[1:])) for r in rows]          # words br brnop likely jal jalnop ...
@@ -15,7 +16,7 @@ al = [a % 16 == 0 for a in A]
 stay = float(sys.argv[1]) if len(sys.argv) > 1 else 0.995
 for it in range(30):
     N = len(A)
-    em = [[lb(k1[i], n1[i], p[s][0]) + lb(k2[i], n2[i], p[s][1]) + math.log(p[s][2] if al[i] else 1 - p[s][2]) for s in 'gl'] for i in range(N)]
+    em = [[(lb(k1[i], n1[i], p[s][0]) if USE_NOP else 0) + (lb(k2[i], n2[i], p[s][1]) if USE_LIKELY else 0) + math.log(p[s][2] if al[i] else 1 - p[s][2]) for s in 'gl'] for i in range(N)]
     # forward-backward in log space
     ls, lc = math.log(stay), math.log(1 - stay)
     def lse(a, b): m = max(a, b); return m + math.log(math.exp(a - m) + math.exp(b - m))

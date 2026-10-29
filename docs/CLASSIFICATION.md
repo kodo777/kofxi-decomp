@@ -60,3 +60,10 @@ the same, and it is 16-aligned half of the time anyway. The 81 are listed by `sc
 `config/splat.yaml` has one segment per run, game runs cut every ~48 KB at function starts, plus the four decompiled C units. The cuts inside a game run are
 arbitrary (names `game_XXXXXX`), not real translation-unit boundaries; the real ones are unknown. Ideas for finding them: monotonic growth of the rodata
 addresses each function references (string/table pools follow link order), `.rodata` jump tables, matching functions by call-graph communities.
+
+## Update 2026-10-30: branch-likely removed from the HMM
+CodeWarrior emits beql/bnel (see MATCHING-TIPS), and the fitted rates were nearly equal (game 0.21-0.23, library 0.17), so `scripts/segment.py` now ignores branch-likely
+(`SEG_LIKELY=1` brings it back, `SEG_NOP=0` also drops the nop-slot term). Re-run `make classify` pipeline (segment, classify), then `make split`, `make verify` (MATCH):
+- **0 functions change library -> game. 57 change game -> library** (2751 -> 2694 game): all 16-aligned, nop-slot ratio 0.10 (library-like), 27 of them had a branch-likely that had pushed them to game. Runs: 0x15B880 (8), 0x2FDCA0 (3), 0x30BB90 (6), 0x34BB50 (29), 0x34D7B0 (5) and 6 singles. None is in a C unit; all were `todo`, so they left the queue (2676 queued). They are probably 16-aligned GCC code.
+- Alignment-only variant (no codegen term at all, SEG_NOP=0): 2793 game, +42 library -> game, but those are the known library pockets (0x15A150, 0x178CF0, 0x31B5E0, 0x324E30, 0x2FD030 ...) with nop-slot ratio 0.08. Not adopted: alignment alone cannot separate 16-aligned GCC code. The 42 are NOT queued.
+- New UNCERTAIN runs in the report: game 0x118250 (5), 0x30C060 (9), 0x316BB0 (9); library 0x1789E0 (4), 0x34C2C0 (29).

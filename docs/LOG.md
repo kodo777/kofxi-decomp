@@ -140,3 +140,7 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
   - GCC folds 999.0f/255.0f too (len24 vs 36 for 14aaf0), so the unfolded float divides are NOT explained by GCC; more likely the operands are runtime values in the original source (macros over variables / non-const globals).
   - Branch-likely is not a GCC marker here: 16 matched CW units contain beql/bnel, so that fingerprint (docs/INVENTORY.md) is wrong for this CW build.
 - decomp-permuter set up (see docs/TOOLS.md); smoke test on FUN_0019ffc0 ran (base score 275). Started scripts/permute_all.sh 2 4 in the background (2 h each on 0019ffc0, 130980, 156070, 1a3f30).
+
+## 2026-10-30 reclassification without branch-likely
+- segment.py no longer uses branch-likely (env switches SEG_LIKELY / SEG_NOP). Result: 0 library->game, 57 game->library (details and the rejected alignment-only variant in docs/CLASSIFICATION.md). Queue regenerated (2676 items, 117 matched / 22 failed kept), splat regenerated, make verify MATCH.
+- The earlier batch (scripts/batch.sh 10) stopped after 3 non-matches: 0x14d2f0 failed, 0x17c410 failed (sonnet 99.5%, opus retry failed too), 0x17c330 failed (sonnet 93.6%, opus retry failed). 0 matched, 2 Opus retries.
