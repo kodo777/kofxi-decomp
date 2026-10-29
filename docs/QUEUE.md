@@ -107,7 +107,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 96 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | failed | 98.7%, same size; only register allocation differs (target prev=a0, sz+8=v1, compare temps v0/at; ours prev=a4, sz+8=a0). Tried lim local, decl order, goto structure, reusing n, b/prev init order |
 | 97 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | 001224c0 00122c28 00123048 00128ef8 | matched | src/fun_0019f120.c |
 | 98 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
-| 99 | 0x1a49d0 | FUN_001a49d0 | 64 | scene-d2 | - |  | todo |  |
+| 99 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |
 | 100 | 0x1a5870 | FUN_001a5870 | 96 | scene-d2 | - |  | todo |  |
 | 101 | 0x1a4db0 | FUN_001a4db0 | 208 | scene-d2 | - |  | todo |  |
 | 102 | 0x32d1e0 | FUN_0032d1e0 | 64 | scene-d2 | - |  | todo |  |

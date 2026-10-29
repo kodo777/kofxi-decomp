@@ -95,3 +95,4 @@
 - match: FUN_00301fd0 (0x301FD0) = fills 13 bytes at 1CB0C70 with 0xFF (6-byte body x2 then trailing store). for-loops with constant trip count get fully unrolled; a do-while with pointer p+=6 and separate i+=6 (i<7) keeps the loop. 4 attempts.
 - match: FUN_0019f320 (0x19F320) = empty no-op stub taking (int,int,char*); prototype in symbols.h must be reused in the definition. 1 attempt.
 - 0x19F120 rand_unitFloat: (float)(rand()%1000000)/1000000.0; soft-float runtime fptodp/dpdiv/dptofp at 0x1224C0/0x122C28/0x123048 (linker names reveal them).
+- 0x1A49D0 pool_allocSlot9eb900: first free slot (word +12 == 0) in 400x20-byte pool at g_9eb900; on full does *(int*)1 = 1 (deliberate crash). Matched as int* loop.

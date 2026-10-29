@@ -7,7 +7,7 @@ void FUN_001a4b00(void)
 
     FUN_001272d8(g_9eb900, 0, 8000);
     FUN_001272d8(g_9eb8a0, 0, 80);
-    p = FUN_001a49d0();
+    p = pool_allocSlot9eb900();
     g_9eb8f0 = p;
     p[0] = 0;
     p[1] = 0;
