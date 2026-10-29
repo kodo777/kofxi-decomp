@@ -59,7 +59,8 @@ segments:
       - [0x55EA0, c, scene_change]   # game
       - [0x55EC0, asm, game_155dc0]   # game
       - [0x56440, c, scene_next]   # game
-      - [0x56490, asm, game_156390]   # game
+      - [0x56490, c, scene_setlabel]   # game
+      - [0x564D0, asm, game_1563d0]   # game
       - [0x5A250, asm, lib_15a150]
       - [0x5B980, asm, game_15b880]   # game
       - [0x5DB50, c, scene_leaderselectb]   # game

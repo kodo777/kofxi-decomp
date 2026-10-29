@@ -65,4 +65,7 @@ void FUN_0019b800(int a);             /* 0x19B800 */
 extern unsigned char  g_9bace8;       /* 0x9BACE8 */
 extern unsigned char  g_4155d8;       /* 0x4155D8 */
 extern unsigned char  g_4155d0;       /* 0x4155D0 */
+extern char           g_92f7a2[];     /* 0x92F7A2 */
+extern char           g_92f7b1;       /* 0x92F7B1 */
+void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
 #endif
