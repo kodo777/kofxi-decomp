@@ -103,4 +103,6 @@ void FUN_0018d430(void);   /* 0x18D430 */
 void FUN_0032d1e0(void);   /* 0x32D1E0 */
 void FUN_0018f460(void);   /* 0x18F460 */
 void FUN_0018d5a0(int a);  /* 0x18D5A0 */
+extern signed char    g_1dde8e8;
+void FUN_00339e90(int a, int b, int c);  /* 0x339E90 */
 #endif
