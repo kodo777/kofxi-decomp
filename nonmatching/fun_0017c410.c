@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 99.5%: only slt/slti dest is v1 in ours vs at in target (bnezl at); switch case order (source 1,3,5,7,13) and ternary polarity (==6 ? ec50 : ecd0) fixed; tried if-chain, p/q pointer increments, a>=thr */
+/* NON-MATCHING best attempt: retry: 99.5%: only slt/slti dest is v1 in ours vs at in target (bnezl at / bnez at). Tried (run 1) if-chain, p/q pointer increments, a>=thr; (run 2) for+break (if becomes beqz at but loop test stays v1, 89%), do-while+return (99.5%, same), goto loop (98%, still v1, ternary flips). Sibling FUN_0017c330 (unmatched) shows the same at pattern; matched FUN_0017c0a0 gets at only for if(call()<10), v1 for loop tests. Untried: compare against a local copy of thr, unsigned/int param types, separate pointer vars per table */
 #include "symbols.h"
 
 /* FUN_0017c410 0x17C410, 176 bytes */
