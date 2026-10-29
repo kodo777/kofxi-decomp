@@ -88,4 +88,11 @@ extern unsigned short g_415a98;       /* 0x415A98 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
 int  FUN_00342e60(void);              /* 0x342E60 */
+extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
+extern char           g_9eb8a0[];     /* 0x9EB8A0, 80 bytes */
+extern int           *g_9eb8f0;       /* 0x9EB8F0 */
+extern char           g_9ed840[];     /* 0x9ED840 */
+void  FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
+int  *FUN_001a49d0(void);             /* 0x1A49D0 */
+void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
 #endif
