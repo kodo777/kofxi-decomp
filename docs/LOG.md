@@ -101,3 +101,4 @@
 - 0x339E90 FUN_00339e90: calls FUN_003396f0 twice (this, this+0x48) with string pairs selected by flag; matched first try.
 - 0x171AD0 FUN_00171ad0 matched: zeroes 12 halfwords (skipping +0xC) of slot i in array D_9B48C0, stride 0x22E; plain struct-pointer stores matched first try.
 - 0x14CEF0 FUN_0014cef0 matched: returns 0xff if slot (g_415dc0, stride 0x4180) byte 0 is set, else the unmasked arg; param must be int (index uses a & 0xff).
+- 0x19FE60 FUN_0019fe60 matched: zeroes 6 x 3 halfwords at slot(g_9bdb50, stride 0x248)+0x1ac; needed manual 5x-unrolled do-while with char* p += 30 and Slot* cast per iteration, then remainder v[i].
