@@ -139,7 +139,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 128 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | failed | CW folds 999.0f/255.0f (original keeps runtime div.s of lui immediates); same blocker as 0x14AAF0/0x14AB80; 2 attempts, also id-compare shape/regalloc differ |
 | 129 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | failed | 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_415dc0+0x4155 vs target D_00419F15 |
 | 130 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | failed | 79.8%: varargs fn; va_start via __builtin_next_arg(a1)-(n>=8?0:(8-n)*8) works but CW folds n=2 (target keeps li v1,2/slti runtime test); __builtin_args_info(0) crashes compiler (ICE CodeGen.c 897) |
-| 131 | 0x14d2f0 | FUN_0014d2f0 | 656 | scene-d2 | rodata1 |  | todo |  |
+| 131 | 0x14d2f0 | FUN_0014d2f0 | 656 | scene-d2 | rodata1 |  | skip | needs two rodata regions: local-array templates at 0x35e3c0-0x35e434 plus jump table at 0x3dcf60; cfiles.tsv supports one rodata range, so a C unit can't reproduce the layout |
 | 132 | 0x13b420 | FUN_0013b420 | 64 | scene-d2 | calls3 | 00137130 0013b290 0013b360 | todo |  |
 | 133 | 0x19fe60 | FUN_0019fe60 | 160 | scene-d2 | - |  | todo |  |
 | 134 | 0x13b150 | FUN_0013b150 | 160 | scene-d2 | - |  | todo |  |
