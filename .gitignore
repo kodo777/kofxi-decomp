@@ -22,6 +22,7 @@ calib/gap/mixpure.c
 calib/gap/sw_*.c
 assets/
 asm/
-include/
+include/macro.inc
 src/auto/
 logs/
+tmp/
