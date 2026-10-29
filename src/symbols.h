@@ -106,6 +106,7 @@ extern int            g_1dedd90;      /* 0x1DEDD90 */
 extern unsigned char  g_1de4308;      /* 0x1DE4308 */
 extern int g_1dcf380, g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
+extern int g_9bbc10, g_9bbc14, g_9bbc18, g_9bbc1c, g_9bbc20, g_9bbc24, g_9bbc28, g_9bbc2c, g_9bbc30, g_9bbc34, g_9bbc38, g_9bbc3c;
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
 extern unsigned char g_415d28;
 void FUN_0018d430(void);   /* 0x18D430 */
