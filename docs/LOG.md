@@ -126,3 +126,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - retry FUN_0019ffc0 (0x19FFC0): 95.7% -> 98.0%, same size: FUN_0019fe60 is called with one argument (a1 = 0xFF only by coincidence), inits moved next to the loop. Remaining: two temp registers rotated.
 - match: FUN_0014ce20 (0x14CE20) on retry: tail compare written `if (c <= (unsigned short)best.b) return 0xff; return best.a;` (operand order fixed the registers, early-return-first fixed the branch sense). 3 checks.
 - retry FUN_00131e40 (0x131E40): still 92.8-92.9% (CW CSEs the u16 id extension; target re-extends at every use). Member form gives identical code.
+- retry FUN_001507e0 (0x1507E0): 91.5% -> 95.9% with an indexed clear loop; blocked by a divide-by-zero trap (bnez/div/break 7) in the target that CW b198 does not emit for %. Tip added.
