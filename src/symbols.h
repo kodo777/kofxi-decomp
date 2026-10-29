@@ -14,6 +14,7 @@ extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
 extern signed char    g_92f340;
 extern unsigned char  g_9e9780;       /* 0x9E9780 */
+extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned char  g_9bdad8;       /* 0x9BDAD8 */
 extern unsigned char  g_9bda58;       /* 0x9BDA58 */
 extern unsigned char  g_9bda59;       /* 0x9BDA59 */
