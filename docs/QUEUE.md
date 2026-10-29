@@ -41,7 +41,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 30 | 0x329420 | scene_Id307_G | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_g.c |
 | 31 | 0x15da50 | scene_LeaderSelectB | 176 | scene | calls8,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_leaderselectb.c |
 | 32 | 0x15db00 | scene_LeaderSelectC | 160 | scene | calls6,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | matched | src/scene_leaderselectc.c |
-| 33 | 0x17bf20 | scene_Id30c | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | todo |  |
+| 33 | 0x17bf20 | scene_Id30c | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | matched | src/scene_id30c.c |
 | 34 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 35 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | todo |  |
 | 36 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |

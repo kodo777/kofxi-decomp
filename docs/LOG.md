@@ -82,3 +82,4 @@
 - scripts/duptest.py generates its own per-function asm (build/duptest/asm via asmgen.py), restores src/scene_next.c in a `finally`, exits non-zero on any difference. All 8 mixes IDENTICAL without any splat asm present.
 - Planned: scene_Id300 parked (idea: model 0x92F338-0x92F364 as a struct with bitfield flags at 0x92F364); struct-recovery pass after the scene-callee tier (include/ headers, `make verify` after each step).
 - scene_Id307_E (0x328C70) matched first try; same shape as 307_D, scene_change target is FUN_00328d00.
+- scene_Id30c (0x17BF20) matched: setSceneId(0x30C) init, setNext(0x19D740), change(0x17BFA0)
