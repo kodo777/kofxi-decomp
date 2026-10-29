@@ -22,8 +22,8 @@ for u in units:
     def vram(f):
         m = re.search(r'/\* [0-9A-F]+ ([0-9A-F]{8}) ', open(f).read()); return int(m.group(1), 16) if m else 0
     files.sort(key=vram)
-    text = [f for f in files if '.rodata' not in os.path.basename(f)]
-    ro = [f for f in files if '.rodata' in os.path.basename(f)]
+    text = [f for f in files if '.rodata' not in os.path.basename(f) and '.data' not in os.path.basename(f)]
+    ro = [f for f in files if '.rodata' in os.path.basename(f) or '.data' in os.path.basename(f)]
     src = '.include "macro.inc"\n' + ''.join(open(f).read() + '\n' for f in text + ro)
     p = '%s/%s.s' % (W, u); open(p, 'w').write(src)
     a = subprocess.run(['mips64-linux-gnu-as', '-EL', '-march=r5900', '-mabi=o64', '-G0', '-I', W + '/include', '-o', 'build/target/%s.o' % u, p], capture_output=True, text=True)

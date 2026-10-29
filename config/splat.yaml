@@ -41,16 +41,16 @@ segments:
       - [0x301E0, asm, game_1300e0]   # game
       - [0x308E0, c, fun_001307e0]   # game
       - [0x30900, c, fun_00130800]   # game
-      - [0x30940, asm, game_130840]   # game
+      - [0x30940, c, fun_00130840]   # game
       - [0x30A80, asm, game_130980]   # game
       - [0x30FE0, c, scene_charaselect]   # game
       - [0x310A0, asm, game_130fa0]   # game
       - [0x32340, c, fun_00132240]   # game
       - [0x32390, asm, game_132290]   # game
       - [0x34760, c, fun_00134660]   # game
-      - [0x347C0, asm, game_1346c0]   # game
+      - [0x347C0, c, scene_attractleadersel]   # game
       - [0x348F0, c, fun_001347f0]   # game
-      - [0x34950, asm, game_134850]   # game
+      - [0x34950, c, scene_leaderselect]   # game
       - [0x34A30, asm, game_134930]   # game
       - [0x3AEF0, asm, game_13adf0]   # game
       - [0x3B250, c, fun_0013b150]   # game
@@ -83,7 +83,7 @@ segments:
       - [0x55EA0, c, scene_change]   # game
       - [0x55EC0, asm, game_155dc0]   # game
       - [0x56100, c, fun_00156000]   # game
-      - [0x56140, asm, game_156040]   # game
+      - [0x56140, c, fun_00156040]   # game
       - [0x56170, asm, game_156070]   # game
       - [0x56440, c, scene_next]   # game
       - [0x56490, c, scene_setlabel]   # game
@@ -163,7 +163,7 @@ segments:
       - [0x9F330, c, fun_0019f230]   # game
       - [0x9F370, asm, game_19f270]   # game
       - [0x9F420, c, fun_0019f320]   # game
-      - [0x9F430, asm, game_19f330]   # game
+      - [0x9F430, c, fun_0019f330]   # game
       - [0x9F440, asm, game_19f340]   # game
       - [0x9F640, c, fun_0019f540]   # game
       - [0x9F650, asm, game_19f550]   # game
@@ -177,7 +177,7 @@ segments:
       - [0x9FF60, c, fun_0019fe60]   # game
       - [0xA0000, asm, game_19ff00]   # game
       - [0xA0500, c, fun_001a0400]   # game
-      - [0xA0530, asm, game_1a0430]   # game
+      - [0xA0530, c, fun_001a0430]   # game
       - [0xA05B0, asm, game_1a04b0]   # game
       - [0xA0630, c, set_scene_id]   # game
       - [0xA0660, asm, game_1a0560]   # game
@@ -244,11 +244,11 @@ segments:
       - [0x22C8D0, c, fun_0032c7d0]   # game
       - [0x22C990, asm, game_32c890]   # game
       - [0x22D2E0, c, fun_0032d1e0]   # game
-      - [0x22D320, asm, game_32d220]   # game
+      - [0x22D320, c, fun_0032d220]   # game
       - [0x22D3A0, asm, game_32d2a0]   # game
       - [0x22FBF0, c, fun_0032faf0]   # game
-      - [0x22FCA0, asm, game_32fba0]   # game
-      - [0x22FD40, asm, game_32fc40]   # game
+      - [0x22FCA0, c, fun_0032fba0]   # game
+      - [0x22FD40, c, fun_0032fc40]   # game
       - [0x22FDD0, asm, game_32fcd0]   # game
       - [0x232A80, asm, game_332980]   # game
       - [0x239F90, c, fun_00339e90]   # game

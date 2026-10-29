@@ -59,3 +59,10 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 
 ## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
 The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. Untried: volatile operands, operands passed in from a caller, `-O` pragma changes around the function.
+
+## Open: varargs prologue (FUN_0015c870, nonmatching/fun_0015c870.c, 79.8%)
+Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area at 96..136(sp), and va_start = address of the last named arg minus `(8-n)*8` when n<8 (n = number of named GPR args, 2 here).
+- Works: `char *ap = (char *)__builtin_next_arg(a1) - (n >= 8 ? 0 : (8 - n) * 8);` gets the save area and the offset right.
+- Fails: CW folds `n = 2` so the `li/slti` test disappears. `__builtin_args_info(0)` (what a stdarg.h would use for n) ICEs the compiler (CodeGen.c 897) in this setup.
+- Untried: `volatile int n`, passing n via a static, other `__builtin_*` spellings from the CW MIPS stdarg.h, `#include <stdarg.h>` with `va_start` (decomp.me builds under tools/compilers ship no headers, so the real header is not available here).
+- Research: web searches (CodeWarrior/mwcps2 + va_start, __builtin_args_info, stdarg) found no CW-specific write-up; only GCC-era va-mips.h, which also uses `__builtin_next_arg` plus `__builtin_args_info`. That suggests the original source used the stock `va_start` macro, so the real MIPS CW stdarg.h is the thing to find (a CodeWarrior for PS2 install or MSL headers).

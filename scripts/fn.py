@@ -1,7 +1,7 @@
 """One entry point for the matching loop (so an unattended run needs only `python3 -I scripts/fn.py ...`, make, git add/commit).
   next                      print the first `todo` row of docs/QUEUE.md with disassembly, callers and a C stub hint
   info ADDR                 same for any queue address
-  start ADDR [--rodata S E] create the one-function unit: config/cfiles.tsv row, src/<unit>.c stub, re-split (make split)
+  start ADDR [--rodata S E [S E]] create the one-function unit: config/cfiles.tsv row, src/<unit>.c stub, re-split (make split)
   check UNIT                build the unit (gap.sh), link the whole image, `make verify`, objdiff of the unit's function(s)
   done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
@@ -74,10 +74,15 @@ elif cmd == 'start':
     addr = int(sys.argv[2], 0)
     if not any(int(c[2], 16) == addr for _, c in rows()[1]): sys.exit('0x%X is not an address in docs/QUEUE.md (mistyped? e.g. 0xaa00 for 0x14aa00); refusing to create a unit' % addr)
     name = uname(addr).lower(); end = unit_end(addr)
-    ro = sys.argv[sys.argv.index('--rodata') + 1:sys.argv.index('--rodata') + 3] if '--rodata' in sys.argv else []
+    ro = sys.argv[sys.argv.index('--rodata') + 1:] if '--rodata' in sys.argv else []   # START END pairs, any number
     if any(r[0] == name for r in cfile_rows()): sys.exit('unit exists')
-    if ro and not (len(ro) == 2 and 0x358400 <= int(ro[0], 0) < int(ro[1], 0) <= 0x4056FF and int(ro[0], 0) % 16 == 0 and int(ro[1], 0) % 16 == 0):
-        sys.exit('--rodata START END must be 16-aligned addresses inside 0x358400-0x4056FF; omit it for strings (use extern char s_xxxxxx[])')
+    ok = len(ro) % 2 == 0 and all(0x358400 <= int(ro[i], 0) < int(ro[i + 1], 0) <= 0x4056FF and int(ro[i], 0) % 16 == 0 and int(ro[i + 1], 0) % 16 == 0 for i in range(0, len(ro), 2))
+    if ro and not ok:
+        sys.exit('--rodata takes START END pairs: 16-aligned addresses inside 0x358400-0x4056FF; omit it for strings (use extern char s_xxxxxx[])')
+    if ro:   # ranges below 0x3D4700 are the unit's .data, above it its .rodata; one of each kind per unit, no straddling
+        kinds = ['.data' if int(ro[i + 1], 0) <= 0x3D4700 else '.rodata' for i in range(0, len(ro), 2)]
+        if any(int(ro[i], 0) < 0x3D4700 < int(ro[i + 1], 0) for i in range(0, len(ro), 2)): sys.exit('a range straddles the .data/.rodata split at 0x3D4700')
+        if len(set(kinds)) != len(kinds): sys.exit('at most one .data and one .rodata range per unit (one object has one such section)')
     with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
     p = 'src/%s.c' % name
     if not os.path.exists(p):
