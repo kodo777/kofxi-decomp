@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 99.4%: only tail compare differs (target lhu v0/andi v1/slt v0,v1 + bnezl; ours swaps regs, inverts branch). volatile Pair best on stack + separate g_35e3b0/g_35e3b2 shorts needed; tried < and >= forms */
 #include "symbols.h"
 
 typedef struct Slot {
@@ -38,8 +37,8 @@ unsigned char FUN_0014ce20(unsigned char a, unsigned char b, unsigned char c)
             best.b = s->f414a;
         }
     }
-    if ((unsigned short)best.b < c) {
-        return best.a;
+    if (c <= (unsigned short)best.b) {
+        return 0xff;
     }
-    return 0xff;
+    return best.a;
 }
