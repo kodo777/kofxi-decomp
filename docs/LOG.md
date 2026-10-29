@@ -76,3 +76,8 @@
 - scene_CharaSelect (0x130EE0) matched first try; scene setup, sets id 0x301, next=scene_LeaderSelect, task 0x131170 (name s_3dc4e0).
 - scene_LeaderSelect (0x134850) matched first try: sets scene 0x302, skips to scene_GamePlay if FUN_001347f0() nonzero.
 - scene_GamDemo (0x328E10) matched: sets scene 0x306, creates task 0x328F50 (name s_4043d0), next scene 0x328EB0; globals 0x1DCF058/0x1DCF060 cleared.
+- Wrong `m2c` package audit: PyPI `m2c` 0.4.7 (yangbinnnn, 2018) is a pure-Python wheel (no setup.py, so no install-time code) of a Go/swagger code generator; its wheel is still in pip's cache and was read:
+  it only reads/writes `.m2c`/`.env` in the working directory and calls gofmt/git/tar for Go projects. It ran twice (`m2c --help`, `python -m m2c --help`) from the repo root with no `.m2c`/`.env`, so it only printed 3 lines / an
+  "init first" message; no network, no file writes (no `.m2c`/`.env` in the repo). Removed with psutil/watchdog/pyyaml; pyyaml 6.0.3 reinstalled (splat needs it). `.venv` now holds the real m2c (matt-kempster, commit c632946), PyYAML, no psutil/watchdog.
+- scripts/duptest.py generates its own per-function asm (build/duptest/asm via asmgen.py), restores src/scene_next.c in a `finally`, exits non-zero on any difference. All 8 mixes IDENTICAL without any splat asm present.
+- Planned: scene_Id300 parked (idea: model 0x92F338-0x92F364 as a struct with bitfield flags at 0x92F364); struct-recovery pass after the scene-callee tier (include/ headers, `make verify` after each step).
