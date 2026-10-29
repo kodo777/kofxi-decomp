@@ -61,7 +61,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 50 | 0x1558c0 | FUN_001558c0 | 128 | scene-d1 | calls7 | 0014cc60 0014d1f0 00155a10 00197f80 0019f540 00303640 0031e7 | matched | src/fun_001558c0.c |
 | 51 | 0x155b50 | task_create | 336 | scene-d1 | calls5 | 0012a598 00156000 00156040 00156070 0019f590 | matched | src/task_create.c |
 | 52 | 0x1a0cc0 | FUN_001a0cc0 | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
-| 53 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | todo |  |
+| 53 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
 | 54 | 0x197f80 | FUN_00197f80 | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | todo |  |
 | 55 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | todo |  |
 | 56 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | 0019f120 | todo |  |
