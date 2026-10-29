@@ -45,7 +45,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 34 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 35 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
 | 36 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
-| 37 | 0x14d1f0 | FUN_0014d1f0 | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | todo |  |
+| 37 | 0x14d1f0 | FUN_0014d1f0 | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
 | 38 | 0x155a10 | FUN_00155a10 | 320 | scene-d1 | calls1 | 0019f5b0 | todo |  |
 | 39 | 0x31e7f0 | FUN_0031e7f0 | 48 | scene-d1 | - |  | todo |  |
 | 40 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | todo |  |
