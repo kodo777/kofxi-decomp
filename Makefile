@@ -24,7 +24,7 @@ build/asm/%.s.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
 
-build/src/%.c.o: src/%.c src/symbols.h include/gamemode.h scripts/gap.sh
+build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh
 	@mkdir -p $(dir $@)
 	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
 

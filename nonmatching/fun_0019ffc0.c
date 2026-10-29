@@ -1,7 +1,6 @@
 /* NON-MATCHING best attempt: 95.7% (548 vs 544 bytes): compiler reloads li a1,255 before the first call (original reuses a1 from the top); sll order of n*0x248 differs. Tried 73*8, local ff var (int/uchar), prototyped callees. */
 #include "symbols.h"
 
-extern unsigned char g_92f35a;
 extern void FUN_0019fe60(int, int);
 extern void FUN_0019ff00(int);
 
@@ -123,7 +122,7 @@ void FUN_0019ffc0(int n)
     FUN_0019ff00(n);
     p[0x242] = 0;
     *(int *)(p + 0x244) = 0;
-    if (g_92f35a == 1 || g_92f35a == 3) {
+    if (g_settings.playStyle == 1 || g_settings.playStyle == 3) {
         p[5] = 1;
     }
 }

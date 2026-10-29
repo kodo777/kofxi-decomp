@@ -1,7 +1,6 @@
 /* NON-MATCHING best attempt: best 91.5%: first clear loop uses v0/v1 in target but v1/a0 in ours (extra addiu hoist, s4 save order); temps t0/t1 vs a4/a6; tried do-while, pointer-walking, decl order (reverse decl -> s-reg), j=0 after call, separate k counter */
 #include "symbols.h"
 
-extern unsigned char g_92f35b;
 extern char g_92f310[];
 extern char g_92f320[];
 extern char g_35e660[];
@@ -40,7 +39,7 @@ void FUN_001507e0(void)
     out = g_92f310;
     do {
         n = *a;
-        if (g_92f35b == 1) {
+        if (g_settings.opt0 == 1) {
             n = *b;
         }
         start = (short)(int)((float)n * rand_unitFloat());
@@ -49,7 +48,7 @@ void FUN_001507e0(void)
             do {
                 idx = (start + j) % n;
                 v = a[idx + 1];
-                if (g_92f35b == 1) {
+                if (g_settings.opt0 == 1) {
                     v = b[idx + 1];
                 }
                 if (g_92f320[v] == 0) {

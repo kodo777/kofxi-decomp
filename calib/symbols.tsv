@@ -29,7 +29,6 @@
 0x4155c0	g_4155c0	-
 0x4155c8	g_4155c8	-
 0x92f340	g_92f340	-
-0x92f360	g_92f360	-
 0x92f788	g_92f788	-
 0x92f7b8	g_92f7b8	-
 0x92f7c0	g_92f7c0	-
@@ -101,16 +100,11 @@
 0x9bda08	g_9bda08	-
 0x9bd9f8	g_9bd9f8	-
 0x9bda10	g_9bda10	-
-0x92f35a	g_92f35a	-
-0x92f35b	g_92f35b	-
-0x92f35c	g_92f35c	-
 0x9cb270	g_9cb270	-
 0x9cb273	g_9cb273	-
 0x3dc5a8	s_3dc5a8	-
 0x3dc5c0	s_3dc5c0	-
 0x9e9718	g_9e9718	-
-0x92f364	g_92f364	-
-0x92f35d	g_92f35d	-
 0x9cb274	g_9cb274	-
 0x415950	g_415950	-
 0x415958	g_415958	-
@@ -380,3 +374,4 @@
 0x35dc90	g_35dc90	-
 0x35c550	g_35c550	-
 0x9ba210	g_9ba210	-
+0x92f358	g_settings	likely	0xE

@@ -30,7 +30,7 @@ void scene_TitleToDemo(int p)
     FUN_001762f0();
     FUN_001768a0(p, 14);
     FUN_00178450();
-    if (g_92f360 == 1) {
+    if (g_settings.b08 == 1) {
         scene_change(FUN_00329760, p);
     } else {
         scene_change(FUN_003297d0, p);

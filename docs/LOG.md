@@ -105,3 +105,10 @@
 
 ## 2026-10-29 scene and mode names (from analysis/notes/scene-observations.md)
 Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExit (0x5), scene_TitleToDemo (0x8), scene_AttractTitle (0x100), scene_TitleMenu (0x201), scene_MainMenu_A..F (0x202), scene_ModeSetup (0x300, was Id300), scene_CharaSelect, scene_Continue (0x304, likely), scene_GameOver (0x306, likely), scene_WinQuote_A/B (0x308, likely), scene_NameEntry (0x30C). 0x9E9780 is now g_gameMode with enum GameMode in include/gamemode.h (Makefile gets `-i include`); matched code uses GM_* constants. 0x006, 0x200, 0x305, 0x307 stay unnamed (see Still unknown in the notes). make verify MATCH; gaptest and duptest pass (calib names updated).
+
+## 2026-10-29 struct recovery: settings block 0x92F358 (include/settings.h)
+- `Settings g_settings` at 0x92F358 (14 bytes, size column 0xE in calib/symbols.tsv): optB/optA (copies of g_9cb272/g_9cb271 at init), playStyle (0x35A: 0 arcade/practice, 1 single, 2 team, 3 endless), opt0/opt3/opt4 (copies of g_9cb270/273/274 per mode), b06..b0b, flags (0x364, SETF_0..SETF_6 masks), b0d. Layout from the init function FUN_001549b0.
+- Base is 0x92F358, not 0x92F338: 0x92F338/340/348/350 are 8 apart like every separately declared CW bss global; they stay scalars (g_92f338, g_92f340, g_92f348, D_0092F350).
+- Bitfields rejected: CW emits dsll32/dsrl32 extraction and and/or merges; the original has andi/ori masks (tested on scene_CntDemoB, 97.3% with a bitfield vs MATCH with `& SETF_3`). Tip added.
+- Switched: scene_CntDemoB (flags & SETF_3), scene_AttractLeaderSel (playStyle/opt0/opt3), scene_TitleToDemo (b08). Each checked with fn.py check: MATCH and objdiff 100%. Nonmatching attempts (scene_id300, fun_00137130, fun_001507e0, fun_0019ffc0) renamed textually.
+- Old names g_92f35a/5b/5c/5d/60/64 removed from calib/symbols.tsv. scripts/gen_symbol_addrs.py takes an optional 4th size column (splat `size:`), so target asm reads `g_settings + 0xN`. The frozen calibration sources still use g_92f360: scripts/linkcheck.py also reads calib/aliases.tsv (names never given to splat). gaptest and duptest pass; make verify MATCH.

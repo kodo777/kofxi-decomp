@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_92f364;
 extern unsigned char g_9bdb00;
 extern unsigned char g_9b4830;
 extern int           g_9b4828;
@@ -35,7 +34,7 @@ void scene_CntDemoB(int p)
     g_9b4830 = 0;
     v = g_9bdb00;
     FUN_001a0cc0();
-    if ((g_92f364 & 8) && (v & 3) != 3) {
+    if ((g_settings.flags & SETF_3) && (v & 3) != 3) {
         q = task_create(FUN_001711b0, s_3dd4d0, 9, 4, 0)->p;
         g_9b4828 = 0;
         *q = -1;

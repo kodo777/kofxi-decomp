@@ -3,11 +3,13 @@ defined function's bytes with the original ELF at its address. No masking: a fun
 Handles R_MIPS_26 (jal/j), HI16/LO16 pairs, R_MIPS_32. Any other relocation type or unmapped symbol is an error.
 Usage: python3 -I scripts/linkcheck.py OBJ.o [--symbols calib/symbols.tsv] [--rodata ADDR]
 --rodata: the object has exactly one .rodata section (e.g. a jump table); it is placed at ADDR, its relocations are resolved and its bytes
-compared with the ELF, and every symbol defined in it (any name) resolves relative to ADDR."""
-import struct, sys
+compared with the ELF, and every symbol defined in it (any name) resolves relative to ADDR.
+calib/aliases.tsv (same format) adds names that only the frozen calibration sources use (old scalar names of struct members);
+they are not given to splat, so the split asm keeps the struct name."""
+import os, struct, sys
 ELF = 'analysis/work/SLPS_256.60'
 symf = sys.argv[sys.argv.index('--symbols') + 1] if '--symbols' in sys.argv else 'calib/symbols.tsv'
-addr = {n: int(a, 0) for a, n in (l.split('\t')[:2] for l in open(symf).read().split('\n') if l.strip())}
+addr = {n: int(a, 0) for f in (symf, 'calib/aliases.tsv') if os.path.exists(f) for a, n in (l.split('\t')[:2] for l in open(f).read().split('\n') if l.strip())}
 rod = int(sys.argv[sys.argv.index('--rodata') + 1], 0) if '--rodata' in sys.argv else None
 d = open(sys.argv[1], 'rb').read()
 orig = open(ELF, 'rb').read()

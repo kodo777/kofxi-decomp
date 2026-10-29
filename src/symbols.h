@@ -2,13 +2,13 @@
 #ifndef SYMBOLS_H
 #define SYMBOLS_H
 #include "gamemode.h"
+#include "settings.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
 extern unsigned short g_sceneId;      /* 0x9BDAB0 */
 extern unsigned short g_prevSceneId;  /* 0x9BDAA8 */
 extern unsigned char  g_9bd9d0;       /* 0x9BD9D0, cleared on every scene change */
-extern unsigned char  g_92f360;
 extern unsigned char  g_9ba220;
 extern int            g_9ba228;
 extern int            g_9bd560;

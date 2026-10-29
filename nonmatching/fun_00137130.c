@@ -1,7 +1,6 @@
 /* NON-MATCHING best attempt: image byte-identical (99.6%) using g_9bdb50 indexing, but objdiff names relocs D_009BDB51/52; declaring those as separate symbols (calib/symbols.tsv) changes scheduling/reg alloc of lui/addiu (a0/v1 swap). Needs a way to get the symbol names without perturbing order. */
 #include "symbols.h"
 
-extern unsigned char g_92f35a;
 extern unsigned char D_009BDB51[];
 extern unsigned char D_009BDB52[];
 extern unsigned char FUN_0013b150(unsigned short arg0);
@@ -15,7 +14,7 @@ void FUN_00137130(int arg0, int arg1)
     unsigned char *q;
     unsigned char v;
 
-    if (g_92f35a == 0) {
+    if (g_settings.playStyle == 0) {
         D_009BDB51[arg0 * 0x248] = 0;
     } else {
         D_009BDB51[arg0 * 0x248] = 0xFF;
