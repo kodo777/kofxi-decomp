@@ -99,7 +99,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 88 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f590.c |
 | 89 | 0x1785c0 | FUN_001785c0 | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |
 | 90 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014adf0.c |
-| 91 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | failed | 95.7% (548 vs 544 bytes): compiler reloads li a1,255 before the first call (original reuses a1 from the top); sll order of n*0x248 differs. Tried 73*8, local ff var (int/uchar), prototyped callees. |
+| 91 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | failed | 98.0% (was 95.7%), same size now: FUN_0019fe60 takes one arg (the 0xFF in a1 is just left over, so the extra li a1,255 is gone); p = (unsigned char *)&g_sides[n]; ff local dropped; i/a2/a3 initialised just before the member loop fixed the n*0x248 sll order. Remaining: loop counter i in a2 vs target a4(reg 8), int pointer a2 in a4 vs target a2. Tried all orders of the three inits; next lever: rewrite with Side/SideMember members. |
 | 92 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
 | 93 | 0x303640 | FUN_00303640 | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
 | 94 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |

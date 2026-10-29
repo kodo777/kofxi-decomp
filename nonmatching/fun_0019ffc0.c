@@ -1,7 +1,7 @@
-/* NON-MATCHING best attempt: 95.7% (548 vs 544 bytes): compiler reloads li a1,255 before the first call (original reuses a1 from the top); sll order of n*0x248 differs. Tried 73*8, local ff var (int/uchar), prototyped callees. */
+/* NON-MATCHING best attempt: 98.0% (was 95.7%), same size now: FUN_0019fe60 takes one arg (the 0xFF in a1 is just left over, so the extra li a1,255 is gone); p = (unsigned char *)&g_sides[n]; ff local dropped; i/a2/a3 initialised just before the member loop fixed the n*0x248 sll order. Remaining: loop counter i in a2 vs target a4(reg 8), int pointer a2 in a4 vs target a2. Tried all orders of the three inits; next lever: rewrite with Side/SideMember members. */
 #include "symbols.h"
 
-extern void FUN_0019fe60(int, int);
+extern void FUN_0019fe60(int);
 extern void FUN_0019ff00(int);
 
 typedef struct Sub {
@@ -11,23 +11,19 @@ typedef struct Sub {
 /* FUN_0019ffc0 0x19FFC0, 544 bytes */
 void FUN_0019ffc0(int n)
 {
-    unsigned char *p = ((unsigned char *)g_sides) + n * 73 * 8;
+    unsigned char *p = (unsigned char *)&g_sides[n];
     unsigned char *a3;
     int *a2;
     int *v1;
     int i;
     int j;
-    unsigned char ff = 0xFF;
 
-    i = 0;
     p[0] = 0;
-    a3 = p;
     p[1] = 0;
-    a2 = (int *)p;
     p[2] = 0;
     p[3] = 0;
-    p[4] = ff;
-    p[6] = ff;
+    p[4] = 0xFF;
+    p[6] = 0xFF;
     p[7] = 0;
     p[8] = 0;
     p[9] = 0;
@@ -52,6 +48,9 @@ void FUN_0019ffc0(int n)
     *(unsigned short *)(p + 0x22) = 0;
     *(unsigned short *)(p + 0x24) = 0;
     *(unsigned short *)(p + 0x26) = 0;
+    i = 0;
+    a2 = (int *)p;
+    a3 = p;
     do {
         a3[0x14C] = 0xFF;
         a3[0x14D] = 0xFF;
@@ -118,7 +117,7 @@ void FUN_0019ffc0(int n)
     p[0x40] = 0;
     *(int *)(p + 0x3C) = 0;
     p[0x41] = 0;
-    FUN_0019fe60(n, ff);
+    FUN_0019fe60(n);
     FUN_0019ff00(n);
     p[0x242] = 0;
     *(int *)(p + 0x244) = 0;

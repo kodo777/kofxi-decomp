@@ -123,3 +123,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - retry FUN_00130980 (0x130980): still 98.6% (saved-register rotation, not struct-related); 5 more levers listed in the queue note.
 - retry FUN_00156070 (0x156070): still 98.7% (a0/a4 allocation of prev vs sz+8), 5 levers in the queue note.
 - retry FUN_001a3f30 (0x1A3F30): table 0x366DE0 is now `struct F1A3E g_366de0[920]` (size 0x7300; g_366df8 = its f18 removed); still 97.3% (v0/v1 and s3/s4 order).
+- retry FUN_0019ffc0 (0x19FFC0): 95.7% -> 98.0%, same size: FUN_0019fe60 is called with one argument (a1 = 0xFF only by coincidence), inits moved next to the loop. Remaining: two temp registers rotated.
