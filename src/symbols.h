@@ -149,3 +149,6 @@ void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */
 extern unsigned short g_9be8e4, g_9be8dc, g_9be984, g_9be97c;
 extern char g_9be8cb[], g_9be96b[];
 void FUN_0011da08(int a, int b, char *c);  /* 0x11DA08 */
+
+extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
+void FUN_0033ba10(void);  /* 0x33BA10 */
