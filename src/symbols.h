@@ -10,6 +10,8 @@ extern unsigned char  g_9bd9d0;       /* 0x9BD9D0, cleared on every scene change
 extern unsigned char  g_92f360;
 extern unsigned char  g_9ba220;
 extern int            g_9ba228;
+extern unsigned char  g_9ba230;
+extern char           g_9ba240[];
 extern signed char    g_92f340;
 extern unsigned char  g_9e9780;       /* 0x9E9780 */
 extern unsigned char  g_9bdad8;       /* 0x9BDAD8 */
