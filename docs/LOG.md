@@ -93,3 +93,4 @@
 - match: FUN_001a0910 (0x1A0910) = latches 9BDB10 into 9BDB00, clears 9BDAF8/9BDB10/9BDAE8/9BDB08, then clears byte +0xA of each of g_9bdaa0 slots (stride 0x248 at 9BDB50; compiler unrolls x8). Plain for loop; 2nd check: store order in source must be b10,af8,b08,ae8.
 - match: FUN_0014cc60 (0x14CC60) = calls FUN_001ba088(g_8fe4c0,-999) and FUN_001bb010(g_8fe4c0,1), then sets bytes 415CE8=0, 35E058=35E068=0xFF. Matched first try (u8 globals).
 - match: FUN_00301fd0 (0x301FD0) = fills 13 bytes at 1CB0C70 with 0xFF (6-byte body x2 then trailing store). for-loops with constant trip count get fully unrolled; a do-while with pointer p+=6 and separate i+=6 (i<7) keeps the loop. 4 attempts.
+- match: FUN_0019f320 (0x19F320) = empty no-op stub taking (int,int,char*); prototype in symbols.h must be reused in the definition. 1 attempt.
