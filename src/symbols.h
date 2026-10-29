@@ -114,4 +114,14 @@ void FUN_001a3180(void);  /* 0x1A3180 */
 extern unsigned char  g_9e9738;       /* 0x9E9738 */
 extern unsigned short g_9bea22;       /* 0x9BEA22 */
 extern unsigned short g_9bea2e;       /* 0x9BEA2E */
+extern unsigned char  g_9e9770;       /* 0x9E9770 */
+extern unsigned char  g_9e9758;       /* 0x9E9758 */
+extern unsigned char  g_9e9750;       /* 0x9E9750 */
+extern unsigned char  g_9e9760;       /* 0x9E9760 */
+extern int            g_9be4a0;       /* 0x9BE4A0 */
+extern int            g_9be498;       /* 0x9BE498 */
+extern unsigned char  g_9e9748;       /* 0x9E9748 */
+extern int            g_9bd590;       /* 0x9BD590 */
+extern unsigned char  g_9e95c0;       /* 0x9E95C0 */
+extern unsigned char  g_9e95c8;       /* 0x9E95C8 */
 #endif
