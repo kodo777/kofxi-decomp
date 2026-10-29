@@ -178,3 +178,4 @@ void FUN_001297c8();
 int FUN_001a4b80(int a);
 void FUN_001a3db0(void *a, int b);
 void FUN_00309710(void);
+extern short g_9bdca4[][292]; /* 0x9BDCA4 */
