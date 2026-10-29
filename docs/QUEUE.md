@@ -53,7 +53,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 42 | 0x1717d0 | FUN_001717d0 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
 | 43 | 0x1762f0 | FUN_001762f0 | 64 | scene-d1 | calls1 | 0019f5b0 | matched | src/fun_001762f0.c |
 | 44 | 0x1a0c00 | FUN_001a0c00 | 112 | scene-d1 | - |  | matched | src/fun_001a0c00.c |
-| 45 | 0x1768a0 | FUN_001768a0 | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | todo |  |
+| 45 | 0x1768a0 | FUN_001768a0 | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | matched | src/fun_001768a0.c |
 | 46 | 0x14bc30 | FUN_0014bc30 | 224 | scene-d1 | calls2,rodata2 | 001284a8 0014adf0 | todo |  |
 | 47 | 0x1307e0 | FUN_001307e0 | 32 | scene-d1 | - |  | todo |  |
 | 48 | 0x156390 | scene_setLabel | 64 | scene-d1 | calls1 | 0012a598 | todo |  |

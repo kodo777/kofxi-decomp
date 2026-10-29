@@ -73,6 +73,8 @@ segments:
       - [0x73BC0, asm, game_173ac0]   # game
       - [0x763F0, c, fun_001762f0]   # game
       - [0x76430, asm, game_176330]   # game
+      - [0x769A0, c, fun_001768a0]   # game
+      - [0x76A30, asm, game_176930]   # game
       - [0x78550, c, fun_00178450]   # game
       - [0x78560, asm, game_178460]   # game
       - [0x78DF0, asm, lib_178cf0]
