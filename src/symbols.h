@@ -100,6 +100,8 @@ extern char           g_9ed840[];     /* 0x9ED840 */
 void  FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
 int  *FUN_001a49d0(void);             /* 0x1A49D0 */
 void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
+extern int            g_1dedd90;      /* 0x1DEDD90 */
+extern unsigned char  g_1de4308;      /* 0x1DE4308 */
 extern int g_1dcf380, g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
