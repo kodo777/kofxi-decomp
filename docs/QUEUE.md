@@ -65,7 +65,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 54 | 0x197f80 | FUN_00197f80 | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
 | 55 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
 | 56 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | 0019f120 | failed | best 91.5%: first clear loop uses v0/v1 in target but v1/a0 in ours (extra addiu hoist, s4 save order); temps t0/t1 vs a4/a6; tried do-while, pointer-walking, decl order (reverse decl -> s-reg), j=0 after call, separate k counter |
-| 57 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 0019f120 | failed | 98.6%: logic and size identical; only register allocation differs (target s0=j,s1=dst ptr,s2=base ptr,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j; t-regs vs a-regs for inner temps). Tried decl orders, zeroing loop as a+=7 nested k loop, int cast of float. |
+| 57 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 0019f120 | failed | 98.6%: unchanged after retry (not struct-related): saved-reg rotation (target s0=j,s1=dst,s2=base,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j) and temp regs. Retry tried: unused int param (callers pass 0; kept), explicit dst pointer (89.5%), block-scoped j, do-while j (93.2%), swapped compare operands. Earlier: decl orders, zero loop a+=7, int cast. |
 | 58 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 001a49d0 001a5870 | matched | src/fun_001a4b00.c |
 | 59 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | 001a4db0 | matched | src/fun_0032d220.c |
 | 60 | 0x32c7d0 | FUN_0032c7d0 | 192 | scene-d1 | calls4 | 0018d430 0018d5a0 0018f460 0032d1e0 | matched | src/fun_0032c7d0.c |

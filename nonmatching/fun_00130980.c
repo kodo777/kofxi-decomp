@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 98.6%: logic and size identical; only register allocation differs (target s0=j,s1=dst ptr,s2=base ptr,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j; t-regs vs a-regs for inner temps). Tried decl orders, zeroing loop as a+=7 nested k loop, int cast of float. */
+/* NON-MATCHING best attempt: 98.6%: unchanged after retry (not struct-related): saved-reg rotation (target s0=j,s1=dst,s2=base,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j) and temp regs. Retry tried: unused int param (callers pass 0; kept), explicit dst pointer (89.5%), block-scoped j, do-while j (93.2%), swapped compare operands. Earlier: decl orders, zero loop a+=7, int cast. */
 #include "symbols.h"
 
 extern signed char g_35c4a0[11][3];   /* 0x35C4A0 */
@@ -7,7 +7,7 @@ void  FUN_00132240(void);             /* 0x132240 */
 float rand_unitFloat(void);             /* 0x19F120 */
 
 /* FUN_00130980 0x130980, 512 bytes */
-void FUN_00130980(void)
+void FUN_00130980(int arg)
 {
     signed char sel = -1;
     char used[21];
