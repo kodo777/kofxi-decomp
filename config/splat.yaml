@@ -105,6 +105,8 @@ segments:
       - [0x21C610, asm, game_31c510]   # game
       - [0x224F30, asm, lib_324e30]
       - [0x227340, asm, game_327240]   # game
+      - [0x228D70, c, scene_id307_e]   # game
+      - [0x228E00, asm, game_328d00]   # game
       - [0x228F10, c, scene_gamdemo]   # game
       - [0x228FB0, asm, game_328eb0]   # game
       - [0x229770, c, scene8_init]   # game

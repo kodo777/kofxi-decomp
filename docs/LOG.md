@@ -81,3 +81,4 @@
   "init first" message; no network, no file writes (no `.m2c`/`.env` in the repo). Removed with psutil/watchdog/pyyaml; pyyaml 6.0.3 reinstalled (splat needs it). `.venv` now holds the real m2c (matt-kempster, commit c632946), PyYAML, no psutil/watchdog.
 - scripts/duptest.py generates its own per-function asm (build/duptest/asm via asmgen.py), restores src/scene_next.c in a `finally`, exits non-zero on any difference. All 8 mixes IDENTICAL without any splat asm present.
 - Planned: scene_Id300 parked (idea: model 0x92F338-0x92F364 as a struct with bitfield flags at 0x92F364); struct-recovery pass after the scene-callee tier (include/ headers, `make verify` after each step).
+- scene_Id307_E (0x328C70) matched first try; same shape as 307_D, scene_change target is FUN_00328d00.
