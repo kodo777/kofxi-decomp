@@ -59,4 +59,5 @@ int  FUN_0019f750(char *a, char *b);  /* 0x19F750 */
 void FUN_0019f330(int a);             /* 0x19F330 */
 void FUN_0019f320(int a, int b, char *c);  /* 0x19F320 */
 void FUN_0019b800(int a);             /* 0x19B800 */
+extern unsigned char  g_9bace8;       /* 0x9BACE8 */
 #endif
