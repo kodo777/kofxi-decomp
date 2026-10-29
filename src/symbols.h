@@ -136,3 +136,6 @@ extern unsigned short g_9cec80;
 extern unsigned char g_3d1870[];
 extern unsigned short g_1d11510, g_1d11518, g_1d11520, g_1d11528;
 extern char s_4031d0[],s_4031e0[], s_4031f8[], s_403210[], s_403230[], s_403250[];
+extern int g_9eb7f8;
+extern int g_9eb800[];
+extern int g_9eb850[];

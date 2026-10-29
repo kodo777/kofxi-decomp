@@ -108,7 +108,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 97 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | 001224c0 00122c28 00123048 00128ef8 | matched | src/fun_0019f120.c |
 | 98 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
 | 99 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |
-| 100 | 0x1a5870 | FUN_001a5870 | 96 | scene-d2 | - |  | todo |  |
+| 100 | 0x1a5870 | FUN_001a5870 | 96 | scene-d2 | - |  | matched | src/fun_001a5870.c |
 | 101 | 0x1a4db0 | FUN_001a4db0 | 208 | scene-d2 | - |  | todo |  |
 | 102 | 0x32d1e0 | FUN_0032d1e0 | 64 | scene-d2 | - |  | todo |  |
 | 103 | 0x18f460 | FUN_0018f460 | 80 | scene-d2 | - |  | todo |  |
