@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 90.8%: only register allocation differs (target keeps idx in a2 / table base in a1, ours a1/a0); tried idx local, inline, int vs uchar param, byte-offset, 3 separate u16 arrays */
+/* NON-MATCHING best attempt: 90.8%: unchanged after retry. Retry tried: 6-byte struct table {a,b,c} at 0x35E230 (86.9%, loses the u16 andi 0xffff of id*3), decl order swap, u8 param + u16 index, temp for the g_415ce8 value; all leave idx in a1/table in a0 (target a2/a1, g_415ce8 lui later). */
 #include "symbols.h"
 
 extern int g_8fe4c0;
