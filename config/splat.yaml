@@ -50,6 +50,8 @@ segments:
       - [0x4D680, c, chara_switch]   # game
       - [0x4D760, asm, game_14d660]   # game
       - [0x531C0, asm, game_1530c0]   # game
+      - [0x55EA0, c, scene_change]   # game
+      - [0x55EC0, asm, game_155dc0]   # game
       - [0x56440, c, scene_next]   # game
       - [0x56490, asm, game_156390]   # game
       - [0x5A250, asm, lib_15a150]

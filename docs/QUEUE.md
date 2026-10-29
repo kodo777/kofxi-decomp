@@ -43,7 +43,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 32 | 0x15db00 | scene_LeaderSelectC | 160 | scene | calls6,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | matched | src/scene_leaderselectc.c |
 | 33 | 0x17bf20 | scene_Id30c | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | matched | src/scene_id30c.c |
 | 34 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
-| 35 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | todo |  |
+| 35 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
 | 36 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
 | 37 | 0x14d1f0 | FUN_0014d1f0 | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | todo |  |
 | 38 | 0x155a10 | FUN_00155a10 | 320 | scene-d1 | calls1 | 0019f5b0 | todo |  |
