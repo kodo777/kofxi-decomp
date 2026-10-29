@@ -176,6 +176,8 @@ segments:
       - [0x232A80, asm, game_332980]   # game
       - [0x23A0D0, c, fun_00339fd0]   # game
       - [0x23A0F0, asm, game_339ff0]   # game
+      - [0x23A6F0, c, fun_0033a5f0]   # game
+      - [0x23A7F0, asm, game_33a6f0]   # game
       - [0x23EB40, asm, game_33ea40]   # game
       - [0x24ACB0, asm, game_34abb0]   # game
       - [0x2540C0, c, scene_id202_f]   # game
