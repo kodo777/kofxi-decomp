@@ -39,6 +39,8 @@ segments:
       - [0x2E930, asm, game_12e830]   # game
       - [0x30100, c, fun_00130000]   # game
       - [0x301E0, asm, game_1300e0]   # game
+      - [0x308E0, c, fun_001307e0]   # game
+      - [0x30900, asm, game_130800]   # game
       - [0x30FE0, c, scene_charaselect]   # game
       - [0x310A0, asm, game_130fa0]   # game
       - [0x347C0, c, scene_attractleadersel]   # game
