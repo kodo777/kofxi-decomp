@@ -86,7 +86,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 75 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
 | 76 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
 | 77 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | matched | src/fun_001347f0.c |
-| 78 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 0019f1 | todo |  |
+| 78 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 0019f1 | skip | too large (2864 bytes): 8-way jump-table switch, many inlined float->u8/u16 conversions (rand*scale), 5 loops over 584-byte structs; m2c draft failed; smaller todo rows exist |
 | 79 | 0x197ff0 | FUN_00197ff0 | 144 | scene-d1 | - |  | todo |  |
 | 80 | 0x17c0a0 | FUN_0017c0a0 | 528 | scene-d1 | calls2 | 0017c330 0017c410 | todo |  |
 | 81 | 0x14ca70 | FUN_0014ca70 | 128 | scene-d2 | - |  | todo |  |
