@@ -20,7 +20,11 @@ extern unsigned char  g_gameMode;       /* 0x9E9780 */
 typedef struct { unsigned short a[5]; unsigned short thr; } Ent12;
 extern Ent12 g_92ec50[];      /* 0x92EC50 */
 extern Ent12 g_92ecd0[];      /* 0x92ECD0 */
-extern unsigned char  g_9cb286;       /* 0x9CB286 */
+typedef struct { unsigned a[3]; unsigned thr; } Ent16;
+extern Ent16 g_92ed50[];      /* 0x92ED50 */
+extern Ent16 g_92edf0[];      /* 0x92EDF0 */
+extern Ent16 g_92ee90[];      /* 0x92EE90 */
+extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
