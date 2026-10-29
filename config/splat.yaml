@@ -62,6 +62,8 @@ segments:
       - [0x4CBF0, asm, game_14caf0]   # game
       - [0x4CD60, c, fun_0014cc60]   # game
       - [0x4CDB0, asm, game_14ccb0]   # game
+      - [0x4CFF0, c, fun_0014cef0]   # game
+      - [0x4D030, asm, game_14cf30]   # game
       - [0x4D2F0, c, fun_0014d1f0]   # game
       - [0x4D3A0, asm, game_14d2a0]   # game
       - [0x4D680, c, chara_switch]   # game

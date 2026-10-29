@@ -100,3 +100,4 @@
 - 0x1A4DB0 pool_freeBlockCoalesce: finds node by key (+8) in list g_9eb8f0, marks free (+12=0 via used=1 then merges) and coalesces with prev/next free nodes (size +16). Matched with plain for(;n;n=n->next) + return; do-while/pre-check variants gave wrong delay slots.
 - 0x339E90 FUN_00339e90: calls FUN_003396f0 twice (this, this+0x48) with string pairs selected by flag; matched first try.
 - 0x171AD0 FUN_00171ad0 matched: zeroes 12 halfwords (skipping +0xC) of slot i in array D_9B48C0, stride 0x22E; plain struct-pointer stores matched first try.
+- 0x14CEF0 FUN_0014cef0 matched: returns 0xff if slot (g_415dc0, stride 0x4180) byte 0 is set, else the unmasked arg; param must be int (index uses a & 0xff).
