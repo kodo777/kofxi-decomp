@@ -53,7 +53,7 @@ extern struct Task   *g_9affd0[256][2];  /* 0x9AFFD0, per-id task list head/tail
 extern Blk            g_92f7c0;       /* 0x92F7C0 */
 extern Blk           *g_92f7b8;       /* 0x92F7B8 */
 extern short          g_9b07d0;       /* 0x9B07D0 */
-void *FUN_0019f5b0(void *dst, int v, int n);  /* 0x19F5B0 */
+void *mem_setWords(void *dst, int v, int n);  /* 0x19F5B0 */
 
 void setSceneId(unsigned short id);   /* 0x1A0530 */
 int  scene_setNext(SceneFn fn);        /* 0x156340: stores the next-scene callback in g_92f78c, returns 1 */
@@ -98,7 +98,7 @@ extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
 extern char           g_9eb8a0[];     /* 0x9EB8A0, 80 bytes */
 extern int           *g_9eb8f0;       /* 0x9EB8F0 */
 extern char           g_9ed840[];     /* 0x9ED840 */
-void  FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
+void *FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
 int  *FUN_001a49d0(void);             /* 0x1A49D0 */
 void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
 extern int            g_1dedd90;      /* 0x1DEDD90 */

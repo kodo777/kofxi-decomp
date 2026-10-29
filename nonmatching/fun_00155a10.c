@@ -15,7 +15,7 @@ void FUN_00155a10(void)
         g_9affd0[i][0] = 0;
         g_9affd0[i][1] = 0;
     }
-    FUN_0019f5b0(b, 0, 0x20202);
+    mem_setWords(b, 0, 0x20202);
     b->a = 0;
     b->b = 0x80808;
     g_92f7b8 = b;
