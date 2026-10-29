@@ -11,6 +11,7 @@ ELF = 'analysis/work/SLPS_256.60'
 VADDR_TO_OFF = 0xFFF00
 WIBO = 'tools/bin/wibo'
 BASE = ['-c', '-lang', 'c', '-sdatathreshold', '0']      # -sdatathreshold 0: original addresses globals with lui/lo16, not $gp
+EXTRA = ''
 OPTS = [f'-O{n}{s}' for n in (0, 1, 2, 3, 4) for s in ('', ',p', ',s')]
 
 def original(addr, size):
@@ -64,7 +65,7 @@ def job(a):
     b, cc, fl, fn, out = a
     o = os.path.join(out, '%s__%s__%s.o' % (os.path.basename(b), fl.replace(',', '').replace(' ', ''), fn['symbol']))
     if os.path.exists(o): os.remove(o)
-    r = subprocess.run([os.path.abspath(WIBO), cc] + BASE + fl.split() + ['-o', os.path.abspath(o), os.path.abspath(fn['src'])],
+    r = subprocess.run([os.path.abspath(WIBO), cc] + BASE + EXTRA.split() + fl.split() + ['-o', os.path.abspath(o), os.path.abspath(fn['src'])],
                        cwd=b, capture_output=True, text=True, env=dict(os.environ, MWCIncludes='/nonexistent'))
     if not os.path.exists(o): return 'CFAIL'
     try:
@@ -75,7 +76,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', default='calib/manifest.tsv'); ap.add_argument('--builds', default='.')
     ap.add_argument('--out', default='build/calib'); ap.add_argument('--opts', default=None, help='comma-free list sep by space')
-    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument('--extra', default='', help='extra compiler flags (e.g. absolute -i paths) for every compile')
+    a = ap.parse_args(); globals()['EXTRA'] = a.extra; os.makedirs(a.out, exist_ok=True)
     fns = [dict(r, addr=int(r['addr'], 0), size=int(r['size'], 0)) for r in csv.DictReader(open(a.manifest), delimiter='\t')]
     builds = sorted(b for b in glob.glob('tools/compilers/*') if os.path.isdir(b) and re.search(a.builds, b))
     opts = a.opts.split() if a.opts else OPTS

@@ -128,3 +128,10 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - retry FUN_00131e40 (0x131E40): still 92.8-92.9% (CW CSEs the u16 id extension; target re-extends at every use). Member form gives identical code.
 - retry FUN_001507e0 (0x1507E0): 91.5% -> 95.9% with an indexed clear loop; blocked by a divide-by-zero trap (bnez/div/break 7) in the target that CW b198 does not emit for %. Tip added.
 - retry FUN_0014cb80 (0x14CB80): still 90.8% (a1/a0 vs a2/a1), 4 levers in the note.
+
+## 2026-10-30 compiler-level blockers: calibrate sweep
+- scripts/calibrate.py gained `--extra` (flags added to every compile, e.g. absolute `-i src -i include`; kept out of the object name).
+- Swept FUN_001507e0, FUN_00131e40, FUN_0014aa00, FUN_0014aaf0, FUN_0014ab80 (best-attempt sources in nonmatching/) over all 26 CW builds x -O0..-O4 x {"", ,p, ,s} (390 compiles per function). No build/flag row matches any of them. 131e40 and 14aaf0 never reach the target length; 1507e0 best same-length row is 47/88 words different (b103/b119 -O4,p), far worse than b198's 95.9%; none of the 390 objects for 1507e0 contains `break 0,7`.
+- Alignment: all five start at 0 mod 16 (0x1507E0, 0x131E40, 0x14AA00, 0x14AAF0, 0x14AB80), so the 8 mod 16 library rule does not flag them.
+- `break 0,7` (word 0x1CD) occurs 322 times in 0x100000-0x3D0000, 29 in 0x130000-0x1B0000. None inside the 115 C units, but no matched function contains a division either, so this says nothing yet about whether game code uses it.
+- Still open: ee-gcc 2.96 test (needs a download, waiting for approval).
