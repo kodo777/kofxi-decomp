@@ -145,7 +145,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 134 | 0x13b150 | FUN_0013b150 | 160 | scene-d2 | - |  | matched | src/fun_0013b150.c |
 | 135 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | matched | src/fun_0014af50.c |
 | 136 | 0x137130 | FUN_00137130 | 304 | scene-d2 | calls2 | 0013b010 0013b150 | failed | image byte-identical (99.6%) using g_9bdb50 indexing, but objdiff names relocs D_009BDB51/52; declaring those as separate symbols (calib/symbols.tsv) changes scheduling/reg alloc of lui/addiu (a0/v1 swap). Needs a way to get the symbol names without perturbing order. |
-| 137 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | todo |  |
+| 137 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | failed | local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
 | 138 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | todo |  |
 | 139 | 0x17c410 | FUN_0017c410 | 176 | scene-d2 | - |  | todo |  |
 | 140 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | todo |  |
