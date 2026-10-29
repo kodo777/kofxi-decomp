@@ -95,4 +95,12 @@ extern char           g_9ed840[];     /* 0x9ED840 */
 void  FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
 int  *FUN_001a49d0(void);             /* 0x1A49D0 */
 void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
+extern int g_1dcf380, g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
+extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
+extern int g_411d10, g_9bd4d8, g_9bd4e0;
+extern unsigned char g_415d28;
+void FUN_0018d430(void);   /* 0x18D430 */
+void FUN_0032d1e0(void);   /* 0x32D1E0 */
+void FUN_0018f460(void);   /* 0x18F460 */
+void FUN_0018d5a0(int a);  /* 0x18D5A0 */
 #endif
