@@ -146,7 +146,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 135 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | matched | src/fun_0014af50.c |
 | 136 | 0x137130 | FUN_00137130 | 304 | scene-d2 | calls2 | 0013b010 0013b150 | matched | src/fun_00137130.c |
 | 137 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | failed | local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
-| 138 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | failed | 92.9%: switch+3 loops right; CW CSEs masked u16 id across the switch (target re-does andi a1,0xffff after each r test and recomputes id*10), 16 bytes short; tried u16 param, int param+cast macro, ptr vs indexed loops, id*5*2 |
+| 138 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | failed | 92.8%: after retry the team loops use g_sides[player].member[i].charaId (same code); still 16 bytes short because CW CSEs (unsigned short)id while the target re-does andi a1,0xffff at every use (even between the two g_35c550 tests). Retry tried: member form, static helper (82.5%, not inlined), inline helper (CSE'd again). Untried: id as a field of a struct passed by value, or the tests as separate inlined predicate functions. |
 | 139 | 0x17c410 | FUN_0017c410 | 176 | scene-d2 | - |  | todo |  |
 | 140 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | todo |  |
 | 141 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | todo |  |

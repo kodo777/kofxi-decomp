@@ -125,3 +125,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - retry FUN_001a3f30 (0x1A3F30): table 0x366DE0 is now `struct F1A3E g_366de0[920]` (size 0x7300; g_366df8 = its f18 removed); still 97.3% (v0/v1 and s3/s4 order).
 - retry FUN_0019ffc0 (0x19FFC0): 95.7% -> 98.0%, same size: FUN_0019fe60 is called with one argument (a1 = 0xFF only by coincidence), inits moved next to the loop. Remaining: two temp registers rotated.
 - match: FUN_0014ce20 (0x14CE20) on retry: tail compare written `if (c <= (unsigned short)best.b) return 0xff; return best.a;` (operand order fixed the registers, early-return-first fixed the branch sense). 3 checks.
+- retry FUN_00131e40 (0x131E40): still 92.8-92.9% (CW CSEs the u16 id extension; target re-extends at every use). Member form gives identical code.
