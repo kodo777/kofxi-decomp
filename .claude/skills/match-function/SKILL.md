@@ -54,6 +54,10 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    (`docs: matching tip - ...`).
 9. **Next**: unless an address was given, repeat from step 1 until the batch size asked for is done (default one function).
 
+## Retry mode
+A row whose note starts with `retry:` was already tried (best attempt in `nonmatching/<unit>.c`). `fn.py start` seeds `src/<unit>.c` from it, so continue from that code and the note's list of what failed;
+try the levers not yet tried. If you end worse than before, `fn.py fail` keeps the better saved attempt. A retry that matches commits the removal of the stale `nonmatching/<unit>.c` together with the match.
+
 ## Skip (do not spend attempts)
 `fn.py skip 0xADDR "reason"` for: functions that are really data / contain inline asm-only constructs (`mfc0`, `syscall`, `cache`), `lld/scd` sequences, more than ~400 bytes
 when the queue has smaller todo rows of the same tier, or anything under SSL/crypto/network libraries (CLAUDE.md).

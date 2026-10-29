@@ -9,6 +9,7 @@
   rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue)
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
+  requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import csv, json, os, re, subprocess, sys
 OFF = 0xFFF00
@@ -85,6 +86,9 @@ elif cmd == 'start':
         if len(set(kinds)) != len(kinds): sys.exit('at most one .data and one .rodata range per unit (one object has one such section)')
     with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
     p = 'src/%s.c' % name
+    nm = 'nonmatching/%s.c' % name
+    if not os.path.exists(p) and os.path.exists(nm):   # retry: start from the previous best attempt (minus its NON-MATCHING header line)
+        open(p, 'w').write(open(nm).read().split('\n', 1)[1]); print('seeded', p, 'from', nm)
     if not os.path.exists(p):
         open(p, 'w').write('#include "symbols.h"\n\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (uname(addr), addr, end - addr, uname(addr)))
     r = make('split'); print(r.stdout[-300:], r.stderr[-600:]); print('unit', name, 'created:', p)
@@ -117,12 +121,20 @@ elif cmd == 'done':
     if v.returncode: sys.exit('make verify FAILED: image is not byte-identical, not marking matched\n' + v.stdout[-300:])
     row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
     pr = sh([PY, '-I', 'scripts/progress.py']); print(pr.stdout.strip().split('\n')[0])
+    if os.path.exists('nonmatching/%s.c' % u):   # a retry matched: drop the stale attempt (staged deletion goes into the match commit)
+        if sh(['git', 'rm', '-q', '-f', 'nonmatching/%s.c' % u]).returncode: os.remove('nonmatching/%s.c' % u)
     setrow(addr, 'matched', 'src/%s.c' % u); print('queue updated; commit: match: %s (0x%X)' % (uname(addr), addr))
 elif cmd == 'fail':
     u, why = sys.argv[2], sys.argv[3]
     row = next(r for r in cfile_rows() if r[0] == u); addr = int(row[1], 0)
     os.makedirs('nonmatching', exist_ok=True)
-    open('nonmatching/%s.c' % u, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why + open('src/%s.c' % u).read()); os.remove('src/%s.c' % u)
+    pct = lambda t: float(m.group(1)) if (m := re.search(r'(\d+(?:\.\d+)?)%', t)) else 0.0
+    nm = 'nonmatching/%s.c' % u
+    if os.path.exists(nm) and pct(open(nm).readline()) > pct(why):   # a retry that ended worse must not replace the better saved attempt
+        print('kept the better attempt already in', nm)
+    else:
+        open(nm, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why + open('src/%s.c' % u).read())
+    os.remove('src/%s.c' % u)
     keep = ''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u)   # read BEFORE truncating the file
     if keep.count('\n') < 5: sys.exit('refusing to write an almost empty cfiles.tsv')
     open('config/cfiles.tsv', 'w').write(keep)
@@ -153,4 +165,11 @@ elif cmd == 'recover':
     for u in bad: print(sh([PY, '-I', 'scripts/fn.py', 'fail', u, 'interrupted run, never verified']).stdout.strip())
     print('recovered %d unit(s)' % len(bad))
 elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
+elif cmd == 'requeue':
+    a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
+    if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
+    setrow(a, 'todo', 'retry: ' + c[9]); print('requeued 0x%X' % a)
+elif cmd == 'unitof': print(uname(int(sys.argv[2], 0)).lower())
+elif cmd == 'note':      # note ADDR : print the queue note of a row (batch.sh parses the leading percentage)
+    print(next((c[9] for _, c in rows()[1] if int(c[2], 16) == int(sys.argv[2], 0)), ''))
 else: print(__doc__)
