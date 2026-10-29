@@ -110,4 +110,8 @@ void FUN_0018f460(void);   /* 0x18F460 */
 void FUN_0018d5a0(int a);  /* 0x18D5A0 */
 extern signed char    g_1dde8e8;
 void FUN_00339e90(int a, int b, int c);  /* 0x339E90 */
+void FUN_001a3180(void);  /* 0x1A3180 */
+extern unsigned char  g_9e9738;       /* 0x9E9738 */
+extern unsigned short g_9bea22;       /* 0x9BEA22 */
+extern unsigned short g_9bea2e;       /* 0x9BEA2E */
 #endif

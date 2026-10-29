@@ -74,7 +74,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 63 | 0x1a0b80 | FUN_001a0b80 | 64 | scene-d1 | - |  | matched | src/fun_001a0b80.c |
 | 64 | 0x306fe0 | FUN_00306fe0 | 96 | scene-d1 | rodata1 |  | matched | src/fun_00306fe0.c |
 | 65 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | matched | src/fun_001a0430.c |
-| 66 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | todo |  |
+| 66 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | failed | identical if/else branches get merged by CW (-O4,p); switch variant keeps both bodies but emits beq/b instead of bne fallthrough and different scheduling. Tried if/else, volatile read, inline helper, switch, locals. |
 | 67 | 0x1a1c70 | FUN_001a1c70 | 160 | scene-d1 | calls3 | 00301fd0 0033ba10 00341080 | todo |  |
 | 68 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | todo |  |
 | 69 | 0x1a0910 | FUN_001a0910 | 272 | scene-d1 | - |  | todo |  |
