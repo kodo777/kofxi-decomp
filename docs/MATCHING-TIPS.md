@@ -56,3 +56,6 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - CW emits `switch` compare chains in reverse source order: to get tests 4,3,2,1,0 write `case 0: case 1: ... case 4:` ascending (scene_Id300 inner switch).
 - Constant-trip-count `for` loops get unrolled by CW; to keep the loop as in the original, use `do { ...; i += 6; ...; p += 6; } while (i < 7);` with a separate pointer and counter (FUN_00301fd0).
 - "if (x) a = K; return a;" with a branch-likely + `li` delay slot: write `if (!x) return a; a = K; return a;` (early return first), 0x14CEF0.
+
+## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
+The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. Untried: volatile operands, operands passed in from a caller, `-O` pragma changes around the function.
