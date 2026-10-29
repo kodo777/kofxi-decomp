@@ -97,3 +97,4 @@
 - 0x19F120 rand_unitFloat: (float)(rand()%1000000)/1000000.0; soft-float runtime fptodp/dpdiv/dptofp at 0x1224C0/0x122C28/0x123048 (linker names reveal them).
 - 0x1A49D0 pool_allocSlot9eb900: first free slot (word +12 == 0) in 400x20-byte pool at g_9eb900; on full does *(int*)1 = 1 (deliberate crash). Matched as int* loop.
 - 0x1A5870 FUN_001a5870 matched: clears g_9eb7f8 and two 20-int arrays (g_9eb800/g_9eb850); CW unrolls plain loop x5.
+- 0x1A4DB0 pool_freeBlockCoalesce: finds node by key (+8) in list g_9eb8f0, marks free (+12=0 via used=1 then merges) and coalesces with prev/next free nodes (size +16). Matched with plain for(;n;n=n->next) + return; do-while/pre-check variants gave wrong delay slots.
