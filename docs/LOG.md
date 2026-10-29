@@ -89,3 +89,4 @@
 - match: FUN_001a0d40 (0x1A0D40) = loops slots 0..3, for each bit set in g_9bdb08 calls FUN_0019ffc0(slot) and clears the bit; matched first try.
 - match: FUN_00134660 (0x134660) = for 4 players (stride 0x248 at 9BDB50) copies bit 1 of byte +0x50 into byte array 4158A0; matched on 3rd check: do-while with `i = 0; p = ..; q = ..;` assigned in that order (declaring pointers with initialisers gave the wrong lui/addiu scheduling).
 - FUN_00197f80 (0x197F80): frees 32 pointers at 0x9BD3B0 via FUN_001b04a0, calls FUN_00197ff0, clears 0x9BD3A0. Matched first try.
+- match: FUN_001a0430 (0x1A0430) = for slots 0..3 clears bytes at 0x9BDAC0/0x9BDAB8/0x9BDA90 then calls FUN_001a0400(slot); matched first try with a plain for loop.

@@ -73,7 +73,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 62 | 0x156350 | FUN_00156350 | 48 | scene-d1 | calls2 | scene_setNext 00156380 | matched | done before the queue existed |
 | 63 | 0x1a0b80 | FUN_001a0b80 | 64 | scene-d1 | - |  | matched | src/fun_001a0b80.c |
 | 64 | 0x306fe0 | FUN_00306fe0 | 96 | scene-d1 | rodata1 |  | matched | src/fun_00306fe0.c |
-| 65 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | todo |  |
+| 65 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | matched | src/fun_001a0430.c |
 | 66 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | todo |  |
 | 67 | 0x1a1c70 | FUN_001a1c70 | 160 | scene-d1 | calls3 | 00301fd0 0033ba10 00341080 | todo |  |
 | 68 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | todo |  |

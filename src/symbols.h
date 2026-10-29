@@ -38,7 +38,10 @@ extern unsigned char  g_1dde820;
 extern unsigned char  g_9bdab8[];     /* 0x9BDAB8, per-slot bytes */
 extern unsigned char  g_9bdb00;       /* 0x9BDB00, per-slot bit mask */
 extern unsigned char  g_9bdb08;      /* 0x9BDB08, per-slot pending bits */
-void FUN_0019ffc0(int slot);          /* 0x19FFC0 */
+extern unsigned char  g_9bdac0[];     /* 0x9BDAC0, per-slot bytes */
+extern unsigned char  g_9bda90[];     /* 0x9BDA90, per-slot bytes */
+void FUN_001a0400(int slot);          /* 0x1A0400 */
+void FUN_0019ffc0(int slot);         /* 0x19FFC0 */
 
 /* entry pool (FUN_00155a10) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
