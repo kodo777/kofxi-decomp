@@ -52,6 +52,8 @@ segments:
       - [0x34A30, asm, game_134930]   # game
       - [0x3AEF0, asm, game_13adf0]   # game
       - [0x47140, asm, game_147040]   # game
+      - [0x4AEF0, c, fun_0014adf0]   # game
+      - [0x4B050, asm, game_14af50]   # game
       - [0x4BD30, c, fun_0014bc30]   # game
       - [0x4BE10, asm, game_14bd10]   # game
       - [0x4CB70, c, fun_0014ca70]   # game
