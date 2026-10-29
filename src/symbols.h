@@ -46,4 +46,8 @@ int  scene_setNext(SceneFn fn);        /* 0x156340: stores the next-scene callba
 int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, returns 1 */
 void FUN_00156350(int a, SceneFn b);   /* 0x156350: FUN_00156380(a); scene_setNext(b); */
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
+extern int            g_1da2a00;
+extern int            g_1da2a04;
+extern int            g_1da2a08;
+extern int            g_1da2a0c;
 #endif
