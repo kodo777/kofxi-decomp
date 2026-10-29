@@ -91,3 +91,4 @@
 - FUN_00197f80 (0x197F80): frees 32 pointers at 0x9BD3B0 via FUN_001b04a0, calls FUN_00197ff0, clears 0x9BD3A0. Matched first try.
 - match: FUN_001a0430 (0x1A0430) = for slots 0..3 clears bytes at 0x9BDAC0/0x9BDAB8/0x9BDA90 then calls FUN_001a0400(slot); matched first try with a plain for loop.
 - match: FUN_001a0910 (0x1A0910) = latches 9BDB10 into 9BDB00, clears 9BDAF8/9BDB10/9BDAE8/9BDB08, then clears byte +0xA of each of g_9bdaa0 slots (stride 0x248 at 9BDB50; compiler unrolls x8). Plain for loop; 2nd check: store order in source must be b10,af8,b08,ae8.
+- match: FUN_0014cc60 (0x14CC60) = calls FUN_001ba088(g_8fe4c0,-999) and FUN_001bb010(g_8fe4c0,1), then sets bytes 415CE8=0, 35E058=35E068=0xFF. Matched first try (u8 globals).
