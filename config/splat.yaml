@@ -226,7 +226,7 @@ segments:
       - [0x7DCB0, c, fun_0017dbb0]   # game
       - [0x7DCC0, asm, game_17dbc0]   # game
       - [0x801D0, c, fun_001800d0]   # game
-      - [0x801F0, asm, game_1800f0]   # game
+      - [0x801F0, c, fun_001800f0]   # game
       - [0x80220, c, fun_00180120]   # game
       - [0x80230, asm, game_180130]   # game
       - [0x80270, c, fun_00180170]   # game
