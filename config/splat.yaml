@@ -583,7 +583,8 @@ segments:
       - [0x251D80, c, fun_00351c80]   # game
       - [0x251D90, asm, game_351c90]   # game
       - [0x252090, c, fun_00351f90]   # game
-      - [0x2520A0, asm, game_351fa0]   # game
+      - [0x2520A0, c, fun_00351fa0]   # game
+      - [0x2520D0, asm, game_351fd0]   # game
       - [0x2540C0, c, scene_id202_f]   # game
       - [0x2541B0, asm, game_3540b0]   # game
       - [0x258450, asm, lib_358350]
