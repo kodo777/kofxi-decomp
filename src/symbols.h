@@ -240,3 +240,4 @@ extern int g_1ddfe48;                 /* 0x1DDFE48 */
 extern char s_35e7b8[];
 extern char *g_92ef88;               /* 0x92EF88, base of u16 offset table */
 extern char *g_92ef80;                /* 0x92EF80, base of u16 offset table */
+extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
