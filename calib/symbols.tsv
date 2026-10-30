@@ -393,3 +393,4 @@
 0x1de4310	g_1de4310	-
 0x1DFBDC0	g_1dfbdc0	-
 0x1DFBE90	g_1dfbe90	-
+0x12efb0	math_fabsf	likely

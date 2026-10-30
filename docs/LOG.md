@@ -164,3 +164,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - `make status` / `scripts/progress.py --ro`: read-only progress (no build, no image check, shows the running batch). Safe anytime.
 - Baseline before the 100-item overnight batch: 200/2694 functions, 17648/856864 game bytes (2.06%).
 - 0x30BA50 matched as sceVu0CopyVector (likely): Sony libvu0 inline asm with a `$6` clobber; CW accepts the GCC-style `__asm__`. The `a2` temp that C could not produce was the clue.
+- 0x12efb0 math_fabsf: matched as 'if (x > 0.0f) return x; return -x;' (the 'if (x <= 0) x = -x' form gives bc1fl + extra movs)
