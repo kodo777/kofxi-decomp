@@ -457,6 +457,8 @@ segments:
       - [0x229860, asm, game_329760]   # game
       - [0x22A0F0, c, fun_00329ff0]   # game
       - [0x22A110, asm, game_32a010]   # game
+      - [0x22A130, c, fun_0032a030]   # game
+      - [0x22A150, asm, game_32a050]   # game
       - [0x22A840, c, fun_0032a740]   # game
       - [0x22A850, asm, game_32a750]   # game
       - [0x22C8D0, c, fun_0032c7d0]   # game
