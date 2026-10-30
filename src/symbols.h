@@ -226,3 +226,5 @@ extern int g_1da2a90;             /* 0x1DA2A90 */
 extern char *g_1da2a98;           /* 0x1DA2A98 */
 extern char g_1da2ab0[];          /* 0x1DA2AB0 */
 extern struct { unsigned short v; unsigned short pad; } g_1dcf028[]; /* 0x1DCF028 */
+typedef struct { unsigned short v; unsigned short w; } T_1dcf018;
+extern T_1dcf018 g_1dcf018[]; /* 0x1DCF018 */
