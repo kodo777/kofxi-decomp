@@ -9865,6 +9865,7 @@ g_92ecd0 = 0x92ECD0;
 g_92ed50 = 0x92ED50;
 g_92edf0 = 0x92EDF0;
 g_92ee90 = 0x92EE90;
+g_92ef80 = 0x92EF80;
 g_92ef88 = 0x92EF88;
 g_92f108 = 0x92F108;
 g_92f10a = 0x92F10A;

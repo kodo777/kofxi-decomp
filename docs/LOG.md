@@ -168,3 +168,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x1A0610 floatToFixed16: (int)(65536.0f*x), matched first try (guess name)
 - 0x301110 FUN_00301110: returns g_9eb7d8 + ((int*)g_9eb7d8)[(u16)idx], i.e. offset-table lookup relative to table base; matched first try
 - 0x343000 FUN_00343000: g_9e9480 = ((g_9bea22 & 0x2000) != 0) ^ 1; ('== 0' gives xor/sltiu instead of sltu/xori)
+- 0x153340: lookup in u16 offset table at g_92ef80 (null-safe), matched with ternary.
