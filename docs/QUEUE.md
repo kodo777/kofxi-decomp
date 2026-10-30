@@ -664,7 +664,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 653 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
 | 654 | 0x197f80 | FUN_00197f80 | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
 | 655 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
-| 656 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | failed | NEW: #pragma divbyzerocheck on (include/divcheck.h) gives the target's bnez/div/break 7. Now register-only: temp for the byte loaded at 1(v1) is t2 (reg 10) in target, a5 (13) in ours, same for the loop counter t1 vs a6; queued for the permuter |
+| 656 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | matched | src/fun_001507e0.c |
 | 657 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 rand_unitFloat | failed | 98.6%: unchanged after retry (not struct-related): saved-reg rotation (target s0=j,s1=dst,s2=base,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j) and temp regs. Retry tried: unused int param (callers pass 0; kept), explicit dst pointer (89.5%), block-scoped j, do-while j (93.2%), swapped compare operands. Earlier: decl orders, zero loop a+=7, int cast. |
 | 658 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 pool_allocSlot9eb900 001a5870 | matched | src/fun_001a4b00.c |
 | 659 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d220.c |

@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 98.5% with #pragma divbyzerocheck on (include/divcheck.h): the target's bnez/div/break 7 now matches. Left: register-only, temp for lb 1(v1) is t2 in the target / a5 in ours, loop counter t1 vs a6. Queued for the permuter. Older notes: clear loop as for(k<18) g_92f320[k]=0 (CW unrolls x6 like the target). */
 #include "symbols.h"
 #include "divcheck.h"
 
@@ -12,7 +11,6 @@ extern float rand_unitFloat(void);
 void FUN_001507e0(void)
 {
     int k;
-    int j;
     int start;
     int idx;
     int v;
@@ -22,8 +20,9 @@ void FUN_001507e0(void)
     char *a;
     char *b;
     char *out;
+    int j;
 
-    for (k = 0; k < 18; k++) {
+    for (k = 0; k <= (18 - 1); k++) {
         g_92f320[k] = 0;
     }
     i = 0;
@@ -37,7 +36,8 @@ void FUN_001507e0(void)
         }
         start = (short)(int)((float)n * rand_unitFloat());
         for (j = 0; j <= n; j++) {
-            idx = (start + j) % n;
+            idx = n;
+            idx = (start + j) % idx;
             v = a[idx + 1];
             if (g_settings.opt0 == 1) {
                 v = b[idx + 1];
