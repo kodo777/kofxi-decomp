@@ -9983,6 +9983,7 @@ g_9bdb22 = 0x9BDB22;
 g_9bdb3c = 0x9BDB3C;
 g_9bdb3e = 0x9BDB3E;
 g_sides = 0x9BDB50; // size:0x920
+g_9bdbb8 = 0x9BDBB8;
 g_9be498 = 0x9BE498;
 g_9be4a0 = 0x9BE4A0;
 g_9be8cb = 0x9BE8CB;
