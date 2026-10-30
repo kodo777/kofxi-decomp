@@ -174,7 +174,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 163 | 0x1a0610 | floatToFixed16 | 32 | leaf | fpu |  | matched | src/fun_001a0610.c |
 | 164 | 0x1a0bc0 | FUN_001a0bc0 | 32 | leaf | - |  | matched | src/fun_001a0bc0.c |
 | 165 | 0x1a0be0 | FUN_001a0be0 | 32 | leaf | - |  | matched | src/fun_001a0be0.c |
-| 166 | 0x203940 | FUN_00203940 | 32 | leaf | - |  | todo |  |
+| 166 | 0x203940 | FUN_00203940 | 32 | leaf | - |  | matched | src/fun_00203940.c |
 | 167 | 0x20a3a0 | FUN_0020a3a0 | 32 | leaf | - |  | todo |  |
 | 168 | 0x20a3c0 | FUN_0020a3c0 | 32 | leaf | - |  | todo |  |
 | 169 | 0x20a3e0 | FUN_0020a3e0 | 32 | leaf | - |  | todo |  |

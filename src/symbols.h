@@ -207,3 +207,6 @@ extern unsigned short g_1de4310;     /* 0x1DE4310 */
 extern unsigned short g_1dfbe90;      /* 0x1DFBE90 */
 extern struct { char pad[0x59]; unsigned char flag; } *g_9bd0c8; /* 0x9BD0C8 */
 extern float g_9bd580; /* 0x9BD580 */
+extern int g_1c09be0; /* 0x1C09BE0 */
+extern int g_1c09be4; /* 0x1C09BE4 */
+extern int g_1c09be8; /* 0x1C09BE8 */
