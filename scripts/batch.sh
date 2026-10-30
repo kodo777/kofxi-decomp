@@ -7,6 +7,7 @@
 # Stops on: a non-zero exit of claude or timeout (usage limit included), a dirty git tree or failing `make verify` after an item,
 # or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
+#   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
 #   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (90) % -> one Opus retry. Opus is for structural/instruction differences.
@@ -29,6 +30,10 @@ STAMP=$(date +%Y%m%d-%H%M%S)
 SUMMARY=logs/batch-$STAMP.txt
 MODELS=logs/models-$STAMP.tsv
 ALLOWED=("Bash(python3 -I scripts/fn.py *)" "Bash(python3 -I scripts/dis.py *)" "Bash(make *)" "Bash(git add *)" "Bash(git commit *)" "Bash(git status*)" "Bash(git diff*)" "Bash(git log*)" "Bash(grep *)" "Bash(ls *)")
+LOCK=build/batch.lock
+if [ -f "$LOCK" ] && kill -0 "$(cut -d' ' -f1 "$LOCK")" 2>/dev/null; then echo "another batch is running ($(cat "$LOCK")), refusing to start"; exit 9; fi
+mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefile refuses to run while this exists (unless BATCH_RUNNING is set)
+export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
 fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; reason="finished $N items"; code=0
 say "batch $STAMP: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"

@@ -4,6 +4,15 @@ MAKEFLAGS += -r
 #   make split    splat -> asm/, build/slps.ld, assets/ ; then patch un-assemblable lines (scripts/fix_asm.py)
 #   make          assemble, link, objcopy -> build/slps.bin
 #   make verify   sha256 of build/slps.bin vs the original ELF
+# refuse to run while scripts/batch.sh is working (it owns asm/ and build/; a concurrent make split/build races it).
+# batch.sh exports BATCH_RUNNING=1 for its own makes; override by hand with BATCH_RUNNING=1 make ...; read-only view: make status
+ifndef BATCH_RUNNING
+ifneq ($(shell [ -f build/batch.lock ] && kill -0 $$(cut -d' ' -f1 build/batch.lock) 2>/dev/null && echo y),)
+ifeq ($(filter status,$(MAKECMDGOALS)),)
+$(error a batch is in progress (build/batch.lock). `make status` is read-only; wait for it to finish or stop it first)
+endif
+endif
+endif
 ORIG    := analysis/work/SLPS_256.60
 PY      := .venv/bin/python
 AS      := mips64-linux-gnu-as -EL -march=r5900 -mabi=o64 -G0 -Iinclude
@@ -70,6 +79,10 @@ split: build/fp.tsv config/splat.yaml calib/symbols.tsv
 progress: build/slps.bin build/labels.json
 	python3 -I scripts/progress.py --json build/progress.json
 
+# read-only progress (no build, safe during a batch)
+status:
+	@python3 -I scripts/progress.py --ro
+
 # objdiff: original-code objects per C unit + objdiff.json (objdiff itself is not installed here)
 objdiff-targets: build/labels.json
 	python3 -I scripts/gen_target_objs.py
@@ -78,4 +91,4 @@ objdiff-targets: build/labels.json
 clean:
 	rm -rf build/asm build/assets build/slps.elf build/slps.bin build/slps.map
 
-.PHONY: all verify split clean classify progress objdiff-targets
+.PHONY: status all verify split clean classify progress objdiff-targets

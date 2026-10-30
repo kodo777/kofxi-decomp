@@ -157,3 +157,9 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - Leaf batch 20261030-180216: 20/20 matched by Sonnet (all tiny leaves), 0 failures, so 0 Opus retries and 0 permuter routes; 140/2694 matched afterwards. The rate says little about harder items, the first leaves are 16-byte stubs.
 - `strings mwccps2.exe` shows `divbyzerocheck` among the pragma names; `#pragma divbyzerocheck on` makes CW emit `bnez; div; break 0,7`. include/divcheck.h added, 18 gcc-unit rows reverted to todo, GCC-UNITS.md corrected, MATCHING-TIPS divide tip rewritten. FUN_001507e0 98.5% (register-only), queued for the permuter.
 - 0x19F270 crash_unalignedStore (guess): stores 1 to unaligned address 1 (swr/swl), matched with a packed struct.
+
+## 2026-10-30 build lock, read-only progress
+- `make progress` failure during batch 60 (asm/lib_20ed90.s, lld/sc/swc2/scd/ldc1) was a race, not a classification gap: `make progress` -> `make split` rewrote asm/ while batch.sh was building, before fix_asm.py had patched the file. A fresh `make split` now patches the same 20 lines in lib_20ed90.s at iteration 0, assembles, and `make verify` is MATCH.
+- Lock: scripts/batch.sh writes build/batch.lock (pid, stamp), removes it on exit, exports BATCH_RUNNING=1 for its own makes; the Makefile errors out while the lock's pid is alive (override: BATCH_RUNNING=1). A second batch exits with 9.
+- `make status` / `scripts/progress.py --ro`: read-only progress (no build, no image check, shows the running batch). Safe anytime.
+- Baseline before the 100-item overnight batch: 200/2694 functions, 17648/856864 game bytes (2.06%).

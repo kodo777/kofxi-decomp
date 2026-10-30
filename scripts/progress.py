@@ -3,7 +3,9 @@ Game set   = functions labelled `game` by scripts/classify.py (build/labels.json
 Matched    = functions in a decompiled C unit (config/cfiles.tsv) that (1) are defined in C in src/<unit>.c (not INCLUDE_ASM) and
              (2) whose address range in the rebuilt image build/slps.bin is byte-identical to the original ELF.
 Bytes      = distance to the next function start (includes the 16-byte alignment padding), the same measure as the game total.
-Usage: python3 -I scripts/progress.py [--json build/progress.json]"""
+Usage: python3 -I scripts/progress.py [--json build/progress.json]
+       python3 -I scripts/progress.py --ro     read-only: never touches build/, trusts that committed C units verified (batch.sh checks
+                                               make verify after every item), and shows the running batch. Safe during a batch."""
 import csv, json, os, re, sys
 OFF = 0xFFF00
 lab = json.load(open('build/labels.json')); A = sorted(int(k, 16) for k in lab)
@@ -15,13 +17,14 @@ for l in open('config/symbol_addrs.txt'):
     m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
     if m: names[int(m.group(2), 16)] = m.group(1)
 orig = open('analysis/work/SLPS_256.60', 'rb').read()
-img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else None
+RO = '--ro' in sys.argv
+img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') and not RO else None
 rows = [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t') if r and not r[0].startswith('#') and r[0] != 'name']
 matched, notes = [], []
 for r in rows:
     name, s, e = r[0], int(r[1], 0), int(r[2], 0)
     src = re.sub(r'(?m)^\s*INCLUDE_ASM\(.*$', '', open('src/%s.c' % name).read())
-    ok_img = img is not None and img[s - OFF:e - OFF] == orig[s - OFF:e - OFF]
+    ok_img = RO or (img is not None and img[s - OFF:e - OFF] == orig[s - OFF:e - OFF])
     for a in A:
         if not s <= a < e or a % 8: continue
         n = names.get(a, 'FUN_%08x' % a)
@@ -35,5 +38,14 @@ out = dict(game_functions=len(game), matched_functions=len(matched), game_bytes=
 print('GAME CODE   functions: %d / %d matched (%.2f%%)    bytes: %d / %d (%.2f%%)' % (len(matched), len(game), 100 * len(matched) / len(game), mb, gb, 100 * mb / gb))
 print('(whole binary: %d functions, %d code bytes; library code stays as assembly)' % (len(A), sum(sz.values())))
 for n in notes: print('  note:', n)
-if img is None: print('  note: build/slps.bin missing, nothing counted as verified (run `make`)')
+if img is None and not RO: print('  note: build/slps.bin missing, nothing counted as verified (run `make`)')
 if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
+
+if RO:
+    import glob, subprocess
+    print('(read-only: image not re-checked; last `make verify` is run by batch.sh after each item)')
+    try:
+        pid = int(open('build/batch.lock').read().split()[0]); os.kill(pid, 0)
+        logs = sorted(glob.glob('logs/batch-2*.txt')); print('batch in progress (pid %d): %s' % (pid, logs[-1] if logs else '?'))
+        if logs: print('  ' + '\n  '.join(open(logs[-1]).read().strip().split('\n')[-3:]))
+    except (OSError, ValueError): print('no batch running')
