@@ -271,3 +271,4 @@ extern short g_1dcf010; /* 0x1DCF010 */
 extern unsigned short g_92ef30, g_92ef32, g_92ef34, g_92ef36, g_92ef38;
 extern int g_sideWords[];   /* 0x9BDBF8 = g_sides+0xA8, indexed in Side (0x248) strides by FUN_001635f0 */
 extern unsigned int g_9b47e0[];     /* 0x9B47E0, 2-bit counters, 16 per word */
+extern unsigned char g_9bb830[]; /* 0x9BB830 */
