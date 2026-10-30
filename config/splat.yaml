@@ -148,6 +148,8 @@ segments:
       - [0x78570, asm, game_178470]   # game
       - [0x786C0, c, fun_001785c0]   # game
       - [0x786D0, asm, game_1785d0]   # game
+      - [0x78820, c, fun_00178720]   # game
+      - [0x78830, asm, game_178730]   # game
       - [0x78AE0, asm, lib_1789e0]
       - [0x7A4D0, asm, game_17a3d0]   # game
       - [0x7B080, asm, game_17af80]   # game
