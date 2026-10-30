@@ -236,3 +236,4 @@ typedef struct { float f; char pad[20]; } T1dc9420;
 extern T1dc9420 g_1dc9420[]; /* 0x1DC9420, 24-byte entries */
 extern int g_1ddfe40;                 /* 0x1DDFE40 */
 extern int g_1ddfe48;                 /* 0x1DDFE48 */
+extern char s_35e7b8[];
