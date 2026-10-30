@@ -104,7 +104,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 93 | 0x303640 | FUN_00303640 | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
 | 94 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
 | 95 | 0x156000 | FUN_00156000 | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |
-| 96 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | failed | 98.7%: unchanged after retry: prev gets a4 and sz+8 a0 (target prev=a0, sz+8=v1, size/compare temps v0/at). Retry tried: prev loaded first then b=prev, cached b->size local, separate count var (n not reused), chained b=prev=head, structured for(;;) without goto; all identical 98.7%. Not struct-related. |
+| 96 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | failed | 99.8% (was 98.7%) via permuter score-10 candidate: b = (prev = head); sz > b->size; new_var = b + 1 before the last return; only sltu at,v0,v1 / bnez at vs v0 left at the unsigned size compare (4 compare spellings tried) |
 | 97 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | fptodp dpdiv dptofp 00128ef8 | matched | src/fun_0019f120.c |
 | 98 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
 | 99 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |

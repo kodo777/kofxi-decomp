@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 98.7%: unchanged after retry: prev gets a4 and sz+8 a0 (target prev=a0, sz+8=v1, size/compare temps v0/at). Retry tried: prev loaded first then b=prev, cached b->size local, separate count var (n not reused), chained b=prev=head, structured for(;;) without goto; all identical 98.7%. Not struct-related. */
+/* NON-MATCHING best attempt: 99.8% (was 98.7%) via permuter score-10 candidate: b = (prev = head); sz > b->size; new_var = b + 1 before the last return; only sltu at,v0,v1 / bnez at vs v0 left at the unsigned size compare (4 compare spellings tried) */
 #include "symbols.h"
 
 typedef struct HB { struct HB *next; int size; } HB;
@@ -7,6 +7,7 @@ void *FUN_00156070(int n)
 {
     int sz;
     HB *nb;
+    HB *new_var;
     HB *prev;
     HB *b;
 
@@ -14,10 +15,9 @@ void *FUN_00156070(int n)
     if (n == 0)
         return 0;
     sz = n * 4 + 8;
-    b = (HB *)g_92f7b8;
-    prev = b;
+    b = (prev = (HB *)g_92f7b8);
     while (1) {
-        if (b->size < sz)
+        if (sz > b->size)
             goto next;
         if (sz == b->size) {
             b->size = -sz;
@@ -35,7 +35,8 @@ void *FUN_00156070(int n)
         nb->size = b->size - sz;
         b->next = nb;
         b->size = -sz;
-        return b + 1;
+        new_var = b + 1;
+        return new_var;
 next:
         if (b->next == 0)
             return 0;
