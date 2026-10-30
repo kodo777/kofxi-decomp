@@ -178,3 +178,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x1635F0 FUN_001635f0 matched: Side word lookup via g_sideWords (= g_sides+0xA8, separate symbol so the offset isn't folded into the lw); a must be unsigned for srl. 2 attempts.
 - 0x1659A0 FUN_001659a0 matched (retry): 2-bit test-and-set on g_9b47e0 (returns old 2-bit field, sets low bit); needed `r = (a[i]>>sh)&3; a[i] |= 1<<sh;` instead of an `old` temp. 3 attempts.
 - side_setH12 (0x18AE10): sets g_sides[(a&0xc)>>2].h12 (guess)
+- 0x18B420 side_isMemberFieldNonPositive: side[(a&0xC)>>2].short@0x9BDB7E <= 0 (unsigned arg needed for srl)
