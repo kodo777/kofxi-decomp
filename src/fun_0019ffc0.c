@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 98.0% (was 95.7%), same size now: FUN_0019fe60 takes one arg (the 0xFF in a1 is just left over, so the extra li a1,255 is gone); p = (unsigned char *)&g_sides[n]; ff local dropped; i/a2/a3 initialised just before the member loop fixed the n*0x248 sll order. Remaining: loop counter i in a2 vs target a4(reg 8), int pointer a2 in a4 vs target a2. Tried all orders of the three inits; next lever: rewrite with Side/SideMember members. */
 #include "symbols.h"
 
 extern void FUN_0019fe60(int);
@@ -11,11 +10,10 @@ typedef struct Sub {
 /* FUN_0019ffc0 0x19FFC0, 544 bytes */
 void FUN_0019ffc0(int n)
 {
+    int i;
     unsigned char *p = (unsigned char *)&g_sides[n];
     unsigned char *a3;
-    int *a2;
     int *v1;
-    int i;
     int j;
 
     p[0] = 0;
@@ -49,8 +47,8 @@ void FUN_0019ffc0(int n)
     *(unsigned short *)(p + 0x24) = 0;
     *(unsigned short *)(p + 0x26) = 0;
     i = 0;
-    a2 = (int *)p;
     a3 = p;
+    v1 = (int *)p;
     do {
         a3[0x14C] = 0xFF;
         a3[0x14D] = 0xFF;
@@ -74,10 +72,10 @@ void FUN_0019ffc0(int n)
         (p + i)[0x28] = 0xFF;
         i++;
         a3 += 0x20;
-        a2[0x6C / 4] = 0;
-        a2[0x78 / 4] = 0;
-        a2[0x140 / 4] = 0;
-        a2++;
+        v1[0x6C / 4] = 0;
+        v1[0x78 / 4] = 0;
+        v1[0x140 / 4] = 0;
+        v1++;
     } while (i < 3);
     *(int *)(p + 0x90) = 0;
     j = 0;
