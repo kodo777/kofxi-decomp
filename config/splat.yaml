@@ -562,6 +562,8 @@ segments:
       - [0x241290, asm, game_341190]   # game
       - [0x242A40, c, fun_00342940]   # game
       - [0x242AB0, asm, game_3429b0]   # game
+      - [0x242E00, c, fun_00342d00]   # game
+      - [0x242E30, asm, game_342d30]   # game
       - [0x242F50, c, fun_00342e50]   # game
       - [0x242F60, c, fun_00342e60]   # game
       - [0x242F90, c, fun_00342e90]   # game

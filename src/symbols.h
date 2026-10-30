@@ -137,6 +137,10 @@ int  *pool_allocSlot9eb900(void);             /* 0x1A49D0 */
 void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
 extern int            g_1dedd90;      /* 0x1DEDD90 */
 extern unsigned char  g_1de4308;      /* 0x1DE4308 */
+extern int g_1de4350;      /* 0x1DE4350 */
+extern int g_1de4358;      /* 0x1DE4358 */
+extern int g_1de4360;      /* 0x1DE4360 */
+extern int g_1de4378;      /* 0x1DE4378 */
 extern int g_1dcf380, g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
 extern int g_9bbc10, g_9bbc14, g_9bbc18, g_9bbc1c, g_9bbc20, g_9bbc24, g_9bbc28, g_9bbc2c, g_9bbc30, g_9bbc34, g_9bbc38, g_9bbc3c;
