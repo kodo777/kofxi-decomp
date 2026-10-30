@@ -123,7 +123,8 @@ segments:
       - [0x63E70, c, fun_00163d70]   # game
       - [0x63E80, asm, game_163d80]   # game
       - [0x63EE0, c, fun_00163de0]   # game
-      - [0x63EF0, asm, game_163df0]   # game
+      - [0x63EF0, c, fun_00163df0]   # game
+      - [0x63F00, asm, game_163e00]   # game
       - [0x68520, asm, game_168420]   # game
       - [0x70AD0, c, scene_cntdemoa]   # game
       - [0x70B90, asm, game_170a90]   # game
