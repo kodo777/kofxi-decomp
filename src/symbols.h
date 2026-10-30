@@ -196,3 +196,4 @@ extern unsigned char  g_415598;       /* 0x415598 */
 extern signed char    g_361f10;       /* 0x361F10 */
 extern int            g_9b47a8;       /* 0x9B47A8 */
 extern unsigned char g_9baf65;  /* 0x9BAF65 */
+extern int g_1d11d40;                 /* 0x1D11D40 */
