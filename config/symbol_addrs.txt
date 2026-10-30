@@ -9932,6 +9932,7 @@ g_9bbc40 = 0x9BBC40;
 g_9bbcc0 = 0x9BBCC0;
 g_9bbd40 = 0x9BBD40;
 g_9bbd50 = 0x9BBD50;
+g_9bd0c8 = 0x9BD0C8;
 g_9bd3a0 = 0x9BD3A0;
 g_9bd3a8 = 0x9BD3A8;
 g_9bd3b0 = 0x9BD3B0;
