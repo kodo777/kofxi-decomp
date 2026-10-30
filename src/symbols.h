@@ -253,3 +253,5 @@ extern float g_9e9794; /* 0x9E9794 */
 extern float g_9e9798; /* 0x9E9798 */
 extern float g_trigTable360[]; /* 0x4037D0 */
 extern float FUN_003128d0(int a);
+extern unsigned char g_1dc03e0; /* 0x1DC03E0 */
+extern int g_1d4d918; /* 0x1D4D918 */
