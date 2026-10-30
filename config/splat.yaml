@@ -92,6 +92,8 @@ segments:
       - [0x531C0, asm, game_1530c0]   # game
       - [0x559C0, c, fun_001558c0]   # game
       - [0x55A40, asm, game_155940]   # game
+      - [0x55AE0, c, fun_001559e0]   # game
+      - [0x55AF0, asm, game_1559f0]   # game
       - [0x55C50, c, task_create]   # game
       - [0x55DA0, asm, game_155ca0]   # game
       - [0x55EA0, c, scene_change]   # game
