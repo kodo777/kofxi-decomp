@@ -248,3 +248,6 @@ extern struct { int v; char pad[0x244]; } g_9bdbb8[];  /* 0x9BDBB8, stride 0x248
 
 extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
 extern signed char g_9bd4f8;
+extern float g_9e9790; /* 0x9E9790 */
+extern float g_9e9794; /* 0x9E9794 */
+extern float g_9e9798; /* 0x9E9798 */
