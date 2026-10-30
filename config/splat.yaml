@@ -140,6 +140,8 @@ segments:
       - [0x564D0, asm, game_1563d0]   # game
       - [0x5A0A0, asm, lib_159fa0]
       - [0x5C3F0, asm, game_15c2f0]   # game
+      - [0x5C6C0, c, fun_0015c5c0]   # game
+      - [0x5C700, asm, game_15c600]   # game
       - [0x5DB50, c, scene_leaderselectb]   # game
       - [0x5DC00, c, scene_leaderselectc]   # game
       - [0x5DCA0, asm, game_15dba0]   # game
