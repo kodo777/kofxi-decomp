@@ -228,7 +228,8 @@ segments:
       - [0x9F280, asm, game_19f180]   # game
       - [0x9F330, c, fun_0019f230]   # game
       - [0x9F370, c, fun_0019f270]   # game
-      - [0x9F380, asm, game_19f280]   # game
+      - [0x9F380, c, fun_0019f280]   # game
+      - [0x9F390, asm, game_19f290]   # game
       - [0x9F420, c, fun_0019f320]   # game
       - [0x9F430, c, fun_0019f330]   # game
       - [0x9F440, asm, game_19f340]   # game
