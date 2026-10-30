@@ -250,7 +250,8 @@ segments:
       - [0x9B900, c, fun_0019b800]   # game
       - [0x9B910, asm, game_19b810]   # game
       - [0x9C5D0, c, fun_0019c4d0]   # game
-      - [0x9C5F0, asm, game_19c4f0]   # game
+      - [0x9C5F0, c, fun_0019c4f0]   # game
+      - [0x9C610, asm, game_19c510]   # game
       - [0x9C620, c, fun_0019c520]   # game
       - [0x9C630, asm, game_19c530]   # game
       - [0x9EBE0, c, fun_0019eae0]   # game
