@@ -439,6 +439,8 @@ segments:
       - [0x222090, asm, game_321f90]   # game
       - [0x222BE0, c, fun_00322ae0]   # game
       - [0x222C00, asm, game_322b00]   # game
+      - [0x222C40, c, fun_00322b40]   # game
+      - [0x222C60, asm, game_322b60]   # game
       - [0x224F30, asm, lib_324e30]
       - [0x227340, asm, game_327240]   # game
       - [0x228D70, c, scene_id307_e]   # game
