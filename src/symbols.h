@@ -251,3 +251,5 @@ extern signed char g_9bd4f8;
 extern float g_9e9790; /* 0x9E9790 */
 extern float g_9e9794; /* 0x9E9794 */
 extern float g_9e9798; /* 0x9E9798 */
+extern float g_trigTable360[]; /* 0x4037D0 */
+extern float FUN_003128d0(int a);

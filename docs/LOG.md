@@ -172,3 +172,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x1769F0 FUN_001769f0: ctype-table lookup (g_ctype_tbl 0x3DD6E8, bit 0), returns signed char; matched first try.
 - 0x19F510 debug_printfStub: empty variadic stub `void f(int, int, ...) {}` gives the a2..t3 register save area; matched first try.
 - 0x3087d0 list_getLast: walks ->next (+0xC) to the last node (likely)
+- FUN_003128d0 (0x3128D0) matched: float table lookup g_trigTable360[(a+0x7FFF+0xCA1)%360] (0x4037D0, stays in original rodata). 1 attempt.
