@@ -234,7 +234,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 223 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | matched | src/fun_001986b0.c |
 | 224 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | failed | Target: lb g; if(g==1){v0=1;dsll32/dsra32 24 sign-extend} else if(g==0) 0 else -1. Compiler folds the char cast of 1 or turns ladder into sltu/dsubu; switch gives different branch order. Tried if-chains, switch, signed char local, casts (best 63%). |
 | 225 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
-| 226 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | todo |  |
+| 226 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
 | 227 | 0x1a3210 | FUN_001a3210 | 48 | leaf | - |  | todo |  |
 | 228 | 0x303480 | FUN_00303480 | 48 | leaf | - |  | todo |  |
 | 229 | 0x305060 | FUN_00305060 | 48 | leaf | - |  | todo |  |
