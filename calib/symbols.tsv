@@ -476,3 +476,4 @@
 0x18ae10	side_setH12	guess
 0x9BDB7E	g_9bdb7e	-
 0x18b420	side_isMemberFieldNonPositive	guess
+0x18b4b0	side_getMemberM01	guess

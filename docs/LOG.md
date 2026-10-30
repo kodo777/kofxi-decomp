@@ -179,3 +179,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x1659A0 FUN_001659a0 matched (retry): 2-bit test-and-set on g_9b47e0 (returns old 2-bit field, sets low bit); needed `r = (a[i]>>sh)&3; a[i] |= 1<<sh;` instead of an `old` temp. 3 attempts.
 - side_setH12 (0x18AE10): sets g_sides[(a&0xc)>>2].h12 (guess)
 - 0x18B420 side_isMemberFieldNonPositive: side[(a&0xC)>>2].short@0x9BDB7E <= 0 (unsigned arg needed for srl)
+- side_getMemberM01 (0x18B4B0): g_sides[(a&0xc)>>2].member[(a&0x30)>>4].m01 (guess); objdiff 99.4% only from D_009BDC9D vs g_sides+0x14d reloc naming, image identical
