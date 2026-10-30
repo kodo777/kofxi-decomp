@@ -320,7 +320,8 @@ segments:
       - [0x8D8C0, c, fun_0018d7c0]   # game
       - [0x8D900, asm, game_18d800]   # game
       - [0x8DB50, c, fun_0018da50]   # game
-      - [0x8DB90, asm, game_18da90]   # game
+      - [0x8DB90, c, fun_0018da90]   # game
+      - [0x8DBD0, asm, game_18dad0]   # game
       - [0x8DD60, c, fun_0018dc60]   # game
       - [0x8DD70, c, fun_0018dc70]   # game
       - [0x8DD80, asm, game_18dc80]   # game
