@@ -220,6 +220,8 @@ segments:
       - [0x9B890, c, fun_0019b790]   # game
       - [0x9B900, c, fun_0019b800]   # game
       - [0x9B910, asm, game_19b810]   # game
+      - [0x9C620, c, fun_0019c520]   # game
+      - [0x9C630, asm, game_19c530]   # game
       - [0x9F220, c, fun_0019f120]   # game
       - [0x9F280, asm, game_19f180]   # game
       - [0x9F330, c, fun_0019f230]   # game
