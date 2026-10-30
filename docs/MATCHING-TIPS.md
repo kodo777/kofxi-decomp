@@ -28,6 +28,7 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - `x * 2.0f + 0.5f` generates `adda.s` + `madd.s`; no special source needed. (FUN_001541c0)
 - Declaration order decides register allocation of saved registers: swapping `unsigned short *d, *s;` to `*s, *d;` swapped `s0`/`s1`. (FUN_00163500)
 - Signed vs unsigned halfword copies: `lh` vs `lhu` follows the C type, so copy via `short *` when the original loads signed. (FUN_00163500)
+- **A fixed odd temp register (`a2`/`$6` in a leaf that takes 2 args) means Sony library inline asm**, not compiler output: C always picks `v1`. libvu0 functions are `__asm__ __volatile__("lq $6,0x0(%1)\n sq $6,0x0(%0)\n" : : "r"(v0), "r"(v1) : "$6");` and CW accepts this GCC syntax. Compare against the libvu0 source before spending attempts. (sceVu0CopyVector 0x30BA50)
 
 ## Tools
 - `scripts/cmp.py SYMBOL BUILD "FLAGS"` shows a unified diff of the normalised instruction text (relocation operands shown as `X`). `jal 0 X` vs `jal X` lines are only the relocation display.
