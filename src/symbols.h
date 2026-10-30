@@ -131,6 +131,7 @@ extern unsigned short g_415a98;       /* 0x415A98 */
 extern signed char    g_35c550[];     /* 0x35C550, 10-byte entries */
 extern int            g_9ba210;       /* 0x9BA210 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
+extern unsigned short g_9e9718;       /* 0x9E9718 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
 int  FUN_00342e60(void);              /* 0x342E60 */
 extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
