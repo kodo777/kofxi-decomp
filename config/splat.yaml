@@ -370,6 +370,8 @@ segments:
       - [0xA5A00, asm, lib_1a5900]
       - [0x103A40, c, fun_00203940]   # game
       - [0x103A60, asm, game_203960]   # game
+      - [0x10A4A0, c, fun_0020a3a0]   # game
+      - [0x10A4C0, asm, game_20a3c0]   # game
       - [0x10EE90, asm, lib_20ed90]
       - [0x1FDF60, asm, game_2fde60]   # game
       - [0x2020D0, c, fun_00301fd0]   # game

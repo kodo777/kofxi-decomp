@@ -10020,6 +10020,7 @@ g_9ed840 = 0x9ED840;
 g_1c09be0 = 0x1C09BE0;
 g_1c09be4 = 0x1C09BE4;
 g_1c09be8 = 0x1C09BE8;
+g_1c0a060 = 0x1C0A060;
 g_unk_1cb0c70 = 0x1CB0C70;
 g_1cb0c80 = 0x1CB0C80;
 g_1cb0c90 = 0x1CB0C90;
