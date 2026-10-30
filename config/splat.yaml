@@ -353,6 +353,8 @@ segments:
       - [0x209830, c, fun_00309730]   # game
       - [0x209840, asm, game_309740]   # game
       - [0x209F80, asm, game_309e80]   # game
+      - [0x20BB50, c, fun_0030ba50]   # game
+      - [0x20BB60, asm, game_30ba60]   # game
       - [0x20BC90, asm, lib_30bb90]
       - [0x20C160, asm, game_30c060]   # game
       - [0x20D7C0, c, scene_attractdemofight]   # game

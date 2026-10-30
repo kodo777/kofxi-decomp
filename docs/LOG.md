@@ -163,3 +163,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - Lock: scripts/batch.sh writes build/batch.lock (pid, stamp), removes it on exit, exports BATCH_RUNNING=1 for its own makes; the Makefile errors out while the lock's pid is alive (override: BATCH_RUNNING=1). A second batch exits with 9.
 - `make status` / `scripts/progress.py --ro`: read-only progress (no build, no image check, shows the running batch). Safe anytime.
 - Baseline before the 100-item overnight batch: 200/2694 functions, 17648/856864 game bytes (2.06%).
+- 0x30BA50 matched as sceVu0CopyVector (likely): Sony libvu0 inline asm with a `$6` clobber; CW accepts the GCC-style `__asm__`. The `a2` temp that C could not produce was the clue.
