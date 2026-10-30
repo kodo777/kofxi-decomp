@@ -21,7 +21,7 @@ extern int            g_9b47c0;
 extern unsigned char  g_9b47d0;
 extern int            g_9ba580[];       /* 0x9BA580 */
 extern int            g_9ba228;
-extern int            g_9baf68;
+extern char          *g_9baf68;
 extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
