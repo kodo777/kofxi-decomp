@@ -268,3 +268,4 @@ extern int g_1d4d918; /* 0x1D4D918 */
 extern int g_1dcf02c; /* 0x1DCF02C */
 extern int g_1dcf030; /* 0x1DCF030 */
 extern short g_1dcf010; /* 0x1DCF010 */
+extern unsigned short g_92ef30, g_92ef32, g_92ef34, g_92ef36, g_92ef38;
