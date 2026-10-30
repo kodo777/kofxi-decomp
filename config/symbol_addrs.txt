@@ -9782,6 +9782,7 @@ s_3dc4e0 = 0x3DC4E0;
 s_3dc5a8 = 0x3DC5A8;
 s_3dc5c0 = 0x3DC5C0;
 s_3dc5d8 = 0x3DC5D8;
+tbl_3dc870 = 0x3DC870;
 s_3dcdd0 = 0x3DCDD0;
 s_3dce38 = 0x3DCE38;
 s_3dceb0 = 0x3DCEB0;

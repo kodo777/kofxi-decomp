@@ -150,7 +150,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 139 | 0x351c80 | FUN_00351c80 | 16 | leaf | - |  | matched | src/fun_00351c80.c |
 | 140 | 0x351f90 | FUN_00351f90 | 16 | leaf | - |  | matched | src/fun_00351f90.c |
 | 141 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
-| 142 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | todo |  |
+| 142 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
 | 143 | 0x155fe0 | FUN_00155fe0 | 32 | leaf | - |  | todo |  |
 | 144 | 0x15ed00 | FUN_0015ed00 | 32 | leaf | - |  | todo |  |
 | 145 | 0x15ef60 | FUN_0015ef60 | 32 | leaf | - |  | todo |  |
