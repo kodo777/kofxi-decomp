@@ -9896,6 +9896,7 @@ g_9ba230 = 0x9BA230;
 g_9ba240 = 0x9BA240;
 g_9bace8 = 0x9BACE8;
 g_9bad70 = 0x9BAD70;
+g_9baf65 = 0x9BAF65;
 g_9baf68 = 0x9BAF68;
 g_9bb578 = 0x9BB578;
 g_9bb690 = 0x9BB690;
