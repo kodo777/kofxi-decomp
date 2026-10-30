@@ -192,3 +192,4 @@ void FUN_00309710(void);
 extern unsigned char  g_9cb26b;       /* 0x9CB26B */
 extern int            g_35e0e0[];     /* 0x35E0E0 */
 extern unsigned char  g_415598;       /* 0x415598 */
+extern signed char    g_361f10;       /* 0x361F10 */
