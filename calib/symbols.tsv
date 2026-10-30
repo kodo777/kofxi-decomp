@@ -64,6 +64,11 @@
 0x1dde808	g_1dde808	-
 0x1dde818	g_1dde818	-
 0x1dde820	g_1dde820	-
+0x1dde7c0	g_1dde7c0	-
+0x1dde7c8	g_1dde7c8	-
+0x1dde7d0	g_1dde7d0	-
+0x1dde7e0	g_1dde7e0	-
+0x1dde810	g_1dde810	-
 0x1a0660	scene_GameOverExit	confirmed
 0x1a0700	scene_Id06	confirmed
 0x17bb20	scene_AttractTitle	confirmed

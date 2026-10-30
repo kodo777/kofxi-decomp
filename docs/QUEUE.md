@@ -250,7 +250,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 239 | 0x342d00 | FUN_00342d00 | 48 | leaf | - |  | matched | src/fun_00342d00.c |
 | 240 | 0x342eb0 | FUN_00342eb0 | 48 | leaf | - |  | matched | src/fun_00342eb0.c |
 | 241 | 0x351fa0 | FUN_00351fa0 | 48 | leaf | - |  | matched | src/fun_00351fa0.c |
-| 242 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | todo |  |
+| 242 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | failed | 82.5% best: stores in order 810,7c0,7d0,7c8,7e0 match except last two: ours pre-hoists lui a0/v1 (reuses a0) while target does lui v1/sw twice sequentially. Tried store permutations, chained assign, pointer type for 7c8, 7c0-first. |
 | 243 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | todo |  |
 | 244 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | todo |  |
 | 245 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | todo |  |
