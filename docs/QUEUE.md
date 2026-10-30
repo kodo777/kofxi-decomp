@@ -272,7 +272,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 261 | 0x188680 | FUN_00188680 | 64 | leaf | - |  | matched | src/fun_00188680.c |
 | 262 | 0x1892e0 | FUN_001892e0 | 64 | leaf | - |  | matched | src/fun_001892e0.c |
 | 263 | 0x189e10 | FUN_00189e10 | 64 | leaf | - |  | failed | returns a==0?1:0; target has 3 unreachable trailing blocks (move v0,zero; b; nop; move v0,zero) after default b. Plain switch (61.5%) drops them; extra cases add compares. 4 attempts. |
-| 264 | 0x18a0a0 | FUN_0018a0a0 | 64 | leaf | - |  | todo |  |
+| 264 | 0x18a0a0 | side_getMemberField10 | 64 | leaf | - |  | matched | src/fun_0018a0a0.c |
 | 265 | 0x18ae10 | FUN_0018ae10 | 64 | leaf | - |  | todo |  |
 | 266 | 0x18b420 | FUN_0018b420 | 64 | leaf | - |  | todo |  |
 | 267 | 0x18b4b0 | FUN_0018b4b0 | 64 | leaf | - |  | todo |  |
