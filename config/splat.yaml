@@ -420,6 +420,8 @@ segments:
       - [0x24ACB0, asm, game_34abb0]   # game
       - [0x24BC50, asm, lib_34bb50]
       - [0x24DED0, asm, game_34ddd0]   # game
+      - [0x250E80, c, fun_00350d80]   # game
+      - [0x250E90, asm, game_350d90]   # game
       - [0x2540C0, c, scene_id202_f]   # game
       - [0x2541B0, asm, game_3540b0]   # game
       - [0x258450, asm, lib_358350]
