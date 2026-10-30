@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 99.8% (was 98.7%) via permuter score-10 candidate: b = (prev = head); sz > b->size; new_var = b + 1 before the last return; only sltu at,v0,v1 / bnez at vs v0 left at the unsigned size compare (4 compare spellings tried) */
 #include "symbols.h"
 
 typedef struct HB { struct HB *next; int size; } HB;
@@ -23,16 +22,16 @@ void *FUN_00156070(int n)
             b->size = -sz;
             return b + 1;
         }
-        if ((unsigned)b->size < (unsigned)(sz + 8))
+        if ((unsigned)(sz + 8) > (unsigned)b->size)
             goto next;
         nb = (HB *)((char *)b + sz);
         if (b->next == 0)
-            nb->next = 0;
+            ((HB *)((char *)b + sz))->next = 0;
         else
-            nb->next = b->next;
+            ((HB *)((char *)b + sz))->next = b->next;
         if (b != prev)
-            b->next = nb;
-        nb->size = b->size - sz;
+            b->next = (HB *)((char *)b + sz);
+        ((HB *)((char *)b + sz))->size = b->size - sz;
         b->next = nb;
         b->size = -sz;
         new_var = b + 1;
