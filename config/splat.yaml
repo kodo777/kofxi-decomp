@@ -174,7 +174,8 @@ segments:
       - [0x7C510, c, fun_0017c410]   # game
       - [0x7C5C0, asm, game_17c4c0]   # game
       - [0x7DCA0, c, fun_0017dba0]   # game
-      - [0x7DCB0, asm, game_17dbb0]   # game
+      - [0x7DCB0, c, fun_0017dbb0]   # game
+      - [0x7DCC0, asm, game_17dbc0]   # game
       - [0x87100, asm, game_187000]   # game
       - [0x8A020, c, fun_00189f20]   # game
       - [0x8A060, asm, game_189f60]   # game
