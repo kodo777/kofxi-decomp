@@ -26,7 +26,9 @@ extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
 extern signed char    g_92f340;
-extern unsigned char  g_gameMode;       /* 0x9E9780 */
+extern int            g_9bea38;         /* 0x9BEA38 */
+extern int            g_9bea3c;         /* 0x9BEA3C */
+extern unsigned char  g_gameMode;      /* 0x9E9780 */
 typedef struct { unsigned short a[5]; unsigned short thr; } Ent12;
 extern Ent12 g_92ec50[];      /* 0x92EC50 */
 extern Ent12 g_92ecd0[];      /* 0x92ECD0 */
