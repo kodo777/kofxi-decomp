@@ -266,7 +266,8 @@ segments:
       - [0x9F600, c, fun_0019f500]   # game
       - [0x9F610, asm, game_19f510]   # game
       - [0x9F640, c, fun_0019f540]   # game
-      - [0x9F650, asm, game_19f550]   # game
+      - [0x9F650, c, fun_0019f550]   # game
+      - [0x9F660, asm, game_19f560]   # game
       - [0x9F690, c, fun_0019f590]   # game
       - [0x9F6A0, asm, game_19f5a0]   # game
       - [0x9F6B0, c, fun_0019f5b0]   # game
