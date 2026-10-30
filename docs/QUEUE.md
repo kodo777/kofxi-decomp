@@ -231,7 +231,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 220 | 0x18ade0 | FUN_0018ade0 | 48 | leaf | - |  | matched | src/fun_0018ade0.c |
 | 221 | 0x18c750 | maxS16 | 48 | leaf | - |  | matched | src/fun_0018c750.c |
 | 222 | 0x18cc20 | FUN_0018cc20 | 48 | leaf | - |  | matched | src/fun_0018cc20.c |
-| 223 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | todo |  |
+| 223 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | matched | src/fun_001986b0.c |
 | 224 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | todo |  |
 | 225 | 0x19f510 | FUN_0019f510 | 48 | leaf | - |  | todo |  |
 | 226 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | todo |  |
