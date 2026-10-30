@@ -178,7 +178,8 @@ segments:
       - [0x63EF0, c, fun_00163df0]   # game
       - [0x63F00, asm, game_163e00]   # game
       - [0x65AA0, c, fun_001659a0]   # game
-      - [0x65AE0, asm, game_1659e0]   # game
+      - [0x65AE0, c, fun_001659e0]   # game
+      - [0x65B20, asm, game_165a20]   # game
       - [0x66CA0, c, fun_00166ba0]   # game
       - [0x66CC0, asm, game_166bc0]   # game
       - [0x68520, asm, game_168420]   # game
