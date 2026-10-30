@@ -170,3 +170,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x343000 FUN_00343000: g_9e9480 = ((g_9bea22 & 0x2000) != 0) ^ 1; ('== 0' gives xor/sltiu instead of sltu/xori)
 - 0x153340: lookup in u16 offset table at g_92ef80 (null-safe), matched with ternary.
 - 0x1769F0 FUN_001769f0: ctype-table lookup (g_ctype_tbl 0x3DD6E8, bit 0), returns signed char; matched first try.
+- 0x19F510 debug_printfStub: empty variadic stub `void f(int, int, ...) {}` gives the a2..t3 register save area; matched first try.
