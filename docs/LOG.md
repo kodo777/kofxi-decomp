@@ -171,3 +171,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x153340: lookup in u16 offset table at g_92ef80 (null-safe), matched with ternary.
 - 0x1769F0 FUN_001769f0: ctype-table lookup (g_ctype_tbl 0x3DD6E8, bit 0), returns signed char; matched first try.
 - 0x19F510 debug_printfStub: empty variadic stub `void f(int, int, ...) {}` gives the a2..t3 register save area; matched first try.
+- 0x3087d0 list_getLast: walks ->next (+0xC) to the last node (likely)
