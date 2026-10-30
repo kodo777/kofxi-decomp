@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: 97.3%: after retry: g_366de0 is now a struct array (0x20-byte entries, f18 was g_366df8; same 97.3%). Remaining: base+off sum lands in v1 instead of v0 (table load order), &f8/&f18 hoisted into s4/s3 swapped, addiu %lo(g_366de0) scheduled 2 slots early. Retry tried: struct table, adr split into two statements (96.9%), ent-> in retry loop (90.0%, extra frame), explicit hoisted field pointers (82.8%). */
 #include "symbols.h"
 
 extern void FUN_001284a8();
@@ -17,8 +16,13 @@ int FUN_001a3f30(char *path, int base, int off)
 {
     char buf[256];
     char arg[4];
+    int new_var4;
+    unsigned short new_var2;
+    int new_var;
     char *p;
+    unsigned int new_var5;
     int i;
+    char *new_var3;
     struct F1A3E *ent;
     int adr;
 
@@ -28,28 +32,30 @@ int FUN_001a3f30(char *path, int base, int off)
             *p = '\\';
         }
     }
-    FUN_001284a8(s_3e6870, buf);
+    FUN_001284a8(new_var3 = s_3e6870, buf);
     arg[0] = 30;
+    arg[1] = 1;
     i = 0;
     arg[2] = 0;
-    arg[1] = 1;
     ent = g_366de0;
     for (;;) {
         if (FUN_00129e28(buf, ent->f0) == 0) break;
+        new_var = 0;
         i++;
         ent++;
-        if (i >= 920) {
+        if (i >= (new_var2 = 920)) {
             FUN_001284a8(s_3e6880, buf);
             *(int *)1 = 1;
-            return 0;
+            return new_var;
         }
     }
     FUN_001284a8(s_3e68a0);
     adr = base + off - (g_366de0[i].f18 << 11);
+    new_var5 = i;
     do {
         FUN_0011c188(0);
-        while (FUN_0011c3a8(g_366de0[i].f8, g_366de0[i].f18, adr, arg) == 0) {}
-        FUN_0011b970(0);
+        while (FUN_0011c3a8(g_366de0[new_var5].f8 & 0xFFFFFFFF, g_366de0[new_var5].f18, adr, arg) == 0) {}
+        FUN_0011b970(new_var4 = 0);
     } while (FUN_0011c658() != 0);
     return FUN_001a43f0(adr, base);
 }

@@ -723,7 +723,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 712 | 0x342940 | FUN_00342940 | 112 | scene-d2 | - |  | matched | src/fun_00342940.c |
 | 713 | 0x154310 | FUN_00154310 | 224 | scene-d2 | calls8,rodata1 | 001297c8 00152b10 001a3db0 001a4b00 001a4b80 00309710 0031e7 | failed | 84.9%: sp frame/instr count match (buf[64]), only scheduling/reg alloc of the short stores (g_9bdb3c/20/3e/22) and a3/t0/a1 differ; tried locals, store reorder |
 | 714 | 0x3019d0 | FUN_003019d0 | 240 | scene-d2 | calls3 | 001014c8 00301ac0 00302020 | failed | 79.8%: same instruction count; ours CSEs slot*4 into s1 (sll s1,s1,2) and schedules differently, target recomputes sll v0/a0 from s1 each time. Tried int/uchar param, array index vs byte offset, shifts vs mul |
-| 715 | 0x1a3f30 | FUN_001a3f30 | 416 | scene-d2 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | failed | 97.3%: after retry: g_366de0 is now a struct array (0x20-byte entries, f18 was g_366df8; same 97.3%). Remaining: base+off sum lands in v1 instead of v0 (table load order), &f8/&f18 hoisted into s4/s3 swapped, addiu %lo(g_366de0) scheduled 2 slots early. Retry tried: struct table, adr split into two statements (96.9%), ent-> in retry loop (90.0%, extra frame), explicit hoisted field pointers (82.8%). |
+| 715 | 0x1a3f30 | FUN_001a3f30 | 416 | scene-d2 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3f30.c |
 | 716 | 0x18d710 | FUN_0018d710 | 16 | scene-d2 | - |  | matched | src/fun_0018d710.c |
 | 717 | 0x18d730 | FUN_0018d730 | 16 | scene-d2 | - |  | matched | src/fun_0018d730.c |
 | 718 | 0x189fe0 | FUN_00189fe0 | 48 | scene-d2 | calls1 | 00189f20 | matched | src/fun_00189fe0.c |
