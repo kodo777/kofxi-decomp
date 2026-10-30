@@ -9994,6 +9994,7 @@ g_9bdb3e = 0x9BDB3E;
 g_sides = 0x9BDB50; // size:0x920
 g_9bdb88 = 0x9BDB88;
 g_9bdbb8 = 0x9BDBB8;
+g_sideWords = 0x9BDBF8;
 g_9be498 = 0x9BE498;
 g_9be4a0 = 0x9BE4A0;
 g_9be8cb = 0x9BE8CB;

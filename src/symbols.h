@@ -269,3 +269,4 @@ extern int g_1dcf02c; /* 0x1DCF02C */
 extern int g_1dcf030; /* 0x1DCF030 */
 extern short g_1dcf010; /* 0x1DCF010 */
 extern unsigned short g_92ef30, g_92ef32, g_92ef34, g_92ef36, g_92ef38;
+extern int g_sideWords[];   /* 0x9BDBF8 = g_sides+0xA8, indexed in Side (0x248) strides by FUN_001635f0 */

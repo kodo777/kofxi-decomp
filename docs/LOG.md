@@ -175,3 +175,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - FUN_003128d0 (0x3128D0) matched: float table lookup g_trigTable360[(a+0x7FFF+0xCA1)%360] (0x4037D0, stays in original rodata). 1 attempt.
 - FUN_00322180 (0x322180) matched: if (g_1dcf030 < g_1dcf02c) g_1dcf010 = (short)g_1dcf02c (running max). 1 attempt.
 - 0x15CA40 FUN_0015ca40 matched: vec4 set (d,x,w,y,z); w arrives in a1 as int, params spilled via a volatile float v[4] stored in arg order x,w,y,z.
+- 0x1635F0 FUN_001635f0 matched: Side word lookup via g_sideWords (= g_sides+0xA8, separate symbol so the offset isn't folded into the lw); a must be unsigned for srl. 2 attempts.
