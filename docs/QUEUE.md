@@ -276,7 +276,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 265 | 0x18ae10 | side_setH12 | 64 | leaf | - |  | matched | src/fun_0018ae10.c |
 | 266 | 0x18b420 | side_isMemberFieldNonPositive | 64 | leaf | - |  | matched | src/fun_0018b420.c |
 | 267 | 0x18b4b0 | side_getMemberM01 | 64 | leaf | - |  | matched | src/fun_0018b4b0.c |
-| 268 | 0x18d740 | FUN_0018d740 | 64 | leaf | - |  | todo |  |
+| 268 | 0x18d740 | FUN_0018d740 | 64 | leaf | - |  | matched | src/fun_0018d740.c |
 | 269 | 0x18d780 | FUN_0018d780 | 64 | leaf | - |  | todo |  |
 | 270 | 0x18d7c0 | FUN_0018d7c0 | 64 | leaf | - |  | todo |  |
 | 271 | 0x18da50 | FUN_0018da50 | 64 | leaf | - |  | todo |  |
