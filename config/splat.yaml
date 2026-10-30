@@ -340,6 +340,8 @@ segments:
       - [0x93F80, c, fun_00193e80]   # game
       - [0x93F90, c, fun_00193e90]   # game
       - [0x93FA0, asm, game_193ea0]   # game
+      - [0x94030, c, fun_00193f30]   # game
+      - [0x94070, asm, game_193f70]   # game
       - [0x971D0, c, fun_001970d0]   # game
       - [0x971F0, asm, game_1970f0]   # game
       - [0x98080, c, fun_00197f80]   # game
