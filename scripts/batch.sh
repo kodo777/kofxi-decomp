@@ -8,7 +8,9 @@
 # or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
-# Environment: ITEM_TIMEOUT (2400 s), ESC_MIN (90), OPUS_MAX (10, 0 disables escalation), OPUS_LIMIT (3), SONNET_MODEL, OPUS_MODEL.
+# Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
+#   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (90) % -> one Opus retry. Opus is for structural/instruction differences.
+# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (90), OPUS_MAX (10, 0 disables escalation), OPUS_LIMIT (3), SONNET_MODEL, OPUS_MODEL.
 # The agent keeps scratch files in tmp/ (gitignored); the stray-suffix cleanup below is only a backstop.
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
@@ -16,6 +18,7 @@ N=${1:?usage: scripts/batch.sh N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 ESC_MIN=${ESC_MIN:-90}
+PERM_MIN=${PERM_MIN:-95}
 OPUS_MAX=${OPUS_MAX:-10}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
@@ -27,7 +30,7 @@ SUMMARY=logs/batch-$STAMP.txt
 MODELS=logs/models-$STAMP.tsv
 ALLOWED=("Bash(python3 -I scripts/fn.py *)" "Bash(python3 -I scripts/dis.py *)" "Bash(make *)" "Bash(git add *)" "Bash(git commit *)" "Bash(git status*)" "Bash(git diff*)" "Bash(git log*)" "Bash(grep *)" "Bash(ls *)")
 say() { echo "$@" | tee -a "$SUMMARY"; }
-fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; reason="finished $N items"; code=0
+fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; reason="finished $N items"; code=0
 say "batch $STAMP: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
 
@@ -70,7 +73,16 @@ for ((i = 1; i <= N; i++)); do
   if [ "$st" = failed ] && [ "$opus_used" -lt "$OPUS_MAX" ]; then
     note=$(python3 -I scripts/fn.py note "$addr")
     pct=$(echo "$note" | grep -oE '^[0-9]+(\.[0-9]+)?' | head -1)
-    if [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then
+    unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
+    kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>/dev/null)
+    if [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
+      # register-only difference at >= PERM_MIN%: the permuter is the right tool, not Opus (queue worker: scripts/permute_all.sh)
+      perm_routed=$((perm_routed + 1))
+      say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
+      printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv
+      pgrep -f scripts/permute_all.sh >/dev/null || (nohup scripts/permute_all.sh 2 3 >/dev/null 2>&1 &)
+    elif [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then
+      say "    $addr: ${pct}%, difference kind: ${kind:-unknown}"
       opus_used=$((opus_used + 1))
       say "    escalating $addr to $OPUS_MODEL (best attempt ${pct}%, retry $opus_used/$OPUS_MAX)"
       python3 -I scripts/fn.py requeue "$addr" | tee -a "$SUMMARY"
@@ -97,7 +109,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; st=failed
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
-say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries"
+say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter"
 # one commit for the model log (tracked: docs/MODELS.tsv = batch, address, result, model)
 if [ -s "$MODELS" ] && [ -z "$(git status --porcelain)" ]; then
   awk -v b="$STAMP" '{print b "\t" $0}' "$MODELS" >> docs/MODELS.tsv

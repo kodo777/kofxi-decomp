@@ -10,6 +10,7 @@
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
+  size ADDR                 print the queue size (bytes) of a row
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import csv, json, os, re, subprocess, sys
@@ -174,6 +175,7 @@ elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
     setrow(a, 'todo', 'retry: ' + c[9]); print('requeued 0x%X' % a)
+elif cmd == 'size': print(next((c[4] for _, c in rows()[1] if int(c[2], 16) == int(sys.argv[2], 0)), ''))
 elif cmd == 'unitof': print(uname(int(sys.argv[2], 0)).lower())
 elif cmd == 'note':      # note ADDR : print the queue note of a row (batch.sh parses the leading percentage)
     print(next((c[9] for _, c in rows()[1] if int(c[2], 16) == int(sys.argv[2], 0)), ''))
