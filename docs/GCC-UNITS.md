@@ -1,3 +1,9 @@
+# CORRECTION 2026-10-30: these are CodeWarrior functions
+`#pragma divbyzerocheck on` (a CW MIPS pragma; the name is in mwccps2.exe next to `no_branch_likely`, `warn_inlineasm`) makes CW emit exactly the target's `bnez d; div zero,x,d; break 0,7`.
+Verified on FUN_001507e0: with `include/divcheck.h` the trap is there and the function is 98.5% (register-only left, 21/88 words); no inline asm needed. All 20 trap functions also have the
+CW prologue/epilogue (`sd ra` + `sq`/`lq` register saves in 16 of 20; the other 4 are small leaf-ish ones) and a CW-like delay-slot profile. So the 18 queue rows are back to `todo`
+(with the note to include divcheck.h); the GCC theory below is wrong and kept only as history. The ee-gcc 2.96 download stays in tools/compilers (unused).
+
 # GCC-built functions inside game code
 
 Pattern: `bnez d; div; break 0,7` (word 0x000001CD), the divide-by-zero trap. GCC 2.96 emits it for every `/` and `%` by a non-constant

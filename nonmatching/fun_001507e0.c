@@ -1,5 +1,6 @@
-/* NON-MATCHING best attempt: 95.9% (was 91.5%): clear loop as for(k<18) g_92f320[k]=0 (CW unrolls x6 like the target; only v0/v1 vs v1/a0 and at vs v0 left there). Blocker: the target has a divide-by-zero trap around the % (bnez s3; div; break 0,7 = the GNU-as expansion of a rem macro); CW b198 never emits that for % (probed int/short/char divisors), so this function needs a compiler/flag that inserts div traps, or was not plain CW output. */
+/* NON-MATCHING best attempt: 98.5% with #pragma divbyzerocheck on (include/divcheck.h): the target's bnez/div/break 7 now matches. Left: register-only, temp for lb 1(v1) is t2 in the target / a5 in ours, loop counter t1 vs a6. Queued for the permuter. Older notes: clear loop as for(k<18) g_92f320[k]=0 (CW unrolls x6 like the target). */
 #include "symbols.h"
+#include "divcheck.h"
 
 extern char g_92f310[];
 extern char g_92f320[];

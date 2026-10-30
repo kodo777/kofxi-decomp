@@ -152,3 +152,7 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - GCC cluster report (scripts/gcc_report.py, docs/GCC-UNITS.md): the 20 trap functions call no SDK (mc/pad/cd/net/ssl/CRI) code, reference one string (TOOL_BACK), call soft-float/libgcc-style helpers; no clustering on the console-only side demonstrable (console-only scenes not identified).
 - match: FUN_0017c410 (0x17C410) via the permuter (score 0 in 2 min): loop written i <= 9 and the compare as t->thr <= a (operand order flips the slt destination to at). 99.5% -> 100%. Same lever probably helps sibling FUN_0017c330 and FUN_00156070-style compares.
 - batch.sh routing: failed item >= PERM_MIN (95) % with a register-only difference (new scripts/diffkind.py, compares the standalone-compiled nonmatching file word by word with register fields masked) goes to build/permuter_queue.tsv instead of Opus; Opus only for structural differences. Opus retry limit unchanged. fn.py size added.
+
+## 2026-10-30 divide traps are a CW pragma
+- Leaf batch 20261030-180216: 20/20 matched by Sonnet (all tiny leaves), 0 failures, so 0 Opus retries and 0 permuter routes; 140/2694 matched afterwards. The rate says little about harder items, the first leaves are 16-byte stubs.
+- `strings mwccps2.exe` shows `divbyzerocheck` among the pragma names; `#pragma divbyzerocheck on` makes CW emit `bnez; div; break 0,7`. include/divcheck.h added, 18 gcc-unit rows reverted to todo, GCC-UNITS.md corrected, MATCHING-TIPS divide tip rewritten. FUN_001507e0 98.5% (register-only), queued for the permuter.

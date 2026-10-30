@@ -327,7 +327,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 316 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | todo |  |
 | 317 | 0x165950 | FUN_00165950 | 80 | leaf | - |  | todo |  |
 | 318 | 0x168ce0 | FUN_00168ce0 | 80 | leaf | - |  | todo |  |
-| 319 | 0x178990 | FUN_00178990 | 80 | leaf | - |  | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 319 | 0x178990 | FUN_00178990 | 80 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 320 | 0x185970 | FUN_00185970 | 80 | leaf | - |  | todo |  |
 | 321 | 0x188f40 | FUN_00188f40 | 80 | leaf | - |  | todo |  |
 | 322 | 0x1890a0 | FUN_001890a0 | 80 | leaf | - |  | todo |  |
@@ -387,7 +387,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 376 | 0x30d7d0 | FUN_0030d7d0 | 96 | leaf | - |  | todo |  |
 | 377 | 0x321c20 | FUN_00321c20 | 96 | leaf | - |  | todo |  |
 | 378 | 0x32d2a0 | FUN_0032d2a0 | 96 | leaf | - |  | todo |  |
-| 379 | 0x340470 | FUN_00340470 | 96 | leaf | - |  | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 379 | 0x340470 | FUN_00340470 | 96 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 380 | 0x3416c0 | FUN_003416c0 | 96 | leaf | - |  | todo |  |
 | 381 | 0x342ca0 | FUN_00342ca0 | 96 | leaf | - |  | todo |  |
 | 382 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | todo |  |
@@ -497,7 +497,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 486 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | todo |  |
 | 487 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | todo |  |
 | 488 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | todo |  |
-| 489 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 489 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 490 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | todo |  |
 | 491 | 0x34baa0 | FUN_0034baa0 | 176 | leaf | - |  | todo |  |
 | 492 | 0x142af0 | FUN_00142af0 | 192 | leaf | fpu |  | todo |  |
@@ -506,7 +506,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 495 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | todo |  |
 | 496 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | todo |  |
 | 497 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | todo |  |
-| 498 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 498 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 499 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | todo |  |
 | 500 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | todo |  |
 | 501 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | todo |  |
@@ -664,7 +664,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 653 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
 | 654 | 0x197f80 | FUN_00197f80 | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
 | 655 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
-| 656 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) / was failed: 95.9% (was 91.5%): clear loop as for(k<18) g_92f320[k]=0 (CW unrolls x6 like the target; only v0/v1 vs v1/a0 and at vs v0 left there). Blocker: the target has a divide-by-zero trap around the % (bnez s3; div; break 0,7 = the GNU-as expansion of a rem macro); CW b198 never emits that for % (probed int/short/char divisors), so this function needs a compiler/flag that inserts div traps, or was not plain CW output. |
+| 656 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | failed | NEW: #pragma divbyzerocheck on (include/divcheck.h) gives the target's bnez/div/break 7. Now register-only: temp for the byte loaded at 1(v1) is t2 (reg 10) in target, a5 (13) in ours, same for the loop counter t1 vs a6; queued for the permuter |
 | 657 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 rand_unitFloat | failed | 98.6%: unchanged after retry (not struct-related): saved-reg rotation (target s0=j,s1=dst,s2=base,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j) and temp regs. Retry tried: unused int param (callers pass 0; kept), explicit dst pointer (89.5%), block-scoped j, do-while j (93.2%), swapped compare operands. Earlier: decl orders, zero loop a+=7, int cast. |
 | 658 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 pool_allocSlot9eb900 001a5870 | matched | src/fun_001a4b00.c |
 | 659 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d220.c |
@@ -1482,7 +1482,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1471 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
 | 1472 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo |  |
 | 1473 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | todo |  |
-| 1474 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 1474 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 1475 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | todo |  |
 | 1476 | 0x13d420 | FUN_0013d420 | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | todo |  |
 | 1477 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
@@ -2042,7 +2042,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2031 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2032 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2033 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2034 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2034 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2035 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 2036 | 0x176760 | FUN_00176760 | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | todo |  |
 | 2037 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | todo |  |
@@ -2089,7 +2089,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2078 | 0x31f0a0 | FUN_0031f0a0 | 336 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
 | 2079 | 0x31f4c0 | FUN_0031f4c0 | 336 | rest | calls2,fpu | 00303480 00303600 | todo |  |
 | 2080 | 0x31f9f0 | FUN_0031f9f0 | 336 | rest | calls1 | 0018a0a0 | todo |  |
-| 2081 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2081 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2082 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | 0014cc60 0014e3f0 task_create 00155ca0 scene_change 001a3420 | todo |  |
 | 2083 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | todo |  |
 | 2084 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | todo |  |
@@ -2166,7 +2166,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2155 | 0x143fe0 | FUN_00143fe0 | 400 | rest | calls1,fpu | 00142270 | todo |  |
 | 2156 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | todo |  |
 | 2157 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 001438c0 0018a010 | todo |  |
-| 2158 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2158 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2159 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 001a4b80 003225e0 0032c890 0032c8b0 | todo |  |
 | 2160 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
 | 2161 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
@@ -2306,7 +2306,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2295 | 0x1890f0 | FUN_001890f0 | 496 | rest | calls4 | 00168470 00171ab0 00171b30 001892e0 | todo |  |
 | 2296 | 0x18fcc0 | FUN_0018fcc0 | 496 | rest | calls1,fpu | 00304b30 | todo |  |
 | 2297 | 0x1a1d50 | FUN_001a1d50 | 496 | rest | calls1 | 001004e8 | todo |  |
-| 2298 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2298 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2299 | 0x334c10 | FUN_00334c10 | 496 | rest | calls1 | 00302ae0 | todo |  |
 | 2300 | 0x340680 | FUN_00340680 | 496 | rest | calls2 | 00302ae0 00341640 | todo |  |
 | 2301 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | todo |  |
@@ -2503,7 +2503,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2492 | 0x160c20 | FUN_00160c20 | 864 | rest | calls1 | 00161010 | todo |  |
 | 2493 | 0x17df70 | FUN_0017df70 | 864 | rest | calls7 | 00160fd0 00171ab0 00171b30 0017d830 0017d950 0017dac0 0031f4 | todo |  |
 | 2494 | 0x31d590 | FUN_0031d590 | 864 | rest | calls4,fpu | fptodp 00122918 001229d8 00122f78 | todo |  |
-| 2495 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2495 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2496 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | 0012efa0 00184bb0 00184c40 0018a010 | todo |  |
 | 2497 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | todo |  |
 | 2498 | 0x33ae30 | FUN_0033ae30 | 880 | rest | calls3 | 001a3420 003054d0 0033b1a0 | todo |  |
@@ -2513,7 +2513,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2502 | 0x1655b0 | FUN_001655b0 | 896 | rest | calls2 | 00166670 00167e00 | todo |  |
 | 2503 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | 00171cb0 001788c0 0019f6d0 001a0be0 | todo |  |
 | 2504 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | todo |  |
-| 2505 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2505 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2506 | 0x331760 | FUN_00331760 | 896 | rest | calls9 | 00156350 00156380 002fd160 0030d680 0032fcd0 0032ff70 003300 | todo |  |
 | 2507 | 0x15f340 | FUN_0015f340 | 912 | rest | calls8 | 0012fdf0 0015ee00 0015eee0 0015f6d0 0018d7c0 0018e360 00193e | todo |  |
 | 2508 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | 0018a0a0 | todo |  |
@@ -2560,7 +2560,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2549 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2550 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 0014cc60 0014e3f0 task_create 00156380 001a3420 003 | todo |  |
 | 2551 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | todo |  |
-| 2552 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2552 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2553 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | todo |  |
 | 2554 | 0x330d40 | FUN_00330d40 | 1088 | rest | calls5 | 001a3210 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
 | 2555 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | todo |  |
@@ -2599,7 +2599,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2588 | 0x142d80 | FUN_00142d80 | 1280 | rest | calls7,fpu | 001427d0 001429e0 00142a70 00142af0 0019f060 0019f0c0 001a06 | todo |  |
 | 2589 | 0x182330 | FUN_00182330 | 1296 | rest | calls3,rodata1 | 0015ef60 0017e980 0017f860 | todo |  |
 | 2590 | 0x195040 | FUN_00195040 | 1296 | rest | calls1 | 0018d800 | todo |  |
-| 2591 | 0x3145a0 | FUN_003145a0 | 1296 | rest | calls4,fpu | 00102810 0010cee0 003128d0 00312900 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2591 | 0x3145a0 | FUN_003145a0 | 1296 | rest | calls4,fpu | 00102810 0010cee0 003128d0 00312900 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2592 | 0x207750 | FUN_00207750 | 1312 | rest | calls5 | 00204480 00204b00 00204b10 002076f0 0020b9b0 | todo |  |
 | 2593 | 0x33b4f0 | FUN_0033b4f0 | 1312 | rest | calls3,rodata4 | 00302ae0 003054d0 003396f0 | todo |  |
 | 2594 | 0x34e790 | FUN_0034e790 | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | todo |  |
@@ -2611,10 +2611,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2600 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | todo |  |
 | 2601 | 0x153930 | FUN_00153930 | 1424 | rest | calls3,fpu | 0019f290 0019f340 0031b310 | todo |  |
 | 2602 | 0x196410 | FUN_00196410 | 1440 | rest | calls4 | 001969b0 00196ae0 00196f10 00197070 | todo |  |
-| 2603 | 0x19f780 | FUN_0019f780 | 1440 | rest | calls4,rodata3 | 001229d8 00122ec8 00122f78 00342f70 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2603 | 0x19f780 | FUN_0019f780 | 1440 | rest | calls4,rodata3 | 001229d8 00122ec8 00122f78 00342f70 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2604 | 0x3303d0 | FUN_003303d0 | 1440 | rest | calls20,rodata6 | 0014cb80 0014cc60 0014e3f0 00153870 task_create 001a1c70 001 | todo |  |
 | 2605 | 0x332980 | FUN_00332980 | 1440 | rest | calls12,rodata3 | 0014e3f0 task_create 00156380 001a2e20 001a30f0 001a3180 003 | todo |  |
-| 2606 | 0x340870 | FUN_00340870 | 1440 | rest | calls9,rodata2 | 0014e3f0 00153870 task_create 00155ca0 001a3420 00336520 003 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2606 | 0x340870 | FUN_00340870 | 1440 | rest | calls9,rodata2 | 0014e3f0 00153870 task_create 00155ca0 001a3420 00336520 003 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2607 | 0x181d10 | FUN_00181d10 | 1456 | rest | calls1 | 001601a0 | todo |  |
 | 2608 | 0x30f970 | FUN_0030f970 | 1456 | rest | calls6,rodata16 | 0012f960 0014d180 task_create scene_change 0017db00 00311090 | todo |  |
 | 2609 | 0x151110 | FUN_00151110 | 1472 | rest | calls10,fpu,rodata2 | 00150ba0 00150e70 00150ee0 00150f20 00152f00 00152f20 001530 | todo |  |
@@ -2631,7 +2631,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2620 | 0x192710 | FUN_00192710 | 1616 | rest | calls5 | 0018d3e0 001924d0 0019fe60 00323890 00323b40 | todo |  |
 | 2621 | 0x134000 | FUN_00134000 | 1632 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
 | 2622 | 0x33f2c0 | FUN_0033f2c0 | 1664 | rest | calls9,rodata2 | task_create 00156380 003019d0 00302ea0 0030d680 0032fcd0 003 | todo |  |
-| 2623 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 0012efb0 00189fe0 003128d0 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2623 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 0012efb0 00189fe0 003128d0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2624 | 0x31d8f0 | FUN_0031d8f0 | 1696 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
 | 2625 | 0x33bb40 | FUN_0033bb40 | 1728 | rest | calls5 | 00302ae0 00302ba0 003396f0 0033c200 0033c460 | todo |  |
 | 2626 | 0x343980 | FUN_00343980 | 1728 | rest | calls26,rodata1 | 001010b8 0010f948 001272d8 00129f70 0014cc60 0014d1f0 002099 | todo |  |
@@ -2651,7 +2651,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2640 | 0x131480 | FUN_00131480 | 2032 | rest | calls22,fpu,rodata8 | 0012f700 00131cd0 00132290 0014e340 0014e3f0 task_create ran | todo |  |
 | 2641 | 0x138c50 | FUN_00138c50 | 2032 | rest | calls2,fpu,rodata2 | 0013adf0 00314da0 | todo |  |
 | 2642 | 0x1684e0 | FUN_001684e0 | 2048 | rest | calls14 | 00167260 00168470 00168d60 00171810 00171ab0 00171ff0 0018a7 | todo |  |
-| 2643 | 0x341cc0 | FUN_00341cc0 | 2048 | rest | calls6,fpu,rodata1 | 0014e3f0 task_create 00156380 003410b0 003416c0 00342680 | gcc-unit | contains div-trap break 7 (GCC-built, see docs/GCC-UNITS.md) |
+| 2643 | 0x341cc0 | FUN_00341cc0 | 2048 | rest | calls6,fpu,rodata1 | 0014e3f0 task_create 00156380 003410b0 003416c0 00342680 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 2644 | 0x13faf0 | FUN_0013faf0 | 2144 | rest | calls10 | 0013cd80 0013ce20 0013db70 0013e1d0 0016a220 00171ab0 001835 | todo |  |
 | 2645 | 0x32d410 | FUN_0032d410 | 2160 | rest | calls8 | 00197ff0 00198080 00198200 001a4c80 0032d010 0032d2a0 0032d3 | todo |  |
 | 2646 | 0x33ea40 | FUN_0033ea40 | 2176 | rest | calls8,rodata4 | task_create 00156380 00302ea0 0030d680 0032fcd0 0032ff70 003 | todo |  |
