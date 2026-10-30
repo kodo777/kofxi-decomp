@@ -156,3 +156,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 ## 2026-10-30 divide traps are a CW pragma
 - Leaf batch 20261030-180216: 20/20 matched by Sonnet (all tiny leaves), 0 failures, so 0 Opus retries and 0 permuter routes; 140/2694 matched afterwards. The rate says little about harder items, the first leaves are 16-byte stubs.
 - `strings mwccps2.exe` shows `divbyzerocheck` among the pragma names; `#pragma divbyzerocheck on` makes CW emit `bnez; div; break 0,7`. include/divcheck.h added, 18 gcc-unit rows reverted to todo, GCC-UNITS.md corrected, MATCHING-TIPS divide tip rewritten. FUN_001507e0 98.5% (register-only), queued for the permuter.
+- 0x19F270 crash_unalignedStore (guess): stores 1 to unaligned address 1 (swr/swl), matched with a packed struct.
