@@ -221,3 +221,6 @@ extern int g_3c07e0[];                /* 0x3C07E0 */
 extern char *g_1d4d950;           /* 0x1D4D950 */
 extern char g_1d4d970[];          /* 0x1D4D970 */
 extern int g_1da4380[];           /* 0x1DA4380 */
+extern int g_1da2a90;             /* 0x1DA2A90 */
+extern char *g_1da2a98;           /* 0x1DA2A98 */
+extern char g_1da2ab0[];          /* 0x1DA2AB0 */
