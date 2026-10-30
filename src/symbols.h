@@ -214,3 +214,6 @@ extern int g_1c09be8; /* 0x1C09BE8 */
 extern unsigned int g_1c0a060; /* 0x1C0A060 */
 extern int            g_1c0a458;     /* 0x1C0A458 */
 extern int            g_1c0a490;     /* 0x1C0A490 */
+extern void *g_1d11dc0;           /* 0x1D11DC0 */
+extern short g_1d11db0;           /* 0x1D11DB0 */
+extern char g_700000d0[];         /* 0x700000D0 */

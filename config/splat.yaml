@@ -399,6 +399,8 @@ segments:
       - [0x206FC0, c, scene_id202_b]   # game
       - [0x2070E0, c, fun_00306fe0]   # game
       - [0x207140, asm, game_307040]   # game
+      - [0x207710, c, fun_00307610]   # game
+      - [0x207730, asm, game_307630]   # game
       - [0x209830, c, fun_00309730]   # game
       - [0x209840, asm, game_309740]   # game
       - [0x209F80, asm, game_309e80]   # game
