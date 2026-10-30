@@ -245,3 +245,4 @@ extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
 extern struct { int v; char pad[0x244]; } g_9bdbb8[];  /* 0x9BDBB8, stride 0x248 */
 
 extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
+extern signed char g_9bd4f8;
