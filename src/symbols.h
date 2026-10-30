@@ -38,6 +38,7 @@ extern unsigned char  g_9bec90[];     /* 0x9BEC90 */
 extern unsigned short g_9bb690;       /* 0x9BB690 */
 extern SceneFn        g_92f78c;       /* set by scene_setNext */
 extern int            g_92f788;       /* set by FUN_00156380 */
+extern char           g_92f780[];     /* 0x92F780 */
 
 /* scene 0x202 state block (bss 0x1DDE7D8..0x1DDE820) */
 extern int            g_1dde7d8;

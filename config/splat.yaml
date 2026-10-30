@@ -102,6 +102,7 @@ segments:
       - [0x55EA0, c, scene_change]   # game
       - [0x55EC0, c, fun_00155dc0]   # game
       - [0x55ED0, asm, game_155dd0]   # game
+      - [0x560E0, c, fun_00155fe0]   # game
       - [0x56100, c, fun_00156000]   # game
       - [0x56140, c, fun_00156040]   # game
       - [0x56170, c, fun_00156070]   # game
