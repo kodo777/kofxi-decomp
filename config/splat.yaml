@@ -417,6 +417,8 @@ segments:
       - [0x20D8D0, asm, game_30d7d0]   # game
       - [0x211350, c, fun_00311250]   # game
       - [0x211370, asm, game_311270]   # game
+      - [0x211F90, c, fun_00311e90]   # game
+      - [0x211FB0, asm, game_311eb0]   # game
       - [0x2123A0, c, fun_003122a0]   # game
       - [0x2123B0, asm, game_3122b0]   # game
       - [0x214F40, asm, lib_314e40]
