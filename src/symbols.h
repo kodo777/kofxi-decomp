@@ -237,3 +237,4 @@ extern T1dc9420 g_1dc9420[]; /* 0x1DC9420, 24-byte entries */
 extern int g_1ddfe40;                 /* 0x1DDFE40 */
 extern int g_1ddfe48;                 /* 0x1DDFE48 */
 extern char s_35e7b8[];
+extern char *g_92ef88;               /* 0x92EF88, base of u16 offset table */

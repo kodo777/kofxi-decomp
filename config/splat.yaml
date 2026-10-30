@@ -106,6 +106,8 @@ segments:
       - [0x4D760, asm, game_14d660]   # game
       - [0x52910, c, fun_00152810]   # game
       - [0x52940, asm, game_152840]   # game
+      - [0x52BE0, c, fun_00152ae0]   # game
+      - [0x52C10, asm, game_152b10]   # game
       - [0x531C0, asm, game_1530c0]   # game
       - [0x559C0, c, fun_001558c0]   # game
       - [0x55A40, asm, game_155940]   # game
