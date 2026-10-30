@@ -254,7 +254,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 243 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | failed | best 43.8% (plain (0x3FFF^g_9bec80)&0x3FFF). CW folds const into xori; target keeps 0x3fff in reg (daddiu a2) with xor, andi 0xffff, andi 0x3fff. Tried casts, local short/int mask var: all fold to xori. |
 | 244 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
 | 245 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
-| 246 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | todo |  |
+| 246 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | matched | src/fun_0014a8f0.c |
 | 247 | 0x1507a0 | FUN_001507a0 | 64 | leaf | - |  | todo |  |
 | 248 | 0x150ee0 | FUN_00150ee0 | 64 | leaf | - |  | todo |  |
 | 249 | 0x15c5c0 | FUN_0015c5c0 | 64 | leaf | - |  | todo |  |
