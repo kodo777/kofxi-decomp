@@ -271,7 +271,22 @@ extern unsigned int g_1c0a060; /* 0x1C0A060 */
 extern unsigned char  g_1c0a450[];   /* 0x1C0A450 */
 extern int            g_1c0a458;    /* 0x1C0A458 */
 extern int            g_1c0a490;     /* 0x1C0A490 */
-extern void *g_1d11dc0;           /* 0x1D11DC0 */
+extern unsigned char g_1c0a451; /* 0x1C0A451 */
+extern unsigned char g_1c0a452; /* 0x1C0A452 */
+extern unsigned char g_1c0a453; /* 0x1C0A453 */
+extern int g_1c0a4b0;/* 0x1C0A4B0 */
+extern int g_1c0a4a8; /* 0x1C0A4A8 */
+extern int g_1c0a4a0; /* 0x1C0A4A0 */
+extern int g_1c0a070; /* 0x1C0A070 */
+extern int g_1c0a478; /* 0x1C0A478 */
+extern int g_1c0a470; /* 0x1C0A470 */
+extern int g_1c0a078; /* 0x1C0A078 */
+extern int g_1c0a468; /* 0x1C0A468 */
+extern int g_1c0a460; /* 0x1C0A460 */
+extern int g_1c0a068; /* 0x1C0A068 */
+extern int g_1c0a488; /* 0x1C0A488 */
+extern int g_1c0a480; /* 0x1C0A480 */
+extern void *g_1d11dc0;          /* 0x1D11DC0 */
 extern short g_1d11db0;           /* 0x1D11DB0 */
 extern char g_700000d0[];         /* 0x700000D0 */
 extern int g_3c07e0[];                /* 0x3C07E0 */
