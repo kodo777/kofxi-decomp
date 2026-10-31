@@ -251,3 +251,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x18BC20 MATCHED: the nonmatching attempt had the right pieces; layout came from early returns in this order: `if (v <= hi) return -1; if (v >= lo) return -2; return 0;` (hi/lo stay short, the target has the sign-extends).
 - 0x305940: volatile does not apply (target loads each global once per branch); stays parked, note updated.
 - 0x20A680 MATCHED: 4-entry byte set at 0x1C0A450 (find arg or insert at first free/wrap to 0); it must return the index (int), which is what keeps the counter in v0.
+- 0x3037C0 MATCHED: the 99.6% retry was only the reloc name D_01D11544; giving g_1d11540 its size (0x800) in calib/symbols.tsv makes splat write g_1d11540+4. Same C as the nonmatching attempt.
