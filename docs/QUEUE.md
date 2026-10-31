@@ -396,7 +396,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 385 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~60%: 4 stores via separate lui/addiu per field symbol (g_9b44d4/d8/dc/de char arrays + i=g_9b44d0*12) right, but target reloads g_9b44d0 (lbu) after all stores and schedules addr computations first; ours hoists the load/increment. Tried struct array, per-field E4/E2 arrays, volatile g_9b44d0, volatile cast on reload. |
 | 386 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
 | 387 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | matched | src/fun_00180230.c |
-| 388 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | todo |  |
+| 388 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | matched | src/fun_00188f90.c |
 | 389 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | todo |  |
 | 390 | 0x18dad0 | FUN_0018dad0 | 112 | leaf | - |  | todo |  |
 | 391 | 0x18e7a0 | FUN_0018e7a0 | 112 | leaf | - |  | todo |  |
