@@ -469,7 +469,8 @@ segments:
       - [0x93FA0, c, fun_00193ea0]   # game
       - [0x94030, c, fun_00193f30]   # game
       - [0x94070, c, fun_00193f70]   # game
-      - [0x940B0, asm, game_193fb0]   # game
+      - [0x940B0, c, fun_00193fb0]   # game
+      - [0x94150, asm, game_194050]   # game
       - [0x94220, c, fun_00194120]   # game
       - [0x94260, asm, game_194160]   # game
       - [0x945E0, c, fun_001944e0]   # game
