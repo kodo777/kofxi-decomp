@@ -480,7 +480,7 @@ segments:
       - [0x94E40, asm, game_194d40]   # game
       - [0x971D0, c, fun_001970d0]   # game
       - [0x971F0, c, fun_001970f0]   # game
-      - [0x97290, asm, game_197190]   # game
+      - [0x97290, c, fun_00197190]   # game
       - [0x97330, c, fun_00197230]   # game
       - [0x97390, asm, game_197290]   # game
       - [0x98080, c, fun_00197f80]   # game
