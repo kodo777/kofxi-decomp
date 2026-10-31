@@ -322,3 +322,4 @@ extern int g_1d4d940; /* 0x1D4D940 */
 extern char s_3d0950[];
 extern unsigned short g_415c60; /* 0x415C60 */
 extern unsigned char g_9b4610[]; /* 0x9B4610 */
+extern unsigned char g_9b4540[]; /* 0x9B4540, 194 bytes */
