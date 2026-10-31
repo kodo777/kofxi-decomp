@@ -486,7 +486,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 475 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 89.0%: target uses daddiu a1,0,6 and beq/nop/b + beql layout; ours addiu and bnel. Tried int/long/long long/void* for v, else-if, nested, early returns |
 | 476 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | matched | src/fun_00342800.c |
 | 477 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | matched | src/fun_003428a0.c |
-| 478 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | todo |  |
+| 478 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | matched | src/fun_00162d30.c |
 | 479 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | todo |  |
 | 480 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | todo |  |
 | 481 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | todo |  |

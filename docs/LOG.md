@@ -261,3 +261,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x342EE0 versus_clampedDiff: (g_9e94f8-g_9e9500)/5 clamped to ±9, sign flipped unless arg==g_9e9490; match needs 'if (v > 9)' (not v>=10) so slti uses at.
 - 0x307F20 FUN_00307f20: builds doubly-linked list over g_nodePool (12-byte nodes) from 100-byte records until a zero byte, crash stub if >=470; matched on retry via array-index form + decl order; g_nodePool sized 0x1614 (guess, 471 nodes) to fix reloc name. 3 attempts.
 - 0x308480 FUN_00308480: 44-byte-record list builder into 16-byte node pool at 0x1D347C0 (sibling of 0x307F20); matched with &pool[n+1] index form.
+- 0x162d30: u8 clamp of (g_9b4538 - 0.3*(672-a)); copy to short r then &0xff gives the extra dsll32/dsra32.
