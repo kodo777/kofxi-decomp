@@ -444,3 +444,5 @@ typedef struct RecNode { struct RecNode *prev; struct RecNode *next; unsigned ch
 extern RecNode *g_1d347a8;
 extern RecNode g_recNodes[];
 extern unsigned char *g_1d35998;
+extern RecNode *g_1d347b8;
+extern RecNode g_recNodesB[];
