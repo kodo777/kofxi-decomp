@@ -457,7 +457,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 446 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
 | 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
 | 448 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | failed | best 99.7%: only final add.s operand order differs (fv0,fv0,fv1 vs fv1,fv0); ushort param, lo/256.0f + hi; tried hi+lo/256 orders, ushort local, single expr |
-| 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | failed | best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
+| 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
 | 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 451 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
 | 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch |
@@ -479,7 +479,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 468 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
 | 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
 | 470 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | matched | src/fun_00197190.c |
-| 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | failed | best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
+| 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best none, base score as logged in summary.txt) / batch note: best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
 | 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
 | 473 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
 | 474 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
@@ -492,7 +492,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 481 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
 | 482 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
 | 483 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
-| 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | failed | best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
+| 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
 | 485 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
 | 486 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local |
 | 487 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | todo |  |
