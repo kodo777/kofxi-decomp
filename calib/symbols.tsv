@@ -726,3 +726,4 @@
 0x34baa0	str_nextInt	guess
 0x142af0	math_wrapDegrees	guess
 0x1438c0	math_compareOp	likely
+0x3637f0	g_3637f0	-
