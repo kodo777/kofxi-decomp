@@ -350,3 +350,12 @@ typedef struct { char pad[0x110]; int a; void (*fn)(void); char pad2[0x4]; } Ent
 extern Ent1da g_1da4df0[400]; /* 0x1DA4DF0 */
 extern void FUN_003079b0(void); /* 0x3079B0 */
 extern int (*g_checkTable[12])(int, int); /* 0x362CA0 */
+extern int g_9b9e00; /* 0x9B9E00 */
+extern int g_9b9df8; /* 0x9B9DF8 */
+extern int g_9b6dc8; /* 0x9B6DC8 */
+extern int g_9b6dc0; /* 0x9B6DC0 */
+extern int g_9b6bc0[128]; /* 0x9B6BC0 */
+extern int g_9b6bb8; /* 0x9B6BB8 */
+extern int g_9b6bb0; /* 0x9B6BB0 */
+extern int g_9b6ba8; /* 0x9B6BA8 */
+extern int g_9b6ba0; /* 0x9B6BA0 */
