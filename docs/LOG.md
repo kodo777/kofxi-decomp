@@ -206,3 +206,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x31ea20 FUN_0031ea20: index of char in 64-entry table at 0x3d0950 (base64-like); matched with int i and i=(unsigned short)(i+1) in do/while
 - 0x31fe00 FUN_0031fe00: clamp g_9bdb20 (scroll x?) to [0, g_92f100-640]; matched only with the global declared 'volatile short' (original reloads after the store; non-volatile caches in a register and adds dsll32/dsra32).
 - 0x1527b0 FUN_001527b0: sets/clears bit1 of g_92f348 by arg (0 set, 1 clear), then always sets bit0. Matched with the global as unsigned short (lhu) and a switch with case 1 written before case 0.
+- 0x163c80 FUN_00163c80: clears 386 bytes at g_9b4610 with a u16 index; CW unrolls x8 and the loop test is (i+8)<378, so the C bound is 386 (not 378).
