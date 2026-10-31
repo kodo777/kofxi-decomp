@@ -272,3 +272,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x34BAA0 str_nextInt (guess): skip to first digit, parse decimal, advance *pp. Retry matched on attempt 2: `n *= 10; p++; n += v - '0';` split statements fixed the digit-loop schedule (93.3% -> 100%).
 - math_wrapDegrees (0x142AF0): wraps angle into [0,360) with two sequential ifs; matched first try (guess name).
 - 0x1438c0 math_compareOp (likely): 7-case compare-op switch (==,!=,>,<,>=,<=,true) + 0x143970 halfword copy in the same unit; matched on attempt 3 using 'if (cmp) return 1; break;' per case and a final 'return 0'.
+- 0x156450 FUN_00156450: set/clear flag 0x100 at slot->inner+0x498 for both sides' 3 slots; retry matched on attempt 1 by writing the if/else as a one-case switch (91.2% -> 100%).
