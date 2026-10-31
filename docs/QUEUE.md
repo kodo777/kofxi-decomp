@@ -542,7 +542,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 531 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | failed | best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
 | 532 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
 | 533 | 0x152840 | FUN_00152840 | 240 | leaf | - |  | matched | src/fun_00152840.c |
-| 534 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | todo |  |
+| 534 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | failed | best 92.2%: switch(type) on arg1+33 codegen differs (target tests 3,1,2,0 with t0=0 in delay slot, ours uses extra move via v1; flags-ptr addiu hoisted early in ours). Tried case orders (0,2,1,3 / 3,1,2,0), default case, explicit init, struct HitSlot, fl ptr inside if. |
 | 535 | 0x1737a0 | FUN_001737a0 | 240 | leaf | - |  | todo |  |
 | 536 | 0x1760d0 | FUN_001760d0 | 240 | leaf | - |  | todo |  |
 | 537 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | todo |  |
