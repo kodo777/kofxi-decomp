@@ -356,7 +356,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
 | 346 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
 | 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | failed | 79.4%: after 'if(g<=0) g=0' CW keeps g in a0 and emits dsll32/dsra32 sign-extend of 0 plus reuse instead of reloading with lh; tried short/ushort+casts, g<1, struct member, hoisting m. Untried: different clamp macro shape, volatile |
-| 348 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | todo |  |
+| 348 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
 | 349 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | todo |  |
 | 350 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | todo |  |
 | 351 | 0x13bc90 | FUN_0013bc90 | 96 | leaf | - |  | todo |  |
