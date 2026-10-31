@@ -220,3 +220,8 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 ## 2026-10-31 structured match %, misroute check
 - The escalation rule read the % from the start of the note (`^[0-9.]+`). Notes like "best 92.6%: ...", "retry: 97.9%: ..." or "code matches 99.4%" never matched, so those items skipped Opus/permuter. Now `fn.py fail` records the best % in config/queue_pct.tsv (first N% of the reason, or `--pct N`, keeps the max) and batch.sh uses `fn.py pct ADDR`. Backfilled 23 rows.
 - Misrouted (>=90% but never Opus/permuter): 0x2076F0 (92.6%, structural) -> `retry` tier; 0x342ca0 (97.9%, register-only after an Opus pass, was parked) -> failed + build/permuter_queue.tsv; 0x14D2F0 (99.4%, now `blocked`); the older 0x131E40/14CB80/171810/130980 are already `retry`.
+
+## 2026-10-31 audit: does gen_splat_yaml.py silently drop units? (report only)
+- The reported bug (unit dropped when another ends exactly where it starts) was fixed by f477a86 (2026-10-29 21:32, "adjacent units keep their cuts"); the 0x301AE0 wip commit (a62983c) is from 19:07 the same day. Re-adding fun_00301ae0 (0x301AE0-0x301FD0 + rodata 0x403260-0x4032A0) next to fun_00301fd0 in either row order now yields both `c` cuts.
+- Randomised check: 30 trials, each adding 12 queue-range units (shuffled row order, 287 adjacent pairs overall) to a copy of cfiles.tsv: every unit got its `c` cut in 29 trials; the 30th died on the existing loud `assert s % 16 == 0` (an 8-aligned end in my synthetic unit), not a silent drop. No evidence of silent dropping now.
+- So the 0x301AE0 `blocked` reason is stale. Suggest unblocking it (requeue as retry/todo). Not changed yet.
