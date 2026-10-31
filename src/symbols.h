@@ -323,3 +323,7 @@ extern char s_3d0950[];
 extern unsigned short g_415c60; /* 0x415C60 */
 extern unsigned char g_9b4610[]; /* 0x9B4610 */
 extern unsigned char g_9b4540[]; /* 0x9B4540, 194 bytes */
+extern int g_9ba798; /* 0x9BA798 */
+extern int g_9ba7a0; /* 0x9BA7A0 */
+extern short *g_9ba7b0; /* 0x9BA7B0 */
+extern short g_3637f8; /* 0x3637F8 */
