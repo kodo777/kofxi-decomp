@@ -551,7 +551,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 540 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | failed | best 99.2%: structure identical, only start/p register swap (start in $12 vs target $11, p $11 vs $12); tried local decl order, p scope, while(n--) vs explicit counter |
 | 541 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
 | 542 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
-| 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | todo |  |
+| 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | todo |  |
 | 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | todo |  |
 | 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | todo |  |
