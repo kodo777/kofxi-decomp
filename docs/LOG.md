@@ -243,3 +243,4 @@ Method: per parked nonmatching attempt, count loads in target vs ours, loads of 
 - 0x18BC20: ours has 3 sign-extend pairs from `short hi = g_9bdb30 + 32; short lo = g_9bdb32 - 32;`; the target compares without them (globals g_9bdb30, g_9bdb32). Possibly volatile or int locals.
 - 0x15C870 (g_360c50 handler table, 2 loads) and 0x3019D0 (sign-extends but array targets): unlikely.
 Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x312100, 0x185EB0, 0x154310, 0x155A10, 0x14CF30) show no repeated-load signature.
+- 0x130980 retry (3 attempts): `(r + n) % 11` instead of a hand-written `t++` counter fixed the temp registers, 98.6% -> 99.1%. Left: saved-reg rotation (j in s3, target s0). Flat `[36][3]` indexing was much worse. Saved in nonmatching/; next is a permuter run from this base.
