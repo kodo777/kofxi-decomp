@@ -310,6 +310,8 @@ extern unsigned short g_92ef30, g_92ef32, g_92ef34, g_92ef36, g_92ef38;
 extern int g_sideWords[];   /* 0x9BDBF8 = g_sides+0xA8, indexed in Side (0x248) strides by FUN_001635f0 */
 extern unsigned int g_9b47e0[];     /* 0x9B47E0, 2-bit counters, 16 per word */
 extern unsigned char g_9bb830[]; /* 0x9BB830 */
+extern unsigned char g_9bb831; /* 0x9BB831, separate symbol in original */
+extern int g_363c40[]; /* 0x363C40 table of words, indexed by g_9bb830[i] & 0x7F */
 extern unsigned short g_39a390[284];
 
 typedef struct N30d680 { char pad[0x24]; unsigned flags; } N30d680;
