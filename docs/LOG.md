@@ -260,3 +260,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x184bb0 obj_clearFlagHandlers: counterpart; clears flags in obj+0xF8, calls g_flagClearHandlers[bit] (0x366340) per set bit. 1 attempt.
 - 0x342EE0 versus_clampedDiff: (g_9e94f8-g_9e9500)/5 clamped to ±9, sign flipped unless arg==g_9e9490; match needs 'if (v > 9)' (not v>=10) so slti uses at.
 - 0x307F20 FUN_00307f20: builds doubly-linked list over g_nodePool (12-byte nodes) from 100-byte records until a zero byte, crash stub if >=470; matched on retry via array-index form + decl order; g_nodePool sized 0x1614 (guess, 471 nodes) to fix reloc name. 3 attempts.
+- 0x308480 FUN_00308480: 44-byte-record list builder into 16-byte node pool at 0x1D347C0 (sibling of 0x307F20); matched with &pool[n+1] index form.
