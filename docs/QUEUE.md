@@ -526,7 +526,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 515 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
 | 516 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
 | 517 | 0x33ab40 | FUN_0033ab40 | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
-| 518 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | todo |  |
+| 518 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
 | 519 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | todo |  |
 | 520 | 0x14d580 | FUN_0014d580 | 224 | leaf | rodata1 |  | matched | done before the queue existed |
 | 521 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | todo |  |
