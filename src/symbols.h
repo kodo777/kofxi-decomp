@@ -327,3 +327,5 @@ extern int g_9ba798; /* 0x9BA798 */
 extern int g_9ba7a0; /* 0x9BA7A0 */
 extern short *g_9ba7b0; /* 0x9BA7B0 */
 extern short g_3637f8; /* 0x3637F8 */
+extern unsigned char g_9bdb78[]; /* 0x9BDB78 = g_sides+0x28 (member order bytes) */
+extern unsigned char g_9bdcac[]; /* 0x9BDCAC, = g_sides+0x15C, separate symbol in original */
