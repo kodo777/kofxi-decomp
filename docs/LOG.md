@@ -197,3 +197,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - batch.sh parks automatically after the final failure (counted in the summary line); the permuter worker (permute_all.sh) appends losses to build/park_pending.tsv, applied between batches with `fn.py park-pending` (it must not edit the queue while a batch runs). The worker started before this change still runs the old script: park FUN_0017c330 by hand when it ends.
 - Parked now (7): 0x14AA00, 0x14AAF0, 0x14AB80 (float-divide trio), 0x189E10, 0x19C100, 0x352210, 0x357F00 (notes in docs/QUEUE.md, incl. optsweep results). The 11 older `failed` rows stay failed.
 - FUN_0020d5c0 matched: lookup of u16 id in 284-entry table g_39a390, returns index or 0xfffe; needs `unsigned short` return type and pointer-walk loop.
+- FUN_003302f0 matched: resets six globals at 0x1DDE7C0-0x1DDE810 (state clear, `g_1dde7c0 = 1`); source store order differs from asm order (see MATCHING-TIPS).
