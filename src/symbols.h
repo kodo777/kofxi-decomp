@@ -438,3 +438,4 @@ extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern unsigned char g_9bdcaa[]; /* 0x9BDCAA, 0x248 stride */
+extern unsigned char g_1c09c20[]; /* 0x1C09C20, newline-separated text */
