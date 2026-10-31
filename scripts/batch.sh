@@ -8,6 +8,7 @@
 # or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
+# Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
 #   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
@@ -39,7 +40,19 @@ export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
 fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; parked=0; reason="finished $N items"; code=0
 say "batch $STAMP: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
+# pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
+# apply build/park_pending.tsv, commit the queue/nonmatching bookkeeping, then require a clean tree and a byte-identical image (exit 3 otherwise)
+python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
+for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
+if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
+pf=$(git status --porcelain | grep -E '^( M|\?\?) (docs/QUEUE.md|nonmatching/[^ ]*\.c)$' | sed 's/^...//')
+if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE '^( M|\?\?) (docs/QUEUE.md|nonmatching/[^ ]*\.c)$')" ]; then
+  say "pre-flight: committing bookkeeping: $(echo $pf | tr '\n' ' ')"; git add $pf && git commit -q -m "queue: pre-flight before batch $STAMP (requeue/park bookkeeping)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+fi
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
+if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight, refusing to start"; exit 3; fi
 
 # run_item MODEL ADDR LIMIT TAG : one headless attempt, then the housekeeping checks. Returns 0 to continue, 1 to stop the batch (code/reason set).
 run_item() {

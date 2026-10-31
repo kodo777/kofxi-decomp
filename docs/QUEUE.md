@@ -300,9 +300,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 289 | 0x20d5c0 | FUN_0020d5c0 | 64 | leaf | - |  | matched | src/fun_0020d5c0.c |
 | 290 | 0x20d910 | FUN_0020d910 | 64 | leaf | - |  | matched | src/fun_0020d910.c |
 | 291 | 0x308860 | FUN_00308860 | 64 | leaf | - |  | matched | src/fun_00308860.c |
-| 292 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | failed | Original is hand asm (addi+bne zero,a1; bltzl; lq/sq). Whole-function CW asm gives byte-identical image but objdiff 99.4% since lui/addiu can't take %hi/%lo/@ha reloc of D_3C0720 in CW asm; plain C emits ld/sd pairs; asm-block-in-C reorders. Fix needs a way to emit hi/lo reloc in CW asm. |
+| 292 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: Original is hand asm (addi+bne zero,a1; bltzl; lq/sq). Whole-function CW asm gives byte-identical image but objdiff 99.4% since lui/addiu can't take %hi/%lo/@ha reloc of D_3C0720 in CW asm; plain C emits ld/sd pairs; asm-block-in-C reorders. Fix needs a way to emit hi/lo reloc in CW asm. |
 | 293 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | matched | src/fun_0030d680.c |
-| 294 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | failed | 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) |
+| 294 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) |
 | 295 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | matched | src/fun_0031e550.c |
 | 296 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | matched | src/fun_0031f480.c |
 | 297 | 0x31fb40 | FUN_0031fb40 | 64 | leaf | - |  | matched | src/fun_0031fb40.c |
@@ -322,7 +322,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 311 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
 | 312 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 313 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
-| 314 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | failed | Target loads counter once (index), stores a0/a1 to two separate symbols g_9b44a4/g_9b44a8 (stride 8), reloads counter for ++. Tried: struct array, two Slot arrays (best, 20.6%, no reload), local idx, single struct incl. counter, volatile counter (extra loads). Counter reload without extra load not reproduced. |
+| 314 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: Target loads counter once (index), stores a0/a1 to two separate symbols g_9b44a4/g_9b44a8 (stride 8), reloads counter for ++. Tried: struct array, two Slot arrays (best, 20.6%, no reload), local idx, single struct incl. counter, volatile counter (extra loads). Counter reload without extra load not reproduced. |
 | 315 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
 | 316 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
 | 317 | 0x165950 | counters_clear | 80 | leaf | - |  | matched | src/fun_00165950.c |
@@ -343,7 +343,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 332 | 0x1a0c70 | FUN_001a0c70 | 80 | leaf | - |  | matched | src/fun_001a0c70.c |
 | 333 | 0x1a0cf0 | FUN_001a0cf0 | 80 | leaf | - |  | matched | src/fun_001a0cf0.c |
 | 334 | 0x1a0e00 | FUN_001a0e00 | 80 | leaf | - |  | matched | src/fun_001a0e00.c |
-| 335 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | failed | 63.8% best: only instruction scheduling of the 3rd lui/addiu/addu differs (target interleaves lui v1 later). Tried store permutations, unsigned off, struct-array form (worse). |
+| 335 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: 63.8% best: only instruction scheduling of the 3rd lui/addiu/addu differs (target interleaves lui v1 later). Tried store permutations, unsigned off, struct-array form (worse). |
 | 336 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
 | 337 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
 | 338 | 0x2081d0 | FUN_002081d0 | 80 | leaf | - |  | matched | src/fun_002081d0.c |
@@ -355,7 +355,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 344 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
 | 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
 | 346 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
-| 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | failed | 79.4%: after 'if(g<=0) g=0' CW keeps g in a0 and emits dsll32/dsra32 sign-extend of 0 plus reuse instead of reloading with lh; tried short/ushort+casts, g<1, struct member, hoisting m. Untried: different clamp macro shape, volatile |
+| 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: 79.4%: after 'if(g<=0) g=0' CW keeps g in a0 and emits dsll32/dsra32 sign-extend of 0 plus reuse instead of reloading with lh; tried short/ushort+casts, g<1, struct member, hoisting m. Untried: different clamp macro shape, volatile |
 | 348 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
 | 349 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | matched | src/fun_00336e50.c |
 | 350 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | matched | src/fun_0012f960.c |
@@ -393,7 +393,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 382 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | matched | src/fun_00343020.c |
 | 383 | 0x143280 | FUN_00143280 | 112 | leaf | - |  | matched | src/fun_00143280.c |
 | 384 | 0x143490 | FUN_00143490 | 112 | leaf | - |  | matched | src/fun_00143490.c |
-| 385 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | todo |  |
+| 385 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | todo | retry: interrupted run, never verified |
 | 386 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | todo |  |
 | 387 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | todo |  |
 | 388 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | todo |  |

@@ -211,3 +211,8 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x197230 FUN_00197230: clears 12x12 short table g_9bcf50 (inner loop unrolled x6 by CW).
 - FUN_0030a780 (0x30A780): clears g_1d33dc0[470] words + g_1d33ba8; plain pointer loop `*p++ = 0` over 470 words, CW unrolls x8 itself; declare `int *p` before `int i` to get p in a1/i in a0.
 - FUN_0032d2a0 (0x32D2A0): looks up byte id (0xff = none) in 3-entry u8 table g_9e9700, returns parallel int g_9e9708[i] or 0. Plain for loop with early returns matched first try.
+
+## 2026-10-31 cleanup after batch 20261031-163036 (usage limit at 0x150e70)
+- Parked the 5 remaining failures of batch 20261031-110608 (0x309E80, 0x312100, 0x15EE90, 0x1A3130, 0x31FE50; all Sonnet-only, below the 90% Opus bar). The other two of its 7 misses (0x13D4C0, 0x17C330) were permuter wins, now matched.
+- 0x150E70 was interrupted, not failed: requeued.
+- batch.sh pre-flight (after the lock): recover, requeue `interrupted run, never verified` rows (new `fn.py interrupted`), apply park-pending, commit that bookkeeping, then exit 3 on a dirty tree or failing `make verify`. CLAUDE.md: never edit batch.sh/fn.py in place during a batch.

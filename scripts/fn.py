@@ -178,6 +178,9 @@ elif cmd == 'park':     # park ADDR "note" [--keep-note] : stop-loss after the b
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     old = c[9] if c[8] != 'parked' else ''
     setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (' | batch note: ' + old if '--keep-note' in sys.argv and old else ''))
+elif cmd == 'interrupted':   # interrupted : addresses of failed rows whose note is the recover marker (usage limit/timeout, not a real failure)
+    for _, c in rows()[1]:
+        if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'): print(c[2])
 elif cmd == 'parked':   # parked : list parked rows (for the weekly report)
     P = [c for _, c in rows()[1] if c[8] == 'parked']
     print('%d parked' % len(P))
