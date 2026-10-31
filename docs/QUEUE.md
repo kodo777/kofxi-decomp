@@ -504,7 +504,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 493 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
 | 494 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
 | 495 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
-| 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | todo |  |
+| 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |
 | 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 498 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | todo |  |
 | 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | todo |  |
