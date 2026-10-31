@@ -378,7 +378,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 367 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
 | 368 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 369 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
-| 370 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | failed | best 92.6%: early-return chain, ours 96B vs 92B; target uses slti into at and ends with beqzl+move v0,zero (delay-slot fill, no nop); tried if/else chain, single result var, ternary/!=0 return, r<<shift. None reproduced the at/beqzl form |
+| 370 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 92.6%: early-return chain, ours 96B vs 92B; target uses slti into at and ends with beqzl+move v0,zero (delay-slot fill, no nop); tried if/else chain, single result var, ternary/!=0 return, r<<shift. None reproduced the at/beqzl form |
 | 371 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | todo |  |
 | 372 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | todo |  |
 | 373 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | todo |  |
