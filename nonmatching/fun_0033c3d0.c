@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.4%: switch with cases 0x100..0x800 first then 0x1000, 0; only the 0x800 compare uses beql to shared epilogue instead of beq to the r=0 block (2 insns). Tried ascending/descending switch, if chains, || chain */
+/* NON-MATCHING best attempt: best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch */
 #include "symbols.h"
 
 /* FUN_0033c3d0 0x33C3D0, 144 bytes */
