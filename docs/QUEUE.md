@@ -326,7 +326,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 315 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
 | 316 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
 | 317 | 0x165950 | counters_clear | 80 | leaf | - |  | matched | src/fun_00165950.c |
-| 318 | 0x168ce0 | FUN_00168ce0 | 80 | leaf | - |  | todo |  |
+| 318 | 0x168ce0 | FUN_00168ce0 | 80 | leaf | - |  | matched | src/fun_00168ce0.c |
 | 319 | 0x178990 | FUN_00178990 | 80 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7);  |
 | 320 | 0x185970 | FUN_00185970 | 80 | leaf | - |  | todo |  |
 | 321 | 0x188f40 | FUN_00188f40 | 80 | leaf | - |  | todo |  |
