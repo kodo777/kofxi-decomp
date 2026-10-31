@@ -796,6 +796,7 @@ segments:
       - [0x24ACB0, asm, game_34abb0]   # game
       - [0x24BC50, asm, lib_34bb50]
       - [0x24DED0, asm, game_34ddd0]   # game
+      - [0x250E10, c, fun_00350d10]   # game
       - [0x250E80, c, fun_00350d80]   # game
       - [0x250E90, asm, game_350d90]   # game
       - [0x251D80, c, fun_00351c80]   # game
