@@ -376,7 +376,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 365 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: 6 attempts, best 80.6%: 3-way short range compare (-1/0/-2); target has bnez->second compare with -1 as fallthrough 'b end', ours inverts the first branch (beqz) and places -1 differently. Tried early-return, nested if, ternary, result var, swapped compares. |
 | 366 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
 | 367 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
-| 368 | 0x19f470 | FUN_0019f470 | 96 | leaf | fpu |  | todo |  |
+| 368 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 369 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | todo |  |
 | 370 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | todo |  |
 | 371 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | todo |  |
