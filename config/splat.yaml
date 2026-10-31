@@ -567,6 +567,8 @@ segments:
       - [0xA5A00, asm, lib_1a5900]
       - [0x103A40, c, fun_00203940]   # game
       - [0x103A60, asm, game_203960]   # game
+      - [0x103DB0, c, fun_00203cb0]   # game
+      - [0x103E20, asm, game_203d20]   # game
       - [0x105230, c, fun_00205130]   # game
       - [0x105280, asm, game_205180]   # game
       - [0x105D30, c, fun_00205c30]   # game
