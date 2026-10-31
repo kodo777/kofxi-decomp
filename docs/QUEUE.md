@@ -516,7 +516,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 505 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
 | 506 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | matched | src/fun_00177350.c |
 | 507 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 84.2%: g_sides base hoisted above the loop guard (target computes it after blez), switch layout differs (target has dead 'move v0,zero; b' block). Tried byte-pointer p, separate g_9bdb55 count symbol, index recompute, default return 0/1 |
-| 508 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | failed | best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
+| 508 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
 | 509 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | todo |  |
 | 510 | 0x18afa0 | FUN_0018afa0 | 208 | leaf | - |  | todo |  |
 | 511 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | todo |  |
