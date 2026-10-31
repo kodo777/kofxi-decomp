@@ -352,7 +352,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 341 | 0x309d70 | FUN_00309d70 | 80 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/vmulax/vdiv/sqc2); no C equivalent |
 | 342 | 0x30a730 | clearTable_1d34520 | 80 | leaf | - |  | matched | src/fun_0030a730.c |
 | 343 | 0x30d630 | FUN_0030d630 | 80 | leaf | - |  | matched | src/fun_0030d630.c |
-| 344 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | todo |  |
+| 344 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
 | 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | todo |  |
 | 346 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | todo |  |
 | 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | todo |  |
