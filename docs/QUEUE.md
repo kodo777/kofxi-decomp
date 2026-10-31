@@ -465,7 +465,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 454 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
 | 455 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
 | 456 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
-| 457 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | failed | best 90.9%: reg alloc differs (target keeps i<20 slti result in v0 and masks a0 in place, uses explicit return-0 blocks); tried if/else nesting, early returns, int a & 0xff, result var |
+| 457 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | todo | retry: best 90.9%: reg alloc differs (target keeps i<20 slti result in v0 and masks a0 in place, uses explicit return-0 blocks); tried if/else nesting, early returns, int a & 0xff, result var |
 | 458 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | todo |  |
 | 459 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | todo |  |
 | 460 | 0x1731c0 | FUN_001731c0 | 160 | leaf | - |  | todo |  |
