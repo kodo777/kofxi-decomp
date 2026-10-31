@@ -494,7 +494,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 483 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
 | 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | failed | best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
 | 485 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
-| 486 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | todo |  |
+| 486 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | failed | best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local |
 | 487 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | todo |  |
 | 488 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 489 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | todo |  |
