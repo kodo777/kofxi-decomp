@@ -335,3 +335,5 @@ extern unsigned char g_9bdcac[]; /* 0x9BDCAC, = g_sides+0x15C, separate symbol i
 extern short g_9bdb30, g_9bdb32;
 int FUN_0018bc20(short *p);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
+extern short g_92f11a; /* 0x92F11A */
+extern short g_9bdb1a; /* 0x9BDB1A */
