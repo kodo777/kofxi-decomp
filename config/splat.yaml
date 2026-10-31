@@ -600,7 +600,8 @@ segments:
       - [0x206F50, asm, game_306e50]   # game
       - [0x206FC0, c, scene_id202_b]   # game
       - [0x2070E0, c, fun_00306fe0]   # game
-      - [0x207140, asm, game_307040]   # game
+      - [0x207140, c, fun_00307040]   # game
+      - [0x2071A0, asm, game_3070a0]   # game
       - [0x207710, c, fun_00307610]   # game
       - [0x207730, asm, game_307630]   # game
       - [0x2088D0, c, fun_003087d0]   # game
