@@ -107,7 +107,8 @@ segments:
       - [0x4CFF0, c, fun_0014cef0]   # game
       - [0x4D030, asm, game_14cf30]   # game
       - [0x4D2F0, c, fun_0014d1f0]   # game
-      - [0x4D3A0, asm, game_14d2a0]   # game
+      - [0x4D3A0, c, fun_0014d2a0]   # game
+      - [0x4D3F0, asm, game_14d2f0]   # game
       - [0x4D680, c, chara_switch]   # game
       - [0x4D760, asm, game_14d660]   # game
       - [0x508A0, c, fun_001507a0]   # game
