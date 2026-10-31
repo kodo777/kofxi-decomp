@@ -13,6 +13,7 @@
   park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
   block ADDR "reason"       marks a row `blocked` (tooling/data layout, not source shape; never picked; listed separately by make status)
   retry ADDR                failed row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
+  pct ADDR                  best recorded match % of a failed unit (structured: config/queue_pct.tsv, written by `fail`; `fail ... --pct N` overrides the % parsed from the reason)
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
@@ -63,6 +64,9 @@ def info(addr):
     d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
     print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
     print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
+def read_pct():
+    return {int(l.split('\t')[0], 0): float(l.split('\t')[1]) for l in open('config/queue_pct.tsv').read().split('\n') if l.strip()} if os.path.exists('config/queue_pct.tsv') else {}
+def write_pct(P): open('config/queue_pct.tsv', 'w').write(''.join('0x%x\t%s\n' % (a, P[a]) for a in sorted(P)))
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'next':
     L, R = rows()
@@ -146,6 +150,9 @@ elif cmd == 'fail':
     open('config/cfiles.tsv', 'w').write(keep)
     r = make('split'); print(r.stderr[-400:])
     r = make('all'); print(r.stderr[-400:]); print(sh(['make', '-s', 'verify']).stdout.strip().split('\n')[-1])
+    # structured best match %: config/queue_pct.tsv (addr, pct); batch.sh routes on `fn.py pct`, never on the note text. --pct N overrides the first N% found in the reason
+    pv = float(sys.argv[sys.argv.index('--pct') + 1]) if '--pct' in sys.argv else pct(why)
+    P = read_pct(); P[addr] = max(P.get(addr, 0.0), pv); write_pct(P)
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
     # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md
@@ -188,6 +195,9 @@ elif cmd == 'retry':    # retry ADDR : failed row -> `retry`: picked after every
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
     setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
+elif cmd == 'pct':      # pct ADDR : best recorded match % (config/queue_pct.tsv, set by `fail`); empty if none
+    a = int(sys.argv[2], 0); P = read_pct()
+    if a in P: print('%g' % P[a])
 elif cmd == 'interrupted':   # interrupted : addresses of failed rows whose note is the recover marker (usage limit/timeout, not a real failure)
     for _, c in rows()[1]:
         if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'): print(c[2])

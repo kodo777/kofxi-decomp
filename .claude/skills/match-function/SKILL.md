@@ -46,8 +46,8 @@ Without an address take the first `todo` row of docs/QUEUE.md.
       (placeholders carry confidence `-`). New globals: add `0xADDR<TAB>g_name<TAB>-` (or a real name with a confidence). Note the finding in docs/LOG.md (one line).
    c. Commit: `git add src/<unit>.c src/symbols.h calib/symbols.tsv config/cfiles.tsv config/splat.yaml config/symbol_addrs.txt docs/QUEUE.md docs/LOG.md` (only paths that changed), message
       `match: <name> (0x<ADDR>)`, plus the progress line in the body.
-7. **On failure** (N attempts used, or blocked): `python3 -I scripts/fn.py fail <unit> "what differs and what was tried"`. It moves the best attempt to
-   `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml docs/QUEUE.md`
+7. **On failure** (N attempts used, or blocked): `python3 -I scripts/fn.py fail <unit> "best NN.N%: what differs and what was tried"` (the batch routes on that percentage, stored in config/queue_pct.tsv; add `--pct NN.N` if the reason has no percentage; it keeps the highest value). It moves the best attempt to
+   `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml config/queue_pct.tsv docs/QUEUE.md`
    with message `wip: <name> (0x<ADDR>) best attempt, <short reason>`. Failed code lives only in `nonmatching/` (outside the build: the Makefile compiles `src/*.c` only), so master always passes `make verify`.
    Never leave a half-finished unit in `src/`/`config/cfiles.tsv`; if you must stop, run `fn.py fail`.
 8. **Learn**: if something surprising decided the match (a type, a construct, an ordering rule), add 2-4 lines to docs/MATCHING-TIPS.md and commit them

@@ -216,3 +216,7 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - Parked the 5 remaining failures of batch 20261031-110608 (0x309E80, 0x312100, 0x15EE90, 0x1A3130, 0x31FE50; all Sonnet-only, below the 90% Opus bar). The other two of its 7 misses (0x13D4C0, 0x17C330) were permuter wins, now matched.
 - 0x150E70 was interrupted, not failed: requeued.
 - batch.sh pre-flight (after the lock): recover, requeue `interrupted run, never verified` rows (new `fn.py interrupted`), apply park-pending, commit that bookkeeping, then exit 3 on a dirty tree or failing `make verify`. CLAUDE.md: never edit batch.sh/fn.py in place during a batch.
+
+## 2026-10-31 structured match %, misroute check
+- The escalation rule read the % from the start of the note (`^[0-9.]+`). Notes like "best 92.6%: ...", "retry: 97.9%: ..." or "code matches 99.4%" never matched, so those items skipped Opus/permuter. Now `fn.py fail` records the best % in config/queue_pct.tsv (first N% of the reason, or `--pct N`, keeps the max) and batch.sh uses `fn.py pct ADDR`. Backfilled 23 rows.
+- Misrouted (>=90% but never Opus/permuter): 0x2076F0 (92.6%, structural) -> `retry` tier; 0x342ca0 (97.9%, register-only after an Opus pass, was parked) -> failed + build/permuter_queue.tsv; 0x14D2F0 (99.4%, now `blocked`); the older 0x131E40/14CB80/171810/130980 are already `retry`.

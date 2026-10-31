@@ -101,8 +101,7 @@ for ((i = 1; i <= N; i++)); do
     st=$(python3 -I scripts/fn.py status "$addr"); model=$SONNET_MODEL
   fi
   if [ "$st" = failed ] && { [ $is_retry = 1 ] || [ "$opus_used" -lt "$OPUS_MAX" ]; }; then
-    note=$(python3 -I scripts/fn.py note "$addr")
-    pct=$(echo "$note" | grep -oE '^[0-9]+(\.[0-9]+)?' | head -1)
+    pct=$(python3 -I scripts/fn.py pct "$addr")   # structured (config/queue_pct.tsv, written by fn.py fail), not parsed from the note text
     unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
     kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>/dev/null)
     if [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
