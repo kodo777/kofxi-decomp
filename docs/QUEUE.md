@@ -482,7 +482,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | failed | best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
 | 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
 | 473 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
-| 474 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | todo |  |
+| 474 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
 | 475 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | todo |  |
 | 476 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | todo |  |
 | 477 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | todo |  |
