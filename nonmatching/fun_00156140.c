@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.5%: free-list coalesce; loop only differs in reg alloc (target keeps n in a1 with separate tmp v1, ours uses v1 for n and drops tmp); tried while/for/for(;;)+break, tmp t, decl order, chained init */
+/* NON-MATCHING best attempt: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. */
 #include "symbols.h"
 
 typedef struct Hd { struct Hd *next; int size; } Hd;
@@ -11,11 +11,12 @@ void FUN_00156140(Hd *cur)
         cur = cur - 1;
         prev = (Hd *)g_92f7b8;
         n = prev;
-        for (;;) {
-            if (cur == n) break;
+loop:
+        if (cur != n) {
             t = n->next;
             prev = n;
             n = t;
+            goto loop;
         }
         if (cur->size < 0) {
             cur->size = -cur->size;
@@ -25,8 +26,9 @@ void FUN_00156140(Hd *cur)
             prev->size = prev->size + cur->size;
             cur = prev;
         }
-        if ((char *)cur + cur->size == (char *)cur->next && cur->next->size > 0) {
-            cur->size = cur->size + cur->next->size;
+        n = cur->next;
+        if ((char *)cur + cur->size == (char *)n && n->size > 0) {
+            cur->size = cur->size + n->size;
             cur->next = cur->next->next;
         }
     }
