@@ -460,7 +460,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | failed | best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
 | 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 451 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
-| 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | todo |  |
+| 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | failed | best 96.4%: switch with cases 0x100..0x800 first then 0x1000, 0; only the 0x800 compare uses beql to shared epilogue instead of beq to the r=0 block (2 insns). Tried ascending/descending switch, if chains, // chain |
 | 453 | 0x342770 | FUN_00342770 | 144 | leaf | - |  | todo |  |
 | 454 | 0x342ee0 | FUN_00342ee0 | 144 | leaf | - |  | todo |  |
 | 455 | 0x344040 | FUN_00344040 | 144 | leaf | - |  | todo |  |
