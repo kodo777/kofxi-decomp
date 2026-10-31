@@ -449,3 +449,6 @@ extern RecNode *g_1d347b8;
 extern RecNode g_recNodesB[];
 extern unsigned char g_92efdc, g_92efdd, g_92efde, g_92efdf, g_92efe0;
 extern short g_92efe2, g_92efe4;
+typedef struct { int a, b, c, d, e; short f; } Ent9bb860; /* 24 bytes */
+extern unsigned char g_9bb858; /* 0x9BB858 */
+extern Ent9bb860 g_9bb860[32]; /* 0x9BB860 */
