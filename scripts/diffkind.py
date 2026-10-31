@@ -17,6 +17,7 @@ except Exception:
     # the function may carry a renamed symbol: take the first function symbol
     print('error'); sys.exit(0)
 orig = C.original(addr, size)
+while len(orig) > len(new) and orig[-4:] == b'\0\0\0\0': orig = orig[:-4]   # the queue size includes the alignment padding after the function (nop words); ours has none
 if len(new) != len(orig): print('structural length %d/%d words' % (len(new) // 4, len(orig) // 4)); sys.exit(0)
 def regonly(a, b):
     if a == b: return True
