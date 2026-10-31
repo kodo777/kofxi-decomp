@@ -350,6 +350,7 @@ segments:
       - [0x80D40, asm, game_180c40]   # game
       - [0x81B20, c, fun_00181a20]   # game
       - [0x81BC0, asm, game_181ac0]   # game
+      - [0x84800, c, fun_00184700]   # game
       - [0x848B0, c, fun_001847b0]   # game
       - [0x84940, asm, game_184840]   # game
       - [0x84CB0, c, fun_00184bb0]   # game
