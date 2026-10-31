@@ -290,3 +290,8 @@ extern L30d680 *g_1d34778;  /* 0x1D34778 */
 extern int *g_1d50990;               /* 0x1D50990 */
 extern int g_1d4d920;                /* 0x1D4D920 */
 extern unsigned short *g_92ef78;      /* 0x92EF78 */
+extern unsigned char g_1dde86f;       /* 0x1DDE86F */
+extern unsigned char g_1dde871;       /* 0x1DDE871 */
+extern unsigned char g_9cb247;        /* 0x9CB247 */
+extern unsigned char g_9cb249;        /* 0x9CB249 */
+extern int FUN_0033a750(void);
