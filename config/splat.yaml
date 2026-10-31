@@ -802,6 +802,8 @@ segments:
       - [0x222C60, asm, game_322b60]   # game
       - [0x2235F0, c, fun_003234f0]   # game
       - [0x223610, asm, game_323510]   # game
+      - [0x223CA0, c, fun_00323ba0]   # game
+      - [0x223D60, asm, game_323c60]   # game
       - [0x224330, c, fun_00324230]   # game
       - [0x224360, asm, game_324260]   # game
       - [0x224F30, asm, lib_324e30]
