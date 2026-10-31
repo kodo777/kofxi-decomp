@@ -5,18 +5,19 @@
 # at most OPUS_MAX Opus retries per batch, so usage stays predictable. Which model matched each function goes to logs/models.tsv
 # and, at the end of the batch, docs/MODELS.tsv (committed once).
 # Stops on: a non-zero exit of claude or timeout (usage limit included), a dirty git tree or failing `make verify` after an item,
-# or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
+# or INFRA_MAX (3) consecutive infrastructure-like misses (no result recorded: no best % in config/queue_pct.tsv or 0%, or an empty item log;
+# ordinary low-match parks do not count). Finishes with make verify and the progress line.
 # Retry tier (status `retry`, at the end of the queue): Opus first (no Sonnet pass), permuter if >= PERM_MIN% register-only, otherwise parked.
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3.
-# `batch.sh --tier retry N` runs only the retry rows (the 3-consecutive-failures stop is off there: parking is the expected end for most).
+# `batch.sh --tier retry N` runs only the retry rows.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
-#   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
+#   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (90) % -> one Opus retry. Opus is for structural/instruction differences.
-# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (90), OPUS_MAX (10, 0 disables escalation), OPUS_LIMIT (3), SONNET_MODEL, OPUS_MODEL.
+# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (90), OPUS_MAX (10, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL.
 # The agent keeps scratch files in tmp/ (gitignored); the stray-suffix cleanup below is only a backstop.
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
@@ -28,6 +29,7 @@ ESC_MIN=${ESC_MIN:-90}
 PERM_MIN=${PERM_MIN:-95}
 OPUS_MAX=${OPUS_MAX:-10}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
+INFRA_MAX=${INFRA_MAX:-3}
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
 OPUS_MODEL=${OPUS_MODEL:-opus}
 cd "$(dirname "$0")/.." || exit 2
@@ -48,8 +50,8 @@ say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, m
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
 for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
 if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
-pf=$(git status --porcelain | grep -E '^( M|\?\?) (docs/QUEUE.md|nonmatching/[^ ]*\.c)$' | sed 's/^...//')
-if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE '^( M|\?\?) (docs/QUEUE.md|nonmatching/[^ ]*\.c)$')" ]; then
+pf=$(git status --porcelain | grep -E '^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c)$' | sed 's/^...//')
+if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE '^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c)$')" ]; then
   say "pre-flight: committing bookkeeping: $(echo $pf | tr '\n' ' ')"; git add $pf && git commit -q -m "queue: pre-flight before batch $STAMP (requeue/park bookkeeping)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -141,8 +143,13 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
   if [ "$st" = matched ]; then
     matched=$((matched + 1)); fails=0
     [ "$model" = "$OPUS_MODEL" ] && opus_matched=$((opus_matched + 1))
-  else failed=$((failed + 1)); fails=$((fails + 1)); fi
-  if [ $fails -ge 3 ] && [ "$TIER" != retry ]; then reason="3 consecutive non-matches"; code=6; break; fi
+  else
+    failed=$((failed + 1))
+    # infrastructure-like miss: nothing was recorded (no best %, or 0%), or the item log is empty. A real attempt that parks at 40% is not one.
+    ipct=$(python3 -I scripts/fn.py pct "$addr"); ilog=logs/$STAMP-$addr.txt; [ $is_retry = 1 ] && ilog=logs/$STAMP-$addr-opus.txt
+    if [ -z "$ipct" ] || awk -v p="$ipct" 'BEGIN{exit !(p+0 <= 0)}' || [ ! -s "$ilog" ]; then fails=$((fails + 1)); say "    infrastructure-like miss ($fails/$INFRA_MAX): best=${ipct:-none}"; else fails=0; fi
+  fi
+  if [ $fails -ge "$INFRA_MAX" ]; then reason="$INFRA_MAX consecutive infrastructure-like misses (no result recorded)"; code=6; break; fi
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi

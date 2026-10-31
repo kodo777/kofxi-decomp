@@ -262,3 +262,10 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x307F20 FUN_00307f20: builds doubly-linked list over g_nodePool (12-byte nodes) from 100-byte records until a zero byte, crash stub if >=470; matched on retry via array-index form + decl order; g_nodePool sized 0x1614 (guess, 471 nodes) to fix reloc name. 3 attempts.
 - 0x308480 FUN_00308480: 44-byte-record list builder into 16-byte node pool at 0x1D347C0 (sibling of 0x307F20); matched with &pool[n+1] index form.
 - 0x162d30: u8 clamp of (g_9b4538 - 0.3*(672-a)); copy to short r then &0xff gives the extra dsll32/dsra32.
+- 0x3081C0 FUN_003081c0: 60-byte-record list builder into 20-byte ListNode pool g_listPool (sibling of 0x307F20); matched on retry with &pool[n+1] index form and crash check 'if (++n >= 32)' inside the loop (pointer-cursor form stuck at 92%); g_listPool sized 0x294 (33 nodes, guess) to fix reloc name. 3 attempts.
+
+## 2026-11-01: nightly routine
+- batch.sh: the stop guard now counts only infrastructure-like misses (no best % recorded / 0% / empty item log), INFRA_MAX=3 in a row; ordinary low-match parks reset the counter. Exit code 6 now means that.
+- Pre-flight also commits config/queue_pct.tsv.
+- New scripts/overnight.sh: loops batch.sh, sleeps through usage limits (parses "resets [Mon D, ]H[:MM]am|pm (tz)", +5 min), max runtime/restarts, logs/overnight-<stamp>.log, runnable under systemd-run --user. Parser tested on the 12:30am, 4pm and "Nov 2, 9pm" forms.
+- Installed by mv while batch 20261101-075957 was running (it keeps the old script in memory; the new guard applies from the next start).
