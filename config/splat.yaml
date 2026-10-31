@@ -69,7 +69,8 @@ segments:
       - [0x34A30, asm, game_134930]   # game
       - [0x37230, c, fun_00137130]   # game
       - [0x37360, asm, game_137260]   # game
-      - [0x3AEF0, asm, game_13adf0]   # game
+      - [0x3AEF0, c, fun_0013adf0]   # game
+      - [0x3AFC0, asm, game_13aec0]   # game
       - [0x3B250, c, fun_0013b150]   # game
       - [0x3B2F0, asm, game_13b1f0]   # game
       - [0x3B520, c, fun_0013b420]   # game
