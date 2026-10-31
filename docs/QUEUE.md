@@ -442,7 +442,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 98.3%: code identical, only reloc names differ (@7 vs D_003D0A00). Data layout blocks it: tbl is 0x3D0A00-0x3D0A14 and a widely used global D_003D0A18 (refs in game_163e00/305090/30d830/320900...) sits at +0x18, so a 16-aligned range must be 0x3D0A00-0x3D0A20 and the unit must define D_003D0A18 (u64 0x0000000101DC7010). Defined after the function it is emitted in order but CW puts each .data object in its own 16-aligned section -> lands at 0x3D0A20, not 0x3D0A18 (defined before: lands at 0x3D0A00). Needs tooling: allow an 8-aligned range end 0x3D0A18 in fn.py start, or merge the unit's .data pieces; consider fn.py block |
 | 432 | 0x33a8d0 | gfx_setScreenSizeByMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 433 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | todo |  |
+| 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
 | 435 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | todo |  |
 | 436 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | todo |  |
 | 437 | 0x1429e0 | FUN_001429e0 | 144 | leaf | fpu |  | todo |  |
