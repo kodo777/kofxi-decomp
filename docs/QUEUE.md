@@ -546,7 +546,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 535 | 0x1737a0 | FUN_001737a0 | 240 | leaf | - |  | matched | src/fun_001737a0.c |
 | 536 | 0x1760d0 | FUN_001760d0 | 240 | leaf | - |  | matched | src/fun_001760d0.c |
 | 537 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | matched | src/fun_0017e850.c |
-| 538 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | todo |  |
+| 538 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | failed | best 96.0%: instruction sequence identical, only register allocation differs (target v=a3,cnt=v1,q=a2,inc=a1,&g_sides=t0,idx=t1; ours v=v1,cnt=a3/a4,q=a5). Tried: local decl order, early-return form, split s/t temps, typed g_sides[].member access, load order |
 | 539 | 0x18d960 | FUN_0018d960 | 240 | leaf | - |  | todo |  |
 | 540 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | todo |  |
 | 541 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | todo |  |
