@@ -523,7 +523,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 512 | 0x19c400 | FUN_0019c400 | 208 | leaf | rodata1 |  | matched | src/fun_0019c400.c |
 | 513 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
 | 514 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
-| 515 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | todo |  |
+| 515 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
 | 516 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | todo |  |
 | 517 | 0x33ab40 | FUN_0033ab40 | 208 | leaf | - |  | todo |  |
 | 518 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | todo |  |
