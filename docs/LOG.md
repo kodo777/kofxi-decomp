@@ -273,3 +273,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - math_wrapDegrees (0x142AF0): wraps angle into [0,360) with two sequential ifs; matched first try (guess name).
 - 0x1438c0 math_compareOp (likely): 7-case compare-op switch (==,!=,>,<,>=,<=,true) + 0x143970 halfword copy in the same unit; matched on attempt 3 using 'if (cmp) return 1; break;' per case and a final 'return 0'.
 - 0x156450 FUN_00156450: set/clear flag 0x100 at slot->inner+0x498 for both sides' 3 slots; retry matched on attempt 1 by writing the if/else as a one-case switch (91.2% -> 100%).
+- 0x171be0 FUN_00171be0: reads a halfword field from the 0x22E-byte record table at 0x9B48C0 via a 9-entry switch (jump table 0x3DD520); in game mode 8 it flips the side index when the bit mask at 0x415BF8 allows. Matched on attempt 2 after fixing mistyped globals.
