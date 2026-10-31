@@ -392,7 +392,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 381 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | matched | src/fun_00343020.c |
 | 382 | 0x143280 | FUN_00143280 | 112 | leaf | - |  | matched | src/fun_00143280.c |
 | 383 | 0x143490 | FUN_00143490 | 112 | leaf | - |  | matched | src/fun_00143490.c |
-| 384 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | todo | retry: interrupted run, never verified |
+| 384 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
 | 385 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | todo |  |
 | 386 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | todo |  |
 | 387 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | todo |  |

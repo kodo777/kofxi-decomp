@@ -125,6 +125,7 @@ segments:
       - [0x508A0, c, fun_001507a0]   # game
       - [0x508E0, c, fun_001507e0]   # game
       - [0x50A40, asm, game_150940]   # game
+      - [0x50F70, c, fun_00150e70]   # game
       - [0x50FE0, c, fun_00150ee0]   # game
       - [0x51020, asm, game_150f20]   # game
       - [0x522D0, c, fun_001521d0]   # game
