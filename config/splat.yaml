@@ -219,6 +219,8 @@ segments:
       - [0x68E60, asm, game_168d60]   # game
       - [0x69AA0, c, fun_001699a0]   # game
       - [0x69AC0, asm, game_1699c0]   # game
+      - [0x6B800, c, fun_0016b700]   # game
+      - [0x6B860, asm, game_16b760]   # game
       - [0x70AD0, c, scene_cntdemoa]   # game
       - [0x70B90, asm, game_170a90]   # game
       - [0x70C20, c, scene_cntdemob]   # game
