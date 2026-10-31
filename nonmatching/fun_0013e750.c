@@ -1,7 +1,5 @@
-/* NON-MATCHING best attempt: best 90.9%: reg alloc differs (target keeps i<20 slti result in v0 and masks a0 in place, uses explicit return-0 blocks); tried if/else nesting, early returns, int a & 0xff, result var */
+/* NON-MATCHING best attempt: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals */
 #include "symbols.h"
-
-extern int g_3dcb6c[];
 
 /* FUN_0013e750 0x13E750, 160 bytes */
 int FUN_0013e750(unsigned char a, int i)
@@ -10,8 +8,12 @@ int FUN_0013e750(unsigned char a, int i)
         if (g_3dcb70[i] >= a) {
             return 1;
         }
-    } else if (i < 20 && g_3dcb6c[i] < a && g_3dcb70[i] >= a) {
-        return 1;
+    } else if (i < 20) {
+        if (g_3dcb70[i - 1] < a) {
+            if (g_3dcb70[i] >= a) {
+                return 1;
+            }
+        }
     }
     return 0;
 }
