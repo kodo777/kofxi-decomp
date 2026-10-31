@@ -245,3 +245,8 @@ Method: per parked nonmatching attempt, count loads in target vs ours, loads of 
 Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x312100, 0x185EB0, 0x154310, 0x155A10, 0x14CF30) show no repeated-load signature.
 - 0x130980 retry (3 attempts): `(r + n) % 11` instead of a hand-written `t++` counter fixed the temp registers, 98.6% -> 99.1%. Left: saved-reg rotation (j in s3, target s0). Flat `[36][3]` indexing was much worse. Saved in nonmatching/; next is a permuter run from this base.
 - 0x14CB80 retry: matched on attempt 1. The callee FUN_0014c0c0 takes the id byte in a0, so the original passes `id` through. The earlier 90.8% came from a `void` prototype that let a0 be reused as a temp.
+
+## 2026-10-31 retry batch 20261031-200032 and cheap tries
+- Retry batch (5 rows, Opus first): 0x14CB80 matched by Opus (90.8%->100%); 0x130980 reached 99.1% register-only, routed to the permuter; 0x2076F0 (92.6%), 0x171810 (96.7%), 0x131E40 (92.8%) parked. The permuter worker (cap -j3 of 16 cores) found score 0 for 0x342CA0 (20:00, ported: new_var = max-1) and 0x130980 (20:06, ported: loop var j replaces a), both matched. Routing Opus -> permuter -> park confirmed.
+- 0x18BC20 MATCHED: the nonmatching attempt had the right pieces; layout came from early returns in this order: `if (v <= hi) return -1; if (v >= lo) return -2; return 0;` (hi/lo stay short, the target has the sign-extends).
+- 0x305940: volatile does not apply (target loads each global once per branch); stays parked, note updated.
