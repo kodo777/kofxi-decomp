@@ -495,7 +495,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
 | 485 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
 | 486 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local |
-| 487 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | todo | retry: best 92.1%: register allocation differs (target uses $12.. for p, separate fixed base copy a3=t0 plus moving cursor t0 and byte offset t1; CW merges base/cursor and picks other regs). Tried base copy inside/outside loop, decl order of locals. |
+| 487 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | matched | src/fun_003081c0.c |
 | 488 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 489 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | todo |  |
 | 490 | 0x34baa0 | FUN_0034baa0 | 176 | leaf | - |  | todo |  |
