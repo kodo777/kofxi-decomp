@@ -9961,6 +9961,7 @@ g_9b4830 = 0x9B4830;
 g_9b4850 = 0x9B4850;
 g_9b4868 = 0x9B4868;
 D_9B48C0 = 0x9B48C0;
+g_charTbl = 0x9B5A30;
 g_9b6ba0 = 0x9B6BA0;
 g_9b6ba8 = 0x9B6BA8;
 g_9b6bb0 = 0x9B6BB0;
