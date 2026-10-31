@@ -165,7 +165,8 @@ segments:
       - [0x56380, asm, game_156280]   # game
       - [0x56440, c, scene_next]   # game
       - [0x56490, c, scene_setlabel]   # game
-      - [0x564D0, asm, game_1563d0]   # game
+      - [0x564D0, c, fun_001563d0]   # game
+      - [0x56550, asm, game_156450]   # game
       - [0x5A0A0, asm, lib_159fa0]
       - [0x5C3F0, asm, game_15c2f0]   # game
       - [0x5C6C0, c, fun_0015c5c0]   # game
