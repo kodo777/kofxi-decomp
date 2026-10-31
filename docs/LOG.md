@@ -257,3 +257,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - gfx_setScreenSizeByMode (0x33A8D0): switch on g_9cb246 sets 560x224 dims; matched with case 1 listed first (CW emits tests in reverse source order).
 - FUN_00171cb0 (0x171CB0) matched: switch(b) over u16 fields of 558-byte records at g_charTbl (0x9B5A30), jump table 0x3DD550. 1 attempt.
 - 0x1847b0 obj_dispatchFlagHandlers: ORs flags into obj+0xF8, calls g_flagHandlers[bit] (0x366240) per set bit
+- 0x184bb0 obj_clearFlagHandlers: counterpart; clears flags in obj+0xF8, calls g_flagClearHandlers[bit] (0x366340) per set bit. 1 attempt.

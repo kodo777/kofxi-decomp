@@ -368,3 +368,4 @@ extern unsigned char  g_9bb570;       /* 0x9BB570 */
 extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
 extern signed char    g_9bb600[];     /* 0x9BB600 */
 extern void (*g_flagHandlers[32])(void *, int); /* 0x366240 */
+extern void (*g_flagClearHandlers[32])(void *, int); /* 0x366340 */
