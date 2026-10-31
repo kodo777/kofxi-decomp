@@ -519,7 +519,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 508 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
 | 509 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | matched | src/fun_00188930.c |
 | 510 | 0x18afa0 | FUN_0018afa0 | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
-| 511 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | todo |  |
+| 511 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | matched | src/fun_0018d890.c |
 | 512 | 0x19c400 | FUN_0019c400 | 208 | leaf | rodata1 |  | todo |  |
 | 513 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | todo |  |
 | 514 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | todo |  |

@@ -745,3 +745,6 @@
 0x363fe0	g_tbl363fe0	-
 0x364040	g_tbl364040	-
 0x364060	g_tbl364060	-
+0x9bbd78	g_moveTbl	-
+0x9bbd80	g_moveTblB	-
+0x9bbd88	g_moveTblC	-
