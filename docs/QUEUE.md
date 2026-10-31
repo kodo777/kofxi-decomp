@@ -388,7 +388,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 377 | 0x32d2a0 | FUN_0032d2a0 | 96 | leaf | - |  | matched | src/fun_0032d2a0.c |
 | 378 | 0x340470 | FUN_00340470 | 96 | leaf | - |  | matched | src/fun_00340470.c |
 | 379 | 0x3416c0 | FUN_003416c0 | 96 | leaf | - |  | matched | src/fun_003416c0.c |
-| 380 | 0x342ca0 | FUN_00342ca0 | 96 | leaf | - |  | failed | parked after batch 20261031-163036 / batch note: retry: 97.9%: same size now; only v0/v1 swapped in 0x20 branch (target: cur in v0, max-1 in v1). Key: explicit if (v == max-1) {..=max-1} else {..=v+1} gives bnel structure. Tried int v reuse, separate int m result temp; untried: compare order (max-1 == v), unsigned temps, register decls. |
+| 380 | 0x342ca0 | FUN_00342ca0 | 96 | leaf | - |  | matched | src/fun_00342ca0.c |
 | 381 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | matched | src/fun_00343020.c |
 | 382 | 0x143280 | FUN_00143280 | 112 | leaf | - |  | matched | src/fun_00143280.c |
 | 383 | 0x143490 | FUN_00143490 | 112 | leaf | - |  | matched | src/fun_00143490.c |
