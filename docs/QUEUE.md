@@ -480,7 +480,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
 | 470 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | matched | src/fun_00197190.c |
 | 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | failed | best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
-| 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | failed | best 91.9%: doubly-linked list build; target keeps off(a3)=12k and pool base separate (addu v1,a1,a3) and uses t-regs for cur/n/p; ours strength-reduces pool+off into a1 and uses a-regs. Tried char*/int cast, local decl order. |
+| 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | todo | retry: best 91.9%: doubly-linked list build; target keeps off(a3)=12k and pool base separate (addu v1,a1,a3) and uses t-regs for cur/n/p; ours strength-reduces pool+off into a1 and uses a-regs. Tried char*/int cast, local decl order. |
 | 473 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | todo |  |
 | 474 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | todo |  |
 | 475 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | todo |  |
