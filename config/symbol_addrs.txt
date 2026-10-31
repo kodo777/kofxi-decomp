@@ -10018,6 +10018,7 @@ g_9bdb7e = 0x9BDB7E;
 g_9bdb88 = 0x9BDB88;
 g_9bdb94 = 0x9BDB94;
 g_9bdbb8 = 0x9BDBB8;
+g_9bdbbc = 0x9BDBBC;
 g_sideWords = 0x9BDBF8;
 g_sideObjTbl = 0x9BDC90;
 g_9be498 = 0x9BE498;
