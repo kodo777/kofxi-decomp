@@ -202,3 +202,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x165950 counters_clear: zeroes the 16-word g_9b47e0 counter table (guess). Matching needed a short-index loop with g[i+k] (i+=8); pointer-increment form got fully unrolled.
 - 0x18B460 side_incCounter: g_sides[i].h14 (+0x14) saturating counter, cap 99; u8 index matched first try.
 - FUN_001a0e00 matched: g_sides[i] h24++ if b01==arg else h26++ (counters, guess). Added Side.h24/h26 in scene.h.
+- 0x20D600 FUN_0020d600: char-to-index lookup in 280-byte table g_39a5d0 (space/not found -> 0xfffe). Matched with int param masked in place and int counter wrapped manually '(i+1)&0xffff'.

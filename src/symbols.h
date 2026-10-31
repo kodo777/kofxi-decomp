@@ -311,3 +311,4 @@ typedef int (*ShortFn)(void);
 extern ShortFn g_365d00[]; /* 0x365D00 */
 extern unsigned char  g_9bdaf0;       /* 0x9BDAF0 */
 extern unsigned char g_3998d0[];      /* 0x3998D0 */
+extern unsigned char g_39a5d0[]; /* 0x39A5D0, 280-entry char table */
