@@ -156,7 +156,8 @@ segments:
       - [0x5DC00, c, scene_leaderselectc]   # game
       - [0x5DCA0, asm, game_15dba0]   # game
       - [0x5EE00, c, fun_0015ed00]   # game
-      - [0x5EE20, asm, game_15ed20]   # game
+      - [0x5EE20, c, fun_0015ed20]   # game
+      - [0x5EE70, asm, game_15ed70]   # game
       - [0x5EF00, c, fun_0015ee00]   # game
       - [0x5EF10, asm, game_15ee10]   # game
       - [0x5EFE0, c, fun_0015eee0]   # game
