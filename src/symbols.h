@@ -338,3 +338,6 @@ int FUN_0018bc20(short *p);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
 extern short g_92f11a; /* 0x92F11A */
 extern short g_9bdb1a; /* 0x9BDB1A */
+typedef struct { int a; short b; short pad; } Ent1d1;
+extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
+extern short g_1d11530; /* 0x1D11530 */
