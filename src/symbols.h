@@ -210,7 +210,7 @@ extern unsigned short g_92f108, g_92f10a, g_9bdb3c, g_9bdb3e;
 extern struct { short v; } g_9bdb22;
 extern volatile short g_9bdb20;
 extern unsigned short g_92f100, g_92f102;
-extern short g_92f348;
+extern unsigned short g_92f348;
 extern unsigned char g_9bd9c8;
 extern int g_1d31e50;
 extern char s_3dd148[];
