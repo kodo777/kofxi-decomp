@@ -200,3 +200,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - FUN_003302f0 matched: resets six globals at 0x1DDE7C0-0x1DDE810 (state clear, `g_1dde7c0 = 1`); source store order differs from asm order (see MATCHING-TIPS).
 - FUN_00152290 matched: clears g_92eff0[64] and g_92f0f8 (compiler-unrolled by 8).
 - 0x165950 counters_clear: zeroes the 16-word g_9b47e0 counter table (guess). Matching needed a short-index loop with g[i+k] (i+=8); pointer-increment form got fully unrolled.
+- 0x18B460 side_incCounter: g_sides[i].h14 (+0x14) saturating counter, cap 99; u8 index matched first try.
