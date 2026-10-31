@@ -304,7 +304,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 293 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | matched | src/fun_0030d680.c |
 | 294 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | failed | 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) |
 | 295 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | matched | src/fun_0031e550.c |
-| 296 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | todo |  |
+| 296 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | matched | src/fun_0031f480.c |
 | 297 | 0x31fb40 | FUN_0031fb40 | 64 | leaf | - |  | todo |  |
 | 298 | 0x32a810 | FUN_0032a810 | 64 | leaf | - |  | todo |  |
 | 299 | 0x32c790 | FUN_0032c790 | 64 | leaf | - |  | todo |  |

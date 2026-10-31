@@ -229,6 +229,9 @@ extern int g_1d11d40;                /* 0x1D11D40 */
 extern int g_1d11df0;                 /* 0x1D11DF0 */
 extern int g_1d31e58;                 /* 0x1D31E58 */
 extern unsigned char  g_1dc0378[];       /* 0x1DC0378 */
+extern unsigned char  g_1dc0379;         /* 0x1DC0379 */
+extern unsigned char  g_1dc037a;         /* 0x1DC037A */
+extern unsigned char  g_1dc037b;         /* 0x1DC037B */
 extern unsigned char  g_1dc03f0;      /* 0x1DC03F0 */
 extern unsigned short g_1de4310;     /* 0x1DE4310 */
 extern unsigned short g_1dfbe90;      /* 0x1DFBE90 */
