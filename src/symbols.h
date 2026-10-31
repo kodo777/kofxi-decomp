@@ -233,6 +233,7 @@ extern struct { volatile short v; } g_9bdb22;
 extern volatile short g_9bdb20;
 extern unsigned short g_92f100, g_92f102;
 extern unsigned short g_92f348;
+extern short g_92f10c, g_92f10e, g_92f110, g_92f112;
 extern unsigned char g_9bd9c8;
 extern int g_1d31e50;
 extern char s_3dd148[];
