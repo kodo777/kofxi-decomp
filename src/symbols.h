@@ -299,3 +299,5 @@ extern unsigned char  g_9bec50[];     /* 0x9BEC50 */
 extern int g_3dcb70[]; /* 0x3DCB70 */
 extern int g_92eff0[]; /* 0x92EFF0 */
 extern int g_92f0f8; /* 0x92F0F8 */
+extern int *g_9b3fe0[]; /* 0x9B3FE0 */
+extern unsigned char g_9b4060; /* 0x9B4060 */
