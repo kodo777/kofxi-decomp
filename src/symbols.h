@@ -301,3 +301,6 @@ extern int g_92eff0[]; /* 0x92EFF0 */
 extern int g_92f0f8; /* 0x92F0F8 */
 extern int *g_9b3fe0[]; /* 0x9B3FE0 */
 extern unsigned char g_9b4060; /* 0x9B4060 */
+
+typedef int (*Fn160f80)(short *, int, int);
+extern Fn160f80 g_361da0[16];
