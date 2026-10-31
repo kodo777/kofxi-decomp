@@ -55,14 +55,16 @@ while frontier and depth < 3:
 rest = [a for a in A if a not in tier and ok(a)]
 for a in sorted((a for a in rest if not calls[a]), key=lambda a: (end[a] - a, a)): add(a, 'leaf')
 for a in sorted((a for a in rest if a not in tier), key=lambda a: (end[a] - a, a)): add(a, 'rest')
-# matching order since 2026-10-30: scene, then all leaves (smallest first), then the scene-callee tiers, then the rest
-RANK = {'scene': 0, 'leaf': 1, 'rest': 9}
-order.sort(key=lambda a: RANK[tier[a]] if tier[a] in RANK else 2 + int(tier[a].split('-d')[1]))   # stable: keeps the order inside a tier
 old = {}
 if os.path.exists('docs/QUEUE.md'):
     for l in open('docs/QUEUE.md'):
         c = [x.strip() for x in l.split('|')]
         if len(c) > 9 and c[2].startswith('0x'): old[int(c[2], 16)] = (c[8], c[9])
+# matching order since 2026-10-30: scene, then all leaves (smallest first), then the scene-callee tiers, then the rest
+RANK = {'scene': 0, 'leaf': 1, 'rest': 9}
+order.sort(key=lambda a: RANK[tier[a]] if tier[a] in RANK else 2 + int(tier[a].split('-d')[1]))   # stable: keeps the order inside a tier
+# retry tier: failed rows given a last Opus pass (fn.py retry) go to the very end and skip Sonnet (batch.sh)
+for a in [a for a in order if old.get(a, ('',))[0] == 'retry']: order.remove(a); order.append(a); tier[a] = 'retry'
 def flags(a):
     f = []
     if calls[a]: f.append('calls%d' % len(calls[a]))

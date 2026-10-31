@@ -6,6 +6,7 @@
 # and, at the end of the batch, docs/MODELS.tsv (committed once).
 # Stops on: a non-zero exit of claude or timeout (usage limit included), a dirty git tree or failing `make verify` after an item,
 # or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
+# Retry tier (status `retry`, at the end of the queue): Opus first (no Sonnet pass), permuter if >= PERM_MIN% register-only, otherwise parked.
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3.
@@ -89,9 +90,17 @@ for ((i = 1; i <= N; i++)); do
   addr=$(python3 -I scripts/fn.py peek)
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"
-  run_item "$SONNET_MODEL" "$addr" "$LIMIT" "" || break
-  st=$(python3 -I scripts/fn.py status "$addr"); model=$SONNET_MODEL
-  if [ "$st" = failed ] && [ "$opus_used" -lt "$OPUS_MAX" ]; then
+  is_retry=0; [ "$(python3 -I scripts/fn.py status "$addr")" = retry ] && is_retry=1
+  if [ $is_retry = 1 ]; then   # retry tier (end of the queue): skip Sonnet, Opus first; then permuter if >= PERM_MIN% register-only; then park
+    opus_used=$((opus_used + 1)); say "    retry tier: $OPUS_MODEL first ($opus_used)"
+    run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
+    model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
+    [ "$st" = retry ] && st=failed   # ended without a result: park below
+  else
+    run_item "$SONNET_MODEL" "$addr" "$LIMIT" "" || break
+    st=$(python3 -I scripts/fn.py status "$addr"); model=$SONNET_MODEL
+  fi
+  if [ "$st" = failed ] && { [ $is_retry = 1 ] || [ "$opus_used" -lt "$OPUS_MAX" ]; }; then
     note=$(python3 -I scripts/fn.py note "$addr")
     pct=$(echo "$note" | grep -oE '^[0-9]+(\.[0-9]+)?' | head -1)
     unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
@@ -102,7 +111,7 @@ for ((i = 1; i <= N; i++)); do
       say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
       printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv
       pgrep -f scripts/permute_all.sh >/dev/null || (nohup scripts/permute_all.sh 2 3 >/dev/null 2>&1 &)
-    elif [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then
+    elif [ $is_retry = 0 ] && [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then
       say "    $addr: ${pct}%, difference kind: ${kind:-unknown}"
       opus_used=$((opus_used + 1))
       say "    escalating $addr to $OPUS_MODEL (best attempt ${pct}%, retry $opus_used/$OPUS_MAX)"

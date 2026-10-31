@@ -42,6 +42,10 @@ if img is None and not RO: print('  note: build/slps.bin missing, nothing counte
 if '--json' in sys.argv: json.dump(out, open(sys.argv[sys.argv.index('--json') + 1], 'w'), indent=1)
 
 if RO:
+    import collections
+    cnt = collections.Counter(l.split('|')[8].strip() for l in open('docs/QUEUE.md') if l.startswith('| ') and l.split('|')[1].strip().isdigit())
+    print('queue: %d todo, %d retry, %d failed, %d parked | blocked (tooling/data, separate): %d | asm-only %d, skip %d, gcc-unit %d, matched %d' % tuple(
+        cnt[k] for k in ('todo', 'retry', 'failed', 'parked', 'blocked', 'asm-only', 'skip', 'gcc-unit', 'matched')))
     import glob, subprocess
     print('(read-only: image not re-checked; last `make verify` is run by batch.sh after each item)')
     try:
