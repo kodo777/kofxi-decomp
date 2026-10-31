@@ -748,7 +748,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 737 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | failed | local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
 | 738 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | failed | 92.8%: after retry the team loops use g_sides[player].member[i].charaId (same code); still 16 bytes short because CW CSEs (unsigned short)id while the target re-does andi a1,0xffff at every use (even between the two g_35c550 tests). Retry tried: member form, static helper (82.5%, not inlined), inline helper (CSE'd again). Untried: id as a field of a struct passed by value, or the tests as separate inlined predicate functions. |
 | 739 | 0x17c410 | FUN_0017c410 | 176 | scene-d2 | - |  | matched | src/fun_0017c410.c |
-| 740 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | failed | permuter best score 10 (register-only); hand port of output-10-1 (t->thr <= arg, return 10 before case 1) still differs in a4/a5 vs t0/t1 in the table loop; reseeded for permuter |
+| 740 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
 | 741 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | todo |  |
 | 742 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | todo |  |
 | 743 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | todo |  |
