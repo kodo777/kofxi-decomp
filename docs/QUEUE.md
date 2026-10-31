@@ -439,7 +439,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 428 | 0x1a57f0 | FUN_001a57f0 | 128 | leaf | - |  | matched | src/fun_001a57f0.c |
 | 429 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
 | 430 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
-| 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | todo |  |
+| 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | failed | best 98.3%: code matches (r=0; i=0; int *p=tbl order, tbl[5]={0,2,1,4,3}); only reloc names differ. Image not identical: 0x3D0A00 is .data (<0x3D4700) and the 20-byte local tbl overflows the 16-byte range given to start (0x3d0a00-0x3d0a10). Retry with a wider/different .data range (cfiles.tsv edit needed), e.g. 0x3d0a00 0x3d0a20 and check the neighbouring data |
 | 432 | 0x33a8d0 | FUN_0033a8d0 | 128 | leaf | - |  | todo |  |
 | 433 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | todo |  |
 | 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | todo |  |
