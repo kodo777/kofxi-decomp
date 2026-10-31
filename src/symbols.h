@@ -342,3 +342,7 @@ typedef struct { int a; short b; short pad; } Ent1d1;
 extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
 extern short g_1d11530; /* 0x1D11530 */
 extern unsigned char g_1d11d48;     /* 0x1D11D48 */
+extern int g_1da29e0; /* 0x1DA29E0 */
+typedef struct { char pad[0x110]; int a; void (*fn)(void); char pad2[0x4]; } Ent1da;
+extern Ent1da g_1da4df0[400]; /* 0x1DA4DF0 */
+extern void FUN_003079b0(void); /* 0x3079B0 */
