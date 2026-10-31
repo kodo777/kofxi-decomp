@@ -362,3 +362,5 @@ extern int g_9b6ba0; /* 0x9B6BA0 */
 extern unsigned char g_363c60[];     /* 0x363C60 */
 extern short          g_9bd198;       /* 0x9BD198 */
 extern int            g_9bd1a0[];     /* 0x9BD1A0 */
+typedef void (*Fn141910)(void *, void *);
+extern Fn141910 g_35dd60[]; /* 0x35DD60 */

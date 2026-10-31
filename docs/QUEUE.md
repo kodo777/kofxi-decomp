@@ -444,7 +444,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 433 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
 | 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
 | 435 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
-| 436 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | todo |  |
+| 436 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
 | 437 | 0x1429e0 | FUN_001429e0 | 144 | leaf | fpu |  | todo |  |
 | 438 | 0x162ff0 | FUN_00162ff0 | 144 | leaf | - |  | todo |  |
 | 439 | 0x1644c0 | FUN_001644c0 | 144 | leaf | - |  | todo |  |
