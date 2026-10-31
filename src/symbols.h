@@ -305,3 +305,6 @@ extern unsigned char g_9b4060; /* 0x9B4060 */
 typedef int (*Fn160f80)(short *, int, int);
 extern Fn160f80 g_361da0[16];
 extern int *g_sideObjTbl[];   /* 0x9BDC90 = g_sides+0x140, 0x248-byte stride, 4 ptrs per side */
+
+typedef int (*ShortFn)(void);
+extern ShortFn g_365d00[]; /* 0x365D00 */
