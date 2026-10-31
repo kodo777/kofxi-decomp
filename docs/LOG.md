@@ -256,3 +256,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x31FF10 failed again (98.3%, code identical): local tbl at 0x3D0A00 (20 B) is followed by the shared global D_003D0A18; CW emits each .data object as its own 16-aligned section, so it cannot sit at +0x18. Needs an 8-aligned unit range end (0x3D0A18) or merged .data pieces.
 - gfx_setScreenSizeByMode (0x33A8D0): switch on g_9cb246 sets 560x224 dims; matched with case 1 listed first (CW emits tests in reverse source order).
 - FUN_00171cb0 (0x171CB0) matched: switch(b) over u16 fields of 558-byte records at g_charTbl (0x9B5A30), jump table 0x3DD550. 1 attempt.
+- 0x1847b0 obj_dispatchFlagHandlers: ORs flags into obj+0xF8, calls g_flagHandlers[bit] (0x366240) per set bit

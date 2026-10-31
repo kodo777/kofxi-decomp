@@ -452,7 +452,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 441 | 0x171cb0 | FUN_00171cb0 | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
 | 442 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
 | 443 | 0x17af80 | FUN_0017af80 | 144 | leaf | - |  | matched | src/fun_0017af80.c |
-| 444 | 0x1847b0 | FUN_001847b0 | 144 | leaf | - |  | todo |  |
+| 444 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
 | 445 | 0x184bb0 | FUN_00184bb0 | 144 | leaf | - |  | todo |  |
 | 446 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | todo |  |
 | 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | todo |  |

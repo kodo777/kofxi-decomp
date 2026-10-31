@@ -623,3 +623,5 @@
 0x9bb570	g_9bb570	-
 0x9bb580	g_9bb580	-
 0x9bb600	g_9bb600	-
+0x366240	g_flagHandlers	-
+0x1847b0	obj_dispatchFlagHandlers	guess
