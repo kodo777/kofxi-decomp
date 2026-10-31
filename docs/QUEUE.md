@@ -464,7 +464,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 453 | 0x342770 | FUN_00342770 | 144 | leaf | - |  | matched | src/fun_00342770.c |
 | 454 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
 | 455 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
-| 456 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | todo |  |
+| 456 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
 | 457 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | todo |  |
 | 458 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | todo |  |
 | 459 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | todo |  |

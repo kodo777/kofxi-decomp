@@ -144,6 +144,22 @@ extern int            g_9ba210;       /* 0x9BA210 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
+extern unsigned char  g_1dfbed1;      /* 0x1DFBED1 */
+extern unsigned char  g_1dfbed2;      /* 0x1DFBED2 */
+extern unsigned char  g_1dfbed8;      /* 0x1DFBED8 */
+extern unsigned char  g_1dfbed9;      /* 0x1DFBED9 */
+extern unsigned char  g_1dfbeda;      /* 0x1DFBEDA */
+extern unsigned char  g_1dfbedb;      /* 0x1DFBEDB */
+extern unsigned int   g_1dfbed4;      /* 0x1DFBED4 */
+extern unsigned int   g_1dfbedc;      /* 0x1DFBEDC */
+extern unsigned int   g_1dfbee0;      /* 0x1DFBEE0 */
+extern unsigned int   g_1dfbee8;      /* 0x1DFBEE8 */
+extern unsigned int   g_1dfbeec;      /* 0x1DFBEEC */
+extern unsigned int   g_1dfbef0;      /* 0x1DFBEF0 */
+extern unsigned int   g_1dfbef4;      /* 0x1DFBEF4 */
+extern unsigned int   g_1dfbef8;      /* 0x1DFBEF8 */
+extern unsigned short g_1dfbf02;      /* 0x1DFBF02 */
+extern unsigned char  g_1dfbf14;      /* 0x1DFBF14 */
 int  FUN_00342e60(void);              /* 0x342E60 */
 extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
 extern char           g_9eb8a0[];     /* 0x9EB8A0, 80 bytes */
