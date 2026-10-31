@@ -300,7 +300,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 289 | 0x20d5c0 | FUN_0020d5c0 | 64 | leaf | - |  | matched | src/fun_0020d5c0.c |
 | 290 | 0x20d910 | FUN_0020d910 | 64 | leaf | - |  | matched | src/fun_0020d910.c |
 | 291 | 0x308860 | FUN_00308860 | 64 | leaf | - |  | matched | src/fun_00308860.c |
-| 292 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | todo |  |
+| 292 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | failed | Original is hand asm (addi+bne zero,a1; bltzl; lq/sq). Whole-function CW asm gives byte-identical image but objdiff 99.4% since lui/addiu can't take %hi/%lo/@ha reloc of D_3C0720 in CW asm; plain C emits ld/sd pairs; asm-block-in-C reorders. Fix needs a way to emit hi/lo reloc in CW asm. |
 | 293 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | todo |  |
 | 294 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | todo |  |
 | 295 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | todo |  |
