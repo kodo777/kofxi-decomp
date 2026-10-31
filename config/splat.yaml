@@ -783,6 +783,7 @@ segments:
       - [0x220A00, asm, game_320900]   # game
       - [0x221D20, c, fun_00321c20]   # game
       - [0x221D80, asm, game_321c80]   # game
+      - [0x221FC0, c, fun_00321ec0]   # game
       - [0x222070, c, fun_00321f70]   # game
       - [0x222090, asm, game_321f90]   # game
       - [0x222280, c, fun_00322180]   # game
@@ -917,6 +918,8 @@ segments:
       - [0x263190, data, data1]
       - [0x2D0AC0, .data, fun_0031fea0]
       - [0x2D0B00, data, data2]
+      - [0x2D0DF0, .data, fun_00321ec0]
+      - [0x2D0E20, data, data3]
       - [0x2D4800, rodatabin, rodata0]
       - [0x2DC5A0, .rodata, scene_modesetup]
       - [0x2DC5E0, rodatabin, rodata1]
