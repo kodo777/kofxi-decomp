@@ -416,3 +416,6 @@ extern unsigned char g_9cb241;
 extern unsigned char g_9cb243;
 extern unsigned char g_9bdb57[]; /* 0x9BDB57 = g_sides+7, 0x248 stride */
 extern unsigned char g_9b4538; /* 0x9B4538 */
+typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
+extern ListNode *g_listHead; /* 0x1D347B0 */
+extern ListNode g_listPool[]; /* 0x1D34F40 */
