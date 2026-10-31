@@ -501,7 +501,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 490 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
 | 491 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
 | 492 | 0x1438c0 | math_compareOp | 192 | leaf | rodata1 |  | matched | src/fun_001438c0.c |
-| 493 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | todo |  |
+| 493 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | failed | best 90.5%: free-list coalesce; loop only differs in reg alloc (target keeps n in a1 with separate tmp v1, ours uses v1 for n and drops tmp); tried while/for/for(;;)+break, tmp t, decl order, chained init |
 | 494 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | todo |  |
 | 495 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | todo |  |
 | 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | todo |  |
