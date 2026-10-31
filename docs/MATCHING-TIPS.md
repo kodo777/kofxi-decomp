@@ -85,3 +85,4 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 - **Pure store runs with a `li` constant**: the asm order of stores is not the source order and the sunk store takes `a0`; if the register/lui pairing is off, permute the *other* stores, not only the constant one (FUN_003302f0: asm 810,7e8,7d0,7c8,7c0,7e0 came from source 810,7d0,7c8,7c0,7e8,7e0; took 6 tries).
 - **Zeroing loop**: `for (unsigned i = 0; i < 64; i++) arr[i] = 0;` makes CW unroll by 8 itself (`addiu 8`, `sltiu 0x40`); hand-writing 8 stores per iteration gets fully unrolled. `unsigned` gives sltiu (FUN_00152290).
 - `andi 0xff` then `andi 0xfe` on a byte global (FUN_001a0cf0) is `g |= 2; g &= 0xFE;` as two separate statements; a single expression folds the masks, a `u8` temp changes the schedule.
+- A sign test that the original compiles as `slti at,a0,0; beqz` (not `bgez`): write `a <= -1` instead of `a < 0` (FUN_00190d70).
