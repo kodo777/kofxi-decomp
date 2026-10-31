@@ -419,3 +419,11 @@ extern unsigned char g_9b4538; /* 0x9B4538 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
 extern ListNode *g_listHead; /* 0x1D347B0 */
 extern ListNode g_listPool[]; /* 0x1D34F40 */
+extern unsigned char g_1dde890; /* 0x1DDE890 */
+extern unsigned char g_1dde891; /* 0x1DDE891 */
+extern unsigned char g_1dde892;
+extern unsigned char g_1dde893;
+extern unsigned char g_1dde894;
+extern unsigned char g_1dde895;
+extern unsigned short g_3d33b8[]; /* 0x3D33B8 */
+extern unsigned short g_3d33d2[]; /* 0x3D33D2 */
