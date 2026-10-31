@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.6%: early-return chain, ours 96B vs 92B; target uses slti into at and ends with beqzl+move v0,zero (delay-slot fill, no nop); tried if/else chain, single result var, ternary/!=0 return, r<<shift. None reproduced the at/beqzl form */
+/* NON-MATCHING best attempt: best 92.6%: retry tried merged a<33||a==255 + ternary ?1:0 tail and r=1; (r<<n)&m ? r : 0 tail; both give sltu v0,zero,v0 (bool conversion) instead of beqzl+move v0,zero, and slti still goes to v0 not at. Untried: goto/single-exit with r live across the 255 compare, unsigned short temp for mask, char return type */
 #include "symbols.h"
 
 /* FUN_002076f0 0x2076F0, 96 bytes */
