@@ -615,6 +615,7 @@ segments:
       - [0x22A910, c, fun_0032a810]   # game
       - [0x22A950, c, fun_0032a850]   # game
       - [0x22A980, asm, game_32a880]   # game
+      - [0x22C890, c, fun_0032c790]   # game
       - [0x22C8D0, c, fun_0032c7d0]   # game
       - [0x22C990, c, fun_0032c890]   # game
       - [0x22C9B0, c, fun_0032c8b0]   # game
