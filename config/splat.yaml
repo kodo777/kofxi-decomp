@@ -105,7 +105,8 @@ segments:
       - [0x42BF0, c, fun_00142af0]   # game
       - [0x42CB0, asm, game_142bb0]   # game
       - [0x43380, c, fun_00143280]   # game
-      - [0x433F0, asm, game_1432f0]   # game
+      - [0x433F0, c, fun_001432f0]   # game
+      - [0x434C0, asm, game_1433c0]   # game
       - [0x43590, c, fun_00143490]   # game
       - [0x43600, asm, game_143500]   # game
       - [0x43950, c, fun_00143850]   # game

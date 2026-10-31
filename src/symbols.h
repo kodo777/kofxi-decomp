@@ -433,3 +433,4 @@ extern int g_1ddea98;
 extern int g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
+extern short g_92f11c, g_92f11e, g_9bdb1c, g_9bdb1e;
