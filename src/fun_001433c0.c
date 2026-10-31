@@ -1,0 +1,20 @@
+#include "symbols.h"
+
+/* FUN_001433c0 0x1433C0, 208 bytes */
+int FUN_001433c0(short *p, int a, unsigned short n)
+{
+    if (((unsigned char *)p)[0x8c] & 2) {
+        if (a) {
+            if (*p >= g_92f11e - n) return 1;
+        } else {
+            if (*p >= g_9bdb1e - n) return 1;
+        }
+    } else {
+        if (a) {
+            if (*p <= g_92f11c + n) return 1;
+        } else {
+            if (*p <= g_9bdb1c + n) return 1;
+        }
+    }
+    return 0;
+}
