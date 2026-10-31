@@ -235,3 +235,11 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 
 ## 2026-10-31 diffkind re-run over parked/failed/retry rows (after the padding fix)
 - 26 rows with a nonmatching attempt; 16 changed text, only 2 changed class: 0x342CA0 (97.9%, now `register 6/21`) and 0x130980 (98.6%, now `register 23/125`), both were "structural length" only because of the padding. Both are queued for the permuter (build/permuter_queue.tsv). Others stay structural (e.g. 0x1A3130 6 words, 0x189E10 12, 0x14CB80 2 non-register + 11 register).
+
+## 2026-10-31 scan of parked rows for "target reloads a global, ours keeps it in a register" (report only)
+Method: per parked nonmatching attempt, count loads in target vs ours, loads of the same global (lui/lo16) repeated in the target, and dsll32/dsra32 sign-extend words in ours. No parked row has fewer loads in ours than the target. Weak candidates:
+- 0x305940: target loads g_9bea22 and g_9bea2e twice each (read in both branches); we have the same 6 loads. Try `volatile` on those two (flag words with `& 0xFFF6`).
+- 0x15EE90: g_9b44a0 loaded twice in the target (ours 3 loads in total).
+- 0x18BC20: ours has 3 sign-extend pairs from `short hi = g_9bdb30 + 32; short lo = g_9bdb32 - 32;`; the target compares without them (globals g_9bdb30, g_9bdb32). Possibly volatile or int locals.
+- 0x15C870 (g_360c50 handler table, 2 loads) and 0x3019D0 (sign-extends but array targets): unlikely.
+Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x312100, 0x185EB0, 0x154310, 0x155A10, 0x14CF30) show no repeated-load signature.
