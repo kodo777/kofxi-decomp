@@ -278,3 +278,5 @@ extern unsigned short g_39a390[284];
 typedef struct N30d680 { char pad[0x24]; unsigned flags; } N30d680;
 typedef struct L30d680 { char pad[0xc]; struct L30d680 *next; N30d680 *node; } L30d680;
 extern L30d680 *g_1d34778;  /* 0x1D34778 */
+extern int *g_1d50990;               /* 0x1D50990 */
+extern int g_1d4d920;                /* 0x1D4D920 */
