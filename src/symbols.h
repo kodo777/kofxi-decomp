@@ -447,3 +447,5 @@ extern RecNode g_recNodes[];
 extern unsigned char *g_1d35998;
 extern RecNode *g_1d347b8;
 extern RecNode g_recNodesB[];
+extern unsigned char g_92efdc, g_92efdd, g_92efde, g_92efdf, g_92efe0;
+extern short g_92efe2, g_92efe4;
