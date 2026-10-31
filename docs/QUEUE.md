@@ -477,7 +477,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 466 | 0x18a250 | FUN_0018a250 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order |
 | 467 | 0x193fb0 | FUN_00193fb0 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
 | 468 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
-| 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | todo |  |
+| 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
 | 470 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | todo |  |
 | 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | todo |  |
 | 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | todo |  |
