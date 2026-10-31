@@ -1,18 +1,18 @@
-/* NON-MATCHING best attempt: best 97.9%: arg1+1 lands in a2 (target in-place a1) so member byte is a1 not a2 and bne operand order flips; li 0xFF emits daddiu not addiu. tried hoisted Side*, decl order, *arg1++, arg1+=1 */
+/* NON-MATCHING best attempt: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order */
 #include "symbols.h"
 
 /* FUN_0018ba10 0x18BA10, 176 bytes */
-unsigned char FUN_0018ba10(int arg0, unsigned char *arg1)
+int FUN_0018ba10(int arg0, unsigned char *arg1)
 {
-    unsigned char ret = arg1[0];
+    int ret = *arg1++;
     unsigned char i, j, found;
     unsigned char *p;
 
     found = 0;
     for (i = 0; i < 3; i++) {
-        p = arg1 + 1;
+        p = arg1;
         for (j = 0; j < 9; j++) {
-            if (*p++ == g_sides[arg0].member[i].m01) {
+            if (g_sides[arg0].member[i].m01 == *p++) {
                 found++;
                 break;
             }
