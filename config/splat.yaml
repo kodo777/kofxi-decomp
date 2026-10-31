@@ -290,6 +290,8 @@ segments:
       - [0x7DCC0, asm, game_17dbc0]   # game
       - [0x7EA80, c, fun_0017e980]   # game
       - [0x7EAC0, asm, game_17e9c0]   # game
+      - [0x7FED0, c, fun_0017fdd0]   # game
+      - [0x7FF30, asm, game_17fe30]   # game
       - [0x801D0, c, fun_001800d0]   # game
       - [0x801F0, c, fun_001800f0]   # game
       - [0x80220, c, fun_00180120]   # game
