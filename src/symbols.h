@@ -331,3 +331,4 @@ extern unsigned char g_9bdb78[]; /* 0x9BDB78 = g_sides+0x28 (member order bytes)
 extern unsigned char g_9bdcac[]; /* 0x9BDCAC, = g_sides+0x15C, separate symbol in original */
 extern short g_9bdb30, g_9bdb32;
 int FUN_0018bc20(short *p);
+extern short g_9bcf50[12][12];        /* 0x9BCF50 */

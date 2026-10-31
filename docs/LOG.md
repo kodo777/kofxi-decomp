@@ -208,3 +208,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x1527b0 FUN_001527b0: sets/clears bit1 of g_92f348 by arg (0 set, 1 clear), then always sets bit0. Matched with the global as unsigned short (lhu) and a switch with case 1 written before case 0.
 - 0x163c80 FUN_00163c80: clears 386 bytes at g_9b4610 with a u16 index; CW unrolls x8 and the loop test is (i+8)<378, so the C bound is 386 (not 378).
 - 0x190d70 FUN_00190d70: short arg bucketed into 0..3 (<0 and >=-10 ->1, >=-30 ->2, else <-30 ->3). Matched with the sign test written `a <= -1` (`a < 0` gives bgez instead of slti+beqz).
+- 0x197230 FUN_00197230: clears 12x12 short table g_9bcf50 (inner loop unrolled x6 by CW).
