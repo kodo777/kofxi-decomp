@@ -199,3 +199,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - FUN_0020d5c0 matched: lookup of u16 id in 284-entry table g_39a390, returns index or 0xfffe; needs `unsigned short` return type and pointer-walk loop.
 - FUN_003302f0 matched: resets six globals at 0x1DDE7C0-0x1DDE810 (state clear, `g_1dde7c0 = 1`); source store order differs from asm order (see MATCHING-TIPS).
 - FUN_00152290 matched: clears g_92eff0[64] and g_92f0f8 (compiler-unrolled by 8).
+- 0x165950 counters_clear: zeroes the 16-word g_9b47e0 counter table (guess). Matching needed a short-index loop with g[i+k] (i+=8); pointer-increment form got fully unrolled.
