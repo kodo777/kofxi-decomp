@@ -443,6 +443,7 @@
 0x92ef80	g_92ef80	-
 0x3dd6e8	g_ctype_tbl	-
 0x9bdbb8	g_9bdbb8	-
+0x9bdb94	g_9bdb94	-
 0x18c750	maxS16	likely
 0x9bdb88	g_9bdb88	-
 0x9BD4F8	g_9bd4f8	-
@@ -518,3 +519,4 @@
 0x9bdc90	g_sideObjTbl	-
 0x165950	counters_clear	guess
 0x18b460	side_incCounter	guess
+0x18d3e0	side_addI44	guess
