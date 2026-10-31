@@ -393,3 +393,6 @@ extern short g_9bda18;
 extern unsigned char g_9e9490; /* 0x9E9490 */
 extern unsigned char g_9e94f8; /* 0x9E94F8 */
 extern unsigned char g_9e9500; /* 0x9E9500 */
+typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned char *data; } Node307;
+extern Node307 *g_nodeHead; /* 0x1D347A4 */
+extern Node307 g_nodePool[]; /* 0x1D36280 */
