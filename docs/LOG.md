@@ -210,3 +210,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - 0x190d70 FUN_00190d70: short arg bucketed into 0..3 (<0 and >=-10 ->1, >=-30 ->2, else <-30 ->3). Matched with the sign test written `a <= -1` (`a < 0` gives bgez instead of slti+beqz).
 - 0x197230 FUN_00197230: clears 12x12 short table g_9bcf50 (inner loop unrolled x6 by CW).
 - FUN_0030a780 (0x30A780): clears g_1d33dc0[470] words + g_1d33ba8; plain pointer loop `*p++ = 0` over 470 words, CW unrolls x8 itself; declare `int *p` before `int i` to get p in a1/i in a0.
+- FUN_0032d2a0 (0x32D2A0): looks up byte id (0xff = none) in 3-entry u8 table g_9e9700, returns parallel int g_9e9708[i] or 0. Plain for loop with early returns matched first try.
