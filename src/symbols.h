@@ -312,3 +312,5 @@ extern ShortFn g_365d00[]; /* 0x365D00 */
 extern unsigned char  g_9bdaf0;       /* 0x9BDAF0 */
 extern unsigned char g_3998d0[];      /* 0x3998D0 */
 extern unsigned char g_39a5d0[]; /* 0x39A5D0, 280-entry char table */
+extern int g_1d34520[128];            /* 0x1D34520 */
+extern int g_1d33bb0;                 /* 0x1D33BB0 */
