@@ -452,3 +452,13 @@ extern short g_92efe2, g_92efe4;
 typedef struct { int a, b, c, d, e; short f; } Ent9bb860; /* 24 bytes */
 extern unsigned char g_9bb858; /* 0x9BB858 */
 extern Ent9bb860 g_9bb860[32]; /* 0x9BB860 */
+extern unsigned char g_1dde830[];      /* 0x1DDE830 */
+extern unsigned char g_1dde858;        /* 0x1DDE858 */
+extern unsigned char g_1dde859;
+extern unsigned char g_1dde85a;
+extern unsigned char g_1dde85b;
+extern unsigned char g_1dde85c;
+extern unsigned char g_1dde85d;
+extern unsigned char g_1dde85e;
+extern unsigned char g_1dde85f;
+extern unsigned char g_9cb270;       /* 0x9CB270 */

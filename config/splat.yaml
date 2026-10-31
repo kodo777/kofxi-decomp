@@ -905,6 +905,8 @@ segments:
       - [0x23BB10, c, fun_0033ba10]   # game
       - [0x23BB40, c, fun_0033ba40]   # game
       - [0x23BB50, asm, game_33ba50]   # game
+      - [0x23DEA0, c, fun_0033dda0]   # game
+      - [0x23DF90, asm, game_33de90]   # game
       - [0x23EB40, asm, game_33ea40]   # game
       - [0x240570, c, fun_00340470]   # game
       - [0x2405D0, asm, game_3404d0]   # game
