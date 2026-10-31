@@ -295,3 +295,4 @@ extern unsigned char g_1dde871;       /* 0x1DDE871 */
 extern unsigned char g_9cb247;        /* 0x9CB247 */
 extern unsigned char g_9cb249;        /* 0x9CB249 */
 extern int FUN_0033a750(void);
+extern unsigned char  g_9bec50[];     /* 0x9BEC50 */
