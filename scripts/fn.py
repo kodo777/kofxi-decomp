@@ -11,6 +11,8 @@
   skip ADDR "reason"        marks a row `skip`
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
   park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
+  block ADDR "reason"       marks a row `blocked` (tooling/data layout, not source shape; never picked; listed separately by make status)
+  retry ADDR                failed row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
@@ -64,12 +66,12 @@ def info(addr):
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'next':
     L, R = rows()
-    c = next((c for _, c in R if c[8] == 'todo'), None)
+    c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)
     if not c: sys.exit('queue empty')
     info(int(c[2], 16))
 elif cmd == 'info': info(int(sys.argv[2], 0))
 elif cmd == 'peek':
-    L, R = rows(); c = next((c for _, c in R if c[8] == 'todo'), None)
+    L, R = rows(); c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
     print(c[2] if c else 'none')
 elif cmd == 'status':
     L, R = rows(); a = int(sys.argv[2], 0)
@@ -178,6 +180,14 @@ elif cmd == 'park':     # park ADDR "note" [--keep-note] : stop-loss after the b
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     old = c[9] if c[8] != 'parked' else ''
     setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (' | batch note: ' + old if '--keep-note' in sys.argv and old else ''))
+elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, not by source shape; never picked, shown separately in make status
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
+    setrow(a, 'blocked', sys.argv[3] + (' | was %s: %s' % (c[8], c[9]) if c[9] and c[8] != 'blocked' and '--keep-note' in sys.argv else ''))
+elif cmd == 'retry':    # retry ADDR : failed row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if >= 95% register-only, then park
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
+    setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
 elif cmd == 'interrupted':   # interrupted : addresses of failed rows whose note is the recover marker (usage limit/timeout, not a real failure)
     for _, c in rows()[1]:
         if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'): print(c[2])
