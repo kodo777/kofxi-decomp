@@ -270,3 +270,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - New scripts/overnight.sh: loops batch.sh, sleeps through usage limits (parses "resets [Mon D, ]H[:MM]am|pm (tz)", +5 min), max runtime/restarts, logs/overnight-<stamp>.log, runnable under systemd-run --user. Parser tested on the 12:30am, 4pm and "Nov 2, 9pm" forms.
 - Installed by mv while batch 20261101-075957 was running (it keeps the old script in memory; the new guard applies from the next start).
 - 0x34BAA0 str_nextInt (guess): skip to first digit, parse decimal, advance *pp. Retry matched on attempt 2: `n *= 10; p++; n += v - '0';` split statements fixed the digit-loop schedule (93.3% -> 100%).
+- math_wrapDegrees (0x142AF0): wraps angle into [0,360) with two sequential ifs; matched first try (guess name).

@@ -499,7 +499,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 488 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
 | 489 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array |
 | 490 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
-| 491 | 0x142af0 | FUN_00142af0 | 192 | leaf | fpu |  | todo |  |
+| 491 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
 | 492 | 0x1438c0 | FUN_001438c0 | 192 | leaf | rodata1 |  | todo |  |
 | 493 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | todo |  |
 | 494 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | todo |  |

@@ -724,3 +724,4 @@
 0x1dde894	g_1dde894	-
 0x1dde895	g_1dde895	-
 0x34baa0	str_nextInt	guess
+0x142af0	math_wrapDegrees	guess
