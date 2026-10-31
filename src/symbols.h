@@ -427,3 +427,8 @@ extern unsigned char g_1dde894;
 extern unsigned char g_1dde895;
 extern unsigned short g_3d33b8[]; /* 0x3D33B8 */
 extern unsigned short g_3d33d2[]; /* 0x3D33D2 */
+extern float g_1ddea94;
+extern int g_1ddea98;
+extern int g_1ddea9c;
+extern unsigned int g_1ddeaa8;
+extern unsigned int g_1ddeaac;

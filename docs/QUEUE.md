@@ -507,7 +507,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |
 | 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 498 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
-| 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | todo |  |
+| 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
 | 500 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | todo |  |
 | 501 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | todo |  |
 | 502 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | todo |  |
