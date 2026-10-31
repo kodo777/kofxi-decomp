@@ -514,7 +514,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 503 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | matched | src/fun_001433c0.c |
 | 504 | 0x156450 | FUN_00156450 | 208 | leaf | - |  | matched | src/fun_00156450.c |
 | 505 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
-| 506 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | failed | best 90.6%: only final branch layout differs (target beqzl w/ dsll32 in delay slot, ours bnez+nop); idx must be int with (short) cast on return; tried short idx, long/short return, ternary, nested ifs |
+| 506 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | todo | retry: best 90.6%: only final branch layout differs (target beqzl w/ dsll32 in delay slot, ours bnez+nop); idx must be int with (short) cast on return; tried short idx, long/short return, ternary, nested ifs |
 | 507 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | todo |  |
 | 508 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | todo |  |
 | 509 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | todo |  |
