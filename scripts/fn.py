@@ -10,11 +10,12 @@
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
+  park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
-import csv, json, os, re, subprocess, sys
+import os, csv, json, os, re, subprocess, sys
 OFF = 0xFFF00
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -172,6 +173,22 @@ elif cmd == 'asm':
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     setrow(a, 'asm-only', sys.argv[3])
+elif cmd == 'park':     # park ADDR "note" [--keep-note] : stop-loss after the batch/Opus/permuter stages; revisit after the struct and naming passes
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
+    old = c[9] if c[8] != 'parked' else ''
+    setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (' | batch note: ' + old if '--keep-note' in sys.argv and old else ''))
+elif cmd == 'parked':   # parked : list parked rows (for the weekly report)
+    P = [c for _, c in rows()[1] if c[8] == 'parked']
+    print('%d parked' % len(P))
+    for c in P: print('0x%s %-14s %4sB  %s' % (c[2][2:], c[3], c[4], c[9]))
+elif cmd == 'park-pending':   # apply build/park_pending.tsv (permuter worker: ended without a score-0 candidate); run while no batch is running
+    f = 'build/park_pending.tsv'
+    if os.path.exists(f):
+        for l in open(f).read().splitlines():
+            a, n = l.split('\t', 1)
+            if sh([PY, '-I', 'scripts/fn.py', 'status', a]).stdout.strip() == 'failed': sh([PY, '-I', 'scripts/fn.py', 'park', a, n, '--keep-note'])
+        os.remove(f)
 elif cmd == 'gcc':
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)

@@ -6,6 +6,8 @@
 # and, at the end of the batch, docs/MODELS.tsv (committed once).
 # Stops on: a non-zero exit of claude or timeout (usage limit included), a dirty git tree or failing `make verify` after an item,
 # or 3 consecutive items that did not match (after any Opus retry). Finishes with make verify and the progress line.
+# Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
+#   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
 #   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
@@ -35,7 +37,7 @@ if [ -f "$LOCK" ] && kill -0 "$(cut -d' ' -f1 "$LOCK")" 2>/dev/null; then echo "
 mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefile refuses to run while this exists (unless BATCH_RUNNING is set)
 export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
-fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; reason="finished $N items"; code=0
+fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; parked=0; reason="finished $N items"; code=0
 say "batch $STAMP: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
 
@@ -70,6 +72,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 }
 
 for ((i = 1; i <= N; i++)); do
+  routed=0
   addr=$(python3 -I scripts/fn.py peek)
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"
@@ -82,7 +85,7 @@ for ((i = 1; i <= N; i++)); do
     kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>/dev/null)
     if [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
       # register-only difference at >= PERM_MIN%: the permuter is the right tool, not Opus (queue worker: scripts/permute_all.sh)
-      perm_routed=$((perm_routed + 1))
+      perm_routed=$((perm_routed + 1)); routed=1
       say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
       printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv
       pgrep -f scripts/permute_all.sh >/dev/null || (nohup scripts/permute_all.sh 2 3 >/dev/null 2>&1 &)
@@ -104,6 +107,12 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; st=failed
       fi
     fi
   fi
+  if [ "$st" = failed ] && [ "$routed" != 1 ]; then   # stop-loss: failed every stage (Sonnet, Opus retry) -> parked with its notes, revisit after the struct/naming passes
+    python3 -I scripts/fn.py park "$addr" "parked after batch $STAMP" --keep-note | tee -a "$SUMMARY"
+    git add docs/QUEUE.md && git commit -q -m "queue: park $addr (stop-loss)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1)); st=parked
+  fi
   say "    status: $st ($model)"
   printf '%s\t%s\t%s\n' "$addr" "$st" "$model" >> "$MODELS"
   if [ "$st" = matched ]; then
@@ -114,7 +123,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; st=failed
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
-say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter"
+say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked"
 # one commit for the model log (tracked: docs/MODELS.tsv = batch, address, result, model)
 if [ -s "$MODELS" ] && [ -z "$(git status --porcelain)" ]; then
   awk -v b="$STAMP" '{print b "\t" $0}' "$MODELS" >> docs/MODELS.tsv
