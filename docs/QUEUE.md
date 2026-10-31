@@ -377,7 +377,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 366 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
 | 367 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
 | 368 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
-| 369 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | todo |  |
+| 369 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
 | 370 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | todo |  |
 | 371 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | todo |  |
 | 372 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | todo |  |
