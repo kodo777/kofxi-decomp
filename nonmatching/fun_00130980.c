@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 98.6%: unchanged after retry (not struct-related): saved-reg rotation (target s0=j,s1=dst,s2=base,s3=i*6; ours s0=dst,s1=base,s2=i*6,s3=j) and temp regs. Retry tried: unused int param (callers pass 0; kept), explicit dst pointer (89.5%), block-scoped j, do-while j (93.2%), swapped compare operands. Earlier: decl orders, zero loop a+=7, int cast. */
+/* NON-MATCHING best attempt: best 99.1%: (r + n) % 11 instead of a separate t++ counter fixed all temp regs (t1/t2). Left: saved-reg rotation only, j gets s3 (target s0; dst/base/i*6 shift down by one). Tried this round: flat [36][3] j*4+i indexing (much worse, breaks strength reduction). Earlier: unused int param, explicit dst ptr (89.5%), block-scoped j, do-while j (93.2%), swapped compares, decl orders, zero loop a+=7, int cast. Next: decl-order sweep again on top of the (r+n) version, permuter from this base. */
 #include "symbols.h"
 
 extern signed char g_35c4a0[11][3];   /* 0x35C4A0 */
@@ -21,9 +21,8 @@ void FUN_00130980(int arg)
                 used[a + k] = 0;
         for (j = 0; j < 9; j++) {
             unsigned char r = (int)(11.0f * rand_unitFloat());
-            int t = r;
-            for (n = 0; n < 11; n++, t++) {
-                unsigned char idx = t % 11;
+            for (n = 0; n < 11; n++) {
+                unsigned char idx = (r + n) % 11;
                 int ok = 1;
                 for (k = 0; k < i; k++) {
                     if (g_35c4a0[idx][0] == g_415ae0[j][k][0])
