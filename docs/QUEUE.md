@@ -490,7 +490,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 479 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | matched | src/fun_00184700.c |
 | 480 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | matched | src/fun_00189c20.c |
 | 481 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
-| 482 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | failed | best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
+| 482 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
 | 483 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | todo |  |
 | 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | todo |  |
 | 485 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | todo |  |
