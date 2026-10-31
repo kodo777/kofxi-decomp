@@ -353,7 +353,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 342 | 0x30a730 | clearTable_1d34520 | 80 | leaf | - |  | matched | src/fun_0030a730.c |
 | 343 | 0x30d630 | FUN_0030d630 | 80 | leaf | - |  | matched | src/fun_0030d630.c |
 | 344 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
-| 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | todo |  |
+| 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
 | 346 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | todo |  |
 | 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | todo |  |
 | 348 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | todo |  |
