@@ -414,7 +414,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 403 | 0x3369a0 | FUN_003369a0 | 112 | leaf | - |  | matched | src/fun_003369a0.c |
 | 404 | 0x350d10 | FUN_00350d10 | 112 | leaf | - |  | matched | src/fun_00350d10.c |
 | 405 | 0x13b890 | FUN_0013b890 | 128 | leaf | - |  | matched | src/fun_0013b890.c |
-| 406 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | todo |  |
+| 406 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | matched | src/fun_00142170.c |
 | 407 | 0x1421f0 | FUN_001421f0 | 128 | leaf | - |  | todo |  |
 | 408 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | todo |  |
 | 409 | 0x156200 | FUN_00156200 | 128 | leaf | - |  | todo |  |
