@@ -319,7 +319,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 308 | 0x13d4c0 | FUN_0013d4c0 | 80 | leaf | rodata1 |  | failed | 99.5%: only slt temp differs (target slt at,v1,a0; ours slt v1,v1,a0). Tried do-while/!(//)/unsigned char param/nested if/for-continue; all same |
 | 309 | 0x14d2a0 | FUN_0014d2a0 | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
 | 310 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
-| 311 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | todo |  |
+| 311 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
 | 312 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | todo |  |
 | 313 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | todo |  |
 | 314 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | todo |  |

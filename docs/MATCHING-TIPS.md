@@ -83,3 +83,4 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 - **Unaligned store (swl/swr)**: `#pragma pack(1)` struct `{char pad; int v;}` and `((Unal *)0)->v = 1;` gives `swr 1(zero); swl 4(zero)` exactly (FUN_0019f270, a deliberate crash stub).
 - `p ? p + x : 0` (ternary) yields beqzl with `move v0,zero` in the delay slot; if/else forms gave bnezl+b or plain beqz (FUN_00153340).
 - **Pure store runs with a `li` constant**: the asm order of stores is not the source order and the sunk store takes `a0`; if the register/lui pairing is off, permute the *other* stores, not only the constant one (FUN_003302f0: asm 810,7e8,7d0,7c8,7c0,7e0 came from source 810,7d0,7c8,7c0,7e8,7e0; took 6 tries).
+- **Zeroing loop**: `for (unsigned i = 0; i < 64; i++) arr[i] = 0;` makes CW unroll by 8 itself (`addiu 8`, `sltiu 0x40`); hand-writing 8 stores per iteration gets fully unrolled. `unsigned` gives sltiu (FUN_00152290).
