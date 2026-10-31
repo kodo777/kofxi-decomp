@@ -508,7 +508,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 498 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
 | 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
-| 500 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | todo |  |
+| 500 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | failed | best 98.6%: only register allocation differs (target idx t0/b0 t0, a a3, b a2, j t1; ours a4/a3/a4/a5). Tried member-struct ptrs, decl order, do-while, extra index local |
 | 501 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | todo |  |
 | 502 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | todo |  |
 | 503 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | todo |  |
