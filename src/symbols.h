@@ -11,7 +11,9 @@ extern unsigned short g_sceneId;      /* 0x9BDAB0 */
 extern unsigned short g_prevSceneId;  /* 0x9BDAA8 */
 extern unsigned char  g_9bd9d0;       /* 0x9BD9D0, cleared on every scene change */
 extern char *g_9eb7d8;                /* 0x9EB7D8, base of offset table */
-extern int g_1da47a0;                 /* 0x1DA47A0 */
+extern int g_1ddea78;                 /* 0x1DDEA78 */
+extern unsigned char g_9becb8[];      /* 0x9BECB8 */
+extern int g_1da47a0;                /* 0x1DA47A0 */
 extern int g_1da479c;                 /* 0x1DA479C */
 extern int g_1da4798;                 /* 0x1DA4798 */
 extern int g_1da4794;                 /* 0x1DA4794 */
