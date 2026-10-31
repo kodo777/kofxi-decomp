@@ -345,7 +345,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 334 | 0x1a0e00 | FUN_001a0e00 | 80 | leaf | - |  | matched | src/fun_001a0e00.c |
 | 335 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | failed | 63.8% best: only instruction scheduling of the 3rd lui/addiu/addu differs (target interleaves lui v1 later). Tried store permutations, unsigned off, struct-array form (worse). |
 | 336 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
-| 337 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | todo |  |
+| 337 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
 | 338 | 0x2081d0 | FUN_002081d0 | 80 | leaf | - |  | todo |  |
 | 339 | 0x20d600 | FUN_0020d600 | 80 | leaf | - |  | todo |  |
 | 340 | 0x3015b0 | FUN_003015b0 | 80 | leaf | - |  | todo |  |
