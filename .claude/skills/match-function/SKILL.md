@@ -35,6 +35,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 5. **Check**: `python3 -I scripts/fn.py check <unit>`. It builds with the real compiler (gap.sh, CW b198 `-O4,p`), links the whole image, prints the `make verify` result,
    and the objdiff table (`target:` original vs `ours:` per differing instruction).
    - Compile error: fix the C. Treat each check as one attempt; stop after N attempts.
+   - Target reloads a global that ours keeps in a register (extra `dsll32/dsra32` sign-extend, missing second `lh`/`lw`): make the global `volatile` in `src/symbols.h` (MATCHING-TIPS.md, "volatile"); run `make verify` since all users change.
    - Register/ordering differences: try the usual levers (see MATCHING-TIPS.md): declaration order of locals, `int` vs `short`/`char`, `if/else` order, `for` vs `while`,
      temporaries, `register`, constant folding order, argument evaluation order, signed vs unsigned compare, putting a call in a condition.
    - Instruction-count differences usually mean a wrong type or a missing/extra local.

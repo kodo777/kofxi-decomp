@@ -210,7 +210,7 @@ extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
 void FUN_0033ba10(void);  /* 0x33BA10 */
 extern int g_9bda20;
 extern unsigned short g_92f108, g_92f10a, g_9bdb3c, g_9bdb3e;
-extern struct { short v; } g_9bdb22;
+extern struct { volatile short v; } g_9bdb22;
 extern volatile short g_9bdb20;
 extern unsigned short g_92f100, g_92f102;
 extern unsigned short g_92f348;

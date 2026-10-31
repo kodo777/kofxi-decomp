@@ -229,3 +229,6 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 ## 2026-10-31 manual look at two parked items
 - 0x31FE50 MATCHED: the target reloads g_9bdb22 (lh) after the clamp store instead of keeping it in a register (ours: dsll32/dsra32 sign-extend of 0): the original accessed it as volatile. `(*(volatile short *)&g_9bdb22)` for all four accesses gives a byte-identical function (macro G_V in the unit). Not a 64-bit/32-bit type mismatch. Worth trying `volatile` on other "CW keeps the value in a register, target reloads" misses.
 - 0x1A3130 stays parked: the note was right (scheduling only: 17 instructions, 6 words differ by position); the 63.8% is that shift cascading. scripts/diffkind.py had a bug here: the queue size includes the alignment padding, so it reported "structural length 17/20" for such functions; it now strips trailing nop words. Permuter 10 min: best 90, no 0.
+
+## 2026-10-31 volatile at the declaration
+- `extern struct { volatile short v; } g_9bdb22;` in src/symbols.h (the only other user, fun_0031fb40, is unaffected): `make verify` MATCH, so 0x31FE50's casts were removed. Pattern added to MATCHING-TIPS.md and the match-function skill.
