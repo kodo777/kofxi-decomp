@@ -364,3 +364,6 @@ extern short          g_9bd198;       /* 0x9BD198 */
 extern int            g_9bd1a0[];     /* 0x9BD1A0 */
 typedef void (*Fn141910)(void *, void *);
 extern Fn141910 g_35dd60[]; /* 0x35DD60 */
+extern unsigned char  g_9bb570;       /* 0x9BB570 */
+extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
+extern signed char    g_9bb600[];     /* 0x9BB600 */
