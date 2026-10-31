@@ -439,3 +439,8 @@ extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern unsigned char g_9bdcaa[]; /* 0x9BDCAA, 0x248 stride */
 extern unsigned char g_1c09c20[]; /* 0x1C09C20, newline-separated text */
+
+typedef struct RecNode { struct RecNode *prev; struct RecNode *next; unsigned char *rec; } RecNode;
+extern RecNode *g_1d347a8;
+extern RecNode g_recNodes[];
+extern unsigned char *g_1d35998;
