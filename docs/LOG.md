@@ -204,3 +204,4 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - FUN_001a0e00 matched: g_sides[i] h24++ if b01==arg else h26++ (counters, guess). Added Side.h24/h26 in scene.h.
 - 0x20D600 FUN_0020d600: char-to-index lookup in 280-byte table g_39a5d0 (space/not found -> 0xfffe). Matched with int param masked in place and int counter wrapped manually '(i+1)&0xffff'.
 - 0x31ea20 FUN_0031ea20: index of char in 64-entry table at 0x3d0950 (base64-like); matched with int i and i=(unsigned short)(i+1) in do/while
+- 0x31fe00 FUN_0031fe00: clamp g_9bdb20 (scroll x?) to [0, g_92f100-640]; matched only with the global declared 'volatile short' (original reloads after the store; non-volatile caches in a register and adds dsll32/dsra32).
