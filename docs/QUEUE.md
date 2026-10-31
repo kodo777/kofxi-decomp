@@ -537,7 +537,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 526 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
 | 527 | 0x307fc0 | FUN_00307fc0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 89.5%: loop strength-reduction differs (target keeps separate byte offset t2 + base copy t0 + pointer t1, extra beqz guard and 'addu a3,t0,t2'); tried array index, q[1].prev pointer walk, byte offset var, b=q copy |
 | 528 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 82.3%: target keeps base copy + byte offset + separate &arr[i] pointer (t2/t3/t4) and v1 as node; ours folds them and allocates regs differently; tried base/off, ptr-increment, indexed forms |
-| 529 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | todo |  |
+| 529 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | failed | best 88.0%: target hoists lui+lhu of g_9bea24/g_9bea30 into the beqz delay slot after the 0xF0 test; ours emits nop and loads later. Tried locals before/after test, else form, inline loads |
 | 530 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | todo |  |
 | 531 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | todo |  |
 | 532 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | todo |  |

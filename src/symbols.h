@@ -191,6 +191,7 @@ void FUN_001a3180(void);  /* 0x1A3180 */
 extern unsigned char  g_9e9738;       /* 0x9E9738 */
 extern unsigned short g_9bea20, g_9bea2c;
 extern unsigned short g_9bea22;     /* 0x9BEA22 */
+extern unsigned short g_9bea24, g_9bea30;
 extern unsigned char g_9e9480;        /* 0x9E9480 */
 extern unsigned short g_9bea2e;       /* 0x9BEA2E */
 extern unsigned char  g_9e9770;       /* 0x9E9770 */
