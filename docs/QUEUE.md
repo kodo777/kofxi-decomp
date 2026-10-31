@@ -439,7 +439,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 428 | 0x1a57f0 | FUN_001a57f0 | 128 | leaf | - |  | matched | src/fun_001a57f0.c |
 | 429 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
 | 430 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
-| 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | todo | retry: best 98.3%: code matches (r=0; i=0; int *p=tbl order, tbl[5]={0,2,1,4,3}); only reloc names differ. Image not identical: 0x3D0A00 is .data (<0x3D4700) and the 20-byte local tbl overflows the 16-byte range given to start (0x3d0a00-0x3d0a10). Retry with a wider/different .data range (cfiles.tsv edit needed), e.g. 0x3d0a00 0x3d0a20 and check the neighbouring data |
+| 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | failed | best 98.3%: code identical, only reloc names differ (@7 vs D_003D0A00). Data layout blocks it: tbl is 0x3D0A00-0x3D0A14 and a widely used global D_003D0A18 (refs in game_163e00/305090/30d830/320900...) sits at +0x18, so a 16-aligned range must be 0x3D0A00-0x3D0A20 and the unit must define D_003D0A18 (u64 0x0000000101DC7010). Defined after the function it is emitted in order but CW puts each .data object in its own 16-aligned section -> lands at 0x3D0A20, not 0x3D0A18 (defined before: lands at 0x3D0A00). Needs tooling: allow an 8-aligned range end 0x3D0A18 in fn.py start, or merge the unit's .data pieces; consider fn.py block |
 | 432 | 0x33a8d0 | FUN_0033a8d0 | 128 | leaf | - |  | todo |  |
 | 433 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | todo |  |
 | 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | todo |  |

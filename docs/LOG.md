@@ -253,3 +253,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x20A680 MATCHED: 4-entry byte set at 0x1C0A450 (find arg or insert at first free/wrap to 0); it must return the index (int), which is what keeps the counter in v0.
 - 0x3037C0 MATCHED: the 99.6% retry was only the reloc name D_01D11544; giving g_1d11540 its size (0x800) in calib/symbols.tsv makes splat write g_1d11540+4. Same C as the nonmatching attempt.
 - 0x31e4e0: queue push into 0x118-byte (7*0x28) entries at g_1da4df0; index as (g_1da29e0++ * 7) * 0x28 on char* in one expression matches.
+- 0x31FF10 failed again (98.3%, code identical): local tbl at 0x3D0A00 (20 B) is followed by the shared global D_003D0A18; CW emits each .data object as its own 16-aligned section, so it cannot sit at +0x18. Needs an 8-aligned unit range end (0x3D0A18) or merged .data pieces.
