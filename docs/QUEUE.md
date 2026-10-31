@@ -460,7 +460,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | failed | best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
 | 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 451 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
-| 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | failed | best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch |
+| 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch |
 | 453 | 0x342770 | FUN_00342770 | 144 | leaf | - |  | todo |  |
 | 454 | 0x342ee0 | FUN_00342ee0 | 144 | leaf | - |  | todo |  |
 | 455 | 0x344040 | FUN_00344040 | 144 | leaf | - |  | todo |  |
