@@ -332,6 +332,8 @@ segments:
       - [0x87100, c, fun_00187000]   # game
       - [0x87130, c, fun_00187030]   # game
       - [0x87160, asm, game_187060]   # game
+      - [0x87AA0, c, fun_001879a0]   # game
+      - [0x87B20, asm, game_187a20]   # game
       - [0x87F20, c, fun_00187e20]   # game
       - [0x87F30, asm, game_187e30]   # game
       - [0x88780, c, fun_00188680]   # game
