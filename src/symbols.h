@@ -341,3 +341,4 @@ extern short g_9bdb1a; /* 0x9BDB1A */
 typedef struct { int a; short b; short pad; } Ent1d1;
 extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
 extern short g_1d11530; /* 0x1D11530 */
+extern unsigned char g_1d11d48;     /* 0x1D11D48 */
