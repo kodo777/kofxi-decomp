@@ -10,6 +10,7 @@
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3.
+# `batch.sh --tier retry N` runs only the retry rows (the 3-consecutive-failures stop is off there: parking is the expected end for most).
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
 #   6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
@@ -19,7 +20,8 @@
 # The agent keeps scratch files in tmp/ (gitignored); the stray-suffix cleanup below is only a backstop.
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
-N=${1:?usage: scripts/batch.sh N [attempt-limit]}
+TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
+N=${1:?usage: scripts/batch.sh [--tier retry|todo] N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 ESC_MIN=${ESC_MIN:-90}
@@ -40,7 +42,7 @@ mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefi
 export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
 fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; parked=0; reason="finished $N items"; code=0
-say "batch $STAMP: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
+say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
 # pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
 # apply build/park_pending.tsv, commit the queue/nonmatching bookkeeping, then require a clean tree and a byte-identical image (exit 3 otherwise)
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
@@ -87,7 +89,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 
 for ((i = 1; i <= N; i++)); do
   routed=0
-  addr=$(python3 -I scripts/fn.py peek)
+  addr=$(python3 -I scripts/fn.py peek ${TIER:+--tier $TIER})
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"
   is_retry=0; [ "$(python3 -I scripts/fn.py status "$addr")" = retry ] && is_retry=1
@@ -140,7 +142,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
     matched=$((matched + 1)); fails=0
     [ "$model" = "$OPUS_MODEL" ] && opus_matched=$((opus_matched + 1))
   else failed=$((failed + 1)); fails=$((fails + 1)); fi
-  if [ $fails -ge 3 ]; then reason="3 consecutive non-matches"; code=6; break; fi
+  if [ $fails -ge 3 ] && [ "$TIER" != retry ]; then reason="3 consecutive non-matches"; code=6; break; fi
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi

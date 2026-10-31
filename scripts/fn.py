@@ -75,7 +75,10 @@ if cmd == 'next':
     info(int(c[2], 16))
 elif cmd == 'info': info(int(sys.argv[2], 0))
 elif cmd == 'peek':
-    L, R = rows(); c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
+    L, R = rows()
+    if '--tier' in sys.argv:    # peek --tier retry : only that status
+        t = sys.argv[sys.argv.index('--tier') + 1]; c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
+    else: c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
     print(c[2] if c else 'none')
 elif cmd == 'status':
     L, R = rows(); a = int(sys.argv[2], 0)
