@@ -180,3 +180,9 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 - side_setH12 (0x18AE10): sets g_sides[(a&0xc)>>2].h12 (guess)
 - 0x18B420 side_isMemberFieldNonPositive: side[(a&0xC)>>2].short@0x9BDB7E <= 0 (unsigned arg needed for srl)
 - side_getMemberM01 (0x18B4B0): g_sides[(a&0xc)>>2].member[(a&0x30)>>4].m01 (guess); objdiff 99.4% only from D_009BDC9D vs g_sides+0x14d reloc naming, image identical
+
+## 2026-10-31 batch 20261031-021254 (stopped at item 66 by the 5-hour usage limit)
+- 61 matched (1 by Opus: 0x1659a0, 98.7% structural -> matched), 4 not matched (0x19c100, 0x352210, 0x357f00, 0x189e10; all 48-64 byte functions whose constants/ladders CW folds differently), 0 routed to the permuter. 362/2694 functions, 24976/856864 game bytes (2.91%).
+- 0x193f70 was interrupted by the limit, not failed: stays `todo`.
+- New status `asm-only` (fn.py asm ADDR "reason"): permanent asm, never picked. 0x1a0560 (nop sled + b-self halt stub) marked; a scan of all todo rows <= 96 bytes found no other nop/branch-only stubs.
+- Permuter: FUN_001a3f30 and FUN_001507e0 ported and matched; FUN_0017c330 reached score 10 twice (2 runs) without 0.

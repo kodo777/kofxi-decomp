@@ -9,6 +9,7 @@
   rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue)
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
+  asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
   requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
@@ -167,6 +168,10 @@ elif cmd == 'recover':
     for u in bad: print(sh([PY, '-I', 'scripts/fn.py', 'fail', u, 'interrupted run, never verified']).stdout.strip())
     print('recovered %d unit(s)' % len(bad))
 elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
+elif cmd == 'asm':
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
+    setrow(a, 'asm-only', sys.argv[3])
 elif cmd == 'gcc':
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)

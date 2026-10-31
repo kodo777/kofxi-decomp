@@ -170,7 +170,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 159 | 0x19c4f0 | FUN_0019c4f0 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
 | 160 | 0x19f5d0 | FUN_0019f5d0 | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
 | 161 | 0x19f660 | FUN_0019f660 | 32 | leaf | - |  | matched | src/fun_0019f660.c |
-| 162 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | skip | body is 5 nops + 'b start' loop (nop sled/halt stub, asm-only, no C equivalent); callers pass args it ignores |
+| 162 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
 | 163 | 0x1a0610 | floatToFixed16 | 32 | leaf | fpu |  | matched | src/fun_001a0610.c |
 | 164 | 0x1a0bc0 | FUN_001a0bc0 | 32 | leaf | - |  | matched | src/fun_001a0bc0.c |
 | 165 | 0x1a0be0 | FUN_001a0be0 | 32 | leaf | - |  | matched | src/fun_001a0be0.c |
