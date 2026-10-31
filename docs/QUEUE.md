@@ -381,7 +381,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 370 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 92.6%: early-return chain, ours 96B vs 92B; target uses slti into at and ends with beqzl+move v0,zero (delay-slot fill, no nop); tried if/else chain, single result var, ternary/!=0 return, r<<shift. None reproduced the at/beqzl form |
 | 371 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | matched | src/fun_003036f0.c |
 | 372 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | matched | src/fun_00307040.c |
-| 373 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | todo |  |
+| 373 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | matched | src/fun_00309dc0.c |
 | 374 | 0x309e20 | FUN_00309e20 | 96 | leaf | - |  | todo |  |
 | 375 | 0x30a780 | FUN_0030a780 | 96 | leaf | - |  | todo |  |
 | 376 | 0x30d7d0 | FUN_0030d7d0 | 96 | leaf | - |  | todo |  |
