@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.1%: (r + n) % 11 instead of a separate t++ counter fixed all temp regs (t1/t2). Left: saved-reg rotation only, j gets s3 (target s0; dst/base/i*6 shift down by one). Tried this round: flat [36][3] j*4+i indexing (much worse, breaks strength reduction). Earlier: unused int param, explicit dst ptr (89.5%), block-scoped j, do-while j (93.2%), swapped compares, decl orders, zero loop a+=7, int cast. Next: decl-order sweep again on top of the (r+n) version, permuter from this base. */
 #include "symbols.h"
 
 extern signed char g_35c4a0[11][3];   /* 0x35C4A0 */
@@ -12,13 +11,13 @@ void FUN_00130980(int arg)
     signed char sel = -1;
     char used[21];
     char *p;
-    int i, n, a, k, j;
+    int i, n, k, j;
 
     FUN_00132240();
     for (i = 0; i < 4; i++) {
-        for (a = 0; a < 21; a += 7)
+        for (j = 0; j < 21; j += 7)
             for (k = 0; k < 7; k++)
-                used[a + k] = 0;
+                used[j + k] = 0;
         for (j = 0; j < 9; j++) {
             unsigned char r = (int)(11.0f * rand_unitFloat());
             for (n = 0; n < 11; n++) {

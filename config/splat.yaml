@@ -53,7 +53,7 @@ segments:
       - [0x308E0, c, fun_001307e0]   # game
       - [0x30900, c, fun_00130800]   # game
       - [0x30940, c, fun_00130840]   # game
-      - [0x30A80, asm, game_130980]   # game
+      - [0x30A80, c, fun_00130980]   # game
       - [0x30C80, c, scene_modesetup]   # game
       - [0x30F30, asm, game_130e30]   # game
       - [0x30FE0, c, scene_charaselect]   # game
