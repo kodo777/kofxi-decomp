@@ -70,6 +70,7 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 - Research: web searches (CodeWarrior/mwcps2 + va_start, __builtin_args_info, stdarg) found no CW-specific write-up; only GCC-era va-mips.h, which also uses `__builtin_next_arg` plus `__builtin_args_info`. That suggests the original source used the stock `va_start` macro, so the real MIPS CW stdarg.h is the thing to find (a CodeWarrior for PS2 install or MSL headers).
 
 ## Structs and flag bytes (struct recovery, 2026-10-29)
+- `li v1,0xffff; sh` (ori) needs an `unsigned short` store of `0xffff`; a signed `short` store gives `addiu v1,zero,-1`. (FUN_0032a750)
 - **Global struct members compile like separate scalars**: `g_settings.opt0 = x` is `lui %hi(g_settings+3)` / `sb %lo(g_settings+3)`, one pair per access, no shared base register; converting scalar globals into one `extern` struct changed no instruction in scene_CntDemoB, scene_AttractLeaderSel, scene_TitleToDemo.
 - **The original used masks, not bitfields**, for flag bytes: CW compiles a 1-bit field test to `lbu; dsll32 28; dsrl32 31; beqz` and a store to `li -5; and; andi zero,1; sll; or; sb`, never the original's `andi 0x8` / `ori 0x4` / `andi 0xfb`. Keep `unsigned char flags` + `#define` masks. (CW does allocate bitfields from the LSB, and an `unsigned int` bitfield struct of 8 bits has sizeof 1.)
 - **Separate CW bss globals sit on 8-byte boundaries**; runs of adjacent single bytes (0x92F358..0x92F365) are one aggregate. Use that to choose a struct base.
