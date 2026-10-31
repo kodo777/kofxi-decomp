@@ -505,7 +505,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 494 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
 | 495 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
 | 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |
-| 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 498 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | todo |  |
 | 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | todo |  |
 | 500 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | todo |  |
