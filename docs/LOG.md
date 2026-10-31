@@ -232,3 +232,6 @@ Renamed via `fn.py rename`: scene_ReturnToTitle (0x2, likely), scene_GameOverExi
 
 ## 2026-10-31 volatile at the declaration
 - `extern struct { volatile short v; } g_9bdb22;` in src/symbols.h (the only other user, fun_0031fb40, is unaffected): `make verify` MATCH, so 0x31FE50's casts were removed. Pattern added to MATCHING-TIPS.md and the match-function skill.
+
+## 2026-10-31 diffkind re-run over parked/failed/retry rows (after the padding fix)
+- 26 rows with a nonmatching attempt; 16 changed text, only 2 changed class: 0x342CA0 (97.9%, now `register 6/21`) and 0x130980 (98.6%, now `register 23/125`), both were "structural length" only because of the padding. Both are queued for the permuter (build/permuter_queue.tsv). Others stay structural (e.g. 0x1A3130 6 words, 0x189E10 12, 0x14CB80 2 non-register + 11 register).
