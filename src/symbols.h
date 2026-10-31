@@ -371,3 +371,6 @@ extern void (*g_flagHandlers[32])(void *, int); /* 0x366240 */
 extern void (*g_flagClearHandlers[32])(void *, int); /* 0x366340 */
 extern unsigned char g_92f35e; /* 0x92F35E = g_settings+6 */
 extern short g_9bda18;
+extern unsigned char g_9e9490; /* 0x9E9490 */
+extern unsigned char g_9e94f8; /* 0x9E94F8 */
+extern unsigned char g_9e9500; /* 0x9E9500 */
