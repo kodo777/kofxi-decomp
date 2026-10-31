@@ -274,3 +274,7 @@ extern int g_sideWords[];   /* 0x9BDBF8 = g_sides+0xA8, indexed in Side (0x248) 
 extern unsigned int g_9b47e0[];     /* 0x9B47E0, 2-bit counters, 16 per word */
 extern unsigned char g_9bb830[]; /* 0x9BB830 */
 extern unsigned short g_39a390[284];
+
+typedef struct N30d680 { char pad[0x24]; unsigned flags; } N30d680;
+typedef struct L30d680 { char pad[0xc]; struct L30d680 *next; N30d680 *node; } L30d680;
+extern L30d680 *g_1d34778;  /* 0x1D34778 */
