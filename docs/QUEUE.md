@@ -373,7 +373,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 362 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
 | 363 | 0x180070 | FUN_00180070 | 96 | leaf | - |  | matched | src/fun_00180070.c |
 | 364 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
-| 365 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | failed | 6 attempts, best 80.6%: 3-way short range compare (-1/0/-2); target has bnez->second compare with -1 as fallthrough 'b end', ours inverts the first branch (beqz) and places -1 differently. Tried early-return, nested if, ternary, result var, swapped compares. |
+| 365 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: 6 attempts, best 80.6%: 3-way short range compare (-1/0/-2); target has bnez->second compare with -1 as fallthrough 'b end', ours inverts the first branch (beqz) and places -1 differently. Tried early-return, nested if, ternary, result var, swapped compares. |
 | 366 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | todo |  |
 | 367 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | todo |  |
 | 368 | 0x19f470 | FUN_0019f470 | 96 | leaf | fpu |  | todo |  |
