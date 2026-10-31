@@ -476,7 +476,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 465 | 0x185f10 | FUN_00185f10 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 68.5%: target uses 3 separate luis (0x9bdb77/78/7a) and reloads p[0..2] after each store; single-symbol version folds to one lui, multi-symbol version CSEs/reorders loads. volatile p tried, no luck |
 | 466 | 0x18a250 | FUN_0018a250 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order |
 | 467 | 0x193fb0 | FUN_00193fb0 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
-| 468 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | todo |  |
+| 468 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
 | 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | todo |  |
 | 470 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | todo |  |
 | 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | todo |  |
