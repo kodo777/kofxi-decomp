@@ -240,7 +240,8 @@ segments:
       - [0x787F0, c, fun_001786f0]   # game
       - [0x78820, c, fun_00178720]   # game
       - [0x78830, asm, game_178730]   # game
-      - [0x78AE0, asm, lib_1789e0]
+      - [0x78A90, c, fun_00178990]   # game
+      - [0x78AE0, asm, game_1789e0]   # game
       - [0x7A4D0, asm, game_17a3d0]   # game
       - [0x7B080, asm, game_17af80]   # game
       - [0x7B140, c, scene_id307_a]   # game
