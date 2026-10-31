@@ -552,7 +552,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 541 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
 | 542 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
 | 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
-| 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | todo |  |
+| 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | failed | best 92.7%: logic and instruction count match, only register allocation differs (target v=a1, a=a2, t=t2, side=t0; ours uses v1/a2/a6/a4). Tried local decl orders, unsigned v/t, int d, else/if order |
 | 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | todo |  |
 | 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | todo |  |
 | 547 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | todo |  |
