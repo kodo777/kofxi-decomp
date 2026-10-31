@@ -455,7 +455,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 444 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
 | 445 | 0x184bb0 | obj_clearFlagHandlers | 144 | leaf | - |  | matched | src/fun_00184bb0.c |
 | 446 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
-| 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | todo |  |
+| 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
 | 448 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | todo |  |
 | 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | todo |  |
 | 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | todo |  |
