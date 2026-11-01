@@ -148,7 +148,12 @@ extern int            g_3663c0;       /* 0x3663C0 */
 extern int            g_3663c8;       /* 0x3663C8 */
 extern unsigned short g_415a98;       /* 0x415A98 */
 extern signed char    g_35c550[];     /* 0x35C550, 10-byte entries */
+extern int            g_9ba200;       /* 0x9BA200 */
+extern int            g_9ba204;       /* 0x9BA204 */
+extern int            g_9ba208;       /* 0x9BA208 */
+extern int            g_9ba20c;       /* 0x9BA20C */
 extern int            g_9ba210;       /* 0x9BA210 */
+void FUN_001760d0(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
