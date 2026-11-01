@@ -746,7 +746,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 735 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
 | 736 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | matched | src/fun_001717c0.c |
 | 737 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | matched | src/fun_0019ff00.c |
-| 738 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | todo |  |
+| 738 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
 | 739 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | todo |  |
 | 740 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | todo |  |
 | 741 | 0x1a4b80 | FUN_001a4b80 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | todo |  |
