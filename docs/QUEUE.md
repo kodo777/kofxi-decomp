@@ -613,7 +613,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 602 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
 | 603 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 604 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 89.1%: only register/lui order of g_9bdc9d vs g_9bdb51 in first branch differs; second-phase base via (uchar*)&g_sides[s]+0x14d avoids CSE, int word loads, signed (int)0xff000000 masks, long long OR |
-| 605 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | failed | best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
+| 605 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
 | 606 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | todo |  |
 | 607 | 0x322c00 | FUN_00322c00 | 608 | leaf | fpu |  | todo |  |
 | 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | todo |  |
