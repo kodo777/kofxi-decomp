@@ -563,7 +563,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 552 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | failed | best 98.6%: instruction-identical (288 bytes), only register allocation differs (target uses n32 t0-t3 for off/base/byteoff/ptr, ours a4-a7); tried for/do-while, g_9bdb55 guard, off var recompute, decl order |
 | 553 | 0x3080a0 | FUN_003080a0 | 288 | leaf | - |  | matched | src/fun_003080a0.c |
 | 554 | 0x310510 | FUN_00310510 | 288 | leaf | - |  | matched | src/fun_00310510.c |
-| 555 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | todo |  |
+| 555 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
 | 556 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | todo |  |
 | 557 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | todo |  |
 | 558 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | todo |  |
