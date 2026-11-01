@@ -364,6 +364,8 @@ segments:
       - [0x7EA40, asm, game_17e940]   # game
       - [0x7EA80, c, fun_0017e980]   # game
       - [0x7EAC0, asm, game_17e9c0]   # game
+      - [0x7F830, c, fun_0017f730]   # game
+      - [0x7F960, asm, game_17f860]   # game
       - [0x7FED0, c, fun_0017fdd0]   # game
       - [0x7FF30, asm, game_17fe30]   # game
       - [0x80170, c, fun_00180070]   # game
