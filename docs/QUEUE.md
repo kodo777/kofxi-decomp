@@ -539,7 +539,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 528 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 82.3%: target keeps base copy + byte offset + separate &arr[i] pointer (t2/t3/t4) and v1 as node; ours folds them and allocates regs differently; tried base/off, ptr-increment, indexed forms |
 | 529 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.0%: target hoists lui+lhu of g_9bea24/g_9bea30 into the beqz delay slot after the 0xF0 test; ours emits nop and loads later. Tried locals before/after test, else form, inline loads |
 | 530 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | matched | src/fun_003541d0.c |
-| 531 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | failed | best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
+| 531 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 30, base score as logged in summary.txt) / batch note: best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
 | 532 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
 | 533 | 0x152840 | FUN_00152840 | 240 | leaf | - |  | matched | src/fun_00152840.c |
 | 534 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | matched | src/fun_001680b0.c |
