@@ -619,7 +619,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
 | 609 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
 | 610 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | matched | src/fun_00307390.c |
-| 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | failed | best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals |
+| 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals |
 | 612 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | todo |  |
 | 613 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | todo |  |
 | 614 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | todo |  |
