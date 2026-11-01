@@ -472,3 +472,4 @@ extern unsigned char g_92ef50; /* 0x92EF50 */
 extern short g_9bdb4a; /* 0x9BDB4A */
 extern ListNode *g_listHead2; /* 0x1D347AC */
 extern ListNode g_listPool2[]; /* 0x1D351C0 */
+extern short g_9bda60; /* 0x9BDA60 */
