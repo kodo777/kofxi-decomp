@@ -67,6 +67,12 @@ def info(addr):
 def read_pct():
     return {int(l.split('\t')[0], 0): float(l.split('\t')[1]) for l in open('config/queue_pct.tsv').read().split('\n') if l.strip()} if os.path.exists('config/queue_pct.tsv') else {}
 def write_pct(P): open('config/queue_pct.tsv', 'w').write(''.join('0x%x\t%s\n' % (a, P[a]) for a in sorted(P)))
+def _usage_error(et, ev, tb):   # a mistyped command line (missing/non-numeric argument) prints the usage and exits 2 instead of dumping a traceback; real bugs keep theirs
+    if et in (IndexError, ValueError) and tb is not None and tb.tb_next is None:
+        sys.stderr.write('usage error: %s: %s\n\n%s\n' % (et.__name__, ev, __doc__)); sys.exit(2)
+    sys.__excepthook__(et, ev, tb)
+sys.excepthook = _usage_error
+if len(sys.argv) < 2 or sys.argv[1] in ('-h', '--help', 'help'): print(__doc__); sys.exit(0)
 cmd = sys.argv[1] if len(sys.argv) > 1 else ''
 if cmd == 'next':
     L, R = rows()
