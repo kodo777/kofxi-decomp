@@ -1,7 +1,10 @@
-/* NON-MATCHING best attempt: best 94.3%: same size, only regalloc differs (saved base lands in a2 not a1, const 8 in a1 not a2; lui/addiu order at loop setup). Tried local decl orders, (long) cast for dsll32/dsra32 sign-extend, base var placement. */
+/* NON-MATCHING best attempt: best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. */
 #include "symbols.h"
 
 /* FUN_00308520 0x308520, 336 bytes */
+/* 94.7%: regalloc matches; only i=0 / %lo(q) scheduling at both loop setups differs.
+ * Full [i] indexing (85.7%) fixed that ordering but broke t's pointer increment:
+ * next try pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. */
 void FUN_00308520(int *p)
 {
     unsigned i;
@@ -9,10 +12,8 @@ void FUN_00308520(int *p)
     unsigned char *t;
     int *q;
     int *r;
-    int base = 0;
 
     while (a & 0xf) a++;
-    base = a;
     g_1d33ba0 = a;
     t = (unsigned char *)(long)a;
     a += 32;
@@ -29,7 +30,7 @@ void FUN_00308520(int *p)
         }
         t++; q++; r++;
     }
-    t = (unsigned char *)(long)base;
+    t = (unsigned char *)(long)g_1d33ba0;
     q = g_1d33b20;
     for (i = 0; i < 32; i++) {
         if (*t) {
