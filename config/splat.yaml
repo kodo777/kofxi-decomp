@@ -1066,6 +1066,7 @@ segments:
       - [0x2295C0, asm, game_3294c0]   # game
       - [0x229770, c, scene8_init]   # game
       - [0x229860, asm, game_329760]   # game
+      - [0x22A0C0, c, fun_00329fc0]   # game
       - [0x22A0F0, c, fun_00329ff0]   # game
       - [0x22A110, c, fun_0032a010]   # game
       - [0x22A130, c, fun_0032a030]   # game
