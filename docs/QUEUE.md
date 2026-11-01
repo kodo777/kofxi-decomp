@@ -749,7 +749,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 738 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
 | 739 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | parked | parked after batch 20261102-004500 / batch note: best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
 | 740 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | failed | best 97.1%: only reg alloc differs (target keeps 0x200000 in at, sum in v1; ours uses v1/a0). Tried + order, += , unsigned cast, register const local |
-| 741 | 0x1a4b80 | FUN_001a4b80 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | todo |  |
+| 741 | 0x1a4b80 | heap_allocFirstFit64 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4b80.c |
 | 742 | 0x152b10 | FUN_00152b10 | 336 | scene-d3 | calls1 | 00152ae0 | todo |  |
 | 743 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | todo |  |
 | 744 | 0x301ac0 | FUN_00301ac0 | 32 | scene-d3 | - |  | todo |  |

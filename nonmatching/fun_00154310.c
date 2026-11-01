@@ -22,7 +22,7 @@ void FUN_00154310(int arg)
     g_92f348 = 0;
     g_9bd9c8 = 0;
     FUN_001297c8(buf, s_3dd148, arg, y);
-    h = FUN_001a4b80(0x380000);
+    h = heap_allocFirstFit64(0x380000);
     g_1d31e50 = h;
     FUN_001a3db0(buf, h);
     FUN_00309710();
