@@ -249,6 +249,7 @@ void FUN_00152b10(void);
 void FUN_001297c8();
 int FUN_001a4b80(int a);
 void FUN_001a3db0(void *a, int b);
+void FUN_00309630(void);              /* 0x309630 */
 void FUN_00309710(void);
 extern unsigned char  g_9cb26b;       /* 0x9CB26B */
 extern int            g_35e0e0[];     /* 0x35E0E0 */
