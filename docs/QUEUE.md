@@ -573,7 +573,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 562 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
 | 563 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
 | 564 | 0x1a0e50 | FUN_001a0e50 | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
-| 565 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | todo |  |
+| 565 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
 | 566 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | todo |  |
 | 567 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | todo |  |
 | 568 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | todo |  |
