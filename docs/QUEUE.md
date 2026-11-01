@@ -636,7 +636,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 625 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 79.8%: GS quad-packet writer (3 args, sibling of 0x20b020/0x20b3f0); ours 984 vs 1004 bytes, target hoists a0*16+27648 into s0 and x/w<<8+8 early, regalloc uses t-regs vs our a4-a7; tried unsigned shift, hoisted locals (no change) |
 | 626 | 0x3221b0 | FUN_003221b0 | 1072 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 20.5%: prologue stores match, but CW never unrolls the copy loop x8 (with signed-overflow trip check) as the target does; tried for/while/do-while, index vs pointer, start param vs local i |
 | 627 | 0x160790 | FUN_00160790 | 1168 | leaf | - |  | matched | src/fun_00160790.c |
-| 628 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | todo |  |
+| 628 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | failed | best 65.6%: 8x unrolled push loop (24-byte entries at 0x1dcd810, counter g_1dcf010) unrolls, but ours spills 4 quads vs 2 (stack 272 vs 176) and g_1dcf010 is short (lh) vs target lhu/andi; tried u16 local counter (56.6%), explicit +1 (60.5%) |
 | 629 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | todo |  |
 | 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | todo |  |
 | 631 | 0x302410 | FUN_00302410 | 1744 | leaf | - |  | todo |  |
