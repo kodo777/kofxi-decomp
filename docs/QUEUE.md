@@ -570,7 +570,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 559 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
 | 560 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | matched | src/fun_00187a20.c |
 | 561 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | matched | src/fun_001969b0.c |
-| 562 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | failed | best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
+| 562 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
 | 563 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | todo |  |
 | 564 | 0x1a0e50 | FUN_001a0e50 | 320 | leaf | - |  | todo |  |
 | 565 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | todo |  |
