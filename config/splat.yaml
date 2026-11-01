@@ -506,7 +506,7 @@ segments:
       - [0x7E900, c, fun_0017e800]   # game
       - [0x7E910, c, fun_0017e810]   # game
       - [0x7E950, c, fun_0017e850]   # game
-      - [0x7EA40, asm, game_17e940]   # game
+      - [0x7EA40, c, fun_0017e940]   # game
       - [0x7EA80, c, fun_0017e980]   # game
       - [0x7EAC0, asm, game_17e9c0]   # game
       - [0x7F830, c, fun_0017f730]   # game
