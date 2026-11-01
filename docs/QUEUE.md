@@ -747,7 +747,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 736 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | matched | src/fun_001717c0.c |
 | 737 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | matched | src/fun_0019ff00.c |
 | 738 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
-| 739 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | failed | best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
+| 739 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | parked | parked after batch 20261102-004500 / batch note: best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
 | 740 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | todo |  |
 | 741 | 0x1a4b80 | FUN_001a4b80 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | todo |  |
 | 742 | 0x152b10 | FUN_00152b10 | 336 | scene-d3 | calls1 | 00152ae0 | todo |  |
