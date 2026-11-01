@@ -98,7 +98,8 @@ segments:
       - [0x3E2D0, c, fun_0013e1d0]   # game
       - [0x3E300, asm, game_13e200]   # game
       - [0x3E7A0, c, fun_0013e6a0]   # game
-      - [0x3E7C0, asm, game_13e6c0]   # game
+      - [0x3E7C0, c, fun_0013e6c0]   # game
+      - [0x3E7F0, asm, game_13e6f0]   # game
       - [0x3E9B0, c, fun_0013e8b0]   # game
       - [0x3EAA0, asm, game_13e9a0]   # game
       - [0x3F550, c, fun_0013f450]   # game
