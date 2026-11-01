@@ -3,8 +3,8 @@
 # Loops `scripts/batch.sh N`. On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
 # Limits: MAX_RUNTIME seconds (default 36000 = 10 h) and MAX_RESTARTS (default 6). Log: logs/overnight-<stamp>.log.
-# Survives closing the terminal:  systemd-run --user --unit=kofxi-overnight --working-directory="$PWD" scripts/overnight.sh 150
-#   watch:  journalctl --user -u kofxi-overnight -f   or   tail -f logs/overnight-*.log     stop:  systemctl --user stop kofxi-overnight
+# Run it detached with `scripts/nightly.sh start [N]` (make nightly-start): unit kofxi-batch, --collect, explicit PATH, systemd-inhibit.
+#   watch: make nightly-follow | tail -f logs/overnight-*.log     stop: make nightly-stop     state: make nightly-status
 # (without lingering, a user unit ends at logout: run `loginctl enable-linger $USER` once.)
 set -u
 cd "$(dirname "$0")/.." || exit 1

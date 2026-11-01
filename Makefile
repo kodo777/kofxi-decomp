@@ -8,7 +8,7 @@ MAKEFLAGS += -r
 # batch.sh exports BATCH_RUNNING=1 for its own makes; override by hand with BATCH_RUNNING=1 make ...; read-only view: make status
 ifndef BATCH_RUNNING
 ifneq ($(shell [ -f build/batch.lock ] && kill -0 $$(cut -d' ' -f1 build/batch.lock) 2>/dev/null && echo y),)
-ifeq ($(filter status,$(MAKECMDGOALS)),)
+ifeq ($(filter status nightly-%,$(MAKECMDGOALS)),)
 $(error a batch is in progress (build/batch.lock). `make status` is read-only; wait for it to finish or stop it first)
 endif
 endif
@@ -78,6 +78,18 @@ split: build/fp.tsv config/splat.yaml calib/symbols.tsv
 # game-code progress: matched functions/bytes of the ~2,750 game functions (needs build/slps.bin, so it builds first)
 progress: build/slps.bin build/labels.json
 	python3 -I scripts/progress.py --json build/progress.json
+
+# nightly unit (scripts/nightly.sh): usable while a batch runs.  make nightly-start [N=150] | nightly-stop | nightly-follow | nightly-status
+N ?= 150
+nightly-start:
+	@scripts/nightly.sh start $(N)
+nightly-stop:
+	@scripts/nightly.sh stop
+nightly-follow:
+	@scripts/nightly.sh follow
+nightly-status:
+	@scripts/nightly.sh status
+.PHONY: nightly-start nightly-stop nightly-follow nightly-status
 
 # read-only progress (no build, safe during a batch)
 status:

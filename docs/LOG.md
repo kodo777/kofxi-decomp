@@ -288,3 +288,10 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x1a5390 FUN_001a5390: frees the block with the given addr in pool g_9eb8a4[*id] (free=1, merges with a free prev/next, moves the split to a 64-byte boundary); retry matched on attempt 1 with `return;` instead of `break;` in the search loop, which keeps the dead branch-likely copies (97.6% -> 100%).
 - 0x31df90 FUN_0031df90: appends two 0x118-byte entries (id, float, u32 ms = (unsigned)(1000*f)+0x80000000, fn=FUN_0031e0f0) to g_1da4df0, crashing via unaligned store at 0 if idx>=399; matched on attempt 3 using `g_1da29e0++` inline in both index expressions (a local/long index gave 65-76%).
 - 0x12f9c0 FUN_0012f9c0 matched: counter table lookup (u8 [6][11][2] + float [][11]); unsigned args give srl, mul in temp per branch avoids madd.
+
+## 2026-11-01: tooling errors, mwccgap patch, nightly unit
+- Root cause of the dis.py "crashes" (08:51, 09:14, 10:05): the agent called `dis.py --help` / no args; dis.py raised ValueError/IndexError. All three items matched; no failed/parked item was a crash. dis.py and fn.py now print usage and exit 2 (objdump failure -> TOOLING ERROR, exit 3).
+- 14:50 mwccgap exceptions: BrokenPipeError raised inside mwccgap's error report when its output was piped to `head`; reproduced. Fixed in the (untracked) clone, recorded as patches/mwccgap-brokenpipe.patch + PR text, docs/TOOLS.md "Local patches"; batch pre-flight checks it with `git apply --check -R`.
+- 14:55 wibo core dump: a permuter candidate (random mutation) crashed CW; harmless, counted by the permuter as an error.
+- batch.sh: tooling errors come from exit codes of its own steps only (diffkind); guard also counts a non-compiling final attempt.
+- scripts/nightly.sh + make nightly-start/stop/follow/status: unit kofxi-batch (--collect, explicit PATH, systemd-inhibit).
