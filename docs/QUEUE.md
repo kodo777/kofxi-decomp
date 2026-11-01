@@ -568,7 +568,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 557 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | failed | best 99.9%: only 'addu a2,a2,v1' operand order differs (ours addu a2,v1,a2) for slot ptr n*14+g; tried &g->r[n], char* arith, n[g->r], int cast |
 | 558 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | matched | src/fun_0017f730.c |
 | 559 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
-| 560 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | todo |  |
+| 560 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | matched | src/fun_00187a20.c |
 | 561 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | todo |  |
 | 562 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | todo |  |
 | 563 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | todo |  |
