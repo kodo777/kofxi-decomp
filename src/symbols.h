@@ -531,3 +531,5 @@ extern char g_1de4380[];
 extern int g_frameA;  /* 0x1DE4348 */
 extern int g_9bd9c0;  /* 0x9BD9C0 */
 extern void FUN_00343650(int);
+void FUN_0019b810(int a, int b, char *c);  /* 0x19B810 */
+extern char s_3df370[];     /* 0x3DF370 */
