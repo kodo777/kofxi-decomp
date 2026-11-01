@@ -560,7 +560,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 549 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | parked | parked after batch 20261101-143359 / batch note: best ~70%: struct stride 0x18 {float v[2]; volatile u8 n[2]}; 0.01f*(float)n+v gives adda/madd but CW hoists const lui/ori/mtc1 before lbu in target and shares different address calc; tried single/two symbols (0x92f13c vals, 0x92f144 counts), local k, volatile ptr |
 | 550 | 0x153520 | FUN_00153520 | 288 | leaf | - |  | matched | src/fun_00153520.c |
 | 551 | 0x177ba0 | FUN_00177ba0 | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
-| 552 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | todo |  |
+| 552 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | failed | best 98.6%: instruction-identical (288 bytes), only register allocation differs (target uses n32 t0-t3 for off/base/byteoff/ptr, ours a4-a7); tried for/do-while, g_9bdb55 guard, off var recompute, decl order |
 | 553 | 0x3080a0 | FUN_003080a0 | 288 | leaf | - |  | todo |  |
 | 554 | 0x310510 | FUN_00310510 | 288 | leaf | - |  | todo |  |
 | 555 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | todo |  |
