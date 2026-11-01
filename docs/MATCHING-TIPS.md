@@ -62,6 +62,7 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - Two duplicated do-while loops (if/else branches) with swapped ptr/counter registers: use separate locals (`q`,`j`) declared after `p`,`i` for the second loop; a local overlay struct (`SideX`) with `p++` also stopped unrolling (FUN_0033ac10).
 - Constant-trip-count `for` loops get unrolled by CW; to keep the loop as in the original, use `do { ...; i += 6; ...; p += 6; } while (i < 7);` with a separate pointer and counter (FUN_00301fd0).
 - Cases sharing a body must be written as grouped labels (`case 0: case 2: i = 0; break; case 1: case 3: i = 1; break;`): separate cases with identical bodies made CW copy the compare constant (`move t0,v1`) instead of the original's `beql` + `li` delay slots. Indexing through an owner struct (`arg0->slot[idx].x`) instead of a precomputed slot pointer stopped an early `addiu` of the field address (92.2% -> 100%, FUN_001680b0).
+- A body with 3+ grouped labels compiles as `beql` (body's first insn in the delay slot) for the first label compared, then `beq; nop` for the last ones before `b default`. So `beql K1,li 2` followed by `beq K2/K3 -> li 2` means one body `case K3: case K2: case K1: i = 2;`, not two bodies that happen to be equal. Find the pattern in a sibling switch in the same function (98.4% -> 100%, FUN_001a0e50).
 - "if (x) a = K; return a;" with a branch-likely + `li` delay slot: write `if (!x) return a; a = K; return a;` (early return first), 0x14CEF0.
 
 ## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
