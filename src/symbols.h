@@ -521,3 +521,4 @@ extern int g_9bd588;  /* 0x9BD588 */
 extern float g_9bd5a0[];  /* 0x9BD5A0 */
 extern char g_1c0a4c0[];  /* 0x1C0A4C0 */
 extern void FUN_00129f70(char *p, int a);
+extern char g_1de4380[];
