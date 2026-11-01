@@ -605,7 +605,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 594 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |
 | 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | matched | src/fun_00301130.c |
 | 596 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | matched | src/fun_0018b5f0.c |
-| 597 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | todo |  |
+| 597 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | failed | best 97.3%: target has 3 orphan/dead blocks (li 2 / li 14 after unconditional b, extra dsll32 t0) from jump threading; ours 468 vs 480 bytes. Tried else-if chain, goto L15 layout, nested vs && form (worse 94.9%), int b param with signed char casts |
 | 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | todo |  |
 | 599 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | todo |  |
 | 600 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | todo |  |
