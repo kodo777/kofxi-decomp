@@ -510,5 +510,6 @@ extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
 
 struct GsQ { unsigned a, b, c, d; };
 extern struct GsQ * volatile g_1cc2480;  /* 0x1CC2480 packet write pointer */
+extern struct GsQ g_1cc24a0[];  /* 0x1CC24A0 packet buffer */
 extern unsigned short g_92f104, g_92f106;
 extern char *FUN_00152ae0(unsigned char idx);
