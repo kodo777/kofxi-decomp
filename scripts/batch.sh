@@ -56,6 +56,10 @@ if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE '^( M|\?\?) (docs/Q
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 fi
+# tools/mwccgap is an untracked clone; the local patch (patches/mwccgap-brokenpipe.patch) must be applied. Succeeds only if it is.
+if ! git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patch 2>/dev/null; then
+  say "!!!!!! WARNING: tools/mwccgap is missing patches/mwccgap-brokenpipe.patch (reapply: git -C tools/mwccgap apply ../../patches/mwccgap-brokenpipe.patch; see docs/TOOLS.md 'Local patches') !!!!!!"
+fi
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
 if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight, refusing to start"; exit 3; fi
 
@@ -107,8 +111,15 @@ for ((i = 1; i <= N; i++)); do
   if [ "$st" = failed ] && { [ $is_retry = 1 ] || [ "$opus_used" -lt "$OPUS_MAX" ]; }; then
     pct=$(python3 -I scripts/fn.py pct "$addr")   # structured (config/queue_pct.tsv, written by fn.py fail), not parsed from the note text
     unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
-    kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>/dev/null)
-    if [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
+    kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>>"$SUMMARY"); krc=$?
+    if [ $krc -ne 0 ]; then   # our own step failed (exit code, not the agent's transcript): a tooling error, not a match miss -> requeue, do not park
+      say "    TOOLING ERROR: diffkind exited $krc on $addr; item requeued, not parked"
+      python3 -I scripts/fn.py requeue "$addr" | tee -a "$SUMMARY"
+      git add docs/QUEUE.md && git commit -q -m "queue: requeue $addr after a diffkind tooling error
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+      st=tooling
+    elif [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
       # register-only difference at >= PERM_MIN%: the permuter is the right tool, not Opus (queue worker: scripts/permute_all.sh)
       perm_routed=$((perm_routed + 1)); routed=1
       say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
@@ -145,11 +156,21 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
     [ "$model" = "$OPUS_MODEL" ] && opus_matched=$((opus_matched + 1))
   else
     failed=$((failed + 1))
-    # infrastructure-like miss: nothing was recorded (no best %, or 0%), or the item log is empty. A real attempt that parks at 40% is not one.
+    # infrastructure-like miss, judged by our own steps and the recorded result, never by the agent's transcript:
+    #   tooling error above (diffkind exit code), no attempt recorded (no best % / 0%), empty item log, or the final saved attempt does not compile
+    #   (diffkind prints `error` for it). A real attempt that parks at 40% is not one.
     ipct=$(python3 -I scripts/fn.py pct "$addr"); ilog=logs/$STAMP-$addr.txt; [ $is_retry = 1 ] && ilog=logs/$STAMP-$addr-opus.txt
-    if [ -z "$ipct" ] || awk -v p="$ipct" 'BEGIN{exit !(p+0 <= 0)}' || [ ! -s "$ilog" ]; then fails=$((fails + 1)); say "    infrastructure-like miss ($fails/$INFRA_MAX): best=${ipct:-none}"; else fails=0; fi
+    why=""
+    if [ "$st" = tooling ]; then why="tooling error"
+    elif [ -z "$ipct" ] || awk -v p="$ipct" 'BEGIN{exit !(p+0 <= 0)}'; then why="no attempt recorded (best=${ipct:-none})"
+    elif [ ! -s "$ilog" ]; then why="empty item log"
+    elif [ -f "nonmatching/$(python3 -I scripts/fn.py unitof "$addr").c" ]; then
+      fk=$(python3 -I scripts/diffkind.py "$(python3 -I scripts/fn.py unitof "$addr")" "$addr" "$(python3 -I scripts/fn.py size "$addr")" 2>>"$SUMMARY"); frc=$?
+      if [ $frc -ne 0 ]; then why="tooling error (diffkind exit $frc)"; elif [ "$fk" = error ]; then why="final saved attempt does not compile"; fi
+    fi
+    if [ -n "$why" ]; then fails=$((fails + 1)); say "    infrastructure-like miss ($fails/$INFRA_MAX): $why"; else fails=0; fi
   fi
-  if [ $fails -ge "$INFRA_MAX" ]; then reason="$INFRA_MAX consecutive infrastructure-like misses (no result recorded)"; code=6; break; fi
+  if [ $fails -ge "$INFRA_MAX" ]; then reason="$INFRA_MAX consecutive infrastructure-like misses (tooling error, no attempt, or non-compiling final attempt)"; code=6; break; fi
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
