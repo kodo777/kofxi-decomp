@@ -89,6 +89,8 @@ segments:
       - [0x3BA10, asm, game_13b910]   # game
       - [0x3BD90, c, fun_0013bc90]   # game
       - [0x3BDF0, asm, game_13bcf0]   # game
+      - [0x3C850, c, fun_0013c750]   # game
+      - [0x3C890, asm, game_13c790]   # game
       - [0x3D5C0, c, fun_0013d4c0]   # game
       - [0x3D610, c, fun_0013d510]   # game
       - [0x3D640, asm, game_13d540]   # game
