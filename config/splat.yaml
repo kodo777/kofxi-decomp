@@ -762,7 +762,8 @@ segments:
       - [0x10EE90, asm, lib_20ed90]
       - [0x1FDF60, asm, game_2fde60]   # game
       - [0x201210, c, fun_00301110]   # game
-      - [0x201230, asm, game_301130]   # game
+      - [0x201230, c, fun_00301130]   # game
+      - [0x2013F0, asm, game_3012f0]   # game
       - [0x2016B0, c, fun_003015b0]   # game
       - [0x201700, asm, game_301600]   # game
       - [0x2020D0, c, fun_00301fd0]   # game

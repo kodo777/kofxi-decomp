@@ -603,7 +603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 592 | 0x3414a0 | FUN_003414a0 | 416 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) |
 | 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
 | 594 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |
-| 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | todo |  |
+| 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | matched | src/fun_00301130.c |
 | 596 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | todo |  |
 | 597 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | todo |  |
 | 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | todo |  |
