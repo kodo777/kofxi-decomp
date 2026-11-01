@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 97.2%: loop matches (fillFloatRamp pattern); tail of 29 per-address float copies differs only in lui/a0-a2 register choice and load/store schedule; tried temps, no temps, reordering, struct array (92.4%) */
 #include "symbols.h"
 
 typedef struct { int a[4]; float f; int pad; } Ent3231a0;
@@ -15,7 +14,6 @@ void FUN_003231a0(unsigned short lo, unsigned short hi, float a, float b)
 {
     int i;
     int k = 0;
-    float t0, t1, t2;
     for (i = lo; i <= hi; i++, k++) {
         g_1dc9410[i].f = a + b * (float)k;
     }
@@ -29,13 +27,10 @@ void FUN_003231a0(unsigned short lo, unsigned short hi, float a, float b)
     g_1dc9960 = g_1dc9870;
     g_1dc9978 = g_1dc9888;
     g_1dc9990 = g_1dc98a0;
-    t2 = g_1dc99a8;
-    g_1dc9618 = t2;
-    t1 = g_1dc99c0;
-    g_1dc9630 = t1;
-    t0 = g_1dc99d8;
-    g_1dc9750 = t1;
-    g_1dc9738 = t2;
-    g_1dc9648 = t0;
-    g_1dc9768 = t0;
+    g_1dc9618 = g_1dc99a8;
+    g_1dc9630 = g_1dc99c0;
+    g_1dc9648 = g_1dc99d8;
+    g_1dc9738 = g_1dc9618;
+    g_1dc9750 = g_1dc9630;
+    g_1dc9768 = g_1dc9648;
 }
