@@ -621,7 +621,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 610 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | matched | src/fun_00307390.c |
 | 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals |
 | 612 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 41.9%: GS packet writer (reloads g_1d4d950 per store); ours hoists constants and spills (0x150 frame vs 0xb0); a2 shift chain is srl1/srl2/srl6 in target, folds to srl9 in ours; tried volatile ptr, temps, volatile Q/W |
-| 613 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | todo |  |
+| 613 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
 | 614 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | todo |  |
 | 615 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | todo |  |
 | 616 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | todo |  |
