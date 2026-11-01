@@ -487,3 +487,4 @@ extern unsigned int  g_9e9478;   /* 0x9E9478 */
 extern short g_366408[]; /* 0x366408 */
 extern short g_366418[]; /* 0x366418 */
 extern short g_366428[]; /* 0x366428 */
+extern unsigned char g_9cb280;     /* 0x9CB280 */
