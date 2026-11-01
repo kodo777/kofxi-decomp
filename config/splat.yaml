@@ -139,7 +139,7 @@ segments:
       - [0x4CC20, c, fun_0014cb20]   # game
       - [0x4CC80, c, fun_0014cb80]   # game
       - [0x4CD60, c, fun_0014cc60]   # game
-      - [0x4CDB0, asm, game_14ccb0]   # game
+      - [0x4CDB0, c, fun_0014ccb0]   # game
       - [0x4CF20, c, fun_0014ce20]   # game
       - [0x4CFF0, c, fun_0014cef0]   # game
       - [0x4D030, asm, game_14cf30]   # game
