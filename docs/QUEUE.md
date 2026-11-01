@@ -624,7 +624,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 613 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
 | 614 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | matched | src/fun_001873f0.c |
 | 615 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | matched | src/fun_00307c60.c |
-| 616 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | failed | best 94.7%: 4 bytes over; operand load/register order in g_9bea22/g_9bea26 or-chains (case b==2/3, lui order) and an extra andi before final and-with-c; tried int param, a as accumulator, if-chains vs switch, operand swaps, ushort casts |
+| 616 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | todo | retry: best 94.7%: 4 bytes over; operand load/register order in g_9bea22/g_9bea26 or-chains (case b==2/3, lui order) and an extra andi before final and-with-c; tried int param, a as accumulator, if-chains vs switch, operand swaps, ushort casts |
 | 617 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | todo |  |
 | 618 | 0x161a40 | FUN_00161a40 | 768 | leaf | - |  | todo |  |
 | 619 | 0x341190 | FUN_00341190 | 784 | leaf | - |  | todo |  |
