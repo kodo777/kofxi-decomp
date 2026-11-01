@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.3%: target has 3 orphan/dead blocks (li 2 / li 14 after unconditional b, extra dsll32 t0) from jump threading; ours 468 vs 480 bytes. Tried else-if chain, goto L15 layout, nested vs && form (worse 94.9%), int b param with signed char casts */
+/* NON-MATCHING best attempt: best 97.3%: retry2 - still 3 dead branch-likely copies (li 2/li 14/dsll32 t0 after b end) and slti at vs a0/v1 at a>=2 and n>=5. Tried flipped compares (2<=a, 5<=n: no change), reusing short param a for a/4 clamp (90.4%, a stays in a0), int a0 param + short local reused (97.3%, same diffs). Untried: goto/label single-exit layout instead of returns, do{}while(0)+break */
 #include "symbols.h"
 
 typedef struct {
@@ -13,10 +13,12 @@ typedef struct {
 extern E9be8c0b g_9be8c0[];
 
 /* FUN_001a3240 0x1A3240, 480 bytes */
-void FUN_001a3240(short a, int b)
+void FUN_001a3240(int a0, int b)
 {
-    short n;
+    short a;
     E9be8c0b *p;
+
+    a = a0;
 
     if (a < 0) return;
     if ((g_sceneId & 0xFF00) == 0x100) return;
@@ -40,12 +42,12 @@ void FUN_001a3240(short a, int b)
     }
     p = &g_9be8c0[(signed char)b];
     if (g_9cb258[(signed char)b * 9] != 0 && a >= 2) {
-        n = a / 4;
-        if (n >= 5) n = 4;
-        if (p->f12 < g_366408[n]) {
-            p->f12 = g_366408[n];
-            p->f14 = g_366418[n];
-            p->f1C = g_366428[n];
+        a = a / 4;
+        if (a >= 5) a = 4;
+        if (p->f12 < g_366408[a]) {
+            p->f12 = g_366408[a];
+            p->f14 = g_366418[a];
+            p->f1C = g_366428[a];
         }
     }
 }
