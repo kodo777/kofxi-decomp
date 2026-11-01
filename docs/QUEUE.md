@@ -625,7 +625,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 614 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | matched | src/fun_001873f0.c |
 | 615 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | matched | src/fun_00307c60.c |
 | 616 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 99.4%: or-chains fixed with accumulator form (r = x; r /= y & 0xF0; ...). Only diff: r &= c (int c) emits andi v1,a2,0xffff before and (target: and v0,v0,a2; andi). Tried: return r & c (98.9%), unsigned short c (andi before beqz instead, 99.4%). Next: r as int local / (unsigned short)(r & c) cast / c as unsigned int |
-| 617 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | failed | best 90.2%: register allocation differs (target w/h in t1/t0, x0/y0 in t3/t2; ours a7/a6,a5/a4); target bounds checks compile to bgezl+b exit chain, ours simple bltz; tried hoisting w/h locals, xw/yh precomputed, && form, nested ifs |
+| 617 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | todo | retry: best 90.2%: register allocation differs (target w/h in t1/t0, x0/y0 in t3/t2; ours a7/a6,a5/a4); target bounds checks compile to bgezl+b exit chain, ours simple bltz; tried hoisting w/h locals, xw/yh precomputed, && form, nested ifs |
 | 618 | 0x161a40 | FUN_00161a40 | 768 | leaf | - |  | todo |  |
 | 619 | 0x341190 | FUN_00341190 | 784 | leaf | - |  | todo |  |
 | 620 | 0x3231a0 | FUN_003231a0 | 848 | leaf | fpu |  | todo |  |
