@@ -470,3 +470,5 @@ typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 s
 extern S92f144 g_92f144[]; /* 0x92F144 */
 extern unsigned char g_92ef50; /* 0x92EF50 */
 extern short g_9bdb4a; /* 0x9BDB4A */
+extern ListNode *g_listHead2; /* 0x1D347AC */
+extern ListNode g_listPool2[]; /* 0x1D351C0 */
