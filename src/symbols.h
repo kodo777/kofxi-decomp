@@ -384,8 +384,10 @@ extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
 extern short g_1d11530; /* 0x1D11530 */
 extern unsigned char g_1d11d48;     /* 0x1D11D48 */
 extern int g_1da29e0; /* 0x1DA29E0 */
-typedef struct { char pad[0x110]; int a; void (*fn)(void); char pad2[0x4]; } Ent1da;
+typedef struct { char pad[0x110]; int a; void (*fn)(void *); } Ent1da;
 extern Ent1da g_1da4df0[400]; /* 0x1DA4DF0 */
+extern int g_1da29e8; /* 0x1DA29E8 */
+extern Ent1da *g_1da47b0[400]; /* 0x1DA47B0 */
 extern void FUN_003079b0(void); /* 0x3079B0 */
 extern int (*g_checkTable[12])(int, int); /* 0x362CA0 */
 extern int g_9b9e00; /* 0x9B9E00 */
