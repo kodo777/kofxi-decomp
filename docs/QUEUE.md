@@ -640,7 +640,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 629 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) |
 | 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | matched | src/fun_001601c0.c |
 | 631 | 0x302410 | FUN_00302410 | 1744 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 85.0%: GS packet builder via volatile ptr g_1cc2480 (struct GsQ); structure matches but regalloc differs (target uses 1 s-reg, hoists all lui g_1cc2480 per quad; ours uses s0-s2, +8 bytes). Tried macro SEG1/2/3, OR order of head constant, local decl order |
-| 632 | 0x30c780 | FUN_0030c780 | 2864 | leaf | fpu |  | todo |  |
+| 632 | 0x30c780 | FUN_0030c780 | 2864 | leaf | fpu |  | failed | best 99.9%: only prologue load order/regs differ (idx should be a1, dst v1, tbl t1 loaded before src); tried local decl order, tbl local, n-first, n/idx reuse |
 | 633 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 634 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
 | 635 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
