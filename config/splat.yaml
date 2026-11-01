@@ -803,7 +803,7 @@ segments:
       - [0x10A520, c, fun_0020a420]   # game
       - [0x10A560, asm, game_20a460]   # game
       - [0x10A610, c, fun_0020a510]   # game
-      - [0x10A760, asm, game_20a660]   # game
+      - [0x10A760, c, fun_0020a660]   # game
       - [0x10A780, c, fun_0020a680]   # game
       - [0x10A7F0, asm, game_20a6f0]   # game
       - [0x10C1F0, c, fun_0020c0f0]   # game
