@@ -249,7 +249,7 @@ int FUN_00152b10(void);
 extern short g_92f118;
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);
-void FUN_001a3db0(void *a, int b);
+int FUN_001a3db0(void *a, int b);
 void FUN_00309630(void);              /* 0x309630 */
 void FUN_00309710(void);
 extern unsigned char  g_9cb26b;       /* 0x9CB26B */

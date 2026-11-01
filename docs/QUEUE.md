@@ -751,7 +751,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 740 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | failed | best 97.1%: only reg alloc differs (target keeps 0x200000 in at, sum in v1; ours uses v1/a0). Tried + order, += , unsigned cast, register const local |
 | 741 | 0x1a4b80 | heap_allocFirstFit64 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4b80.c |
 | 742 | 0x152b10 | FUN_00152b10 | 336 | scene-d3 | calls1 | 00152ae0 | parked | parked after batch 20261102-004500 / batch note: best 75.0%: branch layout (if g_92f340<9 call else consts) matches; needs g_92f100/g_92f102 volatile (reloads) but then tail scheduling differs: target loads w(t1)/h(a3) with all luis hoisted, srl not sra, y=0 local with sign-extended +0x20; tried unsigned int/short locals, load order, chained assignment |
-| 743 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | todo |  |
+| 743 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3db0.c |
 | 744 | 0x301ac0 | FUN_00301ac0 | 32 | scene-d3 | - |  | todo |  |
 | 745 | 0x302020 | FUN_00302020 | 128 | scene-d3 | - |  | todo |  |
 | 746 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | todo |  |
