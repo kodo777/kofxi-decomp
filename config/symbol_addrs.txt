@@ -10287,6 +10287,7 @@ g_9bea26 = 0x9BEA26;
 g_9bea2c = 0x9BEA2C;
 g_9bea2e = 0x9BEA2E;
 g_9bea30 = 0x9BEA30;
+g_9bea32 = 0x9BEA32;
 g_9bea38 = 0x9BEA38;
 g_9bea3c = 0x9BEA3C;
 g_9bec50 = 0x9BEC50;
