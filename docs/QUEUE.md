@@ -638,7 +638,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 627 | 0x160790 | FUN_00160790 | 1168 | leaf | - |  | matched | src/fun_00160790.c |
 | 628 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 65.6%: 8x unrolled push loop (24-byte entries at 0x1dcd810, counter g_1dcf010) unrolls, but ours spills 4 quads vs 2 (stack 272 vs 176) and g_1dcf010 is short (lh) vs target lhu/andi; tried u16 local counter (56.6%), explicit +1 (60.5%) |
 | 629 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) |
-| 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | todo |  |
+| 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | matched | src/fun_001601c0.c |
 | 631 | 0x302410 | FUN_00302410 | 1744 | leaf | - |  | todo |  |
 | 632 | 0x30c780 | FUN_0030c780 | 2864 | leaf | fpu |  | todo |  |
 | 633 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
