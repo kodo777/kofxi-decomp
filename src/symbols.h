@@ -134,6 +134,7 @@ extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
 void FUN_0031e7f0(int a, int b, int c);  /* 0x31E7F0 */
 void FUN_00155a10(void);              /* 0x155A10 */
+void FUN_00155ca0(void);              /* 0x155CA0 */
 void FUN_0014cc60(void);              /* 0x14CC60 */
 void FUN_0014d1f0(void);              /* 0x14D1F0 */
 void FUN_00197f80(void);              /* 0x197F80 */
