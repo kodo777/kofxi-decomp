@@ -1,0 +1,20 @@
+diff --git a/mwccgap.py b/mwccgap.py
+index 66eb44a..20ba42d 100755
+--- a/mwccgap.py
++++ b/mwccgap.py
+@@ -78,9 +78,12 @@ def main() -> None:
+             )
+ 
+     except Exception as e:
+-        sys.stderr.write(f"Exception processing {c_file.name}: {e}\n")
+-        sys.stderr.write(traceback.format_exc())
+-        sys.stderr.write("\n")
++        try:
++            sys.stderr.write(f"Exception processing {c_file.name}: {e}\n")
++            sys.stderr.write(traceback.format_exc())
++            sys.stderr.write("\n")
++        except BrokenPipeError:
++            pass  # the reader (e.g. `| head`) went away; still clean up and exit 1
+         # cleanup
+         args.o_file.unlink(missing_ok=True)
+         sys.exit(1)

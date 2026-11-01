@@ -80,3 +80,9 @@ Source list: github.com/decompme/compilers `values.yaml`. Archive sha256 is of t
 - Setup (done once, approved): `git clone https://github.com/simonlindholm/decomp-permuter tools/dl/permuter/src`; `python3 -m venv tools/dl/permuter/venv && tools/dl/permuter/venv/bin/pip install toml pyyaml`. Patched `src/src/objdump.py`: `-m mips:5900` and `mips64-linux-gnu-objdump` first in the list (little-endian R5900). tools/dl is gitignored.
 - `scripts/permute_setup.py FUN_x unit` builds build/permuter/FUN_x (gcc -E base.c, target.o from build/target/, compile.sh = wibo + b198 -O4,p). Verified: base score 275 for FUN_0019ffc0.
 - `scripts/permute_all.sh [hours] [jobs]` runs it over 0019ffc0, 130980, 156070, 1a3f30 (summary in build/permuter/summary.txt). A permuter score of 0 is only a candidate: copy output-*/source.c back into src/ and confirm with fn.py check / objdiff before claiming a match.
+
+## Local patches
+`tools/mwccgap` is a plain clone of https://github.com/mkst/mwccgap.git (gitignored, not a submodule), so edits there are not tracked. Patches live in `patches/` and must be reapplied after a fresh clone or an upstream update.
+- `patches/mwccgap-brokenpipe.patch` (against 147598b): ignore `BrokenPipeError` while reporting a compile failure, so `make 2>&1 | head` no longer produces an unhandled exception (and an abrt crash report). PR text: `patches/mwccgap-brokenpipe.PR.md` (to be opened upstream by the repo owner).
+  - apply: `git -C tools/mwccgap apply ../../patches/mwccgap-brokenpipe.patch`
+  - check it is applied: `git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patch` (succeeds only if applied). `scripts/batch.sh` pre-flight runs this check and warns loudly if it fails.
