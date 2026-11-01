@@ -290,7 +290,7 @@ extern int g_1c0a068; /* 0x1C0A068 */
 extern int g_1c0a488; /* 0x1C0A488 */
 extern int g_1c0a480; /* 0x1C0A480 */
 extern void *g_1d11dc0;          /* 0x1D11DC0 */
-extern short g_1d11db0;           /* 0x1D11DB0 */
+extern unsigned short g_1d11db0;          /* 0x1D11DB0 */
 extern char g_700000d0[];         /* 0x700000D0 */
 extern int g_3c07e0[];                /* 0x3C07E0 */
 extern char *g_1d4d950;           /* 0x1D4D950 */
