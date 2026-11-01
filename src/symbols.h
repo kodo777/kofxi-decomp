@@ -537,3 +537,7 @@ void FUN_0019b810(int a, int b, char *c);  /* 0x19B810 */
 extern char s_3df370[];     /* 0x3DF370 */
 extern int g_411de0;  /* 0x411DE0 */
 extern int FUN_0032c8b0(int, int);  /* 0x32C8B0 */
+extern void FUN_00163d80(void *);  /* 0x163D80 */
+extern char g_9b47d8[];  /* 0x9B47D8 */
+extern char g_9b47c8;  /* 0x9B47C8 */
+extern char g_9b47b8;  /* 0x9B47B8 */

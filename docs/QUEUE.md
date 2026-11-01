@@ -908,7 +908,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 897 | 0x162030 | FUN_00162030 | 64 | rest | calls1 | 00161e80 | matched | src/fun_00162030.c |
 | 898 | 0x163bd0 | FUN_00163bd0 | 64 | rest | calls2 | scene_change 001a0c00 | matched | src/fun_00163bd0.c |
 | 899 | 0x163c10 | FUN_00163c10 | 64 | rest | calls3 | 0014d1f0 00155a10 00155dc0 | matched | src/fun_00163c10.c |
-| 900 | 0x163e00 | FUN_00163e00 | 64 | rest | calls1 | 00163d80 | todo |  |
+| 900 | 0x163e00 | FUN_00163e00 | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
 | 901 | 0x163e40 | FUN_00163e40 | 64 | rest | calls1 | crash_unalignedStore | todo |  |
 | 902 | 0x167220 | FUN_00167220 | 64 | rest | calls2 | 00167260 00171ab0 | todo |  |
 | 903 | 0x1677c0 | FUN_001677c0 | 64 | rest | calls1 | 00164c60 | todo |  |
