@@ -566,7 +566,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 555 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
 | 556 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | matched | src/fun_00342d30.c |
 | 557 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | failed | best 99.9%: only 'addu a2,a2,v1' operand order differs (ours addu a2,v1,a2) for slot ptr n*14+g; tried &g->r[n], char* arith, n[g->r], int cast |
-| 558 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | todo |  |
+| 558 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | failed | best 97.3%: only loop1 delay slot differs (ours nop, target fills with p++); reg names a4-a6 vs t0-t2 cosmetic. Tried array vs pointer walk, separate q, init/increment order, unsigned char return |
 | 559 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | todo |  |
 | 560 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | todo |  |
 | 561 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | todo |  |
