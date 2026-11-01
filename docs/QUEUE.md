@@ -584,7 +584,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 573 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
 | 574 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 575 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
-| 576 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | failed | best 90.8%: structure and sizes match (344 bytes); only register allocation differs (target keeps signed-char v in a1 extended in place between the 0xc and 0x30 masks, ours copies to a3 and shifts k/side regs). Tried int/unsigned id, nested vs chain if, int v0 param copy, local k decl |
+| 576 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | todo | retry: best 90.8%: structure and sizes match (344 bytes); only register allocation differs (target keeps signed-char v in a1 extended in place between the 0xc and 0x30 masks, ours copies to a3 and shifts k/side regs). Tried int/unsigned id, nested vs chain if, int v0 param copy, local k decl |
 | 577 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | todo |  |
 | 578 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | todo |  |
 | 579 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | todo |  |
