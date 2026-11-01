@@ -616,7 +616,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 605 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
 | 606 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | failed | best 99.6%: only inner bubble-sort loop counter j and pointer registers swapped (target j=t2, ptr=t3; ours j=t3, ptr=t2). Tried decl order of swapped/i/j, explicit pointer p++ (worse 98.2%), hoisted n1=g_1da29e0-1 (fixed size), compare operand order |
 | 607 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
-| 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | todo |  |
+| 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | failed | best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
 | 609 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | todo |  |
 | 610 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | todo |  |
 | 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | todo |  |

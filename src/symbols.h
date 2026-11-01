@@ -498,3 +498,5 @@ extern unsigned short g_39a870; /* 0x39A870 */
 extern unsigned short g_39a872; /* 0x39A872 */
 extern unsigned short g_39a874; /* 0x39A874 */
 extern unsigned short g_39a876; /* 0x39A876 */
+extern unsigned char g_9bb820[];      /* 0x9BB820 */
+extern unsigned char g_9bb828[];      /* 0x9BB828 */
