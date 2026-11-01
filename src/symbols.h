@@ -96,6 +96,7 @@ extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
 void FUN_00301ac0(int a);
 void FUN_00302020(void);
+void FUN_00323890(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (FUN_00155a10) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
