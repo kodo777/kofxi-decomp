@@ -343,6 +343,7 @@ segments:
       - [0x70B90, asm, game_170a90]   # game
       - [0x70C20, c, scene_cntdemob]   # game
       - [0x70D20, asm, game_170c20]   # game
+      - [0x71890, c, fun_00171790]   # game
       - [0x718C0, c, fun_001717c0]   # game
       - [0x718D0, c, fun_001717d0]   # game
       - [0x71910, asm, game_171810]   # game
