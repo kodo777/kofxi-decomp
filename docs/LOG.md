@@ -304,3 +304,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x160790 FUN_00160790 (retry, unit of 7 funcs): 98.4% -> 100% in 1 check. Case 2 clamp: `c = p->s6; p->s6 = c + p->sA;` hoisted the sh and used bnezl; writing `p->s6 += p->sA;` (as in case 3) plus `if (e > 255)` let CW sink the sh into the bnez delay slot.
 - 0x30C780 FUN_0030c780 (retry): 99.9% -> 100% in 1 check. Prologue regs fixed by dropping the `idx = obj[44]` local and writing `scale = ((float *)a[12])[obj[44]];` first, before dst/src/n.
 - FUN_0013b360 (0x13B360) matched: reads next byte from 47-byte buffer g_415bc0 (index g_415bf0), skipping 0xFF, refilling via FUN_0013b290. Needed (unsigned) cast for sltiu and p=base; p+=idx for reg order.
+- 0x14AC40 FUN_0014ac40: call + inline asm sync/ei matched with __asm__ __volatile__
