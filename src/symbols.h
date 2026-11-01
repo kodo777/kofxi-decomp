@@ -464,3 +464,7 @@ extern unsigned char g_1dde85f;
 extern unsigned char g_9cb270;       /* 0x9CB270 */
 extern unsigned char g_92f35a; /* 0x92F35A = g_settings+2 */
 extern unsigned char g_9bdb55[]; /* 0x9BDB55 = g_sides+5, 0x248 stride */
+typedef struct { float v[2]; volatile unsigned char n[2]; char pad[14]; } S92f13c; /* 0x18 stride */
+extern S92f13c g_92f13c[]; /* 0x92F13C */
+typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 stride */
+extern S92f144 g_92f144[]; /* 0x92F144 */
