@@ -296,4 +296,5 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - batch.sh: tooling errors come from exit codes of its own steps only (diffkind); guard also counts a non-compiling final attempt.
 - scripts/nightly.sh + make nightly-start/stop/follow/status: unit kofxi-batch (--collect, explicit PATH, systemd-inhibit).
 - 0x18A2F0 sides_getB06Mask: OR of (g_sides[i].b06 & 1) << i over g_9bdaa0 sides; plain for loop matched first try (CW unrolls x8).
+- 0x1873F0 FUN_001873f0: `(m == 8 || m == 7) && ...` made CW fold to a range check (sltiu); early `if (m != 8 && m != 7) return;` gives the target's two compares. Tail (4 copies) is a macro with `if (x <= 0) {stores} else {x--}` order.
 - 0x339FF0 FUN_00339ff0: jump-table switch (12 entries, rodata 0x404DC0-0x404DF0) over g_9cb241 with one-case/multi-case inner switches; empty `case 0: case 11:` needed so the table range is 0..11 (sltiu 12).
