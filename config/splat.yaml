@@ -807,6 +807,7 @@ segments:
       - [0x207730, asm, game_307630]   # game
       - [0x207900, c, fun_00307800]   # game
       - [0x207970, asm, game_307870]   # game
+      - [0x207D60, c, fun_00307c60]   # game
       - [0x208020, c, fun_00307f20]   # game
       - [0x2080C0, asm, game_307fc0]   # game
       - [0x2081A0, c, fun_003080a0]   # game
