@@ -554,7 +554,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
 | 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | failed | best 97.1%: instruction sequence identical, only register allocation differs (ours d=a2, base=a3 vs target base=a2, d=t1, lim=t0, sid=t2). Tried: hoisting side[3] load, unsigned sid, decl order of d, moving d load after side calc (worse 94.9%). |
-| 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | todo |  |
+| 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | failed | best 92.1%: do-while with volatile count ptr; remaining: 'move a2,zero' not in blez delay slot and missing nop after n++ pad; for-loop form hoists/duplicates the count lbu |
 | 547 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | todo |  |
 | 548 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | todo |  |
 | 549 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | todo |  |
