@@ -577,7 +577,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 566 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
 | 567 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
 | 568 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
-| 569 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | failed | best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. |
+| 569 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. |
 | 570 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | todo |  |
 | 571 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | todo |  |
 | 572 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | todo |  |
