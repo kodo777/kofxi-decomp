@@ -617,7 +617,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 606 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | failed | best 99.6%: only inner bubble-sort loop counter j and pointer registers swapped (target j=t2, ptr=t3; ours j=t3, ptr=t2). Tried decl order of swapped/i/j, explicit pointer p++ (worse 98.2%), hoisted n1=g_1da29e0-1 (fixed size), compare operand order |
 | 607 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
 | 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
-| 609 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | failed | best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
+| 609 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
 | 610 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | todo |  |
 | 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | todo |  |
 | 612 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | todo |  |
