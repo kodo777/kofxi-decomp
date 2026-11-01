@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.2%: jtbl rodata 0x403260-0x403290 + D_ extern address symbols work and build; remaining: original keeps &D_0105E880 in s1 in case 12 (frame 0x50, sq s1) while CW rematerializes the address (frame 0x40); local char* p assigned after sprintf, (char*)0x105e880 (94.2%), p=D+0 did not force s1; case 1 also has different a0/a1/a2 allocation for g_3d1870 index */
+/* NON-MATCHING best attempt: best 96.2%: only case 12 differs: original keeps &D_0105E880 in s1 (frame 0x50) and computes p+0x20400 as lui/ori/addu, CW folds the constant address everywhere. Also tried (retry 2): struct-pointer form p=&struct, p->a/p->b (96.2%), static inline helper taking char *p as parameter (96.2%); both still constant-propagated. Untried: volatile/opaque source for p, -O pragma around function */
 #include "symbols.h"
 
 extern void FUN_001a3f30(char *name, char *dst, int size);
@@ -9,6 +9,19 @@ extern void FUN_00127120(char *a, char *b, int c);
 
 extern char D_00D6D880[], D_00E2D880[], D_01CCF500[], D_01CEF900[];
 extern char D_01011480[], D_00F90480[], D_0105E880[];
+
+static inline void load12a(char *buf, char *p)
+{
+    FUN_001a3f30(buf, p, 0xa5000);
+    FUN_003019d0(2, p);
+    FUN_003019d0(3, p + 0x20400);
+}
+
+static inline void load12b(char *buf, char *p)
+{
+    FUN_001a3f30(buf, p, 0x42000);
+    FUN_00127120(D_00F90480, p, 0x40800);
+}
 extern unsigned char D_01CB0C7C;
 
 /* FUN_00301ae0 0x301AE0, 1264 bytes */
@@ -103,19 +116,12 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
         break;
     case 12:
         if (a == 2) {
-            char *p;
             FUN_001297c8(buf, s_4031e0, a + 4);
-            p = D_0105E880 + 0;
-            FUN_001a3f30(buf, p, 0xa5000);
-            FUN_003019d0(2, p);
-            FUN_003019d0(3, p + 0x20400);
+            load12a(buf, D_0105E880);
             D_01CB0C7C = a;
         } else {
-            char *p;
             FUN_001297c8(buf, s_4031e0, a + 4);
-            p = D_0105E880 + 0;
-            FUN_001a3f30(buf, p, 0x42000);
-            FUN_00127120(D_00F90480, p, 0x40800);
+            load12b(buf, D_0105E880);
             D_01CB0C7C = a;
         }
         break;
