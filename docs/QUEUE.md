@@ -635,7 +635,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 624 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 86.7%: 13-arg GS quad-packet writer (sibling of 0x20b020); ours uses 8 s-regs vs 7 in target, prologue lui/const scheduling differs; tried local pointer for first block, hoisting flag load, reusing 0x20b020 shape |
 | 625 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 79.8%: GS quad-packet writer (3 args, sibling of 0x20b020/0x20b3f0); ours 984 vs 1004 bytes, target hoists a0*16+27648 into s0 and x/w<<8+8 early, regalloc uses t-regs vs our a4-a7; tried unsigned shift, hoisted locals (no change) |
 | 626 | 0x3221b0 | FUN_003221b0 | 1072 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 20.5%: prologue stores match, but CW never unrolls the copy loop x8 (with signed-overflow trip check) as the target does; tried for/while/do-while, index vs pointer, start param vs local i |
-| 627 | 0x160790 | FUN_00160790 | 1168 | leaf | - |  | todo |  |
+| 627 | 0x160790 | FUN_00160790 | 1168 | leaf | - |  | failed | best 98.4%: case 2 clamp: target puts sh s6 in bnez delay slot with slti at, ours hoists sh and uses bnezl (+4 bytes). The 5 small helper fns (0x1609D0-0x160BB0) match 100% via switch(case1 first) + int/short locals loaded at top |
 | 628 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | todo |  |
 | 629 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | todo |  |
 | 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | todo |  |
