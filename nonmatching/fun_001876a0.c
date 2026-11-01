@@ -1,14 +1,14 @@
-/* NON-MATCHING best attempt: best 92.7%: logic and instruction count match, only register allocation differs (target v=a1, a=a2, t=t2, side=t0; ours uses v1/a2/a6/a4). Tried local decl orders, unsigned v/t, int d, else/if order */
+/* NON-MATCHING best attempt: best 92.7%: only register allocation differs (0x10000 const hoisted to a1 vs v1). Retry also tried: named mask local k, merged ||-condition (87%), reversed decl order, int v (91%) */
 #include "symbols.h"
 
 /* FUN_001876a0 0x1876A0, 256 bytes */
 void FUN_001876a0(char *p)
 {
-    unsigned v;
-    unsigned t;
-    char *side;
-    short *m;
     short *a;
+    short *m;
+    char *side;
+    unsigned t;
+    int v;
 
     if (g_1d4d918 & 0x10100) return;
     if (*(unsigned char *)(p + 0x4f0) & 0x80) return;
