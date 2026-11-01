@@ -806,6 +806,8 @@ segments:
       - [0x10D950, c, fun_0020d850]   # game
       - [0x10DA10, c, fun_0020d910]   # game
       - [0x10DA50, asm, game_20d950]   # game
+      - [0x10ECA0, c, fun_0020eba0]   # game
+      - [0x10ECB0, asm, game_20ebb0]   # game
       - [0x10EE90, asm, lib_20ed90]
       - [0x1FDF60, asm, game_2fde60]   # game
       - [0x201210, c, fun_00301110]   # game
