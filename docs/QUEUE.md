@@ -611,7 +611,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 600 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
 | 601 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 602 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
-| 603 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | todo |  |
+| 603 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 604 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | todo |  |
 | 605 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | todo |  |
 | 606 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | todo |  |
