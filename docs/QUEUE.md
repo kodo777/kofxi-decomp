@@ -553,7 +553,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 542 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
 | 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
-| 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | todo |  |
+| 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | failed | best 97.1%: instruction sequence identical, only register allocation differs (ours d=a2, base=a3 vs target base=a2, d=t1, lim=t0, sid=t2). Tried: hoisting side[3] load, unsigned sid, decl order of d, moving d load after side calc (worse 94.9%). |
 | 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | todo |  |
 | 547 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | todo |  |
 | 548 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | todo |  |
