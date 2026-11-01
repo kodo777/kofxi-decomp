@@ -606,7 +606,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | matched | src/fun_00301130.c |
 | 596 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | matched | src/fun_0018b5f0.c |
 | 597 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 97.3%: retry2 - still 3 dead branch-likely copies (li 2/li 14/dsll32 t0 after b end) and slti at vs a0/v1 at a>=2 and n>=5. Tried flipped compares (2<=a, 5<=n: no change), reusing short param a for a/4 clamp (90.4%, a stays in a0), int a0 param + short local reused (97.3%, same diffs). Untried: goto/label single-exit layout instead of returns, do{}while(0)+break |
-| 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | todo |  |
+| 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | matched | src/fun_00150f20.c |
 | 599 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | todo |  |
 | 600 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | todo |  |
 | 601 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | todo |  |
