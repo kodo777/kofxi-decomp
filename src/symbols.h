@@ -501,3 +501,4 @@ extern unsigned short g_39a876; /* 0x39A876 */
 extern unsigned char g_9bb820[];      /* 0x9BB820 */
 extern unsigned char g_9bb828[];      /* 0x9BB828 */
 extern unsigned int g_9b4528, g_9b452c;
+extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
