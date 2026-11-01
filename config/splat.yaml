@@ -62,6 +62,8 @@ segments:
       - [0x30F30, asm, game_130e30]   # game
       - [0x30FE0, c, scene_charaselect]   # game
       - [0x310A0, asm, game_130fa0]   # game
+      - [0x31DD0, c, fun_00131cd0]   # game
+      - [0x31F40, asm, game_131e40]   # game
       - [0x32340, c, fun_00132240]   # game
       - [0x32390, asm, game_132290]   # game
       - [0x34760, c, fun_00134660]   # game
