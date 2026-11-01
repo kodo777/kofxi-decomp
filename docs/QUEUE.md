@@ -756,7 +756,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 745 | 0x302020 | FUN_00302020 | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
 | 746 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | parked | parked after batch 20261102-004500 / batch note: best 89.3%: same size; only reg allocation differs (target keeps cnt in a3 separate from c in a2, k in v1, off reuses a2; ours puts cnt in a2 and k in a6). Tried: return-in-loop (helped), while(k--), separate temp, off local. Untried: cnt as unsigned char, c as int |
 | 747 | 0x19f1e0 | FUN_0019f1e0 | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
-| 748 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | todo |  |
+| 748 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
 | 749 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | todo |  |
 | 750 | 0x13b360 | FUN_0013b360 | 192 | scene-d3 | calls1 | 0013b290 | todo |  |
 | 751 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | todo |  |
