@@ -919,7 +919,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 908 | 0x175e70 | FUN_00175e70 | 64 | rest | calls1 | 00156380 | matched | src/fun_00175e70.c |
 | 909 | 0x1763f0 | FUN_001763f0 | 64 | rest | calls2 | scene_change 0019f290 | matched | src/fun_001763f0.c |
 | 910 | 0x176540 | FUN_00176540 | 64 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176540.c |
-| 911 | 0x1769b0 | FUN_001769b0 | 64 | rest | calls1 | 001a5390 | todo |  |
+| 911 | 0x1769b0 | FUN_001769b0 | 64 | rest | calls1 | 001a5390 | matched | src/fun_001769b0.c |
 | 912 | 0x177f30 | FUN_00177f30 | 64 | rest | calls4 | 00176cb0 0017af80 0018f420 00198380 | todo |  |
 | 913 | 0x17a590 | FUN_0017a590 | 64 | rest | calls1 | 00155ca0 | todo |  |
 | 914 | 0x17a9c0 | FUN_0017a9c0 | 64 | rest | calls1 | 001765d0 | todo |  |

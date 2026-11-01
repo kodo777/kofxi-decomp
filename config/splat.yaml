@@ -433,6 +433,7 @@ segments:
       - [0x76680, asm, game_176580]   # game
       - [0x769A0, c, fun_001768a0]   # game
       - [0x76A30, asm, game_176930]   # game
+      - [0x76AB0, c, fun_001769b0]   # game
       - [0x76AF0, c, fun_001769f0]   # game
       - [0x76B20, c, fun_00176a20]   # game
       - [0x76B50, c, fun_00176a50]   # game
