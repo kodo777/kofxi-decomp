@@ -505,3 +505,6 @@ extern unsigned char g_9bb820[];      /* 0x9BB820 */
 extern unsigned char g_9bb828[];      /* 0x9BB828 */
 extern unsigned int g_9b4528, g_9b452c;
 extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
+
+struct GsQ { unsigned a, b, c, d; };
+extern struct GsQ * volatile g_1cc2480;  /* 0x1CC2480 packet write pointer */
