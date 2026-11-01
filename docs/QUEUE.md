@@ -846,7 +846,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 835 | 0x191c70 | FUN_00191c70 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c70.c |
 | 836 | 0x1940f0 | FUN_001940f0 | 48 | rest | calls3 | 00194560 00194950 00197290 | matched | src/fun_001940f0.c |
 | 837 | 0x194160 | FUN_00194160 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194160.c |
-| 838 | 0x197070 | FUN_00197070 | 48 | rest | calls1 | 0018e020 | failed | best 74.2%: target loads lbu a1 then lhu a0 directly and fills jal delay slot with move a2,zero; ours hoists a2=0, loads lhu into v0 then moves to a0 (52 vs 48 bytes). Tried locals order, unsigned short proto, K&R proto, ternary. |
+| 838 | 0x197070 | FUN_00197070 | 48 | rest | calls1 | 0018e020 | parked | parked after batch 20261102-054500 / batch note: best 74.2%: target loads lbu a1 then lhu a0 directly and fills jal delay slot with move a2,zero; ours hoists a2=0, loads lhu into v0 then moves to a0 (52 vs 48 bytes). Tried locals order, unsigned short proto, K&R proto, ternary. |
 | 839 | 0x1970a0 | FUN_001970a0 | 48 | rest | calls1 | 0018e020 | todo |  |
 | 840 | 0x19b760 | FUN_0019b760 | 48 | rest | calls1 | 00312930 | todo |  |
 | 841 | 0x1a0760 | FUN_001a0760 | 48 | rest | calls2,rodata1 | 0019b800 0019b810 | todo |  |
