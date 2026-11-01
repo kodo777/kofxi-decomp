@@ -407,7 +407,8 @@ segments:
       - [0x78830, asm, game_178730]   # game
       - [0x78A90, c, fun_00178990]   # game
       - [0x78AE0, asm, game_1789e0]   # game
-      - [0x7A4D0, asm, game_17a3d0]   # game
+      - [0x7A4D0, c, fun_0017a3d0]   # game
+      - [0x7A500, asm, game_17a400]   # game
       - [0x7A750, c, fun_0017a650]   # game
       - [0x7A9F0, asm, game_17a8f0]   # game
       - [0x7B080, c, fun_0017af80]   # game
