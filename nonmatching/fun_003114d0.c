@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.7%: stuck on side1 x/y lookup lui/addiu scheduling (g_9bdca4/g_9bdeec/g_9bdb78 as separate scalars), third-branch (int)y with (short) casts, and flags loop (target hoists b05 into a1, no beqz-at-nop; uses lbu a0,0(a0) re-read of flag); tie-break tail triplicated via macro OK */
+/* NON-MATCHING best attempt: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) */
 #include "symbols.h"
 
 typedef struct S32 { short s; char pad[30]; } S32;
@@ -24,8 +24,8 @@ int FUN_003114d0(void)
     short pos[4];
     short neg[4];
     unsigned char flags[4][3];
-    unsigned char win[4];
     unsigned char cnt[4];
+    unsigned char win[4];
     int i, j, r;
 
     if (g_settings.opt3 == 0) {
@@ -51,20 +51,20 @@ int FUN_003114d0(void)
             if (g_9bdd9d < g_9bdb55[0]) {
                 if (pos[1] > 0) return 1;
             }
-            if (pos[1] < pos[0]) return 0;
-            if (pos[0] < pos[1]) return 1;
+            if (pos[0] > pos[1]) return 0;
+            if (pos[1] > pos[0]) return 1;
             return 2;
         } else {
-            short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
             short y = *(short *)((char *)g_9bdeec + (g_9bddc0 << 5));
-            if (y < x) return 0;
-            if (x < y) return 1;
+            short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
+            if (x > y) return 0;
+            if (y > x) return 1;
             return 2;
         }
     }
     if (g_92f35a != 0) {
-        short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
         int y = *(short *)((char *)g_9bdeec + (g_9bddc0 << 5));
+        short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
         if (x < 0 && (short)y < 0) return 2;
         if (x < 0) return 1;
         if ((short)y < 0) return 0;
@@ -78,13 +78,12 @@ int FUN_003114d0(void)
     }
     for (i = 0; i < g_9bdaa0; i++) {
         for (j = 0; j < 3; j++) {
+            unsigned char o = (&g_sides[i].b28)[j];
+            int *m = g_sides[i].memberPtr[o];
             if (j < g_sides[i].b05) {
-                unsigned char o = (&g_sides[i].b28)[j];
-                int *m = g_sides[i].memberPtr[o];
                 if (m) {
-                    unsigned char f = *((unsigned char *)m[4] + 0x4f0) & 0x80;
-                    flags[i][j] = f;
-                    if (f && o == g_sides[i].b01) win[i] = f;
+                    flags[i][j] = *((unsigned char *)m[4] + 0x4f0) & 0x80;
+                    if (flags[i][j] && o == g_sides[i].b01) win[i] = flags[i][j];
                 } else {
                     flags[i][j] = 0;
                 }
