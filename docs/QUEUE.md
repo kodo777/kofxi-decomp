@@ -598,7 +598,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 587 | 0x33a390 | FUN_0033a390 | 384 | leaf | - |  | matched | src/fun_0033a390.c |
 | 588 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
 | 589 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
-| 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | failed | best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
+| 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
 | 591 | 0x18a2f0 | FUN_0018a2f0 | 416 | leaf | - |  | todo |  |
 | 592 | 0x3414a0 | FUN_003414a0 | 416 | leaf | fpu |  | todo |  |
 | 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | todo |  |
