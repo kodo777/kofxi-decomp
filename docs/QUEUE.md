@@ -585,7 +585,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 574 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 575 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
 | 576 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 99.4%: code matches (fix: copy signed char param into local w declared between side and t). Only diff is the local-array templates @7/@9: they must be this unit's .data at 0x364D98-0x364DB0, but fn.py start --rodata requires 16-aligned ranges and 0x364D90-0x364D97 belongs to the previous function's table (refs D_00364D94). Needs fn.py to allow 8-aligned .data ranges, then start --rodata 0x364d98 0x364db0. |
-| 577 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | todo |  |
+| 577 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | failed | best 36.2%: interval-intersect midpoint of 8 shorts; target sign-extends each (short)(a-b) temp before slt, ours elides extends and hoists sums; tried short/int locals, casts, inline mx/mn helpers (not inlined) |
 | 578 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | todo |  |
 | 579 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | todo |  |
 | 580 | 0x12f7f0 | FUN_0012f7f0 | 368 | leaf | - |  | todo |  |
