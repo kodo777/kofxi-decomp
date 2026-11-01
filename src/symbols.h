@@ -245,7 +245,8 @@ extern int g_1d31e50;
 extern char s_3dd148[];
 void FUN_001a4b00(void);
 void FUN_0032c7d0(void);
-void FUN_00152b10(void);
+int FUN_00152b10(void);
+extern short g_92f118;
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);
 void FUN_001a3db0(void *a, int b);
@@ -509,3 +510,5 @@ extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
 
 struct GsQ { unsigned a, b, c, d; };
 extern struct GsQ * volatile g_1cc2480;  /* 0x1CC2480 packet write pointer */
+extern unsigned short g_92f104, g_92f106;
+extern char *FUN_00152ae0(unsigned char idx);
