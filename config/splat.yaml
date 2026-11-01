@@ -320,7 +320,7 @@ segments:
       - [0x736D0, c, fun_001735d0]   # game
       - [0x73750, asm, game_173650]   # game
       - [0x738A0, c, fun_001737a0]   # game
-      - [0x73990, asm, game_173890]   # game
+      - [0x73990, c, fun_00173890]   # game
       - [0x739A0, c, fun_001738a0]   # game
       - [0x73A20, asm, game_173920]   # game
       - [0x73C30, c, fun_00173b30]   # game
