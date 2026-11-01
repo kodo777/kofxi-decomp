@@ -131,6 +131,8 @@ segments:
       - [0x47140, asm, game_147040]   # game
       - [0x4A9F0, c, fun_0014a8f0]   # game
       - [0x4AA30, asm, game_14a930]   # game
+      - [0x4AD70, c, fun_0014ac70]   # game
+      - [0x4AD80, asm, game_14ac80]   # game
       - [0x4AEF0, c, fun_0014adf0]   # game
       - [0x4B050, c, fun_0014af50]   # game
       - [0x4B110, c, fun_0014b010]   # game

@@ -762,7 +762,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 751 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | parked | parked after batch 20261102-004500 / batch note: best 86.9%: loop register allocation differs (target i=a3,q=a2,t=a1, 0xFF in v1, g_9bec80 lhu inside loop, nop after sb); tried volatile cast on g_9bec80, ptr vs index loop, decl order, base-pointer local |
 | 752 | 0x14b010 | FUN_0014b010 | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
 | 753 | 0x140740 | FUN_00140740 | 16 | rest | calls1 | 00140750 | matched | src/fun_00140740.c |
-| 754 | 0x14ac70 | FUN_0014ac70 | 16 | rest | calls1 | 00102000 | todo |  |
+| 754 | 0x14ac70 | FUN_0014ac70 | 16 | rest | calls1 | 00102000 | matched | src/fun_0014ac70.c |
 | 755 | 0x14e340 | FUN_0014e340 | 16 | rest | calls1 | 0014e250 | todo |  |
 | 756 | 0x15c5b0 | FUN_0015c5b0 | 16 | rest | calls1 | 0015c5c0 | todo |  |
 | 757 | 0x160fd0 | FUN_00160fd0 | 16 | rest | calls1 | 0019f590 | todo |  |
