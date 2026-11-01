@@ -206,6 +206,8 @@ segments:
       - [0x53470, asm, game_153370]   # game
       - [0x53620, c, fun_00153520]   # game
       - [0x53740, asm, game_153640]   # game
+      - [0x54290, c, fun_00154190]   # game
+      - [0x542C0, asm, game_1541c0]   # game
       - [0x559C0, c, fun_001558c0]   # game
       - [0x55A40, asm, game_155940]   # game
       - [0x55AE0, c, fun_001559e0]   # game
