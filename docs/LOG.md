@@ -295,3 +295,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 14:55 wibo core dump: a permuter candidate (random mutation) crashed CW; harmless, counted by the permuter as an error.
 - batch.sh: tooling errors come from exit codes of its own steps only (diffkind); guard also counts a non-compiling final attempt.
 - scripts/nightly.sh + make nightly-start/stop/follow/status: unit kofxi-batch (--collect, explicit PATH, systemd-inhibit).
+- 0x18A2F0 sides_getB06Mask: OR of (g_sides[i].b06 & 1) << i over g_9bdaa0 sides; plain for loop matched first try (CW unrolls x8).
