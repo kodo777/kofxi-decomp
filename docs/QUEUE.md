@@ -926,7 +926,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 915 | 0x17e810 | FUN_0017e810 | 64 | rest | calls4 | 00184840 00186e10 001897f0 00193de0 | matched | src/fun_0017e810.c |
 | 916 | 0x17e940 | FUN_0017e940 | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
 | 917 | 0x17ec50 | FUN_0017ec50 | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
-| 918 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | todo |  |
+| 918 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
 | 919 | 0x18dc80 | FUN_0018dc80 | 64 | rest | calls1 | 0018dad0 | todo |  |
 | 920 | 0x18dd20 | FUN_0018dd20 | 64 | rest | calls1 | 0018dc60 | todo |  |
 | 921 | 0x18f420 | FUN_0018f420 | 64 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
