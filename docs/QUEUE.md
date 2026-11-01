@@ -582,7 +582,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 571 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | matched | src/fun_00322030.c |
 | 572 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | failed | best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
 | 573 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
-| 574 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | todo |  |
+| 574 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 575 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | todo |  |
 | 576 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | todo |  |
 | 577 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | todo |  |
