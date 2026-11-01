@@ -833,7 +833,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 822 | 0x17a3d0 | FUN_0017a3d0 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a3d0.c |
 | 823 | 0x17a400 | FUN_0017a400 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a400.c |
 | 824 | 0x17b010 | FUN_0017b010 | 48 | rest | calls1 | 0014e250 | matched | src/fun_0017b010.c |
-| 825 | 0x181ce0 | FUN_00181ce0 | 48 | rest | calls1 | 001601a0 | todo |  |
+| 825 | 0x181ce0 | FUN_00181ce0 | 48 | rest | calls1 | 001601a0 | matched | src/fun_00181ce0.c |
 | 826 | 0x189ec0 | FUN_00189ec0 | 48 | rest | calls1 | 00189e60 | todo |  |
 | 827 | 0x189ef0 | FUN_00189ef0 | 48 | rest | calls1 | 00189e90 | todo |  |
 | 828 | 0x18a010 | FUN_0018a010 | 48 | rest | calls1 | 00189f60 | todo |  |
