@@ -282,3 +282,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x312a30 FUN_00312a30 matched: ring-buffer slot init (g_1da4df0 stride 0x118), same pattern as 0x31e4e0; float first arg then 12 int slots
 - 0x17f730 FUN_0017f730: returns 1 unless obj (entry+0x10) is in its side's memberPtr[3], +0xA8[6] or +0x100[8/16] tables; retry matched on attempt 3 with the side index `(obj+0xDC & 0xC) >> 2` in an `unsigned char` local (keeps the `andi 0xff`); the loop1 delay-slot nop was only a knock-on (97.3% -> 100%).
 - 0x1a0e50 FUN_001a0e50: bumps g_sides[side].vec[idx].a by one, idx coming from obj+0x3EC (0x00..0x60) and flag; retry matched on attempt 1 by grouping case 0x00/0x10/0x20 into one idx=2 body (98.4% -> 100%).
+- 0x20a510 FUN_0020a510: 7-way switch (jump table 0x3ef980) writing three out-ints from g_frameA/g_frameB; matched on attempt 4 by writing the sign test as `if (x >= 0)` first and duplicating the /40 body in both branches.
