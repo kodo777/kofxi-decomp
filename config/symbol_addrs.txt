@@ -10227,6 +10227,7 @@ g_9bdb4a = 0x9BDB4A;
 g_sides = 0x9BDB50; // size:0x920
 g_9bdb51 = 0x9BDB51;
 g_9bdb53 = 0x9BDB53;
+g_9bdb54 = 0x9BDB54;
 g_9bdb55 = 0x9BDB55;
 g_9bdb57 = 0x9BDB57;
 g_9bdb5a = 0x9BDB5A;
