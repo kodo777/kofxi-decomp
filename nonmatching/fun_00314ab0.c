@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.2%: register allocation differs (target w/h in t1/t0, x0/y0 in t3/t2; ours a7/a6,a5/a4); target bounds checks compile to bgezl+b exit chain, ours simple bltz; tried hoisting w/h locals, xw/yh precomputed, && form, nested ifs */
+/* NON-MATCHING best attempt: best 91.8%: bounds checks now match as one 'if (x0 > 640 || xw < 0 || y0 > 480 || yh < 0) return;' (bgezl+b chain ok); computing x1/y1 before xw/yh fixed xw/yh regs (t4/v1). Left: w/h/x0/y0 get a4-a7 instead of target t0-t3 (regs 8-11 vs target 9/8/11/10 order), then cascading ordering in the g_1da29e0/e block and the 1000.0f trunc (bc1tl). Tried: inlining xw/yh (worse), w/h declared first */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -21,24 +21,20 @@ extern void FUN_00319010(void);
 /* FUN_00314ab0 0x314ab0, 752 bytes */
 void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
 {
+    int w = o->w;
+    int h = o->h;
     int x0, y0, x1, y1, xw, yh;
     EntA *e;
     Spr *sp;
     float f;
 
-    int w = o->w;
-    int h = o->h;
-
     x0 = (int)fx + o->x;
     y0 = (int)fy + o->y;
-    xw = x0 + w;
-    yh = y0 + h;
     x1 = x0 + (int)o->f44;
     y1 = y0 + (int)o->f48;
-    if (x0 < 641) {
-    if (xw < 0) return;
-    if (y0 < 481) {
-    if (yh < 0) return;
+    xw = x0 + w;
+    yh = y0 + h;
+    if (x0 > 640 || xw < 0 || y0 > 480 || yh < 0) return;
     if (g_1da29e0 >= 400) ((Unal *)0)->v = 1;
     e = (EntA *)&g_1da4df0[0] + g_1da29e0;
     sp = *(Spr **)(*(char **)t + o->idx * 12 + 8);
@@ -75,7 +71,5 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
         if (sp->s1c >= 257 || sp->s1e >= 257) ((Unal *)0)->v = 1;
         e->zero = g_1da4380[o->idx];
         e->fn = FUN_00316370;
-    }
-    }
     }
 }
