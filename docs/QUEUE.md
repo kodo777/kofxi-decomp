@@ -609,7 +609,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | matched | src/fun_00150f20.c |
 | 599 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 68.0%: packet writer like 0x301130 plus g_9cb280!=0 flag; target hoists lui/reloads of g_1c0a458 into s0-s4 and schedules differently (ours 488 vs 496 bytes). Tried int/long long t, int-cast P/W macros, struct Pkt pointer global; none reproduce the hoisting |
 | 600 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
-| 601 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | todo |  |
+| 601 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 602 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | todo |  |
 | 603 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | todo |  |
 | 604 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | todo |  |

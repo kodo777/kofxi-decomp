@@ -1,0 +1,23 @@
+#include "symbols.h"
+
+typedef struct { short v[6]; } E12;
+extern E12 g_35e560[];
+extern E12 g_35e5e0[];
+
+/* FUN_00150570 0x150570, 560 bytes */
+void FUN_00150570(void)
+{
+    int i = 0;
+    E12 *a = g_35e560;
+    E12 *b = (E12 *)g_92ecd0;
+    E12 *c = g_35e5e0;
+    E12 *d = (E12 *)g_92ec50;
+    for (; i < 10; i += 5) {
+        b[0] = a[0]; d[0] = c[0];
+        b[1] = a[1]; d[1] = c[1];
+        b[2] = a[2]; d[2] = c[2];
+        b[3] = a[3]; d[3] = c[3];
+        b[4] = a[4]; d[4] = c[4];
+        a += 5; b += 5; c += 5; d += 5;
+    }
+}
