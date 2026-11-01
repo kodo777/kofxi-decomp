@@ -799,6 +799,7 @@ scene_AttractLeaderSel = 0x1346C0; // type:func
 FUN_001347f0 = 0x1347F0; // type:func
 scene_LeaderSelect = 0x134850; // type:func
 FUN_00134930 = 0x134930; // type:func
+FUN_00134960 = 0x134960;
 FUN_00134970 = 0x134970; // type:func
 FUN_001354a0 = 0x1354A0; // type:func
 FUN_00136040 = 0x136040; // type:func

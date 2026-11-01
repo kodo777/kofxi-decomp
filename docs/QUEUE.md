@@ -883,7 +883,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 872 | 0x1a58d0 | FUN_001a58d0 | 56 | rest | calls2,rodata1 | 001284a8 001a50c0 | blocked | tooling: unit range extends to 0x1a63b0 over unqueued asm-only functions (1a5908..); needs per-unit end limit 0x1a5908. C is in nonmatching/fun_001a58d0.c |
 | 873 | 0x12edd0 | FUN_0012edd0 | 64 | rest | calls2 | 0019f680 0032c8b0 | matched | src/fun_0012edd0.c |
 | 874 | 0x130e30 | FUN_00130e30 | 64 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00130e30.c |
-| 875 | 0x134930 | FUN_00134930 | 64 | rest | calls1 | scene_change | todo |  |
+| 875 | 0x134930 | FUN_00134930 | 64 | rest | calls1 | scene_change | matched | src/fun_00134930.c |
 | 876 | 0x13c750 | FUN_0013c750 | 64 | rest | calls2 | 0013c790 0013c800 | todo |  |
 | 877 | 0x143980 | FUN_00143980 | 64 | rest | calls1 | 0015ef60 | todo |  |
 | 878 | 0x144350 | FUN_00144350 | 64 | rest | calls1 | 00143880 | todo |  |
