@@ -902,6 +902,7 @@ FUN_0013ee70 = 0x13EE70; // type:func
 FUN_0013ef70 = 0x13EF70; // type:func
 FUN_0013f120 = 0x13F120; // type:func
 FUN_0013f450 = 0x13F450; // type:func
+FUN_0013f570 = 0x13F570;
 FUN_0013f600 = 0x13F600; // type:func
 FUN_0013f680 = 0x13F680; // type:func
 FUN_0013f6e0 = 0x13F6E0; // type:func

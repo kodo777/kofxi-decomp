@@ -601,7 +601,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
 | 591 | 0x18a2f0 | sides_getB06Mask | 416 | leaf | - |  | matched | src/fun_0018a2f0.c |
 | 592 | 0x3414a0 | FUN_003414a0 | 416 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) |
-| 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | todo |  |
+| 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
 | 594 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | todo |  |
 | 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | todo |  |
 | 596 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | todo |  |
