@@ -583,6 +583,7 @@ segments:
       - [0x8D5F0, c, fun_0018d4f0]   # game
       - [0x8D6A0, c, fun_0018d5a0]   # game
       - [0x8D740, asm, game_18d640]   # game
+      - [0x8D7C0, c, fun_0018d6c0]   # game
       - [0x8D7F0, c, fun_0018d6f0]   # game
       - [0x8D800, c, fun_0018d700]   # game
       - [0x8D810, c, fun_0018d710]   # game
