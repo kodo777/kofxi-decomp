@@ -577,7 +577,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 566 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
 | 567 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
 | 568 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
-| 569 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | todo |  |
+| 569 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | failed | best 94.3%: same size, only regalloc differs (saved base lands in a2 not a1, const 8 in a1 not a2; lui/addiu order at loop setup). Tried local decl orders, (long) cast for dsll32/dsra32 sign-extend, base var placement. |
 | 570 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | todo |  |
 | 571 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | todo |  |
 | 572 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | todo |  |
