@@ -630,7 +630,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 619 | 0x341190 | FUN_00341190 | 784 | leaf | - |  | matched | src/fun_00341190.c |
 | 620 | 0x3231a0 | FUN_003231a0 | 848 | leaf | fpu |  | matched | src/fun_003231a0.c |
 | 621 | 0x18ec60 | FUN_0018ec60 | 864 | leaf | rodata1 |  | parked | parked after batch 20261101-203811 / batch note: best 76.4%: structure matches (switch 0..22, hoisted field-address pointers as locals, walking ptr) but original indexes entries as (idx*19)<<3 via separate globals at 0x9cbd58/0x9cbd64/0x9cbdc8 and keeps data ptr in s0 (ours a1), i/p regs swapped; register in C had no effect. Tried: struct array, pointer locals, inline v, walking ptr, register. |
-| 622 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | todo |  |
+| 622 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | failed | best 77.7%: 64-bit header stores get scheduled/register-allocated differently (andi masks hoisted in target between sd stores, a1/t0 temps); the +0x7000-0x8000 isn't folded in target. Tried u16 vs int locals, if/else order, lo/hi placement |
 | 623 | 0x20b020 | FUN_0020b020 | 976 | leaf | - |  | todo |  |
 | 624 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | todo |  |
 | 625 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | todo |  |
