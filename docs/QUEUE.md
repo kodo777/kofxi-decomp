@@ -598,7 +598,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 587 | 0x33a390 | FUN_0033a390 | 384 | leaf | - |  | matched | src/fun_0033a390.c |
 | 588 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
 | 589 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
-| 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | todo |  |
+| 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | failed | best ~93%: structure matches, only v0/v1 swap (best vs side-base ptr); tried decl orders, long vs signed char accumulator, p=q copy with p[30], loop incr order |
 | 591 | 0x18a2f0 | FUN_0018a2f0 | 416 | leaf | - |  | todo |  |
 | 592 | 0x3414a0 | FUN_003414a0 | 416 | leaf | fpu |  | todo |  |
 | 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | todo |  |
