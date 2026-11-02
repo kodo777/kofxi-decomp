@@ -990,7 +990,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 979 | 0x34f560 | FUN_0034f560 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f560.c |
 | 980 | 0x34f5a0 | FUN_0034f5a0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f5a0.c |
 | 981 | 0x34f5e0 | FUN_0034f5e0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f5e0.c |
-| 982 | 0x350470 | FUN_00350470 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | todo |  |
+| 982 | 0x350470 | FUN_00350470 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00350470.c |
 | 983 | 0x3504b0 | FUN_003504b0 | 64 | rest | calls2 | 002099d0 00300f30 | todo |  |
 | 984 | 0x3504f0 | FUN_003504f0 | 64 | rest | calls1 | 00346c60 | todo |  |
 | 985 | 0x351ee0 | FUN_00351ee0 | 64 | rest | calls2 | 002099d0 00224c60 | todo |  |
