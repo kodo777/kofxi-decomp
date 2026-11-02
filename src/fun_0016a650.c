@@ -1,0 +1,21 @@
+#include "symbols.h"
+
+extern void FUN_00165f70(int a, int b, unsigned short *out);
+
+/* fun_0016a650 0x16A650, 96 bytes */
+unsigned short FUN_0016a650(int unused, int a, int b, int mode)
+{
+    unsigned short buf[24];
+
+    FUN_00165f70(a, b, buf);
+    switch (mode) {
+    case 1:
+        return buf[5];
+    case 0:
+        return buf[4];
+    case 2:
+        return buf[0];
+    default:
+        return 0;
+    }
+}
