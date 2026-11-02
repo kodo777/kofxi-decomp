@@ -1245,7 +1245,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1234 | 0x161e10 | FUN_00161e10 | 112 | rest | calls1,fpu | 001a0630 | matched | src/fun_00161e10.c |
 | 1235 | 0x161ed0 | FUN_00161ed0 | 112 | rest | calls1,rodata1 | task_create | matched | src/fun_00161ed0.c |
 | 1236 | 0x1664f0 | FUN_001664f0 | 112 | rest | calls1 | 00166560 | matched | src/fun_001664f0.c |
-| 1237 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 001667f0 | failed | best 99.8%: nested if (r!=0){if(call)r=0;} return r with ushort r matches except first beqzl delay slot (target v0=0 and skips tail 'move v0,s0'; ours v0=s0). early-return, else-return, int/&0xFFFF variants were worse (34-95%) |
+| 1237 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 001667f0 | todo | retry: best 99.8%: nested if (r!=0){if(call)r=0;} return r with ushort r matches except first beqzl delay slot (target v0=0 and skips tail 'move v0,s0'; ours v0=s0). early-return, else-return, int/&0xFFFF variants were worse (34-95%) |
 | 1238 | 0x16fe30 | FUN_0016fe30 | 112 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
 | 1239 | 0x1732c0 | FUN_001732c0 | 112 | rest | calls1 | 001717c0 | todo |  |
 | 1240 | 0x173ac0 | FUN_00173ac0 | 112 | rest | calls2 | 00160750 00173b30 | todo |  |
