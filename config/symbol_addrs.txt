@@ -10678,6 +10678,7 @@ g_1dfbe84 = 0x1DFBE84;
 g_1dfbe88 = 0x1DFBE88;
 g_1dfbe90 = 0x1DFBE90;
 g_1dfbe92 = 0x1DFBE92;
+g_1dfbe96 = 0x1DFBE96;
 g_1dfbe9c = 0x1DFBE9C;
 g_1dfbea0 = 0x1DFBEA0;
 g_1dfbec0 = 0x1DFBEC0;
