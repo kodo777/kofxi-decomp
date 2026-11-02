@@ -547,3 +547,5 @@ void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
 void FUN_002fff90(void);                /* 0x2FFF90 */
 void FUN_00300490(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
+void FUN_00103ac8(void *p, void *q);   /* 0x103AC8 */
+void FUN_00103740(void *p, void *q, float f);   /* 0x103740 */
