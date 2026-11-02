@@ -1206,7 +1206,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1195 | 0x3430a0 | FUN_003430a0 | 96 | rest | calls1,rodata1 | 00260808 | matched | src/fun_003430a0.c |
 | 1196 | 0x343740 | FUN_00343740 | 96 | rest | calls2 | 001272d8 0020fe58 | matched | src/fun_00343740.c |
 | 1197 | 0x344990 | FUN_00344990 | 96 | rest | calls5 | 00156350 001a48c0 001a8b30 002099e0 00343080 | matched | src/fun_00344990.c |
-| 1198 | 0x344d10 | FUN_00344d10 | 96 | rest | calls2 | 002099d0 00344ca0 | failed | best 70.8%: target keeps &g_1dfbe90 in a0 (lui/addiu before lhu), slt into v0 + bnezl with sh in delay slot, else-call (FUN_00344d70) laid out first; tried then/else order, +=1, explicit pointer local (64.5%), none gave a0 pointer plus bnezl |
+| 1198 | 0x344d10 | FUN_00344d10 | 96 | rest | calls2 | 002099d0 00344ca0 | parked | parked after batch 20261103-075405 / batch note: best 70.8%: target keeps &g_1dfbe90 in a0 (lui/addiu before lhu), slt into v0 + bnezl with sh in delay slot, else-call (FUN_00344d70) laid out first; tried then/else order, +=1, explicit pointer local (64.5%), none gave a0 pointer plus bnezl |
 | 1199 | 0x345df0 | FUN_00345df0 | 96 | rest | calls4 | 001a48c0 002099d0 002099e0 00221a58 | todo |  |
 | 1200 | 0x3474f0 | FUN_003474f0 | 96 | rest | calls3 | 002099e0 00300f30 00343460 | todo |  |
 | 1201 | 0x347dd0 | FUN_00347dd0 | 96 | rest | calls2 | 00129f70 00156350 | todo |  |
