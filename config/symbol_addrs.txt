@@ -10583,6 +10583,7 @@ g_nodeHead = 0x1D347A4;
 g_1d347a8 = 0x1D347A8;
 g_listHead2 = 0x1D347AC;
 g_listHead = 0x1D347B0;
+g_1d347b4 = 0x1D347B4;
 g_1d347b8 = 0x1D347B8;
 g_headB = 0x1D347BC;
 g_poolB = 0x1D347C0;
