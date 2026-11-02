@@ -384,7 +384,8 @@ segments:
       - [0x5EFE0, c, fun_0015eee0]   # game
       - [0x5EFF0, c, fun_0015eef0]   # game
       - [0x5F060, c, fun_0015ef60]   # game
-      - [0x5F080, asm, game_15ef80]   # game
+      - [0x5F080, c, fun_0015ef80]   # game
+      - [0x5F0F0, asm, game_15eff0]   # game
       - [0x5F170, c, fun_0015f070]   # game
       - [0x5F1A0, asm, game_15f0a0]   # game
       - [0x602A0, c, fun_001601a0]   # game
