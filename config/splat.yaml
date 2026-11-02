@@ -930,7 +930,7 @@ segments:
       - [0x107D70, c, fun_00207c70]   # game
       - [0x107DA0, asm, game_207ca0]   # game
       - [0x108250, c, fun_00208150]   # game
-      - [0x108290, asm, game_208190]   # game
+      - [0x108290, c, fun_00208190]   # game
       - [0x1082D0, c, fun_002081d0]   # game
       - [0x108320, c, fun_00208220]   # game
       - [0x108390, asm, game_208290]   # game
