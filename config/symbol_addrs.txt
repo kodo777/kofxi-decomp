@@ -10287,6 +10287,7 @@ g_9bda08 = 0x9BDA08;
 g_9bda10 = 0x9BDA10;
 g_9bda18 = 0x9BDA18;
 g_9bda20 = 0x9BDA20;
+g_9bda28 = 0x9BDA28;
 g_9bda38 = 0x9BDA38;
 g_9bda48 = 0x9BDA48;
 g_9bda50 = 0x9BDA50;
