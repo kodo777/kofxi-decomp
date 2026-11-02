@@ -10683,6 +10683,7 @@ g_1dcf050 = 0x1DCF050;
 g_1dcf054 = 0x1DCF054;
 g_1dcf058 = 0x1DCF058;
 g_1dcf060 = 0x1DCF060;
+g_1dcf068 = 0x1DCF068;
 g_1dcf2a0 = 0x1DCF2A0;
 g_1dcf360 = 0x1DCF360;
 g_1dcf380 = 0x1DCF380;
