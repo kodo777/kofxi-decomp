@@ -328,6 +328,7 @@ extern char s_35e7b8[];
 extern char *g_92ef88;               /* 0x92EF88, base of u16 offset table */
 extern char *g_92ef80;                /* 0x92EF80, base of u16 offset table */
 extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
+extern struct { int v; char pad[0x244]; } g_9bdbb4[];  /* 0x9BDBB4, stride 0x248 */
 extern struct { int v; char pad[0x244]; } g_9bdbb8[];  /* 0x9BDBB8, stride 0x248 */
 
 extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
