@@ -1240,7 +1240,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1229 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
 | 1230 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | parked | parked after batch 20261103-075405 / batch note: best 97.4%: slt dest v1 vs v0 and bnez vs bnezl; retry (3 attempts) all 77.0% (beqzl at + b, lhu into v0): ternary+comma expr, flipped compare idx>p[0] early return, int n=p[0] temp in if/else |
 | 1231 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_00156520.c |
-| 1232 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | todo |  |
+| 1232 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
 | 1233 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | todo |  |
 | 1234 | 0x161e10 | FUN_00161e10 | 112 | rest | calls1,fpu | 001a0630 | todo |  |
 | 1235 | 0x161ed0 | FUN_00161ed0 | 112 | rest | calls1,rodata1 | task_create | todo |  |
