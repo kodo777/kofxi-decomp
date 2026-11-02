@@ -20,7 +20,7 @@
 0x1a0530	setSceneId	confirmed
 0x1a0c00	side_resetByMode	guess
 0x1a0d40	side_flushPending	likely
-0x31e7f0	gfx_setBgColors	guess
+0x31e7f0	gfx_setFadeColors	confirmed
 0x329670	scene_TitleToDemo	confirmed
 0x329760	FUN_00329760	-
 0x3297d0	FUN_003297d0	-

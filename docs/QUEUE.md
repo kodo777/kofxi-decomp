@@ -646,7 +646,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 635 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
 | 636 | 0x14d1f0 | slots_releaseAll | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
 | 637 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
-| 638 | 0x31e7f0 | gfx_setBgColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
+| 638 | 0x31e7f0 | gfx_setFadeColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
 | 639 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
 | 640 | 0x178450 | result_clearFlag | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
 | 641 | 0x1717d0 | fx_initAll8 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |

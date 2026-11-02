@@ -7,7 +7,7 @@ extern void FUN_002fda90(void);
 /* FUN_002fdfa0 0x2FDFA0, 80 bytes */
 void FUN_002fdfa0(void (*fn)(void))
 {
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     g_1dfbe80 = fn;
     g_1dfbe90 = 2;
     FUN_002099d0(FUN_002fda90);

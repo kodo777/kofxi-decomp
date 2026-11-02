@@ -5,7 +5,7 @@ extern unsigned char g_9b4830;
 extern int           g_9b4828;
 extern char s_3dd4d0[];
 
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
@@ -28,7 +28,7 @@ void scene_CntDemoB(int p)
     side_flushPending();
     task_initPool();
     slots_releaseAll();
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     setSceneId(0x305);
     scene_setNext(FUN_0019d740);
     g_9b4830 = 0;

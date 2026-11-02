@@ -4,7 +4,7 @@ extern unsigned char g_9b4868;
 extern int           g_9b4850;
 extern char s_3dd4d0[];
 
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
@@ -18,7 +18,7 @@ extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 void scene_Continue(int p)
 {
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     side_flushPending();
     sys_resetForScene();
     task_initPool();

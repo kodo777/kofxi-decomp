@@ -5,9 +5,9 @@ int FUN_00152c60(void)
 {
     if (g_92f340 < 9) {
         int *p = (int *)FUN_00152ae0(3);
-        gfx_setBgColors(p[0], p[1], p[2]);
+        gfx_setFadeColors(p[0], p[1], p[2]);
     } else {
-        gfx_setBgColors(0, 0, 0);
+        gfx_setFadeColors(0, 0, 0);
     }
     return 0;
 }

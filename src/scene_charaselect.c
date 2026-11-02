@@ -11,7 +11,7 @@ extern void FUN_0032c7d0(void);
 extern void side_flushPending(void);
 extern void side_setReady(void);
 extern void sys_resetForScene(void);
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern void FUN_00130800(void);
 extern void FUN_00131170(void);
 extern void FUN_00130fa0(int);
@@ -25,7 +25,7 @@ void scene_CharaSelect(int p)
     side_flushPending();
     side_setReady();
     sys_resetForScene();
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     setSceneId(0x301);
     scene_setNext(scene_LeaderSelect);
     g_415958 = 0;

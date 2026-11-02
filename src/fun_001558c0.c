@@ -3,7 +3,7 @@
 /* sys_resetForScene 0x1558C0, 128 bytes */
 void sys_resetForScene(void)
 {
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     task_initPool();
     slots_resetGlobals();
     slots_releaseAll();

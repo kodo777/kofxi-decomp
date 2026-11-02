@@ -11,7 +11,7 @@ void FUN_00154310(int arg)
 
     FUN_001a4b00();
     FUN_0032c7d0();
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     g_92f340 = 9;
     g_9bda20 = 1;
     FUN_00152b10();

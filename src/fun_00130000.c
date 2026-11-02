@@ -13,7 +13,7 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void task_create(SceneFn, char *, int, int, int);
 extern void scene_setLabel(char *);
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern void FUN_00130180(int);
 extern void scene_TitleToDemo(int);
 extern void scene_ReturnToTitle(int);
@@ -31,7 +31,7 @@ void scene_AttractRanking(int p)
     g_4155c8 = 0;
     task_create(FUN_00130180, s_3dc460, 9, 4, 0);
     scene_setLabel(s_3dc470);
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     if (g_prevSceneId == 5) {
         scene_setNext(scene_TitleToDemo);
     } else {

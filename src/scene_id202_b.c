@@ -10,7 +10,7 @@ extern void FUN_0033a5f0(void);
 extern void FUN_001a0b80(int);
 extern void FUN_00306fe0(void);
 extern void FUN_001a1c70(void);
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern int  FUN_002fd280(void);
 extern void FUN_002ff690(void);
 extern void FUN_00358030(void);
@@ -37,7 +37,7 @@ void scene_MainMenu_B(void)
     setSceneId(0x202);
     FUN_00306fe0();
     FUN_001a1c70();
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {
         FUN_00156380((int)FUN_00358030);

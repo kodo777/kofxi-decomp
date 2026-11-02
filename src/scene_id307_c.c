@@ -4,7 +4,7 @@ extern void fx_initAll8(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void side_setReady(void);
-extern void gfx_setBgColors(int, int, int);
+extern void gfx_setFadeColors(int, int, int);
 extern void result_resetState(void);
 extern void result_createTask(int, int);
 extern void result_clearFlag(void);
@@ -17,7 +17,7 @@ void scene_Id307_C(int p)
     task_initPool();
     slots_releaseAll();
     side_setReady();
-    gfx_setBgColors(0, 0, 0);
+    gfx_setFadeColors(0, 0, 0);
     setSceneId(0x307);
     result_resetState();
     result_createTask(p, 7);

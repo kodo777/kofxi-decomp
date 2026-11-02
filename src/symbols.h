@@ -137,7 +137,7 @@ extern unsigned char  g_4155d0;       /* 0x4155D0 */
 extern char           g_92f7a2[];     /* 0x92F7A2 */
 extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
-void gfx_setBgColors(int a, int b, int c);  /* 0x31E7F0 */
+void gfx_setFadeColors(int a, int b, int c);  /* 0x31E7F0 */
 void task_initPool(void);              /* 0x155A10 */
 void FUN_00155ca0();             /* 0x155CA0 */
 void slots_resetGlobals(void);              /* 0x14CC60 */
