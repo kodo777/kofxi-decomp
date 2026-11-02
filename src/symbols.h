@@ -563,3 +563,6 @@ void FUN_00347550(void);   /* 0x347550 */
 extern int g_9bda28;                    /* 0x9BDA28 */
 int FUN_0019f5f0(int a, int b);   /* 0x19F5F0 */
 int FUN_0019f600(void);   /* 0x19F600 */
+extern signed char g_9bcf20;          /* 0x9BCF20 */
+void FUN_001a0cc0(void);             /* 0x1A0CC0 */
+void FUN_00193a80(int p);            /* 0x193A80 */

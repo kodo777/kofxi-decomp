@@ -756,6 +756,7 @@ segments:
       - [0x92E60, c, fun_00192d60]   # game
       - [0x92EA0, asm, game_192da0]   # game
       - [0x93A70, asm, game_193970]   # game
+      - [0x93B30, c, fun_00193a30]   # game
       - [0x93B80, c, fun_00193a80]   # game
       - [0x93BC0, asm, game_193ac0]   # game
       - [0x93E60, c, fun_00193d60]   # game
