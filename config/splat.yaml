@@ -997,6 +997,7 @@ segments:
       - [0x2021A0, asm, game_3020a0]   # game
       - [0x203270, c, fun_00303170]   # game
       - [0x203360, asm, game_303260]   # game
+      - [0x203540, c, fun_00303440]   # game
       - [0x203580, c, fun_00303480]   # game
       - [0x2035B0, asm, game_3034b0]   # game
       - [0x203700, c, fun_00303600]   # game
