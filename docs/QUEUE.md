@@ -1077,7 +1077,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1066 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | parked after batch 20261102-154500 / batch note: best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
 | 1067 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
 | 1068 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
-| 1069 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | todo |  |
+| 1069 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
 | 1070 | 0x327ca0 | FUN_00327ca0 | 80 | rest | calls1 | 00321fe0 | todo |  |
 | 1071 | 0x3298d0 | FUN_003298d0 | 80 | rest | calls2 | scene_change 001a0cc0 | todo |  |
 | 1072 | 0x32a050 | FUN_0032a050 | 80 | rest | calls2 | 0032a0a0 0032a110 | todo |  |
