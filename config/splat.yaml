@@ -979,6 +979,8 @@ segments:
       - [0x104590, asm, game_204490]   # game
       - [0x104C00, c, fun_00204b00]   # game
       - [0x104C10, asm, game_204b10]   # game
+      - [0x105050, c, fun_00204f50]   # game
+      - [0x1050A0, asm, game_204fa0]   # game
       - [0x105230, c, fun_00205130]   # game
       - [0x105280, asm, game_205180]   # game
       - [0x105310, c, fun_00205210]   # game
