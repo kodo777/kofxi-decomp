@@ -983,6 +983,8 @@ segments:
       - [0x200090, asm, game_2fff90]   # game
       - [0x200550, c, fun_00300450]   # game
       - [0x200590, asm, game_300490]   # game
+      - [0x2009A0, c, fun_003008a0]   # game
+      - [0x2009E0, asm, game_3008e0]   # game
       - [0x201210, c, fun_00301110]   # game
       - [0x201230, c, fun_00301130]   # game
       - [0x2013F0, asm, game_3012f0]   # game
