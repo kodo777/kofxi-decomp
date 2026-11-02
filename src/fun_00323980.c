@@ -1,0 +1,21 @@
+#include "symbols.h"
+
+typedef struct { char pad[0xc]; unsigned short flags; } S323980b;
+typedef struct { char pad[0x10]; S323980b *p; } S323980a;
+typedef struct { S323980a *a; char b; } S323980;
+extern S323980 *FUN_00321f90(void);
+extern void FUN_00323780(int a, int b);
+
+/* FUN_00323980 0x323980, 96 bytes */
+void FUN_00323980(int a0, int a1)
+{
+    S323980 *p = FUN_00321f90();
+    S323980a *q = p->a;
+    p->a = 0;
+    p->b = 0;
+    if (q) {
+        S323980b *r = q->p;
+        r->flags |= 0x40;
+        FUN_00323780(a0, a1);
+    }
+}
