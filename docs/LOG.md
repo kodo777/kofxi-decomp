@@ -312,3 +312,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - Unit-range fix not possible as proposed: 8-aligned unit ends fail the 16-alignment of gas .text and gen_splat_yaml. The four affected rows (0x1A58D0, 0x20ED00, 0x332800, 0x17AAB0) are `blocked` with the reason; levers noted in the plan. `fn.py requeue` accepts blocked rows.
 - S1: MenuCtx for g_1c09bf8 (14 files, no type disagreements). S2: CameraState `g_cam` at 0x9BDB1A (12 members); struct access did not change codegen. 18 renames. All steps `make verify` byte-identical.
 - 0x321F90 was interrupted and requeued (its stale 0.0% entry in queue_pct.tsv was discarded). Correction: it was NOT a usage limit. The user stopped the batch with `make nightly-stop` at 16:57:31 (the journal shows `Stopping kofxi-batch.service`; the batch log has no exit-7 line). It was not this session.
+- 0x351970 FUN_00351970 matched: local buffer must be unsigned char buf[4] (sp+28) not a scalar.
