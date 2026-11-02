@@ -1163,7 +1163,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1152 | 0x194190 | FUN_00194190 | 96 | rest | calls1 | 00194120 | matched | src/fun_00194190.c |
 | 1153 | 0x19be10 | FUN_0019be10 | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
 | 1154 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
-| 1155 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 001229d8 00122ec8 dptofp | todo |  |
+| 1155 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 001229d8 00122ec8 dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
 | 1156 | 0x19f0c0 | FUN_0019f0c0 | 96 | rest | calls4,fpu | 0011ad70 001229d8 00122ec8 dptofp | todo |  |
 | 1157 | 0x19f180 | FUN_0019f180 | 96 | rest | calls1 | rand_unitFloat | todo |  |
 | 1158 | 0x19f600 | FUN_0019f600 | 96 | rest | calls2 | 001215e8 001a6a40 | todo |  |
