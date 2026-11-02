@@ -9935,6 +9935,7 @@ s_3dd100 = 0x3DD100;
 s_3dd130 = 0x3DD130;
 s_3dd148 = 0x3DD148;
 s_3dd350 = 0x3DD350;
+s_3dd410 = 0x3DD410;
 s_3dd4d0 = 0x3DD4D0;
 s_3dd6d8 = 0x3DD6D8;
 g_ctype_tbl = 0x3DD6E8;
