@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "menuctx.h"
 
-extern char *g_1c09bf8; /* 0x1C09BF8 */
 extern void FUN_00204120(void);
 extern void FUN_00206df0(char *p);
 
@@ -8,5 +8,5 @@ extern void FUN_00206df0(char *p);
 void FUN_002076c0(void)
 {
     FUN_00204120();
-    FUN_00206df0(g_1c09bf8 + 0x824);
+    FUN_00206df0((char *)&g_1c09bf8->in);
 }
