@@ -1131,7 +1131,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1120 | 0x1453a0 | FUN_001453a0 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_001453a0.c |
 | 1121 | 0x145400 | FUN_00145400 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145400.c |
 | 1122 | 0x148470 | FUN_00148470 | 96 | rest | calls2 | 00143850 001438c0 | matched | src/fun_00148470.c |
-| 1123 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | failed | best 92.3%: only differs by an unused 'move t0,a1' (target uses non-likely beqz, ours beqzl+ld ra in delay slot); tried if/else swap, local copy of q, ternary arg, early return |
+| 1123 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | todo | retry: best 92.3%: only differs by an unused 'move t0,a1' (target uses non-likely beqz, ours beqzl+ld ra in delay slot); tried if/else swap, local copy of q, ternary arg, early return |
 | 1124 | 0x149340 | FUN_00149340 | 96 | rest | calls1 | 00160f80 | todo |  |
 | 1125 | 0x1493a0 | FUN_001493a0 | 96 | rest | calls1 | 00160f80 | todo |  |
 | 1126 | 0x14b030 | FUN_0014b030 | 96 | rest | calls1 | 0014b090 | todo |  |
