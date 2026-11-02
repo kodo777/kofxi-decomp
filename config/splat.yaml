@@ -665,7 +665,8 @@ segments:
       - [0x8AE40, asm, game_18ad40]   # game
       - [0x8AEE0, c, fun_0018ade0]   # game
       - [0x8AF10, c, fun_0018ae10]   # game
-      - [0x8AF50, asm, game_18ae50]   # game
+      - [0x8AF50, c, fun_0018ae50]   # game
+      - [0x8AFA0, asm, game_18aea0]   # game
       - [0x8AFF0, c, fun_0018aef0]   # game
       - [0x8B0A0, c, fun_0018afa0]   # game
       - [0x8B170, c, fun_0018b070]   # game

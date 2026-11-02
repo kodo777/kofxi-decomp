@@ -10330,6 +10330,7 @@ g_9bdb55 = 0x9BDB55;
 g_9bdb57 = 0x9BDB57;
 g_9bdb5a = 0x9BDB5A;
 g_9bdb5c = 0x9BDB5C;
+g_9bdb62 = 0x9BDB62;
 g_9bdb64 = 0x9BDB64;
 D_009BDB77 = 0x9BDB77;
 g_9bdb78 = 0x9BDB78;
