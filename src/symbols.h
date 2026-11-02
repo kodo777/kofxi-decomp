@@ -572,3 +572,4 @@ extern char s_3e6960[];
 extern unsigned char g_9cb268;  /* 0x9CB268 */
 extern unsigned char g_9cb269;  /* 0x9CB269 */
 extern unsigned char g_9cb26a;  /* 0x9CB26A */
+extern unsigned char g_1ddfe25;  /* 0x1DDFE25 */
