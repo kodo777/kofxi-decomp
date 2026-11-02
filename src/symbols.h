@@ -573,3 +573,8 @@ extern unsigned char g_9cb268;  /* 0x9CB268 */
 extern unsigned char g_9cb269;  /* 0x9CB269 */
 extern unsigned char g_9cb26a;  /* 0x9CB26A */
 extern unsigned char g_1ddfe25;  /* 0x1DDFE25 */
+extern int      g_1dfbe9c;     /* 0x1DFBE9C */
+extern SceneFn  g_1dfbea0;     /* 0x1DFBEA0 */
+extern int      g_1dfbeb0;     /* 0x1DFBEB0 */
+extern int      g_1dfbeb4;     /* 0x1DFBEB4 */
+extern int      g_1dfbeb8;     /* 0x1DFBEB8 */
