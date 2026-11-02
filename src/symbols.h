@@ -588,3 +588,4 @@ extern int g_9b4798;  /* 0x9B4798 */
 extern int g_9b47a0;  /* 0x9B47A0 */
 extern char g_9b47b0; /* 0x9B47B0 */
 void FUN_001b04a0();
+void FUN_0015c870(int a, int *b, int c, int d);  /* 0x15C870 */

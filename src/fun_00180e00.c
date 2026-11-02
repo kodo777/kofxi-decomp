@@ -1,0 +1,12 @@
+#include "symbols.h"
+
+/* fun_00180e00 0x180E00, 96 bytes */
+void FUN_00180e00(char *p, unsigned char flag)
+{
+    if (*(unsigned short *)(p + 0xea) == 0x26) {
+        if (flag == 1) {
+            FUN_0015c870(0xe0, FUN_00189f20(*(unsigned int *)(p + 0xdc)), 0, 0x78);
+        }
+    }
+    p[0xf7] = 0;
+}
