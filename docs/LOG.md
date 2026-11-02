@@ -314,3 +314,9 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x321F90 was interrupted and requeued (its stale 0.0% entry in queue_pct.tsv was discarded). Correction: it was NOT a usage limit. The user stopped the batch with `make nightly-stop` at 16:57:31 (the journal shows `Stopping kofxi-batch.service`; the batch log has no exit-7 line). It was not this session.
 - 0x351970 FUN_00351970 matched: local buffer must be unsigned char buf[4] (sp+28) not a scalar.
 - 0x1492E0 FUN_001492e0 matched on retry (92.3% -> 100%, 1 attempt): the "unused" move t0,a1 was a 5th call argument; FUN_00160f80 takes 5 args (src/fun_00160f80.c), m2c and the first attempt dropped it.
+
+## 2026-11-03 Stray-file handling
+- The 22:07 stop (exit 4) was an empty untracked `docs/LOG.md.tmpnote` left by 0x19F060's agent (`cat >> ...` is not an allowed command, so it could not remove it). The old cleanup only matched names ending in .tmp/.new/.bak/.orig/.rej. Item result was unaffected (0x19F060 failed at 31.2%, attempt committed).
+- batch.sh `clean_strays`: scratch-like names (.tmp/.new/.bak/.orig/.rej anywhere in the name) and 0-byte files outside src/ include/ nonmatching/ calib/ config/ are moved (never deleted) to build/stray/<stamp>/ and logged; STRAY_MAX (3) items in a row with strays stops the batch (exit 4); any other untracked file still exits 4.
+- Tested with a stub `claude` on PATH: 0-byte + non-empty in docs/ moved and logged (exit 0); a non-empty file in src/ exit 4; 3 in a row exit 4. Test rows removed from docs/MODELS.tsv.
+- Agents now keep scratch notes in build/scratch/ (skill, CLAUDE.md, docs/HEADLESS.md).

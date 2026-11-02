@@ -20,4 +20,4 @@ failing `make verify`, or 3 consecutive non-matches. It ends with `make verify` 
 (outside the build), so master keeps passing `make verify`. Since 2026-10-29 the four patterns fn.py/dis.py/make/grep are in `.claude/settings.json`.
 
 ## batch.sh exit codes
-0 all N items ran (or queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed; 6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout. The agent keeps scratch files in `tmp/` (gitignored); batch.sh's stray-suffix cleanup is only a backstop.
+0 all N items ran (or queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed; 6 three consecutive non-matches; 7 claude exited non-zero (usage limit, error); 8 per-item timeout. The agent keeps scratch notes in `build/scratch/` (gitignored) and creates no other files; batch.sh's `clean_strays` moves untracked leftovers (names with .tmp/.new/.bak/.orig/.rej, or 0-byte files outside src/ include/ nonmatching/ calib/ config/) to `build/stray/<stamp>/` and logs them; 3 items in a row with strays (STRAY_MAX) stops the batch with exit 4, as does any other untracked file.
