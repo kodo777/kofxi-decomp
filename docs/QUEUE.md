@@ -1238,7 +1238,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1227 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
 | 1228 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | parked | parked after batch 20261103-075405 / batch note: best 91.2%: only diff is delay slot: target beqzl with 'lui v0,5' in slot (else-block lui hoisted), ours plain beqz+nop and lui after. Tried if/else order, early return, 0x50000/0xF, hoisted local, ternary ?: with comma exprs, else do{}while(0). Untried: unsigned type for g_92f0f8, different debug_printfStub prototype |
 | 1229 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
-| 1230 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | todo | retry: best 97.4%: slt dest v1 vs v0 and bnez vs bnezl (likely branch with li -1 in delay slot); tried if(!(p[0]<idx)) with ret=-1 preset, else forms, early return, ret=0 preset |
+| 1230 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | failed | best 97.4%: slt dest v1 vs v0 and bnez vs bnezl; retry (3 attempts) all 77.0% (beqzl at + b, lhu into v0): ternary+comma expr, flipped compare idx>p[0] early return, int n=p[0] temp in if/else |
 | 1231 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | todo |  |
 | 1232 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | todo |  |
 | 1233 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | todo |  |
