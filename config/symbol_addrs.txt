@@ -9917,6 +9917,7 @@ s_3dcdb8 = 0x3DCDB8;
 s_3dcdd0 = 0x3DCDD0;
 s_3dce38 = 0x3DCE38;
 s_3dceb0 = 0x3DCEB0;
+s_3dd130 = 0x3DD130;
 s_3dd148 = 0x3DD148;
 s_3dd350 = 0x3DD350;
 s_3dd4d0 = 0x3DD4D0;

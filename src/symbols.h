@@ -582,3 +582,5 @@ void FUN_0020a460(void);
 void FUN_0020e910(int a, char *b, char *c);
 void FUN_0020e310(char *a, char *b);
 extern char s_3d64c0[], s_3d6700[], s_3d6610[];
+extern char s_3dd130[];
+void FUN_001a40d0();
