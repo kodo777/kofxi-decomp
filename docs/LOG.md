@@ -321,6 +321,9 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - Tested with a stub `claude` on PATH: 0-byte + non-empty in docs/ moved and logged (exit 0); a non-empty file in src/ exit 4; 3 in a row exit 4. Test rows removed from docs/MODELS.tsv.
 - Agents now keep scratch notes in build/scratch/ (skill, CLAUDE.md, docs/HEADLESS.md).
 
+## 2026-11-03 FUN_002054b0 (0x2054B0)
+Matched in 4 attempts. `base + idx` operand order (addu a1,a1,a2) came from `(unsigned int)idx_var + (unsigned int)ptr` with the index in its own local; pointer-side arithmetic was canonicalised the other way. New global g_9eb7d0 (0x9EB7D0).
+
 ## 2026-11-02 PCSX2 results applied
 Camera block renamed from the PCSX2 session (margin*/view*/home*/unk_4A, scrollX/scrollY and stage size confirmed), gfx_setBgColors -> gfx_setFadeColors (confirmed; params
 topLeft/topRight/bottom, 0xAARRGGBB). Applied by build/apply-pcsx2.sh with `make verify` byte-identical after each group; details in docs/PASS-PLAN.md section 5.

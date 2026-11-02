@@ -10491,6 +10491,7 @@ g_gameMode = 0x9E9780;
 g_9e9790 = 0x9E9790;
 g_9e9794 = 0x9E9794;
 g_9e9798 = 0x9E9798;
+g_9eb7d0 = 0x9EB7D0;
 g_9eb7d8 = 0x9EB7D8;
 g_9eb7e8 = 0x9EB7E8;
 g_9eb7f8 = 0x9EB7F8;
