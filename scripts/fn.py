@@ -16,7 +16,7 @@
   pct ADDR                  best recorded match % of a failed unit (structured: config/queue_pct.tsv, written by `fail`; `fail ... --pct N` overrides the % parsed from the reason)
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
-  requeue ADDR              marks a failed row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
+  requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import os, csv, json, os, re, subprocess, sys
 OFF = 0xFFF00
@@ -202,7 +202,7 @@ elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, 
     setrow(a, 'blocked', sys.argv[3] + (' | was %s: %s' % (c[8], c[9]) if c[9] and c[8] != 'blocked' and '--keep-note' in sys.argv else ''))
 elif cmd == 'retry':    # retry ADDR : failed row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if >= 95% register-only, then park
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
-    if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
+    if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)
     setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
 elif cmd == 'pct':      # pct ADDR : best recorded match % (config/queue_pct.tsv, set by `fail`); empty if none
     a = int(sys.argv[2], 0); P = read_pct()
@@ -227,7 +227,7 @@ elif cmd == 'gcc':
     setrow(a, 'gcc-unit', sys.argv[3] + ('' if c[8] == 'gcc-unit' or not c[9] else ' | was %s: %s' % (c[8], c[9]) ))
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
-    if c is None or c[8] != 'failed': sys.exit('0x%X is not a failed row' % a)
+    if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)
     setrow(a, 'todo', 'retry: ' + c[9]); print('requeued 0x%X' % a)
 elif cmd == 'size': print(next((c[4] for _, c in rows()[1] if int(c[2], 16) == int(sys.argv[2], 0)), ''))
 elif cmd == 'unitof': print(uname(int(sys.argv[2], 0)).lower())
