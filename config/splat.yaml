@@ -1217,6 +1217,7 @@ segments:
       - [0x232A80, asm, game_332980]   # game
       - [0x236AA0, c, fun_003369a0]   # game
       - [0x236B10, asm, game_336a10]   # game
+      - [0x236F10, c, fun_00336e10]   # game
       - [0x236F50, c, fun_00336e50]   # game
       - [0x236FA0, asm, game_336ea0]   # game
       - [0x239F90, c, fun_00339e90]   # game
