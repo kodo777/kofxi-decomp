@@ -1,0 +1,18 @@
+#include "symbols.h"
+
+extern int math_compareOp(int a, int b, int op);
+extern void FUN_00143850(void *p, int v);
+
+typedef struct {
+    char pad[0x406];
+    unsigned short arr[1];
+} S;
+
+int FUN_00145330(unsigned short *a, S *b)
+{
+    int v = a[0];
+    if ((unsigned short)math_compareOp(b->arr[a[1]], a[2], a[3])) {
+        FUN_00143850(b, v);
+    }
+    return 4;
+}
