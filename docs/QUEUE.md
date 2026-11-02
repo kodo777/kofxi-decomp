@@ -942,7 +942,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 931 | 0x205210 | FUN_00205210 | 64 | rest | calls1 | 00205180 | matched | src/fun_00205210.c |
 | 932 | 0x2057c0 | FUN_002057c0 | 64 | rest | calls1 | 00205750 | matched | src/fun_002057c0.c |
 | 933 | 0x208190 | FUN_00208190 | 64 | rest | calls1 | 002041d0 | matched | src/fun_00208190.c |
-| 934 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | failed | best 90.8%: target builds address in a0 (lui+addiu, 0-offset lhu/sh/lhu); ours folds offset into lui base or uses v1. Tried plain/volatile global, volatile ptr, array elem, const-cast ptr |
+| 934 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | todo | retry: best 90.8%: target builds address in a0 (lui+addiu, 0-offset lhu/sh/lhu); ours folds offset into lui base or uses v1. Tried plain/volatile global, volatile ptr, array elem, const-cast ptr |
 | 935 | 0x209f40 | FUN_00209f40 | 64 | rest | calls2 | 001a3420 002099d0 | todo |  |
 | 936 | 0x209fd0 | FUN_00209fd0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | todo |  |
 | 937 | 0x2ff1b0 | FUN_002ff1b0 | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | todo |  |
