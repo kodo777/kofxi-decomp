@@ -1176,3 +1176,5 @@
 0x9cb250	g_9cb250	-
 0x366400	s_366400	-
 0x9eb7d0	g_9eb7d0	-
+0x3ef970	s_3ef970	-
+0x2099e0	task_setOrCreate	guess
