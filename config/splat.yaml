@@ -399,7 +399,7 @@ segments:
       - [0x63DE0, c, fun_00163ce0]   # game
       - [0x63E40, c, fun_00163d40]   # game
       - [0x63E70, c, fun_00163d70]   # game
-      - [0x63E80, asm, game_163d80]   # game
+      - [0x63E80, c, fun_00163d80]   # game
       - [0x63EE0, c, fun_00163de0]   # game
       - [0x63EF0, c, fun_00163df0]   # game
       - [0x63F00, c, fun_00163e00]   # game
