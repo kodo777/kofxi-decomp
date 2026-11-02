@@ -306,3 +306,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - FUN_0013b360 (0x13B360) matched: reads next byte from 47-byte buffer g_415bc0 (index g_415bf0), skipping 0xFF, refilling via FUN_0013b290. Needed (unsigned) cast for sltiu and p=base; p+=idx for reg order.
 - 0x14AC40 FUN_0014ac40: call + inline asm sync/ei matched with __asm__ __volatile__
 - 0x143c10/0x143c40: pair of pointer-table callbacks (set sound/idx from byte; set flag 0x10 + store halfword) matched in one unit; unsigned mask needed for srl.
+- 0x14DDA0 FUN_0014dda0 matched (retry): `unsigned char c = 0x30; c += f()` with f declared returning unsigned char; u8 local gave daddiu, u8 return dropped the extra andi on v0.

@@ -81,6 +81,7 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 
 ## Structs and flag bytes (struct recovery, 2026-10-29)
 - `li v0,0xff` as `addiu` (target) vs `daddiu` (ours) for a returned constant: the local and the return type are `int`, not `unsigned char`; a `u8` return/local gives `daddiu` (FUN_0018ba10, 97.9% -> 99.3%).
+- Same for a constant held in s0 across a call (`daddiu s0,zero,0x30`): make the local `unsigned char`. If ours then adds `andi v0,0xff` on the call result before the add, declare the callee as returning `unsigned char` (FUN_0014dda0, 96.8% -> 100%).
 - `li v1,0xffff; sh` (ori) needs an `unsigned short` store of `0xffff`; a signed `short` store gives `addiu v1,zero,-1`. (FUN_0032a750)
 - **Global struct members compile like separate scalars**: `g_settings.opt0 = x` is `lui %hi(g_settings+3)` / `sb %lo(g_settings+3)`, one pair per access, no shared base register; converting scalar globals into one `extern` struct changed no instruction in scene_CntDemoB, scene_AttractLeaderSel, scene_TitleToDemo.
 - **The original used masks, not bitfields**, for flag bytes: CW compiles a 1-bit field test to `lbu; dsll32 28; dsrl32 31; beqz` and a store to `li -5; and; andi zero,1; sll; or; sb`, never the original's `andi 0x8` / `ori 0x4` / `andi 0xfb`. Keep `unsigned char flags` + `#define` masks. (CW does allocate bitfields from the LSB, and an `unsigned int` bitfield struct of 8 bits has sizeof 1.)
