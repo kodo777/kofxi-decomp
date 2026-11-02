@@ -120,6 +120,8 @@ int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, return
 void FUN_00156350(int a, SceneFn b);   /* 0x156350: FUN_00156380(a); scene_setNext(b); */
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
 void FUN_00155940(void);               /* 0x155940 */
+void FUN_00131c70(void);               /* 0x131c70 */
+extern char s_3515d0[];                /* 0x3515D0 */
 void FUN_00329840(int p);              /* 0x329840 */
 extern unsigned char g_92f364;         /* 0x92F364 */
 void scene_CharaSelect(int p);         /* 0x130EE0 */
