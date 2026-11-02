@@ -1210,7 +1210,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1199 | 0x345df0 | FUN_00345df0 | 96 | rest | calls4 | 001a48c0 002099d0 002099e0 00221a58 | matched | src/fun_00345df0.c |
 | 1200 | 0x3474f0 | FUN_003474f0 | 96 | rest | calls3 | 002099e0 00300f30 00343460 | matched | src/fun_003474f0.c |
 | 1201 | 0x347dd0 | FUN_00347dd0 | 96 | rest | calls2 | 00129f70 00156350 | parked | parked after batch 20261103-075405 / batch note: best 59.2%: target keeps &g_1dedddc0 in s0 (32-byte frame, sq s0); ours folds base into lui/addiu, 16-byte frame. Tried struct/int*/literal-addr pointer, reassigned p; same as 0x34b300 |
-| 1202 | 0x3499d0 | FUN_003499d0 | 96 | rest | calls2 | 002099e0 00343460 | todo |  |
+| 1202 | 0x3499d0 | FUN_003499d0 | 96 | rest | calls2 | 002099e0 00343460 | matched | src/fun_003499d0.c |
 | 1203 | 0x349d20 | FUN_00349d20 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | todo |  |
 | 1204 | 0x34a160 | FUN_0034a160 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | todo |  |
 | 1205 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | todo |  |
