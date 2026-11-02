@@ -12,7 +12,7 @@ typedef struct Pair {
     short b;
 } Pair;
 
-extern Slot g_415dc0[14];
+extern Slot g_slots[14];
 extern short g_35e3b0; /* 0x35E3B0 */
 extern short g_35e3b2; /* 0x35E3B2 */
 
@@ -28,7 +28,7 @@ unsigned char FUN_0014ce20(unsigned char a, unsigned char b, unsigned char c)
         return 0xff;
     }
     for (i = a; i < b; i++) {
-        Slot *s = &g_415dc0[i];
+        Slot *s = &g_slots[i];
         if (s->f0 == 0) {
             return i;
         }

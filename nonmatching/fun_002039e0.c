@@ -9,14 +9,14 @@ typedef struct {
     unsigned char tbl[1];
 } S2039E0;
 
-extern S2039E0 *g_1c09bf8; /* 0x1C09BF8 */
+extern S2039E0 *g_menuCtx; /* 0x1C09BF8 */
 extern unsigned short *g_1c09bf0; /* 0x1C09BF0 */
 extern unsigned char D_3998A0[];
 
 /* FUN_002039e0 0x2039E0, 144 bytes */
 void FUN_002039e0(char *r, char *g, char *b, int idx, int base)
 {
-    S2039E0 *s = g_1c09bf8;
+    S2039E0 *s = g_menuCtx;
     unsigned char *p = (unsigned char *)s + idx;
     unsigned char t = D_3998A0[s->f0];
     unsigned short c = *(unsigned short *)((char *)g_1c09bf0 +

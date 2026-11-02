@@ -5,10 +5,10 @@
 
 void FUN_002081d0(void)
 {
-    g_1c09bf8->f1C = 0;
-    g_1c09bf8->f18 = 0;
-    g_1c09bf8->f4F7 = 9;
-    if (g_1c09bf8->f14 == 0) {
-        g_1c09bf8->f4F1 = 1;
+    g_menuCtx->f1C = 0;
+    g_menuCtx->f18 = 0;
+    g_menuCtx->f4F7 = 9;
+    if (g_menuCtx->f14 == 0) {
+        g_menuCtx->f4F1 = 1;
     }
 }

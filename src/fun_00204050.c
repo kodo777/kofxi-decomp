@@ -5,9 +5,9 @@
 
 void FUN_00204050(void)
 {
-    MenuIn *p = &g_1c09bf8->in;
+    MenuIn *p = &g_menuCtx->in;
 
-    if (!(g_1c09bf8->fA94 & 0x92400)) {
+    if (!(g_menuCtx->fA94 & 0x92400)) {
         if (p->f30 & 4) {
             if (p->f8c & 2)
                 p->x = p->bx + p->dx * 2;

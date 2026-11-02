@@ -7,7 +7,7 @@ extern unsigned short D_9BF240[];
 /* FUN_00203960 0x203960, 128 bytes */
 void FUN_00203960(char *r, char *g, char *b, int idx, int base)
 {
-    MenuCtx *s = g_1c09bf8;
+    MenuCtx *s = g_menuCtx;
     unsigned char t = D_3998A0[s->f0];
     int k = base + (s->f20 << 8);
     unsigned short c = *(unsigned short *)((char *)D_9BF240 + (t << 10) +

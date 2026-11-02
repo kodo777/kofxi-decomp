@@ -8,5 +8,5 @@ extern void FUN_00206df0(char *p);
 void FUN_002076c0(void)
 {
     FUN_00204120();
-    FUN_00206df0((char *)&g_1c09bf8->in);
+    FUN_00206df0((char *)&g_menuCtx->in);
 }

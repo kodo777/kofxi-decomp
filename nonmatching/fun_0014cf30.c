@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_415dc0+0x4155 vs target D_00419F15 */
+/* NON-MATCHING best attempt: 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_slots+0x4155 vs target D_00419F15 */
 #include "symbols.h"
 
 typedef struct Slot {
@@ -20,7 +20,7 @@ typedef struct Best {
     unsigned char val;
 } Best;
 
-extern Slot g_415dc0[14];
+extern Slot g_slots[14];
 extern short g_35e3b8; /* 0x35E3B8 */
 extern short g_35e3ba; /* 0x35E3BA */
 
@@ -59,9 +59,9 @@ unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
         return 0xff;
     }
     hi.idx = a;
-    hi.val = g_415dc0[a].f4155 - 0;
+    hi.val = g_slots[a].f4155 - 0;
     for (i = a; i < b; i++) {
-        Slot *s = &g_415dc0[i];
+        Slot *s = &g_slots[i];
         if (s->f0 == 0) {
             return i;
         }

@@ -3,12 +3,12 @@
 
 extern char D_3998A0[];
 extern char D_9BF240[];
-extern char *g_1c09bf8;
+extern char *g_menuCtx;
 
 /* FUN_00203ba0 0x203BA0, 176 bytes */
 void FUN_00203ba0(unsigned char r, unsigned char g, unsigned char b, int x, int y)
 {
-    char *base = g_1c09bf8;
+    char *base = g_menuCtx;
     char *row = (char *)(x + (int)base);
     unsigned char c = *(unsigned char *)(D_3998A0 + *(int *)base);
     unsigned short *p = (unsigned short *)(D_9BF240 + (c << 10)

@@ -247,7 +247,7 @@ void FUN_0033ba10(void);  /* 0x33BA10 */
 extern int g_9bda20;
 extern unsigned short g_92f108, g_92f10a;
 extern float g_92f130[][6], g_92f134[][6];
-extern unsigned short g_92f100, g_92f102;
+extern unsigned short g_stageW, g_stageH;
 extern unsigned short g_92f348;
 extern short g_92f10c, g_92f10e, g_92f110, g_92f112;
 extern unsigned char g_9bd9c8;

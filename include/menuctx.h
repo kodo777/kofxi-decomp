@@ -1,4 +1,4 @@
-/* Context object behind the pointer at 0x1C09BF8 (g_1c09bf8), shared by FUN_002039xx..FUN_002081xx (menu/UI code).
+/* Context object behind the pointer at 0x1C09BF8 (g_menuCtx), shared by FUN_002039xx..FUN_002081xx (menu/UI code).
  * Merged from 14 per-file views (docs/PASS-PLAN.md S1): no offset has two types or sizes. Names: f<offset> = member at that offset,
  * confirmed = type and offset seen in matched code; the object's role (menu context) is a guess. Gaps are padding. */
 #ifndef MENUCTX_H
@@ -77,6 +77,6 @@ typedef struct MenuCtx {
     unsigned char fB2D;   /* 0xB2D */
 } MenuCtx;
 
-extern MenuCtx *g_1c09bf8; /* 0x1C09BF8 */
+extern MenuCtx *g_menuCtx; /* 0x1C09BF8 */
 
 #endif

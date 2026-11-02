@@ -8,7 +8,7 @@ typedef struct Slot {
     char pad2[0x38];
 } Slot;
 
-extern Slot g_415dc0[14];
+extern Slot g_slots[14];
 extern unsigned char g_415d18;
 extern int g_87eae0;
 extern unsigned char g_87ead8;
@@ -21,7 +21,7 @@ void FUN_001bb010(int a, int b);
 void slots_releaseAll(void)
 {
     int i;
-    Slot *s = g_415dc0;
+    Slot *s = g_slots;
     for (i = 0; i < 14; i++, s++) {
         int t = s->f4144 & 0xFFF;
         if (t != 0x125 && t != 0x126 && t != 0x13E) {

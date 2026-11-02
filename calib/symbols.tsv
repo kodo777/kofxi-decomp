@@ -141,7 +141,7 @@
 0x9b4140	g_9b4140	-
 0x9b4148	g_9b4148	-
 0x3dd350	s_3dd350	-
-0x415DC0	g_415dc0	-
+0x415DC0	g_slots	guess
 0x415D18	g_415d18	-
 0x87EAE0	g_87eae0	-
 0x87EAD8	g_87ead8	-
@@ -326,8 +326,8 @@
 0x1ddea7c	g_1ddea7c	-
 0x9bec90	g_9bec90	-
 0x9bda20	g_9bda20	-
-0x92f100	g_92f100	-
-0x92f102	g_92f102	-
+0x92f100	g_stageW	likely
+0x92f102	g_stageH	likely
 0x92f108	g_92f108	-
 0x92f10a	g_92f10a	-
 0x9bdb3c	g_9bdb3c	-
@@ -507,7 +507,7 @@
 0x9BBD94	g_9bbd94	-
 0x9be8e0	g_9be8e0	-
 0x1C09BF0	g_1c09bf0	-
-0x1C09BF8	g_1c09bf8	-
+0x1C09BF8	g_menuCtx	guess
 0x39a390	g_39a390	-
 0x3c0720	D_3C0720	-
 0x1d34778	g_1d34778	-
