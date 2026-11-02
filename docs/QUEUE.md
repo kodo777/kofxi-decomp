@@ -1167,7 +1167,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1156 | 0x19f0c0 | FUN_0019f0c0 | 96 | rest | calls4,fpu | 0011ad70 001229d8 00122ec8 dptofp | parked | parked after batch 20261103-075405 / batch note: best 42.9%: target builds 64-bit const into s0 (callee-saved) before calling FUN_00122ec8; ours calls it first. Tried long long const/locals, double literal with double prototypes (best). Same issue as sibling 0x19f060 |
 | 1157 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
 | 1158 | 0x19f600 | FUN_0019f600 | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
-| 1159 | 0x1a2e20 | FUN_001a2e20 | 96 | rest | calls1 | 00127120 | todo |  |
+| 1159 | 0x1a2e20 | FUN_001a2e20 | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
 | 1160 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 001a4b80 pool_freeBlockCoalesce | todo |  |
 | 1161 | 0x203e40 | FUN_00203e40 | 96 | rest | calls3 | 0015ed70 00203da0 00204120 | todo |  |
 | 1162 | 0x2054b0 | FUN_002054b0 | 96 | rest | calls1 | 00203a70 | todo |  |
