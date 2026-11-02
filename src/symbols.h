@@ -142,9 +142,9 @@ void task_initPool(void);              /* 0x155A10 */
 void FUN_00155ca0();             /* 0x155CA0 */
 void slots_resetGlobals(void);              /* 0x14CC60 */
 void slots_releaseAll(void);              /* 0x14D1F0 */
-void FUN_00197f80(void);              /* 0x197F80 */
+void slots32_release(void);              /* 0x197F80 */
 void FUN_0019f540(void);              /* 0x19F540 */
-void FUN_00303640(void);              /* 0x303640 */
+void gfx_swapQueue(void);              /* 0x303640 */
 extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */
@@ -558,7 +558,7 @@ extern int g_9bda28;                    /* 0x9BDA28 */
 int FUN_0019f5f0(int a, int b);   /* 0x19F5F0 */
 int FUN_0019f600(void);   /* 0x19F600 */
 extern signed char g_9bcf20;          /* 0x9BCF20 */
-void FUN_001a0cc0(void);             /* 0x1A0CC0 */
+void side_setReady(void);             /* 0x1A0CC0 */
 void FUN_00193a80(int p);            /* 0x193A80 */
 
 extern char s_3e68f0[];

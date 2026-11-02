@@ -6,8 +6,8 @@ extern unsigned char  g_4155c8;
 extern char s_3dc460[];
 extern char s_3dc470[];
 
-extern void FUN_001a0d40(void);
-extern void FUN_001a0c00(void);
+extern void side_flushPending(void);
+extern void side_resetByMode(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
@@ -22,8 +22,8 @@ extern void FUN_001300e0(int);
 void scene_AttractRanking(int p)
 {
     setSceneId(0x103);
-    FUN_001a0d40();
-    FUN_001a0c00();
+    side_flushPending();
+    side_resetByMode();
     sys_resetForScene();
     task_initPool();
     slots_releaseAll();

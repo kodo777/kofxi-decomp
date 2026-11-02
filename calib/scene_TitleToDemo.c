@@ -6,16 +6,16 @@ extern unsigned char  g_92f360;
 extern unsigned char  g_9ba220;
 extern int            g_9ba228;
 
-extern void FUN_001717d0(void);
+extern void fx_initAll8(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_001a0c00(void);
+extern void side_resetByMode(void);
 extern void gfx_setBgColors(int, int, int);
 extern void setSceneId(int);
 extern void scene_setNext(SceneFn);
-extern void FUN_001762f0(void);
-extern void FUN_001768a0(int, int);
-extern void FUN_00178450(void);
+extern void result_resetState(void);
+extern void result_createTask(int, int);
+extern void result_clearFlag(void);
 extern void scene_change(SceneFn, int);
 extern void scene_ReturnToTitle(int);
 extern void scene_AttractLeaderSel(int);
@@ -24,10 +24,10 @@ extern void FUN_003297d0(int);
 
 void scene_TitleToDemo(int p)
 {
-    FUN_001717d0();
+    fx_initAll8();
     task_initPool();
     slots_releaseAll();
-    FUN_001a0c00();
+    side_resetByMode();
     gfx_setBgColors(0, 0, 0);
     setSceneId(8);
     if (g_prevSceneId == 0) {
@@ -35,9 +35,9 @@ void scene_TitleToDemo(int p)
     } else {
         scene_setNext(scene_AttractLeaderSel);
     }
-    FUN_001762f0();
-    FUN_001768a0(p, 14);
-    FUN_00178450();
+    result_resetState();
+    result_createTask(p, 14);
+    result_clearFlag();
     if (g_92f360 == 1) {
         scene_change(FUN_00329760, p);
     } else {

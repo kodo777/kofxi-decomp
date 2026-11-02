@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001a0c00 0x1A0C00, 112 bytes */
-void FUN_001a0c00(void)
+/* side_resetByMode 0x1A0C00, 112 bytes */
+void side_resetByMode(void)
 {
     g_9bdae0 &= 0xFC;
     g_9bdad8 &= 0xFC;

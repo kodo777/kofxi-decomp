@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00178450 0x178450, 16 bytes */
-void FUN_00178450(void)
+/* result_clearFlag 0x178450, 16 bytes */
+void result_clearFlag(void)
 {
     g_9bace8 = 0;
 }

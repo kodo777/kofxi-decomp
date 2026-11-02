@@ -648,20 +648,20 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 637 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
 | 638 | 0x31e7f0 | gfx_setBgColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
 | 639 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
-| 640 | 0x178450 | FUN_00178450 | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
-| 641 | 0x1717d0 | FUN_001717d0 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
-| 642 | 0x1762f0 | FUN_001762f0 | 64 | scene-d1 | calls1 | mem_setWords | matched | src/fun_001762f0.c |
-| 643 | 0x1a0c00 | FUN_001a0c00 | 112 | scene-d1 | - |  | matched | src/fun_001a0c00.c |
-| 644 | 0x1768a0 | FUN_001768a0 | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | matched | src/fun_001768a0.c |
+| 640 | 0x178450 | result_clearFlag | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
+| 641 | 0x1717d0 | fx_initAll8 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
+| 642 | 0x1762f0 | result_resetState | 64 | scene-d1 | calls1 | mem_setWords | matched | src/fun_001762f0.c |
+| 643 | 0x1a0c00 | side_resetByMode | 112 | scene-d1 | - |  | matched | src/fun_001a0c00.c |
+| 644 | 0x1768a0 | result_createTask | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | matched | src/fun_001768a0.c |
 | 645 | 0x14bc30 | FUN_0014bc30 | 224 | scene-d1 | calls2,rodata2 | 001284a8 0014adf0 | matched | src/fun_0014bc30.c |
 | 646 | 0x1307e0 | FUN_001307e0 | 32 | scene-d1 | - |  | matched | src/fun_001307e0.c |
 | 647 | 0x156390 | scene_setLabel | 64 | scene-d1 | calls1 | 0012a598 | matched | src/scene_setlabel.c |
-| 648 | 0x1a0d40 | FUN_001a0d40 | 128 | scene-d1 | calls1 | 0019ffc0 | matched | src/fun_001a0d40.c |
+| 648 | 0x1a0d40 | side_flushPending | 128 | scene-d1 | calls1 | 0019ffc0 | matched | src/fun_001a0d40.c |
 | 649 | 0x1558c0 | sys_resetForScene | 128 | scene-d1 | calls7 | 0014cc60 0014d1f0 00155a10 00197f80 0019f540 00303640 0031e7 | matched | src/fun_001558c0.c |
 | 650 | 0x155b50 | task_create | 336 | scene-d1 | calls5 | 0012a598 00156000 00156040 00156070 0019f590 | matched | src/task_create.c |
-| 651 | 0x1a0cc0 | FUN_001a0cc0 | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
+| 651 | 0x1a0cc0 | side_setReady | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
 | 652 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
-| 653 | 0x197f80 | FUN_00197f80 | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
+| 653 | 0x197f80 | slots32_release | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
 | 654 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
 | 655 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | matched | src/fun_001507e0.c |
 | 656 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 pool_allocSlot9eb900 001a5870 | matched | src/fun_001a4b00.c |
@@ -698,7 +698,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 687 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014adf0.c |
 | 688 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | matched | src/fun_0019ffc0.c |
 | 689 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
-| 690 | 0x303640 | FUN_00303640 | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
+| 690 | 0x303640 | gfx_swapQueue | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
 | 691 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
 | 692 | 0x156000 | FUN_00156000 | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |
 | 693 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | matched | src/fun_00156070.c |

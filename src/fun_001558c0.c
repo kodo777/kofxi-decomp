@@ -7,11 +7,11 @@ void sys_resetForScene(void)
     task_initPool();
     slots_resetGlobals();
     slots_releaseAll();
-    FUN_00197f80();
+    slots32_release();
     FUN_0019f540();
     g_9bd9a8 = 0;
     g_9bd3a8 = 0;
     g_3663c0 = -1;
     g_3663c8 = -1;
-    FUN_00303640();
+    gfx_swapQueue();
 }

@@ -6,11 +6,11 @@ extern int           g_9b4828;
 extern char s_3dd4d0[];
 
 extern void gfx_setBgColors(int, int, int);
-extern void FUN_001a0d40(void);
+extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_001a0cc0(void);
+extern void side_setReady(void);
 extern void FUN_0019d740(int);
 extern void FUN_00170c20(int);
 extern void FUN_00170c70(int);
@@ -25,7 +25,7 @@ void scene_CntDemoB(int p)
     int *q;
 
     sys_resetForScene();
-    FUN_001a0d40();
+    side_flushPending();
     task_initPool();
     slots_releaseAll();
     gfx_setBgColors(0, 0, 0);
@@ -33,7 +33,7 @@ void scene_CntDemoB(int p)
     scene_setNext(FUN_0019d740);
     g_9b4830 = 0;
     v = g_9bdb00;
-    FUN_001a0cc0();
+    side_setReady();
     if ((g_settings.flags & SETF_3) && (v & 3) != 3) {
         q = task_create(FUN_001711b0, s_3dd4d0, 9, 4, 0)->p;
         g_9b4828 = 0;

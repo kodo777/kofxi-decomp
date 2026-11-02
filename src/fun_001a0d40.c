@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001a0d40 0x1A0D40, 128 bytes */
-void FUN_001a0d40(void)
+/* side_flushPending 0x1A0D40, 128 bytes */
+void side_flushPending(void)
 {
     int i;
     for (i = 0; i < 4; i++) {

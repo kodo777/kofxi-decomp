@@ -13,15 +13,15 @@ extern unsigned char g_9cb273;
 extern char s_3dc5a8[];
 extern char s_3dc5c0[];
 
-extern void FUN_001a0d40(void);
+extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_00197f80(void);
+extern void slots32_release(void);
 extern void FUN_001507e0(void);
 extern void FUN_00130980(int);
 extern void FUN_00130840(int);
-extern void FUN_001a0cc0(void);
+extern void side_setReady(void);
 extern void FUN_00134660(void);
 extern void FUN_001354a0(void);
 extern void FUN_00134930(int);
@@ -31,14 +31,14 @@ extern void scene_AttractDemoFight(int);
 
 void scene_AttractLeaderSel(int p)
 {
-    FUN_001a0d40();
+    side_flushPending();
     sys_resetForScene();
     task_initPool();
     slots_releaseAll();
-    FUN_00197f80();
+    slots32_release();
     g_4158c0 = 0;
     g_4158b8 = 0;
-    FUN_001a0d40();
+    side_flushPending();
     g_9bda98 = 0;
     g_9bdaa0 = 2;
     g_92f338 = 0;
@@ -55,7 +55,7 @@ void scene_AttractLeaderSel(int p)
     task_create(FUN_001354a0, s_3dc5a8, 9, 4, 0);
     setSceneId(0x104);
     scene_setNext(scene_AttractDemoFight);
-    FUN_001a0cc0();
+    side_setReady();
     FUN_00134660();
     scene_setLabel(s_3dc5c0);
     scene_change(FUN_00134930, p);

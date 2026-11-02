@@ -10,8 +10,8 @@ extern unsigned char g_9cb270;
 extern unsigned char g_9cb273;
 extern unsigned char g_9cb274;
 
-extern void FUN_001a0d40(void);
-extern void FUN_001a0cc0(void);
+extern void side_flushPending(void);
+extern void side_setReady(void);
 extern void FUN_001507e0(void);
 extern void FUN_00130980(int);
 extern void FUN_00130840(int);
@@ -21,8 +21,8 @@ extern void FUN_00130e30(int);
 
 void scene_ModeSetup(int p)
 {
-    FUN_001a0d40();
-    FUN_001a0cc0();
+    side_flushPending();
+    side_setReady();
     g_9bda98 = 0;
     g_9bdaa0 = 2;
     g_92f338 = 0;

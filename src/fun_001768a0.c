@@ -9,8 +9,8 @@ extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0019f590(void *p, int v, int n);
 extern void FUN_001785c0(short v);
 
-/* FUN_001768a0 0x1768A0, 144 bytes */
-void FUN_001768a0(int arg, long id)
+/* result_createTask 0x1768A0, 144 bytes */
+void result_createTask(int arg, long id)
 {
     Task *t = task_create(FUN_001763f0, s_3dd6d8, 0, 0xD8, 0);
     TaskData *d;

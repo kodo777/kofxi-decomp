@@ -5,11 +5,11 @@ extern unsigned char g_4158b8;
 extern char s_3dc5a8[];
 extern char s_3dc5d8[];
 
-extern void FUN_001a0d40(void);
+extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_00197f80(void);
+extern void slots32_release(void);
 extern int  FUN_001347f0(void);
 extern void FUN_00134970(void);
 extern void FUN_00130800(void);
@@ -23,11 +23,11 @@ extern void scene_GamePlay(int);
 /* scene_LeaderSelect 0x134850, 224 bytes */
 void scene_LeaderSelect(int p)
 {
-    FUN_001a0d40();
+    side_flushPending();
     sys_resetForScene();
     task_initPool();
     slots_releaseAll();
-    FUN_00197f80();
+    slots32_release();
     g_4158c0 = 0;
     g_4158b8 = 0;
     if (FUN_001347f0()) {

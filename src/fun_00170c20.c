@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char g_9b4830;
-extern void FUN_001a0cc0(void);
+extern void side_setReady(void);
 extern void FUN_0031f4c0(void);
 extern void FUN_00170c70(int);
 
@@ -9,7 +9,7 @@ extern void FUN_00170c70(int);
 void FUN_00170c20(int a)
 {
     if (g_9b4830 != 0) {
-        FUN_001a0cc0();
+        side_setReady();
         scene_change(FUN_00170c70, a);
     }
     FUN_0031f4c0();

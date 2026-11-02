@@ -6,7 +6,7 @@ extern unsigned char  g_9b4148;
 extern unsigned short g_9b4140;
 extern char s_3dd350[];
 
-extern void FUN_001a0d40(void);
+extern void side_flushPending(void);
 extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
@@ -18,7 +18,7 @@ extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 void scene_WinQuote_A(int p)
 {
     setSceneId(0x308);
-    FUN_001a0d40();
+    side_flushPending();
     sys_resetForScene();
     task_initPool();
     slots_releaseAll();

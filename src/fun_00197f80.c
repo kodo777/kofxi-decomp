@@ -5,8 +5,8 @@ extern void FUN_00197ff0(void);
 extern int g_9bd3a0;
 extern int g_9bd3b0[32];
 
-/* FUN_00197f80 0x197F80, 112 bytes */
-void FUN_00197f80(void)
+/* slots32_release 0x197F80, 112 bytes */
+void slots32_release(void)
 {
     int i;
     for (i = 0; i < 32; i++) {

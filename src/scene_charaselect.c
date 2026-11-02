@@ -8,8 +8,8 @@ extern char s_3dc4e0[];
 
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void FUN_001a0d40(void);
-extern void FUN_001a0cc0(void);
+extern void side_flushPending(void);
+extern void side_setReady(void);
 extern void sys_resetForScene(void);
 extern void gfx_setBgColors(int, int, int);
 extern void FUN_00130800(void);
@@ -22,8 +22,8 @@ void scene_CharaSelect(int p)
 {
     FUN_001a4b00();
     FUN_0032c7d0();
-    FUN_001a0d40();
-    FUN_001a0cc0();
+    side_flushPending();
+    side_setReady();
     sys_resetForScene();
     gfx_setBgColors(0, 0, 0);
     setSceneId(0x301);
