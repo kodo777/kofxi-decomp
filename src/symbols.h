@@ -542,3 +542,7 @@ extern char g_9b47d8[];  /* 0x9B47D8 */
 extern char g_9b47c8;  /* 0x9B47C8 */
 extern char g_9b47b8;  /* 0x9B47B8 */
 extern void *g_9ba344;                    /* 0x9BA344 */
+void FUN_001a4610(int a);              /* 0x1A4610 */
+void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
+void FUN_002fff90(void);                /* 0x2FFF90 */
+extern int g_9e9728;                    /* 0x9E9728 */
