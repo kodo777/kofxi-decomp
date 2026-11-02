@@ -1074,7 +1074,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1063 | 0x30d380 | FUN_0030d380 | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
 | 1064 | 0x30d4a0 | FUN_0030d4a0 | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
 | 1065 | 0x312740 | FUN_00312740 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
-| 1066 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | failed | best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
+| 1066 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | parked after batch 20261102-154500 / batch note: best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
 | 1067 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | todo |  |
 | 1068 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | todo |  |
 | 1069 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | todo |  |
