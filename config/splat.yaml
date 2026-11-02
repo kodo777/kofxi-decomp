@@ -1159,6 +1159,7 @@ segments:
       - [0x20D480, c, fun_0030d380]   # game
       - [0x20D4D0, c, fun_0030d3d0]   # game
       - [0x20D4F0, asm, game_30d3f0]   # game
+      - [0x20D5A0, c, fun_0030d4a0]   # game
       - [0x20D5F0, c, fun_0030d4f0]   # game
       - [0x20D600, asm, game_30d500]   # game
       - [0x20D730, c, fun_0030d630]   # game
