@@ -1,12 +1,6 @@
 #include "symbols.h"
+#include "menuctx.h"
 
-typedef struct {
-    char pad0[0xC];
-    int fC;
-    char pad10[0x4EB];
-    unsigned char f4FB, f4FC, f4FD, f4FE, f4FF, f500, f501;
-} S205D60;
-extern S205D60 *g_1c09bf8; /* 0x1C09BF8 */
 
 /* FUN_00205d60 0x205D60, 320 bytes */
 void FUN_00205d60(unsigned char a, unsigned char b)
