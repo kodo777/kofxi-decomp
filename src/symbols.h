@@ -587,5 +587,8 @@ void FUN_001a40d0();
 extern int g_9b4798;  /* 0x9B4798 */
 extern int g_9b47a0;  /* 0x9B47A0 */
 extern char g_9b47b0; /* 0x9B47B0 */
+extern int g_1c0a080;  /* 0x1C0A080 */
+extern unsigned short g_39a880[][6];  /* 0x39A880 */
+void FUN_0020d130(int x, int y, int a2, int a3, int a4, int a5, int a6);
 void FUN_001b04a0();
 void FUN_0015c870(int a, int *b, int c, int d);  /* 0x15C870 */
