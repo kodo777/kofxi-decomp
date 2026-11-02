@@ -1084,7 +1084,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1073 | 0x32b640 | FUN_0032b640 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b640.c |
 | 1074 | 0x32b690 | FUN_0032b690 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b690.c |
 | 1075 | 0x32b6e0 | FUN_0032b6e0 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b6e0.c |
-| 1076 | 0x32c6f0 | FUN_0032c6f0 | 80 | rest | calls1 | 0032a850 | todo |  |
+| 1076 | 0x32c6f0 | FUN_0032c6f0 | 80 | rest | calls1 | 0032a850 | matched | src/fun_0032c6f0.c |
 | 1077 | 0x32c740 | FUN_0032c740 | 80 | rest | calls2 | 00323b40 0032a850 | todo |  |
 | 1078 | 0x32c8e0 | FUN_0032c8e0 | 80 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
 | 1079 | 0x336d00 | FUN_00336d00 | 80 | rest | calls1 | 001272d8 | todo |  |
