@@ -1161,7 +1161,7 @@ segments:
       - [0x202CA0, c, fun_00302ba0]   # game
       - [0x202CF0, c, fun_00302bf0]   # game
       - [0x202D50, c, fun_00302c50]   # game
-      - [0x202DB0, asm, game_302cb0]   # game
+      - [0x202DB0, c, fun_00302cb0]   # game
       - [0x202E10, c, fun_00302d10]   # game
       - [0x202E60, c, fun_00302d60]   # game
       - [0x202EB0, c, fun_00302db0]   # game
