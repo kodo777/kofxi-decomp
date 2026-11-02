@@ -313,3 +313,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - S1: MenuCtx for g_1c09bf8 (14 files, no type disagreements). S2: CameraState `g_cam` at 0x9BDB1A (12 members); struct access did not change codegen. 18 renames. All steps `make verify` byte-identical.
 - 0x321F90 was interrupted and requeued (its stale 0.0% entry in queue_pct.tsv was discarded). Correction: it was NOT a usage limit. The user stopped the batch with `make nightly-stop` at 16:57:31 (the journal shows `Stopping kofxi-batch.service`; the batch log has no exit-7 line). It was not this session.
 - 0x351970 FUN_00351970 matched: local buffer must be unsigned char buf[4] (sp+28) not a scalar.
+- 0x1492E0 FUN_001492e0 matched on retry (92.3% -> 100%, 1 attempt): the "unused" move t0,a1 was a 5th call argument; FUN_00160f80 takes 5 args (src/fun_00160f80.c), m2c and the first attempt dropped it.
