@@ -8771,6 +8771,7 @@ FUN_002fd2c0 = 0x2FD2C0; // type:func
 FUN_002fd3a0 = 0x2FD3A0; // type:func
 FUN_002fd4a0 = 0x2FD4A0; // type:func
 FUN_002fd760 = 0x2FD760; // type:func
+FUN_002fda10 = 0x2FDA10;
 FUN_002fda90 = 0x2FDA90;
 FUN_002fdae0 = 0x2FDAE0; // type:func
 FUN_002fdb40 = 0x2FDB40; // type:func
