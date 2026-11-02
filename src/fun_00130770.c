@@ -1,0 +1,19 @@
+#include "symbols.h"
+
+extern void FUN_0018f420(int *p);
+extern void FUN_0019f300(char *s);
+extern void FUN_00322a70(void);
+extern void FUN_0018f5a0(void);
+
+/* fun_00130770 0x130770, 112 bytes */
+void FUN_00130770(void)
+{
+    int i;
+
+    for (i = 0; i < 2; i++) {
+        FUN_0018f420(&g_4155e0[i]);
+    }
+    FUN_0019f300(s_35c428);
+    FUN_00322a70();
+    FUN_0018f5a0();
+}

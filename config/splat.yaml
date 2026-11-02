@@ -58,6 +58,7 @@ segments:
       - [0x301E0, c, fun_001300e0]   # game
       - [0x30230, c, fun_00130130]   # game
       - [0x30280, asm, game_130180]   # game
+      - [0x30870, c, fun_00130770]   # game
       - [0x308E0, c, fun_001307e0]   # game
       - [0x30900, c, fun_00130800]   # game
       - [0x30940, c, fun_00130840]   # game

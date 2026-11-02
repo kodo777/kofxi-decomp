@@ -612,3 +612,5 @@ extern unsigned short g_39a880[][6];  /* 0x39A880 */
 void FUN_0020d130(int x, int y, int a2, int a3, int a4, int a5, int a6);
 void FUN_001b04a0();
 void FUN_0015c870(int a, int *b, int c, int d);  /* 0x15C870 */
+extern int g_4155e0[2];
+extern char s_35c428[];
