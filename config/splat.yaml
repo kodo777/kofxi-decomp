@@ -55,7 +55,8 @@ segments:
       - [0x2FC50, asm, game_12fb50]   # game
       - [0x300F0, c, fun_0012fff0]   # game
       - [0x30100, c, fun_00130000]   # game
-      - [0x301E0, asm, game_1300e0]   # game
+      - [0x301E0, c, fun_001300e0]   # game
+      - [0x30230, asm, game_130130]   # game
       - [0x308E0, c, fun_001307e0]   # game
       - [0x30900, c, fun_00130800]   # game
       - [0x30940, c, fun_00130840]   # game
