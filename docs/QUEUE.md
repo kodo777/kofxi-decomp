@@ -1168,7 +1168,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1157 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
 | 1158 | 0x19f600 | FUN_0019f600 | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
 | 1159 | 0x1a2e20 | FUN_001a2e20 | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
-| 1160 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 001a4b80 pool_freeBlockCoalesce | todo |  |
+| 1160 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 001a4b80 pool_freeBlockCoalesce | matched | src/fun_00203c50.c |
 | 1161 | 0x203e40 | FUN_00203e40 | 96 | rest | calls3 | 0015ed70 00203da0 00204120 | todo |  |
 | 1162 | 0x2054b0 | FUN_002054b0 | 96 | rest | calls1 | 00203a70 | todo |  |
 | 1163 | 0x205800 | FUN_00205800 | 96 | rest | calls2 | 002039e0 00203ba0 | todo |  |
