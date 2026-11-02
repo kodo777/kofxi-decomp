@@ -1214,7 +1214,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1203 | 0x349d20 | FUN_00349d20 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00349d20.c |
 | 1204 | 0x34a160 | FUN_0034a160 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034a160.c |
 | 1205 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | matched | src/fun_00352ee0.c |
-| 1206 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | todo |  |
+| 1206 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
 | 1207 | 0x357f30 | FUN_00357f30 | 96 | rest | calls1,rodata1 | 00357ec0 | todo |  |
 | 1208 | 0x130770 | FUN_00130770 | 112 | rest | calls4 | 0018f420 0018f5a0 0019f300 00322a70 | todo |  |
 | 1209 | 0x130e70 | FUN_00130e70 | 112 | rest | calls2 | 00155940 scene_change | todo |  |
