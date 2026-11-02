@@ -568,3 +568,4 @@ void FUN_001a0cc0(void);             /* 0x1A0CC0 */
 void FUN_00193a80(int p);            /* 0x193A80 */
 
 extern char s_3e68f0[];
+extern char s_3e6960[];
