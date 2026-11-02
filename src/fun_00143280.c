@@ -10,7 +10,7 @@ int FUN_00143280(short *p, int a, unsigned short b)
                 return 1;
             }
         } else {
-            if (!(p[1] < g_cam.top - b)) {
+            if (!(p[1] < g_cam.marginBottom - b)) {
                 return 1;
             }
         }

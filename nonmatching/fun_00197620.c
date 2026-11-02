@@ -44,7 +44,7 @@ short FUN_00197620(short *a, short *b, short c)
     m = g_9b452c;
     t = 2;
     r = c;
-    if (*p < (g_cam.cullRight - g_cam.cullLeft) / 2) {
+    if (*p < (g_cam.viewRight - g_cam.viewLeft) / 2) {
         m = g_9b4528;
         t = 0;
         r = -r;

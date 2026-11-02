@@ -2,7 +2,7 @@
 #include "camera.h"
 
 #define BODY \
-    o[0] = o[0] - g_cam.shakeOffset; \
+    o[0] = o[0] - g_cam.unk_4A; \
     o[9] = o[0]; \
     o[0x1e] = o[0]; \
     o[5] = o[0]; \

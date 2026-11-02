@@ -1,23 +1,23 @@
-/* Halfword block at 0x9BDB1A..0x9BDB4F (offsets in the comments are absolute) (docs/PASS-PLAN.md S2): camera scroll and cull rectangle, 640x480 view of a larger stage.
- * Offsets confirmed from matched code; the names are guesses from usage (likely), see the plan's table. */
+/* Halfword block at 0x9BDB1A..0x9BDB4F (offsets in the comments are absolute) (docs/PASS-PLAN.md S2): camera scroll and view rectangle, 640x480 view of a larger stage.
+ * Offsets confirmed from matched code; names confirmed in PCSX2 on 2026-11-02 (stage 1536x704) unless marked. */
 #ifndef CAMERA_H
 #define CAMERA_H
 typedef struct CameraState {
-    short top;                 /* 0x1A  y bound for objects (143280) */
-    short left;                /* 0x1C  x lower bound (1432F0/1433C0) */
-    short right;               /* 0x1E  x upper bound */
-    volatile short scrollX;    /* 0x20  clamped to [0, stageW - 640] by 31FE00 */
-    struct { volatile short v; } scrollY;   /* 0x22  clamped to [0, stageH - 480] by 31FE50 */
-    char pad24[0x2C - 0x24];
-    short cullTop;             /* 0x2C  1421F0 outcode bit 1 */
-    short cullBottom;          /* 0x2E  outcode bit 2 */
-    short cullLeft;            /* 0x30  outcode bit 4 (18BC20 uses +-32) */
-    short cullRight;           /* 0x32  outcode bit 8 */
+    short marginBottom;        /* 0x1A  scrollY + 448 = view bottom - 32 (143280); alt set 0x92F11A = stageH - 32 */
+    short marginLeft;          /* 0x1C  scrollX + 32 (1432F0/1433C0); alt 0x92F11C = 32 */
+    short marginRight;         /* 0x1E  scrollX + 608 = view right - 32; alt 0x92F11E = stageW - 32 */
+    volatile short scrollX;    /* 0x20  clamped to [0, stageW - 640] by 31FE00 (confirmed) */
+    struct { volatile short v; } scrollY;   /* 0x22  clamped to [0, stageH - 480] by 31FE50; y-down (confirmed) */
+    char pad24[0x2C - 0x24];   /* 0x24 is a float, 1.0 constant (zoom/scale?, guess); 0x28/0x2A shorts, not yet modelled */
+    short viewTop;             /* 0x2C  = scrollY (1421F0 outcode bit 1) */
+    short viewBottom;          /* 0x2E  = scrollY + 480 (outcode bit 2) */
+    short viewLeft;            /* 0x30  = scrollX (outcode bit 4; 18BC20 uses +-32) */
+    short viewRight;           /* 0x32  = scrollX + 640 (outcode bit 8) */
     char pad34[0x3C - 0x34];
-    short scrollRangeX;        /* 0x3C  151AF0: (scroll - a) / a, guess */
-    short scrollRangeY;        /* 0x3E */
+    short homeX;               /* 0x3C  constant (W-640)/2; 151AF0: (scroll - home) / home = camera offset from home, -1..+1 */
+    short homeY;               /* 0x3E  constant H-480 */
     char pad40[0x4A - 0x40];
-    short shakeOffset;         /* 0x4A  153520 subtracts it from o[0], guess */
+    short unk_4A;              /* 0x4A  153520 subtracts it from o[0]; NOT the landing shake (PCSX2: unchanged during it), purpose unknown */
 } CameraState;
-extern CameraState g_cam;     /* 0x9BDB1A = the first member (top) */
+extern CameraState g_cam;     /* 0x9BDB1A = the first member (marginBottom); 0x9BDB18 tracks scrollY, whether it belongs to the struct is unchecked */
 #endif

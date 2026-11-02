@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 84.9%: sp frame/instr count match (buf[64]), only scheduling/reg alloc of the short stores (g_cam.scrollRangeX/20/3e/22) and a3/t0/a1 differ; tried locals, store reorder */
+/* NON-MATCHING best attempt: 84.9%: sp frame/instr count match (buf[64]), only scheduling/reg alloc of the short stores (g_cam.homeX/20/3e/22) and a3/t0/a1 differ; tried locals, store reorder */
 #include "symbols.h"
 #include "camera.h"
 
@@ -16,9 +16,9 @@ void FUN_00154310(int arg)
     g_9bda20 = 1;
     FUN_00152b10();
     y = g_92f10a;
-    g_cam.scrollRangeX = g_92f108 - 320;
+    g_cam.homeX = g_92f108 - 320;
     g_cam.scrollX = 448;
-    g_cam.scrollRangeY = y - 240;
+    g_cam.homeY = y - 240;
     g_cam.scrollY.v = 224;
     g_92f348 = 0;
     g_9bd9c8 = 0;

@@ -5,8 +5,8 @@
 int FUN_0018bc20(short *p)
 {
     short v = *p;
-    short hi = g_cam.cullLeft + 32;
-    short lo = g_cam.cullRight - 32;
+    short hi = g_cam.viewLeft + 32;
+    short lo = g_cam.viewRight - 32;
     if (v <= hi)
         return -1;
     if (v >= lo)

@@ -8,13 +8,13 @@ int FUN_001432f0(short *p, int a, unsigned short n)
         if (a) {
             if (*p <= g_92f11c + n) return 1;
         } else {
-            if (*p <= g_cam.left + n) return 1;
+            if (*p <= g_cam.marginLeft + n) return 1;
         }
     } else {
         if (a) {
             if (*p >= g_92f11e - n) return 1;
         } else {
-            if (*p >= g_cam.right - n) return 1;
+            if (*p >= g_cam.marginRight - n) return 1;
         }
     }
     return 0;
