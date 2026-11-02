@@ -193,6 +193,7 @@ extern int g_1de4360;      /* 0x1DE4360 */
 extern int g_1de4378;      /* 0x1DE4378 */
 extern int g_1dcf368;
 extern char g_3d1820[];
+extern int g_3d40b0;                    /* 0x3D40B0 */
 int FUN_0032cf90(void *p, int a);
 void FUN_0032c890(int idx, int val);
 extern int g_1dcf380,g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
@@ -575,7 +576,7 @@ extern int g_3d40a8;                    /* 0x3D40A8 */
 int FUN_00221a58(int a);   /* 0x221A58 */
 void FUN_003463d0(void);   /* 0x3463D0 */
 extern int g_1ddeab8;                   /* 0x1DDEAB8 */
-void FUN_0020fe58(int a, int b, int c, int d);   /* 0x20FE58 */
+void FUN_0020fe58(int a, int b, void *c, int d);   /* 0x20FE58 */
 void FUN_00347260(void *cb);   /* 0x347260 */
 void FUN_00347410(void);   /* 0x347410 */
 void FUN_00347550(void);   /* 0x347550 */
