@@ -394,6 +394,7 @@ extern unsigned char g_9bdb5c[]; /* 0x9BDB5C = g_sides+0xC, separate symbol in o
 extern unsigned char g_9bdcac[];/* 0x9BDCAC, = g_sides+0x15C, separate symbol in original */
 extern short g_9bdb30, g_9bdb32;
 int FUN_0018bc20(short *p);
+void FUN_00189dc0(void *p, int a, int b, int c, int d, int e);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
 extern short g_92f11a; /* 0x92F11A */
 extern short g_9bdb1a; /* 0x9BDB1A */
