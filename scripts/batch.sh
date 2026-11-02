@@ -14,6 +14,7 @@
 # `batch.sh --tier retry N` runs only the retry rows.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
+#   143/130 stopped by SIGTERM/SIGINT (logged as 'stopped by signal ... during <item>'; the next pre-flight recovers the item);
 #   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (90) % -> one Opus retry. Opus is for structural/instruction differences.
@@ -43,6 +44,11 @@ if [ -f "$LOCK" ] && kill -0 "$(cut -d' ' -f1 "$LOCK")" 2>/dev/null; then echo "
 mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefile refuses to run while this exists (unless BATCH_RUNNING is set)
 export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
+cur=none   # item being worked on (set in the main loop), named in the signal line
+# SIGTERM (systemctl stop / make nightly-stop) and SIGINT: write the line straight to the summary (the stdout pipe may already be gone), leave the
+# interrupted item for the next pre-flight (recover/requeue), exit 143/130. The EXIT trap above removes the lock.
+on_sig() { trap '' PIPE; echo "stopped by signal $1 during $cur (batch $STAMP)" >> "$SUMMARY"; echo "stopped by signal $1 during $cur (batch $STAMP)" 2>/dev/null; exit "$2"; }
+trap 'on_sig TERM 143' TERM; trap 'on_sig INT 130' INT
 fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; parked=0; reason="finished $N items"; code=0
 say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
 # pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
@@ -97,7 +103,7 @@ for ((i = 1; i <= N; i++)); do
   routed=0
   addr=$(python3 -I scripts/fn.py peek ${TIER:+--tier $TIER})
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
-  say "[$i/$N] $addr"
+  say "[$i/$N] $addr"; cur=$addr
   is_retry=0; [ "$(python3 -I scripts/fn.py status "$addr")" = retry ] && is_retry=1
   if [ $is_retry = 1 ]; then   # retry tier (end of the queue): skip Sonnet, Opus first; then permuter if >= PERM_MIN% register-only; then park
     opus_used=$((opus_used + 1)); say "    retry tier: $OPUS_MODEL first ($opus_used)"

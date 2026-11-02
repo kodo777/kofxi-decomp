@@ -12,6 +12,13 @@ N=${1:-150}
 MAX_RUNTIME=${MAX_RUNTIME:-36000}; MAX_RESTARTS=${MAX_RESTARTS:-6}; MARGIN=${MARGIN:-300}
 STAMP=$(date +%Y%m%d-%H%M%S); OLOG=logs/overnight-$STAMP.log; mkdir -p logs
 START=$(date +%s); restarts=0
+# SIGTERM (systemctl stop) / SIGINT: log which item was in progress straight to the log file, pass the signal on, exit 143/130 (never restarts)
+on_sig() {
+  trap '' PIPE; local item; item=$(grep -h '^\[[0-9]*/[0-9]*\] 0x' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null | tail -1)
+  echo "$(date '+%F %T') stopped by signal $1 during ${item:-no item} (overnight $STAMP)" >> "$OLOG"
+  kill -TERM "${bpid:-0}" 2>/dev/null; wait "${bpid:-0}" 2>/dev/null; exit "$2"
+}
+trap 'on_sig TERM 143' TERM; trap 'on_sig INT 130' INT
 log() { echo "$(date '+%F %T') $*" | tee -a "$OLOG"; }
 
 # print the epoch to wake at (reset time + MARGIN), or nothing if no reset line is found in the log
@@ -36,7 +43,8 @@ PY
 
 log "overnight $STAMP: batch.sh $N, max runtime ${MAX_RUNTIME}s, max restarts $MAX_RESTARTS"
 while :; do
-  scripts/batch.sh "$N" 2>&1 | tee -a "$OLOG"; code=${PIPESTATUS[0]}
+  ( set -o pipefail; scripts/batch.sh "$N" 2>&1 | tee -a "$OLOG" ) &   # background + wait, so the signal trap runs at once
+  bpid=$!; wait "$bpid"; code=$?
   log "batch.sh exited $code"
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi

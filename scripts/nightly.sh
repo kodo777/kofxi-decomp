@@ -17,7 +17,10 @@ case "${1:-}" in
       --setenv=PATH="$PATHV" --setenv=HOME="$HOME" \
       systemd-inhibit --what=sleep:idle --who=kofxi-batch --why="overnight matching batch" scripts/overnight.sh "$N"
     echo "started $UNIT (N=$N). follow: scripts/nightly.sh follow   stop: scripts/nightly.sh stop   progress: make status" ;;
-  stop)   systemctl --user stop "$UNIT" && echo "stopped $UNIT (an item in progress is recovered by the next batch's pre-flight)" ;;
+  stop)   # note the request in both logs first (batch.sh and overnight.sh log the signal itself when they receive it)
+          systemctl --user is-active --quiet "$UNIT" && for f in "$(ls -t logs/overnight-*.log 2>/dev/null | head -1)" "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)"; do
+            [ -n "$f" ] && echo "$(date '+%F %T') nightly.sh stop: SIGTERM requested for $UNIT" >> "$f"; done
+          systemctl --user stop "$UNIT" && echo "stopped $UNIT (an item in progress is recovered by the next batch's pre-flight)" ;;
   follow) exec journalctl --user -u "$UNIT" -f -n 40 ;;
   status) systemctl --user status "$UNIT" --no-pager 2>&1 | head -12; ls -t logs/overnight-*.log 2>/dev/null | head -1 | xargs -r tail -n 5; python3 -I scripts/progress.py --ro ;;
   *) echo "usage: scripts/nightly.sh start [N] | stop | follow | status"; exit 2 ;;
