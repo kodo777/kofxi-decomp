@@ -16,6 +16,18 @@ are named from their callers.
 - **g_1c09bf8** has 14 files with 14 private struct views and **0 type or size disagreements** at 46 distinct offsets (names differ only at the
   0x824 sub-struct). Two files use `char *` + raw offsets (+0x824 passes the sub-struct, +0x8E is a 1024-byte buffer). No union is needed.
 
+## Status (2026-11-02, end of the first pass session)
+
+- **S1 done** (3 commits): `include/menuctx.h`, all 14 files switched, byte-identical each step. Union-or-wrong-guess list stayed empty.
+- **S2 done** (1 commit): `include/camera.h`, symbol `g_cam` at 0x9BDB1A, 12 members, 11 matched files and 3 nonmatching attempts switched, byte-identical.
+  Result of the experiment: members of one struct did NOT change CW's code (1421F0 uses four members and stayed identical).
+  An address can carry only one symbol name, so a struct base needs an address whose old symbol is renamed (base 0x9BDB1A; 0x9BDB10 was in use).
+  Not yet in the struct (seen only in nonmatching/0x31F610): 0x9BDB24 float (`= 1.0f`), 0x9BDB28 and 0x9BDB2A shorts.
+- **Names applied** (3 commits, byte-identical): 14 functions (table in section 2) and 4 globals (`g_menuCtx`, `g_slots`, `g_stageW`, `g_stageH`).
+  `fn.py rename` now also rewrites include/*.h; `fn.py` unit names no longer follow renamed symbols (a rename must not move nonmatching/ attempts).
+- **Not done:** S3 (`Side` accessors) and S4 (pair arrays); retest of parked groups E and G (they depend on S3); the unit-range fix (blocked, section 0).
+- **Cannot be done yet:** PCSX2 confirmation, so names stay at their stated confidence.
+
 ## 1. Struct stages (each: change, `make verify`, commit)
 
 | Stage | Change | Notes |

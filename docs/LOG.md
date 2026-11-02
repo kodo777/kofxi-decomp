@@ -307,3 +307,8 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x14AC40 FUN_0014ac40: call + inline asm sync/ei matched with __asm__ __volatile__
 - 0x143c10/0x143c40: pair of pointer-table callbacks (set sound/idx from byte; set flag 0x10 + store halfword) matched in one unit; unsigned mask needed for srl.
 - 0x14DDA0 FUN_0014dda0 matched (retry): `unsigned char c = 0x30; c += f()` with f declared returning unsigned char; u8 local gave daddiu, u8 return dropped the extra andi on v0.
+
+## 2026-11-02: struct and naming pass (docs/PASS-PLAN.md)
+- Unit-range fix not possible as proposed: 8-aligned unit ends fail the 16-alignment of gas .text and gen_splat_yaml. The four affected rows (0x1A58D0, 0x20ED00, 0x332800, 0x17AAB0) are `blocked` with the reason; levers noted in the plan. `fn.py requeue` accepts blocked rows.
+- S1: MenuCtx for g_1c09bf8 (14 files, no type disagreements). S2: CameraState `g_cam` at 0x9BDB1A (12 members); struct access did not change codegen. 18 renames. All steps `make verify` byte-identical.
+- 0x321F90 was interrupted by the usage limit and requeued; its stale 0.0% entry in queue_pct.tsv was discarded.
