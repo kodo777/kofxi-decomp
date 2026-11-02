@@ -556,3 +556,4 @@ extern int g_1ddeab8;                   /* 0x1DDEAB8 */
 void FUN_0020fe58(int a, int b, int c, int d);   /* 0x20FE58 */
 void FUN_00347260(void *cb);   /* 0x347260 */
 void FUN_00347410(void);   /* 0x347410 */
+void FUN_00347550(void);   /* 0x347550 */
