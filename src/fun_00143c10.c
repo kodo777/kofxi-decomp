@@ -1,0 +1,17 @@
+#include "symbols.h"
+
+extern int FUN_0031f460(int idx, int val);
+
+/* FUN_00143c10 0x143C10, 80 bytes */
+int FUN_00143c10(unsigned char *a, int *b)
+{
+    FUN_0031f460(((unsigned)b[55] & 0xC) >> 2, *a);
+    return 1;
+}
+
+int FUN_00143c40(unsigned short *a, int *b)
+{
+    b[260] |= 0x10;
+    *(short *)((char *)b + 1052) = *a;
+    return 1;
+}

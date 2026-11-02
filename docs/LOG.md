@@ -305,3 +305,4 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - 0x30C780 FUN_0030c780 (retry): 99.9% -> 100% in 1 check. Prologue regs fixed by dropping the `idx = obj[44]` local and writing `scale = ((float *)a[12])[obj[44]];` first, before dst/src/n.
 - FUN_0013b360 (0x13B360) matched: reads next byte from 47-byte buffer g_415bc0 (index g_415bf0), skipping 0xFF, refilling via FUN_0013b290. Needed (unsigned) cast for sltiu and p=base; p+=idx for reg order.
 - 0x14AC40 FUN_0014ac40: call + inline asm sync/ei matched with __asm__ __volatile__
+- 0x143c10/0x143c40: pair of pointer-table callbacks (set sound/idx from byte; set flag 0x10 + store halfword) matched in one unit; unsigned mask needed for srl.
