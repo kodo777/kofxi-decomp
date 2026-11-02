@@ -545,4 +545,5 @@ extern void *g_9ba344;                    /* 0x9BA344 */
 void FUN_001a4610(int a);              /* 0x1A4610 */
 void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
 void FUN_002fff90(void);                /* 0x2FFF90 */
+void FUN_00300490(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
