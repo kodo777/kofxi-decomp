@@ -644,9 +644,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 633 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 634 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
 | 635 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
-| 636 | 0x14d1f0 | FUN_0014d1f0 | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
-| 637 | 0x155a10 | FUN_00155a10 | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
-| 638 | 0x31e7f0 | FUN_0031e7f0 | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
+| 636 | 0x14d1f0 | slots_releaseAll | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
+| 637 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
+| 638 | 0x31e7f0 | gfx_setBgColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
 | 639 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
 | 640 | 0x178450 | FUN_00178450 | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
 | 641 | 0x1717d0 | FUN_001717d0 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
@@ -657,7 +657,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 646 | 0x1307e0 | FUN_001307e0 | 32 | scene-d1 | - |  | matched | src/fun_001307e0.c |
 | 647 | 0x156390 | scene_setLabel | 64 | scene-d1 | calls1 | 0012a598 | matched | src/scene_setlabel.c |
 | 648 | 0x1a0d40 | FUN_001a0d40 | 128 | scene-d1 | calls1 | 0019ffc0 | matched | src/fun_001a0d40.c |
-| 649 | 0x1558c0 | FUN_001558c0 | 128 | scene-d1 | calls7 | 0014cc60 0014d1f0 00155a10 00197f80 0019f540 00303640 0031e7 | matched | src/fun_001558c0.c |
+| 649 | 0x1558c0 | sys_resetForScene | 128 | scene-d1 | calls7 | 0014cc60 0014d1f0 00155a10 00197f80 0019f540 00303640 0031e7 | matched | src/fun_001558c0.c |
 | 650 | 0x155b50 | task_create | 336 | scene-d1 | calls5 | 0012a598 00156000 00156040 00156070 0019f590 | matched | src/task_create.c |
 | 651 | 0x1a0cc0 | FUN_001a0cc0 | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
 | 652 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
@@ -677,7 +677,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 666 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | matched | src/fun_0033a5f0.c |
 | 667 | 0x1a0910 | FUN_001a0910 | 272 | scene-d1 | - |  | matched | src/fun_001a0910.c |
 | 668 | 0x156380 | FUN_00156380 | 16 | scene-d1 | - |  | matched | done before the queue existed |
-| 669 | 0x14cc60 | FUN_0014cc60 | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
+| 669 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
 | 670 | 0x301fd0 | FUN_00301fd0 | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
 | 671 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | parked | parked after batch 20261102-004500 / batch note: best 96.2%: only case 12 differs: original keeps &D_0105E880 in s1 (frame 0x50) and computes p+0x20400 as lui/ori/addu, CW folds the constant address everywhere. Also tried (retry 2): struct-pointer form p=&struct, p->a/p->b (96.2%), static inline helper taking char *p as parameter (96.2%); both still constant-propagated. Untried: volatile/opaque source for p, -O pragma around function |
 | 672 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | skip | 7856 bytes (>400), 23 calls + fpu; too large for the attempt budget while smaller todo rows exist |

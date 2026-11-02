@@ -7,7 +7,7 @@ extern void FUN_00322a70(void);
 /* FUN_00329fc0 0x329FC0, 48 bytes */
 void FUN_00329fc0(void)
 {
-    FUN_00155a10();
+    task_initPool();
     FUN_0019f300(s_3d16b8);
     FUN_00322a70();
 }

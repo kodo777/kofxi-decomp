@@ -5,11 +5,11 @@ extern unsigned char g_9b4830;
 extern int           g_9b4828;
 extern char s_3dd4d0[];
 
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void FUN_001a0d40(void);
-extern void FUN_001558c0(void);
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void sys_resetForScene(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a0cc0(void);
 extern void FUN_0019d740(int);
 extern void FUN_00170c20(int);
@@ -24,11 +24,11 @@ void scene_CntDemoB(int p)
     unsigned char v;
     int *q;
 
-    FUN_001558c0();
+    sys_resetForScene();
     FUN_001a0d40();
-    FUN_00155a10();
-    FUN_0014d1f0();
-    FUN_0031e7f0(0, 0, 0);
+    task_initPool();
+    slots_releaseAll();
+    gfx_setBgColors(0, 0, 0);
     setSceneId(0x305);
     scene_setNext(FUN_0019d740);
     g_9b4830 = 0;

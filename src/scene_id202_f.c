@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_001a0910(void);
@@ -17,8 +17,8 @@ extern unsigned short g_9e9718;
 /* scene_MainMenu_F 0x353FC0, 240 bytes */
 void scene_MainMenu_F(void)
 {
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_001a1c70();
     FUN_001a4b00();
     FUN_0032c7d0();

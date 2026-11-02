@@ -1,8 +1,8 @@
 /* NON-MATCHING best attempt: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment */
 #include "symbols.h"
 
-/* FUN_00155a10 0x155A10, 320 bytes */
-void FUN_00155a10(void)
+/* task_initPool 0x155A10, 320 bytes */
+void task_initPool(void)
 {
     int i;
     Blk *b = &g_92f7c0;

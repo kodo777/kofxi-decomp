@@ -102,7 +102,7 @@ void FUN_00204490(void);
 void FUN_0030d4f0(void);
 void FUN_00323890(int a, int b, int c);  /* 0x323890 */
 
-/* entry pool (FUN_00155a10) */
+/* entry pool (task_initPool) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
 typedef struct Blk { int a; int b; } Blk;
 extern Ent            g_9b0be0[256];  /* 0x9B0BE0 */
@@ -137,11 +137,11 @@ extern unsigned char  g_4155d0;       /* 0x4155D0 */
 extern char           g_92f7a2[];     /* 0x92F7A2 */
 extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
-void FUN_0031e7f0(int a, int b, int c);  /* 0x31E7F0 */
-void FUN_00155a10(void);              /* 0x155A10 */
+void gfx_setBgColors(int a, int b, int c);  /* 0x31E7F0 */
+void task_initPool(void);              /* 0x155A10 */
 void FUN_00155ca0();             /* 0x155CA0 */
-void FUN_0014cc60(void);              /* 0x14CC60 */
-void FUN_0014d1f0(void);              /* 0x14D1F0 */
+void slots_resetGlobals(void);              /* 0x14CC60 */
+void slots_releaseAll(void);              /* 0x14D1F0 */
 void FUN_00197f80(void);              /* 0x197F80 */
 void FUN_0019f540(void);              /* 0x19F540 */
 void FUN_00303640(void);              /* 0x303640 */

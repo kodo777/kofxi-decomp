@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_001a0910(void);
@@ -10,7 +10,7 @@ extern void FUN_0033a5f0(void);
 extern void FUN_001a0b80(int);
 extern void FUN_00306fe0(void);
 extern void FUN_001a1c70(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern int  FUN_002fd280(void);
 extern void FUN_002ff690(void);
 extern void FUN_00358030(void);
@@ -20,8 +20,8 @@ extern unsigned short g_9e9718;
 /* scene_MainMenu_B 0x306EC0, 288 bytes */
 void scene_MainMenu_B(void)
 {
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_001a4b00();
     FUN_0032c7d0();
     FUN_001a0910();
@@ -37,7 +37,7 @@ void scene_MainMenu_B(void)
     setSceneId(0x202);
     FUN_00306fe0();
     FUN_001a1c70();
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {
         FUN_00156380((int)FUN_00358030);

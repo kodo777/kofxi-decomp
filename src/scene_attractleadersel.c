@@ -14,9 +14,9 @@ extern char s_3dc5a8[];
 extern char s_3dc5c0[];
 
 extern void FUN_001a0d40(void);
-extern void FUN_001558c0(void);
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void sys_resetForScene(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_00197f80(void);
 extern void FUN_001507e0(void);
 extern void FUN_00130980(int);
@@ -32,9 +32,9 @@ extern void scene_AttractDemoFight(int);
 void scene_AttractLeaderSel(int p)
 {
     FUN_001a0d40();
-    FUN_001558c0();
-    FUN_00155a10();
-    FUN_0014d1f0();
+    sys_resetForScene();
+    task_initPool();
+    slots_releaseAll();
     FUN_00197f80();
     g_4158c0 = 0;
     g_4158b8 = 0;

@@ -9,7 +9,7 @@ extern void FUN_0018f420(void *);
 
 void FUN_00171160(void)
 {
-    FUN_00155a10();
+    task_initPool();
     FUN_0019f300(s_363420);
     FUN_00322a70();
     FUN_0018f420(&g_9b4870);

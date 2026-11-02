@@ -6,7 +6,7 @@ extern void FUN_00155dc0(int *p);
 void FUN_00163c10(int *p)
 {
     g_9bd9d0 = 0xFF;
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_00155dc0(p);
 }

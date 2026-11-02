@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 /* scene 0x202 init, variant A (scene_MainMenu_A, 256 bytes) */
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_001a0910(void);
@@ -13,15 +13,15 @@ extern void FUN_00305940(void);
 extern void FUN_00339fd0(void);
 extern void FUN_00306fe0(void);
 extern void FUN_001a1c70(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern int  FUN_002fd280(void);
 extern void FUN_002ff690(void);
 extern void scene_MainMenu_E();
 
 void scene_MainMenu_A(void)
 {
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_001a4b00();
     FUN_0032c7d0();
     FUN_001a0910();
@@ -40,7 +40,7 @@ void scene_MainMenu_A(void)
     setSceneId(0x202);
     FUN_00306fe0();
     FUN_001a1c70();
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     if (FUN_002fd280()) {
         FUN_00156350((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
     } else {

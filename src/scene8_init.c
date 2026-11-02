@@ -2,10 +2,10 @@
 
 /* scene 8: transition scene (Ghidra scene_TitleToDemo) */
 extern void FUN_001717d0(void);
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a0c00(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void FUN_001762f0(void);
 extern void FUN_001768a0(int, int);
 extern void FUN_00178450(void);
@@ -17,10 +17,10 @@ extern void FUN_003297d0(int);
 void scene_TitleToDemo(int p)
 {
     FUN_001717d0();
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_001a0c00();
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     setSceneId(8);
     if (g_prevSceneId == 0) {
         scene_setNext(scene_ReturnToTitle);

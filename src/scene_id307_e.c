@@ -1,10 +1,10 @@
 #include "symbols.h"
 
 extern void FUN_001717d0(void);
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a0cc0(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void FUN_001762f0(void);
 extern void FUN_001768a0(int, int);
 extern void FUN_00178450(void);
@@ -14,10 +14,10 @@ extern void FUN_00328d00(int);
 void scene_Id307_E(int p)
 {
     FUN_001717d0();
-    FUN_00155a10();
-    FUN_0014d1f0();
+    task_initPool();
+    slots_releaseAll();
     FUN_001a0cc0();
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     setSceneId(0x307);
     FUN_001762f0();
     FUN_001768a0(p, 12);

@@ -7,7 +7,7 @@ extern unsigned short g_9b4140;
 extern char s_3dd350[];
 
 extern void FUN_001a0d40(void);
-extern void FUN_001558c0(void);
+extern void sys_resetForScene(void);
 extern void FUN_0015dc30(void);
 extern void FUN_0015dba0(int);
 extern void FUN_0019d740(int);
@@ -17,7 +17,7 @@ void scene_WinQuote_B(int p)
 {
     setSceneId(0x308);
     FUN_001a0d40();
-    FUN_001558c0();
+    sys_resetForScene();
     g_9b4130 = 0;
     g_9b4138 = 0;
     g_9b4148 = 1;

@@ -42,10 +42,9 @@ def unit_end(a):
     return next(s for s in starts() if s > a and s % 16 == 0)
 def cfile_rows():
     return [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t')]
-def uname(addr):
-    for l in open('config/symbol_addrs.txt'):
-        m = re.match(r'(\w+) = 0x0*%X;' % addr, l)
-        if m: return m.group(1)
+def uname(addr):   # existing unit at this address, else the address-based name (a renamed symbol must not change where nonmatching/ attempts live)
+    for r in cfile_rows():
+        if r and not r[0].startswith('#') and r[0] != 'name' and int(r[1], 0) == addr: return r[0]
     return 'FUN_%08x' % addr
 def info(addr):
     sz = unit_end(addr) - addr
@@ -175,7 +174,7 @@ elif cmd == 'rename':
     if old is None: old = 'FUN_%08x' % addr; L.append([hex(addr), new, conf])
     open('calib/symbols.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in L))
     import glob
-    files = glob.glob('src/*.c') + glob.glob('src/*.h') + glob.glob('nonmatching/*.c') + glob.glob('calib/*.c') + glob.glob('calib/gap/*.c') + glob.glob('calib/gap/*.h')
+    files = glob.glob('src/*.c') + glob.glob('src/*.h') + glob.glob('include/*.h') + glob.glob('nonmatching/*.c') + glob.glob('calib/*.c') + glob.glob('calib/gap/*.c') + glob.glob('calib/gap/*.h')
     for f in files:
         t = open(f).read(); u = re.sub(r'\b%s\b' % re.escape(old), new, t)
         if u != t: open(f, 'w').write(u)

@@ -6,7 +6,7 @@ extern int  g_1d4d910;
 extern char s_4035f8[];
 
 extern void FUN_001307e0(int, int);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void scene_setLabel(char *);
 extern void scene_AttractRanking(int);
 extern void FUN_0030d830(int);
@@ -17,7 +17,7 @@ void scene_AttractDemoFight(int p)
     FUN_001307e0(0, 0);
     scene_setNext(scene_AttractRanking);
     g_9bda38 = 1200;
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     g_1d4d910 = 0;
     g_9bda48 = 0;
     scene_setLabel(s_4035f8);

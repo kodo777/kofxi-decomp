@@ -2,9 +2,9 @@
 
 /* scene 0x200 init (scene_Id200, 160 bytes) */
 extern void FUN_001717d0(void);
-extern void FUN_00155a10(void);
+extern void task_initPool(void);
 extern void FUN_001a0c00(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void FUN_001762f0(void);
 extern void FUN_001768a0(int, int);
 extern void FUN_00178450(void);
@@ -13,9 +13,9 @@ extern void FUN_0017b580(int);
 
 void scene_Id200(int p)
 {
-    FUN_00155a10();
+    task_initPool();
     FUN_001717d0();
-    FUN_0031e7f0(0, 0, 0);
+    gfx_setBgColors(0, 0, 0);
     setSceneId(0x200);
     scene_setNext(scene_ReturnToTitle);
     FUN_001a0c00();

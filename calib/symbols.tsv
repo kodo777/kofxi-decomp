@@ -2,10 +2,10 @@
 0x1300e0	FUN_001300e0	-
 0x130180	FUN_00130180	-
 0x1346c0	scene_AttractLeaderSel	confirmed
-0x14d1f0	FUN_0014d1f0	-
+0x14d1f0	slots_releaseAll	guess
 0x14d580	FUN_0014d580	-
-0x1558c0	FUN_001558c0	-
-0x155a10	FUN_00155a10	-
+0x1558c0	sys_resetForScene	guess
+0x155a10	task_initPool	likely
 0x155b50	task_create	likely
 0x155da0	scene_change	confirmed
 0x156340	scene_setNext	confirmed
@@ -20,7 +20,7 @@
 0x1a0530	setSceneId	confirmed
 0x1a0c00	FUN_001a0c00	-
 0x1a0d40	FUN_001a0d40	-
-0x31e7f0	FUN_0031e7f0	-
+0x31e7f0	gfx_setBgColors	guess
 0x329670	scene_TitleToDemo	confirmed
 0x329760	FUN_00329760	-
 0x3297d0	FUN_003297d0	-
@@ -174,7 +174,7 @@
 0x92f7a2	g_92f7a2	-
 0x92f7b1	g_92f7b1	-
 0x9BDB08	g_9bdb08	-
-0x14cc60	FUN_0014cc60	-
+0x14cc60	slots_resetGlobals	guess
 0x197f80	FUN_00197f80	-
 0x19f540	FUN_0019f540	-
 0x303640	FUN_00303640	-

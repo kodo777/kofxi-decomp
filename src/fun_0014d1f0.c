@@ -17,8 +17,8 @@ void FUN_001b9280(int a);
 void FUN_0014ca70(int a);
 void FUN_001bb010(int a, int b);
 
-/* FUN_0014d1f0 0x14D1F0, 176 bytes */
-void FUN_0014d1f0(void)
+/* slots_releaseAll 0x14D1F0, 176 bytes */
+void slots_releaseAll(void)
 {
     int i;
     Slot *s = g_415dc0;

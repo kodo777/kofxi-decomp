@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 /* scene 0x202 init, variant A' (scene_MainMenu_C, 176 bytes) */
-extern void FUN_0014cc60(void);
+extern void slots_resetGlobals(void);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0014bc30(int);
 extern void FUN_00301fd0(void);
@@ -20,7 +20,7 @@ void scene_MainMenu_C(void)
     g_1dde7d8 = 8;
     setSceneId(0x202);
     FUN_00156380((int)FUN_003303d0);
-    FUN_0014cc60();
+    slots_resetGlobals();
     FUN_0014e3f0(294, 0);
     FUN_00301fd0();
     FUN_00301ae0(0, 6);

@@ -1,9 +1,9 @@
 #include "symbols.h"
 
-extern void FUN_00155a10(void);
-extern void FUN_0014d1f0(void);
+extern void task_initPool(void);
+extern void slots_releaseAll(void);
 extern void FUN_001a0d40(void);
-extern void FUN_0031e7f0(int, int, int);
+extern void gfx_setBgColors(int, int, int);
 extern void FUN_0017c0a0(void);
 extern void FUN_0019d740(int);
 extern void FUN_0017bfa0(int);
@@ -13,9 +13,9 @@ void scene_NameEntry(int p)
 {
     setSceneId(0x30C);
     FUN_001a0d40();
-    FUN_00155a10();
-    FUN_0014d1f0();
-    FUN_0031e7f0(0, 0, 0);
+    task_initPool();
+    slots_releaseAll();
+    gfx_setBgColors(0, 0, 0);
     scene_setNext(FUN_0019d740);
     FUN_0017c0a0();
     scene_change(FUN_0017bfa0, p);
