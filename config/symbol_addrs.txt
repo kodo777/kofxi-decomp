@@ -10411,6 +10411,7 @@ g_9cb248 = 0x9CB248;
 g_9cb249 = 0x9CB249;
 g_9cb24a = 0x9CB24A;
 g_9cb258 = 0x9CB258;
+g_9cb268 = 0x9CB268;
 g_9cb269 = 0x9CB269;
 g_9cb26a = 0x9CB26A;
 g_9cb26b = 0x9CB26B;
