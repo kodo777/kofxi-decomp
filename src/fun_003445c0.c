@@ -1,0 +1,14 @@
+#include "symbols.h"
+
+extern int FUN_001a3420(int, int, int);
+extern void FUN_0014e3f0(int, int);
+extern void FUN_002099d0(SceneFn fn);
+
+/* fun_003445c0 0x3445C0, 80 bytes */
+void FUN_003445c0(void)
+{
+    if (FUN_001a3420(3, 0, 0x2000) != 0) {
+        FUN_0014e3f0(0x126, 0);
+        FUN_002099d0(g_92f78c);
+    }
+}
