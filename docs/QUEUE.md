@@ -1236,7 +1236,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1225 | 0x14acb0 | FUN_0014acb0 | 112 | rest | calls3 | 001b0348 001b0a60 001b1048 | matched | src/fun_0014acb0.c |
 | 1226 | 0x14d180 | FUN_0014d180 | 112 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d180.c |
 | 1227 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
-| 1228 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | failed | best 91.2%: only diff is delay slot: target beqzl with 'lui v0,5' in slot (else-block lui hoisted), ours plain beqz+nop and lui after. Tried if/else order, early return, 0x50000/0xF, hoisted local |
+| 1228 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | todo | retry: best 91.2%: only diff is delay slot: target beqzl with 'lui v0,5' in slot (else-block lui hoisted), ours plain beqz+nop and lui after. Tried if/else order, early return, 0x50000/0xF, hoisted local |
 | 1229 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | todo |  |
 | 1230 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | todo |  |
 | 1231 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | todo |  |
