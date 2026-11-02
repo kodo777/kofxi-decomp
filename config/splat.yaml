@@ -1055,7 +1055,8 @@ segments:
       - [0x1055B0, c, fun_002054b0]   # game
       - [0x105610, asm, game_205510]   # game
       - [0x1058C0, c, fun_002057c0]   # game
-      - [0x105900, asm, game_205800]   # game
+      - [0x105900, c, fun_00205800]   # game
+      - [0x105960, asm, game_205860]   # game
       - [0x105D30, c, fun_00205c30]   # game
       - [0x105D80, c, fun_00205c80]   # game
       - [0x105E60, c, fun_00205d60]   # game
