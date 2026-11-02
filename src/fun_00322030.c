@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-typedef struct { int a; int b; short c; int d; short e; int f; } T_1dcd810;
-extern T_1dcd810 g_1dcd810[256];
 extern int g_1dcf040;
 extern signed char g_1dcf044;
 extern int g_1dcf048;

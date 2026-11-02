@@ -315,7 +315,9 @@ extern int g_1da2a90;             /* 0x1DA2A90 */
 extern char *g_1da2a98;           /* 0x1DA2A98 */
 extern char g_1da2ab0[];          /* 0x1DA2AB0 */
 extern struct { unsigned short v; unsigned short pad; } g_1dcf028[]; /* 0x1DCF028 */
-extern char g_1dcc410[];                /* 0x1DCC410, 20-byte records */
+typedef struct { int a; int b; short c; int d; short e; int f; } T_1dcd810;
+extern T_1dcd810 g_1dcd810[256];        /* 0x1DCD810, 24-byte records */
+extern char g_1dcc410[];               /* 0x1DCC410, 20-byte records */
 unsigned short FUN_00321f70(int i);
 typedef struct { unsigned short v; unsigned short w; } T_1dcf018;
 extern T_1dcf018 g_1dcf018[]; /* 0x1DCF018 */
