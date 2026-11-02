@@ -1180,7 +1180,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1169 | 0x300e50 | FUN_00300e50 | 96 | rest | calls3 | 001a4610 002fe150 002fe270 | parked | parked after batch 20261103-075405 / batch note: best 81.8%: only diff is scheduling in 2nd call: target has addiu a2 lo before jal with move a1,zero in delay slot; ours puts addiu a2 in delay slot. Tried early-return vs if/else, a1 as int/void*/long long/fnptr (callee a1 is a callback), local cb var (worse). |
 | 1170 | 0x300f30 | FUN_00300f30 | 96 | rest | calls1 | 00155ca0 | matched | src/fun_00300f30.c |
 | 1171 | 0x302ae0 | FUN_00302ae0 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302ae0.c |
-| 1172 | 0x302b40 | FUN_00302b40 | 96 | rest | calls1 | 00302ea0 | todo |  |
+| 1172 | 0x302b40 | FUN_00302b40 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302b40.c |
 | 1173 | 0x302bf0 | FUN_00302bf0 | 96 | rest | calls1 | 00302f50 | todo |  |
 | 1174 | 0x302c50 | FUN_00302c50 | 96 | rest | calls1 | 00302ea0 | todo |  |
 | 1175 | 0x302cb0 | FUN_00302cb0 | 96 | rest | calls1 | 00302ea0 | todo |  |
