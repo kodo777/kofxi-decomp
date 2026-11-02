@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 /* FUN_001433c0 0x1433C0, 208 bytes */
 int FUN_001433c0(short *p, int a, unsigned short n)
@@ -7,13 +8,13 @@ int FUN_001433c0(short *p, int a, unsigned short n)
         if (a) {
             if (*p >= g_92f11e - n) return 1;
         } else {
-            if (*p >= g_9bdb1e - n) return 1;
+            if (*p >= g_cam.right - n) return 1;
         }
     } else {
         if (a) {
             if (*p <= g_92f11c + n) return 1;
         } else {
-            if (*p <= g_9bdb1c + n) return 1;
+            if (*p <= g_cam.left + n) return 1;
         }
     }
     return 0;

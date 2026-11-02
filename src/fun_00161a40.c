@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct {
     short x, y;
@@ -40,8 +41,8 @@ void func_00161AB0(void)
             e->x2 = e->x;
             e->y2 = e->y;
         }
-        *(short *)&g_9bdb20 += g_9b4510;
-        *(short *)&g_9bdb22 += g_9b4508;
+        *(short *)&g_cam.scrollX += g_9b4510;
+        *(short *)&g_cam.scrollY += g_9b4508;
     }
 }
 

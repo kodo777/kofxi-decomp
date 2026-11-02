@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals */
 #include "symbols.h"
+#include "camera.h"
 
 /* FUN_00197620 0x197620, 656 bytes */
 short FUN_00197620(short *a, short *b, short c)
@@ -43,7 +44,7 @@ short FUN_00197620(short *a, short *b, short c)
     m = g_9b452c;
     t = 2;
     r = c;
-    if (*p < (g_9bdb32 - g_9bdb30) / 2) {
+    if (*p < (g_cam.cullRight - g_cam.cullLeft) / 2) {
         m = g_9b4528;
         t = 0;
         r = -r;

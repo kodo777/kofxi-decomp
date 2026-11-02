@@ -246,10 +246,7 @@ extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
 void FUN_0033ba10(void);  /* 0x33BA10 */
 extern int g_9bda20;
 extern unsigned short g_92f108, g_92f10a;
-extern short g_9bdb3c, g_9bdb3e;
 extern float g_92f130[][6], g_92f134[][6];
-extern struct { volatile short v; } g_9bdb22;
-extern volatile short g_9bdb20;
 extern unsigned short g_92f100, g_92f102;
 extern unsigned short g_92f348;
 extern short g_92f10c, g_92f10e, g_92f110, g_92f112;
@@ -393,12 +390,10 @@ extern short g_3637f8; /* 0x3637F8 */
 extern unsigned char g_9bdb78[]; /* 0x9BDB78 = g_sides+0x28 (member order bytes) */
 extern unsigned char g_9bdb5c[]; /* 0x9BDB5C = g_sides+0xC, separate symbol in original, 0x248 stride */
 extern unsigned char g_9bdcac[];/* 0x9BDCAC, = g_sides+0x15C, separate symbol in original */
-extern short g_9bdb30, g_9bdb32;
 int FUN_0018bc20(short *p);
 void FUN_00189dc0(void *p, int a, int b, int c, int d, int e);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
 extern short g_92f11a; /* 0x92F11A */
-extern short g_9bdb1a; /* 0x9BDB1A */
 typedef struct { int a; short b; short pad; } Ent1d1;
 extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
 extern short g_1d11530; /* 0x1D11530 */
@@ -459,7 +454,7 @@ extern float g_1ddea98;
 extern float g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
-extern short g_92f11c, g_92f11e, g_9bdb1c, g_9bdb1e;
+extern short g_92f11c, g_92f11e;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
@@ -494,7 +489,6 @@ extern S92f13c g_92f13c[]; /* 0x92F13C */
 typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 stride */
 extern S92f144 g_92f144[]; /* 0x92F144 */
 extern unsigned char g_92ef50; /* 0x92EF50 */
-extern short g_9bdb4a; /* 0x9BDB4A */
 extern ListNode *g_listHead2; /* 0x1D347AC */
 extern ListNode g_listPool2[]; /* 0x1D351C0 */
 extern short g_9bda60; /* 0x9BDA60 */

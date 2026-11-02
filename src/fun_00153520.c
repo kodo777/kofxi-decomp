@@ -1,7 +1,8 @@
 #include "symbols.h"
+#include "camera.h"
 
 #define BODY \
-    o[0] = o[0] - g_9bdb4a; \
+    o[0] = o[0] - g_cam.shakeOffset; \
     o[9] = o[0]; \
     o[0x1e] = o[0]; \
     o[5] = o[0]; \
