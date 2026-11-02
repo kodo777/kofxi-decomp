@@ -711,7 +711,7 @@ segments:
       - [0x8A1A0, c, fun_0018a0a0]   # game
       - [0x8A1E0, c, fun_0018a0e0]   # game
       - [0x8A230, c, fun_0018a130]   # game
-      - [0x8A260, asm, game_18a160]   # game
+      - [0x8A260, c, fun_0018a160]   # game
       - [0x8A2C0, c, fun_0018a1c0]   # game
       - [0x8A310, c, fun_0018a210]   # game
       - [0x8A350, asm, game_18a250]   # game
