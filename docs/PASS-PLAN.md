@@ -59,17 +59,18 @@ Halfword fields, 2-byte spacing, so one aggregate (separate CW globals would sit
 
 | Offset | Current name | Proposed | Evidence | Conf. |
 |---|---|---|---|---|
-| 0x1A | g_9bdb1a | `top` | 143280: `p[1] < g_9bdb1a - b` (y vs bound, alt set g_92f11a) | likely |
-| 0x1C | g_9bdb1c | `left` | 1432F0/1433C0: `*p <= g_9bdb1c + n` (x vs bound, alt g_92f11c) | likely |
-| 0x1E | g_9bdb1e | `right` | `*p >= g_9bdb1e - n` (alt g_92f11e) | likely |
-| 0x20 | g_9bdb20 | `scrollX` (volatile) | 31FE00 clamps to [0, g_92f100 - 640]; 14D660 uses `scrollX + 320 - x` | likely |
-| 0x22 | g_9bdb22.v | `scrollY` (volatile) | 31FE50 clamps to [0, g_92f102 - 480]; 31FB40 limits the delta to +-16 | likely |
-| 0x2C, 0x2E | g_9bdb2c/2e | `cullTop`, `cullBottom` | 1421F0 outcode bits 1 and 2 against y | likely |
-| 0x30, 0x32 | g_9bdb30/32 | `cullLeft`, `cullRight` | 1421F0 outcode bits 4 and 8 against x; 18BC20 compares with +-32 | likely |
-| 0x3C, 0x3E | g_9bdb3c/3e | `scrollRangeX/Y` | 151AF0: `(scroll - a) / a` as a fraction | guess |
-| 0x4A | g_9bdb4a | `shakeOffset` | 153520 subtracts it from o[0] under flag tests | guess |
+| 0x1A | g_9bdb1a | `marginBottom` | scrollY + 448 = view bottom - 32; alt set g_92f11a = stageH - 32 (PCSX2). Was `top`: refuted | confirmed |
+| 0x1C | g_9bdb1c | `marginLeft` | scrollX + 32; alt g_92f11c = 32 (PCSX2) | confirmed |
+| 0x1E | g_9bdb1e | `marginRight` | scrollX + 608; alt g_92f11e = stageW - 32 = 1504 (PCSX2) | confirmed |
+| 0x20 | g_9bdb20 | `scrollX` (volatile) | 31FE00 clamps to [0, g_92f100 - 640]; PCSX2: X 446..896, clamps at 896 = W-640 | confirmed |
+| 0x22 | g_9bdb22.v | `scrollY` (volatile) | 31FE50 clamps to [0, g_92f102 - 480]; PCSX2: rests at 224 = H-480, drops when jumping (y-down) | confirmed |
+| 0x2C, 0x2E | g_9bdb2c/2e | `viewTop`, `viewBottom` | = scrollY, scrollY + 480 (PCSX2); 1421F0 outcode bits 1 and 2 | confirmed |
+| 0x30, 0x32 | g_9bdb30/32 | `viewLeft`, `viewRight` | = scrollX, scrollX + 640 (PCSX2); outcode bits 4 and 8; 18BC20 compares with +-32 | confirmed |
+| 0x3C, 0x3E | g_9bdb3c/3e | `homeX`, `homeY` | constants 448/224 = home scroll ((W-640)/2, H-480); 151AF0 `(scroll - home) / home` = camera offset from home, -1..+1 (PCSX2) | confirmed |
+| 0x4A | g_9bdb4a | `unk_4A` | 153520 subtracts it from o[0] under flag tests. PCSX2: unchanged during the landing camera shake, so `shakeOffset` is refuted; purpose unknown | unknown |
 
-Stage extents 640x480 are the screen size; `g_92f100`/`g_92f102` are the stage width and height.
+Stage extents 640x480 are the screen size; `g_92f100`/`g_92f102` are the stage width and height (confirmed: 1536, 704; 0x92F104/106 = W/2, H/2).
+Also seen in PCSX2: 0x9BDB24 is a float, constant 1.0 (zoom/scale?, guess); 0x9BDB28 and 0x9BDB2A are shorts, not yet modelled. 0x9BDB18 tracks scrollY (224 -> 198 when jumping): a candidate for scrollY plus shake, and the struct may really start at 0x9BDB18 (open, user checks).
 
 ## 2. Names (apply with `fn.py rename ADDR NAME confidence`, verify each)
 
@@ -81,7 +82,7 @@ Evidence read from the sources in src/ and nonmatching/. Parked functions are na
 | 0x1558C0 | FUN_001558C0 | `sys_resetForScene` | Calls 31E7F0(0,0,0), 155A10, 14CC60, 14D1F0, 197F80, 19F540, then zeroes globals. Scene-init prologue. | guess |
 | 0x14D1F0 | FUN_0014D1F0 (48 refs) | `slots_releaseAll` | Loops the 14 `Slot g_415dc0[]`, skips types 0x125/0x126/0x13E, calls 1B9280 and 14CA70 per slot, then clears globals. | guess |
 | 0x14CC60 | FUN_0014CC60 | `slots_resetGlobals` | Resets g_8fe4c0 through 1BA088(-999) and 1BB010, then three flags. | guess |
-| 0x31E7F0 | FUN_0031E7F0 (51 refs) | `gfx_setBgColors` | Stores a, b, c, c into the four words at 0x1DA2A00..0C. `(0,0,0)` in 25 scene inits, `(0xFFFFFF x3)` once (scene 0x307_D). Four words with the last duplicated looks like a gradient: see PCSX2. | guess |
+| 0x31E7F0 | FUN_0031E7F0 (51 refs) | `gfx_setFadeColors` (was `gfx_setBgColors`) | Stores a, b, c, c into the four words at 0x1DA2A00..0C. `(0,0,0)` in 25 scene inits, `(0xFFFFFF x3)` once (scene 0x307_D). Four words with the last duplicated looks like a gradient: see PCSX2. PCSX2: the four words are the corner colours of the full-screen fade/transition quad (a,b top corners; c,c bottom), format 0xAARRGGBB, converted for the GS when drawn; all four 0x800000FF gave a blue flash, 0x80FF0000 red. | confirmed |
 | 0x1A0D40 | FUN_001A0D40 | `side_flushPending` | For i<4: if bit i of g_9bdb08 is set, calls 19FFC0(i) and clears the bit. | likely |
 | 0x1A0CC0 | FUN_001A0CC0 | `side_setReady` | `g_9bdae0 &= 0xFC; g_9bdad8 |= 3;` | guess |
 | 0x1A0C00 | FUN_001A0C00 | `side_resetByMode` | Clears the low 2 bits of g_9bdae0/g_9bdad8; in GM_ENDLESS/GM_CHALLENGE sets `g_9bdad8 = 1 << (g_9e9720 ^ 1)`. | guess |
@@ -129,3 +130,11 @@ and varargs (0x171810). J: sign-extend temporaries (0x196F10). K: constant-addre
 2. Renames after S2, one `fn.py rename` at a time, `make verify` after each batch of up to 5.
 3. Retest E and G parked rows only after S2/S3, one at a time, with `fn.py check`.
 4. No batch restart until the report.
+
+## 5. PCSX2 results, 2026-11-02 (stage 1536x704, Practice)
+
+Confirmed: scrollX/scrollY (0x9BDB20/22), g_stageW/g_stageH (0x92F100/102; 0x92F104/106 = W/2, H/2), the view rectangle 0x2C..0x32, the margin bounds
+0x1A/1C/1E (renamed from top/left/right), home scroll 0x3C/3E, and FUN_0031E7F0 (now `gfx_setFadeColors`: called at every scene init with (0,0,0); word 0 alone
+= 0xFFFFFFFF gave a white top-left triangle at the next scene change).
+Refuted: 0x9BDB4A as `shakeOffset` (now `unk_4A`).
+Still open (user, later): 0x155A10 task pool breakpoint; 0x9BDB18 vs 0x9BDB22 during a shake (does the struct start at 0x9BDB18?).

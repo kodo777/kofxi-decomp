@@ -320,3 +320,7 @@ Not tried; the rest (float trio, 0x19C100, 0x352210, 0x357F00, 0x189E10, 0x31210
 - batch.sh `clean_strays`: scratch-like names (.tmp/.new/.bak/.orig/.rej anywhere in the name) and 0-byte files outside src/ include/ nonmatching/ calib/ config/ are moved (never deleted) to build/stray/<stamp>/ and logged; STRAY_MAX (3) items in a row with strays stops the batch (exit 4); any other untracked file still exits 4.
 - Tested with a stub `claude` on PATH: 0-byte + non-empty in docs/ moved and logged (exit 0); a non-empty file in src/ exit 4; 3 in a row exit 4. Test rows removed from docs/MODELS.tsv.
 - Agents now keep scratch notes in build/scratch/ (skill, CLAUDE.md, docs/HEADLESS.md).
+
+## 2026-11-02 PCSX2 results applied
+Camera block renamed from the PCSX2 session (margin*/view*/home*/unk_4A, scrollX/scrollY and stage size confirmed), gfx_setBgColors -> gfx_setFadeColors (confirmed; params
+topLeft/topRight/bottom, 0xAARRGGBB). Applied by build/apply-pcsx2.sh with `make verify` byte-identical after each group; details in docs/PASS-PLAN.md section 5.
