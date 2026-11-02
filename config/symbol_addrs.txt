@@ -9028,6 +9028,7 @@ FUN_00312250 = 0x312250; // type:func
 FUN_003122a0 = 0x3122A0; // type:func
 FUN_003122b0 = 0x3122B0; // type:func
 FUN_003122f0 = 0x3122F0; // type:func
+FUN_00312360 = 0x312360;
 FUN_003123a0 = 0x3123A0; // type:func
 FUN_003123d0 = 0x3123D0; // type:func
 FUN_00312410 = 0x312410; // type:func
