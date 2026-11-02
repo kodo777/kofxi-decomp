@@ -1,7 +1,6 @@
 #include "symbols.h"
+#include "menuctx.h"
 
-typedef struct { int f0; char pad[0x1C]; int f20; } S203A70;
-extern S203A70 *g_1c09bf8; /* 0x1C09BF8 */
 extern unsigned char D_3998A0[]; /* 0x3998A0 */
 extern unsigned short D_9BF240[]; /* 0x9BF240 */
 

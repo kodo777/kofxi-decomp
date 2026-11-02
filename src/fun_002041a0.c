@@ -1,7 +1,6 @@
 #include "symbols.h"
+#include "menuctx.h"
 
-typedef struct { int f0; int f4; } S2041A0;
-extern S2041A0 *g_1c09bf8; /* 0x1C09BF8 */
 extern void FUN_00205210(void);
 extern void FUN_002041d0(int);
 
