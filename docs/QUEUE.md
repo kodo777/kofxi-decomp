@@ -1026,7 +1026,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1015 | 0x1726f0 | FUN_001726f0 | 80 | rest | calls1 | 00172a10 | matched | src/fun_001726f0.c |
 | 1016 | 0x176430 | FUN_00176430 | 80 | rest | calls3 | scene_change 00176330 00177f70 | matched | src/fun_00176430.c |
 | 1017 | 0x1764f0 | FUN_001764f0 | 80 | rest | calls2 | scene_change 0019c100 | matched | src/fun_001764f0.c |
-| 1018 | 0x176580 | FUN_00176580 | 80 | rest | calls2 | 0014bb50 scene_change | todo |  |
+| 1018 | 0x176580 | FUN_00176580 | 80 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176580.c |
 | 1019 | 0x177de0 | FUN_00177de0 | 80 | rest | calls1,rodata1 | task_create | todo |  |
 | 1020 | 0x178040 | FUN_00178040 | 80 | rest | calls2 | 0019f5f0 0019f600 | todo |  |
 | 1021 | 0x17aa00 | FUN_0017aa00 | 80 | rest | calls1 | 0014e3f0 | todo |  |
