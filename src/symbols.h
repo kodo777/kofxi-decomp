@@ -566,3 +566,5 @@ int FUN_0019f600(void);   /* 0x19F600 */
 extern signed char g_9bcf20;          /* 0x9BCF20 */
 void FUN_001a0cc0(void);             /* 0x1A0CC0 */
 void FUN_00193a80(int p);            /* 0x193A80 */
+
+extern char s_3e68f0[];

@@ -1049,7 +1049,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1038 | 0x191bb0 | FUN_00191bb0 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191bb0.c |
 | 1039 | 0x193a30 | FUN_00193a30 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00193a30.c |
 | 1040 | 0x193d10 | FUN_00193d10 | 80 | rest | calls5 | 00155a10 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
-| 1041 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | todo |  |
+| 1041 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
 | 1042 | 0x1a48c0 | FUN_001a48c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | todo |  |
 | 1043 | 0x204f50 | FUN_00204f50 | 80 | rest | calls2 | 00203960 00204d20 | todo |  |
 | 1044 | 0x207ca0 | FUN_00207ca0 | 80 | rest | calls3 | 0020a3a0 00302d10 0030d4f0 | todo |  |
