@@ -1411,6 +1411,7 @@ segments:
       - [0x222130, c, fun_00322030]   # game
       - [0x222280, c, fun_00322180]   # game
       - [0x2222B0, asm, game_3221b0]   # game
+      - [0x222B70, c, fun_00322a70]   # game
       - [0x222BE0, c, fun_00322ae0]   # game
       - [0x222C00, c, fun_00322b00]   # game
       - [0x222C40, c, fun_00322b40]   # game
