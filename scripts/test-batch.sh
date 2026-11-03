@@ -84,7 +84,7 @@ setup_interrupted() {
   local a b
   read -r a b < <(python3 -I - <<'PY'
 rows = [[x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')]
-t = [c[2] for c in rows if len(c) > 9 and c[1].isdigit() and c[8] == 'todo' and c[4].isdigit() and int(c[4]) <= 32 and c[5] == 'leaf']
+t = [c[2] for c in rows if len(c) > 9 and c[1].isdigit() and c[8] == 'todo' and c[5] == 'leaf']
 print(t[0], t[1])
 PY
   )
