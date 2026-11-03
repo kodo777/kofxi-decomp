@@ -535,7 +535,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 523 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
 | 524 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
 | 525 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | matched | src/fun_0031fe50.c |
-| 526 | 0x328790 | FUN_00328790 | 80 | leaf | - |  | todo | retry: best 92.2%: same size; regs differ (ours a2/v1 vs target v0/v1, bnez vs bnezl). Tried += order, early return, if/else r, locals for dx/dy; result-var form gives right size but wrong regs |
+| 526 | 0x328790 | FUN_00328790 | 80 | leaf | - |  | failed | best 92.2%: if/else r form (r=0x103 in then, cnt=0;r=0x403 in else) gives right regs and cnt reload but beqzl+b instead of bnezl (84 bytes, 80.8%); r preinit forms keep r in v0 so temps go to a2/v1 (91-92%). b->cnt++ with < compare reloads cnt as target. Load order a->x then b->x needs a->x + b->x form. Untried: ternary return, goto, do{}while(0) |
 | 527 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
 | 528 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | matched | src/fun_00336e50.c |
 | 529 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | matched | src/fun_0012f960.c |
