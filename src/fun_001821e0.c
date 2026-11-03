@@ -1,0 +1,41 @@
+#include "symbols.h"
+
+/* FUN_001821e0 0x1821E0, 224 bytes */
+int FUN_001821e0(char *a)
+{
+    char *p;
+    signed char dir;
+    unsigned char fl;
+    int v;
+
+    *(unsigned int *)(a + 0x530) |= 0x20000;
+    p = *(char **)(a + 0x51c);
+    if (p == 0) {
+        return 1;
+    }
+    v = *(int *)(p + 0x18);
+    if (v < 0) {
+        dir = -1;
+    } else {
+        dir = 1;
+    }
+    fl = *(unsigned char *)(p + 0x8c);
+    if (fl & 2) {
+        dir = -dir;
+    }
+    if ((fl & 0x80) && v != 0) {
+        dir = -dir;
+    }
+    if (dir < 0) {
+        if (*(short *)p >= g_92f11e) {
+            return 1;
+        }
+    } else {
+        if (*(short *)p > g_92f11c) {
+            goto no;
+        }
+        return 1;
+    }
+no:
+    return 0;
+}

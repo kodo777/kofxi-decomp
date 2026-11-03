@@ -351,3 +351,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_001820a0 (0x1820A0) on opus retry: `unsigned char ok` + compare flip `p[1] <= g_9bdb18 + 0x128` (97.4% -> 100%).
 - match: FUN_0017ab20 (0x17AB20) on opus retry: dropped the early `cnt = g_9bb570` copy; natural `g_9bb580[..] = 0; if (a1->0x19 == g_9bb570) g_9bb570--;` lets CW hoist the g load past the store itself (scheduler tip) (92.6% -> 100%).
 - match: FUN_0032b3e0 (0x32B3E0) on opus retry: direct `(unsigned short)(float expr)` cast (no `(unsigned int)` middle) gives the andi at both conversion path ends (96.4% -> 100%).
+- match: FUN_001821e0 (0x1821E0): same shape as wip FUN_00181f40; flipping the else-branch compare to `*(short*)p > g_92f11c` gives `slt at` (100%). Try the same flip on 0x181f40.
