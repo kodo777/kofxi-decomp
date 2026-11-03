@@ -456,7 +456,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 445 | 0x184bb0 | obj_clearFlagHandlers | 144 | leaf | - |  | matched | src/fun_00184bb0.c |
 | 446 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
 | 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
-| 448 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | failed | best 99.7%: only final add.s operand order differs (fv0,fv0,fv1 vs fv1,fv0); ushort param, lo/256.0f + hi; tried hi+lo/256 orders, ushort local, single expr |
+| 448 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | matched | src/fun_001a0580.c |
 | 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
 | 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 451 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
