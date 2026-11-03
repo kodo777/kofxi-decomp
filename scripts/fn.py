@@ -6,7 +6,7 @@
   done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
   draft ADDR                m2c draft (also printed by next/info)
-  rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue)
+  rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue), then runs `make split` itself; refuses while a batch is running
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason"        marks a row `skip`
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
@@ -23,6 +23,9 @@ OFF = 0xFFF00
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def make(*a): return sh(['make', '-s', *a])
+def batch_running():   # same test as the Makefile guard: build/batch.lock naming a live pid
+    try: os.kill(int(open('build/batch.lock').read().split()[0]), 0); return True
+    except (OSError, ValueError, IndexError): return False
 def rows():
     L = open('docs/QUEUE.md').read().split('\n'); out = []
     for i, l in enumerate(L):
@@ -164,6 +167,7 @@ elif cmd == 'fail':
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
     # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md
+    if batch_running(): sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
     addr, new, conf = int(sys.argv[2], 0), sys.argv[3], sys.argv[4]
     if conf not in ('confirmed', 'likely', 'guess'): sys.exit('confidence must be confirmed|likely|guess')
     if not re.match(r'^[A-Za-z_]\w*$', new): sys.exit('bad identifier')
@@ -179,7 +183,10 @@ elif cmd == 'rename':
         t = open(f).read(); u = re.sub(r'\b%s\b' % re.escape(old), new, t)
         if u != t: open(f, 'w').write(u)
     q = open('docs/QUEUE.md').read(); open('docs/QUEUE.md', 'w').write(re.sub(r'(\| 0x%x \| )%s( \|)' % (addr, re.escape(old)), r'\g<1>%s\2' % new, q))
-    print('renamed %s -> %s (%s); next `fn.py check <unit>` re-splits' % (old, new, conf))
+    print('renamed %s -> %s (%s)' % (old, new, conf))
+    r = make('split'); w = len(re.findall(r'(?m)^(?:Range check triggered|.*warning)', r.stdout + r.stderr))
+    print('make split: rc %d, %d warning(s)' % (r.returncode, w))
+    if r.returncode: sys.exit(r.stderr[-400:])
 elif cmd == 'recover':
     # after an interrupted run: every unit whose src/<unit>.c was never committed is moved to nonmatching/ and dropped (master must build)
     bad = [r[0] for r in cfile_rows() if r and not r[0].startswith('#') and r[0] != 'name' and sh(['git', 'status', '--porcelain', '--', 'src/%s.c' % r[0]]).stdout.startswith('??')]
