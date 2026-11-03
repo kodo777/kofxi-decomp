@@ -556,7 +556,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 544 | 0x17a4a0 | FUN_0017a4a0 | 96 | leaf | - |  | matched | src/fun_0017a4a0.c |
 | 545 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
 | 546 | 0x180070 | FUN_00180070 | 96 | leaf | - |  | matched | src/fun_00180070.c |
-| 547 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | todo |  |
+| 547 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | failed | best 97.5%: only diff is li a1,1 as daddiu (target) vs addiu (ours); tried int,long,long long,unsigned int,u8,u16,char for the flag local (u8/u16/char add extend ops) |
 | 548 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
 | 549 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
 | 550 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
