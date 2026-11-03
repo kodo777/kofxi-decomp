@@ -1312,7 +1312,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1301 | 0x347e30 | FUN_00347e30 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00347e30.c |
 | 1302 | 0x347fb0 | FUN_00347fb0 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00347fb0.c |
 | 1303 | 0x348340 | FUN_00348340 | 112 | rest | calls4 | 001272d8 0020d910 0020fe58 00347260 | matched | src/fun_00348340.c |
-| 1304 | 0x3487c0 | FUN_003487c0 | 112 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1304 | 0x3487c0 | FUN_003487c0 | 112 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003487c0.c |
 | 1305 | 0x348d80 | FUN_00348d80 | 112 | rest | calls4 | 001a4610 001a4910 002099e0 00343460 | todo |  |
 | 1306 | 0x349ef0 | FUN_00349ef0 | 112 | rest | calls4 | 0014e3f0 001a3420 002099d0 00343700 | todo |  |
 | 1307 | 0x34a040 | FUN_0034a040 | 112 | rest | calls1 | 00155ca0 | todo |  |
