@@ -487,7 +487,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 475 | 0x12ef50 | FUN_0012ef50 | 80 | leaf | rodata1 |  | matched | src/fun_0012ef50.c |
 | 476 | 0x13d4c0 | FUN_0013d4c0 | 80 | leaf | rodata1 |  | matched | src/fun_0013d4c0.c |
 | 477 | 0x141230 | FUN_00141230 | 80 | leaf | - |  | matched | src/fun_00141230.c |
-| 478 | 0x1476c0 | FUN_001476c0 | 80 | leaf | - |  | todo |  |
+| 478 | 0x1476c0 | FUN_001476c0 | 80 | leaf | - |  | todo | retry: interrupted run, never verified |
 | 479 | 0x147710 | FUN_00147710 | 80 | leaf | - |  | todo |  |
 | 480 | 0x149290 | FUN_00149290 | 80 | leaf | - |  | todo |  |
 | 481 | 0x1499f0 | FUN_001499f0 | 80 | leaf | - |  | todo |  |
@@ -1656,7 +1656,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1644 | 0x14a930 | FUN_0014a930 | 128 | rest | calls2 | 0018b4f0 0018b5a0 | todo |  |
 | 1645 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
 | 1646 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
-| 1647 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | failed | best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
+| 1647 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | parked | permuter 2026-11-03: no score-0 candidate (best 40, base score as logged in summary.txt) / batch note: best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
 | 1648 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | todo | retry: interrupted run, never verified |
 | 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | todo |  |
 | 1650 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | todo |  |
