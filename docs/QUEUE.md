@@ -766,7 +766,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 754 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.7%: loop register allocation differs (b/q/i regs a1/a2/a3 swapped, constant 0xffff must be in a1 before addiu a2); tried unsigned short 0xFFFF, local decl order, explicit const local |
 | 755 | 0x14d580 | FUN_0014d580 | 224 | leaf | rodata1 |  | matched | done before the queue existed |
 | 756 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 61.7%: target keeps self-compares (a0==a0, v1==v1) unfolded and uses t-regs/extra copies (likely inlined helper); ours folds them away and allocates differently. Tried uchar/uint s,t and static inline helper with 4 args (worse 43.9%) |
-| 757 | 0x181f40 | FUN_00181f40 | 224 | leaf | - |  | todo |  |
+| 757 | 0x181f40 | FUN_00181f40 | 224 | leaf | - |  | failed | best 99.8%: only 'slt at,v0,v1; bnez at' vs ours 'slt v0,v0,v1; bnez v0' in the dir>=0 branch; tried if/else, return-ordering, goto, ternary (xori variants worse) |
 | 758 | 0x1821e0 | FUN_001821e0 | 224 | leaf | - |  | todo |  |
 | 759 | 0x182c60 | FUN_00182c60 | 224 | leaf | - |  | matched | src/fun_00182c60.c |
 | 760 | 0x18db40 | FUN_0018db40 | 224 | leaf | - |  | matched | src/fun_0018db40.c |
