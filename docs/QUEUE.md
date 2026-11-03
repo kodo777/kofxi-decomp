@@ -288,7 +288,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 276 | 0x19d010 | FUN_0019d010 | 32 | leaf | - |  | matched | src/fun_0019d010.c |
 | 277 | 0x19d050 | FUN_0019d050 | 32 | leaf | - |  | failed | best 95.0%: only register allocation differs (target ptr in v1, const in a1; ours ptr in a0, const in v1, sll into a1). Tried ptr-arith order, int b & 0xffff, struct array, short* indexing, short temp, unsigned i |
 | 278 | 0x19d0d0 | FUN_0019d0d0 | 32 | leaf | - |  | matched | src/fun_0019d0d0.c |
-| 279 | 0x19d0f0 | FUN_0019d0f0 | 32 | leaf | - |  | todo |  |
+| 279 | 0x19d0f0 | FUN_0019d0f0 | 32 | leaf | - |  | matched | src/fun_0019d0f0.c |
 | 280 | 0x19d110 | FUN_0019d110 | 32 | leaf | - |  | todo |  |
 | 281 | 0x19d130 | FUN_0019d130 | 32 | leaf | - |  | todo |  |
 | 282 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | todo |  |
