@@ -623,6 +623,8 @@ segments:
       - [0x7AB00, c, fun_0017aa00]   # game
       - [0x7AB50, c, fun_0017aa50]   # game
       - [0x7ABB0, asm, game_17aab0]   # game
+      - [0x7AC10, c, fun_0017ab10]   # game
+      - [0x7AC20, asm, game_17ab20]   # game
       - [0x7B080, c, fun_0017af80]   # game
       - [0x7B110, c, fun_0017b010]   # game
       - [0x7B140, c, scene_id307_a]   # game
