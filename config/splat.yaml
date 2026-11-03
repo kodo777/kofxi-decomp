@@ -1671,7 +1671,7 @@ segments:
       - [0x22B4E0, asm, game_32b3e0]   # game
       - [0x22B590, c, fun_0032b490]   # game
       - [0x22B5B0, c, fun_0032b4b0]   # game
-      - [0x22B5E0, asm, game_32b4e0]   # game
+      - [0x22B5E0, c, fun_0032b4e0]   # game
       - [0x22B610, c, fun_0032b510]   # game
       - [0x22B680, c, fun_0032b580]   # game
       - [0x22B6E0, c, fun_0032b5e0]   # game
