@@ -730,7 +730,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 718 | 0x32b3e0 | FUN_0032b3e0 | 176 | leaf | fpu |  | matched | src/fun_0032b3e0.c |
 | 719 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array |
 | 720 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
-| 721 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | failed | best 99.5%: only register allocation differs in the c<4 counter (target lbu v1/slti at; ours lbu a0/slti v1). Tried shared f/c local, unsigned char local, !(f<4), >=4 order |
+| 721 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | matched | src/fun_00141280.c |
 | 722 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
 | 723 | 0x1451f0 | FUN_001451f0 | 192 | leaf | fpu |  | matched | src/fun_001451f0.c |
 | 724 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
