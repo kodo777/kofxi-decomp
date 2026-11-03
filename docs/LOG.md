@@ -331,3 +331,10 @@ topLeft/topRight/bottom, 0xAARRGGBB). Applied by build/apply-pcsx2.sh with `make
 ## 2026-11-03
 FUN_00173ac0 matched: loops FUN_00173b30/FUN_00160750 over n 0x28-byte entries. Register order fixed by local declaration order (i, q, cnt).
 FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-materialised base address needed a volatile struct-pointer member access.
+
+## 2026-11-03 (crash recovery, pre-night fixes)
+- Crash at 15:17 (SIGTERM during 0x154680): ran recover/requeue by hand as pre-flight would (row back to todo, attempt kept in nonmatching/), git fsck --full clean, `make clean && make verify` MATCH. Only damage: the permuter worker had just popped FUN_00152150 from build/permuter_queue.tsv (0 bytes) and died 34 s into the run, with no summary.txt line; the entry was re-appended.
+- `fn.py rename` now runs `make split` and refuses while a batch runs. Split warnings before/after the renames since 056361c: identical (4 Range check notes); no new warnings.
+- Permuter score-0 results were never ported automatically (permute_all.sh only logged them; 0x342CA0 and 0x130980 were ported by hand). Added scripts/permport.py and a batch.sh pre-flight step. First run ported 8 waiting results (0x1761C0, 0x17D830, 0x1877A0, 0x1878B0, 0x1A0580, 0x1A44B0, 0x31E590, 0x3417F0), each verified and committed.
+- Unit-range blocker: INCLUDE_ASM of swallowed library stubs (inc_asm.py, packtext.py, fn.py start). 0x1A58D0 matched; 0x20ED00 back to todo. 0x332800 and 0x17AAB0 were not stub cases: 0x3328A4 and 0x17AE9C are Ghidra false starts (config/false_starts.tsv); 0x332800 is back to todo (size 164 -> 376), 0x17AAB0 stays blocked (the unit holds ~7 uncatalogued callbacks referenced from a .data table). Side fixes: asmgen handled `s8`, dis.py --raw now keeps zero words (objdump collapsed them to `...`).
+- scripts/test-batch.sh added and run: all scenarios pass. It found one real batch.sh bug, fixed: a stray moved to build/stray/ overwrote an earlier one with the same address prefix (same item retried).
