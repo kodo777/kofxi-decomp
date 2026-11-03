@@ -1330,7 +1330,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1319 | 0x13e200 | FUN_0013e200 | 128 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e200.c |
 | 1320 | 0x13f600 | FUN_0013f600 | 128 | rest | calls1 | 0013e440 | matched | src/fun_0013f600.c |
 | 1321 | 0x141830 | FUN_00141830 | 128 | rest | calls1 | 0013f450 | matched | src/fun_00141830.c |
-| 1322 | 0x144bb0 | FUN_00144bb0 | 128 | rest | calls3 | 00142170 001421f0 00143850 | todo |  |
+| 1322 | 0x144bb0 | FUN_00144bb0 | 128 | rest | calls3 | 00142170 001421f0 00143850 | matched | src/fun_00144bb0.c |
 | 1323 | 0x145040 | FUN_00145040 | 128 | rest | calls1 | 00162fc0 | todo |  |
 | 1324 | 0x147aa0 | FUN_00147aa0 | 128 | rest | calls3 | 00143850 001438c0 0018a520 | todo |  |
 | 1325 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | todo |  |
