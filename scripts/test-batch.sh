@@ -13,6 +13,9 @@
 #   srcstray  item leaves a non-empty untracked file in src/       -> NOT moved, dirty tree, exit 4
 #   three     three items in a row each leave a stray              -> STRAY_MAX, exit 4 after item 3
 #   scratch   item writes only build/scratch/note.txt              -> nothing moved, exit 0
+#   restart   restart after an item was interrupted mid-attempt (unit started, never committed, symbol declarations added) plus a pending
+#             park entry (build/park_pending.tsv for a failed row) -> pre-flight recovers, requeues, parks, commits that bookkeeping, runs, exit 0
+#   restartsrc same, plus an untracked src/oops.c that pre-flight did not produce -> nothing committed, "working tree not clean", exit 3
 # Exit status 0 only if every scenario behaved as listed.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
@@ -42,7 +45,7 @@ else
   # ignored but needed files of the main checkout
   cp -r --reflink=auto "$ROOT/asm" "$WT/asm"; cp -r --reflink=auto "$ROOT/assets" "$WT/assets"; cp --reflink=auto "$ROOT/include/macro.inc" "$WT/include/macro.inc"
 fi
-cd "$WT" || exit 2
+cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
 [ -z "$(git status --porcelain)" ] || { echo "worktree not clean after the build:"; git status --short; exit 3; }
 
@@ -62,18 +65,39 @@ EOF
 chmod +x "$BASE/bin/claude"
 
 # run NAME N "actions..." EXPECTED_EXIT : one batch in the worktree
-run() {
-  local name=$1 n=$2 acts=$3 want=$4 out rc stamp
-  git reset -q --hard; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
+run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
+  local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
   out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 ITEM_TIMEOUT=120 scripts/batch.sh "$n" 2>&1); rc=$?
-  echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty' | head -12
+  echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued' | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
   LAST_OUT=$out; LAST_STAMP=$stamp
 }
 expect_moved() { ls build/stray/*/ 2>/dev/null | grep -q "$1" && ok "$1 moved to build/stray/" || bad "$1 not found in build/stray/"; }
 expect_count() { local c; c=$(ls build/stray/*/ 2>/dev/null | grep -c .); [ "$c" = "$1" ] && ok "$c file(s) moved" || bad "$c file(s) moved, expected $1"; }
+
+# restart state: the first todo row was started (src/<unit>.c, cfiles row, symbol declarations) but never committed; the second todo row is `failed` with
+# a pending park entry (committed as the previous batch would have left it). Real fn.py in the worktree.
+setup_interrupted() {
+  local a b
+  read -r a b < <(python3 -I - <<'PY'
+rows = [[x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')]
+t = [c[2] for c in rows if len(c) > 9 and c[1].isdigit() and c[8] == 'todo' and c[4].isdigit() and int(c[4]) <= 32 and c[5] == 'leaf']
+print(t[0], t[1])
+PY
+  )
+  [ -n "$b" ] || { echo "setup: no todo rows"; return 1; }
+  sed -i "s/^\(| [0-9]* | $b | [^|]*|[^|]*|[^|]*|[^|]*|[^|]*| \)todo | .*/\1failed | best 50.0%: test |/" docs/QUEUE.md
+  git commit -qam "test: row $b failed" || return 1
+  python3 -I scripts/fn.py start "$a" > /dev/null || { echo "setup: fn.py start $a failed"; return 1; }
+  echo "extern int g_test_decl; /* test: left by the interrupted attempt */" >> src/symbols.h
+  printf '0x9ffff0\tg_test_decl\t-\n' >> calib/symbols.tsv; echo 'g_test_decl = 0x9FFFF0;' >> config/symbol_addrs.txt
+  printf '%s\ttest: permuter ended without a candidate\n' "$b" > build/park_pending.tsv
+}
+setup_restart() { setup_interrupted; }
+setup_restartsrc() { setup_interrupted && echo 'int oops;' > src/oops.c; }
 
 run zero 1 "zero" 0;            expect_moved zero-length.txt; [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 run tmpnote 1 "tmpnote" 0;      expect_moved LOG.md.tmpnote;  [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
@@ -83,6 +107,21 @@ echo "$LAST_OUT" | grep -q 'dirty tree after' && ok "reported: dirty tree" || ba
 run three 3 "zero tmpnote zero" 4;  expect_count 3
 echo "$LAST_OUT" | grep -q 'stray files after 3 items in a row' && ok "reported: STRAY_MAX" || bad "no STRAY_MAX line"
 echo "$LAST_OUT" | grep -q '^\[3/3\]' && ok "stopped on item 3" || bad "did not reach item 3"
+
+# restart after an interruption + pending park: pre-flight must commit its own bookkeeping and go on
+head0=$(git rev-parse HEAD)
+run restart 1 "none" 0 setup_restart
+echo "$LAST_OUT" | grep -q 'pre-flight: requeued' && ok "interrupted item requeued" || bad "no requeue line"
+echo "$LAST_OUT" | grep -q 'pre-flight: committing bookkeeping' && ok "pre-flight committed its bookkeeping" || bad "no bookkeeping commit line"
+echo "$LAST_OUT" | grep -q 'working tree not clean' && bad "refused: working tree not clean" || ok "no clean-tree refusal"
+git log --format=%s | head -8 | grep -q 'pre-flight before batch' && ok "bookkeeping commit in git log" || bad "no bookkeeping commit"
+[ ! -e build/park_pending.tsv ] && ok "park-pending applied" || bad "park_pending.tsv still there"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
+# the same with a leftover pre-flight did not produce: nothing is committed, the batch refuses (exit 3)
+run restartsrc 1 "none" 3 setup_restartsrc
+echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
+git log --format=%s | head -3 | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
+[ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
 # ---- nothing written into the real tools/ or analysis/ ----
 cd "$ROOT" || exit 2

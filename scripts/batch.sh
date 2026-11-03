@@ -60,11 +60,17 @@ say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, m
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
 for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
 if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
-pf=$(git status --porcelain | grep -E '^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c)$' | sed 's/^...//')
-if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE '^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c)$')" ]; then
-  say "pre-flight: committing bookkeeping: $(echo $pf | tr '\n' ' ')"; git add $pf && git commit -q -m "queue: pre-flight before batch $STAMP (requeue/park bookkeeping)
+# what pre-flight may commit: its own queue bookkeeping, plus the symbol declarations an interrupted attempt left behind (calib/symbols.tsv,
+# config/symbol_addrs.txt, src/symbols.h; they belong to the nonmatching/ file that is committed with them) - only if make verify still MATCHes.
+# Anything else dirty (src/*.c, a stray file...) is not committed: the clean-tree check below refuses.
+PF_OK='^( M|\?\?) (docs/QUEUE.md|config/queue_pct.tsv|nonmatching/[^ ]*\.c|calib/symbols.tsv|config/symbol_addrs.txt|src/symbols.h)$'
+pf=$(git status --porcelain | grep -E "$PF_OK" | sed 's/^...//')
+if [ -n "$pf" ] && [ -z "$(git status --porcelain | grep -vE "$PF_OK")" ]; then
+  if make -s verify > /dev/null 2>&1; then
+    say "pre-flight: committing bookkeeping: $(echo $pf | tr '\n' ' ')"; git add $pf && git commit -q -m "queue: pre-flight before batch $STAMP (requeue/park bookkeeping, interrupted attempt's symbols)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+  else say "pre-flight: make verify FAILED with the pending bookkeeping, not committing it"; fi
 fi
 # tools/mwccgap is an untracked clone; the local patch (patches/mwccgap-brokenpipe.patch) must be applied. Succeeds only if it is.
 if ! git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patch 2>/dev/null; then
