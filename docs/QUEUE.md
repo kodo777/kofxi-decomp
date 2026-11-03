@@ -223,7 +223,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 211 | 0x351f90 | FUN_00351f90 | 16 | leaf | - |  | matched | src/fun_00351f90.c |
 | 212 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
 | 213 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
-| 214 | 0x143b80 | FUN_00143b80 | 32 | leaf | - |  | todo |  |
+| 214 | 0x143b80 | FUN_00143b80 | 32 | leaf | - |  | matched | src/fun_00143b80.c |
 | 215 | 0x143ba0 | FUN_00143ba0 | 32 | leaf | - |  | todo |  |
 | 216 | 0x143bc0 | FUN_00143bc0 | 32 | leaf | - |  | todo |  |
 | 217 | 0x143be0 | FUN_00143be0 | 32 | leaf | - |  | todo |  |
