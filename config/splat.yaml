@@ -1034,7 +1034,8 @@ segments:
       - [0x9CC20, asm, game_19cb20]   # game
       - [0x9CDD0, c, fun_0019ccd0]   # game
       - [0x9CDE0, c, fun_0019cce0]   # game
-      - [0x9CDF0, asm, game_19ccf0]   # game
+      - [0x9CDF0, c, fun_0019ccf0]   # game
+      - [0x9CE10, asm, game_19cd10]   # game
       - [0x9CE30, c, fun_0019cd30]   # game
       - [0x9CE40, asm, game_19cd40]   # game
       - [0x9CF00, c, fun_0019ce00]   # game
