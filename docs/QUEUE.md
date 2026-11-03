@@ -1336,7 +1336,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1325 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
 | 1326 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
 | 1327 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | failed | best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
-| 1328 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | todo |  |
+| 1328 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | todo | retry: interrupted run, never verified |
 | 1329 | 0x156590 | FUN_00156590 | 128 | rest | calls4 | 00173920 00186e10 001897f0 00193de0 | todo |  |
 | 1330 | 0x156640 | FUN_00156640 | 128 | rest | calls1 | 001601a0 | todo |  |
 | 1331 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 0031e7f0 | todo |  |
