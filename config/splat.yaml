@@ -1202,6 +1202,8 @@ segments:
       - [0x1FE1D0, asm, game_2fe0d0]   # game
       - [0x1FE250, c, fun_002fe150]   # game
       - [0x1FE2B0, asm, game_2fe1b0]   # game
+      - [0x1FEFE0, c, fun_002feee0]   # game
+      - [0x1FF050, asm, game_2fef50]   # game
       - [0x1FF2B0, c, fun_002ff1b0]   # game
       - [0x1FF2F0, asm, game_2ff1f0]   # game
       - [0x1FF740, c, fun_002ff640]   # game
