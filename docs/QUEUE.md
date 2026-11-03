@@ -1300,7 +1300,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1289 | 0x32fa80 | FUN_0032fa80 | 112 | rest | calls3 | 0032dc80 0032dee0 0032f6e0 | matched | src/fun_0032fa80.c |
 | 1290 | 0x32fcd0 | FUN_0032fcd0 | 112 | rest | calls4,rodata1 | task_create 00301600 00301ae0 003302f0 | matched | src/fun_0032fcd0.c |
 | 1291 | 0x33a220 | FUN_0033a220 | 112 | rest | calls8 | 00305940 0033a6f0 0033a750 0033a790 0033a8d0 0033a950 0033ad | matched | src/fun_0033a220.c |
-| 1292 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | failed | best 98.5%: only lui temp regs differ (v0/v1 swapped for g_1ddea58/g_1ddea90 and aa8/aac); tried direct globals, local ptr before/after store, #define, unsigned g_1ddea90 |
+| 1292 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | matched | src/fun_003417f0.c |
 | 1293 | 0x343510 | FUN_00343510 | 112 | rest | calls2 | 00156350 002099d0 | matched | src/fun_00343510.c |
 | 1294 | 0x344310 | FUN_00344310 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343510 | matched | src/fun_00344310.c |
 | 1295 | 0x344380 | FUN_00344380 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343460 | matched | src/fun_00344380.c |
