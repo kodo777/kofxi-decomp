@@ -779,7 +779,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 767 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | matched | src/fun_003541d0.c |
 | 768 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 30, base score as logged in summary.txt) / batch note: best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
 | 769 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
-| 770 | 0x13f360 | FUN_0013f360 | 240 | leaf | - |  | todo |  |
+| 770 | 0x13f360 | FUN_0013f360 | 240 | leaf | - |  | failed | best 99.2%: only slti dest at (target) vs v0 (ours); switch cases 0..4 with local int v=g_415c60 hoisted; tried if-chain, u16 v, r-flag, inverted break form (all worse) |
 | 771 | 0x152840 | FUN_00152840 | 240 | leaf | - |  | matched | src/fun_00152840.c |
 | 772 | 0x161bb0 | FUN_00161bb0 | 240 | leaf | - |  | matched | done before the queue existed |
 | 773 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | matched | src/fun_001680b0.c |
