@@ -19,5 +19,5 @@ Goal: C that compiles to byte-identical code with the original Metrowerks CodeWa
 - Pre-flight in batch.sh also ports permuter score-0 results (scripts/permport.py: substitute, fn.py check, make verify, commit `match: ... via permuter`; a failed port is rolled back and left pending with a note in build/permuter/<name>/port.txt).
 - `scripts/test-batch.sh [--reuse] [--keep]` tests batch.sh's stray/dirty-tree handling with a stub claude in a throwaway worktree (docs/TOOLS.md); run it after changing batch.sh, never while a batch runs.
 - Pre-flight in batch.sh commits QUEUE.md, config/queue_pct.tsv and nonmatching/ bookkeeping, so a restart needs no manual cleanup.
-- Morning: `make status` (read-only), `python3 -I scripts/fn.py parked`, `build/permuter/summary.txt` (port score-0 results by hand and verify with `fn.py check`), then report matches, bytes, Opus/permuter split, parks and failure types.
+- Morning: `make status` (read-only), `python3 -I scripts/fn.py parked`, `build/permuter/summary.txt` and `build/permuter/*/port.txt` (score-0 results are ported by pre-flight; only ones left pending need a hand port, verified with `fn.py check`), then report matches, bytes, Opus/permuter split, parks and failure types.
 - Never edit batch.sh, overnight.sh or fn.py in place while one is running (see Rules).
