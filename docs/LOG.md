@@ -343,3 +343,8 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - Scan (scripts/hidden.py) of the 3,001 game labels (857 KB): 143 labels have code after their real end, 424 pieces: 262 data-referenced, 44 lui/addiu-referenced, 1 plain prologue (307 real functions, 35,892 bytes), 117 jump-table case bodies (6,152 bytes, rejected), 0 left unexplained. 33 of the 307 were already C inside matched units; 274 are new todo rows (226 leaf, 48 rest), taking 37,668 bytes off their parents' row sizes. 0x17AAB0 is a 64-byte handler, not a 1004-byte function; requeued as todo.
 - Only 18 game labels (20,816 bytes: two UNCERTAIN classifier runs at 0x30C060 and 0x316BB0) have no queue row; queued=2,983 of 3,001.
 - Side effects: re-fitting the HMM flipped 3 borderline labels (pinned in config/label_overrides.tsv); 26 func_XXXXXXXX names in 10 matched sources became FUN_xxxxxxxx; fn.py start named fresh stubs with the lower-case unit name (fun_...), now the symbol name. make verify MATCH after each step.
+
+## 2026-11-04 pre-flight bookkeeping commit
+- 22:55 stop (exit 3): the interrupted 0x1476C0 attempt left symbol declarations (calib/symbols.tsv, config/symbol_addrs.txt, src/symbols.h) besides the queue/nonmatching bookkeeping; the pre-flight commit only allowed the latter, so the tree was 'not clean'. make verify MATCHed with them; committed by hand.
+- batch.sh: pre-flight now also commits those three files (only if make verify MATCHes and nothing else is dirty). test-batch.sh: restart + pending park scenario (exit 0) and the same with an untracked src/oops.c (exit 3). ALL PASS.
+- progress.py regex missed one-line functions (0x161ca0-0x161ce0): headline 1397 vs queue 1402 -> both 1402.
