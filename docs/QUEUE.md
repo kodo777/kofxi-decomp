@@ -694,7 +694,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | matched | src/fun_0013ed10.c |
 | 683 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | matched | src/fun_001420d0.c |
 | 684 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
-| 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | todo |  |
+| 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | matched | src/fun_00160ee0.c |
 | 686 | 0x1731c0 | FUN_001731c0 | 160 | leaf | - |  | matched | src/fun_001731c0.c |
 | 687 | 0x17d790 | FUN_0017d790 | 160 | leaf | - |  | matched | src/fun_0017d790.c |
 | 688 | 0x17db00 | FUN_0017db00 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 76.6%: loop body matches; register allocation of loop pointers (t0/a3/t1 vs a3/a4/a5) and hoisted 0xFF reg (a1) differ; tried for/do-while, split g_9bb831, unsigned char temps, register m |
