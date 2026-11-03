@@ -22,6 +22,8 @@ if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev
 [ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; exit 3; }
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 MARK=$BASE/mark; : > "$MARK"; export PYTHONDONTWRITEBYTECODE=1
+# .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
+printf '.venv\ntools/bin\ntools/dl\ntools/mwccgap\n' > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
 fail=0; ok() { echo "  PASS: $*"; }; bad() { echo "  FAIL: $*"; fail=1; }
 
 # ---- worktree ----
@@ -37,7 +39,8 @@ else
   echo "copying build/ (first run) ..."; mkdir -p "$WT/build"
   # build outputs get fresh mtimes (newer than the checkout), so make does not rebuild what is already there; permuter/test dirs are not copied
   for f in "$ROOT"/build/*; do case "$(basename "$f")" in permuter|permuter_seeds|permuter_queue.tsv|test-batch|stray|scratch|batch.lock) ;; *) cp -r --reflink=auto "$f" "$WT/build/";; esac; done
-  cp -r --reflink=auto "$ROOT/asm" "$WT/asm" 2>/dev/null
+  # ignored but needed files of the main checkout
+  cp -r --reflink=auto "$ROOT/asm" "$WT/asm"; cp -r --reflink=auto "$ROOT/assets" "$WT/assets"; cp --reflink=auto "$ROOT/include/macro.inc" "$WT/include/macro.inc"
 fi
 cd "$WT" || exit 2
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
