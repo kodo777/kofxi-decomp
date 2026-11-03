@@ -92,7 +92,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 80 | 0x182310 | FUN_00182310 | 16 | leaf | - |  | matched | done before the queue existed |
 | 81 | 0x182320 | FUN_00182320 | 16 | leaf | - |  | matched | done before the queue existed |
 | 82 | 0x187e20 | FUN_00187e20 | 16 | leaf | - |  | matched | src/fun_00187e20.c |
-| 83 | 0x189750 | FUN_00189750 | 16 | leaf | - |  | todo |  |
+| 83 | 0x189750 | FUN_00189750 | 16 | leaf | - |  | matched | src/fun_00189750.c |
 | 84 | 0x189990 | FUN_00189990 | 16 | leaf | - |  | matched | src/fun_00189990.c |
 | 85 | 0x1899a0 | FUN_001899a0 | 16 | leaf | - |  | matched | src/fun_001899a0.c |
 | 86 | 0x1899b0 | FUN_001899b0 | 16 | leaf | - |  | matched | src/fun_001899b0.c |
