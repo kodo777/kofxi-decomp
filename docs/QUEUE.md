@@ -548,7 +548,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 537 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | matched | src/fun_0017e850.c |
 | 538 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | matched | src/fun_001878b0.c |
 | 539 | 0x18d960 | FUN_0018d960 | 240 | leaf | - |  | matched | src/fun_0018d960.c |
-| 540 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | failed | best 99.2%: structure identical, only start/p register swap (start in $12 vs target $11, p $11 vs $12); tried local decl order, p scope, while(n--) vs explicit counter |
+| 540 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
 | 541 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
 | 542 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
 | 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
