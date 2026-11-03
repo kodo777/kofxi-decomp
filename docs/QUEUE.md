@@ -691,7 +691,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 679 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
 | 680 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
 | 681 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | parked | parked after batch 20261101-004715 / batch note: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals |
-| 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | todo |  |
+| 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | matched | src/fun_0013ed10.c |
 | 683 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | matched | src/fun_001420d0.c |
 | 684 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
 | 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | todo |  |
