@@ -352,3 +352,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_0017ab20 (0x17AB20) on opus retry: dropped the early `cnt = g_9bb570` copy; natural `g_9bb580[..] = 0; if (a1->0x19 == g_9bb570) g_9bb570--;` lets CW hoist the g load past the store itself (scheduler tip) (92.6% -> 100%).
 - match: FUN_0032b3e0 (0x32B3E0) on opus retry: direct `(unsigned short)(float expr)` cast (no `(unsigned int)` middle) gives the andi at both conversion path ends (96.4% -> 100%).
 - match: FUN_001821e0 (0x1821E0): same shape as wip FUN_00181f40; flipping the else-branch compare to `*(short*)p > g_92f11c` gives `slt at` (100%). Try the same flip on 0x181f40.
+- match: FUN_0017ae90 (0x17AE90): unit holds 3 data-table callbacks (0x17AE90, func_0017AEC0, func_0017AF00; the data table needs the `func_XXXXXXXX` names to link). `g_9bac60[(x>>12)-1]` folds the -1 into the %lo; use a separate `n--` local plus `p[n]` to keep the addiu (90% -> 100%).
