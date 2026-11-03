@@ -298,6 +298,8 @@ segments:
       - [0x498E0, c, fun_001497e0]   # game
       - [0x49920, c, fun_00149820]   # game
       - [0x49960, asm, game_149860]   # game
+      - [0x499D0, c, fun_001498d0]   # game
+      - [0x49A60, asm, game_149960]   # game
       - [0x49AF0, c, fun_001499f0]   # game
       - [0x49B40, asm, game_149a40]   # game
       - [0x49E90, c, fun_00149d90]   # game
