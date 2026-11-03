@@ -1,0 +1,22 @@
+#include "symbols.h"
+
+extern unsigned short FUN_001a3420(int, int, int);
+extern void FUN_0014e3f0(int, int);
+extern void FUN_00343700(int, SceneFn);
+extern void FUN_002099d0(void (*)(void));
+extern void FUN_00349d20(void);
+extern void FUN_0034a090(int);
+extern void FUN_00347a30(void);
+extern int g_1dfbe80;
+extern unsigned short g_1dfbe96;
+
+/* fun_00349ef0 0x349EF0, 112 bytes */
+void FUN_00349ef0(void)
+{
+    if (FUN_001a3420(3, 0, 0) & 0x2000) {
+        FUN_0014e3f0(0x126, 0);
+        FUN_00343700((int)FUN_00349d20, FUN_0034a090);
+        g_1dfbe80 = g_1dfbe96;
+        FUN_002099d0(FUN_00347a30);
+    }
+}
