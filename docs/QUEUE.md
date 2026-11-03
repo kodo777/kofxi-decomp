@@ -1246,7 +1246,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1235 | 0x161ed0 | FUN_00161ed0 | 112 | rest | calls1,rodata1 | task_create | matched | src/fun_00161ed0.c |
 | 1236 | 0x1664f0 | FUN_001664f0 | 112 | rest | calls1 | 00166560 | matched | src/fun_001664f0.c |
 | 1237 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 001667f0 | failed | best 99.8% (saved). retry2 tried: ushort r + early return (34%), if/else r=0 (95.2%), if(r){if(call)r=0;}else return 0; return r (95.6%: first beqzl v0=0 now MATCHES, but inner if becomes beqzl v0,+move v0,s0 instead of beqz/nop/move s0,zero). Combine: need else-return outer with a non-likely inner branch (try temp for call result, or r as ushort in that shape) |
-| 1238 | 0x16fe30 | FUN_0016fe30 | 112 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 1238 | 0x16fe30 | FUN_0016fe30 | 112 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | matched | src/fun_0016fe30.c |
 | 1239 | 0x1732c0 | FUN_001732c0 | 112 | rest | calls1 | 001717c0 | todo |  |
 | 1240 | 0x173ac0 | FUN_00173ac0 | 112 | rest | calls2 | 00160750 00173b30 | todo |  |
 | 1241 | 0x176480 | FUN_00176480 | 112 | rest | calls3 | scene_change 00176da0 0019b970 | todo |  |
