@@ -411,7 +411,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 399 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | parked | 48 B, g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF on u16s. Target keeps 0x3fff in a register (daddiu a2) with xor, andi 0xffff, andi 0x3fff; CW folds the constant into xori (best 43.8%). Tried casts, short/int mask locals. optsweep: equal length only at -O2 (10 of 12 words differ), nothing at -O4. Revisit after the struct pass. |
 | 400 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
 | 401 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
-| 402 | 0x147540 | FUN_00147540 | 64 | leaf | - |  | todo |  |
+| 402 | 0x147540 | FUN_00147540 | 64 | leaf | - |  | matched | src/fun_00147540.c |
 | 403 | 0x147c40 | FUN_00147c40 | 64 | leaf | - |  | todo |  |
 | 404 | 0x148c60 | FUN_00148c60 | 64 | leaf | - |  | todo |  |
 | 405 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | matched | src/fun_0014a8f0.c |
