@@ -732,7 +732,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 720 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
 | 721 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | failed | best 99.5%: only register allocation differs in the c<4 counter (target lbu v1/slti at; ours lbu a0/slti v1). Tried shared f/c local, unsigned char local, !(f<4), >=4 order |
 | 722 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
-| 723 | 0x1451f0 | FUN_001451f0 | 192 | leaf | fpu |  | todo |  |
+| 723 | 0x1451f0 | FUN_001451f0 | 192 | leaf | fpu |  | matched | src/fun_001451f0.c |
 | 724 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
 | 725 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
 | 726 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
