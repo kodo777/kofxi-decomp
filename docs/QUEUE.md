@@ -749,7 +749,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 737 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
 | 738 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | matched | src/fun_00177350.c |
 | 739 | 0x181e70 | FUN_00181e70 | 208 | leaf | - |  | matched | src/fun_00181e70.c |
-| 740 | 0x182110 | FUN_00182110 | 208 | leaf | - |  | todo |  |
+| 740 | 0x182110 | FUN_00182110 | 208 | leaf | - |  | matched | src/fun_00182110.c |
 | 741 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 84.2%: g_sides base hoisted above the loop guard (target computes it after blez), switch layout differs (target has dead 'move v0,zero; b' block). Tried byte-pointer p, separate g_9bdb55 count symbol, index recompute, default return 0/1 |
 | 742 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
 | 743 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | matched | src/fun_00188930.c |

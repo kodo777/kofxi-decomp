@@ -1,0 +1,27 @@
+#include "symbols.h"
+
+/* FUN_00182110 0x182110, 208 bytes */
+int FUN_00182110(char *p)
+{
+    int a = *(int *)(p + 0x18);
+    signed char d;
+    unsigned char f;
+    if (a <= 0) d = -1; else d = 1;
+    f = *(unsigned char *)(p + 0x8c);
+    if (f & 2) d = -d;
+    if ((f & 0x80) && a != 0) d = -d;
+    if (d < 0) {
+        if (*(short *)p >= g_92f11e) {
+            *(short *)p = g_92f11e;
+            *(int *)(p + 0x18) = 0;
+            return 1;
+        }
+    } else {
+        if (*(short *)p <= g_92f11c) {
+            *(short *)p = g_92f11c;
+            *(int *)(p + 0x18) = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
