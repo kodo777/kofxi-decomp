@@ -330,3 +330,4 @@ topLeft/topRight/bottom, 0xAARRGGBB). Applied by build/apply-pcsx2.sh with `make
 
 ## 2026-11-03
 FUN_00173ac0 matched: loops FUN_00173b30/FUN_00160750 over n 0x28-byte entries. Register order fixed by local declaration order (i, q, cnt).
+FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-materialised base address needed a volatile struct-pointer member access.
