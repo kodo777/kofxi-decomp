@@ -649,3 +649,5 @@ void FUN_00305940(void);  /* 0x305940 */
 void FUN_0030da70(void);  /* 0x30DA70 */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
 extern char s_35d838[];  /* 0x35D838 */
+extern int g_415cb0;  /* 0x415CB0 */
+extern unsigned char g_415cb8;  /* 0x415CB8 */
