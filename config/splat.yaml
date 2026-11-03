@@ -216,6 +216,8 @@ segments:
       - [0x47560, c, fun_00147460]   # game
       - [0x475D0, c, fun_001474d0]   # game
       - [0x47610, asm, game_147510]   # game
+      - [0x47BA0, c, fun_00147aa0]   # game
+      - [0x47C20, asm, game_147b20]   # game
       - [0x47FE0, c, fun_00147ee0]   # game
       - [0x48010, c, fun_00147f10]   # game
       - [0x48040, c, fun_00147f40]   # game
