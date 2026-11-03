@@ -560,7 +560,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 548 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
 | 549 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
 | 550 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
-| 551 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | failed | best 76.4%: range-check branch is beqz+nop+b (target bnezl with li -1 in delay slot) and last test beqzl vs bnez/nop/b/move; tried early returns, nested if, r-variable chain, ternary chain, && |
+| 551 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 76.4%: range-check branch is beqz+nop+b (target bnezl with li -1 in delay slot) and last test beqzl vs bnez/nop/b/move; tried early returns, nested if, r-variable chain, ternary chain, && |
 | 552 | 0x1963b0 | FUN_001963b0 | 96 | leaf | - |  | todo |  |
 | 553 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
 | 554 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | todo |  |
