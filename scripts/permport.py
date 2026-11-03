@@ -33,10 +33,10 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
     with tempfile.TemporaryDirectory() as t:
-        dif = sh(['diff', '-u', d + '/base.c', outs[0]]).stdout
+        dif = sh(['diff', '-u', '--label', 'a/new.c', '--label', 'b/new.c', d + '/base.c', outs[0]]).stdout
         shutil.copy('nonmatching/%s.c' % u, t + '/new.c')
-        p = sh(['patch', '--fuzz=0', '-s', t + '/new.c'], input=dif)
-        if p.returncode: print('0x%X %s: %s' % (addr, u, pending(d, h, 'patch base.c->source.c does not apply to nonmatching/%s.c; port by hand' % u))); continue
+        p = sh(['git', 'apply', '--whitespace=nowarn', '-'], input=dif, cwd=t)   # strict context (no fuzz), no patch(1) needed
+        if p.returncode: print('0x%X %s: %s' % (addr, u, pending(d, h, 'diff base.c->source.c does not apply to nonmatching/%s.c; port by hand' % u))); continue
         shutil.copy(t + '/new.c', 'nonmatching/%s.c' % u)
     r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)
     c = fn('check', u) if ok else r
