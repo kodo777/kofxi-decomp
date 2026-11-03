@@ -689,6 +689,8 @@ segments:
       - [0x86910, asm, game_186810]   # game
       - [0x86A40, c, fun_00186940]   # game
       - [0x86AB0, asm, game_1869b0]   # game
+      - [0x86B90, c, fun_00186a90]   # game
+      - [0x86C00, asm, game_186b00]   # game
       - [0x86F10, c, fun_00186e10]   # game
       - [0x86F70, asm, game_186e70]   # game
       - [0x87100, c, fun_00187000]   # game
