@@ -318,7 +318,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 306 | 0x322b40 | FUN_00322b40 | 32 | leaf | - |  | matched | src/fun_00322b40.c |
 | 307 | 0x3234f0 | FUN_003234f0 | 32 | leaf | - |  | matched | src/fun_003234f0.c |
 | 308 | 0x328330 | FUN_00328330 | 32 | leaf | - |  | matched | src/fun_00328330.c |
-| 309 | 0x328350 | FUN_00328350 | 32 | leaf | - |  | todo |  |
+| 309 | 0x328350 | FUN_00328350 | 32 | leaf | - |  | matched | src/fun_00328350.c |
 | 310 | 0x328370 | FUN_00328370 | 32 | leaf | - |  | todo |  |
 | 311 | 0x328740 | FUN_00328740 | 32 | leaf | - |  | todo |  |
 | 312 | 0x328b10 | FUN_00328b10 | 32 | leaf | - |  | todo |  |
