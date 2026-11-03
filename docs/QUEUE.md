@@ -621,7 +621,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 609 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | matched | src/fun_00142170.c |
 | 610 | 0x1421f0 | FUN_001421f0 | 128 | leaf | - |  | matched | src/fun_001421f0.c |
 | 611 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | matched | src/fun_00142a70.c |
-| 612 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | todo |  |
+| 612 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | failed | best 89.8%: 3 lhu hoisted via locals ok; target keeps float 0 in f0 (mtc1 zero; swc1 f0,0x78) but CW folds to sw zero; tried float local z, ternary, branch order, z inside block |
 | 613 | 0x145ca0 | FUN_00145ca0 | 128 | leaf | fpu |  | todo |  |
 | 614 | 0x156200 | FUN_00156200 | 128 | leaf | - |  | matched | src/fun_00156200.c |
 | 615 | 0x1563d0 | FUN_001563d0 | 128 | leaf | - |  | matched | src/fun_001563d0.c |
