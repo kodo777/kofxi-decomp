@@ -348,3 +348,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - 22:55 stop (exit 3): the interrupted 0x1476C0 attempt left symbol declarations (calib/symbols.tsv, config/symbol_addrs.txt, src/symbols.h) besides the queue/nonmatching bookkeeping; the pre-flight commit only allowed the latter, so the tree was 'not clean'. make verify MATCHed with them; committed by hand.
 - batch.sh: pre-flight now also commits those three files (only if make verify MATCHes and nothing else is dirty). test-batch.sh: restart + pending park scenario (exit 0) and the same with an untracked src/oops.c (exit 3). ALL PASS.
 - progress.py regex missed one-line functions (0x161ca0-0x161ce0): headline 1397 vs queue 1402 -> both 1402.
+- match: FUN_001820a0 (0x1820A0) on opus retry: `unsigned char ok` + compare flip `p[1] <= g_9bdb18 + 0x128` (97.4% -> 100%).
