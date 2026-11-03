@@ -1000,7 +1000,8 @@ segments:
       - [0x9C620, c, fun_0019c520]   # game
       - [0x9C630, c, fun_0019c530]   # game
       - [0x9C670, c, fun_0019c570]   # game
-      - [0x9C6D0, asm, game_19c5d0]   # game
+      - [0x9C6D0, c, fun_0019c5d0]   # game
+      - [0x9C6F0, asm, game_19c5f0]   # game
       - [0x9C940, c, fun_0019c840]   # game
       - [0x9C950, c, fun_0019c850]   # game
       - [0x9C960, asm, game_19c860]   # game
