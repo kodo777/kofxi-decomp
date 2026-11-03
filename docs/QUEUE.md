@@ -291,7 +291,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 279 | 0x19d0f0 | FUN_0019d0f0 | 32 | leaf | - |  | matched | src/fun_0019d0f0.c |
 | 280 | 0x19d110 | FUN_0019d110 | 32 | leaf | - |  | matched | src/fun_0019d110.c |
 | 281 | 0x19d130 | FUN_0019d130 | 32 | leaf | - |  | matched | src/fun_0019d130.c |
-| 282 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | todo |  |
+| 282 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | matched | src/fun_0019d160.c |
 | 283 | 0x19f5d0 | FUN_0019f5d0 | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
 | 284 | 0x19f660 | FUN_0019f660 | 32 | leaf | - |  | matched | src/fun_0019f660.c |
 | 285 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
