@@ -26,7 +26,7 @@ if JT:
 REG = r'\b(zero|at|v[01]|a[0-3]|t[0-9]|s[0-8]|k[01]|gp|sp|fp|ra)\b'
 O32 = 'zero at v0 v1 a0 a1 a2 a3 t0 t1 t2 t3 t4 t5 t6 t7 s0 s1 s2 s3 s4 s5 s6 s7 t8 t9 k0 k1 gp sp fp ra'.split()
 # numeric register names: with -mabi=eabi/n32 gas reads $t0 as $12, objdump (o32 names) means $8
-def regs(s): return re.sub(REG, lambda m: '$%d' % O32.index(m.group(1)), s)
+def regs(s): return re.sub(REG, lambda m: '$%d' % O32.index('fp' if m.group(1) == 's8' else m.group(1)), s)   # objdump prints $30 as s8 on some builds
 def sx(v): return v - 0x10000 if v & 0x8000 else v
 for i in ins:
     mm = re.match(r'(.*?)(0x[0-9a-f]+)$', i[2])

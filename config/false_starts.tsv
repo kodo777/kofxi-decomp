@@ -1,0 +1,2 @@
+0x3328a4	mid-function in FUN_00332800 (jal at 0x3328a4 follows the lhu run of the same sequence); Ghidra false start, never a library function
+0x17ae9c	mid-function: lui v1,0x9c at 0x17ae98 / addiu at 0x17ae9c are one pair inside the callback at 0x17ae90; Ghidra false start

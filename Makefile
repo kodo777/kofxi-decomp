@@ -35,7 +35,9 @@ build/asm/%.s.o: asm/%.s
 
 build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh
 	@mkdir -p $(dir $@)
+	@if grep -q 'build/asm_inc' $<; then python3 -I scripts/inc_asm.py --src $<; fi
 	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
+	@if grep -q 'build/asm_inc' $<; then python3 -I scripts/packtext.py $@; fi
 
 build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)

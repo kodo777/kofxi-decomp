@@ -40,7 +40,8 @@ def setrow(addr, status, note):
             L[i] = '| ' + ' | '.join(c[1:10]) + ' |'; open('docs/QUEUE.md', 'w').write('\n'.join(L)); return
     sys.exit('address not in queue')
 def starts():
-    lab = json.load(open('build/labels.json')); return sorted(int(k, 16) for k in lab)
+    lab = json.load(open('build/labels.json')); f = {int(l.split('\t')[0], 0) for l in open('config/false_starts.tsv') if l.strip()} if os.path.exists('config/false_starts.tsv') else set()   # config/false_starts.tsv: Ghidra starts that are mid-function
+    return sorted(a for a in (int(k, 16) for k in lab) if a not in f)
 def unit_end(a):
     return next(s for s in starts() if s > a and s % 16 == 0)
 def cfile_rows():
@@ -108,10 +109,14 @@ elif cmd == 'start':
     with open('config/cfiles.tsv', 'a') as f: f.write('\t'.join([name, hex(addr), hex(end)] + ro) + '\n')
     p = 'src/%s.c' % name
     nm = 'nonmatching/%s.c' % name
+    # 8-aligned library functions inside the unit range (nothing else owns them) are INCLUDE_ASM'd after the function: scripts/inc_asm.py, packed by scripts/packtext.py
+    stubs = sh([PY, '-I', 'scripts/inc_asm.py', hex(addr)]); stubs = stubs.stdout.strip() if stubs.returncode == 0 else sys.exit('inc_asm.py failed: ' + stubs.stderr[-400:])
     if not os.path.exists(p) and os.path.exists(nm):   # retry: start from the previous best attempt (minus its NON-MATCHING header line)
         open(p, 'w').write(open(nm).read().split('\n', 1)[1]); print('seeded', p, 'from', nm)
+        t = open(p).read()
+        if stubs and 'build/asm_inc' not in t: open(p, 'w').write(t.replace('#include "symbols.h"\n', '#include "symbols.h"\n#include "include_asm.h"\n', 1) + '\n/* library functions inside the unit range, not part of the queue: keep these lines */\n' + stubs + '\n')
     if not os.path.exists(p):
-        open(p, 'w').write('#include "symbols.h"\n\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (uname(addr), addr, end - addr, uname(addr)))
+        open(p, 'w').write('#include "symbols.h"\n' + ('#include "include_asm.h"\n' if stubs else '') + '\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (uname(addr), addr, end - addr, uname(addr)) + ('\n/* library functions inside the unit range, not part of the queue: keep these lines */\n' + stubs + '\n' if stubs else ''))
     r = make('split'); print(r.stdout[-300:], r.stderr[-600:]); print('unit', name, 'created:', p)
 elif cmd == 'check':
     u = sys.argv[2]

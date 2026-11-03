@@ -10,7 +10,7 @@ except ValueError as e:
 d = open('analysis/work/SLPS_256.60', 'rb').read()[addr - 0xFFF00:addr - 0xFFF00 + size]
 with tempfile.TemporaryDirectory() as t:
     p = os.path.join(t, 'x.bin'); open(p, 'wb').write(d)
-    r = subprocess.run(['mips64-linux-gnu-objdump', '-EL', '-m', 'mips:5900', '-b', 'binary', '-D',
+    r = subprocess.run(['mips64-linux-gnu-objdump', '-EL', '-m', 'mips:5900', '-b', 'binary', '-D', *(['-z'] if '--raw' in sys.argv else []),
         '-M', 'no-aliases,gpr-names=32' if '--raw' in sys.argv else 'gpr-names=32', '--adjust-vma=0x%x' % addr, p],
         capture_output=True, text=True)
 if r.returncode:
