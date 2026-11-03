@@ -97,7 +97,7 @@ extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
 void FUN_00301ac0(int a);
 void FUN_00302020(void);
-void FUN_00328240(void *p);           /* 0x328240 */
+int FUN_00328240(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
 void FUN_0030d4f0(void);
