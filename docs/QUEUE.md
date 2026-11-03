@@ -398,7 +398,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 386 | 0x324230 | FUN_00324230 | 48 | leaf | - |  | matched | src/fun_00324230.c |
 | 387 | 0x328300 | FUN_00328300 | 48 | leaf | - |  | matched | src/fun_00328300.c |
 | 388 | 0x328410 | FUN_00328410 | 48 | leaf | - |  | matched | src/fun_00328410.c |
-| 389 | 0x328760 | FUN_00328760 | 48 | leaf | - |  | todo |  |
+| 389 | 0x328760 | FUN_00328760 | 48 | leaf | - |  | failed | best 98.0%: only addu operand order differs (target b+a with a->x loaded first; ours a+b). Tried b->x+a->x (95.8%, b loaded first), temps short/int, += , casts, struct copy (21.9%). |
 | 390 | 0x328860 | FUN_00328860 | 48 | leaf | - |  | todo |  |
 | 391 | 0x32a850 | FUN_0032a850 | 48 | leaf | - |  | matched | src/fun_0032a850.c |
 | 392 | 0x32b4b0 | FUN_0032b4b0 | 48 | leaf | - |  | todo |  |
