@@ -9,12 +9,12 @@ int FUN_0032ac70(unsigned short *p, unsigned char *q, int r)
     return 5;
 }
 
-int func_0032ACC0(void)
+int FUN_0032acc0(void)
 {
     return 0;
 }
 
-int func_0032ACD0(void *a, short *b)
+int FUN_0032acd0(void *a, short *b)
 {
     b[0x11e] = 0;
     return 0;

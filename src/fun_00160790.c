@@ -85,12 +85,12 @@ int FUN_00160790(Ramp *p)
     return 0;
 }
 
-int func_001609D0(void)
+int FUN_001609d0(void)
 {
     return 0;
 }
 
-int func_001609E0(void *unused, Chan *c, unsigned char m)
+int FUN_001609e0(void *unused, Chan *c, unsigned char m)
 {
     switch (m) {
     case 1:
@@ -113,7 +113,7 @@ int func_001609E0(void *unused, Chan *c, unsigned char m)
     return 0;
 }
 
-int func_00160A40(short *p, Chan *c, unsigned char m)
+int FUN_00160a40(short *p, Chan *c, unsigned char m)
 {
     short v = *p;
 
@@ -138,7 +138,7 @@ int func_00160A40(short *p, Chan *c, unsigned char m)
     return 2;
 }
 
-int func_00160AC0(short *p, Chan *c, unsigned char m)
+int FUN_00160ac0(short *p, Chan *c, unsigned char m)
 {
     int v = *p;
 
@@ -163,7 +163,7 @@ int func_00160AC0(short *p, Chan *c, unsigned char m)
     return 2;
 }
 
-int func_00160B30(short *p, Chan *c, unsigned char m)
+int FUN_00160b30(short *p, Chan *c, unsigned char m)
 {
     int v = p[0];
     int w = p[1];
@@ -189,7 +189,7 @@ int func_00160B30(short *p, Chan *c, unsigned char m)
     return 4;
 }
 
-int func_00160BB0(short *p, Chan *c, unsigned char m)
+int FUN_00160bb0(short *p, Chan *c, unsigned char m)
 {
     int v = *p;
 

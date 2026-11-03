@@ -55,13 +55,13 @@ verify: build/slps.bin
 	  if [ "$$a" = "$$b" ]; then echo "MATCH: image is byte-identical"; else echo "DIFFERENT"; \
 	  cmp $(ORIG) build/slps.bin | head -1; exit 1; fi
 
-build/fp.tsv: scripts/fingerprint.py
+build/fp.tsv: scripts/fingerprint.py $(wildcard config/extra_starts.tsv config/false_starts.tsv)
 	python3 -I scripts/fingerprint.py > $@
 
 build/segments.tsv: build/fp.tsv scripts/segment.py
 	python3 -I scripts/segment.py 0.995 > build/segment.log
 
-build/labels.json: build/segments.tsv scripts/classify.py
+build/labels.json: build/segments.tsv scripts/classify.py $(wildcard config/label_overrides.tsv)
 	python3 -I scripts/classify.py
 
 # game/library classification -> splat segments (config/splat.yaml is generated)

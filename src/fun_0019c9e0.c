@@ -16,7 +16,7 @@ void FUN_0019c9e0(char *a, unsigned short b)
     *(short *)(a + 232) = 0;
 }
 
-void func_0019CA40(char *a)
+void FUN_0019ca40(char *a)
 {
     *(int *)(a + 1180) |= 0x70;
 }

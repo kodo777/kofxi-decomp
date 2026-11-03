@@ -2,6 +2,7 @@
 
 Order: `scene` (SCENES.md functions) -> `leaf` (no calls, smallest first) -> `scene-dN` (callees of scenes, depth N) -> `rest` (by size).
 Excluded: library-labelled code, 8-mod-16 starts, functions with `syscall`, the UNCERTAIN game run at 0x10D8E0 (5 functions),
+the 18 functions of the two UNCERTAIN runs near 0x30C060 and 0x316BB0 (20.8 KB, deliberately not queued),
 and the four kept library pockets (0x15A150, 0x178CF0, 0x31B5E0, 0x324E30; already library).
 Flags: `callsN` distinct callees, `fpu` uses cop1, `rodataN` N references into the rodata area (jump table / string / float constant;
 these need a rodata range in config/cfiles.tsv, see docs/MATCHING-TIPS.md).
@@ -9,2679 +10,2986 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 
 | # | addr | name | size | tier | flags | callees | status | note |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 0x163b80 | scene_ReturnToTitle | 80 | scene | calls5 | 0014d1f0 00155a10 scene_change scene_setNext setSceneId | matched | src/fun_00163b80.c |
-| 2 | 0x1a0660 | scene_GameOverExit | 96 | scene | calls5 | 0014d1f0 00155a10 scene_change setSceneId 0031e7f0 | matched | src/fun_001a0660.c |
-| 3 | 0x1a0700 | scene_Id06 | 96 | scene | calls6 | 0014d1f0 00155a10 scene_change 0019b790 setSceneId 0031e7f0 | matched | src/fun_001a0700.c |
-| 4 | 0x329670 | scene_TitleToDemo | 240 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | done before the queue existed |
-| 5 | 0x17bb20 | scene_AttractTitle | 176 | scene | calls12 | 0014bc30 0014d1f0 00155a10 scene_change scene_setNext 001717 | matched | src/fun_0017bb20.c |
+| 1 | 0x163b80 | scene_ReturnToTitle | 80 | scene | calls5 | slots_releaseAll task_initPool scene_change scene_setNext se | matched | src/fun_00163b80.c |
+| 2 | 0x1a0660 | scene_GameOverExit | 96 | scene | calls5 | slots_releaseAll task_initPool scene_change setSceneId gfx_s | matched | src/fun_001a0660.c |
+| 3 | 0x1a0700 | scene_Id06 | 96 | scene | calls6 | slots_releaseAll task_initPool scene_change 0019b790 setScen | matched | src/fun_001a0700.c |
+| 4 | 0x329670 | scene_TitleToDemo | 240 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | done before the queue existed |
+| 5 | 0x17bb20 | scene_AttractTitle | 176 | scene | calls12 | 0014bc30 slots_releaseAll task_initPool scene_change scene_s | matched | src/fun_0017bb20.c |
 | 6 | 0x30d6c0 | scene_AttractDemoFight | 144 | scene | calls6,rodata1 | 001307e0 scene_change scene_setNext scene_setLabel setSceneI | matched | src/scene_attractdemofight.c |
-| 7 | 0x130000 | scene_AttractRanking | 224 | scene | calls11,rodata2 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/fun_00130000.c |
-| 8 | 0x1346c0 | scene_AttractLeaderSel | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 0014d1f0 001507e0 001558c0 00155a | matched | src/scene_attractleadersel.c |
-| 9 | 0x17b4e0 | scene_Id200 | 160 | scene | calls10 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b4e0.c |
-| 10 | 0x17b6b0 | scene_TitleMenu | 192 | scene | calls13 | 00155a10 scene_change scene_setNext 001717d0 001762f0 001768 | matched | src/fun_0017b6b0.c |
-| 11 | 0x306d50 | scene_MainMenu_A | 256 | scene | calls17 | 0014d1f0 00155a10 00156350 001a0430 setSceneId 001a0910 001a | matched | src/fun_00306d50.c |
-| 12 | 0x306ec0 | scene_MainMenu_B | 288 | scene | calls15 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | matched | src/scene_id202_b.c |
-| 13 | 0x32faf0 | scene_MainMenu_C | 176 | scene | calls7 | 0014bc30 0014cc60 0014e3f0 00156380 setSceneId 00301ae0 0030 | matched | src/fun_0032faf0.c |
-| 14 | 0x32fba0 | scene_MainMenu_D | 160 | scene | calls5 | 0014cc60 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
-| 15 | 0x32fc40 | scene_MainMenu_E | 144 | scene | calls6 | 0014cc60 00156380 setSceneId 001a0910 00301ae0 00301fd0 | matched | src/fun_0032fc40.c |
-| 16 | 0x353fc0 | scene_MainMenu_F | 240 | scene | calls12 | 0014d1f0 00155a10 00156350 00156380 001a0430 setSceneId 001a | matched | src/scene_id202_f.c |
-| 17 | 0x130b80 | scene_ModeSetup | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId 001a0cc0  | matched | src/scene_modesetup.c |
-| 18 | 0x130ee0 | scene_CharaSelect | 192 | scene | calls11,rodata1 | 00130800 001558c0 task_create scene_change scene_setNext set | matched | src/scene_charaselect.c |
-| 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 0014d1f0 001558c0 00155a | matched | src/scene_leaderselect.c |
-| 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId 0031e7f | matched | src/scene_gameplay.c |
-| 21 | 0x1709d0 | scene_Continue | 192 | scene | calls11,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_cntdemoa.c |
-| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_cntdemob.c |
-| 23 | 0x328e10 | scene_GameOver | 160 | scene | calls8,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | matched | src/scene_gamdemo.c |
-| 24 | 0x17b040 | scene_Id307_A | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_a.c |
-| 25 | 0x17b290 | scene_Id307_B | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_b.c |
-| 26 | 0x17b890 | scene_Id307_C | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | matched | src/scene_id307_c.c |
-| 27 | 0x17bd10 | scene_Id307_D | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_d.c |
-| 28 | 0x328c70 | scene_Id307_E | 144 | scene | calls10 | 0014d1f0 00155a10 scene_change 001717d0 001762f0 001768a0 00 | matched | src/scene_id307_e.c |
-| 29 | 0x3291d0 | scene_Id307_F | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_f.c |
-| 30 | 0x329420 | scene_Id307_G | 160 | scene | calls11 | 0014d1f0 00155a10 scene_change scene_setNext 001717d0 001762 | matched | src/scene_id307_g.c |
-| 31 | 0x15da50 | scene_WinQuote_A | 176 | scene | calls8,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | matched | src/scene_leaderselectb.c |
-| 32 | 0x15db00 | scene_WinQuote_B | 160 | scene | calls6,rodata1 | 001558c0 task_create scene_change scene_setNext setSceneId 0 | matched | src/scene_leaderselectc.c |
-| 33 | 0x17bf20 | scene_NameEntry | 128 | scene | calls8 | 0014d1f0 00155a10 scene_change scene_setNext 0017c0a0 setSce | matched | src/scene_id30c.c |
+| 7 | 0x130000 | scene_AttractRanking | 224 | scene | calls11,rodata2 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00130000.c |
+| 8 | 0x1346c0 | scene_AttractLeaderSel | 304 | scene | calls15,rodata2 | 00130840 00130980 00134660 slots_releaseAll 001507e0 sys_res | matched | src/scene_attractleadersel.c |
+| 9 | 0x17b4e0 | scene_Id200 | 160 | scene | calls10 | task_initPool scene_change scene_setNext fx_initAll8 result_ | matched | src/fun_0017b4e0.c |
+| 10 | 0x17b6b0 | scene_TitleMenu | 192 | scene | calls13 | task_initPool scene_change scene_setNext fx_initAll8 result_ | matched | src/fun_0017b6b0.c |
+| 11 | 0x306d50 | scene_MainMenu_A | 256 | scene | calls17 | slots_releaseAll task_initPool 00156350 001a0430 setSceneId  | matched | src/fun_00306d50.c |
+| 12 | 0x306ec0 | scene_MainMenu_B | 288 | scene | calls15 | slots_releaseAll task_initPool 00156350 00156380 001a0430 se | matched | src/scene_id202_b.c |
+| 13 | 0x32faf0 | scene_MainMenu_C | 176 | scene | calls7 | 0014bc30 slots_resetGlobals 0014e3f0 00156380 setSceneId 003 | matched | src/fun_0032faf0.c |
+| 14 | 0x32fba0 | scene_MainMenu_D | 160 | scene | calls5 | slots_resetGlobals 00156380 setSceneId 00301ae0 00301fd0 | matched | src/fun_0032fba0.c |
+| 15 | 0x32fc40 | scene_MainMenu_E | 144 | scene | calls6 | slots_resetGlobals 00156380 setSceneId 001a0910 00301ae0 003 | matched | src/fun_0032fc40.c |
+| 16 | 0x353fc0 | scene_MainMenu_F | 240 | scene | calls12 | slots_releaseAll task_initPool 00156350 00156380 001a0430 se | matched | src/scene_id202_f.c |
+| 17 | 0x130b80 | scene_ModeSetup | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId side_setR | matched | src/scene_modesetup.c |
+| 18 | 0x130ee0 | scene_CharaSelect | 192 | scene | calls11,rodata1 | 00130800 sys_resetForScene task_create scene_change scene_se | matched | src/scene_charaselect.c |
+| 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 slots_releaseAll sys_res | matched | src/scene_leaderselect.c |
+| 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId gfx_set | matched | src/scene_gameplay.c |
+| 21 | 0x1709d0 | scene_Continue | 192 | scene | calls11,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemoa.c |
+| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemob.c |
+| 23 | 0x328e10 | scene_GameOver | 160 | scene | calls8,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_gamdemo.c |
+| 24 | 0x17b040 | scene_Id307_A | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_a.c |
+| 25 | 0x17b290 | scene_Id307_B | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_b.c |
+| 26 | 0x17b890 | scene_Id307_C | 144 | scene | calls10 | slots_releaseAll task_initPool scene_change fx_initAll8 resu | matched | src/scene_id307_c.c |
+| 27 | 0x17bd10 | scene_Id307_D | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_d.c |
+| 28 | 0x328c70 | scene_Id307_E | 144 | scene | calls10 | slots_releaseAll task_initPool scene_change fx_initAll8 resu | matched | src/scene_id307_e.c |
+| 29 | 0x3291d0 | scene_Id307_F | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_f.c |
+| 30 | 0x329420 | scene_Id307_G | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_g.c |
+| 31 | 0x15da50 | scene_WinQuote_A | 176 | scene | calls8,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_leaderselectb.c |
+| 32 | 0x15db00 | scene_WinQuote_B | 160 | scene | calls6,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_leaderselectc.c |
+| 33 | 0x17bf20 | scene_NameEntry | 128 | scene | calls8 | slots_releaseAll task_initPool scene_change scene_setNext 00 | matched | src/scene_id30c.c |
 | 34 | 0x12e920 | FUN_0012e920 | 16 | leaf | - |  | matched | src/fun_0012e920.c |
 | 35 | 0x12efa0 | array_setS16 | 16 | leaf | - |  | matched | src/fun_0012efa0.c |
 | 36 | 0x12fff0 | FUN_0012fff0 | 16 | leaf | - |  | matched | src/fun_0012fff0.c |
-| 37 | 0x14b540 | FUN_0014b540 | 16 | leaf | - |  | matched | src/fun_0014b540.c |
-| 38 | 0x14ba70 | FUN_0014ba70 | 16 | leaf | - |  | matched | src/fun_0014ba70.c |
-| 39 | 0x1559e0 | FUN_001559e0 | 16 | leaf | - |  | matched | src/fun_001559e0.c |
-| 40 | 0x155dc0 | FUN_00155dc0 | 16 | leaf | - |  | matched | src/fun_00155dc0.c |
-| 41 | 0x15ee00 | FUN_0015ee00 | 16 | leaf | - |  | matched | src/fun_0015ee00.c |
-| 42 | 0x15eee0 | FUN_0015eee0 | 16 | leaf | - |  | matched | src/fun_0015eee0.c |
-| 43 | 0x1601a0 | FUN_001601a0 | 16 | leaf | - |  | matched | src/fun_001601a0.c |
-| 44 | 0x1601b0 | FUN_001601b0 | 16 | leaf | - |  | matched | src/fun_001601b0.c |
-| 45 | 0x163d70 | FUN_00163d70 | 16 | leaf | - |  | matched | src/fun_00163d70.c |
-| 46 | 0x163de0 | FUN_00163de0 | 16 | leaf | - |  | matched | src/fun_00163de0.c |
-| 47 | 0x163df0 | FUN_00163df0 | 16 | leaf | - |  | matched | src/fun_00163df0.c |
-| 48 | 0x1756a0 | FUN_001756a0 | 16 | leaf | - |  | matched | src/fun_001756a0.c |
-| 49 | 0x1770c0 | FUN_001770c0 | 16 | leaf | - |  | matched | src/fun_001770c0.c |
-| 50 | 0x178460 | FUN_00178460 | 16 | leaf | - |  | matched | src/fun_00178460.c |
-| 51 | 0x178720 | FUN_00178720 | 16 | leaf | - |  | matched | src/fun_00178720.c |
-| 52 | 0x17dba0 | FUN_0017dba0 | 16 | leaf | - |  | matched | src/fun_0017dba0.c |
-| 53 | 0x17dbb0 | FUN_0017dbb0 | 16 | leaf | - |  | matched | src/fun_0017dbb0.c |
-| 54 | 0x180120 | FUN_00180120 | 16 | leaf | - |  | matched | src/fun_00180120.c |
-| 55 | 0x187e20 | FUN_00187e20 | 16 | leaf | - |  | matched | src/fun_00187e20.c |
-| 56 | 0x189990 | FUN_00189990 | 16 | leaf | - |  | matched | src/fun_00189990.c |
-| 57 | 0x1899a0 | FUN_001899a0 | 16 | leaf | - |  | matched | src/fun_001899a0.c |
-| 58 | 0x1899b0 | FUN_001899b0 | 16 | leaf | - |  | matched | src/fun_001899b0.c |
-| 59 | 0x18b570 | FUN_0018b570 | 16 | leaf | - |  | matched | src/fun_0018b570.c |
-| 60 | 0x18d6f0 | FUN_0018d6f0 | 16 | leaf | - |  | matched | src/fun_0018d6f0.c |
-| 61 | 0x18d700 | FUN_0018d700 | 16 | leaf | - |  | matched | src/fun_0018d700.c |
-| 62 | 0x18d720 | FUN_0018d720 | 16 | leaf | - |  | matched | src/fun_0018d720.c |
-| 63 | 0x18dc60 | FUN_0018dc60 | 16 | leaf | - |  | matched | src/fun_0018dc60.c |
-| 64 | 0x18dc70 | FUN_0018dc70 | 16 | leaf | - |  | matched | src/fun_0018dc70.c |
-| 65 | 0x193e80 | FUN_00193e80 | 16 | leaf | - |  | matched | src/fun_00193e80.c |
-| 66 | 0x193e90 | FUN_00193e90 | 16 | leaf | - |  | matched | src/fun_00193e90.c |
-| 67 | 0x198380 | FUN_00198380 | 16 | leaf | - |  | matched | src/fun_00198380.c |
-| 68 | 0x19c520 | FUN_0019c520 | 16 | leaf | - |  | matched | src/fun_0019c520.c |
-| 69 | 0x19eae0 | FUN_0019eae0 | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
-| 70 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
-| 71 | 0x19f280 | FUN_0019f280 | 16 | leaf | - |  | matched | src/fun_0019f280.c |
-| 72 | 0x19f290 | FUN_0019f290 | 16 | leaf | - |  | matched | src/fun_0019f290.c |
-| 73 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
-| 74 | 0x19f2b0 | FUN_0019f2b0 | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
-| 75 | 0x19f2c0 | FUN_0019f2c0 | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
-| 76 | 0x19f2d0 | FUN_0019f2d0 | 16 | leaf | - |  | matched | src/fun_0019f2d0.c |
-| 77 | 0x19f2e0 | FUN_0019f2e0 | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
-| 78 | 0x19f2f0 | FUN_0019f2f0 | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
-| 79 | 0x19f300 | FUN_0019f300 | 16 | leaf | - |  | matched | src/fun_0019f300.c |
-| 80 | 0x19f310 | FUN_0019f310 | 16 | leaf | - |  | matched | src/fun_0019f310.c |
-| 81 | 0x19f340 | FUN_0019f340 | 16 | leaf | - |  | matched | src/fun_0019f340.c |
-| 82 | 0x19f350 | FUN_0019f350 | 16 | leaf | - |  | matched | src/fun_0019f350.c |
-| 83 | 0x19f360 | FUN_0019f360 | 16 | leaf | - |  | matched | src/fun_0019f360.c |
-| 84 | 0x19f370 | FUN_0019f370 | 16 | leaf | - |  | matched | src/fun_0019f370.c |
-| 85 | 0x19f380 | FUN_0019f380 | 16 | leaf | - |  | matched | src/fun_0019f380.c |
-| 86 | 0x19f390 | FUN_0019f390 | 16 | leaf | - |  | matched | src/fun_0019f390.c |
-| 87 | 0x19f3a0 | FUN_0019f3a0 | 16 | leaf | - |  | matched | src/fun_0019f3a0.c |
-| 88 | 0x19f3b0 | FUN_0019f3b0 | 16 | leaf | - |  | matched | src/fun_0019f3b0.c |
-| 89 | 0x19f3c0 | FUN_0019f3c0 | 16 | leaf | - |  | matched | src/fun_0019f3c0.c |
-| 90 | 0x19f3d0 | FUN_0019f3d0 | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
-| 91 | 0x19f3e0 | FUN_0019f3e0 | 16 | leaf | - |  | matched | src/fun_0019f3e0.c |
-| 92 | 0x19f3f0 | FUN_0019f3f0 | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
-| 93 | 0x19f400 | FUN_0019f400 | 16 | leaf | - |  | matched | src/fun_0019f400.c |
-| 94 | 0x19f410 | FUN_0019f410 | 16 | leaf | - |  | matched | src/fun_0019f410.c |
-| 95 | 0x19f420 | FUN_0019f420 | 16 | leaf | - |  | matched | src/fun_0019f420.c |
-| 96 | 0x19f430 | FUN_0019f430 | 16 | leaf | - |  | matched | src/fun_0019f430.c |
-| 97 | 0x19f440 | FUN_0019f440 | 16 | leaf | - |  | matched | src/fun_0019f440.c |
-| 98 | 0x19f450 | FUN_0019f450 | 16 | leaf | - |  | matched | src/fun_0019f450.c |
-| 99 | 0x19f460 | FUN_0019f460 | 16 | leaf | - |  | matched | src/fun_0019f460.c |
-| 100 | 0x19f4d0 | FUN_0019f4d0 | 16 | leaf | fpu |  | matched | src/fun_0019f4d0.c |
-| 101 | 0x19f4e0 | FUN_0019f4e0 | 16 | leaf | - |  | matched | src/fun_0019f4e0.c |
-| 102 | 0x19f4f0 | FUN_0019f4f0 | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
-| 103 | 0x19f500 | FUN_0019f500 | 16 | leaf | - |  | matched | src/fun_0019f500.c |
-| 104 | 0x19f550 | FUN_0019f550 | 16 | leaf | - |  | matched | src/fun_0019f550.c |
-| 105 | 0x19f560 | FUN_0019f560 | 16 | leaf | - |  | matched | src/fun_0019f560.c |
-| 106 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
-| 107 | 0x19f5f0 | FUN_0019f5f0 | 16 | leaf | - |  | matched | src/fun_0019f5f0.c |
-| 108 | 0x19f690 | FUN_0019f690 | 16 | leaf | - |  | matched | src/fun_0019f690.c |
-| 109 | 0x19f6a0 | FUN_0019f6a0 | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
-| 110 | 0x19f6b0 | FUN_0019f6b0 | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
-| 111 | 0x19f6c0 | FUN_0019f6c0 | 16 | leaf | - |  | matched | src/fun_0019f6c0.c |
-| 112 | 0x19f6d0 | FUN_0019f6d0 | 16 | leaf | - |  | matched | src/fun_0019f6d0.c |
-| 113 | 0x19f6e0 | FUN_0019f6e0 | 16 | leaf | - |  | matched | src/fun_0019f6e0.c |
-| 114 | 0x19f6f0 | FUN_0019f6f0 | 16 | leaf | - |  | matched | src/fun_0019f6f0.c |
-| 115 | 0x19f700 | FUN_0019f700 | 16 | leaf | - |  | matched | src/fun_0019f700.c |
-| 116 | 0x19f710 | FUN_0019f710 | 16 | leaf | - |  | matched | src/fun_0019f710.c |
-| 117 | 0x19f720 | FUN_0019f720 | 16 | leaf | - |  | matched | src/fun_0019f720.c |
-| 118 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
-| 119 | 0x19f740 | FUN_0019f740 | 16 | leaf | - |  | matched | src/fun_0019f740.c |
-| 120 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
-| 121 | 0x19f770 | FUN_0019f770 | 16 | leaf | - |  | matched | src/fun_0019f770.c |
-| 122 | 0x1a0900 | FUN_001a0900 | 16 | leaf | - |  | matched | src/fun_001a0900.c |
-| 123 | 0x303600 | FUN_00303600 | 16 | leaf | - |  | matched | src/fun_00303600.c |
-| 124 | 0x3036c0 | FUN_003036c0 | 16 | leaf | - |  | matched | src/fun_003036c0.c |
-| 125 | 0x3036d0 | FUN_003036d0 | 16 | leaf | - |  | matched | src/fun_003036d0.c |
-| 126 | 0x3036e0 | FUN_003036e0 | 16 | leaf | - |  | matched | src/fun_003036e0.c |
-| 127 | 0x3059e0 | FUN_003059e0 | 16 | leaf | - |  | matched | src/fun_003059e0.c |
-| 128 | 0x309730 | FUN_00309730 | 16 | leaf | - |  | matched | src/fun_00309730.c |
-| 129 | 0x30ba50 | sceVu0CopyVector | 16 | leaf | - |  | matched | src/fun_0030ba50.c |
-| 130 | 0x30d4f0 | FUN_0030d4f0 | 16 | leaf | - |  | matched | src/fun_0030d4f0.c |
-| 131 | 0x3122a0 | FUN_003122a0 | 16 | leaf | - |  | matched | src/fun_003122a0.c |
-| 132 | 0x3206c0 | FUN_003206c0 | 16 | leaf | - |  | matched | src/fun_003206c0.c |
-| 133 | 0x32a740 | FUN_0032a740 | 16 | leaf | - |  | matched | src/fun_0032a740.c |
-| 134 | 0x33b4e0 | FUN_0033b4e0 | 16 | leaf | - |  | matched | src/fun_0033b4e0.c |
-| 135 | 0x33ba40 | FUN_0033ba40 | 16 | leaf | - |  | matched | src/fun_0033ba40.c |
-| 136 | 0x342e50 | FUN_00342e50 | 16 | leaf | - |  | matched | src/fun_00342e50.c |
-| 137 | 0x346f10 | FUN_00346f10 | 16 | leaf | - |  | matched | src/fun_00346f10.c |
-| 138 | 0x350d80 | FUN_00350d80 | 16 | leaf | - |  | matched | src/fun_00350d80.c |
-| 139 | 0x351c80 | FUN_00351c80 | 16 | leaf | - |  | matched | src/fun_00351c80.c |
-| 140 | 0x351f90 | FUN_00351f90 | 16 | leaf | - |  | matched | src/fun_00351f90.c |
-| 141 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
-| 142 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
-| 143 | 0x155fe0 | FUN_00155fe0 | 32 | leaf | - |  | matched | src/fun_00155fe0.c |
-| 144 | 0x15ed00 | FUN_0015ed00 | 32 | leaf | - |  | matched | src/fun_0015ed00.c |
-| 145 | 0x15ef60 | FUN_0015ef60 | 32 | leaf | - |  | matched | src/fun_0015ef60.c |
-| 146 | 0x1619b0 | FUN_001619b0 | 32 | leaf | - |  | matched | src/fun_001619b0.c |
-| 147 | 0x166ba0 | FUN_00166ba0 | 32 | leaf | - |  | matched | src/fun_00166ba0.c |
-| 148 | 0x1699a0 | FUN_001699a0 | 32 | leaf | - |  | matched | src/fun_001699a0.c |
-| 149 | 0x171ab0 | FUN_00171ab0 | 32 | leaf | - |  | matched | src/fun_00171ab0.c |
-| 150 | 0x177f10 | FUN_00177f10 | 32 | leaf | - |  | matched | src/fun_00177f10.c |
-| 151 | 0x1800d0 | FUN_001800d0 | 32 | leaf | - |  | matched | src/fun_001800d0.c |
-| 152 | 0x180170 | FUN_00180170 | 32 | leaf | - |  | matched | src/fun_00180170.c |
-| 153 | 0x185400 | FUN_00185400 | 32 | leaf | - |  | matched | src/fun_00185400.c |
-| 154 | 0x1859c0 | FUN_001859c0 | 32 | leaf | - |  | matched | src/fun_001859c0.c |
-| 155 | 0x18b580 | FUN_0018b580 | 32 | leaf | - |  | matched | src/fun_0018b580.c |
-| 156 | 0x1970d0 | FUN_001970d0 | 32 | leaf | - |  | matched | src/fun_001970d0.c |
-| 157 | 0x198390 | FUN_00198390 | 32 | leaf | - |  | matched | src/fun_00198390.c |
-| 158 | 0x19c4d0 | FUN_0019c4d0 | 32 | leaf | - |  | matched | src/fun_0019c4d0.c |
-| 159 | 0x19c4f0 | FUN_0019c4f0 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
-| 160 | 0x19f5d0 | FUN_0019f5d0 | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
-| 161 | 0x19f660 | FUN_0019f660 | 32 | leaf | - |  | matched | src/fun_0019f660.c |
-| 162 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
-| 163 | 0x1a0610 | floatToFixed16 | 32 | leaf | fpu |  | matched | src/fun_001a0610.c |
-| 164 | 0x1a0bc0 | FUN_001a0bc0 | 32 | leaf | - |  | matched | src/fun_001a0bc0.c |
-| 165 | 0x1a0be0 | FUN_001a0be0 | 32 | leaf | - |  | matched | src/fun_001a0be0.c |
-| 166 | 0x203940 | FUN_00203940 | 32 | leaf | - |  | matched | src/fun_00203940.c |
-| 167 | 0x20a3a0 | FUN_0020a3a0 | 32 | leaf | - |  | matched | src/fun_0020a3a0.c |
-| 168 | 0x20a3c0 | FUN_0020a3c0 | 32 | leaf | - |  | matched | src/fun_0020a3c0.c |
-| 169 | 0x20a3e0 | FUN_0020a3e0 | 32 | leaf | - |  | matched | src/fun_0020a3e0.c |
-| 170 | 0x20a400 | FUN_0020a400 | 32 | leaf | - |  | matched | src/fun_0020a400.c |
-| 171 | 0x20c0f0 | FUN_0020c0f0 | 32 | leaf | - |  | matched | src/fun_0020c0f0.c |
-| 172 | 0x301110 | FUN_00301110 | 32 | leaf | - |  | matched | src/fun_00301110.c |
-| 173 | 0x3036a0 | FUN_003036a0 | 32 | leaf | - |  | matched | src/fun_003036a0.c |
-| 174 | 0x307610 | FUN_00307610 | 32 | leaf | - |  | matched | src/fun_00307610.c |
-| 175 | 0x30d3d0 | FUN_0030d3d0 | 32 | leaf | - |  | matched | src/fun_0030d3d0.c |
-| 176 | 0x311250 | FUN_00311250 | 32 | leaf | - |  | matched | src/fun_00311250.c |
-| 177 | 0x311e90 | FUN_00311e90 | 32 | leaf | - |  | matched | src/fun_00311e90.c |
-| 178 | 0x312a10 | FUN_00312a10 | 32 | leaf | - |  | matched | src/fun_00312a10.c |
-| 179 | 0x31ea70 | FUN_0031ea70 | 32 | leaf | - |  | matched | src/fun_0031ea70.c |
-| 180 | 0x31f460 | FUN_0031f460 | 32 | leaf | - |  | matched | src/fun_0031f460.c |
-| 181 | 0x321f70 | FUN_00321f70 | 32 | leaf | - |  | matched | src/fun_00321f70.c |
-| 182 | 0x322ae0 | FUN_00322ae0 | 32 | leaf | - |  | matched | src/fun_00322ae0.c |
-| 183 | 0x322b40 | FUN_00322b40 | 32 | leaf | - |  | matched | src/fun_00322b40.c |
-| 184 | 0x3234f0 | FUN_003234f0 | 32 | leaf | - |  | matched | src/fun_003234f0.c |
-| 185 | 0x329ff0 | FUN_00329ff0 | 32 | leaf | - |  | matched | src/fun_00329ff0.c |
-| 186 | 0x32a030 | FUN_0032a030 | 32 | leaf | - |  | matched | src/fun_0032a030.c |
-| 187 | 0x32c890 | FUN_0032c890 | 32 | leaf | - |  | matched | src/fun_0032c890.c |
-| 188 | 0x341170 | FUN_00341170 | 32 | leaf | - |  | matched | src/fun_00341170.c |
-| 189 | 0x342e90 | FUN_00342e90 | 32 | leaf | - |  | matched | src/fun_00342e90.c |
-| 190 | 0x343000 | FUN_00343000 | 32 | leaf | - |  | matched | src/fun_00343000.c |
-| 191 | 0x3431d0 | FUN_003431d0 | 32 | leaf | - |  | matched | src/fun_003431d0.c |
-| 192 | 0x12e8c0 | FUN_0012e8c0 | 48 | leaf | - |  | matched | src/fun_0012e8c0.c |
-| 193 | 0x12e8f0 | FUN_0012e8f0 | 48 | leaf | - |  | matched | src/fun_0012e8f0.c |
-| 194 | 0x13d510 | FUN_0013d510 | 48 | leaf | rodata1 |  | matched | src/fun_0013d510.c |
-| 195 | 0x13e170 | FUN_0013e170 | 48 | leaf | - |  | matched | src/fun_0013e170.c |
-| 196 | 0x13e1a0 | FUN_0013e1a0 | 48 | leaf | - |  | matched | src/fun_0013e1a0.c |
-| 197 | 0x13e1d0 | FUN_0013e1d0 | 48 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
-| 198 | 0x141c70 | FUN_00141c70 | 48 | leaf | - |  | matched | src/fun_00141c70.c |
-| 199 | 0x143850 | FUN_00143850 | 48 | leaf | - |  | matched | src/fun_00143850.c |
-| 200 | 0x152810 | FUN_00152810 | 48 | leaf | - |  | matched | src/fun_00152810.c |
-| 201 | 0x152ae0 | FUN_00152ae0 | 48 | leaf | - |  | matched | src/fun_00152ae0.c |
-| 202 | 0x153340 | FUN_00153340 | 48 | leaf | - |  | matched | src/fun_00153340.c |
-| 203 | 0x15f070 | FUN_0015f070 | 48 | leaf | - |  | matched | src/fun_0015f070.c |
-| 204 | 0x160fe0 | FUN_00160fe0 | 48 | leaf | - |  | matched | src/fun_00160fe0.c |
-| 205 | 0x161010 | FUN_00161010 | 48 | leaf | - |  | matched | src/fun_00161010.c |
-| 206 | 0x163d40 | FUN_00163d40 | 48 | leaf | - |  | matched | src/fun_00163d40.c |
-| 207 | 0x168d30 | FUN_00168d30 | 48 | leaf | - |  | matched | src/fun_00168d30.c |
-| 208 | 0x1769f0 | FUN_001769f0 | 48 | leaf | rodata1 |  | matched | src/fun_001769f0.c |
-| 209 | 0x176a20 | FUN_00176a20 | 48 | leaf | rodata1 |  | matched | src/fun_00176a20.c |
-| 210 | 0x176a50 | FUN_00176a50 | 48 | leaf | rodata1 |  | matched | src/fun_00176a50.c |
-| 211 | 0x176a80 | FUN_00176a80 | 48 | leaf | rodata1 |  | matched | src/fun_00176a80.c |
-| 212 | 0x1786f0 | FUN_001786f0 | 48 | leaf | - |  | matched | src/fun_001786f0.c |
-| 213 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
-| 214 | 0x187000 | FUN_00187000 | 48 | leaf | - |  | matched | src/fun_00187000.c |
-| 215 | 0x187030 | FUN_00187030 | 48 | leaf | - |  | matched | src/fun_00187030.c |
-| 216 | 0x189e60 | FUN_00189e60 | 48 | leaf | - |  | matched | src/fun_00189e60.c |
-| 217 | 0x189e90 | FUN_00189e90 | 48 | leaf | - |  | matched | src/fun_00189e90.c |
-| 218 | 0x189fb0 | FUN_00189fb0 | 48 | leaf | - |  | matched | src/fun_00189fb0.c |
-| 219 | 0x18a130 | FUN_0018a130 | 48 | leaf | - |  | matched | src/fun_0018a130.c |
-| 220 | 0x18ade0 | FUN_0018ade0 | 48 | leaf | - |  | matched | src/fun_0018ade0.c |
-| 221 | 0x18c750 | maxS16 | 48 | leaf | - |  | matched | src/fun_0018c750.c |
-| 222 | 0x18cc20 | FUN_0018cc20 | 48 | leaf | - |  | matched | src/fun_0018cc20.c |
-| 223 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | matched | src/fun_001986b0.c |
-| 224 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | parked | 48 B. lb g; ==1 -> v0=1 via dsll32/dsra32 sign-extend, ==0 -> 0, else -1. CW folds the char cast of 1 or turns the ladder into sltu/dsubu; switch gives a different branch order (best 63%). Tried if-chains, switch, signed char local, casts. optsweep: only opt_rebuildconditionals off reaches equal length (6 words differ). Revisit with the type of g. |
-| 225 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
-| 226 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
-| 227 | 0x1a3210 | FUN_001a3210 | 48 | leaf | - |  | matched | src/fun_001a3210.c |
-| 228 | 0x303480 | FUN_00303480 | 48 | leaf | - |  | matched | src/fun_00303480.c |
-| 229 | 0x305060 | FUN_00305060 | 48 | leaf | - |  | matched | src/fun_00305060.c |
-| 230 | 0x3087d0 | list_getLast | 48 | leaf | - |  | matched | src/fun_003087d0.c |
-| 231 | 0x309740 | FUN_00309740 | 48 | leaf | - |  | matched | src/fun_00309740.c |
-| 232 | 0x3128d0 | FUN_003128d0 | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
-| 233 | 0x312900 | FUN_00312900 | 48 | leaf | rodata1 |  | matched | src/fun_00312900.c |
-| 234 | 0x3208d0 | FUN_003208d0 | 48 | leaf | - |  | matched | src/fun_003208d0.c |
-| 235 | 0x322180 | FUN_00322180 | 48 | leaf | - |  | matched | src/fun_00322180.c |
-| 236 | 0x324230 | FUN_00324230 | 48 | leaf | - |  | matched | src/fun_00324230.c |
-| 237 | 0x32a850 | FUN_0032a850 | 48 | leaf | - |  | matched | src/fun_0032a850.c |
-| 238 | 0x32c8b0 | FUN_0032c8b0 | 48 | leaf | - |  | matched | src/fun_0032c8b0.c |
-| 239 | 0x342d00 | FUN_00342d00 | 48 | leaf | - |  | matched | src/fun_00342d00.c |
-| 240 | 0x342eb0 | FUN_00342eb0 | 48 | leaf | - |  | matched | src/fun_00342eb0.c |
-| 241 | 0x351fa0 | FUN_00351fa0 | 48 | leaf | - |  | matched | src/fun_00351fa0.c |
-| 242 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | parked | 48 B, five stores 810,7c0,7d0,7c8,7e0 into one region: ours pre-hoists lui a0/v1 and reuses it, target repeats lui v1 / sw at the end. Best 82.5% (3 words) at -O3/-O4. Tried store permutations, chained assignment, pointer type for 7c8, 7c0-first. optsweep: no lower level or opt_* off improves on 3 words. Revisit after the struct pass. |
-| 243 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | parked | 48 B, g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF on u16s. Target keeps 0x3fff in a register (daddiu a2) with xor, andi 0xffff, andi 0x3fff; CW folds the constant into xori (best 43.8%). Tried casts, short/int mask locals. optsweep: equal length only at -O2 (10 of 12 words differ), nothing at -O4. Revisit after the struct pass. |
-| 244 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
-| 245 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
-| 246 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | matched | src/fun_0014a8f0.c |
-| 247 | 0x1507a0 | FUN_001507a0 | 64 | leaf | - |  | matched | src/fun_001507a0.c |
-| 248 | 0x150ee0 | FUN_00150ee0 | 64 | leaf | - |  | matched | src/fun_00150ee0.c |
-| 249 | 0x15c5c0 | FUN_0015c5c0 | 64 | leaf | - |  | matched | src/fun_0015c5c0.c |
-| 250 | 0x15ca40 | FUN_0015ca40 | 64 | leaf | - |  | matched | src/fun_0015ca40.c |
-| 251 | 0x160750 | FUN_00160750 | 64 | leaf | - |  | matched | src/fun_00160750.c |
-| 252 | 0x1635f0 | FUN_001635f0 | 64 | leaf | - |  | matched | src/fun_001635f0.c |
-| 253 | 0x1659a0 | FUN_001659a0 | 64 | leaf | - |  | matched | src/fun_001659a0.c |
-| 254 | 0x1659e0 | FUN_001659e0 | 64 | leaf | - |  | matched | src/fun_001659e0.c |
-| 255 | 0x1681a0 | FUN_001681a0 | 64 | leaf | - |  | matched | src/fun_001681a0.c |
-| 256 | 0x168240 | FUN_00168240 | 64 | leaf | - |  | matched | src/fun_00168240.c |
-| 257 | 0x176330 | FUN_00176330 | 64 | leaf | - |  | matched | src/fun_00176330.c |
-| 258 | 0x17dac0 | FUN_0017dac0 | 64 | leaf | - |  | matched | src/fun_0017dac0.c |
-| 259 | 0x17e980 | FUN_0017e980 | 64 | leaf | - |  | matched | src/fun_0017e980.c |
-| 260 | 0x180130 | FUN_00180130 | 64 | leaf | - |  | matched | src/fun_00180130.c |
-| 261 | 0x188680 | FUN_00188680 | 64 | leaf | - |  | matched | src/fun_00188680.c |
-| 262 | 0x1892e0 | FUN_001892e0 | 64 | leaf | - |  | matched | src/fun_001892e0.c |
-| 263 | 0x189e10 | FUN_00189e10 | 64 | leaf | - |  | parked | 64 B, returns a==0?1:0. Target has 3 unreachable trailing blocks (move v0,zero; b; nop) after the default branch, with beql in the head. Plain switch gives 61.5% and drops them; extra cases add compares. optsweep: only opt_common_subs off reaches equal length (15 words differ). Probably a switch/ladder shape from a macro or inlined helper; revisit with types. |
-| 264 | 0x18a0a0 | side_getMemberField10 | 64 | leaf | - |  | matched | src/fun_0018a0a0.c |
-| 265 | 0x18ae10 | side_setH12 | 64 | leaf | - |  | matched | src/fun_0018ae10.c |
-| 266 | 0x18b420 | side_isMemberFieldNonPositive | 64 | leaf | - |  | matched | src/fun_0018b420.c |
-| 267 | 0x18b4b0 | side_getMemberM01 | 64 | leaf | - |  | matched | src/fun_0018b4b0.c |
-| 268 | 0x18d740 | FUN_0018d740 | 64 | leaf | - |  | matched | src/fun_0018d740.c |
-| 269 | 0x18d780 | FUN_0018d780 | 64 | leaf | - |  | matched | src/fun_0018d780.c |
-| 270 | 0x18d7c0 | FUN_0018d7c0 | 64 | leaf | - |  | matched | src/fun_0018d7c0.c |
-| 271 | 0x18da50 | FUN_0018da50 | 64 | leaf | - |  | matched | src/fun_0018da50.c |
-| 272 | 0x18da90 | FUN_0018da90 | 64 | leaf | - |  | matched | src/fun_0018da90.c |
-| 273 | 0x18dc20 | FUN_0018dc20 | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
-| 274 | 0x18dd60 | FUN_0018dd60 | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
-| 275 | 0x18ddf0 | FUN_0018ddf0 | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
-| 276 | 0x18f3e0 | FUN_0018f3e0 | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
-| 277 | 0x192d60 | FUN_00192d60 | 64 | leaf | - |  | matched | src/fun_00192d60.c |
-| 278 | 0x193f30 | FUN_00193f30 | 64 | leaf | - |  | matched | src/fun_00193f30.c |
-| 279 | 0x193f70 | FUN_00193f70 | 64 | leaf | - |  | matched | src/fun_00193f70.c |
-| 280 | 0x194120 | FUN_00194120 | 64 | leaf | - |  | matched | src/fun_00194120.c |
-| 281 | 0x19c530 | FUN_0019c530 | 64 | leaf | - |  | matched | src/fun_0019c530.c |
-| 282 | 0x19eaf0 | FUN_0019eaf0 | 64 | leaf | - |  | matched | src/fun_0019eaf0.c |
-| 283 | 0x1a0870 | FUN_001a0870 | 64 | leaf | - |  | matched | src/fun_001a0870.c |
-| 284 | 0x1a0dc0 | FUN_001a0dc0 | 64 | leaf | - |  | matched | src/fun_001a0dc0.c |
-| 285 | 0x1a30f0 | FUN_001a30f0 | 64 | leaf | - |  | matched | src/fun_001a30f0.c |
-| 286 | 0x208150 | FUN_00208150 | 64 | leaf | - |  | matched | src/fun_00208150.c |
-| 287 | 0x20a360 | FUN_0020a360 | 64 | leaf | - |  | matched | src/fun_0020a360.c |
-| 288 | 0x20a420 | FUN_0020a420 | 64 | leaf | - |  | matched | src/fun_0020a420.c |
-| 289 | 0x20d5c0 | FUN_0020d5c0 | 64 | leaf | - |  | matched | src/fun_0020d5c0.c |
-| 290 | 0x20d910 | FUN_0020d910 | 64 | leaf | - |  | matched | src/fun_0020d910.c |
-| 291 | 0x308860 | FUN_00308860 | 64 | leaf | - |  | matched | src/fun_00308860.c |
-| 292 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | asm-only | hand-written asm in the original (addi+bne zero,a1; bltzl; lq/sq); stays asm |
-| 293 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | matched | src/fun_0030d680.c |
-| 294 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) |
-| 295 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | matched | src/fun_0031e550.c |
-| 296 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | matched | src/fun_0031f480.c |
-| 297 | 0x31fb40 | FUN_0031fb40 | 64 | leaf | - |  | matched | src/fun_0031fb40.c |
-| 298 | 0x32a810 | FUN_0032a810 | 64 | leaf | - |  | matched | src/fun_0032a810.c |
-| 299 | 0x32c790 | FUN_0032c790 | 64 | leaf | - |  | matched | src/fun_0032c790.c |
-| 300 | 0x32d390 | FUN_0032d390 | 64 | leaf | - |  | matched | src/fun_0032d390.c |
-| 301 | 0x32d3d0 | FUN_0032d3d0 | 64 | leaf | - |  | matched | src/fun_0032d3d0.c |
-| 302 | 0x3302f0 | FUN_003302f0 | 64 | leaf | - |  | matched | src/fun_003302f0.c |
-| 303 | 0x33a750 | FUN_0033a750 | 64 | leaf | - |  | matched | src/fun_0033a750.c |
-| 304 | 0x353c00 | FUN_00353c00 | 64 | leaf | - |  | matched | src/fun_00353c00.c |
-| 305 | 0x3542b0 | FUN_003542b0 | 64 | leaf | - |  | matched | src/fun_003542b0.c |
-| 306 | 0x357ec0 | FUN_00357ec0 | 64 | leaf | - |  | matched | src/fun_00357ec0.c |
-| 307 | 0x12ef50 | FUN_0012ef50 | 80 | leaf | rodata1 |  | matched | src/fun_0012ef50.c |
-| 308 | 0x13d4c0 | FUN_0013d4c0 | 80 | leaf | rodata1 |  | matched | src/fun_0013d4c0.c |
-| 309 | 0x14d2a0 | FUN_0014d2a0 | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
-| 310 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
-| 311 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
-| 312 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
-| 313 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
-| 314 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: Target loads counter once (index), stores a0/a1 to two separate symbols g_9b44a4/g_9b44a8 (stride 8), reloads counter for ++. Tried: struct array, two Slot arrays (best, 20.6%, no reload), local idx, single struct incl. counter, volatile counter (extra loads). Counter reload without extra load not reproduced. |
-| 315 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
-| 316 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
-| 317 | 0x165950 | counters_clear | 80 | leaf | - |  | matched | src/fun_00165950.c |
-| 318 | 0x168ce0 | FUN_00168ce0 | 80 | leaf | - |  | matched | src/fun_00168ce0.c |
-| 319 | 0x178990 | FUN_00178990 | 80 | leaf | - |  | matched | src/fun_00178990.c |
-| 320 | 0x185970 | FUN_00185970 | 80 | leaf | - |  | matched | src/fun_00185970.c |
-| 321 | 0x188f40 | FUN_00188f40 | 80 | leaf | - |  | matched | src/fun_00188f40.c |
-| 322 | 0x1890a0 | FUN_001890a0 | 80 | leaf | - |  | matched | src/fun_001890a0.c |
-| 323 | 0x189a50 | FUN_00189a50 | 80 | leaf | - |  | matched | src/fun_00189a50.c |
-| 324 | 0x18a1c0 | FUN_0018a1c0 | 80 | leaf | - |  | matched | src/fun_0018a1c0.c |
-| 325 | 0x18ac80 | FUN_0018ac80 | 80 | leaf | - |  | matched | src/fun_0018ac80.c |
-| 326 | 0x18b460 | side_incCounter | 80 | leaf | - |  | matched | src/fun_0018b460.c |
-| 327 | 0x18d3e0 | side_addI44 | 80 | leaf | - |  | matched | src/fun_0018d3e0.c |
-| 328 | 0x18d800 | FUN_0018d800 | 80 | leaf | - |  | matched | src/fun_0018d800.c |
-| 329 | 0x18de80 | FUN_0018de80 | 80 | leaf | - |  | matched | src/fun_0018de80.c |
-| 330 | 0x194cf0 | FUN_00194cf0 | 80 | leaf | - |  | matched | src/fun_00194cf0.c |
-| 331 | 0x1a08b0 | FUN_001a08b0 | 80 | leaf | - |  | matched | src/fun_001a08b0.c |
-| 332 | 0x1a0c70 | FUN_001a0c70 | 80 | leaf | - |  | matched | src/fun_001a0c70.c |
-| 333 | 0x1a0cf0 | FUN_001a0cf0 | 80 | leaf | - |  | matched | src/fun_001a0cf0.c |
-| 334 | 0x1a0e00 | FUN_001a0e00 | 80 | leaf | - |  | matched | src/fun_001a0e00.c |
-| 335 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | parked | Confirmed scheduling-only: same 17 instructions, 6/17 words differ by position (the 63.8% is that shift cascading, not different code). Target interleaves lui/addiu/addu of the 3 bases (lui a0, addiu a0, lui v1, addu a1, addiu v1, addu a0, sh,...) while ours emits all lui first. Tried pointer locals, int/mul forms, store/decl order; permuter 10 min from the best source: best score 90 (non-sensical dup store), no 0. Revisit with the struct pass (likely g_arr[a].member). |
-| 336 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
-| 337 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
-| 338 | 0x2081d0 | FUN_002081d0 | 80 | leaf | - |  | matched | src/fun_002081d0.c |
-| 339 | 0x20d600 | FUN_0020d600 | 80 | leaf | - |  | matched | src/fun_0020d600.c |
-| 340 | 0x3015b0 | FUN_003015b0 | 80 | leaf | - |  | matched | src/fun_003015b0.c |
-| 341 | 0x309d70 | FUN_00309d70 | 80 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/vmulax/vdiv/sqc2); no C equivalent |
-| 342 | 0x30a730 | clearTable_1d34520 | 80 | leaf | - |  | matched | src/fun_0030a730.c |
-| 343 | 0x30d630 | FUN_0030d630 | 80 | leaf | - |  | matched | src/fun_0030d630.c |
-| 344 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
-| 345 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
-| 346 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
-| 347 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | matched | src/fun_0031fe50.c |
-| 348 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
-| 349 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | matched | src/fun_00336e50.c |
-| 350 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | matched | src/fun_0012f960.c |
-| 351 | 0x13bc90 | FUN_0013bc90 | 96 | leaf | - |  | matched | src/fun_0013bc90.c |
-| 352 | 0x13d860 | FUN_0013d860 | 96 | leaf | - |  | matched | src/fun_0013d860.c |
-| 353 | 0x1527b0 | FUN_001527b0 | 96 | leaf | - |  | matched | src/fun_001527b0.c |
-| 354 | 0x162f60 | FUN_00162f60 | 96 | leaf | - |  | matched | src/fun_00162f60.c |
-| 355 | 0x163c80 | FUN_00163c80 | 96 | leaf | - |  | matched | src/fun_00163c80.c |
-| 356 | 0x163ce0 | FUN_00163ce0 | 96 | leaf | - |  | matched | src/fun_00163ce0.c |
-| 357 | 0x1681e0 | FUN_001681e0 | 96 | leaf | - |  | matched | src/fun_001681e0.c |
-| 358 | 0x168280 | FUN_00168280 | 96 | leaf | - |  | matched | src/fun_00168280.c |
-| 359 | 0x16b700 | FUN_0016b700 | 96 | leaf | - |  | matched | src/fun_0016b700.c |
-| 360 | 0x173b30 | FUN_00173b30 | 96 | leaf | - |  | matched | src/fun_00173b30.c |
-| 361 | 0x178560 | FUN_00178560 | 96 | leaf | - |  | matched | src/fun_00178560.c |
-| 362 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
-| 363 | 0x180070 | FUN_00180070 | 96 | leaf | - |  | matched | src/fun_00180070.c |
-| 364 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
-| 365 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
-| 366 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
-| 367 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
-| 368 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
-| 369 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
-| 370 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | matched | src/fun_003036f0.c |
-| 371 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | matched | src/fun_00307040.c |
-| 372 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | matched | src/fun_00309dc0.c |
-| 373 | 0x309e20 | FUN_00309e20 | 96 | leaf | - |  | matched | src/fun_00309e20.c |
-| 374 | 0x30a780 | FUN_0030a780 | 96 | leaf | - |  | matched | src/fun_0030a780.c |
-| 375 | 0x30d7d0 | FUN_0030d7d0 | 96 | leaf | - |  | matched | src/fun_0030d7d0.c |
-| 376 | 0x321c20 | FUN_00321c20 | 96 | leaf | - |  | matched | src/fun_00321c20.c |
-| 377 | 0x32d2a0 | FUN_0032d2a0 | 96 | leaf | - |  | matched | src/fun_0032d2a0.c |
-| 378 | 0x340470 | FUN_00340470 | 96 | leaf | - |  | matched | src/fun_00340470.c |
-| 379 | 0x3416c0 | FUN_003416c0 | 96 | leaf | - |  | matched | src/fun_003416c0.c |
-| 380 | 0x342ca0 | FUN_00342ca0 | 96 | leaf | - |  | matched | src/fun_00342ca0.c |
-| 381 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | matched | src/fun_00343020.c |
-| 382 | 0x143280 | FUN_00143280 | 112 | leaf | - |  | matched | src/fun_00143280.c |
-| 383 | 0x143490 | FUN_00143490 | 112 | leaf | - |  | matched | src/fun_00143490.c |
-| 384 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
-| 385 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~60%: 4 stores via separate lui/addiu per field symbol (g_9b44d4/d8/dc/de char arrays + i=g_9b44d0*12) right, but target reloads g_9b44d0 (lbu) after all stores and schedules addr computations first; ours hoists the load/increment. Tried struct array, per-field E4/E2 arrays, volatile g_9b44d0, volatile cast on reload. |
-| 386 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
-| 387 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | matched | src/fun_00180230.c |
-| 388 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | matched | src/fun_00188f90.c |
-| 389 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
-| 390 | 0x18dad0 | FUN_0018dad0 | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
-| 391 | 0x18e7a0 | FUN_0018e7a0 | 112 | leaf | - |  | matched | src/fun_0018e7a0.c |
-| 392 | 0x1a50c0 | FUN_001a50c0 | 112 | leaf | - |  | matched | src/fun_001a50c0.c |
-| 393 | 0x203cb0 | FUN_00203cb0 | 112 | leaf | - |  | matched | src/fun_00203cb0.c |
-| 394 | 0x208220 | FUN_00208220 | 112 | leaf | - |  | matched | src/fun_00208220.c |
-| 395 | 0x20a680 | FUN_0020a680 | 112 | leaf | - |  | matched | src/fun_0020a680.c |
-| 396 | 0x20d650 | FUN_0020d650 | 112 | leaf | - |  | matched | src/fun_0020d650.c |
-| 397 | 0x303750 | FUN_00303750 | 112 | leaf | - |  | matched | src/fun_00303750.c |
-| 398 | 0x3037c0 | FUN_003037c0 | 112 | leaf | - |  | matched | src/fun_003037c0.c |
-| 399 | 0x307800 | FUN_00307800 | 112 | leaf | - |  | matched | src/fun_00307800.c |
-| 400 | 0x31e4e0 | FUN_0031e4e0 | 112 | leaf | - |  | matched | src/fun_0031e4e0.c |
-| 401 | 0x31fea0 | FUN_0031fea0 | 112 | leaf | - |  | matched | src/fun_0031fea0.c |
-| 402 | 0x32a750 | FUN_0032a750 | 112 | leaf | - |  | matched | src/fun_0032a750.c |
-| 403 | 0x3369a0 | FUN_003369a0 | 112 | leaf | - |  | matched | src/fun_003369a0.c |
-| 404 | 0x350d10 | FUN_00350d10 | 112 | leaf | - |  | matched | src/fun_00350d10.c |
-| 405 | 0x13b890 | FUN_0013b890 | 128 | leaf | - |  | matched | src/fun_0013b890.c |
-| 406 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | matched | src/fun_00142170.c |
-| 407 | 0x1421f0 | FUN_001421f0 | 128 | leaf | - |  | matched | src/fun_001421f0.c |
-| 408 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | matched | src/fun_00142a70.c |
-| 409 | 0x156200 | FUN_00156200 | 128 | leaf | - |  | matched | src/fun_00156200.c |
-| 410 | 0x1563d0 | FUN_001563d0 | 128 | leaf | - |  | matched | src/fun_001563d0.c |
-| 411 | 0x163080 | FUN_00163080 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 85.6%: do-while loop with p[0x24] test; target uses bnezl with i++ in delay slot + b exit (while-shaped, guard slt not duplicated); while form gives 79.4%, for form 55% |
-| 412 | 0x164740 | FUN_00164740 | 128 | leaf | - |  | matched | src/fun_00164740.c |
-| 413 | 0x166bc0 | FUN_00166bc0 | 128 | leaf | - |  | matched | src/fun_00166bc0.c |
-| 414 | 0x1735d0 | FUN_001735d0 | 128 | leaf | - |  | matched | src/fun_001735d0.c |
-| 415 | 0x1738a0 | FUN_001738a0 | 128 | leaf | - |  | matched | src/fun_001738a0.c |
-| 416 | 0x17fba0 | FUN_0017fba0 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 79.4%: table-index tail matches via (g_363c60+idx*3)[a2]; branch layout differs (target tests a1==1 first, case0 inline, default b to sll; if/else and switch variants all reorder) |
-| 417 | 0x1879a0 | FUN_001879a0 | 128 | leaf | - |  | matched | src/fun_001879a0.c |
-| 418 | 0x188ce0 | FUN_00188ce0 | 128 | leaf | - |  | matched | src/fun_00188ce0.c |
-| 419 | 0x18b070 | FUN_0018b070 | 128 | leaf | - |  | matched | src/fun_0018b070.c |
-| 420 | 0x18b0f0 | FUN_0018b0f0 | 128 | leaf | - |  | matched | src/fun_0018b0f0.c |
-| 421 | 0x18b170 | FUN_0018b170 | 128 | leaf | - |  | matched | src/fun_0018b170.c |
-| 422 | 0x18b2a0 | FUN_0018b2a0 | 128 | leaf | - |  | matched | src/fun_0018b2a0.c |
-| 423 | 0x18b320 | FUN_0018b320 | 128 | leaf | - |  | matched | src/fun_0018b320.c |
-| 424 | 0x18b3a0 | FUN_0018b3a0 | 128 | leaf | - |  | matched | src/fun_0018b3a0.c |
-| 425 | 0x193d60 | FUN_00193d60 | 128 | leaf | - |  | matched | src/fun_00193d60.c |
-| 426 | 0x1944e0 | FUN_001944e0 | 128 | leaf | - |  | matched | src/fun_001944e0.c |
-| 427 | 0x1a51f0 | FUN_001a51f0 | 128 | leaf | - |  | matched | src/fun_001a51f0.c |
-| 428 | 0x1a57f0 | FUN_001a57f0 | 128 | leaf | - |  | matched | src/fun_001a57f0.c |
-| 429 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
-| 430 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
-| 431 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 98.3%: code identical, only reloc names differ (@7 vs D_003D0A00). Data layout blocks it: tbl is 0x3D0A00-0x3D0A14 and a widely used global D_003D0A18 (refs in game_163e00/305090/30d830/320900...) sits at +0x18, so a 16-aligned range must be 0x3D0A00-0x3D0A20 and the unit must define D_003D0A18 (u64 0x0000000101DC7010). Defined after the function it is emitted in order but CW puts each .data object in its own 16-aligned section -> lands at 0x3D0A20, not 0x3D0A18 (defined before: lands at 0x3D0A00). Needs tooling: allow an 8-aligned range end 0x3D0A18 in fn.py start, or merge the unit's .data pieces; consider fn.py block |
-| 432 | 0x33a8d0 | gfx_setScreenSizeByMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
-| 433 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 434 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
-| 435 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
-| 436 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
-| 437 | 0x1429e0 | FUN_001429e0 | 144 | leaf | fpu |  | matched | src/fun_001429e0.c |
-| 438 | 0x162ff0 | FUN_00162ff0 | 144 | leaf | - |  | matched | src/fun_00162ff0.c |
-| 439 | 0x1644c0 | FUN_001644c0 | 144 | leaf | - |  | matched | src/fun_001644c0.c |
-| 440 | 0x164550 | FUN_00164550 | 144 | leaf | - |  | matched | src/fun_00164550.c |
-| 441 | 0x171cb0 | FUN_00171cb0 | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
-| 442 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
-| 443 | 0x17af80 | FUN_0017af80 | 144 | leaf | - |  | matched | src/fun_0017af80.c |
-| 444 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
-| 445 | 0x184bb0 | obj_clearFlagHandlers | 144 | leaf | - |  | matched | src/fun_00184bb0.c |
-| 446 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
-| 447 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
-| 448 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | matched | src/fun_001a0580.c |
-| 449 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
-| 450 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
-| 451 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
-| 452 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch |
-| 453 | 0x342770 | FUN_00342770 | 144 | leaf | - |  | matched | src/fun_00342770.c |
-| 454 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
-| 455 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
-| 456 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
-| 457 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | parked | parked after batch 20261101-004715 / batch note: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals |
-| 458 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | matched | src/fun_001420d0.c |
-| 459 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
-| 460 | 0x1731c0 | FUN_001731c0 | 160 | leaf | - |  | matched | src/fun_001731c0.c |
-| 461 | 0x17d790 | FUN_0017d790 | 160 | leaf | - |  | matched | src/fun_0017d790.c |
-| 462 | 0x17db00 | FUN_0017db00 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 76.6%: loop body matches; register allocation of loop pointers (t0/a3/t1 vs a3/a4/a5) and hoisted 0xFF reg (a1) differ; tried for/do-while, split g_9bb831, unsigned char temps, register m |
-| 463 | 0x180ba0 | FUN_00180ba0 | 160 | leaf | rodata1 |  | matched | src/fun_00180ba0.c |
-| 464 | 0x181a20 | FUN_00181a20 | 160 | leaf | - |  | matched | src/fun_00181a20.c |
-| 465 | 0x185f10 | FUN_00185f10 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 68.5%: target uses 3 separate luis (0x9bdb77/78/7a) and reloads p[0..2] after each store; single-symbol version folds to one lui, multi-symbol version CSEs/reorders loads. volatile p tried, no luck |
-| 466 | 0x18a250 | FUN_0018a250 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order |
-| 467 | 0x193fb0 | FUN_00193fb0 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
-| 468 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
-| 469 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
-| 470 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | matched | src/fun_00197190.c |
-| 471 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best none, base score as logged in summary.txt) / batch note: best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
-| 472 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
-| 473 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
-| 474 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
-| 475 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 89.0%: target uses daddiu a1,0,6 and beq/nop/b + beql layout; ours addiu and bnel. Tried int/long/long long/void* for v, else-if, nested, early returns |
-| 476 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | matched | src/fun_00342800.c |
-| 477 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | matched | src/fun_003428a0.c |
-| 478 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | matched | src/fun_00162d30.c |
-| 479 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | matched | src/fun_00184700.c |
-| 480 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | matched | src/fun_00189c20.c |
-| 481 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
-| 482 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
-| 483 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
-| 484 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
-| 485 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
-| 486 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local |
-| 487 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | matched | src/fun_003081c0.c |
-| 488 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
-| 489 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array |
-| 490 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
-| 491 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
-| 492 | 0x1438c0 | math_compareOp | 192 | leaf | rodata1 |  | matched | src/fun_001438c0.c |
-| 493 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
-| 494 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
-| 495 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
-| 496 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |
-| 497 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
-| 498 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
-| 499 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
-| 500 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 20, base score as logged in summary.txt) / batch note: best 98.6%: only register allocation differs (target idx t0/b0 t0, a a3, b a2, j t1; ours a4/a3/a4/a5). Tried member-struct ptrs, decl order, do-while, extra index local |
-| 501 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | matched | src/fun_0013adf0.c |
-| 502 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | matched | src/fun_001432f0.c |
-| 503 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | matched | src/fun_001433c0.c |
-| 504 | 0x156450 | FUN_00156450 | 208 | leaf | - |  | matched | src/fun_00156450.c |
-| 505 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
-| 506 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | matched | src/fun_00177350.c |
-| 507 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 84.2%: g_sides base hoisted above the loop guard (target computes it after blez), switch layout differs (target has dead 'move v0,zero; b' block). Tried byte-pointer p, separate g_9bdb55 count symbol, index recompute, default return 0/1 |
-| 508 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
-| 509 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | matched | src/fun_00188930.c |
-| 510 | 0x18afa0 | FUN_0018afa0 | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
-| 511 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | matched | src/fun_0018d890.c |
-| 512 | 0x19c400 | FUN_0019c400 | 208 | leaf | rodata1 |  | matched | src/fun_0019c400.c |
-| 513 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
-| 514 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
-| 515 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
-| 516 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
-| 517 | 0x33ab40 | FUN_0033ab40 | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
-| 518 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
-| 519 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.7%: loop register allocation differs (b/q/i regs a1/a2/a3 swapped, constant 0xffff must be in a1 before addiu a2); tried unsigned short 0xFFFF, local decl order, explicit const local |
-| 520 | 0x14d580 | FUN_0014d580 | 224 | leaf | rodata1 |  | matched | done before the queue existed |
-| 521 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 61.7%: target keeps self-compares (a0==a0, v1==v1) unfolded and uses t-regs/extra copies (likely inlined helper); ours folds them away and allocates differently. Tried uchar/uint s,t and static inline helper with 4 args (worse 43.9%) |
-| 522 | 0x182c60 | FUN_00182c60 | 224 | leaf | - |  | matched | src/fun_00182c60.c |
-| 523 | 0x18db40 | FUN_0018db40 | 224 | leaf | - |  | matched | src/fun_0018db40.c |
-| 524 | 0x1a0790 | FUN_001a0790 | 224 | leaf | - |  | matched | src/fun_001a0790.c |
-| 525 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
-| 526 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
-| 527 | 0x307fc0 | FUN_00307fc0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 89.5%: loop strength-reduction differs (target keeps separate byte offset t2 + base copy t0 + pointer t1, extra beqz guard and 'addu a3,t0,t2'); tried array index, q[1].prev pointer walk, byte offset var, b=q copy |
-| 528 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 82.3%: target keeps base copy + byte offset + separate &arr[i] pointer (t2/t3/t4) and v1 as node; ours folds them and allocates regs differently; tried base/off, ptr-increment, indexed forms |
-| 529 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.0%: target hoists lui+lhu of g_9bea24/g_9bea30 into the beqz delay slot after the 0xF0 test; ours emits nop and loads later. Tried locals before/after test, else form, inline loads |
-| 530 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | matched | src/fun_003541d0.c |
-| 531 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 30, base score as logged in summary.txt) / batch note: best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
-| 532 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
-| 533 | 0x152840 | FUN_00152840 | 240 | leaf | - |  | matched | src/fun_00152840.c |
-| 534 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | matched | src/fun_001680b0.c |
-| 535 | 0x1737a0 | FUN_001737a0 | 240 | leaf | - |  | matched | src/fun_001737a0.c |
-| 536 | 0x1760d0 | FUN_001760d0 | 240 | leaf | - |  | matched | src/fun_001760d0.c |
-| 537 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | matched | src/fun_0017e850.c |
-| 538 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | matched | src/fun_001878b0.c |
-| 539 | 0x18d960 | FUN_0018d960 | 240 | leaf | - |  | matched | src/fun_0018d960.c |
-| 540 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
-| 541 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
-| 542 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
-| 543 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
-| 544 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
-| 545 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | matched | src/fun_001877a0.c |
-| 546 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | matched | src/fun_0018a520.c |
-| 547 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | matched | src/fun_00312a30.c |
-| 548 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | matched | src/fun_00141a70.c |
-| 549 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | parked | parked after batch 20261101-143359 / batch note: best ~70%: struct stride 0x18 {float v[2]; volatile u8 n[2]}; 0.01f*(float)n+v gives adda/madd but CW hoists const lui/ori/mtc1 before lbu in target and shares different address calc; tried single/two symbols (0x92f13c vals, 0x92f144 counts), local k, volatile ptr |
-| 550 | 0x153520 | FUN_00153520 | 288 | leaf | - |  | matched | src/fun_00153520.c |
-| 551 | 0x177ba0 | FUN_00177ba0 | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
-| 552 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | matched | src/fun_0017d830.c |
-| 553 | 0x3080a0 | FUN_003080a0 | 288 | leaf | - |  | matched | src/fun_003080a0.c |
-| 554 | 0x310510 | FUN_00310510 | 288 | leaf | - |  | matched | src/fun_00310510.c |
-| 555 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
-| 556 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | matched | src/fun_00342d30.c |
-| 557 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | matched | src/fun_001761c0.c |
-| 558 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | matched | src/fun_0017f730.c |
-| 559 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
-| 560 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | matched | src/fun_00187a20.c |
-| 561 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | matched | src/fun_001969b0.c |
-| 562 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
-| 563 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
-| 564 | 0x1a0e50 | FUN_001a0e50 | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
-| 565 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
-| 566 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
-| 567 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
-| 568 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
-| 569 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. |
-| 570 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
-| 571 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | matched | src/fun_00322030.c |
-| 572 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
-| 573 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
-| 574 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
-| 575 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
-| 576 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 99.4%: code matches (fix: copy signed char param into local w declared between side and t). Only diff is the local-array templates @7/@9: they must be this unit's .data at 0x364D98-0x364DB0, but fn.py start --rodata requires 16-aligned ranges and 0x364D90-0x364D97 belongs to the previous function's table (refs D_00364D94). Needs fn.py to allow 8-aligned .data ranges, then start --rodata 0x364d98 0x364db0. |
-| 577 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 36.2%: interval-intersect midpoint of 8 shorts; target sign-extends each (short)(a-b) temp before slt, ours elides extends and hoists sums; tried short/int locals, casts, inline mx/mn helpers (not inlined) |
-| 578 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | matched | src/fun_001a5390.c |
-| 579 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
-| 580 | 0x12f7f0 | FUN_0012f7f0 | 368 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 160, base score as logged in summary.txt) / batch note: best 97.3%: only register allocation differs (loop-3 pointers/counter a4-a6 vs target a3,t0-t2; loop2 pointers swapped). Tried do-while (avoids x-unroll), decl order of ptrs, separate counters per loop, int n. |
-| 581 | 0x131cd0 | FUN_00131cd0 | 368 | leaf | - |  | matched | src/fun_00131cd0.c |
-| 582 | 0x14ccb0 | FUN_0014ccb0 | 368 | leaf | - |  | matched | src/fun_0014ccb0.c |
-| 583 | 0x183ad0 | FUN_00183ad0 | 368 | leaf | - |  | matched | src/fun_00183ad0.c |
-| 584 | 0x314430 | FUN_00314430 | 368 | leaf | fpu |  | matched | src/fun_00314430.c |
-| 585 | 0x1837b0 | FUN_001837b0 | 384 | leaf | - |  | matched | src/fun_001837b0.c |
-| 586 | 0x197e00 | FUN_00197e00 | 384 | leaf | - |  | matched | src/fun_00197e00.c |
-| 587 | 0x33a390 | FUN_0033a390 | 384 | leaf | - |  | matched | src/fun_0033a390.c |
-| 588 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
-| 589 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
-| 590 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
-| 591 | 0x18a2f0 | sides_getB06Mask | 416 | leaf | - |  | matched | src/fun_0018a2f0.c |
-| 592 | 0x3414a0 | FUN_003414a0 | 416 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) |
-| 593 | 0x13f450 | FUN_0013f450 | 432 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
-| 594 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |
-| 595 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | matched | src/fun_00301130.c |
-| 596 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | matched | src/fun_0018b5f0.c |
-| 597 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 97.3%: retry2 - still 3 dead branch-likely copies (li 2/li 14/dsll32 t0 after b end) and slti at vs a0/v1 at a>=2 and n>=5. Tried flipped compares (2<=a, 5<=n: no change), reusing short param a for a/4 clamp (90.4%, a stays in a0), int a0 param + short local reused (97.3%, same diffs). Untried: goto/label single-exit layout instead of returns, do{}while(0)+break |
-| 598 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | matched | src/fun_00150f20.c |
-| 599 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 68.0%: packet writer like 0x301130 plus g_9cb280!=0 flag; target hoists lui/reloads of g_1c0a458 into s0-s4 and schedules differently (ours 488 vs 496 bytes). Tried int/long long t, int-cast P/W macros, struct Pkt pointer global; none reproduce the hoisting |
-| 600 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
-| 601 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
-| 602 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
-| 603 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
-| 604 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 89.1%: only register/lui order of g_9bdc9d vs g_9bdb51 in first branch differs; second-phase base via (uchar*)&g_sides[s]+0x14d avoids CSE, int word loads, signed (int)0xff000000 masks, long long OR |
-| 605 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
-| 606 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | matched | src/fun_0031e590.c |
-| 607 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
-| 608 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
-| 609 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
-| 610 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | matched | src/fun_00307390.c |
-| 611 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals |
-| 612 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 41.9%: GS packet writer (reloads g_1d4d950 per store); ours hoists constants and spills (0x150 frame vs 0xb0); a2 shift chain is srl1/srl2/srl6 in target, folds to srl9 in ours; tried volatile ptr, temps, volatile Q/W |
-| 613 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
-| 614 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | matched | src/fun_001873f0.c |
-| 615 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | matched | src/fun_00307c60.c |
-| 616 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 99.4%: or-chains fixed with accumulator form (r = x; r /= y & 0xF0; ...). Only diff: r &= c (int c) emits andi v1,a2,0xffff before and (target: and v0,v0,a2; andi). Tried: return r & c (98.9%), unsigned short c (andi before beqz instead, 99.4%). Next: r as int local / (unsigned short)(r & c) cast / c as unsigned int |
-| 617 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 91.8%: bounds checks now match as one 'if (x0 > 640 // xw < 0 // y0 > 480 // yh < 0) return;' (bgezl+b chain ok); computing x1/y1 before xw/yh fixed xw/yh regs (t4/v1). Left: w/h/x0/y0 get a4-a7 instead of target t0-t3 (regs 8-11 vs target 9/8/11/10 order), then cascading ordering in the g_1da29e0/e block and the 1000.0f trunc (bc1tl). Tried: inlining xw/yh (worse), w/h declared first |
-| 618 | 0x161a40 | FUN_00161a40 | 768 | leaf | - |  | matched | src/fun_00161a40.c |
-| 619 | 0x341190 | FUN_00341190 | 784 | leaf | - |  | matched | src/fun_00341190.c |
-| 620 | 0x3231a0 | FUN_003231a0 | 848 | leaf | fpu |  | matched | src/fun_003231a0.c |
-| 621 | 0x18ec60 | FUN_0018ec60 | 864 | leaf | rodata1 |  | parked | parked after batch 20261101-203811 / batch note: best 76.4%: structure matches (switch 0..22, hoisted field-address pointers as locals, walking ptr) but original indexes entries as (idx*19)<<3 via separate globals at 0x9cbd58/0x9cbd64/0x9cbdc8 and keeps data ptr in s0 (ours a1), i/p regs swapped; register in C had no effect. Tried: struct array, pointer locals, inline v, walking ptr, register. |
-| 622 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 77.7%: 64-bit header stores get scheduled/register-allocated differently (andi masks hoisted in target between sd stores, a1/t0 temps); the +0x7000-0x8000 isn't folded in target. Tried u16 vs int locals, if/else order, lo/hi placement |
-| 623 | 0x20b020 | FUN_0020b020 | 976 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 80.2%: 10-arg GS quad-packet writer; ours saves one fewer s-reg (952 vs 968 bytes), prologue constant scheduling/regalloc differs; tried if/else order, 64-bit locals, +32767+1 split (folded), flag shift/or form |
-| 624 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 86.7%: 13-arg GS quad-packet writer (sibling of 0x20b020); ours uses 8 s-regs vs 7 in target, prologue lui/const scheduling differs; tried local pointer for first block, hoisting flag load, reusing 0x20b020 shape |
-| 625 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 79.8%: GS quad-packet writer (3 args, sibling of 0x20b020/0x20b3f0); ours 984 vs 1004 bytes, target hoists a0*16+27648 into s0 and x/w<<8+8 early, regalloc uses t-regs vs our a4-a7; tried unsigned shift, hoisted locals (no change) |
-| 626 | 0x3221b0 | FUN_003221b0 | 1072 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 20.5%: prologue stores match, but CW never unrolls the copy loop x8 (with signed-overflow trip check) as the target does; tried for/while/do-while, index vs pointer, start param vs local i |
-| 627 | 0x160790 | FUN_00160790 | 1168 | leaf | - |  | matched | src/fun_00160790.c |
-| 628 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 65.6%: 8x unrolled push loop (24-byte entries at 0x1dcd810, counter g_1dcf010) unrolls, but ours spills 4 quads vs 2 (stack 272 vs 176) and g_1dcf010 is short (lh) vs target lhu/andi; tried u16 local counter (56.6%), explicit +1 (60.5%) |
-| 629 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) |
-| 630 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | matched | src/fun_001601c0.c |
-| 631 | 0x302410 | FUN_00302410 | 1744 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 85.0%: GS packet builder via volatile ptr g_1cc2480 (struct GsQ); structure matches but regalloc differs (target uses 1 s-reg, hoists all lui g_1cc2480 per quad; ours uses s0-s2, +8 bytes). Tried macro SEG1/2/3, OR order of head constant, local decl order |
-| 632 | 0x30c780 | FUN_0030c780 | 2864 | leaf | fpu |  | matched | src/fun_0030c780.c |
-| 633 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
-| 634 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
-| 635 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
-| 636 | 0x14d1f0 | slots_releaseAll | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
-| 637 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
-| 638 | 0x31e7f0 | gfx_setFadeColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
-| 639 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
-| 640 | 0x178450 | result_clearFlag | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
-| 641 | 0x1717d0 | fx_initAll8 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
-| 642 | 0x1762f0 | result_resetState | 64 | scene-d1 | calls1 | mem_setWords | matched | src/fun_001762f0.c |
-| 643 | 0x1a0c00 | side_resetByMode | 112 | scene-d1 | - |  | matched | src/fun_001a0c00.c |
-| 644 | 0x1768a0 | result_createTask | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | matched | src/fun_001768a0.c |
-| 645 | 0x14bc30 | FUN_0014bc30 | 224 | scene-d1 | calls2,rodata2 | 001284a8 0014adf0 | matched | src/fun_0014bc30.c |
-| 646 | 0x1307e0 | FUN_001307e0 | 32 | scene-d1 | - |  | matched | src/fun_001307e0.c |
-| 647 | 0x156390 | scene_setLabel | 64 | scene-d1 | calls1 | 0012a598 | matched | src/scene_setlabel.c |
-| 648 | 0x1a0d40 | side_flushPending | 128 | scene-d1 | calls1 | 0019ffc0 | matched | src/fun_001a0d40.c |
-| 649 | 0x1558c0 | sys_resetForScene | 128 | scene-d1 | calls7 | 0014cc60 0014d1f0 00155a10 00197f80 0019f540 00303640 0031e7 | matched | src/fun_001558c0.c |
-| 650 | 0x155b50 | task_create | 336 | scene-d1 | calls5 | 0012a598 00156000 00156040 00156070 0019f590 | matched | src/task_create.c |
-| 651 | 0x1a0cc0 | side_setReady | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
-| 652 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
-| 653 | 0x197f80 | slots32_release | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
-| 654 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
-| 655 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | matched | src/fun_001507e0.c |
-| 656 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 pool_allocSlot9eb900 001a5870 | matched | src/fun_001a4b00.c |
-| 657 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d220.c |
-| 658 | 0x32c7d0 | FUN_0032c7d0 | 192 | scene-d1 | calls4 | 0018d430 0018d5a0 0018f460 0032d1e0 | matched | src/fun_0032c7d0.c |
-| 659 | 0x339fd0 | FUN_00339fd0 | 32 | scene-d1 | calls1 | 00339e90 | matched | src/fun_00339fd0.c |
-| 660 | 0x156350 | FUN_00156350 | 48 | scene-d1 | calls2 | scene_setNext 00156380 | matched | done before the queue existed |
-| 661 | 0x1a0b80 | FUN_001a0b80 | 64 | scene-d1 | - |  | matched | src/fun_001a0b80.c |
-| 662 | 0x306fe0 | FUN_00306fe0 | 96 | scene-d1 | rodata1 |  | matched | src/fun_00306fe0.c |
-| 663 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | matched | src/fun_001a0430.c |
-| 664 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | parked | Volatile (casts on loads, stores, both) does NOT help: the target loads each global once per branch (the repeated loads are the two duplicated branch bodies), so no reload pattern. Real diff: target = bne to the duplicated default body, case 8 falls through, and loads both globals first then stores zero then and/sh; ours = beq+b with interleaved ops (28/38 words). Revisit with the struct pass. |
-| 665 | 0x1a1c70 | FUN_001a1c70 | 160 | scene-d1 | calls3 | 00301fd0 0033ba10 00341080 | matched | src/fun_001a1c70.c |
-| 666 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | matched | src/fun_0033a5f0.c |
-| 667 | 0x1a0910 | FUN_001a0910 | 272 | scene-d1 | - |  | matched | src/fun_001a0910.c |
-| 668 | 0x156380 | FUN_00156380 | 16 | scene-d1 | - |  | matched | done before the queue existed |
-| 669 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
-| 670 | 0x301fd0 | FUN_00301fd0 | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
-| 671 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | parked | parked after batch 20261102-004500 / batch note: best 96.2%: only case 12 differs: original keeps &D_0105E880 in s1 (frame 0x50) and computes p+0x20400 as lui/ori/addu, CW folds the constant address everywhere. Also tried (retry 2): struct-pointer form p=&struct, p->a/p->b (96.2%), static inline helper taking char *p as parameter (96.2%); both still constant-propagated. Untried: volatile/opaque source for p, -O pragma around function |
-| 672 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | skip | 7856 bytes (>400), 23 calls + fpu; too large for the attempt budget while smaller todo rows exist |
-| 673 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
-| 674 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
-| 675 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | matched | src/fun_001347f0.c |
-| 676 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 rand_u | skip | too large (2864 bytes): 8-way jump-table switch, many inlined float->u8/u16 conversions (rand*scale), 5 loops over 584-byte structs; m2c draft failed; smaller todo rows exist |
-| 677 | 0x197ff0 | FUN_00197ff0 | 144 | scene-d1 | - |  | matched | src/fun_00197ff0.c |
-| 678 | 0x17c0a0 | FUN_0017c0a0 | 528 | scene-d1 | calls2 | 0017c330 0017c410 | matched | src/fun_0017c0a0.c |
-| 679 | 0x14ca70 | FUN_0014ca70 | 128 | scene-d2 | - |  | matched | src/fun_0014ca70.c |
-| 680 | 0x19f5b0 | mem_setWords | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f5b0.c |
-| 681 | 0x19f750 | FUN_0019f750 | 16 | scene-d2 | - |  | matched | src/fun_0019f750.c |
-| 682 | 0x19b800 | FUN_0019b800 | 16 | scene-d2 | - |  | matched | src/fun_0019b800.c |
-| 683 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
-| 684 | 0x19f320 | FUN_0019f320 | 16 | scene-d2 | - |  | matched | src/fun_0019f320.c |
-| 685 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f590.c |
-| 686 | 0x1785c0 | FUN_001785c0 | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |
-| 687 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014adf0.c |
-| 688 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | matched | src/fun_0019ffc0.c |
-| 689 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
-| 690 | 0x303640 | gfx_swapQueue | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
-| 691 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
-| 692 | 0x156000 | FUN_00156000 | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |
-| 693 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | matched | src/fun_00156070.c |
-| 694 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | fptodp dpdiv dptofp 00128ef8 | matched | src/fun_0019f120.c |
-| 695 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
-| 696 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |
-| 697 | 0x1a5870 | FUN_001a5870 | 96 | scene-d2 | - |  | matched | src/fun_001a5870.c |
-| 698 | 0x1a4db0 | pool_freeBlockCoalesce | 208 | scene-d2 | - |  | matched | src/fun_001a4db0.c |
-| 699 | 0x32d1e0 | FUN_0032d1e0 | 64 | scene-d2 | - |  | matched | src/fun_0032d1e0.c |
-| 700 | 0x18f460 | FUN_0018f460 | 80 | scene-d2 | - |  | matched | src/fun_0018f460.c |
-| 701 | 0x18d5a0 | FUN_0018d5a0 | 160 | scene-d2 | - |  | matched | src/fun_0018d5a0.c |
-| 702 | 0x18d430 | FUN_0018d430 | 192 | scene-d2 | calls1 | 0018d4f0 | matched | src/fun_0018d430.c |
-| 703 | 0x339e90 | FUN_00339e90 | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
-| 704 | 0x1a0400 | FUN_001a0400 | 48 | scene-d2 | calls1 | 0019ffc0 | matched | src/fun_001a0400.c |
-| 705 | 0x1a3180 | FUN_001a3180 | 144 | scene-d2 | calls2 | 0011da08 001272d8 | matched | src/fun_001a3180.c |
-| 706 | 0x33ba10 | FUN_0033ba10 | 48 | scene-d2 | - |  | matched | src/fun_0033ba10.c |
-| 707 | 0x341080 | FUN_00341080 | 48 | scene-d2 | - |  | matched | src/fun_00341080.c |
-| 708 | 0x171ad0 | FUN_00171ad0 | 96 | scene-d2 | - |  | matched | src/fun_00171ad0.c |
-| 709 | 0x342940 | FUN_00342940 | 112 | scene-d2 | - |  | matched | src/fun_00342940.c |
-| 710 | 0x154310 | FUN_00154310 | 224 | scene-d2 | calls8,rodata1 | 001297c8 00152b10 001a3db0 001a4b00 001a4b80 00309710 0031e7 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 84.9%: sp frame/instr count match (buf[64]), only scheduling/reg alloc of the short stores (g_9bdb3c/20/3e/22) and a3/t0/a1 differ; tried locals, store reorder |
-| 711 | 0x3019d0 | FUN_003019d0 | 240 | scene-d2 | calls3 | 001014c8 00301ac0 00302020 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 79.8%: same instruction count; ours CSEs slot*4 into s1 (sll s1,s1,2) and schedules differently, target recomputes sll v0/a0 from s1 each time. Tried int/uchar param, array index vs byte offset, shifts vs mul |
-| 712 | 0x1a3f30 | FUN_001a3f30 | 416 | scene-d2 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3f30.c |
-| 713 | 0x18d710 | FUN_0018d710 | 16 | scene-d2 | - |  | matched | src/fun_0018d710.c |
-| 714 | 0x18d730 | FUN_0018d730 | 16 | scene-d2 | - |  | matched | src/fun_0018d730.c |
-| 715 | 0x189fe0 | FUN_00189fe0 | 48 | scene-d2 | calls1 | 00189f20 | matched | src/fun_00189fe0.c |
-| 716 | 0x18a210 | FUN_0018a210 | 64 | scene-d2 | - |  | matched | src/fun_0018a210.c |
-| 717 | 0x189f20 | FUN_00189f20 | 64 | scene-d2 | - |  | matched | src/fun_00189f20.c |
-| 718 | 0x19f230 | FUN_0019f230 | 64 | scene-d2 | calls2 | rand_unitFloat 0019f1e0 | matched | src/fun_0019f230.c |
-| 719 | 0x14cef0 | FUN_0014cef0 | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
-| 720 | 0x14cb20 | FUN_0014cb20 | 96 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
-| 721 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | parked | Float-divide trio. Target 144 B keeps div.s of 999.0f/255.0f then *250.0f, minus (float)g_35e0e0[g_9cb26b&7], clamp at 0, minus 999.0f, trunc; ours folds to 108 B. Tried literals, locals, static inline helper, int casts, runtime divisors. optsweep 510 variants: none reaches equal length at -O4,p. Revisit after struct/naming passes. |
-| 722 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | parked | Float-divide trio. Same fold problem (ours 160 vs 192 B). optsweep 510 variants: best 46 words differing at -O1; -O4,p never reaches the target length. Tried literals, locals, helpers, casts, runtime divisors. Revisit after callers/types. |
-| 723 | 0x14ce20 | FUN_0014ce20 | 208 | scene-d2 | - |  | matched | src/fun_0014ce20.c |
-| 724 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | parked | Float-divide trio (with 14aaf0, 14ab80). Target divides 999.0f by 255.0f at run time (div.s of lui/ori+mtc1 values); every source we write gets the divide folded at parse time (ours shorter). Tried literals, locals, static inline helper, int casts, runtime divisors (variable/global/parameter). optsweep 510 variants (-O0..4 x -,p,s; optimization_level 0-4; 28 opt_* off singles and pairs): none reaches the target length. Revisit when callers/types show where the values come from. |
-| 725 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_415dc0+0x4155 vs target D_00419F15 |
-| 726 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 79.8%: varargs fn; va_start via __builtin_next_arg(a1)-(n>=8?0:(8-n)*8) works but CW folds n=2 (target keeps li v1,2/slti runtime test); __builtin_args_info(0) crashes compiler (ICE CodeGen.c 897) |
-| 727 | 0x14d2f0 | FUN_0014d2f0 | 656 | scene-d2 | rodata1 |  | blocked | 99.4%: all instructions identical, data layout differs: CW emits each of 9 local-array init templates as its own 16-aligned .data section (160 B) while the original packs them 8-aligned (128 B), shifting later data by 32; needs a data-alignment lever / was failed: code matches 99.4% (648 bytes, all instrs identical, only reloc names differ) but image differs: CW emits each of the 9 local-array init templates as its own .data section aligned 16 (9,13,7,6,19,9,7,10,6 bytes -> 160 B) while original packs them 8-aligned (e3c0,e3d0,e3e0,e3e8,e3f0,e408,e418,e420,e430 -> 128 B), shifting all later data by 32. Tried unsigned char vs char, 1-D vs 2-D arrays; no alignment lever found. Arrays are plain 1-D, sizes 9,13,7,6,19,9,7,10,6; case 9/10 reuse t4 |
-| 728 | 0x13b420 | FUN_0013b420 | 64 | scene-d2 | calls3 | 00137130 0013b290 0013b360 | matched | src/fun_0013b420.c |
-| 729 | 0x19fe60 | FUN_0019fe60 | 160 | scene-d2 | - |  | matched | src/fun_0019fe60.c |
-| 730 | 0x13b150 | FUN_0013b150 | 160 | scene-d2 | - |  | matched | src/fun_0013b150.c |
-| 731 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | matched | src/fun_0014af50.c |
-| 732 | 0x137130 | FUN_00137130 | 304 | scene-d2 | calls2 | 0013b010 0013b150 | matched | src/fun_00137130.c |
-| 733 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | blocked | splat has no support for owned local-const data (tbl[48] template at 0x35dc90, data0 region); needs a splat/gen_splat_yaml feature, not a source change / was failed: local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
-| 734 | 0x17c410 | FUN_0017c410 | 176 | scene-d2 | - |  | matched | src/fun_0017c410.c |
-| 735 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
-| 736 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | matched | src/fun_001717c0.c |
-| 737 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | matched | src/fun_0019ff00.c |
-| 738 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
-| 739 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | parked | parked after batch 20261102-004500 / batch note: best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
-| 740 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | parked | permuter 2026-11-02: no score-0 candidate (best 15, base score as logged in summary.txt) / batch note: best 97.1%: only reg alloc differs (target keeps 0x200000 in at, sum in v1; ours uses v1/a0). Tried + order, += , unsigned cast, register const local |
-| 741 | 0x1a4b80 | heap_allocFirstFit64 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4b80.c |
-| 742 | 0x152b10 | FUN_00152b10 | 336 | scene-d3 | calls1 | 00152ae0 | parked | parked after batch 20261102-004500 / batch note: best 75.0%: branch layout (if g_92f340<9 call else consts) matches; needs g_92f100/g_92f102 volatile (reloads) but then tail scheduling differs: target loads w(t1)/h(a3) with all luis hoisted, srl not sra, y=0 local with sign-extended +0x20; tried unsigned int/short locals, load order, chained assignment |
-| 743 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3db0.c |
-| 744 | 0x301ac0 | FUN_00301ac0 | 32 | scene-d3 | - |  | matched | src/fun_00301ac0.c |
-| 745 | 0x302020 | FUN_00302020 | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
-| 746 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | parked | parked after batch 20261102-004500 / batch note: best 89.3%: same size; only reg allocation differs (target keeps cnt in a3 separate from c in a2, k in v1, off reuses a2; ours puts cnt in a2 and k in a6). Tried: return-in-loop (helped), while(k--), separate temp, off local. Untried: cnt as unsigned char, c as int |
-| 747 | 0x19f1e0 | FUN_0019f1e0 | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
-| 748 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
-| 749 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
-| 750 | 0x13b360 | FUN_0013b360 | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |
-| 751 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | parked | parked after batch 20261102-004500 / batch note: best 86.9%: loop register allocation differs (target i=a3,q=a2,t=a1, 0xFF in v1, g_9bec80 lhu inside loop, nop after sb); tried volatile cast on g_9bec80, ptr vs index loop, decl order, base-pointer local |
-| 752 | 0x14b010 | FUN_0014b010 | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
-| 753 | 0x140740 | FUN_00140740 | 16 | rest | calls1 | 00140750 | matched | src/fun_00140740.c |
-| 754 | 0x14ac70 | FUN_0014ac70 | 16 | rest | calls1 | 00102000 | matched | src/fun_0014ac70.c |
-| 755 | 0x14e340 | FUN_0014e340 | 16 | rest | calls1 | 0014e250 | matched | src/fun_0014e340.c |
-| 756 | 0x15c5b0 | FUN_0015c5b0 | 16 | rest | calls1 | 0015c5c0 | matched | src/fun_0015c5b0.c |
-| 757 | 0x160fd0 | FUN_00160fd0 | 16 | rest | calls1 | 0019f590 | matched | src/fun_00160fd0.c |
-| 758 | 0x164b80 | FUN_00164b80 | 16 | rest | calls1 | 00155ca0 | matched | src/fun_00164b80.c |
-| 759 | 0x1662c0 | FUN_001662c0 | 16 | rest | calls1 | 001681a0 | matched | src/fun_001662c0.c |
-| 760 | 0x173890 | FUN_00173890 | 16 | rest | calls1 | 0019f300 | matched | src/fun_00173890.c |
-| 761 | 0x176da0 | FUN_00176da0 | 16 | rest | calls1 | 00176a80 | matched | src/fun_00176da0.c |
-| 762 | 0x17e800 | FUN_0017e800 | 16 | rest | calls1 | 00173920 | matched | src/fun_0017e800.c |
-| 763 | 0x1859e0 | FUN_001859e0 | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
-| 764 | 0x185fb0 | FUN_00185fb0 | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
-| 765 | 0x189e50 | FUN_00189e50 | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
-| 766 | 0x191ca0 | FUN_00191ca0 | 16 | rest | calls1 | 00323890 | matched | src/fun_00191ca0.c |
-| 767 | 0x197bd0 | FUN_00197bd0 | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
-| 768 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
-| 769 | 0x19f580 | FUN_0019f580 | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
-| 770 | 0x19f5a0 | FUN_0019f5a0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
-| 771 | 0x19f5c0 | FUN_0019f5c0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |
-| 772 | 0x19f680 | FUN_0019f680 | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f680.c |
-| 773 | 0x1a4da0 | FUN_001a4da0 | 16 | rest | calls1 | 001a4b80 | matched | src/fun_001a4da0.c |
-| 774 | 0x204480 | FUN_00204480 | 16 | rest | calls1 | 0020b8e0 | matched | src/fun_00204480.c |
-| 775 | 0x204b00 | FUN_00204b00 | 16 | rest | calls1 | 0020b9b0 | matched | src/fun_00204b00.c |
-| 776 | 0x2099d0 | FUN_002099d0 | 16 | rest | calls1 | 00156380 | matched | src/fun_002099d0.c |
-| 777 | 0x20eba0 | FUN_0020eba0 | 16 | rest | calls1 | 00129f70 | matched | src/fun_0020eba0.c |
-| 778 | 0x3087c0 | FUN_003087c0 | 16 | rest | calls1 | 00308730 | matched | src/fun_003087c0.c |
-| 779 | 0x32d1d0 | FUN_0032d1d0 | 16 | rest | calls1 | 0032c8e0 | matched | src/fun_0032d1d0.c |
-| 780 | 0x152790 | FUN_00152790 | 32 | rest | calls1 | 00151cb0 | matched | src/fun_00152790.c |
-| 781 | 0x152ee0 | FUN_00152ee0 | 32 | rest | calls1 | 00152ae0 | matched | src/fun_00152ee0.c |
-| 782 | 0x152f00 | FUN_00152f00 | 32 | rest | calls1 | 00152ae0 | matched | src/fun_00152f00.c |
-| 783 | 0x1559f0 | FUN_001559f0 | 32 | rest | calls1 | 001559e0 | matched | src/fun_001559f0.c |
-| 784 | 0x15ed70 | FUN_0015ed70 | 32 | rest | calls1 | 0015ed20 | matched | src/fun_0015ed70.c |
-| 785 | 0x165930 | FUN_00165930 | 32 | rest | calls1 | 00189ec0 | matched | src/fun_00165930.c |
-| 786 | 0x1897d0 | FUN_001897d0 | 32 | rest | calls1 | 00189760 | matched | src/fun_001897d0.c |
-| 787 | 0x1a48a0 | FUN_001a48a0 | 32 | rest | calls1,rodata1 | 001a3f30 | matched | src/fun_001a48a0.c |
-| 788 | 0x20a660 | FUN_0020a660 | 32 | rest | calls1 | 0020a510 | matched | src/fun_0020a660.c |
-| 789 | 0x20e4c0 | FUN_0020e4c0 | 32 | rest | calls1 | 0020df80 | matched | src/fun_0020e4c0.c |
-| 790 | 0x20e4e0 | FUN_0020e4e0 | 32 | rest | calls1 | 0020e050 | matched | src/fun_0020e4e0.c |
-| 791 | 0x20e800 | FUN_0020e800 | 32 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e800.c |
-| 792 | 0x20eb80 | FUN_0020eb80 | 32 | rest | calls1,rodata1 | 001297c8 | matched | src/fun_0020eb80.c |
-| 793 | 0x32a010 | FUN_0032a010 | 32 | rest | calls1 | 00329ff0 | matched | src/fun_0032a010.c |
-| 794 | 0x339fb0 | FUN_00339fb0 | 32 | rest | calls1 | 00339e90 | matched | src/fun_00339fb0.c |
-| 795 | 0x343080 | clearBuf_1de4380 | 32 | rest | calls1 | 001272d8 | matched | src/fun_00343080.c |
-| 796 | 0x3436e0 | FUN_003436e0 | 32 | rest | calls1 | 00156350 | matched | src/fun_003436e0.c |
-| 797 | 0x13e6c0 | FUN_0013e6c0 | 48 | rest | calls1 | 0018a520 | matched | src/fun_0013e6c0.c |
-| 798 | 0x144390 | FUN_00144390 | 48 | rest | calls1 | 00143880 | matched | src/fun_00144390.c |
-| 799 | 0x145860 | FUN_00145860 | 48 | rest | calls1 | 0018b580 | matched | src/fun_00145860.c |
-| 800 | 0x147ee0 | FUN_00147ee0 | 48 | rest | calls1 | 00173260 | matched | src/fun_00147ee0.c |
-| 801 | 0x147f10 | FUN_00147f10 | 48 | rest | calls1 | 001732c0 | matched | src/fun_00147f10.c |
-| 802 | 0x148e30 | FUN_00148e30 | 48 | rest | calls1 | 00142bb0 | matched | src/fun_00148e30.c |
-| 803 | 0x148e60 | FUN_00148e60 | 48 | rest | calls1 | 00142d80 | matched | src/fun_00148e60.c |
-| 804 | 0x14ac40 | FUN_0014ac40 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_0014ac40.c |
-| 805 | 0x14ac80 | FUN_0014ac80 | 48 | rest | calls2 | 001b1eb8 001e0b60 | matched | src/fun_0014ac80.c |
-| 806 | 0x14b510 | FUN_0014b510 | 48 | rest | calls1 | 0014adf0 | matched | src/fun_0014b510.c |
-| 807 | 0x14caf0 | FUN_0014caf0 | 48 | rest | calls1 | 0014cb80 | matched | src/fun_0014caf0.c |
-| 808 | 0x154190 | FUN_00154190 | 48 | rest | calls1 | 0030d4f0 | matched | src/fun_00154190.c |
-| 809 | 0x156610 | FUN_00156610 | 48 | rest | calls1 | 0015ef60 | matched | src/fun_00156610.c |
-| 810 | 0x156be0 | FUN_00156be0 | 48 | rest | calls1 | 00156a90 | matched | src/fun_00156be0.c |
-| 811 | 0x1588b0 | FUN_001588b0 | 48 | rest | calls1 | 0014e3f0 | matched | src/fun_001588b0.c |
-| 812 | 0x159350 | FUN_00159350 | 48 | rest | calls1 | 00152840 | matched | src/fun_00159350.c |
-| 813 | 0x162fc0 | FUN_00162fc0 | 48 | rest | calls1 | 00162f60 | matched | src/fun_00162fc0.c |
-| 814 | 0x163c50 | FUN_00163c50 | 48 | rest | calls2 | 00163c80 00163ce0 | matched | src/fun_00163c50.c |
-| 815 | 0x169ea0 | FUN_00169ea0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169ea0.c |
-| 816 | 0x169fa0 | FUN_00169fa0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fa0.c |
-| 817 | 0x169fd0 | FUN_00169fd0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fd0.c |
-| 818 | 0x171790 | FUN_00171790 | 48 | rest | calls3 | 00155a10 0019f300 00322a70 | matched | src/fun_00171790.c |
-| 819 | 0x174c40 | FUN_00174c40 | 48 | rest | calls2 | 0019f6f0 0019f700 | matched | src/fun_00174c40.c |
-| 820 | 0x175eb0 | FUN_00175eb0 | 48 | rest | calls1 | 001760d0 | matched | src/fun_00175eb0.c |
-| 821 | 0x176ab0 | FUN_00176ab0 | 48 | rest | calls2 | 00176ae0 00176bf0 | matched | src/fun_00176ab0.c |
-| 822 | 0x17a3d0 | FUN_0017a3d0 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a3d0.c |
-| 823 | 0x17a400 | FUN_0017a400 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a400.c |
-| 824 | 0x17b010 | FUN_0017b010 | 48 | rest | calls1 | 0014e250 | matched | src/fun_0017b010.c |
-| 825 | 0x181ce0 | FUN_00181ce0 | 48 | rest | calls1 | 001601a0 | matched | src/fun_00181ce0.c |
-| 826 | 0x189ec0 | FUN_00189ec0 | 48 | rest | calls1 | 00189e60 | matched | src/fun_00189ec0.c |
-| 827 | 0x189ef0 | FUN_00189ef0 | 48 | rest | calls1 | 00189e90 | matched | src/fun_00189ef0.c |
-| 828 | 0x18a010 | FUN_0018a010 | 48 | rest | calls1 | 00189f60 | matched | src/fun_0018a010.c |
-| 829 | 0x18a040 | FUN_0018a040 | 48 | rest | calls1 | 00189fb0 | matched | src/fun_0018a040.c |
-| 830 | 0x18a070 | FUN_0018a070 | 48 | rest | calls2 | 00189e10 00189fb0 | matched | src/fun_0018a070.c |
-| 831 | 0x18c060 | FUN_0018c060 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
-| 832 | 0x18d6c0 | FUN_0018d6c0 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d6c0.c |
-| 833 | 0x18e2e0 | FUN_0018e2e0 | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018e2e0.c |
-| 834 | 0x191c40 | FUN_00191c40 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c40.c |
-| 835 | 0x191c70 | FUN_00191c70 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c70.c |
-| 836 | 0x1940f0 | FUN_001940f0 | 48 | rest | calls3 | 00194560 00194950 00197290 | matched | src/fun_001940f0.c |
-| 837 | 0x194160 | FUN_00194160 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194160.c |
-| 838 | 0x197070 | FUN_00197070 | 48 | rest | calls1 | 0018e020 | parked | parked after batch 20261102-054500 / batch note: best 74.2%: target loads lbu a1 then lhu a0 directly and fills jal delay slot with move a2,zero; ours hoists a2=0, loads lhu into v0 then moves to a0 (52 vs 48 bytes). Tried locals order, unsigned short proto, K&R proto, ternary. |
-| 839 | 0x1970a0 | FUN_001970a0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001970a0.c |
-| 840 | 0x19b760 | FUN_0019b760 | 48 | rest | calls1 | 00312930 | matched | src/fun_0019b760.c |
-| 841 | 0x1a0760 | FUN_001a0760 | 48 | rest | calls2,rodata1 | 0019b800 0019b810 | matched | src/fun_001a0760.c |
-| 842 | 0x1a1520 | FUN_001a1520 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_001a1520.c |
-| 843 | 0x2041a0 | FUN_002041a0 | 48 | rest | calls2 | 002041d0 00205210 | matched | src/fun_002041a0.c |
-| 844 | 0x2062c0 | FUN_002062c0 | 48 | rest | calls1 | 00127088 | matched | src/fun_002062c0.c |
-| 845 | 0x2076c0 | FUN_002076c0 | 48 | rest | calls2 | 00204120 00206df0 | matched | src/fun_002076c0.c |
-| 846 | 0x207c70 | FUN_00207c70 | 48 | rest | calls2 | 00204490 00204890 | matched | src/fun_00207c70.c |
-| 847 | 0x209c90 | FUN_00209c90 | 48 | rest | calls2 | 002099d0 00225ef8 | matched | src/fun_00209c90.c |
-| 848 | 0x20a330 | FUN_0020a330 | 48 | rest | calls3 | 002099d0 0021eda0 00225ef8 | matched | src/fun_0020a330.c |
-| 849 | 0x303610 | FUN_00303610 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_00303610.c |
-| 850 | 0x303670 | FUN_00303670 | 48 | rest | calls1 | 0019b760 | matched | src/fun_00303670.c |
-| 851 | 0x30b230 | FUN_0030b230 | 48 | rest | calls1 | 0030afd0 | matched | src/fun_0030b230.c |
-| 852 | 0x3123a0 | FUN_003123a0 | 48 | rest | calls2 | 0020a3c0 0020a400 | matched | src/fun_003123a0.c |
-| 853 | 0x3125a0 | FUN_003125a0 | 48 | rest | calls2 | 002099d0 00273a80 | matched | src/fun_003125a0.c |
-| 854 | 0x3208a0 | FUN_003208a0 | 48 | rest | calls2 | 0019f300 0032c8e0 | matched | src/fun_003208a0.c |
-| 855 | 0x323510 | FUN_00323510 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323510.c |
-| 856 | 0x323860 | FUN_00323860 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323860.c |
-| 857 | 0x323b40 | FUN_00323b40 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323b40.c |
-| 858 | 0x323b70 | FUN_00323b70 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323b70.c |
-| 859 | 0x3291a0 | FUN_003291a0 | 48 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_003291a0.c |
-| 860 | 0x329fc0 | FUN_00329fc0 | 48 | rest | calls3 | 00155a10 0019f300 00322a70 | matched | src/fun_00329fc0.c |
-| 861 | 0x32ac00 | FUN_0032ac00 | 48 | rest | calls1 | 0032a850 | matched | src/fun_0032ac00.c |
-| 862 | 0x32b160 | FUN_0032b160 | 48 | rest | calls1 | 001520e0 | matched | src/fun_0032b160.c |
-| 863 | 0x3433f0 | FUN_003433f0 | 48 | rest | calls2 | 0020a3a0 0030d4f0 | matched | src/fun_003433f0.c |
-| 864 | 0x344c70 | FUN_00344c70 | 48 | rest | calls2 | 002099d0 00344ca0 | matched | src/fun_00344c70.c |
-| 865 | 0x34abb0 | FUN_0034abb0 | 48 | rest | calls2 | 002099e0 00343460 | matched | src/fun_0034abb0.c |
-| 866 | 0x350d90 | FUN_00350d90 | 48 | rest | calls2,rodata1 | 0010f948 00346c60 | matched | src/fun_00350d90.c |
-| 867 | 0x351940 | FUN_00351940 | 48 | rest | calls2 | 002099d0 00350d80 | matched | src/fun_00351940.c |
-| 868 | 0x351fd0 | FUN_00351fd0 | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_00351fd0.c |
-| 869 | 0x352000 | FUN_00352000 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352000.c |
-| 870 | 0x3520f0 | FUN_003520f0 | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_003520f0.c |
-| 871 | 0x352120 | FUN_00352120 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352120.c |
-| 872 | 0x1a58d0 | FUN_001a58d0 | 56 | rest | calls2,rodata1 | 001284a8 001a50c0 | matched | src/fun_001a58d0.c |
-| 873 | 0x12edd0 | FUN_0012edd0 | 64 | rest | calls2 | 0019f680 0032c8b0 | matched | src/fun_0012edd0.c |
-| 874 | 0x130e30 | FUN_00130e30 | 64 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00130e30.c |
-| 875 | 0x134930 | FUN_00134930 | 64 | rest | calls1 | scene_change | matched | src/fun_00134930.c |
-| 876 | 0x13c750 | FUN_0013c750 | 64 | rest | calls2 | 0013c790 0013c800 | matched | src/fun_0013c750.c |
-| 877 | 0x143980 | FUN_00143980 | 64 | rest | calls1 | 0015ef60 | matched | src/fun_00143980.c |
-| 878 | 0x144350 | FUN_00144350 | 64 | rest | calls1 | 00143880 | matched | src/fun_00144350.c |
-| 879 | 0x144910 | FUN_00144910 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144910.c |
-| 880 | 0x144c30 | FUN_00144c30 | 64 | rest | calls1 | 00141c70 | matched | src/fun_00144c30.c |
-| 881 | 0x144e10 | FUN_00144e10 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e10.c |
-| 882 | 0x144e50 | FUN_00144e50 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e50.c |
-| 883 | 0x144e90 | FUN_00144e90 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e90.c |
-| 884 | 0x144ed0 | FUN_00144ed0 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144ed0.c |
-| 885 | 0x146450 | FUN_00146450 | 64 | rest | calls1 | 00143850 | matched | src/fun_00146450.c |
-| 886 | 0x1473e0 | FUN_001473e0 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_001473e0.c |
-| 887 | 0x147420 | FUN_00147420 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_00147420.c |
-| 888 | 0x1474d0 | FUN_001474d0 | 64 | rest | calls1 | 00143880 | matched | src/fun_001474d0.c |
-| 889 | 0x1497e0 | FUN_001497e0 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_001497e0.c |
-| 890 | 0x149820 | FUN_00149820 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_00149820.c |
-| 891 | 0x14a9c0 | FUN_0014a9c0 | 64 | rest | calls1,rodata1 | 001284a8 | matched | src/fun_0014a9c0.c |
-| 892 | 0x14bd10 | FUN_0014bd10 | 64 | rest | calls1 | 001b04a0 | matched | src/fun_0014bd10.c |
-| 893 | 0x1503a0 | FUN_001503a0 | 64 | rest | calls3 | 001502a0 001503e0 00150570 | matched | src/fun_001503a0.c |
-| 894 | 0x153830 | FUN_00153830 | 64 | rest | calls2 | 00153640 001537d0 | matched | src/fun_00153830.c |
-| 895 | 0x1566c0 | FUN_001566c0 | 64 | rest | calls1 | 001601b0 | matched | src/fun_001566c0.c |
-| 896 | 0x15dbf0 | FUN_0015dbf0 | 64 | rest | calls3 | 00155940 00155dc0 0015e550 | matched | src/fun_0015dbf0.c |
-| 897 | 0x162030 | FUN_00162030 | 64 | rest | calls1 | 00161e80 | matched | src/fun_00162030.c |
-| 898 | 0x163bd0 | FUN_00163bd0 | 64 | rest | calls2 | scene_change 001a0c00 | matched | src/fun_00163bd0.c |
-| 899 | 0x163c10 | FUN_00163c10 | 64 | rest | calls3 | 0014d1f0 00155a10 00155dc0 | matched | src/fun_00163c10.c |
-| 900 | 0x163e00 | FUN_00163e00 | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
-| 901 | 0x163e40 | FUN_00163e40 | 64 | rest | calls1 | crash_unalignedStore | matched | src/fun_00163e40.c |
-| 902 | 0x167220 | FUN_00167220 | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
-| 903 | 0x1677c0 | FUN_001677c0 | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
-| 904 | 0x169f60 | FUN_00169f60 | 64 | rest | calls1 | 001684e0 | matched | src/fun_00169f60.c |
-| 905 | 0x170ae0 | FUN_00170ae0 | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/fun_00170ae0.c |
-| 906 | 0x170c70 | FUN_00170c70 | 64 | rest | calls3 | 00155940 00155dc0 00171790 | matched | src/fun_00170c70.c |
-| 907 | 0x1726b0 | FUN_001726b0 | 64 | rest | calls1 | 001731c0 | matched | src/fun_001726b0.c |
-| 908 | 0x175e70 | FUN_00175e70 | 64 | rest | calls1 | 00156380 | matched | src/fun_00175e70.c |
-| 909 | 0x1763f0 | FUN_001763f0 | 64 | rest | calls2 | scene_change 0019f290 | matched | src/fun_001763f0.c |
-| 910 | 0x176540 | FUN_00176540 | 64 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176540.c |
-| 911 | 0x1769b0 | FUN_001769b0 | 64 | rest | calls1 | 001a5390 | matched | src/fun_001769b0.c |
-| 912 | 0x177f30 | FUN_00177f30 | 64 | rest | calls4 | 00176cb0 0017af80 0018f420 00198380 | matched | src/fun_00177f30.c |
-| 913 | 0x17a590 | FUN_0017a590 | 64 | rest | calls1 | 00155ca0 | matched | src/fun_0017a590.c |
-| 914 | 0x17a9c0 | FUN_0017a9c0 | 64 | rest | calls1 | 001765d0 | matched | src/fun_0017a9c0.c |
-| 915 | 0x17e810 | FUN_0017e810 | 64 | rest | calls4 | 00184840 00186e10 001897f0 00193de0 | matched | src/fun_0017e810.c |
-| 916 | 0x17e940 | FUN_0017e940 | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
-| 917 | 0x17ec50 | FUN_0017ec50 | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
-| 918 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
-| 919 | 0x18dc80 | FUN_0018dc80 | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
-| 920 | 0x18dd20 | FUN_0018dd20 | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018dd20.c |
-| 921 | 0x18f420 | FUN_0018f420 | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
-| 922 | 0x191c00 | FUN_00191c00 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191c00.c |
-| 923 | 0x191cb0 | FUN_00191cb0 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191cb0.c |
-| 924 | 0x193a80 | FUN_00193a80 | 64 | rest | calls3 | 00155940 00155dc0 00193d10 | matched | src/fun_00193a80.c |
-| 925 | 0x194d40 | FUN_00194d40 | 64 | rest | calls1 | 001970a0 | matched | src/fun_00194d40.c |
-| 926 | 0x1a06c0 | FUN_001a06c0 | 64 | rest | calls3 | 00154800 scene_change 0019f730 | matched | src/fun_001a06c0.c |
-| 927 | 0x1a1d10 | FUN_001a1d10 | 64 | rest | calls5 | 001003d0 00102508 00102be8 00103068 001a1c70 | matched | src/fun_001a1d10.c |
-| 928 | 0x1a4330 | FUN_001a4330 | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
-| 929 | 0x1a4910 | FUN_001a4910 | 64 | rest | calls2,rodata2 | 00154310 001a3f30 | matched | src/fun_001a4910.c |
-| 930 | 0x204440 | FUN_00204440 | 64 | rest | calls1 | 00204480 | matched | src/fun_00204440.c |
-| 931 | 0x205210 | FUN_00205210 | 64 | rest | calls1 | 00205180 | matched | src/fun_00205210.c |
-| 932 | 0x2057c0 | FUN_002057c0 | 64 | rest | calls1 | 00205750 | matched | src/fun_002057c0.c |
-| 933 | 0x208190 | FUN_00208190 | 64 | rest | calls1 | 002041d0 | matched | src/fun_00208190.c |
-| 934 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | parked | parked after batch 20261102-104716 / batch note: best 90.8% (retry got 87.6%): target builds &g in a0 (lui+addiu) and uses 0(a0) for lhu/sh/lhu; CW propagates the constant address into every access. Retry also tried: non-volatile ptr local to extern symbol (81.4%), volatile ptr to extern symbol, struct{volatile u16} array [0] via ptr (87.6%). Untried: ptr passed from a non-inlined helper/param, address taken in another function, different -O level for this file |
-| 935 | 0x209f40 | FUN_00209f40 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_00209f40.c |
-| 936 | 0x209fd0 | FUN_00209fd0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00209fd0.c |
-| 937 | 0x2ff1b0 | FUN_002ff1b0 | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | matched | src/fun_002ff1b0.c |
-| 938 | 0x2fff50 | FUN_002fff50 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_002fff50.c |
-| 939 | 0x300450 | FUN_00300450 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_00300450.c |
-| 940 | 0x3008a0 | FUN_003008a0 | 64 | rest | calls2 | 001a1450 002099d0 | matched | src/fun_003008a0.c |
-| 941 | 0x303440 | FUN_00303440 | 64 | rest | calls2 | 00303260 00341c70 | matched | src/fun_00303440.c |
-| 942 | 0x307350 | FUN_00307350 | 64 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_00307350.c |
-| 943 | 0x30b940 | FUN_0030b940 | 64 | rest | calls2 | 00103740 00103ac8 | matched | src/fun_0030b940.c |
-| 944 | 0x3122b0 | FUN_003122b0 | 64 | rest | calls1 | 00311f50 | matched | src/fun_003122b0.c |
-| 945 | 0x3123d0 | FUN_003123d0 | 64 | rest | calls3 | 001a4810 002099d0 002099e0 | matched | src/fun_003123d0.c |
-| 946 | 0x322b00 | FUN_00322b00 | 64 | rest | calls1 | 0019f590 | matched | src/fun_00322b00.c |
-| 947 | 0x323820 | FUN_00323820 | 64 | rest | calls1 | 00321f90 | matched | src/fun_00323820.c |
-| 948 | 0x328390 | FUN_00328390 | 64 | rest | calls1 | 00321f90 | matched | src/fun_00328390.c |
-| 949 | 0x328f10 | FUN_00328f10 | 64 | rest | calls3 | 00155940 00155dc0 003291a0 | matched | src/fun_00328f10.c |
-| 950 | 0x329920 | FUN_00329920 | 64 | rest | calls3 | 00155940 00155dc0 00329fc0 | matched | src/fun_00329920.c |
-| 951 | 0x32ac30 | FUN_0032ac30 | 64 | rest | calls1 | 0032a030 | matched | src/fun_0032ac30.c |
-| 952 | 0x32af40 | FUN_0032af40 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032af40.c |
-| 953 | 0x32b190 | FUN_0032b190 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b190.c |
-| 954 | 0x32b1d0 | FUN_0032b1d0 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b1d0.c |
-| 955 | 0x32b210 | FUN_0032b210 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b210.c |
-| 956 | 0x32b250 | FUN_0032b250 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b250.c |
-| 957 | 0x336e10 | FUN_00336e10 | 64 | rest | calls1 | 001272d8 | matched | src/fun_00336e10.c |
-| 958 | 0x343420 | FUN_00343420 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00343420.c |
-| 959 | 0x343700 | FUN_00343700 | 64 | rest | calls1 | 00156350 | matched | src/fun_00343700.c |
-| 960 | 0x344610 | FUN_00344610 | 64 | rest | calls2 | 002099d0 00344650 | matched | src/fun_00344610.c |
-| 961 | 0x3449f0 | FUN_003449f0 | 64 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_003449f0.c |
-| 962 | 0x345ae0 | FUN_00345ae0 | 64 | rest | calls3 | 00156350 001a48c0 002099e0 | matched | src/fun_00345ae0.c |
-| 963 | 0x345d70 | FUN_00345d70 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00345d70.c |
-| 964 | 0x345db0 | FUN_00345db0 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00345db0.c |
-| 965 | 0x346390 | FUN_00346390 | 64 | rest | calls2 | 00221a58 003463d0 | matched | src/fun_00346390.c |
-| 966 | 0x346420 | FUN_00346420 | 64 | rest | calls2 | 00221a58 00346460 | matched | src/fun_00346420.c |
-| 967 | 0x3468f0 | FUN_003468f0 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_003468f0.c |
-| 968 | 0x346930 | FUN_00346930 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00346930.c |
-| 969 | 0x346a30 | FUN_00346a30 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00346a30.c |
-| 970 | 0x346c20 | FUN_00346c20 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00346c20.c |
-| 971 | 0x347390 | FUN_00347390 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_00347390.c |
-| 972 | 0x3473d0 | FUN_003473d0 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_003473d0.c |
-| 973 | 0x348d40 | FUN_00348d40 | 64 | rest | calls2 | 002099e0 00343460 | matched | src/fun_00348d40.c |
-| 974 | 0x349200 | FUN_00349200 | 64 | rest | calls2 | 002099e0 00343460 | matched | src/fun_00349200.c |
-| 975 | 0x349240 | FUN_00349240 | 64 | rest | calls2 | 002099e0 00343460 | matched | src/fun_00349240.c |
-| 976 | 0x34b090 | FUN_0034b090 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034b090.c |
-| 977 | 0x34b3a0 | FUN_0034b3a0 | 64 | rest | calls2 | 002099e0 00343460 | matched | src/fun_0034b3a0.c |
-| 978 | 0x34b3e0 | FUN_0034b3e0 | 64 | rest | calls2 | 002099e0 00343460 | matched | src/fun_0034b3e0.c |
-| 979 | 0x34f560 | FUN_0034f560 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f560.c |
-| 980 | 0x34f5a0 | FUN_0034f5a0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f5a0.c |
-| 981 | 0x34f5e0 | FUN_0034f5e0 | 64 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034f5e0.c |
-| 982 | 0x350470 | FUN_00350470 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00350470.c |
-| 983 | 0x3504b0 | FUN_003504b0 | 64 | rest | calls2 | 002099d0 00300f30 | matched | src/fun_003504b0.c |
-| 984 | 0x3504f0 | FUN_003504f0 | 64 | rest | calls1 | 00346c60 | matched | src/fun_003504f0.c |
-| 985 | 0x351ee0 | FUN_00351ee0 | 64 | rest | calls2 | 002099d0 00224c60 | matched | src/fun_00351ee0.c |
-| 986 | 0x1300e0 | FUN_001300e0 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_001300e0.c |
-| 987 | 0x130130 | FUN_00130130 | 80 | rest | calls4 | 00130770 001548d0 00155940 00155dc0 | matched | src/fun_00130130.c |
-| 988 | 0x139560 | FUN_00139560 | 80 | rest | calls1 | scene_change | matched | src/fun_00139560.c |
-| 989 | 0x13afc0 | FUN_0013afc0 | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
-| 990 | 0x13cee0 | FUN_0013cee0 | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
-| 991 | 0x13e4f0 | FUN_0013e4f0 | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e4f0.c |
-| 992 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | parked | parked after batch 20261102-104716 / batch note: best 85.0%: 6 variants (operand order, locals, char* base) all compile to same code; target keeps count in a1/base in a0 and loads q[idx] before n*2 shift, ours swaps regs and schedules shift first |
-| 993 | 0x142270 | FUN_00142270 | 80 | rest | calls2 | 001635f0 00189fe0 | matched | src/fun_00142270.c |
-| 994 | 0x143c10 | FUN_00143c10 | 80 | rest | calls1 | 0031f460 | matched | src/fun_00143c10.c |
-| 995 | 0x145460 | FUN_00145460 | 80 | rest | calls1 | 00142270 | matched | src/fun_00145460.c |
-| 996 | 0x1454b0 | FUN_001454b0 | 80 | rest | calls1 | 00142270 | matched | src/fun_001454b0.c |
-| 997 | 0x145500 | FUN_00145500 | 80 | rest | calls1 | 00142270 | matched | src/fun_00145500.c |
-| 998 | 0x147f40 | FUN_00147f40 | 80 | rest | calls2 | 00143850 0018b570 | matched | src/fun_00147f40.c |
-| 999 | 0x14dda0 | FUN_0014dda0 | 80 | rest | calls1 | 0014d2a0 | matched | src/fun_0014dda0.c |
-| 1000 | 0x14df60 | FUN_0014df60 | 80 | rest | calls1 | 0018a010 | matched | src/fun_0014df60.c |
-| 1001 | 0x14e0e0 | FUN_0014e0e0 | 80 | rest | calls1 | 0014dfb0 | matched | src/fun_0014e0e0.c |
-| 1002 | 0x14e130 | FUN_0014e130 | 80 | rest | calls1 | 0014dfb0 | matched | src/fun_0014e130.c |
-| 1003 | 0x153420 | FUN_00153420 | 80 | rest | calls1 | 00153340 | matched | src/fun_00153420.c |
-| 1004 | 0x1585d0 | FUN_001585d0 | 80 | rest | calls2 | 00164b80 00189fe0 | matched | src/fun_001585d0.c |
-| 1005 | 0x15dba0 | FUN_0015dba0 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_0015dba0.c |
-| 1006 | 0x163100 | FUN_00163100 | 80 | rest | calls1 | 0018e810 | matched | src/fun_00163100.c |
-| 1007 | 0x163150 | FUN_00163150 | 80 | rest | calls1 | 0018ea60 | matched | src/fun_00163150.c |
-| 1008 | 0x1649d0 | FUN_001649d0 | 80 | rest | calls1 | 00155ca0 | matched | src/fun_001649d0.c |
-| 1009 | 0x168420 | FUN_00168420 | 80 | rest | calls1 | 00171b30 | matched | src/fun_00168420.c |
-| 1010 | 0x168e10 | FUN_00168e10 | 80 | rest | calls1 | 001684e0 | matched | src/fun_00168e10.c |
-| 1011 | 0x16a000 | FUN_0016a000 | 80 | rest | calls2 | 001672c0 00171ab0 | matched | src/fun_0016a000.c |
-| 1012 | 0x170a90 | FUN_00170a90 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00170a90.c |
-| 1013 | 0x170c20 | FUN_00170c20 | 80 | rest | calls3 | scene_change 001a0cc0 0031f4c0 | matched | src/fun_00170c20.c |
-| 1014 | 0x171160 | FUN_00171160 | 80 | rest | calls4 | 00155a10 0018f420 0019f300 00322a70 | matched | src/fun_00171160.c |
-| 1015 | 0x1726f0 | FUN_001726f0 | 80 | rest | calls1 | 00172a10 | matched | src/fun_001726f0.c |
-| 1016 | 0x176430 | FUN_00176430 | 80 | rest | calls3 | scene_change 00176330 00177f70 | matched | src/fun_00176430.c |
-| 1017 | 0x1764f0 | FUN_001764f0 | 80 | rest | calls2 | scene_change 0019c100 | matched | src/fun_001764f0.c |
-| 1018 | 0x176580 | FUN_00176580 | 80 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176580.c |
-| 1019 | 0x177de0 | FUN_00177de0 | 80 | rest | calls1,rodata1 | task_create | matched | src/fun_00177de0.c |
-| 1020 | 0x178040 | FUN_00178040 | 80 | rest | calls2 | 0019f5f0 0019f600 | matched | src/fun_00178040.c |
-| 1021 | 0x17aa00 | FUN_0017aa00 | 80 | rest | calls1 | 0014e3f0 | matched | src/fun_0017aa00.c |
-| 1022 | 0x1886c0 | FUN_001886c0 | 80 | rest | calls1 | 00189dc0 | matched | src/fun_001886c0.c |
-| 1023 | 0x189dc0 | FUN_00189dc0 | 80 | rest | calls1 | 00161f40 | matched | src/fun_00189dc0.c |
-| 1024 | 0x189f60 | FUN_00189f60 | 80 | rest | calls1 | 00189e50 | matched | src/fun_00189f60.c |
-| 1025 | 0x18a0e0 | FUN_0018a0e0 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018a0e0.c |
-| 1026 | 0x18ae50 | FUN_0018ae50 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018ae50.c |
-| 1027 | 0x18aea0 | FUN_0018aea0 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018aea0.c |
-| 1028 | 0x18b5a0 | FUN_0018b5a0 | 80 | rest | calls2 | 0018b570 0018b580 | matched | src/fun_0018b5a0.c |
-| 1029 | 0x18dda0 | FUN_0018dda0 | 80 | rest | calls1 | 0018dd60 | matched | src/fun_0018dda0.c |
-| 1030 | 0x18de30 | FUN_0018de30 | 80 | rest | calls1 | 0018ddf0 | matched | src/fun_0018de30.c |
-| 1031 | 0x18e310 | FUN_0018e310 | 80 | rest | calls1 | 0018d740 | matched | src/fun_0018e310.c |
-| 1032 | 0x18e750 | FUN_0018e750 | 80 | rest | calls3 | 001a3db0 001a4370 001a4b80 | matched | src/fun_0018e750.c |
-| 1033 | 0x18f5a0 | FUN_0018f5a0 | 80 | rest | calls1 | 0018f420 | matched | src/fun_0018f5a0.c |
-| 1034 | 0x18f880 | FUN_0018f880 | 80 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_0018f880.c |
-| 1035 | 0x190d20 | FUN_00190d20 | 80 | rest | calls2 | 0018fcc0 0018feb0 | matched | src/fun_00190d20.c |
-| 1036 | 0x191b10 | FUN_00191b10 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191b10.c |
-| 1037 | 0x191b60 | FUN_00191b60 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191b60.c |
-| 1038 | 0x191bb0 | FUN_00191bb0 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191bb0.c |
-| 1039 | 0x193a30 | FUN_00193a30 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00193a30.c |
-| 1040 | 0x193d10 | FUN_00193d10 | 80 | rest | calls5 | 00155a10 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
-| 1041 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
-| 1042 | 0x1a48c0 | FUN_001a48c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a48c0.c |
-| 1043 | 0x204f50 | FUN_00204f50 | 80 | rest | calls2 | 00203960 00204d20 | matched | src/fun_00204f50.c |
-| 1044 | 0x207ca0 | FUN_00207ca0 | 80 | rest | calls3 | 0020a3a0 00302d10 0030d4f0 | matched | src/fun_00207ca0.c |
-| 1045 | 0x209ab0 | FUN_00209ab0 | 80 | rest | calls4 | 001a47c0 002099d0 002099e0 00225ef8 | matched | src/fun_00209ab0.c |
-| 1046 | 0x209f80 | FUN_00209f80 | 80 | rest | calls2 | 002099d0 00343180 | matched | src/fun_00209f80.c |
-| 1047 | 0x20a0d0 | FUN_0020a0d0 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0020a0d0.c |
-| 1048 | 0x20a1d0 | FUN_0020a1d0 | 80 | rest | calls6 | 001a47c0 002099d0 002099e0 0020a220 0021fc08 00225ef8 | matched | src/fun_0020a1d0.c |
-| 1049 | 0x20bb80 | FUN_0020bb80 | 80 | rest | calls1 | 0020aa20 | matched | src/fun_0020bb80.c |
-| 1050 | 0x2fdfa0 | FUN_002fdfa0 | 80 | rest | calls2 | 002099d0 0031e7f0 | matched | src/fun_002fdfa0.c |
-| 1051 | 0x2ff640 | FUN_002ff640 | 80 | rest | calls3 | 002fe060 002fe0d0 002fe770 | matched | src/fun_002ff640.c |
-| 1052 | 0x302ba0 | FUN_00302ba0 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302ba0.c |
-| 1053 | 0x302d10 | FUN_00302d10 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d10.c |
-| 1054 | 0x302d60 | FUN_00302d60 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d60.c |
-| 1055 | 0x302db0 | FUN_00302db0 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302db0.c |
-| 1056 | 0x302e00 | FUN_00302e00 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302e00.c |
-| 1057 | 0x302e50 | FUN_00302e50 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302e50.c |
-| 1058 | 0x305010 | FUN_00305010 | 80 | rest | calls1 | 003036f0 | matched | src/fun_00305010.c |
-| 1059 | 0x308980 | FUN_00308980 | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308980.c |
-| 1060 | 0x3089d0 | FUN_003089d0 | 80 | rest | calls1 | 003087c0 | matched | src/fun_003089d0.c |
-| 1061 | 0x308a80 | FUN_00308a80 | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308a80.c |
-| 1062 | 0x30d2b0 | FUN_0030d2b0 | 80 | rest | calls1 | 0030c780 | matched | src/fun_0030d2b0.c |
-| 1063 | 0x30d380 | FUN_0030d380 | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
-| 1064 | 0x30d4a0 | FUN_0030d4a0 | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
-| 1065 | 0x312740 | FUN_00312740 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
-| 1066 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | parked after batch 20261102-154500 / batch note: best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
-| 1067 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
-| 1068 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
-| 1069 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
-| 1070 | 0x327ca0 | FUN_00327ca0 | 80 | rest | calls1 | 00321fe0 | matched | src/fun_00327ca0.c |
-| 1071 | 0x3298d0 | FUN_003298d0 | 80 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_003298d0.c |
-| 1072 | 0x32a050 | FUN_0032a050 | 80 | rest | calls2 | 0032a0a0 0032a110 | matched | src/fun_0032a050.c |
-| 1073 | 0x32b640 | FUN_0032b640 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b640.c |
-| 1074 | 0x32b690 | FUN_0032b690 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b690.c |
-| 1075 | 0x32b6e0 | FUN_0032b6e0 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b6e0.c |
-| 1076 | 0x32c6f0 | FUN_0032c6f0 | 80 | rest | calls1 | 0032a850 | matched | src/fun_0032c6f0.c |
-| 1077 | 0x32c740 | FUN_0032c740 | 80 | rest | calls2 | 00323b40 0032a850 | matched | src/fun_0032c740.c |
-| 1078 | 0x32c8e0 | FUN_0032c8e0 | 80 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032c8e0.c |
-| 1079 | 0x336d00 | FUN_00336d00 | 80 | rest | calls1 | 001272d8 | matched | src/fun_00336d00.c |
-| 1080 | 0x339a40 | FUN_00339a40 | 80 | rest | calls1 | 0033ba10 | matched | src/fun_00339a40.c |
-| 1081 | 0x341c70 | FUN_00341c70 | 80 | rest | calls1 | 00341910 | matched | src/fun_00341c70.c |
-| 1082 | 0x343180 | FUN_00343180 | 80 | rest | calls1 | 00221a58 | matched | src/fun_00343180.c |
-| 1083 | 0x3445c0 | FUN_003445c0 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_003445c0.c |
-| 1084 | 0x3446d0 | FUN_003446d0 | 80 | rest | calls1 | 0020a360 | matched | src/fun_003446d0.c |
-| 1085 | 0x344a30 | FUN_00344a30 | 80 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_00344a30.c |
-| 1086 | 0x344a80 | FUN_00344a80 | 80 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_00344a80.c |
-| 1087 | 0x344bd0 | FUN_00344bd0 | 80 | rest | calls2,rodata1 | 00156350 001a8250 | matched | src/fun_00344bd0.c |
-| 1088 | 0x344c20 | FUN_00344c20 | 80 | rest | calls2,rodata1 | 00156350 001a8250 | matched | src/fun_00344c20.c |
-| 1089 | 0x344f50 | FUN_00344f50 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00344f50.c |
-| 1090 | 0x345790 | FUN_00345790 | 80 | rest | calls3 | 00156350 001a48c0 002099e0 | matched | src/fun_00345790.c |
-| 1091 | 0x3463d0 | FUN_003463d0 | 80 | rest | calls3 | 002099d0 00221870 00346460 | matched | src/fun_003463d0.c |
-| 1092 | 0x346540 | FUN_00346540 | 80 | rest | calls3 | 002099d0 00221870 00221a58 | matched | src/fun_00346540.c |
-| 1093 | 0x3468a0 | FUN_003468a0 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_003468a0.c |
-| 1094 | 0x346970 | FUN_00346970 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00346970.c |
-| 1095 | 0x346b20 | FUN_00346b20 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00346b20.c |
-| 1096 | 0x347640 | FUN_00347640 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00347640.c |
-| 1097 | 0x347690 | FUN_00347690 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00347690.c |
-| 1098 | 0x349160 | FUN_00349160 | 80 | rest | calls2 | 00155a10 00156350 | matched | src/fun_00349160.c |
-| 1099 | 0x3491b0 | FUN_003491b0 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_003491b0.c |
-| 1100 | 0x34a940 | FUN_0034a940 | 80 | rest | calls3 | 002099e0 00343080 00343460 | matched | src/fun_0034a940.c |
-| 1101 | 0x34b0d0 | FUN_0034b0d0 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034b0d0.c |
-| 1102 | 0x34b120 | FUN_0034b120 | 80 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034b120.c |
-| 1103 | 0x34b300 | FUN_0034b300 | 80 | rest | calls2 | 00129f70 002099d0 | parked | parked after batch 20261102-204500 / batch note: best 50.2%: target keeps &g_1dedddc0 in s0 across the call (32-byte frame, sq s0); ours folds the base into lui/addiu and uses a 16-byte frame. Tried int*/char*/struct locals, register, volatile global; none forced s0. |
-| 1104 | 0x34b350 | FUN_0034b350 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
-| 1105 | 0x350dc0 | FUN_00350dc0 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
-| 1106 | 0x351970 | FUN_00351970 | 80 | rest | calls3 | 002099d0 002ed460 00350dc0 | matched | src/fun_00351970.c |
-| 1107 | 0x12eef0 | FUN_0012eef0 | 96 | rest | calls2 | 0012e920 0012ef50 | matched | src/fun_0012eef0.c |
-| 1108 | 0x131c70 | FUN_00131c70 | 96 | rest | calls3 | 0018f5a0 0019f300 0032c8e0 | matched | src/fun_00131c70.c |
-| 1109 | 0x13c470 | FUN_0013c470 | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c470.c |
-| 1110 | 0x13c4d0 | FUN_0013c4d0 | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c4d0.c |
-| 1111 | 0x13c6f0 | FUN_0013c6f0 | 96 | rest | calls3 | 0013e200 0016a6b0 0018a010 | matched | src/fun_0013c6f0.c |
-| 1112 | 0x13d780 | FUN_0013d780 | 96 | rest | calls1 | 0018a210 | matched | src/fun_0013d780.c |
-| 1113 | 0x13e6f0 | FUN_0013e6f0 | 96 | rest | calls1 | 0018dd20 | matched | src/fun_0013e6f0.c |
-| 1114 | 0x13e7f0 | FUN_0013e7f0 | 96 | rest | calls2 | 0018a9f0 0018ab50 | matched | src/fun_0013e7f0.c |
-| 1115 | 0x13e850 | FUN_0013e850 | 96 | rest | calls1 | 0018a8c0 | matched | src/fun_0013e850.c |
-| 1116 | 0x13f680 | FUN_0013f680 | 96 | rest | calls3 | 0013e170 0013e1a0 0018dd20 | matched | src/fun_0013f680.c |
-| 1117 | 0x140ab0 | FUN_00140ab0 | 96 | rest | calls2 | 00140f50 00141510 | matched | src/fun_00140ab0.c |
-| 1118 | 0x1418b0 | FUN_001418b0 | 96 | rest | calls1 | 0013eb50 | matched | src/fun_001418b0.c |
-| 1119 | 0x144950 | FUN_00144950 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00144950.c |
-| 1120 | 0x1453a0 | FUN_001453a0 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_001453a0.c |
-| 1121 | 0x145400 | FUN_00145400 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145400.c |
-| 1122 | 0x148470 | FUN_00148470 | 96 | rest | calls2 | 00143850 001438c0 | matched | src/fun_00148470.c |
-| 1123 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001492e0.c |
-| 1124 | 0x149340 | FUN_00149340 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149340.c |
-| 1125 | 0x1493a0 | FUN_001493a0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001493a0.c |
-| 1126 | 0x14b030 | FUN_0014b030 | 96 | rest | calls1 | 0014b090 | matched | src/fun_0014b030.c |
-| 1127 | 0x14d080 | FUN_0014d080 | 96 | rest | calls1 | 001b9280 | matched | src/fun_0014d080.c |
-| 1128 | 0x14d7d0 | FUN_0014d7d0 | 96 | rest | calls1,fpu | math_fabsf | matched | src/fun_0014d7d0.c |
-| 1129 | 0x152c60 | FUN_00152c60 | 96 | rest | calls2 | 00152ae0 0031e7f0 | matched | src/fun_00152c60.c |
-| 1130 | 0x1537d0 | FUN_001537d0 | 96 | rest | calls4,rodata1 | 001297c8 001a40d0 001a4b80 00309710 | matched | src/fun_001537d0.c |
-| 1131 | 0x163d80 | FUN_00163d80 | 96 | rest | calls1 | 001b04a0 | matched | src/fun_00163d80.c |
-| 1132 | 0x167260 | FUN_00167260 | 96 | rest | calls2 | 00166eb0 001672c0 | matched | src/fun_00167260.c |
-| 1133 | 0x16a650 | FUN_0016a650 | 96 | rest | calls1 | 00165f70 | matched | src/fun_0016a650.c |
-| 1134 | 0x170970 | FUN_00170970 | 96 | rest | calls3 | 00141b90 0016b500 0017ec50 | matched | src/fun_00170970.c |
-| 1135 | 0x173260 | FUN_00173260 | 96 | rest | calls1 | 001717c0 | matched | src/fun_00173260.c |
-| 1136 | 0x17a530 | FUN_0017a530 | 96 | rest | calls2 | 0018a160 0018bac0 | matched | src/fun_0017a530.c |
-| 1137 | 0x17aa50 | FUN_0017aa50 | 96 | rest | calls1 | 0014e3f0 | matched | src/fun_0017aa50.c |
-| 1138 | 0x17b650 | FUN_0017b650 | 96 | rest | calls3 | 00155dc0 00178460 0017a5d0 | matched | src/fun_0017b650.c |
-| 1139 | 0x17b830 | FUN_0017b830 | 96 | rest | calls3 | 00155dc0 00178460 0017a5d0 | matched | src/fun_0017b830.c |
-| 1140 | 0x17c040 | FUN_0017c040 | 96 | rest | calls3 | 0014d1f0 00155a10 00155dc0 | matched | src/fun_0017c040.c |
-| 1141 | 0x17df10 | FUN_0017df10 | 96 | rest | calls1 | 0017dac0 | matched | src/fun_0017df10.c |
-| 1142 | 0x180e00 | FUN_00180e00 | 96 | rest | calls2 | 0015c870 00189f20 | matched | src/fun_00180e00.c |
-| 1143 | 0x186e10 | FUN_00186e10 | 96 | rest | calls6 | 00153520 0018ce80 00193f30 00193f70 00193fb0 00194050 | matched | src/fun_00186e10.c |
-| 1144 | 0x1880b0 | FUN_001880b0 | 96 | rest | calls1 | 00169f60 | matched | src/fun_001880b0.c |
-| 1145 | 0x188110 | FUN_00188110 | 96 | rest | calls1 | 00169ed0 | matched | src/fun_00188110.c |
-| 1146 | 0x188290 | FUN_00188290 | 96 | rest | calls1 | 00169ea0 | matched | src/fun_00188290.c |
-| 1147 | 0x188360 | FUN_00188360 | 96 | rest | calls1 | 00168e10 | matched | src/fun_00188360.c |
-| 1148 | 0x1893a0 | FUN_001893a0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001893a0.c |
-| 1149 | 0x1894f0 | FUN_001894f0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001894f0.c |
-| 1150 | 0x18a160 | FUN_0018a160 | 96 | rest | calls1 | 0018a2f0 | matched | src/fun_0018a160.c |
-| 1151 | 0x18dcc0 | FUN_0018dcc0 | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
-| 1152 | 0x194190 | FUN_00194190 | 96 | rest | calls1 | 00194120 | matched | src/fun_00194190.c |
-| 1153 | 0x19be10 | FUN_0019be10 | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
-| 1154 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
-| 1155 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 001229d8 00122ec8 dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
-| 1156 | 0x19f0c0 | FUN_0019f0c0 | 96 | rest | calls4,fpu | 0011ad70 001229d8 00122ec8 dptofp | parked | parked after batch 20261103-075405 / batch note: best 42.9%: target builds 64-bit const into s0 (callee-saved) before calling FUN_00122ec8; ours calls it first. Tried long long const/locals, double literal with double prototypes (best). Same issue as sibling 0x19f060 |
-| 1157 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
-| 1158 | 0x19f600 | FUN_0019f600 | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
-| 1159 | 0x1a2e20 | FUN_001a2e20 | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
-| 1160 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 001a4b80 pool_freeBlockCoalesce | matched | src/fun_00203c50.c |
-| 1161 | 0x203e40 | FUN_00203e40 | 96 | rest | calls3 | 0015ed70 00203da0 00204120 | matched | src/fun_00203e40.c |
-| 1162 | 0x2054b0 | FUN_002054b0 | 96 | rest | calls1 | 00203a70 | matched | src/fun_002054b0.c |
-| 1163 | 0x205800 | FUN_00205800 | 96 | rest | calls2 | 002039e0 00203ba0 | matched | src/fun_00205800.c |
-| 1164 | 0x2099e0 | task_setOrCreate | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_002099e0.c |
-| 1165 | 0x20d320 | FUN_0020d320 | 96 | rest | calls1 | 0020d130 | matched | src/fun_0020d320.c |
-| 1166 | 0x20d730 | FUN_0020d730 | 96 | rest | calls1 | 0020d600 | matched | src/fun_0020d730.c |
-| 1167 | 0x20e310 | FUN_0020e310 | 96 | rest | calls1 | 0020df80 | matched | src/fun_0020e310.c |
-| 1168 | 0x2fe150 | FUN_002fe150 | 96 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe150.c |
-| 1169 | 0x300e50 | FUN_00300e50 | 96 | rest | calls3 | 001a4610 002fe150 002fe270 | parked | parked after batch 20261103-075405 / batch note: best 81.8%: only diff is scheduling in 2nd call: target has addiu a2 lo before jal with move a1,zero in delay slot; ours puts addiu a2 in delay slot. Tried early-return vs if/else, a1 as int/void*/long long/fnptr (callee a1 is a callback), local cb var (worse). |
-| 1170 | 0x300f30 | FUN_00300f30 | 96 | rest | calls1 | 00155ca0 | matched | src/fun_00300f30.c |
-| 1171 | 0x302ae0 | FUN_00302ae0 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302ae0.c |
-| 1172 | 0x302b40 | FUN_00302b40 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302b40.c |
-| 1173 | 0x302bf0 | FUN_00302bf0 | 96 | rest | calls1 | 00302f50 | matched | src/fun_00302bf0.c |
-| 1174 | 0x302c50 | FUN_00302c50 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302c50.c |
-| 1175 | 0x302cb0 | FUN_00302cb0 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302cb0.c |
-| 1176 | 0x3058e0 | FUN_003058e0 | 96 | rest | calls2 | 00305940 003059e0 | matched | src/fun_003058e0.c |
-| 1177 | 0x307110 | FUN_00307110 | 96 | rest | calls4 | 003059e0 00307040 00307170 00312250 | matched | src/fun_00307110.c |
-| 1178 | 0x308670 | FUN_00308670 | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308670.c |
-| 1179 | 0x3086d0 | FUN_003086d0 | 96 | rest | calls1 | 00308670 | matched | src/fun_003086d0.c |
-| 1180 | 0x308800 | FUN_00308800 | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308800.c |
-| 1181 | 0x308a20 | FUN_00308a20 | 96 | rest | calls1 | 00127120 | matched | src/fun_00308a20.c |
-| 1182 | 0x30ad50 | FUN_0030ad50 | 96 | rest | calls2 | 00103cc0 0030ab40 | matched | src/fun_0030ad50.c |
-| 1183 | 0x30af70 | FUN_0030af70 | 96 | rest | calls2 | 00103cc0 0030adb0 | matched | src/fun_0030af70.c |
-| 1184 | 0x3125d0 | FUN_003125d0 | 96 | rest | calls2 | 002099d0 0020eb80 | matched | src/fun_003125d0.c |
-| 1185 | 0x3126e0 | FUN_003126e0 | 96 | rest | calls3 | 002099d0 00273a80 00273e90 | matched | src/fun_003126e0.c |
-| 1186 | 0x323980 | FUN_00323980 | 96 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00323980.c |
-| 1187 | 0x3285a0 | FUN_003285a0 | 96 | rest | calls1 | 00328240 | matched | src/fun_003285a0.c |
-| 1188 | 0x328eb0 | FUN_00328eb0 | 96 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00328eb0.c |
-| 1189 | 0x32b580 | FUN_0032b580 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b580.c |
-| 1190 | 0x32b5e0 | FUN_0032b5e0 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b5e0.c |
-| 1191 | 0x32d170 | FUN_0032d170 | 96 | rest | calls2 | 0032c890 0032cf90 | matched | src/fun_0032d170.c |
-| 1192 | 0x336ca0 | FUN_00336ca0 | 96 | rest | calls1 | 001272d8 | matched | src/fun_00336ca0.c |
-| 1193 | 0x33a6f0 | FUN_0033a6f0 | 96 | rest | calls5 | 0014b030 00156380 0015c2f0 0033adb0 0033ba10 | matched | src/fun_0033a6f0.c |
-| 1194 | 0x33a950 | FUN_0033a950 | 96 | rest | calls1 | 0033ac10 | matched | src/fun_0033a950.c |
-| 1195 | 0x3430a0 | FUN_003430a0 | 96 | rest | calls1,rodata1 | 00260808 | matched | src/fun_003430a0.c |
-| 1196 | 0x343740 | FUN_00343740 | 96 | rest | calls2 | 001272d8 0020fe58 | matched | src/fun_00343740.c |
-| 1197 | 0x344990 | FUN_00344990 | 96 | rest | calls5 | 00156350 001a48c0 001a8b30 002099e0 00343080 | matched | src/fun_00344990.c |
-| 1198 | 0x344d10 | FUN_00344d10 | 96 | rest | calls2 | 002099d0 00344ca0 | parked | parked after batch 20261103-075405 / batch note: best 70.8%: target keeps &g_1dfbe90 in a0 (lui/addiu before lhu), slt into v0 + bnezl with sh in delay slot, else-call (FUN_00344d70) laid out first; tried then/else order, +=1, explicit pointer local (64.5%), none gave a0 pointer plus bnezl |
-| 1199 | 0x345df0 | FUN_00345df0 | 96 | rest | calls4 | 001a48c0 002099d0 002099e0 00221a58 | matched | src/fun_00345df0.c |
-| 1200 | 0x3474f0 | FUN_003474f0 | 96 | rest | calls3 | 002099e0 00300f30 00343460 | matched | src/fun_003474f0.c |
-| 1201 | 0x347dd0 | FUN_00347dd0 | 96 | rest | calls2 | 00129f70 00156350 | parked | parked after batch 20261103-075405 / batch note: best 59.2%: target keeps &g_1dedddc0 in s0 (32-byte frame, sq s0); ours folds base into lui/addiu, 16-byte frame. Tried struct/int*/literal-addr pointer, reassigned p; same as 0x34b300 |
-| 1202 | 0x3499d0 | FUN_003499d0 | 96 | rest | calls2 | 002099e0 00343460 | matched | src/fun_003499d0.c |
-| 1203 | 0x349d20 | FUN_00349d20 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00349d20.c |
-| 1204 | 0x34a160 | FUN_0034a160 | 96 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_0034a160.c |
-| 1205 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | matched | src/fun_00352ee0.c |
-| 1206 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
-| 1207 | 0x357f30 | FUN_00357f30 | 96 | rest | calls1,rodata1 | 00357ec0 | matched | src/fun_00357f30.c |
-| 1208 | 0x130770 | FUN_00130770 | 112 | rest | calls4 | 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00130770.c |
-| 1209 | 0x130e70 | FUN_00130e70 | 112 | rest | calls2 | 00155940 scene_change | matched | src/fun_00130e70.c |
-| 1210 | 0x131100 | FUN_00131100 | 112 | rest | calls4 | 00131c70 00155940 00155dc0 00156380 | matched | src/fun_00131100.c |
-| 1211 | 0x139440 | FUN_00139440 | 112 | rest | calls4,rodata1 | 00130800 task_create scene_change 001a0d40 | matched | src/fun_00139440.c |
-| 1212 | 0x1395b0 | FUN_001395b0 | 112 | rest | calls4 | 001370b0 00155940 scene_change 00155dc0 | matched | src/fun_001395b0.c |
-| 1213 | 0x13c530 | FUN_0013c530 | 112 | rest | calls2 | 0013e200 0013e280 | matched | src/fun_0013c530.c |
-| 1214 | 0x13c790 | FUN_0013c790 | 112 | rest | calls4 | 0013e200 0016a220 00171ab0 0018a010 | matched | src/fun_0013c790.c |
-| 1215 | 0x13c800 | FUN_0013c800 | 112 | rest | calls4 | 0013e200 0016a220 00171ab0 0018a010 | matched | src/fun_0013c800.c |
-| 1216 | 0x13cd10 | FUN_0013cd10 | 112 | rest | calls2 | 0013d4c0 0013d510 | matched | src/fun_0013cd10.c |
-| 1217 | 0x13cf30 | FUN_0013cf30 | 112 | rest | calls1 | 00140740 | matched | src/fun_0013cf30.c |
-| 1218 | 0x1450c0 | FUN_001450c0 | 112 | rest | calls1 | 00142270 | matched | src/fun_001450c0.c |
-| 1219 | 0x145330 | FUN_00145330 | 112 | rest | calls2 | 00143850 001438c0 | matched | src/fun_00145330.c |
-| 1220 | 0x145890 | FUN_00145890 | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145890.c |
-| 1221 | 0x146490 | FUN_00146490 | 112 | rest | calls2 | 001645e0 00189f60 | matched | src/fun_00146490.c |
-| 1222 | 0x147460 | FUN_00147460 | 112 | rest | calls2 | 00143850 00189ec0 | matched | src/fun_00147460.c |
-| 1223 | 0x148ca0 | FUN_00148ca0 | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00148ca0.c |
-| 1224 | 0x148dc0 | FUN_00148dc0 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_00148dc0.c |
-| 1225 | 0x14acb0 | FUN_0014acb0 | 112 | rest | calls3 | 001b0348 001b0a60 001b1048 | matched | src/fun_0014acb0.c |
-| 1226 | 0x14d180 | FUN_0014d180 | 112 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d180.c |
-| 1227 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
-| 1228 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | parked | parked after batch 20261103-075405 / batch note: best 91.2%: only diff is delay slot: target beqzl with 'lui v0,5' in slot (else-block lui hoisted), ours plain beqz+nop and lui after. Tried if/else order, early return, 0x50000/0xF, hoisted local, ternary ?: with comma exprs, else do{}while(0). Untried: unsigned type for g_92f0f8, different debug_printfStub prototype |
-| 1229 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
-| 1230 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | parked | parked after batch 20261103-075405 / batch note: best 97.4%: slt dest v1 vs v0 and bnez vs bnezl; retry (3 attempts) all 77.0% (beqzl at + b, lhu into v0): ternary+comma expr, flipped compare idx>p[0] early return, int n=p[0] temp in if/else |
-| 1231 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_00156520.c |
-| 1232 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
-| 1233 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | matched | src/fun_0015ef80.c |
-| 1234 | 0x161e10 | FUN_00161e10 | 112 | rest | calls1,fpu | 001a0630 | matched | src/fun_00161e10.c |
-| 1235 | 0x161ed0 | FUN_00161ed0 | 112 | rest | calls1,rodata1 | task_create | matched | src/fun_00161ed0.c |
-| 1236 | 0x1664f0 | FUN_001664f0 | 112 | rest | calls1 | 00166560 | matched | src/fun_001664f0.c |
-| 1237 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 001667f0 | failed | best 99.8% (saved). retry2 tried: ushort r + early return (34%), if/else r=0 (95.2%), if(r){if(call)r=0;}else return 0; return r (95.6%: first beqzl v0=0 now MATCHES, but inner if becomes beqzl v0,+move v0,s0 instead of beqz/nop/move s0,zero). Combine: need else-return outer with a non-likely inner branch (try temp for call result, or r as ushort in that shape) |
-| 1238 | 0x16fe30 | FUN_0016fe30 | 112 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | matched | src/fun_0016fe30.c |
-| 1239 | 0x1732c0 | FUN_001732c0 | 112 | rest | calls1 | 001717c0 | matched | src/fun_001732c0.c |
-| 1240 | 0x173ac0 | FUN_00173ac0 | 112 | rest | calls2 | 00160750 00173b30 | matched | src/fun_00173ac0.c |
-| 1241 | 0x176480 | FUN_00176480 | 112 | rest | calls3 | scene_change 00176da0 0019b970 | matched | src/fun_00176480.c |
-| 1242 | 0x17bca0 | FUN_0017bca0 | 112 | rest | calls4 | 00155dc0 00178460 0017a5d0 0031e7f0 | matched | src/fun_0017bca0.c |
-| 1243 | 0x17e790 | FUN_0017e790 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_0017e790.c |
-| 1244 | 0x17e9c0 | FUN_0017e9c0 | 112 | rest | calls2 | 0017e980 0019f590 | matched | src/fun_0017e9c0.c |
-| 1245 | 0x1822c0 | FUN_001822c0 | 112 | rest | calls1 | 00189f60 | matched | src/fun_001822c0.c |
-| 1246 | 0x183740 | FUN_00183740 | 112 | rest | calls3 | 00183570 00183600 00183690 | matched | src/fun_00183740.c |
-| 1247 | 0x1867a0 | FUN_001867a0 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b170 | matched | src/fun_001867a0.c |
-| 1248 | 0x186940 | FUN_00186940 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b2a0 | matched | src/fun_00186940.c |
-| 1249 | 0x186a90 | FUN_00186a90 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b3a0 | matched | src/fun_00186a90.c |
-| 1250 | 0x188220 | FUN_00188220 | 112 | rest | calls1 | 00189ec0 | matched | src/fun_00188220.c |
-| 1251 | 0x1882f0 | FUN_001882f0 | 112 | rest | calls1 | 001699c0 | matched | src/fun_001882f0.c |
-| 1252 | 0x1883c0 | FUN_001883c0 | 112 | rest | calls1 | 00168e60 | matched | src/fun_001883c0.c |
-| 1253 | 0x189480 | FUN_00189480 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189480.c |
-| 1254 | 0x189550 | FUN_00189550 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189550.c |
-| 1255 | 0x189760 | FUN_00189760 | 112 | rest | calls1 | 00160f80 | matched | src/fun_00189760.c |
-| 1256 | 0x19c9e0 | FUN_0019c9e0 | 112 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
-| 1257 | 0x1a45a0 | FUN_001a45a0 | 112 | rest | calls2 | 001014c8 0020a460 | matched | src/fun_001a45a0.c |
-| 1258 | 0x1a56a0 | FUN_001a56a0 | 112 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a56a0.c |
-| 1259 | 0x205750 | FUN_00205750 | 112 | rest | calls2 | 002039e0 00203ba0 | matched | src/fun_00205750.c |
-| 1260 | 0x209730 | FUN_00209730 | 112 | rest | calls3,rodata1 | 00155a10 task_create 00156380 | matched | src/fun_00209730.c |
-| 1261 | 0x209a40 | FUN_00209a40 | 112 | rest | calls3,rodata1 | 002099d0 00209b70 0021f1c8 | matched | src/fun_00209a40.c |
-| 1262 | 0x209b00 | FUN_00209b00 | 112 | rest | calls3,rodata1 | 002099d0 00209b70 0021fb60 | matched | src/fun_00209b00.c |
-| 1263 | 0x20c110 | FUN_0020c110 | 112 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | matched | src/fun_0020c110.c |
-| 1264 | 0x20d6c0 | FUN_0020d6c0 | 112 | rest | calls1 | 0020d5c0 | matched | src/fun_0020d6c0.c |
-| 1265 | 0x20da00 | FUN_0020da00 | 112 | rest | calls1 | 0020b3f0 | matched | src/fun_0020da00.c |
-| 1266 | 0x20e790 | FUN_0020e790 | 112 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e790.c |
-| 1267 | 0x2fdff0 | FUN_002fdff0 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fdff0.c |
-| 1268 | 0x2fe060 | FUN_002fe060 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe060.c |
-| 1269 | 0x2feee0 | FUN_002feee0 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002feee0.c |
-| 1270 | 0x2ff690 | FUN_002ff690 | 112 | rest | calls4 | 001a4610 002099d0 002fd030 002fdfa0 | matched | src/fun_002ff690.c |
-| 1271 | 0x2ffa40 | FUN_002ffa40 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002ffa40.c |
-| 1272 | 0x300780 | FUN_00300780 | 112 | rest | calls1 | 003013a0 | matched | src/fun_00300780.c |
-| 1273 | 0x300de0 | FUN_00300de0 | 112 | rest | calls5 | 0011ed18 0011ee38 003008e0 003009e0 00300a60 | matched | src/fun_00300de0.c |
-| 1274 | 0x306e50 | FUN_00306e50 | 112 | rest | calls10 | 0014d1f0 00155a10 001a0430 001a0910 001a1c70 001a4b00 003059 | matched | src/fun_00306e50.c |
-| 1275 | 0x3070a0 | FUN_003070a0 | 112 | rest | calls5 | 003059e0 00307040 00307170 00312250 00330330 | matched | src/fun_003070a0.c |
-| 1276 | 0x30bb20 | FUN_0030bb20 | 112 | rest | calls2 | 0010cee0 00127120 | matched | src/fun_0030bb20.c |
-| 1277 | 0x312140 | FUN_00312140 | 112 | rest | calls1 | 00312100 | matched | src/fun_00312140.c |
-| 1278 | 0x322a70 | FUN_00322a70 | 112 | rest | calls1 | 0018f420 | matched | src/fun_00322a70.c |
-| 1279 | 0x323ad0 | FUN_00323ad0 | 112 | rest | calls1 | 00321fe0 | matched | src/fun_00323ad0.c |
-| 1280 | 0x328240 | FUN_00328240 | 112 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00328240.c |
-| 1281 | 0x328da0 | FUN_00328da0 | 112 | rest | calls4 | 00155a10 scene_change 00178460 0017a5d0 | matched | src/fun_00328da0.c |
-| 1282 | 0x329760 | FUN_00329760 | 112 | rest | calls2 | scene_change 001a0cf0 | matched | src/fun_00329760.c |
-| 1283 | 0x3297d0 | FUN_003297d0 | 112 | rest | calls4 | 00155dc0 00178460 0017a5d0 0031e7f0 | matched | src/fun_003297d0.c |
-| 1284 | 0x32a0a0 | FUN_0032a0a0 | 112 | rest | calls1 | 00329ff0 | matched | src/fun_0032a0a0.c |
-| 1285 | 0x32ac70 | FUN_0032ac70 | 112 | rest | calls1 | 0032aa30 | matched | src/fun_0032ac70.c |
-| 1286 | 0x32af80 | FUN_0032af80 | 112 | rest | calls2 | 001559f0 0032a850 | matched | src/fun_0032af80.c |
-| 1287 | 0x32b510 | FUN_0032b510 | 112 | rest | calls2 | 00143850 001438c0 | matched | src/fun_0032b510.c |
-| 1288 | 0x32fa10 | FUN_0032fa10 | 112 | rest | calls3 | 0032dc80 0032dee0 0032f4b0 | matched | src/fun_0032fa10.c |
-| 1289 | 0x32fa80 | FUN_0032fa80 | 112 | rest | calls3 | 0032dc80 0032dee0 0032f6e0 | matched | src/fun_0032fa80.c |
-| 1290 | 0x32fcd0 | FUN_0032fcd0 | 112 | rest | calls4,rodata1 | task_create 00301600 00301ae0 003302f0 | matched | src/fun_0032fcd0.c |
-| 1291 | 0x33a220 | FUN_0033a220 | 112 | rest | calls8 | 00305940 0033a6f0 0033a750 0033a790 0033a8d0 0033a950 0033ad | matched | src/fun_0033a220.c |
-| 1292 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | matched | src/fun_003417f0.c |
-| 1293 | 0x343510 | FUN_00343510 | 112 | rest | calls2 | 00156350 002099d0 | matched | src/fun_00343510.c |
-| 1294 | 0x344310 | FUN_00344310 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343510 | matched | src/fun_00344310.c |
-| 1295 | 0x344380 | FUN_00344380 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343460 | matched | src/fun_00344380.c |
-| 1296 | 0x3447d0 | FUN_003447d0 | 112 | rest | calls4,rodata2 | 0020a460 0020a660 0020e310 00344720 | matched | src/fun_003447d0.c |
-| 1297 | 0x344ca0 | FUN_00344ca0 | 112 | rest | calls2,rodata1 | 00156350 001a82e0 | matched | src/fun_00344ca0.c |
-| 1298 | 0x3457e0 | FUN_003457e0 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_003457e0.c |
-| 1299 | 0x3469c0 | FUN_003469c0 | 112 | rest | calls4 | 001a48c0 002099d0 002099e0 00343180 | matched | src/fun_003469c0.c |
-| 1300 | 0x347a30 | FUN_00347a30 | 112 | rest | calls3 | 001272d8 002099e0 00343460 | matched | src/fun_00347a30.c |
-| 1301 | 0x347e30 | FUN_00347e30 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00347e30.c |
-| 1302 | 0x347fb0 | FUN_00347fb0 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | matched | src/fun_00347fb0.c |
-| 1303 | 0x348340 | FUN_00348340 | 112 | rest | calls4 | 001272d8 0020d910 0020fe58 00347260 | matched | src/fun_00348340.c |
-| 1304 | 0x3487c0 | FUN_003487c0 | 112 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003487c0.c |
-| 1305 | 0x348d80 | FUN_00348d80 | 112 | rest | calls4 | 001a4610 001a4910 002099e0 00343460 | matched | src/fun_00348d80.c |
-| 1306 | 0x349ef0 | FUN_00349ef0 | 112 | rest | calls4 | 0014e3f0 001a3420 002099d0 00343700 | matched | src/fun_00349ef0.c |
-| 1307 | 0x34a040 | FUN_0034a040 | 112 | rest | calls1 | 00155ca0 | matched | src/fun_0034a040.c |
-| 1308 | 0x34a990 | FUN_0034a990 | 112 | rest | calls3 | 00127120 0020fe58 00347260 | matched | src/fun_0034a990.c |
-| 1309 | 0x351290 | FUN_00351290 | 112 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351290.c |
-| 1310 | 0x351f20 | FUN_00351f20 | 112 | rest | calls2 | 002099d0 00346040 | matched | src/fun_00351f20.c |
-| 1311 | 0x354160 | FUN_00354160 | 112 | rest | calls1 | 003114d0 | matched | src/fun_00354160.c |
-| 1312 | 0x3542f0 | FUN_003542f0 | 112 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003535 | matched | src/fun_003542f0.c |
-| 1313 | 0x1370b0 | FUN_001370b0 | 128 | rest | calls6 | 0014cc60 0014d1f0 00155a10 0018f5a0 0019f300 0032c8e0 | matched | src/fun_001370b0.c |
-| 1314 | 0x13c3f0 | FUN_0013c3f0 | 128 | rest | calls3 | 0013da20 0013faf0 0018a010 | matched | src/fun_0013c3f0.c |
-| 1315 | 0x13c670 | FUN_0013c670 | 128 | rest | calls4,fpu | 0013e200 0016a220 00171ab0 rand_unitFloat | matched | src/fun_0013c670.c |
-| 1316 | 0x13cc90 | FUN_0013cc90 | 128 | rest | calls2 | 0013d4c0 0013d510 | matched | src/fun_0013cc90.c |
-| 1317 | 0x13d7e0 | FUN_0013d7e0 | 128 | rest | calls2 | 0018a010 0018a210 | matched | src/fun_0013d7e0.c |
-| 1318 | 0x13e0f0 | FUN_0013e0f0 | 128 | rest | calls2 | 0013d510 0013e750 | matched | src/fun_0013e0f0.c |
-| 1319 | 0x13e200 | FUN_0013e200 | 128 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e200.c |
-| 1320 | 0x13f600 | FUN_0013f600 | 128 | rest | calls1 | 0013e440 | matched | src/fun_0013f600.c |
-| 1321 | 0x141830 | FUN_00141830 | 128 | rest | calls1 | 0013f450 | matched | src/fun_00141830.c |
-| 1322 | 0x144bb0 | FUN_00144bb0 | 128 | rest | calls3 | 00142170 001421f0 00143850 | matched | src/fun_00144bb0.c |
-| 1323 | 0x145040 | FUN_00145040 | 128 | rest | calls1 | 00162fc0 | matched | src/fun_00145040.c |
-| 1324 | 0x147aa0 | FUN_00147aa0 | 128 | rest | calls3 | 00143850 001438c0 0018a520 | matched | src/fun_00147aa0.c |
-| 1325 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
-| 1326 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
-| 1327 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | failed | best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
-| 1328 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | todo | retry: interrupted run, never verified |
-| 1329 | 0x156590 | FUN_00156590 | 128 | rest | calls4 | 00173920 00186e10 001897f0 00193de0 | todo |  |
-| 1330 | 0x156640 | FUN_00156640 | 128 | rest | calls1 | 001601a0 | todo |  |
-| 1331 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 0031e7f0 | todo |  |
-| 1332 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | todo |  |
-| 1333 | 0x15e550 | FUN_0015e550 | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | todo |  |
-| 1334 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | todo |  |
-| 1335 | 0x15eff0 | FUN_0015eff0 | 128 | rest | calls1 | 0015ed20 | todo |  |
-| 1336 | 0x164a20 | FUN_00164a20 | 128 | rest | calls1 | 00155ca0 | todo |  |
-| 1337 | 0x166240 | FUN_00166240 | 128 | rest | calls1 | 0018dda0 | todo |  |
-| 1338 | 0x16fdb0 | FUN_0016fdb0 | 128 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
-| 1339 | 0x16fea0 | FUN_0016fea0 | 128 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
-| 1340 | 0x174c70 | FUN_00174c70 | 128 | rest | calls2 | 00174cf0 00174f40 | todo |  |
-| 1341 | 0x176370 | FUN_00176370 | 128 | rest | calls5 | 00155ca0 scene_change 00176db0 001770c0 00177f30 | todo |  |
-| 1342 | 0x176930 | FUN_00176930 | 128 | rest | calls1 | 00171b30 | todo |  |
-| 1343 | 0x178670 | FUN_00178670 | 128 | rest | calls2,fpu | 001786f0 00178720 | todo |  |
-| 1344 | 0x17a5d0 | FUN_0017a5d0 | 128 | rest | calls3 | 0014d1f0 00155a10 00177de0 | todo |  |
-| 1345 | 0x17baa0 | FUN_0017baa0 | 128 | rest | calls4 | 00155dc0 00178460 0017a5d0 0031e7f0 | todo |  |
-| 1346 | 0x17c2b0 | FUN_0017c2b0 | 128 | rest | calls1 | 0017c4c0 | todo |  |
-| 1347 | 0x17d260 | FUN_0017d260 | 128 | rest | calls1 | 00129e28 | todo |  |
-| 1348 | 0x180640 | FUN_00180640 | 128 | rest | calls2 | 00180190 001802a0 | todo |  |
-| 1349 | 0x1806c0 | FUN_001806c0 | 128 | rest | calls1 | 0018a010 | todo |  |
-| 1350 | 0x184c40 | FUN_00184c40 | 128 | rest | calls1 | 0018a010 | todo |  |
-| 1351 | 0x187060 | FUN_00187060 | 128 | rest | calls11 | 001870e0 001873f0 001876a0 001877a0 001878b0 00187a20 00187b | todo |  |
-| 1352 | 0x189320 | FUN_00189320 | 128 | rest | calls1 | 00164c60 | todo |  |
-| 1353 | 0x189400 | FUN_00189400 | 128 | rest | calls1 | 00164c60 | todo |  |
-| 1354 | 0x189650 | FUN_00189650 | 128 | rest | calls1 | 00164c60 | todo |  |
-| 1355 | 0x18b4f0 | FUN_0018b4f0 | 128 | rest | calls1 | 0018a010 | todo |  |
-| 1356 | 0x18d640 | FUN_0018d640 | 128 | rest | calls1 | 0032c8b0 | todo |  |
-| 1357 | 0x190c00 | FUN_00190c00 | 128 | rest | calls1 | 00323980 | todo |  |
-| 1358 | 0x1a04b0 | FUN_001a04b0 | 128 | rest | calls4,fpu | fptodp 0019f5d0 0019f5f0 0019f600 | todo |  |
-| 1359 | 0x1a1bf0 | FUN_001a1bf0 | 128 | rest | calls10 | 0014cc60 0014d1f0 0019f770 001a1c70 001a3130 001a4330 001a4b | todo |  |
-| 1360 | 0x1a4370 | FUN_001a4370 | 128 | rest | calls2,rodata1 | 001297c8 00129e28 | todo |  |
-| 1361 | 0x1a4740 | FUN_001a4740 | 128 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
-| 1362 | 0x1a4950 | FUN_001a4950 | 128 | rest | calls1,rodata1 | 001a3f30 | todo |  |
-| 1363 | 0x204120 | FUN_00204120 | 128 | rest | calls3 | 0015ef80 001614a0 00204050 | todo |  |
-| 1364 | 0x204490 | FUN_00204490 | 128 | rest | calls1 | 00204480 | todo |  |
-| 1365 | 0x205390 | FUN_00205390 | 128 | rest | calls2 | 00203a70 00205130 | todo |  |
-| 1366 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | 001a47c0 00209870 002099d0 002099e0 0021ec38 00225ef8 | todo |  |
-| 1367 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | todo |  |
-| 1368 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | todo |  |
-| 1369 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | todo |  |
-| 1370 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | todo |  |
-| 1371 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1372 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | todo |  |
-| 1373 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1374 | 0x300960 | FUN_00300960 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1375 | 0x3009e0 | FUN_003009e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1376 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | 00155a10 001a4610 002099e0 002fe3d0 00300f30 0031e7f0 | todo |  |
-| 1377 | 0x30d300 | FUN_0030d300 | 128 | rest | calls1 | 0030d300 | todo |  |
-| 1378 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | todo |  |
-| 1379 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | todo |  |
-| 1380 | 0x321410 | FUN_00321410 | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | todo |  |
-| 1381 | 0x3288a0 | FUN_003288a0 | 128 | rest | calls1 | 00328240 | todo |  |
-| 1382 | 0x32cf10 | FUN_0032cf10 | 128 | rest | calls3 | 001a3f30 001a4b80 001a4f20 | todo |  |
-| 1383 | 0x32cf90 | FUN_0032cf90 | 128 | rest | calls3 | 001a40d0 001a4b80 001a4f20 | todo |  |
-| 1384 | 0x32fd40 | FUN_0032fd40 | 128 | rest | calls1 | 00302ea0 | todo |  |
-| 1385 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | todo |  |
-| 1386 | 0x33ad30 | FUN_0033ad30 | 128 | rest | calls3 | 0014b510 001543f0 00155a10 | todo |  |
-| 1387 | 0x33adb0 | FUN_0033adb0 | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 00155a10 | todo |  |
-| 1388 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | todo |  |
-| 1389 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | todo |  |
-| 1390 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 00155a10 002099d0 | todo |  |
-| 1391 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
-| 1392 | 0x344fa0 | FUN_00344fa0 | 128 | rest | calls3 | 002099d0 002099e0 00345020 | todo |  |
-| 1393 | 0x345cf0 | FUN_00345cf0 | 128 | rest | calls2 | 002099d0 00346c60 | todo |  |
-| 1394 | 0x3467a0 | FUN_003467a0 | 128 | rest | calls3 | 00156350 002099d0 0020f2a8 | todo |  |
-| 1395 | 0x346820 | FUN_00346820 | 128 | rest | calls3 | 00156350 002099d0 0020f2a8 | todo |  |
-| 1396 | 0x34a460 | FUN_0034a460 | 128 | rest | calls1 | 003429b0 | todo |  |
-| 1397 | 0x34e0e0 | FUN_0034e0e0 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
-| 1398 | 0x34e160 | FUN_0034e160 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
-| 1399 | 0x34f710 | FUN_0034f710 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
-| 1400 | 0x34fc60 | FUN_0034fc60 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
-| 1401 | 0x3519c0 | FUN_003519c0 | 128 | rest | calls3 | 002099d0 002ed2f0 00350dc0 | todo |  |
-| 1402 | 0x3582d0 | FUN_003582d0 | 128 | rest | calls3 | scene_change scene_setNext pool_freeBlockCoalesce | todo |  |
-| 1403 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | 0018de30 | todo |  |
-| 1404 | 0x13d0c0 | FUN_0013d0c0 | 144 | rest | calls2 | 0013faf0 0018a010 | todo |  |
-| 1405 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | todo |  |
-| 1406 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | todo |  |
-| 1407 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | todo |  |
-| 1408 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | todo |  |
-| 1409 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | todo |  |
-| 1410 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 001438c0 0018a250 | todo |  |
-| 1411 | 0x14a930 | FUN_0014a930 | 144 | rest | calls2 | 0018b4f0 0018b5a0 | todo |  |
-| 1412 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | todo |  |
-| 1413 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | todo |  |
-| 1414 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | todo |  |
-| 1415 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | todo |  |
-| 1416 | 0x169ed0 | FUN_00169ed0 | 144 | rest | calls2 | 001684e0 001899b0 | todo |  |
-| 1417 | 0x16bab0 | FUN_0016bab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1418 | 0x16bbe0 | FUN_0016bbe0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1419 | 0x16c8f0 | FUN_0016c8f0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1420 | 0x16ca20 | FUN_0016ca20 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1421 | 0x16cab0 | FUN_0016cab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1422 | 0x16cb40 | FUN_0016cb40 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1423 | 0x16cc80 | FUN_0016cc80 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1424 | 0x16cd10 | FUN_0016cd10 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1425 | 0x16e4c0 | FUN_0016e4c0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1426 | 0x183570 | FUN_00183570 | 144 | rest | calls1 | 00183340 | todo |  |
-| 1427 | 0x183600 | FUN_00183600 | 144 | rest | calls1 | 00183340 | todo |  |
-| 1428 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | todo |  |
-| 1429 | 0x188430 | FUN_00188430 | 144 | rest | calls1 | 00169fa0 | todo |  |
-| 1430 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | todo |  |
-| 1431 | 0x1896d0 | FUN_001896d0 | 144 | rest | calls1 | 00164c60 | todo |  |
-| 1432 | 0x1899c0 | FUN_001899c0 | 144 | rest | calls1 | 0018db40 | todo |  |
-| 1433 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 0018a2f0 | todo |  |
-| 1434 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | todo |  |
-| 1435 | 0x194d80 | FUN_00194d80 | 144 | rest | calls1 | 0018d800 | todo |  |
-| 1436 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | todo |  |
-| 1437 | 0x19cb20 | FUN_0019cb20 | 144 | rest | calls3 | array_setS16 00173260 001732c0 | todo |  |
-| 1438 | 0x19cbb0 | FUN_0019cbb0 | 144 | rest | calls3 | array_setS16 00173260 001732c0 | todo |  |
-| 1439 | 0x1a4810 | FUN_001a4810 | 144 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
-| 1440 | 0x205180 | FUN_00205180 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
-| 1441 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
-| 1442 | 0x208bd0 | FUN_00208bd0 | 144 | rest | calls1 | 0014e3f0 | todo |  |
-| 1443 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | todo |  |
-| 1444 | 0x20da70 | FUN_0020da70 | 144 | rest | calls1 | 0020da00 | todo |  |
-| 1445 | 0x2fe3d0 | FUN_002fe3d0 | 144 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1446 | 0x307a00 | FUN_00307a00 | 144 | rest | calls1 | 00129e28 | todo |  |
-| 1447 | 0x308730 | FUN_00308730 | 144 | rest | calls2 | 00129e28 00308730 | todo |  |
-| 1448 | 0x312790 | FUN_00312790 | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 002099e0 00343180 | todo |  |
-| 1449 | 0x31f300 | FUN_0031f300 | 144 | rest | calls12 | 001507a0 00154700 00155a10 00156280 00163c50 001717d0 001738 | todo |  |
-| 1450 | 0x329840 | FUN_00329840 | 144 | rest | calls7,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
-| 1451 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | todo |  |
-| 1452 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
-| 1453 | 0x336c10 | FUN_00336c10 | 144 | rest | calls1 | 001272d8 | todo |  |
-| 1454 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | todo |  |
-| 1455 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | todo |  |
-| 1456 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | todo |  |
-| 1457 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | todo |  |
-| 1458 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | todo |  |
-| 1459 | 0x342f70 | FUN_00342f70 | 144 | rest | calls1 | 00342ee0 | todo |  |
-| 1460 | 0x344840 | FUN_00344840 | 144 | rest | calls6 | 00155a10 001a48c0 002099d0 002099e0 00300f30 0031e7f0 | todo |  |
-| 1461 | 0x350530 | FUN_00350530 | 144 | rest | calls7 | 0014cc60 0014d1f0 00155a10 00301890 00301ae0 00301fd0 003503 | todo |  |
-| 1462 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | todo |  |
-| 1463 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |
-| 1464 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo |  |
-| 1465 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
-| 1466 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
-| 1467 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo | unit swallows two 8-aligned library functions (0x20ED98, 0x20F1F8): fn.py start INCLUDE_ASMs them (scripts/inc_asm.py, packtext.py); proven byte-identical as pure asm |
-| 1468 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | todo |  |
-| 1469 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 1470 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | todo |  |
-| 1471 | 0x13d420 | FUN_0013d420 | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | todo |  |
-| 1472 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
-| 1473 | 0x13e010 | FUN_0013e010 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
-| 1474 | 0x13e540 | FUN_0013e540 | 160 | rest | calls2 | 0013e5e0 001601a0 | todo |  |
-| 1475 | 0x1480d0 | FUN_001480d0 | 160 | rest | calls4 | 00143850 001438c0 0018a010 0018a250 | todo |  |
-| 1476 | 0x14d0e0 | FUN_0014d0e0 | 160 | rest | calls2 | 0014ca70 001b9280 | todo |  |
-| 1477 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | todo |  |
-| 1478 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | todo |  |
-| 1479 | 0x155940 | FUN_00155940 | 160 | rest | calls11 | 0012f670 0014cc60 0014d1f0 00155a10 00197f80 0019f540 003036 | todo |  |
-| 1480 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | todo |  |
-| 1481 | 0x16a8b0 | FUN_0016a8b0 | 160 | rest | calls1 | 0016a950 | todo |  |
-| 1482 | 0x16b8d0 | FUN_0016b8d0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1483 | 0x16b970 | FUN_0016b970 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1484 | 0x16ba10 | FUN_0016ba10 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1485 | 0x16bb40 | FUN_0016bb40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1486 | 0x16bc70 | FUN_0016bc70 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1487 | 0x16bd10 | FUN_0016bd10 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1488 | 0x16bdb0 | FUN_0016bdb0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1489 | 0x16c710 | FUN_0016c710 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1490 | 0x16c7b0 | FUN_0016c7b0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1491 | 0x16c850 | FUN_0016c850 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1492 | 0x16c980 | FUN_0016c980 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1493 | 0x16df40 | FUN_0016df40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1494 | 0x16dfe0 | FUN_0016dfe0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1495 | 0x16e080 | FUN_0016e080 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1496 | 0x16e120 | FUN_0016e120 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1497 | 0x16fbf0 | FUN_0016fbf0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1498 | 0x173920 | FUN_00173920 | 160 | rest | calls2 | 001737a0 001a0560 | todo |  |
-| 1499 | 0x1785d0 | FUN_001785d0 | 160 | rest | calls2 | 0019f320 0019f330 | todo |  |
-| 1500 | 0x17b0e0 | FUN_0017b0e0 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1501 | 0x17b330 | FUN_0017b330 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1502 | 0x17b920 | FUN_0017b920 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1503 | 0x17bdb0 | FUN_0017bdb0 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1504 | 0x17bfa0 | FUN_0017bfa0 | 160 | rest | calls2 | scene_change 001a0cf0 | todo |  |
-| 1505 | 0x17fe30 | FUN_0017fe30 | 160 | rest | calls3 | 0018ade0 side_setH12 0018d800 | todo |  |
-| 1506 | 0x180190 | FUN_00180190 | 160 | rest | calls1 | 0033ab40 | todo |  |
-| 1507 | 0x185720 | FUN_00185720 | 160 | rest | calls4 | 001857c0 001859e0 001859f0 0018a520 | todo |  |
-| 1508 | 0x186b00 | FUN_00186b00 | 160 | rest | calls1 | 0016abf0 | todo |  |
-| 1509 | 0x189000 | FUN_00189000 | 160 | rest | calls3 | 00164c60 001890a0 0018b570 | todo |  |
-| 1510 | 0x18ad40 | FUN_0018ad40 | 160 | rest | calls3,fpu | math_fabsf 00189f20 00189f60 | todo |  |
-| 1511 | 0x18e360 | FUN_0018e360 | 160 | rest | calls1 | 0018de30 | todo |  |
-| 1512 | 0x190c80 | FUN_00190c80 | 160 | rest | calls2 | 0018f8d0 001900c0 | todo |  |
-| 1513 | 0x193de0 | FUN_00193de0 | 160 | rest | calls1 | 00189fe0 | todo |  |
-| 1514 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | todo |  |
-| 1515 | 0x1978b0 | FUN_001978b0 | 160 | rest | calls1 | 00197950 | todo |  |
-| 1516 | 0x19c060 | FUN_0019c060 | 160 | rest | calls2 | 00198080 0019c130 | todo |  |
-| 1517 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | todo |  |
-| 1518 | 0x1a3d10 | FUN_001a3d10 | 160 | rest | calls6 | 0010ca60 0010caf0 0010cb50 0010cc60 0010dda0 0011b310 | todo |  |
-| 1519 | 0x1a4e80 | FUN_001a4e80 | 160 | rest | calls3 | 001a4a10 001a4b80 pool_freeBlockCoalesce | todo |  |
-| 1520 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | todo |  |
-| 1521 | 0x205410 | FUN_00205410 | 160 | rest | calls2 | 00203b00 00205130 | todo |  |
-| 1522 | 0x206490 | FUN_00206490 | 160 | rest | calls1 | 002062f0 | todo |  |
-| 1523 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | todo |  |
-| 1524 | 0x20e6f0 | FUN_0020e6f0 | 160 | rest | calls2 | 0020a510 0020bb80 | todo |  |
-| 1525 | 0x2fe330 | FUN_002fe330 | 160 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1526 | 0x2ff3d0 | FUN_002ff3d0 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | todo |  |
-| 1527 | 0x300d40 | FUN_00300d40 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 003008e0 00300960 | todo |  |
-| 1528 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 00307610 | todo |  |
-| 1529 | 0x308ad0 | FUN_00308ad0 | 160 | rest | calls3 | 003087c0 00308800 00308860 | todo |  |
-| 1530 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | 001a3db0 | todo |  |
-| 1531 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 00311e90 | todo |  |
-| 1532 | 0x3121b0 | FUN_003121b0 | 160 | rest | calls1 | 00312100 | todo |  |
-| 1533 | 0x314da0 | FUN_00314da0 | 160 | rest | calls1,fpu | 00314ab0 | todo |  |
-| 1534 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 1535 | 0x322b60 | FUN_00322b60 | 160 | rest | calls2,fpu | 00322b00 00322b40 | todo |  |
-| 1536 | 0x323780 | FUN_00323780 | 160 | rest | calls1 | 00322b40 | todo |  |
-| 1537 | 0x328d00 | FUN_00328d00 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1538 | 0x329270 | FUN_00329270 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1539 | 0x3294c0 | FUN_003294c0 | 160 | rest | calls3 | scene_change 00176930 001a0cc0 | todo |  |
-| 1540 | 0x32add0 | FUN_0032add0 | 160 | rest | calls2 | 0032a740 0032a850 | todo |  |
-| 1541 | 0x32ff70 | FUN_0032ff70 | 160 | rest | calls1,rodata1 | task_create | todo |  |
-| 1542 | 0x330010 | FUN_00330010 | 160 | rest | calls1,rodata1 | task_create | todo |  |
-| 1543 | 0x330330 | FUN_00330330 | 160 | rest | calls4,rodata1 | task_create 00155ca0 00302d60 00302db0 | todo |  |
-| 1544 | 0x336880 | FUN_00336880 | 160 | rest | calls1 | 0014e3f0 | todo |  |
-| 1545 | 0x336ea0 | FUN_00336ea0 | 160 | rest | calls1,rodata1 | task_create | todo |  |
-| 1546 | 0x336f40 | FUN_00336f40 | 160 | rest | calls1,rodata1 | task_create | todo |  |
-| 1547 | 0x345a40 | FUN_00345a40 | 160 | rest | calls5 | 00156350 001a48c0 001a80e8 001a8108 002099e0 | todo |  |
-| 1548 | 0x34a8a0 | FUN_0034a8a0 | 160 | rest | calls1 | 003429b0 | todo |  |
-| 1549 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | todo |  |
-| 1550 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change 0031e7f0 00352210 | todo |  |
-| 1551 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | todo |  |
-| 1552 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 00155a10 task_create scene_change 001a3db0 001a4b80 | todo |  |
-| 1553 | 0x332800 | FUN_00332800 | 376 | rest | calls1 | 00302c50 | todo | size was 164: 0x3328A4 is a Ghidra false start (config/false_starts.tsv), the function runs to 0x332974; no stub to INCLUDE_ASM; proven byte-identical as pure asm |
-| 1554 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change 001a0cc0 | todo |  |
-| 1555 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1556 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | todo |  |
-| 1557 | 0x147510 | FUN_00147510 | 176 | rest | calls1 | 00143880 | todo |  |
-| 1558 | 0x147b20 | FUN_00147b20 | 176 | rest | calls4 | 00143850 001438c0 00189e50 0018a520 | todo |  |
-| 1559 | 0x147bd0 | FUN_00147bd0 | 176 | rest | calls1 | 00143850 | todo |  |
-| 1560 | 0x147f90 | FUN_00147f90 | 176 | rest | calls3 | 00143850 001438c0 0018a010 | todo |  |
-| 1561 | 0x148d10 | FUN_00148d10 | 176 | rest | calls1 | 00143850 | todo |  |
-| 1562 | 0x14b190 | FUN_0014b190 | 176 | rest | calls1 | 0014b2f0 | todo |  |
-| 1563 | 0x14b240 | FUN_0014b240 | 176 | rest | calls2 | 0014af50 0014b2f0 | todo |  |
-| 1564 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1565 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | todo |  |
-| 1566 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | todo |  |
-| 1567 | 0x158800 | FUN_00158800 | 176 | rest | calls1 | 00164aa0 | todo |  |
-| 1568 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | todo |  |
-| 1569 | 0x168d60 | FUN_00168d60 | 176 | rest | calls2 | 0018ad40 0018de30 | todo |  |
-| 1570 | 0x16be50 | FUN_0016be50 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1571 | 0x16c080 | FUN_0016c080 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1572 | 0x16c2b0 | FUN_0016c2b0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1573 | 0x16c4e0 | FUN_0016c4e0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1574 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1575 | 0x16f320 | FUN_0016f320 | 176 | rest | calls3 | 00141b90 0016b500 0017ec50 | todo |  |
-| 1576 | 0x1705a0 | FUN_001705a0 | 176 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 1577 | 0x171b30 | FUN_00171b30 | 176 | rest | calls1,rodata1 | 001717c0 | todo |  |
-| 1578 | 0x171f40 | FUN_00171f40 | 176 | rest | calls1 | 001717c0 | todo |  |
-| 1579 | 0x17e6e0 | FUN_0017e6e0 | 176 | rest | calls5 | 00149df0 0016abf0 00185fb0 00186e70 00189f20 | todo |  |
-| 1580 | 0x183690 | FUN_00183690 | 176 | rest | calls1 | 00183340 | todo |  |
-| 1581 | 0x188000 | FUN_00188000 | 176 | rest | calls1 | 00169cd0 | todo |  |
-| 1582 | 0x188170 | FUN_00188170 | 176 | rest | calls3 | 001601a0 00188220 00189ec0 | todo |  |
-| 1583 | 0x18b1f0 | FUN_0018b1f0 | 176 | rest | calls1 | 001421f0 | todo |  |
-| 1584 | 0x195bf0 | FUN_00195bf0 | 176 | rest | calls1 | 00164b90 | todo |  |
-| 1585 | 0x1960c0 | FUN_001960c0 | 176 | rest | calls1 | 00164b90 | todo |  |
-| 1586 | 0x19b810 | FUN_0019b810 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
-| 1587 | 0x19b8c0 | FUN_0019b8c0 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
-| 1588 | 0x19d1a0 | FUN_0019d1a0 | 176 | rest | calls1 | 0018a490 | todo |  |
-| 1589 | 0x1a0a20 | FUN_001a0a20 | 176 | rest | calls1 | 001a0bc0 | todo |  |
-| 1590 | 0x1a0ad0 | FUN_001a0ad0 | 176 | rest | calls1 | 001a0be0 | todo |  |
-| 1591 | 0x1a1550 | FUN_001a1550 | 176 | rest | calls8,rodata2 | 00102000 001265f8 001272d8 001b1d28 001b3670 001b48c8 001b81 | todo |  |
-| 1592 | 0x2052e0 | FUN_002052e0 | 176 | rest | calls2 | 00203a70 00205130 | todo |  |
-| 1593 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | todo |  |
-| 1594 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
-| 1595 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
-| 1596 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
-| 1597 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
-| 1598 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | todo |  |
-| 1599 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | todo |  |
-| 1600 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | todo |  |
-| 1601 | 0x3003a0 | FUN_003003a0 | 176 | rest | calls5,rodata1 | 0011ed18 0011f028 002fe060 002fe0d0 002fe770 | todo |  |
-| 1602 | 0x3007f0 | FUN_003007f0 | 176 | rest | calls5 | 001a1380 001a4610 002fdfa0 002fe1b0 002fe330 | todo |  |
-| 1603 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
-| 1604 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
-| 1605 | 0x302280 | FUN_00302280 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
-| 1606 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | todo |  |
-| 1607 | 0x310630 | FUN_00310630 | 176 | rest | calls1 | 00357f30 | todo |  |
-| 1608 | 0x3122f0 | FUN_003122f0 | 176 | rest | calls3 | 0020a3c0 0020a420 002736d8 | todo |  |
-| 1609 | 0x312630 | FUN_00312630 | 176 | rest | calls6 | 001a4810 002099d0 002099e0 00273a80 00273d78 003431d0 | todo |  |
-| 1610 | 0x312820 | FUN_00312820 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
-| 1611 | 0x31eeb0 | FUN_0031eeb0 | 176 | rest | calls3 | 0031ea70 0031ea90 0031eb30 | todo |  |
-| 1612 | 0x31fd50 | FUN_0031fd50 | 176 | rest | calls3,fpu | math_fabsf 0018a040 0031fb80 | todo |  |
-| 1613 | 0x3211f0 | FUN_003211f0 | 176 | rest | calls4 | 0014bc30 0018ea60 00321410 003215d0 | todo |  |
-| 1614 | 0x323540 | FUN_00323540 | 176 | rest | calls3 | 00321f90 00321fe0 00323780 | todo |  |
-| 1615 | 0x3236d0 | FUN_003236d0 | 176 | rest | calls2 | 00322b00 00322b40 | todo |  |
-| 1616 | 0x3290f0 | FUN_003290f0 | 176 | rest | calls4 | 0031e7f0 00322b60 00323890 00323b40 | todo |  |
-| 1617 | 0x32c3e0 | FUN_0032c3e0 | 176 | rest | calls3,fpu | 00322eb0 00323820 00323890 | todo |  |
-| 1618 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | todo |  |
-| 1619 | 0x32fdc0 | FUN_0032fdc0 | 176 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
-| 1620 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | todo |  |
-| 1621 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | todo |  |
-| 1622 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | todo |  |
-| 1623 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | todo |  |
-| 1624 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
-| 1625 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
-| 1626 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
-| 1627 | 0x344720 | FUN_00344720 | 176 | rest | calls4 | 0020a360 0020db00 0020dda0 0020dee0 | todo |  |
-| 1628 | 0x3466f0 | FUN_003466f0 | 176 | rest | calls5 | 0014e3f0 00156350 001a3420 002099d0 0020f2a8 | todo |  |
-| 1629 | 0x346a70 | FUN_00346a70 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
-| 1630 | 0x346b70 | FUN_00346b70 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
-| 1631 | 0x347010 | FUN_00347010 | 176 | rest | calls5,rodata1 | 002099d0 0020f5b0 00345d70 00346c60 00346f20 | todo |  |
-| 1632 | 0x34a0b0 | FUN_0034a0b0 | 176 | rest | calls1 | 001272d8 | todo |  |
-| 1633 | 0x34a4e0 | FUN_0034a4e0 | 176 | rest | calls1 | 003429b0 | todo |  |
-| 1634 | 0x34aec0 | FUN_0034aec0 | 176 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034af70 | todo |  |
-| 1635 | 0x350af0 | FUN_00350af0 | 176 | rest | calls4,rodata3 | 0010f948 002099d0 002eda40 00346c60 | todo |  |
-| 1636 | 0x3540b0 | FUN_003540b0 | 176 | rest | calls5,rodata1 | task_create 00156380 00301fd0 0030d680 scene_MainMenu_E | todo |  |
-| 1637 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | todo |  |
-| 1638 | 0x356e10 | FUN_00356e10 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | todo |  |
-| 1639 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | todo |  |
-| 1640 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | todo |  |
-| 1641 | 0x13d360 | FUN_0013d360 | 192 | rest | calls2 | 0013db70 00140580 | todo |  |
-| 1642 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | todo |  |
-| 1643 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | todo |  |
-| 1644 | 0x13edb0 | FUN_0013edb0 | 192 | rest | calls1 | side_isMemberFieldNonPositive | todo |  |
-| 1645 | 0x1476a0 | FUN_001476a0 | 192 | rest | calls1 | 00162030 | todo |  |
-| 1646 | 0x1486d0 | FUN_001486d0 | 192 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1647 | 0x14dea0 | FUN_0014dea0 | 192 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1648 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | todo |  |
-| 1649 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | todo |  |
-| 1650 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | todo |  |
-| 1651 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | todo |  |
-| 1652 | 0x166d60 | FUN_00166d60 | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | todo |  |
-| 1653 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | todo |  |
-| 1654 | 0x16a310 | FUN_0016a310 | 192 | rest | calls1 | 00173330 | todo |  |
-| 1655 | 0x16b440 | FUN_0016b440 | 192 | rest | calls4 | 00141b90 00189fe0 0018a010 0018d960 | todo |  |
-| 1656 | 0x16bf00 | FUN_0016bf00 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1657 | 0x16bfc0 | FUN_0016bfc0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1658 | 0x16c130 | FUN_0016c130 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1659 | 0x16c1f0 | FUN_0016c1f0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1660 | 0x16c360 | FUN_0016c360 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1661 | 0x16c420 | FUN_0016c420 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1662 | 0x16c590 | FUN_0016c590 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1663 | 0x16c650 | FUN_0016c650 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
-| 1664 | 0x1755e0 | FUN_001755e0 | 192 | rest | calls2 | 001756a0 001756b0 | todo |  |
-| 1665 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | todo |  |
-| 1666 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | todo |  |
-| 1667 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | todo |  |
-| 1668 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
-| 1669 | 0x18f1f0 | FUN_0018f1f0 | 192 | rest | calls2 | 0018d4f0 0018f420 | todo |  |
-| 1670 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | 0014d1f0 001558c0 00155a10 task_create scene_change scene_se | todo |  |
-| 1671 | 0x193c50 | FUN_00193c50 | 192 | rest | calls5 | 0031e7f0 00322b60 003236d0 00323890 00323b40 | todo |  |
-| 1672 | 0x195550 | FUN_00195550 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1673 | 0x195610 | FUN_00195610 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1674 | 0x195a70 | FUN_00195a70 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1675 | 0x195b30 | FUN_00195b30 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1676 | 0x195d70 | FUN_00195d70 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1677 | 0x195f40 | FUN_00195f40 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1678 | 0x196000 | FUN_00196000 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1679 | 0x196240 | FUN_00196240 | 192 | rest | calls1 | 00164b90 | todo |  |
-| 1680 | 0x198140 | FUN_00198140 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
-| 1681 | 0x198200 | FUN_00198200 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
-| 1682 | 0x1982c0 | FUN_001982c0 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
-| 1683 | 0x19ec00 | FUN_0019ec00 | 192 | rest | calls1 | 0017c330 | todo |  |
-| 1684 | 0x1a4270 | FUN_001a4270 | 192 | rest | calls2,rodata1 | 001297c8 00129e28 | todo |  |
-| 1685 | 0x1a5130 | FUN_001a5130 | 192 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
-| 1686 | 0x20a010 | FUN_0020a010 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
-| 1687 | 0x20cc40 | FUN_0020cc40 | 192 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
-| 1688 | 0x20d790 | FUN_0020d790 | 192 | rest | calls1 | 0020d600 | todo |  |
-| 1689 | 0x20dc30 | FUN_0020dc30 | 192 | rest | calls2 | 0020a360 0020da70 | todo |  |
-| 1690 | 0x20de20 | FUN_0020de20 | 192 | rest | calls2 | 0020a360 0020dcf0 | todo |  |
-| 1691 | 0x2fe1b0 | FUN_002fe1b0 | 192 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1692 | 0x2fe270 | FUN_002fe270 | 192 | rest | calls2 | 001a4740 002099d0 | todo |  |
-| 1693 | 0x306c90 | FUN_00306c90 | 192 | rest | calls2 | 00301ae0 003059e0 | todo |  |
-| 1694 | 0x30ba60 | FUN_0030ba60 | 192 | rest | calls1 | 0030b980 | todo |  |
-| 1695 | 0x32be50 | FUN_0032be50 | 192 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1696 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | todo |  |
-| 1697 | 0x3367c0 | FUN_003367c0 | 192 | rest | calls1 | 0014e3f0 | todo |  |
-| 1698 | 0x336d50 | FUN_00336d50 | 192 | rest | calls9,rodata1 | 00127120 001272d8 001a3db0 001a4b80 pool_freeBlockCoalesce 0 | todo |  |
-| 1699 | 0x33e0b0 | FUN_0033e0b0 | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | todo |  |
-| 1700 | 0x343330 | FUN_00343330 | 192 | rest | calls17 | 00154700 00155a10 00163c50 001717d0 001738a0 00175eb0 001762 | todo |  |
-| 1701 | 0x3448d0 | FUN_003448d0 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
-| 1702 | 0x348020 | FUN_00348020 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
-| 1703 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 00347260 | todo |  |
-| 1704 | 0x34a710 | FUN_0034a710 | 192 | rest | calls1 | 003429b0 | todo |  |
-| 1705 | 0x34b170 | FUN_0034b170 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
-| 1706 | 0x352030 | FUN_00352030 | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 0014ac80 | todo |  |
-| 1707 | 0x352150 | FUN_00352150 | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 0014ac80 | todo |  |
-| 1708 | 0x356800 | FUN_00356800 | 192 | rest | calls1 | 003114d0 | todo |  |
-| 1709 | 0x12ec30 | FUN_0012ec30 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
-| 1710 | 0x12ed00 | FUN_0012ed00 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
-| 1711 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | todo |  |
-| 1712 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | todo |  |
-| 1713 | 0x148600 | FUN_00148600 | 208 | rest | calls2,fpu | 00143850 rand_unitFloat | todo |  |
-| 1714 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
-| 1715 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | todo |  |
-| 1716 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | todo |  |
-| 1717 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | todo |  |
-| 1718 | 0x14d830 | FUN_0014d830 | 208 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1719 | 0x14dab0 | FUN_0014dab0 | 208 | rest | calls1 | 0014d580 | todo |  |
-| 1720 | 0x14db80 | FUN_0014db80 | 208 | rest | calls2 | 0014d2a0 0014d580 | todo |  |
-| 1721 | 0x14e180 | FUN_0014e180 | 208 | rest | calls5 | 00155ca0 001b9370 001ba088 001ba138 001bb010 | todo |  |
-| 1722 | 0x154800 | FUN_00154800 | 208 | rest | calls2 | 0019fdd0 001a0430 | todo |  |
-| 1723 | 0x15c6f0 | FUN_0015c6f0 | 208 | rest | calls3 | 0015f0a0 00164a20 00164b80 | todo |  |
-| 1724 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | todo |  |
-| 1725 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | todo |  |
-| 1726 | 0x161d40 | FUN_00161d40 | 208 | rest | calls1 | 001a0580 | todo |  |
-| 1727 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | todo |  |
-| 1728 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | todo |  |
-| 1729 | 0x176690 | FUN_00176690 | 208 | rest | calls5 | 00155ca0 001770d0 00178560 0017a590 0017a650 | todo |  |
-| 1730 | 0x177f70 | FUN_00177f70 | 208 | rest | calls6,rodata3 | task_create 00163d40 001769b0 00176ab0 00177750 00198380 | todo |  |
-| 1731 | 0x1788c0 | FUN_001788c0 | 208 | rest | calls2,fpu | 00178670 00178730 | todo |  |
-| 1732 | 0x17a8f0 | FUN_0017a8f0 | 208 | rest | calls2,rodata1 | task_create 0019f590 | todo |  |
-| 1733 | 0x17b580 | FUN_0017b580 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
-| 1734 | 0x17bbd0 | FUN_0017bbd0 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
-| 1735 | 0x17be50 | FUN_0017be50 | 208 | rest | calls5 | 0014e350 00155dc0 00178460 0017a3d0 0017a5d0 | todo |  |
-| 1736 | 0x185330 | FUN_00185330 | 208 | rest | calls2 | 00185400 00185420 | todo |  |
-| 1737 | 0x186d40 | FUN_00186d40 | 208 | rest | calls5 | 001681e0 0016abf0 00185fb0 00186e70 00189fe0 | todo |  |
-| 1738 | 0x18c120 | FUN_0018c120 | 208 | rest | calls1,fpu | 0018e020 | todo |  |
-| 1739 | 0x195ca0 | FUN_00195ca0 | 208 | rest | calls1 | 00164b90 | todo |  |
-| 1740 | 0x196170 | FUN_00196170 | 208 | rest | calls1 | 00164b90 | todo |  |
-| 1741 | 0x19ca50 | FUN_0019ca50 | 208 | rest | calls2 | side_getMemberM01 0018da90 | todo |  |
-| 1742 | 0x19eb30 | FUN_0019eb30 | 208 | rest | calls3 | 0019eda0 0019ee70 001a0be0 | todo |  |
-| 1743 | 0x19eda0 | FUN_0019eda0 | 208 | rest | calls1 | 0017c330 | todo |  |
-| 1744 | 0x1a1380 | FUN_001a1380 | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | todo |  |
-| 1745 | 0x1a1450 | FUN_001a1450 | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | todo |  |
-| 1746 | 0x1a3c40 | FUN_001a3c40 | 208 | rest | calls8,rodata2 | 0010cc90 0010cca0 0010fec8 00114a18 0011c860 001284a8 0021ed | todo |  |
-| 1747 | 0x204b10 | FUN_00204b10 | 208 | rest | calls2 | 0012a0f8 002049c0 | todo |  |
-| 1748 | 0x2097a0 | FUN_002097a0 | 208 | rest | calls3 | 00209730 0020a3c0 0020a400 | todo |  |
-| 1749 | 0x20b8e0 | FUN_0020b8e0 | 208 | rest | calls1 | 0020b020 | todo |  |
-| 1750 | 0x20df80 | FUN_0020df80 | 208 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1751 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | todo |  |
-| 1752 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | todo |  |
-| 1753 | 0x307b90 | FUN_00307b90 | 208 | rest | calls2 | 00103a48 00103cc0 | todo |  |
-| 1754 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | todo |  |
-| 1755 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | todo |  |
-| 1756 | 0x32ae70 | FUN_0032ae70 | 208 | rest | calls2 | 00153260 0032a850 | todo |  |
-| 1757 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
-| 1758 | 0x32d0a0 | FUN_0032d0a0 | 208 | rest | calls4 | 00197ff0 00198080 001982c0 0032c890 | todo |  |
-| 1759 | 0x330220 | FUN_00330220 | 208 | rest | calls3 | 00155ca0 003300b0 00330180 | todo |  |
-| 1760 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | todo |  |
-| 1761 | 0x33e330 | FUN_0033e330 | 208 | rest | calls1,rodata1 | task_create | todo |  |
-| 1762 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | todo |  |
-| 1763 | 0x341720 | FUN_00341720 | 208 | rest | calls2,rodata5 | 001297c8 001a3f30 | todo |  |
-| 1764 | 0x345970 | FUN_00345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 002099 | todo |  |
-| 1765 | 0x345f70 | FUN_00345f70 | 208 | rest | calls5,rodata1 | 002099d0 00221660 00345d70 00345df0 00346c60 | todo |  |
-| 1766 | 0x3462c0 | FUN_003462c0 | 208 | rest | calls7 | 0014e3f0 001a3420 002099d0 00221740 00221a58 003463d0 003464 | todo |  |
-| 1767 | 0x34a7d0 | FUN_0034a7d0 | 208 | rest | calls1 | 003429b0 | todo |  |
-| 1768 | 0x34abe0 | FUN_0034abe0 | 208 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 0034acb0 | todo |  |
-| 1769 | 0x34b230 | FUN_0034b230 | 208 | rest | calls4,rodata7 | 0020a460 0020e310 0020e500 0020e910 | todo |  |
-| 1770 | 0x34e1e0 | FUN_0034e1e0 | 208 | rest | calls1,rodata3 | 0020e230 | todo |  |
-| 1771 | 0x351bb0 | FUN_00351bb0 | 208 | rest | calls5 | 001272d8 00128ee0 002099d0 002eda40 00346c60 | todo |  |
-| 1772 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | todo |  |
-| 1773 | 0x1475c0 | FUN_001475c0 | 224 | rest | calls2 | 00143850 001438c0 | todo |  |
-| 1774 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | todo |  |
-| 1775 | 0x152e00 | FUN_00152e00 | 224 | rest | calls1,fpu | 00152ae0 | todo |  |
-| 1776 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | todo |  |
-| 1777 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | todo |  |
-| 1778 | 0x1548d0 | FUN_001548d0 | 224 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
-| 1779 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | todo |  |
-| 1780 | 0x168e60 | FUN_00168e60 | 224 | rest | calls8 | 00168f40 001690a0 00169210 001692f0 00169440 00169590 001696 | todo |  |
-| 1781 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 1782 | 0x170150 | FUN_00170150 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 1783 | 0x170890 | FUN_00170890 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 1784 | 0x177e30 | FUN_00177e30 | 224 | rest | calls1 | 001a5270 | todo |  |
-| 1785 | 0x178090 | FUN_00178090 | 224 | rest | calls2 | 001769b0 0019f300 | todo |  |
-| 1786 | 0x17b9c0 | FUN_0017b9c0 | 224 | rest | calls6 | 0014e350 00155a10 scene_change 00178460 0017a400 0017a5d0 | todo |  |
-| 1787 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | todo |  |
-| 1788 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | todo |  |
-| 1789 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | todo |  |
-| 1790 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | todo |  |
-| 1791 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | todo |  |
-| 1792 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | todo |  |
-| 1793 | 0x19ecc0 | FUN_0019ecc0 | 224 | rest | calls1 | 0017c410 | todo |  |
-| 1794 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | todo |  |
-| 1795 | 0x20b9b0 | FUN_0020b9b0 | 224 | rest | calls1 | 0020b020 | todo |  |
-| 1796 | 0x20cd00 | FUN_0020cd00 | 224 | rest | calls2 | 0020cb50 0020cc40 | todo |  |
-| 1797 | 0x20e230 | FUN_0020e230 | 224 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1798 | 0x20eaa0 | FUN_0020eaa0 | 224 | rest | calls1 | 0020e990 | todo |  |
-| 1799 | 0x302330 | FUN_00302330 | 224 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
-| 1800 | 0x3088a0 | FUN_003088a0 | 224 | rest | calls3 | 00307a00 003087c0 list_getLast | todo |  |
-| 1801 | 0x309630 | FUN_00309630 | 224 | rest | calls23 | 00307a90 00307b90 00307c60 00307f20 00307fc0 003080a0 003081 | todo |  |
-| 1802 | 0x312930 | FUN_00312930 | 224 | rest | calls7,rodata1 | 00101150 001014c8 001017f0 0010cee0 001a3db0 001a4b80 pool_f | todo |  |
-| 1803 | 0x312b40 | FUN_00312b40 | 224 | rest | calls1,fpu | 00127120 | todo |  |
-| 1804 | 0x3235f0 | FUN_003235f0 | 224 | rest | calls1 | 00321f90 | todo |  |
-| 1805 | 0x3282b0 | FUN_003282b0 | 224 | rest | calls1 | 003239e0 | todo |  |
-| 1806 | 0x32c610 | FUN_0032c610 | 224 | rest | calls2 | 0018a040 0032a850 | todo |  |
-| 1807 | 0x33a510 | FUN_0033a510 | 224 | rest | calls11 | 0014d1f0 00155a10 00156380 001a0430 001a0910 001a4b00 003059 | todo |  |
-| 1808 | 0x3437a0 | FUN_003437a0 | 224 | rest | calls3 | 001272d8 00129f70 0020fe58 | todo |  |
-| 1809 | 0x346460 | FUN_00346460 | 224 | rest | calls6 | 00156350 001a39a0 002099d0 00221740 00221a58 00224050 | todo |  |
-| 1810 | 0x347410 | FUN_00347410 | 224 | rest | calls6 | 00127120 002099e0 0020d6c0 00300f30 00343080 00343460 | todo |  |
-| 1811 | 0x349f60 | FUN_00349f60 | 224 | rest | calls3 | 00127120 002099d0 0034a040 | todo |  |
-| 1812 | 0x34a1c0 | FUN_0034a1c0 | 224 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034a0b0 | todo |  |
-| 1813 | 0x350c30 | FUN_00350c30 | 224 | rest | calls6,rodata1 | 0010f948 001272d8 0019f180 002ed2f0 00346c60 00350360 | todo |  |
-| 1814 | 0x140b10 | FUN_00140b10 | 240 | rest | calls2 | 0013e440 00140f50 | todo |  |
-| 1815 | 0x14e250 | FUN_0014e250 | 240 | rest | calls3,rodata1 | task_create 00155ca0 0019f6b0 | todo |  |
-| 1816 | 0x15c600 | FUN_0015c600 | 240 | rest | calls4 | 00156520 00156590 00164a20 00164b80 | todo |  |
-| 1817 | 0x161f40 | FUN_00161f40 | 240 | rest | calls1 | 00161e80 | todo |  |
-| 1818 | 0x162940 | FUN_00162940 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
-| 1819 | 0x162b30 | FUN_00162b30 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
-| 1820 | 0x1631a0 | FUN_001631a0 | 240 | rest | calls2 | 0012f9c0 00163290 | todo |  |
-| 1821 | 0x163500 | FUN_00163500 | 240 | rest | calls4,fpu | 00173b90 00189cd0 0018da90 003036f0 | todo |  |
-| 1822 | 0x16a220 | FUN_0016a220 | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | todo |  |
-| 1823 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1824 | 0x176cb0 | FUN_00176cb0 | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | todo |  |
-| 1825 | 0x178470 | FUN_00178470 | 240 | rest | calls1,rodata4 | 00176a50 | todo |  |
-| 1826 | 0x186570 | FUN_00186570 | 240 | rest | calls7 | 00149df0 0016abf0 00181ac0 00185fb0 00186b00 00186e70 00189f | todo |  |
-| 1827 | 0x189cd0 | FUN_00189cd0 | 240 | rest | calls15 | 0012e8c0 0012e8f0 0013b890 00141a70 0015c5c0 0015ed70 00160f | todo |  |
-| 1828 | 0x18f4b0 | FUN_0018f4b0 | 240 | rest | calls4 | 00197f80 00197ff0 00198080 00198140 | todo |  |
-| 1829 | 0x18f790 | FUN_0018f790 | 240 | rest | calls4 | 0018f460 003036d0 003221b0 0032c8b0 | todo |  |
-| 1830 | 0x194c00 | FUN_00194c00 | 240 | rest | calls3 | 00194cf0 00194e10 00196410 | todo |  |
-| 1831 | 0x195770 | FUN_00195770 | 240 | rest | calls1 | 00164b90 | todo |  |
-| 1832 | 0x195860 | FUN_00195860 | 240 | rest | calls1 | 00164b90 | todo |  |
-| 1833 | 0x1a4a10 | FUN_001a4a10 | 240 | rest | calls1 | 00127120 | todo |  |
-| 1834 | 0x20ba90 | FUN_0020ba90 | 240 | rest | calls1 | 0020a6f0 | todo |  |
-| 1835 | 0x20cb50 | FUN_0020cb50 | 240 | rest | calls3 | 00102810 0010cee0 0020c760 | todo |  |
-| 1836 | 0x20e050 | FUN_0020e050 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1837 | 0x20e140 | FUN_0020e140 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1838 | 0x20e820 | FUN_0020e820 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1839 | 0x303a30 | FUN_00303a30 | 240 | rest | calls3,fpu | fptodp math_fabsf 00314430 | todo |  |
-| 1840 | 0x30a910 | FUN_0030a910 | 240 | rest | calls4 | 00309ec0 0030a190 0030a2b0 0030a3f0 | todo |  |
-| 1841 | 0x323890 | FUN_00323890 | 240 | rest | calls5,rodata1 | task_create 00321fe0 00322ae0 00323540 00327ca0 | todo |  |
-| 1842 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | todo |  |
-| 1843 | 0x32ace0 | FUN_0032ace0 | 240 | rest | calls1 | 001559f0 | todo |  |
-| 1844 | 0x32bd60 | FUN_0032bd60 | 240 | rest | calls2,fpu | 0019f230 0032a850 | todo |  |
-| 1845 | 0x3365e0 | FUN_003365e0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
-| 1846 | 0x3366d0 | FUN_003366d0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
-| 1847 | 0x33a9b0 | FUN_0033a9b0 | 240 | rest | calls1 | 00189e50 | todo |  |
-| 1848 | 0x33ba50 | FUN_0033ba50 | 240 | rest | calls4 | 00155ca0 scene_change 003059e0 0033c3d0 | todo |  |
-| 1849 | 0x33dfc0 | FUN_0033dfc0 | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | todo |  |
-| 1850 | 0x342680 | FUN_00342680 | 240 | rest | calls7,rodata1 | 00155a10 task_create 00156280 001a4b00 00301ae0 0032c7d0 003 | todo |  |
-| 1851 | 0x346f20 | FUN_00346f20 | 240 | rest | calls6,rodata1 | 002099d0 0020f2a8 0020f2d8 00345d70 00346c60 00346f20 | todo |  |
-| 1852 | 0x347550 | FUN_00347550 | 240 | rest | calls6 | 00127120 002099e0 0020d6c0 00300f30 00343080 00343460 | todo |  |
-| 1853 | 0x3476e0 | FUN_003476e0 | 240 | rest | calls1,rodata1 | 0020da70 | todo |  |
-| 1854 | 0x348250 | FUN_00348250 | 240 | rest | calls6 | 00127120 001272d8 00129f70 0020d6c0 0020fe58 00347260 | todo |  |
-| 1855 | 0x34f620 | FUN_0034f620 | 240 | rest | calls7,rodata1 | 0010f948 001272d8 0014e3f0 001a3420 002099d0 0020fe58 003472 | todo |  |
-| 1856 | 0x351420 | FUN_00351420 | 240 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |
-| 1857 | 0x3581e0 | FUN_003581e0 | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce 00342940 | todo |  |
-| 1858 | 0x13db70 | FUN_0013db70 | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | todo |  |
-| 1859 | 0x13e340 | FUN_0013e340 | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | todo |  |
-| 1860 | 0x13ee70 | FUN_0013ee70 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1861 | 0x1443c0 | FUN_001443c0 | 256 | rest | calls1 | 00161f40 | todo |  |
-| 1862 | 0x148790 | FUN_00148790 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1863 | 0x148890 | FUN_00148890 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1864 | 0x148a60 | FUN_00148a60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
-| 1865 | 0x1491e0 | FUN_001491e0 | 256 | rest | calls3 | 00142270 00184bb0 0018a010 | todo |  |
-| 1866 | 0x1496e0 | FUN_001496e0 | 256 | rest | calls3 | 00143850 00189fe0 0018a010 | todo |  |
-| 1867 | 0x14b090 | FUN_0014b090 | 256 | rest | calls2,rodata3 | 001284a8 0014adf0 | todo |  |
-| 1868 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | todo |  |
-| 1869 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | todo |  |
-| 1870 | 0x154700 | FUN_00154700 | 256 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
-| 1871 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | todo |  |
-| 1872 | 0x155ca0 | FUN_00155ca0 | 256 | rest | calls3 | 00156040 00156140 001a0560 | todo |  |
-| 1873 | 0x156990 | FUN_00156990 | 256 | rest | calls3 | 001527b0 00156450 0031e7f0 | todo |  |
-| 1874 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
-| 1875 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | todo |  |
-| 1876 | 0x16a950 | FUN_0016a950 | 256 | rest | calls1,rodata1 | task_create | todo |  |
-| 1877 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1878 | 0x1739c0 | FUN_001739c0 | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | todo |  |
-| 1879 | 0x1754e0 | FUN_001754e0 | 256 | rest | calls2,fpu | 001788c0 001a0b80 | todo |  |
-| 1880 | 0x17a430 | FUN_0017a430 | 256 | rest | calls1 | 0014d080 | todo |  |
-| 1881 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | todo |  |
-| 1882 | 0x19acb0 | FUN_0019acb0 | 256 | rest | calls4 | 00197f80 0019f300 0019f540 pool_freeBlockCoalesce | todo |  |
-| 1883 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | todo |  |
-| 1884 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | todo |  |
-| 1885 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | todo |  |
-| 1886 | 0x2fef50 | FUN_002fef50 | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | todo |  |
-| 1887 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | todo |  |
-| 1888 | 0x328600 | FUN_00328600 | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | todo |  |
-| 1889 | 0x328b70 | FUN_00328b70 | 256 | rest | calls4,fpu,rodata1 | task_create 0015eaa0 0019c4d0 003234f0 | todo |  |
-| 1890 | 0x32bf10 | FUN_0032bf10 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1891 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
-| 1892 | 0x32c1e0 | FUN_0032c1e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
-| 1893 | 0x32c2e0 | FUN_0032c2e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
-| 1894 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
-| 1895 | 0x33a290 | FUN_0033a290 | 256 | rest | calls15 | 0014cc60 0014d1f0 00155a10 00156350 001a0430 001a0b80 001a1c | todo |  |
-| 1896 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | todo |  |
-| 1897 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | todo |  |
-| 1898 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 002099e0 | todo |  |
-| 1899 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
-| 1900 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | todo |  |
-| 1901 | 0x357dc0 | FUN_00357dc0 | 256 | rest | calls1 | 003114d0 | todo |  |
-| 1902 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1903 | 0x13f8a0 | FUN_0013f8a0 | 272 | rest | calls2 | 0013d510 0013f6e0 | todo |  |
-| 1904 | 0x143740 | FUN_00143740 | 272 | rest | calls1,fpu | 00189f60 | todo |  |
-| 1905 | 0x162c20 | FUN_00162c20 | 272 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
-| 1906 | 0x163940 | FUN_00163940 | 272 | rest | calls6 | 00149df0 scene_change 001635f0 0016af30 00189fe0 0018b4f0 | todo |  |
-| 1907 | 0x166560 | FUN_00166560 | 272 | rest | calls4 | 00164c60 001667f0 00166ba0 0018ade0 | todo |  |
-| 1908 | 0x16cda0 | FUN_0016cda0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1909 | 0x16ceb0 | FUN_0016ceb0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1910 | 0x16d0e0 | FUN_0016d0e0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1911 | 0x16d670 | FUN_0016d670 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1912 | 0x16d780 | FUN_0016d780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1913 | 0x16d9b0 | FUN_0016d9b0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1914 | 0x16eaf0 | FUN_0016eaf0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 1915 | 0x16f9b0 | FUN_0016f9b0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 1916 | 0x16ff20 | FUN_0016ff20 | 272 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 1917 | 0x170780 | FUN_00170780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1918 | 0x176ae0 | FUN_00176ae0 | 272 | rest | calls2 | 0019f5a0 001a5270 | todo |  |
-| 1919 | 0x17b180 | FUN_0017b180 | 272 | rest | calls8 | 0014cc60 0014e350 scene_change 00155dc0 00178460 0017a400 00 | todo |  |
-| 1920 | 0x17b3d0 | FUN_0017b3d0 | 272 | rest | calls8 | 0014cc60 0014e350 scene_change 00155dc0 00178460 0017a400 00 | todo |  |
-| 1921 | 0x195e30 | FUN_00195e30 | 272 | rest | calls1 | 00164b90 | todo |  |
-| 1922 | 0x196300 | FUN_00196300 | 272 | rest | calls1 | 00164b90 | todo |  |
-| 1923 | 0x197be0 | FUN_00197be0 | 272 | rest | calls2 | 00197cf0 00197e00 | todo |  |
-| 1924 | 0x197cf0 | FUN_00197cf0 | 272 | rest | calls1 | 0018d800 | todo |  |
-| 1925 | 0x19bf50 | FUN_0019bf50 | 272 | rest | calls5 | 00197ff0 00198080 00198140 00199510 pool_freeBlockCoalesce | todo |  |
-| 1926 | 0x1a0f90 | FUN_001a0f90 | 272 | rest | calls5 | 00100cd8 00101150 001020a0 00102280 0010cee0 | todo |  |
-| 1927 | 0x2066a0 | FUN_002066a0 | 272 | rest | calls5 | 00204440 00204480 00204b00 00204b10 00204be0 | todo |  |
-| 1928 | 0x208290 | FUN_00208290 | 272 | rest | calls6,rodata3 | 00155a10 task_create 00156380 001a4610 001a4950 002083a0 | todo |  |
-| 1929 | 0x208660 | FUN_00208660 | 272 | rest | calls5,rodata4 | task_create 00156380 00203940 00203ea0 002041a0 | todo |  |
-| 1930 | 0x20a220 | FUN_0020a220 | 272 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
-| 1931 | 0x20b7d0 | FUN_0020b7d0 | 272 | rest | calls1 | 0020a6f0 | todo |  |
-| 1932 | 0x20c440 | FUN_0020c440 | 272 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
-| 1933 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
-| 1934 | 0x30a510 | FUN_0030a510 | 272 | rest | calls1 | 0030a510 | todo |  |
-| 1935 | 0x30a620 | FUN_0030a620 | 272 | rest | calls2 | 0030a510 0030a620 | todo |  |
-| 1936 | 0x312490 | FUN_00312490 | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | todo |  |
-| 1937 | 0x31f1f0 | FUN_0031f1f0 | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 00155a10 00156350 00163c | todo |  |
-| 1938 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | 0014cc60 0014e350 scene_change 00155dc0 00178460 0017a400 00 | todo |  |
-| 1939 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | 0014cc60 0014e350 scene_change 00155dc0 00178460 0017a3d0 00 | todo |  |
-| 1940 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | todo |  |
-| 1941 | 0x339930 | FUN_00339930 | 272 | rest | calls1 | 0033ba10 | todo |  |
-| 1942 | 0x347ea0 | FUN_00347ea0 | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 001a3420 002099d0 0020fe58 003472 | todo |  |
-| 1943 | 0x34b420 | FUN_0034b420 | 272 | rest | calls4 | 0014e3f0 001a3420 00342af0 00343580 | todo |  |
-| 1944 | 0x350250 | FUN_00350250 | 272 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
-| 1945 | 0x350360 | FUN_00350360 | 272 | rest | calls11 | 00154700 00155780 00155a10 001a4b00 002099d0 00301890 00301a | todo |  |
-| 1946 | 0x3515d0 | FUN_003515d0 | 272 | rest | calls3 | 002099d0 00350d80 00351510 | todo |  |
-| 1947 | 0x355c40 | FUN_00355c40 | 272 | rest | calls1 | 0018a040 | todo |  |
-| 1948 | 0x358030 | FUN_00358030 | 272 | rest | calls6,rodata2 | 001297c8 00155a10 task_create scene_change 001a3db0 001a4b80 | todo |  |
-| 1949 | 0x13cfa0 | FUN_0013cfa0 | 288 | rest | calls2 | 0013e7f0 00140740 | todo |  |
-| 1950 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | 00189f60 | todo |  |
-| 1951 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | 00189f60 | todo |  |
-| 1952 | 0x166c40 | FUN_00166c40 | 288 | rest | calls3 | 00171ab0 00171ff0 001735d0 | todo |  |
-| 1953 | 0x16cfc0 | FUN_0016cfc0 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
-| 1954 | 0x16d1f0 | FUN_0016d1f0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1955 | 0x16d310 | FUN_0016d310 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1956 | 0x16d430 | FUN_0016d430 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
-| 1957 | 0x16d550 | FUN_0016d550 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1958 | 0x16d890 | FUN_0016d890 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
-| 1959 | 0x16dac0 | FUN_0016dac0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1960 | 0x16dbe0 | FUN_0016dbe0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1961 | 0x16dd00 | FUN_0016dd00 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
-| 1962 | 0x16de20 | FUN_0016de20 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1963 | 0x16efa0 | FUN_0016efa0 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 1964 | 0x16fc90 | FUN_0016fc90 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 1965 | 0x170030 | FUN_00170030 | 288 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
-| 1966 | 0x170230 | FUN_00170230 | 288 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 1967 | 0x170480 | FUN_00170480 | 288 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
-| 1968 | 0x177cc0 | FUN_00177cc0 | 288 | rest | calls2 | 0019f350 0019f360 | todo |  |
-| 1969 | 0x186450 | FUN_00186450 | 288 | rest | calls7 | 00149df0 001601a0 0016abf0 00181ac0 00185fb0 00186e70 00189f | todo |  |
-| 1970 | 0x18a7a0 | FUN_0018a7a0 | 288 | rest | calls1 | 0018a630 | todo |  |
-| 1971 | 0x194ae0 | FUN_00194ae0 | 288 | rest | calls2 | 00194c00 001970d0 | todo |  |
-| 1972 | 0x195950 | FUN_00195950 | 288 | rest | calls1 | 00164b90 | todo |  |
-| 1973 | 0x1a2d00 | FUN_001a2d00 | 288 | rest | calls1 | 001a21d0 | todo |  |
-| 1974 | 0x1a4c80 | FUN_001a4c80 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
-| 1975 | 0x1a5270 | FUN_001a5270 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
-| 1976 | 0x209b70 | FUN_00209b70 | 288 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
-| 1977 | 0x30a190 | FUN_0030a190 | 288 | rest | calls6 | 00102810 00103418 0010cee0 00309770 00309ca0 00309dc0 | todo |  |
-| 1978 | 0x30a3f0 | FUN_0030a3f0 | 288 | rest | calls6 | 00102810 00103418 0010cee0 00309770 00309ca0 00309e20 | todo |  |
-| 1979 | 0x311ae0 | FUN_00311ae0 | 288 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
-| 1980 | 0x328a50 | FUN_00328a50 | 288 | rest | calls1 | 0014e3f0 | todo |  |
-| 1981 | 0x336af0 | FUN_00336af0 | 288 | rest | calls1 | 0014e3f0 | todo |  |
-| 1982 | 0x345570 | FUN_00345570 | 288 | rest | calls4,rodata1 | 00127120 00129e28 00156350 002099d0 | todo |  |
-| 1983 | 0x345850 | FUN_00345850 | 288 | rest | calls8 | 0011ed18 0011ee38 0014e3f0 00156350 001a3420 001a48c0 002099 | todo |  |
-| 1984 | 0x345e50 | FUN_00345e50 | 288 | rest | calls8 | 001a39a0 002215d8 00221af0 00224ae8 00345d70 00345db0 00345d | todo |  |
-| 1985 | 0x34af70 | FUN_0034af70 | 288 | rest | calls5 | 00127120 0014e3f0 001a3420 002099d0 002099e0 | todo |  |
-| 1986 | 0x352dc0 | FUN_00352dc0 | 288 | rest | calls4,rodata4 | 00155ca0 00302ae0 00302b40 00302c50 | todo |  |
-| 1987 | 0x137fc0 | FUN_00137fc0 | 304 | rest | calls1 | 00323890 | todo |  |
-| 1988 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | todo |  |
-| 1989 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | todo |  |
-| 1990 | 0x144f10 | FUN_00144f10 | 304 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 1991 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 001438c0 | todo |  |
-| 1992 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | todo |  |
-| 1993 | 0x163a50 | FUN_00163a50 | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | todo |  |
-| 1994 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
-| 1995 | 0x16ec00 | FUN_0016ec00 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
-| 1996 | 0x16f3d0 | FUN_0016f3d0 | 304 | rest | calls6 | 00141b90 0015d790 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 1997 | 0x16f500 | FUN_0016f500 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1998 | 0x16fac0 | FUN_0016fac0 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 1999 | 0x170350 | FUN_00170350 | 304 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
-| 2000 | 0x170650 | FUN_00170650 | 304 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
-| 2001 | 0x1860f0 | FUN_001860f0 | 304 | rest | calls8 | 0016abf0 00185fb0 00186e70 00189f20 0018ade0 0018afa0 side_g | todo |  |
-| 2002 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | todo |  |
-| 2003 | 0x18a8c0 | FUN_0018a8c0 | 304 | rest | calls1 | 0018a630 | todo |  |
-| 2004 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | todo |  |
-| 2005 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | todo |  |
-| 2006 | 0x18f2b0 | FUN_0018f2b0 | 304 | rest | calls2 | 0018f420 00197f80 | todo |  |
-| 2007 | 0x1a4610 | FUN_001a4610 | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | todo |  |
-| 2008 | 0x204890 | FUN_00204890 | 304 | rest | calls2 | 00204480 00204510 | todo |  |
-| 2009 | 0x300270 | FUN_00300270 | 304 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe1b0 | todo |  |
-| 2010 | 0x3020a0 | FUN_003020a0 | 304 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
-| 2011 | 0x3076d0 | FUN_003076d0 | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 00307390 00307610 003076 | todo |  |
-| 2012 | 0x308270 | FUN_00308270 | 304 | rest | calls1 | 001272d8 | todo |  |
-| 2013 | 0x30a7e0 | FUN_0030a7e0 | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | todo |  |
-| 2014 | 0x30d500 | FUN_0030d500 | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | todo |  |
-| 2015 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | todo |  |
-| 2016 | 0x328920 | FUN_00328920 | 304 | rest | calls1,fpu | 00328240 | todo |  |
-| 2017 | 0x347260 | FUN_00347260 | 304 | rest | calls7,rodata1 | 001272d8 00129f70 00156350 0020fe58 002110c0 0021e2a8 003472 | todo |  |
-| 2018 | 0x348830 | FUN_00348830 | 304 | rest | calls4 | 00129f70 002099e0 00343080 00343460 | todo |  |
-| 2019 | 0x355ed0 | FUN_00355ed0 | 304 | rest | calls1 | 0018a040 | todo |  |
-| 2020 | 0x13b5e0 | FUN_0013b5e0 | 320 | rest | calls6 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | todo |  |
-| 2021 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | todo |  |
-| 2022 | 0x148b60 | FUN_00148b60 | 320 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
-| 2023 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | todo |  |
-| 2024 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | todo |  |
-| 2025 | 0x156c10 | FUN_00156c10 | 320 | rest | calls1 | 00156a90 | todo |  |
-| 2026 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2027 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2028 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2029 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2030 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
-| 2031 | 0x176760 | FUN_00176760 | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | todo |  |
-| 2032 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | todo |  |
-| 2033 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | todo |  |
-| 2034 | 0x1a1ab0 | FUN_001a1ab0 | 320 | rest | calls2 | 001a1bf0 001a2ca0 | todo |  |
-| 2035 | 0x2049c0 | FUN_002049c0 | 320 | rest | calls1 | 00204b00 | todo |  |
-| 2036 | 0x204be0 | FUN_00204be0 | 320 | rest | calls3 | 0012a0f8 00204480 002049c0 | todo |  |
-| 2037 | 0x205510 | FUN_00205510 | 320 | rest | calls4 | 00203960 00203ba0 00205250 00342b80 | todo |  |
-| 2038 | 0x2fde60 | FUN_002fde60 | 320 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
-| 2039 | 0x301890 | FUN_00301890 | 320 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
-| 2040 | 0x30a2b0 | FUN_0030a2b0 | 320 | rest | calls7 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309e | todo |  |
-| 2041 | 0x30aa00 | FUN_0030aa00 | 320 | rest | calls5 | 0030a620 clearTable_1d34520 0030a780 0030a7e0 0030a910 | todo |  |
-| 2042 | 0x31ef60 | FUN_0031ef60 | 320 | rest | calls2 | 0012e610 0031ea20 | todo |  |
-| 2043 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | todo |  |
-| 2044 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | todo |  |
-| 2045 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | todo |  |
-| 2046 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
-| 2047 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | todo |  |
-| 2048 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | todo |  |
-| 2049 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | todo |  |
-| 2050 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | todo |  |
-| 2051 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | todo |  |
-| 2052 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | todo |  |
-| 2053 | 0x156a90 | FUN_00156a90 | 336 | rest | calls4 | 0018ade0 side_setH12 0018ae50 0018aea0 | todo |  |
-| 2054 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | todo |  |
-| 2055 | 0x1586b0 | FUN_001586b0 | 336 | rest | calls4 | 0014e3f0 00164b80 00189fe0 0018a010 | todo |  |
-| 2056 | 0x1637f0 | FUN_001637f0 | 336 | rest | calls9 | 001421f0 00149df0 scene_change 001635f0 00163630 0016af30 00 | todo |  |
-| 2057 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | todo |  |
-| 2058 | 0x1692f0 | FUN_001692f0 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 2059 | 0x169440 | FUN_00169440 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 2060 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 2061 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 2062 | 0x173650 | FUN_00173650 | 336 | rest | calls1 | 001717c0 | todo |  |
-| 2063 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | todo |  |
-| 2064 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | todo |  |
-| 2065 | 0x19c5d0 | FUN_0019c5d0 | 336 | rest | calls2 | array_setS16 00161f40 | todo |  |
-| 2066 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 2067 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
-| 2068 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | todo |  |
-| 2069 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | todo |  |
-| 2070 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp 00122918 001229d8 dpdiv dptofp | todo |  |
-| 2071 | 0x3066e0 | FUN_003066e0 | 336 | rest | calls7,rodata1 | 0014e3f0 001a3420 00302ea0 003059e0 00336a10 003397f0 00339f | todo |  |
-| 2072 | 0x309770 | FUN_00309770 | 336 | rest | calls3 | 00101150 001017f0 0010cee0 | todo |  |
-| 2073 | 0x31f0a0 | FUN_0031f0a0 | 336 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
-| 2074 | 0x31f4c0 | FUN_0031f4c0 | 336 | rest | calls2,fpu | 00303480 00303600 | todo |  |
-| 2075 | 0x31f9f0 | FUN_0031f9f0 | 336 | rest | calls1 | side_getMemberField10 | todo |  |
-| 2076 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2077 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | 0014cc60 0014e3f0 task_create 00155ca0 scene_change 001a3420 | todo |  |
-| 2078 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | todo |  |
-| 2079 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | todo |  |
-| 2080 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change 001a0cc0 | todo |  |
-| 2081 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | todo |  |
-| 2082 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2083 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2084 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | todo |  |
-| 2085 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | todo |  |
-| 2086 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | todo |  |
-| 2087 | 0x16a750 | FUN_0016a750 | 352 | rest | calls2,fpu | 003128d0 00312900 | todo |  |
-| 2088 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | todo |  |
-| 2089 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | todo |  |
-| 2090 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | 0018a2f0 0018ba10 | todo |  |
-| 2091 | 0x18e020 | FUN_0018e020 | 352 | rest | calls1,rodata1 | 0018de30 | todo |  |
-| 2092 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | todo |  |
-| 2093 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | todo |  |
-| 2094 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | todo |  |
-| 2095 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
-| 2096 | 0x2ff050 | FUN_002ff050 | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | todo |  |
-| 2097 | 0x2fff90 | FUN_002fff90 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | todo |  |
-| 2098 | 0x300490 | FUN_00300490 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | todo |  |
-| 2099 | 0x3090f0 | FUN_003090f0 | 352 | rest | calls1 | 003087c0 | todo |  |
-| 2100 | 0x3098c0 | FUN_003098c0 | 352 | rest | calls3 | 00101150 001017f0 0010cee0 | todo |  |
-| 2101 | 0x32ca40 | FUN_0032ca40 | 352 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4b80 pool_freeBl | todo |  |
-| 2102 | 0x334170 | FUN_00334170 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
-| 2103 | 0x334e00 | FUN_00334e00 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
-| 2104 | 0x339d30 | FUN_00339d30 | 352 | rest | calls2,rodata4 | 00302ae0 003396f0 | todo |  |
-| 2105 | 0x346590 | FUN_00346590 | 352 | rest | calls8,rodata1 | 0010f948 00156350 001a39a0 001a48c0 002099d0 002099e0 00221a | todo |  |
-| 2106 | 0x13b720 | FUN_0013b720 | 368 | rest | calls6,rodata1 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | todo |  |
-| 2107 | 0x143aa0 | FUN_00143aa0 | 368 | rest | calls1,fpu | 00142520 | todo |  |
-| 2108 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | todo |  |
-| 2109 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | todo |  |
-| 2110 | 0x146130 | FUN_00146130 | 368 | rest | calls2,fpu | 00142270 00142d80 | todo |  |
-| 2111 | 0x148170 | FUN_00148170 | 368 | rest | calls2 | 00143850 001438c0 | todo |  |
-| 2112 | 0x14b730 | FUN_0014b730 | 368 | rest | calls3,rodata3 | 001284a8 0014acb0 0014ad20 | todo |  |
-| 2113 | 0x166eb0 | FUN_00166eb0 | 368 | rest | calls1 | 00171b30 | todo |  |
-| 2114 | 0x1690a0 | FUN_001690a0 | 368 | rest | calls7 | 00168420 001684e0 00168ce0 0016a000 00171ab0 001886c0 0018cc | todo |  |
-| 2115 | 0x1696e0 | FUN_001696e0 | 368 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
-| 2116 | 0x16b760 | FUN_0016b760 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
-| 2117 | 0x16e350 | FUN_0016e350 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
-| 2118 | 0x16e840 | FUN_0016e840 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
-| 2119 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
-| 2120 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
-| 2121 | 0x17d950 | FUN_0017d950 | 368 | rest | calls1 | scene_change | todo |  |
-| 2122 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | todo |  |
-| 2123 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | todo |  |
-| 2124 | 0x3212a0 | FUN_003212a0 | 368 | rest | calls5,rodata1 | 0012ec30 0014b540 0014b730 00163100 0018e810 | todo |  |
-| 2125 | 0x32aff0 | FUN_0032aff0 | 368 | rest | calls1 | 0032a850 | todo |  |
-| 2126 | 0x3480e0 | FUN_003480e0 | 368 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 00343700 | todo |  |
-| 2127 | 0x349a30 | FUN_00349a30 | 368 | rest | calls6,rodata1 | 0014e3f0 001a3420 002099d0 00342a40 00343580 00343700 | todo |  |
-| 2128 | 0x349d80 | FUN_00349d80 | 368 | rest | calls8 | 0014e3f0 001a3420 001a48c0 002099d0 002099e0 00343700 00349f | todo |  |
-| 2129 | 0x351a40 | FUN_00351a40 | 368 | rest | calls9,rodata5 | 0010f948 001a48a0 002099d0 0020d6c0 0020d850 002ec430 002edb | todo |  |
-| 2130 | 0x356ec0 | FUN_00356ec0 | 368 | rest | calls3 | array_setS16 0018a040 003114d0 | todo |  |
-| 2131 | 0x13b460 | FUN_0013b460 | 384 | rest | calls6,fpu | 00131e40 0014b240 0018a1c0 rand_unitFloat 00311270 00321410 | todo |  |
-| 2132 | 0x13d150 | FUN_0013d150 | 384 | rest | calls6,rodata1 | 0013d2d0 0013d360 0013db70 0013de30 0013e1d0 0013faf0 | todo |  |
-| 2133 | 0x140dd0 | FUN_00140dd0 | 384 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | todo |  |
-| 2134 | 0x140f50 | FUN_00140f50 | 384 | rest | calls4,rodata1 | 0013cc90 0013cd10 0013d4c0 0013e750 | todo |  |
-| 2135 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | 00189f60 003046e0 | todo |  |
-| 2136 | 0x158e30 | FUN_00158e30 | 384 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2137 | 0x162de0 | FUN_00162de0 | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | todo |  |
-| 2138 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | todo |  |
-| 2139 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | todo |  |
-| 2140 | 0x3000f0 | FUN_003000f0 | 384 | rest | calls7,rodata3 | 0011ed18 0011ee38 0011f028 001284a8 002099d0 002fe1b0 002fe2 | todo |  |
-| 2141 | 0x300f90 | FUN_00300f90 | 384 | rest | calls6 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 | todo |  |
-| 2142 | 0x32c490 | FUN_0032c490 | 384 | rest | calls2 | 0018a040 0032a850 | todo |  |
-| 2143 | 0x32cc50 | FUN_0032cc50 | 384 | rest | calls8,rodata1 | 0011b970 0011c3a8 0011c658 001284a8 scene_change 001a4270 00 | todo |  |
-| 2144 | 0x333180 | FUN_00333180 | 384 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
-| 2145 | 0x3363a0 | FUN_003363a0 | 384 | rest | calls4 | 00155ca0 00208290 00302c50 00302ea0 | todo |  |
-| 2146 | 0x349ba0 | FUN_00349ba0 | 384 | rest | calls4,rodata2 | 0014e3f0 001a3420 002099d0 00343580 | todo |  |
-| 2147 | 0x34a590 | FUN_0034a590 | 384 | rest | calls1 | 003429b0 | todo |  |
-| 2148 | 0x355d50 | FUN_00355d50 | 384 | rest | calls1 | 0018a040 | todo |  |
-| 2149 | 0x13bcf0 | FUN_0013bcf0 | 400 | rest | calls6 | 0013c670 0013c6f0 0013c750 0013c870 0013cfa0 0018a010 | todo |  |
-| 2150 | 0x143fe0 | FUN_00143fe0 | 400 | rest | calls1,fpu | 00142270 | todo |  |
-| 2151 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | todo |  |
-| 2152 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 001438c0 0018a010 | todo |  |
-| 2153 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2154 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 001a4b80 003225e0 0032c890 0032c8b0 | todo |  |
-| 2155 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
-| 2156 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
-| 2157 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | todo |  |
-| 2158 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
-| 2159 | 0x178730 | FUN_00178730 | 400 | rest | calls2,fpu | 0031a9d0 0031d590 | todo |  |
-| 2160 | 0x182840 | FUN_00182840 | 400 | rest | calls5 | 00141a70 0017e980 00182330 00189e50 0018b5a0 | todo |  |
-| 2161 | 0x186e70 | FUN_00186e70 | 400 | rest | calls6 | 0014a8f0 counters_clear 00187000 00187030 001879a0 0018b4f0 | todo |  |
-| 2162 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 00342ee0 | todo |  |
-| 2163 | 0x193ac0 | FUN_00193ac0 | 400 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
-| 2164 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | todo |  |
-| 2165 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
-| 2166 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | todo |  |
-| 2167 | 0x209d70 | FUN_00209d70 | 400 | rest | calls9,rodata4 | 00156350 001a47c0 001a48c0 002099d0 002099e0 00209cc0 0020eb | todo |  |
-| 2168 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | todo |  |
-| 2169 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | todo |  |
-| 2170 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | todo |  |
-| 2171 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | todo |  |
-| 2172 | 0x307870 | FUN_00307870 | 400 | rest | calls14,rodata1 | 00101058 001010b8 00101150 00102ab0 0010cee0 001284a8 scene_ | todo |  |
-| 2173 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 0014d1f0 00150940 00153830 0015c2 | todo |  |
-| 2174 | 0x32ba40 | FUN_0032ba40 | 400 | rest | calls2,fpu | 001438c0 0032a850 | todo |  |
-| 2175 | 0x32bbd0 | FUN_0032bbd0 | 400 | rest | calls2,fpu | 0019f230 0032aa30 | todo |  |
-| 2176 | 0x348960 | FUN_00348960 | 400 | rest | calls4,rodata2 | 0014e3f0 001a3420 00342a40 00343580 | todo |  |
-| 2177 | 0x348bb0 | FUN_00348bb0 | 400 | rest | calls6,rodata24 | 0020a460 0020e310 0020e4c0 0020e790 0020e800 0020e910 | todo |  |
-| 2178 | 0x34b530 | FUN_0034b530 | 400 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | todo |  |
-| 2179 | 0x34f3d0 | FUN_0034f3d0 | 400 | rest | calls4 | 002099d0 0020d6c0 00343080 0034a4e0 | todo |  |
-| 2180 | 0x356460 | FUN_00356460 | 400 | rest | calls1 | 003114d0 | todo |  |
-| 2181 | 0x3568c0 | FUN_003568c0 | 400 | rest | calls1 | 003114d0 | todo |  |
-| 2182 | 0x140750 | FUN_00140750 | 416 | rest | calls2,rodata1 | 0016a220 00171ab0 | todo |  |
-| 2183 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 0015ee10 0015eef0 0015ef80 001614a0 00161a | todo |  |
-| 2184 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2185 | 0x15cf70 | FUN_0015cf70 | 416 | rest | calls9,fpu | 00155ca0 0015cbe0 0015d110 0019f2d0 0019f2e0 0019f2f0 0019f4 | todo |  |
-| 2186 | 0x16aa50 | FUN_0016aa50 | 416 | rest | calls4,fpu | 00155ca0 00178990 00186e10 00312b40 | todo |  |
-| 2187 | 0x17e540 | FUN_0017e540 | 416 | rest | calls3 | 00171ab0 00171b30 0017d830 | todo |  |
-| 2188 | 0x17fed0 | FUN_0017fed0 | 416 | rest | calls7 | 0018a010 0018ade0 side_setH12 0018ae50 0018aea0 0018d800 003 | todo |  |
-| 2189 | 0x186ba0 | FUN_00186ba0 | 416 | rest | calls9 | 00149df0 001681e0 0016abf0 00181ac0 00185fb0 00186e70 00189f | todo |  |
-| 2190 | 0x1897f0 | FUN_001897f0 | 416 | rest | calls2,rodata1 | array_setS16 001899a0 | todo |  |
-| 2191 | 0x18f5f0 | FUN_0018f5f0 | 416 | rest | calls6 | 0018f460 00197ff0 003036a0 003036d0 003221b0 0032c8b0 | todo |  |
-| 2192 | 0x1a2f50 | FUN_001a2f50 | 416 | rest | calls1 | 0011da08 | todo |  |
-| 2193 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | todo |  |
-| 2194 | 0x1a4f20 | FUN_001a4f20 | 416 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
-| 2195 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | todo |  |
-| 2196 | 0x328700 | FUN_00328700 | 416 | rest | calls1,fpu | 00328240 | todo |  |
-| 2197 | 0x328f50 | FUN_00328f50 | 416 | rest | calls12 | 0014bc30 scene_change 0018e750 0018f420 0018f460 0018f4b0 00 | todo |  |
-| 2198 | 0x340e10 | FUN_00340e10 | 416 | rest | calls8 | 00301600 00301ae0 00302ae0 00302e50 00302ea0 0032fd40 003417 | todo |  |
-| 2199 | 0x3470c0 | FUN_003470c0 | 416 | rest | calls2 | 002099d0 00346c60 | todo |  |
-| 2200 | 0x3483b0 | FUN_003483b0 | 416 | rest | calls6,rodata14 | 0020a460 0020a660 0020db00 0020df80 0020e310 0020e910 | todo |  |
-| 2201 | 0x353500 | FUN_00353500 | 416 | rest | calls1,rodata1 | 00352210 | todo |  |
-| 2202 | 0x3571f0 | FUN_003571f0 | 416 | rest | calls3 | 001847b0 0018a040 00354160 | todo |  |
-| 2203 | 0x13e9a0 | FUN_0013e9a0 | 432 | rest | calls1 | 0018a010 | todo |  |
-| 2204 | 0x13ef70 | FUN_0013ef70 | 432 | rest | calls2,rodata1 | 0018a010 0018a210 | todo |  |
-| 2205 | 0x1462a0 | FUN_001462a0 | 432 | rest | calls2,fpu | 00142d80 0018a010 | todo |  |
-| 2206 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | todo |  |
-| 2207 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | todo |  |
-| 2208 | 0x14d900 | FUN_0014d900 | 432 | rest | calls1,fpu | 0019f230 | todo |  |
-| 2209 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | todo |  |
-| 2210 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | todo |  |
-| 2211 | 0x16f800 | FUN_0016f800 | 432 | rest | calls6 | 00141b90 0016b500 0017ec50 00189760 00189e50 0031f460 | todo |  |
-| 2212 | 0x1775a0 | FUN_001775a0 | 432 | rest | calls2 | 00198390 001985d0 | todo |  |
-| 2213 | 0x17fc20 | FUN_0017fc20 | 432 | rest | calls5 | 0014e3f0 00162fc0 0016abf0 00189f20 0018a250 | todo |  |
-| 2214 | 0x1857c0 | FUN_001857c0 | 432 | rest | calls2 | 00185970 001859c0 | todo |  |
-| 2215 | 0x197290 | FUN_00197290 | 432 | rest | calls3 | 00197230 00197440 001978b0 | todo |  |
-| 2216 | 0x1a54f0 | FUN_001a54f0 | 432 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
-| 2217 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | todo |  |
-| 2218 | 0x311f50 | FUN_00311f50 | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | todo |  |
-| 2219 | 0x32a880 | FUN_0032a880 | 432 | rest | calls5 | 00153420 00155ca0 001a0560 0032a7c0 0032a810 | todo |  |
-| 2220 | 0x3404d0 | FUN_003404d0 | 432 | rest | calls1 | 00302ae0 | todo |  |
-| 2221 | 0x34aa00 | FUN_0034aa00 | 432 | rest | calls4 | 002099d0 0020d6c0 0034a4e0 0034a7d0 | todo |  |
-| 2222 | 0x34b6c0 | FUN_0034b6c0 | 432 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | todo |  |
-| 2223 | 0x352f40 | FUN_00352f40 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
-| 2224 | 0x3530f0 | FUN_003530f0 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
-| 2225 | 0x357420 | FUN_00357420 | 432 | rest | calls1 | 0018a040 | todo |  |
-| 2226 | 0x13f6e0 | FUN_0013f6e0 | 448 | rest | calls3,rodata1 | 0013d4c0 0013d510 0013f600 | todo |  |
-| 2227 | 0x140580 | FUN_00140580 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
-| 2228 | 0x1408f0 | FUN_001408f0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
-| 2229 | 0x147220 | FUN_00147220 | 448 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
-| 2230 | 0x149020 | FUN_00149020 | 448 | rest | calls2,fpu | 00142270 00162fc0 | todo |  |
-| 2231 | 0x159190 | FUN_00159190 | 448 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2232 | 0x163630 | FUN_00163630 | 448 | rest | calls9 | 0016abf0 0016af30 0016b220 0017fe30 00180070 001800f0 001801 | todo |  |
-| 2233 | 0x167c40 | FUN_00167c40 | 448 | rest | calls2,fpu | math_fabsf 0018a010 | todo |  |
-| 2234 | 0x16e550 | FUN_0016e550 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
-| 2235 | 0x180c40 | FUN_00180c40 | 448 | rest | calls1 | 00180ba0 | todo |  |
-| 2236 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | todo |  |
-| 2237 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | todo |  |
-| 2238 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 0014cc60 0014ccb0 0018a130 0018b5f0 | todo |  |
-| 2239 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
-| 2240 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
-| 2241 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | todo |  |
-| 2242 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | todo |  |
-| 2243 | 0x3440d0 | FUN_003440d0 | 448 | rest | calls13 | 0010caf0 0010cb50 00155a10 00156350 001a4610 001a4910 002099 | todo |  |
-| 2244 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | todo |  |
-| 2245 | 0x357030 | FUN_00357030 | 448 | rest | calls1 | 0018a040 | todo |  |
-| 2246 | 0x140c00 | FUN_00140c00 | 464 | rest | calls5 | 0016a050 0016a220 0016a650 00171ab0 0018dc80 | todo |  |
-| 2247 | 0x141340 | FUN_00141340 | 464 | rest | calls4 | 0013e750 0013e850 0013f8a0 0013f9b0 | todo |  |
-| 2248 | 0x142bb0 | FUN_00142bb0 | 464 | rest | calls2,fpu | 001427d0 floatToFixed16 | todo |  |
-| 2249 | 0x14b8a0 | FUN_0014b8a0 | 464 | rest | calls4,rodata3 | 001284a8 0014acb0 0014ad20 001b04a0 | todo |  |
-| 2250 | 0x169cd0 | FUN_00169cd0 | 464 | rest | calls6 | 00166c40 0016abf0 00171810 00171ab0 00171ff0 0017ea30 | todo |  |
-| 2251 | 0x16a050 | FUN_0016a050 | 464 | rest | calls4,fpu | 00165f70 0016a220 0016a310 rand_unitFloat | todo |  |
-| 2252 | 0x16f630 | FUN_0016f630 | 464 | rest | calls6 | 00141b90 0015d980 0016b500 0017ec50 00189e50 0031f460 | todo |  |
-| 2253 | 0x1711b0 | FUN_001711b0 | 464 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
-| 2254 | 0x187e30 | FUN_00187e30 | 464 | rest | calls1 | 00342ee0 | todo |  |
-| 2255 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | todo |  |
-| 2256 | 0x31fb80 | FUN_0031fb80 | 464 | rest | calls1 | side_getMemberField10 | todo |  |
-| 2257 | 0x3206d0 | FUN_003206d0 | 464 | rest | calls9,rodata1 | 0018f460 0018f5a0 00197ff0 003036a0 003036d0 003221b0 0032c8 | todo |  |
-| 2258 | 0x3283d0 | FUN_003283d0 | 464 | rest | calls1,fpu | 00321f90 | todo |  |
-| 2259 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | todo |  |
-| 2260 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
-| 2261 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
-| 2262 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | todo |  |
-| 2263 | 0x3443f0 | FUN_003443f0 | 464 | rest | calls12,rodata3 | 0014e3f0 00156350 001a3420 0020a460 0020e310 0020e790 0020e9 | todo |  |
-| 2264 | 0x345b20 | FUN_00345b20 | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | todo |  |
-| 2265 | 0x3532a0 | FUN_003532a0 | 464 | rest | calls2,rodata2 | task_create 00353ec0 | todo |  |
-| 2266 | 0x130180 | FUN_00130180 | 480 | rest | calls12,fpu,rodata1 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
-| 2267 | 0x13c980 | FUN_0013c980 | 480 | rest | calls3,rodata3 | 0013e200 0013e280 0013e340 | todo |  |
-| 2268 | 0x144170 | FUN_00144170 | 480 | rest | calls1,fpu | 0018a010 | todo |  |
-| 2269 | 0x147040 | FUN_00147040 | 480 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
-| 2270 | 0x149860 | FUN_00149860 | 480 | rest | calls2 | 00143850 00189fe0 | todo |  |
-| 2271 | 0x14b550 | FUN_0014b550 | 480 | rest | calls3,rodata4 | 001284a8 0014acb0 0014ad20 | todo |  |
-| 2272 | 0x159a70 | FUN_00159a70 | 480 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
-| 2273 | 0x1614a0 | FUN_001614a0 | 480 | rest | calls1 | 00161040 | todo |  |
-| 2274 | 0x1779c0 | FUN_001779c0 | 480 | rest | calls5 | 001769b0 00177ba0 00177cc0 00177e30 00178040 | todo |  |
-| 2275 | 0x188d60 | FUN_00188d60 | 480 | rest | calls6 | 00171ab0 00171b30 00188f40 00188f90 0018b570 0018bc20 | todo |  |
-| 2276 | 0x197440 | FUN_00197440 | 480 | rest | calls3,fpu | math_fabsf 00196ae0 00197620 | todo |  |
-| 2277 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 0018a2f0 0018a490 0019eaf0 0019ec00 0019ecc0 | todo |  |
-| 2278 | 0x2ff1f0 | FUN_002ff1f0 | 480 | rest | calls8 | 0011ed18 0011ee38 001a4610 002099d0 002fd030 002fdfa0 002fe0 | todo |  |
-| 2279 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | todo |  |
-| 2280 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | todo |  |
-| 2281 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp 001229d8 00122f78 0019b800 0019b8c0 00342e50 | todo |  |
-| 2282 | 0x3392e0 | FUN_003392e0 | 480 | rest | calls1 | 00302b40 | todo |  |
-| 2283 | 0x344d70 | FUN_00344d70 | 480 | rest | calls3 | 00129e28 00156350 002099d0 | todo |  |
-| 2284 | 0x350e10 | FUN_00350e10 | 480 | rest | calls3,rodata2 | 0010f948 002ed460 00350dc0 | todo |  |
-| 2285 | 0x353ce0 | FUN_00353ce0 | 480 | rest | calls11 | 0014d1f0 00156380 00301ae0 00302ea0 003059e0 0031e7f0 003428 | todo |  |
-| 2286 | 0x3575d0 | FUN_003575d0 | 480 | rest | calls1 | 003114d0 | todo |  |
-| 2287 | 0x15d790 | FUN_0015d790 | 496 | rest | calls4,fpu,rodata1 | task_create 0015c870 0015ca40 00189f20 | todo |  |
-| 2288 | 0x171ff0 | FUN_00171ff0 | 496 | rest | calls1,rodata1 | 001717c0 | todo |  |
-| 2289 | 0x175ee0 | FUN_00175ee0 | 496 | rest | calls3,rodata11 | 00171cb0 debug_printfStub 0031e7f0 | todo |  |
-| 2290 | 0x1890f0 | FUN_001890f0 | 496 | rest | calls4 | 00168470 00171ab0 00171b30 001892e0 | todo |  |
-| 2291 | 0x18fcc0 | FUN_0018fcc0 | 496 | rest | calls1,fpu | 00304b30 | todo |  |
-| 2292 | 0x1a1d50 | FUN_001a1d50 | 496 | rest | calls1 | 001004e8 | todo |  |
-| 2293 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2294 | 0x334c10 | FUN_00334c10 | 496 | rest | calls1 | 00302ae0 | todo |  |
-| 2295 | 0x340680 | FUN_00340680 | 496 | rest | calls2 | 00302ae0 00341640 | todo |  |
-| 2296 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | todo |  |
-| 2297 | 0x143de0 | FUN_00143de0 | 512 | rest | calls3,fpu | 00143850 00189f60 003046e0 | todo |  |
-| 2298 | 0x1449b0 | FUN_001449b0 | 512 | rest | calls3,fpu | 00143850 001438c0 003046e0 | todo |  |
-| 2299 | 0x145130 | FUN_00145130 | 512 | rest | calls3,fpu | 00142270 001847b0 0018a010 | todo |  |
-| 2300 | 0x157460 | FUN_00157460 | 512 | rest | calls1,fpu | math_fabsf | todo |  |
-| 2301 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | todo |  |
-| 2302 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | 00168280 0018d700 | todo |  |
-| 2303 | 0x16b500 | FUN_0016b500 | 512 | rest | calls1,rodata1 | 0018b580 | todo |  |
-| 2304 | 0x171d40 | FUN_00171d40 | 512 | rest | calls1,rodata1 | 001717c0 | todo |  |
-| 2305 | 0x17f860 | FUN_0017f860 | 512 | rest | calls2 | 0017f730 00189fe0 | todo |  |
-| 2306 | 0x18c2d0 | FUN_0018c2d0 | 512 | rest | calls7,fpu | 0018bc80 0018c120 0018c1f0 0018ded0 rand_unitFloat 0019fd20  | todo |  |
-| 2307 | 0x18ea60 | FUN_0018ea60 | 512 | rest | calls9 | 0018e7a0 0018ec60 001a3db0 001a4b80 001a4e80 0032c8b0 0032d0 | todo |  |
-| 2308 | 0x2fec10 | FUN_002fec10 | 512 | rest | calls9 | 0011ed18 0011ee38 001a4610 002099d0 002fd030 002fd4a0 002fdf | todo |  |
-| 2309 | 0x303830 | FUN_00303830 | 512 | rest | calls11 | fptodp 0019f290 0019f340 0019f370 0019f4e0 0019f4f0 0019f500 | todo |  |
-| 2310 | 0x31e820 | FUN_0031e820 | 512 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2311 | 0x345020 | FUN_00345020 | 512 | rest | calls5 | 00129e28 0020d730 0020d950 00343460 003446d0 | todo |  |
-| 2312 | 0x345220 | FUN_00345220 | 512 | rest | calls6 | 00129e28 002099d0 0020d730 0020d950 003446d0 00345420 | todo |  |
-| 2313 | 0x1427d0 | FUN_001427d0 | 528 | rest | calls2,fpu | 0011a828 math_fabsf | todo |  |
-| 2314 | 0x14a6e0 | FUN_0014a6e0 | 528 | rest | calls1 | 00141c70 | todo |  |
-| 2315 | 0x155dd0 | FUN_00155dd0 | 528 | rest | calls2,rodata1 | 00129e28 00156200 | todo |  |
-| 2316 | 0x156700 | FUN_00156700 | 528 | rest | calls3 | 001527b0 00156450 0031e7f0 | todo |  |
-| 2317 | 0x1647c0 | FUN_001647c0 | 528 | rest | calls6,rodata2 | task_create 00155ca0 001641b0 001644c0 00164550 00164740 | todo |  |
-| 2318 | 0x170cb0 | FUN_00170cb0 | 528 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
-| 2319 | 0x18feb0 | FUN_0018feb0 | 528 | rest | calls1,fpu | 00304b30 | todo |  |
-| 2320 | 0x3013a0 | FUN_003013a0 | 528 | rest | calls9 | 00101150 001014c8 001017f0 0010cee0 0020c0f0 0020c110 003011 | todo |  |
-| 2321 | 0x30ab40 | FUN_0030ab40 | 528 | rest | calls11,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
-| 2322 | 0x32dee0 | FUN_0032dee0 | 528 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
-| 2323 | 0x34acb0 | FUN_0034acb0 | 528 | rest | calls5 | 001272d8 001a48c0 002099d0 002099e0 0034a8a0 | todo |  |
-| 2324 | 0x3508e0 | FUN_003508e0 | 528 | rest | calls12,rodata2 | 0010f948 001272d8 0012a0f8 00156350 002099d0 0020fe58 00221a | todo |  |
-| 2325 | 0x3551e0 | FUN_003551e0 | 528 | rest | calls1 | 003114d0 | todo |  |
-| 2326 | 0x3565f0 | FUN_003565f0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
-| 2327 | 0x3577b0 | FUN_003577b0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
-| 2328 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | todo |  |
-| 2329 | 0x1662d0 | FUN_001662d0 | 544 | rest | calls1,fpu | 00167e00 | todo |  |
-| 2330 | 0x16b220 | FUN_0016b220 | 544 | rest | calls8 | 00141b90 001899c0 00189fe0 0018a010 side_addI44 0018d960 001 | todo |  |
-| 2331 | 0x174f40 | FUN_00174f40 | 544 | rest | calls3,fpu | 00175160 001754e0 001788c0 | todo |  |
-| 2332 | 0x17ea30 | FUN_0017ea30 | 544 | rest | calls10 | 0015c870 00162030 001681a0 001732c0 00180070 00189ef0 00189f | todo |  |
-| 2333 | 0x181ac0 | FUN_00181ac0 | 544 | rest | calls6 | 0017f730 00180740 00180e60 001810e0 00182d40 00187060 | todo |  |
-| 2334 | 0x1844e0 | FUN_001844e0 | 544 | rest | calls5 | 00160f80 001619d0 00183930 00183ad0 00189e50 | todo |  |
-| 2335 | 0x188710 | FUN_00188710 | 544 | rest | calls6 | 001601a0 0016a000 00171ab0 00171b30 001886c0 00188930 | todo |  |
-| 2336 | 0x1983b0 | FUN_001983b0 | 544 | rest | calls1,rodata2 | 001a4b80 | todo |  |
-| 2337 | 0x1a01e0 | FUN_001a01e0 | 544 | rest | calls2 | 0019fe60 0019ff00 | todo |  |
-| 2338 | 0x207cf0 | FUN_00207cf0 | 544 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2339 | 0x302f50 | FUN_00302f50 | 544 | rest | calls5,fpu | fptodp 00122918 00122f78 003128d0 00312900 | todo |  |
-| 2340 | 0x327cf0 | FUN_00327cf0 | 544 | rest | calls3 | 00155ca0 001a0560 00321f90 | todo |  |
-| 2341 | 0x140350 | FUN_00140350 | 560 | rest | calls3 | 0013e750 0016a220 00171ab0 | todo |  |
-| 2342 | 0x183340 | FUN_00183340 | 560 | rest | calls3,fpu,rodata1 | math_fabsf 0013e6a0 00164b90 | todo |  |
-| 2343 | 0x1854f0 | FUN_001854f0 | 560 | rest | calls1 | 00189f60 | todo |  |
-| 2344 | 0x186220 | FUN_00186220 | 560 | rest | calls6 | 0016abf0 00185fb0 00186e70 00189ec0 00189f20 0018b070 | todo |  |
-| 2345 | 0x18cc50 | FUN_0018cc50 | 560 | rest | calls2,fpu | 00160f80 0018de30 | todo |  |
-| 2346 | 0x18efc0 | FUN_0018efc0 | 560 | rest | calls2 | 0019f350 0019f360 | todo |  |
-| 2347 | 0x1900c0 | FUN_001900c0 | 560 | rest | calls1,fpu | 00304b30 | todo |  |
-| 2348 | 0x204d20 | FUN_00204d20 | 560 | rest | calls1 | 00204480 | todo |  |
-| 2349 | 0x3101b0 | FUN_003101b0 | 560 | rest | calls6 | 0012f960 scene_change 0017db00 0018a040 003112f0 0033ba10 | todo |  |
-| 2350 | 0x324000 | FUN_00324000 | 560 | rest | calls1,fpu | 00151af0 | todo |  |
-| 2351 | 0x329d90 | FUN_00329d90 | 560 | rest | calls7 | 0014e340 00171b30 001a0c00 0031e7f0 00322b60 00323890 00323b | todo |  |
-| 2352 | 0x32f4b0 | FUN_0032f4b0 | 560 | rest | calls6,fpu,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo |  |
-| 2353 | 0x3394c0 | FUN_003394c0 | 560 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
-| 2354 | 0x34b870 | FUN_0034b870 | 560 | rest | calls6,rodata8 | 0020a460 0020a660 0020db00 0020dc30 0020df80 0020e310 | todo |  |
-| 2355 | 0x13d540 | FUN_0013d540 | 576 | rest | calls9 | 0013d780 0013d7e0 0013d860 0013e170 0013e1a0 0013e6c0 0013e6 | todo |  |
-| 2356 | 0x15d550 | FUN_0015d550 | 576 | rest | calls10 | 00155ca0 0015cbe0 0015cde0 0015d110 0019f2d0 0019f2e0 0019f2 | todo |  |
-| 2357 | 0x164c60 | FUN_00164c60 | 576 | rest | calls3 | 00164ea0 001651b0 0018da50 | todo |  |
-| 2358 | 0x1924d0 | FUN_001924d0 | 576 | rest | calls2 | 00323510 00323b70 | todo |  |
-| 2359 | 0x207f10 | FUN_00207f10 | 576 | rest | calls7 | 00102810 0010cee0 002076c0 00207cf0 0020c180 0020c440 003034 | todo |  |
-| 2360 | 0x303b20 | FUN_00303b20 | 576 | rest | calls2,fpu | 0019f370 00303d60 | todo |  |
-| 2361 | 0x30d830 | FUN_0030d830 | 576 | rest | calls8,rodata1 | scene_change 0019b800 0019b8c0 0030d7d0 003208d0 00320900 00 | todo |  |
-| 2362 | 0x321c80 | FUN_00321c80 | 576 | rest | calls1 | 00161010 | todo |  |
-| 2363 | 0x151820 | FUN_00151820 | 592 | rest | calls10,fpu,rodata1 | 00150ba0 00150f20 001521d0 00152ee0 00153000 00153370 task_c | todo |  |
-| 2364 | 0x174cf0 | FUN_00174cf0 | 592 | rest | calls1,fpu | 001788c0 | todo |  |
-| 2365 | 0x185050 | FUN_00185050 | 592 | rest | calls1 | 0017dac0 | todo |  |
-| 2366 | 0x18e810 | FUN_0018e810 | 592 | rest | calls11 | 0018e7a0 0018ec60 00197ff0 00198080 00198200 001a4b80 001a4e | todo |  |
-| 2367 | 0x1918c0 | FUN_001918c0 | 592 | rest | calls9 | 00191b10 00191b60 00191bb0 00191c00 00191c40 00191c70 00191c | todo |  |
-| 2368 | 0x336fe0 | FUN_00336fe0 | 592 | rest | calls5,rodata2 | 0013c3f0 0013e7f0 00140740 0018a9f0 00337230 | todo |  |
-| 2369 | 0x34ecb0 | FUN_0034ecb0 | 592 | rest | calls7 | 00129f70 002099d0 002099e0 0020d6c0 00343080 00343460 0034a4 | todo |  |
-| 2370 | 0x351c90 | FUN_00351c90 | 592 | rest | calls5,rodata3 | 0010f948 00171b30 0018a2f0 002099d0 002eccb0 | todo |  |
-| 2371 | 0x13eb50 | FUN_0013eb50 | 608 | rest | calls1,rodata1 | 0018a010 | todo |  |
-| 2372 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | todo |  |
-| 2373 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | todo |  |
-| 2374 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | todo |  |
-| 2375 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | todo |  |
-| 2376 | 0x15eaa0 | FUN_0015eaa0 | 608 | rest | calls3,fpu | 00171b30 rand_unitFloat 00351c80 | todo |  |
-| 2377 | 0x161680 | FUN_00161680 | 608 | rest | calls1 | 0031f480 | todo |  |
-| 2378 | 0x19cf40 | FUN_0019cf40 | 608 | rest | calls2 | array_setS16 00167e00 | todo |  |
-| 2379 | 0x30afd0 | FUN_0030afd0 | 608 | rest | calls12,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
-| 2380 | 0x32dc80 | FUN_0032dc80 | 608 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
-| 2381 | 0x32f250 | FUN_0032f250 | 608 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2382 | 0x332f20 | FUN_00332f20 | 608 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
-| 2383 | 0x3477d0 | FUN_003477d0 | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 003476 | todo |  |
-| 2384 | 0x3516e0 | FUN_003516e0 | 608 | rest | calls5 | 00127120 002099d0 002ed2f0 002ed460 00350dc0 | todo |  |
-| 2385 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | todo |  |
-| 2386 | 0x1410d0 | FUN_001410d0 | 624 | rest | calls2 | 00183570 0018a010 | todo |  |
-| 2387 | 0x14be50 | FUN_0014be50 | 624 | rest | calls3 | 0014af50 0014b550 0014ba70 | todo |  |
-| 2388 | 0x163290 | FUN_00163290 | 624 | rest | calls6,rodata3 | task_create 00155ca0 00162ff0 00163080 00163500 00189ef0 | todo |  |
-| 2389 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | todo |  |
-| 2390 | 0x17e2d0 | FUN_0017e2d0 | 624 | rest | calls6 | 0012fe90 0017d830 0017d950 0017dac0 0018a010 0018e400 | todo |  |
-| 2391 | 0x2041d0 | FUN_002041d0 | 624 | rest | calls1 | 001272d8 | todo |  |
-| 2392 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | todo |  |
-| 2393 | 0x32e0f0 | FUN_0032e0f0 | 624 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2394 | 0x348550 | FUN_00348550 | 624 | rest | calls8,rodata2 | 00127120 001272d8 00129f70 00156350 002099d0 002099e0 0020fe | todo |  |
-| 2395 | 0x16a3d0 | FUN_0016a3d0 | 640 | rest | calls1 | 0016a3d0 | todo |  |
-| 2396 | 0x1770d0 | FUN_001770d0 | 640 | rest | calls4 | 001769b0 00178040 0019f340 0019f390 | todo |  |
-| 2397 | 0x180e60 | FUN_00180e60 | 640 | rest | calls15 | 0012fe90 00168240 0017ea30 0017f860 0017fe30 0017fed0 001800 | todo |  |
-| 2398 | 0x197950 | FUN_00197950 | 640 | rest | calls1,fpu | math_fabsf | todo |  |
-| 2399 | 0x309a20 | FUN_00309a20 | 640 | rest | calls1,fpu | 00309d70 | todo |  |
-| 2400 | 0x32b290 | FUN_0032b290 | 640 | rest | calls1,fpu | 0019f230 | todo |  |
-| 2401 | 0x32e360 | FUN_0032e360 | 640 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2402 | 0x346040 | FUN_00346040 | 640 | rest | calls11 | 00156350 001a48c0 002099d0 002099e0 002245e8 00224c60 00225e | todo |  |
-| 2403 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | todo |  |
-| 2404 | 0x1829d0 | FUN_001829d0 | 656 | rest | calls5,rodata1 | 0017e790 0017e800 0017e810 0017f860 00182d40 | todo |  |
-| 2405 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | todo |  |
-| 2406 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
-| 2407 | 0x30ff20 | FUN_0030ff20 | 656 | rest | calls11,rodata2 | 0012f960 0014b8a0 0014e3f0 task_create scene_change 0017db00 | todo |  |
-| 2408 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | todo |  |
-| 2409 | 0x12fb50 | FUN_0012fb50 | 672 | rest | calls1,fpu | 001a0560 | todo |  |
-| 2410 | 0x15f0a0 | FUN_0015f0a0 | 672 | rest | calls2 | 0018a010 0018ade0 | todo |  |
-| 2411 | 0x170ec0 | FUN_00170ec0 | 672 | rest | calls9 | 0014e340 00171b30 001a0c70 001a0cc0 0031e7f0 00322b60 003236 | todo |  |
-| 2412 | 0x173330 | FUN_00173330 | 672 | rest | calls1 | 001717c0 | todo |  |
-| 2413 | 0x1a39a0 | FUN_001a39a0 | 672 | rest | calls7,rodata9 | 0010f948 001159b8 00115bc0 00115c50 00115fe8 001a3d10 001a7f | todo |  |
-| 2414 | 0x335420 | FUN_00335420 | 672 | rest | calls5,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336af0 | todo |  |
-| 2415 | 0x350ff0 | FUN_00350ff0 | 672 | rest | calls3,rodata1 | 0010f948 002ed2f0 00350dc0 | todo |  |
-| 2416 | 0x142520 | FUN_00142520 | 688 | rest | calls5,rodata1 | 0012f9c0 001635f0 001647c0 0016b220 00189f20 | todo |  |
-| 2417 | 0x167800 | FUN_00167800 | 688 | rest | calls2 | 00167e00 0018cc20 | todo |  |
-| 2418 | 0x184da0 | FUN_00184da0 | 688 | rest | calls9 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | todo |  |
-| 2419 | 0x1a36f0 | FUN_001a36f0 | 688 | rest | calls13,rodata6 | 0010f948 001103a8 00111f08 00115098 00115778 00115fe8 001164 | todo |  |
-| 2420 | 0x314180 | FUN_00314180 | 688 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
-| 2421 | 0x33e790 | FUN_0033e790 | 688 | rest | calls5 | 00155ca0 00302ae0 00302ba0 00302e00 00302ea0 | todo |  |
-| 2422 | 0x346c60 | FUN_00346c60 | 688 | rest | calls18,rodata1 | 0010f948 0014cc60 0014d1f0 00154700 00155a10 00156350 001a46 | todo |  |
-| 2423 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | 00323890 00323b40 | todo |  |
-| 2424 | 0x19c720 | FUN_0019c720 | 704 | rest | calls2 | array_setS16 00162030 | todo |  |
-| 2425 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo |  |
-| 2426 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | todo |  |
-| 2427 | 0x310dd0 | FUN_00310dd0 | 704 | rest | calls19 | 00153870 00155940 00155dc0 0015c450 00163e00 00173890 0017db | todo |  |
-| 2428 | 0x3215d0 | FUN_003215d0 | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 003036d0 | todo |  |
-| 2429 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | todo |  |
-| 2430 | 0x1594c0 | FUN_001594c0 | 720 | rest | calls7 | 0012f9c0 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 00164b | todo |  |
-| 2431 | 0x165f70 | FUN_00165f70 | 720 | rest | calls3 | 0018d850 0018dda0 0018e360 | todo |  |
-| 2432 | 0x172740 | FUN_00172740 | 720 | rest | calls4 | 001a28b0 001a3420 0033b4f0 003440d0 | todo |  |
-| 2433 | 0x19c130 | FUN_0019c130 | 720 | rest | calls9 | 001230a0 001785d0 0019f340 0019f350 0019f360 0019f550 001a04 | todo |  |
-| 2434 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | todo |  |
-| 2435 | 0x309ec0 | FUN_00309ec0 | 720 | rest | calls8 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309d | todo |  |
-| 2436 | 0x33c9c0 | FUN_0033c9c0 | 720 | rest | calls6,rodata6 | 00155ca0 00302ae0 00302ba0 003396f0 00339e90 0033bb40 | todo |  |
-| 2437 | 0x149400 | FUN_00149400 | 736 | rest | calls1 | 00160f80 | todo |  |
-| 2438 | 0x157f40 | FUN_00157f40 | 736 | rest | calls3,rodata1 | 0014e3f0 0015ef60 00164aa0 | todo |  |
-| 2439 | 0x178170 | FUN_00178170 | 736 | rest | calls17,rodata1 | 00155ca0 00163d70 00163d80 00163de0 00163df0 00163e00 001769 | todo |  |
-| 2440 | 0x188a00 | FUN_00188a00 | 736 | rest | calls5 | 0016a000 00171ab0 00171b30 00188ce0 00189dc0 | todo |  |
-| 2441 | 0x331180 | FUN_00331180 | 736 | rest | calls5 | 00155ca0 00302bf0 00302d10 00302ea0 0030d4f0 | todo |  |
-| 2442 | 0x167380 | FUN_00167380 | 752 | rest | calls4 | 00167380 00167670 00168280 00171f40 | todo |  |
-| 2443 | 0x16af30 | FUN_0016af30 | 752 | rest | calls9 | scene_change 001635f0 00164b90 001899c0 0018a010 side_addI44 | todo |  |
-| 2444 | 0x1941f0 | FUN_001941f0 | 752 | rest | calls2 | 0018a040 0018d800 | todo |  |
-| 2445 | 0x205ea0 | FUN_00205ea0 | 752 | rest | calls2 | 00205210 00205390 | todo |  |
-| 2446 | 0x322eb0 | FUN_00322eb0 | 752 | rest | calls2,fpu | 00321fe0 00322ae0 | todo |  |
-| 2447 | 0x334f60 | FUN_00334f60 | 752 | rest | calls6,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336520 00336af0 | todo |  |
-| 2448 | 0x19cc40 | FUN_0019cc40 | 768 | rest | calls3 | array_setS16 00173260 001732c0 | todo |  |
-| 2449 | 0x320ef0 | FUN_00320ef0 | 768 | rest | calls13,rodata1 | 0014b010 0014ba80 0014bd50 0018da90 0018e810 0019f350 0019f3 | todo |  |
-| 2450 | 0x331460 | FUN_00331460 | 768 | rest | calls10,rodata1 | 00153870 00154800 00155780 00156380 002fd0b0 002fd260 003018 | todo |  |
-| 2451 | 0x131170 | FUN_00131170 | 784 | rest | calls12,rodata1 | 0014bd10 0014bd50 scene_change 0018f460 00197ff0 003036a0 00 | todo |  |
-| 2452 | 0x145550 | FUN_00145550 | 784 | rest | calls3 | 00142270 00143850 001438c0 | todo |  |
-| 2453 | 0x14c760 | FUN_0014c760 | 784 | rest | calls8,fpu,rodata1 | 001284a8 0014ca70 0014d660 0014d700 0014d7d0 001b9280 001b93 | todo |  |
-| 2454 | 0x1641b0 | FUN_001641b0 | 784 | rest | calls8,fpu | 0012e8c0 0012e8f0 0012f9c0 001601c0 00173b30 00173b90 00189c | todo |  |
-| 2455 | 0x164ea0 | FUN_00164ea0 | 784 | rest | calls1 | 001654d0 | todo |  |
-| 2456 | 0x1699c0 | FUN_001699c0 | 784 | rest | calls4 | 001684e0 001699a0 001899b0 0018a630 | todo |  |
-| 2457 | 0x176db0 | FUN_00176db0 | 784 | rest | calls18,rodata11 | 001284a8 001769f0 00176a20 00178470 0017a530 0018d6f0 00197f | todo |  |
-| 2458 | 0x1870e0 | FUN_001870e0 | 784 | rest | calls5 | 00189e10 maxS16 0019f780 001a0dc0 001a0e00 | todo |  |
-| 2459 | 0x19d430 | FUN_0019d430 | 784 | rest | calls13,rodata1 | scene_change 00155dc0 0018a1c0 0018a2f0 0018a490 0019d250 00 | todo |  |
-| 2460 | 0x2fe460 | FUN_002fe460 | 784 | rest | calls8,rodata8 | 0011e6d8 0011e800 0011e838 0011eba0 0011ed18 0011f208 001272 | todo |  |
-| 2461 | 0x2fe770 | FUN_002fe770 | 784 | rest | calls7,rodata5 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 001272d8 002fd7 | todo |  |
-| 2462 | 0x32b730 | FUN_0032b730 | 784 | rest | calls3 | 00143850 001438c0 001559f0 | todo |  |
-| 2463 | 0x34ddd0 | FUN_0034ddd0 | 784 | rest | calls8,rodata3 | 0010f948 00127120 001272d8 00129f70 00156350 0020fe58 00342e | todo |  |
-| 2464 | 0x354ed0 | FUN_00354ed0 | 784 | rest | calls1 | 003114d0 | todo |  |
-| 2465 | 0x141510 | FUN_00141510 | 800 | rest | calls6,fpu | math_fabsf 0013dc70 0013e0b0 0013e0f0 0018a010 0018dc80 | todo |  |
-| 2466 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | todo |  |
-| 2467 | 0x3505c0 | FUN_003505c0 | 800 | rest | calls17,rodata3 | 0010f948 001272d8 00129f70 0014cc60 0014d1f0 00155a10 001563 | todo |  |
-| 2468 | 0x13f120 | FUN_0013f120 | 816 | rest | calls2,rodata1 | 0018a010 0018a520 | todo |  |
-| 2469 | 0x163e80 | FUN_00163e80 | 816 | rest | calls14 | 0012fe90 0014e3f0 001645e0 0016abf0 0016af30 0016b220 0017fd | todo |  |
-| 2470 | 0x20a6f0 | FUN_0020a6f0 | 816 | rest | calls1 | 0020a680 | todo |  |
-| 2471 | 0x327f10 | FUN_00327f10 | 816 | rest | calls9 | 00155ca0 001a0560 00321f90 00322b40 00323820 00324260 00324e | todo |  |
-| 2472 | 0x32f6e0 | FUN_0032f6e0 | 816 | rest | calls3,fpu | 00162d30 0032e0f0 0032f250 | todo |  |
-| 2473 | 0x33cc90 | FUN_0033cc90 | 816 | rest | calls4,rodata3 | 00127120 001a3db0 0033ba10 0033cfc0 | todo |  |
-| 2474 | 0x347aa0 | FUN_00347aa0 | 816 | rest | calls6,rodata3 | 00127120 001272d8 0014e3f0 001a3420 00342a40 00343580 | todo |  |
-| 2475 | 0x132290 | FUN_00132290 | 832 | rest | calls2,fpu,rodata1 | 00131e40 rand_unitFloat | todo |  |
-| 2476 | 0x157120 | FUN_00157120 | 832 | rest | calls6,rodata1 | 001601a0 00164740 00173260 001732c0 00189e10 0018a040 | todo |  |
-| 2477 | 0x16abf0 | FUN_0016abf0 | 832 | rest | calls9 | scene_change 00164b90 001899c0 00189f20 0018a010 side_addI44 | todo |  |
-| 2478 | 0x192190 | FUN_00192190 | 832 | rest | calls4 | 00155ca0 0018a250 00323890 00323b40 | todo |  |
-| 2479 | 0x1a2570 | FUN_001a2570 | 832 | rest | calls1 | 0011d378 | todo |  |
-| 2480 | 0x2ff700 | FUN_002ff700 | 832 | rest | calls8,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fd4a0 002fdff0 002fe0 | todo |  |
-| 2481 | 0x33b1a0 | FUN_0033b1a0 | 832 | rest | calls5,rodata1 | 00127120 001272d8 task_create 003054d0 0033ba10 | todo |  |
-| 2482 | 0x141cf0 | FUN_00141cf0 | 848 | rest | calls13 | 00141ca0 00142270 00144c70 00149df0 0014a6e0 0015f0a0 001647 | todo |  |
-| 2483 | 0x17dbc0 | FUN_0017dbc0 | 848 | rest | calls5 | 0017d950 0017dac0 0018a010 0018e400 0031f460 | todo |  |
-| 2484 | 0x18e400 | FUN_0018e400 | 848 | rest | calls6,fpu | 00171ab0 00171b30 0018a010 0018a0e0 0018de30 rand_unitFloat | todo |  |
-| 2485 | 0x349680 | FUN_00349680 | 848 | rest | calls11,rodata22 | 002099d0 002099e0 0020a460 0020a660 0020dda0 0020e310 0020e3 | todo |  |
-| 2486 | 0x13be80 | FUN_0013be80 | 864 | rest | calls10 | 0013c1e0 0013c470 0013c4d0 0013c530 0013c5a0 0013cf30 0013d0 | todo |  |
-| 2487 | 0x160c20 | FUN_00160c20 | 864 | rest | calls1 | 00161010 | todo |  |
-| 2488 | 0x17df70 | FUN_0017df70 | 864 | rest | calls7 | 00160fd0 00171ab0 00171b30 0017d830 0017d950 0017dac0 0031f4 | todo |  |
-| 2489 | 0x31d590 | FUN_0031d590 | 864 | rest | calls4,fpu | fptodp 00122918 001229d8 00122f78 | todo |  |
-| 2490 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2491 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | array_setS16 00184bb0 00184c40 0018a010 | todo |  |
-| 2492 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | todo |  |
-| 2493 | 0x33ae30 | FUN_0033ae30 | 880 | rest | calls3 | 001a3420 003054d0 0033b1a0 | todo |  |
-| 2494 | 0x348df0 | FUN_00348df0 | 880 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342af0 00343580 00343700 | todo |  |
-| 2495 | 0x353890 | FUN_00353890 | 880 | rest | calls9,fpu,rodata3 | fptodp 001229d8 00122f78 task_create 00155ca0 001a3420 00302 | todo |  |
-| 2496 | 0x13b910 | FUN_0013b910 | 896 | rest | calls15 | 0013b890 0013bc90 0013bcf0 0013be80 0013cb60 0013cc90 0013cd | todo |  |
-| 2497 | 0x1655b0 | FUN_001655b0 | 896 | rest | calls2 | 00166670 00167e00 | todo |  |
-| 2498 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | 00171cb0 001788c0 0019f6d0 001a0be0 | todo |  |
-| 2499 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | todo |  |
-| 2500 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2501 | 0x331760 | FUN_00331760 | 896 | rest | calls9 | 00156350 00156380 002fd160 0030d680 0032fcd0 0032ff70 003300 | todo |  |
-| 2502 | 0x15f340 | FUN_0015f340 | 912 | rest | calls8 | 0012fdf0 0015ee00 0015eee0 0015f6d0 0018d7c0 0018e360 00193e | todo |  |
-| 2503 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | side_getMemberField10 | todo |  |
-| 2504 | 0x321890 | FUN_00321890 | 912 | rest | calls1 | 00161010 | todo |  |
-| 2505 | 0x33e400 | FUN_0033e400 | 912 | rest | calls9 | 00156380 00301ae0 0030d630 0030d680 0032fcd0 0032ff70 003365 | todo |  |
-| 2506 | 0x1802a0 | FUN_001802a0 | 928 | rest | calls3 | 00189e50 0033a9b0 0033ab40 | todo |  |
-| 2507 | 0x1a21d0 | FUN_001a21d0 | 928 | rest | calls9 | 0011d3f0 0011d558 0011d5e8 0011d818 0011d950 0011dad0 001a25 | todo |  |
-| 2508 | 0x323c60 | FUN_00323c60 | 928 | rest | calls2,fpu | 00151af0 0016a750 | todo |  |
-| 2509 | 0x149a40 | FUN_00149a40 | 944 | rest | calls1 | 00189fe0 | todo |  |
-| 2510 | 0x1667f0 | FUN_001667f0 | 944 | rest | calls1 | 00164b90 | todo |  |
-| 2511 | 0x144550 | FUN_00144550 | 960 | rest | calls1,fpu | 00143850 | todo |  |
-| 2512 | 0x191dd0 | FUN_00191dd0 | 960 | rest | calls5,rodata1 | 0014cc60 task_create 00155ca0 00323890 00323b40 | todo |  |
-| 2513 | 0x356a50 | FUN_00356a50 | 960 | rest | calls1,fpu | 003114d0 | todo |  |
-| 2514 | 0x156d50 | FUN_00156d50 | 976 | rest | calls3,fpu | 0015ef60 00164aa0 rand_unitFloat | todo |  |
-| 2515 | 0x18d010 | FUN_0018d010 | 976 | rest | calls2 | 0018a520 00342ee0 | todo |  |
-| 2516 | 0x330970 | FUN_00330970 | 976 | rest | calls3,rodata1 | 00155ca0 00302c50 00352ee0 | todo |  |
-| 2517 | 0x18bc80 | FUN_0018bc80 | 992 | rest | calls1,fpu | 0018e020 | todo |  |
-| 2518 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | todo |  |
-| 2519 | 0x17aab0 | FUN_0017aab0 | 1004 | rest | calls1,fpu | 0014e3f0 | blocked | not a stub case: 0x17AE9C is a Ghidra false start (config/false_starts.tsv); the unit [0x17AAB0,0x17AF80) holds the big function plus ~7 tiny callbacks (0x17AE50/60/70/80/90, 0x17AEC0, 0x17AF00) only referenced from a .data table (func_0017AExx in data1) and not in the queue. Needs those callbacks as functions/labels (multi-function unit) before the C function can be matched; the whole unit is byte-identical as one INCLUDE_ASM |
-| 2520 | 0x18f8d0 | FUN_0018f8d0 | 1008 | rest | calls2,fpu | 00304b30 003542b0 | todo |  |
-| 2521 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | todo |  |
-| 2522 | 0x1a28b0 | FUN_001a28b0 | 1008 | rest | calls1,rodata1 | 001a3420 | todo |  |
-| 2523 | 0x31e0f0 | FUN_0031e0f0 | 1008 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
-| 2524 | 0x33d9b0 | FUN_0033d9b0 | 1008 | rest | calls6 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 | todo |  |
-| 2525 | 0x1334a0 | FUN_001334a0 | 1024 | rest | calls5,fpu | 0013adf0 0013aec0 0019f340 00312a10 00314da0 | todo |  |
-| 2526 | 0x14c2e0 | FUN_0014c2e0 | 1024 | rest | calls18,rodata1 | 001010b8 00102000 00119130 00119288 0014adf0 0014c130 001aef | todo |  |
-| 2527 | 0x3059f0 | FUN_003059f0 | 1024 | rest | calls12,rodata2 | 0014d1f0 0014e3f0 00155a10 00156380 0019ffc0 001a3420 003059 | todo |  |
-| 2528 | 0x305df0 | FUN_00305df0 | 1024 | rest | calls8,rodata5 | 0014e3f0 001a3420 00305940 003059e0 003365e0 00336a10 003396 | todo |  |
-| 2529 | 0x349280 | FUN_00349280 | 1024 | rest | calls13,rodata22 | 0014e3f0 001a3420 002099d0 0020a460 0020a660 0020dda0 0020e3 | todo |  |
-| 2530 | 0x3579c0 | FUN_003579c0 | 1024 | rest | calls3 | 001847b0 0018a040 00354160 | todo |  |
-| 2531 | 0x130360 | FUN_00130360 | 1040 | rest | calls6 | 001a0c00 0031e7f0 00322b60 003236d0 00323890 00323b40 | todo |  |
-| 2532 | 0x15e5d0 | FUN_0015e5d0 | 1040 | rest | calls3,fpu | 00189e10 side_incCounter 0019f590 | todo |  |
-| 2533 | 0x171380 | FUN_00171380 | 1040 | rest | calls8 | 0014e340 0014e3f0 00171b30 0031e7f0 00322b60 003236d0 003238 | todo |  |
-| 2534 | 0x19ba00 | FUN_0019ba00 | 1040 | rest | calls7,rodata4 | 00155ca0 00197ff0 0019bf50 0019c060 0019f310 0019f340 pool_f | todo |  |
-| 2535 | 0x3054d0 | FUN_003054d0 | 1040 | rest | calls6,rodata2 | 0014d0e0 task_create 001a3420 003059e0 00330330 00339930 | todo |  |
-| 2536 | 0x333d60 | FUN_00333d60 | 1040 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
-| 2537 | 0x137ba0 | FUN_00137ba0 | 1056 | rest | calls2 | 00323890 00323980 | todo |  |
-| 2538 | 0x2ffb30 | FUN_002ffb30 | 1056 | rest | calls15,rodata2 | 0011ed18 0011ee38 0011f028 0014c2e0 scene_setNext 001a4610 0 | todo |  |
-| 2539 | 0x32ea10 | FUN_0032ea10 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2540 | 0x32ee30 | FUN_0032ee30 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2541 | 0x151cb0 | FUN_00151cb0 | 1072 | rest | calls1,fpu | 0031b310 | todo |  |
-| 2542 | 0x196ae0 | FUN_00196ae0 | 1072 | rest | calls1,fpu | math_fabsf | todo |  |
-| 2543 | 0x329960 | FUN_00329960 | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
-| 2544 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | todo |  |
-| 2545 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 0014cc60 0014e3f0 task_create 00156380 001a3420 003 | todo |  |
-| 2546 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | todo |  |
-| 2547 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2548 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | todo |  |
-| 2549 | 0x330d40 | FUN_00330d40 | 1088 | rest | calls5 | 001a3210 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
-| 2550 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | todo |  |
-| 2551 | 0x3046e0 | FUN_003046e0 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3c0 0019f3d0 0019f410 | todo |  |
-| 2552 | 0x3347c0 | FUN_003347c0 | 1104 | rest | calls7,rodata1 | 00203940 002076c0 00302ae0 00302cb0 00302ea0 00330220 00334c | todo |  |
-| 2553 | 0x161040 | FUN_00161040 | 1120 | rest | calls2,fpu | math_fabsf 00161010 | todo |  |
-| 2554 | 0x17f2d0 | FUN_0017f2d0 | 1120 | rest | calls3,fpu | math_fabsf 00183ad0 0031e7f0 | todo |  |
-| 2555 | 0x180740 | FUN_00180740 | 1120 | rest | calls12 | 0014e3f0 0015c870 0015f070 00171ab0 00171b30 001802a0 001806 | todo |  |
-| 2556 | 0x208770 | FUN_00208770 | 1120 | rest | calls11 | 0014e3f0 00156380 00203ea0 002041a0 002041d0 00205210 002057 | todo |  |
-| 2557 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | 0014d1f0 0014e3f0 00155a10 00156380 001a01e0 001a3420 003059 | todo |  |
-| 2558 | 0x320900 | FUN_00320900 | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | todo |  |
-| 2559 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | todo |  |
-| 2560 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | todo |  |
-| 2561 | 0x15dc30 | FUN_0015dc30 | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | todo |  |
-| 2562 | 0x34fce0 | FUN_0034fce0 | 1136 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 003430 | todo |  |
-| 2563 | 0x165af0 | FUN_00165af0 | 1152 | rest | calls14 | 00165930 00165f70 00166240 001662c0 001662d0 001664f0 00166b | todo |  |
-| 2564 | 0x137710 | FUN_00137710 | 1168 | rest | calls5,fpu | 0014e3f0 00171b30 rand_unitFloat 00351290 00351300 | todo |  |
-| 2565 | 0x335d40 | FUN_00335d40 | 1168 | rest | calls11,rodata2 | 0014e3f0 task_create 00156350 00156380 001a3420 00302ae0 003 | todo |  |
-| 2566 | 0x18c780 | FUN_0018c780 | 1184 | rest | calls12 | 001761c0 00189fe0 0018c2d0 0018c4d0 0018c600 maxS16 side_add | todo |  |
-| 2567 | 0x137260 | FUN_00137260 | 1200 | rest | calls3 | 00155ca0 00323890 00323b40 | todo |  |
-| 2568 | 0x15e0a0 | FUN_0015e0a0 | 1200 | rest | calls8 | 0014e340 00171b30 00189e10 001a0c70 001a0cc0 00322b60 003238 | todo |  |
-| 2569 | 0x17d2e0 | FUN_0017d2e0 | 1200 | rest | calls2 | 001619b0 00171b30 | todo |  |
-| 2570 | 0x1a1600 | FUN_001a1600 | 1200 | rest | calls46,rodata7 | 00100230 00100dc0 00101058 001010b8 00101150 001024e0 0010ce | todo |  |
-| 2571 | 0x33c510 | FUN_0033c510 | 1200 | rest | calls17,rodata3 | 0014d0e0 0014e3f0 task_create 001a3420 00301ae0 00305940 003 | todo |  |
-| 2572 | 0x1859f0 | FUN_001859f0 | 1216 | rest | calls5 | 001732c0 00185eb0 00185f10 00189e10 00189f60 | todo |  |
-| 2573 | 0x1721e0 | FUN_001721e0 | 1232 | rest | calls5 | 00171ab0 00172740 00172a10 00189e10 0018a040 | todo |  |
-| 2574 | 0x34ef00 | FUN_0034ef00 | 1232 | rest | calls9 | 001272d8 00129f70 0014e3f0 001a3420 002099d0 0020fe58 00342a | todo |  |
-| 2575 | 0x34f790 | FUN_0034f790 | 1232 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 003430 | todo |  |
-| 2576 | 0x304b30 | FUN_00304b30 | 1248 | rest | calls2,fpu | 0019f3f0 00312b40 | todo |  |
-| 2577 | 0x34e2b0 | FUN_0034e2b0 | 1248 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | todo |  |
-| 2578 | 0x146b50 | FUN_00146b50 | 1264 | rest | calls4,fpu | math_fabsf 00143850 00189f60 003046e0 | todo |  |
-| 2579 | 0x174750 | FUN_00174750 | 1264 | rest | calls10 | 0014e130 001502a0 00174c70 001755e0 00175e70 0017c2b0 0019f6 | todo |  |
-| 2580 | 0x3061f0 | FUN_003061f0 | 1264 | rest | calls11,rodata3 | 0014e3f0 task_create 001a3420 00301ae0 00301fd0 00305940 003 | todo |  |
-| 2581 | 0x32a250 | FUN_0032a250 | 1264 | rest | calls1 | 0014e3f0 | todo |  |
-| 2582 | 0x3342d0 | FUN_003342d0 | 1264 | rest | calls17,rodata3 | 00128ef8 0014e3f0 task_create 00156380 001a3420 001a4610 001 | todo |  |
-| 2583 | 0x142d80 | FUN_00142d80 | 1280 | rest | calls7,fpu | 001427d0 001429e0 00142a70 00142af0 0019f060 0019f0c0 floatT | todo |  |
-| 2584 | 0x182330 | FUN_00182330 | 1296 | rest | calls3,rodata1 | 0015ef60 0017e980 0017f860 | todo |  |
-| 2585 | 0x195040 | FUN_00195040 | 1296 | rest | calls1 | 0018d800 | todo |  |
-| 2586 | 0x3145a0 | FUN_003145a0 | 1296 | rest | calls4,fpu | 00102810 0010cee0 003128d0 00312900 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2587 | 0x207750 | FUN_00207750 | 1312 | rest | calls5 | 00204480 00204b00 00204b10 002076f0 0020b9b0 | todo |  |
-| 2588 | 0x33b4f0 | FUN_0033b4f0 | 1312 | rest | calls3,rodata4 | 00302ae0 003054d0 003396f0 | todo |  |
-| 2589 | 0x34e790 | FUN_0034e790 | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | todo |  |
-| 2590 | 0x303d60 | FUN_00303d60 | 1328 | rest | calls2,fpu | 0019f3e0 0019f450 | todo |  |
-| 2591 | 0x331ca0 | FUN_00331ca0 | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create 00156380 001a3420 0032fcd0 0032ff70 003 | todo |  |
-| 2592 | 0x145900 | FUN_00145900 | 1360 | rest | calls2,fpu | 00142270 0018a010 | todo |  |
-| 2593 | 0x1588e0 | FUN_001588e0 | 1360 | rest | calls6,rodata1 | 001563d0 0015c820 0015c870 0015ef60 00164aa0 0018a010 | todo |  |
-| 2594 | 0x337e70 | FUN_00337e70 | 1376 | rest | calls14,rodata5 | 0014d0e0 task_create 00301ae0 003059e0 003302f0 00330330 003 | todo |  |
-| 2595 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | todo |  |
-| 2596 | 0x153930 | FUN_00153930 | 1424 | rest | calls3,fpu | 0019f290 0019f340 0031b310 | todo |  |
-| 2597 | 0x196410 | FUN_00196410 | 1440 | rest | calls4 | 001969b0 00196ae0 00196f10 00197070 | todo |  |
-| 2598 | 0x19f780 | FUN_0019f780 | 1440 | rest | calls4,rodata3 | 001229d8 00122ec8 00122f78 00342f70 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2599 | 0x3303d0 | FUN_003303d0 | 1440 | rest | calls20,rodata6 | 0014cb80 0014cc60 0014e3f0 00153870 task_create 001a1c70 001 | todo |  |
-| 2600 | 0x332980 | FUN_00332980 | 1440 | rest | calls12,rodata3 | 0014e3f0 task_create 00156380 001a2e20 001a30f0 001a3180 003 | todo |  |
-| 2601 | 0x340870 | FUN_00340870 | 1440 | rest | calls9,rodata2 | 0014e3f0 00153870 task_create 00155ca0 001a3420 00336520 003 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2602 | 0x181d10 | FUN_00181d10 | 1456 | rest | calls1 | 001601a0 | todo |  |
-| 2603 | 0x30f970 | FUN_0030f970 | 1456 | rest | calls6,rodata16 | 0012f960 0014d180 task_create scene_change 0017db00 00311090 | todo |  |
-| 2604 | 0x151110 | FUN_00151110 | 1472 | rest | calls10,fpu,rodata2 | 00150ba0 00150e70 00150ee0 00150f20 00152f00 00152f20 001530 | todo |  |
-| 2605 | 0x157980 | FUN_00157980 | 1472 | rest | calls5,rodata1 | 0015c870 0015ef60 00164aa0 00189f20 0018a010 | todo |  |
-| 2606 | 0x31c9d0 | FUN_0031c9d0 | 1488 | rest | calls5,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 | todo |  |
-| 2607 | 0x31cfa0 | FUN_0031cfa0 | 1520 | rest | calls5,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 | todo |  |
-| 2608 | 0x182d40 | FUN_00182d40 | 1536 | rest | calls8 | array_setS16 0015c870 0017ea30 00180070 00182330 00182c60 00 | todo |  |
-| 2609 | 0x20aa20 | FUN_0020aa20 | 1536 | rest | calls6,fpu | fptodp 00122918 00122f78 0020a680 003128d0 00312900 | todo |  |
-| 2610 | 0x3321e0 | FUN_003321e0 | 1568 | rest | calls4,rodata2 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
-| 2611 | 0x333300 | FUN_00333300 | 1584 | rest | calls14,rodata2 | 0014e3f0 task_create 001a2e20 001a30f0 001a3180 00301ae0 003 | todo |  |
-| 2612 | 0x17ec90 | FUN_0017ec90 | 1600 | rest | calls4,rodata1 | 001601b0 0017e850 00180070 00181a20 | todo |  |
-| 2613 | 0x146500 | FUN_00146500 | 1616 | rest | calls4,fpu | math_fabsf 00142270 00143850 003046e0 | todo |  |
-| 2614 | 0x1905b0 | FUN_001905b0 | 1616 | rest | calls4 | 0018d010 00190c00 00323890 00323b40 | todo |  |
-| 2615 | 0x192710 | FUN_00192710 | 1616 | rest | calls5 | side_addI44 001924d0 0019fe60 00323890 00323b40 | todo |  |
-| 2616 | 0x134000 | FUN_00134000 | 1632 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
-| 2617 | 0x33f2c0 | FUN_0033f2c0 | 1664 | rest | calls9,rodata2 | task_create 00156380 003019d0 00302ea0 0030d680 0032fcd0 003 | todo |  |
-| 2618 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 math_fabsf 00189fe0 003128d0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2619 | 0x31d8f0 | FUN_0031d8f0 | 1696 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
-| 2620 | 0x33bb40 | FUN_0033bb40 | 1728 | rest | calls5 | 00302ae0 00302ba0 003396f0 0033c200 0033c460 | todo |  |
-| 2621 | 0x343980 | FUN_00343980 | 1728 | rest | calls26,rodata1 | 001010b8 0010f948 001272d8 00129f70 0014cc60 0014d1f0 002099 | todo |  |
-| 2622 | 0x30b260 | FUN_0030b260 | 1760 | rest | calls10,fpu | 00103418 001039e0 00103a48 00103cc0 00103d90 00103e80 00103f | todo |  |
-| 2623 | 0x3106e0 | FUN_003106e0 | 1776 | rest | calls14,rodata1 | 0012f960 scene_change 0017db00 0018a1c0 0018a520 0019b800 00 | todo |  |
-| 2624 | 0x1369a0 | FUN_001369a0 | 1808 | rest | calls7,rodata7 | task_create 001a0c00 0031e7f0 00322b60 003236d0 00323890 003 | todo |  |
-| 2625 | 0x139620 | FUN_00139620 | 1840 | rest | calls6,rodata5 | 0014e340 task_create 0031e7f0 00323890 00323b40 00350d80 | todo |  |
-| 2626 | 0x31ff90 | FUN_0031ff90 | 1840 | rest | calls12,rodata2 | 0018a070 side_getMemberField10 0031f4c0 0031f660 0031f9f0 00 | todo |  |
-| 2627 | 0x3553f0 | FUN_003553f0 | 1872 | rest | calls1 | 0018a040 | todo |  |
-| 2628 | 0x1338a0 | FUN_001338a0 | 1888 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
-| 2629 | 0x338b80 | FUN_00338b80 | 1888 | rest | calls8,rodata2 | 0018a040 001a3210 00302ae0 00302b40 00302ba0 00302bf0 003302 | todo |  |
-| 2630 | 0x139d50 | FUN_00139d50 | 1968 | rest | calls2 | 00323890 00323b40 | todo |  |
-| 2631 | 0x172a10 | FUN_00172a10 | 1968 | rest | calls1,fpu | rand_unitFloat | todo |  |
-| 2632 | 0x3383d0 | FUN_003383d0 | 1968 | rest | calls15,rodata1 | 0014e3f0 00155ca0 scene_change 0018a040 001a3420 003302f0 00 | todo |  |
-| 2633 | 0x1756b0 | FUN_001756b0 | 1984 | rest | calls2,fpu | 001788c0 0019f6e0 | todo |  |
-| 2634 | 0x208cf0 | FUN_00208cf0 | 2000 | rest | calls20 | 0014e3f0 00156380 00203e40 002041d0 00205250 002052e0 002054 | todo |  |
-| 2635 | 0x131480 | FUN_00131480 | 2032 | rest | calls22,fpu,rodata8 | 0012f700 00131cd0 00132290 0014e340 0014e3f0 task_create ran | todo |  |
-| 2636 | 0x138c50 | FUN_00138c50 | 2032 | rest | calls2,fpu,rodata2 | 0013adf0 00314da0 | todo |  |
-| 2637 | 0x1684e0 | FUN_001684e0 | 2048 | rest | calls14 | 00167260 00168470 00168d60 00171810 00171ab0 00171ff0 0018a7 | todo |  |
-| 2638 | 0x341cc0 | FUN_00341cc0 | 2048 | rest | calls6,fpu,rodata1 | 0014e3f0 task_create 00156380 003410b0 003416c0 00342680 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
-| 2639 | 0x13faf0 | FUN_0013faf0 | 2144 | rest | calls10 | 0013cd80 0013ce20 0013db70 0013e1d0 0016a220 00171ab0 001835 | todo |  |
-| 2640 | 0x32d410 | FUN_0032d410 | 2160 | rest | calls8 | 00197ff0 00198080 00198200 001a4c80 0032d010 0032d2a0 0032d3 | todo |  |
-| 2641 | 0x33ea40 | FUN_0033ea40 | 2176 | rest | calls8,rodata4 | task_create 00156380 00302ea0 0030d680 0032fcd0 0032ff70 003 | todo |  |
-| 2642 | 0x190f30 | FUN_00190f30 | 2192 | rest | calls5,fpu | 0013aec0 side_getMemberField10 00314da0 00323890 00323b40 | todo |  |
-| 2643 | 0x183c40 | FUN_00183c40 | 2208 | rest | calls9 | 001601a0 0016abf0 00171ab0 00171b30 0017f860 00183740 001837 | todo |  |
-| 2644 | 0x162070 | FUN_00162070 | 2256 | rest | calls11,rodata5 | array_setS16 0012f9c0 task_create 0015ed70 001601c0 00173b90 | todo |  |
-| 2645 | 0x206df0 | FUN_00206df0 | 2256 | rest | calls13,fpu,rodata1 | 00127120 001272d8 0012eef0 0012fb50 00160790 0018d780 0018da | todo |  |
-| 2646 | 0x312cb0 | FUN_00312cb0 | 2272 | rest | calls6 | 00101150 001014c8 001017f0 00102810 0010cee0 00312c20 | todo |  |
-| 2647 | 0x13a500 | FUN_0013a500 | 2288 | rest | calls5,fpu | 0014e3f0 00171be0 rand_unitFloat 00351390 00351420 | todo |  |
-| 2648 | 0x149df0 | FUN_00149df0 | 2288 | rest | calls8 | 00142270 00143280 001432f0 001433c0 00143490 00143500 001437 | todo |  |
-| 2649 | 0x352240 | FUN_00352240 | 2288 | rest | calls15,rodata9 | 0014e3f0 task_create 00156380 001a3420 00301ae0 0030d630 003 | todo |  |
-| 2650 | 0x1810e0 | FUN_001810e0 | 2368 | rest | calls28 | array_setS16 0012fe90 0015c870 001619d0 0017e850 0017ea30 00 | todo |  |
-| 2651 | 0x33d070 | FUN_0033d070 | 2368 | rest | calls7,rodata1 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 0033c4 | todo |  |
-| 2652 | 0x136040 | FUN_00136040 | 2400 | rest | calls8,rodata11 | task_create 001a0c00 0031e7f0 00322b60 003236d0 00323890 003 | todo |  |
-| 2653 | 0x19adb0 | FUN_0019adb0 | 2480 | rest | calls4,fpu | 00155ca0 scene_change pool_freeBlockCoalesce 0031c880 | todo |  |
-| 2654 | 0x173c20 | FUN_00173c20 | 2512 | rest | calls10,fpu,rodata1 | 0012eef0 0012efd0 0012fb50 00160790 00189f20 0018d780 0018da | todo |  |
-| 2655 | 0x3543f0 | FUN_003543f0 | 2608 | rest | calls14,rodata7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 0013c3f0 0013e7f0  | todo |  |
-| 2656 | 0x327240 | FUN_00327240 | 2656 | rest | calls12,fpu | 0031ad50 0031b0d0 0031b310 0031f4c0 00321f70 00321f90 00321f | todo |  |
-| 2657 | 0x337230 | FUN_00337230 | 2688 | rest | calls11,rodata3 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00140740 0016a220  | todo |  |
-| 2658 | 0x15f6d0 | FUN_0015f6d0 | 2768 | rest | calls5 | 0015c5b0 0015ed00 0015ed90 0015ee90 0018e360 | todo |  |
-| 2659 | 0x17c4c0 | FUN_0017c4c0 | 2864 | rest | calls5,fpu | 0014e3f0 001788c0 0017cff0 0017d260 0017d2e0 | todo |  |
-| 2660 | 0x33f940 | FUN_0033f940 | 2864 | rest | calls9,rodata3 | 00155ca0 00302ae0 00302b40 00302ba0 00302e00 00302e50 003404 | todo |  |
-| 2661 | 0x1380f0 | FUN_001380f0 | 2912 | rest | calls2,fpu,rodata2 | 0013adf0 00314da0 | todo |  |
-| 2662 | 0x1354a0 | FUN_001354a0 | 2976 | rest | calls19,fpu,rodata2 | 00131e40 00137130 0013b010 0013b150 0013b420 0014bd10 0014bd | todo |  |
-| 2663 | 0x192da0 | FUN_00192da0 | 3024 | rest | calls5,fpu,rodata8 | 001297c8 001788c0 00192d60 0020a3e0 003542b0 | todo |  |
-| 2664 | 0x324260 | FUN_00324260 | 3024 | rest | calls5,fpu,rodata1 | math_fabsf 00312b40 00314430 00321f90 00321fe0 | todo |  |
-| 2665 | 0x313590 | FUN_00313590 | 3056 | rest | calls11,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 fptodp 00122918 | todo |  |
-| 2666 | 0x154ab0 | FUN_00154ab0 | 3280 | rest | calls13,rodata4 | 00130800 00155780 scene_setNext 00156380 001745f0 001a0790 0 | todo |  |
-| 2667 | 0x1986e0 | FUN_001986e0 | 3632 | rest | calls3,rodata16 | 00155ca0 0019f5f0 0019f600 | todo |  |
-| 2668 | 0x1325d0 | FUN_001325d0 | 3792 | rest | calls13,fpu | 00131e40 00132290 0013adf0 0013b010 0013b150 0014e3f0 00171b | todo |  |
-| 2669 | 0x19d740 | FUN_0019d740 | 5024 | rest | calls19,rodata12 | 0014cc60 scene_change 00156350 00174c40 0018a1c0 0018a2f0 00 | todo |  |
-| 2670 | 0x199510 | FUN_00199510 | 6048 | rest | calls3,rodata16 | 0019f5f0 0019f600 001a4b80 | todo |  |
-| 2671 | 0x30da70 | FUN_0030da70 | 7936 | rest | calls42,fpu,rodata36 | 0012e930 0012f7f0 0012f9c0 0013b460 0013b5e0 0013b720 0014b0 | todo |  |
-| 2672 | 0x2076f0 | FUN_002076f0 | 96 | retry | - |  | parked | parked after batch 20261031-200032 / batch note: best 92.6%: retry tried merged a<33//a==255 + ternary ?1:0 tail and r=1; (r<<n)&m ? r : 0 tail; both give sltu v0,zero,v0 (bool conversion) instead of beqzl+move v0,zero, and slti still goes to v0 not at. Untried: goto/single-exit with r live across the 255 compare, unsigned short temp for mask, char return type |
-| 2673 | 0x130980 | FUN_00130980 | 512 | retry | calls2,fpu | 00132240 rand_unitFloat | matched | src/fun_00130980.c |
-| 2674 | 0x171810 | FUN_00171810 | 672 | retry | calls2 | 001717c0 00171ad0 | parked | parked after batch 20261031-200032 / batch note: best 96.7%: 664 bytes now equal. Source shape found: SlotPair{u16 x,y} tab[64]/tab2[64] with for(i<64) loops (CW unrolls x8, i+=8), pointer locals p3,p2,r. Left: prologue a0/a1->s5/s4 moves scheduled later in ours, s2/s3 init order swapped; case 2 needs 'move a0,s2' copy + base s1 offsets (p2[] in case 2 gives copy but s2-based x/y/stores; s->tab gives s1 base but no copy). Untried: q=s->tab local in case 2, p2 decl first with p2[i] loop only. |
-| 2675 | 0x14cb80 | FUN_0014cb80 | 224 | retry | calls4 | 0014c0c0 001b4a30 001bb010 001bbe20 | matched | src/fun_0014cb80.c |
-| 2676 | 0x131e40 | FUN_00131e40 | 1024 | retry | rodata1 |  | parked | parked after batch 20261031-200032 / batch note: best 92.8%: tried (1) param declared unsigned short id: front andi's now re-done per block like target, but tail still CSEs id (92.8%); (2) front part as static inline sub(u16 id,int flag): identical 92.8%; (3) tail team checks as static inline team(int player, unsigned short id, int r) called as team(player,id,sub(id,flag)): the tail andi a1,0xffff per block now MATCH target (no andi diffs left in tail, only a nop/li 0x2f scheduling), but sub() nested as an argument was NOT inlined (30%). Next: unsigned short param + r = sub(id,flag) as a statement (or inline front body) + return team(player,id,r). |
+| 37 | 0x140f40 | FUN_00140f40 | 16 | leaf | - |  | todo |  |
+| 38 | 0x143970 | FUN_00143970 | 16 | leaf | - |  | matched | done before the queue existed |
+| 39 | 0x143c00 | FUN_00143c00 | 16 | leaf | - |  | todo |  |
+| 40 | 0x143fd0 | FUN_00143fd0 | 16 | leaf | - |  | todo |  |
+| 41 | 0x1444b0 | FUN_001444b0 | 16 | leaf | - |  | todo |  |
+| 42 | 0x14a9b0 | FUN_0014a9b0 | 16 | leaf | - |  | todo |  |
+| 43 | 0x14b540 | FUN_0014b540 | 16 | leaf | - |  | matched | src/fun_0014b540.c |
+| 44 | 0x14ba70 | FUN_0014ba70 | 16 | leaf | - |  | matched | src/fun_0014ba70.c |
+| 45 | 0x14df50 | FUN_0014df50 | 16 | leaf | - |  | todo |  |
+| 46 | 0x1559e0 | FUN_001559e0 | 16 | leaf | - |  | matched | src/fun_001559e0.c |
+| 47 | 0x155dc0 | FUN_00155dc0 | 16 | leaf | - |  | matched | src/fun_00155dc0.c |
+| 48 | 0x156c40 | FUN_00156c40 | 16 | leaf | - |  | todo |  |
+| 49 | 0x15ee00 | FUN_0015ee00 | 16 | leaf | - |  | matched | src/fun_0015ee00.c |
+| 50 | 0x15eee0 | FUN_0015eee0 | 16 | leaf | - |  | matched | src/fun_0015eee0.c |
+| 51 | 0x1601a0 | FUN_001601a0 | 16 | leaf | - |  | matched | src/fun_001601a0.c |
+| 52 | 0x1601b0 | FUN_001601b0 | 16 | leaf | - |  | matched | src/fun_001601b0.c |
+| 53 | 0x1609d0 | FUN_001609d0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 54 | 0x161ca0 | FUN_00161ca0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 55 | 0x161cb0 | FUN_00161cb0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 56 | 0x161cc0 | FUN_00161cc0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 57 | 0x161cd0 | FUN_00161cd0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 58 | 0x161ce0 | FUN_00161ce0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 59 | 0x163d70 | FUN_00163d70 | 16 | leaf | - |  | matched | src/fun_00163d70.c |
+| 60 | 0x163de0 | FUN_00163de0 | 16 | leaf | - |  | matched | src/fun_00163de0.c |
+| 61 | 0x163df0 | FUN_00163df0 | 16 | leaf | - |  | matched | src/fun_00163df0.c |
+| 62 | 0x167df0 | FUN_00167df0 | 16 | leaf | - |  | todo |  |
+| 63 | 0x170590 | FUN_00170590 | 16 | leaf | - |  | todo |  |
+| 64 | 0x1756a0 | FUN_001756a0 | 16 | leaf | - |  | matched | src/fun_001756a0.c |
+| 65 | 0x1770c0 | FUN_001770c0 | 16 | leaf | - |  | matched | src/fun_001770c0.c |
+| 66 | 0x178460 | FUN_00178460 | 16 | leaf | - |  | matched | src/fun_00178460.c |
+| 67 | 0x178720 | FUN_00178720 | 16 | leaf | - |  | matched | src/fun_00178720.c |
+| 68 | 0x17ab10 | FUN_0017ab10 | 16 | leaf | - |  | todo |  |
+| 69 | 0x17ae50 | FUN_0017ae50 | 16 | leaf | - |  | todo |  |
+| 70 | 0x17ae60 | FUN_0017ae60 | 16 | leaf | - |  | todo |  |
+| 71 | 0x17ae70 | FUN_0017ae70 | 16 | leaf | - |  | todo |  |
+| 72 | 0x17ae80 | FUN_0017ae80 | 16 | leaf | - |  | todo |  |
+| 73 | 0x17dba0 | FUN_0017dba0 | 16 | leaf | - |  | matched | src/fun_0017dba0.c |
+| 74 | 0x17dbb0 | FUN_0017dbb0 | 16 | leaf | - |  | matched | src/fun_0017dbb0.c |
+| 75 | 0x17e6d0 | FUN_0017e6d0 | 16 | leaf | - |  | todo |  |
+| 76 | 0x17e780 | FUN_0017e780 | 16 | leaf | - |  | todo |  |
+| 77 | 0x180120 | FUN_00180120 | 16 | leaf | - |  | matched | src/fun_00180120.c |
+| 78 | 0x181cd0 | FUN_00181cd0 | 16 | leaf | - |  | todo |  |
+| 79 | 0x181d40 | FUN_00181d40 | 16 | leaf | - |  | todo |  |
+| 80 | 0x182310 | FUN_00182310 | 16 | leaf | - |  | matched | done before the queue existed |
+| 81 | 0x182320 | FUN_00182320 | 16 | leaf | - |  | matched | done before the queue existed |
+| 82 | 0x187e20 | FUN_00187e20 | 16 | leaf | - |  | matched | src/fun_00187e20.c |
+| 83 | 0x189750 | FUN_00189750 | 16 | leaf | - |  | todo |  |
+| 84 | 0x189990 | FUN_00189990 | 16 | leaf | - |  | matched | src/fun_00189990.c |
+| 85 | 0x1899a0 | FUN_001899a0 | 16 | leaf | - |  | matched | src/fun_001899a0.c |
+| 86 | 0x1899b0 | FUN_001899b0 | 16 | leaf | - |  | matched | src/fun_001899b0.c |
+| 87 | 0x18b570 | FUN_0018b570 | 16 | leaf | - |  | matched | src/fun_0018b570.c |
+| 88 | 0x18d6f0 | FUN_0018d6f0 | 16 | leaf | - |  | matched | src/fun_0018d6f0.c |
+| 89 | 0x18d700 | FUN_0018d700 | 16 | leaf | - |  | matched | src/fun_0018d700.c |
+| 90 | 0x18d720 | FUN_0018d720 | 16 | leaf | - |  | matched | src/fun_0018d720.c |
+| 91 | 0x18dc60 | FUN_0018dc60 | 16 | leaf | - |  | matched | src/fun_0018dc60.c |
+| 92 | 0x18dc70 | FUN_0018dc70 | 16 | leaf | - |  | matched | src/fun_0018dc70.c |
+| 93 | 0x193e80 | FUN_00193e80 | 16 | leaf | - |  | matched | src/fun_00193e80.c |
+| 94 | 0x193e90 | FUN_00193e90 | 16 | leaf | - |  | matched | src/fun_00193e90.c |
+| 95 | 0x1941c0 | FUN_001941c0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 96 | 0x1941d0 | FUN_001941d0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 97 | 0x1941e0 | FUN_001941e0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 98 | 0x194d70 | FUN_00194d70 | 16 | leaf | - |  | matched | done before the queue existed |
+| 99 | 0x198380 | FUN_00198380 | 16 | leaf | - |  | matched | src/fun_00198380.c |
+| 100 | 0x19c4d0 | FUN_0019c4d0 | 16 | leaf | - |  | matched | src/fun_0019c4d0.c |
+| 101 | 0x19c4e0 | FUN_0019c4e0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 102 | 0x19c520 | FUN_0019c520 | 16 | leaf | - |  | matched | src/fun_0019c520.c |
+| 103 | 0x19c840 | FUN_0019c840 | 16 | leaf | - |  | todo |  |
+| 104 | 0x19c850 | FUN_0019c850 | 16 | leaf | - |  | todo |  |
+| 105 | 0x19c880 | FUN_0019c880 | 16 | leaf | - |  | todo |  |
+| 106 | 0x19c890 | FUN_0019c890 | 16 | leaf | - |  | todo |  |
+| 107 | 0x19c8c0 | FUN_0019c8c0 | 16 | leaf | - |  | todo |  |
+| 108 | 0x19c8d0 | FUN_0019c8d0 | 16 | leaf | - |  | todo |  |
+| 109 | 0x19c900 | FUN_0019c900 | 16 | leaf | - |  | todo |  |
+| 110 | 0x19c910 | FUN_0019c910 | 16 | leaf | - |  | todo |  |
+| 111 | 0x19c940 | FUN_0019c940 | 16 | leaf | - |  | todo |  |
+| 112 | 0x19c950 | FUN_0019c950 | 16 | leaf | - |  | todo |  |
+| 113 | 0x19ca40 | FUN_0019ca40 | 16 | leaf | - |  | matched | done before the queue existed |
+| 114 | 0x19ccd0 | FUN_0019ccd0 | 16 | leaf | - |  | todo |  |
+| 115 | 0x19cce0 | FUN_0019cce0 | 16 | leaf | - |  | todo |  |
+| 116 | 0x19cd30 | FUN_0019cd30 | 16 | leaf | - |  | todo |  |
+| 117 | 0x19ce00 | FUN_0019ce00 | 16 | leaf | - |  | todo |  |
+| 118 | 0x19ce90 | FUN_0019ce90 | 16 | leaf | - |  | todo |  |
+| 119 | 0x19cee0 | FUN_0019cee0 | 16 | leaf | - |  | todo |  |
+| 120 | 0x19d150 | FUN_0019d150 | 16 | leaf | - |  | todo |  |
+| 121 | 0x19d180 | FUN_0019d180 | 16 | leaf | - |  | todo |  |
+| 122 | 0x19d190 | FUN_0019d190 | 16 | leaf | - |  | todo |  |
+| 123 | 0x19eae0 | FUN_0019eae0 | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
+| 124 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
+| 125 | 0x19f280 | FUN_0019f280 | 16 | leaf | - |  | matched | src/fun_0019f280.c |
+| 126 | 0x19f290 | FUN_0019f290 | 16 | leaf | - |  | matched | src/fun_0019f290.c |
+| 127 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
+| 128 | 0x19f2b0 | FUN_0019f2b0 | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
+| 129 | 0x19f2c0 | FUN_0019f2c0 | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
+| 130 | 0x19f2d0 | FUN_0019f2d0 | 16 | leaf | - |  | matched | src/fun_0019f2d0.c |
+| 131 | 0x19f2e0 | FUN_0019f2e0 | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
+| 132 | 0x19f2f0 | FUN_0019f2f0 | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
+| 133 | 0x19f300 | FUN_0019f300 | 16 | leaf | - |  | matched | src/fun_0019f300.c |
+| 134 | 0x19f310 | FUN_0019f310 | 16 | leaf | - |  | matched | src/fun_0019f310.c |
+| 135 | 0x19f340 | FUN_0019f340 | 16 | leaf | - |  | matched | src/fun_0019f340.c |
+| 136 | 0x19f350 | FUN_0019f350 | 16 | leaf | - |  | matched | src/fun_0019f350.c |
+| 137 | 0x19f360 | FUN_0019f360 | 16 | leaf | - |  | matched | src/fun_0019f360.c |
+| 138 | 0x19f370 | FUN_0019f370 | 16 | leaf | - |  | matched | src/fun_0019f370.c |
+| 139 | 0x19f380 | FUN_0019f380 | 16 | leaf | - |  | matched | src/fun_0019f380.c |
+| 140 | 0x19f390 | FUN_0019f390 | 16 | leaf | - |  | matched | src/fun_0019f390.c |
+| 141 | 0x19f3a0 | FUN_0019f3a0 | 16 | leaf | - |  | matched | src/fun_0019f3a0.c |
+| 142 | 0x19f3b0 | FUN_0019f3b0 | 16 | leaf | - |  | matched | src/fun_0019f3b0.c |
+| 143 | 0x19f3c0 | FUN_0019f3c0 | 16 | leaf | - |  | matched | src/fun_0019f3c0.c |
+| 144 | 0x19f3d0 | FUN_0019f3d0 | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
+| 145 | 0x19f3e0 | FUN_0019f3e0 | 16 | leaf | - |  | matched | src/fun_0019f3e0.c |
+| 146 | 0x19f3f0 | FUN_0019f3f0 | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
+| 147 | 0x19f400 | FUN_0019f400 | 16 | leaf | - |  | matched | src/fun_0019f400.c |
+| 148 | 0x19f410 | FUN_0019f410 | 16 | leaf | - |  | matched | src/fun_0019f410.c |
+| 149 | 0x19f420 | FUN_0019f420 | 16 | leaf | - |  | matched | src/fun_0019f420.c |
+| 150 | 0x19f430 | FUN_0019f430 | 16 | leaf | - |  | matched | src/fun_0019f430.c |
+| 151 | 0x19f440 | FUN_0019f440 | 16 | leaf | - |  | matched | src/fun_0019f440.c |
+| 152 | 0x19f450 | FUN_0019f450 | 16 | leaf | - |  | matched | src/fun_0019f450.c |
+| 153 | 0x19f460 | FUN_0019f460 | 16 | leaf | - |  | matched | src/fun_0019f460.c |
+| 154 | 0x19f4d0 | FUN_0019f4d0 | 16 | leaf | fpu |  | matched | src/fun_0019f4d0.c |
+| 155 | 0x19f4e0 | FUN_0019f4e0 | 16 | leaf | - |  | matched | src/fun_0019f4e0.c |
+| 156 | 0x19f4f0 | FUN_0019f4f0 | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
+| 157 | 0x19f500 | FUN_0019f500 | 16 | leaf | - |  | matched | src/fun_0019f500.c |
+| 158 | 0x19f550 | FUN_0019f550 | 16 | leaf | - |  | matched | src/fun_0019f550.c |
+| 159 | 0x19f560 | FUN_0019f560 | 16 | leaf | - |  | matched | src/fun_0019f560.c |
+| 160 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
+| 161 | 0x19f5f0 | FUN_0019f5f0 | 16 | leaf | - |  | matched | src/fun_0019f5f0.c |
+| 162 | 0x19f690 | FUN_0019f690 | 16 | leaf | - |  | matched | src/fun_0019f690.c |
+| 163 | 0x19f6a0 | FUN_0019f6a0 | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
+| 164 | 0x19f6b0 | FUN_0019f6b0 | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
+| 165 | 0x19f6c0 | FUN_0019f6c0 | 16 | leaf | - |  | matched | src/fun_0019f6c0.c |
+| 166 | 0x19f6d0 | FUN_0019f6d0 | 16 | leaf | - |  | matched | src/fun_0019f6d0.c |
+| 167 | 0x19f6e0 | FUN_0019f6e0 | 16 | leaf | - |  | matched | src/fun_0019f6e0.c |
+| 168 | 0x19f6f0 | FUN_0019f6f0 | 16 | leaf | - |  | matched | src/fun_0019f6f0.c |
+| 169 | 0x19f700 | FUN_0019f700 | 16 | leaf | - |  | matched | src/fun_0019f700.c |
+| 170 | 0x19f710 | FUN_0019f710 | 16 | leaf | - |  | matched | src/fun_0019f710.c |
+| 171 | 0x19f720 | FUN_0019f720 | 16 | leaf | - |  | matched | src/fun_0019f720.c |
+| 172 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
+| 173 | 0x19f740 | FUN_0019f740 | 16 | leaf | - |  | matched | src/fun_0019f740.c |
+| 174 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
+| 175 | 0x19f770 | FUN_0019f770 | 16 | leaf | - |  | matched | src/fun_0019f770.c |
+| 176 | 0x1a0900 | FUN_001a0900 | 16 | leaf | - |  | matched | src/fun_001a0900.c |
+| 177 | 0x303600 | FUN_00303600 | 16 | leaf | - |  | matched | src/fun_00303600.c |
+| 178 | 0x3036c0 | FUN_003036c0 | 16 | leaf | - |  | matched | src/fun_003036c0.c |
+| 179 | 0x3036d0 | FUN_003036d0 | 16 | leaf | - |  | matched | src/fun_003036d0.c |
+| 180 | 0x3036e0 | FUN_003036e0 | 16 | leaf | - |  | matched | src/fun_003036e0.c |
+| 181 | 0x3059e0 | FUN_003059e0 | 16 | leaf | - |  | matched | src/fun_003059e0.c |
+| 182 | 0x309730 | FUN_00309730 | 16 | leaf | - |  | matched | src/fun_00309730.c |
+| 183 | 0x30ba50 | sceVu0CopyVector | 16 | leaf | - |  | matched | src/fun_0030ba50.c |
+| 184 | 0x30d4f0 | FUN_0030d4f0 | 16 | leaf | - |  | matched | src/fun_0030d4f0.c |
+| 185 | 0x3122a0 | FUN_003122a0 | 16 | leaf | - |  | matched | src/fun_003122a0.c |
+| 186 | 0x3206c0 | FUN_003206c0 | 16 | leaf | - |  | matched | src/fun_003206c0.c |
+| 187 | 0x328850 | FUN_00328850 | 16 | leaf | - |  | todo |  |
+| 188 | 0x328890 | FUN_00328890 | 16 | leaf | - |  | todo |  |
+| 189 | 0x328b00 | FUN_00328b00 | 16 | leaf | - |  | todo |  |
+| 190 | 0x32a740 | FUN_0032a740 | 16 | leaf | - |  | matched | src/fun_0032a740.c |
+| 191 | 0x32acc0 | FUN_0032acc0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 192 | 0x32acd0 | FUN_0032acd0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 193 | 0x32ae60 | FUN_0032ae60 | 16 | leaf | - |  | todo |  |
+| 194 | 0x32aed0 | FUN_0032aed0 | 16 | leaf | - |  | todo |  |
+| 195 | 0x32aee0 | FUN_0032aee0 | 16 | leaf | - |  | todo |  |
+| 196 | 0x32aef0 | FUN_0032aef0 | 16 | leaf | - |  | todo |  |
+| 197 | 0x32af00 | FUN_0032af00 | 16 | leaf | - |  | todo |  |
+| 198 | 0x32af10 | FUN_0032af10 | 16 | leaf | - |  | todo |  |
+| 199 | 0x32af20 | FUN_0032af20 | 16 | leaf | - |  | todo |  |
+| 200 | 0x32af30 | FUN_0032af30 | 16 | leaf | - |  | todo |  |
+| 201 | 0x32afe0 | FUN_0032afe0 | 16 | leaf | - |  | matched | done before the queue existed |
+| 202 | 0x32b3c0 | FUN_0032b3c0 | 16 | leaf | - |  | todo |  |
+| 203 | 0x32b3d0 | FUN_0032b3d0 | 16 | leaf | - |  | todo |  |
+| 204 | 0x33b4e0 | FUN_0033b4e0 | 16 | leaf | - |  | matched | src/fun_0033b4e0.c |
+| 205 | 0x33ba40 | FUN_0033ba40 | 16 | leaf | - |  | matched | src/fun_0033ba40.c |
+| 206 | 0x342e50 | FUN_00342e50 | 16 | leaf | - |  | matched | src/fun_00342e50.c |
+| 207 | 0x344030 | FUN_00344030 | 16 | leaf | - |  | todo |  |
+| 208 | 0x346f10 | FUN_00346f10 | 16 | leaf | - |  | matched | src/fun_00346f10.c |
+| 209 | 0x350d80 | FUN_00350d80 | 16 | leaf | - |  | matched | src/fun_00350d80.c |
+| 210 | 0x351c80 | FUN_00351c80 | 16 | leaf | - |  | matched | src/fun_00351c80.c |
+| 211 | 0x351f90 | FUN_00351f90 | 16 | leaf | - |  | matched | src/fun_00351f90.c |
+| 212 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
+| 213 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
+| 214 | 0x143b80 | FUN_00143b80 | 32 | leaf | - |  | todo |  |
+| 215 | 0x143ba0 | FUN_00143ba0 | 32 | leaf | - |  | todo |  |
+| 216 | 0x143bc0 | FUN_00143bc0 | 32 | leaf | - |  | todo |  |
+| 217 | 0x143be0 | FUN_00143be0 | 32 | leaf | - |  | todo |  |
+| 218 | 0x143c40 | FUN_00143c40 | 32 | leaf | - |  | matched | done before the queue existed |
+| 219 | 0x144330 | FUN_00144330 | 32 | leaf | - |  | todo |  |
+| 220 | 0x144420 | FUN_00144420 | 32 | leaf | - |  | todo |  |
+| 221 | 0x144440 | FUN_00144440 | 32 | leaf | - |  | todo |  |
+| 222 | 0x144460 | FUN_00144460 | 32 | leaf | - |  | todo |  |
+| 223 | 0x1452b0 | FUN_001452b0 | 32 | leaf | - |  | todo |  |
+| 224 | 0x145b90 | FUN_00145b90 | 32 | leaf | - |  | todo |  |
+| 225 | 0x145e30 | FUN_00145e30 | 32 | leaf | - |  | todo |  |
+| 226 | 0x146410 | FUN_00146410 | 32 | leaf | - |  | todo |  |
+| 227 | 0x146430 | FUN_00146430 | 32 | leaf | - |  | todo |  |
+| 228 | 0x146fe0 | FUN_00146fe0 | 32 | leaf | - |  | todo |  |
+| 229 | 0x147000 | FUN_00147000 | 32 | leaf | - |  | todo |  |
+| 230 | 0x147020 | FUN_00147020 | 32 | leaf | - |  | todo |  |
+| 231 | 0x147580 | FUN_00147580 | 32 | leaf | - |  | todo |  |
+| 232 | 0x1475a0 | FUN_001475a0 | 32 | leaf | - |  | todo |  |
+| 233 | 0x147660 | FUN_00147660 | 32 | leaf | - |  | todo |  |
+| 234 | 0x147680 | FUN_00147680 | 32 | leaf | - |  | todo |  |
+| 235 | 0x1486b0 | FUN_001486b0 | 32 | leaf | - |  | todo |  |
+| 236 | 0x1491a0 | FUN_001491a0 | 32 | leaf | - |  | todo |  |
+| 237 | 0x1491c0 | FUN_001491c0 | 32 | leaf | - |  | todo |  |
+| 238 | 0x155fe0 | FUN_00155fe0 | 32 | leaf | - |  | matched | src/fun_00155fe0.c |
+| 239 | 0x15ed00 | FUN_0015ed00 | 32 | leaf | - |  | matched | src/fun_0015ed00.c |
+| 240 | 0x15ef60 | FUN_0015ef60 | 32 | leaf | - |  | matched | src/fun_0015ef60.c |
+| 241 | 0x1619b0 | FUN_001619b0 | 32 | leaf | - |  | matched | src/fun_001619b0.c |
+| 242 | 0x166ba0 | FUN_00166ba0 | 32 | leaf | - |  | matched | src/fun_00166ba0.c |
+| 243 | 0x1699a0 | FUN_001699a0 | 32 | leaf | - |  | matched | src/fun_001699a0.c |
+| 244 | 0x171ab0 | FUN_00171ab0 | 32 | leaf | - |  | matched | src/fun_00171ab0.c |
+| 245 | 0x177f10 | FUN_00177f10 | 32 | leaf | - |  | matched | src/fun_00177f10.c |
+| 246 | 0x17aaf0 | FUN_0017aaf0 | 32 | leaf | - |  | todo |  |
+| 247 | 0x1800d0 | FUN_001800d0 | 32 | leaf | - |  | matched | src/fun_001800d0.c |
+| 248 | 0x180170 | FUN_00180170 | 32 | leaf | - |  | matched | src/fun_00180170.c |
+| 249 | 0x185400 | FUN_00185400 | 32 | leaf | - |  | matched | src/fun_00185400.c |
+| 250 | 0x1859c0 | FUN_001859c0 | 32 | leaf | - |  | matched | src/fun_001859c0.c |
+| 251 | 0x18b580 | FUN_0018b580 | 32 | leaf | - |  | matched | src/fun_0018b580.c |
+| 252 | 0x1970d0 | FUN_001970d0 | 32 | leaf | - |  | matched | src/fun_001970d0.c |
+| 253 | 0x198390 | FUN_00198390 | 32 | leaf | - |  | matched | src/fun_00198390.c |
+| 254 | 0x19c4f0 | FUN_0019c4f0 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
+| 255 | 0x19c5d0 | FUN_0019c5d0 | 32 | leaf | - |  | todo |  |
+| 256 | 0x19c630 | FUN_0019c630 | 32 | leaf | - |  | todo |  |
+| 257 | 0x19c650 | FUN_0019c650 | 32 | leaf | - |  | todo |  |
+| 258 | 0x19c770 | FUN_0019c770 | 32 | leaf | - |  | todo |  |
+| 259 | 0x19c7d0 | FUN_0019c7d0 | 32 | leaf | - |  | todo |  |
+| 260 | 0x19c820 | FUN_0019c820 | 32 | leaf | - |  | todo |  |
+| 261 | 0x19c860 | FUN_0019c860 | 32 | leaf | - |  | todo |  |
+| 262 | 0x19c8a0 | FUN_0019c8a0 | 32 | leaf | - |  | todo |  |
+| 263 | 0x19c8e0 | FUN_0019c8e0 | 32 | leaf | - |  | todo |  |
+| 264 | 0x19c920 | FUN_0019c920 | 32 | leaf | - |  | todo |  |
+| 265 | 0x19c960 | FUN_0019c960 | 32 | leaf | - |  | todo |  |
+| 266 | 0x19c9a0 | FUN_0019c9a0 | 32 | leaf | - |  | todo |  |
+| 267 | 0x19cb00 | FUN_0019cb00 | 32 | leaf | - |  | todo |  |
+| 268 | 0x19ccf0 | FUN_0019ccf0 | 32 | leaf | - |  | todo |  |
+| 269 | 0x19cd10 | FUN_0019cd10 | 32 | leaf | - |  | todo |  |
+| 270 | 0x19cd40 | FUN_0019cd40 | 32 | leaf | - |  | todo |  |
+| 271 | 0x19cd90 | FUN_0019cd90 | 32 | leaf | - |  | todo |  |
+| 272 | 0x19ce10 | FUN_0019ce10 | 32 | leaf | - |  | todo |  |
+| 273 | 0x19cea0 | FUN_0019cea0 | 32 | leaf | - |  | todo |  |
+| 274 | 0x19cec0 | FUN_0019cec0 | 32 | leaf | - |  | todo |  |
+| 275 | 0x19cff0 | FUN_0019cff0 | 32 | leaf | - |  | todo |  |
+| 276 | 0x19d010 | FUN_0019d010 | 32 | leaf | - |  | todo |  |
+| 277 | 0x19d050 | FUN_0019d050 | 32 | leaf | - |  | todo |  |
+| 278 | 0x19d0d0 | FUN_0019d0d0 | 32 | leaf | - |  | todo |  |
+| 279 | 0x19d0f0 | FUN_0019d0f0 | 32 | leaf | - |  | todo |  |
+| 280 | 0x19d110 | FUN_0019d110 | 32 | leaf | - |  | todo |  |
+| 281 | 0x19d130 | FUN_0019d130 | 32 | leaf | - |  | todo |  |
+| 282 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | todo |  |
+| 283 | 0x19f5d0 | FUN_0019f5d0 | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
+| 284 | 0x19f660 | FUN_0019f660 | 32 | leaf | - |  | matched | src/fun_0019f660.c |
+| 285 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
+| 286 | 0x1a0610 | floatToFixed16 | 32 | leaf | fpu |  | matched | src/fun_001a0610.c |
+| 287 | 0x1a0bc0 | FUN_001a0bc0 | 32 | leaf | - |  | matched | src/fun_001a0bc0.c |
+| 288 | 0x1a0be0 | FUN_001a0be0 | 32 | leaf | - |  | matched | src/fun_001a0be0.c |
+| 289 | 0x203940 | FUN_00203940 | 32 | leaf | - |  | matched | src/fun_00203940.c |
+| 290 | 0x20a3a0 | FUN_0020a3a0 | 32 | leaf | - |  | matched | src/fun_0020a3a0.c |
+| 291 | 0x20a3c0 | FUN_0020a3c0 | 32 | leaf | - |  | matched | src/fun_0020a3c0.c |
+| 292 | 0x20a3e0 | FUN_0020a3e0 | 32 | leaf | - |  | matched | src/fun_0020a3e0.c |
+| 293 | 0x20a400 | FUN_0020a400 | 32 | leaf | - |  | matched | src/fun_0020a400.c |
+| 294 | 0x20c0f0 | FUN_0020c0f0 | 32 | leaf | - |  | matched | src/fun_0020c0f0.c |
+| 295 | 0x301110 | FUN_00301110 | 32 | leaf | - |  | matched | src/fun_00301110.c |
+| 296 | 0x3036a0 | FUN_003036a0 | 32 | leaf | - |  | matched | src/fun_003036a0.c |
+| 297 | 0x307610 | FUN_00307610 | 32 | leaf | - |  | matched | src/fun_00307610.c |
+| 298 | 0x30d3d0 | FUN_0030d3d0 | 32 | leaf | - |  | matched | src/fun_0030d3d0.c |
+| 299 | 0x311250 | FUN_00311250 | 32 | leaf | - |  | matched | src/fun_00311250.c |
+| 300 | 0x311e90 | FUN_00311e90 | 32 | leaf | - |  | matched | src/fun_00311e90.c |
+| 301 | 0x312a10 | FUN_00312a10 | 32 | leaf | - |  | matched | src/fun_00312a10.c |
+| 302 | 0x31ea70 | FUN_0031ea70 | 32 | leaf | - |  | matched | src/fun_0031ea70.c |
+| 303 | 0x31f460 | FUN_0031f460 | 32 | leaf | - |  | matched | src/fun_0031f460.c |
+| 304 | 0x321f70 | FUN_00321f70 | 32 | leaf | - |  | matched | src/fun_00321f70.c |
+| 305 | 0x322ae0 | FUN_00322ae0 | 32 | leaf | - |  | matched | src/fun_00322ae0.c |
+| 306 | 0x322b40 | FUN_00322b40 | 32 | leaf | - |  | matched | src/fun_00322b40.c |
+| 307 | 0x3234f0 | FUN_003234f0 | 32 | leaf | - |  | matched | src/fun_003234f0.c |
+| 308 | 0x328330 | FUN_00328330 | 32 | leaf | - |  | todo |  |
+| 309 | 0x328350 | FUN_00328350 | 32 | leaf | - |  | todo |  |
+| 310 | 0x328370 | FUN_00328370 | 32 | leaf | - |  | todo |  |
+| 311 | 0x328740 | FUN_00328740 | 32 | leaf | - |  | todo |  |
+| 312 | 0x328b10 | FUN_00328b10 | 32 | leaf | - |  | todo |  |
+| 313 | 0x328b30 | FUN_00328b30 | 32 | leaf | - |  | todo |  |
+| 314 | 0x328b50 | FUN_00328b50 | 32 | leaf | - |  | todo |  |
+| 315 | 0x328c50 | FUN_00328c50 | 32 | leaf | - |  | todo |  |
+| 316 | 0x329ff0 | FUN_00329ff0 | 32 | leaf | - |  | matched | src/fun_00329ff0.c |
+| 317 | 0x32a030 | FUN_0032a030 | 32 | leaf | - |  | matched | src/fun_0032a030.c |
+| 318 | 0x32b490 | FUN_0032b490 | 32 | leaf | - |  | todo |  |
+| 319 | 0x32b9c0 | FUN_0032b9c0 | 32 | leaf | - |  | todo |  |
+| 320 | 0x32ba20 | FUN_0032ba20 | 32 | leaf | - |  | todo |  |
+| 321 | 0x32bb30 | FUN_0032bb30 | 32 | leaf | - |  | todo |  |
+| 322 | 0x32c890 | FUN_0032c890 | 32 | leaf | - |  | matched | src/fun_0032c890.c |
+| 323 | 0x341170 | FUN_00341170 | 32 | leaf | - |  | matched | src/fun_00341170.c |
+| 324 | 0x341190 | FUN_00341190 | 32 | leaf | - |  | matched | src/fun_00341190.c |
+| 325 | 0x342e90 | FUN_00342e90 | 32 | leaf | - |  | matched | src/fun_00342e90.c |
+| 326 | 0x343000 | FUN_00343000 | 32 | leaf | - |  | matched | src/fun_00343000.c |
+| 327 | 0x3431d0 | FUN_003431d0 | 32 | leaf | - |  | matched | src/fun_003431d0.c |
+| 328 | 0x343700 | FUN_00343700 | 32 | leaf | - |  | matched | src/fun_00343700.c |
+| 329 | 0x34a090 | FUN_0034a090 | 32 | leaf | - |  | matched | done before the queue existed |
+| 330 | 0x12e8c0 | FUN_0012e8c0 | 48 | leaf | - |  | matched | src/fun_0012e8c0.c |
+| 331 | 0x12e8f0 | FUN_0012e8f0 | 48 | leaf | - |  | matched | src/fun_0012e8f0.c |
+| 332 | 0x13d510 | FUN_0013d510 | 48 | leaf | rodata1 |  | matched | src/fun_0013d510.c |
+| 333 | 0x13e170 | FUN_0013e170 | 48 | leaf | - |  | matched | src/fun_0013e170.c |
+| 334 | 0x13e1a0 | FUN_0013e1a0 | 48 | leaf | - |  | matched | src/fun_0013e1a0.c |
+| 335 | 0x13e1d0 | FUN_0013e1d0 | 48 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
+| 336 | 0x141c70 | FUN_00141c70 | 48 | leaf | - |  | matched | src/fun_00141c70.c |
+| 337 | 0x143850 | FUN_00143850 | 48 | leaf | - |  | matched | src/fun_00143850.c |
+| 338 | 0x144300 | FUN_00144300 | 48 | leaf | - |  | todo |  |
+| 339 | 0x144480 | FUN_00144480 | 48 | leaf | - |  | todo |  |
+| 340 | 0x145090 | FUN_00145090 | 48 | leaf | - |  | matched | done before the queue existed |
+| 341 | 0x1452d0 | FUN_001452d0 | 48 | leaf | - |  | todo |  |
+| 342 | 0x145300 | FUN_00145300 | 48 | leaf | - |  | todo |  |
+| 343 | 0x147ba0 | FUN_00147ba0 | 48 | leaf | - |  | todo |  |
+| 344 | 0x149d90 | FUN_00149d90 | 48 | leaf | - |  | todo |  |
+| 345 | 0x149dc0 | FUN_00149dc0 | 48 | leaf | - |  | todo |  |
+| 346 | 0x152810 | FUN_00152810 | 48 | leaf | - |  | matched | src/fun_00152810.c |
+| 347 | 0x152ae0 | FUN_00152ae0 | 48 | leaf | - |  | matched | src/fun_00152ae0.c |
+| 348 | 0x153340 | FUN_00153340 | 48 | leaf | - |  | matched | src/fun_00153340.c |
+| 349 | 0x1565e0 | FUN_001565e0 | 48 | leaf | - |  | todo |  |
+| 350 | 0x156690 | FUN_00156690 | 48 | leaf | - |  | todo |  |
+| 351 | 0x156d20 | FUN_00156d20 | 48 | leaf | - |  | todo |  |
+| 352 | 0x15f070 | FUN_0015f070 | 48 | leaf | - |  | matched | src/fun_0015f070.c |
+| 353 | 0x160fe0 | FUN_00160fe0 | 48 | leaf | - |  | matched | src/fun_00160fe0.c |
+| 354 | 0x161010 | FUN_00161010 | 48 | leaf | - |  | matched | src/fun_00161010.c |
+| 355 | 0x163d40 | FUN_00163d40 | 48 | leaf | - |  | matched | src/fun_00163d40.c |
+| 356 | 0x168d30 | FUN_00168d30 | 48 | leaf | - |  | matched | src/fun_00168d30.c |
+| 357 | 0x1769f0 | FUN_001769f0 | 48 | leaf | rodata1 |  | matched | src/fun_001769f0.c |
+| 358 | 0x176a20 | FUN_00176a20 | 48 | leaf | rodata1 |  | matched | src/fun_00176a20.c |
+| 359 | 0x176a50 | FUN_00176a50 | 48 | leaf | rodata1 |  | matched | src/fun_00176a50.c |
+| 360 | 0x176a80 | FUN_00176a80 | 48 | leaf | rodata1 |  | matched | src/fun_00176a80.c |
+| 361 | 0x1786f0 | FUN_001786f0 | 48 | leaf | - |  | matched | src/fun_001786f0.c |
+| 362 | 0x17a500 | FUN_0017a500 | 48 | leaf | - |  | todo |  |
+| 363 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
+| 364 | 0x187000 | FUN_00187000 | 48 | leaf | - |  | matched | src/fun_00187000.c |
+| 365 | 0x187030 | FUN_00187030 | 48 | leaf | - |  | matched | src/fun_00187030.c |
+| 366 | 0x189e60 | FUN_00189e60 | 48 | leaf | - |  | matched | src/fun_00189e60.c |
+| 367 | 0x189e90 | FUN_00189e90 | 48 | leaf | - |  | matched | src/fun_00189e90.c |
+| 368 | 0x189fb0 | FUN_00189fb0 | 48 | leaf | - |  | matched | src/fun_00189fb0.c |
+| 369 | 0x18a130 | FUN_0018a130 | 48 | leaf | - |  | matched | src/fun_0018a130.c |
+| 370 | 0x18ade0 | FUN_0018ade0 | 48 | leaf | - |  | matched | src/fun_0018ade0.c |
+| 371 | 0x18c750 | maxS16 | 48 | leaf | - |  | matched | src/fun_0018c750.c |
+| 372 | 0x18cc20 | FUN_0018cc20 | 48 | leaf | - |  | matched | src/fun_0018cc20.c |
+| 373 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | matched | src/fun_001986b0.c |
+| 374 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | parked | 48 B. lb g; ==1 -> v0=1 via dsll32/dsra32 sign-extend, ==0 -> 0, else -1. CW folds the char cast of 1 or turns the ladder into sltu/dsubu; switch gives a different branch order (best 63%). Tried if-chains, switch, signed char local, casts. optsweep: only opt_rebuildconditionals off reaches equal length (6 words differ). Revisit with the type of g. |
+| 375 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
+| 376 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
+| 377 | 0x1a3210 | FUN_001a3210 | 48 | leaf | - |  | matched | src/fun_001a3210.c |
+| 378 | 0x303480 | FUN_00303480 | 48 | leaf | - |  | matched | src/fun_00303480.c |
+| 379 | 0x305060 | FUN_00305060 | 48 | leaf | - |  | matched | src/fun_00305060.c |
+| 380 | 0x3087d0 | list_getLast | 48 | leaf | - |  | matched | src/fun_003087d0.c |
+| 381 | 0x309740 | FUN_00309740 | 48 | leaf | - |  | matched | src/fun_00309740.c |
+| 382 | 0x3128d0 | FUN_003128d0 | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
+| 383 | 0x312900 | FUN_00312900 | 48 | leaf | rodata1 |  | matched | src/fun_00312900.c |
+| 384 | 0x3208d0 | FUN_003208d0 | 48 | leaf | - |  | matched | src/fun_003208d0.c |
+| 385 | 0x322180 | FUN_00322180 | 48 | leaf | - |  | matched | src/fun_00322180.c |
+| 386 | 0x324230 | FUN_00324230 | 48 | leaf | - |  | matched | src/fun_00324230.c |
+| 387 | 0x328300 | FUN_00328300 | 48 | leaf | - |  | todo |  |
+| 388 | 0x328410 | FUN_00328410 | 48 | leaf | - |  | todo |  |
+| 389 | 0x328760 | FUN_00328760 | 48 | leaf | - |  | todo |  |
+| 390 | 0x328860 | FUN_00328860 | 48 | leaf | - |  | todo |  |
+| 391 | 0x32a850 | FUN_0032a850 | 48 | leaf | - |  | matched | src/fun_0032a850.c |
+| 392 | 0x32b4b0 | FUN_0032b4b0 | 48 | leaf | - |  | todo |  |
+| 393 | 0x32b4e0 | FUN_0032b4e0 | 48 | leaf | - |  | todo |  |
+| 394 | 0x32c8b0 | FUN_0032c8b0 | 48 | leaf | - |  | matched | src/fun_0032c8b0.c |
+| 395 | 0x342d00 | FUN_00342d00 | 48 | leaf | - |  | matched | src/fun_00342d00.c |
+| 396 | 0x342eb0 | FUN_00342eb0 | 48 | leaf | - |  | matched | src/fun_00342eb0.c |
+| 397 | 0x351fa0 | FUN_00351fa0 | 48 | leaf | - |  | matched | src/fun_00351fa0.c |
+| 398 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | parked | 48 B, five stores 810,7c0,7d0,7c8,7e0 into one region: ours pre-hoists lui a0/v1 and reuses it, target repeats lui v1 / sw at the end. Best 82.5% (3 words) at -O3/-O4. Tried store permutations, chained assignment, pointer type for 7c8, 7c0-first. optsweep: no lower level or opt_* off improves on 3 words. Revisit after the struct pass. |
+| 399 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | parked | 48 B, g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF on u16s. Target keeps 0x3fff in a register (daddiu a2) with xor, andi 0xffff, andi 0x3fff; CW folds the constant into xori (best 43.8%). Tried casts, short/int mask locals. optsweep: equal length only at -O2 (10 of 12 words differ), nothing at -O4. Revisit after the struct pass. |
+| 400 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
+| 401 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
+| 402 | 0x147540 | FUN_00147540 | 64 | leaf | - |  | todo |  |
+| 403 | 0x147c40 | FUN_00147c40 | 64 | leaf | - |  | todo |  |
+| 404 | 0x148c60 | FUN_00148c60 | 64 | leaf | - |  | todo |  |
+| 405 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | matched | src/fun_0014a8f0.c |
+| 406 | 0x1507a0 | FUN_001507a0 | 64 | leaf | - |  | matched | src/fun_001507a0.c |
+| 407 | 0x150ee0 | FUN_00150ee0 | 64 | leaf | - |  | matched | src/fun_00150ee0.c |
+| 408 | 0x15c5c0 | FUN_0015c5c0 | 64 | leaf | - |  | matched | src/fun_0015c5c0.c |
+| 409 | 0x15ca40 | FUN_0015ca40 | 64 | leaf | - |  | matched | src/fun_0015ca40.c |
+| 410 | 0x160750 | FUN_00160750 | 64 | leaf | - |  | matched | src/fun_00160750.c |
+| 411 | 0x1635f0 | FUN_001635f0 | 64 | leaf | - |  | matched | src/fun_001635f0.c |
+| 412 | 0x1659a0 | FUN_001659a0 | 64 | leaf | - |  | matched | src/fun_001659a0.c |
+| 413 | 0x1659e0 | FUN_001659e0 | 64 | leaf | - |  | matched | src/fun_001659e0.c |
+| 414 | 0x1681a0 | FUN_001681a0 | 64 | leaf | - |  | matched | src/fun_001681a0.c |
+| 415 | 0x168240 | FUN_00168240 | 64 | leaf | - |  | matched | src/fun_00168240.c |
+| 416 | 0x176330 | FUN_00176330 | 64 | leaf | - |  | matched | src/fun_00176330.c |
+| 417 | 0x17dac0 | FUN_0017dac0 | 64 | leaf | - |  | matched | src/fun_0017dac0.c |
+| 418 | 0x17e980 | FUN_0017e980 | 64 | leaf | - |  | matched | src/fun_0017e980.c |
+| 419 | 0x180130 | FUN_00180130 | 64 | leaf | - |  | matched | src/fun_00180130.c |
+| 420 | 0x181d50 | FUN_00181d50 | 64 | leaf | - |  | todo |  |
+| 421 | 0x187f80 | FUN_00187f80 | 64 | leaf | - |  | todo |  |
+| 422 | 0x187fc0 | FUN_00187fc0 | 64 | leaf | - |  | todo |  |
+| 423 | 0x188680 | FUN_00188680 | 64 | leaf | - |  | matched | src/fun_00188680.c |
+| 424 | 0x1892e0 | FUN_001892e0 | 64 | leaf | - |  | matched | src/fun_001892e0.c |
+| 425 | 0x189e10 | FUN_00189e10 | 64 | leaf | - |  | parked | 64 B, returns a==0?1:0. Target has 3 unreachable trailing blocks (move v0,zero; b; nop) after the default branch, with beql in the head. Plain switch gives 61.5% and drops them; extra cases add compares. optsweep: only opt_common_subs off reaches equal length (15 words differ). Probably a switch/ladder shape from a macro or inlined helper; revisit with types. |
+| 426 | 0x18a0a0 | side_getMemberField10 | 64 | leaf | - |  | matched | src/fun_0018a0a0.c |
+| 427 | 0x18ae10 | side_setH12 | 64 | leaf | - |  | matched | src/fun_0018ae10.c |
+| 428 | 0x18b420 | side_isMemberFieldNonPositive | 64 | leaf | - |  | matched | src/fun_0018b420.c |
+| 429 | 0x18b4b0 | side_getMemberM01 | 64 | leaf | - |  | matched | src/fun_0018b4b0.c |
+| 430 | 0x18d740 | FUN_0018d740 | 64 | leaf | - |  | matched | src/fun_0018d740.c |
+| 431 | 0x18d780 | FUN_0018d780 | 64 | leaf | - |  | matched | src/fun_0018d780.c |
+| 432 | 0x18d7c0 | FUN_0018d7c0 | 64 | leaf | - |  | matched | src/fun_0018d7c0.c |
+| 433 | 0x18da50 | FUN_0018da50 | 64 | leaf | - |  | matched | src/fun_0018da50.c |
+| 434 | 0x18da90 | FUN_0018da90 | 64 | leaf | - |  | matched | src/fun_0018da90.c |
+| 435 | 0x18dc20 | FUN_0018dc20 | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
+| 436 | 0x18dd60 | FUN_0018dd60 | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
+| 437 | 0x18ddf0 | FUN_0018ddf0 | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
+| 438 | 0x18f3e0 | FUN_0018f3e0 | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
+| 439 | 0x192d60 | FUN_00192d60 | 64 | leaf | - |  | matched | src/fun_00192d60.c |
+| 440 | 0x193f30 | FUN_00193f30 | 64 | leaf | - |  | matched | src/fun_00193f30.c |
+| 441 | 0x193f70 | FUN_00193f70 | 64 | leaf | - |  | matched | src/fun_00193f70.c |
+| 442 | 0x194120 | FUN_00194120 | 64 | leaf | - |  | matched | src/fun_00194120.c |
+| 443 | 0x195a30 | FUN_00195a30 | 64 | leaf | - |  | todo |  |
+| 444 | 0x19c530 | FUN_0019c530 | 64 | leaf | - |  | matched | src/fun_0019c530.c |
+| 445 | 0x19c5f0 | FUN_0019c5f0 | 64 | leaf | - |  | todo |  |
+| 446 | 0x19d090 | FUN_0019d090 | 64 | leaf | - |  | todo |  |
+| 447 | 0x19eaf0 | FUN_0019eaf0 | 64 | leaf | - |  | matched | src/fun_0019eaf0.c |
+| 448 | 0x1a0870 | FUN_001a0870 | 64 | leaf | - |  | matched | src/fun_001a0870.c |
+| 449 | 0x1a0dc0 | FUN_001a0dc0 | 64 | leaf | - |  | matched | src/fun_001a0dc0.c |
+| 450 | 0x1a30f0 | FUN_001a30f0 | 64 | leaf | - |  | matched | src/fun_001a30f0.c |
+| 451 | 0x208150 | FUN_00208150 | 64 | leaf | - |  | matched | src/fun_00208150.c |
+| 452 | 0x20a360 | FUN_0020a360 | 64 | leaf | - |  | matched | src/fun_0020a360.c |
+| 453 | 0x20a420 | FUN_0020a420 | 64 | leaf | - |  | matched | src/fun_0020a420.c |
+| 454 | 0x20d5c0 | FUN_0020d5c0 | 64 | leaf | - |  | matched | src/fun_0020d5c0.c |
+| 455 | 0x20d910 | FUN_0020d910 | 64 | leaf | - |  | matched | src/fun_0020d910.c |
+| 456 | 0x308860 | FUN_00308860 | 64 | leaf | - |  | matched | src/fun_00308860.c |
+| 457 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | asm-only | hand-written asm in the original (addi+bne zero,a1; bltzl; lq/sq); stays asm |
+| 458 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | matched | src/fun_0030d680.c |
+| 459 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) |
+| 460 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | matched | src/fun_0031e550.c |
+| 461 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | matched | src/fun_0031f480.c |
+| 462 | 0x31fb40 | FUN_0031fb40 | 64 | leaf | - |  | matched | src/fun_0031fb40.c |
+| 463 | 0x32a810 | FUN_0032a810 | 64 | leaf | - |  | matched | src/fun_0032a810.c |
+| 464 | 0x32b120 | FUN_0032b120 | 64 | leaf | - |  | todo |  |
+| 465 | 0x32b9e0 | FUN_0032b9e0 | 64 | leaf | - |  | todo |  |
+| 466 | 0x32be10 | FUN_0032be10 | 64 | leaf | - |  | todo |  |
+| 467 | 0x32c790 | FUN_0032c790 | 64 | leaf | - |  | matched | src/fun_0032c790.c |
+| 468 | 0x32d390 | FUN_0032d390 | 64 | leaf | - |  | matched | src/fun_0032d390.c |
+| 469 | 0x32d3d0 | FUN_0032d3d0 | 64 | leaf | - |  | matched | src/fun_0032d3d0.c |
+| 470 | 0x3302f0 | FUN_003302f0 | 64 | leaf | - |  | matched | src/fun_003302f0.c |
+| 471 | 0x33a750 | FUN_0033a750 | 64 | leaf | - |  | matched | src/fun_0033a750.c |
+| 472 | 0x353c00 | FUN_00353c00 | 64 | leaf | - |  | matched | src/fun_00353c00.c |
+| 473 | 0x3542b0 | FUN_003542b0 | 64 | leaf | - |  | matched | src/fun_003542b0.c |
+| 474 | 0x357ec0 | FUN_00357ec0 | 64 | leaf | - |  | matched | src/fun_00357ec0.c |
+| 475 | 0x12ef50 | FUN_0012ef50 | 80 | leaf | rodata1 |  | matched | src/fun_0012ef50.c |
+| 476 | 0x13d4c0 | FUN_0013d4c0 | 80 | leaf | rodata1 |  | matched | src/fun_0013d4c0.c |
+| 477 | 0x141230 | FUN_00141230 | 80 | leaf | - |  | todo |  |
+| 478 | 0x1476c0 | FUN_001476c0 | 80 | leaf | - |  | todo |  |
+| 479 | 0x147710 | FUN_00147710 | 80 | leaf | - |  | todo |  |
+| 480 | 0x149290 | FUN_00149290 | 80 | leaf | - |  | todo |  |
+| 481 | 0x1499f0 | FUN_001499f0 | 80 | leaf | - |  | todo |  |
+| 482 | 0x14d2a0 | FUN_0014d2a0 | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
+| 483 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
+| 484 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
+| 485 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
+| 486 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
+| 487 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: Target loads counter once (index), stores a0/a1 to two separate symbols g_9b44a4/g_9b44a8 (stride 8), reloads counter for ++. Tried: struct array, two Slot arrays (best, 20.6%, no reload), local idx, single struct incl. counter, volatile counter (extra loads). Counter reload without extra load not reproduced. |
+| 488 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
+| 489 | 0x161cf0 | FUN_00161cf0 | 80 | leaf | - |  | matched | done before the queue existed |
+| 490 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
+| 491 | 0x165950 | counters_clear | 80 | leaf | - |  | matched | src/fun_00165950.c |
+| 492 | 0x168ce0 | FUN_00168ce0 | 80 | leaf | - |  | matched | src/fun_00168ce0.c |
+| 493 | 0x178990 | FUN_00178990 | 80 | leaf | - |  | matched | src/fun_00178990.c |
+| 494 | 0x185970 | FUN_00185970 | 80 | leaf | - |  | matched | src/fun_00185970.c |
+| 495 | 0x188f40 | FUN_00188f40 | 80 | leaf | - |  | matched | src/fun_00188f40.c |
+| 496 | 0x1890a0 | FUN_001890a0 | 80 | leaf | - |  | matched | src/fun_001890a0.c |
+| 497 | 0x189a50 | FUN_00189a50 | 80 | leaf | - |  | matched | src/fun_00189a50.c |
+| 498 | 0x18a1c0 | FUN_0018a1c0 | 80 | leaf | - |  | matched | src/fun_0018a1c0.c |
+| 499 | 0x18ac80 | FUN_0018ac80 | 80 | leaf | - |  | matched | src/fun_0018ac80.c |
+| 500 | 0x18b460 | side_incCounter | 80 | leaf | - |  | matched | src/fun_0018b460.c |
+| 501 | 0x18d3e0 | side_addI44 | 80 | leaf | - |  | matched | src/fun_0018d3e0.c |
+| 502 | 0x18d800 | FUN_0018d800 | 80 | leaf | - |  | matched | src/fun_0018d800.c |
+| 503 | 0x18de80 | FUN_0018de80 | 80 | leaf | - |  | matched | src/fun_0018de80.c |
+| 504 | 0x194cf0 | FUN_00194cf0 | 80 | leaf | - |  | matched | src/fun_00194cf0.c |
+| 505 | 0x19cdb0 | FUN_0019cdb0 | 80 | leaf | - |  | todo |  |
+| 506 | 0x19cef0 | FUN_0019cef0 | 80 | leaf | - |  | todo |  |
+| 507 | 0x1a08b0 | FUN_001a08b0 | 80 | leaf | - |  | matched | src/fun_001a08b0.c |
+| 508 | 0x1a0c70 | FUN_001a0c70 | 80 | leaf | - |  | matched | src/fun_001a0c70.c |
+| 509 | 0x1a0cf0 | FUN_001a0cf0 | 80 | leaf | - |  | matched | src/fun_001a0cf0.c |
+| 510 | 0x1a0e00 | FUN_001a0e00 | 80 | leaf | - |  | matched | src/fun_001a0e00.c |
+| 511 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | parked | Confirmed scheduling-only: same 17 instructions, 6/17 words differ by position (the 63.8% is that shift cascading, not different code). Target interleaves lui/addiu/addu of the 3 bases (lui a0, addiu a0, lui v1, addu a1, addiu v1, addu a0, sh,...) while ours emits all lui first. Tried pointer locals, int/mul forms, store/decl order; permuter 10 min from the best source: best score 90 (non-sensical dup store), no 0. Revisit with the struct pass (likely g_arr[a].member). |
+| 512 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
+| 513 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
+| 514 | 0x2064e0 | FUN_002064e0 | 80 | leaf | - |  | todo |  |
+| 515 | 0x208100 | FUN_00208100 | 80 | leaf | - |  | todo |  |
+| 516 | 0x2081d0 | FUN_002081d0 | 80 | leaf | - |  | matched | src/fun_002081d0.c |
+| 517 | 0x20d600 | FUN_0020d600 | 80 | leaf | - |  | matched | src/fun_0020d600.c |
+| 518 | 0x3015b0 | FUN_003015b0 | 80 | leaf | - |  | matched | src/fun_003015b0.c |
+| 519 | 0x309d70 | FUN_00309d70 | 80 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/vmulax/vdiv/sqc2); no C equivalent |
+| 520 | 0x30a730 | clearTable_1d34520 | 80 | leaf | - |  | matched | src/fun_0030a730.c |
+| 521 | 0x30d630 | FUN_0030d630 | 80 | leaf | - |  | matched | src/fun_0030d630.c |
+| 522 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
+| 523 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
+| 524 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
+| 525 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | matched | src/fun_0031fe50.c |
+| 526 | 0x328790 | FUN_00328790 | 80 | leaf | - |  | todo |  |
+| 527 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
+| 528 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | matched | src/fun_00336e50.c |
+| 529 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | matched | src/fun_0012f960.c |
+| 530 | 0x13bc90 | FUN_0013bc90 | 96 | leaf | - |  | matched | src/fun_0013bc90.c |
+| 531 | 0x13d860 | FUN_0013d860 | 96 | leaf | - |  | matched | src/fun_0013d860.c |
+| 532 | 0x14d9e0 | FUN_0014d9e0 | 96 | leaf | - |  | todo |  |
+| 533 | 0x1527b0 | FUN_001527b0 | 96 | leaf | - |  | matched | src/fun_001527b0.c |
+| 534 | 0x1609e0 | FUN_001609e0 | 96 | leaf | - |  | matched | done before the queue existed |
+| 535 | 0x161db0 | FUN_00161db0 | 96 | leaf | - |  | todo |  |
+| 536 | 0x162f60 | FUN_00162f60 | 96 | leaf | - |  | matched | src/fun_00162f60.c |
+| 537 | 0x163c80 | FUN_00163c80 | 96 | leaf | - |  | matched | src/fun_00163c80.c |
+| 538 | 0x163ce0 | FUN_00163ce0 | 96 | leaf | - |  | matched | src/fun_00163ce0.c |
+| 539 | 0x1681e0 | FUN_001681e0 | 96 | leaf | - |  | matched | src/fun_001681e0.c |
+| 540 | 0x168280 | FUN_00168280 | 96 | leaf | - |  | matched | src/fun_00168280.c |
+| 541 | 0x16b700 | FUN_0016b700 | 96 | leaf | - |  | matched | src/fun_0016b700.c |
+| 542 | 0x173b30 | FUN_00173b30 | 96 | leaf | - |  | matched | src/fun_00173b30.c |
+| 543 | 0x178560 | FUN_00178560 | 96 | leaf | - |  | matched | src/fun_00178560.c |
+| 544 | 0x17a4a0 | FUN_0017a4a0 | 96 | leaf | - |  | todo |  |
+| 545 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
+| 546 | 0x180070 | FUN_00180070 | 96 | leaf | - |  | matched | src/fun_00180070.c |
+| 547 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | todo |  |
+| 548 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
+| 549 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
+| 550 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
+| 551 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | todo |  |
+| 552 | 0x1963b0 | FUN_001963b0 | 96 | leaf | - |  | todo |  |
+| 553 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
+| 554 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | todo |  |
+| 555 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
+| 556 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
+| 557 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | parked | parked after batch 20261031-200032 / batch note: best 92.6%: retry tried merged a<33//a==255 + ternary ?1:0 tail and r=1; (r<<n)&m ? r : 0 tail; both give sltu v0,zero,v0 (bool conversion) instead of beqzl+move v0,zero, and slti still goes to v0 not at. Untried: goto/single-exit with r live across the 255 compare, unsigned short temp for mask, char return type |
+| 558 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | matched | src/fun_003036f0.c |
+| 559 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | matched | src/fun_00307040.c |
+| 560 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | matched | src/fun_00309dc0.c |
+| 561 | 0x309e20 | FUN_00309e20 | 96 | leaf | - |  | matched | src/fun_00309e20.c |
+| 562 | 0x30a780 | FUN_0030a780 | 96 | leaf | - |  | matched | src/fun_0030a780.c |
+| 563 | 0x30d7d0 | FUN_0030d7d0 | 96 | leaf | - |  | matched | src/fun_0030d7d0.c |
+| 564 | 0x321c20 | FUN_00321c20 | 96 | leaf | - |  | matched | src/fun_00321c20.c |
+| 565 | 0x32d2a0 | FUN_0032d2a0 | 96 | leaf | - |  | matched | src/fun_0032d2a0.c |
+| 566 | 0x340470 | FUN_00340470 | 96 | leaf | - |  | matched | src/fun_00340470.c |
+| 567 | 0x3416c0 | FUN_003416c0 | 96 | leaf | - |  | matched | src/fun_003416c0.c |
+| 568 | 0x342ca0 | FUN_00342ca0 | 96 | leaf | - |  | matched | src/fun_00342ca0.c |
+| 569 | 0x343020 | FUN_00343020 | 96 | leaf | - |  | matched | src/fun_00343020.c |
+| 570 | 0x143280 | FUN_00143280 | 112 | leaf | - |  | matched | src/fun_00143280.c |
+| 571 | 0x143490 | FUN_00143490 | 112 | leaf | - |  | matched | src/fun_00143490.c |
+| 572 | 0x144590 | FUN_00144590 | 112 | leaf | fpu |  | todo |  |
+| 573 | 0x144600 | FUN_00144600 | 112 | leaf | fpu |  | todo |  |
+| 574 | 0x144670 | FUN_00144670 | 112 | leaf | fpu |  | todo |  |
+| 575 | 0x1446e0 | FUN_001446e0 | 112 | leaf | fpu |  | todo |  |
+| 576 | 0x144750 | FUN_00144750 | 112 | leaf | fpu |  | todo |  |
+| 577 | 0x1447c0 | FUN_001447c0 | 112 | leaf | fpu |  | todo |  |
+| 578 | 0x144830 | FUN_00144830 | 112 | leaf | fpu |  | todo |  |
+| 579 | 0x1448a0 | FUN_001448a0 | 112 | leaf | fpu |  | todo |  |
+| 580 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | todo |  |
+| 581 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | todo |  |
+| 582 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
+| 583 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~60%: 4 stores via separate lui/addiu per field symbol (g_9b44d4/d8/dc/de char arrays + i=g_9b44d0*12) right, but target reloads g_9b44d0 (lbu) after all stores and schedules addr computations first; ours hoists the load/increment. Tried struct array, per-field E4/E2 arrays, volatile g_9b44d0, volatile cast on reload. |
+| 584 | 0x160ac0 | FUN_00160ac0 | 112 | leaf | - |  | matched | done before the queue existed |
+| 585 | 0x160bb0 | FUN_00160bb0 | 112 | leaf | - |  | matched | done before the queue existed |
+| 586 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
+| 587 | 0x161a40 | FUN_00161a40 | 112 | leaf | - |  | matched | src/fun_00161a40.c |
+| 588 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | matched | src/fun_00180230.c |
+| 589 | 0x1820a0 | FUN_001820a0 | 112 | leaf | - |  | todo |  |
+| 590 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | matched | src/fun_00188f90.c |
+| 591 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
+| 592 | 0x18dad0 | FUN_0018dad0 | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
+| 593 | 0x18e7a0 | FUN_0018e7a0 | 112 | leaf | - |  | matched | src/fun_0018e7a0.c |
+| 594 | 0x1a50c0 | FUN_001a50c0 | 112 | leaf | - |  | matched | src/fun_001a50c0.c |
+| 595 | 0x203cb0 | FUN_00203cb0 | 112 | leaf | - |  | matched | src/fun_00203cb0.c |
+| 596 | 0x208220 | FUN_00208220 | 112 | leaf | - |  | matched | src/fun_00208220.c |
+| 597 | 0x20a680 | FUN_0020a680 | 112 | leaf | - |  | matched | src/fun_0020a680.c |
+| 598 | 0x20d650 | FUN_0020d650 | 112 | leaf | - |  | matched | src/fun_0020d650.c |
+| 599 | 0x303750 | FUN_00303750 | 112 | leaf | - |  | matched | src/fun_00303750.c |
+| 600 | 0x3037c0 | FUN_003037c0 | 112 | leaf | - |  | matched | src/fun_003037c0.c |
+| 601 | 0x307800 | FUN_00307800 | 112 | leaf | - |  | matched | src/fun_00307800.c |
+| 602 | 0x31e4e0 | FUN_0031e4e0 | 112 | leaf | - |  | matched | src/fun_0031e4e0.c |
+| 603 | 0x31fea0 | FUN_0031fea0 | 112 | leaf | - |  | matched | src/fun_0031fea0.c |
+| 604 | 0x3287e0 | FUN_003287e0 | 112 | leaf | fpu |  | todo |  |
+| 605 | 0x32a750 | FUN_0032a750 | 112 | leaf | - |  | matched | src/fun_0032a750.c |
+| 606 | 0x3369a0 | FUN_003369a0 | 112 | leaf | - |  | matched | src/fun_003369a0.c |
+| 607 | 0x350d10 | FUN_00350d10 | 112 | leaf | - |  | matched | src/fun_00350d10.c |
+| 608 | 0x13b890 | FUN_0013b890 | 128 | leaf | - |  | matched | src/fun_0013b890.c |
+| 609 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | matched | src/fun_00142170.c |
+| 610 | 0x1421f0 | FUN_001421f0 | 128 | leaf | - |  | matched | src/fun_001421f0.c |
+| 611 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | matched | src/fun_00142a70.c |
+| 612 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | todo |  |
+| 613 | 0x145ca0 | FUN_00145ca0 | 128 | leaf | fpu |  | todo |  |
+| 614 | 0x156200 | FUN_00156200 | 128 | leaf | - |  | matched | src/fun_00156200.c |
+| 615 | 0x1563d0 | FUN_001563d0 | 128 | leaf | - |  | matched | src/fun_001563d0.c |
+| 616 | 0x160a40 | FUN_00160a40 | 128 | leaf | - |  | matched | done before the queue existed |
+| 617 | 0x160b30 | FUN_00160b30 | 128 | leaf | - |  | matched | done before the queue existed |
+| 618 | 0x160cd0 | FUN_00160cd0 | 128 | leaf | - |  | todo |  |
+| 619 | 0x160d50 | FUN_00160d50 | 128 | leaf | - |  | todo |  |
+| 620 | 0x160dd0 | FUN_00160dd0 | 128 | leaf | - |  | todo |  |
+| 621 | 0x163080 | FUN_00163080 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 85.6%: do-while loop with p[0x24] test; target uses bnezl with i++ in delay slot + b exit (while-shaped, guard slt not duplicated); while form gives 79.4%, for form 55% |
+| 622 | 0x164740 | FUN_00164740 | 128 | leaf | - |  | matched | src/fun_00164740.c |
+| 623 | 0x166bc0 | FUN_00166bc0 | 128 | leaf | - |  | matched | src/fun_00166bc0.c |
+| 624 | 0x1735d0 | FUN_001735d0 | 128 | leaf | - |  | matched | src/fun_001735d0.c |
+| 625 | 0x1738a0 | FUN_001738a0 | 128 | leaf | - |  | matched | src/fun_001738a0.c |
+| 626 | 0x17fba0 | FUN_0017fba0 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 79.4%: table-index tail matches via (g_363c60+idx*3)[a2]; branch layout differs (target tests a1==1 first, case0 inline, default b to sll; if/else and switch variants all reorder) |
+| 627 | 0x181d90 | FUN_00181d90 | 128 | leaf | - |  | todo |  |
+| 628 | 0x182020 | FUN_00182020 | 128 | leaf | - |  | todo |  |
+| 629 | 0x1879a0 | FUN_001879a0 | 128 | leaf | - |  | matched | src/fun_001879a0.c |
+| 630 | 0x188ce0 | FUN_00188ce0 | 128 | leaf | - |  | matched | src/fun_00188ce0.c |
+| 631 | 0x18b070 | FUN_0018b070 | 128 | leaf | - |  | matched | src/fun_0018b070.c |
+| 632 | 0x18b0f0 | FUN_0018b0f0 | 128 | leaf | - |  | matched | src/fun_0018b0f0.c |
+| 633 | 0x18b170 | FUN_0018b170 | 128 | leaf | - |  | matched | src/fun_0018b170.c |
+| 634 | 0x18b2a0 | FUN_0018b2a0 | 128 | leaf | - |  | matched | src/fun_0018b2a0.c |
+| 635 | 0x18b320 | FUN_0018b320 | 128 | leaf | - |  | matched | src/fun_0018b320.c |
+| 636 | 0x18b3a0 | FUN_0018b3a0 | 128 | leaf | - |  | matched | src/fun_0018b3a0.c |
+| 637 | 0x193d60 | FUN_00193d60 | 128 | leaf | - |  | matched | src/fun_00193d60.c |
+| 638 | 0x1944e0 | FUN_001944e0 | 128 | leaf | - |  | matched | src/fun_001944e0.c |
+| 639 | 0x1a51f0 | FUN_001a51f0 | 128 | leaf | - |  | matched | src/fun_001a51f0.c |
+| 640 | 0x1a57f0 | FUN_001a57f0 | 128 | leaf | - |  | matched | src/fun_001a57f0.c |
+| 641 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
+| 642 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
+| 643 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 98.3%: code identical, only reloc names differ (@7 vs D_003D0A00). Data layout blocks it: tbl is 0x3D0A00-0x3D0A14 and a widely used global D_003D0A18 (refs in game_163e00/305090/30d830/320900...) sits at +0x18, so a 16-aligned range must be 0x3D0A00-0x3D0A20 and the unit must define D_003D0A18 (u64 0x0000000101DC7010). Defined after the function it is emitted in order but CW puts each .data object in its own 16-aligned section -> lands at 0x3D0A20, not 0x3D0A18 (defined before: lands at 0x3D0A00). Needs tooling: allow an 8-aligned range end 0x3D0A18 in fn.py start, or merge the unit's .data pieces; consider fn.py block |
+| 644 | 0x321940 | FUN_00321940 | 128 | leaf | - |  | todo |  |
+| 645 | 0x3219c0 | FUN_003219c0 | 128 | leaf | - |  | todo |  |
+| 646 | 0x321a40 | FUN_00321a40 | 128 | leaf | - |  | todo |  |
+| 647 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | todo |  |
+| 648 | 0x33a8d0 | gfx_setScreenSizeByMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
+| 649 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
+| 650 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
+| 651 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
+| 652 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
+| 653 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
+| 654 | 0x1429e0 | FUN_001429e0 | 144 | leaf | fpu |  | matched | src/fun_001429e0.c |
+| 655 | 0x149750 | FUN_00149750 | 144 | leaf | - |  | todo |  |
+| 656 | 0x1498d0 | FUN_001498d0 | 144 | leaf | - |  | todo |  |
+| 657 | 0x149960 | FUN_00149960 | 144 | leaf | - |  | todo |  |
+| 658 | 0x149a90 | FUN_00149a90 | 144 | leaf | - |  | todo |  |
+| 659 | 0x160e50 | FUN_00160e50 | 144 | leaf | - |  | todo |  |
+| 660 | 0x162ff0 | FUN_00162ff0 | 144 | leaf | - |  | matched | src/fun_00162ff0.c |
+| 661 | 0x1644c0 | FUN_001644c0 | 144 | leaf | - |  | matched | src/fun_001644c0.c |
+| 662 | 0x164550 | FUN_00164550 | 144 | leaf | - |  | matched | src/fun_00164550.c |
+| 663 | 0x171cb0 | FUN_00171cb0 | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
+| 664 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
+| 665 | 0x17ab20 | FUN_0017ab20 | 144 | leaf | - |  | todo |  |
+| 666 | 0x17af80 | FUN_0017af80 | 144 | leaf | - |  | matched | src/fun_0017af80.c |
+| 667 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
+| 668 | 0x184bb0 | obj_clearFlagHandlers | 144 | leaf | - |  | matched | src/fun_00184bb0.c |
+| 669 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
+| 670 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
+| 671 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | matched | src/fun_001a0580.c |
+| 672 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings |
+| 673 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
+| 674 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
+| 675 | 0x321ac0 | FUN_00321ac0 | 144 | leaf | - |  | todo |  |
+| 676 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 96.4%: CW always turns the first-emitted compare of the 0x100..0x800 group into beql-to-epilogue (target: plain beq to r=0 block). Retry 2 tried: grouping case 0x1000/0 (78.7%), if(m==0)/if(m==0x1000) before a 4-case switch (still chains first group compare), group labels reordered 0x800 first (96.2%, confirms reverse source order). Not yet tried: different types (short/char m), goto, ternary/bool return, nested switch |
+| 677 | 0x342770 | FUN_00342770 | 144 | leaf | - |  | matched | src/fun_00342770.c |
+| 678 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
+| 679 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
+| 680 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
+| 681 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | parked | parked after batch 20261101-004715 / batch note: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals |
+| 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | todo |  |
+| 683 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | matched | src/fun_001420d0.c |
+| 684 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
+| 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | todo |  |
+| 686 | 0x1731c0 | FUN_001731c0 | 160 | leaf | - |  | matched | src/fun_001731c0.c |
+| 687 | 0x17d790 | FUN_0017d790 | 160 | leaf | - |  | matched | src/fun_0017d790.c |
+| 688 | 0x17db00 | FUN_0017db00 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 76.6%: loop body matches; register allocation of loop pointers (t0/a3/t1 vs a3/a4/a5) and hoisted 0xFF reg (a1) differ; tried for/do-while, split g_9bb831, unsigned char temps, register m |
+| 689 | 0x180ba0 | FUN_00180ba0 | 160 | leaf | rodata1 |  | matched | src/fun_00180ba0.c |
+| 690 | 0x181a20 | FUN_00181a20 | 160 | leaf | - |  | matched | src/fun_00181a20.c |
+| 691 | 0x185f10 | FUN_00185f10 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 68.5%: target uses 3 separate luis (0x9bdb77/78/7a) and reloads p[0..2] after each store; single-symbol version folds to one lui, multi-symbol version CSEs/reorders loads. volatile p tried, no luck |
+| 692 | 0x18a250 | FUN_0018a250 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order |
+| 693 | 0x193fb0 | FUN_00193fb0 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
+| 694 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
+| 695 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
+| 696 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | matched | src/fun_00197190.c |
+| 697 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best none, base score as logged in summary.txt) / batch note: best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
+| 698 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
+| 699 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
+| 700 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
+| 701 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 89.0%: target uses daddiu a1,0,6 and beq/nop/b + beql layout; ours addiu and bnel. Tried int/long/long long/void* for v, else-if, nested, early returns |
+| 702 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | matched | src/fun_00342800.c |
+| 703 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | matched | src/fun_003428a0.c |
+| 704 | 0x356b80 | FUN_00356b80 | 160 | leaf | - |  | todo |  |
+| 705 | 0x1438c0 | math_compareOp | 176 | leaf | rodata1 |  | matched | src/fun_001438c0.c |
+| 706 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | matched | src/fun_00162d30.c |
+| 707 | 0x167a00 | FUN_00167a00 | 176 | leaf | - |  | todo |  |
+| 708 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | matched | src/fun_00184700.c |
+| 709 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | matched | src/fun_00189c20.c |
+| 710 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
+| 711 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
+| 712 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
+| 713 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
+| 714 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
+| 715 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local |
+| 716 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | matched | src/fun_003081c0.c |
+| 717 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
+| 718 | 0x32b3e0 | FUN_0032b3e0 | 176 | leaf | fpu |  | todo |  |
+| 719 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array |
+| 720 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
+| 721 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | todo |  |
+| 722 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
+| 723 | 0x1451f0 | FUN_001451f0 | 192 | leaf | fpu |  | todo |  |
+| 724 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
+| 725 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
+| 726 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
+| 727 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |
+| 728 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
+| 729 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
+| 730 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
+| 731 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 20, base score as logged in summary.txt) / batch note: best 98.6%: only register allocation differs (target idx t0/b0 t0, a a3, b a2, j t1; ours a4/a3/a4/a5). Tried member-struct ptrs, decl order, do-while, extra index local |
+| 732 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | matched | src/fun_0013adf0.c |
+| 733 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | matched | src/fun_001432f0.c |
+| 734 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | matched | src/fun_001433c0.c |
+| 735 | 0x156450 | FUN_00156450 | 208 | leaf | - |  | matched | src/fun_00156450.c |
+| 736 | 0x156c50 | FUN_00156c50 | 208 | leaf | - |  | todo |  |
+| 737 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
+| 738 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | matched | src/fun_00177350.c |
+| 739 | 0x181e70 | FUN_00181e70 | 208 | leaf | - |  | todo |  |
+| 740 | 0x182110 | FUN_00182110 | 208 | leaf | - |  | todo |  |
+| 741 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 84.2%: g_sides base hoisted above the loop guard (target computes it after blez), switch layout differs (target has dead 'move v0,zero; b' block). Tried byte-pointer p, separate g_9bdb55 count symbol, index recompute, default return 0/1 |
+| 742 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 68.0%: ours 212 vs 208 bytes; target hoists a2/g_sides addr and the lbu 0x4f0 load before the andi chain and folds +0x14c after the add (a3 = sum+0x14c in bnez delay slot); tried raw offsets, unsigned v, local step temp, typed Mem/Tmr structs, SideMember indexing |
+| 743 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | matched | src/fun_00188930.c |
+| 744 | 0x18afa0 | FUN_0018afa0 | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
+| 745 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | matched | src/fun_0018d890.c |
+| 746 | 0x19c400 | FUN_0019c400 | 208 | leaf | rodata1 |  | matched | src/fun_0019c400.c |
+| 747 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
+| 748 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
+| 749 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
+| 750 | 0x321b50 | FUN_00321b50 | 208 | leaf | - |  | todo |  |
+| 751 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
+| 752 | 0x33ab40 | FUN_0033ab40 | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
+| 753 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
+| 754 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.7%: loop register allocation differs (b/q/i regs a1/a2/a3 swapped, constant 0xffff must be in a1 before addiu a2); tried unsigned short 0xFFFF, local decl order, explicit const local |
+| 755 | 0x14d580 | FUN_0014d580 | 224 | leaf | rodata1 |  | matched | done before the queue existed |
+| 756 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 61.7%: target keeps self-compares (a0==a0, v1==v1) unfolded and uses t-regs/extra copies (likely inlined helper); ours folds them away and allocates differently. Tried uchar/uint s,t and static inline helper with 4 args (worse 43.9%) |
+| 757 | 0x181f40 | FUN_00181f40 | 224 | leaf | - |  | todo |  |
+| 758 | 0x1821e0 | FUN_001821e0 | 224 | leaf | - |  | todo |  |
+| 759 | 0x182c60 | FUN_00182c60 | 224 | leaf | - |  | matched | src/fun_00182c60.c |
+| 760 | 0x18db40 | FUN_0018db40 | 224 | leaf | - |  | matched | src/fun_0018db40.c |
+| 761 | 0x1a0790 | FUN_001a0790 | 224 | leaf | - |  | matched | src/fun_001a0790.c |
+| 762 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
+| 763 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
+| 764 | 0x307fc0 | FUN_00307fc0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 89.5%: loop strength-reduction differs (target keeps separate byte offset t2 + base copy t0 + pointer t1, extra beqz guard and 'addu a3,t0,t2'); tried array index, q[1].prev pointer walk, byte offset var, b=q copy |
+| 765 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 82.3%: target keeps base copy + byte offset + separate &arr[i] pointer (t2/t3/t4) and v1 as node; ours folds them and allocates regs differently; tried base/off, ptr-increment, indexed forms |
+| 766 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 88.0%: target hoists lui+lhu of g_9bea24/g_9bea30 into the beqz delay slot after the 0xF0 test; ours emits nop and loads later. Tried locals before/after test, else form, inline loads |
+| 767 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | matched | src/fun_003541d0.c |
+| 768 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 30, base score as logged in summary.txt) / batch note: best 99.3%: only bnel operand order (v0,a2 vs a2,v0) on the c compare differs; tried ==/!= forms, swapped operands, braces, int n local |
+| 769 | 0x13e8b0 | FUN_0013e8b0 | 240 | leaf | - |  | matched | src/fun_0013e8b0.c |
+| 770 | 0x13f360 | FUN_0013f360 | 240 | leaf | - |  | todo |  |
+| 771 | 0x152840 | FUN_00152840 | 240 | leaf | - |  | matched | src/fun_00152840.c |
+| 772 | 0x161bb0 | FUN_00161bb0 | 240 | leaf | - |  | matched | done before the queue existed |
+| 773 | 0x1680b0 | FUN_001680b0 | 240 | leaf | - |  | matched | src/fun_001680b0.c |
+| 774 | 0x1737a0 | FUN_001737a0 | 240 | leaf | - |  | matched | src/fun_001737a0.c |
+| 775 | 0x1760d0 | FUN_001760d0 | 240 | leaf | - |  | matched | src/fun_001760d0.c |
+| 776 | 0x17ad60 | FUN_0017ad60 | 240 | leaf | fpu |  | todo |  |
+| 777 | 0x17ae90 | FUN_0017ae90 | 240 | leaf | - |  | todo |  |
+| 778 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | matched | src/fun_0017e850.c |
+| 779 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | matched | src/fun_001878b0.c |
+| 780 | 0x18d960 | FUN_0018d960 | 240 | leaf | - |  | matched | src/fun_0018d960.c |
+| 781 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
+| 782 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
+| 783 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
+| 784 | 0x354d30 | FUN_00354d30 | 240 | leaf | - |  | todo |  |
+| 785 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
+| 786 | 0x161ab0 | FUN_00161ab0 | 256 | leaf | - |  | matched | done before the queue existed |
+| 787 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
+| 788 | 0x145d20 | FUN_00145d20 | 272 | leaf | fpu |  | todo |  |
+| 789 | 0x161570 | FUN_00161570 | 272 | leaf | - |  | todo |  |
+| 790 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | matched | src/fun_001877a0.c |
+| 791 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | matched | src/fun_0018a520.c |
+| 792 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | matched | src/fun_00312a30.c |
+| 793 | 0x13f450 | FUN_0013f450 | 288 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
+| 794 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | matched | src/fun_00141a70.c |
+| 795 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | parked | parked after batch 20261101-143359 / batch note: best ~70%: struct stride 0x18 {float v[2]; volatile u8 n[2]}; 0.01f*(float)n+v gives adda/madd but CW hoists const lui/ori/mtc1 before lbu in target and shares different address calc; tried single/two symbols (0x92f13c vals, 0x92f144 counts), local k, volatile ptr |
+| 796 | 0x153520 | FUN_00153520 | 288 | leaf | - |  | matched | src/fun_00153520.c |
+| 797 | 0x177ba0 | FUN_00177ba0 | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
+| 798 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | matched | src/fun_0017d830.c |
+| 799 | 0x3080a0 | FUN_003080a0 | 288 | leaf | - |  | matched | src/fun_003080a0.c |
+| 800 | 0x310510 | FUN_00310510 | 288 | leaf | - |  | matched | src/fun_00310510.c |
+| 801 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
+| 802 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | matched | src/fun_00342d30.c |
+| 803 | 0x355a20 | FUN_00355a20 | 288 | leaf | - |  | todo |  |
+| 804 | 0x357690 | FUN_00357690 | 288 | leaf | - |  | todo |  |
+| 805 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | matched | src/fun_001761c0.c |
+| 806 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | matched | src/fun_0017f730.c |
+| 807 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
+| 808 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | matched | src/fun_00187a20.c |
+| 809 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | matched | src/fun_001969b0.c |
+| 810 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
+| 811 | 0x354f80 | FUN_00354f80 | 304 | leaf | - |  | todo |  |
+| 812 | 0x3550b0 | FUN_003550b0 | 304 | leaf | - |  | todo |  |
+| 813 | 0x3552c0 | FUN_003552c0 | 304 | leaf | - |  | todo |  |
+| 814 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
+| 815 | 0x1a0e50 | FUN_001a0e50 | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
+| 816 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
+| 817 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
+| 818 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
+| 819 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
+| 820 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. |
+| 821 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
+| 822 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | matched | src/fun_00322030.c |
+| 823 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
+| 824 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
+| 825 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
+| 826 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
+| 827 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 99.4%: code matches (fix: copy signed char param into local w declared between side and t). Only diff is the local-array templates @7/@9: they must be this unit's .data at 0x364D98-0x364DB0, but fn.py start --rodata requires 16-aligned ranges and 0x364D90-0x364D97 belongs to the previous function's table (refs D_00364D94). Needs fn.py to allow 8-aligned .data ranges, then start --rodata 0x364d98 0x364db0. |
+| 828 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 36.2%: interval-intersect midpoint of 8 shorts; target sign-extends each (short)(a-b) temp before slt, ours elides extends and hoists sums; tried short/int locals, casts, inline mx/mn helpers (not inlined) |
+| 829 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | matched | src/fun_001a5390.c |
+| 830 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
+| 831 | 0x328440 | FUN_00328440 | 352 | leaf | fpu |  | todo |  |
+| 832 | 0x12f7f0 | FUN_0012f7f0 | 368 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 160, base score as logged in summary.txt) / batch note: best 97.3%: only register allocation differs (loop-3 pointers/counter a4-a6 vs target a3,t0-t2; loop2 pointers swapped). Tried do-while (avoids x-unroll), decl order of ptrs, separate counters per loop, int n. |
+| 833 | 0x131cd0 | FUN_00131cd0 | 368 | leaf | - |  | matched | src/fun_00131cd0.c |
+| 834 | 0x14ccb0 | FUN_0014ccb0 | 368 | leaf | - |  | matched | src/fun_0014ccb0.c |
+| 835 | 0x183ad0 | FUN_00183ad0 | 368 | leaf | - |  | matched | src/fun_00183ad0.c |
+| 836 | 0x314430 | FUN_00314430 | 368 | leaf | fpu |  | matched | src/fun_00314430.c |
+| 837 | 0x355740 | FUN_00355740 | 368 | leaf | - |  | todo |  |
+| 838 | 0x3558b0 | FUN_003558b0 | 368 | leaf | - |  | todo |  |
+| 839 | 0x1837b0 | FUN_001837b0 | 384 | leaf | - |  | matched | src/fun_001837b0.c |
+| 840 | 0x197e00 | FUN_00197e00 | 384 | leaf | - |  | matched | src/fun_00197e00.c |
+| 841 | 0x33a390 | FUN_0033a390 | 384 | leaf | - |  | matched | src/fun_0033a390.c |
+| 842 | 0x3555c0 | FUN_003555c0 | 384 | leaf | - |  | todo |  |
+| 843 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
+| 844 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
+| 845 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
+| 846 | 0x18a2f0 | sides_getB06Mask | 416 | leaf | - |  | matched | src/fun_0018a2f0.c |
+| 847 | 0x17abb0 | FUN_0017abb0 | 432 | leaf | fpu |  | todo |  |
+| 848 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |
+| 849 | 0x301130 | FUN_00301130 | 448 | leaf | - |  | matched | src/fun_00301130.c |
+| 850 | 0x18b5f0 | FUN_0018b5f0 | 464 | leaf | - |  | matched | src/fun_0018b5f0.c |
+| 851 | 0x1a3240 | FUN_001a3240 | 480 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 97.3%: retry2 - still 3 dead branch-likely copies (li 2/li 14/dsll32 t0 after b end) and slti at vs a0/v1 at a>=2 and n>=5. Tried flipped compares (2<=a, 5<=n: no change), reusing short param a for a/4 clamp (90.4%, a stays in a0), int a0 param + short local reused (97.3%, same diffs). Untried: goto/label single-exit layout instead of returns, do{}while(0)+break |
+| 852 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | matched | src/fun_00150f20.c |
+| 853 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 68.0%: packet writer like 0x301130 plus g_9cb280!=0 flag; target hoists lui/reloads of g_1c0a458 into s0-s4 and schedules differently (ours 488 vs 496 bytes). Tried int/long long t, int-cast P/W macros, struct Pkt pointer global; none reproduce the hoisting |
+| 854 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
+| 855 | 0x356c20 | FUN_00356c20 | 496 | leaf | - |  | todo |  |
+| 856 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | todo |  |
+| 857 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
+| 858 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
+| 859 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
+| 860 | 0x160790 | FUN_00160790 | 576 | leaf | - |  | matched | src/fun_00160790.c |
+| 861 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 89.1%: only register/lui order of g_9bdc9d vs g_9bdb51 in first branch differs; second-phase base via (uchar*)&g_sides[s]+0x14d avoids CSE, int word loads, signed (int)0xff000000 masks, long long OR |
+| 862 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
+| 863 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | matched | src/fun_0031e590.c |
+| 864 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
+| 865 | 0x149b20 | FUN_00149b20 | 624 | leaf | - |  | todo |  |
+| 866 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
+| 867 | 0x1455e0 | FUN_001455e0 | 640 | leaf | - |  | todo |  |
+| 868 | 0x149460 | FUN_00149460 | 640 | leaf | - |  | todo |  |
+| 869 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
+| 870 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | matched | src/fun_00307390.c |
+| 871 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals |
+| 872 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 41.9%: GS packet writer (reloads g_1d4d950 per store); ours hoists constants and spills (0x150 frame vs 0xb0); a2 shift chain is srl1/srl2/srl6 in target, folds to srl9 in ours; tried volatile ptr, temps, volatile Q/W |
+| 873 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
+| 874 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | matched | src/fun_001873f0.c |
+| 875 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | matched | src/fun_00307c60.c |
+| 876 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 99.4%: or-chains fixed with accumulator form (r = x; r /= y & 0xF0; ...). Only diff: r &= c (int c) emits andi v1,a2,0xffff before and (target: and v0,v0,a2; andi). Tried: return r & c (98.9%), unsigned short c (andi before beqz instead, 99.4%). Next: r as int local / (unsigned short)(r & c) cast / c as unsigned int |
+| 877 | 0x357ae0 | FUN_00357ae0 | 736 | leaf | - |  | todo |  |
+| 878 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 91.8%: bounds checks now match as one 'if (x0 > 640 // xw < 0 // y0 > 480 // yh < 0) return;' (bgezl+b chain ok); computing x1/y1 before xw/yh fixed xw/yh regs (t4/v1). Left: w/h/x0/y0 get a4-a7 instead of target t0-t3 (regs 8-11 vs target 9/8/11/10 order), then cascading ordering in the g_1da29e0/e block and the 1000.0f trunc (bc1tl). Tried: inlining xw/yh (worse), w/h declared first |
+| 879 | 0x3411b0 | FUN_003411b0 | 752 | leaf | - |  | matched | done before the queue existed |
+| 880 | 0x3231a0 | FUN_003231a0 | 848 | leaf | fpu |  | matched | src/fun_003231a0.c |
+| 881 | 0x18ec60 | FUN_0018ec60 | 864 | leaf | rodata1 |  | parked | parked after batch 20261101-203811 / batch note: best 76.4%: structure matches (switch 0..22, hoisted field-address pointers as locals, walking ptr) but original indexes entries as (idx*19)<<3 via separate globals at 0x9cbd58/0x9cbd64/0x9cbdc8 and keeps data ptr in s0 (ours a1), i/p regs swapped; register in C had no effect. Tried: struct array, pointer locals, inline v, walking ptr, register. |
+| 882 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 77.7%: 64-bit header stores get scheduled/register-allocated differently (andi masks hoisted in target between sd stores, a1/t0 temps); the +0x7000-0x8000 isn't folded in target. Tried u16 vs int locals, if/else order, lo/hi placement |
+| 883 | 0x20b020 | FUN_0020b020 | 976 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 80.2%: 10-arg GS quad-packet writer; ours saves one fewer s-reg (952 vs 968 bytes), prologue constant scheduling/regalloc differs; tried if/else order, 64-bit locals, +32767+1 split (folded), flag shift/or form |
+| 884 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 86.7%: 13-arg GS quad-packet writer (sibling of 0x20b020); ours uses 8 s-regs vs 7 in target, prologue lui/const scheduling differs; tried local pointer for first block, hoisting flag load, reusing 0x20b020 shape |
+| 885 | 0x20c760 | FUN_0020c760 | 1008 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 79.8%: GS quad-packet writer (3 args, sibling of 0x20b020/0x20b3f0); ours 984 vs 1004 bytes, target hoists a0*16+27648 into s0 and x/w<<8+8 early, regalloc uses t-regs vs our a4-a7; tried unsigned shift, hoisted locals (no change) |
+| 886 | 0x3221b0 | FUN_003221b0 | 1072 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 20.5%: prologue stores match, but CW never unrolls the copy loop x8 (with signed-overflow trip check) as the target does; tried for/while/do-while, index vs pointer, start param vs local i |
+| 887 | 0x3225e0 | FUN_003225e0 | 1168 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 65.6%: 8x unrolled push loop (24-byte entries at 0x1dcd810, counter g_1dcf010) unrolls, but ours spills 4 quads vs 2 (stack 272 vs 176) and g_1dcf010 is short (lh) vs target lhu/andi; tried u16 local counter (56.6%), explicit +1 (60.5%) |
+| 888 | 0x3114d0 | FUN_003114d0 | 1392 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) |
+| 889 | 0x1601c0 | FUN_001601c0 | 1424 | leaf | - |  | matched | src/fun_001601c0.c |
+| 890 | 0x302410 | FUN_00302410 | 1744 | leaf | - |  | parked | parked after batch 20261102-004500 / batch note: best 85.0%: GS packet builder via volatile ptr g_1cc2480 (struct GsQ); structure matches but regalloc differs (target uses 1 s-reg, hoists all lui g_1cc2480 per quad; ours uses s0-s2, +8 bytes). Tried macro SEG1/2/3, OR order of head constant, local decl order |
+| 891 | 0x30c780 | FUN_0030c780 | 2864 | leaf | fpu |  | matched | src/fun_0030c780.c |
+| 892 | 0x156340 | scene_setNext | 16 | scene-d1 | - |  | matched | done before the queue existed |
+| 893 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
+| 894 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
+| 895 | 0x14d1f0 | slots_releaseAll | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
+| 896 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 76.5% best: sizes equal (312). Remaining: reg alloc of first loop (target e=a1,p=a0,i=a2; ours e=a0,p=v1,i=a1) and s0 for &g_92f7c0 is materialized after loops in target, before in ours. Tried hand-unrolled, simple loops, int[256][2] for g_9affd0, register b, late b assignment |
+| 897 | 0x31e7f0 | gfx_setFadeColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
+| 898 | 0x19b790 | FUN_0019b790 | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
+| 899 | 0x178450 | result_clearFlag | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
+| 900 | 0x1717d0 | fx_initAll8 | 64 | scene-d1 | calls1 | 00171810 | matched | src/fun_001717d0.c |
+| 901 | 0x1762f0 | result_resetState | 64 | scene-d1 | calls1 | mem_setWords | matched | src/fun_001762f0.c |
+| 902 | 0x1a0c00 | side_resetByMode | 112 | scene-d1 | - |  | matched | src/fun_001a0c00.c |
+| 903 | 0x1768a0 | result_createTask | 144 | scene-d1 | calls3,rodata1 | task_create 001785c0 0019f590 | matched | src/fun_001768a0.c |
+| 904 | 0x14bc30 | FUN_0014bc30 | 224 | scene-d1 | calls2,rodata2 | 001284a8 0014adf0 | matched | src/fun_0014bc30.c |
+| 905 | 0x1307e0 | FUN_001307e0 | 32 | scene-d1 | - |  | matched | src/fun_001307e0.c |
+| 906 | 0x156390 | scene_setLabel | 64 | scene-d1 | calls1 | 0012a598 | matched | src/scene_setlabel.c |
+| 907 | 0x1a0d40 | side_flushPending | 128 | scene-d1 | calls1 | 0019ffc0 | matched | src/fun_001a0d40.c |
+| 908 | 0x1558c0 | sys_resetForScene | 128 | scene-d1 | calls7 | slots_resetGlobals slots_releaseAll task_initPool slots32_re | matched | src/fun_001558c0.c |
+| 909 | 0x155b50 | task_create | 336 | scene-d1 | calls5 | 0012a598 00156000 00156040 00156070 0019f590 | matched | src/task_create.c |
+| 910 | 0x1a0cc0 | side_setReady | 48 | scene-d1 | - |  | matched | src/fun_001a0cc0.c |
+| 911 | 0x134660 | FUN_00134660 | 96 | scene-d1 | - |  | matched | src/fun_00134660.c |
+| 912 | 0x197f80 | slots32_release | 112 | scene-d1 | calls2 | 00197ff0 001b04a0 | matched | src/fun_00197f80.c |
+| 913 | 0x130840 | FUN_00130840 | 320 | scene-d1 | calls1 | 00342e60 | matched | src/fun_00130840.c |
+| 914 | 0x1507e0 | FUN_001507e0 | 352 | scene-d1 | calls1,fpu | rand_unitFloat | matched | src/fun_001507e0.c |
+| 915 | 0x130980 | FUN_00130980 | 512 | scene-d1 | calls2,fpu | 00132240 rand_unitFloat | matched | src/fun_00130980.c |
+| 916 | 0x1a4b00 | FUN_001a4b00 | 128 | scene-d1 | calls3 | 001272d8 pool_allocSlot9eb900 001a5870 | matched | src/fun_001a4b00.c |
+| 917 | 0x32d220 | FUN_0032d220 | 128 | scene-d1 | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d220.c |
+| 918 | 0x32c7d0 | FUN_0032c7d0 | 192 | scene-d1 | calls4 | 0018d430 0018d5a0 0018f460 0032d1e0 | matched | src/fun_0032c7d0.c |
+| 919 | 0x339fd0 | FUN_00339fd0 | 32 | scene-d1 | calls1 | 00339e90 | matched | src/fun_00339fd0.c |
+| 920 | 0x156350 | FUN_00156350 | 48 | scene-d1 | calls2 | scene_setNext 00156380 | matched | done before the queue existed |
+| 921 | 0x1a0b80 | FUN_001a0b80 | 64 | scene-d1 | - |  | matched | src/fun_001a0b80.c |
+| 922 | 0x306fe0 | FUN_00306fe0 | 96 | scene-d1 | rodata1 |  | matched | src/fun_00306fe0.c |
+| 923 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | matched | src/fun_001a0430.c |
+| 924 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | parked | Volatile (casts on loads, stores, both) does NOT help: the target loads each global once per branch (the repeated loads are the two duplicated branch bodies), so no reload pattern. Real diff: target = bne to the duplicated default body, case 8 falls through, and loads both globals first then stores zero then and/sh; ours = beq+b with interleaved ops (28/38 words). Revisit with the struct pass. |
+| 925 | 0x1a1c70 | FUN_001a1c70 | 160 | scene-d1 | calls3 | 00301fd0 0033ba10 00341080 | matched | src/fun_001a1c70.c |
+| 926 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | matched | src/fun_0033a5f0.c |
+| 927 | 0x1a0910 | FUN_001a0910 | 272 | scene-d1 | - |  | matched | src/fun_001a0910.c |
+| 928 | 0x156380 | FUN_00156380 | 16 | scene-d1 | - |  | matched | done before the queue existed |
+| 929 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
+| 930 | 0x301fd0 | FUN_00301fd0 | 80 | scene-d1 | - |  | matched | src/fun_00301fd0.c |
+| 931 | 0x301ae0 | FUN_00301ae0 | 1264 | scene-d1 | calls6,rodata16 | 00127120 001297c8 00154310 001a3f30 003019d0 00342940 | parked | parked after batch 20261102-004500 / batch note: best 96.2%: only case 12 differs: original keeps &D_0105E880 in s1 (frame 0x50) and computes p+0x20400 as lui/ori/addu, CW folds the constant address everywhere. Also tried (retry 2): struct-pointer form p=&struct, p->a/p->b (96.2%), static inline helper taking char *p as parameter (96.2%); both still constant-propagated. Untried: volatile/opaque source for p, -O pragma around function |
+| 932 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | skip | 7856 bytes (>400), 23 calls + fpu; too large for the attempt budget while smaller todo rows exist |
+| 933 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
+| 934 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
+| 935 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | matched | src/fun_001347f0.c |
+| 936 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 rand_u | skip | too large (2864 bytes): 8-way jump-table switch, many inlined float->u8/u16 conversions (rand*scale), 5 loops over 584-byte structs; m2c draft failed; smaller todo rows exist |
+| 937 | 0x197ff0 | FUN_00197ff0 | 144 | scene-d1 | - |  | matched | src/fun_00197ff0.c |
+| 938 | 0x17c0a0 | FUN_0017c0a0 | 528 | scene-d1 | calls2 | 0017c330 0017c410 | matched | src/fun_0017c0a0.c |
+| 939 | 0x14ca70 | FUN_0014ca70 | 128 | scene-d2 | - |  | matched | src/fun_0014ca70.c |
+| 940 | 0x19f5b0 | mem_setWords | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f5b0.c |
+| 941 | 0x19f750 | FUN_0019f750 | 16 | scene-d2 | - |  | matched | src/fun_0019f750.c |
+| 942 | 0x19b800 | FUN_0019b800 | 16 | scene-d2 | - |  | matched | src/fun_0019b800.c |
+| 943 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
+| 944 | 0x19f320 | FUN_0019f320 | 16 | scene-d2 | - |  | matched | src/fun_0019f320.c |
+| 945 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | parked | parked after batch 20261031-200032 / batch note: best 96.7%: 664 bytes now equal. Source shape found: SlotPair{u16 x,y} tab[64]/tab2[64] with for(i<64) loops (CW unrolls x8, i+=8), pointer locals p3,p2,r. Left: prologue a0/a1->s5/s4 moves scheduled later in ours, s2/s3 init order swapped; case 2 needs 'move a0,s2' copy + base s1 offsets (p2[] in case 2 gives copy but s2-based x/y/stores; s->tab gives s1 base but no copy). Untried: q=s->tab local in case 2, p2 decl first with p2[i] loop only. |
+| 946 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f590.c |
+| 947 | 0x1785c0 | FUN_001785c0 | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |
+| 948 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014adf0.c |
+| 949 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | matched | src/fun_0019ffc0.c |
+| 950 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
+| 951 | 0x303640 | gfx_swapQueue | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
+| 952 | 0x156040 | FUN_00156040 | 48 | scene-d2 | - |  | matched | src/fun_00156040.c |
+| 953 | 0x156000 | FUN_00156000 | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |
+| 954 | 0x156070 | FUN_00156070 | 208 | scene-d2 | - |  | matched | src/fun_00156070.c |
+| 955 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | fptodp dpdiv dptofp 00128ef8 | matched | src/fun_0019f120.c |
+| 956 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
+| 957 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |
+| 958 | 0x1a5870 | FUN_001a5870 | 96 | scene-d2 | - |  | matched | src/fun_001a5870.c |
+| 959 | 0x1a4db0 | pool_freeBlockCoalesce | 208 | scene-d2 | - |  | matched | src/fun_001a4db0.c |
+| 960 | 0x32d1e0 | FUN_0032d1e0 | 64 | scene-d2 | - |  | matched | src/fun_0032d1e0.c |
+| 961 | 0x18f460 | FUN_0018f460 | 80 | scene-d2 | - |  | matched | src/fun_0018f460.c |
+| 962 | 0x18d5a0 | FUN_0018d5a0 | 160 | scene-d2 | - |  | matched | src/fun_0018d5a0.c |
+| 963 | 0x18d430 | FUN_0018d430 | 192 | scene-d2 | calls1 | 0018d4f0 | matched | src/fun_0018d430.c |
+| 964 | 0x339e90 | FUN_00339e90 | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
+| 965 | 0x1a0400 | FUN_001a0400 | 48 | scene-d2 | calls1 | 0019ffc0 | matched | src/fun_001a0400.c |
+| 966 | 0x1a3180 | FUN_001a3180 | 144 | scene-d2 | calls2 | 0011da08 001272d8 | matched | src/fun_001a3180.c |
+| 967 | 0x33ba10 | FUN_0033ba10 | 48 | scene-d2 | - |  | matched | src/fun_0033ba10.c |
+| 968 | 0x341080 | FUN_00341080 | 48 | scene-d2 | - |  | matched | src/fun_00341080.c |
+| 969 | 0x171ad0 | FUN_00171ad0 | 96 | scene-d2 | - |  | matched | src/fun_00171ad0.c |
+| 970 | 0x342940 | FUN_00342940 | 112 | scene-d2 | - |  | matched | src/fun_00342940.c |
+| 971 | 0x154310 | FUN_00154310 | 224 | scene-d2 | calls8,rodata1 | 001297c8 00152b10 001a3db0 001a4b00 heap_allocFirstFit64 003 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 84.9%: sp frame/instr count match (buf[64]), only scheduling/reg alloc of the short stores (g_9bdb3c/20/3e/22) and a3/t0/a1 differ; tried locals, store reorder |
+| 972 | 0x3019d0 | FUN_003019d0 | 240 | scene-d2 | calls3 | 001014c8 00301ac0 00302020 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 79.8%: same instruction count; ours CSEs slot*4 into s1 (sll s1,s1,2) and schedules differently, target recomputes sll v0/a0 from s1 each time. Tried int/uchar param, array index vs byte offset, shifts vs mul |
+| 973 | 0x1a3f30 | FUN_001a3f30 | 416 | scene-d2 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3f30.c |
+| 974 | 0x18d710 | FUN_0018d710 | 16 | scene-d2 | - |  | matched | src/fun_0018d710.c |
+| 975 | 0x18d730 | FUN_0018d730 | 16 | scene-d2 | - |  | matched | src/fun_0018d730.c |
+| 976 | 0x189fe0 | FUN_00189fe0 | 48 | scene-d2 | calls1 | 00189f20 | matched | src/fun_00189fe0.c |
+| 977 | 0x18a210 | FUN_0018a210 | 64 | scene-d2 | - |  | matched | src/fun_0018a210.c |
+| 978 | 0x189f20 | FUN_00189f20 | 64 | scene-d2 | - |  | matched | src/fun_00189f20.c |
+| 979 | 0x19f230 | FUN_0019f230 | 64 | scene-d2 | calls2 | rand_unitFloat 0019f1e0 | matched | src/fun_0019f230.c |
+| 980 | 0x14cef0 | FUN_0014cef0 | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
+| 981 | 0x14cb20 | FUN_0014cb20 | 96 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
+| 982 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | parked | Float-divide trio. Target 144 B keeps div.s of 999.0f/255.0f then *250.0f, minus (float)g_35e0e0[g_9cb26b&7], clamp at 0, minus 999.0f, trunc; ours folds to 108 B. Tried literals, locals, static inline helper, int casts, runtime divisors. optsweep 510 variants: none reaches equal length at -O4,p. Revisit after struct/naming passes. |
+| 983 | 0x14ab80 | FUN_0014ab80 | 192 | scene-d2 | fpu |  | parked | Float-divide trio. Same fold problem (ours 160 vs 192 B). optsweep 510 variants: best 46 words differing at -O1; -O4,p never reaches the target length. Tried literals, locals, helpers, casts, runtime divisors. Revisit after callers/types. |
+| 984 | 0x14ce20 | FUN_0014ce20 | 208 | scene-d2 | - |  | matched | src/fun_0014ce20.c |
+| 985 | 0x14cb80 | FUN_0014cb80 | 224 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bbe20 | matched | src/fun_0014cb80.c |
+| 986 | 0x14aa00 | FUN_0014aa00 | 240 | scene-d2 | fpu |  | parked | Float-divide trio (with 14aaf0, 14ab80). Target divides 999.0f by 255.0f at run time (div.s of lui/ori+mtc1 values); every source we write gets the divide folded at parse time (ours shorter). Tried literals, locals, static inline helper, int casts, runtime divisors (variable/global/parameter). optsweep 510 variants (-O0..4 x -,p,s; optimization_level 0-4; 28 opt_* off singles and pairs): none reaches the target length. Revisit when callers/types show where the values come from. |
+| 987 | 0x14cf30 | FUN_0014cf30 | 336 | scene-d2 | - |  | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_415dc0+0x4155 vs target D_00419F15 |
+| 988 | 0x15c870 | FUN_0015c870 | 464 | scene-d2 | calls1 | 0015c7c0 | parked | parked: failed the full path before 2026-10-30 (Sonnet only, <90%) / batch note: 79.8%: varargs fn; va_start via __builtin_next_arg(a1)-(n>=8?0:(8-n)*8) works but CW folds n=2 (target keeps li v1,2/slti runtime test); __builtin_args_info(0) crashes compiler (ICE CodeGen.c 897) |
+| 989 | 0x14d2f0 | FUN_0014d2f0 | 656 | scene-d2 | rodata1 |  | blocked | 99.4%: all instructions identical, data layout differs: CW emits each of 9 local-array init templates as its own 16-aligned .data section (160 B) while the original packs them 8-aligned (128 B), shifting later data by 32; needs a data-alignment lever / was failed: code matches 99.4% (648 bytes, all instrs identical, only reloc names differ) but image differs: CW emits each of the 9 local-array init templates as its own .data section aligned 16 (9,13,7,6,19,9,7,10,6 bytes -> 160 B) while original packs them 8-aligned (e3c0,e3d0,e3e0,e3e8,e3f0,e408,e418,e420,e430 -> 128 B), shifting all later data by 32. Tried unsigned char vs char, 1-D vs 2-D arrays; no alignment lever found. Arrays are plain 1-D, sizes 9,13,7,6,19,9,7,10,6; case 9/10 reuse t4 |
+| 990 | 0x13b420 | FUN_0013b420 | 64 | scene-d2 | calls3 | 00137130 0013b290 0013b360 | matched | src/fun_0013b420.c |
+| 991 | 0x19fe60 | FUN_0019fe60 | 160 | scene-d2 | - |  | matched | src/fun_0019fe60.c |
+| 992 | 0x13b150 | FUN_0013b150 | 160 | scene-d2 | - |  | matched | src/fun_0013b150.c |
+| 993 | 0x14af50 | FUN_0014af50 | 192 | scene-d2 | calls2 | 0014b010 001b04a0 | matched | src/fun_0014af50.c |
+| 994 | 0x137130 | FUN_00137130 | 304 | scene-d2 | calls2 | 0013b010 0013b150 | matched | src/fun_00137130.c |
+| 995 | 0x13b010 | FUN_0013b010 | 320 | scene-d2 | - |  | blocked | splat has no support for owned local-const data (tbl[48] template at 0x35dc90, data0 region); needs a splat/gen_splat_yaml feature, not a source change / was failed: local const char tbl[48] template at 0x35dc90 (data0 region, not rodata): body shape matches with a real initialiser (82%), but compiler emits its own @8 template and --rodata at 0x35dc90 breaks splat segment order (rodata0 at 0x2D4800 precedes). Needs splat support for owned data inside data0. |
+| 996 | 0x131e40 | FUN_00131e40 | 1024 | scene-d2 | rodata1 |  | parked | parked after batch 20261031-200032 / batch note: best 92.8%: tried (1) param declared unsigned short id: front andi's now re-done per block like target, but tail still CSEs id (92.8%); (2) front part as static inline sub(u16 id,int flag): identical 92.8%; (3) tail team checks as static inline team(int player, unsigned short id, int r) called as team(player,id,sub(id,flag)): the tail andi a1,0xffff per block now MATCH target (no andi diffs left in tail, only a nop/li 0x2f scheduling), but sub() nested as an argument was NOT inlined (30%). Next: unsigned short param + r = sub(id,flag) as a statement (or inline front body) + return team(player,id,r). |
+| 997 | 0x17c410 | FUN_0017c410 | 176 | scene-d2 | - |  | matched | src/fun_0017c410.c |
+| 998 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
+| 999 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | matched | src/fun_001717c0.c |
+| 1000 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | matched | src/fun_0019ff00.c |
+| 1001 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
+| 1002 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | parked | parked after batch 20261102-004500 / batch note: best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
+| 1003 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | parked | permuter 2026-11-02: no score-0 candidate (best 15, base score as logged in summary.txt) / batch note: best 97.1%: only reg alloc differs (target keeps 0x200000 in at, sum in v1; ours uses v1/a0). Tried + order, += , unsigned cast, register const local |
+| 1004 | 0x1a4b80 | heap_allocFirstFit64 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4b80.c |
+| 1005 | 0x152b10 | FUN_00152b10 | 336 | scene-d3 | calls1 | 00152ae0 | parked | parked after batch 20261102-004500 / batch note: best 75.0%: branch layout (if g_92f340<9 call else consts) matches; needs g_92f100/g_92f102 volatile (reloads) but then tail scheduling differs: target loads w(t1)/h(a3) with all luis hoisted, srl not sra, y=0 local with sign-extended +0x20; tried unsigned int/short locals, load order, chained assignment |
+| 1006 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3db0.c |
+| 1007 | 0x301ac0 | FUN_00301ac0 | 32 | scene-d3 | - |  | matched | src/fun_00301ac0.c |
+| 1008 | 0x302020 | FUN_00302020 | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
+| 1009 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | parked | parked after batch 20261102-004500 / batch note: best 89.3%: same size; only reg allocation differs (target keeps cnt in a3 separate from c in a2, k in v1, off reuses a2; ours puts cnt in a2 and k in a6). Tried: return-in-loop (helped), while(k--), separate temp, off local. Untried: cnt as unsigned char, c as int |
+| 1010 | 0x19f1e0 | FUN_0019f1e0 | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
+| 1011 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
+| 1012 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
+| 1013 | 0x13b360 | FUN_0013b360 | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |
+| 1014 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | parked | parked after batch 20261102-004500 / batch note: best 86.9%: loop register allocation differs (target i=a3,q=a2,t=a1, 0xFF in v1, g_9bec80 lhu inside loop, nop after sb); tried volatile cast on g_9bec80, ptr vs index loop, decl order, base-pointer local |
+| 1015 | 0x14b010 | FUN_0014b010 | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
+| 1016 | 0x134960 | FUN_00134960 | 16 | rest | calls1 | scene_change | matched | done before the queue existed |
+| 1017 | 0x140740 | FUN_00140740 | 16 | rest | calls1 | 00140750 | matched | src/fun_00140740.c |
+| 1018 | 0x14ac70 | FUN_0014ac70 | 16 | rest | calls1 | 00102000 | matched | src/fun_0014ac70.c |
+| 1019 | 0x14e340 | FUN_0014e340 | 16 | rest | calls1 | 0014e250 | matched | src/fun_0014e340.c |
+| 1020 | 0x15c5b0 | FUN_0015c5b0 | 16 | rest | calls1 | 0015c5c0 | matched | src/fun_0015c5b0.c |
+| 1021 | 0x160fd0 | FUN_00160fd0 | 16 | rest | calls1 | 0019f590 | matched | src/fun_00160fd0.c |
+| 1022 | 0x164b80 | FUN_00164b80 | 16 | rest | calls1 | 00155ca0 | matched | src/fun_00164b80.c |
+| 1023 | 0x1662c0 | FUN_001662c0 | 16 | rest | calls1 | 001681a0 | matched | src/fun_001662c0.c |
+| 1024 | 0x16abe0 | FUN_0016abe0 | 16 | rest | calls1 | 00186e10 | todo |  |
+| 1025 | 0x173890 | FUN_00173890 | 16 | rest | calls1 | 0019f300 | matched | src/fun_00173890.c |
+| 1026 | 0x176da0 | FUN_00176da0 | 16 | rest | calls1 | 00176a80 | matched | src/fun_00176da0.c |
+| 1027 | 0x17e800 | FUN_0017e800 | 16 | rest | calls1 | 00173920 | matched | src/fun_0017e800.c |
+| 1028 | 0x1859e0 | FUN_001859e0 | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
+| 1029 | 0x185fb0 | FUN_00185fb0 | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
+| 1030 | 0x189e50 | FUN_00189e50 | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
+| 1031 | 0x191ca0 | FUN_00191ca0 | 16 | rest | calls1 | 00323890 | matched | src/fun_00191ca0.c |
+| 1032 | 0x197bd0 | FUN_00197bd0 | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
+| 1033 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
+| 1034 | 0x19f580 | FUN_0019f580 | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
+| 1035 | 0x19f5a0 | FUN_0019f5a0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
+| 1036 | 0x19f5c0 | FUN_0019f5c0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |
+| 1037 | 0x19f680 | FUN_0019f680 | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f680.c |
+| 1038 | 0x1a4da0 | FUN_001a4da0 | 16 | rest | calls1 | heap_allocFirstFit64 | matched | src/fun_001a4da0.c |
+| 1039 | 0x204480 | FUN_00204480 | 16 | rest | calls1 | 0020b8e0 | matched | src/fun_00204480.c |
+| 1040 | 0x204b00 | FUN_00204b00 | 16 | rest | calls1 | 0020b9b0 | matched | src/fun_00204b00.c |
+| 1041 | 0x2099d0 | FUN_002099d0 | 16 | rest | calls1 | 00156380 | matched | src/fun_002099d0.c |
+| 1042 | 0x20eba0 | FUN_0020eba0 | 16 | rest | calls1 | 00129f70 | matched | src/fun_0020eba0.c |
+| 1043 | 0x3087c0 | FUN_003087c0 | 16 | rest | calls1 | 00308730 | matched | src/fun_003087c0.c |
+| 1044 | 0x32d1d0 | FUN_0032d1d0 | 16 | rest | calls1 | 0032c8e0 | matched | src/fun_0032d1d0.c |
+| 1045 | 0x33bb30 | FUN_0033bb30 | 16 | rest | calls1 | 00155ca0 | todo |  |
+| 1046 | 0x1476a0 | FUN_001476a0 | 32 | rest | calls1 | 00162030 | todo |  |
+| 1047 | 0x152790 | FUN_00152790 | 32 | rest | calls1 | 00151cb0 | matched | src/fun_00152790.c |
+| 1048 | 0x152ee0 | FUN_00152ee0 | 32 | rest | calls1 | 00152ae0 | matched | src/fun_00152ee0.c |
+| 1049 | 0x152f00 | FUN_00152f00 | 32 | rest | calls1 | 00152ae0 | matched | src/fun_00152f00.c |
+| 1050 | 0x1559f0 | FUN_001559f0 | 32 | rest | calls1 | 001559e0 | matched | src/fun_001559f0.c |
+| 1051 | 0x15ed70 | FUN_0015ed70 | 32 | rest | calls1 | 0015ed20 | matched | src/fun_0015ed70.c |
+| 1052 | 0x165930 | FUN_00165930 | 32 | rest | calls1 | 00189ec0 | matched | src/fun_00165930.c |
+| 1053 | 0x1897d0 | FUN_001897d0 | 32 | rest | calls1 | 00189760 | matched | src/fun_001897d0.c |
+| 1054 | 0x19c980 | FUN_0019c980 | 32 | rest | calls1 | array_setS16 | todo |  |
+| 1055 | 0x19c9c0 | FUN_0019c9c0 | 32 | rest | calls1 | array_setS16 | todo |  |
+| 1056 | 0x19d030 | FUN_0019d030 | 32 | rest | calls1 | array_setS16 | todo |  |
+| 1057 | 0x19d070 | FUN_0019d070 | 32 | rest | calls1 | array_setS16 | todo |  |
+| 1058 | 0x1a48a0 | FUN_001a48a0 | 32 | rest | calls1,rodata1 | 001a3f30 | matched | src/fun_001a48a0.c |
+| 1059 | 0x20a660 | FUN_0020a660 | 32 | rest | calls1 | 0020a510 | matched | src/fun_0020a660.c |
+| 1060 | 0x20e4c0 | FUN_0020e4c0 | 32 | rest | calls1 | 0020df80 | matched | src/fun_0020e4c0.c |
+| 1061 | 0x20e4e0 | FUN_0020e4e0 | 32 | rest | calls1 | 0020e050 | matched | src/fun_0020e4e0.c |
+| 1062 | 0x20e800 | FUN_0020e800 | 32 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e800.c |
+| 1063 | 0x20eb80 | FUN_0020eb80 | 32 | rest | calls1,rodata1 | 001297c8 | matched | src/fun_0020eb80.c |
+| 1064 | 0x32a010 | FUN_0032a010 | 32 | rest | calls1 | 00329ff0 | matched | src/fun_0032a010.c |
+| 1065 | 0x336500 | FUN_00336500 | 32 | rest | calls1 | 00208290 | todo |  |
+| 1066 | 0x339fb0 | FUN_00339fb0 | 32 | rest | calls1 | 00339e90 | matched | src/fun_00339fb0.c |
+| 1067 | 0x343080 | clearBuf_1de4380 | 32 | rest | calls1 | 001272d8 | matched | src/fun_00343080.c |
+| 1068 | 0x3436e0 | FUN_003436e0 | 32 | rest | calls1 | 00156350 | matched | src/fun_003436e0.c |
+| 1069 | 0x343720 | FUN_00343720 | 32 | rest | calls1 | 00156350 | matched | done before the queue existed |
+| 1070 | 0x134930 | FUN_00134930 | 48 | rest | calls1 | scene_change | matched | src/fun_00134930.c |
+| 1071 | 0x13e6c0 | FUN_0013e6c0 | 48 | rest | calls1 | 0018a520 | matched | src/fun_0013e6c0.c |
+| 1072 | 0x143c10 | FUN_00143c10 | 48 | rest | calls1 | 0031f460 | matched | src/fun_00143c10.c |
+| 1073 | 0x144390 | FUN_00144390 | 48 | rest | calls1 | 00143880 | matched | src/fun_00144390.c |
+| 1074 | 0x145860 | FUN_00145860 | 48 | rest | calls1 | 0018b580 | matched | src/fun_00145860.c |
+| 1075 | 0x147510 | FUN_00147510 | 48 | rest | calls1 | 00143880 | todo |  |
+| 1076 | 0x147ee0 | FUN_00147ee0 | 48 | rest | calls1 | 00173260 | matched | src/fun_00147ee0.c |
+| 1077 | 0x147f10 | FUN_00147f10 | 48 | rest | calls1 | 001732c0 | matched | src/fun_00147f10.c |
+| 1078 | 0x148e30 | FUN_00148e30 | 48 | rest | calls1 | 00142bb0 | matched | src/fun_00148e30.c |
+| 1079 | 0x148e60 | FUN_00148e60 | 48 | rest | calls1 | 00142d80 | matched | src/fun_00148e60.c |
+| 1080 | 0x14ac40 | FUN_0014ac40 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_0014ac40.c |
+| 1081 | 0x14ac80 | FUN_0014ac80 | 48 | rest | calls2 | 001b1eb8 001e0b60 | matched | src/fun_0014ac80.c |
+| 1082 | 0x14b510 | FUN_0014b510 | 48 | rest | calls1 | 0014adf0 | matched | src/fun_0014b510.c |
+| 1083 | 0x14caf0 | FUN_0014caf0 | 48 | rest | calls1 | 0014cb80 | matched | src/fun_0014caf0.c |
+| 1084 | 0x154190 | FUN_00154190 | 48 | rest | calls1 | 0030d4f0 | matched | src/fun_00154190.c |
+| 1085 | 0x156610 | FUN_00156610 | 48 | rest | calls1 | 0015ef60 | matched | src/fun_00156610.c |
+| 1086 | 0x156be0 | FUN_00156be0 | 48 | rest | calls1 | 00156a90 | matched | src/fun_00156be0.c |
+| 1087 | 0x156c10 | FUN_00156c10 | 48 | rest | calls1 | 00156a90 | todo |  |
+| 1088 | 0x1588b0 | FUN_001588b0 | 48 | rest | calls1 | 0014e3f0 | matched | src/fun_001588b0.c |
+| 1089 | 0x159350 | FUN_00159350 | 48 | rest | calls1 | 00152840 | matched | src/fun_00159350.c |
+| 1090 | 0x162fc0 | FUN_00162fc0 | 48 | rest | calls1 | 00162f60 | matched | src/fun_00162fc0.c |
+| 1091 | 0x163c50 | FUN_00163c50 | 48 | rest | calls2 | 00163c80 00163ce0 | matched | src/fun_00163c50.c |
+| 1092 | 0x169ea0 | FUN_00169ea0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169ea0.c |
+| 1093 | 0x169fa0 | FUN_00169fa0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fa0.c |
+| 1094 | 0x169fd0 | FUN_00169fd0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fd0.c |
+| 1095 | 0x171790 | FUN_00171790 | 48 | rest | calls3 | task_initPool 0019f300 00322a70 | matched | src/fun_00171790.c |
+| 1096 | 0x174c40 | FUN_00174c40 | 48 | rest | calls2 | 0019f6f0 0019f700 | matched | src/fun_00174c40.c |
+| 1097 | 0x175eb0 | FUN_00175eb0 | 48 | rest | calls1 | 001760d0 | matched | src/fun_00175eb0.c |
+| 1098 | 0x176ab0 | FUN_00176ab0 | 48 | rest | calls2 | 00176ae0 00176bf0 | matched | src/fun_00176ab0.c |
+| 1099 | 0x17a3d0 | FUN_0017a3d0 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a3d0.c |
+| 1100 | 0x17a400 | FUN_0017a400 | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a400.c |
+| 1101 | 0x17b010 | FUN_0017b010 | 48 | rest | calls1 | 0014e250 | matched | src/fun_0017b010.c |
+| 1102 | 0x181ce0 | FUN_00181ce0 | 48 | rest | calls1 | 001601a0 | matched | src/fun_00181ce0.c |
+| 1103 | 0x181d10 | FUN_00181d10 | 48 | rest | calls1 | 001601a0 | todo |  |
+| 1104 | 0x189ec0 | FUN_00189ec0 | 48 | rest | calls1 | 00189e60 | matched | src/fun_00189ec0.c |
+| 1105 | 0x189ef0 | FUN_00189ef0 | 48 | rest | calls1 | 00189e90 | matched | src/fun_00189ef0.c |
+| 1106 | 0x18a010 | FUN_0018a010 | 48 | rest | calls1 | 00189f60 | matched | src/fun_0018a010.c |
+| 1107 | 0x18a040 | FUN_0018a040 | 48 | rest | calls1 | 00189fb0 | matched | src/fun_0018a040.c |
+| 1108 | 0x18a070 | FUN_0018a070 | 48 | rest | calls2 | 00189e10 00189fb0 | matched | src/fun_0018a070.c |
+| 1109 | 0x18c060 | FUN_0018c060 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
+| 1110 | 0x18d6c0 | FUN_0018d6c0 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d6c0.c |
+| 1111 | 0x18e2e0 | FUN_0018e2e0 | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018e2e0.c |
+| 1112 | 0x191c40 | FUN_00191c40 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c40.c |
+| 1113 | 0x191c70 | FUN_00191c70 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c70.c |
+| 1114 | 0x1940f0 | FUN_001940f0 | 48 | rest | calls3 | 00194560 00194950 00197290 | matched | src/fun_001940f0.c |
+| 1115 | 0x194160 | FUN_00194160 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194160.c |
+| 1116 | 0x194190 | FUN_00194190 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194190.c |
+| 1117 | 0x194d40 | FUN_00194d40 | 48 | rest | calls1 | 001970a0 | matched | src/fun_00194d40.c |
+| 1118 | 0x197070 | FUN_00197070 | 48 | rest | calls1 | 0018e020 | parked | parked after batch 20261102-054500 / batch note: best 74.2%: target loads lbu a1 then lhu a0 directly and fills jal delay slot with move a2,zero; ours hoists a2=0, loads lhu into v0 then moves to a0 (52 vs 48 bytes). Tried locals order, unsigned short proto, K&R proto, ternary. |
+| 1119 | 0x1970a0 | FUN_001970a0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001970a0.c |
+| 1120 | 0x19b760 | FUN_0019b760 | 48 | rest | calls1 | 00312930 | matched | src/fun_0019b760.c |
+| 1121 | 0x19c7f0 | FUN_0019c7f0 | 48 | rest | calls1 | array_setS16 | todo |  |
+| 1122 | 0x19cd60 | FUN_0019cd60 | 48 | rest | calls1 | array_setS16 | todo |  |
+| 1123 | 0x1a0760 | FUN_001a0760 | 48 | rest | calls2,rodata1 | 0019b800 0019b810 | matched | src/fun_001a0760.c |
+| 1124 | 0x1a1520 | FUN_001a1520 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_001a1520.c |
+| 1125 | 0x2041a0 | FUN_002041a0 | 48 | rest | calls2 | 002041d0 00205210 | matched | src/fun_002041a0.c |
+| 1126 | 0x2062c0 | FUN_002062c0 | 48 | rest | calls1 | 00127088 | matched | src/fun_002062c0.c |
+| 1127 | 0x2076c0 | FUN_002076c0 | 48 | rest | calls2 | 00204120 00206df0 | matched | src/fun_002076c0.c |
+| 1128 | 0x207c70 | FUN_00207c70 | 48 | rest | calls2 | 00204490 00204890 | matched | src/fun_00207c70.c |
+| 1129 | 0x209c90 | FUN_00209c90 | 48 | rest | calls2 | 002099d0 00225ef8 | matched | src/fun_00209c90.c |
+| 1130 | 0x20a330 | FUN_0020a330 | 48 | rest | calls3 | 002099d0 0021eda0 00225ef8 | matched | src/fun_0020a330.c |
+| 1131 | 0x303610 | FUN_00303610 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_00303610.c |
+| 1132 | 0x303670 | FUN_00303670 | 48 | rest | calls1 | 0019b760 | matched | src/fun_00303670.c |
+| 1133 | 0x30b230 | FUN_0030b230 | 48 | rest | calls1 | 0030afd0 | matched | src/fun_0030b230.c |
+| 1134 | 0x3123a0 | FUN_003123a0 | 48 | rest | calls2 | 0020a3c0 0020a400 | matched | src/fun_003123a0.c |
+| 1135 | 0x3125a0 | FUN_003125a0 | 48 | rest | calls2 | 002099d0 00273a80 | matched | src/fun_003125a0.c |
+| 1136 | 0x3208a0 | FUN_003208a0 | 48 | rest | calls2 | 0019f300 0032c8e0 | matched | src/fun_003208a0.c |
+| 1137 | 0x323510 | FUN_00323510 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323510.c |
+| 1138 | 0x323860 | FUN_00323860 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323860.c |
+| 1139 | 0x323b40 | FUN_00323b40 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323b40.c |
+| 1140 | 0x323b70 | FUN_00323b70 | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323b70.c |
+| 1141 | 0x3291a0 | FUN_003291a0 | 48 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_003291a0.c |
+| 1142 | 0x329fc0 | FUN_00329fc0 | 48 | rest | calls3 | task_initPool 0019f300 00322a70 | matched | src/fun_00329fc0.c |
+| 1143 | 0x32ac00 | FUN_0032ac00 | 48 | rest | calls1 | 0032a850 | matched | src/fun_0032ac00.c |
+| 1144 | 0x32b160 | FUN_0032b160 | 48 | rest | calls1 | 001520e0 | matched | src/fun_0032b160.c |
+| 1145 | 0x3433f0 | FUN_003433f0 | 48 | rest | calls2 | 0020a3a0 0030d4f0 | matched | src/fun_003433f0.c |
+| 1146 | 0x344c70 | FUN_00344c70 | 48 | rest | calls2 | 002099d0 00344ca0 | matched | src/fun_00344c70.c |
+| 1147 | 0x346460 | FUN_00346460 | 48 | rest | calls2 | 001a39a0 002099d0 | todo |  |
+| 1148 | 0x34abb0 | FUN_0034abb0 | 48 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034abb0.c |
+| 1149 | 0x350d90 | FUN_00350d90 | 48 | rest | calls2,rodata1 | 0010f948 00346c60 | matched | src/fun_00350d90.c |
+| 1150 | 0x351940 | FUN_00351940 | 48 | rest | calls2 | 002099d0 00350d80 | matched | src/fun_00351940.c |
+| 1151 | 0x351fd0 | FUN_00351fd0 | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_00351fd0.c |
+| 1152 | 0x352000 | FUN_00352000 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352000.c |
+| 1153 | 0x3520f0 | FUN_003520f0 | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_003520f0.c |
+| 1154 | 0x352120 | FUN_00352120 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352120.c |
+| 1155 | 0x1a58d0 | FUN_001a58d0 | 56 | rest | calls2,rodata1 | 001284a8 001a50c0 | matched | src/fun_001a58d0.c |
+| 1156 | 0x12edd0 | FUN_0012edd0 | 64 | rest | calls2 | 0019f680 0032c8b0 | matched | src/fun_0012edd0.c |
+| 1157 | 0x130e30 | FUN_00130e30 | 64 | rest | calls2 | scene_change side_setReady | matched | src/fun_00130e30.c |
+| 1158 | 0x13c750 | FUN_0013c750 | 64 | rest | calls2 | 0013c790 0013c800 | matched | src/fun_0013c750.c |
+| 1159 | 0x143980 | FUN_00143980 | 64 | rest | calls1 | 0015ef60 | matched | src/fun_00143980.c |
+| 1160 | 0x144350 | FUN_00144350 | 64 | rest | calls1 | 00143880 | matched | src/fun_00144350.c |
+| 1161 | 0x144550 | FUN_00144550 | 64 | rest | calls1 | 00143850 | todo |  |
+| 1162 | 0x144910 | FUN_00144910 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144910.c |
+| 1163 | 0x144c30 | FUN_00144c30 | 64 | rest | calls1 | 00141c70 | matched | src/fun_00144c30.c |
+| 1164 | 0x144e10 | FUN_00144e10 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e10.c |
+| 1165 | 0x144e50 | FUN_00144e50 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e50.c |
+| 1166 | 0x144e90 | FUN_00144e90 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144e90.c |
+| 1167 | 0x144ed0 | FUN_00144ed0 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144ed0.c |
+| 1168 | 0x146450 | FUN_00146450 | 64 | rest | calls1 | 00143850 | matched | src/fun_00146450.c |
+| 1169 | 0x1473e0 | FUN_001473e0 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_001473e0.c |
+| 1170 | 0x147420 | FUN_00147420 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_00147420.c |
+| 1171 | 0x1474d0 | FUN_001474d0 | 64 | rest | calls1 | 00143880 | matched | src/fun_001474d0.c |
+| 1172 | 0x1497e0 | FUN_001497e0 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_001497e0.c |
+| 1173 | 0x149820 | FUN_00149820 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_00149820.c |
+| 1174 | 0x14a9c0 | FUN_0014a9c0 | 64 | rest | calls1,rodata1 | 001284a8 | matched | src/fun_0014a9c0.c |
+| 1175 | 0x14bd10 | FUN_0014bd10 | 64 | rest | calls1 | 001b04a0 | matched | src/fun_0014bd10.c |
+| 1176 | 0x1503a0 | FUN_001503a0 | 64 | rest | calls3 | 001502a0 001503e0 00150570 | matched | src/fun_001503a0.c |
+| 1177 | 0x153830 | FUN_00153830 | 64 | rest | calls2 | 00153640 001537d0 | matched | src/fun_00153830.c |
+| 1178 | 0x1566c0 | FUN_001566c0 | 64 | rest | calls1 | 001601b0 | matched | src/fun_001566c0.c |
+| 1179 | 0x15dbf0 | FUN_0015dbf0 | 64 | rest | calls3 | 00155940 00155dc0 0015e550 | matched | src/fun_0015dbf0.c |
+| 1180 | 0x162030 | FUN_00162030 | 64 | rest | calls1 | 00161e80 | matched | src/fun_00162030.c |
+| 1181 | 0x163bd0 | FUN_00163bd0 | 64 | rest | calls2 | scene_change side_resetByMode | matched | src/fun_00163bd0.c |
+| 1182 | 0x163c10 | FUN_00163c10 | 64 | rest | calls3 | slots_releaseAll task_initPool 00155dc0 | matched | src/fun_00163c10.c |
+| 1183 | 0x163e00 | FUN_00163e00 | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
+| 1184 | 0x163e40 | FUN_00163e40 | 64 | rest | calls1 | crash_unalignedStore | matched | src/fun_00163e40.c |
+| 1185 | 0x167220 | FUN_00167220 | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
+| 1186 | 0x1677c0 | FUN_001677c0 | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
+| 1187 | 0x169f60 | FUN_00169f60 | 64 | rest | calls1 | 001684e0 | matched | src/fun_00169f60.c |
+| 1188 | 0x170ae0 | FUN_00170ae0 | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/fun_00170ae0.c |
+| 1189 | 0x170c70 | FUN_00170c70 | 64 | rest | calls3 | 00155940 00155dc0 00171790 | matched | src/fun_00170c70.c |
+| 1190 | 0x1726b0 | FUN_001726b0 | 64 | rest | calls1 | 001731c0 | matched | src/fun_001726b0.c |
+| 1191 | 0x175e70 | FUN_00175e70 | 64 | rest | calls1 | 00156380 | matched | src/fun_00175e70.c |
+| 1192 | 0x1763f0 | FUN_001763f0 | 64 | rest | calls2 | scene_change 0019f290 | matched | src/fun_001763f0.c |
+| 1193 | 0x176540 | FUN_00176540 | 64 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176540.c |
+| 1194 | 0x1769b0 | FUN_001769b0 | 64 | rest | calls1 | 001a5390 | matched | src/fun_001769b0.c |
+| 1195 | 0x177f30 | FUN_00177f30 | 64 | rest | calls4 | 00176cb0 0017af80 0018f420 00198380 | matched | src/fun_00177f30.c |
+| 1196 | 0x17a590 | FUN_0017a590 | 64 | rest | calls1 | 00155ca0 | matched | src/fun_0017a590.c |
+| 1197 | 0x17a9c0 | FUN_0017a9c0 | 64 | rest | calls1 | 001765d0 | matched | src/fun_0017a9c0.c |
+| 1198 | 0x17aab0 | FUN_0017aab0 | 64 | rest | calls1 | 0014e3f0 | todo | retry: not a stub case: 0x17AE9C is a Ghidra false start (config/false_starts.tsv); the unit [0x17AAB0,0x17AF80) holds the big function plus ~7 tiny callbacks (0x17AE50/60/70/80/90, 0x17AEC0, 0x17AF00) only referenced from a .data table (func_0017AExx in data1) and not in the queue. Needs those callbacks as functions/labels (multi-function unit) before the C function can be matched; the whole unit is byte-identical as one INCLUDE_ASM |
+| 1199 | 0x17e810 | FUN_0017e810 | 64 | rest | calls4 | 00184840 00186e10 001897f0 00193de0 | matched | src/fun_0017e810.c |
+| 1200 | 0x17e940 | FUN_0017e940 | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
+| 1201 | 0x17ec50 | FUN_0017ec50 | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
+| 1202 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
+| 1203 | 0x18dc80 | FUN_0018dc80 | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
+| 1204 | 0x18dd20 | FUN_0018dd20 | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018dd20.c |
+| 1205 | 0x18f420 | FUN_0018f420 | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
+| 1206 | 0x191c00 | FUN_00191c00 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191c00.c |
+| 1207 | 0x191cb0 | FUN_00191cb0 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191cb0.c |
+| 1208 | 0x193a80 | FUN_00193a80 | 64 | rest | calls3 | 00155940 00155dc0 00193d10 | matched | src/fun_00193a80.c |
+| 1209 | 0x19adb0 | FUN_0019adb0 | 64 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
+| 1210 | 0x19c790 | FUN_0019c790 | 64 | rest | calls1 | array_setS16 | todo |  |
+| 1211 | 0x19cb70 | FUN_0019cb70 | 64 | rest | calls1 | 001732c0 | todo |  |
+| 1212 | 0x19cc00 | FUN_0019cc00 | 64 | rest | calls1 | 001732c0 | todo |  |
+| 1213 | 0x19cc90 | FUN_0019cc90 | 64 | rest | calls1 | 001732c0 | todo |  |
+| 1214 | 0x1a06c0 | FUN_001a06c0 | 64 | rest | calls3 | 00154800 scene_change 0019f730 | matched | src/fun_001a06c0.c |
+| 1215 | 0x1a1d10 | FUN_001a1d10 | 64 | rest | calls5 | 001003d0 00102508 00102be8 00103068 001a1c70 | matched | src/fun_001a1d10.c |
+| 1216 | 0x1a4330 | FUN_001a4330 | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
+| 1217 | 0x1a4910 | FUN_001a4910 | 64 | rest | calls2,rodata2 | 00154310 001a3f30 | matched | src/fun_001a4910.c |
+| 1218 | 0x204440 | FUN_00204440 | 64 | rest | calls1 | 00204480 | matched | src/fun_00204440.c |
+| 1219 | 0x205210 | FUN_00205210 | 64 | rest | calls1 | 00205180 | matched | src/fun_00205210.c |
+| 1220 | 0x2057c0 | FUN_002057c0 | 64 | rest | calls1 | 00205750 | matched | src/fun_002057c0.c |
+| 1221 | 0x208190 | FUN_00208190 | 64 | rest | calls1 | 002041d0 | matched | src/fun_00208190.c |
+| 1222 | 0x209830 | FUN_00209830 | 64 | rest | calls2 | 0020a3c0 0020a400 | todo |  |
+| 1223 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | parked | parked after batch 20261102-104716 / batch note: best 90.8% (retry got 87.6%): target builds &g in a0 (lui+addiu) and uses 0(a0) for lhu/sh/lhu; CW propagates the constant address into every access. Retry also tried: non-volatile ptr local to extern symbol (81.4%), volatile ptr to extern symbol, struct{volatile u16} array [0] via ptr (87.6%). Untried: ptr passed from a non-inlined helper/param, address taken in another function, different -O level for this file |
+| 1224 | 0x209f40 | FUN_00209f40 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_00209f40.c |
+| 1225 | 0x209fd0 | FUN_00209fd0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00209fd0.c |
+| 1226 | 0x2fec10 | FUN_002fec10 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | todo |  |
+| 1227 | 0x2ff1b0 | FUN_002ff1b0 | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | matched | src/fun_002ff1b0.c |
+| 1228 | 0x2ff1f0 | FUN_002ff1f0 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | todo |  |
+| 1229 | 0x2fff50 | FUN_002fff50 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_002fff50.c |
+| 1230 | 0x300450 | FUN_00300450 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_00300450.c |
+| 1231 | 0x3007f0 | FUN_003007f0 | 64 | rest | calls2 | 001a4610 002fdfa0 | todo |  |
+| 1232 | 0x3008a0 | FUN_003008a0 | 64 | rest | calls2 | 001a1450 002099d0 | matched | src/fun_003008a0.c |
+| 1233 | 0x303440 | FUN_00303440 | 64 | rest | calls2 | 00303260 00341c70 | matched | src/fun_00303440.c |
+| 1234 | 0x307350 | FUN_00307350 | 64 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_00307350.c |
+| 1235 | 0x30b940 | FUN_0030b940 | 64 | rest | calls2 | 00103740 00103ac8 | matched | src/fun_0030b940.c |
+| 1236 | 0x3122b0 | FUN_003122b0 | 64 | rest | calls1 | 00311f50 | matched | src/fun_003122b0.c |
+| 1237 | 0x312360 | FUN_00312360 | 64 | rest | calls2 | 0020a3c0 0020a420 | todo |  |
+| 1238 | 0x3123d0 | FUN_003123d0 | 64 | rest | calls3 | 001a4810 002099d0 task_setOrCreate | matched | src/fun_003123d0.c |
+| 1239 | 0x322b00 | FUN_00322b00 | 64 | rest | calls1 | 0019f590 | matched | src/fun_00322b00.c |
+| 1240 | 0x323820 | FUN_00323820 | 64 | rest | calls1 | 00321f90 | matched | src/fun_00323820.c |
+| 1241 | 0x328390 | FUN_00328390 | 64 | rest | calls1 | 00321f90 | matched | src/fun_00328390.c |
+| 1242 | 0x3283d0 | FUN_003283d0 | 64 | rest | calls1 | 00321f90 | todo |  |
+| 1243 | 0x328700 | FUN_00328700 | 64 | rest | calls1 | 00328240 | todo |  |
+| 1244 | 0x328f10 | FUN_00328f10 | 64 | rest | calls3 | 00155940 00155dc0 003291a0 | matched | src/fun_00328f10.c |
+| 1245 | 0x329920 | FUN_00329920 | 64 | rest | calls3 | 00155940 00155dc0 00329fc0 | matched | src/fun_00329920.c |
+| 1246 | 0x32ac30 | FUN_0032ac30 | 64 | rest | calls1 | 0032a030 | matched | src/fun_0032ac30.c |
+| 1247 | 0x32af40 | FUN_0032af40 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032af40.c |
+| 1248 | 0x32b190 | FUN_0032b190 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b190.c |
+| 1249 | 0x32b1d0 | FUN_0032b1d0 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b1d0.c |
+| 1250 | 0x32b210 | FUN_0032b210 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b210.c |
+| 1251 | 0x32b250 | FUN_0032b250 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b250.c |
+| 1252 | 0x336e10 | FUN_00336e10 | 64 | rest | calls1 | 001272d8 | matched | src/fun_00336e10.c |
+| 1253 | 0x343420 | FUN_00343420 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00343420.c |
+| 1254 | 0x343ff0 | D_343FF0 | 64 | rest | calls2 | 0020a3c0 0020a420 | todo |  |
+| 1255 | 0x344610 | FUN_00344610 | 64 | rest | calls2 | 002099d0 00344650 | matched | src/fun_00344610.c |
+| 1256 | 0x3449f0 | FUN_003449f0 | 64 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_003449f0.c |
+| 1257 | 0x345ae0 | FUN_00345ae0 | 64 | rest | calls3 | 00156350 001a48c0 task_setOrCreate | matched | src/fun_00345ae0.c |
+| 1258 | 0x345d70 | FUN_00345d70 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00345d70.c |
+| 1259 | 0x345db0 | FUN_00345db0 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00345db0.c |
+| 1260 | 0x346390 | FUN_00346390 | 64 | rest | calls2 | 00221a58 003463d0 | matched | src/fun_00346390.c |
+| 1261 | 0x346420 | FUN_00346420 | 64 | rest | calls2 | 00221a58 00346460 | matched | src/fun_00346420.c |
+| 1262 | 0x3468f0 | FUN_003468f0 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_003468f0.c |
+| 1263 | 0x346930 | FUN_00346930 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00346930.c |
+| 1264 | 0x346a30 | FUN_00346a30 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00346a30.c |
+| 1265 | 0x346c20 | FUN_00346c20 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00346c20.c |
+| 1266 | 0x347390 | FUN_00347390 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_00347390.c |
+| 1267 | 0x3473d0 | FUN_003473d0 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_003473d0.c |
+| 1268 | 0x348550 | FUN_00348550 | 64 | rest | calls2 | 00156350 task_setOrCreate | todo |  |
+| 1269 | 0x348d40 | FUN_00348d40 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00348d40.c |
+| 1270 | 0x349200 | FUN_00349200 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00349200.c |
+| 1271 | 0x349240 | FUN_00349240 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00349240.c |
+| 1272 | 0x34b090 | FUN_0034b090 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b090.c |
+| 1273 | 0x34b3a0 | FUN_0034b3a0 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3a0.c |
+| 1274 | 0x34b3e0 | FUN_0034b3e0 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3e0.c |
+| 1275 | 0x34f560 | FUN_0034f560 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f560.c |
+| 1276 | 0x34f5a0 | FUN_0034f5a0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f5a0.c |
+| 1277 | 0x34f5e0 | FUN_0034f5e0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f5e0.c |
+| 1278 | 0x350470 | FUN_00350470 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00350470.c |
+| 1279 | 0x3504b0 | FUN_003504b0 | 64 | rest | calls2 | 002099d0 00300f30 | matched | src/fun_003504b0.c |
+| 1280 | 0x3504f0 | FUN_003504f0 | 64 | rest | calls1 | 00346c60 | matched | src/fun_003504f0.c |
+| 1281 | 0x3507a0 | FUN_003507a0 | 64 | rest | calls3,rodata1 | 0010f948 003436e0 00347260 | todo |  |
+| 1282 | 0x351ee0 | FUN_00351ee0 | 64 | rest | calls2 | 002099d0 00224c60 | matched | src/fun_00351ee0.c |
+| 1283 | 0x1300e0 | FUN_001300e0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_001300e0.c |
+| 1284 | 0x130130 | FUN_00130130 | 80 | rest | calls4 | 00130770 001548d0 00155940 00155dc0 | matched | src/fun_00130130.c |
+| 1285 | 0x139560 | FUN_00139560 | 80 | rest | calls1 | scene_change | matched | src/fun_00139560.c |
+| 1286 | 0x13afc0 | FUN_0013afc0 | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
+| 1287 | 0x13cee0 | FUN_0013cee0 | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
+| 1288 | 0x13e4f0 | FUN_0013e4f0 | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e4f0.c |
+| 1289 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | parked | parked after batch 20261102-104716 / batch note: best 85.0%: 6 variants (operand order, locals, char* base) all compile to same code; target keeps count in a1/base in a0 and loads q[idx] before n*2 shift, ours swaps regs and schedules shift first |
+| 1290 | 0x142270 | FUN_00142270 | 80 | rest | calls2 | 001635f0 00189fe0 | matched | src/fun_00142270.c |
+| 1291 | 0x145040 | FUN_00145040 | 80 | rest | calls1 | 00162fc0 | matched | src/fun_00145040.c |
+| 1292 | 0x145460 | FUN_00145460 | 80 | rest | calls1 | 00142270 | matched | src/fun_00145460.c |
+| 1293 | 0x1454b0 | FUN_001454b0 | 80 | rest | calls1 | 00142270 | matched | src/fun_001454b0.c |
+| 1294 | 0x145500 | FUN_00145500 | 80 | rest | calls1 | 00142270 | matched | src/fun_00145500.c |
+| 1295 | 0x147f40 | FUN_00147f40 | 80 | rest | calls2 | 00143850 0018b570 | matched | src/fun_00147f40.c |
+| 1296 | 0x149a40 | FUN_00149a40 | 80 | rest | calls1 | 00189fe0 | todo |  |
+| 1297 | 0x14dda0 | FUN_0014dda0 | 80 | rest | calls1 | 0014d2a0 | matched | src/fun_0014dda0.c |
+| 1298 | 0x14df60 | FUN_0014df60 | 80 | rest | calls1 | 0018a010 | matched | src/fun_0014df60.c |
+| 1299 | 0x14e0e0 | FUN_0014e0e0 | 80 | rest | calls1 | 0014dfb0 | matched | src/fun_0014e0e0.c |
+| 1300 | 0x14e130 | FUN_0014e130 | 80 | rest | calls1 | 0014dfb0 | matched | src/fun_0014e130.c |
+| 1301 | 0x153420 | FUN_00153420 | 80 | rest | calls1 | 00153340 | matched | src/fun_00153420.c |
+| 1302 | 0x156590 | FUN_00156590 | 80 | rest | calls4 | 00173920 00186e10 001897f0 00193de0 | todo |  |
+| 1303 | 0x156640 | FUN_00156640 | 80 | rest | calls1 | 001601a0 | todo |  |
+| 1304 | 0x1585d0 | FUN_001585d0 | 80 | rest | calls2 | 00164b80 00189fe0 | matched | src/fun_001585d0.c |
+| 1305 | 0x15dba0 | FUN_0015dba0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_0015dba0.c |
+| 1306 | 0x163100 | FUN_00163100 | 80 | rest | calls1 | 0018e810 | matched | src/fun_00163100.c |
+| 1307 | 0x163150 | FUN_00163150 | 80 | rest | calls1 | 0018ea60 | matched | src/fun_00163150.c |
+| 1308 | 0x1649d0 | FUN_001649d0 | 80 | rest | calls1 | 00155ca0 | matched | src/fun_001649d0.c |
+| 1309 | 0x168420 | FUN_00168420 | 80 | rest | calls1 | 00171b30 | matched | src/fun_00168420.c |
+| 1310 | 0x168e10 | FUN_00168e10 | 80 | rest | calls1 | 001684e0 | matched | src/fun_00168e10.c |
+| 1311 | 0x16a000 | FUN_0016a000 | 80 | rest | calls2 | 001672c0 00171ab0 | matched | src/fun_0016a000.c |
+| 1312 | 0x170a90 | FUN_00170a90 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00170a90.c |
+| 1313 | 0x170c20 | FUN_00170c20 | 80 | rest | calls3 | scene_change side_setReady 0031f4c0 | matched | src/fun_00170c20.c |
+| 1314 | 0x171160 | FUN_00171160 | 80 | rest | calls4 | task_initPool 0018f420 0019f300 00322a70 | matched | src/fun_00171160.c |
+| 1315 | 0x1726f0 | FUN_001726f0 | 80 | rest | calls1 | 00172a10 | matched | src/fun_001726f0.c |
+| 1316 | 0x176430 | FUN_00176430 | 80 | rest | calls3 | scene_change 00176330 00177f70 | matched | src/fun_00176430.c |
+| 1317 | 0x1764f0 | FUN_001764f0 | 80 | rest | calls2 | scene_change 0019c100 | matched | src/fun_001764f0.c |
+| 1318 | 0x176580 | FUN_00176580 | 80 | rest | calls2 | 0014bb50 scene_change | matched | src/fun_00176580.c |
+| 1319 | 0x177de0 | FUN_00177de0 | 80 | rest | calls1,rodata1 | task_create | matched | src/fun_00177de0.c |
+| 1320 | 0x178040 | FUN_00178040 | 80 | rest | calls2 | 0019f5f0 0019f600 | matched | src/fun_00178040.c |
+| 1321 | 0x17aa00 | FUN_0017aa00 | 80 | rest | calls1 | 0014e3f0 | matched | src/fun_0017aa00.c |
+| 1322 | 0x1822c0 | FUN_001822c0 | 80 | rest | calls1 | 00189f60 | matched | src/fun_001822c0.c |
+| 1323 | 0x1886c0 | FUN_001886c0 | 80 | rest | calls1 | 00189dc0 | matched | src/fun_001886c0.c |
+| 1324 | 0x189dc0 | FUN_00189dc0 | 80 | rest | calls1 | 00161f40 | matched | src/fun_00189dc0.c |
+| 1325 | 0x189f60 | FUN_00189f60 | 80 | rest | calls1 | 00189e50 | matched | src/fun_00189f60.c |
+| 1326 | 0x18a0e0 | FUN_0018a0e0 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018a0e0.c |
+| 1327 | 0x18ae50 | FUN_0018ae50 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018ae50.c |
+| 1328 | 0x18aea0 | FUN_0018aea0 | 80 | rest | calls1 | 00189e50 | matched | src/fun_0018aea0.c |
+| 1329 | 0x18b5a0 | FUN_0018b5a0 | 80 | rest | calls2 | 0018b570 0018b580 | matched | src/fun_0018b5a0.c |
+| 1330 | 0x18dda0 | FUN_0018dda0 | 80 | rest | calls1 | 0018dd60 | matched | src/fun_0018dda0.c |
+| 1331 | 0x18de30 | FUN_0018de30 | 80 | rest | calls1 | 0018ddf0 | matched | src/fun_0018de30.c |
+| 1332 | 0x18e310 | FUN_0018e310 | 80 | rest | calls1 | 0018d740 | matched | src/fun_0018e310.c |
+| 1333 | 0x18e750 | FUN_0018e750 | 80 | rest | calls3 | 001a3db0 001a4370 heap_allocFirstFit64 | matched | src/fun_0018e750.c |
+| 1334 | 0x18f5a0 | FUN_0018f5a0 | 80 | rest | calls1 | 0018f420 | matched | src/fun_0018f5a0.c |
+| 1335 | 0x18f880 | FUN_0018f880 | 80 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_0018f880.c |
+| 1336 | 0x190d20 | FUN_00190d20 | 80 | rest | calls2 | 0018fcc0 0018feb0 | matched | src/fun_00190d20.c |
+| 1337 | 0x191b10 | FUN_00191b10 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191b10.c |
+| 1338 | 0x191b60 | FUN_00191b60 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191b60.c |
+| 1339 | 0x191bb0 | FUN_00191bb0 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191bb0.c |
+| 1340 | 0x193a30 | FUN_00193a30 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00193a30.c |
+| 1341 | 0x193d10 | FUN_00193d10 | 80 | rest | calls5 | task_initPool 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
+| 1342 | 0x19c720 | FUN_0019c720 | 80 | rest | calls1 | 00162030 | todo |  |
+| 1343 | 0x19cb20 | FUN_0019cb20 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
+| 1344 | 0x19cbb0 | FUN_0019cbb0 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
+| 1345 | 0x19cc40 | FUN_0019cc40 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
+| 1346 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
+| 1347 | 0x1a48c0 | FUN_001a48c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a48c0.c |
+| 1348 | 0x204f50 | FUN_00204f50 | 80 | rest | calls2 | 00203960 00204d20 | matched | src/fun_00204f50.c |
+| 1349 | 0x206490 | FUN_00206490 | 80 | rest | calls1 | 002062f0 | todo |  |
+| 1350 | 0x207ca0 | FUN_00207ca0 | 80 | rest | calls3 | 0020a3a0 00302d10 0030d4f0 | matched | src/fun_00207ca0.c |
+| 1351 | 0x209ab0 | FUN_00209ab0 | 80 | rest | calls4 | 001a47c0 002099d0 task_setOrCreate 00225ef8 | matched | src/fun_00209ab0.c |
+| 1352 | 0x209f80 | FUN_00209f80 | 80 | rest | calls2 | 002099d0 00343180 | matched | src/fun_00209f80.c |
+| 1353 | 0x20a0d0 | FUN_0020a0d0 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0020a0d0.c |
+| 1354 | 0x20a1d0 | FUN_0020a1d0 | 80 | rest | calls6 | 001a47c0 002099d0 task_setOrCreate 0020a220 0021fc08 00225ef | matched | src/fun_0020a1d0.c |
+| 1355 | 0x20bb80 | FUN_0020bb80 | 80 | rest | calls1 | 0020aa20 | matched | src/fun_0020bb80.c |
+| 1356 | 0x2fdfa0 | FUN_002fdfa0 | 80 | rest | calls2 | 002099d0 gfx_setFadeColors | matched | src/fun_002fdfa0.c |
+| 1357 | 0x2ff640 | FUN_002ff640 | 80 | rest | calls3 | 002fe060 002fe0d0 002fe770 | matched | src/fun_002ff640.c |
+| 1358 | 0x302ba0 | FUN_00302ba0 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302ba0.c |
+| 1359 | 0x302d10 | FUN_00302d10 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d10.c |
+| 1360 | 0x302d60 | FUN_00302d60 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d60.c |
+| 1361 | 0x302db0 | FUN_00302db0 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302db0.c |
+| 1362 | 0x302e00 | FUN_00302e00 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302e00.c |
+| 1363 | 0x302e50 | FUN_00302e50 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302e50.c |
+| 1364 | 0x305010 | FUN_00305010 | 80 | rest | calls1 | 003036f0 | matched | src/fun_00305010.c |
+| 1365 | 0x3079b0 | FUN_003079b0 | 80 | rest | calls3 | scene_change 003076d0 00307870 | todo |  |
+| 1366 | 0x308980 | FUN_00308980 | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308980.c |
+| 1367 | 0x3089d0 | FUN_003089d0 | 80 | rest | calls1 | 003087c0 | matched | src/fun_003089d0.c |
+| 1368 | 0x308a80 | FUN_00308a80 | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308a80.c |
+| 1369 | 0x30d2b0 | FUN_0030d2b0 | 80 | rest | calls1 | 0030c780 | matched | src/fun_0030d2b0.c |
+| 1370 | 0x30d380 | FUN_0030d380 | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
+| 1371 | 0x30d4a0 | FUN_0030d4a0 | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
+| 1372 | 0x312740 | FUN_00312740 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
+| 1373 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | parked after batch 20261102-154500 / batch note: best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
+| 1374 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
+| 1375 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
+| 1376 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
+| 1377 | 0x327ca0 | FUN_00327ca0 | 80 | rest | calls1 | 00321fe0 | matched | src/fun_00327ca0.c |
+| 1378 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | todo |  |
+| 1379 | 0x3298d0 | FUN_003298d0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_003298d0.c |
+| 1380 | 0x32a050 | FUN_0032a050 | 80 | rest | calls2 | 0032a0a0 0032a110 | matched | src/fun_0032a050.c |
+| 1381 | 0x32ac70 | FUN_0032ac70 | 80 | rest | calls1 | 0032aa30 | matched | src/fun_0032ac70.c |
+| 1382 | 0x32b640 | FUN_0032b640 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b640.c |
+| 1383 | 0x32b690 | FUN_0032b690 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b690.c |
+| 1384 | 0x32b6e0 | FUN_0032b6e0 | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b6e0.c |
+| 1385 | 0x32c6f0 | FUN_0032c6f0 | 80 | rest | calls1 | 0032a850 | matched | src/fun_0032c6f0.c |
+| 1386 | 0x32c740 | FUN_0032c740 | 80 | rest | calls2 | 00323b40 0032a850 | matched | src/fun_0032c740.c |
+| 1387 | 0x32c8e0 | FUN_0032c8e0 | 80 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032c8e0.c |
+| 1388 | 0x336d00 | FUN_00336d00 | 80 | rest | calls1 | 001272d8 | matched | src/fun_00336d00.c |
+| 1389 | 0x339a40 | FUN_00339a40 | 80 | rest | calls1 | 0033ba10 | matched | src/fun_00339a40.c |
+| 1390 | 0x341c70 | FUN_00341c70 | 80 | rest | calls1 | 00341910 | matched | src/fun_00341c70.c |
+| 1391 | 0x343180 | FUN_00343180 | 80 | rest | calls1 | 00221a58 | matched | src/fun_00343180.c |
+| 1392 | 0x3445c0 | FUN_003445c0 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_003445c0.c |
+| 1393 | 0x3446d0 | FUN_003446d0 | 80 | rest | calls1 | 0020a360 | matched | src/fun_003446d0.c |
+| 1394 | 0x344a30 | FUN_00344a30 | 80 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_00344a30.c |
+| 1395 | 0x344a80 | FUN_00344a80 | 80 | rest | calls2,rodata1 | 00156350 001a81e8 | matched | src/fun_00344a80.c |
+| 1396 | 0x344bd0 | FUN_00344bd0 | 80 | rest | calls2,rodata1 | 00156350 001a8250 | matched | src/fun_00344bd0.c |
+| 1397 | 0x344c20 | FUN_00344c20 | 80 | rest | calls2,rodata1 | 00156350 001a8250 | matched | src/fun_00344c20.c |
+| 1398 | 0x344f50 | FUN_00344f50 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00344f50.c |
+| 1399 | 0x345790 | FUN_00345790 | 80 | rest | calls3 | 00156350 001a48c0 task_setOrCreate | matched | src/fun_00345790.c |
+| 1400 | 0x3463d0 | FUN_003463d0 | 80 | rest | calls3 | 002099d0 00221870 00346460 | matched | src/fun_003463d0.c |
+| 1401 | 0x346540 | FUN_00346540 | 80 | rest | calls3 | 002099d0 00221870 00221a58 | matched | src/fun_00346540.c |
+| 1402 | 0x346590 | FUN_00346590 | 80 | rest | calls3 | 001a39a0 002099d0 00221a58 | todo |  |
+| 1403 | 0x3468a0 | FUN_003468a0 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_003468a0.c |
+| 1404 | 0x346970 | FUN_00346970 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00346970.c |
+| 1405 | 0x346b20 | FUN_00346b20 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00346b20.c |
+| 1406 | 0x347640 | FUN_00347640 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347640.c |
+| 1407 | 0x347690 | FUN_00347690 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00347690.c |
+| 1408 | 0x349160 | FUN_00349160 | 80 | rest | calls2 | task_initPool 00156350 | matched | src/fun_00349160.c |
+| 1409 | 0x3491b0 | FUN_003491b0 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_003491b0.c |
+| 1410 | 0x34a040 | FUN_0034a040 | 80 | rest | calls1 | 00155ca0 | matched | src/fun_0034a040.c |
+| 1411 | 0x34a940 | FUN_0034a940 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 00343460 | matched | src/fun_0034a940.c |
+| 1412 | 0x34b0d0 | FUN_0034b0d0 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034b0d0.c |
+| 1413 | 0x34b120 | FUN_0034b120 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b120.c |
+| 1414 | 0x34b300 | FUN_0034b300 | 80 | rest | calls2 | 00129f70 002099d0 | parked | parked after batch 20261102-204500 / batch note: best 50.2%: target keeps &g_1dedddc0 in s0 across the call (32-byte frame, sq s0); ours folds the base into lui/addiu and uses a 16-byte frame. Tried int*/char*/struct locals, register, volatile global; none forced s0. |
+| 1415 | 0x34b350 | FUN_0034b350 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
+| 1416 | 0x34f620 | FUN_0034f620 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1417 | 0x350dc0 | FUN_00350dc0 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
+| 1418 | 0x351970 | FUN_00351970 | 80 | rest | calls3 | 002099d0 002ed460 00350dc0 | matched | src/fun_00351970.c |
+| 1419 | 0x12eef0 | FUN_0012eef0 | 96 | rest | calls2 | 0012e920 0012ef50 | matched | src/fun_0012eef0.c |
+| 1420 | 0x131c70 | FUN_00131c70 | 96 | rest | calls3 | 0018f5a0 0019f300 0032c8e0 | matched | src/fun_00131c70.c |
+| 1421 | 0x13c470 | FUN_0013c470 | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c470.c |
+| 1422 | 0x13c4d0 | FUN_0013c4d0 | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c4d0.c |
+| 1423 | 0x13c6f0 | FUN_0013c6f0 | 96 | rest | calls3 | 0013e200 0016a6b0 0018a010 | matched | src/fun_0013c6f0.c |
+| 1424 | 0x13d780 | FUN_0013d780 | 96 | rest | calls1 | 0018a210 | matched | src/fun_0013d780.c |
+| 1425 | 0x13e6f0 | FUN_0013e6f0 | 96 | rest | calls1 | 0018dd20 | matched | src/fun_0013e6f0.c |
+| 1426 | 0x13e7f0 | FUN_0013e7f0 | 96 | rest | calls2 | 0018a9f0 0018ab50 | matched | src/fun_0013e7f0.c |
+| 1427 | 0x13e850 | FUN_0013e850 | 96 | rest | calls1 | 0018a8c0 | matched | src/fun_0013e850.c |
+| 1428 | 0x13f680 | FUN_0013f680 | 96 | rest | calls3 | 0013e170 0013e1a0 0018dd20 | matched | src/fun_0013f680.c |
+| 1429 | 0x140ab0 | FUN_00140ab0 | 96 | rest | calls2 | 00140f50 00141510 | matched | src/fun_00140ab0.c |
+| 1430 | 0x1418b0 | FUN_001418b0 | 96 | rest | calls1 | 0013eb50 | matched | src/fun_001418b0.c |
+| 1431 | 0x1443c0 | FUN_001443c0 | 96 | rest | calls1 | 00161f40 | todo |  |
+| 1432 | 0x144950 | FUN_00144950 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00144950.c |
+| 1433 | 0x1453a0 | FUN_001453a0 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_001453a0.c |
+| 1434 | 0x145400 | FUN_00145400 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145400.c |
+| 1435 | 0x148470 | FUN_00148470 | 96 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_00148470.c |
+| 1436 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001492e0.c |
+| 1437 | 0x149340 | FUN_00149340 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149340.c |
+| 1438 | 0x1493a0 | FUN_001493a0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001493a0.c |
+| 1439 | 0x149400 | FUN_00149400 | 96 | rest | calls1 | 00160f80 | todo |  |
+| 1440 | 0x14b030 | FUN_0014b030 | 96 | rest | calls1 | 0014b090 | matched | src/fun_0014b030.c |
+| 1441 | 0x14d080 | FUN_0014d080 | 96 | rest | calls1 | 001b9280 | matched | src/fun_0014d080.c |
+| 1442 | 0x14d7d0 | FUN_0014d7d0 | 96 | rest | calls1,fpu | math_fabsf | matched | src/fun_0014d7d0.c |
+| 1443 | 0x152c60 | FUN_00152c60 | 96 | rest | calls2 | 00152ae0 gfx_setFadeColors | matched | src/fun_00152c60.c |
+| 1444 | 0x1537d0 | FUN_001537d0 | 96 | rest | calls4,rodata1 | 001297c8 001a40d0 heap_allocFirstFit64 00309710 | matched | src/fun_001537d0.c |
+| 1445 | 0x163d80 | FUN_00163d80 | 96 | rest | calls1 | 001b04a0 | matched | src/fun_00163d80.c |
+| 1446 | 0x167260 | FUN_00167260 | 96 | rest | calls2 | 00166eb0 001672c0 | matched | src/fun_00167260.c |
+| 1447 | 0x16a650 | FUN_0016a650 | 96 | rest | calls1 | 00165f70 | matched | src/fun_0016a650.c |
+| 1448 | 0x170970 | FUN_00170970 | 96 | rest | calls3 | 00141b90 0016b500 0017ec50 | matched | src/fun_00170970.c |
+| 1449 | 0x173260 | FUN_00173260 | 96 | rest | calls1 | 001717c0 | matched | src/fun_00173260.c |
+| 1450 | 0x17a530 | FUN_0017a530 | 96 | rest | calls2 | 0018a160 0018bac0 | matched | src/fun_0017a530.c |
+| 1451 | 0x17aa50 | FUN_0017aa50 | 96 | rest | calls1 | 0014e3f0 | matched | src/fun_0017aa50.c |
+| 1452 | 0x17b650 | FUN_0017b650 | 96 | rest | calls3 | 00155dc0 00178460 0017a5d0 | matched | src/fun_0017b650.c |
+| 1453 | 0x17b830 | FUN_0017b830 | 96 | rest | calls3 | 00155dc0 00178460 0017a5d0 | matched | src/fun_0017b830.c |
+| 1454 | 0x17c040 | FUN_0017c040 | 96 | rest | calls3 | slots_releaseAll task_initPool 00155dc0 | matched | src/fun_0017c040.c |
+| 1455 | 0x17df10 | FUN_0017df10 | 96 | rest | calls1 | 0017dac0 | matched | src/fun_0017df10.c |
+| 1456 | 0x180e00 | FUN_00180e00 | 96 | rest | calls2 | 0015c870 00189f20 | matched | src/fun_00180e00.c |
+| 1457 | 0x186e10 | FUN_00186e10 | 96 | rest | calls6 | 00153520 0018ce80 00193f30 00193f70 00193fb0 00194050 | matched | src/fun_00186e10.c |
+| 1458 | 0x1880b0 | FUN_001880b0 | 96 | rest | calls1 | 00169f60 | matched | src/fun_001880b0.c |
+| 1459 | 0x188110 | FUN_00188110 | 96 | rest | calls1 | 00169ed0 | matched | src/fun_00188110.c |
+| 1460 | 0x188290 | FUN_00188290 | 96 | rest | calls1 | 00169ea0 | matched | src/fun_00188290.c |
+| 1461 | 0x188360 | FUN_00188360 | 96 | rest | calls1 | 00168e10 | matched | src/fun_00188360.c |
+| 1462 | 0x1893a0 | FUN_001893a0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001893a0.c |
+| 1463 | 0x1894f0 | FUN_001894f0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001894f0.c |
+| 1464 | 0x18a160 | FUN_0018a160 | 96 | rest | calls1 | sides_getB06Mask | matched | src/fun_0018a160.c |
+| 1465 | 0x18dcc0 | FUN_0018dcc0 | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
+| 1466 | 0x19be10 | FUN_0019be10 | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
+| 1467 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
+| 1468 | 0x19c9e0 | FUN_0019c9e0 | 96 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
+| 1469 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 001229d8 00122ec8 dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
+| 1470 | 0x19f0c0 | FUN_0019f0c0 | 96 | rest | calls4,fpu | 0011ad70 001229d8 00122ec8 dptofp | parked | parked after batch 20261103-075405 / batch note: best 42.9%: target builds 64-bit const into s0 (callee-saved) before calling FUN_00122ec8; ours calls it first. Tried long long const/locals, double literal with double prototypes (best). Same issue as sibling 0x19f060 |
+| 1471 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
+| 1472 | 0x19f600 | FUN_0019f600 | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
+| 1473 | 0x1a2e20 | FUN_001a2e20 | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
+| 1474 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 heap_allocFirstFit64 pool_freeBlockCoalesc | matched | src/fun_00203c50.c |
+| 1475 | 0x203e40 | FUN_00203e40 | 96 | rest | calls3 | 0015ed70 00203da0 00204120 | matched | src/fun_00203e40.c |
+| 1476 | 0x2054b0 | FUN_002054b0 | 96 | rest | calls1 | 00203a70 | matched | src/fun_002054b0.c |
+| 1477 | 0x205800 | FUN_00205800 | 96 | rest | calls2 | 002039e0 00203ba0 | matched | src/fun_00205800.c |
+| 1478 | 0x2099e0 | task_setOrCreate | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_002099e0.c |
+| 1479 | 0x20d320 | FUN_0020d320 | 96 | rest | calls1 | 0020d130 | matched | src/fun_0020d320.c |
+| 1480 | 0x20d730 | FUN_0020d730 | 96 | rest | calls1 | 0020d600 | matched | src/fun_0020d730.c |
+| 1481 | 0x20e310 | FUN_0020e310 | 96 | rest | calls1 | 0020df80 | matched | src/fun_0020e310.c |
+| 1482 | 0x2fe150 | FUN_002fe150 | 96 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe150.c |
+| 1483 | 0x300e50 | FUN_00300e50 | 96 | rest | calls3 | 001a4610 002fe150 002fe270 | parked | parked after batch 20261103-075405 / batch note: best 81.8%: only diff is scheduling in 2nd call: target has addiu a2 lo before jal with move a1,zero in delay slot; ours puts addiu a2 in delay slot. Tried early-return vs if/else, a1 as int/void*/long long/fnptr (callee a1 is a callback), local cb var (worse). |
+| 1484 | 0x300f30 | FUN_00300f30 | 96 | rest | calls1 | 00155ca0 | matched | src/fun_00300f30.c |
+| 1485 | 0x302ae0 | FUN_00302ae0 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302ae0.c |
+| 1486 | 0x302b40 | FUN_00302b40 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302b40.c |
+| 1487 | 0x302bf0 | FUN_00302bf0 | 96 | rest | calls1 | 00302f50 | matched | src/fun_00302bf0.c |
+| 1488 | 0x302c50 | FUN_00302c50 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302c50.c |
+| 1489 | 0x302cb0 | FUN_00302cb0 | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302cb0.c |
+| 1490 | 0x3058e0 | FUN_003058e0 | 96 | rest | calls2 | 00305940 003059e0 | matched | src/fun_003058e0.c |
+| 1491 | 0x307110 | FUN_00307110 | 96 | rest | calls4 | 003059e0 00307040 00307170 00312250 | matched | src/fun_00307110.c |
+| 1492 | 0x308670 | FUN_00308670 | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308670.c |
+| 1493 | 0x3086d0 | FUN_003086d0 | 96 | rest | calls1 | 00308670 | matched | src/fun_003086d0.c |
+| 1494 | 0x308800 | FUN_00308800 | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308800.c |
+| 1495 | 0x308a20 | FUN_00308a20 | 96 | rest | calls1 | 00127120 | matched | src/fun_00308a20.c |
+| 1496 | 0x30ad50 | FUN_0030ad50 | 96 | rest | calls2 | 00103cc0 0030ab40 | matched | src/fun_0030ad50.c |
+| 1497 | 0x30af70 | FUN_0030af70 | 96 | rest | calls2 | 00103cc0 0030adb0 | matched | src/fun_0030af70.c |
+| 1498 | 0x3125d0 | FUN_003125d0 | 96 | rest | calls2 | 002099d0 0020eb80 | matched | src/fun_003125d0.c |
+| 1499 | 0x3126e0 | FUN_003126e0 | 96 | rest | calls3 | 002099d0 00273a80 00273e90 | matched | src/fun_003126e0.c |
+| 1500 | 0x323980 | FUN_00323980 | 96 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00323980.c |
+| 1501 | 0x3285a0 | FUN_003285a0 | 96 | rest | calls1 | 00328240 | matched | src/fun_003285a0.c |
+| 1502 | 0x328eb0 | FUN_00328eb0 | 96 | rest | calls2 | scene_change side_setReady | matched | src/fun_00328eb0.c |
+| 1503 | 0x32ae70 | FUN_0032ae70 | 96 | rest | calls2 | 00153260 0032a850 | todo |  |
+| 1504 | 0x32af80 | FUN_0032af80 | 96 | rest | calls2 | 001559f0 0032a850 | matched | src/fun_0032af80.c |
+| 1505 | 0x32b580 | FUN_0032b580 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b580.c |
+| 1506 | 0x32b5e0 | FUN_0032b5e0 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b5e0.c |
+| 1507 | 0x32d170 | FUN_0032d170 | 96 | rest | calls2 | 0032c890 0032cf90 | matched | src/fun_0032d170.c |
+| 1508 | 0x336ca0 | FUN_00336ca0 | 96 | rest | calls1 | 001272d8 | matched | src/fun_00336ca0.c |
+| 1509 | 0x33a6f0 | FUN_0033a6f0 | 96 | rest | calls5 | 0014b030 00156380 0015c2f0 0033adb0 0033ba10 | matched | src/fun_0033a6f0.c |
+| 1510 | 0x33a950 | FUN_0033a950 | 96 | rest | calls1 | 0033ac10 | matched | src/fun_0033a950.c |
+| 1511 | 0x3430a0 | FUN_003430a0 | 96 | rest | calls1,rodata1 | 00260808 | matched | src/fun_003430a0.c |
+| 1512 | 0x343740 | FUN_00343740 | 96 | rest | calls2 | 001272d8 0020fe58 | matched | src/fun_00343740.c |
+| 1513 | 0x344990 | FUN_00344990 | 96 | rest | calls5 | 00156350 001a48c0 001a8b30 task_setOrCreate clearBuf_1de4380 | matched | src/fun_00344990.c |
+| 1514 | 0x344d10 | FUN_00344d10 | 96 | rest | calls2 | 002099d0 00344ca0 | parked | parked after batch 20261103-075405 / batch note: best 70.8%: target keeps &g_1dfbe90 in a0 (lui/addiu before lhu), slt into v0 + bnezl with sh in delay slot, else-call (FUN_00344d70) laid out first; tried then/else order, +=1, explicit pointer local (64.5%), none gave a0 pointer plus bnezl |
+| 1515 | 0x345df0 | FUN_00345df0 | 96 | rest | calls4 | 001a48c0 002099d0 task_setOrCreate 00221a58 | matched | src/fun_00345df0.c |
+| 1516 | 0x3474f0 | FUN_003474f0 | 96 | rest | calls3 | task_setOrCreate 00300f30 00343460 | matched | src/fun_003474f0.c |
+| 1517 | 0x347dd0 | FUN_00347dd0 | 96 | rest | calls2 | 00129f70 00156350 | parked | parked after batch 20261103-075405 / batch note: best 59.2%: target keeps &g_1dedddc0 in s0 (32-byte frame, sq s0); ours folds base into lui/addiu, 16-byte frame. Tried struct/int*/literal-addr pointer, reassigned p; same as 0x34b300 |
+| 1518 | 0x3499d0 | FUN_003499d0 | 96 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_003499d0.c |
+| 1519 | 0x349d20 | FUN_00349d20 | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00349d20.c |
+| 1520 | 0x34a160 | FUN_0034a160 | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
+| 1521 | 0x3508e0 | FUN_003508e0 | 96 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1522 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | matched | src/fun_00352ee0.c |
+| 1523 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
+| 1524 | 0x357f30 | FUN_00357f30 | 96 | rest | calls1,rodata1 | 00357ec0 | matched | src/fun_00357f30.c |
+| 1525 | 0x130770 | FUN_00130770 | 112 | rest | calls4 | 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00130770.c |
+| 1526 | 0x130e70 | FUN_00130e70 | 112 | rest | calls2 | 00155940 scene_change | matched | src/fun_00130e70.c |
+| 1527 | 0x131100 | FUN_00131100 | 112 | rest | calls4 | 00131c70 00155940 00155dc0 00156380 | matched | src/fun_00131100.c |
+| 1528 | 0x139440 | FUN_00139440 | 112 | rest | calls4,rodata1 | 00130800 task_create scene_change side_flushPending | matched | src/fun_00139440.c |
+| 1529 | 0x1395b0 | FUN_001395b0 | 112 | rest | calls4 | 001370b0 00155940 scene_change 00155dc0 | matched | src/fun_001395b0.c |
+| 1530 | 0x13c530 | FUN_0013c530 | 112 | rest | calls2 | 0013e200 0013e280 | matched | src/fun_0013c530.c |
+| 1531 | 0x13c790 | FUN_0013c790 | 112 | rest | calls4 | 0013e200 0016a220 00171ab0 0018a010 | matched | src/fun_0013c790.c |
+| 1532 | 0x13c800 | FUN_0013c800 | 112 | rest | calls4 | 0013e200 0016a220 00171ab0 0018a010 | matched | src/fun_0013c800.c |
+| 1533 | 0x13cd10 | FUN_0013cd10 | 112 | rest | calls2 | 0013d4c0 0013d510 | matched | src/fun_0013cd10.c |
+| 1534 | 0x13cf30 | FUN_0013cf30 | 112 | rest | calls1 | 00140740 | matched | src/fun_0013cf30.c |
+| 1535 | 0x1450c0 | FUN_001450c0 | 112 | rest | calls1 | 00142270 | matched | src/fun_001450c0.c |
+| 1536 | 0x145330 | FUN_00145330 | 112 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_00145330.c |
+| 1537 | 0x145890 | FUN_00145890 | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145890.c |
+| 1538 | 0x146490 | FUN_00146490 | 112 | rest | calls2 | 001645e0 00189f60 | matched | src/fun_00146490.c |
+| 1539 | 0x147460 | FUN_00147460 | 112 | rest | calls2 | 00143850 00189ec0 | matched | src/fun_00147460.c |
+| 1540 | 0x147bd0 | FUN_00147bd0 | 112 | rest | calls1 | 00143850 | todo |  |
+| 1541 | 0x148ca0 | FUN_00148ca0 | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00148ca0.c |
+| 1542 | 0x148dc0 | FUN_00148dc0 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_00148dc0.c |
+| 1543 | 0x1496e0 | FUN_001496e0 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | todo |  |
+| 1544 | 0x149860 | FUN_00149860 | 112 | rest | calls2 | 00143850 00189fe0 | todo |  |
+| 1545 | 0x14acb0 | FUN_0014acb0 | 112 | rest | calls3 | 001b0348 001b0a60 001b1048 | matched | src/fun_0014acb0.c |
+| 1546 | 0x14d180 | FUN_0014d180 | 112 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d180.c |
+| 1547 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
+| 1548 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | parked | parked after batch 20261103-075405 / batch note: best 91.2%: only diff is delay slot: target beqzl with 'lui v0,5' in slot (else-block lui hoisted), ours plain beqz+nop and lui after. Tried if/else order, early return, 0x50000/0xF, hoisted local, ternary ?: with comma exprs, else do{}while(0). Untried: unsigned type for g_92f0f8, different debug_printfStub prototype |
+| 1549 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
+| 1550 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | parked | parked after batch 20261103-075405 / batch note: best 97.4%: slt dest v1 vs v0 and bnez vs bnezl; retry (3 attempts) all 77.0% (beqzl at + b, lhu into v0): ternary+comma expr, flipped compare idx>p[0] early return, int n=p[0] temp in if/else |
+| 1551 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_00156520.c |
+| 1552 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
+| 1553 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | matched | src/fun_0015ef80.c |
+| 1554 | 0x161d40 | FUN_00161d40 | 112 | rest | calls1 | 001a0580 | todo |  |
+| 1555 | 0x161e10 | FUN_00161e10 | 112 | rest | calls1,fpu | 001a0630 | matched | src/fun_00161e10.c |
+| 1556 | 0x161ed0 | FUN_00161ed0 | 112 | rest | calls1,rodata1 | task_create | matched | src/fun_00161ed0.c |
+| 1557 | 0x1664f0 | FUN_001664f0 | 112 | rest | calls1 | 00166560 | matched | src/fun_001664f0.c |
+| 1558 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 001667f0 | failed | best 99.8% (saved). retry2 tried: ushort r + early return (34%), if/else r=0 (95.2%), if(r){if(call)r=0;}else return 0; return r (95.6%: first beqzl v0=0 now MATCHES, but inner if becomes beqzl v0,+move v0,s0 instead of beqz/nop/move s0,zero). Combine: need else-return outer with a non-likely inner branch (try temp for call result, or r as ushort in that shape) |
+| 1559 | 0x16fe30 | FUN_0016fe30 | 112 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | matched | src/fun_0016fe30.c |
+| 1560 | 0x1732c0 | FUN_001732c0 | 112 | rest | calls1 | 001717c0 | matched | src/fun_001732c0.c |
+| 1561 | 0x173ac0 | FUN_00173ac0 | 112 | rest | calls2 | 00160750 00173b30 | matched | src/fun_00173ac0.c |
+| 1562 | 0x176480 | FUN_00176480 | 112 | rest | calls3 | scene_change 00176da0 0019b970 | matched | src/fun_00176480.c |
+| 1563 | 0x17a430 | FUN_0017a430 | 112 | rest | calls1 | 0014d080 | todo |  |
+| 1564 | 0x17bca0 | FUN_0017bca0 | 112 | rest | calls4 | 00155dc0 00178460 0017a5d0 gfx_setFadeColors | matched | src/fun_0017bca0.c |
+| 1565 | 0x17e790 | FUN_0017e790 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_0017e790.c |
+| 1566 | 0x17e9c0 | FUN_0017e9c0 | 112 | rest | calls2 | 0017e980 0019f590 | matched | src/fun_0017e9c0.c |
+| 1567 | 0x183740 | FUN_00183740 | 112 | rest | calls3 | 00183570 00183600 00183690 | matched | src/fun_00183740.c |
+| 1568 | 0x1867a0 | FUN_001867a0 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b170 | matched | src/fun_001867a0.c |
+| 1569 | 0x186940 | FUN_00186940 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b2a0 | matched | src/fun_00186940.c |
+| 1570 | 0x186a90 | FUN_00186a90 | 112 | rest | calls6 | 0016abf0 00185fb0 00186b00 00186e70 00189fe0 0018b3a0 | matched | src/fun_00186a90.c |
+| 1571 | 0x188220 | FUN_00188220 | 112 | rest | calls1 | 00189ec0 | matched | src/fun_00188220.c |
+| 1572 | 0x1882f0 | FUN_001882f0 | 112 | rest | calls1 | 001699c0 | matched | src/fun_001882f0.c |
+| 1573 | 0x1883c0 | FUN_001883c0 | 112 | rest | calls1 | 00168e60 | matched | src/fun_001883c0.c |
+| 1574 | 0x189480 | FUN_00189480 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189480.c |
+| 1575 | 0x189550 | FUN_00189550 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189550.c |
+| 1576 | 0x189760 | FUN_00189760 | 112 | rest | calls1 | 00160f80 | matched | src/fun_00189760.c |
+| 1577 | 0x1a45a0 | FUN_001a45a0 | 112 | rest | calls2 | 001014c8 0020a460 | matched | src/fun_001a45a0.c |
+| 1578 | 0x1a56a0 | FUN_001a56a0 | 112 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a56a0.c |
+| 1579 | 0x205750 | FUN_00205750 | 112 | rest | calls2 | 002039e0 00203ba0 | matched | src/fun_00205750.c |
+| 1580 | 0x209730 | FUN_00209730 | 112 | rest | calls3,rodata1 | task_initPool task_create 00156380 | matched | src/fun_00209730.c |
+| 1581 | 0x209a40 | FUN_00209a40 | 112 | rest | calls3,rodata1 | 002099d0 00209b70 0021f1c8 | matched | src/fun_00209a40.c |
+| 1582 | 0x209b00 | FUN_00209b00 | 112 | rest | calls3,rodata1 | 002099d0 00209b70 0021fb60 | matched | src/fun_00209b00.c |
+| 1583 | 0x20c110 | FUN_0020c110 | 112 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | matched | src/fun_0020c110.c |
+| 1584 | 0x20d6c0 | FUN_0020d6c0 | 112 | rest | calls1 | 0020d5c0 | matched | src/fun_0020d6c0.c |
+| 1585 | 0x20da00 | FUN_0020da00 | 112 | rest | calls1 | 0020b3f0 | matched | src/fun_0020da00.c |
+| 1586 | 0x20e790 | FUN_0020e790 | 112 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e790.c |
+| 1587 | 0x2fdff0 | FUN_002fdff0 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fdff0.c |
+| 1588 | 0x2fe060 | FUN_002fe060 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe060.c |
+| 1589 | 0x2feee0 | FUN_002feee0 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002feee0.c |
+| 1590 | 0x2ff690 | FUN_002ff690 | 112 | rest | calls4 | 001a4610 002099d0 002fd030 002fdfa0 | matched | src/fun_002ff690.c |
+| 1591 | 0x2ffa40 | FUN_002ffa40 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002ffa40.c |
+| 1592 | 0x300780 | FUN_00300780 | 112 | rest | calls1 | 003013a0 | matched | src/fun_00300780.c |
+| 1593 | 0x300830 | FUN_00300830 | 112 | rest | calls4 | 001a1380 002fdfa0 002fe1b0 002fe330 | todo |  |
+| 1594 | 0x300de0 | FUN_00300de0 | 112 | rest | calls5 | 0011ed18 0011ee38 003008e0 003009e0 00300a60 | matched | src/fun_00300de0.c |
+| 1595 | 0x306e50 | FUN_00306e50 | 112 | rest | calls10 | slots_releaseAll task_initPool 001a0430 001a0910 001a1c70 00 | matched | src/fun_00306e50.c |
+| 1596 | 0x3070a0 | FUN_003070a0 | 112 | rest | calls5 | 003059e0 00307040 00307170 00312250 00330330 | matched | src/fun_003070a0.c |
+| 1597 | 0x30bb20 | FUN_0030bb20 | 112 | rest | calls2 | 0010cee0 00127120 | matched | src/fun_0030bb20.c |
+| 1598 | 0x312140 | FUN_00312140 | 112 | rest | calls1 | 00312100 | matched | src/fun_00312140.c |
+| 1599 | 0x3122f0 | FUN_003122f0 | 112 | rest | calls1 | 002736d8 | todo |  |
+| 1600 | 0x322a70 | FUN_00322a70 | 112 | rest | calls1 | 0018f420 | matched | src/fun_00322a70.c |
+| 1601 | 0x323ad0 | FUN_00323ad0 | 112 | rest | calls1 | 00321fe0 | matched | src/fun_00323ad0.c |
+| 1602 | 0x328240 | FUN_00328240 | 112 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00328240.c |
+| 1603 | 0x328da0 | FUN_00328da0 | 112 | rest | calls4 | task_initPool scene_change 00178460 0017a5d0 | matched | src/fun_00328da0.c |
+| 1604 | 0x329760 | FUN_00329760 | 112 | rest | calls2 | scene_change 001a0cf0 | matched | src/fun_00329760.c |
+| 1605 | 0x3297d0 | FUN_003297d0 | 112 | rest | calls4 | 00155dc0 00178460 0017a5d0 gfx_setFadeColors | matched | src/fun_003297d0.c |
+| 1606 | 0x32a0a0 | FUN_0032a0a0 | 112 | rest | calls1 | 00329ff0 | matched | src/fun_0032a0a0.c |
+| 1607 | 0x32b510 | FUN_0032b510 | 112 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_0032b510.c |
+| 1608 | 0x32fa10 | FUN_0032fa10 | 112 | rest | calls3 | 0032dc80 0032dee0 0032f4b0 | matched | src/fun_0032fa10.c |
+| 1609 | 0x32fa80 | FUN_0032fa80 | 112 | rest | calls3 | 0032dc80 0032dee0 0032f6e0 | matched | src/fun_0032fa80.c |
+| 1610 | 0x32fcd0 | FUN_0032fcd0 | 112 | rest | calls4,rodata1 | task_create 00301600 00301ae0 003302f0 | matched | src/fun_0032fcd0.c |
+| 1611 | 0x33a220 | FUN_0033a220 | 112 | rest | calls8 | 00305940 0033a6f0 0033a750 0033a790 gfx_setScreenSizeByMode  | matched | src/fun_0033a220.c |
+| 1612 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | matched | src/fun_003417f0.c |
+| 1613 | 0x343510 | FUN_00343510 | 112 | rest | calls2 | 00156350 002099d0 | matched | src/fun_00343510.c |
+| 1614 | 0x344310 | FUN_00344310 | 112 | rest | calls5 | 0010caf0 0010cb50 task_setOrCreate 00342d00 00343510 | matched | src/fun_00344310.c |
+| 1615 | 0x344380 | FUN_00344380 | 112 | rest | calls5 | 0010caf0 0010cb50 task_setOrCreate 00342d00 00343460 | matched | src/fun_00344380.c |
+| 1616 | 0x3447d0 | FUN_003447d0 | 112 | rest | calls4,rodata2 | 0020a460 0020a660 0020e310 00344720 | matched | src/fun_003447d0.c |
+| 1617 | 0x344ca0 | FUN_00344ca0 | 112 | rest | calls2,rodata1 | 00156350 001a82e0 | matched | src/fun_00344ca0.c |
+| 1618 | 0x3457e0 | FUN_003457e0 | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_003457e0.c |
+| 1619 | 0x3469c0 | FUN_003469c0 | 112 | rest | calls4 | 001a48c0 002099d0 task_setOrCreate 00343180 | matched | src/fun_003469c0.c |
+| 1620 | 0x347a30 | FUN_00347a30 | 112 | rest | calls3 | 001272d8 task_setOrCreate 00343460 | matched | src/fun_00347a30.c |
+| 1621 | 0x347e30 | FUN_00347e30 | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347e30.c |
+| 1622 | 0x347fb0 | FUN_00347fb0 | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347fb0.c |
+| 1623 | 0x348340 | FUN_00348340 | 112 | rest | calls4 | 001272d8 0020d910 0020fe58 00347260 | matched | src/fun_00348340.c |
+| 1624 | 0x3487c0 | FUN_003487c0 | 112 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003487c0.c |
+| 1625 | 0x348d80 | FUN_00348d80 | 112 | rest | calls4 | 001a4610 001a4910 task_setOrCreate 00343460 | matched | src/fun_00348d80.c |
+| 1626 | 0x349ef0 | FUN_00349ef0 | 112 | rest | calls4 | 0014e3f0 001a3420 002099d0 00343700 | matched | src/fun_00349ef0.c |
+| 1627 | 0x34a990 | FUN_0034a990 | 112 | rest | calls3 | 00127120 0020fe58 00347260 | matched | src/fun_0034a990.c |
+| 1628 | 0x351290 | FUN_00351290 | 112 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351290.c |
+| 1629 | 0x351f20 | FUN_00351f20 | 112 | rest | calls2 | 002099d0 00346040 | matched | src/fun_00351f20.c |
+| 1630 | 0x354160 | FUN_00354160 | 112 | rest | calls1 | 003114d0 | matched | src/fun_00354160.c |
+| 1631 | 0x3542f0 | FUN_003542f0 | 112 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003535 | matched | src/fun_003542f0.c |
+| 1632 | 0x1370b0 | FUN_001370b0 | 128 | rest | calls6 | slots_resetGlobals slots_releaseAll task_initPool 0018f5a0 0 | matched | src/fun_001370b0.c |
+| 1633 | 0x13c3f0 | FUN_0013c3f0 | 128 | rest | calls3 | 0013da20 0013faf0 0018a010 | matched | src/fun_0013c3f0.c |
+| 1634 | 0x13c670 | FUN_0013c670 | 128 | rest | calls4,fpu | 0013e200 0016a220 00171ab0 rand_unitFloat | matched | src/fun_0013c670.c |
+| 1635 | 0x13cc90 | FUN_0013cc90 | 128 | rest | calls2 | 0013d4c0 0013d510 | matched | src/fun_0013cc90.c |
+| 1636 | 0x13d7e0 | FUN_0013d7e0 | 128 | rest | calls2 | 0018a010 0018a210 | matched | src/fun_0013d7e0.c |
+| 1637 | 0x13e0f0 | FUN_0013e0f0 | 128 | rest | calls2 | 0013d510 0013e750 | matched | src/fun_0013e0f0.c |
+| 1638 | 0x13e200 | FUN_0013e200 | 128 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e200.c |
+| 1639 | 0x13f600 | FUN_0013f600 | 128 | rest | calls1 | 0013e440 | matched | src/fun_0013f600.c |
+| 1640 | 0x141830 | FUN_00141830 | 128 | rest | calls1 | 0013f450 | matched | src/fun_00141830.c |
+| 1641 | 0x144bb0 | FUN_00144bb0 | 128 | rest | calls3 | 00142170 001421f0 00143850 | matched | src/fun_00144bb0.c |
+| 1642 | 0x147aa0 | FUN_00147aa0 | 128 | rest | calls3 | 00143850 math_compareOp 0018a520 | matched | src/fun_00147aa0.c |
+| 1643 | 0x147b20 | FUN_00147b20 | 128 | rest | calls4 | 00143850 math_compareOp 00189e50 0018a520 | todo |  |
+| 1644 | 0x14a930 | FUN_0014a930 | 128 | rest | calls2 | 0018b4f0 0018b5a0 | todo |  |
+| 1645 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
+| 1646 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
+| 1647 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | failed | best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
+| 1648 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | todo | retry: interrupted run, never verified |
+| 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | todo |  |
+| 1650 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | todo |  |
+| 1651 | 0x15e550 | FUN_0015e550 | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | todo |  |
+| 1652 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | todo |  |
+| 1653 | 0x15eff0 | FUN_0015eff0 | 128 | rest | calls1 | 0015ed20 | todo |  |
+| 1654 | 0x164a20 | FUN_00164a20 | 128 | rest | calls1 | 00155ca0 | todo |  |
+| 1655 | 0x166240 | FUN_00166240 | 128 | rest | calls1 | 0018dda0 | todo |  |
+| 1656 | 0x16fdb0 | FUN_0016fdb0 | 128 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 1657 | 0x16fea0 | FUN_0016fea0 | 128 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 1658 | 0x174c70 | FUN_00174c70 | 128 | rest | calls2 | 00174cf0 00174f40 | todo |  |
+| 1659 | 0x176370 | FUN_00176370 | 128 | rest | calls5 | 00155ca0 scene_change 00176db0 001770c0 00177f30 | todo |  |
+| 1660 | 0x176930 | FUN_00176930 | 128 | rest | calls1 | 00171b30 | todo |  |
+| 1661 | 0x178670 | FUN_00178670 | 128 | rest | calls2,fpu | 001786f0 00178720 | todo |  |
+| 1662 | 0x17a5d0 | FUN_0017a5d0 | 128 | rest | calls3 | slots_releaseAll task_initPool 00177de0 | todo |  |
+| 1663 | 0x17baa0 | FUN_0017baa0 | 128 | rest | calls4 | 00155dc0 00178460 0017a5d0 gfx_setFadeColors | todo |  |
+| 1664 | 0x17c2b0 | FUN_0017c2b0 | 128 | rest | calls1 | 0017c4c0 | todo |  |
+| 1665 | 0x17d260 | FUN_0017d260 | 128 | rest | calls1 | 00129e28 | todo |  |
+| 1666 | 0x180640 | FUN_00180640 | 128 | rest | calls2 | 00180190 001802a0 | todo |  |
+| 1667 | 0x1806c0 | FUN_001806c0 | 128 | rest | calls1 | 0018a010 | todo |  |
+| 1668 | 0x184c40 | FUN_00184c40 | 128 | rest | calls1 | 0018a010 | todo |  |
+| 1669 | 0x187060 | FUN_00187060 | 128 | rest | calls11 | 001870e0 001873f0 001876a0 001877a0 001878b0 00187a20 00187b | todo |  |
+| 1670 | 0x189320 | FUN_00189320 | 128 | rest | calls1 | 00164c60 | todo |  |
+| 1671 | 0x189400 | FUN_00189400 | 128 | rest | calls1 | 00164c60 | todo |  |
+| 1672 | 0x189650 | FUN_00189650 | 128 | rest | calls1 | 00164c60 | todo |  |
+| 1673 | 0x1896d0 | FUN_001896d0 | 128 | rest | calls1 | 00164c60 | todo |  |
+| 1674 | 0x18b4f0 | FUN_0018b4f0 | 128 | rest | calls1 | 0018a010 | todo |  |
+| 1675 | 0x18d640 | FUN_0018d640 | 128 | rest | calls1 | 0032c8b0 | todo |  |
+| 1676 | 0x190c00 | FUN_00190c00 | 128 | rest | calls1 | 00323980 | todo |  |
+| 1677 | 0x1a04b0 | FUN_001a04b0 | 128 | rest | calls4,fpu | fptodp 0019f5d0 0019f5f0 0019f600 | todo |  |
+| 1678 | 0x1a1bf0 | FUN_001a1bf0 | 128 | rest | calls10 | slots_resetGlobals slots_releaseAll 0019f770 001a1c70 001a31 | todo |  |
+| 1679 | 0x1a4370 | FUN_001a4370 | 128 | rest | calls2,rodata1 | 001297c8 00129e28 | todo |  |
+| 1680 | 0x1a4740 | FUN_001a4740 | 128 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
+| 1681 | 0x1a4950 | FUN_001a4950 | 128 | rest | calls1,rodata1 | 001a3f30 | todo |  |
+| 1682 | 0x204120 | FUN_00204120 | 128 | rest | calls3 | 0015ef80 001614a0 00204050 | todo |  |
+| 1683 | 0x204490 | FUN_00204490 | 128 | rest | calls1 | 00204480 | todo |  |
+| 1684 | 0x205390 | FUN_00205390 | 128 | rest | calls2 | 00203a70 00205130 | todo |  |
+| 1685 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | 001a47c0 00209870 002099d0 task_setOrCreate 0021ec38 00225ef | todo |  |
+| 1686 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | todo |  |
+| 1687 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | todo |  |
+| 1688 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | todo |  |
+| 1689 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | todo |  |
+| 1690 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1691 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | todo |  |
+| 1692 | 0x2ffed0 | FUN_002ffed0 | 128 | rest | calls5 | 0014c2e0 scene_setNext 001a4610 002fdfa0 002fe1b0 | todo |  |
+| 1693 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1694 | 0x300960 | FUN_00300960 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1695 | 0x3009e0 | FUN_003009e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1696 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | todo |  |
+| 1697 | 0x30d300 | FUN_0030d300 | 128 | rest | calls1 | 0030d300 | todo |  |
+| 1698 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | todo |  |
+| 1699 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | todo |  |
+| 1700 | 0x321410 | FUN_00321410 | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | todo |  |
+| 1701 | 0x3288a0 | FUN_003288a0 | 128 | rest | calls1 | 00328240 | todo |  |
+| 1702 | 0x32cf10 | FUN_0032cf10 | 128 | rest | calls3 | 001a3f30 heap_allocFirstFit64 001a4f20 | todo |  |
+| 1703 | 0x32cf90 | FUN_0032cf90 | 128 | rest | calls3 | 001a40d0 heap_allocFirstFit64 001a4f20 | todo |  |
+| 1704 | 0x32fd40 | FUN_0032fd40 | 128 | rest | calls1 | 00302ea0 | todo |  |
+| 1705 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | todo |  |
+| 1706 | 0x33ad30 | FUN_0033ad30 | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | todo |  |
+| 1707 | 0x33adb0 | FUN_0033adb0 | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | todo |  |
+| 1708 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | todo |  |
+| 1709 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | todo |  |
+| 1710 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | todo |  |
+| 1711 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1712 | 0x344fa0 | FUN_00344fa0 | 128 | rest | calls3 | 002099d0 task_setOrCreate 00345020 | todo |  |
+| 1713 | 0x345cf0 | FUN_00345cf0 | 128 | rest | calls2 | 002099d0 00346c60 | todo |  |
+| 1714 | 0x3467a0 | FUN_003467a0 | 128 | rest | calls3 | 00156350 002099d0 0020f2a8 | todo |  |
+| 1715 | 0x346820 | FUN_00346820 | 128 | rest | calls3 | 00156350 002099d0 0020f2a8 | todo |  |
+| 1716 | 0x348650 | FUN_00348650 | 128 | rest | calls4 | 00127120 002099d0 0020fe58 00347260 | todo |  |
+| 1717 | 0x349950 | FUN_00349950 | 128 | rest | calls3 | 002099d0 task_setOrCreate 00343460 | todo |  |
+| 1718 | 0x34a460 | FUN_0034a460 | 128 | rest | calls1 | 003429b0 | todo |  |
+| 1719 | 0x34df90 | FUN_0034df90 | 128 | rest | calls2 | 00156350 00347260 | todo |  |
+| 1720 | 0x34e0e0 | FUN_0034e0e0 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1721 | 0x34e160 | FUN_0034e160 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1722 | 0x34f710 | FUN_0034f710 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1723 | 0x34fc60 | FUN_0034fc60 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1724 | 0x3503f0 | FUN_003503f0 | 128 | rest | calls5 | 00301890 00301ae0 00301fd0 00343630 00350360 | todo |  |
+| 1725 | 0x3519c0 | FUN_003519c0 | 128 | rest | calls3 | 002099d0 002ed2f0 00350dc0 | todo |  |
+| 1726 | 0x3582d0 | FUN_003582d0 | 128 | rest | calls3 | scene_change scene_setNext pool_freeBlockCoalesce | todo |  |
+| 1727 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | 0018de30 | todo |  |
+| 1728 | 0x13d0c0 | FUN_0013d0c0 | 144 | rest | calls2 | 0013faf0 0018a010 | todo |  |
+| 1729 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | todo |  |
+| 1730 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | todo |  |
+| 1731 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | todo |  |
+| 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | todo |  |
+| 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | todo |  |
+| 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | todo |  |
+| 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | todo |  |
+| 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | todo |  |
+| 1737 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | todo |  |
+| 1738 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | todo |  |
+| 1739 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | todo |  |
+| 1740 | 0x169ed0 | FUN_00169ed0 | 144 | rest | calls2 | 001684e0 001899b0 | todo |  |
+| 1741 | 0x16bab0 | FUN_0016bab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1742 | 0x16bbe0 | FUN_0016bbe0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1743 | 0x16c8f0 | FUN_0016c8f0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1744 | 0x16ca20 | FUN_0016ca20 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1745 | 0x16cab0 | FUN_0016cab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1746 | 0x16cb40 | FUN_0016cb40 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1747 | 0x16cc80 | FUN_0016cc80 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1748 | 0x16cd10 | FUN_0016cd10 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1749 | 0x16e4c0 | FUN_0016e4c0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1750 | 0x183570 | FUN_00183570 | 144 | rest | calls1 | 00183340 | todo |  |
+| 1751 | 0x183600 | FUN_00183600 | 144 | rest | calls1 | 00183340 | todo |  |
+| 1752 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | todo |  |
+| 1753 | 0x188430 | FUN_00188430 | 144 | rest | calls1 | 00169fa0 | todo |  |
+| 1754 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | todo |  |
+| 1755 | 0x1899c0 | FUN_001899c0 | 144 | rest | calls1 | 0018db40 | todo |  |
+| 1756 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | todo |  |
+| 1757 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | todo |  |
+| 1758 | 0x194d80 | FUN_00194d80 | 144 | rest | calls1 | 0018d800 | todo |  |
+| 1759 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | todo |  |
+| 1760 | 0x1a4810 | FUN_001a4810 | 144 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
+| 1761 | 0x205180 | FUN_00205180 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
+| 1762 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
+| 1763 | 0x208bd0 | FUN_00208bd0 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1764 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1765 | 0x2097a0 | FUN_002097a0 | 144 | rest | calls1 | 00209730 | todo |  |
+| 1766 | 0x20da70 | FUN_0020da70 | 144 | rest | calls1 | 0020da00 | todo |  |
+| 1767 | 0x2fe3d0 | FUN_002fe3d0 | 144 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1768 | 0x307a00 | FUN_00307a00 | 144 | rest | calls1 | 00129e28 | todo |  |
+| 1769 | 0x308730 | FUN_00308730 | 144 | rest | calls2 | 00129e28 00308730 | todo |  |
+| 1770 | 0x312790 | FUN_00312790 | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | todo |  |
+| 1771 | 0x31f300 | FUN_0031f300 | 144 | rest | calls12 | 001507a0 00154700 task_initPool 00156280 00163c50 fx_initAll | todo |  |
+| 1772 | 0x329840 | FUN_00329840 | 144 | rest | calls7,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | todo |  |
+| 1773 | 0x32add0 | FUN_0032add0 | 144 | rest | calls2 | 0032a740 0032a850 | todo |  |
+| 1774 | 0x32b730 | FUN_0032b730 | 144 | rest | calls3 | 00143850 math_compareOp 001559f0 | todo |  |
+| 1775 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | todo |  |
+| 1776 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
+| 1777 | 0x336c10 | FUN_00336c10 | 144 | rest | calls1 | 001272d8 | todo |  |
+| 1778 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | todo |  |
+| 1779 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | todo |  |
+| 1780 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1781 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1782 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1783 | 0x342f70 | FUN_00342f70 | 144 | rest | calls1 | versus_clampedDiff | todo |  |
+| 1784 | 0x344530 | FUN_00344530 | 144 | rest | calls6,rodata3 | 00156350 0020a460 0020e310 0020e790 0020e910 00342d30 | todo |  |
+| 1785 | 0x344840 | FUN_00344840 | 144 | rest | calls6 | task_initPool 001a48c0 002099d0 task_setOrCreate 00300f30 gf | todo |  |
+| 1786 | 0x34f340 | FUN_0034f340 | 144 | rest | calls4 | 001272d8 002099d0 0020fe58 00347260 | todo |  |
+| 1787 | 0x350360 | FUN_00350360 | 144 | rest | calls6 | 00154700 00155780 task_initPool 001a4b00 002099d0 0032c7d0 | todo |  |
+| 1788 | 0x350530 | FUN_00350530 | 144 | rest | calls7 | slots_resetGlobals slots_releaseAll task_initPool 00301890 0 | todo |  |
+| 1789 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | todo |  |
+| 1790 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |
+| 1791 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo |  |
+| 1792 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
+| 1793 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
+| 1794 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo | unit swallows two 8-aligned library functions (0x20ED98, 0x20F1F8): fn.py start INCLUDE_ASMs them (scripts/inc_asm.py, packtext.py); proven byte-identical as pure asm |
+| 1795 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | todo |  |
+| 1796 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 1797 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | todo |  |
+| 1798 | 0x13d420 | FUN_0013d420 | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | todo |  |
+| 1799 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
+| 1800 | 0x13e010 | FUN_0013e010 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
+| 1801 | 0x13e540 | FUN_0013e540 | 160 | rest | calls2 | 0013e5e0 001601a0 | todo |  |
+| 1802 | 0x1475c0 | FUN_001475c0 | 160 | rest | calls2 | 00143850 math_compareOp | todo |  |
+| 1803 | 0x1480d0 | FUN_001480d0 | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | todo |  |
+| 1804 | 0x14d0e0 | FUN_0014d0e0 | 160 | rest | calls2 | 0014ca70 001b9280 | todo |  |
+| 1805 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | todo |  |
+| 1806 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | todo |  |
+| 1807 | 0x155940 | FUN_00155940 | 160 | rest | calls11 | 0012f670 slots_resetGlobals slots_releaseAll task_initPool s | todo |  |
+| 1808 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | todo |  |
+| 1809 | 0x16a8b0 | FUN_0016a8b0 | 160 | rest | calls1 | 0016a950 | todo |  |
+| 1810 | 0x16b8d0 | FUN_0016b8d0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1811 | 0x16b970 | FUN_0016b970 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1812 | 0x16ba10 | FUN_0016ba10 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1813 | 0x16bb40 | FUN_0016bb40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1814 | 0x16bc70 | FUN_0016bc70 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1815 | 0x16bd10 | FUN_0016bd10 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1816 | 0x16bdb0 | FUN_0016bdb0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1817 | 0x16c710 | FUN_0016c710 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1818 | 0x16c7b0 | FUN_0016c7b0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1819 | 0x16c850 | FUN_0016c850 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1820 | 0x16c980 | FUN_0016c980 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1821 | 0x16df40 | FUN_0016df40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1822 | 0x16dfe0 | FUN_0016dfe0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1823 | 0x16e080 | FUN_0016e080 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1824 | 0x16e120 | FUN_0016e120 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1825 | 0x16fbf0 | FUN_0016fbf0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1826 | 0x173920 | FUN_00173920 | 160 | rest | calls2 | 001737a0 001a0560 | todo |  |
+| 1827 | 0x1785d0 | FUN_001785d0 | 160 | rest | calls2 | 0019f320 0019f330 | todo |  |
+| 1828 | 0x17b0e0 | FUN_0017b0e0 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1829 | 0x17b330 | FUN_0017b330 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1830 | 0x17b920 | FUN_0017b920 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1831 | 0x17bdb0 | FUN_0017bdb0 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1832 | 0x17bfa0 | FUN_0017bfa0 | 160 | rest | calls2 | scene_change 001a0cf0 | todo |  |
+| 1833 | 0x17e6e0 | FUN_0017e6e0 | 160 | rest | calls5 | 00149df0 0016abf0 00185fb0 00186e70 00189f20 | todo |  |
+| 1834 | 0x17fe30 | FUN_0017fe30 | 160 | rest | calls3 | 0018ade0 side_setH12 0018d800 | todo |  |
+| 1835 | 0x180190 | FUN_00180190 | 160 | rest | calls1 | 0033ab40 | todo |  |
+| 1836 | 0x185720 | FUN_00185720 | 160 | rest | calls4 | 001857c0 001859e0 001859f0 0018a520 | todo |  |
+| 1837 | 0x186b00 | FUN_00186b00 | 160 | rest | calls1 | 0016abf0 | todo |  |
+| 1838 | 0x189000 | FUN_00189000 | 160 | rest | calls3 | 00164c60 001890a0 0018b570 | todo |  |
+| 1839 | 0x18ad40 | FUN_0018ad40 | 160 | rest | calls3,fpu | math_fabsf 00189f20 00189f60 | todo |  |
+| 1840 | 0x18e360 | FUN_0018e360 | 160 | rest | calls1 | 0018de30 | todo |  |
+| 1841 | 0x190c80 | FUN_00190c80 | 160 | rest | calls2 | 0018f8d0 001900c0 | todo |  |
+| 1842 | 0x193de0 | FUN_00193de0 | 160 | rest | calls1 | 00189fe0 | todo |  |
+| 1843 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | todo |  |
+| 1844 | 0x1978b0 | FUN_001978b0 | 160 | rest | calls1 | 00197950 | todo |  |
+| 1845 | 0x19c060 | FUN_0019c060 | 160 | rest | calls2 | 00198080 0019c130 | todo |  |
+| 1846 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | todo |  |
+| 1847 | 0x1a3d10 | FUN_001a3d10 | 160 | rest | calls6 | 0010ca60 0010caf0 0010cb50 0010cc60 0010dda0 0011b310 | todo |  |
+| 1848 | 0x1a4e80 | FUN_001a4e80 | 160 | rest | calls3 | 001a4a10 heap_allocFirstFit64 pool_freeBlockCoalesce | todo |  |
+| 1849 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | todo |  |
+| 1850 | 0x205410 | FUN_00205410 | 160 | rest | calls2 | 00203b00 00205130 | todo |  |
+| 1851 | 0x209e60 | FUN_00209e60 | 160 | rest | calls7 | 00156350 001a47c0 001a48c0 002099d0 task_setOrCreate 00225ef | todo |  |
+| 1852 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | todo |  |
+| 1853 | 0x20e6f0 | FUN_0020e6f0 | 160 | rest | calls2 | 0020a510 0020bb80 | todo |  |
+| 1854 | 0x2fe330 | FUN_002fe330 | 160 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1855 | 0x2ff3d0 | FUN_002ff3d0 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | todo |  |
+| 1856 | 0x300d40 | FUN_00300d40 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 003008e0 00300960 | todo |  |
+| 1857 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 00307610 | todo |  |
+| 1858 | 0x308ad0 | FUN_00308ad0 | 160 | rest | calls3 | 003087c0 00308800 00308860 | todo |  |
+| 1859 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | 001a3db0 | todo |  |
+| 1860 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 00311e90 | todo |  |
+| 1861 | 0x3121b0 | FUN_003121b0 | 160 | rest | calls1 | 00312100 | todo |  |
+| 1862 | 0x314da0 | FUN_00314da0 | 160 | rest | calls1,fpu | 00314ab0 | todo |  |
+| 1863 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 1864 | 0x322b60 | FUN_00322b60 | 160 | rest | calls2,fpu | 00322b00 00322b40 | todo |  |
+| 1865 | 0x323780 | FUN_00323780 | 160 | rest | calls1 | 00322b40 | todo |  |
+| 1866 | 0x328d00 | FUN_00328d00 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1867 | 0x329270 | FUN_00329270 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1868 | 0x3294c0 | FUN_003294c0 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1869 | 0x32ff70 | FUN_0032ff70 | 160 | rest | calls1,rodata1 | task_create | todo |  |
+| 1870 | 0x330010 | FUN_00330010 | 160 | rest | calls1,rodata1 | task_create | todo |  |
+| 1871 | 0x330330 | FUN_00330330 | 160 | rest | calls4,rodata1 | task_create 00155ca0 00302d60 00302db0 | todo |  |
+| 1872 | 0x336880 | FUN_00336880 | 160 | rest | calls1 | 0014e3f0 | todo |  |
+| 1873 | 0x336ea0 | FUN_00336ea0 | 160 | rest | calls1,rodata1 | task_create | todo |  |
+| 1874 | 0x336f40 | FUN_00336f40 | 160 | rest | calls1,rodata1 | task_create | todo |  |
+| 1875 | 0x345a40 | FUN_00345a40 | 160 | rest | calls5 | 00156350 001a48c0 001a80e8 001a8108 task_setOrCreate | todo |  |
+| 1876 | 0x34a8a0 | FUN_0034a8a0 | 160 | rest | calls1 | 003429b0 | todo |  |
+| 1877 | 0x34f670 | FUN_0034f670 | 160 | rest | calls5,rodata1 | 0010f948 001272d8 002099d0 0020fe58 00347260 | todo |  |
+| 1878 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | todo |  |
+| 1879 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors 00352210 | todo |  |
+| 1880 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | todo |  |
+| 1881 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | todo |  |
+| 1882 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change side_setReady | todo |  |
+| 1883 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 1884 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | todo |  |
+| 1885 | 0x147f90 | FUN_00147f90 | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | todo |  |
+| 1886 | 0x148600 | FUN_00148600 | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | todo |  |
+| 1887 | 0x148d10 | FUN_00148d10 | 176 | rest | calls1 | 00143850 | todo |  |
+| 1888 | 0x1491e0 | FUN_001491e0 | 176 | rest | calls3 | 00142270 obj_clearFlagHandlers 0018a010 | todo |  |
+| 1889 | 0x14b190 | FUN_0014b190 | 176 | rest | calls1 | 0014b2f0 | todo |  |
+| 1890 | 0x14b240 | FUN_0014b240 | 176 | rest | calls2 | 0014af50 0014b2f0 | todo |  |
+| 1891 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
+| 1892 | 0x14dea0 | FUN_0014dea0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
+| 1893 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | todo |  |
+| 1894 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | todo |  |
+| 1895 | 0x158800 | FUN_00158800 | 176 | rest | calls1 | 00164aa0 | todo |  |
+| 1896 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | todo |  |
+| 1897 | 0x160c20 | FUN_00160c20 | 176 | rest | calls1 | 00161010 | todo |  |
+| 1898 | 0x168d60 | FUN_00168d60 | 176 | rest | calls2 | 0018ad40 0018de30 | todo |  |
+| 1899 | 0x16be50 | FUN_0016be50 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1900 | 0x16c080 | FUN_0016c080 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1901 | 0x16c2b0 | FUN_0016c2b0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1902 | 0x16c4e0 | FUN_0016c4e0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1903 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1904 | 0x16f320 | FUN_0016f320 | 176 | rest | calls3 | 00141b90 0016b500 0017ec50 | todo |  |
+| 1905 | 0x1705a0 | FUN_001705a0 | 176 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 1906 | 0x171b30 | FUN_00171b30 | 176 | rest | calls1,rodata1 | 001717c0 | todo |  |
+| 1907 | 0x171f40 | FUN_00171f40 | 176 | rest | calls1 | 001717c0 | todo |  |
+| 1908 | 0x183690 | FUN_00183690 | 176 | rest | calls1 | 00183340 | todo |  |
+| 1909 | 0x188000 | FUN_00188000 | 176 | rest | calls1 | 00169cd0 | todo |  |
+| 1910 | 0x188170 | FUN_00188170 | 176 | rest | calls3 | 001601a0 00188220 00189ec0 | todo |  |
+| 1911 | 0x18b1f0 | FUN_0018b1f0 | 176 | rest | calls1 | 001421f0 | todo |  |
+| 1912 | 0x195bf0 | FUN_00195bf0 | 176 | rest | calls1 | 00164b90 | todo |  |
+| 1913 | 0x195e30 | FUN_00195e30 | 176 | rest | calls1 | 00164b90 | todo |  |
+| 1914 | 0x1960c0 | FUN_001960c0 | 176 | rest | calls1 | 00164b90 | todo |  |
+| 1915 | 0x196300 | FUN_00196300 | 176 | rest | calls1 | 00164b90 | todo |  |
+| 1916 | 0x19b810 | FUN_0019b810 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
+| 1917 | 0x19b8c0 | FUN_0019b8c0 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
+| 1918 | 0x19c670 | FUN_0019c670 | 176 | rest | calls2 | array_setS16 00161f40 | todo |  |
+| 1919 | 0x19ca50 | FUN_0019ca50 | 176 | rest | calls2 | side_getMemberM01 0018da90 | todo |  |
+| 1920 | 0x19cf40 | FUN_0019cf40 | 176 | rest | calls2 | array_setS16 00167e00 | todo |  |
+| 1921 | 0x19d1a0 | FUN_0019d1a0 | 176 | rest | calls1 | 0018a490 | todo |  |
+| 1922 | 0x1a0a20 | FUN_001a0a20 | 176 | rest | calls1 | 001a0bc0 | todo |  |
+| 1923 | 0x1a0ad0 | FUN_001a0ad0 | 176 | rest | calls1 | 001a0be0 | todo |  |
+| 1924 | 0x1a1550 | FUN_001a1550 | 176 | rest | calls8,rodata2 | 00102000 001265f8 001272d8 001b1d28 001b3670 001b48c8 001b81 | todo |  |
+| 1925 | 0x2052e0 | FUN_002052e0 | 176 | rest | calls2 | 00203a70 00205130 | todo |  |
+| 1926 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | todo |  |
+| 1927 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1928 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
+| 1929 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
+| 1930 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
+| 1931 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | todo |  |
+| 1932 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | todo |  |
+| 1933 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | todo |  |
+| 1934 | 0x3003a0 | FUN_003003a0 | 176 | rest | calls5,rodata1 | 0011ed18 0011f028 002fe060 002fe0d0 002fe770 | todo |  |
+| 1935 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
+| 1936 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
+| 1937 | 0x302280 | FUN_00302280 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
+| 1938 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | todo |  |
+| 1939 | 0x310630 | FUN_00310630 | 176 | rest | calls1 | 00357f30 | todo |  |
+| 1940 | 0x312630 | FUN_00312630 | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | todo |  |
+| 1941 | 0x312820 | FUN_00312820 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1942 | 0x31eeb0 | FUN_0031eeb0 | 176 | rest | calls3 | 0031ea70 0031ea90 0031eb30 | todo |  |
+| 1943 | 0x31fd50 | FUN_0031fd50 | 176 | rest | calls3,fpu | math_fabsf 0018a040 0031fb80 | todo |  |
+| 1944 | 0x3211f0 | FUN_003211f0 | 176 | rest | calls4 | 0014bc30 0018ea60 00321410 003215d0 | todo |  |
+| 1945 | 0x321890 | FUN_00321890 | 176 | rest | calls1 | 00161010 | todo |  |
+| 1946 | 0x323540 | FUN_00323540 | 176 | rest | calls3 | 00321f90 00321fe0 00323780 | todo |  |
+| 1947 | 0x3236d0 | FUN_003236d0 | 176 | rest | calls2 | 00322b00 00322b40 | todo |  |
+| 1948 | 0x328a50 | FUN_00328a50 | 176 | rest | calls1 | 0014e3f0 | todo |  |
+| 1949 | 0x3290f0 | FUN_003290f0 | 176 | rest | calls4 | gfx_setFadeColors 00322b60 00323890 00323b40 | todo |  |
+| 1950 | 0x32bd60 | FUN_0032bd60 | 176 | rest | calls2,fpu | 0019f230 0032a850 | todo |  |
+| 1951 | 0x32c3e0 | FUN_0032c3e0 | 176 | rest | calls3,fpu | 00322eb0 00323820 00323890 | todo |  |
+| 1952 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | todo |  |
+| 1953 | 0x32fdc0 | FUN_0032fdc0 | 176 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
+| 1954 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | todo |  |
+| 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | todo |  |
+| 1956 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | todo |  |
+| 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | todo |  |
+| 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
+| 1959 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
+| 1960 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
+| 1961 | 0x344720 | FUN_00344720 | 176 | rest | calls4 | 0020a360 0020db00 0020dda0 0020dee0 | todo |  |
+| 1962 | 0x346490 | FUN_00346490 | 176 | rest | calls5 | 00156350 002099d0 00221740 00221a58 00224050 | todo |  |
+| 1963 | 0x3466f0 | FUN_003466f0 | 176 | rest | calls5 | 0014e3f0 00156350 001a3420 002099d0 0020f2a8 | todo |  |
+| 1964 | 0x346a70 | FUN_00346a70 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1965 | 0x346b70 | FUN_00346b70 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1966 | 0x347010 | FUN_00347010 | 176 | rest | calls5,rodata1 | 002099d0 0020f5b0 00345d70 00346c60 00346f20 | todo |  |
+| 1967 | 0x34a0b0 | FUN_0034a0b0 | 176 | rest | calls1 | 001272d8 | todo |  |
+| 1968 | 0x34a4e0 | FUN_0034a4e0 | 176 | rest | calls1 | 003429b0 | todo |  |
+| 1969 | 0x34aec0 | FUN_0034aec0 | 176 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034af70 | todo |  |
+| 1970 | 0x350af0 | FUN_00350af0 | 176 | rest | calls4,rodata3 | 0010f948 002099d0 002eda40 00346c60 | todo |  |
+| 1971 | 0x3540b0 | FUN_003540b0 | 176 | rest | calls5,rodata1 | task_create 00156380 00301fd0 0030d680 scene_MainMenu_E | todo |  |
+| 1972 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | todo |  |
+| 1973 | 0x354ed0 | FUN_00354ed0 | 176 | rest | calls1 | 003114d0 | todo |  |
+| 1974 | 0x356e10 | FUN_00356e10 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | todo |  |
+| 1975 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | todo |  |
+| 1976 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | todo |  |
+| 1977 | 0x13d360 | FUN_0013d360 | 192 | rest | calls2 | 0013db70 00140580 | todo |  |
+| 1978 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | todo |  |
+| 1979 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | todo |  |
+| 1980 | 0x13edb0 | FUN_0013edb0 | 192 | rest | calls1 | side_isMemberFieldNonPositive | todo |  |
+| 1981 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | todo |  |
+| 1982 | 0x1486d0 | FUN_001486d0 | 192 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 1983 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | todo |  |
+| 1984 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | todo |  |
+| 1985 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | todo |  |
+| 1986 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | todo |  |
+| 1987 | 0x166d60 | FUN_00166d60 | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | todo |  |
+| 1988 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | todo |  |
+| 1989 | 0x16a310 | FUN_0016a310 | 192 | rest | calls1 | 00173330 | todo |  |
+| 1990 | 0x16b440 | FUN_0016b440 | 192 | rest | calls4 | 00141b90 00189fe0 0018a010 0018d960 | todo |  |
+| 1991 | 0x16bf00 | FUN_0016bf00 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1992 | 0x16bfc0 | FUN_0016bfc0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1993 | 0x16c130 | FUN_0016c130 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1994 | 0x16c1f0 | FUN_0016c1f0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1995 | 0x16c360 | FUN_0016c360 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1996 | 0x16c420 | FUN_0016c420 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1997 | 0x16c590 | FUN_0016c590 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1998 | 0x16c650 | FUN_0016c650 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1999 | 0x1755e0 | FUN_001755e0 | 192 | rest | calls2 | 001756a0 001756b0 | todo |  |
+| 2000 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | todo |  |
+| 2001 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | todo |  |
+| 2002 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | todo |  |
+| 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
+| 2004 | 0x18f1f0 | FUN_0018f1f0 | 192 | rest | calls2 | 0018d4f0 0018f420 | todo |  |
+| 2005 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | todo |  |
+| 2006 | 0x193c50 | FUN_00193c50 | 192 | rest | calls5 | gfx_setFadeColors 00322b60 003236d0 00323890 00323b40 | todo |  |
+| 2007 | 0x195550 | FUN_00195550 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2008 | 0x195610 | FUN_00195610 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2009 | 0x195a70 | FUN_00195a70 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2010 | 0x195b30 | FUN_00195b30 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2011 | 0x195d70 | FUN_00195d70 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2012 | 0x195f40 | FUN_00195f40 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2013 | 0x196000 | FUN_00196000 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2014 | 0x196240 | FUN_00196240 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2015 | 0x198140 | FUN_00198140 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
+| 2016 | 0x198200 | FUN_00198200 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
+| 2017 | 0x1982c0 | FUN_001982c0 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
+| 2018 | 0x19ec00 | FUN_0019ec00 | 192 | rest | calls1 | 0017c330 | todo |  |
+| 2019 | 0x1a4270 | FUN_001a4270 | 192 | rest | calls2,rodata1 | 001297c8 00129e28 | todo |  |
+| 2020 | 0x1a5130 | FUN_001a5130 | 192 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
+| 2021 | 0x20a010 | FUN_0020a010 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
+| 2022 | 0x20cc40 | FUN_0020cc40 | 192 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
+| 2023 | 0x20d790 | FUN_0020d790 | 192 | rest | calls1 | 0020d600 | todo |  |
+| 2024 | 0x20dc30 | FUN_0020dc30 | 192 | rest | calls2 | 0020a360 0020da70 | todo |  |
+| 2025 | 0x20de20 | FUN_0020de20 | 192 | rest | calls2 | 0020a360 0020dcf0 | todo |  |
+| 2026 | 0x2fe1b0 | FUN_002fe1b0 | 192 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 2027 | 0x2fe270 | FUN_002fe270 | 192 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 2028 | 0x306c90 | FUN_00306c90 | 192 | rest | calls2 | 00301ae0 003059e0 | todo |  |
+| 2029 | 0x30ba60 | FUN_0030ba60 | 192 | rest | calls1 | 0030b980 | todo |  |
+| 2030 | 0x32be50 | FUN_0032be50 | 192 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2031 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | todo |  |
+| 2032 | 0x3367c0 | FUN_003367c0 | 192 | rest | calls1 | 0014e3f0 | todo |  |
+| 2033 | 0x336d50 | FUN_00336d50 | 192 | rest | calls9,rodata1 | 00127120 001272d8 001a3db0 heap_allocFirstFit64 pool_freeBlo | todo |  |
+| 2034 | 0x33e0b0 | FUN_0033e0b0 | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | todo |  |
+| 2035 | 0x343330 | FUN_00343330 | 192 | rest | calls17 | 00154700 task_initPool 00163c50 fx_initAll8 001738a0 00175eb | todo |  |
+| 2036 | 0x3441d0 | FUN_003441d0 | 192 | rest | calls9 | 0010caf0 0010cb50 task_initPool 00156350 001a4610 001a4910 0 | todo |  |
+| 2037 | 0x3448d0 | FUN_003448d0 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
+| 2038 | 0x346040 | FUN_00346040 | 192 | rest | calls6 | 002099d0 002245e8 00224c60 00345d70 00346040 00346c60 | todo |  |
+| 2039 | 0x348020 | FUN_00348020 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
+| 2040 | 0x348590 | FUN_00348590 | 192 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | todo |  |
+| 2041 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 00347260 | todo |  |
+| 2042 | 0x34a710 | FUN_0034a710 | 192 | rest | calls1 | 003429b0 | todo |  |
+| 2043 | 0x34b170 | FUN_0034b170 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
+| 2044 | 0x3506e0 | FUN_003506e0 | 192 | rest | calls6,rodata1 | 0010f948 001272d8 00156350 002099d0 0020fe58 00347260 | todo |  |
+| 2045 | 0x352030 | FUN_00352030 | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 0014ac80 | todo |  |
+| 2046 | 0x352150 | FUN_00352150 | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 0014ac80 | todo |  |
+| 2047 | 0x356800 | FUN_00356800 | 192 | rest | calls1 | 003114d0 | todo |  |
+| 2048 | 0x3575d0 | FUN_003575d0 | 192 | rest | calls1 | 003114d0 | todo |  |
+| 2049 | 0x12ec30 | FUN_0012ec30 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
+| 2050 | 0x12ed00 | FUN_0012ed00 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
+| 2051 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | todo |  |
+| 2052 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | todo |  |
+| 2053 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
+| 2054 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | todo |  |
+| 2055 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2056 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | todo |  |
+| 2057 | 0x14d830 | FUN_0014d830 | 208 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2058 | 0x14dab0 | FUN_0014dab0 | 208 | rest | calls1 | 0014d580 | todo |  |
+| 2059 | 0x14db80 | FUN_0014db80 | 208 | rest | calls2 | 0014d2a0 0014d580 | todo |  |
+| 2060 | 0x14e180 | FUN_0014e180 | 208 | rest | calls5 | 00155ca0 001b9370 001ba088 001ba138 001bb010 | todo |  |
+| 2061 | 0x154800 | FUN_00154800 | 208 | rest | calls2 | 0019fdd0 001a0430 | todo |  |
+| 2062 | 0x15c6f0 | FUN_0015c6f0 | 208 | rest | calls3 | 0015f0a0 00164a20 00164b80 | todo |  |
+| 2063 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | todo |  |
+| 2064 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | todo |  |
+| 2065 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | todo |  |
+| 2066 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | todo |  |
+| 2067 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | todo |  |
+| 2068 | 0x176690 | FUN_00176690 | 208 | rest | calls5 | 00155ca0 001770d0 00178560 0017a590 0017a650 | todo |  |
+| 2069 | 0x177f70 | FUN_00177f70 | 208 | rest | calls6,rodata3 | task_create 00163d40 001769b0 00176ab0 00177750 00198380 | todo |  |
+| 2070 | 0x1788c0 | FUN_001788c0 | 208 | rest | calls2,fpu | 00178670 00178730 | todo |  |
+| 2071 | 0x17a8f0 | FUN_0017a8f0 | 208 | rest | calls2,rodata1 | task_create 0019f590 | todo |  |
+| 2072 | 0x17b580 | FUN_0017b580 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
+| 2073 | 0x17bbd0 | FUN_0017bbd0 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
+| 2074 | 0x17be50 | FUN_0017be50 | 208 | rest | calls5 | 0014e350 00155dc0 00178460 0017a3d0 0017a5d0 | todo |  |
+| 2075 | 0x185330 | FUN_00185330 | 208 | rest | calls2 | 00185400 00185420 | todo |  |
+| 2076 | 0x186d40 | FUN_00186d40 | 208 | rest | calls5 | 001681e0 0016abf0 00185fb0 00186e70 00189fe0 | todo |  |
+| 2077 | 0x18c120 | FUN_0018c120 | 208 | rest | calls1,fpu | 0018e020 | todo |  |
+| 2078 | 0x195ca0 | FUN_00195ca0 | 208 | rest | calls1 | 00164b90 | todo |  |
+| 2079 | 0x196170 | FUN_00196170 | 208 | rest | calls1 | 00164b90 | todo |  |
+| 2080 | 0x19eb30 | FUN_0019eb30 | 208 | rest | calls3 | 0019eda0 0019ee70 001a0be0 | todo |  |
+| 2081 | 0x19eda0 | FUN_0019eda0 | 208 | rest | calls1 | 0017c330 | todo |  |
+| 2082 | 0x1a1380 | FUN_001a1380 | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | todo |  |
+| 2083 | 0x1a1450 | FUN_001a1450 | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | todo |  |
+| 2084 | 0x1a3c40 | FUN_001a3c40 | 208 | rest | calls8,rodata2 | 0010cc90 0010cca0 0010fec8 00114a18 0011c860 001284a8 0021ed | todo |  |
+| 2085 | 0x204b10 | FUN_00204b10 | 208 | rest | calls2 | 0012a0f8 002049c0 | todo |  |
+| 2086 | 0x20b8e0 | FUN_0020b8e0 | 208 | rest | calls1 | 0020b020 | todo |  |
+| 2087 | 0x20df80 | FUN_0020df80 | 208 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2088 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | todo |  |
+| 2089 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | todo |  |
+| 2090 | 0x307b90 | FUN_00307b90 | 208 | rest | calls2 | 00103a48 00103cc0 | todo |  |
+| 2091 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | todo |  |
+| 2092 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | todo |  |
+| 2093 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
+| 2094 | 0x32d0a0 | FUN_0032d0a0 | 208 | rest | calls4 | 00197ff0 00198080 001982c0 0032c890 | todo |  |
+| 2095 | 0x330220 | FUN_00330220 | 208 | rest | calls3 | 00155ca0 003300b0 00330180 | todo |  |
+| 2096 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | todo |  |
+| 2097 | 0x33e330 | FUN_0033e330 | 208 | rest | calls1,rodata1 | task_create | todo |  |
+| 2098 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | todo |  |
+| 2099 | 0x341720 | FUN_00341720 | 208 | rest | calls2,rodata5 | 001297c8 001a3f30 | todo |  |
+| 2100 | 0x345970 | D_345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 task_s | todo |  |
+| 2101 | 0x345f70 | FUN_00345f70 | 208 | rest | calls5,rodata1 | 002099d0 00221660 00345d70 00345df0 00346c60 | todo |  |
+| 2102 | 0x3462c0 | FUN_003462c0 | 208 | rest | calls7 | 0014e3f0 001a3420 002099d0 00221740 00221a58 003463d0 003464 | todo |  |
+| 2103 | 0x34a7d0 | FUN_0034a7d0 | 208 | rest | calls1 | 003429b0 | todo |  |
+| 2104 | 0x34abe0 | FUN_0034abe0 | 208 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 0034acb0 | todo |  |
+| 2105 | 0x34b230 | FUN_0034b230 | 208 | rest | calls4,rodata7 | 0020a460 0020e310 0020e500 0020e910 | todo |  |
+| 2106 | 0x34e010 | FUN_0034e010 | 208 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | todo |  |
+| 2107 | 0x34e1e0 | FUN_0034e1e0 | 208 | rest | calls1,rodata3 | 0020e230 | todo |  |
+| 2108 | 0x351bb0 | FUN_00351bb0 | 208 | rest | calls5 | 001272d8 00128ee0 002099d0 002eda40 00346c60 | todo |  |
+| 2109 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | todo |  |
+| 2110 | 0x143aa0 | FUN_00143aa0 | 224 | rest | calls1,fpu | 00142520 | todo |  |
+| 2111 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2112 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2113 | 0x152e00 | FUN_00152e00 | 224 | rest | calls1,fpu | 00152ae0 | todo |  |
+| 2114 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | todo |  |
+| 2115 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | todo |  |
+| 2116 | 0x1548d0 | FUN_001548d0 | 224 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
+| 2117 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | todo |  |
+| 2118 | 0x168e60 | FUN_00168e60 | 224 | rest | calls8 | 00168f40 001690a0 00169210 001692f0 00169440 00169590 001696 | todo |  |
+| 2119 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2120 | 0x170150 | FUN_00170150 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 2121 | 0x170890 | FUN_00170890 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 2122 | 0x177e30 | FUN_00177e30 | 224 | rest | calls1 | 001a5270 | todo |  |
+| 2123 | 0x178090 | FUN_00178090 | 224 | rest | calls2 | 001769b0 0019f300 | todo |  |
+| 2124 | 0x17b9c0 | FUN_0017b9c0 | 224 | rest | calls6 | 0014e350 task_initPool scene_change 00178460 0017a400 0017a5 | todo |  |
+| 2125 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | todo |  |
+| 2126 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | todo |  |
+| 2127 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | todo |  |
+| 2128 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | todo |  |
+| 2129 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | todo |  |
+| 2130 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | todo |  |
+| 2131 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | todo |  |
+| 2132 | 0x19ecc0 | FUN_0019ecc0 | 224 | rest | calls1 | 0017c410 | todo |  |
+| 2133 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | todo |  |
+| 2134 | 0x20b9b0 | FUN_0020b9b0 | 224 | rest | calls1 | 0020b020 | todo |  |
+| 2135 | 0x20cd00 | FUN_0020cd00 | 224 | rest | calls2 | 0020cb50 0020cc40 | todo |  |
+| 2136 | 0x20e230 | FUN_0020e230 | 224 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2137 | 0x20eaa0 | FUN_0020eaa0 | 224 | rest | calls1 | 0020e990 | todo |  |
+| 2138 | 0x302330 | FUN_00302330 | 224 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
+| 2139 | 0x3088a0 | FUN_003088a0 | 224 | rest | calls3 | 00307a00 003087c0 list_getLast | todo |  |
+| 2140 | 0x309630 | FUN_00309630 | 224 | rest | calls23 | 00307a90 00307b90 00307c60 00307f20 00307fc0 003080a0 003081 | todo |  |
+| 2141 | 0x312930 | FUN_00312930 | 224 | rest | calls7,rodata1 | 00101150 001014c8 001017f0 0010cee0 001a3db0 heap_allocFirst | todo |  |
+| 2142 | 0x312b40 | FUN_00312b40 | 224 | rest | calls1,fpu | 00127120 | todo |  |
+| 2143 | 0x3235f0 | FUN_003235f0 | 224 | rest | calls1 | 00321f90 | todo |  |
+| 2144 | 0x328b70 | FUN_00328b70 | 224 | rest | calls4,fpu,rodata1 | task_create 0015eaa0 0019c4d0 003234f0 | todo |  |
+| 2145 | 0x32c610 | FUN_0032c610 | 224 | rest | calls2 | 0018a040 0032a850 | todo |  |
+| 2146 | 0x33a510 | FUN_0033a510 | 224 | rest | calls11 | slots_releaseAll task_initPool 00156380 001a0430 001a0910 00 | todo |  |
+| 2147 | 0x33ba50 | FUN_0033ba50 | 224 | rest | calls3 | scene_change 003059e0 0033c3d0 | todo |  |
+| 2148 | 0x3437a0 | FUN_003437a0 | 224 | rest | calls3 | 001272d8 00129f70 0020fe58 | todo |  |
+| 2149 | 0x347410 | FUN_00347410 | 224 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | todo |  |
+| 2150 | 0x349f60 | FUN_00349f60 | 224 | rest | calls3 | 00127120 002099d0 0034a040 | todo |  |
+| 2151 | 0x34a1c0 | FUN_0034a1c0 | 224 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034a0b0 | todo |  |
+| 2152 | 0x350c30 | FUN_00350c30 | 224 | rest | calls6,rodata1 | 0010f948 001272d8 rand_fillFloatTable 002ed2f0 00346c60 0035 | todo |  |
+| 2153 | 0x3551e0 | FUN_003551e0 | 224 | rest | calls1 | 003114d0 | todo |  |
+| 2154 | 0x140b10 | FUN_00140b10 | 240 | rest | calls2 | 0013e440 00140f50 | todo |  |
+| 2155 | 0x14e250 | FUN_0014e250 | 240 | rest | calls3,rodata1 | task_create 00155ca0 0019f6b0 | todo |  |
+| 2156 | 0x15c600 | FUN_0015c600 | 240 | rest | calls4 | 00156520 00156590 00164a20 00164b80 | todo |  |
+| 2157 | 0x161f40 | FUN_00161f40 | 240 | rest | calls1 | 00161e80 | todo |  |
+| 2158 | 0x162940 | FUN_00162940 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
+| 2159 | 0x162b30 | FUN_00162b30 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
+| 2160 | 0x1631a0 | FUN_001631a0 | 240 | rest | calls2 | 0012f9c0 00163290 | todo |  |
+| 2161 | 0x163500 | FUN_00163500 | 240 | rest | calls4,fpu | 00173b90 00189cd0 0018da90 003036f0 | todo |  |
+| 2162 | 0x16a220 | FUN_0016a220 | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | todo |  |
+| 2163 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2164 | 0x176cb0 | FUN_00176cb0 | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | todo |  |
+| 2165 | 0x178470 | FUN_00178470 | 240 | rest | calls1,rodata4 | 00176a50 | todo |  |
+| 2166 | 0x186570 | FUN_00186570 | 240 | rest | calls7 | 00149df0 0016abf0 00181ac0 00185fb0 00186b00 00186e70 00189f | todo |  |
+| 2167 | 0x189cd0 | FUN_00189cd0 | 240 | rest | calls15 | 0012e8c0 0012e8f0 0013b890 00141a70 0015c5c0 0015ed70 00160f | todo |  |
+| 2168 | 0x18f4b0 | FUN_0018f4b0 | 240 | rest | calls4 | slots32_release 00197ff0 00198080 00198140 | todo |  |
+| 2169 | 0x18f790 | FUN_0018f790 | 240 | rest | calls4 | 0018f460 003036d0 003221b0 0032c8b0 | todo |  |
+| 2170 | 0x194c00 | FUN_00194c00 | 240 | rest | calls3 | 00194cf0 00194e10 00196410 | todo |  |
+| 2171 | 0x195770 | FUN_00195770 | 240 | rest | calls1 | 00164b90 | todo |  |
+| 2172 | 0x195860 | FUN_00195860 | 240 | rest | calls1 | 00164b90 | todo |  |
+| 2173 | 0x1a4a10 | FUN_001a4a10 | 240 | rest | calls1 | 00127120 | todo |  |
+| 2174 | 0x209d70 | FUN_00209d70 | 240 | rest | calls3,rodata4 | 002099d0 00209cc0 0020eba0 | todo |  |
+| 2175 | 0x20ba90 | FUN_0020ba90 | 240 | rest | calls1 | 0020a6f0 | todo |  |
+| 2176 | 0x20cb50 | FUN_0020cb50 | 240 | rest | calls3 | 00102810 0010cee0 0020c760 | todo |  |
+| 2177 | 0x20e050 | FUN_0020e050 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2178 | 0x20e140 | FUN_0020e140 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2179 | 0x20e820 | FUN_0020e820 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2180 | 0x303a30 | FUN_00303a30 | 240 | rest | calls3,fpu | fptodp math_fabsf 00314430 | todo |  |
+| 2181 | 0x30a910 | FUN_0030a910 | 240 | rest | calls4 | 00309ec0 0030a190 0030a2b0 0030a3f0 | todo |  |
+| 2182 | 0x323890 | FUN_00323890 | 240 | rest | calls5,rodata1 | task_create 00321fe0 00322ae0 00323540 00327ca0 | todo |  |
+| 2183 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | todo |  |
+| 2184 | 0x32ace0 | FUN_0032ace0 | 240 | rest | calls1 | 001559f0 | todo |  |
+| 2185 | 0x32ba40 | FUN_0032ba40 | 240 | rest | calls2 | math_compareOp 0032a850 | todo |  |
+| 2186 | 0x3365e0 | FUN_003365e0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
+| 2187 | 0x3366d0 | FUN_003366d0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
+| 2188 | 0x33a9b0 | FUN_0033a9b0 | 240 | rest | calls1 | 00189e50 | todo |  |
+| 2189 | 0x33dfc0 | FUN_0033dfc0 | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | todo |  |
+| 2190 | 0x342680 | FUN_00342680 | 240 | rest | calls7,rodata1 | task_initPool task_create 00156280 001a4b00 00301ae0 0032c7d | todo |  |
+| 2191 | 0x346f20 | FUN_00346f20 | 240 | rest | calls6,rodata1 | 002099d0 0020f2a8 0020f2d8 00345d70 00346c60 00346f20 | todo |  |
+| 2192 | 0x347550 | FUN_00347550 | 240 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | todo |  |
+| 2193 | 0x3476e0 | FUN_003476e0 | 240 | rest | calls1,rodata1 | 0020da70 | todo |  |
+| 2194 | 0x348250 | FUN_00348250 | 240 | rest | calls6 | 00127120 001272d8 00129f70 0020d6c0 0020fe58 00347260 | todo |  |
+| 2195 | 0x3486d0 | FUN_003486d0 | 240 | rest | calls5,rodata1 | 001272d8 00129f70 002099d0 0020fe58 00347260 | todo |  |
+| 2196 | 0x351420 | FUN_00351420 | 240 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |
+| 2197 | 0x3581e0 | FUN_003581e0 | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce 00342940 | todo |  |
+| 2198 | 0x13db70 | FUN_0013db70 | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | todo |  |
+| 2199 | 0x13e340 | FUN_0013e340 | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | todo |  |
+| 2200 | 0x13ee70 | FUN_0013ee70 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2201 | 0x148790 | FUN_00148790 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2202 | 0x148890 | FUN_00148890 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2203 | 0x148a60 | FUN_00148a60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
+| 2204 | 0x148b60 | FUN_00148b60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
+| 2205 | 0x14b090 | FUN_0014b090 | 256 | rest | calls2,rodata3 | 001284a8 0014adf0 | todo |  |
+| 2206 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2207 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | todo |  |
+| 2208 | 0x154700 | FUN_00154700 | 256 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
+| 2209 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | todo |  |
+| 2210 | 0x155ca0 | FUN_00155ca0 | 256 | rest | calls3 | 00156040 00156140 001a0560 | todo |  |
+| 2211 | 0x156990 | FUN_00156990 | 256 | rest | calls3 | 001527b0 00156450 gfx_setFadeColors | todo |  |
+| 2212 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
+| 2213 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | todo |  |
+| 2214 | 0x16a950 | FUN_0016a950 | 256 | rest | calls1,rodata1 | task_create | todo |  |
+| 2215 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2216 | 0x1739c0 | FUN_001739c0 | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | todo |  |
+| 2217 | 0x1754e0 | FUN_001754e0 | 256 | rest | calls2,fpu | 001788c0 001a0b80 | todo |  |
+| 2218 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | todo |  |
+| 2219 | 0x19acb0 | FUN_0019acb0 | 256 | rest | calls4 | slots32_release 0019f300 0019f540 pool_freeBlockCoalesce | todo |  |
+| 2220 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | todo |  |
+| 2221 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | todo |  |
+| 2222 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | todo |  |
+| 2223 | 0x2fef50 | FUN_002fef50 | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | todo |  |
+| 2224 | 0x2ff940 | FUN_002ff940 | 256 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fdff0 002fe0d0 002fe270 | todo |  |
+| 2225 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | todo |  |
+| 2226 | 0x328600 | FUN_00328600 | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | todo |  |
+| 2227 | 0x32bf10 | FUN_0032bf10 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2228 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2229 | 0x32c1e0 | FUN_0032c1e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
+| 2230 | 0x32c2e0 | FUN_0032c2e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
+| 2231 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
+| 2232 | 0x33a290 | FUN_0033a290 | 256 | rest | calls15 | slots_resetGlobals slots_releaseAll task_initPool 00156350 0 | todo |  |
+| 2233 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | todo |  |
+| 2234 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | todo |  |
+| 2235 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | todo |  |
+| 2236 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | todo |  |
+| 2237 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
+| 2238 | 0x3507e0 | FUN_003507e0 | 256 | rest | calls5,rodata1 | 0010f948 00129f70 00156350 002099d0 00347260 | todo |  |
+| 2239 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | todo |  |
+| 2240 | 0x357dc0 | FUN_00357dc0 | 256 | rest | calls1 | 003114d0 | todo |  |
+| 2241 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2242 | 0x13f8a0 | FUN_0013f8a0 | 272 | rest | calls2 | 0013d510 0013f6e0 | todo |  |
+| 2243 | 0x143740 | FUN_00143740 | 272 | rest | calls1,fpu | 00189f60 | todo |  |
+| 2244 | 0x162c20 | FUN_00162c20 | 272 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
+| 2245 | 0x163940 | FUN_00163940 | 272 | rest | calls6 | 00149df0 scene_change 001635f0 0016af30 00189fe0 0018b4f0 | todo |  |
+| 2246 | 0x166560 | FUN_00166560 | 272 | rest | calls4 | 00164c60 001667f0 00166ba0 0018ade0 | todo |  |
+| 2247 | 0x16cda0 | FUN_0016cda0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2248 | 0x16ceb0 | FUN_0016ceb0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2249 | 0x16d0e0 | FUN_0016d0e0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2250 | 0x16d670 | FUN_0016d670 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2251 | 0x16d780 | FUN_0016d780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2252 | 0x16d9b0 | FUN_0016d9b0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2253 | 0x16eaf0 | FUN_0016eaf0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2254 | 0x16f9b0 | FUN_0016f9b0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2255 | 0x16ff20 | FUN_0016ff20 | 272 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 2256 | 0x170480 | FUN_00170480 | 272 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 2257 | 0x170780 | FUN_00170780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2258 | 0x176ae0 | FUN_00176ae0 | 272 | rest | calls2 | 0019f5a0 001a5270 | todo |  |
+| 2259 | 0x17b180 | FUN_0017b180 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
+| 2260 | 0x17b3d0 | FUN_0017b3d0 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
+| 2261 | 0x197be0 | FUN_00197be0 | 272 | rest | calls2 | 00197cf0 00197e00 | todo |  |
+| 2262 | 0x197cf0 | FUN_00197cf0 | 272 | rest | calls1 | 0018d800 | todo |  |
+| 2263 | 0x19bf50 | FUN_0019bf50 | 272 | rest | calls5 | 00197ff0 00198080 00198140 00199510 pool_freeBlockCoalesce | todo |  |
+| 2264 | 0x1a0f90 | FUN_001a0f90 | 272 | rest | calls5 | 00100cd8 00101150 001020a0 00102280 0010cee0 | todo |  |
+| 2265 | 0x2066a0 | FUN_002066a0 | 272 | rest | calls5 | 00204440 00204480 00204b00 00204b10 00204be0 | todo |  |
+| 2266 | 0x208290 | FUN_00208290 | 272 | rest | calls6,rodata3 | task_initPool task_create 00156380 001a4610 001a4950 002083a | todo |  |
+| 2267 | 0x208660 | FUN_00208660 | 272 | rest | calls5,rodata4 | task_create 00156380 00203940 00203ea0 002041a0 | todo |  |
+| 2268 | 0x20a220 | FUN_0020a220 | 272 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
+| 2269 | 0x20b7d0 | FUN_0020b7d0 | 272 | rest | calls1 | 0020a6f0 | todo |  |
+| 2270 | 0x20c440 | FUN_0020c440 | 272 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
+| 2271 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2272 | 0x30a510 | FUN_0030a510 | 272 | rest | calls1 | 0030a510 | todo |  |
+| 2273 | 0x30a620 | FUN_0030a620 | 272 | rest | calls2 | 0030a510 0030a620 | todo |  |
+| 2274 | 0x312490 | FUN_00312490 | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | todo |  |
+| 2275 | 0x31f1f0 | FUN_0031f1f0 | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 task_initPool 00156350 0 | todo |  |
+| 2276 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
+| 2277 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
+| 2278 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | todo |  |
+| 2279 | 0x339930 | FUN_00339930 | 272 | rest | calls1 | 0033ba10 | todo |  |
+| 2280 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 00156350 001a48c0 002099d0 task_setOrCreate 003430a | todo |  |
+| 2281 | 0x347ea0 | FUN_00347ea0 | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 001a3420 002099d0 0020fe58 003472 | todo |  |
+| 2282 | 0x349280 | FUN_00349280 | 272 | rest | calls4 | 0014e3f0 001a3420 00342af0 00343580 | todo |  |
+| 2283 | 0x34b420 | FUN_0034b420 | 272 | rest | calls4 | 0014e3f0 001a3420 00342af0 00343580 | todo |  |
+| 2284 | 0x350250 | FUN_00350250 | 272 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
+| 2285 | 0x3515d0 | s_3515d0 | 272 | rest | calls3 | 002099d0 00350d80 00351510 | todo |  |
+| 2286 | 0x355c40 | FUN_00355c40 | 272 | rest | calls1 | 0018a040 | todo |  |
+| 2287 | 0x358030 | FUN_00358030 | 272 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | todo |  |
+| 2288 | 0x13cfa0 | FUN_0013cfa0 | 288 | rest | calls2 | 0013e7f0 00140740 | todo |  |
+| 2289 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | 00189f60 | todo |  |
+| 2290 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | 00189f60 | todo |  |
+| 2291 | 0x166c40 | FUN_00166c40 | 288 | rest | calls3 | 00171ab0 00171ff0 001735d0 | todo |  |
+| 2292 | 0x16cfc0 | FUN_0016cfc0 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
+| 2293 | 0x16d1f0 | FUN_0016d1f0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2294 | 0x16d310 | FUN_0016d310 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2295 | 0x16d430 | FUN_0016d430 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
+| 2296 | 0x16d550 | FUN_0016d550 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2297 | 0x16d890 | FUN_0016d890 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
+| 2298 | 0x16dac0 | FUN_0016dac0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2299 | 0x16dbe0 | FUN_0016dbe0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2300 | 0x16dd00 | FUN_0016dd00 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
+| 2301 | 0x16de20 | FUN_0016de20 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2302 | 0x16efa0 | FUN_0016efa0 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2303 | 0x16fc90 | FUN_0016fc90 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2304 | 0x170030 | FUN_00170030 | 288 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 2305 | 0x170230 | FUN_00170230 | 288 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 2306 | 0x177cc0 | FUN_00177cc0 | 288 | rest | calls2 | 0019f350 0019f360 | todo |  |
+| 2307 | 0x186450 | FUN_00186450 | 288 | rest | calls7 | 00149df0 001601a0 0016abf0 00181ac0 00185fb0 00186e70 00189f | todo |  |
+| 2308 | 0x18a7a0 | FUN_0018a7a0 | 288 | rest | calls1 | 0018a630 | todo |  |
+| 2309 | 0x194ae0 | FUN_00194ae0 | 288 | rest | calls2 | 00194c00 001970d0 | todo |  |
+| 2310 | 0x1a2d00 | FUN_001a2d00 | 288 | rest | calls1 | 001a21d0 | todo |  |
+| 2311 | 0x1a4c80 | FUN_001a4c80 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
+| 2312 | 0x1a5270 | FUN_001a5270 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
+| 2313 | 0x209b70 | FUN_00209b70 | 288 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
+| 2314 | 0x30a190 | FUN_0030a190 | 288 | rest | calls6 | 00102810 00103418 0010cee0 00309770 00309ca0 00309dc0 | todo |  |
+| 2315 | 0x30a3f0 | FUN_0030a3f0 | 288 | rest | calls6 | 00102810 00103418 0010cee0 00309770 00309ca0 00309e20 | todo |  |
+| 2316 | 0x311ae0 | FUN_00311ae0 | 288 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
+| 2317 | 0x336af0 | FUN_00336af0 | 288 | rest | calls1 | 0014e3f0 | todo |  |
+| 2318 | 0x345570 | FUN_00345570 | 288 | rest | calls4,rodata1 | 00127120 00129e28 00156350 002099d0 | todo |  |
+| 2319 | 0x345850 | D_345850 | 288 | rest | calls8 | 0011ed18 0011ee38 0014e3f0 00156350 001a3420 001a48c0 002099 | todo |  |
+| 2320 | 0x345e50 | FUN_00345e50 | 288 | rest | calls8 | 001a39a0 002215d8 00221af0 00224ae8 00345d70 00345db0 00345d | todo |  |
+| 2321 | 0x34af70 | FUN_0034af70 | 288 | rest | calls5 | 00127120 0014e3f0 001a3420 002099d0 task_setOrCreate | todo |  |
+| 2322 | 0x3505c0 | FUN_003505c0 | 288 | rest | calls13 | 001272d8 slots_resetGlobals slots_releaseAll task_initPool 0 | todo |  |
+| 2323 | 0x352dc0 | FUN_00352dc0 | 288 | rest | calls4,rodata4 | 00155ca0 00302ae0 00302b40 00302c50 | todo |  |
+| 2324 | 0x3579c0 | FUN_003579c0 | 288 | rest | calls3 | obj_dispatchFlagHandlers 0018a040 00354160 | todo |  |
+| 2325 | 0x137fc0 | FUN_00137fc0 | 304 | rest | calls1 | 00323890 | todo |  |
+| 2326 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | todo |  |
+| 2327 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | todo |  |
+| 2328 | 0x144f10 | FUN_00144f10 | 304 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2329 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | todo |  |
+| 2330 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | todo |  |
+| 2331 | 0x163a50 | FUN_00163a50 | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | todo |  |
+| 2332 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
+| 2333 | 0x16ec00 | FUN_0016ec00 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
+| 2334 | 0x16f3d0 | FUN_0016f3d0 | 304 | rest | calls6 | 00141b90 0015d790 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2335 | 0x16f500 | FUN_0016f500 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2336 | 0x16fac0 | FUN_0016fac0 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2337 | 0x170350 | FUN_00170350 | 304 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 2338 | 0x170650 | FUN_00170650 | 304 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
+| 2339 | 0x1860f0 | FUN_001860f0 | 304 | rest | calls8 | 0016abf0 00185fb0 00186e70 00189f20 0018ade0 0018afa0 side_g | todo |  |
+| 2340 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | todo |  |
+| 2341 | 0x18a8c0 | FUN_0018a8c0 | 304 | rest | calls1 | 0018a630 | todo |  |
+| 2342 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | todo |  |
+| 2343 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | todo |  |
+| 2344 | 0x18f2b0 | FUN_0018f2b0 | 304 | rest | calls2 | 0018f420 slots32_release | todo |  |
+| 2345 | 0x1a4610 | FUN_001a4610 | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | todo |  |
+| 2346 | 0x204890 | FUN_00204890 | 304 | rest | calls2 | 00204480 00204510 | todo |  |
+| 2347 | 0x300270 | FUN_00300270 | 304 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe1b0 | todo |  |
+| 2348 | 0x3020a0 | FUN_003020a0 | 304 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
+| 2349 | 0x3076d0 | FUN_003076d0 | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 00307390 00307610 003076 | todo |  |
+| 2350 | 0x308270 | FUN_00308270 | 304 | rest | calls1 | 001272d8 | todo |  |
+| 2351 | 0x30a7e0 | FUN_0030a7e0 | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | todo |  |
+| 2352 | 0x30d500 | FUN_0030d500 | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | todo |  |
+| 2353 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | todo |  |
+| 2354 | 0x328920 | FUN_00328920 | 304 | rest | calls1,fpu | 00328240 | todo |  |
+| 2355 | 0x32aff0 | FUN_0032aff0 | 304 | rest | calls1 | 0032a850 | todo |  |
+| 2356 | 0x32b290 | FUN_0032b290 | 304 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2357 | 0x347260 | FUN_00347260 | 304 | rest | calls7,rodata1 | 001272d8 00129f70 00156350 0020fe58 002110c0 0021e2a8 003472 | todo |  |
+| 2358 | 0x348830 | FUN_00348830 | 304 | rest | calls4 | 00129f70 task_setOrCreate clearBuf_1de4380 00343460 | todo |  |
+| 2359 | 0x355ed0 | FUN_00355ed0 | 304 | rest | calls1 | 0018a040 | todo |  |
+| 2360 | 0x356a50 | FUN_00356a50 | 304 | rest | calls1,fpu | 003114d0 | todo |  |
+| 2361 | 0x13b5e0 | FUN_0013b5e0 | 320 | rest | calls6 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | todo |  |
+| 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | todo |  |
+| 2363 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | todo |  |
+| 2364 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | todo |  |
+| 2365 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2366 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2367 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2368 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2369 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2370 | 0x176760 | FUN_00176760 | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | todo |  |
+| 2371 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | todo |  |
+| 2372 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | todo |  |
+| 2373 | 0x1a1ab0 | FUN_001a1ab0 | 320 | rest | calls2 | 001a1bf0 001a2ca0 | todo |  |
+| 2374 | 0x2049c0 | FUN_002049c0 | 320 | rest | calls1 | 00204b00 | todo |  |
+| 2375 | 0x204be0 | FUN_00204be0 | 320 | rest | calls3 | 0012a0f8 00204480 002049c0 | todo |  |
+| 2376 | 0x205510 | FUN_00205510 | 320 | rest | calls4 | 00203960 00203ba0 00205250 00342b80 | todo |  |
+| 2377 | 0x2fde60 | FUN_002fde60 | 320 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
+| 2378 | 0x301890 | FUN_00301890 | 320 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
+| 2379 | 0x307870 | FUN_00307870 | 320 | rest | calls12,rodata1 | 00101058 001010b8 00101150 00102ab0 0010cee0 001284a8 001a1d | todo |  |
+| 2380 | 0x30a2b0 | FUN_0030a2b0 | 320 | rest | calls7 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309e | todo |  |
+| 2381 | 0x30aa00 | FUN_0030aa00 | 320 | rest | calls5 | 0030a620 clearTable_1d34520 0030a780 0030a7e0 0030a910 | todo |  |
+| 2382 | 0x31ef60 | FUN_0031ef60 | 320 | rest | calls2 | 0012e610 0031ea20 | todo |  |
+| 2383 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | todo |  |
+| 2384 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | todo |  |
+| 2385 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | todo |  |
+| 2386 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
+| 2387 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | todo |  |
+| 2388 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | todo |  |
+| 2389 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | todo |  |
+| 2390 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | todo |  |
+| 2391 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | todo |  |
+| 2392 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | todo |  |
+| 2393 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2394 | 0x156a90 | FUN_00156a90 | 336 | rest | calls4 | 0018ade0 side_setH12 0018ae50 0018aea0 | todo |  |
+| 2395 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | todo |  |
+| 2396 | 0x1586b0 | FUN_001586b0 | 336 | rest | calls4 | 0014e3f0 00164b80 00189fe0 0018a010 | todo |  |
+| 2397 | 0x1637f0 | FUN_001637f0 | 336 | rest | calls9 | 001421f0 00149df0 scene_change 001635f0 00163630 0016af30 00 | todo |  |
+| 2398 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | todo |  |
+| 2399 | 0x1692f0 | FUN_001692f0 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2400 | 0x169440 | FUN_00169440 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2401 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2402 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2403 | 0x173650 | FUN_00173650 | 336 | rest | calls1 | 001717c0 | todo |  |
+| 2404 | 0x184da0 | FUN_00184da0 | 336 | rest | calls2 | 0018ade0 side_setH12 | todo |  |
+| 2405 | 0x187e30 | FUN_00187e30 | 336 | rest | calls1 | versus_clampedDiff | todo |  |
+| 2406 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | todo |  |
+| 2407 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | todo |  |
+| 2408 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2409 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
+| 2410 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | todo |  |
+| 2411 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | todo |  |
+| 2412 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp 00122918 001229d8 dpdiv dptofp | todo |  |
+| 2413 | 0x3066e0 | FUN_003066e0 | 336 | rest | calls7,rodata1 | 0014e3f0 001a3420 00302ea0 003059e0 00336a10 003397f0 00339f | todo |  |
+| 2414 | 0x309770 | FUN_00309770 | 336 | rest | calls3 | 00101150 001017f0 0010cee0 | todo |  |
+| 2415 | 0x31f0a0 | FUN_0031f0a0 | 336 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
+| 2416 | 0x31f4c0 | FUN_0031f4c0 | 336 | rest | calls2,fpu | 00303480 00303600 | todo |  |
+| 2417 | 0x31f9f0 | FUN_0031f9f0 | 336 | rest | calls1 | side_getMemberField10 | todo |  |
+| 2418 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2419 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create 00155ca0 scene_chang | todo |  |
+| 2420 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | todo |  |
+| 2421 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | todo |  |
+| 2422 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | todo |  |
+| 2423 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | todo |  |
+| 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | todo |  |
+| 2425 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2426 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2427 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | todo |  |
+| 2428 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | todo |  |
+| 2429 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | todo |  |
+| 2430 | 0x16a750 | FUN_0016a750 | 352 | rest | calls2,fpu | 003128d0 00312900 | todo |  |
+| 2431 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | todo |  |
+| 2432 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | todo |  |
+| 2433 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | todo |  |
+| 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | todo |  |
+| 2435 | 0x18e020 | FUN_0018e020 | 352 | rest | calls1,rodata1 | 0018de30 | todo |  |
+| 2436 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | todo |  |
+| 2437 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | todo |  |
+| 2438 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | todo |  |
+| 2439 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
+| 2440 | 0x2ff050 | FUN_002ff050 | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | todo |  |
+| 2441 | 0x2fff90 | FUN_002fff90 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | todo |  |
+| 2442 | 0x300490 | FUN_00300490 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | todo |  |
+| 2443 | 0x3090f0 | FUN_003090f0 | 352 | rest | calls1 | 003087c0 | todo |  |
+| 2444 | 0x3098c0 | FUN_003098c0 | 352 | rest | calls3 | 00101150 001017f0 0010cee0 | todo |  |
+| 2445 | 0x32ca40 | FUN_0032ca40 | 352 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 heap_allocFirstFit64 | todo |  |
+| 2446 | 0x334170 | FUN_00334170 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
+| 2447 | 0x334e00 | FUN_00334e00 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
+| 2448 | 0x3363a0 | FUN_003363a0 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
+| 2449 | 0x339d30 | FUN_00339d30 | 352 | rest | calls2,rodata4 | 00302ae0 003396f0 | todo |  |
+| 2450 | 0x13b720 | FUN_0013b720 | 368 | rest | calls6,rodata1 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | todo |  |
+| 2451 | 0x140dd0 | FUN_00140dd0 | 368 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | todo |  |
+| 2452 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | todo |  |
+| 2453 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | todo |  |
+| 2454 | 0x146130 | FUN_00146130 | 368 | rest | calls2,fpu | 00142270 00142d80 | todo |  |
+| 2455 | 0x1462a0 | FUN_001462a0 | 368 | rest | calls2,fpu | 00142d80 0018a010 | todo |  |
+| 2456 | 0x148170 | FUN_00148170 | 368 | rest | calls2 | 00143850 math_compareOp | todo |  |
+| 2457 | 0x14b730 | FUN_0014b730 | 368 | rest | calls3,rodata3 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2458 | 0x166eb0 | FUN_00166eb0 | 368 | rest | calls1 | 00171b30 | todo |  |
+| 2459 | 0x1690a0 | FUN_001690a0 | 368 | rest | calls7 | 00168420 001684e0 00168ce0 0016a000 00171ab0 001886c0 0018cc | todo |  |
+| 2460 | 0x1696e0 | FUN_001696e0 | 368 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2461 | 0x16b760 | FUN_0016b760 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2462 | 0x16e350 | FUN_0016e350 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2463 | 0x16e840 | FUN_0016e840 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2464 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2465 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
+| 2466 | 0x17d950 | FUN_0017d950 | 368 | rest | calls1 | scene_change | todo |  |
+| 2467 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | todo |  |
+| 2468 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | todo |  |
+| 2469 | 0x2ffd60 | FUN_002ffd60 | 368 | rest | calls9,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe060 002fe0d0 002fe2 | todo |  |
+| 2470 | 0x3212a0 | FUN_003212a0 | 368 | rest | calls5,rodata1 | 0012ec30 0014b540 0014b730 00163100 0018e810 | todo |  |
+| 2471 | 0x3480e0 | FUN_003480e0 | 368 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 00343700 | todo |  |
+| 2472 | 0x349a30 | FUN_00349a30 | 368 | rest | calls6,rodata1 | 0014e3f0 001a3420 002099d0 00342a40 00343580 00343700 | todo |  |
+| 2473 | 0x349d80 | FUN_00349d80 | 368 | rest | calls8 | 0014e3f0 001a3420 001a48c0 002099d0 task_setOrCreate 0034370 | todo |  |
+| 2474 | 0x351a40 | FUN_00351a40 | 368 | rest | calls9,rodata5 | 0010f948 001a48a0 002099d0 0020d6c0 0020d850 002ec430 002edb | todo |  |
+| 2475 | 0x356ec0 | FUN_00356ec0 | 368 | rest | calls3 | array_setS16 0018a040 003114d0 | todo |  |
+| 2476 | 0x13b460 | FUN_0013b460 | 384 | rest | calls6,fpu | 00131e40 0014b240 0018a1c0 rand_unitFloat 00311270 00321410 | todo |  |
+| 2477 | 0x13d150 | FUN_0013d150 | 384 | rest | calls6,rodata1 | 0013d2d0 0013d360 0013db70 0013de30 0013e1d0 0013faf0 | todo |  |
+| 2478 | 0x140f50 | FUN_00140f50 | 384 | rest | calls4,rodata1 | 0013cc90 0013cd10 0013d4c0 0013e750 | todo |  |
+| 2479 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | 00189f60 003046e0 | todo |  |
+| 2480 | 0x149020 | FUN_00149020 | 384 | rest | calls2,fpu | 00142270 00162fc0 | todo |  |
+| 2481 | 0x158e30 | FUN_00158e30 | 384 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2482 | 0x162de0 | FUN_00162de0 | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | todo |  |
+| 2483 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | todo |  |
+| 2484 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | todo |  |
+| 2485 | 0x3000f0 | FUN_003000f0 | 384 | rest | calls7,rodata3 | 0011ed18 0011ee38 0011f028 001284a8 002099d0 002fe1b0 002fe2 | todo |  |
+| 2486 | 0x300f90 | FUN_00300f90 | 384 | rest | calls6 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 | todo |  |
+| 2487 | 0x32c490 | FUN_0032c490 | 384 | rest | calls2 | 0018a040 0032a850 | todo |  |
+| 2488 | 0x32cc50 | FUN_0032cc50 | 384 | rest | calls8,rodata1 | 0011b970 0011c3a8 0011c658 001284a8 scene_change 001a4270 he | todo |  |
+| 2489 | 0x332800 | FUN_00332800 | 384 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo | size was 164: 0x3328A4 is a Ghidra false start (config/false_starts.tsv), the function runs to 0x332974; no stub to INCLUDE_ASM; proven byte-identical as pure asm |
+| 2490 | 0x333180 | FUN_00333180 | 384 | rest | calls3 | 00155ca0 00302c50 00302ea0 | todo |  |
+| 2491 | 0x349ba0 | FUN_00349ba0 | 384 | rest | calls4,rodata2 | 0014e3f0 001a3420 002099d0 00343580 | todo |  |
+| 2492 | 0x34a590 | FUN_0034a590 | 384 | rest | calls1 | 003429b0 | todo |  |
+| 2493 | 0x355d50 | FUN_00355d50 | 384 | rest | calls1 | 0018a040 | todo |  |
+| 2494 | 0x13bcf0 | FUN_0013bcf0 | 400 | rest | calls6 | 0013c670 0013c6f0 0013c750 0013c870 0013cfa0 0018a010 | todo |  |
+| 2495 | 0x143fe0 | FUN_00143fe0 | 400 | rest | calls1,fpu | 00142270 | todo |  |
+| 2496 | 0x144170 | FUN_00144170 | 400 | rest | calls1,fpu | 0018a010 | todo |  |
+| 2497 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | todo |  |
+| 2498 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | todo |  |
+| 2499 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2500 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 heap_allocFirstFit64 003225e0 0032c890 003 | todo |  |
+| 2501 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
+| 2502 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 0018da90 00305010 | todo |  |
+| 2503 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | todo |  |
+| 2504 | 0x16aa50 | FUN_0016aa50 | 400 | rest | calls3,fpu | 00155ca0 00178990 00312b40 | todo |  |
+| 2505 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
+| 2506 | 0x178730 | FUN_00178730 | 400 | rest | calls2,fpu | 0031a9d0 0031d590 | todo |  |
+| 2507 | 0x17e540 | FUN_0017e540 | 400 | rest | calls3 | 00171ab0 00171b30 0017d830 | todo |  |
+| 2508 | 0x182840 | FUN_00182840 | 400 | rest | calls5 | 00141a70 0017e980 00182330 00189e50 0018b5a0 | todo |  |
+| 2509 | 0x186e70 | FUN_00186e70 | 400 | rest | calls6 | 0014a8f0 counters_clear 00187000 00187030 001879a0 0018b4f0 | todo |  |
+| 2510 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | todo |  |
+| 2511 | 0x193ac0 | FUN_00193ac0 | 400 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2512 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | todo |  |
+| 2513 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
+| 2514 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | todo |  |
+| 2515 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | todo |  |
+| 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | todo |  |
+| 2517 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | todo |  |
+| 2518 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | todo |  |
+| 2519 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | todo |  |
+| 2520 | 0x32bbd0 | FUN_0032bbd0 | 400 | rest | calls2,fpu | 0019f230 0032aa30 | todo |  |
+| 2521 | 0x348960 | FUN_00348960 | 400 | rest | calls4,rodata2 | 0014e3f0 001a3420 00342a40 00343580 | todo |  |
+| 2522 | 0x348bb0 | FUN_00348bb0 | 400 | rest | calls6,rodata24 | 0020a460 0020e310 0020e4c0 0020e790 0020e800 0020e910 | todo |  |
+| 2523 | 0x34b530 | FUN_0034b530 | 400 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | todo |  |
+| 2524 | 0x34f3d0 | FUN_0034f3d0 | 400 | rest | calls4 | 002099d0 0020d6c0 clearBuf_1de4380 0034a4e0 | todo |  |
+| 2525 | 0x354ba0 | FUN_00354ba0 | 400 | rest | calls1 | 00354160 | todo |  |
+| 2526 | 0x356460 | FUN_00356460 | 400 | rest | calls1 | 003114d0 | todo |  |
+| 2527 | 0x3568c0 | FUN_003568c0 | 400 | rest | calls1 | 003114d0 | todo |  |
+| 2528 | 0x140750 | FUN_00140750 | 416 | rest | calls2,rodata1 | 0016a220 00171ab0 | todo |  |
+| 2529 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 0015ee10 0015eef0 0015ef80 001614a0 00161a | todo |  |
+| 2530 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2531 | 0x15cf70 | FUN_0015cf70 | 416 | rest | calls9,fpu | 00155ca0 0015cbe0 0015d110 0019f2d0 0019f2e0 0019f2f0 0019f4 | todo |  |
+| 2532 | 0x17fed0 | FUN_0017fed0 | 416 | rest | calls7 | 0018a010 0018ade0 side_setH12 0018ae50 0018aea0 0018d800 003 | todo |  |
+| 2533 | 0x186ba0 | FUN_00186ba0 | 416 | rest | calls9 | 00149df0 001681e0 0016abf0 00181ac0 00185fb0 00186e70 00189f | todo |  |
+| 2534 | 0x1897f0 | FUN_001897f0 | 416 | rest | calls2,rodata1 | array_setS16 001899a0 | todo |  |
+| 2535 | 0x18f5f0 | FUN_0018f5f0 | 416 | rest | calls6 | 0018f460 00197ff0 003036a0 003036d0 003221b0 0032c8b0 | todo |  |
+| 2536 | 0x1a2f50 | FUN_001a2f50 | 416 | rest | calls1 | 0011da08 | todo |  |
+| 2537 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | todo |  |
+| 2538 | 0x1a4f20 | FUN_001a4f20 | 416 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
+| 2539 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | todo |  |
+| 2540 | 0x2ff230 | FUN_002ff230 | 416 | rest | calls5 | 0011ed18 0011ee38 002099d0 002fe0d0 002fe270 | todo |  |
+| 2541 | 0x328f50 | FUN_00328f50 | 416 | rest | calls12 | 0014bc30 scene_change 0018e750 0018f420 0018f460 0018f4b0 00 | todo |  |
+| 2542 | 0x340e10 | FUN_00340e10 | 416 | rest | calls8 | 00301600 00301ae0 00302ae0 00302e50 00302ea0 0032fd40 003417 | todo |  |
+| 2543 | 0x3414a0 | FUN_003414a0 | 416 | rest | calls1,fpu | 003411b0 | parked | parked after batch 20261101-203811 / batch note: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) |
+| 2544 | 0x3470c0 | FUN_003470c0 | 416 | rest | calls2 | 002099d0 00346c60 | todo |  |
+| 2545 | 0x3483b0 | FUN_003483b0 | 416 | rest | calls6,rodata14 | 0020a460 0020a660 0020db00 0020df80 0020e310 0020e910 | todo |  |
+| 2546 | 0x353500 | FUN_00353500 | 416 | rest | calls1,rodata1 | 00352210 | todo |  |
+| 2547 | 0x3571f0 | FUN_003571f0 | 416 | rest | calls3 | obj_dispatchFlagHandlers 0018a040 00354160 | todo |  |
+| 2548 | 0x13e9a0 | FUN_0013e9a0 | 432 | rest | calls1 | 0018a010 | todo |  |
+| 2549 | 0x13ef70 | FUN_0013ef70 | 432 | rest | calls2,rodata1 | 0018a010 0018a210 | todo |  |
+| 2550 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | todo |  |
+| 2551 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | todo |  |
+| 2552 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | todo |  |
+| 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | todo |  |
+| 2554 | 0x167c40 | FUN_00167c40 | 432 | rest | calls2,fpu | math_fabsf 0018a010 | todo |  |
+| 2555 | 0x16f800 | FUN_0016f800 | 432 | rest | calls6 | 00141b90 0016b500 0017ec50 00189760 00189e50 0031f460 | todo |  |
+| 2556 | 0x1775a0 | FUN_001775a0 | 432 | rest | calls2 | 00198390 001985d0 | todo |  |
+| 2557 | 0x17fc20 | FUN_0017fc20 | 432 | rest | calls5 | 0014e3f0 00162fc0 0016abf0 00189f20 0018a250 | todo |  |
+| 2558 | 0x1857c0 | FUN_001857c0 | 432 | rest | calls2 | 00185970 001859c0 | todo |  |
+| 2559 | 0x197290 | FUN_00197290 | 432 | rest | calls3 | 00197230 00197440 001978b0 | todo |  |
+| 2560 | 0x1a54f0 | FUN_001a54f0 | 432 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
+| 2561 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | todo |  |
+| 2562 | 0x311f50 | FUN_00311f50 | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | todo |  |
+| 2563 | 0x32a880 | FUN_0032a880 | 432 | rest | calls5 | 00153420 00155ca0 001a0560 0032a7c0 0032a810 | todo |  |
+| 2564 | 0x3404d0 | FUN_003404d0 | 432 | rest | calls1 | 00302ae0 | todo |  |
+| 2565 | 0x34aa00 | FUN_0034aa00 | 432 | rest | calls4 | 002099d0 0020d6c0 0034a4e0 0034a7d0 | todo |  |
+| 2566 | 0x34b6c0 | FUN_0034b6c0 | 432 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | todo |  |
+| 2567 | 0x350940 | FUN_00350940 | 432 | rest | calls10,rodata2 | 0010f948 0012a0f8 00156350 002099d0 00221a58 002245e8 002ebe | todo |  |
+| 2568 | 0x352f40 | FUN_00352f40 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
+| 2569 | 0x3530f0 | FUN_003530f0 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
+| 2570 | 0x357420 | FUN_00357420 | 432 | rest | calls1 | 0018a040 | todo |  |
+| 2571 | 0x13eb50 | FUN_0013eb50 | 448 | rest | calls1,rodata1 | 0018a010 | todo |  |
+| 2572 | 0x13f6e0 | FUN_0013f6e0 | 448 | rest | calls3,rodata1 | 0013d4c0 0013d510 0013f600 | todo |  |
+| 2573 | 0x140580 | FUN_00140580 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
+| 2574 | 0x1408f0 | FUN_001408f0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
+| 2575 | 0x147220 | FUN_00147220 | 448 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
+| 2576 | 0x159190 | FUN_00159190 | 448 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2577 | 0x163630 | FUN_00163630 | 448 | rest | calls9 | 0016abf0 0016af30 0016b220 0017fe30 00180070 001800f0 001801 | todo |  |
+| 2578 | 0x16e550 | FUN_0016e550 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
+| 2579 | 0x180c40 | FUN_00180c40 | 448 | rest | calls1 | 00180ba0 | todo |  |
+| 2580 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | todo |  |
+| 2581 | 0x2fec50 | FUN_002fec50 | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | todo |  |
+| 2582 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | todo |  |
+| 2583 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | todo |  |
+| 2584 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
+| 2585 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
+| 2586 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | todo |  |
+| 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | todo |  |
+| 2588 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | todo |  |
+| 2589 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | todo |  |
+| 2590 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | todo |  |
+| 2591 | 0x357030 | FUN_00357030 | 448 | rest | calls1 | 0018a040 | todo |  |
+| 2592 | 0x140c00 | FUN_00140c00 | 464 | rest | calls5 | 0016a050 0016a220 0016a650 00171ab0 0018dc80 | todo |  |
+| 2593 | 0x141340 | FUN_00141340 | 464 | rest | calls4 | 0013e750 0013e850 0013f8a0 0013f9b0 | todo |  |
+| 2594 | 0x142bb0 | FUN_00142bb0 | 464 | rest | calls2,fpu | 001427d0 floatToFixed16 | todo |  |
+| 2595 | 0x14b8a0 | FUN_0014b8a0 | 464 | rest | calls4,rodata3 | 001284a8 0014acb0 0014ad20 001b04a0 | todo |  |
+| 2596 | 0x169cd0 | FUN_00169cd0 | 464 | rest | calls6 | 00166c40 0016abf0 00171810 00171ab0 00171ff0 0017ea30 | todo |  |
+| 2597 | 0x16a050 | FUN_0016a050 | 464 | rest | calls4,fpu | 00165f70 0016a220 0016a310 rand_unitFloat | todo |  |
+| 2598 | 0x16f630 | FUN_0016f630 | 464 | rest | calls6 | 00141b90 0015d980 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2599 | 0x1711b0 | FUN_001711b0 | 464 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2600 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | todo |  |
+| 2601 | 0x31fb80 | FUN_0031fb80 | 464 | rest | calls1 | side_getMemberField10 | todo |  |
+| 2602 | 0x3206d0 | FUN_003206d0 | 464 | rest | calls9,rodata1 | 0018f460 0018f5a0 00197ff0 003036a0 003036d0 003221b0 0032c8 | todo |  |
+| 2603 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | todo |  |
+| 2604 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
+| 2605 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
+| 2606 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | todo |  |
+| 2607 | 0x345b20 | FUN_00345b20 | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | todo |  |
+| 2608 | 0x3532a0 | FUN_003532a0 | 464 | rest | calls2,rodata2 | task_create 00353ec0 | todo |  |
+| 2609 | 0x3553f0 | FUN_003553f0 | 464 | rest | calls1 | 0018a040 | todo |  |
+| 2610 | 0x130180 | FUN_00130180 | 480 | rest | calls12,fpu,rodata1 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2611 | 0x13c980 | FUN_0013c980 | 480 | rest | calls3,rodata3 | 0013e200 0013e280 0013e340 | todo |  |
+| 2612 | 0x147040 | FUN_00147040 | 480 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
+| 2613 | 0x14b550 | FUN_0014b550 | 480 | rest | calls3,rodata4 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2614 | 0x159a70 | FUN_00159a70 | 480 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2615 | 0x1779c0 | FUN_001779c0 | 480 | rest | calls5 | 001769b0 00177ba0 00177cc0 00177e30 00178040 | todo |  |
+| 2616 | 0x188d60 | FUN_00188d60 | 480 | rest | calls6 | 00171ab0 00171b30 00188f40 00188f90 0018b570 0018bc20 | todo |  |
+| 2617 | 0x197440 | FUN_00197440 | 480 | rest | calls3,fpu | math_fabsf 00196ae0 00197620 | todo |  |
+| 2618 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 sides_getB06Mask 0018a490 0019eaf0 0019ec00 0019ecc | todo |  |
+| 2619 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | todo |  |
+| 2620 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | todo |  |
+| 2621 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp 001229d8 00122f78 0019b800 0019b8c0 00342e50 | todo |  |
+| 2622 | 0x3392e0 | FUN_003392e0 | 480 | rest | calls1 | 00302b40 | todo |  |
+| 2623 | 0x344d70 | FUN_00344d70 | 480 | rest | calls3 | 00129e28 00156350 002099d0 | todo |  |
+| 2624 | 0x350e10 | FUN_00350e10 | 480 | rest | calls3,rodata2 | 0010f948 002ed460 00350dc0 | todo |  |
+| 2625 | 0x353ce0 | FUN_00353ce0 | 480 | rest | calls11 | slots_releaseAll 00156380 00301ae0 00302ea0 003059e0 gfx_set | todo |  |
+| 2626 | 0x143de0 | FUN_00143de0 | 496 | rest | calls3,fpu | 00143850 00189f60 003046e0 | todo |  |
+| 2627 | 0x15d790 | FUN_0015d790 | 496 | rest | calls4,fpu,rodata1 | task_create 0015c870 0015ca40 00189f20 | todo |  |
+| 2628 | 0x171ff0 | FUN_00171ff0 | 496 | rest | calls1,rodata1 | 001717c0 | todo |  |
+| 2629 | 0x175ee0 | FUN_00175ee0 | 496 | rest | calls3,rodata11 | 00171cb0 debug_printfStub gfx_setFadeColors | todo |  |
+| 2630 | 0x1890f0 | FUN_001890f0 | 496 | rest | calls4 | 00168470 00171ab0 00171b30 001892e0 | todo |  |
+| 2631 | 0x18fcc0 | FUN_0018fcc0 | 496 | rest | calls1,fpu | 00304b30 | todo |  |
+| 2632 | 0x1a1d50 | FUN_001a1d50 | 496 | rest | calls1 | 001004e8 | todo |  |
+| 2633 | 0x207f10 | FUN_00207f10 | 496 | rest | calls7 | 00102810 0010cee0 002076c0 00207cf0 0020c180 0020c440 003034 | todo |  |
+| 2634 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2635 | 0x334c10 | FUN_00334c10 | 496 | rest | calls1 | 00302ae0 | todo |  |
+| 2636 | 0x340680 | FUN_00340680 | 496 | rest | calls2 | 00302ae0 00341640 | todo |  |
+| 2637 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | todo |  |
+| 2638 | 0x1449b0 | FUN_001449b0 | 512 | rest | calls3,fpu | 00143850 math_compareOp 003046e0 | todo |  |
+| 2639 | 0x157460 | FUN_00157460 | 512 | rest | calls1,fpu | math_fabsf | todo |  |
+| 2640 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | todo |  |
+| 2641 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | 00168280 0018d700 | todo |  |
+| 2642 | 0x167800 | FUN_00167800 | 512 | rest | calls2 | 00167e00 0018cc20 | todo |  |
+| 2643 | 0x16b500 | FUN_0016b500 | 512 | rest | calls1,rodata1 | 0018b580 | todo |  |
+| 2644 | 0x171d40 | FUN_00171d40 | 512 | rest | calls1,rodata1 | 001717c0 | todo |  |
+| 2645 | 0x17f860 | FUN_0017f860 | 512 | rest | calls2 | 0017f730 00189fe0 | todo |  |
+| 2646 | 0x18c2d0 | FUN_0018c2d0 | 512 | rest | calls7,fpu | 0018bc80 0018c120 0018c1f0 0018ded0 rand_unitFloat 0019fd20  | todo |  |
+| 2647 | 0x18ea60 | FUN_0018ea60 | 512 | rest | calls9 | 0018e7a0 0018ec60 001a3db0 heap_allocFirstFit64 001a4e80 003 | todo |  |
+| 2648 | 0x303830 | FUN_00303830 | 512 | rest | calls11 | fptodp 0019f290 0019f340 0019f370 0019f4e0 0019f4f0 0019f500 | todo |  |
+| 2649 | 0x31e820 | FUN_0031e820 | 512 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2650 | 0x345020 | FUN_00345020 | 512 | rest | calls5 | 00129e28 0020d730 0020d950 00343460 003446d0 | todo |  |
+| 2651 | 0x345220 | FUN_00345220 | 512 | rest | calls6 | 00129e28 002099d0 0020d730 0020d950 003446d0 00345420 | todo |  |
+| 2652 | 0x1427d0 | FUN_001427d0 | 528 | rest | calls2,fpu | 0011a828 math_fabsf | todo |  |
+| 2653 | 0x14a6e0 | FUN_0014a6e0 | 528 | rest | calls1 | 00141c70 | todo |  |
+| 2654 | 0x155dd0 | FUN_00155dd0 | 528 | rest | calls2,rodata1 | 00129e28 00156200 | todo |  |
+| 2655 | 0x156700 | FUN_00156700 | 528 | rest | calls3 | 001527b0 00156450 gfx_setFadeColors | todo |  |
+| 2656 | 0x1647c0 | FUN_001647c0 | 528 | rest | calls6,rodata2 | task_create 00155ca0 001641b0 001644c0 00164550 00164740 | todo |  |
+| 2657 | 0x170cb0 | FUN_00170cb0 | 528 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2658 | 0x181ac0 | FUN_00181ac0 | 528 | rest | calls6 | 0017f730 00180740 00180e60 001810e0 00182d40 00187060 | todo |  |
+| 2659 | 0x18feb0 | FUN_0018feb0 | 528 | rest | calls1,fpu | 00304b30 | todo |  |
+| 2660 | 0x3013a0 | FUN_003013a0 | 528 | rest | calls9 | 00101150 001014c8 001017f0 0010cee0 0020c0f0 0020c110 003011 | todo |  |
+| 2661 | 0x30ab40 | FUN_0030ab40 | 528 | rest | calls11,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
+| 2662 | 0x32dee0 | FUN_0032dee0 | 528 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
+| 2663 | 0x34acb0 | FUN_0034acb0 | 528 | rest | calls5 | 001272d8 001a48c0 002099d0 task_setOrCreate 0034a8a0 | todo |  |
+| 2664 | 0x3565f0 | FUN_003565f0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
+| 2665 | 0x3577b0 | FUN_003577b0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
+| 2666 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | todo |  |
+| 2667 | 0x1662d0 | FUN_001662d0 | 544 | rest | calls1,fpu | 00167e00 | todo |  |
+| 2668 | 0x16b220 | FUN_0016b220 | 544 | rest | calls8 | 00141b90 001899c0 00189fe0 0018a010 side_addI44 0018d960 001 | todo |  |
+| 2669 | 0x174f40 | FUN_00174f40 | 544 | rest | calls3,fpu | 00175160 001754e0 001788c0 | todo |  |
+| 2670 | 0x17ea30 | FUN_0017ea30 | 544 | rest | calls10 | 0015c870 00162030 001681a0 001732c0 00180070 00189ef0 00189f | todo |  |
+| 2671 | 0x1844e0 | FUN_001844e0 | 544 | rest | calls5 | 00160f80 001619d0 00183930 00183ad0 00189e50 | todo |  |
+| 2672 | 0x188710 | FUN_00188710 | 544 | rest | calls6 | 001601a0 0016a000 00171ab0 00171b30 001886c0 00188930 | todo |  |
+| 2673 | 0x1983b0 | FUN_001983b0 | 544 | rest | calls1,rodata2 | heap_allocFirstFit64 | todo |  |
+| 2674 | 0x1a01e0 | FUN_001a01e0 | 544 | rest | calls2 | 0019fe60 0019ff00 | todo |  |
+| 2675 | 0x207cf0 | FUN_00207cf0 | 544 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2676 | 0x302f50 | FUN_00302f50 | 544 | rest | calls5,fpu | fptodp 00122918 00122f78 003128d0 00312900 | todo |  |
+| 2677 | 0x327cf0 | FUN_00327cf0 | 544 | rest | calls3 | 00155ca0 001a0560 00321f90 | todo |  |
+| 2678 | 0x140350 | FUN_00140350 | 560 | rest | calls3 | 0013e750 0016a220 00171ab0 | todo |  |
+| 2679 | 0x183340 | FUN_00183340 | 560 | rest | calls3,fpu,rodata1 | math_fabsf 0013e6a0 00164b90 | todo |  |
+| 2680 | 0x1854f0 | FUN_001854f0 | 560 | rest | calls1 | 00189f60 | todo |  |
+| 2681 | 0x186220 | FUN_00186220 | 560 | rest | calls6 | 0016abf0 00185fb0 00186e70 00189ec0 00189f20 0018b070 | todo |  |
+| 2682 | 0x18cc50 | FUN_0018cc50 | 560 | rest | calls2,fpu | 00160f80 0018de30 | todo |  |
+| 2683 | 0x18efc0 | FUN_0018efc0 | 560 | rest | calls2 | 0019f350 0019f360 | todo |  |
+| 2684 | 0x1900c0 | FUN_001900c0 | 560 | rest | calls1,fpu | 00304b30 | todo |  |
+| 2685 | 0x204d20 | FUN_00204d20 | 560 | rest | calls1 | 00204480 | todo |  |
+| 2686 | 0x2ffb30 | FUN_002ffb30 | 560 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fe0d0 002fe270 002fea | todo |  |
+| 2687 | 0x3101b0 | FUN_003101b0 | 560 | rest | calls6 | 0012f960 scene_change 0017db00 0018a040 003112f0 0033ba10 | todo |  |
+| 2688 | 0x324000 | FUN_00324000 | 560 | rest | calls1,fpu | 00151af0 | todo |  |
+| 2689 | 0x329d90 | FUN_00329d90 | 560 | rest | calls7 | 0014e340 00171b30 side_resetByMode gfx_setFadeColors 00322b6 | todo |  |
+| 2690 | 0x32f4b0 | FUN_0032f4b0 | 560 | rest | calls6,fpu,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo |  |
+| 2691 | 0x3394c0 | FUN_003394c0 | 560 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
+| 2692 | 0x34b870 | FUN_0034b870 | 560 | rest | calls6,rodata8 | 0020a460 0020a660 0020db00 0020dc30 0020df80 0020e310 | todo |  |
+| 2693 | 0x13d540 | FUN_0013d540 | 576 | rest | calls9 | 0013d780 0013d7e0 0013d860 0013e170 0013e1a0 0013e6c0 0013e6 | todo |  |
+| 2694 | 0x13f120 | FUN_0013f120 | 576 | rest | calls2,rodata1 | 0018a010 0018a520 | todo |  |
+| 2695 | 0x15d550 | FUN_0015d550 | 576 | rest | calls10 | 00155ca0 0015cbe0 0015cde0 0015d110 0019f2d0 0019f2e0 0019f2 | todo |  |
+| 2696 | 0x164c60 | FUN_00164c60 | 576 | rest | calls3 | 00164ea0 001651b0 0018da50 | todo |  |
+| 2697 | 0x1924d0 | FUN_001924d0 | 576 | rest | calls2 | 00323510 00323b70 | todo |  |
+| 2698 | 0x2ff700 | FUN_002ff700 | 576 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fd4a0 002fe0d0 002fe2 | todo |  |
+| 2699 | 0x303b20 | FUN_00303b20 | 576 | rest | calls2,fpu | 0019f370 00303d60 | todo |  |
+| 2700 | 0x30d830 | FUN_0030d830 | 576 | rest | calls8,rodata1 | scene_change 0019b800 0019b8c0 0030d7d0 003208d0 00320900 00 | todo |  |
+| 2701 | 0x321c80 | FUN_00321c80 | 576 | rest | calls1 | 00161010 | todo |  |
+| 2702 | 0x151820 | FUN_00151820 | 592 | rest | calls10,fpu,rodata1 | 00150ba0 00150f20 001521d0 00152ee0 00153000 00153370 task_c | todo |  |
+| 2703 | 0x174cf0 | FUN_00174cf0 | 592 | rest | calls1,fpu | 001788c0 | todo |  |
+| 2704 | 0x185050 | FUN_00185050 | 592 | rest | calls1 | 0017dac0 | todo |  |
+| 2705 | 0x18e810 | FUN_0018e810 | 592 | rest | calls11 | 0018e7a0 0018ec60 00197ff0 00198080 00198200 heap_allocFirst | todo |  |
+| 2706 | 0x1918c0 | FUN_001918c0 | 592 | rest | calls9 | 00191b10 00191b60 00191bb0 00191c00 00191c40 00191c70 00191c | todo |  |
+| 2707 | 0x336fe0 | FUN_00336fe0 | 592 | rest | calls5,rodata2 | 0013c3f0 0013e7f0 00140740 0018a9f0 00337230 | todo |  |
+| 2708 | 0x34ecb0 | FUN_0034ecb0 | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | todo |  |
+| 2709 | 0x351c90 | FUN_00351c90 | 592 | rest | calls5,rodata3 | 0010f948 00171b30 sides_getB06Mask 002099d0 002eccb0 | todo |  |
+| 2710 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | todo |  |
+| 2711 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | todo |  |
+| 2712 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | todo |  |
+| 2713 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | todo |  |
+| 2714 | 0x15eaa0 | FUN_0015eaa0 | 608 | rest | calls3,fpu | 00171b30 rand_unitFloat 00351c80 | todo |  |
+| 2715 | 0x161680 | FUN_00161680 | 608 | rest | calls1 | 0031f480 | todo |  |
+| 2716 | 0x30afd0 | FUN_0030afd0 | 608 | rest | calls12,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
+| 2717 | 0x32dc80 | FUN_0032dc80 | 608 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
+| 2718 | 0x32f250 | FUN_0032f250 | 608 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2719 | 0x332f20 | FUN_00332f20 | 608 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
+| 2720 | 0x3477d0 | FUN_003477d0 | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 003476 | todo |  |
+| 2721 | 0x3516e0 | FUN_003516e0 | 608 | rest | calls5 | 00127120 002099d0 002ed2f0 002ed460 00350dc0 | todo |  |
+| 2722 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | todo |  |
+| 2723 | 0x14be50 | FUN_0014be50 | 624 | rest | calls3 | 0014af50 0014b550 0014ba70 | todo |  |
+| 2724 | 0x163290 | FUN_00163290 | 624 | rest | calls6,rodata3 | task_create 00155ca0 00162ff0 00163080 00163500 00189ef0 | todo |  |
+| 2725 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | todo |  |
+| 2726 | 0x17e2d0 | FUN_0017e2d0 | 624 | rest | calls6 | 0012fe90 0017d830 0017d950 0017dac0 0018a010 0018e400 | todo |  |
+| 2727 | 0x2041d0 | FUN_002041d0 | 624 | rest | calls1 | 001272d8 | todo |  |
+| 2728 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | todo |  |
+| 2729 | 0x32e0f0 | FUN_0032e0f0 | 624 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2730 | 0x16a3d0 | FUN_0016a3d0 | 640 | rest | calls1 | 0016a3d0 | todo |  |
+| 2731 | 0x1770d0 | FUN_001770d0 | 640 | rest | calls4 | 001769b0 00178040 0019f340 0019f390 | todo |  |
+| 2732 | 0x180e60 | FUN_00180e60 | 640 | rest | calls15 | 0012fe90 00168240 0017ea30 0017f860 0017fe30 0017fed0 001800 | todo |  |
+| 2733 | 0x197950 | FUN_00197950 | 640 | rest | calls1,fpu | math_fabsf | todo |  |
+| 2734 | 0x309a20 | FUN_00309a20 | 640 | rest | calls1,fpu | 00309d70 | todo |  |
+| 2735 | 0x32e360 | FUN_0032e360 | 640 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2736 | 0x145900 | FUN_00145900 | 656 | rest | calls2 | 00142270 0018a010 | todo |  |
+| 2737 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | todo |  |
+| 2738 | 0x1829d0 | FUN_001829d0 | 656 | rest | calls5,rodata1 | 0017e790 0017e800 0017e810 0017f860 00182d40 | todo |  |
+| 2739 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | todo |  |
+| 2740 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
+| 2741 | 0x30ff20 | FUN_0030ff20 | 656 | rest | calls11,rodata2 | 0012f960 0014b8a0 0014e3f0 task_create scene_change 0017db00 | todo |  |
+| 2742 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | todo |  |
+| 2743 | 0x12fb50 | FUN_0012fb50 | 672 | rest | calls1,fpu | 001a0560 | todo |  |
+| 2744 | 0x15f0a0 | FUN_0015f0a0 | 672 | rest | calls2 | 0018a010 0018ade0 | todo |  |
+| 2745 | 0x170ec0 | FUN_00170ec0 | 672 | rest | calls9 | 0014e340 00171b30 001a0c70 side_setReady gfx_setFadeColors 0 | todo |  |
+| 2746 | 0x173330 | FUN_00173330 | 672 | rest | calls1 | 001717c0 | todo |  |
+| 2747 | 0x1a39a0 | FUN_001a39a0 | 672 | rest | calls7,rodata9 | 0010f948 001159b8 00115bc0 00115c50 00115fe8 001a3d10 001a7f | todo |  |
+| 2748 | 0x335420 | FUN_00335420 | 672 | rest | calls5,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336af0 | todo |  |
+| 2749 | 0x350ff0 | FUN_00350ff0 | 672 | rest | calls3,rodata1 | 0010f948 002ed2f0 00350dc0 | todo |  |
+| 2750 | 0x142520 | FUN_00142520 | 688 | rest | calls5,rodata1 | 0012f9c0 001635f0 001647c0 0016b220 00189f20 | todo |  |
+| 2751 | 0x1a36f0 | FUN_001a36f0 | 688 | rest | calls13,rodata6 | 0010f948 001103a8 00111f08 00115098 00115778 00115fe8 001164 | todo |  |
+| 2752 | 0x314180 | FUN_00314180 | 688 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
+| 2753 | 0x33e790 | FUN_0033e790 | 688 | rest | calls5 | 00155ca0 00302ae0 00302ba0 00302e00 00302ea0 | todo |  |
+| 2754 | 0x346c60 | FUN_00346c60 | 688 | rest | calls18,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | todo |  |
+| 2755 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | 00323890 00323b40 | todo |  |
+| 2756 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo |  |
+| 2757 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | todo |  |
+| 2758 | 0x310dd0 | FUN_00310dd0 | 704 | rest | calls19 | 00153870 00155940 00155dc0 0015c450 00163e00 00173890 0017db | todo |  |
+| 2759 | 0x3215d0 | FUN_003215d0 | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 003036d0 | todo |  |
+| 2760 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | todo |  |
+| 2761 | 0x1594c0 | FUN_001594c0 | 720 | rest | calls7 | 0012f9c0 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 00164b | todo |  |
+| 2762 | 0x165f70 | FUN_00165f70 | 720 | rest | calls3 | 0018d850 0018dda0 0018e360 | todo |  |
+| 2763 | 0x172740 | FUN_00172740 | 720 | rest | calls4 | 001a28b0 001a3420 0033b4f0 003440d0 | todo |  |
+| 2764 | 0x19c130 | FUN_0019c130 | 720 | rest | calls9 | 001230a0 001785d0 0019f340 0019f350 0019f360 0019f550 001a04 | todo |  |
+| 2765 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | todo |  |
+| 2766 | 0x309ec0 | FUN_00309ec0 | 720 | rest | calls8 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309d | todo |  |
+| 2767 | 0x33c9c0 | FUN_0033c9c0 | 720 | rest | calls6,rodata6 | 00155ca0 00302ae0 00302ba0 003396f0 00339e90 0033bb40 | todo |  |
+| 2768 | 0x349680 | FUN_00349680 | 720 | rest | calls8,rodata22 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e440 0020e4 | todo |  |
+| 2769 | 0x157f40 | FUN_00157f40 | 736 | rest | calls3,rodata1 | 0014e3f0 0015ef60 00164aa0 | todo |  |
+| 2770 | 0x178170 | FUN_00178170 | 736 | rest | calls17,rodata1 | 00155ca0 00163d70 00163d80 00163de0 00163df0 00163e00 001769 | todo |  |
+| 2771 | 0x188a00 | FUN_00188a00 | 736 | rest | calls5 | 0016a000 00171ab0 00171b30 00188ce0 00189dc0 | todo |  |
+| 2772 | 0x331180 | FUN_00331180 | 736 | rest | calls5 | 00155ca0 00302bf0 00302d10 00302ea0 0030d4f0 | todo |  |
+| 2773 | 0x167380 | FUN_00167380 | 752 | rest | calls4 | 00167380 00167670 00168280 00171f40 | todo |  |
+| 2774 | 0x16af30 | FUN_0016af30 | 752 | rest | calls9 | scene_change 001635f0 00164b90 001899c0 0018a010 side_addI44 | todo |  |
+| 2775 | 0x1941f0 | FUN_001941f0 | 752 | rest | calls2 | 0018a040 0018d800 | todo |  |
+| 2776 | 0x205ea0 | FUN_00205ea0 | 752 | rest | calls2 | 00205210 00205390 | todo |  |
+| 2777 | 0x322eb0 | FUN_00322eb0 | 752 | rest | calls2,fpu | 00321fe0 00322ae0 | todo |  |
+| 2778 | 0x334f60 | FUN_00334f60 | 752 | rest | calls6,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336520 00336af0 | todo |  |
+| 2779 | 0x349390 | FUN_00349390 | 752 | rest | calls9,rodata22 | 002099d0 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e4 | todo |  |
+| 2780 | 0x320ef0 | FUN_00320ef0 | 768 | rest | calls13,rodata1 | 0014b010 0014ba80 0014bd50 0018da90 0018e810 0019f350 0019f3 | todo |  |
+| 2781 | 0x331460 | FUN_00331460 | 768 | rest | calls10,rodata1 | 00153870 00154800 00155780 00156380 002fd0b0 002fd260 003018 | todo |  |
+| 2782 | 0x131170 | FUN_00131170 | 784 | rest | calls12,rodata1 | 0014bd10 0014bd50 scene_change 0018f460 00197ff0 003036a0 00 | todo |  |
+| 2783 | 0x14c760 | FUN_0014c760 | 784 | rest | calls8,fpu,rodata1 | 001284a8 0014ca70 0014d660 0014d700 0014d7d0 001b9280 001b93 | todo |  |
+| 2784 | 0x1641b0 | FUN_001641b0 | 784 | rest | calls8,fpu | 0012e8c0 0012e8f0 0012f9c0 001601c0 00173b30 00173b90 00189c | todo |  |
+| 2785 | 0x164ea0 | FUN_00164ea0 | 784 | rest | calls1 | 001654d0 | todo |  |
+| 2786 | 0x1699c0 | FUN_001699c0 | 784 | rest | calls4 | 001684e0 001699a0 001899b0 0018a630 | todo |  |
+| 2787 | 0x176db0 | FUN_00176db0 | 784 | rest | calls18,rodata11 | 001284a8 001769f0 00176a20 00178470 0017a530 0018d6f0 00197f | todo |  |
+| 2788 | 0x1870e0 | FUN_001870e0 | 784 | rest | calls5 | 00189e10 maxS16 0019f780 001a0dc0 001a0e00 | todo |  |
+| 2789 | 0x19d430 | FUN_0019d430 | 784 | rest | calls13,rodata1 | scene_change 00155dc0 0018a1c0 sides_getB06Mask 0018a490 001 | todo |  |
+| 2790 | 0x2fe460 | FUN_002fe460 | 784 | rest | calls8,rodata8 | 0011e6d8 0011e800 0011e838 0011eba0 0011ed18 0011f208 001272 | todo |  |
+| 2791 | 0x2fe770 | FUN_002fe770 | 784 | rest | calls7,rodata5 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 001272d8 002fd7 | todo |  |
+| 2792 | 0x141510 | FUN_00141510 | 800 | rest | calls6,fpu | math_fabsf 0013dc70 0013e0b0 0013e0f0 0018a010 0018dc80 | todo |  |
+| 2793 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | todo |  |
+| 2794 | 0x163e80 | FUN_00163e80 | 816 | rest | calls14 | 0012fe90 0014e3f0 001645e0 0016abf0 0016af30 0016b220 0017fd | todo |  |
+| 2795 | 0x20a6f0 | FUN_0020a6f0 | 816 | rest | calls1 | 0020a680 | todo |  |
+| 2796 | 0x327f10 | FUN_00327f10 | 816 | rest | calls9 | 00155ca0 001a0560 00321f90 00322b40 00323820 00324260 00324e | todo |  |
+| 2797 | 0x32f6e0 | FUN_0032f6e0 | 816 | rest | calls3,fpu | 00162d30 0032e0f0 0032f250 | todo |  |
+| 2798 | 0x33cc90 | FUN_0033cc90 | 816 | rest | calls4,rodata3 | 00127120 001a3db0 0033ba10 0033cfc0 | todo |  |
+| 2799 | 0x347aa0 | FUN_00347aa0 | 816 | rest | calls6,rodata3 | 00127120 001272d8 0014e3f0 001a3420 00342a40 00343580 | todo |  |
+| 2800 | 0x132290 | FUN_00132290 | 832 | rest | calls2,fpu,rodata1 | 00131e40 rand_unitFloat | todo |  |
+| 2801 | 0x157120 | FUN_00157120 | 832 | rest | calls6,rodata1 | 001601a0 00164740 00173260 001732c0 00189e10 0018a040 | todo |  |
+| 2802 | 0x16abf0 | FUN_0016abf0 | 832 | rest | calls9 | scene_change 00164b90 001899c0 00189f20 0018a010 side_addI44 | todo |  |
+| 2803 | 0x192190 | FUN_00192190 | 832 | rest | calls4 | 00155ca0 0018a250 00323890 00323b40 | todo |  |
+| 2804 | 0x1a2570 | FUN_001a2570 | 832 | rest | calls1 | 0011d378 | todo |  |
+| 2805 | 0x33b1a0 | FUN_0033b1a0 | 832 | rest | calls5,rodata1 | 00127120 001272d8 task_create 003054d0 0033ba10 | todo |  |
+| 2806 | 0x141cf0 | FUN_00141cf0 | 848 | rest | calls13 | 00141ca0 00142270 00144c70 00149df0 0014a6e0 0015f0a0 001647 | todo |  |
+| 2807 | 0x17dbc0 | FUN_0017dbc0 | 848 | rest | calls5 | 0017d950 0017dac0 0018a010 0018e400 0031f460 | todo |  |
+| 2808 | 0x18e400 | FUN_0018e400 | 848 | rest | calls6,fpu | 00171ab0 00171b30 0018a010 0018a0e0 0018de30 rand_unitFloat | todo |  |
+| 2809 | 0x13be80 | FUN_0013be80 | 864 | rest | calls10 | 0013c1e0 0013c470 0013c4d0 0013c530 0013c5a0 0013cf30 0013d0 | todo |  |
+| 2810 | 0x17df70 | FUN_0017df70 | 864 | rest | calls7 | 00160fd0 00171ab0 00171b30 0017d830 0017d950 0017dac0 0031f4 | todo |  |
+| 2811 | 0x31d590 | FUN_0031d590 | 864 | rest | calls4,fpu | fptodp 00122918 001229d8 00122f78 | todo |  |
+| 2812 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2813 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | array_setS16 obj_clearFlagHandlers 00184c40 0018a010 | todo |  |
+| 2814 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | todo |  |
+| 2815 | 0x33ae30 | FUN_0033ae30 | 880 | rest | calls3 | 001a3420 003054d0 0033b1a0 | todo |  |
+| 2816 | 0x348df0 | FUN_00348df0 | 880 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342af0 00343580 00343700 | todo |  |
+| 2817 | 0x353890 | FUN_00353890 | 880 | rest | calls9,fpu,rodata3 | fptodp 001229d8 00122f78 task_create 00155ca0 001a3420 00302 | todo |  |
+| 2818 | 0x13b910 | FUN_0013b910 | 896 | rest | calls15 | 0013b890 0013bc90 0013bcf0 0013be80 0013cb60 0013cc90 0013cd | todo |  |
+| 2819 | 0x1655b0 | FUN_001655b0 | 896 | rest | calls2 | 00166670 00167e00 | todo |  |
+| 2820 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | 00171cb0 001788c0 0019f6d0 001a0be0 | todo |  |
+| 2821 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | todo |  |
+| 2822 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2823 | 0x331760 | FUN_00331760 | 896 | rest | calls9 | 00156350 00156380 002fd160 0030d680 0032fcd0 0032ff70 003300 | todo |  |
+| 2824 | 0x15f340 | FUN_0015f340 | 912 | rest | calls8 | 0012fdf0 0015ee00 0015eee0 0015f6d0 0018d7c0 0018e360 00193e | todo |  |
+| 2825 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | side_getMemberField10 | todo |  |
+| 2826 | 0x33e400 | FUN_0033e400 | 912 | rest | calls9 | 00156380 00301ae0 0030d630 0030d680 0032fcd0 0032ff70 003365 | todo |  |
+| 2827 | 0x1802a0 | FUN_001802a0 | 928 | rest | calls3 | 00189e50 0033a9b0 0033ab40 | todo |  |
+| 2828 | 0x1a21d0 | FUN_001a21d0 | 928 | rest | calls9 | 0011d3f0 0011d558 0011d5e8 0011d818 0011d950 0011dad0 001a25 | todo |  |
+| 2829 | 0x323c60 | FUN_00323c60 | 928 | rest | calls2,fpu | 00151af0 0016a750 | todo |  |
+| 2830 | 0x1667f0 | FUN_001667f0 | 944 | rest | calls1 | 00164b90 | todo |  |
+| 2831 | 0x191dd0 | FUN_00191dd0 | 960 | rest | calls5,rodata1 | slots_resetGlobals task_create 00155ca0 00323890 00323b40 | todo |  |
+| 2832 | 0x156d50 | FUN_00156d50 | 976 | rest | calls3,fpu | 0015ef60 00164aa0 rand_unitFloat | todo |  |
+| 2833 | 0x18d010 | FUN_0018d010 | 976 | rest | calls2 | 0018a520 versus_clampedDiff | todo |  |
+| 2834 | 0x330970 | FUN_00330970 | 976 | rest | calls3,rodata1 | 00155ca0 00302c50 00352ee0 | todo |  |
+| 2835 | 0x18bc80 | FUN_0018bc80 | 992 | rest | calls1,fpu | 0018e020 | todo |  |
+| 2836 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | todo |  |
+| 2837 | 0x18f8d0 | FUN_0018f8d0 | 1008 | rest | calls2,fpu | 00304b30 003542b0 | todo |  |
+| 2838 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | todo |  |
+| 2839 | 0x1a28b0 | FUN_001a28b0 | 1008 | rest | calls1,rodata1 | 001a3420 | todo |  |
+| 2840 | 0x31e0f0 | FUN_0031e0f0 | 1008 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
+| 2841 | 0x33d9b0 | FUN_0033d9b0 | 1008 | rest | calls6 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 | todo |  |
+| 2842 | 0x1334a0 | FUN_001334a0 | 1024 | rest | calls5,fpu | 0013adf0 0013aec0 0019f340 00312a10 00314da0 | todo |  |
+| 2843 | 0x14c2e0 | FUN_0014c2e0 | 1024 | rest | calls18,rodata1 | 001010b8 00102000 00119130 00119288 0014adf0 0014c130 001aef | todo |  |
+| 2844 | 0x3059f0 | FUN_003059f0 | 1024 | rest | calls12,rodata2 | slots_releaseAll 0014e3f0 task_initPool 00156380 0019ffc0 00 | todo |  |
+| 2845 | 0x305df0 | FUN_00305df0 | 1024 | rest | calls8,rodata5 | 0014e3f0 001a3420 00305940 003059e0 003365e0 00336a10 003396 | todo |  |
+| 2846 | 0x130360 | FUN_00130360 | 1040 | rest | calls6 | side_resetByMode gfx_setFadeColors 00322b60 003236d0 0032389 | todo |  |
+| 2847 | 0x15e5d0 | FUN_0015e5d0 | 1040 | rest | calls3,fpu | 00189e10 side_incCounter 0019f590 | todo |  |
+| 2848 | 0x171380 | FUN_00171380 | 1040 | rest | calls8 | 0014e340 0014e3f0 00171b30 gfx_setFadeColors 00322b60 003236 | todo |  |
+| 2849 | 0x19ba00 | FUN_0019ba00 | 1040 | rest | calls7,rodata4 | 00155ca0 00197ff0 0019bf50 0019c060 0019f310 0019f340 pool_f | todo |  |
+| 2850 | 0x3054d0 | FUN_003054d0 | 1040 | rest | calls6,rodata2 | 0014d0e0 task_create 001a3420 003059e0 00330330 00339930 | todo |  |
+| 2851 | 0x333d60 | FUN_00333d60 | 1040 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
+| 2852 | 0x137ba0 | FUN_00137ba0 | 1056 | rest | calls2 | 00323890 00323980 | todo |  |
+| 2853 | 0x32ea10 | FUN_0032ea10 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2854 | 0x32ee30 | FUN_0032ee30 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2855 | 0x151cb0 | FUN_00151cb0 | 1072 | rest | calls1,fpu | 0031b310 | todo |  |
+| 2856 | 0x196ae0 | FUN_00196ae0 | 1072 | rest | calls1,fpu | math_fabsf | todo |  |
+| 2857 | 0x329960 | FUN_00329960 | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2858 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2859 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 slots_resetGlobals 0014e3f0 task_create 00156380 00 | todo |  |
+| 2860 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | todo |  |
+| 2861 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2862 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | todo |  |
+| 2863 | 0x330d40 | FUN_00330d40 | 1088 | rest | calls5 | 001a3210 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
+| 2864 | 0x34ef00 | FUN_0034ef00 | 1088 | rest | calls9 | 001272d8 00129f70 0014e3f0 001a3420 002099d0 0020fe58 00342a | todo |  |
+| 2865 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | todo |  |
+| 2866 | 0x3046e0 | FUN_003046e0 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3c0 0019f3d0 0019f410 | todo |  |
+| 2867 | 0x3347c0 | FUN_003347c0 | 1104 | rest | calls7,rodata1 | 00203940 002076c0 00302ae0 00302cb0 00302ea0 00330220 00334c | todo |  |
+| 2868 | 0x161040 | FUN_00161040 | 1120 | rest | calls2,fpu | math_fabsf 00161010 | todo |  |
+| 2869 | 0x17f2d0 | FUN_0017f2d0 | 1120 | rest | calls3,fpu | math_fabsf 00183ad0 gfx_setFadeColors | todo |  |
+| 2870 | 0x180740 | FUN_00180740 | 1120 | rest | calls12 | 0014e3f0 0015c870 0015f070 00171ab0 00171b30 001802a0 001806 | todo |  |
+| 2871 | 0x208770 | FUN_00208770 | 1120 | rest | calls11 | 0014e3f0 00156380 00203ea0 002041a0 002041d0 00205210 002057 | todo |  |
+| 2872 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | todo |  |
+| 2873 | 0x320900 | FUN_00320900 | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | todo |  |
+| 2874 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | todo |  |
+| 2875 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | todo |  |
+| 2876 | 0x15dc30 | FUN_0015dc30 | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | todo |  |
+| 2877 | 0x34fce0 | FUN_0034fce0 | 1136 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | todo |  |
+| 2878 | 0x165af0 | FUN_00165af0 | 1152 | rest | calls14 | 00165930 00165f70 00166240 001662c0 001662d0 001664f0 00166b | todo |  |
+| 2879 | 0x137710 | FUN_00137710 | 1168 | rest | calls5,fpu | 0014e3f0 00171b30 rand_unitFloat 00351290 00351300 | todo |  |
+| 2880 | 0x146b50 | FUN_00146b50 | 1168 | rest | calls4,fpu | math_fabsf 00143850 00189f60 003046e0 | todo |  |
+| 2881 | 0x335d40 | FUN_00335d40 | 1168 | rest | calls11,rodata2 | 0014e3f0 task_create 00156350 00156380 001a3420 00302ae0 003 | todo |  |
+| 2882 | 0x18c780 | FUN_0018c780 | 1184 | rest | calls12 | 001761c0 00189fe0 0018c2d0 0018c4d0 0018c600 maxS16 side_add | todo |  |
+| 2883 | 0x137260 | FUN_00137260 | 1200 | rest | calls3 | 00155ca0 00323890 00323b40 | todo |  |
+| 2884 | 0x15e0a0 | FUN_0015e0a0 | 1200 | rest | calls8 | 0014e340 00171b30 00189e10 001a0c70 side_setReady 00322b60 0 | todo |  |
+| 2885 | 0x17d2e0 | FUN_0017d2e0 | 1200 | rest | calls2 | 001619b0 00171b30 | todo |  |
+| 2886 | 0x1a1600 | FUN_001a1600 | 1200 | rest | calls46,rodata7 | 00100230 00100dc0 00101058 001010b8 00101150 001024e0 0010ce | todo |  |
+| 2887 | 0x33c510 | FUN_0033c510 | 1200 | rest | calls17,rodata3 | 0014d0e0 0014e3f0 task_create 001a3420 00301ae0 00305940 003 | todo |  |
+| 2888 | 0x1859f0 | FUN_001859f0 | 1216 | rest | calls5 | 001732c0 00185eb0 00185f10 00189e10 00189f60 | todo |  |
+| 2889 | 0x1721e0 | FUN_001721e0 | 1232 | rest | calls5 | 00171ab0 00172740 00172a10 00189e10 0018a040 | todo |  |
+| 2890 | 0x34f790 | FUN_0034f790 | 1232 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | todo |  |
+| 2891 | 0x304b30 | FUN_00304b30 | 1248 | rest | calls2,fpu | 0019f3f0 00312b40 | todo |  |
+| 2892 | 0x34e2b0 | FUN_0034e2b0 | 1248 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | todo |  |
+| 2893 | 0x174750 | FUN_00174750 | 1264 | rest | calls10 | 0014e130 001502a0 00174c70 001755e0 00175e70 0017c2b0 0019f6 | todo |  |
+| 2894 | 0x3061f0 | FUN_003061f0 | 1264 | rest | calls11,rodata3 | 0014e3f0 task_create 001a3420 00301ae0 00301fd0 00305940 003 | todo |  |
+| 2895 | 0x32a250 | FUN_0032a250 | 1264 | rest | calls1 | 0014e3f0 | todo |  |
+| 2896 | 0x3342d0 | FUN_003342d0 | 1264 | rest | calls17,rodata3 | 00128ef8 0014e3f0 task_create 00156380 001a3420 001a4610 001 | todo |  |
+| 2897 | 0x142d80 | FUN_00142d80 | 1280 | rest | calls7,fpu | 001427d0 001429e0 00142a70 math_wrapDegrees 0019f060 0019f0c | todo |  |
+| 2898 | 0x182330 | FUN_00182330 | 1296 | rest | calls3,rodata1 | 0015ef60 0017e980 0017f860 | todo |  |
+| 2899 | 0x195040 | FUN_00195040 | 1296 | rest | calls1 | 0018d800 | todo |  |
+| 2900 | 0x3145a0 | FUN_003145a0 | 1296 | rest | calls4,fpu | 00102810 0010cee0 003128d0 00312900 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2901 | 0x207750 | FUN_00207750 | 1312 | rest | calls5 | 00204480 00204b00 00204b10 002076f0 0020b9b0 | todo |  |
+| 2902 | 0x33b4f0 | FUN_0033b4f0 | 1312 | rest | calls3,rodata4 | 00302ae0 003054d0 003396f0 | todo |  |
+| 2903 | 0x34e790 | FUN_0034e790 | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | todo |  |
+| 2904 | 0x303d60 | FUN_00303d60 | 1328 | rest | calls2,fpu | 0019f3e0 0019f450 | todo |  |
+| 2905 | 0x331ca0 | FUN_00331ca0 | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create 00156380 001a3420 0032fcd0 0032ff70 003 | todo |  |
+| 2906 | 0x1588e0 | FUN_001588e0 | 1360 | rest | calls6,rodata1 | 001563d0 0015c820 0015c870 0015ef60 00164aa0 0018a010 | todo |  |
+| 2907 | 0x337e70 | FUN_00337e70 | 1376 | rest | calls14,rodata5 | 0014d0e0 task_create 00301ae0 003059e0 003302f0 00330330 003 | todo |  |
+| 2908 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | todo |  |
+| 2909 | 0x153930 | FUN_00153930 | 1424 | rest | calls3,fpu | 0019f290 0019f340 0031b310 | todo |  |
+| 2910 | 0x196410 | FUN_00196410 | 1440 | rest | calls4 | 001969b0 00196ae0 00196f10 00197070 | todo |  |
+| 2911 | 0x19f780 | FUN_0019f780 | 1440 | rest | calls4,rodata3 | 001229d8 00122ec8 00122f78 00342f70 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2912 | 0x3303d0 | FUN_003303d0 | 1440 | rest | calls20,rodata6 | 0014cb80 slots_resetGlobals 0014e3f0 00153870 task_create 00 | todo |  |
+| 2913 | 0x332980 | FUN_00332980 | 1440 | rest | calls12,rodata3 | 0014e3f0 task_create 00156380 001a2e20 001a30f0 001a3180 003 | todo |  |
+| 2914 | 0x340870 | FUN_00340870 | 1440 | rest | calls9,rodata2 | 0014e3f0 00153870 task_create 00155ca0 001a3420 00336520 003 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2915 | 0x30f970 | FUN_0030f970 | 1456 | rest | calls6,rodata16 | 0012f960 0014d180 task_create scene_change 0017db00 00311090 | todo |  |
+| 2916 | 0x151110 | FUN_00151110 | 1472 | rest | calls10,fpu,rodata2 | 00150ba0 00150e70 00150ee0 00150f20 00152f00 00152f20 001530 | todo |  |
+| 2917 | 0x157980 | FUN_00157980 | 1472 | rest | calls5,rodata1 | 0015c870 0015ef60 00164aa0 00189f20 0018a010 | todo |  |
+| 2918 | 0x31c9d0 | FUN_0031c9d0 | 1488 | rest | calls5,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 | todo |  |
+| 2919 | 0x31cfa0 | FUN_0031cfa0 | 1520 | rest | calls5,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 | todo |  |
+| 2920 | 0x182d40 | FUN_00182d40 | 1536 | rest | calls8 | array_setS16 0015c870 0017ea30 00180070 00182330 00182c60 00 | todo |  |
+| 2921 | 0x20aa20 | FUN_0020aa20 | 1536 | rest | calls6,fpu | fptodp 00122918 00122f78 0020a680 003128d0 00312900 | todo |  |
+| 2922 | 0x3321e0 | FUN_003321e0 | 1568 | rest | calls4,rodata2 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
+| 2923 | 0x333300 | FUN_00333300 | 1584 | rest | calls14,rodata2 | 0014e3f0 task_create 001a2e20 001a30f0 001a3180 00301ae0 003 | todo |  |
+| 2924 | 0x17ec90 | FUN_0017ec90 | 1600 | rest | calls4,rodata1 | 001601b0 0017e850 00180070 00181a20 | todo |  |
+| 2925 | 0x146500 | FUN_00146500 | 1616 | rest | calls4,fpu | math_fabsf 00142270 00143850 003046e0 | todo |  |
+| 2926 | 0x1905b0 | FUN_001905b0 | 1616 | rest | calls4 | 0018d010 00190c00 00323890 00323b40 | todo |  |
+| 2927 | 0x192710 | FUN_00192710 | 1616 | rest | calls5 | side_addI44 001924d0 0019fe60 00323890 00323b40 | todo |  |
+| 2928 | 0x134000 | FUN_00134000 | 1632 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
+| 2929 | 0x343980 | FUN_00343980 | 1648 | rest | calls24,rodata1 | 001010b8 0010f948 001272d8 00129f70 slots_resetGlobals slots | todo |  |
+| 2930 | 0x33f2c0 | FUN_0033f2c0 | 1664 | rest | calls9,rodata2 | task_create 00156380 003019d0 00302ea0 0030d680 0032fcd0 003 | todo |  |
+| 2931 | 0x12efd0 | FUN_0012efd0 | 1696 | rest | calls4,fpu,rodata2 | 0012e830 math_fabsf 00189fe0 003128d0 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2932 | 0x31d8f0 | FUN_0031d8f0 | 1696 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
+| 2933 | 0x33bb40 | FUN_0033bb40 | 1728 | rest | calls5 | 00302ae0 00302ba0 003396f0 0033c200 0033c460 | todo |  |
+| 2934 | 0x30b260 | FUN_0030b260 | 1760 | rest | calls10,fpu | 00103418 001039e0 00103a48 00103cc0 00103d90 00103e80 00103f | todo |  |
+| 2935 | 0x3106e0 | FUN_003106e0 | 1776 | rest | calls14,rodata1 | 0012f960 scene_change 0017db00 0018a1c0 0018a520 0019b800 00 | todo |  |
+| 2936 | 0x1369a0 | FUN_001369a0 | 1808 | rest | calls7,rodata7 | task_create side_resetByMode gfx_setFadeColors 00322b60 0032 | todo |  |
+| 2937 | 0x139620 | FUN_00139620 | 1840 | rest | calls6,rodata5 | 0014e340 task_create gfx_setFadeColors 00323890 00323b40 003 | todo |  |
+| 2938 | 0x31ff90 | FUN_0031ff90 | 1840 | rest | calls12,rodata2 | 0018a070 side_getMemberField10 0031f4c0 0031f660 0031f9f0 00 | todo |  |
+| 2939 | 0x1338a0 | FUN_001338a0 | 1888 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
+| 2940 | 0x338b80 | FUN_00338b80 | 1888 | rest | calls8,rodata2 | 0018a040 001a3210 00302ae0 00302b40 00302ba0 00302bf0 003302 | todo |  |
+| 2941 | 0x139d50 | FUN_00139d50 | 1968 | rest | calls2 | 00323890 00323b40 | todo |  |
+| 2942 | 0x172a10 | FUN_00172a10 | 1968 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2943 | 0x3383d0 | FUN_003383d0 | 1968 | rest | calls15,rodata1 | 0014e3f0 00155ca0 scene_change 0018a040 001a3420 003302f0 00 | todo |  |
+| 2944 | 0x3543f0 | FUN_003543f0 | 1968 | rest | calls13,rodata7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 0013c3f0 0013e7f0  | todo |  |
+| 2945 | 0x1756b0 | FUN_001756b0 | 1984 | rest | calls2,fpu | 001788c0 0019f6e0 | todo |  |
+| 2946 | 0x208cf0 | FUN_00208cf0 | 2000 | rest | calls20 | 0014e3f0 00156380 00203e40 002041d0 00205250 002052e0 002054 | todo |  |
+| 2947 | 0x131480 | FUN_00131480 | 2032 | rest | calls22,fpu,rodata8 | 0012f700 00131cd0 00132290 0014e340 0014e3f0 task_create ran | todo |  |
+| 2948 | 0x138c50 | FUN_00138c50 | 2032 | rest | calls2,fpu,rodata2 | 0013adf0 00314da0 | todo |  |
+| 2949 | 0x1684e0 | FUN_001684e0 | 2048 | rest | calls14 | 00167260 00168470 00168d60 00171810 00171ab0 00171ff0 0018a7 | todo |  |
+| 2950 | 0x341cc0 | FUN_00341cc0 | 2048 | rest | calls6,fpu,rodata1 | 0014e3f0 task_create 00156380 003410b0 003416c0 00342680 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 2951 | 0x13faf0 | FUN_0013faf0 | 2144 | rest | calls10 | 0013cd80 0013ce20 0013db70 0013e1d0 0016a220 00171ab0 001835 | todo |  |
+| 2952 | 0x32d410 | FUN_0032d410 | 2160 | rest | calls8 | 00197ff0 00198080 00198200 001a4c80 0032d010 0032d2a0 0032d3 | todo |  |
+| 2953 | 0x33ea40 | FUN_0033ea40 | 2176 | rest | calls8,rodata4 | task_create 00156380 00302ea0 0030d680 0032fcd0 0032ff70 003 | todo |  |
+| 2954 | 0x190f30 | FUN_00190f30 | 2192 | rest | calls5,fpu | 0013aec0 side_getMemberField10 00314da0 00323890 00323b40 | todo |  |
+| 2955 | 0x183c40 | FUN_00183c40 | 2208 | rest | calls9 | 001601a0 0016abf0 00171ab0 00171b30 0017f860 00183740 001837 | todo |  |
+| 2956 | 0x162070 | FUN_00162070 | 2256 | rest | calls11,rodata5 | array_setS16 0012f9c0 task_create 0015ed70 001601c0 00173b90 | todo |  |
+| 2957 | 0x206df0 | FUN_00206df0 | 2256 | rest | calls13,fpu,rodata1 | 00127120 001272d8 0012eef0 0012fb50 00160790 0018d780 0018da | todo |  |
+| 2958 | 0x312cb0 | FUN_00312cb0 | 2272 | rest | calls6 | 00101150 001014c8 001017f0 00102810 0010cee0 00312c20 | todo |  |
+| 2959 | 0x13a500 | FUN_0013a500 | 2288 | rest | calls5,fpu | 0014e3f0 00171be0 rand_unitFloat 00351390 00351420 | todo |  |
+| 2960 | 0x149df0 | FUN_00149df0 | 2288 | rest | calls8 | 00142270 00143280 001432f0 001433c0 00143490 00143500 001437 | todo |  |
+| 2961 | 0x352240 | FUN_00352240 | 2288 | rest | calls15,rodata9 | 0014e3f0 task_create 00156380 001a3420 00301ae0 0030d630 003 | todo |  |
+| 2962 | 0x1810e0 | FUN_001810e0 | 2368 | rest | calls28 | array_setS16 0012fe90 0015c870 001619d0 0017e850 0017ea30 00 | todo |  |
+| 2963 | 0x33d070 | FUN_0033d070 | 2368 | rest | calls7,rodata1 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 0033c4 | todo |  |
+| 2964 | 0x136040 | FUN_00136040 | 2400 | rest | calls8,rodata11 | task_create side_resetByMode gfx_setFadeColors 00322b60 0032 | todo |  |
+| 2965 | 0x19adf0 | FUN_0019adf0 | 2416 | rest | calls3,fpu | 00155ca0 scene_change 0031c880 | todo |  |
+| 2966 | 0x173c20 | FUN_00173c20 | 2512 | rest | calls10,fpu,rodata1 | 0012eef0 0012efd0 0012fb50 00160790 00189f20 0018d780 0018da | todo |  |
+| 2967 | 0x327240 | FUN_00327240 | 2656 | rest | calls12,fpu | 0031ad50 0031b0d0 0031b310 0031f4c0 00321f70 00321f90 00321f | todo |  |
+| 2968 | 0x337230 | FUN_00337230 | 2688 | rest | calls11,rodata3 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00140740 0016a220  | todo |  |
+| 2969 | 0x15f6d0 | FUN_0015f6d0 | 2768 | rest | calls5 | 0015c5b0 0015ed00 0015ed90 0015ee90 0018e360 | todo |  |
+| 2970 | 0x17c4c0 | FUN_0017c4c0 | 2864 | rest | calls5,fpu | 0014e3f0 001788c0 0017cff0 0017d260 0017d2e0 | todo |  |
+| 2971 | 0x33f940 | FUN_0033f940 | 2864 | rest | calls9,rodata3 | 00155ca0 00302ae0 00302b40 00302ba0 00302e00 00302e50 003404 | todo |  |
+| 2972 | 0x1380f0 | FUN_001380f0 | 2912 | rest | calls2,fpu,rodata2 | 0013adf0 00314da0 | todo |  |
+| 2973 | 0x1354a0 | FUN_001354a0 | 2976 | rest | calls19,fpu,rodata2 | 00131e40 00137130 0013b010 0013b150 0013b420 0014bd10 0014bd | todo |  |
+| 2974 | 0x192da0 | FUN_00192da0 | 3024 | rest | calls5,fpu,rodata8 | 001297c8 001788c0 00192d60 0020a3e0 003542b0 | todo |  |
+| 2975 | 0x324260 | FUN_00324260 | 3024 | rest | calls5,fpu,rodata1 | math_fabsf 00312b40 00314430 00321f90 00321fe0 | todo |  |
+| 2976 | 0x313590 | FUN_00313590 | 3056 | rest | calls11,fpu | 00101150 001014c8 001017f0 00102810 0010cee0 fptodp 00122918 | todo |  |
+| 2977 | 0x154ab0 | FUN_00154ab0 | 3280 | rest | calls13,rodata4 | 00130800 00155780 scene_setNext 00156380 001745f0 001a0790 0 | todo |  |
+| 2978 | 0x1986e0 | FUN_001986e0 | 3632 | rest | calls3,rodata16 | 00155ca0 0019f5f0 0019f600 | todo |  |
+| 2979 | 0x30da70 | FUN_0030da70 | 3664 | rest | calls33,fpu,rodata18 | 0012e930 0012f7f0 0012f9c0 0014b030 slots_releaseAll 00150cc | todo |  |
+| 2980 | 0x1325d0 | FUN_001325d0 | 3792 | rest | calls13,fpu | 00131e40 00132290 0013adf0 0013b010 0013b150 0014e3f0 00171b | todo |  |
+| 2981 | 0x30e8c0 | FUN_0030e8c0 | 4272 | rest | calls40,fpu,rodata18 | 0012e930 0012f7f0 0012f9c0 0013b460 0013b5e0 0013b720 0014b0 | todo |  |
+| 2982 | 0x19d740 | FUN_0019d740 | 5024 | rest | calls19,rodata12 | slots_resetGlobals scene_change 00156350 00174c40 0018a1c0 s | todo |  |
+| 2983 | 0x199510 | FUN_00199510 | 6048 | rest | calls3,rodata16 | 0019f5f0 0019f600 heap_allocFirstFit64 | todo |  |

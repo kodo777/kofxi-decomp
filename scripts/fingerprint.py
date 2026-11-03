@@ -13,6 +13,10 @@ for a in range(CODE_LO, CODE_HI, 4):
     if w >> 26 == 3:
         t = ((w & 0x3FFFFFF) << 2) | 0
         if CODE_LO <= t < CODE_HI: starts.add(t)
+import os
+def _addrs(f): return {int(l.split('\t')[0], 0) for l in open(f) if l.strip() and not l.startswith('#')} if os.path.exists(f) else set()
+starts |= _addrs('config/extra_starts.tsv')    # real functions only referenced from data / built by lui+addiu (scripts/hidden.py)
+starts -= _addrs('config/false_starts.tsv')    # Ghidra starts that are mid-function
 S = sorted(s for s in starts if CODE_LO <= s < CODE_HI)
 def feats(lo, hi):
     f = dict(words=(hi - lo) // 4, br=0, brnop=0, likely=0, jal=0, jalnop=0, mmi=0, sqlq=0, cop1=0, daddu_move=0, or_move=0, ssp=0)

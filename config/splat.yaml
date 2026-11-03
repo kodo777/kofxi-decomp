@@ -210,7 +210,7 @@ segments:
       - [0x46550, c, fun_00146450]   # game
       - [0x46590, c, fun_00146490]   # game
       - [0x46600, asm, game_146500]   # game
-      - [0x47140, asm, game_147040]   # game
+      - [0x470E0, asm, game_146fe0]   # game
       - [0x474E0, c, fun_001473e0]   # game
       - [0x47520, c, fun_00147420]   # game
       - [0x47560, c, fun_00147460]   # game
@@ -324,7 +324,7 @@ segments:
       - [0x52FE0, c, fun_00152ee0]   # game
       - [0x53000, c, fun_00152f00]   # game
       - [0x53020, asm, game_152f20]   # game
-      - [0x531C0, asm, game_1530c0]   # game
+      - [0x53100, asm, game_153000]   # game
       - [0x53440, c, fun_00153340]   # game
       - [0x53470, asm, game_153370]   # game
       - [0x53520, c, fun_00153420]   # game
@@ -699,6 +699,7 @@ segments:
       - [0x860B0, c, fun_00185fb0]   # game
       - [0x860C0, c, fun_00185fc0]   # game
       - [0x861F0, asm, game_1860f0]   # game
+      - [0x86550, asm, game_186450]   # game
       - [0x868A0, c, fun_001867a0]   # game
       - [0x86910, asm, game_186810]   # game
       - [0x86A40, c, fun_00186940]   # game
@@ -879,9 +880,9 @@ segments:
       - [0x91DA0, c, fun_00191ca0]   # game
       - [0x91DB0, c, fun_00191cb0]   # game
       - [0x91DF0, asm, game_191cf0]   # game
+      - [0x925D0, asm, game_1924d0]   # game
       - [0x92E60, c, fun_00192d60]   # game
       - [0x92EA0, asm, game_192da0]   # game
-      - [0x93A70, asm, game_193970]   # game
       - [0x93B30, c, fun_00193a30]   # game
       - [0x93B80, c, fun_00193a80]   # game
       - [0x93BC0, asm, game_193ac0]   # game
@@ -1542,7 +1543,7 @@ segments:
       - [0x230320, asm, game_330220]   # game
       - [0x2303F0, c, fun_003302f0]   # game
       - [0x230430, asm, game_330330]   # game
-      - [0x232A80, asm, game_332980]   # game
+      - [0x233400, asm, game_333300]   # game
       - [0x236AA0, c, fun_003369a0]   # game
       - [0x236B10, asm, game_336a10]   # game
       - [0x236DA0, c, fun_00336ca0]   # game
@@ -1579,7 +1580,7 @@ segments:
       - [0x23BB50, asm, game_33ba50]   # game
       - [0x23DEA0, c, fun_0033dda0]   # game
       - [0x23DF90, asm, game_33de90]   # game
-      - [0x23EB40, asm, game_33ea40]   # game
+      - [0x23FA40, asm, game_33f940]   # game
       - [0x240570, c, fun_00340470]   # game
       - [0x2405D0, asm, game_3404d0]   # game
       - [0x241180, c, fun_00341080]   # game

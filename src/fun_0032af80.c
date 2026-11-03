@@ -15,7 +15,7 @@ int FUN_0032af80(unsigned short *a, unsigned char *b, int r)
     return 1;
 }
 
-int func_0032AFE0(void)
+int FUN_0032afe0(void)
 {
     return 6;
 }

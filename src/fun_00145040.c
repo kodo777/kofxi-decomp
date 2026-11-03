@@ -13,7 +13,7 @@ int FUN_00145040(unsigned char *a, char *b)
     return 2;
 }
 
-int func_00145090(void *unused, char *b)
+int FUN_00145090(void *unused, char *b)
 {
     return (*(int *)(b + 0xdc) & 0x1e73c00) ? 32 : 0;
 }

@@ -27,7 +27,7 @@ void FUN_00161a40(short *p)
     }
 }
 
-void func_00161AB0(void)
+void FUN_00161ab0(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
         unsigned i;
@@ -46,7 +46,7 @@ void func_00161AB0(void)
     }
 }
 
-void func_00161BB0(void)
+void FUN_00161bb0(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
         unsigned i;
@@ -67,13 +67,13 @@ void func_00161BB0(void)
     g_9b4508 = 0;
 }
 
-int func_00161CA0(void) { return 0; }
-int func_00161CB0(void) { return 0; }
-int func_00161CC0(void) { return 2; }
-int func_00161CD0(void) { return 4; }
-int func_00161CE0(void) { return 0; }
+int FUN_00161ca0(void) { return 0; }
+int FUN_00161cb0(void) { return 0; }
+int FUN_00161cc0(void) { return 2; }
+int FUN_00161cd0(void) { return 4; }
+int FUN_00161ce0(void) { return 0; }
 
-int func_00161CF0(int a, float *p, int k)
+int FUN_00161cf0(int a, float *p, int k)
 {
     unsigned char c = k;
     switch (c) {

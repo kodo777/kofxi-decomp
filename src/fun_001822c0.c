@@ -14,12 +14,12 @@ int FUN_001822c0(unsigned char *p)
     return (*(unsigned int *)(q + 0x494) & 1) != 0;
 }
 
-int func_00182310(void)
+int FUN_00182310(void)
 {
     return 1;
 }
 
-int func_00182320(void)
+int FUN_00182320(void)
 {
     return 1;
 }

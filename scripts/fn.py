@@ -46,6 +46,11 @@ def unit_end(a):
     return next(s for s in starts() if s > a and s % 16 == 0)
 def cfile_rows():
     return [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t')]
+def symname(addr):   # the C symbol of the function: calib/symbols.tsv name, else FUN_<addr> (uname() is the lower-case UNIT name)
+    for l in open('calib/symbols.tsv'):
+        c = l.split('\t')
+        if len(c) > 1 and c[0].strip() and int(c[0], 0) == addr: return c[1]
+    return 'FUN_%08x' % addr
 def uname(addr):   # existing unit at this address, else the address-based name (a renamed symbol must not change where nonmatching/ attempts live)
     for r in cfile_rows():
         if r and not r[0].startswith('#') and r[0] != 'name' and int(r[1], 0) == addr: return r[0]
@@ -116,7 +121,7 @@ elif cmd == 'start':
         t = open(p).read()
         if stubs and 'build/asm_inc' not in t: open(p, 'w').write(t.replace('#include "symbols.h"\n', '#include "symbols.h"\n#include "include_asm.h"\n', 1) + '\n/* library functions inside the unit range, not part of the queue: keep these lines */\n' + stubs + '\n')
     if not os.path.exists(p):
-        open(p, 'w').write('#include "symbols.h"\n' + ('#include "include_asm.h"\n' if stubs else '') + '\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (uname(addr), addr, end - addr, uname(addr)) + ('\n/* library functions inside the unit range, not part of the queue: keep these lines */\n' + stubs + '\n' if stubs else ''))
+        open(p, 'w').write('#include "symbols.h"\n' + ('#include "include_asm.h"\n' if stubs else '') + '\n/* %s 0x%X, %d bytes */\nvoid %s(void)\n{\n}\n' % (symname(addr), addr, end - addr, symname(addr)) + ('\n/* library functions inside the unit range, not part of the queue: keep these lines */\n' + stubs + '\n' if stubs else ''))
     r = make('split'); print(r.stdout[-300:], r.stderr[-600:]); print('unit', name, 'created:', p)
 elif cmd == 'check':
     u = sys.argv[2]

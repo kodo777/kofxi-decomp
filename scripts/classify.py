@@ -86,6 +86,10 @@ while True:
     size, start, kind, fs, new = min(cand)
     for f in fs: lab[f] = new
     decisions.append('tiny %s run %06x n=%d bytes=%d -> %s (larger neighbour)' % (kind, start, len(fs), size, new))
+import os
+if os.path.exists('config/label_overrides.tsv'):   # pinned labels (borderline functions that a re-fit must not flip)
+    for l in open('config/label_overrides.tsv'):
+        if l.strip() and not l.startswith('#'): a_, v_ = l.split('\t')[:2]; lab[int(a_, 0)] = v_
 json.dump({hex(a): lab[a] for a in A}, open('build/labels.json', 'w'))
 runs = build_runs()
 rep = open('build/classify_report.txt', 'w')

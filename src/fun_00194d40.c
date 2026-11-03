@@ -11,7 +11,7 @@ int FUN_00194d40(int a, int b, int c)
 }
 
 /* 0x194D70 */
-int func_00194D70(void)
+int FUN_00194d70(void)
 {
     return 0;
 }
