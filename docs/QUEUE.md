@@ -598,7 +598,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 586 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
 | 587 | 0x161a40 | FUN_00161a40 | 112 | leaf | - |  | matched | src/fun_00161a40.c |
 | 588 | 0x180230 | FUN_00180230 | 112 | leaf | - |  | matched | src/fun_00180230.c |
-| 589 | 0x1820a0 | FUN_001820a0 | 112 | leaf | - |  | failed | best 97.4%: ok flag emits addiu not daddiu a1,1; final compare uses slt v0 not slt at. Tried int/long/char/uchar ok, >= vs !(<), nested if, if/else returns |
+| 589 | 0x1820a0 | FUN_001820a0 | 112 | leaf | - |  | todo | retry: best 97.4%: ok flag emits addiu not daddiu a1,1; final compare uses slt v0 not slt at. Tried int/long/char/uchar ok, >= vs !(<), nested if, if/else returns |
 | 590 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | matched | src/fun_00188f90.c |
 | 591 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
 | 592 | 0x18dad0 | FUN_0018dad0 | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
