@@ -266,6 +266,7 @@ segments:
       - [0x485D0, asm, game_1484d0]   # game
       - [0x487B0, c, fun_001486b0]   # game
       - [0x487D0, asm, game_1486d0]   # game
+      - [0x48D60, c, fun_00148c60]   # game
       - [0x48DA0, c, fun_00148ca0]   # game
       - [0x48E10, asm, game_148d10]   # game
       - [0x48EC0, c, fun_00148dc0]   # game
