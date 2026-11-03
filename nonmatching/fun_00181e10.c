@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: only diff is li a1,1 as daddiu (target) vs addiu (ours); tried int,long,long long,unsigned int,u8,u16,char for the flag local (u8/u16/char add extend ops) */
+/* NON-MATCHING best attempt: best 97.5%: only diff li a1,1 daddiu (target) vs addiu; retry tried: u8 local (daddiu but adds andi a1,0xff x2, 90.6%); u8-returning static inline helper (daddiu, no andi, but flag init moves after the NULL check and bnez->bnezl, 87.9%; passing a=0 in as param same). Next: keep u8 inline idea but force init before NULL test */
 #include "symbols.h"
 
 /* FUN_00181e10 0x181E10, 96 bytes */
