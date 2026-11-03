@@ -500,6 +500,8 @@ segments:
       - [0x610E0, c, fun_00160fe0]   # game
       - [0x61110, c, fun_00161010]   # game
       - [0x61140, asm, game_161040]   # game
+      - [0x61670, c, fun_00161570]   # game
+      - [0x61780, asm, game_161680]   # game
       - [0x61AB0, c, fun_001619b0]   # game
       - [0x61AD0, c, fun_001619d0]   # game
       - [0x61B40, c, fun_00161a40]   # game
