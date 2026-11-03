@@ -661,3 +661,6 @@ extern char s_3dcf10[];  /* 0x3DCF10 */
 extern unsigned char g_415d10;  /* 0x415D10 */
 extern short g_9bdb28;  /* 0x9BDB28 */
 extern short g_9bdb2a;  /* 0x9BDB2A */
+extern short g_1dcf350, g_1dcf352;
+extern unsigned short g_1dcf354, g_1dcf356;
+extern unsigned char g_1dcf358;

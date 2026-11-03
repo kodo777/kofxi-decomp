@@ -656,7 +656,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 644 | 0x321940 | FUN_00321940 | 128 | leaf | - |  | matched | src/fun_00321940.c |
 | 645 | 0x3219c0 | FUN_003219c0 | 128 | leaf | - |  | matched | src/fun_003219c0.c |
 | 646 | 0x321a40 | FUN_00321a40 | 128 | leaf | - |  | matched | src/fun_00321a40.c |
-| 647 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | todo |  |
+| 647 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 648 | 0x33a8d0 | gfx_setScreenSizeByMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 649 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
 | 650 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
