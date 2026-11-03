@@ -10813,6 +10813,7 @@ g_1de4378 = 0x1DE4378;
 g_1de4380 = 0x1DE4380;
 g_1dedd80 = 0x1DEDD80;
 g_1dedd90 = 0x1DEDD90;
+g_1dedda0 = 0x1DEDDA0;
 g_1dedddc0 = 0x1DEDDC0;
 g_1dfbdc0 = 0x1DFBDC0;
 g_1dfbe80 = 0x1DFBE80;

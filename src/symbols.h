@@ -638,3 +638,5 @@ extern int g_1ddeaa0;    /* 0x1DDEAA0 */
 extern int g_1ddeaa4;    /* 0x1DDEAA4 */
 void FUN_00341720(void);  /* 0x341720 */
 void FUN_003410b0(void);  /* 0x3410B0 */
+extern char g_1dedda0[];   /* 0x1DEDDA0 */
+void FUN_0034aa00(void);  /* 0x34AA00 */
