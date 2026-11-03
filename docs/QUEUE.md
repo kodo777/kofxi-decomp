@@ -1303,7 +1303,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1292 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | failed | best 98.5%: only lui temp regs differ (v0/v1 swapped for g_1ddea58/g_1ddea90 and aa8/aac); tried direct globals, local ptr before/after store, #define, unsigned g_1ddea90 |
 | 1293 | 0x343510 | FUN_00343510 | 112 | rest | calls2 | 00156350 002099d0 | matched | src/fun_00343510.c |
 | 1294 | 0x344310 | FUN_00344310 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343510 | matched | src/fun_00344310.c |
-| 1295 | 0x344380 | FUN_00344380 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343460 | todo |  |
+| 1295 | 0x344380 | FUN_00344380 | 112 | rest | calls5 | 0010caf0 0010cb50 002099e0 00342d00 00343460 | matched | src/fun_00344380.c |
 | 1296 | 0x3447d0 | FUN_003447d0 | 112 | rest | calls4,rodata2 | 0020a460 0020a660 0020e310 00344720 | todo |  |
 | 1297 | 0x344ca0 | FUN_00344ca0 | 112 | rest | calls2,rodata1 | 00156350 001a82e0 | todo |  |
 | 1298 | 0x3457e0 | FUN_003457e0 | 112 | rest | calls3 | 001a48c0 002099d0 002099e0 | todo |  |
