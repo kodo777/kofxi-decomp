@@ -203,7 +203,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 191 | 0x32acc0 | FUN_0032acc0 | 16 | leaf | - |  | matched | done before the queue existed |
 | 192 | 0x32acd0 | FUN_0032acd0 | 16 | leaf | - |  | matched | done before the queue existed |
 | 193 | 0x32ae60 | FUN_0032ae60 | 16 | leaf | - |  | matched | src/fun_0032ae60.c |
-| 194 | 0x32aed0 | FUN_0032aed0 | 16 | leaf | - |  | todo |  |
+| 194 | 0x32aed0 | FUN_0032aed0 | 16 | leaf | - |  | matched | src/fun_0032aed0.c |
 | 195 | 0x32aee0 | FUN_0032aee0 | 16 | leaf | - |  | todo |  |
 | 196 | 0x32aef0 | FUN_0032aef0 | 16 | leaf | - |  | todo |  |
 | 197 | 0x32af00 | FUN_0032af00 | 16 | leaf | - |  | todo |  |
