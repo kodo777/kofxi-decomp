@@ -9596,6 +9596,7 @@ FUN_00349200 = 0x349200; // type:func
 FUN_00349240 = 0x349240; // type:func
 FUN_00349280 = 0x349280; // type:func
 FUN_00349680 = 0x349680; // type:func
+FUN_00349970 = 0x349970;
 FUN_003499d0 = 0x3499D0; // type:func
 FUN_00349a30 = 0x349A30; // type:func
 FUN_00349ba0 = 0x349BA0; // type:func

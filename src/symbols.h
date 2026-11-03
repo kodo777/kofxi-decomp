@@ -611,6 +611,7 @@ extern SceneFn  g_1dfbea0;     /* 0x1DFBEA0 */
 extern int      g_1dfbeb0;     /* 0x1DFBEB0 */
 extern int      g_1dfbeb4;     /* 0x1DFBEB4 */
 extern int      g_1dfbeb8;     /* 0x1DFBEB8 */
+void FUN_00349970();           /* 0x349970 */
 void FUN_0020a460(void);
 void FUN_0020e910(int a, char *b, char *c);
 void FUN_0020e310(char *a, char *b);
