@@ -653,3 +653,5 @@ extern int g_415cb0;  /* 0x415CB0 */
 extern unsigned char g_415cb8;  /* 0x415CB8 */
 extern char s_3dcf10[];  /* 0x3DCF10 */
 extern unsigned char g_415d10;  /* 0x415D10 */
+extern short g_9bdb28;  /* 0x9BDB28 */
+extern short g_9bdb2a;  /* 0x9BDB2A */
