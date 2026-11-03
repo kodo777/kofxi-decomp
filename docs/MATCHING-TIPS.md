@@ -120,3 +120,4 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 
 - Compound assignment vs temp: `c = p->s6; p->s6 = c + p->sA;` made CW store early (sh hoisted, `bnezl` on the following branch). `p->s6 += p->sA;` keeps the sh late enough to land in the next `bnez` delay slot (FUN_00160790).
 - **An unexplained `move t0,xx` / `move t0,zero` before a call is a 5th argument** (t0 = a4 in the EABI). Check the callee's real arity in `src/` before fighting the scheduler; m2c drops it (FUN_001492e0, task_create).
+- **`andi 0xffff` at the end of *both* float->unsigned conversion paths (after the plain `trunc.w.s`/`mfc1` and after the `or 0x80000000`) = a direct `(unsigned short)floatExpr` cast.** `(unsigned short)(unsigned int)floatExpr` converts to u32 first and masks only once after the join (FUN_0032b3e0, 96.4% -> 100%).
