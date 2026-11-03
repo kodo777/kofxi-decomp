@@ -1514,6 +1514,8 @@ segments:
       - [0x22D490, c, fun_0032d390]   # game
       - [0x22D4D0, c, fun_0032d3d0]   # game
       - [0x22D510, asm, game_32d410]   # game
+      - [0x22FB10, c, fun_0032fa10]   # game
+      - [0x22FB80, asm, game_32fa80]   # game
       - [0x22FBF0, c, fun_0032faf0]   # game
       - [0x22FCA0, c, fun_0032fba0]   # game
       - [0x22FD40, c, fun_0032fc40]   # game
