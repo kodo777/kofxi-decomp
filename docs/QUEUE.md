@@ -793,7 +793,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 781 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
 | 782 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
 | 783 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
-| 784 | 0x354d30 | FUN_00354d30 | 240 | leaf | - |  | failed | best 77.1%: switch on g_1dfbed2 + tail (a&0x80)//(a&0x40000) match; case 0 differs: target loads g_1dfbee4 first (lw a3) with unfilled delay slots (beqz+nop), ours schedules loads later. Tried flags local, RMW first, if/else (worse 66.9%), default placement |
+| 784 | 0x354d30 | FUN_00354d30 | 240 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 77.1%: switch on g_1dfbed2 + tail (a&0x80)//(a&0x40000) match; case 0 differs: target loads g_1dfbee4 first (lw a3) with unfilled delay slots (beqz+nop), ours schedules loads later. Tried flags local, RMW first, if/else (worse 66.9%), default placement |
 | 785 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 786 | 0x161ab0 | FUN_00161ab0 | 256 | leaf | - |  | matched | done before the queue existed |
 | 787 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
