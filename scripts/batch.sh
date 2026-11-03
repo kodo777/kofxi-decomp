@@ -10,7 +10,8 @@
 # Retry tier (status `retry`, at the end of the queue): Opus first (no Sonnet pass), permuter if >= PERM_MIN% register-only, otherwise parked.
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
-# Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3.
+# Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3,
+#   then port permuter score-0 results (scripts/permport.py: verified and committed automatically, else left pending with a note).
 # `batch.sh --tier retry N` runs only the retry rows.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   (4 also: stray files left after STRAY_MAX (3) items in a row)
@@ -71,6 +72,10 @@ if ! git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patc
 fi
 if [ -n "$(git status --porcelain)" ]; then say "working tree not clean, refusing to start"; git status --short | tee -a "$SUMMARY"; exit 3; fi
 if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight, refusing to start"; exit 3; fi
+# permuter score-0 results are ported automatically (scripts/permport.py: substitute the function, fn.py check, make verify, commit; a failure is rolled back and left pending with a note in build/permuter/<name>/port.txt)
+python3 -I scripts/permport.py 2>&1 | sed 's/^/pre-flight: permport: /' | tee -a "$SUMMARY"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "permport failed or could not roll back, refusing to start"; exit 3; fi
+if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
 
 # clean_strays ADDR : untracked leftovers of the agent are MOVED (never deleted) to build/stray/<stamp>/ and logged. A leftover is
 #   (a) any untracked file whose name contains .tmp/.new/.bak/.orig/.rej (symbols.h.tmp, LOG.md.tmpnote ...), or
