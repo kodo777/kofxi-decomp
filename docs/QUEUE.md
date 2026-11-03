@@ -589,7 +589,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 577 | 0x1447c0 | FUN_001447c0 | 112 | leaf | fpu |  | matched | src/fun_001447c0.c |
 | 578 | 0x144830 | FUN_00144830 | 112 | leaf | fpu |  | matched | src/fun_00144830.c |
 | 579 | 0x1448a0 | FUN_001448a0 | 112 | leaf | fpu |  | matched | src/fun_001448a0.c |
-| 580 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | todo |  |
+| 580 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | failed | best 88.0%: target hoists mtc1 zero,f0 before the stores and uses swc1 in the true branch (int 0x43340000 in else); CW folds float 0.0f to sw zero (tried local/register float z, ternary, float literals) |
 | 581 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | todo |  |
 | 582 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
 | 583 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~60%: 4 stores via separate lui/addiu per field symbol (g_9b44d4/d8/dc/de char arrays + i=g_9b44d0*12) right, but target reloads g_9b44d0 (lbu) after all stores and schedules addr computations first; ours hoists the load/increment. Tried struct array, per-field E4/E2 arrays, volatile g_9b44d0, volatile cast on reload. |
