@@ -50,7 +50,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 38 | 0x143970 | FUN_00143970 | 16 | leaf | - |  | matched | done before the queue existed |
 | 39 | 0x143c00 | FUN_00143c00 | 16 | leaf | - |  | matched | src/fun_00143c00.c |
 | 40 | 0x143fd0 | FUN_00143fd0 | 16 | leaf | - |  | matched | src/fun_00143fd0.c |
-| 41 | 0x1444b0 | FUN_001444b0 | 16 | leaf | - |  | todo |  |
+| 41 | 0x1444b0 | FUN_001444b0 | 16 | leaf | - |  | matched | src/fun_001444b0.c |
 | 42 | 0x14a9b0 | FUN_0014a9b0 | 16 | leaf | - |  | todo |  |
 | 43 | 0x14b540 | FUN_0014b540 | 16 | leaf | - |  | matched | src/fun_0014b540.c |
 | 44 | 0x14ba70 | FUN_0014ba70 | 16 | leaf | - |  | matched | src/fun_0014ba70.c |
