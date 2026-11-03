@@ -612,6 +612,10 @@ extern int      g_1dfbeb8;     /* 0x1DFBEB8 */
 void FUN_0020a460(void);
 void FUN_0020e910(int a, char *b, char *c);
 void FUN_0020e310(char *a, char *b);
+void FUN_0020a660(unsigned int mode, int a1);
+void FUN_00344720(int a, int b, int c);
+extern char s_3d4880[], s_3d49d0[];
+extern int g_3d4050, g_3d4058;
 extern char s_3d64c0[], s_3d6700[], s_3d6610[];
 extern char s_3dd130[];
 void FUN_001a40d0();
