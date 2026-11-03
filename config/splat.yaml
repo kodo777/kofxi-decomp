@@ -181,7 +181,8 @@ segments:
       - [0x43A80, c, fun_00143980]   # game
       - [0x43AC0, asm, game_1439c0]   # game
       - [0x43C80, c, fun_00143b80]   # game
-      - [0x43CA0, asm, game_143ba0]   # game
+      - [0x43CA0, c, fun_00143ba0]   # game
+      - [0x43CC0, asm, game_143bc0]   # game
       - [0x43D00, c, fun_00143c00]   # game
       - [0x43D10, c, fun_00143c10]   # game
       - [0x43D60, asm, game_143c60]   # game

@@ -224,7 +224,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 212 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
 | 213 | 0x13e6a0 | FUN_0013e6a0 | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
 | 214 | 0x143b80 | FUN_00143b80 | 32 | leaf | - |  | matched | src/fun_00143b80.c |
-| 215 | 0x143ba0 | FUN_00143ba0 | 32 | leaf | - |  | todo |  |
+| 215 | 0x143ba0 | FUN_00143ba0 | 32 | leaf | - |  | matched | src/fun_00143ba0.c |
 | 216 | 0x143bc0 | FUN_00143bc0 | 32 | leaf | - |  | todo |  |
 | 217 | 0x143be0 | FUN_00143be0 | 32 | leaf | - |  | todo |  |
 | 218 | 0x143c40 | FUN_00143c40 | 32 | leaf | - |  | matched | done before the queue existed |
