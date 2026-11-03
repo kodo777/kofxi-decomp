@@ -628,7 +628,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 616 | 0x160a40 | FUN_00160a40 | 128 | leaf | - |  | matched | done before the queue existed |
 | 617 | 0x160b30 | FUN_00160b30 | 128 | leaf | - |  | matched | done before the queue existed |
 | 618 | 0x160cd0 | FUN_00160cd0 | 128 | leaf | - |  | matched | src/fun_00160cd0.c |
-| 619 | 0x160d50 | FUN_00160d50 | 128 | leaf | - |  | todo |  |
+| 619 | 0x160d50 | FUN_00160d50 | 128 | leaf | - |  | matched | src/fun_00160d50.c |
 | 620 | 0x160dd0 | FUN_00160dd0 | 128 | leaf | - |  | todo |  |
 | 621 | 0x163080 | FUN_00163080 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 85.6%: do-while loop with p[0x24] test; target uses bnezl with i++ in delay slot + b exit (while-shaped, guard slt not duplicated); while form gives 79.4%, for form 55% |
 | 622 | 0x164740 | FUN_00164740 | 128 | leaf | - |  | matched | src/fun_00164740.c |
