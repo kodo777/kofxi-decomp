@@ -1,0 +1,20 @@
+#include "symbols.h"
+#include "include_asm.h"
+
+extern void FUN_001284a8();
+extern void FUN_001a50c0(int *a, int *b);
+extern char s_3e69b0[];
+
+/* FUN_001a58d0 0x1A58D0, 56 bytes */
+void FUN_001a58d0(void)
+{
+    int a, b;
+    FUN_001a50c0(&a, &b);
+    FUN_001284a8(s_3e69b0, a, b);
+}
+
+/* library functions inside the unit range, not part of the queue: keep these lines */
+INCLUDE_ASM("build/asm_inc", FUN_001a5908);
+INCLUDE_ASM("build/asm_inc", FUN_001a5a68);
+INCLUDE_ASM("build/asm_inc", FUN_001a5ed8);
+INCLUDE_ASM("build/asm_inc", FUN_001a6158);

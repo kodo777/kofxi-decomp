@@ -880,7 +880,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 869 | 0x352000 | FUN_00352000 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352000.c |
 | 870 | 0x3520f0 | FUN_003520f0 | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_003520f0.c |
 | 871 | 0x352120 | FUN_00352120 | 48 | rest | calls2 | 002099d0 00351fa0 | matched | src/fun_00352120.c |
-| 872 | 0x1a58d0 | FUN_001a58d0 | 56 | rest | calls2,rodata1 | 001284a8 001a50c0 | blocked | tooling: unit range cannot end before an unqueued library function that starts 8-aligned: the next asm piece would need 8-byte section alignment (gas .text is 16, splat cuts and gen_splat_yaml assert 16-aligned). Candidates: objcopy --set-section-alignment on the asm piece, or INCLUDE_ASM of the swallowed lib functions. Same limit as the .data case of 0x31FF10 |
+| 872 | 0x1a58d0 | FUN_001a58d0 | 56 | rest | calls2,rodata1 | 001284a8 001a50c0 | matched | src/fun_001a58d0.c |
 | 873 | 0x12edd0 | FUN_0012edd0 | 64 | rest | calls2 | 0019f680 0032c8b0 | matched | src/fun_0012edd0.c |
 | 874 | 0x130e30 | FUN_00130e30 | 64 | rest | calls2 | scene_change 001a0cc0 | matched | src/fun_00130e30.c |
 | 875 | 0x134930 | FUN_00134930 | 64 | rest | calls1 | scene_change | matched | src/fun_00134930.c |
