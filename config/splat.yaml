@@ -786,6 +786,8 @@ segments:
       - [0x81E50, c, fun_00181d50]   # game
       - [0x81E90, c, fun_00181d90]   # game
       - [0x81F10, asm, game_181e10]   # game
+      - [0x81F70, c, fun_00181e70]   # game
+      - [0x82040, asm, game_181f40]   # game
       - [0x82120, c, fun_00182020]   # game
       - [0x821A0, c, fun_001820a0]   # game
       - [0x82210, asm, game_182110]   # game
