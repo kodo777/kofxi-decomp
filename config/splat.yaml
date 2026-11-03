@@ -515,6 +515,8 @@ segments:
       - [0x6B860, asm, game_16b760]   # game
       - [0x6FF30, c, fun_0016fe30]   # game
       - [0x6FFA0, asm, game_16fea0]   # game
+      - [0x70690, c, fun_00170590]   # game
+      - [0x706A0, asm, game_1705a0]   # game
       - [0x70A70, c, fun_00170970]   # game
       - [0x70AD0, c, scene_cntdemoa]   # game
       - [0x70B90, c, fun_00170a90]   # game
