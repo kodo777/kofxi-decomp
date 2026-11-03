@@ -1399,7 +1399,7 @@ segments:
       - [0x21E1F0, asm, game_31e0f0]   # game
       - [0x21E5E0, c, fun_0031e4e0]   # game
       - [0x21E650, c, fun_0031e550]   # game
-      - [0x21E690, asm, game_31e590]   # game
+      - [0x21E690, c, fun_0031e590]   # game
       - [0x21E8F0, c, fun_0031e7f0]   # game
       - [0x21E920, asm, game_31e820]   # game
       - [0x21EB20, c, fun_0031ea20]   # game
