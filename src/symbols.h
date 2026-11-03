@@ -640,3 +640,10 @@ void FUN_00341720(void);  /* 0x341720 */
 void FUN_003410b0(void);  /* 0x3410B0 */
 extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
+extern signed char g_1dfbed0;  /* 0x1DFBED0 */
+void FUN_0015c2f0(void);  /* 0x15C2F0 */
+void FUN_0014b030(void);  /* 0x14B030 */
+void FUN_00353500(void);  /* 0x353500 */
+void FUN_0013b720(void);  /* 0x13B720 */
+void FUN_00305940(void);  /* 0x305940 */
+void FUN_0030da70(void);  /* 0x30DA70 */

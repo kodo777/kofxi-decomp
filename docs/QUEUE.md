@@ -1320,7 +1320,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1309 | 0x351290 | FUN_00351290 | 112 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351290.c |
 | 1310 | 0x351f20 | FUN_00351f20 | 112 | rest | calls2 | 002099d0 00346040 | matched | src/fun_00351f20.c |
 | 1311 | 0x354160 | FUN_00354160 | 112 | rest | calls1 | 003114d0 | matched | src/fun_00354160.c |
-| 1312 | 0x3542f0 | FUN_003542f0 | 112 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003535 | todo |  |
+| 1312 | 0x3542f0 | FUN_003542f0 | 112 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003535 | matched | src/fun_003542f0.c |
 | 1313 | 0x1370b0 | FUN_001370b0 | 128 | rest | calls6 | 0014cc60 0014d1f0 00155a10 0018f5a0 0019f300 0032c8e0 | todo |  |
 | 1314 | 0x13c3f0 | FUN_0013c3f0 | 128 | rest | calls3 | 0013da20 0013faf0 0018a010 | todo |  |
 | 1315 | 0x13c670 | FUN_0013c670 | 128 | rest | calls4,fpu | 0013e200 0016a220 00171ab0 rand_unitFloat | todo |  |

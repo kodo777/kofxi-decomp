@@ -10833,6 +10833,7 @@ g_1dfbeb0 = 0x1DFBEB0;
 g_1dfbeb4 = 0x1DFBEB4;
 g_1dfbeb8 = 0x1DFBEB8;
 g_1dfbec0 = 0x1DFBEC0;
+g_1dfbed0 = 0x1DFBED0;
 g_1dfbed1 = 0x1DFBED1;
 g_1dfbed2 = 0x1DFBED2;
 g_1dfbed4 = 0x1DFBED4;
