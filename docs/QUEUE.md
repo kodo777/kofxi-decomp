@@ -371,7 +371,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 359 | 0x176a50 | FUN_00176a50 | 48 | leaf | rodata1 |  | matched | src/fun_00176a50.c |
 | 360 | 0x176a80 | FUN_00176a80 | 48 | leaf | rodata1 |  | matched | src/fun_00176a80.c |
 | 361 | 0x1786f0 | FUN_001786f0 | 48 | leaf | - |  | matched | src/fun_001786f0.c |
-| 362 | 0x17a500 | FUN_0017a500 | 48 | leaf | - |  | todo |  |
+| 362 | 0x17a500 | FUN_0017a500 | 48 | leaf | - |  | matched | src/fun_0017a500.c |
 | 363 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
 | 364 | 0x187000 | FUN_00187000 | 48 | leaf | - |  | matched | src/fun_00187000.c |
 | 365 | 0x187030 | FUN_00187030 | 48 | leaf | - |  | matched | src/fun_00187030.c |
