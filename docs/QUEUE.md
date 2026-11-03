@@ -563,7 +563,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 551 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 76.4%: range-check branch is beqz+nop+b (target bnezl with li -1 in delay slot) and last test beqzl vs bnez/nop/b/move; tried early returns, nested if, r-variable chain, ternary chain, && |
 | 552 | 0x1963b0 | FUN_001963b0 | 96 | leaf | - |  | failed | best 99.5%: only slti result reg differs (target at, ours v0); tried nested/early-return/// forms, int vs uchar arg, local temp, range compare |
 | 553 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
-| 554 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | todo |  |
+| 554 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
 | 555 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 556 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
 | 557 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | parked | parked after batch 20261031-200032 / batch note: best 92.6%: retry tried merged a<33//a==255 + ternary ?1:0 tail and r=1; (r<<n)&m ? r : 0 tail; both give sltu v0,zero,v0 (bool conversion) instead of beqzl+move v0,zero, and slti still goes to v0 not at. Untried: goto/single-exit with r live across the 255 compare, unsigned short temp for mask, char return type |
