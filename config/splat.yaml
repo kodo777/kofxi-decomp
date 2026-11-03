@@ -1479,7 +1479,8 @@ segments:
       - [0x22A980, asm, game_32a880]   # game
       - [0x22AD00, c, fun_0032ac00]   # game
       - [0x22AD30, c, fun_0032ac30]   # game
-      - [0x22AD70, asm, game_32ac70]   # game
+      - [0x22AD70, c, fun_0032ac70]   # game
+      - [0x22ADE0, asm, game_32ace0]   # game
       - [0x22B040, c, fun_0032af40]   # game
       - [0x22B080, asm, game_32af80]   # game
       - [0x22B260, c, fun_0032b160]   # game
