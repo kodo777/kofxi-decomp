@@ -1318,7 +1318,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1307 | 0x34a040 | FUN_0034a040 | 112 | rest | calls1 | 00155ca0 | matched | src/fun_0034a040.c |
 | 1308 | 0x34a990 | FUN_0034a990 | 112 | rest | calls3 | 00127120 0020fe58 00347260 | matched | src/fun_0034a990.c |
 | 1309 | 0x351290 | FUN_00351290 | 112 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351290.c |
-| 1310 | 0x351f20 | FUN_00351f20 | 112 | rest | calls2 | 002099d0 00346040 | todo |  |
+| 1310 | 0x351f20 | FUN_00351f20 | 112 | rest | calls2 | 002099d0 00346040 | matched | src/fun_00351f20.c |
 | 1311 | 0x354160 | FUN_00354160 | 112 | rest | calls1 | 003114d0 | todo |  |
 | 1312 | 0x3542f0 | FUN_003542f0 | 112 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003535 | todo |  |
 | 1313 | 0x1370b0 | FUN_001370b0 | 128 | rest | calls6 | 0014cc60 0014d1f0 00155a10 0018f5a0 0019f300 0032c8e0 | todo |  |
