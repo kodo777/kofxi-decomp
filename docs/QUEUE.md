@@ -674,7 +674,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 662 | 0x164550 | FUN_00164550 | 144 | leaf | - |  | matched | src/fun_00164550.c |
 | 663 | 0x171cb0 | FUN_00171cb0 | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
 | 664 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
-| 665 | 0x17ab20 | FUN_0017ab20 | 144 | leaf | - |  | todo |  |
+| 665 | 0x17ab20 | FUN_0017ab20 | 144 | leaf | - |  | failed | best 92.6%: loop and sizes match (136 bytes); remaining diff is load order: target does lbu a1->0x19 before lbu g_9bb570 (with lui for g after the sw) and reuses the loaded g in addiu -1, ours loads g first. Tried operand swap, local copy of g early/late, store order, do/for loops. |
 | 666 | 0x17af80 | FUN_0017af80 | 144 | leaf | - |  | matched | src/fun_0017af80.c |
 | 667 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
 | 668 | 0x184bb0 | obj_clearFlagHandlers | 144 | leaf | - |  | matched | src/fun_00184bb0.c |
