@@ -88,7 +88,7 @@ echo "$LAST_OUT" | grep -q '^\[3/3\]' && ok "stopped on item 3" || bad "did not 
 cd "$ROOT" || exit 2
 touched=$(find tools analysis/ -follow -newer "$MARK" -type f 2>/dev/null | head -5)
 [ -z "$touched" ] && ok "nothing modified under the real tools/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
-[ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
+[ -z "$(env -u GIT_CONFIG_COUNT git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ $fail = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 exit $fail

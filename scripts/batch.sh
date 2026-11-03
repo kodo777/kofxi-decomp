@@ -83,11 +83,12 @@ if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then
 # Anything else untracked (e.g. a non-scratch file under src/) is left alone and trips the dirty-tree stop (exit 4).
 # strays_in_row counts consecutive items that left any; STRAY_MAX (3) in a row stops the batch (exit 4): the agent is not following the scratch rule.
 clean_strays() {
-  local addr=$1 f dst n=0
+  local addr=$1 f dst t k n=0
   while IFS= read -r f; do
     if [[ "$f" =~ \.(tmp|new|bak|orig|rej) ]] || { [ ! -s "$f" ] && [[ ! "$f" =~ ^(src|include|nonmatching|calib|config)/ ]]; }; then
       dst=build/stray/$STAMP; mkdir -p "$dst"
-      mv -- "$f" "$dst/$addr-${f//\//__}" && say "    stray file after $addr: moved $f ($(stat -c %s -- "$dst/$addr-${f//\//__}") bytes) to $dst/" && n=$((n + 1))
+      t=$dst/$addr-${f//\//__}; k=1; while [ -e "$t" ]; do k=$((k + 1)); t=$dst/$addr-${f//\//__}.$k; done   # never overwrite an earlier stray (same address retried)
+      mv -- "$f" "$t" && say "    stray file after $addr: moved $f ($(stat -c %s -- "$t") bytes) to $dst/" && n=$((n + 1))
     fi
   done < <(git ls-files --others --exclude-standard)
   if [ $n -gt 0 ]; then strays_in_row=$((strays_in_row + 1)); else strays_in_row=0; fi
