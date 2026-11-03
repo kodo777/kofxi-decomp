@@ -1263,7 +1263,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1252 | 0x1883c0 | FUN_001883c0 | 112 | rest | calls1 | 00168e60 | matched | src/fun_001883c0.c |
 | 1253 | 0x189480 | FUN_00189480 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189480.c |
 | 1254 | 0x189550 | FUN_00189550 | 112 | rest | calls1 | 00164c60 | matched | src/fun_00189550.c |
-| 1255 | 0x189760 | FUN_00189760 | 112 | rest | calls1 | 00160f80 | todo |  |
+| 1255 | 0x189760 | FUN_00189760 | 112 | rest | calls1 | 00160f80 | matched | src/fun_00189760.c |
 | 1256 | 0x19c9e0 | FUN_0019c9e0 | 112 | rest | calls1 | 0018a010 | todo |  |
 | 1257 | 0x1a45a0 | FUN_001a45a0 | 112 | rest | calls2 | 001014c8 0020a460 | todo |  |
 | 1258 | 0x1a56a0 | FUN_001a56a0 | 112 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
