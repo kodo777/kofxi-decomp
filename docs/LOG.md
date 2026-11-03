@@ -327,3 +327,6 @@ Matched in 4 attempts. `base + idx` operand order (addu a1,a1,a2) came from `(un
 ## 2026-11-02 PCSX2 results applied
 Camera block renamed from the PCSX2 session (margin*/view*/home*/unk_4A, scrollX/scrollY and stage size confirmed), gfx_setBgColors -> gfx_setFadeColors (confirmed; params
 topLeft/topRight/bottom, 0xAARRGGBB). Applied by build/apply-pcsx2.sh with `make verify` byte-identical after each group; details in docs/PASS-PLAN.md section 5.
+
+## 2026-11-03
+FUN_00173ac0 matched: loops FUN_00173b30/FUN_00160750 over n 0x28-byte entries. Register order fixed by local declaration order (i, q, cnt).
