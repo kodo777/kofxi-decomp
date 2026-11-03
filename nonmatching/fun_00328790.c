@@ -5,11 +5,10 @@ typedef struct { short x, y; unsigned short n; } A;
 typedef struct { char pad[12]; short x, y; char pad2[198]; unsigned short cnt; } B;
 
 int FUN_00328790(A *a, B *b) {
-    int r;
-    b->x = b->x + a->x;
-    b->y = b->y + a->y;
-    b->cnt++;
-    r = 0x103;
+    int r = 0x103;
+    b->x = a->x + b->x;
+    b->y = a->y + b->y;
+    b->cnt = b->cnt + 1;
     if (b->cnt >= a->n) {
         b->cnt = 0;
         r = 0x403;
