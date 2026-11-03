@@ -1,10 +1,10 @@
 """Port permuter score-0 results: scripts/permport.py   (run by batch.sh pre-flight; safe to run by hand with no batch running)
 For every build/permuter/FUN_x/output-0-*/source.c whose unit is still a nonmatching/ attempt (no cfiles row):
-  patch (diff base.c -> source.c) onto nonmatching/<unit>.c  ->  fn.py start  ->  fn.py check (all functions 100%, make verify)  ->  fn.py done  ->  commit "match: ...".
+  substitute the permuted function (the permuter re-prints the whole file, so no textual diff) for the one in nonmatching/<unit>.c  ->  fn.py start  ->  fn.py check (all functions 100%, make verify)  ->  fn.py done  ->  commit "match: ...".
 Anything that fails is rolled back completely (tree and image as before) and left pending: build/permuter/<name>/port.txt holds the sha1 of the output
 that was tried and the reason, so it is not retried until a different output appears. Prints one line per candidate; exit 0 unless the rollback itself failed (exit 3).
 """
-import glob, hashlib, os, re, shutil, subprocess, sys, tempfile
+import glob, hashlib, os, re, subprocess, sys
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def fn(*a): return sh([PY, '-I', 'scripts/fn.py', *a])
@@ -14,6 +14,16 @@ if os.path.exists('build/batch.lock') and 'BATCH_RUNNING' not in os.environ:
 if sh(['git', 'status', '--porcelain']).stdout.strip(): sys.exit('working tree not clean, refusing')
 units = {l.split('\t')[0] for l in open('config/cfiles.tsv')}
 TRACKED = ['config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/queue_pct.tsv']
+def span(t, fname):   # [start, end) of the definition of fname in C text t: its line (column 0, ends without ';') through the matching closing brace
+    m = [m for m in re.finditer(r'(?m)^[A-Za-z_][^\n;]*\b%s\s*\([^;{]*\)\s*$' % re.escape(fname), t)]
+    if len(m) != 1: raise ValueError('%d definitions of %s' % (len(m), fname))
+    i = t.index('{', m[0].end()); depth = 0
+    for k in range(i, len(t)):
+        depth += (t[k] == '{') - (t[k] == '}')
+        if depth == 0: return m[0].start(), k + 1
+    raise ValueError('unbalanced braces')
+def nm_text(t, fname):
+    a, b = span(t, fname); return t[a:b]
 def rollback(u):
     sh(['git', 'reset', '-q', 'HEAD', '--', *TRACKED, 'nonmatching/%s.c' % u])
     sh(['git', 'checkout', '-q', '--', *TRACKED, 'nonmatching/%s.c' % u])
@@ -32,12 +42,10 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     if os.path.exists(d + '/port.txt') and open(d + '/port.txt').read().split('\t')[0] == h: continue   # this exact output already failed
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
-    with tempfile.TemporaryDirectory() as t:
-        dif = sh(['diff', '-u', '--label', 'a/new.c', '--label', 'b/new.c', d + '/base.c', outs[0]]).stdout
-        shutil.copy('nonmatching/%s.c' % u, t + '/new.c')
-        p = sh(['git', 'apply', '--whitespace=nowarn', '-'], input=dif, cwd=t)   # strict context (no fuzz), no patch(1) needed
-        if p.returncode: print('0x%X %s: %s' % (addr, u, pending(d, h, 'diff base.c->source.c does not apply to nonmatching/%s.c; port by hand' % u))); continue
-        shutil.copy(t + '/new.c', 'nonmatching/%s.c' % u)
+    nm = open('nonmatching/%s.c' % u).read()
+    try: new = nm[:span(nm, name)[0]] + nm_text(open(outs[0]).read(), name) + nm[span(nm, name)[1]:]
+    except ValueError as e: print('0x%X %s: %s' % (addr, u, pending(d, h, 'cannot substitute the function: %s; port by hand' % e))); continue
+    open('nonmatching/%s.c' % u, 'w').write(new)
     r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)
     c = fn('check', u) if ok else r
     pcts = re.findall(r'match ([\d.]+|MISSING in C)', c.stdout)
