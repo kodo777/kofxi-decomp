@@ -544,7 +544,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 532 | 0x14d9e0 | FUN_0014d9e0 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 66.5%: compiler constant-folds c=42+{0,1,2} into li per case; target keeps a1=42 live and does addiu a1,1/2 + andi (inlined helper?). tried switch, if-chain, int/uchar temps, masks |
 | 533 | 0x1527b0 | FUN_001527b0 | 96 | leaf | - |  | matched | src/fun_001527b0.c |
 | 534 | 0x1609e0 | FUN_001609e0 | 96 | leaf | - |  | matched | done before the queue existed |
-| 535 | 0x161db0 | FUN_00161db0 | 96 | leaf | - |  | todo |  |
+| 535 | 0x161db0 | FUN_00161db0 | 96 | leaf | - |  | matched | src/fun_00161db0.c |
 | 536 | 0x162f60 | FUN_00162f60 | 96 | leaf | - |  | matched | src/fun_00162f60.c |
 | 537 | 0x163c80 | FUN_00163c80 | 96 | leaf | - |  | matched | src/fun_00163c80.c |
 | 538 | 0x163ce0 | FUN_00163ce0 | 96 | leaf | - |  | matched | src/fun_00163ce0.c |
