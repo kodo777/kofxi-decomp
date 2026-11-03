@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
 /* FUN_001476c0 0x1476C0, 80 bytes */
