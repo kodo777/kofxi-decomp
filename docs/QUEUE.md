@@ -1475,7 +1475,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1464 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo |  |
 | 1465 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
 | 1466 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
-| 1467 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | blocked | tooling: unit range cannot end before an unqueued library function that starts 8-aligned: the next asm piece would need 8-byte section alignment (gas .text is 16, splat cuts and gen_splat_yaml assert 16-aligned). Candidates: objcopy --set-section-alignment on the asm piece, or INCLUDE_ASM of the swallowed lib functions. Same limit as the .data case of 0x31FF10 |
+| 1467 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo | unit swallows two 8-aligned library functions (0x20ED98, 0x20F1F8): fn.py start INCLUDE_ASMs them (scripts/inc_asm.py, packtext.py); proven byte-identical as pure asm |
 | 1468 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | todo |  |
 | 1469 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 1470 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | todo |  |
@@ -1561,7 +1561,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1550 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change 0031e7f0 00352210 | todo |  |
 | 1551 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | todo |  |
 | 1552 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 00155a10 task_create scene_change 001a3db0 001a4b80 | todo |  |
-| 1553 | 0x332800 | FUN_00332800 | 164 | rest | calls1 | 00302c50 | blocked | tooling: unit range cannot end before an unqueued library function that starts 8-aligned: the next asm piece would need 8-byte section alignment (gas .text is 16, splat cuts and gen_splat_yaml assert 16-aligned). Candidates: objcopy --set-section-alignment on the asm piece, or INCLUDE_ASM of the swallowed lib functions. Same limit as the .data case of 0x31FF10 |
+| 1553 | 0x332800 | FUN_00332800 | 376 | rest | calls1 | 00302c50 | todo | size was 164: 0x3328A4 is a Ghidra false start (config/false_starts.tsv), the function runs to 0x332974; no stub to INCLUDE_ASM; proven byte-identical as pure asm |
 | 1554 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change 001a0cc0 | todo |  |
 | 1555 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 1556 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | todo |  |
@@ -2527,7 +2527,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2516 | 0x330970 | FUN_00330970 | 976 | rest | calls3,rodata1 | 00155ca0 00302c50 00352ee0 | todo |  |
 | 2517 | 0x18bc80 | FUN_0018bc80 | 992 | rest | calls1,fpu | 0018e020 | todo |  |
 | 2518 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | todo |  |
-| 2519 | 0x17aab0 | FUN_0017aab0 | 1004 | rest | calls1,fpu | 0014e3f0 | blocked | tooling: unit range cannot end before an unqueued library function that starts 8-aligned: the next asm piece would need 8-byte section alignment (gas .text is 16, splat cuts and gen_splat_yaml assert 16-aligned). Candidates: objcopy --set-section-alignment on the asm piece, or INCLUDE_ASM of the swallowed lib functions. Same limit as the .data case of 0x31FF10 |
+| 2519 | 0x17aab0 | FUN_0017aab0 | 1004 | rest | calls1,fpu | 0014e3f0 | blocked | not a stub case: 0x17AE9C is a Ghidra false start (config/false_starts.tsv); the unit [0x17AAB0,0x17AF80) holds the big function plus ~7 tiny callbacks (0x17AE50/60/70/80/90, 0x17AEC0, 0x17AF00) only referenced from a .data table (func_0017AExx in data1) and not in the queue. Needs those callbacks as functions/labels (multi-function unit) before the C function can be matched; the whole unit is byte-identical as one INCLUDE_ASM |
 | 2520 | 0x18f8d0 | FUN_0018f8d0 | 1008 | rest | calls2,fpu | 00304b30 003542b0 | todo |  |
 | 2521 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | todo |  |
 | 2522 | 0x1a28b0 | FUN_001a28b0 | 1008 | rest | calls1,rodata1 | 001a3420 | todo |  |
