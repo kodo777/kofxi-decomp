@@ -759,7 +759,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 747 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
 | 748 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
 | 749 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
-| 750 | 0x321b50 | FUN_00321b50 | 208 | leaf | - |  | todo |  |
+| 750 | 0x321b50 | FUN_00321b50 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
 | 751 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
 | 752 | 0x33ab40 | FUN_0033ab40 | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 753 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
