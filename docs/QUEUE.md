@@ -523,7 +523,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 511 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | parked | Confirmed scheduling-only: same 17 instructions, 6/17 words differ by position (the 63.8% is that shift cascading, not different code). Target interleaves lui/addiu/addu of the 3 bases (lui a0, addiu a0, lui v1, addu a1, addiu v1, addu a0, sh,...) while ours emits all lui first. Tried pointer locals, int/mul forms, store/decl order; permuter 10 min from the best source: best score 90 (non-sensical dup store), no 0. Revisit with the struct pass (likely g_arr[a].member). |
 | 512 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
 | 513 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
-| 514 | 0x2064e0 | FUN_002064e0 | 80 | leaf | - |  | todo |  |
+| 514 | 0x2064e0 | FUN_002064e0 | 80 | leaf | - |  | matched | src/fun_002064e0.c |
 | 515 | 0x208100 | FUN_00208100 | 80 | leaf | - |  | todo |  |
 | 516 | 0x2081d0 | FUN_002081d0 | 80 | leaf | - |  | matched | src/fun_002081d0.c |
 | 517 | 0x20d600 | FUN_0020d600 | 80 | leaf | - |  | matched | src/fun_0020d600.c |
