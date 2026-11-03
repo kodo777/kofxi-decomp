@@ -81,6 +81,7 @@ segments:
       - [0x34950, c, scene_leaderselect]   # game
       - [0x34A30, c, fun_00134930]   # game
       - [0x34A70, asm, game_134970]   # game
+      - [0x371B0, c, fun_001370b0]   # game
       - [0x37230, c, fun_00137130]   # game
       - [0x37360, asm, game_137260]   # game
       - [0x39540, c, fun_00139440]   # game
