@@ -713,7 +713,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 701 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 89.0%: target uses daddiu a1,0,6 and beq/nop/b + beql layout; ours addiu and bnel. Tried int/long/long long/void* for v, else-if, nested, early returns |
 | 702 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | matched | src/fun_00342800.c |
 | 703 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | matched | src/fun_003428a0.c |
-| 704 | 0x356b80 | FUN_00356b80 | 160 | leaf | - |  | todo |  |
+| 704 | 0x356b80 | FUN_00356b80 | 160 | leaf | - |  | failed | best 84.2%: switch(0/1) structure matches; ours hoists lbu g_1dfbed2 above sh to g_1dfbf0c[] (target stores first, then reloads). Tried if/else, switch, ++, volatile casts on counter/array/index, global volatile g_1dfbed2 |
 | 705 | 0x1438c0 | math_compareOp | 176 | leaf | rodata1 |  | matched | src/fun_001438c0.c |
 | 706 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | matched | src/fun_00162d30.c |
 | 707 | 0x167a00 | FUN_00167a00 | 176 | leaf | - |  | todo |  |
