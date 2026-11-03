@@ -800,7 +800,8 @@ segments:
       - [0x87F20, c, fun_00187e20]   # game
       - [0x87F30, asm, game_187e30]   # game
       - [0x88080, c, fun_00187f80]   # game
-      - [0x880C0, asm, game_187fc0]   # game
+      - [0x880C0, c, fun_00187fc0]   # game
+      - [0x88100, asm, game_188000]   # game
       - [0x881B0, c, fun_001880b0]   # game
       - [0x88210, c, fun_00188110]   # game
       - [0x88270, asm, game_188170]   # game

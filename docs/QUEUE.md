@@ -431,7 +431,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 419 | 0x180130 | FUN_00180130 | 64 | leaf | - |  | matched | src/fun_00180130.c |
 | 420 | 0x181d50 | FUN_00181d50 | 64 | leaf | - |  | matched | src/fun_00181d50.c |
 | 421 | 0x187f80 | FUN_00187f80 | 64 | leaf | - |  | matched | src/fun_00187f80.c |
-| 422 | 0x187fc0 | FUN_00187fc0 | 64 | leaf | - |  | todo |  |
+| 422 | 0x187fc0 | FUN_00187fc0 | 64 | leaf | - |  | matched | src/fun_00187fc0.c |
 | 423 | 0x188680 | FUN_00188680 | 64 | leaf | - |  | matched | src/fun_00188680.c |
 | 424 | 0x1892e0 | FUN_001892e0 | 64 | leaf | - |  | matched | src/fun_001892e0.c |
 | 425 | 0x189e10 | FUN_00189e10 | 64 | leaf | - |  | parked | 64 B, returns a==0?1:0. Target has 3 unreachable trailing blocks (move v0,zero; b; nop) after the default branch, with beql in the head. Plain switch gives 61.5% and drops them; extra cases add compares. optsweep: only opt_common_subs off reaches equal length (15 words differ). Probably a switch/ladder shape from a macro or inlined helper; revisit with types. |
