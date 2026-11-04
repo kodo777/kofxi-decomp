@@ -427,6 +427,15 @@ extern unsigned char g_39a5d0[]; /* 0x39A5D0, 280-entry char table */
 extern int g_1d34520[128];            /* 0x1D34520 */
 extern int g_1d33bb0;                 /* 0x1D33BB0 */
 extern int g_1d4d938; /* 0x1D4D938 */
+extern int g_1d4d928;     /* 0x1D4D928 */
+extern int g_1d509c0[];   /* 0x1D509C0 */
+extern int g_1d509c4;
+extern int g_1d509c8;
+extern int g_1d509d0[];
+extern int g_1d50a10[];
+extern int *g_1d50980;    /* 0x1D50980 */
+extern int *g_1d50988;    /* 0x1D50988 */
+extern char s_403770[];   /* 0x403770 */
 extern int g_1d4d940; /* 0x1D4D940 */
 extern char s_3d0950[];
 extern unsigned short g_415c60; /* 0x415C60 */
