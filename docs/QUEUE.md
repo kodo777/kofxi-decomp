@@ -1602,7 +1602,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1590 | 0x2ff690 | FUN_002ff690 | 112 | rest | calls4 | 001a4610 002099d0 002fd030 002fdfa0 | matched | src/fun_002ff690.c |
 | 1591 | 0x2ffa40 | FUN_002ffa40 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002ffa40.c |
 | 1592 | 0x300780 | FUN_00300780 | 112 | rest | calls1 | 003013a0 | matched | src/fun_00300780.c |
-| 1593 | 0x300830 | FUN_00300830 | 112 | rest | calls4 | 001a1380 002fdfa0 002fe1b0 002fe330 | failed | best 91.0%: 3-fn unit (0x300830,0x300850,0x300860); first two match 100%; FUN_00300860 75%: target schedules addiu a2 (fn ptr) before jal with move a1,zero in delay slot, ours has move a1 early and addiu a2 in delay slot. Tried int/void*/long long/uchar/unprototyped a1 type and local fn-ptr temp; no change |
+| 1593 | 0x300830 | FUN_00300830 | 112 | rest | calls4 | 001a1380 002fdfa0 002fe1b0 002fe330 | todo | retry: best 91.0%: 3-fn unit (0x300830,0x300850,0x300860); first two match 100%; FUN_00300860 75%: target schedules addiu a2 (fn ptr) before jal with move a1,zero in delay slot, ours has move a1 early and addiu a2 in delay slot. Tried int/void*/long long/uchar/unprototyped a1 type and local fn-ptr temp; no change |
 | 1594 | 0x300de0 | FUN_00300de0 | 112 | rest | calls5 | 0011ed18 0011ee38 003008e0 003009e0 00300a60 | matched | src/fun_00300de0.c |
 | 1595 | 0x306e50 | FUN_00306e50 | 112 | rest | calls10 | slots_releaseAll task_initPool 001a0430 001a0910 001a1c70 00 | matched | src/fun_00306e50.c |
 | 1596 | 0x3070a0 | FUN_003070a0 | 112 | rest | calls5 | 003059e0 00307040 00307170 00312250 00330330 | matched | src/fun_003070a0.c |
