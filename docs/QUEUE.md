@@ -1867,7 +1867,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1855 | 0x2ff3d0 | FUN_002ff3d0 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | matched | src/fun_002ff3d0.c |
 | 1856 | 0x300d40 | FUN_00300d40 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 003008e0 00300960 | matched | src/fun_00300d40.c |
 | 1857 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 00307610 | parked | parked after batch 20261105-064500 / batch note: best 94.5%: only addiu %lo(g_700000d0) scheduled before lui 0x1000 (target: after lui v0 hi(g_1d11db0)). Retry tried: separate g_1d11db0*12/*192 exprs (94.5%, same), raw 0x700000d0 (95.4% but 156 bytes, ori+CSE lui), (__int128*)g_700000d0 + n (92.8%), computing p before the c0 stores (worse). Untried: struct for scratchpad c0/d0, volatile c0, permuter |
-| 1858 | 0x308ad0 | FUN_00308ad0 | 160 | rest | calls3 | 003087c0 00308800 00308860 | todo |  |
+| 1858 | 0x308ad0 | FUN_00308ad0 | 160 | rest | calls3 | 003087c0 00308800 00308860 | matched | src/fun_00308ad0.c |
 | 1859 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | 001a3db0 | todo |  |
 | 1860 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 00311e90 | todo |  |
 | 1861 | 0x3121b0 | FUN_003121b0 | 160 | rest | calls1 | 00312100 | todo |  |
