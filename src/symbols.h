@@ -4,6 +4,7 @@
 #include "gamemode.h"
 #include "settings.h"
 #include "scene.h"
+#include "charres.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -255,8 +256,7 @@ extern char s_4031d0[],s_4031e0[], s_4031f8[], s_403210[], s_403230[], s_403250[
 extern int g_9eb7f8;
 extern int g_9eb800[];
 extern int g_9eb850[];
-extern unsigned char g_9bbc40[], g_charSlot[], g_charResCount;
-extern char g_charRes[];
+extern unsigned char g_9bbc40[];         /* 0x9BBC40, 128 entries cleared to 0xFF with g_charSlot (charres.h) */
 void FUN_0018d4f0(void *p);
 extern char s_404d68[], s_404d70[], s_404d78[], s_404d80[];
 void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */

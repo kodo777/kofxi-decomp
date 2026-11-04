@@ -1,19 +1,9 @@
 #include "symbols.h"
 
-typedef struct Obj18d4f0 {
-    int f00, f04, f08, f0c, f10;
-    int f14, f18, f1c, f20, f24, f28, f2c, f30, f34;
-    int f38, f3c, f40, f44, f48, f4c, f50, f54, f58;
-    int f5c, f60, f64, f68;
-    short f6c, f6e, f70, f72, f74, f76;
-    int f78, f7c, f80, f84, f88, f8c, f90;
-    char f94;
-} Obj18d4f0;
-
 /* FUN_0018d4f0 0x18D4F0, 176 bytes */
 void FUN_0018d4f0(void *arg)
 {
-    Obj18d4f0 *p = (Obj18d4f0 *)arg;
+    CharRes *p = (CharRes *)arg;
 
     p->f6c = 0;
     p->f94 = 0;

@@ -1,17 +1,15 @@
 #include "symbols.h"
 
-typedef struct { int a; int b; char pad[144]; } E9bbdb0;
-extern E9bbdb0 g_9bbdb0[];
 
 unsigned short *FUN_0018db40(unsigned int flags, unsigned short idx, unsigned char sub) {
     unsigned char k = g_charSlot[idx];
     unsigned short *p;
     unsigned int v;
     if (flags & 0x8300) {
-        p = (unsigned short *)g_9bbdb0[k].a;
+        p = (unsigned short *)g_charRes[k].f60;
     }
     if (flags & 0x600C00) {
-        p = (unsigned short *)g_9bbdb0[k].b;
+        p = (unsigned short *)g_charRes[k].f64;
     }
     if (flags & 0x1803000) {
         return 0;

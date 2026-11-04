@@ -7,7 +7,7 @@ void FUN_0018d430(void) {
         g_9bbc40[i] = 0xFF;
     }
     for (i = 0; i < 19; i++) {
-        FUN_0018d4f0(g_charRes + i * 0x98);
+        FUN_0018d4f0(&g_charRes[i]);
     }
     g_charResCount = 0;
 }
