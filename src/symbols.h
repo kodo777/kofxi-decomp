@@ -129,7 +129,8 @@ void FUN_00155940(void);               /* 0x155940 */
 void FUN_00131c70(void);               /* 0x131c70 */
 extern char s_3515d0[];                /* 0x3515D0 */
 void FUN_00329840(int p);              /* 0x329840 */
-extern unsigned char g_92f364;         /* 0x92F364 */
+extern unsigned char g_9e9738;        /* 0x9E9738 */
+extern unsigned char g_92f364;       /* 0x92F364 */
 void scene_CharaSelect(int p);         /* 0x130EE0 */
 extern int            g_1da2a00;
 extern int            g_1da2a04;
