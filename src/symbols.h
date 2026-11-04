@@ -706,3 +706,8 @@ extern int g_1dfbdc8;  /* 0x1DFBDC8 */
 void FUN_00154700(void);  /* 0x154700 */
 void FUN_00155780(int);  /* 0x155780 */
 void scene_ModeSetup(int);  /* 0x130B80 */
+extern int g_39a928;
+extern char g_39a938, g_39a939, g_39a93a;
+extern char g_39ab48[], g_1c0a4e0[], s_3ef9a8[], s_3ef9b8[];
+void FUN_00225fd8(void *, void *, int);
+void FUN_00225f58(char *, int, int, char *, int, int);
