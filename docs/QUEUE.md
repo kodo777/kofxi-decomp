@@ -1425,7 +1425,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1413 | 0x34b120 | FUN_0034b120 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b120.c |
 | 1414 | 0x34b300 | FUN_0034b300 | 80 | rest | calls2 | 00129f70 002099d0 | parked | parked after batch 20261102-204500 / batch note: best 50.2%: target keeps &g_1dedddc0 in s0 across the call (32-byte frame, sq s0); ours folds the base into lui/addiu and uses a 16-byte frame. Tried int*/char*/struct locals, register, volatile global; none forced s0. |
 | 1415 | 0x34b350 | FUN_0034b350 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
-| 1416 | 0x34f620 | FUN_0034f620 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
+| 1416 | 0x34f620 | FUN_0034f620 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034f620.c |
 | 1417 | 0x350dc0 | FUN_00350dc0 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
 | 1418 | 0x351970 | FUN_00351970 | 80 | rest | calls3 | 002099d0 002ed460 00350dc0 | matched | src/fun_00351970.c |
 | 1419 | 0x12eef0 | FUN_0012eef0 | 96 | rest | calls2 | 0012e920 0012ef50 | matched | src/fun_0012eef0.c |
