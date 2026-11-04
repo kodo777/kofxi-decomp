@@ -846,7 +846,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 834 | 0x14ccb0 | FUN_0014ccb0 | 368 | leaf | - |  | matched | src/fun_0014ccb0.c |
 | 835 | 0x183ad0 | FUN_00183ad0 | 368 | leaf | - |  | matched | src/fun_00183ad0.c |
 | 836 | 0x314430 | FUN_00314430 | 368 | leaf | fpu |  | matched | src/fun_00314430.c |
-| 837 | 0x355740 | FUN_00355740 | 368 | leaf | - |  | failed | best 83.2%: switch(local s) form; target schedules lw g_9bdb5c after both sw stores and loads g_1dfbedc/g_1d4d918 after sb g_1dfbed2, ours hoists loads; tried if-chain, comma-expr, volatile 5c, default:break |
+| 837 | 0x355740 | FUN_00355740 | 368 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 83.2%: switch(local s) form; target schedules lw g_9bdb5c after both sw stores and loads g_1dfbedc/g_1d4d918 after sb g_1dfbed2, ours hoists loads; tried if-chain, comma-expr, volatile 5c, default:break |
 | 838 | 0x3558b0 | FUN_003558b0 | 368 | leaf | - |  | todo |  |
 | 839 | 0x1837b0 | FUN_001837b0 | 384 | leaf | - |  | matched | src/fun_001837b0.c |
 | 840 | 0x197e00 | FUN_00197e00 | 384 | leaf | - |  | matched | src/fun_00197e00.c |
