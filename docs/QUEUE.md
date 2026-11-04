@@ -1674,7 +1674,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1662 | 0x17a5d0 | FUN_0017a5d0 | 128 | rest | calls3 | slots_releaseAll task_initPool 00177de0 | matched | src/fun_0017a5d0.c |
 | 1663 | 0x17baa0 | FUN_0017baa0 | 128 | rest | calls4 | 00155dc0 00178460 0017a5d0 gfx_setFadeColors | matched | src/fun_0017baa0.c |
 | 1664 | 0x17c2b0 | FUN_0017c2b0 | 128 | rest | calls1 | 0017c4c0 | matched | src/fun_0017c2b0.c |
-| 1665 | 0x17d260 | FUN_0017d260 | 128 | rest | calls1 | 00129e28 | todo |  |
+| 1665 | 0x17d260 | FUN_0017d260 | 128 | rest | calls1 | 00129e28 | matched | src/fun_0017d260.c |
 | 1666 | 0x180640 | FUN_00180640 | 128 | rest | calls2 | 00180190 001802a0 | todo |  |
 | 1667 | 0x1806c0 | FUN_001806c0 | 128 | rest | calls1 | 0018a010 | todo |  |
 | 1668 | 0x184c40 | FUN_00184c40 | 128 | rest | calls1 | 0018a010 | todo |  |
