@@ -266,6 +266,8 @@ extern unsigned char g_9bbc40[];         /* 0x9BBC40, 128 entries cleared to 0xF
 void charRes_clear(void *p);
 extern char s_404d68[], s_404d70[], s_404d78[], s_404d80[];
 void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */
+extern char s_404d88[], s_404d90[], s_404da0[], s_404da8[];
+void FUN_003397f0(int a, int b, char *c, int d);  /* 0x3397F0 */
 extern int g_9be8e0;
 extern unsigned short g_9be8d2;
 extern unsigned short g_9be8e4,g_9be8dc, g_9be984, g_9be97c;

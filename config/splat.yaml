@@ -1922,7 +1922,7 @@ segments:
       - [0x239B40, c, fun_00339a40]   # game
       - [0x239B90, asm, game_339a90]   # game
       - [0x239F90, c, fun_00339e90]   # game
-      - [0x23A020, asm, game_339f20]   # game
+      - [0x23A020, c, fun_00339f20]   # game
       - [0x23A0B0, c, fun_00339fb0]   # game
       - [0x23A0D0, c, fun_00339fd0]   # game
       - [0x23A0F0, c, fun_00339ff0]   # game
