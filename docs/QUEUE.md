@@ -1658,7 +1658,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1646 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
 | 1647 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | 00142170 001421f0 | parked | permuter 2026-11-03: no score-0 candidate (best 40, base score as logged in summary.txt) / batch note: best 98.6%: only regalloc differs (ours puts the or/truncate result in v1/a0, target reuses v0); tried unsigned short vs int temps, casts vs &0xffff, separate temp for second call, int-returning externs |
 | 1648 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | matched | src/fun_00154680.c |
-| 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | todo |  |
+| 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
 | 1650 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | todo |  |
 | 1651 | 0x15e550 | FUN_0015e550 | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | todo |  |
 | 1652 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | todo |  |
