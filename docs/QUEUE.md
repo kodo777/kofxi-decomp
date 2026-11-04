@@ -1768,7 +1768,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1756 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | matched | src/fun_0018a490.c |
 | 1757 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | parked | parked after batch 20261105-014500 / batch note: best 67.9%: target tests c==3,2,1,0 in descending order with separate blocks for 0/default; CW sorts switch ascending (beqz first) and merges identical 0/default arms. Tried switch (case orders, break/return), if-chains, nested default if |
 | 1758 | 0x194d80 | FUN_00194d80 | 144 | rest | calls1 | 0018d800 | matched | src/fun_00194d80.c |
-| 1759 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | failed | best 98.2%: only lui/register allocation of the six global stores differs (target lui order a0=0x4170 before v1/v0 hi parts); tried store orders, if/else form, local data ptr |
+| 1759 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | todo | retry: best 98.2%: only lui/register allocation of the six global stores differs (target lui order a0=0x4170 before v1/v0 hi parts); tried store orders, if/else form, local data ptr |
 | 1760 | 0x1a4810 | FUN_001a4810 | 144 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
 | 1761 | 0x205180 | FUN_00205180 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
 | 1762 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | todo |  |
