@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.4%: only slt dest (v0 vs v1) and bnezl+li -1 delay slot vs bnez differ; tried early return, ret var if/else, hoisted src, n local, ret=-1 default with >= */
+/* NON-MATCHING best attempt: best 98.4%: slt at/v0 + bnez vs bnezl. Retry 2 tried: early return with idx>tbl[0] (85.6%), struct {n; ent[]} early return (86.6%), ret=-1 default with idx<=tbl[0] (98.4%, same diff), body-first if/else ret=0 else ret=-1 (94.5%: gives bnezl but lhu into v0 and slt at). Next: combine if/else-ret with a separate tbl[0] local / goto fail label */
 #include "symbols.h"
 
 /* FUN_00153150 0x153150, 160 bytes */
@@ -8,7 +8,7 @@ int FUN_00153150(short *dst, int idx)
     unsigned short *src = tbl + 1;
     int ret = -1;
 
-    if (tbl[0] >= idx) {
+    if (idx <= tbl[0]) {
         src += idx * 5;
         dst[0] = src[0];
         dst[1] = src[1];
