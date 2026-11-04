@@ -9961,6 +9961,7 @@ FUN_0034e790 = 0x34E790; // type:func
 FUN_0034ecb0 = 0x34ECB0; // type:func
 FUN_0034ef00 = 0x34EF00; // type:func
 FUN_0034f340 = 0x34F340; // type:func
+FUN_0034f360 = 0x34F360;
 FUN_0034f3d0 = 0x34F3D0; // type:func
 FUN_0034f560 = 0x34F560; // type:func
 FUN_0034f5a0 = 0x34F5A0; // type:func
