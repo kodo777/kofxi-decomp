@@ -493,6 +493,7 @@ extern float g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
 extern short g_92f11c, g_92f11e, g_9bdb1c, g_9bdb1e;
+extern short g_9bdb18;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */

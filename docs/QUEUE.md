@@ -876,7 +876,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 864 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
 | 865 | 0x149b20 | FUN_00149b20 | 624 | leaf | - |  | matched | src/fun_00149b20.c |
 | 866 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
-| 867 | 0x1455e0 | FUN_001455e0 | 640 | leaf | - |  | todo |  |
+| 867 | 0x1455e0 | FUN_001455e0 | 640 | leaf | - |  | failed | best 94.2%: only prologue load order (target loads dy,lbu438,a,mode,dx) and switch compare (target beq+nop with one andi of mode, ours beql with andi in delay slot) differ; tried local decl orders, short vs int dx/dy with (short) casts at use, c->mode direct vs ushort local, duplicated v48/v4c stores in case 2 |
 | 868 | 0x149460 | FUN_00149460 | 640 | leaf | - |  | todo |  |
 | 869 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
 | 870 | 0x307390 | FUN_00307390 | 640 | leaf | - |  | matched | src/fun_00307390.c |
