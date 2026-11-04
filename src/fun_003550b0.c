@@ -1,7 +1,5 @@
-/* NON-MATCHING best attempt: best 99.6%: only diff is li t0,0xe0 vs addiu a0,%lo(g_9bdb88) order in case 1 (scheduling). Fixed tail branch with '(pad&0x80) || (pad&0x40000)' return 2. Tried off local vs inline g_9e9720*0x248, default return 0 (worse). Next: struct array type for 9bdb88 (w@0,h@4), store order swap, value temps */
 #include "symbols.h"
 
-extern int g_9bdb8c;
 extern unsigned char g_1dfbf15, g_1dfbf16;
 
 int FUN_003550b0(void) {
@@ -16,8 +14,8 @@ int FUN_003550b0(void) {
         break;
     case 1: {
         unsigned f;
-        *(int *)((char *)&g_9bdb8c + g_9e9720 * 0x248) = 0xE0;
-        *(int *)((char *)g_9bdb88 + g_9e9720 * 0x248) = 0x230;
+        g_sides[g_9e9720].i3c = 0xE0;
+        g_sides[g_9e9720].i38 = 0x230;
         f = g_1dfbedc;
         if (f & 4) {
             g_1dfbedc = f & ~4;
