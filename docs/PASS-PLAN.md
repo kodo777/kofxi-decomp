@@ -39,7 +39,7 @@ Every step below was `make verify` byte-identical and committed separately (`str
   practice_applyGaugeMode, practice_resetOpts, practice_optsChanged (likely), practice_clampOpts (guess), cam_outcode, stage_outcode (likely), stage_outcodeFar (guess),
   cam_clampScrollX/Y (confirmed), charRes_resetAll, charRes_clear, charRes_get (likely), side_clearStats, side_checkGaugeLevel (guess). No rename was reverted.
 - **Parked retries:** 5 matched (0x354F80, 0x3550B0, 0x356C20, 0x357690, 0x356B80), 6 improved and re-parked (0x355740 83->90%, 0x18B7C0 89->99.4%, 0x31F610 40->67%,
-  0x154310 85->85.5%, 0x354D30 77->92%, 0x3552C0 76->82%); not retried: the other 105 (no struct/name touches them, or siblings of a failed retry such as 0x3558B0/0x355A20), see section 4b.
+  0x154310 85->85.5%, 0x354D30 77->92%, 0x3552C0 76->82%); not retried: the other 110 (no struct/name touches them, or siblings of a failed retry such as 0x3558B0/0x355A20), see section 4b.
 
 ## Status (2026-11-02, end of the first pass session)
 
