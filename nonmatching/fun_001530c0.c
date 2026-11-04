@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.1%: only slt dest reg (v1 vs v0) and bnez vs bnezl (-1 in delay slot) differ; tried early-return, if/else, base ptr before/after, char* base (constant-folds, unaligned lwl/lwr with ushort* +2) */
+/* NON-MATCHING best attempt: best 98.1%: retry tried 3 more: early return -1 with else (83.6%), r=-1/r=0 if/else (83.6%), if(idx<=*tbl){copy;return 0;} return -1 (93.7%: bnezl+li -1 structure now right, but lhu goes to v0 and slt to at, base addiu before lhu). Untried: int n=*tbl temp, base computed after compare in that last form, volatile/struct-header type for tbl */
 #include "symbols.h"
 
 typedef struct E { unsigned short a, b; int c, d, e, f; } E;
