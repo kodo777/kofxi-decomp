@@ -1652,7 +1652,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1640 | 0x141830 | FUN_00141830 | 128 | rest | calls1 | 0013f450 | matched | src/fun_00141830.c |
 | 1641 | 0x144bb0 | FUN_00144bb0 | 128 | rest | calls3 | 00142170 001421f0 00143850 | matched | src/fun_00144bb0.c |
 | 1642 | 0x147aa0 | FUN_00147aa0 | 128 | rest | calls3 | 00143850 math_compareOp 0018a520 | matched | src/fun_00147aa0.c |
-| 1643 | 0x147b20 | FUN_00147b20 | 128 | rest | calls4 | 00143850 math_compareOp 00189e50 0018a520 | todo |  |
+| 1643 | 0x147b20 | FUN_00147b20 | 128 | rest | calls4 | 00143850 math_compareOp 00189e50 0018a520 | matched | src/fun_00147b20.c |
 | 1644 | 0x14a930 | FUN_0014a930 | 128 | rest | calls2 | 0018b4f0 0018b5a0 | todo |  |
 | 1645 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
 | 1646 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
