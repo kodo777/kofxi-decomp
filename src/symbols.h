@@ -5,6 +5,7 @@
 #include "settings.h"
 #include "scene.h"
 #include "charres.h"
+#include "practice.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -391,8 +392,6 @@ extern int g_1d4d920;                /* 0x1D4D920 */
 extern unsigned short *g_92ef78;      /* 0x92EF78 */
 extern unsigned char g_1dde86f;       /* 0x1DDE86F */
 extern unsigned char g_1dde871;       /* 0x1DDE871 */
-extern unsigned char g_9cb247;        /* 0x9CB247 */
-extern unsigned char g_9cb249;        /* 0x9CB249 */
 extern int FUN_0033a750(void);
 extern unsigned char  g_9bec50[];     /* 0x9BEC50 */
 extern int g_3dcb70[]; /* 0x3DCB70 */
@@ -471,9 +470,6 @@ extern unsigned char g_9e9500; /* 0x9E9500 */
 typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned char *data; } Node307;
 extern Node307 *g_nodeHead; /* 0x1D347A4 */
 extern Node307 g_nodePool[]; /* 0x1D36280 */
-extern unsigned char g_9cb240;
-extern unsigned char g_9cb241;
-extern unsigned char g_9cb243;
 extern unsigned char g_9bdb57[]; /* 0x9BDB57 = g_sides+7, 0x248 stride */
 extern unsigned char g_9b4538; /* 0x9B4538 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
@@ -495,7 +491,6 @@ extern unsigned int g_1ddeaac;
 extern short g_92f11c, g_92f11e, g_9bdb1c, g_9bdb1e;
 extern short g_9bdb18;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
-extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern int g_1dde8f0;            /* 0x1DDE8F0 */
 extern int g_1dde8d0;            /* 0x1DDE8D0 */
@@ -551,10 +546,6 @@ extern unsigned char g_9cb282;    /* 0x9CB282 */
 extern unsigned char g_9cb283;    /* 0x9CB283 */
 extern unsigned char g_9cb284;    /* 0x9CB284 */
 extern unsigned char g_9cb285;    /* 0x9CB285 */
-extern unsigned char g_9cb240;     /* 0x9CB240 */
-extern unsigned char g_9cb241;     /* 0x9CB241 */
-extern unsigned char g_9cb242;     /* 0x9CB242 */
-extern unsigned char g_9cb244;     /* 0x9CB244 */
 extern unsigned short g_39a870; /* 0x39A870 */
 extern unsigned short g_39a872; /* 0x39A872 */
 extern unsigned short g_39a874; /* 0x39A874 */

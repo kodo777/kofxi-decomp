@@ -716,7 +716,7 @@
 0x1d36280	g_nodePool	-	0x1614
 0x1d347bc	g_headB	-
 0x1d347c0	g_poolB	-
-0x9cb240	g_9cb240	-
+0x9cb240	g_practice	guess
 0x9cb241	g_9cb241	-
 0x9cb243	g_9cb243	-
 0x9bdb57	g_9bdb57	-
@@ -888,7 +888,7 @@
 0x9cb248	g_9cb248	-
 0x9cb24a	g_9cb24a	-
 0x9e9740	g_9e9740	-
-0x9e8ae0	g_9e8ae0	-
+0x9e8ae0	g_practiceSaved	guess
 0x9e8ae1	g_9e8ae1	-
 0x9e8ae2	g_9e8ae2	-
 0x9e8ae3	g_9e8ae3	-
@@ -920,7 +920,7 @@
 0x9cb285	g_9cb285	-
 0x35e560	g_35e560	-
 0x35e5e0	g_35e5e0	-
-0x9cb240	g_9cb240	-
+0x9cb240	g_practice	guess
 0x9cb241	g_9cb241	-
 0x9cb242	g_9cb242	-
 0x9cb244	g_9cb244	-

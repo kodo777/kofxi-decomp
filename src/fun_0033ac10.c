@@ -12,7 +12,7 @@ void FUN_0033ac10(void)
     SideX *q;
     signed char j;
 
-    if (g_9cb244 != 3) {
+    if (g_practice.o4 != 3) {
         i = 0;
         p = (SideX *)g_sides;
         do {
@@ -38,7 +38,7 @@ void FUN_0033ac10(void)
             q->e = 0x70;
             q++;
         } while (j < 2);
-        if (g_9cb240 == 0 && g_9cb241 != 0xB) {
+        if (g_practice.o0 == 0 && g_practice.o1 != 0xB) {
             s = (signed char)(g_9e9748 ^ 1);
             g_sides[s].member[(signed char)g_sides[s].b03].s0e = -1;
         }

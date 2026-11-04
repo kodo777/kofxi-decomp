@@ -1,7 +1,6 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern unsigned char g_9cb245;
 
 #define TAIL() \
     if (m->s08 == 0x70) { \
@@ -37,7 +36,7 @@ void FUN_001873f0(char *o)
         other = &g_sides[side ^ 1];
         m = &me->member[idx];
         if (me->b03 == idx && !(g_1d4d918 & 0x10100)) {
-            if (g_gameMode == 8 && g_9cb245 == 0) {
+            if (g_gameMode == 8 && g_practice.o5 == 0) {
                 TAIL()
             } else if (g_gameMode == 8 && g_9e95c0 == 9) {
                 TAIL()

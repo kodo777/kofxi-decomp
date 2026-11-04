@@ -1,11 +1,10 @@
 #include "symbols.h"
 
-extern unsigned char g_9cb246;
 
 /* gfx_setScreenSizeByMode 0x33A8D0, 128 bytes */
 void gfx_setScreenSizeByMode(void)
 {
-    switch (g_9cb246) {
+    switch (g_practice.o6) {
     case 1:
         g_sides[0].i3c = 224;
         g_sides[1].i3c = 224;

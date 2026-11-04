@@ -23,9 +23,9 @@ void FUN_001a3240(int a0, int b)
     if (a < 0) return;
     if ((g_sceneId & 0xFF00) == 0x100) return;
     if (g_gameMode == 8) {
-        if (g_9cb240 == 0) {
+        if (g_practice.o0 == 0) {
             if ((signed char)b != g_9e9748) return;
-        } else if (g_9cb240 == 2) {
+        } else if (g_practice.o0 == 2) {
             return;
         }
     } else {

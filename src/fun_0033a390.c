@@ -1,23 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char g_9cb242;
-extern unsigned char g_9cb244;
-extern unsigned char g_9cb245;
-extern unsigned char g_9cb246;
-extern unsigned char g_9cb248;
-extern unsigned char g_9cb24a;
 extern unsigned char g_9e9740;
-extern unsigned char g_9e8ae0;
-extern unsigned char g_9e8ae1;
-extern unsigned char g_9e8ae2;
-extern unsigned char g_9e8ae3;
-extern unsigned char g_9e8ae4;
-extern unsigned char g_9e8ae5;
-extern unsigned char g_9e8ae6;
-extern unsigned char g_9e8ae7;
-extern unsigned char g_9e8ae8;
-extern unsigned char g_9e8ae9;
-extern unsigned char g_9e8aea;
 
 /* FUN_0033a390 0x33A390, 384 bytes */
 int FUN_0033a390(void)
@@ -25,35 +8,35 @@ int FUN_0033a390(void)
     if (g_9e9740 != 0) {
         return 1;
     }
-    if (g_9e8ae0 != g_9cb240) {
+    if (g_practiceSaved.o0 != g_practice.o0) {
         return 1;
     }
-    if (g_9e8ae1 != g_9cb241) {
+    if (g_practiceSaved.o1 != g_practice.o1) {
         return 1;
     }
-    if (g_9e8ae2 != g_9cb242) {
+    if (g_practiceSaved.o2 != g_practice.o2) {
         return 1;
     }
-    if (g_9e8ae3 != g_9cb243) {
+    if (g_practiceSaved.o3 != g_practice.o3) {
         return 1;
     }
-    if (g_9e8ae4 != g_9cb244) {
+    if (g_practiceSaved.o4 != g_practice.o4) {
         return 1;
     }
-    if (g_9e8ae5 != g_9cb245) {
+    if (g_practiceSaved.o5 != g_practice.o5) {
         return 1;
     }
-    if (g_9e8ae6 != g_9cb246) {
+    if (g_practiceSaved.o6 != g_practice.o6) {
         return 1;
     }
-    if (g_9e8ae7 != g_9cb247) {
+    if (g_practiceSaved.o7 != g_practice.o7) {
         return 1;
     }
-    if (g_9e8ae8 != g_9cb248) {
+    if (g_practiceSaved.o8 != g_practice.o8) {
         return 1;
     }
-    if (g_9e8ae9 != g_9cb249) {
+    if (g_practiceSaved.o9 != g_practice.o9) {
         return 1;
     }
-    return g_9e8aea != g_9cb24a;
+    return g_practiceSaved.oA != g_practice.oA;
 }

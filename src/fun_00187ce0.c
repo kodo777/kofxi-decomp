@@ -12,7 +12,7 @@ void FUN_00187ce0(N187ce0 *p)
 
     if (!(p->b4f0 & 0x80) && !(g_1d4d918 & 0x10100)) {
         if (g_gameMode == 8) {
-            if (((p->dc & 0xc) >> 2) != g_9e9748 && g_9cb244 == 3 && g_9cb240 == 0 && g_9cb241 != 0xb) {
+            if (((p->dc & 0xc) >> 2) != g_9e9748 && g_practice.o4 == 3 && g_practice.o0 == 0 && g_practice.o1 != 0xb) {
                 m->h = -1;
                 return;
             }

@@ -3,7 +3,6 @@
 extern unsigned char g_415c58;
 extern unsigned char g_415c50;
 extern unsigned char g_9cb271;
-extern unsigned char g_9cb242;
 
 /* FUN_0033a790 0x33A790, 320 bytes */
 void FUN_0033a790(void)
@@ -19,7 +18,7 @@ void FUN_0033a790(void)
                 volatile int *q = (volatile int *)p[4];
                 unsigned char t;
                 q[0xdc / 4] &= ~0x300;
-                t = *(volatile unsigned char *)&g_9cb240;
+                t = *(volatile unsigned char *)&g_practice.o0;
                 if (t == 2) {
                     q[0xdc / 4] |= 0x200;
                     g_sides[i].b0a = 2;
@@ -29,7 +28,7 @@ void FUN_0033a790(void)
                 } else if (i == g_9e9748) {
                     q[0xdc / 4] |= 0x100;
                     g_sides[i].b0a = 1;
-                } else if (*(volatile unsigned char *)&g_9cb242 == 7) {
+                } else if (*(volatile unsigned char *)&g_practice.o2 == 7) {
                     q[0xdc / 4] |= 0x100;
                     g_sides[i].b0a = 1;
                 } else {
