@@ -1700,7 +1700,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1688 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | matched | src/fun_0020e440.c |
 | 1689 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | matched | src/fun_0020e910.c |
 | 1690 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe0d0.c |
-| 1691 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | failed | best 98.7%: li a0,6 emitted first, target puts it in jal delay slot after the lui/addiu of a1/a2 (a4/a5 vs t0/t1 are only names); tried if/else, early return, short/uchar param, temp fn-ptr locals |
+| 1691 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | todo | retry: best 98.7%: li a0,6 emitted first, target puts it in jal delay slot after the lui/addiu of a1/a2 (a4/a5 vs t0/t1 are only names); tried if/else, early return, short/uchar param, temp fn-ptr locals |
 | 1692 | 0x2ffed0 | FUN_002ffed0 | 128 | rest | calls5 | 0014c2e0 scene_setNext 001a4610 002fdfa0 002fe1b0 | todo |  |
 | 1693 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
 | 1694 | 0x300960 | FUN_00300960 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
