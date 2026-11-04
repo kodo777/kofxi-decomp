@@ -750,6 +750,7 @@ segments:
       - [0x7B930, c, fun_0017b830]   # game
       - [0x7B990, c, scene_id307_c]   # game
       - [0x7BA20, asm, game_17b920]   # game
+      - [0x7BBA0, c, fun_0017baa0]   # game
       - [0x7BC20, c, fun_0017bb20]   # game
       - [0x7BCD0, asm, game_17bbd0]   # game
       - [0x7BDA0, c, fun_0017bca0]   # game
