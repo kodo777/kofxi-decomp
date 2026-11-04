@@ -1684,7 +1684,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1672 | 0x189650 | FUN_00189650 | 128 | rest | calls1 | 00164c60 | matched | src/fun_00189650.c |
 | 1673 | 0x1896d0 | FUN_001896d0 | 128 | rest | calls1 | 00164c60 | matched | src/fun_001896d0.c |
 | 1674 | 0x18b4f0 | FUN_0018b4f0 | 128 | rest | calls1 | 0018a010 | matched | src/fun_0018b4f0.c |
-| 1675 | 0x18d640 | FUN_0018d640 | 128 | rest | calls1 | 0032c8b0 | todo |  |
+| 1675 | 0x18d640 | FUN_0018d640 | 128 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d640.c |
 | 1676 | 0x190c00 | FUN_00190c00 | 128 | rest | calls1 | 00323980 | todo |  |
 | 1677 | 0x1a04b0 | FUN_001a04b0 | 128 | rest | calls4,fpu | fptodp 0019f5d0 0019f5f0 0019f600 | todo |  |
 | 1678 | 0x1a1bf0 | FUN_001a1bf0 | 128 | rest | calls10 | slots_resetGlobals slots_releaseAll 0019f770 001a1c70 001a31 | todo |  |
