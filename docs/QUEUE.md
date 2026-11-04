@@ -1736,7 +1736,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1724 | 0x3503f0 | FUN_003503f0 | 128 | rest | calls5 | 00301890 00301ae0 00301fd0 00343630 00350360 | parked | parked after batch 20261104-215659 / batch note: best 83.8%: FUN_003503f0 tail-call matches 100% but FUN_00350400 (67.6%) differs in lui/lbu scheduling: target hoists lui a0,0x1 and lui v0 g_9bdae0 earlier; tried temp t (u8/int), statement order, FUN_00301fd0(14,t) args |
 | 1725 | 0x3519c0 | FUN_003519c0 | 128 | rest | calls3 | 002099d0 002ed2f0 00350dc0 | matched | src/fun_003519c0.c |
 | 1726 | 0x3582d0 | FUN_003582d0 | 128 | rest | calls3 | scene_change scene_setNext pool_freeBlockCoalesce | matched | src/fun_003582d0.c |
-| 1727 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | 0018de30 | todo |  |
+| 1727 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | 0018de30 | matched | src/fun_0012e830.c |
 | 1728 | 0x13d0c0 | FUN_0013d0c0 | 144 | rest | calls2 | 0013faf0 0018a010 | todo |  |
 | 1729 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | todo |  |
 | 1730 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | todo |  |

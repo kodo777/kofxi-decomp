@@ -36,7 +36,7 @@ segments:
     vram: 0x100000
     subsegments:
       - [0x100, asm, lib_100000]
-      - [0x2E930, asm, game_12e830]   # game
+      - [0x2E930, c, fun_0012e830]   # game
       - [0x2E9C0, c, fun_0012e8c0]   # game
       - [0x2E9F0, c, fun_0012e8f0]   # game
       - [0x2EA20, c, fun_0012e920]   # game

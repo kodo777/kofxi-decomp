@@ -10093,6 +10093,7 @@ FUN_003581e0 = 0x3581E0; // type:func
 FUN_003582d0 = 0x3582D0; // type:func
 FUN_00358350 = 0x358350; // type:func
 g_35c258 = 0x35C258;
+g_35c2e0 = 0x35C2E0;
 g_35c320 = 0x35C320;
 s_35c428 = 0x35C428;
 g_35c4a0 = 0x35C4A0;
