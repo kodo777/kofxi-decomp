@@ -1,8 +1,6 @@
-/* NON-MATCHING best attempt: best 99.6%: only li t0,224 vs addiu a0,%lo(g_9bdb88) swapped in case 1; also tried int[0x92] row casts (local idx and direct g_9e9720 index, same 99.6%), struct {a;b} via single base (worse, one base reg) */
 #include "symbols.h"
 
 extern unsigned char g_1dfbf15, g_1dfbf16;
-extern int g_9bdb8c;
 
 /* FUN_00354f80 0x354F80, 304 bytes */
 int FUN_00354f80(void)
@@ -17,11 +15,8 @@ int FUN_00354f80(void)
         g_1dfbed2 = s + 1;
         break;
     case 1: {
-        int off = g_9e9720 * 0x248;
-        int *p = (int *)((char *)&g_9bdb8c + off);
-        int *q = (int *)((char *)g_9bdb88 + off);
-        *p = 224;
-        *q = 560;
+        g_sides[g_9e9720].i3c = 224;
+        g_sides[g_9e9720].i38 = 560;
         if (g_1dfbedc & 8) {
             g_1dfbedc &= ~8;
             g_1dfbef4 = g_1dfbef4 + 1;
