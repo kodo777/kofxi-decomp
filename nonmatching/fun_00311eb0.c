@@ -1,18 +1,20 @@
+/* NON-MATCHING best attempt: best 94.6%: addiu %lo(g_1d4d970) scheduled before lui 0x1000/lui hi(g_1d4d948) (target after); same as sibling 0x307630. Retry tried: operand order (0x10000000+off, off*16+b), 192-byte struct array index with raw n, all unchanged 94.6%. Untried: permuter, struct grouping 960/970, volatile */
 /* NON-MATCHING best attempt: best 94.6%: same as sibling 0x307630; scheduler puts addiu %lo(g_1d4d970) before lui 0x1000/lui hi(g_1d4d948) (target after). Tried temp v, local base ptr b, reordering load before sq (55%) */
 #include "symbols.h"
 extern void FUN_0010cee0(int, void *);
 extern void FUN_00311e90(void);
 
+typedef struct { __int128 q[12]; } Pkt192;
+
 /* FUN_00311eb0 0x311EB0, 160 bytes */
 void FUN_00311eb0(void)
 {
     int *p;
-    int off;
-    char *b = g_1d4d970;
+    int n;
     g_1d4d960 = 0;
-    off = g_1d4d948 * 12;
-    *(int *)&g_1d4d960 = off + 0x10000000;
-    p = (int *)(b + off * 16);
+    n = g_1d4d948;
+    *(int *)&g_1d4d960 = n * 12 + 0x10000000;
+    p = (int *)&((Pkt192 *)g_1d4d970)[n];
     *(__int128 *)p = 0;
     *p = 0x70000000;
     FUN_0010cee0(0, p);
