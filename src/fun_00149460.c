@@ -15,8 +15,8 @@ int FUN_00149460(P149460 *p, O149460 *o)
     switch (mode) {
     case 0:
         if (flag != 0) {
-            o->ox = g_92f11c + dx;
-            o->oy = g_92f11a - dy;
+            o->ox = g_stage.marginLeft + dx;
+            o->oy = g_stage.marginBottom - dy;
         } else {
             o->ox = g_9bdb1c + dx;
             o->oy = g_cam.marginBottom - dy;
@@ -28,10 +28,10 @@ int FUN_00149460(P149460 *p, O149460 *o)
         break;
     case 2:
         if (flag != 0) {
-            if (o->fl & 2) o->ox = g_92f11c + dx;
-            else o->ox = g_92f11e - dx;
-            if (o->fl & 1) o->oy = g_92f118 + dy;
-            else o->oy = g_92f11a - dy;
+            if (o->fl & 2) o->ox = g_stage.marginLeft + dx;
+            else o->ox = g_stage.marginRight - dx;
+            if (o->fl & 1) o->oy = g_stage.marginTop + dy;
+            else o->oy = g_stage.marginBottom - dy;
         } else {
             if (o->fl & 2) o->ox = g_9bdb1c + dx;
             else o->ox = g_9bdb1e - dx;

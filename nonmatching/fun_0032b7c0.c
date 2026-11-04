@@ -23,8 +23,8 @@ int FUN_0032b7c0(Arg0 *p, unsigned char *q)
                 if (o->f & 2) o->x = g_9bdb30 + x; else o->x = g_9bdb32 - x;
                 if (o->f & 1) y = g_9bdb2c + y; else y = g_9bdb2e - y;
             } else {
-                if (o->f & 2) o->x = x; else o->x = g_stageW - x;
-                if (!(o->f & 1)) y = g_stageH - y;
+                if (o->f & 2) o->x = x; else o->x = g_stage.w - x;
+                if (!(o->f & 1)) y = g_stage.h - y;
             }
             o->y = y;
             break;

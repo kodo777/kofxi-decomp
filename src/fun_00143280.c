@@ -6,7 +6,7 @@ int FUN_00143280(short *p, int a, unsigned short b)
 {
     if (*(int *)((char *)p + 0x1c) < 0) {
         if (a != 0) {
-            if (!(p[1] < g_92f11a - b)) {
+            if (!(p[1] < g_stage.marginBottom - b)) {
                 return 1;
             }
         } else {

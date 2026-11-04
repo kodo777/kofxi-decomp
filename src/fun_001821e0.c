@@ -27,11 +27,11 @@ int FUN_001821e0(char *a)
         dir = -dir;
     }
     if (dir < 0) {
-        if (*(short *)p >= g_92f11e) {
+        if (*(short *)p >= g_stage.marginRight) {
             return 1;
         }
     } else {
-        if (*(short *)p > g_92f11c) {
+        if (*(short *)p > g_stage.marginLeft) {
             goto no;
         }
         return 1;

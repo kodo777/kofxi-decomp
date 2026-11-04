@@ -3,8 +3,8 @@
 void FUN_00150f20(int idx, unsigned char *p, short *b, short *out) {
     short dx, dy, x, y;
     unsigned char f;
-    dx = (short)(g_92f108 - g_92f108 * g_92f130[idx][0]);
-    dy = (short)(g_92f10a - g_92f10a * g_92f134[idx][0]);
+    dx = (short)(g_stage.rangeX - g_stage.rangeX * g_92f130[idx][0]);
+    dy = (short)(g_stage.rangeY - g_stage.rangeY * g_92f134[idx][0]);
     f = p[0];
     if (f & 8) {
         x = *(short *)(p + 2) - dx;

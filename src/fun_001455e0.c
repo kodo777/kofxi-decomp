@@ -27,8 +27,8 @@ int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
         switch (mode) {
         case 0:
             if (a != 0) {
-                o->x = g_92f11c + (short)dx;
-                o->y = g_92f11a - (short)dy;
+                o->x = g_stage.marginLeft + (short)dx;
+                o->y = g_stage.marginBottom - (short)dy;
                 o->v48 = 0;
                 o->v4c = 0;
             } else {
@@ -45,13 +45,13 @@ int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
         case 2:
             if (a != 0) {
                 if (o->f8c & 2)
-                    o->x = g_92f11c + (short)dx;
+                    o->x = g_stage.marginLeft + (short)dx;
                 else
-                    o->x = g_92f11e - (short)dx;
+                    o->x = g_stage.marginRight - (short)dx;
                 if (o->f8c & 1)
-                    o->y = g_92f118 + (short)dy;
+                    o->y = g_stage.marginTop + (short)dy;
                 else
-                    o->y = g_92f11a - (short)dy;
+                    o->y = g_stage.marginBottom - (short)dy;
                 o->v48 = 0;
                 o->v4c = 0;
             } else {

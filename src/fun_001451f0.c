@@ -9,7 +9,7 @@ int FUN_001451f0(In451 *a, Out451 *b)
 {
     unsigned short n = (unsigned short)((float)a->w * b->scale);
     if (a->flag != 0) {
-        b->out = g_92f11a + n;
+        b->out = g_stage.marginBottom + n;
     } else {
         b->out = g_cam.marginBottom + n;
     }

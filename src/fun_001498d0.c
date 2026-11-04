@@ -8,12 +8,12 @@ int FUN_001498d0(unsigned short *a, unsigned char *b)
 
     if (b[0x8c] & 2) {
         if (x != 0) {
-            *(short *)b = g_92f11e - (y & 0xffff);
+            *(short *)b = g_stage.marginRight - (y & 0xffff);
         } else {
             *(short *)b = g_9bdb1e - (y & 0xffff);
         }
     } else if (x != 0) {
-        *(short *)b = g_92f11c + (y & 0xffff);
+        *(short *)b = g_stage.marginLeft + (y & 0xffff);
     } else {
         *(short *)b = g_9bdb1c + (y & 0xffff);
     }

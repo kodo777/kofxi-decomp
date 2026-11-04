@@ -8,7 +8,7 @@ void FUN_0031fe00(void)
     if (g_cam.scrollX <= 0) {
         g_cam.scrollX = 0;
     }
-    v = g_stageW - 640;
+    v = g_stage.w - 640;
     if (g_cam.scrollX >= v) {
         g_cam.scrollX = v;
     }

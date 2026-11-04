@@ -11,14 +11,14 @@ int FUN_00182110(char *p)
     if (f & 2) d = -d;
     if ((f & 0x80) && a != 0) d = -d;
     if (d < 0) {
-        if (*(short *)p >= g_92f11e) {
-            *(short *)p = g_92f11e;
+        if (*(short *)p >= g_stage.marginRight) {
+            *(short *)p = g_stage.marginRight;
             *(int *)(p + 0x18) = 0;
             return 1;
         }
     } else {
-        if (*(short *)p <= g_92f11c) {
-            *(short *)p = g_92f11c;
+        if (*(short *)p <= g_stage.marginLeft) {
+            *(short *)p = g_stage.marginLeft;
             *(int *)(p + 0x18) = 0;
             return 1;
         }

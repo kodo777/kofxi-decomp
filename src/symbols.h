@@ -6,6 +6,7 @@
 #include "scene.h"
 #include "charres.h"
 #include "practice.h"
+#include "stage.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
@@ -270,11 +271,8 @@ void FUN_0011da08(int a, int b, char *c);  /* 0x11DA08 */
 extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
 void FUN_0033ba10(void);  /* 0x33BA10 */
 extern int g_9bda20;
-extern unsigned short g_92f108, g_92f10a;
 extern float g_92f130[][6], g_92f134[][6];
-extern unsigned short g_stageW, g_stageH;
 extern unsigned short g_92f348;
-extern short g_92f10c, g_92f10e, g_92f110, g_92f112;
 extern unsigned char g_9bd9c8;
 extern int g_1d31e50;
 extern int g_1d31eb0;
@@ -288,7 +286,6 @@ extern char s_3dd148[];
 void FUN_001a4b00(void);
 void FUN_0032c7d0(void);
 int FUN_00152b10(void);
-extern short g_92f118;
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);
 int FUN_001a3db0(void *a, int b);
@@ -429,7 +426,6 @@ extern unsigned char g_9bdcac[];/* 0x9BDCAC, = g_sides+0x15C, separate symbol in
 int FUN_0018bc20(short *p);
 void FUN_00189dc0(void *p, int a, int b, int c, int d, int e);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
-extern short g_92f11a; /* 0x92F11A */
 typedef struct { int a; short b; short pad; } Ent1d1;
 extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */
 extern short g_1d11530; /* 0x1D11530 */
@@ -488,7 +484,7 @@ extern float g_1ddea98;
 extern float g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
-extern short g_92f11c, g_92f11e, g_9bdb1c, g_9bdb1e;
+extern short g_9bdb1c, g_9bdb1e;
 extern short g_9bdb18;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
@@ -558,7 +554,6 @@ extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
 struct GsQ { unsigned a, b, c, d; };
 extern struct GsQ * volatile g_1cc2480;  /* 0x1CC2480 packet write pointer */
 extern struct GsQ g_1cc24a0[];  /* 0x1CC24A0 packet buffer */
-extern unsigned short g_92f104, g_92f106;
 extern char *FUN_00152ae0(unsigned char idx);
 extern int g_9bd588;  /* 0x9BD588 */
 extern float g_9bd5a0[];  /* 0x9BD5A0 */

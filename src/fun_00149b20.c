@@ -14,8 +14,8 @@ int FUN_00149b20(P149 *p, Q149 *q)
     switch (p->mode) {
     case 0:
         if (a != 0) {
-            q->x = g_92f11c + (short)dx;
-            q->y = g_92f11a - (short)dy;
+            q->x = g_stage.marginLeft + (short)dx;
+            q->y = g_stage.marginBottom - (short)dy;
             q->v48 = 0;
             q->v4c = 0;
         } else {
@@ -31,8 +31,8 @@ int FUN_00149b20(P149 *p, Q149 *q)
         break;
     case 2:
         if (a != 0) {
-            if (q->fl & 2) q->x = g_92f11c + (short)dx; else q->x = g_92f11e - (short)dx;
-            if (q->fl & 1) q->y = g_92f118 + (short)dy; else q->y = g_92f11a - (short)dy;
+            if (q->fl & 2) q->x = g_stage.marginLeft + (short)dx; else q->x = g_stage.marginRight - (short)dx;
+            if (q->fl & 1) q->y = g_stage.marginTop + (short)dy; else q->y = g_stage.marginBottom - (short)dy;
             q->v48 = 0;
             q->v4c = 0;
         } else {

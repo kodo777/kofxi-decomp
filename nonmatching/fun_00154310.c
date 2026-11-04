@@ -15,8 +15,8 @@ void FUN_00154310(int arg)
     g_92f340 = 9;
     g_9bda20 = 1;
     FUN_00152b10();
-    y = g_92f10a;
-    g_cam.homeX = g_92f108 - 320;
+    y = g_stage.rangeY;
+    g_cam.homeX = g_stage.rangeX - 320;
     g_cam.scrollX = 448;
     g_cam.homeY = y - 240;
     g_cam.scrollY.v = 224;
