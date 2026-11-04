@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern struct { signed char i; char pad[0x247]; } g_9bdb53[]; /* 0x9BDB53, stride 0x248 */
 
 typedef struct { char pad[0x158]; short a, b; char pad2[0x1c]; short c, d; char pad3[0x1c]; short e, f; char pad4[0x248-0x19c]; } SideX;
 
@@ -41,7 +40,7 @@ void FUN_0033ac10(void)
         } while (j < 2);
         if (g_9cb240 == 0 && g_9cb241 != 0xB) {
             s = (signed char)(g_9e9748 ^ 1);
-            *(short *)(g_9bdcaa + s * 0x248 + (g_9bdb53[s].i << 5)) = -1;
+            g_sides[s].member[(signed char)g_sides[s].b03].s0e = -1;
         }
     }
 }

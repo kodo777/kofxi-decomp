@@ -62,7 +62,6 @@ extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
-extern int g_9bdc50[][146];          /* 0x9BDC50, stride 0x248 */
 extern unsigned char  g_9bdae0;       /* 0x9BDAE0, flag byte */
 extern unsigned char  g_9bb578;       /* 0x9BB578 */
 extern unsigned char  g_9bec90[];     /* 0x9BEC90 */
@@ -363,8 +362,6 @@ extern char s_35e7b8[];
 extern char *g_92ef88;               /* 0x92EF88, base of u16 offset table */
 extern char *g_92ef80;                /* 0x92EF80, base of u16 offset table */
 extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
-extern struct { int v; char pad[0x244]; } g_9bdbb4[];  /* 0x9BDBB4, stride 0x248 */
-extern struct { int v; char pad[0x244]; } g_9bdbb8[];  /* 0x9BDBB8, stride 0x248 */
 
 extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
 extern signed char g_9bd4f8;
@@ -502,7 +499,6 @@ extern unsigned char g_9cb244;   /* 0x9CB244 */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern int g_1dde8f0;            /* 0x1DDE8F0 */
 extern int g_1dde8d0;            /* 0x1DDE8D0 */
-extern unsigned char g_9bdcaa[]; /* 0x9BDCAA, 0x248 stride */
 extern unsigned char g_1c09c20[]; /* 0x1C09C20, newline-separated text */
 
 typedef struct RecNode { struct RecNode *prev; struct RecNode *next; unsigned char *rec; } RecNode;
