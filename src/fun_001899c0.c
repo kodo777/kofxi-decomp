@@ -1,0 +1,25 @@
+#include "symbols.h"
+
+extern unsigned short *FUN_0018db40();
+
+/* FUN_001899c0 0x1899C0, 144 bytes */
+void FUN_001899c0(void *arg0, int arg1)
+{
+    char *p = (char *)arg0;
+    unsigned short *t = FUN_0018db40(*(int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
+    unsigned int idx;
+    *(int *)(p + 0x200) = 0;
+    *(unsigned char *)(p + 0x204) = 0;
+    if (t != 0) {
+        idx = arg1 & 0xffff;
+        if ((int)idx < (int)*t) {
+            unsigned char *e = (unsigned char *)t + t[idx + 1];
+            *(unsigned char **)(p + 0x200) = e;
+            *(unsigned char *)(p + 0x204) = *e;
+        }
+    } else {
+        *(int *)(p + 0x200) = 0;
+        *(unsigned char *)(p + 0x204) = 0;
+    }
+    *(unsigned int *)(p + 0x498) |= 0x80;
+}
