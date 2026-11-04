@@ -465,6 +465,7 @@ extern unsigned char g_92f35e; /* 0x92F35E = g_settings+6 */
 extern short g_9bda18;
 extern unsigned char g_9e9490; /* 0x9E9490 */
 extern unsigned char g_9e9488; /* 0x9E9488 */
+extern unsigned char g_9e9498; /* 0x9E9498 */
 extern unsigned char g_9e94f8; /* 0x9E94F8 */
 extern unsigned char g_9e9500; /* 0x9E9500 */
 typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned char *data; } Node307;
