@@ -1382,7 +1382,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1370 | 0x30d380 | FUN_0030d380 | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
 | 1371 | 0x30d4a0 | FUN_0030d4a0 | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
 | 1372 | 0x312740 | FUN_00312740 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
-| 1373 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | parked after batch 20261102-154500 / batch note: best 39.7%: scheduler hoists both lhu loads (g_92f104, g_92f102) and computes x before the stores in target, uses a1/a2/a3 temps; ours keeps source order with a0/a1. Tried plain, locals, volatile-cast, 4-arg callee proto (worse), early int locals. |
+| 1373 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | parked | struct pass 2 retry failed (67.2%) / batch note: best 67.2%: struct-pass retry (6 checks): all five stores through ONE 4-aligned base symbol (g_9bdb18 + 0x08/0x10/0x0c/0x0a/0x12, non-volatile) keep the target's source store order (39.7% -> 67.2%); through g_cam (2-aligned base 0x9BDB1A) the float store at 0x24 became swl/swr, so the camera struct is 4-aligned and likely starts at 0x9BDB18 (evidence for the open PASS-PLAN question). Left: target loads g_stage.h before the first store (ours after the scrollX store); int w/h locals first made it worse (56%) |
 | 1374 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
 | 1375 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
 | 1376 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
