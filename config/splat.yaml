@@ -2020,6 +2020,8 @@ segments:
       - [0x2543B0, c, fun_003542b0]   # game
       - [0x2543F0, c, fun_003542f0]   # game
       - [0x254460, asm, game_354360]   # game
+      - [0x257BE0, c, fun_00357ae0]   # game
+      - [0x257EC0, asm, game_357dc0]   # game
       - [0x257FC0, c, fun_00357ec0]   # game
       - [0x258000, asm, game_357f00]   # game
       - [0x258030, c, fun_00357f30]   # game

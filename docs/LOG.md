@@ -356,3 +356,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_00328440 (0x328440) on opus retry: early `li v0,-1` with v1 temps came from a local `m = -1;` assigned after the f24 store and stored at the end of each branch (90.5% -> 100%).
 - wip: FUN_003555c0 (0x3555C0) retry 90.8% -> 93.6%: g_sides[i].field (one symbol) fixed the case 1 sw/lw order; switch exits (case 0, final bnezl) still differ.
 - match: FUN_001455e0 (0x1455E0) on opus retry: `int a = c->a` (not ushort) removed the re-zero-extend that made the switch use beql+andi; locals in struct field order (a, mode, dx, dy) fixed the prologue load order (94.2% -> 100%).
+- match: FUN_00357ae0 (0x357AE0) on opus retry: g_sides[g_9e9720].i38/i3c/b07/h24/h26 (one symbol) instead of separate g_9bdb88/g_9bdb8c/g_9bdb57 arrays kept the b07 lbu after the two sw (aliasing); 94.6% -> image MATCH, objdiff 99.3% (relocation names only).
