@@ -62,6 +62,7 @@ extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
+extern int g_9bdc50[][146];          /* 0x9BDC50, stride 0x248 */
 extern unsigned char  g_9bdae0;       /* 0x9BDAE0, flag byte */
 extern unsigned char  g_9bb578;       /* 0x9BB578 */
 extern unsigned char  g_9bec90[];     /* 0x9BEC90 */
