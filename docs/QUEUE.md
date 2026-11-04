@@ -1766,7 +1766,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1754 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | matched | src/fun_001895c0.c |
 | 1755 | 0x1899c0 | FUN_001899c0 | 144 | rest | calls1 | 0018db40 | matched | src/fun_001899c0.c |
 | 1756 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | matched | src/fun_0018a490.c |
-| 1757 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | failed | best 67.9%: target tests c==3,2,1,0 in descending order with separate blocks for 0/default; CW sorts switch ascending (beqz first) and merges identical 0/default arms. Tried switch (case orders, break/return), if-chains, nested default if |
+| 1757 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | parked | parked after batch 20261105-014500 / batch note: best 67.9%: target tests c==3,2,1,0 in descending order with separate blocks for 0/default; CW sorts switch ascending (beqz first) and merges identical 0/default arms. Tried switch (case orders, break/return), if-chains, nested default if |
 | 1758 | 0x194d80 | FUN_00194d80 | 144 | rest | calls1 | 0018d800 | todo |  |
 | 1759 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | todo |  |
 | 1760 | 0x1a4810 | FUN_001a4810 | 144 | rest | calls2,rodata3 | 001297c8 001a3db0 | todo |  |
