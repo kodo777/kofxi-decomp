@@ -690,3 +690,4 @@ extern unsigned char g_9bda58[];  /* 0x9BDA58 */
 extern unsigned char g_9bdaa0;    /* 0x9BDAA0 */
 void FUN_0017c4c0(int a);         /* 0x17C4C0 */
 extern char s_3e68b8[], s_3e68c8[], s_3e68d8[];
+void FUN_0020dcf0(int a, int b, int c, int d, int e);  /* 0x20DCF0 */
