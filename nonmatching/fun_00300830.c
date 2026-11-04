@@ -1,10 +1,10 @@
-/* NON-MATCHING best attempt: best 91.0%: 3-fn unit (0x300830,0x300850,0x300860); first two match 100%; FUN_00300860 75%: target schedules addiu a2 (fn ptr) before jal with move a1,zero in delay slot, ours has move a1 early and addiu a2 in delay slot. Tried int/void*/long long/uchar/unprototyped a1 type and local fn-ptr temp; no change */
+/* NON-MATCHING best attempt: best 91.0%: FUN_00300860 75%: target has move a1,zero in jal delay slot, ours addiu a2 (fn ptr) there. Callee 0x2fe330 is (ushort id, fnptr a, fnptr b) with NULL->default fn. Retry also tried: real ushort/fnptr prototype, early-return form, unprototyped callee, static inline wrapper evaluating fn before 0; all identical 75%. Untried: permuter, separate TU split, -O level/pragma differences */
 #include "symbols.h"
 
 extern unsigned char g_415cf0;
 extern void FUN_001a1380(void);
 extern void FUN_002fe1b0(int id, void (*fn)(void), int arg);
-extern void FUN_002fe330(int id, unsigned char a, void (*fn)(void));
+extern void FUN_002fe330(unsigned short id, void (*a)(void), void (*fn)(void));
 extern void FUN_00300850(void);
 extern void FUN_00300860(void);
 extern void FUN_003008a0(void);
@@ -22,10 +22,9 @@ void FUN_00300850(void)
 
 void FUN_00300860(void)
 {
-    void (*f)(void);
-    if (g_415cf0 == 0) {
-        FUN_001a1380();
-        f = FUN_003008a0;
-        FUN_002fe330(1001, 0, f);
+    if (g_415cf0 != 0) {
+        return;
     }
+    FUN_001a1380();
+    FUN_002fe330(1001, 0, FUN_003008a0);
 }
