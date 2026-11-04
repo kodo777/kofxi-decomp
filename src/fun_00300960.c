@@ -1,0 +1,23 @@
+#include "symbols.h"
+
+extern void (*g_1dfbe80)(void);
+extern void FUN_001a4740(int);
+extern void FUN_002099d0(void *);
+extern void FUN_002fda30(void);
+extern void FUN_002fda50(void);
+extern void FUN_002fdae0(void);
+
+/* FUN_00300960 0x300960, 128 bytes */
+void FUN_00300960(unsigned short a, void (*cb)(void))
+{
+    FUN_001a4740(a);
+    if (cb == 0) {
+        g_1dfbe80 = FUN_002fda30;
+    } else if ((int)cb == 1) {
+        g_1dfbe80 = FUN_002fda50;
+    } else {
+        g_1dfbe80 = cb;
+    }
+    g_1dfbe90 = 2;
+    FUN_002099d0(FUN_002fdae0);
+}
