@@ -44,6 +44,8 @@ extern int            g_9b47c0;
 extern unsigned char  g_9b47d0;
 extern int            g_9ba580[];       /* 0x9BA580 */
 extern int            g_9ba228;
+int  FUN_00176930(void);           /* 0x176930 */
+void FUN_0017b9c0(int a);             /* 0x17B9C0 */
 extern char          *g_9baf68;
 extern int            g_9bd560;
 extern unsigned char  g_9ba230;
