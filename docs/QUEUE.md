@@ -1801,7 +1801,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1789 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | matched | src/fun_00350ba0.c |
 | 1790 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351300.c |
 | 1791 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351390.c |
-| 1792 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
+| 1792 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | matched | src/fun_00354360.c |
 | 1793 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
 | 1794 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo | unit swallows two 8-aligned library functions (0x20ED98, 0x20F1F8): fn.py start INCLUDE_ASMs them (scripts/inc_asm.py, packtext.py); proven byte-identical as pure asm |
 | 1795 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | todo |  |
