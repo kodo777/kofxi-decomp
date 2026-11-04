@@ -972,7 +972,7 @@ segments:
       - [0x8A310, c, fun_0018a210]   # game
       - [0x8A350, asm, game_18a250]   # game
       - [0x8A3F0, c, fun_0018a2f0]   # game
-      - [0x8A590, asm, game_18a490]   # game
+      - [0x8A590, c, fun_0018a490]   # game
       - [0x8A620, c, fun_0018a520]   # game
       - [0x8A730, asm, game_18a630]   # game
       - [0x8AD80, c, fun_0018ac80]   # game
