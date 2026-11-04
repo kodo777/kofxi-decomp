@@ -172,7 +172,7 @@ extern int            g_9ba210;       /* 0x9BA210 */
 void FUN_001760d0(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
-extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
+extern unsigned int   g_1dfbee4;    /* 0x1DFBEE4 */
 extern unsigned char  g_1dfbed1;      /* 0x1DFBED1 */
 extern volatile unsigned char  g_1dfbed2; /* 0x1DFBED2 */
 extern unsigned char  g_1dfbed8;      /* 0x1DFBED8 */
@@ -191,6 +191,8 @@ extern unsigned short g_1dfbf02;      /* 0x1DFBF02 */
 extern unsigned short g_1dfbf0a;      /* 0x1DFBF0A */
 extern unsigned short g_1dfbf0c[];    /* 0x1DFBF0C */
 extern unsigned char  g_1dfbf14;      /* 0x1DFBF14 */
+extern unsigned char  g_1dfbf15;      /* 0x1DFBF15 */
+extern unsigned char  g_1dfbf16;      /* 0x1DFBF16 */
 int  FUN_00342e60(void);              /* 0x342E60 */
 extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
 extern char           g_9eb8a0[];     /* 0x9EB8A0, 80 bytes */
