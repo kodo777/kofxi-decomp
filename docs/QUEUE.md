@@ -1748,7 +1748,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | parked | parked after batch 20261104-215659 / batch note: best 98.1%: retry tried 3 more: early return -1 with else (83.6%), r=-1/r=0 if/else (83.6%), if(idx<=*tbl){copy;return 0;} return -1 (93.7%: bnezl+li -1 structure now right, but lhu goes to v0 and slt to at, base addiu before lhu). Untried: int n=*tbl temp, base computed after compare in that last form, volatile/struct-header type for tbl |
 | 1737 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | matched | src/fun_00158620.c |
 | 1738 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | matched | src/fun_00166e20.c |
-| 1739 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | todo |  |
+| 1739 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | matched | src/fun_00167bb0.c |
 | 1740 | 0x169ed0 | FUN_00169ed0 | 144 | rest | calls2 | 001684e0 001899b0 | todo |  |
 | 1741 | 0x16bab0 | FUN_0016bab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 1742 | 0x16bbe0 | FUN_0016bbe0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
