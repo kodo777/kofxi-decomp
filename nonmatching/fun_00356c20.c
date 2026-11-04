@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: case0 break form; 9bdb88/9bdb8c lui/reg order and delay-slot scheduling (beqz vs beqzl) of case1 prologue, case2/case1 tail return-0 shape differ; tried switch-on-local, ||-combined tails, return vs break */
+/* NON-MATCHING best attempt: best 94.1%: switch on local s, case0 g=s+1 break, no default, single trailing return 0 fixes all tails (now 4 bytes short); remaining diff only in case1/case2 prologue: 9bdb88/9bdb8c lui/reg alloc swapped (ours a1/v1 swapped), sw 0x230 sunk into beqz delay slot instead of before lw 9bdb5c, so the a&8 test is beqz+bnezl instead of beqzl+bnez. Tried S248 stride-struct indexing (worse; also needs local s) */
 #include "symbols.h"
 
 extern char g_9bdb8c[];
@@ -44,8 +44,6 @@ int FUN_00356c20(void)
         }
         break;
     }
-    default:
-        return 0;
     }
     return 0;
 }
