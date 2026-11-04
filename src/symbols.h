@@ -689,3 +689,4 @@ void FUN_00177f30(void);    /* 0x177F30 */
 extern unsigned char g_9bda58[];  /* 0x9BDA58 */
 extern unsigned char g_9bdaa0;    /* 0x9BDAA0 */
 void FUN_0017c4c0(int a);         /* 0x17C4C0 */
+extern char s_3e68b8[], s_3e68c8[], s_3e68d8[];
