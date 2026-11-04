@@ -358,3 +358,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_001455e0 (0x1455E0) on opus retry: `int a = c->a` (not ushort) removed the re-zero-extend that made the switch use beql+andi; locals in struct field order (a, mode, dx, dy) fixed the prologue load order (94.2% -> 100%).
 - match: FUN_00357ae0 (0x357AE0) on opus retry: g_sides[g_9e9720].i38/i3c/b07/h24/h26 (one symbol) instead of separate g_9bdb88/g_9bdb8c/g_9bdb57 arrays kept the b07 lbu after the two sw (aliasing); 94.6% -> image MATCH, objdiff 99.3% (relocation names only).
 - match: FUN_0017a5d0 (0x17A5D0): clear loop `i += 8; i < 80` over 32-byte entries needs a nested `for (j<8) p->v[j]=0` inside the outer loop (struct `{int v[8];}`, p++); flat 8-store bodies got unrolled x5.
+- match: FUN_002ffab0 (0x2FFAB0) on retry: `(void (*)(void))(int)` casts on the function-pointer args moved `li a0,6` into the jal delay slot (98.7% -> 100%).
