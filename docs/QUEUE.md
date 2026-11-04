@@ -1814,7 +1814,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1802 | 0x1475c0 | FUN_001475c0 | 160 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001475c0.c |
 | 1803 | 0x1480d0 | FUN_001480d0 | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | matched | src/fun_001480d0.c |
 | 1804 | 0x14d0e0 | FUN_0014d0e0 | 160 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d0e0.c |
-| 1805 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | todo |  |
+| 1805 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | matched | src/fun_0014e350.c |
 | 1806 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | todo |  |
 | 1807 | 0x155940 | FUN_00155940 | 160 | rest | calls11 | 0012f670 slots_resetGlobals slots_releaseAll task_initPool s | todo |  |
 | 1808 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | todo |  |
