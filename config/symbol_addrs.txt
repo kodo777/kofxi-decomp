@@ -10710,6 +10710,7 @@ g_9bd180 = 0x9BD180;
 g_9bd188 = 0x9BD188;
 g_9bd198 = 0x9BD198;
 g_9bd1a0 = 0x9BD1A0;
+g_9bd1a4 = 0x9BD1A4;
 g_9bd3a0 = 0x9BD3A0;
 g_9bd3a8 = 0x9BD3A8;
 g_9bd3b0 = 0x9BD3B0;
