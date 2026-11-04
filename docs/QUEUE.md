@@ -820,7 +820,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 808 | 0x187a20 | FUN_00187a20 | 304 | leaf | - |  | matched | src/fun_00187a20.c |
 | 809 | 0x1969b0 | FUN_001969b0 | 304 | leaf | - |  | matched | src/fun_001969b0.c |
 | 810 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
-| 811 | 0x354f80 | FUN_00354f80 | 304 | leaf | - |  | failed | best 99.6%: only li t0,224 vs addiu a0,%lo(g_9bdb88) swapped in case 1; also tried int[0x92] row casts (local idx and direct g_9e9720 index, same 99.6%), struct {a;b} via single base (worse, one base reg) |
+| 811 | 0x354f80 | FUN_00354f80 | 304 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 99.6%: only li t0,224 vs addiu a0,%lo(g_9bdb88) swapped in case 1; also tried int[0x92] row casts (local idx and direct g_9e9720 index, same 99.6%), struct {a;b} via single base (worse, one base reg) |
 | 812 | 0x3550b0 | FUN_003550b0 | 304 | leaf | - |  | todo |  |
 | 813 | 0x3552c0 | FUN_003552c0 | 304 | leaf | - |  | todo |  |
 | 814 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
