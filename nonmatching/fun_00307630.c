@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.5%: only lui/addiu scheduling of g_700000c0/g_700000d0 address and t0 vs a4 temp differ; raw-address casts for c0 stores gave 85-87% */
+/* NON-MATCHING best attempt: best 94.5%: only addiu %lo(g_700000d0) scheduled before lui 0x1000 (target: after lui v0 hi(g_1d11db0)). Retry tried: separate g_1d11db0*12/*192 exprs (94.5%, same), raw 0x700000d0 (95.4% but 156 bytes, ori+CSE lui), (__int128*)g_700000d0 + n (92.8%), computing p before the c0 stores (worse). Untried: struct for scratchpad c0/d0, volatile c0, permuter */
 #include "symbols.h"
 extern void FUN_0010cee0(int, void *);
 
