@@ -11,7 +11,7 @@ extern MoveEnt g_moveTbl[], g_moveTblB[], g_moveTblC[];
 int FUN_0018d890(unsigned short idx, unsigned int flags)
 {
     int r;
-    unsigned char i = g_9bbcc0[idx];
+    unsigned char i = g_charSlot[idx];
     if (flags & 0x8300) {
         r = g_moveTbl[i].a;
     } else if (flags & 0x600C00) {

@@ -255,8 +255,8 @@ extern char s_4031d0[],s_4031e0[], s_4031f8[], s_403210[], s_403230[], s_403250[
 extern int g_9eb7f8;
 extern int g_9eb800[];
 extern int g_9eb850[];
-extern unsigned char g_9bbc40[], g_9bbcc0[], g_9bbd40;
-extern char g_9bbd50[];
+extern unsigned char g_9bbc40[], g_charSlot[], g_charResCount;
+extern char g_charRes[];
 void FUN_0018d4f0(void *p);
 extern char s_404d68[], s_404d70[], s_404d78[], s_404d80[];
 void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */

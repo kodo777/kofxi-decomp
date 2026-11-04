@@ -10,7 +10,7 @@ int FUN_0018e7a0(void)
 
     for (i = 0; i < 32; i = (i + 1) & 0xFF) {
         free = 1;
-        p = g_9bbcc0;
+        p = g_charSlot;
         for (j = 0; j < 128; j++) {
             if (*p++ == (i & 0xFF)) {
                 free = 0;

@@ -6,5 +6,5 @@ extern Ent98b g_9bbd6c[];
 /* FUN_0018d780 0x18D780, 64 bytes */
 int FUN_0018d780(unsigned short a)
 {
-    return g_9bbd6c[g_9bbcc0[a]].first;
+    return g_9bbd6c[g_charSlot[a]].first;
 }

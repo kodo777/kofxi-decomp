@@ -302,9 +302,9 @@
 0x1a4db0	pool_freeBlockCoalesce	guess
 0x9BBB70	g_9bbb70	-
 0x9BBC40	g_9bbc40	-
-0x9BBCC0	g_9bbcc0	-
-0x9BBD40	g_9bbd40	-
-0x9BBD50	g_9bbd50	-
+0x9BBCC0	g_charSlot	likely
+0x9BBD40	g_charResCount	guess
+0x9BBD50	g_charRes	guess
 0x18D4F0	FUN_0018d4f0	-
 0x404D68	s_404d68	-
 0x404D70	s_404d70	-
