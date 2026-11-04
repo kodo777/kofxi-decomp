@@ -1717,7 +1717,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1705 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | matched | src/fun_00336920.c |
 | 1706 | 0x33ad30 | FUN_0033ad30 | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | matched | src/fun_0033ad30.c |
 | 1707 | 0x33adb0 | FUN_0033adb0 | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | matched | src/fun_0033adb0.c |
-| 1708 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | failed | best 99.3%: only r register differs (target v0 for mfhi/index/compare, ours a2); tried do/while+ptr, while(g[r=..]), for(;;) break, if/else-return, switch (worse), separate g_1dde84e symbol |
+| 1708 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | parked | permuter 2026-11-05: no score-0 candidate (best 20, base score as logged in summary.txt) / batch note: best 99.3%: only r register differs (target v0 for mfhi/index/compare, ours a2); tried do/while+ptr, while(g[r=..]), for(;;) break, if/else-return, switch (worse), separate g_1dde84e symbol |
 | 1709 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | matched | src/fun_00343100.c |
 | 1710 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | matched | src/fun_00344290.c |
 | 1711 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00344650.c |
@@ -1741,7 +1741,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1729 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | matched | src/fun_0013d2d0.c |
 | 1730 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | parked | parked after batch 20261104-215659 / batch note: best 81.3%: target loads o->0xdc into a0 in bnezl delay slot (before r=0) and keeps early-return shape; ours schedules the 0xdc load after a->0x490 load. Tried inline expr, local f before/after r=0, if(o){} block (71%), r+=4 vs r=4 |
 | 1731 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013fa60.c |
-| 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | failed | best 98.6%: only register allocation differs (far result masked into v1/a0 instead of reusing v0); tried u16/int return types, temp split, operand order, m2c-verbatim |
+| 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | parked | permuter 2026-11-05: no score-0 candidate (best 40, base score as logged in summary.txt) / batch note: best 98.6%: only register allocation differs (far result masked into v1/a0 instead of reusing v0); tried u16/int return types, temp split, operand order, m2c-verbatim |
 | 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
 | 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | matched | src/fun_00145550.c |
 | 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | matched | src/fun_00148040.c |
@@ -1771,7 +1771,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1759 | 0x19b970 | FUN_0019b970 | 144 | rest | calls1,rodata1 | task_create | matched | src/fun_0019b970.c |
 | 1760 | 0x1a4810 | FUN_001a4810 | 144 | rest | calls2,rodata3 | 001297c8 001a3db0 | matched | src/fun_001a4810.c |
 | 1761 | 0x205180 | FUN_00205180 | 144 | rest | calls2 | 00203a70 00205130 | matched | src/fun_00205180.c |
-| 1762 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | failed | best 98.9%: only reg-alloc/operand order differs: target 'addu v1,v1,a1' (f5C<<4 + (f65+ctx)) vs ours a1,v1; target keeps v in v1 and index in a0 for final sw, ours swapped. Tried: temp int t, reordered sums, volatile v, base/index locals, pointer-indexed store |
+| 1762 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | parked | permuter 2026-11-05: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 98.9%: only reg-alloc/operand order differs: target 'addu v1,v1,a1' (f5C<<4 + (f65+ctx)) vs ours a1,v1; target keeps v in v1 and index in a0 for final sw, ours swapped. Tried: temp int t, reordered sums, volatile v, base/index locals, pointer-indexed store |
 | 1763 | 0x208bd0 | FUN_00208bd0 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00208bd0.c |
 | 1764 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00208c60.c |
 | 1765 | 0x2097a0 | FUN_002097a0 | 144 | rest | calls1 | 00209730 | matched | src/fun_002097a0.c |
@@ -1800,7 +1800,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1788 | 0x350530 | FUN_00350530 | 144 | rest | calls7 | slots_resetGlobals slots_releaseAll task_initPool 00301890 0 | matched | src/fun_00350530.c |
 | 1789 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | matched | src/fun_00350ba0.c |
 | 1790 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351300.c |
-| 1791 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo |  |
+| 1791 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo | retry: interrupted run, never verified |
 | 1792 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
 | 1793 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
 | 1794 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | todo | unit swallows two 8-aligned library functions (0x20ED98, 0x20F1F8): fn.py start INCLUDE_ASMs them (scripts/inc_asm.py, packtext.py); proven byte-identical as pure asm |
