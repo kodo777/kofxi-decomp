@@ -576,6 +576,13 @@ extern void *g_9ba344;                    /* 0x9BA344 */
 void FUN_001a4610(int a);              /* 0x1A4610 */
 void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
 void FUN_002fff90(void);                /* 0x2FFF90 */
+void FUN_002ffee0(void);                /* 0x2FFEE0 */
+void FUN_002fff00(void);                /* 0x2FFF00 */
+void FUN_002ff700(void);                /* 0x2FF700 */
+void FUN_002ff940(void);                /* 0x2FF940 */
+void func_003079C0(int);                /* 0x3079C0 (function-pointer-only target, no FUN_ name) */
+void FUN_002fe1b0(int, void (*)(void), void (*)(void)); /* 0x2FE1B0 */
+void FUN_0014c2e0(void);                /* 0x14C2E0 */
 void FUN_00300490(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
 void FUN_00103ac8(void *p, void *q);   /* 0x103AC8 */
