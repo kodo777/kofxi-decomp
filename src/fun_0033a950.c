@@ -10,7 +10,7 @@ void FUN_0033a950(void)
         for (j = 0; j < 3; j++) {
             if (g_sides[i].member[j].s08 >= 0) {
                 g_sides[i].member[j].s08 = 0x70;
-                *(short *)&g_sides[i].member[j].pad0a[0] = 0x70;
+                g_sides[i].member[j].s0a = 0x70;
             }
         }
     }

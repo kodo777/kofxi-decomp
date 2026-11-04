@@ -25,8 +25,10 @@ typedef struct SideMember {
     unsigned char m05;         /* 0x05 likely */
     unsigned char m06;         /* 0x06 likely */
     unsigned char pad07;
-    short         s08;         /* 0x08 read as short by FUN_0018a210 (confirmed) */
-    unsigned char pad0a[6];
+    short         s08;         /* 0x08 read as short by FUN_0018a210 (confirmed); = 0x70 with s0a in FUN_0033a950 when >= 0 */
+    short         s0a;         /* 0x0A sh 0x70 by FUN_0033a950 (confirmed short) */
+    short         s0c;         /* 0x0C += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in FUN_00187a20 (confirmed short) */
+    short         s0e;         /* 0x0E = -1 by FUN_0033ab40/FUN_0033ac10 (confirmed short) */
     unsigned char m10;         /* 0x10 lbu (likely) */
     unsigned char pad11[7];
     unsigned char m18;         /* 0x18 likely u8 */
@@ -49,7 +51,9 @@ typedef struct Side {
     unsigned char b08;         /* 0x008 */
     unsigned char b09;         /* 0x009 lbu (likely) */
     unsigned char b0a;         /* 0x00A cleared by FUN_001a0400 / FUN_001a0910 (confirmed) */
-    unsigned char pad0b[0x12 - 0x0b];
+    unsigned char pad0b;
+    unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in FUN_00187a20, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
+    unsigned char pad10[0x12 - 0x10];
     unsigned short h12;        /* 0x012 lhu/sh (likely) */
     unsigned short h14;        /* 0x014 passed to FUN_0017c410 in endless mode (confirmed) */
     unsigned short h16;        /* 0x016 sh (likely) */
@@ -58,9 +62,11 @@ typedef struct Side {
     unsigned short h26;        /* 0x026 lhu/sh counter, ++ otherwise (likely) */
     unsigned char b28, b29, b2a, b2b; /* 0x028..0x02B lbu/sb (likely) */
     unsigned char b2c;         /* 0x02C lbu/sb (likely) */
-    unsigned char pad2d[0x38 - 0x2d];
-    int           i38;         /* 0x038 lw/sw (likely) */
-    int           i3c;         /* 0x03C lw/sw (likely) */
+    unsigned char pad2d;
+    short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420 (confirmed short) */
+    unsigned char pad30[0x38 - 0x30];
+    int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by gfx_setScreenSizeByMode, FUN_0013ed10 compares with (n+1)*112 for n < 5 (guess) */
+    int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char pad40[0x44 - 0x40];
     int           i44;         /* 0x044 passed to FUN_0017c330 (confirmed) */
     unsigned char pad48[0x50 - 0x48];
@@ -69,7 +75,8 @@ typedef struct Side {
     int           w64[3];      /* 0x064 cleared by FUN_0033a5f0 (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
-    unsigned char pad84[0x14c - 0x84];   /* 0x090..0x11C and 0x140..0x148 are ints cleared by FUN_0033a5f0 */
+    unsigned char pad84[0x100 - 0x84];   /* 0x090..0x11C and 0x140..0x148 are ints cleared by FUN_0033a5f0 */
+    int           w100[0x13];  /* 0x100 int table indexed by an object's byte +0x5E4, cleared by FUN_00164a20 (confirmed int; length guess) */
     SideMember    member[3];   /* 0x14C (confirmed stride 0x20) */
     SideVec       vec[6];      /* 0x1AC cleared by FUN_0019fe60 (confirmed) */
     unsigned char pad1d0[0x248 - 0x1d0];
