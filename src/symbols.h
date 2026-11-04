@@ -164,6 +164,10 @@ void slots_releaseAll(void);              /* 0x14D1F0 */
 void slots32_release(void);              /* 0x197F80 */
 void FUN_0019f540(void);              /* 0x19F540 */
 void gfx_swapQueue(void);              /* 0x303640 */
+void FUN_003036c0(void);
+void FUN_003036e0(void);
+void FUN_0012f670(void);
+void FUN_00303750(void);
 extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */

@@ -1,0 +1,21 @@
+#include "symbols.h"
+
+/* FUN_00155940 0x155940, 160 bytes */
+void FUN_00155940(void)
+{
+    gfx_setFadeColors(0, 0, 0);
+    task_initPool();
+    slots_resetGlobals();
+    slots_releaseAll();
+    slots32_release();
+    FUN_0019f540();
+    g_9bd9a8 = 0;
+    g_9bd3a8 = 0;
+    g_3663c0 = -1;
+    g_3663c8 = -1;
+    gfx_swapQueue();
+    FUN_003036c0();
+    FUN_003036e0();
+    FUN_0012f670();
+    FUN_00303750();
+}
