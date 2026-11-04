@@ -935,7 +935,7 @@ segments:
       - [0x89580, c, fun_00189480]   # game
       - [0x895F0, c, fun_001894f0]   # game
       - [0x89650, c, fun_00189550]   # game
-      - [0x896C0, asm, game_1895c0]   # game
+      - [0x896C0, c, fun_001895c0]   # game
       - [0x89750, c, fun_00189650]   # game
       - [0x897D0, c, fun_001896d0]   # game
       - [0x89850, c, fun_00189750]   # game

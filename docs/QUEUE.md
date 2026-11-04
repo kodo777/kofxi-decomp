@@ -1763,7 +1763,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1751 | 0x183600 | FUN_00183600 | 144 | rest | calls1 | 00183340 | matched | src/fun_00183600.c |
 | 1752 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | failed | best 98.5%: only s0/s1 swapped (target p=s0, idx=s1; ours reversed). Tried local decl order, inlined call in condition (worse, s2), r temp |
 | 1753 | 0x188430 | FUN_00188430 | 144 | rest | calls1 | 00169fa0 | matched | src/fun_00188430.c |
-| 1754 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | todo |  |
+| 1754 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | matched | src/fun_001895c0.c |
 | 1755 | 0x1899c0 | FUN_001899c0 | 144 | rest | calls1 | 0018db40 | todo |  |
 | 1756 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | todo |  |
 | 1757 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | todo |  |
