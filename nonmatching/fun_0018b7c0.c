@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.1%: only register/lui order of g_9bdc9d vs g_9bdb51 in first branch differs; second-phase base via (uchar*)&g_sides[s]+0x14d avoids CSE, int word loads, signed (int)0xff000000 masks, long long OR */
+/* NON-MATCHING best attempt: best 99.4%: struct-pass retry (5 checks): 'unsigned char r;' left uninitialised (was r = s, which added andi 0xff) fixed the daddiu li's and the tail; only diff left: in the g_92f35a == 0 branch the two bases swap registers (target a1 = g_9bdc9d member base, v0 = g_9bdb51/b01 base; ours the reverse). Tried p = g_9bdc9d + off form (as matched 0x18B5F0), g_sides[s].member[b01 & 0xf].m01, separate b temp first. Permuter candidate (register-only) */
 #include "symbols.h"
 
 extern unsigned char g_9bdc9d[];
@@ -13,11 +13,12 @@ unsigned char FUN_0018b7c0(int s)
     long long a;
     unsigned long long v;
     unsigned char idx;
-    int r = s;
+    unsigned char r;
 
     if (g_92f35a == 0) {
+        int b = (g_9bdb51[s * 0x248] & 0xf) << 5;
         p = g_9bdc9d + s * 0x248;
-        idx = p[(((unsigned char *)&g_sides[s])[1] & 0xf) << 5];
+        idx = p[b];
     } else {
         idx = g_9bdc9d[s * 0x248];
     }
