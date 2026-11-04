@@ -1290,7 +1290,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1278 | 0x350470 | FUN_00350470 | 64 | rest | calls2,rodata1 | 0010f948 002099d0 | matched | src/fun_00350470.c |
 | 1279 | 0x3504b0 | FUN_003504b0 | 64 | rest | calls2 | 002099d0 00300f30 | matched | src/fun_003504b0.c |
 | 1280 | 0x3504f0 | FUN_003504f0 | 64 | rest | calls1 | 00346c60 | matched | src/fun_003504f0.c |
-| 1281 | 0x3507a0 | FUN_003507a0 | 64 | rest | calls3,rodata1 | 0010f948 003436e0 00347260 | todo |  |
+| 1281 | 0x3507a0 | FUN_003507a0 | 64 | rest | calls3,rodata1 | 0010f948 003436e0 00347260 | matched | src/fun_003507a0.c |
 | 1282 | 0x351ee0 | FUN_00351ee0 | 64 | rest | calls2 | 002099d0 00224c60 | matched | src/fun_00351ee0.c |
 | 1283 | 0x1300e0 | FUN_001300e0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_001300e0.c |
 | 1284 | 0x130130 | FUN_00130130 | 80 | rest | calls4 | 00130770 001548d0 00155940 00155dc0 | matched | src/fun_00130130.c |
