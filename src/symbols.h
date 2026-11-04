@@ -680,3 +680,6 @@ extern short g_9bdb32;  /* 0x9BDB32 */
 typedef struct { int pad[5]; int p14; } G9bd500;
 extern G9bd500 g_9bd500; /* 0x9BD500 */
 extern int g_9bd514; /* 0x9BD514 */
+extern int g_9bda70; /* 0x9BDA70 */
+void FUN_00174cf0(int a, int b, int c);
+void FUN_00174f40(int a, int b, int c);
