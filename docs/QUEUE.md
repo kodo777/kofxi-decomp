@@ -1782,7 +1782,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1770 | 0x312790 | FUN_00312790 | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | matched | src/fun_00312790.c |
 | 1771 | 0x31f300 | FUN_0031f300 | 144 | rest | calls12 | 001507a0 00154700 task_initPool 00156280 00163c50 fx_initAll | matched | src/fun_0031f300.c |
 | 1772 | 0x329840 | FUN_00329840 | 144 | rest | calls7,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00329840.c |
-| 1773 | 0x32add0 | FUN_0032add0 | 144 | rest | calls2 | 0032a740 0032a850 | todo |  |
+| 1773 | 0x32add0 | FUN_0032add0 | 144 | rest | calls2 | 0032a740 0032a850 | matched | src/fun_0032add0.c |
 | 1774 | 0x32b730 | FUN_0032b730 | 144 | rest | calls3 | 00143850 math_compareOp 001559f0 | todo |  |
 | 1775 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | todo |  |
 | 1776 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | todo |  |
