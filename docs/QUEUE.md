@@ -1855,7 +1855,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1843 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | parked | parked after batch 20261105-064500 / batch note: best 94.2%: retry2 findings: uchar flag + 'if(cond) r=1' gives target beql+daddiu s0 but adds andi s0,0xff before beqz (93.1%); unsigned int/long flag gives addiu + bne/nop; early 'if((u8)(a1-15)<14) return -1;' gives slti at (as target) but breaks bnezl threading (59%), '//' with the 0xC00 test worse (53%); untried: uchar flag tested via other form (return r?0:-1, goto), at-from-early-return combined with nested body |
 | 1844 | 0x1978b0 | FUN_001978b0 | 160 | rest | calls1 | 00197950 | matched | src/fun_001978b0.c |
 | 1845 | 0x19c060 | FUN_0019c060 | 160 | rest | calls2 | 00198080 0019c130 | matched | src/fun_0019c060.c |
-| 1846 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | todo |  |
+| 1846 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | matched | src/fun_0019ee70.c |
 | 1847 | 0x1a3d10 | FUN_001a3d10 | 160 | rest | calls6 | 0010ca60 0010caf0 0010cb50 0010cc60 0010dda0 0011b310 | todo |  |
 | 1848 | 0x1a4e80 | FUN_001a4e80 | 160 | rest | calls3 | 001a4a10 heap_allocFirstFit64 pool_freeBlockCoalesce | todo |  |
 | 1849 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | todo |  |
