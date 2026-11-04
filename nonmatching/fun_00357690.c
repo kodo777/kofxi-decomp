@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.9%: needs volatile g_1dfbed2 + ee4|= first; remaining diff: lbu g_1dfbed2/addiu hoisted above sh zero in case 0, and case1 li 0x230 / addiu g_9bdb8c ordering (g_9bdb88 struct is short-typed, used cast). Tried volatile f0c, ++ vs +=1, if-chain vs switch */
+/* NON-MATCHING best attempt: best 93.9%: case-0 lbu g_1dfbed2/addiu hoisted above sh f0c store; case-1 li 0x230 vs addiu g_9bdb8c order. Retry also tried: volatile-cast store to g_1dfbf0c (no change), T* local for g_9bdb88 (no change), reordering f0c store before f14 and 9bdb8c store before 9bdb88 (worse). Untried: struct base covering ed2..f0c, shared T struct for 88/8c */
 #include "symbols.h"
 typedef struct { int v; char pad[0x244]; } T;
 extern T g_9bdb8c[];

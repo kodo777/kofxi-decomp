@@ -813,7 +813,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 801 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
 | 802 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | matched | src/fun_00342d30.c |
 | 803 | 0x355a20 | FUN_00355a20 | 288 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 76.3%: case 1 matches; case 0 (state byte==0) schedules differently: target loads g_1dfbee4 first, ori 0x1000 hoisted before stores, ori 0x40 separate, and switch emits 'beqz;nop' not beqzl. Tried switch, if/else order, /= split, local temp, folded ors. |
-| 804 | 0x357690 | FUN_00357690 | 288 | leaf | - |  | todo | retry: best 93.9%: needs volatile g_1dfbed2 + ee4/= first; remaining diff: lbu g_1dfbed2/addiu hoisted above sh zero in case 0, and case1 li 0x230 / addiu g_9bdb8c ordering (g_9bdb88 struct is short-typed, used cast). Tried volatile f0c, ++ vs +=1, if-chain vs switch |
+| 804 | 0x357690 | FUN_00357690 | 288 | leaf | - |  | failed | best 93.9%: case-0 lbu g_1dfbed2/addiu hoisted above sh f0c store; case-1 li 0x230 vs addiu g_9bdb8c order. Retry also tried: volatile-cast store to g_1dfbf0c (no change), T* local for g_9bdb88 (no change), reordering f0c store before f14 and 9bdb8c store before 9bdb88 (worse). Untried: struct base covering ed2..f0c, shared T struct for 88/8c |
 | 805 | 0x1761c0 | FUN_001761c0 | 304 | leaf | - |  | matched | src/fun_001761c0.c |
 | 806 | 0x17f730 | FUN_0017f730 | 304 | leaf | - |  | matched | src/fun_0017f730.c |
 | 807 | 0x185fc0 | FUN_00185fc0 | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
