@@ -354,3 +354,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_001821e0 (0x1821E0): same shape as wip FUN_00181f40; flipping the else-branch compare to `*(short*)p > g_92f11c` gives `slt at` (100%). Try the same flip on 0x181f40.
 - match: FUN_0017ae90 (0x17AE90): unit holds 3 data-table callbacks (0x17AE90, func_0017AEC0, func_0017AF00; the data table needs the `func_XXXXXXXX` names to link). `g_9bac60[(x>>12)-1]` folds the -1 into the %lo; use a separate `n--` local plus `p[n]` to keep the addiu (90% -> 100%).
 - match: FUN_00328440 (0x328440) on opus retry: early `li v0,-1` with v1 temps came from a local `m = -1;` assigned after the f24 store and stored at the end of each branch (90.5% -> 100%).
+- wip: FUN_003555c0 (0x3555C0) retry 90.8% -> 93.6%: g_sides[i].field (one symbol) fixed the case 1 sw/lw order; switch exits (case 0, final bnezl) still differ.
