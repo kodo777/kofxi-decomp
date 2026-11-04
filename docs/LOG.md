@@ -359,3 +359,12 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - match: FUN_00357ae0 (0x357AE0) on opus retry: g_sides[g_9e9720].i38/i3c/b07/h24/h26 (one symbol) instead of separate g_9bdb88/g_9bdb8c/g_9bdb57 arrays kept the b07 lbu after the two sw (aliasing); 94.6% -> image MATCH, objdiff 99.3% (relocation names only).
 - match: FUN_0017a5d0 (0x17A5D0): clear loop `i += 8; i < 80` over 32-byte entries needs a nested `for (j<8) p->v[j]=0` inside the outer loop (struct `{int v[8];}`, p++); flat 8-store bodies got unrolled x5.
 - match: FUN_002ffab0 (0x2FFAB0) on retry: `(void (*)(void))(int)` casts on the function-pointer args moved `li a0,6` into the jal delay slot (98.7% -> 100%).
+
+## 2026-11-04 second struct and naming pass (docs/PASS-PLAN.md, status 2026-11-04 and section 4b)
+- S3: Side gained flags0c/h2e/w100 and SideMember s0a/s0c/s0e; 28 matched files moved to `g_sides[i].field` (byte-identical). Reverted (verify failed, kept on separate symbols): 0x18CC20, 0x14CCB0, 0x18B5F0, 0x17D830.
+- New headers, all byte-identical: charres.h (g_charRes[19], 0x9BBD50, 15 files), practice.h (g_practice/g_practiceSaved, 10 files), stage.h (g_stage 0x92F100, 22 files), sidework.h (g_sideWork[3], 3 files). S4 pair arrays: 8-aligned scalars, left alone.
+- 21 renames (7 globals, 14 functions; confirmed: g_stage members w/h/half/margins, cam_clampScrollX/Y; likely: practice_*, cam_outcode, stage_outcode, charRes_*, g_charSlot; guess: the rest). None reverted.
+- Parked retries: matched 0x354F80, 0x3550B0, 0x356C20 (g_sides folded fields), 0x357690, 0x356B80 (g_1dfbf0c store through the g_1dfbed2 symbol: the 0x1DFBE80 block is one object). Image byte-identical; objdiff 99.4-99.7% from relocation/register names only (same as 0x357AE0 earlier).
+- Improved and re-parked: 0x355740 90.3%, 0x18B7C0 99.4% (register swap only; permuter candidate), 0x31F610 67.2%, 0x154310 85.5%, 0x354D30 92.3%, 0x3552C0 81.7%.
+- Finding: a float store at 0x9BDB24 through g_cam (0x9BDB1A) compiles to swl/swr, so the camera struct is 4-aligned (likely base 0x9BDB18).
+- Parked list regrouped (116 rows): A5 B9 C2 D17 E14 N6 F24 G7 H7 I5 J10 K6 L3 M1 (N, L, M new).

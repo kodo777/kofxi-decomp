@@ -16,6 +16,31 @@ are named from their callers.
 - **g_1c09bf8** has 14 files with 14 private struct views and **0 type or size disagreements** at 46 distinct offsets (names differ only at the
   0x824 sub-struct). Two files use `char *` + raw offsets (+0x824 passes the sub-struct, +0x8E is a 1024-byte buffer). No union is needed.
 
+## Status (2026-11-04, second struct/naming pass, 1554 -> 1559 matched)
+
+Every step below was `make verify` byte-identical and committed separately (`struct:`, `names:`, `match:`, `wip:`).
+
+- **S3 done** (5 commits): `Side` gained `flags0c` (u32 0x0C), `h2e`, `w100[0x13]` (0x100), SideMember `s0a/s0c/s0e` (all confirmed from matched code).
+  28 matched files moved from private stride views (`g_9bdb54[]`, `g_9bdb62[]`, `g_9bdbb4..bc[]`, `g_9bdc9d[]`, ...) to `g_sides[i].field`; 4 unused
+  stride views dropped from symbols.h. **Kept on separate symbols (reverted, verify failed):** FUN_0018cc20 (short view of i38 by `b*2`), FUN_0014ccb0 and
+  FUN_0018b5f0 (`p = g_9bdc9d + s*0x248` base: one symbol lets CW CSE `s*0x248+g_sides`), FUN_0017d830 (first count read `g_9bdb55[off]`).
+- **S4 looked at, not a struct:** 0x9BD0C0..0x9BD0F8 and 0x9BD140..0x9BD178 are runs of 8-aligned slots (separate globals, scene.h rule), left as scalars.
+  0x9BBC10..0x9BBC3C (4 ints x 3, switch-indexed) left as scalars for now.
+- **New headers:** `include/charres.h` (CharRes g_charRes[19] at 0x9BBD50, stride 0x98, 15 files), `include/practice.h` (PracticeOpts g_practice 0x9CB240 /
+  g_practiceSaved 0x9E8AE0, 11 bytes, 10 files), `include/stage.h` (StageInfo g_stage 0x92F100..0x92F11F, was g_stageW/g_stageH + 12 scalars, 22 files),
+  `include/sidework.h` (SideWork g_sideWork[3] at 0x9B408C, stride 0x24, 3 files). Layout confirmed for all four; member names mostly offset-based (guess).
+- **Gauges (guess):** Side.i38 = power gauge (560 = 5 x 112), Side.i3c = skill gauge (224 = 2 x 112): practice option o6 fills them
+  (`practice_applyGaugeMode`, was `gfx_setScreenSizeByMode`), `side_checkGaugeLevel` compares with (n+1)*112. Worth a PCSX2 check (write-watch 0x9BDB88/0x9BDB8C in a match).
+- **Not a struct yet (evidence collected):** the 0x1DFBE80..0x1DFBF1F block (58 files; 0x80 is used as int, pointer and function pointer by different
+  scenes = union-like). Two parked rows matched only when a store to `g_1dfbf0c` was written through the `g_1dfbed2` symbol (aliasing), so it is one object in the
+  original. Switching the 58 files is a separate step that must be tested file by file.
+- **Camera base:** a float store at 0x9BDB24 through `g_cam` (0x9BDB1A) becomes swl/swr, so CameraState is 4-aligned and very likely starts at 0x9BDB18 (open point of section 5, now supported by codegen).
+- **Renames (21):** globals g_charRes, g_charSlot (likely), g_charResCount, g_practice, g_practiceSaved, g_stage (confirmed members), g_sideWork; functions
+  practice_applyGaugeMode, practice_resetOpts, practice_optsChanged (likely), practice_clampOpts (guess), cam_outcode, stage_outcode (likely), stage_outcodeFar (guess),
+  cam_clampScrollX/Y (confirmed), charRes_resetAll, charRes_clear, charRes_get (likely), side_clearStats, side_checkGaugeLevel (guess). No rename was reverted.
+- **Parked retries:** 5 matched (0x354F80, 0x3550B0, 0x356C20, 0x357690, 0x356B80), 6 improved and re-parked (0x355740 83->90%, 0x18B7C0 89->99.4%, 0x31F610 40->67%,
+  0x154310 85->85.5%, 0x354D30 77->92%, 0x3552C0 76->82%); not retried: the other 105 (no struct/name touches them, or siblings of a failed retry such as 0x3558B0/0x355A20), see section 4b.
+
 ## Status (2026-11-02, end of the first pass session)
 
 - **S1 done** (3 commits): `include/menuctx.h`, all 14 files switched, byte-identical each step. Union-or-wrong-guess list stayed empty.
@@ -123,6 +148,30 @@ Kept here so the pass can retest them after S1/S2. A: operand order only (0x203B
 data layout (0x190DD0). D: dead switch blocks / beql (0x189E10). E: store/lui scheduling on adjacent globals (0x352210) - retest after S2.
 F: loop register allocation (0x156140). G: `g_sides` accessors (0x18B7C0) - after S3. H: float constants kept at runtime (0x14AAF0). I: unrolling
 and varargs (0x171810). J: sign-extend temporaries (0x196F10). K: constant-address folding (0x301AE0).
+
+## 4b. Parked groups after the second pass (2026-11-04, 116 rows)
+
+Groups A-K as above, re-assigned from the notes of all parked rows; N, L, M are new. Count = rows still parked.
+
+| Group | Cause | Rows | Count |
+|---|---|---|---|
+| A | operand order only (addu/bnel operands) | 0x2039E0 0x203B00 0x203BA0 0x12F700 0x18BA10 | 5 |
+| B | GS packet writers (per-store pointer reloads, s-reg count) | 0x20BE50 0x20BBD0 0x311C00 0x20CDE0 0x20B020 0x20B3F0 0x20C760 0x302410 0x31EB30 | 9 |
+| C | data/section layout (tooling, 8-aligned .data range) | 0x31FF10 0x190DD0 | 2 |
+| D | branch layout: dead blocks, beql/bnezl vs beq+nop, shared returns | 0x19C100 0x189E10 0x195EE0 0x2076F0 0x14DA40 0x33C3D0 0x13E750 0x194E10 0x1A3240 0x328790 0x152220 0x1531F0 0x33AAA0 0x17FBA0 0x163080 0x305940 0x12E930 | 17 |
+| E | load/store scheduling around adjacent globals (not g_sides) | 0x352210 0x1A3130 0x15EE90 0x15ED90 0x185F10 0x20A460 0x336A10 0x302EA0 0x33C460 0x154310 0x31F610 0x152B10 0x150BA0 0x3282B0 | 14 |
+| N (new) | lesson/challenge state machines on g_1dfbed2 + g_sides gauges: 0x1DFBE80 block aliasing, volatile reads, shared return tails | 0x354D30 0x355A20 0x3552C0 0x355740 0x3558B0 0x3555C0 | 6 (5 matched this pass) |
+| F | loop / register allocation | 0x156140 0x17DB00 0x141B90 0x307FC0 0x3083A0 0x351510 0x12FE90 0x12F7F0 0x197620 0x314AB0 0x155A10 0x1A43F0 0x13B290 0x141CA0 0x309710 0x152150 0x205390 0x308520 0x3019D0 0x167A00 0x3396F0 0x17CFF0 0x18EC60 0x312100 | 24 |
+| G | g_sides accessors (base register / lui order) | 0x185EB0 0x187B50 0x18B7C0 0x183930 0x18A250 0x185420 0x3114D0 | 7 |
+| H | float constants kept at run time | 0x14AAF0 0x14AB80 0x14AA00 0x145BB0 0x145C20 0x145CA0 0x3414A0 | 7 |
+| I | unrolling / varargs | 0x171810 0x3221B0 0x3225E0 0x14CF30 0x15C870 | 5 |
+| J | sign/zero-extend temporaries, li/daddiu form, slti dest | 0x196F10 0x206190 0x32B7C0 0x357F00 0x181E10 0x1A3420 0x131E40 0x14D9E0 0x321AC0 0x13F360 | 10 |
+| K | constant address kept in a register (not folded) | 0x301AE0 0x209F00 0x34B300 0x347DD0 0x344D10 0x19F0C0 | 6 |
+| L (new) | call-argument / jal delay-slot scheduling | 0x197070 0x300E50 0x300830 | 3 |
+| M (new) | inlined-helper residue (unfolded self-compares) | 0x1654D0 | 1 |
+
+Next levers: N and the rest of E with a real struct for the 0x1DFBE80 block (all members via one symbol, inline casts, no pointer local); E camera rows
+(0x154310, 0x31F610) with CameraState rebased at 0x9BDB18; G 0x18B7C0 (99.4%, register swap only) and A rows for the permuter.
 
 ## 5. Order and stop rules
 
