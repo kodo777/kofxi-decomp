@@ -1704,7 +1704,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1692 | 0x2ffed0 | FUN_002ffed0 | 128 | rest | calls5 | 0014c2e0 scene_setNext 001a4610 002fdfa0 002fe1b0 | matched | src/fun_002ffed0.c |
 | 1693 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003008e0.c |
 | 1694 | 0x300960 | FUN_00300960 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_00300960.c |
-| 1695 | 0x3009e0 | FUN_003009e0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
+| 1695 | 0x3009e0 | FUN_003009e0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003009e0.c |
 | 1696 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | todo |  |
 | 1697 | 0x30d300 | FUN_0030d300 | 128 | rest | calls1 | 0030d300 | todo |  |
 | 1698 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | todo |  |
