@@ -1670,7 +1670,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1658 | 0x174c70 | FUN_00174c70 | 128 | rest | calls2 | 00174cf0 00174f40 | matched | src/fun_00174c70.c |
 | 1659 | 0x176370 | FUN_00176370 | 128 | rest | calls5 | 00155ca0 scene_change 00176db0 001770c0 00177f30 | matched | src/fun_00176370.c |
 | 1660 | 0x176930 | FUN_00176930 | 128 | rest | calls1 | 00171b30 | matched | src/fun_00176930.c |
-| 1661 | 0x178670 | FUN_00178670 | 128 | rest | calls2,fpu | 001786f0 00178720 | todo |  |
+| 1661 | 0x178670 | FUN_00178670 | 128 | rest | calls2,fpu | 001786f0 00178720 | matched | src/fun_00178670.c |
 | 1662 | 0x17a5d0 | FUN_0017a5d0 | 128 | rest | calls3 | slots_releaseAll task_initPool 00177de0 | todo |  |
 | 1663 | 0x17baa0 | FUN_0017baa0 | 128 | rest | calls4 | 00155dc0 00178460 0017a5d0 gfx_setFadeColors | todo |  |
 | 1664 | 0x17c2b0 | FUN_0017c2b0 | 128 | rest | calls1 | 0017c4c0 | todo |  |
