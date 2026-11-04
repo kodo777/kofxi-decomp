@@ -7,7 +7,7 @@ extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_001a0910(void);
 extern void FUN_001a0430(void);
-extern void FUN_0033a5f0(void);
+extern void side_clearStats(void);
 extern void FUN_001a0b80(int);
 extern void FUN_00305940(void);
 extern void FUN_00339fd0(void);
@@ -26,7 +26,7 @@ void scene_MainMenu_A(void)
     FUN_0032c7d0();
     FUN_001a0910();
     FUN_001a0430();
-    FUN_0033a5f0();
+    side_clearStats();
     g_9bdae0 |= 2;
     g_9bda58[0] = 0;
     g_9bda58[1] = 0;

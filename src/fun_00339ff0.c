@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00339ff0 0x339FF0, 560 bytes */
-void FUN_00339ff0(void)
+/* practice_clampOpts 0x339FF0, 560 bytes */
+void practice_clampOpts(void)
 {
     if (g_practice.o0 == 0) {
         switch (g_practice.o1) {

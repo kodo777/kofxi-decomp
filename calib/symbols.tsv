@@ -1355,3 +1355,7 @@
 0x31fe00	cam_clampScrollX	confirmed
 0x31fe50	cam_clampScrollY	confirmed
 0x18d430	charRes_resetAll	likely
+0x18da90	charRes_get	likely
+0x339ff0	practice_clampOpts	guess
+0x33a5f0	side_clearStats	guess
+0x13ed10	side_checkGaugeLevel	guess

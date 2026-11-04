@@ -2,8 +2,8 @@
 
 extern void FUN_00171ad0(int a);
 
-/* FUN_0033a5f0 0x33A5F0, 256 bytes */
-void FUN_0033a5f0(void)
+/* side_clearStats 0x33A5F0, 256 bytes */
+void side_clearStats(void)
 {
     int i, j;
     int *p = (int *)g_sides;   /* int view of Side: p[25..47], p[48..71], p[80..82]; p += 146 is one Side */

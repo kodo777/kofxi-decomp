@@ -65,17 +65,17 @@ typedef struct Side {
     unsigned char pad2d;
     short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420 (confirmed short) */
     unsigned char pad30[0x38 - 0x30];
-    int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, FUN_0013ed10 compares with (n+1)*112 for n < 5 (guess) */
+    int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, side_checkGaugeLevel compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char pad40[0x44 - 0x40];
     int           i44;         /* 0x044 passed to FUN_0017c330 (confirmed) */
     unsigned char pad48[0x50 - 0x48];
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by FUN_00134660 (confirmed) */
     unsigned char pad51[0x64 - 0x51];
-    int           w64[3];      /* 0x064 cleared by FUN_0033a5f0 (confirmed int) */
+    int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
-    unsigned char pad84[0x100 - 0x84];   /* 0x090..0x11C and 0x140..0x148 are ints cleared by FUN_0033a5f0 */
+    unsigned char pad84[0x100 - 0x84];   /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
     int           w100[0x13];  /* 0x100 int table indexed by an object's byte +0x5E4, cleared by FUN_00164a20 (confirmed int; length guess) */
     SideMember    member[3];   /* 0x14C (confirmed stride 0x20) */
     SideVec       vec[6];      /* 0x1AC cleared by FUN_0019fe60 (confirmed) */

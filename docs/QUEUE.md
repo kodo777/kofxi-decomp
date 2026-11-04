@@ -443,7 +443,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 431 | 0x18d780 | FUN_0018d780 | 64 | leaf | - |  | matched | src/fun_0018d780.c |
 | 432 | 0x18d7c0 | FUN_0018d7c0 | 64 | leaf | - |  | matched | src/fun_0018d7c0.c |
 | 433 | 0x18da50 | FUN_0018da50 | 64 | leaf | - |  | matched | src/fun_0018da50.c |
-| 434 | 0x18da90 | FUN_0018da90 | 64 | leaf | - |  | matched | src/fun_0018da90.c |
+| 434 | 0x18da90 | charRes_get | 64 | leaf | - |  | matched | src/fun_0018da90.c |
 | 435 | 0x18dc20 | FUN_0018dc20 | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
 | 436 | 0x18dd60 | FUN_0018dd60 | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
 | 437 | 0x18ddf0 | FUN_0018ddf0 | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
@@ -691,7 +691,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 679 | 0x344040 | input_updateEdges | 144 | leaf | - |  | matched | src/fun_00344040.c |
 | 680 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
 | 681 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | parked | parked after batch 20261101-004715 / batch note: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals |
-| 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | matched | src/fun_0013ed10.c |
+| 682 | 0x13ed10 | side_checkGaugeLevel | 160 | leaf | - |  | matched | src/fun_0013ed10.c |
 | 683 | 0x1420d0 | stage_outcodeFar | 160 | leaf | - |  | matched | src/fun_001420d0.c |
 | 684 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
 | 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | matched | src/fun_00160ee0.c |
@@ -868,7 +868,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 856 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 39.7%: switch on mode (case order 3,2,1,0), int x/y locals; target keeps short-typed x/y with dsll32/dsra32 only in global-add cases and loads mode first (lhu a3,2(a0)); short locals gave 25%, if-chain 11.7%, volatile struct worse |
 | 857 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 858 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
-| 859 | 0x339ff0 | FUN_00339ff0 | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
+| 859 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 860 | 0x160790 | FUN_00160790 | 576 | leaf | - |  | matched | src/fun_00160790.c |
 | 861 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 89.1%: only register/lui order of g_9bdc9d vs g_9bdb51 in first branch differs; second-phase base via (uchar*)&g_sides[s]+0x14d avoids CSE, int word loads, signed (int)0xff000000 masks, long long OR |
 | 862 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
@@ -935,7 +935,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 923 | 0x1a0430 | FUN_001a0430 | 128 | scene-d1 | calls1 | 001a0400 | matched | src/fun_001a0430.c |
 | 924 | 0x305940 | FUN_00305940 | 160 | scene-d1 | calls1 | 001a3180 | parked | Volatile (casts on loads, stores, both) does NOT help: the target loads each global once per branch (the repeated loads are the two duplicated branch bodies), so no reload pattern. Real diff: target = bne to the duplicated default body, case 8 falls through, and loads both globals first then stores zero then and/sh; ours = beq+b with interleaved ops (28/38 words). Revisit with the struct pass. |
 | 925 | 0x1a1c70 | FUN_001a1c70 | 160 | scene-d1 | calls3 | 00301fd0 0033ba10 00341080 | matched | src/fun_001a1c70.c |
-| 926 | 0x33a5f0 | FUN_0033a5f0 | 256 | scene-d1 | calls1 | 00171ad0 | matched | src/fun_0033a5f0.c |
+| 926 | 0x33a5f0 | side_clearStats | 256 | scene-d1 | calls1 | 00171ad0 | matched | src/fun_0033a5f0.c |
 | 927 | 0x1a0910 | FUN_001a0910 | 272 | scene-d1 | - |  | matched | src/fun_001a0910.c |
 | 928 | 0x156380 | FUN_00156380 | 16 | scene-d1 | - |  | matched | done before the queue existed |
 | 929 | 0x14cc60 | slots_resetGlobals | 80 | scene-d1 | calls2 | 001ba088 001bb010 | matched | src/fun_0014cc60.c |
