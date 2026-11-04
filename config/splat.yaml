@@ -2080,6 +2080,8 @@ segments:
       - [0x24F770, asm, game_34f670]   # game
       - [0x24F810, c, fun_0034f710]   # game
       - [0x24F890, asm, game_34f790]   # game
+      - [0x24FD60, c, fun_0034fc60]   # game
+      - [0x24FDE0, asm, game_34fce0]   # game
       - [0x250570, c, fun_00350470]   # game
       - [0x2505B0, c, fun_003504b0]   # game
       - [0x2505F0, c, fun_003504f0]   # game

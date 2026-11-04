@@ -1732,7 +1732,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1720 | 0x34e0e0 | FUN_0034e0e0 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_0034e0e0.c |
 | 1721 | 0x34e160 | FUN_0034e160 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_0034e160.c |
 | 1722 | 0x34f710 | FUN_0034f710 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_0034f710.c |
-| 1723 | 0x34fc60 | FUN_0034fc60 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | todo |  |
+| 1723 | 0x34fc60 | FUN_0034fc60 | 128 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_0034fc60.c |
 | 1724 | 0x3503f0 | FUN_003503f0 | 128 | rest | calls5 | 00301890 00301ae0 00301fd0 00343630 00350360 | todo |  |
 | 1725 | 0x3519c0 | FUN_003519c0 | 128 | rest | calls3 | 002099d0 002ed2f0 00350dc0 | todo |  |
 | 1726 | 0x3582d0 | FUN_003582d0 | 128 | rest | calls3 | scene_change scene_setNext pool_freeBlockCoalesce | todo |  |
