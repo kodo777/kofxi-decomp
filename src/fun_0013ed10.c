@@ -12,7 +12,7 @@ int FUN_0013ed10(int a, char *p)
         idx = 1;
         lim = (a - 4) * 7 * 16;
     }
-    if (*(int *)((char *)g_9bdb88 + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x248 + idx * 4) >= lim) {
+    if ((&g_sides[(*(unsigned *)(p + 0xdc) & 0xc) >> 2].i38)[idx] >= lim) {
         *(unsigned short *)(p + 0x234) &= 0xfffd;
         return 1;
     }

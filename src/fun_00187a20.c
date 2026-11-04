@@ -22,7 +22,7 @@ void FUN_00187a20(CmbObj *o)
         if (e->v < 0) {
             e->v = 0;
             o->f4f0 |= 0x40;
-            *(unsigned int *)(g_9bdb5c + ((o->id & 0xc) >> 2) * 0x248) |= 0x40;
+            g_sides[(o->id & 0xc) >> 2].flags0c |= 0x40;
         }
     }
 }
