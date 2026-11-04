@@ -1710,7 +1710,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1698 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
 | 1699 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_00312410.c |
 | 1700 | 0x321410 | FUN_00321410 | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | matched | src/fun_00321410.c |
-| 1701 | 0x3288a0 | FUN_003288a0 | 128 | rest | calls1 | 00328240 | todo |  |
+| 1701 | 0x3288a0 | FUN_003288a0 | 128 | rest | calls1 | 00328240 | matched | src/fun_003288a0.c |
 | 1702 | 0x32cf10 | FUN_0032cf10 | 128 | rest | calls3 | 001a3f30 heap_allocFirstFit64 001a4f20 | todo |  |
 | 1703 | 0x32cf90 | FUN_0032cf90 | 128 | rest | calls3 | 001a40d0 heap_allocFirstFit64 001a4f20 | todo |  |
 | 1704 | 0x32fd40 | FUN_0032fd40 | 128 | rest | calls1 | 00302ea0 | todo |  |
