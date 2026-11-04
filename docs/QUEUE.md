@@ -1808,7 +1808,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1796 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | matched | src/fun_0013b1f0.c |
 | 1797 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | matched | src/fun_0013cd80.c |
 | 1798 | 0x13d420 | FUN_0013d420 | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | matched | src/fun_0013d420.c |
-| 1799 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
+| 1799 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | matched | src/fun_0013df70.c |
 | 1800 | 0x13e010 | FUN_0013e010 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
 | 1801 | 0x13e540 | FUN_0013e540 | 160 | rest | calls2 | 0013e5e0 001601a0 | todo |  |
 | 1802 | 0x1475c0 | FUN_001475c0 | 160 | rest | calls2 | 00143850 math_compareOp | todo |  |
