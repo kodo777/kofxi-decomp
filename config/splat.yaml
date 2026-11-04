@@ -708,7 +708,7 @@ segments:
       - [0x7ABF0, c, fun_0017aaf0]   # game
       - [0x7AC10, c, fun_0017ab10]   # game
       - [0x7AC20, c, fun_0017ab20]   # game
-      - [0x7ACB0, asm, game_17abb0]   # game
+      - [0x7ACB0, c, fun_0017abb0]   # game
       - [0x7AE60, c, fun_0017ad60]   # game
       - [0x7AF50, c, fun_0017ae50]   # game
       - [0x7AF60, c, fun_0017ae60]   # game
