@@ -1794,7 +1794,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1782 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261105-014500 / batch note: best 83.6%: target keeps raw a1 copy in s0 (daddu s0,a1,zero) with masked a1 separately, and bnezl/bnel branch-likely polarity; ours masks s0 and uses beqzl/beq. Tried u8/int/uint param types, ternary vs if/else, m2c-literal int form |
 | 1783 | 0x342f70 | FUN_00342f70 | 144 | rest | calls1 | versus_clampedDiff | matched | src/fun_00342f70.c |
 | 1784 | 0x344530 | FUN_00344530 | 144 | rest | calls6,rodata3 | 00156350 0020a460 0020e310 0020e790 0020e910 00342d30 | matched | src/fun_00344530.c |
-| 1785 | 0x344840 | FUN_00344840 | 144 | rest | calls6 | task_initPool 001a48c0 002099d0 task_setOrCreate 00300f30 gf | todo |  |
+| 1785 | 0x344840 | FUN_00344840 | 144 | rest | calls6 | task_initPool 001a48c0 002099d0 task_setOrCreate 00300f30 gf | matched | src/fun_00344840.c |
 | 1786 | 0x34f340 | FUN_0034f340 | 144 | rest | calls4 | 001272d8 002099d0 0020fe58 00347260 | todo |  |
 | 1787 | 0x350360 | FUN_00350360 | 144 | rest | calls6 | 00154700 00155780 task_initPool 001a4b00 002099d0 0032c7d0 | todo |  |
 | 1788 | 0x350530 | FUN_00350530 | 144 | rest | calls7 | slots_resetGlobals slots_releaseAll task_initPool 00301890 0 | todo |  |
