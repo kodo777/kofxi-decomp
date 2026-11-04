@@ -626,7 +626,7 @@ extern char s_3d4880[], s_3d49d0[];
 extern int g_3d4050, g_3d4058;
 extern char s_3d64c0[], s_3d6700[], s_3d6610[];
 extern char s_3dd130[];
-void FUN_001a40d0();
+int FUN_001a40d0();
 extern int g_9b4798;  /* 0x9B4798 */
 extern int g_9b47a0;  /* 0x9B47A0 */
 extern char g_9b47b0; /* 0x9B47B0 */
