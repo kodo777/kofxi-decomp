@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.6%: switch w/ local s=g_1dfbed2, (a&0x80)||(a&0x40000); only li t0,224 vs addiu a0,%lo(g_9bdb88) scheduling swapped in case 1; tried store order swap, p/q pointers */
+/* NON-MATCHING best attempt: best 99.6%: only li t0,224 vs addiu a0,%lo(g_9bdb88) swapped in case 1; also tried int[0x92] row casts (local idx and direct g_9e9720 index, same 99.6%), struct {a;b} via single base (worse, one base reg) */
 #include "symbols.h"
 
 extern unsigned char g_1dfbf15, g_1dfbf16;
