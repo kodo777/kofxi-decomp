@@ -1745,7 +1745,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
 | 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | matched | src/fun_00145550.c |
 | 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | matched | src/fun_00148040.c |
-| 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | failed | best 98.1%: retry tried 3 more: early return -1 with else (83.6%), r=-1/r=0 if/else (83.6%), if(idx<=*tbl){copy;return 0;} return -1 (93.7%: bnezl+li -1 structure now right, but lhu goes to v0 and slt to at, base addiu before lhu). Untried: int n=*tbl temp, base computed after compare in that last form, volatile/struct-header type for tbl |
+| 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | parked | parked after batch 20261104-215659 / batch note: best 98.1%: retry tried 3 more: early return -1 with else (83.6%), r=-1/r=0 if/else (83.6%), if(idx<=*tbl){copy;return 0;} return -1 (93.7%: bnezl+li -1 structure now right, but lhu goes to v0 and slt to at, base addiu before lhu). Untried: int n=*tbl temp, base computed after compare in that last form, volatile/struct-header type for tbl |
 | 1737 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | todo |  |
 | 1738 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | todo |  |
 | 1739 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | todo |  |
