@@ -35,7 +35,9 @@ typedef struct MenuCtx {
     int f18;   /* 0x18 */
     int f1C;   /* 0x1C */
     int f20;   /* 0x20 */
-    char pad24[0x64 - 0x24];
+    char pad24[0x5C - 0x24];
+    int f5C;   /* 0x5C */
+    char pad60[0x64 - 0x60];
     unsigned char f64;   /* 0x64 */
     unsigned char f65;   /* 0x65 */
     char pad66[0x8E - 0x66];

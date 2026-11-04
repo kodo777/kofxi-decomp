@@ -1358,7 +1358,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1346 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
 | 1347 | 0x1a48c0 | FUN_001a48c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a48c0.c |
 | 1348 | 0x204f50 | FUN_00204f50 | 80 | rest | calls2 | 00203960 00204d20 | matched | src/fun_00204f50.c |
-| 1349 | 0x206490 | FUN_00206490 | 80 | rest | calls1 | 002062f0 | todo |  |
+| 1349 | 0x206490 | FUN_00206490 | 80 | rest | calls1 | 002062f0 | matched | src/fun_00206490.c |
 | 1350 | 0x207ca0 | FUN_00207ca0 | 80 | rest | calls3 | 0020a3a0 00302d10 0030d4f0 | matched | src/fun_00207ca0.c |
 | 1351 | 0x209ab0 | FUN_00209ab0 | 80 | rest | calls4 | 001a47c0 002099d0 task_setOrCreate 00225ef8 | matched | src/fun_00209ab0.c |
 | 1352 | 0x209f80 | FUN_00209f80 | 80 | rest | calls2 | 002099d0 00343180 | matched | src/fun_00209f80.c |
