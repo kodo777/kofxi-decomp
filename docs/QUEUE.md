@@ -1786,7 +1786,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1774 | 0x32b730 | FUN_0032b730 | 144 | rest | calls3 | 00143850 math_compareOp 001559f0 | matched | src/fun_0032b730.c |
 | 1775 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | matched | src/fun_0032d010.c |
 | 1776 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d300.c |
-| 1777 | 0x336c10 | FUN_00336c10 | 144 | rest | calls1 | 001272d8 | todo |  |
+| 1777 | 0x336c10 | FUN_00336c10 | 144 | rest | calls1 | 001272d8 | matched | src/fun_00336c10.c |
 | 1778 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | todo |  |
 | 1779 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | todo |  |
 | 1780 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | todo |  |
