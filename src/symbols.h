@@ -697,3 +697,8 @@ void FUN_002fe270(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */
 void FUN_002ffb30(void);                                         /* 0x2FFB30 */
 void FUN_002ffed0(void);                                         /* 0x2FFED0 */
 extern char s_4030e0[];                                          /* 0x4030E0 */
+void FUN_0020e790(int a, unsigned short *p, int c);              /* 0x20E790 */
+int  FUN_00342d30(void);                                         /* 0x342D30 */
+void FUN_00300eb0(int);                                          /* 0x300EB0 */
+void FUN_00300bb0(int);                                          /* 0x300BB0 */
+extern char s_3d4680[], s_3d47f0[], s_3d4770[], s_3d4860[];
