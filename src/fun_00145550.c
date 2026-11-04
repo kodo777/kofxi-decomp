@@ -1,0 +1,19 @@
+#include "symbols.h"
+
+extern unsigned short *FUN_00142270(char *p);
+extern int FUN_00143850(char *p, unsigned short v);
+extern unsigned short math_compareOp(int a, int b, int c);
+
+/* FUN_00145550 0x145550, 144 bytes */
+int FUN_00145550(unsigned short *a, char *b)
+{
+    unsigned short v = a[0];
+    unsigned short n = a[1];
+    unsigned short x = a[2];
+    unsigned short y = a[3];
+    unsigned short *q =FUN_00142270(b);
+    if (math_compareOp((q + 0x203)[n], x, y) != 0) {
+        FUN_00143850(b, v);
+    }
+    return 4;
+}

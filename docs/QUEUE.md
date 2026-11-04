@@ -1743,7 +1743,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1731 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013fa60.c |
 | 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | failed | best 98.6%: only register allocation differs (far result masked into v1/a0 instead of reusing v0); tried u16/int return types, temp split, operand order, m2c-verbatim |
 | 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
-| 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | todo |  |
+| 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | matched | src/fun_00145550.c |
 | 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | todo |  |
 | 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | todo |  |
 | 1737 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | todo |  |
