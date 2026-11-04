@@ -1708,7 +1708,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1696 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | parked | parked after batch 20261104-215659 / batch note: best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void*/unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change |
 | 1697 | 0x30d300 | FUN_0030d300 | 128 | rest | calls1 | 0030d300 | matched | src/fun_0030d300.c |
 | 1698 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
-| 1699 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | todo |  |
+| 1699 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_00312410.c |
 | 1700 | 0x321410 | FUN_00321410 | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | todo |  |
 | 1701 | 0x3288a0 | FUN_003288a0 | 128 | rest | calls1 | 00328240 | todo |  |
 | 1702 | 0x32cf10 | FUN_0032cf10 | 128 | rest | calls3 | 001a3f30 heap_allocFirstFit64 001a4f20 | todo |  |
