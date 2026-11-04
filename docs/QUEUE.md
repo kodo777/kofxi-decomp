@@ -1790,7 +1790,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1778 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | matched | src/fun_00339f20.c |
 | 1779 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | matched | src/fun_003429b0.c |
 | 1780 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261105-014500 / batch note: best 82.3%: only branch polarity differs (target bnezl/bnel put the c-1 / c+1 arm in the delay slot, ours inverted); untried: swap ternary arms (c==0 ? n-1 : c-1; c==n-1 ? 0 : c+1) |
-| 1781 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1781 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00342b80.c |
 | 1782 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | todo |  |
 | 1783 | 0x342f70 | FUN_00342f70 | 144 | rest | calls1 | versus_clampedDiff | todo |  |
 | 1784 | 0x344530 | FUN_00344530 | 144 | rest | calls6,rodata3 | 00156350 0020a460 0020e310 0020e790 0020e910 00342d30 | todo |  |
