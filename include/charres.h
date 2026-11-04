@@ -1,8 +1,8 @@
 /* Character resource slots at 0x9BBD50: 19 records of 0x98 bytes (docs/PASS-PLAN.md, second pass).
- * FUN_0018d430 clears g_charSlot[128] / g_9bbc40[128] to 0xFF, calls FUN_0018d4f0 on each of the 19 records and zeroes
+ * charRes_resetAll clears g_charSlot[128] / g_9bbc40[128] to 0xFF, calls charRes_clear on each of the 19 records and zeroes
  * g_charResCount; FUN_0018e810 (todo) fills a record and bumps the count. The accessors FUN_0018d740..FUN_0018dc20 take a
  * character/resource id, map it through g_charSlot[id] and return one member.
- * Layout confirmed by FUN_0018d4f0 (27 ints, 6 shorts, 7 ints, 1 byte; 0x98 stride from FUN_0018d430/FUN_0018da90).
+ * Layout confirmed by charRes_clear (27 ints, 6 shorts, 7 ints, 1 byte; 0x98 stride from charRes_resetAll/FUN_0018da90).
  * Meanings are guesses: 0x28/0x30/0x38 (int) + 0x2C/0x34/0x3C (offset tables) are picked by the object flag classes
  * 0x8300 / 0x600C00 / 0x1803000 in FUN_0018d890/FUN_0018d960; the offset tables are u16 offsets from the table start,
  * 0xFFFF = use entry 0. Member names stay offset-based until the loader is matched. */

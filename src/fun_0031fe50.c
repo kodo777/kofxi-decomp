@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_0031fe50 0x31FE50, 80 bytes */
-void FUN_0031fe50(void)
+/* cam_clampScrollY 0x31FE50, 80 bytes */
+void cam_clampScrollY(void)
 {
     int m;
     if (g_cam.scrollY.v <= 0) {

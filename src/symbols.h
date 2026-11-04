@@ -223,7 +223,7 @@ extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
 extern int g_9bbc10, g_9bbc14, g_9bbc18, g_9bbc1c, g_9bbc20, g_9bbc24, g_9bbc28, g_9bbc2c, g_9bbc30, g_9bbc34, g_9bbc38, g_9bbc3c;
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
 extern unsigned char g_415d28;
-void FUN_0018d430(void);   /* 0x18D430 */
+void charRes_resetAll(void);   /* 0x18D430 */
 void FUN_0032d1e0(void);   /* 0x32D1E0 */
 int FUN_0018f460(void);   /* 0x18F460 */
 int *FUN_00189f20(unsigned int a);  /* 0x189F20 */
@@ -260,7 +260,7 @@ extern int g_9eb7f8;
 extern int g_9eb800[];
 extern int g_9eb850[];
 extern unsigned char g_9bbc40[];         /* 0x9BBC40, 128 entries cleared to 0xFF with g_charSlot (charres.h) */
-void FUN_0018d4f0(void *p);
+void charRes_clear(void *p);
 extern char s_404d68[], s_404d70[], s_404d78[], s_404d80[];
 void FUN_003396f0(int a, int b, char *c, int d);  /* 0x3396F0 */
 extern int g_9be8e0;

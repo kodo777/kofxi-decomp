@@ -16,7 +16,7 @@ void FUN_0032c7d0(void)
     g_9bbbf0 = 0;
     g_9bbc00 = 0;
     g_411d10 = 0;
-    FUN_0018d430();
+    charRes_resetAll();
     g_9bd4d8 = 0;
     g_9bd4e0 = 0;
     g_415d28 = 0;

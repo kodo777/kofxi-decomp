@@ -533,8 +533,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 521 | 0x30d630 | FUN_0030d630 | 80 | leaf | - |  | matched | src/fun_0030d630.c |
 | 522 | 0x312250 | FUN_00312250 | 80 | leaf | - |  | matched | src/fun_00312250.c |
 | 523 | 0x31ea20 | FUN_0031ea20 | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
-| 524 | 0x31fe00 | FUN_0031fe00 | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
-| 525 | 0x31fe50 | FUN_0031fe50 | 80 | leaf | - |  | matched | src/fun_0031fe50.c |
+| 524 | 0x31fe00 | cam_clampScrollX | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
+| 525 | 0x31fe50 | cam_clampScrollY | 80 | leaf | - |  | matched | src/fun_0031fe50.c |
 | 526 | 0x328790 | FUN_00328790 | 80 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 92.2%: if/else r form (r=0x103 in then, cnt=0;r=0x403 in else) gives right regs and cnt reload but beqzl+b instead of bnezl (84 bytes, 80.8%); r preinit forms keep r in v0 so temps go to a2/v1 (91-92%). b->cnt++ with < compare reloads cnt as target. Load order a->x then b->x needs a->x + b->x form. Untried: ternary return, goto, do{}while(0) |
 | 527 | 0x32a7c0 | FUN_0032a7c0 | 80 | leaf | - |  | matched | src/fun_0032a7c0.c |
 | 528 | 0x336e50 | FUN_00336e50 | 80 | leaf | - |  | matched | src/fun_00336e50.c |
@@ -692,7 +692,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 680 | 0x353470 | FUN_00353470 | 144 | leaf | - |  | matched | src/fun_00353470.c |
 | 681 | 0x13e750 | FUN_0013e750 | 160 | leaf | rodata3 |  | parked | parked after batch 20261101-004715 / batch note: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals |
 | 682 | 0x13ed10 | FUN_0013ed10 | 160 | leaf | - |  | matched | src/fun_0013ed10.c |
-| 683 | 0x1420d0 | FUN_001420d0 | 160 | leaf | - |  | matched | src/fun_001420d0.c |
+| 683 | 0x1420d0 | stage_outcodeFar | 160 | leaf | - |  | matched | src/fun_001420d0.c |
 | 684 | 0x14d660 | FUN_0014d660 | 160 | leaf | fpu |  | matched | src/fun_0014d660.c |
 | 685 | 0x160ee0 | FUN_00160ee0 | 160 | leaf | - |  | matched | src/fun_00160ee0.c |
 | 686 | 0x1731c0 | FUN_001731c0 | 160 | leaf | - |  | matched | src/fun_001731c0.c |
@@ -972,7 +972,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 960 | 0x32d1e0 | FUN_0032d1e0 | 64 | scene-d2 | - |  | matched | src/fun_0032d1e0.c |
 | 961 | 0x18f460 | FUN_0018f460 | 80 | scene-d2 | - |  | matched | src/fun_0018f460.c |
 | 962 | 0x18d5a0 | FUN_0018d5a0 | 160 | scene-d2 | - |  | matched | src/fun_0018d5a0.c |
-| 963 | 0x18d430 | FUN_0018d430 | 192 | scene-d2 | calls1 | 0018d4f0 | matched | src/fun_0018d430.c |
+| 963 | 0x18d430 | charRes_resetAll | 192 | scene-d2 | calls1 | 0018d4f0 | matched | src/fun_0018d430.c |
 | 964 | 0x339e90 | FUN_00339e90 | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
 | 965 | 0x1a0400 | FUN_001a0400 | 48 | scene-d2 | calls1 | 0019ffc0 | matched | src/fun_001a0400.c |
 | 966 | 0x1a3180 | FUN_001a3180 | 144 | scene-d2 | calls2 | 0011da08 001272d8 | matched | src/fun_001a3180.c |
@@ -1010,7 +1010,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 998 | 0x17c330 | FUN_0017c330 | 224 | scene-d2 | - |  | matched | src/fun_0017c330.c |
 | 999 | 0x1717c0 | FUN_001717c0 | 16 | scene-d3 | - |  | matched | src/fun_001717c0.c |
 | 1000 | 0x19ff00 | FUN_0019ff00 | 192 | scene-d3 | - |  | matched | src/fun_0019ff00.c |
-| 1001 | 0x18d4f0 | FUN_0018d4f0 | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
+| 1001 | 0x18d4f0 | charRes_clear | 176 | scene-d3 | - |  | matched | src/fun_0018d4f0.c |
 | 1002 | 0x3396f0 | FUN_003396f0 | 256 | scene-d3 | calls1 | 00302ea0 | parked | parked after batch 20261102-004500 / batch note: best 87.9%: target doesn't keep y in an s-reg (s0=a1-16 recomputed inside loop, a1 not preserved across call), base in s1/str s2/x s3, extra dsll32/dsra32 of char c; tried char cast of kind, char ch local, do-while, y-=16 (wrong semantics) |
 | 1003 | 0x309710 | FUN_00309710 | 32 | scene-d3 | calls1 | 00309630 | parked | permuter 2026-11-02: no score-0 candidate (best 15, base score as logged in summary.txt) / batch note: best 97.1%: only reg alloc differs (target keeps 0x200000 in at, sum in v1; ours uses v1/a0). Tried + order, += , unsigned cast, register const local |
 | 1004 | 0x1a4b80 | heap_allocFirstFit64 | 256 | scene-d3 | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4b80.c |

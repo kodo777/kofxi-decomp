@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0018d4f0 0x18D4F0, 176 bytes */
-void FUN_0018d4f0(void *arg)
+/* charRes_clear 0x18D4F0, 176 bytes */
+void charRes_clear(void *arg)
 {
     CharRes *p = (CharRes *)arg;
 

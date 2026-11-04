@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001420d0 0x1420D0, 160 bytes */
-unsigned short FUN_001420d0(short *p)
+/* stage_outcodeFar 0x1420D0, 160 bytes */
+unsigned short stage_outcodeFar(short *p)
 {
     unsigned short r = 0;
     if (p[1] < g_stage.outTop - g_stage.h) r |= 0x1000;

@@ -305,7 +305,7 @@
 0x9BBCC0	g_charSlot	likely
 0x9BBD40	g_charResCount	guess
 0x9BBD50	g_charRes	guess
-0x18D4F0	FUN_0018d4f0	-
+0x18D4F0	charRes_clear	likely
 0x404D68	s_404d68	-
 0x404D70	s_404d70	-
 0x404D78	s_404d78	-
@@ -1351,3 +1351,7 @@
 0x33a390	practice_optsChanged	likely
 0x1421f0	cam_outcode	likely
 0x142170	stage_outcode	likely
+0x1420d0	stage_outcodeFar	guess
+0x31fe00	cam_clampScrollX	confirmed
+0x31fe50	cam_clampScrollY	confirmed
+0x18d430	charRes_resetAll	likely

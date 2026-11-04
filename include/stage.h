@@ -10,7 +10,7 @@ typedef struct StageInfo {
     unsigned short halfH;      /* 0x06 h / 2 (confirmed) */
     unsigned short rangeX;     /* 0x08 scaled by (1 - g_92f130[idx][0]) in FUN_00150f20/FUN_00151af0: parallax range (guess) */
     unsigned short rangeY;     /* 0x0A same with g_92f134 (guess) */
-    short outTop;              /* 0x0C y < outTop -> outcode 0x10 (stage_outcode), -h -> 0x1000 (FUN_001420d0) (likely) */
+    short outTop;              /* 0x0C y < outTop -> outcode 0x10 (stage_outcode), -h -> 0x1000 (stage_outcodeFar) (likely) */
     short outBottom;           /* 0x0E y > outBottom -> 0x20 / +h -> 0x2000 (likely) */
     short outLeft;             /* 0x10 x < outLeft -> 0x40 / -w -> 0x4000 (likely) */
     short outRight;            /* 0x12 x > outRight -> 0x80 / +w -> 0x8000 (likely) */
