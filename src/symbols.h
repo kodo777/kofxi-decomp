@@ -613,6 +613,8 @@ void FUN_00193a80(int p);            /* 0x193A80 */
 
 extern char s_3e68f0[];
 extern char s_3e6960[];
+extern char s_3e6910[];
+extern char s_3e6930[];
 extern unsigned char g_9cb268;  /* 0x9CB268 */
 extern unsigned char g_9cb269;  /* 0x9CB269 */
 extern unsigned char g_9cb26a;  /* 0x9CB26A */
