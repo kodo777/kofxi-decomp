@@ -367,6 +367,8 @@ extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
 
 extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
 extern signed char g_9bd4f8;
+extern int g_9bd520, g_9bd524, g_9bd528, g_9bd52c; /* 0x9BD520.. */
+extern char s_3def18[];
 extern float g_9e9790; /* 0x9E9790 */
 extern float g_9e9794; /* 0x9E9794 */
 extern float g_9e9798; /* 0x9E9798 */
