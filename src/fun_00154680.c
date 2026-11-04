@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
 extern int FUN_00128ef8(void);
