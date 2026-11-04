@@ -1861,7 +1861,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1849 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | matched | src/fun_00203da0.c |
 | 1850 | 0x205410 | FUN_00205410 | 160 | rest | calls2 | 00203b00 00205130 | failed | best 99.5%: only a0/a1 swap for loaded value vs address at the final lw/addu/sw; v volatile via volatile-param prototype, j,i decl order; tried array index, ptr local, single expr (worse), temp copy |
 | 1851 | 0x209e60 | FUN_00209e60 | 160 | rest | calls7 | 00156350 001a47c0 001a48c0 002099d0 task_setOrCreate 00225ef | matched | src/fun_00209e60.c |
-| 1852 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | todo |  |
+| 1852 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | failed | best 99.6%: only the lhu temp register differs (ours a0, target t1); tried while/for/continue, int/ushort/unsigned temp local, const local for 128, for(;;) with break |
 | 1853 | 0x20e6f0 | FUN_0020e6f0 | 160 | rest | calls2 | 0020a510 0020bb80 | todo |  |
 | 1854 | 0x2fe330 | FUN_002fe330 | 160 | rest | calls2 | 001a4740 002099d0 | todo |  |
 | 1855 | 0x2ff3d0 | FUN_002ff3d0 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | todo |  |
