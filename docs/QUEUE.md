@@ -1512,7 +1512,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1500 | 0x323980 | FUN_00323980 | 96 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00323980.c |
 | 1501 | 0x3285a0 | FUN_003285a0 | 96 | rest | calls1 | 00328240 | matched | src/fun_003285a0.c |
 | 1502 | 0x328eb0 | FUN_00328eb0 | 96 | rest | calls2 | scene_change side_setReady | matched | src/fun_00328eb0.c |
-| 1503 | 0x32ae70 | FUN_0032ae70 | 96 | rest | calls2 | 00153260 0032a850 | todo |  |
+| 1503 | 0x32ae70 | FUN_0032ae70 | 96 | rest | calls2 | 00153260 0032a850 | matched | src/fun_0032ae70.c |
 | 1504 | 0x32af80 | FUN_0032af80 | 96 | rest | calls2 | 001559f0 0032a850 | matched | src/fun_0032af80.c |
 | 1505 | 0x32b580 | FUN_0032b580 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b580.c |
 | 1506 | 0x32b5e0 | FUN_0032b5e0 | 96 | rest | calls2 | 00143850 001559f0 | matched | src/fun_0032b5e0.c |
