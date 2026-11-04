@@ -1773,7 +1773,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1761 | 0x205180 | FUN_00205180 | 144 | rest | calls2 | 00203a70 00205130 | matched | src/fun_00205180.c |
 | 1762 | 0x205250 | FUN_00205250 | 144 | rest | calls2 | 00203a70 00205130 | failed | best 98.9%: only reg-alloc/operand order differs: target 'addu v1,v1,a1' (f5C<<4 + (f65+ctx)) vs ours a1,v1; target keeps v in v1 and index in a0 for final sw, ours swapped. Tried: temp int t, reordered sums, volatile v, base/index locals, pointer-indexed store |
 | 1763 | 0x208bd0 | FUN_00208bd0 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00208bd0.c |
-| 1764 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | todo |  |
+| 1764 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00208c60.c |
 | 1765 | 0x2097a0 | FUN_002097a0 | 144 | rest | calls1 | 00209730 | todo |  |
 | 1766 | 0x20da70 | FUN_0020da70 | 144 | rest | calls1 | 0020da00 | todo |  |
 | 1767 | 0x2fe3d0 | FUN_002fe3d0 | 144 | rest | calls2 | 001a4740 002099d0 | todo |  |
