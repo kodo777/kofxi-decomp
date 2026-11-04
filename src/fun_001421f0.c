@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_001421f0 0x1421f0, 128 bytes */
-unsigned short FUN_001421f0(short *p)
+/* cam_outcode 0x1421f0, 128 bytes */
+unsigned short cam_outcode(short *p)
 {
     unsigned short r = 0;
     short y = p[1];

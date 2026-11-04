@@ -637,7 +637,7 @@
 0x9bdb8c	g_9bdb8c	-
 0x9bddd0	g_9bddd0	-
 0x9bddd4	g_9bddd4	-
-0x33a8d0	gfx_setScreenSizeByMode	guess
+0x33a8d0	practice_applyGaugeMode	likely
 0x411d18	g_411d18	-
 0x411d20	g_411d20	-
 0x35c258	g_35c258	-
@@ -1347,3 +1347,7 @@
 0x39A160	g_39a160	-
 0x399C80	s_399c80	-
 0x4030e0	s_4030e0	-
+0x336e10	practice_resetOpts	likely
+0x33a390	practice_optsChanged	likely
+0x1421f0	cam_outcode	likely
+0x142170	stage_outcode	likely

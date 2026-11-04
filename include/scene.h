@@ -65,7 +65,7 @@ typedef struct Side {
     unsigned char pad2d;
     short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420 (confirmed short) */
     unsigned char pad30[0x38 - 0x30];
-    int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by gfx_setScreenSizeByMode, FUN_0013ed10 compares with (n+1)*112 for n < 5 (guess) */
+    int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, FUN_0013ed10 compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char pad40[0x44 - 0x40];
     int           i44;         /* 0x044 passed to FUN_0017c330 (confirmed) */

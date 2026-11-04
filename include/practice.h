@@ -1,9 +1,9 @@
 /* Practice-mode options, 11 bytes at 0x9CB240 (g_gameMode == GM_PRACTICE), and a saved copy at 0x9E8AE0.
- * FUN_00336e10 clears all 11 (memset ..., 11) and sets oA = 2; FUN_0033a390 compares the 11 bytes one by one with
+ * practice_resetOpts clears all 11 (memset ..., 11) and sets oA = 2; practice_optsChanged compares the 11 bytes one by one with
  * g_practiceSaved (returns 1 when any differs: "options changed"); FUN_00339ff0 clamps o2/o4 depending on o0/o1.
  * Byte layout confirmed (memset size, lbu offsets); member meanings are guesses from the readers:
  *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].s0e = -1 (FUN_0033ab40/FUN_0033ac10), o4 == 2: g_1dde8d8 = 60
- *   o6: 1 -> skill gauges (Side.i3c) = 224, 2/3 -> power gauges = 560 and skill = 224 (gfx_setScreenSizeByMode)
+ *   o6: 1 -> skill gauges (Side.i3c) = 224, 2/3 -> power gauges = 560 and skill = 224 (practice_applyGaugeMode)
  *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (FUN_00187ce0) */
 #ifndef PRACTICE_H
 #define PRACTICE_H

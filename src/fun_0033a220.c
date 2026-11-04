@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0033a790(void);
-extern void gfx_setScreenSizeByMode(void);
+extern void practice_applyGaugeMode(void);
 extern void FUN_0033a950(void);
 extern void FUN_0033ad30(void);
 extern void FUN_0033ba40(void);
@@ -12,7 +12,7 @@ extern void FUN_00305940(void);
 int FUN_0033a220(void)
 {
     FUN_0033a790();
-    gfx_setScreenSizeByMode();
+    practice_applyGaugeMode();
     FUN_0033a950();
     FUN_0033ad30();
     FUN_0033ba40();

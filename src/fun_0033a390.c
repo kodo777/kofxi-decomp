@@ -2,8 +2,8 @@
 
 extern unsigned char g_9e9740;
 
-/* FUN_0033a390 0x33A390, 384 bytes */
-int FUN_0033a390(void)
+/* practice_optsChanged 0x33A390, 384 bytes */
+int practice_optsChanged(void)
 {
     if (g_9e9740 != 0) {
         return 1;

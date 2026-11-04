@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 
-/* FUN_00142170 0x142170, 128 bytes */
-unsigned short FUN_00142170(short *p)
+/* stage_outcode 0x142170, 128 bytes */
+unsigned short stage_outcode(short *p)
 {
     unsigned short r = 0;
     short y = p[1];

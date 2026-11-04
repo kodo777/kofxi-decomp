@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 
-/* gfx_setScreenSizeByMode 0x33A8D0, 128 bytes */
-void gfx_setScreenSizeByMode(void)
+/* practice_applyGaugeMode 0x33A8D0, 128 bytes */
+void practice_applyGaugeMode(void)
 {
     switch (g_practice.o6) {
     case 1:

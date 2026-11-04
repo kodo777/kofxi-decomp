@@ -618,8 +618,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 606 | 0x3369a0 | FUN_003369a0 | 112 | leaf | - |  | matched | src/fun_003369a0.c |
 | 607 | 0x350d10 | FUN_00350d10 | 112 | leaf | - |  | matched | src/fun_00350d10.c |
 | 608 | 0x13b890 | FUN_0013b890 | 128 | leaf | - |  | matched | src/fun_0013b890.c |
-| 609 | 0x142170 | FUN_00142170 | 128 | leaf | - |  | matched | src/fun_00142170.c |
-| 610 | 0x1421f0 | FUN_001421f0 | 128 | leaf | - |  | matched | src/fun_001421f0.c |
+| 609 | 0x142170 | stage_outcode | 128 | leaf | - |  | matched | src/fun_00142170.c |
+| 610 | 0x1421f0 | cam_outcode | 128 | leaf | - |  | matched | src/fun_001421f0.c |
 | 611 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | matched | src/fun_00142a70.c |
 | 612 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | parked | parked after batch 20261104-053900 / batch note: best 89.8%: 3 lhu hoisted via locals ok; target keeps float 0 in f0 (mtc1 zero; swc1 f0,0x78) but CW folds to sw zero; tried float local z, ternary, branch order, z inside block |
 | 613 | 0x145ca0 | FUN_00145ca0 | 128 | leaf | fpu |  | parked | parked after batch 20261104-053900 / batch note: best 90.2%: target keeps float 0 in f0 (mtc1 zero hoisted, swc1) but stores 180.0f as lui+sw. Retry tried: ternary (88.4%, both via fpr), phi form z=0;if(!(b8c&2))z=180;store z (89.7%: mtc1 zero placed right, but 180 also via mtc1/swc1), register float z + int 0x43340000 else-store (90.2%, z folded to sw zero). Untried: phi plus separate direct 180 store, z coming from another float field/inline helper |
@@ -657,7 +657,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 645 | 0x3219c0 | FUN_003219c0 | 128 | leaf | - |  | matched | src/fun_003219c0.c |
 | 646 | 0x321a40 | FUN_00321a40 | 128 | leaf | - |  | matched | src/fun_00321a40.c |
 | 647 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
-| 648 | 0x33a8d0 | gfx_setScreenSizeByMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
+| 648 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 649 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
 | 650 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort |
 | 651 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
@@ -850,7 +850,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 838 | 0x3558b0 | FUN_003558b0 | 368 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 83.2%: switch(st) with local copy of g_1dfbed2 matches the branch layout; remaining diffs are load scheduling of g_1d4d918/g_1dfbedc in case 1 and the shared-return layout (ours 12 bytes larger, uses bnezl delay-slot li instead of b/li). Tried if-chains, switch, single-exit return, split g_9bdb8c extern. |
 | 839 | 0x1837b0 | FUN_001837b0 | 384 | leaf | - |  | matched | src/fun_001837b0.c |
 | 840 | 0x197e00 | FUN_00197e00 | 384 | leaf | - |  | matched | src/fun_00197e00.c |
-| 841 | 0x33a390 | FUN_0033a390 | 384 | leaf | - |  | matched | src/fun_0033a390.c |
+| 841 | 0x33a390 | practice_optsChanged | 384 | leaf | - |  | matched | src/fun_0033a390.c |
 | 842 | 0x3555c0 | FUN_003555c0 | 384 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 93.6%: case 1 body now exact via g_sides[i].field folded form (local SideX redeclaration of g_sides with int at 0xC; separate g_9bdbXX symbols let CW hoist the lw above the sw). Remaining: case 0 order (addiu after lui), extra b/nop block after case 0 (break->return 0), final >=2 test emits bnezl+move instead of bnez to shared return 0; tried break vs return 0 in case 0, inverted final test |
 | 843 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
 | 844 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
@@ -1261,7 +1261,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1249 | 0x32b1d0 | FUN_0032b1d0 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b1d0.c |
 | 1250 | 0x32b210 | FUN_0032b210 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b210.c |
 | 1251 | 0x32b250 | FUN_0032b250 | 64 | rest | calls1 | 0032a850 | matched | src/fun_0032b250.c |
-| 1252 | 0x336e10 | FUN_00336e10 | 64 | rest | calls1 | 001272d8 | matched | src/fun_00336e10.c |
+| 1252 | 0x336e10 | practice_resetOpts | 64 | rest | calls1 | 001272d8 | matched | src/fun_00336e10.c |
 | 1253 | 0x343420 | FUN_00343420 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00343420.c |
 | 1254 | 0x343ff0 | D_343FF0 | 64 | rest | calls2 | 0020a3c0 0020a420 | matched | src/fun_00343ff0.c |
 | 1255 | 0x344610 | FUN_00344610 | 64 | rest | calls2 | 002099d0 00344650 | matched | src/fun_00344610.c |
