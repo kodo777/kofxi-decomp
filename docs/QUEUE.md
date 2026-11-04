@@ -1222,7 +1222,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1210 | 0x19c790 | FUN_0019c790 | 64 | rest | calls1 | array_setS16 | matched | src/fun_0019c790.c |
 | 1211 | 0x19cb70 | FUN_0019cb70 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cb70.c |
 | 1212 | 0x19cc00 | FUN_0019cc00 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc00.c |
-| 1213 | 0x19cc90 | FUN_0019cc90 | 64 | rest | calls1 | 001732c0 | todo |  |
+| 1213 | 0x19cc90 | FUN_0019cc90 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc90.c |
 | 1214 | 0x1a06c0 | FUN_001a06c0 | 64 | rest | calls3 | 00154800 scene_change 0019f730 | matched | src/fun_001a06c0.c |
 | 1215 | 0x1a1d10 | FUN_001a1d10 | 64 | rest | calls5 | 001003d0 00102508 00102be8 00103068 001a1c70 | matched | src/fun_001a1d10.c |
 | 1216 | 0x1a4330 | FUN_001a4330 | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
