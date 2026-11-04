@@ -1715,7 +1715,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1703 | 0x32cf90 | FUN_0032cf90 | 128 | rest | calls3 | 001a40d0 heap_allocFirstFit64 001a4f20 | matched | src/fun_0032cf90.c |
 | 1704 | 0x32fd40 | FUN_0032fd40 | 128 | rest | calls1 | 00302ea0 | matched | src/fun_0032fd40.c |
 | 1705 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | matched | src/fun_00336920.c |
-| 1706 | 0x33ad30 | FUN_0033ad30 | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | todo |  |
+| 1706 | 0x33ad30 | FUN_0033ad30 | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | matched | src/fun_0033ad30.c |
 | 1707 | 0x33adb0 | FUN_0033adb0 | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | todo |  |
 | 1708 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | todo |  |
 | 1709 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | todo |  |
