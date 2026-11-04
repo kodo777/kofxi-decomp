@@ -1852,7 +1852,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1840 | 0x18e360 | FUN_0018e360 | 160 | rest | calls1 | 0018de30 | matched | src/fun_0018e360.c |
 | 1841 | 0x190c80 | FUN_00190c80 | 160 | rest | calls2 | 0018f8d0 001900c0 | matched | src/fun_00190c80.c |
 | 1842 | 0x193de0 | FUN_00193de0 | 160 | rest | calls1 | 00189fe0 | matched | src/fun_00193de0.c |
-| 1843 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | todo |  |
+| 1843 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | failed | best 94.2%: first slti uses at (ours v0), conditional r=1 compiles to bne+nop instead of beql w/ daddiu in slot; tried long/long long/uchar r, u8 temp, bool materialization (worse), callee sig (u16,u8,u16)->u8 |
 | 1844 | 0x1978b0 | FUN_001978b0 | 160 | rest | calls1 | 00197950 | todo |  |
 | 1845 | 0x19c060 | FUN_0019c060 | 160 | rest | calls2 | 00198080 0019c130 | todo |  |
 | 1846 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | todo |  |
