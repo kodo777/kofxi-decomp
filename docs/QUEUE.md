@@ -1805,7 +1805,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1793 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | parked | parked after batch 20261105-064500 / batch note: best 89.7%: target has beqzl/b around if-then with addiu a0,c+1 and li a1,-1 hoisted into delay slot (extra 4 bytes); ours emits bnez skip and ori 0xffff. Tried local temp, empty-then/else, ++c, short/uchar temps, goto |
 | 1794 | 0x20ed00 | FUN_0020ed00 | 152 | rest | calls2,rodata2 | 00225f58 00225fd8 | parked | parked after batch 20261105-064500 / batch note: best 57.9%: target is not CW output (sd s0/ra saves, sll/sra 24 char extend, args kept in t0/t1, 0x20 frame) - looks like Sony GCC library code (neighbours 0x20ED98/0x20F1F8 are libs); CW emits sq/dsll32. Tried char params, int params+signed char locals, non-variadic 6-arg prototype. |
 | 1795 | 0x12fdf0 | FUN_0012fdf0 | 160 | rest | calls1 | 0012fe90 | matched | src/fun_0012fdf0.c |
-| 1796 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
+| 1796 | 0x13b1f0 | FUN_0013b1f0 | 160 | rest | calls1 | 00128ef8 | matched | src/fun_0013b1f0.c |
 | 1797 | 0x13cd80 | FUN_0013cd80 | 160 | rest | calls1,rodata1 | 0018a010 | todo |  |
 | 1798 | 0x13d420 | FUN_0013d420 | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | todo |  |
 | 1799 | 0x13df70 | FUN_0013df70 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | todo |  |
