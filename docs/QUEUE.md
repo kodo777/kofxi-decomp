@@ -1857,7 +1857,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1845 | 0x19c060 | FUN_0019c060 | 160 | rest | calls2 | 00198080 0019c130 | matched | src/fun_0019c060.c |
 | 1846 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | matched | src/fun_0019ee70.c |
 | 1847 | 0x1a3d10 | FUN_001a3d10 | 160 | rest | calls6 | 0010ca60 0010caf0 0010cb50 0010cc60 0010dda0 0011b310 | matched | src/fun_001a3d10.c |
-| 1848 | 0x1a4e80 | FUN_001a4e80 | 160 | rest | calls3 | 001a4a10 heap_allocFirstFit64 pool_freeBlockCoalesce | todo |  |
+| 1848 | 0x1a4e80 | FUN_001a4e80 | 160 | rest | calls3 | 001a4a10 heap_allocFirstFit64 pool_freeBlockCoalesce | matched | src/fun_001a4e80.c |
 | 1849 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | todo |  |
 | 1850 | 0x205410 | FUN_00205410 | 160 | rest | calls2 | 00203b00 00205130 | todo |  |
 | 1851 | 0x209e60 | FUN_00209e60 | 160 | rest | calls7 | 00156350 001a47c0 001a48c0 002099d0 task_setOrCreate 00225ef | todo |  |
