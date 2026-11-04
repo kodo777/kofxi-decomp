@@ -1871,7 +1871,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1859 | 0x311a40 | FUN_00311a40 | 160 | rest | calls1,rodata1 | 001a3db0 | parked | parked after batch 20261105-064500 / batch note: best 69.6%: scheduler hoists g_1d50980/988 stores before the c8 load and call arg lui order differs (a1 first); target keeps &g_1d509c0 in a3 for final addu. Tried split globals, local base ptr (worse, s0 frame), zero-store order, temp pointer |
 | 1860 | 0x311eb0 | FUN_00311eb0 | 160 | rest | calls3 | 00102810 0010cee0 00311e90 | parked | parked after batch 20261105-064500 / batch note: best 94.6%: addiu %lo(g_1d4d970) scheduled before lui 0x1000/lui hi(g_1d4d948) (target after); same as sibling 0x307630. Retry tried: operand order (0x10000000+off, off*16+b), 192-byte struct array index with raw n, all unchanged 94.6%. Untried: permuter, struct grouping 960/970, volatile |
 | 1861 | 0x3121b0 | FUN_003121b0 | 160 | rest | calls1 | 00312100 | matched | src/fun_003121b0.c |
-| 1862 | 0x314da0 | FUN_00314da0 | 160 | rest | calls1,fpu | 00314ab0 | todo |  |
+| 1862 | 0x314da0 | FUN_00314da0 | 160 | rest | calls1,fpu | 00314ab0 | matched | src/fun_00314da0.c |
 | 1863 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 1864 | 0x322b60 | FUN_00322b60 | 160 | rest | calls2,fpu | 00322b00 00322b40 | todo |  |
 | 1865 | 0x323780 | FUN_00323780 | 160 | rest | calls1 | 00322b40 | todo |  |
