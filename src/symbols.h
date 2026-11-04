@@ -669,3 +669,6 @@ extern short g_9bdb2e;  /* 0x9BDB2E */
 extern short g_1dcf350, g_1dcf352;
 extern unsigned short g_1dcf354, g_1dcf356;
 extern unsigned char g_1dcf358;
+extern short g_9bdb2c;  /* 0x9BDB2C */
+extern short g_9bdb30;  /* 0x9BDB30 */
+extern short g_9bdb32;  /* 0x9BDB32 */
