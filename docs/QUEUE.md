@@ -1719,7 +1719,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1707 | 0x33adb0 | FUN_0033adb0 | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | matched | src/fun_0033adb0.c |
 | 1708 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | failed | best 99.3%: only r register differs (target v0 for mfhi/index/compare, ours a2); tried do/while+ptr, while(g[r=..]), for(;;) break, if/else-return, switch (worse), separate g_1dde84e symbol |
 | 1709 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | matched | src/fun_00343100.c |
-| 1710 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | todo |  |
+| 1710 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | matched | src/fun_00344290.c |
 | 1711 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
 | 1712 | 0x344fa0 | FUN_00344fa0 | 128 | rest | calls3 | 002099d0 task_setOrCreate 00345020 | todo |  |
 | 1713 | 0x345cf0 | FUN_00345cf0 | 128 | rest | calls2 | 002099d0 00346c60 | todo |  |
