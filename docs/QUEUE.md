@@ -1799,7 +1799,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1787 | 0x350360 | FUN_00350360 | 144 | rest | calls6 | 00154700 00155780 task_initPool 001a4b00 002099d0 0032c7d0 | matched | src/fun_00350360.c |
 | 1788 | 0x350530 | FUN_00350530 | 144 | rest | calls7 | slots_resetGlobals slots_releaseAll task_initPool 00301890 0 | matched | src/fun_00350530.c |
 | 1789 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | matched | src/fun_00350ba0.c |
-| 1790 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |
+| 1790 | 0x351300 | FUN_00351300 | 144 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351300.c |
 | 1791 | 0x351390 | FUN_00351390 | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | todo |  |
 | 1792 | 0x354360 | FUN_00354360 | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | todo |  |
 | 1793 | 0x357390 | FUN_00357390 | 144 | rest | calls1 | 003114d0 | todo |  |
