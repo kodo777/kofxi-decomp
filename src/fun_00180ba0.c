@@ -9,7 +9,7 @@ unsigned char FUN_00180ba0(Obj180 *obj)
     unsigned char a = (obj->f & 0x30) >> 4;
     unsigned char b = (obj->f & 0xc) >> 2;
     unsigned char r = obj->st;
-    unsigned char *t = ((Inner180 *)g_9bdbb8[b].v)->tbl;
+    unsigned char *t = ((Inner180 *)g_sides[b].w64[1])->tbl;
 
     if (r == 0xff) {
         r = t[a + 4];

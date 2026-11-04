@@ -13,8 +13,6 @@ typedef struct Obj {
     char pad2[0x3a6 - 0x382];
     unsigned char b3a6;
 } Obj;
-typedef struct { Obj *o[0x248 / 4]; } SideRow;
-extern SideRow g_9bdbc8[];
 
 #define SWAP(o) do { \
     unsigned char ta = (o)->u.sw.s0.a, tb = (o)->u.sw.s0.b, tc = (o)->u.sw.s0.c, td = (o)->u.sw.s0.d; \
@@ -31,7 +29,7 @@ extern SideRow g_9bdbc8[];
 /* FUN_00197e00 0x197E00, 384 bytes */
 int FUN_00197e00(int a, int b)
 {
-    Obj *a0 = g_9bdbc8[a].o[b];
+    Obj *a0 = (Obj *)g_sides[a].memberPtr[b];
     Obj *v1;
     short h;
     unsigned char c;

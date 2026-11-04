@@ -9,7 +9,7 @@ void FUN_00164a20(int *p)
         {
             int idx = *(unsigned char *)(q + 0x5E4);
             if (!(idx <= -1)) {
-                g_9bdc50[(*(unsigned int *)(q + 0xDC) & 0xC) >> 2][idx] = 0;
+                g_sides[(*(unsigned int *)(q + 0xDC) & 0xC) >> 2].w100[idx] = 0;
             }
         }
         p[4] = 0;
