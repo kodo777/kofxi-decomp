@@ -2018,6 +2018,8 @@ segments:
       - [0x250630, asm, game_350530]   # game
       - [0x2508A0, c, fun_003507a0]   # game
       - [0x2508E0, asm, game_3507e0]   # game
+      - [0x2509E0, c, fun_003508e0]   # game
+      - [0x250A40, asm, game_350940]   # game
       - [0x250E10, c, fun_00350d10]   # game
       - [0x250E80, c, fun_00350d80]   # game
       - [0x250E90, c, fun_00350d90]   # game
