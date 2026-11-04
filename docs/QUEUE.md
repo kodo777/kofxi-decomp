@@ -1352,7 +1352,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1340 | 0x193a30 | FUN_00193a30 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00193a30.c |
 | 1341 | 0x193d10 | FUN_00193d10 | 80 | rest | calls5 | task_initPool 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
 | 1342 | 0x19c720 | FUN_0019c720 | 80 | rest | calls1 | 00162030 | matched | src/fun_0019c720.c |
-| 1343 | 0x19cb20 | FUN_0019cb20 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
+| 1343 | 0x19cb20 | FUN_0019cb20 | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cb20.c |
 | 1344 | 0x19cbb0 | FUN_0019cbb0 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
 | 1345 | 0x19cc40 | FUN_0019cc40 | 80 | rest | calls2 | array_setS16 00173260 | todo |  |
 | 1346 | 0x1a47c0 | FUN_001a47c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
