@@ -864,7 +864,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 852 | 0x150f20 | FUN_00150f20 | 496 | leaf | fpu |  | matched | src/fun_00150f20.c |
 | 853 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 68.0%: packet writer like 0x301130 plus g_9cb280!=0 flag; target hoists lui/reloads of g_1c0a458 into s0-s4 and schedules differently (ours 488 vs 496 bytes). Tried int/long long t, int-cast P/W macros, struct Pkt pointer global; none reproduce the hoisting |
 | 854 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
-| 855 | 0x356c20 | FUN_00356c20 | 496 | leaf | - |  | todo |  |
+| 855 | 0x356c20 | FUN_00356c20 | 496 | leaf | - |  | failed | best 93.8%: case0 break form; 9bdb88/9bdb8c lui/reg order and delay-slot scheduling (beqz vs beqzl) of case1 prologue, case2/case1 tail return-0 shape differ; tried switch-on-local, //-combined tails, return vs break |
 | 856 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | todo |  |
 | 857 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 858 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
