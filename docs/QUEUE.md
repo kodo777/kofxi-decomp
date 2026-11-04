@@ -1661,7 +1661,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
 | 1650 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | matched | src/fun_00158fb0.c |
 | 1651 | 0x15e550 | FUN_0015e550 | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | matched | src/fun_0015e550.c |
-| 1652 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | todo |  |
+| 1652 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | matched | src/fun_0015ee10.c |
 | 1653 | 0x15eff0 | FUN_0015eff0 | 128 | rest | calls1 | 0015ed20 | todo |  |
 | 1654 | 0x164a20 | FUN_00164a20 | 128 | rest | calls1 | 00155ca0 | todo |  |
 | 1655 | 0x166240 | FUN_00166240 | 128 | rest | calls1 | 0018dda0 | todo |  |
