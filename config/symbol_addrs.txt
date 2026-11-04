@@ -9751,6 +9751,7 @@ FUN_00344030 = 0x344030; // type:func
 input_updateEdges = 0x344040; // type:func
 FUN_003440d0 = 0x3440D0; // type:func
 FUN_003441d0 = 0x3441D0; // type:func
+D_3441F0 = 0x3441F0;
 FUN_00344290 = 0x344290; // type:func
 FUN_00344310 = 0x344310; // type:func
 FUN_00344380 = 0x344380; // type:func
