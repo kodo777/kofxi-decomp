@@ -11164,4 +11164,6 @@ g_1dfbf02 = 0x1DFBF02;
 g_1dfbf0a = 0x1DFBF0A;
 g_1dfbf0c = 0x1DFBF0C;
 g_1dfbf14 = 0x1DFBF14;
+g_1dfbf15 = 0x1DFBF15;
+g_1dfbf16 = 0x1DFBF16;
 g_700000d0 = 0x700000D0;
