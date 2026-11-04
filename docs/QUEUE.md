@@ -1312,7 +1312,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1300 | 0x14e130 | FUN_0014e130 | 80 | rest | calls1 | 0014dfb0 | matched | src/fun_0014e130.c |
 | 1301 | 0x153420 | FUN_00153420 | 80 | rest | calls1 | 00153340 | matched | src/fun_00153420.c |
 | 1302 | 0x156590 | FUN_00156590 | 80 | rest | calls4 | 00173920 00186e10 001897f0 00193de0 | matched | src/fun_00156590.c |
-| 1303 | 0x156640 | FUN_00156640 | 80 | rest | calls1 | 001601a0 | todo |  |
+| 1303 | 0x156640 | FUN_00156640 | 80 | rest | calls1 | 001601a0 | matched | src/fun_00156640.c |
 | 1304 | 0x1585d0 | FUN_001585d0 | 80 | rest | calls2 | 00164b80 00189fe0 | matched | src/fun_001585d0.c |
 | 1305 | 0x15dba0 | FUN_0015dba0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_0015dba0.c |
 | 1306 | 0x163100 | FUN_00163100 | 80 | rest | calls1 | 0018e810 | matched | src/fun_00163100.c |
