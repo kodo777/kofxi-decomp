@@ -1981,6 +1981,7 @@ segments:
       - [0x245950, asm, game_345850]   # game
       - [0x245BE0, c, fun_00345ae0]   # game
       - [0x245C20, asm, game_345b20]   # game
+      - [0x245DF0, c, fun_00345cf0]   # game
       - [0x245E70, c, fun_00345d70]   # game
       - [0x245EB0, c, fun_00345db0]   # game
       - [0x245EF0, c, fun_00345df0]   # game
