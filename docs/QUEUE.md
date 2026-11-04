@@ -1697,7 +1697,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1685 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | 001a47c0 00209870 002099d0 task_setOrCreate 0021ec38 00225ef | matched | src/fun_00209950.c |
 | 1686 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | failed | best 99.2%: loop temp for the u16 load lands in a0 (r4) instead of t1 (r9), 5th arg reg naming differs; tried while/for/do-while, int vs ushort temp, K&R callee decl, const local k=128 (worse) |
 | 1687 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | failed | best 99.2%: loaded u16 temp in a0 vs target t1 (only diff); tried while/for/do-while, local v, register, int consts, variadic proto |
-| 1688 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | todo |  |
+| 1688 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | matched | src/fun_0020e440.c |
 | 1689 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | todo |  |
 | 1690 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | todo |  |
 | 1691 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | todo |  |
