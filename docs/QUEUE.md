@@ -1745,7 +1745,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
 | 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | matched | src/fun_00145550.c |
 | 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | matched | src/fun_00148040.c |
-| 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | failed | best 98.1%: only slt dest reg (v1 vs v0) and bnez vs bnezl (-1 in delay slot) differ; tried early-return, if/else, base ptr before/after, char* base (constant-folds, unaligned lwl/lwr with ushort* +2) |
+| 1736 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | todo | retry: best 98.1%: only slt dest reg (v1 vs v0) and bnez vs bnezl (-1 in delay slot) differ; tried early-return, if/else, base ptr before/after, char* base (constant-folds, unaligned lwl/lwr with ushort* +2) |
 | 1737 | 0x158620 | FUN_00158620 | 144 | rest | calls1 | 00164aa0 | todo |  |
 | 1738 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | todo |  |
 | 1739 | 0x167bb0 | FUN_00167bb0 | 144 | rest | calls1 | 0018a010 | todo |  |
