@@ -840,7 +840,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 828 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 36.2%: interval-intersect midpoint of 8 shorts; target sign-extends each (short)(a-b) temp before slt, ours elides extends and hoists sums; tried short/int locals, casts, inline mx/mn helpers (not inlined) |
 | 829 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | matched | src/fun_001a5390.c |
 | 830 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
-| 831 | 0x328440 | FUN_00328440 | 352 | leaf | fpu |  | todo | retry: best 90.5%: target keeps -1 in v0 (hoisted li before bd/be stores, temps in v1) with sw in b delay slot of 1st branch; ours uses v0 temps, li v1 at tail. Tried tail dup, common tail, param reuse for rec (a0), s28 hoist |
+| 831 | 0x328440 | FUN_00328440 | 352 | leaf | fpu |  | matched | src/fun_00328440.c |
 | 832 | 0x12f7f0 | FUN_0012f7f0 | 368 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 160, base score as logged in summary.txt) / batch note: best 97.3%: only register allocation differs (loop-3 pointers/counter a4-a6 vs target a3,t0-t2; loop2 pointers swapped). Tried do-while (avoids x-unroll), decl order of ptrs, separate counters per loop, int n. |
 | 833 | 0x131cd0 | FUN_00131cd0 | 368 | leaf | - |  | matched | src/fun_00131cd0.c |
 | 834 | 0x14ccb0 | FUN_0014ccb0 | 368 | leaf | - |  | matched | src/fun_0014ccb0.c |
