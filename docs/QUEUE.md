@@ -1753,7 +1753,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1741 | 0x16bab0 | FUN_0016bab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016bab0.c |
 | 1742 | 0x16bbe0 | FUN_0016bbe0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016bbe0.c |
 | 1743 | 0x16c8f0 | FUN_0016c8f0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016c8f0.c |
-| 1744 | 0x16ca20 | FUN_0016ca20 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1744 | 0x16ca20 | FUN_0016ca20 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016ca20.c |
 | 1745 | 0x16cab0 | FUN_0016cab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 1746 | 0x16cb40 | FUN_0016cb40 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 1747 | 0x16cc80 | FUN_0016cc80 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
