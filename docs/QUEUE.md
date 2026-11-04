@@ -1235,7 +1235,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1223 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | parked | parked after batch 20261102-104716 / batch note: best 90.8% (retry got 87.6%): target builds &g in a0 (lui+addiu) and uses 0(a0) for lhu/sh/lhu; CW propagates the constant address into every access. Retry also tried: non-volatile ptr local to extern symbol (81.4%), volatile ptr to extern symbol, struct{volatile u16} array [0] via ptr (87.6%). Untried: ptr passed from a non-inlined helper/param, address taken in another function, different -O level for this file |
 | 1224 | 0x209f40 | FUN_00209f40 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_00209f40.c |
 | 1225 | 0x209fd0 | FUN_00209fd0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00209fd0.c |
-| 1226 | 0x2fec10 | FUN_002fec10 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | todo |  |
+| 1226 | 0x2fec10 | FUN_002fec10 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | matched | src/fun_002fec10.c |
 | 1227 | 0x2ff1b0 | FUN_002ff1b0 | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | matched | src/fun_002ff1b0.c |
 | 1228 | 0x2ff1f0 | FUN_002ff1f0 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | todo |  |
 | 1229 | 0x2fff50 | FUN_002fff50 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_002fff50.c |
