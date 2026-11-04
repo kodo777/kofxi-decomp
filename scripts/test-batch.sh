@@ -89,6 +89,7 @@ print(t[0], t[1])
 PY
   )
   [ -n "$b" ] || { echo "setup: no todo rows"; return 1; }
+  FAILED_ROW=$b
   sed -i "s/^\(| [0-9]* | $b | [^|]*|[^|]*|[^|]*|[^|]*|[^|]*| \)todo | .*/\1failed | best 50.0%: test |/" docs/QUEUE.md
   git commit -qam "test: row $b failed" || return 1
   python3 -I scripts/fn.py start "$a" > /dev/null || { echo "setup: fn.py start $a failed"; return 1; }
@@ -115,6 +116,14 @@ echo "$LAST_OUT" | grep -q 'pre-flight: requeued' && ok "interrupted item requeu
 echo "$LAST_OUT" | grep -q 'pre-flight: committing bookkeeping' && ok "pre-flight committed its bookkeeping" || bad "no bookkeeping commit line"
 echo "$LAST_OUT" | grep -q 'working tree not clean' && bad "refused: working tree not clean" || ok "no clean-tree refusal"
 git log --format=%s | head -8 | grep -q 'pre-flight before batch' && ok "bookkeeping commit in git log" || bad "no bookkeeping commit"
+row_status=$(python3 -I - "$FAILED_ROW" <<'PY'
+import sys
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit() and c[2] == sys.argv[1]: print(c[8])
+PY
+)
+[ "$row_status" = parked ] && ok "failed row $FAILED_ROW is parked after pre-flight" || bad "failed row $FAILED_ROW status is '$row_status', expected parked"
 [ ! -e build/park_pending.tsv ] && ok "park-pending applied" || bad "park_pending.tsv still there"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
 # the same with a leftover pre-flight did not produce: nothing is committed, the batch refuses (exit 3)
