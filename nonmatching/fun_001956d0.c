@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.2%: first slti uses at (ours v0), conditional r=1 compiles to bne+nop instead of beql w/ daddiu in slot; tried long/long long/uchar r, u8 temp, bool materialization (worse), callee sig (u16,u8,u16)->u8 */
+/* NON-MATCHING best attempt: best 94.2%: retry2 findings: uchar flag + 'if(cond) r=1' gives target beql+daddiu s0 but adds andi s0,0xff before beqz (93.1%); unsigned int/long flag gives addiu + bne/nop; early 'if((u8)(a1-15)<14) return -1;' gives slti at (as target) but breaks bnezl threading (59%), '||' with the 0xC00 test worse (53%); untried: uchar flag tested via other form (return r?0:-1, goto), at-from-early-return combined with nested body */
 #include "symbols.h"
 
 extern unsigned int g_9bd170;
