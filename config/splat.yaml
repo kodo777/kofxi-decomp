@@ -1024,6 +1024,8 @@ segments:
       - [0x8F6F0, asm, game_18f5f0]   # game
       - [0x8F980, c, fun_0018f880]   # game
       - [0x8F9D0, asm, game_18f8d0]   # game
+      - [0x90D00, c, fun_00190c00]   # game
+      - [0x90D80, asm, game_190c80]   # game
       - [0x90E20, c, fun_00190d20]   # game
       - [0x90E70, c, fun_00190d70]   # game
       - [0x90ED0, asm, game_190dd0]   # game
