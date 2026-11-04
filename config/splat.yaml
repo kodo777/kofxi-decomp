@@ -1489,6 +1489,8 @@ segments:
       - [0x109C70, asm, game_209b70]   # game
       - [0x109D90, c, fun_00209c90]   # game
       - [0x109DC0, asm, game_209cc0]   # game
+      - [0x109F60, c, fun_00209e60]   # game
+      - [0x10A000, asm, game_209f00]   # game
       - [0x10A040, c, fun_00209f40]   # game
       - [0x10A080, c, fun_00209f80]   # game
       - [0x10A0D0, c, fun_00209fd0]   # game
