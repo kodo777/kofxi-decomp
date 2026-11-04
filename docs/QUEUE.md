@@ -1741,7 +1741,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1729 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | matched | src/fun_0013d2d0.c |
 | 1730 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | parked | parked after batch 20261104-215659 / batch note: best 81.3%: target loads o->0xdc into a0 in bnezl delay slot (before r=0) and keeps early-return shape; ours schedules the 0xdc load after a->0x490 load. Tried inline expr, local f before/after r=0, if(o){} block (71%), r+=4 vs r=4 |
 | 1731 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013fa60.c |
-| 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | todo |  |
+| 1732 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | 001420d0 00142170 001421f0 | failed | best 98.6%: only register allocation differs (far result masked into v1/a0 instead of reusing v0); tried u16/int return types, temp split, operand order, m2c-verbatim |
 | 1733 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | todo |  |
 | 1734 | 0x145550 | FUN_00145550 | 144 | rest | calls3 | 00142270 00143850 math_compareOp | todo |  |
 | 1735 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | todo |  |
