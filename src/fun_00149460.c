@@ -1,0 +1,50 @@
+#include "symbols.h"
+#include "camera.h"
+
+typedef struct { unsigned short flag; unsigned short mode; unsigned short x; unsigned short y; } P149460;
+typedef struct { short x; short y; char pad[0x84]; short ox; short oy; unsigned char fl; } O149460;
+
+/* FUN_00149460 0x149460, 640 bytes */
+int FUN_00149460(P149460 *p, O149460 *o)
+{
+    int flag = p->flag;
+    int mode = p->mode;
+    short dx = p->x * 2;
+    short dy = p->y * 2;
+
+    switch (mode) {
+    case 0:
+        if (flag != 0) {
+            o->ox = g_92f11c + dx;
+            o->oy = g_92f11a - dy;
+        } else {
+            o->ox = g_9bdb1c + dx;
+            o->oy = g_cam.marginBottom - dy;
+        }
+        break;
+    case 1:
+        o->ox = o->x + dx;
+        o->oy = o->y - dy;
+        break;
+    case 2:
+        if (flag != 0) {
+            if (o->fl & 2) o->ox = g_92f11c + dx;
+            else o->ox = g_92f11e - dx;
+            if (o->fl & 1) o->oy = g_92f118 + dy;
+            else o->oy = g_92f11a - dy;
+        } else {
+            if (o->fl & 2) o->ox = g_9bdb1c + dx;
+            else o->ox = g_9bdb1e - dx;
+            if (o->fl & 1) o->oy = g_9bdb18 + dy;
+            else o->oy = g_cam.marginBottom - dy;
+        }
+        break;
+    case 3:
+        if (o->fl & 2) o->ox = o->x + dx;
+        else o->ox = o->x - dx;
+        if (o->fl & 1) o->oy = o->y + dy;
+        else o->oy = o->y - dy;
+        break;
+    }
+    return 4;
+}
