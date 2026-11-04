@@ -633,6 +633,8 @@ segments:
       - [0x6CBB0, c, fun_0016cab0]   # game
       - [0x6CC40, c, fun_0016cb40]   # game
       - [0x6CCD0, asm, game_16cbd0]   # game
+      - [0x6CD80, c, fun_0016cc80]   # game
+      - [0x6CE10, asm, game_16cd10]   # game
       - [0x6FEB0, c, fun_0016fdb0]   # game
       - [0x6FF30, c, fun_0016fe30]   # game
       - [0x6FFA0, c, fun_0016fea0]   # game
