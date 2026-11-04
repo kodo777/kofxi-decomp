@@ -1387,7 +1387,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1375 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
 | 1376 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
 | 1377 | 0x327ca0 | FUN_00327ca0 | 80 | rest | calls1 | 00321fe0 | matched | src/fun_00327ca0.c |
-| 1378 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | failed | best 77.1%: target loads all 6 fields into temps then moves v1->a0,v0->a1 after the add; ours schedules loads in arg order (and copies a0 to a6 with ushort params). Tried ushort/int/unsigned params, locals in load order, cast vs mask |
+| 1378 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | parked | parked after batch 20261104-152500 / batch note: best 77.1%: target loads all 6 fields into temps then moves v1->a0,v0->a1 after the add; ours schedules loads in arg order (and copies a0 to a6 with ushort params). Tried ushort/int/unsigned params, locals in load order, cast vs mask |
 | 1379 | 0x3298d0 | FUN_003298d0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_003298d0.c |
 | 1380 | 0x32a050 | FUN_0032a050 | 80 | rest | calls2 | 0032a0a0 0032a110 | matched | src/fun_0032a050.c |
 | 1381 | 0x32ac70 | FUN_0032ac70 | 80 | rest | calls1 | 0032aa30 | matched | src/fun_0032ac70.c |
