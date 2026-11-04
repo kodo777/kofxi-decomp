@@ -1695,7 +1695,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1683 | 0x204490 | FUN_00204490 | 128 | rest | calls1 | 00204480 | matched | src/fun_00204490.c |
 | 1684 | 0x205390 | FUN_00205390 | 128 | rest | calls2 | 00203a70 00205130 | parked | parked after batch 20261104-152500 / batch note: best 99.0%: only temp regs differ at tail (v1/a0 swapped for loaded v vs scaled idx); tried base char*/int*, idx local, pointer temp, inline index, inline call as array index (69.7%), copy v to local after call, commuted idx*4+base |
 | 1685 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | 001a47c0 00209870 002099d0 task_setOrCreate 0021ec38 00225ef | matched | src/fun_00209950.c |
-| 1686 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | todo |  |
+| 1686 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | failed | best 99.2%: loop temp for the u16 load lands in a0 (r4) instead of t1 (r9), 5th arg reg naming differs; tried while/for/do-while, int vs ushort temp, K&R callee decl, const local k=128 (worse) |
 | 1687 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | todo |  |
 | 1688 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | todo |  |
 | 1689 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | todo |  |
