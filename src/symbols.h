@@ -735,3 +735,6 @@ extern int g_1d4d948;            /* 0x1D4D948 */
 extern int g_9be688;            /* 0x9BE688 */
 void FUN_00102810(int, void *);
 void FUN_00307610(void);
+typedef int Q128_1da __attribute__((mode(TI)));
+extern volatile unsigned int g_1000a000;  /* 0x1000A000 */
+extern Q128_1da g_1da2aa0;  /* 0x1DA2AA0 */
