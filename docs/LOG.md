@@ -369,3 +369,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - Finding: a float store at 0x9BDB24 through g_cam (0x9BDB1A) compiles to swl/swr, so the camera struct is 4-aligned (likely base 0x9BDB18).
 - Parked list regrouped (116 rows): A5 B9 C2 D17 E14 N6 F24 G7 H7 I5 J10 K6 L3 M1 (N, L, M new).
 - 2026-11-05 retry 0x1530C0 (3 attempts, best stays 98.1%). Tool issue: `fn.py fail` on a retry wrote the worse current attempt (93.7%) into nonmatching/ under the 98.1% label; the 98.1% body was restored by hand. fn.py should keep the saved file when its pct is higher.
+- 2026-11-05 match FUN_0019b970 (retry, 98.2% -> 100%): the float store had to come first in source (before the earlier-in-asm `sb g_9bd4f8`) and the int stores in the order 520,524,528,52c (asm 524,520,528,52c).
