@@ -720,3 +720,7 @@ extern char g_39a938, g_39a939, g_39a93a;
 extern char g_39ab48[], g_1c0a4e0[], s_3ef9a8[], s_3ef9b8[];
 void FUN_00225fd8(void *, void *, int);
 void FUN_00225f58(char *, int, int, char *, int, int);
+extern __int128 g_700000c0;       /* 0x700000C0 */
+extern int g_9be688;             /* 0x9BE688 */
+void FUN_00102810(int, void *);
+void FUN_00307610(void);
