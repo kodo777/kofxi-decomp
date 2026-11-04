@@ -1832,7 +1832,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1820 | 0x16c980 | FUN_0016c980 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016c980.c |
 | 1821 | 0x16df40 | FUN_0016df40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016df40.c |
 | 1822 | 0x16dfe0 | FUN_0016dfe0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016dfe0.c |
-| 1823 | 0x16e080 | FUN_0016e080 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 1823 | 0x16e080 | FUN_0016e080 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016e080.c |
 | 1824 | 0x16e120 | FUN_0016e120 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 1825 | 0x16fbf0 | FUN_0016fbf0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
 | 1826 | 0x173920 | FUN_00173920 | 160 | rest | calls2 | 001737a0 001a0560 | todo |  |
