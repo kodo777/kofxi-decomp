@@ -1761,7 +1761,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1749 | 0x16e4c0 | FUN_0016e4c0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016e4c0.c |
 | 1750 | 0x183570 | FUN_00183570 | 144 | rest | calls1 | 00183340 | matched | src/fun_00183570.c |
 | 1751 | 0x183600 | FUN_00183600 | 144 | rest | calls1 | 00183340 | matched | src/fun_00183600.c |
-| 1752 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | todo |  |
+| 1752 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | failed | best 98.5%: only s0/s1 swapped (target p=s0, idx=s1; ours reversed). Tried local decl order, inlined call in condition (worse, s2), r temp |
 | 1753 | 0x188430 | FUN_00188430 | 144 | rest | calls1 | 00169fa0 | todo |  |
 | 1754 | 0x1895c0 | FUN_001895c0 | 144 | rest | calls1 | 00164c60 | todo |  |
 | 1755 | 0x1899c0 | FUN_001899c0 | 144 | rest | calls1 | 0018db40 | todo |  |
