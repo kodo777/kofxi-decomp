@@ -1705,7 +1705,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1693 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003008e0.c |
 | 1694 | 0x300960 | FUN_00300960 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_00300960.c |
 | 1695 | 0x3009e0 | FUN_003009e0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003009e0.c |
-| 1696 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | failed | best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void*/unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change |
+| 1696 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | parked | parked after batch 20261104-215659 / batch note: best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void*/unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change |
 | 1697 | 0x30d300 | FUN_0030d300 | 128 | rest | calls1 | 0030d300 | todo |  |
 | 1698 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | todo |  |
 | 1699 | 0x312410 | FUN_00312410 | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | todo |  |
