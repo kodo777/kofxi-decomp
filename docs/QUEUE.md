@@ -1130,7 +1130,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1118 | 0x197070 | FUN_00197070 | 48 | rest | calls1 | 0018e020 | parked | parked after batch 20261102-054500 / batch note: best 74.2%: target loads lbu a1 then lhu a0 directly and fills jal delay slot with move a2,zero; ours hoists a2=0, loads lhu into v0 then moves to a0 (52 vs 48 bytes). Tried locals order, unsigned short proto, K&R proto, ternary. |
 | 1119 | 0x1970a0 | FUN_001970a0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001970a0.c |
 | 1120 | 0x19b760 | FUN_0019b760 | 48 | rest | calls1 | 00312930 | matched | src/fun_0019b760.c |
-| 1121 | 0x19c7f0 | FUN_0019c7f0 | 48 | rest | calls1 | array_setS16 | todo |  |
+| 1121 | 0x19c7f0 | FUN_0019c7f0 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019c7f0.c |
 | 1122 | 0x19cd60 | FUN_0019cd60 | 48 | rest | calls1 | array_setS16 | todo |  |
 | 1123 | 0x1a0760 | FUN_001a0760 | 48 | rest | calls2,rodata1 | 0019b800 0019b810 | matched | src/fun_001a0760.c |
 | 1124 | 0x1a1520 | FUN_001a1520 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_001a1520.c |
