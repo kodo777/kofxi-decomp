@@ -1,0 +1,23 @@
+#include "symbols.h"
+
+extern int FUN_00176930(void);
+extern void FUN_0017b180(int);
+extern char g_9ba218;
+
+/* FUN_0017b0e0 0x17B0E0, 160 bytes */
+void FUN_0017b0e0(int arg)
+{
+    int r = 0;
+
+    if ((unsigned)g_9ba228 > 200) {
+        r = FUN_00176930();
+    }
+    if (*(signed char *)&g_9ba220 != 0 || r != 0) {
+        g_9ba218 = r;
+        scene_change(FUN_0017b180, arg);
+        side_setReady();
+    }
+    if (*(signed char *)&g_9bb578 != 0) {
+        g_9ba228++;
+    }
+}
