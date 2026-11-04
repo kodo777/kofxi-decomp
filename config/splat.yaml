@@ -1982,7 +1982,7 @@ segments:
       - [0x242F90, c, fun_00342e90]   # game
       - [0x242FB0, c, fun_00342eb0]   # game
       - [0x242FE0, c, fun_00342ee0]   # game
-      - [0x243070, asm, game_342f70]   # game
+      - [0x243070, c, fun_00342f70]   # game
       - [0x243100, c, fun_00343000]   # game
       - [0x243120, c, fun_00343020]   # game
       - [0x243180, c, fun_00343080]   # game
