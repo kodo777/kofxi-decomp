@@ -7,6 +7,7 @@
 #include "charres.h"
 #include "practice.h"
 #include "stage.h"
+#include "sidework.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
