@@ -1448,7 +1448,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1436 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001492e0.c |
 | 1437 | 0x149340 | FUN_00149340 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149340.c |
 | 1438 | 0x1493a0 | FUN_001493a0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001493a0.c |
-| 1439 | 0x149400 | FUN_00149400 | 96 | rest | calls1 | 00160f80 | failed | best 91.6%: arg loads match (x=a[1],y=a[2] hoisted before a[0] test); target has dead 'move t0,a1' in beqz delay slot and ld ra in b delay slot; ours uses beqzl. Tried locals, register p, dead store p=0 |
+| 1439 | 0x149400 | FUN_00149400 | 96 | rest | calls1 | 00160f80 | todo | retry: best 91.6%: arg loads match (x=a[1],y=a[2] hoisted before a[0] test); target has dead 'move t0,a1' in beqz delay slot and ld ra in b delay slot; ours uses beqzl. Tried locals, register p, dead store p=0 |
 | 1440 | 0x14b030 | FUN_0014b030 | 96 | rest | calls1 | 0014b090 | matched | src/fun_0014b030.c |
 | 1441 | 0x14d080 | FUN_0014d080 | 96 | rest | calls1 | 001b9280 | matched | src/fun_0014d080.c |
 | 1442 | 0x14d7d0 | FUN_0014d7d0 | 96 | rest | calls1,fpu | math_fabsf | matched | src/fun_0014d7d0.c |
