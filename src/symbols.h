@@ -215,6 +215,7 @@ extern int g_1de4360;      /* 0x1DE4360 */
 extern int g_1de4378;      /* 0x1DE4378 */
 extern int g_1de4370;      /* 0x1DE4370 */
 void FUN_0034ecb0(void);   /* 0x34ECB0 */
+void FUN_0034f790(void);   /* 0x34F790 */
 extern int g_1dcf368;
 extern char g_3d1820[];
 extern int g_3d40b0;                    /* 0x3D40B0 */
