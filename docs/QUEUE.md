@@ -1842,7 +1842,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1830 | 0x17b920 | FUN_0017b920 | 160 | rest | calls3 | scene_change 00176930 side_setReady | matched | src/fun_0017b920.c |
 | 1831 | 0x17bdb0 | FUN_0017bdb0 | 160 | rest | calls3 | scene_change 00176930 side_setReady | matched | src/fun_0017bdb0.c |
 | 1832 | 0x17bfa0 | FUN_0017bfa0 | 160 | rest | calls2 | scene_change 001a0cf0 | matched | src/fun_0017bfa0.c |
-| 1833 | 0x17e6e0 | FUN_0017e6e0 | 160 | rest | calls5 | 00149df0 0016abf0 00185fb0 00186e70 00189f20 | todo |  |
+| 1833 | 0x17e6e0 | FUN_0017e6e0 | 160 | rest | calls5 | 00149df0 0016abf0 00185fb0 00186e70 00189f20 | matched | src/fun_0017e6e0.c |
 | 1834 | 0x17fe30 | FUN_0017fe30 | 160 | rest | calls3 | 0018ade0 side_setH12 0018d800 | todo |  |
 | 1835 | 0x180190 | FUN_00180190 | 160 | rest | calls1 | 0033ab40 | todo |  |
 | 1836 | 0x185720 | FUN_00185720 | 160 | rest | calls4 | 001857c0 001859e0 001859f0 0018a520 | todo |  |
