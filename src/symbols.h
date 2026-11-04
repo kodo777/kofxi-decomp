@@ -174,7 +174,7 @@ extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
 extern unsigned int   g_1dfbee4;      /* 0x1DFBEE4 */
 extern unsigned char  g_1dfbed1;      /* 0x1DFBED1 */
-extern unsigned char  g_1dfbed2;    /* 0x1DFBED2 */
+extern volatile unsigned char  g_1dfbed2; /* 0x1DFBED2 */
 extern unsigned char  g_1dfbed8;      /* 0x1DFBED8 */
 extern unsigned char  g_1dfbed9;      /* 0x1DFBED9 */
 extern unsigned char  g_1dfbeda;      /* 0x1DFBEDA */
