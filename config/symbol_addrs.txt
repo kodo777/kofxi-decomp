@@ -5453,6 +5453,7 @@ FUN_002094c0 = 0x2094C0; // type:func
 FUN_00209730 = 0x209730; // type:func
 FUN_002097a0 = 0x2097A0; // type:func
 FUN_00209830 = 0x209830; // type:func
+FUN_00209840 = 0x209840;
 FUN_00209870 = 0x209870; // type:func
 FUN_00209950 = 0x209950; // type:func
 FUN_002099d0 = 0x2099D0; // type:func
