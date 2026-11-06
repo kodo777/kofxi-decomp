@@ -822,7 +822,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 810 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked after batch 20261101-143359 / batch note: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short |
 | 811 | 0x354f80 | FUN_00354f80 | 304 | leaf | - |  | matched | src/fun_00354f80.c |
 | 812 | 0x3550b0 | FUN_003550b0 | 304 | leaf | - |  | matched | src/fun_003550b0.c |
-| 813 | 0x3552c0 | FUN_003552c0 | 304 | leaf | - |  | parked | struct pass 2 retry failed (81.7%) / batch note: best 81.7%: struct-pass retry (2 checks): dropped the dead flags local, g_1dfbf0c store through the g_1dfbed2 symbol (+0x3a, gives the target's ed2 reload), volatile-cast read of g_1dfbee4 after the f15 store with ee4 = f / 0x400; ee4 /= 0x40 (two oris kept, size now equal). Left: store/li scheduling of f16/ee8/f0a and the f0c base (ours addiu %lo(ed2+0x3a) CSE) |
+| 813 | 0x3552c0 | FUN_003552c0 | 304 | leaf | - |  | matched | src/fun_003552c0.c |
 | 814 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
 | 815 | 0x1a0e50 | FUN_001a0e50 | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
 | 816 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
