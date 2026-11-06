@@ -793,7 +793,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 781 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
 | 782 | 0x303170 | FUN_00303170 | 240 | leaf | - |  | matched | src/fun_00303170.c |
 | 783 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
-| 784 | 0x354d30 | FUN_00354d30 | 240 | leaf | - |  | parked | struct pass 2 retry failed (92.3%) / batch note: best 92.3%: struct-pass retry (6 checks): local s copy of g_1dfbed2 (g_1dfbed2 = s + 1, no volatile re-read) and a volatile-cast read of g_1dfbee4 at the top of case 0 (f, then the three stores, then ee4 = f / 0x40 / 0x80000) give the target's lw-first order (77.1% -> 92.3%). Left: CW folds 0x40/0x80000 into lui+ori 0x80040 while the target keeps ori 0x40 then or with a lui 0x8 hoisted to the top; split f /= 0x40 / f / 0x80000 and pre-or'ed volatile read did not help |
+| 784 | 0x354d30 | FUN_00354d30 | 240 | leaf | - |  | matched | src/fun_00354d30.c |
 | 785 | 0x13aec0 | FUN_0013aec0 | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 786 | 0x161ab0 | FUN_00161ab0 | 256 | leaf | - |  | matched | done before the queue existed |
 | 787 | 0x1876a0 | FUN_001876a0 | 256 | leaf | - |  | matched | src/fun_001876a0.c |
