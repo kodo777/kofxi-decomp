@@ -134,7 +134,7 @@ git log --format=%s | head -3 | grep -q 'pre-flight before batch' && bad "bookke
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
 # parked-permuter tier: the candidate picker (read-only on the queue) returns a parked row with a nonmatching/ attempt
-git reset -q --hard "$WTHEAD"; cand=$(python3 -I scripts/parked_perm.py); rc=$?
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; cand=$(python3 -I scripts/parked_perm.py); rc=$?
 if [ $rc = 0 ] && [[ "$cand" =~ ^FUN_[0-9a-f]{8}\ fun_[0-9a-f]{8} ]]; then
   set -- $cand; st=$(python3 -I scripts/fn.py status "0x${1#FUN_}")
   [ "$st" = parked ] && [ -f "nonmatching/$2.c" ] && ok "parked_perm.py picks a parked row ($1)" || bad "parked_perm.py picked $1: status $st"
