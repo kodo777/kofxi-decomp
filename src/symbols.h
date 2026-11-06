@@ -497,7 +497,7 @@ extern unsigned char g_9bdb57[]; /* 0x9BDB57 = g_sides+7, 0x248 stride */
 extern unsigned char g_9b4538; /* 0x9B4538 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
 extern ListNode *g_listHead; /* 0x1D347B0 */
-extern ListNode g_listPool[]; /* 0x1D34F40 */
+extern ListNode g_listPool[]; /* 0x1D34F40, 32 nodes (0x280; g_listPool2 follows). FUN_003081c0 writes [n + 1] before its ++n >= 32 test, so [32] lands on g_listPool2[0] */
 extern unsigned char g_1dde890; /* 0x1DDE890 */
 extern unsigned char g_1dde891; /* 0x1DDE891 */
 extern unsigned char g_1dde892;
