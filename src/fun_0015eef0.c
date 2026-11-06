@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "callq.h"
 
 extern void FUN_0014e3f0(int, int);
 
@@ -8,14 +9,14 @@ int FUN_0015eef0(void)
     int *e;
     int i;
     i = 0;
-    if (g_9b44a0 > 0) {
-        e = (int *)&g_9b44a0;
+    if (g_callQueueA.n > 0) {
+        e = (int *)&g_callQueueA.n;
         do {
             FUN_0014e3f0(e[2], ((int *)e[1])[4]);
             i++;
             e += 2;
-        } while (i < g_9b44a0);
+        } while (i < g_callQueueA.n);
     }
-    g_9b44a0 = 0;
+    g_callQueueA.n = 0;
     return 0;
 }

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "callq.h"
 
 void FUN_0015ed20(char *p);
 
@@ -10,7 +11,7 @@ int FUN_0015eff0(int *p, unsigned short *q)
         unsigned short n = *(unsigned short *)((char *)p + 12);
         if (a >= n) {
             int v;
-            g_9b44d0 = 0;
+            g_callQueueB.n = 0;
             v = *(int *)((char *)(q + 2) + (n << 2));
             p[0] = v;
             p[1] = v;

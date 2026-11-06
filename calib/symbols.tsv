@@ -393,8 +393,8 @@
 0x92ee90	g_92ee90	-
 0x12efa0	array_setS16	guess
 0x415598	g_415598	-
-0x9b44d0	g_9b44d0	-
-0x9b44a0	g_9b44a0	-
+0x9b44d0	g_callQueueB	guess
+0x9b44a0	g_callQueueA	guess
 0x361f10	g_361f10	-
 0x9b47a8	g_9b47a8	-
 0x9baf68	g_9baf68	-
