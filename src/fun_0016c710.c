@@ -20,7 +20,7 @@ void FUN_0016c710(int *arg)
     o->d = 1;
     o->b &= 0x600;
     i = FUN_00189e50(o->a) & 0xff;
-    g_9bdb57[i * 0x248] = 0;
+    g_sides[i].b07 = 0;
     FUN_0017ec50(o, i);
     FUN_00141b90(o);
 }

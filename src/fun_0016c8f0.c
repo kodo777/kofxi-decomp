@@ -17,7 +17,7 @@ void FUN_0016c8f0(int *arg)
     *(unsigned int *)(obj + 0x48c) = t | 0x20080000;
     *(int *)(obj + 0x270) &= 0x600;
     i = FUN_00189e50(*(int *)(obj + 0xdc)) & 0xff;
-    g_9bdb57[i * 0x248] = 0;
+    g_sides[i].b07 = 0;
     FUN_0017ec50(obj, i);
     FUN_00141b90(obj);
 }
