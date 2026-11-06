@@ -492,7 +492,7 @@ extern unsigned char g_9e94f8; /* 0x9E94F8 */
 extern unsigned char g_9e9500; /* 0x9E9500 */
 typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned char *data; } Node307;
 extern Node307 *g_nodeHead; /* 0x1D347A4 */
-extern Node307 g_nodePool[]; /* 0x1D36280 */
+extern Node307 g_nodePool[]; /* 0x1D36280, 0x1610 bytes: 470 nodes + 8 pad (fun_00307f20 traps at n >= 470) */
 extern unsigned char g_9bdb57[]; /* 0x9BDB57 = g_sides+7, 0x248 stride */
 extern unsigned char g_9b4538; /* 0x9B4538 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
