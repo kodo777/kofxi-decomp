@@ -700,7 +700,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 688 | 0x17db00 | FUN_0017db00 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 76.6%: loop body matches; register allocation of loop pointers (t0/a3/t1 vs a3/a4/a5) and hoisted 0xFF reg (a1) differ; tried for/do-while, split g_9bb831, unsigned char temps, register m |
 | 689 | 0x180ba0 | FUN_00180ba0 | 160 | leaf | rodata1 |  | matched | src/fun_00180ba0.c |
 | 690 | 0x181a20 | FUN_00181a20 | 160 | leaf | - |  | matched | src/fun_00181a20.c |
-| 691 | 0x185f10 | FUN_00185f10 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 68.5%: target uses 3 separate luis (0x9bdb77/78/7a) and reloads p[0..2] after each store; single-symbol version folds to one lui, multi-symbol version CSEs/reorders loads. volatile p tried, no luck |
+| 691 | 0x185f10 | FUN_00185f10 | 160 | leaf | - |  | matched | src/fun_00185f10.c |
 | 692 | 0x18a250 | FUN_0018a250 | 160 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order |
 | 693 | 0x193fb0 | FUN_00193fb0 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
 | 694 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
