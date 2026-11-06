@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 76.3%: case 1 matches; case 0 (state byte==0) schedules differently: target loads g_challenge.flags first, ori 0x1000 hoisted before stores, ori 0x40 separate, and switch emits 'beqz;nop' not beqzl. Tried switch, if/else order, |= split, local temp, folded ors. */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -6,15 +5,16 @@
 int FUN_00355a20(void)
 {
     unsigned int f;
+    unsigned char s = g_challenge.step;
 
-    switch (g_challenge.step) {
+    switch (s) {
     case 0:
         g_challenge.flags |= 0x1000;
         g_challenge.w18 = 8;
-        g_challenge.b44 = 0x8F;
         g_challenge.flags |= 0x40;
+        g_challenge.b44 = 0x8F;
         g_challenge.b09 = 10;
-        g_challenge.step += 1;
+        g_challenge.step = s + 1;
         break;
     case 1:
         f = g_challenge.w0c;
