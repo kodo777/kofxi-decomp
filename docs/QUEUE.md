@@ -720,7 +720,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 708 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | matched | src/fun_00184700.c |
 | 709 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | matched | src/fun_00189c20.c |
 | 710 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
-| 711 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 99.3%: int return/ret fixed daddiu->addiu; only diff left is arg1+1 going to a new reg (a2) instead of in place in a1, so member byte lands in a1 and bne operands flip. tried *arg1++, p=arg1+1, arg1[j] index (87.7%, worse), member==*p order |
+| 711 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | matched | src/fun_0018ba10.c |
 | 712 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
 | 713 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 99.7%: only operand order of final addu t2,t2,t3 (row index add) differs; tried x+base order, int cast, row temp, c*16 first |
 | 714 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked after batch 20261101-004715 / batch note: best 73.7%: scheduler hoists lui/stores differently (target is near source-order, one lui per store); tried array vs separate byte globals, store reorder, volatile bytes/ints (worse) |
