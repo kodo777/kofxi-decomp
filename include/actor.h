@@ -8,7 +8,7 @@
 
 typedef struct Actor {
     char          pad000[0xdc];
-    unsigned int  id;          /* 0x0DC lw; FUN_00189e50 maps (id & 0xC) >> 2 through FUN_00189e10 to the g_sides index (type confirmed, meaning likely) */
+    unsigned int  id;          /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through FUN_00189e10 to the g_sides index (type confirmed, meaning likely) */
     char          pad0e0[0x264 - 0xe0];
     unsigned char b264;        /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
     char          pad265[0x270 - 0x265];
@@ -21,7 +21,7 @@ typedef struct Actor {
     unsigned char b4a4;        /* 0x4A4 bit 0x80 tested by FUN_00188f90 (confirmed u8) */
     char          pad4a5[0x4fc - 0x4a5];
     short         t4fc;        /* 0x4FC sh (confirmed short) */
-    short         timer;       /* 0x4FE counted down to 0 by FUN_00187000, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
+    short         timer;       /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
     short         t500;        /* 0x500 sh/lh (confirmed short) */
     short         t502;        /* 0x502 sh (confirmed short) */
 } Actor;

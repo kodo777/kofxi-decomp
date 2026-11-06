@@ -1464,3 +1464,8 @@
 0x1d4d960	g_1d4d960	-
 0x1da2aa0	g_1da2aa0	-
 0x1000a000	g_1000a000	-
+0x189e50	actor_getSide	likely
+0x187000	actor_tickTimer	likely
+0x336c10	gameOpts_reset	likely
+0x15ed90	callQueueB_push	likely
+0x15ee10	callQueueB_flush	likely

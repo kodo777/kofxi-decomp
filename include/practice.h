@@ -25,7 +25,7 @@ typedef char PracticeOpts_size_check[sizeof(PracticeOpts) == 11 ? 1 : -1];
 
 extern PracticeOpts g_practice;       /* 0x9CB240 (guess) */
 
-/* 0x9CB270: another 11-byte option record (third struct pass). FUN_00336c10 resets it (memset 11, then 1,3,2,1,1,3,3,0,0,0,0 for
+/* 0x9CB270: another 11-byte option record (third struct pass). gameOpts_reset resets it (memset 11, then 1,3,2,1,1,3,3,0,0,0,0 for
  * o0..oA); scene_ModeSetup / scene_AttractLeaderSel copy o0/o3/o4 into g_settings.opt0/opt3/opt4 when a mode starts, FUN_001549b0
  * copies o2/o1 into g_settings.optB/optA, FUN_0033a790 copies o1 to g_415c58. The saved copy of the option area at 0x9E8AE0 has a
  * symbol at +0x30 (g_9e8b10) as well, so the area 0x9CB240..0x9CB288 mirrors 0x9E8AE0... (likely a config/save image).

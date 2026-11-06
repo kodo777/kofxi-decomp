@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "actor.h"
 
-extern int FUN_00189e50(int);
+extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 extern void FUN_00141b90(void *);
 extern void FUN_0016b500(void *);
@@ -17,7 +17,7 @@ void FUN_0016fbf0(int *arg)
     o->state = t;
     o->state = t | 0x44000;
     o->flags270 &= 0x600;
-    i = FUN_00189e50(o->id) & 0xff;
+    i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
     FUN_0017ec50(o, i);
     FUN_00141b90(o);

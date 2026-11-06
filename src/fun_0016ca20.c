@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0016b500(void *);
-extern int FUN_00189e50(int);
+extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 extern void FUN_00141b90(void *);
 
@@ -16,7 +16,7 @@ void FUN_0016ca20(int *arg)
     *(unsigned int *)(obj + 0x48c) = t;
     *(unsigned int *)(obj + 0x48c) = t | 0x20200000;
     *(int *)(obj + 0x270) &= 0x600;
-    i = FUN_00189e50(*(int *)(obj + 0xdc)) & 0xff;
+    i = actor_getSide(*(int *)(obj + 0xdc)) & 0xff;
     g_sides[i].b07 = 0;
     FUN_0017ec50(obj, i);
     FUN_00141b90(obj);

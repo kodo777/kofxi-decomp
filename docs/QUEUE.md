@@ -373,7 +373,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 361 | 0x1786f0 | FUN_001786f0 | 48 | leaf | - |  | matched | src/fun_001786f0.c |
 | 362 | 0x17a500 | FUN_0017a500 | 48 | leaf | - |  | matched | src/fun_0017a500.c |
 | 363 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
-| 364 | 0x187000 | FUN_00187000 | 48 | leaf | - |  | matched | src/fun_00187000.c |
+| 364 | 0x187000 | actor_tickTimer | 48 | leaf | - |  | matched | src/fun_00187000.c |
 | 365 | 0x187030 | FUN_00187030 | 48 | leaf | - |  | matched | src/fun_00187030.c |
 | 366 | 0x189e60 | FUN_00189e60 | 48 | leaf | - |  | matched | src/fun_00189e60.c |
 | 367 | 0x189e90 | FUN_00189e90 | 48 | leaf | - |  | matched | src/fun_00189e90.c |
@@ -592,7 +592,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 580 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | parked | parked after batch 20261104-053900 / batch note: best 88.0%: target hoists mtc1 zero,f0 before the stores and uses swc1 in the true branch (int 0x43340000 in else); CW folds float 0.0f to sw zero (tried local/register float z, ternary, float literals) |
 | 581 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 62.0%: flag-test else-if chain (0x80->0x21,0x100->0x20,0x200 keeps default,0x400->0x22, dead 0x800 test); long v/a gives daddiu; target emits beqz+delay-slot daddiu a1,33 and b-to-merge empty branches that ours folds; tried nested ifs (9%), default-init, per-branch assign (62%) |
 | 582 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
-| 583 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
+| 583 | 0x15ed90 | callQueueB_push | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
 | 584 | 0x160ac0 | FUN_00160ac0 | 112 | leaf | - |  | matched | done before the queue existed |
 | 585 | 0x160bb0 | FUN_00160bb0 | 112 | leaf | - |  | matched | done before the queue existed |
 | 586 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
@@ -1039,7 +1039,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1027 | 0x17e800 | FUN_0017e800 | 16 | rest | calls1 | 00173920 | matched | src/fun_0017e800.c |
 | 1028 | 0x1859e0 | FUN_001859e0 | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
 | 1029 | 0x185fb0 | FUN_00185fb0 | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
-| 1030 | 0x189e50 | FUN_00189e50 | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
+| 1030 | 0x189e50 | actor_getSide | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
 | 1031 | 0x191ca0 | FUN_00191ca0 | 16 | rest | calls1 | 00323890 | matched | src/fun_00191ca0.c |
 | 1032 | 0x197bd0 | FUN_00197bd0 | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
 | 1033 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
@@ -1661,7 +1661,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1649 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
 | 1650 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | matched | src/fun_00158fb0.c |
 | 1651 | 0x15e550 | FUN_0015e550 | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | matched | src/fun_0015e550.c |
-| 1652 | 0x15ee10 | FUN_0015ee10 | 128 | rest | calls1 | 0015c870 | matched | src/fun_0015ee10.c |
+| 1652 | 0x15ee10 | callQueueB_flush | 128 | rest | calls1 | 0015c870 | matched | src/fun_0015ee10.c |
 | 1653 | 0x15eff0 | FUN_0015eff0 | 128 | rest | calls1 | 0015ed20 | matched | src/fun_0015eff0.c |
 | 1654 | 0x164a20 | FUN_00164a20 | 128 | rest | calls1 | 00155ca0 | matched | src/fun_00164a20.c |
 | 1655 | 0x166240 | FUN_00166240 | 128 | rest | calls1 | 0018dda0 | matched | src/fun_00166240.c |
@@ -1786,7 +1786,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1774 | 0x32b730 | FUN_0032b730 | 144 | rest | calls3 | 00143850 math_compareOp 001559f0 | matched | src/fun_0032b730.c |
 | 1775 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | matched | src/fun_0032d010.c |
 | 1776 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d300.c |
-| 1777 | 0x336c10 | FUN_00336c10 | 144 | rest | calls1 | 001272d8 | matched | src/fun_00336c10.c |
+| 1777 | 0x336c10 | gameOpts_reset | 144 | rest | calls1 | 001272d8 | matched | src/fun_00336c10.c |
 | 1778 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | matched | src/fun_00339f20.c |
 | 1779 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | matched | src/fun_003429b0.c |
 | 1780 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261105-014500 / batch note: best 82.3%: only branch polarity differs (target bnezl/bnel put the c-1 / c+1 arm in the delay slot, ours inverted); untried: swap ternary arms (c==0 ? n-1 : c-1; c==n-1 ? 0 : c+1) |

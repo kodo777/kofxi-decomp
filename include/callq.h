@@ -1,7 +1,7 @@
 /* Two small deferred-call queues in bss (third struct pass, 2026-11-06). Each is a count byte followed by fixed-size records;
  * a push function stores one record at [n] and increments n, a flush function walks the n records, calls a handler per record and
  * clears n. The count and the records must be one object: the push functions reload n after the record stores (the stores may alias
- * it), which is what made FUN_0015ed90 / FUN_0015ee90 match.
+ * it), which is what made callQueueB_push / FUN_0015ee90 match.
  * Layout confirmed (offsets, strides, reload); capacities from the next symbol (0x9B44D0, 0x9B4508): guess. Meaning: guess. */
 #ifndef CALLQ_H
 #define CALLQ_H
@@ -14,7 +14,7 @@ typedef struct CallQueueA {
     CallRecA rec[5];           /* 0x04 stride 8 (confirmed); 5 = room up to 0x9B44D0 (guess) */
 } CallQueueA;
 
-/* 0x9B44D0: pushed by FUN_0015ed90(a, b, c, d), flushed by FUN_0015ee10: FUN_0015c870((u16)rec.b, rec.a, rec.c, rec.d) */
+/* 0x9B44D0: pushed by callQueueB_push(a, b, c, d), flushed by callQueueB_flush: FUN_0015c870((u16)rec.b, rec.a, rec.c, rec.d) */
 typedef struct CallRecB { int a; int b; short c; short d; } CallRecB;
 typedef struct CallQueueB {
     unsigned char n;           /* 0x00 record count (confirmed u8) */

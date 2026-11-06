@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "callq.h"
 
-/* FUN_0015ee10 0x15EE10, 128 bytes */
-int FUN_0015ee10(void)
+/* callQueueB_flush 0x15EE10, 128 bytes */
+int callQueueB_flush(void)
 {
     int i;
     char *p;

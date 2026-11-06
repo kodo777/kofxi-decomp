@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 
-/* FUN_00336c10 0x336C10, 144 bytes */
-void FUN_00336c10(void)
+/* gameOpts_reset 0x336C10, 144 bytes */
+void gameOpts_reset(void)
 {
     FUN_001272d8(&g_gameOpts.o0, 0, 11);
     g_gameOpts.o0 = 1;
