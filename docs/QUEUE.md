@@ -592,7 +592,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 580 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | parked | parked after batch 20261104-053900 / batch note: best 88.0%: target hoists mtc1 zero,f0 before the stores and uses swc1 in the true branch (int 0x43340000 in else); CW folds float 0.0f to sw zero (tried local/register float z, ternary, float literals) |
 | 581 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 62.0%: flag-test else-if chain (0x80->0x21,0x100->0x20,0x200 keeps default,0x400->0x22, dead 0x800 test); long v/a gives daddiu; target emits beqz+delay-slot daddiu a1,33 and b-to-merge empty branches that ours folds; tried nested ifs (9%), default-init, per-branch assign (62%) |
 | 582 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
-| 583 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best ~60%: 4 stores via separate lui/addiu per field symbol (g_9b44d4/d8/dc/de char arrays + i=g_9b44d0*12) right, but target reloads g_9b44d0 (lbu) after all stores and schedules addr computations first; ours hoists the load/increment. Tried struct array, per-field E4/E2 arrays, volatile g_9b44d0, volatile cast on reload. |
+| 583 | 0x15ed90 | FUN_0015ed90 | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
 | 584 | 0x160ac0 | FUN_00160ac0 | 112 | leaf | - |  | matched | done before the queue existed |
 | 585 | 0x160bb0 | FUN_00160bb0 | 112 | leaf | - |  | matched | done before the queue existed |
 | 586 | 0x1619d0 | FUN_001619d0 | 112 | leaf | - |  | matched | src/fun_001619d0.c |
