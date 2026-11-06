@@ -1,22 +1,21 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern int FUN_00189e50(int);
 extern void FUN_0017ec50(void *, int);
 extern void FUN_00141b90(void *);
 extern void FUN_0016b500(void *);
 
-typedef struct { char p0[0xdc]; int a; char p1[0x270 - 0xe0]; unsigned b; char p2[0x48c - 0x274]; unsigned c; } S16b970;
-
 /* FUN_0016b970 0x16B970, 160 bytes */
 void FUN_0016b970(int *arg)
 {
-    S16b970 *o = (S16b970 *)arg[4];
+    Actor *o = (Actor *)arg[4];
     int i;
     FUN_0016b500(o);
-    o->c &= 0xC0800000;
-    o->c |= 0x40000002;
-    o->b &= 0x600;
-    i = FUN_00189e50(o->a) & 0xff;
+    o->state &= 0xC0800000;
+    o->state |= 0x40000002;
+    o->flags270 &= 0x600;
+    i = FUN_00189e50(o->id) & 0xff;
     g_sides[i].b07 = 0;
     FUN_0017ec50(o, i);
     FUN_00141b90(o);
