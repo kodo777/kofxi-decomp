@@ -19,8 +19,8 @@
 #   143/130 stopped by SIGTERM/SIGINT (logged as 'stopped by signal ... during <item>'; the next pre-flight recovers the item);
 #   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
-#   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (90) % -> one Opus retry. Opus is for structural/instruction differences.
-# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (90), OPUS_MAX (10, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL.
+#   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (95) % -> one Opus retry. Opus is for structural/instruction differences.
+# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL.
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
@@ -28,9 +28,9 @@ TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier
 N=${1:?usage: scripts/batch.sh [--tier retry|todo] N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
-ESC_MIN=${ESC_MIN:-90}
+ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
-OPUS_MAX=${OPUS_MAX:-10}
+OPUS_MAX=${OPUS_MAX:-3}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
 INFRA_MAX=${INFRA_MAX:-3}
 STRAY_MAX=${STRAY_MAX:-3}
