@@ -9,7 +9,7 @@ typedef struct CameraState {
     short marginRight;         /* 0x1E  scrollX + 608 = view right - 32; alt 0x92F11E = stageW - 32 */
     volatile short scrollX;    /* 0x20  clamped to [0, stageW - 640] by 31FE00 (confirmed) */
     struct { volatile short v; } scrollY;   /* 0x22  clamped to [0, stageH - 480] by 31FE50; y-down (confirmed) */
-    short pad24[2];            /* 0x24 a float, constant 1.0 in PCSX2 (zoom/scale?, guess); kept as padding: the struct is 2-aligned in matched code */
+    float scale;               /* 0x24 float, = 1.0f in FUN_0031f610 (parked), constant 1.0 in PCSX2 (zoom/scale?, guess) */
     short s28;                 /* 0x28 = 2 * p[0] in FUN_00147ba0 (confirmed short, meaning unknown) */
     short s2a;                 /* 0x2A = 2 * p[1] in FUN_00147ba0 (confirmed short, meaning unknown) */
     short viewTop;             /* 0x2C  = scrollY (1421F0 outcode bit 1) */
