@@ -1,6 +1,6 @@
 #include "symbols.h"
 #include "camera.h"
-/* separate views of g_cam.scrollX/scrollY/homeX/homeY: through g_cam CW reorders these stores (see FUN_0031f610) */
+/* separate views of g_cam.scrollX/scrollY/homeX/homeY: through g_cam CW reorders these stores (see cam_resetScroll) */
 extern short g_9bdb20, g_9bdb22, g_9bdb3c, g_9bdb3e;
 
 /* FUN_00154310 0x154310, 224 bytes */

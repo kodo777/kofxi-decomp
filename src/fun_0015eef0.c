@@ -4,7 +4,7 @@
 extern void FUN_0014e3f0(int, int);
 
 /* fun_0015eef0 0x15EEF0, 112 bytes */
-int FUN_0015eef0(void)
+int callQueueA_flush(void)
 {
     int *e;
     int i;

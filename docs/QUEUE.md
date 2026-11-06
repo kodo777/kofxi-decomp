@@ -58,8 +58,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 46 | 0x1559e0 | FUN_001559e0 | 16 | leaf | - |  | matched | src/fun_001559e0.c |
 | 47 | 0x155dc0 | FUN_00155dc0 | 16 | leaf | - |  | matched | src/fun_00155dc0.c |
 | 48 | 0x156c40 | FUN_00156c40 | 16 | leaf | - |  | matched | src/fun_00156c40.c |
-| 49 | 0x15ee00 | FUN_0015ee00 | 16 | leaf | - |  | matched | src/fun_0015ee00.c |
-| 50 | 0x15eee0 | FUN_0015eee0 | 16 | leaf | - |  | matched | src/fun_0015eee0.c |
+| 49 | 0x15ee00 | callQueueB_clear | 16 | leaf | - |  | matched | src/fun_0015ee00.c |
+| 50 | 0x15eee0 | callQueueA_clear | 16 | leaf | - |  | matched | src/fun_0015eee0.c |
 | 51 | 0x1601a0 | FUN_001601a0 | 16 | leaf | - |  | matched | src/fun_001601a0.c |
 | 52 | 0x1601b0 | FUN_001601b0 | 16 | leaf | - |  | matched | src/fun_001601b0.c |
 | 53 | 0x1609d0 | FUN_001609d0 | 16 | leaf | - |  | matched | done before the queue existed |
@@ -496,7 +496,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 484 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
 | 485 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 486 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
-| 487 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | matched | src/fun_0015ee90.c |
+| 487 | 0x15ee90 | callQueueA_push | 80 | leaf | - |  | matched | src/fun_0015ee90.c |
 | 488 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
 | 489 | 0x161cf0 | FUN_00161cf0 | 80 | leaf | - |  | matched | done before the queue existed |
 | 490 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
@@ -1382,7 +1382,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1370 | 0x30d380 | FUN_0030d380 | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
 | 1371 | 0x30d4a0 | FUN_0030d4a0 | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
 | 1372 | 0x312740 | FUN_00312740 | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
-| 1373 | 0x31f610 | FUN_0031f610 | 80 | rest | calls1 | 0031f4c0 | matched | src/fun_0031f610.c |
+| 1373 | 0x31f610 | cam_resetScroll | 80 | rest | calls1 | 0031f4c0 | matched | src/fun_0031f610.c |
 | 1374 | 0x321f90 | FUN_00321f90 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
 | 1375 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
 | 1376 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
@@ -1561,7 +1561,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1549 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
 | 1550 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | parked | parked after batch 20261103-075405 / batch note: best 97.4%: slt dest v1 vs v0 and bnez vs bnezl; retry (3 attempts) all 77.0% (beqzl at + b, lhu into v0): ternary+comma expr, flipped compare idx>p[0] early return, int n=p[0] temp in if/else |
 | 1551 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | 0015ee10 0015eef0 0015ef80 0015f0a0 001614a0 00161a40 | matched | src/fun_00156520.c |
-| 1552 | 0x15eef0 | FUN_0015eef0 | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
+| 1552 | 0x15eef0 | callQueueA_flush | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
 | 1553 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | matched | src/fun_0015ef80.c |
 | 1554 | 0x161d40 | FUN_00161d40 | 112 | rest | calls1 | 001a0580 | matched | src/fun_00161d40.c |
 | 1555 | 0x161e10 | FUN_00161e10 | 112 | rest | calls1,fpu | 001a0630 | matched | src/fun_00161e10.c |

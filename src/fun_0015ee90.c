@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "callq.h"
 
-/* FUN_0015ee90 0x15EE90, 80 bytes: push one record to g_callQueueA */
-int FUN_0015ee90(int a, int b)
+/* callQueueA_push 0x15EE90, 80 bytes: push one record to g_callQueueA */
+int callQueueA_push(int a, int b)
 {
     unsigned char i = g_callQueueA.n;
     g_callQueueA.rec[i].task = a;

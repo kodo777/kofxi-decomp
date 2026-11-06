@@ -1469,3 +1469,8 @@
 0x336c10	gameOpts_reset	likely
 0x15ed90	callQueueB_push	likely
 0x15ee10	callQueueB_flush	likely
+0x15ee00	callQueueB_clear	likely
+0x15ee90	callQueueA_push	likely
+0x15eef0	callQueueA_flush	likely
+0x15eee0	callQueueA_clear	likely
+0x31f610	cam_resetScroll	likely
