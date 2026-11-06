@@ -4,6 +4,13 @@ Usage: python3 -I scripts/permute_setup.py FUN_0019ffc0 [unit=fun_0019ffc0] [see
 seed.c = an already preprocessed source (a permuter output-N/source.c kept in build/permuter_seeds/) to start from instead of nonmatching/<unit>.c
 Run: tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py build/permuter/FUN_0019ffc0 -j8 --best-only"""
 import os, re, shutil, subprocess, sys
+def csym(n):   # the C symbol of FUN_<addr>: a renamed function (fn.py rename, calib/symbols.tsv) keeps its address-based work-dir name
+    if not n.startswith('FUN_'): return n
+    a = int(n[4:], 16)
+    for l in open('calib/symbols.tsv'):
+        c = l.split('\t')
+        if len(c) > 1 and c[0].strip().startswith('0x') and int(c[0], 16) == a: return c[1]
+    return n
 name = sys.argv[1]; unit = sys.argv[2] if len(sys.argv) > 2 else name.lower()
 root = os.getcwd(); d = f'build/permuter/{name}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
 src = f'nonmatching/{unit}.c'
@@ -17,5 +24,5 @@ open(f'{d}/compile.sh', 'w').write(f'''#!/bin/bash
 cd {root}/{cc} && MWCIncludes=/nonexistent {root}/tools/bin/wibo mwccps2.exe -c -lang c -sdatathreshold 0 -O4,p -o "$3" "$1"
 ''')
 os.chmod(f'{d}/compile.sh', 0o755)
-open(f'{d}/settings.toml', 'w').write(f'func_name = "{name}"\ncompiler_type = "base"\n')
+open(f'{d}/settings.toml', 'w').write(f'func_name = "{csym(name)}"\ncompiler_type = "base"\n')
 print('created', d)

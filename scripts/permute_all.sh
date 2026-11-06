@@ -1,17 +1,33 @@
 #!/bin/bash
 # Unattended permuter worker. Reads the queue build/permuter_queue.tsv (lines: NAME UNIT [SEED.c]; scripts/batch.sh appends register-only
-# failures to it), pops one line at a time, gives it HOURS hours (default 2, stops early on score 0), then takes the next; exits when the queue is empty.
+# failures to it), pops one line at a time, gives it HOURS hours (default 2, stops early on score 0), then takes the next.
+# Parked tier: when the queue is empty and a nightly run is active (unit kofxi-batch, or a live build/batch.lock), it takes the next parked row
+# from scripts/parked_perm.py (register-only parked rows, then group F in config/parked_perm.tsv), runs it PARKED_H hours (default 3; 0 disables)
+# at nice 10 with the same JOBS, and records it in build/permuter/parked_tried.tsv (never retried; delete a line to retry). The queue is checked
+# again before every parked item, so batch routes go first. Exits when both are empty or no nightly run is active.
 # Results: build/permuter/<name>/output-*/ and build/permuter/<name>.log, one line per item in build/permuter/summary.txt. Never touches src/ or git.
-# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). A score-0 output still has to pass fn.py check by hand.
+# Score-0 outputs are ported and verified by batch.sh pre-flight (scripts/permport.py). Queue losses go to build/park_pending.tsv; parked-tier
+# losses do not (the row is already parked).
+# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (3).
 cd "$(dirname "$0")/.." || exit 1
-H=${1:-2}; J=${2:-4}; Q=build/permuter_queue.tsv; mkdir -p build/permuter; touch $Q
+H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-3}; Q=build/permuter_queue.tsv; mkdir -p build/permuter; touch $Q
+nightly_active() {
+  systemctl --user is-active --quiet kofxi-batch 2>/dev/null && return 0
+  [ -s build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null
+}
 while :; do
-  line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q")
-  [ -z "$line" ] && break
+  line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q"); tier=queue; tag=; hours=$H; nice=0
+  if [ -z "$line" ]; then
+    awk -v h="$PH" 'BEGIN{exit !(h+0 > 0)}' && nightly_active || break
+    line=$(python3 -I scripts/parked_perm.py); [ -z "$line" ] && break
+    tier=parked; tag=" (parked tier)"; hours=$PH; nice=10
+  fi
   set -- $line; n=$1; u=$2; seed=${3:-}
-  python3 -I scripts/permute_setup.py "$n" "$u" $seed >/dev/null || { echo "$(date +%F\ %T) $n setup failed" >> build/permuter/summary.txt; continue; }
-  timeout "${H}h" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
+  python3 -I scripts/permute_setup.py "$n" "$u" $seed >/dev/null || { echo "$(date +%F\ %T) $n setup failed ($tier)" >> build/permuter/summary.txt
+    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; continue; }
+  timeout "${hours}h" nice -n "$nice" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
   best=$(ls -d build/permuter/$n/output-* 2>/dev/null | sed 's|.*/output-||; s|-.*||' | sort -n | head -1)
-  echo "$(date +%F\ %T) $n done: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}" >> build/permuter/summary.txt
-  [ "${best:-none}" = 0 ] || printf '0x%s\tpermuter %s: no score-0 candidate (best %s, base score as logged in summary.txt)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" >> build/park_pending.tsv
+  echo "$(date +%F\ %T) $n done$tag: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}" >> build/permuter/summary.txt
+  if [ $tier = parked ]; then printf '0x%s\t%s\tbest %s (%sh)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" "$hours" >> build/permuter/parked_tried.tsv
+  else [ "${best:-none}" = 0 ] || printf '0x%s\tpermuter %s: no score-0 candidate (best %s, base score as logged in summary.txt)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" >> build/park_pending.tsv; fi
 done

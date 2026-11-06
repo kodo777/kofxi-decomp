@@ -3,7 +3,7 @@
 #   scripts/test-batch.sh [--reuse] [--keep]
 # A throwaway git worktree of HEAD (build/test-batch/wt, detached) runs the REAL scripts/batch.sh; the stub `claude` on PATH performs one scripted
 # action per item and exits 0. Nothing touches the main checkout: tools/ entries and analysis are symlinked READ-ONLY into the worktree, the permuter
-# is disabled (PERM_MIN=101, OPUS_MAX=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
+# is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
 # tools/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
 #   --reuse  keep using an existing worktree (build/test-batch/wt) instead of recreating it: skips the full rebuild (first run: a few minutes)
 #   --keep   leave the worktree in place afterwards (inspect build/test-batch/wt/logs and build/stray/)
@@ -69,7 +69,7 @@ run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
-  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 ITEM_TIMEOUT=120 scripts/batch.sh "$n" 2>&1); rc=$?
+  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/batch.sh "$n" 2>&1); rc=$?
   echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued' | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
@@ -112,6 +112,7 @@ echo "$LAST_OUT" | grep -q '^\[3/3\]' && ok "stopped on item 3" || bad "did not 
 # restart after an interruption + pending park: pre-flight must commit its own bookkeeping and go on
 head0=$(git rev-parse HEAD)
 run restart 1 "none" 0 setup_restart
+echo "$LAST_OUT" | grep -q 'permuter worker' && bad "pre-flight started a permuter worker with PERM_PARKED_H=0" || ok "no permuter worker started (PERM_PARKED_H=0)"
 echo "$LAST_OUT" | grep -q 'pre-flight: requeued' && ok "interrupted item requeued" || bad "no requeue line"
 echo "$LAST_OUT" | grep -q 'pre-flight: committing bookkeeping' && ok "pre-flight committed its bookkeeping" || bad "no bookkeeping commit line"
 echo "$LAST_OUT" | grep -q 'working tree not clean' && bad "refused: working tree not clean" || ok "no clean-tree refusal"
@@ -131,6 +132,14 @@ run restartsrc 1 "none" 3 setup_restartsrc
 echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
 git log --format=%s | head -3 | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
+
+# parked-permuter tier: the candidate picker (read-only on the queue) returns a parked row with a nonmatching/ attempt
+git reset -q --hard "$WTHEAD"; cand=$(python3 -I scripts/parked_perm.py); rc=$?
+if [ $rc = 0 ] && [[ "$cand" =~ ^FUN_[0-9a-f]{8}\ fun_[0-9a-f]{8} ]]; then
+  set -- $cand; st=$(python3 -I scripts/fn.py status "0x${1#FUN_}")
+  [ "$st" = parked ] && [ -f "nonmatching/$2.c" ] && ok "parked_perm.py picks a parked row ($1)" || bad "parked_perm.py picked $1: status $st"
+else bad "parked_perm.py: exit $rc, output '$cand'"; fi
+[ -z "$(git status --porcelain)" ] && ok "tree clean after parked_perm.py" || bad "parked_perm.py dirtied the tree"
 
 # ---- nothing written into the real tools/ or analysis/ ----
 cd "$ROOT" || exit 2

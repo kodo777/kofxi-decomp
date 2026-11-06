@@ -81,10 +81,11 @@ split: build/fp.tsv config/splat.yaml calib/symbols.tsv
 progress: build/slps.bin build/labels.json
 	python3 -I scripts/progress.py --json build/progress.json
 
-# nightly unit (scripts/nightly.sh): usable while a batch runs.  make nightly-start [N=150] | nightly-stop | nightly-follow | nightly-status
+# nightly unit (scripts/nightly.sh): usable while a batch runs.  make nightly-start [N=150] [HOURS=10] | nightly-stop | nightly-follow | nightly-status
 N ?= 150
+HOURS ?= 10
 nightly-start:
-	@scripts/nightly.sh start $(N)
+	@scripts/nightly.sh start $(N) $(HOURS)
 nightly-stop:
 	@scripts/nightly.sh stop
 nightly-follow:

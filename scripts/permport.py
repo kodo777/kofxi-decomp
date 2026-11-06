@@ -33,6 +33,13 @@ def rollback(u):
         print('ROLLBACK FAILED for %s: tree/image not restored' % u); sys.exit(3)
 def pending(d, h, why):
     open(d + '/port.txt', 'w').write('%s\t%s\n' % (h, why)); return 'pending (%s)' % why
+def csym(n):   # the C symbol of FUN_<addr>: a renamed function (fn.py rename, calib/symbols.tsv) keeps its address-based work-dir name
+    if not n.startswith('FUN_'): return n
+    a = int(n[4:], 16)
+    for l in open('calib/symbols.tsv'):
+        c = l.split('\t')
+        if len(c) > 1 and c[0].strip().startswith('0x') and int(c[0], 16) == a: return c[1]
+    return n
 for d in sorted(glob.glob('build/permuter/FUN_*')):
     if not os.path.isdir(d): continue
     name = os.path.basename(d); addr = int(name[4:], 16); u = name.lower()
@@ -42,8 +49,8 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     if os.path.exists(d + '/port.txt') and open(d + '/port.txt').read().split('\t')[0] == h: continue   # this exact output already failed
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
-    nm = open('nonmatching/%s.c' % u).read()
-    try: new = nm[:span(nm, name)[0]] + nm_text(open(outs[0]).read(), name) + nm[span(nm, name)[1]:]
+    nm = open('nonmatching/%s.c' % u).read(); fname = csym(name)
+    try: new = nm[:span(nm, fname)[0]] + nm_text(open(outs[0]).read(), fname) + nm[span(nm, fname)[1]:]
     except ValueError as e: print('0x%X %s: %s' % (addr, u, pending(d, h, 'cannot substitute the function: %s; port by hand' % e))); continue
     open('nonmatching/%s.c' % u, 'w').write(new)
     r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)

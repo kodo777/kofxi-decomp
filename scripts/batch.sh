@@ -20,7 +20,10 @@
 #   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (95) % -> one Opus retry. Opus is for structural/instruction differences.
-# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL.
+# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL,
+#   PERM_H (2) / PERM_JOBS (3): hours per queued permuter item and its job count, PERM_PARKED_H (3, 0 disables): hours per parked-tier item.
+# Parked-permuter tier: pre-flight starts scripts/permute_all.sh (one worker, PERM_JOBS jobs) if it is not running; when its queue is empty it
+#   permutes parked rows (scripts/parked_perm.py) while the nightly run is active. Score-0 results are ported by the permport step below.
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
@@ -34,6 +37,11 @@ OPUS_MAX=${OPUS_MAX:-3}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
 INFRA_MAX=${INFRA_MAX:-3}
 STRAY_MAX=${STRAY_MAX:-3}
+PERM_H=${PERM_H:-2}
+PERM_JOBS=${PERM_JOBS:-3}
+PERM_PARKED_H=${PERM_PARKED_H:-3}
+# one permuter worker at most (capped at PERM_JOBS jobs so the desktop stays responsive); it outlives batch.sh but not the nightly unit
+start_worker() { pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
 strays_in_row=0
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
 OPUS_MODEL=${OPUS_MODEL:-opus}
@@ -82,6 +90,9 @@ if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight
 python3 -I scripts/permport.py 2>&1 | sed 's/^/pre-flight: permport: /' | tee -a "$SUMMARY"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "permport failed or could not roll back, refusing to start"; exit 3; fi
 if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
+if awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && [ -x tools/dl/permuter/venv/bin/python ]; then
+  pgrep -f scripts/permute_all.sh >/dev/null && say "pre-flight: permuter worker already running" || { start_worker; say "pre-flight: permuter worker started (parked tier ${PERM_PARKED_H}h/item, $PERM_JOBS jobs)"; }
+fi
 
 # clean_strays ADDR : untracked leftovers of the agent are MOVED (never deleted) to build/stray/<stamp>/ and logged. A leftover is
 #   (a) any untracked file whose name contains .tmp/.new/.bak/.orig/.rej (symbols.h.tmp, LOG.md.tmpnote ...), or
@@ -161,7 +172,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
       perm_routed=$((perm_routed + 1)); routed=1
       say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
       printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv
-      pgrep -f scripts/permute_all.sh >/dev/null || (nohup scripts/permute_all.sh 2 3 >/dev/null 2>&1 &)
+      start_worker
     elif [ $is_retry = 0 ] && [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then
       say "    $addr: ${pct}%, difference kind: ${kind:-unknown}"
       opus_used=$((opus_used + 1))
