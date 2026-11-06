@@ -16,6 +16,61 @@ are named from their callers.
 - **g_1c09bf8** has 14 files with 14 private struct views and **0 type or size disagreements** at 46 distinct offsets (names differ only at the
   0x824 sub-struct). Two files use `char *` + raw offsets (+0x824 passes the sub-struct, +0x8E is a 1024-byte buffer). No union is needed.
 
+## Status (2026-11-06, third struct/naming pass, 1710 -> 1722 matched)
+
+Scope: the 151 functions matched since fdd7af43 plus the open items of 2026-11-04. Every step `make verify` byte-identical and committed separately.
+
+- **New headers:** `include/actor.h` (Actor, the fighter object behind task[4]: id 0xDC, b264, flags270, state 0x48C, flags490/494, b4a4,
+  shorts 0x4FC..0x502; 25 state-entry handlers 0x16B8D0..0x16FBF0 and 12 transition checks/handlers switched from private views),
+  `include/challenge.h` (Challenge g_challenge at 0x1DFBED0 = the challenge/lesson half of the "0x1DFBE80 block": step 0xED2, flags 0xEE4,
+  perSide[2] 0xF0C, ...; 17 matched files + 7 parked attempts), `include/callq.h` (g_callQueueA 0x9B44A0 / g_callQueueB 0x9B44D0:
+  count byte + records), GameOpts g_gameOpts (0x9CB270, 11 bytes, in practice.h, 6 files).
+- **0x1DFBE80 block split:** 0x1DFBE80..0x1DFBEC3 (callbacks 0x80/0x84/0x88 typed int / void* / fn ptr by file, timers 0x90/0x92) is the
+  screen-transition code's (0x2FDxxx..0x300xxx) and stays scalars; 0x1DFBED0.. is one object (consecutive bytes ED0/ED1/ED2, the aliasing
+  evidence) and is now g_challenge. Not done: a union struct for the transition half (80 files declare the slots with different types).
+- **CameraState rebased to 0x9BDB18** (g_cam; old base symbol is g_9bdb1a): marginTop 0x18 (paired with marginBottom by a flag in
+  FUN_00149b20/FUN_00149460, likely), scale float 0x24 (guess), s28/s2a. 8 files moved off g_9bdb18/28/2a.
+- **g_listPool:** 0x294 -> 0x280 (32 nodes, g_listPool2 follows at +0x280; FUN_003081c0 writes [32] before its >= 32 test, an
+  off-by-one onto g_listPool2[0] in the original). Range-check note gone.
+- **Other switches:** g_9bdb57[i*0x248] -> g_sides[i].b07 (25 files), g_9cb249 -> g_practice.o9 (2 files).
+- **Reverted:** actor_tickTimer (0x187000) kept on raw `*(short *)(p + 0x4FE)`: through `((Actor *)p)->timer` CW CSEs the member
+  address (`addiu a1,a0,0x4fe`) and drops a `blezl` (docs/MATCHING-TIPS.md). Nothing else failed.
+- **Renames (17):** functions actor_getSide, actor_tickTimer, gameOpts_reset, callQueueA/B_push/_flush/_clear, cam_resetScroll (likely),
+  practice_pickRandomStage, practice_changeStage (guess); globals g_stageId (0x92F340, likely), g_gameOpts, g_challenge, g_callQueueA,
+  g_callQueueB (guess). None reverted.
+- **Parked retries, 12 matched:** 0x31F610, 0x154310 (separate scalar views of the camera members + store order), 0x355740, 0x3558B0,
+  0x3555C0, 0x3552C0, 0x354D30, 0x355A20, 0x357390 (g_challenge; two `flags |= k;` statements merge into one sw with two oris),
+  0x15ED90, 0x15EE90 (count + records in one struct: count reloaded after the stores), 0x185F10 (loops over `(&g_sides[i].b28)[j]`).
+  Tried without success: 0x352210 (8 variants, 3 words), 0x1A3130 (5 forms, 6 words), 0x336A10 (3 forms). Group N is empty now.
+- **Method:** most matches came from a single-file compile-and-compare (mwccgap + objdump, relocation addends folded to addresses, about
+  0.3 s per variant) driving a statement-permutation search; a full `fn.py check` takes about 18 s. See docs/MATCHING-TIPS.md.
+- **Open:** nonmatching/fun_0020a460.c no longer compiles (`g_1c0a480 = g_1c0a488 + 0x10`: int to char * after a symbols.h type change);
+  Actor offsets in the other ~45 raw-cast files (0x18xxxx transition checks, 0x13E0B0, 0x141280, ...) not switched yet.
+
+## 4c. Parked groups after the third pass (2026-11-06, 124 rows)
+
+Groups A-M as in 4b; N is empty (all matched), O is new. New rows since 4b are marked *.
+
+| Group | Cause | Rows | Count |
+|---|---|---|---|
+| A | operand order only | 0x2039E0 0x203B00 0x203BA0 0x12F700 0x18BA10 0x205250* | 6 |
+| B | GS packet writers | 0x20BE50 0x20BBD0 0x311C00 0x20CDE0 0x20B020 0x20B3F0 0x20C760 0x302410 0x31EB30 0x31EA90* | 10 |
+| C | data/section layout (tooling) | 0x31FF10 0x190DD0 | 2 |
+| D | branch layout (dead blocks, branch-likely, shared returns, switch order) | 0x19C100 0x189E10 0x195EE0 0x2076F0 0x14DA40 0x33C3D0 0x13E750 0x194E10 0x1A3240 0x328790 0x152220 0x1531F0 0x33AAA0 0x17FBA0 0x163080 0x305940 0x12E930 0x13DC70* 0x1530C0* 0x18C090* 0x342AF0* 0x153150* | 22 |
+| E | load/store scheduling around adjacent globals | 0x352210 0x1A3130 0x20A460 0x336A10 0x302EA0 0x33C460 0x152B10 0x150BA0 0x3282B0 0x3503F0* 0x307630* 0x311A40* 0x311EB0* | 13 |
+| F | loop / register allocation | 0x156140 0x17DB00 0x141B90 0x307FC0 0x3083A0 0x351510 0x12FE90 0x12F7F0 0x197620 0x314AB0 0x155A10 0x1A43F0 0x13B290 0x141CA0 0x309710 0x152150 0x205390 0x308520 0x3019D0 0x167A00 0x3396F0 0x17CFF0 0x18EC60 0x312100 0x20DDA0* 0x33DE90* 0x142040* 0x16A6B0* | 28 |
+| G | g_sides accessors | 0x185EB0 0x187B50 0x18B7C0 0x183930 0x18A250 0x185420 0x3114D0 | 7 |
+| H | float constants kept at run time | 0x14AAF0 0x14AB80 0x14AA00 0x145BB0 0x145C20 0x145CA0 0x3414A0 | 7 |
+| I | unrolling / varargs | 0x171810 0x3221B0 0x3225E0 0x14CF30 0x15C870 | 5 |
+| J | sign/zero-extend temporaries, slti dest | 0x196F10 0x206190 0x32B7C0 0x357F00 0x181E10 0x1A3420 0x131E40 0x14D9E0 0x321AC0 0x13F360 0x342C10* 0x1956D0* | 12 |
+| K | constant address kept in a register | 0x301AE0 0x209F00 0x34B300 0x347DD0 0x344D10 0x19F0C0 | 6 |
+| L | call-argument / jal delay-slot scheduling | 0x197070 0x300E50 0x300830 0x300EB0* | 4 |
+| M | inlined-helper residue | 0x1654D0 | 1 |
+| O (new) | not CW output (GCC-like prologue, sll/sra char extend) | 0x20ED00* | 1 |
+
+Next levers: E and L rows with the fast single-file compare + permutation search (it solved 9 of this pass's 12); E rows that store
+into a counted table (0x302EA0, 0x20A460): test "count and table are one struct" first; O: check whether 0x20ED00 belongs to a GCC unit.
+
 ## Status (2026-11-04, second struct/naming pass, 1554 -> 1559 matched)
 
 Every step below was `make verify` byte-identical and committed separately (`struct:`, `names:`, `match:`, `wip:`).

@@ -377,3 +377,13 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - g_nodePool range-check warning: declared 0x1614 (471 x 12) overlapped g_nodes307c60 at 0x1D37890 by 4; the gap is 0x1610 (470 nodes + 8 pad; fun_00307f20 traps at n >= 470). Size set to 0x1610, warning gone, make verify MATCH. g_listPool has the same kind of note (0x294 = 33 x 20 declared, 0x280 = 32 x 20 emitted), not changed.
 - docs/MODELS.tsv was missing 8 batches (overnight restarts never appended); backfilled from logs/models-*.tsv, stub test runs 20261103-075038/075050 left out.
 - Opus escalation by Sonnet's best %: >=95: 15/27 (56%), 90-95: 15/38 (39%), retry tier 1/5; total 31/70 (44%). Last three batches 1/6, 90-95 band 0/5. ESC_MIN 90 -> 95, OPUS_MAX 10 -> 3. test-batch.sh ALL PASS (incl. the restart scenario's parked-row assertion).
+
+## 2026-11-06 third struct and naming pass (docs/PASS-PLAN.md, status 2026-11-06 and section 4c)
+- New headers, all byte-identical: actor.h (Actor, 37 files), challenge.h (g_challenge 0x1DFBED0, 17 files + 7 parked attempts), callq.h (g_callQueueA/B, 5 files), GameOpts g_gameOpts (0x9CB270, practice.h, 6 files). CameraState rebased to 0x9BDB18 (marginTop, scale, s28/s2a; 8 files). g_9bdb57 stride view -> g_sides[i].b07 (25 files), g_9cb249 -> g_practice.o9.
+- 0x1DFBE80 block: only the 0x1DFBED0.. half is one object (challenge state); the 0x80..0xC3 half (transition callbacks/timers) stays scalars.
+- g_listPool size 0x294 -> 0x280 (32 nodes; FUN_003081c0 writes node [32] before its >= 32 check, onto g_listPool2[0]).
+- Reverted: actor_tickTimer (0x187000) through Actor members (member-address CSE, blezl lost); kept on raw casts.
+- 17 renames (12 functions, 5 globals), none reverted.
+- Parked retries: 12 matched (0x31F610 0x154310 0x355740 0x3558B0 0x3555C0 0x3552C0 0x354D30 0x355A20 0x357390 0x15ED90 0x15EE90 0x185F10), group N now empty. Not improved: 0x352210, 0x1A3130, 0x336A10. Parked regrouped (124): A6 B10 C2 D22 E13 F28 G7 H7 I5 J12 K6 L4 M1 O1.
+- Method: single-file compile + relocation-folded objdump compare (0.3 s/variant) driving statement-permutation searches (scratch tool, not committed).
+- Found: nonmatching/fun_0020a460.c no longer compiles (g_1c0a480 = g_1c0a488 + 0x10, int to char *).
