@@ -1,14 +1,17 @@
-/* Halfword block at 0x9BDB1A..0x9BDB4F (offsets in the comments are absolute) (docs/PASS-PLAN.md S2): camera scroll and view rectangle, 640x480 view of a larger stage.
+/* Halfword block at 0x9BDB18..0x9BDB4F (offsets in the comments are absolute) (docs/PASS-PLAN.md S2): camera scroll and view rectangle, 640x480 view of a larger stage.
  * Offsets confirmed from matched code; names confirmed in PCSX2 on 2026-11-02 (stage 1536x704) unless marked. */
 #ifndef CAMERA_H
 #define CAMERA_H
 typedef struct CameraState {
+    short marginTop;           /* 0x18  y-top bound paired with marginBottom by a flag bit in FUN_00149b20/FUN_00149460 (top + dy vs bottom - dy); PCSX2: follows scrollY (224 -> 198 in a jump). Base rebased here in the third pass (likely) */
     short marginBottom;        /* 0x1A  scrollY + 448 = view bottom - 32 (143280); alt set 0x92F11A = stageH - 32 */
     short marginLeft;          /* 0x1C  scrollX + 32 (1432F0/1433C0); alt 0x92F11C = 32 */
     short marginRight;         /* 0x1E  scrollX + 608 = view right - 32; alt 0x92F11E = stageW - 32 */
     volatile short scrollX;    /* 0x20  clamped to [0, stageW - 640] by 31FE00 (confirmed) */
     struct { volatile short v; } scrollY;   /* 0x22  clamped to [0, stageH - 480] by 31FE50; y-down (confirmed) */
-    char pad24[0x2C - 0x24];   /* 0x24 is a float, 1.0 constant (zoom/scale?, guess); 0x28/0x2A shorts, not yet modelled */
+    short pad24[2];            /* 0x24 a float, constant 1.0 in PCSX2 (zoom/scale?, guess); kept as padding: the struct is 2-aligned in matched code */
+    short s28;                 /* 0x28 = 2 * p[0] in FUN_00147ba0 (confirmed short, meaning unknown) */
+    short s2a;                 /* 0x2A = 2 * p[1] in FUN_00147ba0 (confirmed short, meaning unknown) */
     short viewTop;             /* 0x2C  = scrollY (1421F0 outcode bit 1) */
     short viewBottom;          /* 0x2E  = scrollY + 480 (outcode bit 2) */
     short viewLeft;            /* 0x30  = scrollX (outcode bit 4; 18BC20 uses +-32) */
@@ -19,5 +22,5 @@ typedef struct CameraState {
     char pad40[0x4A - 0x40];
     short unk_4A;              /* 0x4A  153520 subtracts it from o[0]; NOT the landing shake (PCSX2: unchanged during it), purpose unknown */
 } CameraState;
-extern CameraState g_cam;     /* 0x9BDB1A = the first member (marginBottom); 0x9BDB18 tracks scrollY, whether it belongs to the struct is unchecked */
+extern CameraState g_cam;     /* 0x9BDB18 (rebased from 0x9BDB1A in the third pass: a float store at +0x24 needs a 4-aligned base, and 0x18 pairs with marginBottom) */
 #endif

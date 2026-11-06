@@ -1,6 +1,5 @@
 #include "symbols.h"
 #include "camera.h"
-extern short g_9bdb18;
 
 typedef struct { unsigned short a, mode, dx, dy; } P149;
 typedef struct { short x, y; char pad[0x44]; int v48, v4c; char pad2[0x3c]; unsigned char fl; } Q149;
@@ -37,7 +36,7 @@ int FUN_00149b20(P149 *p, Q149 *q)
             q->v4c = 0;
         } else {
             if (q->fl & 2) q->x = g_9bdb1c + (short)dx; else q->x = g_9bdb1e - (short)dx;
-            if (q->fl & 1) q->y = g_9bdb18 + (short)dy; else q->y = g_cam.marginBottom - (short)dy;
+            if (q->fl & 1) q->y = g_cam.marginTop + (short)dy; else q->y = g_cam.marginBottom - (short)dy;
             q->v48 = 0;
             q->v4c = 0;
         }

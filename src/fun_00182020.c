@@ -1,8 +1,8 @@
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct { char p0[2]; short s2; char p1[0x18]; int i1c; char p2[0x538 - 0x20]; unsigned f538; } S182020;
 
-extern short g_9bdb18;
 
 int FUN_00182020(S182020 *p) {
     unsigned char c = 0;
@@ -10,7 +10,7 @@ int FUN_00182020(S182020 *p) {
         if (p->i1c >= 0) c = 1;
     } else if (p->i1c > 0) c = 1;
     if (c) {
-        if (p->s2 <= g_9bdb18) {
+        if (p->s2 <= g_cam.marginTop) {
             p->s2 = 0x2A0;
             p->i1c = 0;
             return 1;

@@ -8,10 +8,10 @@ extern float g_9bdb24;
 /* FUN_0031f610 0x31F610, 80 bytes */
 void FUN_0031f610(void)
 {
-    *(short *)((char *)&g_9bdb18 + 0x08) = g_stage.halfW - 320;   /* scrollX */
-    *(short *)((char *)&g_9bdb18 + 0x10) = 0;      /* 0x9BDB28 */
-    *(float *)((char *)&g_9bdb18 + 0x0c) = 1.0f;   /* 0x9BDB24 */
-    *(short *)((char *)&g_9bdb18 + 0x0a) = g_stage.h - 480;       /* scrollY */
-    *(short *)((char *)&g_9bdb18 + 0x12) = 0;      /* 0x9BDB2A */
+    *(short *)((char *)&g_cam + 0x08) = g_stage.halfW - 320;   /* scrollX */
+    *(short *)((char *)&g_cam + 0x10) = 0;      /* 0x9BDB28 */
+    *(float *)((char *)&g_cam + 0x0c) = 1.0f;   /* 0x9BDB24 */
+    *(short *)((char *)&g_cam + 0x0a) = g_stage.h - 480;       /* scrollY */
+    *(short *)((char *)&g_cam + 0x12) = 0;      /* 0x9BDB2A */
     FUN_0031f4c0();
 }

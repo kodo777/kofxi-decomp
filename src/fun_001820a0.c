@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "camera.h"
 
-extern short g_9bdb18;
 
 /* FUN_001820a0 0x1820A0, 112 bytes */
 int FUN_001820a0(char *a)
@@ -17,7 +17,7 @@ int FUN_001820a0(char *a)
         ok = 1;
     }
     if (ok) {
-        if (p[1] <= g_9bdb18 + 0x128) {
+        if (p[1] <= g_cam.marginTop + 0x128) {
             return 1;
         }
     }

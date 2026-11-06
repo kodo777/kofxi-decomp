@@ -35,7 +35,7 @@ int FUN_00149460(P149460 *p, O149460 *o)
         } else {
             if (o->fl & 2) o->ox = g_9bdb1c + dx;
             else o->ox = g_9bdb1e - dx;
-            if (o->fl & 1) o->oy = g_9bdb18 + dy;
+            if (o->fl & 1) o->oy = g_cam.marginTop + dy;
             else o->oy = g_cam.marginBottom - dy;
         }
         break;

@@ -512,7 +512,6 @@ extern float g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
 extern short g_9bdb1c, g_9bdb1e;
-extern short g_9bdb18;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern int g_1dde8f0;            /* 0x1DDE8F0 */
@@ -685,8 +684,6 @@ extern int g_415cb0;  /* 0x415CB0 */
 extern unsigned char g_415cb8;  /* 0x415CB8 */
 extern char s_3dcf10[];  /* 0x3DCF10 */
 extern unsigned char g_415d10;  /* 0x415D10 */
-extern short g_9bdb28;  /* 0x9BDB28 */
-extern short g_9bdb2a;  /* 0x9BDB2A */
 extern short g_9bdb2e;  /* 0x9BDB2E */
 extern short g_1dcf350, g_1dcf352;
 extern unsigned short g_1dcf354, g_1dcf356;

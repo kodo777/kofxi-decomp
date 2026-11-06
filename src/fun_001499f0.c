@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "camera.h"
 
-extern short g_9bdb18;
 
 int FUN_001499f0(unsigned short *a0, char *a1) {
     int k = a0[0];
@@ -9,7 +9,7 @@ int FUN_001499f0(unsigned short *a0, char *a1) {
         if (k != 0) {
             *(short *)(a1 + 2) = g_stage.marginTop + v;
         } else {
-            *(short *)(a1 + 2) = g_9bdb18 + v;
+            *(short *)(a1 + 2) = g_cam.marginTop + v;
         }
     }
     *(int *)(a1 + 76) = 0;

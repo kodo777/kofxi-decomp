@@ -60,7 +60,7 @@ int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
                 else
                     o->x = g_9bdb1e - (short)dx;
                 if (o->f8c & 1)
-                    o->y = g_9bdb18 + (short)dy;
+                    o->y = g_cam.marginTop + (short)dy;
                 else
                     o->y = g_cam.marginBottom - (short)dy;
                 o->v48 = 0;
