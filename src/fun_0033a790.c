@@ -2,13 +2,12 @@
 
 extern unsigned char g_415c58;
 extern unsigned char g_415c50;
-extern unsigned char g_9cb271;
 
 /* FUN_0033a790 0x33A790, 320 bytes */
 void FUN_0033a790(void)
 {
     int i, j;
-    g_415c58 = g_9cb271;
+    g_415c58 = g_gameOpts.o1;
     g_415c50 = 4;
     g_415c60 = 3;
     for (i = 0; i < 4; i++) {

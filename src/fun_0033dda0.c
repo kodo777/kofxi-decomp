@@ -14,7 +14,7 @@ void FUN_0033dda0(void)
             g_1dde830[i] = 0xFF;
         }
     }
-    if (g_9cb270 == 1) {
+    if (g_gameOpts.o0 == 1) {
         g_1dde859 = 0xFF;
         g_1dde85a = 0xFF;
         g_1dde85b = 0xFF;

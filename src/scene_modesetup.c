@@ -6,9 +6,6 @@ extern unsigned char g_92f338;
 extern unsigned char g_9bda08;
 extern unsigned char g_9bd9f8;
 extern int           g_9bda10;
-extern unsigned char g_9cb270;
-extern unsigned char g_9cb273;
-extern unsigned char g_9cb274;
 
 extern void side_flushPending(void);
 extern void side_setReady(void);
@@ -34,32 +31,32 @@ void scene_ModeSetup(int p)
     case GM_ARCADE:
     case GM_ARCADE_VS:
         g_settings.playStyle = 0;
-        g_settings.opt0 = g_9cb270;
-        g_settings.opt3 = g_9cb273;
+        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_PRACTICE:
         g_settings.playStyle = 0;
-        g_settings.opt0 = g_9cb270;
-        g_settings.opt3 = g_9cb273;
+        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_SINGLE_PLAY:
     case GM_SINGLE_PLAY_VS:
         g_settings.playStyle = 1;
-        g_settings.opt0 = g_9cb270;
-        g_settings.opt4 = g_9cb274;
-        g_settings.opt3 = g_9cb273;
+        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.opt4 = g_gameOpts.o4;
+        g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_TEAM_PLAY:
     case GM_TEAM_PLAY_VS:
         g_settings.playStyle = 2;
-        g_settings.opt0 = g_9cb270;
-        g_settings.opt3 = g_9cb273;
+        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_ENDLESS:
     case GM_NETWORK_14:
         g_settings.flags &= ~SETF_2;
         g_settings.playStyle = 3;
-        g_settings.opt0 = g_9cb270;
+        g_settings.opt0 = g_gameOpts.o0;
         g_settings.opt3 = 0;
         break;
     case GM_NETWORK_13:

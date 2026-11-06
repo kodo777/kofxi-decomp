@@ -8,8 +8,6 @@ extern unsigned char g_92f338;
 extern unsigned char g_9bda08;
 extern unsigned char g_9bd9f8;
 extern int           g_9bda10;
-extern unsigned char g_9cb270;
-extern unsigned char g_9cb273;
 extern char s_3dc5a8[];
 extern char s_3dc5c0[];
 
@@ -50,8 +48,8 @@ void scene_AttractLeaderSel(int p)
     FUN_00130840(0);
     g_gameMode = GM_ARCADE;
     g_settings.playStyle = 0;
-    g_settings.opt0 = g_9cb270;
-    g_settings.opt3 = g_9cb273;
+    g_settings.opt0 = g_gameOpts.o0;
+    g_settings.opt3 = g_gameOpts.o3;
     task_create(FUN_001354a0, s_3dc5a8, 9, 4, 0);
     setSceneId(0x104);
     scene_setNext(scene_AttractDemoFight);
