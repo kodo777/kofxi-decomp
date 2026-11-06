@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern void FUN_0016b500(void *p);
 extern void FUN_0017ec50(unsigned char *p);
@@ -9,10 +10,10 @@ void FUN_00170970(unsigned char *arg)
 {
     unsigned char *p = *(unsigned char **)(arg + 0x10);
     FUN_0016b500(p);
-    *(unsigned int *)(p + 0x48c) &= 0x80800000;
-    *(unsigned short *)(p + 0x4fe) = 0;
-    *(unsigned short *)(p + 0x500) = 0;
-    *(unsigned int *)(p + 0x270) &= 0x600;
+    ((Actor *)p)->state &= 0x80800000;
+    ((Actor *)p)->timer = 0;
+    ((Actor *)p)->t500 = 0;
+    ((Actor *)p)->flags270 &= 0x600;
     FUN_0017ec50(p);
     FUN_00141b90(p);
 }

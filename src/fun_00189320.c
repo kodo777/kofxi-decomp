@@ -1,11 +1,12 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern int FUN_00164c60();
 
 /* FUN_00189320 0x189320, 128 bytes */
 int FUN_00189320(char *arg0)
 {
-    int v = *(int *)(arg0 + 0x48C);
+    int v = ((Actor *)arg0)->state;
     if (v & 0x1FE0) {
         return -1;
     }
