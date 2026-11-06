@@ -496,7 +496,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 484 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
 | 485 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 486 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
-| 487 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | parked | parked after batch 20261031-110608 / batch note: Target loads counter once (index), stores a0/a1 to two separate symbols g_9b44a4/g_9b44a8 (stride 8), reloads counter for ++. Tried: struct array, two Slot arrays (best, 20.6%, no reload), local idx, single struct incl. counter, volatile counter (extra loads). Counter reload without extra load not reproduced. |
+| 487 | 0x15ee90 | FUN_0015ee90 | 80 | leaf | - |  | matched | src/fun_0015ee90.c |
 | 488 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
 | 489 | 0x161cf0 | FUN_00161cf0 | 80 | leaf | - |  | matched | done before the queue existed |
 | 490 | 0x161e80 | FUN_00161e80 | 80 | leaf | - |  | matched | src/fun_00161e80.c |
