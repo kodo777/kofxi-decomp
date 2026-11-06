@@ -1,10 +1,10 @@
 /* switch on a signed-char global, 11 cases -> jump table, some with range tests on *p */
-extern signed char g_92f340;
+extern signed char g_stageId;
 
 int FUN_0014d580(short *p)
 {
     int r;
-    switch (g_92f340) {
+    switch (g_stageId) {
     case 0: r = 0; break;
     case 1:
         if (*p >= 0 && *p < 0x422) r = 1; else r = 2;

@@ -48,7 +48,7 @@ extern char          *g_9baf68;
 extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
-extern signed char    g_92f340;
+extern signed char    g_stageId;
 extern unsigned char  g_92f35b;
 extern unsigned char  g_9bd9b0;
 extern int            g_1dfbec0;

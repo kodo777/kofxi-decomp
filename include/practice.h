@@ -17,7 +17,7 @@ typedef struct PracticeOpts {
     unsigned char o6;   /* 0x6 gauge mode (guess) */
     unsigned char o7;   /* 0x7 */
     unsigned char o8;   /* 0x8 */
-    unsigned char o9;   /* 0x9 */
+    unsigned char o9;   /* 0x9 stage choice: 17 = random (practice_pickRandomStage picks 0..16 != g_stageId), else g_3d2db0[o9] is loaded when it differs from g_1dde871 (practice_changeStage) (guess) */
     unsigned char oA;   /* 0xA = 2 after reset */
 } PracticeOpts;
 

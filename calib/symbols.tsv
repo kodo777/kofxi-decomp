@@ -29,7 +29,7 @@
 0x3dc470	s_3dc470	-
 0x4155c0	g_4155c0	-
 0x4155c8	g_4155c8	-
-0x92f340	g_92f340	-
+0x92f340	g_stageId	likely
 0x92f788	g_92f788	-
 0x92f7b8	g_92f7b8	-
 0x92f7c0	g_92f7c0	-
@@ -1474,3 +1474,5 @@
 0x15eef0	callQueueA_flush	likely
 0x15eee0	callQueueA_clear	likely
 0x31f610	cam_resetScroll	likely
+0x33adb0	practice_pickRandomStage	guess
+0x33ad30	practice_changeStage	guess

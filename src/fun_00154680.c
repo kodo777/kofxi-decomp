@@ -14,7 +14,7 @@ void FUN_00154680(void)
         } else {
             r = FUN_00128ef8() % 17;
         }
-    } while (r == g_92f340);
+    } while (r == g_stageId);
     FUN_001543f0(r);
-    FUN_0014b510(g_92f340);
+    FUN_0014b510(g_stageId);
 }

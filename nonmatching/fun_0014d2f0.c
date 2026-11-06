@@ -15,7 +15,7 @@ int FUN_0014d2f0(unsigned short idx)
     char t8[6]  = { 0, 0, 0, 0, 0, 1 };
     unsigned char r;
 
-    switch (g_92f340) {
+    switch (g_stageId) {
     case 0: r = t0[idx]; break;
     case 1: r = t1[idx]; break;
     case 2: r = t2[idx]; break;

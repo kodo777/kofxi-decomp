@@ -33,7 +33,7 @@ unsigned char FUN_0014ccb0(void)
     a = p[0];
     b = p[0x20];
     c = p[0x40];
-    if ((unsigned)(g_92f340 - 15) < 2) {
+    if ((unsigned)(g_stageId - 15) < 2) {
         if (a == 0x12 || b == 0x12 || c == 0x12) return 0x25;
         if (a == 8 || b == 8 || c == 8) return 0x29;
     }

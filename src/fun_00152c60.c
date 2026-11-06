@@ -3,7 +3,7 @@
 /* fun_00152c60 0x152C60, 96 bytes */
 int FUN_00152c60(void)
 {
-    if (g_92f340 < 9) {
+    if (g_stageId < 9) {
         int *p = (int *)FUN_00152ae0(3);
         gfx_setFadeColors(p[0], p[1], p[2]);
     } else {

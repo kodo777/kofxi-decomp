@@ -3,7 +3,7 @@
 int FUN_0014d580(short *p)
 {
     int r;
-    switch (g_92f340) {
+    switch (g_stageId) {
     case 0: r = 0; break;
     case 1:
         if (*p >= 0 && *p < 0x422) r = 1; else r = 2;

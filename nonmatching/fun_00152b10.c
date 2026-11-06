@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 75.0%: branch layout (if g_92f340<9 call else consts) matches; needs g_stage.w/g_stage.h volatile (reloads) but then tail scheduling differs: target loads w(t1)/h(a3) with all luis hoisted, srl not sra, y=0 local with sign-extended +0x20; tried unsigned int/short locals, load order, chained assignment */
+/* NON-MATCHING best attempt: best 75.0%: branch layout (if g_stageId<9 call else consts) matches; needs g_stage.w/g_stage.h volatile (reloads) but then tail scheduling differs: target loads w(t1)/h(a3) with all luis hoisted, srl not sra, y=0 local with sign-extended +0x20; tried unsigned int/short locals, load order, chained assignment */
 #include "symbols.h"
 
 /* FUN_00152b10 0x152B10, 336 bytes */
@@ -6,7 +6,7 @@ int FUN_00152b10(void)
 {
     unsigned int w, h;
     short y;
-    if (g_92f340 < 9) {
+    if (g_stageId < 9) {
         unsigned short *p = (unsigned short *)FUN_00152ae0(2);
         g_stage.w = p[0];
         g_stage.h = p[1];
