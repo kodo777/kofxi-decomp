@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void*/unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change */
+/* NON-MATCHING best attempt: best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void* /unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change */
 #include "symbols.h"
 
 extern void task_setOrCreate(void *, int);

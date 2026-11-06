@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 59.2%: target keeps &g_1dedddc0 in s0 (32-byte frame, sq s0); ours folds base into lui/addiu, 16-byte frame. Tried struct/int*/literal-addr pointer, reassigned p; same as 0x34b300 */
+/* NON-MATCHING best attempt: best 59.2%: target keeps &g_1dedddc0 in s0 (32-byte frame, sq s0); ours folds base into lui/addiu, 16-byte frame. Tried struct/int* /literal-addr pointer, reassigned p; same as 0x34b300 */
 #include "symbols.h"
 
 extern char g_3d4310[];

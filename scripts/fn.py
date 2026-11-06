@@ -164,7 +164,7 @@ elif cmd == 'fail':
     if os.path.exists(nm) and pct(open(nm).readline()) > pct(why):   # a retry that ended worse must not replace the better saved attempt
         print('kept the better attempt already in', nm)
     else:
-        open(nm, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why + open('src/%s.c' % u).read())
+        open(nm, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why.replace('*/', '* /') + open('src/%s.c' % u).read())
     os.remove('src/%s.c' % u)
     keep = ''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u)   # read BEFORE truncating the file
     if keep.count('\n') < 5: sys.exit('refusing to write an almost empty cfiles.tsv')

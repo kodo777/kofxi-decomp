@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.0%: only temp regs differ at tail (v1/a0 swapped for loaded v vs scaled idx); tried base char*/int*, idx local, pointer temp, inline index, inline call as array index (69.7%), copy v to local after call, commuted idx*4+base */
+/* NON-MATCHING best attempt: best 99.0%: only temp regs differ at tail (v1/a0 swapped for loaded v vs scaled idx); tried base char* /int*, idx local, pointer temp, inline index, inline call as array index (69.7%), copy v to local after call, commuted idx*4+base */
 #include "symbols.h"
 #include "menuctx.h"
 

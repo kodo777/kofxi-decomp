@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.8%: only diff is scheduling in 2nd call: target has addiu a2 lo before jal with move a1,zero in delay slot; ours puts addiu a2 in delay slot. Tried early-return vs if/else, a1 as int/void*/long long/fnptr (callee a1 is a callback), local cb var (worse). */
+/* NON-MATCHING best attempt: best 81.8%: only diff is scheduling in 2nd call: target has addiu a2 lo before jal with move a1,zero in delay slot; ours puts addiu a2 in delay slot. Tried early-return vs if/else, a1 as int/void* /long long/fnptr (callee a1 is a callback), local cb var (worse). */
 #include "symbols.h"
 
 extern int g_9e97b0;

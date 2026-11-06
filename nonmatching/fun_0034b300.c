@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 50.2%: target keeps &g_1dedddc0 in s0 across the call (32-byte frame, sq s0); ours folds the base into lui/addiu and uses a 16-byte frame. Tried int*/char*/struct locals, register, volatile global; none forced s0. */
+/* NON-MATCHING best attempt: best 50.2%: target keeps &g_1dedddc0 in s0 across the call (32-byte frame, sq s0); ours folds the base into lui/addiu and uses a 16-byte frame. Tried int* /char* /struct locals, register, volatile global; none forced s0. */
 #include "symbols.h"
 
 typedef struct { int pad[3]; char name[64]; int val; } S1dedddc0;

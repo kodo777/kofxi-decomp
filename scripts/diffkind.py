@@ -7,6 +7,9 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import calibrate as C
 unit, addr, size = sys.argv[1], int(sys.argv[2], 0), int(sys.argv[3], 0)
 sym = 'FUN_%08x' % addr
+for _l in open('config/symbol_addrs.txt'):   # renamed functions (fn.py rename) keep their address, not their FUN_ name
+    _m = __import__('re').match(r'(\w+) = (0x[0-9A-Fa-f]+);', _l)
+    if _m and int(_m.group(2), 16) == addr and not _m.group(1).startswith(('g_', 'D_')): sym = _m.group(1); break
 cc = 'tools/compilers/mwcps2-3.0.1b198-051011'; o = os.path.abspath('build/diffkind_%s.o' % unit)
 if os.path.exists(o): os.remove(o)
 subprocess.run([os.path.abspath('tools/bin/wibo'), 'mwccps2.exe', '-c', '-lang', 'c', '-sdatathreshold', '0', '-O4,p', '-i', os.path.abspath('src'), '-i', os.path.abspath('include'),
