@@ -846,7 +846,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 834 | 0x14ccb0 | FUN_0014ccb0 | 368 | leaf | - |  | matched | src/fun_0014ccb0.c |
 | 835 | 0x183ad0 | FUN_00183ad0 | 368 | leaf | - |  | matched | src/fun_00183ad0.c |
 | 836 | 0x314430 | FUN_00314430 | 368 | leaf | fpu |  | matched | src/fun_00314430.c |
-| 837 | 0x355740 | FUN_00355740 | 368 | leaf | - |  | parked | struct pass 2 retry failed (90.3%) / batch note: best 90.3%: struct-pass retry (6 checks): g_sides[i].i3c/i38/flags0c folded form fixed the case-1 prologue; reading g_1dfbedc through the g_1dfbed2 symbol (+0xa) before the ed2 store gave the target load order but CW CSEs the address into a register (addiu %lo(ed2+0xa)) and still emits bnezl+li for the shared return 1 (target bnez with sw edc in the delay slot). Tried if-block vs comma form, f=edc temp, non-volatile ed2 store. Next: a real struct for the 0x1DFBE80 block (one symbol, no pointer CSE) |
+| 837 | 0x355740 | FUN_00355740 | 368 | leaf | - |  | matched | src/fun_00355740.c |
 | 838 | 0x3558b0 | FUN_003558b0 | 368 | leaf | - |  | parked | parked after batch 20261104-102500 / batch note: best 83.2%: switch(st) with local copy of g_1dfbed2 matches the branch layout; remaining diffs are load scheduling of g_1d4d918/g_1dfbedc in case 1 and the shared-return layout (ours 12 bytes larger, uses bnezl delay-slot li instead of b/li). Tried if-chains, switch, single-exit return, split g_9bdb8c extern. |
 | 839 | 0x1837b0 | FUN_001837b0 | 384 | leaf | - |  | matched | src/fun_001837b0.c |
 | 840 | 0x197e00 | FUN_00197e00 | 384 | leaf | - |  | matched | src/fun_00197e00.c |
