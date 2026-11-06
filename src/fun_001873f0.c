@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 #include "scene.h"
 
 
@@ -40,9 +41,9 @@ void FUN_001873f0(char *o)
                 TAIL()
             } else if (g_gameMode == 8 && g_9e95c0 == 9) {
                 TAIL()
-            } else if (g_gameMode == 7 && (g_1dfbee4 & 0x40) && side == (g_9e9720 ^ 1)) {
+            } else if (g_gameMode == 7 && (g_challenge.flags & 0x40) && side == (g_9e9720 ^ 1)) {
                 TAIL()
-            } else if (g_gameMode == 7 && (g_1dfbee4 & 0x80000) && side == g_9e9720) {
+            } else if (g_gameMode == 7 && (g_challenge.flags & 0x80000) && side == g_9e9720) {
                 TAIL()
             }
         }

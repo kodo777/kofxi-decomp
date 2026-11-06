@@ -1,26 +1,26 @@
 #include "symbols.h"
+#include "challenge.h"
 
-extern unsigned char g_1dfbf15, g_1dfbf16;
 
 /* FUN_00354f80 0x354F80, 304 bytes */
 int FUN_00354f80(void)
 {
-    int s = g_1dfbed2;
+    int s = g_challenge.step;
     switch (s) {
     case 0:
-        g_1dfbf15 = 7;
-        g_1dfbf16 = 4;
-        g_1dfbed9 = 10;
-        g_1dfbef4 = 0;
-        g_1dfbed2 = s + 1;
+        g_challenge.b45 = 7;
+        g_challenge.b46 = 4;
+        g_challenge.b09 = 10;
+        g_challenge.w24 = 0;
+        g_challenge.step = s + 1;
         break;
     case 1: {
         g_sides[g_9e9720].i3c = 224;
         g_sides[g_9e9720].i38 = 560;
-        if (g_1dfbedc & 8) {
-            g_1dfbedc &= ~8;
-            g_1dfbef4 = g_1dfbef4 + 1;
-            if ((int)g_1dfbef4 >= 10) {
+        if (g_challenge.w0c & 8) {
+            g_challenge.w0c &= ~8;
+            g_challenge.w24 = g_challenge.w24 + 1;
+            if ((int)g_challenge.w24 >= 10) {
                 return 1;
             }
         }

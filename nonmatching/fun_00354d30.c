@@ -1,27 +1,28 @@
-/* NON-MATCHING best attempt: best 92.3%: struct-pass retry (6 checks): local s copy of g_1dfbed2 (g_1dfbed2 = s + 1, no volatile re-read) and a volatile-cast read of g_1dfbee4 at the top of case 0 (f, then the three stores, then ee4 = f | 0x40 | 0x80000) give the target's lw-first order (77.1% -> 92.3%). Left: CW folds 0x40|0x80000 into lui+ori 0x80040 while the target keeps ori 0x40 then or with a lui 0x8 hoisted to the top; split f |= 0x40 / f | 0x80000 and pre-or'ed volatile read did not help */
+/* NON-MATCHING best attempt: best 92.3%: struct-pass retry (6 checks): local s copy of g_challenge.step (g_challenge.step = s + 1, no volatile re-read) and a volatile-cast read of g_challenge.flags at the top of case 0 (f, then the three stores, then ee4 = f | 0x40 | 0x80000) give the target's lw-first order (77.1% -> 92.3%). Left: CW folds 0x40|0x80000 into lui+ori 0x80040 while the target keeps ori 0x40 then or with a lui 0x8 hoisted to the top; split f |= 0x40 / f | 0x80000 and pre-or'ed volatile read did not help */
 #include "symbols.h"
+#include "challenge.h"
 
 /* FUN_00354d30 0x354D30, 240 bytes */
 int FUN_00354d30(void)
 {
-    unsigned char s = g_1dfbed2;
+    unsigned char s = g_challenge.step;
     switch (s) {
     case 0:
         {
-            unsigned int f = *(volatile unsigned int *)&g_1dfbee4;
-            g_1dfbee8 = 3;
-            g_1dfbed9 = 5;
-            g_1dfbef4 = 0;
-            g_1dfbee4 = f | 0x40 | 0x80000;
+            unsigned int f = *(volatile unsigned int *)&g_challenge.flags;
+            g_challenge.w18 = 3;
+            g_challenge.b09 = 5;
+            g_challenge.w24 = 0;
+            g_challenge.flags = f | 0x40 | 0x80000;
         }
-        g_1dfbed2 = s + 1;
+        g_challenge.step = s + 1;
     default:
         break;
     case 1:
-        if (g_1dfbedc & 1) {
-            g_1dfbedc &= ~1;
-            g_1dfbef4 = g_1dfbef4 + 1;
-            if ((int)g_1dfbef4 >= 5) {
+        if (g_challenge.w0c & 1) {
+            g_challenge.w0c &= ~1;
+            g_challenge.w24 = g_challenge.w24 + 1;
+            if ((int)g_challenge.w24 >= 5) {
                 return 1;
             }
         }

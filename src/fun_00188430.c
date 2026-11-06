@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 extern unsigned short FUN_00169fa0(int a0);
 
@@ -7,7 +8,7 @@ short FUN_00188430(char *a0)
 {
     unsigned short r;
     if (g_gameMode == 7) {
-        if (g_1dfbedb != 0) {
+        if (g_challenge.b0b != 0) {
             return -1;
         }
     }

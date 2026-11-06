@@ -1,6 +1,7 @@
 /* NON-MATCHING best attempt: best 93.6%: case 1 body now exact via g_sides[i].field folded form (local SideX redeclaration of g_sides with int at 0xC; separate g_9bdbXX symbols let CW hoist the lw above the sw). Remaining: case 0 order (addiu after lui), extra b/nop block after case 0 (break->return 0), final >=2 test emits bnezl+move instead of bnez to shared return 0; tried break vs return 0 in case 0, inverted final test */
 #define g_sides g_sides_scene_h  /* redeclared below with the 0x00C int field */
 #include "symbols.h"
+#include "challenge.h"
 #undef g_sides
 
 /* Side (include/scene.h) with the int at 0x00C that scene.h still has as padding */
@@ -21,14 +22,14 @@ extern SideX g_sides[4];       /* 0x9BDB50 */
 /* FUN_003555c0 0x3555C0, 384 bytes */
 int FUN_003555c0(void)
 {
-    unsigned char st = g_1dfbed2;
+    unsigned char st = g_challenge.step;
     int n;
 
     switch (st) {
     case 0:
-        g_1dfbed9 = 5;
-        g_1dfbed2 = st + 1;
-        g_1dfbef4 = 0;
+        g_challenge.b09 = 5;
+        g_challenge.step = st + 1;
+        g_challenge.w24 = 0;
         break;
     default:
         return 0;
@@ -36,21 +37,21 @@ int FUN_003555c0(void)
         g_sides[g_9e9720].i3c = 0xE0;
         g_sides[g_9e9720].i38 = 0x230;
         if (g_sides[g_9e9720].i0c & 0x100) {
-            g_1dfbedc |= 0x20;
-            n = g_1dfbef4 + 1;
-            g_1dfbef4 = n;
+            g_challenge.w0c |= 0x20;
+            n = g_challenge.w24 + 1;
+            g_challenge.w24 = n;
             if (n >= 5) {
-                g_1dfbed2 = st + 1;
+                g_challenge.step = st + 1;
                 return 1;
             }
         }
         if ((g_1d4d918 & 0x80) || (g_1d4d918 & 0x40000)) {
-            g_1dfbed2 = g_1dfbed2 + 1;
+            g_challenge.step = g_challenge.step + 1;
             return 2;
         }
         if (g_sides[g_9e9720].h24 + g_sides[g_9e9720].h26 < 2)
             break;
-        g_1dfbed2 = g_1dfbed2 + 1;
+        g_challenge.step = g_challenge.step + 1;
         return 2;
     }
     return 0;

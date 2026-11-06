@@ -1,0 +1,34 @@
+/* Challenge/lesson state at 0x1DFBED0 (third struct pass, 2026-11-06). Bytes 0xED0/0xED1/0xED2 and 0xED8..0xEDB and 0xF14..0xF16 sit
+ * 1 apart, which only an aggregate gives (separate CW globals are 8-aligned), and two parked lesson functions matched only when the
+ * store to 0xF0C[i] was written through the 0xED2 symbol (one object, docs/MATCHING-TIPS.md). Read by the GM_CHALLENGE (7) code:
+ * the 0x3541D0..0x357AE0 state machines, FUN_001873f0/FUN_00187a20 (side == g_9e9720 tests). 0x1DFBE80..0x1DFBEC3 (callbacks
+ * 0x80/0x84/0x88, timers 0x90/0x92) is a separate group used by the screen-transition code (0x2FDxxx..0x300xxx) and stays scalars.
+ * Types confirmed from matched code (lbu/lb/lhu/lw/sw), meanings mostly unknown: members are offset-named. */
+#ifndef CHALLENGE_H
+#define CHALLENGE_H
+typedef struct Challenge {
+    signed char   b00;          /* 0xED0 lb (confirmed s8) */
+    unsigned char b01;          /* 0xED1 */
+    volatile unsigned char step;/* 0xED2 switch index of the lesson state machines, ++ to go to the next step (likely) */
+    unsigned char pad03;
+    unsigned int  w04;          /* 0xED4 */
+    unsigned char b08, b09, b0a, b0b; /* 0xED8..0xEDB */
+    unsigned int  w0c;          /* 0xEDC */
+    unsigned int  w10;          /* 0xEE0 */
+    unsigned int  flags;        /* 0xEE4 condition bits (0x40, 0x200..0x1000, 0x80000, 0x100000 tested/set by the lesson steps) (likely) */
+    unsigned int  w18;          /* 0xEE8 = 9 etc. */
+    unsigned int  w1c;          /* 0xEEC */
+    unsigned int  w20;          /* 0xEF0 */
+    unsigned int  w24;          /* 0xEF4 */
+    unsigned int  w28;          /* 0xEF8 */
+    unsigned char pad2c[0x32 - 0x2c];
+    unsigned short h32;         /* 0xF02 */
+    unsigned char pad34[0x3a - 0x34];
+    unsigned short h3a;         /* 0xF0A */
+    unsigned short perSide[2];  /* 0xF0C indexed by g_9e9720 (side), cleared/set by the lesson steps (confirmed u16 array) */
+    unsigned char pad40[0x44 - 0x40];
+    unsigned char b44, b45, b46;/* 0xF14..0xF16 */
+} Challenge;
+
+extern Challenge g_challenge;   /* 0x1DFBED0 (guess) */
+#endif

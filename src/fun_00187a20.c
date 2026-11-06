@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 typedef struct CmbEnt { unsigned char pad[0xC]; short v; unsigned char pad2[0x20 - 0xE]; } CmbEnt;
 typedef struct CmbSide { unsigned char pad0[0xC]; unsigned int flags; unsigned char pad[0x14C - 0x10]; CmbEnt ent[4]; unsigned char pad2[0x248 - 0x1CC]; } CmbSide;
@@ -17,7 +18,7 @@ void FUN_00187a20(CmbObj *o)
     CmbEnt *e = &CS[(o->id & 0xc) >> 2].ent[(o->id & 0x30) >> 4];
     short d = o->d;
     o->d = 0;
-    if (!(o->f4f0 & 0x80) && !(g_1d4d918 & 0x10100) && (g_gameMode != 7 || !(g_1dfbee4 & 0x1000000)) && d != 0 && !(o->f49c & 0x200)) {
+    if (!(o->f4f0 & 0x80) && !(g_1d4d918 & 0x10100) && (g_gameMode != 7 || !(g_challenge.flags & 0x1000000)) && d != 0 && !(o->f49c & 0x200)) {
         e->v += d;
         if (e->v < 0) {
             e->v = 0;

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 void FUN_003536a0(void);
 
@@ -10,8 +11,8 @@ void FUN_00354360(void)
     FUN_0014b030();
     FUN_0033ba10();
     FUN_003536a0();
-    if (g_1dfbed0 == 0x13) {
-        g_1dfbeda = 0xC;
+    if (g_challenge.b00 == 0x13) {
+        g_challenge.b0a = 0xC;
         FUN_0013b720();
     }
     FUN_00305940();

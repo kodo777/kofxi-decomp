@@ -1,23 +1,24 @@
 #include "symbols.h"
+#include "challenge.h"
 
 /* FUN_00353470 0x353470, 144 bytes */
 void FUN_00353470(void)
 {
-    g_1dfbed1 = 0;
-    g_1dfbed2 = 0;
-    g_1dfbedb = 0;
-    g_1dfbed8 = 0;
-    g_1dfbed9 = 0;
-    g_1dfbed4 = 0;
-    g_1dfbeda = 0;
-    g_1dfbedc = 0;
-    g_1dfbee0 = 0;
-    g_1dfbee4 = 0;
-    g_1dfbee8 = 0;
-    g_1dfbeec = 0;
-    g_1dfbef0 = 0;
-    g_1dfbef4 = 0;
-    g_1dfbef8 = 0;
-    g_1dfbf02 = 0;
-    g_1dfbf14 = 0;
+    g_challenge.b01 = 0;
+    g_challenge.step = 0;
+    g_challenge.b0b = 0;
+    g_challenge.b08 = 0;
+    g_challenge.b09 = 0;
+    g_challenge.w04 = 0;
+    g_challenge.b0a = 0;
+    g_challenge.w0c = 0;
+    g_challenge.w10 = 0;
+    g_challenge.flags = 0;
+    g_challenge.w18 = 0;
+    g_challenge.w1c = 0;
+    g_challenge.w20 = 0;
+    g_challenge.w24 = 0;
+    g_challenge.w28 = 0;
+    g_challenge.h32 = 0;
+    g_challenge.b44 = 0;
 }

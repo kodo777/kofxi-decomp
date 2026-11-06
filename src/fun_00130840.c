@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 /* FUN_00130840 0x130840, 320 bytes */
 void FUN_00130840(void)
@@ -12,13 +13,13 @@ void FUN_00130840(void)
         return;
     g_415a98 = g_415a98 | (unsigned short)(g_9bec80 & 0x60);
     if (g_gameMode == GM_CHALLENGE) {
-        if (g_1dfbee4 & 0x200)
+        if (g_challenge.flags & 0x200)
             g_415a98 = g_415a98 | 0x80;
-        if (g_1dfbee4 & 0x400)
+        if (g_challenge.flags & 0x400)
             g_415a98 = g_415a98 | 0x100;
-        if (g_1dfbee4 & 0x800)
+        if (g_challenge.flags & 0x800)
             g_415a98 = g_415a98 | 0x400;
-        if (g_1dfbee4 & 0x1000)
+        if (g_challenge.flags & 0x1000)
             g_415a98 = g_415a98 | 0x800;
     }
 }

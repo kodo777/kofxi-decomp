@@ -1,14 +1,15 @@
 #include "symbols.h"
+#include "challenge.h"
 int FUN_00357690(void) {
     int i;
-    switch (g_1dfbed2) {
+    switch (g_challenge.step) {
     case 0:
-        g_1dfbee4 |= 0x100000;
-        g_1dfbee8 = 9;
-        g_1dfbf0a = 2;
-        g_1dfbf14 = 0xF;
-        ((unsigned short *)((char *)&g_1dfbed2 + 0x3a))[g_9e9720] = 0;
-        g_1dfbed2++;
+        g_challenge.flags |= 0x100000;
+        g_challenge.w18 = 9;
+        g_challenge.h3a = 2;
+        g_challenge.b44 = 0xF;
+        g_challenge.perSide[g_9e9720] = 0;
+        g_challenge.step++;
         break;
     case 1:
         i = g_9e9720 ^ 1;
