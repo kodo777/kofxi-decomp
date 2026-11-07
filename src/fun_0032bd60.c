@@ -1,0 +1,19 @@
+#include "symbols.h"
+
+extern float FUN_0019f230(void);
+extern int FUN_0032a850(char *obj, unsigned short v);
+
+/* FUN_0032bd60 0x32BD60, 176 bytes */
+int FUN_0032bd60(unsigned short *a, char *b)
+{
+    unsigned short v = a[0];
+    unsigned short x = a[1];
+    unsigned short y = a[2];
+    if (*(unsigned char *)(b + 628) & 2) {
+        *(unsigned short *)(b + 574) = x + (int)((float)(y - x) * FUN_0019f230());
+    }
+    if (*(unsigned short *)(b + 572) >= *(unsigned short *)(b + 574)) {
+        FUN_0032a850(b, v);
+    }
+    return 3;
+}
