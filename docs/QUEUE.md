@@ -2009,7 +2009,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1997 | 0x16c590 | FUN_0016c590 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c590.c |
 | 1998 | 0x16c650 | FUN_0016c650 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c650.c |
 | 1999 | 0x1755e0 | FUN_001755e0 | 192 | rest | calls2 | 001756a0 001756b0 | matched | src/fun_001755e0.c |
-| 2000 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | todo |  |
+| 2000 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | failed | best ~85%: body matches except the b07 (0x92F35F) 3-way branch shape: target beql/beql/beqzl with delay-slot stores, ours bnel+b; tried if/else chain, switch, switch w/ returns, sequential ifs |
 | 2001 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | todo |  |
 | 2002 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | todo |  |
 | 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
