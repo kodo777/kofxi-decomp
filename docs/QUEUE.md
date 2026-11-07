@@ -1965,7 +1965,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1953 | 0x32fdc0 | FUN_0032fdc0 | 176 | rest | calls2 | 00155ca0 00302ea0 | matched | src/fun_0032fdc0.c |
 | 1954 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | matched | src/fun_0033cfc0.c |
 | 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | matched | src/fun_0033df10.c |
-| 1956 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | failed | best 99.7%: only addu operand order differs at 0x341878+ (target v0,v0,a1 i.e. (g_1dde900*192)+ptr with ptr loaded first; ours a1,v0). Uses __int128 stores for sq, q=g_1ddea48; q+=g_1dde900*192. Tried ptr+idx, idx+ptr, cast-array index, int+ptr |
+| 1956 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | parked | permuter 2026-11-08: no score-0 candidate (best none, base score as logged in summary.txt) / batch note: best 99.7%: only addu operand order differs at 0x341878+ (target v0,v0,a1 i.e. (g_1dde900*192)+ptr with ptr loaded first; ours a1,v0). Uses __int128 stores for sq, q=g_1ddea48; q+=g_1dde900*192. Tried ptr+idx, idx+ptr, cast-array index, int+ptr |
 | 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261107-203500 / batch note: best 97.3%: target does move s0,a1 (raw) then andi a1,s0,0xff after the first beqz; ours folds to andi s0,a1,0xff (one insn short). Tried u8/int param, r/b local order, int r vs u8 r, all-u8 r/b (r=a;b=r), using param a directly as b |
 | 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343460.c |
 | 1959 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343580.c |
@@ -2086,7 +2086,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2074 | 0x17be50 | FUN_0017be50 | 208 | rest | calls5 | 0014e350 00155dc0 00178460 0017a3d0 0017a5d0 | matched | src/fun_0017be50.c |
 | 2075 | 0x185330 | FUN_00185330 | 208 | rest | calls2 | 00185400 00185420 | matched | src/fun_00185330.c |
 | 2076 | 0x186d40 | FUN_00186d40 | 208 | rest | calls5 | 001681e0 0016abf0 00185fb0 00186e70 00189fe0 | matched | src/fun_00186d40.c |
-| 2077 | 0x18c120 | FUN_0018c120 | 208 | rest | calls1,fpu | 0018e020 | todo |  |
+| 2077 | 0x18c120 | FUN_0018c120 | 208 | rest | calls1,fpu | 0018e020 | todo | retry: interrupted run, never verified |
 | 2078 | 0x195ca0 | FUN_00195ca0 | 208 | rest | calls1 | 00164b90 | todo |  |
 | 2079 | 0x196170 | FUN_00196170 | 208 | rest | calls1 | 00164b90 | todo |  |
 | 2080 | 0x19eb30 | FUN_0019eb30 | 208 | rest | calls3 | 0019eda0 0019ee70 001a0be0 | todo |  |
