@@ -2105,7 +2105,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2093 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | matched | src/fun_0032c110.c |
 | 2094 | 0x32d0a0 | FUN_0032d0a0 | 208 | rest | calls4 | 00197ff0 00198080 001982c0 0032c890 | matched | src/fun_0032d0a0.c |
 | 2095 | 0x330220 | FUN_00330220 | 208 | rest | calls3 | 00155ca0 003300b0 00330180 | matched | src/fun_00330220.c |
-| 2096 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | todo | retry: best 97.1%: target recomputes (c-32) before the /16 (extra addiu v1,a1,-32) and swaps temp regs for the 16/3 stack args; ours CSEs the subtract. Tried: pointer vs index loop, hoisted y-16, separate locals a/b, u/v locals, char local |
+| 2096 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | failed | best 97.1%: target recomputes (c-32) before the /16 and swaps v1/a0 for the 16/3 stack args; ours CSEs it. Also tried (opus retry): c=*s-32 local (91%, unhoists y-16), reloading *s in two u/v exprs, static inline helper with c param (all 97.1%). Likely permuter/regalloc case |
 | 2097 | 0x33e330 | FUN_0033e330 | 208 | rest | calls1,rodata1 | task_create | todo |  |
 | 2098 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | todo |  |
 | 2099 | 0x341720 | FUN_00341720 | 208 | rest | calls2,rodata5 | 001297c8 001a3f30 | todo |  |
