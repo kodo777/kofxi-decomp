@@ -1938,7 +1938,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1926 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | matched | src/fun_00209cc0.c |
 | 1927 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0020a120.c |
 | 1928 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | failed | best 98.5%: only load order of g_1c0a490/g_1c0a498 in 2nd store differs (target loads ptr first, ours idx first); tried flat expr, swapped operand order, array index, local char* temps, struct array |
-| 1929 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
+| 1929 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c550.c |
 | 1930 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
 | 1931 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | todo |  |
 | 1932 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | todo |  |

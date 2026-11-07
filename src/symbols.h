@@ -333,8 +333,8 @@ extern int g_1c0a078; /* 0x1C0A078 */
 extern int g_1c0a468; /* 0x1C0A468 */
 extern int g_1c0a460; /* 0x1C0A460 */
 extern int g_1c0a068; /* 0x1C0A068 */
-extern int g_1c0a488; /* 0x1C0A488 */
-extern char *g_1c0a480;/* 0x1C0A480 */
+extern __int128 *g_1c0a488; /* 0x1C0A488 */
+extern __int128 *g_1c0a480;/* 0x1C0A480 */
 extern void *g_1d11dc0;          /* 0x1D11DC0 */
 extern unsigned short g_1d11db0;          /* 0x1D11DB0 */
 extern char g_700000d0[];         /* 0x700000D0 */
