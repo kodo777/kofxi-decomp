@@ -2318,6 +2318,7 @@ FUN_0019c5f0 = 0x19C5F0; // type:func
 FUN_0019c630 = 0x19C630; // type:func
 FUN_0019c650 = 0x19C650; // type:func
 FUN_0019c670 = 0x19C670; // type:func
+FUN_0019c6c0 = 0x19C6C0;
 FUN_0019c720 = 0x19C720; // type:func
 FUN_0019c770 = 0x19C770; // type:func
 FUN_0019c790 = 0x19C790; // type:func
