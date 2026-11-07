@@ -2139,7 +2139,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2127 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | matched | src/fun_0018c1f0.c |
 | 2128 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | parked | parked after batch 20261108-063500 / batch note: best 90.7%: func_00191D00 (state machine 2/1/0). Target tests ==2, ==1, ==0 with beqzl to the state-0 block and 'b end' (ld ra in delay) fallthrough; ours emits bnezl to epilogue. Tried switch, if/else chain, != 2 nesting, goto l1, trailing else return. |
 | 2129 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | matched | src/fun_00195950.c |
-| 2130 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | todo |  |
+| 2130 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | failed | best 99.4%: only saved-reg assignment differs (target s4=a1,s3=a3,s2=a0; ours s4=a0,s3=a1,s2=a3) and v0=zero vs s1 at ret; tried early return, if/return 0, struct arg, result var |
 | 2131 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | todo |  |
 | 2132 | 0x19ecc0 | FUN_0019ecc0 | 224 | rest | calls1 | 0017c410 | todo |  |
 | 2133 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | todo |  |
