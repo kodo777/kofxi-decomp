@@ -1932,7 +1932,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1920 | 0x19cf40 | FUN_0019cf40 | 176 | rest | calls2 | array_setS16 00167e00 | matched | src/fun_0019cf40.c |
 | 1921 | 0x19d1a0 | FUN_0019d1a0 | 176 | rest | calls1 | 0018a490 | matched | src/fun_0019d1a0.c |
 | 1922 | 0x1a0a20 | FUN_001a0a20 | 176 | rest | calls1 | 001a0bc0 | matched | src/fun_001a0a20.c |
-| 1923 | 0x1a0ad0 | FUN_001a0ad0 | 176 | rest | calls1 | 001a0be0 | todo |  |
+| 1923 | 0x1a0ad0 | FUN_001a0ad0 | 176 | rest | calls1 | 001a0be0 | matched | src/fun_001a0ad0.c |
 | 1924 | 0x1a1550 | FUN_001a1550 | 176 | rest | calls8,rodata2 | 00102000 001265f8 001272d8 001b1d28 001b3670 001b48c8 001b81 | todo |  |
 | 1925 | 0x2052e0 | FUN_002052e0 | 176 | rest | calls2 | 00203a70 00205130 | todo |  |
 | 1926 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | todo |  |
