@@ -723,3 +723,4 @@ extern volatile unsigned char g_1dfbedb;  /* 0x1DFBEDB */
 void FUN_00352210(void);
 void FUN_00353ce0(int);
 extern volatile unsigned short g_9bec44;  /* 0x9BEC44 */
+extern char g_4158a8;  /* 0x4158A8 */

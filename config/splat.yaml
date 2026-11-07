@@ -87,7 +87,7 @@ segments:
       - [0x37230, c, fun_00137130]   # game
       - [0x37360, asm, game_137260]   # game
       - [0x39540, c, fun_00139440]   # game
-      - [0x395B0, asm, game_1394b0]   # game
+      - [0x395B0, c, fun_001394b0]   # game
       - [0x39660, c, fun_00139560]   # game
       - [0x396B0, c, fun_001395b0]   # game
       - [0x39720, asm, game_139620]   # game
