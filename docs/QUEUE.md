@@ -1905,7 +1905,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1893 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | parked | parked after batch 20261107-153414 / batch note: best 97.7%: head reg alloc (n/idx/tbl v1/a0/a1 vs a1/v1/a0), bnez vs bnezl+move v0,zero; retry tried unsigned short param, early return (86.2%, beqzl+b), *p++ form (79.8%); register-allocation candidate for permuter |
 | 1894 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | matched | src/fun_00153470.c |
 | 1895 | 0x158800 | FUN_00158800 | 176 | rest | calls1 | 00164aa0 | matched | src/fun_00158800.c |
-| 1896 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | todo |  |
+| 1896 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | matched | src/fun_00159ef0.c |
 | 1897 | 0x160c20 | FUN_00160c20 | 176 | rest | calls1 | 00161010 | todo |  |
 | 1898 | 0x168d60 | FUN_00168d60 | 176 | rest | calls2 | 0018ad40 0018de30 | todo |  |
 | 1899 | 0x16be50 | FUN_0016be50 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |

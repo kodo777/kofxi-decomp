@@ -492,7 +492,8 @@ segments:
       - [0x59130, asm, game_159030]   # game
       - [0x59450, c, fun_00159350]   # game
       - [0x59480, asm, game_159380]   # game
-      - [0x5A0A0, asm, lib_159fa0]
+      - [0x59FF0, c, fun_00159ef0]   # game
+      - [0x5A0A0, asm, game_159fa0]   # game
       - [0x5C3F0, c, fun_0015c2f0]   # game
       - [0x5C550, c, fun_0015c450]   # game
       - [0x5C6B0, c, fun_0015c5b0]   # game
