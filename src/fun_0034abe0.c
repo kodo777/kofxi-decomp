@@ -1,0 +1,31 @@
+#include "symbols.h"
+
+extern unsigned int FUN_001a3420(int a, int b, int c);
+extern unsigned int FUN_00342a40(void *p, int a, int b);
+extern void FUN_0014e3f0(int a, int b);
+extern void FUN_00343580(void *p);
+extern void FUN_0034acb0(void);
+extern char FUN_00349200[];
+extern char D_3D7680[];
+extern unsigned int g_1dfbe80;
+
+/* FUN_0034abe0 0x34ABE0, 208 bytes */
+void FUN_0034abe0(void)
+{
+    int s0 = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    unsigned short a1;
+    int r;
+    r = FUN_00342a40(D_3D7680, (unsigned char)g_1de4378, s0) & 0xFF;
+    a1 = s0;
+    g_1de4378 = r;
+    if (a1 & 0x4000) {
+        g_1de4378 = 0;
+        FUN_0014e3f0(0x13E, 0);
+        FUN_00343580(FUN_00349200);
+        return;
+    }
+    if ((a1 & 0x2000) && ((unsigned int)(r % 20) < g_1dfbe80)) {
+        FUN_0014e3f0(0x126, 0);
+        FUN_0034acb0();
+    }
+}
