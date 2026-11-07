@@ -2076,7 +2076,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2064 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | parked | parked after batch 20261108-013500 / batch note: best 95.1%: only prologue move order/temp regs differ (target move s1,a0 first, lh/sh use a3; ours move s0,a1 first, a2). Tried: temp for mask, volatile a, if/else form |
 | 2065 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | matched | src/fun_001618e0.c |
 | 2066 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | matched | src/fun_00164b90.c |
-| 2067 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | todo |  |
+| 2067 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | matched | src/fun_00165a20.c |
 | 2068 | 0x176690 | FUN_00176690 | 208 | rest | calls5 | 00155ca0 001770d0 00178560 0017a590 0017a650 | todo |  |
 | 2069 | 0x177f70 | FUN_00177f70 | 208 | rest | calls6,rodata3 | task_create 00163d40 001769b0 00176ab0 00177750 00198380 | todo |  |
 | 2070 | 0x1788c0 | FUN_001788c0 | 208 | rest | calls2,fpu | 00178670 00178730 | todo |  |
