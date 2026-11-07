@@ -160,7 +160,8 @@ segments:
       - [0x3E9B0, c, fun_0013e8b0]   # game
       - [0x3EAA0, asm, game_13e9a0]   # game
       - [0x3EE10, c, fun_0013ed10]   # game
-      - [0x3EEB0, asm, game_13edb0]   # game
+      - [0x3EEB0, c, fun_0013edb0]   # game
+      - [0x3EF70, asm, game_13ee70]   # game
       - [0x3F550, c, fun_0013f450]   # game
       - [0x3F700, c, fun_0013f600]   # game
       - [0x3F780, c, fun_0013f680]   # game
