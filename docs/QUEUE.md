@@ -1953,7 +1953,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1941 | 0x312820 | FUN_00312820 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00312820.c |
 | 1942 | 0x31eeb0 | FUN_0031eeb0 | 176 | rest | calls3 | 0031ea70 0031ea90 0031eb30 | matched | src/fun_0031eeb0.c |
 | 1943 | 0x31fd50 | FUN_0031fd50 | 176 | rest | calls3,fpu | math_fabsf 0018a040 0031fb80 | matched | src/fun_0031fd50.c |
-| 1944 | 0x3211f0 | FUN_003211f0 | 176 | rest | calls4 | 0014bc30 0018ea60 00321410 003215d0 | todo |  |
+| 1944 | 0x3211f0 | FUN_003211f0 | 176 | rest | calls4 | 0014bc30 0018ea60 00321410 003215d0 | matched | src/fun_003211f0.c |
 | 1945 | 0x321890 | FUN_00321890 | 176 | rest | calls1 | 00161010 | todo |  |
 | 1946 | 0x323540 | FUN_00323540 | 176 | rest | calls3 | 00321f90 00321fe0 00323780 | todo |  |
 | 1947 | 0x3236d0 | FUN_003236d0 | 176 | rest | calls2 | 00322b00 00322b40 | todo |  |
