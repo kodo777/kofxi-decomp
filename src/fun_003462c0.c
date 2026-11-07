@@ -1,0 +1,35 @@
+#include "symbols.h"
+
+extern int FUN_001a3420(int, int, int);
+extern void FUN_0014e3f0(int, int);
+extern int FUN_00221740(int);
+extern void FUN_00346460(void);
+extern void FUN_00346390(void);
+extern void FUN_002099d0(void (*)(void));
+
+/* FUN_003462c0 0x3462C0, 208 bytes */
+void FUN_003462c0(void)
+{
+    int r;
+    if (FUN_001a3420(3, 0, 0x2000)) {
+        FUN_0014e3f0(0x126, 0);
+        r = FUN_00221a58(g_3d40a8);
+        switch (r) {
+        case 0:
+        case 7:
+        case 8:
+            FUN_00346460();
+            break;
+        case 6:
+            FUN_003463d0();
+            break;
+        default:
+            if (!FUN_00221740(g_3d40a8)) {
+                FUN_003463d0();
+            } else {
+                FUN_002099d0(FUN_00346390);
+            }
+            break;
+        }
+    }
+}
