@@ -10298,6 +10298,7 @@ s_3dd6d8 = 0x3DD6D8;
 g_ctype_tbl = 0x3DD6E8;
 s_3de688 = 0x3DE688;
 s_3de8f0 = 0x3DE8F0;
+s_3de910 = 0x3DE910;
 s_3def10 = 0x3DEF10;
 s_3def18 = 0x3DEF18;
 s_3def48 = 0x3DEF48;
