@@ -1910,7 +1910,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1898 | 0x168d60 | FUN_00168d60 | 176 | rest | calls2 | 0018ad40 0018de30 | matched | src/fun_00168d60.c |
 | 1899 | 0x16be50 | FUN_0016be50 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016be50.c |
 | 1900 | 0x16c080 | FUN_0016c080 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c080.c |
-| 1901 | 0x16c2b0 | FUN_0016c2b0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1901 | 0x16c2b0 | FUN_0016c2b0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c2b0.c |
 | 1902 | 0x16c4e0 | FUN_0016c4e0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1903 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1904 | 0x16f320 | FUN_0016f320 | 176 | rest | calls3 | 00141b90 0016b500 0017ec50 | todo |  |
