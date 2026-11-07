@@ -2043,7 +2043,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2031 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | matched | src/fun_00336520.c |
 | 2032 | 0x3367c0 | FUN_003367c0 | 192 | rest | calls1 | 0014e3f0 | matched | src/fun_003367c0.c |
 | 2033 | 0x336d50 | FUN_00336d50 | 192 | rest | calls9,rodata1 | 00127120 001272d8 001a3db0 heap_allocFirstFit64 pool_freeBlo | matched | src/fun_00336d50.c |
-| 2034 | 0x33e0b0 | FUN_0033e0b0 | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | todo |  |
+| 2034 | 0x33e0b0 | FUN_0033e0b0 | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | matched | src/fun_0033e0b0.c |
 | 2035 | 0x343330 | FUN_00343330 | 192 | rest | calls17 | 00154700 task_initPool 00163c50 fx_initAll8 001738a0 00175eb | todo |  |
 | 2036 | 0x3441d0 | FUN_003441d0 | 192 | rest | calls9 | 0010caf0 0010cb50 task_initPool 00156350 001a4610 001a4910 0 | todo |  |
 | 2037 | 0x3448d0 | FUN_003448d0 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
