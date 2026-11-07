@@ -1893,7 +1893,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1881 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | matched | src/fun_00358140.c |
 | 1882 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change side_setReady | matched | src/fun_001394b0.c |
 | 1883 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013e440.c |
-| 1884 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | todo |  |
+| 1884 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | matched | src/fun_0013f9b0.c |
 | 1885 | 0x147f90 | FUN_00147f90 | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | todo |  |
 | 1886 | 0x148600 | FUN_00148600 | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | todo |  |
 | 1887 | 0x148d10 | FUN_00148d10 | 176 | rest | calls1 | 00143850 | todo |  |
