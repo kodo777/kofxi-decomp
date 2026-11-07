@@ -1900,7 +1900,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1888 | 0x1491e0 | FUN_001491e0 | 176 | rest | calls3 | 00142270 obj_clearFlagHandlers 0018a010 | parked | parked after batch 20261107-153414 / batch note: best 99.7 pct: only reg alloc differs, lo and t swapped between a2 and a0; tried decl orders, inline v, if-chain, case order |
 | 1889 | 0x14b190 | FUN_0014b190 | 176 | rest | calls1 | 0014b2f0 | matched | src/fun_0014b190.c |
 | 1890 | 0x14b240 | FUN_0014b240 | 176 | rest | calls2 | 0014af50 0014b2f0 | matched | src/fun_0014b240.c |
-| 1891 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
+| 1891 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | failed | best 85.9%: target keeps const 1 in a1 and adds after (u8)(v*2) (likely inlined helper with base arg); ours folds it. Tried plain expr, uchar/int local 'one', static inline mk/clamp helpers, ternary clamp. |
 | 1892 | 0x14dea0 | FUN_0014dea0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
 | 1893 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | todo |  |
 | 1894 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | todo |  |
