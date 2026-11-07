@@ -1,0 +1,17 @@
+#include "symbols.h"
+extern float rand_unitFloat(void);
+extern int FUN_00143850(char *p, unsigned short v);
+
+int FUN_00148600(unsigned short *a, unsigned char *b) {
+    unsigned short s0 = a[0];
+    unsigned short s1 = a[1];
+    unsigned short s3 = a[2];
+    if (b[0x438] & 2) {
+        int s2 = s1;
+        *(unsigned short *)(b + 0x402) = s2 + (int)((float)(s3 - s2) * rand_unitFloat());
+    }
+    if (*(unsigned short *)(b + 0x400) >= *(unsigned short *)(b + 0x402)) {
+        FUN_00143850((char *)b, s0);
+    }
+    return 3;
+}
