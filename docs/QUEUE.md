@@ -2098,7 +2098,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2086 | 0x20b8e0 | FUN_0020b8e0 | 208 | rest | calls1 | 0020b020 | matched | src/fun_0020b8e0.c |
 | 2087 | 0x20df80 | FUN_0020df80 | 208 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020df80.c |
 | 2088 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | matched | src/fun_0020e370.c |
-| 2089 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | todo |  |
+| 2089 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | matched | src/fun_002fee10.c |
 | 2090 | 0x307b90 | FUN_00307b90 | 208 | rest | calls2 | 00103a48 00103cc0 | todo |  |
 | 2091 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | todo |  |
 | 2092 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | todo |  |
