@@ -551,6 +551,9 @@ extern int g_1d33ba0;                /* 0x1D33BA0 */
 typedef struct N308a20 { int pad0; struct N308a20 *next; struct { char pad[0xc]; int idx; char data[1]; } *obj; } N308a20;
 extern N308a20 *g_1d347b4;           /* 0x1D347B4 */
 extern unsigned char g_9bdb5a[]; /* 0x9BDB5A = g_sides+0xA, 0x248 stride */
+extern short g_9bda78;           /* 0x9BDA78 */
+extern short g_9bda7a;           /* 0x9BDA7A */
+extern unsigned char g_9bdb10;   /* 0x9BDB10 */
 extern unsigned char g_9cb258[]; /* 0x9CB258, 9-byte stride */
 extern unsigned int  g_9e9478;   /* 0x9E9478 */
 extern short g_366408[]; /* 0x366408 */
