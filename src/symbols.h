@@ -470,6 +470,9 @@ extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
 extern signed char    g_9bb600[];     /* 0x9BB600 */
 extern void (*g_flagHandlers[32])(void *, int); /* 0x366240 */
 extern void (*g_flagClearHandlers[32])(void *, int); /* 0x366340 */
+extern unsigned char g_92f360; /* 0x92F360 = g_settings+8 */
+extern void FUN_001756a0();
+extern void FUN_001756b0();
 extern unsigned char g_92f35e; /* 0x92F35E = g_settings+6 */
 extern short g_9bda18;
 extern unsigned char g_9e9490; /* 0x9E9490 */
