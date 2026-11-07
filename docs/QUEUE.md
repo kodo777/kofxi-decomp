@@ -2050,7 +2050,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2038 | 0x346040 | FUN_00346040 | 192 | rest | calls6 | 002099d0 002245e8 00224c60 00345d70 00346040 00346c60 | matched | src/fun_00346040.c |
 | 2039 | 0x348020 | FUN_00348020 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | matched | src/fun_00348020.c |
 | 2040 | 0x348590 | FUN_00348590 | 192 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | matched | src/fun_00348590.c |
-| 2041 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 00347260 | failed | best 90.9%: same size; only schedule differs: ours loads g_1dedd80 earlier (before index math) and lui order of g_1dedd90/g_3d4068 swapped in first call. Tried char* arithmetic, Ent28 array, buf[]/struct, statement order swaps. FUN_00129f70 decl in symbols.h changed to unprototyped (4 args here) |
+| 2041 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 00347260 | parked | parked after batch 20261108-013500 / batch note: best 90.9%: same size; only schedule differs: ours loads g_1dedd80 earlier (before index math) and lui order of g_1dedd90/g_3d4068 swapped in first call. Tried char* arithmetic, Ent28 array, buf[]/struct, statement order swaps. FUN_00129f70 decl in symbols.h changed to unprototyped (4 args here) |
 | 2042 | 0x34a710 | FUN_0034a710 | 192 | rest | calls1 | 003429b0 | todo |  |
 | 2043 | 0x34b170 | FUN_0034b170 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
 | 2044 | 0x3506e0 | FUN_003506e0 | 192 | rest | calls6,rodata1 | 0010f948 001272d8 00156350 002099d0 0020fe58 00347260 | todo |  |
