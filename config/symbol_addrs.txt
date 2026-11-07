@@ -10843,6 +10843,7 @@ g_9bd52c = 0x9BD52C;
 g_9bd538 = 0x9BD538;
 g_9bd540 = 0x9BD540;
 g_9bd560 = 0x9BD560;
+g_9bd570 = 0x9BD570;
 g_9bd580 = 0x9BD580;
 g_9bd588 = 0x9BD588;
 g_9bd590 = 0x9BD590;
