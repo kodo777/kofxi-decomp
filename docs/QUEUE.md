@@ -2121,7 +2121,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2109 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | parked | parked after batch 20261108-063500 / batch note: best 97.0%: logic matches (u16->float via (unsigned) cast); target copies a0->a2, a1->t1 (param copies, arg lhu order a0,a1,a2) while ours keeps a0/a1 and reorders lhu a2/a1. Tried local ptr copies, locals for x/y, static inline helper, ushort* indexing. |
 | 2110 | 0x143aa0 | FUN_00143aa0 | 224 | rest | calls1,fpu | 00142520 | parked | parked after batch 20261108-063500 / batch note: best 97.2%: param register copies differ (target copies a0->t0,a1->t2, ours a0->a4 only, 4 bytes short); callee proto with short/ushort args and float arg passed directly gave 97.2%; register/local copies, inline helper, struct types did not help |
 | 2111 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bb50.c |
-| 2112 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2112 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | failed | best 83.3%: u8 rand index (5.0f*FUN_0019f230 cast u8, clamp>=5->0, switch 2/1/0) ; target keeps clamped idx in a0 vs ours v1 (register alloc); tried if-chain (range-folded), switch, local copies |
 | 2113 | 0x152e00 | FUN_00152e00 | 224 | rest | calls1,fpu | 00152ae0 | todo |  |
 | 2114 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | todo |  |
 | 2115 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | todo |  |
