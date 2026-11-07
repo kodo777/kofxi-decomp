@@ -1990,7 +1990,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1978 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e280.c |
 | 1979 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | parked | parked after batch 20261107-203500 / batch note: best 98.6%: only diff is null-path epilogue (target beqzl s0 with ld ra in delay slot returning s0; ours beqzl with daddu v0,zero,zero). Tried return 0/(int)o/shared ret var, c==21 ordering (fixed), local decl order. |
 | 1980 | 0x13edb0 | FUN_0013edb0 | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
-| 1981 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | todo |  |
+| 1981 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | failed | best 97.5%: load order of a[0]/a[2]/a[1] (target 0,4,2) and missing 'move a0,v0' after FUN_00142270 call; tried hoisting locals, temp for call result, int/ushort types |
 | 1982 | 0x1486d0 | FUN_001486d0 | 192 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 1983 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | todo |  |
 | 1984 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | todo |  |
