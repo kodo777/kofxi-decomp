@@ -128,7 +128,7 @@ segments:
       - [0x3D1C0, c, fun_0013d0c0]   # game
       - [0x3D250, asm, game_13d150]   # game
       - [0x3D3D0, c, fun_0013d2d0]   # game
-      - [0x3D460, asm, game_13d360]   # game
+      - [0x3D460, c, fun_0013d360]   # game
       - [0x3D520, c, fun_0013d420]   # game
       - [0x3D5C0, c, fun_0013d4c0]   # game
       - [0x3D610, c, fun_0013d510]   # game
