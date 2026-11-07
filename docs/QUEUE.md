@@ -1970,7 +1970,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343460.c |
 | 1959 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343580.c |
 | 1960 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343630.c |
-| 1961 | 0x344720 | FUN_00344720 | 176 | rest | calls4 | 0020a360 0020db00 0020dda0 0020dee0 | todo |  |
+| 1961 | 0x344720 | FUN_00344720 | 176 | rest | calls4 | 0020a360 0020db00 0020dda0 0020dee0 | failed | best 90.7%: only delay-slot scheduling of addiu a2,s2,0x40 vs jal in last call differs; tried masking order, temps, return, b+=16 |
 | 1962 | 0x346490 | FUN_00346490 | 176 | rest | calls5 | 00156350 002099d0 00221740 00221a58 00224050 | todo |  |
 | 1963 | 0x3466f0 | FUN_003466f0 | 176 | rest | calls5 | 0014e3f0 00156350 001a3420 002099d0 0020f2a8 | todo |  |
 | 1964 | 0x346a70 | FUN_00346a70 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
