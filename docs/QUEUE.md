@@ -2118,7 +2118,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2106 | 0x34e010 | FUN_0034e010 | 208 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | matched | src/fun_0034e010.c |
 | 2107 | 0x34e1e0 | FUN_0034e1e0 | 208 | rest | calls1,rodata3 | 0020e230 | matched | src/fun_0034e1e0.c |
 | 2108 | 0x351bb0 | FUN_00351bb0 | 208 | rest | calls5 | 001272d8 00128ee0 002099d0 002eda40 00346c60 | matched | src/fun_00351bb0.c |
-| 2109 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | failed | best 97.0%: logic matches (u16->float via (unsigned) cast); target copies a0->a2, a1->t1 (param copies, arg lhu order a0,a1,a2) while ours keeps a0/a1 and reorders lhu a2/a1. Tried local ptr copies, locals for x/y, static inline helper, ushort* indexing. |
+| 2109 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | parked | parked after batch 20261108-063500 / batch note: best 97.0%: logic matches (u16->float via (unsigned) cast); target copies a0->a2, a1->t1 (param copies, arg lhu order a0,a1,a2) while ours keeps a0/a1 and reorders lhu a2/a1. Tried local ptr copies, locals for x/y, static inline helper, ushort* indexing. |
 | 2110 | 0x143aa0 | FUN_00143aa0 | 224 | rest | calls1,fpu | 00142520 | todo |  |
 | 2111 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | todo |  |
 | 2112 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | todo |  |
