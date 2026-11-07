@@ -1,0 +1,23 @@
+#include "symbols.h"
+#include "challenge.h"
+
+extern int FUN_003114d0(void);
+
+/* FUN_00354ed0 0x354ED0, 176 bytes */
+int FUN_00354ed0(void)
+{
+    unsigned char i = g_9e9720;
+    g_sides[i].i3c = 224;
+    g_sides[i].i38 = 560;
+    if (g_1d4d918 & 0x80) {
+        if (i == FUN_003114d0()) {
+            g_challenge.h32 = 0x40;
+            return 1;
+        }
+        return 2;
+    }
+    if (g_1d4d918 & 0x40000) {
+        return 2;
+    }
+    return 0;
+}
