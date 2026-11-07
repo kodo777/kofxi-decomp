@@ -1875,7 +1875,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1863 | 0x31ea90 | FUN_0031ea90 | 160 | rest | calls2 | 00102810 0010cee0 | parked | parked after batch 20261105-064500 (opus retry interrupted by usage limit; below the 95% escalation threshold) / batch note: best 94.3%: sq zero via 'typedef int Q __attribute__((mode(TI)))' works; remaining diff is scheduling of lui a3/lui v0/addiu a1 (g_1da2ab0 addiu emitted early vs after lw g_1da2a90). Tried local temps, operand order, store order. |
 | 1864 | 0x322b60 | FUN_00322b60 | 160 | rest | calls2,fpu | 00322b00 00322b40 | matched | src/fun_00322b60.c |
 | 1865 | 0x323780 | FUN_00323780 | 160 | rest | calls1 | 00322b40 | matched | src/fun_00323780.c |
-| 1866 | 0x328d00 | FUN_00328d00 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
+| 1866 | 0x328d00 | FUN_00328d00 | 160 | rest | calls3 | scene_change 00176930 side_setReady | matched | src/fun_00328d00.c |
 | 1867 | 0x329270 | FUN_00329270 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
 | 1868 | 0x3294c0 | FUN_003294c0 | 160 | rest | calls3 | scene_change 00176930 side_setReady | todo |  |
 | 1869 | 0x32ff70 | FUN_0032ff70 | 160 | rest | calls1,rodata1 | task_create | todo |  |
