@@ -2074,7 +2074,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2062 | 0x15c6f0 | FUN_0015c6f0 | 208 | rest | calls3 | 0015f0a0 00164a20 00164b80 | matched | src/fun_0015c6f0.c |
 | 2063 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | matched | src/fun_0015d980.c |
 | 2064 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | parked | parked after batch 20261108-013500 / batch note: best 95.1%: only prologue move order/temp regs differ (target move s1,a0 first, lh/sh use a3; ours move s0,a1 first, a2). Tried: temp for mask, volatile a, if/else form |
-| 2065 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | todo |  |
+| 2065 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | matched | src/fun_001618e0.c |
 | 2066 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | todo |  |
 | 2067 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | todo |  |
 | 2068 | 0x176690 | FUN_00176690 | 208 | rest | calls5 | 00155ca0 001770d0 00178560 0017a590 0017a650 | todo |  |
