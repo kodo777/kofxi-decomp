@@ -2107,7 +2107,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2095 | 0x330220 | FUN_00330220 | 208 | rest | calls3 | 00155ca0 003300b0 00330180 | matched | src/fun_00330220.c |
 | 2096 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | parked | parked after batch 20261108-063500 / batch note: best 97.1%: target recomputes (c-32) before the /16 and swaps v1/a0 for the 16/3 stack args; ours CSEs it. Also tried (opus retry): c=*s-32 local (91%, unhoists y-16), reloading *s in two u/v exprs, static inline helper with c param (all 97.1%). Likely permuter/regalloc case |
 | 2097 | 0x33e330 | FUN_0033e330 | 208 | rest | calls1,rodata1 | task_create | matched | src/fun_0033e330.c |
-| 2098 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | todo |  |
+| 2098 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | failed | best 86.7%: target keeps D_0105E880 base in a0 and adds 0x500000/0x100000 via 'at' (lui at; addu); ours allocates v1/v0 for the base/constant. Tried ptr math, int literal, int/unsigned locals, chained assignment |
 | 2099 | 0x341720 | FUN_00341720 | 208 | rest | calls2,rodata5 | 001297c8 001a3f30 | todo |  |
 | 2100 | 0x345970 | D_345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 task_s | todo |  |
 | 2101 | 0x345f70 | FUN_00345f70 | 208 | rest | calls5,rodata1 | 002099d0 00221660 00345d70 00345df0 00346c60 | todo |  |
