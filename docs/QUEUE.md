@@ -1912,7 +1912,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1900 | 0x16c080 | FUN_0016c080 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c080.c |
 | 1901 | 0x16c2b0 | FUN_0016c2b0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c2b0.c |
 | 1902 | 0x16c4e0 | FUN_0016c4e0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c4e0.c |
-| 1903 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1903 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016cbd0.c |
 | 1904 | 0x16f320 | FUN_0016f320 | 176 | rest | calls3 | 00141b90 0016b500 0017ec50 | todo |  |
 | 1905 | 0x1705a0 | FUN_001705a0 | 176 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
 | 1906 | 0x171b30 | FUN_00171b30 | 176 | rest | calls1,rodata1 | 001717c0 | todo |  |
