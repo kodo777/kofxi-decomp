@@ -531,7 +531,7 @@ segments:
       - [0x602C0, c, fun_001601c0]   # game
       - [0x60850, c, fun_00160750]   # game
       - [0x60890, c, fun_00160790]   # game
-      - [0x60D20, asm, game_160c20]   # game
+      - [0x60D20, c, fun_00160c20]   # game
       - [0x60DD0, c, fun_00160cd0]   # game
       - [0x60E50, c, fun_00160d50]   # game
       - [0x60ED0, c, fun_00160dd0]   # game
