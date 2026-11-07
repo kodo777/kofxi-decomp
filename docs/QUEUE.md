@@ -1890,7 +1890,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1878 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00353c40.c |
 | 1879 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors 00352210 | parked | parked after batch 20261107-153414 / batch note: best 93.3%: target uses branch-likely (beqzl/bnezl with move v0,zero in delay slot) for both early returns; ours emits bnez+nop+b for the g_1dfbed8==0 return. Tried single-exit, ret var, // chain, nested/early-return forms |
 | 1880 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00357f90.c |
-| 1881 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | todo |  |
+| 1881 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | matched | src/fun_00358140.c |
 | 1882 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change side_setReady | todo |  |
 | 1883 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 1884 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | todo |  |
