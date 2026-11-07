@@ -1995,7 +1995,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1983 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | parked | parked after batch 20261107-203500 / batch note: best 98.6%: only bounds check differs (target slt v0 + bnezl with li -1 in delay slot; ours slt at/bnez). Tried early return, ret init -1/0, if/else, base ptr before/after compare, idx<=count |
 | 1984 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | matched | src/fun_00153870.c |
 | 1985 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | matched | src/fun_00156280.c |
-| 1986 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | todo |  |
+| 1986 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | matched | src/fun_0015e9e0.c |
 | 1987 | 0x166d60 | FUN_00166d60 | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | todo |  |
 | 1988 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | todo |  |
 | 1989 | 0x16a310 | FUN_0016a310 | 192 | rest | calls1 | 00173330 | todo |  |
