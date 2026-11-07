@@ -2126,7 +2126,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2114 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | parked | parked after batch 20261108-063500 / batch note: best 96.0%: only addiu a0,v0,2 (base=tbl+1) is scheduled before lhu in ours vs after in target (v0/v1 regs differ); tried base local, int n, p+2, ptr arithmetic, if-inverted forms |
 | 2115 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | parked | parked after batch 20261108-063500 / batch note: best 95.7%: instructions identical, only register allocation differs (target keeps n/i/p0/&buf in t1/t3/t0/t2, ours in a0/a1/v1/a7); tried decl order, post-incr, hoisted locals |
 | 2116 | 0x1548d0 | FUN_001548d0 | 224 | rest | calls3 | 001307e0 0019fdd0 001a0430 | parked | parked after batch 20261108-063500 / batch note: best 86.5%: store pairing/scheduling; target hoists li 0xff and move a0/a1 (call args) among the 9bd9f0/9bd9e0 stores, ours schedules them after. Swapped pair order (each pair source-order reversed vs m2c), tried reordering f0/e0/92f350; no lever found for li hoist |
-| 2117 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | todo |  |
+| 2117 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | matched | src/fun_00164aa0.c |
 | 2118 | 0x168e60 | FUN_00168e60 | 224 | rest | calls8 | 00168f40 001690a0 00169210 001692f0 00169440 00169590 001696 | todo |  |
 | 2119 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
 | 2120 | 0x170150 | FUN_00170150 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
