@@ -1966,7 +1966,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1954 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | matched | src/fun_0033cfc0.c |
 | 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | matched | src/fun_0033df10.c |
 | 1956 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | failed | best 99.7%: only addu operand order differs at 0x341878+ (target v0,v0,a1 i.e. (g_1dde900*192)+ptr with ptr loaded first; ours a1,v0). Uses __int128 stores for sq, q=g_1ddea48; q+=g_1dde900*192. Tried ptr+idx, idx+ptr, cast-array index, int+ptr |
-| 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | failed | best 97.3%: target does move s0,a1 (raw) then andi a1,s0,0xff after the first beqz; ours folds to andi s0,a1,0xff (one insn short). Tried u8/int param, r/b local order, int r vs u8 r, all-u8 r/b (r=a;b=r), using param a directly as b |
+| 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261107-203500 / batch note: best 97.3%: target does move s0,a1 (raw) then andi a1,s0,0xff after the first beqz; ours folds to andi s0,a1,0xff (one insn short). Tried u8/int param, r/b local order, int r vs u8 r, all-u8 r/b (r=a;b=r), using param a directly as b |
 | 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
 | 1959 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
 | 1960 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
