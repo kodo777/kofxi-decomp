@@ -2021,7 +2021,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2009 | 0x195a70 | FUN_00195a70 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195a70.c |
 | 2010 | 0x195b30 | FUN_00195b30 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195b30.c |
 | 2011 | 0x195d70 | FUN_00195d70 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195d70.c |
-| 2012 | 0x195f40 | FUN_00195f40 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2012 | 0x195f40 | FUN_00195f40 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195f40.c |
 | 2013 | 0x196000 | FUN_00196000 | 192 | rest | calls1 | 00164b90 | todo |  |
 | 2014 | 0x196240 | FUN_00196240 | 192 | rest | calls1 | 00164b90 | todo |  |
 | 2015 | 0x198140 | FUN_00198140 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | todo |  |
