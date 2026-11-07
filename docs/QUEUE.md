@@ -2017,7 +2017,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2005 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00193970.c |
 | 2006 | 0x193c50 | FUN_00193c50 | 192 | rest | calls5 | gfx_setFadeColors 00322b60 003236d0 00323890 00323b40 | matched | src/fun_00193c50.c |
 | 2007 | 0x195550 | FUN_00195550 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195550.c |
-| 2008 | 0x195610 | FUN_00195610 | 192 | rest | calls1 | 00164b90 | todo |  |
+| 2008 | 0x195610 | FUN_00195610 | 192 | rest | calls1 | 00164b90 | matched | src/fun_00195610.c |
 | 2009 | 0x195a70 | FUN_00195a70 | 192 | rest | calls1 | 00164b90 | todo |  |
 | 2010 | 0x195b30 | FUN_00195b30 | 192 | rest | calls1 | 00164b90 | todo |  |
 | 2011 | 0x195d70 | FUN_00195d70 | 192 | rest | calls1 | 00164b90 | todo |  |
