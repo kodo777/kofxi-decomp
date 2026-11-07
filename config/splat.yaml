@@ -1883,7 +1883,7 @@ segments:
       - [0x21EFB0, c, fun_0031eeb0]   # game
       - [0x21F060, asm, game_31ef60]   # game
       - [0x21F400, c, fun_0031f300]   # game
-      - [0x21F490, asm, game_31f390]   # game
+      - [0x21F490, c, fun_0031f390]   # game
       - [0x21F560, c, fun_0031f460]   # game
       - [0x21F580, c, fun_0031f480]   # game
       - [0x21F5C0, asm, game_31f4c0]   # game
