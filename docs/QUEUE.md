@@ -1984,7 +1984,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1972 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | parked | parked after batch 20261107-203500 / batch note: best 99.4%: li a3,0xe0 vs addiu a0 lo(g_9bdb88) swapped (rows 8/9), rest identical (t0/a4 alias). Callee is FUN_003114d0(void) (no args; a0-a3 are just the store temps). Also tried: void-call with direct stores, inline static setSize helper, 2-D array indexing, byte-offset casts - all same swap. Candidate for permuter. |
 | 1973 | 0x354ed0 | FUN_00354ed0 | 176 | rest | calls1 | 003114d0 | matched | src/fun_00354ed0.c |
 | 1974 | 0x356e10 | FUN_00356e10 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | matched | src/fun_00356e10.c |
-| 1975 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | todo |  |
+| 1975 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | matched | src/fun_0013c1e0.c |
 | 1976 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | todo |  |
 | 1977 | 0x13d360 | FUN_0013d360 | 192 | rest | calls2 | 0013db70 00140580 | todo |  |
 | 1978 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | todo |  |
