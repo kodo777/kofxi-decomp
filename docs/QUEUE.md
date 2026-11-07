@@ -2047,7 +2047,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2035 | 0x343330 | FUN_00343330 | 192 | rest | calls17 | 00154700 task_initPool 00163c50 fx_initAll8 001738a0 00175eb | matched | src/fun_00343330.c |
 | 2036 | 0x3441d0 | FUN_003441d0 | 192 | rest | calls9 | 0010caf0 0010cb50 task_initPool 00156350 001a4610 001a4910 0 | matched | src/fun_003441d0.c |
 | 2037 | 0x3448d0 | FUN_003448d0 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | matched | src/fun_003448d0.c |
-| 2038 | 0x346040 | FUN_00346040 | 192 | rest | calls6 | 002099d0 002245e8 00224c60 00345d70 00346040 00346c60 | todo |  |
+| 2038 | 0x346040 | FUN_00346040 | 192 | rest | calls6 | 002099d0 002245e8 00224c60 00345d70 00346040 00346c60 | matched | src/fun_00346040.c |
 | 2039 | 0x348020 | FUN_00348020 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
 | 2040 | 0x348590 | FUN_00348590 | 192 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | todo |  |
 | 2041 | 0x348af0 | FUN_00348af0 | 192 | rest | calls4,rodata1 | 001272d8 00129f70 0020fe58 00347260 | todo |  |
