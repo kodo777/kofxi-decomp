@@ -2063,7 +2063,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2051 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | parked | parked after batch 20261108-013500 / batch note: best 71.5%: prologue/hoisted srl arg matches; the r==2/1/0 dispatch differs (target tests 2,1,0 in order with return 1 at tail and p->0x23c reloaded per branch; switch/if-chain/return-in-case variants tried, 65-71%) |
 | 2052 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | matched | src/fun_001419a0.c |
 | 2053 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | parked | parked after batch 20261108-013500 / batch note: best 97.6%: ours lacks one andi 0xffff on converted result (a0) and masks idx s1 in the branches instead of after the join; tried ushort/uint locals, casts, helper fn, array vs ptr store |
-| 2054 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | todo |  |
+| 2054 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |
 | 2055 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | todo |  |
 | 2056 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | todo |  |
 | 2057 | 0x14d830 | FUN_0014d830 | 208 | rest | calls1,fpu | 0019f230 | todo |  |
