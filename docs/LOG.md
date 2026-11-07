@@ -402,3 +402,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - Matched FUN_00195550 (0x195550, retry from 95.2%): the beql + daddiu flag set was a one-case switch with an `unsigned char` flag.
 - Matched FUN_001a1380 (0x1A1380): `(x & ~0x1FF) | c` on a u16 is a 9-bit bitfield write (`struct {u16 x:9; u16 y:7;}`); constants then sit in registers as in the target. Callee 0x1A77F0 is void(void).
 - Matched FUN_00356800 (0x356800, retry from 97.4%): the lui/lbu order of the step reload was aliasing again; `g_challenge.step` / `g_challenge.perSide[side]` (challenge.h) matched at once, while separate globals failed even with both volatile. Image MATCH, objdiff 99.2% (relocation names only).
+- Matched FUN_0032c110 (0x32C110, retry from 97.6%): direct `(unsigned short)floatExpr` cast plus an `unsigned int` local for the lhu-loaded multiplicand (no pre-mask); array index on `(u16 *)(s + 0x242)` fixed the addu order.
