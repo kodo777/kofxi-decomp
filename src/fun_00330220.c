@@ -1,0 +1,26 @@
+#include "symbols.h"
+
+extern void FUN_003300b0();
+extern int FUN_00330180();
+
+typedef struct { int pad[4]; char *p; } S330220;
+
+void FUN_00330220(S330220 *a)
+{
+    char *p = a->p;
+    switch (p[1]) {
+    case 0:
+        FUN_003300b0();
+        break;
+    case 1:
+        if (g_gameMode == 7) {
+            if (g_1dde818 >= 9) p[1]++;
+        } else {
+            if (g_1dde818 >= 3) p[1]++;
+        }
+        break;
+    case 2:
+        if (FUN_00330180(p)) FUN_00155ca0(a);
+        break;
+    }
+}
