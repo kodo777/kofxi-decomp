@@ -2137,7 +2137,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2125 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | matched | src/fun_00184cc0.c |
 | 2126 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | matched | src/fun_001869b0.c |
 | 2127 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | matched | src/fun_0018c1f0.c |
-| 2128 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | todo |  |
+| 2128 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | failed | best 90.7%: func_00191D00 (state machine 2/1/0). Target tests ==2, ==1, ==0 with beqzl to the state-0 block and 'b end' (ld ra in delay) fallthrough; ours emits bnezl to epilogue. Tried switch, if/else chain, != 2 nesting, goto l1, trailing else return. |
 | 2129 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | todo |  |
 | 2130 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | todo |  |
 | 2131 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | todo |  |

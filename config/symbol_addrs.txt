@@ -10341,6 +10341,7 @@ s_3de688 = 0x3DE688;
 s_3de6a0 = 0x3DE6A0;
 s_3de6c0 = 0x3DE6C0;
 s_3de6d8 = 0x3DE6D8;
+s_3de8c0 = 0x3DE8C0;
 s_3de8f0 = 0x3DE8F0;
 s_3de910 = 0x3DE910;
 s_3de920 = 0x3DE920;
