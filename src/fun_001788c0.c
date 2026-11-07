@@ -1,0 +1,11 @@
+#include "symbols.h"
+
+extern void FUN_00178730(char *p, char *q, float a, int e, float b, int f, float c, int g, int h, float *v, float d, float w);
+
+/* FUN_001788c0 0x1788C0, 208 bytes */
+void FUN_001788c0(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h)
+{
+    float buf[12];
+    FUN_00178670(buf);
+    FUN_00178730(p, q, a, e, b, f, c, g, h, buf, d, d);
+}

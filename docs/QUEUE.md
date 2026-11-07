@@ -2079,7 +2079,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2067 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | matched | src/fun_00165a20.c |
 | 2068 | 0x176690 | FUN_00176690 | 208 | rest | calls5 | 00155ca0 001770d0 00178560 0017a590 0017a650 | matched | src/fun_00176690.c |
 | 2069 | 0x177f70 | FUN_00177f70 | 208 | rest | calls6,rodata3 | task_create 00163d40 001769b0 00176ab0 00177750 00198380 | matched | src/fun_00177f70.c |
-| 2070 | 0x1788c0 | FUN_001788c0 | 208 | rest | calls2,fpu | 00178670 00178730 | todo |  |
+| 2070 | 0x1788c0 | FUN_001788c0 | 208 | rest | calls2,fpu | 00178670 00178730 | matched | src/fun_001788c0.c |
 | 2071 | 0x17a8f0 | FUN_0017a8f0 | 208 | rest | calls2,rodata1 | task_create 0019f590 | todo |  |
 | 2072 | 0x17b580 | FUN_0017b580 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
 | 2073 | 0x17bbd0 | FUN_0017bbd0 | 208 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
