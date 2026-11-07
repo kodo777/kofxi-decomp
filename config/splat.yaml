@@ -1905,6 +1905,7 @@ segments:
       - [0x228990, c, fun_00328890]   # game
       - [0x2289A0, c, fun_003288a0]   # game
       - [0x228A20, asm, game_328920]   # game
+      - [0x228B50, c, fun_00328a50]   # game
       - [0x228C00, c, fun_00328b00]   # game
       - [0x228C10, c, fun_00328b10]   # game
       - [0x228C30, c, fun_00328b30]   # game
