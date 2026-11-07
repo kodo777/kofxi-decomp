@@ -1903,7 +1903,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1891 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261107-153414 / batch note: best 85.9%: target keeps const 1 in a1 and adds after (u8)(v*2) (likely inlined helper with base arg); ours folds it. Tried plain expr, uchar/int local 'one', static inline mk/clamp helpers, ternary clamp. |
 | 1892 | 0x14dea0 | FUN_0014dea0 | 176 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261107-153414 / batch note: best 81.5%: target keeps const 10 in v1 and adds after clamp (same pattern as 0x14ddf0); ours folds it. Tried plain expr, int base local, static/inline mk helper (non-inline: 75%), add/clamp nested inlines |
 | 1893 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | parked | parked after batch 20261107-153414 / batch note: best 97.7%: head reg alloc (n/idx/tbl v1/a0/a1 vs a1/v1/a0), bnez vs bnezl+move v0,zero; retry tried unsigned short param, early return (86.2%, beqzl+b), *p++ form (79.8%); register-allocation candidate for permuter |
-| 1894 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | todo |  |
+| 1894 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | matched | src/fun_00153470.c |
 | 1895 | 0x158800 | FUN_00158800 | 176 | rest | calls1 | 00164aa0 | todo |  |
 | 1896 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | todo |  |
 | 1897 | 0x160c20 | FUN_00160c20 | 176 | rest | calls1 | 00161010 | todo |  |
