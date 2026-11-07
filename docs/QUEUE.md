@@ -1887,7 +1887,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1875 | 0x345a40 | FUN_00345a40 | 160 | rest | calls5 | 00156350 001a48c0 001a80e8 001a8108 task_setOrCreate | matched | src/fun_00345a40.c |
 | 1876 | 0x34a8a0 | FUN_0034a8a0 | 160 | rest | calls1 | 003429b0 | matched | src/fun_0034a8a0.c |
 | 1877 | 0x34f670 | FUN_0034f670 | 160 | rest | calls5,rodata1 | 0010f948 001272d8 002099d0 0020fe58 00347260 | matched | src/fun_0034f670.c |
-| 1878 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | todo |  |
+| 1878 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00353c40.c |
 | 1879 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors 00352210 | todo |  |
 | 1880 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | todo |  |
 | 1881 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | todo |  |
