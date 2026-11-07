@@ -2039,7 +2039,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2027 | 0x2fe270 | FUN_002fe270 | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe270.c |
 | 2028 | 0x306c90 | FUN_00306c90 | 192 | rest | calls2 | 00301ae0 003059e0 | matched | src/fun_00306c90.c |
 | 2029 | 0x30ba60 | FUN_0030ba60 | 192 | rest | calls1 | 0030b980 | matched | src/fun_0030ba60.c |
-| 2030 | 0x32be50 | FUN_0032be50 | 192 | rest | calls1,fpu | 0019f230 | failed | best 97.5%: u32->float->u32 matches; target masks value (andi a0) in both branches then index andi v1,s0 after; ours masks index early and drops value mask. Tried u16/u32 locals, inline helper, array vs ptr index, explicit &0xffff |
+| 2030 | 0x32be50 | FUN_0032be50 | 192 | rest | calls1,fpu | 0019f230 | todo | retry: best 97.5%: u32->float->u32 matches; target masks value (andi a0) in both branches then index andi v1,s0 after; ours masks index early and drops value mask. Tried u16/u32 locals, inline helper, array vs ptr index, explicit &0xffff |
 | 2031 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | todo |  |
 | 2032 | 0x3367c0 | FUN_003367c0 | 192 | rest | calls1 | 0014e3f0 | todo |  |
 | 2033 | 0x336d50 | FUN_00336d50 | 192 | rest | calls9,rodata1 | 00127120 001272d8 001a3db0 heap_allocFirstFit64 pool_freeBlo | todo |  |
