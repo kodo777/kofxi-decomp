@@ -2014,7 +2014,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2002 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | matched | src/fun_001774e0.c |
 | 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | matched | src/fun_0017b770.c |
 | 2004 | 0x18f1f0 | FUN_0018f1f0 | 192 | rest | calls2 | 0018d4f0 0018f420 | matched | src/fun_0018f1f0.c |
-| 2005 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | todo |  |
+| 2005 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00193970.c |
 | 2006 | 0x193c50 | FUN_00193c50 | 192 | rest | calls5 | gfx_setFadeColors 00322b60 003236d0 00323890 00323b40 | todo |  |
 | 2007 | 0x195550 | FUN_00195550 | 192 | rest | calls1 | 00164b90 | todo |  |
 | 2008 | 0x195610 | FUN_00195610 | 192 | rest | calls1 | 00164b90 | todo |  |
