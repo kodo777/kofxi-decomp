@@ -2005,7 +2005,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1993 | 0x16c130 | FUN_0016c130 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c130.c |
 | 1994 | 0x16c1f0 | FUN_0016c1f0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c1f0.c |
 | 1995 | 0x16c360 | FUN_0016c360 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c360.c |
-| 1996 | 0x16c420 | FUN_0016c420 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1996 | 0x16c420 | FUN_0016c420 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c420.c |
 | 1997 | 0x16c590 | FUN_0016c590 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1998 | 0x16c650 | FUN_0016c650 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1999 | 0x1755e0 | FUN_001755e0 | 192 | rest | calls2 | 001756a0 001756b0 | todo |  |
