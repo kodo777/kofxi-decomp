@@ -2012,7 +2012,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2000 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | parked | parked after batch 20261107-203500 / batch note: best ~85%: body matches except the b07 (0x92F35F) 3-way branch shape: target beql/beql/beqzl with delay-slot stores, ours bnel+b; tried if/else chain, switch, switch w/ returns, sequential ifs |
 | 2001 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | parked | parked after batch 20261107-203500 / batch note: best 97.5%: only the entry branch differs (target beqzl v1 to epilogue with ld ra in delay slot, ours beqz+nop); regs fixed via int idx=(short)call; tried early-return, while(1)/break, p local, cond flips |
 | 2002 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | matched | src/fun_001774e0.c |
-| 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
+| 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | matched | src/fun_0017b770.c |
 | 2004 | 0x18f1f0 | FUN_0018f1f0 | 192 | rest | calls2 | 0018d4f0 0018f420 | todo |  |
 | 2005 | 0x193970 | FUN_00193970 | 192 | rest | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | todo |  |
 | 2006 | 0x193c50 | FUN_00193c50 | 192 | rest | calls5 | gfx_setFadeColors 00322b60 003236d0 00323890 00323b40 | todo |  |
