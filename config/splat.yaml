@@ -1970,6 +1970,8 @@ segments:
       - [0x22FDD0, c, fun_0032fcd0]   # game
       - [0x22FE40, c, fun_0032fd40]   # game
       - [0x22FEC0, asm, game_32fdc0]   # game
+      - [0x230070, c, fun_0032ff70]   # game
+      - [0x230110, asm, game_330010]   # game
       - [0x230280, c, fun_00330180]   # game
       - [0x230320, asm, game_330220]   # game
       - [0x2303F0, c, fun_003302f0]   # game
