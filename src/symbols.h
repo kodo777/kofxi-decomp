@@ -87,6 +87,7 @@ extern int            g_1dde7e8;
 extern int            g_1dde7f8;
 extern int            g_1dde800;
 extern int            g_1dde808;
+extern int            g_1dde8c8;
 extern unsigned char  g_1dde818;
 extern unsigned char  g_1dde820;
 extern int            g_1dde7c0;
