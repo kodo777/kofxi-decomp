@@ -1939,12 +1939,12 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1927 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0020a120.c |
 | 1928 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | parked | permuter 2026-11-07: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 98.5%: only load order of g_1c0a490/g_1c0a498 in 2nd store differs (target loads ptr first, ours idx first); tried flat expr, swapped operand order, array index, local char* temps, struct array |
 | 1929 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c550.c |
-| 1930 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | failed | best 99.7%: only line 22 differs, addu v0,v0,a1 (idx*160 + base) vs ours addu v0,a1,v0; CW canonicalizes operand order. Tried base+idx, idx*160+base, int cast, array-of-char[160] indexing; g_1c0a490 declared int so uses cast to char* |
+| 1930 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | parked | permuter 2026-11-07: no score-0 candidate (best 15, base score as logged in summary.txt) / batch note: best 99.7%: only line 22 differs, addu v0,v0,a1 (idx*160 + base) vs ours addu v0,a1,v0; CW canonicalizes operand order. Tried base+idx, idx*160+base, int cast, array-of-char[160] indexing; g_1c0a490 declared int so uses cast to char* |
 | 1931 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | matched | src/fun_0020d950.c |
 | 1932 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | matched | src/fun_0020db80.c |
 | 1933 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | matched | src/fun_0020dcf0.c |
 | 1934 | 0x3003a0 | FUN_003003a0 | 176 | rest | calls5,rodata1 | 0011ed18 0011f028 002fe060 002fe0d0 002fe770 | matched | src/fun_003003a0.c |
-| 1935 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | failed | best 99.0%: addu operand order (v0,a1 vs a1,v0) and lui/lw order of g_9be688 vs g_1c0a490 in FUN_00102810 call; tried volatile casts, temp order, operand swap |
+| 1935 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | parked | permuter 2026-11-08: no score-0 candidate (best 20, base score as logged in summary.txt) / batch note: best 99.0%: addu operand order (v0,a1 vs a1,v0) and lui/lw order of g_9be688 vs g_1c0a490 in FUN_00102810 call; tried volatile casts, temp order, operand swap |
 | 1936 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 1937 | 0x302280 | FUN_00302280 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
 | 1938 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030d3f0.c |
