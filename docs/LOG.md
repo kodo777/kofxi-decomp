@@ -399,3 +399,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - Matched FUN_0019ca50 (0x19CA50): flag/clear helper calling side_getMemberM01 then charRes_get; needed an 8-byte struct-array view at p+0x100 (`[idx].v`) for the lhu index.
 - Matched FUN_0032cba0 (0x32CBA0): per-frame chunk step calling FUN_001a44b0 (decompress-style, returns <0 = need more); unnamed 0x4045D0 string logged, then pool_freeBlockCoalesce + FUN_00155ca0.
 - Matched FUN_00354ed0 (0x354ED0, retry from 99.4%): the li a3/addiu a0 swap was aliasing; `g_sides[i].i3c/i38` + `g_challenge.h32` (void callee) gave image MATCH at once (objdiff 99.3%, relocation names only). Sibling 0x354E20 (parked, same note) likely needs the same fix.
+- Matched FUN_00195550 (0x195550, retry from 95.2%): the beql + daddiu flag set was a one-case switch with an `unsigned char` flag.
