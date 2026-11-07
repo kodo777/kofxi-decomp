@@ -1897,7 +1897,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1885 | 0x147f90 | FUN_00147f90 | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | failed | best 99.4%: only reg alloc differs (flags word lw into a0 vs target v0; andi/srl temps swap). Tried local order, int*/char*/int return type, split masks, inline expr |
 | 1886 | 0x148600 | FUN_00148600 | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | matched | src/fun_00148600.c |
 | 1887 | 0x148d10 | FUN_00148d10 | 176 | rest | calls1 | 00143850 | matched | src/fun_00148d10.c |
-| 1888 | 0x1491e0 | FUN_001491e0 | 176 | rest | calls3 | 00142270 obj_clearFlagHandlers 0018a010 | todo |  |
+| 1888 | 0x1491e0 | FUN_001491e0 | 176 | rest | calls3 | 00142270 obj_clearFlagHandlers 0018a010 | failed | best 99.7 pct: only reg alloc differs, lo and t swapped between a2 and a0; tried decl orders, inline v, if-chain, case order |
 | 1889 | 0x14b190 | FUN_0014b190 | 176 | rest | calls1 | 0014b2f0 | todo |  |
 | 1890 | 0x14b240 | FUN_0014b240 | 176 | rest | calls2 | 0014af50 0014b2f0 | todo |  |
 | 1891 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | todo |  |
