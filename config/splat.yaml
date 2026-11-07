@@ -625,7 +625,7 @@ segments:
       - [0x68570, asm, game_168470]   # game
       - [0x68DE0, c, fun_00168ce0]   # game
       - [0x68E30, c, fun_00168d30]   # game
-      - [0x68E60, asm, game_168d60]   # game
+      - [0x68E60, c, fun_00168d60]   # game
       - [0x68F10, c, fun_00168e10]   # game
       - [0x68F60, asm, game_168e60]   # game
       - [0x69AA0, c, fun_001699a0]   # game
