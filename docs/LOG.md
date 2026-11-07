@@ -396,3 +396,4 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 - Matched FUN_0014b190 (0x14B190): six calls to FUN_0014b2f0(u8, i, u8) reading per-side bytes; needed the u8 prototype.
 - test-batch.sh runs with PERM_PARKED_H=0 and checks no worker is started and that parked_perm.py picks a parked row without touching the tree.
 - Trial of the parked tier (PARKED_H=0.01, test lock, 5 min): 7 parked rows at 36 s each; FUN_0018BA10 reached score 0. permport by hand ported it and a pending score-0 from the 11-05 queue run (FUN_00205410); both verified (make verify MATCH) and committed. The 6 rows that got only 36 s were removed from parked_tried.tsv so they get a full run; FUN_00203ba0's earlier outputs restored.
+- Matched FUN_0019ca50 (0x19CA50): flag/clear helper calling side_getMemberM01 then charRes_get; needed an 8-byte struct-array view at p+0x100 (`[idx].v`) for the lhu index.
