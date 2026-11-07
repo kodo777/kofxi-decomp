@@ -2028,7 +2028,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2016 | 0x198200 | FUN_00198200 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | matched | src/fun_00198200.c |
 | 2017 | 0x1982c0 | FUN_001982c0 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | matched | src/fun_001982c0.c |
 | 2018 | 0x19ec00 | FUN_0019ec00 | 192 | rest | calls1 | 0017c330 | matched | src/fun_0019ec00.c |
-| 2019 | 0x1a4270 | FUN_001a4270 | 192 | rest | calls2,rodata1 | 001297c8 00129e28 | todo |  |
+| 2019 | 0x1a4270 | FUN_001a4270 | 192 | rest | calls2,rodata1 | 001297c8 00129e28 | matched | src/fun_001a4270.c |
 | 2020 | 0x1a5130 | FUN_001a5130 | 192 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
 | 2021 | 0x20a010 | FUN_0020a010 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | todo |  |
 | 2022 | 0x20cc40 | FUN_0020cc40 | 192 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |

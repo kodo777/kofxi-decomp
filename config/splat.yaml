@@ -1455,6 +1455,7 @@ segments:
       - [0xA3EB0, c, fun_001a3db0]   # game
       - [0xA4030, c, fun_001a3f30]   # game
       - [0xA41D0, asm, game_1a40d0]   # game
+      - [0xA4370, c, fun_001a4270]   # game
       - [0xA4430, c, fun_001a4330]   # game
       - [0xA4470, c, fun_001a4370]   # game
       - [0xA44F0, asm, game_1a43f0]   # game
