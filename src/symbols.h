@@ -115,7 +115,7 @@ int FUN_00328240(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
 void FUN_0030d4f0(void);
-void FUN_00323890(int a, int b, int c);  /* 0x323890 */
+char *FUN_00323890(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (task_initPool) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;
