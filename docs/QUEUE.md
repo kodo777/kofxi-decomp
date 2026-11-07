@@ -1961,7 +1961,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1949 | 0x3290f0 | FUN_003290f0 | 176 | rest | calls4 | gfx_setFadeColors 00322b60 00323890 00323b40 | matched | src/fun_003290f0.c |
 | 1950 | 0x32bd60 | FUN_0032bd60 | 176 | rest | calls2,fpu | 0019f230 0032a850 | matched | src/fun_0032bd60.c |
 | 1951 | 0x32c3e0 | FUN_0032c3e0 | 176 | rest | calls3,fpu | 00322eb0 00323820 00323890 | matched | src/fun_0032c3e0.c |
-| 1952 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | todo |  |
+| 1952 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | matched | src/fun_0032cba0.c |
 | 1953 | 0x32fdc0 | FUN_0032fdc0 | 176 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
 | 1954 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | todo |  |
 | 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | todo |  |

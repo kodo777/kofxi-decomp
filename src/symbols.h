@@ -734,3 +734,4 @@ extern short g_1da42c0[];  /* 0x1DA42C0 */
 void FUN_0031ea70(void);
 void FUN_0031ea90(void);
 void FUN_0031eb30(short *p);
+extern char s_4045d0[];             /* 0x4045D0 */
