@@ -2072,7 +2072,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2060 | 0x14e180 | FUN_0014e180 | 208 | rest | calls5 | 00155ca0 001b9370 001ba088 001ba138 001bb010 | matched | src/fun_0014e180.c |
 | 2061 | 0x154800 | FUN_00154800 | 208 | rest | calls2 | 0019fdd0 001a0430 | parked | parked after batch 20261108-013500 / batch note: best 81.2%: scheduler interleaves the late d9f8/d9e8/d9d8/d9d0 byte stores into the early pairs (target keeps lui v1/v0 pairs in source order then d9 group after daa0); source reorders, volatile cast, groups tried (6 builds) |
 | 2062 | 0x15c6f0 | FUN_0015c6f0 | 208 | rest | calls3 | 0015f0a0 00164a20 00164b80 | matched | src/fun_0015c6f0.c |
-| 2063 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | todo |  |
+| 2063 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | matched | src/fun_0015d980.c |
 | 2064 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | todo |  |
 | 2065 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | todo |  |
 | 2066 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | todo |  |
