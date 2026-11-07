@@ -1978,7 +1978,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1966 | 0x347010 | FUN_00347010 | 176 | rest | calls5,rodata1 | 002099d0 0020f5b0 00345d70 00346c60 00346f20 | matched | src/fun_00347010.c |
 | 1967 | 0x34a0b0 | FUN_0034a0b0 | 176 | rest | calls1 | 001272d8 | matched | src/fun_0034a0b0.c |
 | 1968 | 0x34a4e0 | FUN_0034a4e0 | 176 | rest | calls1 | 003429b0 | matched | src/fun_0034a4e0.c |
-| 1969 | 0x34aec0 | FUN_0034aec0 | 176 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034af70 | todo |  |
+| 1969 | 0x34aec0 | FUN_0034aec0 | 176 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034af70 | matched | src/fun_0034aec0.c |
 | 1970 | 0x350af0 | FUN_00350af0 | 176 | rest | calls4,rodata3 | 0010f948 002099d0 002eda40 00346c60 | todo |  |
 | 1971 | 0x3540b0 | FUN_003540b0 | 176 | rest | calls5,rodata1 | task_create 00156380 00301fd0 0030d680 scene_MainMenu_E | todo |  |
 | 1972 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | todo |  |
