@@ -2102,7 +2102,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2090 | 0x307b90 | FUN_00307b90 | 208 | rest | calls2 | 00103a48 00103cc0 | matched | src/fun_00307b90.c |
 | 2091 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | parked | parked after batch 20261108-063500 / batch note: best 99.4%: assignment-in-condition 'if ((t = p[0x12C+i]) != 0)' with u8 t and src computed before the if-chain fixes the andi/v1 ordering; only a0/a1 swapped for the idx (lw 0xb0, sll) vs base (lw 0x140) temps. Tried: switch (80%), swapping addend order, float(*)[4] indexing - all identical a0/a1 swap. Next: separate idx temp declared before src, permuter |
 | 2092 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | matched | src/fun_0031f390.c |
-| 2093 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | failed | best 97.6%: target masks the converted value (andi a0) and re-masks idx s1 after it; ours masks idx first and drops value mask. Tried ushort/uint locals, temp v, array vs pointer index, cast on index, q ptr |
+| 2093 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | todo | retry: best 97.6%: target masks the converted value (andi a0) and re-masks idx s1 after it; ours masks idx first and drops value mask. Tried ushort/uint locals, temp v, array vs pointer index, cast on index, q ptr |
 | 2094 | 0x32d0a0 | FUN_0032d0a0 | 208 | rest | calls4 | 00197ff0 00198080 001982c0 0032c890 | todo |  |
 | 2095 | 0x330220 | FUN_00330220 | 208 | rest | calls3 | 00155ca0 003300b0 00330180 | todo |  |
 | 2096 | 0x335b20 | FUN_00335b20 | 208 | rest | calls1 | 00302ea0 | todo |  |
