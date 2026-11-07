@@ -2128,7 +2128,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2116 | 0x1548d0 | FUN_001548d0 | 224 | rest | calls3 | 001307e0 0019fdd0 001a0430 | parked | parked after batch 20261108-063500 / batch note: best 86.5%: store pairing/scheduling; target hoists li 0xff and move a0/a1 (call args) among the 9bd9f0/9bd9e0 stores, ours schedules them after. Swapped pair order (each pair source-order reversed vs m2c), tried reordering f0/e0/92f350; no lever found for li hoist |
 | 2117 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | matched | src/fun_00164aa0.c |
 | 2118 | 0x168e60 | FUN_00168e60 | 224 | rest | calls8 | 00168f40 001690a0 00169210 001692f0 00169440 00169590 001696 | matched | src/fun_00168e60.c |
-| 2119 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2119 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169210.c |
 | 2120 | 0x170150 | FUN_00170150 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
 | 2121 | 0x170890 | FUN_00170890 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
 | 2122 | 0x177e30 | FUN_00177e30 | 224 | rest | calls1 | 001a5270 | todo |  |
