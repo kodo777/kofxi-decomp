@@ -1478,3 +1478,4 @@
 0x31f610	cam_resetScroll	likely
 0x33adb0	practice_pickRandomStage	guess
 0x33ad30	practice_changeStage	guess
+0x404b90	s_404b90	-

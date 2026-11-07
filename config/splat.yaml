@@ -1991,7 +1991,8 @@ segments:
       - [0x236E50, asm, game_336d50]   # game
       - [0x236F10, c, fun_00336e10]   # game
       - [0x236F50, c, fun_00336e50]   # game
-      - [0x236FA0, asm, game_336ea0]   # game
+      - [0x236FA0, c, fun_00336ea0]   # game
+      - [0x237040, asm, game_336f40]   # game
       - [0x239B40, c, fun_00339a40]   # game
       - [0x239B90, asm, game_339a90]   # game
       - [0x239F90, c, fun_00339e90]   # game
