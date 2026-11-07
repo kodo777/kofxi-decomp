@@ -1808,7 +1808,7 @@ segments:
       - [0x222BE0, c, fun_00322ae0]   # game
       - [0x222C00, c, fun_00322b00]   # game
       - [0x222C40, c, fun_00322b40]   # game
-      - [0x222C60, asm, game_322b60]   # game
+      - [0x222C60, c, fun_00322b60]   # game
       - [0x222D00, c, fun_00322c00]   # game
       - [0x222F60, c, fun_00322e60]   # game
       - [0x222FB0, asm, game_322eb0]   # game

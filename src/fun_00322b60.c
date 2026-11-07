@@ -1,0 +1,22 @@
+#include "symbols.h"
+
+typedef struct { char b[20]; } Ent20;
+typedef struct { char b[16]; float f; int pad; } Ent24;
+extern Ent24 g_1dc9410[];
+extern void FUN_00322b00(Ent20 *p);
+extern void FUN_00322b40(Ent24 *p);
+
+/* FUN_00322b60 0x322B60, 160 bytes */
+void FUN_00322b60(void)
+{
+    int i;
+    float f = 1.0f;
+    for (i = 0; i < 256; i++) {
+        FUN_00322b00(&((Ent20 *)g_1dcc410)[i]);
+    }
+    for (i = 0; i < 512; i++) {
+        FUN_00322b40(&g_1dc9410[i]);
+        g_1dc9410[i].f = f;
+        f += 0.01f;
+    }
+}
