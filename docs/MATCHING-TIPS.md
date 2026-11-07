@@ -144,3 +144,6 @@ Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area 
 - **`addu v1,v1,s0` (scaled index first) vs `addu v1,s0,v1`**: raw `*(T*)(p + i*8 + off)` always put the base first; indexing an anonymous 8-byte struct array at `p+0x100` (`[idx].v`) gave the original operand order. Also keep `t = *(p+0xe0)` in a local so it feeds both the call arg and the store in the delay slot (FUN_0019ca50, 100%).
 - **`beql x,K,next` with `daddiu s0,zero,1` in the delay slot (branching to the very next insn) = a one-case `switch (x) { case K: r = 1; break; }` with an `unsigned char r`**; `if (x == K) r = 1;` gave `bne; nop; addiu` for every flag type, and int/long long r gave `addiu` (FUN_00195550, 95.2% -> 98.7% -> 100%).
 - **`x += -r` folds to `subu`; the target `negu a1,v0` + `addu` needs `r = -r;` as its own statement first** (FUN_0032cba0, 96% -> 100%): a fresh local `n = -r` still folded, reassigning `r` did not. Also put the `r < 0` branch first when the target does (bgezl to the else part).
+
+## Byte range check uses at instead of v0
+Write `((((a1 & 0xff) - 15) & 0xff) > 13)` (int param, `>` not `>=`); `>= 14`/`< 14` forms give `slti v0,v0,14` (FUN_00196170). Try for FUN_00195ca0 too.
