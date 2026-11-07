@@ -690,7 +690,7 @@ extern unsigned char g_9bda58[];  /* 0x9BDA58 */
 extern unsigned char g_9bdaa0;    /* 0x9BDAA0 */
 void FUN_0017c4c0(int a);         /* 0x17C4C0 */
 extern char s_3e68b8[], s_3e68c8[], s_3e68d8[];
-void FUN_0020dcf0(int a, int b, int c, int d, int e);  /* 0x20DCF0 */
+void FUN_0020dcf0(int a, int b, int c, int d, int e, unsigned short f);  /* 0x20DCF0 */
 void FUN_0011f028(int a, int b, char *c, int d, int e, int f);   /* 0x11F028 */
 void FUN_0011ed18(int a, int b, int *c);                         /* 0x11ED18 */
 void FUN_002fe270(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */

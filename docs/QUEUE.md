@@ -1942,7 +1942,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1930 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | failed | best 99.7%: only line 22 differs, addu v0,v0,a1 (idx*160 + base) vs ours addu v0,a1,v0; CW canonicalizes operand order. Tried base+idx, idx*160+base, int cast, array-of-char[160] indexing; g_1c0a490 declared int so uses cast to char* |
 | 1931 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | matched | src/fun_0020d950.c |
 | 1932 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | matched | src/fun_0020db80.c |
-| 1933 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | todo |  |
+| 1933 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | matched | src/fun_0020dcf0.c |
 | 1934 | 0x3003a0 | FUN_003003a0 | 176 | rest | calls5,rodata1 | 0011ed18 0011f028 002fe060 002fe0d0 002fe770 | todo |  |
 | 1935 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | todo |  |
 | 1936 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
