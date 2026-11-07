@@ -41,6 +41,8 @@ segments:
       - [0x2E9F0, c, fun_0012e8f0]   # game
       - [0x2EA20, c, fun_0012e920]   # game
       - [0x2EA30, asm, game_12e930]   # game
+      - [0x2ED30, c, fun_0012ec30]   # game
+      - [0x2EE00, asm, game_12ed00]   # game
       - [0x2EED0, c, fun_0012edd0]   # game
       - [0x2EF10, c, fun_0012ee10]   # game
       - [0x2EFF0, c, fun_0012eef0]   # game
@@ -2440,30 +2442,32 @@ segments:
       - [0x2D0DF0, .data, fun_00321ec0]
       - [0x2D0E20, data, data3]
       - [0x2D4800, rodatabin, rodata0]
+      - [0x2DC4C0, .rodata, fun_0012ec30]
+      - [0x2DC4E0, rodatabin, rodata1]
       - [0x2DC5A0, .rodata, scene_modesetup]
-      - [0x2DC5E0, rodatabin, rodata1]
+      - [0x2DC5E0, rodatabin, rodata2]
       - [0x2DCD40, .rodata, fun_0013f450]
-      - [0x2DCD60, rodatabin, rodata2]
+      - [0x2DCD60, rodatabin, rodata3]
       - [0x2DCDB0, .rodata, fun_0013f9b0]
-      - [0x2DCDD0, rodatabin, rodata3]
+      - [0x2DCDD0, rodatabin, rodata4]
       - [0x2DCE80, .rodata, fun_001438c0]
-      - [0x2DCEA0, rodatabin, rodata4]
+      - [0x2DCEA0, rodatabin, rodata5]
       - [0x2DD090, .rodata, chara_switch]
-      - [0x2DD0C0, rodatabin, rodata5]
+      - [0x2DD0C0, rodatabin, rodata6]
       - [0x2DD5F0, .rodata, fun_00171b30]
       - [0x2DD620, .rodata, fun_00171be0]
       - [0x2DD650, .rodata, fun_00171cb0]
-      - [0x2DD680, rodatabin, rodata6]
+      - [0x2DD680, rodatabin, rodata7]
       - [0x2DE820, .rodata, fun_00180ba0]
-      - [0x2DE860, rodatabin, rodata7]
+      - [0x2DE860, rodatabin, rodata8]
       - [0x2DF060, .rodata, fun_0019c400]
-      - [0x2DF080, rodatabin, rodata8]
+      - [0x2DF080, rodatabin, rodata9]
       - [0x2EFA80, .rodata, fun_0020a510]
-      - [0x2EFAA0, rodatabin, rodata9]
+      - [0x2EFAA0, rodatabin, rodata10]
       - [0x304EC0, .rodata, fun_00339ff0]
-      - [0x304EF0, rodatabin, rodata10]
+      - [0x304EF0, rodatabin, rodata11]
       - [0x3052E0, .rodata, fun_00347010]
-      - [0x305300, rodatabin, rodata11]
+      - [0x305300, rodatabin, rodata12]
   - name: tail
     type: bin
     start: 0x305800

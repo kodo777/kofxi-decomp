@@ -2058,7 +2058,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2046 | 0x352150 | FUN_00352150 | 192 | rest | calls5,rodata5 | 0010fec8 00114a18 00117510 0011cd60 0014ac80 | matched | src/fun_00352150.c |
 | 2047 | 0x356800 | FUN_00356800 | 192 | rest | calls1 | 003114d0 | matched | src/fun_00356800.c |
 | 2048 | 0x3575d0 | FUN_003575d0 | 192 | rest | calls1 | 003114d0 | matched | src/fun_003575d0.c |
-| 2049 | 0x12ec30 | FUN_0012ec30 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
+| 2049 | 0x12ec30 | FUN_0012ec30 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | matched | src/fun_0012ec30.c |
 | 2050 | 0x12ed00 | FUN_0012ed00 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | todo |  |
 | 2051 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | todo |  |
 | 2052 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | todo |  |
