@@ -2065,7 +2065,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2053 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | parked | parked after batch 20261108-013500 / batch note: best 97.6%: ours lacks one andi 0xffff on converted result (a0) and masks idx s1 in the branches instead of after the join; tried ushort/uint locals, casts, helper fn, array vs ptr store |
 | 2054 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |
 | 2055 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014ba80.c |
-| 2056 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | todo |  |
+| 2056 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | failed | best 96.1%: only register naming differs (ours v1/fv0/a1 vs target v0/fv1/in-place a0); tried u8 vs int param, offset var, int return, in-place cast |
 | 2057 | 0x14d830 | FUN_0014d830 | 208 | rest | calls1,fpu | 0019f230 | todo |  |
 | 2058 | 0x14dab0 | FUN_0014dab0 | 208 | rest | calls1 | 0014d580 | todo |  |
 | 2059 | 0x14db80 | FUN_0014db80 | 208 | rest | calls2 | 0014d2a0 0014d580 | todo |  |
