@@ -1981,7 +1981,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1969 | 0x34aec0 | FUN_0034aec0 | 176 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034af70 | matched | src/fun_0034aec0.c |
 | 1970 | 0x350af0 | FUN_00350af0 | 176 | rest | calls4,rodata3 | 0010f948 002099d0 002eda40 00346c60 | matched | src/fun_00350af0.c |
 | 1971 | 0x3540b0 | FUN_003540b0 | 176 | rest | calls5,rodata1 | task_create 00156380 00301fd0 0030d680 scene_MainMenu_E | matched | src/fun_003540b0.c |
-| 1972 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | todo | retry: best 99.4%: only li a3,0xe0 vs addiu a0 lo(g_9bdb88) scheduling order differs (rows 8/9); tried decl order of p/q, a/b constant locals, store order, 4-arg call prototype |
+| 1972 | 0x354e20 | FUN_00354e20 | 176 | rest | calls1 | 003114d0 | failed | best 99.4%: li a3,0xe0 vs addiu a0 lo(g_9bdb88) swapped (rows 8/9), rest identical (t0/a4 alias). Callee is FUN_003114d0(void) (no args; a0-a3 are just the store temps). Also tried: void-call with direct stores, inline static setSize helper, 2-D array indexing, byte-offset casts - all same swap. Candidate for permuter. |
 | 1973 | 0x354ed0 | FUN_00354ed0 | 176 | rest | calls1 | 003114d0 | todo |  |
 | 1974 | 0x356e10 | FUN_00356e10 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | todo |  |
 | 1975 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | todo |  |
