@@ -757,3 +757,5 @@ extern Tbl3630a0 g_tbl_3630a0;
 extern int FUN_00173330(int a, int b, int c);
 extern unsigned char g_9bdca0, g_9bdee8, g_35c2f0[];
 extern void FUN_0012e9c0(int, int, int, int, int);
+extern char s_3df5f0[];
+extern char s_3df610[];
