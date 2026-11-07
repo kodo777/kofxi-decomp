@@ -742,3 +742,6 @@ extern struct Ent34 g_9bef90[];  /* 0x9BEF90 */
 extern int g_92ef60, g_92ef68, g_92ef70;
 extern int g_92ef90[];
 extern char s_35e7c0[];
+typedef struct { short v[32]; } Tbl3630a0;
+extern Tbl3630a0 g_tbl_3630a0;
+extern int FUN_00173330(int a, int b, int c);
