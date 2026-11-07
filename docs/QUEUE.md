@@ -2135,7 +2135,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2123 | 0x178090 | FUN_00178090 | 224 | rest | calls2 | 001769b0 0019f300 | matched | src/fun_00178090.c |
 | 2124 | 0x17b9c0 | FUN_0017b9c0 | 224 | rest | calls6 | 0014e350 task_initPool scene_change 00178460 0017a400 0017a5 | matched | src/fun_0017b9c0.c |
 | 2125 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | matched | src/fun_00184cc0.c |
-| 2126 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | todo |  |
+| 2126 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | matched | src/fun_001869b0.c |
 | 2127 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | todo |  |
 | 2128 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | todo |  |
 | 2129 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | todo |  |
