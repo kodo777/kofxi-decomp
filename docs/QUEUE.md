@@ -1923,7 +1923,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1911 | 0x18b1f0 | FUN_0018b1f0 | 176 | rest | calls1 | 001421f0 | matched | src/fun_0018b1f0.c |
 | 1912 | 0x195bf0 | FUN_00195bf0 | 176 | rest | calls1 | 00164b90 | matched | src/fun_00195bf0.c |
 | 1913 | 0x195e30 | FUN_00195e30 | 176 | rest | calls1 | 00164b90 | matched | src/fun_00195e30.c |
-| 1914 | 0x1960c0 | FUN_001960c0 | 176 | rest | calls1 | 00164b90 | todo |  |
+| 1914 | 0x1960c0 | FUN_001960c0 | 176 | rest | calls1 | 00164b90 | matched | src/fun_001960c0.c |
 | 1915 | 0x196300 | FUN_00196300 | 176 | rest | calls1 | 00164b90 | todo |  |
 | 1916 | 0x19b810 | FUN_0019b810 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
 | 1917 | 0x19b8c0 | FUN_0019b8c0 | 176 | rest | calls2 | 0012e610 0031ef60 | todo |  |
