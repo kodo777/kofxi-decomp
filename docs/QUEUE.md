@@ -1958,7 +1958,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1946 | 0x323540 | FUN_00323540 | 176 | rest | calls3 | 00321f90 00321fe0 00323780 | matched | src/fun_00323540.c |
 | 1947 | 0x3236d0 | FUN_003236d0 | 176 | rest | calls2 | 00322b00 00322b40 | matched | src/fun_003236d0.c |
 | 1948 | 0x328a50 | FUN_00328a50 | 176 | rest | calls1 | 0014e3f0 | matched | src/fun_00328a50.c |
-| 1949 | 0x3290f0 | FUN_003290f0 | 176 | rest | calls4 | gfx_setFadeColors 00322b60 00323890 00323b40 | todo |  |
+| 1949 | 0x3290f0 | FUN_003290f0 | 176 | rest | calls4 | gfx_setFadeColors 00322b60 00323890 00323b40 | matched | src/fun_003290f0.c |
 | 1950 | 0x32bd60 | FUN_0032bd60 | 176 | rest | calls2,fpu | 0019f230 0032a850 | todo |  |
 | 1951 | 0x32c3e0 | FUN_0032c3e0 | 176 | rest | calls3,fpu | 00322eb0 00323820 00323890 | todo |  |
 | 1952 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | todo |  |

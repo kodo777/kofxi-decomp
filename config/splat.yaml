@@ -1919,6 +1919,7 @@ segments:
       - [0x228FB0, c, fun_00328eb0]   # game
       - [0x229010, c, fun_00328f10]   # game
       - [0x229050, asm, game_328f50]   # game
+      - [0x2291F0, c, fun_003290f0]   # game
       - [0x2292A0, c, fun_003291a0]   # game
       - [0x2292D0, c, scene_id307_f]   # game
       - [0x229370, c, fun_00329270]   # game
