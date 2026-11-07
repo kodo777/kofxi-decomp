@@ -736,3 +736,6 @@ void FUN_0031ea70(void);
 void FUN_0031ea90(void);
 void FUN_0031eb30(short *p);
 extern char s_4045d0[];             /* 0x4045D0 */
+struct Ent34 { char b[34]; };
+extern struct Ent34 g_9bece0[];  /* 0x9BECE0 */
+extern struct Ent34 g_9bef90[];  /* 0x9BEF90 */
