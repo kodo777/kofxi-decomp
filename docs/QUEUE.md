@@ -2002,7 +2002,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1990 | 0x16b440 | FUN_0016b440 | 192 | rest | calls4 | 00141b90 00189fe0 0018a010 0018d960 | parked | parked after batch 20261107-203500 / batch note: best 83.2%: target keeps obj+0x314 in s2 (set in first jal delay slot, used for lbu/sb 0x8b after calls); ours folds to 0x39f(s1). Tried plain/uchar ptr, volatile ptr, comma-expr in arg, struct ptr: all folded |
 | 1991 | 0x16bf00 | FUN_0016bf00 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016bf00.c |
 | 1992 | 0x16bfc0 | FUN_0016bfc0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016bfc0.c |
-| 1993 | 0x16c130 | FUN_0016c130 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
+| 1993 | 0x16c130 | FUN_0016c130 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c130.c |
 | 1994 | 0x16c1f0 | FUN_0016c1f0 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1995 | 0x16c360 | FUN_0016c360 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
 | 1996 | 0x16c420 | FUN_0016c420 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | todo |  |
