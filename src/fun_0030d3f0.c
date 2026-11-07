@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
 typedef struct Inner {
@@ -20,8 +19,8 @@ typedef struct Owner {
     Node *head;
 } Owner;
 
-extern void FUN_0030d380(void *, void *);
-extern void FUN_0030d3d0(void *, void *);
+extern void FUN_0030d380(void *, void *, int, unsigned int);
+extern void FUN_0030d3d0(void *, void *, int, unsigned int);
 
 void FUN_0030d3f0(Owner *o) {
     Node *n = o->head;
@@ -30,12 +29,16 @@ void FUN_0030d3f0(Owner *o) {
             if (n->cnt != -1) {
                 unsigned int c = n->cnt + 1;
                 Inner *i = n->inner;
+                unsigned int a3;
+                int a2;
                 n->cnt = c;
-                if (c >= i->unk24) {
-                    if (i->unk28 == 3) {
-                        FUN_0030d3d0(o, i->unk20);
+                a3 = i->unk24;
+                if (c >= a3) {
+                    a2 = i->unk28;
+                    if (a2 == 3) {
+                        FUN_0030d3d0(o, i->unk20, a2, a3);
                     } else {
-                        FUN_0030d380(o, i->unk20);
+                        FUN_0030d380(o, i->unk20, a2, a3);
                     }
                     n->cnt = -1;
                 }

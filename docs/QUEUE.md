@@ -1947,7 +1947,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1935 | 0x3012f0 | FUN_003012f0 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | failed | best 99.0%: addu operand order (v0,a1 vs a1,v0) and lui/lw order of g_9be688 vs g_1c0a490 in FUN_00102810 call; tried volatile casts, temp order, operand swap |
 | 1936 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 1937 | 0x302280 | FUN_00302280 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
-| 1938 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | todo | retry: interrupted run, never verified |
+| 1938 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030d3f0.c |
 | 1939 | 0x310630 | FUN_00310630 | 176 | rest | calls1 | 00357f30 | todo |  |
 | 1940 | 0x312630 | FUN_00312630 | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | todo |  |
 | 1941 | 0x312820 | FUN_00312820 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | todo |  |
