@@ -366,7 +366,7 @@ segments:
       - [0x4B650, asm, game_14b550]   # game
       - [0x4BB70, c, fun_0014ba70]   # game
       - [0x4BB80, c, fun_0014ba80]   # game
-      - [0x4BC50, asm, game_14bb50]   # game
+      - [0x4BC50, c, fun_0014bb50]   # game
       - [0x4BD30, c, fun_0014bc30]   # game
       - [0x4BE10, c, fun_0014bd10]   # game
       - [0x4BE50, asm, game_14bd50]   # game
