@@ -2142,7 +2142,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2130 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | parked | parked after batch 20261108-063500 / batch note: best 99.4%: only saved-reg assignment differs (target s4=a1,s3=a3,s2=a0; ours s4=a0,s3=a1,s2=a3) and v0=zero vs s1 at ret; tried early return, if/return 0, struct arg, result var |
 | 2131 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | parked | parked after batch 20261108-063500 / batch note: best 95.2%: control flow and size match (switch case0 fallthrough case1); only reg alloc differs (target li t0,1 / a3=t / a1,a2 lui bases, ours a3=1 / a2=t). Tried if/else vs switch, 4-arg call with &globals (worse, adds addiu), chained assign |
 | 2132 | 0x19ecc0 | FUN_0019ecc0 | 224 | rest | calls1 | 0017c410 | matched | src/fun_0019ecc0.c |
-| 2133 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | todo |  |
+| 2133 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | failed | best 95.8%: registers match; target decrements s0 in place (sltiu at; addiu s0,s0,-1; beqz s0) but ours computes cnt-1 into v1 and recomputes it in the loop test (+1 insn, +nop). Tried cnt--, --cnt in for-init, cnt-1 in condition, do-while, local order |
 | 2134 | 0x20b9b0 | FUN_0020b9b0 | 224 | rest | calls1 | 0020b020 | todo |  |
 | 2135 | 0x20cd00 | FUN_0020cd00 | 224 | rest | calls2 | 0020cb50 0020cc40 | todo |  |
 | 2136 | 0x20e230 | FUN_0020e230 | 224 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
