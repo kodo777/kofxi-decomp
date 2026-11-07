@@ -2145,7 +2145,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2133 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | parked | parked after batch 20261108-063500 / batch note: best 95.8%: registers match; target decrements s0 in place (sltiu at; addiu s0,s0,-1; beqz s0) but ours computes cnt-1 into v1 and recomputes it in the loop test (+1 insn, +nop). Tried cnt--, --cnt in for-init, cnt-1 in condition, do-while, local order |
 | 2134 | 0x20b9b0 | FUN_0020b9b0 | 224 | rest | calls1 | 0020b020 | parked | parked after batch 20261108-063500 / batch note: best 94.5%: only s0/s1 swapped (target s1=p(a3), s0=z(a2); ours reverse) and lhu v0 order; tried local copies of z/p, while vs do-while, decl order. Sibling FUN_0020b8e0 same shape |
 | 2135 | 0x20cd00 | FUN_0020cd00 | 224 | rest | calls2 | 0020cb50 0020cc40 | matched | src/fun_0020cd00.c |
-| 2136 | 0x20e230 | FUN_0020e230 | 224 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
+| 2136 | 0x20e230 | FUN_0020e230 | 224 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020e230.c |
 | 2137 | 0x20eaa0 | FUN_0020eaa0 | 224 | rest | calls1 | 0020e990 | todo |  |
 | 2138 | 0x302330 | FUN_00302330 | 224 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
 | 2139 | 0x3088a0 | FUN_003088a0 | 224 | rest | calls3 | 00307a00 003087c0 list_getLast | todo |  |
