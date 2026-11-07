@@ -761,6 +761,7 @@
 0x142af0	math_wrapDegrees	guess
 0x1438c0	math_compareOp	likely
 0x3637f0	g_3637f0	-
+0x3637d8	g_3637d8	-
 0x1ddea94	g_1ddea94	-
 0x1ddea98	g_1ddea98	-
 0x1ddea9c	g_1ddea9c	-

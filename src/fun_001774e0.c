@@ -1,0 +1,33 @@
+#include "symbols.h"
+
+extern short g_3637d8;
+extern short g_3637f0;
+extern unsigned char g_9bac60[];
+extern char g_9bacf0[];
+extern int g_9ba380[];
+extern int g_9bad78;
+extern void FUN_001a5390(int *id, unsigned addr);
+
+/* FUN_001774e0 0x1774e0, 192 bytes */
+void FUN_001774e0(void)
+{
+    short idx = g_3637d8;
+    char *p = g_9bacf0 + idx;
+
+    if (*p != 0) {
+        int *q = g_9ba380 + idx;
+        if (*q != 0) {
+            FUN_001a5390(&g_9bad78, *q);
+            *q = 0;
+        }
+        {
+            unsigned char *r;
+            *p = 0;
+            r = g_9bac60 + idx;
+            *r |= 0x40;
+            g_3637d8 = -1;
+            *r &= 0xef;
+        }
+    }
+    g_3637f0 = g_3637f0 + 1;
+}
