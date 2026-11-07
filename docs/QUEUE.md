@@ -2109,7 +2109,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2097 | 0x33e330 | FUN_0033e330 | 208 | rest | calls1,rodata1 | task_create | matched | src/fun_0033e330.c |
 | 2098 | 0x340fb0 | FUN_00340fb0 | 208 | rest | calls3 | 001014c8 00341170 00341190 | parked | parked after batch 20261108-063500 / batch note: best 86.7%: target keeps D_0105E880 base in a0 and adds 0x500000/0x100000 via 'at' (lui at; addu); ours allocates v1/v0 for the base/constant. Tried ptr math, int literal, int/unsigned locals, chained assignment |
 | 2099 | 0x341720 | FUN_00341720 | 208 | rest | calls2,rodata5 | 001297c8 001a3f30 | matched | src/fun_00341720.c |
-| 2100 | 0x345970 | D_345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 task_s | todo |  |
+| 2100 | 0x345970 | D_345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 task_s | matched | src/fun_00345970.c |
 | 2101 | 0x345f70 | FUN_00345f70 | 208 | rest | calls5,rodata1 | 002099d0 00221660 00345d70 00345df0 00346c60 | todo |  |
 | 2102 | 0x3462c0 | FUN_003462c0 | 208 | rest | calls7 | 0014e3f0 001a3420 002099d0 00221740 00221a58 003463d0 003464 | todo |  |
 | 2103 | 0x34a7d0 | FUN_0034a7d0 | 208 | rest | calls1 | 003429b0 | todo |  |
