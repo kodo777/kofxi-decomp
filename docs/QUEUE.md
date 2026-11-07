@@ -1969,7 +1969,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261107-203500 / batch note: best 97.3%: target does move s0,a1 (raw) then andi a1,s0,0xff after the first beqz; ours folds to andi s0,a1,0xff (one insn short). Tried u8/int param, r/b local order, int r vs u8 r, all-u8 r/b (r=a;b=r), using param a directly as b |
 | 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343460.c |
 | 1959 | 0x343580 | FUN_00343580 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343580.c |
-| 1960 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
+| 1960 | 0x343630 | FUN_00343630 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343630.c |
 | 1961 | 0x344720 | FUN_00344720 | 176 | rest | calls4 | 0020a360 0020db00 0020dda0 0020dee0 | todo |  |
 | 1962 | 0x346490 | FUN_00346490 | 176 | rest | calls5 | 00156350 002099d0 00221740 00221a58 00224050 | todo |  |
 | 1963 | 0x3466f0 | FUN_003466f0 | 176 | rest | calls5 | 0014e3f0 00156350 001a3420 002099d0 0020f2a8 | todo |  |
