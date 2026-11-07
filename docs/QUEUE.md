@@ -1964,7 +1964,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1952 | 0x32cba0 | FUN_0032cba0 | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | matched | src/fun_0032cba0.c |
 | 1953 | 0x32fdc0 | FUN_0032fdc0 | 176 | rest | calls2 | 00155ca0 00302ea0 | matched | src/fun_0032fdc0.c |
 | 1954 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | matched | src/fun_0033cfc0.c |
-| 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | todo |  |
+| 1955 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | matched | src/fun_0033df10.c |
 | 1956 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | todo |  |
 | 1957 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | todo |  |
 | 1958 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | todo |  |
