@@ -2123,7 +2123,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2111 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bb50.c |
 | 2112 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261108-063500 / batch note: best 83.3%: u8 rand index (5.0f*FUN_0019f230 cast u8, clamp>=5->0, switch 2/1/0) ; target keeps clamped idx in a0 vs ours v1 (register alloc); tried if-chain (range-folded), switch, local copies |
 | 2113 | 0x152e00 | FUN_00152e00 | 224 | rest | calls1,fpu | 00152ae0 | parked | parked after batch 20261108-063500 / batch note: best ~75%: instruction count/order close but register allocation differs (ours dst=a2 src=a4 i=a3 vs target dst=a3 src=t1 i=t0; target hoists andi v1,n,0xff after the float const load, no trailing nop); tried locals for c/d, saved n, two-step ptr advance, decl order, dst inside/outside if |
-| 2114 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | todo |  |
+| 2114 | 0x152f20 | FUN_00152f20 | 224 | rest | calls1 | 00152ae0 | failed | best 96.0%: only addiu a0,v0,2 (base=tbl+1) is scheduled before lhu in ours vs after in target (v0/v1 regs differ); tried base local, int n, p+2, ptr arithmetic, if-inverted forms |
 | 2115 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | todo |  |
 | 2116 | 0x1548d0 | FUN_001548d0 | 224 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
 | 2117 | 0x164aa0 | FUN_00164aa0 | 224 | rest | calls3,rodata1 | task_create 001641b0 00164740 | todo |  |
