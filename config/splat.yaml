@@ -1725,6 +1725,7 @@ segments:
       - [0x205A40, asm, game_305940]   # game
       - [0x205AE0, c, fun_003059e0]   # game
       - [0x205AF0, asm, game_3059f0]   # game
+      - [0x206D90, c, fun_00306c90]   # game
       - [0x206E50, c, fun_00306d50]   # game
       - [0x206F50, c, fun_00306e50]   # game
       - [0x206FC0, c, scene_id202_b]   # game

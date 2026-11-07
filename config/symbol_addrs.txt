@@ -9113,6 +9113,7 @@ FUN_003058e0 = 0x3058E0; // type:func
 FUN_00305940 = 0x305940; // type:func
 FUN_003059e0 = 0x3059E0; // type:func
 FUN_003059f0 = 0x3059F0; // type:func
+FUN_00305a00 = 0x305A00;
 FUN_00305df0 = 0x305DF0; // type:func
 FUN_003061f0 = 0x3061F0; // type:func
 FUN_003066e0 = 0x3066E0; // type:func

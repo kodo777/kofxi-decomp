@@ -2037,7 +2037,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2025 | 0x20de20 | FUN_0020de20 | 192 | rest | calls2 | 0020a360 0020dcf0 | matched | src/fun_0020de20.c |
 | 2026 | 0x2fe1b0 | FUN_002fe1b0 | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe1b0.c |
 | 2027 | 0x2fe270 | FUN_002fe270 | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe270.c |
-| 2028 | 0x306c90 | FUN_00306c90 | 192 | rest | calls2 | 00301ae0 003059e0 | todo |  |
+| 2028 | 0x306c90 | FUN_00306c90 | 192 | rest | calls2 | 00301ae0 003059e0 | matched | src/fun_00306c90.c |
 | 2029 | 0x30ba60 | FUN_0030ba60 | 192 | rest | calls1 | 0030b980 | todo |  |
 | 2030 | 0x32be50 | FUN_0032be50 | 192 | rest | calls1,fpu | 0019f230 | todo |  |
 | 2031 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | todo |  |
