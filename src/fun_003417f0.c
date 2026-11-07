@@ -5,7 +5,7 @@ void FUN_003417f0(int a)
 {
   int *p;
   int *new_var;
-  FUN_00341720();
+  FUN_00341720(a);
   new_var = (0, g_1ddea58);
   g_1ddea90 = a;
   if (((!p) && (!p)) && (!p))
