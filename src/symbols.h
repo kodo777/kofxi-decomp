@@ -729,3 +729,8 @@ void FUN_00352210(void);
 void FUN_00353ce0(int);
 extern volatile unsigned short g_9bec44;  /* 0x9BEC44 */
 extern char g_4158a8;  /* 0x4158A8 */
+extern int g_1da2a10;  /* 0x1DA2A10 */
+extern short g_1da42c0[];  /* 0x1DA42C0 */
+void FUN_0031ea70(void);
+void FUN_0031ea90(void);
+void FUN_0031eb30(short *p);
