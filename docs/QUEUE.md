@@ -2010,7 +2010,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1998 | 0x16c650 | FUN_0016c650 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0018cc50 | matched | src/fun_0016c650.c |
 | 1999 | 0x1755e0 | FUN_001755e0 | 192 | rest | calls2 | 001756a0 001756b0 | matched | src/fun_001755e0.c |
 | 2000 | 0x1765d0 | FUN_001765d0 | 192 | rest | calls1,rodata1 | task_create | parked | parked after batch 20261107-203500 / batch note: best ~85%: body matches except the b07 (0x92F35F) 3-way branch shape: target beql/beql/beqzl with delay-slot stores, ours bnel+b; tried if/else chain, switch, switch w/ returns, sequential ifs |
-| 2001 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | todo |  |
+| 2001 | 0x177420 | FUN_00177420 | 192 | rest | calls4 | 00177350 001775a0 001a51f0 0032c8b0 | failed | best 97.5%: only the entry branch differs (target beqzl v1 to epilogue with ld ra in delay slot, ours beqz+nop); regs fixed via int idx=(short)call; tried early-return, while(1)/break, p local, cond flips |
 | 2002 | 0x1774e0 | FUN_001774e0 | 192 | rest | calls1 | 001a5390 | todo |  |
 | 2003 | 0x17b770 | FUN_0017b770 | 192 | rest | calls4,fpu | scene_change 001788c0 0019b800 001a0cf0 | todo |  |
 | 2004 | 0x18f1f0 | FUN_0018f1f0 | 192 | rest | calls2 | 0018d4f0 0018f420 | todo |  |
