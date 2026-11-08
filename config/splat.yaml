@@ -2153,7 +2153,7 @@ segments:
       - [0x23A320, c, fun_0033a220]   # game
       - [0x23A390, asm, game_33a290]   # game
       - [0x23A490, c, fun_0033a390]   # game
-      - [0x23A610, asm, game_33a510]   # game
+      - [0x23A610, c, fun_0033a510]   # game
       - [0x23A6F0, c, fun_0033a5f0]   # game
       - [0x23A7F0, c, fun_0033a6f0]   # game
       - [0x23A850, c, fun_0033a750]   # game

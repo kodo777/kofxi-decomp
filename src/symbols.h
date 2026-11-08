@@ -775,3 +775,6 @@ extern char s_9e9510[];
 extern char s_3d7720[], s_3d7b50[], s_3d7950[], s_3d7c30[];
 extern int g_1de42c0[];
 extern void FUN_0020e500(int a, int b, char *c, char *d);
+extern unsigned char g_9bdda2, g_9bdb5a;
+extern short g_9bddae, g_9bdb66;
+extern unsigned char g_9bdab9;
