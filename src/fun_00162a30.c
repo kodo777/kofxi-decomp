@@ -1,0 +1,53 @@
+#include "symbols.h"
+
+typedef struct Obj {
+    char pad0[4];
+    float f4;
+    char pad8[0xDC - 8];
+    int fDC;
+    char pad_e0[0x266 - 0xE0];
+    unsigned short h266;
+    char pad268[0x2AE - 0x268];
+    char b2AE;
+    char pad2AF[0x2D6 - 0x2AF];
+    char b2D6;
+    char pad2D7[0x2FE - 0x2D7];
+    char b2FE;
+} Obj;
+typedef struct Par { char pad[16]; Obj *o; } Par;
+typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsigned char b0F; unsigned char b10; } Info;
+typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
+extern Info *FUN_001559f0(void);
+extern Sub *FUN_00189fe0(int a);
+extern void FUN_00153520(Obj *o);
+extern void FUN_00173920(Obj *o);
+extern void FUN_00193de0(Obj *o);
+
+void FUN_00162a30(Par *p)
+{
+    Info *info = FUN_001559f0();
+    Obj *o;
+    if (info->b10 & 1) {
+        FUN_00155ca0(p);
+    } else {
+        o = p->o;
+        if (o->h266 == 0) {
+            FUN_00155ca0(p);
+        } else {
+            if (!(FUN_00189fe0(o->fDC)->f270 & 0x3000)) {
+                o->h266 = o->h266 - 1;
+                o->f4 = o->f4 - 0.001f;
+            }
+            o->b2AE = 0;
+            o->b2D6 = 0;
+            o->b2FE = 0;
+            FUN_00153520(o);
+            if (info->h0C & 1) {
+                FUN_00173920(o);
+                if (info->b10 & 2) {
+                    FUN_00193de0(o);
+                }
+            }
+        }
+    }
+}

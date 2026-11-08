@@ -2221,7 +2221,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2209 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | parked | parked after batch 20261109-000500 / batch note: best 70.4%: volatile scalar stores give right instruction set but scheduler hoists li 1 / lui and register assignment differ; struct members 68%, plain scalars merge loads (49.9%) |
 | 2210 | 0x155ca0 | FUN_00155ca0 | 256 | rest | calls3 | 00156040 00156140 001a0560 | matched | src/fun_00155ca0.c |
 | 2211 | 0x156990 | FUN_00156990 | 256 | rest | calls3 | 001527b0 00156450 gfx_setFadeColors | matched | src/fun_00156990.c |
-| 2212 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
+| 2212 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162a30.c |
 | 2213 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | todo |  |
 | 2214 | 0x16a950 | FUN_0016a950 | 256 | rest | calls1,rodata1 | task_create | todo |  |
 | 2215 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 00189e50 | todo |  |
