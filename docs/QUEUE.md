@@ -2243,7 +2243,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2231 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | matched | src/fun_0032fe70.c |
 | 2232 | 0x33a290 | FUN_0033a290 | 256 | rest | calls15 | slots_resetGlobals slots_releaseAll task_initPool 00156350 0 | matched | src/fun_0033a290.c |
 | 2233 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | matched | src/fun_00343880.c |
-| 2234 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | todo |  |
+| 2234 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | matched | src/fun_003440d0.c |
 | 2235 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | todo |  |
 | 2236 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | todo |  |
 | 2237 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
