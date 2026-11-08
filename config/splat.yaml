@@ -1876,7 +1876,7 @@ segments:
       - [0x212A30, c, fun_00312930]   # game
       - [0x212B10, c, fun_00312a10]   # game
       - [0x212B30, c, fun_00312a30]   # game
-      - [0x212C40, asm, game_312b40]   # game
+      - [0x212C40, c, fun_00312b40]   # game
       - [0x212D20, c, fun_00312c20]   # game
       - [0x212DB0, asm, game_312cb0]   # game
       - [0x214530, c, fun_00314430]   # game
