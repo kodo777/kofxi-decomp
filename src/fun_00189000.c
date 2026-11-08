@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern int FUN_00164c60();
 extern int FUN_0018b570();
@@ -13,7 +14,7 @@ int FUN_00189000(char *arg0)
     if (FUN_0018b570(arg0) == 0) {
         return -1;
     }
-    if (*(int *)(arg0 + 0x48C) & 8) {
+    if (((Actor *)arg0)->state & 8) {
         return FUN_00164c60(arg0, 0x26, 0) ? 0x26 : -1;
     }
     return FUN_00164c60(arg0, 0x25, 0) ? 0x25 : -1;
