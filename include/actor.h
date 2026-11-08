@@ -40,9 +40,13 @@ typedef struct Actor {
     short         timer;       /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
     short         t500;        /* 0x500 sh/lh (confirmed short) */
     short         t502;        /* 0x502 sh (confirmed short) */
+    char          pad504[0x5e0 - 0x504];
+    unsigned short h5e0;       /* 0x5E0 lhu/sh; |= 0x8000 by FUN_00164a20 when the actor is released (confirmed u16, meaning guess) */
+    char          pad5e2[0x5e4 - 0x5e2];
+    unsigned char slot5e4;     /* 0x5E4 lbu; index into Side.w100[] (FUN_00164a20), passed to FUN_001645e0 by FUN_00146490 (confirmed u8, meaning likely) */
 } Actor;
 
-/* Layout check of the modelled prefix (0x000..0x503); the real object is larger. */
-typedef char Actor_offset_check[(sizeof(((Actor *)0)->pad000) == 0x18 && sizeof(Actor) == 0x504) ? 1 : -1];
+/* Layout check of the modelled prefix (0x000..0x5E4); the real object is larger. */
+typedef char Actor_offset_check[(sizeof(((Actor *)0)->pad000) == 0x18 && sizeof(Actor) == 0x5e8) ? 1 : -1];
 
 #endif
