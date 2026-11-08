@@ -361,7 +361,7 @@ segments:
       - [0x4B050, c, fun_0014af50]   # game
       - [0x4B110, c, fun_0014b010]   # game
       - [0x4B130, c, fun_0014b030]   # game
-      - [0x4B190, asm, game_14b090]   # game
+      - [0x4B190, c, fun_0014b090]   # game
       - [0x4B290, c, fun_0014b190]   # game
       - [0x4B340, c, fun_0014b240]   # game
       - [0x4B3F0, asm, game_14b2f0]   # game
