@@ -3,7 +3,6 @@
 extern int FUN_0018a010(int p);
 extern int math_compareOp(int a, int b, int op);
 extern int FUN_00143850(char *p, unsigned short v);
-extern char g_9bdca4[];
 
 int FUN_00147f90(unsigned short *a, char *b)
 {
@@ -12,7 +11,7 @@ int FUN_00147f90(unsigned short *a, char *b)
   unsigned int side;
   unsigned int f = (unsigned long long) (*((unsigned int *) (FUN_0018a010(*((int *) (b + 0xdc))) + 0xdc)));
   v = a[0];
-  if (math_compareOp(*((short *) ((g_9bdca4 + (((f & 0xc) >> 2) * 0x248)) + (((f & 0x30) >> 4) * 0x20))), (short) a[1], a[2]) & 0xffff)
+  if (math_compareOp(g_sides[(f & 0xc) >> 2].member[(f & 0x30) >> 4].s08, (short) a[1], a[2]) & 0xffff)
   {
     FUN_00143850(b, v);
   }
