@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern unsigned char g_9bbb60;
 typedef short (*CheckFn)(void *);
@@ -14,10 +15,10 @@ int FUN_0018afa0(char *p)
     CheckFn *tbl;
     short r;
 
-    if (*(unsigned int *)(p + 0x494) & 1) {
+    if (((Actor *)p)->flags494 & 1) {
         n = 6;
         tbl = g_tbl364060;
-    } else if (*(unsigned int *)(p + 0x48c) & 0x20000) {
+    } else if (((Actor *)p)->state & 0x20000) {
         n = 8;
         tbl = g_tbl364040;
     } else {
