@@ -2,3 +2,4 @@
 0x159fa0	lib	borderline (P(game) 0.47-0.50); pinned so adding extra_starts did not flip it
 0x1789e0	lib	borderline (0.19-0.20); pinned
 0x34bb50	lib	borderline after smoothing; pinned
+0x20ed00	lib	first function of a GCC library object (network lobby SDK), 16-aligned by object alignment; sd saves, t5-t7 temps (docs/CLASSIFICATION.md, 2026-11-08)

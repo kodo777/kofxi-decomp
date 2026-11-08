@@ -17,8 +17,8 @@ library, but a 16-aligned start is not proof of CodeWarrior. The linker aligns e
 starts 16-aligned and only the ones after it show GCC's 8-byte alignment. 0x20ED00 (152 B) is such a case: it opens the library region
 0x20ED00-0x2FDFA0, is followed by 8-aligned 0x20ED98, and was labelled game. Evidence that it is GCC-built: `sd` saves of s-registers (1 of 1,946
 matched CW game functions, 4,337 of 7,050 library functions), `lui t5/t6/t7` address temps (6 of 1,946 CW, 485 of 7,050 library), and its rodata
-strings `gssLobbyInit` / `Server[%d][%d]` (network lobby SDK). Its queue row is `gcc-unit`; the label is left as is (a relabel would change
-the game totals). A scan of every game-labelled function directly before an 8-aligned library function found only one other: 0x1A58D0, which is
+strings `gssLobbyInit` / `Server[%d][%d]` (network lobby SDK). Its queue row is `gcc-unit`, and it is pinned `lib` in config/label_overrides.tsv
+(2026-11-08: game totals 3001 -> 3000 functions, 857,312 -> 857,160 bytes; its callers 0x225F58/0x225FD8 and the 3,429 functions after it up to 0x2FDE60 are all library). A scan of every game-labelled function directly before an 8-aligned library function found only one other: 0x1A58D0, which is
 matched in CW, so it is correctly game.
 
 ## Pocket review (the deferred review)
