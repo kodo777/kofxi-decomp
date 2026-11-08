@@ -2227,7 +2227,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2215 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 00189e50 | parked | parked after batch 20261109-000500 / batch note: best 90.5%: compiler CSEs &o->b507 into a1 (addiu a1,s0,0x507; sb 0(a1)) and hoists array_setS16 args above the 0xff store; target keeps sb 0x507(s0) and li v0,1 in bnezl slot. Tried if/else, switch (worse), local c, X-struct field, volatile, typed s28c field |
 | 2216 | 0x1739c0 | FUN_001739c0 | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | matched | src/fun_001739c0.c |
 | 2217 | 0x1754e0 | FUN_001754e0 | 256 | rest | calls2,fpu | 001788c0 001a0b80 | matched | src/fun_001754e0.c |
-| 2218 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | todo |  |
+| 2218 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | matched | src/fun_001917c0.c |
 | 2219 | 0x19acb0 | FUN_0019acb0 | 256 | rest | calls4 | slots32_release 0019f300 0019f540 pool_freeBlockCoalesce | todo |  |
 | 2220 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | todo |  |
 | 2221 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | todo |  |
