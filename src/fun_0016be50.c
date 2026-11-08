@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern void FUN_0016b500(void *);
 extern int actor_getSide(int);
@@ -9,18 +10,18 @@ extern void FUN_0018cc50(int, int, int, void *);
 /* FUN_0016be50 0x16BE50, 176 bytes */
 void FUN_0016be50(int *arg)
 {
-    char *obj = (char *)arg[4];
+    Actor *obj = (Actor *)arg[4];
     int i;
     unsigned int t;
     FUN_0016b500(obj);
-    t = *(unsigned int *)(obj + 0x48c) & 0x80800080;
-    *(unsigned int *)(obj + 0x48c) = t;
-    *(unsigned int *)(obj + 0x48c) = t | 0x80;
-    FUN_0018cc50(*(unsigned short *)(obj + 0xea), 0, 0, obj);
-    *(int *)(obj + 0x270) &= 0x600;
-    i = actor_getSide(*(int *)(obj + 0xdc)) & 0xff;
+    t = obj->state & 0x80800080;
+    obj->state = t;
+    obj->state = t | 0x80;
+    FUN_0018cc50(obj->hea, 0, 0, obj);
+    obj->flags270 &= 0x600;
+    i = actor_getSide(obj->id) & 0xff;
     g_9bdb57[i * 0x248] = 0;
-    *(int *)(obj + 0x270) |= 0x4000;
+    obj->flags270 |= 0x4000;
     FUN_0017ec50(obj, i);
     FUN_00141b90(obj);
 }
