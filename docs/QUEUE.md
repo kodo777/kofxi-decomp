@@ -2248,7 +2248,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2236 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | matched | src/fun_00345690.c |
 | 2237 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | matched | src/fun_00350150.c |
 | 2238 | 0x3507e0 | FUN_003507e0 | 256 | rest | calls5,rodata1 | 0010f948 00129f70 00156350 002099d0 00347260 | matched | src/fun_003507e0.c |
-| 2239 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | todo |  |
+| 2239 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | matched | src/fun_00355b40.c |
 | 2240 | 0x357dc0 | FUN_00357dc0 | 256 | rest | calls1 | 003114d0 | todo |  |
 | 2241 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 2242 | 0x13f8a0 | FUN_0013f8a0 | 272 | rest | calls2 | 0013d510 0013f6e0 | todo |  |
