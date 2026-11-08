@@ -1876,6 +1876,8 @@ segments:
       - [0x209EC0, c, fun_00309dc0]   # game
       - [0x209F20, c, fun_00309e20]   # game
       - [0x209F80, asm, game_309e80]   # game
+      - [0x20A610, c, fun_0030a510]   # game
+      - [0x20A720, asm, game_30a620]   # game
       - [0x20A830, c, fun_0030a730]   # game
       - [0x20A880, c, fun_0030a780]   # game
       - [0x20A8E0, asm, game_30a7e0]   # game
