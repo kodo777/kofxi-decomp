@@ -557,7 +557,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 545 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
 | 546 | 0x180070 | FUN_00180070 | 96 | leaf | - |  | matched | src/fun_00180070.c |
 | 547 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 97.5%: only diff li a1,1 daddiu (target) vs addiu; retry tried: u8 local (daddiu but adds andi a1,0xff x2, 90.6%); u8-returning static inline helper (daddiu, no andi, but flag init moves after the NULL check and bnez->bnezl, 87.9%; passing a=0 in as param same). Next: keep u8 inline idea but force init before NULL test |
-| 548 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | parked | parked after batch 20261031-163036 / batch note: best 87.9%: same size/instrs; target hoists lui %hi(g_9bdcac) after the stride sll and puts ord base in r8 / slot base in a3, ours uses r10 for slot. Tried: &g_sides[side].b28 + member m10 (82.7%), char* arith, separate symbols g_9bdb78/g_9bdcac (87.9%), shared off local, swapped decl order (worse), struct-of-0x248 indexing (anon struct fails to compile in CW; try named struct) |
+| 548 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | matched | src/fun_00185eb0.c |
 | 549 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
 | 550 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
 | 551 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 76.4%: range-check branch is beqz+nop+b (target bnezl with li -1 in delay slot) and last test beqzl vs bnez/nop/b/move; tried early returns, nested if, r-variable chain, ternary chain, && |
