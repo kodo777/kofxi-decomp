@@ -2266,7 +2266,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2254 | 0x16f9b0 | FUN_0016f9b0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | matched | src/fun_0016f9b0.c |
 | 2255 | 0x16ff20 | FUN_0016ff20 | 272 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | matched | src/fun_0016ff20.c |
 | 2256 | 0x170480 | FUN_00170480 | 272 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | matched | src/fun_00170480.c |
-| 2257 | 0x170780 | FUN_00170780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2257 | 0x170780 | FUN_00170780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_00170780.c |
 | 2258 | 0x176ae0 | FUN_00176ae0 | 272 | rest | calls2 | 0019f5a0 001a5270 | todo |  |
 | 2259 | 0x17b180 | FUN_0017b180 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
 | 2260 | 0x17b3d0 | FUN_0017b3d0 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
