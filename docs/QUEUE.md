@@ -2286,7 +2286,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2274 | 0x312490 | FUN_00312490 | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | matched | src/fun_00312490.c |
 | 2275 | 0x31f1f0 | FUN_0031f1f0 | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 task_initPool 00156350 0 | matched | src/fun_0031f1f0.c |
 | 2276 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329310.c |
-| 2277 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | failed | best 96.6%: v=g_1dcf090 int; after v=g+2 store target does extra dsll32/dsra32 sext into v0 then a0 (we only sext a0), and v lives in v0 not v1; tried long arg, long v, chained assign, if order |
+| 2277 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo | retry: best 96.6%: v=g_1dcf090 int; after v=g+2 store target does extra dsll32/dsra32 sext into v0 then a0 (we only sext a0), and v lives in v0 not v1; tried long arg, long v, chained assign, if order |
 | 2278 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | todo |  |
 | 2279 | 0x339930 | FUN_00339930 | 272 | rest | calls1 | 0033ba10 | todo |  |
 | 2280 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 00156350 001a48c0 002099d0 task_setOrCreate 003430a | todo |  |
