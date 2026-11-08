@@ -2152,7 +2152,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2140 | 0x309630 | FUN_00309630 | 224 | rest | calls23 | 00307a90 00307b90 00307c60 00307f20 00307fc0 003080a0 003081 | matched | src/fun_00309630.c |
 | 2141 | 0x312930 | FUN_00312930 | 224 | rest | calls7,rodata1 | 00101150 001014c8 001017f0 0010cee0 001a3db0 heap_allocFirst | matched | src/fun_00312930.c |
 | 2142 | 0x312b40 | FUN_00312b40 | 224 | rest | calls1,fpu | 00127120 | matched | src/fun_00312b40.c |
-| 2143 | 0x3235f0 | FUN_003235f0 | 224 | rest | calls1 | 00321f90 | todo |  |
+| 2143 | 0x3235f0 | FUN_003235f0 | 224 | rest | calls1 | 00321f90 | failed | best 81.6%: same insn count; split per-field symbols g_1dc9414/18/1c/24 right, but CW schedules the old-value lw after the 9418 store and picks different regs (a4/a2 vs t2/t0); tried single struct (74.7%), pointer locals, e-pointer |
 | 2144 | 0x328b70 | FUN_00328b70 | 224 | rest | calls4,fpu,rodata1 | task_create 0015eaa0 0019c4d0 003234f0 | todo |  |
 | 2145 | 0x32c610 | FUN_0032c610 | 224 | rest | calls2 | 0018a040 0032a850 | todo |  |
 | 2146 | 0x33a510 | FUN_0033a510 | 224 | rest | calls11 | slots_releaseAll task_initPool 00156380 001a0430 001a0910 00 | todo |  |
