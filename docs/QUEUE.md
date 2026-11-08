@@ -2192,7 +2192,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2180 | 0x303a30 | FUN_00303a30 | 240 | rest | calls3,fpu | fptodp math_fabsf 00314430 | matched | src/fun_00303a30.c |
 | 2181 | 0x30a910 | FUN_0030a910 | 240 | rest | calls4 | 00309ec0 0030a190 0030a2b0 0030a3f0 | matched | src/fun_0030a910.c |
 | 2182 | 0x323890 | FUN_00323890 | 240 | rest | calls5,rodata1 | task_create 00321fe0 00322ae0 00323540 00327ca0 | matched | src/fun_00323890.c |
-| 2183 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | todo |  |
+| 2183 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | matched | src/fun_003239e0.c |
 | 2184 | 0x32ace0 | FUN_0032ace0 | 240 | rest | calls1 | 001559f0 | todo |  |
 | 2185 | 0x32ba40 | FUN_0032ba40 | 240 | rest | calls2 | math_compareOp 0032a850 | todo |  |
 | 2186 | 0x3365e0 | FUN_003365e0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
