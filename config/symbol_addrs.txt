@@ -9021,6 +9021,7 @@ FUN_002ff640 = 0x2FF640; // type:func
 FUN_002ff690 = 0x2FF690; // type:func
 FUN_002ff700 = 0x2FF700; // type:func
 FUN_002ff940 = 0x2FF940; // type:func
+FUN_002ff960 = 0x2FF960;
 FUN_002ffa40 = 0x2FFA40; // type:func
 FUN_002ffab0 = 0x2FFAB0; // type:func
 FUN_002ffb30 = 0x2FFB30; // type:func
