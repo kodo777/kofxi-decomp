@@ -2190,7 +2190,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2178 | 0x20e140 | FUN_0020e140 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020e140.c |
 | 2179 | 0x20e820 | FUN_0020e820 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | parked | parked after batch 20261108-190548 / batch note: best 83.2%: target keeps idx raw lhu in s0 and re-masks (andi) at each use, ours masks once into s0 after lhu v1; a2 ushort proto helped; tried int idx+casts, early return, decl order |
 | 2180 | 0x303a30 | FUN_00303a30 | 240 | rest | calls3,fpu | fptodp math_fabsf 00314430 | matched | src/fun_00303a30.c |
-| 2181 | 0x30a910 | FUN_0030a910 | 240 | rest | calls4 | 00309ec0 0030a190 0030a2b0 0030a3f0 | todo |  |
+| 2181 | 0x30a910 | FUN_0030a910 | 240 | rest | calls4 | 00309ec0 0030a190 0030a2b0 0030a3f0 | matched | src/fun_0030a910.c |
 | 2182 | 0x323890 | FUN_00323890 | 240 | rest | calls5,rodata1 | task_create 00321fe0 00322ae0 00323540 00327ca0 | todo |  |
 | 2183 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | todo |  |
 | 2184 | 0x32ace0 | FUN_0032ace0 | 240 | rest | calls1 | 001559f0 | todo |  |
