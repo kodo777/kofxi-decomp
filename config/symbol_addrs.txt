@@ -10986,6 +10986,7 @@ g_9bdb79 = 0x9BDB79;
 g_9bdb7a = 0x9BDB7A;
 g_9bdb7e = 0x9BDB7E;
 g_9bdb80 = 0x9BDB80;
+g_9bdb86 = 0x9BDB86;
 g_9bdbb8 = 0x9BDBB8;
 g_9bdbbc = 0x9BDBBC;
 g_9bdbc8 = 0x9BDBC8;
