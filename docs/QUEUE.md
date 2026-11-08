@@ -2172,7 +2172,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2160 | 0x1631a0 | FUN_001631a0 | 240 | rest | calls2 | 0012f9c0 00163290 | parked | parked after batch 20261108-190548 / batch note: best 93.0%: only delay-slot scheduling of jal FUN_0012f9c0 differs (target lbu a1,jal,lw a0 in delay; ours lw a0,jal,lbu delay). Tried locals order, typed prototype, temps for state/ptr |
 | 2161 | 0x163500 | FUN_00163500 | 240 | rest | calls4,fpu | 00173b90 00189cd0 0018da90 003036f0 | matched | src/fun_00163500.c |
 | 2162 | 0x16a220 | FUN_0016a220 | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | parked | parked after batch 20261108-190548 / batch note: best 87.8%: same size; i/n reg swap (target i in v1, n in a0, slt at), a2=0 and D_9B48C0 lo/addu scheduled differently. Tried if-body form (85%), early return, local p, inline compare |
-| 2163 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2163 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016f230.c |
 | 2164 | 0x176cb0 | FUN_00176cb0 | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | todo |  |
 | 2165 | 0x178470 | FUN_00178470 | 240 | rest | calls1,rodata4 | 00176a50 | todo |  |
 | 2166 | 0x186570 | FUN_00186570 | 240 | rest | calls7 | 00149df0 0016abf0 00181ac0 00185fb0 00186b00 00186e70 00189f | todo |  |
