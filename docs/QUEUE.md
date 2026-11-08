@@ -2252,7 +2252,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2240 | 0x357dc0 | FUN_00357dc0 | 256 | rest | calls1 | 003114d0 | parked | parked after batch 20261109-000500 / batch note: best ~85%: control flow matches; case 0 store scheduling differs (target keeps beqz nop, no delay-slot li 12, lw ee4 early). Tried switch vs if-chain, volatile ed2/ee4/ee8, ed2++ |
 | 2241 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | parked | parked after batch 20261109-000500 / batch note: best 99.6%: image byte-identical (make verify MATCH) with g_sides struct form and i declared first; objdiff short of 100 only from relocation names g_9bdb53/55/78 vs g_sides+0x3/0x5/0x28, not promoted because match rule needs objdiff 100; g_9bdb78 alias is still used by parked fun_00351420 so was not removed |
 | 2242 | 0x13f8a0 | FUN_0013f8a0 | 272 | rest | calls2 | 0013d510 0013f6e0 | matched | src/fun_0013f8a0.c |
-| 2243 | 0x143740 | FUN_00143740 | 272 | rest | calls1,fpu | 00189f60 | todo |  |
+| 2243 | 0x143740 | FUN_00143740 | 272 | rest | calls1,fpu | 00189f60 | matched | src/fun_00143740.c |
 | 2244 | 0x162c20 | FUN_00162c20 | 272 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
 | 2245 | 0x163940 | FUN_00163940 | 272 | rest | calls6 | 00149df0 scene_change 001635f0 0016af30 00189fe0 0018b4f0 | todo |  |
 | 2246 | 0x166560 | FUN_00166560 | 272 | rest | calls4 | 00164c60 001667f0 00166ba0 0018ade0 | todo |  |
