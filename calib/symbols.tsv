@@ -471,9 +471,7 @@
 0x92ef88	g_92ef88	-
 0x92ef80	g_92ef80	-
 0x3dd6e8	g_ctype_tbl	-
-0x9bdb94	g_9bdb94	-
 0x18c750	maxS16	likely
-0x9bdb88	g_9bdb88	-
 0x9BD4F8	g_9bd4f8	-
 0x19f510	debug_printfStub	guess
 0x9bea38	g_9bea38	-
@@ -499,12 +497,10 @@
 0x92ef34	g_92ef34	-
 0x92ef36	g_92ef36	-
 0x92ef38	g_92ef38	-
-0x9bdbf8	g_sideWords	-
 0x9b47e0	g_9b47e0	-
 0x9BB830	g_9bb830	-
 0x18a0a0	side_getMemberField10	guess
 0x18ae10	side_setH12	guess
-0x9BDB7E	g_9bdb7e	-
 0x18b420	side_isMemberFieldNonPositive	guess
 0x18b4b0	side_getMemberM01	guess
 0x9BBDA8	g_9bbda8	-
@@ -548,7 +544,6 @@
 0x9b44a4	g_9b44a4	-
 0x9b44a8	g_9b44a8	-
 0x361da0	g_361da0	-
-0x9bdc90	g_sideObjTbl	-
 0x165950	counters_clear	guess
 0x18b460	side_incCounter	guess
 0x18d3e0	side_addI44	guess
@@ -573,26 +568,12 @@
 0x9ba7a0	g_9ba7a0	-
 0x9ba7b0	g_9ba7b0	-
 0x3637f8	g_3637f8	-
-0x9BDCAC	g_9bdcac	-
-0x9BDB78	g_9bdb78	-
 0x9bdb30	g_9bdb30	-
 0x9bdb32	g_9bdb32	-
 0x9BCF50	g_9bcf50	-
 0x19f470	f32_roundAwayFromZero	guess
 0x9bea20	g_9bea20	-
 0x9bea2c	g_9bea2c	-
-0x9bdb53	g_9bdb53	-
-0x9bdc9d	g_9bdc9d	-
-0x9bdee5	g_9bdee5	-
-0x9bdcbd	g_9bdcbd	-
-0x9bdccc	g_9bdccc	-
-0x9bdcdd	g_9bdcdd	-
-0x9bdcec	g_9bdcec	-
-0x9bdef4	g_9bdef4	-
-0x9bdf05	g_9bdf05	-
-0x9bdf14	g_9bdf14	-
-0x9bdf25	g_9bdf25	-
-0x9bdf34	g_9bdf34	-
 0x92f35b	g_92f35b	-
 0x9bd9b0	g_9bd9b0	-
 0x1dfbec0	g_1dfbec0	-
@@ -650,7 +631,6 @@
 0x3998A0	D_3998A0	-
 0x9BF240	D_9BF240	-
 0x9cb246	g_9cb246	-
-0x9bdb8c	g_9bdb8c	-
 0x33a8d0	practice_applyGaugeMode	likely
 0x411d18	g_411d18	-
 0x411d20	g_411d20	-
@@ -697,8 +677,6 @@
 0x1dfbf14	g_1dfbf14	-
 0x363c40	g_363c40	-
 0x9bb831	g_9bb831	-
-0x9BDB7A	D_009BDB7A	-
-0x9bdb55	g_9bdb55	-
 0x194000	FUN_00194000	-
 0x194010	FUN_00194010	-
 0x194020	FUN_00194020	-
@@ -735,7 +713,6 @@
 0x9cb240	g_practice	guess
 0x9cb241	g_9cb241	-
 0x9cb243	g_9cb243	-
-0x9bdb57	g_9bdb57	-
 0x3d3f10	g_3d3f10	-
 0x9b4538	g_9b4538	-
 0x363fc0	g_363fc0	-
@@ -887,7 +864,6 @@
 0x360d70	s_360d70	-
 0x9b4104	g_9b4104	-
 0x9bd9c0	g_9bd9c0	-
-0x9bdb51	g_9bdb51	-
 0x9bd118	g_9bd118	-
 0x9bd138	g_9bd138	-
 0x9bd098	g_9bd098	-
@@ -899,7 +875,6 @@
 0x9bd078	g_9bd078	-
 0x4155a0	g_4155a0	-
 0x35e380	D_35E380	-
-0x9bdbc8	g_9bdbc8	-
 0x9cb245	g_9cb245	-
 0x9cb248	g_9cb248	-
 0x9cb24a	g_9cb24a	-
@@ -921,10 +896,8 @@
 0x3411b0	FUN_003411b0	-
 0x13f570	FUN_0013f570	-
 0x364120	D_364120	-
-0x9bdb5a	g_9bdb5a	-
 0x9bda78	g_9bda78	-
 0x9bda7a	g_9bda7a	-
-0x9bdb54	g_9bdb54	-
 0x9cb258	g_9cb258	-
 0x9e9478	g_9e9478	-
 0x366408	g_366408	-
@@ -981,7 +954,6 @@
 0x322c00	fillFloatRamp	guess
 0x9bb820	g_9bb820	-
 0x9bb828	g_9bb828	-
-0x9bdb64	g_9bdb64	-
 0x9b4528	g_9b4528	-
 0x9b452c	g_9b452c	-
 0x17a6c0	FUN_0017a6c0	-
@@ -1006,10 +978,6 @@
 0x1DDEA30	g_1ddea30	-
 0x9cbd50	g_ents_9cbd50	-
 0x9bd9b8	g_9bd9b8	-
-0x9bdd9d	g_9bdd9d	-
-0x9bddc0	g_9bddc0	-
-0x9bdca4	g_9bdca4	-
-0x9bdeec	g_9bdeec	-
 0x361d20	g_vecFnTable	-
 0x1cc2480	g_1cc2480	-
 0x1cc24a0	g_1cc24a0	-
@@ -1156,7 +1124,6 @@
 0x415CD8	g_415cd8	-
 0x415CE0	g_415ce0	-
 0x361df0	D_361DF0	-
-0x9bdc10	D_009BDC10	-
 0x362AF0	s_362af0	-
 0x363420	s_363420	-
 0x9B4870	g_9b4870	-
@@ -1449,7 +1416,6 @@
 0x1dfbdc8	g_1dfbdc8	-
 0x405398	s_405398	-
 0x405490	s_405490	-
-0x9BDB79	D_009BDB79	-
 0x39a928	g_39a928	-
 0x39a938	g_39a938	-
 0x39a939	g_39a939	-
@@ -1512,7 +1478,6 @@
 0x35E7C8	g_35e7c8	-
 0x35e9b8	g_35e9b8	-
 0x9b4084	g_9b4084	-
-0x9bdb86	g_9bdb86	-
 0x19c6c0	FUN_0019c6c0	-
 0x209fd0	FUN_00209fd0	-
 0x1c0a498	g_1c0a498	-
@@ -1543,7 +1508,6 @@
 0x331180	FUN_00331180	-
 0x405580	s_405580	-
 0x352240	s_352240	-
-0x9bdb80	g_9bdb80	-
 0x92ef60	g_92ef60	-
 0x92ef68	g_92ef68	-
 0x92ef70	g_92ef70	-
@@ -1567,7 +1531,6 @@
 0x9bec40	g_9bec40	-
 0x4049e8	g_4049e8	-
 0x9cb290	g_9cb290	-
-0x9bdd98	g_9bdd98	-
 0x3485e0	FUN_003485e0	-
 0x405200	g_405200	-
 0x3d4068	g_3d4068	-
@@ -1586,8 +1549,6 @@
 0x3d96e0	s_3d96e0	-
 0x405528	s_405528	-
 0x9e95d0	g_9e95d0	-
-0x9BDCA0	g_9bdca0	-
-0x9BDEE8	g_9bdee8	-
 0x35C2F0	g_35c2f0	-
 0x12E9C0	FUN_0012e9c0	-
 0x392150	g_392150	-
@@ -1653,7 +1614,6 @@
 0x1de4340	g_1de4340	-
 0x1de4338	g_1de4338	-
 0x9e95a0	g_9e95a0	-
-0x9bdddc	g_9bdddc	-
 0x415d38	g_415d38	-
 0x35e200	g_35e200	-
 0x3923d0	g_3923d0	-
@@ -1663,7 +1623,6 @@
 0x362d10	g_362d10	-
 0x362040	s_362040	-
 0x361f50	s_361f50	-
-0x9bdb7e	g_9bdb7e	-
 0x9bad80	g_9bad80	-
 0x364270	g_c1f0_0	-
 0x364274	g_c1f0_1	-

@@ -3,18 +3,15 @@
 
 typedef struct { short x, y, z; char c6, c7, c8, c9; int w; } RecA;
 typedef struct { short x, y, z; char c6, c7, c8, c9; unsigned short w; } RecB;
-extern unsigned char g_9bdb94[];
-extern unsigned char g_9bdc9d[];
 extern unsigned char g_9bda58[];
-extern unsigned char g_9bdb64[];
 
 /* FUN_0017cff0 0x17CFF0, 624 bytes */
 void FUN_0017cff0(unsigned char id)
 {
     int off = id * 0x248;
-    unsigned char *p = g_9bdc9d + off;
-    unsigned short wb = *(unsigned short *)(g_9bdb64 + off);
-    int wa = *(int *)(g_9bdb94 + off);
+    unsigned char *p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + off);
+    unsigned short wb = *(unsigned short *)((char *)&g_sides[0].h14 + off);
+    int wa = *(int *)((char *)&g_sides[0].i44 + off);
     short x = p[0];
     short y = p[0x20];
     short z = p[0x40];

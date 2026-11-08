@@ -33,7 +33,7 @@ void FUN_001a3240(int a0, int b)
             if (b != 0) return;
             b = (signed char)g_9e9480;
         } else {
-            if (g_9bdb5a[(signed char)b * 0x248] == 2) return;
+            if (g_sides[(signed char)b].b0a == 2) return;
         }
         if (g_9e9478 & 0xFF000000) {
             if ((signed char)b != g_9e9490) return;

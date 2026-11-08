@@ -383,7 +383,6 @@ extern char *g_92ef88;               /* 0x92EF88, base of u16 offset table */
 extern char *g_92ef80;                /* 0x92EF80, base of u16 offset table */
 extern signed char g_ctype_tbl[];          /* 0x3DD6E8 */
 
-extern struct { struct { short v; short pad; } e[0x92]; } g_9bdb88[]; /* 0x9BDB88, stride 0x248 */
 extern signed char g_9bd4f8;
 extern int g_9bd520, g_9bd524, g_9bd528, g_9bd52c; /* 0x9BD520.. */
 extern char s_3def18[];
@@ -398,7 +397,6 @@ extern int g_1dcf02c; /* 0x1DCF02C */
 extern int g_1dcf030; /* 0x1DCF030 */
 extern short g_1dcf010; /* 0x1DCF010 */
 extern unsigned short g_92ef30, g_92ef32, g_92ef34, g_92ef36, g_92ef38;
-extern int g_sideWords[];   /* 0x9BDBF8 = g_sides+0xA8, indexed in Side (0x248) strides by FUN_001635f0 */
 extern unsigned int g_9b47e0[];     /* 0x9B47E0, 2-bit counters, 16 per word */
 extern unsigned char g_9bb830[]; /* 0x9BB830 */
 extern unsigned char g_9bb831; /* 0x9BB831, separate symbol in original */
@@ -425,7 +423,6 @@ extern unsigned char g_9b4060; /* 0x9B4060 */
 
 typedef int (*Fn160f80)(short *, int, int);
 extern Fn160f80 g_361da0[16];
-extern int *g_sideObjTbl[];   /* 0x9BDC90 = g_sides+0x140, 0x248-byte stride, 4 ptrs per side */
 
 typedef int (*ShortFn)(void);
 extern ShortFn g_365d00[]; /* 0x365D00 */
@@ -453,8 +450,6 @@ extern int g_9ba798; /* 0x9BA798 */
 extern int g_9ba7a0; /* 0x9BA7A0 */
 extern short *g_9ba7b0; /* 0x9BA7B0 */
 extern short g_3637f8; /* 0x3637F8 */
-extern unsigned char g_9bdb78[]; /* 0x9BDB78 = g_sides+0x28 (member order bytes) */
-extern unsigned char g_9bdcac[];/* 0x9BDCAC, = g_sides+0x15C, separate symbol in original */
 int FUN_0018bc20(short *p);
 void FUN_00189dc0(void *p, int a, int b, int c, int d, int e);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
@@ -503,9 +498,6 @@ extern unsigned char g_9e9500; /* 0x9E9500 */
 typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned char *data; } Node307;
 extern Node307 *g_nodeHead; /* 0x1D347A4 */
 extern Node307 g_nodePool[]; /* 0x1D36280, 0x1610 bytes: 470 nodes + 8 pad (fun_00307f20 traps at n >= 470) */
-extern unsigned char g_9bdb86[]; /* 0x9BDB86 = g_sides+0x36, 0x248 stride, short field */
-extern unsigned char g_9bdb7e[]; /* 0x9BDB7E = g_sides+0x2E, 0x248 stride, short field */
-extern unsigned char g_9bdb57[];/* 0x9BDB57 = g_sides+7, 0x248 stride */
 extern unsigned char g_9b4538; /* 0x9B4538 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
 extern ListNode *g_listHead; /* 0x1D347B0 */
@@ -551,7 +543,6 @@ extern unsigned char g_1dde85d;
 extern unsigned char g_1dde85e;
 extern unsigned char g_1dde85f;
 extern unsigned char g_92f35a; /* 0x92F35A = g_settings+2 */
-extern unsigned char g_9bdb55[]; /* 0x9BDB55 = g_sides+5, 0x248 stride */
 typedef struct { float v[2]; volatile unsigned char n[2]; char pad[14]; } S92f13c; /* 0x18 stride */
 extern S92f13c g_92f13c[]; /* 0x92F13C */
 typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 stride */
@@ -567,7 +558,6 @@ extern int g_1d33b20[32];            /* 0x1D33B20 */
 extern int g_1d33ba0;                /* 0x1D33BA0 */
 typedef struct N308a20 { int pad0; struct N308a20 *next; struct { char pad[0xc]; int idx; char data[1]; } *obj; } N308a20;
 extern N308a20 *g_1d347b4;           /* 0x1D347B4 */
-extern unsigned char g_9bdb5a[]; /* 0x9BDB5A = g_sides+0xA, 0x248 stride */
 extern short g_9bda78;           /* 0x9BDA78 */
 extern short g_9bda7a;           /* 0x9BDA7A */
 extern unsigned char g_9bdb10;   /* 0x9BDB10 */
@@ -773,7 +763,7 @@ extern char s_35e7c0[];
 typedef struct { short v[32]; } Tbl3630a0;
 extern Tbl3630a0 g_tbl_3630a0;
 extern int FUN_00173330(int a, int b, int c);
-extern unsigned char g_9bdca0, g_9bdee8, g_35c2f0[];
+extern unsigned char g_35c2f0[];
 extern void FUN_0012e9c0(int, int, int, int, int);
 extern char s_3df5f0[];
 extern char s_3df610[];

@@ -5,7 +5,6 @@ typedef struct F185420Inner { char pad[0x498]; unsigned flags; } F185420Inner;
 typedef struct F185420Obj { char pad[0x10]; F185420Inner *inner; } F185420Obj;
 typedef struct F185420Arg { char pad[0xdc]; unsigned dc; char pad2[0x498 - 0xe0]; unsigned flags; } F185420Arg;
 
-extern unsigned char g_9bdb55[];
 
 /* FUN_00185420 0x185420, 208 bytes */
 int FUN_00185420(F185420Arg *arg)
@@ -19,7 +18,7 @@ int FUN_00185420(F185420Arg *arg)
 
     if (arg->flags & 0x800000) {
         off = ((arg->dc & 0xc) >> 2) * sizeof(Side);
-        n = *(g_9bdb55 + off);
+        n = *(unsigned char *)((char *)&g_sides[0].b05 + off);
         {
             for (i = 0, p = (unsigned char *)&g_sides[(arg->dc & 0xc) >> 2]; i < n; i++, p++) {
                 side = &g_sides[(arg->dc & 0xc) >> 2];

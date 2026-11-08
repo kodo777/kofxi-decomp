@@ -5,7 +5,7 @@
 void *FUN_0033aaa0(unsigned *p, void *v)
 {
     if (g_gameMode != 8) {
-    } else if (g_practice.o0 != 2 && g_practice.o1 != 11 && g_practice.o3 == 1 && g_9bdb57[((p[55] & 0xc) >> 2) * 0x248] == 0) {
+    } else if (g_practice.o0 != 2 && g_practice.o1 != 11 && g_practice.o3 == 1 && g_sides[(p[55] & 0xc) >> 2].b07 == 0) {
         v = (void *)6;
     }
     return v;

@@ -11,7 +11,7 @@ void FUN_00310630(int arg0)
     int i;
 
     if (g_sceneId != 0x102 && g_gameMode != 7) {
-        if (g_9bdb55[arg0 * 0x248] > 0) {
+        if (g_sides[arg0].b05 > 0) {
             i = 0;
             p = (unsigned char *)g_sides + arg0 * 0x248;
             q = p + 5;

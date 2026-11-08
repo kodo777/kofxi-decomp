@@ -10,7 +10,7 @@ void FUN_0019eb30(int side)
 {
     int s = side & 0xFF;
     int bit = 1 << s;
-    g_9bdb5a[s * 0x248] = 0;
+    g_sides[s].b0a = 0;
     g_9bdb10 &= ~bit;
     g_9bdb00 |= bit;
     FUN_0019eda0();

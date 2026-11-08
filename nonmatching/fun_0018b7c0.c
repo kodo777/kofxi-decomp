@@ -1,9 +1,6 @@
 /* NON-MATCHING best attempt: best 99.4%: struct-pass retry (5 checks): 'unsigned char r;' left uninitialised (was r = s, which added andi 0xff) fixed the daddiu li's and the tail; only diff left: in the g_92f35a == 0 branch the two bases swap registers (target a1 = g_9bdc9d member base, v0 = g_9bdb51/b01 base; ours the reverse). Tried p = g_9bdc9d + off form (as matched 0x18B5F0), g_sides[s].member[b01 & 0xf].m01, separate b temp first. Permuter candidate (register-only) */
 #include "symbols.h"
 
-extern unsigned char g_9bdc9d[];
-extern unsigned char g_9bdb51[];
-extern unsigned char g_9bdb54[];
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
 
 /* FUN_0018b7c0 0x18B7C0, 592 bytes */
@@ -16,11 +13,11 @@ unsigned char FUN_0018b7c0(int s)
     unsigned char r;
 
     if (g_92f35a == 0) {
-        int b = (g_9bdb51[s * 0x248] & 0xf) << 5;
-        p = g_9bdc9d + s * 0x248;
+        int b = (g_sides[s].b01 & 0xf) << 5;
+        p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
         idx = p[b];
     } else {
-        idx = g_9bdc9d[s * 0x248];
+        idx = g_sides[s].member[0].m01;
     }
     {
         unsigned char *q = (unsigned char *)&g_sides[s] + 0x14d;
@@ -53,6 +50,6 @@ unsigned char FUN_0018b7c0(int s)
         else if ((a & (int)0xff000000) == 0x40000000) r = 19;
         else if ((a & (int)0xff000000) == (int)0x80000000) r = 20;
     }
-    g_9bdb54[s * 0x248] = r;
-    return g_9bdb54[s * 0x248];
+    g_sides[s].b04 = r;
+    return g_sides[s].b04;
 }

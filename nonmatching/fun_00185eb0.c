@@ -3,8 +3,8 @@
 
 void FUN_00185eb0(int side, int a, int b) {
     int off = side * 0x248;
-    unsigned char *ord = g_9bdb78 + off;
-    unsigned char *slot = g_9bdcac + off;
+    unsigned char *ord = (unsigned char *)((char *)&g_sides[0].b28 + off);
+    unsigned char *slot = (unsigned char *)((char *)&g_sides[0].member[0].m10 + off);
     unsigned char x = ord[a];
     unsigned char y = ord[b];
     ord[a] = y;

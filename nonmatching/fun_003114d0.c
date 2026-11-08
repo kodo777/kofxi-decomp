@@ -1,14 +1,8 @@
 /* NON-MATCHING best attempt: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) */
 #include "symbols.h"
 
-typedef struct S32 { short s; char pad[30]; } S32;
-
 extern short g_9bd9b8;
 extern unsigned char g_9bdaa0;
-extern unsigned char g_9bdd9d;
-extern unsigned char g_9bddc0;
-extern S32 g_9bdca4[];
-extern S32 g_9bdeec[];
 
 #define TIE() \
     if (g_9bd9b8 == 0) { \
@@ -42,29 +36,29 @@ int FUN_003114d0(void)
                     }
                 }
             }
-            if (neg[0] == g_9bdb55[0] && neg[1] == g_9bdd9d) return 2;
-            if (neg[0] == g_9bdb55[0]) return 1;
-            if (neg[1] == g_9bdd9d) return 0;
-            if (g_9bdb55[0] < g_9bdd9d) {
+            if (neg[0] == g_sides[0].b05 && neg[1] == g_sides[1].b05) return 2;
+            if (neg[0] == g_sides[0].b05) return 1;
+            if (neg[1] == g_sides[1].b05) return 0;
+            if (g_sides[0].b05 < g_sides[1].b05) {
                 if (pos[0] > 0) return 0;
             }
-            if (g_9bdd9d < g_9bdb55[0]) {
+            if (g_sides[1].b05 < g_sides[0].b05) {
                 if (pos[1] > 0) return 1;
             }
             if (pos[0] > pos[1]) return 0;
             if (pos[1] > pos[0]) return 1;
             return 2;
         } else {
-            short y = *(short *)((char *)g_9bdeec + (g_9bddc0 << 5));
-            short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
+            short y = *(short *)((char *)&g_sides[1].member[0].s08 + (g_sides[1].b28 << 5));
+            short x = *(short *)((char *)&g_sides[0].member[0].s08 + (g_sides[0].b28 << 5));
             if (x > y) return 0;
             if (y > x) return 1;
             return 2;
         }
     }
     if (g_92f35a != 0) {
-        int y = *(short *)((char *)g_9bdeec + (g_9bddc0 << 5));
-        short x = *(short *)((char *)g_9bdca4 + (g_9bdb78[0] << 5));
+        int y = *(short *)((char *)&g_sides[1].member[0].s08 + (g_sides[1].b28 << 5));
+        short x = *(short *)((char *)&g_sides[0].member[0].s08 + (g_sides[0].b28 << 5));
         if (x < 0 && (short)y < 0) return 2;
         if (x < 0) return 1;
         if ((short)y < 0) return 0;
