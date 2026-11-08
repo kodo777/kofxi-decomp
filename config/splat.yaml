@@ -803,7 +803,7 @@ segments:
       - [0x76BB0, c, fun_00176ab0]   # game
       - [0x76BE0, asm, game_176ae0]   # game
       - [0x76CF0, c, fun_00176bf0]   # game
-      - [0x76DB0, asm, game_176cb0]   # game
+      - [0x76DB0, c, fun_00176cb0]   # game
       - [0x76EA0, c, fun_00176da0]   # game
       - [0x76EB0, asm, game_176db0]   # game
       - [0x771C0, c, fun_001770c0]   # game
