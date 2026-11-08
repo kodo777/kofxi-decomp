@@ -2,8 +2,6 @@
 
 extern unsigned char g_9bdb10;
 extern unsigned char g_9bdaf8;
-extern unsigned char g_9bdc9d[];
-extern unsigned char g_9bdb53[];
 extern unsigned char D_35E380[];
 
 /* FUN_0014ccb0 0x14CCB0, 368 bytes */
@@ -29,7 +27,7 @@ unsigned char FUN_0014ccb0(void)
             }
         }
     }
-    p = g_9bdc9d + s * 0x248;
+    p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
     a = p[0];
     b = p[0x20];
     c = p[0x40];
@@ -37,5 +35,5 @@ unsigned char FUN_0014ccb0(void)
         if (a == 0x12 || b == 0x12 || c == 0x12) return 0x25;
         if (a == 8 || b == 8 || c == 8) return 0x29;
     }
-    return D_35E380[p[g_9bdb53[s * 0x248] << 5]];
+    return D_35E380[p[g_sides[s].b03 << 5]];
 }
