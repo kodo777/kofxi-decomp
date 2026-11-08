@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: 89.2%: CW unrolls the 2-byte zero-init loop (inline helper, volatile, manual loop all unrolled; target keeps loop with null check); tail compare reg order/branch sense differs as in 0x14CE20; hi.val base folds as g_slots+0x4155 vs target D_00419F15 */
+/* NON-MATCHING best attempt: best 94.4%: pass-4 retry: '#pragma opt_unroll_loops off' keeps the 2-byte clear loop (bnez, unsigned n) and a single best.b load with 'if (c == bb) return hi.idx; return best.a;' fixes the tail; left: loop regs (target p=v1 n=v0 with li 2 after the loads; ours p=a4 n=a3 li first) and the pragma adds one nop (after 'sh a1,14(sp)' in the main loop), 8 bytes long. Pragma only on an inline helper does not stop the unroll; opt_unroll_count 1 does nothing */
 #include "symbols.h"
 #include "slot.h"
 
@@ -26,6 +26,7 @@ static inline void clr(volatile unsigned char *p, int n)
     }
 }
 
+#pragma opt_unroll_loops off
 /* FUN_0014cf30 0x14CF30, 336 bytes */
 unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
 {
@@ -37,7 +38,7 @@ unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
     best.b = g_35e3ba;
     {
         volatile unsigned char *p = &hi.idx;
-        int n = 2;
+        unsigned int n = 2;
         if (p != 0) {
             do {
                 *p = 0;
@@ -65,11 +66,14 @@ unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
             hi.idx = i;
         }
     }
-    if (c < (unsigned short)best.b) {
-        return 0xff;
+    {
+        unsigned short bb = best.b;
+        if (c < bb) {
+            return 0xff;
+        }
+        if (c == bb) {
+            return hi.idx;
+        }
     }
-    if (c != (unsigned short)best.b) {
-        return best.a;
-    }
-    return hi.idx;
+    return best.a;
 }
