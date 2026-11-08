@@ -780,3 +780,8 @@ extern short g_9bddae, g_9bdb66;
 extern unsigned char g_9bdab9;
 typedef struct { int v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;
 extern KeyEnt8 g_3dd770[];
+extern char s_3ef8e0[];
+extern char s_3ef8e8[];
+extern char s_3ef8f0[];
+extern char s_3ef900[];
+extern SceneFn g_1dfbe8c;
