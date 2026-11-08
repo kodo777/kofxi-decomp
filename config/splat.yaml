@@ -1974,7 +1974,7 @@ segments:
       - [0x223880, c, fun_00323780]   # game
       - [0x223920, c, fun_00323820]   # game
       - [0x223960, c, fun_00323860]   # game
-      - [0x223990, asm, game_323890]   # game
+      - [0x223990, c, fun_00323890]   # game
       - [0x223A80, c, fun_00323980]   # game
       - [0x223AE0, asm, game_3239e0]   # game
       - [0x223BD0, c, fun_00323ad0]   # game
