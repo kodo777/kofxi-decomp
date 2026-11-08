@@ -1,0 +1,36 @@
+#include "symbols.h"
+
+typedef struct P { short x; short y; } P;
+typedef struct T {
+    short x; short y; char pad[0x34]; int v38; int v3c; char pad2[0x38]; unsigned char f78;
+} T;
+typedef struct D {
+    short x; short y; char pad[0x34]; int v38; int v3c; char pad2[0x38]; unsigned char f78;
+    char pad3[0x1b3]; int ox; int oy;
+} D;
+
+extern T *FUN_001559f0(int a);
+
+/* FUN_0032ace0 0x32ACE0, 240 bytes */
+int FUN_0032ace0(P *p, D *d, int c)
+{
+    short px = p->x;
+    short py = p->y;
+    T *t = FUN_001559f0(c);
+    d->f78 = t->f78;
+    if (t->f78 & 2) {
+        d->x = t->x - (d->ox + px);
+        d->v38 = 0;
+    } else {
+        d->x = t->x + (d->ox + px);
+        d->v38 = 0;
+    }
+    if (t->f78 & 1) {
+        d->y = t->y - (d->oy + py);
+        d->v3c = 0;
+    } else {
+        d->y = t->y + (d->oy + py);
+        d->v3c = 0;
+    }
+    return 2;
+}
