@@ -791,3 +791,7 @@ extern SceneFn g_1dfbe8c;extern unsigned short g_3d4c58[]; /* 0x3D4C58 */
 
 /* 0x2066a0 */
 extern char s_399e90[], s_399ea8[], s_399f14[], s_399f20[], s_39a028[];
+
+/* FUN_00339930 globals */
+extern unsigned char g_9cb241, g_9cb242, g_9cb243, g_9cb244, g_9cb245, g_9cb246, g_9cb247, g_9cb248, g_9cb249, g_9cb24a;
+extern unsigned char g_1dde868, g_1dde869, g_1dde86a, g_1dde86b, g_1dde86c, g_1dde86d, g_1dde86e, g_1dde870, g_1dde872;
