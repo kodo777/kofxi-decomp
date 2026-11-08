@@ -1948,7 +1948,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1936 | 0x3021d0 | FUN_003021d0 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 1937 | 0x302280 | FUN_00302280 | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
 | 1938 | 0x30d3f0 | FUN_0030d3f0 | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030d3f0.c |
-| 1939 | 0x310630 | FUN_00310630 | 176 | rest | calls1 | 00357f30 | parked | parked after batch 20261107-203500 / batch note: best 78.9%: loop/regs (s0=i,s1=q,s2=p) match; remaining diff is scheduling: target has beql+ld ra delay slot, trailing nop after loop bnez, lui of g_9bdb55 placed after the a0*0x248 chain (ours hoists lui, and lui g_sides placement differs). Tried nested vs early-return, for vs do-while, off local vs inline, decl orders. |
+| 1939 | 0x310630 | FUN_00310630 | 176 | rest | calls1 | 00357f30 | matched | src/fun_00310630.c |
 | 1940 | 0x312630 | FUN_00312630 | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | matched | src/fun_00312630.c |
 | 1941 | 0x312820 | FUN_00312820 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00312820.c |
 | 1942 | 0x31eeb0 | FUN_0031eeb0 | 176 | rest | calls3 | 0031ea70 0031ea90 0031eb30 | matched | src/fun_0031eeb0.c |
