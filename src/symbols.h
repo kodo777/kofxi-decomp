@@ -335,6 +335,9 @@ extern struct { char pad[0x59]; unsigned char flag; } *g_9bd0c8; /* 0x9BD0C8 */
 extern float g_9bd580; /* 0x9BD580 */
 extern int g_1c09be0; /* 0x1C09BE0 */
 extern char g_1c0a210[]; /* 0x1C0A210 */
+extern char g_403d78[];
+extern char g_70000060[];
+extern char g_70000000[];
 extern char g_1c0a090[]; /* 0x1C0A090 */
 extern int g_1c09be4; /* 0x1C09BE4 */
 extern int g_1c09be8; /* 0x1C09BE8 */
