@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 typedef struct { unsigned char b; char pad[79]; } E80;
-typedef struct { int w; char pad[0x244]; } E248;
-extern E248 g_9bdb94[];
 extern E80 D_9BB6F4[];
 extern unsigned short g_9bb6b0[];
 extern unsigned short g_9bb6b8[];
@@ -13,7 +11,7 @@ extern int FUN_0017c330(int);
 void FUN_0019eda0(unsigned char a)
 {
     int i = a;
-    int r = FUN_0017c330(g_9bdb94[i].w);
+    int r = FUN_0017c330(g_sides[i].i44);
     if (r < 10) {
         unsigned char *p = &g_9bda58[i];
         unsigned char t;

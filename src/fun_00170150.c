@@ -25,7 +25,7 @@ void FUN_00170150(int *arg)
     g_sides[i].b07 = 0;
     t = (obj->id & 0xc) >> 2;
     j = (unsigned char)t;
-    *(short *)(g_9bdb7e + j * 0x248) = 1200;
+    g_sides[j].h2e = 1200;
     FUN_0017ec50(obj, j);
     FUN_00141b90(obj);
 }

@@ -14,7 +14,7 @@ void FUN_001852a0(int *arg0)
   if (new_var >= 0)
   {
     int r = FUN_0018a520(*p);
-    if (r == g_9bdb55[(*p) * 0x248])
+    if (r == g_sides[*p].b05)
     {
       FUN_001854f0(p, new_var);
     }

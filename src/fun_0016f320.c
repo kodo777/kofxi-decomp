@@ -16,7 +16,7 @@ void FUN_0016f320(int *arg)
     obj->state |= 0xc000;
     obj->b8c |= 0x3c;
     obj->h3a4 |= 0x80;
-    *(short *)(g_9bdb86 + i * 0x248) = 600;
+    g_sides[i].h36 = 600;
     obj->flags270 = 4;
     FUN_0017ec50(obj);
     FUN_00141b90(obj);

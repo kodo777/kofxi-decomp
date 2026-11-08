@@ -14,7 +14,7 @@ void FUN_00185720(int *arg0)
     p = (unsigned char *)arg0[4];
     i = FUN_001857c0(p);
     if (i >= 0 && (v = FUN_0018a520(*p)) > 0) {
-        if (v == g_9bdb55[*p * 0x248]) {
+        if (v == g_sides[*p].b05) {
             FUN_001859f0(p, i);
         } else {
             FUN_001859e0(p, i);

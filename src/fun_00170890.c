@@ -17,7 +17,7 @@ void FUN_00170890(int *arg)
     obj->state &= 0x80800001;
     obj->flags498 |= 0x10000000;
     i = (obj->id & 0xc) >> 2;
-    *(short *)(g_9bdb86 + (i & 0xff) * 0x248) = 600;
+    g_sides[i & 0xff].h36 = 600;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
