@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_9bdc9d[];
-extern unsigned char g_9bdb51[];
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
 
 /* FUN_0018b5f0 0x18B5F0, 464 bytes */
@@ -13,10 +11,10 @@ unsigned char FUN_0018b5f0(int s)
     unsigned char r;
 
     if (g_92f35a == 0) {
-        p = g_9bdc9d + s * 0x248;
-        idx = p[(g_9bdb51[s * 0x248] & 0xf) << 5];
+        p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
+        idx = p[(g_sides[s].b01 & 0xf) << 5];
     } else {
-        idx = g_9bdc9d[s * 0x248];
+        idx = g_sides[s].member[0].m01;
     }
     v = D_364120[idx].v;
     if (v == 0x1) r = 0;
