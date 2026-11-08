@@ -2287,7 +2287,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2275 | 0x31f1f0 | FUN_0031f1f0 | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 task_initPool 00156350 0 | matched | src/fun_0031f1f0.c |
 | 2276 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329310.c |
 | 2277 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329560.c |
-| 2278 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | todo |  |
+| 2278 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | matched | src/fun_0032c930.c |
 | 2279 | 0x339930 | FUN_00339930 | 272 | rest | calls1 | 0033ba10 | todo |  |
 | 2280 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 00156350 001a48c0 002099d0 task_setOrCreate 003430a | todo |  |
 | 2281 | 0x347ea0 | FUN_00347ea0 | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 001a3420 002099d0 0020fe58 003472 | todo |  |
