@@ -9,11 +9,11 @@ int FUN_0012ed00(unsigned char *p, int k)
         break;
     case 1:
     case 2:
-        if (g_9bdca0 == p[4]) return;
+        if (g_sides[0].member[0].charaId == p[4]) return;
         break;
     case 4:
     case 5:
-        if (g_9bdee8 == p[4]) return;
+        if (g_sides[1].member[0].charaId == p[4]) return;
         break;
     }
     g_411d10 = FUN_0032c8b0(5, g_35c2f0[p[4]]);

@@ -4,7 +4,6 @@ extern void FUN_0033dda0(unsigned char a);
 extern unsigned char FUN_0033de90(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern int FUN_00321410(unsigned char *p, int a);
-extern unsigned char g_9bdd98[];
 
 /* FUN_0033e0b0 0x33E0B0, 192 bytes */
 void FUN_0033e0b0(unsigned char arg)
@@ -17,7 +16,7 @@ void FUN_0033e0b0(unsigned char arg)
     int n;
 
     if (arg & 1) {
-        p = g_9bdd98;
+        p = (unsigned char *)&g_sides[1];
     } else {
         p = (unsigned char *)&g_sides[0];
     }

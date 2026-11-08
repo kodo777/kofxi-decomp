@@ -1,17 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_9bdc9d[];
-extern unsigned char g_9bdcbd[];
-extern unsigned char g_9bdccc[];
-extern unsigned char g_9bdcdd[];
-extern unsigned char g_9bdcec[];
-extern unsigned char g_9bdee5[];
-extern unsigned char g_9bdef4[];
-extern unsigned char g_9bdf05[];
-extern unsigned char g_9bdf14[];
-extern unsigned char g_9bdf25[];
-extern unsigned char g_9bdf34[];
-
 extern void FUN_0014af50(void);
 extern void FUN_0014b2f0(unsigned char a, int b, unsigned char c);
 
@@ -19,10 +7,10 @@ extern void FUN_0014b2f0(unsigned char a, int b, unsigned char c);
 void FUN_0014b240(void)
 {
     FUN_0014af50();
-    FUN_0014b2f0(*g_9bdc9d, 0, *g_9bdcac);
-    FUN_0014b2f0(*g_9bdcbd, 1, *g_9bdccc);
-    FUN_0014b2f0(*g_9bdcdd, 2, *g_9bdcec);
-    FUN_0014b2f0(*g_9bdee5, 3, *g_9bdef4);
-    FUN_0014b2f0(*g_9bdf05, 4, *g_9bdf14);
-    FUN_0014b2f0(*g_9bdf25, 5, *g_9bdf34);
+    FUN_0014b2f0(g_sides[0].member[0].m01, 0, g_sides[0].member[0].m10);
+    FUN_0014b2f0(g_sides[0].member[1].m01, 1, g_sides[0].member[1].m10);
+    FUN_0014b2f0(g_sides[0].member[2].m01, 2, g_sides[0].member[2].m10);
+    FUN_0014b2f0(g_sides[1].member[0].m01, 3, g_sides[1].member[0].m10);
+    FUN_0014b2f0(g_sides[1].member[1].m01, 4, g_sides[1].member[1].m10);
+    FUN_0014b2f0(g_sides[1].member[2].m01, 5, g_sides[1].member[2].m10);
 }
