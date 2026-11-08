@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.2%: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) */
+/* NON-MATCHING best attempt: best 94.2%: pass-4 retry: with one g_sides symbol CW shares one lui for the two index bytes (b28 of sides 1 and 0), the target has one lui per byte and loads both before the bases. Tried index temps first (u8/int), member[i].s08, (&g_sides[1].b28)[0], char-base forms: no change | earlier: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) */
 #include "symbols.h"
 
 extern short g_9bd9b8;
