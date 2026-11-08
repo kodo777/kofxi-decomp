@@ -2298,7 +2298,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2286 | 0x355c40 | FUN_00355c40 | 272 | rest | calls1 | 0018a040 | matched | src/fun_00355c40.c |
 | 2287 | 0x358030 | FUN_00358030 | 272 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | matched | src/fun_00358030.c |
 | 2288 | 0x13cfa0 | FUN_0013cfa0 | 288 | rest | calls2 | 0013e7f0 00140740 | parked | parked after batch 20261109-050500 / batch note: best ~85%: structure/switch order (0,1,2) matches; only reg alloc differs (target r=v1 and loop idx t0, count reloaded into a0; ours uses a2/a4/v1 temps and a missing delay-slot lbu). Tried decl order, pointer vs index loop, case orders |
-| 2289 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | 00189f60 | failed | best 98.2%: only reg alloc differs (target q=a1,x=a0,e=v1; ours q=v1,x=a1,e=a0). Tried local x/e/q orders, ternary, if/else, Inner temp |
+| 2289 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | 00189f60 | parked | parked after batch 20261109-050500 / batch note: best 98.2%: only reg alloc differs (target q=a1,x=a0,e=v1; ours q=v1,x=a1,e=a0). Tried local x/e/q orders, ternary, if/else, Inner temp |
 | 2290 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | 00189f60 | todo |  |
 | 2291 | 0x166c40 | FUN_00166c40 | 288 | rest | calls3 | 00171ab0 00171ff0 001735d0 | todo |  |
 | 2292 | 0x16cfc0 | FUN_0016cfc0 | 288 | rest | calls3 | 00141b90 0016b500 00189e50 | todo |  |
