@@ -720,7 +720,8 @@ segments:
       - [0x6CD80, c, fun_0016cc80]   # game
       - [0x6CE10, c, fun_0016cd10]   # game
       - [0x6CEA0, c, fun_0016cda0]   # game
-      - [0x6CFB0, asm, game_16ceb0]   # game
+      - [0x6CFB0, c, fun_0016ceb0]   # game
+      - [0x6D0C0, asm, game_16cfc0]   # game
       - [0x6E040, c, fun_0016df40]   # game
       - [0x6E0E0, c, fun_0016dfe0]   # game
       - [0x6E180, c, fun_0016e080]   # game
