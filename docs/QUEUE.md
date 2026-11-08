@@ -854,7 +854,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 842 | 0x3555c0 | FUN_003555c0 | 384 | leaf | - |  | matched | src/fun_003555c0.c |
 | 843 | 0x12f9c0 | FUN_0012f9c0 | 400 | leaf | fpu |  | matched | src/fun_0012f9c0.c |
 | 844 | 0x1503e0 | FUN_001503e0 | 400 | leaf | - |  | matched | src/fun_001503e0.c |
-| 845 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q |
+| 845 | 0x183930 | FUN_00183930 | 416 | leaf | - |  | matched | src/fun_00183930.c |
 | 846 | 0x18a2f0 | sides_getB06Mask | 416 | leaf | - |  | matched | src/fun_0018a2f0.c |
 | 847 | 0x17abb0 | FUN_0017abb0 | 432 | leaf | fpu |  | matched | src/fun_0017abb0.c |
 | 848 | 0x151af0 | FUN_00151af0 | 448 | leaf | fpu |  | matched | src/fun_00151af0.c |

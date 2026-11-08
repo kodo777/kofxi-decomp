@@ -1,16 +1,18 @@
-/* NON-MATCHING best attempt: best ~93%: retry2 (3 att) reached 92.8%: Side* indexed loops 86.8%; loop1 q[30+i] indexed + loop2 q++/q[64] puts best in v1 (as target) but then i takes v0 and base goes to a1; target computes side*0x248 before lui g_sides and inits i (a2) early, loop2 counter is a separate reg (t5); separate j counter no change. Next: try base expr (char*)g_sides+side*0x248 order, i declared/initialized before q */
 #include "symbols.h"
 #include "scene.h"
 
 /* FUN_00183930 0x183930, 416 bytes */
 signed char FUN_00183930(char *self, int side)
 {
-    int **q = (int **)&g_sides[side];
-    long best = -1;
     int i;
+    long best;
     int j;
+    int **q;
 
-    for (i = 0; i < 3; i++) {
+    best = -1;
+    i = 0;
+    q = (int **)&g_sides[side];   /* Side.memberPtr[] at q[30], the 0x100 table at q[64] */
+    for (; i < 3; i++) {
         if (q[30 + i]) {
             char *o = *(char **)((char *)q[30 + i] + 0x10);
             unsigned f = *(unsigned *)(o + 0x49c);
