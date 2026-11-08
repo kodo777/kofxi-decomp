@@ -416,3 +416,9 @@ FUN_00209a40 matched (retry, 92.1% -> 100%): countdown of g_1dfbe90; the once-ma
 
 ### 2026-11-08 after pass 4: 0x20ED00 relabelled library
 Pinned `lib` in config/label_overrides.tsv. Neighbours checked: callers 0x225F58/0x225FD8 are library; 0x20ED98..0x2FDD60 (3,429 functions) all library; the preceding 0x20EBB0 calls game code (0x20C180 ...) and stays game. Splat segment lib_20ed90 becomes lib_20ed00. Game totals 3001 -> 3000 functions, 857,312 -> 857,160 bytes (65.07% / 26.03%). make verify MATCH.
+
+### 2026-11-08 after pass 4: routing the improved parked rows
+queue_pct.tsv already held the pass-4 bests (0x14CF30 94.4, 0x185420 96.0, 0x18B7C0 99.5). diffkind now: 0x14CF30 structural (86/84 words), 0x185420 structural (53/52 words), 0x18B7C0 register 5/145.
+- 0x18B7C0 (>= 95, register-only): parked-permuter candidate; `parked_perm.py --list` puts it 3rd (after 0x341860 99.7, 0x203B00 99.6). No row change needed.
+- 0x185420 (>= 95, structural): parked -> `retry` (Opus first). `fn.py retry` only accepts failed/blocked rows, so the row was set the same way by hand.
+- 0x14CF30 (94.4 < 95): stays parked.
