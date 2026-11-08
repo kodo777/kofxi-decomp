@@ -12,6 +12,15 @@ an exact property of the compiler, unlike the delay-slot fingerprint; it is now 
 and a hard rule in the classifier. Second hard rule: a function containing `syscall` is library (60 of the 89 syscall stubs in libkernl were
 labelled game before, because they are 16-aligned like CodeWarrior code).
 
+**Exception (2026-11-08): the first function of a library object can be 16-aligned.** The 8-mod-16 rule is one-way: an 8-aligned start is
+library, but a 16-aligned start is not proof of CodeWarrior. The linker aligns each object's .text to 16, so the first function of a GCC object
+starts 16-aligned and only the ones after it show GCC's 8-byte alignment. 0x20ED00 (152 B) is such a case: it opens the library region
+0x20ED00-0x2FDFA0, is followed by 8-aligned 0x20ED98, and was labelled game. Evidence that it is GCC-built: `sd` saves of s-registers (1 of 1,946
+matched CW game functions, 4,337 of 7,050 library functions), `lui t5/t6/t7` address temps (6 of 1,946 CW, 485 of 7,050 library), and its rodata
+strings `gssLobbyInit` / `Server[%d][%d]` (network lobby SDK). Its queue row is `gcc-unit`; the label is left as is (a relabel would change
+the game totals). A scan of every game-labelled function directly before an 8-aligned library function found only one other: 0x1A58D0, which is
+matched in CW, so it is correctly game.
+
 ## Pocket review (the deferred review)
 Method (`scripts/classify.py`): every run of at most 100 functions is compared with its neighbours. If at least 80% of the edges that
 leave the run (calls in either direction, address constants) go to the other class, the run flips (library -> game only if all starts are 16-aligned).
