@@ -2234,7 +2234,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2222 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | matched | src/fun_0020d030.c |
 | 2223 | 0x2fef50 | FUN_002fef50 | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | matched | src/fun_002fef50.c |
 | 2224 | 0x2ff940 | FUN_002ff940 | 256 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fdff0 002fe0d0 002fe270 | matched | src/fun_002ff940.c |
-| 2225 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | todo |  |
+| 2225 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a90.c |
 | 2226 | 0x328600 | FUN_00328600 | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | todo |  |
 | 2227 | 0x32bf10 | FUN_0032bf10 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
 | 2228 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | todo |  |

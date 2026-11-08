@@ -429,5 +429,8 @@ Retry, 99.1% -> 100% on attempt 3 of 3: both globals (g_9bdb30, g_9bdb2c) read t
 ### 2026-11-08 FUN_003476e0 (0x3476E0) matched
 Retry, 95.8% -> 100% on attempt 1 of 3: x/y counters replaced by index expressions (`j * 32 + 208`, `i * 32 + 128`), with `i`/`j` reused for both loops, so CW creates the induction variables itself.
 
+### 2026-11-09 FUN_00307a90 (0x307A90) matched
+Attempt 1: resets the 0x307xxx node/list pool heads to 0 and memsets all pools (g_nodes307c60, g_nodePool, g_recNodes, g_listPool2, g_listPool, g_1d34cc0, g_recNodesB, g_poolB). Plain globals/externs matched first try.
+
 ### 2026-11-09 FUN_0014b090 (0x14B090) matched
 Attempt 5 of 6: clamp-to-48 local needs `daddiu`, so the param is `unsigned short a` (gives `move s3,a0` + `andi 0xffff`); `unsigned char b` param stops CSE of `b & 0xff` into a saved reg. Loads per-slot resource (slot 0/1) when id changes.
