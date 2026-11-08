@@ -2198,7 +2198,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2186 | 0x3365e0 | FUN_003365e0 | 240 | rest | calls1 | 0014e3f0 | matched | src/fun_003365e0.c |
 | 2187 | 0x3366d0 | FUN_003366d0 | 240 | rest | calls1 | 0014e3f0 | matched | src/fun_003366d0.c |
 | 2188 | 0x33a9b0 | FUN_0033a9b0 | 240 | rest | calls1 | 00189e50 | failed | best 99.5%: only slti at,v0,5 vs slti v0,v0,5 (and bnezl reg) differs; early return form + unsigned char v param matched layout; int temp for store gave 94% |
-| 2189 | 0x33dfc0 | FUN_0033dfc0 | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | todo | retry: best 97.9%: only the (f?3:0) uchar truncation differs (target computes in v0 then andi s1,v0,0xff; ours folds into s1, 4 bytes short). Tried t/n temps, & 0xff, cast, decl order |
+| 2189 | 0x33dfc0 | FUN_0033dfc0 | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | failed | best 97.9%: only the (f?3:0) uchar truncation differs (target computes in v0 then andi s1,v0,0xff; ours folds into s1, 4 bytes short). Tried t/n temps both orders, & 0xff, cast, decl order, static inline helper returning uchar, 3L:0L arms |
 | 2190 | 0x342680 | FUN_00342680 | 240 | rest | calls7,rodata1 | task_initPool task_create 00156280 001a4b00 00301ae0 0032c7d | todo |  |
 | 2191 | 0x346f20 | FUN_00346f20 | 240 | rest | calls6,rodata1 | 002099d0 0020f2a8 0020f2d8 00345d70 00346c60 00346f20 | todo |  |
 | 2192 | 0x347550 | FUN_00347550 | 240 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | todo |  |

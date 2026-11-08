@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.9%: only the (f?3:0) uchar truncation differs (target computes in v0 then andi s1,v0,0xff; ours folds into s1, 4 bytes short). Tried t/n temps, & 0xff, cast, decl order */
+/* NON-MATCHING best attempt: best 97.9%: only the (f?3:0) uchar truncation differs (target computes in v0 then andi s1,v0,0xff; ours folds into s1, 4 bytes short). Tried t/n temps both orders, & 0xff, cast, decl order, static inline helper returning uchar, 3L:0L arms */
 #include "symbols.h"
 
 extern void FUN_0033df10(unsigned char a, unsigned char b);
@@ -15,17 +15,15 @@ void FUN_0033dfc0(unsigned char a)
     int i;
     int m;
     int f = a & 1;
-    int t;
     unsigned char c, d;
 
     s0 = f ? (unsigned char *)&g_sides[1] : (unsigned char *)&g_sides[0];
-    n = f ? 3 : 0;
-    t = n;
+    n = f ? 3L : 0L;
     FUN_0033df10(a, 0);
     FUN_0033df10(a, 1);
     FUN_0033df10(a, 2);
     FUN_0033dda0();
-    m = (unsigned char)t;
+    m = n;
     for (i = 0; i < 3; i++) {
         c = FUN_0033de90();
         d = FUN_0013b010(c, 256);
