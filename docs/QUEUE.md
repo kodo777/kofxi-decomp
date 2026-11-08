@@ -2277,7 +2277,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2265 | 0x2066a0 | FUN_002066a0 | 272 | rest | calls5 | 00204440 00204480 00204b00 00204b10 00204be0 | matched | src/fun_002066a0.c |
 | 2266 | 0x208290 | FUN_00208290 | 272 | rest | calls6,rodata3 | task_initPool task_create 00156380 001a4610 001a4950 002083a | matched | src/fun_00208290.c |
 | 2267 | 0x208660 | FUN_00208660 | 272 | rest | calls5,rodata4 | task_create 00156380 00203940 00203ea0 002041a0 | matched | src/fun_00208660.c |
-| 2268 | 0x20a220 | FUN_0020a220 | 272 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
+| 2268 | 0x20a220 | FUN_0020a220 | 272 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | failed | best 98.2%: only missing 'move t0,v0' copy of FUN_0021ee90 result (ours compares v0 directly, 4 bytes smaller); tried register, temp copy, switch (79%). struct layout a[15]/b[9]/c[0xA4]/volatile d/e[0x20] matches stack |
 | 2269 | 0x20b7d0 | FUN_0020b7d0 | 272 | rest | calls1 | 0020a6f0 | todo |  |
 | 2270 | 0x20c440 | FUN_0020c440 | 272 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
 | 2271 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
