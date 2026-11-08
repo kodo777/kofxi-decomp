@@ -2229,7 +2229,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2217 | 0x1754e0 | FUN_001754e0 | 256 | rest | calls2,fpu | 001788c0 001a0b80 | matched | src/fun_001754e0.c |
 | 2218 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | matched | src/fun_001917c0.c |
 | 2219 | 0x19acb0 | FUN_0019acb0 | 256 | rest | calls4 | slots32_release 0019f300 0019f540 pool_freeBlockCoalesce | matched | src/fun_0019acb0.c |
-| 2220 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | failed | best 92.8%: only scheduling differs; target does lui g_9e9480/lbu cur before computing g_9bea26 base (ours hoists lui g_9bea26 early). Tried unsigned short cast*12, struct array, ushort[idx*6], shift form (worse). |
+| 2220 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | parked | parked after batch 20261109-000500 / batch note: best 92.8%: only scheduling differs; target does lui g_9e9480/lbu cur before computing g_9bea26 base (ours hoists lui g_9bea26 early). Tried unsigned short cast*12, struct array, ushort[idx*6], shift form (worse). |
 | 2221 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | todo |  |
 | 2222 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | todo |  |
 | 2223 | 0x2fef50 | FUN_002fef50 | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | todo |  |
