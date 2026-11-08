@@ -2325,7 +2325,7 @@ segments:
       - [0x246D20, c, fun_00346c20]   # game
       - [0x246D60, asm, game_346c60]   # game
       - [0x247010, c, fun_00346f10]   # game
-      - [0x247020, asm, game_346f20]   # game
+      - [0x247020, c, fun_00346f20]   # game
       - [0x247110, c, fun_00347010]   # game
       - [0x2471C0, asm, game_3470c0]   # game
       - [0x247490, c, fun_00347390]   # game
@@ -2548,6 +2548,7 @@ segments:
       - [0x304EF0, rodatabin, rodata12]
       - [0x305230, .rodata, fun_00345f70]
       - [0x305260, rodatabin, rodata13]
+      - [0x3052C0, .rodata, fun_00346f20]
       - [0x3052E0, .rodata, fun_00347010]
       - [0x305300, rodatabin, rodata14]
   - name: tail
