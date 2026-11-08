@@ -11,7 +11,7 @@ void FUN_0017d830(unsigned char *arg0)
 {
   int i = 0;
   int off = (*arg0) * 0x248;
-  int n = g_9bdb55[off];
+  int n = g_sides[*arg0].b05;
   if (n > 0)
   {
     do
