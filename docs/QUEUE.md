@@ -2156,7 +2156,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2144 | 0x328b70 | FUN_00328b70 | 224 | rest | calls4,fpu,rodata1 | task_create 0015eaa0 0019c4d0 003234f0 | parked | parked after batch 20261108-190548 / batch note: best 94.4%: only the scheduling of the 4 global loads for FUN_0015eaa0 args differs (target order 9b4154,9b4172,9b4171,9b4175; ours 4172,4175,4171,4154); tried temps, if/else join var g=q->g, int a & 0xFFFF |
 | 2145 | 0x32c610 | FUN_0032c610 | 224 | rest | calls2 | 0018a040 0032a850 | failed | best 99.6%: only slt dest reg differs (target slt at, ours slt v0) at the two hi-vs-y compares; regs fixed by decl order v,cnt,i,y; tried short/int hi, casts, negated compares, int lo |
 | 2146 | 0x33a510 | FUN_0033a510 | 224 | rest | calls11 | slots_releaseAll task_initPool 00156380 001a0430 001a0910 00 | matched | src/fun_0033a510.c |
-| 2147 | 0x33ba50 | FUN_0033ba50 | 224 | rest | calls3 | scene_change 003059e0 0033c3d0 | todo |  |
+| 2147 | 0x33ba50 | FUN_0033ba50 | 224 | rest | calls3 | scene_change 003059e0 0033c3d0 | failed | best 88.7%: only prologue scheduling differs (target: lw g_1dde8c8 then mult then lui/sh g_1dde8a8 store; ours hoists mult/sh earlier). Tried struct-array vs char-ptr indexing, store before/after load, index temp, short vs int loop var |
 | 2148 | 0x3437a0 | FUN_003437a0 | 224 | rest | calls3 | 001272d8 00129f70 0020fe58 | todo |  |
 | 2149 | 0x347410 | FUN_00347410 | 224 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | todo |  |
 | 2150 | 0x349f60 | FUN_00349f60 | 224 | rest | calls3 | 00127120 002099d0 0034a040 | todo |  |
