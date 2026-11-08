@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.4%: struct-pass retry (5 checks): 'unsigned char r;' left uninitialised (was r = s, which added andi 0xff) fixed the daddiu li's and the tail; only diff left: in the g_92f35a == 0 branch the two bases swap registers (target a1 = g_9bdc9d member base, v0 = g_9bdb51/b01 base; ours the reverse). Tried p = g_9bdc9d + off form (as matched 0x18B5F0), g_sides[s].member[b01 & 0xf].m01, separate b temp first. Permuter candidate (register-only) */
+/* NON-MATCHING best attempt: best 99.5%: pass-4 retry: q base as (char *)&g_sides[0].member[0].m01 + s*0x248 fixed the member loads (+0x20/+0x40); left: in the g_92f35a == 0 branch CW materializes g_sides+1 (b01) before g_sides+0x14D (m01) and swaps a1/v0. Tried b01 via g_sides[s].b01, char* base, pointer temp, shared o, single expression, member[b01&0xf].m01 (6 forms, all the same swap). Permuter candidate */
 #include "symbols.h"
 
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
@@ -13,14 +13,13 @@ unsigned char FUN_0018b7c0(int s)
     unsigned char r;
 
     if (g_92f35a == 0) {
-        int b = (g_sides[s].b01 & 0xf) << 5;
         p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
-        idx = p[b];
+        idx = p[(*(unsigned char *)((char *)&g_sides[0].b01 + s * 0x248) & 0xf) << 5];
     } else {
         idx = g_sides[s].member[0].m01;
     }
     {
-        unsigned char *q = (unsigned char *)&g_sides[s] + 0x14d;
+        unsigned char *q = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
         a = 0;
         a |= *(int *)&D_364120[q[0]];
         a |= *(int *)&D_364120[q[0x20]];
