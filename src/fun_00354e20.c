@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.4%: li a3,0xe0 vs addiu a0 lo(g_9bdb88) swapped (rows 8/9), rest identical (t0/a4 alias). Callee is FUN_003114d0(void) (no args; a0-a3 are just the store temps). Also tried: void-call with direct stores, inline static setSize helper, 2-D array indexing, byte-offset casts - all same swap. Candidate for permuter. */
 #include "symbols.h"
 
 extern int FUN_003114d0(void);
