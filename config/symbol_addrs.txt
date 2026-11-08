@@ -10628,6 +10628,7 @@ g_92f7b1 = 0x92F7B1;
 g_92f7b8 = 0x92F7B8;
 g_92f7c0 = 0x92F7C0;
 g_9affd0 = 0x9AFFD0;
+g_9affd4 = 0x9AFFD4;
 g_9b07d0 = 0x9B07D0;
 g_9b07e0 = 0x9B07E0;
 g_9b0be0 = 0x9B0BE0;

@@ -467,7 +467,7 @@ segments:
       - [0x55AF0, c, fun_001559f0]   # game
       - [0x55B10, asm, game_155a10]   # game
       - [0x55C50, c, task_create]   # game
-      - [0x55DA0, asm, game_155ca0]   # game
+      - [0x55DA0, c, fun_00155ca0]   # game
       - [0x55EA0, c, scene_change]   # game
       - [0x55EC0, c, fun_00155dc0]   # game
       - [0x55ED0, asm, game_155dd0]   # game
