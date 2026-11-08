@@ -2185,7 +2185,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2173 | 0x1a4a10 | FUN_001a4a10 | 240 | rest | calls1 | 00127120 | matched | src/fun_001a4a10.c |
 | 2174 | 0x209d70 | FUN_00209d70 | 240 | rest | calls3,rodata4 | 002099d0 00209cc0 0020eba0 | matched | src/fun_00209d70.c |
 | 2175 | 0x20ba90 | FUN_0020ba90 | 240 | rest | calls1 | 0020a6f0 | parked | parked after batch 20261108-190548 / batch note: best 94.3%: loop/structure right; saved-reg assignment differs (target p3->s2,e->s1,p2->s0; ours p2->s2,p3->s1,e->s0) and extra 'andi v0,v1,0xffff' before flags&1; tried int/short/long params, while vs do-while, flags local, shared a[3] local |
-| 2176 | 0x20cb50 | FUN_0020cb50 | 240 | rest | calls3 | 00102810 0010cee0 0020c760 | todo |  |
+| 2176 | 0x20cb50 | FUN_0020cb50 | 240 | rest | calls3 | 00102810 0010cee0 0020c760 | matched | src/fun_0020cb50.c |
 | 2177 | 0x20e050 | FUN_0020e050 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
 | 2178 | 0x20e140 | FUN_0020e140 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
 | 2179 | 0x20e820 | FUN_0020e820 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
