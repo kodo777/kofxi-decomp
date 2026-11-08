@@ -778,3 +778,5 @@ extern void FUN_0020e500(int a, int b, char *c, char *d);
 extern unsigned char g_9bdda2, g_9bdb5a;
 extern short g_9bddae, g_9bdb66;
 extern unsigned char g_9bdab9;
+typedef struct { int v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;
+extern KeyEnt8 g_3dd770[];
