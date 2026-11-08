@@ -2250,7 +2250,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2238 | 0x3507e0 | FUN_003507e0 | 256 | rest | calls5,rodata1 | 0010f948 00129f70 00156350 002099d0 00347260 | matched | src/fun_003507e0.c |
 | 2239 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | matched | src/fun_00355b40.c |
 | 2240 | 0x357dc0 | FUN_00357dc0 | 256 | rest | calls1 | 003114d0 | parked | parked after batch 20261109-000500 / batch note: best ~85%: control flow matches; case 0 store scheduling differs (target keeps beqz nop, no delay-slot li 12, lw ee4 early). Tried switch vs if-chain, volatile ed2/ee4/ee8, ed2++ |
-| 2241 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | failed | best 96.2%: only regalloc differs (best/i swapped, t0=&side->b05 reloaded bound pointer, t1 iter ptr); tried struct ptr, do-while, volatile bound |
+| 2241 | 0x13c870 | FUN_0013c870 | 272 | rest | calls1,fpu | rand_unitFloat | todo | retry: best 96.2%: only regalloc differs (best/i swapped, t0=&side->b05 reloaded bound pointer, t1 iter ptr); tried struct ptr, do-while, volatile bound |
 | 2242 | 0x13f8a0 | FUN_0013f8a0 | 272 | rest | calls2 | 0013d510 0013f6e0 | todo |  |
 | 2243 | 0x143740 | FUN_00143740 | 272 | rest | calls1,fpu | 00189f60 | todo |  |
 | 2244 | 0x162c20 | FUN_00162c20 | 272 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
