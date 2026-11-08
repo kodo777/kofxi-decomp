@@ -1277,6 +1277,7 @@ segments:
       - [0x984B0, asm, game_1983b0]   # game
       - [0x987B0, c, fun_001986b0]   # game
       - [0x987E0, asm, game_1986e0]   # game
+      - [0x9ADB0, c, fun_0019acb0]   # game
       - [0x9AEB0, c, fun_0019adb0]   # game
       - [0x9AEF0, asm, game_19adf0]   # game
       - [0x9B860, c, fun_0019b760]   # game
