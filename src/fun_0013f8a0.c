@@ -1,0 +1,50 @@
+#include "symbols.h"
+
+extern int FUN_0013f6e0(void);
+extern int FUN_0013d510(int a, int i);
+extern void (*g_35dcc0[])(int, void *);
+
+/* Members of the object used here; offsets 0x20C and 0x214 agree with Actor in include/actor.h. */
+typedef struct Obj13f8a0 {
+    char           pad000[0x20c];
+    short          s20c;
+    char           pad20e[0x214 - 0x20e];
+    int            i214;
+    char           pad218[0x226 - 0x218];
+    unsigned short h226;
+    short          s228;
+    short          s22a;
+    char           pad22c[0x230 - 0x22c];
+    unsigned char *p230;
+    char           pad234[0x238 - 0x234];
+    int            flags238;
+} Obj13f8a0;
+
+/* FUN_0013f8a0 0x13F8A0, 272 bytes */
+void FUN_0013f8a0(Obj13f8a0 *o)
+{
+    int i = FUN_0013f6e0();
+    unsigned char *p = o->p230;
+    int s3 = o->i214;
+    short s2 = o->s20c;
+    int s1 = o->flags238;
+    short s0 = o->s22a;
+    short s6 = o->s228;
+    o->i214 = 1;
+    if (i >= 0) {
+        g_35dcc0[i](FUN_0013d510(*p, i), o);
+    } else {
+        o->i214 = s3;
+        o->s20c = s2;
+        return;
+    }
+    o->i214 = s3;
+    o->s20c = s2;
+    o->s22a = s0;
+    o->s228 = s6;
+    o->flags238 &= 0x200;
+    o->flags238 |= s1 & ~0x200;
+    o->flags238 &= ~0x4000;
+    o->flags238 |= 0x80;
+    o->h226 = o->h226 + 1;
+}

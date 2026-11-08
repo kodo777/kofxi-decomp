@@ -171,6 +171,7 @@ segments:
       - [0x3F700, c, fun_0013f600]   # game
       - [0x3F780, c, fun_0013f680]   # game
       - [0x3F7E0, asm, game_13f6e0]   # game
+      - [0x3F9A0, c, fun_0013f8a0]   # game
       - [0x3FAB0, c, fun_0013f9b0]   # game
       - [0x3FB60, c, fun_0013fa60]   # game
       - [0x3FBF0, asm, game_13faf0]   # game

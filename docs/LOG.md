@@ -437,3 +437,6 @@ Attempt 5 of 6: clamp-to-48 local needs `daddiu`, so the param is `unsigned shor
 
 ### 2026-11-09 FUN_0013c870 (0x13C870) parked at 99.6%, image byte-identical
 Picks the highest-s08 member of a side in b28 order and stores its id at +0x25D. The g_sides struct form with `int i` declared before `best` gives `make verify` MATCH (96.2% -> 99.6%). Not marked matched because the match rule needs objdiff 100.0%: the rest is relocation names (g_9bdb53/55/78 vs g_sides+0x3/0x5/0x28). Removing those aliases from calib/symbols.tsv would fix it, but parked fun_00351420 still uses g_9bdb78. Working code is in nonmatching/fun_0013c870.c.
+
+### 2026-11-09 FUN_0013f8a0 (0x13F8A0) matched
+Retry, attempt 3 of 3 (96.7% -> 100%): the `o->i214 = s3` restore belongs after the if/else, not at the end of the then-block; CW pulled it into the `b` delay slot. Saves fields, runs the handler from table g_35dcc0, then restores them. 0x238 is a plain (not volatile) `&=`/`|=` chain. Written with a local struct whose 0x20C and 0x214 members agree with Actor; whether the object is an Actor, and whether the struct is required for the match, was not tested.
