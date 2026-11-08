@@ -2160,7 +2160,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2148 | 0x3437a0 | FUN_003437a0 | 224 | rest | calls3 | 001272d8 00129f70 0020fe58 | parked | parked after batch 20261108-190548 / batch note: best 71.5%: target keeps constant 0 in a3 (not folded) and a1=andi c early; load/schedule order differs; 4-arg call (a2=ea9,a3=packed) tried, locals tried |
 | 2149 | 0x347410 | FUN_00347410 | 224 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | matched | src/fun_00347410.c |
 | 2150 | 0x349f60 | FUN_00349f60 | 224 | rest | calls3 | 00127120 002099d0 0034a040 | matched | src/fun_00349f60.c |
-| 2151 | 0x34a1c0 | FUN_0034a1c0 | 224 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034a0b0 | todo |  |
+| 2151 | 0x34a1c0 | FUN_0034a1c0 | 224 | rest | calls4 | 0014e3f0 001a3420 002099d0 0034a0b0 | matched | src/fun_0034a1c0.c |
 | 2152 | 0x350c30 | FUN_00350c30 | 224 | rest | calls6,rodata1 | 0010f948 001272d8 rand_fillFloatTable 002ed2f0 00346c60 0035 | todo |  |
 | 2153 | 0x3551e0 | FUN_003551e0 | 224 | rest | calls1 | 003114d0 | todo |  |
 | 2154 | 0x140b10 | FUN_00140b10 | 240 | rest | calls2 | 0013e440 00140f50 | todo |  |

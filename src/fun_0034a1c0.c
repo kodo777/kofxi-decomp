@@ -1,0 +1,29 @@
+#include "symbols.h"
+
+extern unsigned short FUN_001a3420(int, int, int);
+extern void FUN_0014e3f0(int, int);
+extern void FUN_002099d0();
+extern void FUN_0034a0b0(void);
+extern void FUN_003499d0();
+extern unsigned short g_1dfbe96;
+
+/* FUN_0034a1c0 0x34A1C0, 224 bytes */
+void FUN_0034a1c0(void)
+{
+    unsigned int s = FUN_001a3420(3, 0, 0);
+    if (s & 0xA0) {
+        FUN_0014e3f0(0x125, 0);
+        g_1de4378 = (g_1de4378 != 0) ^ 1;
+    }
+    if (s & 0x2000) {
+        FUN_0014e3f0(0x126, 0);
+        if (g_1de4378 == 0) {
+            FUN_0034a0b0();
+            g_1de4378 = g_1dfbe96 % 20;
+            FUN_002099d0(FUN_00349970, g_1dfbe96);
+        } else {
+            g_1de4378 = g_1dfbe96;
+            FUN_002099d0(FUN_003499d0);
+        }
+    }
+}
