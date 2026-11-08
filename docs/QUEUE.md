@@ -2209,7 +2209,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2197 | 0x3581e0 | FUN_003581e0 | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce 00342940 | matched | src/fun_003581e0.c |
 | 2198 | 0x13db70 | FUN_0013db70 | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | matched | src/fun_0013db70.c |
 | 2199 | 0x13e340 | FUN_0013e340 | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | parked | parked after batch 20261109-000500 / batch note: best 94.8%: switch layout (case1, default/2, case3 in source order) now matches; remaining diff is post-call scheduling (target lui/move v0,0/mtc1/addiu a1 order) and missing loop-exit nop before the i>=4 test; tried if-chain, sum init placement, store order |
-| 2200 | 0x13ee70 | FUN_0013ee70 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2200 | 0x13ee70 | FUN_0013ee70 | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013ee70.c |
 | 2201 | 0x148790 | FUN_00148790 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 2202 | 0x148890 | FUN_00148890 | 256 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 2203 | 0x148a60 | FUN_00148a60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | todo |  |
