@@ -22,7 +22,7 @@ void FUN_00170150(int *arg)
     obj->b8c |= 0x3c;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
-    g_9bdb57[i * 0x248] = 0;
+    g_sides[i].b07 = 0;
     t = (obj->id & 0xc) >> 2;
     j = (unsigned char)t;
     *(short *)(g_9bdb7e + j * 0x248) = 1200;

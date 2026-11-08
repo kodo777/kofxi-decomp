@@ -20,7 +20,7 @@ void FUN_0016c1f0(int *arg0)
     FUN_0018cc50(s->hea, 2, 1, s);
     s->flags270 &= 0x600;
     side = actor_getSide(s->id) & 0xFF;
-    g_9bdb57[side * 0x248] = 0;
+    g_sides[side].b07 = 0;
     s->flags270 |= 0x4000;
     FUN_0017ec50(s);
     FUN_00141b90(s);
