@@ -2237,7 +2237,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2225 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a90.c |
 | 2226 | 0x328600 | FUN_00328600 | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | failed | best 99.3%: only v0/v1 swap in 't->f10->f1A = p->fE2' (target ptr in v1, value in v0); tried local ptr, local value, decl order, int id with &0xffff, case order 0/1 before 2 |
 | 2227 | 0x32bf10 | FUN_0032bf10 | 256 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261109-000500 / batch note: best 62.4%: saved regs reversed (target i=s2,n=s1,b=s0; ours i=s1,n=s0,b=s2) and n u32->float conversion placed after p/i address calc in ours (target converts n first). Tried inline call, float f/x temps, decl order swap, u16* b with 289 index |
-| 2228 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2228 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | failed | best 64.0%: n's unsigned cvt.s.w is emitted after the address calc in ours, target does it before (regs s2=a,s1=n,s0=b reversed). Tried unsigned int/short locals, temp g=(float)n*f, split load, base+index forms |
 | 2229 | 0x32c1e0 | FUN_0032c1e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
 | 2230 | 0x32c2e0 | FUN_0032c2e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | todo |  |
 | 2231 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
