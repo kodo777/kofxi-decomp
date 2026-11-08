@@ -1,0 +1,36 @@
+#include "symbols.h"
+
+extern void FUN_0019f720(int, void *, int);
+extern void FUN_001507a0(void);
+extern char g_92ef40[];
+
+/* FUN_001502A0 0x1502A0, 256 bytes */
+void FUN_001502a0(int arg)
+{
+    int i;
+    unsigned short *p;
+
+    switch (arg) {
+    case 0:
+        break;
+    case 1:
+        FUN_0019f720(1, g_92ef40, 12);
+        break;
+    case 2:
+        p = &g_92ef30;
+        for (i = 0; i < 5; i++) {
+            if (*p >= 5) {
+                FUN_001507a0();
+            }
+            p++;
+        }
+        FUN_0019f720(2, &g_92ef30, 10);
+        break;
+    case 3:
+        FUN_0019f720(3, g_92ee90, 160);
+        break;
+    case 4:
+        FUN_0019f720(4, g_92ecd0, 120);
+        break;
+    }
+}

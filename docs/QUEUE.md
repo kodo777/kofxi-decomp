@@ -2216,7 +2216,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2204 | 0x148b60 | FUN_00148b60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | parked | parked after batch 20261109-000500 / batch note: best 66.6%: u16 tbl[i+0x203] -= n*rand_unitFloat() (base=FUN_001559f0(c)); target converts n to float before the andi/sll/addu index math, ours hoists index math first; tried ushort/uint locals, temps, single expression, folded +0x406, operand order |
 | 2205 | 0x14b090 | FUN_0014b090 | 256 | rest | calls2,rodata3 | 001284a8 0014adf0 | matched | src/fun_0014b090.c |
 | 2206 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bd50.c |
-| 2207 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | todo |  |
+| 2207 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | matched | src/fun_001502a0.c |
 | 2208 | 0x154700 | FUN_00154700 | 256 | rest | calls3 | 001307e0 0019fdd0 001a0430 | todo |  |
 | 2209 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | todo |  |
 | 2210 | 0x155ca0 | FUN_00155ca0 | 256 | rest | calls3 | 00156040 00156140 001a0560 | todo |  |
