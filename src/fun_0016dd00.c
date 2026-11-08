@@ -1,0 +1,22 @@
+#include "symbols.h"
+#include "actor.h"
+
+extern void FUN_0016b500(void *);
+extern int actor_getSide(int);
+extern void FUN_00141b90(void *);
+
+/* FUN_0016dd00 0x16DD00, 288 bytes */
+void FUN_0016dd00(int *arg)
+{
+    Actor *obj = (Actor *)arg[4];
+    FUN_0016b500(obj);
+    obj->state &= 0x80800008;
+    obj->state |= 0x8;
+    obj->flags494 |= 0x600;
+    obj->flags270 &= 0x600;
+    g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
+    obj->flags270 |= 0x4000;
+    g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;
+    g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m19 = 0;
+    FUN_00141b90(obj);
+}
