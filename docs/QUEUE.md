@@ -2194,7 +2194,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2182 | 0x323890 | FUN_00323890 | 240 | rest | calls5,rodata1 | task_create 00321fe0 00322ae0 00323540 00327ca0 | matched | src/fun_00323890.c |
 | 2183 | 0x3239e0 | FUN_003239e0 | 240 | rest | calls4,rodata1 | task_create 003234f0 003235f0 00323ad0 | matched | src/fun_003239e0.c |
 | 2184 | 0x32ace0 | FUN_0032ace0 | 240 | rest | calls1 | 001559f0 | matched | src/fun_0032ace0.c |
-| 2185 | 0x32ba40 | FUN_0032ba40 | 240 | rest | calls2 | math_compareOp 0032a850 | todo |  |
+| 2185 | 0x32ba40 | FUN_0032ba40 | 240 | rest | calls2 | math_compareOp 0032a850 | failed | best 92.8%: tail differs; target masks r1 (andi s0) in jal delay slot then beqz s0 + andi v0/beqzl v0; ours remasks r1 or tests via beqzl. Tried ushort/int r1,r2, casts, nested if, x/y load order (x=b[0] first fixes loads). |
 | 2186 | 0x3365e0 | FUN_003365e0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
 | 2187 | 0x3366d0 | FUN_003366d0 | 240 | rest | calls1 | 0014e3f0 | todo |  |
 | 2188 | 0x33a9b0 | FUN_0033a9b0 | 240 | rest | calls1 | 00189e50 | todo |  |
