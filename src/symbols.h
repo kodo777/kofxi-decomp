@@ -136,7 +136,7 @@ void FUN_00156350(int a, SceneFn b);   /* 0x156350: FUN_00156380(a); scene_setNe
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
 void FUN_00155940(void);               /* 0x155940 */
 void FUN_00131c70(void);               /* 0x131c70 */
-extern char s_3515d0[];                /* 0x3515D0 */
+extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
 void FUN_00329840(int p);              /* 0x329840 */
 extern unsigned char g_9e9738;        /* 0x9E9738 */
