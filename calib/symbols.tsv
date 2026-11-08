@@ -471,7 +471,6 @@
 0x92ef88	g_92ef88	-
 0x92ef80	g_92ef80	-
 0x3dd6e8	g_ctype_tbl	-
-0x9bdbb8	g_9bdbb8	-
 0x9bdb94	g_9bdb94	-
 0x18c750	maxS16	likely
 0x9bdb88	g_9bdb88	-
@@ -554,7 +553,6 @@
 0x18b460	side_incCounter	guess
 0x18d3e0	side_addI44	guess
 0x9bbd90	g_9bbd90	-
-0x9bdbbc	g_9bdbbc	-
 0x365d00	g_365d00	-
 0x9bdaf0	g_9bdaf0	-
 0x9be8d2	g_9be8d2	-
@@ -576,7 +574,6 @@
 0x9ba7b0	g_9ba7b0	-
 0x3637f8	g_3637f8	-
 0x9BDCAC	g_9bdcac	-
-0x9BDB5C	g_9bdb5c	-
 0x9BDB78	g_9bdb78	-
 0x9bdb30	g_9bdb30	-
 0x9bdb32	g_9bdb32	-
@@ -586,7 +583,6 @@
 0x9bea2c	g_9bea2c	-
 0x9bdb53	g_9bdb53	-
 0x9bdc9d	g_9bdc9d	-
-0x9bdd9b	g_9bdd9b	-
 0x9bdee5	g_9bdee5	-
 0x9bdcbd	g_9bdcbd	-
 0x9bdccc	g_9bdccc	-
@@ -655,8 +651,6 @@
 0x9BF240	D_9BF240	-
 0x9cb246	g_9cb246	-
 0x9bdb8c	g_9bdb8c	-
-0x9bddd0	g_9bddd0	-
-0x9bddd4	g_9bddd4	-
 0x33a8d0	practice_applyGaugeMode	likely
 0x411d18	g_411d18	-
 0x411d20	g_411d20	-
@@ -703,7 +697,6 @@
 0x1dfbf14	g_1dfbf14	-
 0x363c40	g_363c40	-
 0x9bb831	g_9bb831	-
-0x9BDB77	D_009BDB77	-
 0x9BDB7A	D_009BDB7A	-
 0x9bdb55	g_9bdb55	-
 0x194000	FUN_00194000	-
@@ -789,7 +782,6 @@
 0x9be8c0	g_9be8c0	-
 0x9cb244	g_9cb244	-
 0x1dde8d8	g_1dde8d8	-
-0x9bdcaa	g_9bdcaa	-
 0x4151f0	g_4151f0	-
 0x411df0	g_411df0	-
 0x9BBDB0	g_9bbdb0	-
@@ -835,7 +827,6 @@
 0x1d347ac	g_listHead2	-
 0x1d351c0	g_listPool2	-
 0x9bda60	g_9bda60	-
-0x9bdb7b	g_9bdb7b	-
 0x9cb271	g_9cb271	-
 0x9cb242	g_9cb242	-
 0x362fd0	g_362fd0	-
@@ -1172,8 +1163,6 @@
 0x9B4874	g_9b4874	-
 0x3DE688	s_3de688	-
 0x9BDA28	g_9bda28	-
-0x9BDBB4	g_9bdbb4	-
-0x9BDB62	g_9bdb62	-
 0x364290	s_364290	-
 0x9BCEE0	g_9bcee0	-
 0x9BCEE4	g_9bcee4	-
@@ -1361,8 +1350,6 @@
 0x1DCF358	g_1dcf358	-
 0x1dfbf15	g_1dfbf15	-
 0x1dfbf16	g_1dfbf16	-
-0x9bdb74	g_9bdb74	-
-0x9bdb76	g_9bdb76	-
 0x9e9738	g_9e9738	-
 0x9bd500	g_9bd500	-
 0x9bd514	g_9bd514	-
@@ -1374,7 +1361,6 @@
 0x350940	FUN_00350940	-
 0x3c08e0	g_3c08e0	-
 0x3c08f0	g_3c08f0	-
-0x9bdc50	g_9bdc50	-
 0x9bda70	g_9bda70	-
 0x176db0	FUN_00176db0	-
 0x1770c0	FUN_001770c0	-
