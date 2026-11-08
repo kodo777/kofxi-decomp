@@ -2278,7 +2278,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2266 | 0x208290 | FUN_00208290 | 272 | rest | calls6,rodata3 | task_initPool task_create 00156380 001a4610 001a4950 002083a | matched | src/fun_00208290.c |
 | 2267 | 0x208660 | FUN_00208660 | 272 | rest | calls5,rodata4 | task_create 00156380 00203940 00203ea0 002041a0 | matched | src/fun_00208660.c |
 | 2268 | 0x20a220 | FUN_0020a220 | 272 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | matched | src/fun_0020a220.c |
-| 2269 | 0x20b7d0 | FUN_0020b7d0 | 272 | rest | calls1 | 0020a6f0 | todo |  |
+| 2269 | 0x20b7d0 | FUN_0020b7d0 | 272 | rest | calls1 | 0020a6f0 | failed | best 96.0%: only saved-reg assignment differs (target e->s2,p->s1,d(a3)->s0; ours d->s2,e->s1,p->s0) plus target has extra move a3,v0 for shared p[4] load; tried local alias of p, local copy of d, temp for p[4]; same issue as 0x20ba90 |
 | 2270 | 0x20c440 | FUN_0020c440 | 272 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
 | 2271 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | todo |  |
 | 2272 | 0x30a510 | FUN_0030a510 | 272 | rest | calls1 | 0030a510 | todo |  |
