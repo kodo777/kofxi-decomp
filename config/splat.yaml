@@ -2567,7 +2567,7 @@ segments:
       - [0x258000, asm, game_357f00]   # game
       - [0x258030, c, fun_00357f30]   # game
       - [0x258090, c, fun_00357f90]   # game
-      - [0x258130, asm, game_358030]   # game
+      - [0x258130, c, fun_00358030]   # game
       - [0x258240, c, fun_00358140]   # game
       - [0x2582E0, c, fun_003581e0]   # game
       - [0x2583D0, c, fun_003582d0]   # game
