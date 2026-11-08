@@ -16,6 +16,35 @@ are named from their callers.
 - **g_1c09bf8** has 14 files with 14 private struct views and **0 type or size disagreements** at 46 distinct offsets (names differ only at the
   0x824 sub-struct). Two files use `char *` + raw offsets (+0x824 passes the sub-struct, +0x8E is a 1024-byte buffer). No union is needed.
 
+## Status (2026-11-08, fourth struct/naming pass, 1946 -> 1952 matched)
+
+Every step `make verify` byte-identical and committed on its own. Steps 1-2 (make check-nonmatching, 0x20ED00 -> gcc-unit) are in docs/LOG.md.
+
+- **Actor (step 3):** 39 more matched files off raw offsets (all remaining state entries 0x16BE50..0x170890, transition checks 0x188930/0x188CE0/
+  0x18ACD0/0x18AFA0/0x18B580/0x189000, 0x13E0B0, 0x147B20, 0x168CE0, 0x168E60, 0x164A20; FUN_0016b700's private view). New members (all
+  confirmed type): s18, b8c, hea (0xEA), s20c, i214, b260, h3a4, flags498, w4a0, h5e0, slot5e4 (0x5E4, index into Side.wc0/w100).
+  **Reverted (code changes):** FUN_00141280 (CW CSEs the 0x214/0x260 member addresses, like actor_tickTimer) and FUN_00146490 (through
+  `((Actor *)p)->id` p moves to an s-register). Kept raw as before: actor_tickTimer. Five actor_getSide wrappers (0x189E50, 0x189F60,
+  0x18A0E0, 0x18AE50, 0x18AEA0) have no Actor offsets. Actor-shaped but not switched (other offsets or sub-objects): 0x161A40, 0x17F730,
+  0x1876A0/0x1877A0/0x1878B0, 0x187A20, 0x19FFC0, 0x33A790, 0x13EDB0, and the g_9bd0f8/g_9bd178 users 0x1969B0/0x1970F0/0x197190.
+- **S3 finished (step 4): no symbol is left inside g_sides** (55 dropped: 14 unused, then the last 41 once their users were converted); splat emits the full 0x920
+  `.space` and the `g_sides ... emitted 0x1` range-check warning is gone. Side gained h30[3], h36, wa8[6], wc0[16], objTbl[3] (w100 is now 16
+  ints and ends at 0x140). All matched users converted (45 files), including the three earlier exceptions: the separate-symbol
+  codegen comes back with a `(char *)&g_sides[0].field + i * 0x248` base (FUN_0014ccb0, FUN_0018b5f0, FUN_00190c80, FUN_0018cc20,
+  FUN_0013edb0); FUN_0017d830's first count read is `g_sides[*arg0].b05`. 12 parked attempts converted; 11 compile to the same code with
+  relocations folded to addresses, 0x354E20 changed (and then matched). The other remaining range-check warning is g_settings (0x92F358,
+  declared 0xE, emitted 0x2), not part of this pass.
+- **S4:** 0x9BBC10..0x9BBC3C (12 ints at 4-byte spacing, unlike the 8-aligned scalar slots) is one object: `int g_9bbc10[3][4]` (4 files).
+  `include/slot.h` (Slot g_slots[14] at 0x415DC0, stride 0x4180) replaces 7 private views; parked 0x14D700/0x14CF30 use it, g_419f10 and
+  g_415dc4 (inside g_slots) dropped. g_slots stays unsized: with size 0x39500 spimdisasm splits it at an auto symbol func_00416180 (new
+  warning). Left as scalars after looking: 0x9BD0C0../0x9BD140.. (8-aligned slots; g_9bd0f8/g_9bd178 are Actor pointers of the two copies of
+  the same code 0x1970F0/0x197190), g_charSlot/g_9bbc40 (two separate 128-byte id maps, two bases in charRes_resetAll), g_9bbb60 (a byte).
+- **Parked retries (step 5), 6 matched:** 0x354E20 (99.4%), 0x185EB0 (87.9%), 0x310630 (78.9%), 0x18A250 (80.5%), 0x187B50 (68.0%),
+  0x183930 (92.8%). Improved and re-parked: 0x14CF30 89.2 -> 94.4% (`#pragma opt_unroll_loops off`), 0x185420 84.2 -> 96.0%, 0x18B7C0
+  99.4 -> 99.5%, 0x14D700 slti fixed (96.1% stays). No change: 0x3114D0 (shared lui, 94.2%), 0x17CFF0, 0x19EB30. The 14 attempts fixed in
+  step 1 were declaration-only (nmref SAME), so their % hold; not retried. Levers in docs/MATCHING-TIPS.md "Struct pass 4".
+- **Open:** G 0x18B7C0 / 0x3114D0 and F rows for the permuter; Actor views in the files listed above; g_settings size.
+
 ## Status (2026-11-06, third struct/naming pass, 1710 -> 1722 matched)
 
 Scope: the 151 functions matched since fdd7af43 plus the open items of 2026-11-04. Every step `make verify` byte-identical and committed separately.
@@ -46,6 +75,31 @@ Scope: the 151 functions matched since fdd7af43 plus the open items of 2026-11-0
   0.3 s per variant) driving a statement-permutation search; a full `fn.py check` takes about 18 s. See docs/MATCHING-TIPS.md.
 - **Open:** nonmatching/fun_0020a460.c no longer compiles (`g_1c0a480 = g_1c0a488 + 0x10`: int to char * after a symbols.h type change);
   Actor offsets in the other ~45 raw-cast files (0x18xxxx transition checks, 0x13E0B0, 0x141280, ...) not switched yet.
+
+## 4d. Parked groups after the fourth pass (2026-11-08, 168 rows)
+
+Groups A-M as in 4c (rows marked * are new since 4c: 52 parked by the batches of 2026-11-07/08). O is empty (0x20ED00 is gcc-unit);
+0x18BA10 left A (matched). G lost five rows (matched) and 0x185420 (now a D switch-tail problem). Count = rows still parked.
+
+| Group | Cause | Rows | Count |
+|---|---|---|---|
+| A | operand order only | 0x2039E0 0x203B00 0x203BA0 0x12F700 0x205250 0x20D380* 0x3012F0* 0x341860* | 8 |
+| B | GS packet writers | 0x20BE50 0x20CDE0 0x20BBD0 0x311C00 0x31EB30 0x20B020 0x20B3F0 0x20C760 0x302410 0x31EA90 | 10 |
+| C | data/section layout (tooling) | 0x31FF10 0x190DD0 | 2 |
+| D | branch layout (dead blocks, branch-likely, shared returns, switch order) | 0x19C100 0x189E10 0x328790 0x195EE0 0x2076F0 0x14DA40 0x163080 0x17FBA0 0x12E930 0x33C3D0 0x13E750 0x33AAA0 0x185420* 0x1A3240 0x194E10 0x305940 0x152220 0x1531F0 0x13DC70 0x1530C0 0x18C090 0x342AF0 0x153150 0x353F20* 0x13E5E0* 0x153000* 0x1672C0* 0x1765D0* 0x177420* 0x13C5A0* 0x191CF0* | 31 |
+| E | load/store scheduling around adjacent globals | 0x352210 0x1A3130 0x20A460 0x302EA0 0x33C460 0x336A10 0x150BA0 0x152B10 0x3282B0 0x3503F0 0x307630 0x311A40 0x311EB0 0x20C040* 0x145130* 0x348AF0* 0x154800* 0x152F20* 0x1548D0* | 19 |
+| F | loop / register allocation | 0x312100 0x17DB00 0x167A00 0x156140 0x351510 0x141B90 0x307FC0 0x3083A0 0x308520 0x12FE90 0x12F7F0 0x17CFF0 0x197620 0x314AB0 0x18EC60 0x155A10 0x3019D0 0x3396F0 0x309710 0x1A43F0 0x13B290 0x141CA0 0x152150 0x205390 0x20DDA0 0x33DE90 0x142040 0x16A6B0 0x1491E0* 0x153370* 0x13CE20* 0x1A5130* 0x14D700* 0x1614A0* 0x19EB30* 0x30B980* 0x1439C0* 0x143AA0* 0x14D900* 0x152E00* 0x153260* 0x1985D0* 0x19BE70* 0x1A5710* 0x20B9B0* | 45 |
+| G | g_sides accessors | 0x18B7C0 0x3114D0 | 2 |
+| H | float constants kept at run time | 0x145BB0 0x145C20 0x145CA0 0x14AAF0 0x14AB80 0x14AA00 0x3414A0 | 7 |
+| I | unrolling / varargs | 0x3221B0 0x3225E0 0x171810 0x14CF30 0x15C870 0x19B810* 0x19B8C0* | 7 |
+| J | sign/zero-extend temporaries, slti dest | 0x357F00 0x14D9E0 0x181E10 0x321AC0 0x13F360 0x206190 0x196F10 0x32B7C0 0x1A3420 0x131E40 0x342C10 0x1956D0 0x342A40* 0x148990* 0x14D830* 0x14DB80* | 16 |
+| K | constant or address kept in a register (not folded) | 0x301AE0 0x209F00 0x34B300 0x19F0C0 0x344D10 0x347DD0 0x14DDF0* 0x14DEA0* 0x16B440* 0x14DAB0* 0x340FB0* 0x177E30* | 12 |
+| L | call-argument / jal delay-slot scheduling | 0x197070 0x300E50 0x300830 0x300EB0 0x19C670* 0x344720* 0x34A7D0* | 7 |
+| M | inlined-helper residue / no CSE | 0x1654D0 0x335B20* | 2 |
+
+Next levers: the declaration/assignment-order permutation (MATCHING-TIPS "Struct pass 4") on the F rows that differ only in register
+choice (0x1491E0 99.7%, 0x13CE20 99.8%, 0x1985D0 99.4%, 0x30B980 99.4%, 0x153370, 0x153260, 0x19BE70, 0x20B9B0); the `i = 0` /
+early-return pattern on D rows with a count guard; `#pragma opt_unroll_loops off` where a target keeps a constant-count loop.
 
 ## 4c. Parked groups after the third pass (2026-11-06, 124 rows)
 
