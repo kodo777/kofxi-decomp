@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern void FUN_00168f40(char *a);
 extern void FUN_001690a0(char *a);
@@ -13,10 +14,10 @@ extern void FUN_00169850(char *a);
 void FUN_00168e60(char *a)
 {
     int f;
-    if (*(int *)(a + 0x490) & 0x2000) {
+    if (((Actor *)a)->flags490 & 0x2000) {
         FUN_00168f40(a);
     } else {
-        f = *(int *)(a + 0x48C);
+        f = ((Actor *)a)->state;
         if (f & 0x20) {
             FUN_001690a0(a);
         } else if (f & 0x1000) {

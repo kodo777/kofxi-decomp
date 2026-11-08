@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "actor.h"
 
 extern int actor_getSide(int);
 extern int FUN_0018a520(unsigned char side);
@@ -9,7 +10,7 @@ extern int FUN_00143850(char *p, unsigned short v);
 int FUN_00147b20(unsigned short *a, char *b)
 {
     unsigned short v;
-    int s = FUN_0018a520(actor_getSide(*(int *)(b + 0xdc)) & 0xff);
+    int s = FUN_0018a520(actor_getSide(((Actor *)b)->id) & 0xff);
     v = a[0];
     if ((unsigned short)math_compareOp(s, a[1], a[2])) {
         FUN_00143850(b, v);
