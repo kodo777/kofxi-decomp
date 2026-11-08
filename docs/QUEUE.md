@@ -2202,7 +2202,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2190 | 0x342680 | FUN_00342680 | 240 | rest | calls7,rodata1 | task_initPool task_create 00156280 001a4b00 00301ae0 0032c7d | matched | src/fun_00342680.c |
 | 2191 | 0x346f20 | FUN_00346f20 | 240 | rest | calls6,rodata1 | 002099d0 0020f2a8 0020f2d8 00345d70 00346c60 00346f20 | matched | src/fun_00346f20.c |
 | 2192 | 0x347550 | FUN_00347550 | 240 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | matched | src/fun_00347550.c |
-| 2193 | 0x3476e0 | FUN_003476e0 | 240 | rest | calls1,rodata1 | 0020da70 | todo |  |
+| 2193 | 0x3476e0 | FUN_003476e0 | 240 | rest | calls1,rodata1 | 0020da70 | failed | best 95.8%: first loop matches; second loop regs differ (target i2=s3,y=s0,j2=s2,x2=s4; ours i2=s0,y=s2,j2=s3). Tried decl order permutations, separate y2 (worse), comma-init for/j,x. g_3d4c58 ushort table added |
 | 2194 | 0x348250 | FUN_00348250 | 240 | rest | calls6 | 00127120 001272d8 00129f70 0020d6c0 0020fe58 00347260 | todo |  |
 | 2195 | 0x3486d0 | FUN_003486d0 | 240 | rest | calls5,rodata1 | 001272d8 00129f70 002099d0 0020fe58 00347260 | todo |  |
 | 2196 | 0x351420 | FUN_00351420 | 240 | rest | calls2 | 002ed2f0 00350dc0 | todo |  |

@@ -784,4 +784,4 @@ extern char s_3ef8e0[];
 extern char s_3ef8e8[];
 extern char s_3ef8f0[];
 extern char s_3ef900[];
-extern SceneFn g_1dfbe8c;
+extern SceneFn g_1dfbe8c;extern unsigned short g_3d4c58[]; /* 0x3D4C58 */
