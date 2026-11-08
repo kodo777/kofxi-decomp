@@ -2218,7 +2218,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2206 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bd50.c |
 | 2207 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | matched | src/fun_001502a0.c |
 | 2208 | 0x154700 | FUN_00154700 | 256 | rest | calls3 | 001307e0 0019fdd0 001a0430 | parked | parked after batch 20261109-000500 / batch note: best 71.5%: all stores correct but scheduler pairs lui/sb differently (target: sw 9ba1f8 after li a0,2 then pairs starting at 9bdaa0/9bdb10); tried volatile casts on int/short/char stores, moving g_9bdaa0=2 first |
-| 2209 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | todo |  |
+| 2209 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | failed | best 70.4%: volatile scalar stores give right instruction set but scheduler hoists li 1 / lui and register assignment differ; struct members 68%, plain scalars merge loads (49.9%) |
 | 2210 | 0x155ca0 | FUN_00155ca0 | 256 | rest | calls3 | 00156040 00156140 001a0560 | todo |  |
 | 2211 | 0x156990 | FUN_00156990 | 256 | rest | calls3 | 001527b0 00156450 gfx_setFadeColors | todo |  |
 | 2212 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
