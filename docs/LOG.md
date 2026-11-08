@@ -434,3 +434,6 @@ Attempt 1: resets the 0x307xxx node/list pool heads to 0 and memsets all pools (
 
 ### 2026-11-09 FUN_0014b090 (0x14B090) matched
 Attempt 5 of 6: clamp-to-48 local needs `daddiu`, so the param is `unsigned short a` (gives `move s3,a0` + `andi 0xffff`); `unsigned char b` param stops CSE of `b & 0xff` into a saved reg. Loads per-slot resource (slot 0/1) when id changes.
+
+### 2026-11-09 FUN_0013c870 (0x13C870) parked at 99.6%, image byte-identical
+Picks the highest-s08 member of a side in b28 order and stores its id at +0x25D. The g_sides struct form with `int i` declared before `best` gives `make verify` MATCH (96.2% -> 99.6%). Not marked matched because the match rule needs objdiff 100.0%: the rest is relocation names (g_9bdb53/55/78 vs g_sides+0x3/0x5/0x28). Removing those aliases from calib/symbols.tsv would fix it, but parked fun_00351420 still uses g_9bdb78. Working code is in nonmatching/fun_0013c870.c.
