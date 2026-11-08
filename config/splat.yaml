@@ -1000,7 +1000,7 @@ segments:
       - [0x879B0, c, fun_001878b0]   # game
       - [0x87AA0, c, fun_001879a0]   # game
       - [0x87B20, c, fun_00187a20]   # game
-      - [0x87C50, asm, game_187b50]   # game
+      - [0x87C50, c, fun_00187b50]   # game
       - [0x87D20, c, fun_00187c20]   # game
       - [0x87DE0, c, fun_00187ce0]   # game
       - [0x87F20, c, fun_00187e20]   # game
