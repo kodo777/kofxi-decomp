@@ -2282,7 +2282,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2270 | 0x20c440 | FUN_0020c440 | 272 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | parked | parked after batch 20261109-050500 / batch note: best 76.9%: scheduling differs (target hoists li t2,16 and p-offset math before arg setup, ours interleaves; sz local, expr order, split statements tried) |
 | 2271 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | parked | parked after batch 20261109-050500 / batch note: best 77.4%: idx kept as raw lhu with andi at each use in target (ours masks at load); 6 attempts with u16/int local types, load order of p[4], u16 param on FUN_0020b7d0 did not fix arg-setup scheduling |
 | 2272 | 0x30a510 | FUN_0030a510 | 272 | rest | calls1 | 0030a510 | matched | src/fun_0030a510.c |
-| 2273 | 0x30a620 | FUN_0030a620 | 272 | rest | calls2 | 0030a510 0030a620 | todo |  |
+| 2273 | 0x30a620 | FUN_0030a620 | 272 | rest | calls2 | 0030a510 0030a620 | matched | src/fun_0030a620.c |
 | 2274 | 0x312490 | FUN_00312490 | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | todo |  |
 | 2275 | 0x31f1f0 | FUN_0031f1f0 | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 task_initPool 00156350 0 | todo |  |
 | 2276 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | todo |  |
