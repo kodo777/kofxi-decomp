@@ -1,11 +1,6 @@
 #include "symbols.h"
+#include "slot.h"
 
-typedef struct Slot {
-    unsigned char f0;
-    char pad0[0x4180 - 1];
-} Slot;
-
-extern Slot g_slots[14];
 
 /* FUN_0014cef0 0x14CEF0, 64 bytes */
 int FUN_0014cef0(int a)

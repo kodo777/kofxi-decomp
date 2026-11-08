@@ -1,18 +1,11 @@
 #include "symbols.h"
-
-typedef struct Slot {
-    unsigned char f0;
-    char pad0[0x414A - 1];
-    unsigned char f414a;
-    char pad1[0x4180 - 0x414B];
-} Slot;
+#include "slot.h"
 
 typedef struct Pair {
     short a;
     short b;
 } Pair;
 
-extern Slot g_slots[14];
 extern short g_35e3b0; /* 0x35E3B0 */
 extern short g_35e3b2; /* 0x35E3B2 */
 

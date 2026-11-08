@@ -1,19 +1,6 @@
 #include "symbols.h"
+#include "slot.h"
 
-typedef struct Slot {
-    unsigned char f0;
-    char pad0[0x4140 - 1];
-    int f4140;
-    int f4144;
-    short f4148;
-    char pad1[0x4155 - 0x414A];
-    unsigned char f4155;
-    char pad2[2];
-    int f4158;
-    char pad3[0x4180 - 0x415C];
-} Slot;
-
-extern Slot g_slots[14];
 
 /* FUN_0014ca70 0x14CA70, 128 bytes */
 void FUN_0014ca70(unsigned char a)
