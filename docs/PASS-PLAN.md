@@ -234,6 +234,7 @@ Next levers: N and the rest of E with a real struct for the 0x1DFBE80 block (all
 2. Renames after S2, one `fn.py rename` at a time, `make verify` after each batch of up to 5.
 3. Retest E and G parked rows only after S2/S3, one at a time, with `fn.py check`.
 4. No batch restart until the report.
+5. At the end of every pass: `make check-nonmatching` (every nonmatching/ attempt must still compile). Fix a clash without changing the attempt's code and prove it with `scripts/nmref.sh UNIT` (SAME); see docs/TOOLS.md.
 
 ## 5. PCSX2 results, 2026-11-02 (stage 1536x704, Practice)
 

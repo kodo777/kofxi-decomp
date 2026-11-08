@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 86.7%: 13-arg GS quad-packet writer (sibling of 0x20b020); ours uses 8 s-regs vs 7 in target, prologue lui/const scheduling differs; tried local pointer for first block, hoisting flag load, reusing 0x20b020 shape */
 #include "symbols.h"
 
-#define P g_1c0a480
+#define P ((char *)g_1c0a480)
 #define Q64(o) (*(long long *)(P + (o)))
 #define W(o) (*(int *)(P + (o)))
 

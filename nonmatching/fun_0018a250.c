@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 80.5%: remaining diffs lui/sll scheduling at entry, slti+bnez vs bltz/bgez branch form; tried volatile count ptr (reload ok), volatile g_9bdb55, int v, if/else order */
+/* this attempt keeps its own declaration of g_9bdb55 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define g_9bdb55 g_9bdb55_symbols_h
 #include "symbols.h"
+#undef g_9bdb55
 
 extern volatile unsigned char g_9bdb55[]; /* 0x9BDB55 = g_sides[].b05 */
 

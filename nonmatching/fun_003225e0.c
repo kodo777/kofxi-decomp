@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 65.6%: 8x unrolled push loop (24-byte entries at 0x1dcd810, counter g_1dcf010) unrolls, but ours spills 4 quads vs 2 (stack 272 vs 176) and g_1dcf010 is short (lh) vs target lhu/andi; tried u16 local counter (56.6%), explicit +1 (60.5%) */
+/* this attempt keeps its own declaration of T_1dcd810, g_1dcd810 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define T_1dcd810 T_1dcd810_symbols_h
+#define g_1dcd810 g_1dcd810_symbols_h
 #include "symbols.h"
+#undef T_1dcd810
+#undef g_1dcd810
 
 typedef struct { int a; int b; short c; int d; short e; int f; } T_1dcd810;
 extern T_1dcd810 g_1dcd810[256];

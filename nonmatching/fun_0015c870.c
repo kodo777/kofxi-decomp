@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: 79.8%: varargs fn; va_start via __builtin_next_arg(a1)-(n>=8?0:(8-n)*8) works but CW folds n=2 (target keeps li v1,2/slti runtime test); __builtin_args_info(0) crashes compiler (ICE CodeGen.c 897) */
+/* this attempt keeps its own declaration of FUN_0015c870 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define FUN_0015c870 FUN_0015c870_symbols_h
 #include "symbols.h"
+#undef FUN_0015c870
 
 typedef struct Obj2 { char pad[0xea]; unsigned short f_ea; char pad2[0x59c-0xec]; unsigned char f59c; char pad3[0x60a-0x59d]; unsigned short f60a; } Obj2;
 typedef struct Ret { char pad[0x10]; Obj2 *p; } Ret;

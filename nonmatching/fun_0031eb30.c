@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 77.7%: 64-bit header stores get scheduled/register-allocated differently (andi masks hoisted in target between sd stores, a1/t0 temps); the +0x7000-0x8000 isn't folded in target. Tried u16 vs int locals, if/else order, lo/hi placement */
+/* this attempt keeps its own declaration of FUN_0031eb30 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define FUN_0031eb30 FUN_0031eb30_symbols_h
 #include "symbols.h"
+#undef FUN_0031eb30
 
 #define W(o) (*(int *)(g_1da2a98 + (o)))
 

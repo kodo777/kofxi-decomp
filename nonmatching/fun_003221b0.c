@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 20.5%: prologue stores match, but CW never unrolls the copy loop x8 (with signed-overflow trip check) as the target does; tried for/while/do-while, index vs pointer, start param vs local i */
+/* this attempt keeps its own declaration of g_1dcd810 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define g_1dcd810 g_1dcd810_symbols_h
 #include "symbols.h"
+#undef g_1dcd810
 
 typedef struct { unsigned int p; int a; int pad; int b; int pad2; int c; } T_ent;
 extern T_ent g_1dcd810[];

@@ -1,6 +1,9 @@
 /* NON-MATCHING best attempt: best 94.6%: addiu %lo(g_1d4d970) scheduled before lui 0x1000/lui hi(g_1d4d948) (target after); same as sibling 0x307630. Retry tried: operand order (0x10000000+off, off*16+b), 192-byte struct array index with raw n, all unchanged 94.6%. Untried: permuter, struct grouping 960/970, volatile */
 /* NON-MATCHING best attempt: best 94.6%: same as sibling 0x307630; scheduler puts addiu %lo(g_1d4d970) before lui 0x1000/lui hi(g_1d4d948) (target after). Tried temp v, local base ptr b, reordering load before sq (55%) */
+/* this attempt keeps its own declaration of FUN_0010cee0 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define FUN_0010cee0 FUN_0010cee0_symbols_h
 #include "symbols.h"
+#undef FUN_0010cee0
 extern void FUN_0010cee0(int, void *);
 extern void FUN_00311e90(void);
 

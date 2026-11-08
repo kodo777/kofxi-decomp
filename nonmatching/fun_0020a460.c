@@ -16,6 +16,6 @@ void FUN_0020a460(void)
     g_1c0a078 = 0;
     g_1c0a460 = g_1c0a468 + 0x10;
     g_1c0a068 = 0;
-    g_1c0a480 = (char *)(g_1c0a488 + 0x10);
+    g_1c0a480 = (void *)((char *)g_1c0a488 + 0x10);
     g_1c0a060 |= 0x80;
 }

@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 94.3%: sq zero via 'typedef int Q __attribute__((mode(TI)))' works; remaining diff is scheduling of lui a3/lui v0/addiu a1 (g_1da2ab0 addiu emitted early vs after lw g_1da2a90). Tried local temps, operand order, store order. */
+/* this attempt keeps its own declaration of FUN_0010cee0 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define FUN_0010cee0 FUN_0010cee0_symbols_h
 #include "symbols.h"
+#undef FUN_0010cee0
 extern void FUN_0010cee0(int, void *);
 
 /* FUN_0031ea90 0x31EA90, 160 bytes */

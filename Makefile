@@ -94,6 +94,11 @@ nightly-status:
 	@scripts/nightly.sh status
 .PHONY: nightly-start nightly-stop nightly-follow nightly-status
 
+# compile every nonmatching/ attempt (run after every struct/naming pass: header changes can break saved attempts)
+check-nonmatching:
+	@python3 -I scripts/check_nonmatching.py
+.PHONY: check-nonmatching
+
 # read-only progress (no build, safe during a batch)
 status:
 	@python3 -I scripts/progress.py --ro

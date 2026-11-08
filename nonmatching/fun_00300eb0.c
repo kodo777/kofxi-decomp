@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 87.1%: last call FUN_002fe3d0(25,0,fn) schedules 'move a1,zero' before jal with addiu a2 in the delay slot; target has addiu a2 before jal and move a1 in the delay slot. Tried int/void* /unprototyped/(u16,fn,fn) prototypes, temp var for callback; no change */
+/* this attempt keeps its own declaration of FUN_00300eb0 (it clashes with symbols.h): symbols.h's is renamed out of the way */
+#define FUN_00300eb0 FUN_00300eb0_symbols_h
 #include "symbols.h"
+#undef FUN_00300eb0
 
 extern void task_setOrCreate(void *, int);
 extern void FUN_003433f0(void);
