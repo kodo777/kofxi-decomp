@@ -2261,7 +2261,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2249 | 0x16d0e0 | FUN_0016d0e0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016d0e0.c |
 | 2250 | 0x16d670 | FUN_0016d670 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016d670.c |
 | 2251 | 0x16d780 | FUN_0016d780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016d780.c |
-| 2252 | 0x16d9b0 | FUN_0016d9b0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
+| 2252 | 0x16d9b0 | FUN_0016d9b0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016d9b0.c |
 | 2253 | 0x16eaf0 | FUN_0016eaf0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
 | 2254 | 0x16f9b0 | FUN_0016f9b0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | todo |  |
 | 2255 | 0x16ff20 | FUN_0016ff20 | 272 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
