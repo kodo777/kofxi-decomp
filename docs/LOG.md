@@ -440,3 +440,6 @@ Picks the highest-s08 member of a side in b28 order and stores its id at +0x25D.
 
 ### 2026-11-09 FUN_0013f8a0 (0x13F8A0) matched
 Retry, attempt 3 of 3 (96.7% -> 100%): the `o->i214 = s3` restore belongs after the if/else, not at the end of the then-block; CW pulled it into the `b` delay slot. Saves fields, runs the handler from table g_35dcc0, then restores them. 0x238 is a plain (not volatile) `&=`/`|=` chain. Written with a local struct whose 0x20C and 0x214 members agree with Actor; whether the object is an Actor, and whether the struct is required for the match, was not tested.
+
+### 2026-11-09 FUN_0020a220 (0x20A220) matched
+Retry, attempt 2 of 3 (98.2% -> 100%): the missing `move t0,v0` is the status from FUN_0021ee90 passed as the 5th argument of the final FUN_00225f58 log call. Assigning it inside the first condition (attempt 1) changed nothing. FUN_00209b70 (0x209B70, still todo) has the same `move t0,v0` and log tail, so the same fix should apply.
