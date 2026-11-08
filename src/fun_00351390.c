@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern char s_405490[];
-extern unsigned char D_009BDB79[];
-extern unsigned char D_009BDB7A[];
 extern void FUN_00350dc0(void);
 extern void FUN_0010f948(char *s);
 extern int FUN_002ed460(unsigned char *p, int n);
@@ -14,10 +12,10 @@ int FUN_00351390(void)
     int i;
 
     FUN_00350dc0();
-    i = g_9e9490 * 0x248;
-    buf[0] = g_9bdb78[i];
-    buf[1] = D_009BDB79[i];
-    buf[2] = D_009BDB7A[i];
+    i = g_9e9490;
+    buf[0] = g_sides[i].b28;
+    buf[1] = g_sides[i].b29;
+    buf[2] = g_sides[i].b2a;
     FUN_0010f948(s_405490);
     return FUN_002ed460(buf, 4) != 0;
 }

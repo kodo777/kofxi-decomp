@@ -5,8 +5,6 @@ extern char s_1ddfe58[];
 extern unsigned char g_1de4340;
 extern unsigned char g_1de4338;
 extern char g_9e95a0[];
-extern int g_9bdddc;
-extern int g_9bdb94;
 extern int g_1dfbec0;
 extern void (*g_1dfbe80)(void);
 extern int FUN_002eda40(char *a, char *b);
@@ -24,8 +22,8 @@ void FUN_00351bb0(void)
         g_1de4340 = 0;
         FUN_001272d8(g_9e95a0, 0, 20);
         g_1de4338 = 0xFF;
-        g_9bdb94 = 0;
-        g_9bdddc = 0;
+        g_sides[0].i44 = 0;
+        g_sides[1].i44 = 0;
         FUN_002099d0(g_1dfbe80);
         return;
     }
