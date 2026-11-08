@@ -1,0 +1,39 @@
+#include "symbols.h"
+
+extern char g_9bad78[];
+extern short g_9ba7d0;
+extern char *g_9ba7a0p;
+extern void *FUN_001a5270(void *, int);
+extern void FUN_0019f5a0(void *, int, int);
+
+/* FUN_00176ae0 0x176AE0, 272 bytes */
+int FUN_00176ae0(char *p)
+{
+    int a;
+    int b;
+    int off = *(int *)(p + 12);
+    char *q = p + off;
+    char c;
+    unsigned sz;
+    b = 0;
+    a = 0;
+    do {
+        c = *q;
+        if ((unsigned)(c - 9) < 2 && g_9ba7a0 == 0)
+            *(char **)&g_9ba7a0 = q;
+        if (c == 0x15)
+            b++;
+        else if (c == 0x18)
+            a++;
+        if (c == 9 || c == 0x1c)
+            q += 2;
+        else
+            q += 4;
+    } while (c != 0xb);
+    a = (a < b) ? b : a;
+    sz = (a + 1) * 4;
+    g_9ba7b0 = FUN_001a5270(g_9bad78, sz);
+    FUN_0019f5a0(g_9ba7b0, -1, sz >> 1);
+    g_9ba7d0 = a;
+    return off;
+}
