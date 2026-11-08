@@ -2100,7 +2100,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2088 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | matched | src/fun_0020e370.c |
 | 2089 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | matched | src/fun_002fee10.c |
 | 2090 | 0x307b90 | FUN_00307b90 | 208 | rest | calls2 | 00103a48 00103cc0 | matched | src/fun_00307b90.c |
-| 2091 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | parked | parked after batch 20261108-063500 / batch note: best 99.4%: assignment-in-condition 'if ((t = p[0x12C+i]) != 0)' with u8 t and src computed before the if-chain fixes the andi/v1 ordering; only a0/a1 swapped for the idx (lw 0xb0, sll) vs base (lw 0x140) temps. Tried: switch (80%), swapping addend order, float(*)[4] indexing - all identical a0/a1 swap. Next: separate idx temp declared before src, permuter |
+| 2091 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | matched | src/fun_0030b980.c |
 | 2092 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | matched | src/fun_0031f390.c |
 | 2093 | 0x32c110 | FUN_0032c110 | 208 | rest | calls2,fpu | 001559f0 0019f230 | matched | src/fun_0032c110.c |
 | 2094 | 0x32d0a0 | FUN_0032d0a0 | 208 | rest | calls4 | 00197ff0 00198080 001982c0 0032c890 | matched | src/fun_0032d0a0.c |
