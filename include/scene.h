@@ -63,8 +63,9 @@ typedef struct Side {
     unsigned char b28, b29, b2a, b2b; /* 0x028..0x02B lbu/sb (likely) */
     unsigned char b2c;         /* 0x02C lbu/sb (likely) */
     unsigned char pad2d;
-    short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420 (confirmed short) */
-    unsigned char pad30[0x38 - 0x30];
+    short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420; = 1200 by FUN_00170150 (confirmed short) */
+    short         h30[3];      /* 0x030 one short per member, indexed by b03 (current member?) in FUN_0013edb0, > 0 tested (confirmed short, meaning guess) */
+    short         h36;         /* 0x036 = 600 by FUN_0016f320 / FUN_00170890 / FUN_001876a0 (confirmed short, meaning unknown) */
     int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, side_checkGaugeLevel compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char pad40[0x44 - 0x40];
@@ -75,8 +76,11 @@ typedef struct Side {
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
-    unsigned char pad84[0x100 - 0x84];   /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
-    int           w100[0x13];  /* 0x100 int table indexed by an object's byte +0x5E4, cleared by FUN_00164a20 (confirmed int; length guess) */
+    unsigned char pad84[0xa8 - 0x84];    /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
+    int           wa8[6];      /* 0x0A8 two ints per member, [member*2 + k] read by FUN_00162f60 / FUN_001635f0 (confirmed int; length likely) */
+    int           wc0[16];     /* 0x0C0 int table indexed by Actor.slot5e4, cleared by FUN_001649d0 (confirmed int; length guess) */
+    int           w100[16];    /* 0x100 int table indexed by Actor.slot5e4, cleared by FUN_00164a20 (confirmed int; length guess, ends at objTbl) */
+    int          *objTbl[3];   /* 0x140 one task pointer per member ((id & 0x30) >> 4), task[4] returned by FUN_00161e80 (confirmed pointer) */
     SideMember    member[3];   /* 0x14C (confirmed stride 0x20) */
     SideVec       vec[6];      /* 0x1AC cleared by FUN_0019fe60 (confirmed) */
     unsigned char pad1d0[0x248 - 0x1d0];
