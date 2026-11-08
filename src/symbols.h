@@ -157,6 +157,8 @@ void FUN_0019f320(int a, int b, char *c);  /* 0x19F320 */
 void FUN_0017b830(int a);              /* 0x17B830 */
 extern char g_9bd538[];                /* 0x9BD538 */
 extern char s_366230[];                /* 0x366230 */
+extern char s_366220[];                /* 0x366220 */
+extern float g_363790[];               /* 0x363790 */
 void FUN_001788c0(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h); /* 0x1788C0 */
 void FUN_0019b800(int a);           /* 0x19B800 */
 extern unsigned char  g_9bace8;       /* 0x9BACE8 */

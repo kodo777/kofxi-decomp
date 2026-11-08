@@ -1,0 +1,17 @@
+#include "symbols.h"
+
+extern void FUN_001a0b80(int);
+
+/* FUN_001754e0 0x1754E0, 256 bytes */
+void FUN_001754e0(int a)
+{
+    FUN_001788c0(g_363790[a], -4.0f, 17.0f, 512.0f, s_366220, g_9bd538, 0, 1, -1, 0);
+    if (--g_9bda7a < 0) {
+        g_9bda7a = 59;
+        if (--g_9bda78 < 0) {
+            g_9bda78 = 0;
+            g_9bdaf0 &= ~((1 << a) * 4);
+            FUN_001a0b80(a & 0xff);
+        }
+    }
+}
