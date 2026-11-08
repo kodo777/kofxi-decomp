@@ -425,3 +425,6 @@ queue_pct.tsv already held the pass-4 bests (0x14CF30 94.4, 0x185420 96.0, 0x18B
 
 ### 2026-11-08 FUN_00303a30 (0x303A30) matched
 Retry, 99.1% -> 100% on attempt 3 of 3: both globals (g_9bdb30, g_9bdb2c) read through local `volatile short` casts. Statement reordering alone did not change the schedule.
+
+### 2026-11-08 FUN_003476e0 (0x3476E0) matched
+Retry, 95.8% -> 100% on attempt 1 of 3: x/y counters replaced by index expressions (`j * 32 + 208`, `i * 32 + 128`), with `i`/`j` reused for both loops, so CW creates the induction variables itself.
