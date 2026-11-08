@@ -2165,7 +2165,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2153 | 0x3551e0 | FUN_003551e0 | 224 | rest | calls1 | 003114d0 | parked | parked after batch 20261108-190548 / batch note: best 81.4%: only state-0 store/load scheduling differs (target: lw ee4 hoisted above sw ef4, then or, sw ee4, sb eda, sb ed2); tried /= order, temp for ee4, volatile ef4, if/else vs switch |
 | 2154 | 0x140b10 | FUN_00140b10 | 240 | rest | calls2 | 0013e440 00140f50 | matched | src/fun_00140b10.c |
 | 2155 | 0x14e250 | FUN_0014e250 | 240 | rest | calls3,rodata1 | task_create 00155ca0 0019f6b0 | matched | src/fun_0014e250.c |
-| 2156 | 0x15c600 | FUN_0015c600 | 240 | rest | calls4 | 00156520 00156590 00164a20 00164b80 | todo |  |
+| 2156 | 0x15c600 | FUN_0015c600 | 240 | rest | calls4 | 00156520 00156590 00164a20 00164b80 | matched | src/fun_0015c600.c |
 | 2157 | 0x161f40 | FUN_00161f40 | 240 | rest | calls1 | 00161e80 | todo |  |
 | 2158 | 0x162940 | FUN_00162940 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
 | 2159 | 0x162b30 | FUN_00162b30 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | todo |  |
