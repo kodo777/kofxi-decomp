@@ -2075,7 +2075,7 @@ segments:
       - [0x2292A0, c, fun_003291a0]   # game
       - [0x2292D0, c, scene_id307_f]   # game
       - [0x229370, c, fun_00329270]   # game
-      - [0x229410, asm, game_329310]   # game
+      - [0x229410, c, fun_00329310]   # game
       - [0x229520, c, scene_id307_g]   # game
       - [0x2295C0, c, fun_003294c0]   # game
       - [0x229660, asm, game_329560]   # game
