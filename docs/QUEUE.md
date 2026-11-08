@@ -2240,7 +2240,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2228 | 0x32c010 | FUN_0032c010 | 256 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261109-000500 / batch note: best 64.0%: n's unsigned cvt.s.w is emitted after the address calc in ours, target does it before (regs s2=a,s1=n,s0=b reversed). Tried unsigned int/short locals, temp g=(float)n*f, split load, base+index forms |
 | 2229 | 0x32c1e0 | FUN_0032c1e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | parked | parked after batch 20261109-000500 / batch note: best ~90%: with arr=(u16*)(FUN_001559f0(c)+0x242), float fb=(float)b before the load, ordering matches; remaining diff is 0x242 not folded into lhu/sh imm (ours addiu then lhu 0(a0)); s[a+0x121] form folds imm but sinks b conversion after address |
 | 2230 | 0x32c2e0 | FUN_0032c2e0 | 256 | rest | calls2,fpu | 001559f0 0019f230 | parked | parked after batch 20261109-000500 / batch note: best 65.5%: u16 convert of b (bltzl block) must precede sll/addu of index but scheduler hoists a*2 above it; tried e[0x121], base+a*2 forms, temps t/d, single-expression |
-| 2231 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | todo |  |
+| 2231 | 0x32fe70 | FUN_0032fe70 | 256 | rest | calls2 | 00155ca0 00302ea0 | matched | src/fun_0032fe70.c |
 | 2232 | 0x33a290 | FUN_0033a290 | 256 | rest | calls15 | slots_resetGlobals slots_releaseAll task_initPool 00156350 0 | todo |  |
 | 2233 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | todo |  |
 | 2234 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | todo |  |

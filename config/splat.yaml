@@ -2152,7 +2152,7 @@ segments:
       - [0x22FDD0, c, fun_0032fcd0]   # game
       - [0x22FE40, c, fun_0032fd40]   # game
       - [0x22FEC0, c, fun_0032fdc0]   # game
-      - [0x22FF70, asm, game_32fe70]   # game
+      - [0x22FF70, c, fun_0032fe70]   # game
       - [0x230070, c, fun_0032ff70]   # game
       - [0x230110, c, fun_00330010]   # game
       - [0x2301B0, asm, game_3300b0]   # game
