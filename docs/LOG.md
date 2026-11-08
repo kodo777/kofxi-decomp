@@ -422,3 +422,6 @@ queue_pct.tsv already held the pass-4 bests (0x14CF30 94.4, 0x185420 96.0, 0x18B
 - 0x18B7C0 (>= 95, register-only): parked-permuter candidate; `parked_perm.py --list` puts it 3rd (after 0x341860 99.7, 0x203B00 99.6). No row change needed.
 - 0x185420 (>= 95, structural): parked -> `retry` (Opus first). `fn.py retry` only accepts failed/blocked rows, so the row was set the same way by hand.
 - 0x14CF30 (94.4 < 95): stays parked.
+
+### 2026-11-08 FUN_00303a30 (0x303A30) matched
+Retry, 99.1% -> 100% on attempt 3 of 3: both globals (g_9bdb30, g_9bdb2c) read through local `volatile short` casts. Statement reordering alone did not change the schedule.
