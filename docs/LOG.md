@@ -443,3 +443,6 @@ Retry, attempt 3 of 3 (96.7% -> 100%): the `o->i214 = s3` restore belongs after 
 
 ### 2026-11-09 FUN_0020a220 (0x20A220) matched
 Retry, attempt 2 of 3 (98.2% -> 100%): the missing `move t0,v0` is the status from FUN_0021ee90 passed as the 5th argument of the final FUN_00225f58 log call. Assigning it inside the first condition (attempt 1) changed nothing. FUN_00209b70 (0x209B70, still todo) has the same `move t0,v0` and log tail, so the same fix should apply.
+
+### 2026-11-09 FUN_00329560 (0x329560) matched
+Retry, attempt 1 of 3 (96.6% -> 100%): the extra `dsll32/dsra32` after the store was CW forwarding the stored value into a later read of the global. No local: `if (g_1dcf090 < 255) g_1dcf090 += 2; FUN_0017a3d0(g_1dcf090);`.
