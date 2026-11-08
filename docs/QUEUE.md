@@ -2245,7 +2245,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2233 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | matched | src/fun_00343880.c |
 | 2234 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | matched | src/fun_003440d0.c |
 | 2235 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | parked | parked after batch 20261109-000500 / batch note: best 94.8%: only diff is sw g_1de4300 hoisted before the sum loads instead of in bnez delay slot (g_1de42fc,g_1de4300 volatile; use '> 6' / '> 4' compares to get slti at). Tried temps (92.8%), non-volatile 4300 (94.3%). |
-| 2236 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | todo |  |
+| 2236 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | failed | best 95.7%: switch on -2/0/-1 lowered with -1 tested first (target tests -2, 0, then -1 with 53 at end); tried case orders, if-chain (79%), do/while-break (worse) |
 | 2237 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | todo |  |
 | 2238 | 0x3507e0 | FUN_003507e0 | 256 | rest | calls5,rodata1 | 0010f948 00129f70 00156350 002099d0 00347260 | todo |  |
 | 2239 | 0x355b40 | FUN_00355b40 | 256 | rest | calls1 | 003114d0 | todo |  |
