@@ -408,7 +408,7 @@ segments:
       - [0x4DEF0, asm, game_14ddf0]   # game
       - [0x4E050, c, fun_0014df50]   # game
       - [0x4E060, c, fun_0014df60]   # game
-      - [0x4E0B0, asm, game_14dfb0]   # game
+      - [0x4E0B0, c, fun_0014dfb0]   # game
       - [0x4E1E0, c, fun_0014e0e0]   # game
       - [0x4E230, c, fun_0014e130]   # game
       - [0x4E280, c, fun_0014e180]   # game

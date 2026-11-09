@@ -10594,6 +10594,7 @@ g_8fe4c0 = 0x8FE4C0;
 g_92ea30 = 0x92EA30;
 g_92eac0 = 0x92EAC0;
 g_92eac4 = 0x92EAC4;
+g_92ec3a = 0x92EC3A;
 g_92ec50 = 0x92EC50;
 g_92ecd0 = 0x92ECD0;
 g_92ed50 = 0x92ED50;

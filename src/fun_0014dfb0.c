@@ -1,0 +1,34 @@
+#include "symbols.h"
+
+extern int g_92ea30[];
+extern signed char g_92ec3a;
+extern unsigned char *FUN_0018d710(void);
+extern unsigned char *FUN_0018d720(void);
+extern unsigned char *FUN_0018d730(void);
+extern void FUN_0019f690(int, int, int, int);
+extern void FUN_0019f6a0(int, int);
+extern void FUN_0019f6b0(int, int, int);
+
+/* FUN_0014dfb0 0x14DFB0, 304 bytes */
+void FUN_0014dfb0(unsigned int a, unsigned int b, int c)
+{
+    unsigned char *p;
+    int *q;
+    switch ((a >> 8) & 0xf) {
+    case 0: p = FUN_0018d710(); break;
+    case 1: p = FUN_0018d720(); break;
+    case 4: p = FUN_0018d730(); break;
+    default: return;
+    }
+    if (p) {
+        p += (a & 0xff) * 8;
+        q = &g_92ea30[b & 0xff];
+        FUN_0019f690(*q, 0, (p[1] << 8) + p[0] & 0xffff, 0);
+        FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);
+        if (c) {
+            FUN_0019f6b0(*q, 127, 0);
+        } else {
+            FUN_0019f6b0(*q, g_92ec3a, 0);
+        }
+    }
+}
