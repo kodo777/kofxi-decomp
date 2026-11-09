@@ -2373,7 +2373,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2361 | 0x13b5e0 | FUN_0013b5e0 | 320 | rest | calls6 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | matched | src/fun_0013b5e0.c |
 | 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | matched | src/fun_0013de30.c |
 | 2363 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | matched | src/fun_00152cc0.c |
-| 2364 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | todo |  |
+| 2364 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | failed | best 59.2%: target keeps arg in s1 (move s1,a0; andi s0,s1) with a larger frame (0x30) and t-reg temps; ours has no s1 copy and different scheduling. Tried int/unsigned char param, unsigned char local, separate D_9BDB94/98/9C/64 externs with s*0x248 byte offsets, g_sides fields. Needs an extra live copy of arg (maybe an inlined helper). |
 | 2365 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2366 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2367 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
