@@ -2392,7 +2392,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2380 | 0x30a2b0 | FUN_0030a2b0 | 320 | rest | calls7 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309e | parked | parked after batch 20261110-002500 / batch note: best 99.6%: only load order of args for FUN_00309e20 call differs (target a3,a0,a2; ours a0,a2,a3); tried temps in several orders, typed pointer args, int* indexing |
 | 2381 | 0x30aa00 | FUN_0030aa00 | 320 | rest | calls5 | 0030a620 clearTable_1d34520 0030a780 0030a7e0 0030a910 | matched | src/fun_0030aa00.c |
 | 2382 | 0x31ef60 | FUN_0031ef60 | 320 | rest | calls2 | 0012e610 0031ea20 | parked | parked after batch 20261110-002500 / batch note: best 65.7%: varargs fn (3 named args), same blocker as FUN_0019b810/FUN_0015c870: CW folds n=3 so li v1,3/slti runtime va_start test missing; __builtin_va_start is not a builtin (syntax error) |
-| 2383 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | todo |  |
+| 2383 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | failed | best 94.1%: target copies arg a0 into s0 before the switch and keeps switch value in a0; ours loads switch value into a1 and copies s0 only in case 0. Tried u8 param, register local, local st copy, if/case reorder, (unsigned char) casts |
 | 2384 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | todo |  |
 | 2385 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | todo |  |
 | 2386 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
