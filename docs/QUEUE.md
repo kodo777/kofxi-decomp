@@ -2421,7 +2421,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2409 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261110-052500 / batch note: best 97.6%: bitfield structs per global (g_9be4b0 a:15/b:1 etc), 6-arg FUN_001009e8; only the lui %hi(g_9be4b1) is scheduled 2 insns earlier than target; tried stmt order swaps (b1/b7), unsigned int vs char bitfields |
 | 2410 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | matched | src/fun_0020ebb0.c |
 | 2411 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | matched | src/fun_00300a60.c |
-| 2412 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp 00122918 001229d8 dpdiv dptofp | todo |  |
+| 2412 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp 00122918 001229d8 dpdiv dptofp | failed | best ~85%: soft-float double code (dpadd/dpmul/dpdiv/fptodp/dptofp); constants correct (7.93951, 139.915, 1653.922, 0.15, 182.0) but CW sinks the lui/ori constant builds after the fptodp call whereas target hoists them into s3 before it (4 saved regs vs 3); tried K+x vs x+K, double locals, explicit long-typed calls, constant locals |
 | 2413 | 0x3066e0 | FUN_003066e0 | 336 | rest | calls7,rodata1 | 0014e3f0 001a3420 00302ea0 003059e0 00336a10 003397f0 00339f | todo |  |
 | 2414 | 0x309770 | FUN_00309770 | 336 | rest | calls3 | 00101150 001017f0 0010cee0 | todo |  |
 | 2415 | 0x31f0a0 | FUN_0031f0a0 | 336 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
