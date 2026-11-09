@@ -452,3 +452,6 @@ Retry, attempt 3 of 3 (95.8% -> 100%): the switch tail was a `break;` out of the
 
 ### 2026-11-09 FUN_0018a7a0 (0x18A7A0) matched
 Callee FUN_0018a630 takes (idx, a1): passing the caller's unused a1 through keeps a1 reserved (target never touches a1) and the temps shift to a2/a3/t0. `idx` is an int masked with 0xFF and re-cast to u8 for the 0x248 stride index.
+
+### 2026-11-09 FUN_00345e50 (0x345E50) matched
+Retry, attempt 1 of 3 (97.1% -> 100%): declaring FUN_00345db0 unprototyped and passing `(unsigned long)FUN_00345f70` directly fixed the `li a2,3600` scheduling that full prototypes and a `long e` local could not.
