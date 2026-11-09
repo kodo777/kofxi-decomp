@@ -1763,6 +1763,7 @@ FUN_00177750 = 0x177750; // type:func
 FUN_001779c0 = 0x1779C0; // type:func
 FUN_00177ba0 = 0x177BA0; // type:func
 FUN_00177cc0 = 0x177CC0; // type:func
+FUN_00177cf0 = 0x177CF0;
 FUN_00177de0 = 0x177DE0; // type:func
 FUN_00177e30 = 0x177E30; // type:func
 FUN_00177f10 = 0x177F10; // type:func
