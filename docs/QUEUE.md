@@ -2319,7 +2319,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2307 | 0x186450 | FUN_00186450 | 288 | rest | calls7 | 00149df0 001601a0 0016abf0 00181ac0 00185fb0 00186e70 00189f | matched | src/fun_00186450.c |
 | 2308 | 0x18a7a0 | FUN_0018a7a0 | 288 | rest | calls1 | 0018a630 | matched | src/fun_0018a7a0.c |
 | 2309 | 0x194ae0 | FUN_00194ae0 | 288 | rest | calls2 | 00194c00 001970d0 | matched | src/fun_00194ae0.c |
-| 2310 | 0x1a2d00 | FUN_001a2d00 | 288 | rest | calls1 | 001a21d0 | todo |  |
+| 2310 | 0x1a2d00 | FUN_001a2d00 | 288 | rest | calls1 | 001a21d0 | matched | src/fun_001a2d00.c |
 | 2311 | 0x1a4c80 | FUN_001a4c80 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
 | 2312 | 0x1a5270 | FUN_001a5270 | 288 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
 | 2313 | 0x209b70 | FUN_00209b70 | 288 | rest | calls8,rodata4 | 00129f70 002099d0 00209d70 0021ee90 0021ef78 0021f018 0021f2 | todo |  |
