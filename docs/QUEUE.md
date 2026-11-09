@@ -2398,7 +2398,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2386 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | parked | parked after batch 20261110-002500 / batch note: best 82.3%: target uses 5 saved regs (x s4,y s3,s s2,base s1,s0=flag then reused for hoisted y-16); ours coalesces to 4 regs (base overwrites flag reg). Tried int/char c, yy temp, do-while, inline base; none give the extra reg |
 | 2387 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
 | 2388 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | matched | src/fun_003443f0.c |
-| 2389 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | todo |  |
+| 2389 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | matched | src/fun_0013c2a0.c |
 | 2390 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | todo |  |
 | 2391 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | todo |  |
 | 2392 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | todo |  |
