@@ -2404,7 +2404,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2392 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | matched | src/fun_001516d0.c |
 | 2393 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | matched | src/fun_001541c0.c |
 | 2394 | 0x156a90 | FUN_00156a90 | 336 | rest | calls4 | 0018ade0 side_setH12 0018ae50 0018aea0 | matched | src/fun_00156a90.c |
-| 2395 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | failed | best 97.0%: s2/s3 swapped (x vs s locals) and default-26 branch placed before the (k+26) block; tried if-chain, switch, //, != forms, local decl order |
+| 2395 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | todo | retry: best 97.0%: s2/s3 swapped (x vs s locals) and default-26 branch placed before the (k+26) block; tried if-chain, switch, //, != forms, local decl order |
 | 2396 | 0x1586b0 | FUN_001586b0 | 336 | rest | calls4 | 0014e3f0 00164b80 00189fe0 0018a010 | todo |  |
 | 2397 | 0x1637f0 | FUN_001637f0 | 336 | rest | calls9 | 001421f0 00149df0 scene_change 001635f0 00163630 0016af30 00 | todo |  |
 | 2398 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | todo |  |
