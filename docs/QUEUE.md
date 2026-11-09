@@ -2381,7 +2381,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2369 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | parked | parked after batch 20261110-002500 / batch note: best 94.2%: logic correct (if b507==0/else if ==1, size 320 vs 316); CW hoists &obj->b507 (addiu v0,s0,0x507) because Actor struct has no field at 0x507 (struct ends 0x5e8 w/o it); tried ptr macro, ActorTail cast struct, temp k, switch (worse). Next: add b507 field to Actor in actor.h (needs analyst) and retry |
 | 2370 | 0x176760 | FUN_00176760 | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | matched | src/fun_00176760.c |
 | 2371 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | matched | src/fun_0017fa60.c |
-| 2372 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | todo |  |
+| 2372 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | matched | src/fun_00186660.c |
 | 2373 | 0x1a1ab0 | FUN_001a1ab0 | 320 | rest | calls2 | 001a1bf0 001a2ca0 | todo |  |
 | 2374 | 0x2049c0 | FUN_002049c0 | 320 | rest | calls1 | 00204b00 | todo |  |
 | 2375 | 0x204be0 | FUN_00204be0 | 320 | rest | calls3 | 0012a0f8 00204480 002049c0 | todo |  |
