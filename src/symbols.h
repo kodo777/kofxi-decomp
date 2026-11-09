@@ -172,6 +172,8 @@ void task_initPool(void);              /* 0x155A10 */
 void FUN_00155ca0();             /* 0x155CA0 */
 void slots_resetGlobals(void);              /* 0x14CC60 */
 void slots_releaseAll(void);              /* 0x14D1F0 */
+extern unsigned char g_35e060;    /* 0x35E060 */
+extern int g_92ea20;    /* 0x92EA20 */
 void slots32_release(void);              /* 0x197F80 */
 void FUN_0019f540(void);              /* 0x19F540 */
 void gfx_swapQueue(void);              /* 0x303640 */
