@@ -2418,7 +2418,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2406 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | matched | src/fun_0018c600.c |
 | 2407 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018ded0.c |
 | 2408 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0019ef10.c |
-| 2409 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | failed | best 97.6%: bitfield structs per global (g_9be4b0 a:15/b:1 etc), 6-arg FUN_001009e8; only the lui %hi(g_9be4b1) is scheduled 2 insns earlier than target; tried stmt order swaps (b1/b7), unsigned int vs char bitfields |
+| 2409 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261110-052500 / batch note: best 97.6%: bitfield structs per global (g_9be4b0 a:15/b:1 etc), 6-arg FUN_001009e8; only the lui %hi(g_9be4b1) is scheduled 2 insns earlier than target; tried stmt order swaps (b1/b7), unsigned int vs char bitfields |
 | 2410 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | todo |  |
 | 2411 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | todo |  |
 | 2412 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp 00122918 001229d8 dpdiv dptofp | todo |  |
