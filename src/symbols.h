@@ -812,3 +812,8 @@ extern int g_1d21e18, g_1d21e30, g_1d21e10;
 void FUN_00103418(void *, void *, void *);
 void FUN_00309ca0(void *, void *, int, int);
 void FUN_00309770(int);
+extern signed char g_415c68;
+extern unsigned char g_3dc750[], g_3dc758[], g_3dc760[];
+int FUN_0013df70(void);
+int FUN_0013e010(void);
+float rand_unitFloat(void);
