@@ -109,7 +109,7 @@ void FUN_0019ffc0(int slot);         /* 0x19FFC0 */
 extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */
 extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
-void FUN_00301ac0(int a);
+void FUN_00301ac0();
 int  FUN_0032aa30(unsigned short a, unsigned short b, unsigned short c, short d, short e, int f);
 void FUN_00302020(void);
 int FUN_00328240(void *p);          /* 0x328240 */
