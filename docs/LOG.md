@@ -464,3 +464,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 
 ### 2026-11-09 FUN_00137fc0 (0x137FC0) retry, matched
 3 attempts, 95.2% -> 100%. `case 0: return;` left a dead copy of each case body's first instruction after the `beql` fill; `case 0: break;` removed all three. The struct-of-3-fields indexing alone changed nothing, and flat indexing was not retested with `break`. A size of 0x18 on `g_35dba0` in calib/symbols.tsv cleared the cosmetic relocation-name diff (99.3% -> 100%).
+
+### 2026-11-10 FUN_00355ed0 (0x355ED0) retry, image MATCH, not marked matched
+3 attempts, 97.6% -> 99.7%. Writing the store and load as `g_sides[i].i3c` / `g_sides[i].flags0c` (one symbol) keeps the store before the load, and `make verify` prints MATCH. Not marked matched because the match rule needs objdiff 100.0%: the rest is relocation names (D_009BDB8C/D_009BDB5C vs g_sides+0x3c/+0xc). D_009BDB5C is still used by matched fun_00355c40, so removing the aliases means switching that unit to g_sides first. A g_sides store with a D_009BDB5C load loses the match (97.5%). Working code is in nonmatching/fun_00355ed0.c.
