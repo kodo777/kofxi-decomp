@@ -2395,7 +2395,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2383 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | parked | parked after batch 20261110-002500 / batch note: best 94.1%: target copies arg a0 into s0 before the switch and keeps switch value in a0; ours loads switch value into a1 and copies s0 only in case 0. Tried u8 param, register local, local st copy, if/case reorder, (unsigned char) casts |
 | 2384 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | matched | src/fun_0032a110.c |
 | 2385 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | matched | src/fun_0032cdd0.c |
-| 2386 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
+| 2386 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | failed | best 82.3%: target uses 5 saved regs (x s4,y s3,s s2,base s1,s0=flag then reused for hoisted y-16); ours coalesces to 4 regs (base overwrites flag reg). Tried int/char c, yy temp, do-while, inline base; none give the extra reg |
 | 2387 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | todo |  |
 | 2388 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | todo |  |
 | 2389 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | todo |  |
