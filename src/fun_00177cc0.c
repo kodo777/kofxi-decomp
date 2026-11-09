@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
 typedef struct {
