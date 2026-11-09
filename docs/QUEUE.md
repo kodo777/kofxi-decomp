@@ -2354,7 +2354,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2342 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | parked | parked after batch 20261109-194712 / batch note: best 95.9%: only register numbering differs (target keeps 0xdc-masked temp in a2, idx in v0, 0x49c test in v1; ours a1/v1/v0). Tried unsigned char idx, separate x local, unused a1 param, 1-arg callee proto, &0xff placement. |
 | 2343 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | parked | parked after batch 20261109-194712 / batch note: best 99.6%: only FPU reg allocation differs (div.s/cvt/mul f0/f1 swapped); int locals with (short) casts, int return; operand order and float temps tried |
 | 2344 | 0x18f2b0 | FUN_0018f2b0 | 304 | rest | calls2 | 0018f420 slots32_release | matched | src/fun_0018f2b0.c |
-| 2345 | 0x1a4610 | FUN_001a4610 | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | todo |  |
+| 2345 | 0x1a4610 | FUN_001a4610 | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | failed | best 77.0%: chained global-int arithmetic (g=(int)prev+C) gives right structure but CW puts constants in v1/a0 instead of at (target addu a0,v1,at) and switch dispatch order differs (target tests 1,2,0 with store of a0 before; ours 1 test later); local pointer chain constant-folds to base+off (76%); case-1-first switch 0.1%. Untried: pointer-typed globals, if/else dispatch |
 | 2346 | 0x204890 | FUN_00204890 | 304 | rest | calls2 | 00204480 00204510 | todo |  |
 | 2347 | 0x300270 | FUN_00300270 | 304 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe1b0 | todo |  |
 | 2348 | 0x3020a0 | FUN_003020a0 | 304 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | todo |  |
