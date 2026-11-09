@@ -461,3 +461,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 
 ### 2026-11-09 FUN_003579c0 (0x3579C0) retry, still 98.1%
 3 attempts. The saved note missed a real difference: the last store needs `g_sides+0x15a` folded into `lui/addiu` through a struct member, since `(char *)&g_sides[0] + 0x15a` gives `0x15a(v0)` and a separate symbol reorders the `sh` (86.2%). Now fixed. The only remaining difference is a dead `li a1,7` at the start of the case 0 body. Switching on the global directly, a local `v = 7` before the switch and a `static inline` helper did not remove it.
+
+### 2026-11-09 FUN_00137fc0 (0x137FC0) retry, matched
+3 attempts, 95.2% -> 100%. `case 0: return;` left a dead copy of each case body's first instruction after the `beql` fill; `case 0: break;` removed all three. The struct-of-3-fields indexing alone changed nothing, and flat indexing was not retested with `break`. A size of 0x18 on `g_35dba0` in calib/symbols.tsv cleared the cosmetic relocation-name diff (99.3% -> 100%).
