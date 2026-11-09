@@ -2346,7 +2346,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2334 | 0x16f3d0 | FUN_0016f3d0 | 304 | rest | calls6 | 00141b90 0015d790 0016b500 0017ec50 00189760 00189e50 | matched | src/fun_0016f3d0.c |
 | 2335 | 0x16f500 | FUN_0016f500 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016f500.c |
 | 2336 | 0x16fac0 | FUN_0016fac0 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | matched | src/fun_0016fac0.c |
-| 2337 | 0x170350 | FUN_00170350 | 304 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | todo |  |
+| 2337 | 0x170350 | FUN_00170350 | 304 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | failed | best 99.7%: only li t0,600 (h36 store const) vs addiu v1,%lo(g_9bdb80) schedule order differs; tried store order permutations, i computed earlier, 4d4/++ swap, Side struct access (worse) |
 | 2338 | 0x170650 | FUN_00170650 | 304 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | todo |  |
 | 2339 | 0x1860f0 | FUN_001860f0 | 304 | rest | calls8 | 0016abf0 00185fb0 00186e70 00189f20 0018ade0 0018afa0 side_g | todo |  |
 | 2340 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | todo |  |
