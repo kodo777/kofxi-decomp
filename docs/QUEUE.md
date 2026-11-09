@@ -2371,7 +2371,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2359 | 0x355ed0 | FUN_00355ed0 | 304 | rest | calls1 | 0018a040 | parked | parked after batch 20261110-002500 / batch note: best 99.7%: image byte-identical with g_sides[i].i3c/flags0c (one symbol keeps the store before the load). Only relocation names differ: D_009BDB8C/D_009BDB5C vs g_sides+0x3c/+0xc. 100% needs both aliases removed from calib/symbols.tsv, but matched fun_00355c40 still uses D_009BDB5C, so switch it to g_sides first. Mixed g_sides store + D_009BDB5C load loses the match (97.5%, store goes back into the delay slot). |
 | 2360 | 0x356a50 | FUN_00356a50 | 304 | rest | calls1,fpu | 003114d0 | matched | src/fun_00356a50.c |
 | 2361 | 0x13b5e0 | FUN_0013b5e0 | 320 | rest | calls6 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | matched | src/fun_0013b5e0.c |
-| 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | todo |  |
+| 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | failed | best 97.2%: size matches; remaining diffs are a0 (lw 0xdc) load order before 2nd call and slt at vs v0 in the range compares. Tried nested if / && / >= / <= forms, early returns, arg locals. |
 | 2363 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | todo |  |
 | 2364 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | todo |  |
 | 2365 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
