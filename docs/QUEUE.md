@@ -2383,7 +2383,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2371 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | matched | src/fun_0017fa60.c |
 | 2372 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | matched | src/fun_00186660.c |
 | 2373 | 0x1a1ab0 | FUN_001a1ab0 | 320 | rest | calls2 | 001a1bf0 001a2ca0 | matched | src/fun_001a1ab0.c |
-| 2374 | 0x2049c0 | FUN_002049c0 | 320 | rest | calls1 | 00204b00 | todo |  |
+| 2374 | 0x2049c0 | FUN_002049c0 | 320 | rest | calls1 | 00204b00 | matched | src/fun_002049c0.c |
 | 2375 | 0x204be0 | FUN_00204be0 | 320 | rest | calls3 | 0012a0f8 00204480 002049c0 | todo |  |
 | 2376 | 0x205510 | FUN_00205510 | 320 | rest | calls4 | 00203960 00203ba0 00205250 00342b80 | todo |  |
 | 2377 | 0x2fde60 | FUN_002fde60 | 320 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
