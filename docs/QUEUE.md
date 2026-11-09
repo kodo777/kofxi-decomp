@@ -2399,7 +2399,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2387 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
 | 2388 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | matched | src/fun_003443f0.c |
 | 2389 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | matched | src/fun_0013c2a0.c |
-| 2390 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | failed | best 92.1%: only load order differs (lw a0,0xdc(s2) scheduled before lhu a1/lbu a2 in both FUN_0018dc80 calls; target loads a0 last). Tried locals for args, int/void* link, struct view, separate stores |
+| 2390 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | parked | parked after batch 20261110-052500 / batch note: best 92.1%: only load order differs (lw a0,0xdc(s2) scheduled before lhu a1/lbu a2 in both FUN_0018dc80 calls; target loads a0 last). Tried locals for args, int/void* link, struct view, separate stores |
 | 2391 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | todo |  |
 | 2392 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | todo |  |
 | 2393 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | todo |  |
