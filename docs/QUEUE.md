@@ -2329,7 +2329,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2317 | 0x336af0 | FUN_00336af0 | 288 | rest | calls1 | 0014e3f0 | matched | src/fun_00336af0.c |
 | 2318 | 0x345570 | FUN_00345570 | 288 | rest | calls4,rodata1 | 00127120 00129e28 00156350 002099d0 | matched | src/fun_00345570.c |
 | 2319 | 0x345850 | D_345850 | 288 | rest | calls8 | 0011ed18 0011ee38 0014e3f0 00156350 001a3420 001a48c0 002099 | matched | src/fun_00345850.c |
-| 2320 | 0x345e50 | FUN_00345e50 | 288 | rest | calls8 | 001a39a0 002215d8 00221af0 00224ae8 00345d70 00345db0 00345d | todo |  |
+| 2320 | 0x345e50 | FUN_00345e50 | 288 | rest | calls8 | 001a39a0 002215d8 00221af0 00224ae8 00345d70 00345db0 00345d | failed | best 97.1%: only li a2,3600 scheduling differs in FUN_00345db0 call (target puts it after dsrl32 of 5th arg t0). switch label order is reversed in chain (write 0,8,7 / 1,6; 7/8/0 body first). Tried long/unsigned/void* arg casts, short vs int proto, local long e. |
 | 2321 | 0x34af70 | FUN_0034af70 | 288 | rest | calls5 | 00127120 0014e3f0 001a3420 002099d0 task_setOrCreate | todo |  |
 | 2322 | 0x3505c0 | FUN_003505c0 | 288 | rest | calls13 | 001272d8 slots_resetGlobals slots_releaseAll task_initPool 0 | todo |  |
 | 2323 | 0x352dc0 | FUN_00352dc0 | 288 | rest | calls4,rodata4 | 00155ca0 00302ae0 00302b40 00302c50 | todo |  |
