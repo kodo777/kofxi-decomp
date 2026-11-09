@@ -11608,6 +11608,7 @@ g_1de42c8 = 0x1DE42C8;
 g_1de42cc = 0x1DE42CC;
 g_1de42d0 = 0x1DE42D0;
 g_1de42d4 = 0x1DE42D4;
+g_1de42e0 = 0x1DE42E0;
 g_1de42f8 = 0x1DE42F8;
 g_1de42fc = 0x1DE42FC;
 g_1de4300 = 0x1DE4300;
