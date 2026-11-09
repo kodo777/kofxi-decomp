@@ -1814,7 +1814,8 @@ segments:
       - [0x2009E0, c, fun_003008e0]   # game
       - [0x200A60, c, fun_00300960]   # game
       - [0x200AE0, c, fun_003009e0]   # game
-      - [0x200B60, asm, game_300a60]   # game
+      - [0x200B60, c, fun_00300a60]   # game
+      - [0x200CB0, asm, game_300bb0]   # game
       - [0x200E40, c, fun_00300d40]   # game
       - [0x200EE0, c, fun_00300de0]   # game
       - [0x200F50, asm, game_300e50]   # game
