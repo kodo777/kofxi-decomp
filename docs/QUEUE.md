@@ -2402,7 +2402,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2390 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | parked | parked after batch 20261110-052500 / batch note: best 92.1%: only load order differs (lw a0,0xdc(s2) scheduled before lhu a1/lbu a2 in both FUN_0018dc80 calls; target loads a0 last). Tried locals for args, int/void* link, struct view, separate stores |
 | 2391 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | parked | parked after batch 20261110-052500 / batch note: best 86.7%: scheduling/regalloc differs; target keeps n in a1 via daddiu a1,0,4 (ours folds 4 as const into addiu v0,v0,4) and mask 0xEFFFFFFF built in v0/v1 so t lands in a0 not a2. Tried switch order (reverse source order of cases matches), if-chain, int/uchar/long long/register n |
 | 2392 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | matched | src/fun_001516d0.c |
-| 2393 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | todo |  |
+| 2393 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | matched | src/fun_001541c0.c |
 | 2394 | 0x156a90 | FUN_00156a90 | 336 | rest | calls4 | 0018ade0 side_setH12 0018ae50 0018aea0 | todo |  |
 | 2395 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | todo |  |
 | 2396 | 0x1586b0 | FUN_001586b0 | 336 | rest | calls4 | 0014e3f0 00164b80 00189fe0 0018a010 | todo |  |
