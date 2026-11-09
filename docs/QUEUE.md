@@ -2433,7 +2433,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2421 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | parked | parked after batch 20261110-052500 / batch note: best 99.9%: only reg differs in s0==a1 branch (target addiu a1,v1,1 / sw a1; ours v1). tried int/long a1, (long) casts, a1=a1+1 forms, g=a1= chain |
 | 2422 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | parked | parked after batch 20261110-052500 / batch note: best 80.9%: reg alloc differs (target b0 in a3/b1 in a2, reloads b0 into a0 before loop, i shares a3); tried int/uchar i, volatile globals, temp k, compound &= |
 | 2423 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | parked | parked after batch 20261110-052500 / batch note: best ~85.5%: switch ok; case1/2 schedule differs (target loads table byte before p[0x25b] reload; ours hoists p load / table addr in a0). tried v-temp, p[..] index, /= order, ternary k |
-| 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | todo |  |
+| 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | failed | best 97.0%: switch body order 1,2,3,4 right; target has explicit case 0 as separate beqzl (delay slot lh) plus default b to tail; adding case 0/default merges or duplicates tail (89.8%/83.7%) |
 | 2425 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2426 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2427 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | todo |  |
