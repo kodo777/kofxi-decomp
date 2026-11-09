@@ -40,7 +40,9 @@ typedef struct MenuCtx {
     char pad60[0x64 - 0x60];
     unsigned char f64;   /* 0x64 */
     unsigned char f65;   /* 0x65 */
-    char pad66[0x8E - 0x66];
+    char pad66[0x68 - 0x66];
+    unsigned char f68;   /* 0x68 */
+    char pad69[0x8E - 0x69];
     unsigned char buf8E[0x400];   /* 0x8E */
     char pad48E[0x4F1 - 0x48E];
     unsigned char f4F1;   /* 0x4F1 */
