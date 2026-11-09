@@ -800,3 +800,10 @@ extern unsigned char g_1dfbea8; /* 0x1DFBEA8 */
 extern unsigned char g_1dfbea9; /* 0x1DFBEA9 */
 extern char s_4050c0[];   /* 0x4050C0 */
 extern char s_4052e0[];   /* 0x4052E0 */
+extern char g_1d31f00[];
+extern char g_1d31ec0[];
+extern char g_1d21e50[];
+extern int g_1d21e18, g_1d21e30, g_1d21e10;
+void FUN_00103418(void *, void *, void *);
+void FUN_00309ca0(void *, void *, int, int);
+void FUN_00309770(int);
