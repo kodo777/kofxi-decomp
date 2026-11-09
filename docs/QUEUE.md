@@ -2368,7 +2368,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2356 | 0x32b290 | FUN_0032b290 | 304 | rest | calls1,fpu | 0019f230 | matched | src/fun_0032b290.c |
 | 2357 | 0x347260 | FUN_00347260 | 304 | rest | calls7,rodata1 | 001272d8 00129f70 00156350 0020fe58 002110c0 0021e2a8 003472 | matched | src/fun_00347260.c |
 | 2358 | 0x348830 | FUN_00348830 | 304 | rest | calls4 | 00129f70 task_setOrCreate clearBuf_1de4380 00343460 | parked | parked after batch 20261110-002500 / batch note: best 93.8%: tail/loop match; target reads n via s1 register (lw s0,4(s1)) and keeps -1 in v1, ours folds g_1dedddc0+4 into lui and uses a0; i=0 placement differs. Tried separate globals, p+12 arg, order swaps, struct extern (worse 89.9%) |
-| 2359 | 0x355ed0 | FUN_00355ed0 | 304 | rest | calls1 | 0018a040 | todo |  |
+| 2359 | 0x355ed0 | FUN_00355ed0 | 304 | rest | calls1 | 0018a040 | failed | best 97.6%: case1 store of 0xE0 to D_009BDB8C+i*0x248 gets scheduled into beqz delay slot (ours 300 bytes vs 304, target keeps store before load + nop); tried volatile on store/load, pointer temps, single base D_009BDB5C+0x30 (merges, 94%); case0 needs ee4/=0x40 before ee8=7 |
 | 2360 | 0x356a50 | FUN_00356a50 | 304 | rest | calls1,fpu | 003114d0 | todo |  |
 | 2361 | 0x13b5e0 | FUN_0013b5e0 | 320 | rest | calls6 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | todo |  |
 | 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | todo |  |
