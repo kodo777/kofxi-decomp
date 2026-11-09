@@ -455,3 +455,6 @@ Callee FUN_0018a630 takes (idx, a1): passing the caller's unused a1 through keep
 
 ### 2026-11-09 FUN_00345e50 (0x345E50) matched
 Retry, attempt 1 of 3 (97.1% -> 100%): declaring FUN_00345db0 unprototyped and passing `(unsigned long)FUN_00345f70` directly fixed the `li a2,3600` scheduling that full prototypes and a `long e` local could not.
+
+### 2026-11-09 FUN_00352dc0 (0x352DC0) matched
+Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three strings at y=400). 4th attempt: `4 < g_1dde818 && g_1dde818 != 5` fixed `slti at` vs `v0`; `z = y*64+112` computed before the row test fixed the schedule.

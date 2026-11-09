@@ -1,0 +1,31 @@
+#include "symbols.h"
+
+extern unsigned short g_3d9724[];
+extern unsigned short g_3d9730[];
+extern unsigned short g_3d973c[];
+extern unsigned short g_3d976c[];
+extern void FUN_00302c50(unsigned short *, int, int, int);
+extern void FUN_00302b40(unsigned short *, int, int, int, int, int, int);
+extern void FUN_00302ae0(unsigned short *, int, int);
+
+/* FUN_00352dc0 0x352DC0, 288 bytes */
+void FUN_00352dc0(void)
+{
+    int x, y, z;
+    if (4 < g_1dde818 && g_1dde818 != 5) {
+        FUN_00155ca0();
+        return;
+    }
+    if (g_1dde808 >= 40) {
+        FUN_00302c50(g_3d9724, 480, 400, -22487);
+        FUN_00302b40(g_3d9730, 512, 400, -22487, 64, 32, 255);
+        FUN_00302c50(g_3d973c, 576, 400, -22487);
+    } else {
+        x = (g_1dde808 % 10) * 48 + 64;
+        y = g_1dde808 / 10;
+        z = y * 64 + 112;
+        if (y == 1 || y == 3)
+            x += 16;
+        FUN_00302ae0(g_3d976c, x, z);
+    }
+}
