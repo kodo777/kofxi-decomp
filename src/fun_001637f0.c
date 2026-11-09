@@ -1,9 +1,8 @@
-/* NON-MATCHING best attempt: best 95.2%: only the first call's arg scheduling differs (target: lbu a1; jal FUN_001635f0; lw a0,0xdc(v0) in delay slot; ours hoists lw a0 before jal). Tried inline args, locals, order swaps. Rest matches (if/else inverted layout, unsigned srl, v+idx order) */
 #include "symbols.h"
 
 extern void FUN_00163940(int);
 extern void FUN_00163a50(int);
-extern int *FUN_001635f0(int a, int b);
+extern int FUN_001635f0(unsigned a, unsigned char b);
 extern void FUN_00163630(void *p);
 extern int FUN_00189ef0(int a);
 extern void FUN_0018b4f0(void *p);
@@ -18,10 +17,9 @@ void FUN_001637f0(int *a)
     int v;
     int t;
     short r;
+    int r0 = a[4];
 
-    int *r0 = (int *)a[4];
-    unsigned char b = *(unsigned char *)((char *)r0 + 1521);
-    s0 = (char *)FUN_001635f0(r0[55], b)[4];
+    s0 = *(char **)(FUN_001635f0(*(unsigned *)(r0 + 220), *(unsigned char *)(r0 + 1521)) + 16);
     FUN_00189f20(*(int *)(s0 + 220));
     FUN_0018b4f0(s0);
     v = FUN_00189ef0((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
