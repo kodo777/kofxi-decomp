@@ -2362,7 +2362,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2350 | 0x308270 | FUN_00308270 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00308270.c |
 | 2351 | 0x30a7e0 | FUN_0030a7e0 | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | matched | src/fun_0030a7e0.c |
 | 2352 | 0x30d500 | FUN_0030d500 | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | matched | src/fun_0030d500.c |
-| 2353 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | todo |  |
+| 2353 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | matched | src/fun_003103e0.c |
 | 2354 | 0x328920 | FUN_00328920 | 304 | rest | calls1,fpu | 00328240 | todo |  |
 | 2355 | 0x32aff0 | FUN_0032aff0 | 304 | rest | calls1 | 0032a850 | todo |  |
 | 2356 | 0x32b290 | FUN_0032b290 | 304 | rest | calls1,fpu | 0019f230 | todo |  |

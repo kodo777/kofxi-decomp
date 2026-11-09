@@ -10947,6 +10947,7 @@ g_9bda18 = 0x9BDA18;
 g_9bda20 = 0x9BDA20;
 g_9bda28 = 0x9BDA28;
 g_9bda38 = 0x9BDA38;
+g_9bda40 = 0x9BDA40;
 g_9bda48 = 0x9BDA48;
 g_9bda50 = 0x9BDA50;
 g_9bda58 = 0x9BDA58; // size:0x2
