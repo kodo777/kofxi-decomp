@@ -2338,7 +2338,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2326 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | matched | src/fun_0013cb60.c |
 | 2327 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | parked | parked after batch 20261109-194712 / batch note: best 99.7%: only the first compare of each branch uses slt v0 instead of slt at (4 insns); tried &&, nested if, early return, // forms, temp v |
 | 2328 | 0x144f10 | FUN_00144f10 | 304 | rest | calls1,fpu | rand_unitFloat | parked | parked after batch 20261109-194712 / batch note: best 97.3%: regs match; target has an extra andi 0xffff after the float->u16 convert join and no trailing nop after the loop. Tried t as u16/int, explicit casts, for vs do-while, extra u32 temp |
-| 2329 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | todo |  |
+| 2329 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | failed | best 95.0%: only s-register assignment differs (target f=s1,q=s2,b=s3,d=s4; ours differs); tried local decl orders, int vs ushort temps for compare results |
 | 2330 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | todo |  |
 | 2331 | 0x163a50 | FUN_00163a50 | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | todo |  |
 | 2332 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
