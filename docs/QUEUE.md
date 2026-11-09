@@ -2407,7 +2407,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2395 | 0x158480 | FUN_00158480 | 336 | rest | calls2 | 0015ef60 00164aa0 | parked | parked after batch 20261110-052500 / batch note: best 97.2%: grouped switch (case 0,1,2 ascending) with unsigned char id gives target branch layout and daddiu default, but lacks post-merge andi a0,v0,0xff (300 vs 304 bytes) and s-regs rotate (target c/t s0, y s1, s s3; ours c/t s3, y s0, s s1). int id with (unsigned char)(k+26) restores 304 bytes and the andi but gives addiu default placed after the case arm (96.0%). static inline helper emits identical code to unsigned char id. Declaring locals c,y,x,s,r did not change s-regs |
 | 2396 | 0x1586b0 | FUN_001586b0 | 336 | rest | calls4 | 0014e3f0 00164b80 00189fe0 0018a010 | matched | src/fun_001586b0.c |
 | 2397 | 0x1637f0 | FUN_001637f0 | 336 | rest | calls9 | 001421f0 00149df0 scene_change 001635f0 00163630 0016af30 00 | matched | src/fun_001637f0.c |
-| 2398 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | todo |  |
+| 2398 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | matched | src/fun_00167f60.c |
 | 2399 | 0x1692f0 | FUN_001692f0 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
 | 2400 | 0x169440 | FUN_00169440 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
 | 2401 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |

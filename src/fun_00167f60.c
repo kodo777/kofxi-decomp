@@ -1,0 +1,31 @@
+#include "symbols.h"
+#include "scene.h"
+
+extern void FUN_001899b0(void *a, int b, int c);
+extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
+
+/* FUN_00167f60 0x167F60, 336 bytes */
+void FUN_00167f60(char *a)
+{
+    unsigned int s0 = (*(unsigned int *)(a + 0xdc) & 0xc) >> 2;
+    unsigned short s1 = *(unsigned short *)(a + 0x3ba);
+    int r;
+
+    if (*(unsigned char *)(a + 0x3c2) < 2) {
+        if (*(unsigned short *)(a + 0x3be) & 0x180) {
+            FUN_001899b0(a, 1, 8);
+        }
+        r = FUN_00167e00(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
+                         *(unsigned short *)(a + 0xec), s1, *(unsigned int *)(a + 0xf8)) & 0xff;
+        if (r & 1) {
+            g_sides[s0].flags0c |= 8;
+            FUN_001899b0(a, 3, 8);
+        } else if (r & 2) {
+            g_sides[s0].flags0c |= 0x10;
+            FUN_001899b0(a, 3, 8);
+        } else if (r & 4) {
+            FUN_001899b0(a, 1, 8);
+            *(unsigned int *)(a + 0x498) |= 0x80000000;
+        }
+    }
+}
