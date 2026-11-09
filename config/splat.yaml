@@ -1623,7 +1623,8 @@ segments:
       - [0x104AC0, c, fun_002049c0]   # game
       - [0x104C00, c, fun_00204b00]   # game
       - [0x104C10, c, fun_00204b10]   # game
-      - [0x104CE0, asm, game_204be0]   # game
+      - [0x104CE0, c, fun_00204be0]   # game
+      - [0x104E20, asm, game_204d20]   # game
       - [0x105050, c, fun_00204f50]   # game
       - [0x1050A0, asm, game_204fa0]   # game
       - [0x105230, c, fun_00205130]   # game
