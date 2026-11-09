@@ -431,6 +431,8 @@ segments:
       - [0x50FE0, c, fun_00150ee0]   # game
       - [0x51020, c, fun_00150f20]   # game
       - [0x51210, asm, game_151110]   # game
+      - [0x517D0, c, fun_001516d0]   # game
+      - [0x51920, asm, game_151820]   # game
       - [0x51B70, c, fun_00151a70]   # game
       - [0x51BF0, c, fun_00151af0]   # game
       - [0x51DB0, asm, game_151cb0]   # game
