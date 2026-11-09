@@ -1,0 +1,32 @@
+#pragma divbyzerocheck on
+#include "symbols.h"
+#include "divcheck.h"
+
+extern void FUN_00302e00(void *, int, int, int, int);
+extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
+extern char s_3d2620[];
+
+/* FUN_00335bf0 0x335BF0, 336 bytes */
+void FUN_00335bf0(int x, int y, int value)
+{
+    int d;
+    int i;
+    int div;
+    int started;
+    int ty;
+
+    FUN_00302e00(s_3d2620, x, y, 128, 16);
+    ty = y - 14;
+    started = 0;
+    div = 10000000;
+    for (i = 0; i < 8; i++) {
+        d = value / div;
+        value = value % div;
+        div = div / 10;
+        if (d != 0 || (d == 0 && started != 0)) {
+            FUN_00302ea0(x, ty, -22477, 16, 16, (d % 16) * 16, (d / 16) * 16 + 336, 16, 16, 255, 0, 3);
+            started = 1;
+        }
+        x += 16;
+    }
+}
