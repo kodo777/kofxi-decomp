@@ -2341,7 +2341,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2329 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | parked | parked after batch 20261109-194712 / batch note: best 95.0%: only s-register assignment differs (target f=s1,q=s2,b=s3,d=s4; ours differs); tried local decl orders, int vs ushort temps for compare results |
 | 2330 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | matched | src/fun_0014dfb0.c |
 | 2331 | 0x163a50 | FUN_00163a50 | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | matched | src/fun_00163a50.c |
-| 2332 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
+| 2332 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | matched | src/fun_0016e710.c |
 | 2333 | 0x16ec00 | FUN_0016ec00 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
 | 2334 | 0x16f3d0 | FUN_0016f3d0 | 304 | rest | calls6 | 00141b90 0015d790 0016b500 0017ec50 00189760 00189e50 | todo |  |
 | 2335 | 0x16f500 | FUN_0016f500 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 00189e50 | todo |  |
