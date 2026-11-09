@@ -458,3 +458,6 @@ Retry, attempt 1 of 3 (97.1% -> 100%): declaring FUN_00345db0 unprototyped and p
 
 ### 2026-11-09 FUN_00352dc0 (0x352DC0) matched
 Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three strings at y=400). 4th attempt: `4 < g_1dde818 && g_1dde818 != 5` fixed `slti at` vs `v0`; `z = y*64+112` computed before the row test fixed the schedule.
+
+### 2026-11-09 FUN_003579c0 (0x3579C0) retry, still 98.1%
+3 attempts. The saved note missed a real difference: the last store needs `g_sides+0x15a` folded into `lui/addiu` through a struct member, since `(char *)&g_sides[0] + 0x15a` gives `0x15a(v0)` and a separate symbol reorders the `sh` (86.2%). Now fixed. The only remaining difference is a dead `li a1,7` at the start of the case 0 body. Switching on the global directly, a local `v = 7` before the switch and a `static inline` helper did not remove it.
