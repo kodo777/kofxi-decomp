@@ -2335,7 +2335,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2323 | 0x352dc0 | FUN_00352dc0 | 288 | rest | calls4,rodata4 | 00155ca0 00302ae0 00302b40 00302c50 | matched | src/fun_00352dc0.c |
 | 2324 | 0x3579c0 | FUN_003579c0 | 288 | rest | calls3 | obj_dispatchFlagHandlers 0018a040 00354160 | parked | parked after batch 20261109-194712 / batch note: best 98.1%: only real diff is the dead 'li a1,7' left in the case 0 body (target has it only in the beqzl delay slot). Fixed sh address: must be g_sides+0x15a folded in lui/addiu via a struct member, not 0x15a(v0); a separate g_9bdcaa symbol reorders the sh (86.2%). Tried without effect on the li: switch on the global directly, local v=7 before the switch, static inline helper with param. Untried: explicit default, do/while(0) around the body, permuter. |
 | 2325 | 0x137fc0 | FUN_00137fc0 | 304 | rest | calls1 | 00323890 | matched | src/fun_00137fc0.c |
-| 2326 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | todo |  |
+| 2326 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | matched | src/fun_0013cb60.c |
 | 2327 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | todo |  |
 | 2328 | 0x144f10 | FUN_00144f10 | 304 | rest | calls1,fpu | rand_unitFloat | todo |  |
 | 2329 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | todo |  |
