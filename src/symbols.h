@@ -772,7 +772,7 @@ extern unsigned char g_35c2f0[];
 extern void FUN_0012e9c0(int, int, int, int, int);
 extern char s_3df5f0[];
 extern char s_3df610[];
-extern char *g_3d4098;
+extern char *volatile g_3d4098;
 extern char s_9e9510[];
 extern char s_3d7720[], s_3d7b50[], s_3d7950[], s_3d7c30[];
 extern int g_1de42c0[];
