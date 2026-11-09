@@ -2429,7 +2429,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2417 | 0x31f9f0 | FUN_0031f9f0 | 336 | rest | calls1 | side_getMemberField10 | parked | parked after batch 20261110-052500 / batch note: best 95.6%: clamp tail layout differs (target: d>16 -> b end; li 16, then slti -16 beqzl to epilogue); tried single return, nested if, return-per-branch, else-if variants |
 | 2418 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | matched | src/fun_00335bf0.c |
 | 2419 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create 00155ca0 scene_chang | matched | src/fun_00339a90.c |
-| 2420 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | todo |  |
+| 2420 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | matched | src/fun_00339be0.c |
 | 2421 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | todo |  |
 | 2422 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | todo |  |
 | 2423 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | todo |  |
