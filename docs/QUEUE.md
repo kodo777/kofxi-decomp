@@ -2430,7 +2430,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2418 | 0x335bf0 | FUN_00335bf0 | 336 | rest | calls2 | 00302e00 00302ea0 | matched | src/fun_00335bf0.c |
 | 2419 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create 00155ca0 scene_chang | matched | src/fun_00339a90.c |
 | 2420 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | matched | src/fun_00339be0.c |
-| 2421 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | todo |  |
+| 2421 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | failed | best 99.9%: only reg differs in s0==a1 branch (target addiu a1,v1,1 / sw a1; ours v1). tried int/long a1, (long) casts, a1=a1+1 forms, g=a1= chain |
 | 2422 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | todo |  |
 | 2423 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | todo |  |
 | 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | todo |  |
