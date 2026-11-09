@@ -504,6 +504,8 @@ typedef struct Node307 { struct Node307 *prev; struct Node307 *next; unsigned ch
 extern Node307 *g_nodeHead; /* 0x1D347A4 */
 extern Node307 g_nodePool[]; /* 0x1D36280, 0x1610 bytes: 470 nodes + 8 pad (fun_00307f20 traps at n >= 470) */
 extern unsigned char g_9b4538; /* 0x9B4538 */
+extern unsigned char g_9b4530; /* 0x9B4530 */
+extern float g_9b4534; /* 0x9B4534 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
 extern ListNode *g_listHead; /* 0x1D347B0 */
 extern ListNode g_listPool[]; /* 0x1D34F40, 32 nodes (0x280; g_listPool2 follows). FUN_003081c0 writes [n + 1] before its ++n >= 32 test, so [32] lands on g_listPool2[0] */

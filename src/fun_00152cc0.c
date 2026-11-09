@@ -1,0 +1,33 @@
+#include "symbols.h"
+
+/* FUN_00152cc0 0x152CC0, 320 bytes */
+int FUN_00152cc0(void)
+{
+    if (g_stageId < 9) {
+        char *p = FUN_00152ae0(3);
+        unsigned short a;
+        g_9b4530 = *(unsigned short *)(p + 12);
+        a = *(unsigned short *)(p + 14);
+        g_9b4534 = (float)((((unsigned int)a >> 8)) & 0xFF) / 100.0f;
+        g_9b4538 = a;
+    } else {
+        switch (g_stageId - 9) {
+        case 4:
+            g_9b4530 = 3;
+            g_9b4534 = 0.9f;
+            g_9b4538 = 125;
+            break;
+        case 5:
+            g_9b4530 = 1;
+            g_9b4534 = 0.9f;
+            g_9b4538 = 200;
+            break;
+        default:
+            g_9b4530 = 1;
+            g_9b4534 = 0.4f;
+            g_9b4538 = 200;
+            break;
+        }
+    }
+    return 0;
+}
