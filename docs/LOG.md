@@ -446,3 +446,6 @@ Retry, attempt 2 of 3 (98.2% -> 100%): the missing `move t0,v0` is the status fr
 
 ### 2026-11-09 FUN_00329560 (0x329560) matched
 Retry, attempt 1 of 3 (96.6% -> 100%): the extra `dsll32/dsra32` after the store was CW forwarding the stored value into a later read of the global. No local: `if (g_1dcf090 < 255) g_1dcf090 += 2; FUN_0017a3d0(g_1dcf090);`.
+
+### 2026-11-09 FUN_00185420 (0x185420) matched
+Retry, attempt 3 of 3 (95.8% -> 100%): the switch tail was a `break;` out of the loop after the switch, in place of `return 1;` (image byte-identical at 99.8%, attempt 2). The last 0.2% was the `g_9bdb55` vs `g_sides+0x5` relocation name, closed by reading the count as `g_9bdb55[s * 0x248]` with a local extern; it is the same field as `g_sides[s].b05`, so this only affects the objdiff score.
