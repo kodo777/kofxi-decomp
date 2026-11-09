@@ -679,7 +679,8 @@ segments:
       - [0x69040, asm, game_168f40]   # game
       - [0x69310, c, fun_00169210]   # game
       - [0x693F0, c, fun_001692f0]   # game
-      - [0x69540, asm, game_169440]   # game
+      - [0x69540, c, fun_00169440]   # game
+      - [0x69690, asm, game_169590]   # game
       - [0x69AA0, c, fun_001699a0]   # game
       - [0x69AC0, asm, game_1699c0]   # game
       - [0x69FA0, c, fun_00169ea0]   # game
