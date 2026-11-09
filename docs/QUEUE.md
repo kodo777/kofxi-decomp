@@ -2417,7 +2417,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2405 | 0x187e30 | FUN_00187e30 | 336 | rest | calls1 | versus_clampedDiff | parked | parked after batch 20261110-052500 / batch note: best 85.5%: prologue scheduling/reg allocation differs (lbu 4f0 / addiu s0 / lw id order, a0-vs-a2 shift temps, +4 bytes); tried decl order of locals, hoisting b03 into a local, statement order of p/id/flag loads |
 | 2406 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | matched | src/fun_0018c600.c |
 | 2407 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018ded0.c |
-| 2408 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | todo | retry: best 97.9%: only the 4/5 tail differs (target: beqzl li 5; b end; li 4 in delay; ours has extra instr/shared-epilogue). Tried if/else orders, ternary, single-return var, r%2 forms |
+| 2408 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0019ef10.c |
 | 2409 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
 | 2410 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | todo |  |
 | 2411 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | todo |  |

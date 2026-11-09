@@ -470,3 +470,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 
 ### 2026-11-10 FUN_0013de30 (0x13DE30) retry, matched
 2 attempts (first was the seeded baseline), 97.2% -> 100%. Copied two forms from already-matched siblings: `FUN_0018dc80` declared with all-`int` params and its args written directly in the call (FUN_0013db70), and range checks written `b2 <= g - x` (FUN_0013dd00).
+
+### 2026-11-10 FUN_0019ef10 (0x19EF10) retry, matched
+2 attempts, 97.9% -> 100%. The 4/5 tail is `switch (r % 2) { case 0: return 5; default: return 4; }`. Early returns (`if (r % 2) return 4; return 5;`) stayed at 97.9% because CW merged the two return blocks into one shared `b`. Purpose still unclear, so the name stays.
