@@ -1,0 +1,51 @@
+#include "symbols.h"
+#include "../include/scene.h"
+
+extern Side g_side1;
+extern unsigned char FUN_0018a1c0(void);
+extern unsigned char FUN_0013b360(void);
+extern unsigned char FUN_0013b010(unsigned char a, int b);
+extern void FUN_00311270(void *p, int a);
+extern void FUN_00321410(void *p, int a);
+extern void FUN_0014b240(void);
+
+/* FUN_0013b5e0 0x13B5E0, 320 bytes */
+void FUN_0013b5e0(void)
+{
+    Side *a;
+    Side *b;
+    int base;
+    unsigned char t;
+    unsigned char c;
+    unsigned char r;
+    int f;
+
+    f = FUN_0018a1c0() & 1;
+    a = f ? &g_sides[0] : &g_side1;
+    b = f ? &g_side1 : &g_sides[0];
+    base = f ? 0 : 3;
+    t = base;
+    c = FUN_0013b360();
+    if (b->member[0].m01 != a->member[0].m01) {
+        FUN_00311270(&a->member[0], (unsigned char)t);
+        FUN_00311270(&a->member[1], (unsigned char)t + 1);
+        FUN_00311270(&a->member[2], (unsigned char)t + 2);
+    }
+    r = FUN_0013b010(c, 0);
+    a->member[0].charaId = c;
+    a->member[0].m01 = c;
+    a->member[1].charaId = c;
+    a->member[1].m01 = c;
+    a->member[2].charaId = c;
+    a->member[2].m01 = c;
+    a->member[0].m05 = r;
+    a->member[0].pad02[0] = r;
+    a->member[1].m05 = r;
+    a->member[1].pad02[0] = r;
+    a->member[2].m05 = r;
+    a->member[2].pad02[0] = r;
+    FUN_00321410(&a->member[0], (unsigned char)t);
+    FUN_00321410(&a->member[1], (unsigned char)t + 1);
+    FUN_00321410(&a->member[2], (unsigned char)t + 2);
+    FUN_0014b240();
+}

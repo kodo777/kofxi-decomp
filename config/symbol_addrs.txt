@@ -11012,6 +11012,7 @@ g_9bdbbc = 0x9BDBBC;
 g_9bdbc8 = 0x9BDBC8;
 g_9bdcac = 0x9BDCAC;
 g_9bdd90 = 0x9BDD90;
+g_side1 = 0x9BDD98;
 g_9bdda2 = 0x9BDDA2;
 g_9bddae = 0x9BDDAE;
 g_9be470 = 0x9BE470;
