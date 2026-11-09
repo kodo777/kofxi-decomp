@@ -817,7 +817,7 @@ segments:
       - [0x733C0, c, fun_001732c0]   # game
       - [0x73430, asm, game_173330]   # game
       - [0x736D0, c, fun_001735d0]   # game
-      - [0x73750, asm, game_173650]   # game
+      - [0x73750, c, fun_00173650]   # game
       - [0x738A0, c, fun_001737a0]   # game
       - [0x73990, c, fun_00173890]   # game
       - [0x739A0, c, fun_001738a0]   # game
