@@ -2374,7 +2374,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2362 | 0x13de30 | FUN_0013de30 | 320 | rest | calls2 | 0018a010 0018dc80 | matched | src/fun_0013de30.c |
 | 2363 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | matched | src/fun_00152cc0.c |
 | 2364 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | parked | parked after batch 20261110-002500 / batch note: best 59.2%: target keeps arg in s1 (move s1,a0; andi s0,s1) with a larger frame (0x30) and t-reg temps; ours has no s1 copy and different scheduling. Tried int/unsigned char param, unsigned char local, separate D_9BDB94/98/9C/64 externs with s*0x248 byte offsets, g_sides fields. Needs an extra live copy of arg (maybe an inlined helper). |
-| 2365 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | failed | best 96.3%: only s0/s1 swap (target keeps arg1 in s0, outer p10 in s1; ours reversed); tried local decl order, reusing arg1 as inner var (worse 95.6%) |
+| 2365 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo | retry: best 96.3%: only s0/s1 swap (target keeps arg1 in s0, outer p10 in s1; ours reversed); tried local decl order, reusing arg1 as inner var (worse 95.6%) |
 | 2366 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2367 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2368 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
