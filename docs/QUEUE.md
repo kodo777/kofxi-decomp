@@ -2435,7 +2435,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2423 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | parked | parked after batch 20261110-052500 / batch note: best ~85.5%: switch ok; case1/2 schedule differs (target loads table byte before p[0x25b] reload; ours hoists p load / table addr in a0). tried v-temp, p[..] index, /= order, ternary k |
 | 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | parked | parked after batch 20261110-052500 / batch note: best 97.0%: switch body order 1,2,3,4 right; target has explicit case 0 as separate beqzl (delay slot lh) plus default b to tail; adding case 0/default merges or duplicates tail (89.8%/83.7%) |
 | 2425 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159030.c |
-| 2426 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2426 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159c50.c |
 | 2427 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | todo |  |
 | 2428 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | todo |  |
 | 2429 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | todo |  |
