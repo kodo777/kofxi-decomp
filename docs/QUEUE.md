@@ -2436,7 +2436,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2424 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | parked | parked after batch 20261110-052500 / batch note: best 97.0%: switch body order 1,2,3,4 right; target has explicit case 0 as separate beqzl (delay slot lh) plus default b to tail; adding case 0/default merges or duplicates tail (89.8%/83.7%) |
 | 2425 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159030.c |
 | 2426 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159c50.c |
-| 2427 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | todo |  |
+| 2427 | 0x1645e0 | FUN_001645e0 | 352 | rest | calls1 | 00164550 | failed | best 93.8%: branch order and n compare ok; remaining diffs are temp reg allocation (a4-a7 vs t0-t3), lw of g_9bdc50[sa][b] scheduled before sw zero, else-branch hoisting; pointer-temp and **a3 variants were worse (69-85%) |
 | 2428 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | todo |  |
 | 2429 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | todo |  |
 | 2430 | 0x16a750 | FUN_0016a750 | 352 | rest | calls2,fpu | 003128d0 00312900 | todo |  |

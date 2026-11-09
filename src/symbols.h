@@ -817,3 +817,5 @@ extern unsigned char g_3dc750[], g_3dc758[], g_3dc760[];
 int FUN_0013df70(void);
 int FUN_0013e010(void);
 float rand_unitFloat(void);
+extern int g_9bdc10[][146];   /* == g_sides[].wc0 (0x9BDC10), side stride 0x248 */
+extern int *g_9bdc50[][146];  /* == g_sides[].w100 (0x9BDC50): task pointers */
