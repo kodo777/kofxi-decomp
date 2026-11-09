@@ -2352,7 +2352,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2340 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | matched | src/fun_00186810.c |
 | 2341 | 0x18a8c0 | FUN_0018a8c0 | 304 | rest | calls1 | 0018a630 | parked | parked after batch 20261109-194712 / batch note: best 98.0%: register numbering only (target uses a2/a3/t0 where ours a1/a2/a3; one more temp live in target, extra copy andi t0,v0,0xff). Tried u8/uint/int idx, separate copy var, mask placement, load order |
 | 2342 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | parked | parked after batch 20261109-194712 / batch note: best 95.9%: only register numbering differs (target keeps 0xdc-masked temp in a2, idx in v0, 0x49c test in v1; ours a1/v1/v0). Tried unsigned char idx, separate x local, unused a1 param, 1-arg callee proto, &0xff placement. |
-| 2343 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | failed | best 99.6%: only FPU reg allocation differs (div.s/cvt/mul f0/f1 swapped); int locals with (short) casts, int return; operand order and float temps tried |
+| 2343 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | parked | parked after batch 20261109-194712 / batch note: best 99.6%: only FPU reg allocation differs (div.s/cvt/mul f0/f1 swapped); int locals with (short) casts, int return; operand order and float temps tried |
 | 2344 | 0x18f2b0 | FUN_0018f2b0 | 304 | rest | calls2 | 0018f420 slots32_release | todo |  |
 | 2345 | 0x1a4610 | FUN_001a4610 | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | todo |  |
 | 2346 | 0x204890 | FUN_00204890 | 304 | rest | calls2 | 00204480 00204510 | todo |  |
