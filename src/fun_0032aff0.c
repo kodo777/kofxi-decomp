@@ -1,0 +1,33 @@
+#include "symbols.h"
+#include "stage.h"
+
+extern int FUN_0032a850(char *obj, unsigned short v);
+
+/* FUN_0032aff0 0x32AFF0, 304 bytes */
+int FUN_0032aff0(unsigned short *a, char *b)
+{
+    unsigned short v = a[0];
+    int n = 0;
+    if (a[1] != 0) {
+        if (((unsigned char *)b)[628] & 8) {
+            short y = *(short *)(b + 2);
+            short x;
+            if (y < 0) n++;
+            if (g_stage.h < y) n++;
+            x = *(short *)b;
+            if (x < 0) n++;
+            if (g_stage.w < x) n++;
+            if (n != 0) FUN_0032a850(b, v);
+        }
+    } else if (((unsigned char *)b)[628] & 16) {
+        short y = *(short *)(b + 2);
+        short x;
+        if (y < g_9bdb2c) n++;
+        if (g_9bdb2e < y) n++;
+        x = *(short *)b;
+        if (x < g_9bdb30) n++;
+        if (g_9bdb32 < x) n++;
+        if (n != 0) FUN_0032a850(b, v);
+    }
+    return 2;
+}

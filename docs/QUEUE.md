@@ -2364,7 +2364,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2352 | 0x30d500 | FUN_0030d500 | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | matched | src/fun_0030d500.c |
 | 2353 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | matched | src/fun_003103e0.c |
 | 2354 | 0x328920 | FUN_00328920 | 304 | rest | calls1,fpu | 00328240 | matched | src/fun_00328920.c |
-| 2355 | 0x32aff0 | FUN_0032aff0 | 304 | rest | calls1 | 0032a850 | todo |  |
+| 2355 | 0x32aff0 | FUN_0032aff0 | 304 | rest | calls1 | 0032a850 | matched | src/fun_0032aff0.c |
 | 2356 | 0x32b290 | FUN_0032b290 | 304 | rest | calls1,fpu | 0019f230 | todo |  |
 | 2357 | 0x347260 | FUN_00347260 | 304 | rest | calls7,rodata1 | 001272d8 00129f70 00156350 0020fe58 002110c0 0021e2a8 003472 | todo |  |
 | 2358 | 0x348830 | FUN_00348830 | 304 | rest | calls4 | 00129f70 task_setOrCreate clearBuf_1de4380 00343460 | todo |  |
