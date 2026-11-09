@@ -467,3 +467,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 
 ### 2026-11-10 FUN_00355ed0 (0x355ED0) retry, image MATCH, not marked matched
 3 attempts, 97.6% -> 99.7%. Writing the store and load as `g_sides[i].i3c` / `g_sides[i].flags0c` (one symbol) keeps the store before the load, and `make verify` prints MATCH. Not marked matched because the match rule needs objdiff 100.0%: the rest is relocation names (D_009BDB8C/D_009BDB5C vs g_sides+0x3c/+0xc). D_009BDB5C is still used by matched fun_00355c40, so removing the aliases means switching that unit to g_sides first. A g_sides store with a D_009BDB5C load loses the match (97.5%). Working code is in nonmatching/fun_00355ed0.c.
+
+### 2026-11-10 FUN_0013de30 (0x13DE30) retry, matched
+2 attempts (first was the seeded baseline), 97.2% -> 100%. Copied two forms from already-matched siblings: `FUN_0018dc80` declared with all-`int` params and its args written directly in the call (FUN_0013db70), and range checks written `b2 <= g - x` (FUN_0013dd00).
