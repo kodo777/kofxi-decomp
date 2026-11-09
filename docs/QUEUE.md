@@ -2411,7 +2411,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2399 | 0x1692f0 | FUN_001692f0 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_001692f0.c |
 | 2400 | 0x169440 | FUN_00169440 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169440.c |
 | 2401 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | parked | parked after batch 20261110-052500 / batch note: best 92.1%: regalloc swap (target self=s1, v(u16)=s0; ours self=s0, v=s1 when v is unsigned short; int v gets regs right but loses the u16 masks/idx andi a0). Tried int/u16/uint v, u8-returning 168d30, u16-returning 1684e0 |
-| 2402 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | todo |  |
+| 2402 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169850.c |
 | 2403 | 0x173650 | FUN_00173650 | 336 | rest | calls1 | 001717c0 | todo |  |
 | 2404 | 0x184da0 | FUN_00184da0 | 336 | rest | calls2 | 0018ade0 side_setH12 | todo |  |
 | 2405 | 0x187e30 | FUN_00187e30 | 336 | rest | calls1 | versus_clampedDiff | todo |  |
