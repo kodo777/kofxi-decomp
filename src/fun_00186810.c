@@ -1,0 +1,44 @@
+#include "symbols.h"
+
+extern void *FUN_00189fe0(int a);
+extern void FUN_00186e70(void *p);
+extern int FUN_001601a0(void *p);
+extern int FUN_0018b1f0(void *p);
+extern void FUN_0016abf0(void *p);
+extern void FUN_00185fb0(void *p);
+
+/* FUN_00186810 0x186810, 304 bytes */
+void FUN_00186810(void *arg0)
+{
+    char *s0;
+    short r;
+    unsigned short st;
+
+    s0 = (char *)FUN_00189fe0(*(int *)(*(char **)((char *)arg0 + 0x10) + 0xdc));
+    FUN_00186e70(s0);
+    st = *(unsigned short *)(s0 + 0xec);
+    if (st == 0x54) {
+        if (FUN_001601a0(s0 + 0x268)) {
+            *(unsigned char *)(s0 + 0x8c) &= 0xc3;
+            *(unsigned char *)(s0 + 0xf6) = 2;
+        }
+    } else if (st == 0) {
+        *(unsigned char *)(s0 + 0x8c) &= 0xc3;
+        *(unsigned char *)(s0 + 0xf6) = 2;
+    } else if (st == 5) {
+        *(unsigned char *)(s0 + 0x8c) &= 0xc3;
+        *(unsigned char *)(s0 + 0xf6) = 2;
+    } else if (*(int *)(s0 + 0x494) & 0x200) {
+        *(unsigned char *)(s0 + 0x8c) &= 0xc3;
+        *(unsigned char *)(s0 + 0xf6) = 2;
+    } else if (*(int *)(s0 + 0x490) & 2) {
+        *(unsigned char *)(s0 + 0x8c) &= 0xc3;
+        *(unsigned char *)(s0 + 0xf6) = 2;
+    }
+    r = FUN_0018b1f0(s0);
+    if (r != -1) {
+        *(short *)(s0 + 0xf0) = r;
+        FUN_0016abf0(s0);
+    }
+    FUN_00185fb0(s0);
+}

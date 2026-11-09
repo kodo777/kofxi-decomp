@@ -2349,7 +2349,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2337 | 0x170350 | FUN_00170350 | 304 | rest | calls4 | 00141b90 0016b700 0017ec50 00189e50 | parked | parked after batch 20261109-194712 / batch note: best 99.7%: only li t0,600 (h36 store const) vs addiu v1,%lo(g_9bdb80) schedule order differs; tried store order permutations, i computed earlier, 4d4/++ swap, Side struct access (worse) |
 | 2338 | 0x170650 | FUN_00170650 | 304 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 00189e50 | parked | parked after batch 20261109-194712 / batch note: best 99.6%: scheduling order of li 600 / addiu g_9bdb7e (+t0/a4 temp reg); tried store order, position of 0x2a0 store, p2 local |
 | 2339 | 0x1860f0 | FUN_001860f0 | 304 | rest | calls8 | 0016abf0 00185fb0 00186e70 00189f20 0018ade0 0018afa0 side_g | matched | src/fun_001860f0.c |
-| 2340 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | todo |  |
+| 2340 | 0x186810 | FUN_00186810 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | matched | src/fun_00186810.c |
 | 2341 | 0x18a8c0 | FUN_0018a8c0 | 304 | rest | calls1 | 0018a630 | todo |  |
 | 2342 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | todo |  |
 | 2343 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | todo |  |
