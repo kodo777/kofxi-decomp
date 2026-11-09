@@ -2360,7 +2360,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2348 | 0x3020a0 | FUN_003020a0 | 304 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | parked | parked after batch 20261109-194712 / batch note: best 93.1%: loop matches; tail differs only in scheduling/reg alloc: target keeps lui 0x1000 const in a3 and addiu of g_1cc24a0 into a1 early, stores g_1cc2490 before sq; ours merges. Tried n local, char* arith, GsQ*18 index, pointer-cast const |
 | 2349 | 0x3076d0 | FUN_003076d0 | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 00307390 00307610 003076 | matched | src/fun_003076d0.c |
 | 2350 | 0x308270 | FUN_00308270 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00308270.c |
-| 2351 | 0x30a7e0 | FUN_0030a7e0 | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | todo |  |
+| 2351 | 0x30a7e0 | FUN_0030a7e0 | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | matched | src/fun_0030a7e0.c |
 | 2352 | 0x30d500 | FUN_0030d500 | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | todo |  |
 | 2353 | 0x3103e0 | FUN_003103e0 | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | todo |  |
 | 2354 | 0x328920 | FUN_00328920 | 304 | rest | calls1,fpu | 00328240 | todo |  |
