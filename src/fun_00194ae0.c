@@ -1,0 +1,28 @@
+#include "symbols.h"
+
+extern char *g_9bd148;
+extern short FUN_001970d0(void);
+extern int FUN_00194c00(unsigned short a, unsigned short b);
+
+/* FUN_00194ae0 0x194AE0, 288 bytes */
+int FUN_00194ae0(void)
+{
+    unsigned short i;
+    unsigned short j;
+    unsigned char a;
+    unsigned char b;
+
+    a = ((unsigned char *) g_9bd148)[0x8B] & ((unsigned char *) g_9bd148)[0x8A];
+    b = ((unsigned char *) g_9bd0c8)[0x8B] & ((unsigned char *) g_9bd0c8)[0x8A];
+    for (i = 0; i < 4; i++) {
+        if (a & (1 << i)) {
+            if (*(unsigned short *) (g_9bd148 + 0x90) & 3)
+                return -1;
+            for (j = 0; j < 4; j++) {
+                if ((b & (1 << j)) && FUN_001970d0() != -1)
+                    FUN_00194c00(i, j);
+            }
+        }
+    }
+    return 0;
+}
