@@ -449,3 +449,6 @@ Retry, attempt 1 of 3 (96.6% -> 100%): the extra `dsll32/dsra32` after the store
 
 ### 2026-11-09 FUN_00185420 (0x185420) matched
 Retry, attempt 3 of 3 (95.8% -> 100%): the switch tail was a `break;` out of the loop after the switch, in place of `return 1;` (image byte-identical at 99.8%, attempt 2). The last 0.2% was the `g_9bdb55` vs `g_sides+0x5` relocation name, closed by reading the count as `g_9bdb55[s * 0x248]` with a local extern; it is the same field as `g_sides[s].b05`, so this only affects the objdiff score.
+
+### 2026-11-09 FUN_0018a7a0 (0x18A7A0) matched
+Callee FUN_0018a630 takes (idx, a1): passing the caller's unused a1 through keeps a1 reserved (target never touches a1) and the temps shift to a2/a3/t0. `idx` is an int masked with 0xFF and re-cast to u8 for the 0x248 stride index.
