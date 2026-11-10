@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.7%: only li t0,600 (h36 store const) vs addiu v1,%lo(g_9bdb80) schedule order differs; tried store order permutations, i computed earlier, 4d4/++ swap, Side struct access (worse) */
 #include "symbols.h"
 #include "scene.h"
 #include "actor.h"
