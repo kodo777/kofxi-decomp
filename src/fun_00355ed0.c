@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.7%: image byte-identical with g_sides[i].i3c/flags0c (one symbol keeps the store before the load). Only relocation names differ: D_009BDB8C/D_009BDB5C vs g_sides+0x3c/+0xc. 100% needs both aliases removed from calib/symbols.tsv, but matched fun_00355c40 still uses D_009BDB5C, so switch it to g_sides first. Mixed g_sides store + D_009BDB5C load loses the match (97.5%, store goes back into the delay slot). */
 #include "symbols.h"
 #include "scene.h"
 
