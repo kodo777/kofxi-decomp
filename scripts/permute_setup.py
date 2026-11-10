@@ -20,8 +20,10 @@ open(f'{d}/base.c', 'w').write(pp)
 shutil.copy(f'build/target/{unit}.o', f'{d}/target.o')
 cc = 'tools/compilers/mwcps2-3.0.1b198-051011'
 open(f'{d}/compile.sh', 'w').write(f'''#!/bin/bash
-# permuter calls: compile.sh input.c -o output.o
-cd {root}/{cc} && MWCIncludes=/nonexistent {root}/tools/bin/wibo mwccps2.exe -c -lang c -sdatathreshold 0 -O4,p -o "$3" "$1"
+# permuter calls: compile.sh input.c -o output.o. Same pipeline as the build (scripts/gap.sh: fixed environment, fixed-length path), so a
+# score of 0 means the real build matches; the permuter pre-creates the empty output file, which gap.sh would refuse.
+rm -f "$3"
+exec {root}/scripts/gap.sh {os.path.basename(cc)} "$1" "$3" -O4,p
 ''')
 os.chmod(f'{d}/compile.sh', 0o755)
 open(f'{d}/settings.toml', 'w').write(f'func_name = "{csym(name)}"\ncompiler_type = "base"\n')
