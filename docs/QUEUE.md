@@ -2440,7 +2440,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2428 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | parked | parked after batch 20261110-052500 / batch note: best 44.1%: nested switch on t1/t2 (unsigned short) with unsigned char r; target switch cases are compared in a different order (0x60,0x50,0x40,0x30,0x20,0x10,0 linear) and t1 is held in s2 reused from param; tried int/short temps, param reuse, long r |
 | 2429 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | parked | parked after batch 20261110-052500 / batch note: best 88.5%: s2 reg allocation (target s2/s1/s0 vs ours shifted), shared lw 0x1c after the 0x80 branch, daddiu on s2 needs u8; tried int/long/uchar types, nested if, decl order, masks |
 | 2430 | 0x16a750 | FUN_0016a750 | 352 | rest | calls2,fpu | 003128d0 00312900 | matched | src/fun_0016a750.c |
-| 2431 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | todo |  |
+| 2431 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | failed | best 91.9%: stack args struct (hdr[24]+t[1][3]) gives right frame/offset; remaining: v should be int not uchar (extra andi), if(g_9e9478==0) branch-likely shape, bnezl on first branch |
 | 2432 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | todo |  |
 | 2433 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | todo |  |
 | 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | todo |  |
