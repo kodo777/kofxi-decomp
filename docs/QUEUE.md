@@ -2462,7 +2462,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2450 | 0x13b720 | FUN_0013b720 | 368 | rest | calls6,rodata1 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | matched | src/fun_0013b720.c |
 | 2451 | 0x140dd0 | FUN_00140dd0 | 368 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | matched | src/fun_00140dd0.c |
 | 2452 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | parked | parked after batch 20261111-090017 / batch note: best 93.0%: target does lbu then lh x(a0), lh y(v1) up front and keeps x in a0 (sign-extended in-branch); ours hoists both lh before lbu (v1/a1) and extends x late (extra dsll32 in delay slot). Tried: local order (fl first/last), p as short*/char*, separate a/b temps, float temps, += |
-| 2453 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | todo |  |
+| 2453 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | failed | best 93.0%: loads of x,y hoisted above flag lbu and nx/ny regs differ (target flag=a1,x=a0,y=v1, nx reuses a0); tried local order, no locals, short*/char* base, int x/y |
 | 2454 | 0x146130 | FUN_00146130 | 368 | rest | calls2,fpu | 00142270 00142d80 | todo |  |
 | 2455 | 0x1462a0 | FUN_001462a0 | 368 | rest | calls2,fpu | 00142d80 0018a010 | todo |  |
 | 2456 | 0x148170 | FUN_00148170 | 368 | rest | calls2 | 00143850 math_compareOp | todo |  |
