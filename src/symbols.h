@@ -356,11 +356,11 @@ extern int g_1c0a4b0;/* 0x1C0A4B0 */
 extern int g_1c0a4a8; /* 0x1C0A4A8 */
 extern int g_1c0a4a0; /* 0x1C0A4A0 */
 extern int g_1c0a070; /* 0x1C0A070 */
-extern int g_1c0a478; /* 0x1C0A478 */
-extern int g_1c0a470; /* 0x1C0A470 */
+extern __int128 *g_1c0a478; /* 0x1C0A478 */
+extern __int128 *g_1c0a470; /* 0x1C0A470 */
 extern int g_1c0a078; /* 0x1C0A078 */
-extern int g_1c0a468; /* 0x1C0A468 */
-extern int g_1c0a460; /* 0x1C0A460 */
+extern __int128 *g_1c0a468; /* 0x1C0A468 */
+extern __int128 *g_1c0a460; /* 0x1C0A460 */
 extern int g_1c0a068; /* 0x1C0A068 */
 extern __int128 *g_1c0a488; /* 0x1C0A488 */
 extern __int128 *g_1c0a480;/* 0x1C0A480 */
