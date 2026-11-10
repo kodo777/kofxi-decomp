@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.6%: scheduling order of li 600 / addiu g_9bdb7e (+t0/a4 temp reg); tried store order, position of 0x2a0 store, p2 local */
 #include "symbols.h"
 #include "scene.h"
 #include "actor.h"

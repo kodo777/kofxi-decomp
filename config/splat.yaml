@@ -792,7 +792,7 @@ segments:
       - [0x70580, c, fun_00170480]   # game
       - [0x70690, c, fun_00170590]   # game
       - [0x706A0, c, fun_001705a0]   # game
-      - [0x70750, asm, game_170650]   # game
+      - [0x70750, c, fun_00170650]   # game
       - [0x70880, c, fun_00170780]   # game
       - [0x70990, c, fun_00170890]   # game
       - [0x70A70, c, fun_00170970]   # game
