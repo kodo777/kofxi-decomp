@@ -1,0 +1,29 @@
+#include "symbols.h"
+
+typedef struct { unsigned short a, b, c, d; } Col;
+
+extern void FUN_00302c50(void *, int, int, int);
+extern void FUN_00302ea0(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
+extern Col g_3d1ccc;
+extern Col g_3d1e10;
+extern char g_3d1cc0[], g_3d1cd8[], g_3d1e04[], g_3d1e1c[];
+
+/* FUN_00334e00 0x334E00, 352 bytes */
+void FUN_00334e00(int arg0)
+{
+    volatile Col *c;
+    int y = (g_1dde808 << 5) + 160;
+    if (g_1dde808 == 7) {
+        FUN_00302c50(g_3d1cc0, 480, 400, -22487);
+        c = (volatile Col *)&g_3d1ccc;
+        FUN_00302ea0(512, 384, -22487, 64, 32, c->a, c->b, c->c, c->d, 255, 0, 1);
+        FUN_00302c50(g_3d1cd8, 576, 400, -22487);
+    } else {
+        FUN_00302c50(g_3d1e04, 48, y, -22487);
+        c = (volatile Col *)&g_3d1e10;
+        FUN_00302ea0(80, y - 16, -22487, 232, 32, c->a, c->b, c->c, c->d, 255, 0, 3);
+        FUN_00302c50(g_3d1e1c, 312, y, -22487);
+    }
+    if (g_1dde818 >= 3)
+        FUN_00155ca0(arg0);
+}
