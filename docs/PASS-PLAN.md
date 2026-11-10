@@ -98,10 +98,10 @@ read-modify-write, 9 rows with 0x148990) and P (exact code blocked by alias symb
 | M | inlined-helper residue / no CSE | 0x1654D0 0x335B20 | 2 |
 
 Studied in pass 5 (smallest members; see MATCHING-TIPS "Pass 5"):
-- F, register allocation: 0x148890 and siblings cracked (one statement); 0x309710 cracked (pointer type); 0x312100 not (load order p before stride, 12 forms); 0x33DE90 not looked at beyond the diff.
-- D, branch layout: 0x19C100 and 0x189E10 not cracked (9 forms; dead blocks and the dsll32/dsra32 re-extend do not appear).
+- F, register allocation: 0x148890 and siblings cracked (one statement); 0x309710 cracked (pointer type); 0x312100 not (load order p before stride, 11 forms); 0x33DE90 not looked at beyond the diff.
+- D, branch layout: 0x19C100 (9 forms) and 0x189E10 (2 forms) not cracked (dead blocks and the dsll32/dsra32 re-extend do not appear).
 - E, scheduling: 0x352210 not cracked (volatile on all 32 subsets of its five globals, chained assignment).
-- The environment-size effect (docs/TOOLS.md) was checked on 244 attempts at 50 pad sizes: no attempt changes, so it does not explain any parked row.
+- The environment-size effect (docs/TOOLS.md) was checked on 244 attempts at 52 pad sizes: no attempt changes, so it does not explain any parked row.
 
 ## 4d. Parked groups after the fourth pass (2026-11-08, 168 rows)
 
