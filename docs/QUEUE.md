@@ -2446,7 +2446,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
 | 2435 | 0x18e020 | FUN_0018e020 | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018e020.c |
 | 2436 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | matched | src/fun_0018e180.c |
-| 2437 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | failed | best 97.6%: only diff is missing dsll32/dsra32 sext of n (a1) at final n!=0 test; int/unsigned n omit it, long n puts it inside loop. Also t0-t3 vs a4-a7 naming only. buf[96], p=arg+0x400 before FUN_0020c0f0, decl order p,i,j,a,b matched regs |
+| 2437 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | todo | retry: best 97.6%: only diff is missing dsll32/dsra32 sext of n (a1) at final n!=0 test; int/unsigned n omit it, long n puts it inside loop. Also t0-t3 vs a4-a7 naming only. buf[96], p=arg+0x400 before FUN_0020c0f0, decl order p,i,j,a,b matched regs |
 | 2438 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | todo |  |
 | 2439 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
 | 2440 | 0x2ff050 | FUN_002ff050 | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | todo |  |
