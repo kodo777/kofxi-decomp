@@ -23,6 +23,10 @@ mkdir -p "$(dirname "$OUTA")"
 # The compiler's register allocation depends on the size of its process environment (argv+env on the stack; found 2026-11-10, FUN_00159030 only
 # matches with GAP_ENV_PAD 696..1160), so a build must not inherit the caller's environment: fixed PATH/HOME and a fixed pad. GAP_ENV_PAD overrides it (for scans).
 PAD=$(printf '%*s' "${GAP_ENV_PAD:-930}" '' | tr ' ' x)
-exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" timeout "${GAP_TIMEOUT:-300}" python3 "$R/tools/mwccgap/mwccgap.py" "$INA" "$OUTA" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
-  --use-wibo --wibo-path "$R/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
-  --macro-inc-path "$MACRO" --asm-dir-prefix "$R" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
+# The checkout path reaches the compiler too (argv), so everything goes through a fixed-length symlink; any clone or worktree then builds the same bytes.
+L=/tmp/kg-$(printf %s "$R" | md5sum | cut -c1-12); ln -sfn "$R" "$L"
+case "$INA" in "$R"/*) INL=$L${INA#"$R"};; *) INL=$INA;; esac; case "$OUTA" in "$R"/*) OUTL=$L${OUTA#"$R"};; *) OUTL=$OUTA;; esac
+n=$#; while [ "$n" -gt 0 ]; do a=$1; shift; case "$a" in "$R"/*) a=$L${a#"$R"};; esac; set -- "$@" "$a"; n=$((n-1)); done
+exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" --mwcc-path "$L/tools/compilers/$B/mwccps2.exe" \
+  --use-wibo --wibo-path "$L/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
+  --macro-inc-path "$MACRO" --asm-dir-prefix "$L" -i "$L/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
