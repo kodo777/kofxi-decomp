@@ -2464,7 +2464,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2452 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | parked | parked after batch 20261111-090017 / batch note: best 93.0%: target does lbu then lh x(a0), lh y(v1) up front and keeps x in a0 (sign-extended in-branch); ours hoists both lh before lbu (v1/a1) and extends x late (extra dsll32 in delay slot). Tried: local order (fl first/last), p as short*/char*, separate a/b temps, float temps, += |
 | 2453 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | parked | parked after batch 20261111-090017 / batch note: best 93.0%: loads of x,y hoisted above flag lbu and nx/ny regs differ (target flag=a1,x=a0,y=v1, nx reuses a0); tried local order, no locals, short*/char* base, int x/y |
 | 2454 | 0x146130 | FUN_00146130 | 368 | rest | calls2,fpu | 00142270 00142d80 | parked | parked after batch 20261111-090017 / batch note: best 93.0%: regalloc differs (ours x=v1,y=a1,f=a0 vs target x=a0,y=v1,f=a1; extra dsll32 for y before branch); tried temp/order/int-vs-short variants |
-| 2455 | 0x1462a0 | FUN_001462a0 | 368 | rest | calls2,fpu | 00142d80 0018a010 | todo |  |
+| 2455 | 0x1462a0 | FUN_001462a0 | 368 | rest | calls2,fpu | 00142d80 0018a010 | failed | best 93.0%: regalloc differs (target x=a0,y=v1,f=a1; ours x=v1,y=a1,f=a0, extra dsll32 for y); tried decl order, int locals, result temps, inline p[] reads |
 | 2456 | 0x148170 | FUN_00148170 | 368 | rest | calls2 | 00143850 math_compareOp | todo |  |
 | 2457 | 0x14b730 | FUN_0014b730 | 368 | rest | calls3,rodata3 | 001284a8 0014acb0 0014ad20 | todo |  |
 | 2458 | 0x166eb0 | FUN_00166eb0 | 368 | rest | calls1 | 00171b30 | todo |  |
