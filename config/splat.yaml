@@ -2219,7 +2219,7 @@ segments:
       - [0x22C110, c, fun_0032c010]   # game
       - [0x22C210, c, fun_0032c110]   # game
       - [0x22C2E0, c, fun_0032c1e0]   # game
-      - [0x22C3E0, asm, game_32c2e0]   # game
+      - [0x22C3E0, c, fun_0032c2e0]   # game
       - [0x22C4E0, c, fun_0032c3e0]   # game
       - [0x22C590, asm, game_32c490]   # game
       - [0x22C710, c, fun_0032c610]   # game
