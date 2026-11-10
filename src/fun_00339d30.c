@@ -1,0 +1,36 @@
+#include "symbols.h"
+#define G_SEL (*(int *)&g_1dde8e8)
+extern int g_3d2830[];
+extern int g_3d2834[];
+extern unsigned short g_3d2640[];
+extern unsigned short g_3d264c[];
+extern void FUN_00302ae0(unsigned short *, int, int);
+
+void FUN_00339d30(int a, int b, int c) {
+    switch (a) {
+    case 0:
+        b = g_3d2830[g_1dde8f0 * 2] + 0x120;
+        c = g_3d2834[g_1dde8f0 * 2] - 0x18;
+        goto tail;
+    case 1:
+        b = g_3d2830[g_1dde8f0 * 2] - 0x60;
+        c = g_3d2834[g_1dde8f0 * 2] - 0x18;
+        goto tail;
+    case 2:
+        if (G_SEL != 0) {
+            FUN_003396f0(0xF8, 0xDC, s_404d68, 0);
+            FUN_003396f0(0x10A, 0xDC, s_404d70, 1);
+        } else {
+            FUN_003396f0(0xF8, 0xDC, s_404d78, 1);
+            FUN_003396f0(0x10A, 0xDC, s_404d80, 0);
+        }
+        return;
+    default:
+    tail:
+        if (G_SEL != 0) {
+            FUN_00302ae0(g_3d2640, b, c);
+        } else {
+            FUN_00302ae0(g_3d264c, b, c);
+        }
+    }
+}
