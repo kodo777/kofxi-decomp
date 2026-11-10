@@ -59,6 +59,12 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 A row whose note starts with `retry:` was already tried (best attempt in `nonmatching/<unit>.c`). `fn.py start` seeds `src/<unit>.c` from it, so continue from that code and the note's list of what failed;
 try the levers not yet tried. If you end worse than before, `fn.py fail` keeps the better saved attempt. A retry that matches commits the removal of the stale `nonmatching/<unit>.c` together with the match.
 
+## Proven source shapes (check these first)
+- Float read-modify-write with a call on the right: one statement, `tbl[(unsigned short)i + K] -= n * rand_unitFloat();`. Do not split into temporaries.
+- Float-to-integer conversion: leave it implicit (`unsigned char t = 5.0f * f();`), no explicit casts.
+- `lui at` + `addu` with a large constant: the base is a pointer (`char *g; g + 0x200000`).
+- Never add a symbol inside `g_sides` (0x9BDB50..0x9BE470). Use Side members, or `(T *)((char *)&g_sides[0].field + i * 0x248)` for a stride-indexed field (docs/MATCHING-TIPS.md).
+
 ## Skip (do not spend attempts)
 `fn.py skip 0xADDR "reason"` for: functions that are really data / contain inline asm-only constructs (`mfc0`, `syscall`, `cache`), `lld/scd` sequences, more than ~400 bytes
 when the queue has smaller todo rows of the same tier, or anything under SSL/crypto/network libraries (CLAUDE.md).
