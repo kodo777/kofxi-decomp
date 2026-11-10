@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: branch order and n compare ok; remaining diffs are temp reg allocation (a4-a7 vs t0-t3), lw of ((int **)g_sides[sa].w100)[b] scheduled before sw zero, else-branch hoisting; pointer-temp and **a3 variants were worse (69-85%) */
+/* NON-MATCHING best attempt: best 93.8%: branch order and n compare ok; remaining diffs are temp reg allocation (a4-a7 vs t0-t3), lw of ((int *(*)[146])g_sides[0].w100)[sa][b] scheduled before sw zero, else-branch hoisting; pointer-temp and **a3 variants were worse (69-85%) */
 #include "symbols.h"
 #include "scene.h"
 #include "actor.h"
@@ -12,20 +12,20 @@ void FUN_001645e0(unsigned int a, unsigned short b, unsigned int c)
         int sc = (c & 0xc) >> 2;
         Actor *q;
         unsigned int v;
-        g_sides[sc].wc0[n] = g_sides[sa].wc0[b];
-        g_sides[sa].wc0[b] = 0;
-        ((int **)g_sides[sc].w100)[n] = ((int **)g_sides[sa].w100)[b];
-        ((int **)g_sides[sa].w100)[b] = 0;
-        q = (Actor *)((int **)g_sides[sc].w100)[n][4];
+        ((int (*)[146])g_sides[0].wc0)[sc][n] = ((int (*)[146])g_sides[0].wc0)[sa][b];
+        ((int (*)[146])g_sides[0].wc0)[sa][b] = 0;
+        ((int *(*)[146])g_sides[0].w100)[sc][n] = ((int *(*)[146])g_sides[0].w100)[sa][b];
+        ((int *(*)[146])g_sides[0].w100)[sa][b] = 0;
+        q = (Actor *)((int *(*)[146])g_sides[0].w100)[sc][n][4];
         q->slot5e4 = n;
         v = q->id & ~0x3f;
         q->id = v;
         q->id = v | (c & 0x3f);
     } else {
         int sa = (a & 0xc) >> 2;
-        Actor *q = (Actor *)((int **)g_sides[sa].w100)[b][4];
+        Actor *q = (Actor *)((int *(*)[146])g_sides[0].w100)[sa][b][4];
         q->slot5e4 = 0xff;
-        g_sides[sa].wc0[b] = 0;
-        ((int **)g_sides[sa].w100)[b] = 0;
+        ((int (*)[146])g_sides[0].wc0)[sa][b] = 0;
+        ((int *(*)[146])g_sides[0].w100)[sa][b] = 0;
     }
 }
