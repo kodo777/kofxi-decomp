@@ -2445,7 +2445,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2433 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
 | 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
 | 2435 | 0x18e020 | FUN_0018e020 | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018e020.c |
-| 2436 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | todo |  |
+| 2436 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | matched | src/fun_0018e180.c |
 | 2437 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | todo |  |
 | 2438 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | todo |  |
 | 2439 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | todo |  |
