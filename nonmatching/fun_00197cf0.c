@@ -1,18 +1,16 @@
 /* NON-MATCHING best attempt: best 85%: globals as 2D int[146] arrays match; layout differs: target places shared 'li -1; b end' block before body (body falls through to negu/end), ours puts return -1 after negu. Tried &&-chain, early returns, nested if/else */
 #include "symbols.h"
+#include "scene.h"
 
 extern char *FUN_0018d800();
 extern unsigned char D_365BC0[];
-extern int g_9bdbb8[][146];
-extern int g_9bdbbc[][146];
-extern char *g_9bdbc8[][146];
 
 /* FUN_00197cf0 0x197CF0, 272 bytes */
 short FUN_00197cf0(int a, int b)
 {
-    int f = g_9bdbb8[a][0];
-    int g = g_9bdbbc[a][b];
-    char *m = g_9bdbc8[a][b];
+    int f = g_sides[a].w64[1];
+    int g = (&g_sides[a].w64[2])[b];
+    char *m = ((char **)g_sides[a].memberPtr)[b];
     if (f != 0) {
         if (g == 0)
             return -1;

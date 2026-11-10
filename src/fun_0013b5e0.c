@@ -1,7 +1,7 @@
 #include "symbols.h"
+#include "scene.h"
 #include "../include/scene.h"
 
-extern Side g_side1;
 extern unsigned char FUN_0018a1c0(void);
 extern unsigned char FUN_0013b360(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
@@ -21,8 +21,8 @@ void FUN_0013b5e0(void)
     int f;
 
     f = FUN_0018a1c0() & 1;
-    a = f ? &g_sides[0] : &g_side1;
-    b = f ? &g_side1 : &g_sides[0];
+    a = f ? &g_sides[0] : &g_sides[1];
+    b = f ? &g_sides[1] : &g_sides[0];
     base = f ? 0 : 3;
     t = base;
     c = FUN_0013b360();
