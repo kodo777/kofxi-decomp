@@ -483,3 +483,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Pass 5 result: 244 -> 228 parked, 2168 -> 2184 matched (16 functions, all via fn.py check and make verify). Not cracked: 0x312100 (F), 0x19C100, 0x189E10 (D), 0x352210 (E).
 - Permuter compile.sh now runs scripts/gap.sh (fixed environment and path). The old direct-wibo script scored matched FUN_00159030 at 60 from an interactive shell; through gap.sh FUN_00159030 and FUN_00148890 score 0, from that shell and from a minimal one. Existing work dirs get the new script when permute_setup recreates them.
 - 2026-11-11: match FUN_0020c180 (retry): the post-loop sext test was a re-read of g_1c0a498 (store forwarding), not a local counter.
+- 2026-11-11: match FUN_00140dd0 (retry, 97.8% -> 100%): same fix as MATCHING-TIPS 'argument load order depends on prototype' — int-param prototype for FUN_0018dc80 with loads inline as args.
