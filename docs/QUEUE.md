@@ -2460,7 +2460,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2448 | 0x3363a0 | FUN_003363a0 | 352 | rest | calls3 | 00155ca0 00302c50 00302ea0 | matched | src/fun_003363a0.c |
 | 2449 | 0x339d30 | FUN_00339d30 | 352 | rest | calls2,rodata4 | 00302ae0 003396f0 | matched | src/fun_00339d30.c |
 | 2450 | 0x13b720 | FUN_0013b720 | 368 | rest | calls6,rodata1 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | matched | src/fun_0013b720.c |
-| 2451 | 0x140dd0 | FUN_00140dd0 | 368 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | todo |  |
+| 2451 | 0x140dd0 | FUN_00140dd0 | 368 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | failed | best 97.8%: only lw a0,0xdc(s1) is scheduled before lhu/lbu (target loads it after lbu a2, before jal); tried temporaries, comma expr, branch inversion (worse), rand-before-sum/i init (fixed regs) |
 | 2452 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | todo |  |
 | 2453 | 0x145fc0 | FUN_00145fc0 | 368 | rest | calls2,fpu | 00142bb0 0018a010 | todo |  |
 | 2454 | 0x146130 | FUN_00146130 | 368 | rest | calls2,fpu | 00142270 00142d80 | todo |  |
