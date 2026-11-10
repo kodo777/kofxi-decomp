@@ -72,6 +72,8 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - **`beqzl x,end` with `li v0,A` in the slot, then `b end` with `li v0,B` in the slot = `switch (x) { case 0: return A; default: return B; }`.** `if (x) return B; return A;` merges the two return blocks: the `beqzl` lands on a shared `b end` with `ld ra` in its slot, 4 bytes too long. If/else, ternary and result-variable forms also missed (FUN_0019ef10, 97.9% -> 100%).
 - "if (x) a = K; return a;" with a branch-likely + `li` delay slot: write `if (!x) return a; a = K; return a;` (early return first), 0x14CEF0.
 
+- **Several `lhu` args from one rodata table (`lui t3; addiu t3; lhu 6(t3); lhu 0(t3)...`)**: `extern struct {u16 a,b,c,d;} g; volatile Col *c = (volatile Col *)&g;` with the explicit cast (without the cast CW still folds `%lo(g+n)` into each load). (FUN_00334170)
+
 ## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
 The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. Untried: volatile operands, operands passed in from a caller, `-O` pragma changes around the function.
 
