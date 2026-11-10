@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 63.0%: same instruction count; scheduling/reg alloc differs (target hoists lui/addiu for 4 separate bases g_9bdb78/79/7a/9bdcac, ours orders differently). Tried Side struct, int-address macros, separate extern arrays with locals/pointer m, store order variants. */
 #include "symbols.h"
 #include "scene.h"
 
