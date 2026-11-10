@@ -2443,7 +2443,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2431 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | parked | parked after batch 20261111-090017 / batch note: best 91.9%: stack args struct (hdr[24]+t[1][3]) gives right frame/offset; remaining: v should be int not uchar (extra andi), if(g_9e9478==0) branch-likely shape, bnezl on first branch |
 | 2432 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
 | 2433 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
-| 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | todo |  |
+| 2434 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
 | 2435 | 0x18e020 | FUN_0018e020 | 352 | rest | calls1,rodata1 | 0018de30 | todo |  |
 | 2436 | 0x18e180 | FUN_0018e180 | 352 | rest | calls1 | 0018e310 | todo |  |
 | 2437 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | todo |  |
