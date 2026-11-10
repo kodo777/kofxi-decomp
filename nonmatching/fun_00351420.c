@@ -1,9 +1,9 @@
 /* NON-MATCHING best attempt: best 63.0%: same instruction count; scheduling/reg alloc differs (target hoists lui/addiu for 4 separate bases g_9bdb78/79/7a/9bdcac, ours orders differently). Tried Side struct, int-address macros, separate extern arrays with locals/pointer m, store order variants. */
 #include "symbols.h"
+#include "scene.h"
 
 extern void FUN_00350dc0(void);
 extern int FUN_002ed2f0(unsigned char *p, int n, unsigned char *a, unsigned char *b);
-extern unsigned char g_9bdb78[];
 extern unsigned char g_9bdb79[];
 extern unsigned char g_9bdb7a[];
 extern unsigned char g_9bdcac[];
@@ -20,7 +20,7 @@ int FUN_00351420(void)
     FUN_00350dc0();
     if (FUN_002ed2f0(buf, 4, t, &c) != 0 && c != g_9e9490) {
         o = g_9e9488 * 0x248;
-        g_9bdb78[o] = buf[0];
+        (*((unsigned char *)&g_sides[0].b28 + o)) = buf[0];
         g_9bdb79[o] = buf[1];
         g_9bdb7a[o] = buf[2];
         m = g_9bdcac + o;

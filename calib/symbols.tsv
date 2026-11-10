@@ -1718,13 +1718,10 @@
 0x4050d0	s_4050d0	-
 0x1ddeab0	g_1ddeab0	-
 0x3487c0	FUN_003487c0	-
-0x9bdb78	g_9bdb78	-
-0x9bdb53	g_9bdb53	-
 0x9bdb57	g_9bdb57	-
 0x9bdb7e	g_9bdb7e	-
 0x9bdb80	g_9bdb80	-
 0x9bdb68	g_9bdb68	-
-0x9bdb55	g_9bdb55	-
 0x9bdb79	g_9bdb79	-
 0x9bdb7a	g_9bdb7a	-
 0x9bdcac	g_9bdcac	-
@@ -1817,8 +1814,6 @@
 0x34c870	FUN_0034c870	-
 0x34cb30	FUN_0034cb30	-
 0x4052e0	s_4052e0	-
-0x9bdb5c	D_009BDB5C	-
-0x9bdb8c	D_009BDB8C	-
 0x9bdb86	g_9bdb86	-
 0x177cf0	FUN_00177cf0	-
 0x1a21d0	FUN_001a21d0	-

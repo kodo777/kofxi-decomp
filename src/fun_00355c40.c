@@ -1,11 +1,11 @@
 #include "symbols.h"
+#include "scene.h"
 
 extern unsigned char g_1dfbed2;
 extern unsigned char g_1dfbed9;
 extern int g_1dfbee8;
 extern int g_1dfbef4;
 extern int FUN_0018a040(int);
-extern char D_009BDB5C[];
 
 /* FUN_00355c40 0x355C40, 272 bytes */
 int FUN_00355c40(void)
@@ -19,7 +19,7 @@ int FUN_00355c40(void)
     case 1:
         g_1dfbee8 = 8;
         FUN_0018a040(g_9e9720 ^ 1);
-        if (*(unsigned int *)(D_009BDB5C + g_9e9720 * 0x248) & 4) {
+        if (*(unsigned int *)((char *)&g_sides[0].flags0c + g_9e9720 * 0x248) & 4) {
             if (++g_1dfbef4 >= 5) {
                 return 1;
             }

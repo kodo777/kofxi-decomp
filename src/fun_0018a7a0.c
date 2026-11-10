@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "scene.h"
 
-extern unsigned char g_9bdb55[]; /* 0x9BDB55, stride 0x248 */
 extern int FUN_0018a630(int, int);
 
 /* FUN_0018a7a0 0x18A7A0, 288 bytes */
@@ -21,7 +21,7 @@ int FUN_0018a7a0(char *a0, int a1)
     if (g_1d4d918 & 0x10100) {
         return 0xFF;
     }
-    if (g_9bdb55[(unsigned char)idx * 0x248] == 1) {
+    if ((*((unsigned char *)&g_sides[0].b05 + (unsigned char)idx * 0x248)) == 1) {
         return 0xFF;
     }
     if (*(int *)(a0 + 0x490) & 0x2000) {
