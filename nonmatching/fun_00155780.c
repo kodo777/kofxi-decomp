@@ -1,5 +1,7 @@
 /* NON-MATCHING best attempt: best 59.2%: target keeps arg in s1 (move s1,a0; andi s0,s1) with a larger frame (0x30) and t-reg temps; ours has no s1 copy and different scheduling. Tried int/unsigned char param, unsigned char local, separate D_9BDB94/98/9C/64 externs with s*0x248 byte offsets, g_sides fields. Needs an extra live copy of arg (maybe an inlined helper). */
+#define FUN_00155780 FUN_00155780_symbols_h
 #include "symbols.h"
+#undef FUN_00155780
 
 extern unsigned char g_9bd9d8;
 extern unsigned char g_9bdb5a_[];
