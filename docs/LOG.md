@@ -473,3 +473,8 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 
 ### 2026-11-10 FUN_0019ef10 (0x19EF10) retry, matched
 2 attempts, 97.9% -> 100%. The 4/5 tail is `switch (r % 2) { case 0: return 5; default: return 4; }`. Early returns (`if (r % 2) return 4; return 5;`) stayed at 97.9% because CW merged the two return blocks into one shared `b`. Purpose still unclear, so the name stays.
+
+## 2026-11-10 pass 5
+- `fn.py retry` accepts parked rows. The permuter worker is nightly-only: overnight.sh exports KOFXI_NIGHTLY=1, a one-off batch.sh starts none, and the parked tier needs the kofxi-batch unit. test-batch gains a one-off scenario.
+- check-nonmatching: 1 of 257 attempts broke since pass 4 (fun_00155780, symbols.h prototype); fixed with the rename pattern.
+- **Build was environment-dependent.** A forced rebuild of matched FUN_00159030 failed `make verify` in an interactive shell (12 bytes, registers). The source and headers were correct; the compiler's register choice changes with the size of its environment (bands by size; a nightly-sized environment matches, a shell over ~1.3 KB does not). It went unnoticed because make reused the batch's object. gap.sh now pins the environment (docs/TOOLS.md). Full rebuild MATCH from both a large and a minimal caller environment. Only this function differs out of 2,168 at the sizes tried.

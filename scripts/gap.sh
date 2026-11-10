@@ -20,6 +20,9 @@ if [ -e "$OUTA" ] && [ "$(head -c 4 "$OUTA" | od -An -c | tr -d ' ')" != '177ELF
 # splat's include/macro.inc (glabel/jlabel/dlabel/endlabel/nonmatching...) when it exists, else the minimal one used by calib/gap
 MACRO="$R/include/macro.inc"; [ -f "$MACRO" ] || MACRO="$R/calib/gap/macro.inc"
 mkdir -p "$(dirname "$OUTA")"
-exec timeout "${GAP_TIMEOUT:-300}" python3 "$R/tools/mwccgap/mwccgap.py" "$INA" "$OUTA" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
+# The compiler's register allocation depends on the size of its process environment (argv+env on the stack; found 2026-11-10, FUN_00159030 only
+# matches with GAP_ENV_PAD 696..1160), so a build must not inherit the caller's environment: fixed PATH/HOME and a fixed pad. GAP_ENV_PAD overrides it (for scans).
+PAD=$(printf '%*s' "${GAP_ENV_PAD:-930}" '' | tr ' ' x)
+exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" timeout "${GAP_TIMEOUT:-300}" python3 "$R/tools/mwccgap/mwccgap.py" "$INA" "$OUTA" --mwcc-path "$R/tools/compilers/$B/mwccps2.exe" \
   --use-wibo --wibo-path "$R/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
   --macro-inc-path "$MACRO" --asm-dir-prefix "$R" -i "$R/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null
