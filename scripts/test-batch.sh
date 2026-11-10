@@ -69,7 +69,7 @@ run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
-  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/batch.sh "$n" 2>&1); rc=$?
+  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
   echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued' | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
@@ -110,6 +110,10 @@ echo "$LAST_OUT" | grep -q 'stray files after 3 items in a row' && ok "reported:
 echo "$LAST_OUT" | grep -q '^\[3/3\]' && ok "stopped on item 3" || bad "did not reach item 3"
 
 # restart after an interruption + pending park: pre-flight must commit its own bookkeeping and go on
+RUN_PARKED_H=3 run oneoff 1 "none" 0
+echo "$LAST_OUT" | grep -q 'one-off batch, no permuter' && ok "one-off batch: reported no permuter" || bad "one-off batch: no 'no permuter' line"
+echo "$LAST_OUT" | grep -q 'permuter worker started' && bad "one-off batch started a permuter worker" || ok "one-off batch started no worker"
+
 head0=$(git rev-parse HEAD)
 run restart 1 "none" 0 setup_restart
 echo "$LAST_OUT" | grep -q 'permuter worker' && bad "pre-flight started a permuter worker with PERM_PARKED_H=0" || ok "no permuter worker started (PERM_PARKED_H=0)"

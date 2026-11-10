@@ -1,7 +1,7 @@
 #!/bin/bash
 # Unattended permuter worker. Reads the queue build/permuter_queue.tsv (lines: NAME UNIT [SEED.c]; scripts/batch.sh appends register-only
 # failures to it), pops one line at a time, gives it HOURS hours (default 2, stops early on score 0), then takes the next.
-# Parked tier: when the queue is empty and a nightly run is active (unit kofxi-batch, or a live build/batch.lock), it takes the next parked row
+# Parked tier: when the queue is empty and the nightly unit kofxi-batch is active (a one-off batch.sh does not count), it takes the next parked row
 # from scripts/parked_perm.py (register-only parked rows, then group F in config/parked_perm.tsv), runs it PARKED_H hours (default 3; 0 disables)
 # at nice 10 with the same JOBS, and records it in build/permuter/parked_tried.tsv (never retried; delete a line to retry). The queue is checked
 # again before every parked item, so batch routes go first. Exits when both are empty or no nightly run is active.
@@ -11,10 +11,7 @@
 # Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (3).
 cd "$(dirname "$0")/.." || exit 1
 H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-3}; Q=build/permuter_queue.tsv; mkdir -p build/permuter; touch $Q
-nightly_active() {
-  systemctl --user is-active --quiet kofxi-batch 2>/dev/null && return 0
-  [ -s build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null
-}
+nightly_active() { systemctl --user is-active --quiet kofxi-batch 2>/dev/null; }
 while :; do
   line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q"); tier=queue; tag=; hours=$H; nice=0
   if [ -z "$line" ]; then

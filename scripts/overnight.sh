@@ -41,6 +41,7 @@ print(int((t + dt.timedelta(seconds=int(sys.argv[2]))).timestamp()))
 PY
 }
 
+export KOFXI_NIGHTLY=1   # batch.sh starts the permuter worker only under this driver
 log "overnight $STAMP: batch.sh $N, max runtime ${MAX_RUNTIME}s, max restarts $MAX_RESTARTS"
 while :; do
   ( set -o pipefail; scripts/batch.sh "$N" 2>&1 | tee -a "$OLOG" ) &   # background + wait, so the signal trap runs at once

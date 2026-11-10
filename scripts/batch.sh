@@ -40,8 +40,9 @@ STRAY_MAX=${STRAY_MAX:-3}
 PERM_H=${PERM_H:-2}
 PERM_JOBS=${PERM_JOBS:-3}
 PERM_PARKED_H=${PERM_PARKED_H:-3}
-# one permuter worker at most (capped at PERM_JOBS jobs so the desktop stays responsive); it outlives batch.sh but not the nightly unit
-start_worker() { pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
+# one permuter worker at most (capped at PERM_JOBS jobs so the desktop stays responsive); it outlives batch.sh but not the nightly unit.
+# Nightly only (KOFXI_NIGHTLY=1, exported by overnight.sh): a one-off batch.sh starts no worker, so nothing keeps running after it; rows it routes stay in build/permuter_queue.tsv for the next nightly run.
+start_worker() { [ -n "${KOFXI_NIGHTLY:-}" ] || return 0; pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
 strays_in_row=0
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
 OPUS_MODEL=${OPUS_MODEL:-opus}
@@ -90,7 +91,9 @@ if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight
 python3 -I scripts/permport.py 2>&1 | sed 's/^/pre-flight: permport: /' | tee -a "$SUMMARY"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "permport failed or could not roll back, refusing to start"; exit 3; fi
 if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
-if awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && [ -x tools/dl/permuter/venv/bin/python ]; then
+if [ -z "${KOFXI_NIGHTLY:-}" ]; then
+  awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && say "pre-flight: one-off batch, no permuter started (nightly only; routed rows wait in build/permuter_queue.tsv)"
+elif awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && [ -x tools/dl/permuter/venv/bin/python ]; then
   pgrep -f scripts/permute_all.sh >/dev/null && say "pre-flight: permuter worker already running" || { start_worker; say "pre-flight: permuter worker started (parked tier ${PERM_PARKED_H}h/item, $PERM_JOBS jobs)"; }
 fi
 
