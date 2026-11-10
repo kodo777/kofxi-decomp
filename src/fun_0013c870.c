@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.6%: image byte-identical (make verify MATCH) with g_sides struct form and i declared first; objdiff short of 100 only from relocation names g_9bdb53/55/78 vs g_sides+0x3/0x5/0x28, not promoted because match rule needs objdiff 100; g_9bdb78 alias is still used by parked fun_00351420 so was not removed */
 #include "symbols.h"
 
 extern float rand_unitFloat(void);
