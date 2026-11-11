@@ -57,7 +57,8 @@ typedef struct Side {
     unsigned short h12;        /* 0x012 lhu/sh (likely) */
     unsigned short h14;        /* 0x014 passed to FUN_0017c410 in endless mode (confirmed) */
     unsigned short h16;        /* 0x016 sh (likely) */
-    unsigned char pad18[0x24 - 0x18];
+    unsigned char pad18[0x1c - 0x18];
+    unsigned short h1c, h1e, h20, h22; /* 0x01C..0x022 sh, cleared by FUN_00353500 */
     unsigned short h24;        /* 0x024 lhu/sh counter, ++ by FUN_001a0e00 when b01 == arg (likely) */
     unsigned short h26;        /* 0x026 lhu/sh counter, ++ otherwise (likely) */
     unsigned char b28, b29, b2a, b2b; /* 0x028..0x02B lbu/sb (likely) */

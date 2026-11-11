@@ -2555,7 +2555,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2543 | 0x3414a0 | FUN_003414a0 | 416 | rest | calls1,fpu | 003411b0 | parked | parked after batch 20261101-203811 / batch note: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) |
 | 2544 | 0x3470c0 | FUN_003470c0 | 416 | rest | calls2 | 002099d0 00346c60 | matched | src/fun_003470c0.c |
 | 2545 | 0x3483b0 | FUN_003483b0 | 416 | rest | calls6,rodata14 | 0020a460 0020a660 0020db00 0020df80 0020e310 0020e910 | matched | src/fun_003483b0.c |
-| 2546 | 0x353500 | FUN_00353500 | 416 | rest | calls1,rodata1 | 00352210 | todo |  |
+| 2546 | 0x353500 | FUN_00353500 | 416 | rest | calls1,rodata1 | 00352210 | matched | src/fun_00353500.c |
 | 2547 | 0x3571f0 | FUN_003571f0 | 416 | rest | calls3 | obj_dispatchFlagHandlers 0018a040 00354160 | todo |  |
 | 2548 | 0x13e9a0 | FUN_0013e9a0 | 432 | rest | calls1 | 0018a010 | todo |  |
 | 2549 | 0x13ef70 | FUN_0013ef70 | 432 | rest | calls2,rodata1 | 0018a010 0018a210 | todo |  |
