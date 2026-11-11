@@ -2522,7 +2522,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2510 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | failed | best 99.1%: only register allocation differs (ours side=s0,sp=s1,p=s2; target side=s2,sp=s1,p=s0). Tried local declaration order permutations, for(j=0,p=row) init, hoisting p; permuter candidate |
 | 2511 | 0x193ac0 | FUN_00193ac0 | 400 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00193ac0.c |
 | 2512 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | matched | src/fun_00194950.c |
-| 2513 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | failed | best 76.2%: bitfield version (a=1; b=7; q=0; h.lo=8; h.m=0; g_9be4b1.hi=1) matches in size; target hoists -0xff1 mask/sll into t0/t1 early and puts sq later; scheduling/regalloc differs. Tried stmt order of sq, union vs separate g_9be4b1, local z for m |
+| 2513 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261111-225500 / batch note: best 76.2%: bitfield version (a=1; b=7; q=0; h.lo=8; h.m=0; g_9be4b1.hi=1) matches in size; target hoists -0xff1 mask/sll into t0/t1 early and puts sq later; scheduling/regalloc differs. Tried stmt order of sq, union vs separate g_9be4b1, local z for m |
 | 2514 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | todo |  |
 | 2515 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | todo |  |
 | 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | todo |  |
