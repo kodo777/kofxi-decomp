@@ -58,6 +58,7 @@ case "$act" in
   zero)     : > zero-length.txt;;
   tmpnote)  echo note > docs/LOG.md.tmpnote;;
   srcstray) echo x > src/stray_notes.txt;;
+  limit)    echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
 esac
 exit 0
@@ -136,6 +137,28 @@ run restartsrc 1 "none" 3 setup_restartsrc
 echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
 git log --format=%s | head -3 | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
+
+# overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
+cat > "$BASE/bin/fakeworker" <<'EOF'
+#!/usr/bin/env bash
+echo "started PERMUTE_ONLY_END=${PERMUTE_ONLY_END:+set}" >> "$(dirname "$0")/../fw.log"
+trap 'echo stopped >> "$(dirname "$0")/../fw.log"; exit 0' TERM
+sleep 600 & wait $!
+EOF
+chmod +x "$BASE/bin/fakeworker"; printf 'limit\nzero\nzero\n' > "$BASE/actions"; echo "scenario overnight past-cap limit (stub worker, 20 s permuter-only)"; t0=$(date +%s)
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" scripts/overnight.sh 3 2>&1); rc=$?
+el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|permute-only|stopping' | sed 's/^/    | /' | head -6
+[ "$rc" = 7 ] && ok "exit 7" || bad "exit $rc, expected 7"
+echo "$out" | grep -q 'past the runtime cap: permuter only' && ok "past-cap limit: permuter only, unit not stopped at once" || bad "no 'permuter only' line"
+grep -q '^started PERMUTE_ONLY_END=set' "$BASE/fw.log" 2>/dev/null && ok "worker started with the deadline" || bad "stub worker not started"
+grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap" || bad "stub worker not stopped"
+[ "$(grep -c . "$BASE/actions")" = 2 ] && ok "one Claude call only (none after the limit)" || bad "Claude called $((3 - $(grep -c . "$BASE/actions"))) times"
+pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
+# permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
+rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
+[ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
+scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
 
 # parked-permuter tier: the candidate picker (read-only on the queue) returns a parked row with a nonmatching/ attempt
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; cand=$(python3 -I scripts/parked_perm.py); rc=$?

@@ -8,7 +8,7 @@ MAKEFLAGS += -r
 # batch.sh exports BATCH_RUNNING=1 for its own makes; override by hand with BATCH_RUNNING=1 make ...; read-only view: make status
 ifndef BATCH_RUNNING
 ifneq ($(shell [ -f build/batch.lock ] && kill -0 $$(cut -d' ' -f1 build/batch.lock) 2>/dev/null && echo y),)
-ifeq ($(filter status nightly-%,$(MAKECMDGOALS)),)
+ifeq ($(filter status nightly-% permute-%,$(MAKECMDGOALS)),)
 $(error a batch is in progress (build/batch.lock). `make status` is read-only; wait for it to finish or stop it first)
 endif
 endif
@@ -92,7 +92,12 @@ nightly-follow:
 	@scripts/nightly.sh follow
 nightly-status:
 	@scripts/nightly.sh status
-.PHONY: nightly-start nightly-stop nightly-follow nightly-status
+# permuter only (no batch, no Claude calls): make permute-start [HOURS=10] | permute-stop  (unit kofxi-permute, scripts/permute_only.sh)
+permute-start:
+	@scripts/nightly.sh permute-start $(HOURS)
+permute-stop:
+	@scripts/nightly.sh permute-stop
+.PHONY: nightly-start nightly-stop nightly-follow nightly-status permute-start permute-stop
 
 # compile every nonmatching/ attempt (run after every struct/naming pass: header changes can break saved attempts)
 check-nonmatching:
