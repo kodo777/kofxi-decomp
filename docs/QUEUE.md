@@ -2506,7 +2506,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2494 | 0x13bcf0 | FUN_0013bcf0 | 400 | rest | calls6 | 0013c670 0013c6f0 0013c750 0013c870 0013cfa0 0018a010 | matched | src/fun_0013bcf0.c |
 | 2495 | 0x143fe0 | FUN_00143fe0 | 400 | rest | calls1,fpu | 00142270 | matched | src/fun_00143fe0.c |
 | 2496 | 0x144170 | FUN_00144170 | 400 | rest | calls1,fpu | 0018a010 | matched | src/fun_00144170.c |
-| 2497 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | failed | best 49.4%: stack locals at 0x50 vs target 0x54 (extra 4B slot), target computes trunc(2*s0f*rand) before 3rd rand call with subu in delay slot; ours schedules differently. g_415ccc/cce made unsigned short (target lhu). Tried u16 vs u32 temps, separate d0, casts. |
+| 2497 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | parked | parked after batch 20261111-225500 / batch note: best 49.4%: stack locals at 0x50 vs target 0x54 (extra 4B slot), target computes trunc(2*s0f*rand) before 3rd rand call with subu in delay slot; ours schedules differently. g_415ccc/cce made unsigned short (target lhu). Tried u16 vs u32 temps, separate d0, casts. |
 | 2498 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | todo |  |
 | 2499 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 2500 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 heap_allocFirstFit64 003225e0 0032c890 003 | todo |  |
