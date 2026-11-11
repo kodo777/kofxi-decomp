@@ -2546,7 +2546,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2534 | 0x1897f0 | FUN_001897f0 | 416 | rest | calls2,rodata1 | array_setS16 001899a0 | matched | src/fun_001897f0.c |
 | 2535 | 0x18f5f0 | FUN_0018f5f0 | 416 | rest | calls6 | 0018f460 00197ff0 003036a0 003036d0 003221b0 0032c8b0 | parked | parked after batch 20261112-035500 / batch note: best 91.0%: switch case order must be ascending in source (tests emit reversed). Remaining diff only in case 0x20 load/store scheduling (target does lw/sw sequentially, ours hoists loads); volatile on src or dst globals did not help |
 | 2536 | 0x1a2f50 | FUN_001a2f50 | 416 | rest | calls1 | 0011da08 | matched | src/fun_001a2f50.c |
-| 2537 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | todo |  |
+| 2537 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a40d0.c |
 | 2538 | 0x1a4f20 | FUN_001a4f20 | 416 | rest | calls1 | pool_allocSlot9eb900 | todo |  |
 | 2539 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | todo |  |
 | 2540 | 0x2ff230 | FUN_002ff230 | 416 | rest | calls5 | 0011ed18 0011ee38 002099d0 002fe0d0 002fe270 | todo |  |
