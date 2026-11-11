@@ -2490,7 +2490,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2478 | 0x140f50 | FUN_00140f50 | 384 | rest | calls4,rodata1 | 0013cc90 0013cd10 0013d4c0 0013e750 | matched | src/fun_00140f50.c |
 | 2479 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | 00189f60 003046e0 | parked | parked after batch 20261111-175841 / batch note: best 86.1%: ours 8 bytes short; target reloads x (lh) for the second float temp and keeps first vertex from branch-loaded v1, ours CSEs both loads; tried x local, volatile, int x, m2c temp order |
 | 2480 | 0x149020 | FUN_00149020 | 384 | rest | calls2,fpu | 00142270 00162fc0 | matched | src/fun_00149020.c |
-| 2481 | 0x158e30 | FUN_00158e30 | 384 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
+| 2481 | 0x158e30 | FUN_00158e30 | 384 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | failed | best 95.3%: instruction-identical, only saved-reg allocation differs (target o=s0,s=s1,y=s2,x=s3,r=s4,t reuses s0; ours s=s0,o=s1,r=s2,y=s3,x=s4). Tried decl order, int vs short copies, t scope. Second fn func_00158F60 at 0x158f60 matches 100%. |
 | 2482 | 0x162de0 | FUN_00162de0 | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | todo |  |
 | 2483 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | todo |  |
 | 2484 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | todo |  |
