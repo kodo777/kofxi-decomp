@@ -832,3 +832,11 @@ extern int            g_1ddeac0;      /* 0x1DDEAC0 */
 extern int            g_1ddeac8;      /* 0x1DDEAC8 */
 extern signed char    g_1ddfe7b;      /* 0x1DDFE7B */
 extern unsigned short g_1ddfe72;      /* 0x1DDFE72 */
+void FUN_0020db00(int a, int b, char *c);
+extern char s_3d53d0[];
+extern char s_3d5670[];
+extern char s_3d56f0[];
+extern char s_3d5580[];
+extern char s_3d57e0[];
+extern char s_3d5830[];
+extern char s_3d5880[];
