@@ -828,3 +828,7 @@ void FUN_00206190(void *, void *, int, int, int);
 extern signed char *g_39a2a0[]; /* 0x39A2A0 */
 extern signed char g_39a240[];  /* 0x39A240 */
 extern signed char g_39a248[];  /* 0x39A248, 3-byte stride */
+extern int            g_1ddeac0;      /* 0x1DDEAC0 */
+extern int            g_1ddeac8;      /* 0x1DDEAC8 */
+extern signed char    g_1ddfe7b;      /* 0x1DDFE7B */
+extern unsigned short g_1ddfe72;      /* 0x1DDFE72 */
