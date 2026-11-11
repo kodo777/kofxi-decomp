@@ -2560,7 +2560,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2548 | 0x13e9a0 | FUN_0013e9a0 | 432 | rest | calls1 | 0018a010 | matched | src/fun_0013e9a0.c |
 | 2549 | 0x13ef70 | FUN_0013ef70 | 432 | rest | calls2,rodata1 | 0018a010 0018a210 | matched | src/fun_0013ef70.c |
 | 2550 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | matched | src/fun_001478f0.c |
-| 2551 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | todo |  |
+| 2551 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | failed | best 98.9%: int t = g_9cb26a&7 with (unsigned char)t indices; remaining diff: ours emits one extra 'andi a0,a3,0xff' (CSE'd mask) after the sb to g_415d88 and uses a0 instead of target's a3 in the three index masks (target repeats andi v0,a3,0xff per branch). Tried unsigned char/unsigned int/short t, t&0xFF |
 | 2552 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | todo |  |
 | 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | todo |  |
 | 2554 | 0x167c40 | FUN_00167c40 | 432 | rest | calls2,fpu | math_fabsf 0018a010 | todo |  |
