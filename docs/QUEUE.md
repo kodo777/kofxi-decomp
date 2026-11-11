@@ -2476,7 +2476,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2464 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016ed30.c |
 | 2465 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | matched | src/fun_0016f0c0.c |
 | 2466 | 0x17d950 | FUN_0017d950 | 368 | rest | calls1 | scene_change | matched | src/fun_0017d950.c |
-| 2467 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | todo |  |
+| 2467 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | failed | best 95.8%: registers/offset sharing match with &g_sides[0].b29+off form; tail differs: target has bnez/nop/b/move v0,zero/li 255 (if-else single exit) while ours folds into bnezl/beqzl delay slot. Tried switch, goto, ternary, if/else result var, Side* local, off local |
 | 2468 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | todo |  |
 | 2469 | 0x2ffd60 | FUN_002ffd60 | 368 | rest | calls9,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe060 002fe0d0 002fe2 | todo |  |
 | 2470 | 0x3212a0 | FUN_003212a0 | 368 | rest | calls5,rodata1 | 0012ec30 0014b540 0014b730 00163100 0018e810 | todo |  |
