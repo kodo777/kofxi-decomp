@@ -2477,7 +2477,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2465 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | matched | src/fun_0016f0c0.c |
 | 2466 | 0x17d950 | FUN_0017d950 | 368 | rest | calls1 | scene_change | matched | src/fun_0017d950.c |
 | 2467 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | parked | parked after batch 20261111-175841 / batch note: best 98.8%: control flow/tail now match (explicit early returns, switch case 0 falls to break, single trailing return 0xFF). Only reg alloc in the two 0x248-offset address sums differs: target puts final off in the index reg (a2/a1) and both base+off sums in fresh regs; ours reuses base regs. Tried (u8)a0 vs (a0&0xFF), per-case int off local (no change). Untried: Side* local with this flow, unsigned off, permuter |
-| 2468 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | todo |  |
+| 2468 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | matched | src/fun_00206530.c |
 | 2469 | 0x2ffd60 | FUN_002ffd60 | 368 | rest | calls9,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe060 002fe0d0 002fe2 | todo |  |
 | 2470 | 0x3212a0 | FUN_003212a0 | 368 | rest | calls5,rodata1 | 0012ec30 0014b540 0014b730 00163100 0018e810 | todo |  |
 | 2471 | 0x3480e0 | FUN_003480e0 | 368 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 00343700 | todo |  |
