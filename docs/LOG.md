@@ -485,3 +485,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - 2026-11-11: match FUN_0020c180 (retry): the post-loop sext test was a re-read of g_1c0a498 (store forwarding), not a local counter.
 - 2026-11-11: match FUN_00140dd0 (retry, 97.8% -> 100%): same fix as MATCHING-TIPS 'argument load order depends on prototype' — int-param prototype for FUN_0018dc80 with loads inline as args.
 - 2026-11-11: match FUN_001690a0 (retry, 98.1% -> 100%): flags and table selector are one reused `unsigned short` local; FUN_0018cc50 prototyped (int, uchar, ushort, void *).
+- 2026-11-11: match FUN_00332800: same shape as FUN_00334e00 (volatile Col* for the colour table, x/y from a g_3d1e90[idx][2] table); objdiff shows 0% only because the queue size (164) was a Ghidra false start, image is byte-identical.
