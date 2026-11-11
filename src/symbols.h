@@ -184,6 +184,7 @@ void FUN_00303750(void);
 extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */
+extern unsigned char  g_1dc03d8;      /* 0x1DC03D8 */
 extern int            g_3663c8;       /* 0x3663C8 */
 extern unsigned short g_415a98;       /* 0x415A98 */
 extern signed char    g_35c550[];     /* 0x35C550, 10-byte entries */
