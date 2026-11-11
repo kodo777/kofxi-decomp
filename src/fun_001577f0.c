@@ -1,0 +1,90 @@
+#include "symbols.h"
+
+typedef struct O1577F0 { char pad[0x1c]; struct R1577F0 *c; } O1577F0;
+typedef struct S1577F0 {
+    short x;
+    short y;
+    float f;
+    unsigned char b8;
+    char pad9[0x48 - 9];
+    int w48;
+    int w4c;
+    char pad50[0x8c - 0x50];
+    unsigned char b8c;
+    char pad8d[0x9c - 0x8d];
+    char name[0xdc - 0x9c];
+    unsigned dc;
+    char pade0[0xea - 0xe0];
+    short ea;
+    char padec[0xf2 - 0xec];
+    unsigned short f2;
+    char padf4[0x266 - 0xf4];
+    unsigned short cnt;
+    char pad268[0x270 - 0x268];
+    unsigned flags;
+    unsigned short w274;
+    char pad276[0x490 - 0x276];
+    unsigned f490;
+    char pad494[0x5dc - 0x494];
+    struct O1577F0 *o;
+    short s5e0;
+    char pad5e2[0x5e8 - 0x5e2];
+    void *p5e8;
+} S1577F0;
+typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
+
+extern R1577F0 *FUN_00164aa0(void *, int, void *, int, int, int);
+extern void FUN_0015c600(void);
+extern void FUN_001527b0(int);
+extern void FUN_0015ef60(int, void *);
+extern float FUN_0012f9c0(unsigned, unsigned char);
+extern void FUN_00305010(void *, void *, void *);
+extern void *charRes_get(int);
+extern char s_3636e8[];
+extern short g_9bdb22;
+extern char D_35EBC0[];
+
+/* FUN_001577f0 0x1577F0, 400 bytes */
+int FUN_001577f0(int a0, S1577F0 *self)
+{
+    R1577F0 *c = self->o->c;
+    S1577F0 *s = c->p;
+    R1577F0 *r;
+    S1577F0 *t;
+    self->flags &= ~0x400;
+    if (!(s->f490 & 0x2000) || self->cnt-- == 0) {
+        FUN_001527b0(1);
+        return 1;
+    }
+    if (g_9bdb22 + 0x2e0 < self->y) {
+        r = FUN_00164aa0(c, 0, FUN_0015c600, 0, 0, 0);
+        if (r) {
+            t = r->p;
+            t->ea = 0x31;
+            FUN_00305010(t->name, s_3636e8, charRes_get(0x31));
+            FUN_0015ef60(self->w274, (char *)t + 0x268);
+            t->dc = s->dc & 0x3f;
+            t->dc = t->dc | 0x10000;
+            t->p5e8 = D_35EBC0;
+            t->b8c = s->b8c;
+            t->x = self->x;
+            t->y = self->y - 0x400;
+            t->w48 = self->w48;
+            t->w4c = self->w4c;
+            t->f2 = 0xffff;
+            t->s5e0 = 0;
+            t->b8 = 10;
+            t->f = FUN_0012f9c0(t->dc, t->b8);
+            t->flags |= 0x400;
+            t->cnt = self->cnt + 1;
+        }
+        return 1;
+    }
+    return 0x80;
+}
+
+/* FUN_00157970 0x157970, 8 bytes */
+int FUN_00157970(void)
+{
+    return 0;
+}
