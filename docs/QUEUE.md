@@ -2538,7 +2538,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2526 | 0x356460 | FUN_00356460 | 400 | rest | calls1 | 003114d0 | parked | parked after batch 20261111-225500 / batch note: best ~85%: case 0 scheduling differs (target reloads g_1dfbed2 after the sh stores and puts the sb in the delay slot of the shared return-0 branch; ours hoists the increment); case 1 tail uses beqzl instead of beqz+nop. Tried switch with return/break/default, volatile g_1dfbed2, local for g_9e9720, if/else chain (worse, block order) |
 | 2527 | 0x3568c0 | FUN_003568c0 | 400 | rest | calls1 | 003114d0 | parked | parked after batch 20261111-225500 / batch note: best 90.2%: case 0 schedule differs (target stores g_1dfbf0c[] then reloads g_1dfbed2 for ++ with sb in b delay slot; ours hoists ++ above). Tried switch/if-chain, case order, volatile g_1dfbed2/g_1dfbf0c, return vs break, > 37 vs >= 38 |
 | 2528 | 0x140750 | FUN_00140750 | 416 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_00140750.c |
-| 2529 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 0015ee10 0015eef0 0015ef80 001614a0 00161a | todo |  |
+| 2529 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 0015ee10 0015eef0 0015ef80 001614a0 00161a | matched | src/fun_00144c70.c |
 | 2530 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2531 | 0x15cf70 | FUN_0015cf70 | 416 | rest | calls9,fpu | 00155ca0 0015cbe0 0015d110 0019f2d0 0019f2e0 0019f2f0 0019f4 | todo |  |
 | 2532 | 0x17fed0 | FUN_0017fed0 | 416 | rest | calls7 | 0018a010 0018ade0 side_setH12 0018ae50 0018aea0 0018d800 003 | todo |  |
