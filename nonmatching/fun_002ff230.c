@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: FUN_002ff250 nested switch(b) order -1,0,-2,default matches layout; remaining diff is a0/a1 arg-setup order in the c!=2 and default calls to FUN_002fe0d0 (target sets a1 first, a0 in delay slot) and tail jump targets */
+/* NON-MATCHING best attempt: best 95.7%: explicit returns in both case-0 arms fixed the case-0 b-chain. Left: (1) c!=2 call FUN_002fe0d0(16,..): target puts li a0 in the delay slot, ours puts addiu a1 there; a cb local and (g=1,16) comma-arg changed nothing. (2) case -2: target's then-branch goes through a b-chain (b ->b end) before default, and default's lui a1 is hoisted into the dispatch b delay slot; ours goes straight to end with nop in the delay. if/else+continue+break gives the same code as if-return. Not tried: goto labels, a do/while(0) around case -2, other switch shapes for -2/default */
 #include "symbols.h"
 
 extern unsigned char g_1cb0c20;
@@ -27,8 +27,7 @@ void FUN_002ff250(void)
         FUN_0011ee38(0, 0, &c, 0, &d);
         FUN_0011ed18(0, 0, &b);
         if (c != 2) {
-            g_1cb0c20 = 1;
-            FUN_002fe0d0(16, FUN_002ff230);
+            FUN_002fe0d0((g_1cb0c20 = 1, 16), FUN_002ff230);
             return;
         }
         switch (b) {
@@ -45,21 +44,23 @@ void FUN_002ff250(void)
                     continue;
                 }
                 FUN_002fe0d0(15, FUN_002ff230);
+                return;
             } else {
                 FUN_002099d0(FUN_002ff3d0);
+                return;
             }
-            return;
         case -2:
             if (g_1cb0c20 != 0) {
                 FUN_002fe270(35, FUN_002ff250, 0);
-                return;
+            } else {
+                g_1cb0c20 = 1;
+                continue;
             }
-            g_1cb0c20 = 1;
             break;
         default:
             FUN_002fe0d0(16, FUN_002ff230);
-            return;
+            break;
         }
+        return;
     }
-    FUN_002fe0d0(15, FUN_002ff230);
 }
