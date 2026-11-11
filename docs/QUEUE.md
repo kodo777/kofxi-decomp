@@ -2494,7 +2494,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2482 | 0x162de0 | FUN_00162de0 | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | matched | src/fun_00162de0.c |
 | 2483 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | matched | src/fun_00166670.c |
 | 2484 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | matched | src/fun_00189aa0.c |
-| 2485 | 0x3000f0 | FUN_003000f0 | 384 | rest | calls7,rodata3 | 0011ed18 0011ee38 0011f028 001284a8 002099d0 002fe1b0 002fe2 | failed | best 95.7%: only switch compare order differs (target tests -2,0,-1 with block layout -1,-2,default,0; CW emits compares in reverse source order and layout in source order, so plain switch cannot give both). Tried case reorders, if-chain not tried. Casts (void(*)(void))(int) on fe270 fn-ptr args fixed a1/a2 scheduling. |
+| 2485 | 0x3000f0 | FUN_003000f0 | 384 | rest | calls7,rodata3 | 0011ed18 0011ee38 0011f028 001284a8 002099d0 002fe1b0 002fe2 | parked | parked after batch 20261111-175841 / batch note: best 95.7%: only switch compare order differs (target tests -2,0,-1 with block layout -1,-2,default,0; CW emits compares in reverse source order and layout in source order, so plain switch cannot give both). Tried case reorders, if-chain not tried. Casts (void(*)(void))(int) on fe270 fn-ptr args fixed a1/a2 scheduling. |
 | 2486 | 0x300f90 | FUN_00300f90 | 384 | rest | calls6 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 | todo |  |
 | 2487 | 0x32c490 | FUN_0032c490 | 384 | rest | calls2 | 0018a040 0032a850 | todo |  |
 | 2488 | 0x32cc50 | FUN_0032cc50 | 384 | rest | calls8,rodata1 | 0011b970 0011c3a8 0011c658 001284a8 scene_change 001a4270 he | todo |  |
