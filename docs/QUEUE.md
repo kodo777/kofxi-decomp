@@ -2493,7 +2493,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2481 | 0x158e30 | FUN_00158e30 | 384 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | parked | parked after batch 20261111-175841 / batch note: best 95.3%: instruction-identical, only saved-reg allocation differs (target o=s0,s=s1,y=s2,x=s3,r=s4,t reuses s0; ours s=s0,o=s1,r=s2,y=s3,x=s4). Tried decl order, int vs short copies, t scope. Second fn func_00158F60 at 0x158f60 matches 100%. |
 | 2482 | 0x162de0 | FUN_00162de0 | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | matched | src/fun_00162de0.c |
 | 2483 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | matched | src/fun_00166670.c |
-| 2484 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | todo |  |
+| 2484 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | matched | src/fun_00189aa0.c |
 | 2485 | 0x3000f0 | FUN_003000f0 | 384 | rest | calls7,rodata3 | 0011ed18 0011ee38 0011f028 001284a8 002099d0 002fe1b0 002fe2 | todo |  |
 | 2486 | 0x300f90 | FUN_00300f90 | 384 | rest | calls6 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 | todo |  |
 | 2487 | 0x32c490 | FUN_0032c490 | 384 | rest | calls2 | 0018a040 0032a850 | todo |  |
