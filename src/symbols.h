@@ -765,7 +765,7 @@ void FUN_0031ea70(void);
 void FUN_0031ea90(void);
 void FUN_0031eb30(short *p);
 extern char s_4045d0[];             /* 0x4045D0 */
-struct Ent34 { char b[34]; };
+struct Ent34 { unsigned char b[34]; };
 extern struct Ent34 g_9bece0[];  /* 0x9BECE0 */
 extern struct Ent34 g_9bef90[];  /* 0x9BEF90 */
 extern int g_92ef60, g_92ef68, g_92ef70;
@@ -802,6 +802,8 @@ extern unsigned char g_1dde868, g_1dde869, g_1dde86a, g_1dde86b, g_1dde86c, g_1d
 extern unsigned char g_9e94f0; /* 0x9E94F0 */
 extern unsigned char g_1dfbea8; /* 0x1DFBEA8 */
 extern unsigned char g_1dfbea9; /* 0x1DFBEA9 */
+extern unsigned char g_1dfbeaa; /* 0x1DFBEAA */
+extern unsigned char g_1dfbeab; /* 0x1DFBEAB */
 extern char s_4050c0[];   /* 0x4050C0 */
 extern char s_4052e0[];   /* 0x4052E0 */
 extern char g_1d31f00[];
