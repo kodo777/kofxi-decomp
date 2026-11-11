@@ -1,0 +1,28 @@
+#include "symbols.h"
+extern float FUN_0019f230(void);
+
+/* FUN_0032bbd0 0x32BBD0, 400 bytes */
+typedef struct { unsigned short v[6]; } In32bbd0;
+typedef struct { char pad[628]; unsigned char flags; } Sc32bbd0;
+
+int FUN_0032bbd0(In32bbd0 *in, Sc32bbd0 *sc, int f)
+{
+    if (sc->flags & 2) {
+        int i;
+        unsigned int x, y;
+        unsigned short e[8];
+        e[6] = in->v[0];
+        e[4] = in->v[1];
+        e[2] = in->v[2];
+        e[7] = in->v[3];
+        e[5] = in->v[4];
+        e[3] = in->v[5];
+        i = 2.0f * FUN_0019f230();
+        x = g_1dcf354;
+        x = (int)(2.0f * (x * FUN_0019f230())) - (unsigned short)x;
+        y = g_1dcf356;
+        y = (int)(2.0f * (y * FUN_0019f230())) - (unsigned short)y;
+        FUN_0032aa30(e[i + 6], e[i + 4], e[i + 2], (short)(g_1dcf350 + x), (short)(g_1dcf352 + y), f);
+    }
+    return 6;
+}
