@@ -1,0 +1,69 @@
+#include "symbols.h"
+
+extern int FUN_0013e750(int a, int i);
+extern int FUN_0013d4c0(int a);
+extern void FUN_0013cc90(int a, char *o);
+extern int FUN_0013cd10(int a, char *o);
+
+/* FUN_00140f50 0x140F50, 384 bytes */
+void FUN_00140f50(int unused, char *o, int flag)
+{
+    int c;
+    int i;
+    int ok;
+    int save214;
+    short save20c;
+    short save22a;
+    save214 = *(int *)(o + 0x214);
+    i = ok = 1;
+    *(int *)(o + 0x214) = *(int *)(o + 0x218);
+    save20c = *(short *)(o + 0x20c);
+    *(short *)(o + 0x20c) = *(short *)(o + 0x20e);
+    save22a = *(short *)(o + 0x22a);
+    do {
+        c = *(unsigned char *)(*(char **)(o + 0x208) - i);
+        i++;
+        if (i >= 11) {
+            return;
+        }
+    } while (FUN_0013e750(c, 7));
+    {
+        if (!flag) {
+            switch (FUN_0013d4c0(c)) {
+            case 5:
+            case 7:
+                break;
+            case 3:
+            case 4:
+            case 6:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+                ok = 0;
+                break;
+            }
+        }
+        if (FUN_0013e750(c, 19) || FUN_0013e750(c, 6) || FUN_0013e750(c, 7)) {
+            ok = 0;
+        }
+        if (ok) {
+            FUN_0013cc90(c, o);
+            if (FUN_0013cd10(c, o)) {
+                *(int *)(o + 0x214) = 1;
+            }
+        }
+        *(int *)(o + 0x218) = *(int *)(o + 0x214);
+        *(int *)(o + 0x214) = save214;
+        *(short *)(o + 0x20e) = *(short *)(o + 0x20c);
+        *(short *)(o + 0x20c) = save20c;
+        *(short *)(o + 0x22a) = save22a;
+    }
+}
