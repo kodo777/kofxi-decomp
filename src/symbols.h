@@ -815,3 +815,5 @@ extern unsigned char g_3dc750[], g_3dc758[], g_3dc760[];
 int FUN_0013df70(void);
 int FUN_0013e010(void);
 float rand_unitFloat(void);
+extern void (*g_tbl_363b40[])(int, int); /* 0x363B40 */
+extern SceneFn g_tbl_363bc0[];           /* 0x363BC0 */
