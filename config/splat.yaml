@@ -1040,6 +1040,8 @@ segments:
       - [0x822E0, c, fun_001821e0]   # game
       - [0x823C0, c, fun_001822c0]   # game
       - [0x82430, asm, game_182330]   # game
+      - [0x82940, c, fun_00182840]   # game
+      - [0x82AD0, asm, game_1829d0]   # game
       - [0x82D60, c, fun_00182c60]   # game
       - [0x82E40, asm, game_182d40]   # game
       - [0x83670, c, fun_00183570]   # game
