@@ -2564,7 +2564,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2552 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | matched | src/fun_00150cc0.c |
 | 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | matched | src/fun_00152930.c |
 | 2554 | 0x167c40 | FUN_00167c40 | 432 | rest | calls2,fpu | math_fabsf 0018a010 | parked | parked after batch 20261112-035500 / batch note: best ~95%: first block (fabsf/d) and return match; e blocks differ: target keeps e in a0 with sign-extend then re-extends at compare, ours reuses v1 (slt operand order/regs). tried short/int e, ushort/int u, flipped compares, !(x<y) forms |
-| 2555 | 0x16f800 | FUN_0016f800 | 432 | rest | calls6 | 00141b90 0016b500 0017ec50 00189760 00189e50 0031f460 | todo |  |
+| 2555 | 0x16f800 | FUN_0016f800 | 432 | rest | calls6 | 00141b90 0016b500 0017ec50 00189760 00189e50 0031f460 | matched | src/fun_0016f800.c |
 | 2556 | 0x1775a0 | FUN_001775a0 | 432 | rest | calls2 | 00198390 001985d0 | todo |  |
 | 2557 | 0x17fc20 | FUN_0017fc20 | 432 | rest | calls5 | 0014e3f0 00162fc0 0016abf0 00189f20 0018a250 | todo |  |
 | 2558 | 0x1857c0 | FUN_001857c0 | 432 | rest | calls2 | 00185970 001859c0 | todo |  |
