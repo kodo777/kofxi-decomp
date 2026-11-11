@@ -1078,7 +1078,7 @@ segments:
       - [0x85520, c, fun_00185420]   # game
       - [0x855F0, asm, game_1854f0]   # game
       - [0x85820, c, fun_00185720]   # game
-      - [0x858C0, asm, game_1857c0]   # game
+      - [0x858C0, c, fun_001857c0]   # game
       - [0x85A70, c, fun_00185970]   # game
       - [0x85AC0, c, fun_001859c0]   # game
       - [0x85AE0, c, fun_001859e0]   # game
