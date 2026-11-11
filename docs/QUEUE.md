@@ -2526,7 +2526,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2514 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | matched | src/fun_00204fa0.c |
 | 2515 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | matched | src/fun_0020d430.c |
 | 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | matched | src/fun_002fea80.c |
-| 2517 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | todo |  |
+| 2517 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | failed | best 79.8%: layout matches (early return on a!=2, switch -1/0/-2/default returning, case-0 body after switch); only delay-slot scheduling differs: target puts move a1 in jal slot and addiu a2 before jal for (0,0,fn) calls, ours the reverse. Tried int-cast addrs, null cast, if-chain, body in case |
 | 2518 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | todo |  |
 | 2519 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | todo |  |
 | 2520 | 0x32bbd0 | FUN_0032bbd0 | 400 | rest | calls2,fpu | 0019f230 0032aa30 | todo |  |
