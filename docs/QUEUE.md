@@ -2505,7 +2505,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2493 | 0x355d50 | FUN_00355d50 | 384 | rest | calls1 | 0018a040 | matched | src/fun_00355d50.c |
 | 2494 | 0x13bcf0 | FUN_0013bcf0 | 400 | rest | calls6 | 0013c670 0013c6f0 0013c750 0013c870 0013cfa0 0018a010 | matched | src/fun_0013bcf0.c |
 | 2495 | 0x143fe0 | FUN_00143fe0 | 400 | rest | calls1,fpu | 00142270 | matched | src/fun_00143fe0.c |
-| 2496 | 0x144170 | FUN_00144170 | 400 | rest | calls1,fpu | 0018a010 | todo |  |
+| 2496 | 0x144170 | FUN_00144170 | 400 | rest | calls1,fpu | 0018a010 | matched | src/fun_00144170.c |
 | 2497 | 0x147760 | FUN_00147760 | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | todo |  |
 | 2498 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | todo |  |
 | 2499 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
