@@ -2542,7 +2542,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2530 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159790.c |
 | 2531 | 0x15cf70 | FUN_0015cf70 | 416 | rest | calls9,fpu | 00155ca0 0015cbe0 0015d110 0019f2d0 0019f2e0 0019f2f0 0019f4 | matched | src/fun_0015cf70.c |
 | 2532 | 0x17fed0 | FUN_0017fed0 | 416 | rest | calls7 | 0018a010 0018ade0 side_setH12 0018ae50 0018aea0 0018d800 003 | matched | src/fun_0017fed0.c |
-| 2533 | 0x186ba0 | FUN_00186ba0 | 416 | rest | calls9 | 00149df0 001681e0 0016abf0 00181ac0 00185fb0 00186e70 00189f | todo |  |
+| 2533 | 0x186ba0 | FUN_00186ba0 | 416 | rest | calls9 | 00149df0 001681e0 0016abf0 00181ac0 00185fb0 00186e70 00189f | matched | src/fun_00186ba0.c |
 | 2534 | 0x1897f0 | FUN_001897f0 | 416 | rest | calls2,rodata1 | array_setS16 001899a0 | todo |  |
 | 2535 | 0x18f5f0 | FUN_0018f5f0 | 416 | rest | calls6 | 0018f460 00197ff0 003036a0 003036d0 003221b0 0032c8b0 | todo |  |
 | 2536 | 0x1a2f50 | FUN_001a2f50 | 416 | rest | calls1 | 0011da08 | todo |  |

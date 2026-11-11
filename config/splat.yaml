@@ -1092,7 +1092,7 @@ segments:
       - [0x86AB0, c, fun_001869b0]   # game
       - [0x86B90, c, fun_00186a90]   # game
       - [0x86C00, c, fun_00186b00]   # game
-      - [0x86CA0, asm, game_186ba0]   # game
+      - [0x86CA0, c, fun_00186ba0]   # game
       - [0x86E40, c, fun_00186d40]   # game
       - [0x86F10, c, fun_00186e10]   # game
       - [0x86F70, c, fun_00186e70]   # game
