@@ -1014,6 +1014,7 @@ segments:
       - [0x7F960, asm, game_17f860]   # game
       - [0x7FB60, c, fun_0017fa60]   # game
       - [0x7FCA0, asm, game_17fba0]   # game
+      - [0x7FD20, c, fun_0017fc20]   # game
       - [0x7FED0, c, fun_0017fdd0]   # game
       - [0x7FF30, c, fun_0017fe30]   # game
       - [0x7FFD0, c, fun_0017fed0]   # game
