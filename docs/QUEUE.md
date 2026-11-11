@@ -2562,7 +2562,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2550 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | matched | src/fun_001478f0.c |
 | 2551 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | parked | parked after batch 20261112-035500 / batch note: best 98.9%: retry tried static inline helper for the second table select: int-returning inline gives per-branch andi but merges the g_415d90 store (82.8%); void inline storing g_415d90 per branch with unsigned char param = 98.9% again (extra andi a0,a3,0xff param copy, then masks on a0); unsigned char t + void inline 83.3% (regalloc a0/a2 swap in first part). Untried: macro instead of inline, int param with (unsigned char) cast inside, g_9cb269 into a local |
 | 2552 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | matched | src/fun_00150cc0.c |
-| 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | todo |  |
+| 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | matched | src/fun_00152930.c |
 | 2554 | 0x167c40 | FUN_00167c40 | 432 | rest | calls2,fpu | math_fabsf 0018a010 | todo |  |
 | 2555 | 0x16f800 | FUN_0016f800 | 432 | rest | calls6 | 00141b90 0016b500 0017ec50 00189760 00189e50 0031f460 | todo |  |
 | 2556 | 0x1775a0 | FUN_001775a0 | 432 | rest | calls2 | 00198390 001985d0 | todo |  |

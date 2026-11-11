@@ -463,7 +463,7 @@ segments:
       - [0x528B0, c, fun_001527b0]   # game
       - [0x52910, c, fun_00152810]   # game
       - [0x52940, c, fun_00152840]   # game
-      - [0x52A30, asm, game_152930]   # game
+      - [0x52A30, c, fun_00152930]   # game
       - [0x52BE0, c, fun_00152ae0]   # game
       - [0x52C10, asm, game_152b10]   # game
       - [0x52D60, c, fun_00152c60]   # game
