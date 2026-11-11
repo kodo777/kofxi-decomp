@@ -2528,7 +2528,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | matched | src/fun_002fea80.c |
 | 2517 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | parked | parked after batch 20261111-225500 / batch note: best 79.8%: layout matches (early return on a!=2, switch -1/0/-2/default returning, case-0 body after switch); only delay-slot scheduling differs: target puts move a1 in jal slot and addiu a2 before jal for (0,0,fn) calls, ours the reverse. Tried int-cast addrs, null cast, if-chain, body in case |
 | 2518 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | matched | src/fun_00300bb0.c |
-| 2519 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | todo |  |
+| 2519 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | matched | src/fun_00320d60.c |
 | 2520 | 0x32bbd0 | FUN_0032bbd0 | 400 | rest | calls2,fpu | 0019f230 0032aa30 | todo |  |
 | 2521 | 0x348960 | FUN_00348960 | 400 | rest | calls4,rodata2 | 0014e3f0 001a3420 00342a40 00343580 | todo |  |
 | 2522 | 0x348bb0 | FUN_00348bb0 | 400 | rest | calls6,rodata24 | 0020a460 0020e310 0020e4c0 0020e790 0020e800 0020e910 | todo |  |

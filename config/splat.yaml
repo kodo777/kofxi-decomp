@@ -2088,6 +2088,8 @@ segments:
       - [0x2209A0, c, fun_003208a0]   # game
       - [0x2209D0, c, fun_003208d0]   # game
       - [0x220A00, asm, game_320900]   # game
+      - [0x220E60, c, fun_00320d60]   # game
+      - [0x220FF0, asm, game_320ef0]   # game
       - [0x2212F0, c, fun_003211f0]   # game
       - [0x2213A0, asm, game_3212a0]   # game
       - [0x221510, c, fun_00321410]   # game
