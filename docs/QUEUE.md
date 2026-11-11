@@ -2525,7 +2525,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2513 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261111-225500 / batch note: best 76.2%: bitfield version (a=1; b=7; q=0; h.lo=8; h.m=0; g_9be4b1.hi=1) matches in size; target hoists -0xff1 mask/sll into t0/t1 early and puts sq later; scheduling/regalloc differs. Tried stmt order of sq, union vs separate g_9be4b1, local z for m |
 | 2514 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | matched | src/fun_00204fa0.c |
 | 2515 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | matched | src/fun_0020d430.c |
-| 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | todo |  |
+| 2516 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | matched | src/fun_002fea80.c |
 | 2517 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | todo |  |
 | 2518 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | todo |  |
 | 2519 | 0x320d60 | FUN_00320d60 | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | todo |  |

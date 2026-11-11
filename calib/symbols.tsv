@@ -1362,6 +1362,8 @@
 0x39A160	g_39a160	-
 0x399C80	s_399c80	-
 0x4030e0	s_4030e0	-
+0x403110	s_403110	-
+0x403130	s_403130	-
 0x4031a0	s_4031a0	-
 0x336e10	practice_resetOpts	likely
 0x33a390	practice_optsChanged	likely
