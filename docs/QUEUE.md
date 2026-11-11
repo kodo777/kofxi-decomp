@@ -2512,7 +2512,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2500 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 heap_allocFirstFit64 003225e0 0032c890 003 | parked | parked after batch 20261111-225500 / batch note: best ~92%: 24-bit offset field kept as 64-bit dsrl32 result in target (addu s2,a0 directly), ours adds dsll32/dsra32 sext + s1/s2 swap (base/e regs) and a4 vs t0 for 5th arg; tried bitfields, ull/long long/int off, int base |
 | 2501 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 0018da90 00305010 | matched | src/fun_00157660.c |
 | 2502 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 0018da90 00305010 | matched | src/fun_001577f0.c |
-| 2503 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | failed | best 74.2%: CW folds k=0 index and the null check on &flags; target keeps 'sll a1,2/addu sp' index and a0!=NULL check around zero-loop (inlined helper?), reg alloc for pointers differs. Tried {0} init, explicit z-loop, k index |
+| 2503 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | parked | parked after batch 20261111-225500 / batch note: best 74.2%: CW folds k=0 index and the null check on &flags; target keeps 'sll a1,2/addu sp' index and a0!=NULL check around zero-loop (inlined helper?), reg alloc for pointers differs. Tried {0} init, explicit z-loop, k index |
 | 2504 | 0x16aa50 | FUN_0016aa50 | 400 | rest | calls3,fpu | 00155ca0 00178990 00312b40 | todo |  |
 | 2505 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
 | 2506 | 0x178730 | FUN_00178730 | 400 | rest | calls2,fpu | 0031a9d0 0031d590 | todo |  |
