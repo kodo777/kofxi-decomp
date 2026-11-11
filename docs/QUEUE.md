@@ -2548,7 +2548,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2536 | 0x1a2f50 | FUN_001a2f50 | 416 | rest | calls1 | 0011da08 | matched | src/fun_001a2f50.c |
 | 2537 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a40d0.c |
 | 2538 | 0x1a4f20 | FUN_001a4f20 | 416 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4f20.c |
-| 2539 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | failed | best ~85% (unmeasured): loop1 target keeps q (s1) and r=q+3 (s3) separate with 8 saved regs, we fold into one induction pointer (7 regs); loop2 call arg a1 scheduled before jal, reg alloc differs. Tried pointer-increment loops, r temp before/after first call, decl order. |
+| 2539 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | parked | parked after batch 20261112-035500 / batch note: best ~85% (unmeasured): loop1 target keeps q (s1) and r=q+3 (s3) separate with 8 saved regs, we fold into one induction pointer (7 regs); loop2 call arg a1 scheduled before jal, reg alloc differs. Tried pointer-increment loops, r temp before/after first call, decl order. |
 | 2540 | 0x2ff230 | FUN_002ff230 | 416 | rest | calls5 | 0011ed18 0011ee38 002099d0 002fe0d0 002fe270 | todo |  |
 | 2541 | 0x328f50 | FUN_00328f50 | 416 | rest | calls12 | 0014bc30 scene_change 0018e750 0018f420 0018f460 0018f4b0 00 | todo |  |
 | 2542 | 0x340e10 | FUN_00340e10 | 416 | rest | calls8 | 00301600 00301ae0 00302ae0 00302e50 00302ea0 0032fd40 003417 | todo |  |
