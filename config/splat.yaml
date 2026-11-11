@@ -1602,7 +1602,7 @@ segments:
       - [0xA2E00, c, fun_001a2d00]   # game
       - [0xA2F20, c, fun_001a2e20]   # game
       - [0xA2F80, c, fun_001a2e80]   # game
-      - [0xA3050, asm, game_1a2f50]   # game
+      - [0xA3050, c, fun_001a2f50]   # game
       - [0xA31F0, c, fun_001a30f0]   # game
       - [0xA3230, asm, game_1a3130]   # game
       - [0xA3280, c, fun_001a3180]   # game

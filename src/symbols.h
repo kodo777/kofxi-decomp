@@ -823,3 +823,4 @@ extern void (*g_tbl_363b40[])(int, int); /* 0x363B40 */
 extern SceneFn g_tbl_363bc0[];           /* 0x363BC0 */
 extern unsigned short g_9bb838; /* 0x9BB838 */
 extern char g_35e990[];         /* 0x35E990 */
+extern unsigned char g_9bea00[]; /* 0x9BEA00, 4-byte stride */
