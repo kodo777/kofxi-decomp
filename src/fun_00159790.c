@@ -1,0 +1,78 @@
+#include "symbols.h"
+
+typedef struct Obj {
+    short x;
+    short y;
+    char pad0[0x8c - 4];
+    unsigned char flags;
+    char pad1[0xdc - 0x8d];
+    int st;
+    char pad2[0xf2 - 0xe0];
+    unsigned short f2;
+    char pad3[0x268 - 0xf4];
+    int sub;
+    char pad4[0x5e0 - 0x26c];
+    short s5e0;
+    char pad5[0x5e8 - 0x5e2];
+    int w5e8;
+} Obj;
+
+typedef struct Par {
+    char pad[0x10];
+    Obj *obj;
+} Par;
+
+extern int FUN_001563d0(Obj *, short *, short *);
+extern Par *FUN_00164aa0(Par *, int, void *, int, int, int);
+extern void FUN_0015ef60(int, int *);
+extern void FUN_0015c820(Par *, int, int);
+extern void FUN_0015c600();
+
+/* FUN_00159790 0x159790, 416 bytes */
+Par *FUN_00159790(int k, Par *par, short *p)
+{
+    unsigned char t;
+    int s4;
+    int s3;
+    Obj *s2;
+    short x;
+    short y;
+
+    if (g_92f364 & 1) {
+    s2 = par->obj;
+    s4 = p[0];
+    x = s4;
+    s3 = p[4];
+    y = s3;
+    if (!FUN_001563d0(s2, &x, &y)) return 0;
+    par = FUN_00164aa0(par, 0, FUN_0015c600, 0, 0, 0);
+    if (par) {
+        Obj *q = par->obj;
+        unsigned char kind = k;
+        switch (kind) {
+        case 31: case 32: case 33:
+            t = kind - 5;
+            break;
+        case 34: case 35: case 36:
+            t = kind - 8;
+            break;
+        case 37: case 38:
+            t = kind + 4;
+            break;
+        }
+        FUN_0015ef60(t, &q->sub);
+        q->st = s2->st & 0x3f;
+        q->st = q->st | 0x10000;
+        q->w5e8 = (int)g_35e990;
+        q->flags &= 0xfd;
+        q->flags |= s2->flags & 2;
+        q->x = x;
+        q->y = y;
+        q->f2 = 0xffff;
+        q->s5e0 = 0;
+    }
+    FUN_0015c820(par, s4, s3);
+    return par;
+    }
+    return 0;
+}
