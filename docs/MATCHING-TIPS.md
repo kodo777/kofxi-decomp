@@ -51,6 +51,7 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - Data that sits inside code (found: `lld`, `sc`, `scd`, `swc2`, `ldc1` junk) cannot be assembled from disassembly; `scripts/fix_asm.py` turns those lines into `.word`.
 - splat's `rodata` type can change sizes (string alignment/padding); keep unknown data as `data` until the layout is known.
 - A C object's `.rodata` (jump tables) must land at the original address: split the read-only region around it (`rodatabin` pieces before and after, the C file contributes `[.. , .rodata, name]`). The link orders groups as `.text`, `.data`, `.rodata` here (splat `section_order`).
+- CW emits every rodata object (each jump table, each `const` scalar or array) as its own `.rodata` section aligned to 16; `__attribute__((aligned(8)))` does not lower it. So a unit cannot own data that directly follows a jump table whose size is not a multiple of 16 (FUN_00148e90: 24-byte table, string at +0x18 lands at +0x20). Such rows need infra support, not C levers.
 - mwccgap-built or plain CW objects link next to GNU o64 objects with `ld -m elf32ltsmip --no-check-sections`.
 
 ## Scene init functions (11 matched with the queue loop, 2026-10-29)
