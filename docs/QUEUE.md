@@ -2559,7 +2559,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2547 | 0x3571f0 | FUN_003571f0 | 416 | rest | calls3 | obj_dispatchFlagHandlers 0018a040 00354160 | matched | src/fun_003571f0.c |
 | 2548 | 0x13e9a0 | FUN_0013e9a0 | 432 | rest | calls1 | 0018a010 | matched | src/fun_0013e9a0.c |
 | 2549 | 0x13ef70 | FUN_0013ef70 | 432 | rest | calls2,rodata1 | 0018a010 0018a210 | matched | src/fun_0013ef70.c |
-| 2550 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | todo |  |
+| 2550 | 0x1478f0 | FUN_001478f0 | 432 | rest | calls2,fpu | 00142520 rand_unitFloat | matched | src/fun_001478f0.c |
 | 2551 | 0x14c130 | FUN_0014c130 | 432 | rest | calls2 | 001ba088 001bbb70 | todo |  |
 | 2552 | 0x150cc0 | FUN_00150cc0 | 432 | rest | calls8,rodata5 | 00151110 00151820 00152b10 00152c60 00152cc0 00152e00 001541 | todo |  |
 | 2553 | 0x152930 | FUN_00152930 | 432 | rest | calls1,fpu | math_fabsf | todo |  |
