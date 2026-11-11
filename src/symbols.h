@@ -16,8 +16,8 @@ extern unsigned short g_prevSceneId;  /* 0x9BDAA8 */
 extern unsigned char  g_415cc0;       /* 0x415CC0 */
 extern short g_415cc8;                /* 0x415CC8 */
 extern short g_415cca;                /* 0x415CCA */
-extern short g_415ccc;                /* 0x415CCC */
-extern short g_415cce;                /* 0x415CCE */
+extern unsigned short g_415ccc;               /* 0x415CCC */
+extern unsigned short g_415cce;               /* 0x415CCE */
 extern char  g_415cd0;                /* 0x415CD0 */
 extern unsigned char  g_415d40;     /* 0x415D40 */
 extern unsigned char  g_415d41;       /* 0x415D41 */
