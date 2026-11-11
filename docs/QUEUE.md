@@ -2473,7 +2473,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2461 | 0x16b760 | FUN_0016b760 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016b760.c |
 | 2462 | 0x16e350 | FUN_0016e350 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016e350.c |
 | 2463 | 0x16e840 | FUN_0016e840 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016e840.c |
-| 2464 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2464 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016ed30.c |
 | 2465 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | todo |  |
 | 2466 | 0x17d950 | FUN_0017d950 | 368 | rest | calls1 | scene_change | todo |  |
 | 2467 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | todo |  |
