@@ -2516,7 +2516,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2504 | 0x16aa50 | FUN_0016aa50 | 400 | rest | calls3,fpu | 00155ca0 00178990 00312b40 | parked | parked after batch 20261111-225500 / batch note: best 93.7%: 388 bytes same size; only store scheduling differs (const sw 0x41800000 placed earlier, v[2] x/y swc1 swapped). tried struct locals px/py, float temps fx/fy, volatile w/h/id in Box (needed to stop CSE), reordering v[2] stores |
 | 2505 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 00189e50 | matched | src/fun_0016e1c0.c |
 | 2506 | 0x178730 | FUN_00178730 | 400 | rest | calls2,fpu | 0031a9d0 0031d590 | matched | src/fun_00178730.c |
-| 2507 | 0x17e540 | FUN_0017e540 | 400 | rest | calls3 | 00171ab0 00171b30 0017d830 | todo |  |
+| 2507 | 0x17e540 | FUN_0017e540 | 400 | rest | calls3 | 00171ab0 00171b30 0017d830 | matched | src/fun_0017e540.c |
 | 2508 | 0x182840 | FUN_00182840 | 400 | rest | calls5 | 00141a70 0017e980 00182330 00189e50 0018b5a0 | todo |  |
 | 2509 | 0x186e70 | FUN_00186e70 | 400 | rest | calls6 | 0014a8f0 counters_clear 00187000 00187030 001879a0 0018b4f0 | todo |  |
 | 2510 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | todo |  |
