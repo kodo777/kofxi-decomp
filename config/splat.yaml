@@ -2662,7 +2662,7 @@ segments:
       - [0x255B20, c, fun_00355a20]   # game
       - [0x255C40, c, fun_00355b40]   # game
       - [0x255D40, c, fun_00355c40]   # game
-      - [0x255E50, asm, game_355d50]   # game
+      - [0x255E50, c, fun_00355d50]   # game
       - [0x255FD0, c, fun_00355ed0]   # game
       - [0x256100, asm, game_356000]   # game
       - [0x256900, c, fun_00356800]   # game
