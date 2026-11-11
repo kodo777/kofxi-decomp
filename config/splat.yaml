@@ -768,6 +768,7 @@ segments:
       - [0x6E180, c, fun_0016e080]   # game
       - [0x6E220, c, fun_0016e120]   # game
       - [0x6E2C0, asm, game_16e1c0]   # game
+      - [0x6E450, c, fun_0016e350]   # game
       - [0x6E5C0, c, fun_0016e4c0]   # game
       - [0x6E650, asm, game_16e550]   # game
       - [0x6E810, c, fun_0016e710]   # game
