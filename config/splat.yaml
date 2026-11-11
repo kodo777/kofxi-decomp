@@ -714,7 +714,7 @@ segments:
       - [0x6ACE0, c, fun_0016abe0]   # game
       - [0x6ACF0, asm, game_16abf0]   # game
       - [0x6B800, c, fun_0016b700]   # game
-      - [0x6B860, asm, game_16b760]   # game
+      - [0x6B860, c, fun_0016b760]   # game
       - [0x6B9D0, c, fun_0016b8d0]   # game
       - [0x6BA70, c, fun_0016b970]   # game
       - [0x6BB10, c, fun_0016ba10]   # game

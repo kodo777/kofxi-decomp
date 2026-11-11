@@ -2470,7 +2470,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2458 | 0x166eb0 | FUN_00166eb0 | 368 | rest | calls1 | 00171b30 | parked | parked after batch 20261111-175841 / batch note: best ~90%: sp tables copied by 2x lh/sh loop (8 iters) in target; struct copy gives lq/sq, short-array loops get unrolled, pair-struct with casts nearly matches but base regs/andi differ; call arg order a2?2:1 ok |
 | 2459 | 0x1690a0 | FUN_001690a0 | 368 | rest | calls7 | 00168420 001684e0 00168ce0 0016a000 00171ab0 001886c0 0018cc | matched | src/fun_001690a0.c |
 | 2460 | 0x1696e0 | FUN_001696e0 | 368 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_001696e0.c |
-| 2461 | 0x16b760 | FUN_0016b760 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
+| 2461 | 0x16b760 | FUN_0016b760 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016b760.c |
 | 2462 | 0x16e350 | FUN_0016e350 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
 | 2463 | 0x16e840 | FUN_0016e840 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
 | 2464 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 00189e50 0031f460 | todo |  |
