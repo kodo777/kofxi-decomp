@@ -2500,7 +2500,7 @@ segments:
       - [0x247FA0, c, fun_00347ea0]   # game
       - [0x2480B0, c, fun_00347fb0]   # game
       - [0x248120, c, fun_00348020]   # game
-      - [0x2481E0, asm, game_3480e0]   # game
+      - [0x2481E0, c, fun_003480e0]   # game
       - [0x248350, c, fun_00348250]   # game
       - [0x248440, c, fun_00348340]   # game
       - [0x2484B0, asm, game_3483b0]   # game
