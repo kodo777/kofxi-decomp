@@ -2521,7 +2521,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2509 | 0x186e70 | FUN_00186e70 | 400 | rest | calls6 | 0014a8f0 counters_clear 00187000 00187030 001879a0 0018b4f0 | matched | src/fun_00186e70.c |
 | 2510 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | failed | best 99.1%: only register allocation differs (ours side=s0,sp=s1,p=s2; target side=s2,sp=s1,p=s0). Tried local declaration order permutations, for(j=0,p=row) init, hoisting p; permuter candidate |
 | 2511 | 0x193ac0 | FUN_00193ac0 | 400 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00193ac0.c |
-| 2512 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | todo |  |
+| 2512 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | matched | src/fun_00194950.c |
 | 2513 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | todo |  |
 | 2514 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | todo |  |
 | 2515 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | todo |  |
