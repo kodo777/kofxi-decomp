@@ -1,0 +1,71 @@
+#include "symbols.h"
+
+extern char *FUN_0018a010(int p);
+extern short FUN_0018a210(int p);
+
+/* FUN_0013ef70 0x13EF70, 432 bytes */
+int FUN_0013ef70(int kind, char *b)
+{
+    char *o;
+    int x;
+    int y;
+
+    o = FUN_0018a010(*(int *)(b + 220));
+    if (o == 0) {
+        return 0;
+    }
+    x = FUN_0018a210(*(int *)(b + 220));
+    y = FUN_0018a210(*(int *)(o + 220));
+    switch (kind) {
+    case 0:
+        if (y < x) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 1:
+        if (x < y) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 2:
+        if (x < 84) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 3:
+        if (x < 56) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 4:
+        if (x < 28) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 5:
+        if (x >= 84) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 6:
+        if (x >= 56) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    case 7:
+        if (x >= 28) {
+            *(unsigned short *)(b + 564) |= 8;
+            return 0;
+        }
+        break;
+    }
+    *(unsigned short *)(b + 564) &= ~8;
+    return 1;
+}
