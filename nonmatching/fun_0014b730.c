@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.4%: regalloc only (b/c/i/fl saved-reg order s2/s0/s1 swapped, daddiu s3 vs addiu); tried int/u8/u16/long param+local types, local decl order */
+/* NON-MATCHING best attempt: best 96.4%: regalloc. Retry 2 (96.1%, build/scratch/fun_0014b730_attempt3.c) fixed branch 2 + daddiu 48: param 'unsigned short a; a &= 0x3f' (coalesces a/n in s3), reuse param c for index (c=(u16)a; later c=v, with id=g_35e180[c] local), fl=u8 copy of c. Left: target masks andi 0xffff then 0x3f (ours single andi), and c/fl get s1/s0 instead of s0/s1. Try int a with u8 local copy, fl decl order, c as u8/u16 param */
 #include "symbols.h"
 
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
@@ -11,29 +11,31 @@ extern int FUN_0014acb0(int, char *);
 extern int FUN_0014ad20(int, char *);
 
 /* FUN_0014b730 0x14B730, 368 bytes */
-int FUN_0014b730(long a, int b, int c)
+#define n a
+int FUN_0014b730(unsigned short a, int b, int c)
 {
-    int i;
-    unsigned char v;
     unsigned char fl;
-    a = (unsigned short)a;
+    unsigned char v;
+    unsigned short id;
     a &= 0x3f;
-    if (a >= 48) {
-        FUN_001284a8(s_3dce00, a);
-        a = 48;
+    if (n >= 48) {
+        FUN_001284a8(s_3dce00, n);
+        n = 48;
     }
     fl = c;
     if (fl != 0) return 1;
-    i = (unsigned short)a;
-    if (g_35e180[i] == 0xffff) return 1;
+    c = (unsigned short)n;
+    if (g_35e180[c] == 0xffff) return 1;
     v = (unsigned char)b >= 3;
     if (g_415d08 == 0) {
-        FUN_0014acb0(g_35e180[i], g_47b2c0 + v * 0x46000);
-        FUN_001284a8(s_3dce20, fl, i, g_392090[i]);
+        FUN_0014acb0(g_35e180[c], g_47b2c0 + v * 0x46000);
+        FUN_001284a8(s_3dce20, fl, c, g_392090[c]);
         return 0;
     }
-    if (FUN_0014ad20(g_35e180[i], g_47b2c0 + v * 0x46000) == 0) return 0;
-    (&g_415d40)[v] = a;
+    id = g_35e180[c];
+    c = v;
+    if (FUN_0014ad20(id, g_47b2c0 + c * 0x46000) == 0) return 0;
+    (&g_415d40)[c] = n;
     FUN_001284a8(s_3dce38);
     return 1;
 }
