@@ -843,3 +843,6 @@ extern char s_3d57e0[];
 extern char s_3d5830[];
 extern char s_3d5880[];
 extern int (*g_scriptOpTable[])(unsigned short *, void *, void *);  /* 0x3D1720 */
+extern char g_3d3830[];                /* 0x3D3830, stride 12 */
+extern unsigned char g_3d3e98[];       /* 0x3D3E98 */
+extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
