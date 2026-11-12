@@ -2582,7 +2582,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2570 | 0x357420 | FUN_00357420 | 432 | rest | calls1 | 0018a040 | parked | parked after batch 20261112-190228 / batch note: best 98.5%: only register choice of the 0x248 index temps differs (g_sides+3 base in v1 vs a0; target computes xori before me chain); retry also tried direct g_sides[i].field indexing (worse, CSE lost) and side/other int locals (identical to saved) |
 | 2571 | 0x13eb50 | FUN_0013eb50 | 448 | rest | calls1,rodata1 | 0018a010 | matched | src/fun_0013eb50.c |
 | 2572 | 0x13f6e0 | FUN_0013f6e0 | 448 | rest | calls3,rodata1 | 0013d4c0 0013d510 0013f600 | matched | src/fun_0013f6e0.c |
-| 2573 | 0x140580 | FUN_00140580 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
+| 2573 | 0x140580 | FUN_00140580 | 448 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_00140580.c |
 | 2574 | 0x1408f0 | FUN_001408f0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
 | 2575 | 0x147220 | FUN_00147220 | 448 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
 | 2576 | 0x159190 | FUN_00159190 | 448 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |

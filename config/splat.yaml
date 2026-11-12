@@ -186,6 +186,7 @@ segments:
       - [0x3FAB0, c, fun_0013f9b0]   # game
       - [0x3FB60, c, fun_0013fa60]   # game
       - [0x3FBF0, asm, game_13faf0]   # game
+      - [0x40680, c, fun_00140580]   # game
       - [0x40840, c, fun_00140740]   # game
       - [0x40850, c, fun_00140750]   # game
       - [0x409F0, asm, game_1408f0]   # game
