@@ -95,6 +95,7 @@ extern int            g_1dde7c8;
 extern int            g_1dde7d0;
 extern int            g_1dde7e0;
 extern unsigned char  g_1dde810;
+extern float          g_1dfbf28;
 
 extern unsigned char  g_9bdab8[];     /* 0x9BDAB8, per-slot bytes */
 extern unsigned char  g_9bdb00;       /* 0x9BDB00, per-slot bit mask */
