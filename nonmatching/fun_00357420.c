@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.5%: only register choice of the 0x248 index temps differs (g_sides+3 base in v1 vs a0, me/o chains); tried me/o order, inline vs hoisted b03 load, member index assoc */
+/* NON-MATCHING best attempt: best 98.5%: only register choice of the 0x248 index temps differs (g_sides+3 base in v1 vs a0; target computes xori before me chain); retry also tried direct g_sides[i].field indexing (worse, CSE lost) and side/other int locals (identical to saved) */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -21,9 +21,11 @@ int FUN_00357420(void)
             return 1;
         }
         {
-            int me = g_9e9720 * 0x248;
-            int o = (g_9e9720 ^ 1) * 0x248;
-            int m =*((unsigned char *)&g_sides[0].b03 + o);
+            int side = g_9e9720;
+            int other = side ^ 1;
+            int me = side * 0x248;
+            int o = other * 0x248;
+            int m = *((unsigned char *)&g_sides[0].b03 + o);
             if (*((unsigned char *)&g_sides[0].b07 + me) == 0) {
                 *(short *)((m << 5) + ((char *)&g_sides[0].member[0].s08 + o)) = 0x59;
             }
