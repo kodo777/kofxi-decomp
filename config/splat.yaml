@@ -1033,7 +1033,7 @@ segments:
       - [0x807C0, c, fun_001806c0]   # game
       - [0x80840, asm, game_180740]   # game
       - [0x80CA0, c, fun_00180ba0]   # game
-      - [0x80D40, asm, game_180c40]   # game
+      - [0x80D40, c, fun_00180c40]   # game
       - [0x80F00, c, fun_00180e00]   # game
       - [0x80F60, asm, game_180e60]   # game
       - [0x81B20, c, fun_00181a20]   # game
