@@ -1144,7 +1144,7 @@ segments:
       - [0x88A30, c, fun_00188930]   # game
       - [0x88B00, asm, game_188a00]   # game
       - [0x88DE0, c, fun_00188ce0]   # game
-      - [0x88E60, asm, game_188d60]   # game
+      - [0x88E60, c, fun_00188d60]   # game
       - [0x89040, c, fun_00188f40]   # game
       - [0x89090, c, fun_00188f90]   # game
       - [0x89100, c, fun_00189000]   # game
