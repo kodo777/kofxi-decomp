@@ -2627,7 +2627,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2615 | 0x1779c0 | FUN_001779c0 | 480 | rest | calls5 | 001769b0 00177ba0 00177cc0 00177e30 00178040 | matched | src/fun_001779c0.c |
 | 2616 | 0x188d60 | FUN_00188d60 | 480 | rest | calls6 | 00171ab0 00171b30 00188f40 00188f90 0018b570 0018bc20 | matched | src/fun_00188d60.c |
 | 2617 | 0x197440 | FUN_00197440 | 480 | rest | calls3,fpu | math_fabsf 00196ae0 00197620 | parked | parked after batch 20261112-231500 / batch note: best 95.7% (saved); retry opus 3 attempts: saved file now rebuilds at 87.3%; i,k,j,l order 87%; g_9bd140 store first 80.6%; da/db locals for a->fdc/b->fdc with i,k,j,l order 94.1% (gets dc loads+andi/srl i first right, still k/j s1/s2 swapped and andi 0x30 scheduling) |
-| 2618 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 sides_getB06Mask 0018a490 0019eaf0 0019ec00 0019ecc | todo | retry: best 99.9%: same size, 3 branch-target diffs only (case 1 beq goes to dead li/b block instead of end; 2nd switch's g_9bda08==7 bne target). for-loop for bit scan, switch cases ordered 0,1,2; else-form v=6/v=1 in 1st block, v=1;if(7)v=6 in 2nd. not matched |
+| 2618 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 sides_getB06Mask 0018a490 0019eaf0 0019ec00 0019ecc | matched | src/fun_0019d250.c |
 | 2619 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | todo |  |
 | 2620 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | todo |  |
 | 2621 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp 001229d8 00122f78 0019b800 0019b8c0 00342e50 | todo |  |

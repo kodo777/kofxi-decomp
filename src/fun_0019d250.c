@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: same size, 3 branch-target diffs only (case 1 beq goes to dead li/b block instead of end; 2nd switch's g_9bda08==7 bne target). for-loop for bit scan, switch cases ordered 0,1,2; else-form v=6/v=1 in 1st block, v=1;if(7)v=6 in 2nd. not matched */
 #include "symbols.h"
 
 extern unsigned char FUN_0018a1c0(void);
@@ -41,18 +40,21 @@ int FUN_0019d250(void)
                 }
                 return v;
             case 1:
+                return 1;
             case 2:
                 return 1;
             }
         }
         switch (r) {
         case 0:
-            v = 1;
             if (g_9bda08 == 7) {
                 v = 6;
+            } else {
+                v = 1;
             }
             return v;
         case 1:
+            return 1;
         case 2:
             return 1;
         }
