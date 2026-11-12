@@ -2649,7 +2649,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2637 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | matched | src/fun_003536a0.c |
 | 2638 | 0x1449b0 | FUN_001449b0 | 512 | rest | calls3,fpu | 00143850 math_compareOp 003046e0 | parked | parked after batch 20261113-041500 / batch note: best 99.5%: only FP reg numbering in debug-box block (target w=f3,x=f5,h=f2; ours f0/f1 order); tried float locals x/y/fw/fh (worse 93-99%) |
 | 2639 | 0x157460 | FUN_00157460 | 512 | rest | calls1,fpu | math_fabsf | matched | src/fun_00157460.c |
-| 2640 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | failed | best 96.4%: extraction loop 'for j: c[j]=(col>>(j*8))&0xff' with unrolled recombine gives same size; remaining diff is loop-invariant hoisting (li v0,1 / &c[1..3] pointers hoisted in target) and lbu order in sub loop. Tried ptr locals (75%), return (signed char)int changed, flat extraction (87.5%) |
+| 2640 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | parked | parked after batch 20261113-041500 / batch note: best 96.4%: extraction loop 'for j: c[j]=(col>>(j*8))&0xff' with unrolled recombine gives same size; remaining diff is loop-invariant hoisting (li v0,1 / &c[1..3] pointers hoisted in target) and lbu order in sub loop. Tried ptr locals (75%), return (signed char)int changed, flat extraction (87.5%) |
 | 2641 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | 00168280 0018d700 | todo |  |
 | 2642 | 0x167800 | FUN_00167800 | 512 | rest | calls2 | 00167e00 0018cc20 | todo |  |
 | 2643 | 0x16b500 | FUN_0016b500 | 512 | rest | calls1,rodata1 | 0018b580 | todo |  |
