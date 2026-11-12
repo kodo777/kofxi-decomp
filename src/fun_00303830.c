@@ -1,0 +1,70 @@
+#include "symbols.h"
+
+extern int fptodp(float f);
+extern void FUN_0019f4e0(int a);
+extern void FUN_0019f500(void);
+extern void FUN_0019f4f0(void);
+extern void FUN_0019f290(int a);
+extern void FUN_0019f340(int a);
+extern void FUN_0019f370(int a);
+extern void FUN_00303d60(char *a, int b, int c, int d);
+extern void FUN_00304b30(float *a, int b, int c);
+extern void FUN_00303b20(char *a);
+extern void FUN_00303a30(float *p);
+
+/* FUN_00303830 0x303830, 512 bytes */
+void FUN_00303830(void)
+{
+    int i;
+    if (g_9bd9c8 & 2) {
+        FUN_0019f4e0(fptodp(*(float *)&g_9bd9c0));
+        FUN_0019f500();
+    }
+    for (i = 0; i < (unsigned short)g_1d11530; i++) {
+        char *p = *(char **)&g_1d11540[i];
+        if (p != 0) {
+            switch (*(unsigned char *)(p + 0x8b)) {
+            case 0:
+                if (*(int *)(p + 0x78) == 0) {
+                    FUN_0019f290(0);
+                } else {
+                    FUN_0019f290(0x2000);
+                }
+                FUN_0019f340(*(int *)(p + 4));
+                FUN_0019f370(*(short *)(p + 0x80));
+                FUN_00303d60(p + 8, 4, *(int *)(p + 0x7c), 0);
+                break;
+            case 1: {
+                float v[16];
+                v[0] = *(float *)(p + 8);
+                v[1] = *(float *)(p + 0xc);
+                v[2] = *(float *)(p + 0x10);
+                *(int *)&v[3] = *(int *)(p + 0x1c);
+                v[4] = *(float *)(p + 0x24);
+                v[5] = *(float *)(p + 0x28);
+                v[6] = *(float *)(p + 0x2c);
+                *(int *)&v[7] = *(int *)(p + 0x38);
+                v[8] = *(float *)(p + 0x40);
+                v[9] = *(float *)(p + 0x44);
+                v[10] = *(float *)(p + 0x48);
+                *(int *)&v[11] = *(int *)(p + 0x54);
+                v[12] = *(float *)(p + 0x5c);
+                v[13] = *(float *)(p + 0x60);
+                v[14] = *(float *)(p + 0x64);
+                *(int *)&v[15] = *(int *)(p + 0x70);
+                FUN_00304b30(v, 4, *(int *)(p + 0x7c));
+                break;
+            }
+            case 2:
+                FUN_00303a30((float *)p);
+                break;
+            case 3:
+                FUN_00303b20(p);
+                break;
+            }
+        }
+    }
+    if (g_9bd9c8 & 2) {
+        FUN_0019f4f0();
+    }
+}

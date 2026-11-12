@@ -2657,7 +2657,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2645 | 0x17f860 | FUN_0017f860 | 512 | rest | calls2 | 0017f730 00189fe0 | parked | parked after batch 20261113-041500 / batch note: best 95.8%: search loop compares emit bne mem,reg operand order reversed vs target; store branch address setup order (lui/addu of g_9bb864/868) differs. Tried int/ptr compares, pointer walk loop, store reorder, ternary for b (helped), n=g_9bb858 local (helped) |
 | 2646 | 0x18c2d0 | FUN_0018c2d0 | 512 | rest | calls7,fpu | 0018bc80 0018c120 0018c1f0 0018ded0 rand_unitFloat 0019fd20 | matched | src/fun_0018c2d0.c |
 | 2647 | 0x18ea60 | FUN_0018ea60 | 512 | rest | calls9 | 0018e7a0 0018ec60 001a3db0 heap_allocFirstFit64 001a4e80 003 | matched | src/fun_0018ea60.c |
-| 2648 | 0x303830 | FUN_00303830 | 512 | rest | calls11 | fptodp 0019f290 0019f340 0019f370 0019f4e0 0019f4f0 0019f500 | todo |  |
+| 2648 | 0x303830 | FUN_00303830 | 512 | rest | calls11 | fptodp 0019f290 0019f340 0019f370 0019f4e0 0019f4f0 0019f500 | matched | src/fun_00303830.c |
 | 2649 | 0x31e820 | FUN_0031e820 | 512 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2650 | 0x345020 | FUN_00345020 | 512 | rest | calls5 | 00129e28 0020d730 0020d950 00343460 003446d0 | todo |  |
 | 2651 | 0x345220 | FUN_00345220 | 512 | rest | calls6 | 00129e28 002099d0 0020d730 0020d950 003446d0 00345420 | todo |  |
