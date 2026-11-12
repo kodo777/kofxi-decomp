@@ -1,0 +1,52 @@
+#include "symbols.h"
+
+extern float math_fabsf(float f);
+
+/* FUN_00157460 0x157460, 512 bytes */
+int FUN_00157460(int unused, char *p)
+{
+    int i, j;
+    short d;
+    short *q;
+
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            if (g_sides[i].memberPtr[j] != 0) {
+                q = *(short **)((char *)g_sides[i].memberPtr[j] + 0x10);
+                q[0] = q[0] - g_9bdb40;
+                q[5] = q[0];
+            }
+        }
+    }
+    if (!(math_fabsf(*(short *)(p + 0x5ec)) < 8.0f)) {
+        d = 8.0f * (*(short *)(p + 0x5ec) / math_fabsf(*(short *)(p + 0x5ec)));
+        for (i = 0; i < 4; i++) {
+            for (j = 0; j < 3; j++) {
+                if (g_sides[i].memberPtr[j] != 0) {
+                    q = *(short **)((char *)g_sides[i].memberPtr[j] + 0x10);
+                    q[0] = q[0] - d;
+                    q[5] = q[0];
+                }
+            }
+        }
+        g_9bdb30 = -400;
+        g_9bdb32 = 400;
+        *(short *)(p + 0x5ec) = *(short *)(p + 0x5ec) - d;
+    } else {
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            if (g_sides[i].memberPtr[j] != 0) {
+                q = *(short **)((char *)g_sides[i].memberPtr[j] + 0x10);
+                q[0] = q[0] - *(short *)(p + 0x5ec);
+                q[5] = q[0];
+            }
+        }
+    }
+    g_9bdb40 = 0;
+    g_9bdb30 = -400;
+    g_9bdb32 = 400;
+    *(short *)(p + 0x5ec) = 0;
+    return 1;
+    }
+    return 0x80;
+}
