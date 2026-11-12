@@ -2646,7 +2646,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2634 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | failed | best 99.9%: only operand order of addu a0,a0,s6 (base + p[0]*12) differs; tried base+idx*12 orderings, struct E array index, &base cast (worse). header proto changed to unsigned short *d, caller cast in fun_0034b230 |
 | 2635 | 0x334c10 | FUN_00334c10 | 496 | rest | calls1 | 00302ae0 | parked | parked after batch 20261113-041500 / batch note: best 94.2%: target copies c (a2) into a callee-saved reg lazily per branch (s0 in zero branch, s1 elsewhere) and p in bnez delay slot; ours hoists both copies to prologue. Tried nested/early-return/local copy z per branch, all same or worse |
 | 2636 | 0x340680 | FUN_00340680 | 496 | rest | calls2 | 00302ae0 00341640 | parked | parked after batch 20261113-041500 / batch note: best 98.0%: only reg alloc/order of the final call's offset (target keeps idx*12 in a0, computes s0+a0 after lhu; ours folds s0+o first); tried hoisted base ptr, reassociation, temp, 2D array, all-inline call args (98.0), 12-byte struct array index (97.5, sra), direct global no local p (loses s0 hoist) |
-| 2637 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | todo |  |
+| 2637 | 0x3536a0 | FUN_003536a0 | 496 | rest | calls1,rodata1 | 00352210 | matched | src/fun_003536a0.c |
 | 2638 | 0x1449b0 | FUN_001449b0 | 512 | rest | calls3,fpu | 00143850 math_compareOp 003046e0 | todo |  |
 | 2639 | 0x157460 | FUN_00157460 | 512 | rest | calls1,fpu | math_fabsf | todo |  |
 | 2640 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | todo |  |
