@@ -582,8 +582,8 @@ extern short g_366428[]; /* 0x366428 */
 extern volatile unsigned char g_9cb280;    /* 0x9CB280 */
 extern unsigned char g_9cb281;    /* 0x9CB281 */
 extern unsigned char g_9cb282;    /* 0x9CB282 */
-extern unsigned char g_9cb283;    /* 0x9CB283 */
-extern unsigned char g_9cb284;    /* 0x9CB284 */
+extern signed char g_9cb283;    /* 0x9CB283 */
+extern signed char g_9cb284;    /* 0x9CB284 */
 extern unsigned char g_9cb285;    /* 0x9CB285 */
 extern unsigned short g_39a870; /* 0x39A870 */
 extern unsigned short g_39a872; /* 0x39A872 */

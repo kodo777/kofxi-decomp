@@ -2641,7 +2641,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2629 | 0x175ee0 | FUN_00175ee0 | 496 | rest | calls3,rodata11 | 00171cb0 debug_printfStub gfx_setFadeColors | parked | parked after batch 20261113-041500 / batch note: blocked, est. best 0.0% (never linked): C written (gfx_setFadeColors, stage-select style pad loop, 9-case switch) but the 36-byte jump table at 0x3dd6a0 forces a 16-aligned rodata range to 0x3dd6d0, swallowing string s_3dd6c8 used by FUN_001765d0 (undefined reference); see MATCHING-TIPS rodata/jump-table note (infra needed) |
 | 2630 | 0x1890f0 | FUN_001890f0 | 496 | rest | calls4 | 00168470 00171ab0 00171b30 001892e0 | matched | src/fun_001890f0.c |
 | 2631 | 0x18fcc0 | FUN_0018fcc0 | 496 | rest | calls1,fpu | 00304b30 | parked | parked after batch 20261113-041500 / batch note: best 47.7%: 8-vertex (x,y,z,color) quad built per-field from 6 separate stride-0x80 arrays at 0x9BC9C0..FC + table 0x364D00; ours 472 vs 488 bytes, early interleaved stores/idx (t/112) scheduling and reg alloc (a3 for i<<7) differ; tried struct-base ptr (worse), per-field externs, locals order, explicit t local |
-| 2632 | 0x1a1d50 | FUN_001a1d50 | 496 | rest | calls1 | 001004e8 | todo |  |
+| 2632 | 0x1a1d50 | FUN_001a1d50 | 496 | rest | calls1 | 001004e8 | matched | src/fun_001a1d50.c |
 | 2633 | 0x207f10 | FUN_00207f10 | 496 | rest | calls7 | 00102810 0010cee0 002076c0 00207cf0 0020c180 0020c440 003034 | todo |  |
 | 2634 | 0x20e500 | FUN_0020e500 | 496 | rest | calls1 | 0020e230 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
 | 2635 | 0x334c10 | FUN_00334c10 | 496 | rest | calls1 | 00302ae0 | todo |  |
