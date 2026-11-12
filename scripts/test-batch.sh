@@ -121,7 +121,7 @@ echo "$LAST_OUT" | grep -q 'permuter worker' && bad "pre-flight started a permut
 echo "$LAST_OUT" | grep -q 'pre-flight: requeued' && ok "interrupted item requeued" || bad "no requeue line"
 echo "$LAST_OUT" | grep -q 'pre-flight: committing bookkeeping' && ok "pre-flight committed its bookkeeping" || bad "no bookkeeping commit line"
 echo "$LAST_OUT" | grep -q 'working tree not clean' && bad "refused: working tree not clean" || ok "no clean-tree refusal"
-git log --format=%s | head -8 | grep -q 'pre-flight before batch' && ok "bookkeeping commit in git log" || bad "no bookkeeping commit"
+git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && ok "bookkeeping commit in git log" || bad "no bookkeeping commit"
 row_status=$(python3 -I - "$FAILED_ROW" <<'PY'
 import sys
 for l in open('docs/QUEUE.md'):
@@ -135,7 +135,7 @@ PY
 # the same with a leftover pre-flight did not produce: nothing is committed, the batch refuses (exit 3)
 run restartsrc 1 "none" 3 setup_restartsrc
 echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
-git log --format=%s | head -3 | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
+git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
 # overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls

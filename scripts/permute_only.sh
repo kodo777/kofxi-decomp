@@ -17,7 +17,13 @@ END=$(( $(date +%s) + SECS )); export PERMUTE_ONLY_END=$END   # permute_all.sh k
 say() { echo "$(date '+%F %T') permute-only: $*"; }
 mine() { local p; for p in $(pgrep -f "$WORKER"); do [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$PWD" ] && echo "$p"; done; }   # this checkout's worker only
 tree() { local c; for c in $(pgrep -P "$1"); do tree "$c"; done; echo "$1"; }
-stop_worker() { local p; for p in $(mine); do kill -TERM $(tree "$p") 2>/dev/null; done; }
+stop_worker() {   # TERM the worker tree, wait up to 10 s for it to exit, then KILL what is left
+  local p ps="" i; for p in $(mine); do ps="$ps $(tree "$p")"; done; [ -n "$ps" ] || return 0
+  kill -TERM $ps 2>/dev/null
+  alive() { local q; for q in $ps; do kill -0 "$q" 2>/dev/null && return 0; done; return 1; }
+  for i in $(seq 20); do alive || return 0; sleep 0.5; done
+  kill -KILL $ps 2>/dev/null; return 0
+}
 trap 'say "signal: stopping the worker"; stop_worker; exit 143' TERM INT
 if [ -n "$(mine)" ]; then
   say "worker already running; keeping it until $(date -d @"$END" '+%F %T')"
