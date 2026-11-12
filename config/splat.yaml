@@ -2095,7 +2095,7 @@ segments:
       - [0x21F710, c, fun_0031f610]   # game
       - [0x21F760, asm, game_31f660]   # game
       - [0x21FC40, c, fun_0031fb40]   # game
-      - [0x21FC80, asm, game_31fb80]   # game
+      - [0x21FC80, c, fun_0031fb80]   # game
       - [0x21FE50, c, fun_0031fd50]   # game
       - [0x21FF00, c, fun_0031fe00]   # game
       - [0x21FF50, c, fun_0031fe50]   # game
