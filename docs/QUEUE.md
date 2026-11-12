@@ -2594,7 +2594,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2582 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030adb0.c |
 | 2583 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | parked | parked after batch 20261112-190228 / batch note: best 99.9%: only slti at,v1 vs slti v1,v1 (compare temp reg) differs; target keeps a separate andi v1,a0 copy for the >=0x15 test. Tried: switch for 0x12-0x14 (cases ascending), int t, casts |
 | 2584 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
-| 2585 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | failed | best 99.4%: only a0/a1/a2 swap for st/k/const3 (target st=a0,k=a1; ours st=a2,k=a0). Tried switch case order 0/1,2,3, re-read p->214 for decrement, local decl order, register st |
+| 2585 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | parked | parked after batch 20261112-190228 / batch note: best 99.4%: only a0/a1/a2 swap for st/k/const3 (target st=a0,k=a1; ours st=a2,k=a0). Tried switch case order 0/1,2,3, re-read p->214 for decrement, local decl order, register st |
 | 2586 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | todo |  |
 | 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | todo |  |
 | 2588 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | todo |  |
