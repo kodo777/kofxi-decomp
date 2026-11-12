@@ -2622,7 +2622,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2610 | 0x130180 | FUN_00130180 | 480 | rest | calls12,fpu,rodata1 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00130180.c |
 | 2611 | 0x13c980 | FUN_0013c980 | 480 | rest | calls3,rodata3 | 0013e200 0013e280 0013e340 | matched | src/fun_0013c980.c |
 | 2612 | 0x147040 | FUN_00147040 | 480 | rest | calls3,fpu | 00142270 00143850 003046e0 | failed | best 99.0%: only reg alloc differs (target x in a0/e in v1/*q in v0; ours x a1, sign-ext temp a0, *q v1). Tried: add/sub arm order, v[] slot mapping, e copy var, y local for *q, x local loaded in both arms |
-| 2613 | 0x14b550 | FUN_0014b550 | 480 | rest | calls3,rodata4 | 001284a8 0014acb0 0014ad20 | todo |  |
+| 2613 | 0x14b550 | FUN_0014b550 | 480 | rest | calls3,rodata4 | 001284a8 0014acb0 0014ad20 | failed | best 92.1%: only final block (g_415d80/g_415d48/g_415d50 stores) differs in register allocation/scheduling (a0/a1/v1 swaps); id=param reuse, int n, (int)(long long)n sum, (unsigned int)old store matched rest. tried long long n, k temp, (long long)n add |
 | 2614 | 0x159a70 | FUN_00159a70 | 480 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | todo |  |
 | 2615 | 0x1779c0 | FUN_001779c0 | 480 | rest | calls5 | 001769b0 00177ba0 00177cc0 00177e30 00178040 | todo |  |
 | 2616 | 0x188d60 | FUN_00188d60 | 480 | rest | calls6 | 00171ab0 00171b30 00188f40 00188f90 0018b570 0018bc20 | todo |  |
