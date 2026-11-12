@@ -2331,6 +2331,8 @@ segments:
       - [0x2343D0, asm, game_3342d0]   # game
       - [0x234F00, c, fun_00334e00]   # game
       - [0x235060, asm, game_334f60]   # game
+      - [0x235350, c, fun_00335250]   # game
+      - [0x235520, asm, game_335420]   # game
       - [0x235CF0, c, fun_00335bf0]   # game
       - [0x235E40, asm, game_335d40]   # game
       - [0x2364A0, c, fun_003363a0]   # game
@@ -2781,13 +2783,15 @@ segments:
       - [0x2DF080, rodatabin, rodata11]
       - [0x2EFA80, .rodata, fun_0020a510]
       - [0x2EFAA0, rodatabin, rodata12]
+      - [0x304A30, .rodata, fun_00335250]
+      - [0x304A50, rodatabin, rodata13]
       - [0x304EC0, .rodata, fun_00339ff0]
-      - [0x304EF0, rodatabin, rodata13]
+      - [0x304EF0, rodatabin, rodata14]
       - [0x305230, .rodata, fun_00345f70]
-      - [0x305260, rodatabin, rodata14]
+      - [0x305260, rodatabin, rodata15]
       - [0x3052C0, .rodata, fun_00346f20]
       - [0x3052E0, .rodata, fun_00347010]
-      - [0x305300, rodatabin, rodata15]
+      - [0x305300, rodatabin, rodata16]
   - name: tail
     type: bin
     start: 0x305800
