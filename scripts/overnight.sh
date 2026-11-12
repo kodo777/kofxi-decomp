@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Unattended nightly driver: scripts/overnight.sh [N] (default 150)
 # Loops `scripts/batch.sh N`. On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
-# sleeps until 5 minutes after that time, and restarts. Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
+# sleeps until 5 minutes after that time, and restarts. If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
+# the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results). Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
 # Limits: MAX_RUNTIME seconds (default 36000 = 10 h) and MAX_RESTARTS (default 6). Log: logs/overnight-<stamp>.log.
 # Run it detached with `scripts/nightly.sh start [N]` (make nightly-start): unit kofxi-batch, --collect, explicit PATH, systemd-inhibit.
 #   watch: make nightly-follow | tail -f logs/overnight-*.log     stop: make nightly-stop     state: make nightly-status
@@ -53,7 +54,12 @@ while :; do
   wake=$(reset_epoch "$ilog")
   if [ -z "$wake" ]; then log "stopping: exit 7 but no 'resets ...' line in $ilog (not a usage limit?)"; break; fi
   now=$(date +%s)
-  if [ $((wake - START)) -gt "$MAX_RUNTIME" ]; then log "stopping: wake time $(date -d @"$wake" '+%F %T') is past the max runtime"; break; fi
+  if [ $((wake - START)) -gt "$MAX_RUNTIME" ]; then
+    left=$((START + MAX_RUNTIME - now)); [ -n "${PERMUTE_ONLY_MAX:-}" ] && [ "$left" -gt "$PERMUTE_ONLY_MAX" ] && left=$PERMUTE_ONLY_MAX   # PERMUTE_ONLY_MAX: test-batch.sh only
+    log "usage limit resets $(date -d @"$wake" '+%F %T'), past the runtime cap: permuter only (no Claude calls) for the remaining $((left / 60)) min"
+    if [ "$left" -gt 0 ]; then ( scripts/permute_only.sh "$left" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; fi
+    log "stopping: runtime cap reached (permuter-only time used)"; break
+  fi
   restarts=$((restarts + 1)); log "usage limit ($(grep -h -o -i 'resets[^·]*' "$ilog" | tail -1)); sleeping until $(date -d @"$wake" '+%F %T') (restart $restarts/$MAX_RESTARTS)"
   [ "$wake" -gt "$now" ] && sleep $((wake - now))
   if [ $(( $(date +%s) - START )) -gt "$MAX_RUNTIME" ]; then log "stopping: max runtime reached"; break; fi
