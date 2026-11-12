@@ -1,0 +1,68 @@
+#include "symbols.h"
+
+extern int FUN_0018a010(int p);
+
+/* FUN_0013eb50 0x13EB50, 448 bytes */
+int FUN_0013eb50(int n, char *p)
+{
+    if (!FUN_0018a010(*(int *)(p + 0xdc))) {
+        return 0;
+    }
+    switch (n) {
+    case 0:
+        if (*(int *)(p + 0x238) & 1) {
+            *(unsigned short *)(p + 0x234) &= ~1;
+            return 1;
+        }
+        break;
+    case 1:
+        if (*(int *)(p + 0x238) & 2) {
+            *(unsigned short *)(p + 0x234) &= ~1;
+            return 1;
+        }
+        break;
+    case 2:
+        if (*(int *)(p + 0x238) & 4) {
+            *(unsigned short *)(p + 0x234) &= ~1;
+            return 1;
+        }
+        break;
+    case 3:
+        if (*(int *)(p + 0x238) & 0x10) {
+            *(unsigned short *)(p + 0x234) &= ~1;
+            return 1;
+        }
+        break;
+    case 4:
+        if (*(int *)(p + 0x238) & 1) {
+            *(unsigned short *)(p + 0x234) |= 1;
+            return 0;
+        }
+        break;
+    case 5:
+        if (*(int *)(p + 0x238) & 2) {
+            *(unsigned short *)(p + 0x234) |= 1;
+            return 0;
+        }
+        break;
+    case 6:
+        if (*(int *)(p + 0x238) & 4) {
+            *(unsigned short *)(p + 0x234) |= 1;
+            return 0;
+        }
+        break;
+    case 7:
+        if (*(int *)(p + 0x238) & 0x10) {
+            *(unsigned short *)(p + 0x234) |= 1;
+            return 0;
+        }
+        break;
+    }
+    if (n < 4) {
+        *(unsigned short *)(p + 0x234) |= 1;
+        return 0;
+    } else {
+        *(unsigned short *)(p + 0x234) &= ~1;
+        return 0;
+    }
+}
