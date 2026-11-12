@@ -2596,7 +2596,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2584 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
 | 2585 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | parked | parked after batch 20261112-190228 / batch note: best 99.4%: only a0/a1/a2 swap for st/k/const3 (target st=a0,k=a1; ours st=a2,k=a0). Tried switch case order 0/1,2,3, re-read p->214 for decrement, local decl order, register st |
 | 2586 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | parked | parked after batch 20261112-190228 / batch note: best 98.3%: register allocation only: case1/2 lui order for D_9BDD9E (separate symbol in orig), case4 a1/a3/v1 reg swap. Tried int/uchar arg0,b; base ptr p; s1 Side* for side1 members |
-| 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | todo |  |
+| 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | matched | src/fun_003424c0.c |
 | 2588 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | todo |  |
 | 2589 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | todo |  |
 | 2590 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | todo |  |
