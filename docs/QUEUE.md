@@ -2570,7 +2570,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2558 | 0x1857c0 | FUN_001857c0 | 432 | rest | calls2 | 00185970 001859c0 | matched | src/fun_001857c0.c |
 | 2559 | 0x197290 | FUN_00197290 | 432 | rest | calls3 | 00197230 00197440 001978b0 | matched | src/fun_00197290.c |
 | 2560 | 0x1a54f0 | FUN_001a54f0 | 432 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a54f0.c |
-| 2561 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | todo |  |
+| 2561 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | matched | src/fun_00203ea0.c |
 | 2562 | 0x311f50 | FUN_00311f50 | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | todo |  |
 | 2563 | 0x32a880 | FUN_0032a880 | 432 | rest | calls5 | 00153420 00155ca0 001a0560 0032a7c0 0032a810 | todo |  |
 | 2564 | 0x3404d0 | FUN_003404d0 | 432 | rest | calls1 | 00302ae0 | todo |  |
