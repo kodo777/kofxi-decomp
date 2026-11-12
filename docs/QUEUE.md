@@ -2609,7 +2609,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2597 | 0x16a050 | FUN_0016a050 | 464 | rest | calls4,fpu | 00165f70 0016a220 0016a310 rand_unitFloat | matched | src/fun_0016a050.c |
 | 2598 | 0x16f630 | FUN_0016f630 | 464 | rest | calls6 | 00141b90 0015d980 0016b500 0017ec50 00189e50 0031f460 | matched | src/fun_0016f630.c |
 | 2599 | 0x1711b0 | FUN_001711b0 | 464 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_001711b0.c |
-| 2600 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | failed | best 88.9%: switch(a) cases ordered -1,0,-2 with breaks gives right dispatch; remaining: case -1 call has li a0 / addiu a1 order swapped, target 4 bytes longer (extra b+nop chain after -2 case). Tried if-chain, return vs break, if/else in -2, local decl order (c,b,a) |
+| 2600 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | parked | parked after batch 20261112-231500 / batch note: best 88.9%: switch(a) cases ordered -1,0,-2 with breaks gives right dispatch; remaining: case -1 call has li a0 / addiu a1 order swapped, target 4 bytes longer (extra b+nop chain after -2 case). Tried if-chain, return vs break, if/else in -2, local decl order (c,b,a) |
 | 2601 | 0x31fb80 | FUN_0031fb80 | 464 | rest | calls1 | side_getMemberField10 | todo |  |
 | 2602 | 0x3206d0 | FUN_003206d0 | 464 | rest | calls9,rodata1 | 0018f460 0018f5a0 00197ff0 003036a0 003036d0 003221b0 0032c8 | todo |  |
 | 2603 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | todo |  |
