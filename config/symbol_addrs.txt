@@ -11005,6 +11005,7 @@ g_9ba798 = 0x9BA798;
 g_9ba7a0 = 0x9BA7A0;
 g_9ba7a8 = 0x9BA7A8;
 g_9ba7b0 = 0x9BA7B0;
+g_9ba7c8 = 0x9BA7C8;
 g_9ba7d0 = 0x9BA7D0;
 g_9ba7d8 = 0x9BA7D8;
 g_9babe0 = 0x9BABE0;
