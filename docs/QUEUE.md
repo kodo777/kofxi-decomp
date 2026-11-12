@@ -2615,7 +2615,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2603 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | matched | src/fun_0032aa30.c |
 | 2604 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00335250.c |
 | 2605 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | parked | parked after batch 20261112-231500 / batch note: best ~0%: not compared; blocked by infra. 6-entry jump table at 0x4049d0 (24 bytes) is followed directly by g_4049e8 (used by FUN_00336d50); --rodata needs 16-aligned END so the range swallows g_4049e8 (link error), CW pads table to 32 (MATCHING-TIPS rodata note). C draft saved (switch on e->t, 6 cases). |
-| 2606 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | todo |  |
+| 2606 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | failed | best 99.5%: only register allocation differs (target keeps a&0xffff in t0, ours a1); tried decl order, unsigned short f, extra locals; structure (switch ascending inside if(m), per-arm call, inline y) matches |
 | 2607 | 0x345b20 | FUN_00345b20 | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | todo |  |
 | 2608 | 0x3532a0 | FUN_003532a0 | 464 | rest | calls2,rodata2 | task_create 00353ec0 | todo |  |
 | 2609 | 0x3553f0 | FUN_003553f0 | 464 | rest | calls1 | 0018a040 | todo |  |
