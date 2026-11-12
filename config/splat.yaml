@@ -722,7 +722,8 @@ segments:
       - [0x6A0A0, c, fun_00169fa0]   # game
       - [0x6A0D0, c, fun_00169fd0]   # game
       - [0x6A100, c, fun_0016a000]   # game
-      - [0x6A150, asm, game_16a050]   # game
+      - [0x6A150, c, fun_0016a050]   # game
+      - [0x6A320, asm, game_16a220]   # game
       - [0x6A410, c, fun_0016a310]   # game
       - [0x6A4D0, asm, game_16a3d0]   # game
       - [0x6A750, c, fun_0016a650]   # game
@@ -2733,7 +2734,8 @@ segments:
       - [0x262040, .data, fun_00164b90]
       - [0x262050, data, data1]
       - [0x263170, .data, fun_00168280]
-      - [0x263190, data, data2]
+      - [0x263190, .data, fun_0016a050]
+      - [0x2631A0, data, data2]
       - [0x2D0AC0, .data, fun_0031fea0]
       - [0x2D0B00, data, data3]
       - [0x2D0DF0, .data, fun_00321ec0]

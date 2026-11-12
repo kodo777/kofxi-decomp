@@ -2606,7 +2606,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2594 | 0x142bb0 | FUN_00142bb0 | 464 | rest | calls2,fpu | 001427d0 floatToFixed16 | parked | parked after batch 20261112-190228 / batch note: best 99.9%: only c.eq.s operand order on the sqrt==0 compare differs (target c.eq fv1,fv0; ours fv0,fv1). Tried d!=0, 0.0f!=d, !(d==0), !(0.0f==d). Needed: sqrtf extern, (t&0xffff) int, nested ifs with zero block last, ternary sign flips, unsigned f, switch cases 0,1,2 |
 | 2595 | 0x14b8a0 | FUN_0014b8a0 | 464 | rest | calls4,rodata3 | 001284a8 0014acb0 0014ad20 001b04a0 | parked | parked after batch 20261112-190228 / batch note: best 90.1%: target uses 6 saved regs (s0-s5; b kept live in s4 separate from andi'd copy s1), ours coalesces b with p into 5 regs; tried int/uchar b, c temp, param reassign |
 | 2596 | 0x169cd0 | FUN_00169cd0 | 464 | rest | calls6 | 00166c40 0016abf0 00171810 00171ab0 00171ff0 0017ea30 | matched | src/fun_00169cd0.c |
-| 2597 | 0x16a050 | FUN_0016a050 | 464 | rest | calls4,fpu | 00165f70 0016a220 0016a310 rand_unitFloat | todo |  |
+| 2597 | 0x16a050 | FUN_0016a050 | 464 | rest | calls4,fpu | 00165f70 0016a220 0016a310 rand_unitFloat | matched | src/fun_0016a050.c |
 | 2598 | 0x16f630 | FUN_0016f630 | 464 | rest | calls6 | 00141b90 0015d980 0016b500 0017ec50 00189e50 0031f460 | todo |  |
 | 2599 | 0x1711b0 | FUN_001711b0 | 464 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
 | 2600 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | todo |  |
