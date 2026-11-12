@@ -2575,7 +2575,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2563 | 0x32a880 | FUN_0032a880 | 432 | rest | calls5 | 00153420 00155ca0 001a0560 0032a7c0 0032a810 | matched | src/fun_0032a880.c |
 | 2564 | 0x3404d0 | FUN_003404d0 | 432 | rest | calls1 | 00302ae0 | parked | parked after batch 20261112-190228 / batch note: best ~?%: only saved-register numbering differs (target z=s1,p2=s2,p1=s3,y=s4,i=s5; ours z=s5,i=s4,y=s3), plus a missing b/nop layout; tried decl order, split i/j loops, explicit pointers, branch order |
 | 2565 | 0x34aa00 | FUN_0034aa00 | 432 | rest | calls4 | 002099d0 0020d6c0 0034a4e0 0034a7d0 | parked | parked after batch 20261112-190228 / batch note: best 81.7%: target loads g_1dfbe80 before g_3d4098, lwu arg to FUN_0034a7d0, s0 keeps &g_1dedddc0 base for count reload; tried char arithmetic, NameEnt array index, root ptr, unsigned long param |
-| 2566 | 0x34b6c0 | FUN_0034b6c0 | 432 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | todo |  |
+| 2566 | 0x34b6c0 | FUN_0034b6c0 | 432 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | matched | src/fun_0034b6c0.c |
 | 2567 | 0x350940 | FUN_00350940 | 432 | rest | calls10,rodata2 | 0010f948 0012a0f8 00156350 002099d0 00221a58 002245e8 002ebe | todo |  |
 | 2568 | 0x352f40 | FUN_00352f40 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
 | 2569 | 0x3530f0 | FUN_003530f0 | 432 | rest | calls2,fpu | 00155ca0 00302f50 | todo |  |
