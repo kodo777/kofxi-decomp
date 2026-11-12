@@ -2589,7 +2589,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2577 | 0x163630 | FUN_00163630 | 448 | rest | calls9 | 0016abf0 0016af30 0016b220 0017fe30 00180070 001800f0 001801 | matched | src/fun_00163630.c |
 | 2578 | 0x16e550 | FUN_0016e550 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 00189e50 | parked | parked after batch 20261112-190228 / batch note: best 98.4%: only the 0x507 byte differs; ours hoists addiu a0,s1,0x507 (used for lbu and the later sb 0xFF) where target addresses 0x507(s1) directly and fills the bnezl delay slot with li 1. Tried: if/else, switch (91.8%), local t, V507 struct view, k local for side index |
 | 2579 | 0x180c40 | FUN_00180c40 | 448 | rest | calls1 | 00180ba0 | matched | src/fun_00180c40.c |
-| 2580 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | todo |  |
+| 2580 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | matched | src/fun_001884c0.c |
 | 2581 | 0x2fec50 | FUN_002fec50 | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | todo |  |
 | 2582 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | todo |  |
 | 2583 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | todo |  |
