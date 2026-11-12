@@ -2619,7 +2619,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2607 | 0x345b20 | FUN_00345b20 | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | matched | src/fun_00345b20.c |
 | 2608 | 0x3532a0 | FUN_003532a0 | 464 | rest | calls2,rodata2 | task_create 00353ec0 | matched | src/fun_003532a0.c |
 | 2609 | 0x3553f0 | FUN_003553f0 | 464 | rest | calls1 | 0018a040 | matched | src/fun_003553f0.c |
-| 2610 | 0x130180 | FUN_00130180 | 480 | rest | calls12,fpu,rodata1 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2610 | 0x130180 | FUN_00130180 | 480 | rest | calls12,fpu,rodata1 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00130180.c |
 | 2611 | 0x13c980 | FUN_0013c980 | 480 | rest | calls3,rodata3 | 0013e200 0013e280 0013e340 | todo |  |
 | 2612 | 0x147040 | FUN_00147040 | 480 | rest | calls3,fpu | 00142270 00143850 003046e0 | todo |  |
 | 2613 | 0x14b550 | FUN_0014b550 | 480 | rest | calls3,rodata4 | 001284a8 0014acb0 0014ad20 | todo |  |
