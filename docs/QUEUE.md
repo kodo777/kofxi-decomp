@@ -2612,7 +2612,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2600 | 0x2ff470 | FUN_002ff470 | 464 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 | parked | parked after batch 20261112-231500 / batch note: best 88.9%: switch(a) cases ordered -1,0,-2 with breaks gives right dispatch; remaining: case -1 call has li a0 / addiu a1 order swapped, target 4 bytes longer (extra b+nop chain after -2 case). Tried if-chain, return vs break, if/else in -2, local decl order (c,b,a) |
 | 2601 | 0x31fb80 | FUN_0031fb80 | 464 | rest | calls1 | side_getMemberField10 | matched | src/fun_0031fb80.c |
 | 2602 | 0x3206d0 | FUN_003206d0 | 464 | rest | calls9,rodata1 | 0018f460 0018f5a0 00197ff0 003036a0 003036d0 003221b0 0032c8 | matched | src/fun_003206d0.c |
-| 2603 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | todo |  |
+| 2603 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | matched | src/fun_0032aa30.c |
 | 2604 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
 | 2605 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
 | 2606 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | todo |  |
