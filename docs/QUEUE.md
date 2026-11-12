@@ -2665,7 +2665,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2653 | 0x14a6e0 | FUN_0014a6e0 | 528 | rest | calls1 | 00141c70 | matched | src/fun_0014a6e0.c |
 | 2654 | 0x155dd0 | FUN_00155dd0 | 528 | rest | calls2,rodata1 | 00129e28 00156200 | matched | src/fun_00155dd0.c |
 | 2655 | 0x156700 | FUN_00156700 | 528 | rest | calls3 | 001527b0 00156450 gfx_setFadeColors | parked | parked after batch 20261113-041500 / batch note: best 93.7%: first if/else emits bne+fallthrough instead of beq/b-with-delay-slot; first loop lacks nop after break; second loop base 0x9b4070+8 vs ours. Tried if/else order, compare vs s0 var, ternary, struct vs byte stride |
-| 2656 | 0x1647c0 | FUN_001647c0 | 528 | rest | calls6,rodata2 | task_create 00155ca0 001641b0 001644c0 00164550 00164740 | todo |  |
+| 2656 | 0x1647c0 | FUN_001647c0 | 528 | rest | calls6,rodata2 | task_create 00155ca0 001641b0 001644c0 00164550 00164740 | failed | best 73.4%: only register allocation differs (target p=s5 parent=s1 a1=s0 fn1=s2 fn2=s4 side=s3; ours p=s2 parent=s4 a1=s3 side=s1); also g_sides+0xc0/+0x100 address folding differs (lui/addiu per base). Tried local declaration order permutations (3), flags local |
 | 2657 | 0x170cb0 | FUN_00170cb0 | 528 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
 | 2658 | 0x181ac0 | FUN_00181ac0 | 528 | rest | calls6 | 0017f730 00180740 00180e60 001810e0 00182d40 00187060 | todo |  |
 | 2659 | 0x18feb0 | FUN_0018feb0 | 528 | rest | calls1,fpu | 00304b30 | todo |  |
