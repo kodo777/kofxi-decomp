@@ -2630,7 +2630,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2618 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 sides_getB06Mask 0018a490 0019eaf0 0019ec00 0019ecc | matched | src/fun_0019d250.c |
 | 2619 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | matched | src/fun_00303260.c |
 | 2620 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | matched | src/fun_00307170.c |
-| 2621 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp 001229d8 00122f78 0019b800 0019b8c0 00342e50 | failed | best 63.1%: target keeps float in $f20 and does cvt.w.s after fptodp/dpmul/dptoul calls; ours hoists cvt.w.s before the calls and uses s0/s1 for the int. Tried: inline (int)f, int n local, cs local, unsigned cast, variadic proto |
+| 2621 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp 001229d8 00122f78 0019b800 0019b8c0 00342e50 | parked | parked after batch 20261112-231500 / batch note: best 63.1%: target keeps float in $f20 and does cvt.w.s after fptodp/dpmul/dptoul calls; ours hoists cvt.w.s before the calls and uses s0/s1 for the int. Tried: inline (int)f, int n local, cs local, unsigned cast, variadic proto |
 | 2622 | 0x3392e0 | FUN_003392e0 | 480 | rest | calls1 | 00302b40 | todo |  |
 | 2623 | 0x344d70 | FUN_00344d70 | 480 | rest | calls3 | 00129e28 00156350 002099d0 | todo |  |
 | 2624 | 0x350e10 | FUN_00350e10 | 480 | rest | calls3,rodata2 | 0010f948 002ed460 00350dc0 | todo |  |
