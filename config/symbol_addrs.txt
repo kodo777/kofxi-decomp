@@ -10519,6 +10519,7 @@ g_3dc760 = 0x3DC760;
 s_3dc770 = 0x3DC770;
 tbl_3dc870 = 0x3DC870;
 g_3dc970 = 0x3DC970;
+g_3dca70 = 0x3DCA70;
 g_3dcb6c = 0x3DCB6C;
 g_3dcb70 = 0x3DCB70;
 s_3dcdb8 = 0x3DCDB8;
