@@ -1997,7 +1997,7 @@ segments:
       - [0x20AB00, c, fun_0030aa00]   # game
       - [0x20AC40, asm, game_30ab40]   # game
       - [0x20AE50, c, fun_0030ad50]   # game
-      - [0x20AEB0, asm, game_30adb0]   # game
+      - [0x20AEB0, c, fun_0030adb0]   # game
       - [0x20B070, c, fun_0030af70]   # game
       - [0x20B0D0, asm, game_30afd0]   # game
       - [0x20B330, c, fun_0030b230]   # game
