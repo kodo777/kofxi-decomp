@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: only scheduling/reg alloc of the four (dc&mask)>>n extracts differs; tried pa/pb locals up front, lazy pointers, int v, m/n index temps, init orders */
+/* NON-MATCHING best attempt: best 95.7% (saved); retry opus 3 attempts: saved file now rebuilds at 87.3%; i,k,j,l order 87%; g_9bd140 store first 80.6%; da/db locals for a->fdc/b->fdc with i,k,j,l order 94.1% (gets dc loads+andi/srl i first right, still k/j s1/s2 swapped and andi 0x30 scheduling) */
 #include "symbols.h"
 
 typedef struct {
@@ -34,11 +34,15 @@ void FUN_00197440(Obj974 *a, Obj974 *b)
     int m;
     int n;
 
-    i = (a->fdc & 0xc) >> 2;
-    j = (a->fdc & 0x30) >> 4;
-    k = (b->fdc & 0xc) >> 2;
-    l = (b->fdc & 0x30) >> 4;
-    /* best 95.7% variant: swap the j/k initialisation order (k before j) */
+    unsigned int da;
+    unsigned int db;
+
+    da = a->fdc;
+    db = b->fdc;
+    i =(da & 0xc) >> 2;
+    k = (db & 0xc) >> 2;
+    j = (da & 0x30) >> 4;
+    l = (db & 0x30) >> 4;
     g_9bd140 = a;
     g_9bd158 = a->f90;
     g_9bd150 = a->f94;
