@@ -1,0 +1,53 @@
+#include "symbols.h"
+extern int FUN_003036a0();
+extern void FUN_003036d0(char *);
+extern char s_3d0c60[];
+extern char s_403e00[];
+
+/* FUN_003206d0 0x3206D0, 464 bytes */
+int FUN_003206d0(void)
+{
+    int i;
+    switch (g_1dc03f0) {
+    case 0:
+        FUN_0018f460();
+        g_1dc03f0 = 0x10;
+        g_1dc0390 = 0;
+    case 0x10:
+        FUN_0032c890(3, FUN_0032cf10(s_403e00, 0x100000));
+        i = 0;
+        do {
+            g_1dc03f8[i] = FUN_0032c8b0(3, i + 1);
+            i++;
+        } while (i == 0);
+        FUN_0018f5a0();
+        g_1dc03f0 = 0x20;
+        break;
+    case 0x20:
+        i = 0;
+        do {
+            g_1dc0400[i * 3 + 2] = g_1dc03f8[i];
+            i++;
+        } while (i == 0);
+        g_1dc03f0 = 0x21;
+    case 0x21:
+        FUN_003036d0(s_3d0c60);
+        g_1dc03f0 = 0x22;
+        break;
+    case 0x22:
+        if (FUN_003036a0()) {
+            FUN_0018f460();
+            FUN_00197ff0();
+            g_1dc03f0 = 0x30;
+        }
+        break;
+    case 0x30:
+        FUN_003221b0(FUN_0032c8b0(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
+        FUN_0018f460();
+        g_1dc03f0 = 0x40;
+        break;
+    case 0x40:
+        return 1;
+    }
+    return 0;
+}

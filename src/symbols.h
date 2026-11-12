@@ -847,3 +847,12 @@ extern int (*g_scriptOpTable[])(unsigned short *, void *, void *);  /* 0x3D1720 
 extern char g_3d3830[];                /* 0x3D3830, stride 12 */
 extern unsigned char g_3d3e98[];       /* 0x3D3E98 */
 extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
+extern int  FUN_0032cf10(char *, int);   /* 0x32CF10 */
+extern void FUN_003221b0(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
+extern void FUN_0018f5a0(void);       /* 0x18F5A0 */
+extern void FUN_00197ff0(void);       /* 0x197FF0 */
+extern int  g_1dc0390;                /* 0x1DC0390 */
+extern int  g_1dc03f8[];              /* 0x1DC03F8 */
+extern int  g_1dc0400[];              /* 0x1DC0400 */
+extern char s_3d0a20[];               /* 0x3D0A20 */
+extern char s_3d0a30[];               /* 0x3D0A30 */
