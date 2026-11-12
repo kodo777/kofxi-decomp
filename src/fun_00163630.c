@@ -1,0 +1,65 @@
+#include "symbols.h"
+
+extern void FUN_00180070(char *p);
+extern void FUN_00180130(char *p);
+extern void FUN_00180170(char *p);
+extern void FUN_001800f0(char *p);
+extern int FUN_00180230(unsigned a, char *p, unsigned char c);
+extern short FUN_0017fe30(char *obj, int unused, int idx, unsigned short *out);
+extern void FUN_0016abf0(char *p);
+extern void FUN_0016b220(char *p);
+extern void FUN_0016af30(char *p);
+
+/* FUN_00163630 0x163630, 448 bytes */
+void FUN_00163630(char *p)
+{
+    unsigned short sp;
+    short r;
+    int k;
+
+    sp = 0;
+    if (*(unsigned char *)(p + 0x36c) == 1) {
+        FUN_00180070(p);
+        *(int *)(p + 0x518) = *(int *)(p + 0x374);
+        FUN_00180130(p);
+        *(int *)(p + 0x494) |= 1;
+        *(int *)(p + 0x530) |= 1;
+        FUN_00180170(p);
+        *(unsigned short *)(p + 0x534) = sp;
+        return;
+    }
+    if (*(unsigned char *)(p + 0x35c) == 1) {
+        FUN_00180070(p);
+        *(int *)(p + 0x518) = *(int *)(p + 0x364);
+        if (*(unsigned char *)(p + 0x368) >= 0x70) {
+            *(int *)(p + 0x51c) = *(int *)(p + 0x364);
+            r = FUN_0017fe30(p, 0, *(unsigned char *)(p + 0x368) - 0x70, &sp);
+            k = (sp & 0xc000) >> 14;
+            switch (k) {
+            case 0: {
+                unsigned id = *(unsigned *)(p + 0xdc);
+                char *t = *(char **)((char *)g_sides[(id & 0xc) >> 2].memberPtr[(id & 0x30) >> 4] + 16);
+                *(short *)(t + 0xf0) = r;
+                FUN_0016abf0(t);
+                break;
+            }
+            case 1:
+                *(short *)(p + 0xf0) = r;
+                FUN_0016b220(p);
+                break;
+            case 2:
+                *(short *)(p + 0xf0) = r;
+                FUN_0016b220(p);
+                break;
+            case 3:
+                *(short *)(p + 0xf0) = r;
+                FUN_0016af30(p);
+                break;
+            }
+        }
+        FUN_001800f0(p);
+        if (FUN_00180230(*(unsigned *)(p + 0x364), p, *(char *)(p + 0x35d)) == 0)
+            *(int *)(p + 0x494) |= 0x80000;
+        FUN_00180170(p);
+    }
+}
