@@ -2602,7 +2602,7 @@ segments:
       - [0x24B970, asm, game_34b870]   # game
       - [0x24BBA0, c, fun_0034baa0]   # game
       - [0x24BC50, asm, game_34bb50]   # game
-      - [0x24DED0, asm, game_34ddd0]   # game
+      - [0x24DED0, c, fun_0034ddd0]   # game
       - [0x24E090, c, fun_0034df90]   # game
       - [0x24E110, c, fun_0034e010]   # game
       - [0x24E1E0, c, fun_0034e0e0]   # game

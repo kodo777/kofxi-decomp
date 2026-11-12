@@ -2599,7 +2599,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | matched | src/fun_003424c0.c |
 | 2588 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | parked | parked after batch 20261112-190228 / batch note: best ~95%: 4 stub fns + FUN_003461c0 match structurally; remaining diff: result r must live in s0 (target frame 0x20, sq s0, move s0,v0) but ours keeps r in v0 (frame 0x10). Tried switch/if-chain, case order, int* cnt pointer local; not tried: register r, forcing r live across call |
 | 2589 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
-| 2590 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | todo |  |
+| 2590 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | matched | src/fun_0034ddd0.c |
 | 2591 | 0x357030 | FUN_00357030 | 448 | rest | calls1 | 0018a040 | todo |  |
 | 2592 | 0x140c00 | FUN_00140c00 | 464 | rest | calls5 | 0016a050 0016a220 0016a650 00171ab0 0018dc80 | todo |  |
 | 2593 | 0x141340 | FUN_00141340 | 464 | rest | calls4 | 0013e750 0013e850 0013f8a0 0013f9b0 | todo |  |
