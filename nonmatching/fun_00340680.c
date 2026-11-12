@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.0%: only reg alloc/order of the final call's offset (target keeps idx*12 in a0, computes s0+a0 after lhu; ours folds s0+o first); tried hoisted base ptr, reassociation, temp, 2D array */
+/* NON-MATCHING best attempt: best 98.0%: only reg alloc/order of the final call's offset (target keeps idx*12 in a0, computes s0+a0 after lhu; ours folds s0+o first); tried hoisted base ptr, reassociation, temp, 2D array, all-inline call args (98.0), 12-byte struct array index (97.5, sra), direct global no local p (loses s0 hoist) */
 #include "symbols.h"
 
 extern int FUN_00341640(int);
