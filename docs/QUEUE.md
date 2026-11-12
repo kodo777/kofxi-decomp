@@ -2593,7 +2593,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2581 | 0x2fec50 | FUN_002fec50 | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | parked | parked after batch 20261112-190228 / batch note: best 93.4%: FUN_002fec50 thunk matches 100%; FUN_002fec70 same size class but a0/a1 arg-setup order in jal delay slots (li a0 hoisted before lui a1) and -2 case join block (li a0,1 should fill delay slot of b to shared sb) differ. Shape found: if(a!=2){else} else switch with case order -1,(nested case 0 in else of g!=0),-2; tried if/else swaps |
 | 2582 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030adb0.c |
 | 2583 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | parked | parked after batch 20261112-190228 / batch note: best 99.9%: only slti at,v1 vs slti v1,v1 (compare temp reg) differs; target keeps a separate andi v1,a0 copy for the >=0x15 test. Tried: switch for 0x12-0x14 (cases ascending), int t, casts |
-| 2584 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
+| 2584 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
 | 2585 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | todo |  |
 | 2586 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | todo |  |
 | 2587 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00156380 00301fd0 | todo |  |
