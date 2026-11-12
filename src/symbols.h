@@ -842,3 +842,4 @@ extern char s_3d5580[];
 extern char s_3d57e0[];
 extern char s_3d5830[];
 extern char s_3d5880[];
+extern int (*g_scriptOpTable[])(unsigned short *, void *, void *);  /* 0x3D1720 */
