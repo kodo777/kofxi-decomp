@@ -10,9 +10,9 @@ void FUN_0034b230(void)
     for (i = 0; i < 6; i++) {
         int v = g_1de42c0[i];
         if (v >= 0) {
-            FUN_0020e500(v, 4, s_3d7720, s_3d7c30 + i * 16);
+            FUN_0020e500(v, 4, s_3d7720, (unsigned short *)(s_3d7c30 + i * 16));
         } else {
-            FUN_0020e500(0, 4, s_3d7720, s_3d7c30 + i * 16);
+            FUN_0020e500(0, 4, s_3d7720, (unsigned short *)(s_3d7c30 + i * 16));
         }
     }
 }

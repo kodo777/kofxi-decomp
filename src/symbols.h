@@ -786,7 +786,7 @@ extern char *volatile g_3d4098;
 extern char s_9e9510[];
 extern char s_3d7720[], s_3d7b50[], s_3d7950[], s_3d7c30[];
 extern int g_1de42c0[];
-extern void FUN_0020e500(int a, int b, char *c, char *d);
+extern void FUN_0020e500(int a, int b, char *c, unsigned short *d);
 extern unsigned char g_9bdab9;
 typedef struct { int v; unsigned char k0; unsigned char k1; short pad; } KeyEnt8;
 extern KeyEnt8 g_3dd770[];
