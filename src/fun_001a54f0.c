@@ -1,6 +1,8 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
+#pragma pack(1)
+typedef struct { char pad; int v; } Unal;
+#pragma pack()
 typedef struct RB { struct RB *prev; struct RB *next; unsigned addr; int state; unsigned size; } RB;
 extern struct { RB *head; int pad; } g_9eb8a4[];
 
@@ -11,9 +13,9 @@ unsigned FUN_001a54f0(int *id, unsigned addr, unsigned sz)
     unsigned d;
     RB *n;
     RB *t;
-    int *st;
-    unsigned e;
     RB *m;
+    unsigned e;
+    int *st;
 
     if (sz & 0x3F) {
         sz = (sz + 0x40) & ~0x3F;
@@ -45,9 +47,9 @@ unsigned FUN_001a54f0(int *id, unsigned addr, unsigned sz)
                 b->size = sz;
                 return addr;
             }
+            e = sz - b->size;
             m = b->next;
             st = &m->state;
-            e = sz - b->size;
             if (*st == 1) {
                 if (m->size < e) {
                     return 0;
@@ -67,5 +69,5 @@ unsigned FUN_001a54f0(int *id, unsigned addr, unsigned sz)
         }
         b = b->next;
     }
-    *(volatile int *)1 = 1;
+    ((Unal *)0)->v = 1;
 }
