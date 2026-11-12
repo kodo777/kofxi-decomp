@@ -181,7 +181,7 @@ segments:
       - [0x3F550, c, fun_0013f450]   # game
       - [0x3F700, c, fun_0013f600]   # game
       - [0x3F780, c, fun_0013f680]   # game
-      - [0x3F7E0, asm, game_13f6e0]   # game
+      - [0x3F7E0, c, fun_0013f6e0]   # game
       - [0x3F9A0, c, fun_0013f8a0]   # game
       - [0x3FAB0, c, fun_0013f9b0]   # game
       - [0x3FB60, c, fun_0013fa60]   # game
@@ -2743,38 +2743,38 @@ segments:
       - [0x2DCD00, .rodata, fun_0013ef70]
       - [0x2DCD20, rodatabin, rodata3]
       - [0x2DCD40, .rodata, fun_0013f450]
-      - [0x2DCD60, rodatabin, rodata4]
+      - [0x2DCD60, .rodata, fun_0013f6e0]
       - [0x2DCDB0, .rodata, fun_0013f9b0]
       - [0x2DCDD0, .rodata, fun_00140750]
       - [0x2DCE00, .rodata, fun_00140f50]
-      - [0x2DCE40, rodatabin, rodata5]
+      - [0x2DCE40, rodatabin, rodata4]
       - [0x2DCE80, .rodata, fun_001438c0]
-      - [0x2DCEA0, rodatabin, rodata6]
+      - [0x2DCEA0, rodatabin, rodata5]
       - [0x2DD090, .rodata, chara_switch]
-      - [0x2DD0C0, rodatabin, rodata7]
+      - [0x2DD0C0, rodatabin, rodata6]
       - [0x2DD400, .rodata, fun_00159790]
-      - [0x2DD420, rodatabin, rodata8]
+      - [0x2DD420, rodatabin, rodata7]
       - [0x2DD5F0, .rodata, fun_00171b30]
       - [0x2DD620, .rodata, fun_00171be0]
       - [0x2DD650, .rodata, fun_00171cb0]
-      - [0x2DD680, rodatabin, rodata9]
+      - [0x2DD680, rodatabin, rodata8]
       - [0x2DE820, .rodata, fun_00180ba0]
-      - [0x2DE860, rodatabin, rodata10]
+      - [0x2DE860, rodatabin, rodata9]
       - [0x2DE8A0, .rodata, fun_00184cc0]
       - [0x2DE8E0, .rodata, fun_001897f0]
       - [0x2DE920, .rodata, fun_0018e020]
-      - [0x2DE960, rodatabin, rodata11]
+      - [0x2DE960, rodatabin, rodata10]
       - [0x2DF060, .rodata, fun_0019c400]
-      - [0x2DF080, rodatabin, rodata12]
+      - [0x2DF080, rodatabin, rodata11]
       - [0x2EFA80, .rodata, fun_0020a510]
-      - [0x2EFAA0, rodatabin, rodata13]
+      - [0x2EFAA0, rodatabin, rodata12]
       - [0x304EC0, .rodata, fun_00339ff0]
-      - [0x304EF0, rodatabin, rodata14]
+      - [0x304EF0, rodatabin, rodata13]
       - [0x305230, .rodata, fun_00345f70]
-      - [0x305260, rodatabin, rodata15]
+      - [0x305260, rodatabin, rodata14]
       - [0x3052C0, .rodata, fun_00346f20]
       - [0x3052E0, .rodata, fun_00347010]
-      - [0x305300, rodatabin, rodata16]
+      - [0x305300, rodatabin, rodata15]
   - name: tail
     type: bin
     start: 0x305800
