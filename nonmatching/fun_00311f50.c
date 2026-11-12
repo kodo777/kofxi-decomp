@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.3%: only diff is delay-slot fill at first jal FUN_00311ae0 (target sw g_1d4d948=0 in slot, ours addu s0 in slot, sw before jal). Tried g=0 before/after p, before/after call; int c with c&0xffff, else-if chain */
+/* NON-MATCHING best attempt: best 96.3%: only diff is delay-slot fill at first jal FUN_00311ae0 (target sw g_1d4d948=0 in slot, ours addu s0 in slot). Tried g=0 before/after p, before/after call; int c with c&0xffff, else-if chain; retry2 (opus): base local + uchar ua/ub copies (no change), volatile-cast store after p (no change), volatile store before p (worse, register swap v0/v1). Candidate for permuter */
 #include "symbols.h"
 
 void FUN_00311ae0(int, int, int *);
