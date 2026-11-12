@@ -1,22 +1,31 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
+/* NON-MATCHING best attempt: best 82.1%: frame 0x70 fixed via volatile u16 extra[12] read of [5] (uninit stack local, 3 args only) and D_9B48C0 after jal; remaining diff: ours loads cur before computing i1 (reg alloc a1/a2 + load scheduling in pre-loop block); tried pointer temps, no change */
 #include "symbols.h"
 
+extern unsigned char D_9B48C0[];
 extern void FUN_001717c0(void);
 
 /* FUN_00171ff0 0x171FF0, 496 bytes */
-unsigned short FUN_00171ff0(int pl, int mode, int n, int a3, int a4, unsigned short extra)
+unsigned short FUN_00171ff0(int pl, int mode, int n)
 {
-    unsigned char *p = (unsigned char *)0x9B48C0 + pl * 558;
-    unsigned short pos = *(unsigned short *)(p + 0x11c);
+    volatile unsigned short extra[12];
+    unsigned char *p;
+    unsigned short pos;
     unsigned short cur, prev, rel, prs, acc;
     unsigned short i0, i1;
     int i;
+    unsigned short ex = extra[5];
 
     FUN_001717c0();
+    p = D_9B48C0 + pl * 0x22e;
+    pos = *(unsigned short *)(p + 0x11c);
     i0 = (pos - n + 64) % 64;
     i1 = (i0 + 63) % 64;
-    cur = *(unsigned short *)(p + 0x120 + i0 * 4);
-    prev = *(unsigned short *)(p + 0x120 + i1 * 4);
+    {
+        unsigned char *pc = p + i0 * 4;
+        unsigned char *pp = p + i1 * 4;
+        cur = *(unsigned short *)(pc + 0x120);
+        prev = *(unsigned short *)(pp + 0x120);
+    }
     rel = prev & (cur ^ prev);
     prs = cur & (cur ^ prev);
     acc = 0;
@@ -38,7 +47,7 @@ unsigned short FUN_00171ff0(int pl, int mode, int n, int a3, int a4, unsigned sh
     case 4: return 0;
     case 5: return *(unsigned short *)(p + 0x21e);
     case 6: return 0;
-    case 7: return extra;
+    case 7: return ex;
     case 8: return acc;
     }
     return 0;
