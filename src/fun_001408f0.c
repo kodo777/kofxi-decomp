@@ -1,0 +1,58 @@
+#include "symbols.h"
+
+extern int FUN_00171ab0(int a);
+extern void FUN_0016a220(int a, int b, int c, int d);
+
+/* FUN_001408f0 0x1408F0, 448 bytes */
+void FUN_001408f0(int a, char *b)
+{
+    int s2;
+    int s0;
+    int r;
+    if (*(int *)(b + 0x214) != 0) {
+        s2 = FUN_00171ab0(*(int *)(b + 0xdc));
+        if (a == 0) {
+            *(int *)(b + 0x23c) |= 0x20000;
+            *(short *)(b + 0x24c) = 0;
+            *(short *)(b + 0x248) = 0;
+            *(short *)(b + 0x24a) = 0;
+        } else {
+            r = (a - 1) % 5;
+            if ((a - 1) / 5 != 0) {
+                s0 = 6;
+            } else {
+                s0 = 0;
+            }
+            *(int *)(b + 0x23c) |= 0x20000;
+            *(short *)(b + 0x24c) = 0;
+            *(short *)(b + 0x22a) = *(short *)(b + 0x228);
+            *(short *)(b + 0x228) = 0;
+            FUN_0016a220(s2, s0, 0, 1);
+            switch (r) {
+            case 0:
+                FUN_0016a220(s2, s0, 0x100, 1);
+                break;
+            case 1:
+                FUN_0016a220(s2, s0, 0x200, 1);
+                break;
+            case 2:
+                FUN_0016a220(s2, s0, 0x400, 1);
+                break;
+            case 3:
+                FUN_0016a220(s2, s0, 0x800, 1);
+                break;
+            case 4:
+                FUN_0016a220(s2, s0, 0x1000, 1);
+                break;
+            }
+        }
+        *(short *)(b + 0x20c) = 2;
+        *(int *)(b + 0x214) = 0;
+        *(int *)(b + 0x238) = 0;
+        *(int *)(b + 0x238) |= 0x200;
+    }
+    if (*(int *)(b + 0x220) != 0) {
+        *(int *)(b + 0x238) = 0;
+        *(int *)(b + 0x220) = 0;
+    }
+}
