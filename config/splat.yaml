@@ -1236,7 +1236,7 @@ segments:
       - [0x8C190, asm, game_18c090]   # game
       - [0x8C220, c, fun_0018c120]   # game
       - [0x8C2F0, c, fun_0018c1f0]   # game
-      - [0x8C3D0, asm, game_18c2d0]   # game
+      - [0x8C3D0, c, fun_0018c2d0]   # game
       - [0x8C5D0, c, fun_0018c4d0]   # game
       - [0x8C700, c, fun_0018c600]   # game
       - [0x8C850, c, fun_0018c750]   # game
