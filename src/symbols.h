@@ -856,3 +856,6 @@ extern int  g_1dc03f8[];              /* 0x1DC03F8 */
 extern int  g_1dc0400[];              /* 0x1DC0400 */
 extern char s_3d0a20[];               /* 0x3D0A20 */
 extern char s_3d0a30[];               /* 0x3D0A30 */
+extern signed char g_93f338;          /* 0x93F338 */
+extern char s_3dd600[], s_3dd610[], s_3dd620[], s_3dd630[], s_3dd640[];
+extern char s_3dd650[], s_3dd660[], s_3dd670[], s_3dd680[], s_3dd690[];
