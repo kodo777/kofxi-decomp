@@ -2571,7 +2571,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2559 | 0x197290 | FUN_00197290 | 432 | rest | calls3 | 00197230 00197440 001978b0 | matched | src/fun_00197290.c |
 | 2560 | 0x1a54f0 | FUN_001a54f0 | 432 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a54f0.c |
 | 2561 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | matched | src/fun_00203ea0.c |
-| 2562 | 0x311f50 | FUN_00311f50 | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | failed | best 96.3%: only diff is delay-slot fill at first jal FUN_00311ae0 (target sw g_1d4d948=0 in slot, ours addu s0 in slot, sw before jal). Tried g=0 before/after p, before/after call; int c with c&0xffff, else-if chain |
+| 2562 | 0x311f50 | FUN_00311f50 | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | todo | retry: best 96.3%: only diff is delay-slot fill at first jal FUN_00311ae0 (target sw g_1d4d948=0 in slot, ours addu s0 in slot, sw before jal). Tried g=0 before/after p, before/after call; int c with c&0xffff, else-if chain |
 | 2563 | 0x32a880 | FUN_0032a880 | 432 | rest | calls5 | 00153420 00155ca0 001a0560 0032a7c0 0032a810 | todo |  |
 | 2564 | 0x3404d0 | FUN_003404d0 | 432 | rest | calls1 | 00302ae0 | todo |  |
 | 2565 | 0x34aa00 | FUN_0034aa00 | 432 | rest | calls4 | 002099d0 0020d6c0 0034a4e0 0034a7d0 | todo |  |
