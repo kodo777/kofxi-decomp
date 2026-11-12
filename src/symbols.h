@@ -65,7 +65,7 @@ extern Ent16 g_92ee90[];      /* 0x92EE90 */
 extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
 extern unsigned int   g_1dfbedc;      /* 0x1DFBEDC */
-int  FUN_00169cd0(void);              /* 0x169CD0 */
+int  FUN_00169cd0();            /* 0x169CD0 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
 extern unsigned char  g_9bdae0;       /* 0x9BDAE0, flag byte */

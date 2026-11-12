@@ -715,6 +715,7 @@ segments:
       - [0x69950, c, fun_00169850]   # game
       - [0x69AA0, c, fun_001699a0]   # game
       - [0x69AC0, asm, game_1699c0]   # game
+      - [0x69DD0, c, fun_00169cd0]   # game
       - [0x69FA0, c, fun_00169ea0]   # game
       - [0x69FD0, c, fun_00169ed0]   # game
       - [0x6A060, c, fun_00169f60]   # game

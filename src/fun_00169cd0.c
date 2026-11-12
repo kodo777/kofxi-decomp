@@ -1,0 +1,58 @@
+#include "symbols.h"
+
+extern int FUN_00171ab0(int a);
+extern void FUN_00171810(int a, int b);
+extern int FUN_00171ff0(int a, int b, int c);
+extern void FUN_0017ea30(char *p);
+extern void FUN_0016abf0(char *p);
+extern int FUN_00166c40(char *o, short *b);
+
+/* FUN_00169cd0 0x169CD0, 464 bytes */
+int FUN_00169cd0(o)
+char *o;
+{
+    int h = FUN_00171ab0(*(int *)(o + 0xdc));
+    char *t = *(char **)(o + 0x51c);
+    if ((*(int *)(o + 0x494) & 1) && t && !(*(unsigned short *)(o + 0x3a4) & 0x100) && (*(int *)(t + 0x498) & 0x4000)) {
+        if (*(unsigned char *)(o + 0x287) & 4) {
+            FUN_00171810(h, 4);
+            *(short *)(o + 0x50c) = 0x120;
+            *(short *)(t + 0x50c) = 0x122;
+            *(short *)(t + 0xf0) = 0x122;
+            FUN_0017ea30(o);
+            FUN_0017ea30(t);
+            FUN_0016abf0(t);
+            return 0x120;
+        }
+        if (!(*(int *)(o + 0x49c) & 0x40000000)) {
+            int n = (unsigned short)FUN_00171ff0(h, 5, 0);
+            int i;
+            short buf[22];
+            for (i = 0; i < n; i++) {
+                int j;
+                char *p;
+                ((char *)buf)[0x28] = i;
+                for (j = 0, p = t; j < 2; j++, p += 0x1c) {
+                    buf[4] = *(unsigned short *)(p + 0x3c6);
+                    buf[3] = buf[4];
+                    buf[2] = *(unsigned char *)(p + 0x3c8);
+                    buf[7] = 2;
+                    buf[6] = 0;
+                    if (*(unsigned short *)(p + 0x3ba) == *(unsigned short *)(t + 0xec)) {
+                        if (FUN_00166c40(o, buf)) {
+                            FUN_00171810(h, 4);
+                            *(short *)(o + 0x50c) = 0x120;
+                            *(short *)(t + 0x50c) = 0x122;
+                            *(short *)(t + 0xf0) = 0x122;
+                            FUN_0017ea30(o);
+                            FUN_0017ea30(t);
+                            FUN_0016abf0(t);
+                            return 0x120;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0xffff;
+}
