@@ -2602,7 +2602,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2590 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | matched | src/fun_0034ddd0.c |
 | 2591 | 0x357030 | FUN_00357030 | 448 | rest | calls1 | 0018a040 | parked | parked after batch 20261112-190228 / batch note: best 68.2%: case1 side-index addressing (target separate lui/addiu base per field with precomputed me*0x248/op*0x248, b03 load hoisted into bnez delay slot) and case0 store order differ; tried Side pointers, byte-offset casts, hoisted offsets/pointer |
 | 2592 | 0x140c00 | FUN_00140c00 | 464 | rest | calls5 | 0016a050 0016a220 0016a650 00171ab0 0018dc80 | matched | src/fun_00140c00.c |
-| 2593 | 0x141340 | FUN_00141340 | 464 | rest | calls4 | 0013e750 0013e850 0013f8a0 0013f9b0 | todo |  |
+| 2593 | 0x141340 | FUN_00141340 | 464 | rest | calls4 | 0013e750 0013e850 0013f8a0 0013f9b0 | failed | best 99.9%: only tail differs (slti at,v0,0x65 / bnezl at with move v0,zero delay slot); tried return 0 early, >=0x65 return 1, local result var |
 | 2594 | 0x142bb0 | FUN_00142bb0 | 464 | rest | calls2,fpu | 001427d0 floatToFixed16 | todo |  |
 | 2595 | 0x14b8a0 | FUN_0014b8a0 | 464 | rest | calls4,rodata3 | 001284a8 0014acb0 0014ad20 001b04a0 | todo |  |
 | 2596 | 0x169cd0 | FUN_00169cd0 | 464 | rest | calls6 | 00166c40 0016abf0 00171810 00171ab0 00171ff0 0017ea30 | todo |  |
