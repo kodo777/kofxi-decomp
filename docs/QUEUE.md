@@ -2658,7 +2658,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2646 | 0x18c2d0 | FUN_0018c2d0 | 512 | rest | calls7,fpu | 0018bc80 0018c120 0018c1f0 0018ded0 rand_unitFloat 0019fd20 | matched | src/fun_0018c2d0.c |
 | 2647 | 0x18ea60 | FUN_0018ea60 | 512 | rest | calls9 | 0018e7a0 0018ec60 001a3db0 heap_allocFirstFit64 001a4e80 003 | matched | src/fun_0018ea60.c |
 | 2648 | 0x303830 | FUN_00303830 | 512 | rest | calls11 | fptodp 0019f290 0019f340 0019f370 0019f4e0 0019f4f0 0019f500 | matched | src/fun_00303830.c |
-| 2649 | 0x31e820 | FUN_0031e820 | 512 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2649 | 0x31e820 | FUN_0031e820 | 512 | rest | calls2 | 00102810 0010cee0 | failed | best 83.4%: 128-bit pcpyld const via unsigned long long->__int128 ok; p as long + (int*)(int)p gives dsll32/dsra32; still differs in register allocation (target uses s0-s6, 0x80 frame, w loaded into s6 before ternaries) and loop reg assignment |
 | 2650 | 0x345020 | FUN_00345020 | 512 | rest | calls5 | 00129e28 0020d730 0020d950 00343460 003446d0 | todo |  |
 | 2651 | 0x345220 | FUN_00345220 | 512 | rest | calls6 | 00129e28 002099d0 0020d730 0020d950 003446d0 00345420 | todo |  |
 | 2652 | 0x1427d0 | FUN_001427d0 | 528 | rest | calls2,fpu | 0011a828 math_fabsf | todo |  |
