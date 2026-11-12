@@ -2626,7 +2626,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2614 | 0x159a70 | FUN_00159a70 | 480 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159a70.c |
 | 2615 | 0x1779c0 | FUN_001779c0 | 480 | rest | calls5 | 001769b0 00177ba0 00177cc0 00177e30 00178040 | matched | src/fun_001779c0.c |
 | 2616 | 0x188d60 | FUN_00188d60 | 480 | rest | calls6 | 00171ab0 00171b30 00188f40 00188f90 0018b570 0018bc20 | matched | src/fun_00188d60.c |
-| 2617 | 0x197440 | FUN_00197440 | 480 | rest | calls3,fpu | math_fabsf 00196ae0 00197620 | todo |  |
+| 2617 | 0x197440 | FUN_00197440 | 480 | rest | calls3,fpu | math_fabsf 00196ae0 00197620 | failed | best 95.7%: only scheduling/reg alloc of the four (dc&mask)>>n extracts differs; tried pa/pb locals up front, lazy pointers, int v, m/n index temps, init orders |
 | 2618 | 0x19d250 | FUN_0019d250 | 480 | rest | calls6 | 0018a1c0 sides_getB06Mask 0018a490 0019eaf0 0019ec00 0019ecc | todo |  |
 | 2619 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | todo |  |
 | 2620 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | todo |  |
