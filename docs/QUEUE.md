@@ -2704,7 +2704,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2692 | 0x34b870 | FUN_0034b870 | 560 | rest | calls6,rodata8 | 0020a460 0020a660 0020db00 0020dc30 0020df80 0020e310 | matched | src/fun_0034b870.c |
 | 2693 | 0x13d540 | FUN_0013d540 | 576 | rest | calls9 | 0013d780 0013d7e0 0013d860 0013e170 0013e1a0 0013e6c0 0013e6 | parked | parked after batch 20261113-212107 / batch note: best 85.3%: stages 3/4 differ: target keeps p in a2/q in a1/t in a3 and reloads p then q between adds (sum chain s4,s3 accumulators), ours hoists both reloads and picks a3/a2/a1; tried t temp, separate sum vars, signed/unsigned q, decl order |
 | 2694 | 0x13f120 | FUN_0013f120 | 576 | rest | calls2,rodata1 | 0018a010 0018a520 | matched | src/fun_0013f120.c |
-| 2695 | 0x15d550 | FUN_0015d550 | 576 | rest | calls10 | 00155ca0 0015cbe0 0015cde0 0015d110 0019f2d0 0019f2e0 0019f2 | todo |  |
+| 2695 | 0x15d550 | FUN_0015d550 | 576 | rest | calls10 | 00155ca0 0015cbe0 0015cde0 0015d110 0019f2d0 0019f2e0 0019f2 | matched | src/fun_0015d550.c |
 | 2696 | 0x164c60 | FUN_00164c60 | 576 | rest | calls3 | 00164ea0 001651b0 0018da50 | todo |  |
 | 2697 | 0x1924d0 | FUN_001924d0 | 576 | rest | calls2 | 00323510 00323b70 | todo |  |
 | 2698 | 0x2ff700 | FUN_002ff700 | 576 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fd4a0 002fe0d0 002fe2 | todo |  |
