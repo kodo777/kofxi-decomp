@@ -1,0 +1,62 @@
+#include "symbols.h"
+
+typedef struct KO {
+    char pad0[0x8c];
+    unsigned char f8c;
+    char pad1[0xec - 0x8d];
+    unsigned short fec;
+    char pad2[0x48c - 0xee];
+    unsigned int f48c;
+    char pad3[4];
+    unsigned int f494;
+    char pad4[4];
+    unsigned int f49c;
+    char pad5[0x518 - 0x4a0];
+    int f518;
+    int f51c;
+    char pad6[0x530 - 0x520];
+    unsigned int f530;
+} KO;
+
+extern unsigned char FUN_0017f730(int v);
+extern short FUN_00180e60(KO *o);
+extern short FUN_001810e0(KO *o);
+extern short FUN_00180740(KO *o);
+extern void FUN_00182d40(KO *o, int a);
+extern void FUN_00187060(KO *o);
+
+/* FUN_00181ac0 0x181AC0, 528 bytes */
+short FUN_00181ac0(KO *o)
+{
+    short r = -1;
+    short t;
+    if (FUN_0017f730(o->f518)) o->f518 = 0;
+    if (FUN_0017f730(o->f51c)) o->f51c = 0;
+    if (o->f530 & 0x40000) {
+        if (o->f8c & 0x80) o->f8c = o->f8c & 0x7f;
+        else o->f8c = o->f8c | 0x80;
+        o->f530 &= ~0x40000;
+    }
+    if (o->f530 & 0x80000) {
+        if (o->f8c & 2) o->f8c = o->f8c & 0xfd;
+        else o->f8c = o->f8c | 2;
+        o->f530 &= ~0x80000;
+    }
+    if (!(o->f494 & 0x8000000)) FUN_00182d40(o, 1);
+    t = FUN_00180e60(o);
+    if (t != -1) {
+        r = t;
+        o->f49c &= ~0x40000000;
+        if (g_92f35b == 0) {
+            if (o->f48c & 0x1000000) o->f49c |= 0x40000000;
+            else if (o->f48c & 0x2000000) o->f49c |= 0x40000000;
+            else if (o->fec == 0x125) o->f49c |= 0x40000000;
+        }
+    }
+    t = FUN_001810e0(o);
+    if (t != -1) r = t;
+    FUN_00187060(o);
+    t = FUN_00180740(o);
+    if (t != -1) r = t;
+    return r;
+}
