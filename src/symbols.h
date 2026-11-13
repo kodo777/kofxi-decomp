@@ -715,7 +715,7 @@ extern G9bd500 g_9bd500; /* 0x9BD500 */
 extern int g_9bd514; /* 0x9BD514 */
 extern int g_9bda70; /* 0x9BDA70 */
 void FUN_00174cf0(int a, int b, int c);
-void FUN_00174f40(int a, int b, int c);
+void FUN_00174f40();
 void FUN_00176db0(int a);   /* 0x176DB0 */
 int  FUN_001770c0(void);    /* 0x1770C0 */
 void FUN_00177f30(void);    /* 0x177F30 */

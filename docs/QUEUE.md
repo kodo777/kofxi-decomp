@@ -2678,7 +2678,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2666 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | matched | src/fun_0014b2f0.c |
 | 2667 | 0x1662d0 | FUN_001662d0 | 544 | rest | calls1,fpu | 00167e00 | matched | src/fun_001662d0.c |
 | 2668 | 0x16b220 | FUN_0016b220 | 544 | rest | calls8 | 00141b90 001899c0 00189fe0 0018a010 side_addI44 0018d960 001 | parked | parked after batch 20261113-212107 / batch note: best 92.7%: only scheduling/regalloc differs; target keeps q=p+0x314 in s2 (addiu in jal delay slot) and o1/o2 in s1/s0, ours folds q into 0x39f(s4) and gets o1/o2 in s2/s1; tried q as char*/struct Q*, sv as int, prototype types (e020 a=u16,b=int; e180 returns u8) |
-| 2669 | 0x174f40 | FUN_00174f40 | 544 | rest | calls3,fpu | 00175160 001754e0 001788c0 | todo |  |
+| 2669 | 0x174f40 | FUN_00174f40 | 544 | rest | calls3,fpu | 00175160 001754e0 001788c0 | failed | best ~90%: target adds -4.0f+20.0f at runtime (lui c080/41a0 + add.s) but CW folds to 16.0 (same as MATCHING-TIPS fold issue); tried float local off=20.0f; rest of structure matches |
 | 2670 | 0x17ea30 | FUN_0017ea30 | 544 | rest | calls10 | 0015c870 00162030 001681a0 001732c0 00180070 00189ef0 00189f | todo |  |
 | 2671 | 0x1844e0 | FUN_001844e0 | 544 | rest | calls5 | 00160f80 001619d0 00183930 00183ad0 00189e50 | todo |  |
 | 2672 | 0x188710 | FUN_00188710 | 544 | rest | calls6 | 001601a0 0016a000 00171ab0 00171b30 001886c0 00188930 | todo |  |
