@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
 #include "symbols.h"
 
 extern int g_9b4850, g_9b4858, g_9b4860, g_9b4870, g_9b4874, g_9b4888, g_9b4894;
@@ -19,15 +18,16 @@ extern void FUN_00170ec0(int p);
 /* FUN_00170cb0 0x170CB0, 528 bytes */
 void FUN_00170cb0(int p)
 {
-    float f;
     int tmp;
+    float f = g_3635c8;
+    float *pf = &f;
+    int st = g_9b4850;
 
-    f = g_3635c8;
-    switch (g_9b4850) {
+    switch (st) {
     case 0:
         g_9b4870 = 0;
         g_9b4874 = 0;
-        FUN_00322030(&f);
+        FUN_00322030(pf);
         g_9b4860 = 0x14;
         g_9b4858 = 0;
         g_9b4850 = 0x10;
@@ -59,9 +59,9 @@ void FUN_00170cb0(int p)
         if (FUN_003036a0() != 0) {
             g_9b4850 = 0x30;
         }
-        return;
+        break;
     case 0x30:
-        if (FUN_0018f4b0(&f, 1) != 0) {
+        if (FUN_0018f4b0(pf, 1) != 0) {
             FUN_003221b0(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
             g_9b4850 = 0;
             FUN_0018f460();
