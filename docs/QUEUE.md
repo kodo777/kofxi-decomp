@@ -2722,7 +2722,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2710 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | matched | src/fun_001422c0.c |
 | 2711 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | parked | parked after batch 20261114-040500 / batch note: best 98.7%: 608 bytes now (ushort m with compound OR, uchar r/one, ushort f used directly). Remaining: slti vs sltiu at f<2 (try f < 2u, untested), and a 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Declaring o first (assigned later) made it worse (97.9%, shifted r/one/m). |
 | 2712 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | matched | src/fun_00150940.c |
-| 2713 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | todo |  |
+| 2713 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | failed | best 91.5%: switch(s1) tail differs (target shares 0x2c/0x29 stores via branch-likely chain 4,3,2,1; ours emits separate blocks, +20 bytes); also slti at vs v0, a4/a5 vs t0/t1 naming only. Tried struct members w/ volatile fdc, if-chain, merged cases, v-temp switch (89.7%) |
 | 2714 | 0x15eaa0 | FUN_0015eaa0 | 608 | rest | calls3,fpu | 00171b30 rand_unitFloat 00351c80 | todo |  |
 | 2715 | 0x161680 | FUN_00161680 | 608 | rest | calls1 | 0031f480 | todo |  |
 | 2716 | 0x30afd0 | FUN_0030afd0 | 608 | rest | calls12,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
