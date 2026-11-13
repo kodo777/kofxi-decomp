@@ -6,7 +6,6 @@ extern char s_3ef798[];
 extern char s_3ef7a8[];
 extern int g_9eb7e0;
 extern int g_9bbdc8;
-extern unsigned char g_9bdc9d;
 extern char *g_9eb7c8;
 extern unsigned char D_3998A0[];
 extern unsigned char D_9BF240[];
@@ -32,7 +31,7 @@ void FUN_00203ea0(int a)
     FUN_0018ec60(a, 0);
     *(short *)((char *)g_menuCtx + 0x90e) = a;
     *(short *)((char *)g_menuCtx + 0xa98) = 0;
-    g_9bdc9d = 0;
+    g_sides[0].member[0].m01 = 0;
     FUN_00203da0();
     *((unsigned char *)g_menuCtx + 0x502) = 0;
     g_menuCtx->f5C = a;
