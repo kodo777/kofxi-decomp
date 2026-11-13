@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.4%: regs r/one/m match (s3/s2/s1) but o/v0/v2 order differs (o s0 vs s4), r/one need daddiu (ushort type made m fold to constant 'daddiu s1,0x2' instead of ori+andi, and tried r=one=m=0 chain worse), 600 vs 608 bytes */
+/* NON-MATCHING best attempt: best 98.7%: 608 bytes now (ushort m with compound OR, uchar r/one, ushort f used directly). Remaining: slti vs sltiu at f<2 (try f < 2u, untested), and a 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Declaring o first (assigned later) made it worse (97.9%, shifted r/one/m). */
 #include "symbols.h"
 
 extern char *FUN_00142270(int a);
@@ -12,51 +12,50 @@ int FUN_00147c80(unsigned short *p, int b)
     unsigned short v1 = p[1];
     unsigned short v2 = p[2];
     unsigned short f = p[3];
-    int r = 0;
-    int one = 0;
-    int m = 0;
+    unsigned char r = 0;
+    unsigned char one = 0;
+    unsigned short m = 0;
     char *o = FUN_00142270(b);
-    unsigned uf = f;
 
-    if (uf < 2) {
+    if (f < 2) {
         r = 1;
     } else {
-        if (uf & 1) one = 1;
-        if (uf & 2) {
+        if (f & 1) one = 1;
+        if (f & 2) {
             if (!(*(int *)(o + 0x494) & 1)) {
                 if (!(FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff))
-                    m = (m | 2) & 0xffff;
+                    m |= 2;
             }
         }
-        if (uf & 4) {
+        if (f & 4) {
             if (*(int *)(o + 0x494) & 1) {
-                m = (m | 4) & 0xffff;
+                m |= 4;
                 r = 1;
             }
         }
-        if (uf & 8) {
+        if (f & 8) {
             if (!(*(int *)(o + 0x494) & 1)) {
                 if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x50)
-                    m = (m | 8) & 0xffff;
+                    m |= 8;
             }
         }
-        if (uf & 0x10) {
+        if (f & 0x10) {
             if (!(*(int *)(o + 0x494) & 1)) {
                 if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x30)
-                    m = (m | 0x10) & 0xffff;
+                    m |= 0x10;
             }
         }
-        if (uf & 0x20) {
+        if (f & 0x20) {
             if (!(*(int *)(o + 0x494) & 1)) {
                 if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x40)
-                    m = (m | 0x20) & 0xffff;
+                    m |= 0x20;
             }
         }
         if (one) {
-            if ((((m & 0xffff) | 1) & 0xffff) == uf)
+            if ((unsigned short)(m | 1) == f)
                 r = 1;
         } else {
-            if ((m & 0xffff) & uf)
+            if (m & f)
                 r = 1;
         }
     }
