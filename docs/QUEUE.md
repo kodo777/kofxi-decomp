@@ -2719,7 +2719,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2707 | 0x336fe0 | FUN_00336fe0 | 592 | rest | calls5,rodata2 | 0013c3f0 0013e7f0 00140740 0018a9f0 00337230 | parked | parked after batch 20261113-212107 / batch note: best 96.2%: early-return layout differs (target: 0x9bd590 test is beqz;nop;move v0,zero;b end;nop, o0 test is bnezl li 1; ours beqz+b with slot). Tried flat early returns, nested if(g_9e9738==0){...}, if/else nesting of g_9bd590 (94.9%); untried: switch(g_9bd590){case 0:..;default:return 0} |
 | 2708 | 0x34ecb0 | FUN_0034ecb0 | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | parked | parked after batch 20261113-212107 / batch note: best 97.2%: only init order of i/p/off (s4/s2/s1 inits) and a4/a5 vs t0/t1 temps + slti dest (at vs v0) differ; struct ptr base fixed load; tried decl order, n temp, int* vs struct |
 | 2709 | 0x351c90 | FUN_00351c90 | 592 | rest | calls5,rodata3 | 0010f948 00171b30 sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
-| 2710 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | todo |  |
+| 2710 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | todo | retry: interrupted run, never verified |
 | 2711 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | todo |  |
 | 2712 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | todo |  |
 | 2713 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | todo |  |
