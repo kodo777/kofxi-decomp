@@ -2673,7 +2673,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2661 | 0x30ab40 | FUN_0030ab40 | 528 | rest | calls11,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | matched | src/fun_0030ab40.c |
 | 2662 | 0x32dee0 | FUN_0032dee0 | 528 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | parked | parked after batch 20261113-212107 / batch note: best 65.9%: compiler sinks offset calc ((p[0]<<6)/2 + base) after first call keeping p[0] in s0; target computes base+offset into s0 before the calls. Tried s temp, x local, int off, calc order vs p+=4; all same output |
 | 2663 | 0x34acb0 | FUN_0034acb0 | 528 | rest | calls5 | 001272d8 001a48c0 002099d0 task_setOrCreate 0034a8a0 | matched | src/fun_0034acb0.c |
-| 2664 | 0x3565f0 | FUN_003565f0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
+| 2664 | 0x3565f0 | FUN_003565f0 | 528 | rest | calls2 | array_setS16 0018a040 | failed | best 91.1%: only ee4/ee8 global RMW ordering in case 1 differs (target: lw ee4, lw ee8, sw ee8, then ori 0x40 + sw ee4 after; ours stores ee4 before loading ee8). Tried separate /=, combined expr, temps, statement swaps; if/// tails fixed with (a&0x80)//(a&0x40000) |
 | 2665 | 0x3577b0 | FUN_003577b0 | 528 | rest | calls2 | array_setS16 0018a040 | todo |  |
 | 2666 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | todo |  |
 | 2667 | 0x1662d0 | FUN_001662d0 | 544 | rest | calls1,fpu | 00167e00 | todo |  |
