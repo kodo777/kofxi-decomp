@@ -2714,7 +2714,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2702 | 0x151820 | FUN_00151820 | 592 | rest | calls10,fpu,rodata1 | 00150ba0 00150f20 001521d0 00152ee0 00153000 00153370 task_c | matched | src/fun_00151820.c |
 | 2703 | 0x174cf0 | FUN_00174cf0 | 592 | rest | calls1,fpu | 001788c0 | matched | src/fun_00174cf0.c |
 | 2704 | 0x185050 | FUN_00185050 | 592 | rest | calls1 | 0017dac0 | matched | src/fun_00185050.c |
-| 2705 | 0x18e810 | FUN_0018e810 | 592 | rest | calls11 | 0018e7a0 0018ec60 00197ff0 00198080 00198200 heap_allocFirst | todo |  |
+| 2705 | 0x18e810 | FUN_0018e810 | 592 | rest | calls11 | 0018e7a0 0018ec60 00197ff0 00198080 00198200 heap_allocFirst | failed | best 94.6%: structure matches (switch cases 0,1,2, break to shared return 0, if-wrapped early return 1); only s-register allocation differs (target s0=slot s1=off s2=s s3=CharRes* s4=a, ours s2=slot s3=s s0=r), p/slot reuse of s0 in case 0 not reproduced; also 16 bytes short |
 | 2706 | 0x1918c0 | FUN_001918c0 | 592 | rest | calls9 | 00191b10 00191b60 00191bb0 00191c00 00191c40 00191c70 00191c | todo |  |
 | 2707 | 0x336fe0 | FUN_00336fe0 | 592 | rest | calls5,rodata2 | 0013c3f0 0013e7f0 00140740 0018a9f0 00337230 | todo |  |
 | 2708 | 0x34ecb0 | FUN_0034ecb0 | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | todo |  |
