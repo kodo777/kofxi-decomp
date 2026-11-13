@@ -2731,7 +2731,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2719 | 0x332f20 | FUN_00332f20 | 608 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | matched | src/fun_00332f20.c |
 | 2720 | 0x3477d0 | FUN_003477d0 | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 003476 | matched | src/fun_003477d0.c |
 | 2721 | 0x3516e0 | FUN_003516e0 | 608 | rest | calls5 | 00127120 002099d0 002ed2f0 002ed460 00350dc0 | parked | parked after batch 20261114-040500 / batch note: best 99.9%: only stack-slot layout differs (target idx 0x38, buf2 0x48, buf1 0x68, buf3 0x88; ours buf2 0x30, buf1 0x50, idx 0x78) plus one addu operand order; tried 4 local declaration orders, out folded into buf3[7] |
-| 2722 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | todo |  |
+| 2722 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | failed | best 92.7%: only the second fill loop differs (still unrolled with for; first loop as do-while{p[0];i+=8;...} matched). Next: convert second loop to the same do-while form. Params int a,b,c,d; unsigned char ia=a; last index uses (a&0xff) |
 | 2723 | 0x14be50 | FUN_0014be50 | 624 | rest | calls3 | 0014af50 0014b550 0014ba70 | todo |  |
 | 2724 | 0x163290 | FUN_00163290 | 624 | rest | calls6,rodata3 | task_create 00155ca0 00162ff0 00163080 00163500 00189ef0 | todo |  |
 | 2725 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | todo |  |
