@@ -29,7 +29,7 @@ extern int g_1da47a0;                /* 0x1DA47A0 */
 extern int g_1da479c;                 /* 0x1DA479C */
 extern int g_1da4798;                 /* 0x1DA4798 */
 extern int g_1da4794;                 /* 0x1DA4794 */
-extern int g_1da4790;                 /* 0x1DA4790 */
+extern unsigned short *g_1da4790;                /* 0x1DA4790 */
 extern int g_1da4780;                 /* 0x1DA4780 */
 extern int g_1dde900;                /* 0x1DDE900 */
 extern char *g_1ddea38;               /* 0x1DDEA38 */
