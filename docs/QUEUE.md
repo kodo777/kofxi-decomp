@@ -2687,7 +2687,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2675 | 0x207cf0 | FUN_00207cf0 | 544 | rest | calls2 | 00102810 0010cee0 | parked | parked after batch 20261113-212107 / batch note: best 97.8%: remaining diffs: p lives in v1 instead of s5 (regalloc), -0x8000 folded into 0x7100 (target adds 0x7100 then -0x8000 separately), pcpyld for first 128-bit constant not produced (we emit two sd from lui/ori). Tried: g_1dc0370 as volatile int, ternary vs if/else, temp t (optimized away) |
 | 2676 | 0x302f50 | FUN_00302f50 | 544 | rest | calls5,fpu | fptodp 00122918 00122f78 003128d0 00312900 | parked | parked after batch 20261113-212107 / batch note: best 90.0%: unsigned w/h, chained stores, (unsigned) cast on float->int, struct Quad fit; remaining diff is prologue register assignment (ox/oy/ptr in s5/s4/s3 vs ours s4/s3/s5, fs0/fs1 swapped for sin/cos, base lui placed early in target) not solved by local decl order or explicit pointer |
 | 2677 | 0x327cf0 | FUN_00327cf0 | 544 | rest | calls3 | 00155ca0 001a0560 00321f90 | matched | src/fun_00327cf0.c |
-| 2678 | 0x140350 | FUN_00140350 | 560 | rest | calls3 | 0013e750 0016a220 00171ab0 | todo |  |
+| 2678 | 0x140350 | FUN_00140350 | 560 | rest | calls3 | 0013e750 0016a220 00171ab0 | matched | src/fun_00140350.c |
 | 2679 | 0x183340 | FUN_00183340 | 560 | rest | calls3,fpu,rodata1 | math_fabsf 0013e6a0 00164b90 | todo |  |
 | 2680 | 0x1854f0 | FUN_001854f0 | 560 | rest | calls1 | 00189f60 | todo |  |
 | 2681 | 0x186220 | FUN_00186220 | 560 | rest | calls6 | 0016abf0 00185fb0 00186e70 00189ec0 00189f20 0018b070 | todo |  |
