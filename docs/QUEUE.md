@@ -2758,7 +2758,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2746 | 0x173330 | FUN_00173330 | 672 | rest | calls1 | 001717c0 | parked | parked after batch 20261114-090500 / batch note: best 89.4%: int a/b params with ushort casts, held/head if-else senses, head local h, q ptr for ring entry now match; remaining: x/y history-shift block order (target loads x0,y0 first, a3=0 after) and clamp n>64 branch-likely sense (beqzl vs bnezl, j=0 dup). tried loop vs unrolled, ternary-style clamp |
 | 2747 | 0x1a39a0 | FUN_001a39a0 | 672 | rest | calls7,rodata9 | 0010f948 001159b8 00115bc0 00115c50 00115fe8 001a3d10 001a7f | matched | src/fun_001a39a0.c |
 | 2748 | 0x335420 | FUN_00335420 | 672 | rest | calls5,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336af0 | parked | parked after batch 20261114-090500 / batch note: best 97.3%: switch var lives in a2 instead of a3 and lui a0 (fn ptr) scheduled earlier in cases 1-5/6-10; tried local n, y temp, signed char param, shift form |
-| 2749 | 0x350ff0 | FUN_00350ff0 | 672 | rest | calls3,rodata1 | 0010f948 002ed2f0 00350dc0 | todo |  |
+| 2749 | 0x350ff0 | FUN_00350ff0 | 672 | rest | calls3,rodata1 | 0010f948 002ed2f0 00350dc0 | matched | src/fun_00350ff0.c |
 | 2750 | 0x142520 | FUN_00142520 | 688 | rest | calls5,rodata1 | 0012f9c0 001635f0 001647c0 0016b220 00189f20 | todo |  |
 | 2751 | 0x1a36f0 | FUN_001a36f0 | 688 | rest | calls13,rodata6 | 0010f948 001103a8 00111f08 00115098 00115778 00115fe8 001164 | todo |  |
 | 2752 | 0x314180 | FUN_00314180 | 688 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
