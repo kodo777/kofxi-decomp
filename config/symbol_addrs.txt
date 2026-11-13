@@ -11450,6 +11450,7 @@ g_9cb290 = 0x9CB290;
 g_ents_9cbd50 = 0x9CBD50;
 g_9cec80 = 0x9CEC80;
 g_9db288 = 0x9DB288;
+D_9E7EE0 = 0x9E7EE0;
 g_practiceSaved = 0x9E8AE0;
 g_9e8ae1 = 0x9E8AE1;
 g_9e8ae2 = 0x9E8AE2;
