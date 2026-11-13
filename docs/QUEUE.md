@@ -2743,7 +2743,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2731 | 0x1770d0 | FUN_001770d0 | 640 | rest | calls4 | 001769b0 00178040 0019f340 0019f390 | parked | parked after batch 20261114-040500 / batch note: best 91.9%: s3 var/ptr register assignment differs (s3 var must be first-allocated, target s1=entry s2=flags), load order of g_9baf68/g_9ba7c0/g_9ba7d8 and sltu/xori on FUN_00178040 result missing; tried local order, ==0 vs !=0 structure, pointer temp, ushort s3 |
 | 2732 | 0x180e60 | FUN_00180e60 | 640 | rest | calls15 | 0012fe90 00168240 0017ea30 0017f860 0017fe30 0017fed0 001800 | parked | parked after batch 20261114-040500 / batch note: best 98.9%: only the load order of a0=*(p+0x51c) vs a2=*(p+0x36d) before FUN_0017fed0 differs (ours lbu a2 in delay slot, target lw a0); tried temps q/k, braces, arg order |
 | 2733 | 0x197950 | FUN_00197950 | 640 | rest | calls1,fpu | math_fabsf | matched | src/fun_00197950.c |
-| 2734 | 0x309a20 | FUN_00309a20 | 640 | rest | calls1,fpu | 00309d70 | todo |  |
+| 2734 | 0x309a20 | FUN_00309a20 | 640 | rest | calls1,fpu | 00309d70 | matched | src/fun_00309a20.c |
 | 2735 | 0x32e360 | FUN_0032e360 | 640 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2736 | 0x145900 | FUN_00145900 | 656 | rest | calls2 | 00142270 0018a010 | todo |  |
 | 2737 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | todo |  |

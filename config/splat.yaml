@@ -2007,7 +2007,8 @@ segments:
       - [0x209840, c, fun_00309740]   # game
       - [0x209870, c, fun_00309770]   # game
       - [0x2099C0, c, fun_003098c0]   # game
-      - [0x209B20, asm, game_309a20]   # game
+      - [0x209B20, c, fun_00309a20]   # game
+      - [0x209DA0, asm, game_309ca0]   # game
       - [0x209EC0, c, fun_00309dc0]   # game
       - [0x209F20, c, fun_00309e20]   # game
       - [0x209F80, asm, game_309e80]   # game
