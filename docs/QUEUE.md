@@ -2737,7 +2737,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2725 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | parked | parked after batch 20261114-040500 / batch note: best 99.5%: only s0/s1 swap (handle vs size/q); tried decl order, register, nesting shapes |
 | 2726 | 0x17e2d0 | FUN_0017e2d0 | 624 | rest | calls6 | 0012fe90 0017d830 0017d950 0017dac0 0018a010 0018e400 | parked | parked after batch 20261114-040500 / batch note: best 94.8%: only FUN_0018e400 call args order differs (target lhu a2 before call with lw a1 in delay slot; ours lw a1 then jal with lhu in slot), both branches. Tried temp e, param types, branch swap, uchar flag |
 | 2727 | 0x2041d0 | FUN_002041d0 | 624 | rest | calls1 | 001272d8 | matched | src/fun_002041d0.c |
-| 2728 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | todo |  |
+| 2728 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | failed | best 98.1%: only load order/reg alloc in 0x4000 branch (f64 loaded before f20 in target, ours hoists f20 into a0); tried temporaries, reordered sums, inline |
 | 2729 | 0x32e0f0 | FUN_0032e0f0 | 624 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2730 | 0x16a3d0 | FUN_0016a3d0 | 640 | rest | calls1 | 0016a3d0 | todo |  |
 | 2731 | 0x1770d0 | FUN_001770d0 | 640 | rest | calls4 | 001769b0 00178040 0019f340 0019f390 | todo |  |

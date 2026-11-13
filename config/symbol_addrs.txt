@@ -11417,6 +11417,7 @@ g_9becb8 = 0x9BECB8;
 g_9bece0 = 0x9BECE0;
 g_9bef90 = 0x9BEF90;
 D_9BF240 = 0x9BF240;
+g_9bf242 = 0x9BF242;
 g_practice = 0x9CB240;
 g_9cb241 = 0x9CB241;
 g_9cb242 = 0x9CB242;
