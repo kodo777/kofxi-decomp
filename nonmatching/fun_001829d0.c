@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.3%: ours 28 bytes short; opening flag block (530&0xc0) merges duplicate 18/20 stores and omits li -193 hoist; t>=0 test emits bltzl vs target slti+bnezl. Tried if/else order, local f, !(t>=0), switch for i */
+/* NON-MATCHING best attempt: best 96.3%: ours 24 bytes short. 't <= -1' fixed slti+bnezl (was bltzl). Left: target keeps dead copies of branch-likely delay-slot instrs everywhere (li -193, lw 0x498 x2 in loop switch, move a0,s0 x2 before FUN_0017e800/FUN_0017f860 calls) and does not tail-merge the duplicate 0x18/0x20 zero stores in the 0x530&0xc0 block. Tried if/else order, gotos in flag block, switch for i, local f. Next: return/inline-function structure (MATCHING-TIPS: dead copies = return not break), split into static inline helpers */
 #include "symbols.h"
 #include "scene.h"
 
@@ -22,17 +22,18 @@ void FUN_001829d0(char *arg)
             if (I(o, 0x1c) == 0) {
                 I(o, 0x18) = 0;
                 I(o, 0x20) = 0;
-            } else {
-                I(o, 0x530) = f & ~0xc0;
+                goto next;
             }
-        } else {
-            I(o, 0x18) = 0;
-            I(o, 0x20) = 0;
+            I(o, 0x530) = f & ~0xc0;
+            goto next;
         }
+        I(o, 0x18) = 0;
+        I(o, 0x20) = 0;
     }
+next:
     if (I(o, 0x538) & 0x4000) {
         signed char t = *(signed char *)(o + 0x57c);
-        if (!(t >= 0)) return;
+        if (t <= -1) return;
         *(signed char *)(o + 0x57c) = t - 1;
         if (t == 0) {
             *(unsigned char *)(o + 0xf6) = 14;
