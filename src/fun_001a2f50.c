@@ -14,7 +14,7 @@ typedef struct S1A {
 /* FUN_001a2f50 0x1A2F50, 416 bytes */
 void FUN_001a2f50(S1A *p)
 {
-    if (g_9bea00[p->f4 * 4] != 0) {
+    if (g_9bea00[p->f4][0] != 0) {
         if (g_9cb258[p->f4 * 9] != 0 && p->f0 != 0) {
             if (p->f24-- > 0) {
                 p->f5 = 0;

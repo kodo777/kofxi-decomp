@@ -2748,7 +2748,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2736 | 0x145900 | FUN_00145900 | 656 | rest | calls2 | 00142270 0018a010 | matched | src/fun_00145900.c |
 | 2737 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | matched | src/fun_001543f0.c |
 | 2738 | 0x1829d0 | FUN_001829d0 | 656 | rest | calls5,rodata1 | 0017e790 0017e800 0017e810 0017f860 00182d40 | parked | parked after batch 20261114-090500 / batch note: best 96.3%: ours 24 bytes short. 't <= -1' fixed slti+bnezl (was bltzl). Left: target keeps dead copies of branch-likely delay-slot instrs everywhere (li -193, lw 0x498 x2 in loop switch, move a0,s0 x2 before FUN_0017e800/FUN_0017f860 calls) and does not tail-merge the duplicate 0x18/0x20 zero stores in the 0x530&0xc0 block. Tried if/else order, gotos in flag block, switch for i, local f. Next: return/inline-function structure (MATCHING-TIPS: dead copies = return not break), split into static inline helpers |
-| 2739 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | todo |  |
+| 2739 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | matched | src/fun_001a1f40.c |
 | 2740 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
 | 2741 | 0x30ff20 | FUN_0030ff20 | 656 | rest | calls11,rodata2 | 0012f960 0014b8a0 0014e3f0 task_create scene_change 0017db00 | todo |  |
 | 2742 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | todo |  |

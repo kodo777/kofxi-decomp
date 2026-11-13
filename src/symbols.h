@@ -833,7 +833,7 @@ extern void (*g_tbl_363b40[])(int, int); /* 0x363B40 */
 extern SceneFn g_tbl_363bc0[];           /* 0x363BC0 */
 extern unsigned short g_9bb838; /* 0x9BB838 */
 extern char g_35e990[];         /* 0x35E990 */
-extern unsigned char g_9bea00[]; /* 0x9BEA00, 4-byte stride */
+extern unsigned char g_9bea00[][4];/* 0x9BEA00, 4-byte stride */
 void FUN_00206190(void *, void *, int, int, int);
 extern signed char *g_39a2a0[]; /* 0x39A2A0 */
 extern signed char g_39a240[];  /* 0x39A240 */
