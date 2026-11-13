@@ -2699,7 +2699,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2687 | 0x3101b0 | FUN_003101b0 | 560 | rest | calls6 | 0012f960 scene_change 0017db00 0018a040 003112f0 0033ba10 | matched | src/fun_003101b0.c |
 | 2688 | 0x324000 | FUN_00324000 | 560 | rest | calls1,fpu | 00151af0 | parked | parked after batch 20261113-212107 / batch note: best 91.8%: only cvt.s.w/swc1 scheduling differs (target converts A,C, stores o0,o1,o2,o7, then converts D,B; ours hoists all four cvts). Switch(mode) 0/1/2 with (short) casts on px/py as int matched the integer part; float temps and store reorder did not change scheduling. |
 | 2689 | 0x329d90 | FUN_00329d90 | 560 | rest | calls7 | 0014e340 00171b30 side_resetByMode gfx_setFadeColors 00322b6 | matched | src/fun_00329d90.c |
-| 2690 | 0x32f4b0 | FUN_0032f4b0 | 560 | rest | calls6,fpu,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo |  |
+| 2690 | 0x32f4b0 | FUN_0032f4b0 | 560 | rest | calls6,fpu,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | skip | 100% objdiff match in nonmatching/fun_0032f4b0.c, but 24-byte jump table at 0x404630 followed by s_404648 (used by other units): needs infra support for non-16 rodata ranges (MATCHING-TIPS 54) |
 | 2691 | 0x3394c0 | FUN_003394c0 | 560 | rest | calls2 | 0012a0f8 00302ea0 | todo |  |
 | 2692 | 0x34b870 | FUN_0034b870 | 560 | rest | calls6,rodata8 | 0020a460 0020a660 0020db00 0020dc30 0020df80 0020e310 | todo |  |
 | 2693 | 0x13d540 | FUN_0013d540 | 576 | rest | calls9 | 0013d780 0013d7e0 0013d860 0013e170 0013e1a0 0013e6c0 0013e6 | todo |  |
