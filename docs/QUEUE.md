@@ -2746,7 +2746,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2734 | 0x309a20 | FUN_00309a20 | 640 | rest | calls1,fpu | 00309d70 | matched | src/fun_00309a20.c |
 | 2735 | 0x32e360 | FUN_0032e360 | 640 | rest | calls2 | 00102810 0010cee0 | parked | parked after batch 20261114-090500 / batch note: best 55.0%: 12-arg GS packet builder (args 8-11 on stack); (Pkt*)0x1DDE510 gives 55% with per-store lui; extern char g_1dde510[] cast gives target's lui/addiu base form (51%) but reg alloc (target t4 base, v0/v1 temps) and store order differ. Tried: &struct (per-access lui), array, char array, abs ptr |
 | 2736 | 0x145900 | FUN_00145900 | 656 | rest | calls2 | 00142270 0018a010 | matched | src/fun_00145900.c |
-| 2737 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | todo |  |
+| 2737 | 0x1543f0 | FUN_001543f0 | 656 | rest | calls13,rodata2 | 001297c8 0018f2b0 0019f300 001a3db0 001a40d0 00309710 003097 | matched | src/fun_001543f0.c |
 | 2738 | 0x1829d0 | FUN_001829d0 | 656 | rest | calls5,rodata1 | 0017e790 0017e800 0017e810 0017f860 00182d40 | todo |  |
 | 2739 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | todo |  |
 | 2740 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | todo |  |
