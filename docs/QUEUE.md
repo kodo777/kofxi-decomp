@@ -870,7 +870,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 858 | 0x194e10 | FUN_00194e10 | 560 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
 | 859 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 860 | 0x160790 | FUN_00160790 | 576 | leaf | - |  | matched | src/fun_00160790.c |
-| 861 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | parked | pass 4 (2026-11-08): retried, 99.4 -> 99.5%, left: base register swap / batch note: best 99.5%: pass-4 retry: q base as (char *)&g_sides[0].member[0].m01 + s*0x248 fixed the member loads (+0x20/+0x40); left: in the g_92f35a == 0 branch CW materializes g_sides+1 (b01) before g_sides+0x14D (m01) and swaps a1/v0. Tried b01 via g_sides[s].b01, char* base, pointer temp, shared o, single expression, member[b01&0xf].m01 (6 forms, all the same swap). Permuter candidate |
+| 861 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | matched | src/fun_0018b7c0.c |
 | 862 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
 | 863 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | matched | src/fun_0031e590.c |
 | 864 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
