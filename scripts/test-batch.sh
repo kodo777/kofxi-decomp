@@ -7,6 +7,7 @@
 # tools/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
 #   --reuse  keep using an existing worktree (build/test-batch/wt) instead of recreating it: skips the full rebuild (first run: a few minutes)
 #   --keep   leave the worktree in place afterwards (inspect build/test-batch/wt/logs and build/stray/)
+# Run from a linked worktree (git worktree add), it first links/copies the main checkout's ignored build inputs into that worktree (provision).
 # Scenarios (N = items per batch; every stub item otherwise does nothing, so it is an "unmatched" item):
 #   zero      item leaves a 0-byte file at the repo root          -> moved to build/stray/<stamp>/, batch finishes (exit 0)
 #   tmpnote   item leaves docs/LOG.md.tmpnote                      -> moved, exit 0
@@ -22,11 +23,35 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
 REUSE=0; KEEP=0
 for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; *) echo "usage: scripts/test-batch.sh [--reuse] [--keep]"; exit 2;; esac; done
 if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a real batch is running, refusing"; exit 9; fi
-[ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; exit 3; }
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
-MARK=$BASE/mark; : > "$MARK"; export PYTHONDONTWRITEBYTECODE=1
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
-printf '.venv\ntools/bin\ntools/dl\ntools/mwccgap\n' > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
+printf '.venv\nanalysis\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n' > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
+
+# provision SRC DST: give checkout DST the ignored build inputs of checkout SRC (each step only if DST lacks it, so it is safe to repeat):
+# analysis, .venv and tools/ entries symlinked (read-only use), build outputs (not permuter/test/stray/scratch dirs or nested worktrees), asm,
+# assets and include/macro.inc copied (reflink where possible; copied build outputs get fresh mtimes, so make does not rebuild them)
+provision() {
+  local S=$1 D=$2 d c f b
+  [ -e "$D/analysis" ] || ln -s "$S/analysis" "$D/analysis"; [ -e "$D/.venv" ] || ln -s "$S/.venv" "$D/.venv"
+  for d in bin dl mwccgap; do [ -e "$D/tools/$d" ] || ln -s "$S/tools/$d" "$D/tools/$d"; done
+  for c in "$S"/tools/compilers/*; do b=$(basename "$c"); [ "$b" = .gitkeep ] || [ -e "$D/tools/compilers/$b" ] || ln -s "$c" "$D/tools/compilers/$b"; done
+  [ -d "$S/tools/wibo" ] && { [ -e "$D/tools/wibo" ] || ln -s "$S/tools/wibo" "$D/tools/wibo"; }
+  mkdir -p "$D/build"
+  for f in "$S"/build/*; do b=$(basename "$f")
+    case "$b" in permuter|permuter_seeds|permuter_queue.tsv|test-batch|stray|scratch|batch.lock) continue;; esac
+    [ -e "$f/.git" ] && continue                      # a nested worktree (e.g. build/wt-*)
+    [ -e "$D/build/$b" ] || cp -r --reflink=auto "$f" "$D/build/"
+  done
+  for d in asm assets; do [ -e "$D/$d" ] || cp -r --reflink=auto "$S/$d" "$D/$d"; done
+  [ -e "$D/include/macro.inc" ] || cp --reflink=auto "$S/include/macro.inc" "$D/include/macro.inc"
+}
+# run from a linked worktree (git worktree add): it has none of those inputs, so take them from the main checkout first
+MAIN=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd)
+if [ "$MAIN" != "$ROOT" ] && { [ ! -e "$ROOT/analysis" ] || [ ! -e "$ROOT/build/labels.json" ] || [ ! -e "$ROOT/asm" ]; }; then
+  echo "linked worktree: provisioning build inputs from $MAIN ..."; provision "$MAIN" "$ROOT"
+fi
+[ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; git status --short | head -5; exit 3; }
+MARK=$BASE/mark; : > "$MARK"; export PYTHONDONTWRITEBYTECODE=1
 fail=0; ok() { echo "  PASS: $*"; }; bad() { echo "  FAIL: $*"; fail=1; }
 
 # ---- worktree ----
@@ -35,15 +60,7 @@ if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune
   git worktree add -q --detach "$WT" HEAD || exit 2
-  ln -s "$ROOT/analysis" "$WT/analysis"; ln -s "$ROOT/.venv" "$WT/.venv"
-  for d in bin dl mwccgap; do ln -s "$ROOT/tools/$d" "$WT/tools/$d"; done
-  for c in "$ROOT"/tools/compilers/*; do [ "$(basename "$c")" = .gitkeep ] || ln -s "$c" "$WT/tools/compilers/$(basename "$c")"; done
-  [ -d "$ROOT/tools/wibo" ] && ln -s "$ROOT/tools/wibo" "$WT/tools/wibo"
-  echo "copying build/ (first run) ..."; mkdir -p "$WT/build"
-  # build outputs get fresh mtimes (newer than the checkout), so make does not rebuild what is already there; permuter/test dirs are not copied
-  for f in "$ROOT"/build/*; do case "$(basename "$f")" in permuter|permuter_seeds|permuter_queue.tsv|test-batch|stray|scratch|batch.lock) ;; *) cp -r --reflink=auto "$f" "$WT/build/";; esac; done
-  # ignored but needed files of the main checkout
-  cp -r --reflink=auto "$ROOT/asm" "$WT/asm"; cp -r --reflink=auto "$ROOT/assets" "$WT/assets"; cp --reflink=auto "$ROOT/include/macro.inc" "$WT/include/macro.inc"
+  echo "copying build/ (first run) ..."; provision "$ROOT" "$WT"
 fi
 cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
@@ -172,7 +189,7 @@ else bad "parked_perm.py: exit $rc, output '$cand'"; fi
 cd "$ROOT" || exit 2
 touched=$(find tools analysis/ -follow -newer "$MARK" -type f 2>/dev/null | head -5)
 [ -z "$touched" ] && ok "nothing modified under the real tools/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
-[ -z "$(env -u GIT_CONFIG_COUNT git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
+[ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ $fail = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 exit $fail
