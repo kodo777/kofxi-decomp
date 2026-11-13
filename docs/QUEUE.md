@@ -2683,7 +2683,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2671 | 0x1844e0 | FUN_001844e0 | 544 | rest | calls5 | 00160f80 001619d0 00183930 00183ad0 00189e50 | parked | parked after batch 20261113-212107 / batch note: best 95.7%: target keeps 4 saved regs (s0=side, s1=separate andi copy as index, s2=ret, s3=p, frame 0x100); ours merges s/i (3 regs, 0xf0). Tried i/j copies, unsigned char/int s, u8-returning callee, if/else swap (matched beqzl), r=-1 first; retry (opus): unsigned char s + i=s + direct s compare (95.7), switch(s) case 0/4 (94.1, worse), int s + (unsigned char)s casts (95.7). Next: permuter, or inline helper with u8 param. Data arrays 0x363db0-0x363e60 need --rodata (.data). |
 | 2672 | 0x188710 | FUN_00188710 | 544 | rest | calls6 | 001601a0 0016a000 00171ab0 00171b30 001886c0 00188930 | matched | src/fun_00188710.c |
 | 2673 | 0x1983b0 | FUN_001983b0 | 544 | rest | calls1,rodata2 | heap_allocFirstFit64 | skip | needs infra: jump table 0x3de940-0x3de984 is followed by string s_3de988 at 0x3de988 (not 16-aligned), so the unit's rodata range cannot be expressed; also table 0x3de930 is shared (D_003DE930 used by FUN_001986e0). C draft (LZ unpack, 17-case fallthrough copy switch) in nonmatching/fun_001983b0.c |
-| 2674 | 0x1a01e0 | FUN_001a01e0 | 544 | rest | calls2 | 0019fe60 0019ff00 | todo |  |
+| 2674 | 0x1a01e0 | FUN_001a01e0 | 544 | rest | calls2 | 0019fe60 0019ff00 | matched | src/fun_001a01e0.c |
 | 2675 | 0x207cf0 | FUN_00207cf0 | 544 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2676 | 0x302f50 | FUN_00302f50 | 544 | rest | calls5,fpu | fptodp 00122918 00122f78 003128d0 00312900 | todo |  |
 | 2677 | 0x327cf0 | FUN_00327cf0 | 544 | rest | calls3 | 00155ca0 001a0560 00321f90 | todo |  |
