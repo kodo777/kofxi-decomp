@@ -2734,7 +2734,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2722 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | parked | parked after batch 20261114-040500 / batch note: best 92.7%: only the second fill loop differs (still unrolled with for; first loop as do-while{p[0];i+=8;...} matched). Next: convert second loop to the same do-while form. Params int a,b,c,d; unsigned char ia=a; last index uses (a&0xff) |
 | 2723 | 0x14be50 | FUN_0014be50 | 624 | rest | calls3 | 0014af50 0014b550 0014ba70 | matched | src/fun_0014be50.c |
 | 2724 | 0x163290 | FUN_00163290 | 624 | rest | calls6,rodata3 | task_create 00155ca0 00162ff0 00163080 00163500 00189ef0 | parked | parked after batch 20261114-040500 / batch note: best 82.5%: target spills short args dx/dy to stack (sh a2,0xae(sp); sh a3,0xac(sp)) with b in s8 and slot*4 in s7; ours keeps them in s7/s8. six wants daddiu s6,zero,1 (long/ushort/int all failed). g_sides+0x90 base is lui/addiu once in target, ours folds %lo. Tried: K&R, unprototyped task_create, volatile &dx, base-pointer form. |
-| 2725 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | todo |  |
+| 2725 | 0x177750 | FUN_00177750 | 624 | rest | calls7 | 00163e40 0019f280 0019f560 0019f570 0019f5c0 001a5270 001a53 | failed | best 99.5%: only s0/s1 swap (handle vs size/q); tried decl order, register, nesting shapes |
 | 2726 | 0x17e2d0 | FUN_0017e2d0 | 624 | rest | calls6 | 0012fe90 0017d830 0017d950 0017dac0 0018a010 0018e400 | todo |  |
 | 2727 | 0x2041d0 | FUN_002041d0 | 624 | rest | calls1 | 001272d8 | todo |  |
 | 2728 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | todo |  |
