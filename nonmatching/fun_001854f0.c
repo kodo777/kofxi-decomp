@@ -1,0 +1,92 @@
+/* NON-MATCHING best attempt: best 90.4%: prologue schedule differs (target does dsll32/dsra32 of param and lui's in different order, base regs t0/t1/t2), operand order of b28+(v&0xf) addu; tried mp local, idx/s2 order, hi placement, inline hi */
+#include "symbols.h"
+#include "scene.h"
+
+typedef struct F1854f0Inner {
+    short x0, x2;
+    char pad04[0x48 - 4];
+    int i48, i4c;
+    char pad50[0x8c - 0x50];
+    unsigned char b8c;
+    char pad8d[0xdc - 0x8d];
+    int dc;
+    char pade0[0xf2 - 0xe0];
+    unsigned short hf2;
+    char padf4[0x35d - 0xf4];
+    unsigned char b35d;
+    char pad35e;
+    unsigned char b35f;
+    char pad360[0x36d - 0x360];
+    unsigned char b36d;
+    char pad36e;
+    unsigned char b36f;
+    char pad370[0x3a4 - 0x370];
+    unsigned short h3a4;
+} F1854f0Inner;
+typedef struct F1854f0Obj { char pad[0x10]; F1854f0Inner *inner; } F1854f0Obj;
+typedef struct F1854f0Arg {
+    unsigned char side;
+    char pad01[0x0a - 1];
+    unsigned char b0a[9];
+    unsigned char b13;
+    short h14;
+    unsigned char b16;
+    char pad17;
+    short h18, h1a;
+    unsigned short h1c;
+} F1854f0Arg;
+typedef struct F1854f0Ret { char pad[0x10]; short *p; } F1854f0Ret;
+
+extern F1854f0Ret *FUN_00189f60(int);
+extern unsigned short tbl_363e90[];
+
+/* FUN_001854f0 0x1854F0, 560 bytes */
+void FUN_001854f0(F1854f0Arg *arg, short v)
+{
+    int s = arg->side * 0x248;
+    unsigned char hi = (v & 0xf0) >> 4;
+    F1854f0Obj **mp = (F1854f0Obj **)((char *)&g_sides[0].memberPtr[0] + s);
+    unsigned char idx = ((unsigned char *)&g_sides[0].b28 + s)[v & 0xf];
+    F1854f0Inner *s2 = mp[*((unsigned char *)&g_sides[0].b03 + s)]->inner;
+    F1854f0Obj *o2 = mp[idx];
+    F1854f0Inner *s1 = o2->inner;
+    unsigned char *q;
+
+    if (((int *)((char *)&g_sides[0].w64[2] + s))[idx] != 0 && o2 != 0) {
+        q = &arg->b0a[idx];
+        *q = 7;
+        s1->hf2 = tbl_363e90[hi];
+        s1->h3a4 |= 0x20;
+        s1->h3a4 &= ~0x20;
+        s1->h3a4 &= ~0x80;
+        s1->b35d = 0;
+        s1->b35f = 0;
+        s1->b36d = 0;
+        s1->b36f = 0;
+        {
+            short *p = FUN_00189f60(s1->dc)->p;
+            int d;
+            arg->b13 = s2->b8c;
+            arg->h14 = *p;
+            d = (arg->b13 & 2) ? 0x4e0 : -0x4e0;
+            s1->x0 = arg->h14 + (short)d;
+        }
+        s1->x2 = 0x2a0;
+        s1->i48 = 0;
+        s1->i4c = 0;
+        arg->b13 ^= 2;
+        s1->b8c = arg->b13;
+        if (arg->b16 & 2) {
+            *q = 6;
+            s1->hf2 = arg->h1c;
+            if (!(s2->b8c & 2))
+                arg->h18 = -arg->h18;
+            if (!(s2->b8c & 1))
+                arg->h1a = -arg->h1a;
+            s1->x0 = s2->x0 + arg->h18;
+            s1->x2 = s2->x2 + arg->h1a;
+            s1->i48 = 0;
+            s1->i4c = 0;
+        }
+    }
+}
