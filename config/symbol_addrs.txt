@@ -9920,6 +9920,7 @@ FUN_0034abe0 = 0x34ABE0; // type:func
 FUN_0034acb0 = 0x34ACB0; // type:func
 FUN_0034aec0 = 0x34AEC0; // type:func
 FUN_0034af70 = 0x34AF70; // type:func
+FUN_0034b030 = 0x34B030;
 FUN_0034b090 = 0x34B090; // type:func
 FUN_0034b0d0 = 0x34B0D0; // type:func
 FUN_0034b120 = 0x34B120; // type:func
