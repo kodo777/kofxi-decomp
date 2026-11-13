@@ -2689,7 +2689,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2677 | 0x327cf0 | FUN_00327cf0 | 544 | rest | calls3 | 00155ca0 001a0560 00321f90 | matched | src/fun_00327cf0.c |
 | 2678 | 0x140350 | FUN_00140350 | 560 | rest | calls3 | 0013e750 0016a220 00171ab0 | matched | src/fun_00140350.c |
 | 2679 | 0x183340 | FUN_00183340 | 560 | rest | calls3,fpu,rodata1 | math_fabsf 0013e6a0 00164b90 | parked | parked after batch 20261113-212107 / batch note: best ~93%: frame, outer switch (7-entry jtbl) and callee/s2 usage match; inner switch on t=(r&0xf0) differs: target keeps 'b end; nop' and separate 'li 1; b' block for t==0x10, ours fills delay slot with move v0,zero and orders blocks differently. Tried if-chain, switch ascending/descending case order, grouped cases. |
-| 2680 | 0x1854f0 | FUN_001854f0 | 560 | rest | calls1 | 00189f60 | failed | best 90.4%: prologue schedule differs (target does dsll32/dsra32 of param and lui's in different order, base regs t0/t1/t2), operand order of b28+(v&0xf) addu; tried mp local, idx/s2 order, hi placement, inline hi |
+| 2680 | 0x1854f0 | FUN_001854f0 | 560 | rest | calls1 | 00189f60 | parked | parked after batch 20261113-212107 / batch note: best 90.4%: prologue schedule differs (target does dsll32/dsra32 of param and lui's in different order, base regs t0/t1/t2), operand order of b28+(v&0xf) addu; tried mp local, idx/s2 order, hi placement, inline hi |
 | 2681 | 0x186220 | FUN_00186220 | 560 | rest | calls6 | 0016abf0 00185fb0 00186e70 00189ec0 00189f20 0018b070 | todo |  |
 | 2682 | 0x18cc50 | FUN_0018cc50 | 560 | rest | calls2,fpu | 00160f80 0018de30 | todo |  |
 | 2683 | 0x18efc0 | FUN_0018efc0 | 560 | rest | calls2 | 0019f350 0019f360 | todo |  |
