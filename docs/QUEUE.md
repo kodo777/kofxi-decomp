@@ -2751,7 +2751,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2739 | 0x1a1f40 | FUN_001a1f40 | 656 | rest | calls9 | 00101150 0011cad0 0011cf28 0011d3f0 0011d818 0011d950 001272 | matched | src/fun_001a1f40.c |
 | 2740 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | parked | parked after batch 20261114-090500 / batch note: best 98.9%: indexed loop (g_1cc2180+i*0x60, 0x3480+i*0x200 etc., base+=0x20400) matches all instructions; only s-regs differ: target base=s0,i=s5,p2=s1,o2=s2,p1=s3,o1=s4; ours base=s5,i=s4, rest shifted down one. Tried pointer-increment loop (97%), reusing int param as base (worse) |
 | 2741 | 0x30ff20 | FUN_0030ff20 | 656 | rest | calls11,rodata2 | 0012f960 0014b8a0 0014e3f0 task_create scene_change 0017db00 | matched | src/fun_0030ff20.c |
-| 2742 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | todo |  |
+| 2742 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | failed | best 94.3%: switch/jump table ok; case0-3 loop has ym(s3)/k(s4) s-reg swap (ym hoist), x/y lh load order (+4 first) not reproduced, case4 loop s-reg/strength-reduction differs (target s2 offset, s0 i, s3 x); tried decl orders, i=0 split, block-scoped k |
 | 2743 | 0x12fb50 | FUN_0012fb50 | 672 | rest | calls1,fpu | 001a0560 | todo |  |
 | 2744 | 0x15f0a0 | FUN_0015f0a0 | 672 | rest | calls2 | 0018a010 0018ade0 | todo |  |
 | 2745 | 0x170ec0 | FUN_00170ec0 | 672 | rest | calls9 | 0014e340 00171b30 001a0c70 side_setReady gfx_setFadeColors 0 | todo |  |
