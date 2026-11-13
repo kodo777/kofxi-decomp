@@ -2721,7 +2721,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2709 | 0x351c90 | FUN_00351c90 | 592 | rest | calls5,rodata3 | 0010f948 00171b30 sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
 | 2710 | 0x1422c0 | FUN_001422c0 | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | matched | src/fun_001422c0.c |
 | 2711 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | parked | parked after batch 20261114-040500 / batch note: best 98.7%: 608 bytes now (ushort m with compound OR, uchar r/one, ushort f used directly). Remaining: slti vs sltiu at f<2 (try f < 2u, untested), and a 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Declaring o first (assigned later) made it worse (97.9%, shifted r/one/m). |
-| 2712 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | todo | retry: best ~95%: switch(g_gameMode) + local r; remaining diff: in mod cases (%7/%15/%9) target keeps constant+result in a0 and stores immediately, ours uses v1/a1; (unsigned)double for dptoul with 17.0; tried shared r single store, no-switch, reloading g_stageId |
+| 2712 | 0x150940 | FUN_00150940 | 608 | rest | calls6 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 00350d10 | matched | src/fun_00150940.c |
 | 2713 | 0x158220 | FUN_00158220 | 608 | rest | calls2,fpu | 00164aa0 rand_unitFloat | todo |  |
 | 2714 | 0x15eaa0 | FUN_0015eaa0 | 608 | rest | calls3,fpu | 00171b30 rand_unitFloat 00351c80 | todo |  |
 | 2715 | 0x161680 | FUN_00161680 | 608 | rest | calls1 | 0031f480 | todo |  |
