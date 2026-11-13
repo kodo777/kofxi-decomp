@@ -2729,7 +2729,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2717 | 0x32dc80 | FUN_0032dc80 | 608 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | parked | parked after batch 20261114-040500 / batch note: best 75.8%: register allocation differs (loop counter/sums in different regs, target 600 bytes vs ours 580; clamp branch layout). Tried unsigned vs int temps, hoisting tint components, ternary clamp (628 bytes), >=256 compare (bigger frame) |
 | 2718 | 0x32f250 | FUN_0032f250 | 608 | rest | calls2 | 00102810 0010cee0 | parked | parked after batch 20261114-040500 / batch note: best 56.5%: 12-arg DMA packet builder at 0x1dde510; target keeps base in t4 and emits stores in source order, ours schedules/reloads differently. Tried direct struct global (34%), &global pointer (37%), (struct*)0x1dde510 register ptr (56.5%), &g+0 (56%) |
 | 2719 | 0x332f20 | FUN_00332f20 | 608 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | matched | src/fun_00332f20.c |
-| 2720 | 0x3477d0 | FUN_003477d0 | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 003476 | todo |  |
+| 2720 | 0x3477d0 | FUN_003477d0 | 608 | rest | calls7,rodata12 | 0020a460 0020a660 0020db00 0020e230 0020e310 0020e910 003476 | matched | src/fun_003477d0.c |
 | 2721 | 0x3516e0 | FUN_003516e0 | 608 | rest | calls5 | 00127120 002099d0 002ed2f0 002ed460 00350dc0 | todo |  |
 | 2722 | 0x12e9c0 | FUN_0012e9c0 | 624 | rest | calls1 | 0019f680 | todo |  |
 | 2723 | 0x14be50 | FUN_0014be50 | 624 | rest | calls3 | 0014af50 0014b550 0014ba70 | todo |  |
