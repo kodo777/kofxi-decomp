@@ -1,0 +1,58 @@
+#include "symbols.h"
+#include "scene.h"
+
+extern void FUN_0014af50(void);
+extern int FUN_0014b550(int, int, int);
+extern int FUN_0014ba70(int);
+
+/* FUN_0014be50 0x14BE50, 624 bytes */
+int FUN_0014be50(void)
+{
+    switch (g_415d28) {
+    case 0:
+        break;
+    case 1:
+        FUN_0014af50();
+        g_415d28++;
+        break;
+    case 2:
+        if (FUN_0014b550(g_sides[0].member[0].charaId, 0, 0)) {
+            g_415d28++;
+        }
+        return 0;
+    case 3:
+        if (FUN_0014b550(g_sides[0].member[1].charaId, 1, 1)) {
+            g_415d28++;
+        }
+        return 0;
+    case 4:
+        if (FUN_0014b550(g_sides[0].member[2].charaId, 2, 2)) {
+            g_415d28++;
+        }
+        return 0;
+    case 5:
+        if (FUN_0014b550(g_sides[1].member[0].charaId, 3, 3)) {
+            g_415d28++;
+        }
+        return 0;
+    case 6:
+        if (FUN_0014b550(g_sides[1].member[1].charaId, 4, 4)) {
+            g_415d28++;
+        }
+        return 0;
+    case 7:
+        if (FUN_0014b550(g_sides[1].member[2].charaId, 5, 5)) {
+            g_415d28 = 0xff;
+        }
+        return 0;
+    case 8:
+    case 0xfe:
+        if (FUN_0014ba70(g_stageId)) {
+            g_415d28++;
+        }
+        return 0;
+    case 0xff:
+        g_415d28 = 0;
+        return 1;
+    }
+}
