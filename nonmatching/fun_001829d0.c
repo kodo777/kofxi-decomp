@@ -1,0 +1,84 @@
+/* NON-MATCHING best attempt: best 95.3%: ours 28 bytes short; opening flag block (530&0xc0) merges duplicate 18/20 stores and omits li -193 hoist; t>=0 test emits bltzl vs target slti+bnezl. Tried if/else order, local f, !(t>=0), switch for i */
+#include "symbols.h"
+#include "scene.h"
+
+extern void FUN_0017e790(char *, char *);
+extern void FUN_0017e800(char *);
+extern void FUN_0017e810(char *);
+extern void FUN_0017f860(char *, unsigned short);
+extern void FUN_00182d40(char *, int);
+
+#define I(o, off) (*(int *)((o) + (off)))
+
+/* FUN_001829d0 0x1829D0, 656 bytes */
+void FUN_001829d0(char *arg)
+{
+    char *o = *(char **)(arg + 0x10);
+    int f;
+    FUN_0017e790(o, arg);
+    f = I(o, 0x530);
+    if (f & 0xc0) {
+        if (f & 0x40) {
+            if (I(o, 0x1c) == 0) {
+                I(o, 0x18) = 0;
+                I(o, 0x20) = 0;
+            } else {
+                I(o, 0x530) = f & ~0xc0;
+            }
+        } else {
+            I(o, 0x18) = 0;
+            I(o, 0x20) = 0;
+        }
+    }
+    if (I(o, 0x538) & 0x4000) {
+        signed char t = *(signed char *)(o + 0x57c);
+        if (!(t >= 0)) return;
+        *(signed char *)(o + 0x57c) = t - 1;
+        if (t == 0) {
+            *(unsigned char *)(o + 0xf6) = 14;
+            *(short *)(o + 0xf2) = 0xad;
+            *(unsigned char *)(o + 0x4f0) |= 0x10;
+        } else if (*(signed char *)(o + 0x57c) & 2) {
+            FUN_0017e800(o);
+            if (*(signed char *)(o + 0x57c) == 30) {
+                unsigned int s = ((unsigned int)I(o, 0xdc) & 0xc) >> 2;
+                int n = g_sides[s].b05;
+                int i;
+                for (i = 0; i < n; i++) {
+                    int *p = g_sides[s].memberPtr[(&g_sides[s].b28)[i]];
+                    if (p != 0) {
+                        if (!(*(unsigned char *)(p[4] + 0x4f0) & 0x80)) {
+                            switch (i) {
+                            case 1: I(o, 0x498) |= 0x200000; break;
+                            case 2: I(o, 0x498) |= 0x400000; break;
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        FUN_0017e800(o);
+    }
+    if (I(o, 0x538) & 0xc0) {
+        FUN_0017f860(o, ((unsigned int)I(o, 0x538) >> 6) * 4 & 0xc);
+    } else {
+        FUN_0017f860(o, 0);
+    }
+    if (I(o, 0x538) & 0x100) {
+        *(short *)(o + 2) = 0x2a0;
+        I(o, 0x538) &= ~0x100;
+    }
+    if (I(o, 0x538) & 0x200) {
+        char *a = *(char **)(o + 0x518);
+        if (a != 0) {
+            *(short *)(a + 2) = 0x2a0;
+            I(a, 0x538) &= ~0x200;
+        }
+    }
+    if (!(I(o, 0x494) & 0x8000000)) {
+        FUN_00182d40(o, 0);
+    }
+    FUN_0017e810(o);
+}
