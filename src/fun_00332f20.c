@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.5%: only the switch value lands in a0 (ours) instead of a1 (target), shifting the jump-table sequence registers; tried decl order of x/y/i, int j = e->id temp, i = id-2 forms. Needs --rodata 0x4047e0 0x404820 */
 #include "symbols.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
@@ -60,7 +59,7 @@ void FUN_00332f20(int *obj)
         FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
         FUN_00302cb0(g_3d2088, x + 96, y, -22488, 160);
         break;
-    default:
+    case 11:
         FUN_00302ae0(base + 0x144, x, y);
         break;
     }
