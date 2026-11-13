@@ -1,0 +1,35 @@
+#include "symbols.h"
+
+/* FUN_00174cf0 0x174CF0, 592 bytes */
+void FUN_00174cf0(int a0, int b0, int c)
+{
+    unsigned char *a = (unsigned char *)a0;
+    unsigned char *b = (unsigned char *)b0;
+    int i, j, n;
+
+    if (g_9bdad8 & 3) {
+        if (a[0] == 0) {
+            if (a[1] != 0) {
+                for (i = 0; i < g_9bdaa0; i++) {
+                    float x = g_3636f0[i * 2 + 4];
+                    float y = g_3636f0[i * 2 + 5];
+                    n = 0;
+                    for (j = 0; j < g_9bdaa0; j++) {
+                        if (b[j * 8 + 22] != 1 && *(unsigned short *)(b + j * 8 + 20) <= 0)
+                            n++;
+                    }
+                    if (n >= 2)
+                        FUN_001788c0(272.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                    else
+                        FUN_001788c0(x, y, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+                }
+            } else {
+                FUN_001788c0(278.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+            }
+        } else {
+            FUN_001788c0(278.0f, 328.0f, 17.0f, 512.0f, s_366150, g_9bd538, 0, 1, -1, 0);
+        }
+    } else {
+        FUN_001788c0(250.0f, 328.0f, 17.0f, 512.0f, s_366148, g_9bd538, 0, 1, -1, 0);
+    }
+}
