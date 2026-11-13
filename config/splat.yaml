@@ -1703,7 +1703,7 @@ segments:
       - [0x105310, c, fun_00205210]   # game
       - [0x105350, c, fun_00205250]   # game
       - [0x1053E0, c, fun_002052e0]   # game
-      - [0x105490, asm, game_205390]   # game
+      - [0x105490, c, fun_00205390]   # game
       - [0x105510, c, fun_00205410]   # game
       - [0x1055B0, c, fun_002054b0]   # game
       - [0x105610, c, fun_00205510]   # game
