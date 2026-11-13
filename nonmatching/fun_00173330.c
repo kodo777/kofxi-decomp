@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 72.9%: p kept in a0 not v1 (target keeps p in v1 and computes it before the andi 0xf0 test), history-shift acc chain (a3 or/andi) and 2-reg shape differ, if/else sense of held/head-update branches differ; tried ternary vs if/else, ushort casts on ring index, acc chain forms */
+/* NON-MATCHING best attempt: best 89.4%: int a/b params with ushort casts, held/head if-else senses, head local h, q ptr for ring entry now match; remaining: x/y history-shift block order (target loads x0,y0 first, a3=0 after) and clamp n>64 branch-likely sense (beqzl vs bnezl, j=0 dup). tried loop vs unrolled, ternary-style clamp */
 #include "symbols.h"
 
 typedef struct Slot173330 {
@@ -27,33 +27,39 @@ extern unsigned short D_9B48A2[];
 extern void FUN_001717c0(void);
 
 /* FUN_00173330 0x173330, 672 bytes */
-void FUN_00173330(int i, unsigned short a, unsigned short b)
+int FUN_00173330(int i, int a, int b)
 {
+    unsigned short m;
+    int acc2;
     Slot173330 *p;
     unsigned short *x;
     unsigned short *y;
     unsigned short acc;
     unsigned short r;
+    unsigned short h;
+    struct { unsigned short a, b; } *q;
     int n;
     int j;
 
     FUN_001717c0();
     p = &D_9B48C0[i];
-    if (a & 0xF0) a &= 0xFF0F;
-    if (a & 0x100) p->v[0] = b; else p->v[0] = 0;
-    if (a & 0x200) p->v[1] = b; else p->v[1] = 0;
-    if (a & 0x400) p->v[2] = b; else p->v[2] = 0;
-    if (a & 0x800) p->v[3] = b; else p->v[3] = 0;
-    if (a & 0x1000) p->v[4] = b; else p->v[4] = 0;
-    if (a & 0x2000) p->v[5] = b; else p->v[5] = 0;
+    if ((unsigned short)a & 0xF0) a = (unsigned short)(a & 0xFF0F);
+    m = a;
+    if (m & 0x100) p->v[0] = b; else p->v[0] = 0;
+    if (m & 0x200) p->v[1] = b; else p->v[1] = 0;
+    if (m & 0x400) p->v[2] = b; else p->v[2] = 0;
+    if (m & 0x800) p->v[3] = b; else p->v[3] = 0;
+    if (m & 0x1000) p->v[4] = b; else p->v[4] = 0;
+    if (m & 0x2000) p->v[5] = b; else p->v[5] = 0;
     x = &D_9B48A0[i * 2];
     y = &D_9B48A2[i * 2];
-    acc = 0 | x[0];
-    x[0] = y[0];
-    acc = acc | x[1];
-    x[1] = y[1];
+    acc2 = 0;
+    for (j = 0; j < 2; j++) {
+        acc2 = (unsigned short)(acc2 | x[j]);
+        x[j] = y[j];
+    }
     y[0] = a;
-    if (a) r = acc | a;
+    if (a) r = acc2 | a;
     else r = a;
     p->prev = p->cur;
     p->cur = r;
@@ -63,21 +69,24 @@ void FUN_00173330(int i, unsigned short a, unsigned short b)
         p->f220 = 16;
         p->f222 = 0;
     }
-    if (p->f222) p->held = 0;
-    else p->held = p->cur;
+    if (!p->f222) p->held = p->cur;
+    else p->held = 0;
+    h = p->head;
     if (p->prev ^ p->cur) {
-        p->head = (unsigned short)(p->head + 1) % 64;
-        p->e[p->head].b = a;
-        p->e[p->head].a = b;
+        p->head = (unsigned short)(h + 1) % 64;
+        q = (void *)&p->e[p->head];
+        q->b = a;
+        q->a = b;
     } else {
-        p->e[p->head].a++;
+        p->e[h].a++;
     }
-    n = b;
+    n = (unsigned short)b;
     if (n > 64) n = 64;
     for (j = 0; j < n; j++) {
         p->head2 = (unsigned short)(p->head2 + 1) % 64;
-        p->e2[p->head2].b = a;
-        p->e2[p->head2].a = 1;
+        q = (void *)&p->e2[p->head2];
+        q->b = a;
+        q->a = 1;
         p->cnt++;
         if (p->cnt >= 8) p->cnt = 7;
     }
