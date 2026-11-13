@@ -2669,7 +2669,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2657 | 0x170cb0 | FUN_00170cb0 | 528 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00170cb0.c |
 | 2658 | 0x181ac0 | FUN_00181ac0 | 528 | rest | calls6 | 0017f730 00180740 00180e60 001810e0 00182d40 00187060 | matched | src/fun_00181ac0.c |
 | 2659 | 0x18feb0 | FUN_0018feb0 | 528 | rest | calls1,fpu | 00304b30 | parked | parked after batch 20261113-212107 / batch note: best 90.2%: sizes equal (520). Remaining: madd.s/add.s operand order (swapping source operands had no effect), c1 table lw must precede lhu of D_9BCA3C (ours loads lhu first), D_364D24 base used for tbl[idx+1]. Fixed vs sibling 18fcc0: field is Side.i3c, verts 0-3 get c1, v4 gets tbl[idx] (/= h<<24 if idx), v5-7 copy v4, y/z loads after x interpolation. Sibling 0x18fcc0 likely same fix. |
-| 2660 | 0x3013a0 | FUN_003013a0 | 528 | rest | calls9 | 00101150 001014c8 001017f0 0010cee0 0020c0f0 0020c110 003011 | todo |  |
+| 2660 | 0x3013a0 | FUN_003013a0 | 528 | rest | calls9 | 00101150 001014c8 001017f0 0010cee0 0020c0f0 0020c110 003011 | failed | best 94.8%: s5/t loop-bound reg coalescing (lhu s5 then andi s1,s5) and scheduling of lw a2 / sll before jal FUN_00301130 differ; tried temps, int n=t, c=g_1cb0c30, +0 |
 | 2661 | 0x30ab40 | FUN_0030ab40 | 528 | rest | calls11,fpu | 00103418 001038a8 00103a48 00103ac8 00103b18 00103cc0 00103d | todo |  |
 | 2662 | 0x32dee0 | FUN_0032dee0 | 528 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | todo |  |
 | 2663 | 0x34acb0 | FUN_0034acb0 | 528 | rest | calls5 | 001272d8 001a48c0 002099d0 task_setOrCreate 0034a8a0 | todo |  |

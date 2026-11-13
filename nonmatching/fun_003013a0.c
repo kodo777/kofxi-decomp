@@ -1,0 +1,52 @@
+/* NON-MATCHING best attempt: best 94.8%: s5/t loop-bound reg coalescing (lhu s5 then andi s1,s5) and scheduling of lw a2 / sll before jal FUN_00301130 differ; tried temps, int n=t, c=g_1cb0c30, +0 */
+#include "symbols.h"
+
+extern short g_3c06c0[][2];
+extern short g_3c06c2[][2];
+extern int g_1cb0c30;
+extern unsigned short *FUN_00301110(int);
+extern void FUN_00301130(int, int, int);
+extern void FUN_003012f0();
+extern void FUN_00101150(int, int);
+extern void FUN_001017f0(void *, void *);
+extern void FUN_0020c0f0();
+extern void FUN_0020c110(void *);
+
+/* FUN_003013a0 0x3013A0, 528 bytes */
+void FUN_003013a0(int arg)
+{
+    char buf[96];
+    short x = g_3c06c0[arg][0];
+    short y = g_3c06c2[arg][0];
+    unsigned short *p = FUN_00301110(arg & 0xFFFF);
+    unsigned short i, j, w, h, t;
+    int n, c;
+    unsigned short a0 = p[0];
+    g_1cb0c30 = 0;
+    FUN_0020c110(g_9eb7d8 + ((a0 << 10) + 0x1000));
+    w = p[2];
+    h = p[3];
+    t = p[1];
+    FUN_0020c0f0();
+    n = t;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < w; j++) {
+            FUN_00101150(0, 0);
+            FUN_001014c8(buf, g_1cb0c30 * 8 + 0x3480, 4, 0x13, 0, 0, 32, 32);
+            FUN_0010cee0(0);
+            FUN_001017f0(buf, g_9eb7d8 + ((h << 10) + 0x7000));
+            FUN_00101150(0, 0);
+            FUN_00301130(x + (i << 5), y + (j << 5), g_1cb0c30 + 0);
+            g_1cb0c30++;
+            if (g_1cb0c30 == 10) {
+                FUN_003012f0();
+                g_1cb0c30 = 0;
+            }
+            h++;
+        }
+    }
+    if (g_1cb0c30 != 0) {
+        FUN_003012f0();
+        g_1cb0c30 = 0;
+    }
+}
