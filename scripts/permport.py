@@ -1,8 +1,9 @@
-"""Port permuter score-0 results: scripts/permport.py   (run by batch.sh pre-flight; safe to run by hand with no batch running)
+"""Port permuter score-0 results: scripts/permport.py [--retry] [ADDR...]   (run by batch.sh pre-flight; safe to run by hand with no batch running)
 For every build/permuter/FUN_x/output-0-*/source.c whose unit is still a nonmatching/ attempt (no cfiles row):
   substitute the permuted function (the permuter re-prints the whole file, so no textual diff) for the one in nonmatching/<unit>.c  ->  fn.py start  ->  fn.py check (all functions 100%, make verify)  ->  fn.py done  ->  commit "match: ...".
 Anything that fails is rolled back completely (tree and image as before) and left pending: build/permuter/<name>/port.txt holds the sha1 of the output
-that was tried and the reason, so it is not retried until a different output appears. Prints one line per candidate; exit 0 unless the rollback itself failed (exit 3).
+that was tried and the reason, so it is not retried until a different output appears. --retry tries those again.
+Helper functions the permuter added (e.g. `inline T inline_fn(...)`) and the function uses are carried along as `static inline <fn>_inline`. Prints one line per candidate; exit 0 unless the rollback itself failed (exit 3).
 """
 import glob, hashlib, os, re, subprocess, sys
 PY = sys.executable
@@ -14,8 +15,11 @@ if os.path.exists('build/batch.lock') and 'BATCH_RUNNING' not in os.environ:
 if sh(['git', 'status', '--porcelain']).stdout.strip(): sys.exit('working tree not clean, refusing')
 units = {l.split('\t')[0] for l in open('config/cfiles.tsv')}
 TRACKED = ['config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/queue_pct.tsv']
-def span(t, fname):   # [start, end) of the definition of fname in C text t: its line (column 0, ends without ';') through the matching closing brace
-    m = [m for m in re.finditer(r'(?m)^[A-Za-z_][^\n;]*\b%s\s*\([^;{]*\)\s*$' % re.escape(fname), t)]
+# a definition head: column 0, no ';', name(...), then end of line or the opening brace on the same line (`int f(char *a) {`)
+DEF = r'(?m)^[A-Za-z_][^\n;{=]*?\b(%s)\s*\([^;{]*\)\s*(?:$|(?=\{))'
+def defs(t): return {m.group(1) for m in re.finditer(DEF % r'\w+', t)}   # names of the top-level function definitions in t
+def span(t, fname):   # [start, end) of the definition of fname in C text t: its head through the matching closing brace
+    m = [m for m in re.finditer(DEF % re.escape(fname), t)]
     if len(m) != 1: raise ValueError('%d definitions of %s' % (len(m), fname))
     i = t.index('{', m[0].end()); depth = 0
     for k in range(i, len(t)):
@@ -40,17 +44,46 @@ def csym(n):   # the C symbol of FUN_<addr>: a renamed function (fn.py rename, c
         c = l.split('\t')
         if len(c) > 1 and c[0].strip().startswith('0x') and int(c[0], 16) == a: return c[1]
     return n
+def with_helpers(out, base, nm, fname):
+    """The permuted function from the permuter output `out`, preceded by the helpers the permuter added that it uses (directly or through
+    another helper): top-level definitions in `out` that the permuter's input `base` (same preprocessed file) does not have. Each becomes `static inline` (no out-of-line
+    copy in the unit) and is renamed <fname>_inline, <fname>_inline2, ... (the permuter's name, e.g. inline_fn, would clash between units)."""
+    fn_text = nm_text(out, fname); new = sorted(defs(out) - defs(base) - {fname}, key=lambda n: span(out, n)[0])   # in output order
+    used, todo = [], [fn_text]
+    while todo:
+        t = todo.pop()
+        for n in new:
+            if n not in used and re.search(r'\b%s\s*\(' % re.escape(n), t): used.append(n); todo.append(nm_text(out, n))
+    if not used: return fn_text
+    used.sort(key=lambda n: span(out, n)[0]); taken = set(re.findall(r'\w+', nm)) | set(re.findall(r'\w+', base)); ren = {}
+    for n in used:
+        k, base = 1, fname + '_inline'
+        while (base if k == 1 else '%s%d' % (base, k)) in taken | set(ren.values()): k += 1
+        ren[n] = base if k == 1 else '%s%d' % (base, k)
+    def rename(t):
+        for a, b in ren.items(): t = re.sub(r'\b%s\b' % re.escape(a), b, t)
+        return t
+    hs = []
+    for n in used:
+        t = rename(nm_text(out, n)); head = t[:t.index('(')]
+        if not re.search(r'\bstatic\b', head): t = ('static ' + t) if re.search(r'\binline\b', head) else ('static inline ' + t)
+        elif not re.search(r'\binline\b', head): t = t.replace('static', 'static inline', 1)
+        hs.append(t + '\n\n')
+    return ''.join(hs) + rename(fn_text)
+ONLY = {int(x, 16) for x in sys.argv[1:] if x != '--retry'}   # optional addresses: port only these
+RETRY = '--retry' in sys.argv[1:]   # also retry outputs whose port already failed (port.txt has their sha1), e.g. after a permport fix
 for d in sorted(glob.glob('build/permuter/FUN_*')):
     if not os.path.isdir(d): continue
     name = os.path.basename(d); addr = int(name[4:], 16); u = name.lower()
+    if ONLY and addr not in ONLY: continue
     outs = sorted(glob.glob(d + '/output-0-*/source.c'))
     if not outs or u in units or not os.path.exists('nonmatching/%s.c' % u): continue
     h = hashlib.sha1(open(outs[0], 'rb').read()).hexdigest()
-    if os.path.exists(d + '/port.txt') and open(d + '/port.txt').read().split('\t')[0] == h: continue   # this exact output already failed
+    if not RETRY and os.path.exists(d + '/port.txt') and open(d + '/port.txt').read().split('\t')[0] == h: continue   # this exact output already failed
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
     nm = open('nonmatching/%s.c' % u).read(); fname = csym(name)
-    try: new = nm[:span(nm, fname)[0]] + nm_text(open(outs[0]).read(), fname) + nm[span(nm, fname)[1]:]
+    try: new = nm[:span(nm, fname)[0]] + with_helpers(open(outs[0]).read(), open(d + '/base.c').read(), nm, fname) + nm[span(nm, fname)[1]:]
     except ValueError as e: print('0x%X %s: %s' % (addr, u, pending(d, h, 'cannot substitute the function: %s; port by hand' % e))); continue
     open('nonmatching/%s.c' % u, 'w').write(new)
     r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)
