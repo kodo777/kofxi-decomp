@@ -2675,7 +2675,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2663 | 0x34acb0 | FUN_0034acb0 | 528 | rest | calls5 | 001272d8 001a48c0 002099d0 task_setOrCreate 0034a8a0 | matched | src/fun_0034acb0.c |
 | 2664 | 0x3565f0 | FUN_003565f0 | 528 | rest | calls2 | array_setS16 0018a040 | parked | parked after batch 20261113-212107 / batch note: best 91.1%: only ee4/ee8 global RMW ordering in case 1 differs (target: lw ee4, lw ee8, sw ee8, then ori 0x40 + sw ee4 after; ours stores ee4 before loading ee8). Tried separate /=, combined expr, temps, statement swaps; if/// tails fixed with (a&0x80)//(a&0x40000) |
 | 2665 | 0x3577b0 | FUN_003577b0 | 528 | rest | calls2 | array_setS16 0018a040 | parked | parked after batch 20261113-212107 / batch note: best 88.4%: only the prologue RMW scheduling of g_1dfbee4/g_1dfbee8 differs (target loads ee4 first, stores ee8 before ee4); branches/switch match with (a&0x80)//(a&0x40000) form. Tried statement order, temps, volatile (worse), int vs unsigned, hoisting g_9e9720 into a local. Scheduling unchanged by source order. |
-| 2666 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | todo |  |
+| 2666 | 0x14b2f0 | FUN_0014b2f0 | 544 | rest | calls2,rodata5 | 001284a8 0014adf0 | failed | best 99.6%: only 'daddiu s4,zero,0x30' vs our 'addiu' (a=48 assignment) differs; tried int/long/char/ulong param types for a, a reused as id |
 | 2667 | 0x1662d0 | FUN_001662d0 | 544 | rest | calls1,fpu | 00167e00 | todo |  |
 | 2668 | 0x16b220 | FUN_0016b220 | 544 | rest | calls8 | 00141b90 001899c0 00189fe0 0018a010 side_addI44 0018d960 001 | todo |  |
 | 2669 | 0x174f40 | FUN_00174f40 | 544 | rest | calls3,fpu | 00175160 001754e0 001788c0 | todo |  |
