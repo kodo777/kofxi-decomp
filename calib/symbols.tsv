@@ -1209,7 +1209,6 @@
 0x9b4820	g_9b4820	-
 0x3def48	s_3def48	-
 0x19f180	rand_fillFloatTable	guess
-0x9cb250	g_9cb250	-
 0x366400	s_366400	-
 0x9eb7d0	g_9eb7d0	-
 0x3ef970	s_3ef970	-
@@ -2309,3 +2308,8 @@
 0x1dde500	g_1dde500	-
 0x1dde510	g_1dde510	-
 0x1dde5d0	g_1dde5d0	-
+0x3d1ef0	g_3d1ef0	-
+0x3d20c8	g_3d20c8	-
+0x3d207c	g_3d207c	-
+0x3d2088	g_3d2088	-
+0x9cb250	g_9cb250	-
