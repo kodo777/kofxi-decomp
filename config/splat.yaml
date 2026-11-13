@@ -2012,7 +2012,7 @@ segments:
       - [0x20A8E0, c, fun_0030a7e0]   # game
       - [0x20AA10, c, fun_0030a910]   # game
       - [0x20AB00, c, fun_0030aa00]   # game
-      - [0x20AC40, asm, game_30ab40]   # game
+      - [0x20AC40, c, fun_0030ab40]   # game
       - [0x20AE50, c, fun_0030ad50]   # game
       - [0x20AEB0, c, fun_0030adb0]   # game
       - [0x20B070, c, fun_0030af70]   # game
