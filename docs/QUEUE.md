@@ -2711,7 +2711,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2699 | 0x303b20 | FUN_00303b20 | 576 | rest | calls2,fpu | 0019f370 00303d60 | parked | parked after batch 20261113-212107 / batch note: best 83.0%: original keeps spilled stack copies of the 4 vertex x/y/z (0xc0..0x12c, frame 0x140) and s2=id,s0=x,s1=y,s3/s4 loop regs; local vertex array + y copies attempt gave wrong frame/reg order; 5 attempts |
 | 2700 | 0x30d830 | FUN_0030d830 | 576 | rest | calls8,rodata1 | scene_change 0019b800 0019b8c0 0030d7d0 003208d0 00320900 00 | matched | src/fun_0030d830.c |
 | 2701 | 0x321c80 | FUN_00321c80 | 576 | rest | calls1 | 00161010 | parked | parked after batch 20261113-212107 / batch note: best 95.3%: only the prologue differs (target computes k&0xff into a0 interleaved with the lhu 0x2400 test and andi 0xff twice; ours masks a2 at entry and has an extra andi). Tried d outside/inside the if, extra uchar copy, int k, inline helper, & 0xff. |
-| 2702 | 0x151820 | FUN_00151820 | 592 | rest | calls10,fpu,rodata1 | 00150ba0 00150f20 001521d0 00152ee0 00153000 00153370 task_c | todo |  |
+| 2702 | 0x151820 | FUN_00151820 | 592 | rest | calls10,fpu,rodata1 | 00150ba0 00150f20 001521d0 00152ee0 00153000 00153370 task_c | matched | src/fun_00151820.c |
 | 2703 | 0x174cf0 | FUN_00174cf0 | 592 | rest | calls1,fpu | 001788c0 | todo |  |
 | 2704 | 0x185050 | FUN_00185050 | 592 | rest | calls1 | 0017dac0 | todo |  |
 | 2705 | 0x18e810 | FUN_0018e810 | 592 | rest | calls11 | 0018e7a0 0018ec60 00197ff0 00198080 00198200 heap_allocFirst | todo |  |
