@@ -31,7 +31,10 @@ extern int g_1da4798;                 /* 0x1DA4798 */
 extern int g_1da4794;                 /* 0x1DA4794 */
 extern unsigned short *g_1da4790;                /* 0x1DA4790 */
 extern int g_1da4780;                 /* 0x1DA4780 */
-extern int g_1dde900;                /* 0x1DDE900 */
+extern int g_1dcf398;                /* 0x1DCF398 */
+extern unsigned int g_1dde4c0[16];   /* 0x1DDE4C0 */
+extern char g_1dde700[];             /* 0x1DDE700 */
+extern int g_1dde900;               /* 0x1DDE900 */
 extern char *g_1ddea38;               /* 0x1DDEA38 */
 extern char *g_1ddea48;               /* 0x1DDEA48 */
 extern char *g_1ddea30;               /* 0x1DDEA30 */
