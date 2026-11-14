@@ -2794,7 +2794,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2782 | 0x131170 | FUN_00131170 | 784 | rest | calls12,rodata1 | 0014bd10 0014bd50 scene_change 0018f460 00197ff0 003036a0 00 | parked | parked after batch 20261114-221421 / batch note: best 85.4%: 800 vs 784 bytes; needs #pragma opt_unroll_loops off (rolled loops); remaining diff is const/switch-var register allocation (target keeps switch var in a2, 1 in a3, 0xff in a2, 0x10 in a1; ours a1/v0/a3/a0) and 16 extra bytes in tail; tried local st copy, unsigned counters, struct overlay for 0x415610 |
 | 2783 | 0x14c760 | FUN_0014c760 | 784 | rest | calls8,fpu,rodata1 | 001284a8 0014ca70 0014d660 0014d700 0014d7d0 001b9280 001b93 | parked | parked after batch 20261114-221421 / batch note: best 85.2%: register allocation (target s4=slot s2=i s1=actor s0=&f4 s3=r; ours rotates), extra andi a1 on i arg, empty-then 'if (f4156 != 1) {} else' shape (beq+b) not reproduced; tried int i with (i+1)&0xff, k=(uchar)i, h=&s->f4 before/after call, c=&f4155 pointer |
 | 2784 | 0x1641b0 | FUN_001641b0 | 784 | rest | calls8,fpu | 0012e8c0 0012e8f0 0012f9c0 001601c0 00173b30 00173b90 00189c | matched | src/fun_001641b0.c |
-| 2785 | 0x164ea0 | FUN_00164ea0 | 784 | rest | calls1 | 001654d0 | todo |  |
+| 2785 | 0x164ea0 | FUN_00164ea0 | 784 | rest | calls1 | 001654d0 | matched | src/fun_00164ea0.c |
 | 2786 | 0x1699c0 | FUN_001699c0 | 784 | rest | calls4 | 001684e0 001699a0 001899b0 0018a630 | todo |  |
 | 2787 | 0x176db0 | FUN_00176db0 | 784 | rest | calls18,rodata11 | 001284a8 001769f0 00176a20 00178470 0017a530 0018d6f0 00197f | todo |  |
 | 2788 | 0x1870e0 | FUN_001870e0 | 784 | rest | calls5 | 00189e10 maxS16 0019f780 001a0dc0 001a0e00 | todo |  |
