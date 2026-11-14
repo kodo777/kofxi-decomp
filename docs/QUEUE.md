@@ -2766,7 +2766,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2754 | 0x346c60 | FUN_00346c60 | 688 | rest | calls18,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | parked | parked after batch 20261114-090500 / batch note: best 99.9%: only one branch differs; inner-else 'b' in case 9 goes to end directly (ours 0x294) vs target's double jump via 0x346ec8. Tried nested else, switch (worse), early return, int arg, *(int*)&g_1dfbe90 for sw zero |
 | 2755 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | 00323890 00323b40 | matched | src/fun_001902f0.c |
 | 2756 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | parked | parked after batch 20261114-090500 / batch note: best 79.5%: register allocation shifted (target r=t6,b=t5,c4=t4; ours r=t5,b=t4,c4=v1), early-exit r<64 branch shape differs (target plain bnez to epilogue with c2=0 in slot, a2=u*8 hoisted). Callee takes 12 args (a0..t3 + 4 stack: 128,128,128,(s+1)>>1); tried return/goto/decl order |
-| 2757 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | todo |  |
+| 2757 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | matched | src/fun_002083a0.c |
 | 2758 | 0x310dd0 | FUN_00310dd0 | 704 | rest | calls19 | 00153870 00155940 00155dc0 0015c450 00163e00 00173890 0017db | todo |  |
 | 2759 | 0x3215d0 | FUN_003215d0 | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 003036d0 | todo |  |
 | 2760 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | todo |  |

@@ -1752,7 +1752,7 @@ segments:
       - [0x1082D0, c, fun_002081d0]   # game
       - [0x108320, c, fun_00208220]   # game
       - [0x108390, c, fun_00208290]   # game
-      - [0x1084A0, asm, game_2083a0]   # game
+      - [0x1084A0, c, fun_002083a0]   # game
       - [0x108760, c, fun_00208660]   # game
       - [0x108870, asm, game_208770]   # game
       - [0x108CD0, c, fun_00208bd0]   # game
