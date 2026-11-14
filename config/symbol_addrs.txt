@@ -11924,6 +11924,7 @@ g_1dde8f8 = 0x1DDE8F8;
 g_1dde900 = 0x1DDE900;
 g_1dde910 = 0x1DDE910;
 g_1dde970 = 0x1DDE970;
+g_1dde9d0 = 0x1DDE9D0;
 g_1ddea30 = 0x1DDEA30;
 g_1ddea38 = 0x1DDEA38;
 g_1ddea40 = 0x1DDEA40;
