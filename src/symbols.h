@@ -802,6 +802,8 @@ extern char s_3ef8e8[];
 extern char s_3ef8f0[];
 extern char s_3ef900[];
 extern int g_9bd50c, g_9bd530, g_9bd534, g_9bd4e8;
+extern int g_9bd4f0;
+extern unsigned char g_9bd578;
 extern SceneFn g_1dfbe8c;extern unsigned short g_3d4c58[]; /* 0x3D4C58 */
 
 /* 0x2066a0 */
