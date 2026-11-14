@@ -2800,7 +2800,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2788 | 0x1870e0 | FUN_001870e0 | 784 | rest | calls5 | 00189e10 maxS16 0019f780 001a0dc0 001a0e00 | matched | src/fun_001870e0.c |
 | 2789 | 0x19d430 | FUN_0019d430 | 784 | rest | calls13,rodata1 | scene_change 00155dc0 0018a1c0 sides_getB06Mask 0018a490 001 | parked | parked after batch 20261114-221421 / batch note: best 99.7%: only 'daddiu a0,zero,1' vs our 'addiu' (x=1 hoisted const copied to s0 via s=x, then x=0, passed to FUN_0019eae0). x as unsigned char/uchar proto gave extra andi/v1 (98.1-98.4%); case 4 needs split returns (if mode==14 {change; return;} change; return;) to avoid threaded b end; m local uchar needed for andi 0xff |
 | 2790 | 0x2fe460 | FUN_002fe460 | 784 | rest | calls8,rodata8 | 0011e6d8 0011e800 0011e838 0011eba0 0011ed18 0011f208 001272 | matched | src/fun_002fe460.c |
-| 2791 | 0x2fe770 | FUN_002fe770 | 784 | rest | calls7,rodata5 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 001272d8 002fd7 | todo |  |
+| 2791 | 0x2fe770 | FUN_002fe770 | 784 | rest | calls7,rodata5 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 001272d8 002fd7 | matched | src/fun_002fe770.c |
 | 2792 | 0x141510 | FUN_00141510 | 800 | rest | calls6,fpu | math_fabsf 0013dc70 0013e0b0 0013e0f0 0018a010 0018dc80 | todo |  |
 | 2793 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | todo |  |
 | 2794 | 0x163e80 | FUN_00163e80 | 816 | rest | calls14 | 0012fe90 0014e3f0 001645e0 0016abf0 0016af30 0016b220 0017fd | todo |  |
