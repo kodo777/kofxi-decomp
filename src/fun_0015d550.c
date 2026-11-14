@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 extern unsigned char FUN_0015cbe0();
 extern void FUN_0015cde0();
@@ -47,7 +48,7 @@ void FUN_0015d550(int *arg)
         FUN_0015cde0(m0, o, 0);
         FUN_0015cde0(m1, o, 1);
         FUN_0019f2d0();
-        FUN_0019f2f0(0, (g_9bdb32 + g_9bdb30) / 2, 0, 0);
+        FUN_0019f2f0(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
         FUN_0019f430(0);
         FUN_0019f400(m0, 4);
         FUN_0019f400(m1, 4);

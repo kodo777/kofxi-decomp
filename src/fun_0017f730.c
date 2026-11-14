@@ -34,7 +34,7 @@ unsigned char FUN_0017f730(int *obj)
         }
     }
     if (found == 0) {
-        for (k = 0; k < (g_92f35b == 1 ? 8 : 16); s++, k++) {
+        for (k = 0; k < (g_settings.opt0 == 1 ? 8 : 16); s++, k++) {
             int *e = s[0x100 / 4];
             if (e != 0 && (int *)e[4] == obj) {
                 found = 1;

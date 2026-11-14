@@ -13,7 +13,7 @@ int FUN_0013f120(int idx, char *o)
     if (idx < 2) {
         if (idx != 0) a = (*(unsigned *)(p + 0xdc) & 0xc) >> 2;
         else a = (*(unsigned *)(o + 0xdc) & 0xc) >> 2;
-        if (g_92f35a == 0) {
+        if (g_settings.playStyle == 0) {
             if (g_sides[a].b01 != g_sides[a].b03) {
                 *(unsigned short *)(o + 0x234) |= 0x10;
                 return 0;

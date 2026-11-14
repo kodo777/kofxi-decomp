@@ -2,7 +2,6 @@
 
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
-extern short g_92f11a;
 
 /* FUN_0013de30 0x13DE30, 320 bytes */
 int FUN_0013de30(char *a, char *b)
@@ -32,7 +31,7 @@ int FUN_0013de30(char *a, char *b)
         return 1;
     }
     if (s == 8) {
-        if (*(short *)(b + 2) <= g_92f11a - x && *(short *)(b + 2) >= g_92f11a - y) {
+        if (*(short *)(b + 2) <= g_stage.marginBottom - x && *(short *)(b + 2) >= g_stage.marginBottom - y) {
             return 1;
         }
     } else {

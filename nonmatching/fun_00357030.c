@@ -1,27 +1,22 @@
 /* NON-MATCHING best attempt: best 68.2%: case1 side-index addressing (target separate lui/addiu base per field with precomputed me*0x248/op*0x248, b03 load hoisted into bnez delay slot) and case0 store order differ; tried Side pointers, byte-offset casts, hoisted offsets/pointer */
 #include "symbols.h"
+#include "challenge.h"
 #include "scene.h"
 
-extern unsigned char g_1dfbed2;
-extern unsigned char g_1dfbf00;
-extern unsigned char g_1dfbf14;
-extern unsigned int g_1dfbee4;
-extern unsigned int g_1dfbee8;
-extern short g_1dfbf0c[];
 extern char *FUN_0018a040(int i);
 
 /* FUN_00357030 0x357030, 448 bytes */
 int FUN_00357030(void)
 {
-    switch (g_1dfbed2) {
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
-        g_1dfbf00 = 1;
-        g_1dfbf14 = 0x40;
-        g_1dfbee4 |= 0x1000000;
-        g_1dfbee8 |= 1;
-        g_1dfbf0c[g_9e9720 ^ 1] = 0x38;
-        g_1dfbf0c[g_9e9720] = 0x21;
-        g_1dfbed2 = g_1dfbed2 + 1;
+        g_challenge.b30 = 1;
+        g_challenge.b44 = 0x40;
+        g_challenge.flags |= 0x1000000;
+        g_challenge.w18 |= 1;
+        ((short *)&g_challenge.perSide[0])[g_9e9720 ^ 1] = 0x38;
+        ((short *)&g_challenge.perSide[0])[g_9e9720] = 0x21;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
         if (FUN_0018a040(g_9e9720 ^ 1)[0x4F0] & 0x80) {

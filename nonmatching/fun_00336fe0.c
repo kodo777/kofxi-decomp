@@ -15,12 +15,12 @@ int FUN_00336fe0(char *o)
     if (g_9e9738 == 0) {
     if (g_9bd590) return 0;
     if (g_practice.o0) return 1;
-    if (g_9cb241 == 11) return 1;
+    if (g_practice.o1 == 11) return 1;
     FUN_00337230();
-    if (g_9cb242 == 7) return 1;
-    switch (g_9cb244) {
+    if (g_practice.o2 == 7) return 1;
+    switch (g_practice.o4) {
     case 1:
-        switch (g_9cb241) {
+        switch (g_practice.o1) {
         case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
             break;
         default:

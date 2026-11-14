@@ -118,12 +118,10 @@
 0x9bda08	g_9bda08	-
 0x9bd9f8	g_9bd9f8	-
 0x9bda10	g_9bda10	-
-0x9cb270	g_gameOpts	guess
-0x9cb273	g_9cb273	-
+0x9cb270	g_gameOpts	guess	0xB
 0x3dc5a8	s_3dc5a8	-
 0x3dc5c0	s_3dc5c0	-
 0x9e9718	g_9e9718	-
-0x9cb274	g_9cb274	-
 0x415950	g_415950	-
 0x415958	g_415958	-
 0x415960	g_415960	-
@@ -150,7 +148,7 @@
 0x9b4140	g_9b4140	-
 0x9b4148	g_9b4148	-
 0x3dd350	s_3dd350	-
-0x415DC0	g_slots	guess
+0x415DC0	g_slots	guess	0x39500
 0x415D18	g_415d18	-
 0x87EAE0	g_87eae0	-
 0x87EAD8	g_87ead8	-
@@ -199,7 +197,6 @@
 0x9bd430	g_9bd430	-
 0x415a98	g_415a98	-
 0x9bec80	g_9bec80	-
-0x1dfbee4	g_1dfbee4	-
 0x92f310	g_92f310	-
 0x92f320	g_92f320	-
 0x35e660	g_35e660	-
@@ -306,7 +303,7 @@
 0x9BBC40	g_9bbc40	-
 0x9BBCC0	g_charSlot	likely
 0x9BBD40	g_charResCount	guess
-0x9BBD50	g_charRes	guess
+0x9BBD50	g_charRes	guess	0xB48
 0x18D4F0	charRes_clear	likely
 0x404D68	s_404d68	-
 0x404D70	s_404d70	-
@@ -330,14 +327,7 @@
 0x1ddea7c	g_1ddea7c	-
 0x9bec90	g_9bec90	-
 0x9bda20	g_9bda20	-
-0x92f100	g_stage	confirmed
-0x92f102	g_stageH	confirmed
-0x92f108	g_92f108	-
-0x92f10a	g_92f10a	-
-0x9bdb3c	g_9bdb3c	-
-0x9bdb20	g_9bdb20	-
-0x9bdb3e	g_9bdb3e	-
-0x9bdb22	g_9bdb22	-
+0x92f100	g_stage	confirmed	0x20
 0x92f130	g_92f130	-
 0x92f134	g_92f134	-
 0x92f348	g_92f348	-
@@ -395,8 +385,8 @@
 0x92ee90	g_92ee90	-
 0x12efa0	array_setS16	guess
 0x415598	g_415598	-
-0x9b44d0	g_callQueueB	guess
-0x9b44a0	g_callQueueA	guess
+0x9b44d0	g_callQueueB	guess	0x34
+0x9b44a0	g_callQueueA	guess	0x2C
 0x361f10	g_361f10	-
 0x9b47a8	g_9b47a8	-
 0x9baf68	g_9baf68	-
@@ -501,13 +491,6 @@
 0x18ae10	side_setH12	guess
 0x18b420	side_isMemberFieldNonPositive	guess
 0x18b4b0	side_getMemberM01	guess
-0x9BBDA8	g_9bbda8	-
-0x9BBD6C	g_9bbd6c	-
-0x9BBD68	g_9bbd68	-
-0x9BBD74	g_9bbd74	-
-0x9BBDB8	g_9bbdb8	-
-0x9BBD70	g_9bbd70	-
-0x9BBD94	g_9bbd94	-
 0x9be8e0	g_9be8e0	-
 0x1C09BF0	g_1c09bf0	-
 0x1C09BF8	g_menuCtx	guess
@@ -528,8 +511,6 @@
 0x92EF78	g_92ef78	-
 0x1dde86f	g_1dde86f	-
 0x1dde871	g_1dde871	-
-0x9cb247	g_9cb247	-
-0x9cb249	g_9cb249	-
 0x3d2db0	g_3d2db0	-
 0x9bec50	g_9bec50	-
 0x3DC1C0	g_3dc1c0	-
@@ -539,13 +520,10 @@
 0x92f0f0	g_92f0f0	-
 0x9b3fe0	g_9b3fe0	-
 0x9b4060	g_9b4060	-
-0x9b44a4	g_9b44a4	-
-0x9b44a8	g_9b44a8	-
 0x361da0	g_361da0	-
 0x165950	counters_clear	guess
 0x18b460	side_incCounter	guess
 0x18d3e0	side_addI44	guess
-0x9bbd90	g_9bbd90	-
 0x365d00	g_365d00	-
 0x9bdaf0	g_9bdaf0	-
 0x9be8d2	g_9be8d2	-
@@ -566,14 +544,10 @@
 0x9ba7a0	g_9ba7a0	-
 0x9ba7b0	g_9ba7b0	-
 0x3637f8	g_3637f8	-
-0x9bdb30	g_9bdb30	-
-0x9bdb32	g_9bdb32	-
-0x9bdb40	g_9bdb40	-
 0x9BCF50	g_9bcf50	-
 0x19f470	f32_roundAwayFromZero	guess
 0x9bea20	g_9bea20	-
 0x9bea2c	g_9bea2c	-
-0x92f35b	g_92f35b	-
 0x9bd9b0	g_9bd9b0	-
 0x1dfbec0	g_1dfbec0	-
 0x1d33dc0	g_1d33dc0	-
@@ -582,15 +556,7 @@
 0x1d320c0	g_1d320c0	-
 0x1ddea78	g_1ddea78	-
 0x9becb8	g_9becb8	-
-0x92f11a	g_92f11a	-
-0x9bdb1a	g_9bdb1a	-
-0x92f118	g_92f118	-
-0x9bdb18	g_cam	likely
-0x9b44d4	g_9b44d4	-
-0x9b44d8	g_9b44d8	-
-0x9b44dc	g_9b44dc	-
-0x9b44de	g_9b44de	-
-0x9BBDAC	g_9bbdac	-
+0x9bdb18	g_cam	likely	0x34
 0x9bea26	g_9bea26	-
 0x39a6f0	g_39a6f0	-
 0x1D11540	g_1d11540	-	0x800
@@ -599,12 +565,6 @@
 0x1DA29E0	g_1da29e0	-
 0x1DA4DF0	g_1da4df0	-
 0x3079B0	FUN_003079b0	-
-0x92f10c	g_92f10c	-
-0x92f10e	g_92f10e	-
-0x92f110	g_92f110	-
-0x92f112	g_92f112	-
-0x9bdb2c	g_9bdb2c	-
-0x9bdb2e	g_9bdb2e	-
 0x362ca0	g_checkTable	-
 0x9b9e00	g_9b9e00	-
 0x9b9df8	g_9b9df8	-
@@ -631,7 +591,6 @@
 0x9eb8a4	g_9eb8a4	-
 0x3998A0	D_3998A0	-
 0x9BF240	D_9BF240	-
-0x9cb246	g_9cb246	-
 0x33a8d0	practice_applyGaugeMode	likely
 0x411d18	g_411d18	-
 0x411d20	g_411d20	-
@@ -647,8 +606,6 @@
 0x1847b0	obj_dispatchFlagHandlers	guess
 0x366340	g_flagClearHandlers	-
 0x184bb0	obj_clearFlagHandlers	guess
-0x92f35e	g_92f35e	-
-0x92f360	g_92f360	-
 0x9bda18	g_9bda18	-
 0x9bda50	g_9bda50	-
 0x9e9490	g_9e9490	-
@@ -657,25 +614,6 @@
 0x9e9500	g_9e9500	-
 0x342ee0	versus_clampedDiff	guess
 0x344040	input_updateEdges	guess
-0x1dfbed1	g_1dfbed1	-
-0x1dfbed2	g_1dfbed2	-
-0x1dfbed8	g_1dfbed8	-
-0x1dfbed9	g_1dfbed9	-
-0x1dfbeda	g_1dfbeda	-
-0x1dfbedb	g_1dfbedb	-
-0x1dfbed4	g_1dfbed4	-
-0x1dfbedc	g_1dfbedc	-
-0x1dfbee0	g_1dfbee0	-
-0x1dfbee8	g_1dfbee8	-
-0x1dfbeec	g_1dfbeec	-
-0x1dfbef0	g_1dfbef0	-
-0x1dfbef4	g_1dfbef4	-
-0x1dfbef8	g_1dfbef8	-
-0x1dfbf00	g_1dfbf00	-
-0x1dfbf02	g_1dfbf02	-
-0x1dfbf0a	g_1dfbf0a	-
-0x1dfbf0c	g_1dfbf0c	-
-0x1dfbf14	g_1dfbf14	-
 0x363c40	g_363c40	-
 0x9bb831	g_9bb831	-
 0x194000	FUN_00194000	-
@@ -711,9 +649,7 @@
 0x1d36280	g_nodePool	-	0x1610
 0x1d347bc	g_headB	-
 0x1d347c0	g_poolB	-
-0x9cb240	g_practice	guess
-0x9cb241	g_9cb241	-
-0x9cb243	g_9cb243	-
+0x9cb240	g_practice	guess	0xB
 0x3d3f10	g_3d3f10	-
 0x9b4530	g_9b4530	-
 0x9b4534	g_9b4534	-
@@ -743,10 +679,6 @@
 0x1ddeaa8	g_1ddeaa8	-
 0x1ddeaac	g_1ddeaac	-
 0x9e9488	g_9e9488	-
-0x92f11c	g_92f11c	-
-0x92f11e	g_92f11e	-
-0x9bdb1c	g_9bdb1c	-
-0x9bdb1e	g_9bdb1e	-
 0x415bf8	g_415bf8	-
 0x9b48c0	D_9B48C0	-
 0x9ba7d0	g_9ba7d0	-
@@ -755,16 +687,11 @@
 0x363fe0	g_tbl363fe0	-
 0x364040	g_tbl364040	-
 0x364060	g_tbl364060	-
-0x9bbd78	g_moveTbl	-
-0x9bbd80	g_moveTblB	-
-0x9bbd88	g_moveTblC	-
 0x366090	g_366090	-
 0x9be8c0	g_9be8c0	-
-0x9cb244	g_9cb244	-
 0x1dde8d8	g_1dde8d8	-
 0x4151f0	g_4151f0	-
 0x411df0	g_411df0	-
-0x9BBDB0	g_9bbdb0	-
 0x1C09C20	g_1c09c20	-
 0x1d347a8	g_1d347a8	-
 0x1d35990	g_recNodes	-
@@ -785,9 +712,6 @@
 0x9B9E60	g_unk9B9E60	-
 0x9BB858	g_9bb858	-
 0x9BB860	g_9bb860	-
-0x9BBD7C	g_9bbd7c	-
-0x9BBD84	g_9bbd84	-
-0x9BBD8C	g_9bbd8c	-
 0x1dde830	g_1dde830	-
 0x1dde84e	g_1dde84e	-
 0x1dde858	g_1dde858	-
@@ -798,11 +722,9 @@
 0x1dde85d	g_1dde85d	-
 0x1dde85e	g_1dde85e	-
 0x1dde85f	g_1dde85f	-
-0x92f35a	g_92f35a	-
 0x92f13c	g_92f13c	-
 0x92f144	g_92f144	-
 0x92ef50	g_92ef50	-
-0x9bdb4a	g_9bdb4a	-
 0x9babe0	g_9babe0	-
 0x9bacf0	g_9bacf0	-
 0x9baf70	g_9baf70	-
@@ -811,8 +733,6 @@
 0x9bda60	g_9bda60	-
 0x9bda62	g_9bda62	-
 0x9bda64	g_9bda64	-
-0x9cb271	g_9cb271	-
-0x9cb242	g_9cb242	-
 0x362fd0	g_362fd0	-
 0x01DE4348	g_frameA	-
 0x009BE680	g_frameB	-
@@ -835,30 +755,10 @@
 0x9b4078	g_9b4078	-
 0x9b4080	g_9b4080	-
 0x9b4071	g_9b4071	-
-0x9b409c	g_9b409c	-
-0x9b40a4	g_9b40a4	-
 0x9b4072	g_9b4072	-
-0x9b40c0	g_9b40c0	-
-0x9b40c8	g_9b40c8	-
 0x9b4073	g_9b4073	-
-0x9b40e4	g_9b40e4	-
-0x9b40ec	g_9b40ec	-
 0x9b407c	g_9b407c	-
-0x9b408c	g_sideWork	guess
-0x9b4090	g_9b4090	-
-0x9b4094	g_9b4094	-
-0x9b4098	g_9b4098	-
-0x9b40a0	g_9b40a0	-
-0x9b40b0	g_9b40b0	-
-0x9b40b4	g_9b40b4	-
-0x9b40b8	g_9b40b8	-
-0x9b40bc	g_9b40bc	-
-0x9b40c4	g_9b40c4	-
-0x9b40d4	g_9b40d4	-
-0x9b40d8	g_9b40d8	-
-0x9b40dc	g_9b40dc	-
-0x9b40e0	g_9b40e0	-
-0x9b40e8	g_9b40e8	-
+0x9b408c	g_sideWork	guess	0x6C
 0x9b40f8	g_9b40f8	-
 0x9b40fc	g_9b40fc	-
 0x9b4100	g_9b4100	-
@@ -883,21 +783,8 @@
 0x4155a0	g_4155a0	-
 0x35e380	D_35E380	-
 0x3c07b0	D_3C07B0	-
-0x9cb245	g_9cb245	-
-0x9cb248	g_9cb248	-
-0x9cb24a	g_9cb24a	-
 0x9e9740	g_9e9740	-
-0x9e8ae0	g_practiceSaved	guess
-0x9e8ae1	g_9e8ae1	-
-0x9e8ae2	g_9e8ae2	-
-0x9e8ae3	g_9e8ae3	-
-0x9e8ae4	g_9e8ae4	-
-0x9e8ae5	g_9e8ae5	-
-0x9e8ae6	g_9e8ae6	-
-0x9e8ae7	g_9e8ae7	-
-0x9e8ae8	g_9e8ae8	-
-0x9e8ae9	g_9e8ae9	-
-0x9e8aea	g_9e8aea	-
+0x9e8ae0	g_practiceSaved	guess	0xB
 0x35c320	g_35c320	-
 0x35e4c0	g_35e4c0	-
 0x18a2f0	sides_getB06Mask	guess
@@ -919,10 +806,7 @@
 0x9cb285	g_9cb285	-
 0x35e560	g_35e560	-
 0x35e5e0	g_35e5e0	-
-0x9cb240	g_practice	guess
-0x9cb241	g_9cb241	-
-0x9cb242	g_9cb242	-
-0x9cb244	g_9cb244	-
+0x9cb240	g_practice	guess	0xB
 0x39a870	g_39a870	-
 0x39a872	g_39a872	-
 0x39a874	g_39a874	-
@@ -998,8 +882,6 @@
 0x0105E880	D_0105E880	-
 0x01CB0C7C	D_01CB0C7C	-
 0x309630	FUN_00309630	-
-0x92f104	g_92f104	-
-0x92f106	g_92f106	-
 0x9BD588	g_9bd588	-
 0x9BD5A0	g_9bd5a0	-
 0x9cb26a	g_9cb26a	-
@@ -1158,9 +1040,6 @@
 0x2fda90	FUN_002fda90	-
 0x2ff230	FUN_002ff230	-
 0x2ff250	FUN_002ff250	-
-0x9bdb24	g_9bdb24	-
-0x9bdb28	g_9bdb28	-
-0x9bdb2a	g_9bdb2a	-
 0x1a0cc0	side_setReady	guess
 0x1dcf2a0	g_1dcf2a0	-
 0x329920	FUN_00329920	-
@@ -1254,7 +1133,6 @@
 0x35c428	s_35c428	-
 0x155940	FUN_00155940	-
 0x329840	FUN_00329840	-
-0x92f364	g_92f364	-
 0x3515d0	s_3515d0	-
 0x131c70	FUN_00131c70	-
 0x155dc0	FUN_00155dc0	-
@@ -1315,7 +1193,7 @@
 0x1dedda0	g_1dedda0	-
 0x405470	s_405470	-
 0x1ddead0	g_1ddead0	-
-0x1dfbed0	g_challenge	guess
+0x1dfbed0	g_challenge	guess	0x48
 0x1ddff88	g_1ddff88	-
 0x1de21d0	g_1de21d0	-
 0x415930	g_415930	-
@@ -1339,8 +1217,6 @@
 0x1DCF354	g_1dcf354	-
 0x1DCF356	g_1dcf356	-
 0x1DCF358	g_1dcf358	-
-0x1dfbf15	g_1dfbf15	-
-0x1dfbf16	g_1dfbf16	-
 0x9e9738	g_9e9738	-
 0x9bd500	g_9bd500	-
 0x9bd514	g_9bd514	-
@@ -1429,13 +1305,6 @@
 0x4045F8	s_4045f8	-
 0x404608	s_404608	-
 0x404618	s_404618	-
-0x9cb272	g_9cb272	-
-0x9cb275	g_9cb275	-
-0x9cb276	g_9cb276	-
-0x9cb277	g_9cb277	-
-0x9cb278	g_9cb278	-
-0x9cb279	g_9cb279	-
-0x9cb27a	g_9cb27a	-
 0x404D88	s_404d88	-
 0x404D90	s_404d90	-
 0x404DA0	s_404da0	-
@@ -1746,11 +1615,6 @@
 0x92ef40	g_92ef40	-
 0x9bdac8	g_9bdac8	-
 0x9bdad0	g_9bdad0	-
-0x92f35f	g_92f35f	-
-0x92f361	g_92f361	-
-0x92f362	g_92f362	-
-0x92f363	g_92f363	-
-0x92f365	g_92f365	-
 0x9affd4	g_9affd4	-
 0x9b4080	g_9b4080	-
 0x9b4070	g_9b4070	-
@@ -2106,7 +1970,6 @@
 0x3dd0d0	s_3dd0d0	-
 0x3ef798	s_3ef798	-
 0x3ef7a8	s_3ef7a8	-
-0x9bbdc8	g_9bbdc8	-
 0x3D1720	g_scriptOpTable	-
 0x3d3830	g_3d3830	-
 0x3d3e98	g_3d3e98	-
@@ -2272,11 +2135,6 @@
 0x364288	D_364288	-
 0x36428A	D_36428A	-
 0x36428C	D_36428C	-
-0x9BBDBC	g_9bbdbc	-
-0x9BBDBE	g_9bbdbe	-
-0x9BBDC0	g_9bbdc0	-
-0x9BBDC2	g_9bbdc2	-
-0x9BBD60	g_9bbd60	-
 0x9bc8e0	g_9bc8e0	-
 0x3d4078	g_3d4078	-
 0x3d83d0	s_3d83d0	-

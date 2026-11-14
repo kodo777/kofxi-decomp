@@ -1,9 +1,8 @@
 /* NON-MATCHING best attempt: best 95.6%: clamp tail layout differs (target: d>16 -> b end; li 16, then slti -16 beqzl to epilogue); tried single return, nested if, return-per-branch, else-if variants */
 #include "symbols.h"
+#include "camera.h"
 
 extern int side_getMemberField10(int side, int member);
-extern unsigned short g_stageH;   /* 0x92F102 */
-extern short g_9bdb22;            /* 0x9BDB22 */
 
 /* FUN_0031f9f0 0x31F9F0, 336 bytes */
 int FUN_0031f9f0(void)
@@ -24,7 +23,7 @@ int FUN_0031f9f0(void)
         }
     }
     if (minY < 672) {
-        d = (g_stageH - 480) - ((672 - minY) / 4) - g_9bdb22;
+        d = (g_stage.h - 480) - ((672 - minY) / 4) - (*(short *)&g_cam.scrollY);
         if (d > 16) {
             return 16;
         } else if (d < -16) {
@@ -32,7 +31,7 @@ int FUN_0031f9f0(void)
         }
         return d;
     }
-    d = 672 - g_9bdb22;
+    d = 672 - (*(short *)&g_cam.scrollY);
     if (d > 16) {
         return 16;
     } else if (d < -16) {

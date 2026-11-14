@@ -22,7 +22,7 @@ void FUN_0017fc20(char *a0)
     *(unsigned short *)(s0 + 0xf0) = *(unsigned short *)(s0 + 0xf2);
     FUN_0016abf0(s0);
     *(unsigned short *)(s0 + 0xf2) = 0xffff;
-    if (g_92f35a == 0) {
+    if (g_settings.playStyle == 0) {
         r = FUN_0018a250((*(unsigned int *)(s0 + 0xdc) & 0xc) >> 2);
         b = *((unsigned char *)&g_sides[0].b05 + ((*(unsigned int *)(s0 + 0xdc) & 0xc) >> 2) * 0x248);
         if (b + r != 0) {

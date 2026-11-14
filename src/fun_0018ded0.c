@@ -12,7 +12,7 @@ short FUN_0018ded0(int a, int b, int c)
     if (t != 0) {
         v = t[c & 0xff];
         if (g_gameMode == 8) {
-            if (g_practice.o0 == 0 && g_9cb241 == 11 || g_practice.o0 == 2) {
+            if (g_practice.o0 == 0 && g_practice.o1 == 11 || g_practice.o0 == 2) {
                 return v & 0xff;
             }
             return (v >> 8) & 0xff;
@@ -20,9 +20,9 @@ short FUN_0018ded0(int a, int b, int c)
             return (v >> 8) & 0xff;
         } else if (g_gameMode == 7) {
             return v & 0xff;
-        } else if (g_92f35a == 1) {
+        } else if (g_settings.playStyle == 1) {
             return (v >> 8) & 0xff;
-        } else if (g_92f35a == 3) {
+        } else if (g_settings.playStyle == 3) {
             return (v >> 8) & 0xff;
         }
         return v & 0xff;

@@ -1,7 +1,7 @@
 #include "symbols.h"
+#include "challenge.h"
 
 extern int FUN_003114d0(void);
-extern short g_1dfbf02;
 
 /* FUN_00354e20 0x354E20, 176 bytes */
 int FUN_00354e20(void)
@@ -11,7 +11,7 @@ int FUN_00354e20(void)
     *(int *)((char *)&g_sides[0].i38 + i * 0x248) = 0x230;
     if (g_1d4d918 & 0x80) {
         if (i == FUN_003114d0()) {
-            g_1dfbf02 = 0x20;
+            (*(short *)&g_challenge.h32) = 0x20;
             return 1;
         }
         return 2;

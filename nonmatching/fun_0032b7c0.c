@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 39.7%: switch on mode (case order 3,2,1,0), int x/y locals; target keeps short-typed x/y with dsll32/dsra32 only in global-add cases and loads mode first (lhu a3,2(a0)); short locals gave 25%, if-chain 11.7%, volatile struct worse */
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct { unsigned short a; unsigned short mode; short x; short y; } Arg0;
 typedef struct { short x; short y; char pad[0x74]; unsigned char f; } Arg1;
@@ -20,8 +21,8 @@ int FUN_0032b7c0(Arg0 *p, unsigned char *q)
             break;
         case 2:
             if (t == 0) {
-                if (o->f & 2) o->x = g_9bdb30 + x; else o->x = g_9bdb32 - x;
-                if (o->f & 1) y = g_9bdb2c + y; else y = g_9bdb2e - y;
+                if (o->f & 2) o->x = g_cam.viewLeft + x; else o->x = g_cam.viewRight - x;
+                if (o->f & 1) y = g_cam.viewTop + y; else y = g_cam.viewBottom - y;
             } else {
                 if (o->f & 2) o->x = x; else o->x = g_stage.w - x;
                 if (!(o->f & 1)) y = g_stage.h - y;
@@ -37,8 +38,8 @@ int FUN_0032b7c0(Arg0 *p, unsigned char *q)
             if (t != 0) {
                 o->x = x;
             } else {
-                o->x = g_9bdb30 + x;
-                y = g_9bdb2c + y;
+                o->x = g_cam.viewLeft + x;
+                y = g_cam.viewTop + y;
             }
             o->y = y;
             break;

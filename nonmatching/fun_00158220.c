@@ -31,7 +31,6 @@ typedef struct O158 {
 
 extern O158 *FUN_00164aa0();
 extern void FUN_0015c6f0();
-extern O158 *g_9b4098[][9];
 
 /* FUN_00158220 0x158220, 608 bytes */
 O158 *FUN_00158220(void *a0, O158 *a1, unsigned char *a2)
@@ -49,12 +48,12 @@ O158 *FUN_00158220(void *a0, O158 *a1, unsigned char *a2)
         return 0;
     s3 = FUN_00164aa0(a1, 0, FUN_0015c6f0, 0, 0, 0);
     if (s3) {
-        o = g_9b4098[(s2->fdc & 0xc) >> 2][0];
+        o = ((O158 *(*)[9])&g_sideWork[0].i0c)[(s2->fdc & 0xc) >> 2][0];
         if (o) {
             E158 *t = o->e;
             if ((t->f60a & 0x100) && (t->f60a & 0xff) == 2)
                 t->f5e0 |= 0x8000;
-            g_9b4098[(s2->fdc & 0xc) >> 2][0] = 0;
+            ((O158 *(*)[9])&g_sideWork[0].i0c)[(s2->fdc & 0xc) >> 2][0] = 0;
         }
         s0 = s3->e;
         s0->f266 = (unsigned short)(4.0f * rand_unitFloat()) + 1;
@@ -85,6 +84,6 @@ O158 *FUN_00158220(void *a0, O158 *a1, unsigned char *a2)
         s0->ff2 = 0xffff;
         s0->f5e0 = 0;
     }
-    g_9b4098[(s2->fdc & 0xc) >> 2][0] = s3;
+    ((O158 *(*)[9])&g_sideWork[0].i0c)[(s2->fdc & 0xc) >> 2][0] = s3;
     return s3;
 }

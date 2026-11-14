@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct {
     float x, y, spd, vy, pad;
@@ -30,14 +31,14 @@ void FUN_00153ec0(void *arg)
         p->x += e->dx;
         if (i >= 70) {
             if (!(p->y < 704.0f) || p->x < 0.0f) {
-                p->y = 480.0f * FUN_0019f230() + (float)g_9bdb2c;
-                p->x = 160.0f * FUN_0019f230() + (float)g_9bdb32;
+                p->y = 480.0f * FUN_0019f230() + (float)g_cam.viewTop;
+                p->x = 160.0f * FUN_0019f230() + (float)g_cam.viewRight;
                 if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
                 else p->spd = 11.8f;
             }
         } else {
             if (!(p->y < 704.0f) || p->x < 0.0f || !(p->x <= 1536.0f)) {
-                p->y = (float)g_9bdb2c;
+                p->y = (float)g_cam.viewTop;
                 p->x = 1536.0f * FUN_0019f230();
                 if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
                 else p->spd = 11.8f;

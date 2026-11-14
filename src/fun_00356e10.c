@@ -1,8 +1,6 @@
 #include "symbols.h"
+#include "challenge.h"
 
-extern unsigned char g_1dfbed2;
-extern int g_1dfbee4;
-extern int g_1dfbee8;
 
 typedef struct Obj49C {
     char pad[0x28C];
@@ -21,15 +19,15 @@ Obj49C *FUN_00356e10(void)
     int t;
     int a = 0x2000000;
     int b = 0x20000;
-    switch (g_1dfbed2) {
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
-        g_1dfbed2 = g_1dfbed2 + 1;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
-        g_1dfbee8 = 5;
-        t = g_1dfbee4 | 0x80;
-        g_1dfbee4 = t | b;
-        g_1dfbee4 |= a;
+        (*(int *)&g_challenge.w18) = 5;
+        t = (*(int *)&g_challenge.flags) | 0x80;
+        (*(int *)&g_challenge.flags) = t | b;
+        (*(int *)&g_challenge.flags) |= a;
         p = FUN_0018a040(g_9e9720, a, b, t);
         if (p == 0) {
             return 0;

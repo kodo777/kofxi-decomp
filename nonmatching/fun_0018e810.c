@@ -2,7 +2,6 @@
 #include "symbols.h"
 #include "charres.h"
 
-extern int g_9bbdc8;
 extern int g_9bd430[];
 extern int FUN_0018e7a0(void);
 extern void FUN_0032d010(void *a, int n);
@@ -40,7 +39,7 @@ int FUN_0018e810(int a)
                 return 0;
             }
             id = a;
-            slot = (unsigned char *)((char *)&g_9bbdc8 + off);
+            slot = (unsigned char *)((char *)&g_charRes[0].f78 + off);
             *p = 0;
             FUN_0032d010(buf, id);
             if (id == 48) {
@@ -59,7 +58,7 @@ int FUN_0018e810(int a)
                     FUN_0032d300(id);
                     ST(r) = 2;
                 } else {
-                    slot = (unsigned char *)((char *)&g_9bbdc8 + off);
+                    slot = (unsigned char *)((char *)&g_charRes[0].f78 + off);
                     *p = heap_allocFirstFit64(0x183800);
                     FUN_00198200(buf, g_9bd430, p);
                     ST(r) = ST(r) + 1;

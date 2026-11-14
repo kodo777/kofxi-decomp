@@ -10,7 +10,7 @@ int FUN_0018a8c0(char *p)
     int idx;
     int f;
 
-    if (g_92f35a != 0) return 0xFF;
+    if (g_settings.playStyle != 0) return 0xFF;
     if (g_gameMode == 8 && g_9e95c0 == 9) return 0xFF;
     idx = ((unsigned int)(*(int *)(p + 0xDC) & 0xC) >> 2) & 0xFF;
     f = *(int *)(p + 0x49C);

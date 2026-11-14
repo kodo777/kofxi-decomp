@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 98.5%: only diff is arg to FUN_00357ec0 (target sign-extends dsll32/dsra32 as if param is short; objdiff 100% when symbols.h proto is short, but then callee FUN_00357ec0 (unsigned short) no longer matches). Needs caller-side short proto with callee-side ushort (alias symbol?). Tried fn-ptr cast (jalr, wrong). */
 #include "symbols.h"
+#include "challenge.h"
 
-extern short g_1dfbf02;
 extern unsigned char g_9e9730;
 extern void FUN_00353c40(int, int);
 extern int FUN_00353c00(void);
@@ -25,8 +25,8 @@ void FUN_00353ce0(int a)
         FUN_00353c40(t, 32);
         slots_releaseAll();
         gfx_setFadeColors(0, 0, 0);
-        if (g_1dfbedb & 1) {
-            int s = g_1dfbf02;
+        if ((*(volatile unsigned char *)&g_challenge.b0b) & 1) {
+            int s = (*(short *)&g_challenge.h32);
             if (s != 0) {
                 FUN_00357ec0(s); /* target needs short param (dsll32/dsra32) but callee 0x357ec0 matches only with unsigned short */
             }

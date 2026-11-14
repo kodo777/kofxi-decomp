@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 /* FUN_00188000 0x188000, 176 bytes */
 short FUN_00188000(char *p)
@@ -14,7 +15,7 @@ short FUN_00188000(char *p)
     }
     if (g_gameMode == 7) {
         if (((*(unsigned int *)(p + 0xdc) & 0xc) >> 2) == g_9e9720) {
-            g_1dfbedc |= 1;
+            g_challenge.w0c |= 1;
         }
     }
     return r;

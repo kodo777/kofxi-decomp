@@ -3,7 +3,6 @@
 extern char *FUN_0018a010(int p);
 extern int FUN_0013dc70(char *o);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
-extern short g_92f11a;
 
 /* FUN_0013dd00 0x13DD00, 304 bytes */
 int FUN_0013dd00(char *o)
@@ -39,7 +38,7 @@ int FUN_0013dd00(char *o)
   }
   if (s < 6)
   {
-    if (((*((short *) (t + 2))) <= (g_92f11a - a2)) && ((*((short *) (t + 2))) >= (g_92f11a - a1)))
+    if (((*((short *) (t + 2))) <= (g_stage.marginBottom - a2)) && ((*((short *) (t + 2))) >= (g_stage.marginBottom - a1)))
     {
       return 1;
     }

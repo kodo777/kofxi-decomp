@@ -32,7 +32,7 @@ int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
                 o->v48 = 0;
                 o->v4c = 0;
             } else {
-                o->x = g_9bdb1c + (short)dx;
+                o->x = g_cam.marginLeft + (short)dx;
                 o->y = g_cam.marginBottom - (short)dy;
                 o->v48 = 0;
                 o->v4c = 0;
@@ -56,9 +56,9 @@ int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
                 o->v4c = 0;
             } else {
                 if (o->f8c & 2)
-                    o->x = g_9bdb1c + (short)dx;
+                    o->x = g_cam.marginLeft + (short)dx;
                 else
-                    o->x = g_9bdb1e - (short)dx;
+                    o->x = g_cam.marginRight - (short)dx;
                 if (o->f8c & 1)
                     o->y = g_cam.marginTop + (short)dy;
                 else

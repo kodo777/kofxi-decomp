@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "camera.h"
 
-extern short g_92f118, g_92f11a, g_92f11c, g_92f11e;
 extern short *FUN_00142270(void *obj);
 extern short *FUN_0018a010(int p);
 
@@ -34,7 +34,7 @@ int FUN_00145900(short *a, O *o)
             break;
         }
         case 4: {
-            short h = (g_92f11e - g_92f11c) / 2;
+            short h = (g_stage.marginRight - g_stage.marginLeft) / 2;
             o->x = h + (short)(h - o->x);
             o->ox = 0;
             break;
@@ -54,15 +54,15 @@ int FUN_00145900(short *a, O *o)
         case 3: {
             short *q = FUN_00142270(o);
             if (((unsigned char *)q)[0x8c] & 2) {
-                o->y = o->y + (short)(q[0] - g_9bdb30);
+                o->y = o->y + (short)(q[0] - g_cam.viewLeft);
             } else {
-                o->y = o->y + (short)(g_9bdb32 - q[0]);
+                o->y = o->y + (short)(g_cam.viewRight - q[0]);
             }
             o->oy = 0;
             break;
         }
         case 4: {
-            short h = (g_92f11a - g_92f118) / 2;
+            short h = (g_stage.marginBottom - g_stage.marginTop) / 2;
             o->y = h + (short)(h - o->y);
             o->oy = 0;
             break;

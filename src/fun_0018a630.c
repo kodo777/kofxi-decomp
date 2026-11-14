@@ -10,7 +10,7 @@ int FUN_0018a630(int a0, int a1)
   unsigned char *new_var2;
   volatile int pad2;
   int new_var;
-  if (g_92f35a != 0)
+  if (g_settings.playStyle != 0)
   {
     return 0xFF;
   }

@@ -20,7 +20,7 @@ unsigned char FUN_0018bac0(void)
   {
     return g_sides[side].b04;
   }
-  if (g_92f35a == 0)
+  if (g_settings.playStyle == 0)
   {
     cur = (&g_sides[side].member[0].m01)[(g_sides[side].b01 & 0xf) * 0x20];
   }

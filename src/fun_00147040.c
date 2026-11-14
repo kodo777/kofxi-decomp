@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern short g_92f10c;
-extern short g_92f10e;
 extern short *FUN_00142270(char *obj);
 extern void FUN_00143850(char *obj, unsigned short a);
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
@@ -45,11 +43,11 @@ int FUN_00147040(unsigned short *p, char *obj)
     v[8] = *new_var;
     v[4] = d;
     v[6] = d;
-    v[1] = g_92f10c;
-    v[7] = g_92f10c;
-    v[9] = g_92f10c;
-    v[3] = g_92f10e;
-    v[5] = g_92f10e;
+    v[1] = g_stage.outTop;
+    v[7] = g_stage.outTop;
+    v[9] = g_stage.outTop;
+    v[3] = g_stage.outBottom;
+    v[5] = g_stage.outBottom;
     FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *((float *) (obj + (new_var2 = 4))));
   }
   return 2;

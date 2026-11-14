@@ -1,10 +1,7 @@
-/* NON-MATCHING best attempt: best 92.1%: switch(g_1dfbed2) w/ volatile g_1dfbee4 and temp f; remaining diffs: case 0 constants not hoisted (target keeps 0x20000/0x2000000 in a2/a1 as separate or ops, ours folds to lui 0x202), default return 0 emits extra b/ld ra vs target sharing epilogue. Tried if/else chain (worse), non-volatile, single expression (86.5%) */
+/* NON-MATCHING best attempt: best 92.1%: switch((*(unsigned char *)&g_challenge.step)) w/ volatile (*(volatile unsigned int *)&g_challenge.flags) and temp f; remaining diffs: case 0 constants not hoisted (target keeps 0x20000/0x2000000 in a2/a1 as separate or ops, ours folds to lui 0x202), default return 0 emits extra b/ld ra vs target sharing epilogue. Tried if/else chain (worse), non-volatile, single expression (86.5%) */
 #include "symbols.h"
+#include "challenge.h"
 
-extern unsigned char g_1dfbed2;
-extern int g_1dfbee8;
-extern short g_1dfbf02;
-extern volatile unsigned int g_1dfbee4;
 extern int FUN_003114d0(void);
 extern char *FUN_0018a040(int i);
 extern void array_setS16(short *arr, int idx, short val);
@@ -12,16 +9,16 @@ extern void array_setS16(short *arr, int idx, short val);
 /* FUN_00356ec0 0x356EC0, 368 bytes */
 int FUN_00356ec0(void)
 {
-    switch (g_1dfbed2) {
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
     {
-        unsigned int f = g_1dfbee4;
-        g_1dfbee8 = 6;
-        g_1dfbed2 = g_1dfbed2 + 1;
+        unsigned int f = (*(volatile unsigned int *)&g_challenge.flags);
+        (*(int *)&g_challenge.w18) = 6;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         f |= 0x80;
         f |= 0x20000;
         f |= 0x02000000;
-        g_1dfbee4 = f;
+        (*(volatile unsigned int *)&g_challenge.flags) = f;
         break;
     }
     case 1: {
@@ -36,7 +33,7 @@ int FUN_00356ec0(void)
             array_setS16((short *)(p + 652), 0, 40);
             if (g_1d4d918 & 0x80) {
                 if (g_9e9720 == FUN_003114d0()) {
-                    g_1dfbf02 = 0x2000;
+                    (*(short *)&g_challenge.h32) = 0x2000;
                     return 1;
                 }
                 return 2;

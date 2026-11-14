@@ -19,7 +19,7 @@ int FUN_00350ff0(void)
         FUN_0010f948(s_405430, buf[0], buf[1], buf[2], buf[3], buf[4], buf[5]);
         off = g_9e9488 * 0x248;
         F(b01) = 0;
-        if (g_92f35a == 1) {
+        if (g_settings.playStyle == 1) {
             F(b05) = 1;
             F(member[0].m00) = 0;
             F(member[1].m00) = 0;

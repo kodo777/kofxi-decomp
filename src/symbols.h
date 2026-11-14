@@ -52,7 +52,6 @@ extern int            g_9bd560;
 extern unsigned char  g_9ba230;
 extern char           g_9ba240[];
 extern signed char    g_stageId;
-extern unsigned char  g_92f35b;
 extern unsigned char  g_9bd9b0;
 extern int            g_1dfbec0;
 extern int            g_9bea38;         /* 0x9BEA38 */
@@ -67,7 +66,6 @@ extern Ent16 g_92edf0[];      /* 0x92EDF0 */
 extern Ent16 g_92ee90[];      /* 0x92EE90 */
 extern unsigned char  g_9cb286;      /* 0x9CB286 */
 extern unsigned char  g_9e9720;       /* 0x9E9720 */
-extern unsigned int   g_1dfbedc;      /* 0x1DFBEDC */
 int  FUN_00169cd0();            /* 0x169CD0 */
 extern unsigned char  g_4158a0[];     /* 0x4158A0 */
 extern unsigned char  g_9bdad8;      /* 0x9BDAD8 */
@@ -144,7 +142,6 @@ extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
 void FUN_00329840(int p);              /* 0x329840 */
 extern unsigned char g_9e9738;        /* 0x9E9738 */
-extern unsigned char g_92f364;       /* 0x92F364 */
 void scene_CharaSelect(int p);         /* 0x130EE0 */
 extern int            g_1da2a00;
 extern int            g_1da2a04;
@@ -500,10 +497,8 @@ extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
 extern signed char    g_9bb600[];     /* 0x9BB600 */
 extern void (*g_flagHandlers[32])(void *, int); /* 0x366240 */
 extern void (*g_flagClearHandlers[32])(void *, int); /* 0x366340 */
-extern unsigned char g_92f360; /* 0x92F360 = g_settings+8 */
 extern void FUN_001756a0();
 extern void FUN_001756b0();
-extern unsigned char g_92f35e; /* 0x92F35E = g_settings+6 */
 extern short g_9bda18;
 extern unsigned char g_9e9490; /* 0x9E9490 */
 extern unsigned char g_9e9488; /* 0x9E9488 */
@@ -532,7 +527,6 @@ extern float g_1ddea98;
 extern float g_1ddea9c;
 extern unsigned int g_1ddeaa8;
 extern unsigned int g_1ddeaac;
-extern short g_9bdb1c, g_9bdb1e;
 extern unsigned char g_415bf8;          /* 0x415BF8, bitmask */
 extern int g_1dde8d8;            /* 0x1DDE8D8 */
 extern int g_1dde8f0;            /* 0x1DDE8F0 */
@@ -548,7 +542,6 @@ extern RecNode g_recNodesB[];
 extern unsigned char g_92efdc, g_92efdd, g_92efde, g_92efdf, g_92efe0;
 extern short g_92efe2, g_92efe4;
 extern short g_92efd8, g_92efda;
-extern unsigned short g_stageH;
 typedef struct { int a, b, c, d, e; short f; } Ent9bb860; /* 24 bytes */
 extern unsigned char g_9bb858; /* 0x9BB858 */
 extern Ent9bb860 g_9bb860[32]; /* 0x9BB860 */
@@ -561,7 +554,6 @@ extern unsigned char g_1dde85c;
 extern unsigned char g_1dde85d;
 extern unsigned char g_1dde85e;
 extern unsigned char g_1dde85f;
-extern unsigned char g_92f35a; /* 0x92F35A = g_settings+2 */
 typedef struct { float v[2]; volatile unsigned char n[2]; char pad[14]; } S92f13c; /* 0x18 stride */
 extern S92f13c g_92f13c[]; /* 0x92F13C */
 typedef struct { volatile unsigned char n[2]; char pad[22]; } S92f144; /* 0x18 stride */
@@ -708,14 +700,9 @@ extern int g_415cb0;  /* 0x415CB0 */
 extern unsigned char g_415cb8;  /* 0x415CB8 */
 extern char s_3dcf10[];  /* 0x3DCF10 */
 extern unsigned char g_415d10;  /* 0x415D10 */
-extern short g_9bdb2e;  /* 0x9BDB2E */
 extern short g_1dcf350, g_1dcf352;
 extern unsigned short g_1dcf354, g_1dcf356;
 extern unsigned char g_1dcf358;
-extern short g_9bdb2c;  /* 0x9BDB2C */
-extern short g_9bdb30;  /* 0x9BDB30 */
-extern short g_9bdb32;  /* 0x9BDB32 */
-extern short g_9bdb40;  /* 0x9BDB40 */
 typedef struct { int pad[5]; int p14; } G9bd500;
 extern G9bd500 g_9bd500; /* 0x9BD500 */
 extern int g_9bd514; /* 0x9BD514 */
@@ -763,9 +750,6 @@ void FUN_00307610(void);
 typedef int Q128_1da __attribute__((mode(TI)));
 extern volatile unsigned int g_1000a000;  /* 0x1000A000 */
 extern Q128_1da g_1da2aa0;  /* 0x1DA2AA0 */
-extern volatile unsigned char g_1dfbed8;  /* 0x1DFBED8 */
-extern volatile unsigned char g_1dfbeda;  /* 0x1DFBEDA */
-extern volatile unsigned char g_1dfbedb;  /* 0x1DFBEDB */
 void FUN_00352210(void);
 void FUN_00353ce0(int);
 extern volatile unsigned short g_9bec44;  /* 0x9BEC44 */
@@ -810,7 +794,6 @@ extern SceneFn g_1dfbe8c;extern unsigned short g_3d4c58[]; /* 0x3D4C58 */
 extern char s_399e90[], s_399ea8[], s_399f14[], s_399f20[], s_39a028[];
 
 /* FUN_00339930 globals */
-extern unsigned char g_9cb241, g_9cb242, g_9cb243, g_9cb244, g_9cb245, g_9cb246, g_9cb247, g_9cb248, g_9cb249, g_9cb24a;
 extern unsigned char g_1dde868, g_1dde869, g_1dde86a, g_1dde86b, g_1dde86c, g_1dde86d, g_1dde86e, g_1dde870, g_1dde872;
 extern unsigned char g_9e94f0; /* 0x9E94F0 */
 extern unsigned char g_1dfbea8; /* 0x1DFBEA8 */

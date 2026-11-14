@@ -10,7 +10,7 @@ int FUN_0018ab50(char *a0, int a1)
     unsigned char idx;
     unsigned x;
 
-    if (g_92f35a != 0) {
+    if (g_settings.playStyle != 0) {
         return 0xFF;
     }
     if (g_gameMode == 8 && g_9e95c0 == 9) {

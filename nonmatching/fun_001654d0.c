@@ -11,7 +11,7 @@ int FUN_001654d0(int *arg)
     unsigned char s = (w & 0xc) >> 2;
     unsigned char t = (w & 0x30) >> 4;
     int *p = (int *)&g_sides[s];
-    while (i < (g_92f35b == 1 ? 8 : 16)) {
+    while (i < (g_settings.opt0 == 1 ? 8 : 16)) {
         int *o = (int *)p[0x100 / 4];
         if (o != 0 && s == s && t == t) {
             int f = *(int *)(o[0x10 / 4] + 0x494);

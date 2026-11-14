@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 #include "scene.h"
 #include "../include/scene.h"
 
@@ -8,7 +9,6 @@ extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_00321410(void *p, int a);
 extern void FUN_0014b240(void);
-extern volatile unsigned int g_1dfbee4;
 extern unsigned char g_3d985f[];
 
 /* FUN_0013b720 0x13B720, 368 bytes */
@@ -27,8 +27,8 @@ void FUN_0013b720(void)
     b = f ? &g_sides[1] : &g_sides[0];
     base = f ? 0 : 3;
     t = base;
-    if (g_1dfbee4 & 0x100) {
-        c = g_3d985f[g_1dfbeda];
+    if ((*(volatile unsigned int *)&g_challenge.flags) & 0x100) {
+        c = g_3d985f[(*(volatile unsigned char *)&g_challenge.b0a)];
     } else {
         c = FUN_0013b360();
     }

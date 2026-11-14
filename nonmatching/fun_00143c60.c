@@ -1,8 +1,6 @@
 /* NON-MATCHING best attempt: best 86.1%: ours 8 bytes short; target reloads x (lh) for the second float temp and keeps first vertex from branch-loaded v1, ours CSEs both loads; tried x local, volatile, int x, m2c temp order */
 #include "symbols.h"
 
-extern short g_92f10c;
-extern short g_92f10e;
 extern int *FUN_00189f60(int);
 extern void FUN_003046e0(float, float, int, int, float *, int);
 
@@ -32,8 +30,8 @@ int FUN_00143c60(char *a, char *b)
         v[6] = f0;
         v[2] = f1;
         v[8] = f1;
-        f2 = g_92f10c;
-        f3 = g_92f10e;
+        f2 = g_stage.outTop;
+        f3 = g_stage.outBottom;
         v[1] = f2;
         v[7] = f2;
         v[9] = f2;

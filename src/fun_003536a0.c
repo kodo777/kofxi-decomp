@@ -3,8 +3,6 @@
 
 extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
-extern signed char g_1dfbf15;
-extern signed char g_1dfbf16;
 
 #pragma opt_unroll_loops off
 /* FUN_003536a0 0x3536A0, 496 bytes */
@@ -54,8 +52,8 @@ void FUN_003536a0(void)
         i++;
         s++;
     } while (i < 2);
-    c1 = g_1dfbf15;
-    c2 = g_1dfbf16;
+    c1 = (*(signed char *)&g_challenge.b45);
+    c2 = (*(signed char *)&g_challenge.b46);
     g_1dfbf20 = g_3d9870[g_challenge.b00];
     g_1dfbf20();
     if (c2 >= c1) {
@@ -63,7 +61,7 @@ void FUN_003536a0(void)
             c2--;
     } else if (c1 > 0)
         c1--;
-    g_1dfbf15 = c1;
-    g_1dfbf16 = c2;
+    (*(signed char *)&g_challenge.b45) = c1;
+    (*(signed char *)&g_challenge.b46) = c2;
     FUN_00352210();
 }

@@ -12,7 +12,7 @@ void FUN_0014d700(int idx, float f)
     int off;
     VolEnt *e;
 
-    if (g_92f364 & 0x10) {
+    if (g_settings.flags & 0x10) {
         v = (int)(-15.0f * f);
         if (v > 15) {
             v = 15;

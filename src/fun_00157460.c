@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 extern float math_fabsf(float f);
 
@@ -13,7 +14,7 @@ int FUN_00157460(int unused, char *p)
         for (j = 0; j < 3; j++) {
             if (g_sides[i].memberPtr[j] != 0) {
                 q = *(short **)((char *)g_sides[i].memberPtr[j] + 0x10);
-                q[0] = q[0] - g_9bdb40;
+                q[0] = q[0] - g_cam.s40;
                 q[5] = q[0];
             }
         }
@@ -29,8 +30,8 @@ int FUN_00157460(int unused, char *p)
                 }
             }
         }
-        g_9bdb30 = -400;
-        g_9bdb32 = 400;
+        g_cam.viewLeft = -400;
+        g_cam.viewRight = 400;
         *(short *)(p + 0x5ec) = *(short *)(p + 0x5ec) - d;
     } else {
     for (i = 0; i < 4; i++) {
@@ -42,9 +43,9 @@ int FUN_00157460(int unused, char *p)
             }
         }
     }
-    g_9bdb40 = 0;
-    g_9bdb30 = -400;
-    g_9bdb32 = 400;
+    g_cam.s40 = 0;
+    g_cam.viewLeft = -400;
+    g_cam.viewRight = 400;
     *(short *)(p + 0x5ec) = 0;
     return 1;
     }

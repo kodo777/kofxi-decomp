@@ -113,6 +113,6 @@ void FUN_001a01e0(int slot)
     FUN_0019ff00(slot);
     c[0x242] = 0;
     *(int *)(c + 0x244) = 0;
-    if (g_92f35a == 1 || g_92f35a == 3)
+    if (g_settings.playStyle == 1 || g_settings.playStyle == 3)
         p->b05 = 1;
 }

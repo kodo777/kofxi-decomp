@@ -1,9 +1,8 @@
 #include "symbols.h"
+#include "camera.h"
 #include "stage.h"
 
 typedef struct { char pad[16]; int data; } Task;
-extern short g_9bdb3c, g_9bdb3e;
-extern unsigned short g_92f108, g_92f10a;
 extern char s_3dd0b0[], s_3dd0b8[], s_3dd0c0[], s_3dd0d0[];
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00152cc0(void);
@@ -26,8 +25,8 @@ void FUN_00150cc0(void)
         g_9bda20 = 0;
         FUN_00152b10();
         FUN_00152cc0();
-        g_9bdb3c = g_92f108 - 320;
-        g_9bdb3e = g_92f10a - 240;
+        g_cam.homeX = g_stage.rangeX - 320;
+        g_cam.homeY = g_stage.rangeY - 240;
         FUN_00152c60();
         FUN_00152e00();
         t = task_create(FUN_00151a70, s_3dd0b0, 39, 4, 0);
@@ -44,8 +43,8 @@ void FUN_00150cc0(void)
         g_9bda20 = 1;
         FUN_00152b10();
         FUN_00152cc0();
-        g_9bdb3c = g_92f108 - 320;
-        g_9bdb3e = g_92f10a - 240;
+        g_cam.homeX = g_stage.rangeX - 320;
+        g_cam.homeY = g_stage.rangeY - 240;
         task_create(FUN_00151a70, s_3dd0b0, 39, 4, 0);
         task_create(FUN_00154190, s_3dd0d0, 39, 0, 0);
     }

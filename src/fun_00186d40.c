@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 extern char *FUN_00189fe0(int p);
 extern void FUN_00186e70(char *o);
@@ -17,10 +18,10 @@ void FUN_00186d40(char *a)
     *(int *)(o + 624) |= 4;
     *(unsigned char *)(o + 140) |= 0x3c;
     x = *(short *)o;
-    if (x < g_9bdb30) {
-        *(short *)o = g_9bdb30 - 320;
-    } else if (g_9bdb32 < x) {
-        *(short *)o = g_9bdb32 + 320;
+    if (x < g_cam.viewLeft) {
+        *(short *)o = g_cam.viewLeft - 320;
+    } else if (g_cam.viewRight < x) {
+        *(short *)o = g_cam.viewRight + 320;
     }
     if (*(unsigned short *)(o + 242) != 0xffff) {
         *(unsigned short *)(o + 240) = *(unsigned short *)(o + 242);

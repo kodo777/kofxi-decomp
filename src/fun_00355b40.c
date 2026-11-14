@@ -1,9 +1,6 @@
 #include "symbols.h"
+#include "challenge.h"
 
-extern unsigned char g_1dfbed2;
-extern unsigned char g_1dfbf15;
-extern unsigned char g_1dfbf16;
-extern int g_1dfbee4;
 extern short g_9bda62;
 extern short g_9bda64;
 extern int FUN_003114d0(void);
@@ -11,20 +8,20 @@ extern int FUN_003114d0(void);
 /* FUN_00355b40 0x355B40, 256 bytes */
 int FUN_00355b40(void)
 {
-    switch (g_1dfbed2) {
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
-        g_1dfbf15 = 6;
-        g_1dfbf16 = 5;
-        g_1dfbed2 = g_1dfbed2 + 1;
+        g_challenge.b45 = 6;
+        g_challenge.b46 = 5;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
         g_9bda60 = 99;
         g_9bda64 = 90;
         g_9bda62 = 90;
-        g_1dfbed2 = g_1dfbed2 + 1;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 2:
-        g_1dfbee4 |= 0x8000;
+        (*(int *)&g_challenge.flags) |= 0x8000;
         if (g_1d4d918 & 0x40000) {
             if (g_9e9720 == FUN_003114d0()) {
                 return 1;

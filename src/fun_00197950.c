@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 extern float math_fabsf(float f);
 
 #pragma opt_unroll_loops off
@@ -50,8 +51,8 @@ void FUN_00197950(short *p0)
             *p0 = *p0 + big;
         else
             *p0 = *p0 + (short)-(short)big;
-        if (*p0 < g_9bdb1c) *p0 = g_9bdb1c;
-        if (g_9bdb1e < *p0) *p0 = g_9bdb1e;
+        if (*p0 < g_cam.marginLeft) *p0 = g_cam.marginLeft;
+        if (g_cam.marginRight < *p0) *p0 = g_cam.marginRight;
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 3; j++) {
                 ((Obj97 *)p0)->v[0][j] = 0;

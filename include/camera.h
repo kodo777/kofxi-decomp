@@ -19,7 +19,8 @@ typedef struct CameraState {
     char pad34[0x3C - 0x34];
     short homeX;               /* 0x3C  constant (W-640)/2; 151AF0: (scroll - home) / home = camera offset from home, -1..+1 */
     short homeY;               /* 0x3E  constant H-480 */
-    char pad40[0x4A - 0x40];
+    short s40;                 /* 0x40  short (was the separate symbol g_cam.s40; meaning unknown) */
+    char pad42[0x4A - 0x42];
     short unk_4A;              /* 0x4A  153520 subtracts it from o[0]; NOT the landing shake (PCSX2: unchanged during it), purpose unknown */
 } CameraState;
 extern CameraState g_cam;     /* 0x9BDB18 (rebased from 0x9BDB1A in the third pass: a float store at +0x24 needs a 4-aligned base, and 0x18 pairs with marginBottom) */

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 #include "stage.h"
 
 extern int FUN_0032a850(char *obj, unsigned short v);
@@ -22,11 +23,11 @@ int FUN_0032aff0(unsigned short *a, char *b)
     } else if (((unsigned char *)b)[628] & 16) {
         short y = *(short *)(b + 2);
         short x;
-        if (y < g_9bdb2c) n++;
-        if (g_9bdb2e < y) n++;
+        if (y < g_cam.viewTop) n++;
+        if (g_cam.viewBottom < y) n++;
         x = *(short *)b;
-        if (x < g_9bdb30) n++;
-        if (g_9bdb32 < x) n++;
+        if (x < g_cam.viewLeft) n++;
+        if (g_cam.viewRight < x) n++;
         if (n != 0) FUN_0032a850(b, v);
     }
     return 2;

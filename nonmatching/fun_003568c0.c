@@ -1,12 +1,8 @@
-/* NON-MATCHING best attempt: best 90.2%: case 0 schedule differs (target stores g_1dfbf0c[] then reloads g_1dfbed2 for ++ with sb in b delay slot; ours hoists ++ above). Tried switch/if-chain, case order, volatile g_1dfbed2/g_1dfbf0c, return vs break, > 37 vs >= 38 */
+/* NON-MATCHING best attempt: best 90.2%: case 0 schedule differs (target stores ((volatile short *)&g_challenge.perSide[0])[] then reloads g_challenge.step for ++ with sb in b delay slot; ours hoists ++ above). Tried switch/if-chain, case order, volatile g_challenge.step/((volatile short *)&g_challenge.perSide[0]), return vs break, > 37 vs >= 38 */
 #include "symbols.h"
+#include "challenge.h"
 #include "scene.h"
 
-extern volatile unsigned char g_1dfbed2;
-extern unsigned char g_1dfbf00;
-extern short g_1dfbf02;
-extern short g_1dfbf0a;
-extern volatile short g_1dfbf0c[];
 extern int FUN_003114d0(int);
 
 /* FUN_003568c0 0x3568C0 */
@@ -14,17 +10,17 @@ int FUN_003568c0(void)
 {
     short *p;
 
-    switch (g_1dfbed2) {
+    switch (g_challenge.step) {
     case 0:
-        g_1dfbf00 = 1;
-        g_1dfbf0a = 10;
-        g_1dfbf0c[g_9e9720 ^ 1] = 37;
-        g_1dfbed2 += 1;
+        g_challenge.b30 = 1;
+        g_challenge.h3a = 10;
+        ((volatile short *)&g_challenge.perSide[0])[g_9e9720 ^ 1] = 37;
+        g_challenge.step += 1;
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
             if (g_9e9720 == FUN_003114d0(1)) {
-                g_1dfbf02 = 0x1000;
+                (*(short *)&g_challenge.h32) = 0x1000;
                 return 1;
             }
             return 2;

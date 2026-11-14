@@ -18,15 +18,15 @@ void FUN_00150940(void)
     if (g_9ba208 & 0x100000) {
         g_stageId = g_92f338;
     } else if (g_gameMode == 8) {
-        if (g_9cb249 == 17) {
+        if (g_practice.o9 == 17) {
             g_stageId = (unsigned)(17.0 * FUN_00128ef8() / 2147483648.0);
         } else {
-            g_stageId = g_9cb249;
+            g_stageId = g_practice.o9;
         }
     } else if (g_gameMode == 7) {
         g_stageId = FUN_00128ef8() % 9;
     } else if (g_sceneId == 258) {
-        if (g_92f35b == 1) {
+        if (g_settings.opt0 == 1) {
             g_stageId = FUN_00128ef8() % 7;
         } else {
             g_stageId = FUN_00128ef8() % 15;
@@ -35,7 +35,7 @@ void FUN_00150940(void)
             g_stageId += 2;
         }
     } else if ((g_9bdb10 & 3) == 3) {
-        if (g_92f35b == 1) {
+        if (g_settings.opt0 == 1) {
             g_stageId = FUN_00128ef8() % 7;
         } else {
             g_stageId = (unsigned)(17.0 * FUN_00128ef8() / 2147483648.0);

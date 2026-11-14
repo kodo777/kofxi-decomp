@@ -1,6 +1,6 @@
 #include "symbols.h"
+#include "camera.h"
 
-extern short g_9bdb20;
 typedef struct MemEnt { char pad[0x12]; short s12; char pad2[0x78]; unsigned char b8c; } MemEnt;
 extern MemEnt *side_getMemberField10(int side, int member);
 
@@ -17,9 +17,9 @@ long FUN_0031fb80(int arg0)
             MemEnt *e = side_getMemberField10(i, j);
             if (e != 0 && !(e->b8c & 8)) {
                 short a = e->s12;
-                short t = a - (g_9bdb30 + 32);
+                short t = a - (g_cam.viewLeft + 32);
                 if (t < (short)hi) hi = t;
-                t = a - (g_9bdb32 - 32);
+                t = a - (g_cam.viewRight - 32);
                 if ((short)lo < t) lo = t;
             }
         }
@@ -30,7 +30,7 @@ long FUN_0031fb80(int arg0)
         if (h <= 0) flags &= 0xF5;
         l = (short)lo;
         if (l >= 0) flags &= 0xFA;
-        d = (short)((arg0 - 320) - g_9bdb20);
+        d = (short)((arg0 - 320) - (*(short *)&g_cam.scrollX));
         if (d < 0 && (flags & 5)) {
             if (d < l) res = l; else res = d;
         } else if (d > 0 && (flags & 0xA)) {

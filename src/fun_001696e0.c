@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00168420(int a);
@@ -8,7 +9,6 @@ extern int g_362cd0[];
 extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
-extern volatile unsigned int g_1dfbee4;
 
 /* FUN_001696e0 0x1696E0, 368 bytes */
 unsigned short FUN_001696e0(char *o)
@@ -23,10 +23,10 @@ unsigned short FUN_001696e0(char *o)
 
     if (g_gameMode == 7) {
         if (((*(unsigned int *)(o + 0xdc) & 0xc) >> 2) == g_9e9720) {
-            if (g_1dfbedb != 0) {
+            if ((*(volatile unsigned char *)&g_challenge.b0b) != 0) {
                 s0 = 0;
             }
-            if (g_1dfbee4 & 0x40000000) {
+            if ((*(volatile unsigned int *)&g_challenge.flags) & 0x40000000) {
                 if (s0 & 1) {
                     s0 &= 0xfffe;
                 }

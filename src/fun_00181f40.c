@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 int FUN_00181f40(char *a)
 {
@@ -32,14 +33,14 @@ int FUN_00181f40(char *a)
   }
   if (dir < 0)
   {
-    if ((*((short *) p)) >= g_9bdb1e)
+    if ((*((short *) p)) >= g_cam.marginRight)
     {
       return 1;
     }
   }
   else
   {
-    if ((*((short *) p)) > g_9bdb1c)
+    if ((*((short *) p)) > g_cam.marginLeft)
     {
       goto no;
     }

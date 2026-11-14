@@ -1,10 +1,10 @@
 #include "symbols.h"
+#include "challenge.h"
 
 extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);
 extern signed char FUN_001892e0(char *p);
 extern int FUN_00168470(char *p, int a);
-extern volatile unsigned int g_1dfbee4;
 extern int (*D_363EE0[])(char *);
 extern int (*D_363F20[])(char *);
 extern int (*D_363F60[])(char *);
@@ -29,9 +29,9 @@ long FUN_001890f0(char *p)
     a = s2;
     v = (unsigned char)s2;
     if (g_gameMode == 7) {
-        if (g_1dfbedb != 0) v = 0;
+        if ((*(volatile unsigned char *)&g_challenge.b0b) != 0) v = 0;
         if (((*(unsigned int *)(p + 0xdc) & 0xc) >> 2) == g_9e9720
-            && (g_1dfbee4 & 0x40000000)
+            && ((*(volatile unsigned int *)&g_challenge.flags) & 0x40000000)
             && ((unsigned short)v & 1)) {
             v = (unsigned short)(v & 0xfffe);
         }

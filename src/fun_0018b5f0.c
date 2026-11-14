@@ -10,7 +10,7 @@ unsigned char FUN_0018b5f0(int s)
     unsigned char idx;
     unsigned char r;
 
-    if (g_92f35a == 0) {
+    if (g_settings.playStyle == 0) {
         p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + s * 0x248);
         idx = p[(g_sides[s].b01 & 0xf) << 5];
     } else {

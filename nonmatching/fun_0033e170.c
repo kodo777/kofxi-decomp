@@ -12,7 +12,7 @@ void FUN_0033e170(int arg0) {
     int b;
     char *p;
     Side *s1;
-    switch (g_9cb248) {
+    switch (g_practice.o8) {
     case 0:
         FUN_0014b240();
         return;

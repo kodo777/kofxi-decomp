@@ -1,25 +1,23 @@
 #include "symbols.h"
+#include "challenge.h"
 
-extern unsigned char g_1dfbed2;
-extern int g_1dfbee8;
-extern int g_1dfbef4;
 extern unsigned char *FUN_0018a040(int i);
 extern void FUN_00354160(void);
 
 /* FUN_003571f0 0x3571F0, 416 bytes */
 void FUN_003571f0(void)
 {
-    unsigned char st = g_1dfbed2;
+    unsigned char st = (*(unsigned char *)&g_challenge.step);
     unsigned char *o;
     unsigned char k;
 
     switch (st) {
     case 0:
-        g_1dfbed2 = st + 1;
+        (*(unsigned char *)&g_challenge.step) = st + 1;
         break;
     case 1:
         if (g_sceneId == 0x303)
-            g_1dfbed2 = st + 1;
+            (*(unsigned char *)&g_challenge.step) = st + 1;
         break;
     case 2:
         o = FUN_0018a040(g_9e9720 ^ 1);
@@ -27,8 +25,8 @@ void FUN_003571f0(void)
         if (k == 4) {
             if (o[0xF7] == 0) {
                 obj_dispatchFlagHandlers((int *)o, 8);
-                g_1dfbee8 = 10;
-                g_1dfbef4 = 2;
+                (*(int *)&g_challenge.w18) = 10;
+                (*(int *)&g_challenge.w24) = 2;
             }
         } else if (k == 2) {
             if (o[0xF7] == 0)
@@ -36,7 +34,7 @@ void FUN_003571f0(void)
         } else {
             if (o[0xF7] == 0) {
                 obj_dispatchFlagHandlers((int *)o, 2);
-                g_1dfbee8 = 0;
+                (*(int *)&g_challenge.w18) = 0;
             }
         }
         g_sides[g_9e9720 ^ 1].i38 = 560;

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct S181 {
     short x;
@@ -27,14 +28,14 @@ int FUN_00181e70(S181 *p)
         dir = -dir;
     }
     if (dir < 0) {
-        if (p->x >= g_9bdb1e) {
-            p->x = g_9bdb1e;
+        if (p->x >= g_cam.marginRight) {
+            p->x = g_cam.marginRight;
             p->v18 = 0;
             return 1;
         }
     } else {
-        if (p->x <= g_9bdb1c) {
-            p->x = g_9bdb1c;
+        if (p->x <= g_cam.marginLeft) {
+            p->x = g_cam.marginLeft;
             p->v18 = 0;
             return 1;
         }

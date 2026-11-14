@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern int g_9bbdc8;
 extern int FUN_0018e7a0(void);
 extern void FUN_0032d010(void *a, int n);
 extern int FUN_0032c8b0(int, int);
@@ -10,7 +9,7 @@ extern void FUN_0032d300(int a);
 extern int FUN_001a3db0(void *a, int b);
 extern void FUN_0018ec60(int a, int b);
 
-#define F78(s) (*(int *)((char *)&g_9bbdc8 + (unsigned char)(s) * 0x98))
+#define F78(s) (*(int *)((char *)&g_charRes[0].f78 + (unsigned char)(s) * 0x98))
 
 /* FUN_0018ea60 0x18EA60, 512 bytes */
 int FUN_0018ea60(int a)

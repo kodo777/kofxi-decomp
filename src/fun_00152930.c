@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 extern float math_fabsf(float x);
 
@@ -13,7 +14,7 @@ void FUN_00152930(void)
             g_92efe2 = a;
             b = -g_92efe4;
             g_92efe4 = b;
-            if (g_9bdb2c >= g_stageH - 512) {
+            if (g_cam.viewTop >= g_stage.h - 512) {
                 g_92efd8 = a;
                 g_92efda = g_92efe4 + math_fabsf(b);
             } else {

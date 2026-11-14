@@ -9,17 +9,17 @@ void FUN_00339930(int arg)
         g_1dde818 = 0;
     } else {
         g_1dde868 = g_practice.o0;
-        g_1dde869 = g_9cb241;
-        g_1dde86a = g_9cb242;
-        g_1dde86b = g_9cb243;
-        g_1dde86c = g_9cb244;
-        g_1dde86d = g_9cb245;
-        g_1dde86e = g_9cb246;
-        g_1dde86f = g_9cb247;
-        g_1dde870 = g_9cb248;
-        g_1dde871 = g_9cb249;
+        g_1dde869 = g_practice.o1;
+        g_1dde86a = g_practice.o2;
+        g_1dde86b = g_practice.o3;
+        g_1dde86c = g_practice.o4;
+        g_1dde86d = g_practice.o5;
+        g_1dde86e = g_practice.o6;
+        g_1dde86f = g_practice.o7;
+        g_1dde870 = g_practice.o8;
+        g_1dde871 = g_practice.o9;
         g_1dde8f0 = 0;
-        g_1dde872 = g_9cb24a;
+        g_1dde872 = g_practice.oA;
         g_1dde818 = 0;
     }
     FUN_0033ba10();

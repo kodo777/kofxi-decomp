@@ -13,7 +13,7 @@ O159ef0 *FUN_00159ef0(int a0, O159ef0 *o)
 {
     S159ef0 *s;
     O159ef0 *r;
-    if (g_92f364 & 2) {
+    if (g_settings.flags & 2) {
         s = o->p;
         r = FUN_00164aa0(o, 0, FUN_0015c6f0, 0, 0, 0);
         if (r) {

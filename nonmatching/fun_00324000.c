@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 91.8%: only cvt.s.w/swc1 scheduling differs (target converts A,C, stores o0,o1,o2,o7, then converts D,B; ours hoists all four cvts). Switch(mode) 0/1/2 with (short) casts on px/py as int matched the integer part; float temps and store reorder did not change scheduling. */
 #include "symbols.h"
+#include "camera.h"
 
 /* FUN_00324000 0x324000, 560 bytes */
 void FUN_00324000(float *o, short x, short y, short w, short h, short dx, short dy, unsigned short flags, float z, unsigned short mode, int idx)
@@ -12,8 +13,8 @@ void FUN_00324000(float *o, short x, short y, short w, short h, short dx, short 
     case 0:
         break;
     case 1:
-        px = (short)(px + g_9bdb30);
-        py = (short)(py + g_9bdb2c);
+        px = (short)(px + g_cam.viewLeft);
+        py = (short)(py + g_cam.viewTop);
         break;
     case 2:
         px = (short)(FUN_00151af0(idx, 0) + px);

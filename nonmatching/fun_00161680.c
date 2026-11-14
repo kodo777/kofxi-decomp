@@ -1,11 +1,11 @@
 /* NON-MATCHING best attempt: best 91.2%: same instruction count; register allocation differs (target keeps actor ptr in v1 and temps in s4-s6, r&8 hoisted separate from r in v1; ours uses v1 temps, a1 for actor). Tried: single var for ptr, local decl order, int/uchar r, volatile short globals, lbu via unsigned char */
 #include "symbols.h"
+#include "camera.h"
 
 extern unsigned char FUN_0031f480(void);
-extern volatile short g_92f11a;
 
-#define V1C (*(volatile short *)&g_9bdb1c)
-#define V1E (*(volatile short *)&g_9bdb1e)
+#define V1C (*(volatile short *)&g_cam.marginLeft)
+#define V1E (*(volatile short *)&g_cam.marginRight)
 
 /* FUN_00161680 0x161680, 608 bytes */
 void FUN_00161680(void)
@@ -58,11 +58,11 @@ void FUN_00161680(void)
                     }
                 }
                 if (!(a[0x8c] & 0x10) && (*(int *)(a + 0x1c) != 0 || *(int *)(a + 0x24) != 0)) {
-                    short t = g_92f11a;
+                    short t = (*(volatile short *)&g_stage.marginBottom);
                     short u = *(short *)(a + 2);
                     if (u >= t) {
                         *(int *)(a + 0x54) = t - u;
-                        *(short *)(a + 2) = g_92f11a;
+                        *(short *)(a + 2) = (*(volatile short *)&g_stage.marginBottom);
                     }
                 }
             }

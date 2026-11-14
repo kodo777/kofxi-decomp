@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 /* FUN_0032b3e0 0x32B3E0, 176 bytes */
 typedef struct { unsigned short a; unsigned short b; } S0;
@@ -15,7 +16,7 @@ int FUN_0032b3e0(S0 *p, S1 *q)
     if (p->a != 0) {
         q->b = w + 672;
     } else {
-        q->b = g_9bdb2e + w;
+        q->b = g_cam.viewBottom + w;
     }
     return 2;
 }

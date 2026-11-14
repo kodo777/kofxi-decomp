@@ -1,26 +1,23 @@
 #include "symbols.h"
+#include "challenge.h"
 #include "scene.h"
 
-extern unsigned char g_1dfbed2;
-extern unsigned char g_1dfbed9;
-extern int g_1dfbee8;
-extern int g_1dfbef4;
 extern int FUN_0018a040(int);
 
 /* FUN_00355c40 0x355C40, 272 bytes */
 int FUN_00355c40(void)
 {
-    switch (g_1dfbed2) {
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
-        g_1dfbed9 = 5;
-        g_1dfbef4 = 0;
-        g_1dfbed2 += 1;
+        g_challenge.b09 = 5;
+        (*(int *)&g_challenge.w24) = 0;
+        (*(unsigned char *)&g_challenge.step) += 1;
         break;
     case 1:
-        g_1dfbee8 = 8;
+        (*(int *)&g_challenge.w18) = 8;
         FUN_0018a040(g_9e9720 ^ 1);
         if (*(unsigned int *)((char *)&g_sides[0].flags0c + g_9e9720 * 0x248) & 4) {
-            if (++g_1dfbef4 >= 5) {
+            if (++(*(int *)&g_challenge.w24) >= 5) {
                 return 1;
             }
         }

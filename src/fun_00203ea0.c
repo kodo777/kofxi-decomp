@@ -5,7 +5,6 @@
 extern char s_3ef798[];
 extern char s_3ef7a8[];
 extern int g_9eb7e0;
-extern int g_9bbdc8;
 extern char *g_9eb7c8;
 extern unsigned char D_3998A0[];
 extern unsigned char D_9BF240[];
@@ -25,7 +24,7 @@ void FUN_00203ea0(int a)
     } else {
         FUN_001297c8(buf, s_3ef7a8, a);
     }
-    g_9bbdc8 = g_9eb7e0;
+    g_charRes[0].f78 = g_9eb7e0;
     g_charSlot[a] = 0;
     FUN_001a3db0(buf, g_9eb7e0);
     FUN_0018ec60(a, 0);

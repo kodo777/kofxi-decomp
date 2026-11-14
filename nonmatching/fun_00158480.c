@@ -16,7 +16,7 @@ extern char D_35E930[];
 /* FUN_00158480 0x158480, 336 bytes */
 O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
 {
-    if (g_92f364 & 1) {
+    if (g_settings.flags & 1) {
         short x = a->a;
         T158480 *s = o->p;
         short y = a->b;

@@ -12,7 +12,7 @@ int FUN_0032d0a0(void)
     switch (g_1dcf370) {
     case 0:
         FUN_00197ff0();
-        FUN_001982c0((int)g_3d1820 + g_92f35b * 20, g_9bd430, &g_1dcf368);
+        FUN_001982c0((int)g_3d1820 + g_settings.opt0 * 20, g_9bd430, &g_1dcf368);
         g_1dcf370 = g_1dcf370 + 1;
     case 1:
         if (FUN_00198080(0, 1) != -2) {

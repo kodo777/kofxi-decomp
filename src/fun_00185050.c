@@ -24,7 +24,7 @@ int FUN_00185050(int a)
         }
     }
     if (kind == 9) {
-        if (g_92f35a == 0) {
+        if (g_settings.playStyle == 0) {
             if (*(unsigned char *)(g_sides[*t].memberPtr[g_sides[*t].b28][4] + 0x4f0) & 0x80) {
                 n = g_sides[*t].b05;
                 for (i = 1; i < n; i++) {

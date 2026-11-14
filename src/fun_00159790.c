@@ -38,7 +38,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
     short x;
     short y;
 
-    if (g_92f364 & 1) {
+    if (g_settings.flags & 1) {
     s2 = par->obj;
     s4 = p[0];
     x = s4;

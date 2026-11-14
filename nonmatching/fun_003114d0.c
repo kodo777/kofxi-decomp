@@ -23,7 +23,7 @@ int FUN_003114d0(void)
     int i, j, r;
 
     if (g_settings.opt3 == 0) {
-        if (g_92f35a == 0) {
+        if (g_settings.playStyle == 0) {
             pos[3] = 0; pos[2] = 0; pos[1] = 0; pos[0] = 0;
             neg[3] = 0; neg[2] = 0; neg[1] = 0; neg[0] = 0;
             for (i = 0; i < g_9bdaa0; i++) {
@@ -56,7 +56,7 @@ int FUN_003114d0(void)
             return 2;
         }
     }
-    if (g_92f35a != 0) {
+    if (g_settings.playStyle != 0) {
         int y = *(short *)((char *)&g_sides[1].member[0].s08 + (g_sides[1].b28 << 5));
         short x = *(short *)((char *)&g_sides[0].member[0].s08 + (g_sides[0].b28 << 5));
         if (x < 0 && (short)y < 0) return 2;

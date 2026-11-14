@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 /* FUN_001498d0 0x1498D0, 144 bytes */
 int FUN_001498d0(unsigned short *a, unsigned char *b)
@@ -10,12 +11,12 @@ int FUN_001498d0(unsigned short *a, unsigned char *b)
         if (x != 0) {
             *(short *)b = g_stage.marginRight - (y & 0xffff);
         } else {
-            *(short *)b = g_9bdb1e - (y & 0xffff);
+            *(short *)b = g_cam.marginRight - (y & 0xffff);
         }
     } else if (x != 0) {
         *(short *)b = g_stage.marginLeft + (y & 0xffff);
     } else {
-        *(short *)b = g_9bdb1c + (y & 0xffff);
+        *(short *)b = g_cam.marginLeft + (y & 0xffff);
     }
     *(int *)(b + 0x48) = 0;
     return 2;

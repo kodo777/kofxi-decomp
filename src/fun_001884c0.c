@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "challenge.h"
 
 extern unsigned short FUN_00169fd0();
 extern int FUN_00171ab0(int a);
@@ -20,7 +21,7 @@ short FUN_001884c0(void *arg0)
             return r;
         }
     }
-    if (g_gameMode == 7 && g_1dfbedb) {
+    if (g_gameMode == 7 && (*(volatile unsigned char *)&g_challenge.b0b)) {
         s1 = 0;
     } else if (*(unsigned int *)(p + 0x49c) & 0x08000100) {
         s1 = 0;

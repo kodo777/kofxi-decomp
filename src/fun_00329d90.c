@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char g_92f35f;
 extern short g_1dcf2a8;
 extern signed char g_1dcf2a0;
 extern unsigned char g_9bdb10;
@@ -16,7 +15,7 @@ void FUN_00329d90(void)
     unsigned short pad = 0;
     int mode;
 
-    switch (g_92f35f) {
+    switch (g_settings.b07) {
     case 0:
         mode = 6;
         break;

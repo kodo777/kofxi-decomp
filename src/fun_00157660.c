@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 typedef struct O157660 { char pad[0x1c]; struct R157660 *c; } O157660;
 typedef struct S157660 {
@@ -40,7 +41,6 @@ extern float FUN_0012f9c0(unsigned, unsigned char);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);
 extern char s_3636e8[];
-extern short g_9bdb22;
 extern char D_35EBB8[];
 
 /* FUN_00157660 0x157660, 400 bytes */
@@ -53,7 +53,7 @@ int FUN_00157660(int a0, S157660 *self)
     self->flags &= ~0x400;
     if ((s->f498 & 0x20) || self->cnt-- == 0)
         return 1;
-    if (self->y < g_9bdb22 - 0x100) {
+    if (self->y < (*(short *)&g_cam.scrollY) - 0x100) {
     r = FUN_00164aa0(c, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         t = r->p;

@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "camera.h"
 
 extern long fptodp(float f);                 /* 0x1224C0 */
 extern float math_fabsf(float f);            /* 0x12EFB0 */
@@ -8,8 +9,8 @@ void FUN_00303a30(float *p) {
     float y, x, dx;
     long a, b, c, d;
     x = p[2];
-    dx = x - (float)*(volatile short *)&g_9bdb30;
-    y = p[3] - (float)*(volatile short *)&g_9bdb2c;
+    dx = x - (float)*(volatile short *)&g_cam.viewLeft;
+    y = p[3] - (float)*(volatile short *)&g_cam.viewTop;
     a = fptodp(dx);
     b = fptodp(y);
     c = fptodp(p[4]);

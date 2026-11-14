@@ -5,7 +5,7 @@ void FUN_0019cef0(char *a, unsigned short idx) {
     short *q = (short *)(p + 0x104);
     *(short *)(p + 0x100) = 0x243;
     *q = 0x12C;
-    if (g_92f35b == 0) {
+    if (g_settings.opt0 == 0) {
         *q = 0x258;
     }
     *(unsigned char *)(a + 0xF7) = 1;
