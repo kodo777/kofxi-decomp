@@ -2777,7 +2777,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2765 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | parked | parked after batch 20261114-090500 / batch note: best 83.0%: size matches (720), remaining diffs are s-reg allocation (a/b/c land in s5/s4/s3 vs target s2/s1/s6) and stack slot order of hi/lo/r; step hoisted out of inner while helped; tried param reuse, decl order, !(f()!=0) temp z |
 | 2766 | 0x309ec0 | FUN_00309ec0 | 720 | rest | calls8 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309d | matched | src/fun_00309ec0.c |
 | 2767 | 0x33c9c0 | FUN_0033c9c0 | 720 | rest | calls6,rodata6 | 00155ca0 00302ae0 00302ba0 003396f0 00339e90 0033bb40 | parked | parked after batch 20261114-221421 / batch note: best 87.1%: switch order 2,3,4,9 and two-pointer loop match structurally; CW constant-folds a=192/b=128 (target keeps them in s1/s0 across calls, shifting s2/s3 allocation) and p/mult regs start a1/a2 vs ours a0/a1; tried register, fn-scope a/b, local order |
-| 2768 | 0x349680 | FUN_00349680 | 720 | rest | calls8,rodata22 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e440 0020e4 | todo |  |
+| 2768 | 0x349680 | FUN_00349680 | 720 | rest | calls8,rodata22 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e440 0020e4 | matched | src/fun_00349680.c |
 | 2769 | 0x157f40 | FUN_00157f40 | 736 | rest | calls3,rodata1 | 0014e3f0 0015ef60 00164aa0 | todo |  |
 | 2770 | 0x178170 | FUN_00178170 | 736 | rest | calls17,rodata1 | 00155ca0 00163d70 00163d80 00163de0 00163df0 00163e00 001769 | todo |  |
 | 2771 | 0x188a00 | FUN_00188a00 | 736 | rest | calls5 | 0016a000 00171ab0 00171b30 00188ce0 00189dc0 | todo |  |
