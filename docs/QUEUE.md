@@ -2772,7 +2772,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2760 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | matched | src/fun_00153ec0.c |
 | 2761 | 0x1594c0 | FUN_001594c0 | 720 | rest | calls7 | 0012f9c0 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 00164b | parked | parked after batch 20261114-090500 / batch note: best 94.5%: regs now match (k=s6,o=s7,v=s8 via decl order v after r/r2, int v & 0xff); remaining: switch compare order is 29,30,27,28 in target vs 28,27,29,30 ours, and target sets s8 with daddiu (64-bit li) vs our addiu; long v did not change it. Untried: if/else chain instead of switch, goto-shared tail, unsigned long long v |
 | 2762 | 0x165f70 | FUN_00165f70 | 720 | rest | calls3 | 0018d850 0018dda0 0018e360 | matched | src/fun_00165f70.c |
-| 2763 | 0x172740 | FUN_00172740 | 720 | rest | calls4 | 001a28b0 001a3420 0033b4f0 003440d0 | todo |  |
+| 2763 | 0x172740 | FUN_00172740 | 720 | rest | calls4 | 001a28b0 001a3420 0033b4f0 003440d0 | failed | best 94.2%: only scheduling differs (andi pad,v0,0xffff placed after g_sceneId lui/lhu instead of right after call; 16 bytes size diff from missing duplicated andi a1 in likely-branch delay). Tried u16/int pad, split mask, explicit casts, entry cond shape (matches) |
 | 2764 | 0x19c130 | FUN_0019c130 | 720 | rest | calls9 | 001230a0 001785d0 0019f340 0019f350 0019f360 0019f550 001a04 | todo |  |
 | 2765 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | todo |  |
 | 2766 | 0x309ec0 | FUN_00309ec0 | 720 | rest | calls8 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309d | todo |  |
