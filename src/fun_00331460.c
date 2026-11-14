@@ -1,0 +1,103 @@
+#include "symbols.h"
+
+extern void FUN_00301890(void);
+extern void FUN_00154800(void);
+extern void FUN_00153870(void);
+extern void FUN_002fd260(void);
+extern void FUN_002fd0b0(void);
+extern void FUN_00301ae0(int, int);
+extern void FUN_0033dda0(void);
+extern void FUN_00353470(void);
+extern void FUN_0033e400();
+extern void FUN_003441d0();
+extern void FUN_00331760();
+extern void s_352240();
+extern unsigned char g_9e9740;
+extern unsigned char g_1dfbf18;
+
+/* FUN_00331460 0x331460, 768 bytes */
+void FUN_00331460(signed char p)
+{
+    switch (g_1dde808) {
+    case 0:
+    case 2:
+    case 4:
+    case 6:
+        FUN_00301890();
+        FUN_00154800();
+        FUN_00155780(p);
+        g_9bdae0 |= 2;
+        g_9e9718 = 0;
+        FUN_00153870();
+        FUN_002fd260();
+        FUN_00301ae0(0, 9);
+        FUN_00156380((int)scene_ModeSetup);
+        break;
+    case 1:
+    case 3:
+    case 5:
+    case 8:
+        FUN_00301890();
+        FUN_00155780(0);
+        FUN_00155780(1);
+        g_9bdae0 |= 2;
+        g_9e9748 = p;
+        g_practiceSaved.o0 = g_practice.o0;
+        g_practiceSaved.o1 = g_practice.o1;
+        g_practiceSaved.o2 = g_practice.o2;
+        g_practiceSaved.o3 = g_practice.o3;
+        g_practiceSaved.o4 = g_practice.o4;
+        g_practiceSaved.o5 = g_practice.o5;
+        g_practiceSaved.o6 = g_practice.o6;
+        g_practiceSaved.o7 = g_practice.o7;
+        g_practiceSaved.o8 = g_practice.o8;
+        g_practiceSaved.o9 = g_practice.o9;
+        g_practiceSaved.oA = g_practice.oA;
+        g_1d11d40 = 0;
+        g_9e9740 = 0;
+        g_9e95c8 = 0;
+        FUN_00153870();
+        FUN_002fd260();
+        FUN_00156380((int)scene_ModeSetup);
+        if (g_1dde808 == 8) {
+            FUN_0033dda0();
+            FUN_00301ae0(0, 3);
+        } else {
+            FUN_00301ae0(0, 9);
+        }
+        break;
+    case 7:
+        g_1dde818 = 0;
+        g_1dde800 = 0;
+        g_1dde7f8 = 0;
+        g_1dde820 = 19;
+        FUN_00353470();
+        g_1dfbf18 = 0;
+        FUN_002fd260();
+        FUN_00301ae0(0, 9);
+        FUN_00156380((int)s_352240);
+        break;
+    case 11:
+        g_1dde818 = 0;
+        g_1dde800 = 0;
+        g_1dde7f8 = 0;
+        g_1dde820 = 1;
+        FUN_002fd0b0();
+        FUN_00156380((int)FUN_00331760);
+        break;
+    case 10:
+        g_1dde818 = 0;
+        g_1dde800 = 0;
+        g_1dde7f8 = 0;
+        g_1dde820 = 14;
+        FUN_00156380((int)FUN_0033e400);
+        break;
+    case 12:
+        FUN_00301890();
+        g_9bdae0 |= 2;
+        FUN_00153870();
+        FUN_002fd260();
+        FUN_00156380((int)FUN_003441d0);
+        break;
+    }
+}
