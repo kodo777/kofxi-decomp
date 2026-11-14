@@ -10416,6 +10416,7 @@ s_3d16b8 = 0x3D16B8;
 g_scriptOpTable = 0x3D1720;
 g_3d1820 = 0x3D1820;
 g_3d1870 = 0x3D1870;
+s_3d1890 = 0x3D1890;
 g_3d1a60 = 0x3D1A60;
 g_3d1ac0 = 0x3D1AC0;
 g_3d1acc = 0x3D1ACC;
