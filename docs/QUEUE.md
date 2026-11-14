@@ -2828,7 +2828,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2816 | 0x348df0 | FUN_00348df0 | 880 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342af0 00343580 00343700 | matched | src/fun_00348df0.c |
 | 2817 | 0x353890 | FUN_00353890 | 880 | rest | calls9,fpu,rodata3 | fptodp 001229d8 00122f78 task_create 00155ca0 001a3420 00302 | parked | parked after batch 20261115-031500 / batch note: best 96.3%: constants 128.0/512.0 evaluated in swapped order (ours 512*f first, target 128*f first; decl/statement/operand order didn't change it), and sw-in-delay-slot with slti at for g_1dde7e0 += 3 / g_1dde7e8 += 8 not reproduced; switch layout needed case order 0,1,2 in source |
 | 2818 | 0x13b910 | FUN_0013b910 | 896 | rest | calls15 | 0013b890 0013bc90 0013bcf0 0013be80 0013cb60 0013cc90 0013cd | parked | parked after batch 20261115-031500 / batch note: best 95.7%: while(a<11) loop compiles with bottom test on s then slti (target jumps to head slti via bnezl s1); also 'a=1' flag emitted slti v0 not slti at at 0x13bac8. Tried while/break, continue, a=11 exit, reusing a as counter |
-| 2819 | 0x1655b0 | FUN_001655b0 | 896 | rest | calls2 | 00166670 00167e00 | todo |  |
+| 2819 | 0x1655b0 | FUN_001655b0 | 896 | rest | calls2 | 00166670 00167e00 | matched | src/fun_001655b0.c |
 | 2820 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | 00171cb0 001788c0 0019f6d0 001a0be0 | todo |  |
 | 2821 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | todo |  |
 | 2822 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
