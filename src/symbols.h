@@ -862,3 +862,10 @@ extern int g_sizeTbl[];
 extern signed char g_flagTbl[];
 extern int g_363e60[]; /* 0x363E60 */
 extern signed char g_9bda00; /* 0x9BDA00 */
+extern float g_363760[];   /* 0x363760 */
+extern float g_363770[]; /* 0x363770 */
+extern char s_366158[];    /* 0x366158 */
+extern char g_3660c0[][8]; /* 0x3660C0, 8-byte stride strings */
+extern unsigned char g_9b9e58; /* 0x9B9E58 */
+extern short g_9bda80;     /* 0x9BDA80 */
+extern short g_9bda82;     /* 0x9BDA82 */
