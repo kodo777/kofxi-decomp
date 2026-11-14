@@ -11122,6 +11122,7 @@ g_9ba37c = 0x9BA37C;
 g_9ba380 = 0x9BA380;
 g_9ba580 = 0x9BA580;
 g_9ba780 = 0x9BA780;
+g_9ba788 = 0x9BA788;
 g_9ba790 = 0x9BA790;
 g_9ba798 = 0x9BA798;
 g_9ba7a0 = 0x9BA7A0;
