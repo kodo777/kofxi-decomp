@@ -1,0 +1,108 @@
+/* NON-MATCHING best attempt: interrupted run, never verified */
+#include "symbols.h"
+
+extern void FUN_00180070(char *p);
+extern void FUN_00180130(char *p);
+extern void FUN_00180170(char *p);
+extern void FUN_001800f0(char *p);
+extern int FUN_00180230(unsigned a, char *p, unsigned char c);
+extern short FUN_0017fe30(char *obj, int unused, int idx, unsigned short *out);
+extern int FUN_0017fdd0(char *p, int c);
+extern void FUN_00185fc0(char *p);
+extern void FUN_0012fe90(unsigned x, int a);
+extern void FUN_0016abf0(char *p);
+extern void FUN_0016b220(char *p);
+extern void FUN_0016af30(char *p);
+extern void FUN_0014e3f0(int, char *);
+extern void FUN_001645e0(int a, int b, int c);
+
+/* FUN_00163e80 0x163E80, 816 bytes */
+void FUN_00163e80(char *p)
+{
+    unsigned short sp;
+    short r;
+    int k;
+    char *s0;
+
+    sp = 0;
+    if (*(unsigned char *)(p + 0x35c) == 1)
+        FUN_00185fc0(p);
+    if (*(unsigned char *)(p + 0x36c) == 1) {
+        FUN_00180070(p);
+        *(int *)(p + 0x518) = *(int *)(p + 0x374);
+        FUN_00180130(p);
+        *(unsigned char *)(p + 0x5f0) -= 1;
+        *(int *)(p + 0x494) |= 1;
+        *(int *)(p + 0x530) |= 1;
+        FUN_00180170(p);
+        *(unsigned short *)(p + 0x534) = sp;
+        return;
+    }
+    if (*(unsigned char *)(p + 0x35c) == 1) {
+        FUN_00180070(p);
+        *(int *)(p + 0x518) = *(int *)(p + 0x364);
+        FUN_0012fe90(*(unsigned *)(p + 0xdc), 0);
+        *(unsigned char *)(p + 0x28a) = 0;
+        s0 = *(char **)(p + 0x518);
+        if (*(unsigned char *)(p + 0x368) >= 0x70) {
+            *(int *)(p + 0x51c) = *(int *)(p + 0x364);
+            if (FUN_0017fdd0(p, *(unsigned char *)(p + 0x35d)) == 0) {
+                r = FUN_0017fe30(p, 0, *(unsigned char *)(p + 0x368) - 0x70, &sp);
+                if (r != -1) {
+                    k = (sp & 0xc000) >> 14;
+                    switch (k) {
+                    case 0: {
+                        unsigned id = *(unsigned *)(p + 0xdc);
+                        char *t = *(char **)((char *)g_sides[(id & 0xc) >> 2].memberPtr[(id & 0x30) >> 4] + 16);
+                        *(short *)(t + 0xf0) = r;
+                        FUN_0016abf0(t);
+                        break;
+                    }
+                    case 1:
+                        *(short *)(p + 0xf0) = r;
+                        FUN_0016b220(p);
+                        break;
+                    case 2:
+                        *(short *)(p + 0xf0) = r;
+                        FUN_0016b220(p);
+                        break;
+                    case 3:
+                        *(short *)(p + 0xf0) = r;
+                        FUN_0016af30(p);
+                        break;
+                    }
+                }
+            }
+        } else {
+            unsigned short v = *(unsigned char *)(p + 0x35d) & 0x7f;
+            if (v >= 0x18 && v < 0x1c) {
+                *(unsigned char *)(p + 0x8c) ^= 2;
+                if (*(unsigned short *)(p + 0x5e2) == 0) {
+                    *(unsigned short *)(p + 0x5e2) = *(unsigned *)(p + 0xdc) & 0x3f;
+                    *(unsigned short *)(p + 0x5e2) |= 0x8000;
+                }
+                if (*(unsigned char *)(s0 + 0x59c) & 2) {
+                    FUN_0014e3f0(*(int *)(s0 + 0x5a4), s0);
+                    *(unsigned char *)(s0 + 0x59c) &= 0xe7;
+                }
+                FUN_001645e0(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5e4), *(int *)(s0 + 0xdc));
+                FUN_001800f0(p);
+                *(int *)(p + 0x494) |= 0x200000;
+                FUN_00180170(p);
+                return;
+            }
+        }
+        *(unsigned char *)(p + 0x5f0) -= 1;
+        FUN_001800f0(p);
+        if (*(unsigned *)(s0 + 0xdc) & 0x8300) {
+            unsigned char c = *(unsigned char *)(p + 0x35d);
+            if (c < 15 || c >= 28) {
+                if (FUN_00180230(*(unsigned *)(p + 0x364), p, c) == 0)
+                    *(int *)(p + 0x494) |= 0x80000;
+            } else
+                *(int *)(p + 0x494) |= 0x100000;
+        } else
+            *(int *)(p + 0x494) |= 0x100000;
+        FUN_00180170(p);
+    }
+}
