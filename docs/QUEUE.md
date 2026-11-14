@@ -2795,7 +2795,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2783 | 0x14c760 | FUN_0014c760 | 784 | rest | calls8,fpu,rodata1 | 001284a8 0014ca70 0014d660 0014d700 0014d7d0 001b9280 001b93 | parked | parked after batch 20261114-221421 / batch note: best 85.2%: register allocation (target s4=slot s2=i s1=actor s0=&f4 s3=r; ours rotates), extra andi a1 on i arg, empty-then 'if (f4156 != 1) {} else' shape (beq+b) not reproduced; tried int i with (i+1)&0xff, k=(uchar)i, h=&s->f4 before/after call, c=&f4155 pointer |
 | 2784 | 0x1641b0 | FUN_001641b0 | 784 | rest | calls8,fpu | 0012e8c0 0012e8f0 0012f9c0 001601c0 00173b30 00173b90 00189c | matched | src/fun_001641b0.c |
 | 2785 | 0x164ea0 | FUN_00164ea0 | 784 | rest | calls1 | 001654d0 | matched | src/fun_00164ea0.c |
-| 2786 | 0x1699c0 | FUN_001699c0 | 784 | rest | calls4 | 001684e0 001699a0 001899b0 0018a630 | todo |  |
+| 2786 | 0x1699c0 | FUN_001699c0 | 784 | rest | calls4 | 001684e0 001699a0 001899b0 0018a630 | matched | src/fun_001699c0.c |
 | 2787 | 0x176db0 | FUN_00176db0 | 784 | rest | calls18,rodata11 | 001284a8 001769f0 00176a20 00178470 0017a530 0018d6f0 00197f | todo |  |
 | 2788 | 0x1870e0 | FUN_001870e0 | 784 | rest | calls5 | 00189e10 maxS16 0019f780 001a0dc0 001a0e00 | todo |  |
 | 2789 | 0x19d430 | FUN_0019d430 | 784 | rest | calls13,rodata1 | scene_change 00155dc0 0018a1c0 sides_getB06Mask 0018a490 001 | todo |  |
