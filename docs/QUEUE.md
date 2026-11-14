@@ -2786,7 +2786,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2774 | 0x16af30 | FUN_0016af30 | 752 | rest | calls9 | scene_change 001635f0 00164b90 001899c0 0018a010 side_addI44 | matched | src/fun_0016af30.c |
 | 2775 | 0x1941f0 | FUN_001941f0 | 752 | rest | calls2 | 0018a040 0018d800 | parked | parked after batch 20261114-221421 / batch note: best 99.9%: only addu v0,s2,s5 operand order at e=a+off (ours s5,s2). Fixed: struct E10[10-byte] array index for 0x318 load, if (t==0//t>16) return 0 (b;nop), 2-arg g_365ce0[k](a,b) (k in a2). Tried for e: (uchar*)a+off, ((E10*)a+d) (s5,s2), struct reads twice (CSE'd 0x318, 93.8%). Next: &((E10*)a)[d] index form, off+a, e as struct E10* with field offsets |
 | 2776 | 0x205ea0 | FUN_00205ea0 | 752 | rest | calls2 | 00205210 00205390 | parked | parked after batch 20261114-221421 / batch note: best 87.8%: spilled arg1&0xff and flag are sq (use long long locals, confirmed), but param regs s4/s5 swap vs target (s5=a0, s4=a1 moves), extra dsll32/dsra32 when narrowing ull->int, t0 allocated a4 not t0, loop-var regs differ; 6 attempts |
-| 2777 | 0x322eb0 | FUN_00322eb0 | 752 | rest | calls2,fpu | 00321fe0 00322ae0 | todo |  |
+| 2777 | 0x322eb0 | FUN_00322eb0 | 752 | rest | calls2,fpu | 00321fe0 00322ae0 | matched | src/fun_00322eb0.c |
 | 2778 | 0x334f60 | FUN_00334f60 | 752 | rest | calls6,rodata1 | 00156380 0032fcd0 0032ff70 00330010 00336520 00336af0 | todo |  |
 | 2779 | 0x349390 | FUN_00349390 | 752 | rest | calls9,rodata22 | 002099d0 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e4 | todo |  |
 | 2780 | 0x320ef0 | FUN_00320ef0 | 768 | rest | calls13,rodata1 | 0014b010 0014ba80 0014bd50 0018da90 0018e810 0019f350 0019f3 | todo |  |
