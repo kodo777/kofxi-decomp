@@ -10415,6 +10415,7 @@ s_3d0a20 = 0x3D0A20;
 s_3d0a30 = 0x3D0A30;
 s_3d0c60 = 0x3D0C60;
 tbl_3d0d40 = 0x3D0D40;
+g_scriptOps = 0x3D0DA0;
 s_3d0e00 = 0x3D0E00;
 s_3d0e10 = 0x3D0E10;
 g_3d1610 = 0x3D1610;
