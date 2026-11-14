@@ -2802,7 +2802,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2790 | 0x2fe460 | FUN_002fe460 | 784 | rest | calls8,rodata8 | 0011e6d8 0011e800 0011e838 0011eba0 0011ed18 0011f208 001272 | matched | src/fun_002fe460.c |
 | 2791 | 0x2fe770 | FUN_002fe770 | 784 | rest | calls7,rodata5 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 001272d8 002fd7 | matched | src/fun_002fe770.c |
 | 2792 | 0x141510 | FUN_00141510 | 800 | rest | calls6,fpu | math_fabsf 0013dc70 0013e0b0 0013e0f0 0018a010 0018dc80 | parked | parked after batch 20261114-221421 / batch note: best 97.5%: same size (796). Left: target loads a0 (0xdc) after lhu/lbu args for FUN_0018dc80 call (ours hoists lw a0 before move s1,v0); loop ptr/counter regs a1/a2 swapped; 3 compares use 'slt at' vs ours slt v0/v1. Found: early 'return;' (garbage v0) when a->0x208-1==0; switch(t) with case 0 first; *p++*2 loop; ptr unsigned char; 0x400//0x800 shared body. Tried local h/b preload, decl order, !(a<b) vs >=. |
-| 2793 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | todo |  |
+| 2793 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | matched | src/fun_001651b0.c |
 | 2794 | 0x163e80 | FUN_00163e80 | 816 | rest | calls14 | 0012fe90 0014e3f0 001645e0 0016abf0 0016af30 0016b220 0017fd | todo |  |
 | 2795 | 0x20a6f0 | FUN_0020a6f0 | 816 | rest | calls1 | 0020a680 | todo |  |
 | 2796 | 0x327f10 | FUN_00327f10 | 816 | rest | calls9 | 00155ca0 001a0560 00321f90 00322b40 00323820 00324260 00324e | todo |  |
