@@ -2769,7 +2769,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2757 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | matched | src/fun_002083a0.c |
 | 2758 | 0x310dd0 | FUN_00310dd0 | 704 | rest | calls19 | 00153870 00155940 00155dc0 0015c450 00163e00 00173890 0017db | matched | src/fun_00310dd0.c |
 | 2759 | 0x3215d0 | FUN_003215d0 | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 003036d0 | matched | src/fun_003215d0.c |
-| 2760 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | todo |  |
+| 2760 | 0x153ec0 | FUN_00153ec0 | 720 | rest | calls2,fpu | 0019f230 0031df90 | matched | src/fun_00153ec0.c |
 | 2761 | 0x1594c0 | FUN_001594c0 | 720 | rest | calls7 | 0012f9c0 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 00164b | todo |  |
 | 2762 | 0x165f70 | FUN_00165f70 | 720 | rest | calls3 | 0018d850 0018dda0 0018e360 | todo |  |
 | 2763 | 0x172740 | FUN_00172740 | 720 | rest | calls4 | 001a28b0 001a3420 0033b4f0 003440d0 | todo |  |

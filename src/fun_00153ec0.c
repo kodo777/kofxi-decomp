@@ -1,0 +1,48 @@
+#include "symbols.h"
+
+typedef struct {
+    float x, y, spd, vy, pad;
+} Part;
+typedef struct {
+    Part parts[100];
+    float dx;
+    int t;
+} Emitter;
+
+extern float FUN_0019f230(void);
+extern void FUN_0031df90(Emitter *e, float a, float b);
+
+void FUN_00153ec0(void *arg)
+{
+    int i;
+    Emitter *e = *(Emitter **)((char *)arg + 0x10);
+    Part *p;
+    if (g_92f348 & 2) return;
+    if (e->t-- == 0) {
+        e->dx = -10.0f * FUN_0019f230();
+        e->t = 60.0f * (5.0f * FUN_0019f230());
+    }
+    i = 0;
+    p = e->parts;
+    for (; i < 100; i++, p++) {
+        if (g_92f348 & 0x20) continue;
+        p->y += p->vy;
+        p->x += e->dx;
+        if (i >= 70) {
+            if (!(p->y < 704.0f) || p->x < 0.0f) {
+                p->y = 480.0f * FUN_0019f230() + (float)g_9bdb2c;
+                p->x = 160.0f * FUN_0019f230() + (float)g_9bdb32;
+                if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
+                else p->spd = 11.8f;
+            }
+        } else {
+            if (!(p->y < 704.0f) || p->x < 0.0f || !(p->x <= 1536.0f)) {
+                p->y = (float)g_9bdb2c;
+                p->x = 1536.0f * FUN_0019f230();
+                if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
+                else p->spd = 11.8f;
+            }
+        }
+    }
+    FUN_0031df90(e, 2.6f, 11.8f);
+}
