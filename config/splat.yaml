@@ -80,6 +80,8 @@ segments:
       - [0x31F40, asm, game_131e40]   # game
       - [0x32340, c, fun_00132240]   # game
       - [0x32390, asm, game_132290]   # game
+      - [0x335A0, c, fun_001334a0]   # game
+      - [0x339A0, asm, game_1338a0]   # game
       - [0x34760, c, fun_00134660]   # game
       - [0x347C0, c, scene_attractleadersel]   # game
       - [0x348F0, c, fun_001347f0]   # game
