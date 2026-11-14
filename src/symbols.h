@@ -473,6 +473,7 @@ extern int g_1da29e0; /* 0x1DA29E0 */
 typedef struct { char pad[0x110]; int a; void (*fn)(void *); } Ent1da;
 extern Ent1da g_1da4df0[400]; /* 0x1DA4DF0 */
 extern int g_1da29e8; /* 0x1DA29E8 */
+extern int g_1da29f0; /* 0x1DA29F0 */
 void FUN_00207f10(void *p);
 extern Ent1da *g_1da47b0[400]; /* 0x1DA47B0 */
 extern void FUN_003079b0(void); /* 0x3079B0 */

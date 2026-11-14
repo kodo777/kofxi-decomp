@@ -2823,7 +2823,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2811 | 0x31d590 | FUN_0031d590 | 864 | rest | calls4,fpu | fptodp 00122918 001229d8 00122f78 | parked | parked after batch 20261115-031500 / batch note: best 96.7%: sx/sy via (double)(float)e+0.5*(double)(float)j, bounds as x0/x1/y0/y1 locals; target emits bgezl/b early-exit form for x1/y1 tests and extra delay-slot srl on the second uint->float cvt of j,k; nested/&&/early-return forms all compile identical |
 | 2812 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | matched | src/fun_00341910.c |
 | 2813 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | array_setS16 obj_clearFlagHandlers 00184c40 0018a010 | matched | src/fun_00184840.c |
-| 2814 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | todo |  |
+| 2814 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | failed | best 97.8%: only diff is a20 (stack arg 0xe8) spilled via sq/lq to a 16-byte local at 0xb0(sp) in target (frame 0xd0 vs our 0xc0), ours reloads from arg slot; local temp t=a20 optimized away. Tried int types for w/h/s14, uchar c, temp copy. Untried: 128-bit local type |
 | 2815 | 0x33ae30 | FUN_0033ae30 | 880 | rest | calls3 | 001a3420 003054d0 0033b1a0 | todo |  |
 | 2816 | 0x348df0 | FUN_00348df0 | 880 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342af0 00343580 00343700 | todo |  |
 | 2817 | 0x353890 | FUN_00353890 | 880 | rest | calls9,fpu,rodata3 | fptodp 001229d8 00122f78 task_create 00155ca0 001a3420 00302 | todo |  |
