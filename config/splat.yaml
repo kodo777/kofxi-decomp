@@ -2613,7 +2613,7 @@ segments:
       - [0x248CB0, c, fun_00348bb0]   # game
       - [0x248E40, c, fun_00348d40]   # game
       - [0x248E80, c, fun_00348d80]   # game
-      - [0x248EF0, asm, game_348df0]   # game
+      - [0x248EF0, c, fun_00348df0]   # game
       - [0x249260, c, fun_00349160]   # game
       - [0x2492B0, c, fun_003491b0]   # game
       - [0x249300, c, fun_00349200]   # game
