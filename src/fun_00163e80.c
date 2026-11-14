@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.2%: only block layout after FUN_0017fdd0 test differs (target beqzl into call block + b to shared 5f0 decrement, 816 vs 812 bytes); tried ==0/!/goto L/else goto L; hoisted v/s0 loads, 0x8c if/else toggle, merged tail cond all matched */
 #include "symbols.h"
 
 extern void FUN_00180070(char *p);
@@ -48,7 +47,8 @@ void FUN_00163e80(char *p)
         s0 = *(char **)(p + 0x518);
         if (*(unsigned char *)(p + 0x368) >= 0x70) {
             *(int *)(p + 0x51c) = *(int *)(p + 0x364);
-            if (!FUN_0017fdd0(p, *(unsigned char *)(p + 0x35d))) {
+            switch (FUN_0017fdd0(p, *(unsigned char *)(p + 0x35d))) {
+            case 0:
                 r = FUN_0017fe30(p, 0, *(unsigned char *)(p + 0x368) - 0x70, &sp);
                 if (r != -1) {
                     k = (sp & 0xc000) >> 14;
@@ -74,8 +74,8 @@ void FUN_00163e80(char *p)
                         break;
                     }
                 }
-            } else
-                goto L;
+                break;
+            }
         } else {
             if (v >= 0x18 && v < 0x1c) {
                 if (*(unsigned char *)(p + 0x8c) & 2)
@@ -97,7 +97,6 @@ void FUN_00163e80(char *p)
                 return;
             }
         }
-    L:
         *(unsigned char *)(p + 0x5f0) -= 1;
         FUN_001800f0(p);
         if ((*(unsigned *)(s0 + 0xdc) & 0x8300) && (*(unsigned char *)(p + 0x35d) < 15 || *(unsigned char *)(p + 0x35d) >= 28)) {
