@@ -2853,7 +2853,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2841 | 0x33d9b0 | FUN_0033d9b0 | 1008 | rest | calls6 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 | parked | parked after batch 20261115-081500 / batch note: best 91.7%: loop register allocation differs (target t0/t1/a0 vs ours a3/a4/a5, extra andi 0xff/0xffff), s0&0xffff before 0x50 test, tail layout bnel/b; tried int/short v, local t, recomputed e, goto common |
 | 2842 | 0x1334a0 | FUN_001334a0 | 1024 | rest | calls5,fpu | 0013adf0 0013aec0 0019f340 00312a10 00314da0 | matched | src/fun_001334a0.c |
 | 2843 | 0x14c2e0 | FUN_0014c2e0 | 1024 | rest | calls18,rodata1 | 001010b8 00102000 00119130 00119288 0014adf0 0014c130 001aef | matched | src/fun_0014c2e0.c |
-| 2844 | 0x3059f0 | FUN_003059f0 | 1024 | rest | calls12,rodata2 | slots_releaseAll 0014e3f0 task_initPool 00156380 0019ffc0 00 | todo |  |
+| 2844 | 0x3059f0 | FUN_003059f0 | 1024 | rest | calls12,rodata2 | slots_releaseAll 0014e3f0 task_initPool 00156380 0019ffc0 00 | matched | src/fun_003059f0.c |
 | 2845 | 0x305df0 | FUN_00305df0 | 1024 | rest | calls8,rodata5 | 0014e3f0 001a3420 00305940 003059e0 003365e0 00336a10 003396 | todo |  |
 | 2846 | 0x130360 | FUN_00130360 | 1040 | rest | calls6 | side_resetByMode gfx_setFadeColors 00322b60 003236d0 0032389 | todo |  |
 | 2847 | 0x15e5d0 | FUN_0015e5d0 | 1040 | rest | calls3,fpu | 00189e10 side_incCounter 0019f590 | todo |  |
