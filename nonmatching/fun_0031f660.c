@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.1%: temp regs a4 vs t0 in left/right outcode blocks, h/l (hi/lo clamp) temps swapped a0/a1, viewLeft+160 CSE differs (v1 vs v0), tail case 0x10/0x20 re-extends; tried int/long h,l, short/long m, decl order */
+/* NON-MATCHING best attempt: best 96.3%: int res/int return fixed tail extends; int l declared before h fixes a0/a1 swap; remaining: a4 vs t0 temps in right outcode blocks, viewLeft+160 CSE (v1 vs v0, slt into at), and CW drops redundant 'default: res = 0' (target keeps a default block after case 0x20); outer else res=0 with uninit res did not help */
 #include "symbols.h"
 #include "camera.h"
 
@@ -6,9 +6,9 @@ typedef struct MemEnt { char pad[0x12]; short s12; char pad2[0x78]; unsigned cha
 extern MemEnt *side_getMemberField10(int side, int member);
 
 /* FUN_0031f660 0x31F660, 912 bytes */
-long FUN_0031f660(void)
+int FUN_0031f660(void)
 {
-    long res = 0;
+    int res = 0;
     int i, j;
     unsigned char flags = 0xFF;
     unsigned char out = 0;
@@ -49,8 +49,9 @@ long FUN_0031f660(void)
         }
     }
     if (out & 0xF) {
-        int h = (short)hi;
         int l;
+        int h;
+        h = (short)hi;
         if (h <= 0) flags &= 0xF5;
         l = (short)lo;
         if (l >= 0) flags &= 0xFA;
