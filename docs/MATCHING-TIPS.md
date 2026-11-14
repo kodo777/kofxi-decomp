@@ -30,6 +30,7 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - Float to `unsigned char`: `(unsigned char)(x * 3.0f)` generates the `c.le.s` / `bc1tl` / `sub.s` 2^31 handling; `(unsigned char)(int)(...)` would not. (FUN_001541c0)
 - `x * 2.0f + 0.5f` generates `adda.s` + `madd.s`; no special source needed. (FUN_001541c0)
 - Declaration order decides register allocation of saved registers: swapping `unsigned short *d, *s;` to `*s, *d;` swapped `s0`/`s1`. (FUN_00163500)
+- `if (g && f() == g)`: CW caches `g` in an s-register across the call. If the target reloads it after the call (`jal f; lui/lw v1,g`), put the call result in a local first: `int r = f(); if (r == g ...)` (FUN_00178170, 98.3% -> 99.5%).
 - Signed vs unsigned halfword copies: `lh` vs `lhu` follows the C type, so copy via `short *` when the original loads signed. (FUN_00163500)
 - **A fixed odd temp register (`a2`/`$6` in a leaf that takes 2 args) means Sony library inline asm**, not compiler output: C always picks `v1`. libvu0 functions are `__asm__ __volatile__("lq $6,0x0(%1)\n sq $6,0x0(%0)\n" : : "r"(v0), "r"(v1) : "$6");` and CW accepts this GCC syntax. Compare against the libvu0 source before spending attempts. (sceVu0CopyVector 0x30BA50)
 - Test-and-set on a packed array: when the result (`srlv`) lands in `v1` and the OR in `v0`, write it as two statements on the array element, `int r = (a[i] >> sh) & 3; a[i] |= 1 << sh; return r;` (CW CSEs the load). An explicit `old = *p` temp swaps `v0`/`v1`. (FUN_001659a0)
