@@ -710,7 +710,7 @@ extern int g_9bd514; /* 0x9BD514 */
 extern int g_9bda70; /* 0x9BDA70 */
 void FUN_00174cf0(int a, int b, int c);
 void FUN_00174f40();
-void FUN_00176db0(int a);   /* 0x176DB0 */
+void FUN_00176db0(char *a);  /* 0x176DB0 */
 int  FUN_001770c0(void);    /* 0x1770C0 */
 void FUN_00177f30(void);    /* 0x177F30 */
 extern unsigned char g_9bda58[];  /* 0x9BDA58 */
@@ -854,3 +854,8 @@ extern char s_3dd600[], s_3dd610[], s_3dd620[], s_3dd630[], s_3dd640[];
 extern char s_3dd650[], s_3dd660[], s_3dd670[], s_3dd680[], s_3dd690[];
 extern int *volatile g_1dc0370;  /* 0x1DC0370 */
 extern __int128 g_70000160;      /* 0x70000160 */
+typedef struct { int val; unsigned char id, var, kind, pad; } CharTblEnt;
+extern CharTblEnt g_loadTbl[];
+extern char g_3de670[], g_3dd858[];
+extern int g_sizeTbl[];
+extern signed char g_flagTbl[];
