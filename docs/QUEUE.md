@@ -2782,7 +2782,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2770 | 0x178170 | FUN_00178170 | 736 | rest | calls17,rodata1 | 00155ca0 00163d70 00163d80 00163de0 00163df0 00163e00 001769 | matched | src/fun_00178170.c |
 | 2771 | 0x188a00 | FUN_00188a00 | 736 | rest | calls5 | 0016a000 00171ab0 00171b30 00188ce0 00189dc0 | failed | best 99.9%: only s(s3)/b(s1) register swap differs (s=0 gets s1, b gets s3). Tried local decl order, a/b swap, s at fn top vs in block, hoisting s init (worse), (signed char) cast on callee int return fixes dsll32 |
 | 2772 | 0x331180 | FUN_00331180 | 736 | rest | calls5 | 00155ca0 00302bf0 00302d10 00302ea0 0030d4f0 | parked | parked after batch 20261114-221421 / batch note: best 94.0%: 302ea0 call: target passes 7 reg args then 32,112,0,0 on stack with a7 unset (ours puts 32 in a7); switch case order (13..2 descending, g_1dde820 loaded into a1 early) and first-chain register differ; tried int/long long/variadic prototypes |
-| 2773 | 0x167380 | FUN_00167380 | 752 | rest | calls4 | 00167380 00167670 00168280 00171f40 | todo |  |
+| 2773 | 0x167380 | FUN_00167380 | 752 | rest | calls4 | 00167380 00167670 00168280 00171f40 | failed | best 84.0%: register alloc now matches (s0 e=t+idx*4, s6 t); remaining: spill slot done 0xd0 vs 0xc0 (target has extra 16-byte local), w0/w1/w2 load regs a2/a0/v1 vs v1/a1/a0, 0x4000 test precomputed in a1, 'and' operand order and double andi 0xffff on mask2 |
 | 2774 | 0x16af30 | FUN_0016af30 | 752 | rest | calls9 | scene_change 001635f0 00164b90 001899c0 0018a010 side_addI44 | todo |  |
 | 2775 | 0x1941f0 | FUN_001941f0 | 752 | rest | calls2 | 0018a040 0018d800 | todo |  |
 | 2776 | 0x205ea0 | FUN_00205ea0 | 752 | rest | calls2 | 00205210 00205390 | todo |  |
