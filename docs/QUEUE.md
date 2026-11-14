@@ -2847,7 +2847,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2835 | 0x18bc80 | FUN_0018bc80 | 992 | rest | calls1,fpu | 0018e020 | matched | src/fun_0018bc80.c |
 | 2836 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | matched | src/fun_00309250.c |
 | 2837 | 0x18f8d0 | FUN_0018f8d0 | 1008 | rest | calls2,fpu | 00304b30 003542b0 | parked | parked after batch 20261115-081500 / batch note: best 84.9%: 1008 vs 996 bytes; remaining diffs are early load/address scheduling (per-field D_9bcbxx loads before the 9cb280 test, t0/t1 /112 order), g_sides+0x28/0x154/0x156 address-register order, z/alpha load placement. Found: loop must be do-while with ptr+=6 to avoid CW unrolling; 33.600002f for 0x42066667; per-field 2D arrays [side][3] stride 0x40 |
-| 2838 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | todo |  |
+| 2838 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | failed | best 92.0%: extra register pressure (s8 + a4-a6 temps, frame 0x190 vs 0x180); sa/sl computed before globals stores, N guard hoisted, N via *(unsigned short*)&g_9bd198; tried struct locals, sa/sl placement, guard form |
 | 2839 | 0x1a28b0 | FUN_001a28b0 | 1008 | rest | calls1,rodata1 | 001a3420 | todo |  |
 | 2840 | 0x31e0f0 | FUN_0031e0f0 | 1008 | rest | calls2,fpu | 00102810 0010cee0 | todo |  |
 | 2841 | 0x33d9b0 | FUN_0033d9b0 | 1008 | rest | calls6 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 | todo |  |
