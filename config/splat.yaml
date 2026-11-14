@@ -2064,6 +2064,7 @@ segments:
       - [0x210610, c, fun_00310510]   # game
       - [0x210730, c, fun_00310630]   # game
       - [0x2107E0, asm, game_3106e0]   # game
+      - [0x210ED0, c, fun_00310dd0]   # game
       - [0x211190, c, fun_00311090]   # game
       - [0x211350, c, fun_00311250]   # game
       - [0x211370, c, fun_00311270]   # game
