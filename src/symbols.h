@@ -859,3 +859,5 @@ extern CharTblEnt g_loadTbl[];
 extern char g_3de670[], g_3dd858[];
 extern int g_sizeTbl[];
 extern signed char g_flagTbl[];
+extern int g_363e60[]; /* 0x363E60 */
+extern signed char g_9bda00; /* 0x9BDA00 */
