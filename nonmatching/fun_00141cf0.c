@@ -1,0 +1,124 @@
+/* NON-MATCHING best attempt: best 96.7%: arg load order of FUN_0018d960 call (target loads id into jal delay slot, ours first) and t+4 base not kept separate (target addiu v1,v0,4 then lhu 2(v0), ours folds to lhu 6); loop clamp daddiu s0,zero,31 vs addiu; tried unsigned locals, (t+2)[k*2+1], char*, pre-loaded locals */
+#include "symbols.h"
+
+extern void FUN_0018b4f0(char *);
+extern int FUN_00149df0(char *);
+extern void FUN_0016b440(char *);
+extern void FUN_00164740(char *, int);
+extern void FUN_0015f0a0(char *, char *);
+extern void FUN_00144c70(int, char *, char *);
+extern void FUN_0014a6e0(char *);
+extern unsigned short *FUN_0018d960(int, int, int);
+extern unsigned short *FUN_00141ca0(int, int, int);
+extern void FUN_001a0560(void);
+extern void FUN_00164a20(char *, int);
+extern void FUN_00164b80(char *, int);
+extern char *FUN_00142270(char *);
+extern int (*g_opTable[])(unsigned short *, char *, char *);
+
+/* FUN_00141cf0 0x141CF0, 848 bytes */
+void FUN_00141cf0(char *a)
+{
+    char *p = *(char **)(a + 0x10);
+    unsigned short *s;
+    unsigned short op;
+    unsigned short n;
+    int r;
+    int i;
+    int f;
+
+    if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
+        FUN_0018b4f0(p);
+        r = FUN_00149df0(p);
+        if ((short)r != -1) {
+            *(short *)(p + 0xf0) = r;
+            FUN_0016b440(p);
+        } else if (*(unsigned short *)(p + 0xf2) != 0xffff) {
+            *(unsigned short *)(p + 0xf0) = *(unsigned short *)(p + 0xf2);
+            *(unsigned short *)(p + 0xf2) = 0xffff;
+            FUN_0016b440(p);
+        }
+    }
+    if (*(unsigned int *)(p + 0xdc) & 0x1e03c00) {
+        if (*(short *)(a + 0x20) == 0) {
+            FUN_00164740(p, *(int *)(p + 0x5f4));
+        }
+    }
+    FUN_0015f0a0(p, a);
+    *(unsigned char *)(p + 0x438) &= 0x1f;
+    if (*(unsigned int *)(p + 0x270) & 0x49200) {
+        FUN_00144c70(0, p, a);
+        goto tail;
+    }
+    if ((*(unsigned int *)(p + 0x494) & 0x8000000) && !(*(unsigned int *)(p + 0x498) & 0x20)) {
+        FUN_00144c70(0, p, a);
+        goto tail;
+    }
+    *(unsigned char *)(p + 0x438) |= 0x20;
+    *(unsigned short *)(p + 0xf2) = 0xffff;
+    FUN_0014a6e0(p);
+    if (*(unsigned char *)(p + 0x438) & 1) {
+        unsigned short ea = *(unsigned short *)(p + 0xea);
+        unsigned char f7 = *(unsigned char *)(p + 0xf7);
+        int id = *(int *)(p + 0xdc);
+        unsigned short *t = FUN_0018d960(id, ea, f7);
+        unsigned int k = *(unsigned short *)(p + 0xec);
+        if (k < (unsigned int)t[0]) {
+            unsigned short *e = t + 2;
+            *(unsigned short *)(p + 0x482) = *(unsigned short *)((char *)e + k * 4 + 2);
+        }
+        t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(int *)(p + 0xdc), *(unsigned short *)(p + 0x482));
+        *(unsigned short **)(p + 0x3f8) = t;
+        *(unsigned short **)(p + 0x3fc) = t;
+        *(unsigned char *)(p + 0x438) &= 0xfe;
+        *(unsigned short *)(p + 0x404) = 0;
+    }
+    i = 0;
+    *(unsigned short *)(p + 0x400) += 1;
+    *(int *)(p + 0x410) = 0;
+    *(short *)(p + 0x46c) = 0;
+    *(int *)(p + 0x470) = 0;
+    *(int *)(p + 0x474) = 0;
+    s = *(unsigned short **)(p + 0x3f8);
+    for (;;) {
+        op = *s;
+        s++;
+        if (op == 0xffff) {
+            break;
+        }
+        if ((op & 0xf000) == 0xa000) {
+            op &= 0xfff;
+        } else {
+            FUN_001a0560();
+        }
+        r = g_opTable[op](s, p, a);
+        n = r & 0xf;
+        f = r & 0xf0;
+        s += n;
+        if (f == 0x20) {
+            if (*(unsigned int *)(p + 0xdc) & 0x600c00) {
+                FUN_00164a20(a, n * 2);
+            } else if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
+                FUN_00164b80(a, n * 2);
+            }
+            return;
+        }
+        if (f == 0x10) {
+            break;
+        }
+        i = (i + 1) & 0xffff;
+        if (i >= 0x20) {
+            i = 0x1f;
+        }
+    }
+    *(unsigned short *)(p + 0x404) += 1;
+tail:
+    if (*(unsigned int *)(p + 0xdc) & 0x300) {
+        *(unsigned char *)(p + 0x3e9) = 0;
+        return;
+    }
+    if (*(unsigned int *)(p + 0xdc) & 0x608c00) {
+        char *q = FUN_00142270(p);
+        *(unsigned char *)(q + 0x3e9) |= *(unsigned char *)(p + 0x3e9);
+    }
+}
