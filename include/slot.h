@@ -14,13 +14,16 @@ typedef struct Slot {
     unsigned int  f4144;       /* 0x4144 low 12 bits = id, 0x125/0x126/0x13E are kept by slots_releaseAll (confirmed u32, meaning likely) */
     short         f4148;       /* 0x4148 cleared by FUN_0014ca70 (confirmed short) */
     unsigned char f414a;       /* 0x414A compared by FUN_0014ce20 (confirmed u8) */
-    char          pad414b[0x4150 - 0x414b];
-    int           f4150;       /* 0x4150 last value given to FUN_001b9d68 by the parked FUN_0014d700 (volume-like, -15..15; likely int, meaning guess) */
+    char          pad414b;
+    int           f414c;       /* 0x414C base value added to a scaled float, passed to FUN_001ba088 (likely int) */
+    int           f4150;      /* 0x4150 last value given to FUN_001b9d68 by the parked FUN_0014d700 (volume-like, -15..15; likely int, meaning guess) */
     char          pad4154;
     unsigned char f4155;       /* 0x4155 cleared by FUN_0014ca70, best-of search in the parked FUN_0014cf30 (confirmed u8) */
-    char          pad4156[2];
+    unsigned char f4156;       /* 0x4156 compared with 1 by FUN_0014c760 (confirmed u8) */
+    char          pad4157;
     int           f4158;       /* 0x4158 cleared by FUN_0014ca70 (confirmed int) */
-    char          pad415c[0x4180 - 0x415c];
+    int           f415c;       /* 0x415C passed to FUN_0014d660 by FUN_0014c760 (confirmed int) */
+    char          pad4160[0x4180 - 0x4160];
 } Slot;
 
 typedef char Slot_size_check[sizeof(Slot) == 0x4180 ? 1 : -1];

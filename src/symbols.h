@@ -699,6 +699,7 @@ extern char s_35d838[];  /* 0x35D838 */
 extern int g_415cb0;  /* 0x415CB0 */
 extern unsigned char g_415cb8;  /* 0x415CB8 */
 extern char s_3dcf10[];  /* 0x3DCF10 */
+extern char s_3dcf40[];  /* 0x3DCF40 */
 extern unsigned char g_415d10;  /* 0x415D10 */
 extern short g_1dcf350, g_1dcf352;
 extern unsigned short g_1dcf354, g_1dcf356;
