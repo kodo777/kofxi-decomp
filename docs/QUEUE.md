@@ -2805,7 +2805,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2793 | 0x1651b0 | FUN_001651b0 | 800 | rest | calls1 | 001654d0 | matched | src/fun_001651b0.c |
 | 2794 | 0x163e80 | FUN_00163e80 | 816 | rest | calls14 | 0012fe90 0014e3f0 001645e0 0016abf0 0016af30 0016b220 0017fd | matched | src/fun_00163e80.c |
 | 2795 | 0x20a6f0 | FUN_0020a6f0 | 816 | rest | calls1 | 0020a680 | parked | parked after batch 20261115-031500 / batch note: best 76.4%: all diffs are scheduling of lbu g_9cb280 / precomputed c1*16+8,c2*16+8 (target computes them before p[6] store); tried six-variable const split, hoisting u/v, moving f load later (worse 62.9%) |
-| 2796 | 0x327f10 | FUN_00327f10 | 816 | rest | calls9 | 00155ca0 001a0560 00321f90 00322b40 00323820 00324260 00324e | todo | retry: best 99.6%: only register/load order differs in the 0x400 branch (w loaded into a0 before x, target srl a0/subu v1,v1,a0) and final FUN_00323820 arg load order (a1 before a3); tried unsigned casts, temps, negated form |
+| 2796 | 0x327f10 | FUN_00327f10 | 816 | rest | calls9 | 00155ca0 001a0560 00321f90 00322b40 00323820 00324260 00324e | matched | src/fun_00327f10.c |
 | 2797 | 0x32f6e0 | FUN_0032f6e0 | 816 | rest | calls3,fpu | 00162d30 0032e0f0 0032f250 | todo |  |
 | 2798 | 0x33cc90 | FUN_0033cc90 | 816 | rest | calls4,rodata3 | 00127120 001a3db0 0033ba10 0033cfc0 | todo |  |
 | 2799 | 0x347aa0 | FUN_00347aa0 | 816 | rest | calls6,rodata3 | 00127120 001272d8 0014e3f0 001a3420 00342a40 00343580 | todo |  |
