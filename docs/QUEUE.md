@@ -2845,7 +2845,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2833 | 0x18d010 | FUN_0018d010 | 976 | rest | calls2 | 0018a520 versus_clampedDiff | matched | src/fun_0018d010.c |
 | 2834 | 0x330970 | FUN_00330970 | 976 | rest | calls3,rodata1 | 00155ca0 00302c50 00352ee0 | parked | parked after batch 20261115-081500 / batch note: best 72.0%: target keeps 4 callee-saved regs (p=s3, s2 short, s1=sext(s2) copy, s0) with p->st switch order 2,1,0; ours coalesces s1/s2 (3 regs, 900 vs 968 bytes). Tried short/int s2, register hints, s1=p->c=s2 chain, switch vs if-chain, jump table rodata 0x404670-0x4046c0 (cases 0,1-5/13,6 skip,7-12,14-17) |
 | 2835 | 0x18bc80 | FUN_0018bc80 | 992 | rest | calls1,fpu | 0018e020 | matched | src/fun_0018bc80.c |
-| 2836 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | todo |  |
+| 2836 | 0x309250 | FUN_00309250 | 992 | rest | calls6 | 00101150 001014c8 001016b0 001017f0 00101970 0010cee0 | matched | src/fun_00309250.c |
 | 2837 | 0x18f8d0 | FUN_0018f8d0 | 1008 | rest | calls2,fpu | 00304b30 003542b0 | todo |  |
 | 2838 | 0x194560 | FUN_00194560 | 1008 | rest | calls3 | 001941f0 001944e0 00196ae0 | todo |  |
 | 2839 | 0x1a28b0 | FUN_001a28b0 | 1008 | rest | calls1,rodata1 | 001a3420 | todo |  |
