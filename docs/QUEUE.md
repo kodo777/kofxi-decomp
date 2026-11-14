@@ -2822,7 +2822,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2810 | 0x17df70 | FUN_0017df70 | 864 | rest | calls7 | 00160fd0 00171ab0 00171b30 0017d830 0017d950 0017dac0 0031f4 | parked | parked after batch 20261115-031500 / batch note: best 92.1%: remaining diff is s0/s6 register choice (target keeps raw id in s6 and computes sd=&g_sides[id] separately from the hoisted switch copy s0=id&0xff; ours indexes with s0) and loop-counter/q register order s1/s2; flags as int masked 0xffff, h12 via (char*)&g_sides[0].h12+off, loop1 pb ptr, loop2 s++ all matched |
 | 2811 | 0x31d590 | FUN_0031d590 | 864 | rest | calls4,fpu | fptodp 00122918 001229d8 00122f78 | parked | parked after batch 20261115-031500 / batch note: best 96.7%: sx/sy via (double)(float)e+0.5*(double)(float)j, bounds as x0/x1/y0/y1 locals; target emits bgezl/b early-exit form for x1/y1 tests and extra delay-slot srl on the second uint->float cvt of j,k; nested/&&/early-return forms all compile identical |
 | 2812 | 0x341910 | FUN_00341910 | 864 | rest | calls7,fpu | 00101150 001014c8 001017f0 0010cee0 00341170 003414a0 003418 | matched | src/fun_00341910.c |
-| 2813 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | array_setS16 obj_clearFlagHandlers 00184c40 0018a010 | todo |  |
+| 2813 | 0x184840 | FUN_00184840 | 880 | rest | calls4 | array_setS16 obj_clearFlagHandlers 00184c40 0018a010 | matched | src/fun_00184840.c |
 | 2814 | 0x31c510 | FUN_0031c510 | 880 | rest | calls1,fpu | 00127120 | todo |  |
 | 2815 | 0x33ae30 | FUN_0033ae30 | 880 | rest | calls3 | 001a3420 003054d0 0033b1a0 | todo |  |
 | 2816 | 0x348df0 | FUN_00348df0 | 880 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342af0 00343580 00343700 | todo |  |

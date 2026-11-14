@@ -10322,6 +10322,7 @@ s_366150 = 0x366150;
 s_366220 = 0x366220;
 s_366230 = 0x366230;
 g_flagHandlers = 0x366240;
+g_flagHandlersB = 0x3662C0;
 g_flagClearHandlers = 0x366340;
 g_3663c0 = 0x3663C0;
 g_3663c8 = 0x3663C8;
