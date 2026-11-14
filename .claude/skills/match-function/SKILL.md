@@ -63,7 +63,12 @@ try the levers not yet tried. If you end worse than before, `fn.py fail` keeps t
 - Float read-modify-write with a call on the right: one statement, `tbl[(unsigned short)i + K] -= n * rand_unitFloat();`. Do not split into temporaries.
 - Float-to-integer conversion: leave it implicit (`unsigned char t = 5.0f * f();`), no explicit casts.
 - `lui at` + `addu` with a large constant: the base is a pointer (`char *g; g + 0x200000`).
-- Never add a symbol inside `g_sides` (0x9BDB50..0x9BE470). Use Side members, or `(T *)((char *)&g_sides[0].field + i * 0x248)` for a stride-indexed field (docs/MATCHING-TIPS.md).
+- **Struct members, not aliases.** Never add a `calib/symbols.tsv` row (or use a splat `D_` label) inside a struct/array global from `include/*.h`: g_sides, g_cam, g_slots, g_charRes, g_challenge, g_stage, g_settings, g_sideWork, g_callQueueA/B, g_practice, g_practiceSaved, g_gameOpts (`python3 -I scripts/fn.py aliascheck` lists them; the ranges are generated from the headers). `fn.py start/check/done` refuse while one exists and print the member to use. Write:
+  - `g_cam.scrollX` when your type is the member's type;
+  - `(*(short *)&g_cam.scrollX)` when it is not (another signedness, no `volatile`, a float view of an int): this keeps the separate-symbol code;
+  - `((T *)&g_x.member)` for an array view, and `(T *)((char *)&g_sides[0].field + i * 0x248)` for a field strided across elements;
+  - never `*(T *)((char *)&g_cam + 0x8)` (a constant offset from the base): CW keeps that address in a register and the code changes.
+  If the offset is padding, add the member to the header (it is regenerated automatically). docs/MATCHING-TIPS.md "Struct members, not aliases".
 
 ## Skip (do not spend attempts)
 `fn.py skip 0xADDR "reason"` for: functions that are really data / contain inline asm-only constructs (`mfc0`, `syscall`, `cache`), `lld/scd` sequences, more than ~400 bytes

@@ -1,14 +1,15 @@
-"""Struct/array ranges of the globals declared in include/*.h: scripts/struct_ranges.py [--check]
-Writes config/struct_ranges.tsv (one row per global of struct or sized-array type: start, end, name, C type, element count, element size, header)
-and config/struct_members.tsv (type, member, offset, size, element size of an array member or 0, member typedef or -, C base type), so fn.py can refuse a
+"""Struct/array ranges of the globals declared in include/*.h: scripts/struct_ranges.py [--check | --tables-only]
+Writes build/struct_ranges.tsv (one row per global of struct or sized-array type: start, end, name, C type, element count, element size, header)
+and build/struct_members.tsv (type, member, offset, size, element size of an array member or 0, member typedef or -, C base type), so fn.py can refuse a
 calib/symbols.tsv entry inside a range and name the member to use instead (fn.py aliascheck).
 Sizes and offsets come from the real compiler: a probe that includes every header is compiled through scripts/gap.sh (same pipeline as the
 build) and its .data array of sizeof/offsetof values is read back. Addresses are the globals' rows in calib/symbols.tsv.
 It also writes each range's size into calib/symbols.tsv's 4th column, so splat writes references into it as `name + off` (no D_ labels inside).
---check: regenerate in memory, exit 1 if any of the three files would change (run by fn.py aliascheck --full and the batch pre-flight)."""
+The two tables are generated, not committed (scripts/structguard.py regenerates them with --tables-only when include/*.h or calib/symbols.tsv is newer).
+--check: exit 1 if the size column in calib/symbols.tsv is out of date (structguard.py --fresh). Batch pre-flight runs this script before its bookkeeping commit."""
 import os, re, struct, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
-CHECK = '--check' in sys.argv[1:]
+CHECK = '--check' in sys.argv[1:]; TABLES = '--tables-only' in sys.argv[1:]
 SKIP_HEADERS = {'divcheck.h'}   # pragma only
 
 def strip_comments(t): return re.sub(r'//[^\n]*', '', re.sub(r'/\*.*?\*/', lambda m: ' ' * len(m.group(0)), t, flags=re.S))
@@ -105,10 +106,13 @@ for l in lines:
         p[3] = '0x%X' % rng[p[1]]
     newl.append('\t'.join(p))
 st = '\n'.join(newl)
-out = {'config/struct_ranges.tsv': rt, 'config/struct_members.tsv': mt, 'calib/symbols.tsv': st}
-stale = [f for f, t in out.items() if not os.path.exists(f) or open(f).read() != t]
+for f, t in (('build/struct_ranges.tsv', rt), ('build/struct_members.tsv', mt)):
+    if CHECK or not os.path.exists(f) or open(f).read() != t: open(f, 'w').write(t)
+if TABLES: sys.exit(0)
+out = {'calib/symbols.tsv': st}
+stale = [f for f, t in out.items() if open(f).read() != t]
 if CHECK:
-    if stale: print('struct ranges out of date (run python3 -I scripts/struct_ranges.py): ' + ' '.join(stale)); sys.exit(1)
+    if stale: print('struct sizes in calib/symbols.tsv out of date (run python3 -I scripts/struct_ranges.py)'); sys.exit(1)
     sys.exit(0)
 for f in stale: open(f, 'w').write(out[f])
-print('%d ranges, %d struct types; wrote %s' % (len(ranges), len(typedefs), ' '.join(stale) or 'nothing (up to date)'))
+print('%d ranges, %d struct types; %s' % (len(ranges), len(typedefs), 'updated struct sizes in calib/symbols.tsv' if stale else 'struct sizes up to date'))

@@ -17,6 +17,8 @@
 #   restart   restart after an item was interrupted mid-attempt (unit started, never committed, symbol declarations added) plus a pending
 #             park entry (build/park_pending.tsv for a failed row) -> pre-flight recovers, requeues, parks, commits that bookkeeping, runs, exit 0
 #   restartsrc same, plus an untracked src/oops.c that pre-flight did not produce -> nothing committed, "working tree not clean", exit 3
+#   aliasleft  an uncommitted calib/symbols.tsv row inside g_sides (interrupted attempt) -> dropped and logged, batch runs, exit 0
+#   aliascommit the same row committed -> pre-flight refuses loudly naming the member form, exit 3; fn.py check refuses too
 # Exit status 0 only if every scenario behaved as listed.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
@@ -154,6 +156,20 @@ run restartsrc 1 "none" 3 setup_restartsrc
 echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "refused: working tree not clean" || bad "no refusal line"
 git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
+
+# struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
+setup_aliasleft() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
+setup_aliascommit() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv && git commit -qam "test: alias inside g_sides"; }
+run aliasleft 1 "none" 0 setup_aliasleft
+echo "$LAST_OUT" | grep -q 'DROPPED uncommitted alias g_test_alias' && ok "uncommitted alias dropped (logged)" || bad "no 'DROPPED uncommitted alias' line"
+grep -q g_test_alias calib/symbols.tsv src/symbols.h && bad "alias still in calib/symbols.tsv or src/symbols.h" || ok "alias row and extern removed"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the batch" || bad "tree dirty after the batch"
+run aliascommit 1 "none" 3 setup_aliascommit
+echo "$LAST_OUT" | grep -q 'SYMBOL INSIDE A STRUCT committed' && ok "committed alias: loud refusal" || bad "no 'SYMBOL INSIDE A STRUCT committed' line"
+echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal names the member form" || bad "refusal does not name g_sides[0].member[0].m01"
+[ "$(git log -1 --format=%s)" = "test: alias inside g_sides" ] && ok "nothing committed by pre-flight" || bad "pre-flight committed: $(git log -1 --format=%s)"
+u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
+[ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 
 # overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"

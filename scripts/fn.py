@@ -16,6 +16,8 @@
   pct ADDR                  best recorded match % of a failed unit (structured: config/queue_pct.tsv, written by `fail`; `fail ... --pct N` overrides the % parsed from the reason)
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
+  aliascheck [--fresh]      symbols in calib/symbols.tsv (or D_ labels in src/) inside a struct/array global of include/*.h, with the member form to use;
+                            start/check/done refuse while there is one. --fresh: also the struct sizes in calib/symbols.tsv are up to date
   requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import os, csv, json, os, re, subprocess, sys
@@ -23,6 +25,10 @@ OFF = 0xFFF00
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def make(*a): return sh(['make', '-s', *a])
+def structguard(what):   # refuse while calib/symbols.tsv (or built code's D_ labels) has a symbol inside a struct/array global (config/struct_ranges.tsv)
+    r = sh([PY, '-I', 'scripts/structguard.py', '--quiet'])
+    if r.returncode: sys.exit(r.stdout.strip() + '\n%s refused: a symbol inside a struct makes splat/objdiff name that address by the alias, so member access no longer diffs clean.'
+                              ' Use the member form above, delete the row from calib/symbols.tsv (and its extern), then rerun. (docs/MATCHING-TIPS.md "Struct members, not aliases")' % what)
 def batch_running():   # same test as the Makefile guard: build/batch.lock naming a live pid
     try: os.kill(int(open('build/batch.lock').read().split()[0]), 0); return True
     except (OSError, ValueError, IndexError): return False
@@ -100,6 +106,7 @@ elif cmd == 'status':
 elif cmd == 'draft': print(sh([PY, '-I', 'scripts/draft.py', sys.argv[2]]).stdout)
 elif cmd == 'start':
     addr = int(sys.argv[2], 0)
+    structguard('fn.py %s' % cmd)
     if not any(int(c[2], 16) == addr for _, c in rows()[1]): sys.exit('0x%X is not an address in docs/QUEUE.md (mistyped? e.g. 0xaa00 for 0x14aa00); refusing to create a unit' % addr)
     name = uname(addr).lower(); end = unit_end(addr)
     ro = sys.argv[sys.argv.index('--rodata') + 1:] if '--rodata' in sys.argv else []   # START END pairs, any number
@@ -125,6 +132,7 @@ elif cmd == 'start':
     r = make('split'); print(r.stdout[-300:], r.stderr[-600:]); print('unit', name, 'created:', p)
 elif cmd == 'check':
     u = sys.argv[2]
+    structguard('fn.py %s' % cmd)
     if not os.path.exists('build/split.stamp') or max(os.path.getmtime(f) for f in ('config/cfiles.tsv', 'calib/symbols.tsv')) > os.path.getmtime('build/split.stamp'):
         r = make('split'); 
         if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); sys.exit('split failed')
@@ -147,6 +155,7 @@ elif cmd == 'check':
             if a != b or 'DIFF' in a + b: print('  %3d  target: %-34s ours: %s' % (k, a, b))
     sys.exit(0 if v.returncode == 0 else 2)
 elif cmd == 'done':
+    structguard('fn.py done')
     u = sys.argv[2]
     v = sh(['make', '-s', 'verify'])
     if v.returncode: sys.exit('make verify FAILED: image is not byte-identical, not marking matched\n' + v.stdout[-300:])
@@ -245,6 +254,8 @@ elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)
     setrow(a, 'todo', 'retry: ' + c[9]); print('requeued 0x%X' % a)
+elif cmd == 'aliascheck':   # aliascheck [--fresh] : list symbols inside struct/array globals (scripts/structguard.py); exit 1 if any
+    r = sh([PY, '-I', 'scripts/structguard.py'] + sys.argv[2:3]); print(r.stdout.strip()); sys.exit(r.returncode)
 elif cmd == 'size': print(next((c[4] for _, c in rows()[1] if int(c[2], 16) == int(sys.argv[2], 0)), ''))
 elif cmd == 'unitof': print(uname(int(sys.argv[2], 0)).lower())
 elif cmd == 'note':      # note ADDR : print the queue note of a row (batch.sh parses the leading percentage)

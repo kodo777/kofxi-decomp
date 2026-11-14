@@ -69,6 +69,14 @@ say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, m
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
 for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
 if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
+# struct aliases (scripts/structguard.py, ranges from include/*.h): an interrupted attempt's uncommitted alias rows are dropped (logged); a COMMITTED
+# symbol inside a struct/array global, or stale config/struct_ranges.tsv, stops the batch loudly (exit 3) - it breaks objdiff for every user of that struct
+python3 -I scripts/struct_ranges.py 2>&1 | grep -v 'up to date' | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"   # struct sizes (calib/symbols.tsv) after header changes; committed below if verify MATCHes
+python3 -I scripts/structguard.py --drop-new 2>&1 | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"
+if ! sg=$(python3 -I scripts/structguard.py --fresh 2>&1); then
+  say "!!!!!! pre-flight: SYMBOL INSIDE A STRUCT committed (or struct ranges stale), refusing to start; fix by hand with member access (docs/MATCHING-TIPS.md 'Struct members, not aliases') !!!!!!"
+  echo "$sg" | tee -a "$SUMMARY"; exit 3
+fi
 # what pre-flight may commit: its own queue bookkeeping, plus the symbol declarations an interrupted attempt left behind (calib/symbols.tsv,
 # config/symbol_addrs.txt, src/symbols.h; they belong to the nonmatching/ file that is committed with them) - only if make verify still MATCHes.
 # Anything else dirty (src/*.c, a stray file...) is not committed: the clean-tree check below refuses.

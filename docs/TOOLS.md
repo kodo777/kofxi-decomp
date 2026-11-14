@@ -119,3 +119,13 @@ CodeWarrior under wibo can pick different registers depending on the size of its
 - **`make permute-start [HOURS=10]`** / **`make permute-stop`**: the systemd user unit `kofxi-permute` runs `permute_only.sh` (log `logs/permute-<stamp>.log`). It refuses while kofxi-batch, kofxi-permute or a batch.lock is active (one worker at most), and `make nightly-start` refuses while kofxi-permute runs.
 - test-batch.sh checks both: a stub-claude usage limit with a far reset makes overnight.sh run a stub worker for `PERMUTE_ONLY_MAX` seconds and stop it, with no further Claude calls; `permute_only.sh` alone starts and stops the stub; `permute-start 0` is rejected.
 
+## Struct alias guard (scripts/struct_ranges.py, scripts/structguard.py; 2026-11-14)
+`struct_ranges.py` parses `include/*.h` for globals of struct or sized-array type, compiles a probe of `sizeof`/`offsetof` values through scripts/gap.sh and
+reads them back, and writes build/struct_ranges.tsv (start, end, name, type, count, element size, header) and build/struct_members.tsv (members down to
+nested structs). These two are generated and not committed. structguard.py regenerates them whenever a header or calib/symbols.tsv is newer. The script
+also writes each struct's size into calib/symbols.tsv's 4th column (splat then writes `name + off` references). `structguard.py` lists every calib/symbols.tsv
+row and every `D_` label used in src/ or the headers that falls inside a range, with the member access to use (`fn.py aliascheck [--fresh]`).
+`fn.py start/check/done` refuse while there is one. Batch pre-flight runs struct_ranges.py (new sizes are committed with the bookkeeping if make verify matches),
+drops uncommitted alias rows an interrupted attempt left (`--drop-new`, logged), then stops with exit 3 if a committed one remains. Globals with no address
+range are not covered: g_menuCtx is a pointer, and the Actor pool is heap data. A global needs a calib/symbols.tsv address to get a range.
+
