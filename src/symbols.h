@@ -869,3 +869,5 @@ extern char g_3660c0[][8]; /* 0x3660C0, 8-byte stride strings */
 extern unsigned char g_9b9e58; /* 0x9B9E58 */
 extern short g_9bda80;     /* 0x9BDA80 */
 extern short g_9bda82;     /* 0x9BDA82 */
+extern short FUN_00151af0(int, int);
+extern void FUN_0016a750(float *, float *, int *, float *);
