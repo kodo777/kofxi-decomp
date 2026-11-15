@@ -2915,7 +2915,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2903 | 0x34e790 | FUN_0034e790 | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e790.c |
 | 2904 | 0x303d60 | FUN_00303d60 | 1328 | rest | calls2,fpu | 0019f3e0 0019f450 | matched | src/fun_00303d60.c |
 | 2905 | 0x331ca0 | FUN_00331ca0 | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create 00156380 001a3420 0032fcd0 0032ff70 003 | matched | src/fun_00331ca0.c |
-| 2906 | 0x1588e0 | FUN_001588e0 | 1360 | rest | calls6,rodata1 | 001563d0 0015c820 0015c870 0015ef60 00164aa0 0018a010 | todo |  |
+| 2906 | 0x1588e0 | FUN_001588e0 | 1360 | rest | calls6,rodata1 | 001563d0 0015c820 0015c870 0015ef60 00164aa0 0018a010 | failed | best 94.8%: only register allocation differs: target keeps p in s0 (shared with the state var), spills p[4] short to 0xa0(sp), frame 0xc0 vs our 0xb0; tried case order (0,1,2,3 separate bodies; inner 0/2/3 then 1), r int + unsigned short proto param, decl order |
 | 2907 | 0x337e70 | FUN_00337e70 | 1376 | rest | calls14,rodata5 | 0014d0e0 task_create 00301ae0 003059e0 003302f0 00330330 003 | todo |  |
 | 2908 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | todo |  |
 | 2909 | 0x153930 | FUN_00153930 | 1424 | rest | calls3,fpu | 0019f290 0019f340 0031b310 | todo |  |
