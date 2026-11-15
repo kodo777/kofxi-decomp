@@ -2914,7 +2914,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2902 | 0x33b4f0 | FUN_0033b4f0 | 1312 | rest | calls3,rodata4 | 00302ae0 003054d0 003396f0 | parked | parked after batch 20261116-001500 / batch note: best 89.9%: s0/s1 (r/p ptr) reg swap (target r=s1,p=s0; decl order swap shifts side/in regs), 'in' tested raw (beqzl s2) vs ours andi, record-branch tail switch(p->st){3,0} lowers differently (target reaches shared tail via a2 reuse), g_1dde8e0 lb/sw. Fixes that helped: switch(st){case 0;case 3} in playback branch (72->90%), int t/u temps with (unsigned short) casts |
 | 2903 | 0x34e790 | FUN_0034e790 | 1312 | rest | calls9,rodata20 | 0020a460 0020a660 0020db00 0020db80 0020e230 0020e310 0020e4 | matched | src/fun_0034e790.c |
 | 2904 | 0x303d60 | FUN_00303d60 | 1328 | rest | calls2,fpu | 0019f3e0 0019f450 | matched | src/fun_00303d60.c |
-| 2905 | 0x331ca0 | FUN_00331ca0 | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create 00156380 001a3420 0032fcd0 0032ff70 003 | todo |  |
+| 2905 | 0x331ca0 | FUN_00331ca0 | 1344 | rest | calls10,rodata3 | 0014e3f0 task_create 00156380 001a3420 0032fcd0 0032ff70 003 | matched | src/fun_00331ca0.c |
 | 2906 | 0x1588e0 | FUN_001588e0 | 1360 | rest | calls6,rodata1 | 001563d0 0015c820 0015c870 0015ef60 00164aa0 0018a010 | todo |  |
 | 2907 | 0x337e70 | FUN_00337e70 | 1376 | rest | calls14,rodata5 | 0014d0e0 task_create 00301ae0 003059e0 003302f0 00330330 003 | todo |  |
 | 2908 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | todo |  |
