@@ -528,3 +528,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 ## 2026-11-15: retry tier first each night round
 - overnight.sh runs `batch.sh --tier retry N` before the todo pass in every round (shared N budget). test-batch ALL PASS (new scenario "overnight retry-first").
 - Counts: skip went 4 -> 6 because two agents marked rodata-layout blockers `skip` (0x1983B0 on 11-13, 0x32F4B0 on 11-14, the latter 100% objdiff) instead of `fn.py block`. make status 2425 vs queue 2426: 0x30AFD0 is matched and verified but its K&R definition (`void f(a0, n) int *a0; Node *n;`) is not recognised by the definition regex in progress.py.
+- 2026-11-15: match FUN_00353ce0 (retry, was 98.5%): moved the FUN_00357ec0 prototype out of symbols.h into each user; this caller declares `short`, the others `unsigned short`.

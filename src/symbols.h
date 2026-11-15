@@ -200,7 +200,6 @@ extern int            g_9ba210;       /* 0x9BA210 */
 void FUN_001760d0(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9bec78;       /* 0x9BEC78 */
-void FUN_00357ec0(unsigned short a);
 extern unsigned short g_9e9718;       /* 0x9E9718 */
 int  FUN_00342e60(void);              /* 0x342E60 */
 extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */

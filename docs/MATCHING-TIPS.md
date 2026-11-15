@@ -210,3 +210,5 @@ Write `((((a1 & 0xff) - 15) & 0xff) > 13)` (int param, `>` not `>=`); `>= 14`/`<
 - **Register choice follows reverse declaration order** (last-declared local gets s0). With several loops sharing locals, use one block per loop and declare/initialise the locals in the order the target needs (FUN_00349680: loop 1 `i,p,y2,y`, loop 2 `p,off,y2,y,i`, initialised `i` first).
 
 - **Double `andi 0xff` (one in the case arm, one at the call) on an unsigned char switch result:** write both masks, `id = (k + 26) & 0xff;` in the arms and `f(id & 0xff, ...)` at the call (unsigned char `id`; `default: id = 26` stays `daddiu`). Plain `id = k + 26; f(id)` dropped the call-site andi (FUN_00158480 went from 97.2% to 99.7%; FUN_00159c50 uses the same shape).
+
+- **Caller and callee disagree on a parameter's signedness:** the original TUs had different prototypes. Keep the shared prototype out of src/symbols.h and declare it per unit: FUN_00357ec0 is `unsigned short` in its definition and in 353c40/357f30/357f90, but `short` in FUN_00353ce0 (call site does `dsll32/dsra32 16`). A fn-pointer cast gives `jalr` instead.

@@ -1,5 +1,7 @@
 #include "symbols.h"
 
+void FUN_00357ec0(unsigned short a);
+
 /* FUN_00353c40 0x353C40, 160 bytes */
 void FUN_00353c40(void)
 {

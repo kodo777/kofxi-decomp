@@ -2750,7 +2750,7 @@ segments:
       - [0x253990, asm, game_353890]   # game
       - [0x253D00, c, fun_00353c00]   # game
       - [0x253D40, c, fun_00353c40]   # game
-      - [0x253DE0, asm, game_353ce0]   # game
+      - [0x253DE0, c, fun_00353ce0]   # game
       - [0x253FC0, c, fun_00353ec0]   # game
       - [0x254020, asm, game_353f20]   # game
       - [0x2540C0, c, scene_id202_f]   # game
