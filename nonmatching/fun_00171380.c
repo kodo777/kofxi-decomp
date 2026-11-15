@@ -1,0 +1,108 @@
+/* NON-MATCHING best attempt: best 97.4%: only template-in-data address and prologue order of s2/s0 init differ; retrying with --rodata 0x3635d0 0x363630 */
+#include "symbols.h"
+
+extern int g_9b4828;
+extern int g_9b4858;
+extern int g_9b4860;
+extern unsigned char g_9b4830;
+extern unsigned char g_9bd9d8;
+extern void FUN_00322b60(void);
+extern int FUN_00323b40(int a, int b);
+extern void FUN_003236d0(void);
+extern void FUN_0014e3f0(int, int);
+extern void FUN_0014e340(void);
+extern int FUN_00171b30(int a, int b);
+
+/* FUN_00171380 0x171380, 1040 bytes */
+void FUN_00171380(int **a)
+{
+    int tbl[3][7] = {
+        { 1, 0, 2, 3, 4, 5, 0 },
+        { 7, 6, 8, 9, 10, 11, 0 },
+        { 13, 12, 14, 15, 16, 17, 0 }
+    };
+    unsigned short pad = 0;
+    int idx;
+    int *p = a[4];
+
+    switch (g_settings.b07) {
+    case 0: idx = 0; break;
+    case 1: idx = 1; break;
+    case 2: idx = 2; break;
+    default: idx = 0; break;
+    }
+
+    switch (g_9b4828) {
+    case 0:
+        gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
+        FUN_00322b60();
+        *p = tbl[idx][0];
+        FUN_00323890(*p, 1, 0);
+        g_9b4858 = 60;
+        g_9b4860 = 9;
+        g_9b4828 = 1;
+    case 1:
+        if (FUN_00323b40(*p, 0) == 0) {
+            return;
+        }
+        FUN_003236d0();
+        g_9b4828 = 16;
+    case 16:
+        FUN_00322b60();
+        *p = tbl[idx][1];
+        FUN_00323890(*p, 1, 0);
+        g_9b4828 = 17;
+    case 17:
+        if (g_9bdb10 & 1) {
+            pad = FUN_00171b30(0, 2);
+        } else if (g_9bdb10 & 2) {
+            pad = FUN_00171b30(1, 2);
+        } else if (g_9bdb10 & 4) {
+            pad = FUN_00171b30(2, 2);
+        } else if (g_9bdb10 & 8) {
+            pad = FUN_00171b30(3, 2);
+        }
+        if (g_9b4858 < 0) {
+            g_9b4858 = 60;
+            g_9b4860--;
+        }
+        g_9b4858 = g_9b4858 - 1;
+        if (g_9b4860 < 0) {
+            g_9b4860 = 0;
+            pad |= 0x800;
+        }
+        if (pad & 0x700) {
+            if (pad & 0x100) {
+                g_9bd9d8 = 1;
+                *p = tbl[idx][2];
+            } else if (pad & 0x200) {
+                g_9bd9d8 = 2;
+                *p = tbl[idx][3];
+            } else if (pad & 0x400) {
+                g_9bd9d8 = 4;
+                *p = tbl[idx][4];
+            }
+            g_9b4828 = 32;
+        } else if (pad & 0x800) {
+            g_9bd9d8 = 0;
+            *p = tbl[idx][5];
+            g_9b4828 = 32;
+        }
+        break;
+    case 32:
+        FUN_0014e3f0(294, 0);
+        FUN_0014e340();
+        FUN_00323890(*p, 1, 0);
+        g_9b4828 = 33;
+        break;
+    case 33:
+        if (FUN_00323b40(*p, 0) != 0) {
+            gfx_setFadeColors(0, 0, 0);
+            g_9b4828 = 48;
+        }
+        break;
+    case 48:
+        g_9b4830 = 1;
+        break;
+    }
+}

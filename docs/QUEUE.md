@@ -2857,7 +2857,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2845 | 0x305df0 | FUN_00305df0 | 1024 | rest | calls8,rodata5 | 0014e3f0 001a3420 00305940 003059e0 003365e0 00336a10 003396 | matched | src/fun_00305df0.c |
 | 2846 | 0x130360 | FUN_00130360 | 1040 | rest | calls6 | side_resetByMode gfx_setFadeColors 00322b60 003236d0 0032389 | matched | src/fun_00130360.c |
 | 2847 | 0x15e5d0 | FUN_0015e5d0 | 1040 | rest | calls3,fpu | 00189e10 side_incCounter 0019f590 | parked | parked after batch 20261115-081500 / batch note: best 69.0%: volatile result globals (g_9b4150..) fixed reloads; remaining: g_sides member address setup order (lui/addiu per field with side*0x248 base, ours folds b28/b29 offsets), sum load order 4164,4158,415c,4160 and bnez-with-sw-delay-slot, playStyle branch field loads |
-| 2848 | 0x171380 | FUN_00171380 | 1040 | rest | calls8 | 0014e340 0014e3f0 00171b30 gfx_setFadeColors 00322b60 003236 | todo |  |
+| 2848 | 0x171380 | FUN_00171380 | 1040 | rest | calls8 | 0014e340 0014e3f0 00171b30 gfx_setFadeColors 00322b60 003236 | todo | retry: interrupted run, never verified |
 | 2849 | 0x19ba00 | FUN_0019ba00 | 1040 | rest | calls7,rodata4 | 00155ca0 00197ff0 0019bf50 0019c060 0019f310 0019f340 pool_f | todo |  |
 | 2850 | 0x3054d0 | FUN_003054d0 | 1040 | rest | calls6,rodata2 | 0014d0e0 task_create 001a3420 003059e0 00330330 00339930 | todo |  |
 | 2851 | 0x333d60 | FUN_00333d60 | 1040 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | todo |  |
