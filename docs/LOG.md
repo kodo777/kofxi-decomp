@@ -524,3 +524,7 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - 2026-11-15: match FUN_00163e80 (0x163E80, 816 B, retry from 99.2%): the `FUN_0017fdd0` test is a one-case `switch (...) { case 0: ...; break; }` falling into the shared 0x5f0-decrement tail (beqzl + `b tail+4`), not if/else/goto.
 - 2026-11-15: match FUN_0015f340 (0x15F340, 912 B): a branch block laid out after the main body is the `else` of `if (!(v & mask)) {body} else {clear}`, not an early goto; halfword byte extraction needs an `unsigned int` temp (`unsigned short` gave `sra` instead of `srl`); the 0x361D00 fallback is a rodata symbol (g_361d00).
 - 2026-11-15: match FUN_00191dd0 (0x191DD0, 960 B): a CW `switch` with sparse cases tests them in REVERSE source order (source ascending 0..0x70 gave tests 0x70..0x10, then `beqz` for 0); `case 2: case 3: default:` shares one body; task_create takes 5 args (trailing `move t0,zero`).
+
+## 2026-11-15: retry tier first each night round
+- overnight.sh runs `batch.sh --tier retry N` before the todo pass in every round (shared N budget). test-batch ALL PASS (new scenario "overnight retry-first").
+- Counts: skip went 4 -> 6 because two agents marked rodata-layout blockers `skip` (0x1983B0 on 11-13, 0x32F4B0 on 11-14, the latter 100% objdiff) instead of `fn.py block`. make status 2425 vs queue 2426: 0x30AFD0 is matched and verified but its K&R definition (`void f(a0, n) int *a0; Node *n;`) is not recognised by the definition regex in progress.py.
