@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.0%: only s-register assignment differs (target f=s1,q=s2,b=s3,d=s4; ours differs); tried local decl orders, int vs ushort temps for compare results */
+/* NON-MATCHING best attempt: best 98.8%: int f=p[0] (no andi at the call) fixed q/f regs; left: b/d swapped (target b=s3,d=s4) and a in v1 instead of v0 with p[0]/p[2] load order; tried decl order f before c (96.4%), d first (92.7%) */
 #include "symbols.h"
 #include "camera.h"
 
@@ -11,7 +11,7 @@ int FUN_001484d0(unsigned short *p, short *q)
     short a = p[3] * 2;
     short b = p[5] * 2;
     unsigned short c = p[2];
-    unsigned short f = p[0];
+    int f = p[0];
     unsigned short d = p[4];
     short x, y;
     int e, g;
