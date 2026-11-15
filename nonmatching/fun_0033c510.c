@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: same size; inner switch(g_1dde8b8) cases 4-8 compare chain has v in a1/8 in a0 (target v in a0, 8 in a1, beql a0,v1 with move a0,v1), final block lui order for g_9e95c0/g_1dde818 swapped. Top-level switch needs cases written ascending (CW emits reversed); inner jump-table switch needs cases 4-8 grouped + default break; tried local v, local t=...->p. Not tried: if-chain+goto for 8/7 case, other temp orderings */
+/* NON-MATCHING best attempt: best 100.0% function match but image differs: 36-byte jump table at 0x404E40 (ends 0x404E64) is followed by g_404e68 (0x404E68, used by other code); --rodata needs 16-aligned END and CW pads each rodata object to 16, so the unit cannot own the table alone. Fixed vs 98.8%: FUN_0033cc90 takes int (cases 4-6 pass v, case 7 passes 7), final stores g_9e95c0=0 before g_1dde818=1. Needs infra: rodatabin piece starting at 0x404E64 (like FUN_00148e90) */
 #include "symbols.h"
 #include "practice.h"
 
@@ -19,7 +19,7 @@ extern void FUN_003302f0(void);
 extern void FUN_00330330(void);
 extern void FUN_0033b4e0(void);
 extern void FUN_00339a40(void);
-extern void FUN_0033cc90(void);
+extern void FUN_0033cc90(int);
 extern void FUN_0033d070(void);
 extern void FUN_0033d9b0(void);
 extern void FUN_003059e0(void *);
@@ -120,11 +120,11 @@ void FUN_0033c510(void)
                 case 4:
                 case 5:
                 case 6:
-                    FUN_0033cc90();
+                    FUN_0033cc90(v);
                     g_1dde818 = 1;
                     break;
                 case 7:
-                    FUN_0033cc90();
+                    FUN_0033cc90(7);
                 case 8: {
                     T33c *t;
                     g_9bd590 = 0;
@@ -138,8 +138,8 @@ void FUN_0033c510(void)
                     t->h2 = 0;
                     t->h4 = -64;
                     t->b1 = 0;
-                    g_1dde818 = 1;
                     g_9e95c0 = 0;
+                    g_1dde818 = 1;
                     break;
                 }
                 }
