@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.4%: only template-in-data address and prologue order of s2/s0 init differ; retrying with --rodata 0x3635d0 0x363630 */
+/* NON-MATCHING best attempt: best 99.2%: needs unit --rodata 0x3635D0 0x363630 and pad declared before tbl; only a lui v1 (g_9b4860) scheduling swap near the 4858/4860 decrement remains; tried -- form, temp t2 (loses dsll32), g_9b4860=g_9b4860-1 */
 #include "symbols.h"
 
 extern int g_9b4828;
@@ -16,13 +16,14 @@ extern int FUN_00171b30(int a, int b);
 /* FUN_00171380 0x171380, 1040 bytes */
 void FUN_00171380(int **a)
 {
+    unsigned short pad = 0;
     int tbl[3][7] = {
         { 1, 0, 2, 3, 4, 5, 0 },
         { 7, 6, 8, 9, 10, 11, 0 },
         { 13, 12, 14, 15, 16, 17, 0 }
     };
-    unsigned short pad = 0;
     int idx;
+    int t2;
     int *p = a[4];
 
     switch (g_settings.b07) {
@@ -64,7 +65,7 @@ void FUN_00171380(int **a)
         }
         if (g_9b4858 < 0) {
             g_9b4858 = 60;
-            g_9b4860--;
+            g_9b4860 = g_9b4860 - 1;
         }
         g_9b4858 = g_9b4858 - 1;
         if (g_9b4860 < 0) {
