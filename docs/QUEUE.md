@@ -2874,7 +2874,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2862 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | matched | src/fun_00305090.c |
 | 2863 | 0x330d40 | FUN_00330d40 | 1088 | rest | calls5 | 001a3210 00302ae0 00302ba0 00302ea0 00330220 | parked | parked after batch 20261115-151022 / batch note: best 96.6%: only register allocation differs (target s0=o,s1=y16,s2=inf,s3=k,s4=x,s5=y,s6=x32; ours permutes them). Tried: volatile Col* for colour args, x32/y16/x256 temps, local decl order, k declared late. |
 | 2864 | 0x34ef00 | FUN_0034ef00 | 1088 | rest | calls9 | 001272d8 00129f70 0014e3f0 001a3420 002099d0 0020fe58 00342a | parked | parked after batch 20261115-151022 / batch note: best 91.9%: volatile cast on g_1dfbe90 helped; remaining diffs: li a0,3 arg ordering for 1a3420 call, a1=0 zero-reg reuse in packed word expr (0x10c word), t0/t1 vs a4/a5 regalloc in the 0x34f1f0 branch, g_9e9500 clamp uses a0 not v1 |
-| 2865 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | todo |  |
+| 2865 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | failed | best 99.3%: only register allocation differs (loop counter a1 vs target a3, temps a2/a0 vs t0/a2); tried i decl order, per-branch vars, register, pointer-walk vs indexed out |
 | 2866 | 0x3046e0 | FUN_003046e0 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3c0 0019f3d0 0019f410 | todo |  |
 | 2867 | 0x3347c0 | FUN_003347c0 | 1104 | rest | calls7,rodata1 | 00203940 002076c0 00302ae0 00302cb0 00302ea0 00330220 00334c | todo |  |
 | 2868 | 0x161040 | FUN_00161040 | 1120 | rest | calls2,fpu | math_fabsf 00161010 | todo |  |
