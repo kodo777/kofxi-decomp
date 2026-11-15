@@ -1,0 +1,123 @@
+/* NON-MATCHING best attempt: best 61.6%: first loop var/e/s landed in s3/s2/s1 instead of s1/s3/s2, frame 0xe0 vs 0xd0 (target keeps mask as 16-byte spill at sp+0xA0 and a j*4 counter spill at sp+0xB0), compare load order differs; tried slot stride fix, compare operand order, separate loop var k, decl reorder */
+#include "symbols.h"
+
+typedef struct Slot1721e0 {
+    unsigned short f0;
+    char pad[0x220 - 2];
+    unsigned short h220, h222;
+    char pad2[0x22C - 0x224];
+    short h22c;
+} Slot1721e0;
+
+typedef struct Ent1721e0 {
+    short v;
+    char pad[0x8C - 2];
+    unsigned char b8c;
+    char pad2[0xDC - 0x8D];
+    int idDC;
+} Ent1721e0;
+
+extern Slot1721e0 D_9B48C0[];
+extern Ent1721e0 *FUN_0018a040(int);
+extern int FUN_00189e10(int);
+extern int FUN_00171ab0(int);
+extern void FUN_00172740(int);
+extern void FUN_00172a10(int);
+
+/* FUN_001721e0 0x1721E0, 1232 bytes */
+void FUN_001721e0(void)
+{
+    signed char slot[8];
+    unsigned int mask;
+    int r;
+    int k;
+    Slot1721e0 *s;
+    Ent1721e0 *e, *o;
+    int i, j;
+
+    for (i = 0; i < 8; i++) slot[i] = -1;
+    mask = (g_9bdb00 | g_9bdb10) & 0xff;
+    k = 0;
+    do {
+        e = FUN_0018a040(k);
+        if (e) {
+            r = FUN_00171ab0(e->idDC);
+            s = &D_9B48C0[r];
+            if (!(s->f0 & 0x10)) {
+                o = FUN_0018a040(FUN_00189e10(k) & 0xff);
+                if (e && o) {
+                    if (o->v < e->v) s->f0 |= 1;
+                    if (e->v < o->v) s->f0 &= 0xfffe;
+                    if (e->v == o->v) {
+                        if (e->b8c & 2) s->f0 &= 0xfffe;
+                        else s->f0 |= 1;
+                    }
+                } else {
+                    s->f0 &= 0xfffe;
+                }
+            }
+            slot[r] = k;
+        }
+        k++;
+    } while (k < 4);
+    for (i = 0; i < 4; i++) {
+        for (j = 0; j < 3; j++) {
+            if (g_sides[i].memberPtr[j]) {
+                r = FUN_00171ab0((j << 4 & 0x30) | (i & 3) | (i * 4 & 0xc) | 0x100);
+                if (slot[r] == -1) {
+                    s = &D_9B48C0[r];
+                    if (!(s->f0 & 0x10)) {
+                        e = FUN_0018a040(i);
+                        o = FUN_0018a040(FUN_00189e10(i) & 0xff);
+                        if (e && o) {
+                            if (e->v > o->v) s->f0 |= 1;
+                            if (e->v < o->v) s->f0 &= 0xfffe;
+                            if (e->v == o->v) {
+                                if (e->b8c & 2) s->f0 &= 0xfffe;
+                                else s->f0 |= 1;
+                            }
+                        } else {
+                            s->f0 &= 0xfffe;
+                        }
+                        slot[r] = i;
+                    }
+                }
+            }
+        }
+    }
+    if (!(g_9e9478 & 0xff000000)) {
+        for (i = 0; i < 8; i++) {
+            D_9B48C0[i].h222++;
+            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
+                D_9B48C0[i].h222 = 0;
+                D_9B48C0[i].h220 = 8;
+            }
+            FUN_00172740(i);
+            if (slot[i] == -1) {
+                slot[i] = i;
+                D_9B48C0[i].f0 &= 0xfffe;
+            }
+            D_9B48C0[i].h22c = 0;
+            if ((mask & (1 << slot[i])) && i < 4) FUN_00172a10(i);
+        }
+    } else {
+        for (i = 0; i < 2; i++) {
+            D_9B48C0[i].h222++;
+            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
+                D_9B48C0[i].h222 = 0;
+                D_9B48C0[i].h220 = 8;
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            FUN_00172740(i);
+            if (slot[i] == -1) {
+                slot[i] = i;
+                D_9B48C0[i].f0 &= 0xfffe;
+            }
+        }
+        for (i = 0; i < 2; i++) {
+            D_9B48C0[i].h22c = 0;
+            FUN_00172a10(i);
+        }
+    }
+}
