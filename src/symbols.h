@@ -101,6 +101,7 @@ extern float          g_1dfbf28;
 extern unsigned char  g_9bdab8[];     /* 0x9BDAB8, per-slot bytes */
 extern unsigned char  g_9bdb00;       /* 0x9BDB00, per-slot bit mask */
 extern unsigned char  g_9bdb08;      /* 0x9BDB08, per-slot pending bits */
+extern unsigned char  g_1d11500;     /* 0x1D11500 */
 extern unsigned char  g_9bdac0[];     /* 0x9BDAC0, per-slot bytes */
 extern unsigned char  g_9bda90[];     /* 0x9BDA90, per-slot bytes */
 void FUN_001a0400(int slot);          /* 0x1A0400 */
