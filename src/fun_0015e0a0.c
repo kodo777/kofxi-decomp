@@ -1,0 +1,151 @@
+#include "symbols.h"
+
+extern unsigned char g_9b4130;
+extern unsigned char g_9b4138;
+extern short g_9b4140;
+extern unsigned char g_9b4148;
+extern int g_9b4150;
+extern int g_9b4154;
+extern int g_9b416c;
+extern unsigned char g_9b4170;
+extern unsigned char g_9b4171;
+extern unsigned char g_9b4172;
+extern unsigned char g_9b4173;
+extern unsigned char g_9b4174;
+extern signed char g_9bd9f8;
+extern unsigned char g_9bdb10;
+extern void FUN_00322b60(void);
+extern int FUN_00323b40(int a, int b);
+extern int FUN_00189e10(int);
+extern void FUN_001a0c70(int);
+extern unsigned short FUN_00171b30(int a, int b);
+extern void FUN_0014e340(void);
+
+/* FUN_0015e0a0 0x15E0A0, 1200 bytes */
+void FUN_0015e0a0(void)
+{
+    unsigned short r;
+
+    switch (g_9b4130) {
+    case 0:
+        side_setReady();
+        FUN_00322b60();
+        if (g_9b4170 == 3) {
+            FUN_00323890(0, 1, 0);
+        } else {
+            FUN_00323890(6, 1, 0);
+        }
+        FUN_00323890(4, 1, 0);
+        FUN_00323890(8, 1, 0);
+        switch (g_9b4148) {
+        case 0:
+            if (g_9b4150 == 1) {
+                FUN_00323890(1, 1, 0);
+            } else {
+                FUN_00323890(5, 1, 0);
+            }
+            break;
+        case 1:
+            FUN_00323890(2, 1, 0);
+            g_9b4171 = 0;
+            if (g_settings.b06 != 0)
+            switch (g_settings.b06) {
+            case 1:
+                if (g_9b416c >= 10) {
+                    FUN_00323890(3, 1, 0);
+                    g_9b4171 = 1;
+                }
+                break;
+            case 2:
+                if (g_9b416c >= 20) {
+                    FUN_00323890(3, 1, 0);
+                    g_9b4171 = 1;
+                }
+                break;
+            case 3:
+                if (g_9b416c >= 30) {
+                    FUN_00323890(3, 1, 0);
+                    g_9b4171 = 1;
+                }
+                break;
+            case 4:
+                if (g_9b416c > 0) {
+                    FUN_00323890(3, 1, 0);
+                    g_9b4171 = 1;
+                }
+                break;
+            }
+            break;
+        case 2:
+            FUN_00323890(5, 1, 0);
+            break;
+        }
+        switch (g_9b4170) {
+        case 3:
+            if (g_9b4174 >= 41) {
+                FUN_00323890(89, 1, 0);
+            } else {
+                FUN_00323890(g_9b4174 + 89, 1, 0);
+            }
+        case 2:
+            if (g_9b4173 >= 41) {
+                FUN_00323890(49, 1, 0);
+            } else {
+                FUN_00323890(g_9b4173 + 49, 1, 0);
+            }
+        case 1:
+            if (g_9b4172 >= 41) {
+                FUN_00323890(9, 1, 0);
+            } else {
+                FUN_00323890(g_9b4172 + 9, 1, 0);
+            }
+            break;
+        }
+        g_9b4130 = 1;
+        return;
+    case 1:
+        if (g_9b4150 == 1) {
+            if (g_9bd9f8 != 7) {
+                if (g_9b4171 == 0) {
+                    FUN_001a0c70(FUN_00189e10(g_9b4154));
+                }
+            } else {
+                side_setReady();
+            }
+        }
+        if (FUN_00323b40(4, 0) != 0) {
+            g_9b4130 = 10;
+        }
+        if (g_9b4140 < 0) {
+            r = 0;
+            if (g_9bdb10 & 1) {
+                r = FUN_00171b30(0, 2);
+            } else if (g_9bdb10 & 2) {
+                r = FUN_00171b30(1, 2);
+            } else if (g_9bdb10 & 4) {
+                r = FUN_00171b30(2, 2);
+            } else if (g_9bdb10 & 8) {
+                r = FUN_00171b30(3, 2);
+            }
+            if (r & 0x1f00) {
+                g_9b4130 = 10;
+            }
+        } else {
+            g_9b4140 = g_9b4140 - 1;
+        }
+        break;
+    case 10:
+        FUN_0014e340();
+        FUN_00323890(7, 1, 0);
+        g_9b4130 = g_9b4130 + 1;
+    case 11:
+        if (FUN_00323b40(7, 0) != 0) {
+            g_9b4130 = 32;
+            return;
+        }
+        break;
+    case 32:
+        g_9b4138 = 1;
+        return;
+    }
+}
