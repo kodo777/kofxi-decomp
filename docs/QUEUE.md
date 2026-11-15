@@ -2866,7 +2866,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2854 | 0x32ee30 | FUN_0032ee30 | 1056 | rest | calls2 | 00102810 0010cee0 | parked | parked after batch 20261115-151022 / batch note: best 56.2%: same GS packet builder as parked 0x32ea10/0x32e360; target holds base in t7 (lui/addiu), literal-pointer base gives per-store lui/a0 base and different reg alloc/order; 1 attempt, stop-loss |
 | 2855 | 0x151cb0 | FUN_00151cb0 | 1072 | rest | calls1,fpu | 0031b310 | matched | src/fun_00151cb0.c |
 | 2856 | 0x196ae0 | FUN_00196ae0 | 1072 | rest | calls1,fpu | math_fabsf | parked | parked after batch 20261115-151022 / batch note: best 94.5%: logic matches; remaining diffs are register allocation (target keeps t/u temps in t0/t1, ours a1/a4) and branch layout of slt (bnezl then-first vs ours beqzl); tried locals t/u/s, early-return, s>d vs d<s, (int) cast on unsigned char byte for signed cvt |
-| 2857 | 0x329960 | FUN_00329960 | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | todo |  |
+| 2857 | 0x329960 | FUN_00329960 | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00329960.c |
 | 2858 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2859 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 slots_resetGlobals 0014e3f0 task_create 00156380 00 | todo |  |
 | 2860 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | todo |  |
