@@ -21,7 +21,8 @@ typedef struct Challenge {
     unsigned int  w20;          /* 0xEF0 */
     unsigned int  w24;          /* 0xEF4 */
     unsigned int  w28;          /* 0xEF8 */
-    unsigned char pad2c[0x30 - 0x2c];
+    unsigned char b2c;          /* 0xEFC sb, = g_3d986b by FUN_00356000 */
+    unsigned char pad2d[0x30 - 0x2d];
     unsigned char b30;          /* 0xF00 = 1 by the lesson steps (was the separate symbol g_1dfbf00) */
     unsigned char pad31;
     unsigned short h32;         /* 0xF02 */

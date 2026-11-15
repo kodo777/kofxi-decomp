@@ -2884,7 +2884,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2872 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | matched | src/fun_00306830.c |
 | 2873 | 0x320900 | FUN_00320900 | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | matched | src/fun_00320900.c |
 | 2874 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | parked | parked after batch 20261115-191500 / batch note: best 93.0%: only arg-setup scheduling differs in FUN_00335bf0/FUN_00302ae0 calls (a1 vs a0/a2 order, s2=x+136 as int; try char*/struct-pointer typing for s2) and jtbl label naming; switch case order must be 8,10,9,11,12 source order; case 0 needs int k=m-8 |
-| 2875 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | todo |  |
+| 2875 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | failed | best 91.4%: FUN_00356000 case 0 scheduling differs (target computes step+1 and ori 0x100 before the b2c/h3a stores; tried split /=, temp for flags, temp for step+1). FUN_003561a0 (second function in range, 0x3561a0) reported MISSING by objdiff, untested; may need its own unit |
 | 2876 | 0x15dc30 | FUN_0015dc30 | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | todo |  |
 | 2877 | 0x34fce0 | FUN_0034fce0 | 1136 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | todo |  |
 | 2878 | 0x165af0 | FUN_00165af0 | 1152 | rest | calls14 | 00165930 00165f70 00166240 001662c0 001662d0 001664f0 00166b | todo |  |
