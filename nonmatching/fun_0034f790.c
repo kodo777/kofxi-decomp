@@ -1,0 +1,110 @@
+/* NON-MATCHING best attempt: best 91.3%: loop matches; tail differs: target loads g_3d4088 before the sel*0x4c multiply and reuses it for the FUN_00129f70/00127120 args, ours loads later (sel in a1 vs a0). Tried: sel init after clearBuf, o+base operand order, volatile store to g_1de4308 (fixed block-2 reload), struct-array indexing (worse) */
+#include "symbols.h"
+
+extern char g_1dedddc0[];
+struct Hdr { int n; int cnt; };
+extern int g_1de4368;
+extern char *g_3d4088;
+extern char g_1dfbdd0[];
+struct E { char pad[0x41]; unsigned char c41; char c42; unsigned char c43; unsigned char c44; char pad2[3]; int w48; };
+extern char D_9e9570[];
+extern char s_9e9550[];
+extern void clearBuf_1de4380(void);
+extern void FUN_0020d6c0(void *, void *);
+extern unsigned char FUN_0034a4e0(void *);
+extern int FUN_0034a460(int, void *);
+extern unsigned char FUN_0034a590(void *);
+extern void FUN_002099d0(void *);
+extern void *FUN_00127120(void *, void *, int);
+extern void FUN_00350250(void);
+extern void FUN_0034fc60(void);
+extern void FUN_00350150(void);
+extern void FUN_0034f710(void);
+
+/* FUN_0034f790 0x34F790, 1232 bytes */
+void FUN_0034f790(void)
+{
+    int i;
+    unsigned short sel;
+    struct Hdr *h = (struct Hdr *)g_1dedddc0;
+    unsigned int t;
+    unsigned char c;
+
+    clearBuf_1de4380();
+    sel = 0xffff;
+    g_1de4368 = h->n / 20;
+    if (g_1dfbe70 < 5 && h->cnt != 0) {
+        for (i = 0; i < h->cnt; i++) {
+#define p ((char *)h + i * 0xd8)
+#define off (i * 0x4c)
+            FUN_0020d6c0(g_3d4088 + off, p + 0xc);
+            FUN_00129f70(g_3d4088 + off + 0x20, p + 0xc);
+            t = *(unsigned int *)(p + 0x98);
+            *(char *)(g_3d4088 + off + 0x40) = *(int *)(p + 0x38);
+            *(char *)(g_3d4088 + off + 0x43) = t >> 16;
+            *(char *)(g_3d4088 + off + 0x44) = t;
+            *(int *)(g_3d4088 + off + 0x48) = *(int *)(p + 8);
+            *(char *)(g_3d4088 + off + 0x42) = FUN_0034a4e0(g_3d4088 + off);
+            c = t >> 8;
+            if (c != 0)
+                *(char *)(g_3d4088 + off + 0x41) = c;
+            if (g_1dfbea9 == 1 || g_1dfbea8 == *(unsigned char *)(g_3d4088 + off + 0x44)
+                || (g_1dfbea9 == 2 && *(unsigned char *)(g_3d4088 + off + 0x41) == 1)) {
+                if (*(unsigned char *)(g_3d4088 + off + 0x40) == 1 && FUN_0034a460(g_1dfbe70, g_3d4088 + off) == 0) {
+                    if (g_1dfbea9 != 0) {
+                        unsigned int r = FUN_0034a590(g_3d4088 + off);
+                        if (!(r & 1)) {
+                            sel = i;
+                            if (g_1dfbeab == 0)
+                                break;
+                            if (!(r & 2))
+                                sel = 0xffff;
+                        }
+                    } else {
+                        sel = i;
+                    }
+                }
+            }
+#undef p
+#undef off
+        }
+    }
+    if (sel != 0xffff) {
+        int o = sel * 0x4c;
+        char *q;
+        *(volatile unsigned char *)&g_1de4308 = *(unsigned char *)(o + g_3d4088 + 0x44);
+        if (g_1dfbea9 == 2 && *(unsigned char *)(o + g_3d4088 + 0x41) == 1)
+            g_1de4308 = g_1dfbea8;
+        q = o + g_3d4088;
+        g_3d40b0 = *(int *)(q + 0x48);
+        g_9e9500 = *(unsigned char *)(q + 0x43);
+        if (g_9e9500 <= 0)
+            g_9e9500 = 1;
+        if (g_1dedd90 != 0 && g_9e9500 >= 100)
+            g_9e9500 = 99;
+        FUN_00129f70(D_9e9570, g_3d4088 + o + 0x20);
+        FUN_00127120(g_1dfbdd0 + (g_1dfbe70 << 5), g_3d4088 + o, 0x20);
+        g_1dfbe70++;
+        FUN_002099d0(FUN_00350250);
+    } else if (g_1de4370 == g_1de4368) {
+        if (g_1dfbeab == 2) {
+            g_1de4370 = 0;
+            FUN_002099d0(FUN_0034fc60);
+        } else {
+            int sp[0xdf];
+            unsigned char v = g_1dedd90 == 0 ? g_9e94f0 : g_9e94f8;
+            FUN_001272d8(sp, 0, 0x37c);
+            sp[1] = 0;
+            sp[0] = 1;
+            g_1de4308 = g_1dfbea8;
+            sp[2] = 0;
+            sp[0x4c] = (((g_1dfbeaa << 8) + v) << 8 | g_1dfbea9) << 8 | g_1dfbea8;
+            FUN_00129f70((char *)sp + 0x50, s_9e9550);
+            FUN_0020fe58(g_1ddeab8, 0x1110, sp, 0x37c);
+            FUN_00347260(FUN_00350150);
+        }
+    } else {
+        g_1de4370++;
+        FUN_002099d0(FUN_0034f710);
+    }
+}
