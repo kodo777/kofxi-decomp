@@ -2881,7 +2881,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2869 | 0x17f2d0 | FUN_0017f2d0 | 1120 | rest | calls3,fpu | math_fabsf 00183ad0 gfx_setFadeColors | parked | parked after batch 20261115-191500 / batch note: best 92.4%: i init not hoisted to top (s5 move placed after blez), a0 lw ordering in loop head, t1 temp regs (a5 vs t1) in 2nd loop, 3rd loop a0/a1 swap and g_9b4080 base ordering, fade chain bnezl vs beqzl order. Tried decl order permutations, Ob struct, field-wise copy, switch vs if chain, unsigned short f in Ent9bb860 (kept) |
 | 2870 | 0x180740 | FUN_00180740 | 1120 | rest | calls12 | 0014e3f0 0015c870 0015f070 00171ab0 00171b30 001802a0 001806 | matched | src/fun_00180740.c |
 | 2871 | 0x208770 | FUN_00208770 | 1120 | rest | calls11 | 0014e3f0 00156380 00203ea0 002041a0 002041d0 00205210 002057 | matched | src/fun_00208770.c |
-| 2872 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | todo |  |
+| 2872 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | matched | src/fun_00306830.c |
 | 2873 | 0x320900 | FUN_00320900 | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | todo |  |
 | 2874 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | todo |  |
 | 2875 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | todo |  |
