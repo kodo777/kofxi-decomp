@@ -171,6 +171,30 @@ echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal n
 u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 
+# overnight.sh: each round runs the retry tier first, then the rest of N on the todo rows (one retry row kept, the others parked for the test)
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
+read -r RROW TROW < <(python3 -I - <<'PY'
+L = open('docs/QUEUE.md').read().split('\n'); keep = None; todo = None
+for i, l in enumerate(L):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit():
+        if c[8] == 'retry':
+            if keep is None: keep = c[2]
+            else: L[i] = l.replace('| retry |', '| parked |', 1)
+        elif c[8] == 'todo' and todo is None: todo = c[2]
+open('docs/QUEUE.md', 'w').write('\n'.join(L)); print(keep, todo)
+PY
+)
+if [ -z "$TROW" ]; then bad "retry-first setup: need a retry row and a todo row in the queue"; else
+git commit -qam "test: one retry row" ; printf 'none\nnone\n' > "$BASE/actions"; echo "scenario overnight retry-first (retry $RROW, then todo $TROW, N=2)"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
+echo "$out" | grep -E '^\[[0-9]+/[0-9]+\]|round:|exited|stopping' | sed 's/^/    | /' | head -8
+[ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
+items=$(echo "$out" | grep -o '^\[[0-9]*/[0-9]*\] 0x[0-9a-f]*' | tr '\n' ' ')
+[ "$items" = "[1/2] $RROW [1/1] $TROW " ] && ok "retry row first, then todo with the rest of N" || bad "items run: '$items', expected '[1/2] $RROW [1/1] $TROW'"
+echo "$out" | grep -q 'batch.sh --tier retry exited 0' && ok "retry pass ran as its own batch" || bad "no '--tier retry exited 0' line"
+fi
+
 # overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
 cat > "$BASE/bin/fakeworker" <<'EOF'

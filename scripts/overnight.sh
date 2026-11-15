@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Unattended nightly driver: scripts/overnight.sh [N] (default 150)
-# Loops `scripts/batch.sh N`. On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
+# Loops `scripts/batch.sh N`; each round first runs `batch.sh --tier retry N` when retry rows exist, then `batch.sh <rest of N>`. On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
 # the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results). Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
 # Limits: MAX_RUNTIME seconds (default 36000 = 10 h) and MAX_RESTARTS (default 6). Log: logs/overnight-<stamp>.log.
@@ -44,10 +44,21 @@ PY
 
 export KOFXI_NIGHTLY=1   # batch.sh starts the permuter worker only under this driver
 log "overnight $STAMP: batch.sh $N, max runtime ${MAX_RUNTIME}s, max restarts $MAX_RESTARTS"
+run_batch() {   # run_batch ARGS... : one batch.sh, background + wait so the signal trap runs at once; sets code
+  ( set -o pipefail; scripts/batch.sh "$@" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; code=$?
+}
+# items the newest batch summary started ([i/N] lines)
+items_run() { grep -c '^\[[0-9]*/[0-9]*\] 0x' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0; }
 while :; do
-  ( set -o pipefail; scripts/batch.sh "$N" 2>&1 | tee -a "$OLOG" ) &   # background + wait, so the signal trap runs at once
-  bpid=$!; wait "$bpid"; code=$?
-  log "batch.sh exited $code"
+  # each round (the first start and every restart after a usage limit): retry-tier rows first (Opus first), then the rest of the queue
+  # (todo, then any retry rows added meanwhile); the two passes share the N budget.
+  left=$N; code=0
+  if [ "$(python3 -I scripts/fn.py peek --tier retry)" != none ]; then
+    log "round: retry tier first ($(python3 -I scripts/progress.py --ro 2>/dev/null | grep -o '[0-9]* retry' | head -1))"
+    run_batch --tier retry "$N"; log "batch.sh --tier retry exited $code"
+    [ "$code" -eq 0 ] && left=$((N - $(items_run)))
+  fi
+  if [ "$code" -eq 0 ] && [ "$left" -gt 0 ]; then run_batch "$left"; log "batch.sh exited $code"; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
   ilog=$(ls -t logs/2*-0x*.txt 2>/dev/null | head -1)
