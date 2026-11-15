@@ -1,9 +1,9 @@
-/* NON-MATCHING best attempt: best 98.5%: only lui/addiu a0 (FUN_003347c0) vs addiu t0 (n-2)*32+160 scheduling in case 2..8 of the g_1dde7c8 switch differs; tried local n=g_1dde7c8 (fixed a2/a3 reg), temp for y (reverts reg), <<5 form, stmt order of g_1dde818++/g_1dde810=0 (fixed) */
+/* NON-MATCHING best attempt: best 98.5%: only lui/addiu a0 (FUN_003347c0) vs addiu t0 (n-2)*32+160 scheduling in case 2..8 differs; tried local n, temp for y, <<5 form, stmt order (fixed), callee prototypes (int,char,char,short,short,int) = 98.4% (lui a0 placed right but extra short sext on a4), (int,int,char,int,int,int) and (int,char,char,short,int,int) = 98.5% unchanged */
 #include "symbols.h"
 #include "menuctx.h"
 
 extern void FUN_0032fcd0(void);
-extern void FUN_0032ff70(int, int, int, int, int, int);
+extern void FUN_0032ff70(int, char, char, short, int, int);
 extern void FUN_00330010(int, int, int, int, int, int);
 extern void FUN_003347c0();
 extern void FUN_00334e00();
@@ -62,7 +62,7 @@ void FUN_003342d0(void)
             case 6:
             case 7:
             case 8:
-                FUN_0032ff70((int)FUN_003347c0, 0, (signed char)n, -352, ((n - 2) << 5) + 160, 200);
+                FUN_0032ff70((int)FUN_003347c0, 0, n, -352, ((n - 2) << 5) + 160, 200);
                 g_1dde7c8++;
                 break;
             case 9:
