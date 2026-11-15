@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.2%: only case 2 differs; target fills bne delay slot with the sw of g_1dde808 (bne a0,a1; sw) where ours emits bnel with duplicated dsll32; tried int r local, chained assignment. Layout: switch cases ordered 100,0,1,2,3,4,5 in source, task_create(fn,str,0,0,0), g818++ before call, callbacks as FUN_ fn ptrs. unit also needs calib row 0x335d70 FUN_00335d70, --rodata 0x4049b0 0x4049d0 */
+/* NON-MATCHING best attempt: best 98.2%: only case 2 differs: target loads 2 into a1 (lui v1 still live) and fills bne delay slot with sw g_1dde808; ours sw first, li v1,2, bnel+dup dsll32. Tried (retry): int r chained assign, signed char return + assign/compare global, 2==(g=f()) reversed compare, single-case switch (98.5% objdiff but extra b/nop, worse). Next: permuter or register-alloc levers on the 2 temp */
 #include "symbols.h"
 
 typedef struct { int a, b, c; } E12;
@@ -10,7 +10,7 @@ extern void FUN_0032fcd0(void);
 extern void FUN_0032ff70(void *, int, int, int, int, int);
 extern void FUN_00330010(void *, int, int, int, int, int);
 extern short FUN_001a3420(int, int, int);
-extern int FUN_00336520(int, int);
+extern signed char FUN_00336520(int, int);
 extern int FUN_003367c0(int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_003361d0();
@@ -71,9 +71,8 @@ void FUN_00335d70(void)
         break;
     case 2: {
         short pad = FUN_001a3420(2, 0, 0);
-        int r;
-        g_1dde808 = r = (signed char)FUN_00336520(*(signed char *)&g_1dde808, 4);
-        if (r == 2) {
+        g_1dde808 = FUN_00336520(*(signed char *)&g_1dde808, 4);
+        if (g_1dde808 == 2) {
             g_9cb288 = FUN_003367c0(g_9cb288);
         }
         if (pad & 0x2000) {
