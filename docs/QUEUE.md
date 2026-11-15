@@ -2867,7 +2867,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2855 | 0x151cb0 | FUN_00151cb0 | 1072 | rest | calls1,fpu | 0031b310 | matched | src/fun_00151cb0.c |
 | 2856 | 0x196ae0 | FUN_00196ae0 | 1072 | rest | calls1,fpu | math_fabsf | parked | parked after batch 20261115-151022 / batch note: best 94.5%: logic matches; remaining diffs are register allocation (target keeps t/u temps in t0/t1, ours a1/a4) and branch layout of slt (bnezl then-first vs ours beqzl); tried locals t/u/s, early-return, s>d vs d<s, (int) cast on unsigned char byte for signed cvt |
 | 2857 | 0x329960 | FUN_00329960 | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00329960.c |
-| 2858 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2858 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | failed | best 66.5%: 12-arg GIF packet writer; struct-typed extern base (struct S510 g_1dde510 via char *b) keeps base in a reg, but CW hoists p1/p3*16+0x7000 early and avoids s0/frame 32; original keeps t-regs busy and spills conv via s0. Tried char*, register, (char*)0x1dde510 (folds base), if/else conv |
 | 2859 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 slots_resetGlobals 0014e3f0 task_create 00156380 00 | todo |  |
 | 2860 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | todo |  |
 | 2861 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | todo | #include "divcheck.h" (pragma divbyzerocheck on gives the target bnez/div/break 7); |
