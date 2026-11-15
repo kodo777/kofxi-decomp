@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.5%: only order of sw g_9bd4d8=0 vs sb g_9bd4f8=1 before final jal FUN_00155ca0 differs (cases 0x41/0x51); tried b8/4f8/4d8 orderings, local temp for g_9bd4d8 */
+/* NON-MATCHING best attempt: best 98.5%: sb g_9bd4f8=1 vs sw g_9bd4d8=0 order before jal FUN_00155ca0 (cases 0x41/0x51); retry tried float f0 + 1-arg call (worse), 4f8 before 4d8 after iC, 4f8 first in block (both put lui 4d8 late, worse); call args (arg,0x40800000,t,1) needed for regalloc */
 #include "symbols.h"
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
