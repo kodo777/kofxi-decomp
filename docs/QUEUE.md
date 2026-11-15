@@ -2883,7 +2883,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2871 | 0x208770 | FUN_00208770 | 1120 | rest | calls11 | 0014e3f0 00156380 00203ea0 002041a0 002041d0 00205210 002057 | matched | src/fun_00208770.c |
 | 2872 | 0x306830 | FUN_00306830 | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | matched | src/fun_00306830.c |
 | 2873 | 0x320900 | FUN_00320900 | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | matched | src/fun_00320900.c |
-| 2874 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | todo |  |
+| 2874 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | failed | best 93.0%: only arg-setup scheduling differs in FUN_00335bf0/FUN_00302ae0 calls (a1 vs a0/a2 order, s2=x+136 as int; try char*/struct-pointer typing for s2) and jtbl label naming; switch case order must be 8,10,9,11,12 source order; case 0 needs int k=m-8 |
 | 2875 | 0x356000 | FUN_00356000 | 1120 | rest | calls1,fpu,rodata1 | 003114d0 | todo |  |
 | 2876 | 0x15dc30 | FUN_0015dc30 | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | todo |  |
 | 2877 | 0x34fce0 | FUN_0034fce0 | 1136 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | todo |  |
