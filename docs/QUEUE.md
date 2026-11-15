@@ -2871,7 +2871,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2859 | 0x333930 | FUN_00333930 | 1072 | rest | calls14,rodata2 | 0014caf0 slots_resetGlobals 0014e3f0 task_create 00156380 00 | parked | parked after batch 20261115-151022 / batch note: best 98.3%: only case 1-5 of the g_7c8 jump-table switch differs: target computes addiu t0,v0,0x90 (arg5) before move a1/li a3, ours places it after. Tried local y, local n, param types int. Found: outer switch cases in order 0..3, a1 arg=1 in cases 0/7 and 2 in 336 7c0 cases 0/1 (CSE'd consts), unprototyped FUN_003367c0, lb via signed char casts |
 | 2860 | 0x152350 | FUN_00152350 | 1088 | rest | calls8,fpu | 00150e70 00150ee0 00152790 00153150 001531f0 00160790 0019f4 | matched | src/fun_00152350.c |
 | 2861 | 0x15d110 | FUN_0015d110 | 1088 | rest | calls2,fpu,rodata1 | task_create 0015ca40 | matched | src/fun_0015d110.c |
-| 2862 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | todo |  |
+| 2862 | 0x305090 | FUN_00305090 | 1088 | rest | calls2 | 0018da90 001a0560 | matched | src/fun_00305090.c |
 | 2863 | 0x330d40 | FUN_00330d40 | 1088 | rest | calls5 | 001a3210 00302ae0 00302ba0 00302ea0 00330220 | todo |  |
 | 2864 | 0x34ef00 | FUN_0034ef00 | 1088 | rest | calls9 | 001272d8 00129f70 0014e3f0 001a3420 002099d0 0020fe58 00342a | todo |  |
 | 2865 | 0x304290 | FUN_00304290 | 1104 | rest | calls5,fpu | fptodp 0019f3b0 0019f3d0 0019f440 0019f460 | todo |  |
