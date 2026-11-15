@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 90.2%: case 0 schedule differs (target stores ((volatile short *)&g_challenge.perSide[0])[] then reloads g_challenge.step for ++ with sb in b delay slot; ours hoists ++ above). Tried switch/if-chain, case order, volatile g_challenge.step/((volatile short *)&g_challenge.perSide[0]), return vs break, > 37 vs >= 38 */
 #include "symbols.h"
 #include "challenge.h"
 #include "scene.h"

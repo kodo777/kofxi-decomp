@@ -2536,7 +2536,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2524 | 0x34f3d0 | FUN_0034f3d0 | 400 | rest | calls4 | 002099d0 0020d6c0 clearBuf_1de4380 0034a4e0 | matched | src/fun_0034f3d0.c |
 | 2525 | 0x354ba0 | FUN_00354ba0 | 400 | rest | calls1 | 00354160 | matched | src/fun_00354ba0.c |
 | 2526 | 0x356460 | FUN_00356460 | 400 | rest | calls1 | 003114d0 | parked | parked after batch 20261111-225500 / batch note: best ~85%: case 0 scheduling differs (target reloads g_1dfbed2 after the sh stores and puts the sb in the delay slot of the shared return-0 branch; ours hoists the increment); case 1 tail uses beqzl instead of beqz+nop. Tried switch with return/break/default, volatile g_1dfbed2, local for g_9e9720, if/else chain (worse, block order) |
-| 2527 | 0x3568c0 | FUN_003568c0 | 400 | rest | calls1 | 003114d0 | parked | parked after batch 20261111-225500 / batch note: best 90.2%: case 0 schedule differs (target stores g_1dfbf0c[] then reloads g_1dfbed2 for ++ with sb in b delay slot; ours hoists ++ above). Tried switch/if-chain, case order, volatile g_1dfbed2/g_1dfbf0c, return vs break, > 37 vs >= 38 |
+| 2527 | 0x3568c0 | FUN_003568c0 | 400 | rest | calls1 | 003114d0 | matched | src/fun_003568c0.c |
 | 2528 | 0x140750 | FUN_00140750 | 416 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_00140750.c |
 | 2529 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 0015ee10 0015eef0 0015ef80 001614a0 00161a | matched | src/fun_00144c70.c |
 | 2530 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159790.c |
