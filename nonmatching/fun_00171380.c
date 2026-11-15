@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.2%: needs unit --rodata 0x3635D0 0x363630 and pad declared before tbl; only a lui v1 (g_9b4860) scheduling swap near the 4858/4860 decrement remains; tried -- form, temp t2 (loses dsll32), g_9b4860=g_9b4860-1 */
+/* NON-MATCHING best attempt: best 99.2%: needs unit --rodata 0x3635D0 0x363630 and pad declared before tbl; only a lui v1 (g_9b4860) scheduling swap in the g_9b4858<0 block remains (target: lui v1;li a1,60;lw a0;lui v1;addiu;sw). tried -- form, temp t2 (loses dsll32), g_9b4860=g_9b4860-1, +=-1, swapping 4860/4858 statement order (worse, 3 diffs); candidate for permuter */
 #include "symbols.h"
 
 extern int g_9b4828;
@@ -65,7 +65,7 @@ void FUN_00171380(int **a)
         }
         if (g_9b4858 < 0) {
             g_9b4858 = 60;
-            g_9b4860 = g_9b4860 - 1;
+            g_9b4860 += -1;
         }
         g_9b4858 = g_9b4858 - 1;
         if (g_9b4860 < 0) {
