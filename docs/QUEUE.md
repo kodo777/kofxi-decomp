@@ -2862,7 +2862,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2850 | 0x3054d0 | FUN_003054d0 | 1040 | rest | calls6,rodata2 | 0014d0e0 task_create 001a3420 003059e0 00330330 00339930 | matched | src/fun_003054d0.c |
 | 2851 | 0x333d60 | FUN_00333d60 | 1040 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | matched | src/fun_00333d60.c |
 | 2852 | 0x137ba0 | FUN_00137ba0 | 1056 | rest | calls2 | 00323890 00323980 | matched | src/fun_00137ba0.c |
-| 2853 | 0x32ea10 | FUN_0032ea10 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
+| 2853 | 0x32ea10 | FUN_0032ea10 | 1056 | rest | calls2 | 00102810 0010cee0 | failed | best 58.7%: 12-arg GS packet builder like parked 0x32e360 (args 8-11 on stack); extern char g_1dde510[] base gives per-store lui instead of target's t7 lui/addiu base, so reg alloc/store order and size (1096 vs 1056) differ; 1 attempt, same blockers as 0x32e360 |
 | 2854 | 0x32ee30 | FUN_0032ee30 | 1056 | rest | calls2 | 00102810 0010cee0 | todo |  |
 | 2855 | 0x151cb0 | FUN_00151cb0 | 1072 | rest | calls1,fpu | 0031b310 | todo |  |
 | 2856 | 0x196ae0 | FUN_00196ae0 | 1072 | rest | calls1,fpu | math_fabsf | todo |  |
