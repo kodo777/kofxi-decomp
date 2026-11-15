@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.7%: only loop-1 register swap left (target q=a2,i=a3; ours q=a3,i=a2; temps shift) plus jump table rodata not owned (unit started without --rodata 0x3DE760). Found: cases 1,3 of the 6-case switch fall through (no break), q pointer walks volatile g_363ca0, s1 is int, if(!(s1&0x8000)){..}else{small}. Tried decl order of q/i. */
+/* NON-MATCHING best attempt: best 99.5%: only loop-1 register swap left (target q=a2,i=a3; ours q=a3,i=a2). Now owns jump table (--rodata 0x3de760 0x3de780). Fixed: s0 int (srav), loops 2/3 as plain g_363ca0[i-4]/[i+5] indexing with i reused in loop 3 (j removed) -> match. Loop 1 as g_363ca0[i] indexing is worse (extra base copy); q pointer kept. Untried: loop-1 q as non-volatile/other pointer shapes, while-loop, do-while */
 #include "symbols.h"
 
 extern volatile int g_363ca0[];
@@ -39,8 +39,8 @@ void FUN_00182330(S182330 *p, int arg)
 {
     int n3 = 0, n2 = 0;
     int s1;
-    unsigned s0;
-    int i, j;
+    int s0;
+    int i;
     volatile int *q;
 
     s1 = (unsigned short)(*p->pc++ | (p->f538 & 0x4000));
@@ -98,28 +98,28 @@ void FUN_00182330(S182330 *p, int arg)
             }
         }
 
-        for (i = 10, q = g_363ca0 + 10; i < 13; i++, q++) {
+        for (i = 10; i < 13; i++) {
             if ((s1 >> i) & 1) {
                 switch (i - 10) {
                 case 0:
-                    p->l3[n3++] = q[-4]; p->n3 = n3; p->f530 &= ~0x20000;
+                    p->l3[n3++] = g_363ca0[i - 4]; p->n3 = n3; p->f530 &= ~0x20000;
                     break;
                 case 1:
-                    p->l3[n3++] = q[-4]; p->n3 = n3; p->f530 &= ~0x20000;
+                    p->l3[n3++] = g_363ca0[i - 4]; p->n3 = n3; p->f530 &= ~0x20000;
                     break;
                 case 2:
-                    p->l2[n2++] = q[-4]; p->n2 = n2; p->f530 |= 0x20000;
+                    p->l2[n2++] = g_363ca0[i - 4]; p->n2 = n2; p->f530 |= 0x20000;
                     break;
                 }
             }
         }
 
-        for (j = 4, q = g_363ca0 + 4; j < 12; j++, q++) {
-            if ((s0 >> j) & 1) {
-                if (j % 2) {
-                    p->l2[n2++] = q[5]; p->n2 = n2; p->f530 |= 0x20000;
+        for (i = 4; i < 12; i++) {
+            if ((s0 >> i) & 1) {
+                if (i % 2) {
+                    p->l2[n2++] = g_363ca0[i + 5]; p->n2 = n2; p->f530 |= 0x20000;
                 } else {
-                    p->l3[n3++] = q[5]; p->n3 = n3; p->f530 &= ~0x20000;
+                    p->l3[n3++] = g_363ca0[i + 5]; p->n3 = n3; p->f530 &= ~0x20000;
                 }
             }
         }
