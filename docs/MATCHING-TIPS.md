@@ -208,3 +208,5 @@ Write `((((a1 & 0xff) - 15) & 0xff) > 13)` (int param, `>` not `>=`); `>= 14`/`<
 - **The struct sizes go into calib/symbols.tsv's 4th column** (struct_ranges.py), so splat writes references as `g_x + off`. Two padding offsets became members: CameraState `s40` (0x9BDB40), Challenge `b30` (0x1DFBF00).
 
 - **Register choice follows reverse declaration order** (last-declared local gets s0). With several loops sharing locals, use one block per loop and declare/initialise the locals in the order the target needs (FUN_00349680: loop 1 `i,p,y2,y`, loop 2 `p,off,y2,y,i`, initialised `i` first).
+
+- **Double `andi 0xff` (one in the case arm, one at the call) on an unsigned char switch result:** write both masks, `id = (k + 26) & 0xff;` in the arms and `f(id & 0xff, ...)` at the call (unsigned char `id`; `default: id = 26` stays `daddiu`). Plain `id = k + 26; f(id)` dropped the call-site andi (FUN_00158480 went from 97.2% to 99.7%; FUN_00159c50 uses the same shape).
