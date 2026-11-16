@@ -10,7 +10,7 @@ SUBALIGN(16) forced every object to 16 and made ranges like a 24-byte jump table
 gas also pads a section's size to its alignment, so a data piece's sh_size is trimmed to its real extent (zero padding only).
 The section headers are patched in place (sh_addralign / sh_size), and only when the value changes. The bss segment is top-level with its own
 SUBALIGN(16) and is left alone.
-Usage: python3 -I scripts/align_pieces.py OBJ.o ...    (exit 2 on a data piece it cannot place)"""
+Usage: python3 -I scripts/align_pieces.py OBJ.o ...    (exit 2 if a data piece's excess size is not zero padding)"""
 import os, re, struct, sys
 OFF = 0xFFF00
 starts = {}; order = []
@@ -40,7 +40,7 @@ for o in sys.argv[1:]:
         piece = os.path.basename(o).split('.')[0]          # rodata7.s.o -> rodata7, data3.data.s.o -> data3
         if piece == 'bss': continue
         v = starts.get(piece)
-        if v is None: print('align_pieces.py: %s: no splat.yaml subsegment named %s' % (o, piece), file=sys.stderr); sys.exit(2)
+        if v is None: continue           # a stale piece from an earlier layout (asm/data/ is not cleaned); not in the linker script
         sec = '.rodata' if piece.startswith('rodata') else '.data' if piece.startswith('data') else None
         if sec is None: print('align_pieces.py: %s: cannot tell the section of %s' % (o, piece), file=sys.stderr); sys.exit(2)
         want[sec] = min(16, v & -v)
