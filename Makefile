@@ -29,9 +29,10 @@ OBJS    := $(ASMOBJS) $(COBJS) $(BINOBJS)
 
 all: build/slps.bin
 
-build/asm/%.s.o: asm/%.s
+build/asm/%.s.o: asm/%.s scripts/align_pieces.py
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
+	@case $@ in build/asm/data/*) python3 -I scripts/align_pieces.py $@;; esac   # alignment from the piece's start (no SUBALIGN on .main)
 
 build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh
 	@mkdir -p $(dir $@)

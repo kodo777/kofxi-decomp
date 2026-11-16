@@ -33,6 +33,8 @@ segments:
     type: code
     start: 0x100
     vram: 0x100000
+    # no SUBALIGN: input sections keep their own alignment (CW's 8-aligned small objects); raw data pieces get theirs from scripts/align_pieces.py
+    subalign: null
     subsegments:
 @@SUBSEGMENTS@@
   - name: tail
