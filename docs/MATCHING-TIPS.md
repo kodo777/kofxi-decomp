@@ -229,3 +229,4 @@ A jump table, constant or local-array template that the original packs right bef
 - **The target is unrolled where ours stays rolled: unroll by hand** with the target's factor (0x12E9C0: `do { p[0] = ..; ... ; i += 8; } while (...)` matched its first loop).
 - Inline asm is not a scheduling lever in CW 3.0.1 (tested on 0x31EA90): `asm { }` instructions are scheduled and even folded with the surrounding code, an empty block is no barrier, `#pragma optimizewithasm off` changed nothing.
 
+- **`slti at,v0,K; bnez at` (compare in `at`) vs ours `slti v0,v0,K; bnez v0`: write the comparison as `x > K-1` instead of `x >= K`** (short global, inside an `&&` chain). And a nested `if (a) { if (b) {...} } return 0;` gives the threaded `beqzl end; move v0,zero` on the outer test while `if (!a) return 0;` gives `bnez; nop; b end` (FUN_003543f0, 98.2% -> 100%).
