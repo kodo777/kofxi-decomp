@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 100.0% objdiff but make verify DIFFERENT: jump table is 24 bytes at 0x403EB0 and the 8 bytes 0x403EC8-0x403ECF (head of string g_403ec8, used by FUN_00321490) are inside the 16-aligned rodata range; C defining g_403ec8 (char[8]/int[2], after the function) lands at 0x403ED0 (16-aligned), so the symbol and bytes are off. Tried range 0x403ec0 (overflows into string), 0x403ed0 + const array. Code itself matches (unsigned short id = p[1] after the 0xFF fixup). */
 #include "symbols.h"
 
 extern int FUN_0018e810(int);
@@ -41,5 +40,3 @@ int FUN_003212a0(unsigned char *p, int a1)
     return 0;
 }
 
-/* head of the string at 0x403EC8, inside the 16-aligned rodata range; after the function so the jump table comes first */
-const int g_403ec8[2] = { 0x5C4C4150, 0x2E434645 };
