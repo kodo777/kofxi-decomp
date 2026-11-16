@@ -871,3 +871,15 @@ extern short g_9bda80;     /* 0x9BDA80 */
 extern short g_9bda82;     /* 0x9BDA82 */
 extern short FUN_00151af0(int, int);
 extern void FUN_0016a750(float *, float *, int *, float *);
+extern char g_1d31f80[], g_1d31fc0[];
+extern float g_3c06d0[], g_3c0700[];
+extern float g_3c06e0, g_3c06f0, g_3c06f4;
+extern volatile float g_3c06e4;
+extern char g_1d32000[], g_1d32040[], g_1d32080[];
+extern void FUN_00104320(void *, float, float, float, float, float, float, float, float, float);
+extern void FUN_00104148(void *, void *, void *, void *);
+extern void FUN_001039e0(float, void *, void *);
+extern void FUN_00103d90(float, void *, void *);
+extern void FUN_00103f78(float, void *, void *);
+extern void FUN_00103e80(float, void *, void *);
+extern void FUN_0030b940(char *, char *);
