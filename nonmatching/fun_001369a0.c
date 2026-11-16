@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.4%: same size (1808); only the loop s-reg assignment differs (target s0=n s1=off s2=i3 s3=sides s4=j s5=i s6=q; ours i3/q/i/j shifted down by one). Tried: decl order permutations, explicit Side *sd, byte-offset vars, n=(sd->b05) in loop cond; tabs: local int arrays (rodata 0x35d9a0-0x35dac8), lb via signed char cast */
+/* NON-MATCHING best attempt: best 97.9%: same size; tail fixed (g_415c08[d->b0]=t before the byte stores, g_sides b01 stores before g_4158c0=0x20) and i3+(n-1) grouping; only loop s-reg assignment differs: i*3 induction (strength-reduced or explicit i3) gets s6, target s2 (target s0=n s1=off s2=i3 s3=sd s4=j s5=i s6=q; ours sd/j/i/q one lower). Tried before: decl order, explicit Side *sd, byte-offset vars, local int tabs, n in loop cond. Next: permuter, or q/i3 as index into 2D tab arrays */
 #include "symbols.h"
 
 typedef struct TData {
@@ -61,7 +61,7 @@ void FUN_001369a0(void)
     int *q;
     int i, j;
     Side *sd;
-    int i3, off, n;
+    int off, n;
     TaskX *t;
     TData *d;
     T3 *e;
@@ -113,7 +113,7 @@ void FUN_001369a0(void)
             d->h6 = 0;
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
-            for (i = 0, sd = g_sides, i3 = 0, q = tabE; i < 2; i++, i3 += 3, q += 9, sd++) {
+            for (i = 0, sd = g_sides, q = tabE; i < 2; i++, q += 9, sd++) {
                 for (j = 0, off = 0; j < (n = sd->b05); j++, off += 4) {
                     t = task_create(FUN_001380f0, s_3dc650, 13, 0xb4, 0);
                     e = (T3 *)t->data;
@@ -123,8 +123,8 @@ void FUN_001369a0(void)
                     e->m1 = -1;
                     e->m2 = -1;
                     e->v = *(int *)((char *)q + sd->b05 * 12 + off - 12);
-                    e->h28 = *(int *)((char *)tabC + ((i3 + n - 1) * 12 + off));
-                    e->h2a = *(int *)((char *)tabB + ((i3 + n - 1) * 12 + off));
+                    e->h28 = *(int *)((char *)tabC + ((i * 3 + (n - 1)) * 12 + off));
+                    e->h2a = *(int *)((char *)tabB + ((i * 3 + (n - 1)) * 12 + off));
                     e->w2c = 0x3f99999a;
                     e->w1c = 0xff;
                     e->w20 = -1;
@@ -166,10 +166,10 @@ void FUN_001369a0(void)
             d->h4 = 0x156;
             d->h6 = 0x199;
             d->w8 = 0x41700000;
-            g_4158c0 = 0x20;
+            g_415c08[d->b0] = t;
             g_sides[0].b01 = 0xff;
             g_sides[1].b01 = 0xff;
-            g_415c08[d->b0] = t;
+            g_4158c0 = 0x20;
         case 32:
             g_4158b8 = 1;
         }
