@@ -12,12 +12,19 @@
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
   park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
   block ADDR "reason"       marks a row `blocked` (tooling/data layout, not source shape; never picked; listed separately by make status)
-  retry ADDR                failed, blocked or parked row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
+  retry ADDR                failed, blocked, parked or deferred row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
   pct ADDR                  best recorded match % of a failed unit (structured: config/queue_pct.tsv, written by `fail`; `fail ... --pct N` overrides the % parsed from the reason)
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
   aliascheck [--fresh]      symbols in calib/symbols.tsv (or D_ labels in src/) inside a struct/array global of include/*.h, with the member form to use;
                             start/check/done refuse while there is one. --fresh: also the struct sizes in calib/symbols.tsv are up to date
+  defer ADDR "reason"       parked/failed/retry/blocked row -> `deferred`: given up for now (no tier picks it; make status counts it); `revive ADDR` makes it `parked` again,
+                            `retry ADDR` sends it to the retry tier; `deferred` lists them
+  peek [--tier retry|todo|parked]  next address a batch would take; parked tier: parked rows by best % (closest first, then smaller), skipping rows
+                            already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
+  brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
+                            config/parked_groups.tsv) and the row's own notes
+  parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
   requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import os, csv, json, os, re, subprocess, sys
@@ -81,6 +88,24 @@ def info(addr):
 def read_pct():
     return {int(l.split('\t')[0], 0): float(l.split('\t')[1]) for l in open('config/queue_pct.tsv').read().split('\n') if l.strip()} if os.path.exists('config/queue_pct.tsv') else {}
 def write_pct(P): open('config/queue_pct.tsv', 'w').write(''.join('0x%x\t%s\n' % (a, P[a]) for a in sorted(P)))
+def parked_phase():   # current parked-tier phase (config/parked_phase.txt; one Opus attempt per row per phase)
+    return open('config/parked_phase.txt').read().strip() if os.path.exists('config/parked_phase.txt') else '1'
+def parked_attempts():   # [(addr, phase, date, before, after, result)] from config/parked_attempts.tsv
+    if not os.path.exists('config/parked_attempts.tsv'): return []
+    out = []
+    for l in open('config/parked_attempts.tsv'):
+        p = l.rstrip('\n').split('\t')
+        if len(p) >= 6 and p[0].startswith('0x'): out.append((int(p[0], 16), p[1], p[2], p[3], p[4], p[5]))
+    return out
+def row_group(a):   # cause group letter: config/parked_groups.tsv (hand) over docs/PARKED.tsv (generated)
+    for f in ('config/parked_groups.tsv', 'docs/PARKED.tsv'):
+        if os.path.exists(f):
+            for l in open(f):
+                p = l.rstrip('\n').split('\t')
+                if len(p) >= 2 and p[0].startswith('0x') and int(p[0], 16) == a:
+                    g = p[1] if f.startswith('config') else p[6]
+                    if g and g != '-': return g
+    return None
 def _usage_error(et, ev, tb):   # a mistyped command line (missing/non-numeric argument) prints the usage and exits 2 instead of dumping a traceback; real bugs keep theirs
     if et in (IndexError, ValueError) and tb is not None and tb.tb_next is None:
         sys.stderr.write('usage error: %s: %s\n\n%s\n' % (et.__name__, ev, __doc__)); sys.exit(2)
@@ -97,7 +122,16 @@ elif cmd == 'info': info(int(sys.argv[2], 0))
 elif cmd == 'peek':
     L, R = rows()
     if '--tier' in sys.argv:    # peek --tier retry : only that status
-        t = sys.argv[sys.argv.index('--tier') + 1]; c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
+        t = sys.argv[sys.argv.index('--tier') + 1]
+        if t == 'parked':
+            P = read_pct(); done = {a for a, ph, *_ in parked_attempts() if ph == parked_phase()}
+            # register-only rows (docs/PARKED.tsv kind) go to the parked permuter first; Opus gets them once it has run them (build/permuter/parked_tried.tsv)
+            kind = {int(l.split('\t')[0], 16): l.split('\t')[4] for l in open('docs/PARKED.tsv') if l.startswith('0x')} if os.path.exists('docs/PARKED.tsv') else {}
+            ptried = {int(l.split('\t')[0], 16) for l in open('build/permuter/parked_tried.tsv') if l.strip()} if os.path.exists('build/permuter/parked_tried.tsv') else set()
+            cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)]
+            cand.sort(key=lambda c: (-P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
+            c = cand[0] if cand else None
+        else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
     else: c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
     print(c[2] if c else 'none')
 elif cmd == 'status':
@@ -227,7 +261,7 @@ elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, 
     setrow(a, 'blocked', sys.argv[3] + (' | was %s: %s' % (c[8], c[9]) if c[9] and c[8] != 'blocked' and '--keep-note' in sys.argv else ''))
 elif cmd == 'retry':    # retry ADDR : failed/blocked/parked row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if >= 95% register-only, then park
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
-    if c is None or c[8] not in ('failed', 'blocked', 'parked'): sys.exit('0x%X is not a failed, blocked or parked row' % a)
+    if c is None or c[8] not in ('failed', 'blocked', 'parked', 'deferred'): sys.exit('0x%X is not a failed, blocked, parked or deferred row' % a)
     setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
 elif cmd == 'pct':      # pct ADDR : best recorded match % (config/queue_pct.tsv, set by `fail`); empty if none
     a = int(sys.argv[2], 0); P = read_pct()
@@ -250,6 +284,38 @@ elif cmd == 'gcc':
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     setrow(a, 'gcc-unit', sys.argv[3] + ('' if c[8] == 'gcc-unit' or not c[9] else ' | was %s: %s' % (c[8], c[9]) ))
+elif cmd == 'defer':    # defer ADDR "reason" : given up for now; out of every tier, counted by make status, revivable
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] not in ('parked', 'failed', 'retry', 'blocked'): sys.exit('0x%X is not a parked, failed, retry or blocked row' % a)
+    setrow(a, 'deferred', 'deferred: %s / was %s: %s' % (sys.argv[3], c[8], c[9])); print('deferred 0x%X' % a)
+elif cmd == 'revive':   # revive ADDR : deferred -> parked (the parked tier can pick it again in its next phase)
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None or c[8] != 'deferred': sys.exit('0x%X is not a deferred row' % a)
+    setrow(a, 'parked', 'revived: ' + c[9]); print('revived 0x%X (parked)' % a)
+elif cmd == 'deferred':
+    D = [c for _, c in rows()[1] if c[8] == 'deferred']; print('%d deferred' % len(D))
+    for c in D: print('0x%s %-14s %4sB  %s' % (c[2][2:], c[3], c[4], c[9]))
+elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes + the row's notes)
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None: sys.exit('0x%X is not in the queue' % a)
+    g = row_group(a); sec = ''
+    if g and os.path.exists('docs/PARKED-GROUPS.md'):
+        t = open('docs/PARKED-GROUPS.md').read(); m = re.search(r'(?ms)^## %s\b.*?(?=^## |\Z)' % re.escape(g), t)
+        if m: sec = m.group(0).strip()
+    P = read_pct(); prior = [x for x in parked_attempts() if x[0] == a]
+    print('Parked row 0x%X (best %s%%, group %s). Earlier attempts are summarised in its queue note and the header of nonmatching/%s.c (fn.py start seeds src/ from it).'
+          % (a, P.get(a, '?'), g or 'unknown', uname(a).lower()))
+    if prior: print('Parked-tier attempts so far: ' + '; '.join('phase %s %s %s->%s' % (x[1], x[5], x[3], x[4]) for x in prior))
+    print('Queue note: ' + c[9])
+    print(sec or 'No group notes; read docs/MATCHING-TIPS.md for the difference kind you see.')
+elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
+    a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')
+    with open('config/parked_attempts.tsv', 'a') as f:
+        if new: f.write('# parked-tier attempts (batch.sh --tier parked): addr, phase, date, best % before, after, result\n')
+        f.write('0x%x\t%s\t%s\t%s\t%s\t%s\n' % (a, parked_phase(), __import__('datetime').date.today().isoformat(), sys.argv[3] or '-', sys.argv[4] or '-', sys.argv[5]))
+elif cmd == 'parked-phase':   # parked-phase [new] : print the current phase / start the next one (every parked row gets one more attempt)
+    if sys.argv[2:3] == ['new']: open('config/parked_phase.txt', 'w').write('%d\n' % (int(parked_phase()) + 1))
+    print(parked_phase())
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)
