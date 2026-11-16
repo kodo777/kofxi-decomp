@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.4%: code matches (fix: copy signed char param into local w declared between side and t). Only diff is the local-array templates @7/@9: they must be this unit's .data at 0x364D98-0x364DB0, but fn.py start --rodata requires 16-aligned ranges and 0x364D90-0x364D97 belongs to the previous function's table (refs D_00364D94). Needs fn.py to allow 8-aligned .data ranges, then start --rodata 0x364d98 0x364db0. */
 #include "symbols.h"
 
 
