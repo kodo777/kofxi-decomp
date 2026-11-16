@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.0%: only the prologue float-setup scheduling differs (target loads scrollX/scrollY/g_92efd8/g_92efda up front, then both subs before the 45/448 mul; ours interleaves x then y). Tried: single-expression, dx/dy temps, short sx/sy temps (94.6%), volatile g_3c06e4 + if(b==0)/else-if order (fixed tails), sp60[4] declared before sp20[16] (frame ok) */
+/* NON-MATCHING best attempt: best 99.9% (objdiff 100.0% but image differs): fixed prologue by dx=scrollX-0x1C0; dy=scrollY-0xE0; dx-=g_92efd8; dy-=g_92efda (float temps). Only add.s operand order left: target add.s f0,f1,f0. '14.5f + f1' gives f0,f0,f1; '+=' reloads (volatile, +8 bytes). Next: try 'g_3c06e4 = f1 + 14.5f' with the new prologue (untested in this combination) */
 #include "symbols.h"
 #include "camera.h"
 
@@ -9,15 +9,17 @@ void FUN_0030b260(void) {
     float sp20[16];
     float f0, f1, dx, dy;
     FUN_00104320(g_1d31f80, 568.66f, 1.0f, 1.0f, 2048.0f, 2048.0f, -2000.0f, 268435456.0f, 0.0001f, 10000.0f);
-    dx = (float)(g_cam.scrollX - 0x1C0) - (float)g_92efd8;
-    dy = (float)(g_cam.scrollY.v - 0xE0) - (float)g_92efda;
+    dx = g_cam.scrollX - 0x1C0;
+    dy = g_cam.scrollY.v - 0xE0;
+    dx -= g_92efd8;
+    dy -= g_92efda;
     f0 = (45.0f * dx) / 448.0f;
     g_3c06e0 = f0;
     g_3c06f0 = f0;
     f1 = -(3.5f * dy) / 55.0f;
     g_3c06e4 = f1;
     g_3c06f4 = f1;
-    g_3c06e4 = f1 + 14.5f;
+    g_3c06e4 = 14.5f + f1;
     if (g_1d34778 != 0) {
         FUN_00104148(g_1d31fc0, &g_3c06f0, g_3c0700, g_3c06d0);
         FUN_00103cc0(sp20);
