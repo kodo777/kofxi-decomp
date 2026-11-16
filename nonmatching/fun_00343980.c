@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.7%: top beqzl/ld ra delay-slot (early-return shape), lvl/g_9e9500 clamp regs (a0 vs v1), unk48 temp regs, if(unk40) f690/3507b0 layout (target has b+delay lui), tail loop delay slots (s0++ in jal delay, a0=0 beql). Tried: struct ptr s, switch case order reversed, cnt=0 comma expr */
+/* NON-MATCHING best attempt: best 99.0%: fixed early return, while tail loop, switch(unk40) case0/default, FUN_00305940(lo,hi,a2) args (symbols.h unprototyped). Left: lvl clamp slti at/li a0,99 (tried uchar lvl, 100<=x flip), unk48 lw a0 + sra-before-andi order (tried single w local) */
 #include "symbols.h"
 
 extern void FUN_002249a0(void);
@@ -52,7 +52,10 @@ void FUN_00343980(void)
     int r;
     int cnt;
 
-    if (g_9e9478) {
+    if (g_9e9478 == 0) {
+        return;
+    }
+    {
         FUN_002249a0();
         FUN_0020ed98(&g_1ddeac0);
         if (g_1ddeac0) {
@@ -103,7 +106,7 @@ void FUN_00343980(void)
                                     lvl = 1;
                                     g_9e9500 = 1;
                                 }
-                                if (g_1dedd90 && (lvl & 0xFF) >= 100) {
+                                if (g_1dedd90 && 100 <= (lvl & 0xFF)) {
                                     lvl = 99;
                                     g_9e9500 = lvl;
                                 }
@@ -122,25 +125,29 @@ void FUN_00343980(void)
                                     }
                                 }
                                 {
-                                    int ww = s->unk48 & 0xFF;
+                                    int w = s->unk48;
+                                    int ww = w & 0xFF;
                                     int hi;
                                     g_1de4308 = g_1dfbea8;
-                                    hi = (s->unk48 >> 8) & 0xFF;
+                                    hi = (w >> 8) & 0xFF;
                                     if (a2 && g_1dfbea9 == 1 && (hi & 0xFF) == 2) {
                                         g_1de4308 = ww;
                                     }
+                                    FUN_00305940(ww, hi, a2);
                                 }
-                                FUN_00305940();
                                 slots_releaseAll();
                                 slots_resetGlobals();
                                 FUN_00343330();
                                 FUN_002099d0(FUN_00193980);
                             }
                         } else if (g_1dfbea9) {
-                            if (s->unk40 == 0) {
+                            switch (s->unk40) {
+                            case 0:
                                 FUN_002099d0(FUN_003507b0);
-                            } else {
+                                break;
+                            default:
                                 FUN_002099d0(FUN_0034f690);
+                                break;
                             }
                         } else {
                             if (s->unk40 == 0) {
@@ -187,10 +194,11 @@ void FUN_00343980(void)
         if ((g_9e9478 & 0x7F0000) && FUN_00343100() < 0) {
             FUN_00346c60(16);
         }
-        if (FUN_002ece10(&s_1ddfe60, &s_1ddfe58) == 7 && (cnt = 0, s_1ddfe60 == 7)) {
-            do {
-                FUN_001010b8(0);
+        if (FUN_002ece10(&s_1ddfe60, &s_1ddfe58) == 7) {
+            cnt = 0;
+            while (s_1ddfe60 == 7) {
                 cnt++;
+                FUN_001010b8(0);
                 FUN_002249a0();
                 FUN_0020ed98(&g_1ddeac0);
                 FUN_002ece10(&s_1ddfe60, &s_1ddfe58);
@@ -199,7 +207,7 @@ void FUN_00343980(void)
                     FUN_00346c60(9);
                     break;
                 }
-            } while (s_1ddfe60 == 7);
+            }
         }
     }
 }

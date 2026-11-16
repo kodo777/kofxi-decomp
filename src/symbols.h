@@ -693,7 +693,7 @@ void FUN_0015c2f0(void);  /* 0x15C2F0 */
 void FUN_0014b030(void);  /* 0x14B030 */
 void FUN_00353500(void);  /* 0x353500 */
 void FUN_0013b720(void);  /* 0x13B720 */
-void FUN_00305940(void);  /* 0x305940 */
+void FUN_00305940();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
 void FUN_0030da70(void);  /* 0x30DA70 */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
 extern char s_35d838[];  /* 0x35D838 */
