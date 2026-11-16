@@ -1,0 +1,191 @@
+/* NON-MATCHING best attempt: best 95.6%: the 2x5-byte copy loop (p+0x27e -> r+22) is fully unrolled by CW but the target keeps a real loop (a2+=5, a1=s0+a2); for/do-while/nested/B5 struct copy forms all tried. Also dead-store ordering in the idx clear loops (addu a1,a1,s1 operand order, ~1 insn). task_create has a 5th arg (a0). Case switches written ascending match. */
+#include "symbols.h"
+
+typedef struct HEnt {
+    unsigned flags;
+    short x, y;
+    unsigned short z;
+    unsigned char w;
+    char pad;
+} HEnt;
+
+typedef struct HSt {
+    char pad0[4];
+    unsigned short mode;
+    unsigned short h6;
+    unsigned short cnt;
+    unsigned short lim;
+    unsigned short hc;
+    unsigned short he;
+    unsigned char flg;
+    char pad11;
+    short idx;
+    unsigned short h14;
+    HEnt e[74];
+} HSt;
+
+typedef struct B5 { unsigned char b[5]; } B5;
+typedef struct HTask { char pad[16]; unsigned char *data; } HTask;
+
+extern char s_3dd420[];
+extern HTask *task_create(void (*fn)(void), char *name, int a, int b, void *c);
+extern unsigned char *FUN_00189fe0(int a);
+extern void FUN_00189cd0(int a, int b, void *p);
+extern void FUN_0015ed70(void *p);
+extern float FUN_0012f9c0(unsigned a, unsigned char b);
+extern void FUN_00305090(unsigned a, unsigned short b, void *c, void *d);
+extern void FUN_00305060(void *a, int b, int c);
+extern void array_setS16(short *arr, int idx, short val);
+extern void FUN_00193ea0(void *p);
+extern void FUN_00173b90(void *a, void *b);
+extern void FUN_001601c0(int a, int b, int c, int d, void *out);
+extern void FUN_00162940(void);
+extern void FUN_00162a30(void);
+extern void FUN_00162b30(void);
+extern void FUN_00162c20(void);
+extern void FUN_00162de0(void);
+
+/* FUN_00162070 0x162070, 2256 bytes */
+void FUN_00162070(char *a0)
+{
+    HSt *s = *(HSt **)(a0 + 16);
+    unsigned char *p;
+    HTask *t = 0;
+    unsigned char *q;
+    unsigned char *r;
+    int i;
+    int k;
+    short v;
+
+    p = FUN_00189fe0(*(int *)s);
+    if (!p)
+        return;
+    if (*(unsigned *)(p + 0x498) & 0x20000000)
+        s->flg &= 0xfe;
+    for (i = 0; i < 74; i++) {
+        s->e[i].x += g_9b4510;
+        s->e[i].y += g_9b4508;
+    }
+    if (!(*(unsigned *)(p + 0x270) & 0x3000)) {
+        HEnt *e = &s->e[s->idx];
+        v = s->idx + 1;
+        e->x = *(short *)p;
+        e->y = *(short *)(p + 2);
+        e->z = *(unsigned short *)(p + 0x274);
+        e->w = *(unsigned char *)(p + 0x8c);
+        e->flags = *(unsigned *)(p + 0x270);
+        if (v == 37) {
+            for (i = 37; i < 74; i++)
+                s->e[i].z = 0xffff;
+        } else if (v >= 74) {
+            v = 0;
+            for (i = 0; i < 37; i++)
+                s->e[i].z = 0xffff;
+        }
+        s->idx = v;
+        s->hc++;
+    }
+    if (!(*(unsigned *)(p + 0x498) & 0x200) && !(*(unsigned *)(p + 0x498) & 0x20000000))
+        return;
+    if (*(unsigned *)(p + 0x270) & 0x3000)
+        return;
+    if (s->cnt == 0) {
+        switch (s->mode) {
+        case 0: t = task_create(FUN_00162940, s_3dd420, 54, 1548, a0); break;
+        case 1: t = task_create(FUN_00162a30, s_3dd420, 54, 1548, a0); break;
+        case 2: t = task_create(FUN_00162b30, s_3dd420, 54, 1548, a0); break;
+        case 3: t = task_create(FUN_00162c20, s_3dd420, 54, 1548, a0); break;
+        case 4:
+            if (s->h14 < 2)
+                t = task_create(FUN_00162de0, s_3dd420, 54, 1548, a0);
+            break;
+        }
+        if (t) {
+            s->h14++;
+            q = t->data;
+            *(HTask **)(q + 0x5dc) = t;
+            FUN_00189cd0((*(unsigned *)(p + 0xdc) & 0x3f) | 0x100000, *(unsigned short *)(p + 0xea), q);
+            r = q + 0x268;
+            FUN_0015ed70(r);
+            i = 0;
+            do {
+                r[i + 22] = p[i + 0x27e];
+                r[i + 23] = p[i + 0x27f];
+                r[i + 24] = p[i + 0x280];
+                r[i + 25] = p[i + 0x281];
+                r[i + 26] = p[i + 0x282];
+                i += 5;
+            } while (i < 10);
+            *(float *)(q + 0x90) = *(float *)(p + 0x90);
+            *(float *)(q + 0x94) = *(float *)(p + 0x94);
+            *(unsigned char *)(q + 0x8c) = *(unsigned char *)(p + 0x8c);
+            k = *(unsigned *)(p + 0xe4) & 0x3f;
+            *(unsigned *)(q + 0xe4) = k;
+            *(unsigned *)(q + 0xe4) = k | 0x100000;
+            *(short *)q = *(short *)p;
+            *(short *)(q + 2) = *(short *)(p + 2);
+            *(int *)(q + 0x48) = 0;
+            *(int *)(q + 0x4c) = 0;
+            switch (s->mode) {
+            case 0:
+            case 1:
+            case 2:
+            case 3: *(unsigned char *)(q + 8) = 7; break;
+            case 4: *(unsigned char *)(q + 8) = 1; break;
+            }
+            *(float *)(q + 4) = FUN_0012f9c0(*(unsigned *)(q + 0xdc), *(unsigned char *)(q + 8));
+            *(int *)(q + 0x40) = *(int *)(p + 0x40);
+            *(int *)(q + 0x44) = *(int *)(p + 0x44);
+            FUN_00305090(*(unsigned *)(q + 0xdc), *(unsigned short *)(q + 0xea), q + 0x9c, p + 0x9c);
+            FUN_00305060(q + 0x9c, -1, 0);
+            *(unsigned char *)(q + 0x298) = *(unsigned char *)(p + 0x298);
+            if (s->mode == 1)
+                *(unsigned char *)(q + 0x298) += 4;
+            switch (s->he) {
+            case 0: array_setS16((short *)(q + 0x28c), 1, 0); break;
+            case 1: array_setS16((short *)(q + 0x28c), 1, 1); break;
+            case 2: array_setS16((short *)(q + 0x28c), 1, 30); break;
+            }
+            FUN_00193ea0(q);
+            if (s->flg & 2) {
+                unsigned char *d = q;
+                unsigned char *c = p;
+                for (i = 0; i < 4; i++) {
+                    d[0x318] = c[0x318];
+                    d[0x319] = c[0x319];
+                    d[0x31a] = c[0x31a];
+                    d[0x319] = c[0x319];
+                    *(short *)(d + 0x314) = *(short *)(c + 0x314);
+                    *(short *)(d + 0x316) = *(short *)(c + 0x316);
+                    d[0x31b] = c[0x31b];
+                    d[0x31c] = c[0x31c];
+                    c += 10;
+                    d += 10;
+                }
+                q[0x39e] = r[0x1d] & 0x3f;
+                q[0x39e] = q[0x39e] | (r[0x1b] & 0xc0);
+                q[0x3a1] = (r[0x1b] >> 6) & 3;
+                q[0x3a1] = q[0x3a1] | ((r[0x1e] >> 4) & 0xc);
+                q[0x3a0] = r[0x18];
+                q[0x3a2] = r[0x1b] & 0xf;
+                *(unsigned short *)(q + 0x3a4) |= 8;
+                q[0x39f] |= 0x3f;
+            }
+            *(unsigned short *)(q + 0x266) = s->h6;
+            for (i = 0; i < 3; i++) {
+                FUN_00173b90(q + 0x29c + i * 40, p + 0x29c + i * 40);
+                switch (s->mode) {
+                case 0: FUN_001601c0(1, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 1: FUN_001601c0(2, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 2: FUN_001601c0(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 3: FUN_001601c0(9, 0xffff, 0x1000, 0, q + 0x2b4 + i * 40); break;
+                case 4: FUN_001601c0(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                }
+            }
+            *(short *)(q + 0x608) = 0;
+        }
+    }
+    s->cnt++;
+    if (s->cnt >= s->lim)
+        s->cnt = 0;
+}
