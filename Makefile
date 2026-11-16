@@ -29,10 +29,9 @@ OBJS    := $(ASMOBJS) $(COBJS) $(BINOBJS)
 
 all: build/slps.bin
 
-build/asm/%.s.o: asm/%.s scripts/align_pieces.py
+build/asm/%.s.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
-	@case $@ in build/asm/data/*) python3 -I scripts/align_pieces.py $@;; esac   # alignment from the piece's start (no SUBALIGN on .main)
 
 build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh
 	@mkdir -p $(dir $@)
@@ -44,7 +43,8 @@ build/assets/%.bin.o: assets/%.bin
 	@mkdir -p $(dir $@)
 	$(OBJCOPY) -I binary -O elf32-tradlittlemips -B mips:5900 $< $@
 
-build/slps.elf: $(OBJS) build/slps.ld
+build/slps.elf: $(OBJS) build/slps.ld scripts/align_pieces.py
+	python3 -I scripts/align_pieces.py $(ASMOBJS)   # asm pieces: alignment from their start, empty sections 1 (no SUBALIGN on .main)
 	$(LD) -m elf32ltsmip --no-check-sections -T build/slps.ld -T build/undefined_syms_auto.txt -T build/undefined_funcs_auto.txt -Map build/slps.map -o $@
 
 build/slps.bin: build/slps.elf
