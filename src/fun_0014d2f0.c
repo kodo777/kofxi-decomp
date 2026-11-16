@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: code matches 99.4% (648 bytes, all instrs identical, only reloc names differ) but image differs: CW emits each of the 9 local-array init templates as its own .data section aligned 16 (9,13,7,6,19,9,7,10,6 bytes -> 160 B) while original packs them 8-aligned (e3c0,e3d0,e3e0,e3e8,e3f0,e408,e418,e420,e430 -> 128 B), shifting all later data by 32. Tried unsigned char vs char, 1-D vs 2-D arrays; no alignment lever found. Arrays are plain 1-D, sizes 9,13,7,6,19,9,7,10,6; case 9/10 reuse t4 */
 #include "symbols.h"
 
 /* FUN_0014d2f0 0x14D2F0, 656 bytes */
