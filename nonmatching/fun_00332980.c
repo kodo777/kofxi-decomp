@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
+/* NON-MATCHING best attempt: best 97.6%: case-2 loop s-reg assignment permuted (target i=s0,j=s4,n=s2,m=s3 vs ours i=s3,j=s2,n=s0,m=s1), target reloads g_1dde7f0[j] address after the call (-16 bytes); decl order, pointer local, g_9cb258 via g_9cb250+8 (that one helped 97.0->97.6) tried */
 #include "symbols.h"
 
 typedef struct TData {
@@ -32,8 +32,12 @@ extern signed char g_9cb250[];
 /* FUN_00332980 0x332980, 1440 bytes */
 void FUN_00332980(void)
 {
-    unsigned short i;
+    int e;
+    int *p;
     unsigned short m;
+    int n;
+    unsigned short j;
+    unsigned short i;
 
     switch (g_1dde818) {
     case 0:
@@ -85,25 +89,28 @@ void FUN_00332980(void)
         break;
     case 2:
         for (i = 0; i < 2; i++) {
-            unsigned short j = i;
-            int n = j + 1;
-            int e;
+            j = i;
+            n = j + 1;
             m = ((unsigned short *)((char *)&g_9bea20 + j * 12))[1];
-            g_1dde7f0[j] = (signed char)FUN_003365e0(g_1dde7f0[j], 10, n);
+            p = &g_1dde7f0[j];
+            *p = (signed char)FUN_003365e0(*p, 10, n);
             if (m & 1) {
                 FUN_0014e3f0(294, 0);
                 FUN_001a2e20(i);
-            } else if (g_1dde7f0[j] < 8) {
-                g_9cb250[j * 9 + g_1dde7f0[j]] = FUN_003366d0(g_9cb250[j * 9 + g_1dde7f0[j]], 13, n);
+            } else if (*p < 8) {
+                {
+                    signed char *row = &g_9cb250[j * 9];
+                    row[*p] = FUN_003366d0(row[*p], 13, n);
+                }
             } else if (g_1dde7f0[j] == 8) {
                 if (m & 0xa0) {
-                    g_9cb258[j * 9] = FUN_003366d0(g_9cb250[j * 9 + 8], 2, n);
-                    if (g_9cb258[j * 9])
+                    ((unsigned char *)g_9cb250)[j * 9 + 8] = FUN_003366d0(g_9cb250[j * 9 + 8], 2, n);
+                    if (((unsigned char *)g_9cb250)[j * 9 + 8])
                         FUN_001a30f0(i, 20);
                 } else if (m & 0x2000) {
                     FUN_0014e3f0(293, 0);
-                    g_9cb258[j * 9] ^= 1;
-                    if (g_9cb258[j * 9])
+                    ((unsigned char *)g_9cb250)[j * 9 + 8] ^= 1;
+                    if (((unsigned char *)g_9cb250)[j * 9 + 8])
                         FUN_001a30f0(i, 20);
                 }
             }
