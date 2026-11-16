@@ -34,6 +34,8 @@ segments:
     type: code
     start: 0x100
     vram: 0x100000
+    # no SUBALIGN: input sections keep their own alignment (CW's 8-aligned small objects); raw data pieces get theirs from scripts/align_pieces.py
+    subalign: null
     subsegments:
       - [0x100, asm, lib_100000]
       - [0x2E930, c, fun_0012e830]   # game
@@ -359,7 +361,7 @@ segments:
       - [0x48EC0, c, fun_00148dc0]   # game
       - [0x48F30, c, fun_00148e30]   # game
       - [0x48F60, c, fun_00148e60]   # game
-      - [0x48F90, asm, game_148e90]   # game
+      - [0x48F90, c, fun_00148e90]   # game
       - [0x49120, c, fun_00149020]   # game
       - [0x492A0, c, fun_001491a0]   # game
       - [0x492C0, c, fun_001491c0]   # game
@@ -2854,7 +2856,8 @@ segments:
       - [0x2DCE40, .rodata, fun_001422c0]
       - [0x2DCE60, .rodata, fun_00142520]
       - [0x2DCE80, .rodata, fun_001438c0]
-      - [0x2DCEA0, rodatabin, rodata3]
+      - [0x2DCEA0, .rodata, fun_00148e90]
+      - [0x2DCEB8, rodatabin, rodata3]
       - [0x2DD090, .rodata, chara_switch]
       - [0x2DD0C0, rodatabin, rodata4]
       - [0x2DD400, .rodata, fun_00159790]

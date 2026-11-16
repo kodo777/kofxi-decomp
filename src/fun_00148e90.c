@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 100.0% function match but image differs: CW emits every rodata object (jump table, each const) as its own 16-aligned .rodata section (link map: table 0x3DCDA0+0x18, fill 8, next object at 0x3DCDC0). String s_3dcdb8 at 0x3DCDB8 directly follows the 24-byte table. Tried: const int[2], two const int scalars (each 16-aligned, image +32), __attribute__((aligned(8))) (still 0x3DCDC0), range ..db8 (rodatabin shifts). Not fixable in C: needs infra (rodatabin piece starting at 8-aligned 0x3DCDB8 without 16-align, or post-link section alignment override for this object) */
 #include "divcheck.h"
 #include "symbols.h"
 
@@ -50,6 +49,3 @@ int FUN_00148e90(short *p, char *ctx)
     return 5;
 }
 
-/* first 8 bytes of the string at 0x3DCDB8 (the rest, from 0x3DCDC0, stays in rodata7): this unit's
-   rodata range must be 16-aligned, so it owns [0x3DCDA0,0x3DCDC0) = jump table (24) + these bytes */
-const int s_3dcdb8[2] __attribute__((aligned(8))) = { 0x4e554f53, 0x203a2044 };
