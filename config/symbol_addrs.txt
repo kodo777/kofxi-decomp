@@ -9238,6 +9238,7 @@ FUN_0030d7d0 = 0x30D7D0; // type:func
 FUN_0030d830 = 0x30D830; // type:func
 FUN_0030da70 = 0x30DA70; // type:func
 FUN_0030e8c0 = 0x30E8C0; // type:func
+FUN_0030e8d0 = 0x30E8D0;
 FUN_0030f970 = 0x30F970; // type:func
 FUN_0030ff20 = 0x30FF20; // type:func
 FUN_003101b0 = 0x3101B0; // type:func
