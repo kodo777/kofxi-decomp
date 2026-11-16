@@ -137,3 +137,12 @@ CodeWarrior emits every rodata/data object (a jump table, a local-array init tem
 - `fn.py start --rodata START END` takes 4-aligned ranges: a unit owns exactly its table/templates and the next raw piece starts right after.
 The layout is unchanged for 16-aligned starts (make verify MATCH before any unit used it). objdiff can still show < 100% for such a unit because CW names a local template `@7` where the target object has `D_xxxxxx`; the image is what counts.
 
+## Parked tier and the deferred status (2026-11-16)
+- `batch.sh --tier parked N`; overnight.sh falls through to it in a round once `fn.py peek` (todo, then retry) returns none, with what is left of N.
+- Order: `fn.py peek --tier parked` = parked rows by best % descending (then smaller first), skipping rows already attempted in the current phase (`config/parked_phase.txt`, attempts in `config/parked_attempts.tsv`: addr, phase, date, before, after, result) and register-only rows (docs/PARKED.tsv) the parked permuter has not run yet.
+- Each item: one Opus attempt (OPUS_LIMIT), prompt = the usual /match-function line plus `fn.py brief ADDR` (group cause and techniques from docs/PARKED-GROUPS.md, group from config/parked_groups.tsv over docs/PARKED.tsv, and the row's queue note). Outcome: matched; >= PERM_MIN % register-only -> permuter queue (row parked); below DEFER_MIN (80) % -> `deferred`; no gain with an earlier Opus attempt on record (docs/MODELS.tsv or a no-gain parked attempt) -> `deferred`; otherwise parked again (`gain`/`no-gain`). Each outcome is committed (`queue: parked tier ADDR: ...`).
+- A cut-off attempt (usage limit, timeout, signal) is not counted: batch.sh saves the row's queue line (`fn.py inflight save`), and pre-flight restores it (`inflight restore`) before requeueing interrupted rows, so the row stays parked instead of going to todo.
+- New phase (every parked row gets one more attempt): `python3 -I scripts/fn.py parked-phase new`.
+- `deferred`: out of every tier, counted by `make status`; `fn.py defer ADDR "why"`, `fn.py deferred` lists them, `fn.py revive ADDR` -> parked, `fn.py retry ADDR` -> retry tier. Group B rows below 80% were deferred on 2026-11-16 after the inline-asm test (docs/PARKED-GROUPS.md B).
+- test-batch.sh scenarios: parked, parkeddefer (DEFER_MIN), parkedcut (stub `startlimit`: restored, not counted), overnight parked fall-through.
+

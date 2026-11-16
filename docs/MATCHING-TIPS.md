@@ -222,3 +222,8 @@ Write `((((a1 & 0xff) - 15) & 0xff) > 13)` (int param, `>` not `>=`); `>= 14`/`<
 ## Data ranges need not be 16-aligned (2026-11-16)
 A jump table, constant or local-array template that the original packs right before another unit's data (a string head at +0x18, the next template 8 bytes on) is expressible now: give the unit exactly its own bytes with `fn.py start ADDR --rodata START END` (4-aligned) and do not define stand-ins for the neighbour's bytes. Matched this way: 0x148E90, 0x3212A0, 0x32F4B0, 0x33C510 (jump tables), 0x31FF10, 0x190DD0, 0x14D2F0 (local-array templates in .data, the last also with its jump table). A local template keeps the compiler's name (`@7`), so objdiff shows 98-99% while `make verify` is byte-identical: that is a match. Mechanism: docs/TOOLS.md "Section alignment".
 
+## Loop shape: rolled vs unrolled (group I, 2026-11-16)
+- **The target's loop is rolled where CW unrolls it (or turns a struct copy into lq/sq): write the element loop explicitly.** FUN_00166EB0: two 32-byte local tables copied by `P *s = g.p, *d = t.p; int n = 8; do { *d++ = *s++; } while (--n > 0);` (P = {short, short}); a struct assignment gave lq/sq, a `for` over a short array was unrolled. `#pragma opt_unroll_loops off` is the other lever (0x14CF30, FUN_00197950).
+- **The target is unrolled where ours stays rolled: unroll by hand** with the target's factor (0x12E9C0: `do { p[0] = ..; ... ; i += 8; } while (...)` matched its first loop).
+- Inline asm is not a scheduling lever in CW 3.0.1 (tested on 0x31EA90): `asm { }` instructions are scheduled and even folded with the surrounding code, an empty block is no barrier, `#pragma optimizewithasm off` changed nothing.
+
