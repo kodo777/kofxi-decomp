@@ -738,6 +738,9 @@ void scene_ModeSetup(int);  /* 0x130B80 */
 extern int g_39a928;
 extern char g_39a938, g_39a939, g_39a93a;
 extern float g_35dba0[6];  /* 0x35DBA0 */
+extern float g_35dbc0[18]; /* 0x35DBC0 */
+extern float g_35dc10[6];  /* 0x35DC10 */
+extern float g_35dc30[9];  /* 0x35DC30 */
 extern char g_39ab48[], g_1c0a4e0[], s_3ef9a8[], s_3ef9b8[];
 void FUN_00225fd8(void *, void *, int);
 void FUN_00225f58();
