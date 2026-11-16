@@ -652,7 +652,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 640 | 0x1a57f0 | FUN_001a57f0 | 128 | leaf | - |  | matched | src/fun_001a57f0.c |
 | 641 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
 | 642 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
-| 643 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 98.3%: code identical, only reloc names differ (@7 vs D_003D0A00). Data layout blocks it: tbl is 0x3D0A00-0x3D0A14 and a widely used global D_003D0A18 (refs in game_163e00/305090/30d830/320900...) sits at +0x18, so a 16-aligned range must be 0x3D0A00-0x3D0A20 and the unit must define D_003D0A18 (u64 0x0000000101DC7010). Defined after the function it is emitted in order but CW puts each .data object in its own 16-aligned section -> lands at 0x3D0A20, not 0x3D0A18 (defined before: lands at 0x3D0A00). Needs tooling: allow an 8-aligned range end 0x3D0A18 in fn.py start, or merge the unit's .data pieces; consider fn.py block |
+| 643 | 0x31ff10 | FUN_0031ff10 | 128 | leaf | - |  | matched | src/fun_0031ff10.c |
 | 644 | 0x321940 | FUN_00321940 | 128 | leaf | - |  | matched | src/fun_00321940.c |
 | 645 | 0x3219c0 | FUN_003219c0 | 128 | leaf | - |  | matched | src/fun_003219c0.c |
 | 646 | 0x321a40 | FUN_00321a40 | 128 | leaf | - |  | matched | src/fun_00321a40.c |
