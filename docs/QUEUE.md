@@ -2961,7 +2961,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2949 | 0x1684e0 | FUN_001684e0 | 2048 | rest | calls14 | 00167260 00168470 00168d60 00171810 00171ab0 00171ff0 0018a7 | parked | parked after batch 20261116-220211 / batch note: best 50.3%: structure compiles (entry loop w/ flag-checks, XEnt 0x18 stride) but regalloc/frame differ (ours 0x100 frame vs target 0x110; target spills mask u16 via sq 0xb0 and keeps loop idx s4 + u16 copy s7, s2=255 init early); FUN_00171ff0 returns u16, k must be unsigned (srl). Tried ii copy, int/unsigned k, v1/v2 temps |
 | 2950 | 0x341cc0 | FUN_00341cc0 | 2048 | rest | calls6,fpu,rodata1 | 0014e3f0 task_create 00156380 003410b0 003416c0 00342680 | matched | src/fun_00341cc0.c |
 | 2951 | 0x13faf0 | FUN_0013faf0 | 2144 | rest | calls10 | 0013cd80 0013ce20 0013db70 0013e1d0 0016a220 00171ab0 001835 | skip | 2144 bytes (>400), many nested switches/jump chains with sp-spilled locals; smaller todo rows exist in the same tier |
-| 2952 | 0x32d410 | FUN_0032d410 | 2160 | rest | calls8 | 00197ff0 00198080 00198200 001a4c80 0032d010 0032d2a0 0032d3 | todo |  |
+| 2952 | 0x32d410 | FUN_0032d410 | 2160 | rest | calls8 | 00197ff0 00198080 00198200 001a4c80 0032d010 0032d2a0 0032d3 | matched | src/fun_0032d410.c |
 | 2953 | 0x33ea40 | FUN_0033ea40 | 2176 | rest | calls8,rodata4 | task_create 00156380 00302ea0 0030d680 0032fcd0 0032ff70 003 | todo |  |
 | 2954 | 0x190f30 | FUN_00190f30 | 2192 | rest | calls5,fpu | 0013aec0 side_getMemberField10 00314da0 00323890 00323b40 | todo |  |
 | 2955 | 0x183c40 | FUN_00183c40 | 2208 | rest | calls9 | 001601a0 0016abf0 00171ab0 00171b30 0017f860 00183740 001837 | todo |  |
