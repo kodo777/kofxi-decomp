@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.1%: same size (1992). Left: li a0,3 hoisted before lbu f4F0 (ours lbu first); 'if (v>11) v=11; *s1=v' gives bnezl+sb in slot vs target bnez/nop/li/sb (x2); 342af0((unsigned char)s6) gives andi where target has move (drop the cast, s6 is uchar); g_menuCtx reg a4/a5 vs t0 and base-addr load order in the g_9bf242 index expression. Tried: s6 int->uchar (daddiu fixed), returns after each else-if block (restores dead copies, size equal), ushort params on 208c60/208bd0, int s0/old, !f1C, reversed ptr decl order. Next: remove cast, ternary clamp, reorder index terms. */
+/* NON-MATCHING best attempt: best 98.8%: same size. Fixed: s0=*s4 before old=*s3 (li a0,3 order). Left: (1) idx 69 is the FUN_00208bd0(s6,...) call (not 342af0): target move a0,s6, ours andi 0xff -> try FUN_00208bd0 first param unsigned char or s6 int-typed; (2) clamp 'v=*s3; if(v>=12) v=11; *s1=v' gives slti v0+bnezl+sb in slot, target slti at+bnez/nop (x2; ternary, '12<=v' flip, block-local v all tried, ternary worse); (3) f65/f64 load order + addu operand order in g_9bf242 index (2D-array form no change); t0/a4 naming only. Tried also: 342af0 uchar-param via fn ptr cast (jalr, worse). */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -28,7 +28,6 @@ extern unsigned char FUN_00208c60(int, int,unsigned short, int *);
 extern unsigned char FUN_00208bd0(int,unsigned char, unsigned short, int *);
 extern int FUN_00342af0(int, int, int);
 extern int FUN_00342b80(int, int, int);
-
 /* FUN_00208cf0 0x208CF0, 2000 bytes */
 void FUN_00208cf0(void)
 {
@@ -42,6 +41,7 @@ void FUN_00208cf0(void)
     int s0;
     int old;
     int a3;
+    int v;
 
     fl = 0;
     FUN_002054b0();
@@ -58,8 +58,8 @@ void FUN_00208cf0(void)
         s2 = &g_menuCtx->f66;
         s1 = &g_menuCtx->f67;
     }
-    old = *s3;
     s0 = *s4;
+    old = *s3;
     if (g_menuCtx->f4F0 == 3) {
         if (!(g_menuCtx->f61 & 2)) {
             *s4 = FUN_00208c60(15, s0, s5, &fl);
@@ -87,8 +87,8 @@ void FUN_00208cf0(void)
             *s2 = 0;
             *s4 = 0;
             if (g_menuCtx->f1C == 0 && g_menuCtx->f4F0 != 3) {
-                int v = *s3;
-                if (v > 11) {
+                v = *s3;
+                if (v >= 12) {
                     v = 11;
                 }
                 *s1 = v;
@@ -102,8 +102,8 @@ void FUN_00208cf0(void)
             *s2 = *s4;
             *s4 = s0;
             if (g_menuCtx->f1C == 0) {
-                int v = *s3;
-                if (v > 11) {
+                v = *s3;
+                if (v >= 12) {
                     v = 11;
                 }
                 *s1 = v;
@@ -135,7 +135,7 @@ void FUN_00208cf0(void)
             }
             if ((a3 & 0x2000) && g_menuCtx->f4F1 != 0) {
                 g_menuCtx->fC = 0;
-                g_menuCtx->f6C = *(unsigned short *)((char *)g_9bf242 + (g_menuCtx->f5C << 10) + ((g_menuCtx->f64 + (g_menuCtx->f20 << 8) + (g_menuCtx->tbl[(g_menuCtx->f5C << 4) + g_menuCtx->f65] << 4)) << 1));
+                g_menuCtx->f6C = ((unsigned short (*)[512])g_9bf242)[g_menuCtx->f5C][g_menuCtx->f64 + (g_menuCtx->f20 << 8) + (g_menuCtx->tbl[(g_menuCtx->f5C << 4) + g_menuCtx->f65] << 4)];
                 FUN_002041d0(2);
                 FUN_0014e3f0(0x126, 0);
                 FUN_00156380((int)FUN_002094c0);
