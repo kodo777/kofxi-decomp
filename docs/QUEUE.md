@@ -2934,7 +2934,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2922 | 0x3321e0 | FUN_003321e0 | 1568 | rest | calls4,rodata2 | 00302ae0 00302cb0 00302ea0 00330220 | parked | parked after batch 20261116-153707 / batch note: best 92.1%: size 1548 vs 1560; cases 6-8 (two-row blocks) differ: target keeps s4=x-32,s3=x+32 and does s0+=24 in place (y reassigned) with s3 computed before the index lbu; ours folds y+24 into each use (addiu a2,s0,24) and schedules s3 later. Tried locals, inline assignments (xm=x-32 in arg), y+=24, y2 local. Jump tables 0x404760/0x404780 need --rodata 0x404760 0x4047ac; g_gameOpts.o0..oA are the byte globals at 0x9CB270 |
 | 2923 | 0x333300 | FUN_00333300 | 1584 | rest | calls14,rodata2 | 0014e3f0 task_create 001a2e20 001a30f0 001a3180 00301ae0 003 | matched | src/fun_00333300.c |
 | 2924 | 0x17ec90 | FUN_0017ec90 | 1600 | rest | calls4,rodata1 | 001601b0 0017e850 00180070 00181a20 | matched | src/fun_0017ec90.c |
-| 2925 | 0x146500 | FUN_00146500 | 1616 | rest | calls4,fpu | math_fabsf 00142270 00143850 003046e0 | todo |  |
+| 2925 | 0x146500 | FUN_00146500 | 1616 | rest | calls4,fpu | math_fabsf 00142270 00143850 003046e0 | failed | best 99.9%: only FPU reg choice differs in the 4 obj-side adda/madd sequences (target cvt of the short local gets f5 and the f90/f94 load f4; ours swapped). Tried operand order of w1*f90, explicit float casts, local order; operand order only swaps madd args |
 | 2926 | 0x1905b0 | FUN_001905b0 | 1616 | rest | calls4 | 0018d010 00190c00 00323890 00323b40 | todo |  |
 | 2927 | 0x192710 | FUN_00192710 | 1616 | rest | calls5 | side_addI44 001924d0 0019fe60 00323890 00323b40 | todo |  |
 | 2928 | 0x134000 | FUN_00134000 | 1632 | rest | calls2,fpu | 0013adf0 00314da0 | todo |  |
