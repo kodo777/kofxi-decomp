@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 90.7%: only delay-slot scheduling of addiu a2,s2,0x40 vs jal in last call differs; tried masking order, temps, return, b+=16 */
+/* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
+#define FUN_0020db00 FUN_0020db00_symbols_h
 #include "symbols.h"
+#undef FUN_0020db00
 
 extern int FUN_0020a360(int p);
 extern void FUN_0020db00(int a, int b, int c);

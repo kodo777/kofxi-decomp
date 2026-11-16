@@ -1,5 +1,9 @@
 /* NON-MATCHING best attempt: best 75.8%: register allocation differs (loop counter/sums in different regs, target 600 bytes vs ours 580; clamp branch layout). Tried unsigned vs int temps, hoisting tint components, ternary clamp (628 bytes), >=256 compare (bigger frame) */
+/* symbols.h declares these with other types; this attempt keeps its own */
+#define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
+#undef FUN_001014c8
+void FUN_001014c8(void *p, short a, int b, int c);   /* the call passes 4 arguments; never compiled before (repaired 2026-11-16) */
 
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);

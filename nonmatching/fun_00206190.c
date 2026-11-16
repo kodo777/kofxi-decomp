@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 69.6%: 5-bit RGB clamp loop; target double sign-extends g/b (char cast before and after add) and keeps r once; tried int/char temps, inline clamp helper, char params; still 12 bytes short */
+/* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
+#define FUN_00206190 FUN_00206190_symbols_h
 #include "symbols.h"
+#undef FUN_00206190
 
 static inline signed char clamp5(int v)
 {

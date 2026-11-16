@@ -1,5 +1,12 @@
 /* NON-MATCHING best attempt: best 77.0%: chained global-int arithmetic (g=(int)prev+C) gives right structure but CW puts constants in v1/a0 instead of at (target addu a0,v1,at) and switch dispatch order differs (target tests 1,2,0 with store of a0 before; ours 1 test later); local pointer chain constant-folds to base+off (76%); case-1-first switch 0.1%. Untried: pointer-typed globals, if/else dispatch */
+/* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
+#define g_1c0a478 g_1c0a478_symbols_h
+#define g_1c0a468 g_1c0a468_symbols_h
 #include "symbols.h"
+#undef g_1c0a478
+#undef g_1c0a468
+extern int g_1c0a478;
+extern int g_1c0a468;
 #include "menuctx.h"
 
 extern int g_36e100;

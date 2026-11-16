@@ -1,5 +1,9 @@
 /* NON-MATCHING best attempt: best 94.7%: regalloc now matches (second-loop base read from g_1d33ba0 instead of a local). Left: i=0 and %lo(q) scheduling at both loop setups. Full [i] indexing (85.7%) fixed that order but lost t's pointer increment; next: pointer t++ with g_1d33aa0[i]/g_1d33a20[i]/g_1d33b20[i] indexed. */
+/* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
+#define g_1d33ba0 g_1d33ba0_symbols_h
 #include "symbols.h"
+#undef g_1d33ba0
+extern int g_1d33ba0;
 
 /* FUN_00308520 0x308520, 336 bytes */
 /* 94.7%: regalloc matches; only i=0 / %lo(q) scheduling at both loop setups differs.

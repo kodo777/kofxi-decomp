@@ -1,5 +1,9 @@
 /* NON-MATCHING best attempt: best 97.8%: remaining diffs: p lives in v1 instead of s5 (regalloc), -0x8000 folded into 0x7100 (target adds 0x7100 then -0x8000 separately), pcpyld for first 128-bit constant not produced (we emit two sd from lui/ori). Tried: g_1dc0370 as volatile int, ternary vs if/else, temp t (optimized away) */
+/* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
+#define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
+#undef g_1dc0370
+extern volatile int g_1dc0370;
 
 #define G ((int *)g_1dc0370)
 
