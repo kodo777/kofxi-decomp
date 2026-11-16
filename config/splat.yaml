@@ -1110,7 +1110,8 @@ segments:
       - [0x838B0, c, fun_001837b0]   # game
       - [0x83A30, c, fun_00183930]   # game
       - [0x83BD0, c, fun_00183ad0]   # game
-      - [0x83D40, asm, game_183c40]   # game
+      - [0x83D40, c, fun_00183c40]   # game
+      - [0x845E0, asm, game_1844e0]   # game
       - [0x84800, c, fun_00184700]   # game
       - [0x848B0, c, fun_001847b0]   # game
       - [0x84940, c, fun_00184840]   # game
@@ -2848,17 +2849,19 @@ segments:
       - [0x263170, .data, fun_00168280]
       - [0x263190, .data, fun_0016a050]
       - [0x2631A0, data, data4]
+      - [0x263DF0, .data, fun_00183c40]
+      - [0x263EB0, data, data5]
       - [0x264E98, .data, fun_00190dd0]
-      - [0x264EB0, data, data5]
+      - [0x264EB0, data, data6]
       - [0x2D0AC0, .data, fun_0031fea0]
       - [0x2D0B00, .data, fun_0031ff10]
-      - [0x2D0B14, data, data6]
+      - [0x2D0B14, data, data7]
       - [0x2D0D70, .data, fun_00320900]
-      - [0x2D0DC0, data, data7]
+      - [0x2D0DC0, data, data8]
       - [0x2D0DF0, .data, fun_00321ec0]
-      - [0x2D0E20, data, data8]
+      - [0x2D0E20, data, data9]
       - [0x2D17D0, .data, fun_00329960]
-      - [0x2D1820, data, data9]
+      - [0x2D1820, data, data10]
       - [0x2D4800, rodatabin, rodata0]
       - [0x2DC4C0, .rodata, fun_0012ec30]
       - [0x2DC4E0, .rodata, fun_0012ed00]
