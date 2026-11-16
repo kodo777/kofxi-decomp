@@ -2972,7 +2972,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2960 | 0x149df0 | FUN_00149df0 | 2288 | rest | calls8 | 00142270 00143280 001432f0 001433c0 00143490 00143500 001437 | matched | src/fun_00149df0.c |
 | 2961 | 0x352240 | FUN_00352240 | 2288 | rest | calls15,rodata9 | 0014e3f0 task_create 00156380 001a3420 00301ae0 0030d630 003 | skip | too large (2288 bytes): 10-state menu scene machine with two jump tables, 15 calls, many unnamed globals; not worth attempts vs smaller todo rows |
 | 2962 | 0x1810e0 | FUN_001810e0 | 2368 | rest | calls28 | array_setS16 0012fe90 0015c870 001619d0 0017e850 0017ea30 00 | skip | too large (2368 bytes, 28 calls): big state machine with many bitfield RMWs on a ~1.5KB struct and spilled locals; not worth the attempts |
-| 2963 | 0x33d070 | FUN_0033d070 | 2368 | rest | calls7,rodata1 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 0033c4 | todo |  |
+| 2963 | 0x33d070 | FUN_0033d070 | 2368 | rest | calls7,rodata1 | 001271d0 0014e3f0 001a3420 003365e0 003366d0 00336a10 0033c4 | skip | too large (2368 bytes): menu input state machine with 22-entry jump table and many global RMWs; smaller todo rows exist |
 | 2964 | 0x136040 | FUN_00136040 | 2400 | rest | calls8,rodata11 | task_create side_resetByMode gfx_setFadeColors 00322b60 0032 | todo |  |
 | 2965 | 0x19adf0 | FUN_0019adf0 | 2416 | rest | calls3,fpu | 00155ca0 scene_change 0031c880 | todo |  |
 | 2966 | 0x173c20 | FUN_00173c20 | 2512 | rest | calls10,fpu,rodata1 | 0012eef0 0012efd0 0012fb50 00160790 00189f20 0018d780 0018da | todo |  |
