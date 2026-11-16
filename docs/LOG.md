@@ -553,4 +553,5 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - 8 non-compiling attempts repaired (447/447 compile); 7 SAME under nmref, 0x32DC80 never compiled before and scores its stored 75.8%.
 - Group tests (parked phase plan step 4): B, smallest member 0x31EA90: CodeWarrior inline asm (`asm { }`, `asm void f()`, `asm("...")`) compiles under mwccgap but is no lever (block instructions are scheduled/folded with the rest, empty block no barrier, `#pragma optimizewithasm off` no effect) -> the 14 B rows below 80% deferred, 4 above stay parked. I, smallest unrolling member 0x166EB0: matched (explicit pair copy loop that CW keeps rolled) -> group I stays in the parked tier; technique in docs/PARKED-GROUPS.md and MATCHING-TIPS.
 - Parked tier built: batch.sh --tier parked, deferred status, fn.py brief/inflight, overnight fall-through; test-batch ALL PASS (76 checks).
+- 0x332980 retry: 97.6% -> 99.4% (writing one g_1dde7f0[j] use as a raw cast stops the CSE and fixes the case-2 register assignment); left: the task_create loop's i copy register; stays nonmatching.
 
