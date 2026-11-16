@@ -216,6 +216,10 @@ for i, l in enumerate(L):
             if keep is None: keep = c[2]
             else: L[i] = l.replace('| retry |', '| parked |', 1)
         elif c[8] == 'todo' and todo is None: todo = c[2]
+if keep is None:   # no retry row in the queue: make the first parked row one
+    for i, l in enumerate(L):
+        c = [x.strip() for x in l.split('|')]
+        if len(c) > 9 and c[1].isdigit() and c[8] == 'parked': L[i] = l.replace('| parked |', '| retry |', 1); keep = c[2]; break
 open('docs/QUEUE.md', 'w').write('\n'.join(L)); print(keep, todo)
 PY
 )
