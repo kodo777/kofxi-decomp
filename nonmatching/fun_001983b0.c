@@ -1,15 +1,17 @@
-/* NON-MATCHING best attempt: restart: rodata range end must be 0x3de988 (string s_3de988 follows jump table) */
+/* NON-MATCHING best attempt: best 92.1%: jump table + extern len table (0x3de930) work, size identical; remaining diff: prologue (target tests a0 before move s0,a0, ours moves first; tried arg/p copies inside if) and flags/temp register swap (target flags in a2/temp t0; tried c/fl copies, decl order: worse 91.7-91.8%) */
 #include "symbols.h"
 
-static const unsigned char g_lenTbl[16] = { 16, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
+extern unsigned char g_lzLenTbl[];
+#define g_lenTbl g_lzLenTbl
 
 /* FUN_001983b0 0x1983B0, 544 bytes: LZ-style unpack into a heap block */
-char *FUN_001983b0(int *p)
+char *FUN_001983b0(int *arg)
 {
     char *base = 0;
-    if (p != 0) {
-        base = (char *)heap_allocFirstFit64((*p + 32) & -32);
+    if (arg != 0) {
+        base = (char *)heap_allocFirstFit64((*arg + 32) & -32);
         if (base != 0) {
+            int *p = arg;
             unsigned char *src = (unsigned char *)p + 4;
             char *dst = base;
             do {

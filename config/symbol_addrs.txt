@@ -10827,6 +10827,7 @@ s_3de8c0 = 0x3DE8C0;
 s_3de8f0 = 0x3DE8F0;
 s_3de910 = 0x3DE910;
 s_3de920 = 0x3DE920;
+g_lzLenTbl = 0x3DE930;
 s_3de988 = 0x3DE988;
 s_3deef8 = 0x3DEEF8;
 s_3def00 = 0x3DEF00;
