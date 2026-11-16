@@ -13,6 +13,10 @@
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3,
 #   then port permuter score-0 results (scripts/permport.py: verified and committed automatically, else left pending with a note).
 # `batch.sh --tier retry N` runs only the retry rows.
+# `batch.sh --tier parked N` (parked phase; overnight.sh falls through to it when todo and retry are empty): parked rows by best % (closest first,
+#   fn.py peek --tier parked), one Opus attempt per row per phase (config/parked_phase.txt, config/parked_attempts.tsv), with the row's group notes
+#   (fn.py brief: docs/PARKED-GROUPS.md) in the prompt. After it: matched; >= PERM_MIN% register-only -> permuter; below DEFER_MIN (80) % -> deferred;
+#   no gain and an earlier Opus attempt on record (docs/MODELS.tsv or this tier) -> deferred; otherwise parked again with the better attempt.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   (4 also: stray files left after STRAY_MAX (3) items in a row)
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
@@ -27,8 +31,9 @@
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
-TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
-N=${1:?usage: scripts/batch.sh [--tier retry|todo] N [attempt-limit]}
+TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
+N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked] N [attempt-limit]}
+DEFER_MIN=${DEFER_MIN:-80}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 ESC_MIN=${ESC_MIN:-95}
@@ -67,6 +72,7 @@ say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, m
 # pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
 # apply build/park_pending.tsv, commit the queue/nonmatching bookkeeping, then require a clean tree and a byte-identical image (exit 3 otherwise)
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
+python3 -I scripts/fn.py inflight restore | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"   # a cut-off parked-tier attempt: the row stays parked (not requeued to todo)
 for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
 if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
 # struct aliases (scripts/structguard.py, ranges from include/*.h): an interrupted attempt's uncommitted alias rows are dropped (logged); a COMMITTED
@@ -127,7 +133,9 @@ run_item() {
   local model=$1 addr=$2 limit=$3 tag=$4 log rc
   log=logs/$STAMP-$addr$tag.txt
   say "    [$model] $addr -> $log"
-  timeout "$ITEM_TIMEOUT" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop." \
+  timeout "$ITEM_TIMEOUT" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop.${PROMPT_EXTRA:+
+
+$PROMPT_EXTRA}" \
     --permission-mode acceptEdits --max-turns 120 --allowedTools "${ALLOWED[@]}" > "$log" 2>&1
   rc=$?
   if [ $rc -ne 0 ]; then
@@ -158,7 +166,44 @@ for ((i = 1; i <= N; i++)); do
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"; cur=$addr
   is_retry=0; [ "$(python3 -I scripts/fn.py status "$addr")" = retry ] && is_retry=1
-  if [ $is_retry = 1 ]; then   # retry tier (end of the queue): skip Sonnet, Opus first; then permuter if >= PERM_MIN% register-only; then park
+  is_parked=0; [ "$TIER" = parked ] && [ "$(python3 -I scripts/fn.py status "$addr")" = parked ] && is_parked=1
+  if [ $is_parked = 1 ]; then   # parked tier: one Opus attempt with the group notes; the outcome is decided below (matched / permuter / deferred / parked)
+    pbefore=$(python3 -I scripts/fn.py pct "$addr")
+    prior_opus=$(awk -F'\t' -v a="$addr" '$2 == a && $4 == "opus"' docs/MODELS.tsv 2>/dev/null | wc -l)
+    prior_nogain=$(awk -F'\t' -v a="$(printf '0x%x' "$addr")" '$1 == a && $6 == "no-gain"' config/parked_attempts.tsv 2>/dev/null | wc -l)
+    opus_used=$((opus_used + 1)); say "    parked tier: $OPUS_MODEL (best ${pbefore:-none}%, earlier Opus attempts $prior_opus, no-gain parked attempts $prior_nogain)"
+    python3 -I scripts/fn.py inflight save "$addr"
+    PROMPT_EXTRA="This is a parked row (the queue gave up on it once). Context:
+$(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
+    python3 -I scripts/fn.py inflight clear
+    model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
+    if [ "$st" != matched ]; then
+      pafter=$(python3 -I scripts/fn.py pct "$addr"); unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
+      kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>>"$SUMMARY"); krc=$?
+      gain=$(awk -v b="${pbefore:-0}" -v a="${pafter:-0}" 'BEGIN{print (a+0 > b+0) ? "gain" : "no-gain"}')
+      if [ $krc -ne 0 ]; then res=tooling; st=tooling; python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: diffkind exited $krc (tooling)" --keep-note | tee -a "$SUMMARY"
+      elif [ -n "$pafter" ] && awk -v p="$pafter" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
+        res=permuter; routed=1; perm_routed=$((perm_routed + 1)); python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: ${pafter}% register-only -> permuter" --keep-note | tee -a "$SUMMARY"
+        printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv; start_worker; say "    $addr: ${pafter}% register-only ($kind) -> permuter queue"
+      elif [ -z "$pafter" ] || awk -v p="$pafter" -v m="$DEFER_MIN" 'BEGIN{exit !(p+0 < m+0)}'; then
+        res=deferred; python3 -I scripts/fn.py defer "$addr" "parked tier $STAMP: ${pafter:-no}% after a fresh $OPUS_MODEL attempt (< ${DEFER_MIN}%)" | tee -a "$SUMMARY"
+      elif [ "$gain" = no-gain ] && [ $((prior_opus + prior_nogain)) -ge 1 ]; then
+        res=deferred; python3 -I scripts/fn.py defer "$addr" "parked tier $STAMP: no gain (${pbefore}% -> ${pafter}%) on a second $OPUS_MODEL attempt" | tee -a "$SUMMARY"
+      else
+        res=$gain; python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: ${pbefore}% -> ${pafter}% ($gain)" --keep-note | tee -a "$SUMMARY"
+      fi
+      python3 -I scripts/fn.py parked-attempt "$addr" "$pbefore" "$pafter" "$res"
+      git add docs/QUEUE.md config/parked_attempts.tsv && git commit -q -m "queue: parked tier $addr: $res (${pbefore:-none}% -> ${pafter:-none}%)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+      [ "$st" = tooling ] || st=$res
+    else
+      python3 -I scripts/fn.py parked-attempt "$addr" "$pbefore" 100 matched
+      git add config/parked_attempts.tsv && git commit -q -m "queue: parked tier $addr matched
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+    fi
+  elif [ $is_retry = 1 ]; then   # retry tier (end of the queue): skip Sonnet, Opus first; then permuter if >= PERM_MIN% register-only; then park
     opus_used=$((opus_used + 1)); say "    retry tier: $OPUS_MODEL first ($opus_used)"
     run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
     model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
@@ -167,7 +212,7 @@ for ((i = 1; i <= N; i++)); do
     run_item "$SONNET_MODEL" "$addr" "$LIMIT" "" || break
     st=$(python3 -I scripts/fn.py status "$addr"); model=$SONNET_MODEL
   fi
-  if [ "$st" = failed ] && { [ $is_retry = 1 ] || [ "$opus_used" -lt "$OPUS_MAX" ]; }; then
+  if [ $is_parked = 0 ] && [ "$st" = failed ] && { [ $is_retry = 1 ] || [ "$opus_used" -lt "$OPUS_MAX" ]; }; then
     pct=$(python3 -I scripts/fn.py pct "$addr")   # structured (config/queue_pct.tsv, written by fn.py fail), not parsed from the note text
     unit=$(python3 -I scripts/fn.py unitof "$addr"); size=$(python3 -I scripts/fn.py size "$addr")
     kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>>"$SUMMARY"); krc=$?
@@ -218,7 +263,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
     # infrastructure-like miss, judged by our own steps and the recorded result, never by the agent's transcript:
     #   tooling error above (diffkind exit code), no attempt recorded (no best % / 0%), empty item log, or the final saved attempt does not compile
     #   (diffkind prints `error` for it). A real attempt that parks at 40% is not one.
-    ipct=$(python3 -I scripts/fn.py pct "$addr"); ilog=logs/$STAMP-$addr.txt; [ $is_retry = 1 ] && ilog=logs/$STAMP-$addr-opus.txt
+    ipct=$(python3 -I scripts/fn.py pct "$addr"); ilog=logs/$STAMP-$addr.txt; { [ $is_retry = 1 ] || [ $is_parked = 1 ]; } && ilog=logs/$STAMP-$addr-opus.txt
     why=""
     if [ "$st" = tooling ]; then why="tooling error"
     elif [ -z "$ipct" ] || awk -v p="$ipct" 'BEGIN{exit !(p+0 <= 0)}'; then why="no attempt recorded (best=${ipct:-none})"

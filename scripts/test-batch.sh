@@ -73,11 +73,14 @@ mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
 #!/usr/bin/env bash
 # stub: pops the next action from $STUB_ACTIONS and performs it in the cwd (the worktree), prints a log line, exits 0
 act=$(head -n1 "$STUB_ACTIONS"); sed -i 1d "$STUB_ACTIONS"; echo "stub claude: ${act:-none} ($*)" | cut -c1-160
+[ -n "${STUB_ARGS:-}" ] && printf '%s\n' "$*" >> "$STUB_ARGS"
 case "$act" in
   zero)     : > zero-length.txt;;
   tmpnote)  echo note > docs/LOG.md.tmpnote;;
   srcstray) echo x > src/stray_notes.txt;;
   limit)    echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
+  startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
+            echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
 esac
 exit 0
@@ -171,6 +174,37 @@ echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal n
 u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 
+# parked tier (batch.sh --tier parked): the closest parked row gets one Opus attempt with its group notes in the prompt; the attempt is recorded
+# for the phase; a cut-off attempt leaves the row parked (pre-flight restores it, not requeued to todo); DEFER_MIN defers a row that stays below it
+q_status() { python3 -I scripts/fn.py status "$1"; }
+run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh --tier parked in the worktree (state reset first)
+  local name=$1 n=$2 acts=$3 want=$4; shift 4
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt "$BASE/args"
+  : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
+  PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
+  LAST_OUT=$(env "$@" STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked "$n" 2>&1); local rc=$?
+  echo "$LAST_OUT" | grep -E '^\[|parked tier|deferred|restored|stopped' | sed 's/^/    | /' | head -6
+  [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
+}
+run_parked parked 1 "none" 0
+grep -q "This is a parked row" "$BASE/args" 2>/dev/null && grep -q "Queue note:" "$BASE/args" && ok "prompt carries the parked brief" || bad "no parked brief in the prompt"
+grep -q "^$PROW	1	" config/parked_attempts.tsv 2>/dev/null && ok "attempt recorded for phase 1" || bad "no parked_attempts.tsv line for $PROW"
+st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the attempt";; *) bad "row status $st";; esac
+[ "$(python3 -I scripts/fn.py peek --tier parked)" != "$PROW" ] && ok "next peek skips the attempted row" || bad "peek still returns $PROW"
+git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: parked tier $PROW" && ok "outcome committed" || bad "no 'queue: parked tier' commit"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+run_parked parkeddefer 1 "none" 0 DEFER_MIN=101
+[ "$(q_status "$PROW")" = deferred ] && ok "below DEFER_MIN: deferred" || bad "status $(q_status "$PROW"), expected deferred"
+python3 -I scripts/progress.py --ro | grep -q ', 1 deferred' && ok "make status counts it (1 deferred)" || bad "progress line: $(python3 -I scripts/progress.py --ro | sed -n 3p)"
+python3 -I scripts/fn.py revive "$PROW" >/dev/null && [ "$(q_status "$PROW")" = parked ] && ok "revive -> parked" || bad "revive failed"
+run_parked parkedcut 1 "startlimit" 7
+[ -f build/parked_inflight.txt ] && ok "in-flight row saved" || bad "no build/parked_inflight.txt"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1)
+echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-off row" || bad "no 'restored parked row' line"
+[ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
+grep -q "^$PROW	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
+
 # overnight.sh: each round runs the retry tier first, then the rest of N on the todo rows (one retry row kept, the others parked for the test)
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
 read -r RROW TROW < <(python3 -I - <<'PY'
@@ -194,6 +228,22 @@ items=$(echo "$out" | grep -o '^\[[0-9]*/[0-9]*\] 0x[0-9a-f]*' | tr '\n' ' ')
 [ "$items" = "[1/2] $RROW [1/1] $TROW " ] && ok "retry row first, then todo with the rest of N" || bad "items run: '$items', expected '[1/2] $RROW [1/1] $TROW'"
 echo "$out" | grep -q 'batch.sh --tier retry exited 0' && ok "retry pass ran as its own batch" || bad "no '--tier retry exited 0' line"
 fi
+
+# overnight.sh: todo and retry empty -> falls through to the parked tier with the rest of N
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+python3 -I - <<'PY'
+L = open('docs/QUEUE.md').read().split('\n')
+for i, l in enumerate(L):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): L[i] = l.replace('| %s |' % c[8], '| skip |', 1)
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY
+git commit -qam "test: no todo/retry rows"; printf 'none\n' > "$BASE/actions"; PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario overnight parked fall-through (row $PROW, N=1)"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 1 2>&1); rc=$?
+echo "$out" | grep -E '^\[[0-9]+/|round:|exited|stopping' | sed 's/^/    | /' | head -5
+[ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
+echo "$out" | grep -q 'round: todo and retry empty, parked tier' && ok "fell through to the parked tier" || bad "no parked-tier round line"
+echo "$out" | grep -q "^\[1/1\] $PROW" && ok "parked row $PROW run" || bad "parked row not run"
 
 # overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"

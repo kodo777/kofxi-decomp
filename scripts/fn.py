@@ -25,6 +25,8 @@
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
   parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
+  inflight save ADDR | restore | clear   parked tier: keep the row's queue line while Opus works on it (build/parked_inflight.txt); `restore`
+                            (batch.sh pre-flight, before requeueing interrupted rows) puts it back if the item was cut off, so the row stays parked
   requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
 import os, csv, json, os, re, subprocess, sys
@@ -316,6 +318,18 @@ elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : reco
 elif cmd == 'parked-phase':   # parked-phase [new] : print the current phase / start the next one (every parked row gets one more attempt)
     if sys.argv[2:3] == ['new']: open('config/parked_phase.txt', 'w').write('%d\n' % (int(parked_phase()) + 1))
     print(parked_phase())
+elif cmd == 'inflight':   # inflight save ADDR | restore | clear
+    f = 'build/parked_inflight.txt'; op = sys.argv[2]
+    if op == 'save':
+        a = int(sys.argv[3], 0); L, R = rows(); i = next(i for i, c in R if int(c[2], 16) == a); open(f, 'w').write('%x\n%s\n' % (a, L[i]))
+    elif op == 'clear':
+        if os.path.exists(f): os.remove(f)
+    elif op == 'restore' and os.path.exists(f):
+        a_hex, line = open(f).read().split('\n')[:2]; a = int(a_hex, 16); L, R = rows()
+        i, c = next((i, c) for i, c in R if int(c[2], 16) == a)
+        if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'):
+            L[i] = line; open('docs/QUEUE.md', 'w').write('\n'.join(L)); print('restored parked row 0x%X (parked-tier attempt was interrupted; not counted)' % a)
+        os.remove(f)
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)
