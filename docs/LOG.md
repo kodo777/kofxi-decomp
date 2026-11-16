@@ -555,3 +555,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Parked tier built: batch.sh --tier parked, deferred status, fn.py brief/inflight, overnight fall-through; test-batch ALL PASS (76 checks).
 - 0x332980 retry: 97.6% -> 99.4% (writing one g_1dde7f0[j] use as a raw cast stops the CSE and fixes the case-2 register assignment); left: the task_create loop's i copy register; stays nonmatching.
 
+- FUN_00340870 (0x340870) matched: grid-cursor input handler (3/6 column modes). Tips: switch compare order is reverse of case-label source order; hoisting x=cur%N and putting (signed char) cast inside each branch of a call matched.

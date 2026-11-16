@@ -12173,6 +12173,7 @@ g_1ddea58 = 0x1DDEA58;
 g_1ddea60 = 0x1DDEA60;
 g_1ddea64 = 0x1DDEA64;
 g_1ddea68 = 0x1DDEA68;
+g_1ddea6c = 0x1DDEA6C;
 g_1ddea74 = 0x1DDEA74;
 g_1ddea78 = 0x1DDEA78;
 g_1ddea7c = 0x1DDEA7C;
