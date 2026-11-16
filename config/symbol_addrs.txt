@@ -10598,6 +10598,7 @@ s_3d3c5c = 0x3D3C5C;
 g_3d3e98 = 0x3D3E98;
 g_3d3ea0 = 0x3D3EA0;
 g_3d3ee8 = 0x3D3EE8;
+g_3d3f08 = 0x3D3F08;
 g_3d3f10 = 0x3D3F10;
 g_3d3f80 = 0x3D3F80;
 g_3d3fc0 = 0x3D3FC0;
