@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: interrupted run, never verified */
+/* NON-MATCHING best attempt: best 98.2%: 16 bytes too long. Fixed: jump table via --rodata 0x405600 0x405638, case body order 8,9,13,11,12,7,10 after 3-6, inner switch ascending, case 2/3 nested ifs. Left: case 4 inner switch default needs 'b end; move v0,zero' (ours b end directly), case 6 and case 9 (slti at vs v0, g_9bda60>=2) and case 7 early-return branch shapes (bnez/nop vs bnezl), case 8 w100 tests */
 #include "symbols.h"
 #include "scene.h"
 #include "challenge.h"
@@ -57,26 +57,24 @@ int FUN_003543f0(Obj *o)
             }
         }
         o->i208 = 0;
-        if (g_9bda70 & 3) {
-            return 0;
+        if (!(g_9bda70 & 3)) {
+            o->f23c &= ~1;
         }
-        o->f23c &= ~1;
         return 0;
     case 3:
-        if (!FUN_00143620(o, 40)) {
-            return 0;
-        }
-        if (g_9bda70 & 0x7f) {
-            if (FUN_00128ef8() % 16 == 0) {
-                o->f23c |= 0x20000;
-                o->s24c = 0;
-                o->s228 = 0;
-                FUN_0016a220(s0, 0, 0, 1);
-                r = 2.0 * FUN_00128ef8() / 2147483648.0;
-                if (r) {
-                    FUN_0016a220(s0, 4, 1024, 1);
-                } else {
-                    FUN_0016a220(s0, 4, 2048, 1);
+        if (FUN_00143620(o, 40)) {
+            if (g_9bda70 & 0x7f) {
+                if (FUN_00128ef8() % 16 == 0) {
+                    o->f23c |= 0x20000;
+                    o->s24c = 0;
+                    o->s228 = 0;
+                    FUN_0016a220(s0, 0, 0, 1);
+                    r = 2.0 * FUN_00128ef8() / 2147483648.0;
+                    if (r) {
+                        FUN_0016a220(s0, 4, 1024, 1);
+                    } else {
+                        FUN_0016a220(s0, 4, 2048, 1);
+                    }
                 }
             }
         }
@@ -89,20 +87,20 @@ int FUN_003543f0(Obj *o)
                 FUN_00337cb0(10, o);
                 r = 4.0 * FUN_00128ef8() / 2147483648.0;
                 switch (r) {
-                case 3:
-                    FUN_0016a220(s0, 0, 2048, 1);
-                    break;
-                case 2:
-                    FUN_0016a220(s0, 0, 512, 1);
+                default:
+                    return 0;
+                case 0:
+                    FUN_0016a220(s0, 0, 256, 1);
                     break;
                 case 1:
                     FUN_0016a220(s0, 0, 1024, 1);
                     break;
-                case 0:
-                    FUN_0016a220(s0, 0, 256, 1);
+                case 2:
+                    FUN_0016a220(s0, 0, 512, 1);
                     break;
-                default:
-                    return 0;
+                case 3:
+                    FUN_0016a220(s0, 0, 2048, 1);
+                    break;
                 }
             }
             return 0;
@@ -122,28 +120,6 @@ int FUN_003543f0(Obj *o)
             o->i208 = 0;
         } else if (!(o->f494 & 0x400)) {
             g_challenge.flags &= ~0x40000;
-        }
-        return 0;
-    case 7:
-        if (!(o->f494 & 1)) {
-            return 0;
-        }
-        if (g_9bda70 & 1) {
-            if ((unsigned char)FUN_0018a9f0(o, 0) == 0xff) {
-                return 0;
-            }
-            if (FUN_0013e7f0(o, 0)) {
-                o->i214 = 1;
-                FUN_00140740(9, o);
-            }
-        } else {
-            if ((unsigned char)FUN_0018a9f0(o, 1) == 0xff) {
-                return 0;
-            }
-            if (FUN_0013e7f0(o, 1)) {
-                o->i214 = 1;
-                FUN_00140740(10, o);
-            }
         }
         return 0;
     case 8:
@@ -169,14 +145,11 @@ int FUN_003543f0(Obj *o)
             }
         }
         return 0;
-    case 10:
-        if ((*(int *)&g_challenge.w24) > 0) {
-            FUN_0016a220(s0, 8, 0, 1);
-            (*(int *)&g_challenge.w24) = (*(int *)&g_challenge.w24) - 1;
-            return 0;
+    case 13:
+        if (g_9bda70 & 0x7f) {
+            FUN_0016a220(s0, 38, 4096, 1);
         }
-        g_challenge.w18 = 0;
-        break;
+        return 0;
     case 11:
         return 0;
     case 12:
@@ -192,11 +165,36 @@ int FUN_003543f0(Obj *o)
             FUN_0016a220(s0, g_3d9950[r * 2], g_3d9952[r * 2], 1);
         }
         return 0;
-    case 13:
-        if (g_9bda70 & 0x7f) {
-            FUN_0016a220(s0, 38, 4096, 1);
+    case 7:
+        if (!(o->f494 & 1)) {
+            return 0;
+        }
+        if (g_9bda70 & 1) {
+            if ((unsigned char)FUN_0018a9f0(o, 0) == 0xff) {
+                return 0;
+            }
+            if (FUN_0013e7f0(o, 0)) {
+                o->i214 = 1;
+                FUN_00140740(9, o);
+            }
+        } else {
+            if ((unsigned char)FUN_0018a9f0(o, 1) == 0xff) {
+                return 0;
+            }
+            if (FUN_0013e7f0(o, 1)) {
+                o->i214 = 1;
+                FUN_00140740(10, o);
+            }
         }
         return 0;
+    case 10:
+        if ((*(int *)&g_challenge.w24) > 0) {
+            FUN_0016a220(s0, 8, 0, 1);
+            (*(int *)&g_challenge.w24) = (*(int *)&g_challenge.w24) - 1;
+            return 0;
+        }
+        g_challenge.w18 = 0;
+        break;
     default:
         break;
     }
