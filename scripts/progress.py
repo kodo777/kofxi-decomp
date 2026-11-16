@@ -28,7 +28,7 @@ for r in rows:
     for a in A:
         if not s <= a < e or a % 8: continue
         n = names.get(a, 'FUN_%08x' % a)
-        in_c = re.search(r'(?m)^[^\n#]*\b%s\s*\([^;{]*\)\s*(?:\{.*)?$' % re.escape(n), src) is not None
+        in_c = re.search(r'(?m)^[^\n#;]*\b%s\s*\([^;{]*\)\s*(?:[^;{}()]+;\s*)*\{' % re.escape(n), src) is not None   # a definition: (params) [K&R declarations;] {
         if in_c and ok_img and lab[hex(a)] == 'game': matched.append(a)
         elif in_c and not ok_img: notes.append('%s (%s) is C but the image range differs / no image' % (n, name))
         elif in_c and lab[hex(a)] != 'game': notes.append('%s is matched but labelled library by the classifier' % n)
