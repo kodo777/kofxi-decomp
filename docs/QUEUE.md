@@ -2951,7 +2951,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2939 | 0x1338a0 | FUN_001338a0 | 1888 | rest | calls2,fpu | 0013adf0 00314da0 | matched | src/fun_001338a0.c |
 | 2940 | 0x338b80 | FUN_00338b80 | 1888 | rest | calls8,rodata2 | 0018a040 001a3210 00302ae0 00302b40 00302ba0 00302bf0 003302 | matched | src/fun_00338b80.c |
 | 2941 | 0x139d50 | FUN_00139d50 | 1968 | rest | calls2 | 00323890 00323b40 | parked | parked after batch 20261116-180500 / batch note: best ~85%: structure/dispatch/stack layout of locals right (C int[2][3][3] @0xb0, A @0x90, B @0x60 via float templates g_35dbc0/dc10/dc30); remaining: 0x40-case loop wants i in s2 and 4*i in s1 (we get different induction vars) and one extra s-reg (frame 0x110 vs 0x100) so locals shift by 0x10 and every sp offset differs. Tried macro-int views, 2D casts, hoisting tid outside loop, b05*3-3 folding |
-| 2942 | 0x172a10 | FUN_00172a10 | 1968 | rest | calls1,fpu | rand_unitFloat | todo |  |
+| 2942 | 0x172a10 | FUN_00172a10 | 1968 | rest | calls1,fpu | rand_unitFloat | failed | best 91.9%: p->a6/a8/aC tail reloads p->a2/a4 in target but ours CSEs with locals (extra xor/ordering); target hoists zero reg t2 and hb/ha addr (g_9b48a0/g_9b489e arrays, stride 4); ring buffer % 64 lacks extra andi 0xffff (ushort index) ; templates need --rodata 0x363630 0x3636e8 (unit made without it, @6/@8 names) |
 | 2943 | 0x3383d0 | FUN_003383d0 | 1968 | rest | calls15,rodata1 | 0014e3f0 00155ca0 scene_change 0018a040 001a3420 003302f0 00 | todo |  |
 | 2944 | 0x3543f0 | FUN_003543f0 | 1968 | rest | calls13,rodata7 | 001229d8 dpdiv 00122ec8 00122f78 00128ef8 0013c3f0 0013e7f0  | todo |  |
 | 2945 | 0x1756b0 | FUN_001756b0 | 1984 | rest | calls2,fpu | 001788c0 0019f6e0 | todo |  |
