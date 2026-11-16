@@ -218,3 +218,7 @@ Write `((((a1 & 0xff) - 15) & 0xff) > 13)` (int param, `>` not `>=`); `>= 14`/`<
 - **Caller and callee disagree on a parameter's signedness:** the original TUs had different prototypes. Keep the shared prototype out of src/symbols.h and declare it per unit: FUN_00357ec0 is `unsigned short` in its definition and in 353c40/357f30/357f90, but `short` in FUN_00353ce0 (call site does `dsll32/dsra32 16`). A fn-pointer cast gives `jalr` instead.
 
 - **A call whose argument register the asm never sets up:** check the callee's definition in src/ before keeping m2c's guessed arguments. FUN_003054d0 called FUN_0014d0e0 (`void(void)`) with `1`. a0 held 1 only by chance, and the fake argument made CW reuse a0 for a switch compare (`beql` + `li a0,1`). Calling it with no args matched (99.5% -> 100%).
+
+## Data ranges need not be 16-aligned (2026-11-16)
+A jump table, constant or local-array template that the original packs right before another unit's data (a string head at +0x18, the next template 8 bytes on) is expressible now: give the unit exactly its own bytes with `fn.py start ADDR --rodata START END` (4-aligned) and do not define stand-ins for the neighbour's bytes. Matched this way: 0x148E90, 0x3212A0, 0x32F4B0, 0x33C510 (jump tables), 0x31FF10, 0x190DD0, 0x14D2F0 (local-array templates in .data, the last also with its jump table). A local template keeps the compiler's name (`@7`), so objdiff shows 98-99% while `make verify` is byte-identical: that is a match. Mechanism: docs/TOOLS.md "Section alignment".
+

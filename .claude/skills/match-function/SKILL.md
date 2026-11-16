@@ -28,7 +28,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    `u8/s32` temps usually become the global's own type, m2c keeps the asm order of loads/stores (see the scheduler tip in MATCHING-TIPS.md). Do not install anything.
    CodeWarrior idioms are in docs/MATCHING-TIPS.md (stack frame, `sq`/`lq` of s0, `ld/sd ra`, `move` as `daddu rd,rs,zero`, int vs short globals, etc.).
 3. **Create the unit**: `python3 -I scripts/fn.py start 0xADDR` (adds the unit to config/cfiles.tsv, writes a stub `src/fun_xxxxxxxx.c`, re-splits; ~15 s).
-   Add `--rodata START END` ONLY for a jump table or float/own constants that the compiled C will emit (16-aligned, inside 0x358400-0x4056FF). Strings stay in the original rodata:
+   Add `--rodata START END` ONLY for a jump table or float/own constants that the compiled C will emit (4-aligned START/END, inside 0x358400-0x4056FF: own exactly your table or templates, never another unit's string head; one .data and one .rodata range). Strings stay in the original rodata:
    declare `extern char s_xxxxxx[];` (add the address to calib/symbols.tsv) and omit `--rodata`. Never pass `--rodata 0 0`.
 4. **Write the C** in `src/<unit>.c`. Shared externs/prototypes/globals go in `src/symbols.h`; every NEW global needs its address in `calib/symbols.tsv`
    (`0xADDR<TAB>name`), every renamed function too.
