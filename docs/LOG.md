@@ -556,3 +556,5 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - 0x332980 retry: 97.6% -> 99.4% (writing one g_1dde7f0[j] use as a raw cast stops the CSE and fixes the case-2 register assignment); left: the task_create loop's i copy register; stays nonmatching.
 
 - FUN_00340870 (0x340870) matched: grid-cursor input handler (3/6 column modes). Tips: switch compare order is reverse of case-label source order; hoisting x=cur%N and putting (signed char) cast inside each branch of a call matched.
+
+- FUN_00182d40 (0x182d40) matched on attempt 5: actor state-end handler. Tips: a volatile field read once into a local (`w = o->f538`) and reused for the first test and the later store removes the extra reload; inline `(id & 0xC) >> 2` expressions instead of locals gave the original and/shift order; 0x1DFBEDC is g_challenge.w0c.
