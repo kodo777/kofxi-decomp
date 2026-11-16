@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.6%: case-2 loop s-reg assignment permuted (target i=s0,j=s4,n=s2,m=s3 vs ours i=s3,j=s2,n=s0,m=s1), target reloads g_1dde7f0[j] address after the call (-16 bytes); decl order, pointer local, g_9cb258 via g_9cb250+8 (that one helped 97.0->97.6) tried */
+/* NON-MATCHING best attempt: best 99.4%: case-2 regalloc fixed by writing the row-store index as *(int *)((char *)g_1dde7f0 + j*4) (defeats CSE, gives the post-call reload) + task_create(...)->data->f1c = i in one statement; left: case-1 second task_create loop keeps (i&0xffff) in s1 instead of a1 and schedules move t0 before it; try a temp for i / unsigned short cast at the store */
 #include "symbols.h"
 
 typedef struct TData {
@@ -33,7 +33,6 @@ extern signed char g_9cb250[];
 void FUN_00332980(void)
 {
     int e;
-    int *p;
     unsigned short m;
     int n;
     unsigned short j;
@@ -81,8 +80,7 @@ void FUN_00332980(void)
             g_1dde818++;
             g_1dde810 = 0;
             for (i = 0; i < 2; i++) {
-                TData *d = task_create(FUN_00333180, s_404648, 0, 52, 0)->data;
-                d->f1c = i;
+                task_create(FUN_00333180, s_404648, 0, 52, 0)->data->f1c = i;
             }
         }
         g_1dde7d0++;
@@ -92,15 +90,14 @@ void FUN_00332980(void)
             j = i;
             n = j + 1;
             m = ((unsigned short *)((char *)&g_9bea20 + j * 12))[1];
-            p = &g_1dde7f0[j];
-            *p = (signed char)FUN_003365e0(*p, 10, n);
+            g_1dde7f0[j] = (signed char)FUN_003365e0(g_1dde7f0[j], 10, n);
             if (m & 1) {
                 FUN_0014e3f0(294, 0);
                 FUN_001a2e20(i);
-            } else if (*p < 8) {
+            } else if (g_1dde7f0[j] < 8) {
                 {
                     signed char *row = &g_9cb250[j * 9];
-                    row[*p] = FUN_003366d0(row[*p], 13, n);
+                    row[*(int *)((char *)g_1dde7f0 + j * 4)] = FUN_003366d0(row[g_1dde7f0[j]], 13, n);
                 }
             } else if (g_1dde7f0[j] == 8) {
                 if (m & 0xa0) {
