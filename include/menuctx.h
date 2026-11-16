@@ -44,19 +44,26 @@ typedef struct MenuCtx {
     int f54;   /* 0x54 */
     char pad58[0x5C - 0x58];
     int f5C;   /* 0x5C */
-    char pad60[0x64 - 0x60];
+    char pad60[0x61 - 0x60];
+    unsigned char f61;   /* 0x61 */
+    char pad62[0x64 - 0x62];
     unsigned char f64;   /* 0x64 */
     unsigned char f65;   /* 0x65 */
-    char pad66[0x68 - 0x66];
+    unsigned char f66;   /* 0x66 */
+    unsigned char f67;   /* 0x67 */
     unsigned char f68;   /* 0x68 */
-    char pad69[0x8E - 0x69];
+    char pad69[0x6C - 0x69];
+    unsigned short f6C;   /* 0x6C */
+    char pad6E[0x8E - 0x6E];
     unsigned char buf8E[0x400];   /* 0x8E */
-    char pad48E[0x4F1 - 0x48E];
+    char pad48E[0x4F0 - 0x48E];
+    unsigned char f4F0;   /* 0x4F0 */
     unsigned char f4F1;   /* 0x4F1 */
-    char pad4F2[0x4F6 - 0x4F2];
+    char pad4F2[0x4F5 - 0x4F2];
+    unsigned char f4F5;   /* 0x4F5 */
     unsigned char f4F6;   /* 0x4F6 */
     unsigned char f4F7;   /* 0x4F7 */
-    char pad4F8[0x4F9 - 0x4F8];
+    unsigned char f4F8;   /* 0x4F8 */
     unsigned char f4F9;   /* 0x4F9 */
     unsigned char f4FA;   /* 0x4FA */
     unsigned char f4FB;   /* 0x4FB */
@@ -66,7 +73,9 @@ typedef struct MenuCtx {
     unsigned char f4FF;   /* 0x4FF */
     unsigned char f500;   /* 0x500 */
     unsigned char f501;   /* 0x501 */
-    char pad502[0x524 - 0x502];
+    unsigned char f502;   /* 0x502 */
+    char pad503[0x504 - 0x503];
+    unsigned short f504[16];   /* 0x504 */
     unsigned char tbl[0x300];   /* 0x524 */
     MenuIn in;   /* 0x824 */
     char pad8B4[0xA94 - 0x8B4];
