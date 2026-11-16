@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 100.0% function match but image differs: 36-byte jump table at 0x404E40 (ends 0x404E64) is followed by g_404e68 (0x404E68, used by other code); --rodata needs 16-aligned END and CW pads each rodata object to 16, so the unit cannot own the table alone. Fixed vs 98.8%: FUN_0033cc90 takes int (cases 4-6 pass v, case 7 passes 7), final stores g_9e95c0=0 before g_1dde818=1. Needs infra: rodatabin piece starting at 0x404E64 (like FUN_00148e90) */
 #include "symbols.h"
 #include "practice.h"
 
