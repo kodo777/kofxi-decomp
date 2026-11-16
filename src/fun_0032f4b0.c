@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 100.0% objdiff but wrong rodata range at start (0x404630-0x404640); restarting with 0x404650 */
 #include "symbols.h"
 
 typedef struct {
