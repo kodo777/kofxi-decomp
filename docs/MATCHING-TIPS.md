@@ -230,3 +230,5 @@ A jump table, constant or local-array template that the original packs right bef
 - Inline asm is not a scheduling lever in CW 3.0.1 (tested on 0x31EA90): `asm { }` instructions are scheduled and even folded with the surrounding code, an empty block is no barrier, `#pragma optimizewithasm off` changed nothing.
 
 - **`slti at,v0,K; bnez at` (compare in `at`) vs ours `slti v0,v0,K; bnez v0`: write the comparison as `x > K-1` instead of `x >= K`** (short global, inside an `&&` chain). And a nested `if (a) { if (b) {...} } return 0;` gives the threaded `beqzl end; move v0,zero` on the outer test while `if (!a) return 0;` gives `bnez; nop; b end` (FUN_003543f0, 98.2% -> 100%).
+  The same for an early return on a `u8` global: `if (g <= 2) return;` gives `slti at,a1,3; bnezl at`, `if ((int)g < 3) return;` gives `slti a1` (FUN_00341cc0, 99.9% -> 100%).
+- **Volatile for one unit only: a self-referencing macro after the includes**, `#define g_x (*(volatile T *)&g_x)`. C does not re-expand it, every use in the file reloads, and other users of the symbol keep their code (no `make verify` fallout). FUN_00341cc0.
