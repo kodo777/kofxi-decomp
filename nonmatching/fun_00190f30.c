@@ -1,0 +1,175 @@
+/* NON-MATCHING best attempt: best 79.6%: structure/switch/loops match; remaining: h in s2 vs target s1 (s2var swapped), a0 table-value var lands in a1 and target uses bltzl likely-branch with move a0,zero in delay slot (ours bgez/nop/b), clamp var a0/a1 swap. Tried decl order, ternary, if/else, a1 reuse, switch vs if-chain (ascending switch matches). */
+#include "symbols.h"
+
+typedef struct { char pad0[0x10]; short f10; char pad12[4]; short f16; char pad18[0xa0]; unsigned char fb8; char padb9; signed char fba; } Hud;
+typedef struct { char pad[0x10]; Hud *h; } HudOwner;
+typedef struct { char pad[0x4ec]; short s4ec; short s4ee; } Memb;
+typedef struct { int count; char *ents; } L;
+
+extern Memb *side_getMemberField10(int side, int member);
+extern void FUN_0013aec0(L *l, short a1, unsigned short a2, short a3, float f0,
+                         short t0, short t1, short t2, short t3,
+                         unsigned short p0, unsigned short p1, unsigned char p2,
+                         float f1, float f2,
+                         unsigned short p3, unsigned short p4,
+                         int p5, int p6, int p7, int p8,
+                         short p9, short p10, short p11,
+                         short p12, short p13, short p14, int p15);
+extern void FUN_00314da0(char *a, char *p, unsigned n, float x, float y, float z);
+extern char s_364290[];
+extern short g_9bd9b8;
+extern signed char g_9bcec8;
+extern unsigned char g_9bcec0;
+extern short g_364ca0[][9];
+extern unsigned char g_9bda50;
+extern short g_9bda62, g_9bda64, g_9bda66, g_9bda68;
+extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8b0;
+
+/* FUN_00190f30 0x190F30, 2192 bytes */
+void FUN_00190f30(HudOwner *owner)
+{
+    Hud *h;
+    int col = 0x80fcb212;
+    char buf[584];
+    L l;
+    int i, j;
+    signed char s3 = 0;
+    short a0;
+    short s2, s3s, s4;
+    int a1;
+
+    h = owner->h;
+    l.ents = buf;
+    l.count = 0;
+    if (!(g_1d4d918 & 0x10000)) {
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 3; j++) {
+                Memb *m = side_getMemberField10(i, j);
+                if (m) {
+                    short v = m->s4ec;
+                    if (v) {
+                        if (i) g_9bd9b8 -= v;
+                        else g_9bd9b8 += v;
+                    }
+                    if (g_9bd9b8 < -89) g_9bd9b8 = -90;
+                    if (g_9bd9b8 >= 90) g_9bd9b8 = 90;
+                    if (s3 < m->s4ee) s3 = m->s4ee;
+                    m->s4ec = 0;
+                    m->s4ee = 0;
+                    if (s3) {
+                        g_9bcec8 = 0;
+                        g_9bcec0 = s3;
+                    }
+                }
+            }
+        }
+    }
+    if (g_9bcec8 < 0) a0 = 0;
+    else a0 = g_364ca0[g_9bcec0][g_9bcec8++];
+    if (a0 == 100) {
+        g_9bcec8 = -1;
+        a0 = 0;
+        g_9bcec0 = 0;
+    }
+    if (g_9bcec8 == -1 && (g_1d4d918 & 0x100)) {
+        switch (g_9bda50) {
+        case 0:
+            s2 = 90;
+            break;
+        case 1:
+            s2 = -90;
+            break;
+        case 2: {
+            int t = g_9bdb10 & 3;
+            if (t == 3) s2 = 0;
+            else if (t == 1) s2 = -90;
+            else s2 = 90;
+            break;
+        }
+        case 3:
+            break;
+        }
+        a1 = (short)(s2 - g_9bd9b8);
+        if (a1 < 4) {
+            if (a1 < -3) a1 = -4;
+        } else {
+            a1 = 4;
+        }
+        a0 = 0;
+        g_9bd9b8 += a1;
+    }
+    h->f10 = g_9bd9b8 + a0;
+    g_9bda66 = g_9bda60;
+    if ((g_1d4d918 & 4) && !(g_1d4d918 & ~7) && g_9bda62 >= 0) {
+        g_9bda68++;
+        if (!(g_9ba208 & 0x10)) {
+            g_9bda62--;
+            if (g_9bda62 < 0) {
+                g_9bda62 = g_9bda64;
+                g_9bda60--;
+            }
+            if (g_9bda60 < 0) {
+                g_9bda60 = 0;
+                g_1d4d918 |= 0x40000;
+            }
+        }
+    }
+    g_415c60 = g_9bda60;
+    if (g_9bda66 != g_9bda60) {
+        if (g_9bda60 >= 11) h->fb8 = 16;
+        else h->fb8 = 32;
+    }
+    switch (h->fb8) {
+    case 33:
+    case 17:
+        break;
+    case 0:
+        FUN_00323890(37, 1, 2);
+        h->fb8 = 1;
+    case 1:
+        if (FUN_00323b40(37, 2)) {
+            if (g_9bda60 >= 11) h->fb8 = 16;
+            else h->fb8 = 32;
+        }
+        break;
+    case 16:
+        if (g_9bda60 % 10 != 9) FUN_00323890(41, 1, 2);
+        else FUN_00323890(39, 1, 2);
+        h->fb8 = 17;
+        break;
+    case 32:
+        if (g_9bda60 % 10 != 9) FUN_00323890(42, 1, 2);
+        else FUN_00323890(40, 1, 2);
+        h->fb8 = 33;
+        break;
+    }
+    if (g_9bd9b8 > 0) col = 0x80ff0000;
+    if (g_9bd9b8 < 0) col = 0x800000ff;
+    a1 = 1;
+    s4 = g_9bc8a0;
+    s3s = g_9bc8a4;
+    s2 = (g_9bc8b0 - g_9bc8a4) / 2.0f;
+    if (g_9bda60 < 11 && !(g_1d4d918 & 0x10100)) {
+        if (!(h->fba & 4)) a1 = 0;
+        h->fba++;
+    }
+    if (g_9bc8a8 == 0.0f) a1 = 0;
+    if (a1) {
+        if (g_settings.opt3 != 1) {
+            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+                         128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
+        } else {
+            short y2;
+            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+                         128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, h->f10, 8192);
+            y2 = s3s + s2;
+            FUN_0013aec0(&l, 1, s4, y2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+                         128, 128, col, col, col, col, 64, 0, 0, 0, 0, h->f10, 8192);
+            FUN_0013aec0(&l, 3, s4, y2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+                         128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, h->f10, 0);
+        }
+    }
+    h->f16 += 4;
+    if (h->f16 >= 0) h->f16 = 0;
+    FUN_00314da0(s_364290, buf, l.count, 0.0f, 0.0f, g_9bc8a8);
+}
