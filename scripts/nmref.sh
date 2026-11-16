@@ -5,8 +5,8 @@
 # Usage: scripts/nmref.sh UNIT   (N=lines of diff to show, default 10)
 set -u
 R=$(cd "$(dirname "$0")/.." && pwd); u=${1:?usage: scripts/nmref.sh UNIT}; cd "$R"; S=$R/build/nmcheck; mkdir -p "$S/ref"
-cc=$R/tools/compilers/mwcps2-3.0.1b198-051011
-comp() { (cd "$cc" && MWCIncludes=/nonexistent "$R/tools/bin/wibo" mwccps2.exe -c -lang c -sdatathreshold 0 -O4,p -i "$1/src" -i "$1/include" -o "$3" "$2" >/dev/null 2>&1); }
+# compiled through scripts/gap.sh like the build (fixed environment and path)
+comp() { rm -f "$3"; "$R/scripts/gap.sh" mwcps2-3.0.1b198-051011 "$2" "$3" -O4,p -i "$1/src" -i "$1/include" >/dev/null 2>&1; }
 dis() { mips64-linux-gnu-objdump -d -r -m mips:5900 "$1" | sed -n '/<[A-Za-z_].*>:$/,$p' | sed 's/^ *[0-9a-f]*:\t[0-9a-f ]*\t//' ; }
 d=$S/ref/$u; found=
 for c in $(git log --format=%h -- nonmatching/$u.c); do   # newest commit of the attempt that compiled with its own headers
