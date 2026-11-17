@@ -901,7 +901,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 889 | 0x17a650 | FUN_0017a650 | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
 | 890 | 0x1873f0 | FUN_001873f0 | 688 | leaf | - |  | matched | src/fun_001873f0.c |
 | 891 | 0x307c60 | FUN_00307c60 | 704 | leaf | - |  | matched | src/fun_00307c60.c |
-| 892 | 0x3561a0 | FUN_003561a0 | 704 | leaf | - |  | todo |  |
+| 892 | 0x3561a0 | FUN_003561a0 | 704 | leaf | - |  | todo | retry: best 68.8%: re-scored alone after the row split 2026-11-17 |
 | 893 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 99.4%: or-chains fixed with accumulator form (r = x; r /= y & 0xF0; ...). Only diff: r &= c (int c) emits andi v1,a2,0xffff before and (target: and v0,v0,a2; andi). Tried: return r & c (98.9%), unsigned short c (andi before beqz instead, 99.4%). Next: r as int local / (unsigned short)(r & c) cast / c as unsigned int |
 | 894 | 0x357ae0 | FUN_00357ae0 | 736 | leaf | - |  | matched | src/fun_00357ae0.c |
 | 895 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | parked | parked after batch 20261101-203811 / batch note: best 91.8%: bounds checks now match as one 'if (x0 > 640 // xw < 0 // y0 > 480 // yh < 0) return;' (bgezl+b chain ok); computing x1/y1 before xw/yh fixed xw/yh regs (t4/v1). Left: w/h/x0/y0 get a4-a7 instead of target t0-t3 (regs 8-11 vs target 9/8/11/10 order), then cascading ordering in the g_1da29e0/e block and the 1000.0f trunc (bc1tl). Tried: inlining xw/yh (worse), w/h declared first |
