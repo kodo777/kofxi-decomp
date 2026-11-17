@@ -2919,7 +2919,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2907 | 0x337e70 | FUN_00337e70 | 1376 | rest | calls14,rodata5 | 0014d0e0 task_create 00301ae0 003059e0 003302f0 00330330 003 | matched | src/fun_00337e70.c |
 | 2908 | 0x308b70 | FUN_00308b70 | 1408 | rest | calls2,rodata1 | 00103ac8 001284a8 | parked | parked after batch 20261116-001500 / batch note: best 86.8%: structure/offsets right (3x-unrolled 103ac8 loops, __int128 out ptr with out++, g_nodes2 first test, sq zero stores). Diffs: s0/s4 swapped (target s=s0,out=s4; out loaded first), (n<<16)>>2>>6 folds to >>8 in ours, out[4] 64-bit constant building order (y<<37 / 0x20000000<<32 or'ing), z[] init order. Tried decl order permutations, t=r->tex local, ternary x/y. |
 | 2909 | 0x153930 | FUN_00153930 | 1424 | rest | calls3,fpu | 0019f290 0019f340 0031b310 | parked | parked after batch 20261116-001500 / batch note: best 66.7%: sx (scrollX) load order/sign-extend, key-frame table needs split symbols (e82c/e82e/e830/e832/e836 stride 4), reg allocation (target uses t-regs, ours a-regs) differ; tried decl order of locals, scalar globals, separate table symbols |
-| 2910 | 0x196410 | FUN_00196410 | 1440 | rest | calls4 | 001969b0 00196ae0 00196f10 00197070 | skip | unit range embeds 13 hand-style 16-byte j-thunks (0x196680-0x196740, j+nop+pad) plus two further functions (0x196750, 0x196860) addressed via table 0x366040; thunks cannot be expressed in C, needs a split of the row |
+| 2910 | 0x196410 | FUN_00196410 | 624 | rest | calls4 | 001969b0 00196ae0 00196f10 00197070 | todo | row split 2026-11-17: was 1440 bytes incl. 13 j-thunk callbacks (0x196680-0x196740) and FUN_00196750/FUN_00196860 of table 0x366040, now their own rows; was skip |
 | 2911 | 0x19f780 | FUN_0019f780 | 1440 | rest | calls4,rodata3 | 001229d8 00122ec8 00122f78 00342f70 | parked | parked after batch 20261116-001500 / batch note: best 99.5%: only the t-6<3 early return in the final branch differs (target beqz at; nop; move v0,s0; b end; nop, ours fills the b delay slot with move); tried flat/nested returns, // merge, switch(6,7,8) (adds jump table); double temp + d*=K and int a/char b params were the key fixes; also jump table symbols differ by name only |
 | 2912 | 0x3303d0 | FUN_003303d0 | 1440 | rest | calls20,rodata6 | 0014cb80 slots_resetGlobals 0014e3f0 00153870 task_create 00 | matched | src/fun_003303d0.c |
 | 2913 | 0x332980 | FUN_00332980 | 1440 | rest | calls12,rodata3 | 0014e3f0 task_create 00156380 001a2e20 001a30f0 001a3180 003 | parked | parked after batch 20261116-153707 / batch note: best 99.4%: case-2 regalloc fixed by writing the row-store index as *(int *)((char *)g_1dde7f0 + j*4) (defeats CSE, gives the post-call reload) + task_create(...)->data->f1c = i in one statement; left: case-1 second task_create loop keeps (i&0xffff) in s1 instead of a1 and schedules move t0 before it; try a temp for i / unsigned short cast at the store |
@@ -2993,3 +2993,18 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2981 | 0x30e8c0 | FUN_0030e8c0 | 4272 | rest | calls40,fpu,rodata18 | 0012e930 0012f7f0 0012f9c0 0013b460 0013b5e0 0013b720 0014b0 | todo |  |
 | 2982 | 0x19d740 | FUN_0019d740 | 5024 | rest | calls19,rodata12 | slots_resetGlobals scene_change 00156350 00174c40 0018a1c0 s | todo |  |
 | 2983 | 0x199510 | FUN_00199510 | 6048 | rest | calls3,rodata16 | 0019f5f0 0019f600 heap_allocFirstFit64 | todo |  |
+| 2984 | 0x196680 | FUN_00196680 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2985 | 0x196690 | FUN_00196690 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2986 | 0x1966a0 | FUN_001966a0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2987 | 0x1966b0 | FUN_001966b0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2988 | 0x1966c0 | FUN_001966c0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2989 | 0x1966d0 | FUN_001966d0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2990 | 0x1966e0 | FUN_001966e0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2991 | 0x1966f0 | FUN_001966f0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2992 | 0x196700 | FUN_00196700 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2993 | 0x196710 | FUN_00196710 | 16 | rest | calls1 | 00196860 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2994 | 0x196720 | FUN_00196720 | 16 | rest | calls1 | 00196860 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2995 | 0x196730 | FUN_00196730 | 16 | rest | calls1 | 00196860 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2996 | 0x196740 | FUN_00196740 | 16 | rest | calls1 | 00196860 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2997 | 0x196750 | FUN_00196750 | 272 | leaf | - |  | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 2998 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |

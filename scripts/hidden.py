@@ -8,7 +8,9 @@ past. Zero words after it are padding; the next non-zero word is a candidate sta
   jtcase   referenced from a table that code inside the parent loads (a switch case body after the last jr ra): not a function
   leaf     16-aligned, neither: reported only (could be dead code or a jump-table case body)
   unaligned not 16-aligned (shared tail or an 8-mod-16 library piece): reported only
-Prints a summary; --write puts the accepted ones into config/extra_starts.tsv (addr, parent, kind, size). Reads the ELF and build/labels.json only."""
+Prints a summary; --write puts the accepted ones into config/extra_starts.tsv (addr, parent, kind, size). Reads the ELF and build/labels.json only.
+Rows of kind `manual` in config/extra_starts.tsv are added by hand and kept by --write: starts this walk gets wrong, e.g. 0x196680..0x196740,
+16-byte `j f; nop` callbacks of a table (0x366040) that their parent calls through `jalr` (classified jtcase), and the two functions they reach."""
 import json, struct, sys
 OFF = 0xFFF00; CODE_HI = 0x358400; DATA_LO = 0x358400
 e = open('analysis/work/SLPS_256.60', 'rb').read()
@@ -81,10 +83,13 @@ for k in ('data', 'codeptr', 'prologue', 'jtcase', 'leaf', 'unaligned'):
     v = by.get(k, []); print('  %-9s %4d pieces, %6d function bytes (%d incl. padding)' % (k, len(v), sum(r[3] for r in v), sum(r[4] for r in v)))
 if '--write' in sys.argv:
     acc = [r for r in rows if r[2] in ('data', 'codeptr', 'prologue')]
+    keep = [l for l in open('config/extra_starts.tsv') if l.split('\t')[2:3] == ['manual']] if __import__('os').path.exists('config/extra_starts.tsv') else []
+    have = {int(l.split('\t')[0], 16) for l in keep}; acc = [r for r in acc if r[0] not in have]
     with open('config/extra_starts.tsv', 'w') as f:
         f.write('# addr\tparent\tkind\tsize : real function starts missed by Ghidra/jal scan (scripts/hidden.py --write); fingerprint.py adds them to the function starts\n')
         for p, par, k, sz, _ in acc: f.write('0x%x\t0x%x\t%s\t%d\n' % (p, par, k, sz))
-    print('wrote config/extra_starts.tsv: %d starts' % len(acc))
+        f.writelines(keep)
+    print('wrote config/extra_starts.tsv: %d starts (+%d manual kept)' % (len(acc), len(keep)))
 else:
     for r in rows[:15]: print('  0x%x in 0x%x %-9s %d bytes' % (r[0], r[1], r[2], r[3]))
     print('  ... (--write records the data/prologue ones)')
