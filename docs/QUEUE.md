@@ -501,7 +501,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 489 | 0x14d2a0 | FUN_0014d2a0 | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
 | 490 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
 | 491 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
-| 492 | 0x158f60 | FUN_00158f60 | 80 | leaf | - |  | todo | retry: best 0%: re-scored alone after the row split 2026-11-17 |
+| 492 | 0x158f60 | FUN_00158f60 | 80 | leaf | - |  | matched | src/fun_00158f60.c |
 | 493 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 494 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
 | 495 | 0x15ee90 | callQueueA_push | 80 | leaf | - |  | matched | src/fun_0015ee90.c |

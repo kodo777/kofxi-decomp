@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 0%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 
 typedef struct S158e30 {
@@ -26,6 +25,20 @@ extern void FUN_0015c820(O158e30 *, int, int);
 extern void FUN_0015c600(void);
 
 /* FUN_00158e30 0x158E30 */
+
+typedef struct S158f60 {
+    char pad[0x319];
+    unsigned char f319;
+    char pad1[9];
+    unsigned char f323;
+    char pad2[9];
+    unsigned char f32d;
+    char pad3[9];
+    unsigned char f337;
+} S158f60;
+typedef struct O158f60 { char pad[0x10]; S158f60 *p; } O158f60;
+
+/* FUN_00158f60 0x158F60 */
 int FUN_00158f60(int a0, O158f60 *o)
 {
     if (o) {
