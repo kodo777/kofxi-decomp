@@ -1039,7 +1039,8 @@ segments:
       - [0x7D640, c, fun_0017d540]   # game
       - [0x7D670, c, fun_0017d570]   # game
       - [0x7D6A0, c, fun_0017d5a0]   # game
-      - [0x7D6D0, asm, game_17d5d0]   # game
+      - [0x7D6D0, c, fun_0017d5d0]   # game
+      - [0x7D6F0, asm, game_17d5f0]   # game
       - [0x7D890, c, fun_0017d790]   # game
       - [0x7D930, c, fun_0017d830]   # game
       - [0x7DA50, c, fun_0017d950]   # game
