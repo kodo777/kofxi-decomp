@@ -240,12 +240,12 @@ for i, l in enumerate(L):
     if len(c) > 9 and c[1].isdigit():
         if c[8] == 'retry':
             if keep is None: keep = c[2]
-            else: L[i] = l.replace('| retry |', '| parked |', 1)
+            else: c[8] = 'parked'; L[i] = ' | '.join(c).strip()
         elif c[8] == 'todo' and todo is None: todo = c[2]
 if keep is None:   # no retry row in the queue: make the first parked row one
     for i, l in enumerate(L):
         c = [x.strip() for x in l.split('|')]
-        if len(c) > 9 and c[1].isdigit() and c[8] == 'parked': L[i] = l.replace('| parked |', '| retry |', 1); keep = c[2]; break
+        if len(c) > 9 and c[1].isdigit() and c[8] == 'parked': c[8] = 'retry'; L[i] = ' | '.join(c).strip(); keep = c[2]; break
 open('docs/QUEUE.md', 'w').write('\n'.join(L)); print(keep, todo)
 PY
 )
@@ -266,7 +266,7 @@ python3 -I - <<'PY'
 L = open('docs/QUEUE.md').read().split('\n')
 for i, l in enumerate(L):
     c = [x.strip() for x in l.split('|')]
-    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): L[i] = l.replace('| %s |' % c[8], '| skip |', 1)
+    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): c[8] = 'skip'; L[i] = ' | '.join(c).strip()
 open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY
 git commit -qam "test: no todo/retry rows"; printf 'none\n' > "$BASE/actions"; PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario overnight parked fall-through (row $PROW, N=1)"
