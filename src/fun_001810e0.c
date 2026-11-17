@@ -1,0 +1,323 @@
+#include "symbols.h"
+
+typedef struct O1810 O1810;
+struct O1810 {
+    char pad000[0x8c];
+    unsigned char f8c;
+    char pad08d[0xdc - 0x8d];
+    unsigned int fdc;
+    char pad0e0[0xf2 - 0xe0];
+    unsigned short ff2;
+    char pad0f4[0xf7 - 0xf4];
+    unsigned char ff7;
+    char pad0f8[0x270 - 0xf8];
+    unsigned int f270;
+    char pad274[0x27e - 0x274];
+    unsigned char f27e;
+    unsigned char f27f;
+    char pad280[0x287 - 0x280];
+    unsigned char f287;
+    char pad288[0x28a - 0x288];
+    unsigned char f28a;
+    char pad28b;
+    short f28c[1];
+    char pad28e[0x35c - 0x28e];
+    unsigned char f35c;
+    unsigned char f35d;
+    char pad35e[2];
+    int f360;
+    O1810 *f364;
+    unsigned char f368;
+    char pad369[3];
+    unsigned char f36c;
+    unsigned char f36d;
+    unsigned char f36e;
+    char pad36f;
+    int f370;
+    O1810 *f374;
+    unsigned char f378;
+    char pad379[0x37c - 0x379];
+    short f37c;
+    short f37e;
+    char pad380;
+    unsigned char f381;
+    char pad382[0x39a - 0x382];
+    short f39a;
+    char pad39c[0x494 - 0x39c];
+    unsigned int f494;
+    unsigned int f498;
+    unsigned int f49c;
+    char pad4a0[0x4eb - 0x4a0];
+    unsigned char f4eb;
+    char pad4ec[0x50c - 0x4ec];
+    short f50c;
+    char pad50e[0x518 - 0x50e];
+    O1810 *f518;
+    O1810 *f51c;
+    char f520[0x530 - 0x520];
+    unsigned int f530;
+    unsigned short f534;
+    char pad536[0x57d - 0x536];
+    signed char f57d;
+    unsigned char f57e;
+    char pad57f[0x5dc - 0x57f];
+    int *f5dc;
+    char pad5e0[0x5f8 - 0x5e0];
+    short f5f8[1];
+};
+
+extern void FUN_00185fc0(O1810 *p);
+extern void FUN_001899a0(O1810 *p);
+extern void FUN_0019f580(void *d, void *s, int n);
+extern void FUN_0017ea30(O1810 *p);
+extern void FUN_0017e850(void);
+extern char *FUN_0018a010(unsigned int id);
+extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
+extern short FUN_0017fed0(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
+extern short FUN_0017fe30(O1810 *a, int b, unsigned char c, unsigned short *out);
+extern signed char FUN_0017fba0(O1810 *p, int a, int b);
+extern short FUN_00180640(O1810 *a, void *b);
+extern void FUN_0018b4f0(O1810 *p);
+extern int FUN_0018b570(O1810 *p);
+extern void FUN_00180130(O1810 *p);
+extern void FUN_00180170(O1810 *p);
+extern void FUN_001800f0(O1810 *p);
+extern void FUN_0018c780(O1810 *p, int a);
+extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
+extern void FUN_0017f860(O1810 *p, unsigned short a);
+extern int *FUN_00189f60(unsigned int a);
+extern void FUN_00180e00(O1810 *p, unsigned char flag);
+extern void FUN_001a0e50(O1810 *p, int flag);
+extern void FUN_0012fe90(unsigned int x, int a);
+extern void array_setS16(short *arr, int idx, int val);
+extern void FUN_001619d0(short *p, int mode);
+extern int FUN_00180230(O1810 *a, O1810 *p, unsigned char c);
+
+/* FUN_001810e0 0x1810E0, 2368 bytes */
+short FUN_001810e0(O1810 *o)
+{
+    short r = -1;
+    unsigned short flags = 0;
+    unsigned char tbl[8] = { 0, 1, 2, 0, 0, 1, 2, 0 };
+    int n;
+    O1810 *s;
+    unsigned char k;
+    unsigned char c;
+    int *v;
+
+    o->f4eb = 0;
+    if (o->f35c == 1)
+        FUN_00185fc0(o);
+    if (o->f36c == 1) {
+        s = o->f374;
+        o->f498 &= ~0xc00;
+        FUN_001899a0(o);
+        k = o->ff7;
+        o->f36d &= 0x7f;
+        FUN_0019f580(o->f520, &o->f36c, 16);
+        o->f518 = s;
+        if (o->f36e & 0x20)
+            o->f4eb = 1;
+        if (o->f36d != 0x6f) {
+            FUN_0017ea30(o);
+            o->ff2 = 0xffff;
+            o->f270 &= 0xffedb7ff;
+        }
+        switch (o->f36e & 3) {
+        case 0:
+            o->f530 &= ~0xc0;
+            o->f8c &= 0x7f;
+            break;
+        case 1:
+            o->f530 |= 0x40;
+            break;
+        case 2:
+            o->f530 |= 0x80;
+            break;
+        case 3:
+            o->f8c |= 0x80;
+            break;
+        }
+        if (o->f36d != 0x6f) {
+            if (o->f36e & 4)
+                o->f530 |= 0x100;
+            c = o->f8c;
+            if ((unsigned char)(c & 2) == (unsigned char)(s->f8c & 2)) {
+                if (c & 0x80)
+                    o->f8c = c & 0x7f;
+                else
+                    o->f8c = c | 0x80;
+            }
+            o->f57e = 1;
+        }
+        if (s->f287 & 1)
+            o->f49c |= 0x20000000;
+        else
+            o->f49c &= ~0x20000000;
+        if (o->f36d >= 0x70) {
+            FUN_0018a010(o->fdc);
+            if (o->f35c == 1 && o->f360 == o->f370) {
+                o->f36d = 0x30;
+                FUN_0019f580(o->f520, &o->f36c, 16);
+                FUN_0017e850();
+            }
+        }
+        if (o->f36d >= 0x70) {
+            o->f51c = s;
+            switch (FUN_0017fdd0((O1810 *)s, o->f378)) {
+            case 0:
+                r = FUN_0017fed0(o->f51c, 0, o->f36d - 0x70, &flags);
+                if (!(flags & 0x200)) {
+                    if (o->f8c & 0x80)
+                        o->f8c &= 0x7f;
+                    if (o->f36e & 0x40)
+                        o->f8c &= 0xfd;
+                    else
+                        o->f8c |= 2;
+                }
+                o->f50c = r;
+                break;
+            case 1:
+            case 2:
+                o->f530 |= 0x400;
+                break;
+            case 3:
+                o->f530 |= 0x800;
+                break;
+            }
+            o->f57d = FUN_0017fba0(o, 0, 0);
+            o->f39a += 2;
+        } else if (o->f36d == 0x6f) {
+            r = -1;
+            o->f530 |= 0x1000;
+            o->f57d = 0;
+        } else {
+            r = o->f50c = FUN_00180640(o, &o->f36c);
+            o->f57d = FUN_0017fba0(o, 0, 1);
+        }
+        if (o->f530 & 0x400) {
+            FUN_0018b4f0(o);
+            if (FUN_0018b570(o)) {
+                if (o->f8c & 0x80)
+                    o->f8c = o->f8c & 0x7f;
+                else
+                    o->f8c = o->f8c | 0x80;
+            }
+            FUN_00180130(o);
+            FUN_0018c780(o, 1);
+            o->f57e = 1;
+            o->f57d = FUN_0017fba0(o, 0, 2);
+            FUN_00180c40(o, o->f57d, 0);
+            FUN_00180170(o);
+            o->f534 = 0;
+            FUN_0017f860(o, o->f534);
+            if (!(o->f36e & 0x10))
+                FUN_0015c870(0x101, FUN_00189f20(o->fdc), o->f37c, o->f37e, o->f381, 0);
+            return r;
+        }
+        if (o->f530 & 0x800) {
+            o->f8c &= 0x7f;
+            FUN_00180130(o);
+            FUN_0018c780(o, 2);
+            o->f57e = 0;
+            o->f57d = FUN_0017fba0(o, 0, 0);
+            FUN_00180c40(o, o->f57d, 0);
+            FUN_00180170(o);
+            if (!(o->f36e & 0x10)) {
+                if (s->f5dc)
+                    v = s->f5dc;
+                else
+                    v = FUN_00189f60(o->fdc);
+                FUN_0015c870(0x101, v, o->f37c, o->f37e, o->f381, 0);
+            }
+        } else {
+            if (r != -1) {
+                FUN_00180130(o);
+                FUN_00180e00(o, k);
+                g_sides[(s->fdc & 0xc) >> 2].b07++;
+            }
+            FUN_001a0e50(s, 0);
+            FUN_0012fe90(o->fdc, 1);
+            o->f28a = 0;
+            if (o->f530 & 0x1000) {
+                FUN_0018c780(o, 0);
+                o->f57d = 0;
+                FUN_00180c40(o, o->f57d, 0);
+                FUN_00180170(o);
+                k = (s->f27f & 0xf0) >> 4;
+                n = k;
+                if (n) {
+                    array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
+                    FUN_0015c870(0x102, FUN_00189f20(o->fdc), n);
+                } else {
+                    array_setS16(o->f28c, 1, 0);
+                }
+            } else {
+            FUN_0018c780(o, 0);
+            FUN_00180c40(o, o->f57d, flags);
+            FUN_00180170(o);
+            k = (s->f27f & 0xf0) >> 4;
+            if (o->f57d)
+                o->f534 = flags;
+            else
+                o->f534 = flags & ~0x40;
+            FUN_0017f860(o, o->f534);
+            if (!(o->f36e & 8)) {
+                if (s->f5dc)
+                    v = s->f5dc;
+                else
+                    v = FUN_00189f60(o->fdc);
+                FUN_0015c870(0x100, v, o->f37c, o->f37e, o->f381, (s->f27e & 0x70) >> 4, k);
+            }
+            n = k;
+            if (n) {
+                array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
+                FUN_0015c870(0x102, FUN_00189f20(o->fdc), n);
+            } else {
+                array_setS16(o->f28c, 1, 0);
+            }
+            if (o->f57d)
+                FUN_001619d0(o->f5f8, tbl[o->f381]);
+            }
+            return r;
+        }
+    }
+    if (o->f35c == 1) {
+    s = o->f364;
+    if (!(s->fdc & 0x300)) {
+        FUN_00180170(o);
+        return -1;
+    }
+    if (o->f287 & 2)
+        o->f49c &= ~0x10000000;
+    else
+        o->f49c |= 0x10000000;
+    o->f270 &= ~0x600;
+    o->f518 = s;
+    FUN_0012fe90(o->fdc, 0);
+    o->f28a = 0;
+    o->f57e = 0;
+    o->f368 &= 0x7f;
+    if (o->f368 != 0x6f) {
+        if (o->f368 >= 0x70) {
+            o->f51c = o->f364;
+            switch (FUN_0017fdd0(o, o->f35d)) {
+            case 0:
+                r = FUN_0017fe30(o, 0, o->f368 - 0x70, &flags);
+                break;
+            }
+        }
+        FUN_001800f0(o);
+        if (!FUN_00180230(o->f364, o, o->f35d)) {
+            o->f494 |= 0x80000;
+            if (o->f368 >= 0x70)
+                o->f39a++;
+        }
+        o->f57d = FUN_0017fba0(o, 1, 0);
+        FUN_00180c40(o, o->f57d, 0);
+    }
+    FUN_00180170(o);
+    return r;
+    }
+    return -1;
+}

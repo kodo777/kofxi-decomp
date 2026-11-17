@@ -581,3 +581,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Progress: game functions 2499/3044 (82.10%), bytes 55.77%.
 - Noted, not changed: calib/symbols.tsv has two stray labels at function addresses, s_3465e0 and s_352240 (added with the 0x34B170 and 0x3540B0 matches), so splat names those functions s_...; QUEUE.md keeps FUN_ names.
 - match FUN_0033ea40 (0x33EA40, 2176 B, ex-skip): menu state machine, two jump tables owned via --rodata 0x404f10 0x404f70 (state-4 table precedes state-1 table in rodata yet straight source order matched).
+- match FUN_001810e0 (0x1810E0, 2368 B, ex-skip, 3 attempts): actor state handler, local u8[8] template owned via --rodata 0x363c90 0x363c98; levers: `flags = 0` declared before the array, u8 count copied to an int for the 0x102 call (no extra andi), array_setS16 value declared int, shared `return r` after the 0x1000 if/else.
