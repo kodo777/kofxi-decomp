@@ -22,14 +22,14 @@ typedef struct Challenge {
     unsigned int  w24;          /* 0xEF4 */
     unsigned int  w28;          /* 0xEF8 */
     unsigned char b2c;          /* 0xEFC sb, = g_3d986b by FUN_00356000 */
-    unsigned char pad2d[0x30 - 0x2d];
+    unsigned char b2d[3];       /* 0xEFD..0xEFF = FUN_0033de90() x3, or 0/4/2, 30/31/32 by FUN_00352240 */
     unsigned char b30;          /* 0xF00 = 1 by the lesson steps (was the separate symbol g_1dfbf00) */
     unsigned char pad31;
     unsigned short h32;         /* 0xF02 */
     unsigned char b34, b35, b36, b37, b38, b39; /* 0xF04..0xF09 copied to g_sides[0/1].b28.. by FUN_00353500 */
     short         h3a;          /* 0xF0A = 2/8/30, = -1 by FUN_00357390 (li -1: signed short, confirmed) */
     unsigned short perSide[2];  /* 0xF0C indexed by g_9e9720 (side), cleared/set by the lesson steps (confirmed u16 array) */
-    unsigned char pad40[0x44 - 0x40];
+    unsigned short h40, h42;    /* 0xF10, 0xF12 = 112 with perSide[] by FUN_00352240 */
     unsigned char b44, b45, b46;/* 0xF14..0xF16 */
 } Challenge;
 
