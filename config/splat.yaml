@@ -1415,7 +1415,8 @@ segments:
       - [0x94F10, asm, game_194e10]   # game
       - [0x94F60, c, fun_00194e60]   # game
       - [0x94F70, c, fun_00194e70]   # game
-      - [0x94FC0, asm, game_194ec0]   # game
+      - [0x94FC0, c, fun_00194ec0]   # game
+      - [0x95010, asm, game_194f10]   # game
       - [0x95060, c, fun_00194f60]   # game
       - [0x950B0, c, fun_00194fb0]   # game
       - [0x95100, c, fun_00195000]   # game
