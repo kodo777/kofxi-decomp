@@ -24,7 +24,7 @@
 #   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (95) % -> one Opus retry. Opus is for structural/instruction differences.
-# Environment: ITEM_TIMEOUT (2400 s), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL,
+# Environment: ITEM_TIMEOUT (2400 s per started KB of the function, up to ITEM_SCALE_MAX = 3 times; --max-turns 120 scales the same way), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL,
 #   PERM_H (2) / PERM_JOBS (3): hours per queued permuter item and its job count, PERM_PARKED_H (3, 0 disables): hours per parked-tier item.
 # Parked-permuter tier: pre-flight starts scripts/permute_all.sh (one worker, PERM_JOBS jobs) if it is not running; when its queue is empty it
 #   permutes parked rows (scripts/parked_perm.py) while the nightly run is active. Score-0 results are ported by the permport step below.
@@ -36,6 +36,7 @@ N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked] N [attempt-limit]}
 DEFER_MIN=${DEFER_MIN:-80}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
+ITEM_SCALE_MAX=${ITEM_SCALE_MAX:-3}
 ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
 OPUS_MAX=${OPUS_MAX:-3}
@@ -130,13 +131,16 @@ clean_strays() {
 
 # run_item MODEL ADDR LIMIT TAG : one headless attempt, then the housekeeping checks. Returns 0 to continue, 1 to stop the batch (code/reason set).
 run_item() {
-  local model=$1 addr=$2 limit=$3 tag=$4 log rc
+  local model=$1 addr=$2 limit=$3 tag=$4 log rc sz kb tmo turns
   log=logs/$STAMP-$addr$tag.txt
-  say "    [$model] $addr -> $log"
-  timeout "$ITEM_TIMEOUT" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop.${PROMPT_EXTRA:+
+  # time and turn budget scale with the function: ITEM_TIMEOUT / 120 turns per started KB of the row, at most ITEM_SCALE_MAX (3) times that
+  sz=$(python3 -I scripts/fn.py size "$addr" 2>/dev/null); kb=$(( (${sz:-0} + 1023) / 1024 )); [ "$kb" -lt 1 ] && kb=1; [ "$kb" -gt "$ITEM_SCALE_MAX" ] && kb=$ITEM_SCALE_MAX
+  tmo=$((ITEM_TIMEOUT * kb)); turns=$((120 * kb))
+  say "    [$model] $addr -> $log${sz:+ (${sz} bytes: timeout ${tmo}s, $turns turns)}"
+  timeout "$tmo" claude --model "$model" -p "/match-function $addr (attempt limit $limit). Work on this address only, then stop.${PROMPT_EXTRA:+
 
 $PROMPT_EXTRA}" \
-    --permission-mode acceptEdits --max-turns 120 --allowedTools "${ALLOWED[@]}" > "$log" 2>&1
+    --permission-mode acceptEdits --max-turns "$turns" --allowedTools "${ALLOWED[@]}" > "$log" 2>&1
   rc=$?
   if [ $rc -ne 0 ]; then
     reason="claude exited with $rc on $addr (see $log; 124 = per-item timeout, otherwise e.g. usage limit)"

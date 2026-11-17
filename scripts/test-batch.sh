@@ -165,6 +165,11 @@ echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "re
 git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
+# per-item budget: ITEM_TIMEOUT (120 s in these tests) and 120 turns per started KB of the row, at most 3 times
+check_scale() {   # check_scale ADDR OUTPUT
+  local sz kb; sz=$(python3 -I scripts/fn.py size "$1"); kb=$(( (sz + 1023) / 1024 )); [ $kb -lt 1 ] && kb=1; [ $kb -gt 3 ] && kb=3
+  echo "$2" | grep -q "$1 -> .*($sz bytes: timeout $((120 * kb))s, $((120 * kb)) turns)" && ok "$1 ($sz bytes): timeout $((120 * kb)) s, $((120 * kb)) turns" || bad "$1 ($sz bytes): no 'timeout $((120 * kb))s, $((120 * kb)) turns' line"
+}
 # skip is human-only: fn.py skip refuses without --human (exit 2, row unchanged); batch.sh parks (never skips) a row whose Opus retry ended without a result
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 SROW=$(python3 -I scripts/fn.py peek); nskip0=$(grep -c '| skip |' docs/QUEUE.md)
@@ -172,6 +177,7 @@ python3 -I scripts/fn.py skip "$SROW" "test" >/dev/null 2>&1; rc=$?
 [ "$rc" = 2 ] && [ "$(python3 -I scripts/fn.py status "$SROW")" = todo ] && ok "fn.py skip without --human refused (exit 2, row still todo)" || bad "fn.py skip without --human: exit $rc, status $(python3 -I scripts/fn.py status "$SROW")"
 python3 -I scripts/fn.py skip "$SROW" "test" --human >/dev/null 2>&1 && [ "$(python3 -I scripts/fn.py status "$SROW")" = skip ] && ok "fn.py skip --human marks the row skip" || bad "fn.py skip --human did not mark $SROW skip"
 RUN_OPUS_MAX=1 run retrypark 1 "fail96 none" 0
+check_scale "$SROW" "$LAST_OUT"
 echo "$LAST_OUT" | grep -q "escalating $SROW" && ok "96% failure escalated to the Opus retry" || bad "no 'escalating $SROW' line"
 [ "$(python3 -I scripts/fn.py status "$SROW")" = parked ] && ok "retry without a result: row parked" || bad "row $SROW status $(python3 -I scripts/fn.py status "$SROW"), expected parked"
 grep "| $SROW |" docs/QUEUE.md | grep -q 'ended without a result' && ok "park note says why" || bad "park note: $(grep "| $SROW |" docs/QUEUE.md | cut -d'|' -f10 | cut -c1-120)"
@@ -250,6 +256,7 @@ echo "$out" | grep -E '^\[[0-9]+/[0-9]+\]|round:|exited|stopping' | sed 's/^/   
 [ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
 items=$(echo "$out" | grep -o '^\[[0-9]*/[0-9]*\] 0x[0-9a-f]*' | tr '\n' ' ')
 [ "$items" = "[1/2] $RROW [1/1] $TROW " ] && ok "retry row first, then todo with the rest of N" || bad "items run: '$items', expected '[1/2] $RROW [1/1] $TROW'"
+check_scale "$RROW" "$out"
 echo "$out" | grep -q 'batch.sh --tier retry exited 0' && ok "retry pass ran as its own batch" || bad "no '--tier retry exited 0' line"
 fi
 

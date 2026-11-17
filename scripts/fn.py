@@ -13,7 +13,7 @@
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
   park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
   block ADDR "reason"       marks a row `blocked` (tooling/data layout, not source shape; never picked; listed separately by make status)
-  retry ADDR                failed, blocked, parked or deferred row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
+  retry ADDR                failed, blocked, parked, deferred or skip row -> `retry`: picked after all `todo` rows; batch.sh runs Opus first (skips Sonnet), then permuter, then parks
   pct ADDR                  best recorded match % of a failed unit (structured: config/queue_pct.tsv, written by `fail`; `fail ... --pct N` overrides the % parsed from the reason)
   gcc ADDR "reason"         marks a row `gcc-unit` (GCC-built code, e.g. contains the div-trap `break 7`); `next` only picks `todo`, so CW batches skip it
   size ADDR                 print the queue size (bytes) of a row
@@ -271,7 +271,7 @@ elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, 
     setrow(a, 'blocked', sys.argv[3] + (' | was %s: %s' % (c[8], c[9]) if c[9] and c[8] != 'blocked' and '--keep-note' in sys.argv else ''))
 elif cmd == 'retry':    # retry ADDR : failed/blocked/parked row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if >= 95% register-only, then park
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
-    if c is None or c[8] not in ('failed', 'blocked', 'parked', 'deferred'): sys.exit('0x%X is not a failed, blocked, parked or deferred row' % a)
+    if c is None or c[8] not in ('failed', 'blocked', 'parked', 'deferred', 'skip'): sys.exit('0x%X is not a failed, blocked, parked, deferred or skip row' % a)
     setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
 elif cmd == 'pct':      # pct ADDR : best recorded match % (config/queue_pct.tsv, set by `fail`); empty if none
     a = int(sys.argv[2], 0); P = read_pct()
