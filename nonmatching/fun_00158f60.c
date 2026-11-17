@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: split from the 0x158E30 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 95.3 pct: instruction-identical, only saved-reg allocation differs (target o=s0,s=s1,y=s2,x=s3,r=s4,t reuses s0; ours s=s0,o=s1,r=s2,y=s3,x=s4). Tried decl order, int vs short copies, t scope. Second fn func_00158F60 at 0x158f60 matches 100 pct. */
+/* NON-MATCHING best attempt: best 0%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 
 typedef struct S158e30 {
