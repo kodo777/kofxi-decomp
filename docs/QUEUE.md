@@ -1063,7 +1063,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1051 | 0x1966a0 | FUN_001966a0 | 16 | rest | calls1 | 00196750 | matched | src/fun_001966a0.c |
 | 1052 | 0x1966b0 | FUN_001966b0 | 16 | rest | calls1 | 00196750 | matched | src/fun_001966b0.c |
 | 1053 | 0x1966c0 | FUN_001966c0 | 16 | rest | calls1 | 00196750 | matched | src/fun_001966c0.c |
-| 1054 | 0x1966d0 | FUN_001966d0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 1054 | 0x1966d0 | FUN_001966d0 | 16 | rest | calls1 | 00196750 | matched | src/fun_001966d0.c |
 | 1055 | 0x1966e0 | FUN_001966e0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
 | 1056 | 0x1966f0 | FUN_001966f0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
 | 1057 | 0x196700 | FUN_00196700 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
