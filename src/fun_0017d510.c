@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: split from the 0x17D2E0 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 82.5 pct: loop/regalloc differs (target: s1=counter, s0=counter&0xff copy, s2=a; short-array index via 'move v1,s0'; b6b0/b6c0 ptrs hoisted, b6b8/b6a8 recomputed). Tried int counter+copy, k=i temp, pointer locals, register k. 14 trailing vtable stubs (0x17d4f0-0x17d790) match 100 pct in same unit */
 #include "symbols.h"
 
 typedef struct Obj17d {
