@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.2%: re-scored alone after the row split 2026-11-17 */
+/* NON-MATCHING best attempt: best 95.7%: only the first branch differs (target duplicates lhu cnt in the a0[1]!=1 path via beql/b, 4 bytes more). Tried if/else with duplicated cnt load, && form, empty-then; hoisting c=*a0 before p fixed the regs */
 #include "symbols.h"
 #include "sidework.h"
 
@@ -48,10 +48,9 @@ int FUN_00156fc0(unsigned char *a0, S156d50 *self)
     unsigned c;
     float *p;
     float f;
-    if (a0[1] == 1) {
-        if (self->o->c->p->f498 & 0x20) {
-            return 3;
-        }
+    if (a0[1] != 1) {
+    } else if (self->o->c->p->f498 & 0x20) {
+        return 3;
     }
     c = self->cnt;
     if (c) {
@@ -63,8 +62,8 @@ int FUN_00156fc0(unsigned char *a0, S156d50 *self)
             return 3;
         }
     }
-    p = (float *)((char *)&g_9b4070 + 12 + ((self->dc & 0xc) >> 2) * 0x24);
     c = *a0;
+    p = (float *)((char *)&g_9b4070 + 12 + ((self->dc & 0xc) >> 2) * 0x24);
     if (c) {
         *p += c / 100.0f;
         if (!(*p < 1.0f)) {
