@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: size identical (2396); only loop register allocation in the side/task loop differs (target n=s0,k4=s1,s*3=s2,sidesptr=s3,i=s4,s=s5,Cptr=s6; ours permutes s0-s5 by local declaration order) plus final 0x20-count loop regs (a1/a2/a3 rotated). Tried: decl order of n/i/s (s,i,n / n,i,s / i,s,n), n as cond-cached b5, r=s*3+(n-1) local (fixed A/B hoisting), g_4158c0=0x20 store after array store (fixed). Next: try n not a named local, or different loop form (while), reorder final count loop vars. */
+/* NON-MATCHING best attempt: best 99.7%: instructions now identical (all remaining objdiff rows are rodata names @5..@13 vs D_0035D870..D_0035D950); image differs only because the unit was started without --rodata. Next: fn.py start 0x136040 --rodata 0x35D870 0x35D998 (templates A@35D870 B@35D8C0 D1@35D910 D2@35D930 C@35D950, check end vs next data) and fn.py check. Fixed this round: n not a named local (cond/r use g_sides[s].b05 directly), decl order int s,i, separate int cnt in a block for final count loop reusing i. */
 #include "symbols.h"
 
 typedef struct Tk { char pad[0x10]; void *p; } Tk;
@@ -67,7 +67,7 @@ void FUN_00136040(void)
     int C[2][3][3] = { { {1, 1, 1}, {0, 2, 0}, {0, 1, 2} },
                        { {4, 4, 4}, {3, 5, 3}, {3, 4, 5} } };
     Tk *t;
-    int i, s, n;
+    int s, i;
 
     switch (g_4158c0) {
     case 0:
@@ -161,9 +161,9 @@ void FUN_00136040(void)
             g_415c00[pc->b0] = t0;
         }
         for (s = 0; s < 2; s++) {
-            for (i = 0; i < (n = g_sides[s].b05); i++) {
+            for (i = 0; i < g_sides[s].b05; i++) {
                 Pd *p;
-                int r = s * 3 + (n - 1);
+                int r = s * 3 + (g_sides[s].b05 - 1);
                 t = task_create(FUN_001380f0, s_3dc650, 13, 0xB4, 0);
                 p = (Pd *)t->p;
                 p->w0 = s;
@@ -237,13 +237,15 @@ void FUN_00136040(void)
                 g_415970 = 0;
             }
         }
-        n = 0;
+        {
+        int cnt = 0;
         for (i = 0; i < 2; i++) {
             if (((Pc *)g_415c20[i]->p)->b1 == 0x30)
-                n++;
+                cnt++;
         }
-        if (n == 2)
+        if (cnt == 2)
             g_4158c0 = 0x30;
+        }
         break;
     case 0x30:
         g_4158b8 = 1;
