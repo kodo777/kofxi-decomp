@@ -9,7 +9,7 @@ past. Zero words after it are padding; the next non-zero word is a candidate sta
   leaf     16-aligned, neither: reported only (could be dead code or a jump-table case body)
   unaligned not 16-aligned (shared tail or an 8-mod-16 library piece): reported only
 Prints a summary; --write puts the accepted ones into config/extra_starts.tsv (addr, parent, kind, size). Reads the ELF and build/labels.json only.
-Rows of kind `manual` in config/extra_starts.tsv are added by hand and kept by --write: starts this walk gets wrong, e.g. 0x196680..0x196740,
+--write merges: every existing row is kept and only new accepted starts are added. Rows of kind `manual` are added by hand: starts this walk gets wrong, e.g. 0x196680..0x196740,
 16-byte `j f; nop` callbacks of a table (0x366040) that their parent calls through `jalr` (classified jtcase), and the two functions they reach."""
 import json, struct, sys
 OFF = 0xFFF00; CODE_HI = 0x358400; DATA_LO = 0x358400
@@ -82,14 +82,24 @@ print('game-labelled functions with code after their real end: %d; hidden pieces
 for k in ('data', 'codeptr', 'prologue', 'jtcase', 'leaf', 'unaligned'):
     v = by.get(k, []); print('  %-9s %4d pieces, %6d function bytes (%d incl. padding)' % (k, len(v), sum(r[3] for r in v), sum(r[4] for r in v)))
 if '--write' in sys.argv:
+    # merge, never drop: the walk runs over the current labels, which already contain every start recorded earlier, so a start found before is
+    # not found again; every existing row (and every `manual` row) is kept as it is and only new accepted starts are added
     acc = [r for r in rows if r[2] in ('data', 'codeptr', 'prologue')]
-    keep = [l for l in open('config/extra_starts.tsv') if l.split('\t')[2:3] == ['manual']] if __import__('os').path.exists('config/extra_starts.tsv') else []
-    have = {int(l.split('\t')[0], 16) for l in keep}; acc = [r for r in acc if r[0] not in have]
-    with open('config/extra_starts.tsv', 'w') as f:
-        f.write('# addr\tparent\tkind\tsize : real function starts missed by Ghidra/jal scan (scripts/hidden.py --write); fingerprint.py adds them to the function starts\n')
-        for p, par, k, sz, _ in acc: f.write('0x%x\t0x%x\t%s\t%d\n' % (p, par, k, sz))
-        f.writelines(keep)
-    print('wrote config/extra_starts.tsv: %d starts (+%d manual kept)' % (len(acc), len(keep)))
+    P = 'config/extra_starts.tsv'
+    lines = open(P).read().splitlines(True) if __import__('os').path.exists(P) else []
+    if not lines or not lines[0].startswith('#'):
+        lines.insert(0, '# addr\tparent\tkind\tsize : real function starts missed by Ghidra/jal scan (scripts/hidden.py --write); fingerprint.py adds them to the function starts\n')
+    have = {int(l.split('\t')[0], 16) for l in lines if l.strip() and not l.startswith('#')}
+    import csv
+    units = [(int(r[1], 0), int(r[2], 0), r[0]) for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t') if len(r) > 2 and r[1].startswith('0x')]
+    inunit = lambda a: next((u for lo, hi, u in units if lo <= a < hi), None)
+    new = [r for r in acc if r[0] not in have and not inunit(r[0])]
+    for r in acc:   # a matched unit's C already holds these: left alone (a split would re-split a matched unit)
+        if r[0] not in have and inunit(r[0]): print('  not added: 0x%x is inside the C unit %s' % (r[0], inunit(r[0])))
+    with open(P, 'w') as f:
+        f.writelines(lines)
+        for p, par, k, sz, _ in new: f.write('0x%x\t0x%x\t%s\t%d\n' % (p, par, k, sz))
+    print('wrote %s: %d starts kept, %d added' % (P, len(have), len(new)))
 else:
     for r in rows[:15]: print('  0x%x in 0x%x %-9s %d bytes' % (r[0], r[1], r[2], r[3]))
     print('  ... (--write records the data/prologue ones)')
