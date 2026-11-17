@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.9% (FUN_00156d50 100%, FUN_00156fc0 94.2%): fixed float part with one unsigned c reused for cnt and *a0 plus '*p += c/100.0f'. Left: (1) a0[1]==1 test compiles to bnel, target beql with lw 0x5dc in delay + b to shared lhu (nested if, &&, empty-then if/else all give bnel; old if/else with c= in both arms gave beql but duplicated lhu); (2) target keeps self (a1) live: dc loaded to v1 not a1, *a0 in a2 not v0 (3rd param c had no effect). Try permuter / goto-based shape */
+/* NON-MATCHING best attempt: split from the 0x156D50 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 97.9 pct (FUN_00156d50 100 pct, FUN_00156fc0 94.2 pct): fixed float part with one unsigned c reused for cnt and *a0 plus '*p += c/100.0f'. Left: (1) a0[1]==1 test compiles to bnel, target beql with lw 0x5dc in delay + b to shared lhu (nested if, &&, empty-then if/else all give bnel; old if/else with c= in both arms gave beql but duplicated lhu); (2) target keeps self (a1) live: dc loaded to v1 not a1, *a0 in a2 not v0 (3rd param c had no effect). Try permuter / goto-based shape */
 #include "symbols.h"
 #include "sidework.h"
 
@@ -88,40 +88,3 @@ extern unsigned char g_9b4070;
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 
 /* FUN_00156fc0 0x156FC0 */
-int FUN_00156fc0(unsigned char *a0, S156d50 *self)
-{
-    unsigned c;
-    float *p;
-    float f;
-    if (a0[1] == 1) {
-        if (self->o->c->p->f498 & 0x20) {
-            return 3;
-        }
-    }
-    c = self->cnt;
-    if (c) {
-        if (self->f270 & 0x49200) {
-            return 0x80;
-        }
-        self->cnt = c - 1;
-        if ((int)self->cnt <= 0) {
-            return 3;
-        }
-    }
-    p = (float *)((char *)&g_9b4070 + 12 + ((self->dc & 0xc) >> 2) * 0x24);
-    c = *a0;
-    if (c) {
-        *p += c / 100.0f;
-        if (!(*p < 1.0f)) {
-            *p = 1.0f;
-            if (g_9bd9c0f < 1.0f) {
-                g_9bd9c0f = 1.0f;
-            }
-            return 3;
-        }
-    }
-    if (g_9bd9c0f < *p) {
-        g_9bd9c0f = *p;
-    }
-    return 0x80;
-}

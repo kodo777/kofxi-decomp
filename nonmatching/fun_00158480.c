@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.7%: only s2/s3 swap left (target x s2, s s3; ours x s3, s s2). id = (k+26)&0xff in cases + FUN_0015ef60(id & 0xff,...) (sibling 0x159C50 pattern) fixed the missing andi a0 and size 304. Declaring s before x (all decls first, loads in asm order) did not change s-regs. Register-only: permuter candidate */
+/* NON-MATCHING best attempt: split from the 0x158480 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 99.7 pct: only s2/s3 swap left (target x s2, s s3; ours x s3, s s2). id = (k+26)&0xff in cases + FUN_0015ef60(id & 0xff,...) (sibling 0x159C50 pattern) fixed the missing andi a0 and size 304. Declaring s before x (all decls first, loads in asm order) did not change s-regs. Register-only: permuter candidate */
 #include "symbols.h"
 
 typedef struct T158480 {
@@ -60,9 +60,4 @@ O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
     return 0;
 }
 
-/* func_001585B0 0x1585B0, 32 bytes */
-int func_001585B0(int a0, O158480 *o, A158480 *a)
-{
-    ((int *)o->p)[0x5a0 / 4] = (a->a << 16) + a->b;
-    return 0;
-}
+/* FUN_001585b0 0x1585B0, 32 bytes */

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.5%: loop/regalloc differs (target: s1=counter, s0=counter&0xff copy, s2=a; short-array index via 'move v1,s0'; b6b0/b6c0 ptrs hoisted, b6b8/b6a8 recomputed). Tried int counter+copy, k=i temp, pointer locals, register k. 14 trailing vtable stubs (0x17d4f0-0x17d790) match 100% in same unit */
+/* NON-MATCHING best attempt: split from the 0x17D2E0 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 82.5 pct: loop/regalloc differs (target: s1=counter, s0=counter&0xff copy, s2=a; short-array index via 'move v1,s0'; b6b0/b6c0 ptrs hoisted, b6b8/b6a8 recomputed). Tried int counter+copy, k=i temp, pointer locals, register k. 14 trailing vtable stubs (0x17d4f0-0x17d790) match 100 pct in same unit */
 #include "symbols.h"
 
 typedef struct Obj17d {
@@ -53,22 +53,3 @@ void FUN_0017d2e0(void)
         g_9bb6b0[i] |= a & 0x3000;
     }
 }
-
-void func_0017D4F0(Obj17d *o) { o->f494 |= 0x8000000; }
-
-#define VA(n) void func_0017D##n(Obj17d *o) { o->f494 &= ~0x8000000; o->f270 &= ~0x600; FUN_001619b0(o->sub); }
-#define VB(n) void func_0017D##n(Obj17d *o) { o->f494 &= ~0x8000000; FUN_001619b0(o->sub); }
-VA(510)
-VA(540)
-VA(570)
-VA(5A0)
-VB(5D0)
-VA(5F0)
-VA(620)
-VA(650)
-VA(680)
-VA(6B0)
-VA(6E0)
-VA(710)
-VA(740)
-VB(770)
