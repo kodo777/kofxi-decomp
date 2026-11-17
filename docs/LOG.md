@@ -583,3 +583,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match FUN_0033ea40 (0x33EA40, 2176 B, ex-skip): menu state machine, two jump tables owned via --rodata 0x404f10 0x404f70 (state-4 table precedes state-1 table in rodata yet straight source order matched).
 - match FUN_001810e0 (0x1810E0, 2368 B, ex-skip, 3 attempts): actor state handler, local u8[8] template owned via --rodata 0x363c90 0x363c98; levers: `flags = 0` declared before the array, u8 count copied to an int for the 0x102 call (no extra andi), array_setS16 value declared int, shared `return r` after the 0x1000 if/else.
 - 0x194F60 FUN_00194f60 matched with `(uchar)(b-15) > 12` (not `>= 13`); same fix should apply to 0x194e70/0x194ec0/0x194f10 (99.4% slti at vs v0).
+- match FUN_00156fc0 (0x156FC0, retry, 1 attempt): 95.7% -> 100% by writing the `a0[1] == 1` test as a one-case switch (beql + b with duplicated lhu).
