@@ -527,7 +527,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 515 | 0x194ec0 | FUN_00194ec0 | 80 | leaf | - |  | todo | retry: best 84.1%: re-scored alone after the row split 2026-11-17 |
 | 516 | 0x194f10 | FUN_00194f10 | 80 | leaf | - |  | todo | retry: best 84.1%: re-scored alone after the row split 2026-11-17 |
 | 517 | 0x194f60 | FUN_00194f60 | 80 | leaf | - |  | todo | retry: best 84.1%: re-scored alone after the row split 2026-11-17 |
-| 518 | 0x194fb0 | FUN_00194fb0 | 80 | leaf | - |  | todo |  |
+| 518 | 0x194fb0 | FUN_00194fb0 | 80 | leaf | - |  | todo | retry: best 84.1%: re-scored alone after the row split 2026-11-17 |
 | 519 | 0x19cdb0 | FUN_0019cdb0 | 80 | leaf | - |  | matched | src/fun_0019cdb0.c |
 | 520 | 0x19cef0 | FUN_0019cef0 | 80 | leaf | - |  | matched | src/fun_0019cef0.c |
 | 521 | 0x1a08b0 | FUN_001a08b0 | 80 | leaf | - |  | matched | src/fun_001a08b0.c |
