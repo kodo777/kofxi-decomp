@@ -815,7 +815,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 803 | 0x161570 | FUN_00161570 | 272 | leaf | - |  | matched | src/fun_00161570.c |
 | 804 | 0x1877a0 | FUN_001877a0 | 272 | leaf | - |  | matched | src/fun_001877a0.c |
 | 805 | 0x18a520 | FUN_0018a520 | 272 | leaf | - |  | matched | src/fun_0018a520.c |
-| 806 | 0x196750 | FUN_00196750 | 272 | leaf | - |  | failed | best 93.3%: lbu/addiu hoist of a1 byte and redundant andi 0xffff missing (264 vs 268 bytes), regs a4/a3/a2 vs a1/a0/t0; tried t1 as short/int/early/late, x1 int temp, c1 uchar temp, nested tail |
+| 806 | 0x196750 | FUN_00196750 | 272 | leaf | - |  | parked | parked after batch 20261118-003948 / batch note: best 93.3%: lbu/addiu hoist of a1 byte and redundant andi 0xffff missing (264 vs 268 bytes), regs a4/a3/a2 vs a1/a0/t0; tried t1 as short/int/early/late, x1 int temp, c1 uchar temp, nested tail |
 | 807 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | matched | src/fun_00312a30.c |
 | 808 | 0x13f450 | FUN_0013f450 | 288 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
 | 809 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | matched | src/fun_00141a70.c |
