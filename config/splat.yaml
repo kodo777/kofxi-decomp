@@ -1451,7 +1451,8 @@ segments:
       - [0x967C0, c, fun_001966c0]   # game
       - [0x967D0, c, fun_001966d0]   # game
       - [0x967E0, c, fun_001966e0]   # game
-      - [0x967F0, asm, game_1966f0]   # game
+      - [0x967F0, c, fun_001966f0]   # game
+      - [0x96800, asm, game_196700]   # game
       - [0x96AB0, c, fun_001969b0]   # game
       - [0x96BE0, asm, game_196ae0]   # game
       - [0x971A0, c, fun_001970a0]   # game
