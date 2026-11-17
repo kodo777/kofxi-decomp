@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 0%: re-scored alone after the row split 2026-11-17 */
+/* NON-MATCHING best attempt: best 94.2%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 #include "sidework.h"
 
@@ -38,6 +38,11 @@ extern int FUN_0015ef60(unsigned char, int *);
 extern char D_35E8C0[];
 
 /* FUN_00156d50 0x156D50, 976 bytes */
+
+extern unsigned char g_9b4070;
+#define g_9bd9c0f (*(float *)&g_9bd9c0)
+
+/* FUN_00156fc0 0x156FC0 */
 int FUN_00156fc0(unsigned char *a0, S156d50 *self)
 {
     unsigned c;
