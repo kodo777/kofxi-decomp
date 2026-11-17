@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: split from the 0x356000 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 91.4 pct: FUN_00356000 case 0 scheduling differs (target computes step+1 and ori 0x100 before the b2c/h3a stores; tried split |=, temp for flags, temp for step+1). FUN_003561a0 (second function in range, 0x3561a0) reported MISSING by objdiff, untested; may need its own unit */
+/* NON-MATCHING best attempt: best 91.4%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 #include "challenge.h"
 #include "scene.h"
