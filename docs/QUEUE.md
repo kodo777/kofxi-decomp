@@ -1059,7 +1059,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1047 | 0x189e50 | actor_getSide | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
 | 1048 | 0x191ca0 | FUN_00191ca0 | 16 | rest | calls1 | 00323890 | matched | src/fun_00191ca0.c |
 | 1049 | 0x196680 | FUN_00196680 | 16 | rest | calls1 | 00196750 | matched | src/fun_00196680.c |
-| 1050 | 0x196690 | FUN_00196690 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
+| 1050 | 0x196690 | FUN_00196690 | 16 | rest | calls1 | 00196750 | matched | src/fun_00196690.c |
 | 1051 | 0x1966a0 | FUN_001966a0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
 | 1052 | 0x1966b0 | FUN_001966b0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
 | 1053 | 0x1966c0 | FUN_001966c0 | 16 | rest | calls1 | 00196750 | todo | split from the 0x196410 row 2026-11-17 (callback table 0x366040) |
