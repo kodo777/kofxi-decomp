@@ -239,11 +239,11 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
       run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
       st=$(python3 -I scripts/fn.py status "$addr"); model=$OPUS_MODEL
-      if [ "$st" = todo ]; then   # the retry ended without matching or failing: park it rather than loop on it
-        python3 -I scripts/fn.py skip "$addr" "retry with $OPUS_MODEL ended without a result (see $STAMP logs)"
+      if [ "$st" = todo ]; then   # the retry ended without matching or failing: park it rather than loop on it (never skip: skip is human-only)
+        python3 -I scripts/fn.py park "$addr" "parked after batch $STAMP: retry with $OPUS_MODEL ended without a result (see $STAMP logs)" --keep-note | tee -a "$SUMMARY"
         git add docs/QUEUE.md && git commit -q -m "queue: park $addr after interrupted retry
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; st=failed
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1)); st=parked
       fi
     fi
   fi

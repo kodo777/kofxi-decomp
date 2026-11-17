@@ -13,7 +13,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 ## Hard rules (they make unattended `claude -p` runs possible)
 - Use ONLY the commands in `allowed-tools`: `python3 -I scripts/fn.py ...`, `python3 -I scripts/dis.py`, `make`, `git add <paths>`, `git commit`, `grep`, `ls`, and Read/Edit/Write.
   No `cd` (the working directory is the repo root), no `&&`/`;` chains, no `git checkout --`/`restore`/`reset`/`clean`, no pip/curl/wget/downloads, no `rm`.
-  If a step seems to need something else, record the reason in the queue note (`fn.py skip`/`fail`) and move on; never ask the user.
+  If a step seems to need something else, record the reason in the queue note (`fn.py block`/`fail`) and move on; never ask the user.
 - Never edit: `analysis/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
 - Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, `docs/MATCHING-TIPS.md`, `docs/LOG.md`.
 - Edit files in place with Edit. Put scratch notes and backups in `build/scratch/` (gitignored, exists), written with the Write/Edit tools (not `cat >>` or `echo >`, which are not allowed commands); never create any other file in the repo, and never `*.new`, `*.bak`, `*.tmp` or stray units. batch.sh moves leftovers to `build/stray/` and stops the batch if it has to three items in a row. Use `fn.py start` only with an address copied from the queue row, with its full digits (`0x14aa00`, not `0xaa00`).
@@ -21,7 +21,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 - A match is claimed only after `fn.py check` shows `MATCH: image is byte-identical` AND objdiff `100.0%`; `fn.py done` re-runs `make verify` and refuses otherwise.
 
 ## Procedure
-1. **Pick**: `python3 -I scripts/fn.py next` (or `info ADDR`). It prints size, queue flags, disassembly, callers. Skip rows that are not worth it (see Skip below).
+1. **Pick**: `python3 -I scripts/fn.py next` (or `info ADDR`). It prints size, queue flags, disassembly, callers. Block rows that cannot be matched from C (see Block below).
    If the row has a `rodataN` flag read docs/MATCHING-TIPS.md ("rodata") first.
 2. **Understand**: read the disassembly. Look at the callees in `src/*.c`, `src/symbols.h`, `calib/symbols.tsv` and `grep -rn FUN_xxxxxxxx src/ docs/` for what is known.
    `fn.py next/info` already prints an m2c draft (`fn.py draft ADDR` to rerun). Start from it, then fix: `&D_xxxx` arguments are function addresses or `extern char s_xxxxxx[]` strings,
@@ -70,9 +70,12 @@ try the levers not yet tried. If you end worse than before, `fn.py fail` keeps t
   - never `*(T *)((char *)&g_cam + 0x8)` (a constant offset from the base): CW keeps that address in a register and the code changes.
   If the offset is padding, add the member to the header (it is regenerated automatically). docs/MATCHING-TIPS.md "Struct members, not aliases".
 
-## Skip (do not spend attempts)
-`fn.py skip 0xADDR "reason"` for: functions that are really data / contain inline asm-only constructs (`mfc0`, `syscall`, `cache`), `lld/scd` sequences, more than ~400 bytes
-when the queue has smaller todo rows of the same tier, or anything under SSL/crypto/network libraries (CLAUDE.md).
+## Block (do not spend attempts)
+`fn.py skip` is human-only (it refuses without `--human`; never pass it). When a row cannot be matched from C for a concrete reason, run
+`fn.py block 0xADDR "reason"` with the evidence (addresses, instructions): the function is really data; it contains asm-only constructs
+(`mfc0`, `syscall`, `cache`, VU0 macro mode), `lld/scd` sequences; the row spans several functions (e.g. callbacks reached only through a data
+table: name their addresses so the row can be split); or it is SSL/crypto/network library code (CLAUDE.md). A blocked row comes back once the
+blocker is fixed. Size or difficulty is not a blocker: attempt the function and `fn.py fail` with the best % (the batch parks it).
 
 ## Report
-End with: unit, result (matched / failed / skipped), attempts used, the progress line, the commit hash(es).
+End with: unit, result (matched / failed / blocked), attempts used, the progress line, the commit hash(es).

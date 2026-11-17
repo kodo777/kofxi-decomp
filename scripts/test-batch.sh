@@ -19,6 +19,8 @@
 #   restartsrc same, plus an untracked src/oops.c that pre-flight did not produce -> nothing committed, "working tree not clean", exit 3
 #   aliasleft  an uncommitted calib/symbols.tsv row inside g_sides (interrupted attempt) -> dropped and logged, batch runs, exit 0
 #   aliascommit the same row committed -> pre-flight refuses loudly naming the member form, exit 3; fn.py check refuses too
+#   skip       fn.py skip without --human -> exit 2, row unchanged; with --human -> skip
+#   retrypark  a 96% failure escalates to the Opus retry, which ends without a result -> parked with the reason, never skipped
 # Exit status 0 only if every scenario behaved as listed.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
@@ -82,6 +84,9 @@ case "$act" in
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
             echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
+  fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
+            python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
+            git add nonmatching docs/QUEUE.md config calib src >/dev/null 2>&1; git commit -qm "wip: $u test" >/dev/null 2>&1;;
 esac
 exit 0
 EOF
@@ -92,7 +97,7 @@ run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
-  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
+  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
   echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued' | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
@@ -160,6 +165,20 @@ echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "re
 git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
+# skip is human-only: fn.py skip refuses without --human (exit 2, row unchanged); batch.sh parks (never skips) a row whose Opus retry ended without a result
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
+SROW=$(python3 -I scripts/fn.py peek); nskip0=$(grep -c '| skip |' docs/QUEUE.md)
+python3 -I scripts/fn.py skip "$SROW" "test" >/dev/null 2>&1; rc=$?
+[ "$rc" = 2 ] && [ "$(python3 -I scripts/fn.py status "$SROW")" = todo ] && ok "fn.py skip without --human refused (exit 2, row still todo)" || bad "fn.py skip without --human: exit $rc, status $(python3 -I scripts/fn.py status "$SROW")"
+python3 -I scripts/fn.py skip "$SROW" "test" --human >/dev/null 2>&1 && [ "$(python3 -I scripts/fn.py status "$SROW")" = skip ] && ok "fn.py skip --human marks the row skip" || bad "fn.py skip --human did not mark $SROW skip"
+RUN_OPUS_MAX=1 run retrypark 1 "fail96 none" 0
+echo "$LAST_OUT" | grep -q "escalating $SROW" && ok "96% failure escalated to the Opus retry" || bad "no 'escalating $SROW' line"
+[ "$(python3 -I scripts/fn.py status "$SROW")" = parked ] && ok "retry without a result: row parked" || bad "row $SROW status $(python3 -I scripts/fn.py status "$SROW"), expected parked"
+grep "| $SROW |" docs/QUEUE.md | grep -q 'ended without a result' && ok "park note says why" || bad "park note: $(grep "| $SROW |" docs/QUEUE.md | cut -d'|' -f10 | cut -c1-120)"
+[ "$(grep -c '| skip |' docs/QUEUE.md)" = "$nskip0" ] && ok "no row skipped by the batch" || bad "skip rows: $(grep -c '| skip |' docs/QUEUE.md), was $nskip0"
+git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: park $SROW after interrupted retry" && ok "park committed" || bad "no 'queue: park $SROW after interrupted retry' commit"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
 setup_aliasleft() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
 setup_aliascommit() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv && git commit -qam "test: alias inside g_sides"; }
@@ -193,9 +212,10 @@ st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the 
 [ "$(python3 -I scripts/fn.py peek --tier parked)" != "$PROW" ] && ok "next peek skips the attempted row" || bad "peek still returns $PROW"
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: parked tier $PROW" && ok "outcome committed" || bad "no 'queue: parked tier' commit"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
+ndef0=$(git show "$WTHEAD:docs/QUEUE.md" | grep -c '| deferred |')
 run_parked parkeddefer 1 "none" 0 DEFER_MIN=101
 [ "$(q_status "$PROW")" = deferred ] && ok "below DEFER_MIN: deferred" || bad "status $(q_status "$PROW"), expected deferred"
-python3 -I scripts/progress.py --ro | grep -q ', 1 deferred' && ok "make status counts it (1 deferred)" || bad "progress line: $(python3 -I scripts/progress.py --ro | sed -n 3p)"
+python3 -I scripts/progress.py --ro | grep -q ", $((ndef0 + 1)) deferred" && ok "make status counts it ($((ndef0 + 1)) deferred)" || bad "progress line: $(python3 -I scripts/progress.py --ro | sed -n 3p)"
 python3 -I scripts/fn.py revive "$PROW" >/dev/null && [ "$(q_status "$PROW")" = parked ] && ok "revive -> parked" || bad "revive failed"
 run_parked parkedcut 1 "startlimit" 7
 [ -f build/parked_inflight.txt ] && ok "in-flight row saved" || bad "no build/parked_inflight.txt"

@@ -8,7 +8,8 @@
   draft ADDR                m2c draft (also printed by next/info)
   rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue), then runs `make split` itself; refuses while a batch is running
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
-  skip ADDR "reason"        marks a row `skip`
+  skip ADDR "reason" --human  marks a row `skip`: a human decision only (agents and batch.sh never skip; an agent that cannot match a row
+                            for a concrete reason the tooling must fix uses `block ADDR "reason"`; without --human it exits 2)
   asm ADDR "reason"         marks a row `asm-only` (nop sled / halt stub with no C equivalent, permanent asm); never picked, no attempts or retries spent
   park ADDR "note" [--keep-note]  marks a row `parked` (stop-loss: failed the batch, Opus and permuter stages; revisit after the struct/naming passes); `parked` lists them; `park-pending` applies the permuter worker's losses
   block ADDR "reason"       marks a row `blocked` (tooling/data layout, not source shape; never picked; listed separately by make status)
@@ -247,7 +248,14 @@ elif cmd == 'recover':
     bad = [r[0] for r in cfile_rows() if r and not r[0].startswith('#') and r[0] != 'name' and sh(['git', 'status', '--porcelain', '--', 'src/%s.c' % r[0]]).stdout.startswith('??')]
     for u in bad: print(sh([PY, '-I', 'scripts/fn.py', 'fail', u, 'interrupted run, never verified']).stdout.strip())
     print('recovered %d unit(s)' % len(bad))
-elif cmd == 'skip': setrow(int(sys.argv[2], 0), 'skip', sys.argv[3])
+elif cmd == 'skip':     # skip ADDR "reason" --human : human-only, so an agent cannot drop a row from the queue without a stated blocker
+    a_ = [x for x in sys.argv[2:] if x != '--human']
+    if '--human' not in sys.argv:
+        print('fn.py skip is for a human only (--human). An agent does not skip: if the row cannot be matched from C for a concrete reason the tooling'
+              ' must fix (asm-only construct, several functions in one row, data not code), run `fn.py block ADDR "reason"`; otherwise attempt it'
+              ' and `fn.py fail` with the best %.', file=sys.stderr); sys.exit(2)
+    if len(a_) != 2: print('usage: fn.py skip ADDR "reason" --human', file=sys.stderr); sys.exit(2)
+    setrow(int(a_[0], 0), 'skip', a_[1])
 elif cmd == 'asm':
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
