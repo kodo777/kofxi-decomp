@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: split from the 0x158480 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 99.7 pct: only s2/s3 swap left (target x s2, s s3; ours x s3, s s2). id = (k+26)&0xff in cases + FUN_0015ef60(id & 0xff,...) (sibling 0x159C50 pattern) fixed the missing andi a0 and size 304. Declaring s before x (all decls first, loads in asm order) did not change s-regs. Register-only: permuter candidate */
 #include "symbols.h"
 
 typedef struct T158480 {
