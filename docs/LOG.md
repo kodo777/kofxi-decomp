@@ -580,3 +580,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - The 7 size-only skips of batch 20261116-220211 are retry rows (Opus first); batch.sh's per-item timeout and turns scale with size (3x above 2 KB).
 - Progress: game functions 2499/3044 (82.10%), bytes 55.77%.
 - Noted, not changed: calib/symbols.tsv has two stray labels at function addresses, s_3465e0 and s_352240 (added with the 0x34B170 and 0x3540B0 matches), so splat names those functions s_...; QUEUE.md keeps FUN_ names.
+- match FUN_0033ea40 (0x33EA40, 2176 B, ex-skip): menu state machine, two jump tables owned via --rodata 0x404f10 0x404f70 (state-4 table precedes state-1 table in rodata yet straight source order matched).
