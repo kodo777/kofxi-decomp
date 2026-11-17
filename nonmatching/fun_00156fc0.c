@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: split from the 0x156D50 row 2026-11-17 (re-scored after the split); attempt notes of the old row: best 97.9 pct (FUN_00156d50 100 pct, FUN_00156fc0 94.2 pct): fixed float part with one unsigned c reused for cnt and *a0 plus '*p += c/100.0f'. Left: (1) a0[1]==1 test compiles to bnel, target beql with lw 0x5dc in delay + b to shared lhu (nested if, &&, empty-then if/else all give bnel; old if/else with c= in both arms gave beql but duplicated lhu); (2) target keeps self (a1) live: dc loaded to v1 not a1, *a0 in a2 not v0 (3rd param c had no effect). Try permuter / goto-based shape */
+/* NON-MATCHING best attempt: best 0%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 #include "sidework.h"
 
