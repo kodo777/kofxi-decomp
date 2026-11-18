@@ -601,3 +601,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_00337230 (0x337230) on retry. The "register allocation" near-miss was a wrong argument: the case-1 calls pass 7 (target reuses
   the `li a1,7` of the `o2 != 7` compare as the argument), not 0; plus case 7's call order inverted, `case 7: break;` in the o2 switch
   (jump table of 8), `>= 544` (slti v1) and the p[4] load hoisted into a local.
+- match: FUN_001380f0 (0x1380F0). Two jump tables at 0x3DC690/0x3DC6B0 (`--rodata 0x3dc690 0x3dc6c8`; lui 0x3e + addiu -0x3970 is 0x3DC690, not 0x3EC690).
+  FUN_0013adf0 call needs the sibling prototype (f1,f2 after the ints) for the `mov.s f14,f13` delay slot; `if (x == 0) {..}` with no else
+  matched only as `switch (x) { case 0: ..; break; }` (beqzl shape); kind switch bodies in order `case 0: case 2:` then `case 1: case 3:`.
