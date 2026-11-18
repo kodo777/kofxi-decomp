@@ -2029,7 +2029,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2017 | 0x354ed0 | FUN_00354ed0 | 176 | rest | calls1 | 003114d0 | matched | src/fun_00354ed0.c |
 | 2018 | 0x356e10 | FUN_00356e10 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | matched | src/fun_00356e10.c |
 | 2019 | 0x13c1e0 | FUN_0013c1e0 | 192 | rest | calls1 | 0013c2a0 | matched | src/fun_0013c1e0.c |
-| 2020 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | parked | parked after batch 20261107-203500 / batch note: best 99.8%: only last switch compare uses v1 (ours) vs a3 (target, li a3,1 hoisted); tried cast call, K&R proto, case order, local one, if-chain (worse) |
+| 2020 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_0013ce20.c |
 | 2021 | 0x13d360 | FUN_0013d360 | 192 | rest | calls2 | 0013db70 00140580 | matched | src/fun_0013d360.c |
 | 2022 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e280.c |
 | 2023 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | parked | parked after batch 20261107-203500 / batch note: best 98.6%: only diff is null-path epilogue (target beqzl s0 with ld ra in delay slot returning s0; ours beqzl with daddu v0,zero,zero). Tried return 0/(int)o/shared ret var, c==21 ordering (fixed), local decl order. |

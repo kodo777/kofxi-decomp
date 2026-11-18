@@ -609,3 +609,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_00346c60 (0x346c60). Parked retry: explicit `return;` after the inner if/else of the arg==9 arm keeps the unthreaded `b end` at 0x346ec8 (99.9% -> 100%).
 - match: FUN_00157f40 (0x157f40). Parked retry: the case-1 inner test is `(q->h60a & 0xff) == 1` (the loaded halfword, not s->dc), and the unit needed `--rodata 0x3dd2b0 0x3dd2d0` for its 8-entry jump table (99.9% -> 100%).
 - match: FUN_001941f0 (0x1941f0). Parked retry: the second E10[] access is indexed from a different base, `&((struct E10 *)(a + 0x319))[d]`, which gives index-first addu (99.9% -> 100%); the dead `off = d*10` local must stay.
+- match: FUN_0013ce20 (0x13ce20). Parked retry: the switch default passes `1` as the 4th argument too (`a3` set by the last case compare `li a3,1`); the earlier 3-argument default left the compare in `v1` (99.8% -> 100%).
