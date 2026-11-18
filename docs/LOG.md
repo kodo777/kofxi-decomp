@@ -618,3 +618,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_0033a9b0 (0x33a9b0). Parked retry: `if (v > 4)` instead of `v >= 5` put the slti in `at` (99.5% -> 100%, first attempt; MATCHING-TIPS slti-at tip).
 - match: FUN_0033c200 (0x33c200). Parked retry: FUN_00302ae0 takes (str, x, y); passing params b, c through on every call keeps a1/a2 live so a&0xffff lands in t0 (99.5% -> 100%, second attempt).
 - match: FUN_001802a0 (0x1802a0). Parked retry: `unsigned short idx` with plain `idx += N` / `tbl[idx]` (no `& 0xFFFF` masks) keeps idx in s1 on every path (99.5% -> 100%, third attempt).
+- match: FUN_00182330 (0x182330). Parked retry: the earlier 0x30000000 switch value got its own local instead of reusing loop-1 index `i`, which fixed the a2/a3 swap of i and q (99.5% -> image byte-identical, sixth attempt; objdiff 99.9% only from D_00363CC8/D_00363CB0 label names).
