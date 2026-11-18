@@ -598,3 +598,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   `claude setup-token`) as EnvironmentFile. docs/TOOLS.md "Sign-in for the nightly unit".
 - test-batch: new scenarios (attempt limits, signed out / expiring / auth failure in batch and overnight, usage limit with the routine sign-in
   warning still exit 7); the test's git excludes now include the user's global excludes. ALL PASS, 108 checks.
+- match: FUN_00337230 (0x337230) on retry. The "register allocation" near-miss was a wrong argument: the case-1 calls pass 7 (target reuses
+  the `li a1,7` of the `o2 != 7` compare as the argument), not 0; plus case 7's call order inverted, `case 7: break;` in the o2 switch
+  (jump table of 8), `>= 544` (slti v1) and the p[4] load hoisted into a local.

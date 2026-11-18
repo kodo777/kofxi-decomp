@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.9%: 4 bytes long; k=g_practice.o1 (switch var, unsigned) lands in a2 (target a3), o0 in a1 (target a2), and li 7 in v1 (target a1), which shifts case-1 regs and one extra insn in the o4/o2 chain. Done: rodata 0x404bf0-0x404c6c, case body order 9,10,1..6,8,7, case9 as (x<132&&x>124)||x>252||x==0 -> call 0. Untried: o0 as a local, volatile k, other o2!=7 forms */
 #include "symbols.h"
 
 extern int FUN_00171ab0(int a);
@@ -20,7 +19,7 @@ void FUN_00337230(char *o)
     int s0;
     unsigned int f;
     int t;
-    int *p;
+    char *q;
 
     s0 = FUN_00171ab0(OI(0xdc));
     k = g_practice.o1;
@@ -44,7 +43,7 @@ void FUN_00337230(char *o)
         if (g_practice.o0 == 0 && k < 2) {
             if (g_practice.o4 == 1 || g_practice.o4 == 3) {
                 if (g_practice.o2 != 7) {
-                    FUN_0016a220(s0, 0, 0, 1);
+                    FUN_0016a220(s0, 7, 0, 1);
                     break;
                 }
             }
@@ -54,7 +53,7 @@ void FUN_00337230(char *o)
                 if (g_practice.o4 == 2) {
                     if (g_practice.o2 != 7) {
                         if (g_1dde8d8 > 0) {
-                            FUN_0016a220(s0, 0, 0, 1);
+                            FUN_0016a220(s0, 7, 0, 1);
                         } else {
                             FUN_0016a220(s0, 6, 0, 1);
                         }
@@ -96,16 +95,16 @@ void FUN_00337230(char *o)
         break;
     case 7:
         f = OU(0x48c);
-        if ((f & 0x80000) || (f & 0x100000) || (f & 0x200000)) {
-            FUN_0016a220(s0, 4, 0, 1);
-        } else {
+        if (!(f & 0x80000) && !(f & 0x100000) && !(f & 0x200000)) {
             FUN_0016a220(s0, 35, 0, 1);
+        } else {
+            FUN_0016a220(s0, 4, 0, 1);
         }
         break;
     }
 
-    p = g_sides[g_9e9748].memberPtr[g_sides[g_9e9748].b03];
-    if (g_practice.o1 == 0 && *(short *)(p[4] + 0x4fe) != 0) {
+    q = (char *)g_sides[g_9e9748].memberPtr[g_sides[g_9e9748].b03][4];
+    if (g_practice.o1 == 0 && *(short *)(q + 0x4fe) != 0) {
         FUN_0016a220(s0, 4, 0, 1);
     }
     if (g_practice.oA == 0 && g_practice.o1 == 0 && FUN_001a3420(g_9e9748, 1, 1)) {
@@ -121,7 +120,7 @@ void FUN_00337230(char *o)
                     if (OI(0x490) & 0x2000) {
                         t = OI(0x1c);
                         if (t < 0) {
-                            if (*(short *)(o + 2) > 543) {
+                            if (*(short *)(o + 2) >= 544) {
                                 f = OU(0x23c);
                                 if (!(f & 1)) {
                                     if (t < 0) {
@@ -208,6 +207,8 @@ void FUN_00337230(char *o)
         } else {
             FUN_0016a220(s0, 0, 1280, 1);
         }
+        break;
+    case 7:
         break;
     }
 }
