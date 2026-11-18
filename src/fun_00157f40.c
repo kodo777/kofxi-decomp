@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: only register temps differ in case-1 block (target lw v1,0xdc(s3)/andi v1 and lhu v1/andi v0; ours a1 and v0), jump-table reloc name; t=r->p declared first, switch(k) with case 1 + default needed, dc&0x40000 */
 #include "symbols.h"
 #include "sidework.h"
 
@@ -61,7 +60,7 @@ R157f40 *FUN_00157f40(int a0, R157f40 *c, P157f40 *p)
                 S157f40 *q = o->p;
                 unsigned h = q->h60a;
                 if (h & 0x100) {
-                    if ((s->dc & 0xff) == 1)
+                    if ((h & 0xff) == 1)
                         q->s5e0 |= 0x8000;
                 }
                 g_sideWork[(s->dc & 0xc) >> 2].i00 = 0;
