@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.7%: re-scored alone after the row split 2026-11-17 */
 #include "symbols.h"
 
 typedef struct T158480 {
@@ -17,13 +16,13 @@ extern char D_35E930[];
 O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
 {
     if (g_settings.flags & 1) {
+        O158480 *r;
+        unsigned char c;
+        short y;
         T158480 *s;
         short x;
-        short y;
-        unsigned char c;
-        O158480 *r;
-        x = a->a;
         s = o->p;
+        x = a->a;
         y = a->b;
         c = a->c;
         r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
