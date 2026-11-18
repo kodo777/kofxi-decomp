@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: only register choice differs in b[4]-15 index computation (target v0, ours v1/v0 for the andi pair); tried unsigned short/int t, double cast */
+/* NON-MATCHING best attempt: best 99.9%: only t register (target v0, ours v1) in b[4]-15 andi pair; also tried int t no cast (CSE drops andi, -4 bytes), t computed inside && (lbu not hoisted, 97.1%), (t=(u16)t) recast, ushort t declared first, t before s0, no r local */
 #include "symbols.h"
 
 extern char *g_9bd148;
@@ -13,18 +13,17 @@ extern short (*D_366040[])(void *a, void *b);
 /* FUN_00196410 0x196410, 624 bytes */
 int FUN_00196410(unsigned char *a, unsigned char *b)
 {
+    unsigned short t;
     unsigned short s0;
-    int t;
     short r;
     unsigned char *s1 = (unsigned char *) g_9bd0c8 + 0x58;
 
-    r = FUN_00196ae0(a, b, *(short *) ((char *) g_9bd0c8 + 0x86));
-    if (r == -1)
+    if (FUN_00196ae0(a, b, *(short *) ((char *) g_9bd0c8 + 0x86)) == -1)
         return -1;
     s0 = a[4] - 15;
-    t = (unsigned short) (b[4] - 15);
-    if (s0 < 13 && (unsigned short) t < 13) {
-        if (D_366040[(unsigned short) t](a, b) < 0)
+    t = b[4] - 15;
+    if (s0 < 13 && t < 13) {
+        if (D_366040[t](a, b) < 0)
             return -1;
         FUN_001969b0(a, b);
         if (g_9bd170 & 0x600c00) {
