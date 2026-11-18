@@ -1,0 +1,287 @@
+/* NON-MATCHING best attempt: best 66.2%: structure matches; reg alloc differs (target side=s4, sd=s0, s8=side*0x248 kept; ours s3/s4 and 8 saved regs, 3576 vs 3784 bytes). Tried: off=side*0x248 indexing for b0a/charaId (+1.2%), rand call before p/e pointers (+1.9%), switch(bc) for case order 0,1,2 (+0.2%). Untried: separate pointer for 0x9bdca0 charaId base, local var order, for-loop forms for the two n-loops */
+#include "symbols.h"
+#include "../include/scene.h"
+
+typedef struct { char pad[16]; void *data; } Task;
+typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd, be, bf, b10, b11, b12, b13; short h14, h16; float f18; } TA;
+typedef struct { signed char c0, c1; short h2, h4, h6, h8; } TEnt;
+typedef struct { int count; char *ents; } EL;
+
+#define CID ((unsigned char *)&g_sides[0].member[0].charaId)
+#define T550 ((TEnt *)g_35c550)
+
+extern unsigned char g_9f9720, g_9f9748;
+extern unsigned int g_padBits;
+extern unsigned char g_415998[], g_4159a0[], g_4159b0[];
+extern unsigned short g_415980[];
+extern unsigned short g_415960;
+extern unsigned char g_415bf8;
+extern signed char g_35c4a0[];
+extern char s_35d840[];
+
+extern unsigned short FUN_00171be0(int, int);
+extern int FUN_00132290(int, int, int);
+extern int FUN_00131e40(int, int, int);
+extern int FUN_0014e3f0(int, int);
+extern int FUN_001a3420(int, int, int);
+extern int FUN_00342e90(void);
+extern int FUN_00350ff0(void);
+extern int FUN_00350e10(void);
+extern unsigned char FUN_0013b150(unsigned short);
+extern unsigned char FUN_0013b010(unsigned char, unsigned char);
+extern void FUN_0013adf0(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
+                         int s0, int s8, int s10, int s18, int s20, int i28, int i30, int i38, int i40);
+extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
+
+/* FUN_001325d0 0x1325D0, 3792 bytes */
+void FUN_001325d0(Task *task)
+{
+    char buf[584];
+    EL l;
+    TA *a;
+    Side *sd;
+    int side, i, n, off;
+    unsigned short s1, a2, v;
+    unsigned char t0;
+
+    l.ents = buf;
+    l.count = 0;
+    a = (TA *)task->data;
+    side = a->i0;
+    off = side * 0x248;
+    sd = &g_sides[side];
+
+    if (((unsigned char *)&g_sides[0].b0a)[off] == 1) {
+        t0 = sd->b50;
+        if (t0 & 1) {
+            if (t0 & 8) {
+                sd->b50 = t0 | 1;
+                g_4159a0[side] = sd->member[0].charaId;
+                g_415bf8 |= (1 << side) & 0xFF;
+                g_415980[side * 3] = CID[off];
+                g_415980[side * 3 + 1] = CID[off + 32];
+                g_415980[side * 3 + 2] = CID[off + 64];
+            } else {
+                if (g_4159b0[side & 1] & 0x80) {
+                    unsigned char *p;
+                    unsigned short *e;
+                    signed char *q;
+                    int r = 11.0f * rand_unitFloat();
+                    p = &g_415998[side];
+                    e = &g_415980[side * 3];
+                    *p = 0;
+                    q = &g_35c4a0[r * 3];
+                    for (i = 0; i < 3; i++) {
+                        switch (sd->member[i].m00) {
+                        case 0:
+                            e[i] = sd->member[i].charaId;
+                            break;
+                        case 1:
+                            *p = 1;
+                            a->h4 = FUN_00132290(side, a->h4, 4);
+                            e[i] = a->h4;
+                            break;
+                        case 2:
+                            *p = 2;
+                            a->h4 = q[i];
+                            e[i] = q[i];
+                            break;
+                        }
+                    }
+                    if (*p == 0)
+                        sd->b50 |= 9;
+                }
+                {
+                    unsigned short *e2 = &g_415980[side * 3];
+                    g_4159a0[side] = e2[0];
+                    a2 = FUN_00171be0(side, 2);
+                    if (g_415960)
+                        a2 = 0x100;
+                    if (g_415bf8 & ~(1 << side) & 3)
+                        a2 = 0x100;
+                    if (a2 & 0xF00) {
+                        g_415bf8 |= (1 << side) & 0xFF;
+                        sd->b50 |= 9;
+                        FUN_0014e3f0(0x138, 0);
+                        e2[0] = CID[off];
+                        e2[1] = CID[off + 32];
+                        e2[2] = CID[off + 64];
+                    }
+                }
+            }
+        } else if (a->h6 >= sd->b05) {
+            g_4159a0[side] = *((unsigned char *)sd + 0x130 + side * 32);
+            if (g_gameMode == 13) {
+                int m = 1 << side;
+                if (!(g_415bf8 & m) && FUN_00350e10()) {
+                    g_415bf8 |= m & 0xFF;
+                    sd->b50 |= 9;
+                }
+            } else {
+                sd->b50 |= 9;
+                g_415bf8 |= (1 << side) & 0xFF;
+            }
+        } else {
+            s1 = FUN_00171be0(side, 1);
+            if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && FUN_00342e90()) && (s1 & 0x2000)) {
+                v = FUN_00171be0(side, 2);
+                if (v & 1) {
+                    if (a->bc == 0) a->bc = 1; else a->bc = 0;
+                }
+                if (v & 2) {
+                    if (a->bc == 0) a->bc = 1; else a->bc = 0;
+                }
+                if (v & 0xC) {
+                    if (a->bc != 0) {
+                        a->bc = 0;
+                    } else if (a->h6 == 0) {
+                        if (g_93f35a == 1) a->bc = 1;
+                        else if (g_93f35a == 3) a->bc = 1;
+                        else a->bc = 2;
+                    } else {
+                        a->bc = 1;
+                    }
+                }
+            }
+            if (g_4159b0[side & 1] & 0x80) {
+                a2 = (FUN_00171be0(side, 7) | a->ha);
+                if (g_415960)
+                    a2 = 0x100;
+                if (g_gameMode == 7) {
+                    if (side == g_9f9720 && (g_padBits & 0x901E00))
+                        a2 &= 0xFF00;
+                    if (side == g_9f9720 && (g_padBits & 0x200000)) {
+                        a2 &= 0xFF00;
+                        a->bc = 1;
+                    }
+                }
+                switch (a->bc) {
+                case 2:
+                    if (!(a2 & 0x2000)) {
+                        if (a2 & 0xFF) {
+                            a->bc = 0;
+                            if (g_gameMode == 13 && FUN_00342e90())
+                                a->bc = 1;
+                        }
+                    }
+                    FUN_0014e3f0(0x125, 0);
+                    {
+                        int k = 11.0f * rand_unitFloat();
+                        a->h4 = g_35c4a0[k * 3];
+                        a->bd = g_35c4a0[k * 3];
+                        a->be = g_35c4a0[k * 3 + 1];
+                        a->bf = g_35c4a0[k * 3 + 2];
+                        a->b10 = 2;
+                        a->b11 = 2;
+                        a->b12 = 2;
+                    }
+                    break;
+                case 1:
+                    if (!(a2 & 0x2000)) {
+                        if (a2 & 0xFF) {
+                            a->bc = 0;
+                            if (g_gameMode == 13 && FUN_00342e90())
+                                a->bc = 1;
+                        }
+                    }
+                    FUN_0014e3f0(0x125, 0);
+                    a->h4 = FUN_00132290(side, a->h4, 4);
+                    a->bd = a->h4;
+                    a->b10 = 1;
+                    break;
+                case 0:
+                    s1 = a2;
+                    if (s1 & 1) a->h4 = FUN_00132290(side, a->h4, 0);
+                    if (s1 & 2) a->h4 = FUN_00132290(side, a->h4, 1);
+                    if (s1 & 4) a->h4 = FUN_00132290(side, a->h4, 2);
+                    if (s1 & 8) a->h4 = FUN_00132290(side, a->h4, 3);
+                    if (s1 & 0xFF) {
+                        if (a->h8 == 0) {
+                            FUN_0014e3f0(0x125, 0);
+                            a->h8 = 3;
+                        }
+                    }
+                    a->bd = a->h4;
+                    a->b10 = 0;
+                    break;
+                }
+                a->ha = 0;
+            } else {
+                a->ha |= FUN_00171be0(side, 7);
+            }
+
+            if (a->bc == 2) n = 3;
+            else if (a->bc == 1) n = 1;
+            else if (a->bc == 0) n = 1;
+
+            s1 = FUN_00171be0(side, 2);
+            if (g_415960)
+                s1 = 0x100;
+            for (i = 0; i < n; i++) {
+                a->h4 = (&a->bd)[i];
+                if ((s1 & 0xCF00) && !FUN_00131e40(side, a->h4, 1)) {
+                    s1 = FUN_00171be0(side, 1);
+                    if (g_415960)
+                        s1 = 0x100;
+                    s1 &= 0xDFFF;
+                    if (FUN_001a3420(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
+                        s1 |= 0x2000;
+                    {
+                        unsigned char r = FUN_0013b150(s1);
+                        unsigned char *m = (unsigned char *)sd;
+                        unsigned char w;
+                        m[0x151 + a->h6 * 32] = 255;
+                        w = FUN_0013b010(a->h4, r);
+                        g_415980[side * 3 + a->h6] = a->h4;
+                        m[0x150 + a->h6 * 32] = a->h4;
+                        m[0x151 + a->h6 * 32] = w;
+                        m[0x152 + a->h6 * 32] = w;
+                        m[0x14C + a->h6 * 32] = (&a->b10)[i];
+                        a->h6++;
+                    }
+                }
+            }
+            for (i = 0; i < n; i++) {
+                short *s2;
+                a->h4 = (&a->bd)[i];
+                if (T550[a->h4].c0 == -1)
+                    s2 = (short *)((char *)g_35c550 + 0x2A0 + a->h4 * 10);
+                else
+                    s2 = (short *)((char *)g_35c550 + 0x1E0 + a->h4 * 10);
+                a->h14 = T550[a->h4].h2;
+                a->h16 = T550[a->h4].h4;
+                if (side == 1) {
+                    FUN_0013adf0(&l, (a->b13 & 8) ? 5 : 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                } else if (side == 0) {
+                    FUN_0013adf0(&l, (a->b13 & 8) ? 3 : 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                }
+                FUN_00314da0(s_35d840, buf, l.count, (float)a->h14, (float)a->h16, a->f18);
+            }
+            a->h4 = a->bd;
+            g_4159a0[side] = a->h4;
+            g_415bf8 &= ~(1 << side) & 0xFF;
+            g_415998[side] = a->bc & 3;
+            if (s1 & 0xCF00) {
+                if (T550[a->h4].c0 != -1)
+                    FUN_0014e3f0(0x138, 0);
+                else if (g_415960 == 0)
+                    FUN_0014e3f0(0x127, 0);
+                a->h4 = FUN_00132290(side, a->h4, 5);
+                a->bd = a->h4;
+            }
+        }
+    } else {
+        if (g_gameMode == 13) {
+            int m = 1 << side;
+            if (!(g_415bf8 & m) && FUN_00350ff0())
+                g_415bf8 |= m & 0xFF;
+        } else {
+            g_415bf8 |= (1 << side) & 0xFF;
+        }
+    }
+    if (a->h8)
+        a->h8--;
+    a->b13++;
+}
