@@ -1,12 +1,19 @@
-/* NON-MATCHING best attempt: best 99.4%: or-chains fixed with accumulator form (r = x; r |= y & 0xF0; ...). Only diff: r &= c (int c) emits andi v1,a2,0xffff before and (target: and v0,v0,a2; andi). Tried: return r & c (98.9%), unsigned short c (andi before beqz instead, 99.4%). Next: r as int local / (unsigned short)(r & c) cast / c as unsigned int */
+/* NON-MATCHING best attempt: best 99.4%: only diff r &= c emits andi a2 before and (target and; andi after). Tried c unsigned int/long long (same), (unsigned short)(r & c) and ((int)r & c) casts (extra andi), int r + ushort casts on chains (worse), return c ? r & c : r (98.8%). Next: permuter, or c copied into a ushort/int local before the test */
 #include "symbols.h"
 
 extern unsigned char g_9bdb10;
 extern unsigned short g_9bea26, g_9bea32;
 
+#define U(x) ((unsigned short)(x))
 #define E(base, i) (*(unsigned short *)((char *)&(base) + (i) * 12))
 
-/* FUN_001a3420 0x1A3420, 720 bytes */
+/* FUN_001a3420 0x1A3420, 720 bytes
+ * Best 99.4%: only diff is `r &= c` emitting andi v1,a2,0xffff before the and
+ * (target: and v0,v0,a2; andi v0,v0,0xffff).
+ * Tried (parked tier, 2026-11-19): c unsigned int / long long (99.4%, same);
+ * r = (unsigned short)(r & c) and ((int)r & c) (99.4%, extra andi instead);
+ * int r with U() casts on the or-chains (worse, chain scheduling and return
+ * andi change); return c ? r & c : r (98.8%). */
 unsigned short FUN_001a3420(int a, int b, int c)
 {
     unsigned short r;
