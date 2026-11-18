@@ -904,3 +904,11 @@ extern char s_366118[], s_366120[], s_366128[], s_366130[]; /* 0x366118.. */
 extern char g_364c70[][8];   /* 0x364C70 */
 extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];
 extern int g_9bda10;         /* 0x9BDA10 */
+/* scene input handler (0x154AB0) */
+extern int  FUN_001745f0(int);        /* 0x1745F0 */
+extern void FUN_001a0870(unsigned char);  /* 0x1A0870 */
+extern void FUN_001a08b0(unsigned char);  /* 0x1A08B0 */
+extern void FUN_001a0900(void);       /* 0x1A0900 */
+extern void FUN_001a0790(void);       /* 0x1A0790 */
+extern void FUN_003054d0();           /* 0x3054D0 */
+extern void FUN_00130800(void);       /* 0x130800 */
