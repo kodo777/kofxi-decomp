@@ -33,7 +33,9 @@ for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; *) echo "usag
 if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
-printf '.venv\nanalysis\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n' > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
+# (the user's own global excludes file is replaced by this setting, so its patterns are copied in, e.g. **/.claude/settings.local.json)
+GX=$(git config --get core.excludesFile 2>/dev/null || echo "${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore"); GX=${GX/#\~/$HOME}
+{ printf '.venv\nanalysis\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n'; [ -f "$GX" ] && cat "$GX"; } > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
 
 # provision SRC DST: give checkout DST the ignored build inputs of checkout SRC (each step only if DST lacks it, so it is safe to repeat):
 # analysis, .venv and tools/ entries symlinked (read-only use), build outputs (not permuter/test/stray/scratch dirs or nested worktrees), asm,
