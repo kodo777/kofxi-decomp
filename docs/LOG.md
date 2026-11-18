@@ -616,3 +616,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_00346610 (0x3465e0 unit). Parked retry: the two argument-less FUN_001a48c0() calls really pass 2 and 13 (a0 left by the compares `v == 2` / `v == 13`); explicit args matched on the first attempt (99.6% -> 100%).
 - match: FUN_0030a2b0 (0x30a2b0). Parked retry: copied the shape of matched siblings FUN_0030a190/FUN_0030a3f0: `v = s->f11c;` reused as a local before the FUN_00309e20 call gives the a3-first arg load order (99.6% -> 100%, first attempt).
 - match: FUN_0033a9b0 (0x33a9b0). Parked retry: `if (v > 4)` instead of `v >= 5` put the slti in `at` (99.5% -> 100%, first attempt; MATCHING-TIPS slti-at tip).
+- match: FUN_0033c200 (0x33c200). Parked retry: FUN_00302ae0 takes (str, x, y); passing params b, c through on every call keeps a1/a2 live so a&0xffff lands in t0 (99.5% -> 100%, second attempt).
