@@ -584,3 +584,17 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match FUN_001810e0 (0x1810E0, 2368 B, ex-skip, 3 attempts): actor state handler, local u8[8] template owned via --rodata 0x363c90 0x363c98; levers: `flags = 0` declared before the array, u8 count copied to an int for the 0x102 call (no extra andi), array_setS16 value declared int, shared `return r` after the 0x1000 if/else.
 - 0x194F60 FUN_00194f60 matched with `(uchar)(b-15) > 12` (not `>= 13`); same fix should apply to 0x194e70/0x194ec0/0x194f10 (99.4% slti at vs v0).
 - match FUN_00156fc0 (0x156FC0, retry, 1 attempt): 95.7% -> 100% by writing the `a0[1] == 1` test as a one-case switch (beql + b with duplicated lhu).
+
+## 2026-11-18: nightly report decisions (attempt limits, routing, sign-in checks)
+- Night of 11-17: 2499 -> 2523 functions (82.88%, 56.50% bytes). Retry tier: 0x33EA40 and 0x1810E0 matched (Opus); 0x13FAF0 99.3, 0x352240 98.3,
+  0x33D070 95.8, 0x206DF0 90.6, 0x312CB0 81.5 parked. None came near the scaled timeout (4-14 min, 20-33 turns of 360): all stopped on the 3-attempt limit.
+  Run ended at 08:18 by a machine shutdown while sleeping for a usage limit (not the cap).
+- Retry/parked tiers: attempt limit 6 for rows already >= 95%, else 3 (batch.sh tier_limit; OPUS_LIMIT_HI, LIMIT_HI_MIN).
+- 0x13FAF0 queued for the permuter by hand (tgt/side s1/s2 swap; diffkind says "structural 9 non-register, 27 register" because the two prologue
+  moves follow the swap, so batch.sh had not routed it). Parked-tier peek now skips rows queued in or running in the permuter.
+- 0x337230 parked at 0% (stub only) -> todo, note: --rodata ranges are 4-aligned now, so the unit can own its 3 jump tables.
+- Sign-in: scripts/authcheck.py; batch.sh exit 10 (pre-flight signed out, or an auth failure after an item), overnight.sh stops on 10 without
+  sleeping, pre-flight warns within 3 days of expiry; nightly.sh start checks too and passes ~/.config/kofxi/claude.env (long-lived token from
+  `claude setup-token`) as EnvironmentFile. docs/TOOLS.md "Sign-in for the nightly unit".
+- test-batch: new scenarios (attempt limits, signed out / expiring / auth failure in batch and overnight, usage limit with the routine sign-in
+  warning still exit 7); the test's git excludes now include the user's global excludes. ALL PASS, 108 checks.

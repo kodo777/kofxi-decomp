@@ -152,3 +152,28 @@ The layout is unchanged for 16-aligned starts (make verify MATCH before any unit
 ## Skip is human-only; per-item budget scales with size (2026-11-17)
 - `fn.py skip ADDR "reason" --human` (exit 2 without `--human`). Agents `fn.py block` with a concrete reason (asm-only, data, several functions in one row, library); size is not a blocker. batch.sh never skips: an Opus escalation that ends without a result is parked. `fn.py retry` also takes skip rows (a human moving them to the retry tier).
 - batch.sh gives each item ITEM_TIMEOUT (2400 s) and 120 agent turns per started KB of the row, at most ITEM_SCALE_MAX (3) times: <= 1 KB 40 min / 120 turns, 1-2 KB 80 min / 240, > 2 KB 120 min / 360. No item had hit the flat 2400 s before; rows of 1-2 KB took up to 30 min. The item line logs the budget.
+
+## Attempt limit by score; sign-in checks (2026-11-18)
+- **Attempt limit.** The 7 large retry rows (2.1-2.4 KB) used 4-14 min and 20-33 turns of their 120 min / 360 turns: every agent stopped on the
+  skill's 3-attempt limit, not on time. The retry and parked tiers now pass `(attempt limit OPUS_LIMIT_HI)` = 6 when the row's best recorded %
+  (config/queue_pct.tsv) is already >= LIMIT_HI_MIN (95), else OPUS_LIMIT (3). Sonnet on todo rows keeps LIMIT (6); the todo-tier Opus escalation
+  keeps 3. The size-scaled timeout and turn budget are unchanged. The batch log shows it: `retry tier: opus first (1), attempt limit 6 (best 96%)`.
+- **Parked tier waits for the permuter.** `fn.py peek --tier parked` skips a row that is waiting in build/permuter_queue.tsv or has a permuter.py
+  process on build/permuter/<NAME>, so Opus is not spent on a row the permuter is working on (e.g. 0x13FAF0, queued by hand).
+- **Sign-in.** scripts/authcheck.py: `status` (exit 1 if `claude auth status` says signed out; WARNING when the sign-in ends within 3 days, using
+  the earliest date of `claude auth status --text`) and `log FILE` (an auth error in an item log; a usage-limit log with `resets ...` and the routine
+  "sign-in ends between" header never count).
+  - batch.sh pre-flight: signed out -> loud refusal, exit 10; ends within 3 days -> loud `!!!!!! WARNING` line, the batch runs.
+  - batch.sh after a failed `claude -p`: an auth error in the item log, or no `resets` line while `claude auth status` says signed out -> exit 10
+    (not 7). overnight.sh stops on 10 at once with a loud `!!!!!! STOPPING` line: no sleep, no restart.
+  - nightly.sh start runs the same check (in the unit's environment) and refuses with exit 10 when signed out.
+
+### Sign-in for the nightly unit (long-lived token)
+The claude.ai login of the interactive CLI expires (the logs warn "this sign-in ends between ..."). For unattended runs use a token:
+1. `claude setup-token` (interactive, opens the browser; needs the subscription) prints a long-lived OAuth token (`sk-ant-oat01-...`).
+2. Store it outside the repo, readable only by you:
+   `mkdir -p ~/.config/kofxi && install -m 600 /dev/null ~/.config/kofxi/claude.env`, then put one line in that file:
+   `CLAUDE_CODE_OAUTH_TOKEN=sk-ant-oat01-...` (no quotes, no `export`).
+3. Check it: `( set -a; . ~/.config/kofxi/claude.env; claude auth status --text )`.
+4. `make nightly-start` passes the file to the unit as `EnvironmentFile=` (the token is never on a command line or in the repo) and checks the
+   sign-in with it first. Another path: `KOFXI_CLAUDE_ENV=/path scripts/nightly.sh start`. Delete the file to go back to the interactive login.
