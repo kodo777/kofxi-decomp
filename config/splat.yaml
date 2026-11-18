@@ -1405,7 +1405,7 @@ segments:
       - [0x94220, c, fun_00194120]   # game
       - [0x94260, c, fun_00194160]   # game
       - [0x94290, c, fun_00194190]   # game
-      - [0x942F0, asm, game_1941f0]   # game
+      - [0x942F0, c, fun_001941f0]   # game
       - [0x945E0, c, fun_001944e0]   # game
       - [0x94660, asm, game_194560]   # game
       - [0x94A50, c, fun_00194950]   # game
