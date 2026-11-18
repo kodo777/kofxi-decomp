@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.7%: only addu operand order differs at 0x341878+ (target v0,v0,a1 i.e. (g_1dde900*192)+ptr with ptr loaded first; ours a1,v0). Uses __int128 stores for sq, q=g_1ddea48; q+=g_1dde900*192. Tried ptr+idx, idx+ptr, cast-array index, int+ptr */
+/* NON-MATCHING best attempt: best 99.7%: only addu operand order at 0x3418b8 (target idxreg=idxreg+ptr, ptr in a1 loaded before idx). Opus parked retry also tried: (__int128*)g[idx*12+1] (extra insns), &g[idx*192+16] (folds +16, ptr first), (__int128*)g+idx*12 temp and int q=idx*192; q+=(int)g (both load idx first, ptr reg first). Not tried: struct-of-192 typed global, register keyword, permuter with stmt reordering */
 #include "symbols.h"
 
 /* FUN_00341860 0x341860, 176 bytes */
