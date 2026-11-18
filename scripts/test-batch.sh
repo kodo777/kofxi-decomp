@@ -292,7 +292,7 @@ P = [l for l in open('config/queue_pct.tsv') if not (l.split() and l.split()[0] 
 PY2
 git commit -qam "test: retry row at 96%"; printf 'none\n' > "$BASE/actions"; echo "scenario retry row at 96% ($RROW)"
 out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier retry 1 2>&1)
-echo "$out" | grep -q "retry tier: opus first (1), attempt limit 6 (best 96.0%)" && ok "retry tier line: attempt limit 6 (best 96.0%)" || bad "retry tier line: $(echo "$out" | grep 'retry tier:')"
+echo "$out" | grep -q "retry tier: opus first (1), attempt limit 6 (best 96%)" && ok "retry tier line: attempt limit 6 (best 96%)" || bad "retry tier line: $(echo "$out" | grep 'retry tier:')"
 grep -q "(attempt limit 6)" "$BASE/args" && ok "retry row at 96%: prompt has attempt limit 6" || bad "retry row at 96%: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
 
 # sign-in: signed out -> pre-flight refuses (exit 10, no claude -p call); ends within 3 days -> loud warning, runs; an auth error in an item log -> exit 10
