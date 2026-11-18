@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: best 99.4%: saved-reg assignment of params (target s4=a1,s3=a3,s2=a0; ours always s4=a0,s3=a1,s2=a3) unaffected by: a0++ int* walk, local copy of a0, store order, early return. 'if (v) {...; return v;} return 0;' gets target beqzl+v0=zero but tail temps then a1/a0 vs a0/v1 (93.8%). Register-only: permuter */
 /* NON-MATCHING best attempt: best 99.4%: only saved-reg assignment differs (target s4=a1,s3=a3,s2=a0; ours s4=a0,s3=a1,s2=a3) and v0=zero vs s1 at ret; tried early return, if/return 0, struct arg, result var */
 #include "symbols.h"
 
