@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.7%: only the two g_415ae0[g_9bd9f8][i][c] index computations (t==1 and b30 paths) differ in register allocation (target gm=a1, c*2=a2, lui v0; ours gm=a2, c*2=v0, lui v1); jump table label name only. Tried: int y with (unsigned char) casts, split FUN_0013b150/0013b010 temp, pointer do-while for the i<4 reset loop, g_settings.playStyle, case 7+default, local c in the 0x10 loop, store order in case 0x20 */
+/* NON-MATCHING best attempt: best 99.9%: inlining the rand index ([(unsigned char)(3.0f * rand_unitFloat())] at both t==1 and b30 sites, no c temp) fixed both g_415ae0 index regallocs; only remaining diff is j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1) + jtbl name. Keeping c at the b30 site fixes the loop but breaks that index. Tried (no gain): c declared first, t or x as loop temp, t as b30 index temp, swapping c/x roles in loop */
 #include "symbols.h"
 #include "../include/challenge.h"
 
@@ -27,13 +27,13 @@ extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 /* FUN_001354a0 0x1354A0, 2976 bytes */
 void FUN_001354a0(int arg)
 {
+    unsigned char c;
     int i, j;
     Side *s;
     SideMember *m;
     unsigned char tmp[7];
     signed char n;
     unsigned short r;
-    unsigned char c;
     unsigned char t;
     unsigned char x;
     int y;
@@ -121,8 +121,7 @@ void FUN_001354a0(int arg)
                                 break;
                             }
                             s->b05 = 1;
-                            c = 3.0f * rand_unitFloat();
-                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][c]);
+                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
                         } else if (t == 3) {
                             if (g_gameMode == 7 && g_challenge.b2c != 0xFF) {
                                 s->b05 = 1;
@@ -138,8 +137,7 @@ void FUN_001354a0(int arg)
                                     if (g_challenge.b30 == 1) {
                                         s->b05 = 1;
                                         if ((unsigned char)y == 0xFE) {
-                                            c = 3.0f * rand_unitFloat();
-                                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][c]);
+                                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
                                         } else {
                                             FUN_00137130(i, (unsigned char)y);
                                         }
