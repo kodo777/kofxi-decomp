@@ -1960,7 +1960,7 @@ segments:
       - [0x1FFA40, c, fun_002ff940]   # game
       - [0x1FFB40, c, fun_002ffa40]   # game
       - [0x1FFBB0, c, fun_002ffab0]   # game
-      - [0x1FFC30, asm, game_2ffb30]   # game
+      - [0x1FFC30, c, fun_002ffb30]   # game
       - [0x1FFE60, c, fun_002ffd60]   # game
       - [0x1FFFD0, c, fun_002ffed0]   # game
       - [0x200050, c, fun_002fff50]   # game
