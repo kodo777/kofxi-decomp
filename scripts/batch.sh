@@ -21,9 +21,14 @@
 #   (4 also: stray files left after STRAY_MAX (3) items in a row)
 #   9 another batch is running (build/batch.lock; `make` refuses while it exists, `make status` is the read-only progress view);
 #   143/130 stopped by SIGTERM/SIGINT (logged as 'stopped by signal ... during <item>'; the next pre-flight recovers the item);
-#   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout.
+#   6 INFRA_MAX consecutive infrastructure-like misses; 7 claude exited non-zero (usage limit, error); 8 per-item timeout;
+#   10 claude sign-in/auth failure: `claude` not signed in at pre-flight (scripts/authcheck.py status), or an item log showing an auth error
+#      (or a non-zero exit without a usage-limit 'resets' line while `claude auth status` says signed out). Pre-flight also warns loudly when the
+#      sign-in ends within 3 days. overnight.sh stops on 10 (no sleep); docs/TOOLS.md 'Sign-in for the nightly unit' has the long-lived token setup.
 # Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (95) % -> one Opus retry. Opus is for structural/instruction differences.
+# Attempt limit (the skill's build/diff rounds): LIMIT (6) for Sonnet on todo rows; OPUS_LIMIT (3) for Opus, raised to OPUS_LIMIT_HI (6) in the
+#   retry and parked tiers when the row's best recorded % (config/queue_pct.tsv) is already >= LIMIT_HI_MIN (95): the large rows stop on attempts, not time.
 # Environment: ITEM_TIMEOUT (2400 s per started KB of the function, up to ITEM_SCALE_MAX = 3 times; --max-turns 120 scales the same way), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL,
 #   PERM_H (2) / PERM_JOBS (3): hours per queued permuter item and its job count, PERM_PARKED_H (3, 0 disables): hours per parked-tier item.
 # Parked-permuter tier: pre-flight starts scripts/permute_all.sh (one worker, PERM_JOBS jobs) if it is not running; when its queue is empty it
@@ -41,6 +46,8 @@ ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
 OPUS_MAX=${OPUS_MAX:-3}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
+OPUS_LIMIT_HI=${OPUS_LIMIT_HI:-6}
+LIMIT_HI_MIN=${LIMIT_HI_MIN:-95}
 INFRA_MAX=${INFRA_MAX:-3}
 STRAY_MAX=${STRAY_MAX:-3}
 PERM_H=${PERM_H:-2}
@@ -69,7 +76,11 @@ cur=none   # item being worked on (set in the main loop), named in the signal li
 on_sig() { trap '' PIPE; echo "stopped by signal $1 during $cur (batch $STAMP)" >> "$SUMMARY"; echo "stopped by signal $1 during $cur (batch $STAMP)" 2>/dev/null; exit "$2"; }
 trap 'on_sig TERM 143' TERM; trap 'on_sig INT 130' INT
 fails=0; matched=0; failed=0; opus_used=0; opus_matched=0; perm_routed=0; parked=0; reason="finished $N items"; code=0
-say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT)"
+say "batch $STAMP${TIER:+ (tier $TIER)}: up to $N items, attempt limit $LIMIT, models $SONNET_MODEL (+$OPUS_MODEL retries >= ${ESC_MIN}%, max $OPUS_MAX, limit $OPUS_LIMIT; retry/parked tiers $OPUS_LIMIT_HI at >= ${LIMIT_HI_MIN}%)"
+# claude must be signed in (scripts/authcheck.py: `claude auth status`); an expiry within 3 days is a loud warning, not a stop
+auth=$(python3 -I scripts/authcheck.py status 2>&1); arc=$?
+if [ $arc -ne 0 ]; then say "!!!!!! CLAUDE SIGN-IN: $auth. Refusing to start (exit 10): run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit') !!!!!!"; exit 10; fi
+case "$auth" in WARNING*) say "!!!!!! $auth !!!!!!";; *) say "pre-flight: claude $auth";; esac
 # pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
 # apply build/park_pending.tsv, commit the queue/nonmatching bookkeeping, then require a clean tree and a byte-identical image (exit 3 otherwise)
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
@@ -129,6 +140,9 @@ clean_strays() {
   if [ $n -gt 0 ]; then strays_in_row=$((strays_in_row + 1)); else strays_in_row=0; fi
 }
 
+# tier_limit ADDR : Opus attempt limit in the retry and parked tiers: OPUS_LIMIT_HI when the row's best recorded % is >= LIMIT_HI_MIN, else OPUS_LIMIT
+tier_limit() { local p; p=$(python3 -I scripts/fn.py pct "$1"); if [ -n "$p" ] && awk -v p="$p" -v m="$LIMIT_HI_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then echo "$OPUS_LIMIT_HI"; else echo "$OPUS_LIMIT"; fi; }
+
 # run_item MODEL ADDR LIMIT TAG : one headless attempt, then the housekeeping checks. Returns 0 to continue, 1 to stop the batch (code/reason set).
 run_item() {
   local model=$1 addr=$2 limit=$3 tag=$4 log rc sz kb tmo turns
@@ -145,6 +159,10 @@ $PROMPT_EXTRA}" \
   if [ $rc -ne 0 ]; then
     reason="claude exited with $rc on $addr (see $log; 124 = per-item timeout, otherwise e.g. usage limit)"
     if [ $rc -eq 124 ]; then code=8; else code=7; fi
+    # sign-in/auth failure, distinct from a usage limit: an auth error in the item log, or no 'resets' line and `claude auth status` says signed out
+    if [ $rc -ne 124 ] && { python3 -I scripts/authcheck.py log "$log" || { ! grep -qi 'resets' "$log" && ! python3 -I scripts/authcheck.py status > /dev/null 2>&1; }; }; then
+      code=10; reason="!!!!!! CLAUDE SIGN-IN/AUTH FAILURE on $addr (claude exited $rc, see $log): not a usage limit, nothing to wait for. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then restart !!!!!!"
+    fi
     python3 -I scripts/fn.py recover | tee -a "$SUMMARY"
     return 1
   fi
@@ -175,10 +193,10 @@ for ((i = 1; i <= N; i++)); do
     pbefore=$(python3 -I scripts/fn.py pct "$addr")
     prior_opus=$(awk -F'\t' -v a="$addr" '$2 == a && $4 == "opus"' docs/MODELS.tsv 2>/dev/null | wc -l)
     prior_nogain=$(awk -F'\t' -v a="$(printf '0x%x' "$addr")" '$1 == a && $6 == "no-gain"' config/parked_attempts.tsv 2>/dev/null | wc -l)
-    opus_used=$((opus_used + 1)); say "    parked tier: $OPUS_MODEL (best ${pbefore:-none}%, earlier Opus attempts $prior_opus, no-gain parked attempts $prior_nogain)"
+    lim=$(tier_limit "$addr"); opus_used=$((opus_used + 1)); say "    parked tier: $OPUS_MODEL (best ${pbefore:-none}%, attempt limit $lim, earlier Opus attempts $prior_opus, no-gain parked attempts $prior_nogain)"
     python3 -I scripts/fn.py inflight save "$addr"
     PROMPT_EXTRA="This is a parked row (the queue gave up on it once). Context:
-$(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
+$(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$lim" "-opus" || break
     python3 -I scripts/fn.py inflight clear
     model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
     if [ "$st" != matched ]; then
@@ -208,8 +226,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
     fi
   elif [ $is_retry = 1 ]; then   # retry tier (end of the queue): skip Sonnet, Opus first; then permuter if >= PERM_MIN% register-only; then park
-    opus_used=$((opus_used + 1)); say "    retry tier: $OPUS_MODEL first ($opus_used)"
-    run_item "$OPUS_MODEL" "$addr" "$OPUS_LIMIT" "-opus" || break
+    lim=$(tier_limit "$addr"); opus_used=$((opus_used + 1)); say "    retry tier: $OPUS_MODEL first ($opus_used), attempt limit $lim (best $(python3 -I scripts/fn.py pct "$addr" | grep . || echo none)%)"
+    run_item "$OPUS_MODEL" "$addr" "$lim" "-opus" || break
     model=$OPUS_MODEL; st=$(python3 -I scripts/fn.py status "$addr")
     [ "$st" = retry ] && st=failed   # ended without a result: park below
   else

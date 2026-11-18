@@ -21,6 +21,10 @@
 #   aliascommit the same row committed -> pre-flight refuses loudly naming the member form, exit 3; fn.py check refuses too
 #   skip       fn.py skip without --human -> exit 2, row unchanged; with --human -> skip
 #   retrypark  a 96% failure escalates to the Opus retry, which ends without a result -> parked with the reason, never skipped
+#   attempt limits: retry/parked tiers pass (attempt limit 6) for a row already >= 95%, 3 otherwise (prompt recorded by the stub)
+#   authout    `claude auth status` says signed out -> pre-flight refuses, exit 10, no item run;  authsoon: ends in 1 day -> loud WARNING, runs
+#   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
+#   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
@@ -74,6 +78,13 @@ echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/
 mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
 #!/usr/bin/env bash
 # stub: pops the next action from $STUB_ACTIONS and performs it in the cwd (the worktree), prints a log line, exits 0
+# `claude auth status [--json|--text]` (scripts/authcheck.py) pops nothing: STUB_AUTH ok (default, far expiry) | soon (ends in 1 day) | out (signed out)
+if [ "${1:-}" = auth ]; then
+  case "${STUB_AUTH:-ok}" in ok) d=2099-01-01;; soon) d=$(date -u -d '+1 day' +%F);; out) echo '{"loggedIn": false}'; exit 1;; esac
+  case "$*" in *--text*) echo "Login method: test"; echo "Sign-in ends: between $d and $d (${d}T00:00:00.000Z)";; *) echo "{\"loggedIn\": true, \"authMethod\": \"test\", \"loginExpiresAt\": \"${d}T00:00:00.000Z\"}";; esac
+  exit 0
+fi
+echo "Warning: this sign-in ends between 2026-11-21 and 2026-11-24 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs."
 act=$(head -n1 "$STUB_ACTIONS"); sed -i 1d "$STUB_ACTIONS"; echo "stub claude: ${act:-none} ($*)" | cut -c1-160
 [ -n "${STUB_ARGS:-}" ] && printf '%s\n' "$*" >> "$STUB_ARGS"
 case "$act" in
@@ -84,6 +95,7 @@ case "$act" in
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
             echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
+  authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
             git add nonmatching docs/QUEUE.md config calib src >/dev/null 2>&1; git commit -qm "wip: $u test" >/dev/null 2>&1;;
@@ -97,8 +109,8 @@ run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
-  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
-  echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued' | head -12
+  out=$(STUB_ACTIONS="$BASE/actions" STUB_AUTH=${RUN_AUTH:-ok} PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
+  echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued|SIGN-IN|WARNING' | cut -c1-200 | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
   LAST_OUT=$out; LAST_STAMP=$stamp
@@ -214,6 +226,8 @@ run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh
 run_parked parked 1 "none" 0
 grep -q "This is a parked row" "$BASE/args" 2>/dev/null && grep -q "Queue note:" "$BASE/args" && ok "prompt carries the parked brief" || bad "no parked brief in the prompt"
 grep -q "^$PROW	1	" config/parked_attempts.tsv 2>/dev/null && ok "attempt recorded for phase 1" || bad "no parked_attempts.tsv line for $PROW"
+ppct=$(git show "$WTHEAD:config/queue_pct.tsv" | awk -v a="$PROW" '$1 == a {print $2}'); plim=3; awk -v p="${ppct:-0}" 'BEGIN{exit !(p+0 >= 95)}' && plim=6
+grep -q "(attempt limit $plim)" "$BASE/args" && ok "parked row at ${ppct:-none}%: attempt limit $plim" || bad "parked row at ${ppct:-none}%: no '(attempt limit $plim)' in the prompt: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
 st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the attempt";; *) bad "row status $st";; esac
 [ "$(python3 -I scripts/fn.py peek --tier parked)" != "$PROW" ] && ok "next peek skips the attempted row" || bad "peek still returns $PROW"
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: parked tier $PROW" && ok "outcome committed" || bad "no 'queue: parked tier' commit"
@@ -250,15 +264,55 @@ open('docs/QUEUE.md', 'w').write('\n'.join(L)); print(keep, todo)
 PY
 )
 if [ -z "$TROW" ]; then bad "retry-first setup: need a retry row and a todo row in the queue"; else
-git commit -qam "test: one retry row" ; printf 'none\nnone\n' > "$BASE/actions"; echo "scenario overnight retry-first (retry $RROW, then todo $TROW, N=2)"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
+git commit -qam "test: one retry row" ; printf 'none\nnone\n' > "$BASE/actions"; echo "scenario overnight retry-first (retry $RROW, then todo $TROW, N=2)"; rm -f "$BASE/args"
+rlim=3; rpct=$(python3 -I scripts/fn.py pct "$RROW"); awk -v p="${rpct:-0}" 'BEGIN{exit !(p+0 >= 95)}' && rlim=6
+out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
 echo "$out" | grep -E '^\[[0-9]+/[0-9]+\]|round:|exited|stopping' | sed 's/^/    | /' | head -8
 [ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
 items=$(echo "$out" | grep -o '^\[[0-9]*/[0-9]*\] 0x[0-9a-f]*' | tr '\n' ' ')
 [ "$items" = "[1/2] $RROW [1/1] $TROW " ] && ok "retry row first, then todo with the rest of N" || bad "items run: '$items', expected '[1/2] $RROW [1/1] $TROW'"
 check_scale "$RROW" "$out"
 echo "$out" | grep -q 'batch.sh --tier retry exited 0' && ok "retry pass ran as its own batch" || bad "no '--tier retry exited 0' line"
+[ "$(sed -n 1p "$BASE/args" | grep -o 'attempt limit [0-9]*')" = "attempt limit $rlim" ] && ok "retry row at ${rpct:-none}%: attempt limit $rlim" || bad "retry row at ${rpct:-none}%: $(sed -n 1p "$BASE/args" | grep -o 'attempt limit [0-9]*'), expected $rlim"
+[ "$(sed -n 2p "$BASE/args" | grep -o 'attempt limit [0-9]*')" = "attempt limit 6" ] && ok "todo row (Sonnet): attempt limit 6" || bad "todo row: $(sed -n 2p "$BASE/args" | grep -o 'attempt limit [0-9]*')"
 fi
+# the same retry row at 96%: attempt limit 6 (retry tier, Opus)
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -f "$BASE/args"
+python3 -I - "$RROW" <<'PY2'
+import sys
+L = open('docs/QUEUE.md').read().split('\n'); a = sys.argv[1]
+for i, l in enumerate(L):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry') and c[2] != a: c[8] = 'skip'; L[i] = ' | '.join(c).strip()
+    elif len(c) > 9 and c[1].isdigit() and c[2] == a: c[8] = 'retry'; L[i] = ' | '.join(c).strip()
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+P = [l for l in open('config/queue_pct.tsv') if not (l.split() and l.split()[0] == a)] + ['%s\t96.0\n' % a]; open('config/queue_pct.tsv', 'w').writelines(P)
+PY2
+git commit -qam "test: retry row at 96%"; printf 'none\n' > "$BASE/actions"; echo "scenario retry row at 96% ($RROW)"
+out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier retry 1 2>&1)
+echo "$out" | grep -q "retry tier: opus first (1), attempt limit 6 (best 96.0%)" && ok "retry tier line: attempt limit 6 (best 96.0%)" || bad "retry tier line: $(echo "$out" | grep 'retry tier:')"
+grep -q "(attempt limit 6)" "$BASE/args" && ok "retry row at 96%: prompt has attempt limit 6" || bad "retry row at 96%: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
+
+# sign-in: signed out -> pre-flight refuses (exit 10, no claude -p call); ends within 3 days -> loud warning, runs; an auth error in an item log -> exit 10
+RUN_AUTH=out run authout 1 "none" 10
+echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN: claude is NOT signed in.*Refusing to start (exit 10)' && ok "signed out: loud refusal" || bad "no 'CLAUDE SIGN-IN ... Refusing' line"
+[ "$(grep -c . "$BASE/actions")" = 1 ] && ok "no item run" || bad "an item ran while signed out"
+RUN_AUTH=soon run authsoon 1 "none" 0
+echo "$LAST_OUT" | grep -q '!!!!!! WARNING: the claude sign-in ends in [01]\.[0-9] days' && ok "expiry within 3 days: loud warning" || bad "no expiry WARNING line"
+run authok 1 "none" 0
+echo "$LAST_OUT" | grep -q 'pre-flight: claude signed in (test)' && ok "signed in: pre-flight line, no warning" || bad "no 'pre-flight: claude signed in' line"
+run authfail 2 "authfail none" 10
+echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN/AUTH FAILURE on 0x[0-9a-f]* (claude exited 1' && ok "auth error in the item log: exit 10, loud line" || bad "no 'AUTH FAILURE' line"
+[ "$(grep -c . "$BASE/actions")" = 1 ] && ok "stopped after the failed item" || bad "batch went on after the auth failure"
+[ -z "$(git status --porcelain)" ] && ok "tree clean (item recovered)" || bad "tree dirty after the auth failure"
+run limitwarn 1 "limit" 7
+echo "$LAST_OUT" | grep -q 'AUTH FAILURE' && bad "usage limit (with the routine sign-in warning) taken for an auth failure" || ok "usage limit with the routine sign-in warning: exit 7, not 10"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; printf 'authfail\nnone\n' > "$BASE/actions"; echo "scenario overnight auth failure"; t0=$(date +%s)
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
+echo "$out" | grep -E 'STOPPING|exited|sleeping' | cut -c1-160 | sed 's/^/    | /' | head -4
+[ "$rc" = 10 ] && ok "overnight exit 10" || bad "overnight exit $rc, expected 10"
+echo "$out" | grep -q '!!!!!! STOPPING: claude sign-in/auth failure' && ok "overnight: loud stop line" || bad "no overnight STOPPING line"
+echo "$out" | grep -q 'sleeping until' && bad "overnight slept on an auth failure" || ok "no sleep, no restart ($(( $(date +%s) - t0 )) s)"
 
 # overnight.sh: todo and retry empty -> falls through to the parked tier with the rest of N
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt

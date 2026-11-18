@@ -2,7 +2,8 @@
 # Unattended nightly driver: scripts/overnight.sh [N] (default 150)
 # Loops `scripts/batch.sh N`; each round first runs `batch.sh --tier retry N` when retry rows exist, then `batch.sh <rest of N>` (todo), then,
 # once todo and retry are empty, `batch.sh --tier parked <rest>` (parked phase). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
-# sleeps until 5 minutes after that time, and restarts. If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
+# sleeps until 5 minutes after that time, and restarts. Exit 10 (claude sign-in/auth failure, scripts/authcheck.py) stops at once with a loud line: no sleep, no restart.
+# If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
 # the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results). Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
 # Limits: MAX_RUNTIME seconds (default 36000 = 10 h) and MAX_RESTARTS (default 6). Log: logs/overnight-<stamp>.log.
 # Run it detached with `scripts/nightly.sh start [N]` (make nightly-start): unit kofxi-batch, --collect, explicit PATH, systemd-inhibit.
@@ -67,6 +68,7 @@ while :; do
     log "round: todo and retry empty, parked tier (phase $(python3 -I scripts/fn.py parked-phase))"
     run_batch --tier parked "$left"; log "batch.sh --tier parked exited $code"
   fi
+  if [ "$code" -eq 10 ]; then log "!!!!!! STOPPING: claude sign-in/auth failure (batch.sh exit 10; see the batch log above). Not a usage limit, so no sleep or restart. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then start again !!!!!!"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
   ilog=$(ls -t logs/2*-0x*.txt 2>/dev/null | head -1)

@@ -30,7 +30,7 @@
                             (batch.sh pre-flight, before requeueing interrupted rows) puts it back if the item was cut off, so the row stays parked
   requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
-import os, csv, json, os, re, subprocess, sys
+import os, csv, glob, json, re, subprocess, sys
 OFF = 0xFFF00
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -131,7 +131,13 @@ elif cmd == 'peek':
             # register-only rows (docs/PARKED.tsv kind) go to the parked permuter first; Opus gets them once it has run them (build/permuter/parked_tried.tsv)
             kind = {int(l.split('\t')[0], 16): l.split('\t')[4] for l in open('docs/PARKED.tsv') if l.startswith('0x')} if os.path.exists('docs/PARKED.tsv') else {}
             ptried = {int(l.split('\t')[0], 16) for l in open('build/permuter/parked_tried.tsv') if l.strip()} if os.path.exists('build/permuter/parked_tried.tsv') else set()
-            cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)]
+            # rows waiting in the permuter queue (build/permuter_queue.tsv) or being permuted now (a permuter.py process on build/permuter/<NAME>) wait for it
+            inperm = {l.split()[0].upper() for l in open('build/permuter_queue.tsv') if l.strip()} if os.path.exists('build/permuter_queue.tsv') else set()
+            for p in glob.glob('/proc/[0-9]*/cmdline'):
+                try: inperm.update(x.upper() for x in re.findall(r'build/permuter/(FUN_[0-9a-fA-F]{8})\b', open(p, 'rb').read().decode('latin-1').replace('\0', ' ')))
+                except OSError: pass
+            cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)
+                    and ('FUN_%08X' % int(c[2], 16)) not in inperm]
             cand.sort(key=lambda c: (-P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
             c = cand[0] if cand else None
         else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
