@@ -2333,7 +2333,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2321 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329560.c |
 | 2322 | 0x32c930 | FUN_0032c930 | 272 | rest | calls6,rodata2 | 0011b970 0011c3a8 0011c658 001284a8 00155ca0 001a4270 | matched | src/fun_0032c930.c |
 | 2323 | 0x339930 | FUN_00339930 | 272 | rest | calls1 | 0033ba10 | parked | parked after batch 20261109-050500 / batch note: best 89.7%: 818 store duplicated in both branches (matches delay slot b); remaining diff is scheduler order/regs of the 11-byte copy block (a3/t0 vs a4); tried sequential, m2c order, mixed orders; target interleaves loads one-behind |
-| 2324 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 00156350 001a48c0 002099d0 task_setOrCreate 003430a | parked | parked after batch 20261109-050500 / batch note: best 99.6%: only reg alloc differs (target holds consts 2 and 13 in a0, ours v0); tried if-chain, nested, switch, int v, K&R unprototyped FUN_001a48c0 |
+| 2324 | 0x3465e0 | FUN_003465e0 | 272 | rest | calls6,rodata1 | 0010f948 00156350 001a48c0 002099d0 task_setOrCreate 003430a | matched | src/fun_003465e0.c |
 | 2325 | 0x347ea0 | FUN_00347ea0 | 272 | rest | calls7 | 00127120 001272d8 0014e3f0 001a3420 002099d0 0020fe58 003472 | matched | src/fun_00347ea0.c |
 | 2326 | 0x349280 | FUN_00349280 | 272 | rest | calls4 | 0014e3f0 001a3420 00342af0 00343580 | matched | src/fun_00349280.c |
 | 2327 | 0x34b420 | FUN_0034b420 | 272 | rest | calls4 | 0014e3f0 001a3420 00342af0 00343580 | matched | src/fun_0034b420.c |
