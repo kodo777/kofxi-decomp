@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: only stack-slot layout differs (target idx 0x38, buf2 0x48, buf1 0x68, buf3 0x88; ours buf2 0x30, buf1 0x50, idx 0x78) plus one addu operand order; tried 4 local declaration orders, out folded into buf3[7] */
+/* NON-MATCHING best attempt: best 99.9%: stack layout solved for buffers: CW gives >=16-byte locals 16-byte alignment and places them below the small slots regardless of decl order/type (int[8], struct, block-scoped idx all tried), so separate char[32] locals can never sit at 0x48/0x68; one frame struct {int pad[2]; int idx[4]; char buf2[32]; char buf1[32]; u8 buf3[8]} at 0x30 puts buf1/buf2/buf3 exactly right. Remaining: idx loop pointer is struct base 0x30 with sw 8(v1) (target addiu v1,sp,0x38; sw 0(v1)) and addu v0,a4,v0 operand order at &a->member[idx[..]] (idx+a->member made no change). Next: explicit int *p = w.idx store pointer, or a struct shape whose idx is at offset 0 yet lands at 0x38 */
 #include "symbols.h"
 
 extern void FUN_00350dc0(void);
@@ -18,13 +18,15 @@ void FUN_003516e0(void)
 {
     Side *a;
     Side *b;
-    unsigned char buf3[8];
-    char buf1[32];
-    int idx[3];
-    char buf2[32];
+    struct {
+        int pad[2];
+        int idx[4];
+        char buf2[32];
+        char buf1[32];
+        unsigned char buf3[8];
+    } w;
     int i, n, t;
     int sel;
-    unsigned int pos;
     int k;
     SideMember *m;
 
@@ -35,13 +37,13 @@ void FUN_003516e0(void)
         n = 0;
         for (i = 0; i < 3; i++) {
             if (a->member[i].m05 >= 12) {
-                idx[n++] = i;
+                w.idx[n++] = i;
             }
         }
-        m = &a->member[idx[(unsigned int)g_1dfbe84 >> 4]];
+        m = &a->member[w.idx[(unsigned int)g_1dfbe84 >> 4]];
         t = (unsigned char)(m->m05 - 12);
-        FUN_00127120(buf1, D_9BF240 + (m->charaId << 10) + ((t << 8) + ((g_1dfbe84 & 15) << 4)) * 2, 32);
-        if (FUN_002ed460(buf1, 32) != 0) {
+        FUN_00127120(w.buf1, D_9BF240 + (m->charaId << 10) + ((t << 8) + ((g_1dfbe84 & 15) << 4)) * 2, 32);
+        if (FUN_002ed460(w.buf1, 32) != 0) {
             g_1dfbe80 = g_1dfbe80 - 1;
             g_1dfbe84 = g_1dfbe84 + 1;
         }
@@ -50,13 +52,13 @@ void FUN_003516e0(void)
         n = 0;
         for (i = 0; i < 3; i++) {
             if (b->member[i].m05 >= 12) {
-                idx[n++] = i;
+                w.idx[n++] = i;
             }
         }
-        sel = idx[(unsigned int)*(int *)&g_1dfbe8c >> 4];
+        sel = w.idx[(unsigned int)*(int *)&g_1dfbe8c >> 4];
         k = *(int *)&g_1dfbe8c & 15;
-        if (FUN_002ed2f0(buf2, 32, buf3, &buf3[7]) != 0 && buf3[7] != g_9e9490) {
-            FUN_00127120(D_9E7EE0 + (sel << 10) + (k << 5), buf2, 32);
+        if (FUN_002ed2f0(w.buf2, 32, w.buf3, &w.buf3[7]) != 0 && w.buf3[7] != g_9e9490) {
+            FUN_00127120(D_9E7EE0 + (sel << 10) + (k << 5), w.buf2, 32);
             g_1dfbe88 = g_1dfbe88 - 1;
             *(int *)&g_1dfbe8c = *(int *)&g_1dfbe8c + 1;
         }
