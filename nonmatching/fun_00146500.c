@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: only FPU reg choice differs in the 4 obj-side adda/madd sequences (target cvt of the short local gets f5 and the f90/f94 load f4; ours swapped). Tried operand order of w1*f90, explicit float casts, local order; operand order only swaps madd args */
+/* NON-MATCHING best attempt: best 99.9%: only FPU reg choice in obj-side madd/msub (target cvt(w1) f5, f90 load f4; ours swapped). Retry tried: w1*f90+x order, comma temp for f90, (fw=w1) assignment temp both sides, int w1=(short)(...); cvt(w1) always gets f4 */
 #include "symbols.h"
 
 extern int FUN_00142270(int);
@@ -12,8 +12,8 @@ int FUN_00146500(unsigned short *p, char *obj)
     char *t;
     short hit = 0;
     unsigned short a = p[0];
-    short w1 = p[1] * *(float *)(obj + 0x90);
-    short h1 = p[2] * *(float *)(obj + 0x90);
+    int w1 = (short)(p[1] * *(float *)(obj + 0x90));
+    int h1 = (short)(p[2] * *(float *)(obj + 0x90));
     short w2 = p[3] * *(float *)(obj + 0x90);
     short h2 = p[4] * *(float *)(obj + 0x94);
     short flag = *(short *)(p + 5);
@@ -26,13 +26,13 @@ int FUN_00146500(unsigned short *p, char *obj)
     qw = *(unsigned char *)(t + 0x357) * *(float *)(t + 0x90);
     qh = *(unsigned char *)(t + 0x358) * *(float *)(t + 0x94);
     if (*(unsigned char *)(obj + 0x8c) & 2)
-        x = *(short *)obj + *(float *)(obj + 0x90) * (float)w1;
+        x = *(short *)obj + *(float *)(obj + 0x90) * w1;
     else
-        x = *(short *)obj - *(float *)(obj + 0x90) * (float)w1;
+        x = *(short *)obj - *(float *)(obj + 0x90) * w1;
     if (*(unsigned char *)(obj + 0x8c) & 1)
-        y = *(short *)(obj + 2) + *(float *)(obj + 0x94) * (float)h1;
+        y = *(short *)(obj + 2) + *(float *)(obj + 0x94) * h1;
     else
-        y = *(short *)(obj + 2) - *(float *)(obj + 0x94) * (float)h1;
+        y = *(short *)(obj + 2) - *(float *)(obj + 0x94) * h1;
     {
         short tx, ty;
         if (*(unsigned char *)(t + 0x8c) & 2)
