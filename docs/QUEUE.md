@@ -720,7 +720,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 708 | 0x194050 | FUN_00194050 | 160 | leaf | - |  | matched | src/fun_00194050.c |
 | 709 | 0x1970f0 | FUN_001970f0 | 160 | leaf | - |  | matched | src/fun_001970f0.c |
 | 710 | 0x197190 | FUN_00197190 | 160 | leaf | - |  | matched | src/fun_00197190.c |
-| 711 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | parked | permuter 2026-11-01: no score-0 candidate (best none, base score as logged in summary.txt) / batch note: best 99.6%: only addu t2,t0,t3 operand order (f65+base vs base+f65) differs; tried regrouping, ptr index, int cast, swapped operand order |
+| 711 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | matched | src/fun_00203b00.c |
 | 712 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
 | 713 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
 | 714 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
