@@ -606,3 +606,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   matched only as `switch (x) { case 0: ..; break; }` (beqzl shape); kind switch bodies in order `case 0: case 2:` then `case 1: case 3:`.
 - match: FUN_00324260 (0x324260). Retry: volatile-cast reads of g_cam.viewLeft/viewTop kept both lh up front (99.4% -> code 100%); the unit also needed `--rodata 0x403f00 0x403f34` for its 13-entry jump table.
 - match: FUN_001986e0 (0x1986e0). LZ unpack, 8 unrolled flag-bit steps each with a 16-case fallthrough copy switch (8 jump tables, --rodata 0x3de9a0 0x3dec14, added to cfiles.tsv by hand after a plain `start`); char* src/dst (lb), `unsigned char *g = g_9bae00` hoists the flag base, early-out path uses an uninitialised state pointer (s0) as in the original.
+- match: FUN_00346c60 (0x346c60). Parked retry: explicit `return;` after the inner if/else of the arg==9 arm keeps the unthreaded `b end` at 0x346ec8 (99.9% -> 100%).
