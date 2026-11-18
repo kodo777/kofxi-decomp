@@ -58,9 +58,10 @@ int FUN_00141340(int a0, int a1, char *p)
             FUN_0013f8a0(p);
         }
     }
-    if (*(unsigned short *)(p + 0x226) < 0x65) {
-        return 0;
+    s0 = 0;
+    if (*(unsigned short *)(p + 0x226) > 0x64) {
+        *(int *)(p + 0x214) = 1;
+        s0 = 1;
     }
-    *(int *)(p + 0x214) = 1;
-    return 1;
+    return s0;
 }
