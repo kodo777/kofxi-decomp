@@ -1,0 +1,282 @@
+/* NON-MATCHING best attempt: best 99.7%: only the two g_415ae0[g_9bd9f8][i][c] index computations (t==1 and b30 paths) differ in register allocation (target gm=a1, c*2=a2, lui v0; ours gm=a2, c*2=v0, lui v1); jump table label name only. Tried: int y with (unsigned char) casts, split FUN_0013b150/0013b010 temp, pointer do-while for the i<4 reset loop, g_settings.playStyle, case 7+default, local c in the 0x10 loop, store order in case 0x20 */
+#include "symbols.h"
+#include "../include/challenge.h"
+
+extern unsigned char g_4158c0;
+extern int g_4158d8, g_4158e4, g_4158f0, g_4158fc, g_415908, g_415914, g_415920;
+extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;
+extern signed char g_35c4a0[];
+extern unsigned short g_415ae0[9][4][3];
+extern signed char g_9bd9f8;
+extern signed char g_9bda08;
+extern char s_35d838[], s_35d450[], s_35d470[], s_3dc610[];
+extern void FUN_00322030();
+extern int FUN_003036a0();
+extern void FUN_003036d0();
+extern int FUN_00131e40(int, int, int);
+extern void FUN_00137130(int, int);
+extern void FUN_0013b420(int);
+extern int FUN_0014bd50(int);
+extern void FUN_0014bd10(void);
+extern void FUN_00136040(int);
+extern void FUN_001369a0(int);
+extern void FUN_0019fe60(int);
+extern unsigned char FUN_0013b150(unsigned short);
+extern unsigned char FUN_0013b010(unsigned char, unsigned char);
+
+/* FUN_001354a0 0x1354A0, 2976 bytes */
+void FUN_001354a0(int arg)
+{
+    int i, j;
+    Side *s;
+    SideMember *m;
+    unsigned char tmp[7];
+    signed char n;
+    unsigned short r;
+    unsigned char c;
+    unsigned char t;
+    unsigned char x;
+    int y;
+
+    switch (g_4158c0) {
+    case 0:
+        for (i = 0; i < g_9bdaa0; i++) {
+            s = &g_sides[i];
+            if (s->b0a == 1 && !(s->b50 & 8)) {
+                n = 11.0f * rand_unitFloat();
+                for (j = 0; j < 3; j++) {
+                    m = &s->member[j];
+                    switch (m->m00) {
+                    case 0:
+                        break;
+                    case 1:
+                        do {
+                            r = 48.0f * rand_unitFloat();
+                        } while (FUN_00131e40(i, r, 1));
+                        m->charaId = r;
+                        break;
+                    case 2:
+                        m->charaId = g_35c4a0[n * 3 + j];
+                        break;
+                    }
+                }
+            }
+        }
+        for (i = 0; i < g_9bdaa0; i++) {
+            s = &g_sides[i];
+            switch (s->b0a) {
+            case 1:
+                if (s->b05 == 1) {
+                    s->member[1].charaId = s->member[0].charaId;
+                    s->member[2].charaId = s->member[0].charaId;
+                }
+                if ((s->b50 & 2) && g_settings.playStyle == 0 && (s->b02 & 1)) {
+                    s->b01 = s->b05 * rand_unitFloat();
+                }
+                break;
+            case 2:
+            default:
+                switch (g_9bda08) {
+                case 0:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x21);
+                    break;
+                case 1:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x22);
+                    break;
+                case 2:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x23);
+                    break;
+                case 3:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x24);
+                    break;
+                case 4:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x25);
+                    break;
+                case 5:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x26);
+                    break;
+                case 6:
+                    s->b05 = 1;
+                    FUN_00137130(i, 0x27);
+                    break;
+                case 7:
+                default:
+                    if (g_gameMode != 0xD) {
+                        t = g_settings.playStyle;
+                        if (t == 1) {
+                            if (g_gameMode == 7 && (y = g_challenge.b2c) != 0xFF) {
+                                if (y == 0xF0) {
+                                    s->b05 = 3;
+                                    g_settings.playStyle = 0;
+                                    goto reset;
+                                }
+                                s->b05 = 1;
+                                FUN_00137130(i, (unsigned char)y);
+                                break;
+                            }
+                            s->b05 = 1;
+                            c = 3.0f * rand_unitFloat();
+                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][c]);
+                        } else if (t == 3) {
+                            if (g_gameMode == 7 && g_challenge.b2c != 0xFF) {
+                                s->b05 = 1;
+                                FUN_00137130(i, g_challenge.b2c);
+                            } else {
+                                s->b05 = 1;
+                                FUN_0013b420(i);
+                            }
+                        } else {
+                            s->b05 = 3;
+                            if (t == 0) {
+                                if (g_gameMode == 7 && (y = g_challenge.b2c) != 0xFF) {
+                                    if (g_challenge.b30 == 1) {
+                                        s->b05 = 1;
+                                        if ((unsigned char)y == 0xFE) {
+                                            c = 3.0f * rand_unitFloat();
+                                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][c]);
+                                        } else {
+                                            FUN_00137130(i, (unsigned char)y);
+                                        }
+                                        break;
+                                    }
+                                    s->b01 = 0;
+                                    s->member[0].m05 = 0xFF;
+                                    s->member[0].charaId = 0xFF;
+                                    s->member[1].m05 = 0xFF;
+                                    s->member[1].charaId = 0xFF;
+                                    s->member[2].m05 = 0xFF;
+                                    s->member[2].charaId = 0xFF;
+                                    for (j = 0; j < 3; j++) {
+                                        m = &s->member[j];
+                                        m->m00 = 0;
+                                        m->m05 = 0xFF;
+                                        c = g_challenge.b2d[j];
+                                        x = FUN_0013b150(0x100);
+                                        x = FUN_0013b010(c, x);
+                                        m->charaId = c;
+                                        m->m05 = x;
+                                        m->m06 = x;
+                                    }
+                                    s->b0a = 2;
+                                    s->i44 = 0;
+                                    s->i48 = 0;
+                                    *(int *)&s->pad4c = 0;
+                                    FUN_0019fe60(i);
+                                    break;
+                                }
+                                s->b01 = s->b05 * rand_unitFloat();
+                            } else {
+                                s->b01 = 0xFF;
+                            }
+                        reset:
+                            s->member[0].m05 = 0xFF;
+                            s->member[0].charaId = 0xFF;
+                            s->member[1].m05 = 0xFF;
+                            s->member[1].charaId = 0xFF;
+                            s->member[2].m05 = 0xFF;
+                            s->member[2].charaId = 0xFF;
+                            for (j = 0; j < 3; j++) {
+                                m = &s->member[j];
+                                m->m00 = 0;
+                                m->m05 = 0xFF;
+                                c = (unsigned char)g_415ae0[g_9bd9f8][i][j];
+                                x = FUN_0013b150(0x100);
+                                x = FUN_0013b010(c, x);
+                                m->charaId = c;
+                                m->m05 = x;
+                                m->m06 = x;
+                            }
+                        }
+                    }
+                    break;
+                }
+                s->b0a = 2;
+                s->i44 = 0;
+                s->i48 = 0;
+                *(int *)&s->pad4c = 0;
+                FUN_0019fe60(i);
+                break;
+            }
+        }
+        i = 0;
+        s = g_sides;
+        do {
+            s->member[0].m10 = 0xFF;
+            i++;
+            s->b28 = 0xFF;
+            s->member[1].m10 = 0xFF;
+            s->b29 = 0xFF;
+            s->member[2].m10 = 0xFF;
+            s->b2a = 0xFF;
+            s++;
+        } while (i < 4);
+        tmp[0] = 0;
+        tmp[1] = g_sides[0].member[0].charaId + 1;
+        tmp[2] = g_sides[0].member[1].charaId + 1;
+        tmp[3] = g_sides[0].member[2].charaId + 1;
+        tmp[4] = g_sides[1].member[0].charaId + 1;
+        tmp[5] = g_sides[1].member[1].charaId + 1;
+        tmp[6] = g_sides[1].member[2].charaId + 1;
+        for (i = 0; i < 7; i++) {
+            if (tmp[i] >= 48)
+                tmp[i] = 48;
+        }
+        FUN_00322030();
+        g_4158c0 = 0x10;
+        g_415bf8 = 0;
+        /* fall through */
+    case 0x10:
+        FUN_0032c890(2, FUN_0032cf10(s_3dc610, 0x500000));
+        for (i = 0; i < 7; i++) {
+            c = tmp[i];
+            if (c > 40)
+                (&g_415930)[i] = FUN_0032c8b0(2, c);
+            else
+                (&g_415930)[i] = FUN_0032c8b0(2, c + 1);
+        }
+        g_4158c0 = 0x20;
+        break;
+    case 0x20:
+        g_4158d8 = g_415930;
+        g_4158e4 = g_415934;
+        g_4158f0 = g_415938;
+        g_4158fc = g_41593c;
+        g_415908 = g_415940;
+        g_415914 = g_415944;
+        g_415920 = g_415948;
+        g_4158c0 = 0x21;
+        /* fall through */
+    case 0x21:
+        FUN_003036d0(s_35d838);
+        g_4158c0 = 0x22;
+        break;
+    case 0x22:
+        if (FUN_003036a0()) {
+            g_4158c0 = 0x30;
+            FUN_00197ff0();
+            FUN_0018f460();
+        }
+        break;
+    case 0x30:
+        FUN_003221b0(FUN_0032c8b0(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
+        FUN_0018f460();
+        g_4158c0 = 0x40;
+        FUN_0014bd10();
+        break;
+    case 0x40:
+        if (FUN_0014bd50(1)) {
+            g_4158c0 = 0;
+            if (g_settings.playStyle == 0)
+                scene_change(FUN_00136040, arg);
+            else
+                scene_change(FUN_001369a0, arg);
+        }
+        break;
+    }
+}
