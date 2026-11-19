@@ -642,3 +642,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   out of HEAD (`--only` those paths). Exception: a LOG.md change that only adds lines (<= LOG_ADD_MAX, 4), the skill's match-commit LOG line.
   test-batch scenario doccommit; ALL PASS, 140 checks.
 - match FUN_0012f700 (0x12F700): the c compare's `bnel v0,a2` order came from reading the field into a temp (`int t = g[i].c; if (t == c)`), not the compare form (99.3% -> image match); sizing g_415200 (0x300) in calib/symbols.tsv removed the D_ relocation-name diff (99.5% -> 100%).
+- match FUN_0013faf0 (0x13FAF0): declaring `side` before `tgt` fixed the s1/s2 swap (99.3% -> 99.6%); moving `tgt = 0;` before the first call (`r = FUN_00171ab0(...)`) put `move s1,zero` in the jal delay slot (99.6% -> 100%).

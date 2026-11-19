@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.3%: same size; only tgt (want s1) and side (want s2) registers swapped, which also moves 'move s5,a1'/'move s1,zero' in the prologue. Tried: ch tests as if/else-if chains (tip 206, 78.8->98.5), o1==0||o1==1 for sltiu, g_1dde8d0=5 last in mode-8 case 41, declaring i/q first (98.5->99.3). Next levers: swap side/tgt declaration order, init tgt=0 at declaration or before r=..., side as int, tgt as int */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -21,8 +20,8 @@ void FUN_0013faf0(int mode, char *a)
     int i;
     char *q;
     char *o;
-    char *tgt;
     unsigned int side;
+    char *tgt;
     int hit;
     int r;
     signed char ch;
@@ -30,8 +29,8 @@ void FUN_0013faf0(int mode, char *a)
     signed char m;
 
     hit = 0;
-    r = FUN_00171ab0(*(int *)(a + 0xdc));
     tgt = 0;
+    r = FUN_00171ab0(*(int *)(a + 0xdc));
     o = FUN_0018a010(*(int *)(a + 0xdc));
     if (o == 0) {
         return;
