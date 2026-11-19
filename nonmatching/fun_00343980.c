@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.0%: fixed early return, while tail loop, switch(unk40) case0/default, FUN_00305940(lo,hi,a2) args (symbols.h unprototyped). Left: lvl clamp slti at/li a0,99 (tried uchar lvl, 100<=x flip), unk48 lw a0 + sra-before-andi order (tried single w local) */
+/* NON-MATCHING best attempt: best 99.9%: fixed slti at via (lvl&0xFF) > 99 (not 100<=), unk48 order via separate hi then ww=w&0xFF locals after the g_1de4308 store. Left: clamp 'li a0,99; sb a0' (ours v1) - tried g_9e9500=99 direct, uchar lvl + lvl=99 chain (worse). Permuter candidate (regalloc only) */
 #include "symbols.h"
 
 extern void FUN_002249a0(void);
@@ -106,7 +106,7 @@ void FUN_00343980(void)
                                     lvl = 1;
                                     g_9e9500 = 1;
                                 }
-                                if (g_1dedd90 && 100 <= (lvl & 0xFF)) {
+                                if (g_1dedd90 && (lvl & 0xFF) > 99) {
                                     lvl = 99;
                                     g_9e9500 = lvl;
                                 }
@@ -126,10 +126,11 @@ void FUN_00343980(void)
                                 }
                                 {
                                     int w = s->unk48;
-                                    int ww = w & 0xFF;
                                     int hi;
+                                    int ww;
                                     g_1de4308 = g_1dfbea8;
                                     hi = (w >> 8) & 0xFF;
+                                    ww = w & 0xFF;
                                     if (a2 && g_1dfbea9 == 1 && (hi & 0xFF) == 2) {
                                         g_1de4308 = ww;
                                     }
