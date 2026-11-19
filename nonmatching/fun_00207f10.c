@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.4%: separate short globals g_39a380/2/4/6 (fixes symbol diffs); still sp2E store (sh v1,0x2e) hoisted above lw g_menuCtx vs target after it, plus a4/a5 vs t0/t1 naming. Tried: struct copy from g_39a380 (worse), r.d=g_39a386 after v computation (dead store eliminated, worse), arrays/struct, unprototyped FUN_0010cee0 earlier */
+/* NON-MATCHING best attempt: best 98.4%: only real diff is sh v1,0x2e(sp) scheduled right after sh a0,0x2a vs target after lw g_menuCtx (a4/a5 vs t0/t1 is the same register). Retry 20261120 also tried (all no gain or worse): store order a,d,b,c (worse), r.c=r.d=expr chain (dead store, worse), r.d=r.c=expr (worse), aggregate initializer {g_39a380..} (worse, +13 insns), int v instead of short (same), short temporaries a,b,c,d then r.x=tmp (same) */
 #include "symbols.h"
 #include "../include/menuctx.h"
 
@@ -17,13 +17,14 @@ void FUN_00207f10(void *a0)
 {
     struct R { short a, b, c, d; } r;
     int i, n;
-    short v;
+    int v;
     __int128 *q;
+    short a = g_39a380, b = g_39a382, c = g_39a384, d = g_39a386;
 
-    r.a = g_39a380;
-    r.b = g_39a382;
-    r.c = g_39a384;
-    r.d = g_39a386;
+    r.a = a;
+    r.b = b;
+    r.c = c;
+    r.d = d;
     v = *((unsigned char *)g_menuCtx + 0x502) * 16 + 60;
     r.c = v;
     r.d = v;
