@@ -1859,7 +1859,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1847 | 0x1480d0 | FUN_001480d0 | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | matched | src/fun_001480d0.c |
 | 1848 | 0x14d0e0 | FUN_0014d0e0 | 160 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d0e0.c |
 | 1849 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | matched | src/fun_0014e350.c |
-| 1850 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | parked | parked after batch 20261105-064500 / batch note: best 98.4%: slt at/v0 + bnez vs bnezl. Retry 2 tried: early return with idx>tbl[0] (85.6%), struct {n; ent[]} early return (86.6%), ret=-1 default with idx<=tbl[0] (98.4%, same diff), body-first if/else ret=0 else ret=-1 (94.5%: gives bnezl but lhu into v0 and slt at). Next: combine if/else-ret with a separate tbl[0] local / goto fail label |
+| 1850 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | matched | src/fun_00153150.c |
 | 1851 | 0x155940 | FUN_00155940 | 160 | rest | calls11 | 0012f670 slots_resetGlobals slots_releaseAll task_initPool s | matched | src/fun_00155940.c |
 | 1852 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | parked | parked after batch 20261105-064500 / batch note: best 89.6%: target keeps call result in a0 (ec in a1, p a2, i a3) across loop; ours puts ec in a0, p a1, i a2 and copies r to a0 at call. Tried hoisted ec, decl order, do-while, copy var q |
 | 1853 | 0x16a8b0 | FUN_0016a8b0 | 160 | rest | calls1 | 0016a950 | matched | src/fun_0016a8b0.c |
