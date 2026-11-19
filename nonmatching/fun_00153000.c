@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: only bounds check differs (target slt v0 + bnezl with li -1 in delay slot; ours slt at/bnez). Tried early return, ret init -1/0, if/else, base ptr before/after compare, idx<=count */
+/* NON-MATCHING best attempt: best 98.6%: retry 6 attempts. ret=-1 init + if(count>=idx) = 98.6% (slt v1/bnez). Copy-body-first if/else (if(count>=idx){ret=0;...}else ret=-1;) gives target bnezl v0 + li -1 in slot, BUT then base=tbl+2 addiu is hoisted before the count lhu (95.6%). Need that branch form plus count load first: tried &tbl->ent[idx] in body (95.5%), u16 *p; count=*p++ (95.3%). Not yet tried: base computed inside the if body as a separate local, volatile count read, early-return/ret var combos with copy-first if/else */
 #include "symbols.h"
 
 typedef struct {
@@ -17,15 +17,15 @@ typedef struct {
 /* FUN_00153000 0x153000, 192 bytes */
 int FUN_00153000(short *dst, int idx)
 {
-    Tbl153000 *tbl = (Tbl153000 *)FUN_00152ae0(11);
-    Ent153000 *base = tbl->ent;
+    unsigned short *p = (unsigned short *)FUN_00152ae0(11);
+    unsigned short count = *p++;
     Ent153000 *e;
     unsigned short a, b, c;
-    int ret = -1;
+    int ret;
 
-    if (idx <= tbl->count) {
+    if (count >= idx) {
         ret = 0;
-        e = base + idx;
+        e = (Ent153000 *)p + idx;
         a = e->w0;
         dst[0] = a & 0x1f;
         ((char *)dst)[13] = (a >> 12) & 0xf;
@@ -38,6 +38,8 @@ int FUN_00153000(short *dst, int idx)
         c = e->w4;
         dst[5] = c & 0x3fff;
         ((char *)dst)[12] = (c >> 14) & 3;
+    } else {
+        ret = -1;
     }
     return ret;
 }
