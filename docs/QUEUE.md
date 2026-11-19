@@ -2463,7 +2463,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2451 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | matched | src/fun_0018c600.c |
 | 2452 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018ded0.c |
 | 2453 | 0x19ef10 | FUN_0019ef10 | 336 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0019ef10.c |
-| 2454 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261110-052500 / batch note: best 97.6%: bitfield structs per global (g_9be4b0 a:15/b:1 etc), 6-arg FUN_001009e8; only the lui %hi(g_9be4b1) is scheduled 2 insns earlier than target; tried stmt order swaps (b1/b7), unsigned int vs char bitfields |
+| 2454 | 0x1a10a0 | FUN_001a10a0 | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | matched | src/fun_001a10a0.c |
 | 2455 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | matched | src/fun_0020ebb0.c |
 | 2456 | 0x300a60 | FUN_00300a60 | 336 | rest | calls6,rodata3 | 0011e6d8 0011e838 0011ea88 0011ed18 0011f208 00271cc8 | matched | src/fun_00300a60.c |
 | 2457 | 0x3034b0 | FUN_003034b0 | 336 | rest | calls5,fpu | fptodp dpadd dpmul dpdiv dptofp | parked | parked after batch 20261110-052500 / batch note: best ~85%: soft-float double code (dpadd/dpmul/dpdiv/fptodp/dptofp); constants correct (7.93951, 139.915, 1653.922, 0.15, 182.0) but CW sinks the lui/ori constant builds after the fptodp call whereas target hoists them into s3 before it (4 saved regs vs 3); tried K+x vs x+K, double locals, explicit long-typed calls, constant locals |
