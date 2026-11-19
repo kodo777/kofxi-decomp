@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: only diff li a1,1 daddiu (target) vs addiu; retry tried: u8 local (daddiu but adds andi a1,0xff x2, 90.6%); u8-returning static inline helper (daddiu, no andi, but flag init moves after the NULL check and bnez->bnezl, 87.9%; passing a=0 in as param same). Next: keep u8 inline idea but force init before NULL test */
+/* NON-MATCHING best attempt: best 97.5%: only diff li a1,1 daddiu (target) vs addiu. Parked retry also tried (all addiu, 97.5%): long long, unsigned long, unsigned int with a=(unsigned char)1, a copied from a u8 local b=1 (constant folded); short local adds dsll32/dsra32 (worse); u8 local still daddiu+2 andi (90.6%). daddiu seems tied to a u8-typed variable at the join; next: u8 flag whose test avoids zero-extension (e.g. u8 inline returning the whole tail, init kept before NULL test) */
 #include "symbols.h"
 
 /* FUN_00181e10 0x181E10, 96 bytes */
@@ -19,7 +19,7 @@ typedef struct Obj181 {
 int FUN_00181e10(Obj181 *o)
 {
     Sub181 *s;
-    unsigned int a = 0;
+    unsigned long a = 0;
     o->flags |= 0x20000;
     s = o->sub;
     if (s == 0) {
