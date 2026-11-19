@@ -2199,7 +2199,7 @@ segments:
       - [0x214F40, asm, game_314e40]   # game
       - [0x216CB0, asm, game_316bb0]   # game
       - [0x21B6E0, asm, lib_31b5e0]
-      - [0x21C610, asm, game_31c510]   # game
+      - [0x21C610, c, fun_0031c510]   # game
       - [0x21C980, c, fun_0031c880]   # game
       - [0x21CAD0, asm, game_31c9d0]   # game
       - [0x21E090, c, fun_0031df90]   # game

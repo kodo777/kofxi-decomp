@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 97.8%: only diff is a20 (stack arg 0xe8) spilled via sq/lq to a 16-byte local at 0xb0(sp) in target (frame 0xd0 vs our 0xc0), ours reloads from arg slot; local temp t=a20 optimized away. Tried int types for w/h/s14, uchar c, temp copy. Untried: 128-bit local type */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -30,7 +29,7 @@ extern void FUN_0032fa80(void);
 /* FUN_0031c510 0x31C510, 880 bytes */
 void FUN_0031c510(float fx, float fy, float depth, int x, int y, void *p,
                   int w, int h, unsigned char c, int a10, int a1c, int a18,
-                  Src31c *src, int a60, int a20, int s14, int a64)
+                  Src31c *src, int a60, long long a20, int s14, int a64)
 {
     Ent31c *e;
     int t;
