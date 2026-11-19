@@ -1105,7 +1105,7 @@ segments:
       - [0x80CA0, c, fun_00180ba0]   # game
       - [0x80D40, c, fun_00180c40]   # game
       - [0x80F00, c, fun_00180e00]   # game
-      - [0x80F60, asm, game_180e60]   # game
+      - [0x80F60, c, fun_00180e60]   # game
       - [0x811E0, c, fun_001810e0]   # game
       - [0x81B20, c, fun_00181a20]   # game
       - [0x81BC0, c, fun_00181ac0]   # game

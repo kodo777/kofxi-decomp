@@ -1,9 +1,8 @@
-/* NON-MATCHING best attempt: best 98.9%: only the load order of a0=*(p+0x51c) vs a2=*(p+0x36d) before FUN_0017fed0 differs (ours lbu a2 in delay slot, target lw a0); tried temps q/k, braces, arg order */
 #include "symbols.h"
 
 extern void FUN_001899a0(void *p);
 extern void FUN_0017ea30(void *p);
-extern short FUN_0017fed0(void *a, int b, int c, unsigned short *out);
+extern short FUN_0017fed0(void *a, int b, unsigned char c, unsigned short *out);
 extern short FUN_0017fe30(void *a, int b, int c, unsigned short *out);
 extern void FUN_00180120(void *p);
 extern void FUN_00180e00(void *p, int f);
