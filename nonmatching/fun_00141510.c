@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: same size (796). Left: target loads a0 (0xdc) after lhu/lbu args for FUN_0018dc80 call (ours hoists lw a0 before move s1,v0); loop ptr/counter regs a1/a2 swapped; 3 compares use 'slt at' vs ours slt v0/v1. Found: early 'return;' (garbage v0) when a->0x208-1==0; switch(t) with case 0 first; *p++*2 loop; ptr unsigned char; 0x400||0x800 shared body. Tried local h/b preload, decl order, !(a<b) vs >=. */
+/* NON-MATCHING best attempt: best 97.6%: same size (796). Fixed this run: 3 'slt at' compares via operand flip (s0 <= s1 in switch1 case 0; *(short*)a <= g in switch2 case 1 and switch3 case 0) 97.5->97.6. Left: target loads lw a0,0xdc after lhu a1/move s1/lbu a2 for FUN_0018dc80 (ours hoists lw a0 first); loop ptr/counter regs a1/a2 swapped (ptr is a2, counter a1 in target). Tried this run without effect: direct call args (no h/b preload), i/p decl order, separate k/tbl locals for dc70 result and table ptr. Worse: p[i] indexing 95.7, i <= mode 84.6 (+56 bytes), while loop 85.7 (no unroll). Permuter candidate (reg alloc). */
 #include "symbols.h"
 #include "camera.h"
 
@@ -16,8 +16,10 @@ int FUN_00141510(int unused, int mode, char *a)
     int t;
     int s1;
     int s0;
-    unsigned char *p;
     int i;
+    unsigned char *p;
+    int k;
+    char *tbl;
     int g;
 
     if (o == 0) {
@@ -27,16 +29,12 @@ int FUN_00141510(int unused, int mode, char *a)
         *(int *)(a + 0x214) = 1;
         return 1;
     }
-    s1 = FUN_0013dc70(a);
-    {
-        unsigned short h = *(unsigned short *)(a + 0xea);
-        unsigned char b = *(unsigned char *)(a + 0xf7);
-        p = (unsigned char *)FUN_0018dc80(*(int *)(a + 0xdc), h, b, 0);
-    }
-    if (p == 0) {
+    k = FUN_0013dc70(a);
+    tbl = FUN_0018dc80(*(int *)(a + 0xdc), *(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7), 0);
+    if (tbl == 0) {
         return 0;
     }
-    p = p + *(unsigned short *)(o + 0xea) * 72 + s1 * 6;
+    p = (unsigned char *)(tbl + *(unsigned short *)(o + 0xea) * 72 + k * 6);
     s1 = 0;
     if (mode != 4) {
         for (i = 0; i < mode + 1; i++) {
@@ -67,7 +65,7 @@ int FUN_00141510(int unused, int mode, char *a)
     if (mode != 4) {
         switch (t) {
         case 0:
-            if (!(s1 < s0)) {
+            if (s0 <= s1) {
                 *(int *)(a + 0x214) = 1;
                 return 1;
             }
@@ -91,7 +89,7 @@ int FUN_00141510(int unused, int mode, char *a)
                 }
                 break;
             case 1:
-                if (!(g < *(short *)a)) {
+                if (*(short *)a <= g) {
                     *(int *)(a + 0x214) = 1;
                     return 1;
                 }
@@ -101,7 +99,7 @@ int FUN_00141510(int unused, int mode, char *a)
             g = g_cam.marginRight - 45;
             switch (t) {
             case 0:
-                if (!(g < *(short *)a)) {
+                if (*(short *)a <= g) {
                     *(int *)(a + 0x214) = 1;
                     return 1;
                 }
