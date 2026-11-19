@@ -1994,7 +1994,7 @@ segments:
       - [0x200EE0, c, fun_00300de0]   # game
       - [0x200F50, asm, game_300e50]   # game
       - [0x201030, c, fun_00300f30]   # game
-      - [0x201090, asm, game_300f90]   # game
+      - [0x201090, c, fun_00300f90]   # game
       - [0x201210, c, fun_00301110]   # game
       - [0x201230, c, fun_00301130]   # game
       - [0x2013F0, asm, game_3012f0]   # game
