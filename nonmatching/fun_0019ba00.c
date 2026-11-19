@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.5%: sb g_9bd4f8=1 vs sw g_9bd4d8=0 order before jal FUN_00155ca0 (cases 0x41/0x51); retry tried float f0 + 1-arg call (worse), 4f8 before 4d8 after iC, 4f8 first in block (both put lui 4d8 late, worse); call args (arg,0x40800000,t,1) needed for regalloc */
+/* NON-MATCHING best attempt: best 99.8%: t=g_9bd4d8; g_9bd4d8=0 BEFORE the g-> stores (98.5->99.8%); remaining diff: sw zero g_9bd4d8 and sw a2,0xc(s0) (g->iC) swapped (target iC, sb 4f8, sw 4d8). Tried 4d8=0 before/after iC at top of body (same 99.8), after f0 (98.4), 1-arg FUN_00155ca0(arg) (much worse: the 4 args are real). Untried: 4f8=1 also moved up next to 4d8=0, b8 position, permuter */
 #include "symbols.h"
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
@@ -13,6 +13,16 @@ extern signed char FUN_0019c060(char *p, int a, int b, int c);
 extern void FUN_0019f340(char *p);
 extern void FUN_0019f310(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
+
+#define BODY41 \
+    int t = g_9bd4d8; \
+    g_9bd4d8 = 0; \
+    g->iC = t; \
+    g->i4 = 1; \
+    g->f0 = 0x40800000; \
+    g_9bd4f8 = 1; \
+    g->b8 = 0; \
+    FUN_00155ca0(arg, 0x40800000, t, 1);
 
 /* FUN_0019ba00 0x19BA00, 1040 bytes */
 void FUN_0019ba00(void *arg)
@@ -98,14 +108,7 @@ void FUN_0019ba00(void *arg)
         r = FUN_0019bf50(s_3def00, 1);
         g_9bd570 = r;
         if (r == 1) {
-            int t = g_9bd4d8;
-            g->i4 = 1;
-            g->f0 = 0x40800000;
-            g->iC = t;
-            g_9bd4d8 = 0;
-            g_9bd4f8 = 1;
-            g->b8 = 0;
-            FUN_00155ca0(arg, 0x40800000, t, 1);
+            BODY41
         }
         break;
     case 0x50:
@@ -118,14 +121,7 @@ void FUN_0019ba00(void *arg)
         r = FUN_0019bf50(s_3deef8, 1);
         g_9bd570 = r;
         if (r == 1) {
-            int t = g_9bd4d8;
-            g->i4 = 1;
-            g->f0 = 0x40800000;
-            g->iC = t;
-            g_9bd4d8 = 0;
-            g_9bd4f8 = 1;
-            g->b8 = 0;
-            FUN_00155ca0(arg, 0x40800000, t, 1);
+            BODY41
         }
         break;
     }
