@@ -79,6 +79,24 @@ fi
 cd "$WT" || exit 2; WTHEAD=$(git rev-parse HEAD)
 echo "pre-building (make verify) ..."; make -s verify 2>&1 | tail -1 | sed 's/^/  /'
 [ -z "$(git status --porcelain)" ] || { echo "worktree not clean after the build:"; git status --short; exit 3; }
+# the scenarios need todo rows (the stub items). A queue with fewer than 4 (the todo tier ran empty) gets its 4 lowest-% parked rows turned todo in a
+# test commit in the worktree (the lowest, so the parked tier's closest-first order is unchanged); WTHEAD is that commit
+if [ "$(grep -c '| todo |' docs/QUEUE.md)" -lt 4 ]; then
+  python3 -I - <<'PY2'
+P = {}
+for l in open('config/queue_pct.tsv'):
+    f = l.split()
+    if f and f[0].startswith('0x'): P[int(f[0], 16)] = float(f[1])
+L = open('docs/QUEUE.md').read().split('\n'); par = []
+for i, l in enumerate(L):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit() and c[8] == 'parked': par.append((P.get(int(c[2], 16), 0.0), i))
+for _, i in sorted(par)[:4]:
+    c = [x.strip() for x in L[i].split('|')]; c[8] = 'todo'; L[i] = ' | '.join(c).strip()
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY2
+  git commit -qam "test: 4 parked rows -> todo (the queue has fewer than 4 todo rows)"; WTHEAD=$(git rev-parse HEAD); echo "queue had < 4 todo rows: 4 lowest-% parked rows made todo (test commit)"
+fi
 
 # ---- stub claude ----
 mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
