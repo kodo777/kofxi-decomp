@@ -1,10 +1,9 @@
-/* NON-MATCHING best attempt: best 98.5%: only lui/addiu a0 (FUN_003347c0) vs addiu t0 (n-2)*32+160 scheduling in case 2..8 differs; tried local n, temp for y, <<5 form, stmt order (fixed), callee prototypes (int,char,char,short,short,int) = 98.4% (lui a0 placed right but extra short sext on a4), (int,int,char,int,int,int) and (int,char,char,short,int,int) = 98.5% unchanged */
 #include "symbols.h"
 #include "menuctx.h"
 
 extern void FUN_0032fcd0(void);
-extern void FUN_0032ff70(int, char, char, short, int, int);
-extern void FUN_00330010(int, int, int, int, int, int);
+extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003347c0();
 extern void FUN_00334e00();
 extern int FUN_00336520(int, int);
@@ -45,14 +44,14 @@ void FUN_003342d0(void)
         FUN_00205410();
         break;
     case 1:
-        if (!(g_1dde7d0 & 3) && (n = g_1dde7c8) < 11) {
-            switch (n) {
+        if (!(g_1dde7d0 & 3) && g_1dde7c8 < 11) {
+            switch (g_1dde7c8) {
             case 0:
-                FUN_0032ff70((int)FUN_003347c0, 1, 0, 640, 48, 360);
+                FUN_0032ff70(FUN_003347c0, 1, 0, 640, 48, 360);
                 g_1dde7c8++;
                 break;
             case 1:
-                FUN_0032ff70((int)FUN_003347c0, 1, 1, 640, 96, 344);
+                FUN_0032ff70(FUN_003347c0, 1, 1, 640, 96, 344);
                 g_1dde7c8++;
                 break;
             case 2:
@@ -62,15 +61,15 @@ void FUN_003342d0(void)
             case 6:
             case 7:
             case 8:
-                FUN_0032ff70((int)FUN_003347c0, 0, n, -352, ((n - 2) << 5) + 160, 200);
+                FUN_0032ff70(FUN_003347c0, 0, g_1dde7c8, -352, (g_1dde7c8 - 2) * 32 + 160, 200);
                 g_1dde7c8++;
                 break;
             case 9:
-                FUN_00330010((int)FUN_003347c0, 0, 9, -352, 400, 200);
+                FUN_00330010(FUN_003347c0, 0, 9, -352, 400, 200);
                 g_1dde7c8++;
                 break;
             case 10:
-                FUN_0032ff70((int)FUN_003347c0, 1, 10, 640, 400, 480);
+                FUN_0032ff70(FUN_003347c0, 1, 10, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
