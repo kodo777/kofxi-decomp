@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: only regalloc differs in the buf (non-g_1d11500) loop (counter a2/a1 vs target a3, ptr a0/a1 vs t0, limit a0 vs a2); same as sibling 0x304290. tried shared/separate i,j, register, decl order */
+/* NON-MATCHING best attempt: best 99.3%: only regalloc in the else (buf) loop; target is ours shifted up ~2 regs (i a3, limit a2, ptr t0, rem ptr a2) as if two values held a0/a1 across the else loops. Retry tried: P2/P3 struct types with one shared i (i a1), single i=0 before the if (worse, i in v0), float *d=buf for the call (d went to s-reg, worse), else loop as static inline conv2(d,s,n) and conv2(s,n,d) (i a2, limit a0, ptr a1). Permuter base 185, no gain. */
 #include "symbols.h"
 #include "camera.h"
 
@@ -10,28 +10,36 @@ extern void FUN_0019f410(float *p, int n);
 extern void FUN_0019f3c0(float *p, long d, int n);
 
 /* FUN_003046e0 0x3046E0, 1104 bytes */
-void FUN_003046e0(int a, int b, float *pts, int n, float f, float z)
+typedef struct P2 { float x, y; } P2;
+typedef struct P3 { float x, y, z; } P3;
+
+static inline void conv2(P2 *s, int n, P2 *d)
 {
-    float buf2[48];
-    float buf[32];
-    register int i;
-    register int j;
+    int i;
+    for (i = 0; i < n; i++) {
+        d[i].x = s->x - g_cam.viewLeft;
+        d[i].y = s->y - g_cam.viewTop;
+        s++;
+    }
+}
+
+void FUN_003046e0(int a, int b, P2 *pts, int n, float f, float z)
+{
+    int i;
+    P3 buf2[16];
+    P2 buf[16];
     FUN_0019f3b0(fptodp(f), a, b);
     if (g_1d11500 != 0) {
-        for (j = 0; j < n; j++) {
-            buf2[j * 3] = pts[0] - g_cam.viewLeft;
-            buf2[j * 3 + 1] = 480.0f - (pts[1] - g_cam.viewTop);
-            buf2[j * 3 + 2] = z;
-            pts += 2;
-        }
-        FUN_0019f410(buf2, n);
-    } else {
         for (i = 0; i < n; i++) {
-            buf[i * 2] = pts[0] - g_cam.viewLeft;
-            buf[i * 2 + 1] = pts[1] - g_cam.viewTop;
-            pts += 2;
+            buf2[i].x = pts->x - g_cam.viewLeft;
+            buf2[i].y = 480.0f - (pts->y - g_cam.viewTop);
+            buf2[i].z = z;
+            pts++;
         }
-        FUN_0019f3c0(buf, fptodp(z), n);
+        FUN_0019f410((float *)buf2, n);
+    } else {
+        conv2(pts, n, buf);
+        FUN_0019f3c0((float *)buf, fptodp(z), n);
     }
     FUN_0019f3d0();
 }
