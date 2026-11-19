@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.4%: case-2 regalloc fixed by writing the row-store index as *(int *)((char *)g_1dde7f0 + j*4) (defeats CSE, gives the post-call reload) + task_create(...)->data->f1c = i in one statement; left: case-1 second task_create loop keeps (i&0xffff) in s1 instead of a1 and schedules move t0 before it; try a temp for i / unsigned short cast at the store */
 #include "symbols.h"
 
 typedef struct TData {
@@ -80,7 +79,8 @@ void FUN_00332980(void)
             g_1dde818++;
             g_1dde810 = 0;
             for (i = 0; i < 2; i++) {
-                task_create(FUN_00333180, s_404648, 0, 52, 0)->data->f1c = i;
+                TObj *t = task_create(FUN_00333180, s_404648, 0, 52, 0);
+                t->data->f1c = i;
             }
         }
         g_1dde7d0++;
