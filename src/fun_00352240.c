@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.3% (attempt 2; case 0 store order 818++ then bf18=0 fixed in attempt 3 and kept). Remaining: case 9 CSEs FUN_003303d0 address into s0 across the two FUN_00156380 calls (target rematerializes lui/addiu each time); case 4 48-byte fill loop: target i=a2,p=a1,sext a0 and first compare into v0 (slti v0,a0,33) vs ours at; ternary form made it worse (95.6%). Tried: store reordering, (x!=0)^1 for sltu/xori, b00=g_1dde808 first. Function is named s_352240 in calib (referenced by fun_00331460/fun_003540b0). challenge.h gained b2d[3] (0xEFD) and h40/h42 (0xF10/0xF12). */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -136,7 +135,7 @@ void s_352240(void)
             if (g_challenge.b2c == 253) {
                 p = g_1dde830;
                 for (i = 0; i < 48; i++) {
-                    if (i > 32 && i < 38)
+                    if (i >= 33 && i <= 37)
                         *p = 0;
                     else
                         *p = 255;
@@ -194,7 +193,7 @@ void s_352240(void)
             g_1dde7f8 = 0;
             g_gameMode = 0;
             FUN_0030d630();
-            FUN_00156380((int)FUN_003303d0);
+            FUN_00156380((unsigned int)FUN_003303d0);
         }
         break;
     }
