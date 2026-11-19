@@ -641,3 +641,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   in the agent's own commits other than QUEUE.md/MODELS.tsv is saved as build/stray/<stamp>/<addr>-committed-docs__<file>.patch and amended
   out of HEAD (`--only` those paths). Exception: a LOG.md change that only adds lines (<= LOG_ADD_MAX, 4), the skill's match-commit LOG line.
   test-batch scenario doccommit; ALL PASS, 140 checks.
+- match FUN_0012f700 (0x12F700): the c compare's `bnel v0,a2` order came from reading the field into a temp (`int t = g[i].c; if (t == c)`), not the compare form (99.3% -> image match); sizing g_415200 (0x300) in calib/symbols.tsv removed the D_ relocation-name diff (99.5% -> 100%).
