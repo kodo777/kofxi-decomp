@@ -1308,6 +1308,7 @@ segments:
       - [0x8C880, asm, game_18c780]   # game
       - [0x8CD20, c, fun_0018cc20]   # game
       - [0x8CD50, asm, game_18cc50]   # game
+      - [0x8CF80, c, fun_0018ce80]   # game
       - [0x8D110, c, fun_0018d010]   # game
       - [0x8D4E0, c, fun_0018d3e0]   # game
       - [0x8D530, c, fun_0018d430]   # game

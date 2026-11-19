@@ -2563,7 +2563,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2551 | 0x17e540 | FUN_0017e540 | 400 | rest | calls3 | 00171ab0 00171b30 0017d830 | matched | src/fun_0017e540.c |
 | 2552 | 0x182840 | FUN_00182840 | 400 | rest | calls5 | 00141a70 0017e980 00182330 actor_getSide 0018b5a0 | matched | src/fun_00182840.c |
 | 2553 | 0x186e70 | FUN_00186e70 | 400 | rest | calls6 | 0014a8f0 counters_clear actor_tickTimer 00187030 001879a0 00 | matched | src/fun_00186e70.c |
-| 2554 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | parked | permuter 2026-11-12: no score-0 candidate (best 85, base score as logged in summary.txt) / batch note: best 99.1%: only register allocation differs (ours side=s0,sp=s1,p=s2; target side=s2,sp=s1,p=s0). Tried local declaration order permutations, for(j=0,p=row) init, hoisting p; permuter candidate |
+| 2554 | 0x18ce80 | FUN_0018ce80 | 400 | rest | calls2 | 0018d010 versus_clampedDiff | matched | src/fun_0018ce80.c |
 | 2555 | 0x193ac0 | FUN_00193ac0 | 400 | rest | calls11 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00193ac0.c |
 | 2556 | 0x194950 | FUN_00194950 | 400 | rest | calls4 | 00194ae0 001970f0 00197190 00197bd0 | matched | src/fun_00194950.c |
 | 2557 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | parked | parked after batch 20261111-225500 / batch note: best 76.2%: bitfield version (a=1; b=7; q=0; h.lo=8; h.m=0; g_9be4b1.hi=1) matches in size; target hoists -0xff1 mask/sll into t0/t1 early and puts sq later; scheduling/regalloc differs. Tried stmt order of sq, union vs separate g_9be4b1, local z for m |
