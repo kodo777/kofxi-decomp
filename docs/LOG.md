@@ -620,3 +620,20 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_001802a0 (0x1802a0). Parked retry: `unsigned short idx` with plain `idx += N` / `tbl[idx]` (no `& 0xFFFF` masks) keeps idx in s1 on every path (99.5% -> 100%, third attempt).
 - match: FUN_00182330 (0x182330). Parked retry: the earlier 0x30000000 switch value got its own local instead of reusing loop-1 index `i`, which fixed the a2/a3 swap of i and q (99.5% -> image byte-identical, sixth attempt; objdiff 99.9% only from D_00363CC8/D_00363CB0 label names).
 - match: FUN_0019f780 (0x19f780). Parked retry: merging the g_9e9478 test and the t-6<3 range check into one `||` early return fixed the `move; b; nop` block; the unit owns its 3 jump tables with --rodata 0x3df310 0x3df370 (image byte-identical, objdiff 99.9% from jtbl label names only; first attempt).
+
+## 2026-11-19
+- 06:15 exit 3 on 11-19: parked-tier item 0x332980 was cut off by the usage limit after `fn.py done` had passed (verify byte-identical, nonmatching/
+  git rm'd) but before its commit; `fn.py recover` then failed the "interrupted" attempt, rewrote nonmatching/fun_00332980.c beside the staged
+  deletion (D + ??), and the agent had also appended a tip to docs/MATCHING-TIPS.md. Recovered by hand: match: FUN_00332980 (0x332980), 99.4% -> 100%.
+- batch.sh/fn.py: `fn.py donepending` lists units whose row is matched but src/ is uncommitted; batch.sh `finish_done` (pre-flight and after each
+  item, before recover) re-checks each with `fn.py check` and commits the match (recording a parked-tier attempt as matched). `fn.py fail` and
+  `inflight restore` unstage the saved attempt (`git reset -- nonmatching/<unit>.c`), so a restored row is tracked and committed as bookkeeping.
+- Shared docs: agents no longer edit docs/ beyond one LOG.md line in their match commit (skill rule; technique notes go in the queue note or
+  LOG/commit message; passes update MATCHING-TIPS). batch.sh `doc_strays` saves an uncommitted docs/ edit (not QUEUE.md/MODELS.tsv) as
+  build/stray/<stamp>/<when>-docs__<file>.patch and reverts it, instead of stopping on a dirty tree. The 0x332980 tip is in
+  build/stray/manual-20261119/docs__MATCHING-TIPS.md.patch (not applied).
+- test-batch: scenarios parkedrm (cut-off parked item with a staged deletion) and doneint (cut-off after `fn.py done`, plus a doc edit); test
+  commit turns 4 parked rows into todo when the queue has none. A run hung in "overnight past-cap limit": the stub's fixed reset "Nov 20, 5am"
+  was now inside the cap, so overnight.sh slept 31495 s. Stub reset times are now relative (now + 7 days / now + 2 min), new scenario
+  "overnight within-cap limit", and timeouts: 45 min overall (a full run is ~35 min), 10 min per batch/overnight call (docs/TOOLS.md).
+- test-batch ALL PASS (133 checks, 34 min).
