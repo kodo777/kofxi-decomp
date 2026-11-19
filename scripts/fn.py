@@ -7,6 +7,7 @@
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
   draft ADDR                m2c draft (also printed by next/info)
   rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue), then runs `make split` itself; refuses while a batch is running
+  donepending               units `done` marked matched but never committed (interrupted before the commit): batch.sh pre-flight re-checks and commits them
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason" --human  marks a row `skip`: a human decision only (agents and batch.sh never skip; an agent that cannot match a row
                             for a concrete reason the tooling must fix uses `block ADDR "reason"`; without --human it exits 2)
@@ -217,6 +218,7 @@ elif cmd == 'fail':
         print('kept the better attempt already in', nm)
     else:
         open(nm, 'w').write('/* NON-MATCHING best attempt: %s */\n' % why.replace('*/', '* /') + open('src/%s.c' % u).read())
+    sh(['git', 'reset', '-q', '--', nm])   # `done` may have staged its deletion (git rm) before an interruption: the attempt is tracked bookkeeping again
     os.remove('src/%s.c' % u)
     keep = ''.join('\t'.join(r) + '\n' for r in cfile_rows() if r[0] != u)   # read BEFORE truncating the file
     if keep.count('\n') < 5: sys.exit('refusing to write an almost empty cfiles.tsv')
@@ -249,6 +251,10 @@ elif cmd == 'rename':
     r = make('split'); w = len(re.findall(r'(?m)^(?:Range check triggered|.*warning)', r.stdout + r.stderr))
     print('make split: rc %d, %d warning(s)' % (r.returncode, w))
     if r.returncode: sys.exit(r.stderr[-400:])
+elif cmd == 'donepending':   # units whose src/<unit>.c was never committed but whose row is already `matched` (fn.py done passed, cut off before the commit)
+    st = {uname(int(c[2], 16)).lower(): c[8] for _, c in rows()[1]}
+    for r in cfile_rows():
+        if r and not r[0].startswith('#') and r[0] != 'name' and st.get(r[0]) == 'matched' and sh(['git', 'status', '--porcelain', '--', 'src/%s.c' % r[0]]).stdout.startswith('??'): print(r[0], r[1])
 elif cmd == 'recover':
     # after an interrupted run: every unit whose src/<unit>.c was never committed is moved to nonmatching/ and dropped (master must build)
     bad = [r[0] for r in cfile_rows() if r and not r[0].startswith('#') and r[0] != 'name' and sh(['git', 'status', '--porcelain', '--', 'src/%s.c' % r[0]]).stdout.startswith('??')]
@@ -343,6 +349,7 @@ elif cmd == 'inflight':   # inflight save ADDR | restore | clear
         i, c = next((i, c) for i, c in R if int(c[2], 16) == a)
         if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'):
             L[i] = line; open('docs/QUEUE.md', 'w').write('\n'.join(L)); print('restored parked row 0x%X (parked-tier attempt was interrupted; not counted)' % a)
+            sh(['git', 'reset', '-q', '--', 'nonmatching/%s.c' % uname(a).lower()])   # never leave a staged deletion of the saved attempt (D + ??)
         os.remove(f)
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)

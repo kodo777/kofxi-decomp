@@ -23,6 +23,10 @@
 #   retrypark  a 96% failure escalates to the Opus retry, which ends without a result -> parked with the reason, never skipped
 #   attempt limits: retry/parked tiers pass (attempt limit 6) for a row already >= 95%, 3 otherwise (prompt recorded by the stub)
 #   authout    `claude auth status` says signed out -> pre-flight refuses, exit 10, no item run;  authsoon: ends in 1 day -> loud WARNING, runs
+#   parkedrm   a cut-off parked-tier item that left a staged deletion of its saved attempt (D + ??) -> pre-flight restores the row (parked),
+#              the attempt is tracked and committed, tree clean, exit 0
+#   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
+#              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
@@ -94,6 +98,12 @@ case "$act" in
   tmpnote)  echo note > docs/LOG.md.tmpnote;;
   srcstray) echo x > src/stray_notes.txt;;
   limit)    echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
+  startrmlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a))); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
+            git rm -q --cached "nonmatching/$u.c" >/dev/null 2>&1; echo "You've hit your 5-hour limit · resets 6:10am (Australia/Melbourne)"; exit 1;;
+  doneint)  a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(python3 -I scripts/fn.py unitof "$a")
+            python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py done "$u" > "$STUB_ACTIONS.done" 2>&1
+            echo "- test tip written by an agent mid-batch" >> docs/MATCHING-TIPS.md
+            echo "You've hit your 5-hour limit · resets 6:10am (Australia/Melbourne)"; exit 1;;
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
             echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
@@ -246,6 +256,53 @@ echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-o
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
 grep -q "^$PROW	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
+
+# parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
+run_parked parkedrm 1 "startrmlimit" 7
+RMU=$(python3 -I scripts/fn.py unitof "$PROW")
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+echo "$out" | grep -E 'restored|committing|not clean|^ *[DM?]' | sed 's/^/    | /' | head -6
+[ "$rc" = 0 ] && ok "next pre-flight: exit 0 (no 'working tree not clean')" || bad "next pre-flight: exit $rc"
+echo "$out" | grep -q "restored parked row" && ok "row restored" || bad "no 'restored parked row' line"
+[ "$(q_status "$PROW")" = parked ] && ok "row still parked" || bad "row status $(q_status "$PROW")"
+git ls-files --error-unmatch "nonmatching/$RMU.c" >/dev/null 2>&1 && git cat-file -e "HEAD:nonmatching/$RMU.c" 2>/dev/null && ok "nonmatching/$RMU.c tracked and in HEAD" || bad "nonmatching/$RMU.c not tracked in HEAD"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+
+# parked tier, cut off after `fn.py done` passed: a real matched unit is turned into a parked row (fn.py fail + park, 99.99%), the stub runs start + done,
+# edits docs/MATCHING-TIPS.md, then hits the usage limit. batch.sh must commit the match (not save it as an attempt) and set the doc edit aside.
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+read -r DU DA < <(python3 -I - <<'PY2'
+rows = {c[2]: c for c in ([x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')) if len(c) > 9 and c[1].isdigit()}
+best = None
+for l in open('config/cfiles.tsv'):
+    r = l.rstrip('\n').split('\t')
+    if len(r) != 3 or r[0].startswith('#') or not r[0].startswith('fun_'): continue
+    a = '0x%x' % int(r[1], 16); c = rows.get(a)
+    if c and c[8] == 'matched' and c[4].isdigit() and 64 <= int(c[4]) <= 160 and (best is None or int(c[4]) < best[2]): best = (r[0], a, int(c[4]))
+print(best[0], best[1])
+PY2
+)
+python3 -I scripts/fn.py fail "$DU" "best 99.99%: test (matched unit turned back into a parked row)" >/dev/null 2>&1 && python3 -I scripts/fn.py park "$DA" "test: parked 99.99%" >/dev/null
+git add -u config docs src calib; git add nonmatching; git commit -qm "test: $DU parked at 99.99%"; [ -z "$(git status --porcelain)" ] || { bad "doneint setup left a dirty tree"; git status --short | head -3; }
+: > "$BASE/actions"; echo doneint > "$BASE/actions"; echo "scenario doneint ($DU $DA, parked tier)"
+[ "$(python3 -I scripts/fn.py peek --tier parked)" = "$DA" ] || bad "doneint setup: peek is $(python3 -I scripts/fn.py peek --tier parked), not $DA"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked 1 2>&1); rc=$?
+echo "$out" | grep -E 'committed the verified|no longer verifies|stopped|recovered' | cut -c1-160 | sed 's/^/    | /' | head -5
+[ "$rc" = 7 ] && ok "exit 7 (usage limit)" || bad "exit $rc, expected 7"
+grep -q 'queue updated; commit: match' "$BASE/actions.done" && ok "stub's fn.py done passed" || bad "stub's fn.py done did not pass: $(tail -2 "$BASE/actions.done")"
+echo "$out" | grep -q "after $DA: committed the verified match $DU" && ok "batch.sh committed the cut-off match" || bad "no 'committed the verified match' line"
+[ "$(q_status "$DA")" = matched ] && ok "row matched" || bad "row status $(q_status "$DA")"
+git log -1 --format=%B | grep -q "Committed by batch.sh" && git cat-file -e "HEAD:src/$DU.c" && ok "match commit has src/$DU.c" || bad "no match commit with src/$DU.c"
+git cat-file -e "HEAD:nonmatching/$DU.c" 2>/dev/null && bad "stale nonmatching/$DU.c still in HEAD" || ok "stale attempt removed in the match commit"
+grep -q "^$DA	1	.*	100	matched" config/parked_attempts.tsv && ok "parked-tier attempt recorded as matched" || bad "no matched parked_attempts line for $DA"
+[ ! -f build/parked_inflight.txt ] && ok "in-flight marker cleared" || bad "build/parked_inflight.txt left"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+[ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
+echo "$out" | grep -q 'uncommitted edit of docs/MATCHING-TIPS.md (pre-flight) saved as build/stray/.*/pre-flight-docs__MATCHING-TIPS.md.patch and reverted' && ok "doc edit: loud line" || bad "no doc-stray line"
+ls build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch >/dev/null 2>&1 && grep -q '^+- test tip written by an agent' build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch && ok "doc edit saved as a patch" || bad "no patch with the doc edit"
+git diff --quiet HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS.md reverted to HEAD" || bad "MATCHING-TIPS.md still edited"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || bad "make verify failed"
 
 # overnight.sh: each round runs the retry tier first, then the rest of N on the todo rows (one retry row kept, the others parked for the test)
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv

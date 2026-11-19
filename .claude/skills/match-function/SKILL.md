@@ -15,7 +15,10 @@ Without an address take the first `todo` row of docs/QUEUE.md.
   No `cd` (the working directory is the repo root), no `&&`/`;` chains, no `git checkout --`/`restore`/`reset`/`clean`, no pip/curl/wget/downloads, no `rm`.
   If a step seems to need something else, record the reason in the queue note (`fn.py block`/`fail`) and move on; never ask the user.
 - Never edit: `analysis/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
-- Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, `docs/MATCHING-TIPS.md`, `docs/LOG.md`.
+- Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, and one line of `docs/LOG.md` in the match commit.
+- Never edit shared docs (`docs/MATCHING-TIPS.md`, `docs/PARKED-GROUPS.md`, `docs/TOOLS.md`, any other `docs/` file). Technique notes go in the row's
+  queue note (the `fn.py fail` reason) or, on a match, the LOG line and the commit message; passes collect them into MATCHING-TIPS.md. batch.sh saves
+  an uncommitted edit of a shared doc as a patch in `build/stray/` and reverts it.
 - Edit files in place with Edit. Put scratch notes and backups in `build/scratch/` (gitignored, exists), written with the Write/Edit tools (not `cat >>` or `echo >`, which are not allowed commands); never create any other file in the repo, and never `*.new`, `*.bak`, `*.tmp` or stray units. batch.sh moves leftovers to `build/stray/` and stops the batch if it has to three items in a row. Use `fn.py start` only with an address copied from the queue row, with its full digits (`0x14aa00`, not `0xaa00`).
 - `git add` specific paths only (never `-A`/`.`). Never push, never amend. Commit trailer: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 - A match is claimed only after `fn.py check` shows `MATCH: image is byte-identical` AND objdiff `100.0%`; `fn.py done` re-runs `make verify` and refuses otherwise.
@@ -51,8 +54,9 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    `nonmatching/<unit>.c`, removes the unit, rebuilds and checks the image is identical again. Commit `git add nonmatching/<unit>.c config/cfiles.tsv config/splat.yaml config/queue_pct.tsv docs/QUEUE.md`
    with message `wip: <name> (0x<ADDR>) best attempt, <short reason>`. Failed code lives only in `nonmatching/` (outside the build: the Makefile compiles `src/*.c` only), so master always passes `make verify`.
    Never leave a half-finished unit in `src/`/`config/cfiles.tsv`; if you must stop, run `fn.py fail`.
-8. **Learn**: if something surprising decided the match (a type, a construct, an ordering rule), add 2-4 lines to docs/MATCHING-TIPS.md and commit them
-   (`docs: matching tip - ...`).
+8. **Learn**: if something surprising decided the match (a type, a construct, an ordering rule), say it in one sentence with the before/after % in the
+   LOG line and the match commit message (on a failure: in the `fn.py fail` reason, which becomes the row's queue note). Do not edit docs/MATCHING-TIPS.md:
+   passes read the LOG and queue notes and update it.
 9. **Next**: unless an address was given, repeat from step 1 until the batch size asked for is done (default one function).
 
 ## Retry mode
