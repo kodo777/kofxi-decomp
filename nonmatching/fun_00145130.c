@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: load order of a[0]/a[2]/a[1] (target 0,4,2) and missing 'move a0,v0' after FUN_00142270 call; tried hoisting locals, temp for call result, int/ushort types */
+/* NON-MATCHING best attempt: best 97.5%: a[0]/a[2] get swapped regs (target a2 holds a[0], v1 holds a[2]; ours reversed) and target keeps a dead 'move a0,v0' at 0x1451c0 (else-block head copied into beqzl delay slot, original left). Retry 2026-11-20 also tried: t declared before lo, v from a[0] then t then v |= a[1]<<16 (97.0), (a[1]<<16)|lo (97.4), nested dispatch(F(o),v), single join call after if (88.4), ternary arg (worse), return 3 inside then-branch (91.4) */
 #include "symbols.h"
 
 extern int FUN_0018a010(int p);
