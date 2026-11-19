@@ -1981,7 +1981,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1969 | 0x2052e0 | FUN_002052e0 | 176 | rest | calls2 | 00203a70 00205130 | matched | src/fun_002052e0.c |
 | 1970 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | matched | src/fun_00209cc0.c |
 | 1971 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0020a120.c |
-| 1972 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | parked | permuter 2026-11-07: no score-0 candidate (best 10, base score as logged in summary.txt) / batch note: best 98.5%: only load order of g_1c0a490/g_1c0a498 in 2nd store differs (target loads ptr first, ours idx first); tried flat expr, swapped operand order, array index, local char* temps, struct array |
+| 1972 | 0x20c040 | FUN_0020c040 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | matched | src/fun_0020c040.c |
 | 1973 | 0x20c550 | FUN_0020c550 | 176 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c550.c |
 | 1974 | 0x20d380 | FUN_0020d380 | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | matched | src/fun_0020d380.c |
 | 1975 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | matched | src/fun_0020d950.c |
