@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.3%: register allocation only: case1/2 lui order for D_9BDD9E (separate symbol in orig), case4 a1/a3/v1 reg swap. Tried int/uchar arg0,b; base ptr p; s1 Side* for side1 members */
+/* NON-MATCHING best attempt: best 99.7%: only case4 reg swap left: a (uchar) gets a3 and constant 1 gets a2, target the reverse (a2=a, a3=1). Fixed: case1 lui order by writing g_sides[0].b06=0 before g_sides[1].b06=1 (scheduler reorders stores); g_sides[a].b06 / g_sides[a^1].b06 indexing instead of char* base (98.8->99.5). Tried: b=a^1 temp (worse), uchar arg0 param (95%), a^1 store first (worse), a declared in block, (unsigned char)arg0-1 */
 #include "symbols.h"
 #include "scene.h"
 
@@ -8,17 +8,14 @@ extern void FUN_0033dfc0(unsigned char a);
 extern void FUN_0033e0b0(int a);
 
 void FUN_0033e170(int arg0) {
-    unsigned char a;
-    int b;
-    char *p;
     Side *s1;
     switch (g_practice.o8) {
     case 0:
         FUN_0014b240();
         return;
     case 1:
-        g_sides[1].b06 = 1;
         g_sides[0].b06 = 0;
+        g_sides[1].b06 = 1;
         FUN_0033dfc0(0);
         FUN_0014b240();
         return;
@@ -30,12 +27,10 @@ void FUN_0033e170(int arg0) {
         return;
     case 4:
         if (arg0 != 0) {
-            a = (arg0 & 0xff) - 1;
-            p = (char *)&g_sides[0].b06;
-            b = a ^ 1;
-            *(p + a * 0x248) = 1;
-            *(p + b * 0x248) = 0;
-            FUN_0033dfc0(b);
+            unsigned char a = (unsigned char)arg0 - 1;
+            g_sides[a].b06 = 1;
+            g_sides[a ^ 1].b06 = 0;
+            FUN_0033dfc0(a ^ 1);
             FUN_0014b240();
             return;
         }
