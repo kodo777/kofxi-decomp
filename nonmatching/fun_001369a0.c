@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.9%: same size; tail fixed (g_415c08[d->b0]=t before the byte stores, g_sides b01 stores before g_4158c0=0x20) and i3+(n-1) grouping; only loop s-reg assignment differs: i*3 induction (strength-reduced or explicit i3) gets s6, target s2 (target s0=n s1=off s2=i3 s3=sd s4=j s5=i s6=q; ours sd/j/i/q one lower). Tried before: decl order, explicit Side *sd, byte-offset vars, local int tabs, n in loop cond. Next: permuter, or q/i3 as index into 2D tab arrays */
+/* NON-MATCHING best attempt: best 99.1%: all s-regs now match (explicit int i3 declared after Side *sd, i3+=3 in for-increment; q dropped, tabE[i] written so CW strength-reduces it into s6; tabC/tabB as int[6][3] via (char*)tabC[i3+(n-1)]+off; explicit off kept, dropping it costs a 9th s-reg). Only scheduling left: outer increments ours q(+0x24),sd,i3 vs target sd,i3,q; inner j=0 init before blez in ours vs in blez delay slot (then off=0) in target. Tried: natural 2D indexing w/o off (93.7%), i3 first in for-init (98.0%), decl order. Next: sd++/i3+=3 as body statements or while loop, off=0,j=0 init order, permuter */
 #include "symbols.h"
 
 typedef struct TData {
@@ -53,14 +53,14 @@ extern TaskX *g_415c48;
 /* FUN_001369a0 0x1369A0, 1808 bytes */
 void FUN_001369a0(void)
 {
-    int tabC[18] = { 0x34, 0, 0, 0x96, 0x96, 0, 0x96, 0x34, 0x96, 0x1bc, 0, 0, 0x15a, 0x15a, 0, 0x15a, 0x1bc, 0x15a };
-    int tabB[18] = { 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1, 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1 };
+    int tabC[6][3] = { 0x34, 0, 0, 0x96, 0x96, 0, 0x96, 0x34, 0x96, 0x1bc, 0, 0, 0x15a, 0x15a, 0, 0x15a, 0x1bc, 0x15a };
+    int tabB[6][3] = { 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1, 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1 };
     int tabA[6] = { 2, 3, 4, 0x1f, 0x20, 0x21 };
     int tabD[6] = { 0x45, 0x49, 0x49, 0x4b, 0x4f, 0x4f };
-    int tabE[18] = { 1, 1, 1, 0, 2, 0, 0, 1, 2, 4, 4, 4, 3, 5, 3, 3, 4, 5 };
-    int *q;
+    int tabE[2][3][3] ={ 1, 1, 1, 0, 2, 0, 0, 1, 2, 4, 4, 4, 3, 5, 3, 3, 4, 5 };
     int i, j;
     Side *sd;
+    int i3;
     int off, n;
     TaskX *t;
     TData *d;
@@ -113,7 +113,7 @@ void FUN_001369a0(void)
             d->h6 = 0;
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
-            for (i = 0, sd = g_sides, q = tabE; i < 2; i++, q += 9, sd++) {
+            for (i = 0, sd = g_sides, i3 = 0; i < 2; i++, sd++, i3 += 3) {
                 for (j = 0, off = 0; j < (n = sd->b05); j++, off += 4) {
                     t = task_create(FUN_001380f0, s_3dc650, 13, 0xb4, 0);
                     e = (T3 *)t->data;
@@ -122,9 +122,9 @@ void FUN_001369a0(void)
                     e->n = i + 1;
                     e->m1 = -1;
                     e->m2 = -1;
-                    e->v = *(int *)((char *)q + sd->b05 * 12 + off - 12);
-                    e->h28 = *(int *)((char *)tabC + ((i * 3 + (n - 1)) * 12 + off));
-                    e->h2a = *(int *)((char *)tabB + ((i * 3 + (n - 1)) * 12 + off));
+                    e->v = *(int *)((char *)tabE[i] + sd->b05 * 12 + off - 12);
+                    e->h28 = *(int *)((char *)tabC[i3 + (n - 1)] + off);
+                    e->h2a = *(int *)((char *)tabB[i3 + (n - 1)] + off);
                     e->w2c = 0x3f99999a;
                     e->w1c = 0xff;
                     e->w20 = -1;
