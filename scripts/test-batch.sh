@@ -27,6 +27,7 @@
 #              the attempt is tracked and committed, tree clean, exit 0
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
+#   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
@@ -142,6 +143,8 @@ case "$act" in
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
             echo "You've hit your weekly limit · resets $LONG (Australia/Melbourne)"; exit 1;;
   limitsoon) echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
+  doccommit) echo "- test tip committed by an agent" >> docs/MATCHING-TIPS.md; echo "- test LOG line of the match commit" >> docs/LOG.md
+            echo "x" > docs/STRAYDOC.md; git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
@@ -446,6 +449,16 @@ pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" ||
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
 T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+
+# doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended
+# out of HEAD (exit 0, tree clean, MATCHING-TIPS as before, no STRAYDOC.md), the appended LOG.md line kept
+run doccommit 1 "doccommit" 0
+echo "$LAST_OUT" | grep -q 'committed edit of docs/MATCHING-TIPS.md' && ok "loud line for the committed doc edit" || bad "no 'committed edit of docs/MATCHING-TIPS.md' line"
+ls build/stray/*/*-committed-docs__MATCHING-TIPS.md.patch >/dev/null 2>&1 && grep -q 'test tip committed' build/stray/*/*-committed-docs__MATCHING-TIPS.md.patch && ok "patch saved under build/stray/" || bad "no MATCHING-TIPS patch in build/stray/"
+git diff --quiet "$WTHEAD" HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS amended out of HEAD" || bad "MATCHING-TIPS still changed in HEAD"
+git cat-file -e HEAD:docs/STRAYDOC.md 2>/dev/null && bad "new docs/STRAYDOC.md still in HEAD" || ok "new docs file amended out"
+git show HEAD:docs/LOG.md | grep -q 'test LOG line of the match commit' && ok "appended LOG.md line kept" || bad "LOG.md line removed"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
 
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.
 # MARGIN=-180 puts the wake time at or before now, so the restart is immediate but the reset line is still parsed (no fixed dates anywhere).
