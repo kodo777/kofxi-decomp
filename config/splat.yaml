@@ -1386,7 +1386,7 @@ segments:
       - [0x91DB0, c, fun_00191cb0]   # game
       - [0x91DF0, asm, game_191cf0]   # game
       - [0x91ED0, c, fun_00191dd0]   # game
-      - [0x92290, asm, game_192190]   # game
+      - [0x92290, c, fun_00192190]   # game
       - [0x925D0, c, fun_001924d0]   # game
       - [0x92810, asm, game_192710]   # game
       - [0x92E60, c, fun_00192d60]   # game
