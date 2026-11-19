@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: same size. Fixed: s0=*s4 before old=*s3 (li a0,3 order). Left: (1) idx 69 is the FUN_00208bd0(s6,...) call (not 342af0): target move a0,s6, ours andi 0xff -> try FUN_00208bd0 first param unsigned char or s6 int-typed; (2) clamp 'v=*s3; if(v>=12) v=11; *s1=v' gives slti v0+bnezl+sb in slot, target slti at+bnez/nop (x2; ternary, '12<=v' flip, block-local v all tried, ternary worse); (3) f65/f64 load order + addu operand order in g_9bf242 index (2D-array form no change); t0/a4 naming only. Tried also: 342af0 uchar-param via fn ptr cast (jalr, worse). */
+/* NON-MATCHING best attempt: best 99.1%: same size. Fixed this run: FUN_00208bd0 prototype first param unsigned char (s6 uchar) gives move a0,s6 (98.8->99.0); clamp 'if (v > 11)' with int v gives slti at (99.0->99.1). Left: (1) clamp x2: target bnez at + nop (branch to sb), ours bnezl at with sb in slot (uchar v: daddiu + worse; short v: much worse); (2) g_9bf242 index: addiu %lo placement, sll a2/a3 swap, addu v1,v1,a1 operand order (operand reorder of the sum no change; uchar v oddly fixed the addiu placement). Register-only remainder -> permuter. */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -25,7 +25,7 @@ extern void FUN_00205250(void);
 extern void FUN_00205ea0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern unsigned char FUN_00208c60(int, int,unsigned short, int *);
-extern unsigned char FUN_00208bd0(int,unsigned char, unsigned short, int *);
+extern unsigned char FUN_00208bd0(unsigned char,unsigned char, unsigned short, int *);
 extern int FUN_00342af0(int, int, int);
 extern int FUN_00342b80(int, int, int);
 /* FUN_00208cf0 0x208CF0, 2000 bytes */
@@ -88,7 +88,7 @@ void FUN_00208cf0(void)
             *s4 = 0;
             if (g_menuCtx->f1C == 0 && g_menuCtx->f4F0 != 3) {
                 v = *s3;
-                if (v >= 12) {
+                if (v > 11) {
                     v = 11;
                 }
                 *s1 = v;
@@ -103,7 +103,7 @@ void FUN_00208cf0(void)
             *s4 = s0;
             if (g_menuCtx->f1C == 0) {
                 v = *s3;
-                if (v >= 12) {
+                if (v > 11) {
                     v = 11;
                 }
                 *s1 = v;
