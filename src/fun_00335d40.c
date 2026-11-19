@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.2%: only case 2 differs: target loads 2 into a1 (lui v1 still live) and fills bne delay slot with sw g_1dde808; ours sw first, li v1,2, bnel+dup dsll32. Tried (retry): int r chained assign, signed char return + assign/compare global, 2==(g=f()) reversed compare, single-case switch (98.5% objdiff but extra b/nop, worse). Next: permuter or register-alloc levers on the 2 temp */
 #include "symbols.h"
 
 typedef struct { int a, b, c; } E12;
@@ -10,8 +9,8 @@ extern void FUN_0032fcd0(void);
 extern void FUN_0032ff70(void *, int, int, int, int, int);
 extern void FUN_00330010(void *, int, int, int, int, int);
 extern short FUN_001a3420(int, int, int);
-extern signed char FUN_00336520(int, int);
-extern int FUN_003367c0(int);
+extern int FUN_00336520(int, int);
+extern int FUN_003367c0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_003361d0();
 extern void FUN_003363a0();
@@ -71,9 +70,8 @@ void FUN_00335d70(void)
         break;
     case 2: {
         short pad = FUN_001a3420(2, 0, 0);
-        g_1dde808 = FUN_00336520(*(signed char *)&g_1dde808, 4);
-        if (g_1dde808 == 2) {
-            g_9cb288 = FUN_003367c0(g_9cb288);
+        if ((g_1dde808 = (signed char)FUN_00336520(*(signed char *)&g_1dde808, 4)) == 2) {
+            g_9cb288 = FUN_003367c0(g_9cb288, 2);
         }
         if (pad & 0x2000) {
             switch (g_1dde808) {
