@@ -637,3 +637,7 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   was now inside the cap, so overnight.sh slept 31495 s. Stub reset times are now relative (now + 7 days / now + 2 min), new scenario
   "overnight within-cap limit", and timeouts: 45 min overall (a full run is ~35 min), 10 min per batch/overnight call (docs/TOOLS.md).
 - test-batch ALL PASS (133 checks, 34 min).
+- Applied the 0x332980 store-lever tip to MATCHING-TIPS. batch.sh `commit_doc_guard` (after each item, also a cut-off one): a docs/ change
+  in the agent's own commits other than QUEUE.md/MODELS.tsv is saved as build/stray/<stamp>/<addr>-committed-docs__<file>.patch and amended
+  out of HEAD (`--only` those paths). Exception: a LOG.md change that only adds lines (<= LOG_ADD_MAX, 4), the skill's match-commit LOG line.
+  test-batch scenario doccommit; ALL PASS, 140 checks.
