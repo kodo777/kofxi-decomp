@@ -1740,7 +1740,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1728 | 0x205390 | FUN_00205390 | 128 | rest | calls2 | 00203a70 00205130 | matched | src/fun_00205390.c |
 | 1729 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | 001a47c0 00209870 002099d0 task_setOrCreate 0021ec38 00225ef | matched | src/fun_00209950.c |
 | 1730 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | failed | best 99.2%: loop temp for the u16 load lands in a0 (r4) instead of t1 (r9), 5th arg reg naming differs; tried while/for/do-while, int vs ushort temp, K&R callee decl, const local k=128 (worse) |
-| 1731 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | parked | permuter 2026-11-05: no score-0 candidate (best 25, base score as logged in summary.txt) / batch note: best 99.2%: loaded u16 temp in a0 vs target t1 (only diff); tried while/for/do-while, local v, register, int consts, variadic proto |
+| 1731 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | matched | src/fun_0020dda0.c |
 | 1732 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | matched | src/fun_0020e440.c |
 | 1733 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | matched | src/fun_0020e910.c |
 | 1734 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe0d0.c |
