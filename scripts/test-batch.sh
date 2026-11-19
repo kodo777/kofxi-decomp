@@ -31,6 +31,14 @@
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
+# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 1800; on expiry its whole process group is killed, sleeps included),
+# and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
+if [ -z "${TB_INNER:-}" ]; then
+  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-1800}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-1800} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
+  exit $r
+fi
+SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
 REUSE=0; KEEP=0
 for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; *) echo "usage: scripts/test-batch.sh [--reuse] [--keep]"; exit 2;; esac; done
@@ -67,6 +75,12 @@ fi
 [ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; git status --short | head -5; exit 3; }
 MARK=$BASE/mark; : > "$MARK"; export PYTHONDONTWRITEBYTECODE=1
 fail=0; ok() { echo "  PASS: $*"; }; bad() { echo "  FAIL: $*"; fail=1; }
+exec 3>&1; rm -f "$BASE/timeouts"
+T() {   # T CMD... : run CMD under SCEN_TIMEOUT; on expiry say so loudly (fd 3 reaches the terminal from inside $(...)) and record it for the summary
+  timeout -k 15 "$SCEN_TIMEOUT" "$@"; local r=$?
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "  !!!!!! TIMEOUT: $1 ran over ${SCEN_TIMEOUT} s and was killed" >&3; echo "$*" >> "$BASE/timeouts"; fi
+  return $r
+}
 
 # ---- worktree ----
 if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
@@ -104,26 +118,30 @@ mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
 # stub: pops the next action from $STUB_ACTIONS and performs it in the cwd (the worktree), prints a log line, exits 0
 # `claude auth status [--json|--text]` (scripts/authcheck.py) pops nothing: STUB_AUTH ok (default, far expiry) | soon (ends in 1 day) | out (signed out)
 if [ "${1:-}" = auth ]; then
-  case "${STUB_AUTH:-ok}" in ok) d=2099-01-01;; soon) d=$(date -u -d '+1 day' +%F);; out) echo '{"loggedIn": false}'; exit 1;; esac
+  case "${STUB_AUTH:-ok}" in ok) d=$(date -u -d '+1 year' +%F);; soon) d=$(date -u -d '+1 day' +%F);; out) echo '{"loggedIn": false}'; exit 1;; esac
   case "$*" in *--text*) echo "Login method: test"; echo "Sign-in ends: between $d and $d (${d}T00:00:00.000Z)";; *) echo "{\"loggedIn\": true, \"authMethod\": \"test\", \"loginExpiresAt\": \"${d}T00:00:00.000Z\"}";; esac
   exit 0
 fi
-echo "Warning: this sign-in ends between 2026-11-21 and 2026-11-24 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs."
+# reset times relative to now, never fixed dates (a fixed date eventually falls inside the runtime cap and overnight.sh really sleeps):
+#   LONG (weekly limit, now + 7 days) is always past the cap; SOON (5-hour limit, now + 2 min) is within it
+LONG=$(LC_ALL=C TZ=Australia/Melbourne date -d '+7 days' '+%b %-d, %-I%P'); SOON=$(LC_ALL=C TZ=Australia/Melbourne date -d '+2 min' '+%-I:%M%P')
+echo "Warning: this sign-in ends between $(date -d '+2 days' +%F) and $(date -d '+5 days' +%F) (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs."
 act=$(head -n1 "$STUB_ACTIONS"); sed -i 1d "$STUB_ACTIONS"; echo "stub claude: ${act:-none} ($*)" | cut -c1-160
 [ -n "${STUB_ARGS:-}" ] && printf '%s\n' "$*" >> "$STUB_ARGS"
 case "$act" in
   zero)     : > zero-length.txt;;
   tmpnote)  echo note > docs/LOG.md.tmpnote;;
   srcstray) echo x > src/stray_notes.txt;;
-  limit)    echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
+  limit)    echo "You've hit your weekly limit · resets $LONG (Australia/Melbourne)"; exit 1;;
   startrmlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a))); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
-            git rm -q --cached "nonmatching/$u.c" >/dev/null 2>&1; echo "You've hit your 5-hour limit · resets 6:10am (Australia/Melbourne)"; exit 1;;
+            git rm -q --cached "nonmatching/$u.c" >/dev/null 2>&1; echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   doneint)  a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(python3 -I scripts/fn.py unitof "$a")
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py done "$u" > "$STUB_ACTIONS.done" 2>&1
             echo "- test tip written by an agent mid-batch" >> docs/MATCHING-TIPS.md
-            echo "You've hit your 5-hour limit · resets 6:10am (Australia/Melbourne)"; exit 1;;
+            echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
-            echo "You've hit your weekly limit · resets Nov 20, 5am (Australia/Melbourne)"; exit 1;;
+            echo "You've hit your weekly limit · resets $LONG (Australia/Melbourne)"; exit 1;;
+  limitsoon) echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   scratch)  echo note > build/scratch/note.txt;;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
@@ -139,7 +157,7 @@ run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
-  out=$(STUB_ACTIONS="$BASE/actions" STUB_AUTH=${RUN_AUTH:-ok} PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh "$n" 2>&1); rc=$?
+  out=$(STUB_ACTIONS="$BASE/actions" STUB_AUTH=${RUN_AUTH:-ok} PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh "$n" 2>&1); rc=$?
   echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued|SIGN-IN|WARNING' | cut -c1-200 | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
@@ -249,7 +267,7 @@ run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt "$BASE/args"
   : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
-  LAST_OUT=$(env "$@" STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked "$n" 2>&1); local rc=$?
+  LAST_OUT=$(T env "$@" STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked "$n" 2>&1); local rc=$?
   echo "$LAST_OUT" | grep -E '^\[|parked tier|deferred|restored|stopped' | sed 's/^/    | /' | head -6
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
 }
@@ -269,7 +287,7 @@ python3 -I scripts/progress.py --ro | grep -q ", $((ndef0 + 1)) deferred" && ok 
 python3 -I scripts/fn.py revive "$PROW" >/dev/null && [ "$(q_status "$PROW")" = parked ] && ok "revive -> parked" || bad "revive failed"
 run_parked parkedcut 1 "startlimit" 7
 [ -f build/parked_inflight.txt ] && ok "in-flight row saved" || bad "no build/parked_inflight.txt"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1)
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-off row" || bad "no 'restored parked row' line"
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
 grep -q "^$PROW	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
@@ -278,7 +296,7 @@ grep -q "^$PROW	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt
 # parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
 run_parked parkedrm 1 "startrmlimit" 7
 RMU=$(python3 -I scripts/fn.py unitof "$PROW")
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 echo "$out" | grep -E 'restored|committing|not clean|^ *[DM?]' | sed 's/^/    | /' | head -6
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0 (no 'working tree not clean')" || bad "next pre-flight: exit $rc"
 echo "$out" | grep -q "restored parked row" && ok "row restored" || bad "no 'restored parked row' line"
@@ -304,7 +322,7 @@ python3 -I scripts/fn.py fail "$DU" "best 99.99%: test (matched unit turned back
 git add -u config docs src calib; git add nonmatching; git commit -qm "test: $DU parked at 99.99%"; [ -z "$(git status --porcelain)" ] || { bad "doneint setup left a dirty tree"; git status --short | head -3; }
 : > "$BASE/actions"; echo doneint > "$BASE/actions"; echo "scenario doneint ($DU $DA, parked tier)"
 [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$DA" ] || bad "doneint setup: peek is $(python3 -I scripts/fn.py peek --tier parked), not $DA"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked 1 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier parked 1 2>&1); rc=$?
 echo "$out" | grep -E 'committed the verified|no longer verifies|stopped|recovered' | cut -c1-160 | sed 's/^/    | /' | head -5
 [ "$rc" = 7 ] && ok "exit 7 (usage limit)" || bad "exit $rc, expected 7"
 grep -q 'queue updated; commit: match' "$BASE/actions.done" && ok "stub's fn.py done passed" || bad "stub's fn.py done did not pass: $(tail -2 "$BASE/actions.done")"
@@ -314,7 +332,7 @@ git log -1 --format=%B | grep -q "Committed by batch.sh" && git cat-file -e "HEA
 git cat-file -e "HEAD:nonmatching/$DU.c" 2>/dev/null && bad "stale nonmatching/$DU.c still in HEAD" || ok "stale attempt removed in the match commit"
 grep -q "^$DA	1	.*	100	matched" config/parked_attempts.tsv && ok "parked-tier attempt recorded as matched" || bad "no matched parked_attempts line for $DA"
 [ ! -f build/parked_inflight.txt ] && ok "in-flight marker cleared" || bad "build/parked_inflight.txt left"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
 echo "$out" | grep -q 'uncommitted edit of docs/MATCHING-TIPS.md (pre-flight) saved as build/stray/.*/pre-flight-docs__MATCHING-TIPS.md.patch and reverted' && ok "doc edit: loud line" || bad "no doc-stray line"
 ls build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch >/dev/null 2>&1 && grep -q '^+- test tip written by an agent' build/stray/*/pre-flight-docs__MATCHING-TIPS.md.patch && ok "doc edit saved as a patch" || bad "no patch with the doc edit"
@@ -343,7 +361,7 @@ PY
 if [ -z "$TROW" ]; then bad "retry-first setup: need a retry row and a todo row in the queue"; else
 git commit -qam "test: one retry row" ; printf 'none\nnone\n' > "$BASE/actions"; echo "scenario overnight retry-first (retry $RROW, then todo $TROW, N=2)"; rm -f "$BASE/args"
 rlim=3; rpct=$(python3 -I scripts/fn.py pct "$RROW"); awk -v p="${rpct:-0}" 'BEGIN{exit !(p+0 >= 95)}' && rlim=6
-out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 T scripts/overnight.sh 2 2>&1); rc=$?
 echo "$out" | grep -E '^\[[0-9]+/[0-9]+\]|round:|exited|stopping' | sed 's/^/    | /' | head -8
 [ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
 items=$(echo "$out" | grep -o '^\[[0-9]*/[0-9]*\] 0x[0-9a-f]*' | tr '\n' ' ')
@@ -366,7 +384,7 @@ open('docs/QUEUE.md', 'w').write('\n'.join(L))
 P = [l for l in open('config/queue_pct.tsv') if not (l.split() and l.split()[0] == a)] + ['%s\t96.0\n' % a]; open('config/queue_pct.tsv', 'w').writelines(P)
 PY2
 git commit -qam "test: retry row at 96%"; printf 'none\n' > "$BASE/actions"; echo "scenario retry row at 96% ($RROW)"
-out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier retry 1 2>&1)
+out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier retry 1 2>&1)
 echo "$out" | grep -q "retry tier: opus first (1), attempt limit 6 (best 96%)" && ok "retry tier line: attempt limit 6 (best 96%)" || bad "retry tier line: $(echo "$out" | grep 'retry tier:')"
 grep -q "(attempt limit 6)" "$BASE/args" && ok "retry row at 96%: prompt has attempt limit 6" || bad "retry row at 96%: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
 
@@ -385,7 +403,7 @@ echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN/AUTH FAILURE on 0x[0-9a-f]* (claude e
 run limitwarn 1 "limit" 7
 echo "$LAST_OUT" | grep -q 'AUTH FAILURE' && bad "usage limit (with the routine sign-in warning) taken for an auth failure" || ok "usage limit with the routine sign-in warning: exit 7, not 10"
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; printf 'authfail\nnone\n' > "$BASE/actions"; echo "scenario overnight auth failure"; t0=$(date +%s)
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 2 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 T scripts/overnight.sh 2 2>&1); rc=$?
 echo "$out" | grep -E 'STOPPING|exited|sleeping' | cut -c1-160 | sed 's/^/    | /' | head -4
 [ "$rc" = 10 ] && ok "overnight exit 10" || bad "overnight exit $rc, expected 10"
 echo "$out" | grep -q '!!!!!! STOPPING: claude sign-in/auth failure' && ok "overnight: loud stop line" || bad "no overnight STOPPING line"
@@ -401,7 +419,7 @@ for i, l in enumerate(L):
 open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY
 git commit -qam "test: no todo/retry rows"; printf 'none\n' > "$BASE/actions"; PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario overnight parked fall-through (row $PROW, N=1)"
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 scripts/overnight.sh 1 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 T scripts/overnight.sh 1 2>&1); rc=$?
 echo "$out" | grep -E '^\[[0-9]+/|round:|exited|stopping' | sed 's/^/    | /' | head -5
 [ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
 echo "$out" | grep -q 'round: todo and retry empty, parked tier' && ok "fell through to the parked tier" || bad "no parked-tier round line"
@@ -416,7 +434,7 @@ trap 'echo stopped >> "$(dirname "$0")/../fw.log"; exit 0' TERM
 sleep 600 & wait $!
 EOF
 chmod +x "$BASE/bin/fakeworker"; printf 'limit\nzero\nzero\n' > "$BASE/actions"; echo "scenario overnight past-cap limit (stub worker, 20 s permuter-only)"; t0=$(date +%s)
-out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" scripts/overnight.sh 3 2>&1); rc=$?
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/overnight.sh 3 2>&1); rc=$?
 el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|permute-only|stopping' | sed 's/^/    | /' | head -6
 [ "$rc" = 7 ] && ok "exit 7" || bad "exit $rc, expected 7"
 echo "$out" | grep -q 'past the runtime cap: permuter only' && ok "past-cap limit: permuter only, unit not stopped at once" || bad "no 'permuter only' line"
@@ -425,9 +443,21 @@ grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap" 
 [ "$(grep -c . "$BASE/actions")" = 2 ] && ok "one Claude call only (none after the limit)" || bad "Claude called $((3 - $(grep -c . "$BASE/actions"))) times"
 pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
-rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
+rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
-scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+
+# overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.
+# MARGIN=-180 puts the wake time at or before now, so the restart is immediate but the reset line is still parsed (no fixed dates anywhere).
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
+printf 'limitsoon\nnone\n' > "$BASE/actions"; echo "scenario overnight within-cap limit (reset now + 2 min, MARGIN=-180)"; t0=$(date +%s)
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 MARGIN=-180 T scripts/overnight.sh 1 2>&1); rc=$?
+el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|stopping|exited' | sed 's/^/    | /' | cut -c1-200 | head -6
+[ "$rc" = 0 ] && ok "exit 0 after the restart" || bad "exit $rc, expected 0"
+echo "$out" | grep -q 'sleeping until .*(restart 1/' && ok "within-cap limit: sleep + restart 1" || bad "no 'sleeping until ... (restart 1/' line"
+echo "$out" | grep -q 'past the runtime cap' && bad "within-cap reset treated as past the cap" || ok "not treated as past the cap"
+[ "$(grep -c . "$BASE/actions")" = 0 ] && ok "second Claude call made after the restart" || bad "$(grep -c . "$BASE/actions") action(s) left"
+[ "$el" -lt 120 ] && ok "no real sleep (${el} s)" || bad "took ${el} s"
 
 # parked-permuter tier: the candidate picker (read-only on the queue) returns a parked row with a nonmatching/ attempt
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; cand=$(python3 -I scripts/parked_perm.py); rc=$?
@@ -443,5 +473,6 @@ touched=$(find tools analysis/ -follow -newer "$MARK" -type f 2>/dev/null | head
 [ -z "$touched" ] && ok "nothing modified under the real tools/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
 [ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
+[ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"
 [ $fail = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 exit $fail
