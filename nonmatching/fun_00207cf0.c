@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.8%: remaining diffs: p lives in v1 instead of s5 (regalloc), -0x8000 folded into 0x7100 (target adds 0x7100 then -0x8000 separately), pcpyld for first 128-bit constant not produced (we emit two sd from lui/ori). Tried: g_1dc0370 as volatile int, ternary vs if/else, temp t (optimized away) */
+/* NON-MATCHING best attempt: best 97.8%: retry findings: (1) __int128 t = ((unsigned long long)0x80264000<<32)|0x8001; q[0]=t; gives the pcpyld (as in 0x31e820) but CW then schedules ori 0x5151 before the first sd (97.0%); (2) splitting v = *b*16+0x7100; v -= 0x8000 into separate STATEMENTS (if/else, or a static inline helper) stops the -0xf00 fold, but if/else loses the beqzl+lh delay-slot fill and the b delay slot (nop x3, 93.1%); inside a ternary (comma expr, inline helper with one expression) it folds again. Next lever: statement form that keeps the beqzl layout (goto/else-first/do-while(0)), combine with __int128. p-in-s5 regalloc unchanged. */
 /* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
