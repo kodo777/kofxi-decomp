@@ -190,7 +190,7 @@ segments:
       - [0x3EF70, c, fun_0013ee70]   # game
       - [0x3F070, c, fun_0013ef70]   # game
       - [0x3F220, c, fun_0013f120]   # game
-      - [0x3F460, asm, game_13f360]   # game
+      - [0x3F460, c, fun_0013f360]   # game
       - [0x3F550, c, fun_0013f450]   # game
       - [0x3F700, c, fun_0013f600]   # game
       - [0x3F780, c, fun_0013f680]   # game
