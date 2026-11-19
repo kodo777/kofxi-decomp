@@ -2032,7 +2032,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2020 | 0x13ce20 | FUN_0013ce20 | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_0013ce20.c |
 | 2021 | 0x13d360 | FUN_0013d360 | 192 | rest | calls2 | 0013db70 00140580 | matched | src/fun_0013d360.c |
 | 2022 | 0x13e280 | FUN_0013e280 | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e280.c |
-| 2023 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | parked | parked after batch 20261107-203500 / batch note: best 98.6%: only diff is null-path epilogue (target beqzl s0 with ld ra in delay slot returning s0; ours beqzl with daddu v0,zero,zero). Tried return 0/(int)o/shared ret var, c==21 ordering (fixed), local decl order. |
+| 2023 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | matched | src/fun_0013e5e0.c |
 | 2024 | 0x13edb0 | FUN_0013edb0 | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
 | 2025 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | parked | parked after batch 20261107-203500 / batch note: best 97.5%: load order of a[0]/a[2]/a[1] (target 0,4,2) and missing 'move a0,v0' after FUN_00142270 call; tried hoisting locals, temp for call result, int/ushort types |
 | 2026 | 0x1486d0 | FUN_001486d0 | 192 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_001486d0.c |
