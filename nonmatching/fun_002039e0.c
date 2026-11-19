@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: only 'addu t3,a3,t4' (idx+s) operand order differs (ours t4,a3); tried idx+s->tbl, idx+(uchar*)s, (uchar*)s+idx, term reorderings */
+/* NON-MATCHING best attempt: best 99.3%: two addu operand orders differ: 'addu t3,a3,t4' (idx+s; ours s,idx) and 'addu a3,a3,t1' (t*0xC00 + f20<<8; ours swapped). C operand swaps of either sum (idx+(uchar*)s, (f20<<8)+t*0xC00), p declared after t, int t: no change (CW canonicalises); (t*12+f20)<<8 91.8%; 2D member tbl[t][idx] + g_1c09bf0[...] indexing 82.5% */
 #include "symbols.h"
 
 typedef struct {
@@ -17,8 +17,8 @@ extern unsigned char D_3998A0[];
 void FUN_002039e0(char *r, char *g, char *b, int idx, int base)
 {
     S2039E0 *s = g_menuCtx;
-    unsigned char *p = (unsigned char *)s + idx;
     unsigned char t = D_3998A0[s->f0];
+    unsigned char *p = idx + (unsigned char *)s;
     unsigned short c = *(unsigned short *)((char *)g_1c09bf0 +
         ((base + ((p[t * 16 + 0x524] << 4) + (t * 0xC00 + (s->f20 << 8)))) << 1));
     *r = (c & 0x7C00) >> 10;
