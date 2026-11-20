@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.7%: arg load order of FUN_0018d960 call (target loads id into jal delay slot, ours first) and t+4 base not kept separate (target addiu v1,v0,4 then lhu 2(v0), ours folds to lhu 6); loop clamp daddiu s0,zero,31 vs addiu; tried unsigned locals, (t+2)[k*2+1], char*, pre-loaded locals */
+/* NON-MATCHING best attempt: best 96.8%: FUN_0018d960 arg order SOLVED with *(volatile int *)(p+0xdc) as first arg (as in FUN_0016af30). Left: FUN_00141ca0 call order (target lhu a2 482 first, lw a1 dc, lhu a0 ea in jal delay; volatile dc / volatile 482 / volatile ea+dc did not change it), t+4 base still folded to lhu 6 (tried struct{u16 a,b} e[k].b, header struct ->e[k].b, (t+2)[k*2+1], static inline helper), extra nop after b at 0x141f0c missing, clamp daddiu s0,zero,31 vs addiu */
 #include "symbols.h"
 
 extern void FUN_0018b4f0(char *);
@@ -15,6 +15,12 @@ extern void FUN_00164a20(char *, int);
 extern void FUN_00164b80(char *, int);
 extern char *FUN_00142270(char *);
 extern int (*g_opTable[])(unsigned short *, char *, char *);
+
+typedef struct { unsigned short a, b; } Entry141;
+static inline unsigned short entry_b(unsigned short *e, unsigned int k)
+{
+    return ((Entry141 *)e)[k].b;
+}
 
 /* FUN_00141cf0 0x141CF0, 848 bytes */
 void FUN_00141cf0(char *a)
@@ -58,16 +64,12 @@ void FUN_00141cf0(char *a)
     *(unsigned short *)(p + 0xf2) = 0xffff;
     FUN_0014a6e0(p);
     if (*(unsigned char *)(p + 0x438) & 1) {
-        unsigned short ea = *(unsigned short *)(p + 0xea);
-        unsigned char f7 = *(unsigned char *)(p + 0xf7);
-        int id = *(int *)(p + 0xdc);
-        unsigned short *t = FUN_0018d960(id, ea, f7);
+        unsigned short *t = FUN_0018d960(*(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
         unsigned int k = *(unsigned short *)(p + 0xec);
         if (k < (unsigned int)t[0]) {
-            unsigned short *e = t + 2;
-            *(unsigned short *)(p + 0x482) = *(unsigned short *)((char *)e + k * 4 + 2);
+            *(unsigned short *)(p + 0x482) = entry_b(t + 2, k);
         }
-        t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(int *)(p + 0xdc), *(unsigned short *)(p + 0x482));
+        t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0x482));
         *(unsigned short **)(p + 0x3f8) = t;
         *(unsigned short **)(p + 0x3fc) = t;
         *(unsigned char *)(p + 0x438) &= 0xfe;
