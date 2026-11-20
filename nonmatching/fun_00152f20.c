@@ -1,13 +1,14 @@
-/* NON-MATCHING best attempt: best 96.0%: only addiu a0,v0,2 (base=tbl+1) is scheduled before lhu in ours vs after in target (v0/v1 regs differ); tried base local, int n, p+2, ptr arithmetic, if-inverted forms */
+/* NON-MATCHING best attempt: best 96.0%: target loads count lhu v1 BEFORE addiu a0,v0,2 (tbl stays live past the load); ours always emits addiu first and reuses v0 for the count. Retry also tried: *tbl++ in condition, n=*tbl then base=tbl+1, n=*tbl;tbl++ (folds +2 into offsets, 87%), struct {u16 count; Entry ent[]} with ent local or &tbl->ent[idx] (folds, early-return form gives beqzl+b), precomputed bool bad=*tbl<idx. Next: permuter, or a caller-visible struct type / different callee return type */
 #include "symbols.h"
 
 int FUN_00152f20(short *dst, int idx)
 {
     unsigned short *tbl = (unsigned short *)FUN_00152ae0(10);
-    unsigned short *base = tbl + 1;
     unsigned short *e;
     unsigned short a, b, c;
-    if (*tbl >= idx) {
+    int bad = *tbl < idx;
+    unsigned short *base = tbl + 1;
+    if (!bad) {
         e = (unsigned short *)((char *)base + idx * 14);
         a = e[0];
         dst[0] = a & 0x1f;
