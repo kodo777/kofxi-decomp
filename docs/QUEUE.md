@@ -2162,7 +2162,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2150 | 0x34e010 | FUN_0034e010 | 208 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | matched | src/fun_0034e010.c |
 | 2151 | 0x34e1e0 | FUN_0034e1e0 | 208 | rest | calls1,rodata3 | 0020e230 | matched | src/fun_0034e1e0.c |
 | 2152 | 0x351bb0 | FUN_00351bb0 | 208 | rest | calls5 | 001272d8 00128ee0 002099d0 002eda40 00346c60 | matched | src/fun_00351bb0.c |
-| 2153 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | parked | parked after batch 20261108-063500 / batch note: best 97.0%: logic matches (u16->float via (unsigned) cast); target copies a0->a2, a1->t1 (param copies, arg lhu order a0,a1,a2) while ours keeps a0/a1 and reorders lhu a2/a1. Tried local ptr copies, locals for x/y, static inline helper, ushort* indexing. |
+| 2153 | 0x1439c0 | FUN_001439c0 | 224 | rest | calls1,fpu | 001422c0 | matched | src/fun_001439c0.c |
 | 2154 | 0x143aa0 | FUN_00143aa0 | 224 | rest | calls1,fpu | 00142520 | matched | src/fun_00143aa0.c |
 | 2155 | 0x14bb50 | FUN_0014bb50 | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bb50.c |
 | 2156 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | parked | parked after batch 20261108-063500 / batch note: best 83.3%: u8 rand index (5.0f*FUN_0019f230 cast u8, clamp>=5->0, switch 2/1/0) ; target keeps clamped idx in a0 vs ours v1 (register alloc); tried if-chain (range-folded), switch, local copies |
