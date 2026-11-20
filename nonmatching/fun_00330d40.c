@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: best 96.6% (seed, unsigned char k, 1 extra andi). New: int k = (unsigned char)(f() ? 11 : 9) gives the target's size and instruction count (1088 bytes, 95.8%, only s-regs differ); target s0=o/x256, s1=y16, s2=inf, s3=k/e, s4=x, s5=y, s6=x32. Locals declared in order y16,p,k,x,y,x32,x256,e got DESCENDING s-regs (y16 s5, p s4, x s3, y s2, x32 s1); declaring them in reverse did not reverse it (95.8%). No temps (rely on CSE) = 86.8% (CW does not CSE x+32 across calls). y=p->y before x=p->x: no gain. Next: permuter on the int-k variant, or short x/y, register keyword. */
 /* NON-MATCHING best attempt: best 96.6%: only register allocation differs (target s0=o,s1=y16,s2=inf,s3=k,s4=x,s5=y,s6=x32; ours permutes them). Tried: volatile Col* for colour args, x32/y16/x256 temps, local decl order, k declared late. */
 #include "symbols.h"
 
@@ -19,18 +20,21 @@ extern unsigned char g_3d1a50[][6];
 
 void FUN_00330d40(Obj *o)
 {
+    Ent3 *e;
+    int x256;
+    int x32;
+    int y;
+    int x;
+    int k;
     Inf *p;
-    int x256, y16, x32;
-    int y, x;
-    unsigned char k;
+    int y16;
     volatile Col *c;
-    k = FUN_001a3210() ? 11 : 9;
+    k = (unsigned char)(FUN_001a3210() ? 11 : 9);
     FUN_00330220(o);
     p = o->inf;
     x = p->x;
     y = p->y;
     if (p->t < 3) {
-        Ent3 *e;
         FUN_00302ba0(g_3d1980, x, y, 160);
         y16 = y - 16;
         x32 = x + 32;
