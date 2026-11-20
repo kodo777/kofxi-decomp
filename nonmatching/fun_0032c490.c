@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: only temp-register allocation in the entry-compare loop differs (target loads e[1]->v1, e[0]->v0 reusing e's reg, ours uses a0/v1). flag as unsigned long fixed the lq test. Tried short/int locals for ex/ey, load order */
+/* NON-MATCHING best attempt: best 99.1%: tail fixed (96->99.1%) by ordering the flag==0 branch as else if (mode) {n==0} else {n>=2} with unsigned short mode (no andi). Only reg alloc in the entry-compare loop left: target ex->v0 (reuses e's reg), ey->v1; ours ex->v1, ey->a0. Tried: short/int ex/ey locals in-block and at function scope, e as int vs short*, reusing e for ex, single && condition (worse). Group E levers n/a (no globals); permuter candidate. */
 #include "symbols.h"
 
 extern short *FUN_0018a040(int i);
@@ -16,12 +16,13 @@ int FUN_0032c490(unsigned short *p, char *obj)
     short x0 = p[4];
     short x1 = p[5];
     unsigned short mode = p[6];
-    short *e;
+    short ex, ey;
+    int e;
     do {
-        e = FUN_0018a040(i);
+        e = (int)FUN_0018a040(i);
         if (e) {
-            short ey = e[1];
-            int ex = e[0];
+            ey = ((short *)e)[1];
+            ex = ((short *)e)[0];
             if (ex >= x0 && ex <= x1) {
                 if (ey >= y0 && ey <= y1) n++;
             }
@@ -32,8 +33,8 @@ int FUN_0032c490(unsigned short *p, char *obj)
         if (mode) {
             if (n < 2) FUN_0032a850(obj, id);
         } else if (n > 0) FUN_0032a850(obj, id);
-    } else if (mode == 0) {
-        if (n >= 2) FUN_0032a850(obj, id);
-    } else if (n == 0) FUN_0032a850(obj, id);
+    } else if (mode) {
+        if (n == 0) FUN_0032a850(obj, id);
+    } else if (n >= 2) FUN_0032a850(obj, id);
     return 7;
 }
