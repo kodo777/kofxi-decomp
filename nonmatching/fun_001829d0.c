@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.3%: ours 24 bytes short. 't <= -1' fixed slti+bnezl (was bltzl). Left: target keeps dead copies of branch-likely delay-slot instrs everywhere (li -193, lw 0x498 x2 in loop switch, move a0,s0 x2 before FUN_0017e800/FUN_0017f860 calls) and does not tail-merge the duplicate 0x18/0x20 zero stores in the 0x530&0xc0 block. Tried if/else order, gotos in flag block, switch for i, local f. Next: return/inline-function structure (MATCHING-TIPS: dead copies = return not break), split into static inline helpers */
+/* NON-MATCHING best attempt: best 96.3%: unchanged after 6 more attempts. Target keeps dead branch-likely delay-slot copies in EVERY block (also the tail move a0,s0 before FUN_0017f860/FUN_0017e810) and does not tail-merge the 0x18/0x20 zero stores, so it looks like a function-wide setting, not source structure. Tried: int-returning static inline for the 0x4000 block (85.4%, return value not folded); void inline helper for the loop with return instead of break (96.3%, same bytes); goto end instead of the early return (96.3%); #pragma opt_dead_code off (88.1%); #pragma peephole off (87.7%, adds sign-extends). Next: other CW pragmas (opt_common_subs/opt_lifetimes/optimization_level per function), or check if 0x18xxxx neighbours keep dead copies too */
 #include "symbols.h"
 #include "scene.h"
 
@@ -9,6 +9,25 @@ extern void FUN_0017f860(char *, unsigned short);
 extern void FUN_00182d40(char *, int);
 
 #define I(o, off) (*(int *)((o) + (off)))
+
+static inline void wake(char *o)
+{
+    unsigned int s = ((unsigned int)I(o, 0xdc) & 0xc) >> 2;
+    int n = g_sides[s].b05;
+    int i;
+    for (i = 0; i < n; i++) {
+        int *p = g_sides[s].memberPtr[(&g_sides[s].b28)[i]];
+        if (p != 0) {
+            if (!(*(unsigned char *)(p[4] + 0x4f0) & 0x80)) {
+                switch (i) {
+                case 1: I(o, 0x498) |= 0x200000; return;
+                case 2: I(o, 0x498) |= 0x400000; return;
+                }
+                return;
+            }
+        }
+    }
+}
 
 /* FUN_001829d0 0x1829D0, 656 bytes */
 void FUN_001829d0(char *arg)
@@ -42,21 +61,7 @@ next:
         } else if (*(signed char *)(o + 0x57c) & 2) {
             FUN_0017e800(o);
             if (*(signed char *)(o + 0x57c) == 30) {
-                unsigned int s = ((unsigned int)I(o, 0xdc) & 0xc) >> 2;
-                int n = g_sides[s].b05;
-                int i;
-                for (i = 0; i < n; i++) {
-                    int *p = g_sides[s].memberPtr[(&g_sides[s].b28)[i]];
-                    if (p != 0) {
-                        if (!(*(unsigned char *)(p[4] + 0x4f0) & 0x80)) {
-                            switch (i) {
-                            case 1: I(o, 0x498) |= 0x200000; break;
-                            case 2: I(o, 0x498) |= 0x400000; break;
-                            }
-                            break;
-                        }
-                    }
-                }
+                wake(o);
             }
         }
     } else {
