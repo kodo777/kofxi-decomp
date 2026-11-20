@@ -192,7 +192,7 @@ extern int            g_3663c0;       /* 0x3663C0 */
 extern unsigned char  g_1dc03d8;      /* 0x1DC03D8 */
 extern int            g_3663c8;       /* 0x3663C8 */
 extern unsigned short g_415a98;       /* 0x415A98 */
-extern signed char    g_35c550[];     /* 0x35C550, 10-byte entries */
+extern unsigned char  g_35c550[][10]; /* 0x35C550, 10-byte entries */
 extern int            g_9ba200;       /* 0x9BA200 */
 extern int            g_9ba204;       /* 0x9BA204 */
 extern int            g_9ba208;       /* 0x9BA208 */
