@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: case 3 only; pointer local p=g_3d37a0 set first now hoists the lui like the target, but the ea68/820 lui and the regs differ (target t0/t1, ea68/820 lui early, lbu after sb 818). tried: store orders ea78,ea60,818,820,ea68 (worse), no temp m2c order (97.3), p+=i before ea68 (97.5) */
+/* NON-MATCHING best attempt: best 97.5%: case 3 only (p=g_3d37a0 first, i, ea78,ea60,818, p+=i, ea68, 820=*p); target luis ea68/820 early in own regs (a0/a2) so p/i get t0/t1. parked-tier tried (all worse): ea78=808 then index p[g_1ddea78]/g_3d37a0[g_1ddea78] (95.8), 820=p[i] before ea68, store order ea78,ea68,820,ea60,818, i before p, chained g_1ddea68=g_1dde818=0 (adds andi). CW does reorder loads above stores (lbu hoisted above sb 818 when not split by p+=i). */
 #include "symbols.h"
 
 extern void FUN_0032fcd0();
