@@ -599,7 +599,8 @@ segments:
       - [0x5C970, asm, game_15c870]   # game
       - [0x5CB40, c, fun_0015ca40]   # game
       - [0x5CB80, c, fun_0015ca80]   # game
-      - [0x5CCE0, asm, game_15cbe0]   # game
+      - [0x5CCE0, c, fun_0015cbe0]   # game
+      - [0x5CEE0, asm, game_15cde0]   # game
       - [0x5D070, c, fun_0015cf70]   # game
       - [0x5D210, c, fun_0015d110]   # game
       - [0x5D650, c, fun_0015d550]   # game
