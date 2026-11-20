@@ -2156,7 +2156,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2144 | 0x345970 | D_345970 | 208 | rest | calls7,rodata1 | 0011ed18 0011ee38 00156350 001a48c0 001a8968 002099d0 task_s | matched | src/fun_00345970.c |
 | 2145 | 0x345f70 | FUN_00345f70 | 208 | rest | calls5,rodata1 | 002099d0 00221660 00345d70 00345df0 00346c60 | matched | src/fun_00345f70.c |
 | 2146 | 0x3462c0 | FUN_003462c0 | 208 | rest | calls7 | 0014e3f0 001a3420 002099d0 00221740 00221a58 003463d0 003464 | matched | src/fun_003462c0.c |
-| 2147 | 0x34a7d0 | FUN_0034a7d0 | 208 | rest | calls1 | 003429b0 | parked | parked after batch 20261108-063500 / batch note: best 96.2%: only differs in order of 'daddu s1,zero,zero' (off=0) vs 'daddu s2,zero,zero' (i=0): target does i=0 in beqz delay slot and off=0 after it. n is long (64-bit slt), (int)n used for index. Tried i/off init placement, for-init, if/do-while, n>=1. |
+| 2147 | 0x34a7d0 | FUN_0034a7d0 | 208 | rest | calls1 | 003429b0 | matched | src/fun_0034a7d0.c |
 | 2148 | 0x34abe0 | FUN_0034abe0 | 208 | rest | calls5,rodata1 | 0014e3f0 001a3420 00342a40 00343580 0034acb0 | matched | src/fun_0034abe0.c |
 | 2149 | 0x34b230 | FUN_0034b230 | 208 | rest | calls4,rodata7 | 0020a460 0020e310 0020e500 0020e910 | matched | src/fun_0034b230.c |
 | 2150 | 0x34e010 | FUN_0034e010 | 208 | rest | calls6,rodata1 | 00127120 001272d8 00129f70 00156350 0020fe58 00347260 | matched | src/fun_0034e010.c |
