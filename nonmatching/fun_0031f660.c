@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.3%: int res/int return fixed tail extends; int l declared before h fixes a0/a1 swap; remaining: a4 vs t0 temps in right outcode blocks, viewLeft+160 CSE (v1 vs v0, slt into at), and CW drops redundant 'default: res = 0' (target keeps a default block after case 0x20); outer else res=0 with uninit res did not help */
+/* NON-MATCHING best attempt: best 97.3%: 'a <= g_cam.viewLeft + 160' (le instead of 'viewLeft+160 >= a', both uses) fixed slt-into-at and the +160 CSE, loop now matches (a4 vs t0 = same reg $8, naming only). Left: 24 bytes of dead branch-likely delay-slot copies the target keeps function-wide (subu at case 0x30, dsll32 s7 at cases 0x10/0x20, default 'move s7,zero' block after case 0x20, slti v0,s7,16 in clamp), like 0x1829d0. Tried without effect: goto clamp instead of break; static inline clamp with returns (worse tail); static inline switch helper with returns (worse, flags leaves s8, smaller frame). Untried: CW pragmas, return-in-case with duplicated clamp, permuter */
 #include "symbols.h"
 #include "camera.h"
 
@@ -25,7 +25,7 @@ int FUN_0031f660(void)
                     out |= 1;
                     t = a - (g_cam.viewLeft + 32);
                     if (t < (short)hiL) hiL = t;
-                } else if (g_cam.viewLeft + 160 >= a) {
+                } else if (a <= g_cam.viewLeft + 160) {
                     out |= 4;
                     t = a - (g_cam.viewLeft + 160);
                     if (t < (short)hiL) hiL = t;
@@ -39,7 +39,7 @@ int FUN_0031f660(void)
                     t = a - (g_cam.viewRight - 160);
                     if ((short)hiR < t) hiR = t;
                 }
-                if (g_cam.viewLeft + 160 >= a) out |= 0x10;
+                if (a <= g_cam.viewLeft + 160) out |= 0x10;
                 if (a >= g_cam.viewRight - 160) out |= 0x20;
                 t = a - (g_cam.viewLeft + 32);
                 if (t < (short)hi) hi = t;
