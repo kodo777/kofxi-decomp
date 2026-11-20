@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.3%: retry2 - still 3 dead branch-likely copies (li 2/li 14/dsll32 t0 after b end) and slti at vs a0/v1 at a>=2 and n>=5. Tried flipped compares (2<=a, 5<=n: no change), reusing short param a for a/4 clamp (90.4%, a stays in a0), int a0 param + short local reused (97.3%, same diffs). Untried: goto/label single-exit layout instead of returns, do{}while(0)+break */
+/* NON-MATCHING best attempt: best 97.4%: retry3 - 'a > 1' instead of 'a >= 2' fixed slti at (MATCHING-TIPS 243). Remaining: 3 dead branch-likely copies (li 2 / li 14 / dsll32 t0 after b end) and slti v1 vs at for the n clamp. 'n > 4' (own short n or reused a) gives slti at but moves n to v1 (95.0%); 'n >= 5' keeps n in a0 but slti v1. do{}while(0) around the gameMode block: no change (CW drops it). 'practice==0 && b!=x' return then 'practice==2' return: 95.0%, no threading. Untried: switch(g_gameMode)/switch(g_practice.o0) with returns, goto into shared tail, n clamp as ternary or declared at top */
 #include "symbols.h"
 
 typedef struct {
@@ -22,6 +22,7 @@ void FUN_001a3240(int a0, int b)
 
     if (a < 0) return;
     if ((g_sceneId & 0xFF00) == 0x100) return;
+    do {
     if (g_gameMode == 8) {
         if (g_practice.o0 == 0) {
             if ((signed char)b != g_9e9748) return;
@@ -40,14 +41,15 @@ void FUN_001a3240(int a0, int b)
             b = (signed char)g_9e9480;
         }
     }
+    } while (0);
     p = &g_9be8c0[(signed char)b];
-    if (g_9cb258[(signed char)b * 9] != 0 && a >= 2) {
-        a = a / 4;
-        if (a >= 5) a = 4;
-        if (p->f12 < g_366408[a]) {
-            p->f12 = g_366408[a];
-            p->f14 = g_366418[a];
-            p->f1C = g_366428[a];
+    if (g_9cb258[(signed char)b * 9] != 0 && a > 1) {
+        short n = a / 4;
+        if (n >= 5) n = 4;
+        if (p->f12 < g_366408[n]) {
+            p->f12 = g_366408[n];
+            p->f14 = g_366418[n];
+            p->f1C = g_366428[n];
         }
     }
 }
