@@ -43,6 +43,7 @@ segments:
       - [0x2E9F0, c, fun_0012e8f0]   # game
       - [0x2EA20, c, fun_0012e920]   # game
       - [0x2EA30, asm, game_12e930]   # game
+      - [0x2EAC0, c, fun_0012e9c0]   # game
       - [0x2ED30, c, fun_0012ec30]   # game
       - [0x2EE00, c, fun_0012ed00]   # game
       - [0x2EED0, c, fun_0012edd0]   # game
