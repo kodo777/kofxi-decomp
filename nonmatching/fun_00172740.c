@@ -1,9 +1,9 @@
-/* NON-MATCHING best attempt: best 94.2%: only scheduling differs (andi pad,v0,0xffff placed after g_sceneId lui/lhu instead of right after call; 16 bytes size diff from missing duplicated andi a1 in likely-branch delay). Tried u16/int pad, split mask, explicit casts, entry cond shape (matches) */
+/* NON-MATCHING best attempt: best 94.2%: andi pad early + duplicated andi a1 in bnel delay still unreproduced; also tail p[5] and the lhu p[2]-before-out order differ. Retry (3 checks) tried: int return with pad=f()&0xffff in one statement (no change), flipped tail if(p[0x111]!=0) (gives bnezl but loses the b/sh v1 duplicate, worse), u16 return+u16 pad+u16 param to FUN_001a28b0 (worse: mask moves after lhu g_sceneId) */
 #include "symbols.h"
 
 extern unsigned short g_charTbl[];
 extern unsigned short FUN_001a3420(int, int, int);
-extern unsigned short FUN_001a28b0(int, int);
+extern unsigned short FUN_001a28b0(int, unsigned short);
 extern unsigned short FUN_0033b4f0(int, int);
 extern void FUN_003440d0(unsigned short *);
 
@@ -12,18 +12,17 @@ void FUN_00172740(int a)
 {
     unsigned short out = 0;
     unsigned short *p;
-    int pad;
+    unsigned short pad;
 
     if ((g_gameMode != 14 || a == 0) && a < 2) {
     pad = FUN_001a3420(a, 1, 0);
-    pad &= 0xFFFF;
     p = g_charTbl + a * 279;
     if (g_sceneId == 0x303) {
         if (g_gameMode == 14) {
-            out = FUN_001a28b0(g_9e9480, (unsigned short)pad);
+            out = FUN_001a28b0(g_9e9480, pad);
             out = FUN_0033b4f0(g_9e9480, out);
         } else {
-            out = FUN_001a28b0(a & 0xFF, (unsigned short)pad);
+            out = FUN_001a28b0(a & 0xFF, pad);
             out = FUN_0033b4f0(a, out);
         }
     } else {
