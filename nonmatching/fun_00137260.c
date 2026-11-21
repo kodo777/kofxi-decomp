@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.8%: tA/tB/tC index expr scheduling (sp-offset adds) and g_sides.b05 address order differ in cases 1/2, 16 bytes short (s2 stride reg missing in case 2 loop), local init tables land in @N not original .data 0x35dac8 (unaligned start, needs infra). Tried 2D g_415c30[side][i], switch order 0,1,2,3,0x30, signed char cast on g_4158a0, hoisted p/r locals */
+/* NON-MATCHING best attempt: best 99.3%: tables are 3D locals tA[3][3], tB/tC[2][3][3] indexed [side][b05-1][p->b1] (was flat index, 92.8%); size now equal (1196). Unit owns .data 0x35dac8-0x35db78 (--rodata). Only diff left: case 2 head regalloc (target &g_415c48 a2, &g_415c00 a0, 0x40 a1, -1 v1, side*4 a3; ours a0/v1/a3/a1/a2). Next: try temps/order of the two b1 stores in case 2, constants as locals */
 #include "symbols.h"
 #include "scene.h"
 
@@ -37,9 +37,9 @@ extern int FUN_00323b40(int a, int b);
 /* FUN_00137260 0x137260, 1200 bytes */
 void FUN_00137260(SlotObj *obj)
 {
-    unsigned char tA[9] = { 1, 0, 0, 0, 2, 0, 0, 1, 2 };
-    int tB[18] = { 14, 14, 14, 17, 17, 16, 21, 19, 20, 43, 43, 43, 46, 46, 45, 50, 48, 49 };
-    int tC[18] = { 70, 70, 70, 74, 74, 72, 74, 70, 72, 76, 76, 76, 80, 80, 78, 80, 76, 78 };
+    unsigned char tA[3][3] = { { 1, 0, 0 }, { 0, 2, 0 }, { 0, 1, 2 } };
+    int tB[2][3][3] = { { { 14, 14, 14 }, { 17, 17, 16 }, { 21, 19, 20 } }, { { 43, 43, 43 }, { 46, 46, 45 }, { 50, 48, 49 } } };
+    int tC[2][3][3] = { { { 70, 70, 70 }, { 74, 74, 72 }, { 74, 70, 72 } }, { { 76, 76, 76 }, { 80, 80, 78 }, { 80, 76, 78 } } };
     Ctl *c = (Ctl *)obj->in;
     SlotIn *p;
     SlotIn *q;
@@ -57,7 +57,7 @@ void FUN_00137260(SlotObj *obj)
         p = g_415c28[c->side]->in;
         r = g_415c00[c->side]->in;
         if (((signed char *)g_4158a0)[c->side] == 0) {
-            r->b1 = tA[p->b1 + g_sides[c->side].b05 * 3 - 3];
+            r->b1 = tA[g_sides[c->side].b05 - 1][p->b1];
         } else {
             r->b1 = -1;
         }
@@ -92,10 +92,10 @@ void FUN_00137260(SlotObj *obj)
         }
         p = g_415c28[c->side]->in;
         if (((signed char *)g_4158a0)[c->side] == 0) {
-            c->b8 = tC[c->side * 9 + g_sides[c->side].b05 * 3 + p->b1 - 3];
+            c->b8 = tC[c->side][g_sides[c->side].b05 - 1][p->b1];
             FUN_00323890(c->b8, 1, 0);
         }
-        c->b8 = tB[c->side * 9 + g_sides[c->side].b05 * 3 + p->b1 - 3];
+        c->b8 = tB[c->side][g_sides[c->side].b05 - 1][p->b1];
         FUN_00323890(c->b8, 1, 0);
         c->state = 3;
         break;
