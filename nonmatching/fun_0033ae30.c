@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.9%: loop var int+signed char casts OK; remaining: ternary/if v=1/2 shape (target has b + dead li v1,1), switch on g_practice.o0 lacks explicit beq 2 dispatch (case 2 empty / default tried), 4 bytes... prologue ok */
+/* NON-MATCHING best attempt: best 95.7%: switch fixed by if (o0 != 2) switch {case 0; case 1} (92.9->95.7). Remaining is one cause: target keeps every beql dead copy (li v1,1 in ternary, move a0,zero / li a0,1 in case 1) and does not thread b->b (loop exit b 33af40 -> b end, lone nop after loop; if (g_9bd590) return as beqz/nop/b end). Ours drops all of them. Tried with no change: ternary vs per-arm, return vs break in loop, empty-then else-if for g_9bd590, #pragma opt_unroll_loops off. Also lb vs lbu of g_sides member index (needs signed char member) and addu a0,a0,a1 operand order at the end. Next: other optimizer pragmas / a different file-level setting */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -20,22 +20,14 @@ void FUN_0033ae30(void)
                 for (i = 0; i < 2; i = (signed char)(i + 1)) {
                     signed char c = i;
                     if ((g_9bdb10 & (1 << c)) && FUN_001a3420(c, 0, 1)) {
-                        unsigned char v;
-                        if (i != 0) {
-                            v = 2;
-                        } else {
-                            v = 1;
-                        }
-                        g_9e95c0 = v;
+                        g_9e95c0 = i != 0 ? 2 : 1;
                         FUN_003054d0();
-                        break;
+                        return;
                     }
                 }
             }
         } else if (g_gameMode == 8) {
-            switch (g_practice.o0) {
-            case 2:
-                break;
+            if (g_practice.o0 != 2) switch (g_practice.o0) {
             case 0:
                 if (FUN_001a3420(g_9e9748, 0, 1)) {
                     FUN_0033b1a0(g_9e9748);
@@ -60,8 +52,6 @@ void FUN_0033ae30(void)
                         FUN_0033b1a0(1);
                     }
                 }
-                break;
-            default:
                 break;
             }
             if (g_9e95c0 != 9 && g_practice.o0 == 0 && g_practice.o2 == 7 && g_9e9738 == 0) {
