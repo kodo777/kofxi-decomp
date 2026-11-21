@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.4%: only state-0 store/load scheduling differs (target: lw ee4 hoisted above sw ef4, then or, sw ee4, sb eda, sb ed2); tried |= order, temp for ee4, volatile ef4, if/else vs switch */
+/* NON-MATCHING best attempt: best 91.9%: state-0 flags store (sw ee4) still sinks below sb b0a; target also uses a separate lui a0 for the flags store, which hints at a distinct address expression. Tried (parked tier, 3 attempts): plain members + step in local like FUN_003550b0 (76.0%), volatile |= on flags plus volatile b0a (81.4%: CW moved the volatile b0a store above the volatile flags load), u=flags load + volatile flags store + plain b0a (91.9%, same as seed) */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -8,13 +8,13 @@ extern int FUN_003114d0(void);
 int FUN_003551e0(void)
 {
     unsigned char t;
-    int u;
+    unsigned int u;
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
-        u = (*(int *)&g_challenge.flags);
-        (*(int *)&g_challenge.w24) = 0;
-        (*(int *)&g_challenge.flags) = u | 0x200000;
-        (*(volatile unsigned char *)&g_challenge.b0a) = 3;
+        u = g_challenge.flags;
+        g_challenge.w24 = 0;
+        (*(volatile unsigned int *)&g_challenge.flags) = u | 0x200000;
+        g_challenge.b0a = 3;
         (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
