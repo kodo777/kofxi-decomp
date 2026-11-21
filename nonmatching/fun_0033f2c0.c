@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.9%: case 3 clamp reloads g_1ddea64 at join (ours keeps reg, merges a0=0); FUN_00302ea0 call: target leaves t3 unset and passes 16,byte,0,0 at sp0..24 (unknown prototype, ours puts 16 in t3); case 0 sign-extend placement in delay slot; 16 bytes too large */
+/* NON-MATCHING best attempt: best 96.9%: fixed: FUN_00302ea0 takes 12 args (0,-16,-1,640,480,0,0,16,16,(u8)g_1dde7e8,0,0 as in fun_00340e10); all return; in outer switch -> break; (removed beql dead copies, 92.9->95.7); case 4 is if(!(g_1dde7d0++ & 3)) with inner cases ordered 1,0,7,8 (CW emits compares in reverse source order). Left: case 3 clamp, target reloads g_1ddea64 at the FUN_003019d0 join and uses v1 in the <0 branch, ours forwards a0 (bnezl+daddu a0,0 + dsll32/dsra32). Next lever: local t=g+g_1ddea6c; g=t; compare t; with g_1ddea64 volatile in symbols.h (check all users with make verify), or an inline helper for the 003019d0(3, g_9ed840+g*0x20400+0x691440) call */
 #include "symbols.h"
 
 extern int g_1ddea6c;
@@ -9,7 +9,7 @@ void FUN_003019d0(int a, void *b);
 void FUN_0030d680(void);
 void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 void FUN_0033e330(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
-void FUN_00302ea0(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k);
+void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 void FUN_00341080(void);
 void task_create(void *a, void *b, int c, int d, int e);
 
@@ -38,7 +38,7 @@ void FUN_0033f2c0(void)
         g_1dde7f8 = 0;
         FUN_0030d680();
         g_1dde818 += 1;
-        return;
+        break;
     case 1:
         if (!(g_1dde7d0 & 3)) {
             switch (g_1dde7c8) {
@@ -66,21 +66,20 @@ void FUN_0033f2c0(void)
             g_1dde818 += 1;
         }
         g_1dde7d0 += 1;
-        return;
+        break;
     case 2:
         if (g_1dde7d0 < 0x55) {
             g_1dde7d0 += 1;
             if (g_1dde7d0 == 0x55)
                 FUN_0030d680();
         }
-        return;
+        break;
     case 3:
         if (g_1dde810 & 2) {
-            int t = g_1ddea64 + g_1ddea6c;
-            g_1ddea64 = t;
-            if (t < 0)
+            g_1ddea64 += g_1ddea6c;
+            if (g_1ddea64 < 0)
                 g_1ddea64 = g_3d3f08[g_1ddea78] - 1;
-            else if (t >= g_3d3f08[g_1ddea78])
+            else if (g_1ddea64 >= g_3d3f08[g_1ddea78])
                 g_1ddea64 = 0;
             FUN_003019d0(3, g_9ed840 + g_1ddea64 * 0x20400 + 0x691440);
             g_1ddea68 = 0;
@@ -88,20 +87,18 @@ void FUN_0033f2c0(void)
             g_1dde7d0 = 0;
             g_1dde7c8 = 0;
             g_1dde818 = 4;
-            return;
         }
         break;
     case 4:
-        g_1dde7d0 += 1;
-        if (!(g_1dde7d0 & 3)) {
+        if (!(g_1dde7d0++ & 3)) {
             switch (g_1dde7c8) {
             case 1:
                 SEQ(2);
                 g_1dde7c8 += 7;
                 break;
-            case 8:
-            case 7:
             case 0:
+            case 7:
+            case 8:
                 g_1dde7c8 += 1;
                 break;
             }
@@ -110,7 +107,6 @@ void FUN_0033f2c0(void)
             task_create((void *)FUN_00340870, s_404f08, 0, 0, 0);
             g_1dde810 = 0;
             g_1dde818 = 2;
-            return;
         }
         break;
     case 9:
@@ -118,9 +114,8 @@ void FUN_0033f2c0(void)
             g_1ddea60 = 2;
             FUN_00156380((int)FUN_00340e10);
             g_1dde818 = 0;
-            FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, *(unsigned char *)&g_1dde7e8, 0, 0);
+            FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
             g_1dde820 = 0x12;
-            return;
         }
         break;
     case 10:
