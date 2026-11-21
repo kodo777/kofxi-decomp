@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.8%: only FUN_0018e400 call args order differs (target lhu a2 before call with lw a1 in delay slot; ours lw a1 then jal with lhu in slot), both branches. Tried temp e, param types, branch swap, uchar flag */
+/* NON-MATCHING best attempt: best 94.8%: only FUN_0018e400 arg order differs (target lhu a2,0xea then jal with lw a1,0xdc in slot; ours the reverse; a0=2 is CSEd with the sb 0x586 store, so a0 cannot fill the slot as it does in matched 0x17dbc0). Retry tried: temp d=dc after temp e (no change, scheduler reorders adjacent loads), d hoisted above the 0x586/0xf2 stores (95.3%, lw lands before the stores instead), comma form (e=ea, call) like 0x13cb60 (94.8%). Untried: volatile on the 0xdc load/struct type for u, different 0x586 store type, register vars */
 #include "symbols.h"
 #include "scene.h"
 
@@ -45,14 +45,12 @@ void FUN_0017e2d0(int a)
                 if (c) {
                     u[0x586] = 2;
                     *(unsigned short *)(u + 0xf2) = 0x106;
-                    e = *(unsigned short *)(u + 0xea);
-                    *(unsigned short *)(u + 0xf2) += FUN_0018e400(2, *(int *)(u + 0xdc), e) & 0xff;
+                    *(unsigned short *)(u + 0xf2) += (e = *(unsigned short *)(u + 0xea), FUN_0018e400(2, *(int *)(u + 0xdc), e)) & 0xff;
                     FUN_0012fe90(*(int *)(u + 0xdc), 0);
                 } else {
                     u[0x586] = 3;
                     *(unsigned short *)(u + 0xf2) = 0x10a;
-                    e = *(unsigned short *)(u + 0xea);
-                    *(unsigned short *)(u + 0xf2) += FUN_0018e400(3, *(int *)(u + 0xdc), e) & 0xff;
+                    *(unsigned short *)(u + 0xf2) += (e = *(unsigned short *)(u + 0xea), FUN_0018e400(3, *(int *)(u + 0xdc), e)) & 0xff;
                 }
                 u[0xf6] = 0xff;
                 t[(((*(unsigned *)(u + 0xdc)) & 0x30) >> 4) + 10] = 1;
