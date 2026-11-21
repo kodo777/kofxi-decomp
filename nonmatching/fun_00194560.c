@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.0%: extra register pressure (s8 + a4-a6 temps, frame 0x190 vs 0x180); sa/sl computed before globals stores, N guard hoisted, N via *(unsigned short*)&g_9bd198; tried struct locals, sa/sl placement, guard form */
+/* NON-MATCHING best attempt: best 93.8%: N as ((unsigned short)g_9bd198) removes the lhu reload after the global stores (pointer-cast view aliased them); no explicit N>0 guard and &rec[sa][sl] inlined in the calls makes the r/sa invariants hoist after the guard like target. Left: (char*)a+0x350 still hoisted into a callee-saved reg (s8, frame 0x190 vs 0x180); target recomputes addiu a1,s3,0x350 per call. Next: different spelling of a+0x350 (struct member / via g_9bd0c0), or permuter */
 #include "symbols.h"
 
 typedef struct Rec {
@@ -55,7 +55,7 @@ extern int FUN_001941f0(void *a, void *b, Rec *c, int d);
 extern int FUN_001944e0(Rec *a, Rec *b, Rec *c);
 extern int FUN_00196ae0(void *a, void *b, int c);
 
-#define N (*(unsigned short *)&g_9bd198)
+#define N ((unsigned short)g_9bd198)
 
 /* FUN_00194560 0x194560, 1008 bytes */
 void FUN_00194560(void)
@@ -75,7 +75,6 @@ void FUN_00194560(void)
     for (i = 0; i < N; i++) {
         Act *a = (Act *)g_9bd1a0[i * 2];
         unsigned char sa, sl;
-        Rec *r;
         sa = (a->idDC & 0xc) >> 2;
         sl = (a->idDC & 0x30) >> 4;
         g_9bd0c8 = (void *)((char *)a + 0x314);
@@ -83,8 +82,6 @@ void FUN_00194560(void)
         g_9bd0e8 = a->b8c;
         g_9bd0d8 = a->f90;
         g_9bd0d0 = a->f94;
-        if (N > 0) {
-        r = &rec[sa][sl];
         for (j = 0; j < N; j++) {
             Act *b = (Act *)g_9bd1a0[j * 2];
             unsigned char sb = (b->idDC & 0xc) >> 2;
@@ -96,14 +93,13 @@ void FUN_00194560(void)
                 g_9bd150 = b->f94;
                 if (b->b39f & b->b39e & 0x10) {
                     if (FUN_00196ae0((char *)b + 0x33c, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
-                        FUN_001941f0(b, a, r, 4);
+                        FUN_001941f0(b, a, &rec[sa][sl], 4);
                 }
                 if (g_9bd148[0x8b] & g_9bd148[0x8a] & 0x20) {
                     if (FUN_00196ae0((char *)b + 0x346, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
-                        FUN_001941f0(b, a, r, 5);
+                        FUN_001941f0(b, a, &rec[sa][sl], 5);
                 }
             }
-        }
         }
     }
     for (i = 0; i < 2; i++) {
