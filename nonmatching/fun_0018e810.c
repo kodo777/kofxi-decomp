@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.6%: structure matches (switch cases 0,1,2, break to shared return 0, if-wrapped early return 1); only s-register allocation differs (target s0=slot s1=off s2=s s3=CharRes* s4=a, ours s2=slot s3=s s0=r), p/slot reuse of s0 in case 0 not reproduced; also 16 bytes short */
+/* NON-MATCHING best attempt: best 94.6%: s-regs differ (target s0=slot/p s1=off s2=s/id s3=r s4=a) and target recomputes lui/addiu g_charRes+0x78; addu s0,v1,s1 in the heap_allocFirstFit64 else-branch, which CW CSEs away for a separate q = (char*)&g_charRes[0].f78+off or a reshaped tree (both 94.6%). q = &g_charRes[s].f78 keeps a recompute (93.6%, s*0x98 redone in full, not via off) and gives s2=s s3=r like the target, but s1/s0 swap (slot s1, off s0, id s1); next try: whole function in g_charRes[s] form with r as &g_charRes[s] only where needed, or s as int; all-g_charRes[s] folds p to r+0x78 (worse) */
 #include "symbols.h"
 #include "charres.h"
 
@@ -23,9 +23,9 @@ int FUN_0018e810(int a)
     int off;
     unsigned char s;
     CharRes *r;
+    int *p;
     unsigned short id;
     int v;
-#define p ((int *)slot)
 
     s = FUN_0018e7a0();
     slot = &g_charSlot[(unsigned short)a];
@@ -39,7 +39,7 @@ int FUN_0018e810(int a)
                 return 0;
             }
             id = a;
-            slot = (unsigned char *)((char *)&g_charRes[0].f78 + off);
+            p = (int *)((char *)&g_charRes[0].f78 + off);
             *p = 0;
             FUN_0032d010(buf, id);
             if (id == 48) {
@@ -58,9 +58,9 @@ int FUN_0018e810(int a)
                     FUN_0032d300(id);
                     ST(r) = 2;
                 } else {
-                    slot = (unsigned char *)((char *)&g_charRes[0].f78 + off);
-                    *p = heap_allocFirstFit64(0x183800);
-                    FUN_00198200(buf, g_9bd430, p);
+                    int *q = &g_charRes[s].f78;
+                    *q = heap_allocFirstFit64(0x183800);
+                    FUN_00198200(buf, g_9bd430, q);
                     ST(r) = ST(r) + 1;
                 }
             }
