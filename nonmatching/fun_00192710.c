@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.7%: regs/decl order fixed (flags|=2, p/side/s/flags decl order, strided B7/B8/B9 views); remaining: loop over vec wants v1=tbl ptr, a0=s6 ptr, short sign-extend dsll32/dsra32 on vec[i].a, a1 counter; pointer-walk loop with local short gave 91.8% (worse); init 'move s3,zero' scheduled inside copy loop */
+/* NON-MATCHING best attempt: best 97.5%: switch cases in source order 0,1,0x10,0x11,0x12,0x20,0x21,0x30,0x31 plus explicit empty case 0x40/0x50 breaks (CW compares in reverse source order; 94.5->97.5), side branches written if (side != 0) {..} else {..} (92.7->94.5); remaining: vec loop regs (target v1=tbl ptr, a0=s6 ptr, a1 counter, dsll32/dsra32 re-sign-extend of vec[i].a before >=2, n-1 duplicated into both if/else arms), slti at vs v1 for B7>=100 (100<=B7 flip did not help), move s3,zero scheduled inside copy loop */
 #include "symbols.h"
 
 extern void FUN_001924d0(unsigned char *p);
@@ -31,11 +31,11 @@ void FUN_00192710(Task192710 *t)
     s = &g_sides[side];
 
     if (B7 == 2 && B8 == 1) {
-        if (B7 >= 100) B7 = 99;
+        if (100 <= B7) B7 = 99;
         B9 = B7;
         p[1] = 0;
     } else if (B7 >= 3 && B7 != B8) {
-        if (B7 >= 100) B7 = 99;
+        if (100 <= B7) B7 = 99;
         B9 = B7;
         if (p[1] != 0 && p[1] != 1) {
             p[1] = 16;
@@ -54,9 +54,10 @@ void FUN_00192710(Task192710 *t)
         int i;
         int *e = tbl;
         for (i = 0; i < 11; i++, e += 3) {
-            if (s->vec[i].a != 0) {
+            short a = s->vec[i].a;
+            if (a != 0) {
                 sum += e[0];
-                if (s->vec[i].a >= 2) {
+                if (a >= 2) {
                     int n;
                     if (s->vec[i].c != 0) n = s->vec[i].b + e[2];
                     else n = s->vec[i].b;
@@ -72,16 +73,13 @@ void FUN_00192710(Task192710 *t)
     }
 
     switch (p[1]) {
-    case 0x12:
-        FUN_001924d0(p);
-        break;
     case 0:
-        if (side == 0) {
-            FUN_00323890(0x19, 1, 2);
-            p[2] = 0x19;
-        } else {
+        if (side != 0) {
             FUN_00323890(0x20, 1, 2);
             p[2] = 0x20;
+        } else {
+            FUN_00323890(0x19, 1, 2);
+            p[2] = 0x19;
         }
         p[1] = 1;
     case 1:
@@ -89,29 +87,32 @@ void FUN_00192710(Task192710 *t)
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x10;
         break;
     case 0x10:
-        if (side == 0) {
-            FUN_00323890(0x23, 1, 2);
-            FUN_00323890(0x18, 1, 2);
-            if (flags & 2) FUN_00323890(0x1b, 1, 2);
-            p[2] = 0x18;
-        } else {
+        if (side != 0) {
             FUN_00323890(0x24, 1, 2);
             FUN_00323890(0x1f, 1, 2);
             if (flags & 2) FUN_00323890(0x22, 1, 2);
             p[2] = 0x1f;
+        } else {
+            FUN_00323890(0x23, 1, 2);
+            FUN_00323890(0x18, 1, 2);
+            if (flags & 2) FUN_00323890(0x1b, 1, 2);
+            p[2] = 0x18;
         }
         p[1] = 0x11;
     case 0x11:
         FUN_001924d0(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x12;
         break;
+    case 0x12:
+        FUN_001924d0(p);
+        break;
     case 0x20:
-        if (side == 0) {
-            FUN_00323890(0x1a, 1, 2);
-            p[2] = 0x1a;
-        } else {
+        if (side != 0) {
             FUN_00323890(0x21, 1, 2);
             p[2] = 0x21;
+        } else {
+            FUN_00323890(0x1a, 1, 2);
+            p[2] = 0x1a;
         }
         p[1] = 0x21;
     case 0x21:
@@ -120,34 +121,38 @@ void FUN_00192710(Task192710 *t)
         break;
     case 0x30:
         if (B9 >= 30) {
-            if (side == 0) {
-                FUN_00323890(0x16, 1, 2);
-                p[2] = 0x16;
-            } else {
+            if (side != 0) {
                 FUN_00323890(0x1d, 1, 2);
                 p[2] = 0x1d;
+            } else {
+                FUN_00323890(0x16, 1, 2);
+                p[2] = 0x16;
             }
         } else if (B9 >= 20) {
-            if (side == 0) {
-                FUN_00323890(0x15, 1, 2);
-                p[2] = 0x15;
-            } else {
+            if (side != 0) {
                 FUN_00323890(0x1c, 1, 2);
                 p[2] = 0x1c;
+            } else {
+                FUN_00323890(0x15, 1, 2);
+                p[2] = 0x15;
             }
         } else if (B9 >= 10) {
-            if (side == 0) {
-                FUN_00323890(0x17, 1, 2);
-                p[2] = 0x17;
-            } else {
+            if (side != 0) {
                 FUN_00323890(0x1e, 1, 2);
                 p[2] = 0x1e;
+            } else {
+                FUN_00323890(0x17, 1, 2);
+                p[2] = 0x17;
             }
         }
         p[1] = 0x31;
     case 0x31:
         FUN_001924d0(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x40;
+        break;
+    case 0x40:
+        break;
+    case 0x50:
         break;
     }
     B8 = B7;
