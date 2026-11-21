@@ -1,22 +1,23 @@
-/* NON-MATCHING best attempt: best 94.4%: only the scheduling of the 4 global loads for FUN_0015eaa0 args differs (target order 9b4154,9b4172,9b4171,9b4175; ours 4172,4175,4171,4154); tried temps, if/else join var g=q->g, int a & 0xFFFF */
+/* NON-MATCHING best attempt: best 99.4%: real proto short FUN_0015eaa0(uint,uchar,uchar,int) + if/else join g=q->g + direct args with extern volatile on g_9b4154 and g_9b4172 fixed order of first two loads (94.4->99.4); left: last pair, target lui 4175,lui 4171,lbu 4171(a3),lbu 4175(a2 in delay slot), ours lui/lbu 4171 and 4175 swapped; volatile 4171 too: no change. Untried: volatile 4175 only/others subsets, temps for last two */
 #include "symbols.h"
 
 typedef struct { char pad[0x10]; short *data; } TaskRec;
 extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0019adf0(void);
-extern int FUN_0015eaa0(int a, int b, int c, int d);
+extern short FUN_0015eaa0(unsigned int side, unsigned char key, unsigned char dir, int flag);
 extern float FUN_003234f0(unsigned short a, unsigned short b);
 extern void FUN_0019c4d0(float f);
 extern char s_4043b0[];
-extern int g_9b4154;
-extern unsigned char g_9b4171, g_9b4172, g_9b4175;
+extern volatile unsigned int g_9b4154;
+extern volatile unsigned char g_9b4172, g_9b4171;
+extern unsigned char g_9b4175;
 
 typedef struct { char pad[0xD4]; unsigned short f; char pad2[4]; unsigned short g; char pad3[2]; unsigned short i; } Arg;
 
 /* FUN_00328b70 0x328B70, 224 bytes */
 int FUN_00328b70(unsigned short *p, Arg *q)
 {
-    int a = p[0];
+    unsigned short a = p[0];
     short b = ((short *)p)[1];
     short c = ((short *)p)[2];
     short *d;
@@ -25,14 +26,10 @@ int FUN_00328b70(unsigned short *p, Arg *q)
     d = task_create(FUN_0019adf0, s_4043b0, 59, 1596, 0)->data;
     d[0] = b;
     d[1] = c;
-    if ((a & 0xFFFF) != 0) {
+    if (a != 0) {
         g = q->g;
     } else {
-        int x0 = g_9b4154;
-        int x1 = g_9b4172;
-        int x3 = g_9b4171;
-        int x2 = g_9b4175;
-        d[0x13] = FUN_0015eaa0(x0, x1, x2, x3);
+        d[0x13] = FUN_0015eaa0(g_9b4154, g_9b4172, g_9b4175, g_9b4171);
         g = q->g;
     }
     FUN_0019c4d0(FUN_003234f0(g, q->i));
