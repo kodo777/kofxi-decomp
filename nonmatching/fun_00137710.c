@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.3%: target keeps redundant andi 0xffff on pad/pad2 (s3/s2 int, masked after call and again at use) and the g_4159a0 store tail differs; ushort/int vars with & 0xFFFF all get masks folded (44 bytes short). Tried int/ushort, callee int/ushort, chained b01 store, decl order. */
+/* NON-MATCHING best attempt: best 99.4%: explicit return; after the 0x1F00 block, after the g_4159a0 store in the pick body, and after the b50 if/else (94.3->98.9%, gives the unthreaded b end;nop jumps); declaring p/s after pad2/pad (assigned in statements) fixed p=s1 (99.4%). Left: pad/pad2 in s2/s3 swapped (next: swap pad/pad2 decl order), and tbl[p->sel][(int)(2.0f*rand)] addu operand/reg order (v0/v1). */
 #include "symbols.h"
 
 typedef struct Pick {
@@ -24,11 +24,14 @@ extern int FUN_00351300(void);
 void FUN_00137710(PickTask *task)
 {
     int tbl[3][2] = { { 1, 2 }, { 0, 2 }, { 0, 1 } };
-    Pick *p = task->pick;
-    Side *s = &g_sides[p->side];
     unsigned short pad2;
     unsigned short pad;
+    Pick *p;
+    Side *s;
     int t;
+
+    p = task->pick;
+    s = &g_sides[p->side];
 
     if (p->lock >= 0) {
         if (s->b0a == 1) {
@@ -57,6 +60,7 @@ void FUN_00137710(PickTask *task)
                     FUN_0014e3f0(0x138, 0);
                     if (pad2 & 0xFFFF & 0x2000)
                         s->b02 = 1;
+                    return;
                 } else {
                     if (t & 1) {
                         p->sel--;
@@ -73,6 +77,7 @@ void FUN_00137710(PickTask *task)
                     if (p->sel >= g_sides[p->side].b05)
                         p->sel = 0;
                     g_4159a0[p->side] = p->sel;
+                    return;
                 }
             } else if (g_gameMode == 0xD) {
                 if (p->lock != 1 && FUN_00351290() != 0) {
@@ -83,6 +88,7 @@ void FUN_00137710(PickTask *task)
                 p->lock = 1;
                 g_4159a0[p->side] = p->sel = s->b01;
             }
+            return;
         } else if (g_gameMode == 0xD) {
             if (p->lock != 1 && FUN_00351300() != 0) {
                 p->lock = 1;
