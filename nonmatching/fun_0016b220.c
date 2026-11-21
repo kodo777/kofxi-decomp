@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.7%: only scheduling/regalloc differs; target keeps q=p+0x314 in s2 (addiu in jal delay slot) and o1/o2 in s1/s0, ours folds q into 0x39f(s4) and gets o1/o2 in s2/s1; tried q as char* /struct Q*, sv as int, prototype types (e020 a=u16,b=int; e180 returns u8) */
+/* NON-MATCHING best attempt: best 92.7%: retry tried 'register Q *q' declared before o1/o2 (no change, 92.7%), q->f=0x3f as 6-bit bitfield (90.0%, CW emits and/or), real struct P with Q sub at 0x314 and q=&ps->sub (much worse, CW hoists field addresses into regs, uses s0-s8); q=p+0x314 still folds into 0x39f(s4); untried: int off local, q passed to an inline helper */
 #include "symbols.h"
 
 extern char *FUN_00189fe0(int a);
