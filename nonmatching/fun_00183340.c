@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best ~93%: frame, outer switch (7-entry jtbl) and callee/s2 usage match; inner switch on t=(r&0xf0) differs: target keeps 'b end; nop' and separate 'li 1; b' block for t==0x10, ours fills delay slot with move v0,zero and orders blocks differently. Tried if-chain, switch ascending/descending case order, grouped cases. */
+/* NON-MATCHING best attempt: best 96.1%: one combined if (!(f&0x800) && (!(f&0x400) || b494&0x200) && a490&1 && !(b48c&0x6000)) { switch } return 0; fixed prologue/early-exit branches (87.6->96.1). Inner case order 0x30..0x70/0x20/0x10/0 now lays out like target. Only case 0x10 left: target 'li v0,1; b end; nop' block; plain 'return 1' fills beq delay with li (beql), 'if (d<=0xffff) return 1' (saved) emits a real compare. Next: try a result var/goto for 0x10, or 'return 1' with a different statement shape. */
 #include "symbols.h"
 
 extern float math_fabsf(float);
@@ -14,20 +14,8 @@ int FUN_00183340(char *a, char *b)
     unsigned char s;
     int f = *(int *)(a + 0x49c);
 
-    if (f & 0x800) {
-        return 0;
-    }
-    if (f & 0x400) {
-        if (!(*(int *)(b + 0x494) & 0x200)) {
-            return 0;
-        }
-    }
-    if (!(*(int *)(a + 0x490) & 1)) {
-        return 0;
-    }
-    if (*(int *)(b + 0x48c) & 0x6000) {
-        return 0;
-    }
+    if (!(f & 0x800) && (!(f & 0x400) || (*(int *)(b + 0x494) & 0x200)) &&
+        (*(int *)(a + 0x490) & 1) && !(*(int *)(b + 0x48c) & 0x6000)) {
     d = math_fabsf(*(short *)a - *(short *)b);
     s = FUN_0013e6a0(*(unsigned char *)(a + 0x204));
     k = FUN_00164b90(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7), *(unsigned short *)(a + 0xec));
@@ -46,7 +34,8 @@ int FUN_00183340(char *a, char *b)
             if (d < 394) return 1;
             break;
         case 0x10:
-            return 1;
+            if (d <= 0xffff) return 1;
+            break;
         case 0:
             return 1;
         }
@@ -67,6 +56,7 @@ int FUN_00183340(char *a, char *b)
         return 1;
     case 6:
         break;
+    }
     }
     return 0;
 }
