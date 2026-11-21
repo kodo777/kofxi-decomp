@@ -26,11 +26,10 @@ int FUN_0031f9f0(void)
         d = (g_stage.h - 480) - ((672 - minY) / 4) - (*(short *)&g_cam.scrollY);
         if (d > 16) {
             return 16;
+        } else if (d < -16) {
+            d = -16;
         }
-        if (!(d < -16)) {
-            return d;
-        }
-        return -16;
+        return d;
     }
     d = 672 - (*(short *)&g_cam.scrollY);
     if (d > 16) {
