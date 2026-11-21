@@ -1969,7 +1969,7 @@ segments:
       - [0x1FF150, c, fun_002ff050]   # game
       - [0x1FF2B0, c, fun_002ff1b0]   # game
       - [0x1FF2F0, c, fun_002ff1f0]   # game
-      - [0x1FF330, asm, game_2ff230]   # game
+      - [0x1FF330, c, fun_002ff230]   # game
       - [0x1FF4D0, c, fun_002ff3d0]   # game
       - [0x1FF570, asm, game_2ff470]   # game
       - [0x1FF740, c, fun_002ff640]   # game
