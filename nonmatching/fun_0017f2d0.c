@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.4%: i init not hoisted to top (s5 move placed after blez), a0 lw ordering in loop head, t1 temp regs (a5 vs t1) in 2nd loop, 3rd loop a0/a1 swap and g_9b4080 base ordering, fade chain bnezl vs beqzl order. Tried decl order permutations, Ob struct, field-wise copy, switch vs if chain, unsigned short f in Ent9bb860 (kept) */
+/* NON-MATCHING best attempt: best 98.8%: switch (col) with cases written 2,1,0 fixed the fade chain (94.3->98.8); separate loop var k + stores g_9b4060=0 then g_9bb858=n fixed final store order. Remaining: loop-head lw order (target a,d,b; ours a,b,d regardless of local d placement), 2nd loop t1/t0 vs a5/a4, 3rd loop i/ptr in a0/a1 swapped (pointer-walk form tried: worse 98.1) */
 #include "symbols.h"
 
 extern float math_fabsf(float x);
@@ -41,17 +41,19 @@ void FUN_0017f2d0(void)
     Ob *last = 0;
     unsigned char n = 0;
     Ent9bb860 *e;
+    int k;
 
     if (g_9bb858 > 0) {
-        i = 0;
         e = g_9bb860;
         do {
+            int d;
+            d = e->d;
             a = (Ob *)e->a;
             b = (Ob *)e->b;
-            if (a == 0 || b == 0 || !(e->d & 0x300) || a == last)
+            if (a == 0 || b == 0 || !(d & 0x300) || a == last)
                 break;
             last = a;
-            if (!(e->d & 0xc00)) {
+            if (!(d & 0xc00)) {
                 unsigned int k = (b->f538 & 0xf0000) >> 16;
                 if (k == 4) {
                     float x = math_fabsf(a->d50);
@@ -119,21 +121,26 @@ void FUN_0017f2d0(void)
             o->y = F(t, 2, short) - o->s5ee;
         }
     }
-    for (i = 0; i < 4; i++) {
-        if (g_9b4070[i] > 0) {
-            col = g_9b4080[i * 0x24];
+    for (k = 0; k < 4; k++) {
+        if (g_9b4070[k] > 0) {
+            col = g_9b4080[k * 0x24];
             found = 1;
             break;
         }
     }
     if (found) {
-        if (col == 0)
-            gfx_setFadeColors(0xff000000, 0xff000000, 0xff000000);
-        else if (col == 1)
-            gfx_setFadeColors(-1, -1, -1);
-        else if (col == 2)
+        switch (col) {
+        case 2:
             gfx_setFadeColors(0xffff0000, 0xffff0000, 0xffff0000);
+            break;
+        case 1:
+            gfx_setFadeColors(-1, -1, -1);
+            break;
+        case 0:
+            gfx_setFadeColors(0xff000000, 0xff000000, 0xff000000);
+            break;
+        }
     }
-    g_9bb858 = n;
     g_9b4060 = 0;
+    g_9bb858 = n;
 }
