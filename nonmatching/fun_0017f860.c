@@ -1,11 +1,15 @@
-/* NON-MATCHING best attempt: best 95.8%: search loop compares emit bne mem,reg operand order reversed vs target; store branch address setup order (lui/addu of g_9bb864/868) differs. Tried int/ptr compares, pointer walk loop, store reorder, ternary for b (helped), n=g_9bb858 local (helped) */
+/* NON-MATCHING best attempt: best 96.0%: search compares fixed by casting the loaded field instead of the param ((Owner *)g_9bb860[i].b == o; swapping == operands or continue-chains did nothing). Remaining: new-entry store block, ours stores o (g_9bb864) before a (g_9bb860) and hoists lui/addiu g_9bb868 two slots early, whatever the source order; tried store reorder, pointer-typed members for 864/868, (ObjDC **) view of g_9bb860[i].a. Untried: separate 860 store via temp pointer, i as unsigned char, computing &g_9bb860[i] once */
 #include "symbols.h"
 
 typedef struct { char pad[0xdc]; int flags; } ObjDC;
 typedef struct { char pad[0x518]; ObjDC *p518; ObjDC *p51c; } Owner;
 typedef struct { int w; char pad[20]; } W24;
 typedef struct { unsigned short w; char pad[22]; } H24;
-extern W24 g_9bb864[], g_9bb868[], g_9bb86c[], g_9bb870[];
+typedef struct { Owner *w; char pad[20]; } O24;
+typedef struct { ObjDC *w; char pad[20]; } P24;
+extern O24 g_9bb864[];
+extern P24 g_9bb868[];
+extern W24 g_9bb86c[], g_9bb870[];
 extern H24 g_9bb874[];
 extern ObjDC *FUN_00189fe0(int);
 extern int FUN_0017f730(ObjDC *);
@@ -34,16 +38,16 @@ void FUN_0017f860(Owner *o, unsigned short flag)
         b = o->p51c ? o->p51c : 0;
         n = g_9bb858;
         for (i = 0; i < n; i++) {
-            if (g_9bb860[i].b == (int)o && g_9bb860[i].a == (int)a && g_9bb860[i].c == (int)b) {
+            if ((Owner *)g_9bb860[i].b == o && (ObjDC *)g_9bb860[i].a == a && (ObjDC *)g_9bb860[i].c == b) {
                 found = i;
                 break;
             }
         }
         if (found == -1) {
             i = n & 0xff;
-            g_9bb860[i].a = (int)a;
-            g_9bb864[i].w = (int)o;
-            g_9bb868[i].w = (int)b;
+            *(ObjDC **)&g_9bb860[i].a = a;
+            g_9bb864[i].w = o;
+            g_9bb868[i].w = b;
             if (a)
                 g_9bb86c[i].w = a->flags;
             if (b)
