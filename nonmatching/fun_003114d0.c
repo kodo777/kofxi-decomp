@@ -1,16 +1,24 @@
-/* NON-MATCHING best attempt: best 94.2%: pass-4 retry: with one g_sides symbol CW shares one lui for the two index bytes (b28 of sides 1 and 0), the target has one lui per byte and loads both before the bases. Tried index temps first (u8/int), member[i].s08, (&g_sides[1].b28)[0], char-base forms: no change | earlier: flags loop fixed (o/m computed before j<b05 check, flags[i][j] stored then re-read), cnt/win decl swapped, pos compare as pos[0]>pos[1]. Left: side lookups (target lbu g_9bddc0 first but computes g_9bdca4 addr first; tried x-first, y-first, S32 array form - none interleave), tie-break win compare (target bnel+sltu delay; 'if (win0!=win1) return win0!=0' gave beql, worse) */
+/* NON-MATCHING best attempt: best 95.0%: tie-break as static inline tieBreak(win) (94.2->95.0): li 2 now in b delay slot and the 3rd copy matches; copies 1/2 still branch to an inline-exit 'b end' instead of the epilogue (try a return-free form or making the cnt branches tail into it). Ternaries (!= ? : / == ? :) no gain or worse. Side lookups unchanged: static inline sideHp(s) member form still shares one lui for b28 of sides 1/0 (target one lui per byte, both lbu before the bases) */
 #include "symbols.h"
 
 extern short g_9bd9b8;
 extern unsigned char g_9bdaa0;
 
-#define TIE() \
-    if (g_9bd9b8 == 0) { \
-        if (win[0] == win[1]) return 2; \
-        return win[0] != 0; \
-    } \
-    if (g_9bd9b8 > 0) return 0; \
-    return g_9bd9b8 < 0 ? 1 : 2
+static inline int tieBreak(unsigned char *win)
+{
+    if (g_9bd9b8 == 0) {
+        if (win[0] == win[1]) return 2;
+        return win[0] != 0;
+    }
+    if (g_9bd9b8 > 0) return 0;
+    return g_9bd9b8 < 0 ? 1 : 2;
+}
+#define TIE() return tieBreak(win)
+
+static inline short sideHp(int s)
+{
+    return g_sides[s].member[g_sides[s].b28].s08;
+}
 
 /* FUN_003114d0 0x3114D0, 1392 bytes */
 int FUN_003114d0(void)
@@ -49,16 +57,16 @@ int FUN_003114d0(void)
             if (pos[1] > pos[0]) return 1;
             return 2;
         } else {
-            short y = *(short *)((char *)&g_sides[1].member[0].s08 + (g_sides[1].b28 << 5));
-            short x = *(short *)((char *)&g_sides[0].member[0].s08 + (g_sides[0].b28 << 5));
+            short y = sideHp(1);
+            short x = sideHp(0);
             if (x > y) return 0;
             if (y > x) return 1;
             return 2;
         }
     }
     if (g_settings.playStyle != 0) {
-        int y = *(short *)((char *)&g_sides[1].member[0].s08 + (g_sides[1].b28 << 5));
-        short x = *(short *)((char *)&g_sides[0].member[0].s08 + (g_sides[0].b28 << 5));
+        int y = sideHp(1);
+        short x = sideHp(0);
         if (x < 0 && (short)y < 0) return 2;
         if (x < 0) return 1;
         if ((short)y < 0) return 0;
