@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4%: pass-4 retry: '#pragma opt_unroll_loops off' keeps the 2-byte clear loop (bnez, unsigned n) and a single best.b load with 'if (c == bb) return hi.idx; return best.a;' fixes the tail; left: loop regs (target p=v1 n=v0 with li 2 after the loads; ours p=a4 n=a3 li first) and the pragma adds one nop (after 'sh a1,14(sp)' in the main loop), 8 bytes long. Pragma only on an inline helper does not stop the unroll; opt_unroll_count 1 does nothing */
+/* NON-MATCHING best attempt: best 94.4%: pass-5 parked retry (3 attempts, no change): moving the clear loop before/after the best.a/best.b loads, an inline clr(p,unsigned n) helper under file-wide opt_unroll_loops off, and a memset-style clr(volatile void *, sizeof hi) with an internal pointer copy all give identical code (ours p/n in a3/a4 + li 2 first, target v1/v0 + li 2 after the loads; target avoids $8-$11 entirely: slot base t0, idx t1, ours a4/a5; plus one extra nop). Untried: removing volatile from best/hi with another unroll stopper, extra params, permuter on reg alloc */
 #include "symbols.h"
 #include "slot.h"
 
@@ -15,8 +15,10 @@ typedef struct Best {
 extern short g_35e3b8; /* 0x35E3B8 */
 extern short g_35e3ba; /* 0x35E3BA */
 
-static inline void clr(volatile unsigned char *p, int n)
+#pragma opt_unroll_loops off
+static inline void clr(volatile void *dst, unsigned int n)
 {
+    volatile unsigned char *p = (volatile unsigned char *)dst;
     if (p != 0) {
         do {
             *p = 0;
@@ -36,17 +38,7 @@ unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
 
     best.a = g_35e3b8;
     best.b = g_35e3ba;
-    {
-        volatile unsigned char *p = &hi.idx;
-        unsigned int n = 2;
-        if (p != 0) {
-            do {
-                *p = 0;
-                n--;
-                p++;
-            } while (n != 0);
-        }
-    }
+    clr(&hi, sizeof(hi));
     if (a > b) {
         return 0xff;
     }
