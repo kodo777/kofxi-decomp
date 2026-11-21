@@ -9,11 +9,11 @@ extern void FUN_0010cee0(int, void *);
 void FUN_00307630(void)
 {
     int *p;
-    unsigned short n;
-    *(volatile __int128 *)&g_700000c0 = 0;
-    n = g_1d11db0;
-    *(volatile int *)&g_700000c0 = n * 12 + 0x10000000;
-    p = (int *)(n * 192 + (int)g_700000d0);
+    int off;
+    g_700000c0 = 0;
+    off = g_1d11db0 * 12;
+    *(int *)&g_700000c0 = off + 0x10000000;
+    p = (int *)(g_700000d0 + off * 16);
     *(__int128 *)p = 0;
     *p = 0x70000000;
     FUN_0010cee0(0, p);
