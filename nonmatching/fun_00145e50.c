@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.0%: target does lbu then lh x(a0), lh y(v1) up front and keeps x in a0 (sign-extended in-branch); ours hoists both lh before lbu (v1/a1) and extends x late (extra dsll32 in delay slot). Tried: local order (fl first/last), p as short* /char*, separate a/b temps, float temps, += */
+/* NON-MATCHING best attempt: best 94.8%: int x,y = *(short*) with (short)(x +/- ...) casts fixes size (360 B, was 93.0%); only reg alloc/load order left: target lbu fl->a1 first then lh x->a0, y->v1; ours lh x->v1, y->a1 then lbu fl->a0. Local order (fl first/last) and no fl local (p[140] twice) give identical code. Try: struct view of p, permuter. */
 #include "symbols.h"
 
 extern char *FUN_00142270(char *obj);
@@ -7,18 +7,17 @@ extern void FUN_00142bb0(char *a, int b);
 /* FUN_00145e50 0x145E50, 368 bytes */
 int FUN_00145e50(int unused, char *obj, int arg)
 {
-    char *p = FUN_00142270(obj);
-    unsigned char fl = p[140];
-    short x = *(short *)p;
-    short y = *(short *)(p + 2);
-    if (fl & 2)
-        x = x + *(short *)(obj + 132) * *(float *)(obj + 144);
+    unsigned char *p = (unsigned char *)FUN_00142270(obj);
+    int x = *(short *)p;
+    int y = *(short *)(p + 2);
+    if (p[140] & 2)
+        x = (short)(x + *(short *)(obj + 132) * *(float *)(obj + 144));
     else
-        x = x - *(short *)(obj + 132) * *(float *)(obj + 144);
-    if (fl & 1)
-        y = y + *(short *)(obj + 134) * *(float *)(obj + 148);
+        x = (short)(x - *(short *)(obj + 132) * *(float *)(obj + 144));
+    if (p[140] & 1)
+        y = (short)(y + *(short *)(obj + 134) * *(float *)(obj + 148));
     else
-        y = y - *(short *)(obj + 134) * *(float *)(obj + 148);
+        y = (short)(y - *(short *)(obj + 134) * *(float *)(obj + 148));
     *(short *)(obj + 136) = x;
     *(short *)(obj + 138) = y;
     FUN_00142bb0(obj, arg);
