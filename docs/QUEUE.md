@@ -2041,7 +2041,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2029 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | matched | src/fun_00156280.c |
 | 2030 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | matched | src/fun_0015e9e0.c |
 | 2031 | 0x166d60 | FUN_00166d60 | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | matched | src/fun_00166d60.c |
-| 2032 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | parked | parked after batch 20261107-203500 / batch note: best 92.8%: early-return form (p==0 return0; !(arg1<*p) return0; f&1 return f&2) gave 192 bytes vs 184; branch layout/slt at-vs-v0 and final beqzl differ; tried nested/else/// variants |
+| 2032 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | matched | src/fun_001672c0.c |
 | 2033 | 0x16a310 | FUN_0016a310 | 192 | rest | calls1 | 00173330 | matched | src/fun_0016a310.c |
 | 2034 | 0x16b440 | FUN_0016b440 | 192 | rest | calls4 | 00141b90 00189fe0 0018a010 0018d960 | parked | parked after batch 20261107-203500 / batch note: best 83.2%: target keeps obj+0x314 in s2 (set in first jal delay slot, used for lbu/sb 0x8b after calls); ours folds to 0x39f(s1). Tried plain/uchar ptr, volatile ptr, comma-expr in arg, struct ptr: all folded |
 | 2035 | 0x16bf00 | FUN_0016bf00 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016bf00.c |
