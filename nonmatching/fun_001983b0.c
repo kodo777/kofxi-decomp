@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.1%: jump table + extern len table (0x3de930) work, size identical; remaining diff: prologue (target tests a0 before move s0,a0, ours moves first; tried arg/p copies inside if) and flags/temp register swap (target flags in a2/temp t0; tried c/fl copies, decl order: worse 91.7-91.8%) */
+/* NON-MATCHING best attempt: best 92.1% (retry 3 attempts, all worse): --rodata 0x3de940 0x3de984 gives jtbl. New tries: early returns (if(!arg) return 0; if(!base) return 0) + char *src + for(unsigned char i) -> 90.4% (extra b/v0 epilogue copies, prologue unchanged); static inline lz_unpack(p,dst) helper -> 88.1% (prologue still move s0,a0 before beqz). Literal copy must be lb (char src) while flags/b are lbu; objdiff a4..a7 = t0..t3 so only real reg diff is flags: target keeps zero-extended copy in a2 and shifts it (sll a2,a2; andi t0,a2,0xff), ours shifts t0 */
 #include "symbols.h"
 
 extern unsigned char g_lzLenTbl[];
