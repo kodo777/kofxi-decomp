@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.5%: regs now match (k=s6,o=s7,v=s8 via decl order v after r/r2, int v & 0xff); remaining: switch compare order is 29,30,27,28 in target vs 28,27,29,30 ours, and target sets s8 with daddiu (64-bit li) vs our addiu; long v did not change it. Untried: if/else chain instead of switch, goto-shared tail, unsigned long long v */
+/* NON-MATCHING best attempt: best 99.3%: case order 28,27,30,29 in source fixed the compare chain (chain = reverse source order), unsigned char v gave daddiu, FUN_00164b80(r) fixed the tail beqzl. Only diff left: case 28 target has bnez+nop over the call then v=22 (ours bnezl with v=22 copied in delay slot). Untried: case 28 falling through into case 27 (if(..)call; then case 27: v=22; break;), if/else form in case 28, int k compare */
 #include "symbols.h"
 
 typedef struct S1594c0 {
@@ -31,6 +31,7 @@ extern int FUN_0015ef60(unsigned char, int *);
 extern void FUN_0015c820(O1594c0 *, int, int);
 extern void FUN_0015c600(void);
 extern void FUN_0014e3f0(int, S1594c0 *);
+extern void FUN_00164b80(O1594c0 *);
 extern float FUN_0012f9c0(unsigned int, unsigned char);
 
 /* FUN_001594c0 0x1594C0, 720 bytes */
@@ -38,7 +39,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
 {
     O1594c0 *r;
     O1594c0 *r2 = 0;
-    long v;
+    unsigned char v;
     S1594c0 *s = o->p;
     S1594c0 *t;
     int sx = a->a;
@@ -60,17 +61,17 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
         t->f8c = t->f8c & 0xfd;
         t->f8c = t->f8c | (unsigned char)(s->f8c & 2);
         switch ((unsigned char)k) {
-        case 30:
+        case 28:
             if (!(s->f59c & 4)) FUN_0014e3f0(0x508, s);
-        case 29:
-            v = 23;
+            v = 22;
             break;
         case 27:
             v = 22;
             break;
-        case 28:
+        case 30:
             if (!(s->f59c & 4)) FUN_0014e3f0(0x508, s);
-            v = 22;
+        case 29:
+            v = 23;
             break;
         default:
             break;
@@ -101,7 +102,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
             t->f2 = 0xffff;
             t->f5e0 = 0;
         } else {
-            FUN_00164b80();
+            FUN_00164b80(r);
             r = 0;
         }
     }
