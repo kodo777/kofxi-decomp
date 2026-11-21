@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.4%: loop matches (locals order i,r0,y,p; g_39a1cc via hoisted ushort*); tail differs: target rebuilds &g_39a1d0 (lui/addiu in v0) separately for each of the two calls, ours keeps one pointer in s0 (+8 bytes, extra s-reg) or folds %lo offsets. Tried array, struct, local ptr, two ptrs */
+/* NON-MATCHING best attempt: best 93.4%: tail: target rebuilds &g_39a1d0 (lui/addiu v0, lhu 0/2(v0)) per call. Parked retry tried a static inline helper per call (ushort* param, or a local ptr inside the inline): addresses no longer CSE'd across calls but the offsets fold into %lo (91.4%); a volatile local ptr inside the inline gave 87.8%. Untried: g_39a1cc as Pos[2] array with &arr[1], non-inline macro with an index variable */
 #include "symbols.h"
 #include "menuctx.h"
 
