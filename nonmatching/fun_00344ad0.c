@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.8%: only diff is sw g_1de4300 hoisted before the sum loads instead of in bnez delay slot (g_1de42fc,g_1de4300 volatile; use '> 6' / '> 4' compares to get slti at). Tried temps (92.8%), non-volatile 4300 (94.3%). */
+/* NON-MATCHING best attempt: best 94.8%: only diff is sw g_1de4300 hoisted before the sum loads instead of in bnez delay slot (g_1de42fc,g_1de4300 volatile; use '> 6' / '> 4' compares). Parked retry: only 4300 volatile puts the sw in the delay slot but drops the g_1de42fc reload at its compare (93.9%); local for g_1de42f8 (93.5%); sum into a local before the 4300 store (92.8%). Next idea: array view (&g_1de42f8)[1] for 42fc so the 42f8 store may alias it (non-volatile). */
 #include "symbols.h"
 
 extern int g_1dfbe80;
