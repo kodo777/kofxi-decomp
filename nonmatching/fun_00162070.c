@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.6%: the 2x5-byte copy loop (p+0x27e -> r+22) is fully unrolled by CW but the target keeps a real loop (a2+=5, a1=s0+a2); for/do-while/nested/B5 struct copy forms all tried. Also dead-store ordering in the idx clear loops (addu a1,a1,s1 operand order, ~1 insn). task_create has a 5th arg (a0). Case switches written ascending match. */
+/* NON-MATCHING best attempt: best 99.6%: copy loop SOLVED as nested 'for (i=0;i<10;i+=5) for (k=0;k<5;k++) r[22+i+k]=p[0x27e+i+k];' (95.6->99.0); '(unsigned char)(...)' casts on the 0x39e/0x3a1 ORs give the extra andi 0xff; flg&2 loop needs 'for (i=0, c=p, d=q; ...)' (move order). Left: (1) e=&s->e[s->idx] gives addu a1,s1,a1 vs target a1,a1,s1 (idx+s->e same; direct s->e[s->idx] indexing reloads idx, worse); (2) before FUN_00305090 target loads lhu a1,0xea(s2) before lw a0,0xdc(s2), ours the reverse (try a temp for an arg, or other arg order levers). #pragma opt_unroll_loops off breaks the 8x-unrolled 74-entry loop (72%). */
 #include "symbols.h"
 
 typedef struct HEnt {
@@ -67,7 +67,7 @@ void FUN_00162070(char *a0)
         s->e[i].y += g_9b4508;
     }
     if (!(*(unsigned *)(p + 0x270) & 0x3000)) {
-        HEnt *e = &s->e[s->idx];
+        HEnt *e = s->idx + s->e;
         v = s->idx + 1;
         e->x = *(short *)p;
         e->y = *(short *)(p + 2);
@@ -107,15 +107,10 @@ void FUN_00162070(char *a0)
             FUN_00189cd0((*(unsigned *)(p + 0xdc) & 0x3f) | 0x100000, *(unsigned short *)(p + 0xea), q);
             r = q + 0x268;
             FUN_0015ed70(r);
-            i = 0;
-            do {
-                r[i + 22] = p[i + 0x27e];
-                r[i + 23] = p[i + 0x27f];
-                r[i + 24] = p[i + 0x280];
-                r[i + 25] = p[i + 0x281];
-                r[i + 26] = p[i + 0x282];
-                i += 5;
-            } while (i < 10);
+            for (i = 0; i < 10; i += 5) {
+                for (k = 0; k < 5; k++)
+                    r[22 + i + k] = p[0x27e + i + k];
+            }
             *(float *)(q + 0x90) = *(float *)(p + 0x90);
             *(float *)(q + 0x94) = *(float *)(p + 0x94);
             *(unsigned char *)(q + 0x8c) = *(unsigned char *)(p + 0x8c);
@@ -148,9 +143,9 @@ void FUN_00162070(char *a0)
             }
             FUN_00193ea0(q);
             if (s->flg & 2) {
-                unsigned char *d = q;
-                unsigned char *c = p;
-                for (i = 0; i < 4; i++) {
+                unsigned char *c;
+                unsigned char *d;
+                for (i = 0, c = p, d = q; i < 4; i++) {
                     d[0x318] = c[0x318];
                     d[0x319] = c[0x319];
                     d[0x31a] = c[0x31a];
@@ -163,9 +158,9 @@ void FUN_00162070(char *a0)
                     d += 10;
                 }
                 q[0x39e] = r[0x1d] & 0x3f;
-                q[0x39e] = q[0x39e] | (r[0x1b] & 0xc0);
+                q[0x39e] = q[0x39e] | (unsigned char)(r[0x1b] & 0xc0);
                 q[0x3a1] = (r[0x1b] >> 6) & 3;
-                q[0x3a1] = q[0x3a1] | ((r[0x1e] >> 4) & 0xc);
+                q[0x3a1] = q[0x3a1] | (unsigned char)((r[0x1e] >> 4) & 0xc);
                 q[0x3a0] = r[0x18];
                 q[0x3a2] = r[0x1b] & 0xf;
                 *(unsigned short *)(q + 0x3a4) |= 8;
