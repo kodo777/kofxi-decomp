@@ -1,8 +1,8 @@
-/* NON-MATCHING best attempt: best 93.4%: structure matches, but a1 vs a3 register for the switch-case local i (target keeps li a1,1 in dispatcher; ours uses v1), tail g_1dde808 temp a3 vs a1, store scheduling in case 3; tried local i (block/function scope), int-typed args instead of short, store reorder, unsigned char state local, switch+jump table rodata 0x404910-0x404930 */
+/* NON-MATCHING best attempt: best 97.6%: dispatcher li a1,1 was reused as arg 1 of FUN_00330010 in case 6 (source passes 1, not 0) -> fixed a1/a3 regs (93.4->97.6); switch on globals directly like sibling 0x3342D0. Left: case 3 only, table base/index regs a1/a2 vs target a2/a3 and sb g_1dde818/sw g_1dde800 scheduled one slot earlier; order 818,800,820 is worse. jtbl rodata 0x404910-0x404930 */
 #include "symbols.h"
 
-extern void FUN_0032ff70(int a0, int a1, char a2, int a3, int a4, int a5);
-extern void FUN_00330010(int a0, int a1, char a2, int a3, int a4, int a5);
+extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_00335250();
 extern void FUN_00335420();
 extern void FUN_00331760();
@@ -14,9 +14,7 @@ extern void FUN_0032fcd0(void);
 /* FUN_00334f60 0x334F60, 752 bytes */
 void FUN_00334f60(void)
 {
-    int i;
-    unsigned char st = g_1dde818;
-    switch (st) {
+    switch (g_1dde818) {
     case 0:
         FUN_0032fcd0();
         g_1dde808 = g_1dde800;
@@ -24,21 +22,20 @@ void FUN_00334f60(void)
         break;
     case 1:
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 7) {
-            i = g_1dde7c8;
-            switch (i) {
+            switch (g_1dde7c8) {
             case 0:
-                g_1dde7c8 = i + 1;
+                g_1dde7c8++;
                 break;
             case 1:
             case 2:
             case 3:
             case 4:
             case 5:
-                FUN_0032ff70((int)FUN_00335250, 0, i, -288, i * 32 + 192, 32);
+                FUN_0032ff70(FUN_00335250, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
                 g_1dde7c8++;
                 break;
             case 6:
-                FUN_00330010((int)FUN_00335250, 0, 6, 640, 400, 480);
+                FUN_00330010(FUN_00335250, 1, 6, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -48,7 +45,7 @@ void FUN_00334f60(void)
         g_1dde7d0++;
         break;
     case 2:
-        g_1dde808 = (char)FUN_00336520((char)g_1dde808, 6);
+        g_1dde808 = (signed char)FUN_00336520((signed char)g_1dde808, 6);
         if (FUN_00336af0(0x2000, 3)) {
             g_1dde818 = 3;
             if (g_1dde808 == 5)
