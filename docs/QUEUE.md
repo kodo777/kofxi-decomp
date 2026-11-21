@@ -2455,7 +2455,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2443 | 0x167f60 | FUN_00167f60 | 336 | rest | calls2 | 00167e00 001899b0 | matched | src/fun_00167f60.c |
 | 2444 | 0x1692f0 | FUN_001692f0 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_001692f0.c |
 | 2445 | 0x169440 | FUN_00169440 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169440.c |
-| 2446 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | parked | parked after batch 20261110-052500 / batch note: best 92.1%: regalloc swap (target self=s1, v(u16)=s0; ours self=s0, v=s1 when v is unsigned short; int v gets regs right but loses the u16 masks/idx andi a0). Tried int/u16/uint v, u8-returning 168d30, u16-returning 1684e0 |
+| 2446 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169590.c |
 | 2447 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169850.c |
 | 2448 | 0x173650 | FUN_00173650 | 336 | rest | calls1 | 001717c0 | matched | src/fun_00173650.c |
 | 2449 | 0x184da0 | FUN_00184da0 | 336 | rest | calls2 | 0018ade0 side_setH12 | parked | parked after batch 20261110-052500 / batch note: best ~90%: regs s0/s1/s2 match with ushort v declared before p; remaining: temp for (v&0xffff) test is a0 vs target v1, and ori-chain andi 0xffff placement; int v variant over-optimises |
