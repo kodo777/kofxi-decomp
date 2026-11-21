@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 92.1%: only final block (g_415d80/g_415d48/g_415d50 stores) differs in register allocation/scheduling (a0/a1/v1 swaps); id=param reuse, int n, (int)(long long)n sum, (unsigned int)old store matched rest. tried long long n, k temp, (long long)n add */
 #include "symbols.h"
 
 extern int g_415d08;
@@ -42,11 +41,9 @@ int FUN_0014b550(unsigned short a, int b, int c)
     n = g_415d00 << 11;
     FUN_001284a8(s_3dce38);
     {
-        int old = g_415d48;
-        int k = b & 0xff;
-        g_415d80[k] = a;
-        g_415d48 = old + (int)(long long)n;
-        g_415d50[k] = (unsigned int)old;
+        g_415d80[(unsigned char)b] = a;
+        g_415d50[(unsigned char)b] = (unsigned int)g_415d48;
+        g_415d48 += (int)(long long)n;
     }
     return 1;
 }
