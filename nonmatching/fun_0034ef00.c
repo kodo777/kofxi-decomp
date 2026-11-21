@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.9%: volatile cast on g_1dfbe90 helped; remaining diffs: li a0,3 arg ordering for 1a3420 call, a1=0 zero-reg reuse in packed word expr (0x10c word), t0/t1 vs a4/a5 regalloc in the 0x34f1f0 branch, g_9e9500 clamp uses a0 not v1 */
+/* NON-MATCHING best attempt: best 94.8% (was 91.9%), same size now: explicit return; in each else arm of the 0x2000 block (f560/f5a0 arms) plus a lone return; after the a==0/a!=0 chain gave all the target's dead branch-likely copies and the unthreaded b at 0x34f2f8 (91.9 -> 94.8); for(;;) wrapper did nothing. Remaining: a==1 arm should NOT return (falls to the lone return at 0x34f2f8; verified b 0x3f8 matches without it), packed 0x10c word: target zero-reg a1 is an unfolded zero - 'w = 0; w += g_1dfbeaa;' reproduces daddu zero (in a5) but schedule +4 bytes (93.0%); 'a + g_1dfbeaa' (a known 0) pins a in s0; addu base order at q = g_1de4378*0x4c+g_3d4088; g_9e9500 clamp t=1 needs a0 (g_9e9500 = t = 1 still adds daddiu); t0/t1 vs a4/a5 is name-only */
 #include "symbols.h"
 
 extern void FUN_0014e3f0(int, int);
@@ -25,7 +25,7 @@ void FUN_0034ef00(void)
     int s0, s1, i, cnt;
     char *p;
     unsigned char v, t;
-    int z;
+    int w;
 
     (*(volatile unsigned short *)&g_1dfbe90)++;
     if (*(volatile unsigned short *)&g_1dfbe90 >= 300) {
@@ -76,12 +76,15 @@ void FUN_0034ef00(void)
             }
             FUN_001272d8(buf, 0, 0x37C);
             if (g_1dedd90 == 0) v = g_9e94f0; else v = g_9e94f8;
-            z = 0;
-            buf[1] = z;
+            buf[1] = 0;
             buf[0] = 1;
             g_1de4308 = g_1dfbea8;
             buf[2] = 0;
-            buf[0xdc / 4] = (((((z + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) * 256 + g_1dfbea8;
+            w = a + g_1dfbeaa;
+            w = (w << 8) + v;
+            w = (w << 8) + g_1dfbea9;
+            w = (w << 8) + g_1dfbea8;
+            buf[0xdc / 4] = w;
             FUN_00129f70(&buf[0x50 / 4], s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, buf, 0x37C);
             FUN_00347260(FUN_00350150);
@@ -97,17 +100,20 @@ void FUN_0034ef00(void)
                 t = *(unsigned char *)(r + 0x43);
                 g_9e9500 = t;
                 if (g_1dedd90 != 0) {
-                    if (t <= 0) { t = 1; g_9e9500 = 1; }
-                    if (t >= 100) g_9e9500 = 99;
+                    if (t <= 0) g_9e9500 = t = 1;
+                    if (t > 99) g_9e9500 = 99;
                 }
                 FUN_00129f70(D_9e9570, g_3d4088 + off + 0x20);
                 FUN_002099d0(FUN_00350250);
                 return;
             }
             if (a != 0) FUN_002099d0(FUN_0034f560);
+            return;
         } else {
             FUN_002099d0(FUN_0034f5a0);
+            return;
         }
+        return;
     } else if (s1 & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
         FUN_00343580(FUN_003507f0);
