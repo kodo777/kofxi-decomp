@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.1%: remaining diff is s0/s6 register choice (target keeps raw id in s6 and computes sd=&g_sides[id] separately from the hoisted switch copy s0=id&0xff; ours indexes with s0) and loop-counter/q register order s1/s2; flags as int masked 0xffff, h12 via (char*)&g_sides[0].h12+off, loop1 pb ptr, loop2 s++ all matched */
+/* NON-MATCHING best attempt: best 94.8%: (was 92.1%) int id (raw lbu in s6) + switch/FUN_0031f460 via (unsigned char)id; off = id * sizeof(Side) stops CSE so &g_sides[id] is recomputed (+2.7%); loop3 member write is member[0].m18/m19 (0x164) via Side* b/m stepping 1/0x20 bytes, else-branch '*c = 0xff' last. Left: loop2 counter i in s1 vs target s2 (q in s1), increment order target i,s,t (try t++ in for-header, separate counter j, drop sw var), small scheduling of t/sd setup */
 #include "symbols.h"
 #include "scene.h"
 
@@ -16,7 +16,7 @@ void FUN_0017df70(void *arg0)
     int i;
     int flags = 0;
     unsigned char *p;
-    unsigned char id;
+    int id;
     int off;
     Side *s;
     unsigned char *pb;
@@ -25,7 +25,7 @@ void FUN_0017df70(void *arg0)
         flags = (flags | FUN_00171b30(FUN_00171ab0(i), 2)) & 0xffff;
     p = *(unsigned char **)((char *)arg0 + 0x10);
     id = *p;
-    off = id * 0x248;
+    off = id * sizeof(Side);
     s = (Side *)((char *)g_sides + off);
     pb = (unsigned char *)s;
     for (i = 0; i < 3; i++, pb++) {
@@ -41,7 +41,7 @@ void FUN_0017df70(void *arg0)
     if ((unsigned short)flags & 0x1f00) {
         int *t = &g_363e60[id * 3];
         Side *sd = &g_sides[id];
-        int sw = id & 0xff;
+        int sw = (unsigned char)id;
         for (i = 0; i < 3; i++, s = (Side *)((char *)s + 1)) {
             int *o = sd->memberPtr[s->b28];
             if (o != 0) {
@@ -68,28 +68,32 @@ void FUN_0017df70(void *arg0)
     FUN_0017d830(p);
     if (*(unsigned short *)((char *)&g_sides[0].h12 + off) & 2) {
         unsigned char *c = (unsigned char *)&g_9bb838 + id;
-        if (*c == 0) {
-            *c = 0xff;
-        } else if (g_9bb838 == 0xffff) {
-            Side *s2 = &g_sides[id];
-            for (i = 0; i < 3; i++) {
-                if (s2->memberPtr[(&s2->b28)[i]] != 0) {
-                    if (i != 0) {
-                        p[(&s2->b28)[i] + 10] = 5;
-                        p[(&s2->b28)[i] + 0x10] = 0xff;
-                    } else {
-                        p[(&s2->b28)[i] + 10] = 2;
-                        p[(&s2->b28)[i] + 0x10] = 0xff;
+        if (*c != 0) {
+            if (g_9bb838 == 0xffff) {
+                Side *s2 = &g_sides[id];
+                Side *b = s2;
+                Side *m = s2;
+                for (i = 0; i < 3; i++, b = (Side *)((char *)b + 1), m = (Side *)((char *)m + 0x20)) {
+                    if (s2->memberPtr[b->b28] != 0) {
+                        if (i != 0) {
+                            p[b->b28 + 10] = 5;
+                            p[b->b28 + 0x10] = 0xff;
+                        } else {
+                            p[b->b28 + 10] = 2;
+                            p[b->b28 + 0x10] = 0xff;
+                        }
+                        m->member[0].m18 = 0;
+                        m->member[0].m19 = 0;
                     }
-                    s2->member[i].m00 = 0;
-                    s2->member[i].m01 = 0;
                 }
+                FUN_0017d950(p);
+                FUN_0017dac0(arg0);
+                *(unsigned short *)((char *)&g_sides[0].h12 + off) = 0;
+                FUN_0031f460((unsigned char)id, 0);
+                g_1d4d918 |= 2;
             }
-            FUN_0017d950(p);
-            FUN_0017dac0(arg0);
-            *(unsigned short *)((char *)&g_sides[0].h12 + off) = 0;
-            FUN_0031f460(id & 0xff, 0);
-            g_1d4d918 |= 2;
+        } else {
+            *c = 0xff;
         }
     }
 }
