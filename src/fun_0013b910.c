@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 95.7%: while(a<11) loop compiles with bottom test on s then slti (target jumps to head slti via bnezl s1); also 'a=1' flag emitted slti v0 not slti at at 0x13bac8. Tried while/break, continue, a=11 exit, reusing a as counter */
 #include "symbols.h"
 
 typedef struct Obj13b910 {
@@ -73,7 +72,7 @@ int FUN_0013b910(Obj13b910 *o)
             return 0;
         }
     }
-    if (o->f242 >= 0x961) a = 1;
+    if (o->f242 > 0x960) a = 1;
     if (o->f208 == 0) a = 1;
     else if (*o->f208 == 0xff) a = 1;
     if (a) {
@@ -101,25 +100,27 @@ int FUN_0013b910(Obj13b910 *o)
     }
     FUN_0013e9a0(o);
     a = 0;
-    while (a < 11) {
-        int r;
+    do {
         s = 0;
-        if (o->f208 == 0) o->f21C = 0xff;
-        else o->f21C = *o->f208;
-        FUN_0013cc90(o->f21C, o);
-        r = FUN_0013cd10(o->f21C, o);
-        if (r) {
-            if (o->f208) {
-                o->f208++;
-                a++;
-                if (r == 2) s = 1;
+        if (a > 10) break;
+        {
+            int r;
+            if (o->f208 == 0) o->f21C = 0xff;
+            else o->f21C = *o->f208;
+            FUN_0013cc90(o->f21C, o);
+            r = FUN_0013cd10(o->f21C, o);
+            if (r) {
+                if (o->f208) {
+                    o->f208++;
+                    a++;
+                    if (r == 2) s = 1;
+                }
+                o->f226 = 0;
+                o->f244 = o->f242;
+                o->f242 = 0;
             }
-            o->f226 = 0;
-            o->f244 = o->f242;
-            o->f242 = 0;
         }
-        if (!s) break;
-    }
+    } while (s);
     FUN_0013cee0(o);
     return 0;
 }
