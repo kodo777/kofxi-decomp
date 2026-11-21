@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.0%: only arg-setup scheduling differs in FUN_00335bf0/FUN_00302ae0 calls (a1 vs a0/a2 order, s2=x+136 as int; try char* /struct-pointer typing for s2) and jtbl label naming; switch case order must be 8,10,9,11,12 source order; case 0 needs int k=m-8 */
+/* NON-MATCHING best attempt: best 93.0%: only arg-setup order differs (target moves s2 into a0/a1 before the other args, ours delays the s2 move into the jal slot) in the FUN_00335bf0/FUN_00302ae0(base+900) calls; tried 2026-11-21: inlining x+136 instead of s2 (no CSE, s2 lost, worse) and char *s2 with (int) casts (same 93.0%); still untried: s2 as a struct pointer param or declared before x/y, callee prototypes taking pointer args, s2 as the switch's own local */
 #include "symbols.h"
 
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
@@ -25,7 +25,8 @@ extern unsigned char g_3d2630[];
 void FUN_003356c0(Arg *arg)
 {
     MEnt *e;
-    int x, y, i, s2, m, k;
+    int x, y, i, m, k;
+    char *s2;
     char *base;
     volatile Col *c;
 
@@ -57,8 +58,8 @@ void FUN_003356c0(Arg *arg)
             FUN_00302e00(base + 168, x + 32, y, 224, 64);
             FUN_00302ae0(base + 168, x + 256, y);
         }
-        s2 = x + 136;
-        FUN_00302ae0(base + (i + 65) * 12, s2, y + 16);
+        s2 = (char *)(x + 136);
+        FUN_00302ae0(base + (i + 65) * 12, (int)s2, y + 16);
         switch (g_1dde820) {
         case 8: {
             E16 *p = &((E16 *)g_92ee90)[i];
@@ -66,7 +67,7 @@ void FUN_003356c0(Arg *arg)
             FUN_00335d40(x + 40, y, p->b);
             FUN_00335d40(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(s2, y + 32, p->w);
+            FUN_00335bf0((int)s2, y + 32, p->w);
             break;
         }
         case 10: {
@@ -75,7 +76,7 @@ void FUN_003356c0(Arg *arg)
             FUN_00335d40(x + 40, y, p->b);
             FUN_00335d40(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(s2, y + 32, p->w);
+            FUN_00335bf0((int)s2, y + 32, p->w);
             break;
         }
         case 9: {
@@ -84,23 +85,23 @@ void FUN_003356c0(Arg *arg)
             FUN_00335d40(x + 40, y, p->b);
             FUN_00335d40(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00302ae0(base + 900, s2, y + 34);
-            FUN_00335bf0(s2, y + 32, p->w);
+            FUN_00302ae0(base + 900, (int)s2, y + 34);
+            FUN_00335bf0((int)s2, y + 32, p->w);
             break;
         }
         case 11: {
             E16 *p = &((E16 *)g_92ed50)[i];
             FUN_00335d40(x + 80, y, p->a);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(s2, y + 32, p->w);
+            FUN_00335bf0((int)s2, y + 32, p->w);
             break;
         }
         case 12: {
             E12 *p = &((E12 *)g_92ec50)[i];
             FUN_00335d40(x + 80, y, p->a);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00302ae0(base + 900, s2, y + 34);
-            FUN_00335bf0(s2, y + 32, p->w);
+            FUN_00302ae0(base + 900, (int)s2, y + 34);
+            FUN_00335bf0((int)s2, y + 32, p->w);
             break;
         }
         }
