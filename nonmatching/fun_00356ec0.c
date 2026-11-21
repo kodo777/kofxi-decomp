@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.1%: switch((*(unsigned char *)&g_challenge.step)) w/ volatile (*(volatile unsigned int *)&g_challenge.flags) and temp f; remaining diffs: case 0 constants not hoisted (target keeps 0x20000/0x2000000 in a2/a1 as separate or ops, ours folds to lui 0x202), default return 0 emits extra b/ld ra vs target sharing epilogue. Tried if/else chain (worse), non-volatile, single expression (86.5%) */
+/* NON-MATCHING best attempt: best 97.0%: case 0 fixed (92.1->97.0) by sibling FUN_00354d30 shape: unsigned char s = g_challenge.step; switch(s); plain (non-volatile) g_challenge.flags |= 0x80; |= 0x20000; |= 0x2000000 as three statements AFTER w18=6, step = s + 1 last. Remaining: p==NULL path, target beqzl v0 -> epilogue+4 with ld ra in delay (returns p's own zero, no move v0,zero) while ours branches to a move v0,zero block and emits an extra b/ld ra at the end (+8 bytes). Tried if(p==0) return (int)p; early return (92.4%, worse). Next: else return (int)p; int p (FUN_0018a040 returning int); default before case 0 */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -9,18 +9,15 @@ extern void array_setS16(short *arr, int idx, short val);
 /* FUN_00356ec0 0x356EC0, 368 bytes */
 int FUN_00356ec0(void)
 {
-    switch ((*(unsigned char *)&g_challenge.step)) {
+    unsigned char s = g_challenge.step;
+    switch (s) {
     case 0:
-    {
-        unsigned int f = (*(volatile unsigned int *)&g_challenge.flags);
-        (*(int *)&g_challenge.w18) = 6;
-        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
-        f |= 0x80;
-        f |= 0x20000;
-        f |= 0x02000000;
-        (*(volatile unsigned int *)&g_challenge.flags) = f;
+        g_challenge.w18 = 6;
+        g_challenge.flags |= 0x80;
+        g_challenge.flags |= 0x20000;
+        g_challenge.flags |= 0x02000000;
+        g_challenge.step = s + 1;
         break;
-    }
     case 1: {
         char *p;
         g_sides[g_9e9720].i38 = 560;
