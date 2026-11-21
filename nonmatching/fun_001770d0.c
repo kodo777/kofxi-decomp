@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.9%: s3 var/ptr register assignment differs (s3 var must be first-allocated, target s1=entry s2=flags), load order of g_9baf68/g_9ba7c0/g_9ba7d8 and sltu/xori on FUN_00178040 result missing; tried local order, ==0 vs !=0 structure, pointer temp, ushort s3 */
+/* NON-MATCHING best attempt: best 96.9%: (was 91.9%) fixed: no ushort local, 'if (g_9ba7c0 >= cnt) g_9ba7c0 = 0; for (i = g_9ba7c0;...)' gives store-forwarded andi a0,zero,0xffff; cnt load before arg load fixes g_9baf68/g_9ba7d8 order (only lui a0/v1 swap left). Inner loop 'if (FUN_00178040(arg) != 0) {store; return;} FUN_0019f390(j);' gets layout right but beqzl instead of sltu/xori/bnezl; 'int busy = FUN()!=0; if (busy)' gives sltu+extra sltu+xori (95.2%); 'if (!busy) call else store' gives sltu+bnez. Remaining: register assignment (target s3=s3var s5=i s2=flags s1=entry s4=j; ours s5,s4,s1,s3,s2) and the sltu/xori form */
 #include "symbols.h"
 
 extern unsigned short g_9ba7c0;
@@ -20,16 +20,14 @@ void FUN_001770d0(void)
     int s3;
     int arg;
     int cnt;
-    char *p = g_9baf68;
-    int i = g_9ba7c0;
+    int i;
+    cnt = *(unsigned short *)((char *)g_9baf68 + 4);
     arg = g_9ba7d8;
-    cnt = *(unsigned short *)(p + 4);
     s3 = 0;
-    if (i >= cnt) {
-        i = 0;
+    if (g_9ba7c0 >= cnt) {
         g_9ba7c0 = 0;
     }
-    for (i = (unsigned short)i; i < cnt; i++) {
+    for (i = g_9ba7c0; i < cnt; i++) {
         unsigned char *f = &g_9bac60[i];
         unsigned *e = (unsigned *)(g_9baf70 + i * 12);
         if ((*f & 0x40) && (*f & 0xa) && (*f & 0x80)) {
@@ -47,12 +45,11 @@ void FUN_001770d0(void)
                 }
                 n = e[1];
                 for (j = s3; j < n; j++) {
-                    if (FUN_00178040(arg) == 0) {
-                        FUN_0019f390(j);
-                    } else {
+                    if (FUN_00178040(arg) != 0) {
                         g_9ba7b8 = j;
                         return;
                     }
+                    FUN_0019f390(j);
                 }
             }
             g_363800 = -1;
