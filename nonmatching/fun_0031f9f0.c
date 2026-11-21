@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.6%: clamp tail layout differs (target: d>16 -> b end; li 16, then slti -16 beqzl to epilogue); tried single return, nested if, return-per-branch, else-if variants */
+/* NON-MATCHING best attempt: best 95.6%: clamp tail layout. Attempt 6 (single shared clamp 'if(d>16)d=16; else if(d<-16)d=-16; return d;' after if/else d) gives exactly the target's FIRST clamp (bnezl/slti -16 delay, b end li 16, beqzl to epilogue+4, b end li -16) but no tail duplication (77.7%). Next try: first block 'if(d>16) d=16; else if(d<-16) d=-16; return d;' (assign, not return) + second block 'return 16 / d=-16 / return d'. Also tried: return-per-branch in block1 (94.8%, beqz to separate b-epilogue block not threaded), ternary (94.8%), if(d>=-16) return d (94.3%, same size, wrong polarity) */
 #include "symbols.h"
 #include "camera.h"
 
@@ -26,10 +26,11 @@ int FUN_0031f9f0(void)
         d = (g_stage.h - 480) - ((672 - minY) / 4) - (*(short *)&g_cam.scrollY);
         if (d > 16) {
             return 16;
-        } else if (d < -16) {
-            d = -16;
         }
-        return d;
+        if (!(d < -16)) {
+            return d;
+        }
+        return -16;
     }
     d = 672 - (*(short *)&g_cam.scrollY);
     if (d > 16) {
