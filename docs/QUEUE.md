@@ -2117,7 +2117,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2105 | 0x154800 | FUN_00154800 | 208 | rest | calls2 | 0019fdd0 001a0430 | parked | parked after batch 20261108-013500 / batch note: best 81.2%: scheduler interleaves the late d9f8/d9e8/d9d8/d9d0 byte stores into the early pairs (target keeps lui v1/v0 pairs in source order then d9 group after daa0); source reorders, volatile cast, groups tried (6 builds) |
 | 2106 | 0x15c6f0 | FUN_0015c6f0 | 208 | rest | calls3 | 0015f0a0 00164a20 00164b80 | matched | src/fun_0015c6f0.c |
 | 2107 | 0x15d980 | FUN_0015d980 | 208 | rest | calls2 | 0015c870 00189f20 | matched | src/fun_0015d980.c |
-| 2108 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | parked | parked after batch 20261108-013500 / batch note: best 95.1%: only prologue move order/temp regs differ (target move s1,a0 first, lh/sh use a3; ours move s0,a1 first, a2). Tried: temp for mask, volatile a, if/else form |
+| 2108 | 0x1614a0 | FUN_001614a0 | 208 | rest | calls1 | 00161040 | matched | src/fun_001614a0.c |
 | 2109 | 0x1618e0 | FUN_001618e0 | 208 | rest | calls1 | 0031f480 | matched | src/fun_001618e0.c |
 | 2110 | 0x164b90 | FUN_00164b90 | 208 | rest | calls1 | 0018da50 | matched | src/fun_00164b90.c |
 | 2111 | 0x165a20 | FUN_00165a20 | 208 | rest | calls1 | 00165af0 | matched | src/fun_00165a20.c |
