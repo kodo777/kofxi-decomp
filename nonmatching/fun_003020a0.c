@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.1%: loop matches; tail differs only in scheduling/reg alloc: target keeps lui 0x1000 const in a3 and addiu of g_1cc24a0 into a1 early, stores g_1cc2490 before sq; ours merges. Tried n local, char* arith, GsQ*18 index, pointer-cast const */
+/* NON-MATCHING best attempt: best 94.7%: tag stmt before ptr (*(int*)&g_1cc2490 = n*18 + 0x10000000; p = &g_1cc24a0[n*18]) fixes shift order and lui a3 const (92.6->94.7). Left: target schedules lw g_1cb0c60 before addiu %lo(g_1cc24a0); ours after. Tried n read before the sq clear (87.2%), no n local (same 94.7%) */
 #include "symbols.h"
 
 extern __int128 g_1cc2490;
@@ -21,9 +21,8 @@ void FUN_003020a0(void)
         FUN_00101150(0, 0);
     }
     g_1cc2490 = 0;
-    n = g_1cb0c60;
-    p = (__int128 *)((char *)g_1cc24a0 + n * 0x120);
-    *(int *)&g_1cc2490 = (int)((char *)0x10000000 + n * 0x12);
+    *(int *)&g_1cc2490 = g_1cb0c60 * 18 + 0x10000000;
+    p = (__int128 *)&g_1cc24a0[g_1cb0c60 * 18];
     *p = 0;
     *(int *)p = 0x70000000;
     FUN_0010cee0(0);
