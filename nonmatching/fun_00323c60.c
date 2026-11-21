@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: stack layout, regs, switch, px+= all match; remaining: angle path float scheduling (ay cvt once -> fv0 stored to 0xb4/0xec immediately, ours uses fv1 and delays) and non-angle path store order (target cvts a1/a3 into ft regs differently); tried chained stores not yet */
+/* NON-MATCHING best attempt: best 93.8%: stack layout, regs, switch, px+= all match; remaining: angle path ay cvt goes to fv1 with its 0xb4/0xec stores delayed past the z stores (target: fv0, stored at once), and non-angle path target does mtc1 a1/a3 straight into ft regs (cvt in place) and converts bx before by. Tried with no change at all (identical code): chained stores v[0][1]=v[2][1]=ay, copy v[2][1]=v[0][1], float temps fay/fby in the else path, writing v through float *p. Also fixed the stale FUN_00323c60 prototype in symbols.h (it had no float z/angle and stopped the seed from compiling). Untried: local declaration order, int vs short for ay/by, hoisting float conversions above if(angle), a struct for the vertices */
 #include "symbols.h"
 #include "camera.h"
 
@@ -51,21 +51,22 @@ void FUN_00323c60(float *out, float z, short x, short y, short w, short h,
         by = py + h;
     }
     if (angle != 0) {
-        v[0][0] = ax;
-        v[1][0] = dx;
-        v[2][0] = bx;
-        v[3][0] = cx;
+        float *p = v[0];
+        p[0] = ax;
+        p[7] = dx;
+        p[14] = bx;
+        p[21] = cx;
         ctr[0] = cxi;
         ctr[1] = cyi;
-        v[0][1] = ay;
-        v[2][1] = ay;
-        v[0][2] = z;
-        v[1][2] = z;
-        v[2][2] = z;
-        v[3][2] = z;
+        p[1] = ay;
+        p[15] = ay;
+        p[2] = z;
+        p[9] = z;
+        p[16] = z;
+        p[23] = z;
         ctr[2] = z;
-        v[1][1] = by;
-        v[3][1] = by;
+        p[8] = by;
+        p[22] = by;
         for (i = 0; i < 4; i++) {
             pt[0] = v[i][0];
             pt[1] = v[i][1];
@@ -80,17 +81,18 @@ void FUN_00323c60(float *out, float z, short x, short y, short w, short h,
             out += 7;
         }
     } else {
+        float fay, fby;
         out[0] = ax;
-        out[1] = ay;
+        out[1] = fay = ay;
         out[2] = z;
         out[7] = dx;
-        out[8] = by;
+        out[8] = fby = by;
         out[9] = z;
         out[14] = bx;
-        out[15] = ay;
+        out[15] = fay;
         out[16] = z;
         out[21] = cx;
-        out[22] = by;
+        out[22] = fby;
         out[23] = z;
     }
 }
