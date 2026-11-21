@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.9%: only load scheduling at entry (name/g_1dedd90/g_3d4068 order) and beqzl delay-slot fill for the 0x4000/0x2000 pad tests differ; tried unsigned short vs int pad, ternary vs if for name, cur temp, inline arg */
+/* NON-MATCHING best attempt: best 94.9%: unsigned char cur = g_1dedd90+4 (93.9->94.9, sizes now equal); left: entry load order (target name, g_1dedd90, g_3d4068; ours g_1dedd90 first) with a double andi 0xff (ours andi v1 then andi a1), and the dead duplicate andi 0x2000 after the 0x4000 block's b (beqzl fill keeps the original). Tried: if/else-if instead of return (no change), u8-param/u8-return prototype of 342a40 with g_1dedd90+4 inline (worse) */
 #include "symbols.h"
 
 struct Ent348 { int a; char pad[0x24]; };
@@ -23,16 +23,14 @@ void FUN_00348960(void)
     int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
     char *name = D_3D58D0;
     int sel;
-    int cur = g_1dedd90 + 4;
+    unsigned char cur = g_1dedd90 + 4;
     if (g_3d4068->unkC8 != 0) name = D_3D5900;
-    sel = (unsigned char)FUN_00342a40(name, cur & 0xFF, pad) - 4;
+    sel = (unsigned char)FUN_00342a40(name, cur, pad) - 4;
     g_1dedd90 = sel;
     if ((unsigned short)pad & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
         FUN_00343580((void *)FUN_0034b120);
-        return;
-    }
-    if ((unsigned short)pad & 0x2000) {
+    } else if ((unsigned short)pad & 0x2000) {
         if (sel < 0) {
             FUN_0014e3f0(0x126, 0);
             if (g_1dedd90 == -4) FUN_00343580((void *)FUN_00348d40);
