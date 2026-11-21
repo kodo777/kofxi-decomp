@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: branch order and n compare ok; remaining diffs are temp reg allocation (a4-a7 vs t0-t3), lw of ((int *(*)[146])g_sides[0].w100)[sa][b] scheduled before sw zero, else-branch hoisting; pointer-temp and **a3 variants were worse (69-85%) */
+/* NON-MATCHING best attempt: best 96.0%: natural g_sides[sa].wc0[b]/w100[b] struct indexing gives 96.0% (old cast-array form same); then-branch diffs are only a4-a7 vs t0-t3 naming of the same regs; real remaining diff is else-branch only: target materialises lui a1 g_sides.w100 before andi a0,s2 (b) and puts li 255 in a0, ours computes b first and swaps a0/a1. Tried: slot5e4 = n (n==-1) in else 93.2% (loses li 255), inlined side index in else 96.0% same. Register-only: permuter candidate */
 #include "symbols.h"
 #include "scene.h"
 #include "actor.h"
@@ -12,20 +12,18 @@ void FUN_001645e0(unsigned int a, unsigned short b, unsigned int c)
         int sc = (c & 0xc) >> 2;
         Actor *q;
         unsigned int v;
-        ((int (*)[146])g_sides[0].wc0)[sc][n] = ((int (*)[146])g_sides[0].wc0)[sa][b];
-        ((int (*)[146])g_sides[0].wc0)[sa][b] = 0;
-        ((int *(*)[146])g_sides[0].w100)[sc][n] = ((int *(*)[146])g_sides[0].w100)[sa][b];
-        ((int *(*)[146])g_sides[0].w100)[sa][b] = 0;
-        q = (Actor *)((int *(*)[146])g_sides[0].w100)[sc][n][4];
+        g_sides[sc].wc0[n] = g_sides[sa].wc0[b];
+        g_sides[sa].wc0[b] = 0;
+        g_sides[sc].w100[n] = g_sides[sa].w100[b];
+        g_sides[sa].w100[b] = 0;
+        q = (Actor *)((int *)g_sides[sc].w100[n])[4];
         q->slot5e4 = n;
         v = q->id & ~0x3f;
         q->id = v;
         q->id = v | (c & 0x3f);
     } else {
-        int sa = (a & 0xc) >> 2;
-        Actor *q = (Actor *)((int *(*)[146])g_sides[0].w100)[sa][b][4];
-        q->slot5e4 = 0xff;
-        ((int (*)[146])g_sides[0].wc0)[sa][b] = 0;
-        ((int *(*)[146])g_sides[0].w100)[sa][b] = 0;
+        ((Actor *)((int *)g_sides[(a & 0xc) >> 2].w100[b])[4])->slot5e4 = 0xff;
+        g_sides[(a & 0xc) >> 2].wc0[b] = 0;
+        g_sides[(a & 0xc) >> 2].w100[b] = 0;
     }
 }
