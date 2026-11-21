@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.8%: registers match; target decrements s0 in place (sltiu at; addiu s0,s0,-1; beqz s0) but ours computes cnt-1 into v1 and recomputes it in the loop test (+1 insn, +nop). Tried cnt--, --cnt in for-init, cnt-1 in condition, do-while, local order */
+/* NON-MATCHING best attempt: best 96.0%: 'if (cnt > 1)' (not >= 2) fixes sltiu at (95.8->96.0). Remaining: target decrements s0 in place (addiu s0,s0,-1; beqz s0) but ours keeps cnt and rematerialises cnt-1 into v1 in the loop test (+1 insn, +nop). cnt-=1 before/after n=n->next, i<cnt-1 and cnt-- give identical code; i=1..cnt is not normalised (92.4%); while(--cnt) down-counts (worse). Untried: separate block-scoped bound var, struct for p (count + offs[]), register keyword */
 #include "symbols.h"
 
 typedef struct SN { int a; struct SN *next; unsigned *key; } SN;
@@ -21,10 +21,9 @@ void FUN_001a5710(int *id, unsigned *p)
                 cnt = p[0];
                 q = p + 1;
                 FUN_001a56a0(n, cnt * 4 + 4);
-                if (cnt >= 2) {
+                if (cnt > 1) {
                     n = n->next;
-                    cnt--;
-                    for (i = 0; i < cnt; i++) {
+                    for (i = 0; i < cnt - 1; i++) {
                         unsigned v = q[0];
                         q++;
                         FUN_001a56a0(n, q[0] - v);
