@@ -2573,6 +2573,7 @@ segments:
       - [0x23E270, asm, game_33e170]   # game
       - [0x23E430, c, fun_0033e330]   # game
       - [0x23E500, asm, game_33e400]   # game
+      - [0x23E890, c, fun_0033e790]   # game
       - [0x23EB40, c, fun_0033ea40]   # game
       - [0x23F3C0, asm, game_33f2c0]   # game
       - [0x23FA40, c, fun_0033f940]   # game
