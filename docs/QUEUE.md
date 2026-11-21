@@ -845,7 +845,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 833 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
 | 834 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | parked | parked after batch 20261118-003948 / batch note: best 89.0%: prologue reg order (target a0[4]->v0 first, u-24 in v0 then andi a1 in delay slot; ours swaps v0/v1, slti dest v0 vs at) and loop-hoist regs (target hoists g_9bd178->t4, opt0->t3); tried u as short/int/late, tt short copy of int t |
 | 835 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
-| 836 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | parked | parked tier 20261121-120507: 98.8% register-only -> permuter / batch note: best 98.8%: hoisting 'i = 0;' above t's setup in both loops (for (; i < 32; i++)) fixed loop 1 fully. Left: loop 2 register permutation (target t=t1,q=t0,i=a3; ours t=t0,q=a3,i=t1). for (i = 0;..) in loop 2 gives right regs but wrong %lo/i=0 order (96.5%); i=0 between t and q: no change. Next: separate counter j for loop 2, or permuter (register-only). |
+| 836 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | matched | src/fun_00308520.c |
 | 837 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
 | 838 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | matched | src/fun_00322030.c |
 | 839 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
