@@ -3,7 +3,7 @@
 
 extern unsigned short g_charTbl[];
 extern unsigned short FUN_001a3420(int, int, int);
-extern unsigned short FUN_001a28b0(int, unsigned short);
+extern unsigned short FUN_001a28b0(int, int);
 extern unsigned short FUN_0033b4f0(int, int);
 extern void FUN_003440d0(unsigned short *);
 
@@ -12,17 +12,18 @@ void FUN_00172740(int a)
 {
     unsigned short out = 0;
     unsigned short *p;
-    unsigned short pad;
+    int pad;
 
     if ((g_gameMode != 14 || a == 0) && a < 2) {
     pad = FUN_001a3420(a, 1, 0);
+    pad &= 0xFFFF;
     p = g_charTbl + a * 279;
     if (g_sceneId == 0x303) {
         if (g_gameMode == 14) {
-            out = FUN_001a28b0(g_9e9480, pad);
+            out = FUN_001a28b0(g_9e9480, (unsigned short)pad);
             out = FUN_0033b4f0(g_9e9480, out);
         } else {
-            out = FUN_001a28b0(a & 0xFF, pad);
+            out = FUN_001a28b0(a & 0xFF, (unsigned short)pad);
             out = FUN_0033b4f0(a, out);
         }
     } else {
