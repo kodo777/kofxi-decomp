@@ -1932,7 +1932,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1920 | 0x34a8a0 | FUN_0034a8a0 | 160 | rest | calls1 | 003429b0 | matched | src/fun_0034a8a0.c |
 | 1921 | 0x34f670 | FUN_0034f670 | 160 | rest | calls5,rodata1 | 0010f948 001272d8 002099d0 0020fe58 00347260 | matched | src/fun_0034f670.c |
 | 1922 | 0x353c40 | FUN_00353c40 | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00353c40.c |
-| 1923 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors 00352210 | parked | parked after batch 20261107-153414 / batch note: best 93.3%: target uses branch-likely (beqzl/bnezl with move v0,zero in delay slot) for both early returns; ours emits bnez+nop+b for the g_1dfbed8==0 return. Tried single-exit, ret var, // chain, nested/early-return forms |
+| 1923 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors 00352210 | failed | best 93.3%: b08==0 return still bnez+nop+b instead of beqzl (b0a one is bnezl). Retry 3 more: non-volatile byte reads (no change, 93.3%), else-block with r=0 shared return var (86.7%, both lose branch-likely), negated top if (!(b0b&3)) body first (worse, layout flips). Untried: goto to shared return label, switch(b08){case 0:}, do{}while(0) break |
 | 1924 | 0x357f90 | FUN_00357f90 | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00357f90.c |
 | 1925 | 0x358140 | FUN_00358140 | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | matched | src/fun_00358140.c |
 | 1926 | 0x1394b0 | FUN_001394b0 | 176 | rest | calls2 | scene_change side_setReady | matched | src/fun_001394b0.c |
