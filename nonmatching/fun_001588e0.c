@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.8%: only register allocation differs: target keeps p in s0 (shared with the state var), spills p[4] short to 0xa0(sp), frame 0xc0 vs our 0xb0; tried case order (0,1,2,3 separate bodies; inner 0/2/3 then 1), r int + unsigned short proto param, decl order */
+/* NON-MATCHING best attempt: best 98.3%: FUN_0015c870 a1 is par (s3), not the new obj (fixed regalloc/frame 0xc0, 94.8->98.3); Obj.st unsigned (srl). Left: short locals s8=p[0]/a0v=p[4] spill as sq/lq + dsll32/dsra32 re-extend at FUN_0015c820, target sh/lh with no extend (CSE temp of p[0]/p[4]? without locals 97.2% but p reloaded); final k>=6 test slti at vs ours v0. Try int locals / int proto params for FUN_0015c820 */
 #include "symbols.h"
 
 typedef struct Obj {
@@ -7,7 +7,7 @@ typedef struct Obj {
     char pad0[0x8c - 4];
     unsigned char flags;
     char pad1[0xdc - 0x8d];
-    int st;
+    unsigned int st;
     char pad2[0xf2 - 0xe0];
     unsigned short f2;
     char pad2b[0x268 - 0xf4];
@@ -106,25 +106,25 @@ Par *FUN_001588e0(int k, Par *par, short *p)
             switch ((unsigned char)k) {
             case 3: case 9:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x101); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x10a); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x101); break;
+                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10a); break;
                 }
                 break;
             case 4: case 10:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x103); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x10b); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x103); break;
+                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10b); break;
                 }
                 break;
             case 5: case 11:
                 switch (st) {
-                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x109); break;
-                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, s5, 0, 0x10b); break;
+                case 0: case 2: case 3: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x109); break;
+                case 1: SLOT(s2) = 0x10f; FUN_0015c870(0x106, par, 0, 0x10b); break;
                 }
                 break;
             }
         }
-        if ((unsigned char)k >= 6) FUN_0015c870(50, s5, 0, 0);
+        if ((unsigned char)k >= 6) FUN_0015c870(50, par, 0, 0);
     }
     FUN_0015c820(s5, s8, a0v);
     return s5;
