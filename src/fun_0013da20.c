@@ -1,0 +1,39 @@
+#include "symbols.h"
+
+extern char *FUN_0018a010(int p);
+extern char *FUN_0018dc80(int p, int a, int b, int c);
+extern int FUN_0013e8b0(char *, char *, int, int);
+extern int FUN_0013dc70(char *);
+extern float math_fabsf(float x);
+
+/* FUN_0013da20 0x13DA20, 336 bytes */
+int FUN_0013da20(char *a0)
+{
+    char *p = FUN_0018a010(*(int *)(a0 + 220));
+    char *t;
+    int r, d, i;
+    unsigned char *q;
+    if (p == 0) return 0;
+    t = FUN_0018dc80(*(int *)(a0 + 220), *(unsigned short *)(a0 + 234), *(unsigned char *)(a0 + 247), 0);
+    if (t == 0) return 0;
+    t = t + *(unsigned short *)(p + 234) * 72;
+    r = FUN_0013e8b0(a0, p, *(unsigned char *)(t + 0x3c) * 2, *(unsigned char *)(t + 0x42) * 2);
+    if (r != 0) {
+        r = r + 4;
+        *(char *)(a0 + 597) = r;
+        return r;
+    } else {
+        d = (int)math_fabsf((float)(*(short *)p - *(short *)a0));
+        r = FUN_0013dc70(a0);
+        t = FUN_0018dc80(*(int *)(a0 + 220), *(unsigned short *)(a0 + 234), *(unsigned char *)(a0 + 247), 0);
+        if (t == 0) return 0;
+        q = (unsigned char *)(t + *(unsigned short *)(p + 234) * 72 + r * 6);
+        for (i = 0; i < 4; i++) {
+            if (!(*q * 2 < d)) break;
+            q++;
+        }
+        r = i;
+    }
+    *(char *)(a0 + 597) = r;
+    return r;
+}
