@@ -930,7 +930,8 @@ segments:
       - [0x73C30, c, fun_00173b30]   # game
       - [0x73C90, c, fun_00173b90]   # game
       - [0x73D20, asm, game_173c20]   # game
-      - [0x746F0, asm, game_1745f0]   # game
+      - [0x746F0, c, fun_001745f0]   # game
+      - [0x74850, asm, game_174750]   # game
       - [0x74D40, c, fun_00174c40]   # game
       - [0x74D70, c, fun_00174c70]   # game
       - [0x74DF0, c, fun_00174cf0]   # game
