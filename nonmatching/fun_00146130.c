@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.0%: regalloc differs (ours x=v1,y=a1,f=a0 vs target x=a0,y=v1,f=a1; extra dsll32 for y before branch); tried temp/order/int-vs-short variants */
+/* NON-MATCHING best attempt: best 94.8%: int nx/ny results with per-branch (short) casts fixed the size (93->94.8%, sign-extend now in each branch); left: load order (target lbu f, lh x, lh y; ours lh x, lh y, lbu f regardless of decl order) and regalloc (target f=a1,x=a0,y=v1, result into x's reg; ours f=a0,x=v1,y=a1). Tried f decl first/last, short vs int results. */
 #include "symbols.h"
 
 extern short *FUN_00142270(int obj);
@@ -8,21 +8,22 @@ extern void FUN_00142d80(int obj, int b);
 int FUN_00146130(int unused, int obj, int b)
 {
     short *p = FUN_00142270(obj);
-    unsigned char f = *(unsigned char *)((char *)p + 140);
-    short y = p[1];
     short x = p[0];
+    short y = p[1];
+    unsigned char f = *(unsigned char *)((char *)p + 140);
+    int nx, ny;
     if (f & 2) {
-        x = x + *(short *)(obj + 132) * *(float *)(obj + 144);
+        nx = (short)(x + *(short *)(obj + 132) * *(float *)(obj + 144));
     } else {
-        x = x - *(short *)(obj + 132) * *(float *)(obj + 144);
+        nx = (short)(x - *(short *)(obj + 132) * *(float *)(obj + 144));
     }
     if (f & 1) {
-        y = y + *(short *)(obj + 134) * *(float *)(obj + 148);
+        ny = (short)(y + *(short *)(obj + 134) * *(float *)(obj + 148));
     } else {
-        y = y - *(short *)(obj + 134) * *(float *)(obj + 148);
+        ny = (short)(y - *(short *)(obj + 134) * *(float *)(obj + 148));
     }
-    *(short *)(obj + 136) = x;
-    *(short *)(obj + 138) = y;
+    *(short *)(obj + 136) = nx;
+    *(short *)(obj + 138) = ny;
     FUN_00142d80(obj, b);
     return 0;
 }
