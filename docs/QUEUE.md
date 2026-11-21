@@ -754,7 +754,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 742 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 743 | 0x323ba0 | FUN_00323ba0 | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
 | 744 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
-| 745 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | parked | parked tier 20261119-235940: 99% register-only -> permuter / batch note: best 99.0%: 'for (j = 0, b = b0; ...)' (j=0 before b=b0) fixed the move order (98.6->99.0); only a/b0 swapped: target b0 in t0, a in a3, ours b0 a3, a t0. Tried: b0 hoisted from inner init (76.7), a in outer for-init (80.2), a before b0 (98.0, a still t0), block-scoped b/j (98.0), g_sides[x].member[i].charaId index form either operand order (~80) |
+| 745 | 0x351510 | FUN_00351510 | 192 | leaf | - |  | matched | src/fun_00351510.c |
 | 746 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | matched | src/fun_0013adf0.c |
 | 747 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | matched | src/fun_001432f0.c |
 | 748 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | matched | src/fun_001433c0.c |
