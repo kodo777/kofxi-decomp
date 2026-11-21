@@ -549,7 +549,7 @@ segments:
       - [0x56740, c, fun_00156640]   # game
       - [0x56790, c, fun_00156690]   # game
       - [0x567C0, c, fun_001566c0]   # game
-      - [0x56800, asm, game_156700]   # game
+      - [0x56800, c, fun_00156700]   # game
       - [0x56A10, c, fun_00156910]   # game
       - [0x56A90, c, fun_00156990]   # game
       - [0x56B90, c, fun_00156a90]   # game
