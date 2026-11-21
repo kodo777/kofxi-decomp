@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.2% (saved file is 91.7%): only reg alloc of p[0]/a1 compare (target lhu a0=p0, andi v1=a1, slt at,v1,a0 vs ours swapped) and the p[t+1] index order (addu v0,v0,v1); early-return form with >= gave 94.2, nested/!( ) forms worse; local short tbl[16] with --rodata 0x363050-0x363070 works */
+/* NON-MATCHING best attempt: best 95.4%: (unsigned int)p[c+1] >> 1 fixes srl (was sra, 94.2->95.4); early return 'if ((u8)a1 >= p[0]) return 0' kept. Still differs: p[0]/a1 compare regs (target lhu a0=p0, andi v1=a1, slt at,v1,a0; ours slt v1,a0,v1 i.e. result in v1 not at), andi s0,s0,0xffff (mask) scheduled earlier in ours, p[t+1] addu v0,v1,v0 vs target v0,v0,v1. Tried: p[0] <= c (92.2, worse, also shifts s-regs), (p+1)[t] (no help) */
 #include "symbols.h"
 
 extern unsigned short *FUN_0018d700(void);
@@ -34,11 +34,13 @@ int FUN_00167020(int a0, int a1, unsigned char a2)
     if (p == 0) {
         return 0;
     }
+    if ((unsigned char)a1 >= p[0]) {
+        return 0;
+    }
     {
-        if ((unsigned char)a1 < p[0]) {
+        {
             rec = D_9B48C0 + a0 * 0x22e;
-            t = p[(unsigned char)a1 + 1];
-            t = t >> 1;
+            t = (unsigned int)p[(unsigned char)a1 + 1] >> 1;
             mask = mask & 0xffff;
             cost = p[t + 1] & 0x1f;
             for (i = 0; i < 64; i++) {
