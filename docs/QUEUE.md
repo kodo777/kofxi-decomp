@@ -747,7 +747,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 735 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | matched | src/fun_00141280.c |
 | 736 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |
 | 737 | 0x1451f0 | FUN_001451f0 | 192 | leaf | fpu |  | matched | src/fun_001451f0.c |
-| 738 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. |
+| 738 | 0x156140 | FUN_00156140 | 192 | leaf | - |  | failed | best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 3 tried: for(n=prev;cur!=n;n=n->next)prev=n (77.1%, rotated loop), while with t=n;n=n->next;prev=t (77.1%, rotated), for(;;){if(cur==n)break;} with block-scoped tmp (90.5%, same as goto). Any while/for-cond form rotates; only goto/for(;;)-break keeps the top-tested shape. Untried: global typed as Hd*, register keyword, -O flags per-unit. Permuter candidate. |
 | 739 | 0x176bf0 | FUN_00176bf0 | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
 | 740 | 0x187c20 | FUN_00187c20 | 192 | leaf | - |  | matched | src/fun_00187c20.c |
 | 741 | 0x198080 | FUN_00198080 | 192 | leaf | - |  | matched | src/fun_00198080.c |

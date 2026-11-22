@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 2 also tried: reusing n for cur->next in final block (no change), while(cur!=n){prev=n;n=prev->next;} (worse, loop rotated), goto loop with tmp (same 90.5%). Untried: global typed as Hd*, different struct/array access, -O flags per-unit. */
+/* NON-MATCHING best attempt: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 3 tried: for(n=prev;cur!=n;n=n->next)prev=n (77.1%, rotated loop), while with t=n;n=n->next;prev=t (77.1%, rotated), for(;;){if(cur==n)break;} with block-scoped tmp (90.5%, same as goto). Any while/for-cond form rotates; only goto/for(;;)-break keeps the top-tested shape. Untried: global typed as Hd*, register keyword, -O flags per-unit. Permuter candidate. */
 #include "symbols.h"
 
 typedef struct Hd { struct Hd *next; int size; } Hd;
@@ -11,12 +11,12 @@ void FUN_00156140(Hd *cur)
         cur = cur - 1;
         prev = (Hd *)g_92f7b8;
         n = prev;
-loop:
-        if (cur != n) {
-            t = n->next;
+        for (;;) {
+            Hd *nx;
+            if (cur == n) break;
+            nx = n->next;
             prev = n;
-            n = t;
-            goto loop;
+            n = nx;
         }
         if (cur->size < 0) {
             cur->size = -cur->size;
