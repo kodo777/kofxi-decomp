@@ -2315,7 +2315,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2303 | 0x17b180 | FUN_0017b180 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_0017b180.c |
 | 2304 | 0x17b3d0 | FUN_0017b3d0 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_0017b3d0.c |
 | 2305 | 0x197be0 | FUN_00197be0 | 272 | rest | calls2 | 00197cf0 00197e00 | matched | src/fun_00197be0.c |
-| 2306 | 0x197cf0 | FUN_00197cf0 | 272 | rest | calls1 | 0018d800 | parked | parked after batch 20261109-050500 / batch note: best 85%: globals as 2D int[146] arrays match; layout differs: target places shared 'li -1; b end' block before body (body falls through to negu/end), ours puts return -1 after negu. Tried &&-chain, early returns, nested if/else |
+| 2306 | 0x197cf0 | FUN_00197cf0 | 272 | rest | calls1 | 0018d800 | matched | src/fun_00197cf0.c |
 | 2307 | 0x19bf50 | FUN_0019bf50 | 272 | rest | calls5 | 00197ff0 00198080 00198140 00199510 pool_freeBlockCoalesce | matched | src/fun_0019bf50.c |
 | 2308 | 0x1a0f90 | FUN_001a0f90 | 272 | rest | calls5 | 00100cd8 00101150 001020a0 00102280 0010cee0 | matched | src/fun_001a0f90.c |
 | 2309 | 0x2066a0 | FUN_002066a0 | 272 | rest | calls5 | 00204440 00204480 00204b00 00204b10 00204be0 | matched | src/fun_002066a0.c |
