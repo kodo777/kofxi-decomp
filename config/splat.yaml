@@ -76,7 +76,7 @@ segments:
       - [0x30F30, c, fun_00130e30]   # game
       - [0x30F70, c, fun_00130e70]   # game
       - [0x30FE0, c, scene_charaselect]   # game
-      - [0x310A0, asm, game_130fa0]   # game
+      - [0x310A0, c, fun_00130fa0]   # game
       - [0x31200, c, fun_00131100]   # game
       - [0x31270, asm, game_131170]   # game
       - [0x31580, c, fun_00131480]   # game

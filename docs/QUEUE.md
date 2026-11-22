@@ -2476,7 +2476,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2464 | 0x339a90 | FUN_00339a90 | 336 | rest | calls8,rodata1 | slots_resetGlobals 0014e3f0 task_create 00155ca0 scene_chang | matched | src/fun_00339a90.c |
 | 2465 | 0x339be0 | FUN_00339be0 | 336 | rest | calls7,rodata1 | 0014e3f0 task_create 00155ca0 scene_change 001a3420 003392e0 | matched | src/fun_00339be0.c |
 | 2466 | 0x345420 | FUN_00345420 | 336 | rest | calls5 | 0014e3f0 001a3420 002099d0 00342b80 00343580 | matched | src/fun_00345420.c |
-| 2467 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | parked | parked after batch 20261110-052500 / batch note: best 80.9%: reg alloc differs (target b0 in a3/b1 in a2, reloads b0 into a0 before loop, i shares a3); tried int/uchar i, volatile globals, temp k, compound &= |
+| 2467 | 0x130fa0 | FUN_00130fa0 | 352 | rest | calls2 | scene_change side_setReady | matched | src/fun_00130fa0.c |
 | 2468 | 0x13d8c0 | FUN_0013d8c0 | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | parked | parked tier 20261122-222256: 85.5% -> 86.4% (gain) / batch note: best 86.4%: k chain (else if <0 k=2 else 1) and case0 (t=FUN(); t+=g) now match; only case1/2 reg alloc differs: ours table addr in a0 and p[0x25b] reload before addu, target table addr v1, addu before reload, ori in v1. tried: v-temp int/uchar, n+= before/after /=, /= before tbl read (84.6%) |
 | 2469 | 0x1410d0 | FUN_001410d0 | 352 | rest | calls2 | 00183570 0018a010 | matched | src/fun_001410d0.c |
 | 2470 | 0x159030 | FUN_00159030 | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159030.c |
