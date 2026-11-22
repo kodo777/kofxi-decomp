@@ -2010,6 +2010,7 @@ segments:
       - [0x200E40, c, fun_00300d40]   # game
       - [0x200EE0, c, fun_00300de0]   # game
       - [0x200F50, asm, game_300e50]   # game
+      - [0x200FB0, c, fun_00300eb0]   # game
       - [0x201030, c, fun_00300f30]   # game
       - [0x201090, c, fun_00300f90]   # game
       - [0x201210, c, fun_00301110]   # game
