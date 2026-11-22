@@ -1,38 +1,39 @@
-/* NON-MATCHING best attempt: best 89.0%: callee-saved register assignment differs (target mask/a share s0, n=s6, i=s2, w=s3, b&0x200=s7, r=s8 with flag on stack; ours mask=s6, n=s0, i=s3, w=s2, r spilled). Tried: mask via temp/after switch, uchar params, volatile flag, swapped compare operand order */
+/* NON-MATCHING best attempt: best 89.8%: unsigned short FUN_00171b30 / unsigned char FUN_0018a0e0 return types and non-volatile flag fix the 0xffff masks and move w&0x3f after the calls (89.0->89.8). Remaining: r (target s8) still spilled to stack with flag, frame 0xd0 vs 0xc0; a/c param regs swapped (target a->s0 shared with mask, c->s1); n/mask and i/w swapped. Declaration order, int vs uchar params, r init vs if(!p) r=0 make no difference (r=0 init with reordered decls 87.6%). Next: permuter, or a source shape that shortens r's live range */
 #include "symbols.h"
 extern unsigned short *FUN_0018de30(int a, int b);
 extern int FUN_00171ab0(int a);
-extern int FUN_00171b30(int a, int b);
-extern int FUN_0018a0e0(int a);
+extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned char FUN_0018a0e0(int a);
 extern char *FUN_0018a010(int a);
 
-unsigned char FUN_0018e400(unsigned char a, int b, unsigned char c)
+unsigned char FUN_0018e400(int a, int b, int c)
 {
-    volatile unsigned char flag;
+    unsigned short mask;
+    unsigned char flag;
     signed char list[5];
     unsigned short *p;
-    unsigned short mask;
+    int n;
     unsigned char r = 0;
-    int i, n;
     unsigned short w;
+    int i;
     unsigned char ok;
 
     mask = FUN_00171b30(FUN_00171ab0(b), 1) & 0xf00;
     switch (a & 0xff) {
     case 0:
-        p = FUN_0018de30(c & 0xff, 7);
+        p = FUN_0018de30(c & 0xff,7);
         flag = 0;
         break;
     case 1:
-        p = FUN_0018de30(c & 0xff, 8);
+        p = FUN_0018de30(c & 0xff,8);
         flag = 0;
         break;
     case 2:
-        p = FUN_0018de30(c & 0xff, 9);
+        p = FUN_0018de30(c & 0xff,9);
         flag = 1;
         break;
     case 3:
-        p = FUN_0018de30(c & 0xff, 10);
+        p = FUN_0018de30(c & 0xff,10);
         flag = 0;
         break;
     }
@@ -45,10 +46,10 @@ unsigned char FUN_0018e400(unsigned char a, int b, unsigned char c)
                 switch ((w >> 6) & 3) {
                 case 0: ok = 1; break;
                 case 1:
-                    if ((FUN_0018a0e0(b) & 0xff) == (w & 0x3f)) ok = 1;
+                    if ((w & 0x3f) == FUN_0018a0e0(b)) ok = 1;
                     break;
                 case 2:
-                    if (*(unsigned short *)(FUN_0018a010(b) + 0xea) == (w & 0x3f)) ok = 1;
+                    if ((w & 0x3f) == *(unsigned short *)(FUN_0018a010(b) + 0xea)) ok = 1;
                     break;
                 case 3: ok = 1; break;
                 }
