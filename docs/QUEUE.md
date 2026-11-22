@@ -730,7 +730,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 718 | 0x356b80 | FUN_00356b80 | 160 | leaf | - |  | matched | src/fun_00356b80.c |
 | 719 | 0x1438c0 | math_compareOp | 176 | leaf | rodata1 |  | matched | src/fun_001438c0.c |
 | 720 | 0x162d30 | FUN_00162d30 | 176 | leaf | fpu |  | matched | src/fun_00162d30.c |
-| 721 | 0x167a00 | FUN_00167a00 | 176 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 88.1%: target has extra andi 0xff on x/y at use and y in a2 (live across x range); u8/int locals, casts, inline helpers, early y load tried; none gave both |
+| 721 | 0x167a00 | FUN_00167a00 | 176 | leaf | - |  | failed | best 99.5%: 'register unsigned char x,y' declared at top + assign in condition 'if ((x = b[30]) != 0)' fixed the andi 0xff and y-in-a2 (88.6 -> 99.5%); only left: 'and' operand order in the two else branches (target and v0,v1(a[1001]),v0) - next try 'a[1001] & x' / 'a[1001] & y' there |
 | 722 | 0x184700 | FUN_00184700 | 176 | leaf | - |  | matched | src/fun_00184700.c |
 | 723 | 0x189c20 | FUN_00189c20 | 176 | leaf | - |  | matched | src/fun_00189c20.c |
 | 724 | 0x18aef0 | FUN_0018aef0 | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
