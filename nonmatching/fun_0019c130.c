@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best ~85%: control flow matches; differs in reg alloc (flags/stride s6/s7 vs s7/s8) and compiler strength-reduces i+(d+e) into a running counter while target keeps invariant s8=d+e plus i. Tried o1 local, d+e+i, i*36 indexing, switch/if order */
+/* NON-MATCHING best attempt: best 98.1%: control flow now matches (whole init nested in if (g_9bd4f0 != 0) {...} else return 0; gives beqzl-to-epilogue, 97.6->98.1; for loop instead of if+do-while). Left: CW strength-reduces i+(d+e) into a running counter (extra addiu, s6..s8 shift) while target keeps s8=d+e and addu a2,s3,s8 per iteration. Tried unsigned vs int i (no change), plus earlier o1 local, d+e+i, i*36 indexing, switch/if order */
 #include "symbols.h"
 
 typedef struct {
@@ -28,7 +28,7 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
     if (g_9bd578 == 0) {
         int flags;
         int stride;
-        unsigned int i;
+        int i;
         int o2, o3;
         g_9bd578 = 1;
         if (g_9bd4f0 == 0) {
@@ -37,9 +37,7 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
         if (g_9bd4e8 == 0) {
             g_9bd4e8 = heap_allocFirstFit64(a->cnt2 * (a->cnt * 36));
         }
-        if (g_9bd4f0 == 0) {
-            return 0;
-        }
+        if (g_9bd4f0 != 0) {
         FUN_001785d0(a, c, 0);
         b->p = (int *)g_9bd4f0;
         b->n = a->cnt * a->cnt2;
@@ -62,15 +60,14 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
             break;
         }
         FUN_0019f340(b);
-        i = 0;
-        if (b->n != 0) {
-            do {
-                FUN_0019f350(g_9bd4e8 + i * 36, (int)a + a->off + i * stride, flags, a->w, a->h);
-                FUN_0019f360(g_9bd4f0 + i * 12, g_9bd4e8 + i * 36, i + (d + e), 0x40800000);
-                i++;
-            } while (i < b->n);
+        for (i = 0; i < b->n; i++) {
+            FUN_0019f350(g_9bd4e8 + i * 36, (int)a + a->off + i * stride, flags, a->w, a->h);
+            FUN_0019f360(g_9bd4f0 + i * 12, g_9bd4e8 + i * 36, i + (d + e), 0x40800000);
         }
         *(int *)(b->p + 2) = (int)a;
+        } else {
+            return 0;
+        }
     }
     r = 0;
     if (FUN_001230a0(FUN_001a04b0()) < 14) {
