@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.4%: re-scored alone after the row split 2026-11-17 */
+/* NON-MATCHING best attempt: best 91.4%: only case 0 differs (target: step+1, lw flags into t0, 'ori t0,t0,0x100' before lbu g_3d986b, later 'ori v0,t0,0x200'; two oris, no 0x300 fold). Tried 2026-11-22: flags|=0x100 ... flags|=0x200 as separate statements (=91.4%, same code); t=flags; t|=0x100; ...; t|=0x200 (96.2% by objdiff but folds to ori 0x300, 4 bytes short); single flags=flags|0x100|0x200 after the b2c/h3a stores (folds to 0x300, worse). Untried: static inline flag-setter helper, volatile on flags only, int (signed) flags type */
 #include "symbols.h"
 #include "challenge.h"
 #include "scene.h"
