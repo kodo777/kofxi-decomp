@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.8%: compiler emits the aac (a3) conversion before aa8 (t0) and folds the (float)t0 reconversion (392 vs 404 bytes); tried decl/stmt order of t0/a3, inlining t0 into x (74.6%), y-before-x (72%) */
+/* NON-MATCHING best attempt: best 84.8%: FUN_003411b0 takes only 3 args (src/fun_00341190.c), so a3 is just a dead/leftover origin temp. Retry 3 attempts all 72.6%: natural order ox(aa8),oy(aac) as int locals then x=ox+(g98+(float)(a0*d)); explicit (float)ox; static inline origin() helper - CW always folds the int trunc of ox/oy straight into x/y (no mtc1/cvt.s.w reconversion), target keeps trunc+reconvert. Untried: ox/oy via non-inline-able path, unsigned/short locals, x via separate float temp. Code below is the earlier 84.8% attempt (4-arg prototype passes a3). */
 #include "symbols.h"
 
 void FUN_003411b0(int a, int b, int c, int d);
