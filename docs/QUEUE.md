@@ -843,7 +843,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 831 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
 | 832 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
 | 833 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
-| 834 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | parked | parked after batch 20261118-003948 / batch note: best 89.0%: prologue reg order (target a0[4]->v0 first, u-24 in v0 then andi a1 in delay slot; ours swaps v0/v1, slti dest v0 vs at) and loop-hoist regs (target hoists g_9bd178->t4, opt0->t3); tried u as short/int/late, tt short copy of int t |
+| 834 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | failed | best 98.9%: only t/u reg swap left (target t=(a0[4]-15) in a2, u=(a1[4]-24) in a1; ours swapped, so slti v0 vs at). Fix that got 89->98.9: both ushort locals, assign u = a1[4]-24 BEFORE t = a0[4]-15 (schedule then matches), no hand-hoisting of g_9bd178/opt0 (loop regs t0-t3 now match; objdiff a4-a7 names are same regs). Next: declaration order of t/u, permuter |
 | 835 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
 | 836 | 0x308520 | FUN_00308520 | 336 | leaf | - |  | matched | src/fun_00308520.c |
 | 837 | 0x31c880 | FUN_0031c880 | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
