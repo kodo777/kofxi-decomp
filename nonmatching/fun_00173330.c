@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.4%: int a/b params with ushort casts, held/head if-else senses, head local h, q ptr for ring entry now match; remaining: x/y history-shift block order (target loads x0,y0 first, a3=0 after) and clamp n>64 branch-likely sense (beqzl vs bnezl, j=0 dup). tried loop vs unrolled, ternary-style clamp */
+/* NON-MATCHING best attempt: best 91.1%: history is ONE overlapping ushort array g_9b48a0 (x[1] is y[0]): ushort acc 0, loop j<2 {acc |= h[j]; h[j] = h[j+1];} then h[1] = a gives the target load/store order and keeps the or-with-zero (was 89.4%). Remaining: target builds a second base g_9b48a0+2 (separate t0/a2 regs; tried h pointer and a ushort[][2] view, both one base), r for a nonzero vs zero hoists andi a1,s1 above the loop (target does it in the else arm), clamp n>64 bnezl vs beqzl with j zero dup */
 #include "symbols.h"
 
 typedef struct Slot173330 {
@@ -22,8 +22,7 @@ typedef struct Slot173330 {
 } Slot173330;
 
 extern Slot173330 D_9B48C0[];
-extern unsigned short D_9B48A0[];
-extern unsigned short D_9B48A2[];
+extern unsigned short g_9b48a0[];
 extern void FUN_001717c0(void);
 
 /* FUN_00173330 0x173330, 672 bytes */
@@ -51,15 +50,13 @@ int FUN_00173330(int i, int a, int b)
     if (m & 0x800) p->v[3] = b; else p->v[3] = 0;
     if (m & 0x1000) p->v[4] = b; else p->v[4] = 0;
     if (m & 0x2000) p->v[5] = b; else p->v[5] = 0;
-    x = &D_9B48A0[i * 2];
-    y = &D_9B48A2[i * 2];
-    acc2 = 0;
+    acc = 0;
     for (j = 0; j < 2; j++) {
-        acc2 = (unsigned short)(acc2 | x[j]);
-        x[j] = y[j];
+        acc |= ((unsigned short (*)[2])g_9b48a0)[i][j];
+        ((unsigned short (*)[2])g_9b48a0)[i][j] = ((unsigned short (*)[2])g_9b48a0)[i][j + 1];
     }
-    y[0] = a;
-    if (a) r = acc2 | a;
+    ((unsigned short (*)[2])g_9b48a0)[i][1] = a;
+    if (a) r = acc | a;
     else r = a;
     p->prev = p->cur;
     p->cur = r;
