@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.0%: unsigned w/h, chained stores, (unsigned) cast on float->int, struct Quad fit; remaining diff is prologue register assignment (ox/oy/ptr in s5/s4/s3 vs ours s4/s3/s5, fs0/fs1 swapped for sin/cos, base lui placed early in target) not solved by local decl order or explicit pointer */
+/* NON-MATCHING best attempt: best 98.7%: fixed y store order (y[0]=y[2]=y, y[1]=y[3]=y+h), q computed+stored BEFORE ox/oy (90->98.7), q->x[i]/q->y[i] indexing, 2nd expr a*s+b*c (fixes mtc1 order). Remaining: reg allocation only - ox/oy/strength-reduced ptr s4/s3/s5 vs target s5/s4/s3, sin/cos results fs0/fs1 swapped. Untried: float decl order with this layout, ox/oy decl/placement inside loop scope, explicit ptr with new layout */
 #include "symbols.h"
 
 extern float FUN_00312900(int a);
@@ -22,28 +22,26 @@ void FUN_00302f50(int x, int y, int p2, unsigned w, unsigned h, int p5, int p6, 
     int i;
     int ox, oy;
     float c, s;
-    int *px, *py;
 
-    ox = x + (w >> 1);
-    oy = y + (h >> 1);
     q = &g_1cb0d00[g_1cb0c68];
     q->x[0] = q->x[1] = x;
     q->x[2] = q->x[3] = x + w;
-    q->y[0] = q->y[1] = y;
-    q->y[2] = q->y[3] = y + h;
+    q->y[0] = q->y[2] = y;
+    q->y[1] = q->y[3] = y + h;
+    ox = x + (w >> 1);
+    oy = y + (h >> 1);
     s = FUN_003128d0(ang);
     c = FUN_00312900(ang);
-    px = q->x;
-    for (i = 0; i < 4; i++, px++) {
+    for (i = 0; i < 4; i++) {
         int a, b;
-        px[0] -= ox;
-        b = px[4] - oy;
-        px[4] = b;
-        a = px[0];
-        px[0] = (unsigned)(a * c - b * s + 0.5);
-        px[4] = (unsigned)(b * c + a * s + 0.5);
-        px[0] += ox;
-        px[4] += oy;
+        q->x[i] -= ox;
+        b = q->y[i] - oy;
+        q->y[i] = b;
+        a = q->x[i];
+        q->x[i] = (unsigned)(a * c - b * s + 0.5);
+        q->y[i] = (unsigned)(a * s + b * c + 0.5);
+        q->x[i] += ox;
+        q->y[i] += oy;
     }
     q->w = w;
     q->h = h;
