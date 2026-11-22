@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.9%: prologue/jump table match; register allocation (e,m,s,so in s3,s0,s2,s1) and g_1d509c0 address CSE'd into s0 across the two FUN_001a3db0 calls (target rematerialises it), loop index regs. Tried ternary vs if(s) p+=0xE612, int vs uchar m, local decl order */
+/* NON-MATCHING best attempt: best 84.2%: with --rodata 0x404e90 0x404eac (jtbl). Fixed: case-4 loop 'unsigned short *q=...+g_1dde8c8; int x=q[2]; if(x) if((unsigned short)x==q[3])' gives target andi/4(a1)/6(a1) shape; case 6 'p=(char*)g_1d509c0; if(s) p+=0xE612;' gives addiu 0x7fff/0x6613. Left: g_1d509c0 address CSE'd into s0 across both FUN_001a3db0 calls (target rematerialises lui/addiu each use), and e/s/m in s0/s3/s2 vs target s3/s2/s0 (so=s1 ok); case 10 load order follows */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -20,6 +20,7 @@ void FUN_0033cc90(int a)
     char *e;
     unsigned short *d;
     char *f;
+    char *p;
     e = &g_9e8b10 + g_9e9730 * 1204;
     s = g_9e9730 != 0;
     m = g_sides[s].member[g_sides[s].b03].m01;
@@ -29,9 +30,10 @@ void FUN_0033cc90(int a)
         g_1dde8c8 = 0;
         if (*(unsigned short *)(e + 2) > 0) {
             do {
-                unsigned short x = *(unsigned short *)(&g_9e8b10 + g_9e9730 * 1204 + g_1dde8c8 * 2 + 4);
+                unsigned short *q = (unsigned short *)(&g_9e8b10 + g_9e9730 * 1204) + g_1dde8c8;
+                int x = q[2];
                 if (x != 0) {
-                    if (x == *(unsigned short *)(&g_9e8b10 + g_9e9730 * 1204 + g_1dde8c8 * 2 + 6)) {
+                    if ((unsigned short)x == q[3]) {
                         FUN_0033cfc0();
                     } else {
                         g_1dde8c8++;
@@ -51,8 +53,10 @@ void FUN_0033cc90(int a)
     case 6:
         g_1dde8c8 = 0;
         FUN_001a3db0(s_404e70, (int)g_1d509c0);
-        FUN_00127120(g_9cb290 + s * 0xE612 + m * 1202,
-                     (s ? (char *)g_1d509c0 + 0xE612 : (char *)g_1d509c0) + m * 1202, 1202);
+        p = (char *)g_1d509c0;
+        if (s)
+            p += 0xE612;
+        FUN_00127120(g_9cb290 + s * 0xE612 + m * 1202, p + m * 1202, 1202);
         FUN_001a3db0(s_404e80, (int)g_1d509c0);
         goto L10;
     case 8:
