@@ -1,0 +1,20 @@
+#include "symbols.h"
+
+/* FUN_00163080 0x163080, 128 bytes */
+int FUN_00163080(unsigned int a)
+{
+    unsigned char side = (a & 0xc) >> 2;
+    int i = (unsigned char)(((a & 0x30) >> 4) * 2);
+    int end = i + 2;
+    int *p;
+    if (i < end) {
+        p = (int *)&g_sides[(unsigned char)side] + i;
+        do {
+            if (p[0x24] == 0)
+                return i;
+            i++;
+            p++;
+        } while (i < end);
+    }
+    return i;
+}
