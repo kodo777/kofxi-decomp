@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.3%: stages 3/4 differ: target keeps p in a2/q in a1/t in a3 and reloads p then q between adds (sum chain s4,s3 accumulators), ours hoists both reloads and picks a3/a2/a1; tried t temp, separate sum vars, signed/unsigned q, decl order */
+/* NON-MATCHING best attempt: best 94.6%: size equal, only reg alloc left. Fix that took 85.3->94.6: one sum accumulator (sum += *p; per stage, no s1..s4 chain) and per stage 3/4 't=*p; g=t; sum+=*p; g=t+*q; sum+=(u8)*q;' (reload of p is scheduled before 2nd store). Left: target obj s0/o s5/h s1/g s2/a s4/d s3, f reuses obj's s0, sum reuses o's s5; ours obj s4/o s3/h s0/g s5/a s2/d s1. Stage 3/4: target d*5 in a0, p a2, q a1, t a3; ours v0/a1/a3/a2. Next: separate vars for e6c0 results, decl order, q as r+e+d*5 */
 #include "symbols.h"
 
 extern int FUN_0018a010(int);
@@ -24,7 +24,7 @@ int FUN_0013d540(char *obj)
     unsigned char t;
     signed char *q;
     unsigned char *p;
-    int sum, s1, s2, s3, s4;
+    int sum;
     if (o == 0) return 0;
     h = (*(unsigned int *)(o + 0xdc) & 0xc) >> 2;
     g = (*(unsigned int *)(obj + 0xdc) & 0xc) >> 2;
@@ -41,35 +41,36 @@ int FUN_0013d540(char *obj)
     if (r == 0) return 0;
     p = (unsigned char *)(r + (a + b * 8));
     g_415c78 = *p;
-    s1 = sum + *p;
+    sum += *p;
     r = FUN_0018dd20(1);
     if (r == 0) return 0;
     p = (unsigned char *)(r + a);
     g_415c80 = *p;
-    s2 = s1 + *p;
+    sum += *p;
     r = FUN_0018dd20(2);
     if (r == 0) return 0;
     p = (unsigned char *)(r + e);
     q = (signed char *)p + d * 5;
     t = *p;
     g_415c88 = t;
+    sum += *p;
     g_415c88 = t + *q;
-    s3 = s2 + *p;
-    s3 += (unsigned char)*q;
+    sum += (unsigned char)*q;
     r = FUN_0018dd20(3);
     if (r == 0) return 0;
     p = (unsigned char *)(r + c);
     q = (signed char *)p + d * 4;
     t = *p;
     g_415c90 = t;
+    sum += *p;
     g_415c90 = t + *q;
-    s4 = s3 + *p;
-    s4 += (unsigned char)*q;
+    sum += (unsigned char)*q;
     r = FUN_0018dd20(4);
     if (r == 0) return 0;
     p = (unsigned char *)(r + (g + (h * 3)));
     g_415c98 = *p;
-    sum = s4 + *p + f;
+    sum += *p;
+    sum += f;
     g_415ca0 = f;
     if (sum >= 16) sum = 15;
     return sum;
