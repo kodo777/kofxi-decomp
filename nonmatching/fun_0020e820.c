@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.2%: target keeps idx raw lhu in s0 and re-masks (andi) at each use, ours masks once into s0 after lhu v1; a2 ushort proto helped; tried int idx+casts, early return, decl order */
+/* NON-MATCHING best attempt: best 83.2%: target keeps idx raw lhu in s0 and re-masks (andi) at each use, ours masks once into s0 after lhu v1; a2 ushort proto helped; tried int idx+casts, early return, decl order; retry 3 more: static inline helper with ushort idx/c params (called once after if/else: 83.2% identical; called in each branch: duplicates body), short idx + (unsigned short) casts at uses (79.0%, gives lh) */
 #include "symbols.h"
 
 extern void FUN_0020a510(unsigned int mode, int a1, unsigned short a2, int *o1, int *o2, int *o3);
