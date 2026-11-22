@@ -724,7 +724,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 712 | 0x307f20 | FUN_00307f20 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
 | 713 | 0x308480 | FUN_00308480 | 160 | leaf | - |  | matched | src/fun_00308480.c |
 | 714 | 0x330180 | FUN_00330180 | 160 | leaf | - |  | matched | src/fun_00330180.c |
-| 715 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | failed | best 90.5%: unsigned char v + uchar return (caller's prototype) fixes daddiu a1,0,6 (89.0->90.5). Remaining: layout. Early 'if (mode!=8) return v;' gives target's beq/nop/b+move for the first test, but a following 'if (o0==2) return v;' gets bne/nop/b and o1 gets the beql; '//' merge gives bnel. Untried: mode early-return then o0 as a switch/one-case form, or nested if (o0!=2) { if (...) v=6; } after the early return |
+| 715 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked tier 20261122-172500: 89% -> 90.5% (gain) / batch note: best 90.5%: unsigned char v + uchar return (caller's prototype) fixes daddiu a1,0,6 (89.0->90.5). Remaining: layout. Early 'if (mode!=8) return v;' gives target's beq/nop/b+move for the first test, but a following 'if (o0==2) return v;' gets bne/nop/b and o1 gets the beql; '//' merge gives bnel. Untried: mode early-return then o0 as a switch/one-case form, or nested if (o0!=2) { if (...) v=6; } after the early return |
 | 716 | 0x342800 | FUN_00342800 | 160 | leaf | - |  | matched | src/fun_00342800.c |
 | 717 | 0x3428a0 | FUN_003428a0 | 160 | leaf | - |  | matched | src/fun_003428a0.c |
 | 718 | 0x356b80 | FUN_00356b80 | 160 | leaf | - |  | matched | src/fun_00356b80.c |
