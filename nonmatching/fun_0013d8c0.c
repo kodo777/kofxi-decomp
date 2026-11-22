@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best ~85.5%: switch ok; case1/2 schedule differs (target loads table byte before p[0x25b] reload; ours hoists p load / table addr in a0). tried v-temp, p[..] index, |= order, ternary k */
+/* NON-MATCHING best attempt: best 86.4%: k chain (else if <0 k=2 else 1) and case0 (t=FUN(); t+=g) now match; only case1/2 reg alloc differs: ours table addr in a0 and p[0x25b] reload before addu, target table addr v1, addu before reload, ori in v1. tried: v-temp int/uchar, n+= before/after |=, |= before tbl read (84.6%) */
 #include "symbols.h"
 
 /* FUN_0013d8c0 0x13D8C0, 352 bytes */
@@ -7,15 +7,18 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
     int k;
     int m;
     int t;
-    int v;
+    unsigned char v;
     if (!(*(int *)(p + 0x490) & 0x2000)) {
         k = 0;
+    } else if (*(int *)(p + 0x1c) < 0) {
+        k = 2;
     } else {
-        k = (*(int *)(p + 0x1c) >= 0) ? 1 : 2;
+        k = 1;
     }
     switch (k) {
     case 0:
-        t = FUN_0013df70() + g_415c68;
+        t = FUN_0013df70();
+        t += g_415c68;
         if (t < 0) t = 0;
         if (t >= 8) t = 7;
         p[0x25b] = t;
