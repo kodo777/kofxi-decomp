@@ -1783,7 +1783,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1771 | 0x12e830 | FUN_0012e830 | 144 | rest | calls1 | 0018de30 | matched | src/fun_0012e830.c |
 | 1772 | 0x13d0c0 | FUN_0013d0c0 | 144 | rest | calls2 | 0013faf0 0018a010 | matched | src/fun_0013d0c0.c |
 | 1773 | 0x13d2d0 | FUN_0013d2d0 | 144 | rest | calls2 | 0013db70 00140740 | matched | src/fun_0013d2d0.c |
-| 1774 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | parked | parked after batch 20261104-215659 / batch note: best 81.3%: target loads o->0xdc into a0 in bnezl delay slot (before r=0) and keeps early-return shape; ours schedules the 0xdc load after a->0x490 load. Tried inline expr, local f before/after r=0, if(o){} block (71%), r+=4 vs r=4 |
+| 1774 | 0x13dc70 | FUN_0013dc70 | 144 | rest | calls2 | 00183570 0018a010 | matched | src/fun_0013dc70.c |
 | 1775 | 0x13fa60 | FUN_0013fa60 | 144 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013fa60.c |
 | 1776 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | stage_outcodeFar stage_outcode cam_outcode | parked | parked tier 20261119-235940: 98.8% register-only -> permuter / batch note: best 98.8%: u16 callee returns plus one expression (u16 code = a / b / far) fixes operand order; only the result register differs (ours v1 then a0, target keeps it in v0). No gain from: int s then u16 code from far or s (98.6), code from far then or-assign s (95.5, extra andi), static inline helper returning u16 (98.8), int code with u16 cast (98.8) |
 | 1777 | 0x1444c0 | FUN_001444c0 | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
