@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.6%: structure/offsets right (arg = &g_menuCtx->in, 0x29C = 3x40-byte sprite slots with Ramp at +0x18; FUN_0012fb50 a1 = o->fdc reused from loop test; jump table --rodata 0x3ef800 0x3ef820). Remaining: register allocation - target keeps the pre-loop x/y webs in s1/s0 (ours a1/a0 until the 0x600 adjust), spills x/y, p, c, fy to stack and gives s0 alpha, s5 fl, s6 i, s7 d, s8 fx; 0x600/0x604 blocks want beqzl+lwc1 in delay slot; li a0,5 hoisted before g_1dde820 compare. Tried x0/y0 copies (int) vs x/y used directly, separate px/py, alpha if/else form, unsigned frame compare */
+/* NON-MATCHING best attempt: best 93.0%: (was 90.6%) alpha is int (li s0,255 addiu, passed unmasked) and c/d are unsigned short locals assigned chained 'c = s->w = w >> 16' with int-param prototypes for FUN_0032dee0/FUN_00206b30/FUN_002067b0 (gives target's andi 0xff then andi 0xffff at c*8 and before the calls); FUN_00206b30 x/y params int (target sign-extends). Remaining: register allocation only - pre-loop x/y webs in s1/s0 (ours a1/a0 until 0x600 adjust; 0x600/0x604 blocks want beqzl+lwc1 delay slot), target spills c to sq 0xc0 and keeps d in s7, fl s5 (ours s0), px/py s1/s2 (ours s3/s5), s = o->spr in s3 (ours s2), i++ is daddiu (ours addiu: try a 64-bit/other-typed counter), pal/res stack slots 0x100/0x110 swapped. Tried this pass: ushort params (worse), uchar c/d with (unsigned short) casts (93.0%, wrong masks) */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -77,7 +77,7 @@ extern int FUN_00160790(Ramp *p);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_0031e550(void);
 extern void FUN_0032dc80(void *a, int b);
-extern void FUN_0032dee0(unsigned short a, unsigned short b, void *c, int d);
+extern void FUN_0032dee0(int a, int b, void *c, int d);
 extern void FUN_00206b30(int x, int y, int u, int v, int s, unsigned char fl);
 extern void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags);
 
@@ -96,9 +96,9 @@ void FUN_00206df0(MenuObj *o)
     int off;
     char *p;
     unsigned int w;
-    unsigned char c, d;
+    unsigned short c, d;
     unsigned short *pal;
-    unsigned char alpha;
+    int alpha;
     unsigned char fl;
     int fx, fy;
     int res;
@@ -181,10 +181,8 @@ void FUN_00206df0(MenuObj *o)
             w = *(unsigned int *)p;
             s->pal = w;
             s->b14 = w >> 8;
-            c = w >> 16;
-            s->w = w >> 16;
-            d = w >> 24;
-            s->h = w >> 24;
+            c = s->w = w >> 16;
+            d = s->h = w >> 24;
             if (g_1dde820 == 5) {
                 FUN_00127120(g_menuCtx->f6E, g_1c09bf0 + (o->chr * 0xc00 + s->pal * 16), 32);
             } else if (g_menuCtx->f14) {
