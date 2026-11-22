@@ -1,16 +1,19 @@
-/* NON-MATCHING best attempt: best 90.9% (retry 3 attempts: 90.7/81.8/76.8%): tried tbl[i-1] instead of g_3dcb6c (same bytes, layout unchanged), inverted 'if (a > tbl) return 0; return 1' (folds to xori), nested ifs under i<20 (slti still goes to at not v0, missing explicit 'b end; v0=0' block for i>=20). Untried: result variable for i<20, switch/goto layout, int a & 0xff with separate locals */
+/* NON-MATCHING best attempt: best 97.6% (was 90.9%): layout now exact via 'if (i==0) { if (tbl[i]>=a) return 1; } else { if (!(i<20)) return 0; if (tbl[i-1]<a) { if (tbl[i]>=a) return 1; } } return 0;' -- the '!(i<20)' early return gives slti v0 + bnez, else-branch + one shared return 0 avoids xori folding. Remaining: the two 'tbl[i] >= a' compares put slt in v0 instead of at (and i==0 block regs v1/a1 vs v0/v1, andi in place on a0); '!(tbl[i] < a)' same bytes. Untried: int a with (a & 0xff) local, short-circuit && form under i<20, separate result var for the tbl[i] compare */
 #include "symbols.h"
 
 /* FUN_0013e750 0x13E750, 160 bytes */
 int FUN_0013e750(unsigned char a, int i)
 {
     if (i == 0) {
-        if (g_3dcb70[i] >= a) {
+        if (!(g_3dcb70[i] < a)) {
             return 1;
         }
-    } else if (i < 20) {
+    } else {
+        if (!(i < 20)) {
+            return 0;
+        }
         if (g_3dcb70[i - 1] < a) {
-            if (g_3dcb70[i] >= a) {
+            if (!(g_3dcb70[i] < a)) {
                 return 1;
             }
         }
