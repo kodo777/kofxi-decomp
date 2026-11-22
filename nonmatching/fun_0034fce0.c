@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.4%: s3 should hold &g_1dedddc0 from before clearBuf call (lui/addiu in prologue, n0/n4 loaded via s3, s2=s3 copy for entry ptr); ours folds n0/n4 to direct lui+lw and allocs h in s1; frame 0x3e0 vs 0x3f0 (s5 save missing in some variants). Tried: array vs struct global, local Hdr *h, decl order of locals (no effect), /20 divide (correct). */
+/* NON-MATCHING best attempt: best 91.1%: fixed: h=&g_1dedddc0 BEFORE clearBuf call (s3 in prologue), Hdr *h declared before E0 *p (s2/s3 right), FUN_0034a460 takes (n, &g_3d4088[i]), sel block: local q=g_3d4088 for f44/f41/b20 but direct g_3d4088[sel] for f48/f43 (reload after g_1de4308 store), packet word as k=0; k+=eaa; k<<=8;... (gives move a3,zero + addu). Left: n0 still folded to lui+lw (n4 via s3 ok); loop i=0/p=h/off=0 init order; extra nop after sb f42; clamp slti v1 vs slti at; packet block scheduling (s_9e9550/sw 0x70 too early, ea8 loaded early) */
 #include "symbols.h"
 
 typedef struct E0 {
@@ -44,7 +44,7 @@ extern char D_9e9570[];
 extern char s_9e9550[];
 extern void FUN_0020d6c0(void *a, void *b);
 extern unsigned char FUN_0034a4e0(void *a);
-extern int FUN_0034a460(int a);
+extern int FUN_0034a460(int n, void *p);
 extern unsigned char FUN_0034a590(void *a);
 extern void FUN_00350250(void);
 extern void FUN_0034fc60(void);
@@ -57,18 +57,18 @@ void FUN_0034fce0(void)
 {
     int i;
     unsigned short sel;
-    E0 *p;
     Hdr *h;
+    E0 *p;
     unsigned int w;
     unsigned char t;
     E1 *q;
 
+    h = &g_1dedddc0;
     clearBuf_1de4380();
     sel = 0xffff;
-    h = &g_1dedddc0;
     g_1de4368 = h->n0 / 20;
     if (g_1dfbe70 < 5 && h->n4 != 0) {
-        for (i = 0, p = (E0 *)h; i < h->n4; i++, p++) {
+        for (p = (E0 *)h, i = 0; i < h->n4; i++, p++) {
             FUN_0020d6c0(&g_3d4088[i], p->f0c);
             FUN_00129f70(g_3d4088[i].b20, p->f0c);
             w = p->f98;
@@ -83,7 +83,7 @@ void FUN_0034fce0(void)
             }
             if (g_1dfbea9 == 1 || g_1dfbea8 == g_3d4088[i].f44
                 || (g_1dfbea9 == 2 && g_3d4088[i].f41 == 1)) {
-                if (g_3d4088[i].f40 == 1 && FUN_0034a460(g_1dfbe70) == 0) {
+                if (g_3d4088[i].f40 == 1 && FUN_0034a460(g_1dfbe70, &g_3d4088[i]) == 0) {
                     if (g_1dfbea9 != 0) {
                         if (!(FUN_0034a590(&g_3d4088[i]) & 1)) {
                             sel = i;
@@ -96,27 +96,27 @@ void FUN_0034fce0(void)
         }
     }
     if (sel != 0xffff) {
-        q = &g_3d4088[sel];
-        g_1de4308 = q->f44;
-        if (g_1dfbea9 == 2 && q->f41 == 1) {
+        q = g_3d4088;
+        g_1de4308 = q[sel].f44;
+        if (g_1dfbea9 == 2 && q[sel].f41 == 1) {
             g_1de4308 = g_1dfbea8;
         }
-        q = &g_3d4088[sel];
-        g_3d40b0 = q->f48;
-        g_9e9500 = q->f43;
+        g_3d40b0 = g_3d4088[sel].f48;
+        g_9e9500 = g_3d4088[sel].f43;
         if (g_9e9500 <= 0) {
             g_9e9500 = 1;
         }
         if (g_9e9500 >= 100) {
             g_9e9500 = 99;
         }
-        FUN_00129f70(D_9e9570, g_3d4088[sel].b20);
+        FUN_00129f70(D_9e9570, q[sel].b20);
         FUN_00127120(g_1dfbdd0 + (g_1dfbe70 << 5), &g_3d4088[sel], 0x20);
         g_1dfbe70 += 1;
         FUN_002099d0(FUN_00350250);
     } else if (g_1de4370 == g_1de4368) {
         Pkt pk;
         unsigned char v;
+        int k;
         if (g_1dedd90 == 0) {
             v = g_9e94f0;
         } else {
@@ -127,7 +127,14 @@ void FUN_0034fce0(void)
         pk.a = 1;
         g_1de4308 = g_1dfbea8;
         pk.c = 0;
-        pk.v = (((((g_1dfbeaa << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
+        k = 0;
+        k += g_1dfbeaa;
+        k <<= 8;
+        k += v;
+        k <<= 8;
+        k += g_1dfbea9;
+        k <<= 8;
+        pk.v = k + g_1dfbea8;
         FUN_00129f70(pk.s, s_9e9550);
         FUN_0020fe58(g_1ddeab8, 0x1110, &pk, 0x37c);
         FUN_00347260(FUN_00350150);
