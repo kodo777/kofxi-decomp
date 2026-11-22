@@ -788,7 +788,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 776 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
 | 777 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
 | 778 | 0x307fc0 | FUN_00307fc0 | 224 | leaf | - |  | matched | src/fun_00307fc0.c |
-| 779 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 82.3%: target keeps base copy + byte offset + separate &arr[i] pointer (t2/t3/t4) and v1 as node; ours folds them and allocates regs differently; tried base/off, ptr-increment, indexed forms |
+| 779 | 0x3083a0 | FUN_003083a0 | 224 | leaf | - |  | matched | src/fun_003083a0.c |
 | 780 | 0x336a10 | FUN_00336a10 | 224 | leaf | - |  | matched | src/fun_00336a10.c |
 | 781 | 0x3541d0 | FUN_003541d0 | 224 | leaf | - |  | matched | src/fun_003541d0.c |
 | 782 | 0x12f700 | FUN_0012f700 | 240 | leaf | - |  | matched | src/fun_0012f700.c |
