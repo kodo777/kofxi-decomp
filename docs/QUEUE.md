@@ -1342,7 +1342,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1330 | 0x13afc0 | FUN_0013afc0 | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
 | 1331 | 0x13cee0 | FUN_0013cee0 | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
 | 1332 | 0x13e4f0 | FUN_0013e4f0 | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e4f0.c |
-| 1333 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | parked | parked after batch 20261102-104716 / batch note: best 85.0%: 6 variants (operand order, locals, char* base) all compile to same code; target keeps count in a1/base in a0 and loads q[idx] before n*2 shift, ours swaps regs and schedules shift first |
+| 1333 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | failed | best 85.0%: u16 *q=p+1; return (char*)(q + *p) + q[idx]; gets the target instruction order (q[idx] load before n*2 shift) but n/q regs swapped (ours a0=n,a1=q; target a1=n,a0=q) and final addu operands swapped. Worse (more insns, folded 0x2 offset): n=*p++ then p+n/p[idx]; struct {u16 count; u16 ofs[]} with &t->ofs[t->count]. Register-only now: permuter candidate |
 | 1334 | 0x142270 | FUN_00142270 | 80 | rest | calls2 | 001635f0 00189fe0 | matched | src/fun_00142270.c |
 | 1335 | 0x145040 | FUN_00145040 | 80 | rest | calls1 | 00162fc0 | matched | src/fun_00145040.c |
 | 1336 | 0x145460 | FUN_00145460 | 80 | rest | calls1 | 00142270 | matched | src/fun_00145460.c |

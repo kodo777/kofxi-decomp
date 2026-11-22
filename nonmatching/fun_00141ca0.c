@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.0%: 6 variants (operand order, locals, char* base) all compile to same code; target keeps count in a1/base in a0 and loads q[idx] before n*2 shift, ours swaps regs and schedules shift first */
+/* NON-MATCHING best attempt: best 85.0%: u16 *q=p+1; return (char*)(q + *p) + q[idx]; gets the target instruction order (q[idx] load before n*2 shift) but n/q regs swapped (ours a0=n,a1=q; target a1=n,a0=q) and final addu operands swapped. Worse (more insns, folded 0x2 offset): n=*p++ then p+n/p[idx]; struct {u16 count; u16 ofs[]} with &t->ofs[t->count]. Register-only now: permuter candidate */
 #include "symbols.h"
 
 extern int FUN_0018d890(unsigned short idx, unsigned int flags);
@@ -7,7 +7,6 @@ extern int FUN_0018d890(unsigned short idx, unsigned int flags);
 char *FUN_00141ca0(unsigned short a0, unsigned int a1, int idx)
 {
     unsigned short *p = (unsigned short *)FUN_0018d890(a0, a1);
-    char *b = (char *)p + 2;
-    unsigned int n = *p;
-    return b + n * 2 + *(unsigned short *)(b + idx * 2);
+    unsigned short *q = p + 1;
+    return (char *)(q + *p) + q[idx];
 }
