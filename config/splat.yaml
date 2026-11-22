@@ -954,7 +954,7 @@ segments:
       - [0x765F0, c, fun_001764f0]   # game
       - [0x76640, c, fun_00176540]   # game
       - [0x76680, c, fun_00176580]   # game
-      - [0x766D0, asm, game_1765d0]   # game
+      - [0x766D0, c, fun_001765d0]   # game
       - [0x76790, c, fun_00176690]   # game
       - [0x76860, c, fun_00176760]   # game
       - [0x769A0, c, fun_001768a0]   # game
