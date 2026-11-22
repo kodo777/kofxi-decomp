@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.7%: only prologue scheduling differs (target: lw g_1dde8c8 then mult then lui/sh g_1dde8a8 store; ours hoists mult/sh earlier). Tried struct-array vs char-ptr indexing, store before/after load, index temp, short vs int loop var */
+/* NON-MATCHING best attempt: best 88.7%: only prologue scheduling differs (target: lui/lw g_1dde8c8 late then mult then sh g_1dde8a8; ours hoists lui hi(g_1dde8c8) to slot 5 and mult/sh before lw). Tried (parked tier): LIST-pointer local like FUN_0033d070 (worse, base add order flips), inline ((ListEnt*)(&g_9e8b10+idx*0x4B4))->v[k] with store after load, volatile casts on the g_1dde8c8 load and g_1dde8a8 store: all unchanged 88.7%. Likely permuter/reg-alloc territory */
 #include "symbols.h"
 
 extern unsigned char g_9e9730;
@@ -10,7 +10,11 @@ extern void FUN_0033bb30(int a);
 extern void FUN_0033d070(int a);
 extern void FUN_003059e0(void *a);
 
-typedef struct { int pad; unsigned short h[0x4B0 / 2]; } Ent4B4;
+typedef struct ListEnt33ba50 {
+    short pad0;
+    unsigned short count;
+    unsigned short v[1];
+} ListEnt33ba50;
 
 /* FUN_0033ba50 0x33BA50, 224 bytes */
 void FUN_0033ba50(int arg)
@@ -19,9 +23,8 @@ void FUN_0033ba50(int arg)
     unsigned short v;
     unsigned short *p;
 
-    int k = g_1dde8c8;
-    v = ((Ent4B4 *)&g_9e8b10)[g_9e9730].h[k];
-    g_1dde8a8 = 0;
+    v = ((ListEnt33ba50 *)(&g_9e8b10 + g_9e9730 * 0x4B4))->v[*(volatile int *)&g_1dde8c8];
+    *(volatile short *)&g_1dde8a8 = 0;
     i = 0;
     if (v != 0 && FUN_0033c3d0(v) == 0) {
         p = g_3d33f0;
