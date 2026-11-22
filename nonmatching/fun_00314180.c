@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.3%: compiler folds 0x7100-0x8000 to -0xf00 (target keeps addiu 0x7100 then -0x8000); loop reg alloc (t/a regs for g_1dc0370 hi, dsll32 p placement) differs; header pcpyld order differs. g_1dc0370 retyped int *volatile */
+/* NON-MATCHING best attempt: best 83.3% (this run 77.3%): computing y=(int)f*16+0x7100 before the flag test, or via an inline scaleY(y) helper, keeps the target's separate addiu 0x7100 / addiu -0x8000 (no -0xf00 fold) but then the conversion is hoisted out of the branch (target duplicates lwc1/trunc/sll/addiu 0x7100 in both arms with beqzl); a ternary folds to -0xf00 like if/else. Untried: macro-duplicated expression in both arms with a volatile/separate temp, p reg alloc */
 #include "symbols.h"
 
 /* FUN_00314180 0x314180, 688 bytes */
