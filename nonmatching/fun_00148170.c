@@ -1,13 +1,9 @@
-/* NON-MATCHING best attempt: best 89.3%: only regalloc differs in the i*0x248 chain (target keeps offset in a1/t0, ours a3/a4) and byte/member addu dest regs; load order i,t,v,n,x and case 0,1,2 order fixed; case 0 via p=&b28 + p[1],p[2] shared; i*=0x248 / o temp / Side* all give same or worse */
+/* NON-MATCHING best attempt: best 92.2%: natural g_sides[i].member[g_sides[i].b29].s08 form (all 3 cases) beats the old 89.3% pointer form; remaining: case 0 target CSEs one base (b28 + off, lbu 1/2) and one member base in t0, ours builds separate b29/b2a bases (+12 bytes); cases 1/2 regalloc only (target writes i*0x248 back into a1, ours a3). Tried (&b28)[1]/[2] (same 92.2%), p=&b28 + SideMember *m locals (84.6%) */
 #include "symbols.h"
 #include "scene.h"
 
 extern int FUN_00143850(char *p, unsigned short v);
 extern unsigned short math_compareOp(int a, int b, int c);
-
-#define B1(i) (*((unsigned char *)((char *)&g_sides[0].b29 + (i) * 0x248)))
-#define B2(i) (*((unsigned char *)((char *)&g_sides[0].b2a + (i) * 0x248)))
-#define MS(k, i) (*(short *)((char *)&g_sides[0].member[0].s08 + (i) * 0x248 + (k) * 0x20))
 
 /* FUN_00148170 0x148170, 368 bytes */
 int FUN_00148170(unsigned short *a, char *b)
@@ -20,36 +16,15 @@ int FUN_00148170(unsigned short *a, char *b)
     int r;
     switch (t) {
     case 0:
-        {
-            unsigned char *p;
-            char *m;
-            i *= 0x248;
-            p = (unsigned char *)((char *)&g_sides[0].b28 + i);
-            m = (char *)&g_sides[0].member[0].s08 + i;
-            r = 0;
-            r += *(short *)(m + p[1] * 0x20);
-            r += *(short *)(m + p[2] * 0x20);
-        }
+        r = 0;
+        r += g_sides[i].member[g_sides[i].b29].s08;
+        r += g_sides[i].member[g_sides[i].b2a].s08;
         break;
     case 1:
-        {
-            unsigned char *p;
-            char *m;
-            i *= 0x248;
-            p = (unsigned char *)&g_sides[0].b29 + i;
-            m = (char *)&g_sides[0].member[0].s08 + i;
-            r = *(short *)(*p * 0x20 + m);
-        }
+        r = g_sides[i].member[g_sides[i].b29].s08;
         break;
     case 2:
-        {
-            unsigned char *p;
-            char *m;
-            i *= 0x248;
-            p = (unsigned char *)&g_sides[0].b2a + i;
-            m = (char *)&g_sides[0].member[0].s08 + i;
-            r = *(short *)(*p * 0x20 + m);
-        }
+        r = g_sides[i].member[g_sides[i].b2a].s08;
         break;
     }
     if (math_compareOp(r, n, x) != 0) {
