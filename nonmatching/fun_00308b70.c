@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.8%: structure/offsets right (3x-unrolled 103ac8 loops, __int128 out ptr with out++, g_nodes2 first test, sq zero stores). Diffs: s0/s4 swapped (target s=s0,out=s4; out loaded first), (n<<16)>>2>>6 folds to >>8 in ours, out[4] 64-bit constant building order (y<<37 / 0x20000000<<32 or'ing), z[] init order. Tried decl order permutations, t=r->tex local, ternary x/y. */
+/* NON-MATCHING best attempt: best 97.6%: only s0/s4 swap left (target s=s0, out=s4; ours out=s0, s=s4). Fixed from 86.8%: out[4] is a GS TEX0-style or-chain x | 0x0000000621310000 | (u64)y<<37 | 0x2000000000000000 (cld term last, base1==0 branch uses 0xe<<32 not low 0xe), shifts as (n<<16)/4/64 (CW keeps srl 2; srl 6). Tried for(s=g;s->r;s++) and index g[j] loops (same swap, and lose the g_nodes2 reloc name), s assigned before out. Next: permuter on regalloc. */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -47,12 +47,12 @@ void FUN_00308b70(void)
     S308b70 *s;
     unsigned int z[4];
 
+    s = g_nodes307c60;
     out = (__int128 *)g_1d31e58;
     z[0] = 0;
     z[1] = 0;
     z[2] = 0;
     z[3] = 0;
-    s = g_nodes307c60;
     if (g_nodes2_307c60 != 0) {
         do {
             s->b4 = out;
@@ -65,18 +65,18 @@ void FUN_00308b70(void)
                 Q(2) = 0;
                 Q(3) = 63;
                 n = t->idx;
-                x = (n < 7) ? ((((n << 16) >> 2) >> 6) + 13440) : 15232;
-                y = (n < 7) ? ((((n << 10) >> 2) >> 6) + 16000) : 16028;
+                x = (n < 7) ? ((n << 16) / 4 / 64 + 13440) : 15232;
+                y = (n < 7) ? ((n << 10) / 4 / 64 + 16000) : 16028;
                 if (r->base1) {
                     if (g_1d33ba0[n] == 8)
-                        Q(4) = x | 0x2000000621310000ULL | ((unsigned long long)y << 37);
+                        Q(4) = (unsigned long long)x | 0x0000000621310000ULL | ((unsigned long long)y << 37) | 0x2000000000000000ULL;
                     else
-                        Q(4) = x | 0x2000000621410000ULL | ((unsigned long long)y << 37);
+                        Q(4) = (unsigned long long)x | 0x0000000621410000ULL | ((unsigned long long)y << 37) | 0x2000000000000000ULL;
                 } else {
                     if (g_1d33ba0[n] == 8)
-                        Q(4) = x | 0x200000062131000eULL | ((unsigned long long)y << 37);
+                        Q(4) = (unsigned long long)x | 0x0000000e21310000ULL | ((unsigned long long)y << 37) | 0x2000000000000000ULL;
                     else
-                        Q(4) = x | 0x200000062141000eULL | ((unsigned long long)y << 37);
+                        Q(4) = (unsigned long long)x | 0x0000000e21410000ULL | ((unsigned long long)y << 37) | 0x2000000000000000ULL;
                 }
                 Q(5) = 6;
                 Q(6) = 0;
