@@ -414,7 +414,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 402 | 0x342d00 | FUN_00342d00 | 48 | leaf | - |  | matched | src/fun_00342d00.c |
 | 403 | 0x342eb0 | FUN_00342eb0 | 48 | leaf | - |  | matched | src/fun_00342eb0.c |
 | 404 | 0x351fa0 | FUN_00351fa0 | 48 | leaf | - |  | matched | src/fun_00351fa0.c |
-| 405 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | parked | 48 B, five stores 810,7c0,7d0,7c8,7e0 into one region: ours pre-hoists lui a0/v1 and reuses it, target repeats lui v1 / sw at the end. Best 82.5% (3 words) at -O3/-O4. Tried store permutations, chained assignment, pointer type for 7c8, 7c0-first. optsweep: no lower level or opt_* off improves on 3 words. Revisit after the struct pass. |
+| 405 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | matched | src/fun_00352210.c |
 | 406 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | parked | 48 B, g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF on u16s. Target keeps 0x3fff in a register (daddiu a2) with xor, andi 0xffff, andi 0x3fff; CW folds the constant into xori (best 43.8%). Tried casts, short/int mask locals. optsweep: equal length only at -O2 (10 of 12 words differ), nothing at -O4. Revisit after the struct pass. |
 | 407 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
 | 408 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
