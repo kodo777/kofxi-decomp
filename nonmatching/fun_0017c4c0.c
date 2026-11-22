@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.6%: logic matches; reg alloc differs (target s1=sub ptr, s2=arg/in, s3=i*2 CSE, s4=entry; ours s5=sub, s1=arg), slti at vs v0 in case 0x11, per-byte symbols g_92edf7.. (D_) not split; tried decl order, case order (CW tests cases in reverse source order), if-chain for mode */
+/* NON-MATCHING best attempt: best 94.1% (was 85.6%): y offset as static inline short calcY(short y){short off=g_9cb280?8:20; y+=off; if(g_sceneId==780)y+=16; return y;} computed once for both header calls and called as calcY(g_363890[i]+6) in the loop fixed size (2864) and the ternary/sext shape. Left: s-reg allocation (target s0=i s1=sub s2=arg/in s3=&g_363888[i] s4=entry s5=xx/k; ours s1=arg/in/k s2=entry s3=sub), call-arg scheduling in the k loop (g_363930[ch] address order, lui 0x4188/0x4400 placement), slti at vs v0 in case 0x11. Untried: s as e->s member access without a pointer local, k/xx sharing one variable, register keyword */
 #include "symbols.h"
 
 typedef struct {
@@ -41,6 +41,14 @@ extern void FUN_0017cff0(int);
 extern void FUN_0017d2e0(void);
 extern int FUN_0017d260(char *);
 
+static inline short calcY(short y)
+{
+    short off = g_9cb280 ? 8 : 20;
+    y += off;
+    if (g_sceneId == 780) y += 16;
+    return y;
+}
+
 /* FUN_0017c4c0 0x17C4C0, 2864 bytes */
 void FUN_0017c4c0(int a)
 {
@@ -49,7 +57,7 @@ void FUN_0017c4c0(int a)
     NameEnt *e;
     unsigned short in;
     int t;
-    int xx;
+    short xx;
     unsigned char k;
 
     i = a;
@@ -205,24 +213,17 @@ void FUN_0017c4c0(int a)
     if (!(e->flags & 8)) {
         s->ch[s->pos] = s->sel;
     }
-    xx = (short)(g_363890[i] + (g_9cb280 ? 8 : 20));
-    if (g_sceneId == 780) xx = (short)(xx + 16);
+    xx = calcY(g_363890[i]);
     FUN_001788c0(g_363888[i], xx, 17.0f, 512.0f, s_366210, g_9bd538, 0, 1, -1, 0);
-    xx = (short)(g_363890[i] + (g_9cb280 ? 8 : 20));
-    if (g_sceneId == 780) xx = (short)(xx + 16);
     FUN_001788c0(g_363888[i] + 80, xx, 17.0f, 512.0f, s_366138, g_9bd538, 0, 1, -1, 0);
 
     for (k = 0; k < 4; k++) {
         if (k == s->pos) {
             if (e->flags & 1) {
-                xx = (short)(g_363890[i] + 6 + (g_9cb280 ? 8 : 20));
-                if (g_sceneId == 780) xx = (short)(xx + 16);
-                FUN_001788c0(g_363888[i] + 96 + k * 16, xx, 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
+                FUN_001788c0(g_363888[i] + 96 + k * 16, calcY(g_363890[i] + 6), 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
             }
         } else {
-            xx = (short)(g_363890[i] + 6 + (g_9cb280 ? 8 : 20));
-            if (g_sceneId == 780) xx = (short)(xx + 16);
-            FUN_001788c0(g_363888[i] + 96 + k * 16, xx, 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
+            FUN_001788c0(g_363888[i] + 96 + k * 16, calcY(g_363890[i] + 6), 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
         }
     }
 
