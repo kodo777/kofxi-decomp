@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.4%: prologue schedule differs (target does dsll32/dsra32 of param and lui's in different order, base regs t0/t1/t2), operand order of b28+(v&0xf) addu; tried mp local, idx/s2 order, hi placement, inline hi */
+/* NON-MATCHING best attempt: best 92.0%: size now matches; 'h3a4 = h3a4 & ~0x80' (not &=) gives target's li -129/and (90.4->92.0). Left: prologue order (target does dsll32/dsra32 + andi v&0xf before lui g_sides+0x28; declaring lo/hi before side made no change), addu operand order of q=idx+arg (target a3,s3; ours s3,a3 for both &arg->b0a[idx] and idx+arg->b0a), ternary d: target beqz (not beqzl) with d in a1 and lh h14 scheduled after li 0x2a0, addu h14,d operand order. Untried: x0 = (short)d + h14, d as short, q=(char*)arg+idx+10 */
 #include "symbols.h"
 #include "scene.h"
 
@@ -43,22 +43,23 @@ extern unsigned short tbl_363e90[];
 /* FUN_001854f0 0x1854F0, 560 bytes */
 void FUN_001854f0(F1854f0Arg *arg, short v)
 {
-    int s = arg->side * 0x248;
     unsigned char hi = (v & 0xf0) >> 4;
+    int lo = v & 0xf;
+    int s = arg->side * 0x248;
     F1854f0Obj **mp = (F1854f0Obj **)((char *)&g_sides[0].memberPtr[0] + s);
-    unsigned char idx = ((unsigned char *)&g_sides[0].b28 + s)[v & 0xf];
+    unsigned char idx = ((unsigned char *)&g_sides[0].b28 + s)[lo];
     F1854f0Inner *s2 = mp[*((unsigned char *)&g_sides[0].b03 + s)]->inner;
     F1854f0Obj *o2 = mp[idx];
     F1854f0Inner *s1 = o2->inner;
     unsigned char *q;
 
     if (((int *)((char *)&g_sides[0].w64[2] + s))[idx] != 0 && o2 != 0) {
-        q = &arg->b0a[idx];
+        q = idx + arg->b0a;
         *q = 7;
         s1->hf2 = tbl_363e90[hi];
         s1->h3a4 |= 0x20;
         s1->h3a4 &= ~0x20;
-        s1->h3a4 &= ~0x80;
+        s1->h3a4 = s1->h3a4 & ~0x80;
         s1->b35d = 0;
         s1->b35f = 0;
         s1->b36d = 0;
