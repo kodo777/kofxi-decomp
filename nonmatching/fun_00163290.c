@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.5%: target spills short args dx/dy to stack (sh a2,0xae(sp); sh a3,0xac(sp)) with b in s8 and slot*4 in s7; ours keeps them in s7/s8. six wants daddiu s6,zero,1 (long/ushort/int all failed). g_sides+0x90 base is lui/addiu once in target, ours folds %lo. Tried: K&R, unprototyped task_create, volatile &dx, base-pointer form. */
+/* NON-MATCHING best attempt: best 90.8%: (82.5->90.8) strided-field stores ((O**)((char*)&g_sides[0].pad84[0xc] + i*0x248))[slot] keep the g_sides+0x90 base in a reg like target, and an int i = side assigned inside each six arm makes dx/dy spill to stack (prologue now matches). Left: s2/s3 swapped for i vs i*4; second task_create arg scheduling (g_361f00 addiu/a3/t0 order); final if/else wants beqzl (try swapping arms: six!=0 -> 0xb first); six still addiu not daddiu (long, long long, ushort, int all fail). */
 #include "symbols.h"
 
 typedef struct O163290 { char pad[0x10]; char *p; } O163290;
@@ -19,12 +19,13 @@ extern char s_3dd438[];
 /* FUN_00163290 0x163290, 624 bytes */
 O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
 {
-    long six = 0;
+    long long six = 0;
     char *pd = arg->p;
     unsigned char side = (*(unsigned *)(pd + 0xdc) & 0xc) >> 2;
     O163290 *t1, *t2;
     char *d1, *d2;
     int slot;
+    int i;
     unsigned char *q;
 
     if (FUN_00162ff0(*(unsigned *)(pd + 0xdc)) == 0)
@@ -32,23 +33,26 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
     q = FUN_00189ef0((*(unsigned *)(pd + 0xdc) & 0xc) >> 2);
     if (q != 0 && q[((*(unsigned *)(pd + 0xdc) & 0x30) >> 4) + 4] == 5)
         six = 1;
-    if (six != 0)
-        t1 = task_create(FUN_00163940, s_3dd428, g_361ef0[side], 0x60c, arg);
-    else
-        t1 = task_create(FUN_001637f0, s_3dd428, g_361ef0[side], 0x60c, arg);
+    if (six != 0) {
+        i = side;
+        t1 = task_create(FUN_00163940, s_3dd428, g_361ef0[i], 0x60c, arg);
+    } else {
+        i = side;
+        t1 = task_create(FUN_001637f0, s_3dd428, g_361ef0[i], 0x60c, arg);
+    }
     if (t1 == 0)
         return 0;
     slot = FUN_00163080(*(unsigned *)(pd + 0xdc));
-    *(O163290 **)((char *)&g_sides[side] + 0x90 + slot * 4) = t1;
+    ((O163290 **)((char *)&g_sides[0].pad84[0xc] + i * 0x248))[slot] = t1;
     d1 = t1->p;
     *(unsigned *)(d1 + 0xdc) = *(unsigned char *)(pd + 0xdc) | 0x8000;
     *(unsigned char *)(d1 + 0x5f1) = slot;
-    t2 = task_create(FUN_00141cf0, s_3dd438, g_361f00[side], 0x60c, arg);
+    t2 = task_create(FUN_00141cf0, s_3dd438, g_361f00[i], 0x60c, arg);
     if (t2 == 0) {
         FUN_00155ca0(t1);
         return 0;
     }
-    *(O163290 **)((char *)&g_sides[side] + 0xa8 + slot * 4) = t2;
+    ((O163290 **)((char *)g_sides[0].wa8 + i * 0x248))[slot] = t2;
     d2 = t2->p;
     *(O163290 **)(d2 + 0x5dc) = t2;
     *(short *)(d2 + 0xea) = b & 0xff;
