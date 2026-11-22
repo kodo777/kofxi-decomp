@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.1%: frame 0x70 fixed via volatile u16 extra[12] read of [5] (uninit stack local, 3 args only) and D_9B48C0 after jal; remaining diff: ours loads cur before computing i1 (reg alloc a1/a2 + load scheduling in pre-loop block); tried pointer temps, no change */
+/* NON-MATCHING best attempt: best 89.0%: loading prev (i1) before cur (i0) fixed the pre-loop block (82.1->89.0%). Remaining: target re-masks i0/j0 (andi 0xffff) right before sll for the index and sets acc=0 (t0) earlier; in the loop ours still loads c(j0) before computing j1 (pointer temps or q-first order no change). Static inline btn(p, u16 k) helper: 87.3%, no re-mask. Untried: i0 as int with (unsigned short) cast at index use, 2D array/struct view of the 0x120 history */
 #include "symbols.h"
 
 extern unsigned char D_9B48C0[];
@@ -23,8 +23,8 @@ unsigned short FUN_00171ff0(int pl, int mode, int n)
     {
         unsigned char *pc = p + i0 * 4;
         unsigned char *pp = p + i1 * 4;
-        cur = *(unsigned short *)(pc + 0x120);
         prev = *(unsigned short *)(pp + 0x120);
+        cur = *(unsigned short *)(pc + 0x120);
     }
     rel = prev & (cur ^ prev);
     prs = cur & (cur ^ prev);
@@ -32,8 +32,8 @@ unsigned short FUN_00171ff0(int pl, int mode, int n)
     for (i = 0; i < 2; i++) {
         unsigned short j0 = (pos - (n + i) + 64) % 64;
         unsigned short j1 = (j0 + 63) % 64;
-        unsigned short c = *(unsigned short *)(p + 0x120 + j0 * 4);
         unsigned short q = *(unsigned short *)(p + 0x120 + j1 * 4);
+        unsigned short c = *(unsigned short *)(p + 0x120 + j0 * 4);
         unsigned short pr = c & (q ^ c);
         if (i == 0 && pr == 0)
             break;
