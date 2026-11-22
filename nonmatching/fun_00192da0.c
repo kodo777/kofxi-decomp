@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.8%: structure matches (nested dup-else for A/B, switch(s1) case0 then case1, loop vars s2/s3/s4 ok). Remaining: target hoists 11.0/15.5/512.0/-1 into f20-f22/s3 in the C1 (g_9bdb10&3==3, h14!=0) paths and uses s5 (frame 0xa0 vs ours 0x90), loop index temp scheduling (addiu a1,v0,-28 / sll a2,a1,3 order) differs; tried g_settings.playStyle, int c temp, LOOP macro */
+/* NON-MATCHING best attempt: best 82.8%: block-local floats in C1 h14!=0 blocks (float y=11,w=15.5,h=512 before if(FUN_00192d60())) DO reproduce target's f20-f22 hoist and per-branch rematerialization; still left: the -1 arg target keeps in s3 (=> s5 for loop, frame 0xa0) but CW const-propagates our m=-1 (tried block int, function-level int, short m); other loops' g_3660c0 base-first scheduling (lui a0 %hi before addiu a1,v0,-28/sll a2) differs. Next: find what keeps -1 in a reg (non-const source? ptr/struct arg?) */
 #include "symbols.h"
 #include "scene.h"
 #include "settings.h"
@@ -22,6 +22,7 @@ void FUN_00192da0(char *a)
     int i, x, c;
     char *p;
     int s1;
+    short m;
     Side *s0;
 
     if (FUN_003542b0() != 0) {
@@ -67,26 +68,34 @@ void FUN_00192da0(char *a)
                         switch (s1) {
                         case 0:
                             if (s0->h14 != 0) {
+                                float y = 11.0f, w = 15.5f, h = 512.0f;
+                                m = -1;
                                 if (FUN_00192d60()) {
-                                    DRAW(64.0f, 11.0f, s_366128);
+                                    FUN_001788c0(64.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
-                                    DRAW(64.0f, 11.0f, s_366120);
+                                    FUN_001788c0(64.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
-                                LOOP(120, 2, 11.0f);
+                                for (i = 0, x = 120, p = buf; i < 2; i++, x += 14, p++) {
+                                    FUN_001788c0((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
+                                }
                             } else {
                                 DRAW(64.0f, 11.0f, s_366118);
                             }
                             break;
                         case 1:
                             if (s0->h14 != 0) {
+                                float y = 11.0f, w = 15.5f, h = 512.0f;
+                                m = -1;
                                 if (FUN_00192d60()) {
-                                    DRAW(496.0f, 11.0f, s_366128);
+                                    FUN_001788c0(496.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
-                                    DRAW(496.0f, 11.0f, s_366120);
+                                    FUN_001788c0(496.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
-                                LOOP(552, 2, 11.0f);
+                                for (i = 0, x = 552, p = buf; i < 2; i++, x += 14, p++) {
+                                    FUN_001788c0((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
+                                }
                             } else {
                                 DRAW(488.0f, 11.0f, s_366118);
                             }
