@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.0%: size matches (720), remaining diffs are s-reg allocation (a/b/c land in s5/s4/s3 vs target s2/s1/s6) and stack slot order of hi/lo/r; step hoisted out of inner while helped; tried param reuse, decl order, !(f()!=0) temp z */
+/* NON-MATCHING best attempt: best 90.3%: (83->84.4) direct if(f(hi)) in inner loop, (int)*q==255 gives li 255, inner cond (z=!(i!=0))||hi!=cur gives sltu/xori; (->90.3) c>=2 loop as if(*q!=255){call;p=..}else{lo=255;break}. Left: s-reg alloc a/b in s5/s4 vs s2/s1 (p in s3 vs s5), step ternary/if-else/default-3+if all give slti v0+bnezl vs slti at+bnez, a<32 branch p/call order (both orders tried), addu operand order D+(a-32)*4+c (c+... also tried) */
 #include "symbols.h"
 
 extern int FUN_002076f0(int c);
@@ -44,13 +44,17 @@ int FUN_00205960(int a, int b, unsigned int c)
             z = !(FUN_002076f0(cur) != 0);
             if (z) {
                 while (1) {
-                    signed char step = (lo < 39) ? 3 : 2;
-                    while (i == 0 || hi != cur) {
+                    signed char step;
+                    if (lo < 39) {
+                        step = 3;
+                    } else {
+                        step = 2;
+                    }
+                    while ((z = !(i != 0)) || hi != cur) {
                         p += step;
                         FUN_00205c30(*p, &hi, &r);
                         p = D_39A200 + *p * 4;
-                        z = !(FUN_002076f0(hi) != 0);
-                        if (!z) {
+                        if (FUN_002076f0(hi)) {
                             unsigned int v = FUN_00123140(r - lo);
                             if (v < b) {
                                 a = r;
@@ -85,12 +89,13 @@ int FUN_00205960(int a, int b, unsigned int c)
         if (z) {
             while (1) {
                 q = p + c;
-                if (*q == -1) {
+                if ((int)*q != 255) {
+                    FUN_00205c30(*q, &hi, &lo);
+                    p = D_39A200 + *q * 4;
+                } else {
                     lo = 255;
                     break;
                 }
-                FUN_00205c30(*q, &hi, &lo);
-                p = D_39A200 + *q * 4;
                 z = !(FUN_002076f0(hi) != 0);
                 if (!z) {
                     break;
