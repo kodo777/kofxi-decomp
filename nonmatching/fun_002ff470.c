@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.9%: switch(a) cases ordered -1,0,-2 with breaks gives right dispatch; remaining: case -1 call has li a0 / addiu a1 order swapped, target 4 bytes longer (extra b+nop chain after -2 case). Tried if-chain, return vs break, if/else in -2, local decl order (c,b,a) */
+/* NON-MATCHING best attempt: best 97.7%: case -2 as if (g != 0) { call } else { g = 1; continue; } fixed beqzl polarity (88.9->97.7). Remaining: case -1 call has addiu a1 before li a0 in target; target -2 then-branch hops through an extra 'b end; nop' at 0x2ff610 (stray nop at 0x60c), so the default's lui a1 lands in the dispatch b delay slot. Tried: return in other cases + break only in -2 (97.6, hop moves to case 0 chain), goto label instead of continue (same), if-chain, if/else order, local decl order */
 #include "symbols.h"
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
@@ -45,11 +45,11 @@ void FUN_002ff470(void)
             }
             break;
         case -2:
-            if (g_1cb0c20 == 0) {
+            if (g_1cb0c20 != 0) {
+                FUN_002fe270(35, FUN_002ff250, 0);
+            } else {
                 g_1cb0c20 = 1;
                 continue;
-            } else {
-                FUN_002fe270(35, FUN_002ff250, 0);
             }
             break;
         default:
