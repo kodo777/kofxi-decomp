@@ -1646,7 +1646,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1634 | 0x2ff690 | FUN_002ff690 | 112 | rest | calls4 | 001a4610 002099d0 002fd030 002fdfa0 | matched | src/fun_002ff690.c |
 | 1635 | 0x2ffa40 | FUN_002ffa40 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002ffa40.c |
 | 1636 | 0x300780 | FUN_00300780 | 112 | rest | calls1 | 003013a0 | matched | src/fun_00300780.c |
-| 1637 | 0x300830 | FUN_00300830 | 112 | rest | calls4 | 001a1380 002fdfa0 002fe1b0 002fe330 | parked | parked after batch 20261104-152500 / batch note: best 91.0%: FUN_00300860 75%: target has move a1,zero in jal delay slot, ours addiu a2 (fn ptr) there. Callee 0x2fe330 is (ushort id, fnptr a, fnptr b) with NULL->default fn. Retry also tried: real ushort/fnptr prototype, early-return form, unprototyped callee, static inline wrapper evaluating fn before 0; all identical 75%. Untried: permuter, separate TU split, -O level/pragma differences |
+| 1637 | 0x300830 | FUN_00300830 | 112 | rest | calls4 | 001a1380 002fdfa0 002fe1b0 002fe330 | matched | src/fun_00300830.c |
 | 1638 | 0x300de0 | FUN_00300de0 | 112 | rest | calls5 | 0011ed18 0011ee38 003008e0 003009e0 00300a60 | matched | src/fun_00300de0.c |
 | 1639 | 0x306e50 | FUN_00306e50 | 112 | rest | calls10 | slots_releaseAll task_initPool 001a0430 001a0910 001a1c70 00 | matched | src/fun_00306e50.c |
 | 1640 | 0x3070a0 | FUN_003070a0 | 112 | rest | calls5 | 003059e0 00307040 00307170 00312250 00330330 | matched | src/fun_003070a0.c |
