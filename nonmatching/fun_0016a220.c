@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.8%: same size; i/n reg swap (target i in v1, n in a0, slt at), a2=0 and D_9B48C0 lo/addu scheduled differently. Tried if-body form (85%), early return, local p, inline compare */
+/* NON-MATCHING best attempt: best 88.0%: reversed compare 'if (*t <= i) return 0;' gives slt at (was v1, +0.2%); i/n still swapped (target i v1, n a0), a2=0 and D_9B48C0 lo/addu still scheduled differently. Tried this pass: separate n=*t local (no change), struct views Rec[0x22e]/Tbl{n,off[]} (sra instead of srl, worse). Earlier: if-body form (85%), early return, local p, inline compare. Register-only: permuter candidate */
 #include "symbols.h"
 
 extern unsigned char D_9B48C0[];
@@ -18,7 +18,7 @@ int FUN_0016a220(int a0, int a1, unsigned short a2, int a3)
     }
     t = FUN_0018d700();
     i = a1 - 0x23;
-    if (i >= *t)
+    if (*t <= i)
         return 0;
     p = t + (unsigned short)((unsigned)t[i + 1] >> 1);
     FUN_0016a3d0(D_9B48C0 + a0 * 0x22e, p, 0);
