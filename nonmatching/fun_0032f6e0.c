@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.3%: switch(mode) emits reversed beq chain (0,2,1,3) vs target 3,1,2,0 with nops (if-chain with || gave 65%, worse); target hoists py-y before mode load; fl spill structure matches (fl assigned only in cases); g_cam.viewTop=d; load order of c/e/flags differs (target lhu e, lhu c, lbu flags) */
+/* NON-MATCHING best attempt: best 98.6%: switch order fixed by writing case labels in reverse of target test order (case 0: case 2: / case 1: case 3:, CW emits tests in reverse label order) 81->90%; hoisting dy=py-y before mode load 90->98%; v1=py+d before mode=g_9b4530 fixes v0/v1 98.6%. Left: lbu flags(0x70) scheduled before sll of c (target after), float regs in cases (target dy->f1, g_9b4534->f4, zero->f2; ours dy->f4, g_9b4534->f2, zero->f1): try flags local, float decl order */
 #include "symbols.h"
 #include "camera.h"
 
@@ -36,6 +36,7 @@ void FUN_0032f6e0(S32f6e0 *p)
     int d;
     int v1;
     int fl;
+    int dy;
     float f1, f3, f4;
 
     eh = p->e << 3;
@@ -51,43 +52,44 @@ void FUN_0032f6e0(S32f6e0 *p)
     }
     if (p->f5a) {
         d = g_cam.viewTop;
-        mode = g_9b4530;
+        dy = py - y;
         v1 = py + d;
+        mode = g_9b4530;
         switch (mode) {
-        case 3:
-        case 1:
-            f1 = (float)(py - y);
-            f3 = (float)(v1 - 672);
-            f4 = g_9b4534;
-            fl = p->flags ^ 1;
-            y = 0.0f + 672.0f - f3 * f4;
-            py = 0.0f + (float)y + f1 * f4;
-            break;
-        case 2:
         case 0:
-            f1 = (float)(py - y);
+        case 2:
+            f1 = (float)dy;
             f3 = (float)(v1 - 672);
             f4 = g_9b4534;
             fl = p->flags;
             py = 0.0f + 672.0f + f3 * f4;
             y = 0.0f + (float)py - f1 * f4;
             break;
+        case 1:
+        case 3:
+            f1 = (float)dy;
+            f3 = (float)(v1 - 672);
+            f4 = g_9b4534;
+            fl = p->flags ^ 1;
+            y = 0.0f + 672.0f - f3 * f4;
+            py = 0.0f + (float)y + f1 * f4;
+            break;
         }
         y -= d;
         py -= d;
         switch (mode) {
-        case 3:
-        case 2:
-            s0 = 128;
-            s8 = s0;
-            s7 = s0;
-            a3 = (FUN_00162d30(v1) + 1) >> 1;
-            break;
-        case 1:
         case 0:
+        case 1:
             s0 = 0;
             s8 = 0;
             s7 = 0;
+            a3 = (FUN_00162d30(v1) + 1) >> 1;
+            break;
+        case 2:
+        case 3:
+            s0 = 128;
+            s8 = s0;
+            s7 = s0;
             a3 = (FUN_00162d30(v1) + 1) >> 1;
             break;
         }
