@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.8%: all draw calls/branches match using TRIPLE macro + 'char *r = g_3660c0[i+32]; call(r)' hoisting and one u8 s[6] stack array; remaining diff is the digit divide section (target emits mult before div, a1=10 not a0, t/u/s0 reg alloc). Untried: int-typed t/u, s[0] copied to a local int before /10 and %10 */
+/* NON-MATCHING best attempt: best 98.6%: int t/u/v/w assigned '(unsigned char)(s[0] / 10)' and indexed 'g_3660c0[(unsigned char)t + 32]' via r fixed the whole divide section (89.8 -> 98.6; passing g_3660c0[..] straight to the call without r was worse, 79.3). Only diff left: the 128.0f block branch order (target tests p[7]==1 with beql to the second copy and falls through to the s[0] test). Next try: 'if (p[7] != 1) { if (s[0] != 0) DRAW(128) } else DRAW(128)' */
 #include "symbols.h"
 
 extern void FUN_0019f6e0(int, unsigned char *);
@@ -19,7 +19,7 @@ void FUN_001756b0(unsigned char *p)
     unsigned char s[6];
     float x;
     char *r;
-    unsigned char t, u, v, w;
+    int t, u, v, w;
 
     FUN_0019f6e0(0, &s[0]);
     FUN_0019f6e0(1, &s[3]);
@@ -40,36 +40,36 @@ void FUN_001756b0(unsigned char *p)
             TRIPLE(552.0f, 564.0f, 576.0f, s[5], s[4]);
         }
     }
-    t = s[0] / 10;
-    u = s[0] % 10;
+    t = (unsigned char)(s[0] / 10);
+    u = (unsigned char)(s[0] % 10);
     if (t != 0) {
-        r = g_3660c0[t + 32];
+        r = g_3660c0[(unsigned char)t + 32];
         DRAW(116.0f, r);
     }
     if (p[7] == 1) {
-        r = g_3660c0[u + 32];
+        r = g_3660c0[(unsigned char)u + 32];
         DRAW(128.0f, r);
     } else if (s[0] != 0) {
-        r = g_3660c0[u + 32];
+        r = g_3660c0[(unsigned char)u + 32];
         DRAW(128.0f, r);
     }
-    v = s[3] / 10;
-    w = s[3] % 10;
+    v = (unsigned char)(s[3] / 10);
+    w = (unsigned char)(s[3] % 10);
     if (p[7] != 1) {
         if (v != 0) {
-            r = g_3660c0[v + 32];
+            r = g_3660c0[(unsigned char)v + 32];
             DRAW(516.0f, r);
         }
         if (s[3] != 0) {
-            r = g_3660c0[w + 32];
+            r = g_3660c0[(unsigned char)w + 32];
             DRAW(528.0f, r);
         }
     } else {
         if (v != 0) {
-            r = g_3660c0[v + 32];
+            r = g_3660c0[(unsigned char)v + 32];
             DRAW(564.0f, r);
         }
-        r = g_3660c0[w + 32];
+        r = g_3660c0[(unsigned char)w + 32];
         DRAW(576.0f, r);
     }
 }
