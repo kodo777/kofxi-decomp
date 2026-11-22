@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.5%: first full C attempt (3 checks). Struct arg {hdr*,col,f8,x,y,flags,dx,dy,sx,sy}; hoisting y2/ty2/448-480 scaled Y into outer loop gave +5%, int w/h and colour temps +3%. Remaining: frame 0x250 vs 0x230 and spill slot layout (target spills hdr ptr sq 0x110, h as int sw 0x1c0), loop regs s1/s2/s3/s5 permuted, ours 2336 vs 2264 bytes; tail 0x70000190/0x700000c0 stores use literal 0x7000 lui in target. Untried: literal (Q*)0x70000190 addresses, inner-loop guard placement of row precompute, short w/h param via lh */
+/* NON-MATCHING best attempt: best 85.6%: moved all per-tile math into the inner loop body (x+stepX, y*16+0x7100, 448/480 scaled Y inline) so CW hoists it as invariants like target: same size 2264 bytes now (+4%); literal (Q*)0x70000190/0x700000c0 and (volatile int*)0x1000a000 fix the tail. Remaining: frame 0x240 vs 0x230; target keeps NAMED int vars ty=y*16+0x7100, ty2, sy1, sy2, x2 (sw spill slots 0x1a0/0x170/0x190/0x180/0x160) computed inside inner loop (sy1 uses ty-0x8000, ours folds to y*16-0xf00); target r/g/b/w16/h16 spill sw, ours sq (single-expression rgb was worse 84.9%); hdr spilled sq 0x110 right after nx load. Next: declare ty/ty2/sy1/sy2/x2 as ints assigned in inner loop */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
 #undef FUN_001014c8
@@ -55,13 +55,9 @@ void FUN_00312cb0(SprArg *a)
     int f8;
     int r, g, b, al;
     int k;
-    long kk;
-    int ty;
     unsigned int i, j;
-    int x, tx;
+    int x;
     int vis;
-    int x2, y2;
-    int ty2, sy1, sy2;
     int *t;
 
     stride = w * h * 2;
@@ -101,31 +97,23 @@ void FUN_00312cb0(SprArg *a)
         k = 3;
         al += fa >> 1;
     }
-    kk = (long)k << 35;
-    ty = y * 16 + 0x7100;
     for (j = 0; j < ny; j++) {
         x = x0;
-        tx = x * 16 + 0x6c00;
-        y2 = y + stepY;
-        ty2 = y2 * 16 + 0x7100;
-        sy1 = ((ty - 0x8000) * 448 / 480 + 0x8000) & ~15;
-        sy2 = ((ty2 - 0x8000) * 448 / 480 + 0x8000) & ~15;
         for (i = 0; i < nx; i++) {
             vis = 1;
-            x2 = x + stepX;
             if (!(a->flags & 1)) {
-                if (x2 < 0) vis = 0;
+                if (x + stepX < 0) vis = 0;
                 if (x > 640) vis = 0;
             } else {
                 if (x < 0) vis = 0;
-                if (x2 > 640) vis = 0;
+                if (x + stepX > 640) vis = 0;
             }
             if (!(a->flags & 2)) {
-                if (y2 < 0) vis = 0;
+                if (y + stepY < 0) vis = 0;
                 if (y > 480) vis = 0;
             } else {
                 if (y < 0) vis = 0;
-                if (y2 > 480) vis = 0;
+                if (y + stepY > 480) vis = 0;
             }
             if (vis) {
                 long *p;
@@ -152,9 +140,9 @@ void FUN_00312cb0(SprArg *a)
                 p = (long *)(g_1dc0370 + 8);
                 g_1dc0370 = (int *)p;
                 if (hdr->type != 2) {
-                    *p = kk | (((long)FUN_00312c20(w) << 26) | 0x213480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                    *p = ((long)k << 35) | (((long)FUN_00312c20(w) << 26) | 0x213480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
                 } else {
-                    *p = kk | (((long)FUN_00312c20(w) << 26) | 0x13480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                    *p = ((long)k << 35) | (((long)FUN_00312c20(w) << 26) | 0x13480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
                 }
                 p = (long *)g_1dc0370;
                 p[1] = 6;
@@ -178,8 +166,8 @@ void FUN_00312cb0(SprArg *a)
                 g_1dc0370[3] = al;
                 t = g_1dc0370;
                 g_1dc0370 = t + 4;
-                t[4] = tx;
-                g_1dc0370[1] = g_9cb280 ? sy1 : ty;
+                t[4] = x * 16 + 0x6c00;
+                g_1dc0370[1] = g_9cb280 ? (((y * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000) & ~15 : y * 16 + 0x7100;
                 g_1dc0370[2] = -0x57cd;
                 g_1dc0370[3] = 0;
                 t = g_1dc0370;
@@ -196,25 +184,23 @@ void FUN_00312cb0(SprArg *a)
                 g_1dc0370[3] = al;
                 t = g_1dc0370;
                 g_1dc0370 = t + 4;
-                t[4] = x2 * 16 + 0x6c00;
-                g_1dc0370[1] = g_9cb280 ? sy2 : ty2;
+                t[4] = (x + stepX) * 16 + 0x6c00;
+                g_1dc0370[1] = g_9cb280 ? ((((y + stepY) * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000) & ~15 : (y + stepY) * 16 + 0x7100;
                 g_1dc0370[2] = -0x57cd;
                 g_1dc0370[3] = 0;
-                *(Q *)(g_700000d0 + 0xc0) = 0;
-                *(int *)(g_700000d0 + 0xc0) = 0x70000000;
-                *(Q *)&g_700000c0 = 0;
-                *(int *)&g_700000c0 = 0x1000000c;
+                *(Q *)0x70000190 = 0;
+                *(int *)0x70000190 = 0x70000000;
+                *(Q *)0x700000c0 = 0;
+                *(int *)0x700000c0 = 0x1000000c;
                 g_1dc0370 += 4;
                 FUN_0010cee0(0);
                 FUN_00102810(g_9be688, &g_700000c0);
-                while (g_1000a000 & 0x100)
+                while (*(volatile int *)0x1000a000 & 0x100)
                     ;
             }
             src += stride;
-            tx += stepX * 16;
             x += stepX;
         }
-        ty += stepY * 16;
         y += stepY;
     }
 }
