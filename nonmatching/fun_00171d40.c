@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.2%: reg alloc differs (target keeps masked i0 in a2, cur in a2, acc/i in t1/t2 after prs/rel; ours puts acc/i in a3/a2 and cur in a6); extra[5] volatile frame trick, struct indexing, prev-before-cur load order, int i0 with ushort casts, decl order tried */
+/* NON-MATCHING best attempt: best 92.0%: int i0 + separate 'int k = (unsigned short)i0' (index re-mask, case 6 masks int i0 again) fixed the prologue (88.2->91.8%), prev^cur operand order fixed xor (92.0%); left: loop hoists e[j0] load before j1 (target computes j0,j1 then re-masks j0 and loads both after; int t/int j0=(ushort)t split did not help), acc/i in t2/a3 vs t1/t2, prs/rel in t1/t0 vs a3/t0; inline helper slotA no effect */
 #include "symbols.h"
 
 typedef struct {
@@ -12,6 +12,11 @@ typedef struct {
 extern Slot171d40 D_9B48C0[];
 extern void FUN_001717c0(void);
 
+static inline unsigned short slotA(Slot171d40 *p, unsigned short k)
+{
+    return p->e[k].a;
+}
+
 /* FUN_00171d40 0x171D40, 512 bytes */
 unsigned short FUN_00171d40(int pl, int mode, int n)
 {
@@ -20,6 +25,7 @@ unsigned short FUN_00171d40(int pl, int mode, int n)
     unsigned short cur, prev, acc;
     unsigned short prs, rel;
     int i0;
+    int k;
     unsigned short i1;
     int i;
     unsigned short ex = extra[5];
@@ -27,17 +33,19 @@ unsigned short FUN_00171d40(int pl, int mode, int n)
     FUN_001717c0();
     p = &D_9B48C0[pl];
     i0 = (p->head - n + 64) % 64;
-    i1 = ((unsigned short)i0 + 63) % 64;
-    prev = p->e[i1].a;
-    cur = p->e[(unsigned short)i0].a;
-    prs = cur & (cur ^ prev);
-    rel = prev & (cur ^ prev);
+    k = (unsigned short)i0;
+    i1 = (k + 63) % 64;
+    prev = slotA(p, i1);
+    cur = slotA(p, k);
+    prs = cur & (prev ^ cur);
+    rel = prev & (prev ^ cur);
     acc = 0;
     for (i = 0; i < 2; i++) {
-        unsigned short j0 = (p->pos - (n + i) + 64) % 64;
+        int t = (p->pos - (n + i) + 64) % 64;
+        int j0 = (unsigned short)t;
         unsigned short j1 = (j0 + 63) % 64;
-        unsigned short c = p->e[j0].a;
-        unsigned short q = p->e[j1].a;
+        unsigned short q = slotA(p, j1);
+        unsigned short c = slotA(p, j0);
         unsigned short pr = c & (q ^ c);
         if (i == 0 && pr == 0)
             break;
