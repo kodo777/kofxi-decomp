@@ -1040,7 +1040,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1028 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
 | 1029 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
 | 1030 | 0x13b360 | FUN_0013b360 | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |
-| 1031 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | parked | parked after batch 20261102-004500 / batch note: best 86.9%: loop register allocation differs (target i=a3,q=a2,t=a1, 0xFF in v1, g_9bec80 lhu inside loop, nop after sb); tried volatile cast on g_9bec80, ptr vs index loop, decl order, base-pointer local |
+| 1031 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | failed | best 86.9%: loop register allocation differs (target i=a3,q=a2,t=a1; q = (&g_415be1 in v0)+5 not folded, t folded D_35C53A, g_9bec80 lhu + 0xFF after pointer setup, extra nop after sb). Tried: volatile cast, ptr vs index loop, decl order, base-pointer local; retry 3: plain index loop s_35c530[i]/g_415be1[i] (prologue s0 fixed by b=g_415bc0 local), p=g_415be1 then p[i] (85.1%, not strength-reduced: addu), p=g_415be1+5;p++ (86.2%, folded +5). Untried: char/short induction types, 2D/struct view of g_415be1, while/do-while, permuter |
 | 1032 | 0x14b010 | FUN_0014b010 | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
 | 1033 | 0x134960 | FUN_00134960 | 16 | rest | calls1 | scene_change | matched | done before the queue existed |
 | 1034 | 0x140740 | FUN_00140740 | 16 | rest | calls1 | 00140750 | matched | src/fun_00140740.c |
