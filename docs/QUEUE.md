@@ -2268,7 +2268,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2256 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162a30.c |
 | 2257 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | matched | src/fun_00167ab0.c |
 | 2258 | 0x16a950 | FUN_0016a950 | 256 | rest | calls1,rodata1 | task_create | matched | src/fun_0016a950.c |
-| 2259 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 actor_getSide | parked | parked after batch 20261109-000500 / batch note: best 90.5%: compiler CSEs &o->b507 into a1 (addiu a1,s0,0x507; sb 0(a1)) and hoists array_setS16 args above the 0xff store; target keeps sb 0x507(s0) and li v0,1 in bnezl slot. Tried if/else, switch (worse), local c, X-struct field, volatile, typed s28c field |
+| 2259 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016eea0.c |
 | 2260 | 0x1739c0 | FUN_001739c0 | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | matched | src/fun_001739c0.c |
 | 2261 | 0x1754e0 | FUN_001754e0 | 256 | rest | calls2,fpu | 001788c0 001a0b80 | matched | src/fun_001754e0.c |
 | 2262 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | matched | src/fun_001917c0.c |
