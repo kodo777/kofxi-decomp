@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.7%: target keeps D_0105E880 base in a0 and adds 0x500000/0x100000 via 'at' (lui at; addu); ours allocates v1/v0 for the base/constant. Tried ptr math, int literal, int/unsigned locals, chained assignment */
+/* NON-MATCHING best attempt: best 86.7%: retry 20261122: reading back the just-stored global (g_1ddea50 = (char*)g_1ddea58 + 0x500000; g_1ddea48 = g_1ddea50 + 0x100000) DOES produce 'lui at; addu' (83.2%) but base goes in v1 and sum in a0 (target: same reg a0 for both, a0 freed after li a0,1 stores); int* +0x140000 and chained g_1ddea40 = g_1ddea48 = ... same 83.2%. Next: combine read-back form with a reassigned char* local, or reorder the g_1ddea68 store */
 #include "symbols.h"
 
 extern char *g_1ddea50;
