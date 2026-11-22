@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.0%: switch/jump table, calls, strings all match; only case 2 (short counter n++ stored to g_9b4480..448a interleaved with g_9b4188.. copies) schedules differently (target keeps n unfolded and sign-extended each step, a2/a1 regs); tried ++n, n++ separate stmts (folds), n=0 placement */
+/* NON-MATCHING best attempt: best 89.0%: only case 2 differs (short n chain stored to g_9b4480..448a, target keeps n unfolded: move v0,zero + dsll32/dsra32 16 + addiu each step, separate %hi/%lo per symbol). Retry 2026-11-22 tried unrolled-loop theory: for(n<5) with pointer-cast arrays (CW hoists base regs, 87%), real extern arrays short[6]/struct{int a,b,c}[5]/int[5] with short loop var, separate int i + short n (n++ in body or in for header): CW unrolls but constant-folds n fully (addiu x,zero,K), 87.2%. Not tried: n as a parameter-derived/non-constant start, volatile/global counter, permuter. Code below is the 89.0% version. */
 #include "symbols.h"
 
 extern unsigned char g_9b4130;
