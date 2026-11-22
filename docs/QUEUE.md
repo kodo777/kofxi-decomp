@@ -1861,7 +1861,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1849 | 0x14e350 | FUN_0014e350 | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | matched | src/fun_0014e350.c |
 | 1850 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | matched | src/fun_00153150.c |
 | 1851 | 0x155940 | FUN_00155940 | 160 | rest | calls11 | 0012f670 slots_resetGlobals slots_releaseAll task_initPool s | matched | src/fun_00155940.c |
-| 1852 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | parked | parked after batch 20261105-064500 / batch note: best 89.6%: target keeps call result in a0 (ec in a1, p a2, i a3) across loop; ours puts ec in a0, p a1, i a2 and copies r to a0 at call. Tried hoisted ec, decl order, do-while, copy var q |
+| 1852 | 0x16a6b0 | FUN_0016a6b0 | 160 | rest | calls3 | 0016a220 00171ab0 0018a010 | failed | best 91.0%: break form (r = FUN_0016a220(r,...); break; return r) fixes branch/epilogue layout (89.6->91.0); left: target keeps r in a0 from the call (move a0,v0 before loop), ec a1, p a2, i a3; ours ec a0, i a2, p a1 and copies r at call; index addu operand order v0,s0 differs even with i*0x1c+s0. Tried struct array view (88.2), scoped copy var + do-while (89.7). Register-only now: permuter candidate |
 | 1853 | 0x16a8b0 | FUN_0016a8b0 | 160 | rest | calls1 | 0016a950 | matched | src/fun_0016a8b0.c |
 | 1854 | 0x16b8d0 | FUN_0016b8d0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016b8d0.c |
 | 1855 | 0x16b970 | FUN_0016b970 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016b970.c |

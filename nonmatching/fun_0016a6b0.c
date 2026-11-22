@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.6%: target keeps call result in a0 (ec in a1, p a2, i a3) across loop; ours puts ec in a0, p a1, i a2 and copies r to a0 at call. Tried hoisted ec, decl order, do-while, copy var q */
+/* NON-MATCHING best attempt: best 91.0%: break form (r = FUN_0016a220(r,...); break; return r) fixes branch/epilogue layout (89.6->91.0); left: target keeps r in a0 from the call (move a0,v0 before loop), ec a1, p a2, i a3; ours ec a0, i a2, p a1 and copies r at call; index addu operand order v0,s0 differs even with i*0x1c+s0. Tried struct array view (88.2), scoped copy var + do-while (89.7). Register-only now: permuter candidate */
 #include "symbols.h"
 
 extern char *FUN_0018a010(int);
@@ -10,17 +10,16 @@ int FUN_0016a6b0(char *obj)
 {
     char *s0 = FUN_0018a010(*(int *)(obj + 0xdc));
     int r;
-    unsigned short ec;
-    char *p;
     int i;
+    char *p;
     if (s0 == 0) {
         return 0;
     }
     r = FUN_00171ab0(*(int *)(obj + 0xdc));
-    ec = *(unsigned short *)(s0 + 0xec);
     for (i = 0, p = s0; i < 2; i++, p += 0x1c) {
-        if (*(unsigned short *)(p + 0x3ba) == ec) {
-            return FUN_0016a220(r, 4, *(unsigned short *)(s0 + i * 0x1c + 0x3c6), 1);
+        if (*(unsigned short *)(p + 0x3ba) == *(unsigned short *)(s0 + 0xec)) {
+            r = FUN_0016a220(r, 4, *(unsigned short *)(i * 0x1c + s0 + 0x3c6), 1);
+            break;
         }
     }
     return r;
