@@ -1,24 +1,30 @@
-/* NON-MATCHING best attempt: best 91.8%: only cvt.s.w/swc1 scheduling differs (target converts A,C, stores o0,o1,o2,o7, then converts D,B; ours hoists all four cvts). Switch(mode) 0/1/2 with (short) casts on px/py as int matched the integer part; float temps and store reorder did not change scheduling. */
+/* NON-MATCHING best attempt: best 91.8%: integer part matches (short px/py with px += call works: short-return FUN_00151af0 needs short px, int px adds a sext). Only FPR allocation differs: target a,d share f1 (cvt a,c; store o0,o1,o2,o7; cvt d,b), ours puts a in f3 so cvt d hoists. Tried (pass 3, batch retry): Vtx struct {x,y,z,pad[4]} view, float temps fa,fc assigned before stores and fd,fb after o[7] (declared a,c,d,b): byte-identical output to plain stores. Untried: inline helper/macro per vertex, chained o[0]=o[7]=a, permuter. */
 #include "symbols.h"
 #include "camera.h"
+
+typedef struct {
+    float x, y, z;
+    float pad[4];
+} Vtx324;
 
 /* FUN_00324000 0x324000, 560 bytes */
 void FUN_00324000(float *o, short x, short y, short w, short h, short dx, short dy, unsigned short flags, float z, unsigned short mode, int idx)
 {
-    int px = (short)(x - w / 2);
-    int py = (short)(y - h / 2);
+    short px = x - w / 2;
+    short py = y - h / 2;
     short b, a, d, c;
-    float fa, fb, fc, fd;
+    float fa, fc, fd, fb;
+    Vtx324 *v = (Vtx324 *)o;
     switch (mode) {
     case 0:
         break;
     case 1:
-        px = (short)(px + g_cam.viewLeft);
-        py = (short)(py + g_cam.viewTop);
+        px += g_cam.viewLeft;
+        py += g_cam.viewTop;
         break;
     case 2:
-        px = (short)(FUN_00151af0(idx, 0) + px);
-        py = (short)(FUN_00151af0(idx, 1) + py);
+        px += FUN_00151af0(idx, 0);
+        py += FUN_00151af0(idx, 1);
         break;
     }
     if (flags & 1) {
@@ -35,16 +41,20 @@ void FUN_00324000(float *o, short x, short y, short w, short h, short dx, short 
         c = py;
         d = c + dy;
     }
-    o[0] = a;
-    o[1] = c;
-    o[2] = z;
-    o[7] = a;
-    o[8] = d;
-    o[9] = z;
-    o[14] = b;
-    o[15] = c;
-    o[16] = z;
-    o[21] = b;
-    o[22] = d;
-    o[23] = z;
+    fa = a;
+    fc = c;
+    v[0].x = fa;
+    v[0].y = fc;
+    v[0].z = z;
+    v[1].x = fa;
+    fd = d;
+    fb = b;
+    v[1].y = fd;
+    v[1].z = z;
+    v[2].x = fb;
+    v[2].y = fc;
+    v[2].z = z;
+    v[3].x = fb;
+    v[3].y = fd;
+    v[3].z = z;
 }

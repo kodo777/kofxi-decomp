@@ -895,7 +895,7 @@ extern short g_9bc8dc;
 extern short g_9b4482, g_9b4484, g_9b4486, g_9b4488;
 extern unsigned short FUN_003250e0(int, unsigned short);
 extern void FUN_00323c60(float *, float, short, short, short, short, unsigned short, unsigned short, int, unsigned short);
-extern void FUN_00324000(float *, short, short, short, short, short, short, int, int, int);
+extern void FUN_00324000(float *, short, short, short, short, short, short, unsigned short, float, unsigned short, int);
 extern void FUN_00324230(unsigned int *, unsigned char);
 extern void FUN_0031ad50(int, float, float, float, int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_0031b0d0(int, float, float, float, int, int, int, int, int, int, int, int, int, int);
