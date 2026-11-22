@@ -5,7 +5,7 @@
 int FUN_00145ca0(unsigned short *a, unsigned char *b)
 {
     if (b[0x438] & 2) {
-        float z;
+        register float z = 0.0f;
         unsigned int p = a[2];
         unsigned int q = a[1];
         unsigned int r = a[0];
@@ -19,12 +19,10 @@ int FUN_00145ca0(unsigned short *a, unsigned char *b)
         *(int *)(b + 0x80) = 0;
         *(short *)(b + 0x84) = 0;
         *(short *)(b + 0x86) = 0;
-        z = 0.0f;
-        if (!(b[0x8c] & 2)) {
-            z = 180.0f;
-            *(int *)(b + 0x78) = 0x43340000;
-        } else {
+        if (b[0x8c] & 2) {
             *(float *)(b + 0x78) = z;
+        } else {
+            *(int *)(b + 0x78) = 0x43340000;
         }
     }
     return 3;
