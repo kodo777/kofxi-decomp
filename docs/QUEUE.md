@@ -2441,7 +2441,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2429 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | matched | src/fun_00321490.c |
 | 2430 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | matched | src/fun_0032a110.c |
 | 2431 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | matched | src/fun_0032cdd0.c |
-| 2432 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | failed | best 84.2%: base = (char)flag==0?320:384 before a while((c=*s)!=0) loop gives target branch shape (was 82.3%); remaining diff: target hoists y-16 into s0 (5 saved regs), ours recomputes a1=y-16 in loop (4 regs). Tried yy temp, do-while, if/else base, int/char c; register-only, permuter candidate |
+| 2432 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | parked | parked tier 20261123-032500: 82.3% -> 84.2% (gain) / batch note: best 84.2%: base = (char)flag==0?320:384 before a while((c=*s)!=0) loop gives target branch shape (was 82.3%); remaining diff: target hoists y-16 into s0 (5 saved regs), ours recomputes a1=y-16 in loop (4 regs). Tried yy temp, do-while, if/else base, int/char c; register-only, permuter candidate |
 | 2433 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
 | 2434 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | matched | src/fun_003443f0.c |
 | 2435 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | matched | src/fun_0013c2a0.c |
