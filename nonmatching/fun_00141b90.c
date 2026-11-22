@@ -4,24 +4,34 @@
 /* FUN_00141b90 0x141B90, 224 bytes */
 void FUN_00141b90(char *p)
 {
+    unsigned short c = 0xFFFF;
     char *b;
     int i;
+    short *q;
 
-    *(unsigned short *)(p + 0xF2) = 0xFFFF;
+    *(unsigned short *)(p + 0xF2) = c;
     b = p + 0x3F0;
     *(char *)(p + 0x438) = 3;
+    i = 0;
     *(int *)(p + 0x3F8) = 0;
+    q = (short *)b;
     *(int *)(p + 0x3FC) = 0;
     *(short *)(p + 0x42E) = 0;
     *(short *)(p + 0x430) = 0;
     *(short *)(p + 0x432) = 0;
     *(short *)(p + 0x434) = 0;
     *(short *)(p + 0x436) = 0;
-    i = 0;
     do {
-        ((short *)(b + 0x24))[i] = 0;
-        i++;
+        q[18] = 0;
+        i += 6;
+        q[19] = 0;
+        q[20] = 0;
+        q[21] = 0;
+        q[22] = 0;
+        q[23] = 0;
+        q += 6;
     } while (i < 7);
+    *(short *)(b + i * 2 + 0x24) = 0;
     *(int *)(b + 0x20) = 0;
     *(short *)(b + 0x7C) = 0;
     *(short *)(b + 0x4C) = 0;
