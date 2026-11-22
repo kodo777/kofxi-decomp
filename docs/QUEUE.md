@@ -1035,7 +1035,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1023 | 0x1a3db0 | FUN_001a3db0 | 384 | scene-d3 | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a3db0.c |
 | 1024 | 0x301ac0 | FUN_00301ac0 | 32 | scene-d3 | - |  | matched | src/fun_00301ac0.c |
 | 1025 | 0x302020 | FUN_00302020 | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
-| 1026 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | parked | parked after batch 20261102-004500 / batch note: best 89.3%: same size; only reg allocation differs (target keeps cnt in a3 separate from c in a2, k in v1, off reuses a2; ours puts cnt in a2 and k in a6). Tried: return-in-loop (helped), while(k--), separate temp, off local. Untried: cnt as unsigned char, c as int |
+| 1026 | 0x1a43f0 | FUN_001a43f0 | 192 | scene-d3 | - |  | matched | src/fun_001a43f0.c |
 | 1027 | 0x19f1e0 | FUN_0019f1e0 | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
 | 1028 | 0x14c0c0 | FUN_0014c0c0 | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
 | 1029 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |

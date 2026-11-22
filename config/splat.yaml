@@ -1757,7 +1757,7 @@ segments:
       - [0xA4370, c, fun_001a4270]   # game
       - [0xA4430, c, fun_001a4330]   # game
       - [0xA4470, c, fun_001a4370]   # game
-      - [0xA44F0, asm, game_1a43f0]   # game
+      - [0xA44F0, c, fun_001a43f0]   # game
       - [0xA45B0, c, fun_001a44b0]   # game
       - [0xA46A0, c, fun_001a45a0]   # game
       - [0xA4710, asm, game_1a4610]   # game

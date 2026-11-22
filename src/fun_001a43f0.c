@@ -1,14 +1,14 @@
-/* NON-MATCHING best attempt: best 89.3%: same size; only reg allocation differs (target keeps cnt in a3 separate from c in a2, k in v1, off reuses a2; ours puts cnt in a2 and k in a6). Tried: return-in-loop (helped), while(k--), separate temp, off local. Untried: cnt as unsigned char, c as int */
 #include "symbols.h"
 
-/* FUN_001a43f0 0x1A43F0, 192 bytes */
+/* FUN_001a43f0 0x1A43F0, 192 bytes: byte-stream decompressor (0xC0|n: n==0 end, n==1 escaped
+ * literal, else copy n bytes from dst - off), returns bytes written. Reusing c for the offset
+ * byte gives the target's register coalescing. */
 int FUN_001a43f0(unsigned char *src, unsigned char *dst)
 {
     int n = 0;
     unsigned char c;
     int cnt;
     unsigned char *p;
-    int t;
 
     for (;;) {
         c = *src;
@@ -22,9 +22,10 @@ int FUN_001a43f0(unsigned char *src, unsigned char *dst)
                 src += 2;
                 dst++;
             } else {
-                unsigned char off = src[1];
-                unsigned char k = cnt - 1;
-                p = dst - off;
+                unsigned char k;
+                c = src[1];
+                k = cnt - 1;
+                p = dst - c;
                 src += 2;
                 if (cnt != 0) {
                     do {
