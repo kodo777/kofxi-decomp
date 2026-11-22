@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.1%: ours 8 bytes short; target reloads x (lh) for the second float temp and keeps first vertex from branch-loaded v1, ours CSEs both loads; tried x local, volatile, int x, m2c temp order */
+/* NON-MATCHING best attempt: best 86.1%: ours 8 bytes short = 2 load-delay nops; diff is only FP reg/schedule: target converts t (f0) and reloaded b->x (f1) back to back before storing v[4]/v[6], ours stores f0 first and reuses one FP reg (the reload lh is present in both). Tried (parked tier): volatile short read of 2nd x, float temps computed before stores (identical 86.1%), chained v[4]=v[6]=t (worse). Earlier: x local, volatile, int x, m2c temp order */
 #include "symbols.h"
 
 extern int *FUN_00189f60(int);
@@ -24,14 +24,14 @@ int FUN_00143c60(char *a, char *b)
     }
     if (g_9ba208 & 0x800) {
         v[0] = x;
+        f2 = g_stage.outTop;
+        f3 = g_stage.outBottom;
         f0 = t;
         f1 = *(short *)b;
         v[4] = f0;
         v[6] = f0;
         v[2] = f1;
         v[8] = f1;
-        f2 = g_stage.outTop;
-        f3 = g_stage.outBottom;
         v[1] = f2;
         v[7] = f2;
         v[9] = f2;
