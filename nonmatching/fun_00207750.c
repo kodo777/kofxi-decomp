@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.1%: structure/instructions all match (+8 bytes: extra code near top at 0x58 only), only s-register allocation of n/i/a/b/j differs; tried decl orders, hoisting, ternary polarity, f1C if/else order */
+/* NON-MATCHING best attempt: best 93.1%: same size now (1300 bytes), only s-register allocation differs (target n=s4,i=s2,a+j*64=s1,y=s0; loop2 j=s1,t=s3; ours rotated). Fixed: f1C==0 else-branch x/y must reuse i=f18, j=f14 with the loop's ternaries ((i%2!=0)?80:48, (i/2)*96+((i%2!=0)?144:96)) so m%2 is CSE'd (91.1->93.0); n>31 / t>31 instead of >=32 gives slti at (93.0->93.1). Decl order (n first) no effect. Register-only: permuter candidate */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -18,9 +18,10 @@ extern void FUN_0020b9b0(int a0, int a1, int a2, short *a3);
 void FUN_00207750(void)
 {
     short sp[6];
+    int n;
     int x, y;
     int b, a, c, t;
-    int i, j, n;
+    int i, j;
     unsigned char *p, *q;
 
     if (g_menuCtx->f54 == 0 && g_menuCtx->f34 < 64) {
@@ -56,7 +57,7 @@ void FUN_00207750(void)
         b = (i % 2 != 0) ? 144 : 96;
         for (j = 0; j < 8; j++) {
             t = n;
-            if (n >= 32) {
+            if (n > 31) {
                 t = n - 31;
                 sp[0] = 2;
             }
@@ -84,7 +85,7 @@ void FUN_00207750(void)
                 sp[1] = 64;
                 sp[2] = 256;
             } else {
-                if (t >= 32) {
+                if (t > 31) {
                     t -= 31;
                     sp[0] = 2;
                 }
@@ -98,9 +99,10 @@ void FUN_00207750(void)
         if (g_menuCtx->f18 == 6) {
             FUN_00204480(480, 388, s_399ea8);
         } else {
-            int m = g_menuCtx->f18;
-            x = g_menuCtx->f14 * 64 + (m % 2 == 0 ? 48 : 80);
-            y = (m / 2) * 96 + (m % 2 != 0 ? 144 : 96);
+            i = g_menuCtx->f18;
+            j = g_menuCtx->f14;
+            x = j * 64 + ((i % 2 != 0) ? 80 : 48);
+            y = (i / 2) * 96 + ((i % 2 != 0) ? 144 : 96);
             FUN_0020b9b0(x, y, g_menuCtx->f40, (short *)s_399ef0);
             FUN_00204b10(x + 32, y + 24, (unsigned char)g_menuCtx->f40);
             FUN_00204b00(480, 388, 64, s_399e90);
