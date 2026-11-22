@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.9%: 1008 vs 996 bytes; remaining diffs are early load/address scheduling (per-field D_9bcbxx loads before the 9cb280 test, t0/t1 /112 order), g_sides+0x28/0x154/0x156 address-register order, z/alpha load placement. Found: loop must be do-while with ptr+=6 to avoid CW unrolling; 33.600002f for 0x42066667; per-field 2D arrays [side][3] stride 0x40 */
+/* NON-MATCHING best attempt: best 87.6%: 1000 vs 996 bytes. New: seeded D_9bcbxx names no longer link, use g_bc1_0..9/g_bc1_s; z is the constant g_bc1_2[0][0] (unindexed lwc1 %lo); al is unsigned char (target andi 0xff before sll 24); v[0..3].c as chain v[0].c=v[1].c=v[2].c=v[3].c=col|al<<24 matches the 6c,5c,4c,3c store order. Remaining: g_sides+0x28/0x154/0x156 address order at the top (idx+(base+side*0x248) did not help), v[10].x store before div, t0/t1 FP regs, col lands in v1 not a0, v[4..7]/v[8..11] .c store order (target: v0=0 for cc,dc,ec then sw zero bc) */
 #include "symbols.h"
 #include "scene.h"
 
@@ -10,14 +10,14 @@ typedef struct GV {
     unsigned int c;
 } GV;
 
-extern QF D_9bcbc0[][3];
-extern QF D_9bcbc4[][3];
-extern QF D_9bcbc8[][3];
-extern QF D_9bcbcc[][3];
-extern QF D_9bcbd0[][3];
-extern QF D_9bcbd8[][3];
-extern QF D_9bcbe4[][3];
-extern QB D_9bcbfc[][3];
+extern QF g_bc1_0[][3];
+extern QF g_bc1_1[][3];
+extern QF g_bc1_2[][3];
+extern QF g_bc1_3[][3];
+extern QF g_bc1_4[][3];
+extern QF g_bc1_6[][3];
+extern QF g_bc1_9[][3];
+extern QB g_bc1_s[][3];
 extern void FUN_00304b30(GV *v, int n, int m);
 extern int FUN_003542b0(void);
 
@@ -30,23 +30,24 @@ void FUN_0018f8d0(int side, int idx)
     GV v[12];
     int i;
     float t0, t1, ex, ey, x0, y0, y1, d, z;
-    unsigned int col, al;
+    unsigned int col;
+    unsigned char al;
     unsigned char sel;
     short sa, sb;
     GV *p;
     float e;
 
     if (FUN_003542b0() != 0) return;
-    sel = *((unsigned char *)&g_sides[0].b28 + side * 0x248 + idx);
+    sel = *(idx + ((unsigned char *)&g_sides[0].b28 + side * 0x248));
     sa = MEMS(s08);
     sb = MEMS(s0a);
     t0 = sa;
     t1 = sb;
     if (t0 < 0.0f) t0 = 0.0f;
     if (t1 < 0.0f) t1 = 0.0f;
-    x0 = D_9bcbc0[side][idx].f;
-    e = D_9bcbd8[side][idx].f;
-    y1 = D_9bcbcc[side][idx].f;
+    x0 = g_bc1_0[side][idx].f;
+    e = g_bc1_6[side][idx].f;
+    y1 = g_bc1_3[side][idx].f;
     d = e - x0;
     v[0].x = x0;
     v[1].x = y1;
@@ -56,10 +57,10 @@ void FUN_0018f8d0(int side, int idx)
     }
     v[10].x = e;
     t0 = t0 / 112.0f;
-    v[11].x = D_9bcbe4[side][idx].f;
+    v[11].x = g_bc1_9[side][idx].f;
     t1 = t1 / 112.0f;
-    v[0].y = D_9bcbc4[side][idx].f;
-    v[1].y = D_9bcbd0[side][idx].f;
+    v[0].y = g_bc1_1[side][idx].f;
+    v[1].y = g_bc1_4[side][idx].f;
     ex = v[0].x + d * t0;
     ey = v[0].x + d * t1;
     v[2].x = ex; v[3].x = ex; v[4].x = ex; v[5].x = ex;
@@ -68,7 +69,7 @@ void FUN_0018f8d0(int side, int idx)
     v[2].y = v[0].y; v[3].y = v[1].y; v[4].y = v[0].y; v[5].y = v[1].y;
     v[6].y = v[0].y; v[7].y = v[1].y; v[8].y = v[0].y; v[9].y = v[1].y;
     v[10].y = v[0].y; v[11].y = v[1].y;
-    z = D_9bcbc8[side][idx].f;
+    z = g_bc1_2[0][0].f;
     p = v;
     i = 0;
     do {
@@ -78,7 +79,7 @@ void FUN_0018f8d0(int side, int idx)
         p[3].z = z; p[4].z = z; p[5].z = z;
         p += 6;
     } while (i < 12);
-    al =D_9bcbfc[side][idx].b;
+    al = g_bc1_s[side][idx].b;
     if (idx == 0) {
         if (MEMS(s0e) < 12 && (g_9bda70 & 1)) col = 0xFFFFFF;
         else if ((float)MEMS(s0e) <= 33.600002f && (g_9bda70 & 4)) col = 0xFFFFFF;
@@ -90,9 +91,9 @@ void FUN_0018f8d0(int side, int idx)
         else if (g_settings.playStyle != 0) col = 0x11FD43;
         else col = 0xFCB212;
     }
-    al = al << 24;
-    v[0].c = col | al; v[1].c = col | al; v[2].c = col | al; v[3].c = col | al;
-    v[4].c = al | 0xFF0000; v[5].c = al | 0xFF0000; v[6].c = al | 0xFF0000; v[7].c = al | 0xFF0000;
-    v[8].c = 0; v[9].c = 0; v[10].c = 0; v[11].c = 0;
+    v[0].c = v[1].c = v[2].c = v[3].c = col | (al << 24);
+    v[4].c = (al << 24) | 0xFF0000; v[5].c = (al << 24) | 0xFF0000; v[6].c = (al << 24) | 0xFF0000; v[7].c = (al << 24) | 0xFF0000;
+    v[8].c = 0;
+    v[11].c = v[10].c = v[9].c = 0;
     FUN_00304b30(v, 12, 1);
 }
