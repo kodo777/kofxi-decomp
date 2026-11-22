@@ -570,7 +570,7 @@ segments:
       - [0x578F0, c, fun_001577f0]   # game
       - [0x57A80, asm, game_157980]   # game
       - [0x58040, c, fun_00157f40]   # game
-      - [0x58320, asm, game_158220]   # game
+      - [0x58320, c, fun_00158220]   # game
       - [0x58580, c, fun_00158480]   # game
       - [0x586B0, c, fun_001585b0]   # game
       - [0x586D0, c, fun_001585d0]   # game
