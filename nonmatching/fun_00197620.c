@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.9%: logic and size match (644 bytes); only register allocation differs (target keeps flag bits in t1/a3, temps v0/v1; ours v0/a4,a3). Tried local declaration order, unsigned char flags, unsigned globals */
+/* NON-MATCHING best attempt: best 89.8%: (82.9->89.8) int fa,fb + unsigned char ua=fa,ub=fb with if(ua^ub)/if(ua&2) fixed the flag regs t1/a3 and xor; reusing param a (if(v) a=b) and if(v==..) return r; return -r fixed tail (bnel). Left: if(v) a=b gives beqz+nop (target bnezl v1 move a0,a1; ternary was worse); inner c=-c;return c gives beqzl (target beqz/nop, move in b delay); tail block schedules g_cam loads before g_9b452c/r=c (target: lui 9b452c, r=c sext, lw, li t2, lh *a, then g_cam); rewriting compare as g_cam.../2 > *a was worse. Try r=-c directly in the if, or c in place of r */
 #include "symbols.h"
 #include "camera.h"
 
@@ -6,11 +6,11 @@
 short FUN_00197620(short *a, short *b, short c)
 {
     int fa, fb;
+    unsigned char ua, ub;
     short pa, pb;
     int v, t;
     unsigned int m;
     short r;
-    short *p;
 
     fa = *(unsigned char *)((char *)a + 140) & 2;
     if (fa) {
@@ -30,30 +30,31 @@ short FUN_00197620(short *a, short *b, short c)
     if (pa > pb) {
         return c;
     }
-    if ((fa & 0xff) ^ (fb & 0xff)) {
-        if (fa & 2) {
+    ua = fa;
+    ub = fb;
+    if (ua ^ ub) {
+        if (ua & 2) {
             c = -c;
         }
         return c;
     }
     v = (*(unsigned int *)((char *)a + 220) & 0xc) >> 2;
-    p = a;
-    if (v != 0) {
-        p = b;
+    if (v) {
+        a = b;
     }
     m = g_9b452c;
     t = 2;
     r = c;
-    if (*p < (g_cam.viewRight - g_cam.viewLeft) / 2) {
+    if (*a < (g_cam.viewRight - g_cam.viewLeft) / 2) {
         m = g_9b4528;
         t = 0;
         r = -r;
     }
-    if ((*(unsigned char *)((char *)p + 140) ^ t) & 2) {
+    if ((*(unsigned char *)((char *)a + 140) ^ t) & 2) {
         r = -r;
     }
-    if (v != ((m & 0xc) >> 2)) {
-        return -r;
+    if (v == ((m & 0xc) >> 2)) {
+        return r;
     }
-    return r;
+    return -r;
 }
