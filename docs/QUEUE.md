@@ -2181,7 +2181,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2169 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | matched | src/fun_00184cc0.c |
 | 2170 | 0x1869b0 | FUN_001869b0 | 224 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b320 | matched | src/fun_001869b0.c |
 | 2171 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | matched | src/fun_0018c1f0.c |
-| 2172 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | parked | parked after batch 20261108-063500 / batch note: best 90.7%: func_00191D00 (state machine 2/1/0). Target tests ==2, ==1, ==0 with beqzl to the state-0 block and 'b end' (ld ra in delay) fallthrough; ours emits bnezl to epilogue. Tried switch, if/else chain, != 2 nesting, goto l1, trailing else return. |
+| 2172 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | matched | src/fun_00191cf0.c |
 | 2173 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | matched | src/fun_00195950.c |
 | 2174 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | parked | parked tier 20261119-011500: 99.4% register-only -> permuter / batch note: best 99.4%: saved-reg assignment of params (target s4=a1,s3=a3,s2=a0; ours always s4=a0,s3=a1,s2=a3) unaffected by: a0++ int* walk, local copy of a0, store order, early return. 'if (v) {...; return v;} return 0;' gets target beqzl+v0=zero but tail temps then a1/a0 vs a0/v1 (93.8%). Register-only: permuter |
 | 2175 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | matched | src/fun_0019be70.c |

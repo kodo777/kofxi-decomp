@@ -1401,7 +1401,7 @@ segments:
       - [0x91D70, c, fun_00191c70]   # game
       - [0x91DA0, c, fun_00191ca0]   # game
       - [0x91DB0, c, fun_00191cb0]   # game
-      - [0x91DF0, asm, game_191cf0]   # game
+      - [0x91DF0, c, fun_00191cf0]   # game
       - [0x91ED0, c, fun_00191dd0]   # game
       - [0x92290, c, fun_00192190]   # game
       - [0x925D0, c, fun_001924d0]   # game
