@@ -1835,7 +1835,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1823 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | matched | src/fun_003429b0.c |
 | 1824 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261105-014500 / batch note: best 82.3%: only branch polarity differs (target bnezl/bnel put the c-1 / c+1 arm in the delay slot, ours inverted); untried: swap ternary arms (c==0 ? n-1 : c-1; c==n-1 ? 0 : c+1) |
 | 1825 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00342b80.c |
-| 1826 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | parked | parked after batch 20261105-014500 / batch note: best 83.6%: target keeps raw a1 copy in s0 (daddu s0,a1,zero) with masked a1 separately, and bnezl/bnel branch-likely polarity; ours masks s0 and uses beqzl/beq. Tried u8/int/uint param types, ternary vs if/else, m2c-literal int form |
+| 1826 | 0x342c10 | FUN_00342c10 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00342c10.c |
 | 1827 | 0x342f70 | FUN_00342f70 | 144 | rest | calls1 | versus_clampedDiff | matched | src/fun_00342f70.c |
 | 1828 | 0x344530 | FUN_00344530 | 144 | rest | calls6,rodata3 | 00156350 0020a460 0020e310 0020e790 0020e910 00342d30 | matched | src/fun_00344530.c |
 | 1829 | 0x344840 | FUN_00344840 | 144 | rest | calls6 | task_initPool 001a48c0 002099d0 task_setOrCreate 00300f30 gf | matched | src/fun_00344840.c |
