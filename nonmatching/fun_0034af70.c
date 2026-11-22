@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.6%: g_3d4098 volatile gives two loads; register alloc differs (target keeps i in a3, t0 for q, lw scheduled after mult); reordering stmts gives 60.1%. func_0034B030 at 0x34b030 in same unit matches 100% */
+/* NON-MATCHING best attempt: best 99.8%: (was 81.6%) fix was 2nd arg = reloaded g_3d4098 + (i%20)*34 + 2 (not +i) and i reused for rem*34. Only diff left: addu a1,a3,v1 (target i+base) vs ours v1,a3 at the p=base+i add before lbu 1(a1); tried p=i+base, p temp, Ent34[i].b[1] struct index, all same. Also renamed func_0034B030 -> FUN_0034b030 (linker needed it). Good permuter candidate (operand order only) */
 #include "symbols.h"
 
 extern void FUN_00127120(void *, void *, int);
@@ -15,20 +15,19 @@ extern void FUN_0034abe0(void);
 void FUN_0034af70(void)
 {
     struct Ent34 *t;
-    unsigned char *p;
     int q;
     int i = g_1dfbe96;
     q = (i + 20) / 20;
-    p = (unsigned char *)g_3d4098 + (i % 20) * 34;
-    p[1] |= (unsigned char)q;
+    i = i % 20;
+    ((struct Ent34 *)g_3d4098)[i].b[1] |= q;
     if (q == 2)
         t = g_9bece0 + g_1dfbe94;
     else
         t = g_9bef90 + g_1dfbe94;
-    FUN_00127120(t, g_3d4098 + i + 2, 32);
+    FUN_00127120(t, ((struct Ent34 *)g_3d4098)[i].b + 2, 32);
 }
 
-void func_0034B030(void)
+void FUN_0034b030(void)
 {
     if (FUN_001a3420(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);
