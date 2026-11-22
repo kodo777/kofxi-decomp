@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.4%: 800 vs 784 bytes; needs #pragma opt_unroll_loops off (rolled loops); remaining diff is const/switch-var register allocation (target keeps switch var in a2, 1 in a3, 0xff in a2, 0x10 in a1; ours a1/v0/a3/a0) and 16 extra bytes in tail; tried local st copy, unsigned counters, struct overlay for 0x415610 */
+/* NON-MATCHING best attempt: best 87.8%: size now 784=784 (tail fixed: break + early-exit 'if (!f()) break;' in cases 0x22/0x40 instead of return/if-body removed the duplicated li a0,1 after beql and the unfilled b delay slot); switch(g_415958) vs local st copy no change; remaining diff is pure register allocation in dispatch/case 0/case 0x20/0x10 loops (target switch var a2, 0x10 a1, 1 a3, 0xff a2, 3 a1, playStyle a0, s0/s1 swapped in 0x10 loop; ours a1/a0/v0/a3/a2/a1) - permuter candidate */
 #include "symbols.h"
 
 extern int           g_415958;
@@ -24,8 +24,7 @@ void FUN_00131170(int arg)
     int i;
     Side *s;
 
-    int st = g_415958;
-    switch (st) {
+    switch (g_415958) {
     case 0:
         g_4159b0 = 0;
         g_4159b1 = 1;
@@ -64,7 +63,7 @@ void FUN_00131170(int arg)
             }
         }
         g_415958 = 0x20;
-        return;
+        break;
     case 0x20:
         {
             unsigned u;
@@ -80,30 +79,30 @@ void FUN_00131170(int arg)
     case 0x21:
         FUN_003036d0(s_35d840);
         g_415958 = 0x22;
-        return;
+        break;
     case 0x22:
-        if (FUN_003036a0()) {
-            FUN_00197ff0();
-            FUN_0018f460();
-            g_415958 = 0x23;
-        }
-        return;
+        if (!FUN_003036a0())
+            break;
+        FUN_00197ff0();
+        FUN_0018f460();
+        g_415958 = 0x23;
+        break;
     case 0x23:
         g_415608 = FUN_0032c8b0(1, 0x37);
         FUN_00322030();
         g_415958 = 0x30;
-        return;
+        break;
     case 0x30:
         FUN_003221b0(FUN_0032c8b0(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
         FUN_0018f460();
         g_415958 = 0x40;
         FUN_0014bd10();
-        return;
+        break;
     case 0x40:
-        if (FUN_0014bd50(1)) {
-            g_415958 = 0;
-            scene_change(FUN_00131480, arg);
-        }
-        return;
+        if (!FUN_0014bd50(1))
+            break;
+        g_415958 = 0;
+        scene_change(FUN_00131480, arg);
+        break;
     }
 }
