@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.1%: registers match; remaining: loop1 target materializes !(r!=0) via sltu/xori (bnezl), out=0 store scheduled after lw 0xdc, range chain uses slti at vs v0; tried int* strides, decl order, inverted branch, if/else swap of FUN_00183570 block */
+/* NON-MATCHING best attempt: best 97.6%: range chain fixed by writing n <= 127 etc. (slti at, 87.1->97.6%); tail fixed with positive-first ifs (f494&0x400 then-block, w208=0 after if(&8) call, if(f494&0x200){...return 1} return 0); remaining: loop1 target materializes !(r!=0) via sltu/xori + bnezl (ours beqzl), and head: target bnezl s2 with lw 0xdc in delay slot and sw out=0 scheduled after andi (try if(t!=0){...} wrapping, out=0 after side, r=!FUN() temp); switch with case lists gives linear beq chain (wrong) */
 #include "symbols.h"
 
 typedef struct TA {
@@ -68,7 +68,7 @@ int FUN_0013be80(TA *a)
         a->f23c &= ~0x40;
     }
     n = t->b204;
-    if ((n >= 120 && n < 128) || (n >= 140 && n < 151) || (n >= 176 && n < 182) || (n >= 216 && n < 222)) {
+    if ((n >= 120 && n <= 127) || (n >= 140 && n <= 150) || (n >= 176 && n <= 181) || (n >= 216 && n <= 221)) {
         a->f23c |= 0x800;
     } else {
         a->f23c &= ~0x800;
@@ -92,32 +92,30 @@ int FUN_0013be80(TA *a)
         a->f23c &= ~0x400;
         a->f23c &= ~0x100;
     }
-    if ((a->f494 & 0x400) == 0) {
-        a->f23c &= ~4;
-        a->f23c &= ~8;
-    } else {
+    if (a->f494 & 0x400) {
         if ((a->f23c & 4) == 0) {
             a->f23c |= 4;
             if (FUN_0013c530(a) != 0) {
                 a->f23c |= 8;
             }
         }
-        if ((a->f23c & 8) == 0) {
-            a->w208 = 0;
-        } else {
+        if (a->f23c & 8) {
             FUN_0013cf30(a);
-            a->w208 = 0;
         }
+        a->w208 = 0;
+    } else {
+        a->f23c &= ~4;
+        a->f23c &= ~8;
     }
     if (a->f23c & 0x400) {
         FUN_0013d0c0(a);
     }
-    if ((a->f494 & 0x200) == 0) {
-        return 0;
+    if (a->f494 & 0x200) {
+        a->f23c |= 0x200;
+        if ((t->f498 & 0x80) && FUN_0013c5a0(a) != 0) {
+            a->w208 = 0;
+        }
+        return 1;
     }
-    a->f23c |= 0x200;
-    if ((t->f498 & 0x80) && FUN_0013c5a0(a) != 0) {
-        a->w208 = 0;
-    }
-    return 1;
+    return 0;
 }
