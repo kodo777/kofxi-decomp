@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.0%: original keeps spilled stack copies of the 4 vertex x/y/z (0xc0..0x12c, frame 0x140) and s2=id,s0=x,s1=y,s3/s4 loop regs; local vertex array + y copies attempt gave wrong frame/reg order; 5 attempts */
+/* NON-MATCHING best attempt: best 92.6%: frame/stack/s-regs now match: scalar y0..y3 locals (compiler spills them to 0xc0..0xcc) + float v[4][7] array for the x/y/z copies, int sx/sy (no andi), decl order j,i,id,y,x. Left: y=0 hoisted before outer guard (target inits s1 in preheader), z=0 mtc1 too late, inner tail order (target addu x before lbu, add.s z in delay slot). Next try: x = j*sx / y = i*sy (strength-reduced, not induction vars), z=0 earlier, z+= in body */
 #include "symbols.h"
 
 typedef struct S303B20 {
@@ -26,49 +26,47 @@ extern void FUN_00303d60(void *, int, int, int);
 /* FUN_00303b20 0x303B20, 576 bytes */
 void FUN_00303b20(S303B20 *a)
 {
-    int i, j;
-    int x, y;
-    int id = a->s80;
-    float z = 0.0f;
+    int j, i;
+    int id;
+    int y, x;
     float v[4][7];
-    float yy[4];
-    float b10 = a->f10;
-    float b24 = a->f24, b2C = a->f2C;
-    float b40 = a->f40, b48 = a->f48;
-    float b5C = a->f5C, b64 = a->f64;
-    unsigned short sx = a->h92, sy = a->h94;
-    yy[0] = v[0][1] = a->fC;
-    yy[1] = v[1][1] = a->f28;
-    yy[2] = v[2][1] = a->f44;
-    yy[3] = v[3][1] = a->f60;
-    v[0][0] = a->f8;
-    v[0][2] = b10;
-    v[1][0] = b24;
-    v[1][2] = b2C;
-    v[2][0] = b40;
-    v[2][2] = b48;
-    v[3][0] = b5C;
-    v[3][2] = b64;
-#define b8 v[0][0]
-#define bC yy[0]
-#define b28 yy[1]
-#define b44 yy[2]
-#define b60 yy[3]
+    float y0, y1, y2, y3;
+    float z;
+    float b10, b24, b2C, b40, b48, b5C, b64;
+    int sx, sy;
 
-    for (i = 0, y = 0; i < a->b8E; i++, y += sy) {
-        for (j = 0, x = 0; j < a->b8D; j++, id++, x += sx, z += 0.0001f) {
+    i = 0;
+    id = a->s80;
+    sx = a->h92;
+    sy = a->h94;
+    v[0][0] = a->f8;
+    v[0][1] = y0 = a->fC;
+    v[0][2] = b10 = a->f10;
+    v[1][0] = b24 = a->f24;
+    v[1][1] = y1 = a->f28;
+    v[1][2] = b2C = a->f2C;
+    v[2][0] = b40 = a->f40;
+    v[2][1] = y2 = a->f44;
+    v[2][2] = b48 = a->f48;
+    v[3][0] = b5C = a->f5C;
+    v[3][1] = y3 = a->f60;
+    v[3][2] = b64 = a->f64;
+    z = 0.0f;
+
+    for (y = 0; i < a->b8E; i++, y += sy) {
+        for (j = 0, x = 0; j < a->b8D; j++, id++, z += 0.0001f, x += sx) {
             FUN_0019f370(id);
-            a->f8 = b8 + x;
-            a->fC = bC + y;
+            a->f8 = v[0][0] + x;
+            a->fC = y0 + y;
             a->f10 = b10 + z;
             a->f24 = b24 + x;
-            a->f28 = b28 + y;
+            a->f28 = y1 + y;
             a->f2C = b2C + z;
             a->f40 = b40 + x;
-            a->f44 = b44 + y;
+            a->f44 = y2 + y;
             a->f48 = b48 + z;
             a->f5C = b5C + x;
-            a->f60 = b60 + y;
+            a->f60 = y3 + y;
             a->f64 = b64 + z;
             FUN_00303d60(&a->f8, 4, a->i7C, 0);
         }
