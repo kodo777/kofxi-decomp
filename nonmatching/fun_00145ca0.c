@@ -1,11 +1,11 @@
-/* NON-MATCHING best attempt: best 90.2%: target keeps float 0 in f0 (mtc1 zero hoisted, swc1) but stores 180.0f as lui+sw. Retry tried: ternary (88.4%, both via fpr), phi form z=0;if(!(b8c&2))z=180;store z (89.7%: mtc1 zero placed right, but 180 also via mtc1/swc1), register float z + int 0x43340000 else-store (90.2%, z folded to sw zero). Untried: phi plus separate direct 180 store, z coming from another float field/inline helper */
+/* NON-MATCHING best attempt: best 90.2%: target keeps float 0 in f0 (mtc1 zero hoisted, swc1) but stores 180.0f as lui+sw. Tried: ternary (88.4%), phi z=0;if(!f)z=180;store z (89.7%, 180 via fpr), register float z + int 180 store (90.2%, folded to sw zero), static inline setf(float*,0.0f) helper (90.2%, still folded), dead phi z=0;if(!f){z=180;int store}else store z (85.2%, folded and branch inverted). Untried: float zero from a float-typed struct member read/global const, -O pragma around the function */
 #include "symbols.h"
 
 /* FUN_00145ca0 0x145CA0, 128 bytes */
 int FUN_00145ca0(unsigned short *a, unsigned char *b)
 {
     if (b[0x438] & 2) {
-        register float z = 0.0f;
+        float z;
         unsigned int p = a[2];
         unsigned int q = a[1];
         unsigned int r = a[0];
@@ -19,10 +19,12 @@ int FUN_00145ca0(unsigned short *a, unsigned char *b)
         *(int *)(b + 0x80) = 0;
         *(short *)(b + 0x84) = 0;
         *(short *)(b + 0x86) = 0;
-        if (b[0x8c] & 2) {
-            *(float *)(b + 0x78) = z;
-        } else {
+        z = 0.0f;
+        if (!(b[0x8c] & 2)) {
+            z = 180.0f;
             *(int *)(b + 0x78) = 0x43340000;
+        } else {
+            *(float *)(b + 0x78) = z;
         }
     }
     return 3;
