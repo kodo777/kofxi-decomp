@@ -1,12 +1,13 @@
-/* NON-MATCHING best attempt: best 88.0%: target hoists mtc1 zero,f0 before the stores and uses swc1 in the true branch (int 0x43340000 in else); CW folds float 0.0f to sw zero (tried local/register float z, ternary, float literals) */
+/* NON-MATCHING best attempt: best 88.0%: same as before; also tried double 0.0 literal (folds to sw zero), ternary 0.0f:180.0f (77.6%, both branches go through mtc1/swc1, lui+mtc1 in else), block-local float z set after int t (folds). Also: target loads a[1] (v0) before a[0] (v1); ours allocates v1 to a[1] */
 #include "symbols.h"
 
 /* FUN_00145bb0 0x145BB0, 112 bytes */
 int FUN_00145bb0(unsigned short *a, char *b)
 {
-    register float z = 0.0f;
     if (*(unsigned char *)(b + 1080) & 2) {
+        float z;
         int t = a[1] << 8;
+        z = 0.0f;
         *(unsigned char *)(b + 100) = a[0];
         *(unsigned char *)(b + 101) = 0;
         *(int *)(b + 104) = t;
@@ -20,7 +21,7 @@ int FUN_00145bb0(unsigned short *a, char *b)
         if (*(unsigned char *)(b + 140) & 2) {
             *(float *)(b + 120) = z;
         } else {
-            *(int *)(b + 120) = 0x43340000;
+            *(float *)(b + 120) = 180.0f;
         }
     }
     return 2;

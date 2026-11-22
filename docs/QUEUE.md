@@ -603,7 +603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 591 | 0x1447c0 | FUN_001447c0 | 112 | leaf | fpu |  | matched | src/fun_001447c0.c |
 | 592 | 0x144830 | FUN_00144830 | 112 | leaf | fpu |  | matched | src/fun_00144830.c |
 | 593 | 0x1448a0 | FUN_001448a0 | 112 | leaf | fpu |  | matched | src/fun_001448a0.c |
-| 594 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | parked | parked after batch 20261104-053900 / batch note: best 88.0%: target hoists mtc1 zero,f0 before the stores and uses swc1 in the true branch (int 0x43340000 in else); CW folds float 0.0f to sw zero (tried local/register float z, ternary, float literals) |
+| 594 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | failed | best 88.0%: same as before; also tried double 0.0 literal (folds to sw zero), ternary 0.0f:180.0f (77.6%, both branches go through mtc1/swc1, lui+mtc1 in else), block-local float z set after int t (folds). Also: target loads a[1] (v0) before a[0] (v1); ours allocates v1 to a[1] |
 | 595 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 62.0%: flag-test else-if chain (0x80->0x21,0x100->0x20,0x200 keeps default,0x400->0x22, dead 0x800 test); long v/a gives daddiu; target emits beqz+delay-slot daddiu a1,33 and b-to-merge empty branches that ours folds; tried nested ifs (9%), default-init, per-branch assign (62%) |
 | 596 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
 | 597 | 0x15ed90 | callQueueB_push | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
