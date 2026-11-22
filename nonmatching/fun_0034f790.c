@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.3%: loop matches; tail differs: target loads g_3d4088 before the sel*0x4c multiply and reuses it for the FUN_00129f70/00127120 args, ours loads later (sel in a1 vs a0). Tried: sel init after clearBuf, o+base operand order, volatile store to g_1de4308 (fixed block-2 reload), struct-array indexing (worse) */
+/* NON-MATCHING best attempt: best 94.7%: local char *b = g_3d4088 for the 0x44/0x41 reads and the 129f70 arg fixed the tail reload (91.3->93.7); 99 < g_9e9500 fixed slti at; sp[0x37] index fixed (was 0x4c), sp[1]+eaa gives the move a3,zero (size now equal). Left: addu a3,s0,v0 operand order (o+b and b+o both give v0,s0) at 0x34fa00/0x34fa44; else-branch scheduling of sp stores/ea8 load vs target (try separate k with sp[1] read, permuter) */
 #include "symbols.h"
 
 extern char g_1dedddc0[];
@@ -70,19 +70,20 @@ void FUN_0034f790(void)
         }
     }
     if (sel != 0xffff) {
+        char *b = g_3d4088;
         int o = sel * 0x4c;
         char *q;
-        *(volatile unsigned char *)&g_1de4308 = *(unsigned char *)(o + g_3d4088 + 0x44);
-        if (g_1dfbea9 == 2 && *(unsigned char *)(o + g_3d4088 + 0x41) == 1)
+        *(volatile unsigned char *)&g_1de4308 = *(unsigned char *)(b + o + 0x44);
+        if (g_1dfbea9 == 2 && *(unsigned char *)(b + o + 0x41) == 1)
             g_1de4308 = g_1dfbea8;
-        q = o + g_3d4088;
+        q = g_3d4088 + o;
         g_3d40b0 = *(int *)(q + 0x48);
         g_9e9500 = *(unsigned char *)(q + 0x43);
         if (g_9e9500 <= 0)
             g_9e9500 = 1;
-        if (g_1dedd90 != 0 && g_9e9500 >= 100)
+        if (g_1dedd90 != 0 && 99 < g_9e9500)
             g_9e9500 = 99;
-        FUN_00129f70(D_9e9570, g_3d4088 + o + 0x20);
+        FUN_00129f70(D_9e9570, b + o + 0x20);
         FUN_00127120(g_1dfbdd0 + (g_1dfbe70 << 5), g_3d4088 + o, 0x20);
         g_1dfbe70++;
         FUN_002099d0(FUN_00350250);
@@ -98,7 +99,7 @@ void FUN_0034f790(void)
             sp[0] = 1;
             g_1de4308 = g_1dfbea8;
             sp[2] = 0;
-            sp[0x4c] = (((g_1dfbeaa << 8) + v) << 8 | g_1dfbea9) << 8 | g_1dfbea8;
+            sp[0x37] = ((((((sp[1] + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
             FUN_00129f70((char *)sp + 0x50, s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, sp, 0x37c);
             FUN_00347260(FUN_00350150);
