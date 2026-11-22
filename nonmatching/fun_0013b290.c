@@ -14,16 +14,18 @@ void FUN_0013b1f0(void *p, int n);
 void FUN_0013b290(void)
 {
     unsigned char *b = g_415bc0;
-    unsigned char *p;
+    unsigned short *t;
+    unsigned char *q;
     unsigned int i;
 
     FUN_00127120(b, s_35c4f0, 33);
     FUN_0013b1f0(b, 33);
     FUN_00127120(g_415be1, s_35c518, 12);
-    p = g_415be1 + 5;
-    for (i = 5; i < 12; i++, p++) {
-        if (!(g_9bec80 & s_35c530[i])) {
-            *p = 0xFF;
+    q = g_415be1 + 5;
+    t = s_35c530 + 5;
+    for (i = 5; i < 12; i++, q++, t++) {
+        if (!(*(volatile unsigned short *)&g_9bec80 & *t)) {
+            *q = 0xFF;
         }
     }
     FUN_0013b1f0(b + 33, 12);
