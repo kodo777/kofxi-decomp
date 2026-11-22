@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.8%: bounds checks now match as one 'if (x0 > 640 || xw < 0 || y0 > 480 || yh < 0) return;' (bgezl+b chain ok); computing x1/y1 before xw/yh fixed xw/yh regs (t4/v1). Left: w/h/x0/y0 get a4-a7 instead of target t0-t3 (regs 8-11 vs target 9/8/11/10 order), then cascading ordering in the g_1da29e0/e block and the 1000.0f trunc (bc1tl). Tried: inlining xw/yh (worse), w/h declared first */
+/* NON-MATCHING best attempt: best 92.4%: register allocation of x0/y0/w/h/x1/y1 now matches fully: CW colours int locals in order of first assignment (high reg first), so order statements x0,y0,w=o->w,h=o->h,x1,y1 (declaration order had no effect; ushort w/h gave 91.4%). Left: xw<0 check is bltz instead of bgezl+b (needs other source shape for 2nd bound test); g_1da29e0/e/sp block scheduled differently (ours loads g_1da29e0 early, e addu lands in bc1t delay slot so no bc1tl); sprite block slti uses a2/v1 not at and bnel/beq vs bne/beql around the s1c==1024 test */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -21,15 +21,17 @@ extern void FUN_00319010(void);
 /* FUN_00314ab0 0x314ab0, 752 bytes */
 void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
 {
-    int w = o->w;
-    int h = o->h;
-    int x0, y0, x1, y1, xw, yh;
+    int x0, y0;
+    int w, h;
+    int x1, y1, xw, yh;
     EntA *e;
     Spr *sp;
     float f;
 
     x0 = (int)fx + o->x;
     y0 = (int)fy + o->y;
+    w = o->w;
+    h = o->h;
     x1 = x0 + (int)o->f44;
     y1 = y0 + (int)o->f48;
     xw = x0 + w;
