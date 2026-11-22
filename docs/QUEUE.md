@@ -2446,7 +2446,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2434 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | matched | src/fun_003443f0.c |
 | 2435 | 0x13c2a0 | FUN_0013c2a0 | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | matched | src/fun_0013c2a0.c |
 | 2436 | 0x13da20 | FUN_0013da20 | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | matched | src/fun_0013da20.c |
-| 2437 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | parked | parked after batch 20261110-052500 / batch note: best 86.7%: scheduling/regalloc differs; target keeps n in a1 via daddiu a1,0,4 (ours folds 4 as const into addiu v0,v0,4) and mask 0xEFFFFFFF built in v0/v1 so t lands in a0 not a2. Tried switch order (reverse source order of cases matches), if-chain, int/uchar/long long/register n |
+| 2437 | 0x14dc50 | FUN_0014dc50 | 336 | rest | calls1 | 0014d580 | failed | best 99.3%: only t/n swap a0 vs a1 left (target t in a0, n in a1). 86.7 to 88.5: n unsigned char with n += (uchar)(...) gives daddiu a1,zero,4; 88.5 to 99.3: assign n = 4 as a separate statement AFTER the g_92ea20 store (decl order t then n). Declaring n before t with n=4 before the g_92ea20 store gave 86.2%. Next: n declared before t but n=4 after the store; or a temp for t-1 |
 | 2438 | 0x1516d0 | FUN_001516d0 | 336 | rest | calls1 | 00151cb0 | matched | src/fun_001516d0.c |
 | 2439 | 0x1541c0 | FUN_001541c0 | 336 | rest | calls1,fpu | 0019f230 | matched | src/fun_001541c0.c |
 | 2440 | 0x156a90 | FUN_00156a90 | 336 | rest | calls4 | 0018ade0 side_setH12 0018ae50 0018aea0 | matched | src/fun_00156a90.c |
