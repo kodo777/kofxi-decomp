@@ -2458,7 +2458,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2446 | 0x169590 | FUN_00169590 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169590.c |
 | 2447 | 0x169850 | FUN_00169850 | 336 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169850.c |
 | 2448 | 0x173650 | FUN_00173650 | 336 | rest | calls1 | 001717c0 | matched | src/fun_00173650.c |
-| 2449 | 0x184da0 | FUN_00184da0 | 336 | rest | calls2 | 0018ade0 side_setH12 | parked | parked after batch 20261110-052500 / batch note: best ~90%: regs s0/s1/s2 match with ushort v declared before p; remaining: temp for (v&0xffff) test is a0 vs target v1, and ori-chain andi 0xffff placement; int v variant over-optimises |
+| 2449 | 0x184da0 | FUN_00184da0 | 336 | rest | calls2 | 0018ade0 side_setH12 | matched | src/fun_00184da0.c |
 | 2450 | 0x187e30 | FUN_00187e30 | 336 | rest | calls1 | versus_clampedDiff | parked | parked after batch 20261110-052500 / batch note: best 85.5%: prologue scheduling/reg allocation differs (lbu 4f0 / addiu s0 / lw id order, a0-vs-a2 shift temps, +4 bytes); tried decl order of locals, hoisting b03 into a local, statement order of p/id/flag loads |
 | 2451 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | matched | src/fun_0018c600.c |
 | 2452 | 0x18ded0 | FUN_0018ded0 | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018ded0.c |

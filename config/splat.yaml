@@ -1161,7 +1161,7 @@ segments:
       - [0x84CB0, c, fun_00184bb0]   # game
       - [0x84D40, c, fun_00184c40]   # game
       - [0x84DC0, c, fun_00184cc0]   # game
-      - [0x84EA0, asm, game_184da0]   # game
+      - [0x84EA0, c, fun_00184da0]   # game
       - [0x84FF0, c, fun_00184ef0]   # game
       - [0x85150, c, fun_00185050]   # game
       - [0x853A0, c, fun_001852a0]   # game
