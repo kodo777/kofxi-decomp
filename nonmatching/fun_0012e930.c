@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best ~80%: shape right (hoisted lo/hi, ternary per element) but target uses plain beqz+nop/b branch with sll-indexed row base (a3+=16), ours gets beqzl and strength-reduced row pointer; tried flat/2D arrays, pointer vs index, ternary vs if/else, do-while, short vs ushort */
+/* NON-MATCHING best attempt: best 80.0% (saved): index form g_411d20[i*16+j] reproduces target's outer sll a3,1 + a3+=16 row base but inner then uses j*2 index (no p+=2) and beqzl (56-61%); explicit row pointer &g_411d20[i*16] gets strength-reduced to +0x20 (80%); if/else temp v same as ternary. Untried: index form with separate k var, short v temp, inner while loop */
 #include "symbols.h"
 
 extern int g_411d18;
