@@ -1,12 +1,13 @@
-/* NON-MATCHING best attempt: Target: lb g; if(g==1){v0=1;dsll32/dsra32 24 sign-extend} else if(g==0) 0 else -1. Compiler folds the char cast of 1 or turns ladder into sltu/dsubu; switch gives different branch order. Tried if-chains, switch, signed char local, casts (best 63%). */
+/* NON-MATCHING best attempt: best 63.3%: char return + if-chain still folds ==0/else -1 into sltu/negu. New: signed char result local (r=1;else r=0;else r=-1; return r as long) emits the dsll32/dsra32 24 pair, but at the shared tail with bne/nop/bnezl layout (30%). Next: char local assigned only in the ==1 path with direct returns for 0/-1, or char-typed temp of the compared value; return g gave 46%. */
+/* NON-MATCHING best attempt (63.3%): char return + if-chain; CW turns ==0/else -1 into sltu/negu.
+   A signed char result local (r=1/0/-1; return r as long) DOES produce the dsll32/dsra32 24 pair (30%, extension at the shared tail). */
 #include "symbols.h"
 
 /* FUN_0019c100 0x19C100, 48 bytes */
-long FUN_0019c100(void)
+char FUN_0019c100(void)
 {
-    signed char one = 1;
-    if (g_9bd4f8 == one) {
-        return one;
+    if (g_9bd4f8 == 1) {
+        return 1;
     }
     if (g_9bd4f8 == 0) {
         return 0;

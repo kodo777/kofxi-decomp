@@ -390,7 +390,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 378 | 0x18c750 | maxS16 | 48 | leaf | - |  | matched | src/fun_0018c750.c |
 | 379 | 0x18cc20 | FUN_0018cc20 | 48 | leaf | - |  | matched | src/fun_0018cc20.c |
 | 380 | 0x1986b0 | FUN_001986b0 | 48 | leaf | - |  | matched | src/fun_001986b0.c |
-| 381 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | parked | 48 B. lb g; ==1 -> v0=1 via dsll32/dsra32 sign-extend, ==0 -> 0, else -1. CW folds the char cast of 1 or turns the ladder into sltu/dsubu; switch gives a different branch order (best 63%). Tried if-chains, switch, signed char local, casts. optsweep: only opt_rebuildconditionals off reaches equal length (6 words differ). Revisit with the type of g. |
+| 381 | 0x19c100 | FUN_0019c100 | 48 | leaf | - |  | failed | best 63.3%: char return + if-chain still folds ==0/else -1 into sltu/negu. New: signed char result local (r=1;else r=0;else r=-1; return r as long) emits the dsll32/dsra32 24 pair, but at the shared tail with bne/nop/bnezl layout (30%). Next: char local assigned only in the ==1 path with direct returns for 0/-1, or char-typed temp of the compared value; return g gave 46%. |
 | 382 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
 | 383 | 0x1a0630 | FUN_001a0630 | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
 | 384 | 0x1a3210 | FUN_001a3210 | 48 | leaf | - |  | matched | src/fun_001a3210.c |
