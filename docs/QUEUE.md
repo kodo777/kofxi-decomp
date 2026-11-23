@@ -854,7 +854,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 842 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 843 | 0x15ca80 | FUN_0015ca80 | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
 | 844 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_00190dd0.c |
-| 845 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | parked | parked tier 20261124-044500: 99.7% register-only -> permuter / batch note: best 99.7%: short m1 = (t0+a1)>>1 local right after group 1 fixed the schedule (36.2% -> 99.7%); left: only the final regs: target sra->t2, lbu->t1, lw->t0, ours sra->t0, lw->t1, lbu->t2 (h6a midpoint temp). Tried m2 local vs inline, distinct x/y per group (no change). Next: store order, R *r pointer, int midpoint, permuter |
+| 845 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | matched | src/fun_00196f10.c |
 | 846 | 0x1a5390 | FUN_001a5390 | 352 | leaf | - |  | matched | src/fun_001a5390.c |
 | 847 | 0x31df90 | FUN_0031df90 | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
 | 848 | 0x328440 | FUN_00328440 | 352 | leaf | fpu |  | matched | src/fun_00328440.c |
