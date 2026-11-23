@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 79.6%: structure/switch/loops match; remaining: h in s2 vs target s1 (s2var swapped), a0 table-value var lands in a1 and target uses bltzl likely-branch with move a0,zero in delay slot (ours bgez/nop/b), clamp var a0/a1 swap. Tried decl order, ternary, if/else, a1 reuse, switch vs if-chain (ascending switch matches). */
+/* NON-MATCHING best attempt: best 92.9%: fixed via if/else order swaps (tbl/0 as 'if (cec8 >= 0) tbl else 0' gives bltzl + move a0,zero; 'if (x lt 11) 32 else 16'; '%10==9' first; opt3==1 branch first), ascending switch with 17/33 break cases after 16/32, volatile g_9bda66 (target reloads it), clamp 'if (a1 >= 4) a1=4; else if (a1 lt -3) a1=-4' with short a1, 1d4d918 OR before 9bda60=0, reuse s2 for s3s+s2. Remaining: table var/clamp var a0/a1 swapped (try decl order of a0/a1 or separate vars), h in s2 vs s1 with switch var s1 vs s2, flag var lands v0 not a1 so s4 (float to short) goes to a2 then s3s/s2 shift */
 #include "symbols.h"
 
 typedef struct { char pad0[0x10]; short f10; char pad12[4]; short f16; char pad18[0xa0]; unsigned char fb8; char padb9; signed char fba; } Hud;
@@ -22,7 +22,8 @@ extern signed char g_9bcec8;
 extern unsigned char g_9bcec0;
 extern short g_364ca0[][9];
 extern unsigned char g_9bda50;
-extern short g_9bda62, g_9bda64, g_9bda66, g_9bda68;
+extern short g_9bda62, g_9bda64, g_9bda68;
+extern volatile short g_9bda66;
 extern float g_9bc8a0, g_9bc8a4, g_9bc8a8, g_9bc8b0;
 
 /* FUN_00190f30 0x190F30, 2192 bytes */
@@ -36,7 +37,7 @@ void FUN_00190f30(HudOwner *owner)
     signed char s3 = 0;
     short a0;
     short s2, s3s, s4;
-    int a1;
+    short a1;
 
     h = owner->h;
     l.ents = buf;
@@ -64,8 +65,8 @@ void FUN_00190f30(HudOwner *owner)
             }
         }
     }
-    if (g_9bcec8 < 0) a0 = 0;
-    else a0 = g_364ca0[g_9bcec0][g_9bcec8++];
+    if (g_9bcec8 >= 0) a0 = g_364ca0[g_9bcec0][g_9bcec8++];
+    else a0 = 0;
     if (a0 == 100) {
         g_9bcec8 = -1;
         a0 = 0;
@@ -89,12 +90,9 @@ void FUN_00190f30(HudOwner *owner)
         case 3:
             break;
         }
-        a1 = (short)(s2 - g_9bd9b8);
-        if (a1 < 4) {
-            if (a1 < -3) a1 = -4;
-        } else {
-            a1 = 4;
-        }
+        a1 = s2 - g_9bd9b8;
+        if (a1 >= 4) a1 = 4;
+        else if (a1 < -3) a1 = -4;
         a0 = 0;
         g_9bd9b8 += a1;
     }
@@ -109,38 +107,39 @@ void FUN_00190f30(HudOwner *owner)
                 g_9bda60--;
             }
             if (g_9bda60 < 0) {
-                g_9bda60 = 0;
                 g_1d4d918 |= 0x40000;
+                g_9bda60 = 0;
             }
         }
     }
     g_415c60 = g_9bda60;
     if (g_9bda66 != g_9bda60) {
-        if (g_9bda60 >= 11) h->fb8 = 16;
-        else h->fb8 = 32;
+        if (g_9bda60 < 11) h->fb8 = 32;
+        else h->fb8 = 16;
     }
     switch (h->fb8) {
-    case 33:
-    case 17:
-        break;
     case 0:
         FUN_00323890(37, 1, 2);
         h->fb8 = 1;
     case 1:
         if (FUN_00323b40(37, 2)) {
-            if (g_9bda60 >= 11) h->fb8 = 16;
-            else h->fb8 = 32;
+            if (g_9bda60 < 11) h->fb8 = 32;
+            else h->fb8 = 16;
         }
         break;
     case 16:
-        if (g_9bda60 % 10 != 9) FUN_00323890(41, 1, 2);
-        else FUN_00323890(39, 1, 2);
+        if (g_9bda60 % 10 == 9) FUN_00323890(39, 1, 2);
+        else FUN_00323890(41, 1, 2);
         h->fb8 = 17;
         break;
+    case 17:
+        break;
     case 32:
-        if (g_9bda60 % 10 != 9) FUN_00323890(42, 1, 2);
-        else FUN_00323890(40, 1, 2);
+        if (g_9bda60 % 10 == 9) FUN_00323890(40, 1, 2);
+        else FUN_00323890(42, 1, 2);
         h->fb8 = 33;
+        break;
+    case 33:
         break;
     }
     if (g_9bd9b8 > 0) col = 0x80ff0000;
@@ -155,18 +154,17 @@ void FUN_00190f30(HudOwner *owner)
     }
     if (g_9bc8a8 == 0.0f) a1 = 0;
     if (a1) {
-        if (g_settings.opt3 != 1) {
-            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
-                         128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
-        } else {
-            short y2;
+        if (g_settings.opt3 == 1) {
             FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, h->f10, 8192);
-            y2 = s3s + s2;
-            FUN_0013aec0(&l, 1, s4, y2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            s2 = s3s + s2;
+            FUN_0013aec0(&l, 1, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, col, col, col, col, 64, 0, 0, 0, 0, h->f10, 8192);
-            FUN_0013aec0(&l, 3, s4, y2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            FUN_0013aec0(&l, 3, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, h->f10, 0);
+        } else {
+            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+                         128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
         }
     }
     h->f16 += 4;
