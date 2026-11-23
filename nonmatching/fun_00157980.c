@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 61.6%: structure recovered (two nested switches on a2[4]/a2[3], g_sides[].b07%4 flag switch, 8-entry jump table at 0x3dd290); regalloc differs (target s0=r->p, s1=obj->p, s3=obj, s2=a2; ours s0=obj->p), switch test order 0,3,2,1 of b07%4 not reproduced, jump table for c switch not emitted, s0->dc double store scheduling differs. Tried: decl order, if(r){} wrapper (worse), case reorder */
+/* NON-MATCHING best attempt: best 96.6%: same size; jump table emitted with --rodata 0x3dd290 0x3dd2b0. Fixes from 62.8%: switch cases in REVERSE of the target's test order (CW tests cases last-to-first: b07%4 source 1,2,3,0; t1 1-2-3,4; t2 1,3,0-2-4), int v/ev with u16 casts at calls (FUN_0015ef60(unsigned short,..)), separate case labels per value in c%4 switches, plain if(b59c&1) for-loop guard, temp t=dc&0x3f for the double store, if(!r) goto end (single epilogue). Left: regalloc permutation (target s0=r->p/loop i, s1=obj->p, s2=a2/c, s3=obj, s4=r/loop ptr; ours s0=obj->p, s1=a2, s2=obj, s3=r->p) and loop arg load order (target d,a,b,c; ours c,d,b,a). Permuter candidate. */
 #include "symbols.h"
 #include "scene.h"
 
@@ -30,7 +30,7 @@ typedef struct R157980 { char pad[0x10]; S157980 *p; } R157980;
 
 extern R157980 *FUN_00164aa0(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
-extern void FUN_0015ef60(int, void *);
+extern void FUN_0015ef60(unsigned short, void *);
 extern int FUN_0018a010(unsigned);
 extern char D_35E918[];
 
@@ -45,22 +45,23 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
     R157980 *r;
     short x, y;
     unsigned char c, t2, t1;
-    unsigned short v;
-    unsigned short ev;
+    int v;
+    int ev;
     int i;
+    unsigned t;
 
     if (obj) {
         s1 = obj->p;
         FUN_0018a010(s1->dc);
         s1->w5a0 = -1;
-        if ((s1->b59c & 1) && s1->b5a8 > 0) {
+        if (s1->b59c & 1) {
             for (i = 0; i < s1->b5a8; i++)
                 FUN_0015c870(s1->ent[i].a, s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
         }
         FUN_0015c870(0x105, FUN_00189f20(s1->dc), 0);
     }
     r = FUN_00164aa0(obj, 0, FUN_0015c600, 0, 0, 0);
-    if (!r) return r;
+    if (!r) goto end;
     s0 = r->p;
     x = a2[0];
     y = a2[1];
@@ -70,28 +71,23 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
     s0->b8c &= ~2;
     s0->b8c |= s1->b8c & 2;
     switch (g_sides[(s1->dc & 0xc) >> 2].b07 % 4) {
+    case 1:
+        break;
+    case 2:
+        s0->b8c ^= 2;
+        s0->b8c ^= 1;
+        break;
+    case 3:
+        s0->b8c ^= 1;
+        break;
     case 0:
         s0->b8c ^= 2;
         break;
-    case 2:
-        s0->b8c ^= 2;
-        s0->b8c ^= 1;
-        break;
-    case 1:
-        break;
-    case 3:
-        s0->b8c ^= 1;
-        break;
     }
     switch (t1) {
-    case 4:
-        FUN_0015ef60(8, s0->w268);
-        g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-        FUN_0015c870(0x106, obj, 0, 0x10e);
-        break;
-    case 3:
-    case 2:
     case 1:
+    case 2:
+    case 3:
         v = c & 3;
         if (v == 3)
             FUN_0015ef60(2, s0->w268);
@@ -100,11 +96,47 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         g_9b4088[(s1->dc & 0xc) >> 2].v = 0x112;
         FUN_0015c870(0x106, obj, 0, 0x10d);
         break;
+    case 4:
+        FUN_0015ef60(8, s0->w268);
+        g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
+        FUN_0015c870(0x106, obj, 0, 0x10e);
+        break;
     default:
         switch (t2) {
-        case 4:
-        case 2:
+        case 1:
+            v = c & 3;
+            if (v == 3)
+                FUN_0015ef60(6, s0->w268);
+            else
+                FUN_0015ef60(v + 4, s0->w268);
+            FUN_0015c870(0x103, obj, x, y, c);
+            switch (c % 4) {
+            case 0: ev = 0x10a; break;
+            case 1: ev = 0x10b; break;
+            case 2: ev = 0x10b; break;
+            case 3: ev = 0x10b; break;
+            }
+            g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
+            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
+            break;
+        case 3:
+            v = c & 3;
+            if (v == 3)
+                FUN_0015ef60(2, s0->w268);
+            else
+                FUN_0015ef60(v, s0->w268);
+            switch (c % 4) {
+            case 0: ev = 0x12c; break;
+            case 1: ev = 0x12d; break;
+            case 2: ev = 0x12d; break;
+            case 3: ev = 0x12d; break;
+            }
+            g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
+            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
+            break;
         case 0:
+        case 2:
+        case 4:
             v = c & 3;
             if (v == 3)
                 FUN_0015ef60(2, s0->w268);
@@ -122,44 +154,19 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
             default: ev = 0x101; break;
             }
             g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, ev);
-            break;
-        case 3:
-            v = c & 3;
-            if (v == 3)
-                FUN_0015ef60(2, s0->w268);
-            else
-                FUN_0015ef60(v, s0->w268);
-            switch (c % 4) {
-            case 3: case 2: case 1: ev = 0x12d; break;
-            case 0: ev = 0x12c; break;
-            }
-            g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, ev);
-            break;
-        case 1:
-            v = c & 3;
-            if (v == 3)
-                FUN_0015ef60(6, s0->w268);
-            else
-                FUN_0015ef60(v + 4, s0->w268);
-            FUN_0015c870(0x103, obj, x, y, c);
-            switch (c % 4) {
-            case 3: case 2: case 1: ev = 0x10b; break;
-            case 0: ev = 0x10a; break;
-            }
-            g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
-            FUN_0015c870(0x106, obj, 0, ev);
+            FUN_0015c870(0x106, obj, 0, (unsigned short)ev);
             break;
         }
         break;
     }
     s0->x = x;
     s0->y = y;
-    s0->dc = s1->dc & 0x3f;
-    s0->dc = (s1->dc & 0x3f) | 0x40000;
+    t = s1->dc & 0x3f;
+    s0->dc = t;
+    s0->dc = t | 0x40000;
     s0->p5e8 = D_35E918;
     s0->f2 = 0xffff;
     s0->s5e0 = 0;
+end:
     return r;
 }
