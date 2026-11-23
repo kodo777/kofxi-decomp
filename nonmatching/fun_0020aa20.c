@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 66.9%: target spills t2/t3 (c1,c2) to stack before the call and keeps idx as a 128-bit spill (sq v0,176(sp)); ours keeps them in s-regs (frame 224 vs 240). Tried unsigned w/h, volatile c1/c2 (58%), __int128 idx (53%). Rotation loop (dpadd/dptoul on float expr) compiles to the right calls. */
+/* NON-MATCHING best attempt: best 73.1% (was 66.9%): fixed GIF constants p[10]=0xC0AA400000008001 (target builds it via pcpyld: likely a u_long128 value, untried), p[11]=0x0413413413413413; loop must use int temps a=Y[i]-cy, b=X[i] (after X[i]-=cx) in the float exprs -> c1/c2 now spill like target; X[4] declared before Y[4] puts X at 224(sp). Remaining: target reloads X[i] after the store (lw s0) and assigns s4=x,s3=y,s1=w,s0=h, p=s2, i=s5 (ours s2=x,s1=y,s0=w,s3=h,p=s5,i=s4); moving b=X[i] after Y[i]=a changed nothing. */
 #include "symbols.h"
 
 extern int g_39a850[];
@@ -21,8 +21,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     int i;
     int cx;
     int cy;
-    int Y[4];
     int X[4];
+    int Y[4];
     float s;
     float c;
 
@@ -49,11 +49,11 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
         int a;
         int b;
         a = Y[i] - cy;
-        b = X[i] - cx;
-        X[i] = b;
+        X[i] -= cx;
         Y[i] = a;
-        X[i] = (unsigned)(0.5 + ((float)X[i] * c - (float)Y[i] * s));
-        Y[i] = (unsigned)(0.5 + ((float)Y[i] * c + (float)X[i] * s));
+        b = X[i];
+        X[i] = (unsigned)(0.5 + ((float)b * c - (float)a * s));
+        Y[i] = (unsigned)(0.5 + ((float)a * c + (float)b * s));
         X[i] += cx;
         Y[i] += cy;
     }
@@ -70,8 +70,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     p[7] = 20;
     p[8] = 5;
     p[9] = 8;
-    p[10] = 0x8001 | ((long long)0x60AB4000 << 32);
-    p[11] = 0x413413;
+    p[10] = 0xC0AA400000008001LL;
+    p[11] = 0x0413413413413413LL;
     q[24] = c1 * 16 + 8;
     q[25] = c2 * 16 + 8;
     q[26] = 0;
