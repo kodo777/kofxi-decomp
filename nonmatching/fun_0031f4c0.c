@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 57.3%: scheduler order differs (target preloads g_cam.scale/(*(short *)&g_cam.scrollX) and 480/640 consts early, ours 4 bytes short); tried struct vs scalar globals, local array vs extern floats for 3d0998/09a0/09a8, local copy of scale */
+/* NON-MATCHING best attempt: best 57.9%: target loads scrollY before scale (lh 0x22, lwc1 0x24, lh 0x2a) and hoists the 480/640 mtc1 before the scrollX load; ours loads scale first. Output is identical with: scale local declared before or after a scrollY local, volatile vs cast-away scrollX/scrollY. Using g_cam.scale directly (no local) with v[] assigned first: 45.3%, scale loaded twice. Untried: a struct for the 0x3d0998..0x3d09b0 stride-8 globals, the permuter */
 #include "symbols.h"
 #include "camera.h"
 
@@ -13,9 +13,9 @@ void FUN_0031f4c0(void)
     float v[3];
     float s = g_cam.scale;
 
-    g_cam.viewTop = (*(short *)&g_cam.scrollY) + g_cam.s2a;
+    g_cam.viewTop = g_cam.scrollY.v + g_cam.s2a;
     g_cam.marginTop = g_cam.viewTop;
-    g_cam.viewLeft = (*(short *)&g_cam.scrollX) + g_cam.s28;
+    g_cam.viewLeft = g_cam.scrollX + g_cam.s28;
     g_cam.marginLeft = g_cam.viewLeft + 32;
     g_cam.viewBottom = (float)g_cam.viewTop + 480.0f * s;
     g_cam.marginBottom = g_cam.viewBottom - 32;
