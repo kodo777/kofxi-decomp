@@ -574,7 +574,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 562 | 0x185eb0 | FUN_00185eb0 | 96 | leaf | - |  | matched | src/fun_00185eb0.c |
 | 563 | 0x18bc20 | FUN_0018bc20 | 96 | leaf | - |  | matched | src/fun_0018bc20.c |
 | 564 | 0x190d70 | FUN_00190d70 | 96 | leaf | - |  | matched | src/fun_00190d70.c |
-| 565 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | parked | parked after batch 20261104-053900 / batch note: best 76.4%: range-check branch is beqz+nop+b (target bnezl with li -1 in delay slot) and last test beqzl vs bnez/nop/b/move; tried early returns, nested if, r-variable chain, ternary chain, && |
+| 565 | 0x195ee0 | FUN_00195ee0 | 96 | leaf | - |  | matched | src/fun_00195ee0.c |
 | 566 | 0x1963b0 | FUN_001963b0 | 96 | leaf | - |  | matched | src/fun_001963b0.c |
 | 567 | 0x197230 | FUN_00197230 | 96 | leaf | - |  | matched | src/fun_00197230.c |
 | 568 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
