@@ -415,7 +415,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 403 | 0x342eb0 | FUN_00342eb0 | 48 | leaf | - |  | matched | src/fun_00342eb0.c |
 | 404 | 0x351fa0 | FUN_00351fa0 | 48 | leaf | - |  | matched | src/fun_00351fa0.c |
 | 405 | 0x352210 | FUN_00352210 | 48 | leaf | - |  | matched | src/fun_00352210.c |
-| 406 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | parked | 48 B, g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF on u16s. Target keeps 0x3fff in a register (daddiu a2) with xor, andi 0xffff, andi 0x3fff; CW folds the constant into xori (best 43.8%). Tried casts, short/int mask locals. optsweep: equal length only at -O2 (10 of 12 words differ), nothing at -O4. Revisit after the struct pass. |
+| 406 | 0x357f00 | FUN_00357f00 | 48 | leaf | - |  | failed | best 43.8%: g_9e9718 /= (0x3FFF ^ g_9bec80) & 0x3FFF (u16). Target keeps 0x3fff in a2 (xor, andi 0xffff, andi 0x3fff); CW always folds to xori. Tried casts, short/int mask locals, ~g&0x3FFF (nor, 43.8%), static inline u16 helper (gets andi 0xffff, still xori, 40.4%), 0x3FFFLL (40.4%). Untried: volatile/global mask, asm-like reg constant via a 2nd use. |
 | 407 | 0x13e0b0 | FUN_0013e0b0 | 64 | leaf | - |  | matched | src/fun_0013e0b0.c |
 | 408 | 0x143880 | FUN_00143880 | 64 | leaf | - |  | matched | src/fun_00143880.c |
 | 409 | 0x147540 | FUN_00147540 | 64 | leaf | - |  | matched | src/fun_00147540.c |
