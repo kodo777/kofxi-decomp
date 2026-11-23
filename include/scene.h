@@ -73,14 +73,15 @@ typedef struct Side {
     unsigned char pad41[0x44 - 0x41];
     int           i44;        /* 0x044 passed to FUN_0017c330 (confirmed) */
     int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */
-    unsigned char pad4c[0x50 - 0x4c];
+    int           i4c;         /* 0x04C lw/sw; += g_9bda90[side] when bit side of g_9bdb00 is set, copied to i44 by FUN_0030da70 (confirmed int) */
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by FUN_00134660 (confirmed) */
     unsigned char pad51[0x54 - 0x51];
     int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by FUN_0015e5d0 when playStyle != 0 (confirmed int) */
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
-    unsigned char pad84[0xa8 - 0x84];    /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
+    unsigned char pad84[0x90 - 0x84];    /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
+    int           w90[6];      /* 0x090 cleared with wa8[] by FUN_0030da70 (confirmed int) */
     int           wa8[6];      /* 0x0A8 two ints per member, [member*2 + k] read by FUN_00162f60 / FUN_001635f0 (confirmed int; length likely) */
     int           wc0[16];     /* 0x0C0 int table indexed by Actor.slot5e4, cleared by FUN_001649d0 (confirmed int; length guess) */
     int           w100[16];    /* 0x100 int table indexed by Actor.slot5e4, cleared by FUN_00164a20 (confirmed int; length guess, ends at objTbl) */

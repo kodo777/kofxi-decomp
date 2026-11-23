@@ -694,7 +694,7 @@ void FUN_0014b030(void);  /* 0x14B030 */
 void FUN_00353500(void);  /* 0x353500 */
 void FUN_0013b720(void);  /* 0x13B720 */
 void FUN_00305940();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
-void FUN_0030da70(void);  /* 0x30DA70 */
+void FUN_0030da70();  /* 0x30DA70, scene fn: takes the scene_change argument */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
 extern char s_35d838[];  /* 0x35D838 */
 extern int g_415cb0;  /* 0x415CB0 */
