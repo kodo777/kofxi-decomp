@@ -2073,7 +2073,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2061 | 0x1982c0 | FUN_001982c0 | 192 | rest | calls3,rodata1 | 00129f70 task_create 0019f590 | matched | src/fun_001982c0.c |
 | 2062 | 0x19ec00 | FUN_0019ec00 | 192 | rest | calls1 | 0017c330 | matched | src/fun_0019ec00.c |
 | 2063 | 0x1a4270 | FUN_001a4270 | 192 | rest | calls2,rodata1 | 001297c8 00129e28 | matched | src/fun_001a4270.c |
-| 2064 | 0x1a5130 | FUN_001a5130 | 192 | rest | calls1 | pool_allocSlot9eb900 | parked | parked after batch 20261108-013500 / batch note: best 78.2%: ours sinks &g_9eb8a4[i] address calc after the call (target holds it in s2 before jal, size in s0, a1 in s1); register-hinted locals give correct size 184 but 65.5%; tried struct/char-offset/pointer temps/register |
+| 2064 | 0x1a5130 | FUN_001a5130 | 192 | rest | calls1 | pool_allocSlot9eb900 | failed | best 86.9%: one struct view ((Slot9{used,head}*)g_9eb8a0)[i] keeps &slot[i] in s2 across the call (target: two symbols, v1=g_9eb8a0+i*8 for used, s2=g_9eb8a4+i*8 before jal; ours 172 vs 184 bytes, i in a2 not a3, a1/size s-reg swap); split char-offset used + g_9eb8a4[i].head (with or without int **h temp before the store) = 70.7%, CSEs i*8 in s0 and computes the head address after the call |
 | 2065 | 0x20a010 | FUN_0020a010 | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | matched | src/fun_0020a010.c |
 | 2066 | 0x20cc40 | FUN_0020cc40 | 192 | rest | calls4 | 00101150 001014c8 001017f0 0010cee0 | matched | src/fun_0020cc40.c |
 | 2067 | 0x20d790 | FUN_0020d790 | 192 | rest | calls1 | 0020d600 | matched | src/fun_0020d790.c |
