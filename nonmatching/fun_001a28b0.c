@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 68.4%: structure right (switch 1..11 -> g_3663d0[t], mask loop g_3663f0, second loop with hoisted globals) but target spills 128-bit pointers (sq/lq at sp+0xa0..0xd0, frame 0xf0 vs ours 0xb0) and register allocation differs (a-regs hoisted vs s-regs); jump table owned by C needs --rodata 0x3df400 (not tried); 2 attempts */
+/* NON-MATCHING best attempt: best 83.2% (was 68.4%): --rodata 0x3df400 0x3df434 owns the jump table; big gain from hoisting every loop-invariant into explicit locals before loop 2 in target order (hi, busy=g_9bd590, mode, sc=g_9bd9d0, f4, fx, sd, po, g95, g97, pb03, pb0a, e, ph2, tgt, pp8, base, pp4, mask) plus switch(row[i]){case 12:} and in=0 in the else of (mode==8&&g95==9). Left: pl copied to s3 (target only s1=pl&0xff; try int param / local copy), frame 0xe0 vs 0xf0 (target spills base, mask and pp4 to sq slots 0xa0/0xc0/0xd0, ours only one), flag kept in s3 via move vs target li 1 (try flag as separate constants), 0xe612 const placement. 3 attempts */
 #include "symbols.h"
 #include "scene.h"
 
@@ -23,9 +23,24 @@ unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
     unsigned short i;
     unsigned short r;
     unsigned int hi;
+    int busy;
+    unsigned char mode;
+    unsigned char sc;
+    int f4;
+    int fx;
     Side *sd;
+    unsigned char po;
+    unsigned char g95;
+    unsigned char g97;
+    unsigned char *pb03;
+    unsigned char *pb0a;
     KEnt *e;
-    KEnt *e2;
+    unsigned short *ph2;
+    char *tgt;
+    int **pp8;
+    unsigned char *base;
+    int **pp4;
+    unsigned short *mask;
 
     if (pl >= 2) {
         return 0;
@@ -43,31 +58,52 @@ unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
     }
     r = FUN_001a3420(pl, 0, 0);
     hi = g_9e9478 & 0xff000000;
+    busy = g_9bd590;
+    mode = g_gameMode;
+    sc = g_9bd9d0;
+    f4 = g_1d4d918 & 4;
+    fx = g_1d4d918 & 0x20100;
     sd = &g_sides[pl];
+    po = g_practice.o0;
+    g95 = g_9e95c0;
+    g97 = g_9e9730;
+    pb03 = &sd->b03;
+    pb0a = &sd->b0a;
     e = &g_9e8af0_t[pl];
-    e2 = &g_9e8af0_t[g_9e9730];
+    ph2 = &e->h2;
+    tgt = g_9e8b10_t + pl * 0x4b4;
+    pp8 = &g_9e8af0_t[g97].p8;
+    base = g_9cb290 + pl * 0xe612;
+    pp4 = &e->p4;
+    mask = g_3663f0;
     for (i = 0; i < 8; i++) {
-        if ((r & g_3663f0[i]) && row[i] == 12 && !hi && !g_9bd590 &&
-            g_gameMode != 14 && g_9bd9d0 != 0xff && (g_1d4d918 & 4) &&
-            !(g_1d4d918 & 0x20100)) {
-            unsigned char m = sd->member[sd->b03].m01;
-            int flag = 0;
-            if (sd->b0a == 1) {
-                flag = 1;
-            } else if (g_gameMode == 8 && g_practice.o0 == 1) {
-                flag = 1;
-            }
-            if (g_gameMode == 8 && g_9e95c0 == 9) {
-                if (pl == g_9e9730) {
-                    e->b0 = 3;
-                    e->h2 = 0;
-                    e2->p8 = (int *)(g_9e8b10_t + pl * 0x4b4);
+        if (r & mask[i]) {
+            switch (row[i]) {
+            case 12:
+                if (!hi && !busy && mode != 14 && sc != 0xff && f4 && !fx) {
+                    unsigned short m = sd->member[*pb03].m01;
+                    int flag = 0;
+                    if (*pb0a == 1) {
+                        flag = 1;
+                    } else if (mode == 8 && po == 1) {
+                        flag = 1;
+                    }
+                    if (mode == 8 && g95 == 9) {
+                        if (pl == g97) {
+                            e->b0 = 3;
+                            *ph2 = 0;
+                            *pp8 = (int *)tgt;
+                        }
+                    } else {
+                        if (flag) {
+                            e->b0 = 3;
+                            *ph2 = 0;
+                            *pp4 = (int *)(base + m * 1202);
+                        }
+                        in = 0;
+                    }
                 }
-            } else if (flag) {
-                e->b0 = 3;
-                e->h2 = 0;
-                e->p4 = (int *)(g_9cb290 + pl * 0xe612 + m * 1202);
-                in = 0;
+                break;
             }
         }
     }
