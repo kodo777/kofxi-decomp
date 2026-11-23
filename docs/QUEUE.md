@@ -475,7 +475,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 463 | 0x308860 | FUN_00308860 | 64 | leaf | - |  | matched | src/fun_00308860.c |
 | 464 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | asm-only | hand-written asm in the original (addi+bne zero,a1; bltzl; lq/sq); stays asm |
 | 465 | 0x30d680 | FUN_0030d680 | 64 | leaf | - |  | matched | src/fun_0030d680.c |
-| 466 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | parked | parked tier 20261123-234500: 97.5% register-only -> permuter / batch note: best 97.5%: volatile views of BOTH globals (*(int *volatile *)&g_1d50990 into local p first, then *(volatile int *)&g_1d4d920 in the index) fix the load order (52.9 -> 66.4 stride only -> 97.5 both). Left: only the arg masks are swapped (ours masks b into v1 first, target masks a into v1 first, b into a1 later). Next: mask a first, e.g. index (a & 0xff) * s + (b & 0xff), u8 locals declared a-first, or unsigned char params |
+| 466 | 0x312100 | FUN_00312100 | 64 | leaf | - |  | matched | src/fun_00312100.c |
 | 467 | 0x31e550 | FUN_0031e550 | 64 | leaf | - |  | matched | src/fun_0031e550.c |
 | 468 | 0x31f480 | FUN_0031f480 | 64 | leaf | - |  | matched | src/fun_0031f480.c |
 | 469 | 0x31fb40 | FUN_0031fb40 | 64 | leaf | - |  | matched | src/fun_0031fb40.c |
