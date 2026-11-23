@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 68.3%: target does s0=pp reuse as r (andi s0 directly from addu), extra andi v1/v0 in ours, if-chain beql layout differs; tried uchar/int masks, switch vs if-chain */
+/* NON-MATCHING best attempt: best 95.5%: switch with cases in reverse source order (case 2, case 1, case 0) fixes the compare/body layout (68.3% -> 95.5%); remaining: ours masks the d2a0 result (andi v1,v0) before addu and re-masks t (andi v0,s2) before the beqz, target uses raw v0 / s2. Tried: split decls + r = r + f() (worse, r lands in a0, frame 0x30) */
 #include "symbols.h"
 
 extern int FUN_0014d580(short *p);
@@ -13,11 +13,15 @@ unsigned int FUN_0014db80(unsigned int a, void **pp)
     if (t != 0) {
         t = t - 1;
     }
-    if (t == 0) {
-    } else if (t == 1) {
-        r += (unsigned char)(t * 5);
-    } else if (t == 2) {
+    switch (t) {
+    case 2:
         r += (unsigned char)(t * 5 + 3);
+        break;
+    case 1:
+        r += (unsigned char)(t * 5);
+        break;
+    case 0:
+        break;
     }
     return (a & ~0xFFF) | (r | 0x600);
 }
