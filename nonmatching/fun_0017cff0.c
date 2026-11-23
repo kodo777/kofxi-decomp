@@ -1,33 +1,33 @@
-/* NON-MATCHING best attempt: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order */
+/* NON-MATCHING best attempt: best 88.0%: same size now; loops match after int hi/lo (no re-andi), flag pointer f=&g_9bda58[id] loaded twice, 'j > -1' (slti at,j,0 + beqz instead of bgez); left: prologue reg alloc/load scheduling (target: id in t1 reused for x, wb loaded first into a1, wa in a2); tried decl order wb,p,wa,..,hi,f,lo (+1.5%). Register-only -> permuter */
 #include "symbols.h"
 
 typedef struct { short x, y, z; char c6, c7, c8, c9; int w; } RecA;
 typedef struct { short x, y, z; char c6, c7, c8, c9; unsigned short w; } RecB;
-extern unsigned char g_9bda58[];
 
 /* FUN_0017cff0 0x17CFF0, 624 bytes */
 void FUN_0017cff0(unsigned char id)
 {
     int off = id * 0x248;
-    unsigned char *p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + off);
     unsigned short wb = *(unsigned short *)((char *)&g_sides[0].h14 + off);
+    unsigned char *p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + off);
     int wa = *(int *)((char *)&g_sides[0].i44 + off);
     short x = p[0];
     short y = p[0x20];
     short z = p[0x40];
-    unsigned char hi = g_9bb828[id];
-    unsigned char lo = g_9bb820[id];
+    int hi = g_9bb828[id];
+    unsigned char *f = &g_9bda58[id];
+    int lo = g_9bb820[id];
     int j;
     RecA *a;
     RecB *b;
-    if (g_9bda58[id] & 1) {
+    if (*f & 1) {
         if (g_gameMode == 4)
             a = (RecA *)g_92edf0;
         else if (g_gameMode == 2)
             a = (RecA *)g_92ed50;
         else
             a = (RecA *)g_92ee90;
-        for (j = 9; j >= 0; j--) {
+        for (j = 9; j > -1; j--) {
             if (j < 9 && j >= 0) {
                 a[j + 1].x = a[j].x;
                 a[j + 1].y = a[j].y;
@@ -50,12 +50,12 @@ void FUN_0017cff0(unsigned char id)
         a[hi].c9 = 32;
         a[hi].w = wa;
     }
-    if (g_9bda58[id] & 2) {
+    if (*f & 2) {
         if (g_gameMode == 6)
             b = (RecB *)g_92ec50;
         else
             b = (RecB *)g_92ecd0;
-        for (j = 9; j >= 0; j--) {
+        for (j = 9; j > -1; j--) {
             if (j < 9 && j >= 0) {
                 b[j + 1].x = b[j].x;
                 b[j + 1].y = b[j].y;

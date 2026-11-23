@@ -891,7 +891,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 879 | 0x31e590 | FUN_0031e590 | 608 | leaf | - |  | matched | src/fun_0031e590.c |
 | 880 | 0x322c00 | fillFloatRamp | 608 | leaf | fpu |  | matched | src/fun_00322c00.c |
 | 881 | 0x149b20 | FUN_00149b20 | 624 | leaf | - |  | matched | src/fun_00149b20.c |
-| 882 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | parked | parked after batch 20261101-203811 / batch note: best 73.7%: register alloc/load order of prologue differs (target keeps x in t1, loads hi/lo late), 4 bytes larger; tried hoisting loads, short temps, typed arrays, load order |
+| 882 | 0x17cff0 | FUN_0017cff0 | 624 | leaf | - |  | failed | best 88.0%: same size now; loops match after int hi/lo (no re-andi), flag pointer f=&g_9bda58[id] loaded twice, 'j > -1' (slti at,j,0 + beqz instead of bgez); left: prologue reg alloc/load scheduling (target: id in t1 reused for x, wb loaded first into a1, wa in a2); tried decl order wb,p,wa,..,hi,f,lo (+1.5%). Register-only -> permuter |
 | 883 | 0x1455e0 | FUN_001455e0 | 640 | leaf | - |  | matched | src/fun_001455e0.c |
 | 884 | 0x149460 | FUN_00149460 | 640 | leaf | - |  | matched | src/fun_00149460.c |
 | 885 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | deferred | deferred: group B (GS packet writers) below 80%: CW inline asm tested on 0x31EA90 2026-11-16, not a lever (docs/PARKED-GROUPS.md B); revive when there is a new technique / was parked: parked after batch 20261101-203811 / batch note: best 74.8%: target hoists consts (5,8,0x5353) and reloads g_1c0a458 per store; scheduling/reg alloc differs; tried reload ptr, branch swap, volatile g_9cb280, const locals |
