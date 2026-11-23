@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: best 75.9%: retry (3 attempts): p=&g[g_cnt++] 75.7%, p=&g[g_cnt]; g_cnt++ 75.7% (identical code: ours does sll/addu idx*17 after the counter store, target before, into s0), direct g[n].field per store 0% (CW builds a separate lui/addiu address per field, 396 bytes). Untried: inlined helper taking the entry pointer, int (*)[17] row view, volatile counter */
 /* NON-MATCHING best attempt: best 75.9%: stores/offsets match, but target computes idx*17 (sll/addu into s0) before the counter store and keeps base in t9 with separate sll/addu, and defers lw 0x30(sp)/lbu 0x28(sp); ours schedules these differently. Tried struct array index, int* idx*17, n/off locals, base local */
 #include "symbols.h"
 
