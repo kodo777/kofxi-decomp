@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best ~0%: not compared; blocked by infra. 6-entry jump table at 0x4049d0 (24 bytes) is followed directly by g_4049e8 (used by FUN_00336d50); --rodata needs 16-aligned END so the range swallows g_4049e8 (link error), CW pads table to 32 (MATCHING-TIPS rodata note). C draft saved (switch on e->t, 6 cases). */
 #include "symbols.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
@@ -10,11 +9,11 @@ extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302cb0(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d1b10[];
-extern char g_3d1e80[];
+extern unsigned char g_3d1e80[];
 extern char g_3d1ce4[];
 extern char g_3d1cfc[];
 extern Col g_3d1cf0;
-extern unsigned char g_9db288;
+extern unsigned char g_9cb288;
 
 /* FUN_003361d0 0x3361D0, 464 bytes */
 void FUN_003361d0(Arg *arg)
@@ -42,7 +41,7 @@ void FUN_003361d0(Arg *arg)
         FUN_00302ae0(b + 0x294, x - 160, y);
         FUN_00302ae0(b + 0x288, x - 64, y);
         FUN_00302ae0(b + 0x60, x, y);
-        FUN_00302ae0(b + g_3d1e80[g_9db288] * 12, x + 32, y);
+        FUN_00302ae0(b + g_3d1e80[g_9cb288] * 12, x + 32, y);
         break;
     case 5:
         FUN_00302ae0(b + 0x6c, x, y);

@@ -2659,7 +2659,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2647 | 0x3206d0 | FUN_003206d0 | 464 | rest | calls9,rodata1 | 0018f460 0018f5a0 00197ff0 003036a0 003036d0 003221b0 0032c8 | matched | src/fun_003206d0.c |
 | 2648 | 0x32aa30 | FUN_0032aa30 | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | matched | src/fun_0032aa30.c |
 | 2649 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00335250.c |
-| 2650 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | parked | parked after batch 20261112-231500 / batch note: best ~0%: not compared; blocked by infra. 6-entry jump table at 0x4049d0 (24 bytes) is followed directly by g_4049e8 (used by FUN_00336d50); --rodata needs 16-aligned END so the range swallows g_4049e8 (link error), CW pads table to 32 (MATCHING-TIPS rodata note). C draft saved (switch on e->t, 6 cases). |
+| 2650 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | matched | src/fun_003361d0.c |
 | 2651 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | matched | src/fun_0033c200.c |
 | 2652 | 0x345b20 | FUN_00345b20 | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | matched | src/fun_00345b20.c |
 | 2653 | 0x3532a0 | FUN_003532a0 | 464 | rest | calls2,rodata2 | task_create 00353ec0 | matched | src/fun_003532a0.c |
