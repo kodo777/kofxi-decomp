@@ -1,10 +1,9 @@
-/* NON-MATCHING best attempt: 52.9%: same ops but CW loads g_1d50990 first (into a0) and stride last; ours loads stride first, pointer after mult. Tried local ptr, local stride, operand order, int params w/ masks, !=-1 vs ~!=0 (6 attempts) */
+/* NON-MATCHING best attempt: best 97.5%: volatile views of BOTH globals (*(int *volatile *)&g_1d50990 into local p first, then *(volatile int *)&g_1d4d920 in the index) fix the load order (52.9 -> 66.4 stride only -> 97.5 both). Left: only the arg masks are swapped (ours masks b into v1 first, target masks a into v1 first, b into a1 later). Next: mask a first, e.g. index (a & 0xff) * s + (b & 0xff), u8 locals declared a-first, or unsigned char params */
 #include "symbols.h"
 
 /* FUN_00312100 0x312100, 64 bytes */
-int FUN_00312100(unsigned char a, unsigned char b)
+int FUN_00312100(int a, int b)
 {
-    int *p = g_1d50990;
-    int v = p[b + g_1d4d920 * a];
-    return ~v != 0;
+    int *p = *(int *volatile *)&g_1d50990;
+    return ~p[(b & 0xff) + (a & 0xff) * *(volatile int *)&g_1d4d920] != 0;
 }
