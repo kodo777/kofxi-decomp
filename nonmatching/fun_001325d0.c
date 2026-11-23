@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 66.2%: structure matches; reg alloc differs (target side=s4, sd=s0, s8=side*0x248 kept; ours s3/s4 and 8 saved regs, 3576 vs 3784 bytes). Tried: off=side*0x248 indexing for b0a/charaId (+1.2%), rand call before p/e pointers (+1.9%), switch(bc) for case order 0,1,2 (+0.2%). Untried: separate pointer for 0x9bdca0 charaId base, local var order, for-loop forms for the two n-loops */
+/* NON-MATCHING best attempt: best 90.4%: 66.2->90.4 via: toggles as if(bc) bc=0; else bc=1 and if(h6) bc=1 first (+2.3%); switch(bc) with bodies in order case 0,1,2 (+13.3%: CW compares 2,1,0 but lays bodies in source order); draw block as switch(side){case 0; case 1} with if(b13&8) two full calls instead of a ternary arg (+8.6%); c=CID+off pointer with c[0]/c[32]/c[64]; sd->b05 <= a->h6. Remaining: reg alloc (target side=s4, ours s3), t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, 32 bytes short. Untried: local decl order, for-loop forms of n-loops */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -58,9 +58,13 @@ void FUN_001325d0(Task *task)
                 sd->b50 = t0 | 1;
                 g_4159a0[side] = sd->member[0].charaId;
                 g_415bf8 |= (1 << side) & 0xFF;
-                g_415980[side * 3] = CID[off];
-                g_415980[side * 3 + 1] = CID[off + 32];
-                g_415980[side * 3 + 2] = CID[off + 64];
+                {
+                    unsigned char *c = CID + off;
+                    unsigned short *e3 = &g_415980[side * 3];
+                    e3[0] = c[0];
+                    e3[1] = c[32];
+                    e3[2] = c[64];
+                }
             } else {
                 if (g_4159b0[side & 1] & 0x80) {
                     unsigned char *p;
@@ -103,13 +107,16 @@ void FUN_001325d0(Task *task)
                         g_415bf8 |= (1 << side) & 0xFF;
                         sd->b50 |= 9;
                         FUN_0014e3f0(0x138, 0);
-                        e2[0] = CID[off];
-                        e2[1] = CID[off + 32];
-                        e2[2] = CID[off + 64];
+                        {
+                            unsigned char *c = CID + off;
+                            e2[0] = c[0];
+                            e2[1] = c[32];
+                            e2[2] = c[64];
+                        }
                     }
                 }
             }
-        } else if (a->h6 >= sd->b05) {
+        } else if (sd->b05 <= a->h6) {
             g_4159a0[side] = *((unsigned char *)sd + 0x130 + side * 32);
             if (g_gameMode == 13) {
                 int m = 1 << side;
@@ -126,20 +133,20 @@ void FUN_001325d0(Task *task)
             if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && FUN_00342e90()) && (s1 & 0x2000)) {
                 v = FUN_00171be0(side, 2);
                 if (v & 1) {
-                    if (a->bc == 0) a->bc = 1; else a->bc = 0;
+                    if (a->bc != 0) a->bc = 0; else a->bc = 1;
                 }
                 if (v & 2) {
-                    if (a->bc == 0) a->bc = 1; else a->bc = 0;
+                    if (a->bc != 0) a->bc = 0; else a->bc = 1;
                 }
                 if (v & 0xC) {
                     if (a->bc != 0) {
                         a->bc = 0;
-                    } else if (a->h6 == 0) {
+                    } else if (a->h6 != 0) {
+                        a->bc = 1;
+                    } else {
                         if (g_93f35a == 1) a->bc = 1;
                         else if (g_93f35a == 3) a->bc = 1;
                         else a->bc = 2;
-                    } else {
-                        a->bc = 1;
                     }
                 }
             }
@@ -156,6 +163,34 @@ void FUN_001325d0(Task *task)
                     }
                 }
                 switch (a->bc) {
+                case 0:
+                    s1 = a2;
+                    if (s1 & 1) a->h4 = FUN_00132290(side, a->h4, 0);
+                    if (s1 & 2) a->h4 = FUN_00132290(side, a->h4, 1);
+                    if (s1 & 4) a->h4 = FUN_00132290(side, a->h4, 2);
+                    if (s1 & 8) a->h4 = FUN_00132290(side, a->h4, 3);
+                    if (s1 & 0xFF) {
+                        if (a->h8 == 0) {
+                            FUN_0014e3f0(0x125, 0);
+                            a->h8 = 3;
+                        }
+                    }
+                    a->bd = a->h4;
+                    a->b10 = 0;
+                    break;
+                case 1:
+                    if (!(a2 & 0x2000)) {
+                        if (a2 & 0xFF) {
+                            a->bc = 0;
+                            if (g_gameMode == 13 && FUN_00342e90())
+                                a->bc = 1;
+                        }
+                    }
+                    FUN_0014e3f0(0x125, 0);
+                    a->h4 = FUN_00132290(side, a->h4, 4);
+                    a->bd = a->h4;
+                    a->b10 = 1;
+                    break;
                 case 2:
                     if (!(a2 & 0x2000)) {
                         if (a2 & 0xFF) {
@@ -175,34 +210,6 @@ void FUN_001325d0(Task *task)
                         a->b11 = 2;
                         a->b12 = 2;
                     }
-                    break;
-                case 1:
-                    if (!(a2 & 0x2000)) {
-                        if (a2 & 0xFF) {
-                            a->bc = 0;
-                            if (g_gameMode == 13 && FUN_00342e90())
-                                a->bc = 1;
-                        }
-                    }
-                    FUN_0014e3f0(0x125, 0);
-                    a->h4 = FUN_00132290(side, a->h4, 4);
-                    a->bd = a->h4;
-                    a->b10 = 1;
-                    break;
-                case 0:
-                    s1 = a2;
-                    if (s1 & 1) a->h4 = FUN_00132290(side, a->h4, 0);
-                    if (s1 & 2) a->h4 = FUN_00132290(side, a->h4, 1);
-                    if (s1 & 4) a->h4 = FUN_00132290(side, a->h4, 2);
-                    if (s1 & 8) a->h4 = FUN_00132290(side, a->h4, 3);
-                    if (s1 & 0xFF) {
-                        if (a->h8 == 0) {
-                            FUN_0014e3f0(0x125, 0);
-                            a->h8 = 3;
-                        }
-                    }
-                    a->bd = a->h4;
-                    a->b10 = 0;
                     break;
                 }
                 a->ha = 0;
@@ -250,12 +257,21 @@ void FUN_001325d0(Task *task)
                     s2 = (short *)((char *)g_35c550 + 0x1E0 + a->h4 * 10);
                 a->h14 = T550[a->h4].h2;
                 a->h16 = T550[a->h4].h4;
-                if (side == 1) {
-                    FUN_0013adf0(&l, (a->b13 & 8) ? 5 : 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
-                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
-                } else if (side == 0) {
-                    FUN_0013adf0(&l, (a->b13 & 8) ? 3 : 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                switch (side) {
+                case 0:
+                    if (a->b13 & 8)
+                        FUN_0013adf0(&l, 3, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    else
+                        FUN_0013adf0(&l, 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
                     FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                    break;
+                case 1:
+                    if (a->b13 & 8)
+                        FUN_0013adf0(&l, 5, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    else
+                        FUN_0013adf0(&l, 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                    break;
                 }
                 FUN_00314da0(s_35d840, buf, l.count, (float)a->h14, (float)a->h16, a->f18);
             }
