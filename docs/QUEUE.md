@@ -742,7 +742,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 730 | 0x3081c0 | FUN_003081c0 | 176 | leaf | - |  | matched | src/fun_003081c0.c |
 | 731 | 0x321ec0 | FUN_00321ec0 | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
 | 732 | 0x32b3e0 | FUN_0032b3e0 | 176 | leaf | fpu |  | matched | src/fun_0032b3e0.c |
-| 733 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array |
+| 733 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | failed | best 83.5%: int param + index form tbl[i-1]/tbl[i] (83.5%, table addr gets +2 offset, -2 load); locals mask=arg,id=arg (u16/u8) hoist both andi and drop loop-1 nop like target but schedule them before the g_1dde891 store (65.8%), int locals 71.1%; remaining: loop-2 lui/addiu pairing (target lui t,lui p,move,addiu,addiu) and target's nop after p++ in loop 2; next: locals + loop-1 index form, *p=i;p++ split |
 | 734 | 0x34baa0 | str_nextInt | 176 | leaf | - |  | matched | src/fun_0034baa0.c |
 | 735 | 0x141280 | FUN_00141280 | 192 | leaf | - |  | matched | src/fun_00141280.c |
 | 736 | 0x142af0 | math_wrapDegrees | 192 | leaf | fpu |  | matched | src/fun_00142af0.c |

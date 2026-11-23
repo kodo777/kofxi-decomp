@@ -1,12 +1,15 @@
-/* NON-MATCHING best attempt: best 78.8%: scalar u8 globals + u16 param; target hoists andi a2=arg&0xffff / a1=arg&0xff into the store sequence and loop-2 pointer setup order differs; tried int/u16/u8 locals, volatile array */
+/* NON-MATCHING best attempt: best 83.5%: int param + index form tbl[i-1]/tbl[i] (83.5%, table addr gets +2 offset, -2 load); locals mask=arg,id=arg (u16/u8) hoist both andi and drop loop-1 nop like target but schedule them before the g_1dde891 store (65.8%), int locals 71.1%; remaining: loop-2 lui/addiu pairing (target lui t,lui p,move,addiu,addiu) and target's nop after p++ in loop 2; next: locals + loop-1 index form, *p=i;p++ split */
 #include "symbols.h"
 
-/* FUN_0033c460 0x33C460, 176 bytes */
-void FUN_0033c460(unsigned short arg)
+/* FUN_0033c460 0x33C460, 176 bytes
+ * Index form below: 83.5%. Variant with locals `mask = arg; id = arg;` (u16/u8, int param, pointer t)
+ * placed after the six stores: 65.8%, but it removes the loop-1 nop and hoists both andi early like the
+ * target (only too early: target interleaves them after the g_1dde891 store); int locals 71.1%.
+ */
+void FUN_0033c460(int arg)
 {
     int i;
     unsigned char *p;
-    unsigned short *t;
 
     g_1dde890 = 0;
     g_1dde891 = 0;
@@ -14,20 +17,15 @@ void FUN_0033c460(unsigned short arg)
     g_1dde893 = 0;
     g_1dde894 = 0;
     g_1dde895 = 0;
-    t = g_3d33d2;
     for (i = 1; i < 9; i++) {
-        if ((unsigned char)arg == *t) {
+        if ((unsigned char)arg == g_3d33d2[i - 1]) {
             g_1dde890 = i;
         }
-        t++;
     }
     p = &g_1dde891;
-    t = g_3d33b8;
     for (i = 0; i < 7; i++) {
-        if (arg & *t) {
-            *p = i;
-            p++;
+        if ((unsigned short)arg & g_3d33b8[i]) {
+            *p++ = i;
         }
-        t++;
     }
 }
