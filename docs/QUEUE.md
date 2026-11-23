@@ -779,7 +779,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 767 | 0x12ee10 | FUN_0012ee10 | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
 | 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked tier 20261122-172500: 88.7% -> 88.7% (no-gain) / batch note: best 88.7%: target is CW partial unroll (x6 + 1 remainder via sll/addu) of a 7-iteration short[7] clear at b+0x24; natural for/do-while index loops (int or short i) over 7 are FULLY unrolled by CW (79.3%), and a 24-element rolled for loop unrolls x8 (14.4%); full-unroll is refused in target, so the loop body must be costlier or the count hidden; untried: struct-typed b, 2D/nested loop, pointer-compare loop, #pragma opt_unroll_loops |
 | 769 | 0x14d580 | FUN_0014d580 | 224 | leaf | rodata1 |  | matched | done before the queue existed |
-| 770 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | parked | parked after batch 20261101-080631 / batch note: best 61.7%: target keeps self-compares (a0==a0, v1==v1) unfolded and uses t-regs/extra copies (likely inlined helper); ours folds them away and allocates differently. Tried uchar/uint s,t and static inline helper with 4 args (worse 43.9%) |
+| 770 | 0x1654d0 | FUN_001654d0 | 224 | leaf | - |  | matched | src/fun_001654d0.c |
 | 771 | 0x181f40 | FUN_00181f40 | 224 | leaf | - |  | matched | src/fun_00181f40.c |
 | 772 | 0x1821e0 | FUN_001821e0 | 224 | leaf | - |  | matched | src/fun_001821e0.c |
 | 773 | 0x182c60 | FUN_00182c60 | 224 | leaf | - |  | matched | src/fun_00182c60.c |
