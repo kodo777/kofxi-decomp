@@ -2813,7 +2813,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2801 | 0x33e790 | FUN_0033e790 | 688 | rest | calls5 | 00155ca0 00302ae0 00302ba0 00302e00 00302ea0 | matched | src/fun_0033e790.c |
 | 2802 | 0x346c60 | FUN_00346c60 | 688 | rest | calls18,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | matched | src/fun_00346c60.c |
 | 2803 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | 00323890 00323b40 | matched | src/fun_001902f0.c |
-| 2804 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | parked | parked after batch 20261114-090500 / batch note: best 79.5%: register allocation shifted (target r=t6,b=t5,c4=t4; ours r=t5,b=t4,c4=v1), early-exit r<64 branch shape differs (target plain bnez to epilogue with c2=0 in slot, a2=u*8 hoisted). Callee takes 12 args (a0..t3 + 4 stack: 128,128,128,(s+1)>>1); tried return/goto/decl order |
+| 2804 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | matched | src/fun_00206b30.c |
 | 2805 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 00156380 00205960 00208220 00342af0 00342b | matched | src/fun_002083a0.c |
 | 2806 | 0x310dd0 | FUN_00310dd0 | 704 | rest | calls19 | 00153870 00155940 00155dc0 0015c450 00163e00 00173890 0017db | matched | src/fun_00310dd0.c |
 | 2807 | 0x3215d0 | FUN_003215d0 | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 003036d0 | matched | src/fun_003215d0.c |
