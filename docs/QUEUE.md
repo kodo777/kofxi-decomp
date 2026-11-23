@@ -534,7 +534,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 522 | 0x1a0c70 | FUN_001a0c70 | 80 | leaf | - |  | matched | src/fun_001a0c70.c |
 | 523 | 0x1a0cf0 | FUN_001a0cf0 | 80 | leaf | - |  | matched | src/fun_001a0cf0.c |
 | 524 | 0x1a0e00 | FUN_001a0e00 | 80 | leaf | - |  | matched | src/fun_001a0e00.c |
-| 525 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | failed | best 63.8%: scheduling-only (target interleaves lui/addiu/addu of 3 bases; ours emits lui a0,lui v1 first). Parked retry also tried: inline a*0xA0 per store, halfword-array index (&g)[a*0x50], volatile casts on stores 2-3: all byte-identical 63.8%, the codegen is insensitive to these. Needs the struct pass (base likely 0x9be8c0, stride 0xA0, fields +0x12/+0x1c/+0x24). |
+| 525 | 0x1a3130 | FUN_001a3130 | 80 | leaf | - |  | deferred | deferred: parked tier 20261123-234500: 63.8% after a fresh opus attempt (< 80%) / was failed: best 63.8%: scheduling-only (target interleaves lui/addiu/addu of 3 bases; ours emits lui a0,lui v1 first). Parked retry also tried: inline a*0xA0 per store, halfword-array index (&g)[a*0x50], volatile casts on stores 2-3: all byte-identical 63.8%, the codegen is insensitive to these. Needs the struct pass (base likely 0x9be8c0, stride 0xA0, fields +0x12/+0x1c/+0x24). |
 | 526 | 0x205130 | FUN_00205130 | 80 | leaf | - |  | matched | src/fun_00205130.c |
 | 527 | 0x205c30 | FUN_00205c30 | 80 | leaf | - |  | matched | src/fun_00205c30.c |
 | 528 | 0x2064e0 | FUN_002064e0 | 80 | leaf | - |  | matched | src/fun_002064e0.c |
