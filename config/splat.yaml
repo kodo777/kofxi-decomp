@@ -1522,7 +1522,7 @@ segments:
       - [0x9B890, c, fun_0019b790]   # game
       - [0x9B900, c, fun_0019b800]   # game
       - [0x9B910, c, fun_0019b810]   # game
-      - [0x9B9C0, asm, game_19b8c0]   # game
+      - [0x9B9C0, c, fun_0019b8c0]   # game
       - [0x9BA70, c, fun_0019b970]   # game
       - [0x9BB00, asm, game_19ba00]   # game
       - [0x9BF10, c, fun_0019be10]   # game
