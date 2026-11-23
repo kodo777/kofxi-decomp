@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 37.4%: size matches (1684); frame/regs OK after decl order s6,s7,s3,s2,s1,s0; v is live (dead-load branches feed 12e830 arg and compares to g_sides[x].member[y].m01); remaining: switch(s2&-256) dispatch order (target 0x100000,0x4000,0x40000,0x20000,0x10000,0x80000 with out-of-line bodies), flag lives in a2 in target but CW picks v1, (r>>7)&1 sra before and */
+/* NON-MATCHING best attempt: best 94.3% (was 37.4%): KEY: CW emits switch compares in REVERSE source order, so all switches are written with cases ascending (outer 0x80000,0x10000/0x20000/0x40000,0x4000,0x100000,default; inner 0,1,2(,3)); g_4121f0 index is s7 + (x*16 + s6*256) (parenthesized). remaining: (1) outer switch flag (param a2) lives in a2 in target, ours v1; 0x40000/0x20000/0x10000 compares are beq+nop in target, ours beql with andi a0,s1 hoisted; try a fresh int local for the flag, decl position. (2) case 3: k=U8(665)%3 should be unsigned char (target andi v0,0xff fills beq delay, b3 loaded per body). (3) case 2: target ori v1,v1,1 then lbu b9 before sb 666 (ours ori v0); |= vs = | gave the same; try a temp of U8(666). (4) t>>1 is srl in target, ours sra: make t unsigned int or cast. case-1 k=s3->b2 temp before out+4=0 fixed that store order. */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "divcheck.h"
@@ -77,19 +77,19 @@ char *FUN_0012efd0(char *self, char *out, int a2, unsigned char kind)
         s1 &= 0xf;
         a2 = 0;
         break;
-    case 0x40000:
-    case 0x20000:
     case 0x10000:
+    case 0x20000:
+    case 0x40000:
         a2 = 0;
         s0 = (char *)g_411de0 + (s1 << 5);
+        break;
+    case 0x4000:
+        a2 = 0;
         break;
     case 0x100000:
         s1 = 0;
         a2 = 1;
         s6 = ((s2 & 0x30) >> 4) + ((s2 & 0xc) >> 2) * 3;
-        break;
-    case 0x4000:
-        a2 = 0;
         break;
     default:
         s1 &= 0xf;
@@ -100,23 +100,68 @@ char *FUN_0012efd0(char *self, char *out, int a2, unsigned char kind)
     if (a2 != 0) {
         if (bit == 0) {
             *(int *)(out + 4) = 0;
-            s0 = (char *)&g_4121f0[s7 + s1 * 16 + s6 * 256];
+            s0 = (char *)&g_4121f0[s7 + (s1 * 16 + s6 * 256)];
         } else {
             switch (s3->b1) {
+            case 0:
+                *(int *)(out + 4) = 0;
+                s0 = (char *)&g_4121f0[s7 + (s1 * 16 + s6 * 256)];
+                break;
+            case 1:
+                k = s3->b2;
+                *(int *)(out + 4) = 0;
+                switch (k) {
+                case 0:
+                    s0 = (char *)&g_4121f0[s7 + (s3->b3 * 16 + s6 * 256)];
+                    break;
+                case 1:
+                    s0 = g_411df0 + (s3->b3 << 5);
+                    break;
+                case 2:
+                    s0 = g_411d20 + (s3->b3 << 5);
+                    break;
+                }
+                break;
+            case 2:
+                *(int *)(out + 4) = 0;
+                if (!(U8(666) & 1)) {
+                    U8(666) |= 1;
+                    if (U8(667) % s3->b9 == 0) {
+                        U8(665) = U8(665) + 1;
+                    }
+                    U8(667) = U8(667) + 1;
+                }
+                q = s3->p + (U8(665) % s3->b8 & 0xff) * 2;
+                switch (q[0]) {
+                case 0:
+                    if (q[1] != 0xff) {
+                        s0 = (char *)&g_4121f0[s7 + (q[1] * 16 + s6 * 256)];
+                    } else {
+                        s0 = (char *)&g_4121f0[s7 + (s1 * 16 + s6 * 256)];
+                    }
+                    break;
+                case 1:
+                    s0 = g_411df0 + (q[1] << 5);
+                    break;
+                case 2:
+                    s0 = g_411d20 + (q[1] << 5);
+                    break;
+                }
+                break;
             case 3:
                 if (!(U8(666) & 1)) {
                     U8(665) = U8(665) + 1;
                 }
                 k = U8(665) % 3;
                 switch (s3->b2) {
-                case 2:
-                    s0 = g_411d20 + (s3->b3 << 5);
+                case 0:
+                    s0 = (char *)&g_4121f0[s7 + (s3->b3 * 16 + s6 * 256)];
                     break;
                 case 1:
                     s0 = g_411df0 + (s3->b3 << 5);
                     break;
-                case 0:
-                    s0 = (char *)&g_4121f0[s7 + s3->b3 * 16 + s6 * 256];
+                case 2:
+                    s0 = g_411d20 + (s3->b3 << 5);
                     break;
                 }
                 if ((k & 0xff) == 1) {
@@ -131,50 +176,6 @@ char *FUN_0012efd0(char *self, char *out, int a2, unsigned char kind)
                 if (!(U8(666) & 1)) {
                     U8(666) = U8(666) | 1;
                 }
-                break;
-            case 2:
-                *(int *)(out + 4) = 0;
-                if (!(U8(666) & 1)) {
-                    U8(666) = U8(666) | 1;
-                    if (U8(667) % s3->b9 == 0) {
-                        U8(665) = U8(665) + 1;
-                    }
-                    U8(667) = U8(667) + 1;
-                }
-                q = s3->p + (U8(665) % s3->b8 & 0xff) * 2;
-                switch (q[0]) {
-                case 2:
-                    s0 = g_411d20 + (q[1] << 5);
-                    break;
-                case 1:
-                    s0 = g_411df0 + (q[1] << 5);
-                    break;
-                case 0:
-                    if (q[1] == 0xff) {
-                        s0 = (char *)&g_4121f0[s7 + s1 * 16 + s6 * 256];
-                    } else {
-                        s0 = (char *)&g_4121f0[s7 + q[1] * 16 + s6 * 256];
-                    }
-                    break;
-                }
-                break;
-            case 1:
-                *(int *)(out + 4) = 0;
-                switch (s3->b2) {
-                case 1:
-                    s0 = g_411df0 + (s3->b3 << 5);
-                    break;
-                case 0:
-                    s0 = (char *)&g_4121f0[s7 + s3->b3 * 16 + s6 * 256];
-                    break;
-                case 2:
-                    s0 = g_411d20 + (s3->b3 << 5);
-                    break;
-                }
-                break;
-            case 0:
-                *(int *)(out + 4) = 0;
-                s0 = (char *)&g_4121f0[s7 + s1 * 16 + s6 * 256];
                 break;
             }
         }
