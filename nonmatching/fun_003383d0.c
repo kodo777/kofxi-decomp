@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.3%: s0/s1 swapped (target pad=s0, s=s1; ours opposite, declaration order/register/assign order did not change it); target duplicates the g_1dde8f0 cursor update tail; size 1928 vs 1960. Jump table 0x404ca0-0x404ccc, tables g_3d2e90.. added */
+/* NON-MATCHING best attempt: best 85.2%: dropping 'register' fixed the s0/s1 swap (pad=s0, s=s1 now match); u8 temp i for FUN_00336e50/FUN_003366d0 results fixed the table cases; else-branch is switch(g_1dde8f0). Left: (1) cursor update: target keeps a separate g_1dde8f0!=0 tail (bnezl + dsll32 of the lw value), ours with '||' merges it; next try the nested if(==0){if(!call)X}else{X} form again now that register is gone (untested); (2) compare-chain switch: CW compares in reverse source order and lays bodies in source order, so write cases 13,14,12,11 to get target compares 11,12,14,13 (untested); (3) g_1dde880/g_9e95c0 store order in case 11 */
 #include "symbols.h"
 #include "practice.h"
 
@@ -30,9 +30,10 @@ extern unsigned char g_9e9730;
 /* FUN_003383d0 0x3383D0, 1968 bytes */
 void FUN_003383d0(int a)
 {
-    register unsigned char s;
-    register unsigned short pad;
+    unsigned short pad;
+    unsigned char s;
     unsigned char *p;
+    unsigned char i;
 
     if (g_practice.o0 == 1) {
         pad = FUN_001a3420(2, 2, 0);
@@ -50,12 +51,8 @@ void FUN_003383d0(int a)
         practice_resetOpts();
         FUN_0014e3f0(0x126, 0);
     }
-    if (g_1dde8f0 == 0) {
-        if (!FUN_001a3420(2, 1, 0x2000)) {
-            g_1dde8f0 = (signed char)FUN_003365e0(g_1dde8f0, 15, s);
-        }
-    } else {
-        g_1dde8f0 = (signed char)FUN_003365e0(g_1dde8f0, 15, s);
+    if (g_1dde8f0 != 0 || !FUN_001a3420(2, 1, 0x2000)) {
+        g_1dde8f0 = FUN_003365e0(g_1dde8f0, 15, s);
     }
     if ((pad & 0xa0) && !(pad & 0x50)) {
         switch (g_1dde8f0) {
@@ -70,7 +67,9 @@ void FUN_003383d0(int a)
         case 3:
             if (g_practice.o0 != 1 && g_practice.o0 != 2 && g_practice.o1 != 11) {
                 p = g_3d2e90[g_practice.o1];
-                g_practice.o2 = p[FUN_003366d0(FUN_00336e50(p, g_practice.o2), g_3d2ec0[g_practice.o1], s)];
+                i = FUN_00336e50(p, g_practice.o2);
+                i = FUN_003366d0(i, g_3d2ec0[g_practice.o1], s);
+                g_practice.o2 = p[i];
             }
             break;
         case 4:
@@ -82,7 +81,9 @@ void FUN_003383d0(int a)
             if (g_practice.o0 != 1 && g_practice.o0 != 2 && g_practice.o1 != 7 && g_practice.o1 != 8
                 && g_practice.o1 != 10 && g_practice.o1 != 11) {
                 p = g_3d2f40[g_practice.o1];
-                g_practice.o4 = p[FUN_003366d0(FUN_00336e50(p, g_practice.o4), g_3d2f78[g_practice.o1], s)];
+                i = FUN_00336e50(p, g_practice.o4);
+                i = FUN_003366d0(i, g_3d2f78[g_practice.o1], s);
+                g_practice.o4 = p[i];
             }
             break;
         case 6:
@@ -109,7 +110,9 @@ void FUN_003383d0(int a)
                     }
                 } else {
                     p = g_3d2ef0[g_practice.o1];
-                    g_practice.oA = p[FUN_003366d0(FUN_00336e50(p, g_practice.oA), g_3d2f20[g_practice.o1], s)];
+                    i = FUN_00336e50(p, g_practice.oA);
+                    i = FUN_003366d0(i, g_3d2f20[g_practice.o1], s);
+                    g_practice.oA = p[i];
                 }
             }
             break;
@@ -124,8 +127,8 @@ void FUN_003383d0(int a)
                 return;
             }
         } else if (FUN_003369a0(0x2000, s) && g_1dde818 == 2) {
-            int n = g_1dde8f0;
-            if (n == 11) {
+            switch (g_1dde8f0) {
+            case 11: {
                 int *x = FUN_0018a040(0);
                 int *y = FUN_0018a040(1);
                 if (!(x[0x48c / 4] & 0x6000) && !(y[0x48c / 4] & 0x6000)
@@ -154,19 +157,24 @@ void FUN_003383d0(int a)
                     }
                     FUN_00155ca0(a);
                 }
-            } else if (n == 12) {
+                break;
+            }
+            case 12:
                 FUN_0014e3f0(0x126, 0);
                 g_1dde818 = 6;
                 FUN_003302f0();
                 FUN_00155ca0(a);
-            } else if (n == 14) {
+                break;
+            case 14:
                 FUN_0014e3f0(0x126, 0);
                 *(int *)&g_1dde8e8 = 0;
                 scene_change((SceneFn)FUN_00339be0, a);
-            } else if (n == 13) {
+                break;
+            case 13:
                 FUN_0014e3f0(0x126, 0);
                 *(int *)&g_1dde8e8 = 0;
                 scene_change((SceneFn)FUN_00339a90, a);
+                break;
             }
         }
     }
