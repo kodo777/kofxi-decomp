@@ -1971,7 +1971,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1959 | 0x196300 | FUN_00196300 | 176 | rest | calls1 | 00164b90 | matched | src/fun_00196300.c |
 | 1960 | 0x19b810 | FUN_0019b810 | 176 | rest | calls2 | 0012e610 0031ef60 | parked | parked after batch 20261107-153414 / batch note: best 65.7%: varargs fn (1 named arg); frame size now matches (buf[0x78]) but CW folds n=1 so the li v1,1/slti runtime va_start test is missing; __builtin_args_info(0) ICEs CodeGen.c 897; same blocker as FUN_0015c870 |
 | 1961 | 0x19b8c0 | FUN_0019b8c0 | 176 | rest | calls2 | 0012e610 0031ef60 | parked | parked after batch 20261107-153414 / batch note: best 65.0%: varargs fn (1 named arg), same blocker as FUN_0019b810/FUN_0015c870: CW folds n=1 so li v1,1/slti runtime test missing; volatile n tried (40.4%, worse: stores n to stack) |
-| 1962 | 0x19c670 | FUN_0019c670 | 176 | rest | calls2 | array_setS16 00161f40 | parked | parked after batch 20261107-153414 / batch note: best 80.5%: tail-call arg li's (a2=4,a3=0x30) scheduled before the first sh in target; ours loads 0x203/0x12c first. Tried ptr math, array-of-short[4] (80.5% but +4 bytes), locals for 1. Unit also contains second func FUN_0019c6c0 (matches 100%) |
+| 1962 | 0x19c670 | FUN_0019c670 | 176 | rest | calls2 | array_setS16 00161f40 | matched | src/fun_0019c670.c |
 | 1963 | 0x19ca50 | FUN_0019ca50 | 176 | rest | calls2 | side_getMemberM01 charRes_get | matched | src/fun_0019ca50.c |
 | 1964 | 0x19cf40 | FUN_0019cf40 | 176 | rest | calls2 | array_setS16 00167e00 | matched | src/fun_0019cf40.c |
 | 1965 | 0x19d1a0 | FUN_0019d1a0 | 176 | rest | calls1 | 0018a490 | matched | src/fun_0019d1a0.c |
