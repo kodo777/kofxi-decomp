@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 39.7%: switch on mode (case order 3,2,1,0), int x/y locals; target keeps short-typed x/y with dsll32/dsra32 only in global-add cases and loads mode first (lhu a3,2(a0)); short locals gave 25%, if-chain 11.7%, volatile struct worse */
+/* NON-MATCHING best attempt: best 39.7% (unchanged): retry 3 attempts: short x/y + local unsigned short mode first = 21.4% (sign-extends everywhere, switch order becomes 0,1,3,2); short x/y + compound o->x += x for the o-relative cases = 32.8% (mode local) / 32.3% (switch p->mode); with short locals the switch compare order flips to 1/3 first, with int locals it is 3,2,1,0 as target. Untried: int locals with explicit (short) casts only in global-add expressions, mode as int local */
 #include "symbols.h"
 #include "camera.h"
 
