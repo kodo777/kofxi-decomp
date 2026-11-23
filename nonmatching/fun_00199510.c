@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 60.8%: 8x unrolled LZ step (flags bit, 16-case fallthrough switch copy, jump tables 0x3dec20-0x3dee94, len table g_lzLenTbl). Globals g_lzSrc/Dst/Rem at 0x9bd4c0/c8/d0 plain (volatile worse: 16%). Local dst per byte (char *d=g_lzDst; *d=..; g_lzDst=d+1) got size to 6116 vs 6044; still differs in prologue order (target: rem load before src store, CSE of rem/src across block, extra dsll32/dsra32 of src in blocks k>=1). Untried: src as int global, rem local CSE variants, ordering of ctx init */
+/* NON-MATCHING best attempt: best 65.2%: 8x unrolled LZ step, jump tables 0x3dec20-0x3dee94, g_lzLenTbl. 60.8->65.2 by: from = g_lzDst - (16-((b>>4)&0xf)) BEFORE len = tbl[b&0xf]; prologue g_lzRem=*ctx; g_lzCtx=ctx; alloc((g_lzRem+32)&-32) (rem forwarded, 1 lw); literal path uses the same local-d PUT(g_lzSrc). Global post-inc *g_lzDst++ is worse (reloads dst after sb, 7196 bytes). Still differs: prologue after call target lw g_lzCtx BEFORE sw *out (g_lzDst=*out=alloc() and *out=..;g_lzDst=*out both store first); body temps in t0-t2 vs ours a3/a4 (target keeps b in t2, len in t0); target stores src after sra (later), size 6108 vs 6044. Untried: src as int global, local char *src copy per block, from computed via int offset temp, alloc into a local then src computed before *out store */
 #include "symbols.h"
 
 extern unsigned char g_lzLenTbl[];
@@ -32,15 +32,14 @@ extern int g_lzRem;
 #define STEP(k) \
     if (g_lzRem > 0) { \
         if ((unsigned char)(flags << k) & 0x80) { \
-            unsigned char b = (unsigned char)*g_lzSrc++; \
-            len = g_lzLenTbl[b & 0xf]; \
+            unsigned char b = *g_lzSrc++; \
             from = g_lzDst - (16 - ((b >> 4) & 0xf)); \
+            len = g_lzLenTbl[b & 0xf]; \
             g_lzRem -= len; \
             COPY16(from) \
         } else { \
-            char *s = g_lzSrc; char *d = g_lzDst; \
-            *d = *s; g_lzSrc = s + 1; g_lzDst = d + 1; \
             g_lzRem--; \
+            PUT(g_lzSrc) \
         } \
     }
 
@@ -53,16 +52,15 @@ int FUN_00199510(int *ctx, char **out, unsigned limit)
     char *from;
 
     if (*out == 0) {
+        g_lzRem = *ctx;
         g_lzCtx = ctx;
-        g_lzRem = ctx[0];
-        *out = (char *)heap_allocFirstFit64((ctx[0] + 32) & -32);
-        g_lzDst = *out;
+        g_lzDst = *out = (char *)heap_allocFirstFit64((g_lzRem + 32) & -32);
         g_lzSrc = (char *)(g_lzCtx + 1);
     }
     if (*out == 0)
         return 0;
     do {
-        flags = (unsigned char)*g_lzSrc++;
+        flags = *g_lzSrc++;
         STEP(0)
         STEP(1)
         STEP(2)
