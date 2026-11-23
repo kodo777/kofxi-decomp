@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 80.8%: stack uses 128-bit slots (sq cnt@0xa0,end@0xb0, base spilled as sw@0xc0, t[3]@0xd0). Ours adds dsll32/dsra32 on int->__int128 conversions, puts cnt@0xb0/end@0xa0 and stores base with sq, swaps s1/s2 (k vs j). Tried __int128 locals in both decl orders, struct frame (76.5%, frame 0xf0), int base, unsigned conversions (dsrl32). Untried: permuter, asm-free u_long128 typedef shapes */
+/* NON-MATCHING best attempt: best 82.4%: the 0xa0/0xb0 sq slots are spilled CSE temps, not user vars: no cnt/end locals, write (hi - lo) twice and base + hi + *tp*2 (lo/hi u16 locals) -> sq spills, no dsll32; j declared before k fixes s1/s2; 'if (c != 0) 1651b0 else 164ea0' fixes call order; unsigned off drops andi. Left: target computes both temps eagerly before the j<cnt branch and spills user var base (sw@0xc0) before them; ours computes them lazily inside the if (base sq'd, slots swapped), and the e==0xffff path uses beq+separate hit=0 instead of beql s7++. Untried: early-return/goto loop shapes to get the hoist, permuter */
 #include "symbols.h"
 
 extern unsigned short *FUN_0018da50(unsigned short);
@@ -8,14 +8,12 @@ extern int FUN_001651b0(void *, unsigned short);
 /* FUN_00164c60 0x164C60, 576 bytes */
 int FUN_00164c60(unsigned char *a, unsigned short b, int c)
 {
-    int k = b + 0x50;
     int j = *(unsigned short *)(a + 0xec) + 0x50;
+    int k = b + 0x50;
     unsigned short *p;
-    int base;
+    unsigned char *base;
     unsigned char *s0;
     unsigned short lo, hi;
-    __int128 cnt;
-    __int128 end;
     int t[3];
     int i;
     int *tp;
@@ -26,14 +24,12 @@ int FUN_00164c60(unsigned char *a, unsigned short b, int c)
         if (off == 0xffff) {
             off = p[0];
         }
-        base = (int)p + off;
+        base = (unsigned char *)p + off;
     }
     lo = *(unsigned short *)base;
     hi = *(unsigned short *)(base + 2);
-    s0 = (unsigned char *)(base + lo);
-    cnt = hi - lo;
-    end = base + hi;
-    if (j < cnt) {
+    s0 = base + lo;
+    if (j < hi - lo) {
         unsigned char v = s0[j];
         t[0] = ((v >> 4) & 0xf) + 0x40;
         t[1] = ((v >> 4) & 0xf) * 4;
@@ -42,12 +38,12 @@ int FUN_00164c60(unsigned char *a, unsigned short b, int c)
         if (v & 8) t[1] += 3;
         t[2] = j;
         tp = t;
-        for (i = 0; ; i++, tp++) {
+        for (i = 0; i < 3; i++, tp++) {
             unsigned short *q;
-            if (!(*tp < cnt)) {
+            if (!(*tp < hi - lo)) {
                 return 0x8000;
             }
-            q = (unsigned short *)(base + *(unsigned short *)((int)end + *tp * 2));
+            q = (unsigned short *)(base + *(unsigned short *)(base + hi + *tp * 2));
             for (;;) {
                 unsigned short e = q[0];
                 unsigned short arg;
@@ -65,13 +61,12 @@ int FUN_00164c60(unsigned char *a, unsigned short b, int c)
                 if (e == k) hit = 1;
                 if (hit) {
                     int r;
-                    if (c == 0) r = FUN_00164ea0(a, arg);
-                    else r = FUN_001651b0(a, arg);
+                    if (c != 0) r = FUN_001651b0(a, arg);
+                    else r = FUN_00164ea0(a, arg);
                     r &= 0xffff;
                     if (r != 0) return r;
                 }
             }
-            if (i + 1 >= 3) break;
         }
     }
     return 0;
