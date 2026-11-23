@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 61.6%: first loop var/e/s landed in s3/s2/s1 instead of s1/s3/s2, frame 0xe0 vs 0xd0 (target keeps mask as 16-byte spill at sp+0xA0 and a j*4 counter spill at sp+0xB0), compare load order differs; tried slot stride fix, compare operand order, separate loop var k, decl reorder */
+/* NON-MATCHING best attempt: best 99.3% (was 61.6%): register-only now. Fixes: if/else inverted (if (g_9e9478 & 0xff000000) {2-loops} else {8-loop}), mask as unsigned char (hoisted, frame now 0xd0), loop-invariant id bits grouped ((j<<4&0x30) | ((i&3)|(i*4&0xc)) | 0x100), p=&slot[r] pointer in loop 2, first-loop compare as e->v > o->v, same var i for loop 1 as loop 2 (98.4->99.3). Left: loop1 e/s in s2/s3 vs s3/s2, init -1/g_9bdb00 temps a0/v1 vs v1/a0, first 2-loop ptr/counter a2/a1 vs a1/a2; permuter candidate */
 #include "symbols.h"
 
 typedef struct Slot1721e0 {
@@ -28,25 +28,24 @@ extern void FUN_00172a10(int);
 void FUN_001721e0(void)
 {
     signed char slot[8];
-    unsigned int mask;
+    unsigned char mask;
     int r;
-    int k;
     Slot1721e0 *s;
     Ent1721e0 *e, *o;
+    signed char *p;
     int i, j;
 
     for (i = 0; i < 8; i++) slot[i] = -1;
-    mask = (g_9bdb00 | g_9bdb10) & 0xff;
-    k = 0;
-    do {
-        e = FUN_0018a040(k);
+    mask = g_9bdb00 | g_9bdb10;
+    for (i = 0; i < 4; i++) {
+        e = FUN_0018a040(i);
         if (e) {
             r = FUN_00171ab0(e->idDC);
             s = &D_9B48C0[r];
             if (!(s->f0 & 0x10)) {
-                o = FUN_0018a040(FUN_00189e10(k) & 0xff);
+                o = FUN_0018a040(FUN_00189e10(i) & 0xff);
                 if (e && o) {
-                    if (o->v < e->v) s->f0 |= 1;
+                    if (e->v > o->v) s->f0 |= 1;
                     if (e->v < o->v) s->f0 &= 0xfffe;
                     if (e->v == o->v) {
                         if (e->b8c & 2) s->f0 &= 0xfffe;
@@ -56,15 +55,15 @@ void FUN_001721e0(void)
                     s->f0 &= 0xfffe;
                 }
             }
-            slot[r] = k;
+            slot[r] = i;
         }
-        k++;
-    } while (k < 4);
+    }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
             if (g_sides[i].memberPtr[j]) {
-                r = FUN_00171ab0((j << 4 & 0x30) | (i & 3) | (i * 4 & 0xc) | 0x100);
-                if (slot[r] == -1) {
+                r = FUN_00171ab0((j << 4 & 0x30) | ((i & 3) | (i * 4 & 0xc)) | 0x100);
+                p = &slot[r];
+                if (*p == -1) {
                     s = &D_9B48C0[r];
                     if (!(s->f0 & 0x10)) {
                         e = FUN_0018a040(i);
@@ -79,28 +78,13 @@ void FUN_001721e0(void)
                         } else {
                             s->f0 &= 0xfffe;
                         }
-                        slot[r] = i;
+                        *p = i;
                     }
                 }
             }
         }
     }
-    if (!(g_9e9478 & 0xff000000)) {
-        for (i = 0; i < 8; i++) {
-            D_9B48C0[i].h222++;
-            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
-                D_9B48C0[i].h222 = 0;
-                D_9B48C0[i].h220 = 8;
-            }
-            FUN_00172740(i);
-            if (slot[i] == -1) {
-                slot[i] = i;
-                D_9B48C0[i].f0 &= 0xfffe;
-            }
-            D_9B48C0[i].h22c = 0;
-            if ((mask & (1 << slot[i])) && i < 4) FUN_00172a10(i);
-        }
-    } else {
+    if (g_9e9478 & 0xff000000) {
         for (i = 0; i < 2; i++) {
             D_9B48C0[i].h222++;
             if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
@@ -118,6 +102,21 @@ void FUN_001721e0(void)
         for (i = 0; i < 2; i++) {
             D_9B48C0[i].h22c = 0;
             FUN_00172a10(i);
+        }
+    } else {
+        for (i = 0; i < 8; i++) {
+            D_9B48C0[i].h222++;
+            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
+                D_9B48C0[i].h222 = 0;
+                D_9B48C0[i].h220 = 8;
+            }
+            FUN_00172740(i);
+            if (slot[i] == -1) {
+                slot[i] = i;
+                D_9B48C0[i].f0 &= 0xfffe;
+            }
+            D_9B48C0[i].h22c = 0;
+            if ((mask & (1 << slot[i])) && i < 4) FUN_00172a10(i);
         }
     }
 }
