@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 66.8%: nested if(c!=2) fe270 else switch(b){-2;-1,0;default} gives beql at top right, but target tests -1 then 0 separately (beqz) and reuses a0=2 for the -2 c==2 check, default shares tail with lui a2 in delay slot; a1/a2 order in fe270 call differs; if-chain 66.2%, c==2-first 60.9% */
 #include "symbols.h"
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
@@ -19,19 +18,14 @@ void FUN_002fff90(void)
             g_1cb0c20 = 1;
         }
         if (c != 2) {
-            FUN_002fe270(0, 0, FUN_002fff90);
+            FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
         } else {
             switch (b) {
-            case -2:
-                if (c == 2) {
-                    FUN_002099d0(FUN_002fda10);
-                } else {
-                    FUN_002fe270(0, 0, FUN_002fff90);
-                }
-                break;
-            case -1:
             case 0:
-                if (c == 2) {
+            case -1:
+                if (c != 2) {
+                    FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
+                } else {
                     if (d == 0) {
                         n++;
                         if (n < 5) {
@@ -41,12 +35,17 @@ void FUN_002fff90(void)
                     } else {
                         FUN_002099d0(FUN_003000f0);
                     }
+                }
+                break;
+            case -2:
+                if (c == 2) {
+                    FUN_002099d0(FUN_002fda10);
                 } else {
-                    FUN_002fe270(0, 0, FUN_002fff90);
+                    FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
                 }
                 break;
             default:
-                FUN_002fe270(0, 0, FUN_002fff90);
+                FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
                 break;
             }
         }

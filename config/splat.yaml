@@ -1997,7 +1997,7 @@ segments:
       - [0x1FFE60, c, fun_002ffd60]   # game
       - [0x1FFFD0, c, fun_002ffed0]   # game
       - [0x200050, c, fun_002fff50]   # game
-      - [0x200090, asm, game_2fff90]   # game
+      - [0x200090, c, fun_002fff90]   # game
       - [0x2001F0, c, fun_003000f0]   # game
       - [0x200370, c, fun_00300270]   # game
       - [0x2004A0, c, fun_003003a0]   # game
