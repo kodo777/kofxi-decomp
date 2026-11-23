@@ -2676,7 +2676,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2664 | 0x303260 | FUN_00303260 | 480 | rest | calls7 | 00301ac0 003020a0 003021d0 00302280 00302330 00302410 003031 | matched | src/fun_00303260.c |
 | 2665 | 0x307170 | FUN_00307170 | 480 | rest | calls9 | 0014e3f0 001a3420 003058e0 00305940 003059e0 00312140 003121 | matched | src/fun_00307170.c |
 | 2666 | 0x3112f0 | FUN_003112f0 | 480 | rest | calls6,fpu,rodata4 | fptodp dpmul dptoul 0019b800 0019b8c0 00342e50 | parked | parked after batch 20261112-231500 / batch note: best 63.1%: target keeps float in $f20 and does cvt.w.s after fptodp/dpmul/dptoul calls; ours hoists cvt.w.s before the calls and uses s0/s1 for the int. Tried: inline (int)f, int n local, cs local, unsigned cast, variadic proto |
-| 2667 | 0x3392e0 | FUN_003392e0 | 480 | rest | calls1 | 00302b40 | parked | parked after batch 20261112-231500 / batch note: best 79.6%: control flow, register allocation and layout match; CW folds y-24 into each call's a2 arg instead of keeping s1 -= 24 in place (target uses bnel delay slot s1-=24, 4 insns fewer); tried hoisting y-=24 before the 14 test, if/else vs early return, register y, pointer-induction loop |
+| 2667 | 0x3392e0 | FUN_003392e0 | 480 | rest | calls1 | 00302b40 | matched | src/fun_003392e0.c |
 | 2668 | 0x344d70 | FUN_00344d70 | 480 | rest | calls3 | 00129e28 00156350 002099d0 | matched | src/fun_00344d70.c |
 | 2669 | 0x350e10 | FUN_00350e10 | 480 | rest | calls3,rodata2 | 0010f948 002ed460 00350dc0 | matched | src/fun_00350e10.c |
 | 2670 | 0x353ce0 | FUN_00353ce0 | 480 | rest | calls11 | slots_releaseAll 00156380 00301ae0 00302ea0 003059e0 gfx_set | matched | src/fun_00353ce0.c |
