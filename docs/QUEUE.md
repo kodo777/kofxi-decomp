@@ -2104,7 +2104,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2092 | 0x3575d0 | FUN_003575d0 | 192 | rest | calls1 | 003114d0 | matched | src/fun_003575d0.c |
 | 2093 | 0x12ec30 | FUN_0012ec30 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | matched | src/fun_0012ec30.c |
 | 2094 | 0x12ed00 | FUN_0012ed00 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | matched | src/fun_0012ed00.c |
-| 2095 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | parked | parked after batch 20261108-013500 / batch note: best 71.5%: prologue/hoisted srl arg matches; the r==2/1/0 dispatch differs (target tests 2,1,0 in order with return 1 at tail and p->0x23c reloaded per branch; switch/if-chain/return-in-case variants tried, 65-71%) |
+| 2095 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | matched | src/fun_0013c5a0.c |
 | 2096 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | matched | src/fun_001419a0.c |
 | 2097 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148990.c |
 | 2098 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |

@@ -133,7 +133,7 @@ segments:
       - [0x3C570, c, fun_0013c470]   # game
       - [0x3C5D0, c, fun_0013c4d0]   # game
       - [0x3C630, c, fun_0013c530]   # game
-      - [0x3C6A0, asm, game_13c5a0]   # game
+      - [0x3C6A0, c, fun_0013c5a0]   # game
       - [0x3C770, c, fun_0013c670]   # game
       - [0x3C7F0, c, fun_0013c6f0]   # game
       - [0x3C850, c, fun_0013c750]   # game
