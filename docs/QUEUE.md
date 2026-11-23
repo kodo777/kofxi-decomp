@@ -673,7 +673,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 661 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 663 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | best 80.0% (saved): index form g_411d20[i*16+j] reproduces target's outer sll a3,1 + a3+=16 row base but inner then uses j*2 index (no p+=2) and beqzl (56-61%); explicit row pointer &g_411d20[i*16] gets strength-reduced to +0x20 (80%); if/else temp v same as ternary. Untried: index form with separate k var, short v temp, inner while loop |
+| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked tier 20261123-184346: 80% -> 80% (no-gain) / batch note: best 80.0% (saved): index form g_411d20[i*16+j] reproduces target's outer sll a3,1 + a3+=16 row base but inner then uses j*2 index (no p+=2) and beqzl (56-61%); explicit row pointer &g_411d20[i*16] gets strength-reduced to +0x20 (80%); if/else temp v same as ternary. Untried: index form with separate k var, short v temp, inner while loop |
 | 665 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
 | 666 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
