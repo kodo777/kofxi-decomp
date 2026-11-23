@@ -1,60 +1,60 @@
-/* NON-MATCHING best attempt: best 74.2%: CW folds k=0 index and the null check on &flags; target keeps 'sll a1,2/addu sp' index and a0!=NULL check around zero-loop (inlined helper?), reg alloc for pointers differs. Tried {0} init, explicit z-loop, k index */
+/* NON-MATCHING best attempt: best 93.5%: inlined static clr_bytes(p,n){if(p)do*p++=0;while(--n);} gave the a0!=NULL check; index counters n/m with n=0 reset after case 1 loop keep the k*4+sp index; switch case 1 listed before case 0 gives the 0-test-first order (74->93.5%). Left: second-switch loop counter i in t0 is scheduled after s0/s1 increments in ours, prologue move/sq order, case-1 loop counter reg (a4 vs t0), 1st switch beqzl delay (ours no likely). Try: pointer pf for flags in 2nd loop, i decl order, permuter */
 #include "symbols.h"
+
+static inline void clr_bytes(unsigned char *p, int n)
+{
+    if (p != 0) {
+        do {
+            *p++ = 0;
+        } while (--n != 0);
+    }
+}
 
 /* FUN_0015cde0 0x15CDE0, 400 bytes */
 void FUN_0015cde0(float *dst, float *src, unsigned char type)
 {
-    unsigned char flags[4] = {0, 0, 0, 0};
-    int k = 0;
-    float a[2];
     float b[2];
+    float a[2];
+    unsigned char flags[4];
+    int n;
+    int m;
     int i;
-    int j;
-    float *pa;
-    float *pb;
-    float *pc;
-    float *pd;
-    unsigned char *pf;
 
+    clr_bytes(flags, 4);
+    n = 0;
     switch (type) {
-    case 0:
-        break;
     case 1:
         FUN_0015ca80(1, flags, src);
-        pa = a;
-        pb = b;
-        pf = flags;
+        m = 0;
         for (i = 0; i < 4; i++) {
-            if (*pf) {
-                *pa++ = src[i * 4 + 1];
+            if (flags[i]) {
+                a[n++] = src[i * 4 + 1];
             } else {
-                *pb++ = src[i * 4 + 1];
+                b[m++] = src[i * 4 + 1];
             }
-            pf++;
         }
+        n = 0;
+        break;
+    case 0:
         break;
     }
-    pa = &a[k];
-    pb = &b[k];
-    pf = flags;
-    for (j = 0; j < 4; j++) {
-        switch (*pf) {
-        case 1: {
-            float x = *pb++;
-            float y = *pa++;
+    for (i = 0; i < 4; i++) {
+        switch (flags[i]) {
+        case 1:
             dst[0] = src[0];
-            dst[1] = x + (x - y);
+            dst[1] = b[n] + (b[n] - a[n]);
+            n++;
             dst[2] = src[2];
+            ((int *)dst)[3] = ((int *)src)[3];
             break;
-        }
+        case 0:
         default:
             dst[0] = src[0];
             dst[1] = src[1];
             dst[2] = src[2];
+            ((int *)dst)[3] = ((int *)src)[3];
             break;
         }
-        ((int *)dst)[3] = ((int *)src)[3];
-        pf++;
         src += 4;
         dst += 4;
     }
