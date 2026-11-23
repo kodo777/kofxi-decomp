@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 75.1%: structure matches (switch/else tree, all stores); differs in s3 vs s4 for side in the prologue, order of the g_sides+0x3/0x14d address math in case 0/3 (M01/B03 offset macros, other=!(side!=0), return vs break tried) */
+/* NON-MATCHING best attempt: best 75.1%: retry (3 attempts) reached 73.3%. Found: else-switch needs explicit 'case 0: break;' written FIRST (source order 0,1,2 -> target compare order 2,1,0 with beqz a1,end; b end) but then the then-block's 'b end' at 0x33B3EC and the case-2 dead block (beqzl s4; b; nop; li a0,1) vanish. FUN_003054d0 is K&R in symbols.h (u8 prototype = compile error); int local v=side?2:1 drops the dead block (70.9%). Struct indexing g_sides[side].member[b03].m01 gives the same code as the macros. 'if (g_9e9738 != 0) return;' still bnez+nop, target bnezl to epilogue+ld ra. Untried: goto/shared end label, case-0 inner if as switch, s-reg order (side s4 = allocated last) */
 #include "symbols.h"
 #include "../include/scene.h"
 #include "../include/practice.h"
