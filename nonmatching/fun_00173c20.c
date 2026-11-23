@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 80.5%: full structure written (3-slot loop, 7-case jump table, FUN_0031c510 call); diffs: x/y kept in a1/v0 instead of s0/s1, o/e/s6 saved-reg assignment (ours s4/s2/s0 vs target s4/s3/s6), frame 0x200 vs 0x1f0, extra loop counter spill (e pointer saved to stack in ours), lbu vs lb fixed by unsigned char*; float decl order fixed fsel/fx/fy regs. g_cam.viewLeft/viewTop used for 0x9bdb30/2c. Callees 12efd0/12fb50 unmatched (prototyped by guess) */
+/* NON-MATCHING best attempt: best 88.7%: (80.5->86.5) mode as unsigned short + inner/outer switch cases written in REVERSE of target compare order, s6/e assigned after the x/y ifs; (86.5->88.7) 3rd/4th x/y updates (0x600/0x604) as compound x += / x -= (plain x = x + split x's live range: temp reg + extra sext at join). Using x/y directly instead of int x0/y0 copies was neutral. Left: frame 0x200 vs 0x1f0; loop counter i*0x28 for FUN_00189f20 index is strength-reduced into a stack slot in ours (target recomputes dsll32/dsra32 0 sext + (i*5)*8 from i in s0 with daddiu: try long long i or a 0x28-byte struct array index); i in s2 vs s0, s6 in s0 vs s6; tbl compare loads order (target lw *tbl then lhu e8, sltu at); *cr not loaded right after charRes_get (target lw t3 early); s5 = e[0x1d]==255 ? : uses bne not beql; FUN_0031c510 arg scheduling. Callees 12efd0/12fb50 prototyped by guess. */
 #include "symbols.h"
 #include "camera.h"
 
@@ -44,8 +44,6 @@ void FUN_00173c20(unsigned char *o)
     int i;
     unsigned char buf[0x70];
     Out out;
-    s6 = o + 0x9c;
-    e = o + 0x29c;
 
     if (o[0x30] & 8) {
         if (o[0x8c] & 2)
@@ -60,14 +58,16 @@ void FUN_00173c20(unsigned char *o)
             y = y - *(int *)(o + 0x44) * fy;
     }
     if (o[0x8c] & 2)
-        x = x + *(int *)(o + 0x600) * fx;
+        x += *(int *)(o + 0x600) * fx;
     else
-        x = x - *(int *)(o + 0x600) * fx;
+        x -= *(int *)(o + 0x600) * fx;
     if (o[0x8c] & 1)
-        y = y + *(int *)(o + 0x604) * fy;
+        y += *(int *)(o + 0x604) * fy;
     else
-        y = y - *(int *)(o + 0x604) * fy;
+        y -= *(int *)(o + 0x604) * fy;
 
+    s6 = o + 0x9c;
+    e = o + 0x29c;
     out.a = s6;
     out.b = buf;
     out.f28 = fx;
@@ -77,11 +77,9 @@ void FUN_00173c20(unsigned char *o)
         return;
     FUN_0019f2c0(0x18000);
     {
-        int x0 = x;
-        int y0 = y;
         o[0x29a] &= 0xfe;
         for (i = 0; i < 3; i++) {
-            int mode;
+            unsigned short mode;
             int s7;
             char *p;
             int *tbl;
@@ -107,27 +105,27 @@ void FUN_00173c20(unsigned char *o)
                 case 6: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 6); break;
                 }
                 switch (mode) {
-                case 2:
-                    s7 = 0x2000;
-                    break;
-                case 1:
-                    s7 = 0;
-                    break;
-                case 0:
                 case 3:
+                case 0:
                     switch (*(int *)(o + 0xdc) & ~0xff) {
-                    case 0x4000: case 0x40000: case 0x20000: case 0x10000: case 0x400:
-                    case 0x1000000: case 0x800000: case 0x400000: case 0x200000:
-                    case 0x8000: case 0x2000: case 0x1000: case 0x800:
-                        s7 = 0;
-                        break;
-                    case 0x100000: case 0x80000: case 0x200: case 0x100:
+                    case 0x100: case 0x200: case 0x80000: case 0x100000:
                         s7 = 0x2000;
+                        break;
+                    case 0x800: case 0x1000: case 0x2000: case 0x8000:
+                    case 0x200000: case 0x400000: case 0x800000: case 0x1000000:
+                    case 0x400: case 0x10000: case 0x20000: case 0x40000: case 0x4000:
+                        s7 = 0;
                         break;
                     default:
                         FUN_001a0560();
                         break;
                     }
+                    break;
+                case 1:
+                    s7 = 0;
+                    break;
+                case 2:
+                    s7 = 0x2000;
                     break;
                 }
                 tbl = FUN_0018d780(*(unsigned short *)(o + 0xea));
@@ -163,13 +161,13 @@ void FUN_00173c20(unsigned char *o)
                 out.h8 = *(unsigned short *)(e + 8);
                 out.b30 = e[0x15] ^ o[0x8c];
                 if (out.b30 & 2)
-                    sx = x0 - (short)(*(short *)(e + 0xc) * fx);
+                    sx = x - (short)(*(short *)(e + 0xc) * fx);
                 else
-                    sx = x0 + (short)(*(short *)(e + 0xc) * fx);
+                    sx = x +(short)(*(short *)(e + 0xc) * fx);
                 if (out.b30 & 1)
-                    sy = y0 - (short)(*(short *)(e + 0xe) * fy);
+                    sy = y - (short)(*(short *)(e + 0xe) * fy);
                 else
-                    sy = y0 + (short)(*(short *)(e + 0xe) * fy);
+                    sy = y +(short)(*(short *)(e + 0xe) * fy);
                 out.b36 = 1;
                 out.x = *(short *)o;
                 out.y = *(short *)(o + 2);
