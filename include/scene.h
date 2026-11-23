@@ -75,7 +75,8 @@ typedef struct Side {
     int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */
     unsigned char pad4c[0x50 - 0x4c];
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by FUN_00134660 (confirmed) */
-    unsigned char pad51[0x64 - 0x51];
+    unsigned char pad51[0x54 - 0x51];
+    int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by FUN_0015e5d0 when playStyle != 0 (confirmed int) */
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
     int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
