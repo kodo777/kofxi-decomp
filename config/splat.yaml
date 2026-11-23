@@ -1261,7 +1261,7 @@ segments:
       - [0x89D20, c, fun_00189c20]   # game
       - [0x89DD0, c, fun_00189cd0]   # game
       - [0x89EC0, c, fun_00189dc0]   # game
-      - [0x89F10, asm, game_189e10]   # game
+      - [0x89F10, c, fun_00189e10]   # game
       - [0x89F50, c, fun_00189e50]   # game
       - [0x89F60, c, fun_00189e60]   # game
       - [0x89F90, c, fun_00189e90]   # game
