@@ -1431,7 +1431,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1419 | 0x321fe0 | FUN_00321fe0 | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
 | 1420 | 0x322e60 | FUN_00322e60 | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
 | 1421 | 0x327ca0 | FUN_00327ca0 | 80 | rest | calls1 | 00321fe0 | matched | src/fun_00327ca0.c |
-| 1422 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | parked | parked after batch 20261104-152500 / batch note: best 77.1%: target loads all 6 fields into temps then moves v1->a0,v0->a1 after the add; ours schedules loads in arg order (and copies a0 to a6 with ushort params). Tried ushort/int/unsigned params, locals in load order, cast vs mask |
+| 1422 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | failed | best 77.1%: target sum p0+q11 gets a0 (allocated first), q9/p1 in v1/v0 then moved; ours puts sum in v0 and copies p to a6. Parked retry: struct view Pt{u16 x,y}/Obj{pad18,u16,s16,u16,u16,u16} with int prototype 63.1% (q9 loaded straight to a2 then moved); int/ushort sum local first collapses (63.1%); ushort-param prototype back to 77.1%. Not tried: K&R/unprototyped call, sum used twice, q/p as same struct type |
 | 1423 | 0x3298d0 | FUN_003298d0 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_003298d0.c |
 | 1424 | 0x32a050 | FUN_0032a050 | 80 | rest | calls2 | 0032a0a0 0032a110 | matched | src/fun_0032a050.c |
 | 1425 | 0x32ac70 | FUN_0032ac70 | 80 | rest | calls1 | 0032aa30 | matched | src/fun_0032ac70.c |
