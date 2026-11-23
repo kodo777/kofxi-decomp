@@ -819,7 +819,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 807 | 0x312a30 | FUN_00312a30 | 272 | leaf | fpu |  | matched | src/fun_00312a30.c |
 | 808 | 0x13f450 | FUN_0013f450 | 288 | leaf | rodata1 |  | matched | src/fun_0013f450.c |
 | 809 | 0x141a70 | FUN_00141a70 | 288 | leaf | - |  | matched | src/fun_00141a70.c |
-| 810 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | failed | best 71.0%: output identical across (int idx + u8 local i), (unsigned int) cast of count, v+0.01f*n vs n*0.01f+v, float local for converted count; target still materialises 0.01f (lui/ori/mtc1 f3) before the lbu and keeps idx in a1, 280 vs 272 bytes (target has extra mtc1/nop pairs). Untried: inlined static helper taking the 0.01f scale as a float arg / pointer args (count ptr, val ptr), 2D n[2] indexed by sel, double-typed constant |
+| 810 | 0x150ba0 | FUN_00150ba0 | 288 | leaf | fpu |  | deferred | deferred: parked tier 20261123-212351: 71% after a fresh opus attempt (< 80%) / was failed: best 71.0%: output identical across (int idx + u8 local i), (unsigned int) cast of count, v+0.01f*n vs n*0.01f+v, float local for converted count; target still materialises 0.01f (lui/ori/mtc1 f3) before the lbu and keeps idx in a1, 280 vs 272 bytes (target has extra mtc1/nop pairs). Untried: inlined static helper taking the 0.01f scale as a float arg / pointer args (count ptr, val ptr), 2D n[2] indexed by sel, double-typed constant |
 | 811 | 0x153520 | FUN_00153520 | 288 | leaf | - |  | matched | src/fun_00153520.c |
 | 812 | 0x177ba0 | FUN_00177ba0 | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
 | 813 | 0x17d830 | FUN_0017d830 | 288 | leaf | - |  | matched | src/fun_0017d830.c |
