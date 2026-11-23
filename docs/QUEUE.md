@@ -649,7 +649,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 637 | 0x166bc0 | FUN_00166bc0 | 128 | leaf | - |  | matched | src/fun_00166bc0.c |
 | 638 | 0x1735d0 | FUN_001735d0 | 128 | leaf | - |  | matched | src/fun_001735d0.c |
 | 639 | 0x1738a0 | FUN_001738a0 | 128 | leaf | - |  | matched | src/fun_001738a0.c |
-| 640 | 0x17fba0 | FUN_0017fba0 | 128 | leaf | - |  | parked | parked after batch 20261031-203614 / batch note: best 79.4%: table-index tail matches via (g_363c60+idx*3)[a2]; branch layout differs (target tests a1==1 first, case0 inline, default b to sll; if/else and switch variants all reorder) |
+| 640 | 0x17fba0 | FUN_0017fba0 | 128 | leaf | - |  | matched | src/fun_0017fba0.c |
 | 641 | 0x181d90 | FUN_00181d90 | 128 | leaf | - |  | matched | src/fun_00181d90.c |
 | 642 | 0x182020 | FUN_00182020 | 128 | leaf | - |  | matched | src/fun_00182020.c |
 | 643 | 0x1879a0 | FUN_001879a0 | 128 | leaf | - |  | matched | src/fun_001879a0.c |
