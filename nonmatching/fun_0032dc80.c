@@ -1,9 +1,5 @@
-/* NON-MATCHING best attempt: best 75.8%: register allocation differs (loop counter/sums in different regs, target 600 bytes vs ours 580; clamp branch layout). Tried unsigned vs int temps, hoisting tint components, ternary clamp (628 bytes), >=256 compare (bigger frame) */
-/* symbols.h declares these with other types; this attempt keeps its own */
-#define FUN_001014c8 FUN_001014c8_symbols_h
+/* NON-MATCHING best attempt: best 87.6%: FUN_001014c8 takes 8 args (..,0,0,8,2) - the old 4-arg hack prototype was wrong; clamp is a ternary r = (r > 255) ? 255 : r (gives target's bnez/b/move s2 shape; (r<256)?r:255 flips polarity); ORs as r | ((b<<16)|0x80000000|(g<<8)) and sr/15 | ((sb/15<<16)|(sg/15<<8)). Remaining: target adds tint (+tr/+tg/+tb) right before each clamp while ours hoists the adds; loop regs differ. Interleaving compute+clamp per channel was worse (65.4%). */
 #include "symbols.h"
-#undef FUN_001014c8
-void FUN_001014c8(void *p, short a, int b, int c);   /* the call passes 4 arguments; never compiled before (repaired 2026-11-16) */
 
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);
@@ -34,18 +30,18 @@ void FUN_0032dc80(unsigned short *pal, unsigned int tint)
             r = ((c >> 10 & 0x1f) * 255) / 31 + tr;
             g = ((c >> 5 & 0x1f) * 255) / 31 + tg;
             b = ((c & 0x1f) * 255) / 31 + tb;
-            if (r > 255) r = 255;
-            if (g > 255) g = 255;
-            if (b > 255) b = 255;
+            r = (r > 255) ? 255 : r;
+            g = (g > 255) ? 255 : g;
+            b = (b > 255) ? 255 : b;
             sr += r;
-            sg += g;
             sb += b;
-            *dst = r | (b << 16) | 0x80000000 | (g << 8);
+            sg += g;
+            *dst = r | ((b << 16) | 0x80000000 | (g << 8));
             src++;
             dst++;
         }
-        g_1dde4c0[0] = (sr / 15) | ((sb / 15) << 16) | ((sg / 15) << 8);
-        FUN_001014c8(g_1dde700, 16000, 1, 0);
+        g_1dde4c0[0] = (sr / 15) | (((sb / 15) << 16) | ((sg / 15) << 8));
+        FUN_001014c8(g_1dde700, 16000, 1, 0, 0, 0, 8, 2);
         FUN_0010cee0(0);
         FUN_001017f0(g_1dde700, g_1dde4c0);
         FUN_00101150(0, 0);
