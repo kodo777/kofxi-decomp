@@ -2175,7 +2175,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2163 | 0x169210 | FUN_00169210 | 224 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_00169210.c |
 | 2164 | 0x170150 | FUN_00170150 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_00170150.c |
 | 2165 | 0x170890 | FUN_00170890 | 224 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_00170890.c |
-| 2166 | 0x177e30 | FUN_00177e30 | 224 | rest | calls1 | 001a5270 | parked | parked after batch 20261108-063500 / batch note: best 78.3%: target keeps 12 in a2 (li before first branch, real 3-op mult 12*n); ours const-folds to sll/addu shifts. Tried plain const, register int, int sz assigned at top, unsigned char sz; none stop folding. Reg alloc (s1=e,s0=s,s2=n) also differs. |
+| 2166 | 0x177e30 | FUN_00177e30 | 224 | rest | calls1 | 001a5270 | failed | best 78.3%: target keeps 12 in a2 (li in beqz delay slot before first branch, real mult 12*n); ours const-folds to sll/addu. Also tried (retry): static inline helper allocArr(n, sz) with sz=12, sizeof(12-byte struct) macro, short sz local: all still fold, identical 78.3%. Untried: sz as a real function parameter passed by caller (check caller fun_001779c0+0xf0 for a2), volatile/global sz, pragma opt changes. |
 | 2167 | 0x178090 | FUN_00178090 | 224 | rest | calls2 | 001769b0 0019f300 | matched | src/fun_00178090.c |
 | 2168 | 0x17b9c0 | FUN_0017b9c0 | 224 | rest | calls6 | 0014e350 task_initPool scene_change 00178460 0017a400 0017a5 | matched | src/fun_0017b9c0.c |
 | 2169 | 0x184cc0 | FUN_00184cc0 | 224 | rest | calls5,rodata1 | 0013b910 00171ab0 001726f0 00189ef0 0018a040 | matched | src/fun_00184cc0.c |
