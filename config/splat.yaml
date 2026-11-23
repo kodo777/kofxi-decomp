@@ -1999,6 +1999,7 @@ segments:
       - [0x2004A0, c, fun_003003a0]   # game
       - [0x200550, c, fun_00300450]   # game
       - [0x200590, asm, game_300490]   # game
+      - [0x2006F0, c, fun_003005f0]   # game
       - [0x200880, c, fun_00300780]   # game
       - [0x2008F0, c, fun_003007f0]   # game
       - [0x200930, c, fun_00300830]   # game
