@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.5%: only diffs left: div temps use a4/a5 ($8/$9) where target uses t0/t1 ($12/$13) at the i38/112, i3c/112 block (block-scoped or function-scope v38/v3c both give a4/a5); and the 4 table initialisers emit own rodata @6..@12, so a real match needs fn.py start --rodata 0x364D40 0x364D98. Fixed this round: table decls BEFORE w/side (side*584 hoist + swc1 order, 92.2->96.5%); last switch with each empty case separate and source order ascending 0,1,0x10,0x11,0x20,0x21,0x30,0x31,0x40,0x41 (CW compare chain = reverse source order; merged empty labels broke it) -> 99.5% */
 #include "symbols.h"
 #include "scene.h"
 
@@ -19,7 +18,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     int a[2][2] = {{0x3a, 0x3b}, {0x42, 0x43}};
     int b[2][2] = {{0x3c, 0x3f}, {0x44, 0x47}};
     int c[2][2] = {{0x3d, 0x40}, {0x45, 0x48}};
-    int d[2][5] = {{0x3e, 0x41, 0, 0, 0}, {0, 0x46, 0x49, 0, 0}};
+    int d[2][5] = {{0x3e, 0x41, 0, 0, 0}, {0x46, 0x49, 0, 0, 0}};
     W *w = arg->w;
     int side = w->side;
     int flags = 0;
