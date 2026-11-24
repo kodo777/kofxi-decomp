@@ -1,5 +1,8 @@
-/* NON-MATCHING best attempt: best 98.6%: retry 6 attempts. ret=-1 init + if(count>=idx) = 98.6% (slt v1/bnez). Copy-body-first if/else (if(count>=idx){ret=0;...}else ret=-1;) gives target bnezl v0 + li -1 in slot, BUT then base=tbl+2 addiu is hoisted before the count lhu (95.6%). Need that branch form plus count load first: tried &tbl->ent[idx] in body (95.5%), u16 *p; count=*p++ (95.3%). Not yet tried: base computed inside the if body as a separate local, volatile count read, early-return/ret var combos with copy-first if/else */
 #include "symbols.h"
+
+/* opt_propagation off around the function (found by scripts/optsweep.py --parked, 2026-11-25): without it 9 words differ */
+#pragma push
+#pragma opt_propagation off
 
 typedef struct {
     unsigned short w0;
@@ -43,3 +46,4 @@ int FUN_00153000(short *dst, int idx)
     }
     return ret;
 }
+#pragma pop
