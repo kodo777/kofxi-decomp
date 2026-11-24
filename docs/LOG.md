@@ -780,3 +780,16 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match FUN_003361d0 (0x3361D0): parked group C; the old infra block is gone: an exact 4-aligned `--rodata 0x4049d0 0x4049e8` (only the 24-byte jump table) links fine. The old draft also read the wrong global (0x9db288; the real one is g_9cb288 = lui 0x9d, -0x4d78; stale calib row removed) and needed `unsigned char g_3d1e80[]` for lbu (0% -> 99.4% -> 100%, second check).
 - match FUN_00175ee0 (0x175EE0): parked group C; exact `--rodata 0x3dd6a0 0x3dd6c4` (36-byte jump table only) links, s_3dd6c8 stays with FUN_001765d0. The old draft read the wrong global (0x93f338; `lui 0x93` + -0xcc8 is g_92f338), passed a split constant (it is 0xffff00) and cast strings to int: a `const char *` second param puts `lui v0` before `lui a1`; `> 8` gives `slti at` (0% -> 93.4% -> 100%, second check).
 - match FUN_0016b500 (0x16B500): parked group C; exact `--rodata 0x3dd460 0x3dd484` (36-byte jump table, trailing zero word left to the image) links. Two levers: CW only builds the 9-entry table if the empty cases 1-4,6,7 are listed (with only 0/5/8 it emits a compare chain), and a sparse switch's compare chain tests cases in reverse source order (77 first => list 40,44,...,54 then 77) (0% -> 87% -> 100%, third check).
+
+## 2026-11-25 parked pass before phase 2 (pragma sweep, routing and deferral rules)
+- Phase 1 of the parked tier (453 attempts, 18-24 Nov): 166 matched (156 Opus, 10 via the permuter), 41 deferred, 246 still parked.
+- batch.sh `perm_ok`: >= PERM_MIN (95) % and register-only, or at most PERM_NONREG_MAX (4) non-register words at the same length -> permuter
+  (parked and retry tiers; parked_perm.py takes such rows after the register-only ones). The parked tier no longer defers below 80% (that
+  band matched 29% in phase 1, more than 80-90%); no gain on a second attempt still defers. 31 rows deferred only for < 80% revived.
+- 30 rows whose notes named the permuter as the next step but were never permuted queued in build/permuter_queue.tsv (16 F + 1 F deferred, 10 E, 3 D).
+- CW ignores unknown pragmas silently, so `optsweep.py --verify 400` first established which settings change code (34 of ~160 on/off settings).
+  `optsweep.py --parked` (315 rows x 35 variants): 147 rows improved by one pragma; 141 of 142 rechecked through gap.sh held. 5 matched
+  outright (0x152F20, 0x153000, 0x156140, 0x145CA0 opt_propagation off; 0x20B3F0 opt_foldconstants off). The other rows carry the hint in
+  their queue note; 112 that reach the target length or lose words at the same length -> retry tier (Opus first), the rest stay for phase 2.
+- test-batch.sh: new scenarios permok, parkedlow, parkeddefer (second attempt); the worktree starts a new parked phase when the real one is
+  complete (all parked scenarios had failed once phase 1 finished); authsoon stub expiry 2 UTC days ahead (1 day was negative in the AEDT morning).

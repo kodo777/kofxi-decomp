@@ -251,3 +251,22 @@ A jump table, constant or local-array template that the original packs right bef
 - **Argument loads in the wrong order (last argument loaded first): assign that argument to an existing local in a statement just before the call** (`v = s->f11c; f(a->b8, g, s->f120, v);`). FUN_0030a2b0 (parked 99.6%, target a3,a0,a2 vs ours a0,a2,a3) matched at once by copying the shape of its matched siblings FUN_0030a190/FUN_0030a3f0: `grep` the callees in src/ for siblings before spending attempts.
 - **A u16 index kept in one s-register on every path, but ours puts the after-call pieces in `a0`: declare it `unsigned short` and write `idx += N; tbl[idx]` with no explicit `& 0xFFFF`.** `int idx = (idx + N) & 0xFFFF` emits the same instructions, but CW splits it into separate webs (FUN_001802a0, parked 99.5% -> 100%; a shared `goto out` tail did not help).
 - **Two loop registers swapped (index vs walking pointer): check whether the index variable is reused for an earlier, unrelated value.** FUN_00182330 (parked 99.5%): loop 1 `for (i = 0, q = tbl; ...)` had i/q in a2/a3 swapped while `i` also held an earlier `(f & 0x30000000) >> 28` switch value; giving that switch its own local matched at once. Declaration order, for-init order, a fresh loop index and non-volatile `q` all had no effect.
+
+## Per-function pragmas (pragma sweep, 2026-11-25)
+- **CodeWarrior ignores an unknown `#pragma` silently**: a made-up name gives a byte-identical object. A pragma only counts after it is shown to
+  change code (`scripts/optsweep.py --verify`, build/optsweep/pragma_effect.tsv). Of the ~80 boolean names in mwccps2.exe, 34 settings change
+  code on at least one of 400 matched units; 41 names do nothing either way.
+- Settings that change code (units changed of 400): `schedule off` 382, `peephole off` 203, `opt_common_subs off` 195, `no_branch_likely on` 169,
+  `opt_repositioncode on` 130, `optimize_for_size on` 52, `opt_propagation off` 47, `opt_treetransformation off` 41, `opt_rotateloops off` 39,
+  `opt_returnloopdepthinstatementvalue on` 36, then `opt_arithtransformation`, `opt_dead_code`, `opt_loop_invariants`, `opt_strength_reduction`,
+  `opt_dead_assignments` off and smaller ones. `opt_serializeassignments on` can hang the compiler (optsweep uses a 60 s timeout per compile);
+  `opt_pointer_analysis on` fails to compile most units.
+- Use: `#pragma push` / `#pragma opt_propagation off` before the function, `#pragma pop` after it (the original did this per function or per file:
+  0x197950 `opt_unroll_loops off`, 0x3392E0 `opt_propagation off`). Matched outright by one pragma on 2026-11-25: 0x152F20, 0x153000, 0x156140,
+  0x145CA0 (`opt_propagation off`), 0x20B3F0 (`opt_foldconstants off`). `opt_propagation off` and `opt_dead_assignments off` gave identical
+  results on every row where both helped.
+- `optsweep.py --parked` compiles directly through wibo, not scripts/gap.sh (whose fixed environment pad decides register allocation), so confirm a
+  hit through gap.sh before relying on it; 141 of 142 hits held up.
+- File-boundary evidence: a matched neighbour that the same pragma would change cannot share the file. `opt_propagation off` changes none of
+  the matched functions from 0x152790 to 0x153870 (0x152350 and 0x153EC0 do change), so 0x152F20/0x153000 may share a file compiled with it.
+
