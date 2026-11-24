@@ -125,7 +125,7 @@ mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
 # stub: pops the next action from $STUB_ACTIONS and performs it in the cwd (the worktree), prints a log line, exits 0
 # `claude auth status [--json|--text]` (scripts/authcheck.py) pops nothing: STUB_AUTH ok (default, far expiry) | soon (ends in 1 day) | out (signed out)
 if [ "${1:-}" = auth ]; then
-  case "${STUB_AUTH:-ok}" in ok) d=$(date -u -d '+1 year' +%F);; soon) d=$(date -u -d '+1 day' +%F);; out) echo '{"loggedIn": false}'; exit 1;; esac
+  case "${STUB_AUTH:-ok}" in ok) d=$(date -u -d '+1 year' +%F);; soon) d=$(date -u -d '+2 days' +%F);;   # read back as local (AEDT) midnight: 0.55..1.54 days ahead at any hour (+1 day went negative mornings) out) echo '{"loggedIn": false}'; exit 1;; esac
   case "$*" in *--text*) echo "Login method: test"; echo "Sign-in ends: between $d and $d (${d}T00:00:00.000Z)";; *) echo "{\"loggedIn\": true, \"authMethod\": \"test\", \"loginExpiresAt\": \"${d}T00:00:00.000Z\"}";; esac
   exit 0
 fi
