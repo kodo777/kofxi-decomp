@@ -1,5 +1,8 @@
-/* NON-MATCHING best attempt: best 90.2%: target keeps float 0 in f0 (mtc1 zero hoisted, swc1) but stores 180.0f as lui+sw. Tried: ternary (88.4%), phi z=0;if(!f)z=180;store z (89.7%, 180 via fpr), register float z + int 180 store (90.2%, folded to sw zero), static inline setf(float*,0.0f) helper (90.2%, still folded), dead phi z=0;if(!f){z=180;int store}else store z (85.2%, folded and branch inverted). Untried: float zero from a float-typed struct member read/global const, -O pragma around the function */
 #include "symbols.h"
+
+/* opt_propagation off around the function (found by scripts/optsweep.py --parked, 2026-11-25): without it 24 words differ */
+#pragma push
+#pragma opt_propagation off
 
 /* FUN_00145ca0 0x145CA0, 128 bytes */
 int FUN_00145ca0(unsigned short *a, unsigned char *b)
@@ -27,3 +30,4 @@ int FUN_00145ca0(unsigned short *a, unsigned char *b)
     }
     return 3;
 }
+#pragma pop
