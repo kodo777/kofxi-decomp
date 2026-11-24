@@ -48,7 +48,15 @@ The target loads/stores neighbouring globals in a different order, or reloads on
 - Globals that are fields of one struct: use the struct member (`g_sides[0].field`), never an alias symbol inside the struct.
 
 ## F — loop / register allocation
-- Declaration order of locals decides saved-register order (`*s, *d` vs `*d, *s` swapped s0/s1, FUN_00163500).
+- **Order of first assignment, not declaration, is what CW colours int locals by** (first assigned gets the high register): reordering
+  the statements `x0, y0, w = o->w, h = o->h, x1, y1` gave 0x314AB0 its full register match where declaration order had no effect;
+  0x330D40 likewise got descending s-regs in declaration order and reversing the declarations did not reverse them. Reorder the first
+  assignments (or the statements that start each live range) before permuting declarations.
+- **Saved registers wrong inside a loop: move the loop body into a `static inline` helper** called from the loop
+  (`static inline void pad_update(unsigned char i)`, 0x17D2E0: s0/s1/s2 fixed, 82.5% -> 96.2%). The inlined copy gets its own
+  live ranges, which changes the colouring the way no declaration order does.
+- Declaration order of locals can decide saved-register order where all are assigned together (`*s, *d` vs `*d, *s` swapped s0/s1,
+  FUN_00163500); try it after the first-assignment order.
 - Pointer vs index loops: `do { } while (i < N)` with an index matched where pointer increments needed more instructions (FUN_0031ff10);
   a pointer type change cracked FUN_00309710; one statement split cracked FUN_00148890 and siblings.
 - A rolled small constant-count loop with stray nops before `bnez` = `#pragma opt_unroll_loops off` (FUN_00197950).
