@@ -507,7 +507,7 @@ segments:
       - [0x52F00, asm, game_152e00]   # game
       - [0x52FE0, c, fun_00152ee0]   # game
       - [0x53000, c, fun_00152f00]   # game
-      - [0x53020, asm, game_152f20]   # game
+      - [0x53020, c, fun_00152f20]   # game
       - [0x53100, asm, game_153000]   # game
       - [0x531C0, c, fun_001530c0]   # game
       - [0x53250, c, fun_00153150]   # game

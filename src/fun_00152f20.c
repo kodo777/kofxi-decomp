@@ -1,5 +1,8 @@
-/* NON-MATCHING best attempt: best 96.0%: target loads count lhu v1 BEFORE addiu a0,v0,2 (tbl stays live past the load); ours always emits addiu first and reuses v0 for the count. Retry also tried: *tbl++ in condition, n=*tbl then base=tbl+1, n=*tbl;tbl++ (folds +2 into offsets, 87%), struct {u16 count; Entry ent[]} with ent local or &tbl->ent[idx] (folds, early-return form gives beqzl+b), precomputed bool bad=*tbl<idx. Next: permuter, or a caller-visible struct type / different callee return type */
 #include "symbols.h"
+
+/* opt_propagation off around the function (found by scripts/optsweep.py --parked, 2026-11-25): without it 3 words differ */
+#pragma push
+#pragma opt_propagation off
 
 int FUN_00152f20(short *dst, int idx)
 {
@@ -29,3 +32,4 @@ int FUN_00152f20(short *dst, int idx)
     }
     return -1;
 }
+#pragma pop
