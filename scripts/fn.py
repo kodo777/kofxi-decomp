@@ -336,7 +336,8 @@ elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : reco
         if new: f.write('# parked-tier attempts (batch.sh --tier parked): addr, phase, date, best % before, after, result\n')
         f.write('0x%x\t%s\t%s\t%s\t%s\t%s\n' % (a, parked_phase(), __import__('datetime').date.today().isoformat(), sys.argv[3] or '-', sys.argv[4] or '-', sys.argv[5]))
 elif cmd == 'parked-phase':   # parked-phase [new] : print the current phase / start the next one (every parked row gets one more attempt)
-    if sys.argv[2:3] == ['new']: open('config/parked_phase.txt', 'w').write('%d\n' % (int(parked_phase()) + 1))
+    if sys.argv[2:3] == ['new']:   # read before opening for write: open(..., 'w') truncates, and the old one-liner then read an empty file
+        nxt = int(parked_phase()) + 1; open('config/parked_phase.txt', 'w').write('%d\n' % nxt)
     print(parked_phase())
 elif cmd == 'inflight':   # inflight save ADDR | restore | clear
     f = 'build/parked_inflight.txt'; op = sys.argv[2]

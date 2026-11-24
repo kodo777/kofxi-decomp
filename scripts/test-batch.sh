@@ -118,6 +118,7 @@ if [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ]; then
   WTHEAD=$(git rev-parse HEAD); echo "parked phase complete: started phase $(python3 -I scripts/fn.py parked-phase) (test commit)"
 fi
 PPHASE=$(python3 -I scripts/fn.py parked-phase)
+[[ "$PPHASE" =~ ^[0-9]+$ ]] && ok "parked phase is $PPHASE" || bad "parked phase is '$PPHASE' (config/parked_phase.txt empty or broken)"
 
 # ---- stub claude ----
 mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
