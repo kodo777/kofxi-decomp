@@ -51,8 +51,12 @@ def size_of(a):
 def compile_obj(src_text, o, flags):
     src = o[:-2] + '.c'; open(src, 'w').write(src_text)
     if os.path.exists(o): os.remove(o)
-    subprocess.run([R + '/tools/bin/wibo', 'mwccps2.exe', '-c', '-lang', 'c', '-sdatathreshold', '0'] + flags + ['-i', R + '/src', '-i', R + '/include', '-o', o, src],
-                   cwd=CC, capture_output=True, env=dict(os.environ, MWCIncludes='/nonexistent'))
+    try:   # some pragma settings send CW into an endless loop (opt_serializeassignments on: 2 of 400 units ran 43 min): a hung compile is a failure
+        subprocess.run([R + '/tools/bin/wibo', 'mwccps2.exe', '-c', '-lang', 'c', '-sdatathreshold', '0'] + flags + ['-i', R + '/src', '-i', R + '/include', '-o', o, src],
+                       cwd=CC, capture_output=True, env=dict(os.environ, MWCIncludes='/nonexistent'), timeout=int(os.environ.get('CC_TIMEOUT', 60)))
+    except subprocess.TimeoutExpired:
+        if os.path.exists(o): os.remove(o)
+        return False
     return os.path.exists(o)
 
 def score(o, addr, size, sym=None):
