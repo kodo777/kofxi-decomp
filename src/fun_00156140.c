@@ -1,5 +1,8 @@
-/* NON-MATCHING best attempt: best 90.5%: loop reg alloc only (target keeps n in a1 with tmp v1; ours n in v1, tmp coalesced). Retry 3 tried: for(n=prev;cur!=n;n=n->next)prev=n (77.1%, rotated loop), while with t=n;n=n->next;prev=t (77.1%, rotated), for(;;){if(cur==n)break;} with block-scoped tmp (90.5%, same as goto). Any while/for-cond form rotates; only goto/for(;;)-break keeps the top-tested shape. Untried: global typed as Hd*, register keyword, -O flags per-unit. Permuter candidate. */
 #include "symbols.h"
+
+/* opt_propagation off around the function (found by scripts/optsweep.py --parked, 2026-11-25): without it 6 words differ */
+#pragma push
+#pragma opt_propagation off
 
 typedef struct Hd { struct Hd *next; int size; } Hd;
 
@@ -33,3 +36,4 @@ void FUN_00156140(Hd *cur)
         }
     }
 }
+#pragma pop

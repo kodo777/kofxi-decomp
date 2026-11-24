@@ -543,7 +543,7 @@ segments:
       - [0x56100, c, fun_00156000]   # game
       - [0x56140, c, fun_00156040]   # game
       - [0x56170, c, fun_00156070]   # game
-      - [0x56240, asm, game_156140]   # game
+      - [0x56240, c, fun_00156140]   # game
       - [0x56300, c, fun_00156200]   # game
       - [0x56380, c, fun_00156280]   # game
       - [0x56440, c, scene_next]   # game
