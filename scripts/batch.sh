@@ -7,7 +7,7 @@
 # Stops on: a non-zero exit of claude or timeout (usage limit included), a dirty git tree or failing `make verify` after an item,
 # or INFRA_MAX (3) consecutive infrastructure-like misses (no result recorded: no best % in config/queue_pct.tsv or 0%, or an empty item log;
 # ordinary low-match parks do not count). Finishes with make verify and the progress line.
-# Retry tier (status `retry`, at the end of the queue): Opus first (no Sonnet pass), permuter if >= PERM_MIN% register-only, otherwise parked.
+# Retry tier (status `retry`, at the end of the queue): Opus first (no Sonnet pass), permuter if perm_ok (below), otherwise parked.
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3,
@@ -15,7 +15,8 @@
 # `batch.sh --tier retry N` runs only the retry rows.
 # `batch.sh --tier parked N` (parked phase; overnight.sh falls through to it when todo and retry are empty): parked rows by best % (closest first,
 #   fn.py peek --tier parked), one Opus attempt per row per phase (config/parked_phase.txt, config/parked_attempts.tsv), with the row's group notes
-#   (fn.py brief: docs/PARKED-GROUPS.md) in the prompt. After it: matched; >= PERM_MIN% register-only -> permuter; below DEFER_MIN (80) % -> deferred;
+#   (fn.py brief: docs/PARKED-GROUPS.md) in the prompt. After it: matched; perm_ok -> permuter; no attempt recorded -> deferred (a low % alone
+#   does not defer since 2026-11-25: rows below 80% matched 29% in phase 1);
 #   no gain and an earlier Opus attempt on record (docs/MODELS.tsv or this tier) -> deferred; otherwise parked again with the better attempt.
 # Exit codes: 0 all N items ran (or the queue emptied); 3 dirty tree at start; 4 dirty tree after an item; 5 make verify failed;
 #   (4 also: stray files left after STRAY_MAX (3) items in a row)
@@ -25,7 +26,8 @@
 #   10 claude sign-in/auth failure: `claude` not signed in at pre-flight (scripts/authcheck.py status), or an item log showing an auth error
 #      (or a non-zero exit without a usage-limit 'resets' line while `claude auth status` says signed out). Pre-flight also warns loudly when the
 #      sign-in ends within 3 days. overnight.sh stops on 10 (no sleep); docs/TOOLS.md 'Sign-in for the nightly unit' has the long-lived token setup.
-# Routing of a failed item: best attempt >= PERM_MIN (95) % and register-only difference (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
+# Routing of a failed item (perm_ok): best attempt >= PERM_MIN (95) % and a register-only difference, or at most PERM_NONREG_MAX (4) non-register
+#   words at the same length (scripts/diffkind.py) -> appended to build/permuter_queue.tsv
 #   (scripts/permute_all.sh is started if not running); otherwise >= ESC_MIN (95) % -> one Opus retry. Opus is for structural/instruction differences.
 # Attempt limit (the skill's build/diff rounds): LIMIT (6) for Sonnet on todo rows; OPUS_LIMIT (3) for Opus, raised to OPUS_LIMIT_HI (6) in the
 #   retry and parked tiers when the row's best recorded % (config/queue_pct.tsv) is already >= LIMIT_HI_MIN (95): the large rows stop on attempts, not time.
@@ -38,12 +40,12 @@
 set -u
 TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
 N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked] N [attempt-limit]}
-DEFER_MIN=${DEFER_MIN:-80}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 ITEM_SCALE_MAX=${ITEM_SCALE_MAX:-3}
 ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
+PERM_NONREG_MAX=${PERM_NONREG_MAX:-4}
 OPUS_MAX=${OPUS_MAX:-3}
 OPUS_LIMIT=${OPUS_LIMIT:-3}
 OPUS_LIMIT_HI=${OPUS_LIMIT_HI:-6}
@@ -55,6 +57,11 @@ PERM_JOBS=${PERM_JOBS:-3}
 PERM_PARKED_H=${PERM_PARKED_H:-3}
 # one permuter worker at most (capped at PERM_JOBS jobs so the desktop stays responsive); it outlives batch.sh but not the nightly unit.
 # Nightly only (KOFXI_NIGHTLY=1, exported by overnight.sh): a one-off batch.sh starts no worker, so nothing keeps running after it; rows it routes stay in build/permuter_queue.tsv for the next nightly run.
+# perm_ok PCT KIND: route to the permuter? PCT >= PERM_MIN and the diffkind KIND is register-only, or structural with at most PERM_NONREG_MAX (4)
+#   non-register words at the same length ('structural N non-register, M register of W words'; a length difference never qualifies)
+perm_ok() { [ -n "$1" ] && awk -v p="$1" -v m="$PERM_MIN" -v k="$2" -v x="$PERM_NONREG_MAX" 'BEGIN{
+  if (p+0 < m+0) exit 1; if (k ~ /^register/) exit 0
+  if (k ~ /^structural [0-9]+ non-register/) { split(k, w, " "); exit !(w[2]+0 <= x+0) }; exit 1 }'; }
 start_worker() { [ -n "${KOFXI_NIGHTLY:-}" ] || return 0; pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
 strays_in_row=0
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
@@ -259,11 +266,11 @@ $(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$lim"
       kind=$(python3 -I scripts/diffkind.py "$unit" "$addr" "${size:-0}" 2>>"$SUMMARY"); krc=$?
       gain=$(awk -v b="${pbefore:-0}" -v a="${pafter:-0}" 'BEGIN{print (a+0 > b+0) ? "gain" : "no-gain"}')
       if [ $krc -ne 0 ]; then res=tooling; st=tooling; python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: diffkind exited $krc (tooling)" --keep-note | tee -a "$SUMMARY"
-      elif [ -n "$pafter" ] && awk -v p="$pafter" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
-        res=permuter; routed=1; perm_routed=$((perm_routed + 1)); python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: ${pafter}% register-only -> permuter" --keep-note | tee -a "$SUMMARY"
-        printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv; start_worker; say "    $addr: ${pafter}% register-only ($kind) -> permuter queue"
-      elif [ -z "$pafter" ] || awk -v p="$pafter" -v m="$DEFER_MIN" 'BEGIN{exit !(p+0 < m+0)}'; then
-        res=deferred; python3 -I scripts/fn.py defer "$addr" "parked tier $STAMP: ${pafter:-no}% after a fresh $OPUS_MODEL attempt (< ${DEFER_MIN}%)" | tee -a "$SUMMARY"
+      elif perm_ok "$pafter" "$kind"; then
+        res=permuter; routed=1; perm_routed=$((perm_routed + 1)); python3 -I scripts/fn.py park "$addr" "parked tier $STAMP: ${pafter}% ($kind) -> permuter" --keep-note | tee -a "$SUMMARY"
+        printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv; start_worker; say "    $addr: ${pafter}% ($kind) -> permuter queue"
+      elif [ -z "$pafter" ]; then   # no attempt on record at all (a low % alone no longer defers: below 80% matched 29% in phase 1)
+        res=deferred; python3 -I scripts/fn.py defer "$addr" "parked tier $STAMP: no attempt recorded after a fresh $OPUS_MODEL attempt" | tee -a "$SUMMARY"
       elif [ "$gain" = no-gain ] && [ $((prior_opus + prior_nogain)) -ge 1 ]; then
         res=deferred; python3 -I scripts/fn.py defer "$addr" "parked tier $STAMP: no gain (${pbefore}% -> ${pafter}%) on a second $OPUS_MODEL attempt" | tee -a "$SUMMARY"
       else
@@ -300,10 +307,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
       st=tooling
-    elif [ -n "$pct" ] && awk -v p="$pct" -v m="$PERM_MIN" 'BEGIN{exit !(p+0 >= m+0)}' && [[ "$kind" == register* ]]; then
-      # register-only difference at >= PERM_MIN%: the permuter is the right tool, not Opus (queue worker: scripts/permute_all.sh)
+    elif perm_ok "$pct" "$kind"; then
+      # >= PERM_MIN% and register-only, or <= PERM_NONREG_MAX non-register words: the permuter is the right tool, not Opus (worker: scripts/permute_all.sh)
       perm_routed=$((perm_routed + 1)); routed=1
-      say "    $addr: ${pct}%, differences are register-only ($kind) -> permuter queue (build/permuter_queue.tsv)"
+      say "    $addr: ${pct}%, differences are register-only or nearly ($kind) -> permuter queue (build/permuter_queue.tsv)"
       printf 'FUN_%08x\t%s\n' "$((addr))" "$unit" >> build/permuter_queue.tsv
       start_worker
     elif [ $is_retry = 0 ] && [ -n "$pct" ] && awk -v p="$pct" -v m="$ESC_MIN" 'BEGIN{exit !(p+0 >= m+0)}'; then

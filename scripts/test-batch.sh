@@ -262,14 +262,23 @@ echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal n
 u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 
+# permuter routing rule (perm_ok in batch.sh): >= PERM_MIN % and register-only, or <= PERM_NONREG_MAX non-register words at the same length
+echo "scenario permok (routing rule)"
+( PERM_MIN=95; PERM_NONREG_MAX=4; eval "$(sed -n '/^perm_ok()/,/; }$/p' scripts/batch.sh)"
+  r=""; for c in "96|register 3/80|y" "96|structural 4 non-register, 2 register of 80 words|y" "96|structural 5 non-register, 0 register of 80 words|n" \
+                 "94|register 1/80|n" "99|structural length 80/81 words|n" "99|exact|n" "|register 1/9|n" "100|error|n"; do
+    IFS='|' read -r p k w <<< "$c"; perm_ok "$p" "$k" && g=y || g=n; [ "$g" = "$w" ] || r="$r [$p% $k: got $g]"; done
+  [ -z "$r" ] ) && ok "perm_ok: 8 cases" || bad "perm_ok gave wrong answers (run the cases by hand)"
+
 # parked tier (batch.sh --tier parked): the closest parked row gets one Opus attempt with its group notes in the prompt; the attempt is recorded
-# for the phase; a cut-off attempt leaves the row parked (pre-flight restores it, not requeued to todo); DEFER_MIN defers a row that stays below it
+# for the phase; a cut-off attempt leaves the row parked (pre-flight restores it, not requeued to todo); a low % alone does not defer, no gain on a
+# second attempt does (PSETUP: optional function run after the reset, before the batch)
 q_status() { python3 -I scripts/fn.py status "$1"; }
 run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh --tier parked in the worktree (state reset first)
   local name=$1 n=$2 acts=$3 want=$4; shift 4
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt "$BASE/args"
   : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
-  PROW=$(python3 -I scripts/fn.py peek --tier parked); echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
+  PROW=$(python3 -I scripts/fn.py peek --tier parked); [ -n "${PSETUP:-}" ] && $PSETUP; echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
   LAST_OUT=$(T env "$@" STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked "$n" 2>&1); local rc=$?
   echo "$LAST_OUT" | grep -E '^\[|parked tier|deferred|restored|stopped' | sed 's/^/    | /' | head -6
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
@@ -284,8 +293,18 @@ st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the 
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: parked tier $PROW" && ok "outcome committed" || bad "no 'queue: parked tier' commit"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 ndef0=$(git show "$WTHEAD:docs/QUEUE.md" | grep -c '| deferred |')
-run_parked parkeddefer 1 "none" 0 DEFER_MIN=101
-[ "$(q_status "$PROW")" = deferred ] && ok "below DEFER_MIN: deferred" || bad "status $(q_status "$PROW"), expected deferred"
+fresh_row() {   # no earlier Opus attempt or no-gain record for $PROW (so only the % decides), committed
+  awk -F'\t' -v a="$PROW" '!($2 == a && $4 == "opus")' docs/MODELS.tsv > tmp.m && mv tmp.m docs/MODELS.tsv
+  awk -F'\t' -v a="$PROW" '$1 != a' config/parked_attempts.tsv > tmp.p && mv tmp.p config/parked_attempts.tsv
+  git add docs/MODELS.tsv config/parked_attempts.tsv; git commit -qm "test: fresh parked row" --allow-empty; }
+low_row() { fresh_row; awk -F'\t' -v OFS='\t' -v a="$PROW" '$1 == a {$2 = "50.0"} 1' config/queue_pct.tsv > tmp.q && mv tmp.q config/queue_pct.tsv
+  git add config/queue_pct.tsv; git commit -qm "test: parked row at 50%"; }
+second_row() { fresh_row; printf '%s\t0\t2026-01-01\t50.0\t50.0\tno-gain\n' "$PROW" >> config/parked_attempts.tsv
+  git add config/parked_attempts.tsv; git commit -qm "test: earlier no-gain attempt"; }
+PSETUP=low_row run_parked parkedlow 1 "none" 0
+[ "$(q_status "$PROW")" = parked ] && ok "50% with no gain on a first attempt: stays parked (no <80% deferral)" || bad "status $(q_status "$PROW"), expected parked"
+PSETUP=second_row run_parked parkeddefer 1 "none" 0
+[ "$(q_status "$PROW")" = deferred ] && ok "no gain on a second attempt: deferred" || bad "status $(q_status "$PROW"), expected deferred"
 python3 -I scripts/progress.py --ro | grep -q ", $((ndef0 + 1)) deferred" && ok "make status counts it ($((ndef0 + 1)) deferred)" || bad "progress line: $(python3 -I scripts/progress.py --ro | sed -n 3p)"
 python3 -I scripts/fn.py revive "$PROW" >/dev/null && [ "$(q_status "$PROW")" = parked ] && ok "revive -> parked" || bad "revive failed"
 run_parked parkedcut 1 "startlimit" 7

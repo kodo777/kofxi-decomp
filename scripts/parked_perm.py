@@ -1,5 +1,6 @@
 """Next parked row for the parked-permuter tier of scripts/permute_all.sh (run when build/permuter_queue.tsv is empty).
-Candidates: parked rows that are register-only by scripts/diffkind.py, then the rows listed in config/parked_perm.tsv (group F, loop / register
+Candidates: parked rows that are register-only by scripts/diffkind.py, then rows at >= 95% with at most 4 non-register words at the same
+length (batch.sh perm_ok; env PERM_MIN, PERM_NONREG_MAX), then the rows listed in config/parked_perm.tsv (group F, loop / register
 allocation), each group by best % (config/queue_pct.tsv) descending. Skipped: rows already run in this tier (build/permuter/parked_tried.tsv),
 rows without a nonmatching/ attempt, rows whose build/permuter/FUN_x has a score-0 output not yet ported (permute_setup would delete it).
 Prints `FUN_x UNIT [SEED.c]` for the first candidate (SEED = the best earlier permuter output, copied to build/permuter_seeds/), or nothing.
@@ -19,14 +20,16 @@ tried = set()
 if os.path.exists('build/permuter/parked_tried.tsv'):
     tried = {int(l.split('\t')[0], 16) for l in open('build/permuter/parked_tried.tsv') if l.strip()}
 LIST = '--list' in sys.argv
-reg, loop = [], []
+reg, near, loop = [], [], []
+PMIN = float(os.environ.get('PERM_MIN', 95)); NRMAX = int(os.environ.get('PERM_NONREG_MAX', 4))
 for a, size in rows:
     name = 'FUN_%08x' % a; unit = fn('unitof', hex(a)); d = 'build/permuter/' + name
     if a in tried or not os.path.exists('nonmatching/%s.c' % unit) or glob.glob(d + '/output-0-*/source.c'): continue
     k = subprocess.run([PY, '-I', 'scripts/diffkind.py', unit, hex(a), str(size)], capture_output=True, text=True).stdout.strip()
     if k.startswith('register'): reg.append((pct.get(a, 0), a, name, unit, k))
+    elif (m := re.match(r'structural (\d+) non-register', k)) and int(m.group(1)) <= NRMAX and pct.get(a, 0) >= PMIN: near.append((pct.get(a, 0), a, name, unit, k))
     elif a in listed and k != 'error': loop.append((pct.get(a, 0), a, name, unit, k))
-for p, a, name, unit, k in sorted(reg, reverse=True) + sorted(loop, reverse=True):
+for p, a, name, unit, k in sorted(reg, reverse=True) + sorted(near, reverse=True) + sorted(loop, reverse=True):
     if LIST: print('0x%x\t%s\t%.1f%%\t%s' % (a, unit, p, k)); continue
     outs = sorted(glob.glob('build/permuter/%s/output-*/source.c' % name), key=lambda s: int(re.search(r'output-(\d+)-', s).group(1)))
     seed = ''
