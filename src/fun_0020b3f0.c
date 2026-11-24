@@ -1,5 +1,8 @@
-/* NON-MATCHING best attempt: best 97.8%: flag as ternary 'f = g_9cb280 ? 1 : 0' (basic-block split) makes CW reload g_1c0a480 before the 0x30 block and fixed the s-reg count/prologue (86.7 -> 97.8%); 0x8000 split as +32767+1 is just CW's immediate limit ('+ 32768'). Only diff left: in the flag branch target keeps 'addiu +0x7100' then 'addiu -0x8000' separate, ours folds to -0xf00 (both y blocks); tried int t = a1*16+28928 inside the branch (folded). Next: stop the fold (y computed before the if gives beqz instead of beqzl; try y as short/unsigned temp, or a macro/inline helper taking the sum) */
 #include "symbols.h"
+
+/* opt_foldconstants off around the function (found by scripts/optsweep.py --parked, 2026-11-25): without it the function is 2 words shorter */
+#pragma push
+#pragma opt_foldconstants off
 
 #define P ((char *)g_1c0a480)
 #define Q64(o) (*(long long *)(P + (o)))
@@ -72,3 +75,4 @@ void FUN_0020b3f0(int a0, int a1, int a2, int a3, int c0, int c1, int c2, int c3
     P += 16;
     g_1c0a068 += 1;
 }
+#pragma pop
