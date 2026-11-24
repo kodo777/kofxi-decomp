@@ -144,11 +144,11 @@ The layout is unchanged for 16-aligned starts (make verify MATCH before any unit
 ## Parked tier and the deferred status (2026-11-16)
 - `batch.sh --tier parked N`; overnight.sh falls through to it in a round once `fn.py peek` (todo, then retry) returns none, with what is left of N.
 - Order: `fn.py peek --tier parked` = parked rows by best % descending (then smaller first), skipping rows already attempted in the current phase (`config/parked_phase.txt`, attempts in `config/parked_attempts.tsv`: addr, phase, date, before, after, result) and register-only rows (docs/PARKED.tsv) the parked permuter has not run yet.
-- Each item: one Opus attempt (OPUS_LIMIT), prompt = the usual /match-function line plus `fn.py brief ADDR` (group cause and techniques from docs/PARKED-GROUPS.md, group from config/parked_groups.tsv over docs/PARKED.tsv, and the row's queue note). Outcome: matched; >= PERM_MIN % register-only -> permuter queue (row parked); below DEFER_MIN (80) % -> `deferred`; no gain with an earlier Opus attempt on record (docs/MODELS.tsv or a no-gain parked attempt) -> `deferred`; otherwise parked again (`gain`/`no-gain`). Each outcome is committed (`queue: parked tier ADDR: ...`).
+- Each item: one Opus attempt (OPUS_LIMIT), prompt = the usual /match-function line plus `fn.py brief ADDR` (group cause and techniques from docs/PARKED-GROUPS.md, group from config/parked_groups.tsv over docs/PARKED.tsv, and the row's queue note). Outcome: matched; `perm_ok` (>= PERM_MIN % and register-only, or at most PERM_NONREG_MAX = 4 non-register words at the same length) -> permuter queue (row parked); no attempt recorded at all -> `deferred`; no gain with an earlier Opus attempt on record (docs/MODELS.tsv or a no-gain parked attempt) -> `deferred`; otherwise parked again (`gain`/`no-gain`). A low % alone no longer defers (dropped 2026-11-25: rows below 80% matched 29% in phase 1, more than the 80-90% bands). Each outcome is committed (`queue: parked tier ADDR: ...`).
 - A cut-off attempt (usage limit, timeout, signal) is not counted: batch.sh saves the row's queue line (`fn.py inflight save`), and pre-flight restores it (`inflight restore`) before requeueing interrupted rows, so the row stays parked instead of going to todo.
 - New phase (every parked row gets one more attempt): `python3 -I scripts/fn.py parked-phase new`.
 - `deferred`: out of every tier, counted by `make status`; `fn.py defer ADDR "why"`, `fn.py deferred` lists them, `fn.py revive ADDR` -> parked, `fn.py retry ADDR` -> retry tier. Group B rows below 80% were deferred on 2026-11-16 after the inline-asm test (docs/PARKED-GROUPS.md B).
-- test-batch.sh scenarios: parked, parkeddefer (DEFER_MIN), parkedcut (stub `startlimit`: restored, not counted), overnight parked fall-through.
+- test-batch.sh scenarios: permok (the routing rule, 8 cases), parked, parkedlow (50% with no gain on a first attempt stays parked), parkeddefer (no gain on a second attempt -> deferred), parkedcut (stub `startlimit`: restored, not counted), overnight parked fall-through.
 
 
 ## Skip is human-only; per-item budget scales with size (2026-11-17)
@@ -179,3 +179,11 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 3. Check it: `( set -a; . ~/.config/kofxi/claude.env; claude auth status --text )`.
 4. `make nightly-start` passes the file to the unit as `EnvironmentFile=` (the token is never on a command line or in the repo) and checks the
    sign-in with it first. Another path: `KOFXI_CLAUDE_ENV=/path scripts/nightly.sh start`. Delete the file to go back to the interactive login.
+
+## Pragma sweep (scripts/optsweep.py --verify / --parked)
+- CodeWarrior ignores an unknown `#pragma` silently (a made-up name gives a byte-identical object), so a pragma only counts once it changes code.
+  `python3 -I scripts/optsweep.py --verify N` compiles N matched src/ units (spread by size) with -O4,p plus every boolean pragma name found in
+  mwccps2.exe, each `on` and `off`, and writes build/optsweep/pragma_effect.tsv (units changed per setting).
+- `python3 -I scripts/optsweep.py --parked` then compiles every parked/deferred row's nonmatching/ attempt with each effective single setting and
+  writes build/optsweep/parked_sweep.tsv (base and best differing words, every improving variant), printing the improved rows by pragma and by
+  address run (neighbours sharing a pragma suggest a file boundary). Scratch only under build/optsweep/; CPU only, no Claude calls.

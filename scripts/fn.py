@@ -281,7 +281,7 @@ elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, 
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     setrow(a, 'blocked', sys.argv[3] + (' | was %s: %s' % (c[8], c[9]) if c[9] and c[8] != 'blocked' and '--keep-note' in sys.argv else ''))
-elif cmd == 'retry':    # retry ADDR : failed/blocked/parked row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if >= 95% register-only, then park
+elif cmd == 'retry':    # retry ADDR : failed/blocked/parked row -> `retry`: picked after every `todo`, Opus first (batch.sh), permuter if batch.sh perm_ok (>= 95%, register-only or <= 4 non-register words), then park
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] not in ('failed', 'blocked', 'parked', 'deferred', 'skip'): sys.exit('0x%X is not a failed, blocked, parked, deferred or skip row' % a)
     setrow(a, 'retry', 'retry (Opus first): ' + c[9]); print('retry 0x%X' % a)
