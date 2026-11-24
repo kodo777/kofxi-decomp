@@ -112,6 +112,12 @@ open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY2
   git commit -qam "test: 4 parked rows -> todo (the queue has fewer than 4 todo rows)"; WTHEAD=$(git rev-parse HEAD); echo "queue had < 4 todo rows: 4 lowest-% parked rows made todo (test commit)"
 fi
+# the parked scenarios need a parked row left in the current phase: once a phase is complete in the real queue, start the next one (test commit)
+if [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ]; then
+  python3 -I scripts/fn.py parked-phase new >/dev/null; git add config/parked_phase.txt; git commit -qm "test: new parked phase (the current one is complete)"
+  WTHEAD=$(git rev-parse HEAD); echo "parked phase complete: started phase $(python3 -I scripts/fn.py parked-phase) (test commit)"
+fi
+PPHASE=$(python3 -I scripts/fn.py parked-phase)
 
 # ---- stub claude ----
 mkdir -p "$BASE/bin"; cat > "$BASE/bin/claude" <<'EOF'
@@ -285,7 +291,7 @@ run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh
 }
 run_parked parked 1 "none" 0
 grep -q "This is a parked row" "$BASE/args" 2>/dev/null && grep -q "Queue note:" "$BASE/args" && ok "prompt carries the parked brief" || bad "no parked brief in the prompt"
-grep -q "^$PROW	1	" config/parked_attempts.tsv 2>/dev/null && ok "attempt recorded for phase 1" || bad "no parked_attempts.tsv line for $PROW"
+grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && ok "attempt recorded for phase $PPHASE" || bad "no parked_attempts.tsv line for $PROW"
 ppct=$(git show "$WTHEAD:config/queue_pct.tsv" | awk -v a="$PROW" '$1 == a {print $2}'); plim=3; awk -v p="${ppct:-0}" 'BEGIN{exit !(p+0 >= 95)}' && plim=6
 grep -q "(attempt limit $plim)" "$BASE/args" && ok "parked row at ${ppct:-none}%: attempt limit $plim" || bad "parked row at ${ppct:-none}%: no '(attempt limit $plim)' in the prompt: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
 st=$(q_status "$PROW"); case "$st" in parked|deferred) ok "row is $st after the attempt";; *) bad "row status $st";; esac
@@ -312,7 +318,7 @@ run_parked parkedcut 1 "startlimit" 7
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-off row" || bad "no 'restored parked row' line"
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
-grep -q "^$PROW	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
+grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
 
 # parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
@@ -352,7 +358,7 @@ echo "$out" | grep -q "after $DA: committed the verified match $DU" && ok "batch
 [ "$(q_status "$DA")" = matched ] && ok "row matched" || bad "row status $(q_status "$DA")"
 git log -1 --format=%B | grep -q "Committed by batch.sh" && git cat-file -e "HEAD:src/$DU.c" && ok "match commit has src/$DU.c" || bad "no match commit with src/$DU.c"
 git cat-file -e "HEAD:nonmatching/$DU.c" 2>/dev/null && bad "stale nonmatching/$DU.c still in HEAD" || ok "stale attempt removed in the match commit"
-grep -q "^$DA	1	.*	100	matched" config/parked_attempts.tsv && ok "parked-tier attempt recorded as matched" || bad "no matched parked_attempts line for $DA"
+grep -q "^$DA	$PPHASE	.*	100	matched" config/parked_attempts.tsv && ok "parked-tier attempt recorded as matched" || bad "no matched parked_attempts line for $DA"
 [ ! -f build/parked_inflight.txt ] && ok "in-flight marker cleared" || bad "build/parked_inflight.txt left"
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
