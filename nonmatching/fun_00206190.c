@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 76.6%: size now matches (296 bytes) with inline clamp5(signed char c, int d){int v=c+d; return v<0?0:v>=32?31:v;} - the nested ternary gives the target's extra 'b' after each clamp (69.6->76.6). Remaining: scheduling/regs: ours extracts b (andi 0x1f) first, target r,g first then b; target slti into at, ours into t2; loop counter/pointer increments placed later. Extraction inside the call args was worse (70.1%). Next: declaration order of r/g/b, s++/d++ placement, int c instead of unsigned short */
+/* NON-MATCHING best attempt: best 87.9%: optsweep pragma (#pragma push / opt_dead_assignments off / pop) around the function took 76.6% -> 87.9%, same 296 bytes. Remaining: target sign-extends r before g after extraction and sign-extends b after the 'addu r+dr', ours sign-extends g first and b right after its andi; target puts the clamp compare in at (slti at,t2,32) with the clamped value in t2, ours slti into a6 with the value in a7; target i++ comes before the final writes and s++ before 'sll 10', ours both later. Tried: do-while with i++ before the writes (no change, 87.9%); if/return clamp in the inline (74.0%, 332 bytes, worse). Next: clamp on an int temp without the inline, declaration order of r/g/b, s++ folded into c=*s++ */
 /* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
 #define FUN_00206190 FUN_00206190_symbols_h
 #include "symbols.h"
@@ -11,12 +11,15 @@ static inline signed char clamp5(signed char c, int d)
 }
 
 /* FUN_00206190 0x206190, 304 bytes */
+#pragma push
+#pragma opt_dead_assignments off
 void FUN_00206190(unsigned short *src, unsigned short *dst, int dr, int dg, int db)
 {
     int i;
     unsigned short *s = src + 1;
     unsigned short *d = dst + 1;
-    for (i = 1; i < 16; i++) {
+    i = 1;
+    do {
         unsigned short c = *s;
         signed char r = (c & 0x7c00) >> 10;
         signed char g = (c & 0x3e0) >> 5;
@@ -24,10 +27,12 @@ void FUN_00206190(unsigned short *src, unsigned short *dst, int dr, int dg, int 
         r = clamp5(r, dr);
         g = clamp5(g, dg);
         b = clamp5(b, db);
+        i++;
         s++;
         *d = r << 10;
         *d |= (g << 5) & 0xffff;
         *d |= b;
         d++;
-    }
+    } while (i < 16);
 }
+#pragma pop
