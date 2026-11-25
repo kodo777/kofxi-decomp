@@ -2504,7 +2504,7 @@ segments:
       - [0x231860, c, fun_00331760]   # game
       - [0x231BE0, c, fun_00331ae0]   # game
       - [0x231DA0, c, fun_00331ca0]   # game
-      - [0x2322E0, asm, game_3321e0]   # game
+      - [0x2322E0, c, fun_003321e0]   # game
       - [0x232900, c, fun_00332800]   # game
       - [0x232A80, c, fun_00332980]   # game
       - [0x233020, c, fun_00332f20]   # game
@@ -3072,7 +3072,8 @@ segments:
       - [0x304748, rodatabin, rodata27]
       - [0x3047C0, .rodata, fun_00331460]
       - [0x304800, .rodata, fun_00331ca0]
-      - [0x304860, rodatabin, rodata28]
+      - [0x304860, .rodata, fun_003321e0]
+      - [0x3048AC, rodatabin, rodata28]
       - [0x3048B0, .rodata, fun_00332980]
       - [0x3048DC, rodatabin, rodata29]
       - [0x3048E0, .rodata, fun_00332f20]
