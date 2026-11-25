@@ -1,6 +1,8 @@
-/* NON-MATCHING best attempt: best 96.6%: for (i = 0, s = g_sides; ...) fixed prologue order (91.2 -> 96.6). Left: stack slots of i/s swapped (target i@0xb0 s@0xa0), r&8 in a1 not a0, actor in a0 not v1 (target coalesces pp[30] and actor in v1, temps s4-s6). Tried also: sibling form if(pp[30]) a=pp[30][4] (91.1), no lo/hi/cur locals with non-volatile g_cam (same code). Next: decl order of i vs s, do-while loops, s++ in for-increment */
-/* NON-MATCHING best attempt: best 96.6%: `for (i = 0, s = g_sides; ...)` fixed the prologue order (91.2 -> 96.6). Left: stack slots of i/s swapped (target i@0xb0, s@0xa0),
- * r&8 in a1 not a0, actor ptr in a0 not v1 (target coalesces pp[30] and actor in v1, temps in s4-s6). No-locals/non-volatile g_cam form gives the same code. */
+/* NON-MATCHING best attempt: best 96.7%: pragma opt_dead_assignments off + unsigned char r fixed r&8 reg (a0); int i declared before Side *s fixed stack slots i@0xb0 s@0xa0. Left: actor ptr in a1 not v1 (target coalesces pp[30] and actor in v1; temps then go to s4-s6 and all lui bases shift one reg). Tried: if((a=pp[30])!=0) (same), if(pp[30]) a=pp[30][4] (96.5), +opt_propagation off (83.7). Next: other pragmas (opt_common_subs off, no_branch_likely on) on top, actor as a struct pointer, a declared in inner block, permuter (register-only diff) */
+/* NON-MATCHING best attempt: best 96.7%: `for (i = 0, s = g_sides; ...)` fixed the prologue order (91.2 -> 96.6);
+ * pragma opt_dead_assignments off + `unsigned char r` put r&8 in a0; declaring i before s fixed the stack slots (96.7).
+ * Left: actor ptr in a1 not v1 (target coalesces pp[30] and actor in v1, so temps go to s4-s6 and lui bases shift by one register).
+ * No help: if ((a = pp[30]) != 0) (same), if (pp[30]) a = pp[30][4] (96.5), opt_propagation off (83.7). */
 #include "symbols.h"
 #include "camera.h"
 #include "stage.h"
@@ -8,6 +10,8 @@
 extern unsigned char FUN_0031f480(void);
 
 /* FUN_00161680 0x161680, 608 bytes */
+#pragma push
+#pragma opt_dead_assignments off
 void FUN_00161680(void)
 {
     unsigned char *a;
@@ -16,9 +20,9 @@ void FUN_00161680(void)
     unsigned int y;
     int r;
     int **pp;
-    Side *s;
-    int j;
     int i;
+    int j;
+    Side *s;
 
     f = 0;
     x = 0;
@@ -62,3 +66,4 @@ void FUN_00161680(void)
     if (!(f & 1)) g_9b4528 = 0;
     if (!(f & 2)) g_9b452c = 0;
 }
+#pragma pop
