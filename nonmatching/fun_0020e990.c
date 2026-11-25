@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.2%: int locals for idx/a2 (lhu straight into a2, no andi) + (u16)idx casts at uses + px = ox + (p[2]+x) gained 77.4->85.2; remaining: CW still CSEs (u16)idx into one andi at the join (target keeps raw lhu in s0, andi at compare and in each branch); idx&0xffff vs cast mix adds an s-reg, static inline ent(base,u16 i) helper same 85.2%; also ba90 branch loads p[5] before the idx*12 chain in target */
+/* NON-MATCHING best attempt: best 98.8%: pragma opt_dead_assignments off + unsigned short idx (was int) + idx=p[0] before a2=p[8] in flag==0 branch, static inline ent(base,u16 i) helper kept (inlining it by hand drops to 85.3%): 85.2->98.8, same length; remaining: b7d0 branch does andi idx before andi w (target: andi a2,w first), ba90 branch ent temp lands in a4/v1 instead of v1/v0 with p[5] lhu into v0 not t0 (arg-order/scheduling); try w as unsigned short local, ent args order, or passing p[5] via a temp */
 #include "symbols.h"
 
 extern void FUN_0020a510(unsigned int mode, int a1, int a2, int *o1, int *o2, int *o3);
@@ -11,14 +11,16 @@ static inline unsigned short *ent(char *base, unsigned short i)
 }
 
 /* FUN_0020e990 0x20E990, 272 bytes */
+#pragma push
+#pragma opt_dead_assignments off
 void FUN_0020e990(char *base, unsigned short *p, int flag, int x, int y)
 {
     int n, ox, oy;
-    int idx;
+    unsigned short idx;
     int a2;
     if (flag == 0) {
-        a2 = p[8];
         idx = p[0];
+        a2 = p[8];
     } else {
         idx = p[1];
         a2 = p[9];
@@ -37,3 +39,4 @@ void FUN_0020e990(char *base, unsigned short *p, int flag, int x, int y)
         }
     }
 }
+#pragma pop
