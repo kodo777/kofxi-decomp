@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.7%: P struct for task (id,st,t4,v8) + 2D macro views C/A/B and no tid local fixed the frame (0x100, s0-s4 now right; was 0x110); separate case 0x32 before 0x40 fixed dispatch order; case 1: 'if (q[3] != 0) st=0x30 else 0x10' fixes beqzl, int m + (unsigned char)m index gives target andi. TODO: apply the same flip/int-m to cases 0x11/0x21; remaining diffs are scheduling/regs in case bodies (target computes c-base tid*36+sp before b05 load, m*4 first in fl branch) and 0x40 loop regs */
+/* NON-MATCHING best attempt: best 89.1% (1976 vs 1968 bytes): with #pragma opt_propagation off (optsweep hint) the saved attempt is same length 86.8%; (unsigned char)m + 'q[3] != 0 -> 0x30 first' in 0x11/0x21 -> 88.2% but +2 words; 0x40 loop as 'if (b05 > 0) { i=0; j=0; do {... C(..,j) ...; j++;} while (++i < b05); }' -> 89.1%, now blez matches. Remaining: loop init still 'nop; daddu v0,0; daddu s2,0; sll s1,v0,2' vs target 'daddu s2,0 (delay); daddu s1,0' (s1 = byte-offset IV: try a pointer/int* into the C row or j += 4 byte offset); case bodies schedule fl (lb) before v (lw 0x8c) while target loads fl after v and computes c-base tid*72*8 before the 'li a1,1' */
 #include "symbols.h"
 
 typedef struct { int pad[4]; signed char *q; } E10;
@@ -17,6 +17,8 @@ typedef struct { unsigned char id; signed char st; short pad; int t4; int v8; } 
 #define B(n, m) (((int (*)[3])&b)[n][m])
 
 /* FUN_00139d50 0x139D50, 1968 bytes */
+#pragma push
+#pragma opt_propagation off
 void FUN_00139d50(int *arg0)
 {
     TC c = *(TC *)g_35dbc0;
@@ -24,7 +26,7 @@ void FUN_00139d50(int *arg0)
     TB b = *(TB *)g_35dc30;
     P *p = (P *)arg0[4];
     signed char *q;
-    int i, v;
+    int i, j, v;
     int m;
     signed char fl;
 
@@ -62,11 +64,11 @@ void FUN_00139d50(int *arg0)
             FUN_00323890(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, m), 1), 1, 0);
-            if (q[3] == 0)
-                p->st = 0x20;
-            else
+                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 1), 1, 0);
+            if (q[3] != 0)
                 p->st = 0x30;
+            else
+                p->st = 0x20;
         }
         break;
     case 0x20:
@@ -81,7 +83,7 @@ void FUN_00139d50(int *arg0)
             FUN_00323890(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, m), 2), 1, 0);
+                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 2), 1, 0);
             p->st = 0x30;
         }
         break;
@@ -98,8 +100,14 @@ void FUN_00139d50(int *arg0)
         v = A(p->id, g_sides[p->id].b05 - 1);
         FUN_00323890(v, 1, 0);
         p->v8 = v;
-        for (i = 0; i < g_sides[p->id].b05; i++)
-            FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), i), 1, 0);
+        if (g_sides[p->id].b05 > 0) {
+            i = 0;
+            j = 0;
+            do {
+                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), j), 1, 0);
+                j++;
+            } while (++i < g_sides[p->id].b05);
+        }
         p->st++;
     case 0x41:
         if (FUN_00323b40(p->v8, 0))
@@ -109,3 +117,4 @@ void FUN_00139d50(int *arg0)
         break;
     }
 }
+#pragma pop
