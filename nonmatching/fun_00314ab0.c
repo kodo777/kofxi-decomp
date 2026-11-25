@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.4%: register allocation of x0/y0/w/h/x1/y1 now matches fully: CW colours int locals in order of first assignment (high reg first), so order statements x0,y0,w=o->w,h=o->h,x1,y1 (declaration order had no effect; ushort w/h gave 91.4%). Left: xw<0 check is bltz instead of bgezl+b (needs other source shape for 2nd bound test); g_1da29e0/e/sp block scheduled differently (ours loads g_1da29e0 early, e addu lands in bc1t delay slot so no bc1tl); sprite block slti uses a2/v1 not at and bnel/beq vs bne/beql around the s1c==1024 test */
+/* NON-MATCHING best attempt: best 93.8%: bounds test split into two chains 'if (x0 > 640 || xw < 0) return; if (y0 > 480 || yh < 0) return;' gives the target bgezl/b + bgez/b shape and equal length (92.4 -> 93.8; one nested if gave 91.0). t0-t3 vs a4-a7 lines are the same regs $8-$11 (ABI names). Left: g_1da29e0/e/sp block scheduling (ours loads g_1da29e0 before idx/sp, target after; bc1t vs bc1tl), sprite block slti a2/v1 vs at and bnel/beq vs bne/beql at s1c==1024. Tried: optsweep pragma opt_common_subs off = 86.4% (worse here); computing sp before e = 88.5% (with nested s1c==1024 if, unseparated). */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -36,7 +36,8 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
     y1 = y0 + (int)o->f48;
     xw = x0 + w;
     yh = y0 + h;
-    if (x0 > 640 || xw < 0 || y0 > 480 || yh < 0) return;
+    if (x0 > 640 || xw < 0) return;
+    if (y0 > 480 || yh < 0) return;
     if (g_1da29e0 >= 400) ((Unal *)0)->v = 1;
     e = (EntA *)&g_1da4df0[0] + g_1da29e0;
     sp = *(Spr **)(*(char **)t + o->idx * 12 + 8);
