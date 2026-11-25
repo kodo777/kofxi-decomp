@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.4%: retry3 - 'a > 1' instead of 'a >= 2' fixed slti at (MATCHING-TIPS 243). Remaining: 3 dead branch-likely copies (li 2 / li 14 / dsll32 t0 after b end) and slti v1 vs at for the n clamp. 'n > 4' (own short n or reused a) gives slti at but moves n to v1 (95.0%); 'n >= 5' keeps n in a0 but slti v1. do{}while(0) around the gameMode block: no change (CW drops it). 'practice==0 && b!=x' return then 'practice==2' return: 95.0%, no threading. Untried: switch(g_gameMode)/switch(g_practice.o0) with returns, goto into shared tail, n clamp as ternary or declared at top */
+/* NON-MATCHING best attempt: best 97.4%: parked phase 2 (6 attempts) - dead copies still missing. Tried: switch(g_practice.o0){case 0:..break;case 2:return;} + switch(g_gameMode){case 14..;default..} = 88.3% (compare chain changes); for(;;){...break;} wrapper = 97.4% unchanged; full goto/label form = 97.4% identical (CW normalises); #pragma opt_repositioncode on = 70.1% but length becomes 480 (the 3 dead copies appear) with the gameMode==8 block and practice==0 test moved to the end; inverting the outer/inner if order under that pragma gives identical code (source order ignored). Next: opt_repositioncode on combined with a form that keeps the 8 block inline (e.g. 8-part as fallthrough with goto, or no_branch_likely off/on mix), slti at for n clamp still open */
 #include "symbols.h"
 
 typedef struct {
@@ -22,7 +22,6 @@ void FUN_001a3240(int a0, int b)
 
     if (a < 0) return;
     if ((g_sceneId & 0xFF00) == 0x100) return;
-    do {
     if (g_gameMode == 8) {
         if (g_practice.o0 == 0) {
             if ((signed char)b != g_9e9748) return;
@@ -41,7 +40,6 @@ void FUN_001a3240(int a0, int b)
             b = (signed char)g_9e9480;
         }
     }
-    } while (0);
     p = &g_9be8c0[(signed char)b];
     if (g_9cb258[(signed char)b * 9] != 0 && a > 1) {
         short n = a / 4;
