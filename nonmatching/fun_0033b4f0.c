@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.5%: left: r/p s1/s0 reg swap (r=s1,p=s0 in target; declaring p first puts r in s4, worse), side*0x170 temp s0 vs ours s1, t0/t1 vs a4/a5 in /60 divide, record-tail 'sb st=0' scheduled before 'lhu idx' (target after), playback case-3 tail 4 bytes (extra b+sb vs target fallthrough to sb zero), li v1,8 vs a3 reuse. Fixes that helped: int in + int return (raw beqz s2), volatile g_1dde8e0 (sw/lb), drop g_9bd590 from playback case-3 cond, switch(r->st){case 0: break; case 1..2 return} then playback code after it, inner switch(p->st){case 0: break; case 3}, int v with (unsigned short) casts, in=(unsigned short)(...|...) (89.9->96.5%) */
+/* NON-MATCHING best attempt: best 98.6%: same length (1308), only reg alloc left: r/p s0/s1 swap (target r=s1,p=s0; r assigned first -> r=s0; p assigned first -> p=s0 but r=s4, 96.0%; decl order and p=(Play*)&g+side make no difference), t0/t1 vs a4/a5 in /60 divide, li v1,8 vs a3 reuse in playback case 3. Fixes that helped this round: DROP the optsweep pragma (opt_dead_code off gave 98.8% but 4 bytes longer, reloads r->st/g_gameMode); playback case 3 as if (in!=0 && (mode!=8 || o0!=0 || o2!=7 || side!=(g^1))) { st=0 } else {...} (fixes else-block placement); g_1dde8c8=p->idx before p->st=0 in record tail (96.5 -> 98.6%). Permuter candidate. */
 #include "symbols.h"
 
 typedef struct Rec33b4f0 {
@@ -27,14 +27,16 @@ extern char s_404e30[];
 /* FUN_0033b4f0 0x33B4F0, 1312 bytes */
 int FUN_0033b4f0(int side, int in)
 {
-    Rec33b4f0 *r = (Rec33b4f0 *)(&g_9e8b10 + side * 0x4B4);
-    Play33b4f0 *p = (Play33b4f0 *)(&g_9e8af0 + side * 12);
+    Play33b4f0 *p;
+    Rec33b4f0 *r;
     int *m;
     int flag;
     int v;
     int t;
     int u;
 
+    r = (Rec33b4f0 *)(&g_9e8b10 + side * 0x4B4);
+    p = (Play33b4f0 *)&g_9e8af0 + side;
     if (side >= 2) {
         return in;
     }
@@ -99,8 +101,8 @@ int FUN_0033b4f0(int side, int in)
                     g_1dde8c8 = p->idx;
                     if (p->p8[1] < g_1dde8c8) {
                         p->idx = p->p8[1];
-                        p->st = 0;
                         g_1dde8c8 = p->idx;
+                        p->st = 0;
                         p->idx = 0;
                     }
                 }
@@ -116,7 +118,9 @@ int FUN_0033b4f0(int side, int in)
             }
             break;
         case 3:
-            if (in == 0 || (g_gameMode == 8 && g_practice.o0 == 0 && g_practice.o2 == 7 && side == (g_9e9748 ^ 1))) {
+            if (in != 0 && (g_gameMode != 8 || g_practice.o0 != 0 || g_practice.o2 != 7 || side != (g_9e9748 ^ 1))) {
+                p->st = 0;
+            } else {
                 if (g_gameMode == 8) {
                     FUN_00302ae0(s_3d2778, side * 0x170 + 0x20, 16, 8);
                 }
@@ -130,8 +134,6 @@ int FUN_0033b4f0(int side, int in)
                 if (p->p4[0] < p->idx) {
                     p->st = 0;
                 }
-            } else {
-                p->st = 0;
             }
             break;
         }
