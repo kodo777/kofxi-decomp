@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 97.6%: range chain fixed by writing n <= 127 etc. (slti at, 87.1->97.6%); tail fixed with positive-first ifs (f494&0x400 then-block, w208=0 after if(&8) call, if(f494&0x200){...return 1} return 0); remaining: loop1 target materializes !(r!=0) via sltu/xori + bnezl (ours beqzl), and head: target bnezl s2 with lw 0xdc in delay slot and sw out=0 scheduled after andi (try if(t!=0){...} wrapping, out=0 after side, r=!FUN() temp); switch with case lists gives linear beq chain (wrong) */
 #include "symbols.h"
 
 typedef struct TA {
@@ -44,13 +43,13 @@ int FUN_0013be80(TA *a)
         return 1;
     }
     i = 0;
-    out = 0;
     side = (t->id & 0xc) >> 2;
+    out = 0;
     sp = &g_sides[side];
     q = (int *)sp;
     p = q;
     do {
-        if (FUN_0013c1e0(1, a, p[0xa8 / 4], &out) != 0) {
+        if (!(FUN_0013c1e0(1, a, p[0xa8 / 4], &out) != 0) == 0) {
             return 1;
         }
         i++;
