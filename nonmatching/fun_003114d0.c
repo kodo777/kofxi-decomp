@@ -1,19 +1,17 @@
-/* NON-MATCHING best attempt: best 95.0%: tie-break as static inline tieBreak(win) (94.2->95.0): li 2 now in b delay slot and the 3rd copy matches; copies 1/2 still branch to an inline-exit 'b end' instead of the epilogue (try a return-free form or making the cnt branches tail into it). Ternaries (!= ? : / == ? :) no gain or worse. Side lookups unchanged: static inline sideHp(s) member form still shares one lui for b28 of sides 1/0 (target one lui per byte, both lbu before the bases) */
+/* NON-MATCHING best attempt: best 95.6%: pragma opt_rebuildconditionals off (94.0) + ternary returns 'return pos[1]>pos[0]?1:2' / 'return y>x?1:2' for sections A/B (95.0, tails now li2/li1/b epi+4) + tie-break as a do{}while(0) macro with 'if (win[0]==win[1]) return 2; return win[0]!=0;' (95.6, same length, all 3 tie copies and every branch match). Only diff left: the side-HP lookups in sections B (opt3==0,playStyle!=0) and C: target loads both b28 bytes (side1 then side0, separate lui each) before the bases, then side0 addr/lh first, sll v1,a1 (new reg) for side1; ours builds side1 byte+base+addu first, sll a1,a1 in place. Byte temps (unsigned char o0/o1) and x/y source order: identical output; 'y < x' operand swap: worse (95.5). Untried: int byte temps used twice, pointer temps short *p0/p1, short-array view indexed b28*16, register keyword */
 #include "symbols.h"
 
 extern short g_9bd9b8;
 extern unsigned char g_9bdaa0;
 
-static inline int tieBreak(unsigned char *win)
-{
-    if (g_9bd9b8 == 0) {
-        if (win[0] == win[1]) return 2;
-        return win[0] != 0;
-    }
-    if (g_9bd9b8 > 0) return 0;
-    return g_9bd9b8 < 0 ? 1 : 2;
-}
-#define TIE() return tieBreak(win)
+#define TIE() do { \
+    if (g_9bd9b8 == 0) { \
+        if (win[0] == win[1]) return 2; \
+        return win[0] != 0; \
+    } \
+    if (g_9bd9b8 > 0) return 0; \
+    return g_9bd9b8 < 0 ? 1 : 2; \
+} while (0)
 
 static inline short sideHp(int s)
 {
@@ -21,6 +19,8 @@ static inline short sideHp(int s)
 }
 
 /* FUN_003114d0 0x3114D0, 1392 bytes */
+#pragma push
+#pragma opt_rebuildconditionals off
 int FUN_003114d0(void)
 {
     short pos[4];
@@ -54,14 +54,14 @@ int FUN_003114d0(void)
                 if (pos[1] > 0) return 1;
             }
             if (pos[0] > pos[1]) return 0;
-            if (pos[1] > pos[0]) return 1;
-            return 2;
+            return pos[1] > pos[0] ? 1 : 2;
         } else {
-            short y = sideHp(1);
-            short x = sideHp(0);
+            unsigned char o1 = g_sides[1].b28;
+            unsigned char o0 = g_sides[0].b28;
+            short x = g_sides[0].member[o0].s08;
+            short y = g_sides[1].member[o1].s08;
             if (x > y) return 0;
-            if (y > x) return 1;
-            return 2;
+            return y > x ? 1 : 2;
         }
     }
     if (g_settings.playStyle != 0) {
@@ -112,3 +112,4 @@ int FUN_003114d0(void)
         TIE();
     }
 }
+#pragma pop
