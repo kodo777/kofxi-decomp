@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 65.9%: CW copy-propagates s=base+((p[0]<<6)/2) to its use after the calls (p[0] kept in s0); target computes s into s0 before the calls. Also tried (all byte-identical output, 65.9%): static inline draw(x,y,w,h,img) helper for the 4-call sequence, static inline img(base,ushort) returning the pointer, comma expression f((g(),h(),buf), s). Untried: base as a struct/array pointer type, volatile/stack s, different p element type */
+/* NON-MATCHING best attempt: best 84.3%: #pragma opt_common_subs off around the function (65.9 -> 84.3%, same length) fixes the copy-propagated s; s now computed into s0 before the calls like target. Remaining: with CSE off ours reloads p[0] (lhu) in the first branch and at the loop body top, target reuses the lhu v1 from the test (andi v0,v1); this shifts addiu s2,8 and the a0/a1 arg setup order. Tried: explicit local i=p[0] / while((i=p[0])!=0) with CSE off -> copy-propagation of s comes back (worse); opt_propagation off instead (CSE on) -> 77.5%, extra saved reg s3, 548 bytes. Untried: CSE off + local only in loop or only in first branch, opt_common_subs off combined with opt_propagation off, register keyword on the local */
 #include "symbols.h"
 
 extern char g_1dde760[];
@@ -18,6 +18,8 @@ static inline char *img(char *base, unsigned short i)
 }
 
 /* FUN_0032dee0 0x32DEE0, 528 bytes */
+#pragma push
+#pragma opt_common_subs off
 void FUN_0032dee0(unsigned short a, unsigned short b, unsigned short *p, char *base)
 {
     if (p != g_1da4790) {
@@ -37,3 +39,4 @@ void FUN_0032dee0(unsigned short a, unsigned short b, unsigned short *p, char *b
         g_1da4790 = p;
     }
 }
+#pragma pop
