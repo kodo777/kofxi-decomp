@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.2%: size now 268 = target; 'if (t0 > 8)' (not >= 9) gives the slti at form and fixes the length, using t0&0xF/t1&0xF inline (no i/j locals) fixes the a0/a1/a2/a3/t0 register set. Left: t1 (a1[4]-15) is scheduled before the t0 compare (target: after, with lbu a0 early) and the i/j registers or the slt operands stay swapped; tried i/j locals (95.4%), inline (92.0%), mirrored compare tbl[j] > tbl[i] (96.2%). Next: declaration order of t0/t1, and t1 as int with a cast at its use */
+/* NON-MATCHING best attempt: best 96.3%: #pragma opt_dead_assignments off (push/pop) + original form gives 96.3% (from 96.2). Left: t1 addiu scheduled before slti (target after, with lbu into a0) and tbl loads / slt operands swapped. Tried this run: mirrored compare tbl[t0]<tbl[t1] (fixes slt/load order but swaps a0/a1 for t0&0xF/t1&0xF), t1 assigned after the t0>8 check (longer), t1 declared first (96.2), int t1 with (unsigned short) casts (longer), param copies to locals (no change), unsigned char * params (no change). Target's t1 gets andi 0xffff twice (delay slot + again): maybe an inline helper taking unsigned short, untried. Good permuter candidate (register-only). */
 #include "symbols.h"
 
 extern int g_9bd170;
@@ -7,10 +7,12 @@ extern char *g_9bd188;
 extern unsigned char g_366078[];
 
 /* FUN_00196750 0x196750, 272 bytes */
-int FUN_00196750(char *a0, char *a1)
+#pragma push
+#pragma opt_dead_assignments off
+int FUN_00196750(unsigned char *a0, unsigned char *a1)
 {
-  unsigned short t0 = (unsigned char) a0[4] - 15;
-  unsigned short t1 = (unsigned char) a1[4] - 15;
+  unsigned short t0 = a0[4] - 15;
+  unsigned short t1 = a1[4] - 15;
   if (t0 > 8)
   {
     return -1;
@@ -37,3 +39,4 @@ int FUN_00196750(char *a0, char *a1)
   }
   return 0;
 }
+#pragma pop
