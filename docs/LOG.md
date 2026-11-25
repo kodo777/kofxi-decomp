@@ -793,3 +793,6 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   their queue note; 112 that reach the target length or lose words at the same length -> retry tier (Opus first), the rest stay for phase 2.
 - test-batch.sh: new scenarios permok, parkedlow, parkeddefer (second attempt); the worktree starts a new parked phase when the real one is
   complete (all parked scenarios had failed once phase 1 finished); authsoon stub expiry 2 UTC days ahead (1 day was negative in the AEDT morning).
+- fn.py `parked-phase new` truncated config/parked_phase.txt before reading it (wrote an empty phase; test-batch had passed on the empty
+  phase because its checks compared against the same empty value). Fixed (read first), phase set to 2; test-batch now requires a numeric
+  phase. test-batch ALL PASS (144 checks) after the fix.
