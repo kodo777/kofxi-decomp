@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.2%: last loop as static inline drawBtn(unsigned short i) with int x,y and (unsigned short)x+36/(unsigned short)y casts at FUN_003396f0 (target re-andi's x/y) +4%; clamp1 'else if (c > 0) n = c; else n = 0;' fixes blezl; clamp2 'if (t >= g) {...} else n = 0' fixes polarity (t=p->cnt still loaded after g, target loads cnt first). Left: loops 3/4 and flag-block loops keep (u16)j in s-reg and raw j in temp (target opposite: j/n in s3/s2, (u16)j in t0/a0); explicit (j & 0xffff) instead of k copy did not change it; ours 16 bytes longer (1736 vs 1720). Untested: inline helpers for loops 3/4 and the flag-block loops, ternary forms */
+/* NON-MATCHING best attempt: best 93.7%: opt_unpromotetypes pragma around helper+function applied (93.2 -> 93.7%, ours 1728 vs 1720 bytes). Every u16 loop (1,2,2b,3,4,drawBtn) still keeps the andi'd copy of the counter in the s-reg and computes j+1 from it (copy-propagates j -> (u16)j); target keeps raw j in s3, n in s2, andi into a temp at each use. Tried with no change at all: plain j instead of (j & 0xffff) everywhere (CW normalises both), static inline drawPrev/drawNext(struct L33 *, unsigned short k) helpers for loops 3/4. Untested: int counter with j=(unsigned short)(j+1) and (unsigned short)j at uses, drawBtn(int i), counter declared per block / different decl order of j,n,i */
 #include "symbols.h"
 
 extern char D_3D30B0[];
@@ -18,6 +18,8 @@ extern void FUN_0033c460();
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */
 struct L33 { unsigned short a, cnt, e[1]; };
+#pragma push
+#pragma opt_unpromotetypes on
 static inline void drawBtn(unsigned short i)
 {
     int x = D_3D3410[i * 4];
@@ -87,7 +89,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         if (g_1dde888 != 0) {
             i = 1;
             do {
-                FUN_0033c200(g_3d33b8[(&g_1dde890)[i]], (j & 0xffff) * 16 + 352, 48, 1);
+                FUN_0033c200(g_3d33b8[(&g_1dde890)[i]], j * 16 + 352, 48, 1);
                 i = i + 1;
                 j = j + 1;
             } while (i < 6);
@@ -96,7 +98,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             do {
                 int t = g_1dde8a0 & D_3D33A8[i];
                 if (t) {
-                    FUN_0033c200(t & 0xffff, (j & 0xffff) * 16 + 352, 48, 1);
+                    FUN_0033c200(t & 0xffff, j * 16 + 352, 48, 1);
                     j = j + 1;
                 }
                 i = i + 1;
@@ -104,7 +106,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             i = j;
             if (i < 6) {
                 do {
-                    FUN_0033c200(0, (j & 0xffff) * 16 + 352, 48, 1);
+                    FUN_0033c200(0, j * 16 + 352, 48, 1);
                     i = i + 1;
                     j = j + 1;
                 } while (i < 6);
@@ -123,7 +125,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            FUN_0033c200(p->e[g_1dde8c8 - 1 - (j & 0xffff)], 280 - (j & 0xffff) * 16, 32, 0);
+            FUN_0033c200(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
             j = j + 1;
         } while (j < n);
     }
@@ -137,7 +139,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            FUN_0033c200(p->e[g_1dde8c8 + (j & 0xffff) + 1], (j & 0xffff) * 16 + 344, 32, 0);
+            FUN_0033c200(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
             j = j + 1;
         } while (j < n);
     }
@@ -154,3 +156,4 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         j = j + 1;
     } while (j < 10);
 }
+#pragma pop
