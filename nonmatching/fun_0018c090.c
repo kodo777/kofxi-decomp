@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.3%: switch with case 0/1 r=f(a,b,6/7);break, case 2: return 0, case 3: r=0;break, default r=f(a,b,6), return r (short r uninitialised) gives the exact block layout and descending tests. Only diff: case 3 block, target 'move v0,zero; b end; nop' (delay slot unfilled), ours puts move in the b delay slot (4 bytes short). Next try: case 3 value from a form CW will not hoist into the slot (int r with short return, r=c-3, r=(short)0, a temp, empty case 3 with goto) */
+/* NON-MATCHING best attempt: best 95.3%: saved switch form unchanged (case 3 r=0;break -> move in b slot, target 'move v0,zero; b end; nop'). Tried without gain: if(c==3||c==2) return 0 before switch (81.6%), case 2 r=0;break + case 3 return 0 (95.3%), case 3 r=c-3 (93.5%, not folded, slot filled with dsra32), case 3 r=0;return r (95.3%), #pragma opt_repositioncode on (95.3%), case 3 if(a) r=0; else r=0 (95.3%). Untried: int r, goto into case 3 from elsewhere, opt_* pragmas other than repositioncode/no_branch_likely, permuter */
 #include "symbols.h"
 
 extern int FUN_0018e020(int, int, int);
