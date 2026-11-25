@@ -1,10 +1,10 @@
-/* NON-MATCHING best attempt: best 86.1% (was 44.1%): CW emits switch compares in REVERSE source order, so cases must be written ascending (0,0x10..0x60; inner 0x40,0x50,0x60) -> 80.7%; long r (daddiu s0) + (e&0x10)||(e&0x800000) -> 86.1%. Left: return needs no dsll32/dsra32 (try long return type or r long with cast), and inner switch of t1==0x40 has case 0x50 as its own 's0=1; b end' block after the 0x40 body while case 0x60 is beql-to-end (try case order/fallthrough variants) */
+/* NON-MATCHING best attempt: best 88.7% (was 86.1%): long RETURN type removes the dsll32/dsra32 tail (r long already); 1L constants + default: in 0x40 inner switch -> 88.7%. opt_repositioncode pragma made it worse (82.5%). Left: s0 constants are addiu not daddiu (target daddiu: try long long r, or (long) casts, or r declared after t1/t2), and 0x40 inner case 0x50 must be its own 's0=1; b end' block after the 0x40 body (target beq v0,a0 + nop) while 0x60 stays beql: try case 0x50 body with two statements/goto, or if-chain for that inner switch */
 #include "symbols.h"
 
 extern unsigned char FUN_00164b90();
 
 /* FUN_00167e00 0x167E00, 352 bytes */
-int FUN_00167e00(unsigned short a, int b, int c, int d, unsigned int e)
+long FUN_00167e00(unsigned short a, int b, int c, int d, unsigned int e)
 {
     long r = 0;
     unsigned short t1, t2;
@@ -18,22 +18,23 @@ int FUN_00167e00(unsigned short a, int b, int c, int d, unsigned int e)
     case 0x40:
         switch (t2) {
         case 0x40:
-            if ((e & 0x10) || (e & 0x800000)) r = 4;
+            if ((e & 0x10) || (e & 0x800000)) r = 4L;
             break;
-        case 0x50: r = 1; break;
-        case 0x60: r = 1; break;
+        case 0x50: r = 1L; break;
+        case 0x60: r = 1L; break;
+        default: break;
         }
         break;
     case 0x50:
         switch (t2) {
-        case 0x50: r = 1; break;
-        case 0x60: r = 2; break;
+        case 0x50: r = 1L; break;
+        case 0x60: r = 2L; break;
         }
         break;
     case 0x60:
         switch (t2) {
-        case 0x50: r = 1; break;
-        case 0x60: r = 2; break;
+        case 0x50: r = 1L; break;
+        case 0x60: r = 2L; break;
         }
         break;
     }
