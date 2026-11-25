@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.9%: case 2 now matches except operand order: 'SlotPair *q = s->tab;' block-local pointer loop (q->x=0;q->y=0;q++) gives the 'move a0,s2' copy + a3 counter, and x/y loads + stores via s->tab[..] give s1 offsets. Left: prologue a0/a1->s5/s4 moves scheduled late, s2(tab)/s3(tab2) init order swapped (p2 decl before p3 makes it worse: 95.3%, swaps every loop reg), x load 'addu v1,s1,v1' vs ours 'addu v1,v1,s1'. Tried no-op: inline clearTab(p2), p2[i] loop, s->tab[i] loop (copy from s base, 94.6%). Untried: (s->tab + s->f1a)->x or idx local for operand order; mode copy into a local for the prologue. */
+/* NON-MATCHING best attempt: best 99.9%: two fixes: FUN_001717c0 gets a (not a*0x1f; the callee's a*31 was only the index CSE) and #pragma push/opt_addtogetherconstantpartsoftreeexpressions off/pop, which fixes the prologue moves and the x-load operand order (without the pragma: 3 words). Only left: prologue 'addiu s2,s1,0x1c' (tab) and 'addiu s3,s1,0x11e' (tab2) come out in swapped order. Declaring p2 before p3 swaps s2/s3 throughout the loops instead. Untried: declare r/p2/p3 in other orders, init p2/p3 after the call, or drop p3 and use s->tab2 directly in cases 3/default. Near-register-only: a permuter candidate. */
 #include "symbols.h"
 
 typedef struct SlotPair {
@@ -23,6 +23,8 @@ extern void FUN_001717c0(int);
 extern void FUN_00171ad0(int);
 
 /* FUN_00171810 0x171810, 672 bytes */
+#pragma push
+#pragma opt_addtogetherconstantpartsoftreeexpressions off
 void FUN_00171810(int a, int mode)
 {
     Slot *s = &D_9B48C0[a];
@@ -32,7 +34,7 @@ void FUN_00171810(int a, int mode)
     int i;
     unsigned short x, y;
 
-    FUN_001717c0(a * 0x1f);
+    FUN_001717c0(a);
     switch (mode) {
     case 1:
         FUN_00171ad0(a);
@@ -90,3 +92,4 @@ void FUN_00171810(int a, int mode)
         break;
     }
 }
+#pragma pop
