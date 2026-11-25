@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.1%: target sum p0+q11 gets a0 (allocated first), q9/p1 in v1/v0 then moved; ours puts sum in v0 and copies p to a6. Parked retry: struct view Pt{u16 x,y}/Obj{pad18,u16,s16,u16,u16,u16} with int prototype 63.1% (q9 loaded straight to a2 then moved); int/ushort sum local first collapses (63.1%); ushort-param prototype back to 77.1%. Not tried: K&R/unprototyped call, sum used twice, q/p as same struct type */
+/* NON-MATCHING best attempt: best 77.1%: parked retry 2026-11-26: opt_common_subs off pragma alone on the saved attempt = 62.8% (same 72-byte length, but q is copied to a5 and sum is masked into a2 directly); p->x/p->y copied into locals first = 77.1% (no change); static inline helper taking the ushort sum + p,q = 77.1% (inlined into identical code). Target evaluates sum into a0 and q18/p2 into v1/v0 and moves them, so the args look like temps made before the call. Not tried: pragma + inline helper, pragma + int prototype with an (unsigned short) cast, K&R call, q/p as the same struct type */
 #include "symbols.h"
 
 typedef struct {
@@ -18,8 +18,13 @@ typedef struct {
 extern void FUN_003239e0(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3, unsigned short a4, short a5);
 
 /* FUN_003282b0 0x3282B0, 80 bytes */
+static inline void call3282(unsigned short sum, Pt3282 *p, Obj3282 *q)
+{
+    FUN_003239e0(q->a, p->y, sum, q->d, q->e, q->b);
+}
+
 int FUN_003282b0(Pt3282 *p, Obj3282 *q)
 {
-    FUN_003239e0(q->a, p->y, p->x + q->c, q->d, q->e, q->b);
+    call3282(p->x + q->c, p, q);
     return 2;
 }
