@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.6%: frame/stack/s-regs now match: scalar y0..y3 locals (compiler spills them to 0xc0..0xcc) + float v[4][7] array for the x/y/z copies, int sx/sy (no andi), decl order j,i,id,y,x. Left: y=0 hoisted before outer guard (target inits s1 in preheader), z=0 mtc1 too late, inner tail order (target addu x before lbu, add.s z in delay slot). Next try: x = j*sx / y = i*sy (strength-reduced, not induction vars), z=0 earlier, z+= in body */
+/* NON-MATCHING best attempt: best 95.9%: explicit guarded do-while loops (if (i<b8E){y=0;do{j=0;if(j<b8D){x=0;do{...;j++;id++;x+=sx;z+=0.0001f;}while(j<b8D);}i++;y+=sy;}while(i<b8E);}) fix the outer/inner guards and s1/s0 init placement (92.6->95.9). opt_rotateloops off makes for-loops 'b to test' (83%) and has no effect on the do-while form; moving z=0 between the f60 and f64 loads changes nothing. Left: mtc1 zero,f31 9 slots too late in the prologue; inner tail: target mtc1 const(v1) before lbu b8D, addu x before lbu, add.s z in bnez delay slot (ours: const in a0, add.s before addu, 2 extra nops = +2 words). Next try: z+= before x+= or before j++, z as separate float incremented via temp, z=0 at function top, peephole/schedule pragmas */
 #include "symbols.h"
 
 typedef struct S303B20 {
@@ -50,11 +50,16 @@ void FUN_00303b20(S303B20 *a)
     v[2][2] = b48 = a->f48;
     v[3][0] = b5C = a->f5C;
     v[3][1] = y3 = a->f60;
-    v[3][2] = b64 = a->f64;
     z = 0.0f;
+    v[3][2] = b64 = a->f64;
 
-    for (y = 0; i < a->b8E; i++, y += sy) {
-        for (j = 0, x = 0; j < a->b8D; j++, id++, z += 0.0001f, x += sx) {
+    if (i < a->b8E) {
+    y = 0;
+    do {
+        j = 0;
+        if (j < a->b8D) {
+        x = 0;
+        do {
             FUN_0019f370(id);
             a->f8 = v[0][0] + x;
             a->fC = y0 + y;
@@ -69,6 +74,14 @@ void FUN_00303b20(S303B20 *a)
             a->f60 = y3 + y;
             a->f64 = b64 + z;
             FUN_00303d60(&a->f8, 4, a->i7C, 0);
+            j++;
+            id++;
+            x += sx;
+            z += 0.0001f;
+        } while (j < a->b8D);
         }
+        i++;
+        y += sy;
+    } while (i < a->b8E);
     }
 }
