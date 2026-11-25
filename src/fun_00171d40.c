@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 92.0%: int i0 + separate 'int k = (unsigned short)i0' (index re-mask, case 6 masks int i0 again) fixed the prologue (88.2->91.8%), prev^cur operand order fixed xor (92.0%); left: loop hoists e[j0] load before j1 (target computes j0,j1 then re-masks j0 and loads both after; int t/int j0=(ushort)t split did not help), acc/i in t2/a3 vs t1/t2, prs/rel in t1/t0 vs a3/t0; inline helper slotA no effect */
 #include "symbols.h"
 
 typedef struct {
@@ -18,16 +17,20 @@ static inline unsigned short slotA(Slot171d40 *p, unsigned short k)
 }
 
 /* FUN_00171d40 0x171D40, 512 bytes */
+#pragma push
+#pragma opt_dead_assignments off
 unsigned short FUN_00171d40(int pl, int mode, int n)
 {
     volatile unsigned short extra[12];
     Slot171d40 *p;
-    unsigned short cur, prev, acc;
-    unsigned short prs, rel;
+    int i;
+    unsigned short cur, prev;
     int i0;
     int k;
     unsigned short i1;
-    int i;
+    unsigned short acc;
+    unsigned short rel;
+    unsigned short prs;
     unsigned short ex = extra[5];
 
     FUN_001717c0();
@@ -44,8 +47,8 @@ unsigned short FUN_00171d40(int pl, int mode, int n)
         int t = (p->pos - (n + i) + 64) % 64;
         int j0 = (unsigned short)t;
         unsigned short j1 = (j0 + 63) % 64;
-        unsigned short q = slotA(p, j1);
         unsigned short c = slotA(p, j0);
+        unsigned short q = slotA(p, j1);
         unsigned short pr = c & (q ^ c);
         if (i == 0 && pr == 0)
             break;
@@ -64,3 +67,4 @@ unsigned short FUN_00171d40(int pl, int mode, int n)
     }
     return 0;
 }
+#pragma pop
