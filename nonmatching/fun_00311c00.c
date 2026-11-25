@@ -1,20 +1,23 @@
-/* NON-MATCHING best attempt: best 41.9%: GS packet writer (reloads g_1d4d950 per store); ours hoists constants and spills (0x150 frame vs 0xb0); a2 shift chain is srl1/srl2/srl6 in target, folds to srl9 in ours; tried volatile ptr, temps, volatile Q/W */
+/* NON-MATCHING best attempt: best 96.6%: #pragma push/opt_propagation off/pop gives 96.6% (rest of the a4-a7 vs t0-t3 lines in objdiff are only register naming, same numbers); left: scheduling at the top, target does addiu a2,0x3480 + dsll32 t3 (zero-extend of (u32)(t+13440)) before lui 0x1000 and lui v1 %hi(g_1d4d950) sits between sq s2/sq s1, ours puts lui 0x1000 first; tried t+=13440 then (u64)t (94.5%, worse) and shift chain in place on unsigned a2 param (96.6%, same). Next: build the Q(32) value in a u64 local before Q(0), or swap Q(0)/Q(32) source order with explicit temps */
 #include "symbols.h"
 
 #define Q(o) (*(volatile long long *)(g_1d4d950 + (o)))
 #define W(o) (*(volatile int *)(g_1d4d950 + (o)))
 
 /* FUN_00311c00 0x311C00, 656 bytes */
-void FUN_00311c00(int a0, int a1, int a2, int a3, int a4)
+#pragma push
+#pragma opt_propagation off
+void FUN_00311c00(int a0, int a1, unsigned int a2, int a3, int a4)
 {
-    unsigned int t = (unsigned int)(a2 << 16) >> 1;
-    t >>= 2;
-    t >>= 6;
+    a2 <<= 16;
+    a2 >>= 1;
+    a2 >>= 2;
+    a2 >>= 6;
     Q(0) = 0x1000000000000004LL;
     Q(8) = 14;
     Q(16) = 0;
     Q(24) = 63;
-    Q(32) = 0x2007100E21410000LL | (unsigned int)(t + 13440);
+    Q(32) = 0x2007100E21410000LL | (unsigned int)(a2 + 13440);
     Q(40) = 6;
     Q(48) = 0;
     Q(56) = 20;
@@ -48,3 +51,4 @@ void FUN_00311c00(int a0, int a1, int a2, int a3, int a4)
     W(188) = 0;
     g_1d4d950 += 192;
 }
+#pragma pop
