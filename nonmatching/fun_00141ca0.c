@@ -1,12 +1,16 @@
-/* NON-MATCHING best attempt: best 85.0%: u16 *q=p+1; return (char*)(q + *p) + q[idx]; gets the target instruction order (q[idx] load before n*2 shift) but n/q regs swapped (ours a0=n,a1=q; target a1=n,a0=q) and final addu operands swapped. Worse (more insns, folded 0x2 offset): n=*p++ then p+n/p[idx]; struct {u16 count; u16 ofs[]} with &t->ofs[t->count]. Register-only now: permuter candidate */
+/* NON-MATCHING best attempt: best 96.8%: #pragma push/opt_common_subs off/pop around the original q=p+1; return (char*)(q+*p)+q[idx]; takes 85% -> 96.8% (7 register-only words: ours a0=n,a1=q,v0/v1 swapped in tail; target a1=n,a0=q, final addu v0,v0,v1). With the pragma, n=*p as a separate first local and char *base=(char*)(q+*p); return base+q[idx]; give identical code (no gain). Register-only: permuter candidate with the pragma kept */
 #include "symbols.h"
 
 extern int FUN_0018d890(unsigned short idx, unsigned int flags);
 
+#pragma push
+#pragma opt_common_subs off
 /* FUN_00141ca0 0x141CA0, 80 bytes */
 char *FUN_00141ca0(unsigned short a0, unsigned int a1, int idx)
 {
     unsigned short *p = (unsigned short *)FUN_0018d890(a0, a1);
     unsigned short *q = p + 1;
-    return (char *)(q + *p) + q[idx];
+    char *base = (char *)(q + *p);
+    return base + q[idx];
 }
+#pragma pop
