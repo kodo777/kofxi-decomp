@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.6%: second half now matches: y-conversion as static inline convY(unsigned y) { if (g_9cb280) return ((int)(y-32768)*448/480+32768)&~15; return y; } stops CW folding +0x7100-0x8000 (int param or t-=32768 still folded, 80.2%). Old attempt also indexed __int128 *g_1c0a480 without char cast (fixed). Left: first block (968 vs 960 bytes): target reloads g_1c0a480 after the volatile lbu g_9cb280 (sd 0x30..0x58 via new base t5) and keeps 0x60AB4000_00008001/0x413413 in s2/s1, ours keeps one base and hoists 20/6/8 into s-regs; try splitting the 12 dwords into two statements/macros around the flag read, or a local long long *q reloaded */
+/* NON-MATCHING best attempt: best 85.0%: first block rewritten like matched sibling 0x20D130 (long *p = (long *)g_1c0a480; p[0..11] with 64-bit literals 0x1000000000000004L, lo|0x2000000661310000L|(hi<<37), 0x60ab400000008001L) 83.6->85.0% (956 vs 968 bytes). Still missing: target reloads g_1c0a480 (lw t5) right after the volatile lbu g_9cb280 and stores 0x30..0x58 via t5. Tried, no reload: re-assigning p = (long *)P after the flag read (CSE'd), second half as a static inline setMode() (identical code), a long long *q local for the first 6 dwords (identical). Long long/long stores never make CW reload P; only int stores do. Next: find what kills P between sd 0x28 and 0x30 (maybe an int/pointer-typed store or a second packet pointer global), or keep the flag as a char local before the first block. Skipped the optsweep no_branch_likely hint: target uses beqzl. */
 #include "symbols.h"
 
 #define P g_1c0a480
@@ -16,25 +16,26 @@ static inline int convY(unsigned int y)
 /* FUN_0020b020 0x20B020, 976 bytes */
 void FUN_0020b020(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
-    int y;
-    long long f;
-    Q64(0) = 4LL | (0x10000000LL << 32);
-    Q64(8) = 14;
-    Q64(16) = 0;
-    Q64(24) = 63;
+    long *p = (long *)P;
+    long f;
+    p[0] = 0x1000000000000004L;
+    p[1] = 0xe;
+    p[2] = 0;
+    p[3] = 0x3f;
     {
-        unsigned long long lo = (unsigned)(a5 * 512 + 13440);
-        unsigned long long hi = (unsigned)(a5 * 4 + 16000);
-        Q64(32) = lo | (0x61310000LL | (6LL << 32)) | (hi << 37) | (0x20000000LL << 32);
+        unsigned long lo = (unsigned)(a5 * 512 + 13440);
+        unsigned long hi = (unsigned)(a5 * 4 + 16000);
+        p[4] = lo | 0x2000000661310000L | (hi << 37);
     }
-    Q64(40) = 6;
+    p[5] = 6;
     f = g_9cb280 != 0;
-    Q64(48) = (f << 5) | (f << 6);
-    Q64(56) = 20;
-    Q64(64) = 5;
-    Q64(72) = 8;
-    Q64(80) = 0x8001LL | (0x60AB4000LL << 32);
-    Q64(88) = 0x413413;
+    p = (long *)P;
+    p[6] = (f << 5) | (f << 6);
+    p[7] = 0x14;
+    p[8] = 5;
+    p[9] = 8;
+    p[10] = 0x60ab400000008001L;
+    p[11] = 0x413413;
     P += 6;
     W(0) = a6 * 16 + 8;
     W(4) = a7 * 16 + 8;
