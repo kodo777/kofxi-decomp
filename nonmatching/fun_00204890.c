@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.4%: tail: target rebuilds &g_39a1d0 (lui/addiu v0, lhu 0/2(v0)) per call. Parked retry tried a static inline helper per call (ushort* param, or a local ptr inside the inline): addresses no longer CSE'd across calls but the offsets fold into %lo (91.4%); a volatile local ptr inside the inline gave 87.8%. Untried: g_39a1cc as Pos[2] array with &arr[1], non-inline macro with an index variable */
+/* NON-MATCHING best attempt: best 93.4%: parked phase 2: with opt_common_subs off (the optsweep hint): the original t/u pointers are still CSE'd into s0 (91.0%); separate block-scoped ushort* locals = per-call address but offsets fold into %lo (91.4%); Pos g_39a1cc[2] with g_39a1cc[1].x/.y direct = folds to %lo(g_39a1cc+4/+6) (91.2%). Target needs lui/addiu base in v0 then lhu 0/2(v0) per call, unfolded. Untried: a runtime index (arr[k] with k a variable/param), passing &arr[1] through a non-inline-visible path, opt_propagation off */
 #include "symbols.h"
 #include "menuctx.h"
 
