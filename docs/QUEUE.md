@@ -1603,7 +1603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1591 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
 | 1592 | 0x152220 | FUN_00152220 | 112 | rest | calls2,rodata1 | debug_printfStub 001a0560 | matched | src/fun_00152220.c |
 | 1593 | 0x1522e0 | FUN_001522e0 | 112 | rest | calls1 | 00152350 | matched | src/fun_001522e0.c |
-| 1594 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | parked | optsweep 2026-11-25: `#pragma push` / `#pragma opt_common_subs off` / ... / `#pragma pop` around the function takes the saved attempt from 18 words differ to 17 words differ (gap.sh build, nothing else changed); start from that, then fix the rest / deferred: parked tier 20261120-213008: no gain (97.4% -> 97.4%) on a second opus attempt / was failed: best 91.6% (saved 97.4% form now rebuilds at 77.0%): fall-into-copy polarity 'if (idx <= p[0]) {copy; return 0;} return -1;' gives bnezl (91.2%); 'int bad = p[0] < idx; if (!bad)' puts slt in v0 (91.6%). Left: target loads lhu v1,0(v0) BEFORE addiu a0,v0,2 (p live past load); ours computes base first and loads into v0. Tried: base decl before/after bad, *p++ in the compare, r=-1/r=0 result var (77%), struct Pair copy (67.8%) |
+| 1594 | 0x1531f0 | FUN_001531f0 | 112 | rest | calls1 | 00152ae0 | matched | src/fun_001531f0.c |
 | 1595 | 0x156520 | FUN_00156520 | 112 | rest | calls6 | callQueueB_flush callQueueA_flush 0015ef80 0015f0a0 001614a0 | matched | src/fun_00156520.c |
 | 1596 | 0x15eef0 | callQueueA_flush | 112 | rest | calls1 | 0014e3f0 | matched | src/fun_0015eef0.c |
 | 1597 | 0x15ef80 | FUN_0015ef80 | 112 | rest | calls3 | 0015eff0 0015f340 0018d7c0 | matched | src/fun_0015ef80.c |
