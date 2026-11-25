@@ -1,7 +1,8 @@
-/* NON-MATCHING best attempt: best 90.2%: globals now g_bc9_* (D_9BCAxx names gone, old attempt no longer linked); target uses separate D_364D24 symbol (needs calib row). Remaining diffs invariant to source: t in r12 vs r8, madd.s and add.s fs/ft swapped, D_364D24 lw before lhu of g_bc9_s. Tried operand orders of interpolation (x0+frac*d, x0+d*frac, d*frac+x0), y1+1.0f both ways, c1 temp before h temp: no change. Next: permuter, or a float temp for d=x1-x0 / frac declared first. */
-/* NON-MATCHING best attempt: best 90.2%. Needs calib row 0x364D24 D_364D24 (removed when parked). Globals renamed D_9BCAxx -> g_bc9_*.
-   Diffs: t loaded into r12 (target) vs r8; madd.s fs/ft swapped; add.s fs/ft swapped; D_364D24 lw before lhu of g_bc9_s.
-   Tried without effect on these: x0+frac*d, x0+d*frac, d*frac+x0; y1+1.0f vs 1.0f+y1; separate D_364D24[] array; c1 temp before h temp. */
+/* NON-MATCHING best attempt: best 99.9%: pragma opt_dead_assignments off + v[1].y += 1.0f (fixed add.s swap) + calib row 0x364D24 D_364D24 (re-add). Left: t in r12 vs r8 and madd.s fs/ft swapped; lerp operand orders invariant. Next: permuter (register-only), or temp for frac/d */
+/* NON-MATCHING best attempt: best 99.9% (with calib row 0x364D24 D_364D24, removed when parked: re-add it first).
+   #pragma opt_dead_assignments off (push/pop) fixed the scheduling; `v[1].y += 1.0f` fixed add.s (y1+1.0f / 1.0f+y1 did not).
+   Left: t in r12 (target t0) vs r8 (a4); madd.s fs/ft swapped (target d*frac: fs=sub.s result f2).
+   Lerp operand orders x0+d*frac, frac*d+x0, d*frac+x0 all give the same madd.s. */
 #include "symbols.h"
 
 typedef struct GV {
@@ -23,6 +24,8 @@ extern unsigned int D_364D24[];
 extern void FUN_00304b30(GV *v, int n, int m);
 
 /* FUN_0018feb0 0x18FEB0, 528 bytes */
+#pragma push
+#pragma opt_dead_assignments off
 void FUN_0018feb0(int i)
 {
     GV v[8];
@@ -37,7 +40,7 @@ void FUN_0018feb0(int i)
     v[0].x = x0;
     v[6].x = x1;
     v[7].x = x1;
-    xm = (x1 - x0) * ((float)(t % 112) / 112.0f) + x0;
+    xm = x0 + (x1 - x0) * ((float)(t % 112) / 112.0f);
     v[1].x = x0;
     v[2].x = xm;
     v[3].x = xm;
@@ -46,7 +49,7 @@ void FUN_0018feb0(int i)
     v[0].y = g_bc9_1[i].f;
     y1 = g_bc9_4[i].f;
     v[1].y = y1;
-    if (g_9cb280 == 1) v[1].y = y1 + 1.0f;
+    if (g_9cb280 == 1) v[1].y += 1.0f;
     y0 = v[0].y;
     y1 = v[1].y;
     z = g_bc9_2[i].f;
@@ -66,3 +69,4 @@ void FUN_0018feb0(int i)
     v[7].c = v[4].c;
     FUN_00304b30(v, 8, 1);
 }
+#pragma pop
