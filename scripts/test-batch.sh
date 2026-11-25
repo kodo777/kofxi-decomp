@@ -25,6 +25,7 @@
 #   authout    `claude auth status` says signed out -> pre-flight refuses, exit 10, no item run;  authsoon: ends in 1 day -> loud WARNING, runs
 #   parkedrm   a cut-off parked-tier item that left a staged deletion of its saved attempt (D + ??) -> pre-flight restores the row (parked),
 #              the attempt is tracked and committed, tree clean, exit 0
+#   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) -> saved under build/stray/, amended out of HEAD
@@ -334,6 +335,18 @@ echo "$out" | grep -q "restored parked row" && ok "row restored" || bad "no 'res
 git ls-files --error-unmatch "nonmatching/$RMU.c" >/dev/null 2>&1 && git cat-file -e "HEAD:nonmatching/$RMU.c" 2>/dev/null && ok "nonmatching/$RMU.c tracked and in HEAD" || bad "nonmatching/$RMU.c not tracked in HEAD"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
 
+# config/parked_order.txt: a listed row is picked before every unlisted one, whatever its best %
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
+OLAST=$(python3 -I - <<'PY3'
+P = {l.split('\t')[0]: float(l.split('\t')[1]) for l in open('config/queue_pct.tsv') if l.strip()}
+R = [c[2] for c in ([x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')) if len(c) > 9 and c[1].isdigit() and c[8] == 'parked']
+print(min(R, key=lambda a: P.get(a, -1)))
+PY3
+)
+printf '# test\n%s\ttest\n' "$OLAST" > config/parked_order.txt
+[ "$(python3 -I scripts/fn.py peek --tier parked)" = "$OLAST" ] && ok "parked_order.txt: listed row $OLAST picked first" || bad "parked_order.txt: peek is $(python3 -I scripts/fn.py peek --tier parked), not the listed $OLAST"
+git checkout -q -- config 2>/dev/null
+
 # parked tier, cut off after `fn.py done` passed: a real matched unit is turned into a parked row (fn.py fail + park, 99.99%), the stub runs start + done,
 # edits docs/MATCHING-TIPS.md, then hits the usage limit. batch.sh must commit the match (not save it as an attempt) and set the doc edit aside.
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
@@ -349,6 +362,7 @@ print(best[0], best[1])
 PY2
 )
 python3 -I scripts/fn.py fail "$DU" "best 99.99%: test (matched unit turned back into a parked row)" >/dev/null 2>&1 && python3 -I scripts/fn.py park "$DA" "test: parked 99.99%" >/dev/null
+git rm -q --ignore-unmatch config/parked_order.txt   # the pick order would put other rows ahead of the 99.99% row
 git add -u config docs src calib; git add nonmatching; git commit -qm "test: $DU parked at 99.99%"; [ -z "$(git status --porcelain)" ] || { bad "doneint setup left a dirty tree"; git status --short | head -3; }
 : > "$BASE/actions"; echo doneint > "$BASE/actions"; echo "scenario doneint ($DU $DA, parked tier)"
 [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$DA" ] || bad "doneint setup: peek is $(python3 -I scripts/fn.py peek --tier parked), not $DA"
