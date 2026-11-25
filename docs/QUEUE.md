@@ -635,7 +635,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 623 | 0x142170 | stage_outcode | 128 | leaf | - |  | matched | src/fun_00142170.c |
 | 624 | 0x1421f0 | cam_outcode | 128 | leaf | - |  | matched | src/fun_001421f0.c |
 | 625 | 0x142a70 | FUN_00142a70 | 128 | leaf | fpu |  | matched | src/fun_00142a70.c |
-| 626 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | parked | optsweep 2026-11-25: `#pragma push` / `#pragma opt_common_subs off` / ... / `#pragma pop` around the function takes the saved attempt from 25 words differ to 24 words differ (gap.sh build, nothing else changed); start from that, then fix the rest / parked tier 20261122-172500: 89.8% -> 89.8% (no-gain) / batch note: best 89.8%: retry 3 attempts: (1) static inline setter with float param 0.0f still folds to sw zero (89.8%); (2) r=0.0f; if(!(b[0x8c]&2)) r=180.0f; one store *(float*)(b+0x78)=r gives the target's hoisted mtc1 zero,f0 + swc1 but CW keeps 180 in f0 (lui/mtc1 v0/swc1, bnezl) instead of tail-duplicating sw v0 (89.3%, same size 120 B); (3) if/else assigning r then one store: mtc1 zero sinks into branch (88.0%). Next: variant 2 with other branch sense / goto / do-while(0) so the 180 arm keeps its own int store |
+| 626 | 0x145c20 | FUN_00145c20 | 128 | leaf | fpu |  | matched | src/fun_00145c20.c |
 | 627 | 0x145ca0 | FUN_00145ca0 | 128 | leaf | fpu |  | matched | src/fun_00145ca0.c |
 | 628 | 0x156200 | FUN_00156200 | 128 | leaf | - |  | matched | src/fun_00156200.c |
 | 629 | 0x1563d0 | FUN_001563d0 | 128 | leaf | - |  | matched | src/fun_001563d0.c |
