@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.9%: fixed via if/else order swaps (tbl/0 as 'if (cec8 >= 0) tbl else 0' gives bltzl + move a0,zero; 'if (x lt 11) 32 else 16'; '%10==9' first; opt3==1 branch first), ascending switch with 17/33 break cases after 16/32, volatile g_9bda66 (target reloads it), clamp 'if (a1 >= 4) a1=4; else if (a1 lt -3) a1=-4' with short a1, 1d4d918 OR before 9bda60=0, reuse s2 for s3s+s2. Remaining: table var/clamp var a0/a1 swapped (try decl order of a0/a1 or separate vars), h in s2 vs s1 with switch var s1 vs s2, flag var lands v0 not a1 so s4 (float to short) goes to a2 then s3s/s2 shift */
+/* NON-MATCHING best attempt: best 93.0%: declaring 'short a1;' before 'short a0;' (rest in original order) fixes the table/clamp a0/a1 swap (92.9->93.0). Tried: optsweep pragma opt_returnloopdepthinstatementvalue on -> 91.1% (same length, but loop branch-likely slots break: beqz+nop become beqzl), not kept; reversing all decls (a1; s4,s3s,s2; a0; h...) -> 92.5% (fixes a0/a1 but shifts loop i/j/s3 to s3/s4/s1 and switch var to s5). Remaining: h in s2 vs s1 with switch var s1 vs s2; flag var (=1) lands v0 not a1 so s4 goes to a2 and s3s/s2 shift; clamp a0=0 scheduled before lh g_9bd9b8; ours 2 words longer in the opt3==1 call block. Next: separate int flag var, a distinct switch-target var declared before h */
 #include "symbols.h"
 
 typedef struct { char pad0[0x10]; short f10; char pad12[4]; short f16; char pad18[0xa0]; unsigned char fb8; char padb9; signed char fba; } Hud;
@@ -35,9 +35,9 @@ void FUN_00190f30(HudOwner *owner)
     L l;
     int i, j;
     signed char s3 = 0;
+    short a1;
     short a0;
     short s2, s3s, s4;
-    short a1;
 
     h = owner->h;
     l.ents = buf;
