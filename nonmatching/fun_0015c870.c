@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.5%: varargs fn. NEW: '#pragma push / opt_propagation off / pop' around the fn keeps int n=2 unfolded -> target's li v1,2/slti runtime va_start test now matches (79.8 -> 83.5%); side effect: a1 (address-taken by __builtin_next_arg) is spilled sd a1,0x50(sp) and reloaded lw instead of target's dsll32/dsra32 in-register, plus s1=0 scheduled earlier. __builtin_args_info(0) and (a1) both ICE CodeGen.c 897 (inline or via local). Next: keep pragma, try int a1 / a copy of a1 for the calls, or other opt_* pragmas instead of propagation */
+/* NON-MATCHING best attempt: best 94.1%: 0x19B810 recipe applied, NO pragma: va_start = __builtin_next_arg(a0) (a0, not a1: next_arg(a1) spills a1 to 0x50(sp)) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8); opt_propagation+opt_common_subs off together 76.2%. Left: (1) 0x1000 branch: target andi 0xefff then andi 0xffff and passes move a0,s2; ours andi 0xffff,0xefff and andi a0,s2,0xffff -> try int/short a0 param or a local for the masked value; (2) (o2&0x100)==0x100 test: target beql to call block + b to else, ours bnel -> try swapping that if/else or != form */
 /* this attempt keeps its own declaration of FUN_0015c870 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define FUN_0015c870 FUN_0015c870_symbols_h
 #include "symbols.h"
@@ -14,15 +14,12 @@ extern HandlerFn *g_360c50[];
 extern Ret *FUN_0015c7c0(unsigned short, int, short, short);
 
 /* FUN_0015c870 0x15C870, 464 bytes */
-#pragma push
-#pragma opt_propagation off
 Ret *FUN_0015c870(unsigned short a0, long a1, ...)
 {
     Ret *r = 0;
-    int n = 2;
     unsigned short op = (unsigned short)(a0 & 0xff00);
     unsigned short id = a0 & 0xff;
-    char *ap = (char *)__builtin_next_arg(a1) - (n >= 8 ? 0 : (8 - n) * 8);
+    char *ap = (char *)__builtin_next_arg(a0) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8);
     unsigned short o2 = op;
 
     if (o2 & 0x1000) {
@@ -45,4 +42,3 @@ Ret *FUN_0015c870(unsigned short a0, long a1, ...)
     if (r) r->p->f60a = a0;
     return r;
 }
-#pragma pop
