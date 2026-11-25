@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.4%: 66.2->90.4 via: toggles as if(bc) bc=0; else bc=1 and if(h6) bc=1 first (+2.3%); switch(bc) with bodies in order case 0,1,2 (+13.3%: CW compares 2,1,0 but lays bodies in source order); draw block as switch(side){case 0; case 1} with if(b13&8) two full calls instead of a ternary arg (+8.6%); c=CID+off pointer with c[0]/c[32]/c[64]; sd->b05 <= a->h6. Remaining: reg alloc (target side=s4, ours s3), t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, 32 bytes short. Untried: local decl order, for-loop forms of n-loops */
+/* NON-MATCHING best attempt: best 91.8%: 90.4->91.8 via: #pragma opt_rebuildconditionals off (length now within 24 bytes, +0.1%); v&0xC block as if(bc) bc=0; else if(!h6){g 1 / g 3 / else 2} else bc=1 (+1.0%, target bnezl h6 to the bc=1 tail; side now s4 like target); n as switch(bc){case 2;case 1;case 0} (+0.3%, but target is beql bc,2 li s3,3 / beql bc,1 li s3,1 / beqz bc / b;nop / li s3,1: neither the if-chain nor this switch gives it). Moving the Side *sd decl (before/after s1,a2,v,t0) does not move sd off s2 (target s0; target s1=s1var, s2=i, s3=n). Remaining: sd/s1var/i reg alloc, t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, a->ha |= call operand order (target or v0,ha,call), 24 bytes short. Untried: for-loop forms of n-loops, other n-block if-forms, no_branch_likely or opt_repositioncode on top of rebuildconditionals */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -34,13 +34,15 @@ extern void FUN_0013adf0(EL *l, int a, int b, int c, float f0, float f1, float f
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
 
 /* FUN_001325d0 0x1325D0, 3792 bytes */
+#pragma push
+#pragma opt_rebuildconditionals off
 void FUN_001325d0(Task *task)
 {
     char buf[584];
     EL l;
     TA *a;
-    Side *sd;
     int side, i, n, off;
+    Side *sd;
     unsigned short s1, a2, v;
     unsigned char t0;
 
@@ -141,12 +143,12 @@ void FUN_001325d0(Task *task)
                 if (v & 0xC) {
                     if (a->bc != 0) {
                         a->bc = 0;
-                    } else if (a->h6 != 0) {
-                        a->bc = 1;
-                    } else {
+                    } else if (a->h6 == 0) {
                         if (g_93f35a == 1) a->bc = 1;
                         else if (g_93f35a == 3) a->bc = 1;
                         else a->bc = 2;
+                    } else {
+                        a->bc = 1;
                     }
                 }
             }
@@ -217,9 +219,11 @@ void FUN_001325d0(Task *task)
                 a->ha |= FUN_00171be0(side, 7);
             }
 
-            if (a->bc == 2) n = 3;
-            else if (a->bc == 1) n = 1;
-            else if (a->bc == 0) n = 1;
+            switch (a->bc) {
+            case 2: n = 3; break;
+            case 1: n = 1; break;
+            case 0: n = 1; break;
+            }
 
             s1 = FUN_00171be0(side, 2);
             if (g_415960)
@@ -301,3 +305,4 @@ void FUN_001325d0(Task *task)
         a->h8--;
     a->b13++;
 }
+#pragma pop
