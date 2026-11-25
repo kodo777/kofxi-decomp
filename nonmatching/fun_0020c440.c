@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 76.9%: target computes (g_9eb7e8 + 0x4B400) first with the constant in a real reg (lui v1/ori a2, addu a0,a3,a2) then adds (b-1)*0x20400 with b decremented in a1; ours folds the constant via lui/ori at. Tried: 2D-array view ((char(*)[0x20400])(g+0x4B400))[b-1] 76.9%; int off local + b-- + p=g+off; p+=b*0x20400 gets the add order right but constant still in at (75.4%). Untried: off as volatile/register local, base as struct pointer field, sz declared in inner block */
+/* NON-MATCHING best attempt: best 76.9%: with #pragma opt_propagation off (push/pop) the 0x4B400 constant now lives in a real reg (lui/ori a2 + addu, the old blocker fixed) at 76.5%: sz=16; off=0x4B400; b--; p=g_9eb7e8+off; p+=b*0x20400. Left: ours does b-- and b*0x20400 (sll 7/addu/sll 10) before lui/lw g_9eb7e8 and puts g in a1; target loads g into a3 first, then li t2 16, ori, b--, sll, sll s0=a*4, then addu g+off; ours also uses a4-a7 names vs t0-t3 (cosmetic). Tried with the pragma: p=g+off before sz/b-- (b-- went to new reg v1, worse); p=g; sz; off; b--; p+=off (66.0%). Untried with pragma: b-1 inline without b--, a*4 index local, opt_foldconstants off (neighbour 0x20B3F0 needed it) */
 #include "symbols.h"
 
 extern char g_1c0a390[];
@@ -9,6 +9,8 @@ extern short g_39a860[][2];
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
+#pragma push
+#pragma opt_propagation off
 /* FUN_0020c440 0x20C440, 272 bytes */
 void FUN_0020c440(int a, int b)
 {
@@ -31,3 +33,4 @@ void FUN_0020c440(int a, int b)
         FUN_00101150(0, 0);
     }
 }
+#pragma pop
