@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.2%: with --rodata 0x404e90 0x404eac (jtbl). Fixed: case-4 loop 'unsigned short *q=...+g_1dde8c8; int x=q[2]; if(x) if((unsigned short)x==q[3])' gives target andi/4(a1)/6(a1) shape; case 6 'p=(char*)g_1d509c0; if(s) p+=0xE612;' gives addiu 0x7fff/0x6613. Left: g_1d509c0 address CSE'd into s0 across both FUN_001a3db0 calls (target rematerialises lui/addiu each use), and e/s/m in s0/s3/s2 vs target s3/s2/s0 (so=s1 ok); case 10 load order follows */
+/* NON-MATCHING best attempt: best 84.2% (saved attempt kept). Parked retry 2026-11-26, all worse: optsweep hint '#pragma opt_dead_code off' 73.9% (808 bytes, regs shift, g_1d509c0 still CSE'd); '#pragma opt_common_subs off' 55.2% (940 bytes); case 6 'if(s) p=(char*)g_1d509c0+0xE612; else p=(char*)g_1d509c0;' 81.3% (folds to lui/addiu g_1d509c0+0xe612, CSE into s0 remains). Target: s0=m, s1=s*1204, s2=s, s3=e; in case 10 f reuses s0 and d s3. g_1d509c0 (int[]) address still rematerialised per use in target; untried: different decl type for g_1d509c0 or FUN_001a3db0 arg type */
 #include "symbols.h"
 #include "../include/scene.h"
 
