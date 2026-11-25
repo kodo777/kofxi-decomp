@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.3%: (70.1->87.0) g_gameMode==0xD if/else flipped in the step>=b05 block (target falls through to ==0xD path) + strided &g_sides[0].b28+side*0x248 for the random-pick SLOT via a perm[r] pointer; (87.0->90.3) pick blocks use 2-D view ((unsigned char (*)[sizeof(Side)])&g_sides[0].b28)[side][step] so side*0x248 is CSE'd with the b05 read (explicit *0x248 or *sizeof(Side) is not CSE'd). Remaining: array-init prologue scheduling (target lh btn into t1/t0 after col ptr setup), and pick-block scheduling of g_sides+0x28/0x15c lui/step load (ours 8 bytes longer). 3 attempts */
+/* NON-MATCHING best attempt: best 90.7%: (90.3->90.7) random-pick block written if (b05 != 1) r = rand...; else r = 0; (target beql b05==1 -> r=0 likely-branch), length now equal. Tried: optsweep #pragma opt_propagation off = 88.3% (6.0f kept in fs0, frame 0x80; worse, not kept); dropping the 'c' local in the 3 pick blocks (col[last][N] used twice) = no change. Remaining: prologue btn[] init order (target: col src/dst addr setup, lh btn0->t1, lh btn1->t0 via own lui a1, then sh; ours interleaves sh after each lh) and pick-block scheduling (target loads col[last][N] before lui g_sides+0x28, a1=0 early) */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -96,9 +96,8 @@ void FUN_0013a500(PickObj *obj)
                 }
                 if ((s2 & 0x100) && !(t->mask & 1)) {
                     if (btn[last] & 0x100) {
-                        unsigned char c = col[last][0];
-                        SLOTP(t->side, t->step) = c;
-                        MEMB(t->side, c) = t->step | s0;
+                        SLOTP(t->side, t->step) = col[last][0];
+                        MEMB(t->side, col[last][0]) = t->step | s0;
                         t->mask |= 1;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -107,9 +106,8 @@ void FUN_0013a500(PickObj *obj)
                 }
                 if ((s2 & 0x200) && !(t->mask & 2)) {
                     if (btn[last] & 0x200) {
-                        unsigned char c = col[last][1];
-                        SLOTP(t->side, t->step) = c;
-                        MEMB(t->side, c) = t->step | s0;
+                        SLOTP(t->side, t->step) = col[last][1];
+                        MEMB(t->side, col[last][1]) = t->step | s0;
                         t->mask |= 2;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -118,9 +116,8 @@ void FUN_0013a500(PickObj *obj)
                 }
                 if ((s2 & 0x400) && !(t->mask & 4)) {
                     if (btn[last] & 0x400) {
-                        unsigned char c = col[last][2];
-                        SLOTP(t->side, t->step) = c;
-                        MEMB(t->side, c) = t->step | s0;
+                        SLOTP(t->side, t->step) = col[last][2];
+                        MEMB(t->side, col[last][2]) = t->step | s0;
                         t->mask |= 4;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -160,10 +157,10 @@ void FUN_0013a500(PickObj *obj)
             if (t->step < g_sides[t->side].b05) {
                 int r;
                 unsigned char a, b, c;
-                if (g_sides[t->side].b05 == 1)
-                    r = 0;
-                else
+                if (g_sides[t->side].b05 != 1)
                     r = (int)(6.0f * (6.0f * rand_unitFloat())) % 6;
+                else
+                    r = 0;
                 {
                     unsigned char *q = perm[r];
                     a = q[0];
