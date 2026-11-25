@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4%: made with --rodata 0x363630 0x3636e8 (templates now land right). Fixed: g_charTbl is the same 0x22e-stride slot struct (q = &g_charTbl[i], target 558*i not 8*i); a3/a2/s5 = 0 declared BEFORE the template arrays (zero inits move into prologue, prologue now matches); ring index read into ushort idx before the if, (unsigned short)(idx+1) % 64 gives the andi 0xffff; aA as if(a222==0) aA=a4 else 0. Remaining: tail only (0x172fa8-0x173040): target loads p->a4/p->a2 for a6 BEFORE the ha[1]/hb[1] stores and computes n=(0|hb[0])|hb[1] with two andi; direct g_9b48a0[i][..] indexing recomputes the base (worse than hb/ha pointers, 94.0%->94.4% came from the prologue fix). Next: return to hb/ha pointers with the prologue fix, compute a6 into a temp before the ha/hb stores, keep n chain after */
+/* NON-MATCHING best attempt: best 96.5%: optsweep pragma (push / opt_addtogetherconstantpartsoftreeexpressions off / pop) took 94.4% -> 96.5%, same length; built with --rodata 0x363630 0x3636e8. Prologue and body match except: (1) ring writes 0x1730a8/0x173114/0x173154: target loads index into a0 first and computes idx*4 + p (addu a0,a0,s4), ours p + idx*4 with a0/a1 swapped; also the else-if addu v1,v1,s4. The pragma caused this (it matched without it). Writing idx + p->r1 / p->a1A + p->r1 changed nothing. (2) tail 0x172fa8-0x173030: target stores p->a4 right after p->a2 and loads p->a4/p->a2 for a6 before the hb[1]/ha[1] stores; ours sinks the p->a4 store and loads after. Taking p->a4/p->a2 into temps c/d before the stores gave identical code (96.5%). Moving the ha/hb pointers + n=0 before prev=p->a4 gave 96.4% (worse). Next: try the pragma only around a split (or a different opt_ pragma) so the ring part stays as before; try s5 stored via p->a4 = s5 before p->a2 = prev, or prev kept in p->a2 directly */
 #include "symbols.h"
 
 typedef struct {
@@ -26,6 +26,8 @@ extern Slot172a10 g_charTbl[];
 extern unsigned short g_9b48a0[][2];
 extern unsigned short g_9b489e[][2];
 
+#pragma push
+#pragma opt_addtogetherconstantpartsoftreeexpressions off
 /* FUN_00172a10 0x172A10, 1968 bytes */
 void FUN_00172a10(int i)
 {
@@ -143,3 +145,4 @@ void FUN_00172a10(int i)
     p->a21E++;
     if (p->a21E >= 8) p->a21E = 7;
 }
+#pragma pop
