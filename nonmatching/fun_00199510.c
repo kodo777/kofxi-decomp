@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 65.2%: 8x unrolled LZ step, jump tables 0x3dec20-0x3dee94, g_lzLenTbl. 60.8->65.2 by: from = g_lzDst - (16-((b>>4)&0xf)) BEFORE len = tbl[b&0xf]; prologue g_lzRem=*ctx; g_lzCtx=ctx; alloc((g_lzRem+32)&-32) (rem forwarded, 1 lw); literal path uses the same local-d PUT(g_lzSrc). Global post-inc *g_lzDst++ is worse (reloads dst after sb, 7196 bytes). Still differs: prologue after call target lw g_lzCtx BEFORE sw *out (g_lzDst=*out=alloc() and *out=..;g_lzDst=*out both store first); body temps in t0-t2 vs ours a3/a4 (target keeps b in t2, len in t0); target stores src after sra (later), size 6108 vs 6044. Untried: src as int global, local char *src copy per block, from computed via int offset temp, alloc into a local then src computed before *out store */
+/* NON-MATCHING best attempt: best 65.2% (this session 62.3-62.5% with the optsweep pragma opt_dead_code off; same size 6044). TOOLING: no earlier attempt owned the 8 jump tables; next start must use --rodata 0x3dec20 0x3dee94 (17 words each, 16-aligned, 0x50 stride; strings from 0x3dee98 are another unit's). Found: prologue tail matches with p=alloc(); s=(char*)(g_lzCtx+1); *out=p; g_lzDst=p; g_lzSrc=s; (lw g_lzCtx hoisted above sw *out). Target stores g_lzCtx before g_lzRem but g_lzCtx=ctx; g_lzRem=*ctx; loads *ctx later than target. Literal path: target has beqz+nop, ours beqzl with rem-- in delay slot; moving g_lzRem-- after PUT grows code 96 bytes (worse). unsigned char b at function scope: no change. Still differs: copy-path temps t0-t2 (target) vs a3/a4 (ours), target sra before sw src. Untried: src as int global, local char *src copy per block, from via int offset temp, register keyword on b/len */
 #include "symbols.h"
 
 extern unsigned char g_lzLenTbl[];
@@ -32,7 +32,7 @@ extern int g_lzRem;
 #define STEP(k) \
     if (g_lzRem > 0) { \
         if ((unsigned char)(flags << k) & 0x80) { \
-            unsigned char b = *g_lzSrc++; \
+            b = *g_lzSrc++; \
             from = g_lzDst - (16 - ((b >> 4) & 0xf)); \
             len = g_lzLenTbl[b & 0xf]; \
             g_lzRem -= len; \
@@ -44,18 +44,26 @@ extern int g_lzRem;
     }
 
 /* FUN_00199510 0x199510, 6048 bytes: LZ unpack into a heap block */
+#pragma push
+#pragma opt_dead_code off
 int FUN_00199510(int *ctx, char **out, unsigned limit)
 {
     int h = g_9bda28;
+    unsigned char b;
     unsigned char flags;
     unsigned char len;
     char *from;
+    char *p;
+    char *s;
 
     if (*out == 0) {
-        g_lzRem = *ctx;
         g_lzCtx = ctx;
-        g_lzDst = *out = (char *)heap_allocFirstFit64((g_lzRem + 32) & -32);
-        g_lzSrc = (char *)(g_lzCtx + 1);
+        g_lzRem = *ctx;
+        p = (char *)heap_allocFirstFit64((g_lzRem + 32) & -32);
+        s = (char *)(g_lzCtx + 1);
+        *out = p;
+        g_lzDst = p;
+        g_lzSrc = s;
     }
     if (*out == 0)
         return 0;
@@ -76,3 +84,4 @@ int FUN_00199510(int *ctx, char **out, unsigned limit)
     } while (FUN_0019f5f0(h, FUN_0019f600()) < limit);
     return 0;
 }
+#pragma pop
