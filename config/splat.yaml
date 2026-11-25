@@ -945,7 +945,8 @@ segments:
       - [0x74D40, c, fun_00174c40]   # game
       - [0x74D70, c, fun_00174c70]   # game
       - [0x74DF0, c, fun_00174cf0]   # game
-      - [0x75040, asm, game_174f40]   # game
+      - [0x75040, c, fun_00174f40]   # game
+      - [0x75260, asm, game_175160]   # game
       - [0x755E0, c, fun_001754e0]   # game
       - [0x756E0, c, fun_001755e0]   # game
       - [0x757A0, c, fun_001756a0]   # game
