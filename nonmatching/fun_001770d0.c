@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.9%: (was 91.9%) fixed: no ushort local, 'if (g_9ba7c0 >= cnt) g_9ba7c0 = 0; for (i = g_9ba7c0;...)' gives store-forwarded andi a0,zero,0xffff; cnt load before arg load fixes g_9baf68/g_9ba7d8 order (only lui a0/v1 swap left). Inner loop 'if (FUN_00178040(arg) != 0) {store; return;} FUN_0019f390(j);' gets layout right but beqzl instead of sltu/xori/bnezl; 'int busy = FUN()!=0; if (busy)' gives sltu+extra sltu+xori (95.2%); 'if (!busy) call else store' gives sltu+bnez. Remaining: register assignment (target s3=s3var s5=i s2=flags s1=entry s4=j; ours s5,s4,s1,s3,s2) and the sltu/xori form */
+/* NON-MATCHING best attempt: best 99.2%: (was 96.9%) fixed: inline helper 'static inline int busy_check(int a){int b = FUN_00178040(a) != 0; return b ^ 1;}' with 'if (!busy_check(arg)) {g_9ba7b8 = j; return;} FUN_0019f390(j);' gives the target sltu/xori/bnezl; declaring 'int i; int j; int s3; int arg; int cnt;' at the top (j moved out of the inner block) fixes s3/s4/s5. Remaining: f/e swapped (target s2=f s1=e, ours s1=f s2=e; swapping their declaration order reorders the address computation instead, 92.6%) and the lui a0/v1 swap in the prologue. Next: declare f/e at function top, or try the permuter */
 #include "symbols.h"
 
 extern unsigned short g_9ba7c0;
@@ -14,13 +14,20 @@ extern void FUN_0019f390(int i);
 extern int FUN_00178040(int a);
 extern void FUN_001769b0(void *p);
 
+static inline int busy_check(int a)
+{
+    int b = FUN_00178040(a) != 0;
+    return b ^ 1;
+}
+
 /* FUN_001770d0 0x1770D0, 640 bytes */
 void FUN_001770d0(void)
 {
+    int i;
+    int j;
     int s3;
     int arg;
     int cnt;
-    int i;
     cnt = *(unsigned short *)((char *)g_9baf68 + 4);
     arg = g_9ba7d8;
     s3 = 0;
@@ -38,14 +45,14 @@ void FUN_001770d0(void)
                 continue;
             }
             if (e[0] != 0) {
-                int j, n;
+                int n;
                 FUN_0019f340(e);
                 if (i == g_363800) {
                     s3 = g_9ba7b8;
                 }
                 n = e[1];
                 for (j = s3; j < n; j++) {
-                    if (FUN_00178040(arg) != 0) {
+                    if (!busy_check(arg)) {
                         g_9ba7b8 = j;
                         return;
                     }
