@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.4%: the 0xa0/0xb0 sq slots are spilled CSE temps, not user vars: no cnt/end locals, write (hi - lo) twice and base + hi + *tp*2 (lo/hi u16 locals) -> sq spills, no dsll32; j declared before k fixes s1/s2; 'if (c != 0) 1651b0 else 164ea0' fixes call order; unsigned off drops andi. Left: target computes both temps eagerly before the j<cnt branch and spills user var base (sw@0xc0) before them; ours computes them lazily inside the if (base sq'd, slots swapped), and the e==0xffff path uses beq+separate hit=0 instead of beql s7++. Untried: early-return/goto loop shapes to get the hoist, permuter */
+/* NON-MATCHING best attempt: best 82.8%: unsigned short return type adds the target's andi in the final return delay slot (82.4 -> 82.8). Tried and worse: #pragma no_branch_likely (optsweep hint) 77.3%, target uses bnel/beql/bnezl so the hint is wrong; early-return 'if (!(j < hi-lo)) return 0' + while((e=q[0])!=0xffff) with hit=0 inside + u16 r 73.5% (regs shift s1/s2->s0/s1, c moves to s7). Still left: target computes hi-lo and base+hi eagerly before the j<cnt test (sw base@0xc0, sq 0xa0/0xb0); ours computes them lazily; e==0xffff break should be beql s7++. Untried: goto-shaped loops, permuter */
 #include "symbols.h"
 
 extern unsigned short *FUN_0018da50(unsigned short);
@@ -6,7 +6,7 @@ extern int FUN_00164ea0(void *, unsigned short);
 extern int FUN_001651b0(void *, unsigned short);
 
 /* FUN_00164c60 0x164C60, 576 bytes */
-int FUN_00164c60(unsigned char *a, unsigned short b, int c)
+unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
 {
     int j = *(unsigned short *)(a + 0xec) + 0x50;
     int k = b + 0x50;
