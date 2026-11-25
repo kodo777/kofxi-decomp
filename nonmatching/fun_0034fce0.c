@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.1%: fixed: h=&g_1dedddc0 BEFORE clearBuf call (s3 in prologue), Hdr *h declared before E0 *p (s2/s3 right), FUN_0034a460 takes (n, &g_3d4088[i]), sel block: local q=g_3d4088 for f44/f41/b20 but direct g_3d4088[sel] for f48/f43 (reload after g_1de4308 store), packet word as k=0; k+=eaa; k<<=8;... (gives move a3,zero + addu). Left: n0 still folded to lui+lw (n4 via s3 ok); loop i=0/p=h/off=0 init order; extra nop after sb f42; clamp slti v1 vs slti at; packet block scheduling (s_9e9550/sw 0x70 too early, ea8 loaded early) */
+/* NON-MATCHING best attempt: best 96.8%: pragma opt_addtogetherconstantpartsoftreeexpressions off (89.2%) + extern char g_1dedddc0[] with h=(Hdr *)g_1dedddc0 (n0 now via s3, 91.4%) + packet word k chain (k=0;k+=eaa;<<8;+=v;<<8;+=ea9;<<8;+=ea8) computed BEFORE pk.b/pk.a/g_1de4308/pk.c stores, pk.v=k last (packet block now exact, 96.8%). Left: loop init (target: move s5,zero in blez delay slot, s2/s1 after; ours s5 before blez; tried i=0 first and p=h first) and loop increment order s2 before s1; t0 vs a4 for p->f38; sel block f44 addu a3,s0,v0 (off+base) and target reloads g_3d4088 for f48/f43 after g_1de4308 store, ours CSEs a3 (bnel); clamp slti at vs slti v1 (>=100 compare) */
 #include "symbols.h"
 
 typedef struct E0 {
@@ -35,7 +35,7 @@ typedef struct Pkt {
 } Pkt;
 
 typedef struct Hdr { int n0; int n4; } Hdr;
-extern Hdr g_1dedddc0;
+extern char g_1dedddc0[];
 extern E1 *g_3d4088;
 extern int g_1de4368;
 extern int g_1dfbe70;
@@ -53,6 +53,8 @@ extern void FUN_002099d0(void (*cb)(void));
 extern void FUN_00127120(void *dst, void *src, int n);
 extern void clearBuf_1de4380(void);
 
+#pragma push
+#pragma opt_addtogetherconstantpartsoftreeexpressions off
 void FUN_0034fce0(void)
 {
     int i;
@@ -63,12 +65,12 @@ void FUN_0034fce0(void)
     unsigned char t;
     E1 *q;
 
-    h = &g_1dedddc0;
+    h = (Hdr *)g_1dedddc0;
     clearBuf_1de4380();
     sel = 0xffff;
     g_1de4368 = h->n0 / 20;
     if (g_1dfbe70 < 5 && h->n4 != 0) {
-        for (p = (E0 *)h, i = 0; i < h->n4; i++, p++) {
+        for (i = 0, p = (E0 *)h;i < h->n4; i++, p++) {
             FUN_0020d6c0(&g_3d4088[i], p->f0c);
             FUN_00129f70(g_3d4088[i].b20, p->f0c);
             w = p->f98;
@@ -97,8 +99,8 @@ void FUN_0034fce0(void)
     }
     if (sel != 0xffff) {
         q = g_3d4088;
-        g_1de4308 = q[sel].f44;
-        if (g_1dfbea9 == 2 && q[sel].f41 == 1) {
+        g_1de4308 = g_3d4088[sel].f44;
+        if (g_1dfbea9 == 2 && g_3d4088[sel].f41 == 1) {
             g_1de4308 = g_1dfbea8;
         }
         g_3d40b0 = g_3d4088[sel].f48;
@@ -123,10 +125,6 @@ void FUN_0034fce0(void)
             v = g_9e94f8;
         }
         FUN_001272d8(&pk, 0, 0x37c);
-        pk.b = 0;
-        pk.a = 1;
-        g_1de4308 = g_1dfbea8;
-        pk.c = 0;
         k = 0;
         k += g_1dfbeaa;
         k <<= 8;
@@ -134,7 +132,12 @@ void FUN_0034fce0(void)
         k <<= 8;
         k += g_1dfbea9;
         k <<= 8;
-        pk.v = k + g_1dfbea8;
+        k += g_1dfbea8;
+        pk.b = 0;
+        pk.a = 1;
+        g_1de4308 = g_1dfbea8;
+        pk.c = 0;
+        pk.v = k;
         FUN_00129f70(pk.s, s_9e9550);
         FUN_0020fe58(g_1ddeab8, 0x1110, &pk, 0x37c);
         FUN_00347260(FUN_00350150);
@@ -143,3 +146,4 @@ void FUN_0034fce0(void)
         FUN_002099d0(FUN_0034fc60);
     }
 }
+#pragma pop
