@@ -1,4 +1,6 @@
-/* NON-MATCHING best attempt: best 82.2% (saved ternary attempt kept). Parked 20261125 (3 att): optsweep peephole off + if-clamp int k -> 79.0%, + saved ternary -> 77.6% (extra andi v0/v1 pair, still addiu 10); opt_propagation off + 'int b = 10; if (k>=2) k=0; b+k' -> 79.4%: keeps 10 in v1 and emits addu (the K difference fixed) but li is single addiu not daddiu in bnezl delay slot + else arm, result in v1 not a0, final and/andi/ori order differs. Next: combine opt_propagation off with b declared in each arm / ternary form / peephole off together */
+/* NON-MATCHING attempt (code below is the 79.4% opt_propagation-off shape, structurally closer). 82.2% variant, no pragma:
+   unsigned char v = 2.0f * FUN_0019f230(); return ((unsigned char)(10 + (v >= 2 ? 0 : v)) | 0x100) | (a & ~0xFFF);
+   Notes: best 82.2%.Parked 20261125 (3 att): optsweep peephole off + if-clamp int k -> 79.0%, + saved ternary -> 77.6% (extra andi v0/v1 pair, still addiu 10); opt_propagation off + 'int b = 10; if (k>=2) k=0; b+k' -> 79.4%: keeps 10 in v1 and emits addu (the K difference fixed) but li is single addiu not daddiu in bnezl delay slot + else arm, result in v1 not a0, final and/andi/ori order differs. Next: combine opt_propagation off with b declared in each arm / ternary form / peephole off together */
 #include "symbols.h"
 
 extern float FUN_0019f230(void);
