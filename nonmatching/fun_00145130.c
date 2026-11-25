@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: a[0]/a[2] get swapped regs (target a2 holds a[0], v1 holds a[2]; ours reversed) and target keeps a dead 'move a0,v0' at 0x1451c0 (else-block head copied into beqzl delay slot, original left). Retry 2026-11-20 also tried: t declared before lo, v from a[0] then t then v |= a[1]<<16 (97.0), (a[1]<<16)|lo (97.4), nested dispatch(F(o),v), single join call after if (88.4), ternary arg (worse), return 3 inside then-branch (91.4) */
+/* NON-MATCHING best attempt: best 97.5%: v from a[0] | (a[1]<<16) then t from a[2] (no lo local) fixes a[2] in v1 but now a[0]/a[1] swap (target a2 holds a[0], a1 holds a[1]); dead 'move a0,v0' at 0x1451c0 still missing (ours 176 bytes). 2026-11-25: no_branch_likely pragma 86.8% (target uses beqzl, the pragma is wrong here); (a[1]<<16)|a[0] 97.4; v from a[0], t, then v |= a[1]<<16 97.0; plus instead of or 96.3; inverted if (!(mask)) {dispatch} else {F;dispatch} 89.5 but 180 bytes: it keeps a dead delay-slot copy (bnezl to the F block), so the dead move comes from branch-target block layout */
 #include "symbols.h"
 
 extern int FUN_0018a010(int p);
@@ -9,10 +9,8 @@ extern void obj_dispatchFlagHandlers(int obj, int v);
 int FUN_00145130(unsigned short *a, int obj)
 {
     int o;
-    unsigned short lo = a[0];
+    int v = a[0] | (a[1] << 16);
     unsigned short t = a[2];
-    int v = lo | (a[1] << 16);
-    t = t;
     if (*(unsigned char *)(obj + 1080) & 2) {
         o = obj;
         switch (t) {
