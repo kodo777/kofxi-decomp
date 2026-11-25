@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 58.6%: 8-vertex quad; up from 47.7% by (1) reading y/c back from v[] after the if (target reloads sp14/sp24/sp5C), (2) reversing chained assigns (CW stores a=b=c right to left, target ascending), (3) x0/x1 locals with y via v[].y; ours 484 vs 488, rest is reg alloc (a1 vs a3 for i<<7, t in a4 vs t0) and mult/div scheduling; all-v[] reads (no x locals) was 44.8% */
+/* NON-MATCHING best attempt: best 58.6%: optsweep hint 'peephole off' is wrong here (54.9%, 492 bytes: adds andi 0xff/0xffff zero-extends after lbu/lhu the target lacks); swapping madd operand order (frac*(x1-x0)) changes nothing; y as six pairwise statements v[2].y=v[0].y; v[3].y=v[1].y; ... now gives target's y store order 34,44,54,74,64,84 (kept, still 58.6%). Remaining: target computes idx (sra+srl sign add, kept in v0 to the beqz) right after the x loads and before the y0 load, and does mfhi for t%112 after the g_9cb280 lbu; ours computes idx late, t in a4 vs t0, i<<7 in a1 vs a3; D[idx+1] loaded (a2) before the lhu of g_bc7_s in target */
 #include "symbols.h"
 
 typedef struct GV {
@@ -39,10 +39,14 @@ void FUN_0018fcc0(int i)
     v[7].x = v[6].x = x1;
     v[1].y = D_9BC9D0[i].f;
     v[5].x = v[4].x = v[3].x = v[2].x =
-        x0 + (x1 - x0) * ((float)(t % 112) / 112.0f);
+        x0 + ((float)(t % 112) / 112.0f) * (x1 - x0);
     if (g_9cb280 == 1) v[1].y += 1.0f;
-    v[6].y = v[4].y = v[2].y = v[0].y;
-    v[7].y = v[5].y = v[3].y = v[1].y;
+    v[2].y = v[0].y;
+    v[3].y = v[1].y;
+    v[4].y = v[0].y;
+    v[5].y = v[1].y;
+    v[6].y = v[0].y;
+    v[7].y = v[1].y;
     v[7].z = v[6].z = v[5].z = v[4].z = v[3].z = v[2].z = v[1].z = v[0].z = D_9BC9C8[i].f;
     a = D_9BC9FC[i].h << 24;
     v[3].c = v[2].c = v[1].c = v[0].c = D_364D00[idx + 1] | a;
