@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.0%: Pad1a struct {volatile ushort cur,trig,prev,rep; short delay,cnt} at g_9bea20+a*12 (only ushort fields volatile: full volatile double-loads cnt++) gave 75->81.7; if(xor){reset}else{count} order; first chain 'else if(t7>=0xC1) x=0x40; else x=0' + 'x|=0x80' fixed andi/bnezl (84.0). Remaining: p lands in s2 not s4 (a/b in s4/s3 vs s3/s2), slti v0 vs slti at for <0xC1 tests, p->cur load not hoisted before lo|hi (target lhu a1,0(s4) in beql slot) */
+/* NON-MATCHING best attempt: best 92.0%: pragma opt_returnloopdepthinstatementvalue on (84->85.4); delay/cnt fields volatile too + single-load int temps 'if ((c = p->cnt) < 0x18) p->cnt = c + 1; else if ((d = p->delay) < 4) p->delay = d + 1;' (85.4->88 with short temps, ->92 with int temps: removes dsll32/dsra32 and gives target lh/beqzl shape). Remaining: ours 800 vs 820 bytes - reset block emits only one of the cnt/delay zero stores (target sh zero,0xa + sh zero,8) and the final else lacks sh v0,6 (rep=cur) before delay=0, check whether CW merges the volatile stores; p in s8 not s4 (s-reg order of lo/hi/ret/e); slti v0 vs slti at for the <0xC1 tests; p->cur load not hoisted into the beql slot before lo|hi */
 #include "symbols.h"
 
 extern char g_9e9600[];
@@ -6,9 +6,11 @@ extern unsigned char g_9e9601[], g_9e9602[], g_9e9603[], g_9e9606[], g_9e9607[];
 extern unsigned char g_9bea08[2][4];
 extern int FUN_0011d378(int, int, unsigned char *);
 
-typedef struct { volatile unsigned short cur, trig, prev, rep; short delay, cnt; } Pad1a;
+typedef struct { volatile unsigned short cur, trig, prev, rep; volatile short delay, cnt; } Pad1a;
 
 /* FUN_001a2570 0x1A2570, 832 bytes */
+#pragma push
+#pragma opt_returnloopdepthinstatementvalue on
 int FUN_001a2570(int a0, int b0)
 {
     int a = a0 & 0xFF, b = b0 & 0xFF;
@@ -49,9 +51,10 @@ int FUN_001a2570(int a0, int b0)
             p->delay = 0;
             p->rep = p->cur;
         } else {
+            int c, d;
             p->rep = 0;
-            if (p->cnt < 0x18) p->cnt++;
-            else if (p->delay < 4) p->delay++;
+            if ((c = p->cnt) < 0x18) p->cnt = c + 1;
+            else if ((d = p->delay) < 4) p->delay = d + 1;
             else { p->rep = p->cur; p->delay = 0; }
         }
     } else {
@@ -60,12 +63,14 @@ int FUN_001a2570(int a0, int b0)
             p->delay = 0;
             p->rep = p->cur;
         } else {
+            int c, d;
             p->rep = 0;
-            if (p->cnt < 0x18) p->cnt++;
-            else if (p->delay < 4) p->delay++;
+            if ((c = p->cnt) < 0x18) p->cnt = c + 1;
+            else if ((d = p->delay) < 4) p->delay = d + 1;
             else { p->rep = p->cur; p->delay = 0; }
         }
         p->rep &= 0xF0;
     }
     return ret;
 }
+#pragma pop
