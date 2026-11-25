@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.1%: history is ONE overlapping ushort array g_9b48a0 (x[1] is y[0]): ushort acc 0, loop j<2 {acc |= h[j]; h[j] = h[j+1];} then h[1] = a gives the target load/store order and keeps the or-with-zero (was 89.4%). Remaining: target builds a second base g_9b48a0+2 (separate t0/a2 regs; tried h pointer and a ushort[][2] view, both one base), r for a nonzero vs zero hoists andi a1,s1 above the loop (target does it in the else arm), clamp n>64 bnezl vs beqzl with j zero dup */
+/* NON-MATCHING best attempt: best 92.3%: separate extern symbol g_9b48a2 (0x9B48A2, [][2]) gives the target's second base (t0/a2), and volatile on both g_9b48a0/g_9b48a2 gives the serial load A/load B/or/store order (91.1 -> 91.8 -> 92.3). Loop: acc=0; j<2 {acc |= A[i][j]; A[i][j] = B[i][j];} B[i][0] = a. Remaining: andi a1,s1 for r=a (zero case) still hoisted above the loop (target does it in the else arm after b), acc zero init scheduled before the loads, clamp n>64 bnezl vs target beqzl (j=0 dup in delay slot), addu a0,v1,a0 operand order in e[head] address. Pragma opt_propagation off made it worse (89.7%). */
 #include "symbols.h"
 
 typedef struct Slot173330 {
@@ -22,7 +22,8 @@ typedef struct Slot173330 {
 } Slot173330;
 
 extern Slot173330 D_9B48C0[];
-extern unsigned short g_9b48a0[];
+extern volatile unsigned short g_9b48a0[][2];
+extern volatile unsigned short g_9b48a2[][2];
 extern void FUN_001717c0(void);
 
 /* FUN_00173330 0x173330, 672 bytes */
@@ -52,10 +53,10 @@ int FUN_00173330(int i, int a, int b)
     if (m & 0x2000) p->v[5] = b; else p->v[5] = 0;
     acc = 0;
     for (j = 0; j < 2; j++) {
-        acc |= ((unsigned short (*)[2])g_9b48a0)[i][j];
-        ((unsigned short (*)[2])g_9b48a0)[i][j] = ((unsigned short (*)[2])g_9b48a0)[i][j + 1];
+        acc |= g_9b48a0[i][j];
+        g_9b48a0[i][j] = g_9b48a2[i][j];
     }
-    ((unsigned short (*)[2])g_9b48a0)[i][1] = a;
+    g_9b48a2[i][0] = a;
     if (a) r = acc | a;
     else r = a;
     p->prev = p->cur;
