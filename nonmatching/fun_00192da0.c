@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.8%: block-local floats in C1 h14!=0 blocks (float y=11,w=15.5,h=512 before if(FUN_00192d60())) DO reproduce target's f20-f22 hoist and per-branch rematerialization; still left: the -1 arg target keeps in s3 (=> s5 for loop, frame 0xa0) but CW const-propagates our m=-1 (tried block int, function-level int, short m); other loops' g_3660c0 base-first scheduling (lui a0 %hi before addiu a1,v0,-28/sll a2) differs. Next: find what keeps -1 in a reg (non-const source? ptr/struct arg?) */
+/* NON-MATCHING best attempt: best 89.4%: KEY FIX (82.8->89.3): in C1 h14!=0 blocks assign the -1 and floats separately inside BOTH branches of if(FUN_00192d60()) ({float h,w,y; int m; if(..){h=512;m=-1;w=15.5;y=11;draw(s_366128)} else {same;draw(s_366120)}}) - two defs at the merge stop CW const-propagating m, so it stays in a saved reg (frame 0xa0, s5 saved, f20-f22 now match). short m adds dsll32/dsra32: use int. Still left: C1 loop regs reversed (target i=s2,m=s3,p=s4,x=s5; ours i=s4,x=s3,p=s2,m=s5: try declaring m/i/x/p in the block in other orders); other loops' g_3660c0 base-first scheduling (lui a0 %hi(g_3660c0) before lui 0x4150/addiu a1,v0,-28) and a load-delay nop in the 552 loop (ours 3048 vs 3024 bytes). optsweep pragma not tried this round. */
 #include "symbols.h"
 #include "scene.h"
 #include "settings.h"
@@ -22,7 +22,6 @@ void FUN_00192da0(char *a)
     int i, x, c;
     char *p;
     int s1;
-    short m;
     Side *s0;
 
     if (FUN_003542b0() != 0) {
@@ -68,11 +67,13 @@ void FUN_00192da0(char *a)
                         switch (s1) {
                         case 0:
                             if (s0->h14 != 0) {
-                                float y = 11.0f, w = 15.5f, h = 512.0f;
-                                m = -1;
+                                float h, w, y;
+                                int m;
                                 if (FUN_00192d60()) {
+                                    h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     FUN_001788c0(64.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
+                                    h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     FUN_001788c0(64.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
@@ -85,11 +86,13 @@ void FUN_00192da0(char *a)
                             break;
                         case 1:
                             if (s0->h14 != 0) {
-                                float y = 11.0f, w = 15.5f, h = 512.0f;
-                                m = -1;
+                                float h, w, y;
+                                int m;
                                 if (FUN_00192d60()) {
+                                    h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     FUN_001788c0(496.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
+                                    h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     FUN_001788c0(496.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
