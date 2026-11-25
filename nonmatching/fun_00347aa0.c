@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4% (was 91.8%): switch(v) with case 90..97 (not switch(v-90)) fixed the v-90 recompute/hoist; a = (a == 0) ? 2 : a - 1 fixed the 0x400 bnezl polarity. Remaining: c (unsigned short, s2) gets CSE'd as andi copy (a2) in the v<90 store/compare and cases 94/95 (target uses s2 raw for c+1/c-1, re-andi per use; ours +4 bytes), target loads g_3d4c58[a] before g_3d4060 in v<90 store; 0x4000 addu operand order (c*2 + base). Tried: plain c vs (c&0xffff) (no change), temp for g_3d4c58[a] (no change), p = c*2 + g (no change) */
+/* NON-MATCHING best attempt: best 96.0% (was 94.4%): opt_unpromotetypes pragma gives the right length (94.8%); c++/c-- instead of c = c +/- 1 makes the increments use raw s2 like the target (96.0%); inlining the g_3d4c58[a] temp made no change. Remaining: in the v<90 store the target loads g_3d4c58[a] before g_3d4060 and does andi c after both loads (ours does andi c+slti first); case 95 sll/lw registers swapped (a0/a1); the 0x4000 path addu a1 is c*2+base in the target, base+c*2 in ours (writing g + c*2 or (ushort*)g + c changed nothing); the jump table needs its own --rodata (@91 vs jtbl_00405210). Next: permuter on the v<90 block, or try writing the store address as a separate pointer temp after the g_3d4c58 load */
 #include "symbols.h"
 
 extern unsigned short g_1dfbe92, g_1dfbe94;
@@ -13,6 +13,8 @@ extern void FUN_00127120(void *, void *, int);
 extern void *FUN_001272d8(void *, int, int);
 
 /* FUN_00347aa0 0x347AA0, 816 bytes */
+#pragma push
+#pragma opt_unpromotetypes on
 void FUN_00347aa0(void)
 {
     unsigned short a = g_1dfbe90;
@@ -33,10 +35,9 @@ void FUN_00347aa0(void)
         else
             FUN_0014e3f0(318, 0);
         if (v < 90) {
-            unsigned short t = g_3d4c58[a];
-            *(unsigned short *)(g_3d4060 + c * 2 + 0x220) = v + t;
+            *(unsigned short *)(g_3d4060 + c * 2 + 0x220) = v + g_3d4c58[a];
             if (c < 7)
-                c = c + 1;
+                c++;
         } else {
             switch (v) {
             case 90:
@@ -54,7 +55,7 @@ void FUN_00347aa0(void)
                 break;
             case 95:
                 if (c < 7 && *(unsigned short *)(g_3d4060 + c * 2 + 0x220) != 0xffff)
-                    c = c + 1;
+                    c++;
                 break;
             case 96:
                 FUN_00343580(g_1dfbea0);
@@ -84,13 +85,14 @@ void FUN_00347aa0(void)
     } else if (q & 0x4000) {
         char *p;
         FUN_0014e3f0(318, 0);
-        p = (c & 0xffff) * 2 + g_3d4060;
+        p = (char *)((unsigned short *)g_3d4060 + (c & 0xffff));
         if (*(unsigned short *)(p + 0x220) != 0xffff)
             FUN_00127120(p + 0x220, g_3d4060 + ((c & 0xffff) + 1) * 2 + 0x220, 16);
         else if (c)
-            c = c - 1;
+            c--;
     }
     g_1dfbe90 = a;
     g_1dfbe92 = s;
     g_1dfbe94 = c;
 }
+#pragma pop
