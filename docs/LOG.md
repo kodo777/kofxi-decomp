@@ -804,3 +804,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   - the 29 sweep rows still differing in length, fewest length-difference words first;
   - the 12 rows revived on 2026-11-25 that aren't sweep rows, by best %. The other 19 revived rows are sweep rows.
 - The 12 sweep rows also in build/permuter_queue.tsv are still skipped until the permuter has run them (existing peek rule), as are register-only rows the permuter hasn't tried.
+- The new test-batch scenario `order` caught a bug: the rank was the line index, comments included, so the last 3 listed rows tied with unlisted ones. Fixed it (the rank now counts listed rows only). `doneint` drops the order file in its setup. test-batch ALL PASS (145).
