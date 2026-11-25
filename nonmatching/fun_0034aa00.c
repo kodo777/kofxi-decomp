@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.3%: unsigned int g_1dfbe80 + FUN_0034a7d0(long) fixes the lwu arg. Remaining: CW always loads volatile g_3d4098 before g_1dfbe80 (both operand orders of E()); count reload via s0 root base only with volatile Grp *root (then 78.3%, also volatile g_1dfbe80 did not change the g_3d4098-first order). Untried: g_3d4098 non-volatile cast at use, index in a local temp before the add, NameEnt* typed global */
+/* NON-MATCHING best attempt: best 92.0%: *(char **)&g_3d4098 (non-volatile view at use) fixes the whole inner body (82.3->92.0, g_1dfbe80 now loaded first); optsweep hint opt_rotateloops off is wrong here (83.1%, target loops are rotated). Remaining: prologue only - target keeps root in s0 and tests lw 4(s0) (ours folds to %lo(g_1dedddc0+4)), and i/g/j/it regs s4/s2/s3/s1 vs ours s3/s4/s2/s1 plus a nop after move s1; volatile Grp *root/g gave no change (92.0). Untried: root as a separate function-scope temp assigned after i=0, while loops, g index form root[i] */
 #include "symbols.h"
 
 extern unsigned int g_1dfbe80;
@@ -18,7 +18,7 @@ typedef struct Grp {
 } Grp;
 extern Grp g_1dedddc0;
 
-#define E() (g_1dfbe80 * 0x22 + g_3d4098)
+#define E() (g_1dfbe80 * 0x22 + *(char **)&g_3d4098)
 
 /* FUN_0034aa00 0x34AA00, 432 bytes */
 void FUN_0034aa00(void)
