@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.3% (this run 77.3%): computing y=(int)f*16+0x7100 before the flag test, or via an inline scaleY(y) helper, keeps the target's separate addiu 0x7100 / addiu -0x8000 (no -0xf00 fold) but then the conversion is hoisted out of the branch (target duplicates lwc1/trunc/sll/addiu 0x7100 in both arms with beqzl); a ternary folds to -0xf00 like if/else. Untried: macro-duplicated expression in both arms with a volatile/separate temp, p reg alloc */
+/* NON-MATCHING best attempt: best 83.3% (this run 74.3%): the queue's optsweep hint opt_rotateloops off makes it worse (66.0%): the target loop IS rotated (beqz s5 guard + bnez back-edge). An inline scaleY() called from the if-arm still folds to -0xf00. #pragma opt_propagation off around the saved code keeps the target's separate addiu 0x7100 / addiu -0x8000 in the if-arm (fold gone) but the function grows to 720 bytes (ori 0x8000 const hoisted, other propagation lost). Next: find a source form that blocks only that fold (e.g. a z temp reused elsewhere) under default opts, or opt_propagation off plus fixes for the rest */
 #include "symbols.h"
 
 /* FUN_00314180 0x314180, 688 bytes */
