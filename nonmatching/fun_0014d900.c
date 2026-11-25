@@ -1,9 +1,11 @@
-/* NON-MATCHING best attempt: best 83.3%: real diff is not just a0/v1: target switches on a separate copy (v1=a0&0xff) of the clamped idx (a0), testing 2,1,0 in order with case-2 beql entry; ours coalesces idx and switch value into v1 and tests 0 first (beqzl). Tried (parked retry): inline helper u8 param for clamp+switch (81.4%), inline helper for switch only (81.4%), unsigned int idx with u8 casts (83.3%). Untried: struct/global u8 field for idx, permuter */
+/* NON-MATCHING best attempt: best 98.8%: #pragma opt_dead_code off + switch cases written 0,1,2 (not 2,1,0; CW emits compares in reverse order, gives target's 2,1,0 beql order) + parenthesised ((u8)(i+3) | 0x200): 83.3 -> 89.2 -> 98.8%. Left: register-only v0/v1 swap in the case body (target holds u8(i)+3 in v0 and the -0x1000 mask in v1; ours the other way). Temp t for the low bits: no change. If-chain instead of switch: 73.6%. Next: opt_common_subs off, a & 0xFFFFF000 / operand order, permuter (register-only) */
 #include "symbols.h"
 
 extern float FUN_0019f230(void);
 
 /* FUN_0014d900 0x14D900, 224 bytes */
+#pragma push
+#pragma opt_dead_code off
 int FUN_0014d900(int a)
 {
     unsigned char n = 5.0f * FUN_0019f230();
@@ -12,10 +14,13 @@ int FUN_0014d900(int a)
         i = 0;
     }
     switch ((unsigned char)i) {
-    case 2:
-    case 1:
     case 0:
-        a = (a & ~0xFFF) | (unsigned char)((unsigned char)i + 3) | 0x200;
+    case 1:
+    case 2:
+        {
+            int t = (unsigned char)((unsigned char)i + 3) | 0x200;
+            a = (a & ~0xFFF) | t;
+        }
         break;
     default:
         a = -1;
@@ -23,3 +28,4 @@ int FUN_0014d900(int a)
     }
     return a;
 }
+#pragma pop
