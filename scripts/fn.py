@@ -140,7 +140,7 @@ elif cmd == 'peek':
             cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)
                     and ('FUN_%08X' % int(c[2], 16)) not in inperm]
             # config/parked_order.txt (optional): listed rows first, in file order (e.g. phase 2: pragma-sweep rows by % after the pragma, then revived rows)
-            order = {int(l.split()[0], 16): i for i, l in enumerate(open('config/parked_order.txt')) if l.startswith('0x')} if os.path.exists('config/parked_order.txt') else {}
+            order = {int(a, 16): i for i, a in enumerate(l.split()[0] for l in open('config/parked_order.txt') if l.startswith('0x'))} if os.path.exists('config/parked_order.txt') else {}   # rank among listed rows (not line number)
             cand.sort(key=lambda c: (order.get(int(c[2], 16), len(order)), -P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
             c = cand[0] if cand else None
         else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
