@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4%: pass-5 parked retry (3 attempts, no change): moving the clear loop before/after the best.a/best.b loads, an inline clr(p,unsigned n) helper under file-wide opt_unroll_loops off, and a memset-style clr(volatile void *, sizeof hi) with an internal pointer copy all give identical code (ours p/n in a3/a4 + li 2 first, target v1/v0 + li 2 after the loads; target avoids $8-$11 entirely: slot base t0, idx t1, ours a4/a5; plus one extra nop). Untried: removing volatile from best/hi with another unroll stopper, extra params, permuter on reg alloc */
+/* NON-MATCHING best attempt: best 94.4%: parked retry 2026-11-26 (3 attempts): the optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off is WORSE here (85.7%): it unfolds the g_slots+0x4155 constant that the '- 0' trick folds, so do not use it; best = *(Pair *)&g_35e3b8 struct copy, early-return clr (if (!p) return; do..while), and non-volatile hi (address-taken via clr, still kept in memory) all give identical code. Left: li 2 scheduled before the loads with p/n in a3/a4 (target v1/v0, li 2 after the second lh), and two extra nops (after the clr loop before its exit label, and after the first if body in the slot loop; target has the latter only after the second if). Untried: permuter on reg alloc, writing the clr loop inline without a helper/if, other body orders for the two ifs */
 #include "symbols.h"
 #include "slot.h"
 
@@ -19,13 +19,14 @@ extern short g_35e3ba; /* 0x35E3BA */
 static inline void clr(volatile void *dst, unsigned int n)
 {
     volatile unsigned char *p = (volatile unsigned char *)dst;
-    if (p != 0) {
-        do {
-            *p = 0;
-            n--;
-            p++;
-        } while (n != 0);
+    if (p == 0) {
+        return;
     }
+    do {
+        *p = 0;
+        n--;
+        p++;
+    } while (n != 0);
 }
 
 #pragma opt_unroll_loops off
@@ -33,7 +34,7 @@ static inline void clr(volatile void *dst, unsigned int n)
 unsigned char FUN_0014cf30(unsigned char a, unsigned char b, unsigned char c)
 {
     volatile Pair best;
-    volatile Best hi;
+    Best hi;
     unsigned char i;
 
     best.a = g_35e3b8;
