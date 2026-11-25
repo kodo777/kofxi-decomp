@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.8%: unsigned short FUN_00171b30 / unsigned char FUN_0018a0e0 return types and non-volatile flag fix the 0xffff masks and move w&0x3f after the calls (89.0->89.8). Remaining: r (target s8) still spilled to stack with flag, frame 0xd0 vs 0xc0; a/c param regs swapped (target a->s0 shared with mask, c->s1); n/mask and i/w swapped. Declaration order, int vs uchar params, r init vs if(!p) r=0 make no difference (r=0 init with reordered decls 87.6%). Next: permuter, or a source shape that shortens r's live range */
+/* NON-MATCHING best attempt: best 93.5%: #pragma push/opt_dead_code off/pop + no r init (r = 0 only in an else of if(p)) + mask &= (unsigned short)bit fixes s8/r, frame, the mask loop and the final w&mask test (89.8->93.5). Remaining: first loop not rotated (ours b to bottom test, target blez n guard with b&0x200 hoisted to s7 and lhu w duplicated in preheader), so w&0x3f lands in s7 around the 0x18a0e0/0x18a010 calls; a/c param regs swapped (target a->s0 then mask, c->s1); 8 extra bytes (2 nops). Next: a loop shape or pragma (opt_loop_invariants/opt_rotateloops interplay with opt_dead_code off) that rotates the first loop */
 #include "symbols.h"
 extern unsigned short *FUN_0018de30(int a, int b);
 extern int FUN_00171ab0(int a);
@@ -6,6 +6,8 @@ extern unsigned short FUN_00171b30(int a, int b);
 extern unsigned char FUN_0018a0e0(int a);
 extern char *FUN_0018a010(int a);
 
+#pragma push
+#pragma opt_dead_code off
 unsigned char FUN_0018e400(int a, int b, int c)
 {
     unsigned short mask;
@@ -13,7 +15,7 @@ unsigned char FUN_0018e400(int a, int b, int c)
     signed char list[5];
     unsigned short *p;
     int n;
-    unsigned char r = 0;
+    unsigned char r;
     unsigned short w;
     int i;
     unsigned char ok;
@@ -64,7 +66,7 @@ unsigned char FUN_0018e400(int a, int b, int c)
                 int bit = 0x100 << i;
                 if (mask & bit) {
                     r = i;
-                    mask = mask & bit;
+                    mask &= (unsigned short)bit;
                 }
             }
             if (!(w & mask))
@@ -78,6 +80,9 @@ unsigned char FUN_0018e400(int a, int b, int c)
             }
             r = list[(unsigned char)(cnt * rand_unitFloat())];
         }
+    } else {
+        r = 0;
     }
     return r;
 }
+#pragma pop
