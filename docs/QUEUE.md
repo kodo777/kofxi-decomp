@@ -580,7 +580,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 568 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
 | 569 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 570 | 0x1a2ca0 | FUN_001a2ca0 | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
-| 571 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | failed | best 99.6%: #pragma push/opt_dead_assignments off/pop around the function + shift temp 's = r << (a-33); if (s & (g_9bec80 & 0x3fff)) return r; return 0;' fixes the and operand order (99.1% -> 99.6%; swapping the C operands of & did nothing). Only diff left: slti a0,41 (and its bnezl) uses v0 instead of at (v0 held 255 for the bnel just before). Untried: nested if (a != 255) form under the pragma, a > 40, goto single exit, permuter (register-only diff) |
+| 571 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | parked | parked tier 20261125-195908: 99.6% (register 2/23) -> permuter / batch note: best 99.6%: #pragma push/opt_dead_assignments off/pop around the function + shift temp 's = r << (a-33); if (s & (g_9bec80 & 0x3fff)) return r; return 0;' fixes the and operand order (99.1% -> 99.6%; swapping the C operands of & did nothing). Only diff left: slti a0,41 (and its bnezl) uses v0 instead of at (v0 held 255 for the bnel just before). Untried: nested if (a != 255) form under the pragma, a > 40, goto single exit, permuter (register-only diff) |
 | 572 | 0x3036f0 | FUN_003036f0 | 96 | leaf | - |  | matched | src/fun_003036f0.c |
 | 573 | 0x307040 | FUN_00307040 | 96 | leaf | - |  | matched | src/fun_00307040.c |
 | 574 | 0x309dc0 | FUN_00309dc0 | 96 | leaf | - |  | matched | src/fun_00309dc0.c |
