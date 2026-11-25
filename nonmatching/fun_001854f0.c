@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.0%: size now matches; 'h3a4 = h3a4 & ~0x80' (not &=) gives target's li -129/and (90.4->92.0). Left: prologue order (target does dsll32/dsra32 + andi v&0xf before lui g_sides+0x28; declaring lo/hi before side made no change), addu operand order of q=idx+arg (target a3,s3; ours s3,a3 for both &arg->b0a[idx] and idx+arg->b0a), ternary d: target beqz (not beqzl) with d in a1 and lh h14 scheduled after li 0x2a0, addu h14,d operand order. Untried: x0 = (short)d + h14, d as short, q=(char*)arg+idx+10 */
+/* NON-MATCHING best attempt: best 95.7%: #pragma opt_rebuildconditionals off (92.0->92.2) + d=-0x4e0; if(b13&2) d=0x4e0; instead of ternary gives target's beqz/li a1 and h14 order (92.2->95.7); lo declared before hi. Only prologue left: target sign-extends v and andi v&0xf before lui g_sides+0x28 (ours computes lo late, regs a4/a5/a6 vs t0/t1/t2), addu a1,a2,a1 order of b28 index, and q=idx+arg addu a3,s3 vs s3,a3. Untried: q=(char*)arg+idx+10, lo as unsigned char, lo inlined into b28 index; permuter candidate */
 #include "symbols.h"
 #include "scene.h"
 
@@ -41,10 +41,12 @@ extern F1854f0Ret *FUN_00189f60(int);
 extern unsigned short tbl_363e90[];
 
 /* FUN_001854f0 0x1854F0, 560 bytes */
+#pragma push
+#pragma opt_rebuildconditionals off
 void FUN_001854f0(F1854f0Arg *arg, short v)
 {
-    unsigned char hi = (v & 0xf0) >> 4;
     int lo = v & 0xf;
+    unsigned char hi = (v & 0xf0) >> 4;
     int s = arg->side * 0x248;
     F1854f0Obj **mp = (F1854f0Obj **)((char *)&g_sides[0].memberPtr[0] + s);
     unsigned char idx = ((unsigned char *)&g_sides[0].b28 + s)[lo];
@@ -69,7 +71,9 @@ void FUN_001854f0(F1854f0Arg *arg, short v)
             int d;
             arg->b13 = s2->b8c;
             arg->h14 = *p;
-            d = (arg->b13 & 2) ? 0x4e0 : -0x4e0;
+            d = -0x4e0;
+            if (arg->b13 & 2)
+                d = 0x4e0;
             s1->x0 = arg->h14 + (short)d;
         }
         s1->x2 = 0x2a0;
@@ -91,3 +95,4 @@ void FUN_001854f0(F1854f0Arg *arg, short v)
         }
     }
 }
+#pragma pop
