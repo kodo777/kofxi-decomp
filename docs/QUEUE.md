@@ -673,7 +673,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 661 | 0x32bb50 | FUN_0032bb50 | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 663 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
-| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | failed | best 96.2%: pragma push/opt_strength_reduction off/no_branch_likely on/pop + for(i=0,s=g_35c258,k=0;...) with p=&g_411d20[k], j=0 before lo/hi, *p = j ? hi : lo, decl order s before k (94.7->96.2). Left: g_411d20 base in v1 and lo in a1 (target base a1, lo v1), and target has an extra nop after else-arm move v0,v1 before the join (ours 1 word short). Untried: if(j)*p=hi;else *p=lo; (separate stores), lo/hi decl order, opt_repositioncode for the nop |
+| 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked tier 20261126-092500: 80% -> 96.2% (gain) / batch note: best 96.2%: pragma push/opt_strength_reduction off/no_branch_likely on/pop + for(i=0,s=g_35c258,k=0;...) with p=&g_411d20[k], j=0 before lo/hi, *p = j ? hi : lo, decl order s before k (94.7->96.2). Left: g_411d20 base in v1 and lo in a1 (target base a1, lo v1), and target has an extra nop after else-arm move v0,v1 before the join (ours 1 word short). Untried: if(j)*p=hi;else *p=lo; (separate stores), lo/hi decl order, opt_repositioncode for the nop |
 | 665 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
 | 666 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
