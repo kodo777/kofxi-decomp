@@ -1,7 +1,12 @@
-/* NON-MATCHING best attempt: best 85.9%: target keeps const 1 in a1 (daddiu a1,zero,1) and does addu a1+(u8)(v*2). Retry 20261122 (3 att): bitfield struct by value {lo:8,hi:4,rest:20} -> goes through stack (a.hi=1 does emit daddiu reg,zero,1, so a bitfield store of const 1 is a lead: try a union{u32 w; struct bits} local returned as .w); lo=v*2; lo+=1 -> 81.8%; nested static inlines mk(a,u8 base,u8 x)/sel(a,u8 i) with base=1 -> 81.8% (folded). Code below is the 85.9% attempt. */
+/* NON-MATCHING best attempt: best 85.9%: parked tier 20261126 (3 att): optsweep hint is wrong for this row, '#pragma no_branch_likely on' gives 78.2% (target uses bc1tl/bnezl; drop it); plain local 'u8 base=1' -> 85.9% (folded to addiu +1); static inline add8(u8 x,u8 y){return y+x;} called add8(v*2,1) -> 85.9% (folded). Target has sll a0=v*2 and daddiu a1,zero,1 in arg regs, and andi v0,v1 copies v on both paths, so a non-inlined-looking arg pass of (v*2, 1): untried: an inline with more params/statements, the 1 coming from a global const/enum or a struct field, a u64/long arg, the union{u32 w; bits} return */
 #include "symbols.h"
 
 extern float FUN_0019f230(void);
+
+static inline unsigned char add8(unsigned char x, unsigned char y)
+{
+    return y + x;
+}
 
 /* FUN_0014ddf0 0x14DDF0, 176 bytes */
 unsigned int FUN_0014ddf0(unsigned int a)
@@ -10,5 +15,5 @@ unsigned int FUN_0014ddf0(unsigned int a)
     if (v >= 4) {
         v = 0;
     }
-    return (a & ~0xFFF) | ((unsigned char)(1 + (unsigned char)(v * 2)) | 0x100);
+    return (a & ~0xFFF) | (add8(v * 2, 1) | 0x100);
 }
