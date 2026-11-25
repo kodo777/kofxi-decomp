@@ -316,6 +316,8 @@ segments:
       - [0x45E20, c, fun_00145d20]   # game
       - [0x45F30, c, fun_00145e30]   # game
       - [0x45F50, asm, game_145e50]   # game
+      - [0x460C0, c, fun_00145fc0]   # game
+      - [0x46230, asm, game_146130]   # game
       - [0x463A0, c, fun_001462a0]   # game
       - [0x46510, c, fun_00146410]   # game
       - [0x46530, c, fun_00146430]   # game
