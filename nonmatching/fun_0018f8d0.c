@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.6%: 1000 vs 996 bytes. New: seeded D_9bcbxx names no longer link, use g_bc1_0..9/g_bc1_s; z is the constant g_bc1_2[0][0] (unindexed lwc1 %lo); al is unsigned char (target andi 0xff before sll 24); v[0..3].c as chain v[0].c=v[1].c=v[2].c=v[3].c=col|al<<24 matches the 6c,5c,4c,3c store order. Remaining: g_sides+0x28/0x154/0x156 address order at the top (idx+(base+side*0x248) did not help), v[10].x store before div, t0/t1 FP regs, col lands in v1 not a0, v[4..7]/v[8..11] .c store order (target: v0=0 for cc,dc,ec then sw zero bc) */
+/* NON-MATCHING best attempt: best 91.3%: optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off took 87.6% -> 91.3% (saved file has it). Saved code is 91.2%: moving 'unsigned int col' to the last local declaration puts col in a0 as in target (fixes all ori a0 lines); but the saved zero chain v[8].c=0; v[11]=v[10]=v[9]=v[8].c reloads v[8] (+1 insn) - next step: revert that to 'v[8].c=0; v[11].c=v[10].c=v[9].c=0;' (the 91.3% form) and keep the col move. Chain v[11]=v[10]=v[9]=v[8]=0 and col=MEMS(s0e) reuse changed nothing. Remaining: target keeps 0 in v0 (move v0,zero) for cc/dc/ec stores; v[10].x swc1 0xd0 before first div.s; FP regs t0/t1 f4/f7 (ours f3/f2) and t0..t3 int regs (ours a4..a7) */
 #include "symbols.h"
 #include "scene.h"
 
@@ -25,17 +25,19 @@ extern int FUN_003542b0(void);
 #define MEMS(fld) (*(short *)((char *)&g_sides[0].member[0].fld + side * 0x248 + sel * 0x20))
 
 /* FUN_0018f8d0 0x18F8D0, 1008 bytes */
+#pragma push
+#pragma opt_addtogetherconstantpartsoftreeexpressions off
 void FUN_0018f8d0(int side, int idx)
 {
     GV v[12];
     int i;
     float t0, t1, ex, ey, x0, y0, y1, d, z;
-    unsigned int col;
     unsigned char al;
     unsigned char sel;
     short sa, sb;
     GV *p;
     float e;
+    unsigned int col;
 
     if (FUN_003542b0() != 0) return;
     sel = *(idx + ((unsigned char *)&g_sides[0].b28 + side * 0x248));
@@ -94,6 +96,7 @@ void FUN_0018f8d0(int side, int idx)
     v[0].c = v[1].c = v[2].c = v[3].c = col | (al << 24);
     v[4].c = (al << 24) | 0xFF0000; v[5].c = (al << 24) | 0xFF0000; v[6].c = (al << 24) | 0xFF0000; v[7].c = (al << 24) | 0xFF0000;
     v[8].c = 0;
-    v[11].c = v[10].c = v[9].c = 0;
+    v[11].c = v[10].c = v[9].c = v[8].c;
     FUN_00304b30(v, 12, 1);
 }
+#pragma pop
