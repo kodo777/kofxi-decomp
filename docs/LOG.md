@@ -796,3 +796,11 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - fn.py `parked-phase new` truncated config/parked_phase.txt before reading it (wrote an empty phase; test-batch had passed on the empty
   phase because its checks compared against the same empty value). Fixed (read first), phase set to 2; test-batch now requires a numeric
   phase. test-batch ALL PASS (144 checks) after the fix.
+
+## 2026-11-25 phase 2 order
+- Moved the 112 sweep rows from retry back to parked, so they go through the parked tier. Its prompt (`fn.py brief`) includes the queue note, which carries the pragma hint. The retry tier gives no brief.
+- New config/parked_order.txt, read by `fn.py peek --tier parked` (listed rows first, in file order), with 153 rows:
+  - the 112 same-length sweep rows, by estimated % after the pragma, (words − differing words) / words from the gap.sh sweep build (an objdiff % wasn't computed for each variant);
+  - the 29 sweep rows still differing in length, fewest length-difference words first;
+  - the 12 rows revived on 2026-11-25 that aren't sweep rows, by best %. The other 19 revived rows are sweep rows.
+- The 12 sweep rows also in build/permuter_queue.tsv are still skipped until the permuter has run them (existing peek rule), as are register-only rows the permuter hasn't tried.

@@ -22,7 +22,7 @@
                             start/check/done refuse while there is one. --fresh: also the struct sizes in calib/symbols.tsv are up to date
   defer ADDR "reason"       parked/failed/retry/blocked row -> `deferred`: given up for now (no tier picks it; make status counts it); `revive ADDR` makes it `parked` again,
                             `retry ADDR` sends it to the retry tier; `deferred` lists them
-  peek [--tier retry|todo|parked]  next address a batch would take; parked tier: parked rows by best % (closest first, then smaller), skipping rows
+  peek [--tier retry|todo|parked]  next address a batch would take; parked tier: rows listed in config/parked_order.txt first (file order), then parked rows by best % (closest first, then smaller), skipping rows
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
@@ -139,7 +139,9 @@ elif cmd == 'peek':
                 except OSError: pass
             cand = [c for _, c in R if c[8] == 'parked' and int(c[2], 16) not in done and not (kind.get(int(c[2], 16)) == 'register' and int(c[2], 16) not in ptried)
                     and ('FUN_%08X' % int(c[2], 16)) not in inperm]
-            cand.sort(key=lambda c: (-P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
+            # config/parked_order.txt (optional): listed rows first, in file order (e.g. phase 2: pragma-sweep rows by % after the pragma, then revived rows)
+            order = {int(l.split()[0], 16): i for i, l in enumerate(open('config/parked_order.txt')) if l.startswith('0x')} if os.path.exists('config/parked_order.txt') else {}
+            cand.sort(key=lambda c: (order.get(int(c[2], 16), len(order)), -P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
             c = cand[0] if cand else None
         else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)
     else: c = next((c for _, c in R if c[8] == 'todo'), None) or next((c for _, c in R if c[8] == 'retry'), None)   # retry rows come last
