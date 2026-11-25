@@ -555,7 +555,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 543 | 0x12f960 | FUN_0012f960 | 96 | leaf | - |  | matched | src/fun_0012f960.c |
 | 544 | 0x13bc90 | FUN_0013bc90 | 96 | leaf | - |  | matched | src/fun_0013bc90.c |
 | 545 | 0x13d860 | FUN_0013d860 | 96 | leaf | - |  | matched | src/fun_0013d860.c |
-| 546 | 0x14d9e0 | FUN_0014d9e0 | 96 | leaf | - |  | parked | optsweep 2026-11-25: `#pragma push` / `#pragma no_branch_likely on` / ... / `#pragma pop` around the function takes the saved attempt from length differs by 1 words to 20 words differ (gap.sh build, nothing else changed); start from that, then fix the rest / parked tier 20261123-212351: 66.5% -> 89.2% (gain) / batch note: best 89.2%: making c a reassigned uchar PARAM (FUN(unsigned a, unsigned char c){ c = 42; switch... c += 2/1 }) stops the constant folding (66.5% -> 89.2%; ushort local+casts and a static inline add helper still folded). Remaining: case compare order is target 4,3,2 vs ours 2,4,3, and the case-4 arm sits at the end (beql to join). Next: reorder case labels / if-chain with the param, or c as int param |
+| 546 | 0x14d9e0 | FUN_0014d9e0 | 96 | leaf | - |  | matched | src/fun_0014d9e0.c |
 | 547 | 0x1527b0 | FUN_001527b0 | 96 | leaf | - |  | matched | src/fun_001527b0.c |
 | 548 | 0x1609e0 | FUN_001609e0 | 96 | leaf | - |  | matched | done before the queue existed |
 | 549 | 0x161db0 | FUN_00161db0 | 96 | leaf | - |  | matched | src/fun_00161db0.c |
