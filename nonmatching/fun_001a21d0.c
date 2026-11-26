@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.1%: unsigned char i (FUN_001a3130/1a2570 take unsigned char, others int -> andi s4 CSE), register pointer locals, if(v!=7&&v!=4){*s3=3}else.., case 3: default:, and '*s7 = call(); r = *s7;' fixed the hoist (85.4->95.1). Left: ours puts s7 ptr and r both in s0 (sw v0,0(s0); move s0,v0 after), target keeps s7 separate and stores s0 (move s0,v0; bnez; sw s0,0(s7)) -> one fewer saved reg, frame 0x90 vs 0xa0. Next: try 'r = call(); *s7 = r;' / s7 used again later in this shape */
+/* NON-MATCHING best attempt: best 98.6%: #pragma push/opt_propagation off/pop + 'r = call(); *s7 = r;' (s7 now stays in s7, call shape matches) + loop as 'i = 0; do { ... i++; } while (i < 2);' (the pragma alone adds a pre-test slti/beqz; do-while removes it) (95.1 -> 98.6). Left: s3/s4 swapped (target i&0xff in s4, s3 = &g_9bea10[i]; ours the reverse) and target has 2 extra nops around case 1 *s3=3 store (lines 87/91, unfilled delay slots). Tried without pragma: r=call;*s7=r (91.1), r=*s7=call (91.1), register int r (no change). Next: declaration order of i vs s3, i as int with (unsigned char) casts at calls, if/else form of case 1 */
 #include "symbols.h"
 
 extern int FUN_0011d3f0(int, int);
@@ -20,20 +20,23 @@ extern unsigned char g_9bea14;
 extern unsigned short g_9bea26, g_9bea32;
 
 /* FUN_001a21d0 0x1A21D0, 928 bytes */
+#pragma push
+#pragma opt_propagation off
 void FUN_001a21d0(void)
 {
     unsigned char i;
-    for (i = 0; i < 2; i++) {
+    i = 0;
+    do {
         register int *s7 = &(&g_9bea38)[i];
         register unsigned char *s3 = g_9bea10[i];
         register unsigned char *s2 = g_9bea18[i];
         register unsigned char *s1 = g_9bea08[i];
         register unsigned char *s6 = g_9bea00[i];
         register char *s8 = g_9be8c0[i];
-        int r;
+        register int r;
         int v;
-        *s7 = FUN_0011d3f0(i, 0);
-        r = *s7;
+        r = FUN_0011d3f0(i, 0);
+        *s7 = r;
         if (r == 0) {
             *s3 = 0;
             *s2 = 0;
@@ -87,7 +90,8 @@ void FUN_001a21d0(void)
             }
             break;
         }
-    }
+        i++;
+    } while (i < 2);
     if (g_9bea10[0][0] != 3) {
         g_9bea20 = 0;
         g_9bea22 = 0;
@@ -103,3 +107,4 @@ void FUN_001a21d0(void)
     FUN_001a2f50(g_9be8c0);
     FUN_001a2f50(g_9be960);
 }
+#pragma pop
