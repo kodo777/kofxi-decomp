@@ -1700,7 +1700,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1688 | 0x14a930 | FUN_0014a930 | 128 | rest | calls2 | 0018b4f0 0018b5a0 | matched | src/fun_0014a930.c |
 | 1689 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
 | 1690 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
-| 1691 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | stage_outcode cam_outcode | parked | parked tier 20261119-235940: 98.6% register-only -> permuter / batch note: best 98.6%: same regalloc diff (ours or/truncate in v1/a0, target v0). Parked retry 2026-11-20 also tried: unsigned short-returning externs (as in src/fun_00142170.c), single-expression b, b/= split (95.5%, drops one andi), separate unsigned short a (94.8%), static inline helper, struct Obj with flags member, int b = (unsigned short)(...): all identical 98.6% or worse |
+| 1691 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | stage_outcode cam_outcode | matched | src/fun_00152150.c |
 | 1692 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | matched | src/fun_00154680.c |
 | 1693 | 0x156910 | FUN_00156910 | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
 | 1694 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | matched | src/fun_00158fb0.c |

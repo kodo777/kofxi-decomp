@@ -495,7 +495,7 @@ segments:
       - [0x51BF0, c, fun_00151af0]   # game
       - [0x51DB0, c, fun_00151cb0]   # game
       - [0x521E0, c, fun_001520e0]   # game
-      - [0x52250, asm, game_152150]   # game
+      - [0x52250, c, fun_00152150]   # game
       - [0x522D0, c, fun_001521d0]   # game
       - [0x52320, c, fun_00152220]   # game
       - [0x52390, c, fun_00152290]   # game
