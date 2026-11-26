@@ -2183,7 +2183,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2171 | 0x18c1f0 | FUN_0018c1f0 | 224 | rest | calls1,fpu | 0018a210 | matched | src/fun_0018c1f0.c |
 | 2172 | 0x191cf0 | FUN_00191cf0 | 224 | rest | calls4,rodata1 | task_create 00155ca0 00323890 00323b40 | matched | src/fun_00191cf0.c |
 | 2173 | 0x195950 | FUN_00195950 | 224 | rest | calls1 | 00164b90 | matched | src/fun_00195950.c |
-| 2174 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | parked | parked tier 20261119-011500: 99.4% register-only -> permuter / batch note: best 99.4%: saved-reg assignment of params (target s4=a1,s3=a3,s2=a0; ours always s4=a0,s3=a1,s2=a3) unaffected by: a0++ int* walk, local copy of a0, store order, early return. 'if (v) {...; return v;} return 0;' gets target beqzl+v0=zero but tail temps then a1/a0 vs a0/v1 (93.8%). Register-only: permuter |
+| 2174 | 0x1985d0 | FUN_001985d0 | 224 | rest | calls3,rodata1 | task_create 0019f5c0 001a5270 | failed | best 99.4%: lead: 'char *d = a0->data;' hoisted to the top gives target s4=a1,s3=a3 (then d=s1,v=s2 and an early addiu, 93.3%), so a0's live range decides the colouring. No gain: late copy 'H *h = a0' (also under opt_propagation off), static inline helper for the task setup, a0->data store last, 'if (v==0) return 0;' (89.1%). Register-only: permuter |
 | 2175 | 0x19be70 | FUN_0019be70 | 224 | rest | calls4 | 00155ca0 00197ff0 0019bf50 0019c400 | matched | src/fun_0019be70.c |
 | 2176 | 0x19ecc0 | FUN_0019ecc0 | 224 | rest | calls1 | 0017c410 | matched | src/fun_0019ecc0.c |
 | 2177 | 0x1a5710 | FUN_001a5710 | 224 | rest | calls1 | 001a56a0 | matched | src/fun_001a5710.c |
