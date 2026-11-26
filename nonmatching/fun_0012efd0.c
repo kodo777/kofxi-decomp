@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.3% (was 37.4%): KEY: CW emits switch compares in REVERSE source order, so all switches are written with cases ascending (outer 0x80000,0x10000/0x20000/0x40000,0x4000,0x100000,default; inner 0,1,2(,3)); g_4121f0 index is s7 + (x*16 + s6*256) (parenthesized). remaining: (1) outer switch flag (param a2) lives in a2 in target, ours v1; 0x40000/0x20000/0x10000 compares are beq+nop in target, ours beql with andi a0,s1 hoisted; try a fresh int local for the flag, decl position. (2) case 3: k=U8(665)%3 should be unsigned char (target andi v0,0xff fills beq delay, b3 loaded per body). (3) case 2: target ori v1,v1,1 then lbu b9 before sb 666 (ours ori v0); |= vs = | gave the same; try a temp of U8(666). (4) t>>1 is srl in target, ours sra: make t unsigned int or cast. case-1 k=s3->b2 temp before out+4=0 fixed that store order. */
+/* NON-MATCHING best attempt: best 94.6%: optsweep hint opt_repositioncode on is WRONG here (94.3 -> 40.2%, ours 2 words longer), dropped. Flag param a2 as unsigned char (target li via daddiu) -> 94.6%, length now equal (1684). remaining: (1) flag still in v1 not a2, 0x40000/0x20000/0x10000 beq+nop vs our beql+andi a0,s1 hoisted; next try a separate unsigned char local for the flag with int a2 param unused, decl position. (2) case 3: k=U8(665)%3 as unsigned char (target andi v0,0xff in beq delay, b3 loaded per body). (3) case 2: ori v1,v1,1 then lbu b9 before sb 666; try temp of U8(666). (4) t>>1 srl vs sra: unsigned t / cast. (2)-(4) not tried this round (3-attempt limit). */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "divcheck.h"
@@ -23,7 +23,9 @@ extern float math_fabsf(float x);
 #define TBL(s) (g_sides[((s) & 0xc) >> 2].member[((s) & 0x30) >> 4].m01)
 
 /* FUN_0012efd0 0x12EFD0, 1696 bytes */
-char *FUN_0012efd0(char *self, char *out, int a2, unsigned char kind)
+#pragma push
+#pragma opt_repositioncode off
+char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
 {
     unsigned short s6;
     int s7 = 0;
@@ -186,3 +188,4 @@ char *FUN_0012efd0(char *self, char *out, int a2, unsigned char kind)
     S32(208) = *(int *)(out + 4);
     return s0;
 }
+#pragma pop
