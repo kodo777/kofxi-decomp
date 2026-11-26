@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.5%: row is two functions (0x19adf0 init 92.7%, 0x19aed0 script interpreter 89.2%, reached only as scene_change(FUN_0019aed0) pointer; split the row). Init: target's and 0xffff7fff + dsll32/dsrl32 33 is a 31-bit bitfield shape: struct{unsigned a:31;}->a &= 0xffff7fff produces the dsll32/dsrl32 pair but CW also preserves bit 31 (extra lui 0x8000/and/or, 90.1%); & 0x7fffffff and % 0x80000000u fold into one mask (92.7%). Try a bitfield struct whose whole-word store drops bit 31 (e.g. field read assigned to whole word, or a 31-bit field in a union). Interpreter: CW folds (x>>1)<<1 on the script offset into and -2 (target keeps srl/sll); o->flags/ctrl compare-chain scheduling; x/y store order in cases 8/c */
+/* NON-MATCHING best attempt: best 89.9%: row is two functions (0x19adf0 init now 96.4%, 0x19aed0 script interpreter 89.2%, reached only as scene_change(FUN_0019aed0) pointer; split the row). Init: g_9bae00 = ((unsigned long long)(g_9bae00 & 0xffff7fff) << 33) >> 33; gives the target and-then-dsll32/dsrl32 1 order, only an extra dsll32/dsra32 0 sign-extend before the and remains (try a signed/int cast inside, or a long long typed global view); g = ((struct{unsigned a:31;}*)&g)->a & 0xffff7fff gives the dsll32/dsrl32 pair but before the and (88.7%). #pragma peephole off (optsweep hint) is much worse when built through check: init 63.2%, interpreter 68.7% (sign-extends everywhere), do not use. Interpreter untouched: CW folds (x>>1)<<1 on the script offset into and -2 (target keeps srl/sll); o->flags/ctrl compare-chain scheduling; x/y store order in cases 8/c; final bound-check operand order (slt a0,a3 vs a2,a0) */
 #include "symbols.h"
 
 typedef struct { short pad0, pad2; short v; } ScrTbl6;
@@ -22,6 +22,8 @@ extern unsigned g_9bae00;
 extern void FUN_0031c880(float f, int a0, int a1, int a2);
 
 void FUN_0019aed0(ScrArg *arg0);
+typedef struct { unsigned a : 31; } Bf31;
+
 
 /* FUN_0019adf0 0x19ADF0 */
 void FUN_0019adf0(ScrArg *arg0)
@@ -56,7 +58,7 @@ void FUN_0019adf0(ScrArg *arg0)
         o->s1e >>= 1;
         o->s22 >>= 1;
     }
-    g_9bae00 = g_9bae00 & 0xffff7fff;
+    g_9bae00 = ((unsigned long long)(g_9bae00 & 0xffff7fff) << 33) >> 33;
     scene_change((SceneFn)FUN_0019aed0, (int)arg0);
 }
 
