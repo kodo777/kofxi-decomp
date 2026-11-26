@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.2% (was 68.4%): --rodata 0x3df400 0x3df434 owns the jump table; big gain from hoisting every loop-invariant into explicit locals before loop 2 in target order (hi, busy=g_9bd590, mode, sc=g_9bd9d0, f4, fx, sd, po, g95, g97, pb03, pb0a, e, ph2, tgt, pp8, base, pp4, mask) plus switch(row[i]){case 12:} and in=0 in the else of (mode==8&&g95==9). Left: pl copied to s3 (target only s1=pl&0xff; try int param / local copy), frame 0xe0 vs 0xf0 (target spills base, mask and pp4 to sq slots 0xa0/0xc0/0xd0, ours only one), flag kept in s3 via move vs target li 1 (try flag as separate constants), 0xe612 const placement. 3 attempts */
+/* NON-MATCHING best attempt: best 83.2% (this run 73.4/77.3/70.7%, all with the optsweep pragma opt_repositioncode on): findings to combine: (1) first switch needs an explicit 'case 12: break;' (target jtbl has 13 entries, 0 and 12 -> loop end; ours had sltiu 12), (2) 'unsigned char flag' gives target daddiu s6,zero,1 instead of move from v0, (3) param renamed pl_ plus 'int pl = pl_;' removes the extra move a0->s3 and second andi 0xff (target keeps only s1), same length 1008 but objdiff dropped to 70.7% since the loop-2 prologue scheduling moved (g_gameMode load before g_9e9478; 0xe612/g_9e8b10/s3=0 order). Still left: frame 0xe0 vs 0xf0 (target sq-spills base 0xa0, mask 0xc0, pp4 0xd0), early return as 'bnez v0; b epilogue; move v0,zero' vs ours 'beqz at, far'. Next: start from (1)+(2)+(3) with and without the pragma. 3 attempts */
 #include "symbols.h"
 #include "scene.h"
 
@@ -16,9 +16,12 @@ typedef struct { unsigned char b0; unsigned char b1; unsigned short h2; int *p4;
 #define g_9e8b10_t (&g_9e8b10)
 
 /* FUN_001a28b0 0x1A28B0, 1008 bytes */
-unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
+#pragma push
+#pragma opt_repositioncode on
+unsigned short FUN_001a28b0(unsigned char pl_, unsigned short in)
 {
     unsigned short out = 0;
+    int pl = pl_;
     unsigned char *row;
     unsigned short i;
     unsigned short r;
@@ -53,6 +56,8 @@ unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
             case 7: case 8: case 9: case 10: case 11:
                 out |= g_3663d0[row[i]];
                 break;
+            case 12:
+                break;
             }
         }
     }
@@ -82,7 +87,7 @@ unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
             case 12:
                 if (!hi && !busy && mode != 14 && sc != 0xff && f4 && !fx) {
                     unsigned short m = sd->member[*pb03].m01;
-                    int flag = 0;
+                    unsigned char flag = 0;
                     if (*pb0a == 1) {
                         flag = 1;
                     } else if (mode == 8 && po == 1) {
@@ -114,3 +119,4 @@ unsigned short FUN_001a28b0(unsigned char pl, unsigned short in)
     *(int *)(g_9be8c0 + pl * 0xa0) = 1;
     return out;
 }
+#pragma pop
