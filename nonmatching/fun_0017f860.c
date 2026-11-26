@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: search compares fixed by casting the loaded field instead of the param ((Owner *)g_9bb860[i].b == o; swapping == operands or continue-chains did nothing). Remaining: new-entry store block, ours stores o (g_9bb864) before a (g_9bb860) and hoists lui/addiu g_9bb868 two slots early, whatever the source order; tried store reorder, pointer-typed members for 864/868, (ObjDC **) view of g_9bb860[i].a. Untried: separate 860 store via temp pointer, i as unsigned char, computing &g_9bb860[i] once */
+/* NON-MATCHING best attempt: best 96.0%: new-entry store block only. Store order is independent of store expression form (int-typed members, unsigned char index, char* + off byte offsets, Ent9bb860 *p temp all give identical code). Finding: source order 860,868,864 makes the emitted store order match the target (sw s0, sw s3, sw v1) but the address regs then follow source order (a1=2nd stmt, a2=1st, a0=3rd), so 864/868 regs swap; source 860,864,868 gives right regs but stores 864 before 860. Untried: other permutations (864,860,868 / 868,860,864), copying o into a local (vreg order), permuter on this block. */
 #include "symbols.h"
 
 typedef struct { char pad[0xdc]; int flags; } ObjDC;
@@ -7,8 +7,8 @@ typedef struct { int w; char pad[20]; } W24;
 typedef struct { unsigned short w; char pad[22]; } H24;
 typedef struct { Owner *w; char pad[20]; } O24;
 typedef struct { ObjDC *w; char pad[20]; } P24;
-extern O24 g_9bb864[];
-extern P24 g_9bb868[];
+extern W24 g_9bb864[];
+extern W24 g_9bb868[];
 extern W24 g_9bb86c[], g_9bb870[];
 extern H24 g_9bb874[];
 extern ObjDC *FUN_00189fe0(int);
@@ -45,9 +45,9 @@ void FUN_0017f860(Owner *o, unsigned short flag)
         }
         if (found == -1) {
             i = n & 0xff;
-            *(ObjDC **)&g_9bb860[i].a = a;
-            g_9bb864[i].w = o;
-            g_9bb868[i].w = b;
+            g_9bb860[i].a = (int)a;
+            g_9bb864[i].w = (int)o;
+            g_9bb868[i].w = (int)b;
             if (a)
                 g_9bb86c[i].w = a->flags;
             if (b)
