@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 73.7%: pure reg-alloc/scheduling: target puts every zero-store address in v1 (lui v1;sb serialized) and hoists lui a2/a1 for 470/460 early; ours alternates v1/a0. Fixed saved attempt's +0x10 on __int128* (was +0x100) to +1, no % change. No effect: chained g_070=g_4a0=g_4a8=0, local volatile casts on 070/078/068. Try permuter or a struct/defined-in-unit layout */
+/* NON-MATCHING best attempt: best 73.7%: pure reg-alloc/scheduling: target puts every zero-store address in v1 (lui v1;sb serialized) and hoists lui a2/a1 for 470/460 early; ours alternates v1/a0. Parked tier 2026-11-26: object byte-identical (73.7%) with #pragma opt_propagation off and with local volatile casts on ALL ten zero/const stores (450-453,4b0,4a8,4a0,070,078,068): the store/lui schedule ignores volatility and this pragma. Earlier no effect: chained g_070=g_4a0=g_4a8=0, volatile on 070/078/068. Untried: opt_common_subs off, schedule/peephole pragmas, a struct for 0x1c0a450-0x1c0a4b0 (one symbol), statement reorder of pointer assignments; permuter */
 #include "symbols.h"
 
 /* FUN_0020a460 0x20A460, 176 bytes */
