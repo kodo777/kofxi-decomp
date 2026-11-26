@@ -1923,6 +1923,7 @@ segments:
       - [0x10BB90, c, fun_0020ba90]   # game
       - [0x10BC80, c, fun_0020bb80]   # game
       - [0x10BCD0, asm, game_20bbd0]   # game
+      - [0x10BF50, c, fun_0020be50]   # game
       - [0x10C140, c, fun_0020c040]   # game
       - [0x10C1F0, c, fun_0020c0f0]   # game
       - [0x10C210, c, fun_0020c110]   # game
