@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.1%: one combined if (!(f&0x800) && (!(f&0x400) || b494&0x200) && a490&1 && !(b48c&0x6000)) { switch } return 0; fixed prologue/early-exit branches (87.6->96.1). Inner case order 0x30..0x70/0x20/0x10/0 now lays out like target. Only case 0x10 left: target 'li v0,1; b end; nop' block; plain 'return 1' fills beq delay with li (beql), 'if (d<=0xffff) return 1' (saved) emits a real compare. Next: try a result var/goto for 0x10, or 'return 1' with a different statement shape. */
+/* NON-MATCHING best attempt: best 97.2%: case 0x10 'return d < 0x10000;' (or 'return d >= 0;') gives same size 560; only diff left: target 'beq; nop' + block 'li v0,1; b end; nop' (a late-folded compare?), ours beql+andi delay and real lui/slt compare. Tried: return 1 / if(d>=0u) (early fold, shares end: 96.9), if(d<=0xffff[u]) (96.1), if(d>=0) (96.5). Next: compare on t (known 0x10 in case) e.g. 'if (t < 0x20)', a const local limit, or no_branch_likely/opt_repositioncode pragma. */
 #include "symbols.h"
 
 extern float math_fabsf(float);
@@ -34,8 +34,7 @@ int FUN_00183340(char *a, char *b)
             if (d < 394) return 1;
             break;
         case 0x10:
-            if (d <= 0xffff) return 1;
-            break;
+            return d < 0x10000; /* 97.2%: same size; target folds this compare late to 'li v0,1; b end; nop' */
         case 0:
             return 1;
         }
