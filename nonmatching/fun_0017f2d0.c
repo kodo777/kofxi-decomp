@@ -1,10 +1,14 @@
-/* NON-MATCHING best attempt: best 98.8%: switch (col) with cases written 2,1,0 fixed the fade chain (94.3->98.8); separate loop var k + stores g_9b4060=0 then g_9bb858=n fixed final store order. Remaining: loop-head lw order (target a,d,b; ours a,b,d regardless of local d placement), 2nd loop t1/t0 vs a5/a4, 3rd loop i/ptr in a0/a1 swapped (pointer-walk form tried: worse 98.1) */
+/* NON-MATCHING best attempt: best 98.8%: parked retry 2026-11-27, all invariant at 98.8: g_9b4080 as 0x24-stride struct array (FadeEnt2.mode), 3rd loop reusing i instead of k, 3rd loop as do/while, Pos/P10/P1c struct chain for 2nd-loop t (still a5/a4 vs t1/t0); worse: e->d read inline without local (98.1, d load moves after b), 2nd loop moved to static inline helper (worse: its i/ptr swap like loop 3, i.e. a fresh loop var gives the swap). Remaining: loop-head lw order a,d,b; 2nd loop t1/t0 vs a5/a4; 3rd loop k/ptr a0/a1 swapped + lui g_9b4080 scheduled early. Candidate for permuter (register-only). */
 #include "symbols.h"
 
 extern float math_fabsf(float x);
 extern int FUN_00183ad0(void *p);
 extern signed char g_9b4070[];
-extern signed char g_9b4080[];
+typedef struct FadeEnt2 {
+    signed char mode;
+    char pad[35];
+} FadeEnt2;
+extern FadeEnt2 g_9b4080[];
 
 typedef struct Ob {
     short x, y;
@@ -27,6 +31,10 @@ typedef struct Ob {
     char p9[0xc];
     short s5ec, s5ee;
 } Ob;
+
+typedef struct Pos { short x, y; char pad[0x88]; unsigned char fl; } Pos;
+typedef struct P10 { char pad[0x10]; Pos *t; } P10;
+typedef struct P1c { char pad[0x1c]; void *p; } P1c;
 
 #define F(p, o, T) (*(T *)((char *)(p) + (o)))
 
@@ -112,22 +120,24 @@ void FUN_0017f2d0(void)
     }
     for (i = 0; i < g_9b4060; i++) {
         Ob *o = (Ob *)g_9b3fe0[i];
-        char *t = F(F(o->o5dc, 0x1c, char *), 0x10, char *);
-        if (F(t, 0x8c, unsigned char) & 2) {
-            o->x = F(t, 0, short) + o->s5ec;
-            o->y = F(t, 2, short) - o->s5ee;
+        Pos *t = ((P10 *)((P1c *)o->o5dc)->p)->t;
+        if (t->fl & 2) {
+            o->x = t->x + o->s5ec;
+            o->y = t->y - o->s5ee;
         } else {
-            o->x = F(t, 0, short) - o->s5ec;
-            o->y = F(t, 2, short) - o->s5ee;
+            o->x = t->x - o->s5ec;
+            o->y = t->y - o->s5ee;
         }
     }
-    for (k = 0; k < 4; k++) {
+    k = 0;
+    do {
         if (g_9b4070[k] > 0) {
-            col = g_9b4080[k * 0x24];
+            col = g_9b4080[k].mode;
             found = 1;
             break;
         }
-    }
+        k++;
+    } while (k < 4);
     if (found) {
         switch (col) {
         case 2:
