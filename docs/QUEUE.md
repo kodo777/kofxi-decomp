@@ -2496,7 +2496,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2484 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c600.c |
 | 2485 | 0x2ff050 | FUN_002ff050 | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | matched | src/fun_002ff050.c |
 | 2486 | 0x2fff90 | FUN_002fff90 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | matched | src/fun_002fff90.c |
-| 2487 | 0x300490 | FUN_00300490 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | parked | parked tier 20261123-184346: 80% -> 99.9% (gain) / batch note: best 99.9%: fixed by (void (*)(void))(int)FUN_x casts on fe270 arg3 (83.6->95.4, a1/a2 order) and case order 'case 0: case -1:' before -2 body (95.4->99.9, test order -2,-1,0); goto loop in b==0 branch. Only diff: default 'b' targets the -2 else block (ours b 0x138, shared tail) instead of a separate default block at 0x5d0 with lui a2 hoisted into the b delay slot (target b 0x150). Next: try making default/else calls differ syntactically (else-less -2 with if(a!=2){fe270;return;} then 99d0), or default before case -2 in source |
+| 2487 | 0x300490 | FUN_00300490 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | matched | src/fun_00300490.c |
 | 2488 | 0x3090f0 | FUN_003090f0 | 352 | rest | calls1 | 003087c0 | matched | src/fun_003090f0.c |
 | 2489 | 0x3098c0 | FUN_003098c0 | 352 | rest | calls3 | 00101150 001017f0 0010cee0 | matched | src/fun_003098c0.c |
 | 2490 | 0x32ca40 | FUN_0032ca40 | 352 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 heap_allocFirstFit64 | matched | src/fun_0032ca40.c |
