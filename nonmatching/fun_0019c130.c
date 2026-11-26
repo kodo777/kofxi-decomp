@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.1%: control flow now matches (whole init nested in if (g_9bd4f0 != 0) {...} else return 0; gives beqzl-to-epilogue, 97.6->98.1; for loop instead of if+do-while). Left: CW strength-reduces i+(d+e) into a running counter (extra addiu, s6..s8 shift) while target keeps s8=d+e and addu a2,s3,s8 per iteration. Tried unsigned vs int i (no change), plus earlier o1 local, d+e+i, i*36 indexing, switch/if order */
+/* NON-MATCHING best attempt: best 98.8%: hoisting int k = d + e; and passing i + k (for (i = 0, k = d + e; ...) or k = d+e before the loop, same result) stops CW strength-reducing i+(d+e) into a counter (98.1->98.8). Left: d/e param registers swapped (target d=s0,e=s1; ours d=s1,e=s0) and target computes addu s8,s0,s1 after the loop guard (beqz; move s3,zero) while ours computes it before. k = d+e inside the loop body or i+(d+e)/k=i copy re-enables the reduction (98.1); i + d + e is 94% (no reduction of i+d but extra stack spill). Untried: e + d order, k declared at top/other scope, while/do-while with explicit n!=0 guard containing k = d+e */
 #include "symbols.h"
 
 typedef struct {
@@ -29,7 +29,7 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
         int flags;
         int stride;
         int i;
-        int o2, o3;
+        int k;
         g_9bd578 = 1;
         if (g_9bd4f0 == 0) {
             g_9bd4f0 = heap_allocFirstFit64(a->cnt2 * (a->cnt * 12));
@@ -60,9 +60,9 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
             break;
         }
         FUN_0019f340(b);
-        for (i = 0; i < b->n; i++) {
+        for (i = 0, k = d + e; i < b->n; i++) {
             FUN_0019f350(g_9bd4e8 + i * 36, (int)a + a->off + i * stride, flags, a->w, a->h);
-            FUN_0019f360(g_9bd4f0 + i * 12, g_9bd4e8 + i * 36, i + (d + e), 0x40800000);
+            FUN_0019f360(g_9bd4f0 + i * 12, g_9bd4e8 + i * 36, i + k, 0x40800000);
         }
         *(int *)(b->p + 2) = (int)a;
         } else {
