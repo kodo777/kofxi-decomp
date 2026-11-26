@@ -2604,7 +2604,7 @@ segments:
       - [0x23D170, c, fun_0033d070]   # game
       - [0x23DAB0, asm, game_33d9b0]   # game
       - [0x23DEA0, c, fun_0033dda0]   # game
-      - [0x23DF90, asm, game_33de90]   # game
+      - [0x23DF90, c, fun_0033de90]   # game
       - [0x23E010, c, fun_0033df10]   # game
       - [0x23E0C0, c, fun_0033dfc0]   # game
       - [0x23E1B0, c, fun_0033e0b0]   # game

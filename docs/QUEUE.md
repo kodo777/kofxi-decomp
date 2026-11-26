@@ -1761,7 +1761,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1749 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | matched | src/fun_00336920.c |
 | 1750 | 0x33ad30 | practice_changeStage | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | matched | src/fun_0033ad30.c |
 | 1751 | 0x33adb0 | practice_pickRandomStage | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | matched | src/fun_0033adb0.c |
-| 1752 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | parked | parked tier 20261119-235940: 99.3% register-only -> permuter / batch note: best 99.3%: only r register differs (target v0 for mfhi/index/compare, ours a2); tried do/while+ptr, while(g[r=..]), for(;;) break, if/else-return, switch (worse), separate g_1dde84e symbol; 2026-11-20 also: return r as unsigned char (worse, target is void: no andi, ld ra only), plain do/while index, r=f(); r%=48 split, ptr declared before r, register int r (all a2) |
+| 1752 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | matched | src/fun_0033de90.c |
 | 1753 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | matched | src/fun_00343100.c |
 | 1754 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | matched | src/fun_00344290.c |
 | 1755 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00344650.c |
