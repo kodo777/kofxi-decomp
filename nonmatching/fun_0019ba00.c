@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.8%: t=g_9bd4d8; g_9bd4d8=0 BEFORE the g-> stores (98.5->99.8%); remaining diff: sw zero g_9bd4d8 and sw a2,0xc(s0) (g->iC) swapped (target iC, sb 4f8, sw 4d8). Tried 4d8=0 before/after iC at top of body (same 99.8), after f0 (98.4), 1-arg FUN_00155ca0(arg) (much worse: the 4 args are real). Untried: 4f8=1 also moved up next to 4d8=0, b8 position, permuter */
+/* NON-MATCHING best attempt: best 99.8%: only sw zero g_9bd4d8 / sw a2,0xc(s0) swapped in cases 0x41/0x51 (target order i4,f0,iC,sb 4f8,sw 4d8,sb b8 delay). Parked phase 2 tried (all no gain): g->iC=g_9bd4d8 with g->iC as call arg (99.8); i4,f0 before t read (99.8); 4f8=1 next to 4d8=0, before or after iC (97.5: lui 4d8 goes late); opt_common_subs off (much worse). Untried: volatile g_9bd4d8 (declared int in symbols.h, would change every user), b8 position, member types of G500, permuter (register-free store-order swap) */
 #include "symbols.h"
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
