@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: N as ((unsigned short)g_9bd198) removes the lhu reload after the global stores (pointer-cast view aliased them); no explicit N>0 guard and &rec[sa][sl] inlined in the calls makes the r/sa invariants hoist after the guard like target. Left: (char*)a+0x350 still hoisted into a callee-saved reg (s8, frame 0x190 vs 0x180); target recomputes addiu a1,s3,0x350 per call. Next: different spelling of a+0x350 (struct member / via g_9bd0c0), or permuter */
+/* NON-MATCHING best attempt: best 93.8% (saved, pre-pragma); pragma path: optsweep opt_returnloopdepthinstatementvalue on + no_branch_likely on around the saved code gives same length (1000 bytes) at 87.7% objdiff (no beqzl left; remaining: a+0x350 hoisted into s1 instead of addiu a1,s3,0x350 per call, frame 0x190 vs 0x180 = one extra saved reg, lhu g_9bd198 reload slot, g_sides/lui scheduling in 3rd loop). Adding opt_loop_invariants off + explicit Rec *r=&rec[sa][sl] in outer loop: worse 83.5%, 984 bytes. Next: the two pragmas plus a non-hoistable spelling of a+0x350 (struct member, via g_9bd0c0), or permuter on the pragma version */
 #include "symbols.h"
 
 typedef struct Rec {
@@ -57,6 +57,9 @@ extern int FUN_00196ae0(void *a, void *b, int c);
 
 #define N ((unsigned short)g_9bd198)
 
+#pragma push
+#pragma opt_returnloopdepthinstatementvalue on
+#pragma no_branch_likely on
 /* FUN_00194560 0x194560, 1008 bytes */
 void FUN_00194560(void)
 {
@@ -136,3 +139,4 @@ void FUN_00194560(void)
         }
     }
 }
+#pragma pop
