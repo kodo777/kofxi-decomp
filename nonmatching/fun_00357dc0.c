@@ -1,10 +1,12 @@
-/* NON-MATCHING best attempt: best 85.0%: reading flags into a local before the w18=12 store (u32 f = flags; w18 = 12; flags = f|0x800|0x8000000) fixes the branch layout (beqz+nop, same 244-byte size, as target); left: case 0 register allocation/scheduling only (target a0=12 a3=flags a1=lui 0x800 hoisted, lbu g_9e9720 between or and sw flags; ours v1/a0, lui 0x800 late). Tried f|=0x800 split, perSide member vs short* view (no change). Next: permuter on case 0, or idx local / statement order of perSide store */
+/* NON-MATCHING best attempt: best 91.9%: #pragma opt_propagation off (push/pop) around the saved attempt lifts 85.0% -> 91.9% (case 0 only left: target a0=12, a3=flags, a1=lui 0x800, ori into fresh a0, w18 store before ori; ours v1=12, ori a1,a1 in place, w18 store after ori). With the pragma: one-statement flags|0x800|0x8000000 worse (more diffs); f|=0x800; f|=0x8000000; flags=f same 91.9%. Next: permuter from the pragma version on case 0 */
 #include "symbols.h"
 #include "challenge.h"
 
 extern int FUN_003114d0(void);
 
 /* FUN_00357dc0 0x357DC0, 256 bytes */
+#pragma push
+#pragma opt_propagation off
 int FUN_00357dc0(void)
 {
     switch (g_challenge.step) {
@@ -33,3 +35,4 @@ int FUN_00357dc0(void)
     }
     return 0;
 }
+#pragma pop
