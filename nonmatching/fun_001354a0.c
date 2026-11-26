@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: inlining the rand index ([(unsigned char)(3.0f * rand_unitFloat())] at both t==1 and b30 sites, no c temp) fixed both g_415ae0 index regallocs; only remaining diff is j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1) + jtbl name. Keeping c at the b30 site fixes the loop but breaks that index. Tried (no gain): c declared first, t or x as loop temp, t as b30 index temp, swapping c/x roles in loop */
+/* NON-MATCHING best attempt: best 99.9%: (header now has i4c, pad4c casts replaced so the attempt compiles) remaining: j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1, b2d strength-reduced to s6) + slti at vs v0 at the c>40 test in case 0x10 + jtbl name. Tried this round (no gain or worse): pragma opt_common_subs off (size change, much worse), static inline member_set helper for the loop body (worse, shifts s3/s4), block-local c in the loop (worse), separate counter k (no change), c assigned first in the body (99.5%) */
 #include "symbols.h"
 #include "../include/challenge.h"
 
@@ -164,7 +164,7 @@ void FUN_001354a0(int arg)
                                     s->b0a = 2;
                                     s->i44 = 0;
                                     s->i48 = 0;
-                                    *(int *)&s->pad4c = 0;
+                                    s->i4c = 0;
                                     FUN_0019fe60(i);
                                     break;
                                 }
@@ -197,7 +197,7 @@ void FUN_001354a0(int arg)
                 s->b0a = 2;
                 s->i44 = 0;
                 s->i48 = 0;
-                *(int *)&s->pad4c = 0;
+                s->i4c = 0;
                 FUN_0019fe60(i);
                 break;
             }
