@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: switch fixed by if (o0 != 2) switch {case 0; case 1} (92.9->95.7). Remaining is one cause: target keeps every beql dead copy (li v1,1 in ternary, move a0,zero / li a0,1 in case 1) and does not thread b->b (loop exit b 33af40 -> b end, lone nop after loop; if (g_9bd590) return as beqz/nop/b end). Ours drops all of them. Tried with no change: ternary vs per-arm, return vs break in loop, empty-then else-if for g_9bd590, #pragma opt_unroll_loops off. Also lb vs lbu of g_sides member index (needs signed char member) and addu a0,a0,a1 operand order at the end. Next: other optimizer pragmas / a different file-level setting */
+/* NON-MATCHING best attempt: best 95.7%: now with #pragma opt_propagation off + opt_unroll_loops off and a do-while loop (lb of g_sides member index fixed; prop off alone 94.4% with a loop pre-test). Remaining: target keeps the unreachable original of each beql-filled delay slot (li v1,1 after the ternary, move a0,zero x2 and li a0,1 in case 1) plus two lone nops (loop exit, g_9bd590 return), and addu a0,a0,a1 order (swapping source operands: no change). Tried this round: no_branch_likely on (optsweep hint, 91.0%, it removes the beql the target has), opt_dead_code off (no effect), peephole off (far worse). The kept dead copies look like a missing back-end cleanup, not source shape. Next: other back-end pragmas (opt_repositioncode, schedule variants) or permuter on addu order */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -10,21 +10,31 @@ extern char g_9cb290[];
 extern short g_9e8af2;
 extern int g_9e8af4;
 
-/* FUN_0033ae30 0x33AE30, 880 bytes */
+/* FUN_0033ae30 0x33AE30, 880 bytes
+ * best 95.7% (2026-11-26): opt_propagation off fixes lb (signed member index); with it the loop needs do-while
+ * and opt_unroll_loops off to lose the pre-test. opt_dead_code off: no effect. no_branch_likely on: 91.0%, peephole off: far worse.
+ * Left: target keeps the unreachable original of every beql-filled delay slot (li v1,1 after ternary, move a0,zero x2,
+ * li a0,1 in case 1), two lone nops (after loop exit, before b end for g_9bd590), addu a0,a0,a1 operand order (source swap: no change). */
+#pragma push
+#pragma opt_propagation off
+#pragma opt_unroll_loops off
+#pragma opt_dead_code off
 void FUN_0033ae30(void)
 {
     if (g_gameMode != 13 && g_9e9738 == 0 && g_9bd9d0 != 255 && (g_1d4d918 & 4) && !(g_1d4d918 & 0x20180)) {
         if (g_gameMode != 8) {
             if (g_gameMode != 7 || g_challenge.b0b == 0) {
                 int i;
-                for (i = 0; i < 2; i = (signed char)(i + 1)) {
+                i = 0;
+                do {
                     signed char c = i;
                     if ((g_9bdb10 & (1 << c)) && FUN_001a3420(c, 0, 1)) {
                         g_9e95c0 = i != 0 ? 2 : 1;
                         FUN_003054d0();
                         return;
                     }
-                }
+                    i = (signed char)(i + 1);
+                } while (i < 2);
             }
         } else if (g_gameMode == 8) {
             if (g_practice.o0 != 2) switch (g_practice.o0) {
@@ -64,11 +74,12 @@ void FUN_0033ae30(void)
                     if (*e == 0) {
                         *e = 3;
                         *(short *)((char *)&g_9e8af2 + t * 12) = 0;
-                        *(int *)((char *)&g_9e8af4 + t * 12) =(signed char)g_sides[t].member[g_sides[t].b03].m01 * 0x4B2
-                                          + (int)(g_9cb290 + t * 0xE612);
+                        *(int *)((char *)&g_9e8af4 + t * 12) = (int)(g_9cb290 + t * 0xE612)
+                                          + (signed char)g_sides[t].member[g_sides[t].b03].m01 * 0x4B2;
                     }
                 }
             }
         }
     }
 }
+#pragma pop
