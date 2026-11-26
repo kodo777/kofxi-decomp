@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: was 84.0%; fixed by real callee prototypes (FUN_00168280 u16 ret, FUN_00167670(u16,u8)), unsigned short mask2, if(done){recurse}else{first-time} order, done declared before sub (stack 0xd0/0xcc), a*0x22e instead of ((a<<5)-a)*18. Remaining register-only: w0 0x4000 test needs its own reg (target a1, computed before s7/s5; w0/w1/w2 in a2/a0/v1 vs ours v1/a1/a0) and the 'and v0,v1,v0' operand order on mask2 (ret&msk and msk&ret both give v0,v0,v1; splitting into a temp then &= msk is worse, 97.6%). Tried: inline if(!(w0&0x4000)), same result as an fl variable. Permuter candidate. */
+/* NON-MATCHING best attempt: best 98.6%: parked phase 2 (Opus), no gain. Same register-only diff: w0&0x4000 computed last into reused w0 reg (target: own reg a1, first) and 'and v0,v1,v0' operand order on mask2. Tried this round, all 98.6% with identical diff: fl=w0&0x4000 temp before s7/s5; fl/w0/w1/w2/msk declared at function scope. Worse: if(fl){recurse}else{loop} flips block order (~big drop); reading p[0..2] directly without u16 locals 94.5% (loses andi 0xffff zext of w1/w2, so u16 locals are right). Register allocation only: permuter. */
 #include "symbols.h"
 
 typedef struct { char pad[0x1c]; unsigned short len; unsigned short code; } HistEnt;
@@ -11,6 +11,9 @@ extern unsigned short FUN_00171f40(int a, int b);
 /* FUN_00167380 0x167380, 752 bytes */
 int FUN_00167380(int a, unsigned short *p, int off, int flag)
 {
+    unsigned short w0, w1, w2;
+    int fl;
+    int msk;
     int s7;
     HistBuf *t;
     int s5;
@@ -27,12 +30,13 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
     t = (HistBuf *)((char *)D_9B48C0 + a * 0x22e);
     p++;
     for (i = 0; i < n; i++) {
-        unsigned short w0 = p[0], w1 = p[1], w2 = p[2];
+        w0 = p[0]; w1 = p[1]; w2 = p[2];
+        fl = w0 & 0x4000;
         s7 = w0 & 0x1f;
         s5 = (w0 & 0xfe0) >> 5;
         p += 3;
-        if (!(w0 & 0x4000)) {
-            int msk = w1;
+        if (!fl) {
+            msk = w1;
             m = w2;
             hit = 0;
             while (1) {
