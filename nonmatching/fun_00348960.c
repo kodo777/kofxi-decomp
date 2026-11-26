@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.9%: unsigned char cur = g_1dedd90+4 (93.9->94.9, sizes now equal); left: entry load order (target name, g_1dedd90, g_3d4068; ours g_1dedd90 first) with a double andi 0xff (ours andi v1 then andi a1), and the dead duplicate andi 0x2000 after the 0x4000 block's b (beqzl fill keeps the original). Tried: if/else-if instead of return (no change), u8-param/u8-return prototype of 342a40 with g_1dedd90+4 inline (worse) */
+/* NON-MATCHING best attempt: best 94.9%: unsigned char cur = g_1dedd90+4 declared before the if is still best. Parked phase 2 tried: int cur + (unsigned char)cur at the call (93.9, 392 bytes, same entry order), (unsigned char)(g_1dedd90+4) inline in the call (86.2: g load sinks after the if), cur assigned after the if (86.2, same). Left: entry order (target D_3D58D0 addr first, then g_1dedd90, then g_3d4068) + andi a1 in beqz delay slot, and the dead andi 0x2000 after the 0x4000 block's b */
 #include "symbols.h"
 
 struct Ent348 { int a; char pad[0x24]; };
