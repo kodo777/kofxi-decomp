@@ -1,5 +1,104 @@
-/* NON-MATCHING best attempt: best 0.6%: skeleton only. Row = 16-byte thunk (matches 100%, scene_change(FUN_0030e8d0,p)) + 4256-byte scene init at 0x30e8d0 (40 calls, 2 jump tables at 0x4036a0/0x403680, 4x player-slot loop with unrolled zeroing, fpu constants, many undeclared globals). Body not reconstructed; needs split into thunk + body and a struct-recovery pass first. */
+/* NON-MATCHING best attempt: best 97.0%: full body written (thunk 100%, 0x30E8D0 97.0%, 4264 vs 4256 bytes); own rodata --rodata 0x403680 0x4036b8 (two 6-entry jump tables, CW emits them in reverse source order); 0x9CB271/0x9CB272 are g_gameOpts.o1/.o2. 84.0 -> 93.9% from nested loops (CW only unrolls innermost: write for m<3 inside the side loops), gameMode switch cases in order 8/14/6, 7, 13, and the s08 >= 0 branch first; 93.9 -> 97.0% from p->memberPtr[m - 3] for the 0x6C task array (one IV p+4m with 0x78) plus local volatile g_9bda62 (target reloads it) and int sides_getB06Mask. Left: playStyle==2 branch has 2 extra andi s1,t7,0xff (target indexes member[] with the raw lbu t6, branches 1/3 do have the andi: try p->b28 expressions only there, keeping c for b03); g_sides lui/addiu order at the 4-side loop and the 2-side create loop heads; in the last 2-side loop base = (i&3)|((i*4)&0xc) is computed before FUN_0017d790 in ours, after it in the target (sq spill at 0xa0 either way); a0/a1 swapped for p and i in the mode-8 loop. optsweep schedule-off hint not used: the target is clearly scheduled */
 #include "symbols.h"
+#include "../include/scene.h"
+#include "../include/settings.h"
+#include "../include/challenge.h"
+#include "../include/practice.h"
+
+typedef struct { char pad[16]; void *data; } Task;
+
+typedef struct Obj {
+    unsigned char pad00[4];
+    float f04;
+    unsigned char b08;
+    unsigned char pad09[0x8c - 0x09];
+    unsigned char b8c;
+    unsigned char pad8d[0x90 - 0x8d];
+    int i90;
+    int i94;
+    unsigned char pad98[0x9c - 0x98];
+    char s9c[0xdc - 0x9c];
+    unsigned int id;
+    unsigned char pade0[0xea - 0xe0];
+    unsigned short hea;
+    short hec;
+    unsigned char padee[0x48c - 0xee];
+    int w48c[4];
+    unsigned int w49c;
+    unsigned char pad4a0[4];
+    unsigned char b4a4;
+} Obj;
+
+extern int g_1dc0398;
+extern signed char g_9bd9f8;
+extern unsigned char g_9bda50;
+extern volatile short g_9bda62;
+extern short g_9bda64;
+extern short g_9bda66;
+extern short g_9bda68;
+extern int g_9ba1f8;
+extern unsigned char g_415c58;
+extern unsigned char g_415c50;
+extern signed char g_9bda08;
+extern signed char g_3c0770[][2];
+extern signed char g_3c0730[][8];
+extern short g_9bd9b8;
+extern unsigned char g_9bcec0;
+extern char s_403628[];
+extern char s_403630[];
+extern char s_4036e8[];
+
+extern int FUN_0018a1c0(void);
+extern void FUN_0013b460(void);
+extern void FUN_0013b5e0(void);
+extern void FUN_00154680(void);
+extern void side_resetByMode(void);
+extern void practice_pickRandomStage(void);
+extern int sides_getB06Mask(void);
+extern void FUN_0033e170(unsigned char a);
+extern void FUN_00150cc0(void);
+extern void cam_resetScroll(void);
+extern void FUN_001738a0(void);
+extern void FUN_00152290(void);
+extern void FUN_0017e850(void);
+extern void FUN_0017dba0(void);
+extern void FUN_0012e930(void);
+extern void FUN_00322b60(void);
+extern void fillFloatRamp(float a, float b, int c, int d);
+extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
+extern void FUN_0016a8b0(unsigned char idx, int arg);
+extern void FUN_0012f7f0(void);
+extern int *FUN_00161ed0(Task *t, int id);
+extern void FUN_0017d790(void *a, int b);
+extern void FUN_00189cd0(int a, int b, Obj *p);
+extern void FUN_00160fe0(Obj *p, short a, short b);
+extern float FUN_0012f9c0(unsigned a, unsigned char b);
+extern int FUN_0018e2e0(unsigned short a);
+extern void FUN_00189aa0(int a, int b, Obj *p, unsigned char c, unsigned char d);
+extern char *charRes_get(unsigned short a);
+extern void FUN_00305010(void *a, void *b, void *c);
+extern void FUN_001631a0(Task *t);
+extern void FUN_0018b7c0(int a);
+extern void FUN_0033a790(void);
+extern void practice_applyGaugeMode(void);
+extern void FUN_0033a950(void);
+
+extern void FUN_0017ec90(void);
+extern void FUN_00161570(void);
+extern void FUN_00161ab0(void);
+extern void FUN_0031ff90(void);
+extern void FUN_00161680(void);
+extern void FUN_001618e0(void);
+extern void FUN_0017f2d0(void);
+extern void FUN_0014a930(void);
+extern void FUN_00161bb0(void);
+extern void FUN_001940f0(void);
+extern void FUN_00183c40(void);
+extern void FUN_00184cc0(void);
+extern void FUN_00184da0(void);
+extern void FUN_001860f0(void);
+extern void FUN_00141cf0(void);
+extern void FUN_0030f970(int);
 
 void FUN_0030e8d0(int p);
 
@@ -9,7 +108,388 @@ void FUN_0030e8c0(int p)
     scene_change(FUN_0030e8d0, p);
 }
 
-/* 0x30E8D0 scene init: skeleton only */
-void FUN_0030e8d0(int p)
+/* 0x30E8D0 scene init, 4256 bytes */
+void FUN_0030e8d0(int arg)
 {
+    Side *p;
+    int i;
+    int m;
+    int j;
+    int sel;
+    int id;
+    int base;
+    unsigned char r;
+    unsigned char w;
+    Task *t;
+    Obj *o;
+    Obj *d;
+    short *tbl;
+    unsigned char c;
+    unsigned char o0;
+    short *s;
+    int n;
+    int v;
+    int k;
+
+    sel = 0;
+    g_1dc0398 = 0;
+    task_initPool();
+    slots_releaseAll();
+    if (g_settings.playStyle == 3) {
+        g_9bd9f8++;
+        if (g_9bd9f8 > 64) {
+            g_9bd9f8 = 64;
+        }
+        g_9bda10++;
+        if (g_9bda10 > 999) {
+            g_9bda10 = 999;
+        }
+        r = FUN_0018a1c0();
+        w = (r & 1) != 0;
+        if (g_gameMode == 7) {
+            g_sides[g_9e9720].h14++;
+            FUN_0013b720();
+        } else {
+            g_sides[w].h14 = g_9bda10;
+            FUN_0013b460();
+            FUN_0013b5e0();
+        }
+        FUN_00154680();
+        side_resetByMode();
+    }
+    if (g_gameMode == 8) {
+        g_1dde8d0 = 0;
+        practice_pickRandomStage();
+        FUN_0033e170(sides_getB06Mask());
+        p = g_sides;
+        for (i = 0; i < 2; i++) {
+            for (m = 0; m < 3; m++) {
+                p->member[m].s08 = 112;
+            }
+            p++;
+        }
+    }
+    FUN_00150cc0();
+    cam_resetScroll();
+    g_9bda50 = 3;
+    g_9bda60 = 99;
+    g_9bda66 = 0;
+    g_9bda68 = 0;
+    o0 = g_settings.opt0;
+    if (o0 == 1) {
+        switch (g_gameOpts.o2) {
+        case 0:
+            g_9bda62 = g_9bda64 = 126;
+            break;
+        case 1:
+            g_9bda62 = g_9bda64 = 108;
+            break;
+        case 2:
+        default:
+            g_9bda62 = g_9bda64 = 90;
+            break;
+        case 3:
+            g_9bda62 = g_9bda64 = 72;
+            break;
+        case 4:
+            g_9bda62 = g_9bda64 = 54;
+            break;
+        case 5:
+            g_9bda62 = g_9bda64 = -1;
+            break;
+        }
+    } else {
+        switch (g_gameOpts.o2) {
+        case 0:
+            g_9bda62 = g_9bda64 = 134;
+            break;
+        case 1:
+            g_9bda62 = g_9bda64 = 126;
+            break;
+        case 2:
+        default:
+            g_9bda62 = g_9bda64 = 108;
+            break;
+        case 3:
+            g_9bda62 = g_9bda64 = 90;
+            break;
+        case 4:
+            g_9bda62 = g_9bda64 = 72;
+            break;
+        case 5:
+            g_9bda62 = g_9bda64 = -1;
+            break;
+        }
+    }
+    switch (g_gameMode) {
+    case 8:
+    case 14:
+    case 6:
+        g_9bda62 = g_9bda64 = -1;
+        break;
+    case 7:
+        if (g_challenge.h3a == -1) {
+            g_9bda60 = 99;
+            g_9bda62 = g_9bda64 = -1;
+        } else {
+            g_9bda60 = g_challenge.h3a;
+            g_9bda62 = g_9bda64 = 90;
+        }
+        break;
+    case 13:
+        if (o0 == 1) {
+            g_9bda62 = g_9bda64 = 90;
+        } else {
+            g_9bda62 = g_9bda64 = 108;
+        }
+        break;
+    }
+    if (g_9bda00 == -1 && g_9bda62 >= 0) {
+        g_9bda60 = 50;
+    }
+    if (g_settings.opt3 == 0 && g_gameMode != 7 && g_sides[0].b05 != g_sides[1].b05) {
+        g_9bda62 = g_9bda64 = -1;
+    }
+    FUN_001738a0();
+    FUN_00152290();
+    FUN_0017e850();
+    FUN_0017dba0();
+    FUN_0015c2f0();
+    g_9ba1f8 = 0;
+    FUN_0012e930();
+
+    p = g_sides;
+    for (i = 0; i < 4; i++) {
+        p->b50 &= ~8;
+        p->b06 = 85;
+        p->b07 = 0;
+        p->b08 = 0;
+        p->flags0c = 0;
+        p->h12 = 0;
+        if (g_settings.playStyle == 2) {
+            c = p->b28;
+            if (g_9bda00 != -1) {
+                s = &p->member[c].s08;
+                if (*s >= 0) {
+                    *s += 28;
+                    if (*s > 112) {
+                        *s = 112;
+                    }
+                } else {
+                    p->b28 = p->b29;
+                    p->b29 = p->b2a;
+                    p->b2a = c;
+                    c = p->b28;
+                }
+            } else {
+                p->member[c].s08 = 56;
+            }
+        } else if (g_settings.playStyle == 1) {
+            c = p->b28;
+            if (g_9bda00 != -1) {
+                p->member[c].s08 = 112;
+            } else {
+                p->member[c].s08 = 56;
+            }
+        } else if (g_settings.playStyle == 3) {
+            c = p->b28;
+            if (g_9bdb10 & (1 << i)) {
+                switch (p->b2b) {
+                case 0:
+                    p->member[c].s08 += 14;
+                    break;
+                case 1:
+                    p->member[c].s08 += 28;
+                    break;
+                case 2:
+                    p->member[c].s08 += 56;
+                    break;
+                case 3:
+                    p->member[c].s08 += 74;
+                    break;
+                }
+                s = &p->member[c].s08;
+                if (*s > 112) {
+                    *s = 112;
+                }
+            } else {
+                p->member[c].s08 = 112;
+            }
+        } else {
+            c = p->b28;
+        }
+        p->b03 = c;
+        p->w64[0] = 0;
+        p->w64[1] = 0;
+        for (m = 0; m < 3; m++) {
+            ((int *)p->w64)[m + 2] = 0;
+            p->memberPtr[m] = 0;
+            p->objTbl[m] = 0;
+            p->member[m].m18 = 0;
+            p->member[m].m19 = 0;
+        }
+        for (j = 0; j < 6; j++) {
+            p->w90[j] = 0;
+            p->wa8[j] = 0;
+        }
+        for (j = 0; j < 16; j++) {
+            p->wc0[j] = 0;
+            p->w100[j] = 0;
+        }
+        if (p->b0a == 1) {
+            sel = i;
+        }
+        p++;
+    }
+    side_resetByMode();
+    g_9bdb00 = 0;
+    g_1d4d918 = 0;
+    g_9bb830[0] = 0;
+    g_9bb831 = 0;
+    FUN_00322b60();
+    fillFloatRamp(3.0f, 0.01f, 1, 5);
+    fillFloatRamp(15.0f, 0.01f, 6, 100);
+    fillFloatRamp(2.6f, 0.0001f, 256, 300);
+    if (g_gameMode == 6 || g_gameMode == 14) {
+        g_415c60 = 0;
+        if (g_9bd9f8 >= 64) {
+            g_415c58 = 7;
+            g_415c50 = 7;
+        } else {
+            g_415c58 = g_9bd9f8 / 8;
+            g_415c50 = g_9bd9f8 % 8;
+        }
+    } else if (g_gameMode == 7) {
+        g_415c60 = 0;
+        g_415c58 = g_challenge.b45;
+        g_415c50 = g_challenge.b46;
+    } else {
+        g_415c60 = 0;
+        g_415c58 = g_gameOpts.o1;
+        if (g_sceneId == 0x102) {
+            g_415c50 = 3;
+        } else {
+            n = g_9bda90[sel] * g_3c0770[g_9bda08][0];
+            if (n <= g_3c0770[g_9bda08][1]) {
+                n = g_3c0770[g_9bda08][1];
+            }
+            g_415c68 = n;
+            v = n + g_3c0730[g_415c58][g_9bd9f8];
+            if (v < 0) {
+                v = 0;
+            }
+            if (v > 7) {
+                v = 7;
+            }
+            g_415c50 = v;
+        }
+    }
+    g_9bd9b8 = 0;
+    g_9bcec0 = 0;
+    g_9b4510 = 0;
+    g_9b4508 = 0;
+    task_create(FUN_0017ec90, s_403628, 36, 0, 0);
+    task_create(FUN_00161570, s_403628, 36, 0, 0);
+    task_create(FUN_00161ab0, s_403628, 36, 0, 0);
+    task_create(FUN_0031ff90, s_403628, 36, 0, 0);
+    task_create(FUN_00161680, s_403628, 36, 0, 0);
+    task_create(FUN_001618e0, s_403628, 36, 0, 0);
+    task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
+    task_create(FUN_0014a930, s_403628, 38, 0, 0);
+    task_create(FUN_00161bb0, s_403628, 56, 0, 0);
+    task_create(FUN_001940f0, s_403628, 56, 0, 0);
+    task_create(FUN_00183c40, s_403628, 18, 0, 0);
+    FUN_0016a8b0(1, arg);
+    p = g_sides;
+    for (i = 0; i < 4; i++) {
+        for (m = 0; m < 3; m++) {
+            p->member[m].s0a = p->member[m].s08;
+            p->member[m].s0c = 112;
+            p->member[m].s0e = 112;
+        }
+        p++;
+    }
+    FUN_0012f7f0();
+
+    p = g_sides;
+    for (i = 0; i < 2; i++) {
+        t = task_create(FUN_00184cc0, s_403628, i + 2, 2, 0);
+        *(short *)t->data = i;
+        t = task_create(FUN_00184da0, s_403630, i + 6, 1, 0);
+        base = (i & 3) | ((i * 4) & 0xc);
+        *(char *)t->data = base | 0x100;
+        p->w64[1] = (int)task_create((void (*)(void))g_363c40[0], s_403628, i + 10, 36, 0);
+        for (m = 0; m < p->b05; m++) {
+            if (g_gameMode == 13) {
+                id = ((m * 16) & 0x30) | base | 0x100;
+            } else if (p->b0a == 1) {
+                id = ((m * 16) & 0x30) | base | 0x100;
+            } else {
+                id = ((m * 16) & 0x30) | base | 0x200;
+            }
+            p->memberPtr[m - 3] = (int *)task_create(FUN_001860f0, s_403628, i + 14, 1548, 0);
+            p->memberPtr[m] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 1548, 0);
+            p->objTbl[m] = FUN_00161ed0((Task *)p->memberPtr[m], id);
+        }
+        p->w64[0] = (int)p->memberPtr[p->b03];
+        p++;
+    }
+
+    p = g_sides;
+    tbl = (short *)g_363e60;
+    for (i = 0; i < 2; i++) {
+        FUN_0017d790(((Task *)p->w64[1])->data, i);
+        base = (i & 3) | ((i * 4) & 0xc);
+        for (m = 0; m < p->b05; m++) {
+            if (g_gameMode == 13) {
+                id = ((m * 16) & 0x30) | base | 0x100;
+            } else if (p->b0a == 1) {
+                id = ((m * 16) & 0x30) | base | 0x100;
+            } else {
+                id = ((m * 16) & 0x30) | base | 0x200;
+            }
+            d = ((Task *)p->memberPtr[m - 3])->data;
+            c = p->member[m].m01;
+            d->id = id;
+            d->hea = c;
+            d->hec = 0;
+            d->w48c[0] = 0;
+            d->w48c[1] = 0;
+            d->w48c[2] = 0;
+            d->w48c[3] = 0;
+            d->w49c = 0;
+            t = (Task *)p->memberPtr[m];
+            o = t->data;
+            FUN_00189cd0(id, c, o);
+            FUN_00160fe0(o, tbl[m * 2], 672);
+            o->b08 = 0;
+            o->f04 = FUN_0012f9c0(o->id, o->b08);
+            *(float *)&o->i90 = 2.0f;
+            *(float *)&o->i94 = 2.0f;
+            o->w49c |= 0x100;
+            o->b4a4 = (short)FUN_0018e2e0(o->hea) >> 8;
+            FUN_00189aa0(id, c, o, i, m);
+            o->b8c = 60;
+            if (i == 0) {
+                o->b8c |= 2;
+            }
+            FUN_00305010(o->s9c, s_4036e8, charRes_get(p->member[m].m01));
+            FUN_001631a0(t);
+        }
+        d = ((Task *)p->w64[0])->data;
+        d->b8c &= 3;
+        FUN_0018b7c0(i);
+        tbl += 6;
+        p++;
+    }
+    if (g_gameMode == 8) {
+        FUN_0033a790();
+        practice_applyGaugeMode();
+        FUN_0033a950();
+        g_9bdad8 = 0;
+    }
+    if (g_gameMode == 4 || g_gameMode == 5) {
+        FUN_0014b030();
+    }
+    scene_change(FUN_0030f970, arg);
 }
