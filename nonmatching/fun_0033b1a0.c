@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 75.1%: retry (3 attempts) reached 73.3%. Found: else-switch needs explicit 'case 0: break;' written FIRST (source order 0,1,2 -> target compare order 2,1,0 with beqz a1,end; b end) but then the then-block's 'b end' at 0x33B3EC and the case-2 dead block (beqzl s4; b; nop; li a0,1) vanish. FUN_003054d0 is K&R in symbols.h (u8 prototype = compile error); int local v=side?2:1 drops the dead block (70.9%). Struct indexing g_sides[side].member[b03].m01 gives the same code as the macros. 'if (g_9e9738 != 0) return;' still bnez+nop, target bnezl to epilogue+ld ra. Untried: goto/shared end label, case-0 inner if as switch, s-reg order (side s4 = allocated last) */
+/* NON-MATCHING best attempt: best 77.9%: control flow now matches. Fixes: 'return;' after the then-switch gives the unthreaded join 'b end; nop' at 0x33B3EC plus beqz/b-join default and bnezl-to-epilogue (75.1->76.1); then 'case 0: break;' first in the else-switch no longer loses it (->77.9). opt_repositioncode on (optsweep hint) reorders blocks: 17.2% by objdiff, do not use. Left: case 2 extra 'andi a0,a1,0xff' (target passes the 1/2 register straight to FUN_003054d0 after sb g_9e95c0; untried: unsigned char local v, FUN_003054d0(g_9e95c0 = side?2:1)); side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side); case 0/3 scheduling of g_sides+0x3/+0x14d address pairs and the g_9e8af0/af2/af4 stores */
 #include "symbols.h"
 #include "../include/scene.h"
 #include "../include/practice.h"
@@ -67,8 +67,11 @@ void FUN_0033b1a0(int side)
             }
             break;
         }
+        return;
     } else {
         switch (g_practice.oA) {
+        case 0:
+            break;
         case 1:
             if (g_9e9738 == 0) {
                 g_9bda48 = 0;
