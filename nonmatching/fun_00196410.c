@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: only t register (target v0, ours v1) in b[4]-15 andi pair; also tried int t no cast (CSE drops andi, -4 bytes), t computed inside && (lbu not hoisted, 97.1%), (t=(u16)t) recast, ushort t declared first, t before s0, no r local */
+/* NON-MATCHING best attempt: best 99.9%: only t register (target v0, ours v1) in b[4]-15 andi pair. Retry 2026-11-26 tried: static inline kind() helper for both (no change), register t (no change), int t (andi CSE'd, -4 bytes), t=b[4] uchar + recast twice (-4 bytes), int s0 (99.8%: t moves to v0 but lbu regs swap), int s0 declared first (same 99.8%), t before s0 with int s0 (back to 99.9%). Earlier: t inside && 97.1%, recasts, decl order, no r local */
 #include "symbols.h"
 
 extern char *g_9bd148;
@@ -10,18 +10,23 @@ extern void FUN_00196f10(void *a);
 extern void FUN_00197070(void *a);
 extern short (*D_366040[])(void *a, void *b);
 
+static inline unsigned short kind(unsigned char *p)
+{
+    return p[4] - 15;
+}
+
 /* FUN_00196410 0x196410, 624 bytes */
 int FUN_00196410(unsigned char *a, unsigned char *b)
 {
-    unsigned short t;
+    register unsigned short t;
     unsigned short s0;
     short r;
     unsigned char *s1 = (unsigned char *) g_9bd0c8 + 0x58;
 
     if (FUN_00196ae0(a, b, *(short *) ((char *) g_9bd0c8 + 0x86)) == -1)
         return -1;
-    s0 = a[4] - 15;
-    t = b[4] - 15;
+    s0 = kind(a);
+    t = kind(b);
     if (s0 < 13 && t < 13) {
         if (D_366040[t](a, b) < 0)
             return -1;
