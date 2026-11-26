@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.4%: case 12 now matches: local char *p = (char *)(int)D_0105E880; assigned in each branch after the sprintf keeps the address in s1 (frame 0x50) and gives lui at/ori/addu for p+0x20400 (int p local gave 99.3% but v0 instead of at; plain char *p, literal (char*)0x105E880, D_00E2D880+0x231000, a 2-iteration loop all fold). Left: case 1 g_1cb0c80 = D_00E2D880 + g_3d1870[g_1dde820]*0x20400 allocates base a0/table a1/idx a2 where target has table a0/idx a1/base a2 (int and pointer-arith forms same); case 10 schedules addiu a0,sp,0x30 before addiu a1,%lo(D_01011480) (target the reverse). Untried for case 1: temps (idx local, base local), operand order base*... ; case 10: arg evaluation via temp. Note D_01CCF500 renamed g_1ccf500. */
+/* NON-MATCHING best attempt: best 99.4%: case 10 now matches: FUN_001a3f30(buf, (char *)(int)D_01011480, 0x21000) gives target order addiu a1 before addiu a0,sp,0x30 (same (char*)(int) trick as case 12). Only case 1 left (11 words, regs only): g_1cb0c80 = D_00E2D880 + g_3d1870[g_1dde820]*0x20400 allocates base a0/table a1/idx a2, target table a0/idx a1/base a2 (result coalesced with product). Tried with no change: operand order product+base, &D_00E2D880[idx*0x20400], int temp for product, unsigned char *t = &g_3d1870[idx] temp, char *p = D_01011480 for case 10. Untried for case 1: (char *)(int)D_00E2D880 base cast, 2D array type, permuter (regs only). */
 #include "symbols.h"
 
 extern void FUN_001a3f30(char *name, char *dst, int size);
@@ -38,7 +38,10 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
             FUN_001a3f30(buf, D_00E2D880, 0x231000);
             g_unk_1cb0c70[1] = a;
         }
-        g_1cb0c80 = (int)(D_00E2D880 + g_3d1870[g_1dde820] * 0x20400);
+        {
+            unsigned char *t = &g_3d1870[g_1dde820];
+            g_1cb0c80 = (int)(D_00E2D880 + *t * 0x20400);
+        }
         break;
     case 3:
         if (g_unk_1cb0c70[3] != 3) {
@@ -90,7 +93,7 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
             } else {
                 FUN_001297c8(buf, s_403230, a + 1);
             }
-            FUN_001a3f30(buf, D_01011480, 0x21000);
+            FUN_001a3f30(buf, (char *)(int)D_01011480, 0x21000);
             g_unk_1cb0c70[10] = a;
         }
         break;
