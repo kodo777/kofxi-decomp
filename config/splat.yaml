@@ -2040,7 +2040,8 @@ segments:
       - [0x201090, c, fun_00300f90]   # game
       - [0x201210, c, fun_00301110]   # game
       - [0x201230, c, fun_00301130]   # game
-      - [0x2013F0, asm, game_3012f0]   # game
+      - [0x2013F0, c, fun_003012f0]   # game
+      - [0x2014A0, asm, game_3013a0]   # game
       - [0x2016B0, c, fun_003015b0]   # game
       - [0x201700, asm, game_301600]   # game
       - [0x201990, c, fun_00301890]   # game
