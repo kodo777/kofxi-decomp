@@ -1,20 +1,30 @@
-/* NON-MATCHING best attempt: best 56.2%: same GS packet builder as parked 0x32ea10/0x32e360; target holds base in t7 (lui/addiu), literal-pointer base gives per-store lui/a0 base and different reg alloc/order; 1 attempt, stop-loss */
+/* NON-MATCHING best attempt: best 79.8%: (was 56.2%) struct S510 extern via 'register char *b' + opt_optimizecontrolflow off pragma + raw x=a1*16+0x7000 kept as a variable for the 3rd/4th scale (target's t8/a1 reuse) + do{}while tail (fixes the extra beqz under the pragma); left: register allocation: target base t7, a8..a10 in t6/t5/t4 with a10/a11 loaded late, s0 spill in 1st CV and 32-byte frame; ours base t4, stack args t8/t7/t6 loaded up front, no s0. b declared after locals gave 78.0% (base a0), register on b/x 79.8% */
+/* FUN_0032ee30: GS packet builder at 0x1dde510 (group B) */
 #include "symbols.h"
 
+struct S510 { long long q[48]; };
+extern struct S510 g_1dde510;
 extern __int128 g_1dde500;
 extern __int128 g_1dde690;
 
-#define Q(off) (*(long long *)(p + (off)))
-#define W(off) (*(int *)(p + (off)))
-#define SCALE(v) ((((v) * 16 + 0x7000 - 0x8000) * 0x1C0 / 480) & ~0xF)
+#define Q(off) (*(long long *)(b + (off)))
+#define W(off) (*(int *)(b + (off)))
+#define CV(v) (((((v) - 0x8000) * 448) / 480 + 0x7fff + 1) & ~0xF)
 
+#pragma push
+#pragma opt_optimizecontrolflow off
 /* FUN_0032ee30 0x32EE30, 1056 bytes */
 void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
-    char *p = (char *)0x1dde510;
-    int x;
+    register char *b = (char *)&g_1dde510;
+    int u;
+    register int x;
     int y;
+    int v;
+    int w;
+    int s;
+    u = a0 * 16 + 0x6C00;
     Q(0x00) = 0x1000000000000004LL;
     Q(0x08) = 14;
     Q(0x10) = 0;
@@ -27,7 +37,7 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x28) = 6;
     Q(0x20) = 0x2007D00665423480LL;
     Q(0x38) = 20;
-    W(0x80) = a0 * 16 + 0x6C00;
+    W(0x80) = u;
     Q(0x40) = 5;
     W(0x70) = a8;
     Q(0x48) = 8;
@@ -37,12 +47,14 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0x78) = a10;
     W(0x7C) = a11;
     if (g_9cb280) {
-        x = SCALE(a1);
+        x = a1 * 16 + 0x7000;
+        v = CV(x);
     } else {
         x = a1 * 16 + 0x7000;
+        v = x;
     }
     W(0xAC) = a11;
-    W(0x84) = x;
+    W(0x84) = v;
     W(0x88) = -22477;
     W(0x8C) = 0;
     W(0x90) = a6;
@@ -52,13 +64,15 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0xA0) = a8;
     W(0xA4) = a9;
     W(0xA8) = a10;
-    W(0xB0) = a2 * 16 + 0x6C00;
+    W(0xB0) = v = a2 * 16 + 0x6C00;
     if (g_9cb280) {
-        y = SCALE(a3);
+        y = a3 * 16 + 0x7000;
+        w = CV(y);
     } else {
         y = a3 * 16 + 0x7000;
+        w = y;
     }
-    W(0xB4) = y;
+    W(0xB4) = w;
     W(0x120) = a4;
     W(0xB8) = -22477;
     W(0x124) = a5;
@@ -80,12 +94,13 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x108) = 8;
     Q(0x110) = 0x60AB400000008001LL;
     Q(0x118) = 0x513513LL;
-    W(0x140) = a0 * 16 + 0x6C00;
-    W(0x13C) = (a11 << 5) / 128;
+    s = (a11 << 5) / 128;
+    W(0x140) = u;
+    W(0x13C) = s;
     if (g_9cb280) {
-        x = SCALE(a1);
+        x = CV(x);
     }
-    W(0x16C) = (a11 << 5) / 128;
+    W(0x16C) = s;
     W(0x148) = -22477;
     W(0x144) = x;
     W(0x150) = a6;
@@ -93,12 +108,12 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0x160) = a8;
     W(0x164) = a9;
     W(0x168) = a10;
-    W(0x170) = a2 * 16 + 0x6C00;
+    W(0x170) = v;
     W(0x14C) = 0;
     W(0x158) = 0;
     W(0x15C) = 0;
     if (g_9cb280) {
-        y = SCALE(a3);
+        y = CV(y);
     }
     W(0x178) = -22477;
     g_1dde500 = 0;
@@ -109,6 +124,7 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     *(int *)&g_1dde690 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1dde500);
-    while (g_1000a000 & 0x100) {
-    }
+    do {
+    } while (g_1000a000 & 0x100);
 }
+#pragma pop
