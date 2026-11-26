@@ -14,16 +14,6 @@ extern void FUN_0032ff70(int, char, char, short, int, int);
 extern int g_3d3790[];
 extern unsigned char g_3d37a0[];
 
-static inline void sub_3(int i)
-{
-    unsigned char *p = g_3d37a0;
-    g_1ddea78 = i;
-    g_1ddea60 = 1;
-    g_1dde818 = g_1ddea68 = 0;
-    p += i;
-    g_1dde820 = *p;
-}
-
 /* FUN_0033e400 0x33E400, 912 bytes */
 void FUN_0033e400(void)
 {
@@ -85,7 +75,14 @@ void FUN_0033e400(void)
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             FUN_00156380(g_3d3790[g_1dde808]);
-            sub_3(g_1dde808);
+            p = g_3d37a0;
+            i = g_1dde808;
+            g_1ddea78 = i;
+            g_1ddea60 = 1;
+            g_1dde818 = 0;
+            p += i;
+            g_1ddea68 = 0;
+            g_1dde820 = *p;
         }
         break;
     case 4:
