@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.8%: FUN_0018d960 arg order SOLVED with *(volatile int *)(p+0xdc) as first arg (as in FUN_0016af30). Left: FUN_00141ca0 call order (target lhu a2 482 first, lw a1 dc, lhu a0 ea in jal delay; volatile dc / volatile 482 / volatile ea+dc did not change it), t+4 base still folded to lhu 6 (tried struct{u16 a,b} e[k].b, header struct ->e[k].b, (t+2)[k*2+1], static inline helper), extra nop after b at 0x141f0c missing, clamp daddiu s0,zero,31 vs addiu */
+/* NON-MATCHING best attempt: best 98.7%: 96.8->98.7 by loading 0x482 into an int temp before the FUN_00141ca0 call and dropping volatile on its dc arg (non-volatile *(int*)(p+0xdc)). Left: join block order target lhu a2 482 / lw a1 dc / jal / lhu a0 ea, ours a0 ea / a1 dc / jal / a2 482 (temp declaration order c,b,e vs e,b,c and volatile ea did not change it); t+4 base still folded to lhu 6; extra nop after b at 0x141f0c; clamp daddiu vs addiu s0,31. opt_propagation off: 86.8% (worse, extra saved regs) */
 #include "symbols.h"
 
 extern void FUN_0018b4f0(char *);
@@ -69,7 +69,10 @@ void FUN_00141cf0(char *a)
         if (k < (unsigned int)t[0]) {
             *(unsigned short *)(p + 0x482) = entry_b(t + 2, k);
         }
-        t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0x482));
+        {
+            int c = *(unsigned short *)(p + 0x482);
+            t = FUN_00141ca0(*(volatile unsigned short *)(p + 0xea), *(int *)(p + 0xdc), c);
+        }
         *(unsigned short **)(p + 0x3f8) = t;
         *(unsigned short **)(p + 0x3fc) = t;
         *(unsigned char *)(p + 0x438) &= 0xfe;
