@@ -1995,7 +1995,7 @@ segments:
       - [0x1FE870, c, fun_002fe770]   # game
       - [0x1FEB80, c, fun_002fea80]   # game
       - [0x1FED10, c, fun_002fec10]   # game
-      - [0x1FED50, asm, game_2fec50]   # game
+      - [0x1FED50, c, fun_002fec50]   # game
       - [0x1FEF10, c, fun_002fee10]   # game
       - [0x1FEFE0, c, fun_002feee0]   # game
       - [0x1FF050, c, fun_002fef50]   # game
