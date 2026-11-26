@@ -2382,7 +2382,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2370 | 0x13cb60 | FUN_0013cb60 | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | matched | src/fun_0013cb60.c |
 | 2371 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | matched | src/fun_0013dd00.c |
 | 2372 | 0x144f10 | FUN_00144f10 | 304 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00144f10.c |
-| 2373 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | parked | parked tier 20261119-235940: 98.8% -> 99.8% (gain) / batch note: best 99.8%: decl order c,d,a,b,f (all with inits, before x,y,e,g) fixes every register; left only p[0] lhu scheduled after p[2]/p[4] (target order p[3],p[5],p[0],p[2],p[4]). Tried: assignments separate from decls in target order (96.4%), x/y/e/g declared first (s0/s1 swap), int d + cast (98.8%), a,c,b,d,f (98.8%) |
+| 2373 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001484d0.c |
 | 2374 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | matched | src/fun_0014dfb0.c |
 | 2375 | 0x158480 | FUN_00158480 | 304 | rest | calls2 | 0015ef60 00164aa0 | matched | src/fun_00158480.c |
 | 2376 | 0x158e30 | FUN_00158e30 | 304 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00158e30.c |
