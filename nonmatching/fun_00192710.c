@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: switch cases in source order 0,1,0x10,0x11,0x12,0x20,0x21,0x30,0x31 plus explicit empty case 0x40/0x50 breaks (CW compares in reverse source order; 94.5->97.5), side branches written if (side != 0) {..} else {..} (92.7->94.5); remaining: vec loop regs (target v1=tbl ptr, a0=s6 ptr, a1 counter, dsll32/dsra32 re-sign-extend of vec[i].a before >=2, n-1 duplicated into both if/else arms), slti at vs v1 for B7>=100 (100<=B7 flip did not help), move s3,zero scheduled inside copy loop */
+/* NON-MATCHING best attempt: best 98.9%: on top of the earlier switch/side-branch shape: n-1 written in each arm (n = b + tbl[i*3+2] - 1 / n = b - 1; fixes the duplicated addiu -1, 97.5->97.9), B7 > 99 instead of 100 <= B7 (slti at, 98.0), int flags = 0 as an initialised declaration with p/side/s/flags all declared before the int tbl[33] initialiser (move s3,zero in the prologue, 98.0->98.9 together with tbl[i*3+k] indexing instead of an e += 3 pointer; the loop init order now matches). Remaining: loop registers only (target i=a1, vec ptr=a0, tbl ptr=v1, temps a2/a3; ours a3/a2/a1, temps v1/a0) plus the dsll32/dsra32 16 re-extend of vec[i].a before the >= 2 test (a (short) cast was a no-op; a short local had no extend either). opt_repositioncode pragma: same length but moves the B7==2 block to the end of the function (objdiff 0%), dropped. Untried: SideVec *v pointer local, int/short local for a with other decl positions, do-while loop */
 #include "symbols.h"
 
 extern void FUN_001924d0(unsigned char *p);
@@ -15,27 +15,26 @@ typedef struct Task192710 { int pad[4]; unsigned char *p; } Task192710;
 /* FUN_00192710 0x192710, 1616 bytes */
 void FUN_00192710(Task192710 *t)
 {
+    unsigned char *p;
+    int side;
+    Side *s;
+    int flags = 0;
     int tbl[33] = {
         300, 200, 0, 600, 500, 0, 0, 0, 0, 1000, 600, 0,
         1000, 600, 0, 2000, 800, 0, 4000, 800, 0, 5000, 1000, 2,
         6000, 1500, 2, 8000, 2000, 3, 9000, 2500, 3
     };
-    unsigned char *p;
-    int side;
-    Side *s;
-    int flags;
 
-    flags = 0;
     p = t->p;
     side = p[0];
     s = &g_sides[side];
 
     if (B7 == 2 && B8 == 1) {
-        if (100 <= B7) B7 = 99;
+        if (B7 > 99) B7 = 99;
         B9 = B7;
         p[1] = 0;
     } else if (B7 >= 3 && B7 != B8) {
-        if (100 <= B7) B7 = 99;
+        if (B7 > 99) B7 = 99;
         B9 = B7;
         if (p[1] != 0 && p[1] != 1) {
             p[1] = 16;
@@ -52,16 +51,14 @@ void FUN_00192710(Task192710 *t)
     if (B7 == 0 && (int)B8 >= 0) {
         int sum = 0;
         int i;
-        int *e = tbl;
-        for (i = 0; i < 11; i++, e += 3) {
-            short a = s->vec[i].a;
-            if (a != 0) {
-                sum += e[0];
-                if (a >= 2) {
+        for (i = 0; i < 11; i++) {
+            if (s->vec[i].a != 0) {
+                sum += tbl[i * 3];
+                if (s->vec[i].a >= 2) {
                     int n;
-                    if (s->vec[i].c != 0) n = s->vec[i].b + e[2];
-                    else n = s->vec[i].b;
-                    sum += (n - 1) * e[1];
+                    if (s->vec[i].c != 0) n = s->vec[i].b + tbl[i * 3 + 2] - 1;
+                    else n = s->vec[i].b - 1;
+                    sum += n * tbl[i * 3 + 1];
                 }
             }
         }
