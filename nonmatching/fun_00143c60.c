@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.1%: ours 8 bytes short = 2 load-delay nops; diff is only FP reg/schedule: target converts t (f0) and reloaded b->x (f1) back to back before storing v[4]/v[6], ours stores f0 first and reuses one FP reg (the reload lh is present in both). Tried (parked tier): volatile short read of 2nd x, float temps computed before stores (identical 86.1%), chained v[4]=v[6]=t (worse). Earlier: x local, volatile, int x, m2c temp order */
+/* NON-MATCHING best attempt: best 86.1%: optsweep pragma no_branch_likely is WRONG here (target uses beqzl twice; pragma -> 77.0%). Parked tier phase 2 tried: direct index-order stores v[0],v[4],v[6],v[2].. with no float temps (81.4%), f1=b->x computed before f0=t (83.6%, t/globals move to a4-a6 instead of t0-t2). Saved seed still best: only FP reg/schedule of t (f0) and reloaded b->x (f1) before v[4]/v[6] stores differs */
 #include "symbols.h"
 
 extern int *FUN_00189f60(int);
@@ -26,8 +26,8 @@ int FUN_00143c60(char *a, char *b)
         v[0] = x;
         f2 = g_stage.outTop;
         f3 = g_stage.outBottom;
-        f0 = t;
         f1 = *(short *)b;
+        f0 = t;
         v[4] = f0;
         v[6] = f0;
         v[2] = f1;
