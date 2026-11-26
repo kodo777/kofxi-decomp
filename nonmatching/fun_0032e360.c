@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 55.0%: 12-arg GS packet builder (args 8-11 on stack); (Pkt*)0x1DDE510 gives 55% with per-store lui; extern char g_1dde510[] cast gives target's lui/addiu base form (51%) but reg alloc (target t4 base, v0/v1 temps) and store order differ. Tried: &struct (per-access lui), array, char array, abs ptr */
+/* NON-MATCHING best attempt: best 58.3% (same length 636 B): struct-ptr base (Pkt*)g_1dde510 + opt_loop_invariants off pragma + x = a*16+0x7000; if (g_9cb280) x = ((x-0x8000)*0x1C0/480 + 0x8000) & ~0xF (saved attempt lacked the +0x8000). Left: target is if/else with sll/addiu 0x7000 then addiu -0x8000 unfolded inside the taken branch (try an inline helper scale(int x) taking a1*16+0x7000), target CSEs a8+8/a9+8/a10+8/a11 into t0/a0/v1/v0 across the branch (try explicit locals), base in t4 vs ours v0. char *b base form folds each store to lui %lo(g+off) (36%) */
 #include "symbols.h"
 
 typedef struct Pkt1dde510 {
@@ -12,11 +12,14 @@ extern __int128 g_1dde5e0;
 
 #define W(off) p->w[((off) - 0x70) / 4]
 
+#pragma push
+#pragma opt_loop_invariants off
 /* FUN_0032e360 0x32E360, 640 bytes */
 void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
-    Pkt1dde510 *p = (Pkt1dde510 *)g_1dde510; /* 51.0%: base lui/addiu form matches target (t4 base) but reg alloc/sched differs; (Pkt1dde510 *)0x1DDE510 gave 55.0% */
+    Pkt1dde510 *p = (Pkt1dde510 *)g_1dde510;
+    int x;
     W(0x90) = a0 * 16 + 0x6C00;
     p->q[8] = 5;
     p->q[0] = 0x1000000000000005ULL;
@@ -40,12 +43,11 @@ void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0x88) = a10 + 8;
     W(0x80) = a8 + 8;
     W(0x8C) = a11;
+    x = a1 * 16 + 0x7000;
     if (g_9cb280) {
-        int t = a1 * 16 + 0x7000 - 0x8000;
-        W(0x94) = (t * 0x1C0 / 480) & ~0xF;
-    } else {
-        W(0x94) = a1 * 16 + 0x7000;
+        x = ((x - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF;
     }
+    W(0x94) = x;
     W(0xBC) = a11;
     W(0xA0) = a6;
     W(0xA4) = a7;
@@ -57,12 +59,11 @@ void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0x9C) = 0;
     W(0xA8) = 0;
     W(0xAC) = 0;
+    x = a3 * 16 + 0x7000;
     if (g_9cb280) {
-        int t = a3 * 16 + 0x7000 - 0x8000;
-        W(0xC4) = (t * 0x1C0 / 480) & ~0xF;
-    } else {
-        W(0xC4) = a3 * 16 + 0x7000;
+        x = ((x - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF;
     }
+    W(0xC4) = x;
     W(0xC8) = -22477;
     W(0xCC) = 0;
     g_1dde500 = 0;
@@ -74,3 +75,4 @@ void FUN_0032e360(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     while (g_1000a000 & 0x100) {
     }
 }
+#pragma pop
