@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: FIXED 302ea0 call: it takes 12 int args like the other callers, (0,0,-22497,640,448,0,0,32,32,112,0,0) - 8th and 9th are both 32 (t3 reused for the 0(sp) store); switch case order fixed by listing cases ascending 2..13 (CW emits descending); int s = g_1dde820 local for the first 3 tests keeps it in a reg. Remaining: (1) head: target lbu a1 before lw s0 (lw in bnez delay slot, non-likely) - try assigning s before p, or if/else-if chain; (2) tail: target slti v0,v1,90 + bnezl (v+270 in delay), ours slti at + beqzl - untried: swap to v >= 90 ? v - 90 : v + 270 or pass p[4] expression directly */
+/* NON-MATCHING best attempt: best 98.5%: FIXED tail by 'if (v >= 90) v -= 90; else v += 270;' (96->96.5); FIXED head lw s0 order by assigning p = arg0[4] AFTER the first if (s==0 && g818==10 return) block (96.5->98.5; nested vs && same). Remaining: target puts lw s0 in delay slot of non-likely bnez a1 (first test) and li v0,19 at the branch target + bnel li 19 in the inner test; ours bnezl a1 (li 19 in delay), inner bne+nop, lw s0 at the join (1 extra insn). Tried: s declared before/after p, unsigned char s (worse), separate decl/assign. Untried: p assigned inside the s==0 branch and again after, permuter (few non-register words) */
 #include "symbols.h"
 
 extern unsigned char g_1dfbf18;
@@ -10,9 +10,11 @@ extern char s_3d1890[];
 /* FUN_00331180 0x331180, 736 bytes */
 void FUN_00331180(int *arg0)
 {
-    int *p = (int *)arg0[4];
+    int *p;
     int v;
-    int s = g_1dde820;
+    int s;
+
+    s = g_1dde820;
 
     if (s == 0) {
         if (g_1dde818 == 10) {
@@ -20,6 +22,7 @@ void FUN_00331180(int *arg0)
             return;
         }
     }
+    p = (int *)arg0[4];
     if (s == 19) {
         if (g_1dde818 == 10) {
             FUN_00155ca0();
@@ -59,10 +62,10 @@ void FUN_00331180(int *arg0)
             p[5] = p[5] - 1;
         }
         v = p[4];
-        if (v < 90)
-            v += 270;
-        else
+        if (v >= 90)
             v -= 90;
+        else
+            v += 270;
         FUN_00302bf0(s_3d1890, 432, 16, -22457, v);
     }
 }
