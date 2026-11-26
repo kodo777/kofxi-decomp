@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.0%: (was 90.6%) alpha is int (li s0,255 addiu, passed unmasked) and c/d are unsigned short locals assigned chained 'c = s->w = w >> 16' with int-param prototypes for FUN_0032dee0/FUN_00206b30/FUN_002067b0 (gives target's andi 0xff then andi 0xffff at c*8 and before the calls); FUN_00206b30 x/y params int (target sign-extends). Remaining: register allocation only - pre-loop x/y webs in s1/s0 (ours a1/a0 until 0x600 adjust; 0x600/0x604 blocks want beqzl+lwc1 delay slot), target spills c to sq 0xc0 and keeps d in s7, fl s5 (ours s0), px/py s1/s2 (ours s3/s5), s = o->spr in s3 (ours s2), i++ is daddiu (ours addiu: try a 64-bit/other-typed counter), pal/res stack slots 0x100/0x110 swapped. Tried this pass: ushort params (worse), uchar c/d with (unsigned short) casts (93.0%, wrong masks) */
+/* NON-MATCHING best attempt: best 97.4%: (was 93.0%) #pragma opt_rebuildconditionals off (93->94), compound 'x += o->ex * sx' / 'y -= o->ey * sy' for the 0x600/0x604 adjustments (94->97.1: fixes the beqzl+lwc1 shape and the pre-loop x/y webs into callee-saved regs), 's = o->spr;' moved before FUN_0012eef0(o) (97.4: addiu s3 now in the jal delay slot). bx/by int copies of x/y after FUN_0019f2c0 were neutral. Remaining: x in s2 (target s1) and s in s1 (target s3); 'if (o->f270 & 4) return;' gives bnezl+ld ra, target is bnez to the shared epilogue (try wrapping the loop in if (!(o->f270 & 4)) {...}); c spill sq 0xc0 / d andi s7 order; pal/res slots 0x100/0x110 swapped; i++ daddiu. Next try: compound += for the dx/dy blocks too, the if-wrap for the return */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -83,6 +83,8 @@ extern void FUN_002067b0(int x, int y, int w, int h, int a, unsigned char flags)
 
 
 /* FUN_00206df0 0x206DF0, 2256 bytes */
+#pragma push
+#pragma opt_rebuildconditionals off
 void FUN_00206df0(MenuObj *o)
 {
     float sx = o->sx;
@@ -102,6 +104,7 @@ void FUN_00206df0(MenuObj *o)
     unsigned char fl;
     int fx, fy;
     int res;
+    int bx, by;
 
     if (g_menuCtx->f18) {
         scale = 0.5f;
@@ -128,21 +131,23 @@ void FUN_00206df0(MenuObj *o)
         }
     }
     if (o->f8c & 2) {
-        x = x + o->ex * sx;
+        x += o->ex * sx;
     } else {
-        x = x - o->ex * sx;
+        x -= o->ex * sx;
     }
     if (o->f8c & 1) {
-        y = y + o->ey * sy;
+        y += o->ey * sy;
     } else {
-        y = y - o->ey * sy;
+        y -= o->ey * sy;
     }
-    FUN_0012eef0(o);
     s = o->spr;
+    FUN_0012eef0(o);
     if (o->f270 & 4) {
         return;
     }
     FUN_0019f2c0(0x18000);
+    bx = x;
+    by = y;
     o->f29a &= 0xfe;
     for (i = 0; i < 3; i++) {
         if ((o->fdc & 0x180000) && i != 0) {
@@ -208,15 +213,15 @@ void FUN_00206df0(MenuObj *o)
             fl = s->flip ^ o->f8c;
             fx = fl & 2;
             if (fx) {
-                px = x - (short)(s->ox * sx);
+                px = bx - (short)(s->ox * sx);
             } else {
-                px = x + (short)(s->ox * sx);
+                px = bx + (short)(s->ox * sx);
             }
             fy = fl & 1;
             if (fy) {
-                py = y - (short)(s->oy * sy);
+                py = by - (short)(s->oy * sy);
             } else {
-                py = y + (short)(s->oy * sy);
+                py = by + (short)(s->oy * sy);
             }
             res = *charRes_get(o->chr);
             if (fx) {
@@ -237,3 +242,4 @@ void FUN_00206df0(MenuObj *o)
         s++;
     }
 }
+#pragma pop
