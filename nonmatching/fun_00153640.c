@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.0%: entry as LSB-first bitfield struct {unsigned off:24; unsigned type:8;}, off = e[1].off hoisted before switch((unsigned char)(((unsigned int *)e)[1] >> 24)) gives target dsll32/dsrl32 8 + srl/andi and s1/s2 regs (92->98%); left: i=0 (daddu s3,zero,zero) scheduled before lw s2 instead of in beqz delay slot; next try while/do-while loop shape, i=0 placement/decl order. a4 vs t0 is only objdiff naming (same encoding). Local struct copy spilled to stack (worse) */
+/* NON-MATCHING best attempt: best 99.8%: manual guard if (n != 0) { i = 0; do {...; e++; i++;} while (i < n); } with e = base set before n = *base puts i=0 in the beqz delay slot (98->99.8%); left: move s1,s2 (e=base) is scheduled before move s3,zero; target has i=0 first. Tried: e = base inside the if after i=0 (98%, extra nop), i=0 before the if (98%), e[i+1] indexing (worse), e declared before n/i (regs shift, worse). Next: permuter, or e = base after the if condition via a different temp. a4 vs t0 is objdiff naming only */
 #include "symbols.h"
 
 void FUN_003225e0();
@@ -32,17 +32,21 @@ int FUN_00153640(void)
         g_92ef60 = 0;
     }
     base = (char *)g_92ef70;
-    n = *(unsigned int *)base;
     e = (Entry153640 *)base;
-    for (i = 0; i < n; i++) {
-        off = e[1].off;
-        switch ((unsigned char)(((unsigned int *)e)[1] >> 24)) {
-        case 0: g_92ef88 = base + off; break;
-        case 1: g_92ef80 = base + off; break;
-        case 2: g_92ef78 = (unsigned short *)(base + off); break;
-        case 3: FUN_003225e0(base, 3, s_35e7b8, 1, 256); break;
-        }
-        e++;
+    n = *(unsigned int *)base;
+    if (n != 0) {
+        i = 0;
+        do {
+            off = e[1].off;
+            switch ((unsigned char)(((unsigned int *)e)[1] >> 24)) {
+            case 0: g_92ef88 = base + off; break;
+            case 1: g_92ef80 = base + off; break;
+            case 2: g_92ef78 = (unsigned short *)(base + off); break;
+            case 3: FUN_003225e0(base, 3, s_35e7b8, 1, 256); break;
+            }
+            e++;
+            i++;
+        } while (i < n);
     }
     return 1;
 }
