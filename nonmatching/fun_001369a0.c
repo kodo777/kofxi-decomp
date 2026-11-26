@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.1%: all s-regs now match (explicit int i3 declared after Side *sd, i3+=3 in for-increment; q dropped, tabE[i] written so CW strength-reduces it into s6; tabC/tabB as int[6][3] via (char*)tabC[i3+(n-1)]+off; explicit off kept, dropping it costs a 9th s-reg). Only scheduling left: outer increments ours q(+0x24),sd,i3 vs target sd,i3,q; inner j=0 init before blez in ours vs in blez delay slot (then off=0) in target. Tried: natural 2D indexing w/o off (93.7%), i3 first in for-init (98.0%), decl order. Next: sd++/i3+=3 as body statements or while loop, off=0,j=0 init order, permuter */
+/* NON-MATCHING best attempt: best 99.5%: scheduling now matches. Explicit off replaced by j*4 inline (CW strength-reduces it, IV init lands after blez like target: 99.1->99.4); explicit pointer q=tabE[0], q+=3 last in outer for-increment fixes the increment order (99.5). Only left: inner n (lbu 5(sd)) in s1 vs target s0, j*4 IV in s0 vs target s1 (swap). Tried: decl order n/off (no change), n declared first (99.2, worse). Next: permuter (pure s0/s1 swap), n type unsigned char, n assigned in body */
 #include "symbols.h"
 
 typedef struct TData {
@@ -61,7 +61,8 @@ void FUN_001369a0(void)
     int i, j;
     Side *sd;
     int i3;
-    int off, n;
+    int n;
+    int (*q)[3];
     TaskX *t;
     TData *d;
     T3 *e;
@@ -113,8 +114,8 @@ void FUN_001369a0(void)
             d->h6 = 0;
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
-            for (i = 0, sd = g_sides, i3 = 0; i < 2; i++, sd++, i3 += 3) {
-                for (j = 0, off = 0; j < (n = sd->b05); j++, off += 4) {
+            for (i = 0, sd = g_sides, i3 = 0, q = tabE[0]; i < 2; i++, sd++, i3 += 3, q += 3) {
+                for (j = 0; j < (n = sd->b05); j++) {
                     t = task_create(FUN_001380f0, s_3dc650, 13, 0xb4, 0);
                     e = (T3 *)t->data;
                     e->i = i;
@@ -122,9 +123,9 @@ void FUN_001369a0(void)
                     e->n = i + 1;
                     e->m1 = -1;
                     e->m2 = -1;
-                    e->v = *(int *)((char *)tabE[i] + sd->b05 * 12 + off - 12);
-                    e->h28 = *(int *)((char *)tabC[i3 + (n - 1)] + off);
-                    e->h2a = *(int *)((char *)tabB[i3 + (n - 1)] + off);
+                    e->v = *(int *)((char *)q + sd->b05 * 12 + j * 4 - 12);
+                    e->h28 = *(int *)((char *)tabC[i3 + (n - 1)] + j * 4);
+                    e->h2a = *(int *)((char *)tabB[i3 + (n - 1)] + j * 4);
                     e->w2c = 0x3f99999a;
                     e->w1c = 0xff;
                     e->w20 = -1;
