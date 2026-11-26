@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: switch order fixed by writing case labels in reverse of target test order (case 0: case 2: / case 1: case 3:, CW emits tests in reverse label order) 81->90%; hoisting dy=py-y before mode load 90->98%; v1=py+d before mode=g_9b4530 fixes v0/v1 98.6%. Left: lbu flags(0x70) scheduled before sll of c (target after), float regs in cases (target dy->f1, g_9b4534->f4, zero->f2; ours dy->f4, g_9b4534->f2, zero->f1): try flags local, float decl order */
+/* NON-MATCHING best attempt: best 98.6%: left = lbu flags(0x70) scheduled before sll of c (target after; c lhu into a1 reused) and case float coloring (target dy->f1, v1-672->f3, g_9b4534->f4, 0.0f->f2; ours 0.0f always gets f1, dy f4). No effect (98.6%): float decl order f4,f3,f1; temp assignment order (g first / dy first / fl before g); swapping eh/cw source order. Worse: inlining (float)(v1-672)*g_9b4534 without temps 98.5%; named float fz=0.0f local 97.6% (+8 bytes). Untried: permuter on the float block, pragma sweep, top-level fl=p->flags with case-local xor */
 #include "symbols.h"
 #include "camera.h"
 
@@ -37,10 +37,10 @@ void FUN_0032f6e0(S32f6e0 *p)
     int v1;
     int fl;
     int dy;
-    float f1, f3, f4;
+    float f4, f3, f1;
 
-    eh = p->e << 3;
     cw = p->c << 3;
+    eh = p->e << 3;
     px = 0.0f + (float)x + p->f68 * (float)cw;
     py = 0.0f + (float)y + p->f6c * (float)eh;
     if (p->flags & 2) {
@@ -60,8 +60,8 @@ void FUN_0032f6e0(S32f6e0 *p)
         case 2:
             f1 = (float)dy;
             f3 = (float)(v1 - 672);
-            f4 = g_9b4534;
             fl = p->flags;
+            f4 = g_9b4534;
             py = 0.0f + 672.0f + f3 * f4;
             y = 0.0f + (float)py - f1 * f4;
             break;
@@ -69,8 +69,8 @@ void FUN_0032f6e0(S32f6e0 *p)
         case 3:
             f1 = (float)dy;
             f3 = (float)(v1 - 672);
-            f4 = g_9b4534;
             fl = p->flags ^ 1;
+            f4 = g_9b4534;
             y = 0.0f + 672.0f - f3 * f4;
             py = 0.0f + (float)y + f1 * f4;
             break;
