@@ -1,5 +1,5 @@
-/* NON-MATCHING best attempt: best 96.6% (seed, unsigned char k, 1 extra andi). New: int k = (unsigned char)(f() ? 11 : 9) gives the target's size and instruction count (1088 bytes, 95.8%, only s-regs differ); target s0=o/x256, s1=y16, s2=inf, s3=k/e, s4=x, s5=y, s6=x32. Locals declared in order y16,p,k,x,y,x32,x256,e got DESCENDING s-regs (y16 s5, p s4, x s3, y s2, x32 s1); declaring them in reverse did not reverse it (95.8%). No temps (rely on CSE) = 86.8% (CW does not CSE x+32 across calls). y=p->y before x=p->x: no gain. Next: permuter on the int-k variant, or short x/y, register keyword. */
-/* NON-MATCHING best attempt: best 96.6%: only register allocation differs (target s0=o,s1=y16,s2=inf,s3=k,s4=x,s5=y,s6=x32; ours permutes them). Tried: volatile Col* for colour args, x32/y16/x256 temps, local decl order, k declared late. */
+/* NON-MATCHING best attempt: best 98.8%: int k=(unsigned char)(f()?11:9); x256=x+256 BEFORE e=&g_3d18f0[k] (95.8->97.2); e/x256/x32/y16 declared inside the if(p->t<3) block (->98.8, fixes o=s0,k/e=s3). Only s-regs differ now: ours p reuses o's s0, x=s1,y=s2,x32=s4,x256=s5,y16=s6; target o=s0,y16=s1,p=s2,x=s4,y=s5,x32=s6,x256=s0 (x256 takes o's reg, p does not). No gain (98.8): y16 at function scope; y16/x256 at function scope with the rest in a nested block; register on y16/x256. Next: permuter (register-only, >=95%). */
+/* NON-MATCHING best attempt: best 98.8%: int k=(unsigned char)(f()?11:9), x256 computed before e, e/x256/x32/y16 declared in the if block. Only regs differ: ours p=s0 (reuses o's reg), x=s1, y=s2, x32=s4, x256=s5, y16=s6; target o=s0,y16=s1,p=s2,k/e=s3,x=s4,y=s5,x32=s6,x256=s0. Tried (98.8%, no gain): y16 at function scope, y16/x256 at function scope with rest in a nested block, register keyword. */
 #include "symbols.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;
@@ -20,14 +20,10 @@ extern unsigned char g_3d1a50[][6];
 
 void FUN_00330d40(Obj *o)
 {
-    Ent3 *e;
-    int x256;
-    int x32;
     int y;
     int x;
     int k;
     Inf *p;
-    int y16;
     volatile Col *c;
     k = (unsigned char)(FUN_001a3210() ? 11 : 9);
     FUN_00330220(o);
@@ -35,6 +31,10 @@ void FUN_00330d40(Obj *o)
     x = p->x;
     y = p->y;
     if (p->t < 3) {
+        Ent3 *e;
+        int x256;
+        int x32;
+        int y16;
         FUN_00302ba0(g_3d1980, x, y, 160);
         y16 = y - 16;
         x32 = x + 32;
@@ -42,8 +42,8 @@ void FUN_00330d40(Obj *o)
         FUN_00302ea0(x32, y16, -22477, 208, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
         FUN_00302ba0(g_3d1998, x + 240, y, 160);
         FUN_00302ae0(&g_3d18f0[g_3d1a38[p->t]], x, y);
-        e = &g_3d18f0[k];
         x256 = x + 256;
+        e = &g_3d18f0[k];
         FUN_00302ae0(e, x256, y);
         if (g_1dde800 < 3) {
             if (g_1dde800 == p->t) {
