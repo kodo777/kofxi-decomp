@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 73.1% (was 66.9%): fixed GIF constants p[10]=0xC0AA400000008001 (target builds it via pcpyld: likely a u_long128 value, untried), p[11]=0x0413413413413413; loop must use int temps a=Y[i]-cy, b=X[i] (after X[i]-=cx) in the float exprs -> c1/c2 now spill like target; X[4] declared before Y[4] puts X at 224(sp). Remaining: target reloads X[i] after the store (lw s0) and assigns s4=x,s3=y,s1=w,s0=h, p=s2, i=s5 (ours s2=x,s1=y,s0=w,s3=h,p=s5,i=s4); moving b=X[i] after Y[i]=a changed nothing. */
+/* NON-MATCHING best attempt: best 73.2%: optsweep pragma opt_returnloopdepthinstatementvalue on tried: shorter (5 words) but 59.9%, p spilled to 0xc0(sp) and frame 0x100, so dropped. Declaring i,cx,cy first: 73.2% (was 73.1%). Swapping float s/c declaration order does not swap f20/f21 (73.2% both ways; target s=f21, c=f20). Remaining: arg homes target x=s4,y=s3,w=s1,h=s0,p=s2 (ours x=s2,y=s1,w=s0,h=s3,p=s4); target computes x+w before cx and reloads X[i] (lw s0) after the X[i]-=cx store; untried: pointer walk over X/Y, a 2D int v[2][4], u_long128 GIF tag for p[10] (pcpyld) */
 #include "symbols.h"
 
 extern int g_39a850[];
@@ -10,6 +10,9 @@ int FUN_0020a680(unsigned char arg0);
 /* FUN_0020aa20 0x20AA20, 1536 bytes */
 void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, int u2, int dx, int dy, int flag, int ang)
 {
+    int i;
+    int cx;
+    int cy;
     int c1 = u1;
     int c2 = u2;
     long long *p;
@@ -18,9 +21,6 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     long long f;
     long long six;
     int t;
-    int i;
-    int cx;
-    int cy;
     int X[4];
     int Y[4];
     float s;
