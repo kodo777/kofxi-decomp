@@ -695,7 +695,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 683 | 0x193ea0 | FUN_00193ea0 | 144 | leaf | - |  | matched | src/fun_00193ea0.c |
 | 684 | 0x19fdd0 | FUN_0019fdd0 | 144 | leaf | - |  | matched | src/fun_0019fdd0.c |
 | 685 | 0x1a0580 | FUN_001a0580 | 144 | leaf | fpu |  | matched | src/fun_001a0580.c |
-| 686 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | parked | parked tier 20261119-235940: 99.3% register-only -> permuter / batch note: best 99.3%: two addu operand orders differ: 'addu t3,a3,t4' (idx+s; ours s,idx) and 'addu a3,a3,t1' (t*0xC00 + f20<<8; ours swapped). C operand swaps of either sum (idx+(uchar*)s, (f20<<8)+t*0xC00), p declared after t, int t: no change (CW canonicalises); (t*12+f20)<<8 91.8%; 2D member tbl[t][idx] + g_1c09bf0[...] indexing 82.5% |
+| 686 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | matched | src/fun_002039e0.c |
 | 687 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 688 | 0x312c20 | FUN_00312c20 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
 | 689 | 0x321ac0 | FUN_00321ac0 | 144 | leaf | - |  | matched | src/fun_00321ac0.c |
