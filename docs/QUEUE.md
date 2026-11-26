@@ -522,7 +522,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 510 | 0x18d800 | FUN_0018d800 | 80 | leaf | - |  | matched | src/fun_0018d800.c |
 | 511 | 0x18de80 | FUN_0018de80 | 80 | leaf | - |  | matched | src/fun_0018de80.c |
 | 512 | 0x194cf0 | FUN_00194cf0 | 80 | leaf | - |  | matched | src/fun_00194cf0.c |
-| 513 | 0x194e10 | FUN_00194e10 | 80 | leaf | - |  | parked | best 99.5% alone after the row split 2026-11-17 (callback functions now their own rows) / before: parked after batch 20261101-203811 / batch note: best 84.1%: dispatcher+func_00195000/195020 match; 5 flag-test helpers (0x194e70..fb0) differ: target uses slti at + bnezl (li -1 in delay) and bnez/b/move branch tail, ours setcc or beqzl; tried ternary, if/else, r var, //, negated if |
+| 513 | 0x194e10 | FUN_00194e10 | 80 | leaf | - |  | matched | src/fun_00194e10.c |
 | 514 | 0x194e70 | FUN_00194e70 | 80 | leaf | - |  | matched | src/fun_00194e70.c |
 | 515 | 0x194ec0 | FUN_00194ec0 | 80 | leaf | - |  | matched | src/fun_00194ec0.c |
 | 516 | 0x194f10 | FUN_00194f10 | 80 | leaf | - |  | matched | src/fun_00194f10.c |
