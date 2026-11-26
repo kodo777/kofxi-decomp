@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.9% (was 92.1%): two static inline helpers fixed the nop padding: conv(c) with return per else-if arm (last arm 'c -= 48;' falling to 'return c;') and drawChar(x,y,c) 'if (c != -1) { call; return x+16; } return x+16;' (duplicated addiu s2,16 + nops). Left: y-16 still not hoisted as addiu s0,s0,-16 before loop (s0/s1 swapped: target s0=y,s1=str), and one missing nop after the first 'b; li a0,-1' block. y-16 in helper call vs passed from caller: same 96.9%. */
+/* NON-MATCHING best attempt: best 99.6% (was 96.9%): #pragma opt_propagation off (as neighbour 0x3392E0) + 'if (*s) { y -= 16; do { c = conv(*s); x = drawChar(x, y, c); s++; } while (*s); }' gives the hoisted addiu -16 and all nops, same size. Left: only s0/s1 swapped (target s0=y, s1=s; ours s0=s, s1=y). No effect: register on y or s, splitting n decl/init. 'y -= 16' before plain while: 98.2% (nop lost). Without the pragma the y-16 is copy-propagated into the call (96.9%). Register-only: permuter candidate. */
 #include "symbols.h"
 
 extern int FUN_0012a0f8(char *);
@@ -39,19 +39,27 @@ static inline int drawChar(int x, int y, int c)
     return x + 16;
 }
 
+#pragma push
+#pragma opt_propagation off
 /* FUN_003394c0 0x3394C0, 560 bytes */
 void FUN_003394c0(int x, int y, char *s)
 {
+    int n;
     int c;
-    int n = FUN_0012a0f8(s);
+
+    n = FUN_0012a0f8(s);
 
     x -= (n / 2) * 16;
     if (n % 2) {
         x -= 8;
     }
-    while (*s) {
-        c = conv(*s);
-        x = drawChar(x, y - 16, c);
-        s++;
+    if (*s) {
+        y -= 16;
+        do {
+            c = conv(*s);
+            x = drawChar(x, y, c);
+            s++;
+        } while (*s);
     }
 }
+#pragma pop
