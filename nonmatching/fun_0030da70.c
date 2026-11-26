@@ -1,5 +1,7 @@
-/* NON-MATCHING best attempt: best 99.3%: whole fn written, same size (3664). Left: reg alloc only. (1) mode 6/14 / 7 / else block of g_415c58/50: target a0/a1 for g_challenge.b45/b46 and a0=g_gameOpts.o1, a1=sceneId, a2=g_9bda08 idx; ours one reg shifted (try a u8 local for o1, or g_415c58 = o1 then index by g_415c58). (2) perSide[i] is lh in target, ours lhu with u16 member and (short) cast: needs a short view without breaking g_challenge+0 base/0x3c offset form. (3) 2-side task loop: base=(i&3)|((i<<2)&0xc) operands evaluated in other order (target andi 0xc first). (4) last 2-side actor loop: target s5=i, s3=side ptr, s4=j, s2=j*16, s6=member ptr(+0x20), s7=word ptr(+4); ours i/ptr and s6/s7 swapped. Done: switch(mode){case 8: case 14: case 6:..; case 7:..; case 13:..} (CW emits compares in reverse label order) and s=&g_sides[i] inside loop instead of s++ IV (98.6->99.3); g_9f9780 was a wrong symbol: mode is g_gameMode (0x9E9780); g_settings.opt0/opt3, g_gameOpts.o1/o2; Side.i4c/w90 added to scene.h */
-/* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change) */
+/* NON-MATCHING best attempt: best 99.7%: same size. Fixed this round: last 2-side actor loop uses its own vars (Side *p; int k, m; instead of reusing s/i/j: target colours them separately, s-regs now match), c = member[j].m01 read before the w64[2+j] word (IV order), perSide via *(short *)&g_challenge.perSide[i] (lh, keeps g_challenge base +0x3c; ((short *)perSide)[i] gave base g_challenge+0x3c), clamp 'if (r > 7) r = 7' gives slti at (r >= 8 gave slti v0), base = (i<<2)&0xc; base = (i&3)|base gives andi 0xc first. Left: (1) mode-7/else block of g_415c58/50: target b45 a0/b46 a1, o1 a0/sceneId a1/9bda08 a2; ours a1/a0 and a2/a0/a1 (a shared u8 local o for b45/o1, declared first or last, changed nothing). (2) task loop 'or s0,v1,a0' (target) vs ours 'or s0,a0,v1' ((i&3)|((i&3)<<2) is worse: sll). (3) addiu s5,%lo(g_sides) one slot early in the task loop head. */
+/* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
+ * 99.7%: left = g_415c58/50 block regs (b45/b46 and o1/sceneId/9bda08 one reg shifted; shared u8 local o,
+ * declared first or last: no change), task-loop `or s0` operand order, addiu s5 %lo(g_sides) one slot early. */
 #include "symbols.h"
 #include "scene.h"
 #include "challenge.h"
@@ -86,6 +88,7 @@ extern void FUN_0030f970(int);
 
 void FUN_0030da70(int arg)
 {
+    unsigned char o;
     Side *s;
     int i, j;
     int sel;
@@ -94,6 +97,8 @@ void FUN_0030da70(int arg)
     TaskRec *t;
     ActorI *a;
     int c;
+    Side *p;
+    int k, m;
 
     g_1dc0398 = 0;
     sel = 0;
@@ -222,11 +227,13 @@ void FUN_0030da70(int arg)
         g_415c50 = 0;
     } else if (g_gameMode == 7) {
         g_415c60 = 0;
-        g_415c58 = g_challenge.b45;
+        o = g_challenge.b45;
+        g_415c58 = o;
         g_415c50 = g_challenge.b46;
     } else {
         g_415c60 = 0;
-        g_415c58 = g_gameOpts.o1;
+        o = g_gameOpts.o1;
+        g_415c58 = o;
         if (g_sceneId == 0x102) {
             g_415c58 = 3;
             g_415c50 = 3;
@@ -235,10 +242,10 @@ void FUN_0030da70(int arg)
             if (n <= g_3c0770[g_9bda08][1])
                 n = g_3c0770[g_9bda08][1];
             g_415c68 = n;
-            r = n + g_3c0730[g_gameOpts.o1][g_9bd9f8];
+            r = n + g_3c0730[o][g_9bd9f8];
             if (r < 0)
                 r = 0;
-            if (r >= 8)
+            if (r > 7)
                 r = 7;
             g_415c50 = r;
         }
@@ -277,7 +284,7 @@ void FUN_0030da70(int arg)
             if (g_gameMode == 13 && versus_clampedDiff(i) > 0)
                 s->member[j].s08 = 56;
             if (g_gameMode == 7)
-                s->member[j].s08 = (short)g_challenge.perSide[i];
+                s->member[j].s08 = *(short *)&g_challenge.perSide[i];
             s->member[j].s0a = s->member[j].s08;
             s->member[j].s0c = 112;
             s->member[j].s0e = 112;
@@ -290,7 +297,8 @@ void FUN_0030da70(int arg)
         t = task_create(FUN_00184cc0, s_403628, i + 2, 2, 0);
         *(short *)t->p = i;
         t = task_create(FUN_00184da0, s_403630, i + 6, 1, 0);
-        base = (i & 3) | ((i << 2) & 0xc);
+        base = (i << 2) & 0xc;
+        base = (i & 3) | base;
         *(unsigned char *)t->p = base | 0x100;
         s->w64[1] = (int)task_create((void *)g_363c40[0], s_403628, i + 10, 36, 0);
         for (j = 0; j < s->b05; j++) {
@@ -307,25 +315,25 @@ void FUN_0030da70(int arg)
         s->w64[0] = (int)s->memberPtr[s->b03];
     }
 
-    for (i = 0; i < 2; i++) {
-        s = &g_sides[i];
+    for (k = 0; k < 2; k++) {
+        p = &g_sides[k];
         if (g_gameMode == 13) {
-            r = versus_clampedDiff(i);
+            r = versus_clampedDiff(k);
             if (r < -1)
-                s->i3c = 224;
+                p->i3c = 224;
             if (r < -3)
-                s->i38 = 336;
+                p->i38 = 336;
         }
-        FUN_0017d790(((TaskRec *)s->w64[1])->p, i);
-        for (j = 0; j < s->b05; j++) {
+        FUN_0017d790(((TaskRec *)p->w64[1])->p, k);
+        for (m = 0; m < p->b05; m++) {
             if (g_gameMode == 13)
-                id = ((j << 4) & 0x30) | ((i & 3) | ((i << 2) & 0xc)) | 0x100;
-            else if (s->b0a == 1)
-                id = ((j << 4) & 0x30) | ((i & 3) | ((i << 2) & 0xc)) | 0x100;
+                id = ((m << 4) & 0x30) | ((k & 3) | ((k << 2) & 0xc)) | 0x100;
+            else if (p->b0a == 1)
+                id = ((m << 4) & 0x30) | ((k & 3) | ((k << 2) & 0xc)) | 0x100;
             else
-                id = ((j << 4) & 0x30) | ((i & 3) | ((i << 2) & 0xc)) | 0x200;
-            a = (ActorI *)((TaskRec *)(&s->w64[2])[j])->p;
-            c = s->member[j].m01;
+                id = ((m << 4) & 0x30) | ((k & 3) | ((k << 2) & 0xc)) | 0x200;
+            c = p->member[m].m01;
+            a = (ActorI *)((TaskRec *)(&p->w64[2])[m])->p;
             a->id = id;
             a->hea = c;
             a->hec = 0;
@@ -334,25 +342,25 @@ void FUN_0030da70(int arg)
             a->flags494 = 0;
             a->flags498 = 0;
             a->flags49c = 0;
-            t = (TaskRec *)s->memberPtr[j];
+            t = (TaskRec *)p->memberPtr[m];
             a = (ActorI *)t->p;
             FUN_00189cd0(id, c, a);
-            FUN_00160fe0(a, *(short *)&((int (*)[3])g_363e60)[i][j], 672);
+            FUN_00160fe0(a, *(short *)&((int (*)[3])g_363e60)[k][m], 672);
             a->b08 = 0;
             a->f04 = FUN_0012f9c0(a->id, a->b08);
             a->f90 = 2.0f;
             a->f94 = 2.0f;
             a->flags49c |= 0x100;
             a->b4a4 = FUN_0018e2e0(a->hea) >> 8;
-            FUN_00189aa0(id, c, a, i, j);
+            FUN_00189aa0(id, c, a, k, m);
             a->b8c = 60;
-            if (i == 0)
+            if (k == 0)
                 a->b8c |= 2;
-            FUN_00305010(a->a9c, s_3636e8, charRes_get(s->member[j].m01));
+            FUN_00305010(a->a9c, s_3636e8, charRes_get(p->member[m].m01));
             FUN_001631a0(t);
         }
-        ((ActorI *)((TaskRec *)s->w64[0])->p)->b8c &= 3;
-        FUN_0018b7c0(i);
+        ((ActorI *)((TaskRec *)p->w64[0])->p)->b8c &= 3;
+        FUN_0018b7c0(k);
     }
 
     if (g_gameMode == 8) {
