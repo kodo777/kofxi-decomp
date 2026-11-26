@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.1%: retry 20261122: unsigned short a param (FUN_0014b2f0 shape) fixed daddiu 0x30; case1 as '*q==0xFFFF || *(p=&g_415d40+(c=(uchar)b))==s' with int c, ushort s, ushort *q now gives identical instruction stream except bne operand order (target bne v1,s2 = *p first) and regs: b still coalesced with p (5 saved regs vs 6). Dropping p for (&g_415d40)[c] lost the CSE (worse). Untried: s==*p order, b as unsigned short/char param with this shape, decl order permutations, permuter */
+/* NON-MATCHING best attempt: best 96.5%: 's == *(p=&g_415d40+(c=(uchar)b))' (s first) fixes the case-1 branch structure (90.1 -> 96.5%, same instr stream minus 1 saved reg); left: target keeps b (s4) separate from p (s0) -> 6 saved regs (s0-s5, frame 0x70) vs ours 5 (b coalesced with p), and bne v1,s2 operand order. Tried: opt_repositioncode pragma (79.9%, worse), decl order p,c,q,s (96.4%). Next: permuter (register-only), b kept live in case 1 */
 #include "symbols.h"
 
 extern void FUN_001284a8(char *fmt, ...);
@@ -29,7 +29,7 @@ void FUN_0014b8a0(unsigned short a, int b)
         unsigned char *p;
         s = a;
         q = &g_35e180[s];
-        if (*q == 0xFFFF || *(p = &g_415d40 + (c = (unsigned char)b)) == s) {
+        if (*q == 0xFFFF || s == *(p = &g_415d40 + (c = (unsigned char)b))) {
             g_415d20 = 0;
             return;
         }
