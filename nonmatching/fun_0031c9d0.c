@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 65.3% (this pass 64.8%): group B; struct-pointer view typedef struct{long long v[12];}PK; PK *pk=(PK*)g_700000d0; g_1dc0370=(int*)pk; pk->v[i]=.. keeps packet base in one reg like target (char* pk folded back to per-store %lo, 61.1%); fixes found: 4th quad q[4]=w*16 and [1]=v*16 (no +8), *(int*)0x70000190=0x70000000 (DMA end tag, not 0x70000370), (short) casts on (e+12)>>16 and h; ours now 1480 vs 1488 bytes. Left: s1/s2 swap e vs p2 (decl order e-first is better), loop-head scheduling (target loads idx/gb/r before h/x), g_1dc0370 lui hoisting/spills */
+/* NON-MATCHING best attempt: best 65.3% (this pass 64.8%, 3 attempts): group B; no-op levers this pass (output byte-identical to the seed): p2/p3 declared before e and assigned after base, h local moved after x/y with d=(int)(*(short*)(e+48)*f) inline, separate k=idx*6 temp for r. Target loop head starts lhu idx(s0+60)/lwc1/lq gb/lw e+12 before lh e+48, ours starts with lh e+48 whatever the source order (scheduler critical path). Untried: s0=e+i*12 indexed loop instead of hand pointer (attempt hit a C89 decl error), volatile reads to pin load order at loop head; target reuses -22477 reg (move a2,t2) and 0x10000000 for 0x1000000c tag */
 /* NON-MATCHING best attempt: best 65.3%: group B GS packet writer; frame 0x1d0 vs 0x1c0, s/a reg allocation (s1/s2 swapped), per-store g_1dc0370 reload/hoist differs, sp spill of &g_9bd500 placed differently; tried gb char* base local */
 #include "symbols.h"
 
@@ -11,12 +11,14 @@ typedef struct { long long v[12]; } PK;
 void FUN_0031c9d0(int *a)
 {
     char *gb = (char *)&g_9bd500;
+    char *p2;
+    char *p3;
     char *e = *(char **)(*(char **)(a + 2) + 16);
     char *base = *(char **)a;
-    char *p2 = base + *(int *)(base + 8);
-    char *p3 = base + *(int *)(base + 12);
     unsigned int i;
     char *s0;
+    p2 = base + *(int *)(base + 8);
+    p3 = base + *(int *)(base + 12);
     if (p2 != (char *)g_1da4780) {
         FUN_001014c8(g_70000000, 16000, 1, 2, 0, 0, 8, 2);
         FUN_0010cee0(0);
@@ -35,13 +37,14 @@ void FUN_0031c9d0(int *a)
         g_1da479c = 0;
     }
     for (i = 0, s0 = e; i < (unsigned int)a[1]; i++, s0 += 12) {
-        short *r = (short *)(*(char **)(gb + 12) + *(unsigned short *)(s0 + 60) * 6);
-        int h = *(short *)(e + 48);
+        int k = *(unsigned short *)(s0 + 60) * 6;
+        short *r = (short *)(*(char **)(gb + 12) + k);
+        int d = (int)(*(short *)(e + 48) * *(float *)(s0 + 68));
         int x = *(short *)(s0 + 62) + (short)(*(int *)(e + 12) >> 16);
         int y = *(short *)(s0 + 64) + (short)(*(int *)(e + 16) >> 16);
-        int d = (int)(h * *(float *)(s0 + 68));
         int x1 = x + d;
         int y2, v, w;
+        int h = *(short *)(e + 48);
         if (g_9cb280)
             y = (y * 448) / 480;
         else
