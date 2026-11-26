@@ -2695,7 +2695,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2683 | 0x1449b0 | FUN_001449b0 | 512 | rest | calls3,fpu | 00143850 math_compareOp 003046e0 | matched | src/fun_001449b0.c |
 | 2684 | 0x157460 | FUN_00157460 | 512 | rest | calls1,fpu | math_fabsf | matched | src/fun_00157460.c |
 | 2685 | 0x15cbe0 | FUN_0015cbe0 | 512 | rest | calls1 | 0015ca80 | matched | src/fun_0015cbe0.c |
-| 2686 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | 00168280 0018d700 | failed | best 95.4%: same diffs (p[0]/a1 compare in v1 not at; andi s0 mask and p[t+1] addu order). Tried this round: positive if (u8)a1 < p[0] around body (worse), p[0] <= (u8)a1 (93.3, gets at but swaps operands and s-regs), p[0] in a local n with !(c < n) (no change), t before rec (no change), pragma opt_propagation off (88.5), opt_common_subs off (85.3). Likely permuter/register-allocation |
+| 2686 | 0x167020 | FUN_00167020 | 512 | rest | calls2 | 00168280 0018d700 | parked | parked tier 20261127-082030: 95.4% -> 95.4% (no-gain) / batch note: best 95.4%: same diffs (p[0]/a1 compare in v1 not at; andi s0 mask and p[t+1] addu order). Tried this round: positive if (u8)a1 < p[0] around body (worse), p[0] <= (u8)a1 (93.3, gets at but swaps operands and s-regs), p[0] in a local n with !(c < n) (no change), t before rec (no change), pragma opt_propagation off (88.5), opt_common_subs off (85.3). Likely permuter/register-allocation |
 | 2687 | 0x167800 | FUN_00167800 | 512 | rest | calls2 | 00167e00 0018cc20 | matched | src/fun_00167800.c |
 | 2688 | 0x16b500 | FUN_0016b500 | 512 | rest | calls1,rodata1 | 0018b580 | matched | src/fun_0016b500.c |
 | 2689 | 0x171d40 | FUN_00171d40 | 512 | rest | calls1,rodata1 | 001717c0 | matched | src/fun_00171d40.c |
