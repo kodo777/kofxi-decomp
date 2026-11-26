@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.6%: same size; jump table emitted with --rodata 0x3dd290 0x3dd2b0. Fixes from 62.8%: switch cases in REVERSE of the target's test order (CW tests cases last-to-first: b07%4 source 1,2,3,0; t1 1-2-3,4; t2 1,3,0-2-4), int v/ev with u16 casts at calls (FUN_0015ef60(unsigned short,..)), separate case labels per value in c%4 switches, plain if(b59c&1) for-loop guard, temp t=dc&0x3f for the double store, if(!r) goto end (single epilogue). Left: regalloc permutation (target s0=r->p/loop i, s1=obj->p, s2=a2/c, s3=obj, s4=r/loop ptr; ours s0=obj->p, s1=a2, s2=obj, s3=r->p) and loop arg load order (target d,a,b,c; ours c,d,b,a). Permuter candidate. */
+/* NON-MATCHING best attempt: best 98.3%: all s-regs now match (decl order: s1=0 first, then int i, s0, r, rest; i before s0 coalesces i with r->p). Only diff left: loop FUN_0015c870(ent[i].a,.b,.c,.d) arg load order (target lh d 5b6, lhu a 5ac, lw b 5b0, lh c 5b4 in jal delay slot; ours c,d,b,a with lhu a in delay slot). Tried: explicit E157980 *e pointer loop (96.0%, worse). Untried: casted prototype for the loop call, field types/order in E157980, arg expressions via temps, while loop. Jump table: --rodata 0x3dd290 0x3dd2b0. Permuter candidate (>=98%, scheduling only). */
 #include "symbols.h"
 #include "scene.h"
 
@@ -40,14 +40,14 @@ extern E9b4088 g_9b4088[];
 /* FUN_00157980 0x157980, 1472 bytes */
 R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
 {
-    S157980 *s0;
     S157980 *s1 = 0;
+    int i;
+    S157980 *s0;
     R157980 *r;
     short x, y;
     unsigned char c, t2, t1;
     int v;
     int ev;
-    int i;
     unsigned t;
 
     if (obj) {
