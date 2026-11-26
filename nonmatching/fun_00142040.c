@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: u16 callee returns plus one expression (u16 code = a | b | far) fixes operand order; only the result register differs (ours v1 then a0, target keeps it in v0). No gain from: int s then u16 code from far or s (98.6), code from far then or-assign s (95.5, extra andi), static inline helper returning u16 (98.8), int code with u16 cast (98.8) */
+/* NON-MATCHING best attempt: best 98.8%: u16 callee returns plus one expression (u16 code = a | b | far); only the result register differs (ours v1 then a0, target keeps it in v0). No gain from: int s then u16 code from far or s (98.6), code from far then or-assign s (95.5), static inline helper returning u16 (98.8), int code with u16 cast (98.8); parked retry 2026-11-27: opt_common_subs off (worse, extra andi), split code=a|b; code=far|code (worse, extra andi), static inline setflags(o, u16 code) taking the OR as argument (98.8), short* param like the callees (98.8), opt_dead_assignments off (98.8) */
 #include "symbols.h"
 
 extern unsigned short stage_outcode(void *p);
