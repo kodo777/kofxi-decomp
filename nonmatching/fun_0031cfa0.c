@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 69.0% (was 64.7%): applied twin 0x31c9d0 fixes: PK struct view (typedef struct{long long v[12];}PK; pk=(PK*)g_700000d0) for the header, DMA end tag *(int*)0x70000190=0x70000000 (not 0x70000370), (short) casts on (e+12)>>16, (e+16)>>16 and h; ours 1504 vs 1520 bytes. Left: s1/s2 swapped for e vs p2 (target e=s1,p2=s2; ours e=s2,p2=s1; base-first decl 67.9%, declaring p2/p3 before e with the same assignment order: no change), loop init (target i=0 in beqz delay slot then move s0,s1; ours an extra move s1,zero before it), loop-head load order (target lhu idx/lwc1 first, ours lh h first), 128 not hoisted into s6, g_1dc0370 lui hoisting/spills */
+/* NON-MATCHING best attempt: best 71.7% (was 69.0%): assigning p3=base+base[3] BEFORE p2=base+base[2] fixes the prologue load order (lw 8 then 0xc) and p3=s0, 69->71.7%. optsweep pragma opt_common_subs off made it worse here (63.8%, frame 0x170 vs 0x1c0: target keeps the hoisted lui/g_1dc0370 spills, so no CSE-off). Moving h=e[48] after x: no gain. Declaring i/s0 before e: still 71.7%, just swaps which of e/p3 gets s0/s1. Left: e must be s1 and loop counter i must reuse p2's s2 (target: move s2,zero in beqz delay slot, then move s0,s1); ours allocates i to a fresh reg with an extra move before beqz; loop-head scheduling (target lhu idx/lwc1/lq gb/lw e+12 first) and 16 bytes short (1504 vs 1520) in the packet stores */
 /* NON-MATCHING best attempt: best 64.7%: twin of 0x31c9d0 GS packet writer; frame 0x1a0 vs 0x1c0, s-reg allocation and per-store g_1dc0370 reload/hoist differ; 1 attempt, same levers as twin */
 #include "symbols.h"
 
@@ -10,13 +10,13 @@ typedef struct { long long v[12]; } PK;
 /* FUN_0031cfa0 0x31CFA0, 1520 bytes */
 void FUN_0031cfa0(int *a)
 {
-    char *gb = (char *)&g_9bd500;
-    char *e = *(char **)(*(char **)(a + 2) + 16);
-    char *base = *(char **)a;
-    char *p2 = base + *(int *)(base + 8);
-    char *p3 = base + *(int *)(base + 12);
     unsigned int i;
     char *s0;
+    char *gb = (char *)&g_9bd500;
+    char *e =*(char **)(*(char **)(a + 2) + 16);
+    char *base = *(char **)a;
+    char *p3 = base + *(int *)(base + 12);
+    char *p2 = base + *(int *)(base + 8);
     if (p2 != (char *)g_1da4780) {
         FUN_001014c8(g_70000000, 16000, 1, 2, 0, 0, 8, 2);
         FUN_0010cee0(0);
@@ -36,8 +36,8 @@ void FUN_0031cfa0(int *a)
     }
     for (i = 0, s0 = e; i < (unsigned int)a[1]; i++, s0 += 12) {
         short *r = (short *)(*(char **)(gb + 12) + *(unsigned short *)(s0 + 60) * 6);
-        int h = *(short *)(e + 48);
         int x = *(short *)(s0 + 62) + (short)(*(int *)(e + 12) >> 16);
+        int h = *(short *)(e + 48);
         int y = *(short *)(s0 + 64) + (short)(*(int *)(e + 16) >> 16);
         int d = (int)(h * *(float *)(s0 + 68));
         int x1 = x + d;
