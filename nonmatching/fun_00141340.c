@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: only tail differs (lhu v0 / slti at / bnezl at, move v0,zero). Tried: s0=0;if(>0x64){store;s0=1} (lhu v1, bnez); f=0;if(>=0x65) f=store=1 (slti v1, bnez); if(<0x65) return 0; store; return 1 and if(<=0x64) return 0; return store=1 and if/else f (all: beqzl inverted + extra b, epilogue moves by 4); if(>0x64) return store=1; return 0 (extra b only, 99.1%) */
+/* NON-MATCHING best attempt: best 99.9%: only the final compare differs. New this round: ternary/if-else with > 0x64 and s0 = store = 1 give the right lhu v0 / slti at / bnezl at,end + move v0,zero but leave an extra b end after the sw (99.1%, 460 bytes); goto to the s0==1 return-0 block with !(x > 0x64) gives the exact shape and size (456 bytes, slti at) but bnez at goes to that block (0x141420) instead of being chained to the epilogue as bnezl with the delay copied (98.9%); with < 0x65 the goto gives slti v0. && form: slti/xori/sltu. Next: find why CW chains the target's branch through the b end;move v0,zero block (maybe a plain return 0 nested as if (s0 != 1) {...} return 0;) */
 #include "symbols.h"
 
 extern int FUN_0013e750(int a, int i);
