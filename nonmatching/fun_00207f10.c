@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.4%: only real diff is sh v1,0x2e(sp) scheduled right after sh a0,0x2a vs target after lw g_menuCtx (a4/a5 vs t0/t1 is the same register). Retry 20261120 also tried (all no gain or worse): store order a,d,b,c (worse), r.c=r.d=expr chain (dead store, worse), r.d=r.c=expr (worse), aggregate initializer {g_39a380..} (worse, +13 insns), int v instead of short (same), short temporaries a,b,c,d then r.x=tmp (same) */
+/* NON-MATCHING best attempt: best 98.4%: only diff still sh v1,0x2e(sp) (dead r.d store) scheduled after sh a0,0x2a vs target after lw g_menuCtx. Parked retry 20261127 tried (no gain or worse): struct copy via cast *(struct R*)&g_39a380 (83.8%, base reg), extern struct R g_39a380 + r=g (91.8%, dead stores dropped), r.d=g_39a386 after v (93.3%, dead store dropped), short r[4] array (same 98.4), MenuCtx *p=g_menuCtx loaded before r[3] store (same), direct r.x=g without temporaries (same). Likely needs permuter or a scheduling pragma */
 #include "symbols.h"
 #include "../include/menuctx.h"
 
@@ -15,19 +15,19 @@ extern char *g_9eb7e8;
 /* FUN_00207f10 0x207F10, 496 bytes */
 void FUN_00207f10(void *a0)
 {
-    struct R { short a, b, c, d; } r;
+    short r[4];
+    MenuCtx *p;
     int i, n;
     int v;
     __int128 *q;
-    short a = g_39a380, b = g_39a382, c = g_39a384, d = g_39a386;
-
-    r.a = a;
-    r.b = b;
-    r.c = c;
-    r.d = d;
-    v = *((unsigned char *)g_menuCtx + 0x502) * 16 + 60;
-    r.c = v;
-    r.d = v;
+    r[0] = g_39a380;
+    r[1] = g_39a382;
+    r[2] = g_39a384;
+    p = g_menuCtx;
+    r[3] = g_39a386;
+    v = p->f502 * 16 + 60;
+    r[2] = v;
+    r[3] = v;
     FUN_00207cf0(g_39a368, g_39a370, 0, 0, 0, 64);
     FUN_00303440();
     if (g_1c0a060 & 1)
