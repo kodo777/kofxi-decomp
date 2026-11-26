@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 69.8%: use separate per-field syms g_bc11_0/1/2/4/6 + g_9bc912/914 at char-offset i*0x38 (target re-lui's each field, no struct base); colour is 0xffff0000 (not ...0001) for b34==0 and bit4 set, -1 else; if (b34 != 0) {if (++h912 & 4)...} else ... order gave +5%. Moving s load before x0 = worse (60%), chained v[5..7][3]=0 untested alone. Left: start i*0x248 vs i*0x38 regalloc, fp reg choice, v[5..7][3] zeros via move v0,zero vs v[4][3] via zero reg, tail sw dup */
+/* NON-MATCHING best attempt: best 76.5%: (was 69.8) computing p = i*0x248 in a local BEFORE o = i*0x38 fixed the prologue mul chain (+6.7%); keep per-field syms g_bc11_* /g_9bc912/914 at i*0x38. Order x0, s, x1, v01 best; x1 before s = 68.9%, x1/v01 swap neutral. Left: s lands in a1 not a2 (bc11_6 addr takes a1), 112.0f lui hoisted early in target, div.s operand regs swapped (s in f0, 112 in f2), 9cb280 lui later, tail: move v0,zero + sw v[5..7][3] before reload of v[0][3] and sw zero v[4][3] (ours stores 0 via zero reg after) */
 #include "symbols.h"
 
 extern float g_bc11_0, g_bc11_1, g_bc11_2, g_bc11_4, g_bc11_6;
@@ -14,15 +14,17 @@ void FUN_001900c0(int i)
     float v[8][4];
     float x0, x1, y1, t;
     short s;
+    int p;
     int o;
     int c;
 
+    p = i * 0x248;
     o = i * 0x38;
     x0 = FLD(float, g_bc11_0);
-    s = *(short *)((char *)&g_sides[0].member[0].s0c + i * 0x248
-                   + *((unsigned char *)&g_sides[0].b28 + i * 0x248) * 0x20);
-    v[0][1] = FLD(float, g_bc11_1);
+    s = *(short *)((char *)&g_sides[0].member[0].s0c + p
+                   + *((unsigned char *)&g_sides[0].b28 + p) * 0x20);
     x1 = FLD(float, g_bc11_6);
+    v[0][1] = FLD(float, g_bc11_1);
     y1 = FLD(float, g_bc11_4);
     t = s / 112.0f;
     v[0][0] = x0;
