@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: stack layout, regs, switch, px+= all match; remaining: angle path ay cvt goes to fv1 with its 0xb4/0xec stores delayed past the z stores (target: fv0, stored at once), and non-angle path target does mtc1 a1/a3 straight into ft regs (cvt in place) and converts bx before by. Tried with no change at all (identical code): chained stores v[0][1]=v[2][1]=ay, copy v[2][1]=v[0][1], float temps fay/fby in the else path, writing v through float *p. Also fixed the stale FUN_00323c60 prototype in symbols.h (it had no float z/angle and stopped the seed from compiling). Untried: local declaration order, int vs short for ay/by, hoisting float conversions above if(angle), a struct for the vertices */
+/* NON-MATCHING best attempt: best 93.8%: (parked phase 2) optsweep hint opt_dead_code off REJECTED: it drops the attempt to 75.7% (frame grows to 0x160 with s7/s8 but locals/regs shift, many diffs), so the 93.8% seed stays without pragmas. Also no change at all (identical code): moving p[8]/p[22]=by before the z stores in the angle path, and plain out[1]=ay/out[15]=ay (no float temps) in the else path. Remaining diffs unchanged: angle-path ay cvt into fv1 with 0xb4/0xec stores delayed (target fv0, stored at once); else-path target mtc1 a1/a3 straight into f3/f2 (cvt in place) and converts bx before by. Statement order inside either branch seems irrelevant (scheduler output identical); untried: int vs short for ay/by, local declaration order, struct for vertices, other pragmas (opt_propagation off, scheduling) */
 #include "symbols.h"
 #include "camera.h"
 
@@ -60,13 +60,13 @@ void FUN_00323c60(float *out, float z, short x, short y, short w, short h,
         ctr[1] = cyi;
         p[1] = ay;
         p[15] = ay;
+        p[8] = by;
+        p[22] = by;
         p[2] = z;
         p[9] = z;
         p[16] = z;
         p[23] = z;
         ctr[2] = z;
-        p[8] = by;
-        p[22] = by;
         for (i = 0; i < 4; i++) {
             pt[0] = v[i][0];
             pt[1] = v[i][1];
@@ -81,18 +81,17 @@ void FUN_00323c60(float *out, float z, short x, short y, short w, short h,
             out += 7;
         }
     } else {
-        float fay, fby;
         out[0] = ax;
-        out[1] = fay = ay;
+        out[1] = ay;
         out[2] = z;
         out[7] = dx;
-        out[8] = fby = by;
+        out[8] = by;
         out[9] = z;
         out[14] = bx;
-        out[15] = fay;
+        out[15] = ay;
         out[16] = z;
         out[21] = cx;
-        out[22] = fby;
+        out[22] = by;
         out[23] = z;
     }
 }
