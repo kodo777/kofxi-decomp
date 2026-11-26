@@ -2437,7 +2437,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2425 | 0x307870 | FUN_00307870 | 320 | rest | calls12,rodata1 | 00101058 001010b8 00101150 00102ab0 0010cee0 001284a8 001a1d | matched | src/fun_00307870.c |
 | 2426 | 0x30a2b0 | FUN_0030a2b0 | 320 | rest | calls7 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309e | matched | src/fun_0030a2b0.c |
 | 2427 | 0x30aa00 | FUN_0030aa00 | 320 | rest | calls5 | 0030a620 clearTable_1d34520 0030a780 0030a7e0 0030a910 | matched | src/fun_0030aa00.c |
-| 2428 | 0x31ef60 | FUN_0031ef60 | 320 | rest | calls2 | 0012e610 0031ea20 | parked | parked tier 20261123-234500: 65.7% -> 97% (gain) / batch note: best 97.0%: varargs solved with 0x19B810 recipe __builtin_args_info(2) (65.7->86.8%); int x, px computed after the vsprintf call (93.8%); int px with (unsigned short) casts on init and +16, s declared after px (97.0%, size equal). Left: x is copied to s1 (target s2, same reg as px, so x and px should share it; sq s0 ordering follows) and px+16 temp is a1 vs target a2 (swapped with g_1da2a10+1 temp). Try: reuse x itself as px (x = (unsigned short)(x*16)), or the order of the three g_1da42c0 stores/the counter increment |
+| 2428 | 0x31ef60 | FUN_0031ef60 | 320 | rest | calls2 | 0012e610 0031ea20 | matched | src/fun_0031ef60.c |
 | 2429 | 0x321490 | FUN_00321490 | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 003036d0 | matched | src/fun_00321490.c |
 | 2430 | 0x32a110 | FUN_0032a110 | 320 | rest | calls1 | 0032a250 | matched | src/fun_0032a110.c |
 | 2431 | 0x32cdd0 | FUN_0032cdd0 | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | matched | src/fun_0032cdd0.c |
