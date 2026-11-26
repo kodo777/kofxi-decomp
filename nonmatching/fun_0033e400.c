@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.5%: case 3 only (p=g_3d37a0 first, i, ea78,ea60,818, p+=i, ea68, 820=*p); target luis ea68/820 early in own regs (a0/a2) so p/i get t0/t1. parked-tier tried (all worse): ea78=808 then index p[g_1ddea78]/g_3d37a0[g_1ddea78] (95.8), 820=p[i] before ea68, store order ea78,ea68,820,ea60,818, i before p, chained g_1ddea68=g_1dde818=0 (adds andi). CW does reorder loads above stores (lbu hoisted above sb 818 when not split by p+=i). */
+/* NON-MATCHING best attempt: best 97.5%: parked retry 2026-11-27 tried (none better): plain stores + g_3d37a0[g_1dde808] (worse, addr folded, lbu/stores reordered), static inline helper sub_3(i) (identical 97.5, inline transparent), p=&g_3d37a0[i] up front (same as plain), p+=i after ea68 store (identical 97.5), chained g_1dde818=g_1ddea68=0 (worse). Pragma sweep base unchanged. Remaining diff is pure allocation: target luis for ea68/820 live early in a0/a2 (pre-RA order), forcing p/i into t0/t1; case-1 a4/a5 vs t0/t1 lines are display-only. */
 #include "symbols.h"
 
 extern void FUN_0032fcd0();
@@ -13,6 +13,16 @@ extern int FUN_00336af0(unsigned short, char);
 extern void FUN_0032ff70(int, char, char, short, int, int);
 extern int g_3d3790[];
 extern unsigned char g_3d37a0[];
+
+static inline void sub_3(int i)
+{
+    unsigned char *p = g_3d37a0;
+    g_1ddea78 = i;
+    g_1ddea60 = 1;
+    g_1dde818 = g_1ddea68 = 0;
+    p += i;
+    g_1dde820 = *p;
+}
 
 /* FUN_0033e400 0x33E400, 912 bytes */
 void FUN_0033e400(void)
@@ -75,14 +85,7 @@ void FUN_0033e400(void)
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             FUN_00156380(g_3d3790[g_1dde808]);
-            p = g_3d37a0;
-            i = g_1dde808;
-            g_1ddea78 = i;
-            g_1ddea60 = 1;
-            g_1dde818 = 0;
-            p += i;
-            g_1ddea68 = 0;
-            g_1dde820 = *p;
+            sub_3(g_1dde808);
         }
         break;
     case 4:
