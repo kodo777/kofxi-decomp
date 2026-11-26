@@ -26,8 +26,8 @@ int FUN_00143c60(char *a, char *b)
         v[0] = x;
         f2 = g_stage.outTop;
         f3 = g_stage.outBottom;
-        f1 = *(short *)b;
         f0 = t;
+        f1 = *(short *)b;
         v[4] = f0;
         v[6] = f0;
         v[2] = f1;
