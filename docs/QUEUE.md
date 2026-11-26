@@ -2228,7 +2228,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2216 | 0x195860 | FUN_00195860 | 240 | rest | calls1 | 00164b90 | matched | src/fun_00195860.c |
 | 2217 | 0x1a4a10 | FUN_001a4a10 | 240 | rest | calls1 | 00127120 | matched | src/fun_001a4a10.c |
 | 2218 | 0x209d70 | FUN_00209d70 | 240 | rest | calls3,rodata4 | 002099d0 00209cc0 0020eba0 | matched | src/fun_00209d70.c |
-| 2219 | 0x20ba90 | FUN_0020ba90 | 240 | rest | calls1 | 0020a6f0 | parked | optsweep 2026-11-25: `#pragma push` / `#pragma opt_common_subs off` / ... / `#pragma pop` around the function takes the saved attempt from length differs by 2 words to 36 words differ (gap.sh build, nothing else changed); start from that, then fix the rest / parked tier 20261121-170501: 94.3% -> 94.3% (no-gain) / batch note: best 94.3%: saved-reg order (target p2->s0,e->s1,p3->s2) and target's extra 'andi v1,0xffff' before flags&1 plus v0->a2 copy of a[3] in first call; retry 20261121 also tried: no flags local (while(e->flags) twice), static inline draw helper with u16 w/h params, local copy int c=p2 (all byte-identical output to the old attempt, copy-propagated away); next: permuter, or flags as bitfield/int field with explicit (u16) cast |
+| 2219 | 0x20ba90 | FUN_0020ba90 | 240 | rest | calls1 | 0020a6f0 | matched | src/fun_0020ba90.c |
 | 2220 | 0x20cb50 | FUN_0020cb50 | 240 | rest | calls3 | 00102810 0010cee0 0020c760 | matched | src/fun_0020cb50.c |
 | 2221 | 0x20e050 | FUN_0020e050 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020e050.c |
 | 2222 | 0x20e140 | FUN_0020e140 | 240 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020e140.c |
