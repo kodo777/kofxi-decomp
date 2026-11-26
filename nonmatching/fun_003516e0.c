@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: stack layout solved for buffers: CW gives >=16-byte locals 16-byte alignment and places them below the small slots regardless of decl order/type (int[8], struct, block-scoped idx all tried), so separate char[32] locals can never sit at 0x48/0x68; one frame struct {int pad[2]; int idx[4]; char buf2[32]; char buf1[32]; u8 buf3[8]} at 0x30 puts buf1/buf2/buf3 exactly right. Remaining: idx loop pointer is struct base 0x30 with sw 8(v1) (target addiu v1,sp,0x38; sw 0(v1)) and addu v0,a4,v0 operand order at &a->member[idx[..]] (idx+a->member made no change). Next: explicit int *p = w.idx store pointer, or a struct shape whose idx is at offset 0 yet lands at 0x38 */
+/* NON-MATCHING best attempt: best 99.9% (seed; saved code is 98.6% objdiff but structurally closer): int *p = w.idx; n = 0; for (i = 0, p = w.idx; ...) p[n++] = i; fixes the idx base (addiu sp,0x38 + sw 0(v1)) and loop 2 is now exact. Remaining: loop 1 schedules addiu v1,sp,0x38 before move a0,t0 (target after), and addu v0,a4,v0 operand order at &a->member[idx]. Tried: *p++ form (right base, wrong regs), m pointer walk (98.1%), p decl before i (worse), p=w.idx before n=0 (97.3%). Next: different init order only in loop 1 (p = w.idx after loop-1 setup of a, e.g. compute a after p), or m = a->member + w.idx[..] with a temp for a->member */
 #include "symbols.h"
 
 extern void FUN_00350dc0(void);
@@ -25,6 +25,7 @@ void FUN_003516e0(void)
         char buf1[32];
         unsigned char buf3[8];
     } w;
+    int *p;
     int i, n, t;
     int sel;
     int k;
@@ -35,9 +36,9 @@ void FUN_003516e0(void)
     b = &g_sides[g_9e9488];
     if (g_1dfbe80 != 0) {
         n = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0, p = w.idx; i < 3; i++) {
             if (a->member[i].m05 >= 12) {
-                w.idx[n++] = i;
+                p[n++] = i;
             }
         }
         m = &a->member[w.idx[(unsigned int)g_1dfbe84 >> 4]];
@@ -50,9 +51,9 @@ void FUN_003516e0(void)
     }
     if (g_1dfbe88 != 0) {
         n = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0, p = w.idx; i < 3; i++) {
             if (b->member[i].m05 >= 12) {
-                w.idx[n++] = i;
+                p[n++] = i;
             }
         }
         sel = w.idx[(unsigned int)*(int *)&g_1dfbe8c >> 4];
