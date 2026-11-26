@@ -2421,7 +2421,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2409 | 0x152cc0 | FUN_00152cc0 | 320 | rest | calls1,fpu | 00152ae0 | matched | src/fun_00152cc0.c |
 | 2410 | 0x155780 | FUN_00155780 | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | matched | src/fun_00155780.c |
 | 2411 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159380.c |
-| 2412 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | parked | parked tier 20261121-120507: 95.1% -> 95.9% (gain) / batch note: best 95.9%: only s-register allocation differs (target o=s0,s=s1,y=s2,x=s3,r=s4; ours s=s0,o=s1,x=s2,y=s3); ff2 as unsigned short fixed li 0xffff (95.1->95.9); allocation unchanged by: s declared/assigned after x,y; s=o->p inside call arg; sx=a->a then x=sx copies; local copy oo=o; int x,y gives y=s0,x=s1,s=s2,o=s3 (exact reverse of target, extra sign-extends) - permuter candidate |
+| 2412 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159930.c |
 | 2413 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159db0.c |
 | 2414 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | matched | src/fun_001682e0.c |
 | 2415 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e9b0.c |
