@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.6%: copy loop SOLVED as nested 'for (i=0;i<10;i+=5) for (k=0;k<5;k++) r[22+i+k]=p[0x27e+i+k];' (95.6->99.0); '(unsigned char)(...)' casts on the 0x39e/0x3a1 ORs give the extra andi 0xff; flg&2 loop needs 'for (i=0, c=p, d=q; ...)' (move order). Left: (1) e=&s->e[s->idx] gives addu a1,s1,a1 vs target a1,a1,s1 (idx+s->e same; direct s->e[s->idx] indexing reloads idx, worse); (2) before FUN_00305090 target loads lhu a1,0xea(s2) before lw a0,0xdc(s2), ours the reverse (try a temp for an arg, or other arg order levers). #pragma opt_unroll_loops off breaks the 8x-unrolled 74-entry loop (72%). */
+/* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
 #include "symbols.h"
 
 typedef struct HEnt {
@@ -24,7 +24,7 @@ typedef struct HSt {
     HEnt e[74];
 } HSt;
 
-typedef struct B5 { unsigned char b[5]; } B5;
+typedef struct B5{ unsigned char b[5]; } B5;
 typedef struct HTask { char pad[16]; unsigned char *data; } HTask;
 
 extern char s_3dd420[];
@@ -45,7 +45,11 @@ extern void FUN_00162b30(void);
 extern void FUN_00162c20(void);
 extern void FUN_00162de0(void);
 
-/* FUN_00162070 0x162070, 2256 bytes */
+/* FUN_00162070 0x162070, 2256 bytes
+ * 99.6%. Solved: e = (HEnt *)((char *)s->e + s->idx * (int)sizeof(HEnt)) gives target addu a1,a1,s1.
+ * Left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2); target loads it after
+ * the 0x40/0x44 copies (after lhu a1). Tried: temps for h/w (either order), 8-byte struct copy (lwc1, worse),
+ * ((int *)(q+0x40))[0/1], int-cast first arg: no change. */
 void FUN_00162070(char *a0)
 {
     HSt *s = *(HSt **)(a0 + 16);
@@ -67,7 +71,7 @@ void FUN_00162070(char *a0)
         s->e[i].y += g_9b4508;
     }
     if (!(*(unsigned *)(p + 0x270) & 0x3000)) {
-        HEnt *e = s->idx + s->e;
+        HEnt *e = (HEnt *)((char *)s->e + s->idx * (int)sizeof(HEnt));
         v = s->idx + 1;
         e->x = *(short *)p;
         e->y = *(short *)(p + 2);
