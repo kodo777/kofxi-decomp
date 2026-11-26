@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.8%: first loop now MATCHES with statements swapped (g_9b0be0[i].f22 = 0; then g_9b07e0[i] = &g_9b0be0[i];, plain index loop). Remaining only the tail: target keeps &g_92f7c0 in s0 across mem_setWords (sq s0 frame 0x20, sw zero,0(s0)/sw v1,4(s0)/sw s0 to g_92f7b8); ours (local Blk *b = &g_92f7c0 assigned after loops) is const-propagated to direct %lo(g_92f7c0) stores, frame 0x10. Early b assignment hoisted it before the loops (76.5%). Try next: b from a call/return value, volatile-free alias via a separate pointer global, b declared register/static, or Blk * returned by mem_setWords (b = mem_setWords(...)?) */
+/* NON-MATCHING best attempt: best 88.0%: b = (Blk *)mem_setWords(&g_92f7c0, 0, 0x20202) (return value) beats b = &g_92f7c0 (86.8): loops match, tail uses v0 instead of s0 (frame 0x10 vs 0x20). #pragma opt_propagation off around the whole function gives the exact s0 tail (lui/addiu s0 before the call, sw via s0) but breaks both loops (index reg form); the same pragma on a static inline helper holding the tail is ignored (const-propagated again). opt_reverseloops on breaks the first loop. Try next: opt_propagation off with loops rewritten (pointer loops) to match under it, or a non-inline-able tail structure that keeps b live across the call (b used after via a second var) */
 #include "symbols.h"
 
 /* task_initPool 0x155A10, 320 bytes */
@@ -15,8 +15,7 @@ void task_initPool(void)
         g_9affd0[i][0] = 0;
         g_9affd0[i][1] = 0;
     }
-    b = &g_92f7c0;
-    mem_setWords(b, 0, 0x20202);
+    b = (Blk *)mem_setWords(&g_92f7c0, 0, 0x20202);
     b->a = 0;
     b->b = 0x80808;
     g_92f7b8 = b;
