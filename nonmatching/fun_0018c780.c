@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.5%: switch with cases in source order 0,1,2 fixed dispatch (tests 2,1,0 beql) and the 0xd0 frame (21.3% -> 90.8%); declaring locals in reverse (s0,s3,s4,s1,s2,s6,s7,fp; inits as statements fp,s7,s6,s2), v!=0 first and s3->f4DC += e020() gave 94.5%. Left: s1 var/s3 ptr swapped (declaring s1 before s3 made it worse, 93.9%), case 1/2 target re-sign-extends x before x/4 (ours one sext), arg7 a->f36F lbu scheduled first in the first c2d0 call. Untried: int x / (short)x/4, other decl permutations, permuter */
+/* NON-MATCHING best attempt: best 96.0%: case 1/2 'int x = e020(..); if (x) { short v = (short)x / 4;' fixed the missing re-sext, length now equal (94.5% -> 96.0%). Left: s1 (kind flag) / s3 (189fe0 result) register swap, and arg7 a->f36F lbu scheduled first in each c2d0/c600/c4d0 call (ours last). Tried this round: s1 as unsigned char (92.8%, adds andi), 7th callee param unsigned char (no change). Untried: optsweep no_branch_likely pragma (hint says 257 words differ), other decl permutations, permuter (only register words differ besides the lbu order) */
 #include "symbols.h"
 
 typedef struct Ob18c {
@@ -88,9 +88,9 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             break;
         }
         case 1: {
-            short x = FUN_0018e020(s4->fEA, s0, 11);
+            int x = FUN_0018e020(s4->fEA, s0, 11);
             if (x != 0) {
-                short v = x / 4;
+                short v = (short)x / 4;
                 if (v != 0) {
                     s3->f4DC = s3->f4DC + v;
                 } else {
@@ -104,9 +104,9 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             break;
         }
         case 2: {
-            short x = FUN_0018e020(s4->fEA, s0, 11);
+            int x = FUN_0018e020(s4->fEA, s0, 11);
             if (x != 0) {
-                short v = x / 4;
+                short v = (short)x / 4;
                 if (v != 0) {
                     s3->f4DC = s3->f4DC + v;
                 } else {
