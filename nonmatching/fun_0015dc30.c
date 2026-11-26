@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.0%: only case 2 differs (short n chain stored to g_9b4480..448a, target keeps n unfolded: move v0,zero + dsll32/dsra32 16 + addiu each step, separate %hi/%lo per symbol). Retry 2026-11-22 tried unrolled-loop theory: for(n<5) with pointer-cast arrays (CW hoists base regs, 87%), real extern arrays short[6]/struct{int a,b,c}[5]/int[5] with short loop var, separate int i + short n (n++ in body or in for header): CW unrolls but constant-folds n fully (addiu x,zero,K), 87.2%. Not tried: n as a parameter-derived/non-constant start, volatile/global counter, permuter. Code below is the 89.0% version. */
+/* NON-MATCHING best attempt: retry: best 99.9%: CODE IS 100.0% in objdiff; only make verify differs because the unit was started without --rodata, so the jump table is not owned. Next: fn.py start 0x15dc30 --rodata 0x3dd3e0 0x3dd40c (jtbl 11 x 4 bytes), then check, should MATCH as is. Case 2 fix: #pragma push / opt_propagation off / pop around the function AND init the short chain from an int temp (int z; z = 0; n = z; then g_9b4482 = ++n ...), which gives the target's move v0,zero + dsll32/dsra32 sext (89.9% -> 100% code). Using the case-4 loop counter i instead of a separate z swaps s0/s1 in case 4. */
 #include "symbols.h"
 
 extern unsigned char g_9b4130;
@@ -29,6 +29,8 @@ extern void FUN_001a58d0(void);
 extern void FUN_0015e0a0(int);
 
 /* FUN_0015dc30 0x15DC30, 1136 bytes */
+#pragma push
+#pragma opt_propagation off
 void FUN_0015dc30(int p)
 {
     int h;
@@ -36,6 +38,7 @@ void FUN_0015dc30(int p)
     char buf2[32];
     int i;
     short n;
+    int z;
 
     switch (g_9b4130) {
     case 0:
@@ -67,7 +70,8 @@ void FUN_0015dc30(int p)
     case 2:
         g_9b4480 = 0;
         g_9b4188 = g_9b4110;
-        n = 0;
+        z = 0;
+        n = z;
         g_9b4482 = ++n;
         g_9b4194 = g_9b4114;
         g_9b4484 = ++n;
@@ -130,3 +134,4 @@ void FUN_0015dc30(int p)
         break;
     }
 }
+#pragma pop
