@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: fixed slti at via (lvl&0xFF) > 99 (not 100<=), unk48 order via separate hi then ww=w&0xFF locals after the g_1de4308 store. Left: clamp 'li a0,99; sb a0' (ours v1) - tried g_9e9500=99 direct, uchar lvl + lvl=99 chain (worse). Permuter candidate (regalloc only) */
+/* NON-MATCHING best attempt: best 99.9%: only clamp 'li a0,99; sb a0' (ours v1). Parked retry tried (all still v1): reuse function-level r for lvl, g_9e9500 = r = 99, inline setLv(99), whole clamp in inline setLv(int v) (kept); setLv(unsigned char v) worse (size change). Earlier: g_9e9500=99 direct, uchar lvl. Permuter base score 10 found nothing twice */
 #include "symbols.h"
 
 extern void FUN_002249a0(void);
@@ -43,6 +43,19 @@ struct SV {
     char rest[0x2000 - 0x50];
 };
 extern struct SV g_1dedddc0;
+
+static inline void setLv(int v)
+{
+    g_9e9500 = v;
+    if (g_9e9500 <= 0) {
+        v = 1;
+        g_9e9500 = 1;
+    }
+    if (g_1dedd90 && (v & 0xFF) > 99) {
+        v = 99;
+        g_9e9500 = v;
+    }
+}
 
 /* FUN_00343980 0x343980, 1648 bytes */
 void FUN_00343980(void)
@@ -96,20 +109,10 @@ void FUN_00343980(void)
                         struct SV *s = &g_1dedddc0;
                         if (g_9e9490 == 0) {
                             if (FUN_00343020(g_1dedda0, s) && s->unk40 == 0) {
-                                int lvl;
                                 int a2;
                                 unsigned char v;
                                 FUN_00129f70(D_9e9570, s->name);
-                                lvl = s->unk4c;
-                                g_9e9500 = lvl;
-                                if (g_9e9500 <= 0) {
-                                    lvl = 1;
-                                    g_9e9500 = 1;
-                                }
-                                if (g_1dedd90 && (lvl & 0xFF) > 99) {
-                                    lvl = 99;
-                                    g_9e9500 = lvl;
-                                }
+                                setLv(s->unk4c);
                                 FUN_0020d6c0(s_9e9530, D_9e9570);
                                 v = FUN_0034a590(s_9e9530);
                                 a2 = g_1dedd90;
