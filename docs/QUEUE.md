@@ -2640,7 +2640,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2628 | 0x311090 | FUN_00311090 | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | matched | src/fun_00311090.c |
 | 2629 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
 | 2630 | 0x337cb0 | FUN_00337cb0 | 448 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_00337cb0.c |
-| 2631 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | parked | parked tier 20261119-235940: 99.7% register-only -> permuter / batch note: best 99.7%: only case4 reg swap left: a (uchar) gets a3 and constant 1 gets a2, target the reverse (a2=a, a3=1). Fixed: case1 lui order by writing g_sides[0].b06=0 before g_sides[1].b06=1 (scheduler reorders stores); g_sides[a].b06 / g_sides[a^1].b06 indexing instead of char* base (98.8->99.5). Tried: b=a^1 temp (worse), uchar arg0 param (95%), a^1 store first (worse), a declared in block, (unsigned char)arg0-1 |
+| 2631 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | matched | src/fun_0033e170.c |
 | 2632 | 0x3424c0 | FUN_003424c0 | 448 | rest | calls7 | dpmul dpdiv litodp dptoul 00128ef8 00156380 00301fd0 | matched | src/fun_003424c0.c |
 | 2633 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | matched | src/fun_00346100.c |
 | 2634 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
