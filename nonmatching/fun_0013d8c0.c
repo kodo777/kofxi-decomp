@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.4%: k chain (else if <0 k=2 else 1) and case0 (t=FUN(); t+=g) now match; only case1/2 reg alloc differs: ours table addr in a0 and p[0x25b] reload before addu, target table addr v1, addu before reload, ori in v1. tried: v-temp int/uchar, n+= before/after |=, |= before tbl read (84.6%) */
+/* NON-MATCHING best attempt: best 94.8%: case1/2 as q=&g_3dc758[t]; p[0x25b]=t; m=2; p[0x25b]|=0x40; n+=*q; (pointer to table elem before the store: 86.4->94.8). Only diff left: target loads *q (lbu v0,0(v0)) between the p[0x25b] reload and ori, ours loads it after the sb, swapping v0/v1. Next lever: v=*q right after the p[0x25b] reload or before |= (v=*q; p[0x25b]|=..; n+=v), or n+=*q before |=. tried: v=tbl[t] before store (87.2), opt_propagation off (no effect, 86.4) */
 #include "symbols.h"
 
 /* FUN_0013d8c0 0x13D8C0, 352 bytes */
@@ -7,7 +7,7 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
     int k;
     int m;
     int t;
-    unsigned char v;
+    unsigned char *q;
     if (!(*(int *)(p + 0x490) & 0x2000)) {
         k = 0;
     } else if (*(int *)(p + 0x1c) < 0) {
@@ -27,19 +27,19 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
         break;
     case 1:
         t = FUN_0013e010();
+        q = &g_3dc758[t];
         p[0x25b] = t;
         m = 2;
-        v = g_3dc758[t];
         p[0x25b] |= 0x40;
-        n += v;
+        n += *q;
         break;
     case 2:
         t = FUN_0013e010();
+        q = &g_3dc760[t];
         p[0x25b] = t;
         m = 2;
-        v = g_3dc760[t];
         p[0x25b] |= 0x80;
-        n += v;
+        n += *q;
         break;
     }
     return *(unsigned char *)(n + (int)((float)m * rand_unitFloat()));
