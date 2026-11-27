@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.0%: CW swaps adjacent store pairs, so writing each pair in swapped source order (9bdb10 before 9bdaa0, 9bdb00 before 9bd9f8, sceneId before 9bd9f0, ...) fixed every pair up to 9bd9e8 (71.2% -> 86.0%; volatile and an 0xFF loop vs unrolled changed nothing). Left: target stores 9bd9d8, 9bdad0, 9bd9d0 as single lui/sb interleaved with li v1,255 / move a0,a1; ours still pairs 9bd9d8+9bdad0 in either source order. Next to try: 9bd9d0 before the pair, or the 0xFF loop / call args moved before these three stores */
+/* NON-MATCHING best attempt: best 86.1%: d9d0 before dad0/d9d8 (86.0->86.1); ours still pairs the last two stores (lui v1/lui v0) before li v1,255, target hoists li v1,255 + move a0/a1 so the last 3 stores are single lui v0/sb. Tried: 0xFF loop before the last stores (69.8%, every pair shifts), #pragma opt_propagation off (48.5%, loop not unrolled). Next: no_branch_likely/opt_common_subs pragmas, 0xFF in a local, call args in locals before the stores */
 #include "symbols.h"
 
 extern int g_9ba1f8;
@@ -34,9 +34,9 @@ void FUN_00154700(void)
     g_92f350 = 0;
     g_9bd9e8 = 0;
     g_9bdac8 = 0;
+    g_9bd9d0 = 0;
     g_9bdad0 = 0;
     g_9bd9d8 = 0;
-    g_9bd9d0 = 0;
     for (i = 0; i < 4; i++) {
         g_9bb828[i] = 0xFF;
         g_9bb820[i] = 0xFF;
