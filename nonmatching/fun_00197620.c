@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.8%: (82.9->89.8) int fa,fb + unsigned char ua=fa,ub=fb with if(ua^ub)/if(ua&2) fixed the flag regs t1/a3 and xor; reusing param a (if(v) a=b) and if(v==..) return r; return -r fixed tail (bnel). Left: if(v) a=b gives beqz+nop (target bnezl v1 move a0,a1; ternary was worse); inner c=-c;return c gives beqzl (target beqz/nop, move in b delay); tail block schedules g_cam loads before g_9b452c/r=c (target: lui 9b452c, r=c sext, lw, li t2, lh *a, then g_cam); rewriting compare as g_cam.../2 > *a was worse. Try r=-c directly in the if, or c in place of r */
+/* NON-MATCHING best attempt: best 94.7%: (89.8->94.7) tail: r=c as the FIRST statement (before m=g_9b452c; t=2) and r=-c first in the if (not r=-r) fixed most of the g_cam scheduling. Left: inner if(ua&2) c=-c; return c gives beqzl to end (target beqz/nop, negate into a2, b end with move v0,a2 in delay); wrapping tail in else{} with one return c was worse (87.7); if(v) a=b gives beqz+nop (target bnezl v1 move a0,a1); li t2,2 after dsra32 r; in the if, r=-c goes to a1 + lui v0 for g_9b4528 (target r in v0, lui a1). m,r,t order in the if was worse (93.6). Try: t before m, opt_common_subs off, permuter */
 #include "symbols.h"
 #include "camera.h"
 
@@ -42,13 +42,13 @@ short FUN_00197620(short *a, short *b, short c)
     if (v) {
         a = b;
     }
+    r = c;
     m = g_9b452c;
     t = 2;
-    r = c;
     if (*a < (g_cam.viewRight - g_cam.viewLeft) / 2) {
+        r = -c;
         m = g_9b4528;
         t = 0;
-        r = -r;
     }
     if ((*(unsigned char *)((char *)a + 140) ^ t) & 2) {
         r = -r;
