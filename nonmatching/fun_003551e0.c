@@ -5,18 +5,17 @@
 extern int FUN_003114d0(void);
 
 /* FUN_003551e0 0x3551E0, 224 bytes */
-#pragma push
-#pragma opt_propagation off
 int FUN_003551e0(void)
 {
     unsigned char t;
-    unsigned char s = g_challenge.step;
-    switch (s) {
+    unsigned int u;
+    switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
+        u = g_challenge.flags;
         g_challenge.w24 = 0;
-        (*(volatile unsigned int *)&g_challenge.flags) = g_challenge.flags | 0x200000;
-        (*(volatile unsigned char *)&g_challenge.b0a) = 3;
-        g_challenge.step = s + 1;
+        (*(volatile unsigned int *)&g_challenge.flags) = u | 0x200000;
+        g_challenge.b0a = 3;
+        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
@@ -34,4 +33,3 @@ int FUN_003551e0(void)
     }
     return 0;
 }
-#pragma pop
