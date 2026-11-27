@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.0%: branch polarity fixed (if (g_1ddea78 == 2) {y+i*32-32 loop} else {y+i*32 loop}; old note had it reversed). Block-local int w = z per branch gives same size (424) but w is hoisted to s5 before the branch; target copies a3 per path after blez (z=s1 in ==2 path, s2 in else) and numbers i=s5,y=s4,p1=s3,p2=s2 (ours i=s4,y=s3,p1=s2,p2=s1). Extra nop after b at 0x34060c still missing. Tried: plain shared i (92.2%, 416 bytes), static inline helper with off param (no per-path z copy) */
+/* NON-MATCHING best attempt: best 94.0% (saved if/else + per-branch w): parked retry 3 attempts: (1) z used directly, block-local i: 91.9%, 416 bytes, z hoisted to s5 at entry; (2) else loop as static inline helper(a,n,y,z): byte-identical to (1), inlining transparent; (3) switch (g_1ddea78) { case 2: w=z; loop; break; default: w=z; loop; break; } with function-scope i,w: 92.9%, 432 bytes, BUT gives target's per-path a3 copy after blez and target's i numbering (i=s5 in ==2, s1 in else); its costs are beql+b to case 2 (target bnel to else) and an extra nop in the case-2 b. Next: keep the switch/per-path copy but restore the bnel-to-else layout (e.g. case order default-first, if/else with function-scope i,w, or opt_repositioncode/no_branch_likely pragma) */
 #include "symbols.h"
 
 extern void FUN_00302ae0(void *, int, int);
@@ -6,23 +6,27 @@ extern void FUN_00302ae0(void *, int, int);
 /* FUN_003404d0 0x3404D0, 432 bytes */
 void FUN_003404d0(unsigned char a, unsigned char n, int y, int z)
 {
-    if (g_1ddea78 == 2) {
-        int w = z;
-        int i;
+    int i;
+    int w;
+
+    switch (g_1ddea78) {
+    case 2:
+        w = z;
         for (i = 0; i < n; i++) {
             if (i == a)
                 FUN_00302ae0(g_3d3830 + g_3d3e98[i] * 12, y + i * 32 - 32, w);
             else
                 FUN_00302ae0(g_3d3830 + g_3d3ea0[i] * 12, y + i * 32 - 32, w);
         }
-    } else {
-        int w = z;
-        int i;
+        break;
+    default:
+        w = z;
         for (i = 0; i < n; i++) {
             if (i == a)
                 FUN_00302ae0(g_3d3830 + g_3d3e98[i] * 12, y + i * 32, w);
             else
                 FUN_00302ae0(g_3d3830 + g_3d3ea0[i] * 12, y + i * 32, w);
         }
+        break;
     }
 }
