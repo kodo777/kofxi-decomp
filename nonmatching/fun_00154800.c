@@ -1,4 +1,5 @@
-/* NON-MATCHING best attempt: best 81.2%: target = all stores in source order (second half v0-only only because v1 holds 0xFF); ours hoists d9f8/d9d8/d9f0.. into the early pairs identically for: 4-iter loop for 0xFF stores, static inline helper for d9+0xFF group, and *(volatile T*)& casts on EVERY store (still reordered, so not the scheduler's alias analysis: likely front-end/declaration-order effect; untried: declaring the d9 globals in this unit / extern declaration order, #pragma scheduling off) */
+/* NON-MATCHING best attempt: best 81.2%: pragma sweep gives base 9 words on every setting; chained d9 assignment (d9d0=d9d8=d9e8=d9f8=0) byte-identical to plain stores (order fed to scheduler irrelevant). New: all addresses d9d0..db10 + daa0 are d9d0 + 8k; writing them as ((u8*)&g_9bd9d0)[off] keeps ALL stores in source order (d9f8/d9d8 no longer hoisted) but loses the lui-pair interleave (luis for +0x28/+0x8 hoisted to the top, single lui/sb pairs) and drops to ~72-81%; only d9d0..d9f8 as the array (da08/db10/daf8/db00/daa0 separate) = 72.5%. So the d9 hoist is alias-based, and the target looks like an object whose stores are ordered but whose luis pair: untried: a real struct/array type (u8 x[N][8] or struct {u8 f; u8 pad[7];} g[]) declared in include/ for 0x9bd9d0..0x9bdb17, accessed as g[k].f, or a 2-D view with the first-group/second-group split elsewhere */
+/* (code below = the 81.2% version; the 72.5% mixed-array variant: d9f0/d9e0/d9f8/d9e8/d9d8/d9d0 as ((u8*)&g_9bd9d0)[off]) */
 #include "symbols.h"
 
 extern int g_9ba1f8;
@@ -8,32 +9,30 @@ extern unsigned char g_9bd9f8, g_9bd9e8, g_9bd9d8, g_9bd9d0;
 extern void FUN_0019fdd0(int);
 extern void FUN_001a0430(void);
 
-#define VB(x) (*(volatile unsigned char *)&(x))
-
 /* FUN_00154800 0x154800, 208 bytes */
 void FUN_00154800(void)
 {
-    *(volatile int *)&g_9ba1f8 = 0;
-    VB(g_9bda08) = 0;
-    VB(g_9bdb10) = 0;
-    VB(g_9bd9f0) = 0;
-    VB(g_9bdaf8) = 0;
-    VB(g_9bd9e0) = 0;
-    VB(g_9bdb00) = 0;
-    *(volatile short *)&g_92f350 = 0;
-    VB(g_9bdaa0) = 2;
-    VB(g_9bd9f8) = 0;
-    VB(g_9bd9e8) = 0;
-    VB(g_9bd9d8) = 0;
-    VB(g_9bd9d0) = 0;
-    VB(g_9bb828[0]) = 0xFF;
-    VB(g_9bb820[0]) = 0xFF;
-    VB(g_9bb828[1]) = 0xFF;
-    VB(g_9bb820[1]) = 0xFF;
-    VB(g_9bb828[2]) = 0xFF;
-    VB(g_9bb820[2]) = 0xFF;
-    VB(g_9bb828[3]) = 0xFF;
-    VB(g_9bb820[3]) = 0xFF;
+    g_9ba1f8 = 0;
+    g_9bda08 = 0;
+    g_9bdb10 = 0;
+    g_9bd9f0 = 0;
+    g_9bdaf8 = 0;
+    g_9bd9e0 = 0;
+    g_9bdb00 = 0;
+    g_92f350 = 0;
+    g_9bdaa0 = 2;
+    g_9bd9f8 = 0;
+    g_9bd9e8 = 0;
+    g_9bd9d8 = 0;
+    g_9bd9d0 = 0;
+    g_9bb828[0] = 0xFF;
+    g_9bb820[0] = 0xFF;
+    g_9bb828[1] = 0xFF;
+    g_9bb820[1] = 0xFF;
+    g_9bb828[2] = 0xFF;
+    g_9bb820[2] = 0xFF;
+    g_9bb828[3] = 0xFF;
+    g_9bb820[3] = 0xFF;
     FUN_0019fdd0(2);
     FUN_001a0430();
 }
