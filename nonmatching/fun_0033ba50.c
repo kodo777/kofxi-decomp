@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.7%: only prologue scheduling differs (target: lui/lw g_1dde8c8 late then mult then sh g_1dde8a8; ours hoists lui hi(g_1dde8c8) to slot 5 and mult/sh before lw). Tried (parked tier): LIST-pointer local like FUN_0033d070 (worse, base add order flips), inline ((ListEnt*)(&g_9e8b10+idx*0x4B4))->v[k] with store after load, volatile casts on the g_1dde8c8 load and g_1dde8a8 store: all unchanged 88.7%. Likely permuter/reg-alloc territory */
+/* NON-MATCHING best attempt: best 90.0%: #pragma opt_common_subs off lifts 88.7->90.0 (mult now before sh; still lui hi(g_1dde8c8) hoisted to slot 3, mult dest v1 vs a1, andi a0 vs daddu a0 for FUN_0033c3d0 arg). opt_propagation off is worse (80.4%, adds loop guard). Next: opt_common_subs off combined with source variants (k=g_1dde8c8 local, v unsigned int / int arg), or permuter */
 #include "symbols.h"
 
 extern unsigned char g_9e9730;
@@ -17,6 +17,8 @@ typedef struct ListEnt33ba50 {
 } ListEnt33ba50;
 
 /* FUN_0033ba50 0x33BA50, 224 bytes */
+#pragma push
+#pragma opt_common_subs off
 void FUN_0033ba50(int arg)
 {
     int i;
@@ -38,3 +40,4 @@ void FUN_0033ba50(int arg)
     FUN_003059e0((void *)FUN_0033d070);
     scene_change(FUN_0033bb30, arg);
 }
+#pragma pop
