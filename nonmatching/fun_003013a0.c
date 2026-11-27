@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.8%: s5/t loop-bound reg coalescing (lhu s5 then andi s1,s5) and lw a2/sll before jal FUN_00301130 differ; tried temps, int n=t, c=g_1cb0c30, +0; parked retry: i=p[1];n=i (94.1%), decl order t,w,h,i,j with i<t direct (94.2%), outer-loop px=x+(i<<5) temp (90.3%, loop rotation changes) */
+/* NON-MATCHING best attempt: best 94.8%: s5/t loop-bound reg coalescing (target reuses each loaded reg for the loop var: x s2->px, y s4->j, t s5->i; ours t->s1 bound) and lw a2/sll before jal FUN_00301130 differ (target: lui v0 first, j-andi in v1, move a0 in delay slot); tried temps, int n=t, c=g_1cb0c30, +0; parked retry: i=p[1];n=i (94.1%, reshuffles s2-s5), decl order t,w,h,i,j with i<t direct (94.2%), outer-loop px temp (90.3%); parked phase 2: py=y+(j<<5) temp before call (94.8%, no change), no +0 (94.8%) */
 #include "symbols.h"
 
 extern short g_3c06c0[][2];
