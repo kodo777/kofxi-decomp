@@ -1,21 +1,22 @@
-/* NON-MATCHING best attempt: best 91.9%: state-0 flags store (sw ee4) still sinks below sb b0a; target also uses a separate lui a0 for the flags store, which hints at a distinct address expression. Tried (parked tier, 3 attempts): plain members + step in local like FUN_003550b0 (76.0%), volatile |= on flags plus volatile b0a (81.4%: CW moved the volatile b0a store above the volatile flags load), u=flags load + volatile flags store + plain b0a (91.9%, same as seed) */
+/* NON-MATCHING best attempt: best 91.9%: state-0 flags store (sw ee4) still sinks below sb b0a. Parked phase 2 (3 attempts): seed + volatile b0a store as well (91.9%, unchanged: CW does not order volatile stores against each other here); plain s=step local + '#pragma opt_propagation off' (81.4%: gives the target's separate lui a0 for the flags store and fresh 'or' dest, but sb b0a then moves up above the flags lw); same pragma + volatile flags store + volatile b0a (81.4%, identical). Next idea: opt_propagation off with b0a store tied to step (e.g. computed together) or other pragma (opt_dead_assignments off / opt_common_subs off) on the pragma variant */
 #include "symbols.h"
 #include "challenge.h"
 
 extern int FUN_003114d0(void);
 
 /* FUN_003551e0 0x3551E0, 224 bytes */
+#pragma push
+#pragma opt_propagation off
 int FUN_003551e0(void)
 {
     unsigned char t;
-    unsigned int u;
-    switch ((*(unsigned char *)&g_challenge.step)) {
+    unsigned char s = g_challenge.step;
+    switch (s) {
     case 0:
-        u = g_challenge.flags;
         g_challenge.w24 = 0;
-        (*(volatile unsigned int *)&g_challenge.flags) = u | 0x200000;
-        g_challenge.b0a = 3;
-        (*(unsigned char *)&g_challenge.step) = (*(unsigned char *)&g_challenge.step) + 1;
+        (*(volatile unsigned int *)&g_challenge.flags) = g_challenge.flags | 0x200000;
+        (*(volatile unsigned char *)&g_challenge.b0a) = 3;
+        g_challenge.step = s + 1;
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
@@ -33,3 +34,4 @@ int FUN_003551e0(void)
     }
     return 0;
 }
+#pragma pop
