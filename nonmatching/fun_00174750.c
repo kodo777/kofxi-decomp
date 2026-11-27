@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.6%: size matches; dropping the if(g_9bdaa0>0) guard around the count loop fixed the second-loop test (85.4->87.2), assigning sp=b+16 before the store block got t8 early (->88.6); still flag var in s0 (target s2, n-loop s0) and lbu/sb scheduling in the g_9b9e10/40 copy block differs (target loads c[12] into s4 first); one struct for 0x9b9e10-0x9b9e50 dest = no change; next: hoist d=g_9b9e20 and i=8 too, try flag as unsigned char / declaration order */
+/* NON-MATCHING best attempt: best 88.6% (unchanged): parked retry 2026-11-27 tried #pragma opt_propagation off (81.7%, +24 bytes), opt_common_subs off (69.1%, frame 0xa0), hoisting d=g_9b9e10.t and i=8 above the store block with sp (84.9%): all worse. Remaining: flag var s0 vs target s2; copy block scheduling (target loads c[0], c[12] into s4, c[1] first; ours c[1] first). Not yet tried: copies in natural field order, flag as unsigned char, separate per-byte globals instead of S9b9e10 struct */
 #include "symbols.h"
 
 extern unsigned char g_9bdad0;
