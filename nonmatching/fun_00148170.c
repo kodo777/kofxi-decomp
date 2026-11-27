@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.2%: natural g_sides[i].member[g_sides[i].b29].s08 form (all 3 cases) beats the old 89.3% pointer form; remaining: case 0 target CSEs one base (b28 + off, lbu 1/2) and one member base in t0, ours builds separate b29/b2a bases (+12 bytes); cases 1/2 regalloc only (target writes i*0x248 back into a1, ours a3). Tried (&b28)[1]/[2] (same 92.2%), p=&b28 + SideMember *m locals (84.6%) */
+/* NON-MATCHING best attempt: best 98.8%: case 0 as loop 'r = 0; for (k = 1; k < 3; k++) r += g_sides[i].member[(&g_sides[i].b28)[k]].s08;' (92.2% -> 98.8%, same size, CSEs the b28 base like target; k=0..1 over &b29 gave 98.6%). Remaining regalloc only: case 0 i*0x248 temp in a4 vs target t0; cases 1/2 i*0x248 in a3 vs target a1 (b29 vs (&b28)[1] in cases 1/2: no change). Next: permuter, or opt_common_subs off / loop form for cases 1/2 */
 #include "symbols.h"
 #include "scene.h"
 
@@ -16,15 +16,19 @@ int FUN_00148170(unsigned short *a, char *b)
     int r;
     switch (t) {
     case 0:
-        r = 0;
-        r += g_sides[i].member[g_sides[i].b29].s08;
-        r += g_sides[i].member[g_sides[i].b2a].s08;
+        {
+            int k;
+            r = 0;
+            for (k = 1; k < 3; k++) {
+                r += g_sides[i].member[(&g_sides[i].b28)[k]].s08;
+            }
+        }
         break;
     case 1:
-        r = g_sides[i].member[g_sides[i].b29].s08;
+        r = g_sides[i].member[(&g_sides[i].b28)[1]].s08;
         break;
     case 2:
-        r = g_sides[i].member[g_sides[i].b2a].s08;
+        r = g_sides[i].member[(&g_sides[i].b28)[2]].s08;
         break;
     }
     if (math_compareOp(r, n, x) != 0) {
