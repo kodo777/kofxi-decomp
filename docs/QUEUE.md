@@ -2288,7 +2288,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2276 | 0x33a290 | FUN_0033a290 | 256 | rest | calls15 | slots_resetGlobals slots_releaseAll task_initPool 00156350 0 | matched | src/fun_0033a290.c |
 | 2277 | 0x343880 | FUN_00343880 | 256 | rest | calls4,rodata3 | 0010f948 001272d8 00129f70 0020fe58 | matched | src/fun_00343880.c |
 | 2278 | 0x3440d0 | FUN_003440d0 | 256 | rest | calls4 | 002ed5e0 002ed718 input_updateEdges 00346c60 | matched | src/fun_003440d0.c |
-| 2279 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | parked | parked tier 20261121-120507: 94.8% -> 94.8% (no-gain) / batch note: best 94.8%: only diff is sw g_1de4300 hoisted before the sum loads instead of in bnez delay slot (g_1de42fc,g_1de4300 volatile; use '> 6' / '> 4' compares). Parked retry: only 4300 volatile puts the sw in the delay slot but drops the g_1de42fc reload at its compare (93.9%); local for g_1de42f8 (93.5%); sum into a local before the 4300 store (92.8%). Next idea: array view (&g_1de42f8)[1] for 42fc so the 42f8 store may alias it (non-volatile). |
+| 2279 | 0x344ad0 | FUN_00344ad0 | 256 | rest | calls2,rodata1 | 00156350 001a8250 | matched | src/fun_00344ad0.c |
 | 2280 | 0x345690 | FUN_00345690 | 256 | rest | calls5 | 0011ed18 0011ee38 00156350 001a48c0 task_setOrCreate | matched | src/fun_00345690.c |
 | 2281 | 0x350150 | FUN_00350150 | 256 | rest | calls5,rodata3 | 0010f948 001272d8 00129f70 0020fe58 00347260 | matched | src/fun_00350150.c |
 | 2282 | 0x3507e0 | FUN_003507e0 | 256 | rest | calls5,rodata1 | 0010f948 00129f70 00156350 002099d0 00347260 | matched | src/fun_003507e0.c |
