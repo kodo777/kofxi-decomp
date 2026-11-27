@@ -11,10 +11,13 @@ int FUN_00353f20(int arg)
         gfx_setFadeColors(0, 0, 0);
         return 1;
     }
-    if (g_challenge.b08 == 0 || g_challenge.b0a != 0) {
+    if (g_challenge.b08 == 0) {
         return 0;
     }
-    FUN_00352210();
-    scene_change(FUN_00353ce0, arg);
-    return 1;
+    if (g_challenge.b0a == 0) {
+        FUN_00352210();
+        scene_change(FUN_00353ce0, arg);
+        return 1;
+    }
+    return 0;
 }
