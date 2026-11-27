@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.1%: same size now (1300 bytes), only s-register allocation differs (target n=s4,i=s2,a+j*64=s1,y=s0; loop2 j=s1,t=s3; ours rotated). Fixed: f1C==0 else-branch x/y must reuse i=f18, j=f14 with the loop's ternaries ((i%2!=0)?80:48, (i/2)*96+((i%2!=0)?144:96)) so m%2 is CSE'd (91.1->93.0); n>31 / t>31 instead of >=32 gives slti at (93.0->93.1). Decl order (n first) no effect. Register-only: permuter candidate */
+/* NON-MATCHING best attempt: best 98.0%: f1C==0 else-branch written as y=(i/2)*96; x=j*64; x+=(i%2!=0)?80:48; y+=(i%2!=0)?144:96; (products first, ternaries added after) fixed the tail order AND the loop s-register rotation (93.1->98.0). Remaining: tail i/j temps get a1/v1 instead of a3/v0 (lw f18 into a3, f14 into v0), and sll j*64 scheduled later than target (target: sra a0,a3,1 before bgez, sll a1,v0,6 in delay). Tried before: x+tern / tern+x orders (92.4-93.9). Next: use f18/f14 directly without i/j locals, or fresh locals for the tail; permuter candidate */
 #include "symbols.h"
 #include "menuctx.h"
 
@@ -101,8 +101,10 @@ void FUN_00207750(void)
         } else {
             i = g_menuCtx->f18;
             j = g_menuCtx->f14;
-            x = j * 64 + ((i % 2 != 0) ? 80 : 48);
-            y = (i / 2) * 96 + ((i % 2 != 0) ? 144 : 96);
+            y = (i / 2) * 96;
+            x = j * 64;
+            x += (i % 2 != 0) ? 80 : 48;
+            y += (i % 2 != 0) ? 144 : 96;
             FUN_0020b9b0(x, y, g_menuCtx->f40, (short *)s_399ef0);
             FUN_00204b10(x + 32, y + 24, (unsigned char)g_menuCtx->f40);
             FUN_00204b00(480, 388, 64, s_399e90);
