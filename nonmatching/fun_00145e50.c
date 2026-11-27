@@ -1,20 +1,30 @@
-/* NON-MATCHING best attempt: best 94.8%: int x,y = *(short*) with (short)(x +/- ...) casts fixes size (360 B, was 93.0%); only reg alloc/load order left: target lbu fl->a1 first then lh x->a0, y->v1; ours lh x->v1, y->a1 then lbu fl->a0. Local order (fl first/last) and no fl local (p[140] twice) give identical code. Try: struct view of p, permuter. */
+/* NON-MATCHING best attempt: best 99.3%: #pragma opt_propagation off (push/pop) + struct view of p (short x,y; u8 fl at 0x8c), fl local loaded first: fixes lbu fl->a1 first (94.8 -> 99.3%). Left: x/y registers swapped (target x->a0, y->v1; ours x->v1, y->a0). Declaring y before x only swaps load order (99.4%), not the binding. Without the pragma the struct view is identical to the old 94.8%. Try: permuter from this file, or opt_common_subs off together with opt_propagation off, x/y as short locals under the pragma. */
 #include "symbols.h"
 
-extern char *FUN_00142270(char *obj);
+typedef struct {
+    short x;
+    short y;
+    char pad[136];
+    unsigned char fl;
+} Pos145e50;
+
+extern Pos145e50 *FUN_00142270(char *obj);
 extern void FUN_00142bb0(char *a, int b);
 
 /* FUN_00145e50 0x145E50, 368 bytes */
+#pragma push
+#pragma opt_propagation off
 int FUN_00145e50(int unused, char *obj, int arg)
 {
-    unsigned char *p = (unsigned char *)FUN_00142270(obj);
-    int x = *(short *)p;
-    int y = *(short *)(p + 2);
-    if (p[140] & 2)
+    Pos145e50 *p = FUN_00142270(obj);
+    unsigned char fl = p->fl;
+    int x = p->x;
+    int y = p->y;
+    if (fl & 2)
         x = (short)(x + *(short *)(obj + 132) * *(float *)(obj + 144));
     else
         x = (short)(x - *(short *)(obj + 132) * *(float *)(obj + 144));
-    if (p[140] & 1)
+    if (fl & 1)
         y = (short)(y + *(short *)(obj + 134) * *(float *)(obj + 148));
     else
         y = (short)(y - *(short *)(obj + 134) * *(float *)(obj + 148));
@@ -23,3 +33,4 @@ int FUN_00145e50(int unused, char *obj, int arg)
     FUN_00142bb0(obj, arg);
     return 0;
 }
+#pragma pop
