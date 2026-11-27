@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.2%: only the 128.0f*g -> ushort block differs (target loads f414c into a1 in the bc1t delay slot before trunc and keeps 0x4f00 lui after mtc1; c.eq.s g,0 operand order; ours bc1tl). Gains: FUN_001b9370 takes ONE arg (a1 andi is the index (uchar)i, not an arg); int i with (i+1)&0xff + g_slots[(unsigned char)i]; single-case switch(f4156){case 1:} gives the beq+b shape; pointer temps fl=&s->f4158, fm=&s->f4144 give s3; decl order p before h fixes s0/s1, hit before j fixes a2/a3; int return. Next: inline (unsigned short)(128.0f*g) in the call arg, or a temp for s->f414c before the conversion */
+/* NON-MATCHING best attempt: best 93.3%: if (g) instead of 0.0f != g fixes c.eq.s operand order (93.2->93.3). Remaining: only the 128.0f*g -> ushort block (target lui 0x4f00 after mtc1/mul, lw a1,f414c in bc1t delay slot, ours bc1tl + late lw v0). Tried with no change: int a = s->f414c temp before the conversion; inline (unsigned short)(unsigned short)(128.0f*g) in the call arg; g != 0.0f. Next: v as int/unsigned int, a different f414c member type (unsigned/short view), pragma/permuter */
 #include "symbols.h"
 #include "slot.h"
 
@@ -60,7 +60,7 @@ int FUN_0014c760(void)
                             }
                             if (*fl & 0x20000000) {
                                 g = FUN_0014d7d0(f);
-                                if (0.0f != g) {
+                                if (g) {
                                     v = 128.0f * g;
                                     FUN_001ba088(*h, s->f414c + (v - 128));
                                 }
