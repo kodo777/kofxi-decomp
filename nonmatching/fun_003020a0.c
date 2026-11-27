@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.7%: tag stmt before ptr (*(int*)&g_1cc2490 = n*18 + 0x10000000; p = &g_1cc24a0[n*18]) fixes shift order and lui a3 const (92.6->94.7). Left: target schedules lw g_1cb0c60 before addiu %lo(g_1cc24a0); ours after. Tried n read before the sq clear (87.2%), no n local (same 94.7%) */
+/* NON-MATCHING best attempt: best 94.7%: lw g_1cb0c60 still scheduled after addiu %lo(g_1cc24a0) (target before). Parked retry tried: p = g_1cc24a0 + n*18 pointer arith (same 94.7), n = g_1cb0c60*18 local after the sq clear (same 94.7), base p = g_1cc24a0 before n read then p += n (worse, regs shift). Order is insensitive to expression shape; maybe needs a pragma/optsweep or a struct for 0x1cc2490 tag+buffer */
 #include "symbols.h"
 
 extern __int128 g_1cc2490;
@@ -21,8 +21,10 @@ void FUN_003020a0(void)
         FUN_00101150(0, 0);
     }
     g_1cc2490 = 0;
-    *(int *)&g_1cc2490 = g_1cb0c60 * 18 + 0x10000000;
-    p = (__int128 *)&g_1cc24a0[g_1cb0c60 * 18];
+    p = (__int128 *)g_1cc24a0;
+    n = g_1cb0c60 * 18;
+    *(int *)&g_1cc2490 = n + 0x10000000;
+    p += n;
     *p = 0;
     *(int *)p = 0x70000000;
     FUN_0010cee0(0);
