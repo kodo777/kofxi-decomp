@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.8%: (was 92.1%) int id (raw lbu in s6) + switch/FUN_0031f460 via (unsigned char)id; off = id * sizeof(Side) stops CSE so &g_sides[id] is recomputed (+2.7%); loop3 member write is member[0].m18/m19 (0x164) via Side* b/m stepping 1/0x20 bytes, else-branch '*c = 0xff' last. Left: loop2 counter i in s1 vs target s2 (q in s1), increment order target i,s,t (try t++ in for-header, separate counter j, drop sw var), small scheduling of t/sd setup */
+/* NON-MATCHING best attempt: best 96.8%: (was 94.8%) loop2 't++' moved into for-header after s step fixes increment order i,s,t (+0.1); split decls and 'i = 0;' as a statement right after t = &g_363e60[id*3] puts daddu s2 early (+1.9). Left: q in s2 vs target s1 / i s1 vs target s2 (try q declared at if-block top before t, or a separate counter), and order of sd/sw setup: target t, i=0, sd start, s3=t, sd, andi sw - put 'sd = &g_sides[id];' before 'sw = (unsigned char)id;' (currently sw first, untried) */
 #include "symbols.h"
 #include "scene.h"
 
@@ -39,10 +39,14 @@ void FUN_0017df70(void *arg0)
         }
     }
     if ((unsigned short)flags & 0x1f00) {
-        int *t = &g_363e60[id * 3];
-        Side *sd = &g_sides[id];
-        int sw = (unsigned char)id;
-        for (i = 0; i < 3; i++, s = (Side *)((char *)s + 1)) {
+        int *t;
+        Side *sd;
+        int sw;
+        t = &g_363e60[id * 3];
+        i = 0;
+        sw = (unsigned char)id;
+        sd = &g_sides[id];
+        for (; i < 3; i++, s = (Side *)((char *)s + 1), t++) {
             int *o = sd->memberPtr[s->b28];
             if (o != 0) {
                 unsigned char *q = (unsigned char *)o[4];
@@ -61,7 +65,6 @@ void FUN_0017df70(void *arg0)
                 case 1: q[0x8c] &= 0xfd; break;
                 }
             }
-            t++;
         }
         *(unsigned short *)((char *)&g_sides[0].h12 + off) |= 2;
     }
