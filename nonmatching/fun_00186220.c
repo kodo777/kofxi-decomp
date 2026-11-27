@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.1%: if-chain 0x51 / (0x9f || flag 0x10000000) / 0 / 5 / else fixes the branch layout (was 81.6% with switch); one pointer var reused for arg->0x10 and the side ptr. Left: notDone gets s3 and the s3 ptr gets s1 (target opposite); int notDone 93.7% (addiu not daddiu, keep uchar); moving notDone=1 after the calls 68.4%. Untried in isolation: 'mask &=; notDone=0; f6=8' order in the else branches (it fixed the first else block's li 8 placement) */
+/* NON-MATCHING best attempt: best 95.6%: 'mask &=; notDone=0; f6=8' order in the 0x9f/flag else block fixes its li 8 placement (94.1 -> 95.6). Left: notDone gets s3 and the s3 ptr gets s1 (target s1/s3, the opposite), and the st==0 / st==5 else blocks still put lui in the bnel delay slot as v0 (target v1, li 8 first). Tried: notDone declared after the pointers 93.0% (shifts s2 too); f6=8 first in the 0/5 else blocks 87.8% (+8 bytes, breaks shared tails); mask-first in the 0/5 blocks not tried. Mostly register allocation: permuter candidate */
 #include "symbols.h"
 #include "scene.h"
 
@@ -37,8 +37,8 @@ void FUN_00186220(void *arg0)
             *(int *)(s2 + 0x498) &= 0xefffffff;
             *(unsigned char *)(s3 + 0x16) &= 0xfc;
         } else {
-            notDone = 0;
             *(int *)(s2 + 0x498) &= 0xefffffff;
+            notDone = 0;
             *(char *)(s2 + 0xf6) = 8;
         }
     } else if (st == 0) {
