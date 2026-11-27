@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.8%: size now 784=784 (tail fixed: break + early-exit 'if (!f()) break;' in cases 0x22/0x40 instead of return/if-body removed the duplicated li a0,1 after beql and the unfilled b delay slot); switch(g_415958) vs local st copy no change; remaining diff is pure register allocation in dispatch/case 0/case 0x20/0x10 loops (target switch var a2, 0x10 a1, 1 a3, 0xff a2, 3 a1, playStyle a0, s0/s1 swapped in 0x10 loop; ours a1/a0/v0/a3/a2/a1) - permuter candidate */
+/* NON-MATCHING best attempt: best 89.7%: 87.8->88.5 by explicit int *p pointer in the 0x10 loop and declaring src/dst before the counter in 0x20 (fixed s0/s1 and a1/a2 there); 88.5->89.7 by 'int st = g_415958; unsigned char ps;' declared first, switch(st), ps = g_settings.playStyle hoisted before the case-0 loop (dispatch now a2/a1/a0 like target). Remaining: case-0 store scheduling/regs (target 1=a3, 0xff=a2, 3=a1, ps=a0, loop t0/t1 v0; ours v0/a3/a1/.. with v1) and the 0x20 loop counter daddu a0 placed 3 slots later - permuter candidate */
 #include "symbols.h"
 
 extern int           g_415958;
@@ -21,10 +21,12 @@ extern void FUN_003036d0(char *);
 /* FUN_00131170 0x131170, 784 bytes */
 void FUN_00131170(int arg)
 {
+    int st = g_415958;
+    unsigned char ps;
     int i;
     Side *s;
 
-    switch (g_415958) {
+    switch (st) {
     case 0:
         g_4159b0 = 0;
         g_4159b1 = 1;
@@ -37,6 +39,7 @@ void FUN_00131170(int arg)
         g_4159a1 = 0xFF;
         g_4159a2 = 0xFF;
         g_4159a3 = 0xFF;
+        ps = g_settings.playStyle;
         for (i = 0, s = g_sides; i < 4; i++, s++) {
             if (!(s->b50 & 1) || s->b0a != 1) {
                 s->member[0].m01 = 0xFF;
@@ -46,7 +49,7 @@ void FUN_00131170(int arg)
                 s->member[2].m01 = 0xFF;
                 s->member[2].charaId = 0xFF;
                 s->b05 = 3;
-                if (g_settings.playStyle == 1 || g_settings.playStyle == 3) {
+                if (ps == 1 || ps == 3) {
                     s->b05 = 1;
                 }
                 s->b50 &= 0xFE;
@@ -57,18 +60,20 @@ void FUN_00131170(int arg)
     case 0x10:
         FUN_0032c890(1, FUN_0032cf10(s_3dc4f0, 0x600000));
         {
+            int *p = g_4159c0;
             unsigned k;
             for (k = 0; k < 54; k++) {
-                g_4159c0[k] = FUN_0032c8b0(1, k + 1);
+                *p = FUN_0032c8b0(1, k + 1);
+                p++;
             }
         }
         g_415958 = 0x20;
         break;
     case 0x20:
         {
-            unsigned u;
             int *src = g_4159c0;
             T610 *dst = g_415610;
+            unsigned u;
             for (u = 0; u < 54; u++) {
                 dst->c = *src;
                 src++;
