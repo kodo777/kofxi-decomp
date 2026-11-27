@@ -1,11 +1,15 @@
-/* NON-MATCHING best attempt: best 83.5%: int param + index form tbl[i-1]/tbl[i] (83.5%, table addr gets +2 offset, -2 load); locals mask=arg,id=arg (u16/u8) hoist both andi and drop loop-1 nop like target but schedule them before the g_1dde891 store (65.8%), int locals 71.1%; remaining: loop-2 lui/addiu pairing (target lui t,lui p,move,addiu,addiu) and target's nop after p++ in loop 2; next: locals + loop-1 index form, *p=i;p++ split */
+/* NON-MATCHING best attempt: best 83.5%: loop 1 is g_3d33d0[i] i=1..8 (real table, shared with FUN_0033d9b0; same code as g_3d33d2[i-1]); u16 param + explicit table ptr t assigned before p fixes loop-2 lui order (t then p) but loses the andi hoist (79.8%); locals mask/id declared first hoist andi too early + extra andi in loop 2; remaining: hoist andi 0xffff/0xff after g_1dde891 store, drop loop-1 nop, target nop after p++ in loop 2; next: u16 param + t pointer + locals, pragma sweep (opt_propagation off / opt_common_subs off) */
 #include "symbols.h"
 
 /* FUN_0033c460 0x33C460, 176 bytes
- * Index form below: 83.5%. Variant with locals `mask = arg; id = arg;` (u16/u8, int param, pointer t)
- * placed after the six stores: 65.8%, but it removes the loop-1 nop and hoists both andi early like the
- * target (only too early: target interleaves them after the g_1dde891 store); int locals 71.1%.
+ * Loop 1 uses the real table g_3d33d0[i] (i = 1..8; shared with FUN_0033d9b0): 83.5%, same code as the
+ * old g_3d33d2[i-1] form but the correct table. Tried: locals mask=arg (u16), id=arg (u8) declared first:
+ * andi hoisted too early plus an extra andi in loop 2 (worse). u16 param + explicit table pointer t set
+ * before p: loop-2 lui order (t, then p) now like target but the andi pair is no longer hoisted (79.8%).
+ * Earlier: locals placed after the six stores 65.8%, int locals 71.1%.
  */
+extern unsigned short g_3d33d0[];
+
 void FUN_0033c460(int arg)
 {
     int i;
@@ -18,7 +22,7 @@ void FUN_0033c460(int arg)
     g_1dde894 = 0;
     g_1dde895 = 0;
     for (i = 1; i < 9; i++) {
-        if ((unsigned char)arg == g_3d33d2[i - 1]) {
+        if ((unsigned char)arg == g_3d33d0[i]) {
             g_1dde890 = i;
         }
     }
