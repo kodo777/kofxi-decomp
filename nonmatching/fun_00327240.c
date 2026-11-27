@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.8%: (1) NEEDS RESTART WITH --rodata 0x3d0d20 0x3d0d40 (local int tbl[8]={8..1024} template at D_003D0D20; ours emits @6, so image cannot match without it). (2) calib g_9f9780/g_93f35a are wrong addresses: real ones are g_gameMode (0x9E9780) and g_settings.playStyle (0x92F35A); code now uses those. (3) FUN_00324000/FUN_00323c60 prototypes now take o->f10 (float, in f12); calls fixed. (4) Skip block now matches structurally (76->82.8%): nested if(tbl==A){if(st==9||(st>=10&&st<31)) goto done;} if(tbl==B){...goto done; if((ps==1||ps==3)&&st==3) goto done;} else-branch if(tbl==B&&ps==1){...} with done:; label at end; 0xffff block as switch(o->mode){case 280:} ; final call order if(b8b==3) b0d0 else ad50. Remaining: o in s1/sub in s0 (ours swapped); target computes r=&tbl[st] (andi/sll/subu in bnel delay slot) BEFORE o->sub.z=0 and e->d load; idx is sign-extended to short in a1 once (dsll32/dsra32 a1,s2) and reused for case 0 of mode switch; i78 switch/if order still differs (target: case2 -> 0x2000, 1/0 -> 0 with li v1,1 shared); mode switch case-body order. */
+/* NON-MATCHING best attempt: best 93.5% (started with --rodata 0x3d0d20 0x3d0d40; keep it). Gains 82.8->90.8: r=&tbl[st] computed BEFORE o->sub.z=0 (reuses o->tbl reg a0 from the compares); mode switch with cases written ascending 0,1,2,3,4,0x119 (CW tests descending, bodies in source order, case 0 folded into beqzl delay slot). 90.8->92.2: range tests as st<=30 / st<=66 (gives slti at), i78 as switch(r->w2){case 0:0;case 1:0;case 2:0x2000} ascending. 92.2->93.5: unsigned short idx + case 0 s->s80=(short)idx gives the dsll32/dsra32 a1 sign-extend in both branches (short idx extends at load; s80=s80 is deleted). Remaining: callee-saved swap (target o=s1, rec/s=s0, e/idx=s2, r=s3; ours o=s0, s=s3, e/idx=s1, r=s2), arg regs a4-a7 vs t0-t3 in 323ba0 calls, 0x119 block loads g_cam.viewLeft into s1 early (target s2, later), ours 1 insn short (2620 vs 2624). Next: try declaration order of locals / declare s before rec/e for the s-register order. */
 #include "symbols.h"
 #include "camera.h"
 #include "gamemode.h"
@@ -77,7 +77,7 @@ void FUN_00327240(Obj327240 *o)
     T_1dcd810 *e;
     Sub327240 *s;
     Rec327240 *r;
-    int idx;
+    unsigned short idx;
     short *q;
 
     FUN_00321f70(o->dc);
@@ -101,25 +101,25 @@ void FUN_00327240(Obj327240 *o)
     }
     if (g_gameMode != 13) {
         if (o->tbl == s_35c960) {
-            if (o->st == 9 || (o->st >= 10 && o->st < 31))
+            if (o->st == 9 || (o->st >= 10 && o->st <= 30))
                 goto done;
         }
         if (o->tbl == s_35d470) {
-            if (o->st == 67 || (o->st >= 57 && o->st < 67))
+            if (o->st == 67 || (o->st >= 57 && o->st <= 66))
                 goto done;
             if ((g_settings.playStyle == 1 || g_settings.playStyle == 3) && o->st == 3)
                 goto done;
         }
     } else {
         if (o->tbl == s_35d470 && g_settings.playStyle == 1) {
-            if (o->st == 67 || (o->st >= 57 && o->st < 67) || o->st == 3)
+            if (o->st == 67 || (o->st >= 57 && o->st <= 66) || o->st == 3)
                 goto done;
         }
     }
+    r = &((Rec327240 *)o->tbl)[o->st];
     o->sub.z = 0;
     s = &o->sub;
     o->sub.ptr = (int *)e->b;
-    r = &((Rec327240 *)o->tbl)[o->st];
     idx = r->b4;
     q = (short *)(e->d + idx * 4);
     if (r->w0 != 0) {
@@ -129,14 +129,14 @@ void FUN_00327240(Obj327240 *o)
         FUN_00324000(p, o->x, o->y, (short)r->wa, (short)r->wc, s->s92, s->s94, o->d4, o->f10, o->e0, o->e2);
         FUN_00324230((unsigned int *)p, o->b1c);
         switch (r->w2) {
-        case 2:
-            s->i78 = 0x2000;
+        case 0:
+            s->i78 = 0;
             break;
         case 1:
             s->i78 = 0;
             break;
-        case 0:
-            s->i78 = 0;
+        case 2:
+            s->i78 = 0x2000;
             break;
         }
         s->i7c = 1;
@@ -154,14 +154,14 @@ void FUN_00327240(Obj327240 *o)
             s->i78 = 0x2000;
         else {
             switch (r->w2) {
-            case 2:
-                s->i78 = 0x2000;
+            case 0:
+                s->i78 = 0;
                 break;
             case 1:
                 s->i78 = 0;
                 break;
-            case 0:
-                s->i78 = 0;
+            case 2:
+                s->i78 = 0x2000;
                 break;
             }
         }
@@ -174,6 +174,21 @@ void FUN_00327240(Obj327240 *o)
         s->b8c = 0;
     }
     switch (o->mode) {
+    case 0:
+        s->s80 = (short)idx;
+        break;
+    case 1:
+        s->s80 = g_9b4484;
+        break;
+    case 2:
+        s->s80 = g_9b4486;
+        break;
+    case 3:
+        s->s80 = g_9b4488;
+        break;
+    case 4:
+        s->s80 = g_9b4482;
+        break;
     case 0x119: {
         float fl = (float)g_cam.viewLeft;
         float ft = (float)g_cam.viewTop;
@@ -192,21 +207,6 @@ void FUN_00327240(Obj327240 *o)
         g_9bc8dc = o->b1c;
         return;
     }
-    case 4:
-        s->s80 = g_9b4482;
-        break;
-    case 3:
-        s->s80 = g_9b4488;
-        break;
-    case 2:
-        s->s80 = g_9b4486;
-        break;
-    case 1:
-        s->s80 = g_9b4484;
-        break;
-    case 0:
-        s->s80 = (short)idx;
-        break;
     }
     if (o->tbl == s_3642b0 && o->st == 3) {
         g_9bc8d0 = p[0] - (float)g_cam.viewLeft;
