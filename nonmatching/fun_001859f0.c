@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.9%: hs table is unsigned short (target lhu hs[s7]) and c/s1 are int (no andi on reload): 84.2->87.9. Left: callee-saved rotation (ours s0=s0[4], s1=s0ptr, s2=s1, s3=side, s4=q1[4]; target s0..s4 = s0ptr,s1,side,q1[4],s0[4]; arg1 shares s0 with s0ptr in target); ours reloads c (lq 0xd0) before q0/q1 index; s1 lbu scheduled later. Tried: declaration order (no effect), moving s1 load after q0/q1 (86.4%), short arg1 param (same code, kept) */
+/* NON-MATCHING best attempt: best 94.7%: loading s1 (b28[s8]) BEFORE c (b03) fixes all scheduling and the extra lq c reload, size now equal (87.9->94.7). Left: pure callee-saved rotation, ours s0=s0[4] s1=s0ptr s2=s1 s3=side s4=q1[4]; target s0..s4 = s0ptr,s1,side,q1[4],s0[4] (target s0ptr coalesces with arg1's s0). Tried with no effect: s3/s4 assignment order swapped, s4 re-derived from the table instead of s0[4]. Untried: pragmas (opt_propagation/opt_common_subs off), permuter. */
 #include "symbols.h"
 #include "camera.h"
 
@@ -43,8 +43,8 @@ void FUN_001859f0(unsigned char *p, short arg1)
     s6 = &g_sides[FUN_00189e10(*p) & 0xff];
     s7 = (arg1 & 0xf0) >> 4;
     s8 = (arg1 & 0xf) + 1;
-    c = g_sides[*p].b03;
     s1 = (&g_sides[*p].b28)[s8];
+    c = g_sides[*p].b03;
     q0 = ((int **)((char *)&g_sides[0].w64[2] + *p * 0x248))[c];
     q1 = ((int **)((char *)&g_sides[0].memberPtr[0] + *p * 0x248))[c];
     q2 = ((int **)((char *)&g_sides[0].w64[2] + *p * 0x248))[s1];
