@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.1% (retry 3 attempts, all worse): --rodata 0x3de940 0x3de984 gives jtbl. New tries: early returns (if(!arg) return 0; if(!base) return 0) + char *src + for(unsigned char i) -> 90.4% (extra b/v0 epilogue copies, prologue unchanged); static inline lz_unpack(p,dst) helper -> 88.1% (prologue still move s0,a0 before beqz). Literal copy must be lb (char src) while flags/b are lbu; objdiff a4..a7 = t0..t3 so only real reg diff is flags: target keeps zero-extended copy in a2 and shifts it (sll a2,a2; andi t0,a2,0xff), ours shifts t0 */
+/* NON-MATCHING best attempt: best 92.1%: unsigned int c = flags at inner-loop head + flags = c << 1 + *(char *)src++ literal now reproduces target's andi a2,t0,0xff / sll a2 / andi t0,a2 flag copy exactly. Remaining: (1) prologue target beqz a0 then lw v1,0(a0) then move s0,a0 (ours move s0,a0 first, beqz s0); (2) one-off regalloc, target i=a3 + shared temp t0, ours temp a3 + i a4 (rest shifts by one). Tried: int i declared before flags (no change), int i at function top (89.4%). Next: permuter on this source, or a separate p copy so arg is not coalesced into s0 */
 #include "symbols.h"
 
 extern unsigned char g_lzLenTbl[];
@@ -18,7 +18,8 @@ char *FUN_001983b0(int *arg)
                 unsigned char flags = *src++;
                 int i = 0;
                 do {
-                    if (flags & 0x80) {
+                    unsigned int c = flags;
+                    if (c & 0x80) {
                         unsigned char b = *src++;
                         char *from = dst - (16 - ((b >> 4) & 0xf));
                         unsigned char len = g_lenTbl[b & 0xf];
@@ -42,10 +43,10 @@ char *FUN_001983b0(int *arg)
                         case 1: *dst++ = *from++;
                         }
                     } else {
-                        *dst++ = *src++;
+                        *dst++ = *(char *)src++;
                         (*p)--;
                     }
-                    flags <<= 1;
+                    flags = c << 1;
                     i = (unsigned char)(i + 1);
                 } while (i < 8);
             } while (*p > 0);
