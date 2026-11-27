@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.4%: only case 0 differs (target: step+1, lw flags into t0, 'ori t0,t0,0x100' before lbu g_3d986b, later 'ori v0,t0,0x200'; two oris, no 0x300 fold). Tried 2026-11-22: flags|=0x100 ... flags|=0x200 as separate statements (=91.4%, same code); t=flags; t|=0x100; ...; t|=0x200 (96.2% by objdiff but folds to ori 0x300, 4 bytes short); single flags=flags|0x100|0x200 after the b2c/h3a stores (folds to 0x300, worse). Untried: static inline flag-setter helper, volatile on flags only, int (signed) flags type */
+/* NON-MATCHING best attempt: best 93.4%: #pragma opt_propagation off (push/pop) stops the 0x300 fold: flags|=0x100; b2c=g_3d986b; h3a=-1; flags|=0x200 (and t=flags; t|=0x100; ...; flags=t|0x200) both 93.4%. Remaining: target computes ori t0,t0,0x100 right after the lw (in place) and hoists lui flags-hi before lui b2c/g_3d986b; ours does ori 0x100 after the sh h3a. Pointer p=&flags 89.3% (worse). Untried: other pragmas combined with opt_propagation off (opt_common_subs off, scheduling), volatile flags, int flags type, statement order of b2c/h3a vs ori */
 #include "symbols.h"
 #include "challenge.h"
 #include "scene.h"
@@ -7,16 +7,18 @@ extern int FUN_003114d0(void);
 extern unsigned char g_3d986b;
 
 /* FUN_00356000 0x356000, 400 bytes */
+#pragma push
+#pragma opt_propagation off
 int FUN_00356000(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:
         {
             unsigned char n = (*(unsigned char *)&g_challenge.step) + 1;
-            unsigned int t = g_challenge.flags | 0x100;
+            g_challenge.flags |= 0x100;
             g_challenge.b2c = g_3d986b;
             g_challenge.h3a = -1;
-            g_challenge.flags = t | 0x200;
+            g_challenge.flags |= 0x200;
             (*(unsigned char *)&g_challenge.step) = n;
         }
         break;
@@ -52,5 +54,6 @@ int FUN_00356000(void)
     }
     return 0;
 }
+#pragma pop
 
 /* FUN_003561a0 0x3561A0, 704 bytes */
