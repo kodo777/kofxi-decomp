@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.6%: size equal, only reg alloc left. Fix that took 85.3->94.6: one sum accumulator (sum += *p; per stage, no s1..s4 chain) and per stage 3/4 't=*p; g=t; sum+=*p; g=t+*q; sum+=(u8)*q;' (reload of p is scheduled before 2nd store). Left: target obj s0/o s5/h s1/g s2/a s4/d s3, f reuses obj's s0, sum reuses o's s5; ours obj s4/o s3/h s0/g s5/a s2/d s1. Stage 3/4: target d*5 in a0, p a2, q a1, t a3; ours v0/a1/a3/a2. Next: separate vars for e6c0 results, decl order, q as r+e+d*5 */
+/* NON-MATCHING best attempt: best 95.9%: local declaration order decides the s-regs: 'int h, g, d, a, o, b, e, c, f, r, gu, hu;' (o assigned after the decls) took 94.6->95.9, obj/g/d/a now right. Left: o s1/h s5 swapped (target o s5, h s1), so e6f0 arg moves are swapped, and stage 3/4 temps (target p a2, t a3, d*5 a0; ours a1/a2/v0). Separate gu/hu vars for the e6c0 results: no change; g computed before h: worse load order. Next: permute decl order of o vs h (e.g. 'int o, g, d, a, h, ...' or h after o), then stage-3 temps */
 #include "symbols.h"
 
 extern int FUN_0018a010(int);
@@ -19,12 +19,12 @@ extern unsigned char g_415ca0;
 
 int FUN_0013d540(char *obj)
 {
-    int o = FUN_0018a010(*(int *)(obj + 0xdc));
-    int r, a, b, c, d, e, f, g, h;
+    int h, g, d, a, o, b, e, c, f, r, gu, hu;
     unsigned char t;
     signed char *q;
     unsigned char *p;
     int sum;
+    o = FUN_0018a010(*(int *)(obj + 0xdc));
     if (o == 0) return 0;
     h = (*(unsigned int *)(o + 0xdc) & 0xc) >> 2;
     g = (*(unsigned int *)(obj + 0xdc) & 0xc) >> 2;
@@ -33,8 +33,8 @@ int FUN_0013d540(char *obj)
     c = FUN_0013d780(obj);
     d = FUN_0013d7e0(obj);
     e = FUN_0013d860();
-    g = FUN_0013e6c0(g);
-    h = FUN_0013e6c0(h);
+    gu = FUN_0013e6c0(g);
+    hu = FUN_0013e6c0(h);
     f = FUN_0013e6f0(obj, o);
     sum = 0;
     r = FUN_0018dd20(0);
@@ -67,7 +67,7 @@ int FUN_0013d540(char *obj)
     sum += (unsigned char)*q;
     r = FUN_0018dd20(4);
     if (r == 0) return 0;
-    p = (unsigned char *)(r + (g + (h * 3)));
+    p = (unsigned char *)(r + (gu + (hu * 3)));
     g_415c98 = *p;
     sum += *p;
     sum += f;
