@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.7%: (80.5->86.5) mode as unsigned short + inner/outer switch cases written in REVERSE of target compare order, s6/e assigned after the x/y ifs; (86.5->88.7) 3rd/4th x/y updates (0x600/0x604) as compound x += / x -= (plain x = x + split x's live range: temp reg + extra sext at join). Using x/y directly instead of int x0/y0 copies was neutral. Left: frame 0x200 vs 0x1f0; loop counter i*0x28 for FUN_00189f20 index is strength-reduced into a stack slot in ours (target recomputes dsll32/dsra32 0 sext + (i*5)*8 from i in s0 with daddiu: try long long i or a 0x28-byte struct array index); i in s2 vs s0, s6 in s0 vs s6; tbl compare loads order (target lw *tbl then lhu e8, sltu at); *cr not loaded right after charRes_get (target lw t3 early); s5 = e[0x1d]==255 ? : uses bne not beql; FUN_0031c510 arg scheduling. Callees 12efd0/12fb50 prototyped by guess. */
+/* NON-MATCHING best attempt: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the FUN_00189f20 index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. */
 #include "symbols.h"
 #include "camera.h"
 
@@ -41,9 +41,9 @@ void FUN_00173c20(unsigned char *o)
     short y = *(short *)(o + 2);
     unsigned char *s6;
     unsigned char *e;
-    int i;
-    unsigned char buf[0x70];
+    long i;
     Out out;
+    unsigned char buf[0x70];
 
     if (o[0x30] & 8) {
         if (o[0x8c] & 2)
@@ -90,7 +90,7 @@ void FUN_00173c20(unsigned char *o)
             int i288;
             unsigned int w;
             short sx, sy;
-            int *cr;
+            int cr;
             if ((*(int *)(o + 0xdc) & 0x180000) && i)
                 continue;
             if (e[0x11] && e[0x10]) {
@@ -129,7 +129,7 @@ void FUN_00173c20(unsigned char *o)
                     break;
                 }
                 tbl = FUN_0018d780(*(unsigned short *)(o + 0xea));
-                if (*(unsigned short *)(e + 8) >= (unsigned int)*tbl)
+                if ((unsigned int)*tbl <= *(unsigned short *)(e + 8))
                     *(unsigned short *)(e + 8) = 0;
                 idx = tbl[*(unsigned short *)(e + 8) + 1];
                 p = (char *)FUN_0018d780(*(unsigned short *)(o + 0xea)) + idx;
@@ -138,15 +138,15 @@ void FUN_00173c20(unsigned char *o)
                     out.w14 = 0;
                     out.w18 = -1;
                     if (*(int *)(o + 0xdc) & 0x80000)
-                        out.w18 = *(int *)(*(int *)((char *)FUN_00189f20(*(int *)(o + 0xdc)) + 16) + i * 0x28 + 0x29c);
+                        out.w18 = *(int *)(*(int *)((char *)FUN_00189f20(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
                 }
                 w = *(unsigned int *)p;
                 e[0x13] = w;
                 e[0x14] = w >> 8;
                 e[0x16] = w >> 16;
                 e[0x17] = w >> 24;
-                a240 = (w >> 16) & 0xff;
-                a224 = w >> 24;
+                a240 = (unsigned char)(w >> 16);
+                a224 = (unsigned char)(w >> 24);
                 r316 = FUN_0012efd0(o, e, o[0x298], *(unsigned short *)(o + 0x292));
                 i288 = *(int *)(s6 + 0x28);
                 s5 = (unsigned char)e[0x1d];
@@ -154,7 +154,7 @@ void FUN_00173c20(unsigned char *o)
                     s5 = (unsigned char)e[0x1c];
                 if (!(*(int *)(o + 0x270) & 0x49200) && !(*(int *)(o + 0x270) & 0x200000))
                     FUN_00160790(e + 0x18);
-                if (*(int *)(o + 0xdc) & 7) {
+                if (*(int *)(o + 0xdc) & 0x70000) {
                     s5 = 255;
                     i288 = 0;
                 }
@@ -186,12 +186,12 @@ void FUN_00173c20(unsigned char *o)
                     out.b36 = 0;
                 else if (*(int *)(o + 0x498) & 0x100)
                     out.b36 = 0;
-                cr = charRes_get(*(unsigned short *)(o + 0xea));
+                cr = *charRes_get(*(unsigned short *)(o + 0xea));
                 if (out.b30 & 2)
                     sx = sx - fx * (a240 << 3);
                 if (out.b30 & 1)
                     sy = sy - fy * (a224 << 3);
-                FUN_0031c510(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, *cr, p + 4, &out, s7, s6[0x3d], s5, i288);
+                FUN_0031c510(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
             }
             e += 0x28;
         }
