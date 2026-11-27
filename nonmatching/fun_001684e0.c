@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 60.6% (was 50.3%): control flow now matches (2036 vs 2044 bytes): each early-out is { e++; continue; } in a for(j) loop with e++ at the body end, and the minA/minE/mask checks are one nested if, which gives target's bnez-over-b+addiu delay-slot shape; cnt is u16, s2 is uchar (daddiu). Left: regalloc/frame only (ours 0x100 vs 0x110; target s0=mask s1=ow s2=s2 s3=e s4=i s5=self s6=j s7=ii s8=k, sq-spills call(2) temp at 0xb0 and c1 at 0xa0; ours s0=e s3=ow s4=s2 s6=ii, call(2) result in s7). Reusing mask for the call(8) value, or mA for the call(2) temp vs a named v1, gave identical code. Next: permuter, or declaration order of locals */
+/* NON-MATCHING best attempt: best 61.1%: length now matches (2044 = 2044): the e->mask check needs 'unsigned short m = e->a4 | e->mask; if (~m & q)' (gives target's or/andi/not/and; the inline ~(a|b)&q was nor, 2 words short). The optsweep pragma no_branch_likely is WRONG for this row: target uses beqzl/bnezl, the pragma drops to 58.2% and breaks the 0x2000..0x200 tail blocks. Left: regalloc only. Target spills the call(2)&0x3F00 value (sq 0xb0) and keeps mA/mB in stack slots 0xe0/0xf0, s0=mask s1=ow s2=s2 s3=e s7=ii; ours keeps the call(2) value in s7 (a block-local t2 temp gave identical code), s0=e s3=ow s6=ii, frame 0x100 vs 0x110. Next: permuter (register-only now), or local declaration order */
 #include "symbols.h"
 
 typedef struct XEnt {
@@ -64,10 +64,13 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
     for (i = 0; i < cnt; i++) {
         unsigned short ii = i;
         e = e0;
-        mask = FUN_00171ff0(ow, 8, ii) & 0x3F00;
-        mA = FUN_00171ff0(ow, 2, ii) & 0x3F00;
-        mB = mask | (FUN_00171ff0(ow, 1, ii) & 0xFF);
-        mA = mA | (FUN_00171ff0(ow, 1, ii) & 0xFF);
+        {
+            unsigned short t2;
+            mask = FUN_00171ff0(ow, 8, ii) & 0x3F00;
+            t2 = FUN_00171ff0(ow, 2, ii) & 0x3F00;
+            mB = mask | (FUN_00171ff0(ow, 1, ii) & 0xFF);
+            mA = t2 | (FUN_00171ff0(ow, 1, ii) & 0xFF);
+        }
         for (j = 0; j < n; j++) {
             mask = (e->flags & 0x10000) ? mB : mA;
             if (e->id) {
@@ -98,7 +101,8 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
                 if (c1 >= e->minA && c2 >= e->minE && e->mask == (e->mask & mask)) {
                     if (e->mask) {
                         unsigned short q = FUN_00171ff0(ow, 1, ii) & 0x3F00;
-                        if (~(e->a4 | e->mask) & q) { e++; continue; }
+                        unsigned short m = e->a4 | e->mask;
+                        if (~m & q) { e++; continue; }
                     }
                     if (e->flags & 0x40000) {
                         mask = 1;
