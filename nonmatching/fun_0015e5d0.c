@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.7%: (69->73.5) Side.i54/i58/i5c/i60 members added to include/scene.h (distinct members get their own lui/addiu+s0, so the playStyle branch matches); (73.5->81.7) a=0.0f init + for(i<3) a+=member[i].s08 loop gives f21=0 before the call and one s08 base with 0/0x20/0x40. Remaining: ord=&g_sides[side].b28 pointer becomes &g_sides+s0 with 0x28/0x29 offsets (target: &b28+s0 base, lbu 0/1/2), b05/s1 setup order, and the final sum load order (ours 4160,4158,4164,415c; target 4164,4158,415c,4160). Ours 1044 vs 1040 bytes. 3 attempts */
+/* NON-MATCHING best attempt: best 81.8%: (81.7->81.8) ord = (unsigned char *)((char *)&g_sides[0].b28 + side * 0x248) gives the target's &b28+s0 base with lbu 0/1/2 (both sides); pad4c->i4c after header update. Tried: inline (&g_sides[side].b28)[k] (76.0%, each index gets its own base), non-volatile g_9b4150..416c (77.2%, sum loses reloads, dsll32/dsra32). Remaining: scheduling of the first block (target computes s08 base a3 and member base t1 before the b0a sw; b05/s1 base after the m01 stores; s08 loads 0,0x40,0x20), the final volatile sum load order (ours 4160,4158,4164,415c; target 4164,4158,415c,4160, same add tree 415c+(4160+(4158+4164))), and target bnez+sw delay vs our bnezl at the i4c += n tail. Ours 1044 vs 1040 bytes. */
 #include "symbols.h"
 
 extern void *FUN_0019f590(void *p, int v, int n);
@@ -21,7 +21,7 @@ void FUN_0015e5d0(int side)
 
     FUN_0019f590((void *)&g_9b4150, 0, 40);
     g_9b4150 = g_sides[side].b0a;
-    ord = &g_sides[side].b28;
+    ord = (unsigned char *)((char *)&g_sides[0].b28 + side * 0x248);
     g_9b4173 = g_sides[side].member[ord[1]].m01;
     g_9b4172 = g_sides[side].member[ord[0]].m01;
     g_9b4174 = g_sides[side].member[ord[2]].m01;
@@ -39,7 +39,7 @@ void FUN_0015e5d0(int side)
     g_9b4154 = side;
     b = g_sides[side].b05 * 0x70;
     o = FUN_00189e10(side) & 0xff;
-    ord = &g_sides[o].b28;
+    ord = (unsigned char *)((char *)&g_sides[0].b28 + o * 0x248);
     g_9b4176 = g_sides[o].member[ord[1]].m01;
     g_9b4175 = g_sides[o].member[ord[0]].m01;
     g_9b4177 = g_sides[o].member[ord[2]].m01;
@@ -74,6 +74,6 @@ void FUN_0015e5d0(int side)
     n = g_9b415c + (g_9b4160 + (g_9b4158 + g_9b4164));
     g_9b4168 = n;
     if (g_9b4148 == 0) {
-        *(int *)((char *)&g_sides[0].pad4c[0] + side * 0x248) += n;
+        *(int *)((char *)&g_sides[0].i4c + side * 0x248) += n;
     }
 }
