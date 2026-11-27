@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.6%: s-regs differ (target s0=slot/p s1=off s2=s/id s3=r s4=a) and target recomputes lui/addiu g_charRes+0x78; addu s0,v1,s1 in the heap_allocFirstFit64 else-branch, which CW CSEs away for a separate q = (char*)&g_charRes[0].f78+off or a reshaped tree (both 94.6%). q = &g_charRes[s].f78 keeps a recompute (93.6%, s*0x98 redone in full, not via off) and gives s2=s s3=r like the target, but s1/s0 swap (slot s1, off s0, id s1); next try: whole function in g_charRes[s] form with r as &g_charRes[s] only where needed, or s as int; all-g_charRes[s] folds p to r+0x78 (worse) */
+/* NON-MATCHING best attempt: best 98.5%: same size now; else-branch p = (int *)((int)&g_charRes[0].f78 + off) (int add, not char* add) defeats CW's CSE and gives the target's lui/addiu g_charRes+0x78 + addu s0,v1,s1 recompute (94.6 -> 98.5%). Only s-regs left: target s1=off s2=s/id s3=r, ours s1=r s2=off s3=s/id (plus a0/a1 swap for (u16)a and (u8)s at the top). Next: local declaration order (off/s/r), s as int, r computed before off, permuter */
 #include "symbols.h"
 #include "charres.h"
 
@@ -58,9 +58,9 @@ int FUN_0018e810(int a)
                     FUN_0032d300(id);
                     ST(r) = 2;
                 } else {
-                    int *q = &g_charRes[s].f78;
-                    *q = heap_allocFirstFit64(0x183800);
-                    FUN_00198200(buf, g_9bd430, q);
+                    p = (int *)((int)&g_charRes[0].f78 + off);
+                    *p = heap_allocFirstFit64(0x183800);
+                    FUN_00198200(buf, g_9bd430, p);
                     ST(r) = ST(r) + 1;
                 }
             }
