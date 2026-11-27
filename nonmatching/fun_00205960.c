@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.3%: (83->84.4) direct if(f(hi)) in inner loop, (int)*q==255 gives li 255, inner cond (z=!(i!=0))||hi!=cur gives sltu/xori; (->90.3) c>=2 loop as if(*q!=255){call;p=..}else{lo=255;break}. Left: s-reg alloc a/b in s5/s4 vs s2/s1 (p in s3 vs s5), step ternary/if-else/default-3+if all give slti v0+bnezl vs slti at+bnez, a<32 branch p/call order (both orders tried), addu operand order D+(a-32)*4+c (c+... also tried) */
+/* NON-MATCHING best attempt: best 90.3%: parked retry 2026-11-27 (3 attempts, no gain). New observation: target a<32 path is beqzl v0 / delay 'move v0,s0' then 'sll v1,v0,2' (p = D+t*4 built from a v0 copy of t=a-24, s0) vs ours beqz+nop and sll from s0; tried k=t copy temp (copy-propagated away) and (unsigned)t*4 cast: no change. Register map target: a/b params and loop best/bestd in s2/s1, found s3, i s4, p s5, c s6, step s7; ours a/b s5/s4, i s2, found s1, p s3. End 'if(a==127)a=255' gives bnel vs target bne+nop. Untried: separate best/bestd locals instead of reusing params a/b, t declared as another type, ternary return for 127. */
 #include "symbols.h"
 
 extern int FUN_002076f0(int c);
@@ -28,7 +28,7 @@ int FUN_00205960(int a, int b, unsigned int c)
             if (FUN_002076f0(D_3998A0[b]) != 0) {
                 return b;
             }
-            p = D_39A200 + t * 4;
+            p = D_39A200 + (unsigned int)t * 4;
             FUN_00205c30(t, &hi, &lo);
         } else {
             q = (signed char *)D_39A200 + (a - 32) * 4 + c;
