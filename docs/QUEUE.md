@@ -28,7 +28,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 16 | 0x353fc0 | scene_MainMenu_F | 240 | scene | calls12 | slots_releaseAll task_initPool 00156350 00156380 001a0430 se | matched | src/scene_id202_f.c |
 | 17 | 0x130b80 | scene_ModeSetup | 688 | scene | calls9,rodata1 | 00130840 00130980 001507e0 scene_change setSceneId side_setR | matched | src/scene_modesetup.c |
 | 18 | 0x130ee0 | scene_CharaSelect | 192 | scene | calls11,rodata1 | 00130800 sys_resetForScene task_create scene_change scene_se | matched | src/scene_charaselect.c |
-| 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 slots_releaseAll sys_res | matched | src/scene_leaderselect.c |
+| 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 slots_releaseAll sys_res | matched | src/scene_attractleadersel.c |
 | 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId gfx_set | matched | src/scene_gameplay.c |
 | 21 | 0x1709d0 | scene_Continue | 192 | scene | calls11,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemoa.c |
 | 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemob.c |
@@ -961,7 +961,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 949 | 0x14e3f0 | FUN_0014e3f0 | 7856 | scene-d1 | calls23,fpu,rodata6 | 001284a8 0014aa00 0014aaf0 0014ab80 0014ca70 0014cb20 0014cb | skip | 7856 bytes (>400), 23 calls + fpu; too large for the attempt budget while smaller todo rows exist |
 | 950 | 0x342e60 | FUN_00342e60 | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
 | 951 | 0x130800 | FUN_00130800 | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
-| 952 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | matched | src/fun_001347f0.c |
+| 952 | 0x1347f0 | FUN_001347f0 | 96 | scene-d1 | - |  | matched | src/scene_attractleadersel.c |
 | 953 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | 00131e40 00137130 0013b010 0013b150 0013b420 0014af50 rand_u | skip | too large (2864 bytes): 8-way jump-table switch, many inlined float->u8/u16 conversions (rand*scale), 5 loops over 584-byte structs; m2c draft failed; smaller todo rows exist |
 | 954 | 0x197ff0 | FUN_00197ff0 | 144 | scene-d1 | - |  | matched | src/fun_00197ff0.c |
 | 955 | 0x17c0a0 | FUN_0017c0a0 | 528 | scene-d1 | calls2 | 0017c330 0017c410 | matched | src/fun_0017c0a0.c |

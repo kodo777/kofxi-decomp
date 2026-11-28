@@ -1,0 +1,127 @@
+"""Merge consecutive matched C units into one source file (a candidate original file from scripts/filesplit.py) and verify it.
+
+  python3 -I scripts/filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]
+START..END must be covered exactly by consecutive config/cfiles.tsv units whose functions are all `matched`.
+The merged file gets the first unit's name (or --name), every unit's header lines once (in order) and the function bodies
+in address order. String literals: `extern char s_xxxxxx[];` strings used only by functions inside the range become C literals,
+with `#pragma readonly_strings on` (CW then emits them as .rodata, one section per string, deduplicated, 8-aligned or
+16-aligned when longer than 16 bytes, in order of first use; that reproduces the original string pools), and the
+merged unit owns the pool's address range. Then `make split` + `make -s verify`. On a DIFFERENT image the change is undone
+(git restore of the touched files) unless --keep-on-fail. Prints a one-line result; exit 0 = MATCH, 1 = different, 2 = refused.
+Run it in a scratch worktree (it edits config/cfiles.tsv, src/, docs/QUEUE.md notes)."""
+import bisect, collections, os, re, subprocess, sys
+
+def die(msg, code=2): print('REFUSED: ' + msg); sys.exit(code)
+a = [x for x in sys.argv[1:] if not x.startswith('--')]
+if len(a) < 2: die('usage: filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]')
+START, END = int(a[0], 0), int(a[1], 0)
+NAME = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
+elf = open('analysis/work/SLPS_256.60', 'rb').read()
+B = lambda x: elf[x - 0xFFF00]
+
+rows = open('config/cfiles.tsv').read().split('\n')
+U = []                                     # (row index, name, start, end, extra ranges)
+for i, l in enumerate(rows):
+    r = l.split('\t')
+    if len(r) >= 3 and r[1].startswith('0x'):
+        s, e = int(r[1], 16), int(r[2], 16)
+        if s < END and e > START: U.append((i, r[0], s, e, [int(x, 16) for x in r[3:] if x.startswith('0x')]))
+U.sort(key=lambda u: u[2])
+if U and U[-1][3] > END: END = U[-1][3]     # END may be the last function's end; the unit ends at the next function start
+if not U or U[0][2] != START or U[-1][3] != END or any(U[k][3] != U[k + 1][2] for k in range(len(U) - 1)):
+    die('0x%X-0x%X is not covered exactly by consecutive C units: %s' % (START, END, ' '.join('%s[0x%X-0x%X]' % (u[1], u[2], u[3]) for u in U)))
+if len(U) < 2: die('only one unit in the range')
+Q = {}
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit(): Q[int(c[2], 16)] = c[8]
+notm = [hex(x) for x in Q if START <= x < END and Q[x] != 'matched']
+if notm: die('functions in the range not matched: ' + ' '.join(notm))
+srcs = ['src/%s.c' % u[1] for u in U]
+for p in srcs:
+    if not os.path.exists(p): die(p + ' missing')
+    if 'build/asm_inc' in open(p).read() or 'INCLUDE_ASM' in open(p).read(): die(p + ' has INCLUDE_ASM pieces (library code inside the unit): not merged by this tool')
+
+# code references into the data region, by function (strings used only inside the range)
+F = sorted(int(f.split('\t')[0], 16) for f in open('build/fp.tsv') if not f.startswith('addr'))
+def fstart(x): return F[bisect.bisect_right(F, x) - 1]
+users = collections.defaultdict(set)
+for l in open('build/dataref.tsv'):
+    d, k, fr, op = l.rstrip('\n').split('\t'); users[int(d, 16)].add(fstart(int(fr, 16)))
+def cstring(x):
+    out = []
+    while B(x) != 0:
+        c = B(x)
+        out.append('\\"' if c == 0x22 else '\\\\' if c == 0x5C else chr(c) if 32 <= c < 127 else '\\n' if c == 10 else '\\t' if c == 9 else '\\%03o' % c)
+        x += 1
+    return '"' + ''.join(out) + '"', x + 1     # literal, end (after the NUL)
+
+heads, bodies, seen = [], [], set()
+for p in srcs:
+    t = open(p).read()
+    m = re.search(r'^(?:/\*[^\n]*\*/\n)?(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
+    if not m: die('no function definition found in ' + p)
+    head, body = t[:m.start()], t[m.start():]
+    for l in head.rstrip('\n').split('\n'):
+        if l.strip() and l not in seen: seen.add(l); heads.append(l)
+    bodies.append(body.strip('\n'))
+text = '\n'.join(bodies)
+lits, strs = {}, []
+if '--no-strings' not in sys.argv:
+    for s in sorted(set(re.findall(r'\bextern\s+(?:const\s+)?char\s+(s_[0-9a-f]{6})\s*\[\s*\]\s*;', '\n'.join(heads)))):
+        x = int(s[2:], 16)
+        if not users[x] or not all(START <= f < END for f in users[x]): continue     # used outside the range: stays extern
+        lit, e = cstring(x); lits[s] = lit; strs.append((x, e))
+strs.sort()
+ranges = []
+if strs:
+    # the pool must be exactly these strings: walking from the first, only zero padding between them
+    pos = strs[0][0]
+    for x, e in strs:
+        if any(B(y) for y in range(pos, x)): die('string pool 0x%X-0x%X has non-zero bytes at 0x%X-0x%X not referenced by the range (another string, a data table?)' % (strs[0][0], strs[-1][1], pos, x))
+        pos = e
+    ranges.append((strs[0][0], (strs[-1][1] + 3) & ~3))
+for u in U: ranges += [(u[4][k], u[4][k + 1]) for k in range(0, len(u[4]), 2)]
+ranges.sort(); mr = []
+for s, e in ranges:
+    if mr and s < mr[-1][1]: die('rodata ranges overlap: 0x%X-0x%X and 0x%X-0x%X' % (mr[-1][0], mr[-1][1], s, e))
+    if mr and s == mr[-1][1]: mr[-1] = (mr[-1][0], e)
+    else: mr.append((s, e))
+for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\s+)?char\s+%s\s*\[\s*\]\s*;' % s, h)]
+for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lit, text)
+name = NAME or U[0][1]
+pre = '#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */\n' if lits else ''
+body = pre + '\n'.join(heads) + '\n\n' + text + '\n'
+
+touched = ['config/cfiles.tsv', 'docs/QUEUE.md'] + srcs + ['src/%s.c' % name]
+backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
+def restore():
+    for p in set(touched):
+        if p in backup: open(p, 'w').write(backup[p])
+        elif os.path.exists(p): os.remove(p)
+    for u in U:
+        o = 'build/src/%s.c.o' % u[1]
+        if os.path.exists(o): os.remove(o)
+    subprocess.run(['make', '-s', 'split'], capture_output=True)
+
+new = '\t'.join([name, '0x%x' % START, '0x%x' % END] + ['0x%x\t0x%x' % r for r in mr])
+keep = {u[0] for u in U}; first = U[0][0]
+rows = [new if i == first else l for i, l in enumerate(rows) if i == first or i not in keep]
+open('config/cfiles.tsv', 'w').write('\n'.join(rows))
+for p in srcs: os.remove(p)
+for u in U:
+    o = 'build/src/%s.c.o' % u[1]
+    if os.path.exists(o): os.remove(o)
+open('src/%s.c' % name, 'w').write(body)
+q = open('docs/QUEUE.md').read()
+for u in U: q = q.replace('src/%s.c' % u[1], 'src/%s.c' % name)
+open('docs/QUEUE.md', 'w').write(q)
+r = subprocess.run(['make', '-s', 'split'], capture_output=True, text=True)
+v = subprocess.run(['make', '-s', 'verify'], capture_output=True, text=True)
+ok = 'MATCH: image is byte-identical' in v.stdout
+info = '%d units -> src/%s.c (0x%X-0x%X), %d string literal(s), ranges %s' % (len(U), name, START, END, len(lits), ' '.join('0x%X-0x%X' % r for r in mr) or 'none')
+if ok: print('MATCH: ' + info); sys.exit(0)
+err = [l for l in (v.stdout + v.stderr).split('\n') if l.strip() and 'MWCIncludes' not in l and 'Usage Warning' not in l][-4:]
+print('DIFFERENT: ' + info + ' | ' + ' / '.join(err))
+if '--keep-on-fail' not in sys.argv: restore(); print('    restored the units')
+sys.exit(1)
