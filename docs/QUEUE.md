@@ -31,7 +31,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 19 | 0x134850 | scene_LeaderSelect | 224 | scene | calls14,rodata2 | 00130800 00134660 001347f0 00134970 slots_releaseAll sys_res | matched | src/scene_attractleadersel.c |
 | 20 | 0x30d750 | scene_GamePlay | 128 | scene | calls5,rodata1 | scene_change scene_setNext scene_setLabel setSceneId gfx_set | matched | src/scene_gameplay.c |
 | 21 | 0x1709d0 | scene_Continue | 192 | scene | calls11,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemoa.c |
-| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemob.c |
+| 22 | 0x170b20 | scene_CntDemoB | 256 | scene | calls10,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_cntdemoa.c |
 | 23 | 0x328e10 | scene_GameOver | 160 | scene | calls8,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_gamdemo.c |
 | 24 | 0x17b040 | scene_Id307_A | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_a.c |
 | 25 | 0x17b290 | scene_Id307_B | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_b.c |
@@ -1241,7 +1241,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1229 | 0x167220 | FUN_00167220 | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
 | 1230 | 0x1677c0 | FUN_001677c0 | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
 | 1231 | 0x169f60 | FUN_00169f60 | 64 | rest | calls1 | 001684e0 | matched | src/fun_00169f60.c |
-| 1232 | 0x170ae0 | FUN_00170ae0 | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/fun_00170ae0.c |
+| 1232 | 0x170ae0 | FUN_00170ae0 | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/scene_cntdemoa.c |
 | 1233 | 0x170c70 | FUN_00170c70 | 64 | rest | calls3 | 00155940 00155dc0 00171790 | matched | src/fun_00170c70.c |
 | 1234 | 0x1726b0 | FUN_001726b0 | 64 | rest | calls1 | 001731c0 | matched | src/fun_001726b0.c |
 | 1235 | 0x175e70 | FUN_00175e70 | 64 | rest | calls1 | 00156380 | matched | src/fun_00175e70.c |
@@ -1365,7 +1365,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1353 | 0x168420 | FUN_00168420 | 80 | rest | calls1 | 00171b30 | matched | src/fun_00168420.c |
 | 1354 | 0x168e10 | FUN_00168e10 | 80 | rest | calls1 | 001684e0 | matched | src/fun_00168e10.c |
 | 1355 | 0x16a000 | FUN_0016a000 | 80 | rest | calls2 | 001672c0 00171ab0 | matched | src/fun_0016a000.c |
-| 1356 | 0x170a90 | FUN_00170a90 | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00170a90.c |
+| 1356 | 0x170a90 | FUN_00170a90 | 80 | rest | calls2 | scene_change side_setReady | matched | src/scene_cntdemoa.c |
 | 1357 | 0x170c20 | FUN_00170c20 | 80 | rest | calls3 | scene_change side_setReady 0031f4c0 | matched | src/fun_00170c20.c |
 | 1358 | 0x171160 | FUN_00171160 | 80 | rest | calls4 | task_initPool 0018f420 0019f300 00322a70 | matched | src/fun_00171160.c |
 | 1359 | 0x1726f0 | FUN_001726f0 | 80 | rest | calls1 | 00172a10 | matched | src/fun_001726f0.c |
