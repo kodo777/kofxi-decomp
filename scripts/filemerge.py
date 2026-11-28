@@ -69,7 +69,9 @@ def statements(head):   # split a unit's header into statements (preprocessor li
     return out
 def ident(stmt):          # declared identifier of a simple extern declaration, else None
     m = re.match(r'\s*extern\s+[^;{]*?\b(\w+)\s*(\(|\[|;)', stmt)
-    return (m.group(1), m.group(2) == '(') if m else (None, None)
+    if m: return (m.group(1), m.group(2) == '(')
+    m = re.match(r'\s*(?!typedef|struct\b|union\b|enum\b|static\b|#)[A-Za-z_][\w \*]*?\b(\w+)\s*\([^{;]*\)\s*;', stmt, re.S)   # prototype without `extern`
+    return (m.group(1), True) if m else (None, None)
 def norm(h): return re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', h, flags=re.S)).strip()   # comparison form: no comments, one space
 def split_decl(stmt):    # `extern T a[], *b, c;` -> one declaration per name (functions and initialisers are left alone)
     m = re.match(r'\s*extern\s+((?:const\s+|volatile\s+|unsigned\s+|signed\s+|struct\s+)*\w+)\s+([^;(){}=]+);\s*(/\*.*\*/)?\s*$', stmt, re.S)
