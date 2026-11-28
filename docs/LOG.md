@@ -886,3 +886,9 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 ## 2026-11-28 readonly_strings is the build default
 - `#pragma readonly_strings on` moved to the top of src/symbols.h; the per-file pragmas of the 8 merged files that own strings are removed, and filemerge.py no longer adds one.
 - Clean rebuild of every unit + make verify: MATCH. (`-str readonly` in CFLAGS stays rejected: it shifts allocation in fun_00159a70.)
+
+## 2026-11-28 T1: one Task (include/task.h)
+- include/task.h: `Task` (0x34 bytes: prio 0x04, fn 0x08, work 0x10, next/prev 0x14/0x18, arg 0x1C, age 0x20, name 0x22) from task_create, the unlink (0x155CA0) and the scheduler (0x155DD0); `Task *task_create(void *fn, char *name, int prio, int size, int arg)`. Included from src/symbols.h.
+- All 70 private task_create declarations and the 41 private return-type views (`{ char pad[0x10]; X *data; }` and similar) are removed; uses go through `->work` (cast where the code dereferences it). `void *fn` because CW rejects `void (*)(void)` for a typed function-pointer parameter; `int arg` because callers pass ints and pointers (pointer callers cast).
+- Pitfall: a declaration-stripping regex that allowed whitespace as the "type" also deleted bare call statements (scene_AttractRanking lost a call; the image shrank 1632 bytes). Redone with a regex that needs a type word. Pointer arithmetic on the old `char *` return (`task_create(..) + 0x10`) has to become `->work`.
+- make verify MATCH (clean rebuild of every unit). 30 units still have `{ char pad[16]; X *p; }` views that may be task parameters (task functions' `t`); left for the Actor/naming passes.

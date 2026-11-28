@@ -11,6 +11,7 @@
 #include "practice.h"
 #include "stage.h"
 #include "sidework.h"
+#include "task.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */

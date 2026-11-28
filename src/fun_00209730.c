@@ -3,7 +3,6 @@
 extern void FUN_00331180(void);
 extern void FUN_00331760(void);
 extern char s_3ef820[];
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* fun_00209730 0x209730, 112 bytes */
 void FUN_00209730(void)

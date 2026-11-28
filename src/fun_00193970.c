@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-typedef struct { char pad[0x10]; char *data; } TaskRec;
-extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern signed char g_9bcf28;
 extern char s_3de8f0[];
 extern void side_flushPending(void);

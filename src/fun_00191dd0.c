@@ -4,7 +4,6 @@
 extern unsigned char g_9bda50;
 extern unsigned int g_411d18;
 extern char s_3de8c0[];
-extern char *task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_00192190(void);
 extern int FUN_00323b40(int a, int b);
 
@@ -84,7 +83,7 @@ void FUN_00191dd0(void *arg)
         break;
     case 0x70:
         if (g_1d4d918 & 0x20000) {
-            char *q = *(char **)(task_create(FUN_00192190, s_3de8c0, 0x39, 3, 0) + 0x10);
+            char *q = task_create(FUN_00192190, s_3de8c0, 0x39, 3, 0)->work;
             q[1] = 0;
             g_1d4d918 |= 0x10;
             FUN_00155ca0(arg, q);

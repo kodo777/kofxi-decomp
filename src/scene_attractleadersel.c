@@ -19,7 +19,6 @@ extern void side_setReady(void);
 extern void FUN_00134660(void);
 extern void FUN_001354a0(void);
 extern void FUN_00134930(int);
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void scene_setLabel(char *);
 extern void scene_AttractDemoFight(int);
 extern int  FUN_001347f0(void);

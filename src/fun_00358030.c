@@ -2,8 +2,6 @@
 extern int g_1d11db8;
 extern void FUN_00358350();
 extern void FUN_003581e0();
-typedef struct TaskR { char pad[0x10]; int *data; } TaskR;
-extern TaskR *task_create(void (*fn)(), char *name, int id, int bufSize, int arg);
 extern void FUN_003582d0();
 void FUN_00358030(int a);
 void FUN_00358140(int a);
@@ -28,7 +26,7 @@ void FUN_00358030(int a)
     }
     FUN_001297c8(buf, "PLUS\\NEW%02X.DAT", i);
     FUN_001a3db0(buf, g_1d11db8);
-    *task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->data = 0;
+    *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
     scene_change((SceneFn)FUN_003581e0, a);
 }
@@ -40,7 +38,7 @@ void FUN_00358140(int a)
     g_1d11db8 = heap_allocFirstFit64(0x140000);
     FUN_001297c8(buf, "PLUS\\NEW%02X.DAT", 16);
     FUN_001a3db0(buf, g_1d11db8);
-    *task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->data = 0;
+    *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
     scene_change((SceneFn)FUN_003582d0, a);
 }

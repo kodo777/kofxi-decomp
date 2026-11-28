@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-typedef struct { char pad[0x10]; char *data; } TaskRec;
-extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00139d50(void);
 extern void FUN_0013a500(void);
 extern int FUN_00323b40(int a, int b);
@@ -18,19 +16,19 @@ extern short g_415968;
 extern short g_41596a;
 extern short g_415970;
 extern short g_415972;
-extern TaskRec *g_415c00;
-extern TaskRec *g_415c04;
-extern TaskRec *g_415c14;
-extern TaskRec *g_415c08[2];
-extern TaskRec *g_415c10[2];
-extern TaskRec *g_415c18[2];
+extern Task *g_415c00;
+extern Task *g_415c04;
+extern Task *g_415c14;
+extern Task *g_415c08[2];
+extern Task *g_415c10[2];
+extern Task *g_415c18[2];
 
 /* FUN_00139620 0x139620, 1840 bytes */
 void FUN_00139620(void)
 {
     int i;
     int n;
-    TaskRec *t;
+    Task *t;
     char *d;
 
     switch (g_4158b0) {
@@ -89,19 +87,19 @@ void FUN_00139620(void)
                     if (g_gameMode == 13)
                         FUN_00350d80();
                     t = task_create(FUN_00139d50, s_3dc650, 10, 12, 0);
-                    d = t->data;
+                    d = t->work;
                     d[0] = 0;
                     d[1] = 0;
                     *(int *)(d + 4) = 0;
                     g_415c10[(unsigned char)d[0]] = t;
                     t = task_create(FUN_00139d50, s_3dc650, 10, 12, 0);
-                    d = t->data;
+                    d = t->work;
                     d[0] = 1;
                     d[1] = 0;
                     *(int *)(d + 4) = 0;
                     g_415c10[(unsigned char)d[0]] = t;
                     t = task_create(FUN_0013a500, s_3dc688, 11, 5, 0);
-                    d = t->data;
+                    d = t->work;
                     d[0] = 0;
                     d[1] = 0;
                     d[2] = 0;
@@ -109,15 +107,15 @@ void FUN_00139620(void)
                     d[4] = 0;
                     g_415c18[(unsigned char)d[0]] = t;
                     t = task_create(FUN_0013a500, s_3dc688, 11, 5, 0);
-                    d = t->data;
+                    d = t->work;
                     d[0] = 1;
                     d[1] = 0;
                     d[2] = 0;
                     d[3] = 0;
                     d[4] = 0;
                     g_415c18[(unsigned char)d[0]] = t;
-                    g_415c00->data[1] = -1;
-                    g_415c04->data[1] = -1;
+                    ((char *)g_415c00->work)[1] = -1;
+                    ((char *)g_415c04->work)[1] = -1;
                     g_4158b0++;
                 }
             }
@@ -136,8 +134,8 @@ void FUN_00139620(void)
             }
         }
         for (i = 0; i < 2; i++) {
-            char *src = g_415c18[i]->data;
-            char *dst = g_415c08[i]->data;
+            char *src = g_415c18[i]->work;
+            char *dst = g_415c08[i]->work;
             dst[1] = src[1];
             switch (src[1]) {
             case 0: dst[1] = 0; break;
@@ -148,7 +146,7 @@ void FUN_00139620(void)
         }
         n = 0;
         for (i = 0; i < 2; i++) {
-            if (g_415c10[i]->data[1] == 50)
+            if (((char *)g_415c10[i]->work)[1] == 50)
                 n++;
         }
         if (n == 2)
@@ -160,9 +158,9 @@ void FUN_00139620(void)
             g_415968 = 0;
             g_4158b0 = 7;
         } else {
-            d = g_415c10[0]->data;
+            d = g_415c10[0]->work;
             d[1] = 64;
-            d = g_415c14->data;
+            d = g_415c14->work;
             d[1] = 64;
             g_4158b0++;
         }
@@ -170,7 +168,7 @@ void FUN_00139620(void)
     case 6:
         n = 0;
         for (i = 0; i < 2; i++) {
-            if (g_415c10[i]->data[1] == 80)
+            if (((char *)g_415c10[i]->work)[1] == 80)
                 n++;
         }
         if (n == 2) {

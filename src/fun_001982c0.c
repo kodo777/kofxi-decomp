@@ -8,14 +8,9 @@ typedef struct {
     char e;
 } TD;
 
-typedef struct {
-    char pad[16];
-    TD  *data;
-} Task;
 
 extern char s_3de920[];
 extern void FUN_0032cdd0(void);
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0019f590(void *p, int v, int n);
 
 /* FUN_001982c0 0x1982C0, 192 bytes */
@@ -27,7 +22,7 @@ void FUN_001982c0(int a0, int *out, int a2)
         *out = -3;
         return;
     }
-    d = t->data;
+    d = t->work;
     d->a = 0;
     d->e = 0;
     FUN_0019f590(d->name, 0, 32);

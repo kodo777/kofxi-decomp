@@ -5,12 +5,7 @@ typedef struct TData {
     int f1c;
 } TData;
 
-typedef struct TObj {
-    char pad[0x10];
-    TData *data;
-} TObj;
 
-extern TObj *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern char s_404648[];
 extern void FUN_00332f20(void);
 extern void FUN_00333180(void);
@@ -79,8 +74,8 @@ void FUN_00332980(void)
             g_1dde818++;
             g_1dde810 = 0;
             for (i = 0; i < 2; i++) {
-                TObj *t = task_create(FUN_00333180, s_404648, 0, 52, 0);
-                t->data->f1c = i;
+                Task *t = task_create(FUN_00333180, s_404648, 0, 52, 0);
+                ((TData *)t->work)->f1c = i;
             }
         }
         g_1dde7d0++;

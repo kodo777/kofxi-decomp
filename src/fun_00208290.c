@@ -1,7 +1,6 @@
 #include "symbols.h"
 #include "menuctx.h"
 
-extern void task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_00207ca0(void);
 extern void FUN_00208100(void);
 extern void FUN_00207750(void);

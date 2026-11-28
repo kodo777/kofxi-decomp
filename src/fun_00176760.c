@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-typedef struct Task Task;
 typedef struct Obj {
     char pad0[0x14];
     Task *link;
@@ -9,11 +8,6 @@ typedef struct Obj {
     char pad1a[0xB8 - 0x1A];
     int flags;
 } Obj;
-
-struct Task {
-    char pad0[0x10];
-    Obj *obj;
-};
 
 extern short *FUN_0017a650(Obj *o);
 extern void FUN_001789e0(Obj *o);
@@ -27,7 +21,7 @@ void FUN_00176760(Task *t)
     Obj *o;
     int f;
 
-    o = t->obj;
+    o = t->work;
     s = FUN_0017a650(o);
 
     if (!(o->flags & 0x40)) {
@@ -50,7 +44,7 @@ void FUN_00176760(Task *t)
         o->flags = f & ~0x80;
     }
     if (*s == 13) {
-        Obj *p = o->link->obj;
+        Obj *p = o->link->work;
         p->flags |= 1;
         ((int *)g_9ba240)[o->slot] = 0;
         FUN_00155ca0(t, p);

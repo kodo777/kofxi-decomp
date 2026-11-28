@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-typedef struct O32aa30 { char pad[0x10]; struct T32aa30 *p; } O32aa30;
 typedef struct T32aa30 {
     short x, y;
     float f4;
@@ -18,7 +17,6 @@ typedef struct T32aa30 {
 } T32aa30;
 
 extern char s_404580[];
-extern O32aa30 *task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_0032a880(void);
 extern void FUN_00321c20(T32aa30 *);
 extern void FUN_0032a010(void *);
@@ -29,13 +27,13 @@ extern void FUN_00152810(void *);
 /* FUN_0032aa30 0x32AA30, 464 bytes */
 int FUN_0032aa30(unsigned short a, unsigned short b, unsigned short mode, short dx, short dy, int srcp)
 {
-    O32aa30 *src = (O32aa30 *)srcp;
-    O32aa30 *o = task_create(FUN_0032a880, s_404580, 0x27, 0x2c8, srcp);
+    Task *src = (Task *)srcp;
+    Task *o = task_create(FUN_0032a880, s_404580, 0x27, 0x2c8, srcp);
     T32aa30 *t;
     T32aa30 *s;
     if (o) {
-    t = o->p;
-    s = src->p;
+    t = o->work;
+    s = src->work;
     FUN_00321c20(t);
     FUN_0032a010((char *)t + 0x124);
     FUN_0032a750(t);

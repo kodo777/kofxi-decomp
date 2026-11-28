@@ -14,18 +14,13 @@ typedef struct TaskData {
     int j;
 } TaskData;
 
-typedef struct TaskObj {
-    char pad[0x10];
-    TaskData *data;
-} TaskObj;
 
-extern TaskObj *task_create(int, char *, int, int, int);
 extern char s_404648[];
 
 /* FUN_00330010 0x330010, 160 bytes */
 void FUN_00330010(int a0, char a1, char a2, short a3, short a4, int a5)
 {
-    TaskData *p = task_create(a0, s_404648, 0, 0x34, 0)->data;
+    TaskData *p = task_create((void *)a0, s_404648, 0, 0x34, 0)->work;
     p->e = a1;
     p->a = a2;
     p->c = a3;

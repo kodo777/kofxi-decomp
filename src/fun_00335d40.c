@@ -17,7 +17,6 @@ extern void FUN_003363a0();
 extern void FUN_00331760();
 extern void FUN_002fec10();
 extern void FUN_002ff1f0();
-extern void task_create(void *, void *, int, int, int);
 
 void FUN_00335d40(int a, int b, unsigned short i)
 {

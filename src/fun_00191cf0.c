@@ -1,9 +1,7 @@
 #include "symbols.h"
 
 typedef struct { char pad[1]; unsigned char state; } St191cf0;
-typedef struct Tk191cf0 { char pad[16]; St191cf0 *st; } Tk191cf0;
 
-extern Tk191cf0 *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00192190(void);
 extern int FUN_00323b40(int, int);
 extern char s_3de8c0[];
@@ -15,9 +13,9 @@ void FUN_00191cf0(void)
 }
 
 /* FUN_00191d00 0x191D00 */
-void FUN_00191d00(Tk191cf0 *t)
+void FUN_00191d00(Task *t)
 {
-    St191cf0 *s = t->st;
+    St191cf0 *s = t->work;
     switch (s->state) {
     case 0:
         FUN_00323890(14, 1, 2);
@@ -28,7 +26,7 @@ void FUN_00191d00(Tk191cf0 *t)
         }
         break;
     case 2:
-        task_create(FUN_00192190, s_3de8c0, 57, 3, 0)->st->state = 0;
+        ((St191cf0 *)task_create(FUN_00192190, s_3de8c0, 57, 3, 0)->work)->state = 0;
         g_1d4d918 |= 8;
         FUN_00155ca0(t);
         break;

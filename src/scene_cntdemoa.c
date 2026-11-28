@@ -22,8 +22,6 @@ extern int           g_9b4828;
 extern void FUN_00170c20(int);
 extern void FUN_00170c70(int);
 extern void FUN_001711b0(void);
-typedef struct Task { int pad[4]; int *p; } Task;
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 void scene_Continue(int p);
 void FUN_00170a90(int a);
 void FUN_00170ae0(int a);
@@ -77,7 +75,7 @@ void scene_CntDemoB(int p)
     v = g_9bdb00;
     side_setReady();
     if ((g_settings.flags & SETF_3) && (v & 3) != 3) {
-        q = task_create(FUN_001711b0, "cntDemoDirector", 9, 4, 0)->p;
+        q = task_create(FUN_001711b0, "cntDemoDirector", 9, 4, 0)->work;
         g_9b4828 = 0;
         *q = -1;
         scene_change(FUN_00170c20, p);

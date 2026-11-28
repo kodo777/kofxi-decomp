@@ -3,11 +3,9 @@
 #include "settings.h"
 
 typedef struct TaskP { char b0; char b1; char pad[0x12]; int w14; } TaskP;
-typedef struct TaskRec { char pad[0x10]; TaskP *p; } TaskRec;
 
 extern unsigned char (*g_3d9870[])(void);
 extern unsigned char (*g_1dfbf20)(void);
-extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00353890(void);
 extern void FUN_00353ec0(int);
 extern char s_405580[];
@@ -35,7 +33,7 @@ void FUN_003532a0(void)
             r = g_1dfbf20();
             g_challenge.b0b = r;
             if (r) {
-                void *q = task_create(FUN_00353890, s_405580, 0, 0x34, 0)->p;
+                void *q = task_create(FUN_00353890, s_405580, 0, 0x34, 0)->work;
                 ((TaskP *)q)->b1 = 0;
                 ((TaskP *)q)->w14 = 0;
                 g_1dfbf28 = 2.0f;

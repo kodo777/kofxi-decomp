@@ -1,16 +1,5 @@
 #include "symbols.h"
 
-typedef struct Task {
-    int a0;
-    int id;
-    int fn;
-    int f0c;
-    void *buf;
-    struct Task *link14;
-    struct Task *link18;
-    int f1c;
-    short f20;
-} Task;
 extern struct Task *g_9affd4[];
 void FUN_00156140(void *p);
 void FUN_00156040(Task *t);
@@ -23,27 +12,27 @@ void FUN_00155ca0(Task *t)
     Task *tail;
     Task **pHead;
     Task **pTail;
-    if (t->f20 != -1) {
-        pHead = &g_9affd0[t->id][0];
-        pTail = &g_9affd4[t->id * 2];
+    if (t->age != -1) {
+        pHead = &g_9affd0[t->prio][0];
+        pTail = &g_9affd4[t->prio * 2];
         head = *pHead;
         tail = *pTail;
-        if (t->buf != 0)
-            FUN_00156140(t->buf);
+        if (t->work != 0)
+            FUN_00156140(t->work);
         if (head == tail) {
             head = 0;
             tail = 0;
         } else if (t == head) {
-            head = t->link14;
-            head->link18 = 0;
+            head = t->next;
+            head->prev = 0;
         } else if (t == tail) {
-            tail = t->link18;
-            tail->link14 = 0;
+            tail = t->prev;
+            tail->next = 0;
         } else {
-            t->link18->link14 = t->link14;
-            t->link14->link18 = t->link18;
+            t->prev->next = t->next;
+            t->next->prev = t->prev;
         }
-        t->f20 = -1;
+        t->age = -1;
         *pHead = head;
         *pTail = tail;
         FUN_00156040(t);

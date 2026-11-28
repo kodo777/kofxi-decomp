@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-typedef struct { char pad[16]; unsigned char *p; } Task30;
 extern int g_9bda38;
 extern int g_9bda40;
 extern unsigned char g_9bda50;
@@ -17,7 +16,6 @@ extern int FUN_003114d0(void);
 extern void FUN_00191dd0(void);
 extern void FUN_00191d00(void);
 extern void FUN_003101b0(int);
-extern Task30 *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* FUN_0030ff20 0x30FF20, 656 bytes */
 void FUN_0030ff20(int arg)
@@ -34,9 +32,9 @@ void FUN_0030ff20(int arg)
         FUN_0014e3f0(0x127, 0);
     }
     if (g_1d4d918 & 0x100) {
-        task_create(FUN_00191dd0, s_403718, 0x39, 3, 0)->p[1] = 0;
+        ((unsigned char *)task_create(FUN_00191dd0, s_403718, 0x39, 3, 0)->work)[1] = 0;
     } else if (g_1d4d918 & 0x10000) {
-        task_create(FUN_00191d00, s_403720, 0x39, 3, 0)->p[1] = 0;
+        ((unsigned char *)task_create(FUN_00191d00, s_403720, 0x39, 3, 0)->work)[1] = 0;
     }
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {

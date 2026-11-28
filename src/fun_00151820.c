@@ -8,7 +8,6 @@ typedef struct Rec {
 } Rec;
 typedef struct P78 { unsigned char f; char pad; short x, y; } P78;
 typedef struct P70 { unsigned char f; char pad; short x, y; } P70;
-typedef struct O151820 { char pad[0x10]; struct T151820 *p; } O151820;
 typedef struct T151820 {
     short x, y;
     float f4;
@@ -34,7 +33,6 @@ typedef struct T151820 {
 } T151820;
 
 extern char s_3dd0b0[];
-extern O151820 *task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_0032a880(void);
 extern void FUN_00321c20(T151820 *);
 extern void FUN_0032a010(void *);
@@ -58,7 +56,7 @@ void FUN_00151820(void *arg)
     for (i = 0; i < n; i++) {
         FUN_00153000(&r, i);
         if (!(r.flags & 2)) {
-            t = task_create(FUN_0032a880, s_3dd0b0, 0x27, 0x2c8, (int)arg)->p;
+            t = task_create(FUN_0032a880, s_3dd0b0, 0x27, 0x2c8, (int)arg)->work;
             t->b79 = r.id;
             FUN_0032a010((char *)t + 0x124);
             FUN_00321c20(t);

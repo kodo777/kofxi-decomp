@@ -9,10 +9,6 @@ typedef struct {
     int d;
 } TaskData;
 
-typedef struct {
-    char      pad[16];
-    TaskData *data;
-} Task;
 
 extern unsigned char g_1dfbf18;
 extern char s_405580[];
@@ -21,7 +17,6 @@ extern void FUN_00331180(void);
 extern void scene_MainMenu_E(void);
 extern void FUN_00301fd0(void);
 extern void FUN_0030d680(int a, TaskData *b);
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* FUN_003540b0 0x3540B0, 176 bytes */
 void FUN_003540b0(void)
@@ -32,7 +27,7 @@ void FUN_003540b0(void)
     FUN_00301fd0();
     g_1dde818 = 0;
     g_1dde820 = 19;
-    d = task_create(FUN_00331180, s_405580, 0, 52, 0)->data;
+    d = task_create(FUN_00331180, s_405580, 0, 52, 0)->work;
     v = g_1ddea78;
     d->a = v;
     d->c = 90;

@@ -15,7 +15,6 @@ extern void gfx_setFadeColors(int, int, int);
 extern void FUN_00130800(void);
 extern void FUN_00131170(void);
 extern void FUN_00130fa0(int);
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void scene_LeaderSelect(int);
 
 void scene_CharaSelect(int p)

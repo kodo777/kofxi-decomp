@@ -13,7 +13,6 @@ extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00301ae0(int, int);
 extern void FUN_00353470(void);
 extern int FUN_0033de90(void);

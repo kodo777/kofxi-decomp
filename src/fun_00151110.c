@@ -3,9 +3,7 @@
 typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsigned char bc, bd, be, bf, b10, b11; } Rec;
 typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
-typedef struct { char pad[16]; char *data; } Task;
 extern char s_3dd0d8[], s_3dd0e8[];
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, Task *c);
 extern void FUN_001516d0(void);
 extern unsigned short FUN_00152f00(void);
 extern void FUN_00152f20(Rec *r, int idx);
@@ -33,14 +31,14 @@ void FUN_00151110(Task *arg)
         if (r.bf & 0x20)
             continue;
         if (r.bf & 1)
-            t = task_create(FUN_001516d0, s_3dd0d8, 0x27, 0xf0, arg);
+            t = task_create(FUN_001516d0, s_3dd0d8, 0x27, 0xf0, (int)arg);
         else
-            t = task_create(FUN_001516d0, s_3dd0e8, 0x27, 0xf0, arg);
+            t = task_create(FUN_001516d0, s_3dd0e8, 0x27, 0xf0, (int)arg);
         if (t) {
             Pt a, b;
             Rec r2;
             Q q;
-            s1 = t->data;
+            s1 = t->work;
             *(unsigned char *)(s1 + 3) = r.id;
             *(short *)s1 = r.v6;
             if (((unsigned char *)g_92f130[*(unsigned char *)(s1 + 3)])[22])

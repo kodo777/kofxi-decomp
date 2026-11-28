@@ -18,7 +18,6 @@ void FUN_00339930(int a);
 void FUN_003059e0(void *a);
 void FUN_00305a00(void);
 void FUN_00330330(void);
-void task_create(void *a, void *b, int c, int d, int e);
 
 /* FUN_003054d0 0x3054D0, 1040 bytes */
 void FUN_003054d0(void)

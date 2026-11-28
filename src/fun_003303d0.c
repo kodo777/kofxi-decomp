@@ -2,7 +2,6 @@
 
 extern char s_404658[];
 extern char s_404648[];
-extern void *task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_00331180(void);
 extern void FUN_0032fe70(void);
 extern void FUN_0032fcd0(void);

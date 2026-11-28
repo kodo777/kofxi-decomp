@@ -1,12 +1,10 @@
 #include "symbols.h"
 #include "../include/scene.h"
 
-typedef struct { char pad[16]; void *data; } Task;
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd; unsigned char pe[5]; unsigned char b13; unsigned char pf[4]; float f18; } TA;
 typedef struct { int i0; short h4, h6; float f8; } TB;
 typedef struct { int i0; short pad[2]; short h8, ha; float fc; } TC;
 
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_001325d0(void);
 extern void FUN_00134000(void);
 extern void FUN_001338a0(void);
@@ -101,7 +99,7 @@ void FUN_00131480(void)
     case 0x10:
         if (g_gameMode == 0xD)
             FUN_00350d80();
-        a = task_create(FUN_001325d0, s_3dc500, 12, 28, 0)->data;
+        a = task_create(FUN_001325d0, s_3dc500, 12, 28, 0)->work;
         a->i0 = 0;
         a->h6 = 0;
         a->h4 = 0;
@@ -115,7 +113,7 @@ void FUN_00131480(void)
             FUN_003541d0(0, a);
         if (g_gameMode == 0xD && FUN_00342e90() && g_sides[0].b0a == 1)
             a->bc = 1;
-        a = task_create(FUN_001325d0, s_3dc508, 12, 28, 0)->data;
+        a = task_create(FUN_001325d0, s_3dc508, 12, 28, 0)->work;
         a->i0 = 1;
         a->h6 = 0;
         a->h4 = 5;
@@ -129,32 +127,32 @@ void FUN_00131480(void)
             FUN_003541d0(1, a);
         if (g_gameMode == 0xD && FUN_00342e90() && g_sides[1].b0a == 1)
             a->bc = 1;
-        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->data;
+        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x6c, 0);
-        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->data;
+        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x6f, 0);
-        b = task_create(FUN_001338a0, s_3dc518, 12, 12, 0)->data;
+        b = task_create(FUN_001338a0, s_3dc518, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x72, 0);
-        b = task_create(FUN_001338a0, s_3dc528, 12, 12, 0)->data;
+        b = task_create(FUN_001338a0, s_3dc528, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x73, 0);
-        c = task_create(FUN_001334a0, s_3dc538, 12, 16, 0)->data;
+        c = task_create(FUN_001334a0, s_3dc538, 12, 16, 0)->work;
         c->i0 = 0;
         c->h8 = 0;
         c->ha = 0;
         c->fc = FUN_00322e60(3, 0);
-        c = task_create(FUN_001334a0, s_3dc540, 12, 16, 0)->data;
+        c = task_create(FUN_001334a0, s_3dc540, 12, 16, 0)->work;
         c->i0 = 1;
         c->h8 = 0;
         c->ha = 0;

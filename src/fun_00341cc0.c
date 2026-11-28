@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "divcheck.h"
 
-typedef struct { char pad[16]; int *data; } Task;
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00342680(void);
 extern void FUN_0033ea40(void);
@@ -86,7 +84,7 @@ void FUN_00341cc0(void)
             g_1ddea60 = 1;
             g_1dde820 = g_1ddea78 + 15;
             {
-                int *t = task_create(FUN_00331180, s_404f08, 0, 0x34, 0)->data;
+                int *t = task_create(FUN_00331180, s_404f08, 0, 0x34, 0)->work;
                 t[2] = g_1ddea78;
                 t[4] = 0x5A;
                 t[3] = 1;

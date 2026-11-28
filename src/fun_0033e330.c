@@ -2,14 +2,12 @@
 
 extern char s_404f08[];
 
-typedef struct { int pad[4]; int *data; } TaskRec;
-extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* FUN_0033e330 0x33E330, 208 bytes */
 void FUN_0033e330(void (*fn)(void), signed char a1, unsigned char a2, short a3, short t0,
                   int t1, int t2, int t3, int s9, int s10)
 {
-    char *p = (char *)task_create(fn, s_404f08, 0, 0x34, 0)->data;
+    char *p = (char *)task_create(fn, s_404f08, 0, 0x34, 0)->work;
     *(int *)(p + 12) = a1;
     *(unsigned char *)(p + 0) = a2;
     *(short *)(p + 2) = a3;

@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern void side_flushPending(void);
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00139620(void);
 extern void FUN_001394b0(int);
 extern void FUN_00130800(void);

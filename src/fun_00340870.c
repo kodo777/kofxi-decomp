@@ -12,7 +12,6 @@ extern void FUN_003424c0(void);
 extern void FUN_00153870(void);
 extern void FUN_0032fdc0(void);
 extern char s_404f08[];
-extern void task_create(void *fn, char *name, int a, int b, int c);
 
 /* FUN_00340870 0x340870, 1440 bytes */
 void FUN_00340870(int arg)

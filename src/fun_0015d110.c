@@ -17,8 +17,6 @@ typedef struct Obj {
     signed char b4a;
 } Obj;
 
-typedef struct Task { char pad[0x10]; Obj *obj; } Task;
-extern Task *task_create(void (*)(), char *, int, int, int);
 
 /* FUN_0015d110 0x15D110, 1088 bytes */
 void FUN_0015d110(float arg, signed char side)
@@ -30,7 +28,7 @@ void FUN_0015d110(float arg, signed char side)
 
     t = task_create(FUN_0015cf70, s_3dd320, 0x39, 0x4c, 0);
     if (t != 0) {
-        o = t->obj;
+        o = t->work;
         o->f44 = arg;
         o->b49 = 800 / (o->b40 = 40);
         o->b4a = -1;

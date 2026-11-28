@@ -7,16 +7,11 @@ typedef struct {
     short c;
 } TaskData;
 
-typedef struct {
-    char      pad[16];
-    TaskData *data;
-} Task;
 
 extern char s_3dd6c8[];
 extern char *g_9bd510;
 extern unsigned int g_9bae00;
 extern void FUN_0019adf0(void);
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* FUN_001765d0 0x1765D0, 192 bytes */
 void FUN_001765d0(void)
@@ -30,7 +25,7 @@ void FUN_001765d0(void)
         g_9bd510 = base + *off;
         g_9bae00 = g_9bae00 & 0x7fffffff;
         t = task_create(FUN_0019adf0, s_3dd6c8, 65, 1596, 0);
-        d = t->data;
+        d = t->work;
         g_9ba344 = t;
         d->a = 16;
         d->b = 380;

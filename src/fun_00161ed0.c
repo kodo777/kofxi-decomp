@@ -11,19 +11,14 @@ typedef struct {
     char  h;
 } TaskData;
 
-typedef struct {
-    char      pad[16];
-    TaskData *data;
-} Task;
 
 extern char s_3dd410[];
 extern void FUN_00162070(void);
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* FUN_00161ed0 0x161ED0, 112 bytes */
 void FUN_00161ed0(int unused, int val)
 {
-    TaskData *d = task_create(FUN_00162070, s_3dd410, 53, 912, unused)->data;
+    TaskData *d = task_create(FUN_00162070, s_3dd410, 53, 912, unused)->work;
     d->a = val;
     d->b = 0;
     d->c = 0;

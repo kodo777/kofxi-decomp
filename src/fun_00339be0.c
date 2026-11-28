@@ -7,7 +7,6 @@ extern void FUN_00339d30(int);
 extern void FUN_003383d0(int);
 extern void FUN_0032fe70(void);
 extern char s_404b90[];
-extern void task_create(void (*)(void), char *, int, int, int);
 #define G_SEL (*(int *)&g_1dde8e8)
 
 /* FUN_00339be0 0x339BE0, 336 bytes */

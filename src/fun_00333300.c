@@ -23,7 +23,6 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_001a2e20(int);
 extern void FUN_001a30f0(int, int);
 extern void FUN_001a3180(void);
-extern int *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern char s_404650[];
 
 /* FUN_00333300 0x333300, 1584 bytes */
@@ -35,7 +34,7 @@ void FUN_00333300(void)
     int t;
     unsigned char *p;
     unsigned short pad;
-    int *r;
+    Task *r;
 
     switch (g_1dde818) {
     case 0:
@@ -88,7 +87,7 @@ void FUN_00333300(void)
             g_1dde810 = 0;
             do {
                 r = task_create(FUN_00333180, s_404650, 0, 52, 0);
-                *(int *)(((char **)r)[4] + 28) = i;
+                *(int *)((char *)r->work + 28) = i;
                 i++;
             } while (i < 2);
         }

@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 extern char g_9ba7a8[];
-extern int  g_9ba378;
-extern int  g_9ba37c;
+extern Task *g_9ba378;
+extern Task *g_9ba37c;
 extern int  g_9ba790;
 extern char g_3dd830[];
 extern int  g_3637a0[];
@@ -15,7 +15,6 @@ extern void FUN_00198380(void);
 extern void FUN_00176ab0(char *);
 extern void FUN_00163d40(char *);
 extern int  FUN_00177750(int, int);
-extern int  task_create(void (*)(void), char *, int, int, int);
 extern void FUN_00177420(void);
 extern void FUN_001779c0(void);
 

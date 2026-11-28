@@ -10,7 +10,6 @@ extern void slots_releaseAll(void);
 extern void FUN_0015dc30(void);
 extern void FUN_0015dba0(int);
 extern void FUN_0019d740(int);
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 void scene_WinQuote_A(int p)
 {

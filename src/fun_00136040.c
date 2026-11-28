@@ -1,6 +1,5 @@
 #include "symbols.h"
 
-typedef struct Tk { char pad[0x10]; void *p; } Tk;
 typedef struct Pa { unsigned char b0; signed char b1; int w4; } Pa;
 typedef struct Pb { unsigned char b0; signed char b1; signed char b2; } Pb;
 typedef struct Pc { unsigned char b0; signed char b1; short pad2; short s4; short s6; int f8; } Pc;
@@ -18,13 +17,13 @@ typedef struct Pe {
     short s90; unsigned char b92;
 } Pe;
 
-extern Tk *g_415c20[2];
-extern Tk *g_415c28[2];
-extern Tk *g_415c00[2];
-extern Tk *g_415c08[2];
-extern Tk *g_415c30[2][3];
-extern Tk *g_415c48;
-extern Tk *g_415c4c;
+extern Task *g_415c20[2];
+extern Task *g_415c28[2];
+extern Task *g_415c00[2];
+extern Task *g_415c08[2];
+extern Task *g_415c30[2][3];
+extern Task *g_415c48;
+extern Task *g_415c4c;
 extern unsigned char g_4158c0;
 extern unsigned char g_4158b8;
 extern unsigned char g_415d28;
@@ -40,7 +39,6 @@ extern char s_3dc668[];
 extern char s_3dc678[];
 extern char s_3dc688[];
 
-extern Tk *task_create(void *fn, char *name, int a, int b, int c);
 extern void FUN_00137260(void);
 extern void FUN_00137710(void);
 extern void FUN_00138c50(void);
@@ -65,7 +63,7 @@ void FUN_00136040(void)
     int D2[2][3] = { {0x45, 0x49, 0x49}, {0x4B, 0x4F, 0x4F} };
     int C[2][3][3] = { { {1, 1, 1}, {0, 2, 0}, {0, 1, 2} },
                        { {4, 4, 4}, {3, 5, 3}, {3, 4, 5} } };
-    Tk *t;
+    Task *t;
     int s, i;
 
     switch (g_4158c0) {
@@ -108,42 +106,42 @@ void FUN_00136040(void)
         if (g_gameMode == 13)
             FUN_00350d80();
         {
-            Tk *t0;
+            Task *t0;
             Pa *pa;
             t0 = task_create(FUN_00137260, s_3dc650, 10, 12, 0);
-            pa = t0->p;
+            pa = t0->work;
             pa->b0 = 0;
             pa->b1 = 0;
             pa->w4 = 0;
             g_415c20[pa->b0] = t0;
             t0 = task_create(FUN_00137260, s_3dc650, 10, 12, 0);
-            pa = t0->p;
+            pa = t0->work;
             pa->b0 = 1;
             pa->b1 = 0;
             pa->w4 = 0;
             g_415c20[pa->b0] = t0;
         }
         {
-            Tk *t0;
+            Task *t0;
             Pb *pb;
             t0 = task_create(FUN_00137710, s_3dc658, 11, 3, 0);
-            pb = t0->p;
+            pb = t0->work;
             pb->b0 = 0;
             pb->b1 = 0;
             pb->b2 = -1;
             g_415c28[pb->b0] = t0;
             t0 = task_create(FUN_00137710, s_3dc668, 11, 3, 0);
-            pb = t0->p;
+            pb = t0->work;
             pb->b0 = 1;
             pb->b1 = 0;
             pb->b2 = -1;
             g_415c28[pb->b0] = t0;
         }
         {
-            Tk *t0;
+            Task *t0;
             Pc *pc;
             t0 = task_create(FUN_00138c50, s_3dc640, 12, 0x90, 0);
-            pc = t0->p;
+            pc = t0->work;
             pc->b0 = 0;
             pc->b1 = -1;
             pc->s4 = 0;
@@ -151,7 +149,7 @@ void FUN_00136040(void)
             pc->f8 = 0x41200000;
             g_415c00[pc->b0] = t0;
             t0 = task_create(FUN_00138c50, s_3dc678, 12, 0x90, 0);
-            pc = t0->p;
+            pc = t0->work;
             pc->b0 = 1;
             pc->b1 = -1;
             pc->s4 = 0;
@@ -164,7 +162,7 @@ void FUN_00136040(void)
                 Pd *p;
                 int r = s * 3 + (g_sides[s].b05 - 1);
                 t = task_create(FUN_001380f0, s_3dc650, 13, 0xB4, 0);
-                p = (Pd *)t->p;
+                p = (Pd *)t->work;
                 p->w0 = s;
                 p->w4 = i;
                 p->w8 = s + 1;
@@ -180,10 +178,10 @@ void FUN_00136040(void)
             }
         }
         {
-            Tk *t0;
+            Task *t0;
             Pe *pe;
             t0 = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
-            pe = t0->p;
+            pe = t0->work;
             pe->b0 = 0;
             pe->b1 = -1;
             pe->s4 = 3;
@@ -193,7 +191,7 @@ void FUN_00136040(void)
             pe->s90 = 0xF8;
             g_415c48 = t0;
             t0 = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
-            pe = t0->p;
+            pe = t0->work;
             pe->b0 = 1;
             pe->b1 = -1;
             pe->s4 = 0x185;
@@ -204,10 +202,10 @@ void FUN_00136040(void)
             g_415c4c = t0;
         }
         {
-            Tk *t0;
+            Task *t0;
             Pc *pc;
             t0 = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
-            pc = t0->p;
+            pc = t0->work;
             pc->b0 = 0;
             pc->b1 = 0;
             pc->s4 = 0xE0;
@@ -215,7 +213,7 @@ void FUN_00136040(void)
             pc->f8 = 0x41700000;
             g_415c08[pc->b0] = t0;
             t0 = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
-            pc = t0->p;
+            pc = t0->work;
             pc->b0 = 1;
             pc->b1 = 0;
             pc->s4 = 0x156;
@@ -239,7 +237,7 @@ void FUN_00136040(void)
         {
         int cnt = 0;
         for (i = 0; i < 2; i++) {
-            if (((Pc *)g_415c20[i]->p)->b1 == 0x30)
+            if (((Pc *)g_415c20[i]->work)->b1 == 0x30)
                 cnt++;
         }
         if (cnt == 2)

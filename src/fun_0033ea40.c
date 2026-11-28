@@ -3,7 +3,6 @@
 extern char s_404f08[];
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
-extern void task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0032fcd0(void);
 extern void FUN_0030d680(void);
 extern void FUN_00341080(void);

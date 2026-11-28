@@ -18,7 +18,6 @@ extern int FUN_00128ef8(void);
 extern void FUN_002041a0(void);
 extern void FUN_00203ea0(int);
 extern void FUN_00205410(void);
-extern int task_create(void *, char *, int, int, int);
 extern char s_404648[];
 extern void FUN_00331760();
 #define S8(x) (*(signed char *)&(x))

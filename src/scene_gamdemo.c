@@ -11,7 +11,6 @@ extern void side_setReady(void);
 extern void FUN_0019d740(int);
 extern void FUN_00328eb0(int);
 extern void FUN_00328f50(void);
-extern void *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
 /* scene_GameOver 0x328E10, 160 bytes */
 void scene_GameOver(int p)

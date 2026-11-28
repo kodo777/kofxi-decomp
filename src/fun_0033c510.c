@@ -33,11 +33,6 @@ typedef struct {
     short h2;
     short h4;
 } T33c;
-typedef struct {
-    char pad[0x10];
-    T33c *p;
-} Tk33c;
-extern Tk33c *task_create(void *fn, char *name, int a, int b, int c);
 
 #define G_SEL (*(int *)&g_1dde8e8)
 #define G_CUR (*(int *)&g_1dde8f0)
@@ -133,7 +128,7 @@ void FUN_0033c510(void)
                     g_practice.o0 = g_1dde880;
                     FUN_00301ae0(0, 3);
                     FUN_003302f0();
-                    t = task_create(FUN_00330970, s_404b90, 0, 0x34, 0)->p;
+                    t = task_create(FUN_00330970, s_404b90, 0, 0x34, 0)->work;
                     t->h2 = 0;
                     t->h4 = -64;
                     t->b1 = 0;

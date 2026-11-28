@@ -4,7 +4,6 @@ extern char s_3dd440[];
 extern char s_3dd448[];
 extern int g_361f20[];
 extern int g_361f30[];
-extern char *task_create(void *fn, char *name, int a, int b, char *parent);
 extern short FUN_001644c0(unsigned a);
 extern short FUN_00164550(unsigned a);
 extern void FUN_001641b0(char *a, char *b, int c);
@@ -27,8 +26,8 @@ char *FUN_001647c0(char *parent, int a1, void *fn1, void *fn2, short x, short y,
     } else {
         side = 0;
     }
-    t1 = task_create(fn1, s_3dd440, g_361f20[side], 0x60c, parent);
-    t2 = task_create(fn2, s_3dd448, g_361f30[side], 0, parent);
+    t1 = (char *)task_create(fn1, s_3dd440, g_361f20[side], 0x60c, (int)parent);
+    t2 = (char *)task_create(fn2, s_3dd448, g_361f30[side], 0, (int)parent);
     if (t1 == 0 || t2 == 0) {
         if (t1 != 0)
             FUN_00155ca0(t1);

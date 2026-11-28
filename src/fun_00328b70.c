@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-typedef struct { char pad[0x10]; short *data; } TaskRec;
-extern TaskRec *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0019adf0(void);
 extern short FUN_0015eaa0(unsigned int side, unsigned char key, unsigned char dir, int flag);
 extern float FUN_003234f0(unsigned short a, unsigned short b);
@@ -22,7 +20,7 @@ int FUN_00328b70(unsigned short *p, Arg *q)
   short *d;
   unsigned short g;
   q->f = q->f & 0xFE7F;
-  d = task_create(FUN_0019adf0, s_4043b0, 59, 1596, 0)->data;
+  d = task_create(FUN_0019adf0, s_4043b0, 59, 1596, 0)->work;
   d[0] = b;
   d[1] = c;
   if (a != 0)

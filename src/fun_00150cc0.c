@@ -2,9 +2,7 @@
 #include "camera.h"
 #include "stage.h"
 
-typedef struct { char pad[16]; int data; } Task;
 extern char s_3dd0b0[], s_3dd0b8[], s_3dd0c0[], s_3dd0d0[];
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_00152cc0(void);
 extern void FUN_00152c60(void);
 extern void FUN_00152e00(void);
@@ -34,7 +32,7 @@ void FUN_00150cc0(void)
         FUN_00151820(t);
         if (g_stageId == 3) {
             t = task_create(FUN_00153ec0, s_3dd0b8, 39, 2008, 0);
-            if (t) FUN_001541c0(t->data);
+            if (t) FUN_001541c0((int)t->work);
         }
         if (g_stageId == 4) {
             task_create(FUN_00153930, s_3dd0c0, 39, 0, 0);

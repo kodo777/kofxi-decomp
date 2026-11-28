@@ -6,12 +6,7 @@ typedef struct {
     int  c;
     char e;
 } TD;
-typedef struct {
-    char pad[16];
-    TD  *data;
-} Task;
 extern void FUN_0032ca40(void);
-extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0019f590(void *p, int v, int n);
 void FUN_00198140(int a0, int *out, int a2);
 void FUN_00198200(int a0, int *out, int a2);
@@ -25,7 +20,7 @@ void FUN_00198140(int a0, int *out, int a2)
         *out = -3;
         return;
     }
-    d = t->data;
+    d = t->work;
     d->a = 0;
     d->e = 0;
     FUN_0019f590(d->name, 0, 32);
@@ -47,7 +42,7 @@ void FUN_00198200(int a0, int *out, int a2)
         *out = -3;
         return;
     }
-    d = t->data;
+    d = t->work;
     d->a = 0;
     d->e = 1;
     FUN_0019f590(d->name, 0, 32);
