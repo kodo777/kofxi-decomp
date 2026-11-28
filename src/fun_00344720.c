@@ -7,7 +7,6 @@
 extern int FUN_0020a360(unsigned short *p);
 extern void FUN_0020db00(int a, int b, unsigned short *c);
 extern void FUN_0020dda0(int a, int b, unsigned short *c);
-extern void FUN_0020dee0(int a, int b, unsigned short *c, int d);
 
 /* FUN_00344720 0x344720, 176 bytes */
 void FUN_00344720(int a, int b, unsigned short *c)

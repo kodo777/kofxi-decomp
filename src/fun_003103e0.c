@@ -6,7 +6,6 @@ extern volatile char g_9b4820;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
 extern int FUN_00353f20(int);
-extern void FUN_003106e0(int);
 
 /* FUN_003103e0 0x3103E0, 304 bytes */
 void FUN_003103e0(int arg)

@@ -5,7 +5,6 @@ extern char g_1d11d50[];
 void FUN_001017f0(void *p, int a);
 void FUN_00101150(int a, int b);
 void FUN_00307390(unsigned a, unsigned b);
-void FUN_00307630(void);
 
 /* FUN_003076d0 0x3076D0, 304 bytes */
 void FUN_003076d0(void)

@@ -6,7 +6,6 @@ extern int g_9bcee4;
 extern int g_9bcee8;
 extern int g_9bceec;
 extern void FUN_0019f300(char *s);
-extern void FUN_00322a70(void);
 
 /* FUN_0018f880 0x18F880, 80 bytes */
 void FUN_0018f880(void)

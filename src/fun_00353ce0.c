@@ -4,13 +4,11 @@
 extern unsigned char g_9e9730;
 extern void FUN_00353c40(int, int);
 extern int FUN_00353c00(void);
-extern void FUN_00301ae0(int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_00357f00(void);
 extern void FUN_003428a0(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void scene_MainMenu_F(void);
-extern void FUN_003066e0(void);
 /* caller-side view: the original call site sign-extends (short), the callee matches as unsigned short */
 void FUN_00357ec0(short a);
 

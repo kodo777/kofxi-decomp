@@ -5,7 +5,6 @@ int FUN_0011c188(int a);
 int FUN_0011c3a8(int a, int b, int c, char *d);
 int FUN_001a4270(int path, int *o1, int *o2, int *o3);
 void pool_freeBlockCoalesce(int p);
-void FUN_0032cc50(int p);
 
 typedef struct S32cdd0 {
     int pad0[1];

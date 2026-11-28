@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-int FUN_002fe770(void);
 void FUN_002fe060(int a, int b);
 void FUN_002fe0d0(int a, void (*b)(void));
 

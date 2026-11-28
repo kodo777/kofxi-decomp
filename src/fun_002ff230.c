@@ -4,8 +4,6 @@ extern unsigned char g_1cb0c20;
 extern void FUN_002fe0d0(int a, void (*cb)(void));
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern void FUN_002099d0(void (*f)(void));
-extern void FUN_002ff250(void);
-extern void FUN_002ff3d0(void);
 
 #define FP(f) ((void (*)(void))(int)(f))
 

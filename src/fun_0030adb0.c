@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void FUN_00309740(float *m, float *v);
 extern void FUN_00103e80(float a, void *d, void *s);
 extern void FUN_00103f78(float a, void *d, void *s);
 extern void FUN_00103d90(float a, void *d, void *s);

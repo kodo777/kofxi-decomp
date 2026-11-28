@@ -2,7 +2,6 @@
 #include "slot.h"
 
 extern unsigned char g_415d18;
-void FUN_001b9280(int a);
 void FUN_0014ca70(int a);
 
 /* fun_0014d180 0x14D180, 112 bytes */

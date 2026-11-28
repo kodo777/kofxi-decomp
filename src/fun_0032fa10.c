@@ -11,9 +11,6 @@ typedef struct S32fa10 {
     char pad20[0x64 - 0x20];
     int f64;
 } S32fa10;
-
-void FUN_0032dc80(int a, int b);
-void FUN_0032dee0(int a, int b, int c, int d);
 void FUN_0032f4b0(S32fa10 *p);
 
 /* fun_0032fa10 0x32FA10, 112 bytes */

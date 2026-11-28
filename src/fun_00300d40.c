@@ -1,10 +1,6 @@
 #include "symbols.h"
 
 extern char s_4031a0[];
-extern void FUN_003008e0(int a, void (*cb)(void));
-extern void FUN_00300960(unsigned short a, void (*cb)(void));
-extern void FUN_002fda70(void);
-extern void FUN_00300de0(void);
 
 /* FUN_00300d40 0x300D40, 160 bytes */
 void FUN_00300d40(void)

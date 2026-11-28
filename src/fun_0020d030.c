@@ -5,7 +5,6 @@ extern char g_1c0a3f0[];
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 void FUN_0020c0f0(void);
-void FUN_0020cde0(int);
 
 /* FUN_0020d030 0x20D030, 256 bytes */
 void FUN_0020d030(int arg)

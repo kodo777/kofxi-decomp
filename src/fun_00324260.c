@@ -19,7 +19,6 @@ DECL(1) DECL(2) DECL(3) DECL(4) DECL(5) DECL(6) DECL(7) DECL(8) DECL(9) DECL(10)
 
 extern short *FUN_00321fe0(int a, int b);
 extern short *FUN_00321f90(int a, int b);
-extern void FUN_00312b40(void *src, int n);
 extern void FUN_00314430(int, float, float, float, float, float, int);
 
 /* FUN_00324260 0x324260, 3024 bytes */

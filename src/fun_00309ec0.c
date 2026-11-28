@@ -21,8 +21,6 @@ typedef struct A {
 
 extern int g_1d320c0;
 extern int FUN_00309a20(void *);
-extern void FUN_00309e80(char *, int);
-extern void FUN_00309dc0(char *, char *, unsigned short *, int);
 
 /* FUN_00309ec0 0x309EC0, 720 bytes */
 void FUN_00309ec0(A *a)

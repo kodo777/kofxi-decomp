@@ -6,13 +6,11 @@ extern unsigned char g_9e9730;
 extern int g_1dde8e0;
 #define G_SEL (*(volatile int *)&g_1dde8e8)
 extern int FUN_001a3420(int, int, int);
-extern void FUN_00301ae0(int, int);
 extern void FUN_00301fd0(void);
 extern void FUN_003059e0(void (*)(void));
 extern signed char FUN_003365e0(int, int, signed char);
 extern int FUN_00336a10(int, signed char);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00307110(void);
 extern void FUN_00333300(void);
 extern void FUN_003542f0(void);
 extern void FUN_003530f0(void);

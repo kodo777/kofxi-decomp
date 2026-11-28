@@ -3,9 +3,7 @@
 extern char s_3ef830[];
 extern char s_1c09c10[];
 extern char s_1c09c00[];
-extern void FUN_0021fb60(char *a, char *b, char *c);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00209b70(void);
 
 typedef struct { unsigned short timer; unsigned short b; } Tmr209b00;
 

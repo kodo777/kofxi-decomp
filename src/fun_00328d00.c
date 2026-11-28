@@ -1,8 +1,5 @@
 #include "symbols.h"
 
-/* FUN_00328d00 0x328D00, 160 bytes */
-extern void FUN_00328da0(int);
-
 void FUN_00328d00(int arg)
 {
     int r = 0;

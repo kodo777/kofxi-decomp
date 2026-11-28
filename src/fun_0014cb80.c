@@ -7,9 +7,6 @@ extern unsigned short g_35e230[];
 extern unsigned short g_35e232[];
 extern unsigned short g_35e234[];
 void FUN_0014c0c0(unsigned char id);
-void FUN_001bb010(int a, int b);
-void FUN_001b4a30(int a, int b);
-void FUN_001bbe20(int a, int b, int c);
 
 /* FUN_0014cb80 0x14CB80, 224 bytes */
 void FUN_0014cb80(unsigned char id)

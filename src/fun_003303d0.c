@@ -3,8 +3,6 @@
 extern char s_404658[];
 extern char s_404648[];
 extern void FUN_00331180(void);
-extern void FUN_0032fe70(void);
-extern void FUN_0032fcd0(void);
 extern void FUN_0014cb80(int id);
 extern void FUN_0030d630();
 extern void FUN_0030d680(int a, void *b);
@@ -16,7 +14,6 @@ extern int FUN_003369a0(unsigned short a, signed char b);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void FUN_0031f300(void);
 extern void FUN_003302f0(void);
 extern void FUN_00331460(signed char p);
 extern void FUN_00330d40(void);

@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 typedef unsigned short u16;
-extern void FUN_0020b020(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 
 /* FUN_0020b8e0 0x20B8E0, 208 bytes */
 void FUN_0020b8e0(int x, int y, u16 *p)

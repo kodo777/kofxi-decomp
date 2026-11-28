@@ -1,21 +1,14 @@
 #include "symbols.h"
 
 extern void FUN_00322030(void);
-extern void FUN_00322b60(void);
 extern void FUN_00197ff0(void);
-extern void FUN_003206c0(void);
-extern int FUN_003206d0(void);
-extern int FUN_00311250(unsigned short idx);
 extern int FUN_00323860(int a, int b);
 extern int FUN_00323b40(int a, int b);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern void side_resetByMode(void);
 extern int FUN_00153830(void);
-extern void cam_resetScroll(void);
-extern int FUN_0032d0a0(void);
 extern int FUN_0018d6c0(void);
 extern int FUN_0018d640(void);
-extern int FUN_00320ef0(unsigned char *p);
 extern int FUN_0014ba80(int a);
 extern void FUN_001284a8(char *, ...);
 extern char s_403e10[];

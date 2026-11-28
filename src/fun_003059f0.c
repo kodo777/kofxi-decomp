@@ -10,9 +10,6 @@ extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern void FUN_00339fb0(void);
 extern void FUN_003059e0(void *);
-extern void FUN_00305a00(void);
-extern void FUN_00306e50(void);
-extern void FUN_00307110(void);
 extern void FUN_00333300(void);
 extern char D_403598[];
 #define G_SEL (*(volatile int *)&g_1dde8e8)

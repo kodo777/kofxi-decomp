@@ -6,7 +6,6 @@ extern char D_3998F0[];
 extern char s_39a13c[];
 extern char s_39a148[];
 extern void FUN_00204480(int a0, int a1, char *a2);
-extern void FUN_002049c0(int a0, int a1, char *s, int a3);
 
 /* FUN_00204be0 0x204BE0, 320 bytes */
 void FUN_00204be0(int x, int y)

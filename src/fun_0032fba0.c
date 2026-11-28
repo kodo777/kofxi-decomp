@@ -1,7 +1,6 @@
 #include "symbols.h"
 extern void slots_resetGlobals(void);
 extern void FUN_00301fd0(void);
-extern void FUN_00301ae0(int, int);
 extern void FUN_003303d0(void);
 
 void scene_MainMenu_D(void)

@@ -3,7 +3,6 @@
 extern int FUN_00345df0();
 extern void FUN_00345d70();
 extern void FUN_00346c60(int);
-extern void FUN_00221660(int);
 extern void FUN_002099d0(void *);
 extern void FUN_00346100();
 

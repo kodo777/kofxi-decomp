@@ -9,9 +9,6 @@ typedef struct S32fa80 {
     int f18;
     int f1c;
 } S32fa80;
-
-void FUN_0032dc80(int a, int b);
-void FUN_0032dee0(int a, int b, int c, int d);
 void FUN_0032f6e0(S32fa80 *p);
 
 /* fun_0032fa80 0x32FA80, 112 bytes */

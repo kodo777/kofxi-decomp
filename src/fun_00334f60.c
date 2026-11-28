@@ -6,7 +6,6 @@ extern void FUN_00331760();
 extern int FUN_00336520(int a, int b);
 extern int FUN_00336af0(unsigned short a, char b);
 extern unsigned char g_3d2288[];
-extern void FUN_0032fcd0(void);
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;

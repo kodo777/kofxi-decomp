@@ -20,15 +20,12 @@ extern void FUN_0019f340(char *);
 extern void FUN_0019f330(int);
 extern void FUN_0019f310(int, int);
 extern void FUN_0012f700(int, int, int);
-extern void FUN_00322b60(void);
 extern int FUN_00323b40(int, int);
 extern int FUN_00323b70(int, int);
-extern void FUN_00323980(int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00350d80(void);
 extern void FUN_003541d0(int, void *);
 extern int FUN_00342e90(void);
-extern float FUN_00322e60(int, int);
 extern int FUN_00132290(int, int, int);
 
 /* FUN_00131480 0x131480, 2032 bytes */

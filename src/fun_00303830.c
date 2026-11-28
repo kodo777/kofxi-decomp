@@ -6,9 +6,6 @@ extern void FUN_0019f290(int a);
 extern void FUN_0019f340(int a);
 extern void FUN_0019f370(int a);
 extern void FUN_00303d60(char *a, int b, int c, int d);
-extern void FUN_00304b30(float *a, int b, int c);
-extern void FUN_00303b20(char *a);
-extern void FUN_00303a30(float *p);
 
 /* FUN_00303830 0x303830, 512 bytes */
 void FUN_00303830(void)

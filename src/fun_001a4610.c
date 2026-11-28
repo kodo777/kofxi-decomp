@@ -7,7 +7,6 @@ extern char *g_9eb7e8;
 extern char *g_9eb7c0;
 extern char *g_9eb7e0;
 extern char *g_9eb7f0;
-extern void FUN_002fd030(void);
 
 /* FUN_001a4610 0x1A4610, 304 bytes */
 void FUN_001a4610(int mode)

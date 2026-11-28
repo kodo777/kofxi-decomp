@@ -17,20 +17,10 @@ extern void FUN_0081c2c0(void);
 extern void FUN_00886cc0(void);
 extern void FUN_0014ac40(void);
 extern void FUN_0014adf0(int, void *);
-extern void FUN_001b85c8(int);
-extern void FUN_001b3670(int);
-extern void FUN_001b3658(void *, int);
 extern void FUN_00119288();
 extern void FUN_001b3fa8(void);
 extern void FUN_001b40f0(void);
 extern void FUN_001010b8(int);
-extern void FUN_001aef20(int, void *, int, void *);
-extern int FUN_001af940(int);
-extern void FUN_001b7f40(int);
-extern int FUN_001b87b8(int, void *, int);
-extern void FUN_001b9d68(int, int, int);
-extern void FUN_001ba638(int, int);
-extern void FUN_001ba088(int, int);
 
 /* FUN_0014c2e0 0x14C2E0, 1024 bytes */
 void FUN_0014c2e0(void)

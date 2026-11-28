@@ -16,8 +16,6 @@ extern int FUN_00127088(Ev *a, Ev *b, int n);
 extern void FUN_00127120(Ev *a, Ev *b, int n);
 extern void FUN_0010f948(char *fmt, ...);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_003125a0(void);
-extern void FUN_003125d0(int a, int b);
 extern int FUN_00343100(void);
 extern char s_403780[];
 

@@ -2,13 +2,6 @@
 
 extern int fptodp(float f);  /* 0x1224C0 */
 extern void FUN_0031f0a0(int d);
-extern void FUN_0020c600(int a);
-extern void FUN_0020c550(void);
-extern void FUN_0020c180(int a);
-extern void FUN_0020c2e0(int a);
-extern void FUN_0020d030(int a);
-extern void FUN_0020d430(void);
-extern void FUN_0020cd00(void);
 extern int g_9eb7e8;
 
 /* FUN_0020ebb0 0x20EBB0, 336 bytes */

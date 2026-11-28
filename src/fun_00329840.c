@@ -3,8 +3,6 @@
 extern signed char g_1dcf2a0;
 extern short g_1dcf2a8;
 extern char s_4044b8[];
-extern void FUN_00329960(int);
-extern void FUN_003298d0(int);
 
 /* FUN_00329840 0x329840, 144 bytes */
 void FUN_00329840(int p)

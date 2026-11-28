@@ -2,12 +2,6 @@
 
 extern void FUN_0011ee38(int a, int b, int *c, int *d, int e);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_002fdff0(int a, void (*cb)(void));
-extern void FUN_002fda10(void);
-extern void FUN_002ff640(void);
-extern void FUN_00300270(void);
-extern void FUN_00300450(void);
-extern void FUN_003005f0(void);
 
 void FUN_003005f0(void)
 {

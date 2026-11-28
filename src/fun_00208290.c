@@ -1,10 +1,5 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_00207ca0(void);
-extern void FUN_00208100(void);
-extern void FUN_00207750(void);
-extern void FUN_002083a0(int);
 extern char s_3ef820[];
 
 /* FUN_00208290 0x208290, 272 bytes */

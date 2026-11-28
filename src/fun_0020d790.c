@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-int FUN_0020d600(int c);
-
 /* FUN_0020d790 0x20D790, 192 bytes */
 void FUN_0020d790(int n, unsigned short *dst, unsigned char *src)
 {

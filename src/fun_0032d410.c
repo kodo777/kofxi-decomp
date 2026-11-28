@@ -6,8 +6,6 @@ extern int g_9e9708[];
 extern int g_9bd430[];
 extern void FUN_00198200(char *a0, int *out, int *a2);
 extern int FUN_0032d2a0(unsigned int id);
-extern int FUN_0032d390(void);
-extern int FUN_0032d3d0(void);
 extern void FUN_0032d010(char *a, int n);
 
 #define ODD(src) \

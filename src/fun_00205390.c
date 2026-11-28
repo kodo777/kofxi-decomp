@@ -2,8 +2,6 @@
 #include "menuctx.h"
 
 extern char *g_9eb7d0;
-extern void FUN_00203a70(unsigned int *out, int a, int b);
-extern int FUN_00205130(int a, int b);
 
 /* FUN_00205390 0x205390, 128 bytes */
 static inline int FUN_00205390_inline(int arg0)

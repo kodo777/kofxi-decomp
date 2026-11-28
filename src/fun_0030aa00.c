@@ -7,10 +7,6 @@ extern char g_1d32000[];
 extern char g_1d32040[];
 extern char g_1d32080[];
 extern int g_1d320c0;
-extern void clearTable_1d34520(void);
-extern void FUN_0030a780(void);
-extern void FUN_0030a7e0(void);
-extern void FUN_0030a910(void);
 extern void FUN_0030a620(int *a, int n, int mask);
 
 /* FUN_0030aa00 0x30AA00, 320 bytes */

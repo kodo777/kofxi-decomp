@@ -3,8 +3,6 @@
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
 extern char D_0105E880[];
-void FUN_0032fcd0(void);
-void FUN_003019d0(int a, void *b);
 void FUN_0030d680(void);
 void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 void FUN_0033e330(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);

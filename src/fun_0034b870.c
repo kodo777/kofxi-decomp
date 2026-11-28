@@ -12,7 +12,6 @@ typedef struct MenuText {
 extern MenuText *g_3d4078;
 extern char s_3d83d0[], s_3d84f0[], s_3d86e0[], s_3d86d0[], s_3d86f0[];
 extern void FUN_0020df80(char *a, char *b);
-extern void FUN_0020dc30(int a0, int a1, int a2, unsigned short *p);
 
 void FUN_0034b870(void)
 {

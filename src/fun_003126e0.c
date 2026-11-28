@@ -6,7 +6,6 @@ extern short g_1dfbe92;
 extern void FUN_00273e90(int *p);
 extern void FUN_00273a80(int a);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00312740(void);
 
 /* FUN_003126e0 0x3126E0, 96 bytes */
 void FUN_003126e0(void)

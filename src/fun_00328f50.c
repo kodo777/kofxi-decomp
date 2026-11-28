@@ -19,7 +19,6 @@ extern int FUN_003036a0(float *);
 extern int FUN_0018f4b0(float *, int);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
 extern void FUN_0014bc30(int);
-extern void FUN_003290f0(void);
 
 /* FUN_00328f50 0x328F50, 416 bytes */
 void FUN_00328f50(int arg)

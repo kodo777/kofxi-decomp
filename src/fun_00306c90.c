@@ -1,11 +1,5 @@
 #include "symbols.h"
-
-extern void FUN_00301ae0(int, int);
 extern void FUN_003059e0(void *a);
-extern void FUN_00305a00(void);
-extern void FUN_00305df0(void);
-extern void FUN_003061f0(void);
-extern void FUN_00306830(void);
 
 /* FUN_00306c90 0x306C90, 192 bytes */
 void FUN_00306c90(void)

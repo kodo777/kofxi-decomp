@@ -1,2 +1,3 @@
 # Functions kept out of include/funcs.h (scripts/funcs.py): NAME  reason
 callQueueA_clear  fun_0015f340.c calls it undeclared (implicit int f()) with one argument; the definition takes none
+FUN_0030afd0  compile error with the shared prototype (scripts/funcs.py batch 0x1A8250-0x330000)

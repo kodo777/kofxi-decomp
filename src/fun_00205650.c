@@ -6,7 +6,6 @@ extern void FUN_00203960(unsigned char *a, unsigned char *b, unsigned char *c, i
 extern void FUN_00203ba0(int a, int b, int c, int d, int e);
 extern unsigned char FUN_00342c10(int a, int b, int c);
 extern unsigned char FUN_00342ca0(int a, int b, int c);
-extern void FUN_00205250(void);
 
 /* FUN_00205650 0x205650, 256 bytes */
 void FUN_00205650(void)

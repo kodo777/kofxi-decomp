@@ -1,10 +1,5 @@
 #include "symbols.h"
 
-void FUN_00311ae0(void);
-void FUN_00311e90(void);
-void FUN_00311eb0(void);
-void FUN_00311c00(int, int, int, int, int);
-
 /* FUN_00311f50 0x311F50, 432 bytes */
 void FUN_00311f50(int a, int b)
 {

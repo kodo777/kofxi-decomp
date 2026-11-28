@@ -2,8 +2,6 @@
 extern void FUN_0011ed18(int a, int b, int *out);
 extern void FUN_002fe060(int a, void (*cb)(void));
 extern void FUN_002fe0d0(int a, void (*cb)(void));
-extern void FUN_002ff050(void);
-extern void FUN_002fec50(void);
 
 /* fun_002feee0 0x2FEEE0, 112 bytes */
 void FUN_002feee0(void)

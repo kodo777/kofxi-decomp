@@ -2,13 +2,9 @@
 
 extern char s_1c09c10[];
 extern char s_1c09c00[];
-extern void FUN_00225ef8(int);
-extern void FUN_0021ec38(int, int, int, int, int);
-extern void FUN_00209870(char *, char *);
 extern void task_setOrCreate(void *, int);
 extern void FUN_00209830(void);
 extern void FUN_002099d0(void *);
-extern void FUN_00209a40(void);
 
 /* FUN_00209950 0x209950, 128 bytes */
 void FUN_00209950(void)

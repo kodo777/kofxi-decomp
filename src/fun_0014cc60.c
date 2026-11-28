@@ -4,8 +4,6 @@ extern int g_8fe4c0;
 extern unsigned char g_415ce8;
 extern unsigned char g_35e058;
 extern unsigned char g_35e068;
-void FUN_001ba088(int a, int b);
-void FUN_001bb010(int a, int b);
 
 /* slots_resetGlobals 0x14CC60, 80 bytes */
 void slots_resetGlobals(void)

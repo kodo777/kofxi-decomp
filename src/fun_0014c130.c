@@ -7,8 +7,6 @@ extern int g_35e080[];
 extern int g_415d90;
 extern unsigned char g_415d98;
 extern unsigned char g_415d88;
-void FUN_001ba088(int a, int b);
-void FUN_001bbb70(int a);
 
 /* FUN_0014c130 0x14C130, 432 bytes */
 void FUN_0014c130(void)

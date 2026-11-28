@@ -2,7 +2,6 @@
 
 extern int math_compareOp(int a, int b, int op);
 extern void FUN_00143850(char *obj, unsigned short a);
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 /* FUN_001449b0 0x1449B0, 512 bytes */
 int FUN_001449b0(unsigned short *p, char *obj)

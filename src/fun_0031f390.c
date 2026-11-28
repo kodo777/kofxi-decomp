@@ -1,8 +1,5 @@
 #include "symbols.h"
-
-void FUN_003059f0(void);
 void FUN_0014c6e0(void);
-void FUN_00303830(void);
 void FUN_0012ee10(void);
 
 void FUN_0031f390(void) {

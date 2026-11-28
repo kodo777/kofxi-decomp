@@ -2,9 +2,7 @@
 
 extern void FUN_0011ee38(int, int, int *, int *, int);
 extern void FUN_001284a8(char *, ...);
-extern void FUN_00300270(void);
 extern void FUN_002099d0(void (*)(void));
-extern void FUN_002fda10(void);
 extern char s_403150[];
 
 /* FUN_003000f0 0x3000F0, 384 bytes */

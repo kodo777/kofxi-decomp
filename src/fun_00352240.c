@@ -6,14 +6,12 @@ extern unsigned char g_1dfbf18;
 extern signed char g_3d9810[][2];
 extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
-extern void FUN_0032fcd0(void);
 extern void FUN_0032ff70(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_00301ae0(int, int);
 extern void FUN_00353470(void);
 extern int FUN_0033de90(void);
 extern void FUN_00331460(unsigned char p);
@@ -21,7 +19,6 @@ extern void FUN_0030d630(void);
 extern void FUN_00352b30(void);
 extern void FUN_00352dc0(void);
 extern void FUN_00352f40(void);
-extern void FUN_0032fe70(void);
 extern void FUN_003303d0(void);
 
 /* FUN_00352240 0x352240, 2288 bytes */

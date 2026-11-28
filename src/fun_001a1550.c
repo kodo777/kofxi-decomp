@@ -1,9 +1,4 @@
 #include "symbols.h"
-extern void FUN_001b8198(void *p);
-extern void FUN_001b8298(void *p);
-extern void FUN_001b3670(int a);
-extern void FUN_001b48c8(int a, int b);
-extern void FUN_001b1d28(void);
 extern void FUN_001a1520(void);
 typedef struct {
     void *vt;
@@ -30,25 +25,11 @@ extern void FUN_0014c2e0(void);
 extern int FUN_001010b8(int);
 extern void FUN_0010cee0(int);
 extern void FUN_00101150(int, int);
-extern void FUN_0031f1f0(void);
 extern void FUN_003431f0(void);
-extern void FUN_00203c50(void);
-extern void FUN_002fd060(void);
-extern void FUN_00311a40(void);
-extern void FUN_0032c790(void);
 extern void FUN_00343980(void);
-extern void FUN_0031f390(void);
 extern int FUN_00101058(void *, int);
-extern void FUN_0031e820(void);
 extern void FUN_001a11f0(short);
-extern void FUN_0030d500(void);
 extern void FUN_001a10a0(short);
-extern void FUN_0031e590(void);
-extern void FUN_0031eeb0(void);
-extern void FUN_0020ebb0(void);
-extern void FUN_00303440(void);
-extern void FUN_00300780(void);
-extern void FUN_003122b0(void);
 
 /* FUN_001a1550 0x1A1550, 176 bytes */
 void FUN_001a1550(void)

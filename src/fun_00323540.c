@@ -7,7 +7,6 @@ typedef struct S3235d { int f0; int f4; int f8; int fC; S3235c *f10; } S3235d;
 
 extern S3235d *FUN_00321f90(int a, int b);
 extern S3235b **FUN_00321fe0(int a, int b);
-extern void FUN_00323780(int a, int b);
 
 /* FUN_00323540 0x323540, 176 bytes */
 int FUN_00323540(int a, int b, int c)

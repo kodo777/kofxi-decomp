@@ -3,7 +3,6 @@
 extern char s_9e94d0[];
 extern char s_9e9530[];
 extern char s_9e94b0[];
-void FUN_0020cc40(void);
 void FUN_0020cb50(int, int, char *);
 
 /* FUN_0020cd00 0x20CD00, 224 bytes */

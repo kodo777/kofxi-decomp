@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void FUN_0020a510(unsigned int mode, int a1, int a2, int *o1, int *o2, int *o3);
 extern void FUN_0020b7d0(int a0, int a1, unsigned short a2, int a3, int a4, unsigned short *p);
 extern void FUN_0020ba90(int a0, int a1, int a2, int a3, unsigned short *p);
 

@@ -3,8 +3,6 @@
 extern int g_39a850[];
 extern int g_39a860[];
 
-int FUN_0020a680(unsigned char arg0);
-
 void FUN_0020a6f0(int x, int y, int w, int h, int c0, int id, int c1, int c2, int dx, int dy, int flag)
 {
   long long *p;

@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern void sceVu0CopyVector(float *v0, float *v1);
-
 /* FUN_0030b980 0x30B980, 208 bytes */
 void FUN_0030b980(void *unused, char *arg)
 {

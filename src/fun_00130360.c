@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern void side_resetByMode(void);
-extern void FUN_003236d0(void);
-extern void FUN_00322b60(void);
 extern int FUN_00323b40(int a, int b);
 extern unsigned char g_4155c0, g_4155c8;
 

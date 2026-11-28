@@ -2,9 +2,6 @@
 extern void *g_1cb0c50;
 extern void *g_1cb0c48;
 extern char s_4030d8[];
-int FUN_002fd760(void);
-int FUN_002fe460(void);
-int FUN_002fe770(void);
 
 /* FUN_002fe460 0x2FE460, 784 bytes */
 int FUN_002fe460(void)

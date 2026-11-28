@@ -1,9 +1,6 @@
 #include "symbols.h"
 #include "menuctx.h"
 
-extern void FUN_00203cb0(void);
-extern void FUN_00203d20(void);
-
 /* FUN_00203da0 0x203DA0, 160 bytes */
 void FUN_00203da0(void)
 {

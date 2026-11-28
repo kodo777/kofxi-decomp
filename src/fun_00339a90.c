@@ -5,7 +5,6 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_003392e0(void);
 extern void FUN_00339d30(int);
 extern void FUN_003383d0(int);
-extern void FUN_0032fe70(void);
 extern char s_404b90[];
 #define G_SEL (*(int *)&g_1dde8e8)
 

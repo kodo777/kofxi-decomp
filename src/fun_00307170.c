@@ -5,10 +5,6 @@ extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_00336a10(int, int);
 extern void FUN_003059e0(void *);
-extern void FUN_003058e0(void);
-extern void FUN_00312140(void);
-extern void FUN_003121b0(void);
-extern void FUN_003122a0(void);
 extern char FUN_00306c90[];
 
 /* FUN_00307170 0x307170, 480 bytes */

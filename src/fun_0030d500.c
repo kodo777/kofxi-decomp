@@ -5,11 +5,7 @@ extern unsigned char g_1d21e38;
 extern int g_1d21e08, g_1d21e28, g_1d31e60, g_1d31e68;
 extern char g_1d347a0[];
 #define g_9bd9c0_f (*(float *)&g_9bd9c0)
-void FUN_0030d4a0(void *a);
 void FUN_0030b230(void *a);
-void FUN_0030bf00(void *a);
-void FUN_0030b260(void);
-void FUN_003098c0(void);
 void FUN_0030aa00(void *a);
 void FUN_0031f0a0(float f);
 

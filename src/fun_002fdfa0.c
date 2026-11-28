@@ -2,7 +2,6 @@
 
 extern void (*g_1dfbe80)(void);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_002fda90(void);
 
 /* FUN_002fdfa0 0x2FDFA0, 80 bytes */
 void FUN_002fdfa0(void (*fn)(void))

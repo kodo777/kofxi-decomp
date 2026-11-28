@@ -1,10 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_00322030(void);
-extern void FUN_00322b60(void);
 extern void FUN_00197ff0(void);
-extern void FUN_003206c0(void);
-extern int FUN_00311250(unsigned short idx);
 extern void side_resetByMode(void);
 extern void FUN_00153830(void);
 extern void FUN_0014b510(int);

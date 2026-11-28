@@ -4,7 +4,6 @@ typedef struct { char pad[0xc]; unsigned short flags; } S323980b;
 typedef struct { char pad[0x10]; S323980b *p; } S323980a;
 typedef struct { S323980a *a; char b; } S323980;
 extern S323980 *FUN_00321f90(void);
-extern void FUN_00323780(int a, int b);
 
 /* FUN_00323980 0x323980, 96 bytes */
 void FUN_00323980(int a0, int a1)

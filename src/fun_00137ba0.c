@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern void FUN_00323980(int a, int b);
-
 #define BODY(A, B)                       \
     if (*(unsigned char *)p == 0) {                   \
         FUN_00323980(5, 0);              \

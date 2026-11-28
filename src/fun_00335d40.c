@@ -5,7 +5,6 @@ extern E12 g_3d2290[];
 extern char s_404648[];
 extern signed char g_9cb288;
 extern void FUN_00302ae0(void *, int, int);
-extern void FUN_0032fcd0(void);
 extern void FUN_0032ff70(void *, int, int, int, int, int);
 extern void FUN_00330010(void *, int, int, int, int, int);
 extern short FUN_001a3420(int, int, int);

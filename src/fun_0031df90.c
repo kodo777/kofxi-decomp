@@ -4,9 +4,7 @@
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
-typedef struct { int id; float v; char pad[0x108]; unsigned a; void (*fn)(void); } Ent118;
-
-extern void FUN_0031e0f0(void); /* 0x31E0F0 */
+typedef struct { int id; float v; char pad[0x108]; unsigned a; void (*fn)(void); } Ent118; /* 0x31E0F0 */
 
 /* FUN_0031df90 0x31DF90, 352 bytes */
 void FUN_0031df90(int id, float f0, float f1)

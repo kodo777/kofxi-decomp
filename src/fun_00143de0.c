@@ -3,7 +3,6 @@
 typedef struct { int pad[4]; short *p; } Inner;
 extern Inner *FUN_00189f60(int);
 extern void FUN_00143850(char *obj, unsigned short a);
-extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 /* FUN_00143de0 0x143DE0, 496 bytes */
 int FUN_00143de0(unsigned short *p, char *obj)

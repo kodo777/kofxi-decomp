@@ -2,8 +2,6 @@
 
 typedef struct { unsigned short a[5]; unsigned short flags; } Ent12b;
 
-extern void FUN_0020a6f0(int, int, int, int, int, int, int, int, int, int, int);
-
 static inline void draw1(int x, int y, unsigned short w, unsigned short h, int p2, Ent12b *e, int p3)
 {
     FUN_0020a6f0(x, y, w, h, p2, e->a[0], e->a[1], e->a[2], w, h, p3);

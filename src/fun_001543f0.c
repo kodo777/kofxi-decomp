@@ -3,11 +3,8 @@
 extern int g_92ef58;
 extern char s_3dd118[];
 extern char s_3dd150[];
-extern void FUN_00322a70(void);
 extern void FUN_0018f2b0(int);
 extern void FUN_0019f300(char *s);
-extern void FUN_00309730(void);
-extern void FUN_00322180(void);
 extern void FUN_003225e0();
 
 /* FUN_001543f0 0x1543F0, 656 bytes */

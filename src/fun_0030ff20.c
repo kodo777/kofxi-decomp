@@ -13,7 +13,6 @@ extern void FUN_0014e3f0(int, int);
 extern int FUN_003114d0(void);
 extern void FUN_00191dd0(void);
 extern void FUN_00191d00(void);
-extern void FUN_003101b0(int);
 
 /* FUN_0030ff20 0x30FF20, 656 bytes */
 void FUN_0030ff20(int arg)

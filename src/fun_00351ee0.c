@@ -2,7 +2,6 @@
 
 extern int g_3d40a0;
 extern int g_3d41e0;
-extern void FUN_00224c60(int a, int b, int c);
 extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_00351f20(void);
 

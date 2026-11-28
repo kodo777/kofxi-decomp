@@ -12,8 +12,6 @@ typedef struct S32A {
     unsigned char f13;
 } S32A;
 
-extern void FUN_0032a250(void *p);
-
 /* FUN_0032a110 0x32A110, 320 bytes */
 int FUN_0032a110(char *a0)
 {

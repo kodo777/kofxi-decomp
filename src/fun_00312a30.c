@@ -5,8 +5,6 @@ typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
 typedef struct { int w[0x44]; unsigned int a; void (*fn)(void); } Blk28;
-void FUN_00312cb0(void);
-void FUN_00313590(void);
 
 /* FUN_00312a30 0x312A30, 272 bytes */
 void FUN_00312a30(float f, int a0, int a1, int a2, int a3, int t0, int t1, int t2, int t3, int s0, int s1, int s2, int s3)

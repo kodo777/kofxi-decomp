@@ -5,11 +5,7 @@ extern int g_9e9590;
 extern char g_1ddfe80[];
 extern char g_1de00e0[];
 extern char g_1defdc0[];
-extern void FUN_00225ef8(int a);
 extern void FUN_00220150();
-extern void FUN_00224798(void);
-extern void FUN_0020ed00(int a, int b);
-extern void FUN_002eb928(int a, int b, void *c, long d);
 
 /* FUN_003431f0 0x3431F0, 320 bytes */
 void FUN_003431f0(void)

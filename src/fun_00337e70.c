@@ -17,14 +17,12 @@ typedef struct {
 
 
 extern char s_404b90[];
-extern void FUN_00301ae0(int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_003302f0(void);
 extern void FUN_00330330(void);
 extern void FUN_00330970(void);
 extern void FUN_00338b80(void);
 extern void FUN_003383d0(void);
-extern void FUN_0032fe70(void);
 extern void FUN_00333300(void);
 extern void FUN_0033c9c0(void);
 extern void FUN_0033c510(void);

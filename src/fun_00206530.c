@@ -3,7 +3,6 @@
 
 extern void FUN_00204480(int a0, int a1, char *a2);
 extern void FUN_00204f50(int a0);
-extern void FUN_00204fa0(int a0);
 extern unsigned int g_399820[];
 extern unsigned int g_399860[];
 extern char s_399efc[];

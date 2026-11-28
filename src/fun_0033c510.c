@@ -12,7 +12,6 @@ extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
-extern void FUN_00301ae0(int, int);
 extern void FUN_003302f0(void);
 extern void FUN_00330330(void);
 extern void FUN_0033b4e0(void);
@@ -24,7 +23,6 @@ extern void FUN_003059e0(void *);
 extern void FUN_0033c9c0(void);
 extern void FUN_00330970(void);
 extern void FUN_00337e70(void);
-extern void FUN_00307110(void);
 
 typedef struct {
     char pad0;

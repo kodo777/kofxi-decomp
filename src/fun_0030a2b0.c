@@ -2,7 +2,6 @@
 
 extern int g_1d320c0;
 int FUN_00309a20(void *);
-void FUN_00309e20(char *, char *, unsigned short *, int);
 
 typedef struct Inner {
     char pad0[0x24];

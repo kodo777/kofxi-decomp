@@ -1,5 +1,4 @@
 #include "symbols.h"
-void scene_MainMenu_C(void);
 void FUN_00305940(void);
 void FUN_003505c0(void);
 

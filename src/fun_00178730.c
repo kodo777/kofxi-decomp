@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 typedef struct { float f[10]; } V10;
-void FUN_0031a9d0(int a, int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, int l, float x, float y, float z);
 void FUN_0031d590(unsigned int a, unsigned int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, float x, float y, float z);
 
 /* FUN_00178730 0x178730, 400 bytes */

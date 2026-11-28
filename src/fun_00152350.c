@@ -2,7 +2,6 @@
 
 extern void FUN_00153150(void *out, unsigned short a);
 extern void FUN_001531f0(void *out, short a);
-extern void FUN_00304290(float a, float b, int color, int c, float *pts, int n);
 extern void FUN_00150e70(void *p, float a, float b, float c, float d, float e, float f);
 extern void FUN_00150ee0(void *p, int a, int b, int c, int d, unsigned int e);
 extern void FUN_00160790(void *p);

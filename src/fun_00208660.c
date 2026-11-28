@@ -1,14 +1,5 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_002041a0(void);
-extern void FUN_00203940(int a, int b, int c);
-extern void FUN_00203ea0(int a);
-extern void FUN_002066a0(void);
-extern void FUN_00207c70(void);
-extern void FUN_00206530(void);
-extern void FUN_002064e0(void);
-extern void FUN_00208770(void);
 extern unsigned char D_3998A0[];
 extern char s_3ef820[];
 

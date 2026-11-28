@@ -5,7 +5,6 @@ extern char s_403ef0[];
 extern void FUN_00327f10(void);
 extern float FUN_003234f0(int a, int b);
 extern void FUN_00323ad0(int a, int b, void *p, int c);
-extern void FUN_003235f0(int a, int b, void *t, int c);
 
 /* FUN_003239e0 0x3239E0, 240 bytes */
 void FUN_003239e0(int a0, int a1, int a2, int a3, int a4, int a5)

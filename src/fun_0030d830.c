@@ -3,10 +3,6 @@
 extern char s_403618[];
 extern int g_9bda48;
 extern int g_9bda10;
-extern int FUN_0030d7d0(void);
-extern void FUN_003208d0(void);
-extern int FUN_00320900(void);
-extern int FUN_00320d60(void);
 extern void FUN_00351940(int a);
 extern void FUN_0019b8c0(int a, int b, double c, int d, char *e);
 

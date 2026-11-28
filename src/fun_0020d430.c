@@ -3,8 +3,6 @@
 extern char g_1c0a3f0[];
 extern void FUN_00101150(int, int);
 extern void FUN_001017f0();
-extern void FUN_0020d320(int, int, int);
-extern void FUN_0020d380(void);
 
 /* FUN_0020d430 0x20D430, 400 bytes */
 void FUN_0020d430(void)

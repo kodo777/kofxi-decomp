@@ -2,26 +2,12 @@
 #include "menuctx.h"
 
 extern unsigned short g_9bea26;
-extern void FUN_002094c0(void);
-extern void FUN_00208770(void);
 extern unsigned short g_9bf242[];
 extern unsigned int g_9eb7c8;
 extern unsigned char D_3998A0[];
-
-extern void FUN_002054b0(void);
-extern void FUN_00205410(void);
 extern void FUN_00203e40(int);
-extern void FUN_002041d0(int);
 extern void FUN_00205c80(int, int, int, int);
 extern void FUN_00205d60(int, int);
-extern void FUN_00208190(void);
-extern void FUN_002081d0(void);
-extern void FUN_00208150(void);
-extern void FUN_00205750(int);
-extern void FUN_002052e0(void);
-extern void FUN_00205800(int, int);
-extern void FUN_00205250(void);
-extern void FUN_00205ea0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern unsigned char FUN_00208c60(int, int,unsigned short, int *);
 extern unsigned char FUN_00208bd0(unsigned char,unsigned char, unsigned short, int *);

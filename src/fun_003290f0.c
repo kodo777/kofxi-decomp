@@ -2,7 +2,6 @@
 
 extern int g_1dcf058;
 extern unsigned char g_1dcf060;
-extern void FUN_00322b60(void);
 extern int FUN_00323b40(int a, int b);
 
 /* FUN_003290f0 0x3290F0, 176 bytes */

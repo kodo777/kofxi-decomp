@@ -2,8 +2,6 @@
 
 extern int g_3d40a0;
 extern int g_3d41e0;
-extern int FUN_002245e8(int a);
-extern void FUN_00224c60(int a, int b, int c);
 extern void FUN_00345d70(void (*fn)(void), int a, int b, int c);
 extern void FUN_00346c60(int a);
 extern void FUN_002099d0(SceneFn fn);

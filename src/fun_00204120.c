@@ -1,7 +1,5 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_00204050(void);
 extern void FUN_0015ef80(char *p, int v);
 extern void FUN_001614a0(char *p, char *q, int v);
 

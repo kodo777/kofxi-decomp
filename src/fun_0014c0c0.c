@@ -6,7 +6,6 @@ extern unsigned char g_9cb269;
 extern unsigned char g_9cb26a;
 extern int g_35e0b0[];
 extern int g_415d90;
-void FUN_001ba088(int a, int b);
 
 /* FUN_0014c0c0 0x14C0C0, 112 bytes */
 void FUN_0014c0c0(unsigned char a)

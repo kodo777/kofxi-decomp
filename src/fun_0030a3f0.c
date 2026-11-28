@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern int g_1d320c0;
-void FUN_00309e20(char *, char *, unsigned short *, int);
 
 typedef struct Inner {
     char pad0[0x24];

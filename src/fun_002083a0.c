@@ -4,10 +4,8 @@
 extern char g_9bea26[];
 extern int FUN_00342b80(int a, int b, int c);
 extern int FUN_00342af0(int a, int b, int c);
-extern int FUN_00205960(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_00208660(void);
-extern void FUN_002097a0(void);
 
 /* FUN_002083a0 0x2083A0, 704 bytes */
 void FUN_002083a0(int unused)

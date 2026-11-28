@@ -1,7 +1,5 @@
 #include "symbols.h"
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_002fda10(void);
-extern void FUN_002fde60(void);
 extern void (*g_1dfbe80)(void);
 extern void (*g_1dfbe84)(void);
 extern unsigned short g_1dfbe92;

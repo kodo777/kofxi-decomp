@@ -3,7 +3,6 @@
 extern char g_1d347a0[];
 extern char g_nodes307c60[];
 extern char g_nodes2_307c60[];
-extern int FUN_00308670(char *self, char *key);
 
 /* fun_003086d0 0x3086D0, 96 bytes */
 void FUN_003086d0(void)

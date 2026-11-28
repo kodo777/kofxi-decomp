@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "menuctx.h"
 
-void FUN_002062f0(int a);
-
 void FUN_00206490(void)
 {
     if (g_1dde820 == 6) {

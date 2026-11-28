@@ -10,7 +10,6 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void scene_setLabel(char *);
 extern void gfx_setFadeColors(int, int, int);
-extern void scene_TitleToDemo(int);
 
 void scene_AttractRanking(int p)
 {

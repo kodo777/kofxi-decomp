@@ -9,9 +9,7 @@ extern void side_clearStats(void);
 extern void FUN_001a0b80(int);
 extern void FUN_00305940(void);
 extern void FUN_00339fd0(void);
-extern void FUN_00306fe0(void);
 extern void gfx_setFadeColors(int, int, int);
-extern int  FUN_002fd280(void);
 extern void FUN_002ff690(void);
 extern void scene_MainMenu_E();
 

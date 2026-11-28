@@ -8,16 +8,7 @@ extern unsigned char D_3998A0[];
 extern int FUN_00342b80(int a, int b, int c);
 extern int FUN_00342af0(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_002041a0(void);
-extern void FUN_002041d0(int a);
-extern void FUN_00203ea0(int a);
-extern void FUN_00205210(void);
-extern int FUN_00205860(int a, int b);
-extern void FUN_002057c0(void);
-extern void FUN_002062f0(int a);
 extern void FUN_00208290(void);
-extern void FUN_00208cf0(void);
-extern void FUN_002097a0(void);
 
 /* FUN_00208770 0x208770, 1120 bytes */
 void FUN_00208770(void)

@@ -1,20 +1,12 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_002054b0(void);
-extern void FUN_00205250(void);
-extern void FUN_00205510(void);
-extern void FUN_00205650(void);
-extern void FUN_00205800(int a, int b);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_002041d0(int);
 extern int FUN_00156380(int);
 extern unsigned char FUN_00342af0(int a, int b, int c);
 extern unsigned char FUN_00342b80(int a, int b, int c);
 
 extern unsigned short g_9bea26;
 extern unsigned short g_9bf242;
-extern void FUN_00208cf0(void);
 #define PAD0 (*(unsigned short *)((char *)&g_9bea20 + g_9e9480 * 12))
 #define PAD2 (*(unsigned short *)((char *)&g_9bea22 + g_9e9480 * 12))
 #define PAD6 (*(unsigned short *)((char *)&g_9bea26 + g_9e9480 * 12))

@@ -1,7 +1,5 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_0032fcd0(void);
 extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003347c0();
@@ -13,9 +11,6 @@ extern void FUN_00336ca0(void);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
 extern void FUN_001a4610(int);
-extern void FUN_002041a0(void);
-extern void FUN_00203ea0(int);
-extern void FUN_00205410(void);
 extern char s_404648[];
 extern void FUN_00331760();
 #define S8(x) (*(signed char *)&(x))

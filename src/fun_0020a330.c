@@ -1,7 +1,4 @@
 #include "symbols.h"
-
-void FUN_0021eda0(void);
-void FUN_00225ef8(int a);
 void FUN_002099d0(SceneFn fn);
 
 /* FUN_0020a330 0x20A330, 48 bytes */

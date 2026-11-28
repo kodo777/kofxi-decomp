@@ -1,6 +1,5 @@
 #include "symbols.h"
 float FUN_003128d0(int a);
-float FUN_00312900(int a);
 
 /* FUN_003128d0 0x3128D0, 48 bytes */
 float FUN_003128d0(int a)

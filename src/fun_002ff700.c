@@ -2,10 +2,7 @@
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_002fd4a0(void);
 extern void FUN_002fe0d0(int a, void (*cb)(void));
-extern void FUN_002ffab0(void);
-extern void FUN_002ff960(void);
 extern unsigned char g_1cb0c20;
 extern unsigned char g_1cb0c28;
 

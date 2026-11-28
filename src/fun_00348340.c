@@ -2,7 +2,6 @@
 
 extern char *g_3d4060;
 void FUN_003473d0(void);
-void FUN_0020d910(unsigned short *dst, unsigned short *src);
 
 /* fun_00348340 0x348340, 112 bytes */
 void FUN_00348340(void)

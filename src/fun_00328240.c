@@ -9,7 +9,6 @@ typedef struct S328240 {
 } S328240;
 
 extern S328240_e **FUN_00321f90(int a, int b);
-extern void FUN_00323780(int a, int b);
 
 /* fun_00328240 0x328240, 112 bytes */
 int FUN_00328240(void *arg)

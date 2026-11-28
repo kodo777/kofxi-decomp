@@ -5,8 +5,6 @@ typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
 typedef struct { int id; char buf[0x10C]; int a; void (*fn)(void *); } Ent312;
-
-extern void FUN_00314180(void *p);
 extern void *FUN_00127120(void *dst, void *src, int n);
 
 /* FUN_00312b40 0x312b40, 224 bytes */

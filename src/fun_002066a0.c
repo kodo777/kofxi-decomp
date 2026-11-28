@@ -1,11 +1,7 @@
 #include "symbols.h"
 #include "menuctx.h"
-
-extern void FUN_00204440(void);
 extern void FUN_00204480(int a0, int a1, char *a2);
 extern void FUN_00204b00(int a0, int a1, int a2, char *a3);
-extern void FUN_00204b10(int a0, int a1, int a2);
-extern void FUN_00204be0(int a0, int a1);
 
 #define B(o) (*((unsigned char *)g_menuCtx + (o)))
 

@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 typedef struct { int col; float x; float y; float z; int s; char pad[0xfc]; int t; void (*fn)(void); } Ent118;
-extern void FUN_003145a0(void);
 
 /* FUN_00314430 0x314430, 368 bytes */
 void FUN_00314430(float a, float x, float y, float b, float z, int col, short s)

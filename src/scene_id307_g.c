@@ -4,7 +4,6 @@ extern void slots_releaseAll(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void result_createTask(int, int);
-extern void FUN_003294c0(int);
 
 /* scene_Id307_G 0x329420, 160 bytes */
 void scene_Id307_G(int p)

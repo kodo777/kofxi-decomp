@@ -11,8 +11,6 @@ extern void FUN_002ff690(void);
 extern void FUN_00350740(int p);
 extern void FUN_0034d4d0(int p);
 extern void FUN_00358030(int p);
-extern void scene_GameOver(int p);
-extern void scene_Id307_E(int p);
 extern void scene_Id307_G(int p);
 extern void scene_Id307_F(int p);
 extern void FUN_00342680(int p);

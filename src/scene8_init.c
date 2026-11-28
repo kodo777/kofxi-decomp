@@ -4,8 +4,6 @@ extern void slots_releaseAll(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void result_createTask(int, int);
-extern void FUN_00329760(int);
-extern void FUN_003297d0(int);
 
 void scene_TitleToDemo(int p)
 {

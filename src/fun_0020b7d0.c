@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern void FUN_0020a6f0(int, int, int, int, int, int, int, int, int, int, int);
-
 typedef struct {
     unsigned short f0, f1, f2, w, h, f5;
 } Slice;

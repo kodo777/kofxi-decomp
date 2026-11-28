@@ -9,7 +9,6 @@ extern char *g_9eb7c8;
 extern unsigned char D_3998A0[];
 extern unsigned char D_9BF240[];
 extern void FUN_0018ec60(int a, int b);
-extern void FUN_00203da0(void);
 extern void FUN_00203e40(unsigned short a);
 extern void FUN_00127120(void *d, void *s, int n);
 
