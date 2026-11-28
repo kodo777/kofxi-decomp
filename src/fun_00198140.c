@@ -1,4 +1,3 @@
-#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */
 #include "symbols.h"
 typedef struct {
     int  a;

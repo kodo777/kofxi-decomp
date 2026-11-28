@@ -1,6 +1,9 @@
 /* Declarations shared by the decompiled sources. Names come from config/symbol_addrs.txt (== calib/symbols.tsv for the ones we named). */
 #ifndef SYMBOLS_H
 #define SYMBOLS_H
+/* Project-wide original setting: string literals in .rodata (one section per string, deduplicated per file, in order of
+   first use). Set here, not with -str readonly on the command line, which shifts register allocation (docs/BUILD-DESIGN.md). */
+#pragma readonly_strings on
 #include "gamemode.h"
 #include "settings.h"
 #include "scene.h"

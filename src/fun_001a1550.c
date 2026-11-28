@@ -1,4 +1,3 @@
-#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */
 #include "symbols.h"
 extern void FUN_001b8198(void *p);
 extern void FUN_001b8298(void *p);

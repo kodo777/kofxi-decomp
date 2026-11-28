@@ -882,3 +882,7 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - readonly_strings as the build default:
   - `-str readonly` on the command line: the full rebuild is DIFFERENT in one unit (fun_00159a70, register allocation, 12 bytes). The no-op `-str reuse` gives the same difference, so the cause is the extra argument (command-line sensitivity, like the environment pad in gap.sh), not read-only strings.
   - `#pragma readonly_strings on` at the top of src/symbols.h: the full clean rebuild of all units is MATCH. Today only the merged files contain real string literals (the other quoted text in src/ is inline asm), so nothing else is affected. Not adopted yet; the per-file pragma in the merged files stays.
+
+## 2026-11-28 readonly_strings is the build default
+- `#pragma readonly_strings on` moved to the top of src/symbols.h; the per-file pragmas of the 8 merged files that own strings are removed, and filemerge.py no longer adds one.
+- Clean rebuild of every unit + make verify: MATCH. (`-str readonly` in CFLAGS stays rejected: it shifts allocation in fun_00159a70.)

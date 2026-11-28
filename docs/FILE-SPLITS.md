@@ -29,7 +29,7 @@ merged where the evidence forces it.
     had read-only strings.
   - **With the pragma:** the strings go to `.rodata`, still one section per string, deduplicated inside the file, in order
     of first use, 8-aligned, or 16-aligned when longer than 16 bytes. That reproduces the original pools exactly.
-  - **Scope:** merged files that turn strings into literals start with the pragma. Every other unit keeps `extern char s_xxxxxx[]`.
+  - **Scope:** the pragma is the build default (top of `src/symbols.h`, 2026-11-28). Merged files that own their strings use literals; every other unit keeps `extern char s_xxxxxx[]`.
 - **objdiff:** `fn.py check UNIT` reports a merged unit below 100% only from symbol names (an anonymous string label such as
   `@6` against the target's `s_3dc5a8`) and from function offsets inside the merged object. `make verify`, a byte-identical
   image, is the proof. `fn.py unitof ADDR` and `uname()` find the unit that contains a function, not only the one that starts at it.

@@ -1,4 +1,3 @@
-#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */
 #include "symbols.h"
 extern int           g_9b4850;
 extern void gfx_setFadeColors(int, int, int);

@@ -4,7 +4,7 @@
 START..END must be covered exactly by consecutive config/cfiles.tsv units whose functions are all `matched`.
 The merged file gets the first unit's name (or --name), every unit's header lines once (in order) and the function bodies
 in address order. String literals: `extern char s_xxxxxx[];` strings used only by functions inside the range become C literals,
-with `#pragma readonly_strings on` (CW then emits them as .rodata, one section per string, deduplicated, 8-aligned or
+(`#pragma readonly_strings on` is the build default, src/symbols.h: CW emits them as .rodata, one section per string, deduplicated, 8-aligned or
 16-aligned when longer than 16 bytes, in order of first use; that reproduces the original string pools), and the
 merged unit owns the pool's address range. Then `make split` + `make -s verify`. On a DIFFERENT image the change is undone
 (git restore of the touched files) unless --keep-on-fail. Prints a one-line result; exit 0 = MATCH, 1 = different, 2 = refused.
@@ -143,7 +143,7 @@ import itertools
 choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in conflicts]), 16))
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
 name = NAME or U[0][1]
-pre = '#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */\n' if lits else ''
+pre = ''   # readonly_strings is the build default (src/symbols.h)
 touched = ['config/cfiles.tsv', 'docs/QUEUE.md'] + srcs + ['src/%s.c' % name]
 backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
 def clean_objs():

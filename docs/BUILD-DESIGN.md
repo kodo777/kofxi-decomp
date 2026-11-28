@@ -60,7 +60,7 @@ What this covered, and what we learned about it:
 - **The original:** strings sit in the data region interleaved with switch tables (`.rodata`), in function order: for example table 0x3DC590 (0x1322C0), the strings of 0x1346C0..0x134850, then table 0x3DC5F0 (0x134C5C). A `.data` string pool could not interleave with `.rodata` like that.
 - **With `#pragma readonly_strings on`:** literals go to `.rodata`, one section per string, deduplicated inside the file, in order of first use, 8-aligned, or 16-aligned when longer than 16 bytes. The merged files reproduce the original pools byte for byte.
 - **Likely a project-wide original setting:** a command-line option (`-str readonly` or similar) rather than a per-file pragma.
-- **Current build:** every one-function unit still uses `extern char s_xxxxxx[]` (MATCHING-TIPS), so only files that own their strings start with the pragma. Whether it can become the build default is tested after the first merges (docs/LOG.md).
+- **Build default (adopted 2026-11-28):** `#pragma readonly_strings on` at the top of `src/symbols.h`, which every unit includes. A clean rebuild of all 2707 units is byte-identical. `-str readonly` on the command line is not used: any extra mwcc argument (even a no-op `-str reuse`) shifts register allocation in fun_00159a70 (12 bytes), the same layout sensitivity as gap.sh's environment pad. One-function units still use `extern char s_xxxxxx[]` (MATCHING-TIPS); merged files that own their strings use literals.
 
 ## Not yet tested (open)
 - `mwldps2` vs GNU ld, CW-specific sections (`.sdata`, `.sbss`, `.ctor`) in objects of other functions; string literals in C: done, see `readonly_strings` above.
