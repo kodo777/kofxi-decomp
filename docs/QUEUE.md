@@ -41,7 +41,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 29 | 0x3291d0 | scene_Id307_F | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_f.c |
 | 30 | 0x329420 | scene_Id307_G | 160 | scene | calls11 | slots_releaseAll task_initPool scene_change scene_setNext fx | matched | src/scene_id307_g.c |
 | 31 | 0x15da50 | scene_WinQuote_A | 176 | scene | calls8,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/scene_leaderselectb.c |
-| 32 | 0x15db00 | scene_WinQuote_B | 160 | scene | calls6,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_leaderselectc.c |
+| 32 | 0x15db00 | scene_WinQuote_B | 160 | scene | calls6,rodata1 | sys_resetForScene task_create scene_change scene_setNext set | matched | src/scene_leaderselectb.c |
 | 33 | 0x17bf20 | scene_NameEntry | 128 | scene | calls8 | slots_releaseAll task_initPool scene_change scene_setNext 00 | matched | src/scene_id30c.c |
 | 34 | 0x12e920 | FUN_0012e920 | 16 | leaf | - |  | matched | src/fun_0012e920.c |
 | 35 | 0x12efa0 | array_setS16 | 16 | leaf | - |  | matched | src/fun_0012efa0.c |
