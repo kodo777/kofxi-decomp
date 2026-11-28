@@ -868,3 +868,17 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   - 0x13E1D0 (9 functions): FUN_0013e5e0's return type disagrees between units;
   - 0x150CC0 and 0x15D110: `task_create` declared with different private struct types.
 - fn.py uname() and unitof now find the unit that contains a function, needed for multi-function units. Details in docs/FILE-SPLITS.md.
+
+## 2026-11-28 file splits: the all-matched candidates
+- 22 candidates are made entirely of matched C units. Results:
+  - 14 files verified (33 functions), each one `make verify` MATCH, evidence in docs/FILE-SPLITS.md;
+  - 8 blocked by type disagreements between the units, added to docs/PASS-PLAN.md as T1-T5 (Task first).
+- filemerge changes:
+  - multi-name `extern` lines are split;
+  - prototypes without `extern` count as declarations;
+  - on a disagreement it tries each unit's variant (up to 16) and records the one that matches (2 files matched that way);
+  - `--no-strings` keeps strings extern when the pool holds strings used only from a data table (2 files).
+- fn.py check scores from the linked image first: a byte-identical function is 100%; objdiff's % is shown only for real differences. Merged files no longer show `@N`/offset noise. progress.py already scored by image range: all 33 merged functions are counted (2760 total unchanged).
+- readonly_strings as the build default:
+  - `-str readonly` on the command line: the full rebuild is DIFFERENT in one unit (fun_00159a70, register allocation, 12 bytes). The no-op `-str reuse` gives the same difference, so the cause is the extra argument (command-line sensitivity, like the environment pad in gap.sh), not read-only strings.
+  - `#pragma readonly_strings on` at the top of src/symbols.h: the full clean rebuild of all units is MATCH. Today only the merged files contain real string literals (the other quoted text in src/ is inline asm), so nothing else is affected. Not adopted yet; the per-file pragma in the merged files stays.

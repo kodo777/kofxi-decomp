@@ -198,6 +198,19 @@ Every step below was `make verify` byte-identical and committed separately (`str
 | S3 | `Side` (g_sides 0x9BDB50, stride 0x248) accessors in the parked cluster | Only after S2. Retest parked group G (0x185EB0, 0x187B50, 0x18B7C0, 0x183930, 0x18EC60). |
 | S4 | Pair arrays 0x9BD0F8/0x9BD178, 0x9BBB60/0x9BBCC0, 0x415xxx Slot arrays | Look before touching; separate 8-aligned scalars stay scalars (scene.h rule). |
 
+### Struct-pass list from the file merges (2026-11-28, docs/FILE-SPLITS.md), in this order
+
+A candidate file is only blocked when its units disagree on a type (each unit matched alone with its own private view). Each item lists the
+merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `make verify`.
+
+| # | Item | Disagreement | Unblocks |
+|---|---|---|---|
+| T1 | **`Task`** (`task_create` 0x155B50, task data block) | `task_create` returns `O151820 *`, `Task *` or `TObj *` in different units; last argument `int c` vs `Task *c`; function argument `void *` / `void (*)(void)` / `void (*)()`. One `include/task.h`: a `Task` struct with the union of the fields the private views use, and one prototype. The task pool (`task_initPool` 0x155A10: `g_9b07e0[256]` -> `&g_9b0be0[i]`) gives the stride. | 0x150CC0-0x151A70 (7 functions), 0x15D110-0x15D980 (3); also makes every `task_create` caller consistent |
+| T2 | `FUN_0013e5e0` return type | Its caller FUN_0013e540 needs `unsigned char` (target masks the result with `andi 0xff`); it matched as `int FUN_0013e5e0(char *a)`, and switching the return type alone breaks it (34 bytes differ). Re-match it with `unsigned char`. | 0x13E1D0-0x13E6C0 (9) |
+| T3 | `g_366de0` file table (0x366DE0, 920 entries: name, ?, f8, sector f18) | Four private views: `struct F1A3D`, `F1A3E`, `F1A42`, `SceneEnt`. One struct in include/. | 0x1A3DB0-0x1A43F0 (6) |
+| T4 | `struct RbBuf` | `FUN_0016a3d0` takes `struct RbBuf *`; a caller passes `D_9B48C0 + a0 * 0x22e` as `unsigned char *` (0x22E-byte records: an `RbBuf` array at 0x9B48C0). | 0x16A050-0x16A650 (4) |
+| T5 | Shared prototypes (include/protos.h) | Same callee declared differently between units: `FUN_0018efc0` (`char *` vs `void *` args), `FUN_003036d0` (`char *` / `void *`), `FUN_00303610` (`int` vs `void` return); `FUN_001a3420` (`int` vs `short` return), `FUN_00336a10`, `FUN_003365e0` (`int` vs `signed char` arg), `FUN_003059e0`; `FUN_0018e750` (`int` vs `void *`), `FUN_0018f420` (`int *` / `void *`), `FUN_0018f4b0` (`float *` vs `char *`). CW rejects the implicit pointer conversions, so one prototype per callee plus casts at call sites, verified per file. The return-type ones (`short`/`int`, `int`/`void`) need the real type. | 0x321490-0x321890 (2), 0x3059F0-0x306C90 (5), 0x170CB0-0x171380 (4) |
+
 ### S1 field table (g_1c09bf8, name `MenuCtx`, guess)
 
 | Offset | Type | Seen in (FUN_00xxxxxx) | Notes |
