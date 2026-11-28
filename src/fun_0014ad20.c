@@ -1,13 +1,19 @@
+#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */
 #include "symbols.h"
-
 extern int FUN_001b1328();
 extern int FUN_001b12c0();
 extern void FUN_001284a8(char *, ...);
 extern void FUN_0014acb0(unsigned short, int);
 extern int g_415d08;
 extern int g_415d00;
-extern char s_3dcdd0[];
-extern char s_3dcdf0[];
+extern int FUN_001b0348();
+extern int FUN_001b1048();
+extern void FUN_001b0a60();
+extern void FUN_00101150();
+extern void FUN_001b04a0();
+extern void FUN_001b3fa8();
+extern void FUN_001b40f0();
+extern void FUN_001010b8();
 
 /* FUN_0014ad20 0x14AD20, 208 bytes */
 int FUN_0014ad20(unsigned short a, int b)
@@ -18,15 +24,46 @@ int FUN_0014ad20(unsigned short a, int b)
         if (r == 4) {
             FUN_001b04a0(g_415d08);
             g_415d08 = 0;
-            FUN_001284a8(s_3dcdd0);
+            FUN_001284a8("\nADXF : ADXF_ReadNw Read Err!!\n");
             FUN_0014acb0(a, b);
             return 0;
         }
-        FUN_001284a8(s_3dcdf0);
+        FUN_001284a8(".");
         return 0;
     }
     g_415d00 = FUN_001b12c0(g_415d08);
     FUN_001b04a0(g_415d08);
     g_415d08 = 0;
     return 1;
+}
+/* FUN_0014adf0 0x14ADF0, 352 bytes */
+unsigned long FUN_0014adf0(unsigned short a, int b)
+{
+    int h;
+    int s;
+    int st;
+
+    h = FUN_001b0348(0, a);
+    s = FUN_001b1048(h) << 11;
+    FUN_001b0a60(h, s / 2048, b);
+    FUN_00101150(0, 0);
+    st = FUN_001b1328(h);
+    while (st != 3) {
+        if (st == 4) {
+            FUN_001b04a0(h);
+            FUN_001284a8("\nADXF : ADXF_ReadNw Read Err!!\n");
+            h = FUN_001b0348(0, a);
+            s = FUN_001b1048(h) << 11;
+            FUN_001b0a60(h, s / 2048, b);
+            FUN_00101150(0, 0);
+        }
+        FUN_001b3fa8();
+        FUN_001b40f0();
+        FUN_001010b8(0);
+        st = FUN_001b1328(h);
+    }
+    FUN_001b04a0(h);
+    g_415d08 = 0;
+    g_415d00 = 0;
+    return (unsigned int)s;
 }

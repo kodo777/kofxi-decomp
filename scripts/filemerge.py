@@ -56,14 +56,28 @@ def cstring(x):
         x += 1
     return '"' + ''.join(out) + '"', x + 1     # literal, end (after the NUL)
 
+def statements(head):   # split a unit's header into statements (preprocessor lines, comments, `;`-terminated declarations at brace depth 0)
+    out, cur, depth = [], [], 0
+    for l in head.split('\n'):
+        s = l.strip()
+        if not cur and (not s or s.startswith('#') or (s.startswith('/*') and s.endswith('*/'))):
+            if s: out.append(l)
+            continue
+        cur.append(l); depth += l.count('{') - l.count('}')
+        if depth == 0 and s.endswith(';'): out.append('\n'.join(cur)); cur = []
+    if cur: out.append('\n'.join(cur))
+    return out
+def ident(stmt):          # declared identifier of a simple extern declaration, else None
+    m = re.match(r'\s*extern\s+[^;{]*?\b(\w+)\s*(\(|\[|;)', stmt)
+    return (m.group(1), m.group(2) == '(') if m else (None, None)
 heads, bodies, seen = [], [], set()
 for p in srcs:
     t = open(p).read()
     m = re.search(r'^(?:/\*[^\n]*\*/\n)?(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
     if not m: die('no function definition found in ' + p)
     head, body = t[:m.start()], t[m.start():]
-    for l in head.rstrip('\n').split('\n'):
-        if l.strip() and l not in seen: seen.add(l); heads.append(l)
+    for l in statements(head):
+        if l not in seen: seen.add(l); heads.append(l)
     bodies.append(body.strip('\n'))
 text = '\n'.join(bodies)
 lits, strs = {}, []
@@ -88,7 +102,24 @@ for s, e in ranges:
     if mr and s == mr[-1][1]: mr[-1] = (mr[-1][0], e)
     else: mr.append((s, e))
 for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\s+)?char\s+%s\s*\[\s*\]\s*;' % s, h)]
-for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lit, text)
+for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit, text)   # lambda: no escape processing of the literal
+# the same identifier declared differently by two units: a function declared `f()` in one and with a prototype in another
+# keeps the prototype; any other difference is a real conflict (types disagree between the units) and is refused
+by = collections.defaultdict(list)
+for h in heads:
+    k, isfn = ident(h)
+    if k: by[k].append((h, isfn))
+drop = set()
+for k, ds in by.items():
+    if len(ds) < 2: continue
+    norm = lambda h: re.sub(r'\s+', ' ', h).strip()
+    forms = {norm(h) for h, _ in ds}
+    if len(forms) < 2: drop |= {h for h, _ in ds[1:]}; continue
+    if all(f for _, f in ds):
+        proto = [h for h, _ in ds if not re.search(r'\(\s*\)\s*;', h)]
+        if len({norm(h) for h in proto}) == 1: drop |= {h for h, _ in ds if h != proto[0]}; continue
+    die('declaration conflict for %s between the units: %s' % (k, ' | '.join(sorted(forms))))
+heads = [h for h in heads if h not in drop]
 name = NAME or U[0][1]
 pre = '#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */\n' if lits else ''
 body = pre + '\n'.join(heads) + '\n\n' + text + '\n'

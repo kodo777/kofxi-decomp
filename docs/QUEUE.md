@@ -974,7 +974,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 962 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | parked | parked tier 20261125-195908: 99.9% (structural 2 non-register, 0 register of 166 words) -> permuter / batch note: best 99.9%: two fixes: FUN_001717c0 gets a (not a*0x1f; the callee's a*31 was only the index CSE) and #pragma push/opt_addtogetherconstantpartsoftreeexpressions off/pop, which fixes the prologue moves and the x-load operand order (without the pragma: 3 words). Only left: prologue 'addiu s2,s1,0x1c' (tab) and 'addiu s3,s1,0x11e' (tab2) come out in swapped order. Declaring p2 before p3 swaps s2/s3 throughout the loops instead. Untried: declare r/p2/p3 in other orders, init p2/p3 after the call, or drop p3 and use s->tab2 directly in cases 3/default. Near-register-only: a permuter candidate. |
 | 963 | 0x19f590 | FUN_0019f590 | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f590.c |
 | 964 | 0x1785c0 | FUN_001785c0 | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |
-| 965 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014adf0.c |
+| 965 | 0x14adf0 | FUN_0014adf0 | 352 | scene-d2 | calls10,rodata1 | 001010b8 00101150 001284a8 001b0348 001b04a0 001b0a60 001b10 | matched | src/fun_0014ad20.c |
 | 966 | 0x19ffc0 | FUN_0019ffc0 | 544 | scene-d2 | calls2 | 0019fe60 0019ff00 | matched | src/fun_0019ffc0.c |
 | 967 | 0x19f540 | FUN_0019f540 | 16 | scene-d2 | - |  | matched | src/fun_0019f540.c |
 | 968 | 0x303640 | gfx_swapQueue | 48 | scene-d2 | - |  | matched | src/fun_00303640.c |
