@@ -70,6 +70,13 @@ def statements(head):   # split a unit's header into statements (preprocessor li
 def ident(stmt):          # declared identifier of a simple extern declaration, else None
     m = re.match(r'\s*extern\s+[^;{]*?\b(\w+)\s*(\(|\[|;)', stmt)
     return (m.group(1), m.group(2) == '(') if m else (None, None)
+def norm(h): return re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', h, flags=re.S)).strip()   # comparison form: no comments, one space
+def split_decl(stmt):    # `extern T a[], *b, c;` -> one declaration per name (functions and initialisers are left alone)
+    m = re.match(r'\s*extern\s+((?:const\s+|volatile\s+|unsigned\s+|signed\s+|struct\s+)*\w+)\s+([^;(){}=]+);\s*(/\*.*\*/)?\s*$', stmt, re.S)
+    if not m or ',' not in m.group(2): return [stmt]
+    items = [x.strip() for x in m.group(2).split(',')]
+    if not all(re.match(r'^\**\s*\w+\s*(\[[^\]]*\])*$', x) for x in items): return [stmt]
+    return ['extern %s %s;' % (m.group(1), x) for x in items]
 heads, bodies, seen = [], [], set()
 for p in srcs:
     t = open(p).read()
@@ -77,7 +84,8 @@ for p in srcs:
     if not m: die('no function definition found in ' + p)
     head, body = t[:m.start()], t[m.start():]
     for l in statements(head):
-        if l not in seen: seen.add(l); heads.append(l)
+        for d in split_decl(l):
+            if norm(d) not in seen: seen.add(norm(d)); heads.append(d)
     bodies.append(body.strip('\n'))
 text = '\n'.join(bodies)
 lits, strs = {}, []
@@ -116,50 +124,56 @@ by = collections.defaultdict(list)
 for h in heads:
     k, isfn = ident(h)
     if k: by[k].append((h, isfn))
-drop = set()
+drop, conflicts = set(), []
 for k, ds in by.items():
     if len(ds) < 2: continue
-    norm = lambda h: re.sub(r'\s+', ' ', h).strip()
     forms = {norm(h) for h, _ in ds}
     if len(forms) < 2: drop |= {h for h, _ in ds[1:]}; continue
     if all(f for _, f in ds):
         proto = [h for h, _ in ds if not re.search(r'\(\s*\)\s*;', h)]
         if len({norm(h) for h in proto}) == 1: drop |= {h for h, _ in ds if h != proto[0]}; continue
-    die('declaration conflict for %s between the units: %s' % (k, ' | '.join(sorted(forms))))
+    alts = []                                        # one statement per distinct form, in unit order
+    for h, _ in ds:
+        if norm(h) not in {norm(a) for a in alts}: alts.append(h)
+    conflicts.append((k, alts))
 heads = [h for h in heads if h not in drop]
+import itertools
+choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in conflicts]), 16))
+if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')
 name = NAME or U[0][1]
 pre = '#pragma readonly_strings on   /* string literals in .rodata, as in the original build (docs/FILE-SPLITS.md) */\n' if lits else ''
-body = pre + '\n'.join(heads) + '\n\n' + text + '\n'
-
 touched = ['config/cfiles.tsv', 'docs/QUEUE.md'] + srcs + ['src/%s.c' % name]
 backup = {p: open(p).read() for p in set(touched) if os.path.exists(p)}
+def clean_objs():
+    for u in U:
+        o = 'build/src/%s.c.o' % u[1]
+        if os.path.exists(o): os.remove(o)
 def restore():
     for p in set(touched):
         if p in backup: open(p, 'w').write(backup[p])
         elif os.path.exists(p): os.remove(p)
-    for u in U:
-        o = 'build/src/%s.c.o' % u[1]
-        if os.path.exists(o): os.remove(o)
-    subprocess.run(['make', '-s', 'split'], capture_output=True)
-
+    clean_objs(); subprocess.run(['make', '-s', 'split'], capture_output=True)
 new = '\t'.join([name, '0x%x' % START, '0x%x' % END] + ['0x%x\t0x%x' % r for r in mr])
 keep = {u[0] for u in U}; first = U[0][0]
 rows = [new if i == first else l for i, l in enumerate(rows) if i == first or i not in keep]
 open('config/cfiles.tsv', 'w').write('\n'.join(rows))
 for p in srcs: os.remove(p)
-for u in U:
-    o = 'build/src/%s.c.o' % u[1]
-    if os.path.exists(o): os.remove(o)
-open('src/%s.c' % name, 'w').write(body)
 q = open('docs/QUEUE.md').read()
 for u in U: q = q.replace('src/%s.c' % u[1], 'src/%s.c' % name)
 open('docs/QUEUE.md', 'w').write(q)
-r = subprocess.run(['make', '-s', 'split'], capture_output=True, text=True)
-v = subprocess.run(['make', '-s', 'verify'], capture_output=True, text=True)
-ok = 'MATCH: image is byte-identical' in v.stdout
 info = '%d units -> src/%s.c (0x%X-0x%X), %d string literal(s), ranges %s' % (len(U), name, START, END, len(lits), ' '.join('0x%X-0x%X' % r for r in mr) or 'none')
-if ok: print('MATCH: ' + info); sys.exit(0)
-err = [l for l in (v.stdout + v.stderr).split('\n') if l.strip() and 'MWCIncludes' not in l and 'Usage Warning' not in l][-4:]
-print('DIFFERENT: ' + info + ' | ' + ' / '.join(err))
+last = ''
+for ci, ch in enumerate(choices):
+    lose = {h for (k, alts), c in zip(conflicts, ch) for j, h in enumerate(alts) if j != c}
+    hs = [h for h in heads if h not in lose]
+    clean_objs(); open('src/%s.c' % name, 'w').write(pre + '\n'.join(hs) + '\n\n' + text + '\n')
+    r = subprocess.run(['make', '-s', 'split'], capture_output=True, text=True)
+    v = subprocess.run(['make', '-s', 'verify'], capture_output=True, text=True)
+    picked = '; '.join('%s: %s' % (k, norm(alts[c])) for (k, alts), c in zip(conflicts, ch))
+    if 'MATCH: image is byte-identical' in v.stdout:
+        print('MATCH: ' + info + ('  | declarations that differed between the units, the one that matches: ' + picked if conflicts else '')); sys.exit(0)
+    last = ' / '.join([l for l in (v.stdout + v.stderr).split('\n') if l.strip() and 'MWCIncludes' not in l and 'Usage Warning' not in l][-3:])
+    if conflicts: print('    tried %d/%d (%s): no match' % (ci + 1, len(choices), picked))
+print('DIFFERENT: ' + info + ' | ' + last + (' | declaration conflicts: ' + ' || '.join('%s: %s' % (k, ' | '.join(norm(a) for a in alts)) for k, alts in conflicts) if conflicts else ''))
 if '--keep-on-fail' not in sys.argv: restore(); print('    restored the units')
 sys.exit(1)
