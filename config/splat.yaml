@@ -973,9 +973,6 @@ segments:
       - [0x76A30, c, fun_00176930]   # game
       - [0x76AB0, c, fun_001769b0]   # game
       - [0x76AF0, c, fun_001769f0]   # game
-      - [0x76B20, c, fun_00176a20]   # game
-      - [0x76B50, c, fun_00176a50]   # game
-      - [0x76B80, c, fun_00176a80]   # game
       - [0x76BB0, c, fun_00176ab0]   # game
       - [0x76BE0, c, fun_00176ae0]   # game
       - [0x76CF0, c, fun_00176bf0]   # game
