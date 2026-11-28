@@ -105,6 +105,13 @@ for s in lits: heads = [h for h in heads if not re.match(r'\s*extern\s+(?:const\
 for s, lit in lits.items(): text = re.sub(r'\b%s\b' % s, lambda m, lit=lit: lit, text)   # lambda: no escape processing of the literal
 # the same identifier declared differently by two units: a function declared `f()` in one and with a prototype in another
 # keeps the prototype; any other difference is a real conflict (types disagree between the units) and is refused
+# functions defined in the merged file: their own signature replaces every unit's extern for them (an extern may disagree
+# with the definition in another unit, e.g. `unsigned char f(void *)` vs `int f(char *a)`); verify decides if the calls still match
+defs = {}
+for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;{)]*\))\s*\{', text, re.M):
+    defs.setdefault(m.group(2), re.sub(r'\s+', ' ', m.group(1)) + ';')
+heads = [h for h in heads if ident(h)[0] not in defs]
+heads += [s for k, s in defs.items() if not s.startswith('static')]
 by = collections.defaultdict(list)
 for h in heads:
     k, isfn = ident(h)

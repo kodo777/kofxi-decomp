@@ -858,3 +858,13 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: FUN_0017e2d0 (0x17E2D0), parked group L 94.8% -> 100%: reading arg 2 of FUN_0018e400 as `*(volatile int *)(u + 0xdc)` moved its `lw a1` into the jal delay slot after the `lhu a2,0xea` (temps, comma form and an int third parameter made no difference); passing `u[0x586]` as arg 1 instead gave 97.8% with an lbu reload (3 checks).
 - match: FUN_00339930 (0x339930), parked group E 89.7% -> 100%: `#pragma opt_common_subs off` (push/pop) + sequential 11-byte copy g_1dde868..872 = g_practice.o0..oA with `g_1dde8f0 = 0` after the copy; earlier pragma-free sequential orders peaked at 89.7% (this exact order without the pragma not re-checked), and opt_propagation off with 8f0 first stayed 89.6% (2 checks).
 - match: FUN_0017cff0 (0x17CFF0), parked group F 88.0% -> 100%: first-assignment order p, x=p[0], y=p[0x20], z=p[0x40], wa, wb, hi, lo, f (first assigned = highest temp reg: x t1, y t0, z a3, wa a2, wb a1) fixed the prologue colouring; previous order wb, p, wa, x, y, z gave wb/wa the high regs (3 checks).
+
+## 2026-11-28 file splits, first candidates
+- scripts/filesplit.py (layout evidence: shared literals, inverted single-use data order, divcheck, pragmas) gives 59 candidate files, 22 of them made entirely of matched C units.
+- scripts/filemerge.py merges and verifies one candidate at a time, in the worktree build/wt-split (branch filesplit), so the build stays out of the running permuter's way.
+- Finding: the original build had read-only strings. CW's default puts literals in .data; with `#pragma readonly_strings on` the string pools reproduce exactly (order, dedup, 8/16 alignment).
+- 3 files verified, each `make verify` MATCH: 0x1346C0-0x134930 (3 functions), 0x15DA50-0x15DBA0 (2), 0x14AD20-0x14AF50 (2).
+- 3 not merged:
+  - 0x13E1D0 (9 functions): FUN_0013e5e0's return type disagrees between units;
+  - 0x150CC0 and 0x15D110: `task_create` declared with different private struct types.
+- fn.py uname() and unitof now find the unit that contains a function, needed for multi-function units. Details in docs/FILE-SPLITS.md.

@@ -71,6 +71,8 @@ def symname(addr):   # the C symbol of the function: calib/symbols.tsv name, els
 def uname(addr):   # existing unit at this address, else the address-based name (a renamed symbol must not change where nonmatching/ attempts live)
     for r in cfile_rows():
         if r and not r[0].startswith('#') and r[0] != 'name' and int(r[1], 0) == addr: return r[0]
+    for r in cfile_rows():   # a function inside a multi-function unit (a merged source file, scripts/filemerge.py)
+        if r and not r[0].startswith('#') and r[0] != 'name' and int(r[1], 0) < addr < int(r[2], 0): return r[0]
     return 'FUN_%08x' % addr
 def info(addr):
     sz = unit_end(addr) - addr
