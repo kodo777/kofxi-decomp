@@ -2,7 +2,6 @@
 
 extern signed char g_92f338;
 void debug_printfStub(int a0, const char *a1, ...);
-extern unsigned short FUN_00171cb0(int a, int b);
 
 /* FUN_00175ee0 0x175EE0, 496 bytes */
 void FUN_00175ee0(void)

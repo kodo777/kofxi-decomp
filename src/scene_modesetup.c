@@ -6,10 +6,7 @@ extern unsigned char g_92f338;
 extern unsigned char g_9bda08;
 extern unsigned char g_9bd9f8;
 extern int           g_9bda10;
-
-extern void side_flushPending(void);
 extern void side_setReady(void);
-extern void FUN_001507e0(void);
 extern void FUN_00130840(int);
 extern void gfx_setFadeColors(int, int, int);
 extern int  FUN_00342e60(void);

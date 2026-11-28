@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_001a4da0(int a, int b);
 extern void FUN_0019f580(int d, int s, int n);
 extern void pool_freeBlockCoalesce(int key);
 

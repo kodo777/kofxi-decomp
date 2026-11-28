@@ -3,7 +3,6 @@
 extern void FUN_00300f30(void);
 extern void FUN_00346f10(void);
 extern void FUN_003431d0(void);
-extern void FUN_001a4910(void);
 extern void task_setOrCreate(void *fn, int a);
 extern void FUN_0010f948(char *s, int a);
 extern void FUN_00224050(void *p);

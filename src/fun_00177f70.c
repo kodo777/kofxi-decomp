@@ -11,12 +11,8 @@ extern char s_3de6c0[];
 extern short g_9bad70;
 extern char g_9bad78[];
 extern void FUN_001769b0(char *);
-extern void FUN_00198380(void);
-extern void FUN_00176ab0(char *);
 extern void FUN_00163d40(char *);
 extern int  FUN_00177750(int, int);
-extern void FUN_00177420(void);
-extern void FUN_001779c0(void);
 
 /* FUN_00177f70 0x177F70, 208 bytes */
 void FUN_00177f70(void)

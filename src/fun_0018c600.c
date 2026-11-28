@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern int FUN_0018ded0(int, int, int);
-extern int FUN_0018c090(int, int, int);
 
 /* FUN_0018c600 0x18C600 */
 int FUN_0018c600(int a0, unsigned short a1, int a2, int a3, int t0, int t1, int t2, int t3)

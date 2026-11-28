@@ -1,9 +1,7 @@
 #include "symbols.h"
 
 extern int g_9bd430[];
-extern signed char FUN_00198080(unsigned char a, unsigned char b);
 extern void FUN_00198140(int a0, int *out, int *a2);
-extern int FUN_00199510(int a, int *b, int c);
 extern void FUN_00197ff0(void);
 extern void pool_freeBlockCoalesce(int p);
 

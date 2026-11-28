@@ -3,7 +3,6 @@
 #include "challenge.h"
 
 extern unsigned short g_3d9910[], g_3d9912[], g_3d9930[], g_3d9932[], g_3d9950[], g_3d9952[];
-extern int FUN_00171ab0(int a);
 extern void FUN_0016a220(int a, int b, int c, int d);
 extern void FUN_0013c3f0(void *o);
 extern void FUN_00337cb0(int a, void *o);

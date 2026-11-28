@@ -13,20 +13,10 @@ extern short g_3637d8;
 extern short g_3637e0;
 extern short g_3637e8;
 #define P68 ((int *) g_9baf68)
-extern void FUN_001986b0(void);
 extern void FUN_0019f540(void);
-extern void FUN_00163d70(void);
-extern void FUN_00163e00(void);
-extern int FUN_00163df0(void);
-extern signed char FUN_00163de0(void);
-extern int FUN_00178040(unsigned int);
-extern void FUN_00178090(unsigned short);
 extern void FUN_001769b0(void *);
-extern void FUN_0019acb0(void);
 extern void FUN_001a57f0(void *);
 extern void pool_freeBlockCoalesce(void *);
-extern char FUN_00176a80(int);
-extern char FUN_00176a20(int);
 extern void FUN_0018f2b0(int);
 
 /* FUN_00178170 0x178170, 736 bytes */

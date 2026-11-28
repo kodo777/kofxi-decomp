@@ -4,7 +4,6 @@ extern int g_92f770;
 extern int g_92f370[256];
 extern char s_3dd248[];
 int FUN_00129e28(char *a, char *b);
-void FUN_00156200(void);
 
 /* FUN_00155dd0 0x155DD0, 528 bytes */
 void FUN_00155dd0(void)

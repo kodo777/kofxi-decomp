@@ -2,10 +2,7 @@
 
 extern void FUN_00322030(void);
 extern void FUN_00322b60(void);
-extern void FUN_0017e850(void);
-extern void FUN_0017dba0(void);
 extern void FUN_00197ff0(void);
-extern void FUN_00150940(void);
 extern void FUN_003206c0(void);
 extern int FUN_00311250(unsigned short idx);
 extern void side_resetByMode(void);
@@ -16,7 +13,6 @@ extern void FUN_0018f790(void);
 extern void FUN_0018d6c0(void);
 extern void FUN_0018d640(void);
 extern int FUN_003211f0(unsigned char *p);
-extern void FUN_001a58d0(void);
 extern short g_1dcf370;
 extern unsigned char g_9bced0;
 extern unsigned char g_1dc03e8;

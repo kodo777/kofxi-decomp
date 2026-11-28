@@ -15,8 +15,6 @@ typedef struct Arg176 {
 } Arg176;
 
 extern unsigned g_9bae00;
-extern int FUN_00178560(void);
-extern void FUN_001770d0(void);
 extern void FUN_0017a650(Ctx176 *);
 extern void FUN_0017a590(unsigned);
 

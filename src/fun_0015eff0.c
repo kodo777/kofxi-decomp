@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "callq.h"
 
-void FUN_0015ed20(char *p);
-
 /* FUN_0015eff0 0x15EFF0, 128 bytes */
 int FUN_0015eff0(int *p, unsigned short *q)
 {

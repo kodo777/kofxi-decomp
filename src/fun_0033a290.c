@@ -1,9 +1,7 @@
 #include "symbols.h"
 
 extern void side_clearStats(void);
-extern void FUN_001a0430(void);
 extern void FUN_001a0b80(int);
-extern void FUN_001a1c70(void);
 extern void FUN_00306fe0(void);
 extern void FUN_002ff690(void);
 extern int practice_optsChanged(void);

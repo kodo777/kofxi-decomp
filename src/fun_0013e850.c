@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern int FUN_0018a8c0(int a, int b);
-
 /* fun_0013e850 0x13E850, 96 bytes */
 int FUN_0013e850(int arg0)
 {

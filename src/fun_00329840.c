@@ -3,8 +3,6 @@
 extern signed char g_1dcf2a0;
 extern short g_1dcf2a8;
 extern char s_4044b8[];
-extern void side_flushPending(void);
-extern void sys_resetForScene(void);
 extern void FUN_00329960(int);
 extern void FUN_003298d0(int);
 

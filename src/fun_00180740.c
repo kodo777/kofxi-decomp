@@ -8,7 +8,6 @@ extern int *FUN_00189f60(unsigned int a);
 extern void FUN_001806c0(void *a);
 extern short FUN_00180640(void *a, void *b);
 extern short FUN_001802a0(void *a, void *b);
-extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);
 extern void FUN_0015f070(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);

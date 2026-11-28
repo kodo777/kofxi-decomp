@@ -2,8 +2,6 @@
 
 extern int fptodp(float f);
 extern void FUN_0019f4e0(int a);
-extern void FUN_0019f500(void);
-extern void FUN_0019f4f0(void);
 extern void FUN_0019f290(int a);
 extern void FUN_0019f340(int a);
 extern void FUN_0019f370(int a);

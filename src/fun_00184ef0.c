@@ -2,8 +2,6 @@
 #include "scene.h"
 
 extern void FUN_0017dac0(int a, unsigned char *b, int c);
-extern void FUN_0017d830(unsigned char *a);
-extern void FUN_0017d950(unsigned char *a);
 extern void FUN_0014a8f0(unsigned char *a);
 extern void FUN_001852a0(int a);
 extern void FUN_00185720(int a);

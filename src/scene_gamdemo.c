@@ -5,10 +5,7 @@ extern unsigned char g_1dcf060;
 extern char s_4043d0[];
 
 extern void gfx_setFadeColors(int, int, int);
-extern void side_flushPending(void);
-extern void sys_resetForScene(void);
 extern void side_setReady(void);
-extern void FUN_0019d740(int);
 extern void FUN_00328eb0(int);
 extern void FUN_00328f50(void);
 

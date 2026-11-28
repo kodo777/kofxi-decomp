@@ -4,8 +4,6 @@ extern unsigned char g_1dcf360;
 extern unsigned char g_9e9700[];
 extern int g_9e9708[];
 extern int g_9bd430[];
-extern signed char FUN_00198080(unsigned char a, unsigned char b);
-extern int FUN_001a4c80(int a);
 extern void FUN_00198200(char *a0, int *out, int *a2);
 extern int FUN_0032d2a0(unsigned int id);
 extern int FUN_0032d390(void);

@@ -1,20 +1,12 @@
 #include "symbols.h"
 
 extern void FUN_00155dc0(int a);
-extern void FUN_00163e00(void);
 extern void FUN_00322a70(void);
-extern void FUN_0017e940(void);
-extern void FUN_0017dbb0(void);
-extern void FUN_0015c450(void);
 extern void FUN_0018f1f0(int a);
 extern void FUN_0018f420(void *p);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_0032d1d0(void);
-extern void FUN_0018f3e0(void);
-extern void FUN_00153870(void);
-extern void FUN_00173890(void);
 extern void FUN_0019f300(void *p);
-extern void FUN_0018f880(void);
 extern void FUN_003208a0(void);
 extern char D_1D11508[], g_3d0a18[];
 extern int g_1d4d910;

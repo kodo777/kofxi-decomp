@@ -1,8 +1,5 @@
 #include "symbols.h"
 
-void FUN_0019fe60(int);
-void FUN_0019ff00(int);
-
 /* FUN_001a01e0 0x1A01E0, 544 bytes */
 void FUN_001a01e0(int slot)
 {

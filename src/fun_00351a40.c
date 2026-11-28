@@ -4,7 +4,6 @@ extern void FUN_002edbe8(int a);
 extern int FUN_002edbd8(void);
 extern void FUN_0010f948(void *a, int b);
 extern void FUN_002edb98(int a);
-extern void FUN_001a48a0(void);
 extern void FUN_0020d6c0(unsigned short *dst, unsigned short *src);
 extern void FUN_0020d850(short *out, unsigned int val);
 extern void FUN_002ec430(void);

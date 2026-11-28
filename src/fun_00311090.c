@@ -4,8 +4,6 @@ extern unsigned char g_9bdaf8;
 extern signed char g_9bda08;
 extern unsigned short D_3C07B0[];
 unsigned short FUN_0014ccb0(void);
-unsigned char FUN_0018a130(int i);
-unsigned char FUN_0018b5f0(int s);
 void FUN_0014cb80(int id);
 
 /* FUN_00311090 0x311090, 448 bytes */

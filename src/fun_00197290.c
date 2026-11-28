@@ -25,10 +25,6 @@ extern float g_9bd150;
 extern float g_9bd158;
 extern unsigned char g_9bd168;
 
-extern void FUN_00197230(void);
-extern void FUN_00197440(void *a, void *b, int c, int d);
-extern void FUN_001978b0(void);
-
 /* FUN_00197290 0x197290, 432 bytes */
 void FUN_00197290(void)
 {

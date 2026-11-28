@@ -2,8 +2,6 @@
 
 extern signed char g_9e9768;
 extern unsigned char g_9e9778;
-extern int FUN_001a2ca0(void);
-extern void FUN_001a1bf0(void);
 
 /* FUN_001a1ab0 0x1A1AB0, 320 bytes */
 int FUN_001a1ab0(void)

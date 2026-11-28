@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_00171ab0(int a);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
 typedef struct Obj140580 {

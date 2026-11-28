@@ -13,7 +13,6 @@ typedef struct {
 
 
 extern char s_3dd410[];
-extern void FUN_00162070(void);
 
 /* FUN_00161ed0 0x161ED0, 112 bytes */
 void FUN_00161ed0(int unused, int val)

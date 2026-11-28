@@ -1,12 +1,8 @@
 #include "symbols.h"
-
-extern int FUN_00171ab0(int a);
-extern unsigned short FUN_00168420(int a);
 extern unsigned char FUN_00168ce0(char *a);
 extern int FUN_0016a000(char *a);
 extern int FUN_001684e0(char *a, int b, int c, int d);
 extern void FUN_0018cc50(int, unsigned char, unsigned short, void *);
-extern int FUN_001886c0(char *p);
 
 extern int g_362d50[][3];
 extern int g_362d90[][3];

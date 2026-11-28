@@ -4,7 +4,6 @@ extern unsigned short g_1dcf370;
 extern int g_9bd430[32];
 extern void FUN_00197ff0(void);
 extern void FUN_001982c0(int a0, int *out, int *a2);
-extern signed char FUN_00198080(unsigned char a, unsigned char b);
 
 /* FUN_0032d0a0 0x32D0A0, 208 bytes */
 int FUN_0032d0a0(void)

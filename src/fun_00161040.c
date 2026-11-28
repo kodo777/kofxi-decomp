@@ -1,5 +1,4 @@
 #include "symbols.h"
-extern int FUN_00161010(int a, int b);
 
 typedef struct {
     short x;

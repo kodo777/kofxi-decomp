@@ -5,16 +5,12 @@ extern unsigned char  g_4155c0;
 extern unsigned char  g_4155c8;
 extern char s_3dc460[];
 extern char s_3dc470[];
-
-extern void side_flushPending(void);
 extern void side_resetByMode(void);
-extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void scene_setLabel(char *);
 extern void gfx_setFadeColors(int, int, int);
 extern void scene_TitleToDemo(int);
-extern void scene_ReturnToTitle(int);
 
 void scene_AttractRanking(int p)
 {

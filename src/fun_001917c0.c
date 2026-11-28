@@ -2,7 +2,6 @@
 
 int FUN_00323b40(int a, int b);
 void FUN_00311090(int a);
-void FUN_00193970(void);
 void FUN_003054d0();
 
 /* FUN_001917c0 0x1917C0, 256 bytes */

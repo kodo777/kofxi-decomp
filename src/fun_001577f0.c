@@ -36,7 +36,6 @@ typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
 
 extern R1577F0 *FUN_00164aa0(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
-extern void FUN_001527b0(int);
 extern void FUN_0015ef60(int, void *);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);

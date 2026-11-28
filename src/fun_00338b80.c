@@ -5,7 +5,6 @@ typedef struct { int pad[4]; char *p; } S338b80;
 
 extern void FUN_00330220(S338b80 *);
 extern int *FUN_0018a040(int);
-extern int FUN_001a3210(void);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);
 extern void FUN_00302ba0(void *, int, int, int);

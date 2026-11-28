@@ -2,9 +2,6 @@
 #include "challenge.h"
 
 extern void FUN_00155dc0(int a);
-extern void FUN_001a0910(void);
-extern void FUN_001a0a20(void);
-extern void FUN_001a0ad0(void);
 extern void FUN_0019eae0(unsigned short a);
 extern void FUN_0019eb30(unsigned short a);
 extern void FUN_00350530();
@@ -13,12 +10,8 @@ extern unsigned char FUN_0018a1c0(void);
 extern unsigned char FUN_0018a490(void);
 extern int FUN_0019d250(void);
 extern void scene_GamePlay(int p);
-extern void scene_WinQuote_A(int p);
-extern void scene_WinQuote_B(int p);
-extern void scene_Continue(int p);
 extern void scene_GameOver(int p);
 extern void scene_Id307_A(int p);
-extern void scene_NameEntry(int p);
 extern void scene_CharaSelect(int p);
 extern signed char g_9bda08;
 

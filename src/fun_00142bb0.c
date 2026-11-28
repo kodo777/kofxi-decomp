@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern float sqrtf(float);
-extern int floatToFixed16(float);
 
 static inline float FUN_00142bb0_inline()
 {

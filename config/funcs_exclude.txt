@@ -1,0 +1,2 @@
+# Functions kept out of include/funcs.h (scripts/funcs.py): NAME  reason
+callQueueA_clear  fun_0015f340.c calls it undeclared (implicit int f()) with one argument; the definition takes none

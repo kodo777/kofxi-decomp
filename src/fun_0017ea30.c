@@ -8,7 +8,6 @@ extern int FUN_0031f460(int idx, int val);
 extern void FUN_001681a0(void *p, int idx);
 extern unsigned short FUN_0018ade0(int a);
 extern void side_setH12(int a, unsigned short v);
-extern int FUN_00189ef0(int a);
 extern char g_9b4070[];
 extern unsigned char g_9b4078[];
 extern int g_9b407c[];

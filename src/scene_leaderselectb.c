@@ -3,13 +3,8 @@ extern unsigned char  g_9b4130;
 extern unsigned char  g_9b4138;
 extern unsigned char  g_9b4148;
 extern unsigned short g_9b4140;
-extern void side_flushPending(void);
-extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_0015dc30(void);
-extern void FUN_0015dba0(int);
-extern void FUN_0019d740(int);
 
 void scene_WinQuote_A(int p)
 {

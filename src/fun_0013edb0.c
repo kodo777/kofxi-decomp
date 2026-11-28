@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern int side_isMemberFieldNonPositive(unsigned a);
-
 /* FUN_0013edb0 0x13EDB0, 192 bytes */
 int FUN_0013edb0(int a, char *p)
 {

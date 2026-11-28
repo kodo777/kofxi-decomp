@@ -1,8 +1,4 @@
 #include "symbols.h"
-signed char FUN_001769f0(unsigned char c);
-char FUN_00176a20(int c);
-char FUN_00176a50(int c);
-char FUN_00176a80(int c);
 
 /* FUN_001769f0 0x1769F0, 48 bytes */
 signed char FUN_001769f0(unsigned char c)

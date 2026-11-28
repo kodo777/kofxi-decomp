@@ -4,7 +4,6 @@ extern short D_00363EC0[];
 extern short D_00363EC8[];
 extern short D_00363ED0[];
 extern short D_00363ED8[];
-extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);
 extern int FUN_0016a000(void *p);
 extern int FUN_001601a0(void *p);

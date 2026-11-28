@@ -4,7 +4,6 @@
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void FUN_001a06c0(int);
 
 void scene_GameOverExit(int p)
 {

@@ -70,7 +70,6 @@ extern void FUN_00185fc0(O1810 *p);
 extern void FUN_001899a0(O1810 *p);
 extern void FUN_0019f580(void *d, void *s, int n);
 extern void FUN_0017ea30(O1810 *p);
-extern void FUN_0017e850(void);
 extern char *FUN_0018a010(unsigned int id);
 extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
 extern short FUN_0017fed0(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);

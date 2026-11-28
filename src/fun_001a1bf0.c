@@ -2,11 +2,7 @@
 
 extern unsigned char g_35e078;
 extern unsigned char g_9e9778;
-extern void FUN_0019f770(void);
-extern void FUN_001a4330(void);
 extern void FUN_00206490(void);
-extern void FUN_001a1c70(void);
-extern void FUN_001a3130(int);
 extern void FUN_0031f300(void);
 
 /* FUN_001a1bf0 0x1A1BF0, 128 bytes */

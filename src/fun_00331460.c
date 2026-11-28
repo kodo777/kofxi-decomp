@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern void FUN_00301890(void);
-extern void FUN_00154800(void);
-extern void FUN_00153870(void);
 extern void FUN_002fd260(void);
 extern void FUN_002fd0b0(void);
 extern void FUN_00301ae0(int, int);

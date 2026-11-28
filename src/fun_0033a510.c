@@ -1,9 +1,6 @@
 #include "symbols.h"
 #include "scene.h"
 
-void FUN_001a0910(void);
-void FUN_001a0430(void);
-
 /* FUN_0033a510 0x33A510, 224 bytes */
 void FUN_0033a510(void)
 {

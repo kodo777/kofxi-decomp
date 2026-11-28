@@ -10,7 +10,6 @@ extern void FUN_00187b50(int a);
 extern void FUN_00187c20(int a);
 extern void FUN_00187ce0(int a);
 extern void FUN_00187e20(int a);
-extern void FUN_00187e30(int a);
 
 /* FUN_00187060 0x187060, 128 bytes */
 void FUN_00187060(int a)

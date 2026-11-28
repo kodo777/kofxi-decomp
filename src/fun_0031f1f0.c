@@ -1,13 +1,5 @@
 #include "symbols.h"
-
-extern void FUN_001503a0(void);
-extern void FUN_001507a0(void);
 extern void FUN_00303670(void);
-extern void FUN_001549b0(void);
-extern void FUN_00175eb0(void);
-extern void FUN_00193d60(void);
-extern void FUN_001738a0(void);
-extern void FUN_00163c50(void);
 extern void FUN_002fff50(void);
 extern void FUN_00300450(void);
 extern void FUN_003007f0(void);

@@ -5,8 +5,6 @@ extern int g_1dcf090;
 extern char FUN_0014e350(void);
 extern char FUN_00178460(void);
 extern void FUN_0017a3d0(long);
-extern void FUN_0017a5d0(void);
-extern void FUN_001a0910(void);
 extern void FUN_00155dc0(int);
 extern void FUN_00342680(void);
 

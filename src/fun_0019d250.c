@@ -2,10 +2,6 @@
 
 extern unsigned char FUN_0018a1c0(void);
 extern unsigned char FUN_0018a490(void);
-extern unsigned char sides_getB06Mask(void);
-extern void FUN_0019eaf0(void);
-extern void FUN_0019ec00(void);
-extern void FUN_0019ecc0(void);
 extern signed char g_9bda08;
 extern unsigned short g_9bda88;
 

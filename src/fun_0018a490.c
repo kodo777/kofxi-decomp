@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern unsigned char FUN_0018a1c0(void);
-extern unsigned char sides_getB06Mask(void);
 
 /* FUN_0018a490 0x18A490, 144 bytes */
 int FUN_0018a490(void)

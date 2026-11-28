@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern float FUN_001a0630(int a);
-
 /* fun_00161e10 0x161E10, 112 bytes */
 void FUN_00161e10(int *p)
 {

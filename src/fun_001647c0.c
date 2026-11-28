@@ -4,8 +4,6 @@ extern char s_3dd440[];
 extern char s_3dd448[];
 extern int g_361f20[];
 extern int g_361f30[];
-extern short FUN_001644c0(unsigned a);
-extern short FUN_00164550(unsigned a);
 extern void FUN_001641b0(char *a, char *b, int c);
 extern void FUN_00164740(char *a, char *b);
 

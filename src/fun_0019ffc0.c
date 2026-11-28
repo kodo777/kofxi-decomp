@@ -1,8 +1,5 @@
 #include "symbols.h"
 
-extern void FUN_0019fe60(int);
-extern void FUN_0019ff00(int);
-
 typedef struct Sub {
     unsigned char b[0x14C];
 } Sub;

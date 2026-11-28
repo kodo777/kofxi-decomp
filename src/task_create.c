@@ -2,7 +2,6 @@
 
 Task *FUN_00156000(void);
 void FUN_00156040(Task *t);
-void *FUN_00156070(int n);
 void *FUN_0019f590(void *dst, int v, int n);
 
 Task *task_create(void *fn, char *name, int prio, int size, int arg)

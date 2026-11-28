@@ -1,8 +1,6 @@
 #include "symbols.h"
-extern int FUN_0018d7c0(unsigned short a);
 extern unsigned short *FUN_0018e360(unsigned short a, unsigned char b, unsigned char c);
 extern unsigned short g_361d00[];
-extern unsigned short FUN_0015ed00(unsigned short **pp);
 extern void FUN_0015c5b0(char *p);
 extern unsigned short g_361cf8[];
 typedef int (*Fn15f6d0)(unsigned char *, void *, int);
@@ -10,7 +8,6 @@ extern Fn15f6d0 g_vecFnTable[16];
 #define g_361d20 g_vecFnTable
 #define g_361da0_ ((Fn15f6d0 *)g_361da0)
 int FUN_0015f340(char *p, int a1);
-int FUN_0015f6d0(char *a, int b, char *c, char *d, char *e, int f, char *g);
 
 /* FUN_0015f340 0x15F340, 912 bytes */
 int FUN_0015f340(char *p, int a1)

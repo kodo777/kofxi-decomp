@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern unsigned int FUN_0019f5d0(int a);   /* 0x19F5D0 */
 extern void fptodp(float f);               /* 0x1224C0 */
 
 /* FUN_001a04b0 0x1A04B0, 128 bytes */

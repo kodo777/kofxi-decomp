@@ -1,15 +1,9 @@
 #include "symbols.h"
-
-/* scene 8: transition scene (Ghidra scene_TitleToDemo) */
-extern void fx_initAll8(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void result_resetState(void);
 extern void result_createTask(int, int);
-extern void result_clearFlag(void);
-extern void scene_ReturnToTitle(int);
 extern void FUN_00329760(int);
 extern void FUN_003297d0(int);
 

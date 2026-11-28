@@ -3,8 +3,6 @@
 extern char *g_9bd148;
 extern unsigned char D_365BC0[];
 extern short FUN_00194cf0(int a, int b, int c);
-extern short FUN_00194e10(int a, int b, int c);
-extern void FUN_00196410(void *a, void *b);
 
 /* FUN_00194c00 0x194C00, 240 bytes */
 int FUN_00194c00(unsigned short a, unsigned short b)

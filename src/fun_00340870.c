@@ -9,7 +9,6 @@ extern int FUN_00341640(int);
 extern int FUN_003367c0(signed char, signed char);
 extern int FUN_00336520(signed char, signed char);
 extern void FUN_003424c0(void);
-extern void FUN_00153870(void);
 extern void FUN_0032fdc0(void);
 extern char s_404f08[];
 

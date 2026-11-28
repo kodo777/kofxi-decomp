@@ -1,31 +1,20 @@
 #include "symbols.h"
 extern int           g_9b4850;
 extern void gfx_setFadeColors(int, int, int);
-extern void side_flushPending(void);
-extern void sys_resetForScene(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void FUN_00197ff0(void);
 extern void side_setReady(void);
-extern void FUN_0019d740(int);
 extern void FUN_00170cb0(void);
 /* FUN_00170a90 0x170A90, 80 bytes */
 extern char g_9b4868;
 void side_setReady(void);
-void FUN_00170ae0(int);
 void FUN_00155940(void);
-void FUN_00171160(void);
 void FUN_00155dc0(int a);
 extern unsigned char g_9bdb00;
 extern unsigned char g_9b4830;
 extern int           g_9b4828;
-extern void FUN_00170c20(int);
-extern void FUN_00170c70(int);
 extern void FUN_001711b0(void);
-void scene_Continue(int p);
-void FUN_00170a90(int a);
-void FUN_00170ae0(int a);
-void scene_CntDemoB(int p);
 
 void scene_Continue(int p)
 {

@@ -5,7 +5,6 @@ extern char s_1c09c00[];
 extern void FUN_00225ef8(int);
 extern void FUN_0021ec38(int, int, int, int, int);
 extern void FUN_00209870(char *, char *);
-extern void FUN_001a47c0(int);
 extern void task_setOrCreate(void *, int);
 extern void FUN_00209830(void);
 extern void FUN_002099d0(void *);

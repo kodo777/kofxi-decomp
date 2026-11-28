@@ -2,7 +2,6 @@
 
 extern int FUN_00185330(unsigned char *p);
 extern int FUN_0018a520(int v);
-extern void FUN_001854f0(unsigned char *p, int v);
 
 /* FUN_001852a0 0x1852A0, 144 bytes */
 void FUN_001852a0(int *arg0)

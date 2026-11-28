@@ -7,7 +7,6 @@ extern int g_9bd0f8;
 extern short FUN_001970f0(void);
 extern short FUN_00197190(void);
 extern short FUN_00194ae0(void);
-extern void FUN_00197bd0(void);
 
 /* FUN_00194950 0x194950, 400 bytes */
 void FUN_00194950(void)

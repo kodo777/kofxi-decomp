@@ -1,8 +1,5 @@
 #include "symbols.h"
 
-extern int FUN_0018dc20(unsigned short a);
-extern int FUN_0018dc70(void);
-
 /* fun_0018dcc0 0x18DCC0, 96 bytes */
 int FUN_0018dcc0(unsigned char a, unsigned char b)
 {

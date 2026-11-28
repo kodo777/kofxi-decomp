@@ -22,8 +22,6 @@ typedef struct Act {
     char           pad4f5[0x534 - 0x4f5];
     unsigned short h534;
 } Act;
-
-extern int FUN_00171ab0(int a);
 extern unsigned char FUN_00171b30(int a, int b);
 extern int FUN_001601a0(void *p);
 extern void FUN_0017f860(Act *a, int b);

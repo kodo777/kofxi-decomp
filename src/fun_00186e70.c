@@ -1,11 +1,7 @@
 #include "symbols.h"
-
-extern void FUN_001879a0(char *o);
-extern void actor_tickTimer(char *o);
 extern void FUN_00187030(char *o);
 extern void FUN_0018b4f0(char *o);
 extern int FUN_0014a8f0(unsigned short *p);
-extern void counters_clear(void);
 
 /* FUN_00186e70 0x186E70, 400 bytes */
 void FUN_00186e70(char *o)

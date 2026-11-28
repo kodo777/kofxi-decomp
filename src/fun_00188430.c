@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern unsigned short FUN_00169fa0(int a0);
-
 /* FUN_00188430 0x188430, 144 bytes */
 short FUN_00188430(char *a0)
 {

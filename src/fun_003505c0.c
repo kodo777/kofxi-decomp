@@ -5,7 +5,6 @@ void FUN_002099d0(void *p);
 void task_setOrCreate(void *p, int v);
 void FUN_00300f30(void);
 void FUN_00346f10(void);
-void FUN_001a4910(void);
 void FUN_003433f0(void);
 void func_003505E0(void);
 void FUN_003506e0(void);

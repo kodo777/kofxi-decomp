@@ -7,8 +7,6 @@ extern short g_3637e0;
 extern unsigned short g_9ba7c8;
 extern unsigned g_9ba7d8;
 extern char FUN_00177e30(unsigned short);
-extern long FUN_00177ba0(void);
-extern int FUN_00178040(unsigned int);
 extern void FUN_00177cc0(Slot *);
 extern void FUN_001769b0(void *);
 

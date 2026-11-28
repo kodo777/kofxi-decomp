@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-void FUN_00177de0(void);
-
 typedef struct { int v[8]; } Ent32;
 
 /* FUN_0017a5d0 0x17A5D0, 128 bytes */

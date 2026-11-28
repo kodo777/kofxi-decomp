@@ -4,7 +4,6 @@ extern int g_9bd3a0;
 int FUN_0011c188(int a);
 int FUN_0011c3a8(int a, int b, int c, char *d);
 int FUN_001a4270(int path, int *o1, int *o2, int *o3);
-int FUN_001a4c80(int a);
 void pool_freeBlockCoalesce(int p);
 void FUN_0032cc50(int p);
 

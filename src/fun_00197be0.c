@@ -2,7 +2,6 @@
 #include "challenge.h"
 
 extern short FUN_00197cf0(int a, int b);
-extern int FUN_00197e00(int a, int b);
 
 /* FUN_00197be0 0x197BE0, 272 bytes */
 void FUN_00197be0(void)

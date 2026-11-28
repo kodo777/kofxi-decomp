@@ -4,7 +4,6 @@
 extern unsigned char g_9bd9d8;
 extern int FUN_00323b40(int a, int b);
 extern void FUN_0018d010(int a, int b, unsigned char c);
-extern void FUN_00190c00(int a);
 
 typedef struct W {
     unsigned char side, s1, s2, s3, b4, n5, n6, n7, n8, pad9[3];

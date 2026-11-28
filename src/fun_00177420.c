@@ -3,7 +3,6 @@
 extern int g_9bad78;
 extern int g_9ba380[];
 extern short FUN_00177350(int);
-extern void FUN_001775a0(int);
 extern void FUN_001a51f0(int *, int *, unsigned *);
 
 /* FUN_00177420 0x177420, 192 bytes */

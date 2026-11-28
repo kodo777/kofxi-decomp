@@ -1,10 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
-
-extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);
 extern signed char FUN_001892e0(char *p);
-extern int FUN_00168470(char *p, int a);
 extern int (*D_363EE0[])(char *);
 extern int (*D_363F20[])(char *);
 extern int (*D_363F60[])(char *);

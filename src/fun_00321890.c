@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern int FUN_00161010(int a, int b);
-
 typedef struct S321890 {
     int pad0[2];
     int v8;

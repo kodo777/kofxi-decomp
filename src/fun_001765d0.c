@@ -11,7 +11,6 @@ typedef struct {
 extern char s_3dd6c8[];
 extern char *g_9bd510;
 extern unsigned int g_9bae00;
-extern void FUN_0019adf0(void);
 
 /* FUN_001765d0 0x1765D0, 192 bytes */
 void FUN_001765d0(void)

@@ -4,8 +4,6 @@ typedef struct B { char p[0x24]; unsigned f24; char q[0x158-0x28]; int f158; } B
 typedef struct A { char p[0x10]; B *b; } A;
 extern int g_1d33bc0[];
 extern int g_1d320c0;
-extern void FUN_001a77f0(void);
-extern void FUN_001a79b0(void);
 extern void FUN_00309ec0(A *);
 extern void FUN_0030a2b0(A *);
 

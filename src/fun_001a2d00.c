@@ -3,7 +3,6 @@
 extern unsigned char g_9bea10, g_9bea14;
 extern unsigned char g_9e95b8;
 extern int g_frameB;
-extern void FUN_001a21d0(void);
 
 /* FUN_001a2d00 0x1A2D00, 288 bytes */
 int FUN_001a2d00(void)

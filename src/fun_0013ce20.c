@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_00171ab0(int a);
 extern void FUN_0016a220();
 extern unsigned char s_3dc770[];
 

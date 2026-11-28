@@ -12,7 +12,6 @@ typedef struct HitObj {
 } HitObj;
 
 extern short D_00363EC0[], D_00363EC8[], D_00363ED0[], D_00363ED8[];
-extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);
 extern int FUN_00188ce0(void *p);
 extern void FUN_0016a000(void *p);

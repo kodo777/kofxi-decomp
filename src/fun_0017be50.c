@@ -5,7 +5,6 @@ extern int g_9bb6a0;
 extern signed char FUN_0014e350(void);
 extern signed char FUN_00178460(void);
 extern void FUN_0017a3d0(int a);
-extern void FUN_0017a5d0(void);
 extern void FUN_00155dc0(int a);
 
 /* FUN_0017be50 0x17BE50, 208 bytes */

@@ -6,8 +6,6 @@ extern void FUN_00304290(float a, float b, int color, int c, float *pts, int n);
 extern void FUN_00150e70(void *p, float a, float b, float c, float d, float e, float f);
 extern void FUN_00150ee0(void *p, int a, int b, int c, int d, unsigned int e);
 extern void FUN_00160790(void *p);
-extern float FUN_0019f4d0(float x);
-extern void FUN_00152790(char *obj);
 
 /* FUN_00152350 0x152350, 1088 bytes */
 void FUN_00152350(int arg)

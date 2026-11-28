@@ -8,9 +8,7 @@ extern char s_3dc4e0[];
 
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void side_flushPending(void);
 extern void side_setReady(void);
-extern void sys_resetForScene(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void FUN_00130800(void);
 

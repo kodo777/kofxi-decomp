@@ -5,7 +5,6 @@ typedef struct S158620 { char pad[0xdc]; unsigned dc; char pad2[0x59c - 0xe0]; u
 typedef struct R158620 { char pad[0x10]; S158620 *p; } R158620;
 
 extern R158620 *FUN_00164aa0(O158620 *, int, void *, int, int, int);
-extern void FUN_001585d0(int *);
 
 /* FUN_00158620 0x158620, 144 bytes */
 R158620 *FUN_00158620(int a0, O158620 *o)

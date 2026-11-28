@@ -10,7 +10,6 @@ typedef struct {
     short pad;
 } S16a8b0;
 extern S16a8b0 g_3630e0[];
-extern void FUN_0016a950(short, short, short, short, int, int, int, short, int);
 
 void FUN_0016a8b0(unsigned char idx, int arg)
 {

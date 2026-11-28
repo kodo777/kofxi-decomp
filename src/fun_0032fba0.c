@@ -1,7 +1,4 @@
 #include "symbols.h"
-
-/* scene 0x202 init, variant B (scene_MainMenu_D, 160 bytes) */
-extern void FUN_001a0910(void);
 extern void slots_resetGlobals(void);
 extern void FUN_00301fd0(void);
 extern void FUN_00301ae0(int, int);

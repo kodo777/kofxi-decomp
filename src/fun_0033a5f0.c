@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern void FUN_00171ad0(int a);
-
 /* side_clearStats 0x33A5F0, 256 bytes */
 void side_clearStats(void)
 {

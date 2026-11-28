@@ -4,9 +4,6 @@
 
 extern short FUN_0019f780(short a, signed char b);
 extern int FUN_00189e10(int);
-extern void FUN_001a0dc0(int);
-extern void FUN_001a0e00(int, int);
-extern short maxS16(short, short);
 
 typedef struct DmgEnt { unsigned char pad[8]; short v; short max; unsigned char pad2[0x20 - 0xC]; } DmgEnt;
 typedef struct DmgSide { unsigned char pad0[0x14C]; DmgEnt ent[3]; unsigned char pad2[0x248 - 0x1AC]; } DmgSide;

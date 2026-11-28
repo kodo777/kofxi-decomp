@@ -16,6 +16,7 @@ Classes (per function):
   private     the prototype uses a unit-private type (struct/typedef defined in a .c file)
   shared      already declared in src/symbols.h or include/*.h (left alone)
   static      defined static
+  excluded    listed in config/funcs_exclude.txt (a unit calls it in a way the prototype rejects or that changes code)
   object      some unit declares the name as an object (`extern char FUN_x[];`, address use); left private
 Declarations are compared as type signatures: names stripped, whitespace normalised, `T a[]` parameters as `T *`."""
 import collections, glob, os, re, sys
@@ -138,6 +139,9 @@ def shared_types():
     return names, decl
 
 
+EXCL = {l.split()[0] for l in open('config/funcs_exclude.txt') if l.strip() and not l.startswith('#')} if os.path.exists('config/funcs_exclude.txt') else set()
+
+
 def survey():
     SH, SHD = shared_types()
     funcs = collections.defaultdict(lambda: {'def': None, 'decls': []})
@@ -162,6 +166,7 @@ def survey():
         df, ds = d['def'], d['decls']
         if df and df['static']: res[name] = ('static', None); continue
         if name in objuse: res[name] = ('object', None); continue
+        if name in EXCL: res[name] = ('excluded', None); continue
         if name in SHD: res[name] = ('shared', None); continue
         cand = (df['ret'], df['params']) if df else None
         forms = {(x['ret'], x['params']) for x in ds}
@@ -208,7 +213,8 @@ def apply(lo, hi, only, also):
     cur = {}
     if os.path.exists('include/funcs.h'):
         for l in open('include/funcs.h'):
-            f = parse_fn(l) if l.strip().endswith(';') and not l.startswith('/*') else None
+            l = re.sub(r'/\*.*?\*/', '', l).strip()
+            f = parse_fn(l) if l.endswith(';') else None
             if f: cur[f[0]] = l.strip()
     pick = []
     for name, (cls, cand) in res.items():

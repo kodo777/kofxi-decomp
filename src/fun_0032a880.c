@@ -20,7 +20,6 @@ typedef struct {
 
 extern void FUN_0032a7c0(Obj32a880 *o);
 extern unsigned short *FUN_0032a810(int idx);
-extern int FUN_00153420(int idx);
 extern void FUN_00155ca0(void *t);
 extern void FUN_001a0560(void);
 

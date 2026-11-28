@@ -5,7 +5,6 @@ extern int g_9bda40;
 extern volatile char g_9b4820;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
-extern void FUN_0016a8b0(unsigned char, int);
 extern int FUN_00353f20(int);
 extern void FUN_003106e0(int);
 

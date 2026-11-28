@@ -1,7 +1,5 @@
 #include "symbols.h"
 #include "challenge.h"
-
-extern int FUN_00171ab0(int a);
 extern char *FUN_0018a010(int id);
 extern void FUN_0016a220(int a, int b, int c, int d);
 extern int FUN_00183570(char *a, int side);

@@ -3,7 +3,6 @@
 extern void (*g_flagHandlersB[32])(void *, int); /* 0x3662C0 */
 extern int FUN_00184c40(void *, int);
 extern int *FUN_0018a010(int);
-extern void obj_clearFlagHandlers(int *, unsigned);
 
 /* FUN_00184840 0x184840, 880 bytes */
 void FUN_00184840(int *o)

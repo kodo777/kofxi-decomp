@@ -4,10 +4,7 @@ extern char *FUN_001635f0(unsigned a, unsigned char b);
 extern char *FUN_0018a010(int a);
 extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
 extern unsigned char FUN_00164b90(int a, unsigned char b, unsigned short c);
-extern unsigned char FUN_0018e180(int f, int id, int idx, int off, int t);
 extern short FUN_0018e020(unsigned short a, unsigned short b, unsigned char c);
-extern void side_addI44(int a, int b);
-extern void FUN_001899c0(void *a, int b);
 extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 

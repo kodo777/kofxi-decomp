@@ -38,10 +38,7 @@ extern void FUN_00321c20(T151820 *);
 extern void FUN_0032a010(void *);
 extern void FUN_0032a750(T151820 *);
 extern void FUN_001521d0(void *);
-extern unsigned short FUN_00152ee0(void);
 extern void FUN_00153000(Rec *, int);
-extern short FUN_00153370(int);
-extern float FUN_00150ba0(int, int);
 extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);
 
 /* FUN_00151820 0x151820, 592 bytes */

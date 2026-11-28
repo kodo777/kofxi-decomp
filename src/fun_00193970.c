@@ -2,11 +2,7 @@
 
 extern signed char g_9bcf28;
 extern char s_3de8f0[];
-extern void side_flushPending(void);
-extern void sys_resetForScene(void);
-extern void FUN_0019d740(int);
 extern void FUN_00193ac0(void);
-extern void FUN_00193a30(int);
 
 /* FUN_00193970 0x193970, 12 bytes */
 void FUN_00193970(void)

@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern float sqrtf(float);
-extern int floatToFixed16(float);
-extern float FUN_0019f060(int);
 extern float FUN_0019f0c0(int);
 
 /* FUN_00142d80 0x142D80, 1280 bytes */

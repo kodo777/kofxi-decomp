@@ -6,7 +6,6 @@ extern float g_363740[];
 extern int g_363750[];
 extern char s_366150[];
 extern char s_366148[];
-extern void FUN_00175160(int, float, float);
 extern void FUN_001754e0(int, float, float);
 
 void FUN_00174f40()

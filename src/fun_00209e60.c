@@ -5,7 +5,6 @@ void FUN_00209e80(int a);
 void FUN_00225ef8(int a);
 int  FUN_003430a0(void);
 void FUN_001a48c0(int a);
-void FUN_001a47c0(int a);
 void task_setOrCreate(void *fn, int a);
 void FUN_00209830(int a);
 void FUN_00209840(int a);

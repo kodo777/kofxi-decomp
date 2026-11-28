@@ -4,7 +4,6 @@ typedef struct { unsigned short x : 9; unsigned short y : 7; } Bf9;
 extern unsigned char g_9e95d0;
 extern Bf9 g_9be6c8, g_9be6f0, g_9be700, g_9be7f0;
 extern char g_9be690[];
-extern void FUN_001a77f0(void);
 
 /* FUN_001a1450 0x1A1450, 208 bytes */
 void FUN_001a1450(void)

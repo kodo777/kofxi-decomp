@@ -5,14 +5,9 @@
 extern char s_3dd0b0[], s_3dd0b8[], s_3dd0c0[], s_3dd0d0[];
 extern void FUN_00152cc0(void);
 extern void FUN_00152c60(void);
-extern void FUN_00152e00(void);
-extern void FUN_00151110(Task *);
 extern void FUN_00151820(Task *);
 extern void FUN_001541c0(int);
-extern void FUN_00151a70(void);
 extern void FUN_00153ec0(void);
-extern void FUN_00153930(void);
-extern void FUN_00154190(void);
 
 /* FUN_00150cc0 0x150CC0, 432 bytes */
 void FUN_00150cc0(void)

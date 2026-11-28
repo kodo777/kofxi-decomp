@@ -5,10 +5,8 @@ extern int g_1dcf088;
 extern signed char FUN_0014e350(void);
 extern signed char FUN_00178460(void);
 extern void FUN_0017a400(long a);
-extern void FUN_0017a5d0(void);
 extern void FUN_00155dc0(int a);
 extern void FUN_00342680(int a);
-extern void FUN_001a0910(void);
 
 /* FUN_00329310 0x329310, 272 bytes */
 void FUN_00329310(int arg)

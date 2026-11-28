@@ -8,7 +8,6 @@ void FUN_00307350(int a);
 void FUN_00307800(int a);
 void FUN_003076d0(void);
 void FUN_001010b8(int a);
-void FUN_001a1d50(void);
 int FUN_00101058(char *p, int a);
 int FUN_00101150(int a, int b);
 void FUN_001284a8(char *, ...);

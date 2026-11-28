@@ -1,18 +1,11 @@
 #include "symbols.h"
-
-/* scene 0x201 init (scene_TitleMenu, 192 bytes) */
-extern void fx_initAll8(void);
 extern void task_initPool(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void result_resetState(void);
 extern void result_createTask(int, int);
-extern void result_clearFlag(void);
 extern void FUN_0032d220(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void scene_ReturnToTitle(int);
-extern void FUN_0017b770(int);
 
 void scene_TitleMenu(int p)
 {

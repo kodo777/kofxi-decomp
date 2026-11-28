@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_0018dd20(int idx);
 extern float rand_unitFloat(void);
 
 /* FUN_0013df70 0x13DF70, 160 bytes */

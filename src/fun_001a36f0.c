@@ -1,7 +1,5 @@
 #include "symbols.h"
 extern void FUN_0011c188(int);
-extern void FUN_001a3d10(void);
-extern int  FUN_001a7f60(void);
 extern char s_3df440[];
 extern char s_3df460[];
 extern char D_3DF480[];
@@ -26,7 +24,6 @@ extern char D_3DF5D0[];
 typedef struct { char n[0x54]; } R54;
 extern R54 D_3669E0[];
 extern char D_366BE0[];
-void FUN_001a36f0(void);
 void FUN_001a39a0(void);
 
 /* FUN_001a36f0 0x1A36F0, 688 bytes */

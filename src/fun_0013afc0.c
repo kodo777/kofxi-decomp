@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void FUN_00175ee0(void);
 extern unsigned short FUN_00171b30(int a, int b);
 extern void scene_GamePlay(int p);
 
