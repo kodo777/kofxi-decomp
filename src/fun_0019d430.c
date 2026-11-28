@@ -15,7 +15,6 @@ extern int FUN_0019d250(void);
 extern void scene_GamePlay(int p);
 extern void scene_WinQuote_A(int p);
 extern void scene_WinQuote_B(int p);
-extern void scene_LeaderSelect(int p);
 extern void scene_Continue(int p);
 extern void scene_GameOver(int p);
 extern void scene_Id307_A(int p);

@@ -6,7 +6,6 @@ extern void FUN_00337cb0(int a, char *o);
 extern void FUN_00140740(int a, char *o);
 extern int FUN_0018a040(int a);
 extern int FUN_001a3420(int a, int b, int c);
-extern int FUN_00128ef8(void);
 
 #define OI(off) (*(int *)(o + (off)))
 #define OU(off) (*(unsigned int *)(o + (off)))

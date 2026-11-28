@@ -2,7 +2,6 @@
 
 extern char *FUN_0018a010(int);
 extern int FUN_00183570(char *, int);
-extern int FUN_0013e280(int, int);
 
 /* FUN_0013c5a0 0x13C5A0, 208 bytes */
 int FUN_0013c5a0(char *p)

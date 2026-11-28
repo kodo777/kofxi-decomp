@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "divcheck.h"
 
-extern int FUN_00128ef8(void);
-
 /* FUN_0013b1f0 0x13B1F0, 160 bytes */
 void FUN_0013b1f0(unsigned char *p, int n)
 {

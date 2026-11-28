@@ -3,7 +3,6 @@
 extern void FUN_00189fe0(int);
 extern char *FUN_0018a010(int a);
 extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
-extern void FUN_00141b90(void *);
 
 /* FUN_0016b440 0x16B440, 192 bytes */
 #pragma push

@@ -2,7 +2,6 @@
 
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
-extern float math_fabsf(float f);
 
 /* FUN_0013db70 0x13DB70, 256 bytes */
 int FUN_0013db70(char *a0, short *a1)

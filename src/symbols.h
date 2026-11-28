@@ -917,3 +917,5 @@ extern void FUN_001a0900(void);       /* 0x1A0900 */
 extern void FUN_001a0790(void);       /* 0x1A0790 */
 extern void FUN_003054d0();           /* 0x3054D0 */
 extern void FUN_00130800(void);       /* 0x130800 */
+
+#include "funcs.h"   /* one prototype per function (scripts/funcs.py, docs/PASS-PLAN.md T5); declarations above stay where they are */

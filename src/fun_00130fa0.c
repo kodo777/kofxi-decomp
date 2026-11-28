@@ -5,7 +5,6 @@ extern unsigned char g_4159b0;
 extern unsigned char g_4159b1;
 extern unsigned char g_4159b8;
 extern int g_415950;
-extern void FUN_00131100(int);
 
 static inline void swapSlot(unsigned char *cur, unsigned char val)
 {

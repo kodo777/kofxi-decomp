@@ -5,7 +5,6 @@ extern unsigned char D_3998A0[];
 extern char D_3998F0[];
 extern char s_39a13c[];
 extern char s_39a148[];
-extern int FUN_0012a0f8(char *s);
 extern void FUN_00204480(int a0, int a1, char *a2);
 extern void FUN_002049c0(int a0, int a1, char *s, int a3);
 

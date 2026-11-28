@@ -6,7 +6,6 @@ extern unsigned char g_9bda50;
 extern unsigned char g_9b4820;
 extern short g_9bda68;
 extern unsigned char g_9bdb10;
-extern void FUN_0012f960(void);
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
 extern int FUN_0018a1c0(void);

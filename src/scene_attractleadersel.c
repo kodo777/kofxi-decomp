@@ -13,16 +13,10 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void slots32_release(void);
 extern void FUN_001507e0(void);
-extern void FUN_00130980(int);
 extern void FUN_00130840(int);
 extern void side_setReady(void);
-extern void FUN_00134660(void);
-extern void FUN_001354a0(void);
-extern void FUN_00134930(int);
 extern void scene_setLabel(char *);
 extern void scene_AttractDemoFight(int);
-extern int  FUN_001347f0(void);
-extern void FUN_00134970(void);
 extern void FUN_00130800(void);
 extern void scene_GamePlay(int);
 

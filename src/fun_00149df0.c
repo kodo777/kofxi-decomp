@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern char *FUN_00142270(char *);
-extern int FUN_00143500(char *, unsigned short *);
 extern int FUN_00143740(char *, unsigned short *);
 extern int FUN_00143490(char *, int, unsigned short);
 extern int FUN_00143280(char *, int, unsigned short);

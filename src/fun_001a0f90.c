@@ -9,10 +9,7 @@ typedef struct { unsigned char lo : 4; unsigned char hi : 4; } N4;
 extern U590 g_9be590;
 extern N4 g_9be597, g_9be598;
 extern char g_9be5a0[], g_9be620[];
-extern void FUN_001020a0(void *, int, int, int, int, int);
-extern void FUN_00102280(void *, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_0010cee0(int);
-extern void FUN_00100cd8(void *);
 extern void FUN_00101150(int, int);
 
 void FUN_001a0f90(void)

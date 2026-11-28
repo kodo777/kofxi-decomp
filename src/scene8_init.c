@@ -10,7 +10,6 @@ extern void result_resetState(void);
 extern void result_createTask(int, int);
 extern void result_clearFlag(void);
 extern void scene_ReturnToTitle(int);
-extern void scene_AttractLeaderSel(int);
 extern void FUN_00329760(int);
 extern void FUN_003297d0(int);
 

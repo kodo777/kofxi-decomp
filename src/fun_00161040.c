@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern float math_fabsf(float x);
 extern int FUN_00161010(int a, int b);
 
 typedef struct {

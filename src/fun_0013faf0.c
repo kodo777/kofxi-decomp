@@ -9,7 +9,6 @@ extern int FUN_00183600(char *a, int side);
 extern int FUN_00183690(char *a, int side);
 extern void FUN_0013db70(char *a, char *b);
 extern void FUN_0013e1d0(char *a, char *b);
-extern void FUN_0013cd80(char *a, char *b);
 extern void FUN_0013ce20(char *a, char *b);
 
 #define K482(p) (*(unsigned short *)((p) + 0x482))

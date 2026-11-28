@@ -3,7 +3,6 @@
 
 extern void FUN_0016b500(void *);
 extern int actor_getSide(int);
-extern void FUN_00141b90(void *);
 
 /* FUN_0016d430 0x16D430, 288 bytes */
 void FUN_0016d430(int *arg)

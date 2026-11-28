@@ -15,7 +15,6 @@ extern void FUN_0014e3f0(int, int);
 extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern signed char FUN_003366d0(int, int, int);
-extern void FUN_001271d0(void *dst, void *src, int n);
 extern void FUN_0033c460(int);
 
 typedef struct ListEnt33d070 {

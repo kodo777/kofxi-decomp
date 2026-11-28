@@ -1,9 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_0018a010(int p);
-extern unsigned char FUN_0013e540(char *o);
 extern int FUN_0013da20(char *o);
-extern unsigned char FUN_0013d8c0(char *o, char *p);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
 #define G(n) (a1 = *(unsigned short *)(o + 0xea), a2 = *(unsigned char *)(o + 0xf7), FUN_0018dc80(*(int *)(o + 0xdc), a1, a2, n))

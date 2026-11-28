@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern float math_fabsf(float x);
-
 /* fun_0014d7d0 0x14D7D0, 96 bytes */
 float FUN_0014d7d0(float x)
 {

@@ -31,7 +31,6 @@ extern void FUN_0015c820(O1594c0 *, int, int);
 extern void FUN_0015c600(void);
 extern void FUN_0014e3f0(int, S1594c0 *);
 extern void FUN_00164b80(O1594c0 *);
-extern float FUN_0012f9c0(unsigned int, unsigned char);
 
 /* FUN_001594c0 0x1594C0, 720 bytes */
 O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)

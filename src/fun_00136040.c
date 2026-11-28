@@ -38,8 +38,6 @@ extern char s_3dc658[];
 extern char s_3dc668[];
 extern char s_3dc678[];
 extern char s_3dc688[];
-
-extern void FUN_00137260(void);
 extern void FUN_00137710(void);
 extern void FUN_00138c50(void);
 extern void FUN_001380f0(void);

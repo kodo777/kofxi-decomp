@@ -16,9 +16,7 @@ extern U4b0 g_9be4b0;
 extern N4 g_9be4b7, g_9be4b8;
 extern H9 g_9be4c0, g_9be4d0;
 extern U530 g_9be530;
-extern void FUN_001009e8(void *, int, int, int, int, int);
 extern void FUN_0010cee0(int);
-extern void FUN_00100cd8(void *);
 extern void FUN_00101150(int, int);
 
 void FUN_001a11f0(int a)

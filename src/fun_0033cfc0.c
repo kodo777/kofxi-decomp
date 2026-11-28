@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern unsigned char g_9e9730;
-extern void FUN_001271d0(void *dst, void *src, int n);
 
 typedef struct ListEnt33cfc0 {
     short pad0;

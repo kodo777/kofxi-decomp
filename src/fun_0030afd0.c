@@ -4,8 +4,6 @@ extern void FUN_00309740(float *m, float *v);
 extern void FUN_00103e80(float a, void *d, void *s);
 extern void FUN_00103f78(float a, void *d, void *s);
 extern void FUN_00103d90(float a, void *d, void *s);
-extern void FUN_00103b18(void *d, void *s);
-extern void FUN_001038a8(void *d, void *s, void *t);
 extern void FUN_0030ab40(int *a0, int nn);
 typedef struct Node { char pad0[4]; struct Node *n4; struct Node *n8; int pad; float *obj; char pad14[0x8c]; char mA0[0x20]; char m20[1]; } Node;
 

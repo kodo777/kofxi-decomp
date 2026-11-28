@@ -37,7 +37,6 @@ typedef struct R157660 { char pad[0x10]; S157660 *p; } R157660;
 extern R157660 *FUN_00164aa0(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
 extern void FUN_0015ef60(int, void *);
-extern float FUN_0012f9c0(unsigned, unsigned char);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);
 extern char s_3636e8[];

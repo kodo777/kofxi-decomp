@@ -3,7 +3,6 @@
 
 extern void FUN_0016b500(void *);
 extern void FUN_0017ec50(void *);
-extern void FUN_00141b90(void *);
 
 /* FUN_0016f320 0x16F320, 176 bytes */
 void FUN_0016f320(int *arg)

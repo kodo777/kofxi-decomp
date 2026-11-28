@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern float math_fabsf(float x);
 extern int *FUN_00189f60(int a);
 
 /* FUN_0018ad40 0x18AD40, 160 bytes */

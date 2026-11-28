@@ -4,7 +4,6 @@
 extern unsigned char g_9bda08;
 extern int g_1ddea64;
 extern int g_1ddea68;
-extern int FUN_00128ef8(void);
 extern void FUN_00301fd0(void);
 extern void scene_Id307_A(void);
 extern void scene_Id307_B(void);

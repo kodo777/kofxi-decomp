@@ -4,7 +4,6 @@ extern short g_92efd0;
 extern char g_92f310[];
 extern signed char g_92f338;
 extern signed char g_9bd9f8;
-extern int FUN_00128ef8(void);
 extern void FUN_00350d10(void);
 
 /* FUN_00150940 0x150940, 608 bytes */

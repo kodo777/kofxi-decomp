@@ -11,7 +11,6 @@ extern Bf12 g_9be6a8, g_9be6d0;
 extern Bf9 g_9be6c8, g_9be6f0, g_9be700, g_9be7f0;
 extern char g_9be690[];
 extern char g_9be6b8[];
-extern void FUN_001004e8(void *, int, int, int, int, int);
 
 /* FUN_001a1d50 0x1A1D50, 496 bytes */
 void FUN_001a1d50(void)

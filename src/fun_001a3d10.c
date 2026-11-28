@@ -1,11 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_0010cc60(void *);
-extern int FUN_0010cb50(void);
-extern void FUN_0010caf0(int, int);
-extern int FUN_0010ca60(void *);
-extern void FUN_0010dda0(int, int);
-extern void FUN_0011b310(void *, int);
 extern void FUN_001a3c40(void);
 extern void FUN_001a3d00(void);
 extern char D_9E97C0[];

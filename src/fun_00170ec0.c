@@ -6,7 +6,6 @@ extern char g_9b4868;
 void FUN_00322b60(void);
 void FUN_003236d0(void);
 int FUN_00323b40(int a, int b);
-void FUN_0014e340(void);
 void FUN_001a0c70(int a);
 unsigned short FUN_00171b30(int a, int b);
 

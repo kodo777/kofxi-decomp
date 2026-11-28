@@ -2,12 +2,6 @@
 extern void *g_1cb0c50;
 extern void *g_1cb0c48;
 extern char s_4030d8[];
-void FUN_0011e800(int a, int b, char *c);
-void FUN_0011f208(int a, int b, char *c, int d);
-void FUN_0011e6d8(int a, int b, char *c, int d);
-void FUN_0011eba0(int a, void *b, int c);
-void FUN_0011e838(int a);
-void FUN_0011ea88(int a, void *b, int c);
 int FUN_002fd760(void);
 int FUN_002fe460(void);
 int FUN_002fe770(void);

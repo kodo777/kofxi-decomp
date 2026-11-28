@@ -21,7 +21,6 @@ extern short *FUN_00321fe0(int a, int b);
 extern short *FUN_00321f90(int a, int b);
 extern void FUN_00312b40(void *src, int n);
 extern void FUN_00314430(int, float, float, float, float, float, int);
-extern float math_fabsf(float f);
 
 /* FUN_00324260 0x324260, 3024 bytes */
 void FUN_00324260(S324 *s)

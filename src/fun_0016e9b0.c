@@ -5,7 +5,6 @@
 extern void FUN_0016b500(void *);
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_00141b90(void *);
 
 /* Actor +0x507 (u8, 0/1 picks the flags498 bit, reset to 0xFF): no member yet, read through Actor's own padding.
  * A cast to a foreign struct made CW keep &obj->b507 in a register (94.2%); the Actor member access matches. */

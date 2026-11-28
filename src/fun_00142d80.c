@@ -2,12 +2,8 @@
 
 extern float sqrtf(float);
 extern int floatToFixed16(float);
-extern float FUN_001427d0(float, float);
-extern float FUN_001429e0(float);
-extern int FUN_00142a70(float);
 extern float FUN_0019f060(int);
 extern float FUN_0019f0c0(int);
-extern float math_wrapDegrees(float);
 
 /* FUN_00142d80 0x142D80, 1280 bytes */
 static inline float FUN_00142d80_inline()

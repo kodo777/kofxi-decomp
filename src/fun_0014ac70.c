@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void FUN_00102000(void *);
 extern char FUN_0014ac40[];
 
 /* FUN_0014ac70 0x14AC70, 16 bytes */

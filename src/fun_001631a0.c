@@ -16,7 +16,6 @@ typedef struct Task1631A0 { char pad[0x10]; Obj1631A0 *p; } Task1631A0;
 
 extern unsigned char D_361DF0[];
 extern Task1631A0 *FUN_00163290();
-extern float FUN_0012f9c0(unsigned a, unsigned char b);
 
 /* FUN_001631a0 0x1631A0, 240 bytes */
 void FUN_001631a0(Task1631A0 *a0)

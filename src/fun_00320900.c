@@ -19,7 +19,6 @@ extern void cam_resetScroll(void);
 extern int FUN_0032d0a0(void);
 extern int FUN_0018f5f0(void);
 extern int FUN_0018d6c0(void);
-extern int FUN_0012edd0(void);
 extern int FUN_0018d640(void);
 extern int FUN_00320ef0(unsigned char *p);
 extern void FUN_001a58d0(void);

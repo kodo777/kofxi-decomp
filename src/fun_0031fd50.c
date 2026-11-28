@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern short *FUN_0018a040(int idx);
-extern float math_fabsf(float x);
 extern void FUN_0031fb80(short v);
 
 /* FUN_0031fd50 0x31FD50, 176 bytes */

@@ -3,7 +3,6 @@
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_00141b90(void *);
 extern void FUN_0016b500(void *);
 extern void array_setS16(short *, int, short);
 

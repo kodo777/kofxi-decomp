@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern float math_fabsf(float f);
-
 /* FUN_00157460 0x157460, 512 bytes */
 int FUN_00157460(int unused, char *p)
 {

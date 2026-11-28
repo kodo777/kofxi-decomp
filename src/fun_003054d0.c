@@ -12,7 +12,6 @@ void FUN_0033ba50(void), FUN_00337e70(void), FUN_0033c510(void), FUN_003070a0(vo
 #define D_3061F0 ((void *)FUN_003061f0)
 #define D_305DF0 ((void *)FUN_00305df0)
 extern char D_00403298[];
-void FUN_0014d0e0(void);
 int FUN_001a3420(int a, int b, int c);
 void FUN_00339930(int a);
 void FUN_003059e0(void *a);

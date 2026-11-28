@@ -3,10 +3,6 @@
 
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
-extern int FUN_0013dc70(char *a);
-extern int FUN_0013e0b0(char *a);
-extern int FUN_0013e0f0(int a);
-extern float math_fabsf(float x);
 
 /* FUN_00141510 0x141510, 800 bytes */
 int FUN_00141510(int unused, int mode, char *a)

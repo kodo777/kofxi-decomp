@@ -31,7 +31,6 @@ extern short g_9bd090;
 extern short g_9bd118;
 extern short g_9bd110;
 extern short g_9bd190;
-extern float math_fabsf(float x);
 
 /* FUN_00196ae0 0x196AE0, 1072 bytes */
 int FUN_00196ae0(short *a, short *b, short c)

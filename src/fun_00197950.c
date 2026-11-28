@@ -1,6 +1,5 @@
 #include "symbols.h"
 #include "camera.h"
-extern float math_fabsf(float f);
 
 #pragma opt_unroll_loops off
 

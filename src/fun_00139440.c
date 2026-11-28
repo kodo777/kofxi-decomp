@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern void side_flushPending(void);
-extern void FUN_00139620(void);
-extern void FUN_001394b0(int);
 extern void FUN_00130800(void);
 extern char s_3dc708[];
 extern char g_4158b0;

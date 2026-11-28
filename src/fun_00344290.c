@@ -1,7 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_0010cb50(void);
-extern void FUN_0010caf0(int, int);
 extern void FUN_00154700(void);
 extern void FUN_002099d0(void (*fn)(void));
 extern void scene_MainMenu_D(void);

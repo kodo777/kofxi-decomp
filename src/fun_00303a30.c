@@ -1,8 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern long fptodp(float f);                 /* 0x1224C0 */
-extern float math_fabsf(float f);            /* 0x12EFB0 */
+extern long fptodp(float f);            /* 0x12EFB0 */
 extern void FUN_00314430(int, long, long, long, long, long, int);
 
 void FUN_00303a30(float *p) {

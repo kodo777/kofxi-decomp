@@ -2,7 +2,6 @@
 
 extern float sqrtf(float);
 extern int floatToFixed16(float);
-extern float FUN_001427d0(float, float);
 
 static inline float FUN_00142bb0_inline()
 {

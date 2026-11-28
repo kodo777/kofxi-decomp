@@ -3,7 +3,6 @@
 
 extern void FUN_0016b500(void *p);
 extern void FUN_0017ec50(unsigned char *p);
-extern void FUN_00141b90(void *p);
 
 /* FUN_00170970 0x170970, 96 bytes */
 void FUN_00170970(unsigned char *arg)

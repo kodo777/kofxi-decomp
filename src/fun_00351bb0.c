@@ -8,7 +8,6 @@ extern char g_9e95a0[];
 extern int g_1dfbec0;
 extern void (*g_1dfbe80)(void);
 extern int FUN_002eda40(char *a, char *b);
-extern void FUN_00128ee0(int a);
 extern void FUN_00346c60(int a);
 extern void FUN_002099d0(void (*fn)(void));
 

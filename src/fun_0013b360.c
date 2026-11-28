@@ -2,7 +2,6 @@
 
 extern unsigned char g_415bf0;
 extern unsigned char g_415bc0[];
-void FUN_0013b290(void);
 
 /* FUN_0013b360 0x13B360, 192 bytes */
 unsigned char FUN_0013b360(void)

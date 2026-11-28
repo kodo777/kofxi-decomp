@@ -1,14 +1,5 @@
 #include "symbols.h"
-extern void FUN_001103a8(int);
-extern void FUN_0011bc88(int);
-extern int  FUN_00116518(char *);
-extern int  FUN_001164c8(void);
-extern void FUN_00115778(void);
-extern void FUN_00111f08(void);
-extern void FUN_0011c918(int);
-extern void FUN_00115098(void);
 extern void FUN_0011c188(int);
-extern int  FUN_00115fe8(void *, int, char *);
 extern void FUN_001a3d10(void);
 extern int  FUN_001a7f60(void);
 extern char s_3df440[];
@@ -25,9 +16,6 @@ typedef struct Slot {
 } Slot;
 extern Slot g_366440[];
 extern void FUN_0010f948(void *, ...);
-extern int FUN_00115c50(void *);
-extern int FUN_001159b8(int, int, int, void *);
-extern int FUN_00115bc0(int);
 extern char D_3DF520[];
 extern char D_3DF540[];
 extern char D_3DF560[];

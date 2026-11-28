@@ -4,9 +4,7 @@ extern char g_1d32140[];
 extern char g_1d320d0[];
 extern char g_1d321a0[];
 extern char g_1d32da0[];
-extern void FUN_001016b0(void *p, short a, int b, int c, int d, int e, int f, int g);
 extern void FUN_001017f0(void *p, int a);
-extern void FUN_00101970(void *p, int a);
 extern void FUN_00101150(int a, int b);
 
 /* FUN_00309250 0x309250, 992 bytes */

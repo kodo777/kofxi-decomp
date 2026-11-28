@@ -4,8 +4,6 @@
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd; unsigned char pe[5]; unsigned char b13; unsigned char pf[4]; float f18; } TA;
 typedef struct { int i0; short h4, h6; float f8; } TB;
 typedef struct { int i0; short pad[2]; short h8, ha; float fc; } TC;
-
-extern void FUN_001325d0(void);
 extern void FUN_00134000(void);
 extern void FUN_001338a0(void);
 extern void FUN_001334a0(void);
@@ -27,13 +25,11 @@ extern int FUN_00323b40(int, int);
 extern int FUN_00323b70(int, int);
 extern void FUN_00323980(int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_0014e340(void);
 extern void FUN_00350d80(void);
 extern void FUN_003541d0(int, void *);
 extern int FUN_00342e90(void);
 extern float FUN_00322e60(int, int);
 extern int FUN_00132290(int, int, int);
-extern int FUN_00131cd0(void);
 
 /* FUN_00131480 0x131480, 2032 bytes */
 void FUN_00131480(void)

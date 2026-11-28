@@ -2,7 +2,6 @@
 
 extern char s_405398[];
 extern void FUN_0010f948(char *s);
-extern int FUN_00128ef8(void);
 extern void FUN_002099d0(void (*fn)(void));
 extern int FUN_002ed460(int *p, int n);
 extern void FUN_00350c30(void);

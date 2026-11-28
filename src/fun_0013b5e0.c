@@ -3,11 +3,9 @@
 #include "../include/scene.h"
 
 extern unsigned char FUN_0018a1c0(void);
-extern unsigned char FUN_0013b360(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_00321410(void *p, int a);
-extern void FUN_0014b240(void);
 
 /* FUN_0013b5e0 0x13B5E0, 320 bytes */
 void FUN_0013b5e0(void)

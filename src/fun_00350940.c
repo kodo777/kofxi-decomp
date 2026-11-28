@@ -8,7 +8,6 @@ extern int FUN_002245e8(int a);
 extern int FUN_002eda40(int a, int b);
 extern void FUN_0010f948(char *s, int v);
 extern void FUN_002f1618(int a);
-extern int FUN_0012a0f8(char *s);
 extern void FUN_002ebe08(int a, char *b, int c, int d, char *e, int f, int g, int h);
 extern void FUN_003509a0(void);
 extern void FUN_003509e0(void);

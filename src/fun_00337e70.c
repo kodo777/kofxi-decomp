@@ -17,7 +17,6 @@ typedef struct {
 
 
 extern char s_404b90[];
-extern void FUN_0014d0e0(void);
 extern void FUN_00301ae0(int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_003302f0(void);

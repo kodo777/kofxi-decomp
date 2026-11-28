@@ -10,7 +10,6 @@ typedef struct Obj {
 
 extern int FUN_001635f0(unsigned a, unsigned char b);
 extern Obj *FUN_00164aa0(int, int, void *, int, int, void *);
-extern float FUN_0012f9c0(unsigned a, unsigned char b);
 extern void FUN_0016b440(Obj *);
 extern void FUN_00141cf0();
 

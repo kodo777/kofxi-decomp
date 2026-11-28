@@ -3,7 +3,6 @@
 extern int g_9bda38;
 extern int g_9bda40;
 extern unsigned char g_9bda50;
-extern void FUN_0012f960(void);
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(int);
 extern unsigned char *FUN_0018a040(int);

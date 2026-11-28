@@ -4,7 +4,6 @@ typedef struct { short *p; } Inner;
 extern Inner *FUN_00189f60(int);
 extern void FUN_00143850(char *obj, unsigned short a);
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
-extern float math_fabsf(float x);
 
 /* FUN_00146b50 0x146B50, 1168 bytes */
 int FUN_00146b50(unsigned short *p, char *obj)

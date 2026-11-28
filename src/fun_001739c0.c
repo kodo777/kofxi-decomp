@@ -5,8 +5,7 @@ extern void FUN_0019f4e0(int a);           /* 0x19F4E0 */
 extern void FUN_0019f4f0(void);            /* 0x19F4F0 */
 extern void FUN_0019f500(void);            /* 0x19F500 */
 extern void FUN_001a0560(void);            /* 0x1A0560 */
-extern void FUN_00173c20(int *p);          /* 0x173C20 */
-extern void FUN_0012fff0(void);            /* 0x12FFF0 */
+extern void FUN_00173c20(int *p);            /* 0x12FFF0 */
 
 /* FUN_001739c0 0x1739C0, 256 bytes */
 void FUN_001739c0(void)

@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern void FUN_00141c70(char *p);
-
 /* FUN_0014a6e0 0x14A6E0, 528 bytes */
 void FUN_0014a6e0(char *p)
 {

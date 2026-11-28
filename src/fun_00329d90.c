@@ -5,7 +5,6 @@ extern signed char g_1dcf2a0;
 extern unsigned char g_9bdb10;
 extern void side_resetByMode(int, int);
 extern void FUN_00322b60(void);
-extern void FUN_0014e340(void);
 extern int FUN_00323b40(int a, int b);
 extern unsigned short FUN_00171b30(int a, int b);
 

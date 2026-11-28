@@ -6,7 +6,6 @@ extern void FUN_0016b500(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_00141b90(void *);
 
 typedef struct { char a[0x248]; } Row;
 typedef struct { char pad[0x507]; unsigned char b; } V507;

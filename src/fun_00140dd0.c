@@ -1,9 +1,7 @@
 #include "symbols.h"
 
 extern char *FUN_0018dc80(int p, int a, int b, int c);
-extern void FUN_00140350(int a, char *o);
 extern void FUN_00140740(int a, char *o);
-extern void FUN_001408f0(int a, char *o);
 extern void FUN_00140c00(int a, char *o);
 
 /* FUN_00140dd0 0x140DD0, 368 bytes */

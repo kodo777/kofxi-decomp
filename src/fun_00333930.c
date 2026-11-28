@@ -11,7 +11,6 @@ extern void FUN_00336d00(void);
 extern void FUN_00333d60();
 extern void FUN_00334170();
 extern void FUN_00331760();
-extern void FUN_0014caf0(int);
 extern void FUN_0014e3f0(int, int);
 extern short FUN_001a3420(int, int, int);
 extern char s_404648[];
