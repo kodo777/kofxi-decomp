@@ -399,7 +399,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 387 | 0x3087d0 | list_getLast | 48 | leaf | - |  | matched | src/fun_003087d0.c |
 | 388 | 0x309740 | FUN_00309740 | 48 | leaf | - |  | matched | src/fun_00309740.c |
 | 389 | 0x3128d0 | FUN_003128d0 | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
-| 390 | 0x312900 | FUN_00312900 | 48 | leaf | rodata1 |  | matched | src/fun_00312900.c |
+| 390 | 0x312900 | FUN_00312900 | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
 | 391 | 0x3208d0 | FUN_003208d0 | 48 | leaf | - |  | matched | src/fun_003208d0.c |
 | 392 | 0x322180 | FUN_00322180 | 48 | leaf | - |  | matched | src/fun_00322180.c |
 | 393 | 0x324230 | FUN_00324230 | 48 | leaf | - |  | matched | src/fun_00324230.c |

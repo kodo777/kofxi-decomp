@@ -2229,7 +2229,6 @@ segments:
       - [0x212890, c, fun_00312790]   # game
       - [0x212920, c, fun_00312820]   # game
       - [0x2129D0, c, fun_003128d0]   # game
-      - [0x212A00, c, fun_00312900]   # game
       - [0x212A30, c, fun_00312930]   # game
       - [0x212B10, c, fun_00312a10]   # game
       - [0x212B30, c, fun_00312a30]   # game
