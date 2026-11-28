@@ -4,7 +4,6 @@
 extern unsigned char g_9bda50;
 extern unsigned int g_411d18;
 extern char s_3de8c0[];
-extern void FUN_00192190(void);
 extern int FUN_00323b40(int a, int b);
 
 /* FUN_00191dd0 0x191DD0, 960 bytes */

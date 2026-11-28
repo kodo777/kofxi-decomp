@@ -3,14 +3,12 @@
 extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003347c0();
-extern void FUN_00334e00();
 extern int FUN_00336520(int, int);
 extern int FUN_003367c0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
 extern void FUN_001a4610(int);
 extern char s_404648[];
-extern void FUN_00331760();
 #define S8(x) (*(signed char *)&(x))
 
 /* FUN_003342d0 0x3342D0, 1264 bytes */

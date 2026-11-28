@@ -12,8 +12,6 @@ extern int FUN_00336520(int, int);
 extern int FUN_003367c0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_003361d0();
-extern void FUN_003363a0();
-extern void FUN_00331760();
 extern void FUN_002fec10();
 extern void FUN_002ff1f0();
 

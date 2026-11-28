@@ -17,7 +17,6 @@ typedef struct T32aa30 {
 } T32aa30;
 
 extern char s_404580[];
-extern void FUN_0032a880(void);
 extern void FUN_00321c20(T32aa30 *);
 extern void FUN_0032a010(void *);
 extern void FUN_0032a750(T32aa30 *);

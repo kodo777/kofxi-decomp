@@ -4,7 +4,6 @@ extern int g_9bd3a0;
 extern int FUN_0011c188();
 extern int FUN_0011c3a8();
 extern int FUN_001a4270();
-extern void FUN_0032c930();
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;

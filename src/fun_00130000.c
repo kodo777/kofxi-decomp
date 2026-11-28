@@ -8,7 +8,6 @@ extern char s_3dc470[];
 extern void side_resetByMode(void);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void scene_setLabel(char *);
 extern void gfx_setFadeColors(int, int, int);
 
 void scene_AttractRanking(int p)

@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "actor.h"
 
-extern void FUN_0031f480(void);
-
 /* FUN_001618e0 0x1618e0, 208 bytes */
 void FUN_001618e0(void)
 {

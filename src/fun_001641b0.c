@@ -3,7 +3,6 @@
 extern void FUN_00189cd0();
 extern int FUN_0012e8c0();
 extern int FUN_0012e8f0();
-extern void FUN_00173b90();
 extern void FUN_00173b30();
 extern void FUN_001601c0();
 extern unsigned char *FUN_00189fe0();

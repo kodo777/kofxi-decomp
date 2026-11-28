@@ -7,7 +7,6 @@ extern void FUN_001681e0(char *o);
 extern void FUN_0016abf0(char *o);
 extern void FUN_00185fb0(char *o);
 extern short FUN_00181ac0(char *o);
-extern short FUN_00149df0(char *o);
 extern int side_getMemberM01(int);
 extern void *charRes_get(int);
 

@@ -1,5 +1,4 @@
 #include "symbols.h"
-extern void FUN_001a1520(void);
 typedef struct {
     void *vt;
     int a;

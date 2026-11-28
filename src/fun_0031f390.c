@@ -1,6 +1,4 @@
 #include "symbols.h"
-void FUN_0014c6e0(void);
-void FUN_0012ee10(void);
 
 void FUN_0031f390(void) {
     if (g_9e9738 != 0) {

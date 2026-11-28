@@ -2,9 +2,7 @@
 
 extern int FUN_001635f0(unsigned a, unsigned char b);
 extern void FUN_0018b4f0(char *);
-extern short FUN_00149df0(char *);
 extern void FUN_0016af30(char *);
-extern void FUN_00163630(char *);
 
 /* FUN_00163a50 0x163a50, 304 bytes */
 void FUN_00163a50(int arg)

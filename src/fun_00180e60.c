@@ -14,7 +14,6 @@ extern void FUN_0012fe90(unsigned a, int b);
 extern void FUN_00185fc0(void);
 extern void FUN_00180070(void *p);
 extern void FUN_001800d0(void *p);
-extern void FUN_00168240(void *p, int v);
 
 /* FUN_00180e60 0x180E60, 640 bytes */
 short FUN_00180e60(char *p)

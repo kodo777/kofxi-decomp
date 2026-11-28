@@ -39,8 +39,6 @@ typedef struct PObj {
 
 extern int FUN_001601a0(void *);
 extern void FUN_00164740(void *, void *);
-extern void FUN_00173260(int, int);
-extern int FUN_001732c0(int, int);
 extern int FUN_00189e10(int);
 extern PEnt *FUN_0018a040(int);
 extern short g_9bda60;

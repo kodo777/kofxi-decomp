@@ -5,7 +5,6 @@ extern void FUN_0017dac0(int a, unsigned char *b, int c);
 extern void FUN_0014a8f0(unsigned char *a);
 extern void FUN_001852a0(int a);
 extern void FUN_00185720(int a);
-extern void FUN_00185050(int a);
 
 /* FUN_00184ef0 0x184EF0, 352 bytes */
 void FUN_00184ef0(int a)

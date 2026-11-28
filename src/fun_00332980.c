@@ -8,17 +8,12 @@ typedef struct TData {
 
 extern char s_404648[];
 extern void FUN_00332f20(void);
-extern void FUN_00333180(void);
-extern void FUN_00331760(void);
 extern void FUN_0032ff70(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void FUN_00336ea0(void (*fn)(void), int v, int a, int b, int c, int d);
 extern int g_1dde7f4;
 extern int FUN_003365e0(signed char a, signed char b, signed char c);
-extern int FUN_003366d0(signed char a, signed char b, signed char c);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_001a2e20(unsigned char);
-extern void FUN_001a30f0(unsigned char, int);
 extern int g_1dde7f0[];
 extern signed char g_9cb250[];
 

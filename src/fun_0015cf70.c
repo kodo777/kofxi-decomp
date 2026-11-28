@@ -3,10 +3,8 @@
 
 extern unsigned char FUN_0015cbe0();
 extern void FUN_0019f2d0();
-extern void FUN_0019f2e0();
 extern void FUN_0019f2f0();
 extern void FUN_0019f400();
-extern void FUN_0019f420();
 extern void FUN_0019f430();
 extern char g_9b4074;
 

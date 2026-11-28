@@ -9,8 +9,6 @@ extern unsigned short g_9bb6b8[];
 extern unsigned char  g_9bb6a8[];
 extern unsigned short g_9bb6c0[];
 extern unsigned char  g_gameMode;
-extern int FUN_0017c330(int);
-extern int FUN_0017c410(int);
 
 /* FUN_0017c0a0 0x17C0A0, 528 bytes */
 void FUN_0017c0a0(void)

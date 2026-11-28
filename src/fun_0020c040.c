@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-void FUN_0020c0f0(void);
-
 /* FUN_0020c040 0x20C040, 176 bytes; same shape as FUN_0020d380 */
 void FUN_0020c040(void)
 {

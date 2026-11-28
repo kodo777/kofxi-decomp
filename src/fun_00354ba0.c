@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_00354160(void);
-
 /* FUN_00354ba0 0x354BA0 */
 int FUN_00354ba0(void)
 {

@@ -2,7 +2,6 @@
 
 typedef struct E180740 { int v; int pad[8]; } E180740;
 extern E180740 g_9b4088[];
-extern unsigned int FUN_0018a250(unsigned int a);
 extern int actor_getSide(unsigned int a);
 extern int *FUN_00189f60(unsigned int a);
 extern void FUN_001806c0(void *a);

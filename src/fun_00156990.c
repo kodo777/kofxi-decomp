@@ -14,7 +14,6 @@ typedef struct Obj {
 
 extern FadeEnt g_9b4080[];
 extern signed char g_9b4070[];
-void FUN_00156450(unsigned char a);
 
 /* FUN_00156990 0x156990, 256 bytes */
 int FUN_00156990(unsigned char *p, Obj *o)

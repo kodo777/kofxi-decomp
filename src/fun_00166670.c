@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern unsigned char FUN_00164b90(unsigned short, unsigned char, unsigned short);
-
 int FUN_00166670(char *p, unsigned short a1, unsigned char flag) {
   unsigned char t = FUN_00164b90(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), a1) & 0xF0;
   if (flag & 1) {

@@ -6,7 +6,6 @@ typedef struct { int a; In24 *p; } H24;
 typedef struct { char pad[0x10]; In24 *f10; char pad2[4]; } Ent24;
 typedef struct { char pad[0x10]; In20 *f10; } Ent20;
 extern Ent24 g_1dc9410[];
-extern void FUN_00322b00(Ent20 *p);
 extern void FUN_00322b40(Ent24 *p);
 
 /* FUN_003236d0 0x3236D0, 176 bytes */

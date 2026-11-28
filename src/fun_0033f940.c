@@ -27,7 +27,6 @@ extern int g_3d3ea8[];
 extern int g_3d3eb8[];
 extern unsigned int g_3d3ef8[];
 extern unsigned char g_3d3f08[];
-extern int FUN_00340470(int, int, int);
 extern void FUN_00155ca0(void *);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);

@@ -4,10 +4,8 @@
 extern unsigned char FUN_0015cbe0();
 extern void FUN_0015cde0();
 extern void FUN_0019f2d0();
-extern void FUN_0019f2e0();
 extern void FUN_0019f2f0();
 extern void FUN_0019f400();
-extern void FUN_0019f420();
 extern void FUN_0019f430();
 extern signed char g_9b4074;
 extern float g_360d50, g_360d54, g_360d58, g_360d5c, g_360d60, g_360d64, g_360d68;

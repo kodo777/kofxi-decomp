@@ -8,7 +8,6 @@ extern int *FUN_0018a040(int);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
-extern void FUN_00302bf0(void *, int, int, int, int);
 
 extern unsigned short g_3d2640[][6];
 extern int g_3d2790[];

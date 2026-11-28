@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 typedef struct { char pad[1]; unsigned char state; } St191cf0;
-
-extern void FUN_00192190(void);
 extern int FUN_00323b40(int, int);
 extern char s_3de8c0[];
 

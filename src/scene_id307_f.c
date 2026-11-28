@@ -3,7 +3,6 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void result_createTask(int, int);
 
 /* scene_Id307_F 0x3291D0, 160 bytes */
 void scene_Id307_F(int p)

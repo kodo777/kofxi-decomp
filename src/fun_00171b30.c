@@ -6,7 +6,6 @@ typedef struct Slot171b30 {
 } Slot171b30;
 
 extern Slot171b30 D_9B48C0[];
-extern void FUN_001717c0(void);
 
 /* FUN_00171b30 0x171B30, 176 bytes */
 unsigned short FUN_00171b30(int i, unsigned int k)

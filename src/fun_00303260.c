@@ -6,9 +6,7 @@ extern unsigned int g_1cb0c68;
 extern unsigned int g_1cb0c60;
 extern void FUN_00303170();
 extern void FUN_003020a0();
-extern void FUN_003021d0();
 extern void FUN_00302280();
-extern void FUN_00302330();
 extern void FUN_00302410();
 
 /* FUN_00303260 0x303260, 480 bytes */

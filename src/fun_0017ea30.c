@@ -3,8 +3,6 @@
 
 extern void FUN_00180070(void *p);
 extern int FUN_00162030(int);
-extern void FUN_001732c0(int a, int b);
-extern int FUN_0031f460(int idx, int val);
 extern void FUN_001681a0(void *p, int idx);
 extern unsigned short FUN_0018ade0(int a);
 extern void side_setH12(int a, unsigned short v);

@@ -12,7 +12,6 @@ extern void slots_releaseAll(void);
 extern void slots32_release(void);
 extern void FUN_00130840(int);
 extern void side_setReady(void);
-extern void scene_setLabel(char *);
 extern void FUN_00130800(void);
 
 void scene_AttractLeaderSel(int p)

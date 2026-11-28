@@ -2,7 +2,6 @@
 
 extern void FUN_00189cd0();
 extern void FUN_003036f0();
-extern void FUN_00173b90();
 extern void *charRes_get();
 extern char s_3636e8[];
 

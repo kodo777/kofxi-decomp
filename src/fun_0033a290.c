@@ -1,7 +1,5 @@
 #include "symbols.h"
-extern void FUN_001a0b80(int);
 extern void FUN_002ff690(void);
-extern void scene_MainMenu_E(void);
 extern unsigned char g_9cb288;
 
 /* FUN_0033a290 0x33A290, 256 bytes */

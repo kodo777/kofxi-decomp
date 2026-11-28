@@ -4,7 +4,6 @@ typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsig
 typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
 extern char s_3dd0d8[], s_3dd0e8[];
-extern void FUN_001516d0(void);
 extern void FUN_00152f20(Rec *r, int idx);
 extern void FUN_00150e70(void *p, float a, float b, float c, float d, float e, float f);
 extern void FUN_00150ee0(void *p, int a, int b, int c, int d, unsigned int e);

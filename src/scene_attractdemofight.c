@@ -4,10 +4,7 @@ extern int  g_9bda38;
 extern int  g_9bda48;
 extern int  g_1d4d910;
 extern char s_4035f8[];
-
-extern void FUN_001307e0(int, int);
 extern void gfx_setFadeColors(int, int, int);
-extern void scene_setLabel(char *);
 
 void scene_AttractDemoFight(int p)
 {

@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void FUN_00173260(int a, int b);
 extern void array_setS16(short *arr, int idx, short val);
 
 /* FUN_0019cb20 0x19CB20, 80 bytes */

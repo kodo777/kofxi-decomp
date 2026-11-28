@@ -2,7 +2,6 @@
 extern void task_initPool(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void result_createTask(int, int);
 
 void scene_Id200(int p)
 {

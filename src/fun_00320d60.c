@@ -5,8 +5,6 @@ extern void FUN_00197ff0(void);
 extern void side_resetByMode(void);
 extern void FUN_00153830(void);
 extern void FUN_0014b510(int);
-extern void FUN_0032d170(void);
-extern void FUN_0018f790(void);
 extern void FUN_0018d6c0(void);
 extern void FUN_0018d640(void);
 extern int FUN_003211f0(unsigned char *p);

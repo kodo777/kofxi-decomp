@@ -5,11 +5,9 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void FUN_001a0b80(int);
 extern void FUN_00305940(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void FUN_002ff690(void);
-extern void scene_MainMenu_E();
 
 void scene_MainMenu_A(void)
 {

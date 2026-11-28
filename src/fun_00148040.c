@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern int FUN_00143850(char *p, unsigned short v);
-extern short FUN_0018a250(unsigned char x);
 extern int math_compareOp(int a, int b, int op);
 
 /* FUN_00148040 0x148040, 144 bytes */

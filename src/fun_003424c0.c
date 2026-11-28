@@ -5,11 +5,6 @@ extern unsigned char g_9bda08;
 extern int g_1ddea64;
 extern int g_1ddea68;
 extern void FUN_00301fd0(void);
-extern void scene_Id307_A(void);
-extern void scene_Id307_B(void);
-extern void scene_Id307_C(void);
-extern void scene_Id307_F(void);
-extern void scene_Id307_G(void);
 
 /* FUN_003424c0 0x3424C0, 448 bytes */
 void FUN_003424c0(void)

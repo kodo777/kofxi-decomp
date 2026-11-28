@@ -22,8 +22,6 @@ typedef struct {
 } Hdr;
 
 extern char s_3de6d8[];
-extern void FUN_00176760(void);
-extern void FUN_0019f590(void *p, int v, int n);
 #define g_tasks ((Task **)g_9ba240)
 
 /* FUN_0017a8f0 0x17A8F0, 208 bytes */

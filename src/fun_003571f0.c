@@ -2,7 +2,6 @@
 #include "challenge.h"
 
 extern unsigned char *FUN_0018a040(int i);
-extern void FUN_00354160(void);
 
 /* FUN_003571f0 0x3571F0, 416 bytes */
 void FUN_003571f0(void)

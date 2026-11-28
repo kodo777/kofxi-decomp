@@ -2,7 +2,6 @@
 
 extern void FUN_00186e70(char *p);
 extern short FUN_00181ac0(char *p);
-extern short FUN_00149df0(char *p);
 extern void FUN_0016abf0(char *p);
 extern void FUN_00186b00(char *p);
 extern void FUN_00185fb0(char *p);

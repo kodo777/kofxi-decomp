@@ -4,7 +4,6 @@ extern volatile int g_363ca0[];
 extern void FUN_0015ef60(unsigned short a, int *b);
 extern void FUN_0017e980(void *p);
 extern void FUN_0017f860(void *p, unsigned short v);
-extern void FUN_00181cd0();
 
 typedef struct S182330 {
     char p0[2];

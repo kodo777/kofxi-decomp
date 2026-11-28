@@ -29,7 +29,6 @@ typedef struct O158 {
 } O158;
 
 extern O158 *FUN_00164aa0();
-extern void FUN_0015c6f0();
 extern char g_35e928[];
 
 /* FUN_00158220 0x158220, 608 bytes */

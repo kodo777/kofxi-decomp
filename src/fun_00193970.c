@@ -2,7 +2,6 @@
 
 extern signed char g_9bcf28;
 extern char s_3de8f0[];
-extern void FUN_00193ac0(void);
 
 /* FUN_00193970 0x193970, 12 bytes */
 void FUN_00193970(void)

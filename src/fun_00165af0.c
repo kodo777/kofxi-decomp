@@ -2,11 +2,9 @@
 #include "scene.h"
 #include "challenge.h"
 extern int FUN_001664f0(char *a);
-extern void FUN_001662d0(char *a);
 extern unsigned short *FUN_00166240(unsigned short a, int b);
 extern void FUN_00165f70(unsigned short a, int b, void *c);
 extern int FUN_00166bc0(char *a, void *b);
-extern int FUN_00166ba0(char *a);
 extern void FUN_001680b0(char *a, void *b, int c);
 extern void FUN_001681a0(char *a, int i);
 extern unsigned short FUN_00165930(char *a);

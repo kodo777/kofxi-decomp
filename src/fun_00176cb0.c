@@ -12,7 +12,6 @@ extern unsigned char g_9babe0[];
 extern unsigned char g_9baf70[];
 extern int g_9ba380[];
 extern void *FUN_0019f660(int n);
-extern void *FUN_0019f590(void *p, unsigned char v, int n);
 
 /* FUN_00176cb0 0x176CB0, 240 bytes */
 void FUN_00176cb0(void)

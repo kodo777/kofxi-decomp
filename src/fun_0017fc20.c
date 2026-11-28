@@ -3,7 +3,6 @@
 #include "actor.h"
 
 extern void FUN_0016abf0(char *p);
-extern short FUN_0018a250(unsigned char x);
 extern char *FUN_00162fc0(int a, int b);
 extern void FUN_0014e3f0(int, int);
 

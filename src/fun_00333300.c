@@ -7,18 +7,14 @@ extern int g_1dde7f4;
 #define g_9bea20x ((PEnt *)&g_9bea20)
 extern unsigned char g_9cb250[];
 extern void FUN_00332f20(void);
-extern void FUN_00333180(void);
 extern void FUN_00306c90(void);
 extern void FUN_00339930(void);
 extern void FUN_003059e0(void (*)(void));
 extern void FUN_00336ea0(void (*)(void), int, int, int, int, int);
 extern void FUN_00336f40(void (*)(void), int, int, int, int, int);
 extern signed char FUN_003365e0(int, int, signed char);
-extern signed char FUN_003366d0(signed char, int, signed char);
 extern int FUN_00336a10(int, signed char);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_001a2e20(int);
-extern void FUN_001a30f0(int, int);
 extern void FUN_001a3180(void);
 extern char s_404650[];
 

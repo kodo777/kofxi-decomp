@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void func_00343480(int);
 extern void FUN_002099d0(SceneFn fn);
 
 /* fun_00343510 0x343510, 112 bytes */

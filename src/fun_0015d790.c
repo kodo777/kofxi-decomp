@@ -3,9 +3,6 @@
 typedef struct V4 {
     float v[4];
 } V4;
-
-
-extern void FUN_0015d550(void);
 extern char s_3dd320[];
 extern signed char g_9b4070[];
 extern signed char g_9b4074;

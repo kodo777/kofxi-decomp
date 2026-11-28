@@ -9,7 +9,6 @@ typedef struct {
 } Slot171d40;
 
 extern Slot171d40 D_9B48C0[];
-extern void FUN_001717c0(void);
 
 static inline unsigned short slotA(Slot171d40 *p, unsigned short k)
 {

@@ -3,7 +3,6 @@
 
 typedef struct { unsigned short v; } H;
 extern int actor_getSide(int);
-extern void FUN_00182320(void *);
 extern void FUN_0018b5a0(void *, int);
 extern void FUN_0017e980(void *);
 extern void FUN_00141a70(void *);

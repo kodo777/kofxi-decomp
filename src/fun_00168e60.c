@@ -2,12 +2,7 @@
 #include "actor.h"
 
 extern void FUN_00168f40(char *a);
-extern void FUN_001690a0(char *a);
-extern void FUN_00169210(char *a);
 extern void FUN_001692f0(char *a);
-extern void FUN_00169440(char *a);
-extern void FUN_00169590(char *a);
-extern void FUN_001696e0(char *a);
 extern void FUN_00169850(char *a);
 
 /* FUN_00168e60 0x168E60, 224 bytes */

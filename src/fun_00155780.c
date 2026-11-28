@@ -5,7 +5,6 @@
 
 extern unsigned char g_9bd9d8;
 extern void FUN_0019f740(int a);
-extern void FUN_001307e0(int a, int b);
 
 static inline void FUN_00155780_body(unsigned char s)
 {

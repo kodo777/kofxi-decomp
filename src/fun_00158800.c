@@ -7,7 +7,6 @@ typedef struct A158800 { short a; char pad[6]; short b; } A158800;
 
 extern E158800 g_9b4084[];
 extern O158800 *FUN_00164aa0(O158800 *, int, void *, int, int, int);
-extern void FUN_001586b0(void);
 
 /* FUN_00158800 0x158800, 176 bytes */
 void FUN_00158800(int a0, O158800 *o, A158800 *a)

@@ -1,7 +1,6 @@
 #include "symbols.h"
 
-extern volatile int g_1cb0c30; /* 0x1CB0C30 */
-extern void FUN_0020c0f0();
+extern volatile int g_1cb0c30;
 
 #define g_1c0a490p (*(__int128 **)&g_1c0a490)
 

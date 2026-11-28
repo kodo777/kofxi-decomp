@@ -6,8 +6,6 @@ typedef struct {
     int  c;
     char e;
 } TD;
-extern void FUN_0032ca40(void);
-extern void FUN_0019f590(void *p, int v, int n);
 void FUN_00198140(int a0, int *out, int a2);
 void FUN_00198200(int a0, int *out, int a2);
 

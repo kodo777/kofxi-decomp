@@ -2,7 +2,6 @@
 #include "divcheck.h"
 
 extern char g_1dde9d0[];
-extern void FUN_00341170();
 extern void FUN_00341860();
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);

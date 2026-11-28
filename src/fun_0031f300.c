@@ -1,5 +1,4 @@
 #include "symbols.h"
-extern void FUN_00303670(void);
 extern void FUN_00154700(void);
 extern void FUN_00156280(void *scene, int a, int b, int c, int d);
 extern char scene_TitleMenu[];

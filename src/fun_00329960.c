@@ -20,7 +20,6 @@ extern void FUN_00322030(void);
 extern int FUN_003036a0(void);
 extern void FUN_003036d0(char *s);
 extern void FUN_003225e0(int a, int b, char *c, int d, int e);
-extern void FUN_00329d90(int a);
 
 /* FUN_00329960 0x329960, 1072 bytes */
 void FUN_00329960(int a)

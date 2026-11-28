@@ -2,7 +2,6 @@
 
 extern char *FUN_0018a010(int a);
 extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
-extern unsigned char FUN_00164b90(int a, unsigned char b, unsigned short c);
 extern short FUN_0018e020(unsigned short a, unsigned short b, unsigned char c);
 extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);

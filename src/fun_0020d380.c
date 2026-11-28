@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 #define g_1c0a490p (*(__int128 **)&g_1c0a490)
-void FUN_0020c0f0(void);
 
 /* FUN_0020d380 0x20D380, 176 bytes */
 void FUN_0020d380(void)

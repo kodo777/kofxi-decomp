@@ -5,7 +5,6 @@
 
 extern unsigned char g_415cf0;
 extern void FUN_002fe1b0(int id, void (*fn)(void), int arg);
-extern void FUN_002fe330(unsigned short id, void (*a)(void), void (*fn)(void));
 extern void FUN_002fdfa0(void (*fn)(void));
 
 void FUN_00300830(void)

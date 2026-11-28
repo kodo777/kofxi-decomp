@@ -4,8 +4,6 @@ typedef struct S13 {
     short x;
 } S13;
 
-extern int FUN_0013c2a0(void *a, void *b);
-
 int FUN_0013c1e0(void *unused, char *self, char *other, int *out) {
     char *c;
     if (other == 0) {

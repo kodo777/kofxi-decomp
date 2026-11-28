@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-void FUN_001a4f20(int a, int b);
-
 /* FUN_0032cf90 0x32CF90, 128 bytes */
 int FUN_0032cf90(void *a, int size)
 {

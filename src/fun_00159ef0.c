@@ -4,7 +4,6 @@ typedef struct S159ef0 { char pad[0xdc]; unsigned dc; char pad2[0xf2 - 0xe0]; un
 typedef struct O159ef0 { char pad[0x10]; S159ef0 *p; } O159ef0;
 
 extern O159ef0 *FUN_00164aa0(O159ef0 *, int, void *, int, int, int);
-extern void FUN_0015c6f0(void);
 extern char g_35e9b8[];
 
 /* FUN_00159ef0 0x159EF0, 176 bytes */

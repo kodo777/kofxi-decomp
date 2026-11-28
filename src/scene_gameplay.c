@@ -6,7 +6,6 @@ extern int  g_1d4d910;
 extern char s_403608[];
 
 extern void gfx_setFadeColors(int, int, int);
-extern void scene_setLabel(char *);
 
 void scene_GamePlay(int p)
 {

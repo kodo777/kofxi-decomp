@@ -5,7 +5,6 @@ extern E80 D_9BB6F4[];
 extern unsigned short g_9bb6b0[];
 extern unsigned short g_9bb6b8[];
 extern unsigned short g_9bb6c0[];
-extern int FUN_0017c330(int);
 
 /* FUN_0019eda0 0x19EDA0, 208 bytes */
 void FUN_0019eda0(unsigned char a)

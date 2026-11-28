@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern void FUN_0015f0a0(void *a, void *b);
-extern void FUN_00164a20(void *a);
 extern void FUN_00164b80(void *a);
 extern int (*g_opTbl_35e8d0[])(unsigned char *, void *);
 

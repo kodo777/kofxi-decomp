@@ -7,7 +7,6 @@ typedef int (*Fn15f6d0)(unsigned char *, void *, int);
 extern Fn15f6d0 g_vecFnTable[16];
 #define g_361d20 g_vecFnTable
 #define g_361da0_ ((Fn15f6d0 *)g_361da0)
-int FUN_0015f340(char *p, int a1);
 
 /* FUN_0015f340 0x15F340, 912 bytes */
 int FUN_0015f340(char *p, int a1)

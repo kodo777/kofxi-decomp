@@ -11,7 +11,6 @@ typedef struct {
 
 extern char s_3de920[];
 extern void FUN_0032cdd0(void);
-extern void FUN_0019f590(void *p, int v, int n);
 
 /* FUN_001982c0 0x1982C0, 192 bytes */
 void FUN_001982c0(int a0, int *out, int a2)

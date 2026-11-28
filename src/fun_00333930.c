@@ -5,8 +5,6 @@ extern int FUN_00336520(int, int);
 extern int FUN_003367c0();
 extern int FUN_003369a0(unsigned short, signed char);
 extern void FUN_00333d60();
-extern void FUN_00334170();
-extern void FUN_00331760();
 extern void FUN_0014e3f0(int, int);
 extern short FUN_001a3420(int, int, int);
 extern char s_404648[];

@@ -3,7 +3,6 @@
 
 extern unsigned char *FUN_0018a040();
 extern void obj_dispatchFlagHandlers();
-extern void FUN_00354160();
 
 typedef struct {
     char pad[0x15a];

@@ -3,7 +3,6 @@
 
 extern unsigned short FUN_00169fd0();
 extern unsigned short FUN_00171b30(int a, int b);
-extern int FUN_00188680(void *a);
 extern int FUN_00164c60(void *a, int b, int c);
 
 /* FUN_001884c0 0x1884c0, 448 bytes */

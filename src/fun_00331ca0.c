@@ -6,8 +6,6 @@ extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_003321e0();
-extern void FUN_00332800();
-extern void FUN_00331760();
 extern char s_404648[];
 #define GO(m) (*(signed char *)&g_gameOpts.m)
 

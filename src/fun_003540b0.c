@@ -13,7 +13,6 @@ typedef struct {
 extern unsigned char g_1dfbf18;
 extern char s_405580[];
 extern char s_352240[];
-extern void scene_MainMenu_E(void);
 extern void FUN_00301fd0(void);
 extern void FUN_0030d680(int a, TaskData *b);
 

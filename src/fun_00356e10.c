@@ -9,7 +9,6 @@ typedef struct Obj49C {
 } Obj49C;
 
 extern Obj49C *FUN_0018a040(int a, int b, int c, int d);
-extern void FUN_00354160(void);
 extern void array_setS16(short *arr, int idx, short val);
 
 /* FUN_00356e10 0x356E10, 176 bytes */

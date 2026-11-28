@@ -3,7 +3,6 @@
 /* scene 0x202 init, variant A' (scene_MainMenu_C, 176 bytes) */
 extern void slots_resetGlobals(void);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_0014bc30(int);
 extern void FUN_00301fd0(void);
 extern void FUN_003303d0(void);
 

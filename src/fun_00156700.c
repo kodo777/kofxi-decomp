@@ -12,7 +12,6 @@ typedef struct FadeEnt {
 } FadeEnt;
 
 extern FadeEnt g_9b4080[];
-extern void FUN_00156450(int);
 
 /* FUN_00156700 0x156700, 528 bytes */
 int FUN_00156700(unsigned char *a, char *p)

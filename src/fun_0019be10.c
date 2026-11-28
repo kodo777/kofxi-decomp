@@ -3,7 +3,6 @@
 typedef struct TaskData { char b0; char b1; char b2; } TaskData;
 
 extern char s_3def48[];
-extern void FUN_0019be70(void);
 
 /* FUN_0019be10 0x19BE10, 96 bytes */
 void FUN_0019be10(char arg)

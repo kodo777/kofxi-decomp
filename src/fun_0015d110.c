@@ -2,7 +2,6 @@
 #include "divcheck.h"
 
 extern char s_3dd320[];
-extern void FUN_0015cf70();
 extern void FUN_0015ca40(float *d, float x, int w, float y, float z);
 
 typedef struct V4 { float x, y, z, w; } V4;

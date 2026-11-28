@@ -2,7 +2,6 @@
 
 extern int FUN_0013db70();
 extern int FUN_0013e1d0();
-extern int FUN_0013de30();
 extern int FUN_0013d2d0();
 extern int FUN_0013d360();
 extern void FUN_0013faf0();

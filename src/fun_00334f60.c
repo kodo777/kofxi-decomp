@@ -1,10 +1,7 @@
 #include "symbols.h"
 extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern void FUN_00335420();
-extern void FUN_00331760();
 extern int FUN_00336520(int a, int b);
-extern int FUN_00336af0(unsigned short a, char b);
 extern unsigned char g_3d2288[];
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
@@ -20,7 +17,6 @@ extern char g_3d1afc[];
 extern Col g_3d1acc;
 extern Col g_3d1af0;
 extern char g_3d2230[];
-void FUN_00334f60(void);
 void FUN_00335250(Arg *arg);
 
 /* FUN_00334f60 0x334F60, 752 bytes */

@@ -2,7 +2,6 @@
 
 
 extern char s_3dd458[];
-extern void FUN_0016aa50(void);
 extern volatile char g_9b4820;
 
 /* FUN_0016a950 0x16A950, 256 bytes */

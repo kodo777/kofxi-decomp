@@ -6,7 +6,6 @@ extern char s_4043d0[];
 
 extern void gfx_setFadeColors(int, int, int);
 extern void side_setReady(void);
-extern void FUN_00328f50(void);
 
 /* scene_GameOver 0x328E10, 160 bytes */
 void scene_GameOver(int p)

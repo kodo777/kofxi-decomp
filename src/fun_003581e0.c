@@ -2,7 +2,6 @@
 
 extern int g_1d11db8;
 extern int pool_freeBlockCoalesce(int a);
-extern void FUN_00358030(int);
 extern void FUN_003540b0(int);
 extern void FUN_002ff690(int);
 extern void scene_TitleMenu(int);
