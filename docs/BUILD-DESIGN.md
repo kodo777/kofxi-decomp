@@ -55,8 +55,15 @@ What this covered, and what we learned about it:
 - `make progress` (scripts/progress.py): **the tracked number.** Game set = functions the classifier labels `game` (2,751 functions, 878,912 bytes, docs/CLASSIFICATION.md). A function counts as matched only if it is defined in C in `src/<unit>.c` (not `INCLUDE_ASM`) **and** its address range in the rebuilt `build/slps.bin` is byte-identical to the original. Bytes are measured to the next function start (padding included), the same measure as the total. Current: **6 / 2751 functions, 592 / 878,912 bytes (0.07%)**. Breaking a constant in a C file drops it to 5 / 544 and prints a note; restoring brings it back.
 - `make objdiff-targets` (scripts/gen_target_objs.py, scripts/gen_objdiff.py): runs splat once more in `build/target_work/` with an empty `src/` so it writes per-function asm for each C unit, assembles that into `build/target/<unit>.o` (the original code, same symbol names, helper `*.NON_MATCHING` symbols stripped) and writes `objdiff.json` (target = those objects, base = `build/src/<unit>.c.o`, progress category `game`). **Not validated with objdiff itself**: it is not installed and CLAUDE.md says to ask before downloading tools. objdiff's MIPS support may not decode R5900-only instructions (`sq`, `lq`, MMI), which appear in function prologues here.
 
+## String literals: `readonly_strings` (verified 2026-11-28, docs/FILE-SPLITS.md)
+- **Default:** CW 3.0.1 b198 puts each C string literal in its own `.data` section.
+- **The original:** strings sit in the data region interleaved with switch tables (`.rodata`), in function order: for example table 0x3DC590 (0x1322C0), the strings of 0x1346C0..0x134850, then table 0x3DC5F0 (0x134C5C). A `.data` string pool could not interleave with `.rodata` like that.
+- **With `#pragma readonly_strings on`:** literals go to `.rodata`, one section per string, deduplicated inside the file, in order of first use, 8-aligned, or 16-aligned when longer than 16 bytes. The merged files reproduce the original pools byte for byte.
+- **Likely a project-wide original setting:** a command-line option (`-str readonly` or similar) rather than a per-file pragma.
+- **Current build:** every one-function unit still uses `extern char s_xxxxxx[]` (MATCHING-TIPS), so only files that own their strings start with the pragma. Whether it can become the build default is tested after the first merges (docs/LOG.md).
+
 ## Not yet tested (open)
-- `mwldps2` vs GNU ld, CW-specific sections (`.sdata`, `.sbss`, `.ctor`) in objects of other functions, string literals in C (`.rodata` with several symbols).
+- `mwldps2` vs GNU ld, CW-specific sections (`.sdata`, `.sbss`, `.ctor`) in objects of other functions; string literals in C: done, see `readonly_strings` above.
 - Several rodata symbols per function (strings, float constants), `.data`/`.bss` splitting; rodata splitting is a splat-stage problem.
 - Large asm files and functions whose tables are shared between functions.
 

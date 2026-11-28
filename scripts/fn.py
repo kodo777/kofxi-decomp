@@ -192,8 +192,19 @@ elif cmd == 'check':
     d = sh(['tools/bin/objdiff-cli', 'diff', '-1', 'build/target/%s.o' % u, '-2', 'build/src/%s.c.o' % u, '-o', '-', '--format', 'json'])
     if d.returncode: print(d.stderr[-800:]); sys.exit(1)
     j = json.loads(d.stdout); L = {s['name']: s for s in j['left']['symbols'] if s.get('kind') == 'SYMBOL_FUNCTION'}; Rt = {s['name']: s for s in j['right']['symbols'] if s.get('kind') == 'SYMBOL_FUNCTION'}
+    # score from the linked image first (as progress.py does): a function whose bytes in build/slps.bin equal the original is 100%,
+    # whatever objdiff says about symbol names (an anonymous `@6` string label vs the target's s_xxxxxx) or offsets inside a
+    # multi-function object (a merged file, docs/FILE-SPLITS.md); objdiff's own % and diff lines are shown only for real differences
+    SA = {m.group(1): int(m.group(2), 16) for m in (re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l) for l in open('config/symbol_addrs.txt')) if m}
+    img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else b''; org = open('analysis/work/SLPS_256.60', 'rb').read()
+    def img_same(n, size):
+        a = SA.get(n, int(n[4:], 16) if re.match(r'FUN_[0-9a-fA-F]{8}$', n) else None)
+        return a is not None and size and img[a - 0xFFF00:a - 0xFFF00 + int(size)] == org[a - 0xFFF00:a - 0xFFF00 + int(size)]
     for n, s in L.items():
         m = Rt.get(n, {}).get('match_percent')
+        if m is not None and img_same(n, s.get('size')):
+            note = '' if s.get('match_percent') == 100.0 else '; objdiff %.1f%% from symbol names/offsets only' % s.get('match_percent', 0)
+            print('%-18s match 100.0%%  (target %s bytes, ours %s bytes; image bytes identical%s)' % (n, s.get('size'), Rt.get(n, {}).get('size'), note)); continue
         print('%-18s match %s%%  (target %s bytes, ours %s bytes)' % (n, '%.1f' % s.get('match_percent', 0) if m is not None else 'MISSING in C', s.get('size'), Rt.get(n, {}).get('size')))
         if m == 100.0 and s.get('match_percent') == 100.0: continue
         li, ri = s.get('instructions', []), Rt.get(n, {}).get('instructions', [])
