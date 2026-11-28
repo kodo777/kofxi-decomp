@@ -2780,7 +2780,6 @@ segments:
       - [0x249340, c, fun_00349240]   # game
       - [0x249380, c, fun_00349280]   # game
       - [0x249490, c, fun_00349390]   # game
-      - [0x249780, c, fun_00349680]   # game
       - [0x249A50, c, fun_00349950]   # game
       - [0x249AD0, c, fun_003499d0]   # game
       - [0x249B30, c, fun_00349a30]   # game
