@@ -646,7 +646,6 @@ segments:
       - [0x5F170, c, fun_0015f070]   # game
       - [0x5F1A0, c, fun_0015f0a0]   # game
       - [0x5F440, c, fun_0015f340]   # game
-      - [0x5F7D0, c, fun_0015f6d0]   # game
       - [0x602A0, c, fun_001601a0]   # game
       - [0x602B0, c, fun_001601b0]   # game
       - [0x602C0, c, fun_001601c0]   # game
