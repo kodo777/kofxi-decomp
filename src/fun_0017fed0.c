@@ -8,7 +8,6 @@ extern unsigned short FUN_0018ae50(int a);
 extern void FUN_0018aea0(int a, unsigned short v);
 extern unsigned short FUN_0018ade0(int a);
 extern void side_setH12(int a, unsigned short v);
-extern unsigned char FUN_0033aaa0(void *a, unsigned char b);
 
 /* FUN_0017fed0 0x17FED0, 416 bytes */
 short FUN_0017fed0(Actor *a, unsigned char b, unsigned char c, unsigned short *out)

@@ -7,7 +7,6 @@ extern void FUN_0014e3f0(int, int);
 extern int FUN_00336a10(int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00339f20(int, int, int);
 extern char FUN_00354360[];
 extern char D_4035A8[];
 extern char scene_MainMenu_B[];

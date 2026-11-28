@@ -3,11 +3,8 @@
 extern int g_1ddfe50;
 void FUN_002099d0(void *p);
 void task_setOrCreate(void *p, int v);
-void FUN_00346f10(void);
 void FUN_003433f0(void);
 void func_003505E0(void);
-void FUN_003506e0(void);
-void FUN_0034e0e0(void);
 
 /* FUN_003505c0 0x3505C0, 288 bytes (two functions: 0x3505c0 and 0x3505e0) */
 void FUN_003505c0(void)

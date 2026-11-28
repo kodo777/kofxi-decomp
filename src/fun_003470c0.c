@@ -2,7 +2,6 @@
 
 extern unsigned short g_1dfbe96;
 extern void FUN_002099d0(SceneFn fn);
-extern void FUN_00346c60(int);
 extern void FUN_00347640(int);
 extern void FUN_0034b090(int);
 extern void FUN_0034f670(int);

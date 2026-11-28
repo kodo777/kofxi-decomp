@@ -4,12 +4,9 @@ extern void task_setOrCreate(void *, int);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_0020d6c0(unsigned short *dst, unsigned short *src);
 extern void FUN_00343460(void *);
-extern void clearBuf_1de4380(void);
 extern char *g_3d4060;
 extern char g_1dedddc0[];
 extern void FUN_003433f0(void);
-extern void FUN_003483b0(void);
-extern void FUN_003480e0(void);
 
 /* FUN_00347410 0x347410, 224 bytes */
 void FUN_00347410(void)

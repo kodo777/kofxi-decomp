@@ -18,20 +18,11 @@ typedef struct {
 
 extern char s_404b90[];
 extern void FUN_003059e0(void *);
-extern void FUN_003302f0(void);
-extern void FUN_00330330(void);
-extern void FUN_00330970(void);
 extern void FUN_00338b80(void);
 extern void FUN_003383d0(void);
-extern void FUN_00333300(void);
 extern void FUN_0033c9c0(void);
-extern void FUN_0033c510(void);
 extern void FUN_00336ea0(void (*fn)(void), char v, char a, short b, int c, int d);
 extern void FUN_00336f40(void (*fn)(void), char v, char a, short b, int c, int d);
-extern int FUN_0033a220(void);
-extern void FUN_0033a290(void);
-extern void FUN_0033a510(void);
-extern void FUN_0033cc90(int);
 
 /* FUN_00337e70 0x337E70, 1376 bytes */
 void FUN_00337e70(void)

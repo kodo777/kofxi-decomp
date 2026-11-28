@@ -44,7 +44,6 @@ extern void FUN_001380f0(void);
 extern void FUN_00137ba0(void);
 extern void FUN_00137fc0(void);
 extern int FUN_00323b40(int, int);
-extern void FUN_00350d80(void);
 extern void side_resetByMode(void);
 
 /* FUN_00136040 0x136040, 2400 bytes */

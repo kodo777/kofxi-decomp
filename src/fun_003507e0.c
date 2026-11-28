@@ -13,11 +13,7 @@ extern char g_3d4310[];
 extern char g_3d4530[];
 struct SV { int a; int b[16]; int c; int d; int e[16]; int f; };
 extern struct SV g_1dedddc0;
-extern void FUN_00350810(void);
-extern void FUN_00350850(void);
-extern void FUN_003508e0(void);
 extern void FUN_00347010(void);
-extern void FUN_00348680(void);
 
 /* FUN_003507e0 0x3507E0 */
 void FUN_003507e0(void)

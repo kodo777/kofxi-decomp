@@ -1,7 +1,5 @@
 #include "symbols.h"
 #include "scene.h"
-
-extern void FUN_0033ab40(void);
 extern unsigned char FUN_0033a9b0(void *a, void *b, int c);
 extern unsigned char actor_getSide(unsigned int id);
 

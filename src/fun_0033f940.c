@@ -34,8 +34,6 @@ extern void FUN_00302b40(void *, int, int, int, int, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
 extern void FUN_00302e00(void *, int, int, int, int);
 extern void FUN_00302e50(void *, int, int, int, int, int);
-extern void FUN_003404d0(int, int, int, int);
-extern void FUN_00340680(int, int, int);
 
 void FUN_0033f940(void **self)
 {

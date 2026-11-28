@@ -2,7 +2,6 @@
 
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 extern void FUN_002099d0(SceneFn fn);
-extern void FUN_00343420(void);
 
 /* FUN_00343460 0x343460 */
 void FUN_00343460(int a)

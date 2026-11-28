@@ -16,8 +16,6 @@ extern unsigned short g_415960;
 extern unsigned char g_4159a0[];
 extern int FUN_00171b30(int a, int b);
 extern void FUN_0014e3f0(int a, int b);
-extern int FUN_00351290(void);
-extern int FUN_00351300(void);
 
 /* FUN_00137710 0x137710, 1168 bytes */
 void FUN_00137710(PickTask *task)

@@ -2,13 +2,10 @@
 
 extern void task_setOrCreate(void *, int);
 extern void FUN_00343460(void *);
-extern void clearBuf_1de4380(void);
 extern char g_1dedddc0[];
 extern char *g_3d4068;
 extern int g_1de42c4, g_1de42c8, g_1de42cc, g_1de42d0, g_1de42d4;
 extern void FUN_003433f0(void);
-extern void FUN_0034b230(void);
-extern void FUN_00348960(void);
 
 /* FUN_00348830 0x348830, 304 bytes */
 void FUN_00348830(void)

@@ -9,7 +9,6 @@ extern void FUN_00330220(void *);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302cb0(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00334c10(int, int, int);
 extern char g_3d20d0[];
 extern Col g_3d21d8;
 extern Col g_3d21c0;

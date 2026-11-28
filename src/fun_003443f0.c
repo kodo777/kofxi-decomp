@@ -4,12 +4,7 @@ extern int FUN_001a3420(int, int, int);
 extern int FUN_00342af0(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343630(void *);
-extern void FUN_00343000(void);
 extern void FUN_00343580(void *);
-extern void FUN_00344290(void);
-extern void FUN_00344530(void);
-extern void FUN_00351fd0(void);
-extern void FUN_003520f0(void);
 
 /* D_3443F0 0x3443F0, 320 bytes */
 void D_3443F0(void)

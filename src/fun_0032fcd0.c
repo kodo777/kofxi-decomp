@@ -6,8 +6,6 @@ typedef struct S32fcd0 {
     short f2;
     short f4;
 } S32fcd0;
-extern void FUN_003302f0(void);
-extern void FUN_00330970(void);
 extern char s_404648[];
 
 /* fun_0032fcd0 0x32FCD0, 112 bytes */

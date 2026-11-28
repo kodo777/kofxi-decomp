@@ -1,8 +1,6 @@
 #include "symbols.h"
 
 extern unsigned short g_1ddeae0;
-extern void input_updateEdges(unsigned short, int);
-extern void FUN_00346c60(int);
 
 /* FUN_003440d0 0x3440D0, 256 bytes */
 int FUN_003440d0(unsigned short *p)

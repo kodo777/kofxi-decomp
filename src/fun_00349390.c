@@ -12,16 +12,13 @@ extern char s_3d6e10[];
 extern char s_3d6e50[];
 extern char s_3d6e90[];
 extern char s_3d6ed0[];
-extern void FUN_00348d80(void);
 extern void FUN_002099d0(void (*)(void));
 extern void FUN_0020e370(int, int, int, char *, char *);
 extern void FUN_0020e440(int, int, char *, char *);
 extern void FUN_0020e4e0(int, int, int, char *, char *);
 extern void FUN_0020dda0(int, int, char *);
 extern char s_3d6a50[];
-void FUN_00349390(void);
 void func_003493B0(void);
-void FUN_00349680(void);
 
 void FUN_00349390(void)
 {

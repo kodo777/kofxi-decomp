@@ -6,10 +6,6 @@ extern void FUN_002099d0(void (*fn)(void));
 extern int FUN_00221a58(int a);
 extern int FUN_002eda40(int a, int b);
 extern void FUN_0010f948(char *s, int v);
-extern void FUN_003509a0(void);
-extern void FUN_003509e0(void);
-extern void FUN_00350af0(void);
-extern void FUN_00350950(void);
 
 extern int g_1ddead0;
 extern int g_3d40a0;

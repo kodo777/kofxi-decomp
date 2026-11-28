@@ -1,13 +1,10 @@
 #include "symbols.h"
 
 extern void task_setOrCreate(void *, int);
-extern void clearBuf_1de4380(void);
 extern void FUN_00127120(void *, void *, int);
 extern void FUN_0020d6c0(void *, void *);
 extern void FUN_00343460(void *);
 extern void FUN_003433f0(void);
-extern void FUN_003483b0(void);
-extern void FUN_003480e0(void);
 extern int g_1dfbe80;
 extern char *g_3d4060;
 extern char g_1dedddc0[];

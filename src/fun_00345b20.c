@@ -1,9 +1,6 @@
 #include "symbols.h"
 extern void FUN_002099d0(SceneFn);
 extern int g_1dfbe80;
-extern void FUN_00345690(void);
-extern void FUN_003457e0(void);
-extern void FUN_00344380(void);
 
 /* FUN_00345b20 0x345B20, 464 bytes */
 void FUN_00345b20(void)

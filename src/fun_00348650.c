@@ -4,8 +4,6 @@ extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_002099d0(void (*fn)(void));
 extern int g_1dedd88;
 extern int g_1dedddc0;
-extern void FUN_00348680(void);
-extern void FUN_003486d0(void);
 
 /* FUN_00348650 0x348650 */
 void FUN_00348650(void)

@@ -3,11 +3,9 @@
 extern int FUN_00345df0();
 extern void FUN_00345d70();
 extern void FUN_00345db0();
-extern void FUN_00346c60(int);
 extern char g_1ddeb00[];
 extern int g_3d41d0;
 extern int g_3d41cc;
-extern void FUN_00345f70(void);
 
 /* FUN_00345e50 0x345E50, 288 bytes */
 void FUN_00345e50(void)

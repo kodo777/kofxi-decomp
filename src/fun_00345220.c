@@ -6,9 +6,7 @@ extern int g_1de42fc, g_1de4300;
 int FUN_00129e28(char *a, char *b);
 void FUN_0020d730(unsigned short *dst, char *src);
 void FUN_0020d950(unsigned short *dst, char *src);
-void FUN_003446d0(unsigned short *p);
 void FUN_002099d0(void *);
-void FUN_00345420(void);
 
 /* FUN_00345220 0x345220, 512 bytes */
 void FUN_00345220(void)

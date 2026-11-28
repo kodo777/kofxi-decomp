@@ -3,8 +3,7 @@
 extern int g_1dfbe80;                 /* 0x1DFBE80 */
 extern int g_1dfbe84;                 /* 0x1DFBE84 */
 extern int g_1dfbe88;                 /* 0x1DFBE88 */
-extern unsigned short g_1dfbe92;      /* 0x1DFBE92 */
-extern void FUN_00345cf0(void);
+extern unsigned short g_1dfbe92;
 extern void FUN_002099d0(void (*fn)(void));
 
 /* FUN_00345d70 0x345D70, 64 bytes */

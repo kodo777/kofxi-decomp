@@ -9,7 +9,6 @@ extern char s_3d5250[];
 extern char s_3d5310[];
 extern char s_3d51c0[];
 extern void FUN_0020e230(char *, int, int, int, int, int, int, int, int);
-extern void FUN_003476e0(int);
 
 /* FUN_003477d0 0x3477D0, 608 bytes */
 void FUN_003477d0(void)

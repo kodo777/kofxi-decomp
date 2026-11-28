@@ -2,10 +2,8 @@
 
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_0034af70(void);
 extern void FUN_002099d0(void *);
 extern unsigned short g_1dfbe96;
-extern void FUN_0034abb0(void);
 
 void FUN_0034aec0(void)
 {

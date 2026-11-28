@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern char s_404650[];
-extern void FUN_00330350(void);
 
 /* FUN_00330330 0x330330, 160 bytes */
 void FUN_00330330(void)

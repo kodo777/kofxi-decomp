@@ -3,7 +3,6 @@
 extern int g_3d40a0;
 extern int g_3d41e0;
 extern void FUN_00345d70(void (*fn)(void), int a, int b, int c);
-extern void FUN_00346c60(int a);
 extern void FUN_002099d0(SceneFn fn);
 
 /* FUN_00346040 0x346040, 16 bytes */

@@ -1,9 +1,4 @@
 #include "symbols.h"
-
-extern void gameOpts_reset(void);
-extern void FUN_00336ca0(void);
-extern void FUN_00336d00(void);
-extern void practice_resetOpts(void);
 extern void FUN_00127120(void *dst, int src, int n);
 extern void pool_freeBlockCoalesce(int p);
 extern unsigned char g_9bec40[];

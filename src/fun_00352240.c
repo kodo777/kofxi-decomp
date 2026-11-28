@@ -12,13 +12,9 @@ extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_00353470(void);
 extern int FUN_0033de90(void);
 extern void FUN_00331460(unsigned char p);
 extern void FUN_0030d630(void);
-extern void FUN_00352b30(void);
-extern void FUN_00352dc0(void);
-extern void FUN_00352f40(void);
 extern void FUN_003303d0(void);
 
 /* FUN_00352240 0x352240, 2288 bytes */

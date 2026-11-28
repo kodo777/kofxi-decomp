@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int FUN_00341640(int);
 extern void FUN_00302ae0(char *, int, int);
 extern unsigned short D_3D3834[][6];
 

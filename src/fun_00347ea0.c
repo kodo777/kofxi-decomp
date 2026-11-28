@@ -4,8 +4,6 @@ extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_00127120(void *, void *, int);
-extern void FUN_003473d0(void);
-extern void FUN_003474f0(void);
 extern int g_1dfbe80;
 extern char *g_3d4060;
 

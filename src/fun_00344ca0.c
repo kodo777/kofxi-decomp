@@ -4,7 +4,6 @@ extern char s_4050a0[];
 extern char *g_3d3f80;
 extern char *g_3d4040;
 extern void FUN_00345b20(void);
-extern void FUN_00344d10(void);
 
 /* fun_00344ca0 0x344CA0, 112 bytes */
 void FUN_00344ca0(void)

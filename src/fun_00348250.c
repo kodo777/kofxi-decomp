@@ -5,7 +5,6 @@ extern char *g_3d4060;
 extern char s_9e9550[];
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_0020d6c0(void *a, void *b);
-extern void FUN_00347dd0(void);
 
 void FUN_00348250(void) {
     struct { int sp10; char sp14[32]; } s;

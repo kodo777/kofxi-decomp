@@ -6,8 +6,7 @@ extern unsigned char g_1dfbea9;
 extern int g_1dedddc0;
 extern char s_4050c0[];
 extern char s_4050d0[];
-extern void FUN_0010f948(char *s);
-void FUN_003503f0(void);   /* 0x3503F0 */
+extern void FUN_0010f948(char *s);   /* 0x3503F0 */
 
 /* FUN_00350150 0x350150, 256 bytes */
 void FUN_00350150(void)

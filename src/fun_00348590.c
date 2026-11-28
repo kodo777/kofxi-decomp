@@ -8,8 +8,6 @@ extern int g_1de1158;
 extern void func_00346F30(void);
 extern char g_405200[];
 extern void *FUN_00127120(void *d, const void *s, int n);
-extern void FUN_003485e0(void);
-extern void FUN_00348650(void);
 
 void FUN_00348590(void)
 {

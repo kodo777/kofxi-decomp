@@ -7,7 +7,6 @@ extern char D_343FF0[];
 extern char s_4050a0[];
 extern void FUN_003445c0(void);
 extern void FUN_00344840(void);
-extern void FUN_00345a40(void);
 void FUN_002099d0(SceneFn fn);
 
 /* D_345970 0x345970, 208 bytes */

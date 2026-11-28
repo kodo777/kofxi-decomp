@@ -2,8 +2,6 @@
 
 extern void FUN_0010f948(char *fmt, ...);
 
-extern void FUN_00350470(void);
-
 void FUN_00350250(void)
 {
     int sp[21];

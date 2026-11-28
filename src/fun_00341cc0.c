@@ -3,8 +3,6 @@
 
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00342680(void);
-extern void FUN_0033ea40(void);
-extern void FUN_00331180(void);
 extern char s_404f08[];
 extern unsigned g_3d3ee8[];
 extern unsigned g_3d3ef8[];

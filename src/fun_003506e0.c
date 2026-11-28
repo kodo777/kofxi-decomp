@@ -12,10 +12,7 @@ extern int g_3d40a0;
 extern char g_3d4310[];
 extern char g_1de1158[];
 extern char g_1ddff04[];
-extern void FUN_0034d670(void);
-extern void FUN_00350700(void);
 extern void FUN_00350740(void);
-extern void FUN_003507a0(void);
 
 /* FUN_003506e0 0x3506E0 */
 void FUN_003506e0(void)

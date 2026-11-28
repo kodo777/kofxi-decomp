@@ -12,7 +12,6 @@ extern int FUN_0018a1c0(void);
 extern int FUN_0018a520(unsigned char);
 extern void FUN_0019b8c0(int a, int b, double c, int d, char *e);
 extern void FUN_00310510(int *p);
-extern void FUN_00342770(void);
 extern void FUN_0019d250(void);
 
 /* FUN_003106e0 0x3106E0, 1776 bytes */

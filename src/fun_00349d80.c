@@ -12,8 +12,6 @@ extern void FUN_002099d0(void (*)(void));
 extern void task_setOrCreate(void (*)(void), int);
 extern void FUN_00343700(void (*)(void), void (*)(void));
 extern void FUN_00349d20(void);
-extern void FUN_00349ef0(void);
-extern void FUN_00349f60(void);
 extern void FUN_00347a30(void);
 extern void D_343FF0(void);
 extern void FUN_0034a090(void);

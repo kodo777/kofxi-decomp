@@ -3,8 +3,6 @@
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
-extern void FUN_00346a30(void);
-extern void FUN_003464b0(void);
 
 void FUN_00346b70(void) {
     unsigned int s = FUN_001a3420(3, 0, 0);

@@ -3,7 +3,6 @@
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_003464b0(void);
 
 /* FUN_00346970 0x346970, 80 bytes */
 void FUN_00346970(void)

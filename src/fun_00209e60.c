@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 void FUN_0020a330(int a);
-int  FUN_003430a0(void);
 void FUN_001a48c0(int a);
 void task_setOrCreate(void *fn, int a);
 void FUN_00209830(int a);

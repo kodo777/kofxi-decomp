@@ -6,7 +6,6 @@ extern int            g_392220[];
 extern int            g_415d08;
 extern char s_3dced0[];
 extern char s_3dce38[];
-extern void FUN_00886cc0(void);
 extern void FUN_0014acb0(unsigned short, void (*)(void));
 extern int FUN_0014ad20(unsigned short, void (*)(void));
 extern void FUN_001284a8(char *, ...);

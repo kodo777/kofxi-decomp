@@ -2,7 +2,6 @@
 extern void FUN_0010f948(void *a, int b);
 extern void FUN_0020d6c0(unsigned short *dst, unsigned short *src);
 extern void FUN_002099d0(void *a);
-extern void FUN_00351bb0(void);
 
 extern char s_9e94d0[];
 extern char s_9e94b0[];

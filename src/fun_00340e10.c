@@ -2,8 +2,6 @@
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_00302e50(char *, int, int, int, int, int);
 extern void FUN_00302ae0(char *, int, int);
-extern void FUN_003417f0(int);
-extern void FUN_00341cc0(void);
 extern char s_3d3c5c[];
 extern char s_3d3c38[];
 extern char s_3d3c44[];

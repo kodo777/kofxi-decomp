@@ -3,9 +3,6 @@
 extern char g_1de00e0[], g_1de1158[], g_1de21d0[], g_1de3248[];
 extern void FUN_00221740(int a);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00346540(void);
-extern void FUN_00346590(void);
-extern void FUN_003464b0(void);
 
 /* FUN_00346490 0x346490, 176 bytes (two functions: 0x346490 and 0x3464b0) */
 void FUN_00346490(void)

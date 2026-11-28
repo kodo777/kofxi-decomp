@@ -9,10 +9,8 @@ extern int g_1ddfe50;
 extern unsigned char g_1de4318[];
 extern char s_405260[];
 extern char s_405280[];
-extern int FUN_00342eb0(void);
 extern void FUN_0010f948(char *s, ...);
 extern void *FUN_00127120(void *d, const void *s, int n);
-void FUN_0034df90(void);
 
 /* FUN_0034ddd0 0x34DDD0, 448 bytes */
 void FUN_0034ddd0(void)

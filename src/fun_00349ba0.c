@@ -5,8 +5,6 @@ extern int FUN_001a3420(int, int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern void FUN_002099d0(void *, int);
-extern void FUN_0034a160(void);
-extern void FUN_00349a30(void);
 extern unsigned char g_3d6f60[];
 extern unsigned char g_3d6f68[];
 

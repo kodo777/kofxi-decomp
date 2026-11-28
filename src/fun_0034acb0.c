@@ -6,8 +6,6 @@ extern void FUN_002099d0(void *p);
 extern void task_setOrCreate(void *, int);
 extern void D_343FF0(void);
 extern void D_344000(void);
-extern void FUN_0034b030(void);
-extern void FUN_0034aec0(void);
 extern volatile unsigned short g_1dfbe94;
 extern unsigned short g_1dfbe96;
 

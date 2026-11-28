@@ -3,8 +3,6 @@
 extern int FUN_002eda40(char *a, char *b);
 extern void FUN_002099d0(void (*f)(void));
 extern void FUN_0010f948(char *s, int v);
-extern void FUN_00346c60(int);
-extern void FUN_00350ba0(void);
 extern char s_1ddfe60[];
 extern char s_1ddfe58[];
 extern char s_405380[];

@@ -2,16 +2,12 @@
 
 /* 0x3465E0..0x3466F0: scene-style init stubs, 272 bytes */
 extern void FUN_0010f948(char *s);
-extern int  FUN_003430a0(void);
 extern void FUN_001a48c0();
 extern void FUN_002099d0(void *fn);
 extern void task_setOrCreate(void *fn, int a);
 extern void FUN_00347280(void);
 extern void D_343FF0(void);
-extern void FUN_003466f0(void);
 extern char s_405160[];
-
-void FUN_00346600(void);
 
 void s_3465e0(void)
 {

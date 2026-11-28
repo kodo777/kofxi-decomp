@@ -2,7 +2,6 @@
 extern unsigned short FUN_00171b30(int a, int b);
 extern void FUN_0010f948(char *s);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00351ee0(void);
 extern char s_4054c8[];
 extern char s_4054d8[];
 extern char s_4054e8[];

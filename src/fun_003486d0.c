@@ -9,7 +9,6 @@ extern int g_1dedd80;
 extern char s_4050c0[];
 extern void FUN_002099d0();
 extern void FUN_003487c0(void);
-void FUN_00348740(void);
 
 void FUN_003486d0(void) {
     int *p = (int *)&g_1dedddc0 + 0x58 / 4 - 0x58 / 4;

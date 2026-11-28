@@ -1,9 +1,6 @@
 #include "symbols.h"
-
-extern void side_clearStats(void);
 extern void FUN_001a0b80(int);
 extern void FUN_002ff690(void);
-extern int practice_optsChanged(void);
 extern void scene_MainMenu_E(void);
 extern unsigned char g_9cb288;
 

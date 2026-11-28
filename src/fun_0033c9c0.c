@@ -9,7 +9,6 @@ extern unsigned char g_9e9730;
 extern int g_1dde8e0, g_1dde8b0, g_1dde864, g_1dde860;
 extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302ba0(char *, int, int, int);
-extern void FUN_0033bb40(char *, int);
 
 /* FUN_0033c9c0 0x33C9C0, 720 bytes */
 #pragma push

@@ -9,9 +9,6 @@ extern char *g_3d4000;
 extern char *g_3d4040;
 extern int FUN_00129e28(char *a, char *b);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00344f50(void);
-extern void FUN_003457e0(void);
-extern void FUN_00344380(void);
 
 /* FUN_00344d70 0x344D70, 480 bytes */
 void FUN_00344d70(void)

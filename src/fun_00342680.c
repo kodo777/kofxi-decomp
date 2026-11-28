@@ -4,8 +4,6 @@ typedef struct TData { int p0, p4, p8, pC, p10, p14; } TData;
 
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
-extern void FUN_0033f2c0(void);
-extern void FUN_00331180(void);
 extern void task_initPool(void);
 extern int FUN_00156280(void (*fn)(void), int b, int c, int d, int e);
 extern char s_404f08[];

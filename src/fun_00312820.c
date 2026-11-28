@@ -3,7 +3,6 @@
 extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
-extern void FUN_003464b0(void);
 
 /* FUN_00312820 0x312820, 176 bytes */
 void FUN_00312820(void)

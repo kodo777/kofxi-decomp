@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern int FUN_003430a0(void);
-
 /* FUN_00343100 0x343100, 128 bytes */
 int FUN_00343100(void)
 {

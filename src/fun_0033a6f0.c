@@ -1,7 +1,4 @@
 #include "symbols.h"
-
-/* fun_0033a6f0 0x33A6F0, 96 bytes */
-extern void practice_pickRandomStage(void);
 extern void FUN_0015c2f0(void);
 extern void FUN_0014b030(void);
 extern void FUN_0030da70(void);

@@ -4,7 +4,6 @@ extern unsigned int FUN_001a3420(int a, int b, int c);
 extern unsigned int FUN_00342a40(void *p, int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_00343580(void *p);
-extern void FUN_0034acb0(void);
 extern char FUN_00349200[];
 extern char D_3D7680[];
 extern unsigned int g_1dfbe80;

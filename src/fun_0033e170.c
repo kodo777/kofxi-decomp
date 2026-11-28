@@ -2,7 +2,6 @@
 #include "scene.h"
 
 extern void FUN_00311270(void *p, int a);
-extern void FUN_0033dfc0(unsigned char a);
 extern void FUN_0033e0b0(int a);
 
 static inline void selectSide(unsigned char a) {

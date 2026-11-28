@@ -1,8 +1,5 @@
 #include "symbols.h"
-
-extern int FUN_00346040(void);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_0034ddd0(void);
 extern int g_1ddead0;
 extern int g_3d40a0;
 extern int g_3d4420;

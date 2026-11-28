@@ -7,8 +7,6 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern void FUN_00343700(int, SceneFn);
 extern void FUN_003487c0(void);
-extern void FUN_00348d80(void);
-extern void FUN_00349160(void);
 extern void FUN_00349200(void);
 extern void FUN_002fec10(void);
 extern void FUN_002ff1f0(void);

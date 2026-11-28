@@ -2,7 +2,6 @@
 
 extern unsigned char g_9e9730;
 extern void FUN_003059e0(void *a);
-extern void FUN_00330330(void);
 
 /* FUN_003070a0 0x3070A0, 112 bytes */
 void FUN_003070a0(void)

@@ -4,9 +4,6 @@ extern int FUN_001a3420(int, int, int);
 extern int FUN_00342af0(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
-extern void FUN_00349390(void);
-extern void FUN_0034a940(void);
-extern void FUN_00349950(void);
 extern int g_1dfbe88;
 
 /* FUN_00349280 0x349280, 272 bytes */
