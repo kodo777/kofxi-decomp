@@ -958,3 +958,9 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   docs/actor/actor_census_functions.tsv minus the units that declare Actor). Switching them retypes variables, where earlier passes saw
   CSE/register changes (FUN_00141280, FUN_00146490): file by file with make verify.
 - 2026-11-29 match: fun_0032cc50 (0x32CC50) with its per-unit pad 400 (config/gap_pad.tsv): the parked 98.5% attempt is byte-identical at pads 0..680.
+
+## 2026-11-29 Per-unit pad + pad scan
+- scripts/gap.sh reads config/gap_pad.tsv (default 930); fun_0032cc50 matched with pad 400 (window 0..680). batch.sh reverts agent edits
+  to the file (test-batch doccommit, ALL PASS 146; test-batch limit raised to 60 min since that scenario rebuilds every object twice).
+- scripts/padscan.py over the 246 parked/deferred saved attempts, pads 0..2400 step 100: none matches at another pad; only fun_001859f0 is
+  pad-sensitive (59 words at 930, 43 from 1300 up). Added to the re-test list (docs/PASS-PLAN.md).
