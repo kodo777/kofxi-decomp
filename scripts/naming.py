@@ -192,7 +192,8 @@ def describe(name, desc):
     com = '/* ' + '\n * '.join(w) + ' */\n'
     for p in glob.glob('src/*.c'):
         t = open(p).read()
-        m = re.search(r'^(?=[^\n;]*\b%s\s*\([^;{]*\)\s*\{)' % re.escape(name), t, re.M)   # the definition line: the comment goes right above it
+        # the definition line (column 0, a type before the name, no call or assignment before it): the comment goes right above it
+        m = re.search(r'^(?=[A-Za-z_][^\n;=(]*\b%s\s*\([^;{]*\)\s*\{)' % re.escape(name), t, re.M)
         if not m: continue
         head = t[:m.start()]
         old = re.search(r'/\* desc: (?:[^*]|\*(?!/))*\*/\n$', head)
