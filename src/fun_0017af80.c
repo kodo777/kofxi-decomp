@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017af80 0x17AF80, 144 bytes */
-void FUN_0017af80(void)
+/* result_resetObjTables 0x17AF80, 144 bytes */
+/* desc: Clears the object layer table, the script slot map and the related counters. */
+void result_resetObjTables(void)
 {
     int i;
     for (i = 0; i < 80; i++) {

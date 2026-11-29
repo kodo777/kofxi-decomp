@@ -28,7 +28,8 @@ typedef struct DstA {
 } DstA;
 
 /* real layout: 0xC4 is int, 0xC8.. bytes; kept simple below */
-void *FUN_0017abb0(SrcA *a, DstA *b) {
+/* desc: Script command that initialises an object as type 1 from the command's parameters. */
+void *result_cmdSetupObjType1(SrcA *a, DstA *b) {
     unsigned char *p;
     unsigned char *q = (unsigned char *)b + 0xC0;
     b->w1C = 0;

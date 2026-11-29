@@ -3,10 +3,10 @@
 /* fun_00328da0 0x328DA0, 112 bytes */
 void FUN_00328da0(int arg)
 {
-    if (FUN_00178460() == 0) {
-        FUN_0017a5d0();
+    if (result_getClearState() == 0) {
+        result_startClear();
     }
-    if (FUN_00178460() == 5) {
+    if (result_getClearState() == 5) {
         task_initPool();
         scene_change(FUN_0019d740, arg);
     }

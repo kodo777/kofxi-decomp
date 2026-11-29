@@ -4,7 +4,7 @@ extern void FUN_0019f6e0(int, unsigned char *);
 extern char s_3661b0[];
 extern char s_3661b8[];
 
-#define DRAW(X, S) FUN_001788c0(X, 464.0f, 17.0f, 512.0f, S, g_9bd538, 0, 1, -1, 0)
+#define DRAW(X, S) gfx_drawString(X, 464.0f, 17.0f, 512.0f, S, g_9bd538, 0, 1, -1, 0)
 #define TRIPLE(X0, X1, X2, I2, I1) \
     r = g_3660c0[(I2) + 32]; \
     DRAW(X0, r); \

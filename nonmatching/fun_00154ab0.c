@@ -254,7 +254,7 @@ void FUN_00154ab0(void)
             scene_setNext(scene_MainMenu_C);
             if (g_9bd9d0 == 255)
                 continue;
-            scene_setCurrent((int)FUN_0017b830);
+            scene_setCurrent((int)scene_TitleMenuExit);
             break;
         case 0x300:
             if (mode == 6 && !(g_9bdb10 & (1 << i)))

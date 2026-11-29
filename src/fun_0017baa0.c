@@ -5,10 +5,10 @@ extern void scene_gotoNext(int a);
 void FUN_0017baa0(int a)
 {
     gfx_setFadeColors(0, 0, 0);
-    if (FUN_00178460() == 0) {
-        FUN_0017a5d0();
+    if (result_getClearState() == 0) {
+        result_startClear();
     }
-    if (FUN_00178460() == 5) {
+    if (result_getClearState() == 5) {
         scene_gotoNext(a);
     }
 }

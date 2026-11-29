@@ -22,6 +22,6 @@ void scene_TitleMenu(int p)
     result_resetState();
     result_createTask(p, 9);
     result_clearFlag();
-    scene_change(FUN_0017b770, p);
+    scene_change(scene_TitleMenuLoop, p);
     g_9bb578 = 0;
 }

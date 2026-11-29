@@ -9,8 +9,9 @@ typedef struct {
 
 extern char s_3de688[];
 
-/* FUN_00177de0 0x177DE0, 80 bytes */
-void FUN_00177de0(void)
+/* result_createClearTask 0x177DE0, 80 bytes */
+/* desc: Creates the DMO_CLEAR_TASK that tears down the demo data and marks the clear state as started. */
+void result_createClearTask(void)
 {
     TaskData *d = task_create(FUN_00178170, s_3de688, 250, 6, 0)->work;
     d->b = 0;

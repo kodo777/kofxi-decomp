@@ -15,5 +15,5 @@ void result_createTask(int arg, long id)
     d->self = t;
     d->arg = arg;
     d->b = id;
-    FUN_001785c0((short)id);
+    result_setId((short)id);
 }

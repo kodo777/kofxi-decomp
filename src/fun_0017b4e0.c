@@ -14,7 +14,7 @@ void scene_Id200(int p)
     result_resetState();
     result_createTask(p, 8);
     result_clearFlag();
-    scene_change(FUN_0017b580, p);
+    scene_change(scene_Id200Loop, p);
     g_9bb690 = 0;
     g_9bb578 = 0;
 }

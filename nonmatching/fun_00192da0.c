@@ -8,11 +8,11 @@ extern int FUN_003542b0(void);
 extern void FUN_0020a3e0(void);
 extern int FUN_00192d60(void);
 
-#define DRAW(X, Y, S) FUN_001788c0(X, Y, 15.5f, 512.0f, S, g_9bd538, 0, 1, -1, 0)
+#define DRAW(X, Y, S) gfx_drawString(X, Y, 15.5f, 512.0f, S, g_9bd538, 0, 1, -1, 0)
 #define LOOP(X0, N, Y) \
     for (i = 0, x = (X0), p = buf; i < (N); i++, x += 14, p++) { \
         c = *p - 28; \
-        FUN_001788c0((float)x, Y, 15.5f, 512.0f, g_3660c0[c], g_9bd538, 0, 1, -1, 0); \
+        gfx_drawString((float)x, Y, 15.5f, 512.0f, g_3660c0[c], g_9bd538, 0, 1, -1, 0); \
     }
 
 /* FUN_00192da0 0x192DA0, 3024 bytes */
@@ -71,14 +71,14 @@ void FUN_00192da0(char *a)
                                 int m;
                                 if (FUN_00192d60()) {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
-                                    FUN_001788c0(64.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString(64.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
-                                    FUN_001788c0(64.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString(64.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
                                 for (i = 0, x = 120, p = buf; i < 2; i++, x += 14, p++) {
-                                    FUN_001788c0((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
                                 }
                             } else {
                                 DRAW(64.0f, 11.0f, s_366118);
@@ -90,14 +90,14 @@ void FUN_00192da0(char *a)
                                 int m;
                                 if (FUN_00192d60()) {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
-                                    FUN_001788c0(496.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString(496.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
-                                    FUN_001788c0(496.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString(496.0f, y, w, h, s_366120, g_9bd538, 0, 1, m, 0);
                                 }
                                 FUN_001297c8(buf, s_3de8c8, s0->h14);
                                 for (i = 0, x = 552, p = buf; i < 2; i++, x += 14, p++) {
-                                    FUN_001788c0((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
+                                    gfx_drawString((float)x, y, w, h, g_3660c0[*p - 28], g_9bd538, 0, 1, m, 0);
                                 }
                             } else {
                                 DRAW(488.0f, 11.0f, s_366118);
@@ -136,9 +136,9 @@ void FUN_00192da0(char *a)
     }
     if (g_settings.playStyle == 1 && !(g_9bc8a8 <= 1.0f)) {
         if (s1 != 0) {
-            FUN_001788c0(552.0f, 51.0f + g_9bc8d4, 15.5f, 512.0f, g_364c70[s0->b2c], s_364290, 0, 1, -1, 0);
+            gfx_drawString(552.0f, 51.0f + g_9bc8d4, 15.5f, 512.0f, g_364c70[s0->b2c], s_364290, 0, 1, -1, 0);
         } else {
-            FUN_001788c0(62.0f, 51.0f + g_9bc8d4, 15.5f, 512.0f, g_364c70[s0->b2c], s_364290, 0, 1, -1, 0);
+            gfx_drawString(62.0f, 51.0f + g_9bc8d4, 15.5f, 512.0f, g_364c70[s0->b2c], s_364290, 0, 1, -1, 0);
         }
     }
 }

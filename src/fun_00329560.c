@@ -12,15 +12,15 @@ void FUN_00329560(int a)
         if (g_1dcf090 < 255) {
             g_1dcf090 += 2;
         }
-        FUN_0017a3d0(g_1dcf090);
+        gfx_drawWhiteFade(g_1dcf090);
         return;
     }
     g_1dcf090 = 0;
     g_9ba218 = 0;
-    if (FUN_00178460() == 0) {
-        FUN_0017a5d0();
+    if (result_getClearState() == 0) {
+        result_startClear();
     }
-    if (FUN_00178460() == 5) {
+    if (result_getClearState() == 5) {
         if (g_gameMode == 10) {
             scene_change((SceneFn)FUN_00342680, a);
             slots_resetGlobals();

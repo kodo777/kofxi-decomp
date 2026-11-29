@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017ab20 0x17AB20, 144 bytes */
-int FUN_0017ab20(int a0, char *a1)
+/* result_cmdKillObj 0x17AB20, 144 bytes */
+/* desc: Script command that flags the object for removal and drops its entry from the object layer table. */
+int result_cmdKillObj(int a0, char *a1)
 {
     signed char *p = (signed char *)g_9bb580;
     int i;

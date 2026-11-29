@@ -9,7 +9,7 @@ typedef struct Obj {
     int flags;
 } Obj;
 
-extern short *FUN_0017a650(Obj *o);
+extern short *result_runScript(Obj *o);
 extern void FUN_001789e0(Obj *o);
 extern void FUN_00178cf0(Obj *o);
 extern void FUN_0017a260(Obj *o);
@@ -22,7 +22,7 @@ void FUN_00176760(Task *t)
     int f;
 
     o = t->work;
-    s = FUN_0017a650(o);
+    s = result_runScript(o);
 
     if (!(o->flags & 0x40)) {
         switch (o->kind) {

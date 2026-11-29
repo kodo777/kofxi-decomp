@@ -26,8 +26,9 @@ typedef short *(*Fn17a)(short *, Obj17a *);
 extern Fn17a g_363810[];
 extern unsigned char g_9bb581[];
 
-/* FUN_0017a650 0x17A650, 672 bytes */
-void FUN_0017a650(Obj17a *obj)
+/* result_runScript 0x17A650, 672 bytes */
+/* desc: Runs demo script commands through the handler table until one sets the yield flag. */
+void result_runScript(Obj17a *obj)
 {
     short *p = *(short **)((char *)obj + 12);
     do {

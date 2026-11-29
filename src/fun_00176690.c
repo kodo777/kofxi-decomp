@@ -16,8 +16,8 @@ typedef struct Arg176 {
 } Arg176;
 
 extern unsigned g_9bae00;
-extern void FUN_0017a650(Ctx176 *);
-extern void FUN_0017a590(unsigned);
+extern void result_runScript(Ctx176 *);
+extern void result_endMessTask(unsigned);
 
 /* FUN_00176690 0x176690, 208 bytes */
 void FUN_00176690(Arg176 *arg)
@@ -40,9 +40,9 @@ void FUN_00176690(Arg176 *arg)
         *(int *)g_9ba240 = 0;
         FUN_00155ca0(arg, 1);
     } else {
-        FUN_0017a650(c);
+        result_runScript(c);
     }
     if (g_9bae00 & 0x80000000) {
-        FUN_0017a590(0x80000000);
+        result_endMessTask(0x80000000);
     }
 }

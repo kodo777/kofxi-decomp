@@ -605,41 +605,41 @@ void FUN_00177420(void);                                                        
 void FUN_001774e0(void);                                                                   /* 0x1774E0 */
 void FUN_001779c0(void);                                                                   /* 0x1779C0 */
 long FUN_00177ba0(void);                                                                   /* 0x177BA0 */
-void FUN_00177de0(void);                                                                   /* 0x177DE0 */
+void result_createClearTask(void);                                                                   /* 0x177DE0 */
 int FUN_00177f10(unsigned short);                                                          /* 0x177F10 */
-void FUN_00177f70(void);                                                                   /* 0x177F70 */
+void result_createReadTasks(void);                                                                   /* 0x177F70 */
 int FUN_00178040(unsigned int);                                                            /* 0x178040 */
 void FUN_00178090(unsigned short);                                                         /* 0x178090 */
 void FUN_00178170(int *);                                                                  /* 0x178170 */
 void result_clearFlag(void);                                                               /* 0x178450 */
-signed char FUN_00178460(void);                                                            /* 0x178460 */
+signed char result_getClearState(void);                                                            /* 0x178460 */
 int FUN_00178470(int, int);                                                                /* 0x178470 */
 int FUN_00178560(void);                                                                    /* 0x178560 */
-void FUN_001785c0(short);                                                                  /* 0x1785C0 */
+void result_setId(short);                                                                  /* 0x1785C0 */
 void FUN_001785d0(char *, int, short);                                                     /* 0x1785D0 */
 void FUN_00178670(float *);                                                                /* 0x178670 */
 void FUN_001786f0(float *, unsigned char, float, float);                                   /* 0x1786F0 */
 void FUN_00178720(float *, float, float);                                                  /* 0x178720 */
 int FUN_00178990(int, int *, int);                                                         /* 0x178990 */
-void FUN_0017a3d0(int);                                                                    /* 0x17A3D0 */
-char *FUN_0017a430(short *);                                                               /* 0x17A430 */
+void gfx_drawWhiteFade(int);                                                                    /* 0x17A3D0 */
+char *result_cmdReleaseSlot(short *);                                                               /* 0x17A430 */
 void *FUN_0017a4a0(short *);                                                               /* 0x17A4A0 */
 int FUN_0017a500(int, int *);                                                              /* 0x17A500 */
 void FUN_0017a530(unsigned char *);                                                        /* 0x17A530 */
-void FUN_0017a5d0(void);                                                                   /* 0x17A5D0 */
-char *FUN_0017a9c0(char *);                                                                /* 0x17A9C0 */
+void result_startClear(void);                                                                   /* 0x17A5D0 */
+char *result_cmdCreateMessTask(char *);                                                                /* 0x17A9C0 */
 void *FUN_0017aa00(unsigned char *, unsigned char *);                                      /* 0x17AA00 */
 void *FUN_0017aa50(short *);                                                               /* 0x17AA50 */
 unsigned char *FUN_0017aab0(unsigned char *);                                              /* 0x17AAB0 */
-int FUN_0017aaf0(int, int *);                                                              /* 0x17AAF0 */
+int result_cmdHalt(int, int *);                                                              /* 0x17AAF0 */
 int FUN_0017ab10(int);                                                                     /* 0x17AB10 */
-int FUN_0017ab20(int, char *);                                                             /* 0x17AB20 */
+int result_cmdKillObj(int, char *);                                                             /* 0x17AB20 */
 short *FUN_0017ae50(short *, char *);                                                      /* 0x17AE50 */
 short *FUN_0017ae60(short *, char *);                                                      /* 0x17AE60 */
 short *FUN_0017ae70(short *, char *);                                                      /* 0x17AE70 */
-char *FUN_0017ae80(char *);                                                                /* 0x17AE80 */
-void FUN_0017af80(void);                                                                   /* 0x17AF80 */
-char *FUN_0017b010(char *, unsigned char *);                                               /* 0x17B010 */
+char *result_cmdSkip(char *);                                                                /* 0x17AE80 */
+void result_resetObjTables(void);                                                                   /* 0x17AF80 */
+char *result_cmdFadeSound(char *, unsigned char *);                                               /* 0x17B010 */
 void scene_Id307_A(int);                                                                   /* 0x17B040 */
 void FUN_0017b0e0(int);                                                                    /* 0x17B0E0 */
 void FUN_0017b180(int);                                                                    /* 0x17B180 */
@@ -647,9 +647,9 @@ void scene_Id307_B(int);                                                        
 void FUN_0017b330(int);                                                                    /* 0x17B330 */
 void FUN_0017b3d0(int);                                                                    /* 0x17B3D0 */
 void scene_Id200(int);                                                                     /* 0x17B4E0 */
-void FUN_0017b580(int);                                                                    /* 0x17B580 */
-void FUN_0017b650(int);                                                                    /* 0x17B650 */
-void FUN_0017b770(int);                                                                    /* 0x17B770 */
+void scene_Id200Loop(int);                                                                    /* 0x17B580 */
+void scene_Id200Exit(int);                                                                    /* 0x17B650 */
+void scene_TitleMenuLoop(int);                                                                    /* 0x17B770 */
 void scene_Id307_C(int);                                                                   /* 0x17B890 */
 void FUN_0017b920(int);                                                                    /* 0x17B920 */
 void FUN_0017baa0(int);                                                                    /* 0x17BAA0 */

@@ -14,8 +14,9 @@ extern void FUN_001769b0(char *);
 extern void file_setLoadHeap(char *);
 extern int  FUN_00177750(int, int);
 
-/* FUN_00177f70 0x177F70, 208 bytes */
-void FUN_00177f70(void)
+/* result_createReadTasks 0x177F70, 208 bytes */
+/* desc: Sets the load heap and creates the DEMO_BEHIND_READ and DEMO_BEHIND_VTRANS tasks. */
+void result_createReadTasks(void)
 {
     FUN_001769b0(g_9ba7a8);
     FUN_00198380();

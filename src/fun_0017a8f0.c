@@ -24,8 +24,9 @@ typedef struct {
 extern char s_3de6d8[];
 #define g_tasks ((Task **)g_9ba240)
 
-/* FUN_0017a8f0 0x17A8F0, 208 bytes */
-Hdr *FUN_0017a8f0(Hdr *h, Src *s)
+/* result_cmdCreateObjTask 0x17A8F0, 208 bytes */
+/* desc: Script command that creates a DEMO_N_TASK object task with its own script data. */
+Hdr *result_cmdCreateObjTask(Hdr *h, Src *s)
 {
     Task  *t = task_create(FUN_00176760, s_3de6d8, h->id, 216, 0);
     TData *d;

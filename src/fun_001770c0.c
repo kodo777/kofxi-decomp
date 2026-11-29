@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001770c0 0x1770C0, 16 bytes */
-int FUN_001770c0(void)
+/* result_isDataLoaded 0x1770C0, 16 bytes */
+/* desc: Returns whether the result/demo data pointer is set. */
+int result_isDataLoaded(void)
 {
     return g_9baf68 != 0;
 }

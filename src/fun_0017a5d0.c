@@ -2,8 +2,9 @@
 
 typedef struct { int v[8]; } Ent32;
 
-/* FUN_0017a5d0 0x17A5D0, 128 bytes */
-void FUN_0017a5d0(void)
+/* result_startClear 0x17A5D0, 128 bytes */
+/* desc: Resets the task pool, work words and slots, then creates the demo clear task. */
+void result_startClear(void)
 {
     int i;
     int j;
@@ -19,5 +20,5 @@ void FUN_0017a5d0(void)
         p++;
     }
     slots_releaseAll();
-    FUN_00177de0();
+    result_createClearTask();
 }

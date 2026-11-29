@@ -5,9 +5,9 @@
 void result_loadCheckData(int *arg)
 {
     int s0 = arg[4];
-    FUN_00177f30();
+    result_resetLoadState();
     FUN_00176db0((char *)s0);
-    if (FUN_001770c0() == 0) {
+    if (result_isDataLoaded() == 0) {
         g_9ba220 = 1;
         *(int *)g_9ba240 = 0;
         FUN_00155ca0(arg, 1);

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017a430 0x17A430, 112 bytes */
-char *FUN_0017a430(short *p)
+/* result_cmdReleaseSlot 0x17A430, 112 bytes */
+/* desc: Script command that releases the slot recorded for a script id, if any, and forgets it. */
+char *result_cmdReleaseSlot(short *p)
 {
     signed char v = g_9bb600[p[1]];
     if (v == -1) {

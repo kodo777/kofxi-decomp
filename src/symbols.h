@@ -161,7 +161,7 @@ extern char           g_9bd540[];     /* 0x9BD540 */
 int  FUN_0019f750(char *a, char *b);  /* 0x19F750 */
 void FUN_0019f330(int a);             /* 0x19F330 */
 void FUN_0019f320(int a, int b, char *c);  /* 0x19F320 */
-void FUN_0017b830(int a);              /* 0x17B830 */
+void scene_TitleMenuExit(int a);              /* 0x17B830 */
 extern char g_9bd538[];                /* 0x9BD538 */
 extern char s_366230[];                /* 0x366230 */
 extern char s_366220[];                /* 0x366220 */
@@ -169,7 +169,7 @@ extern char s_366150[];                /* 0x366150 */
 extern char s_366148[];                /* 0x366148 */
 extern float g_3636f0[];               /* 0x3636F0 */
 extern float g_363790[];               /* 0x363790 */
-void FUN_001788c0(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h); /* 0x1788C0 */
+void gfx_drawString(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h); /* 0x1788C0 */
 void FUN_0019b800(int a);           /* 0x19B800 */
 extern unsigned char  g_9bace8;       /* 0x9BACE8 */
 extern unsigned char  g_4155d8;       /* 0x4155D8 */
@@ -717,8 +717,8 @@ extern int g_9bda70; /* 0x9BDA70 */
 void FUN_00174cf0(int a, int b, int c);
 void FUN_00174f40();
 void FUN_00176db0(char *a);  /* 0x176DB0 */
-int  FUN_001770c0(void);    /* 0x1770C0 */
-void FUN_00177f30(void);    /* 0x177F30 */
+int  result_isDataLoaded(void);    /* 0x1770C0 */
+void result_resetLoadState(void);    /* 0x177F30 */
 extern unsigned char g_9bda58[];  /* 0x9BDA58 */
 extern unsigned char g_9bdaa0;    /* 0x9BDAA0 */
 void FUN_0017c4c0(int a);         /* 0x17C4C0 */

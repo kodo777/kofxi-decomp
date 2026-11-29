@@ -1,13 +1,14 @@
 #include "symbols.h"
 extern void scene_gotoNext(int a);
 
-/* FUN_0017b830 0x17B830, 96 bytes */
-void FUN_0017b830(int a)
+/* scene_TitleMenuExit 0x17B830, 96 bytes */
+/* desc: Clears the demo and goes to the next scene from scene_TitleMenu. */
+void scene_TitleMenuExit(int a)
 {
-    if (FUN_00178460() == 0) {
-        FUN_0017a5d0();
+    if (result_getClearState() == 0) {
+        result_startClear();
     }
-    if (FUN_00178460() == 5) {
+    if (result_getClearState() == 5) {
         scene_gotoNext(a);
     }
 }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017a9c0 0x17A9C0, 64 bytes */
-char *FUN_0017a9c0(char *p)
+/* result_cmdCreateMessTask 0x17A9C0, 64 bytes */
+/* desc: Script command that creates the message task when demo data is loaded. */
+char *result_cmdCreateMessTask(char *p)
 {
     if (g_9baf68 != 0) {
         result_createMessTask();
