@@ -10,7 +10,6 @@ extern void FUN_00342680(int a);
 /* FUN_0017b180 0x17B180, 272 bytes */
 void FUN_0017b180(int a)
 {
-/* desc: lowers the BGM player volume by 5 per call, stops it and returns 1 when silent */
     if (g_9ba218 != 0 && snd_stepBgmFadeOut() == 0) {
         if (g_9bb680 < 255) {
             g_9bb680 = g_9bb680 + 2;

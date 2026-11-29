@@ -3,6 +3,7 @@
 extern unsigned short *FUN_0018da50(unsigned short);
 
 /* actor_getAnimAttrType 0x164B90, 208 bytes */
+/* desc: maps the high nibble of a per-character per-animation data byte through a table */
 unsigned char actor_getAnimAttrType(int a, unsigned char b, unsigned short c)
 {
     unsigned char r = 0;

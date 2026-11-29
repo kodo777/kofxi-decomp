@@ -7,6 +7,7 @@ void FUN_001bb010(int a, int b);
 extern int g_8fe4c0;
 
 /* snd_stepBgmFadeOut 0x14E350, 160 bytes */
+/* desc: lowers the BGM player volume by 5 per call, stops it and returns 1 when silent */
 int snd_stepBgmFadeOut(void)
 {
     if (FUN_001b9370(g_8fe4c0) == 3) {
