@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_00306fe0 0x306FE0, 96 bytes */
+/* menu_setCursorFromGameMode 0x306FE0, 96 bytes */
 extern signed char s_404658[2][6];
 
-void FUN_00306fe0(void)
+/* desc: Finds the game mode in a 2x6 table and stores its row and column as the menu cursor. */
+void menu_setCursorFromGameMode(void)
 {
     int i, j;
 

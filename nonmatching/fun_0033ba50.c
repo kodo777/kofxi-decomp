@@ -13,7 +13,7 @@ extern unsigned short g_3d33f0[];
 extern int FUN_0033c3d0(int a);
 extern void FUN_0033bb30(int a);
 extern void FUN_0033d070(int a);
-extern void FUN_003059e0(void *a);
+extern void pause_setPage(void *a);
 
 typedef struct ListEnt33ba50 {
     short pad0;
@@ -42,7 +42,7 @@ void FUN_0033ba50(int arg)
     }
     g_1dde8a8 = i;
     g_1dde888 = 0;
-    FUN_003059e0((void *)FUN_0033d070);
+    pause_setPage((void *)FUN_0033d070);
     scene_change(FUN_0033bb30, arg);
 }
 #pragma pop

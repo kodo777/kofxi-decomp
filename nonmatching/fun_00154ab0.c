@@ -86,7 +86,7 @@ void FUN_00154ab0(void)
                 return;
             if (g_1d4d918 & 0x20180)
                 break;
-            FUN_003054d0();
+            pause_open();
             return;
         }
         switch (hi) {
@@ -321,7 +321,7 @@ void FUN_00154ab0(void)
                         continue;
                     if (g_1d4d918 & 0x20180)
                         continue;
-                    FUN_003054d0();
+                    pause_open();
                 }
                 break;
             case 7:

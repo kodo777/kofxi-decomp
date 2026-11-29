@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00307fc0 0x307FC0, 224 bytes */
-void FUN_00307fc0(unsigned char **arg0)
+/* stage_parseSection3 0x307FC0, 224 bytes */
+/* desc: Links the third stage file section's variable-size records into a list and fixes up their offsets. */
+void stage_parseSection3(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;

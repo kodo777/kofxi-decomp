@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00305940(void);
+extern void pause_close(void);
 
 /* FUN_0033a220 0x33A220, 112 bytes */
 int FUN_0033a220(void)
@@ -14,6 +14,6 @@ int FUN_0033a220(void)
     if (FUN_0033a750() != 0) {
         FUN_0033a6f0();
     }
-    FUN_00305940();
+    pause_close();
     return 1;
 }

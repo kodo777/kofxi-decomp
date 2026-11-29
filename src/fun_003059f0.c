@@ -21,18 +21,19 @@ extern char D_4035A8[];
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char FUN_003365e0(int, int, int);
-extern void FUN_003059e0(void *);
+extern void pause_setPage(void *);
 extern void file_invalidateLoadCache(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-void FUN_003059f0(void);
+void pause_runPage(void);
 void FUN_00305a00(void);
-void FUN_00305df0(void);
-void FUN_003061f0(void);
+void pause_defaultMenuPage(void);
+void pause_challengeMenuPage(void);
 void FUN_003066e0(void);
-void FUN_00306830(void);
+void pause_versusMenuPage(void);
 
-/* FUN_003059f0 0x3059F0, 16 bytes */
-void FUN_003059f0(void)
+/* pause_runPage 0x3059F0, 16 bytes */
+/* desc: Calls the current pause menu page function each paused frame. */
+void pause_runPage(void)
 {
     ((void (*)(void))g_1d11d40)();
 }
@@ -49,7 +50,7 @@ void FUN_00305a00(void)
         g_9bda40 = 300;
     }
     if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
-        FUN_00305940();
+        pause_close();
         return;
     }
     for (i = 0, q = (char *)D_403350, p = D_403350; i < 5; i++, q += 44, p++) {
@@ -65,15 +66,15 @@ void FUN_00305a00(void)
             g_1dde8f0 = FUN_003365e0((signed char)g_1dde8f0, 5, (signed char)(g_9e9730 + 1));
         }
         if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13e, 0);
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             switch (g_1dde8f0) {
             case 1:
-                FUN_00305940();
+                pause_close();
                 task_initPool();
                 slots_releaseAll();
                 side_resetRecord(0);
@@ -82,12 +83,12 @@ void FUN_00305a00(void)
                 scene_setCurrent((int)scene_CharaSelect);
                 break;
             case 2:
-                FUN_003059e0(FUN_00307110);
+                pause_setPage(pause_openCommandList);
                 break;
             case 3:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                FUN_003059e0(FUN_00333300);
+                pause_setPage(FUN_00333300);
                 break;
             case 4:
                 g_1dde818 = 1;
@@ -102,7 +103,7 @@ void FUN_00305a00(void)
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             if (G_SEL == 1) {
-                FUN_003059e0(FUN_00306e50);
+                pause_setPage(pause_quitToMainMenu);
             } else {
                 g_1dde818 = 0;
             }
@@ -113,8 +114,9 @@ void FUN_00305a00(void)
         FUN_00339fb0();
     }
 }
-/* FUN_00305df0 0x305DF0, 1024 bytes */
-void FUN_00305df0(void)
+/* pause_defaultMenuPage 0x305DF0, 1024 bytes */
+/* desc: Four-item pause menu used by the default game modes, with a quit confirmation. */
+void pause_defaultMenuPage(void)
 {
     short i;
     short pad;
@@ -126,7 +128,7 @@ void FUN_00305df0(void)
         g_9bda40 = 300;
     }
     if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
-        FUN_00305940();
+        pause_close();
         return;
     }
     for (i = 0, q = (char *)D_4032A0, p = D_4032A0, r = D_403350; i < 4; i++, q += 44, p++, r++) {
@@ -143,20 +145,20 @@ void FUN_00305df0(void)
             g_1dde8f0 = FUN_003365e0((signed char)g_1dde8f0, 4, (signed char)(g_9e9730 + 1));
         }
         if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13e, 0);
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             switch (g_1dde8f0) {
             case 1:
-                FUN_003059e0(FUN_00307110);
+                pause_setPage(pause_openCommandList);
                 break;
             case 2:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                FUN_003059e0(FUN_00333300);
+                pause_setPage(FUN_00333300);
                 break;
             case 3:
                 g_1dde818 = 1;
@@ -171,7 +173,7 @@ void FUN_00305df0(void)
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             if (G_SEL == 1) {
                 FUN_0014e3f0(0x126, 0);
-                FUN_003059e0(scene_MainMenu_A);
+                pause_setPage(scene_MainMenu_A);
             } else {
                 FUN_0014e3f0(0x13e, 0);
                 g_1dde818 = 0;
@@ -183,7 +185,8 @@ void FUN_00305df0(void)
         FUN_00339fd0();
     }
 }
-void FUN_003061f0(void)
+/* desc: Six-item pause menu for challenge mode (game mode 7). */
+void pause_challengeMenuPage(void)
 {
     short i;
     short pad;
@@ -194,7 +197,7 @@ void FUN_003061f0(void)
     }
     if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
         FUN_00301ae0(0, 9);
-        FUN_00305940();
+        pause_close();
         return;
     }
     pad = FUN_001a3420(g_9e9730, 0, 0);
@@ -203,20 +206,20 @@ void FUN_003061f0(void)
             g_1dde8f0 = FUN_003365e0(*(signed char *)&g_1dde8f0, 6, (signed char)(g_9e9730 + 1));
         }
         if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             switch (g_1dde8f0) {
             case 1:
-                FUN_003059e0(FUN_00307110);
+                pause_setPage(pause_openCommandList);
                 break;
             case 2:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                FUN_003059e0(FUN_00333300);
+                pause_setPage(FUN_00333300);
                 break;
             case 3:
                 file_invalidateLoadCache();
@@ -250,10 +253,10 @@ void FUN_003061f0(void)
             if (G_SEL == 1) {
                 if (g_1dde8f0 == 4) {
                     FUN_0014e3f0(0x126, 0);
-                    FUN_003059e0(FUN_003542f0);
+                    pause_setPage(FUN_003542f0);
                 } else {
                     FUN_0014e3f0(0x126, 0);
-                    FUN_003059e0(scene_MainMenu_B);
+                    pause_setPage(scene_MainMenu_B);
                 }
             } else {
                 FUN_0014e3f0(0x13E, 0);
@@ -287,17 +290,18 @@ void FUN_003066e0(void)
     } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
         FUN_0014e3f0(0x126, 0);
         if (G_SEL == 1) {
-            FUN_003059e0(FUN_00354360);
+            pause_setPage(FUN_00354360);
         } else {
-            FUN_003059e0(scene_MainMenu_B);
+            pause_setPage(scene_MainMenu_B);
         }
     }
     FUN_00302ea0(-96, -96, -2, 768, 576, 0, 0, 32, 32, 255, 0, 1);
     FUN_003397f0(320, 164, D_4035A8, 0);
     FUN_00339f20(320, 200, G_SEL);
 }
-/* FUN_00306830 0x306830, 1120 bytes */
-void FUN_00306830(void)
+/* pause_versusMenuPage 0x306830, 1120 bytes */
+/* desc: Five-item pause menu for the versus modes, including return to character select. */
+void pause_versusMenuPage(void)
 {
     short i;
     short pad;
@@ -308,7 +312,7 @@ void FUN_00306830(void)
         g_9bda40 = 300;
     }
     if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
-        FUN_00305940();
+        pause_close();
         return;
     }
     for (i = 0, q = (char *)D_403350, p = D_403350; i < 5; i++, q += 44, p++) {
@@ -325,10 +329,10 @@ void FUN_00306830(void)
             g_1dde8f0 = FUN_003365e0((signed char)g_1dde8f0, 5, (signed char)(g_9e9730 + 1));
         }
         if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13e, 0);
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             switch (g_1dde8f0) {
@@ -337,12 +341,12 @@ void FUN_00306830(void)
                 g_1dde818 = 1;
                 break;
             case 2:
-                FUN_003059e0(FUN_00307110);
+                pause_setPage(pause_openCommandList);
                 break;
             case 3:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                FUN_003059e0(FUN_00333300);
+                pause_setPage(FUN_00333300);
                 break;
             case 4:
                 g_1dde818 = 1;
@@ -358,7 +362,7 @@ void FUN_00306830(void)
             if (G_SEL == 1) {
                 FUN_0014e3f0(0x126, 0);
                 if (g_1dde8f0 == 1) {
-                    FUN_00305940();
+                    pause_close();
                     task_initPool();
                     slots_releaseAll();
                     FUN_001a01e0(0);
@@ -366,7 +370,7 @@ void FUN_00306830(void)
                     g_9bd9f8 = 0;
                     scene_setCurrent((int)scene_CharaSelect);
                 } else {
-                    FUN_003059e0(scene_MainMenu_A);
+                    pause_setPage(scene_MainMenu_A);
                 }
             } else {
                 FUN_0014e3f0(0x13e, 0);

@@ -28,7 +28,7 @@ void scene_MainMenu_B(void)
     side_clearEntryState(0);
     side_clearEntryState(1);
     setSceneId(0x202);
-    FUN_00306fe0();
+    menu_setCursorFromGameMode();
     sys_resetGameGlobals();
     gfx_setFadeColors(0, 0, 0);
     g_gameMode = GM_CHALLENGE;

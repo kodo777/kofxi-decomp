@@ -2,8 +2,9 @@
  * merge them. The char store last in source lets the scheduler put it after the loads. */
 #include "symbols.h"
 
-/* FUN_00305940 0x305940, 160 bytes */
-void FUN_00305940(void)
+/* pause_close 0x305940, 160 bytes */
+/* desc: Clears the pause flag and the related side input bits to resume the game. */
+void pause_close(void)
 {
     FUN_001a3180();
     if (g_gameMode == 8) {

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 int FUN_00323b40(int a, int b);
-void FUN_003054d0();
+void pause_open();
 
 /* FUN_001917c0 0x1917C0, 256 bytes */
 void FUN_001917c0(void *arg0)
@@ -27,7 +27,7 @@ void FUN_001917c0(void *arg0)
         if (g_gameMode == 8) {
             g_9e95c8 = 0;
             if (g_1d11d40 == 0) {
-                FUN_003054d0();
+                pause_open();
             }
         }
         break;

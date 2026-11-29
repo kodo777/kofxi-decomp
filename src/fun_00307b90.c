@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00307b90 0x307B90, 208 bytes */
-void FUN_00307b90(void)
+/* stage_resetModelState 0x307B90, 208 bytes */
+/* desc: Clears the stage model section globals and initialises its matrix. */
+void stage_resetModelState(void)
 {
     float v[4];
 

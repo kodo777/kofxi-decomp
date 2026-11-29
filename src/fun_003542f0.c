@@ -13,5 +13,5 @@ void FUN_003542f0(void)
         g_challenge.b0a = 0xC;
         FUN_0013b720();
     }
-    FUN_00305940();
+    pause_close();
 }

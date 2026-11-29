@@ -6,7 +6,7 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void pool_resetSlots9eb900(void);
 extern void FUN_0032c7d0(void);
-extern void FUN_00305940(void);
+extern void pause_close(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void FUN_002ff690(void);
 
@@ -26,11 +26,11 @@ void scene_MainMenu_A(void)
     FUN_0032c7d0();
     side_clearEntryState(0);
     side_clearEntryState(1);
-    FUN_00305940();
+    pause_close();
     FUN_00339fd0();
     side_deactivateAll();
     setSceneId(0x202);
-    FUN_00306fe0();
+    menu_setCursorFromGameMode();
     sys_resetGameGlobals();
     gfx_setFadeColors(0, 0, 0);
     if (FUN_002fd280()) {

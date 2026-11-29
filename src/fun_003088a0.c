@@ -11,11 +11,12 @@ typedef struct Slot3088a0 { char pad[0x10]; int f10; int f14; char pad2[0xa8]; }
 extern char g_1d347a0[];
 extern Slot3088a0 g_nodes307c60[];
 extern int g_nodes2_307c60;
-extern int FUN_003087c0(char *a, void *b);
-extern int FUN_00307a00(char *a, int b, int c);
+extern int stage_findNode(char *a, void *b);
+extern int stage_findChildByName(char *a, int b, int c);
 extern int list_getLast(int a);
 
-void FUN_003088a0(void)
+/* desc: Resolves the names in the third section records and the object records into node pointers. */
+void stage_resolveObjectAndSection3Nodes(void)
 {
     Lst3088a0 *n;
     Slot3088a0 *s;
@@ -23,8 +24,8 @@ void FUN_003088a0(void)
     n = (Lst3088a0 *)g_1d347a8;
     if (n != 0) {
         do {
-            n->rec->f40 = FUN_003087c0(g_1d347a0, n->rec);
-            n->rec->f44 = FUN_003087c0(g_1d347a0, (char *)n->rec + 0x20);
+            n->rec->f40 = stage_findNode(g_1d347a0, n->rec);
+            n->rec->f44 = stage_findNode(g_1d347a0, (char *)n->rec + 0x20);
             n->rec->f48 = list_getLast(n->rec->f40);
             n = n->next;
         } while (n != 0);
@@ -33,8 +34,8 @@ void FUN_003088a0(void)
     s = g_nodes307c60;
     if (a != 0) {
         do {
-            s->f14 = FUN_00307a00(g_1d347a0, a, 0);
-            if (FUN_00307a00(g_1d347a0, s->f10, 1) != 0) {
+            s->f14 = stage_findChildByName(g_1d347a0, a, 0);
+            if (stage_findChildByName(g_1d347a0, s->f10, 1) != 0) {
                 ((Unal3088a0 *)0)->v = 1;
             }
             s++;

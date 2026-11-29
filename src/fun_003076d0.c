@@ -12,7 +12,7 @@ void FUN_003076d0(void)
     unsigned j, i;
     unsigned off;
 
-    FUN_00307610();
+    gfx_resetStillPacket();
     i = 0;
     off = 0;
     do {
@@ -22,7 +22,7 @@ void FUN_003076d0(void)
             FUN_0010cee0(0);
             FUN_001017f0(g_1d11d50, g_1d11db8 + ((j + off) << 16));
             FUN_00101150(0, 0);
-            FUN_00307390(j, i);
+            gfx_drawStillTile(j, i);
             g_1d11db0 = g_1d11db0 + 1;
             if (g_1d11db0 == 2) {
                 FUN_00307630();

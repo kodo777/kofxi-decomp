@@ -8,8 +8,9 @@ typedef struct N308480 { struct N308480 *prev; struct N308480 *next; unsigned ch
 extern N308480 *g_headB; /* 0x1D347BC */
 extern N308480 g_poolB[32];/* 0x1D347C0 */
 
-/* FUN_00308480 0x308480, 160 bytes */
-void FUN_00308480(unsigned char **arg0)
+/* stage_parseSection8 0x308480, 160 bytes */
+/* desc: Links the eighth stage file section's 44-byte records into a list. */
+void stage_parseSection8(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;

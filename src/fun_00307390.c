@@ -3,8 +3,9 @@
 #define P64(o) (*(long long *)((char *)g_1d11dc0 + (o)))
 #define P32(o) (*(int *)((char *)g_1d11dc0 + (o)))
 
-/* FUN_00307390 0x307390, 640 bytes */
-void FUN_00307390(int a, int b)
+/* gfx_drawStillTile 0x307390, 640 bytes */
+/* desc: Builds the GS packet that draws one 128x128 tile of a full-screen still image with the current fade alpha. */
+void gfx_drawStillTile(int a, int b)
 {
     int x0 = (a << 11) + 27648;
     int x1 = ((a + 1) << 11) + 27648;

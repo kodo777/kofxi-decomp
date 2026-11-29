@@ -481,7 +481,7 @@ extern int g_1da29e8; /* 0x1DA29E8 */
 extern int g_1da29f0; /* 0x1DA29F0 */
 void FUN_00207f10(void *p);
 extern Ent1da *g_1da47b0[400]; /* 0x1DA47B0 */
-extern void FUN_003079b0(void); /* 0x3079B0 */
+extern void gfx_drawStillCallback(void); /* 0x3079B0 */
 extern int (*g_checkTable[12])(int, int); /* 0x362CA0 */
 extern int g_9b9e00; /* 0x9B9E00 */
 extern int g_9b9df8; /* 0x9B9DF8 */
@@ -519,7 +519,7 @@ extern unsigned char g_9b4530; /* 0x9B4530 */
 extern float g_9b4534; /* 0x9B4534 */
 typedef struct ListNode { struct ListNode *prev; struct ListNode *next; unsigned char *data; int pad[2]; } ListNode;
 extern ListNode *g_listHead; /* 0x1D347B0 */
-extern ListNode g_listPool[]; /* 0x1D34F40, 32 nodes (0x280; g_listPool2 follows). FUN_003081c0 writes [n + 1] before its ++n >= 32 test, so [32] lands on g_listPool2[0] */
+extern ListNode g_listPool[]; /* 0x1D34F40, 32 nodes (0x280; g_listPool2 follows). stage_parseSection5 writes [n + 1] before its ++n >= 32 test, so [32] lands on g_listPool2[0] */
 extern unsigned char g_1dde890; /* 0x1DDE890 */
 extern unsigned char g_1dde891; /* 0x1DDE891 */
 extern unsigned char g_1dde892;
@@ -698,7 +698,7 @@ void FUN_0015c2f0(void);  /* 0x15C2F0 */
 void FUN_0014b030(void);  /* 0x14B030 */
 void FUN_00353500(void);  /* 0x353500 */
 void FUN_0013b720(void);  /* 0x13B720 */
-void FUN_00305940();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
+void pause_close();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
 void FUN_0030da70();  /* 0x30DA70, scene fn: takes the scene_change argument */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
 extern char s_35d838[];  /* 0x35D838 */
@@ -756,7 +756,7 @@ extern int g_9be688;            /* 0x9BE688 */
 void FUN_00102810(int, void *);
 extern int g_1c0a498;            /* 0x1C0A498 */
 void FUN_0010cee0();
-void FUN_00307610(void);
+void gfx_resetStillPacket(void);
 typedef int Q128_1da __attribute__((mode(TI)));
 extern volatile unsigned int g_1000a000;  /* 0x1000A000 */
 extern Q128_1da g_1da2aa0;  /* 0x1DA2AA0 */
@@ -916,7 +916,7 @@ extern void side_incContinueCount(unsigned char);  /* 0x1A0870 */
 extern void side_setOtherEntryPrompt(unsigned char);  /* 0x1A08B0 */
 extern void FUN_001a0900(void);       /* 0x1A0900 */
 extern void side_saveEntryStates(void);       /* 0x1A0790 */
-extern void FUN_003054d0();           /* 0x3054D0 */
+extern void pause_open();           /* 0x3054D0 */
 extern void menu_resetSelectTimers(void);       /* 0x130800 */
 
 #include "funcs.h"   /* one prototype per function (scripts/funcs.py, docs/PASS-PLAN.md T5); declarations above stay where they are */

@@ -14,7 +14,7 @@ extern char s_404b90[];
 extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char FUN_003365e0(int, int, int);
-extern void FUN_003059e0(void *);
+extern void pause_setPage(void *);
 
 typedef struct {
     char pad0;
@@ -60,14 +60,14 @@ void FUN_0033c510(void)
                 FUN_0033b4e0();
                 FUN_0033ba10();
                 g_1dde818 = 0;
-                FUN_00305940();
+                pause_close();
                 break;
             case 1:
                 g_1dde8c8 = 0;
                 FUN_0033b4e0();
                 FUN_0033ba10();
                 g_1dde818 = 0;
-                FUN_00305940();
+                pause_close();
                 break;
             case 3:
                 g_1dde860 = 1;
@@ -75,7 +75,7 @@ void FUN_0033c510(void)
                 g_1dde818 = 3;
                 break;
             case 2:
-                FUN_003059e0(FUN_00307110);
+                pause_setPage(pause_openCommandList);
                 g_1dde818 = 0;
                 break;
             case 4:
@@ -112,7 +112,7 @@ void FUN_0033c510(void)
                     T33c *t;
                     g_9bd590 = 0;
                     FUN_00339a40();
-                    FUN_003059e0(FUN_00337e70);
+                    pause_setPage(FUN_00337e70);
                     g_9e95c0 = 9;
                     g_practice.o0 = g_1dde880;
                     FUN_00301ae0(0, 3);

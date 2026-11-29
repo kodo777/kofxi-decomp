@@ -16,11 +16,11 @@ void FUN_0033a290(void)
     g_9bdae0 |= 2;
     side_clearEntryState(0);
     side_clearEntryState(1);
-    FUN_00305940();
+    pause_close();
     g_9b6dc0 = 0;
     g_92f0f8 = 0;
     g_1d4d918 &= ~4;
-    FUN_00306fe0();
+    menu_setCursorFromGameMode();
     sys_resetGameGlobals();
     if (g_9cb288 != 0 && practice_optsChanged() != 0) {
         scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);

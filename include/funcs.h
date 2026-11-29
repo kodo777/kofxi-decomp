@@ -1285,36 +1285,36 @@ int FUN_003037c0(char *, short);                                                
 void FUN_00303830(void);                                                                   /* 0x303830 */
 void FUN_00303a30(float *);                                                                /* 0x303A30 */
 void FUN_00305060(int *, int, int);                                                        /* 0x305060 */
-void FUN_003058e0(void);                                                                   /* 0x3058E0 */
-void FUN_003059f0(void);                                                                   /* 0x3059F0 */
+void pause_leaveCommandList(void);                                                                   /* 0x3058E0 */
+void pause_runPage(void);                                                                   /* 0x3059F0 */
 void FUN_00305a00(void);                                                                   /* 0x305A00 */
-void FUN_00305df0(void);                                                                   /* 0x305DF0 */
-void FUN_003061f0(void);                                                                   /* 0x3061F0 */
+void pause_defaultMenuPage(void);                                                                   /* 0x305DF0 */
+void pause_challengeMenuPage(void);                                                                   /* 0x3061F0 */
 void FUN_003066e0(void);                                                                   /* 0x3066E0 */
-void FUN_00306830(void);                                                                   /* 0x306830 */
+void pause_versusMenuPage(void);                                                                   /* 0x306830 */
 void scene_MainMenu_A(void);                                                               /* 0x306D50 */
-void FUN_00306e50(void);                                                                   /* 0x306E50 */
+void pause_quitToMainMenu(void);                                                                   /* 0x306E50 */
 void scene_MainMenu_B(void);                                                               /* 0x306EC0 */
-void FUN_00306fe0(void);                                                                   /* 0x306FE0 */
-int FUN_00307040(int);                                                                     /* 0x307040 */
-void FUN_003070a0(void);                                                                   /* 0x3070A0 */
-void FUN_00307110(void);                                                                   /* 0x307110 */
-void FUN_00307170(void);                                                                   /* 0x307170 */
+void menu_setCursorFromGameMode(void);                                                                   /* 0x306FE0 */
+int pause_getCommandListCharaId(int);                                                                     /* 0x307040 */
+void pause_openCommandListDirect(void);                                                                   /* 0x3070A0 */
+void pause_openCommandList(void);                                                                   /* 0x307110 */
+void pause_commandListPage(void);                                                                   /* 0x307170 */
 void FUN_00307350(int);                                                                    /* 0x307350 */
-void FUN_00307390(int, int);                                                               /* 0x307390 */
+void gfx_drawStillTile(int, int);                                                               /* 0x307390 */
 void FUN_003076d0(void);                                                                   /* 0x3076D0 */
 void FUN_00307800(int);                                                                    /* 0x307800 */
 void FUN_00307a90(void);                                                                   /* 0x307A90 */
-void FUN_00307b90(void);                                                                   /* 0x307B90 */
-void FUN_00308520(int *);                                                                  /* 0x308520 */
-int FUN_00308670(char *, char *);                                                          /* 0x308670 */
-void FUN_003086d0(void);                                                                   /* 0x3086D0 */
-void FUN_003088a0(void);                                                                   /* 0x3088A0 */
-void FUN_00308980(void);                                                                   /* 0x308980 */
-void FUN_003089d0(void);                                                                   /* 0x3089D0 */
-void FUN_00308a20(void);                                                                   /* 0x308A20 */
-void FUN_00308a80(void);                                                                   /* 0x308A80 */
-void FUN_00308ad0(void);                                                                   /* 0x308AD0 */
+void stage_resetModelState(void);                                                                   /* 0x307B90 */
+void stage_allocTextureBuffers(int *);                                                                  /* 0x308520 */
+int stage_findSiblingData(char *, char *);                                                          /* 0x308670 */
+void stage_linkObjectRefs(void);                                                                   /* 0x3086D0 */
+void stage_resolveObjectAndSection3Nodes(void);                                                                   /* 0x3088A0 */
+void stage_resolveSection4Nodes(void);                                                                   /* 0x308980 */
+void stage_resolveSection5Nodes(void);                                                                   /* 0x3089D0 */
+void stage_copyTextureImages(void);                                                                   /* 0x308A20 */
+void stage_resolveSection7Nodes(void);                                                                   /* 0x308A80 */
+void stage_resolveSection8Nodes(void);                                                                   /* 0x308AD0 */
 void FUN_003090f0(int *);                                                                  /* 0x3090F0 */
 void FUN_00309250(void);                                                                   /* 0x309250 */
 void FUN_00309730(void);                                                                   /* 0x309730 */

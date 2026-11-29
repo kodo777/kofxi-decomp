@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003081c0 0x3081C0, 176 bytes */
-void FUN_003081c0(unsigned char **arg0)
+/* stage_parseSection5 0x3081C0, 176 bytes */
+/* desc: Links the fifth stage file section's 60-byte records into a list. */
+void stage_parseSection5(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;

@@ -24,8 +24,9 @@ extern N307c60 g_nodes2_307c60[]; /* 0x1D378A0 */
 extern unsigned int g_1d21e00; /* 0x1D21E00 */
 extern unsigned int g_1d21e20; /* 0x1D21E20 */
 
-/* FUN_00307c60 0x307C60, 704 bytes */
-void FUN_00307c60(unsigned char **arg0)
+/* stage_parseObjectTree 0x307C60, 704 bytes */
+/* desc: Builds the object node tree from the stage file hierarchy bytes and fixes up each object record's offsets. */
+void stage_parseObjectTree(unsigned char **arg0)
 {
     N307c60 *cur = g_nodes307c60;
     unsigned char *p = *arg0;

@@ -15,5 +15,5 @@ void FUN_0031e4e0(void)
     }
     b = (Blk28 *)((char *)g_1da4df0 + (g_1da29e0++ * 7) * 0x28);
     b->a = 0;
-    b->fn = FUN_003079b0;
+    b->fn = gfx_drawStillCallback;
 }

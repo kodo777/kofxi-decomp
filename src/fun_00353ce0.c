@@ -4,7 +4,7 @@ extern void FUN_00301ae0(int, int);
 
 extern unsigned char g_9e9730;
 extern void FUN_00353c40(int, int);
-extern void FUN_003059e0(void *);
+extern void pause_setPage(void *);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 /* caller-side view: the original call site sign-extends (short), the callee matches as unsigned short */
 void FUN_00357ec0(short a);
@@ -36,7 +36,7 @@ void FUN_00353ce0(int a)
             g_9e9730 = g_9e9720;
             *(int *)&g_1dde8e8 = 1;
             FUN_00301ae0(0, 9);
-            FUN_003059e0((void *)FUN_003066e0);
+            pause_setPage((void *)FUN_003066e0);
         }
     }
     if (g_1dde7e0 > 32) {

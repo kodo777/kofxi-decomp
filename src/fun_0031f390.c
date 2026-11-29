@@ -5,7 +5,7 @@ void FUN_00174750(void);
 
 void FUN_0031f390(void) {
     if (g_9e9738 != 0) {
-        FUN_003059f0();
+        pause_runPage();
     }
     if (g_9e9738 == 0) {
         FUN_001721e0();

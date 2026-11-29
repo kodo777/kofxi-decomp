@@ -16,7 +16,7 @@ typedef struct Play33b4f0 {
 
 extern volatile int g_1dde8e0;
 extern char g_9e8b10, g_9e8af0;
-extern void FUN_003054d0();
+extern void pause_open();
 extern void FUN_00302ae0(char *a, int b, int c, int d);
 extern char s_3d2778[];
 extern char s_404df0[];
@@ -71,7 +71,7 @@ int FUN_0033b4f0(int side, int in)
                 r->idx = 599;
                 r->st = 0;
                 g_9e95c0 = 9;
-                FUN_003054d0();
+                pause_open();
             }
             if (g_gameMode == 8) {
                 g_1dde8e0 = 0;

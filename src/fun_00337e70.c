@@ -20,7 +20,7 @@ typedef struct {
 
 
 extern char s_404b90[];
-extern void FUN_003059e0(void *);
+extern void pause_setPage(void *);
 extern void FUN_00338b80(void);
 extern void FUN_00336ea0(void (*fn)(void), char v, char a, short b, int c, int d);
 
@@ -117,7 +117,7 @@ void FUN_00337e70(void)
         break;
     case 6:
         if (g_1dde7d0++ > 30) {
-            FUN_003059e0(FUN_00333300);
+            pause_setPage(FUN_00333300);
             FUN_003302f0();
             g_1dde818 = 0;
         }
@@ -125,7 +125,7 @@ void FUN_00337e70(void)
     case 7:
         if (g_1dde7d0++ > 30) {
             task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
-            FUN_003059e0(FUN_0033c510);
+            pause_setPage(FUN_0033c510);
             FUN_003302f0();
             FUN_0033ba10();
             FUN_00301ae0(0, 7);

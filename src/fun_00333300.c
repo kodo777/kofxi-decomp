@@ -8,9 +8,9 @@ extern int g_1dde7f4;
 #define g_9bea20x ((PEnt *)&g_9bea20)
 extern unsigned char g_9cb250[];
 extern void FUN_00332f20(void);
-extern void FUN_00306c90(void);
+extern void pause_returnToMenuPage(void);
 extern void FUN_00339930(void);
-extern void FUN_003059e0(void (*)(void));
+extern void pause_setPage(void (*)(void));
 extern void FUN_00336ea0(void (*)(void), int, int, int, int, int);
 extern signed char FUN_003365e0(int, int, signed char);
 extern void FUN_0014e3f0(int, int);
@@ -134,13 +134,13 @@ void FUN_00333300(void)
             g_1dde818 = 1;
             if (g_gameMode == 8) {
                 FUN_00339930();
-                FUN_003059e0(FUN_00337e70);
+                pause_setPage(FUN_00337e70);
                 FUN_00301ae0(0, 3);
                 FUN_003302f0();
                 g_1dde810 |= 1;
                 g_1dde818 = 1;
             } else {
-                FUN_003059e0(FUN_00306c90);
+                pause_setPage(pause_returnToMenuPage);
                 g_1dde810 |= 1;
             }
         }

@@ -22,7 +22,7 @@ void FUN_0033a510(void)
     task_initPool();
     slots_releaseAll();
     scene_setCurrent((int)scene_ModeSetup);
-    FUN_00305940();
+    pause_close();
     g_1d11d40 = 0;
     gfx_setFadeColors(0, 0, 0);
     g_9b6dc0 = 0;

@@ -1,8 +1,9 @@
 #include "symbols.h"
-void FUN_00305940(void);
+void pause_close(void);
 
 /* fun_00306e50 0x306E50, 112 bytes */
-void FUN_00306e50(void)
+/* desc: Resets tasks, slots, globals and sides, goes to the main menu and closes the pause. */
+void pause_quitToMainMenu(void)
 {
     task_initPool();
     slots_releaseAll();
@@ -12,6 +13,6 @@ void FUN_00306e50(void)
     scene_MainMenu_C();
     side_deactivateAll();
     side_resetAll();
-    FUN_00305940();
+    pause_close();
     FUN_003505c0();
 }

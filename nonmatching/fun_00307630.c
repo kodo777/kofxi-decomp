@@ -19,5 +19,5 @@ void FUN_00307630(void)
     FUN_0010cee0(0, p);
     FUN_00102810(g_9be688, &g_700000c0);
     while (*(volatile int *)0x1000A000 & 0x100) {}
-    FUN_00307610();
+    gfx_resetStillPacket();
 }

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.9%: control flow now matches. Fixes: 'return;' after the then-switch gives the unthreaded join 'b end; nop' at 0x33B3EC plus beqz/b-join default and bnezl-to-epilogue (75.1->76.1); then 'case 0: break;' first in the else-switch no longer loses it (->77.9). opt_repositioncode on (optsweep hint) reorders blocks: 17.2% by objdiff, do not use. Left: case 2 extra 'andi a0,a1,0xff' (target passes the 1/2 register straight to FUN_003054d0 after sb g_9e95c0; untried: unsigned char local v, FUN_003054d0(g_9e95c0 = side?2:1)); side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side); case 0/3 scheduling of g_sides+0x3/+0x14d address pairs and the g_9e8af0/af2/af4 stores */
+/* NON-MATCHING best attempt: best 77.9%: control flow now matches. Fixes: 'return;' after the then-switch gives the unthreaded join 'b end; nop' at 0x33B3EC plus beqz/b-join default and bnezl-to-epilogue (75.1->76.1); then 'case 0: break;' first in the else-switch no longer loses it (->77.9). opt_repositioncode on (optsweep hint) reorders blocks: 17.2% by objdiff, do not use. Left: case 2 extra 'andi a0,a1,0xff' (target passes the 1/2 register straight to pause_open after sb g_9e95c0; untried: unsigned char local v, pause_open(g_9e95c0 = side?2:1)); side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side); case 0/3 scheduling of g_sides+0x3/+0x14d address pairs and the g_9e8af0/af2/af4 stores */
 #include "symbols.h"
 #include "../include/scene.h"
 #include "../include/practice.h"
@@ -16,7 +16,7 @@ extern int g_9bda48;
 extern char s_404b90[];
 extern void FUN_0032fe70(void);
 extern void FUN_00127120(void *, void *, int);
-extern void FUN_003054d0(int);
+extern void pause_open(int);
 
 #define B03(i) (*((unsigned char *)&g_sides[0].b03 + (i) * 0x248))
 #define M01(i) (*((unsigned char *)&g_sides[0].member[0].m01 + (i) * 0x248 + (B03(i) << 5)))
@@ -58,7 +58,7 @@ void FUN_0033b1a0(int side)
                 g_1dde8c8 = 0;
                 g_1dde8b0 = 0;
                 g_1dde878 = c;
-                FUN_003054d0(9);
+                pause_open(9);
             } else {
                 g_1dde818 = 0;
                 g_1dde8f0 = 0;
@@ -84,7 +84,7 @@ void FUN_0033b1a0(int side)
             break;
         case 2:
             g_9e95c0 = side ? 2 : 1;
-            FUN_003054d0(g_9e95c0);
+            pause_open(g_9e95c0);
             break;
         }
     }

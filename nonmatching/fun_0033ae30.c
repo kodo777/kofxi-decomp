@@ -3,7 +3,7 @@
 #include "challenge.h"
 
 extern int FUN_001a3420(int, int, int);
-extern void FUN_003054d0(void);
+extern void pause_open(void);
 extern void FUN_0033b1a0(int);
 extern unsigned char g_9e9730;
 extern char g_9cb290[];
@@ -30,7 +30,7 @@ void FUN_0033ae30(void)
                     signed char c = i;
                     if ((g_9bdb10 & (1 << c)) && FUN_001a3420(c, 0, 1)) {
                         g_9e95c0 = i != 0 ? 2 : 1;
-                        FUN_003054d0();
+                        pause_open();
                         return;
                     }
                     i = (signed char)(i + 1);

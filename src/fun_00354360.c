@@ -13,6 +13,6 @@ void FUN_00354360(void)
         g_challenge.b0a = 0xC;
         FUN_0013b720();
     }
-    FUN_00305940();
+    pause_close();
     g_9bdad8 = 1 << (g_9e9720 ^ 1);
 }

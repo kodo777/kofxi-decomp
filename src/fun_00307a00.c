@@ -13,8 +13,9 @@ typedef struct Node307a00 {
 
 int FUN_00129e28(char *a, char *b);
 
-/* FUN_00307a00 0x307A00, 144 bytes */
-Item307a00 *FUN_00307a00(char *self, char *key, int n)
+/* stage_findChildByName 0x307A00, 144 bytes */
+/* desc: Returns the n-th entry with a matching name in the list at offset 8 of a stage data node. */
+Item307a00 *stage_findChildByName(char *self, char *key, int n)
 {
     Node307a00 *node;
     for (node = *(Node307a00 **)(self + 8); node != 0; node = node->next) {

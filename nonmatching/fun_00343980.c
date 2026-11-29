@@ -164,7 +164,7 @@ void FUN_00343980(void)
                                     if (a2 && g_1dfbea9 == 1 && (hi & 0xFF) == 2) {
                                         g_1de4308 = ww;
                                     }
-                                    FUN_00305940(ww, hi, a2);
+                                    pause_close(ww, hi, a2);
                                 }
                                 slots_releaseAll();
                                 slots_resetGlobals();

@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-extern void FUN_00308730(int a);
+extern void stage_findNodeInTree(int a);
 
-/* FUN_003087c0 0x3087C0, 16 bytes */
-void FUN_003087c0(int *p)
+/* stage_findNode 0x3087C0, 16 bytes */
+/* desc: Searches the node tree from the root held at the given pointer. */
+void stage_findNode(int *p)
 {
-    FUN_00308730(*p);
+    stage_findNodeInTree(*p);
 }

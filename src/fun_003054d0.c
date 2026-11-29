@@ -3,21 +3,22 @@
 
 extern unsigned char g_9e9730;
 
-void FUN_0033ba50(void), FUN_00337e70(void), FUN_0033c510(void), FUN_003070a0(void), FUN_00306830(void), FUN_003061f0(void), FUN_00305df0(void);
+void FUN_0033ba50(void), FUN_00337e70(void), FUN_0033c510(void), pause_openCommandListDirect(void), pause_versusMenuPage(void), pause_challengeMenuPage(void), pause_defaultMenuPage(void);
 #define D_33BA50 ((void *)FUN_0033ba50)
 #define D_337E70 ((void *)FUN_00337e70)
 #define D_33C510 ((void *)FUN_0033c510)
-#define D_3070A0 ((void *)FUN_003070a0)
-#define D_306830 ((void *)FUN_00306830)
-#define D_3061F0 ((void *)FUN_003061f0)
-#define D_305DF0 ((void *)FUN_00305df0)
+#define D_3070A0 ((void *)pause_openCommandListDirect)
+#define D_306830 ((void *)pause_versusMenuPage)
+#define D_3061F0 ((void *)pause_challengeMenuPage)
+#define D_305DF0 ((void *)pause_defaultMenuPage)
 extern char D_00403298[];
 int FUN_001a3420(int a, int b, int c);
 void FUN_00339930(int a);
-void FUN_003059e0(void *a);
+void pause_setPage(void *a);
 
-/* FUN_003054d0 0x3054D0, 1040 bytes */
-void FUN_003054d0(void)
+/* pause_open 0x3054D0, 1040 bytes */
+/* desc: Sets the pause flag and picks the first pause page from the game mode and pause type. */
+void pause_open(void)
 {
     if (g_gameMode != 8) {
         FUN_0014d0e0();
@@ -34,21 +35,21 @@ void FUN_003054d0(void)
                     g_9e9738 = 0;
                 }
                 FUN_00339930(0);
-                FUN_003059e0(D_337E70);
+                pause_setPage(D_337E70);
                 break;
             case 9:
-                FUN_003059e0(D_33C510);
+                pause_setPage(D_33C510);
                 g_1dde818 = 0;
                 break;
             case 1:
                 FUN_0014d0e0();
                 g_9e9730 = 0;
-                FUN_003059e0(D_3070A0);
+                pause_setPage(D_3070A0);
                 break;
             case 2:
                 FUN_0014d0e0();
                 g_9e9730 = 1;
-                FUN_003059e0(D_3070A0);
+                pause_setPage(D_3070A0);
                 break;
             case 7:
                 g_9e9730 = 0;
@@ -66,7 +67,7 @@ void FUN_003054d0(void)
                 break;
             default:
                 FUN_00339930(0);
-                FUN_003059e0(D_337E70);
+                pause_setPage(D_337E70);
                 break;
             }
             goto clear;
@@ -74,11 +75,11 @@ void FUN_003054d0(void)
             switch (g_9e95c0) {
             case 1:
                 g_9e9730 = 0;
-                FUN_003059e0(D_3070A0);
+                pause_setPage(D_3070A0);
                 return;
             case 2:
                 g_9e9730 = 1;
-                FUN_003059e0(D_3070A0);
+                pause_setPage(D_3070A0);
                 return;
             default:
                 g_9e9730 = 0;
@@ -87,7 +88,7 @@ void FUN_003054d0(void)
                     if (g_9bea2e == 8) {
                         g_9e9730 = 1;
                     }
-                    FUN_003059e0((void *)FUN_00305a00);
+                    pause_setPage((void *)FUN_00305a00);
                     break;
                 case 1:
                 case 3:
@@ -95,7 +96,7 @@ void FUN_003054d0(void)
                     if (FUN_001a3420(1, 0, 8) != 0) {
                         g_9e9730 = 1;
                     }
-                    FUN_003059e0(D_306830);
+                    pause_setPage(D_306830);
                     break;
                 case 7:
                     if (g_challenge.b0b != 0) {
@@ -105,13 +106,13 @@ void FUN_003054d0(void)
                     if (FUN_001a3420(1, 0, 8) != 0) {
                         g_9e9730 = 1;
                     }
-                    FUN_003059e0(D_3061F0);
+                    pause_setPage(D_3061F0);
                     break;
                 default:
                     if (FUN_001a3420(1, 0, 8) != 0 &&(g_9bdb10 & 2)) {
                         g_9e9730 = 1;
                     }
-                    FUN_003059e0(D_305DF0);
+                    pause_setPage(D_305DF0);
                     break;
                 }
                 *(int *)&g_1dde8e8 = 0;

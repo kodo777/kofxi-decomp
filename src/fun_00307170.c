@@ -3,11 +3,12 @@
 extern unsigned char g_9e9730;
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_003059e0(void *);
-extern char FUN_00306c90[];
+extern void pause_setPage(void *);
+extern char pause_returnToMenuPage[];
 
-/* FUN_00307170 0x307170, 480 bytes */
-void FUN_00307170(void)
+/* pause_commandListPage 0x307170, 480 bytes */
+/* desc: Runs the command list page: changes the list with the pad and handles closing or going back. */
+void pause_commandListPage(void)
 {
     int s = FUN_001a3420(g_9e9730, 0, 0) & 0xFFFF;
     if (s & 0x20) {
@@ -21,26 +22,26 @@ void FUN_00307170(void)
     if (g_gameMode == 8) {
         if (s & 1) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_003058e0();
+            pause_leaveCommandList();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_003058e0();
+            pause_leaveCommandList();
         }
     } else if ((unsigned)(g_9e95c0 - 1) < 2) {
         if (s & 1) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_003058e0();
+            pause_leaveCommandList();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_003058e0();
+            pause_leaveCommandList();
         }
     } else {
         if (s & 8) {
-            FUN_00305940();
+            pause_close();
         } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             g_1dde818 = 0;
-            FUN_003059e0(FUN_00306c90);
+            pause_setPage(pause_returnToMenuPage);
         }
     }
 }

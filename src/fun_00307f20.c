@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00307f20 0x307F20, 160 bytes */
-void FUN_00307f20(unsigned char **arg0)
+/* stage_parseSection2 0x307F20, 160 bytes */
+/* desc: Links the second stage file section's 100-byte records into a list. */
+void stage_parseSection2(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int g_1d347a0[];
-extern int FUN_003087c0(int *a, int *b);
+extern int stage_findNode(int *a, int *b);
 
 /* FUN_003090f0 0x3090F0, 352 bytes */
 void FUN_003090f0(int *pp)
@@ -21,9 +21,9 @@ void FUN_003090f0(int *pp)
     g_1d34740 = g_1d34788 = p[1];
     g_1d34738 = g_1d34780 = p[2];
     q = p + 4;
-    g_1d34778 = (L30d680 *)FUN_003087c0(g_1d347a0, q);
-    g_1d34770 = FUN_003087c0(g_1d347a0, q + 8);
-    g_1d34768 = FUN_003087c0(g_1d347a0, q + 16);
+    g_1d34778 = (L30d680 *)stage_findNode(g_1d347a0, q);
+    g_1d34770 = stage_findNode(g_1d347a0, q + 8);
+    g_1d34768 = stage_findNode(g_1d347a0, q + 16);
     r = q + 24;
     g_1d34760 = (int)r;
     g_1d34758 = (int)(q + 56);

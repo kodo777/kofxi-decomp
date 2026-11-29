@@ -1,15 +1,16 @@
 #include "symbols.h"
-extern void FUN_00305940(void);
-extern void FUN_003059e0(void *a);
+extern void pause_close(void);
+extern void pause_setPage(void *a);
 
 /* fun_003058e0 0x3058E0, 96 bytes */
-void FUN_003058e0(void)
+/* desc: Leaves the command list page, going to the page for pause type 9 or closing the pause. */
+void pause_leaveCommandList(void)
 {
     if (g_9e95c0 == 9) {
         g_1dde818 = 1;
-        FUN_003059e0((void *)FUN_0033c510);
+        pause_setPage((void *)FUN_0033c510);
     } else {
         g_9e95c0 = 0;
-        FUN_00305940();
+        pause_close();
     }
 }

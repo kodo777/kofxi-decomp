@@ -1,26 +1,27 @@
 #include "symbols.h"
 extern void FUN_00301ae0(int, int);
-extern void FUN_003059e0(void *a);
+extern void pause_setPage(void *a);
 
-/* FUN_00306c90 0x306C90, 192 bytes */
-void FUN_00306c90(void)
+/* pause_returnToMenuPage 0x306C90, 192 bytes */
+/* desc: Goes back from a sub page to the top pause menu page that matches the game mode. */
+void pause_returnToMenuPage(void)
 {
     FUN_00301ae0(0, 9);
     g_1dde818 = 0;
     switch (g_gameMode) {
     case 14:
-        FUN_003059e0((void *)FUN_00305a00);
+        pause_setPage((void *)FUN_00305a00);
         break;
     case 1:
     case 3:
     case 5:
-        FUN_003059e0((void *)FUN_00306830);
+        pause_setPage((void *)pause_versusMenuPage);
         break;
     case 7:
-        FUN_003059e0((void *)FUN_003061f0);
+        pause_setPage((void *)pause_challengeMenuPage);
         break;
     default:
-        FUN_003059e0((void *)FUN_00305df0);
+        pause_setPage((void *)pause_defaultMenuPage);
         break;
     }
 }

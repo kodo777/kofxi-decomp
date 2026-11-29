@@ -1,10 +1,11 @@
 #include "symbols.h"
 
 extern unsigned char g_9e9730;
-extern void FUN_003059e0(void *a);
+extern void pause_setPage(void *a);
 
-/* FUN_00307110 0x307110, 96 bytes */
-void FUN_00307110(void)
+/* pause_openCommandList 0x307110, 96 bytes */
+/* desc: Selects the current character's command list and switches to the command list page. */
+void pause_openCommandList(void)
 {
     int a;
     if (g_gameMode == 0xE) {
@@ -12,7 +13,7 @@ void FUN_00307110(void)
     } else {
         a = g_9e9730;
     }
-    FUN_00312250(FUN_00307040(a), 0xFF);
-    FUN_003059e0((void *)FUN_00307170);
-    FUN_00307170();
+    FUN_00312250(pause_getCommandListCharaId(a), 0xFF);
+    pause_setPage((void *)pause_commandListPage);
+    pause_commandListPage();
 }
