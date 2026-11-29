@@ -22,7 +22,11 @@ MACRO="$R/include/macro.inc"; [ -f "$MACRO" ] || MACRO="$R/calib/gap/macro.inc"
 mkdir -p "$(dirname "$OUTA")"
 # The compiler's register allocation depends on the size of its process environment (argv+env on the stack; found 2026-11-10, FUN_00159030 only
 # matches with GAP_ENV_PAD 696..1160), so a build must not inherit the caller's environment: fixed PATH/HOME and a fixed pad. GAP_ENV_PAD overrides it (for scans).
-PAD=$(printf '%*s' "${GAP_ENV_PAD:-930}" '' | tr ' ' x)
+# Per-unit override: config/gap_pad.tsv (unit<TAB>pad<TAB>reason), only for a unit that fails at the default 930 and matches at its pad (the
+# original compiled each file from its own path, so its argv length differed per file). GAP_ENV_PAD set by the caller still wins (scans).
+UP=; if [ -z "${GAP_ENV_PAD:-}" ] && [ -f "$R/config/gap_pad.tsv" ]; then
+  UP=$(awk -F'\t' -v u="$(basename "$INA" .c)" '$1 == u && $2 ~ /^[0-9]+$/ { print $2; exit }' "$R/config/gap_pad.tsv"); fi
+PAD=$(printf '%*s' "${GAP_ENV_PAD:-${UP:-930}}" '' | tr ' ' x)
 # The checkout path reaches the compiler too (argv), so everything goes through a fixed-length symlink; any clone or worktree then builds the same bytes.
 L=/tmp/kg-$(printf %s "$R" | md5sum | cut -c1-12); ln -sfn "$R" "$L"
 case "$INA" in "$R"/*) INL=$L${INA#"$R"};; *) INL=$INA;; esac; case "$OUTA" in "$R"/*) OUTL=$L${OUTA#"$R"};; *) OUTL=$OUTA;; esac

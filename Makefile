@@ -33,7 +33,7 @@ build/asm/%.s.o: asm/%.s
 	@mkdir -p $(dir $@)
 	$(AS) -o $@ $<
 
-build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh
+build/src/%.c.o: src/%.c src/symbols.h $(wildcard include/*.h) scripts/gap.sh $(wildcard config/gap_pad.tsv)
 	@mkdir -p $(dir $@)
 	@if grep -q 'build/asm_inc' $<; then python3 -I scripts/inc_asm.py --src $<; fi
 	scripts/gap.sh $(CCBUILD) $< $@ $(CFLAGS)
