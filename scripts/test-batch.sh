@@ -28,7 +28,7 @@
 #   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
-#   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) -> saved under build/stray/, amended out of HEAD
+#   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
@@ -153,7 +153,8 @@ case "$act" in
             echo "You've hit your weekly limit · resets $LONG (Australia/Melbourne)"; exit 1;;
   limitsoon) echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   doccommit) echo "- test tip committed by an agent" >> docs/MATCHING-TIPS.md; echo "- test LOG line of the match commit" >> docs/LOG.md
-            echo "x" > docs/STRAYDOC.md; git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
+            echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
+            git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
@@ -499,6 +500,7 @@ ls build/stray/*/*-committed-docs__MATCHING-TIPS.md.patch >/dev/null 2>&1 && gre
 git diff --quiet "$WTHEAD" HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS amended out of HEAD" || bad "MATCHING-TIPS still changed in HEAD"
 git cat-file -e HEAD:docs/STRAYDOC.md 2>/dev/null && bad "new docs/STRAYDOC.md still in HEAD" || ok "new docs file amended out"
 git show HEAD:docs/LOG.md | grep -q 'test LOG line of the match commit' && ok "appended LOG.md line kept" || bad "LOG.md line removed"
+git diff --quiet "$WTHEAD" HEAD -- config/gap_pad.tsv && ok "agent's config/gap_pad.tsv edit amended out of HEAD" || bad "config/gap_pad.tsv still changed in HEAD"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
 
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.
