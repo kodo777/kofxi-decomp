@@ -121,7 +121,9 @@ defs = {}
 for m in re.finditer(r'^((?:static\s+)?(?:inline\s+)?[A-Za-z_][\w \*]*?\b(\w+)\s*\([^;{)]*\))\s*\{', text, re.M):
     defs.setdefault(m.group(2), re.sub(r'\s+', ' ', m.group(1)) + ';')
 heads = [h for h in heads if ident(h)[0] not in defs]
-heads += [s for k, s in defs.items() if not s.startswith('static')]
+_late = set(re.findall(r'\}\s*(\w+)\s*;', text)) | set(re.findall(r'\btypedef\s+[^;{}]*?\b(\w+)\s*;', text))   # types defined between functions
+_late -= set(re.findall(r'\}\s*(\w+)\s*;', '\n'.join(heads))) | set(re.findall(r'\btypedef\s+[^;{}]*?\b(\w+)\s*;', '\n'.join(heads)))
+heads += [s for k, s in defs.items() if not s.startswith('static') and not (set(re.findall(r'\w+', s)) & _late)]   # a prototype using a later type stays out (its definition follows the type)
 by = collections.defaultdict(list)
 for h in heads:
     k, isfn = ident(h)
