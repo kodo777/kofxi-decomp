@@ -53,8 +53,11 @@ merged where the evidence forces it.
 | src/fun_002fe460.c | 0x2FE460-0x2FEA80 | 2 | four strings 0x403070-0x4030C8 used by both | 6 strings 0x403070-0x4030D4 |
 | src/fun_001a36f0.c | 0x1A36F0-0x1A3C40 | 2 | strings 0x3DF480, 0x3DF4E0 used by both. Strings stay extern: the pool holds strings used only from a data table. The units differed on `FUN_0010f948` and `FUN_00115fe8`; `(void *, ...)` and `(void *, int, char *)` match | none |
 | src/fun_00349390.c | 0x349390-0x349950 | 2 | six strings 0x3D6750-0x3D6DA0 used by both (strings stay extern, same reason) | none |
+| src/fun_00321490.c | 0x321490-0x321890 | 2 | string 0x403EC8 used by both (after T5: FUN_0018efc0/FUN_003036d0/FUN_00303610 prototypes) | none |
+| src/fun_00170cb0.c | 0x170CB0-0x171380 | 4 | inverted .data: 0x363428 (only 0x1711B0) before 0x3635C8 (only 0x170CB0); strings stay extern (after T5 and FUN_00170ec0 taking the scene argument) | none |
+| src/fun_003059f0.c | 0x3059F0-0x306C90 | 5 | rodata 0x403350 shared (after T5 casts in fun_003061f0/fun_003066e0 and one MenuEnt field name) | none |
 
-**Totals (2026-11-28): 22 candidates made entirely of matched C units, 14 verified files (33 functions), 8 blocked by type disagreements
+**Totals (2026-11-29): 22 candidates made entirely of matched C units, 17 verified files (44 functions), 5 blocked (after T1 and T5; was 14 files, 33 functions, 8 blocked)
 (listed below and in docs/PASS-PLAN.md "Struct-pass list from the file merges", Task first).**
 
 Pool boundaries seen while doing this (evidence for the neighbours, not yet used):
@@ -64,19 +67,16 @@ Pool boundaries seen while doing this (evidence for the neighbours, not yet used
 
 ## Not merged yet (reason)
 
-All eight are type disagreements between the units (each matched alone with its own private view). The fixes are in
+All are type disagreements between the units (each matched alone with its own private view). The fixes are in
 docs/PASS-PLAN.md, items T1-T5.
 
 | Range | Functions | Disagreement | Fix |
 |---|---|---|---|
-| 0x150CC0-0x151A70 | 7 | `task_create` returns `O151820 *` / `Task *` (with `int c` or `Task *c`) | T1 Task |
-| 0x15D110-0x15D980 | 3 | `task_create` returns `TObj *` / `Task *` | T1 Task |
+| 0x150CC0-0x151A70 | 7 | T1 done; now: two units define a private `Rec` differently, and `FUN_00150f20` takes `unsigned char *` where a caller passes a struct pointer | T6 private structs |
+| 0x15D110-0x15D980 | 3 | T1 done; now: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`) and `V4` (`{x, y, z, w}` vs `float v[4]`) differ between the units; `FUN_0015ca40(V4 *)` called with `&a.x` | T6 private structs |
 | 0x13E1D0-0x13E6C0 | 9 | FUN_0013e540 needs `unsigned char FUN_0013e5e0(...)` (target masks the result with `andi 0xff`); the definition matched as `int`; switching the return type alone breaks it (34 bytes) | T2 re-match |
 | 0x1A3DB0-0x1A43F0 | 6 | `g_366de0[920]` declared as `struct F1A3D`, `F1A3E`, `F1A42` and `SceneEnt` | T3 one struct |
 | 0x16A050-0x16A650 | 4 | `FUN_0016a3d0(struct RbBuf *, ...)` called with `D_9B48C0 + a0 * 0x22e` (`unsigned char *`) | T4 RbBuf array |
-| 0x321490-0x321890 | 2 | `FUN_0018efc0`, `FUN_003036d0` (`char *` / `void *`), `FUN_00303610` (`int` / `void` return) | T5 prototypes |
-| 0x3059F0-0x306C90 | 5 | `FUN_001a3420` (`int` / `short` return), `FUN_00336a10`, `FUN_003365e0` (`int` / `signed char`), `FUN_003059e0` | T5 |
-| 0x170CB0-0x171380 | 4 | `FUN_0018e750` (`int` / `void *`), `FUN_0018f420` (`int *` / `void *`), `FUN_0018f4b0` (`float *` / `char *`); the strings also stay extern (data-table strings in the pool) | T5 |
 
 filemerge tries each unit's variant of a disagreeing declaration (up to 16 combinations) and `make verify` decides. These eight
 fail in every combination: CW rejects the implicit pointer conversions, and the return-type cases change code.

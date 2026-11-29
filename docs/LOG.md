@@ -892,3 +892,19 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - All 70 private task_create declarations and the 41 private return-type views (`{ char pad[0x10]; X *data; }` and similar) are removed; uses go through `->work` (cast where the code dereferences it). `void *fn` because CW rejects `void (*)(void)` for a typed function-pointer parameter; `int arg` because callers pass ints and pointers (pointer callers cast).
 - Pitfall: a declaration-stripping regex that allowed whitespace as the "type" also deleted bare call statements (scene_AttractRanking lost a call; the image shrank 1632 bytes). Redone with a regex that needs a type word. Pointer arithmetic on the old `char *` return (`task_create(..) + 0x10`) has to become `->work`.
 - make verify MATCH (clean rebuild of every unit). 30 units still have `{ char pad[16]; X *p; }` views that may be task parameters (task functions' `t`); left for the Actor/naming passes.
+
+## 2026-11-29 T5: one prototype per function (include/funcs.h)
+- scripts/funcs.py: survey + apply; include/funcs.h at the end of src/symbols.h. Safe prototypes in four address batches (334, 761, 510,
+  348) then a final pass, each `make verify` MATCH; conflict/upgrade pass (definition prototypes for callers that disagreed) adopted 154,
+  excluded 529 (compile errors) and 72 (code changes). Total 2142 prototypes; private declarations removed from about 1300 units.
+- Pitfalls: a funcs.h reader that skipped lines with a trailing comment dropped the earlier batches (caught: count went from 1095 to
+  762); `shared_types` must only count headers that symbols.h includes (`Actor` in include/actor.h broke every unit); `make -j4` output
+  interleaves compiler messages, so error attribution recompiles each failing unit alone; calls inside `#define` bodies are reported at
+  the expansion line.
+- Hand fixes: FUN_003036d0/FUN_00303610 (stubs) take the string their callers pass, FUN_00303610 returns the value its caller tests;
+  FUN_00170ec0 takes the scene argument; casts at call sites for FUN_0018efc0 (`(unsigned char)a`, `(int *)`, `(char *)0x4000`),
+  FUN_0018e750/FUN_0018f420/FUN_0018f4b0, and the 0x3059F0 units (narrowing casts). All fn.py check 100% and make verify MATCH.
+- filemerge: compares function declarations by type, puts prototypes after the types, leaves out a generated prototype whose types are
+  defined between the functions. Merged 0x321490 (2), 0x170CB0 (4), 0x3059F0 (5). 0x150CC0 and 0x15D110 now need private-struct
+  unification (T6). Finding on narrow parameter types (callers without prototypes in the original?) in docs/PASS-PLAN.md.
+

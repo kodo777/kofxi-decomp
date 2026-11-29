@@ -187,3 +187,16 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - `python3 -I scripts/optsweep.py --parked` then compiles every parked/deferred row's nonmatching/ attempt with each effective single setting and
   writes build/optsweep/parked_sweep.tsv (base and best differing words, every improving variant), printing the improved rows by pragma and by
   address run (neighbours sharing a pragma suggest a file boundary). Scratch only under build/optsweep/; CPU only, no Claude calls.
+
+## Shared prototypes (scripts/funcs.py, include/funcs.h; 2026-11-29)
+- `python3 -I scripts/funcs.py survey [--list CLASS]` (read-only) classifies every function's private declarations against its matched
+  definition: safe, upgrade (`f()` declarations), conflict-def, conflict-nodef, private (unit-private type), object (also declared as
+  data), excluded (config/funcs_exclude.txt), shared (already in src/symbols.h or an included header), static.
+- `funcs.py apply LO HI [--only NAMES] [--also NAMES]` (scratch worktree) adds the safe functions in that address range (or the named
+  conflict ones, with the definition's prototype) to include/funcs.h and deletes the units' private declarations of them. Then
+  `make verify`. Rerun it after new matches to pick up their prototypes.
+- `scripts/funcs_conflicts.sh` is the loop used for the conflict pass: apply, build, exclude names whose callers fail to compile (each
+  failing unit recompiled alone, since `make -j` interleaves the compiler's messages) or whose callers' objects change against a baseline
+  build, repeat, verify.
+- include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
+
