@@ -926,3 +926,8 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   each caller alone. The "callers without prototypes" reading in PASS-PLAN.md does not hold here. It also shows the conflict pass
   over-excluded: FUN_00336a10 is in config/funcs_exclude.txt as a compile error, but its definition prototype compiles and matches in
   every caller (the error attribution blamed every candidate name within 4 lines of an error). funcs.h unchanged (as asked).
+
+## 2026-11-29 Actor offset census (docs/ACTOR-CENSUS.md)
+- scripts/actorcensus.py on the original code: 207 functions take an Actor (134 seeded, 73 propagated), 216 offsets 0x000..0x608, widths
+  agree except 0x46C; work area of the Actor tasks is 0x60C (likely sizeof(Actor)); 20 of 22 actor.h members seen; nothing at
+  0x100..0x1FF; member addresses 0x268/0x28C/0x29C/0x314/0x5F8 passed to callees (embedded objects).

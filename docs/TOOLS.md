@@ -209,3 +209,8 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
   `extern int f();`). Rerun nmcmp.sh: it should print SAME.
 - Header size alone can change register allocation: fun_0032cc50 compiles to different code with the T1/T5 headers even with every
   declaration renamed back (0 differing words with the old headers, 27 with the new). Such an attempt is listed, not rewritten.
+
+## Actor offset census (scripts/actorcensus.py; 2026-11-29)
+`python3 -I scripts/actorcensus.py [--min-callers N] [--out build/actor_census.tsv]` (CPU only, read-only): loads/stores through Actor
+pointers in the original code, from src/ seeds and 0x60C task creations, followed through registers and calls. Writes the per-offset,
+per-function and member-address TSVs; docs/ACTOR-CENSUS.md describes the method and the 2026-11-29 results.
