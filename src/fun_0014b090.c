@@ -9,8 +9,9 @@ extern char g_47b2c0[][0x46000];
 extern void FUN_001284a8(char *, ...);
 extern void file_loadAfsSync(unsigned short, void *);
 
-/* FUN_0014b090 0x14B090, 256 bytes */
-void FUN_0014b090(unsigned short a, unsigned char b)
+/* snd_loadSideCharaBank 0x14B090, 256 bytes */
+/* desc: Loads a character's per-side sound bank into the side's buffer if it is not already there. */
+void snd_loadSideCharaBank(unsigned short a, unsigned char b)
 {
     unsigned short j;
     unsigned char *p;

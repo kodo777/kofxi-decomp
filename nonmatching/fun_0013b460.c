@@ -6,7 +6,7 @@ extern unsigned char FUN_0018a1c0(void);
 extern void FUN_00311270(void *p, int n);
 extern void FUN_00321410(void *p, int n);
 extern int menu_isCharaUnavailable(int a, int b, int c);
-extern void FUN_0014b240(void);
+extern void snd_reloadAllMemberBanks(void);
 
 /* FUN_0013b460 0x13B460, 384 bytes */
 void FUN_0013b460(void)
@@ -43,6 +43,6 @@ void FUN_0013b460(void)
         FUN_00321410(s + 0x14c, a);
         FUN_00321410(s + 0x16c, b);
         FUN_00321410(s + 0x18c, c);
-        FUN_0014b240();
+        snd_reloadAllMemberBanks();
     }
 }

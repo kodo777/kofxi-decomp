@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0031ff10 0x31FF10, 128 bytes */
-int FUN_0031ff10(int x)
+/* cam_getScrollYModePriority 0x31FF10, 128 bytes */
+/* desc: Maps a camera Y request mode to its priority rank. */
+int cam_getScrollYModePriority(int x)
 {
     int r = 0;
     int tbl[5] = { 0, 2, 1, 4, 3 };

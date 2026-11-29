@@ -5,8 +5,9 @@ extern int FUN_001b1048();
 extern void FUN_001b0a60();
 extern int g_415d08;
 
-/* FUN_0014acb0 0x14ACB0, 112 bytes */
-void FUN_0014acb0(unsigned short a, int b)
+/* snd_startAfsRead 0x14ACB0, 112 bytes */
+/* desc: Opens an AFS file by id and starts an asynchronous read of it into the given buffer. */
+void snd_startAfsRead(unsigned short a, int b)
 {
     int s;
 

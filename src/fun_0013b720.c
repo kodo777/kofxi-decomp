@@ -49,5 +49,5 @@ void FUN_0013b720(void)
     FUN_00321410(&a->member[0], (unsigned char)t);
     FUN_00321410(&a->member[1], (unsigned char)t + 1);
     FUN_00321410(&a->member[2], (unsigned char)t + 2);
-    FUN_0014b240();
+    snd_reloadAllMemberBanks();
 }

@@ -13,24 +13,24 @@ void FUN_0033e170(int arg0) {
     Side *s1;
     switch (g_practice.o8) {
     case 0:
-        FUN_0014b240();
+        snd_reloadAllMemberBanks();
         return;
     case 1:
         g_sides[0].b06 = 0;
         g_sides[1].b06 = 1;
         FUN_0033dfc0(0);
-        FUN_0014b240();
+        snd_reloadAllMemberBanks();
         return;
     case 2:
         g_sides[1].b06 = 0;
         g_sides[0].b06 = 1;
         FUN_0033dfc0(1);
-        FUN_0014b240();
+        snd_reloadAllMemberBanks();
         return;
     case 4:
         if (arg0 != 0) {
             selectSide((unsigned char)arg0 - 1);
-            FUN_0014b240();
+            snd_reloadAllMemberBanks();
             return;
         }
     case 3:
@@ -45,7 +45,7 @@ void FUN_0033e170(int arg0) {
         FUN_00311270(&s1->member[2], 5);
         FUN_0033e0b0(0);
         FUN_0033e0b0(1);
-        FUN_0014b240();
+        snd_reloadAllMemberBanks();
         return;
     }
 }

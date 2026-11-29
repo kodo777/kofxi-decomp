@@ -11,7 +11,7 @@ void actor_updateStageHalfFlags(void)
     int **pp;
     Actor *a;
 
-    FUN_0031f480();
+    stage_getCombinedSideFlags();
     s = g_sides;
     for (i = 0; i < 4; i++) {
         j = 0;

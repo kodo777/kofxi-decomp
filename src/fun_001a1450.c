@@ -19,5 +19,5 @@ void FUN_001a1450(void)
     g_9be7f0.x = 0x118;
     FUN_001a77f0();
     g_9e95d0 = 0;
-    FUN_0014ac70();
+    snd_installVsyncCallback();
 }

@@ -7,8 +7,10 @@ extern unsigned char FUN_0018a9f0(char *o, int a);
 extern void FUN_00337230(void);
 
 
-/* FUN_00336fe0 0x336FE0, 592 bytes */
-int FUN_00336fe0(char *o)
+/* practice_updateDummy 0x336FE0, 592 bytes */
+/* desc: In practice mode drives the dummy according to its options and tells the caller whether normal computer control should
+ * run. */
+int practice_updateDummy(char *o)
 {
     if (g_gameMode != 8) return 1;
     if (g_9e9738 || g_9bd590) return 0;

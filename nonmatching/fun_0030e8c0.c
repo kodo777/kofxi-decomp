@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0013b5e0 FUN_0013b5e0_shared_h
-#define FUN_0014a930 FUN_0014a930_shared_h
+#define actor_updateListedFacing FUN_0014a930_shared_h
 #define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
@@ -18,7 +18,7 @@
 #define FUN_0017e850 FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
-#define FUN_00184cc0 FUN_00184cc0_shared_h
+#define com_updateMemberControl FUN_00184cc0_shared_h
 #define FUN_00184da0 FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
 #define FUN_00189aa0 FUN_00189aa0_shared_h
@@ -38,7 +38,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0013b5e0 FUN_0013b5e0_shared_h
-#define FUN_0014a930 FUN_0014a930_shared_h
+#define actor_updateListedFacing FUN_0014a930_shared_h
 #define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
@@ -54,7 +54,7 @@
 #define FUN_0017e850 FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
-#define FUN_00184cc0 FUN_00184cc0_shared_h
+#define com_updateMemberControl FUN_00184cc0_shared_h
 #define FUN_00184da0 FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
 #define FUN_00189aa0 FUN_00189aa0_shared_h
@@ -75,7 +75,7 @@
 #include "symbols.h"
 #undef FUN_0012f9c0
 #undef FUN_0013b5e0
-#undef FUN_0014a930
+#undef actor_updateListedFacing
 #undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00154680
@@ -91,7 +91,7 @@
 #undef FUN_0017e850
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
-#undef FUN_00184cc0
+#undef com_updateMemberControl
 #undef FUN_00184da0
 #undef FUN_001860f0
 #undef FUN_00189aa0
@@ -111,7 +111,7 @@
 #undef Task
 #undef FUN_0012f9c0
 #undef FUN_0013b5e0
-#undef FUN_0014a930
+#undef actor_updateListedFacing
 #undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00154680
@@ -127,7 +127,7 @@
 #undef FUN_0017e850
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
-#undef FUN_00184cc0
+#undef com_updateMemberControl
 #undef FUN_00184da0
 #undef FUN_001860f0
 #undef FUN_00189aa0
@@ -234,11 +234,11 @@ extern void FUN_0031ff90(void);
 extern void FUN_00161680(void);
 extern void actor_updateStageHalfFlags(void);
 extern void FUN_0017f2d0(void);
-extern void FUN_0014a930(void);
+extern void actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void);
 extern void FUN_001940f0(void);
 extern void FUN_00183c40(void);
-extern void FUN_00184cc0(void);
+extern void com_updateMemberControl(void);
 extern void FUN_00184da0(void);
 extern void FUN_001860f0(void);
 extern void FUN_00141cf0(void);
@@ -539,7 +539,7 @@ void FUN_0030e8d0(int arg)
     task_create(FUN_00161680, s_403628, 36, 0, 0);
     task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
     task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
-    task_create(FUN_0014a930, s_403628, 38, 0, 0);
+    task_create(actor_updateListedFacing, s_403628, 38, 0, 0);
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(FUN_001940f0, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
@@ -557,7 +557,7 @@ void FUN_0030e8d0(int arg)
 
     p = g_sides;
     for (i = 0; i < 2; i++) {
-        t = task_create(FUN_00184cc0, s_403628, i + 2, 2, 0);
+        t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->data = i;
         t = task_create(FUN_00184da0, s_403630, i + 6, 1, 0);
         base = (i & 3) | ((i * 4) & 0xc);

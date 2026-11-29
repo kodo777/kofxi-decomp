@@ -16,7 +16,7 @@ typedef struct Obj13b910 {
 
 int FUN_0018a010(int);
 void com_resetState(Obj13b910 *);
-int FUN_00336fe0(Obj13b910 *);
+int practice_updateDummy(Obj13b910 *);
 int FUN_003543f0(Obj13b910 *);
 unsigned char FUN_0013d540(Obj13b910 *);
 int cam_outcode(Obj13b910 *);
@@ -43,7 +43,7 @@ int com_update(Obj13b910 *o)
             o->f25E = o->fF7;
         }
     }
-    if (!FUN_00336fe0(o)) return 0;
+    if (!practice_updateDummy(o)) return 0;
     if (!FUN_003543f0(o)) return 0;
     a = 0;
     o->f242++;

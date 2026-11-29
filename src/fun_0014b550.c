@@ -9,11 +9,12 @@ extern unsigned short g_35e110[];
 extern int g_392090[];
 extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[];
 extern void FUN_001284a8(char *, ...);
-extern void FUN_0014acb0(unsigned short, int);
+extern void snd_startAfsRead(unsigned short, int);
 extern int FUN_0014ad20(unsigned short, int);
 
-/* FUN_0014b550 0x14B550, 480 bytes */
-int FUN_0014b550(unsigned short a, int b, int c)
+/* snd_pollMemberBankLoad 0x14B550, 480 bytes */
+/* desc: Asynchronously loads one member's character sound bank, reusing a loaded one, and returns 1 when finished. */
+int snd_pollMemberBankLoad(unsigned short a, int b, int c)
 {
     unsigned short i;
     int n;
@@ -32,7 +33,7 @@ int FUN_0014b550(unsigned short a, int b, int c)
         }
     }
     if (g_415d08 == 0) {
-        FUN_0014acb0(g_35e110[(unsigned short)a], g_415d48);
+        snd_startAfsRead(g_35e110[(unsigned short)a], g_415d48);
         FUN_001284a8(s_3dce20, c & 0xff, (unsigned short)a, g_392090[(unsigned short)a]);
         return 0;
     }

@@ -7,7 +7,7 @@
 #include "camera.h"
 #include "stage.h"
 
-extern unsigned char FUN_0031f480(void);
+extern unsigned char stage_getCombinedSideFlags(void);
 
 /* FUN_00161680 0x161680, 608 bytes */
 #pragma push
@@ -27,7 +27,7 @@ void FUN_00161680(void)
     f = 0;
     x = 0;
     y = 0;
-    r = FUN_0031f480() & 0xff;
+    r = stage_getCombinedSideFlags() & 0xff;
     for (i = 0, s = g_sides; i < 4; i++) {
         pp = (int **)s;
         for (j = 0; j < 3; j++) {

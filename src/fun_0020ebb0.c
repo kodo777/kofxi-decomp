@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int fptodp(float f);  /* 0x1224C0 */
-extern void FUN_0031f0a0(int d);
+extern void gfx_drawBlackOverlay(int d);
 extern int g_9eb7e8;
 
 /* FUN_0020ebb0 0x20EBB0, 336 bytes */
@@ -37,7 +37,7 @@ void FUN_0020ebb0(void)
         }
         f = *(float *)&g_9bd9c0;
         if (f) {
-            FUN_0031f0a0(fptodp(f));
+            gfx_drawBlackOverlay(fptodp(f));
         }
         g_1c0a060 = 0;
         g_1c0a070 = 0;

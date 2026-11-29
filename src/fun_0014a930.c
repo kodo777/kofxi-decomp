@@ -3,8 +3,9 @@
 extern void FUN_0018b4f0(int);
 extern void FUN_0018b5a0(int);
 
-/* FUN_0014a930 0x14A930, 128 bytes */
-void FUN_0014a930(void)
+/* actor_updateListedFacing 0x14A930, 128 bytes */
+/* desc: For each listed object with bit 0x40 at +0x438, updates its turn request and flips its facing if requested. */
+void actor_updateListedFacing(void)
 {
     unsigned int i;
 

@@ -2,12 +2,12 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00144c70 FUN_00144c70_shared_h
 #define FUN_00149df0 FUN_00149df0_shared_h
-#define FUN_0014a6e0 FUN_0014a6e0_shared_h
+#define bullet_applyFlagBranches FUN_0014a6e0_shared_h
 #define bullet_deleteObjectTask FUN_00164a20_shared_h
 #include "symbols.h"
 #undef FUN_00144c70
 #undef FUN_00149df0
-#undef FUN_0014a6e0
+#undef bullet_applyFlagBranches
 #undef bullet_deleteObjectTask
 
 extern void FUN_0018b4f0(char *);
@@ -16,7 +16,7 @@ extern void bullet_startPendingAnim(char *);
 extern void bullet_placeAtOwner(char *, int);
 extern void FUN_0015f0a0(char *, char *);
 extern void FUN_00144c70(int, char *, char *);
-extern void FUN_0014a6e0(char *);
+extern void bullet_applyFlagBranches(char *);
 extern unsigned short *actor_getAnimScript(int, int, int);
 extern unsigned short *FUN_00141ca0(int, int, int);
 extern void FUN_001a0560(void);
@@ -71,7 +71,7 @@ void FUN_00141cf0(char *a)
     }
     *(unsigned char *)(p + 0x438) |= 0x20;
     *(unsigned short *)(p + 0xf2) = 0xffff;
-    FUN_0014a6e0(p);
+    bullet_applyFlagBranches(p);
     if (*(unsigned char *)(p + 0x438) & 1) {
         unsigned short *t = actor_getAnimScript(*(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
         unsigned int k = *(unsigned short *)(p + 0xec);

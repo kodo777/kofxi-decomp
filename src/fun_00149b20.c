@@ -4,8 +4,9 @@
 typedef struct { unsigned short a, mode, dx, dy; } P149;
 typedef struct { short x, y; char pad[0x44]; int v48, v4c; char pad2[0x3c]; unsigned char fl; } Q149;
 
-/* FUN_00149b20 0x149B20, 624 bytes */
-int FUN_00149b20(P149 *p, Q149 *q)
+/* bullet_cmdPlaceOnScreen 0x149B20, 624 bytes */
+/* desc: Script command that places or offsets the object relative to the stage or camera margins, optionally by its flip bits. */
+int bullet_cmdPlaceOnScreen(P149 *p, Q149 *q)
 {
     int a = p->a;
     int dx = (short)(p->dx * 2);

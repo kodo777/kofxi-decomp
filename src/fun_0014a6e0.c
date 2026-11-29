@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0014a6e0 0x14A6E0, 528 bytes */
-void FUN_0014a6e0(Actor *p)
+/* bullet_applyFlagBranches 0x14A6E0, 528 bytes */
+/* desc: Calls the script branch helper FUN_00141c70 for each of a series of set condition flags on the object. */
+void bullet_applyFlagBranches(Actor *p)
 {
     if (p->i410 & 0x200000) FUN_00141c70((Actor *)(((char *)p)));
     if (p->i410 & 0x400000) FUN_00141c70((Actor *)(((char *)p)));

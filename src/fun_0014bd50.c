@@ -7,7 +7,7 @@ extern int            g_392220[];
 extern int            g_415d08;
 extern char s_3dced0[];
 extern char s_3dce38[];
-extern void FUN_0014acb0(unsigned short, void (*)(void));
+extern void snd_startAfsRead(unsigned short, void (*)(void));
 extern int FUN_0014ad20(unsigned short, void (*)(void));
 extern void FUN_001284a8(char *, ...);
 
@@ -19,7 +19,7 @@ int FUN_0014bd50(unsigned char a)
         return 1;
     }
     if (g_415d08 == 0) {
-        FUN_0014acb0(g_35e1f0[i], FUN_00886cc0);
+        snd_startAfsRead(g_35e1f0[i], FUN_00886cc0);
         FUN_001284a8(s_3dced0, i, g_392220[i]);
         g_35e078 = 0xF0;
         return 0;

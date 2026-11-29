@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00149a90 0x149A90, 144 bytes */
-int FUN_00149a90(unsigned short *a, unsigned char *b)
+/* bullet_cmdSetCameraModes 0x149A90, 144 bytes */
+/* desc: Script command that sets the owning member's camera X and Y request modes and their two target values. */
+int bullet_cmdSetCameraModes(unsigned short *a, unsigned char *b)
 {
     unsigned int x = a[0];
     unsigned int y = a[1];

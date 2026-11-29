@@ -3,7 +3,7 @@ extern int FUN_0014b730(int, int, int);
 
 extern int FUN_0018e810(int);
 extern int gfx_tryLoadCharaPalettes(void);
-extern int FUN_0014b540(int, int, int);
+extern int snd_pollMemberLoadStub(int, int, int);
 
 /* FUN_003212a0 0x3212A0, 368 bytes */
 int FUN_003212a0(unsigned char *p, int a1)
@@ -27,7 +27,7 @@ int FUN_003212a0(unsigned char *p, int a1)
         if (FUN_00163100(id, 1)) g_1dc03d8++;
         break;
     case 4:
-        if (FUN_0014b540(id, a1 & 0xff, p[16])) g_1dc03d8 = 5;
+        if (snd_pollMemberLoadStub(id, a1 & 0xff, p[16])) g_1dc03d8 = 5;
         break;
     case 5:
         if (FUN_0014b730(id, a1 & 0xff, p[16])) {

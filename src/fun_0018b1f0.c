@@ -5,8 +5,9 @@ extern short (*g_3640e0[])(int);
 extern unsigned char g_9bbb60;
 extern unsigned short cam_outcode();
 
-/* FUN_0018b1f0 0x18B1F0, 176 bytes */
-int FUN_0018b1f0(int a)
+/* actor_pickPartnerAnim 0x18B1F0, 176 bytes */
+/* desc: Tries a table of partner checks and returns the first animation id that is not -1. */
+int actor_pickPartnerAnim(int a)
 {
     int i;
     int n;

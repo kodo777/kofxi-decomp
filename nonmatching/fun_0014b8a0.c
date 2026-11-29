@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern void FUN_001284a8(char *fmt, ...);
-extern void FUN_0014acb0();
+extern void snd_startAfsRead();
 extern int FUN_0014ad20();
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
 extern int g_415d08;
@@ -35,7 +35,7 @@ void FUN_0014b8a0(unsigned short a, int b)
         }
         FUN_001b04a0(g_415d08);
         g_415d08 = 0;
-        FUN_0014acb0(*q, g_47b2c0 + c * 0x46000);
+        snd_startAfsRead(*q, g_47b2c0 + c * 0x46000);
         FUN_001284a8(s_3dce20, c, s, g_392090[s]);
         *p = a;
         g_415d20++;

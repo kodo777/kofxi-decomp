@@ -4,8 +4,9 @@
 typedef struct MemEnt { char pad[0x12]; short s12; char pad2[0x78]; unsigned char b8c; } MemEnt;
 extern MemEnt *side_getMemberField10(int side, int member);
 
-/* FUN_0031fb80 0x31FB80, 464 bytes */
-long FUN_0031fb80(int arg0)
+/* cam_getScrollStepX 0x31FB80, 464 bytes */
+/* desc: Returns the X scroll step toward a target, limited so members stay in view and clamped to 32. */
+long cam_getScrollStepX(int arg0)
 {
     long res = 0;
     int i, j;

@@ -2,8 +2,9 @@
 extern int FUN_0012e610(char *buf, int fmt, char *ap);
 extern short gfx_getPrintGlyphIndex(int c);
 
-/* FUN_0031ef60 0x31EF60, 320 bytes */
-void FUN_0031ef60(int x, unsigned short y, int fmt, ...)
+/* gfx_queuePrintf 0x31EF60, 320 bytes */
+/* desc: Formats a string and appends its upper-cased glyphs with positions to the print queue. */
+void gfx_queuePrintf(int x, unsigned short y, int fmt, ...)
 {
     char buf[0x100];
     char *ap = (char *)__builtin_next_arg(fmt) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8);

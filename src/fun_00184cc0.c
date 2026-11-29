@@ -2,8 +2,9 @@
 extern int FUN_0018a040(int i);
 extern void com_update(int o);
 
-/* FUN_00184cc0 0x184CC0, 224 bytes */
-void FUN_00184cc0(char *a0)
+/* com_updateMemberControl 0x184CC0, 224 bytes */
+/* desc: Runs the computer control update for a side's object when its member state allows it and the game flag permits. */
+void com_updateMemberControl(char *a0)
 {
     short *q = *(short **)(a0 + 16);
     unsigned char *p = (unsigned char *)FUN_00189ef0(*q);

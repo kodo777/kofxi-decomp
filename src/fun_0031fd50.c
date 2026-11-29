@@ -1,10 +1,11 @@
 #include "symbols.h"
 
 extern short *FUN_0018a040(int idx);
-extern void FUN_0031fb80(short v);
+extern void cam_getScrollStepX(short v);
 
-/* FUN_0031fd50 0x31FD50, 176 bytes */
-void FUN_0031fd50(void)
+/* cam_getMidpointScrollStepX 0x31FD50, 176 bytes */
+/* desc: Computes the X scroll step toward the midpoint between the first two sides' actors. */
+void cam_getMidpointScrollStepX(void)
 {
     short *a = FUN_0018a040(0);
     short *b = FUN_0018a040(1);
@@ -15,5 +16,5 @@ void FUN_0031fd50(void)
     } else {
         r = (short)(*b + d);
     }
-    FUN_0031fb80(r);
+    cam_getScrollStepX(r);
 }

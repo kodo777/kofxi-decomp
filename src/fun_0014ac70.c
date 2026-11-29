@@ -1,9 +1,10 @@
 #include "symbols.h"
 extern void FUN_00102000(void *);
-extern char FUN_0014ac40[];
+extern char snd_vsyncCallback[];
 
-/* FUN_0014ac70 0x14AC70, 16 bytes */
-void FUN_0014ac70(void)
+/* snd_installVsyncCallback 0x14AC70, 16 bytes */
+/* desc: Installs the sound interrupt callback again after the display is set up. */
+void snd_installVsyncCallback(void)
 {
-    FUN_00102000(FUN_0014ac40);
+    FUN_00102000(snd_vsyncCallback);
 }

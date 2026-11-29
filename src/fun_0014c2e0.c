@@ -27,7 +27,7 @@ extern char s_3dcef0[];
 extern char g_92e700[];
 extern char g_8fe500[];
 extern char g_87eb00[];
-extern void FUN_0014ac40(void);
+extern void snd_vsyncCallback(void);
 extern void file_loadAfsSync(int, void *);
 extern void FUN_00119288();
 extern void FUN_001b3fa8(void);
@@ -44,9 +44,9 @@ void snd_init(void)
     if (g_35e070 != 0x19720515) {
         FUN_001b85c8(0);
         FUN_001b3670(0);
-        FUN_00102000(FUN_0014ac40);
+        FUN_00102000(snd_vsyncCallback);
         FUN_00119130();
-        FUN_001b3658(FUN_0014a9c0, 0);
+        FUN_001b3658(snd_adxErrorCallback, 0);
         FUN_00119288(1, 0x8010, 0x980, 0);
         FUN_00119288(1, 0x8010, 0xA80, 0);
         FUN_00119288(1, 0x8010, 0x981, 0);

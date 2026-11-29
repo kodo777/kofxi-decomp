@@ -8,7 +8,7 @@ extern char g_1d347a0[];
 #define g_9bd9c0_f (*(float *)&g_9bd9c0)
 void FUN_0030b230(void *a);
 void FUN_0030aa00(void *a);
-void FUN_0031f0a0(float f);
+void gfx_drawBlackOverlay(float f);
 
 /* FUN_0030d500 0x30D500, 304 bytes */
 void FUN_0030d500(void)
@@ -40,7 +40,7 @@ void FUN_0030d500(void)
         FUN_003098c0();
         FUN_0030aa00(g_1d347a0);
         if (g_9bd9c8 & 2) {
-            FUN_0031f0a0(g_9bd9c0_f);
+            gfx_drawBlackOverlay(g_9bd9c0_f);
         }
         g_1d21e38 |= 0xF0;
         g_1d11df0 = 0;

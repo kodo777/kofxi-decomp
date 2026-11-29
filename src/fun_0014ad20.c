@@ -2,7 +2,7 @@
 extern int FUN_001b1328();
 extern int FUN_001b12c0();
 extern void FUN_001284a8(char *, ...);
-extern void FUN_0014acb0(unsigned short, int);
+extern void snd_startAfsRead(unsigned short, int);
 extern int g_415d08;
 extern int g_415d00;
 extern int FUN_001b0348();
@@ -24,7 +24,7 @@ int FUN_0014ad20(unsigned short a, int b)
             FUN_001b04a0(g_415d08);
             g_415d08 = 0;
             FUN_001284a8("\nADXF : ADXF_ReadNw Read Err!!\n");
-            FUN_0014acb0(a, b);
+            snd_startAfsRead(a, b);
             return 0;
         }
         FUN_001284a8(".");

@@ -11,8 +11,9 @@ extern char s_3dce00[], s_3dce20[], s_3dce38[], s_3dce50[], s_3dce80[];
 extern unsigned long file_loadAfsSync(unsigned short a, int b);
 extern void FUN_001284a8(char *fmt, ...);
 
-/* FUN_0014b2f0 0x14B2F0, 544 bytes */
-void FUN_0014b2f0(unsigned short a, int b, int c)
+/* snd_loadMemberBank 0x14B2F0, 544 bytes */
+/* desc: Loads one member's character sound bank synchronously, reusing a bank already loaded for the same character. */
+void snd_loadMemberBank(unsigned short a, int b, int c)
 {
     unsigned char cc;
     unsigned short i;

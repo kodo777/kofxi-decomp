@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0014acb0();
+extern void snd_startAfsRead();
 extern int FUN_0014ad20();
 extern void FUN_001284a8();
 extern void FUN_0044f2c0();
@@ -34,7 +34,7 @@ int snd_pollBankLoad(unsigned char a, unsigned char b)
             return 1;
         }
         g_415d38 = g_3923d0[idx];
-        FUN_0014acb0(g_35e200[idx], FUN_0044f2c0, g_3923d0[idx]);
+        snd_startAfsRead(g_35e200[idx], FUN_0044f2c0, g_3923d0[idx]);
         return 0;
     } else {
         if (FUN_0014ad20(0, 0) == 0) {

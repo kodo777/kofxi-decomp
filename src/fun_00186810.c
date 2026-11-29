@@ -2,7 +2,7 @@
 
 extern void *FUN_00189fe0(int a);
 extern int FUN_001601a0(void *p);
-extern int FUN_0018b1f0(void *p);
+extern int actor_pickPartnerAnim(void *p);
 extern void actor_startPartnerAnim(void *p);
 extern void FUN_00185fb0(void *p);
 
@@ -34,7 +34,7 @@ void FUN_00186810(void *arg0)
         *(unsigned char *)(s0 + 0x8c) &= 0xc3;
         *(unsigned char *)(s0 + 0xf6) = 2;
     }
-    r = FUN_0018b1f0(s0);
+    r = actor_pickPartnerAnim(s0);
     if (r != -1) {
         *(short *)(s0 + 0xf0) = r;
         actor_startPartnerAnim(s0);

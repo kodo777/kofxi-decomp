@@ -7,7 +7,7 @@ extern unsigned int g_392090[];
 extern char g_47b2c0[];
 extern int g_415d08;
 extern int FUN_001284a8(char *, ...);
-extern int FUN_0014acb0(int, char *);
+extern int snd_startAfsRead(int, char *);
 extern int FUN_0014ad20(int, char *);
 
 /* FUN_0014b730 0x14B730, 368 bytes */
@@ -27,7 +27,7 @@ int FUN_0014b730(unsigned short a, int b, unsigned char fc)
     if (id == 0xffff) return 1;
     v = (unsigned char)b >= 3;
     if (g_415d08 == 0) {
-        FUN_0014acb0(id, g_47b2c0 + v * 0x46000);
+        snd_startAfsRead(id, g_47b2c0 + v * 0x46000);
         FUN_001284a8(s_3dce20, fc, c, g_392090[c]);
         return 0;
     }

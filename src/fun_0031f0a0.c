@@ -5,8 +5,9 @@ extern long g_1da2a30, g_1da2a38;
 extern int g_1da2a40, g_1da2a44, g_1da2a48, g_1da2a4c, g_1da2a50, g_1da2a54, g_1da2a58, g_1da2a5c;
 extern int g_1da2a60, g_1da2a64, g_1da2a68, g_1da2a6c, g_1da2a70, g_1da2a74, g_1da2a78, g_1da2a7c;
 
-/* FUN_0031f0a0 0x31F0A0, 336 bytes */
-void FUN_0031f0a0(float f)
+/* gfx_drawBlackOverlay 0x31F0A0, 336 bytes */
+/* desc: Sends a full-screen black sprite with the given opacity directly to the GS. */
+void gfx_drawBlackOverlay(float f)
 {
     g_1da2a20 = 0;
     *(int *)&g_1da2a20 = 0x10000005;

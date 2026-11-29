@@ -1,4 +1,4 @@
-int FUN_0031ff10(int x)
+int cam_getScrollYModePriority(int x)
 {
     int i;
     int r = 0;
