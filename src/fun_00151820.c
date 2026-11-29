@@ -37,7 +37,6 @@ typedef struct T151820 {
 extern char s_3dd0b0[];
 extern void FUN_00321c20(T151820 *);
 extern void FUN_0032a010(void *);
-extern void FUN_0032a750(T151820 *);
 extern void FUN_001521d0(void *);
 extern void FUN_00153000(Rec *, int);
 extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);

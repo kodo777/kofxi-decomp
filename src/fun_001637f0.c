@@ -1,7 +1,6 @@
 #include "symbols.h"
 extern int FUN_001635f0(unsigned a, unsigned char b);
 extern void FUN_0018b4f0(void *p);
-extern void FUN_0016af30(void *p);
 extern int cam_outcode(void *p);
 
 /* FUN_001637f0 0x1637F0, 336 bytes */

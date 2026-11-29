@@ -11,7 +11,6 @@ extern void FUN_00330010(void *a, int b, signed char c, int d, int e, int f);
 extern void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
-extern int FUN_003369a0(unsigned short a, signed char b);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);

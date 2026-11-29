@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 95.9%: only register numbering differs (target keeps 0xdc-masked temp in a2, idx in v0, 0x49c test in v1; ours a1/v1/v0). Tried unsigned char idx, separate x local, unused a1 param, 1-arg callee proto, &0xff placement. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0018a630 FUN_0018a630_shared_h
 #include "symbols.h"
+#undef FUN_0018a630
 #include "scene.h"
 
 extern int FUN_0018a630(int);

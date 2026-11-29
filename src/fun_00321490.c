@@ -7,7 +7,6 @@ extern char g_1dc0410[];
 int FUN_0018e810(unsigned char a);
 extern int FUN_0018ea60(unsigned char);
 int FUN_00321490(int a);
-int FUN_003215d0(int a);
 
 /* FUN_00321490 0x321490, 320 bytes */
 int FUN_00321490(int a)

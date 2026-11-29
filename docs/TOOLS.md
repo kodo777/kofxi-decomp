@@ -195,9 +195,11 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - `funcs.py apply LO HI [--only NAMES] [--also NAMES]` (scratch worktree) adds the safe functions in that address range (or the named
   conflict ones, with the definition's prototype) to include/funcs.h and deletes the units' private declarations of them. Then
   `make verify`. Rerun it after new matches to pick up their prototypes.
-- `scripts/funcs_conflicts.sh` is the loop used for the conflict pass: apply, build, exclude names whose callers fail to compile (each
-  failing unit recompiled alone, since `make -j` interleaves the compiler's messages) or whose callers' objects change against a baseline
-  build, repeat, verify.
+- `python3 -I scripts/funcs_try.py BASEDIR [NAME ...]` (scratch worktree) retests excluded names one at a time: the definition's prototype
+  alone, every unit that mentions the name recompiled and compared with the baseline objects in BASEDIR (a copy of build/src/ from a
+  verified build); kept when all are identical, otherwise the exclusion reason becomes the first compile error or the units whose code
+  changes. `make verify` afterwards. (It replaces the batched conflict loop, whose error attribution blamed every candidate name near an
+  error: 2026-11-29 it kept 79 of 601 exclusions.)
 - include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
 
 

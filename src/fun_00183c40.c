@@ -28,7 +28,6 @@ extern void FUN_0017f860(Act *a, int b);
 extern void FUN_0016abf0(Act *a);
 extern unsigned short FUN_0018ade0(int a);
 extern int FUN_001837b0(Act *a, int side);
-extern int FUN_00183ad0(Act *a);
 extern int FUN_00183740(Act *a, int side);
 
 /* FUN_00183c40 0x183C40, 2208 bytes */

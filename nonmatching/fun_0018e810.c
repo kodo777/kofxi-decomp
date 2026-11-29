@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 98.5%: same size now; else-branch p = (int *)((int)&g_charRes[0].f78 + off) (int add, not char* add) defeats CW's CSE and gives the target's lui/addiu g_charRes+0x78 + addu s0,v1,s1 recompute (94.6 -> 98.5%). Only s-regs left: target s1=off s2=s/id s3=r, ours s1=r s2=off s3=s/id (plus a0/a1 swap for (u16)a and (u8)s at the top). Next: local declaration order (off/s/r), s as int, r computed before off, permuter */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0032d2a0 FUN_0032d2a0_shared_h
 #include "symbols.h"
+#undef FUN_0032d2a0
 #include "charres.h"
 
 extern int g_9bd430[];

@@ -5,7 +5,6 @@ typedef struct O159A70 { char pad[0x10]; S159A70 *p; } O159A70;
 
 extern int FUN_001563d0(S159A70 *, short *, short *);
 extern O159A70 *FUN_00164aa0(O159A70 *, int, void *, int, int, int);
-extern void FUN_0015c600(void);
 extern void FUN_0015ef60(unsigned char, void *);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0015c820(O159A70 *, short, short);

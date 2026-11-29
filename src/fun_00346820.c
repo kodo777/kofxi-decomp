@@ -2,7 +2,6 @@
 
 extern int FUN_0020f2a8(void *p);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00347010(int);
 extern void FUN_003469c0(int);
 extern int g_1ddead0;
 extern int g_3d40a0;

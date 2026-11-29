@@ -3,7 +3,6 @@
 extern unsigned short FUN_0034a8a0(void *a, void *b, int c);
 extern void FUN_001a48c0(int a);
 extern void FUN_002099d0(void *p);
-extern void task_setOrCreate(void *, int);
 extern void D_343FF0(void);
 extern void D_344000(void);
 extern volatile unsigned short g_1dfbe94;

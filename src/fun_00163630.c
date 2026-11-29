@@ -8,7 +8,6 @@ extern int FUN_00180230(unsigned a, char *p, unsigned char c);
 extern short FUN_0017fe30(char *obj, int unused, int idx, unsigned short *out);
 extern void FUN_0016abf0(char *p);
 extern void FUN_0016b220(char *p);
-extern void FUN_0016af30(char *p);
 
 /* FUN_00163630 0x163630, 448 bytes */
 void FUN_00163630(char *p)

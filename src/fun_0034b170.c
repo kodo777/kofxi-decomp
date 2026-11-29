@@ -3,7 +3,6 @@
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
-extern void FUN_00347010(void);
 extern char s_3465e0[];
 
 /* FUN_0034b170 0x34B170, 192 bytes */

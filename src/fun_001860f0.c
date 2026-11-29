@@ -2,11 +2,9 @@
 #include "scene.h"
 
 extern void FUN_0016abf0(void *p);
-extern void FUN_00186e70(void *p);
 extern void FUN_00185fb0(void *p);
 extern int FUN_0018afa0(void *p, int a);
 extern int FUN_0018ade0(int a);
-extern int side_getMemberM01(int a);
 extern int charRes_get(int a);
 
 /* FUN_001860f0 0x1860F0, 304 bytes */

@@ -2,12 +2,10 @@
 #include "camera.h"
 
 extern char *FUN_00189fe0(int p);
-extern void FUN_00186e70(char *o);
 extern void FUN_001681e0(char *o);
 extern void FUN_0016abf0(char *o);
 extern void FUN_00185fb0(char *o);
 extern short FUN_00181ac0(char *o);
-extern int side_getMemberM01(int);
 extern void *charRes_get(int);
 
 /* FUN_00186ba0 0x186BA0, 416 bytes */

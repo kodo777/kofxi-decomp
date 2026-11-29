@@ -17,7 +17,6 @@ extern void FUN_0019f540(void);
 extern void FUN_001769b0(void *);
 extern void FUN_001a57f0(void *);
 extern void pool_freeBlockCoalesce(void *);
-extern void FUN_0018f2b0(int);
 
 /* FUN_00178170 0x178170, 736 bytes */
 void FUN_00178170(int *arg)

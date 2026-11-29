@@ -9,7 +9,6 @@ extern int g_1dde8b0;
 extern unsigned char g_1dde888;
 extern int FUN_001a3420(int, int, int);
 extern int FUN_003365e0(int, int, int);
-extern int FUN_00336a10(int, int);
 extern void FUN_0014e3f0(int, int);
 
 #define tbl ((signed char *)&g_1dde890)

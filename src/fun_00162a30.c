@@ -19,7 +19,6 @@ typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsig
 typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
 extern Info *FUN_001559f0(void);
 extern Sub *FUN_00189fe0(int a);
-extern void FUN_00153520(Obj *o);
 extern void FUN_00173920(Obj *o);
 extern void FUN_00193de0(Obj *o);
 

@@ -8,8 +8,6 @@ extern void FUN_00343580(void *);
 extern void FUN_00343700(int, SceneFn);
 extern void FUN_003487c0(void);
 extern void FUN_00349200(void);
-extern void FUN_002fec10(void);
-extern void FUN_002ff1f0(void);
 
 /* FUN_00348df0 0x348DF0, 880 bytes */
 void FUN_00348df0(void)

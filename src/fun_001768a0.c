@@ -3,7 +3,6 @@
 typedef struct TaskData { void *self; char pad[0x10]; int arg; char pad2[0xA4]; char b; } TaskData;
 
 extern char s_3dd6d8[];
-extern void FUN_001763f0(void);
 
 /* result_createTask 0x1768A0, 144 bytes */
 void result_createTask(int arg, long id)

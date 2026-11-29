@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "scene.h"
 #include "../include/scene.h"
-
-extern unsigned char FUN_0018a1c0(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_00321410(void *p, int a);

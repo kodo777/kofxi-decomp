@@ -11,7 +11,6 @@ extern void FUN_00185fc0(char *p);
 extern void FUN_0012fe90(unsigned x, int a);
 extern void FUN_0016abf0(char *p);
 extern void FUN_0016b220(char *p);
-extern void FUN_0016af30(char *p);
 extern void FUN_0014e3f0(int, char *);
 extern void FUN_001645e0(int a, int b, int c);
 

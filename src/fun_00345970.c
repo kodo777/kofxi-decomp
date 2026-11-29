@@ -3,10 +3,8 @@ extern void FUN_001a8968(char *);
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern void FUN_001a48c0(int);
-extern void task_setOrCreate(void *, int);
 extern char D_343FF0[];
 extern char s_4050a0[];
-extern void FUN_003445c0(void);
 extern void FUN_00344840(void);
 void FUN_002099d0(SceneFn fn);
 

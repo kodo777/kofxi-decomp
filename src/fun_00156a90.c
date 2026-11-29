@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern unsigned short FUN_0018ae50(int a);
-extern void FUN_0018aea0(int a, unsigned short v);
 extern unsigned short FUN_0018ade0(int a);
 extern void side_setH12(int a, unsigned short v);
 

@@ -33,7 +33,6 @@ typedef struct P157f40 {
 } P157f40;
 
 extern R157f40 *FUN_00164aa0(void *, int, void *, int, int, int);
-extern void FUN_0015c600(void);
 extern void FUN_0015ef60(int, void *);
 extern void FUN_0014e3f0(int, void *);
 extern char D_35E920[];

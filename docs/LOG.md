@@ -931,3 +931,10 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - scripts/actorcensus.py on the original code: 207 functions take an Actor (134 seeded, 73 propagated), 216 offsets 0x000..0x608, widths
   agree except 0x46C; work area of the Actor tasks is 0x60C (likely sizeof(Actor)); 20 of 22 actor.h members seen; nothing at
   0x100..0x1FF; member addresses 0x268/0x28C/0x29C/0x314/0x5F8 passed to callees (embedded objects).
+
+## 2026-11-29 funcs.h exclusions retested one at a time (scripts/funcs_try.py)
+- 601 excluded names, each alone: prototype added, every unit that mentions it recompiled and compared with a verified baseline build.
+  Kept 79 (the batched conflict pass had blamed every candidate name within 4 lines of an error, e.g. FUN_00336a10). Rejected 521 with a
+  per-function reason in config/funcs_exclude.txt: 470 compile errors (mostly implicit pointer/int conversions at a call), 51 code changes.
+  funcs.h now 1915 prototypes. make verify MATCH. 7 saved attempts then clashed with the new prototypes; rewritten with nmfix.py, nmcmp.sh
+  vs HEAD SAME, 261/261 compile. scripts/funcs_conflicts.sh removed.

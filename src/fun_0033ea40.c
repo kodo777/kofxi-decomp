@@ -9,7 +9,6 @@ extern void FUN_0032ff70(void (*fn)(void), int b, signed char c, int d, int e, i
 extern void FUN_0033e330(void (*fn)(void), int a1, signed char a2, int a3, int t0,
                          int t1, int t2, int t3, int s0, int s8);
 extern void FUN_0033f940(void);
-extern void FUN_00340870(void);
 extern void FUN_0033e400(void);
 
 void FUN_0033ea40(void)

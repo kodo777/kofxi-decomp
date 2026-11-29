@@ -20,7 +20,6 @@ extern char FUN_00354360[];
 extern char D_4035A8[];
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_00301fd0(void);

@@ -23,7 +23,6 @@ extern int FUN_001563d0(Obj *o, short *a, short *b);
 extern Obj *FUN_00164aa0(Obj *o, int a, void *fn, int b, int c, int d);
 extern void FUN_0015ef60(int a, void *p);
 extern void FUN_0015c820(Obj *o, int a, int b);
-extern void FUN_0015c600(void);
 extern char g_35e9b0[];
 
 /* FUN_00159db0 0x159DB0, 320 bytes */

@@ -1,6 +1,5 @@
 #include "symbols.h"
 extern void FUN_0033dda0(void);
-extern unsigned char FUN_0033de90(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern int FUN_00321410(unsigned char *p, int a);
 

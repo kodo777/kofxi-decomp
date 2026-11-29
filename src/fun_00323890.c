@@ -6,7 +6,6 @@ typedef struct S3238b {
 } S3238b;
 
 extern int **FUN_00321fe0(int a, int b);
-extern void FUN_00327cf0(void);
 extern int FUN_00327ca0(int a, int b, int c);
 extern void FUN_00323540(int a, void *b, int c);
 extern char s_403ed8[];

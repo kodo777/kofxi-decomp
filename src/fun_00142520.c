@@ -11,7 +11,6 @@ typedef struct Obj {
 extern int FUN_001635f0(unsigned a, unsigned char b);
 extern Obj *FUN_001647c0(int, int, void *, void *, int, int, void *);
 extern void FUN_0016b220(Obj *);
-extern void FUN_001419a0();
 extern void FUN_00141cf0();
 
 /* FUN_00142520 0x142520, 688 bytes */

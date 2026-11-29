@@ -26,7 +26,6 @@ extern int FUN_001563d0(Obj *, short *, short *);
 extern Par *FUN_00164aa0(Par *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, int *);
 extern void FUN_0015c820(Par *, int, int);
-extern void FUN_0015c600();
 
 /* FUN_00159790 0x159790, 416 bytes */
 Par *FUN_00159790(int k, Par *par, short *p)

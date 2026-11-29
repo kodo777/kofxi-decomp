@@ -10,10 +10,8 @@ extern short g_9bda68;
 extern unsigned char g_9bdb10;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
-extern int FUN_0018a1c0(void);
 extern int FUN_0018a520(unsigned char);
 extern void FUN_00310510(int *p);
-extern void FUN_0019d250(void);
 
 /* FUN_003106e0 0x3106E0, 1776 bytes */
 void FUN_003106e0(int arg0)

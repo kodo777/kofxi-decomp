@@ -2,7 +2,6 @@
 
 extern int g_1dfbe80;
 extern unsigned short g_1dfbe92;
-extern void task_setOrCreate(void *, int);
 extern void FUN_00343460(void (*fn)(void));
 
 /* FUN_0034a940 0x34A940, 80 bytes */

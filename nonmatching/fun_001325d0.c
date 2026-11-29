@@ -6,7 +6,22 @@
 #define FUN_00350e10 FUN_00350e10_shared_h
 #define FUN_00350ff0 FUN_00350ff0_shared_h
 #define Task Task_shared_h
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00132290 FUN_00132290_shared_h
+#define FUN_0013b150 FUN_0013b150_shared_h
+#define FUN_00171be0 FUN_00171be0_shared_h
+#define FUN_00342e90 FUN_00342e90_shared_h
+#define FUN_00350e10 FUN_00350e10_shared_h
+#define FUN_00350ff0 FUN_00350ff0_shared_h
+#define Task Task_shared_h
 #include "symbols.h"
+#undef FUN_00132290
+#undef FUN_0013b150
+#undef FUN_00171be0
+#undef FUN_00342e90
+#undef FUN_00350e10
+#undef FUN_00350ff0
+#undef Task
 #undef FUN_0013b150
 #undef FUN_00171be0
 #undef FUN_00342e90

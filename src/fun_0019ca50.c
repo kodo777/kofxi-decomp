@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern int side_getMemberM01(int);
 extern int charRes_get(int);
 
 /* FUN_0019ca50 0x19ca50, 176 bytes */

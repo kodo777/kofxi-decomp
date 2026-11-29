@@ -2,7 +2,6 @@
 
 extern unsigned char D_9B48C0[];
 extern unsigned short *FUN_0018d700(void);
-extern int FUN_0016a310(int a0, int idx, unsigned short flags, int x);
 extern void FUN_0016a3d0(void *dst, void *src, int z);
 
 int FUN_0016a220(int a0, int a1, unsigned short a2, int a3)

@@ -5,7 +5,6 @@ extern void FUN_002ebe08(int a, char *b, int c, int d, char *e, int f, int g, in
 extern void FUN_002f1618(int a);
 
 extern void FUN_00347260(void *cb);
-extern void FUN_00347010(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern int FUN_00221a58(int a);
 extern int FUN_002eda40(int a, int b);

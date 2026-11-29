@@ -32,7 +32,6 @@ typedef struct R156d50 { char pad[0x10]; S156d50 *p; } R156d50;
 typedef struct O156d50 { char pad[0x1c]; R156d50 *c; } O156d50;
 
 extern R156d50 *FUN_00164aa0(int, int, void *, int, int, int);
-extern void FUN_0015c600(void);
 extern int FUN_0015ef60(unsigned char, int *);
 extern char D_35E8C0[];
 

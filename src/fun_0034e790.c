@@ -11,7 +11,6 @@ extern int g_1de4368;
 extern void FUN_0020e230(void *, int, int, int, int, int, int, int, int);
 extern void FUN_0020db80(int, int, int, int, int, void *);
 extern void FUN_0034e1e0(int, int, int);
-extern void FUN_0020e4c0(int, void *, char *);
 
 /* FUN_0034e790 0x34E790, 1312 bytes */
 void FUN_0034e790(void)

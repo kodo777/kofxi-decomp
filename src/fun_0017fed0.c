@@ -6,7 +6,6 @@ extern unsigned char FUN_0033aaa0(void *a, unsigned char b);
 extern char *FUN_0018a010(unsigned int id);
 extern char *FUN_0018d800(unsigned short a, unsigned char b);
 extern unsigned short FUN_0018ae50(int a);
-extern void FUN_0018aea0(int a, unsigned short v);
 extern unsigned short FUN_0018ade0(int a);
 extern void side_setH12(int a, unsigned short v);
 

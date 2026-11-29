@@ -28,7 +28,6 @@ extern int FUN_001563d0(S1594c0 *, short *, short *);
 extern O1594c0 *FUN_00164aa0(O1594c0 *, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char, int *);
 extern void FUN_0015c820(O1594c0 *, int, int);
-extern void FUN_0015c600(void);
 extern void FUN_0014e3f0(int, S1594c0 *);
 extern void FUN_00164b80(O1594c0 *);
 

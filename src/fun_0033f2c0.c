@@ -10,7 +10,6 @@ void FUN_0033e330(void *a, int b, int c, int d, int e, int f, int g, int h, int 
 void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
 void FUN_0033f940(void);
-void FUN_00340870(void);
 void FUN_0033e400(void);
 extern char s_404f08[];
 #define F940 ((void *)FUN_0033f940)

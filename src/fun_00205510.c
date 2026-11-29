@@ -3,7 +3,6 @@
 
 extern char g_9bea26[];
 extern void FUN_00203960(unsigned char *a, unsigned char *b, unsigned char *c, int d, int e);
-extern void FUN_00203ba0(int a, int b, int c, int d, int e);
 extern unsigned char FUN_00342b80(int a, int b, int c);
 
 /* FUN_00205510 0x205510, 320 bytes */

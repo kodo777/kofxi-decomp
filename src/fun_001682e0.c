@@ -2,7 +2,6 @@
 #include "divcheck.h"
 
 extern int FUN_00171d40(int a, int b, int c);
-extern int FUN_00168280(int a);
 
 /* FUN_001682e0 0x1682E0, 320 bytes */
 int FUN_001682e0(int a, unsigned short mask, int div, int all)

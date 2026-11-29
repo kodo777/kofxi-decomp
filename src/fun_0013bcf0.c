@@ -1,7 +1,6 @@
 #include "symbols.h"
 
 extern int *FUN_0018a010(int p);
-extern void FUN_0013c6f0(int *a);
 extern void FUN_0013c750(int *a);
 extern void FUN_0013c870(int *a);
 extern void FUN_0013cfa0(int *a);

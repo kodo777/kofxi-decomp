@@ -4,7 +4,6 @@ extern void FUN_0021ef78(void);
 extern void FUN_0021f018(char *);
 extern void FUN_0021f2c8(char *);
 extern void FUN_002099d0(void *);
-extern void FUN_0020a330(void);
 extern char s_3ef910[], s_3ef930[], s_3ef8c0[];
 extern char g_1c0a040[], g_1c0a020[];
 extern int g_3d4300;

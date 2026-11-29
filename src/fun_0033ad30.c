@@ -2,7 +2,6 @@
 
 extern signed char g_3d2db0[];
 extern void FUN_001543f0(int a);
-extern void FUN_0014b510(char a);
 
 /* practice_changeStage 0x33AD30, 128 bytes */
 void practice_changeStage(void)

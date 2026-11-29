@@ -2,7 +2,6 @@
 #include "camera.h"
 
 extern unsigned char FUN_0015cbe0();
-extern void FUN_0019f2d0();
 extern void FUN_0019f2f0();
 extern void FUN_0019f400();
 extern void FUN_0019f430();

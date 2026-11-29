@@ -2,7 +2,6 @@
 extern void FUN_0021eda0(void);
 extern void FUN_00224050(void *p);
 extern void FUN_002eccb0(void);
-extern void task_setOrCreate(void *fn, int a);
 extern void FUN_0010f948(char *s, int a);
 extern int FUN_0020f2a8(void *p);
 extern char g_4051a0[];
@@ -19,9 +18,7 @@ extern unsigned int g_9e9590;
 extern void FUN_003433f0(void);
 extern void FUN_003461c0(int);
 extern void FUN_00346610(int);
-extern void FUN_00347010(int);
 extern void FUN_003468a0(int);
-extern void FUN_00346c20(int);
 
 /* FUN_00346c60 0x346C60, 688 bytes */
 void FUN_00346c60(int arg)

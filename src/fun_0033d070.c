@@ -14,7 +14,6 @@ extern int g_3d3700[][8];
 extern unsigned short g_3d3760[][8];
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 
 typedef struct ListEnt33d070 {

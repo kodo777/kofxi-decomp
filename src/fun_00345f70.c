@@ -4,7 +4,6 @@ extern void FUN_00221660(int);
 extern int FUN_00345df0();
 extern void FUN_00345d70();
 extern void FUN_002099d0(void *);
-extern void FUN_00346100();
 
 /* FUN_00345f70 0x345F70, 208 bytes */
 void FUN_00345f70(void)

@@ -7,7 +7,6 @@ extern short D_00363ED8[];
 extern unsigned short FUN_00171b30(int a, int b);
 extern int FUN_0016a000(void *p);
 extern int FUN_001601a0(void *p);
-extern int FUN_00188930(void *p);
 
 /* FUN_00188710 0x188710, 544 bytes */
 int FUN_00188710(char *p)

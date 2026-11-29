@@ -3,7 +3,6 @@
 extern signed char g_9ba218;
 extern int g_9bb680;
 extern signed char FUN_0014e350(void);
-extern signed char FUN_00178460(void);
 extern void FUN_0017a400(int a);
 extern void FUN_00155dc0(int a);
 extern void FUN_00342680(int a);

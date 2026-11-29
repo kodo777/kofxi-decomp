@@ -8,7 +8,6 @@ extern unsigned int g_9eb7c8;
 extern unsigned char D_3998A0[];
 extern void FUN_00203e40(int);
 extern void FUN_00205c80(int, int, int, int);
-extern void FUN_00205d60(int, int);
 extern void FUN_0014e3f0(int, int);
 extern unsigned char FUN_00208c60(int, int,unsigned short, int *);
 extern unsigned char FUN_00208bd0(unsigned char,unsigned char, unsigned short, int *);

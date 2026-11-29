@@ -5,7 +5,6 @@ struct Hdr { int n; int cnt; };
 extern int g_1de4368;
 extern char *g_3d4088;
 extern void FUN_0020d6c0(void *, void *);
-extern int FUN_0034a4e0(void *);
 extern void FUN_002099d0(void *);
 
 /* FUN_0034f3d0 0x34F3D0, 400 bytes */

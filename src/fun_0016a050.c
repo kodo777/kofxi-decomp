@@ -17,7 +17,6 @@ typedef struct T16a050 {
 
 extern void FUN_00165f70(int a, int b, T16a050 *c);
 extern void FUN_0016a220(int a, int b, int c, int d);
-extern void FUN_0016a310(int a, int b, int c, int d);
 
 /* FUN_0016a050 0x16A050, 464 bytes */
 void FUN_0016a050(int a0, int a1, int a2)

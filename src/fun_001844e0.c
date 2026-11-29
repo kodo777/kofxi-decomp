@@ -2,7 +2,6 @@
 
 extern int actor_getSide(int a);
 extern unsigned char FUN_00183930(void *a, int b);
-extern unsigned int FUN_00183ad0(void *a);
 extern void FUN_001619d0(void *a, unsigned short b);
 extern void FUN_00160f80(int a, int b, unsigned short c, unsigned short d, int e);
 

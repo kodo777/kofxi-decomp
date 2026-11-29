@@ -2,7 +2,6 @@
 
 extern void FUN_0019f380();
 extern void FUN_0014b010(void);
-extern int FUN_0014ba80(int);
 extern int FUN_0018e810(int);
 extern void FUN_001a50c0(int *a, int *b);
 extern int FUN_003212a0(int, int);

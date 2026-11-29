@@ -2,8 +2,6 @@
 #define FUN_00300eb0 FUN_00300eb0_symbols_h
 #include "symbols.h"
 #undef FUN_00300eb0
-
-extern void task_setOrCreate(void *, int);
 extern void FUN_003433f0(void);
 extern void D_3441F0(void);
 

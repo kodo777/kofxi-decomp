@@ -2,7 +2,6 @@
 
 extern char *g_415ca8;
 extern short FUN_0013e4f0(void);
-extern int FUN_0013d150(void *a, void *b);
 
 /* FUN_0013c2a0 0x13C2A0, 336 bytes */
 int FUN_0013c2a0(char *a, char *b)

@@ -4,7 +4,6 @@
 extern void FUN_0010f948(char *s);
 extern void FUN_001a48c0();
 extern void FUN_002099d0(void *fn);
-extern void task_setOrCreate(void *fn, int a);
 extern void FUN_00347280(void);
 extern void D_343FF0(void);
 extern char s_405160[];

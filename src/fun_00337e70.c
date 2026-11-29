@@ -22,9 +22,7 @@ typedef struct {
 extern char s_404b90[];
 extern void FUN_003059e0(void *);
 extern void FUN_00338b80(void);
-extern void FUN_0033c9c0(void);
 extern void FUN_00336ea0(void (*fn)(void), char v, char a, short b, int c, int d);
-extern void FUN_00336f40(void (*fn)(void), char v, char a, short b, int c, int d);
 
 /* FUN_00337e70 0x337E70, 1376 bytes */
 void FUN_00337e70(void)

@@ -1,6 +1,4 @@
 #include "symbols.h"
-
-extern void task_setOrCreate(void (*fn)(void), int a);
 extern void FUN_00343460(void (*fn)(void));
 extern char FUN_0034b350[];
 extern char FUN_0034b420[];

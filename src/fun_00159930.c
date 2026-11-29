@@ -8,7 +8,6 @@ extern char D_35E998[];
 extern int FUN_001563d0(S159930 *, short *, short *);
 extern O159930 *FUN_00164aa0(O159930 *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, void *);
-extern void FUN_0015c600(void *);
 extern void FUN_0015c820(O159930 *, short, short);
 
 /* FUN_00159930 0x159930, 320 bytes */

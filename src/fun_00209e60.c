@@ -1,12 +1,6 @@
 #include "symbols.h"
 void FUN_00225ef8(int a);
-
-void FUN_0020a330(int a);
 void FUN_001a48c0(int a);
-void task_setOrCreate(void *fn, int a);
-void FUN_00209830(int a);
-void FUN_00209840(int a);
-void FUN_00209f00(int a);
 void FUN_002099d0(void *fn);
 extern unsigned short g_1dfbe90;
 extern short g_1dfbe92;

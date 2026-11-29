@@ -13,10 +13,8 @@ extern int g_3d2800[];
 extern char s_404b90[];
 extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern void FUN_003059e0(void *);
-extern void FUN_0033c9c0(void);
 
 typedef struct {
     char pad0;

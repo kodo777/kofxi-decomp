@@ -5,7 +5,6 @@ extern char *g_3d4040;
 extern int FUN_00129e28(char *a, char *b);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00344fa0(int);
 
 /* FUN_00345570 0x345570, 288 bytes */
 void FUN_00345570(void)

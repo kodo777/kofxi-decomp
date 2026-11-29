@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern signed char FUN_00178460(void);
-
 /* fun_00328da0 0x328DA0, 112 bytes */
 void FUN_00328da0(int arg)
 {

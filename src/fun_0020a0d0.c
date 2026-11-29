@@ -3,7 +3,6 @@
 /* FUN_0020a0d0 0x20A0D0, 80 bytes */
 extern void FUN_001a48c0(int);
 extern void FUN_002099d0(void (*fn)(void));
-extern void task_setOrCreate(void *, int);
 extern char D_344000[];
 
 void FUN_0020a0d0(void)

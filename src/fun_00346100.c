@@ -12,7 +12,6 @@ extern char g_1de3248[];
 extern char *g_3d40a0;
 extern void FUN_001a48c0(int);
 extern void FUN_002099d0(void *);
-extern void task_setOrCreate(void *, int);
 
 /* FUN_00346100 0x346100 */
 void FUN_00346100(void)

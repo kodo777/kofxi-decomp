@@ -37,7 +37,6 @@ extern int FUN_001563d0(Obj *, short *, short *);
 extern Par *FUN_00164aa0(Par *, int, void *, int, int, int);
 extern void FUN_0015ef60(unsigned short, int *);
 extern void FUN_0015c820(Par *, short, short);
-extern void FUN_0015c600();
 
 #define SLOT(o) g_9b4088[((o)->st & 0xc) >> 2].v
 

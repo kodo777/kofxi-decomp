@@ -1,8 +1,6 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern int FUN_0018a630(int, int);
-
 /* FUN_0018a7a0 0x18A7A0, 288 bytes */
 int FUN_0018a7a0(char *a0, int a1)
 {

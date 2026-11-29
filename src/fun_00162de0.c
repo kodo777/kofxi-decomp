@@ -21,7 +21,6 @@ extern char *FUN_00189fe0(int a);
 extern int FUN_0015ef60(unsigned short a, int *b);
 extern void FUN_0015ef80(char *p, void *a);
 extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *out);
-extern void FUN_00153520(char *p);
 extern void FUN_00173920(char *p);
 extern void FUN_00193fb0(char *p);
 extern void FUN_00193de0(char *p);

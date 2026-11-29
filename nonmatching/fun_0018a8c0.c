@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 98.0%: register numbering only (target uses a2/a3/t0 where ours a1/a2/a3; one more temp live in target, extra copy andi t0,v0,0xff). Tried u8/uint/int idx, separate copy var, mask placement, load order */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0018a630 FUN_0018a630_shared_h
 #include "symbols.h"
+#undef FUN_0018a630
 #include "scene.h"
 
 extern int FUN_0018a630(int a);
