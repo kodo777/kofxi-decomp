@@ -1000,3 +1000,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   scene_titleReturnRelease -> scene_ReturnToTitleExit (a state, not a direct call), scene_rankingLoadTask -> scene_AttractRankingLoadTask,
   result_task* -> result_load*, fx_createToolBack -> fx_createToolBackTask. make verify MATCH, 258/258 saved attempts compile.
 - fn.py rename kept only 3 columns of calib/symbols.tsv: it now keeps a global's size column.
+- describe() first matched call sites too (2 backfilled comments landed in a caller; moved). test-batch ALL PASS 157 (naming: Alt rejected, desc comment written).
