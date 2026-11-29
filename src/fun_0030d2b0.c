@@ -2,12 +2,13 @@
 
 typedef struct N { int pad0; struct N *next; int *val; } N;
 
-/* FUN_0030d2b0 0x30D2B0, 80 bytes */
-void FUN_0030d2b0(int *a)
+/* stage_applyAlphaAnims 0x30D2B0, 80 bytes */
+/* desc: Applies the alpha animation to every entry in the model's list. */
+void stage_applyAlphaAnims(int *a)
 {
     N *n = *(N **)((char *)a + 24);
     while (n) {
-        FUN_0030c780(n->val);
+        stage_applyAlphaAnim(n->val);
         n = n->next;
     }
 }

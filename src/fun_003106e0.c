@@ -11,10 +11,11 @@ extern unsigned char g_9bdb10;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
 extern int side_countRemainingMembers(unsigned char);
-extern void FUN_00310510(int *p);
+extern void scene_GamePlayAddWinBonus(int *p);
 
-/* FUN_003106e0 0x3106E0, 1776 bytes */
-void FUN_003106e0(int arg0)
+/* scene_GamePlayRoundResultLoop 0x3106E0, 1776 bytes */
+/* desc: Updates side state after a round according to play style and chooses the next round or the end of the match. */
+void scene_GamePlayRoundResultLoop(int arg0)
 {
     int i;
     int n;
@@ -58,10 +59,10 @@ void FUN_003106e0(int arg0)
         if (g_settings.playStyle == 2) {
             switch (g_9bda50) {
             case 0:
-                FUN_00310510((int *)&g_sides[0]);
+                scene_GamePlayAddWinBonus((int *)&g_sides[0]);
                 break;
             case 1:
-                FUN_00310510((int *)&g_sides[1]);
+                scene_GamePlayAddWinBonus((int *)&g_sides[1]);
                 break;
             }
             for (i = 0; i < 2; i++) {
@@ -107,11 +108,11 @@ void FUN_003106e0(int arg0)
             switch (g_9bda50) {
             case 0:
                 g_sides[0].b2c += 1;
-                FUN_00310510((int *)&g_sides[0]);
+                scene_GamePlayAddWinBonus((int *)&g_sides[0]);
                 break;
             case 1:
                 g_sides[1].b2c += 1;
-                FUN_00310510((int *)&g_sides[1]);
+                scene_GamePlayAddWinBonus((int *)&g_sides[1]);
                 break;
             case 2:
             case 3:
@@ -170,7 +171,7 @@ void FUN_003106e0(int arg0)
                     g_9bda50 = 0;
                 } else {
                     FUN_00342770();
-                    FUN_00310630(1);
+                    scene_GamePlayRecordMembers(1);
                     scene_change(FUN_0030e8d0, arg0);
                     return;
                 }
@@ -182,7 +183,7 @@ void FUN_003106e0(int arg0)
                     g_9bda50 = 1;
                 } else {
                     FUN_00342770();
-                    FUN_00310630(0);
+                    scene_GamePlayRecordMembers(0);
                     scene_change(FUN_0030e8d0, arg0);
                     return;
                 }
@@ -200,13 +201,13 @@ void FUN_003106e0(int arg0)
     if (n != 0) {
         t = n;
         if ((t & 1) && g_sides[1].b06 != 0) {
-            FUN_00310630(0);
+            scene_GamePlayRecordMembers(0);
         }
         if ((t & 2) && g_sides[0].b06 != 0) {
-            FUN_00310630(1);
+            scene_GamePlayRecordMembers(1);
         }
         FUN_0019d1a0();
     }
     scene_getBattleOutcome();
-    scene_change(FUN_00310dd0, arg0);
+    scene_change(scene_GamePlayNextRoundLoop, arg0);
 }

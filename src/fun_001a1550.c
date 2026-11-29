@@ -164,7 +164,7 @@ void sys_main(int argc, char **argv)
         FUN_0020ebb0();
         FUN_00303440();
         FUN_00300780();
-        FUN_003122b0();
+        pause_flushCommandListRender();
         FUN_001a7d60(g_frameB & 1);
         g_frameB += 1;
         g_9be490 ^= 1;

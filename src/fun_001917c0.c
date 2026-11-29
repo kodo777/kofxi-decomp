@@ -22,7 +22,7 @@ void FUN_001917c0(void *arg0)
             FUN_00193970();
         }
         g_1d4d918 |= 4;
-        FUN_00311090(0);
+        scene_GamePlayStartBgm(0);
         FUN_00155ca0(arg0);
         if (g_gameMode == 8) {
             g_9e95c8 = 0;

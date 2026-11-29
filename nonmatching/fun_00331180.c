@@ -38,7 +38,7 @@ void FUN_00331180(int *arg0)
         FUN_00155ca0();
         return;
     }
-    FUN_0030d4f0();
+    stage_requestDraw();
     switch (g_1dde820) {
     case 2: case 3: case 4: case 5:
     case 8: case 9: case 10: case 11: case 12: case 13:

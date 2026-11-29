@@ -19,10 +19,11 @@ typedef struct Owner {
     Node *head;
 } Owner;
 
-extern void FUN_0030d380(void *, void *, int, unsigned int);
-extern void FUN_0030d3d0(void *, void *, int, unsigned int);
+extern void stage_stopAnimNode(void *, void *, int, unsigned int);
+extern void stage_stopAnimEntry(void *, void *, int, unsigned int);
 
-void FUN_0030d3f0(Owner *o) {
+/* desc: Counts up each pending stop timer and stops the target's animation once its delay is reached. */
+void stage_updateAnimStopTimers(Owner *o) {
     Node *n = o->head;
     if (n != 0) {
         do {
@@ -36,9 +37,9 @@ void FUN_0030d3f0(Owner *o) {
                 if (c >= a3) {
                     a2 = i->unk28;
                     if (a2 == 3) {
-                        FUN_0030d3d0(o, i->unk20, a2, a3);
+                        stage_stopAnimEntry(o, i->unk20, a2, a3);
                     } else {
-                        FUN_0030d380(o, i->unk20, a2, a3);
+                        stage_stopAnimNode(o, i->unk20, a2, a3);
                     }
                     n->cnt = -1;
                 }

@@ -16,7 +16,7 @@ void FUN_00312820(void)
         if (g_1de4378 != 0) {
             FUN_002099d0((void *)FUN_003464b0);
         } else {
-            FUN_002099d0((void *)FUN_003123d0);
+            FUN_002099d0((void *)net_authStart);
         }
     }
 }

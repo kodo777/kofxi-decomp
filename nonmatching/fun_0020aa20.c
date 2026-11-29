@@ -32,7 +32,7 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     } else {
         p = (long long *)g_1c0a460;
     }
-    s = FUN_003128d0(ang);
+    s = math_sinDeg(ang);
     c = FUN_00312900(ang);
     cx = x + (w >> 1);
     cy = y + (h >> 1);

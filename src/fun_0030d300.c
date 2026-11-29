@@ -13,14 +13,15 @@ struct TInfo {
     unsigned int flags;
 };
 
-/* FUN_0030d300 0x30D300, 128 bytes */
-void FUN_0030d300(int a, TNode *n, int c)
+/* stage_stopAnimTree 0x30D300, 128 bytes */
+/* desc: Sets the animation-stopped flag on a node, its children and its siblings, recursively. */
+void stage_stopAnimTree(int a, TNode *n, int c)
 {
     n->info->flags |= 0x10000000;
     if (n->child != 0) {
-        FUN_0030d300(a, n->child, c);
+        stage_stopAnimTree(a, n->child, c);
     }
     if (n->next != 0) {
-        FUN_0030d300(a, n->next, c);
+        stage_stopAnimTree(a, n->next, c);
     }
 }

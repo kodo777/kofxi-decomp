@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00310510 0x310510, 288 bytes */
-void FUN_00310510(int *p, int mul)
+/* scene_GamePlayAddWinBonus 0x310510, 288 bytes */
+/* desc: Adds bonus values to the winning side's totals from the member's remaining value and a counter. */
+void scene_GamePlayAddWinBonus(int *p, int mul)
 {
     int n;
     short *e = ((short (*)[16])((char *)p + 0x154))[((unsigned char *)p)[0x28]];

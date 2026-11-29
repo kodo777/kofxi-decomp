@@ -1,10 +1,11 @@
 #include "symbols.h"
 
-/* FUN_003122b0 0x3122B0, 64 bytes */
-void FUN_003122b0(void)
+/* pause_flushCommandListRender 0x3122B0, 64 bytes */
+/* desc: Called from the main loop to render the selected command list page if a redraw was requested. */
+void pause_flushCommandListRender(void)
 {
     if (g_1d4d930 != 0) {
-        FUN_00311f50(*(unsigned char *)&g_1d4d940, *(unsigned char *)&g_1d4d938);
+        pause_renderCommandListPage(*(unsigned char *)&g_1d4d940, *(unsigned char *)&g_1d4d938);
         g_1d4d930 = 0;
     }
 }

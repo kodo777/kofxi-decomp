@@ -3,8 +3,9 @@
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
-/* FUN_00311ae0 0x311AE0, 288 bytes */
-void FUN_00311ae0(void)
+/* pause_uploadCommandListFont 0x311AE0, 288 bytes */
+/* desc: Uploads the command list palette and eight font texture pages to video memory. */
+void pause_uploadCommandListFont(void)
 {
     char spA0[96];
     char sp40[96];

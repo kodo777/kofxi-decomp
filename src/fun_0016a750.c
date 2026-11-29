@@ -12,11 +12,11 @@ void FUN_0016a750(float *p, float *q, int *ang, float *out)
     dx = q[0] - p[0];
     dy = q[1] - p[1];
     dz = q[2] - p[2];
-    sx = FUN_003128d0(ang[0]);
+    sx = math_sinDeg(ang[0]);
     cx = FUN_00312900(ang[0]);
-    sy = FUN_003128d0(ang[1]);
+    sy = math_sinDeg(ang[1]);
     cy = FUN_00312900(ang[1]);
-    sz = FUN_003128d0(ang[2]);
+    sz = math_sinDeg(ang[2]);
     cz = FUN_00312900(ang[2]);
     t4 = dy * cx - dz * sx;
     t3 = dy * sx + dz * cx;

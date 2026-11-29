@@ -53,7 +53,7 @@ void FUN_003145a0(Circ3145a0 *c)
     G += 4;
     for (i = 0, a360 = 0; i < n; i++, a360 += 360) {
         ang = a360 / n;
-        cs = FUN_003128d0(ang);
+        cs = math_sinDeg(ang);
         sn = FUN_00312900(ang);
         G[0] = cr;
         G[1] = cg;

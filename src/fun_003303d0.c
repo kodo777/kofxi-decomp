@@ -5,8 +5,8 @@ extern void FUN_00331180(void);
 extern char s_404658[];
 extern char s_404648[];
 extern void FUN_0014cb80(int id);
-extern void FUN_0030d630();
-extern void FUN_0030d680(int a, void *b);
+extern void stage_playCameraAnimOnce();
+extern void stage_stopCameraAnim(int a, void *b);
 extern void FUN_00330010(void *a, int b, signed char c, int d, int e, int f);
 extern void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 extern int FUN_00336520(signed char a, int b);
@@ -34,7 +34,7 @@ void FUN_003303d0(void)
         p[4] = 0;
         p[5] = 0;
         p[6] = 0;
-        FUN_0030d680(s0, p);
+        stage_stopCameraAnim(s0, p);
         g_1dde818 += 1;
         FUN_0014cb80(15);
         break;
@@ -42,7 +42,7 @@ void FUN_003303d0(void)
         FUN_0032fcd0();
         g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
-        FUN_0030d630(3);
+        stage_playCameraAnimOnce(3);
         g_1dde818 = 1;
         FUN_0014cb80(15);
         break;
@@ -93,7 +93,7 @@ void FUN_003303d0(void)
             slots_resetGlobals();
             g_9e9720 = s0 - 1;
             FUN_003302f0();
-            FUN_0030d630();
+            stage_playCameraAnimOnce();
             if (g_1dde808 != 11 && g_1dde808 != 7 && g_1dde808 != 10) {
                 task_create(FUN_0032fe70, s_404648, 0, 0, 0);
                 g_1dde7e8 = 0;

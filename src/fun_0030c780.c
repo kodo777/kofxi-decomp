@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0030c780 0x30C780, 2864 bytes */
-void FUN_0030c780(int *a)
+/* stage_applyAlphaAnim 0x30C780, 2864 bytes */
+/* desc: Scales three per-triangle vertex words (apparently alpha) in a stage model's packet by the current frame's float factor. */
+void stage_applyAlphaAnim(int *a)
 {
     int *obj = (int *)a[8];
     if (((int *)obj[4])[0x158 / 4] != 0) {

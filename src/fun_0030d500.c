@@ -32,7 +32,7 @@ void FUN_0030d500(void)
         g_1d21e28 = 0;
         g_1d31e68 = -1;
         if (g_9e9738 == 0) {
-            FUN_0030d4a0(g_1d347a0);
+            stage_updateAnims(g_1d347a0);
         }
         FUN_0030b230(g_1d347a0);
         FUN_0030bf00(g_1d347a0);

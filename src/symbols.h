@@ -123,7 +123,7 @@ void FUN_00302020(void);
 int FUN_00328240(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
-void FUN_0030d4f0(void);
+void stage_requestDraw(void);
 char *FUN_00323890(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (task_initPool) */
@@ -407,7 +407,7 @@ extern float g_9e9790; /* 0x9E9790 */
 extern float g_9e9794; /* 0x9E9794 */
 extern float g_9e9798; /* 0x9E9798 */
 extern float g_trigTable360[]; /* 0x4037D0 */
-extern float FUN_003128d0(int a);
+extern float math_sinDeg(int a);
 extern unsigned char g_1dc03e0; /* 0x1DC03E0 */
 extern int g_1d4d918; /* 0x1D4D918 */
 extern int g_1dcf02c; /* 0x1DCF02C */

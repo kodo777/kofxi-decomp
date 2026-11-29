@@ -30,7 +30,7 @@ void FUN_00302f50(int x, int y, int p2, unsigned w, unsigned h, int p5, int p6, 
     q->y[1] = q->y[3] = y + h;
     ox = x + (w >> 1);
     oy = y + (h >> 1);
-    s = FUN_003128d0(ang);
+    s = math_sinDeg(ang);
     c = FUN_00312900(ang);
     for (i = 0; i < 4; i++) {
         int a, b;

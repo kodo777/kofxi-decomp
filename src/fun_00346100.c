@@ -35,7 +35,7 @@ void FUN_00346160(void)
 void FUN_00346190(void)
 {
     g_3d40a0 = g_1de3248;
-    scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_003123d0);
+    scene_setCurrentAndNext((int)func_00346050, (SceneFn)net_authStart);
 }
 
 void FUN_003461c0(void)

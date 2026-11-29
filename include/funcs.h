@@ -1329,42 +1329,42 @@ void FUN_0030a910(void);                                                        
 void FUN_0030b260(void);                                                                   /* 0x30B260 */
 void sceVu0CopyVector(float *, float *);                                                   /* 0x30BA50 */
 void FUN_0030bb20(void);                                                                   /* 0x30BB20 */
-void FUN_0030c780(int *);                                                                  /* 0x30C780 */
-void FUN_0030d2b0(int *);                                                                  /* 0x30D2B0 */
-void FUN_0030d4a0(void *);                                                                 /* 0x30D4A0 */
+void stage_applyAlphaAnim(int *);                                                                  /* 0x30C780 */
+void stage_applyAlphaAnims(int *);                                                                  /* 0x30D2B0 */
+void stage_updateAnims(void *);                                                                 /* 0x30D4A0 */
 void FUN_0030d500(void);                                                                   /* 0x30D500 */
 void scene_AttractDemoFight(int);                                                          /* 0x30D6C0 */
 void scene_GamePlay(int);                                                                  /* 0x30D750 */
-int FUN_0030d7d0(void);                                                                    /* 0x30D7D0 */
-void FUN_0030d830(int);                                                                    /* 0x30D830 */
-void FUN_0030ff20(int);                                                                    /* 0x30FF20 */
-void FUN_003101b0(int);                                                                    /* 0x3101B0 */
-void FUN_003103e0(int);                                                                    /* 0x3103E0 */
-void FUN_00310630(int);                                                                    /* 0x310630 */
-void FUN_003106e0(int);                                                                    /* 0x3106E0 */
-void FUN_00310dd0(int);                                                                    /* 0x310DD0 */
-void FUN_00311090(int);                                                                    /* 0x311090 */
+int scene_GamePlayShowsNowLoading(void);                                                                    /* 0x30D7D0 */
+void scene_GamePlayLoadWaitLoop(int);                                                                    /* 0x30D830 */
+void scene_GamePlayFightLoop(int);                                                                    /* 0x30FF20 */
+void scene_GamePlayFinishPoseLoop(int);                                                                    /* 0x3101B0 */
+void scene_GamePlayRoundEndWaitLoop(int);                                                                    /* 0x3103E0 */
+void scene_GamePlayRecordMembers(int);                                                                    /* 0x310630 */
+void scene_GamePlayRoundResultLoop(int);                                                                    /* 0x3106E0 */
+void scene_GamePlayNextRoundLoop(int);                                                                    /* 0x310DD0 */
+void scene_GamePlayStartBgm(int);                                                                    /* 0x311090 */
 int FUN_00311250(unsigned short);                                                          /* 0x311250 */
-void FUN_00311ae0(void);                                                                   /* 0x311AE0 */
-void FUN_00311e90(void);                                                                   /* 0x311E90 */
-void FUN_00311f50(int, int);                                                               /* 0x311F50 */
-int FUN_00312100(int, int);                                                                /* 0x312100 */
-void FUN_00312140(void);                                                                   /* 0x312140 */
-void FUN_003121b0(void);                                                                   /* 0x3121B0 */
-void FUN_00312250(int, int);                                                               /* 0x312250 */
-void FUN_003122a0(void);                                                                   /* 0x3122A0 */
-void FUN_003122b0(void);                                                                   /* 0x3122B0 */
-void FUN_003122f0(void);                                                                   /* 0x3122F0 */
-void FUN_00312360(void);                                                                   /* 0x312360 */
-void FUN_003123a0(void);                                                                   /* 0x3123A0 */
-void FUN_003123d0(void);                                                                   /* 0x3123D0 */
+void pause_uploadCommandListFont(void);                                                                   /* 0x311AE0 */
+void pause_resetCommandListPacket(void);                                                                   /* 0x311E90 */
+void pause_renderCommandListPage(int, int);                                                               /* 0x311F50 */
+int pause_hasCommandListPage(int, int);                                                                /* 0x312100 */
+void pause_nextCommandListPage(void);                                                                   /* 0x312140 */
+void pause_prevCommandListPage(void);                                                                   /* 0x3121B0 */
+void pause_setCommandListPage(int, int);                                                               /* 0x312250 */
+void pause_requestCommandListRender(void);                                                                   /* 0x3122A0 */
+void pause_flushCommandListRender(void);                                                                   /* 0x3122B0 */
+void net_authInitLibrary(void);                                                                   /* 0x3122F0 */
+void net_authScreenTask(void);                                                                   /* 0x312360 */
+void net_authErrorScreenTask(void);                                                                   /* 0x3123A0 */
+void net_authStart(void);                                                                   /* 0x3123D0 */
 void FUN_00312410(void);                                                                   /* 0x312410 */
-void FUN_00312490(void);                                                                   /* 0x312490 */
-void FUN_003125a0(void);                                                                   /* 0x3125A0 */
-void FUN_003125d0(int, int);                                                               /* 0x3125D0 */
-void FUN_00312630(void);                                                                   /* 0x312630 */
-void FUN_003126e0(void);                                                                   /* 0x3126E0 */
-void FUN_00312740(void);                                                                   /* 0x312740 */
+void net_authStatusLoop(void);                                                                   /* 0x312490 */
+void net_authShutdownExit(void);                                                                   /* 0x3125A0 */
+void net_authEnterError(int, int);                                                               /* 0x3125D0 */
+void net_authErrorInit(void);                                                                   /* 0x312630 */
+void net_authErrorShutdownWait(void);                                                                   /* 0x3126E0 */
+void net_authErrorDelayLoop(void);                                                                   /* 0x312740 */
 void FUN_00312790(void);                                                                   /* 0x312790 */
 void FUN_00312820(void);                                                                   /* 0x312820 */
 float FUN_00312900(int);                                                                   /* 0x312900 */

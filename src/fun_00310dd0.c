@@ -7,8 +7,9 @@ extern char D_1D11508[], g_3d0a18[];
 extern int g_1d4d910;
 extern char g_9bd9d8;
 
-/* FUN_00310dd0 0x310DD0, 704 bytes */
-void FUN_00310dd0(int arg0)
+/* scene_GamePlayNextRoundLoop 0x310DD0, 704 bytes */
+/* desc: Resets systems and reloads character resources over several frames before the next round. */
+void scene_GamePlayNextRoundLoop(int arg0)
 {
     int i, j;
     int *p;

@@ -7,8 +7,9 @@ extern void FUN_0017db00(int);
 extern void FUN_003112f0(int);
 extern unsigned char *FUN_0018a040(int);
 
-/* FUN_003101b0 0x3101B0, 560 bytes */
-void FUN_003101b0(int arg)
+/* scene_GamePlayFinishPoseLoop 0x3101B0, 560 bytes */
+/* desc: After the round is decided, sets the winner and loser states and waits before the next round-end state. */
+void scene_GamePlayFinishPoseLoop(int arg)
 {
     unsigned char *o;
     int t;
@@ -18,7 +19,7 @@ void FUN_003101b0(int arg)
     FUN_0017db00(arg);
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {
-            scene_change(FUN_003103e0, arg);
+            scene_change(scene_GamePlayRoundEndWaitLoop, arg);
             return;
         }
     }
@@ -58,6 +59,6 @@ void FUN_003101b0(int arg)
     if ((g_1d4d918 & 0x18) || t <= 0) {
         g_9bda40 = 900;
         FUN_0033ba10();
-        scene_change(FUN_003103e0, arg);
+        scene_change(scene_GamePlayRoundEndWaitLoop, arg);
     }
 }

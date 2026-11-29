@@ -15,7 +15,7 @@ extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_00331460(unsigned char p);
-extern void FUN_0030d630(void);
+extern void stage_playCameraAnimOnce(void);
 extern void FUN_003303d0(void);
 
 /* FUN_00352240 0x352240, 2288 bytes */
@@ -185,7 +185,7 @@ void s_352240(void)
             g_1dde800 = 4;
             g_1dde7f8 = 0;
             g_gameMode = 0;
-            FUN_0030d630();
+            stage_playCameraAnimOnce();
             scene_setCurrent((unsigned int)FUN_003303d0);
         }
         break;

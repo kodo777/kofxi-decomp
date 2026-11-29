@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00310630 0x310630, 176 bytes */
-void FUN_00310630(int arg0)
+/* scene_GamePlayRecordMembers 0x310630, 176 bytes */
+/* desc: Outside the demo and challenge modes, sets per-character flags for each member of a side. */
+void scene_GamePlayRecordMembers(int arg0)
 {
     unsigned char *p;
     unsigned char *q;

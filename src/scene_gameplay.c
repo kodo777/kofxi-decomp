@@ -16,5 +16,5 @@ void scene_GamePlay(int p)
     g_9bda48 = 0;
     gfx_setFadeColors(0, 0, 0);
     scene_setLabel(s_403608);
-    scene_change(FUN_0030d830, p);
+    scene_change(scene_GamePlayLoadWaitLoop, p);
 }

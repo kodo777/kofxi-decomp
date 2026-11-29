@@ -138,7 +138,7 @@ void FUN_00313590(SprArg *a)
         k = 3;
         al += fa >> 1;
     }
-    fc = FUN_003128d0(a->ang);
+    fc = math_sinDeg(a->ang);
     fs = FUN_00312900(a->ang);
     for (j = 0; j < ny; j++) {
         x = x0;

@@ -7,8 +7,9 @@ extern volatile char g_9b4820;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
 
-/* FUN_003103e0 0x3103E0, 304 bytes */
-void FUN_003103e0(int arg)
+/* scene_GamePlayRoundEndWaitLoop 0x3103E0, 304 bytes */
+/* desc: Waits on a timer or flag at the end of a round, then starts the transition to the round result state. */
+void scene_GamePlayRoundEndWaitLoop(int arg)
 {
     FUN_0012f960();
     FUN_0017db00(arg);
@@ -18,7 +19,7 @@ void FUN_003103e0(int arg)
             FUN_0016a8b0(0, arg);
             g_9b4820 = 0;
             g_9bda40 = 300;
-            scene_change(FUN_003106e0, arg);
+            scene_change(scene_GamePlayRoundResultLoop, arg);
             return;
         }
     }
@@ -28,7 +29,7 @@ void FUN_003103e0(int arg)
             FUN_0016a8b0(0, arg);
             g_9b4820 = 0;
             g_9bda40 = 300;
-            scene_change(FUN_003106e0, arg);
+            scene_change(scene_GamePlayRoundResultLoop, arg);
         }
     }
 }

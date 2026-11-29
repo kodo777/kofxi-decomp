@@ -14,7 +14,7 @@ void pause_openCommandListDirect(void)
     } else {
         a = g_9e9730;
     }
-    FUN_00312250(pause_getCommandListCharaId(a), 0xFF);
+    pause_setCommandListPage(pause_getCommandListCharaId(a), 0xFF);
     pause_setPage((void *)pause_commandListPage);
     pause_commandListPage();
 }

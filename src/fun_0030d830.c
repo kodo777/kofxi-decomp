@@ -4,10 +4,11 @@ extern char s_403618[];
 extern int g_9bda48;
 extern int g_9bda10;
 
-/* FUN_0030d830 0x30D830, 576 bytes */
-void FUN_0030d830(int arg0)
+/* scene_GamePlayLoadWaitLoop 0x30D830, 576 bytes */
+/* desc: First gameplay state: optionally draws NOW LOADING, waits for loading to finish, then moves to the next gameplay state. */
+void scene_GamePlayLoadWaitLoop(int arg0)
 {
-    if (FUN_0030d7d0() != 0) {
+    if (scene_GamePlayShowsNowLoading() != 0) {
         switch (g_9bda48) {
         case 0:
         case 1:

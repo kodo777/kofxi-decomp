@@ -12,8 +12,10 @@ extern void FUN_0017db00(int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_003114d0(void);
 
-/* FUN_0030ff20 0x30FF20, 656 bytes */
-void FUN_0030ff20(int arg)
+/* scene_GamePlayFightLoop 0x30FF20, 656 bytes */
+/* desc: Per-frame fight state that detects KO or time over, spawns the telop task, decides the winner and moves to the finish
+ * state. */
+void scene_GamePlayFightLoop(int arg)
 {
     FUN_0033ae30();
     FUN_003112f0();
@@ -34,7 +36,7 @@ void FUN_0030ff20(int arg)
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {
             side_setReady();
-            scene_change(FUN_003101b0, arg);
+            scene_change(scene_GamePlayFinishPoseLoop, arg);
             return;
         }
     }
@@ -67,6 +69,6 @@ void FUN_0030ff20(int arg)
             break;
         }
         g_9bda40 = 900;
-        scene_change(FUN_003101b0, arg);
+        scene_change(scene_GamePlayFinishPoseLoop, arg);
     }
 }

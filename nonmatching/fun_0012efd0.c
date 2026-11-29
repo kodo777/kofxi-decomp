@@ -172,7 +172,7 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
                         U16(662) = U16(662) + 10;
                         U16(662) = U16(662) % 360;
                     }
-                    t = math_fabsf(200.0f * FUN_003128d0(U16(662)));
+                    t = math_fabsf(200.0f * math_sinDeg(U16(662)));
                     *(int *)(out + 4) = (t << 16) | ((t >> 1) << 8);
                 }
                 if (!(U8(666) & 1)) {

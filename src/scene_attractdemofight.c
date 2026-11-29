@@ -16,5 +16,5 @@ void scene_AttractDemoFight(int p)
     g_1d4d910 = 0;
     g_9bda48 = 0;
     scene_setLabel(s_4035f8);
-    scene_change(FUN_0030d830, p);
+    scene_change(scene_GamePlayLoadWaitLoop, p);
 }

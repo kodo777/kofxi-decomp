@@ -15,7 +15,7 @@ extern unsigned char g_1dfbf18;
 extern char s_405580[];
 extern char s_352240[];
 extern void file_invalidateLoadCache(void);
-extern void FUN_0030d680(int a, TaskData *b);
+extern void stage_stopCameraAnim(int a, TaskData *b);
 
 /* FUN_003540b0 0x3540B0, 176 bytes */
 void FUN_003540b0(void)
@@ -33,7 +33,7 @@ void FUN_003540b0(void)
     d->b = 1;
     d->c = 0;
     d->d = 0;
-    FUN_0030d680(v, d);
+    stage_stopCameraAnim(v, d);
     g_gameMode = 7;
     g_1dfbf18 = 1;
     scene_setCurrent((int)s_352240);

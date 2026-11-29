@@ -1,10 +1,11 @@
 #include "symbols.h"
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_003123d0 0x3123D0, 64 bytes */
-void FUN_003123d0(void)
+/* net_authStart 0x3123D0, 64 bytes */
+/* desc: Loads the first screen, creates its display task and switches to the authentication init state. */
+void net_authStart(void)
 {
     FUN_001a4810(1);
-    task_setOrCreate(FUN_00312360, 1);
+    task_setOrCreate(net_authScreenTask, 1);
     FUN_002099d0(FUN_00312410);
 }

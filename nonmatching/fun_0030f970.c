@@ -6,8 +6,8 @@
 #define FUN_00190d20 FUN_00190d20_shared_h
 #define FUN_001917c0 FUN_001917c0_shared_h
 #define FUN_001918c0 FUN_001918c0_shared_h
-#define FUN_0030ff20 FUN_0030ff20_shared_h
-#define FUN_00311090 FUN_00311090_shared_h
+#define scene_GamePlayFightLoop FUN_0030ff20_shared_h
+#define scene_GamePlayStartBgm FUN_00311090_shared_h
 #define task_create task_create_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
@@ -17,8 +17,8 @@
 #undef FUN_00190d20
 #undef FUN_001917c0
 #undef FUN_001918c0
-#undef FUN_0030ff20
-#undef FUN_00311090
+#undef scene_GamePlayFightLoop
+#undef scene_GamePlayStartBgm
 #undef task_create
 #undef Task
 
@@ -35,11 +35,11 @@ extern char s_4036e8[], s_4036f8[], s_403708[], s_403710[];
 extern void FUN_00190f30(void), FUN_001902f0(void), FUN_00190c80(void);
 extern void FUN_001905b0(void), FUN_00190d20(void), FUN_001917c0(void);
 extern void FUN_00192710(void), FUN_001918c0(void), FUN_00192da0(void);
-extern void FUN_0030ff20(int);
+extern void scene_GamePlayFightLoop(int);
 extern void FUN_0012f960(void);
 extern void slots_releaseFirstSix(void);
 extern void FUN_0017db00(int);
-extern void FUN_00311090(int);
+extern void scene_GamePlayStartBgm(int);
 extern unsigned char g_9b4820;
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 
@@ -140,12 +140,12 @@ void FUN_0030f970(int arg)
         d[1] = 0;
         *(int *)task_create(FUN_00192da0, s_403708, 0x42, 4, 0)->data = 0;
         *(int *)task_create(FUN_00192da0, s_403710, 0x42, 4, 0)->data = 1UL;
-        scene_change(FUN_0030ff20, arg);
+        scene_change(scene_GamePlayFightLoop, arg);
     }
     FUN_0017db00(arg);
     if (g_9b4820 & 1) {
         if (!(g_1d4d918 & 1)) {
-            FUN_00311090(1);
+            scene_GamePlayStartBgm(1);
         }
         g_1d4d918 |= 1;
         g_9b4820 |= 2;

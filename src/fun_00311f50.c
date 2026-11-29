@@ -2,8 +2,9 @@
 void FUN_00311c00(int, int, int, int, int);
 void FUN_00311eb0(void);
 
-/* FUN_00311f50 0x311F50, 432 bytes */
-void FUN_00311f50(int a, int b)
+/* pause_renderCommandListPage 0x311F50, 432 bytes */
+/* desc: Lays out and draws the glyph codes of one character's command list page. */
+void pause_renderCommandListPage(int a, int b)
 {
     int x = 12;
     int y = 16;
@@ -13,8 +14,8 @@ void FUN_00311f50(int a, int b)
     FUN_0010cee0(0);
     p = (unsigned short *)((char *)g_1d50990 + g_1d50990[(b & 0xff) + (a & 0xff) * g_1d4d920]);
     g_1d4d948 = 0;
-    FUN_00311ae0();
-    FUN_00311e90();
+    pause_uploadCommandListFont();
+    pause_resetCommandListPacket();
     while ((c = *p) != 0xffff) {
         if (c == 0xfffe) {
             x = 12;

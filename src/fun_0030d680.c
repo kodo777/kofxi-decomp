@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0030d680 0x30D680, 64 bytes */
-void FUN_0030d680(void)
+/* stage_stopCameraAnim 0x30D680, 64 bytes */
+/* desc: Sets the animation-stopped flag on each node in the stage camera list. */
+void stage_stopCameraAnim(void)
 {
     L30d680 *p;
     for (p = g_1d34778; p != 0; p = p->next) {

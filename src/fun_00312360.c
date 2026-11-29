@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00312360 0x312360, 64 bytes */
-void FUN_00312360(void)
+/* net_authScreenTask 0x312360, 64 bytes */
+/* desc: Task that raises the screen's base display flag every frame. */
+void net_authScreenTask(void)
 {
     FUN_0020a3c0();
 }

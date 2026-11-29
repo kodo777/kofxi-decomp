@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0030d3d0 0x30D3D0, 32 bytes */
-void FUN_0030d3d0(int a0, int *p)
+/* stage_stopAnimEntry 0x30D3D0, 32 bytes */
+/* desc: Sets the animation-stopped flag on a single entry of the kind-3 target type. */
+void stage_stopAnimEntry(int a0, int *p)
 {
     p[3] |= 0x10000000;
 }

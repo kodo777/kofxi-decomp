@@ -5,7 +5,7 @@
 #include "symbols.h"
 #undef FUN_0010cee0
 extern void FUN_0010cee0(int, void *);
-extern void FUN_00311e90(void);
+extern void pause_resetCommandListPacket(void);
 
 typedef struct { __int128 q[12]; } Pkt192;
 
@@ -23,5 +23,5 @@ void FUN_00311eb0(void)
     FUN_0010cee0(0, p);
     FUN_00102810(g_9be688, &g_1d4d960);
     while (*(volatile int *)0x1000A000 & 0x100) {}
-    FUN_00311e90();
+    pause_resetCommandListPacket();
 }

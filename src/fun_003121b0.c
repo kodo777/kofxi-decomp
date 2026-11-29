@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003121b0 0x3121B0, 160 bytes */
-void FUN_003121b0(void)
+/* pause_prevCommandListPage 0x3121B0, 160 bytes */
+/* desc: Steps back to the previous command list page, wrapping to the last page that exists. */
+void pause_prevCommandListPage(void)
 {
     int n;
 
@@ -11,11 +12,11 @@ void FUN_003121b0(void)
     }
     n = g_1d4d920 - 1;
     g_1d4d938 = n;
-    n = !FUN_00312100(*(unsigned char *)&g_1d4d940, n & 0xff);
+    n = !pause_hasCommandListPage(*(unsigned char *)&g_1d4d940, n & 0xff);
     if (n) {
         do {
             n = g_1d4d938 - 1;
             g_1d4d938 = n;
-        } while (!FUN_00312100(*(unsigned char *)&g_1d4d940, n & 0xff));
+        } while (!pause_hasCommandListPage(*(unsigned char *)&g_1d4d940, n & 0xff));
     }
 }

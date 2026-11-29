@@ -7,7 +7,7 @@
 #define FUN_0017baa0 FUN_0017baa0_shared_h
 #define scene_AttractTitleExit FUN_0017bca0_shared_h
 #define FUN_00193980 FUN_00193980_shared_h
-#define FUN_00310dd0 FUN_00310dd0_shared_h
+#define scene_GamePlayNextRoundLoop FUN_00310dd0_shared_h
 #define FUN_00329310 FUN_00329310_shared_h
 #define FUN_00329560 FUN_00329560_shared_h
 #define FUN_003297d0 FUN_003297d0_shared_h
@@ -23,7 +23,7 @@
 #undef FUN_0017baa0
 #undef scene_AttractTitleExit
 #undef FUN_00193980
-#undef FUN_00310dd0
+#undef scene_GamePlayNextRoundLoop
 #undef FUN_00329310
 #undef FUN_00329560
 #undef FUN_003297d0
@@ -40,7 +40,7 @@ extern unsigned char g_9e9730;
 void scene_ReturnToTitleExit(int);
 void FUN_0017baa0(int);
 void scene_OrderSelectExit(int);
-void FUN_00310dd0(int);
+void scene_GamePlayNextRoundLoop(int);
 void FUN_00130130(int);
 void FUN_00329560(int);
 void FUN_00329310(int);
@@ -202,7 +202,7 @@ void FUN_00154ab0(void)
                         continue;
                     g_9bda48 = 0;
                     side_hideEntryPrompts();
-                    scene_setCurrent((int)FUN_00310dd0);
+                    scene_setCurrent((int)scene_GamePlayNextRoundLoop);
                 } else {
                     scene_setNext(scene_Id200);
                     last = 2;
@@ -210,7 +210,7 @@ void FUN_00154ab0(void)
                         continue;
                     g_9bda48 = 0;
                     side_hideEntryPrompts();
-                    scene_setCurrent((int)FUN_00310dd0);
+                    scene_setCurrent((int)scene_GamePlayNextRoundLoop);
                 }
                 break;
             case 3:
@@ -313,7 +313,7 @@ void FUN_00154ab0(void)
                         continue;
                     g_9bda48 = 0;
                     side_hideEntryPrompts();
-                    scene_setCurrent((int)FUN_00310dd0);
+                    scene_setCurrent((int)scene_GamePlayNextRoundLoop);
                 } else {
                     if (g_9bd9d0 == 255)
                         continue;

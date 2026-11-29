@@ -6,8 +6,9 @@ extern unsigned short D_3C07B0[];
 unsigned short FUN_0014ccb0(void);
 void FUN_0014cb80(int id);
 
-/* FUN_00311090 0x311090, 448 bytes */
-void FUN_00311090(int arg)
+/* scene_GamePlayStartBgm 0x311090, 448 bytes */
+/* desc: Picks the music track, from a request or a character's table entry, and starts it depending on the current setting. */
+void scene_GamePlayStartBgm(int arg)
 {
   int i;
   unsigned short v;

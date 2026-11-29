@@ -3,7 +3,7 @@
 extern char s_404f08[];
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
-extern void FUN_0030d680(void);
+extern void stage_stopCameraAnim(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_0032ff70(void (*fn)(void), int b, signed char c, int d, int e, int f);
 extern void FUN_0033e330(void (*fn)(void), int a1, signed char a2, int a3, int t0,
@@ -71,7 +71,7 @@ void FUN_0033ea40(void)
     case 2:
         if (g_1dde7d0 < 85) {
             if (++g_1dde7d0 == 85)
-                FUN_0030d680();
+                stage_stopCameraAnim();
         }
         break;
     case 3:

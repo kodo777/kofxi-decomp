@@ -13,12 +13,12 @@ void pause_commandListPage(void)
     int s = FUN_001a3420(g_9e9730, 0, 0) & 0xFFFF;
     if (s & 0x20) {
         FUN_0014e3f0(0x125, 0);
-        FUN_00312140();
+        pause_nextCommandListPage();
     } else if (s & 0x80) {
         FUN_0014e3f0(0x125, 0);
-        FUN_003121b0();
+        pause_prevCommandListPage();
     }
-    FUN_003122a0();
+    pause_requestCommandListRender();
     if (g_gameMode == 8) {
         if (s & 1) {
             FUN_0014e3f0(0x13E, 0);

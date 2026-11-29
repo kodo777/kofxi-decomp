@@ -18,8 +18,9 @@ extern void FUN_0010f948(char *fmt, ...);
 extern void FUN_002099d0(void (*fn)(void));
 extern char s_403780[];
 
-/* FUN_00312490 0x312490, 272 bytes */
-void FUN_00312490(void)
+/* net_authStatusLoop 0x312490, 272 bytes */
+/* desc: Polls the authentication status, logs code, sub_code and progress changes, and branches on success, error or timeout. */
+void net_authStatusLoop(void)
 {
     g_1da29dc = 0;
     if (FUN_00273e90(&g_1da29d0) != 0) {
@@ -31,14 +32,14 @@ void FUN_00312490(void)
     }
     switch (g_1da29d0.a) {
     case 5:
-        FUN_002099d0(FUN_003125a0);
+        FUN_002099d0(net_authShutdownExit);
         break;
     case 6:
     case 7:
-        FUN_003125d0(10, g_1da29d4);
+        net_authEnterError(10, g_1da29d4);
         break;
     }
     if (FUN_00343100() < 0) {
-        FUN_003125d0(16, 0);
+        net_authEnterError(16, 0);
     }
 }

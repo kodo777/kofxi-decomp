@@ -2,8 +2,8 @@
 #include "symbols.h"
 extern void FUN_00340fb0(void);
 extern void FUN_00301ae0(int, int);
-extern void FUN_0030d680(void);
-extern void FUN_0030d630(int);
+extern void stage_stopCameraAnim(void);
+extern void stage_playCameraAnimOnce(int);
 extern void FUN_003303d0(void);
 extern int FUN_00336520(int, int);
 extern void FUN_0032ff70(int, char, char, short, int, int);
@@ -43,7 +43,7 @@ void FUN_0033e400(void)
         }
         if (g_1dde7d0 < 0x55) {
             if (++g_1dde7d0 == 0x55) {
-                FUN_0030d680();
+                stage_stopCameraAnim();
             }
         }
         g_1dde7d0++;
@@ -51,7 +51,7 @@ void FUN_0033e400(void)
     case 2:
         if (g_1dde7d0 < 0x55) {
             if (++g_1dde7d0 == 0x55) {
-                FUN_0030d680();
+                stage_stopCameraAnim();
             }
         }
         g_1dde808 = g_1dde800 = (signed char)FUN_00336520((signed char)g_1dde800, 4);
@@ -88,7 +88,7 @@ void FUN_0033e400(void)
             g_1dde800 = 4;
             g_1dde7f8 = 1;
             g_1dde818 = 9;
-            FUN_0030d630(1);
+            stage_playCameraAnimOnce(1);
         }
         break;
     }

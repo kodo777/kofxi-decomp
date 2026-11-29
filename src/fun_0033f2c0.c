@@ -4,7 +4,7 @@ void FUN_003019d0(int a, void *b);
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
 extern char D_0105E880[];
-void FUN_0030d680(void);
+void stage_stopCameraAnim(void);
 void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 void FUN_0033e330(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -30,7 +30,7 @@ void FUN_0033f2c0(void)
         g_1dde808 = 0;
         g_1dde800 = 0;
         g_1dde7f8 = 0;
-        FUN_0030d680();
+        stage_stopCameraAnim();
         g_1dde818 += 1;
         break;
     case 1:
@@ -65,7 +65,7 @@ void FUN_0033f2c0(void)
         if (g_1dde7d0 < 0x55) {
             g_1dde7d0 += 1;
             if (g_1dde7d0 == 0x55)
-                FUN_0030d680();
+                stage_stopCameraAnim();
         }
         break;
     case 3:

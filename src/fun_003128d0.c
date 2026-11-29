@@ -1,8 +1,9 @@
 #include "symbols.h"
-float FUN_003128d0(int a);
+float math_sinDeg(int a);
 
-/* FUN_003128d0 0x3128D0, 48 bytes */
-float FUN_003128d0(int a)
+/* math_sinDeg 0x3128D0, 48 bytes */
+/* desc: Returns the sine of an angle in degrees from the 360-entry sine table. */
+float math_sinDeg(int a)
 {
     return g_trigTable360[(a + 0x7FFF + 0xCA1) % 360];
 }
