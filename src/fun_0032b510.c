@@ -8,8 +8,9 @@ typedef struct {
     unsigned short arr[1];
 } S;
 
-/* FUN_0032b510 0x32B510, 112 bytes */
-int FUN_0032b510(unsigned short *a, S *b)
+/* obj_scriptOpJumpIfVar 0x32B510, 112 bytes */
+/* desc: Script opcode that compares a script variable and, if true, requests a jump through the actor script request function. */
+int obj_scriptOpJumpIfVar(unsigned short *a, S *b)
 {
     int v = a[0];
     if ((unsigned short)math_compareOp(b->arr[a[1]], a[2], a[3])) {

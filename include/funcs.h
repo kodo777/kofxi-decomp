@@ -1465,38 +1465,38 @@ int obj_scriptOpSpawnChild(unsigned short *, unsigned char *, int);             
 int obj_scriptOpNop(void);                                                                    /* 0x32ACC0 */
 int obj_scriptOpResetFrameCount(void *, short *);                                                         /* 0x32ACD0 */
 int obj_scriptOpJumpAfterAnimLoops(unsigned short *, char *);                                                /* 0x32ADD0 */
-int FUN_0032ae60(void);                                                                    /* 0x32AE60 */
-int FUN_0032ae70(unsigned short *, char *);                                                /* 0x32AE70 */
-int FUN_0032aed0(void);                                                                    /* 0x32AED0 */
-int FUN_0032aee0(void);                                                                    /* 0x32AEE0 */
-int FUN_0032aef0(void);                                                                    /* 0x32AEF0 */
-int FUN_0032af00(void);                                                                    /* 0x32AF00 */
-int FUN_0032af10(void);                                                                    /* 0x32AF10 */
-int FUN_0032af20(void);                                                                    /* 0x32AF20 */
-int FUN_0032af30(void);                                                                    /* 0x32AF30 */
-int FUN_0032af40(unsigned short *, char *);                                                /* 0x32AF40 */
-int FUN_0032af80(unsigned short *, unsigned char *, int);                                  /* 0x32AF80 */
-int FUN_0032afe0(void);                                                                    /* 0x32AFE0 */
-int FUN_0032aff0(unsigned short *, char *);                                                /* 0x32AFF0 */
-int FUN_0032b160(int, char *);                                                             /* 0x32B160 */
-int FUN_0032b190(unsigned short *, char *);                                                /* 0x32B190 */
-int FUN_0032b1d0(unsigned short *, char *);                                                /* 0x32B1D0 */
-int FUN_0032b210(unsigned short *, char *);                                                /* 0x32B210 */
-int FUN_0032b250(unsigned short *, char *);                                                /* 0x32B250 */
-int FUN_0032b290(unsigned short *, char *);                                                /* 0x32B290 */
-int FUN_0032b3c0(void);                                                                    /* 0x32B3C0 */
-int FUN_0032b3d0(void);                                                                    /* 0x32B3D0 */
-int FUN_0032b4b0(unsigned short *, unsigned short *);                                      /* 0x32B4B0 */
-int FUN_0032b580(unsigned short *, char *, int);                                           /* 0x32B580 */
-int FUN_0032b5e0(unsigned short *, char *, int);                                           /* 0x32B5E0 */
-int FUN_0032b640(unsigned short *, int, int);                                              /* 0x32B640 */
-int FUN_0032b690(unsigned short *, int, int);                                              /* 0x32B690 */
-int FUN_0032b6e0(unsigned short *, int, int);                                              /* 0x32B6E0 */
-int FUN_0032b730(unsigned short *, void *, int);                                           /* 0x32B730 */
-int FUN_0032b9c0(void *, unsigned char *);                                                 /* 0x32B9C0 */
-int FUN_0032ba20(void *, short *);                                                         /* 0x32BA20 */
-int FUN_0032ba40(unsigned short *, short *);                                               /* 0x32BA40 */
-int FUN_0032bb30(void *, unsigned char *);                                                 /* 0x32BB30 */
+int obj_scriptOpSkip2Args(void);                                                                    /* 0x32AE60 */
+int obj_scriptOpJumpIfLanded(unsigned short *, char *);                                                /* 0x32AE70 */
+int obj_scriptOpSkip3Args(void);                                                                    /* 0x32AED0 */
+int obj_scriptOpSkip3Args_2(void);                                                                    /* 0x32AEE0 */
+int obj_scriptOpSkip3Args_3(void);                                                                    /* 0x32AEF0 */
+int obj_scriptOpSkip3Args_4(void);                                                                    /* 0x32AF00 */
+int obj_scriptOpSkip3Args_5(void);                                                                    /* 0x32AF10 */
+int obj_scriptOpSkip3Args_6(void);                                                                    /* 0x32AF20 */
+int obj_scriptOpSkip3Args_7(void);                                                                    /* 0x32AF30 */
+int obj_scriptOpJumpAfterFrames(unsigned short *, char *);                                                /* 0x32AF40 */
+int obj_scriptOpJumpIfParentSwitched(unsigned short *, unsigned char *, int);                                  /* 0x32AF80 */
+int obj_scriptOpSkip6Args(void);                                                                    /* 0x32AFE0 */
+int obj_scriptOpJumpIfOffscreen(unsigned short *, char *);                                                /* 0x32AFF0 */
+int obj_scriptOpUpdateIfAnimSet(int, char *);                                                             /* 0x32B160 */
+int obj_scriptOpJumpIfVelXAtMost(unsigned short *, char *);                                                /* 0x32B190 */
+int obj_scriptOpJumpIfVelXAtLeast(unsigned short *, char *);                                                /* 0x32B1D0 */
+int obj_scriptOpJumpIfVelYAtMost(unsigned short *, char *);                                                /* 0x32B210 */
+int obj_scriptOpJumpIfVelYAtLeast(unsigned short *, char *);                                                /* 0x32B250 */
+int obj_scriptOpJumpRandom(unsigned short *, char *);                                                /* 0x32B290 */
+int obj_scriptOpSkip2Args_2(void);                                                                    /* 0x32B3C0 */
+int obj_scriptOpEndTask(void);                                                                    /* 0x32B3D0 */
+int obj_scriptOpAddVar(unsigned short *, unsigned short *);                                      /* 0x32B4B0 */
+int obj_scriptOpJumpIfParentAnimFlag10(unsigned short *, char *, int);                                           /* 0x32B580 */
+int obj_scriptOpJumpIfParentAnimFlag20(unsigned short *, char *, int);                                           /* 0x32B5E0 */
+int obj_scriptOpSetParentVar(unsigned short *, int, int);                                              /* 0x32B640 */
+int obj_scriptOpAddParentVar(unsigned short *, int, int);                                              /* 0x32B690 */
+int obj_scriptOpSubParentVar(unsigned short *, int, int);                                              /* 0x32B6E0 */
+int obj_scriptOpJumpIfParentVar(unsigned short *, void *, int);                                           /* 0x32B730 */
+int obj_scriptOpToggleFlipX(void *, unsigned char *);                                                 /* 0x32B9C0 */
+int obj_scriptOpClearWork26c(void *, short *);                                                         /* 0x32BA20 */
+int obj_scriptOpJumpIfPos(unsigned short *, short *);                                               /* 0x32BA40 */
+int obj_scriptOpFinishStep(void *, unsigned char *);                                                 /* 0x32BB30 */
 int FUN_0032bd60(unsigned short *, char *);                                                /* 0x32BD60 */
 int FUN_0032be10(unsigned short *, unsigned char *);                                       /* 0x32BE10 */
 int FUN_0032be50(unsigned short *, char *);                                                /* 0x32BE50 */

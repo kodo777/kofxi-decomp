@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032aee0 0x32AEE0, 16 bytes */
-int FUN_0032aee0(void)
+/* obj_scriptOpSkip3Args_2 0x32AEE0, 16 bytes */
+/* desc: identical body to obj_scriptOpSkip3Args */
+int obj_scriptOpSkip3Args_2(void)
 {
     return 3;
 }

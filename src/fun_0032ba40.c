@@ -4,8 +4,9 @@
 extern int math_compareOp(int a, int b, int op);
 extern int obj_scriptRequest(short *obj, unsigned short v);
 
-/* FUN_0032ba40 0x32BA40, 240 bytes */
-int FUN_0032ba40(unsigned short *a, short *b)
+/* obj_scriptOpJumpIfPos 0x32BA40, 240 bytes */
+/* desc: Script opcode that switches script when both the X and Y position comparisons, absolute or camera-relative, are true. */
+int obj_scriptOpJumpIfPos(unsigned short *a, short *b)
 {
     unsigned short v = a[0];
     unsigned short op1 = a[2];

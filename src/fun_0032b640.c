@@ -2,8 +2,9 @@
 
 extern int FUN_001559f0(int a);
 
-/* FUN_0032b640 0x32B640, 80 bytes */
-int FUN_0032b640(unsigned short *p, int b, int c)
+/* obj_scriptOpSetParentVar 0x32B640, 80 bytes */
+/* desc: Script opcode that sets one of the parent's script variables. */
+int obj_scriptOpSetParentVar(unsigned short *p, int b, int c)
 {
     unsigned short idx = p[0];
     unsigned short val = p[1];

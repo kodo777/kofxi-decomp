@@ -4,8 +4,9 @@
 
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
-/* FUN_0032aff0 0x32AFF0, 304 bytes */
-int FUN_0032aff0(unsigned short *a, char *b)
+/* obj_scriptOpJumpIfOffscreen 0x32AFF0, 304 bytes */
+/* desc: Script opcode that switches script when an object that has been inside the stage or camera view is now outside it. */
+int obj_scriptOpJumpIfOffscreen(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     int n = 0;

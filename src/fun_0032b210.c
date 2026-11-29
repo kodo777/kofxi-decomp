@@ -2,8 +2,9 @@
 
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
-/* FUN_0032b210 0x32B210, 64 bytes */
-int FUN_0032b210(unsigned short *a, char *b)
+/* obj_scriptOpJumpIfVelYAtMost 0x32B210, 64 bytes */
+/* desc: Script opcode that switches script when the Y velocity is at or below the operand. */
+int obj_scriptOpJumpIfVelYAtMost(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     if (*(int *)(b + 0x14) <= (a[1] << 16)) {

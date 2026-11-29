@@ -7,8 +7,10 @@ typedef struct {
     unsigned char f274;
 } S32b120;
 
-/* FUN_0032b120 0x32B120, 64 bytes */
-int FUN_0032b120(int a0, S32b120 *p)
+/* obj_scriptOpEndStep 0x32B120, 64 bytes */
+/* desc: Script opcode that ends this frame's interpretation, moving the resume point past itself only when the step is flagged
+ * finished. */
+int obj_scriptOpEndStep(int a0, S32b120 *p)
 {
     if (p->f274 & 4) {
         p->f234 = a0;

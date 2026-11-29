@@ -3,8 +3,9 @@ extern int FUN_00153260(int a, char *b, int c);
 
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
-/* FUN_0032ae70 0x32AE70, 96 bytes */
-int FUN_0032ae70(unsigned short *a, char *b)
+/* obj_scriptOpJumpIfLanded 0x32AE70, 96 bytes */
+/* desc: Script opcode that switches script when the object has negative Y velocity and the position table test at its X passes. */
+int obj_scriptOpJumpIfLanded(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     unsigned short x = a[1];

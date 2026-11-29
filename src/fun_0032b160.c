@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032b160 0x32B160, 48 bytes */
-int FUN_0032b160(int a, char *obj)
+/* obj_scriptOpUpdateIfAnimSet 0x32B160, 48 bytes */
+/* desc: Script opcode that runs the object's per-frame animation, motion and draw update if an animation has been set. */
+int obj_scriptOpUpdateIfAnimSet(int a, char *obj)
 {
     if (obj[700] != 0) {
         FUN_001520e0(obj);

@@ -3,8 +3,9 @@
 extern int obj_scriptRequest(char *obj, unsigned short v);
 extern char *FUN_001559f0(int r);
 
-/* FUN_0032af80 0x32AF80, 112 bytes */
-int FUN_0032af80(unsigned short *a, unsigned char *b, int r)
+/* obj_scriptOpJumpIfParentSwitched 0x32AF80, 112 bytes */
+/* desc: Script opcode that, outside the first pass of a step, switches script when the parent has just switched its script. */
+int obj_scriptOpJumpIfParentSwitched(unsigned short *a, unsigned char *b, int r)
 {
     if (!(b[0x274] & 2)) {
         unsigned short v = a[0];
@@ -15,7 +16,8 @@ int FUN_0032af80(unsigned short *a, unsigned char *b, int r)
     return 1;
 }
 
-int FUN_0032afe0(void)
+/* desc: Script opcode stub that only consumes six operand words. */
+int obj_scriptOpSkip6Args(void)
 {
     return 6;
 }

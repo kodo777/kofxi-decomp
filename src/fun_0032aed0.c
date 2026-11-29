@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032aed0 0x32AED0, 16 bytes */
-int FUN_0032aed0(void)
+/* obj_scriptOpSkip3Args 0x32AED0, 16 bytes */
+/* desc: Script opcode stub that only consumes three operand words. */
+int obj_scriptOpSkip3Args(void)
 {
     return 3;
 }

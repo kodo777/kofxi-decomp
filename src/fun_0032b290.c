@@ -2,8 +2,9 @@
 
 extern float FUN_0019f230(void);
 
-/* FUN_0032b290 0x32B290, 304 bytes */
-int FUN_0032b290(unsigned short *p, char *o)
+/* obj_scriptOpJumpRandom 0x32B290, 304 bytes */
+/* desc: Script opcode that requests one of four scripts chosen at random by weight. */
+int obj_scriptOpJumpRandom(unsigned short *p, char *o)
 {
     unsigned short v[4];
     unsigned short w[4];

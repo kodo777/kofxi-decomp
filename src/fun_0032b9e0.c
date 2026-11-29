@@ -7,8 +7,9 @@ typedef struct {
     unsigned char flags;
 } S32B9E0;
 
-/* FUN_0032b9e0 0x32B9E0, 64 bytes */
-int FUN_0032b9e0(int a, S32B9E0 *p)
+/* obj_scriptOpEndStepContinue 0x32B9E0, 64 bytes */
+/* desc: Script opcode like obj_scriptOpEndStep but which lets interpretation continue in the same frame. */
+int obj_scriptOpEndStepContinue(int a, S32B9E0 *p)
 {
     if (p->flags & 4) {
         p->v234 = a;

@@ -1,11 +1,13 @@
 #include "symbols.h"
 extern float FUN_0019f230(void);
 
-/* FUN_0032bbd0 0x32BBD0, 400 bytes */
+/* obj_scriptOpSpawnChildRandom 0x32BBD0, 400 bytes */
 typedef struct { unsigned short v[6]; } In32bbd0;
 typedef struct { char pad[628]; unsigned char flags; } Sc32bbd0;
 
-int FUN_0032bbd0(In32bbd0 *in, Sc32bbd0 *sc, int f)
+/* desc: Script opcode that creates a child scripted object from one of two random choices at a random position within the stored
+ * spawn area. */
+int obj_scriptOpSpawnChildRandom(In32bbd0 *in, Sc32bbd0 *sc, int f)
 {
     if (sc->flags & 2) {
         int i;
