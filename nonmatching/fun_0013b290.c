@@ -8,7 +8,6 @@ extern char s_35c518[];
 extern char s_35c528[];
 extern unsigned short s_35c530[];
 void FUN_00127120(void *dst, void *src, int n);
-void FUN_0013b1f0(void *p, int n);
 
 /* FUN_0013b290 0x13B290, 208 bytes */
 void FUN_0013b290(void)

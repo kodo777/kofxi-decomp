@@ -4,12 +4,10 @@
 /* NON-MATCHING best attempt: best 99.4%: only saved-reg assignment differs (target s4=a1,s3=a3,s2=a0; ours s4=a0,s3=a1,s2=a3) and v0=zero vs s1 at ret; tried early return, if/return 0, struct arg, result var */
 #include "symbols.h"
 
-typedef struct T1985d0 { char pad[0x10]; char *p; } T1985d0;
 
 extern char s_3de988[];
 extern void *FUN_001a5270(void *, unsigned);
 extern void FUN_001986e0(void);
-extern T1985d0 *task_create(void *fn, char *name, int a, int b, int c);
 extern void *FUN_0019f5c0(void *p, int v, int n);
 
 /* FUN_001985d0 0x1985D0, 224 bytes */
@@ -23,7 +21,7 @@ void *FUN_001985d0(H1985d0 *a0, int a1, void *a2, int a3)
         char *p;
         g_9bd4b0 = 0;
         FUN_0019f5c0(v, 0, n >> 5);
-        p = task_create(FUN_001986e0, s_3de988, 255, 28, 0)->p;
+        p = task_create(FUN_001986e0, s_3de988, 255, 28, 0)->work;
         p[0] = 0;
         *(int *)(p + 4) = s0;
         *(char **)(p + 8) = a0->data;

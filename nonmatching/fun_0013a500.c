@@ -17,10 +17,7 @@ typedef struct PickObj {
 
 extern unsigned short g_415960;
 extern PickObj       *g_415c18[];
-extern unsigned int FUN_00171be0(int, int);
 extern void FUN_0014e3f0(int, int);
-extern int  FUN_00351390(void);
-extern int  FUN_00351420(void);
 
 #define SLOT(i, n) (((unsigned char *)((char *)&g_sides[0].b28 + (i) * sizeof(Side)))[n])
 #define SLOTP(i, n) (((unsigned char (*)[sizeof(Side)])&g_sides[0].b28)[i][n])

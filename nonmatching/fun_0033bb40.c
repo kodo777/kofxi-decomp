@@ -13,7 +13,6 @@ extern char D_3D3480[];
 extern char D_3D35C0[];
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302ba0(void *, int, int, unsigned char);
-extern void FUN_0033c200(int, int, int, int);
 extern void FUN_0033c460();
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */

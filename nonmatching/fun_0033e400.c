@@ -1,15 +1,11 @@
 /* NON-MATCHING best attempt: best 97.5%: parked retry 2026-11-27 tried (none better): plain stores + g_3d37a0[g_1dde808] (worse, addr folded, lbu/stores reordered), static inline helper sub_3(i) (identical 97.5, inline transparent), p=&g_3d37a0[i] up front (same as plain), p+=i after ea68 store (identical 97.5), chained g_1dde818=g_1ddea68=0 (worse). Pragma sweep base unchanged. Remaining diff is pure allocation: target luis for ea68/820 live early in a0/a2 (pre-RA order), forcing p/i into t0/t1; case-1 a4/a5 vs t0/t1 lines are display-only. */
 #include "symbols.h"
-
-extern void FUN_0032fcd0();
 extern void FUN_00340fb0(void);
 extern void FUN_00301ae0(int, int);
 extern void FUN_0030d680(void);
 extern void FUN_0030d630(int);
-extern void FUN_0033e790(void);
 extern void FUN_003303d0(void);
 extern int FUN_00336520(int, int);
-extern int FUN_00336af0(unsigned short, char);
 extern void FUN_0032ff70(int, char, char, short, int, int);
 extern int g_3d3790[];
 extern unsigned char g_3d37a0[];

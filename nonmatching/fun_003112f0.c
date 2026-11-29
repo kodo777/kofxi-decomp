@@ -4,7 +4,6 @@
 
 extern char s_403730[], s_403740[], s_403750[], s_403760[];
 extern signed char g_9bd9f8;
-void FUN_0019b8c0(int a, int b, double c, int d, char *e, ...);
 
 static inline void drawTime(void)
 {

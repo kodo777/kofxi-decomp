@@ -7,9 +7,6 @@ extern float D_363eb0[4];
 extern short D_363e98[4];
 extern int FUN_00189e10(int);
 extern int *FUN_00189f60(int);
-extern void FUN_001732c0(int, int);
-extern void FUN_00185f10(int);
-extern void FUN_00185eb0(int, int, int);
 
 /* FUN_001859f0 0x1859F0, 1216 bytes */
 void FUN_001859f0(unsigned char *p, short arg1)

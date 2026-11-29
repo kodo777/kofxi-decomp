@@ -3,7 +3,6 @@
 
 extern char *FUN_00142270(int a);
 extern void FUN_00143850(char *a, unsigned short b);
-extern int FUN_00164b90(unsigned short a, unsigned char b, unsigned short c);
 
 /* FUN_00147c80 0x147c80, 608 bytes */
 int FUN_00147c80(unsigned short *p, int b)

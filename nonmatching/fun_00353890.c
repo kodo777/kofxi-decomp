@@ -8,7 +8,6 @@ typedef struct { S353890 *s; } A353890;
 
 extern T353890 g_3d97b4[];
 extern char s_405580[];
-extern void task_create(void (*)(int), char *, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
 extern int FUN_001a3420(int, int, int);

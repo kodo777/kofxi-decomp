@@ -3,13 +3,9 @@
 #include "charres.h"
 
 extern int g_9bd430[];
-extern int FUN_0018e7a0(void);
 extern void FUN_0032d010(void *a, int n);
 extern int FUN_0032c8b0(int, int);
 extern int FUN_0032d2a0(int id);
-extern int FUN_001a4e80(int key);
-extern void FUN_0032d300(int a);
-extern signed char FUN_00198080(int a, int b);
 extern void FUN_00198200(void *buf, int *tbl, int *out);
 extern void FUN_0018ec60(int a, int b);
 

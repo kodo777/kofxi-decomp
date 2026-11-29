@@ -5,7 +5,6 @@ extern unsigned short g_charTbl[];
 extern unsigned short FUN_001a3420(int, int, int);
 extern unsigned short FUN_001a28b0(int, int);
 extern unsigned short FUN_0033b4f0(int, int);
-extern void FUN_003440d0(unsigned short *);
 
 /* FUN_00172740 0x172740, 720 bytes
  * best 96.6% (2026-11-25): early `return;`s (top, after FUN_003440d0, tail p[5]=p[2]) keep CW's dead

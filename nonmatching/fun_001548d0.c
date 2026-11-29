@@ -10,9 +10,6 @@ extern unsigned char g_9bd9f0;
 extern unsigned char g_9bd9e0;
 extern unsigned short g_92f350;
 extern unsigned short g_9bdab0_dummy;
-extern void FUN_001307e0(int, int);
-extern void FUN_0019fdd0(void);
-extern void FUN_001a0430(void);
 
 /* FUN_001548d0 0x1548D0, 224 bytes */
 void FUN_001548d0(void)

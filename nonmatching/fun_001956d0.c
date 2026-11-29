@@ -3,7 +3,6 @@
 
 extern unsigned int g_9bd170;
 extern char *g_9bd188;
-extern unsigned char FUN_00164b90(unsigned short a, unsigned char b, unsigned short c);
 
 /* FUN_001956d0 0x1956D0, 160 bytes */
 int FUN_001956d0(int a0, unsigned char a1)

@@ -15,8 +15,6 @@ typedef struct {
     unsigned short e;
 } Obj3282;
 
-extern void FUN_003239e0(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3, unsigned short a4, short a5);
-
 /* FUN_003282b0 0x3282B0, 80 bytes */
 static inline void call3282(unsigned short sum, Pt3282 *p, Obj3282 *q)
 {

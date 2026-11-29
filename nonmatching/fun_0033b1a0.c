@@ -15,7 +15,6 @@ extern unsigned char g_1dde888;
 extern int g_9bda48;
 extern char s_404b90[];
 extern void FUN_0032fe70(void);
-extern void task_create(void (*)(void), char *, int, int, int);
 extern void FUN_00127120(void *, void *, int);
 extern void FUN_003054d0(int);
 

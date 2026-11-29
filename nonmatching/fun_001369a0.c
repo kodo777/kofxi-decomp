@@ -22,33 +22,19 @@ typedef struct T3 {
     short h28, h2a;
     int w2c;
 } T3;
-
-typedef struct TaskX {
-    int pad[4];
-    TData *data;
-} TaskX;
-
-extern void FUN_0032d410(void);
 extern char s_3dc640[];
 extern char s_3dc650[];
 extern char s_3dc678[];
 extern char s_3dc688[];
-extern void FUN_00138c50(void);
-extern void FUN_001380f0(void);
-extern void FUN_00137ba0(void);
-extern void FUN_00137fc0(void);
-extern void FUN_00322b60(void);
 extern int FUN_00323b40(int, int);
-extern void FUN_003236d0(void);
-extern TaskX *task_create(void (*fn)(void), char *name, int a, int b, int c);
-extern TaskX *g_415c00[2];
-extern TaskX *g_415c08[2];
-extern TaskX *g_415c30[2][3];
-extern TaskX *g_415c4c;
+extern Task *g_415c00[2];
+extern Task *g_415c08[2];
+extern Task *g_415c30[2][3];
+extern Task *g_415c4c;
 extern unsigned char g_1dcf360;
 extern unsigned char g_4158c0;
 extern unsigned char g_4158b8;
-extern TaskX *g_415c48;
+extern Task *g_415c48;
 
 /* FUN_001369a0 0x1369A0, 1808 bytes */
 void FUN_001369a0(void)
@@ -63,7 +49,7 @@ void FUN_001369a0(void)
     int i3;
     int n;
     int (*q)[3];
-    TaskX *t;
+    Task *t;
     TData *d;
     T3 *e;
 
@@ -99,7 +85,7 @@ void FUN_001369a0(void)
             FUN_00323890(0x3d, 1, 0);
             FUN_00323890(0x52, 1, 0);
             t = task_create(FUN_00138c50, s_3dc640, 12, 0x90, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 0;
             d->b1 = -1;
             d->h4 = 0;
@@ -107,7 +93,7 @@ void FUN_001369a0(void)
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
             t = task_create(FUN_00138c50, s_3dc678, 12, 0x90, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 1;
             d->b1 = -1;
             d->h4 = 0;
@@ -117,7 +103,7 @@ void FUN_001369a0(void)
             for (i = 0, sd = g_sides, i3 = 0, q = tabE[0]; i < 2; i++, sd++, i3 += 3, q += 3) {
                 for (j = 0; j < (n = sd->b05); j++) {
                     t = task_create(FUN_001380f0, s_3dc650, 13, 0xb4, 0);
-                    e = (T3 *)t->data;
+                    e = (T3 *)t->work;
                     e->i = i;
                     e->j = j;
                     e->n = i + 1;
@@ -133,7 +119,7 @@ void FUN_001369a0(void)
                 }
             }
             t = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 0;
             d->b1 = -1;
             d->h4 = 3;
@@ -143,7 +129,7 @@ void FUN_001369a0(void)
             d->h90 = 0xf8;
             g_415c48 = t;
             t = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 1;
             d->b1 = -1;
             d->h4 = 0x185;
@@ -153,7 +139,7 @@ void FUN_001369a0(void)
             d->h90 = 0xf8;
             g_415c4c = t;
             t = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 0;
             d->b1 = 0;
             d->h4 = 0xe0;
@@ -161,7 +147,7 @@ void FUN_001369a0(void)
             d->w8 = 0x41700000;
             g_415c08[d->b0] = t;
             t = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
-            d = t->data;
+            d = t->work;
             d->b0 = 1;
             d->b1 = 0;
             d->h4 = 0x156;

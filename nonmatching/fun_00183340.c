@@ -1,10 +1,6 @@
 /* NON-MATCHING best attempt: best 97.2%: case 0x10 'return d < 0x10000;' (or 'return d >= 0;') gives same size 560; only diff left: target 'beq; nop' + block 'li v0,1; b end; nop' (a late-folded compare?), ours beql+andi delay and real lui/slt compare. Tried: return 1 / if(d>=0u) (early fold, shares end: 96.9), if(d<=0xffff[u]) (96.1), if(d>=0) (96.5). Next: compare on t (known 0x10 in case) e.g. 'if (t < 0x20)', a const local limit, or no_branch_likely/opt_repositioncode pragma. */
 #include "symbols.h"
 
-extern float math_fabsf(float);
-extern unsigned char FUN_0013e6a0(int);
-extern unsigned char FUN_00164b90(unsigned short, unsigned char, unsigned short);
-
 /* FUN_00183340 0x183340, 560 bytes */
 int FUN_00183340(char *a, char *b)
 {
