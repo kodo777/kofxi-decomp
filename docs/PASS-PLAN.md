@@ -226,7 +226,9 @@ merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `m
   prototype gains `andi`/sign-extension code (FUN_0018efc0: definition masks `0xffff` itself, callers mask `0xff`). That fits original
   callers that called these functions without a prototype (or through an old-style `f()` declaration). Where a merge needs it, an
   explicit cast at the call reproduces a narrow declaration (`(unsigned char)a`, `(short)f(...)`, `(signed char)(x + 1)`).
-  Test before the Actor pass: an old-style K&R definition of one such callee, to see whether `int f();` everywhere matches.
+  Tested 2026-11-29 on FUN_00336a10 (docs/LOG.md): `int f();` without casts does not match, but the definition's own prototype at
+  every caller with the casts removed matches the whole image. So at least there the original had the real prototype, and the conflict
+  pass's exclusion list over-counts (attribution by nearby names); per-name retests can move more functions into funcs.h.
 - **Merges:** 0x321490, 0x170CB0, 0x3059F0 merged (17 files, 44 functions). 0x150CC0 and 0x15D110 now need T6.
 
 | # | Item | Disagreement | Unblocks |

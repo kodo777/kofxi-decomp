@@ -915,3 +915,14 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   its code and stored % hold by construction. Check: scripts/nmcmp.sh against 87e72248: 260 of 261 SAME, all 261 compile.
 - Drop: fun_0032cc50 (stored 98.5%): with the new headers it compiles to different registers (27 of 96 words differ; 0 with the old
   headers, i.e. it may be a full match in the old environment). Left as committed; listed for the re-sweep.
+
+## 2026-11-29 No-prototype experiment (FUN_00336a10, `int FUN_00336a10(unsigned short mask, char sides)`, 7 caller units)
+- Old-style (K&R) definition: matches (0 of 54 words differ).
+- `extern int FUN_00336a10();` at the callers, casts removed: every caller is shorter (the target narrows the second argument at each call).
+- `int FUN_00336a10();` with explicit `(signed char)(x + 1)` casts: 5 of 6 callers match; fun_00333300 differs (31 words): CW computes the
+  explicit cast once and keeps it in s0, the target narrows again at every call, which is what a prototype conversion does.
+- The definition's own prototype `(unsigned short, char)` at every caller, all `(signed char)` casts removed: the whole image MATCHES.
+- Conclusion for this function: the callers saw the real prototype; the casts and `(int, int)` declarations were artefacts of matching
+  each caller alone. The "callers without prototypes" reading in PASS-PLAN.md does not hold here. It also shows the conflict pass
+  over-excluded: FUN_00336a10 is in config/funcs_exclude.txt as a compile error, but its definition prototype compiles and matches in
+  every caller (the error attribution blamed every candidate name within 4 lines of an error). funcs.h unchanged (as asked).
