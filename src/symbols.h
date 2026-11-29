@@ -12,6 +12,7 @@
 #include "stage.h"
 #include "sidework.h"
 #include "task.h"
+#include "actor.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */
