@@ -7,8 +7,9 @@ typedef struct {
 
 extern Slot1732c0 D_9B48C0[];
 
-/* FUN_001732c0 0x1732c0, 112 bytes */
-void FUN_001732c0(int i, unsigned short mask)
+/* pad_clearSlotFlags 0x1732c0, 112 bytes */
+/* desc: Clears the masked flag bits in a player's input slot. */
+void pad_clearSlotFlags(int i, unsigned short mask)
 {
     FUN_001717c0();
     D_9B48C0[i].flags &= ~mask;

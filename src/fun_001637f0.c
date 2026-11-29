@@ -14,9 +14,9 @@ void actor_partnerTask(int *a)
     int r0 = a[4];
 
     s0 = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(r0 + 220), *(unsigned char *)(r0 + 1521)) + 16);
-    FUN_00189f20(*(int *)(s0 + 220));
+    side_getMemberTask(*(int *)(s0 + 220));
     FUN_0018b4f0(s0);
-    v = FUN_00189ef0((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
+    v = side_getSlot1Actor((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
     if (*(signed char *)(s0 + 1404) >= 0) {
         scene_change(actor_partnerBlinkLoop, (int)a);
     } else {
@@ -32,7 +32,7 @@ void actor_partnerTask(int *a)
             *(unsigned short *)(s0 + 932) &= 0xff7f;
         }
     }
-    FUN_00163630(s0);
+    actor_partnerHandleContact(s0);
     r = FUN_00149df0(s0);
     if (r != -1) {
         *(unsigned short *)(s0 + 240) = r;

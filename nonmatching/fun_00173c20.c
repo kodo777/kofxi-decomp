@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the FUN_00189f20 index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. */
+/* NON-MATCHING best attempt: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the side_getMemberTask index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012eef0 FUN_0012eef0_shared_h
 #define FUN_0012fb50 FUN_0012fb50_shared_h
@@ -147,7 +147,7 @@ void FUN_00173c20(unsigned char *o)
                     out.w14 = 0;
                     out.w18 = -1;
                     if (*(int *)(o + 0xdc) & 0x80000)
-                        out.w18 = *(int *)(*(int *)((char *)FUN_00189f20(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
+                        out.w18 = *(int *)(*(int *)((char *)side_getMemberTask(*(int *)(o + 0xdc)) + 16) + (int)i * 0x28 + 0x29c);
                 }
                 w = *(unsigned int *)p;
                 e[0x13] = w;

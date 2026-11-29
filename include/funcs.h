@@ -283,14 +283,14 @@ void FUN_0014e0e0(void);                                                        
 void FUN_0014e130(void);                                                                   /* 0x14E130 */
 void FUN_0014e180(int *);                                                                  /* 0x14E180 */
 void snd_controlFade(unsigned char, unsigned char);                                           /* 0x14E250 */
-void FUN_0014e340(void);                                                                   /* 0x14E340 */
+void snd_startFade0(void);                                                                   /* 0x14E340 */
 void FUN_001502a0(int);                                                                    /* 0x1502A0 */
 void FUN_001503a0(void);                                                                   /* 0x1503A0 */
 void FUN_001503e0(void);                                                                   /* 0x1503E0 */
 void FUN_00150570(void);                                                                   /* 0x150570 */
 void FUN_001507a0(void);                                                                   /* 0x1507A0 */
 void stage_buildRandomOrder(void);                                                                   /* 0x1507E0 */
-void FUN_00150940(void);                                                                   /* 0x150940 */
+void stage_selectForFight(void);                                                                   /* 0x150940 */
 void stage_createTasks(void);                                                                   /* 0x150CC0 */
 void stage_createPanelTasks(Task *);                                                                 /* 0x151110 */
 void FUN_001516d0(void *);                                                                 /* 0x1516D0 */
@@ -329,9 +329,9 @@ int fx_opWaitOwnerFlag20(int, char *);                                          
 int fx_opWaitOwnerAnimFlag(int, int *);                                                              /* 0x1566C0 */
 int fx_opEndScreenDim(unsigned char *, char *);                                                 /* 0x156700 */
 void fx_setScreenColor(unsigned char);                                                          /* 0x156910 */
-void FUN_00156a90(int, signed char);                                                       /* 0x156A90 */
-int FUN_00156be0(char *, char *);                                                          /* 0x156BE0 */
-int FUN_00156c10(char *, char *);                                                          /* 0x156C10 */
+void side_setH12FlagByIndex(int, signed char);                                                       /* 0x156A90 */
+int fx_opSetSideFlag12(char *, char *);                                                          /* 0x156BE0 */
+int fx_opSetSideFlag12_2(char *, char *);                                                          /* 0x156C10 */
 int fx_opSetTimer(unsigned char *, char *);                                                 /* 0x156C40 */
 int fx_opWaitTimerByMode(unsigned char *, char *);                                                 /* 0x156C50 */
 int fx_opWaitTimer(int, char *);                                                             /* 0x156D20 */
@@ -391,7 +391,7 @@ int side_findFreeExtraSlot(unsigned int);                                       
 int FUN_00163100(int, unsigned char);                                                      /* 0x163100 */
 int FUN_00163150(int, unsigned char);                                                      /* 0x163150 */
 void FUN_00163500(unsigned char *, unsigned char *);                                       /* 0x163500 */
-void FUN_00163630(char *);                                                                 /* 0x163630 */
+void actor_partnerHandleContact(char *);                                                                 /* 0x163630 */
 void actor_partnerFollowTask(int);                                                                    /* 0x163940 */
 void actor_partnerBlinkLoop(int);                                                                    /* 0x163A50 */
 void scene_ReturnToTitle(int);                                                             /* 0x163B80 */
@@ -403,7 +403,7 @@ void file_clearLoadHeap(void);                                                  
 signed char FUN_00163de0(void);                                                            /* 0x163DE0 */
 int FUN_00163df0(void);                                                                    /* 0x163DF0 */
 void FUN_00163e00(void);                                                                   /* 0x163E00 */
-void FUN_00163e80(char *);                                                                 /* 0x163E80 */
+void bullet_handleContact(char *);                                                                 /* 0x163E80 */
 short bullet_countFreeSlots(unsigned int);                                                          /* 0x1644C0 */
 short bullet_findFreeSlot(unsigned int);                                                          /* 0x164550 */
 void bullet_deleteControlTask(char *);                                                                 /* 0x1649D0 */
@@ -572,7 +572,7 @@ void FUN_001726b0(void);                                                        
 void FUN_001726f0(int);                                                                    /* 0x1726F0 */
 void FUN_001731c0(int);                                                                    /* 0x1731C0 */
 void FUN_00173260(int, unsigned short);                                                    /* 0x173260 */
-void FUN_001732c0(int, unsigned short);                                                    /* 0x1732C0 */
+void pad_clearSlotFlags(int, unsigned short);                                                    /* 0x1732C0 */
 int FUN_00173650(int, unsigned short, unsigned short, int);                                /* 0x173650 */
 int FUN_001737a0(int);                                                                     /* 0x1737A0 */
 void FUN_00173890(void);                                                                   /* 0x173890 */
@@ -707,7 +707,7 @@ short FUN_001844e0(char *);                                                     
 void FUN_00184700(char *);                                                                 /* 0x184700 */
 void obj_clearFlagHandlers(int *, unsigned int);                                           /* 0x184BB0 */
 void com_updateMemberControl(char *);                                                                 /* 0x184CC0 */
-void FUN_00184da0(int *);                                                                  /* 0x184DA0 */
+void side_ageH12Flags(int *);                                                                  /* 0x184DA0 */
 void FUN_00184ef0(int);                                                                    /* 0x184EF0 */
 int FUN_00185050(int);                                                                     /* 0x185050 */
 short FUN_00185330(unsigned char *);                                                       /* 0x185330 */
@@ -726,7 +726,7 @@ void FUN_00186940(char *);                                                      
 void FUN_001869b0(char *);                                                                 /* 0x1869B0 */
 void FUN_00186a90(char *);                                                                 /* 0x186A90 */
 void actor_startAnimIfOffscreen(char *);                                                                 /* 0x186B00 */
-void FUN_00186ba0(char *);                                                                 /* 0x186BA0 */
+void actor_memberEnterFromEdge(char *);                                                                 /* 0x186BA0 */
 void FUN_00186d40(char *);                                                                 /* 0x186D40 */
 void FUN_00186e70(char *);                                                                 /* 0x186E70 */
 void actor_tickTimer(char *);                                                              /* 0x187000 */
@@ -764,22 +764,22 @@ int FUN_00189750(void);                                                         
 void actor_setAnimSubScript(void *, int);                                                            /* 0x1899C0 */
 void FUN_00189aa0(int, unsigned short, char *);                                            /* 0x189AA0 */
 void FUN_00189c20(char *);                                                                 /* 0x189C20 */
-int FUN_00189ef0(int);                                                                     /* 0x189EF0 */
+int side_getSlot1Actor(int);                                                                     /* 0x189EF0 */
 int side_getOpponentActor(void);                                                                    /* 0x18A070 */
 unsigned char FUN_0018a0e0(void);                                                          /* 0x18A0E0 */
-unsigned char FUN_0018a130(int);                                                           /* 0x18A130 */
+unsigned char side_getCharaId(int);                                                           /* 0x18A130 */
 unsigned char FUN_0018a160(void);                                                          /* 0x18A160 */
 unsigned char FUN_0018a1c0(void);                                                          /* 0x18A1C0 */
 short FUN_0018a250(unsigned char);                                                         /* 0x18A250 */
 unsigned char sides_getB06Mask(void);                                                      /* 0x18A2F0 */
 int FUN_0018a630(int, int);                                                                /* 0x18A630 */
 int FUN_0018a7a0(Actor *, int);                                                             /* 0x18A7A0 */
-int FUN_0018ac80(Actor *);                                                                  /* 0x18AC80 */
+int actor_isAirborneAboveHeight(Actor *);                                                                  /* 0x18AC80 */
 unsigned char FUN_0018acd0(char *);                                                        /* 0x18ACD0 */
 unsigned short FUN_0018ad40(int);                                                          /* 0x18AD40 */
-int FUN_0018aea0(int, unsigned short);                                                     /* 0x18AEA0 */
-short FUN_0018aef0(void *);                                                                /* 0x18AEF0 */
-int FUN_0018b070(int);                                                                     /* 0x18B070 */
+int side_setH12ByActor(int, unsigned short);                                                     /* 0x18AEA0 */
+short actor_runStateChecks(void *);                                                                /* 0x18AEF0 */
+int actor_runPartnerChecks(int);                                                                     /* 0x18B070 */
 int side_isMemberFieldNonPositive(unsigned int);                                           /* 0x18B420 */
 void side_incCounter(unsigned char);                                                       /* 0x18B460 */
 unsigned char side_getMemberM01(unsigned int);                                             /* 0x18B4B0 */

@@ -10,7 +10,7 @@ void FUN_00186450(char *obj)
     char *p;
     unsigned char notDone = 1;
     short r;
-    p = *(char **)((char *)FUN_00189f20(*(int *)(*(int *)(obj + 16) + 220)) + 16);
+    p = *(char **)((char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220)) + 16);
     FUN_00186e70(p);
     if (*(unsigned short *)(p + 236) == 0x50 && FUN_001601a0(p + 0x268) > 0) {
         *(char *)(p + 246) = 6;

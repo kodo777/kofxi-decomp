@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(unsigned o);
+extern char *side_getPointActor(unsigned o);
 extern int side_countRemainingMembers(unsigned char side);
 
 /* com_checkMemberCountCond 0x13F120, 576 bytes */
 /* desc: Script condition on the current member order or either side's remaining member count. */
 int com_checkMemberCountCond(int idx, char *o)
 {
-    char *p = FUN_0018a010(*(unsigned *)(o + 0xdc));
+    char *p = side_getPointActor(*(unsigned *)(o + 0xdc));
     unsigned a;
     int k;
     if (p == 0) return 0;

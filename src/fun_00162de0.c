@@ -17,7 +17,7 @@ typedef struct {
 } Tbl;
 
 extern Tbl *FUN_001559f0(void *a);
-extern char *FUN_00189fe0(int a);
+extern char *side_getMemberActor(int a);
 extern int FUN_0015ef60(unsigned short a, int *b);
 extern void FUN_0015ef80(char *p, void *a);
 extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *out);
@@ -41,7 +41,7 @@ void aft_ghostTrailTask(char *a)
         return;
     }
     p = *(char **)(a + 16);
-    o = FUN_00189fe0(*(int *)(p + 220));
+    o = side_getMemberActor(*(int *)(p + 220));
     *(int *)(p + 624) &= ~0x3000;
     if (!(*(int *)(o + 624) & 0x3000)) {
         i = *(short *)(p + 1544);

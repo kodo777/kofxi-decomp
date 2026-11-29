@@ -52,7 +52,7 @@ typedef struct Buf18c {
 } Buf18c;
 
 extern void *mem_setBytes(void *p, int v, int n);
-extern Ob18c *FUN_00189fe0(unsigned int a);
+extern Ob18c *side_getMemberActor(unsigned int a);
 extern unsigned int FUN_0018de80(Ob18c *o);
 extern short actor_getAttackParam(int a, unsigned short b, int c);
 extern int FUN_0018c2d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
@@ -62,7 +62,7 @@ extern int FUN_00190d70(int a);
 extern int FUN_00190dd0(unsigned int a, int b);
 extern short maxS16(short a, short b);
 extern void side_addI44(int side, int n);
-extern void FUN_001761c0(int side, void *p);
+extern void side_pushDamageRecord(int side, void *p);
 
 /* FUN_0018c780 0x18C780, 1184 bytes */
 void FUN_0018c780(Ob18c *a, unsigned char kind)
@@ -83,7 +83,7 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
     s2 = 0;
     mem_setBytes(&buf, 0, 14);
     s4 = a->f518;
-    s3 = FUN_00189fe0(s4->fDC);
+    s3 = side_getMemberActor(s4->fDC);
     s0 = a->f36F;
     if (s4 != 0) {
         switch (kind) {
@@ -152,6 +152,6 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
         buf.c8 = s1;
         buf.ca = -(short) s6;
         buf.cc = -(short) s7;
-        FUN_001761c0((s4->fDC & 0xc) >> 2, &buf);
+        side_pushDamageRecord((s4->fDC & 0xc) >> 2, &buf);
     }
 }

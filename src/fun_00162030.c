@@ -2,8 +2,9 @@
 
 extern unsigned char *aft_getWork();
 
-/* FUN_00162030 0x162030, 64 bytes */
-int FUN_00162030(void)
+/* aft_requestStop 0x162030, 64 bytes */
+/* desc: Sets bit 1 in the afterimage work's flag byte, as used by the stop-afterimage command. */
+int aft_requestStop(void)
 {
     unsigned char *p = aft_getWork();
     if (p != 0) {

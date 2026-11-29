@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 
 /* FUN_00158fb0 0x158FB0, 128 bytes */
 int FUN_00158fb0(int a0, char *a1)
@@ -11,7 +11,7 @@ int FUN_00158fb0(int a0, char *a1)
         p[803] |= 0x10;
         p[813] |= 0x10;
         p[823] |= 0x10;
-        g_sideWork[FUN_00189e10((*(unsigned *)(p + 220) & 0xc) >> 2) & 0xff].i00 = 0;
+        g_sideWork[side_getOpponentIndex((*(unsigned *)(p + 220) & 0xc) >> 2) & 0xff].i00 = 0;
     }
     return 0;
 }

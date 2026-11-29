@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0018a9f0 0x18A9F0, 352 bytes */
-int FUN_0018a9f0(Actor *a0, int a1)
+/* side_getShiftTarget 0x18A9F0, 352 bytes */
+/* desc: Returns the member to shift to if the actor may change characters now, else 0xFF. */
+int side_getShiftTarget(Actor *a0, int a1)
 {
     int idx;
 

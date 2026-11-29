@@ -20,7 +20,7 @@
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
-#define FUN_00184da0 FUN_00184da0_shared_h
+#define side_ageH12Flags FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
 #define FUN_00189aa0 FUN_00189aa0_shared_h
 #define FUN_0018b7c0 FUN_0018b7c0_shared_h
@@ -51,7 +51,7 @@
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef com_updateMemberControl
-#undef FUN_00184da0
+#undef side_ageH12Flags
 #undef FUN_001860f0
 #undef FUN_00189aa0
 #undef FUN_0018b7c0
@@ -127,7 +127,7 @@ extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
 extern void actor_updateLinkedPairs(void), FUN_00161570(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
 extern void FUN_00161680(void), actor_updateStageHalfFlags(void), FUN_0017f2d0(void), actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void), FUN_001940f0(void), FUN_00183c40(void);
-extern void com_updateMemberControl(void), FUN_00184da0(void), FUN_001860f0(void), FUN_00141cf0(void);
+extern void com_updateMemberControl(void), side_ageH12Flags(void), FUN_001860f0(void), FUN_00141cf0(void);
 extern void FUN_0016a8b0(unsigned char, int);
 extern int  versus_clampedDiff(int a);
 extern void FUN_0012f7f0(void);
@@ -357,7 +357,7 @@ void FUN_0030da70(int arg)
         s = &g_sides[i];
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->p = i;
-        t = task_create(FUN_00184da0, s_403630, i + 6, 1, 0);
+        t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
         base = (i << 2) & 0xc;
         base = (i & 3) | base;
         *(unsigned char *)t->p = base | 0x100;

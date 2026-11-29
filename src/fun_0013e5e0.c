@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 
 /* com_getOpponentMoveId 0x13E5E0, 192 bytes */
 /* desc: Returns the opponent's current move id, with special cases and a height-range filter. */
@@ -10,7 +10,7 @@ int com_getOpponentMoveId(char *a)
     int r;
     int c;
 
-    o = FUN_0018a010(*(int *)(a + 220));
+    o = side_getPointActor(*(int *)(a + 220));
     if (o != 0) {
         if (*(unsigned int *)(a + 568) & 0x20) {
             c = *(unsigned char *)(a + 516);

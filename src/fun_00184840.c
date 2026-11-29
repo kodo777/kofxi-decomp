@@ -2,7 +2,7 @@
 
 extern void (*g_flagHandlersB[32])(void *, int); /* 0x3662C0 */
 extern int FUN_00184c40(void *, int);
-extern int *FUN_0018a010(int);
+extern int *side_getPointActor(int);
 
 /* FUN_00184840 0x184840, 880 bytes */
 void FUN_00184840(int *o)
@@ -55,7 +55,7 @@ void FUN_00184840(int *o)
                 mask |= bit;
                 e[0x81] |= 4;
             }
-            if ((f & 0x10) && (f & 0x20) && (FUN_0018a010(o[0xdc / 4])[0x494 / 4] & 1)) {
+            if ((f & 0x10) && (f & 0x20) && (side_getPointActor(o[0xdc / 4])[0x494 / 4] & 1)) {
                 mask |= bit;
                 e[0x81] |= 0x10;
             }
@@ -67,7 +67,7 @@ void FUN_00184840(int *o)
                 mask |= bit;
                 e[0x81] |= 0x40;
             }
-            if ((f & 0x80) && (*(unsigned char *)((char *)FUN_0018a010(o[0xdc / 4]) + 0x4f0) & 0x80)) {
+            if ((f & 0x80) && (*(unsigned char *)((char *)side_getPointActor(o[0xdc / 4]) + 0x4f0) & 0x80)) {
                 mask |= bit;
                 e[0x81] |= 0x80;
             }

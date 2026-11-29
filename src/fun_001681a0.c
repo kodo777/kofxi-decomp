@@ -14,8 +14,9 @@ typedef struct {
     E1681a0 e[1];
 } S1681a0;
 
-/* FUN_001681a0 0x1681A0, 64 bytes */
-void FUN_001681a0(S1681a0 *s, int idx)
+/* actor_clearSlot3B0 0x1681A0, 64 bytes */
+/* desc: Zeroes one indexed record in the actor's array at offset 0x3B0. */
+void actor_clearSlot3B0(S1681a0 *s, int idx)
 {
     E1681a0 *p = (E1681a0 *)((char *)s + 0x3B0) + idx;
     p->c0 = 0;

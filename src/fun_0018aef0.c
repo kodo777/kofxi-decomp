@@ -4,8 +4,9 @@ extern char g_9bbb60;
 extern short (*g_363fc0[])(void *);
 extern short (*g_363fa0[])(void *);
 
-/* FUN_0018aef0 0x18AEF0, 176 bytes */
-short FUN_0018aef0(void *p)
+/* actor_runStateChecks 0x18AEF0, 176 bytes */
+/* desc: Runs a table of state checks and returns the first animation id that is not -1. */
+short actor_runStateChecks(void *p)
 {
     int i;
     int n;

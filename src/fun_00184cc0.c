@@ -7,7 +7,7 @@ extern void com_update(int o);
 void com_updateMemberControl(char *a0)
 {
     short *q = *(short **)(a0 + 16);
-    unsigned char *p = (unsigned char *)FUN_00189ef0(*q);
+    unsigned char *p = (unsigned char *)side_getSlot1Actor(*q);
     char *o;
     if (p == 0) return;
     o = (char *)FUN_0018a040(*q);

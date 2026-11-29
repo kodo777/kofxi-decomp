@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
 /* com_isTargetInHeightRange 0x13DD00, 304 bytes */
@@ -14,7 +14,7 @@ int com_isTargetInHeightRange(char *o)
   int a2;
   int a1;
   int v;
-  t = FUN_0018a010(*((int *) (o + 0xdc)));
+  t = side_getPointActor(*((int *) (o + 0xdc)));
   if (t == 0)
   {
     return 0;

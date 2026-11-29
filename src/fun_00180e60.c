@@ -1,9 +1,9 @@
 #include "symbols.h"
 
 extern void FUN_001899a0(void *p);
-extern void FUN_0017ea30(void *p);
-extern short FUN_0017fed0(void *a, int b, unsigned char c, unsigned short *out);
-extern short FUN_0017fe30(void *a, int b, int c, unsigned short *out);
+extern void actor_resetMoveState(void *p);
+extern short actor_applyHitEntry(void *a, int b, unsigned char c, unsigned short *out);
+extern short actor_applyAttackEntry(void *a, int b, int c, unsigned short *out);
 extern void FUN_00180120(void *p);
 extern void FUN_00180e00(void *p, int f);
 extern void FUN_00180c40(void *p, int a, int b);
@@ -12,11 +12,12 @@ extern void FUN_0017f860(void *p, int a);
 extern void FUN_001a0e50(void *p, int a);
 extern void FUN_0012fe90(unsigned a, int b);
 extern void FUN_00185fc0(void);
-extern void FUN_00180070(void *p);
+extern void actor_resetContactState(void *p);
 extern void FUN_001800d0(void *p);
 
-/* FUN_00180e60 0x180E60, 640 bytes */
-short FUN_00180e60(char *p)
+/* actor_checkContactType2 0x180E60, 640 bytes */
+/* desc: Handles contact requests of type 2 and returns the animation to start, or -1. */
+short actor_checkContactType2(char *p)
 {
     unsigned short sp = 0;
     if (*(unsigned char *)(p + 0x36c) == 2) {
@@ -26,7 +27,7 @@ short FUN_00180e60(char *p)
         *(unsigned int *)(p + 0x498) &= ~0xc00;
         FUN_001899a0(p);
         c = *(unsigned char *)(p + 0xf7);
-        FUN_0017ea30(p);
+        actor_resetMoveState(p);
         *(unsigned short *)(p + 0xf2) = 0xffff;
         *(unsigned int *)(p + 0x270) &= 0xffedb7ff;
         *(char **)(p + 0x518) = o;
@@ -34,7 +35,7 @@ short FUN_00180e60(char *p)
         if (*(unsigned short *)(p + 0x3a4) & 0x200) {
             *(unsigned short *)(p + 0x3a4) |= 0x100;
         }
-        r = FUN_0017fed0(*(void **)(p + 0x51c), 1, *(unsigned char *)(p + 0x36d), &sp);
+        r = actor_applyHitEntry(*(void **)(p + 0x51c), 1, *(unsigned char *)(p + 0x36d), &sp);
         if (!(sp & 0x200)) {
             if (*(unsigned char *)(p + 0x36e) & 0x40)
                 *(unsigned char *)(p + 0x8c) &= 0xfd;
@@ -69,12 +70,12 @@ short FUN_00180e60(char *p)
             return -1;
         }
         FUN_00185fc0();
-        FUN_00180070(p);
+        actor_resetContactState(p);
         *(char **)(p + 0x518) = o;
         *(char **)(p + 0x51c) = o;
         FUN_0012fe90(*(unsigned int *)(p + 0xdc), 0);
         *(unsigned char *)(p + 0x28a) = 0;
-        r = FUN_0017fe30(p, 1, *(unsigned char *)(p + 0x368), &sp);
+        r = actor_applyAttackEntry(p, 1, *(unsigned char *)(p + 0x368), &sp);
         if (r != -1) {
             FUN_001800d0(p);
             FUN_00168240(p, (unsigned short)r);

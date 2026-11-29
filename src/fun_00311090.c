@@ -42,7 +42,7 @@ void scene_GamePlayStartBgm(int arg)
       }
 
     }
-    t = FUN_0018a130(s);
+    t = side_getCharaId(s);
     switch (t)
     {
       case 0x12:

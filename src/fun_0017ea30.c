@@ -1,33 +1,34 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern void FUN_00180070(void *p);
-extern int FUN_00162030(int);
-extern void FUN_001681a0(void *p, int idx);
-extern unsigned short FUN_0018ade0(int a);
+extern void actor_resetContactState(void *p);
+extern int aft_requestStop(int);
+extern void actor_clearSlot3B0(void *p, int idx);
+extern unsigned short side_getH12(int a);
 extern void side_setH12(int a, unsigned short v);
 extern char g_9b4070[];
 extern unsigned char g_9b4078[];
 extern int g_9b407c[];
 
-/* FUN_0017ea30 0x17EA30, 544 bytes */
-void FUN_0017ea30(char *p)
+/* actor_resetMoveState 0x17EA30, 544 bytes */
+/* desc: Clears an actor's contact, afterimage, side flag and effect state before a new action. */
+void actor_resetMoveState(char *p)
 {
     int idx;
     unsigned short t;
     char *a;
     unsigned char *v;
 
-    FUN_00180070(p);
+    actor_resetContactState(p);
     *(unsigned char *)(p + 0x8c) &= 0x3f;
-    FUN_00162030(*(int *)(p + 0xdc));
-    FUN_001732c0((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 16);
+    aft_requestStop(*(int *)(p + 0xdc));
+    pad_clearSlotFlags((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 16);
     FUN_0031f460((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 0);
     if (!(*(unsigned *)(p + 0x494) & 1)) {
-        FUN_001681a0(p, 0);
-        FUN_001681a0(p, 1);
+        actor_clearSlot3B0(p, 0);
+        actor_clearSlot3B0(p, 1);
     }
-    t = FUN_0018ade0(*(int *)(p + 0xdc));
+    t = side_getH12(*(int *)(p + 0xdc));
     t = t | 0x10;
     side_setH12(*(int *)(p + 0xdc), t & 0xdfdf);
     idx = (*(unsigned *)(p + 0xdc) & 0xc) >> 2;
@@ -36,9 +37,9 @@ void FUN_0017ea30(char *p)
         *a = 0;
         g_9b4078[((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x24] = 0;
         *(int *)((char *)g_9b407c + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x24) = 0;
-        FUN_0015c870(0x34, FUN_00189f20(*(unsigned *)(p + 0xdc)), 0, 0);
+        FUN_0015c870(0x34, side_getMemberTask(*(unsigned *)(p + 0xdc)), 0, 0);
     }
-    v = (unsigned char *)FUN_00189ef0((*(unsigned *)(p + 0xdc) & 0xc) >> 2);
+    v = (unsigned char *)side_getSlot1Actor((*(unsigned *)(p + 0xdc) & 0xc) >> 2);
     if (v != 0) {
         v[0x16] &= 0xfc;
     }

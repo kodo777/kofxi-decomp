@@ -15,8 +15,8 @@ extern unsigned char g_9b4174;
 extern signed char g_9bd9f8;
 extern unsigned char g_9bdb10;
 extern int FUN_00323b40(int a, int b);
-extern int FUN_00189e10(int);
-extern unsigned short FUN_00171b30(int a, int b);
+extern int side_getOpponentIndex(int);
+extern unsigned short pad_getSlotInput(int a, int b);
 
 /* scene_WinQuoteDirectorLoop 0x15E0A0, 1200 bytes */
 /* desc: phase machine on g_9b4130 used with the win quote scenes; sets g_9b4138 when finished */
@@ -105,7 +105,7 @@ void scene_WinQuoteDirectorLoop(void)
         if (g_9b4150 == 1) {
             if (g_9bd9f8 != 7) {
                 if (g_9b4171 == 0) {
-                    FUN_001a0c70(FUN_00189e10(g_9b4154));
+                    FUN_001a0c70(side_getOpponentIndex(g_9b4154));
                 }
             } else {
                 side_setReady();
@@ -117,13 +117,13 @@ void scene_WinQuoteDirectorLoop(void)
         if (g_9b4140 < 0) {
             r = 0;
             if (g_9bdb10 & 1) {
-                r = FUN_00171b30(0, 2);
+                r = pad_getSlotInput(0, 2);
             } else if (g_9bdb10 & 2) {
-                r = FUN_00171b30(1, 2);
+                r = pad_getSlotInput(1, 2);
             } else if (g_9bdb10 & 4) {
-                r = FUN_00171b30(2, 2);
+                r = pad_getSlotInput(2, 2);
             } else if (g_9bdb10 & 8) {
-                r = FUN_00171b30(3, 2);
+                r = pad_getSlotInput(3, 2);
             }
             if (r & 0x1f00) {
                 g_9b4130 = 10;
@@ -133,7 +133,7 @@ void scene_WinQuoteDirectorLoop(void)
         }
         break;
     case 10:
-        FUN_0014e340();
+        snd_startFade0();
         director_createCtrlTask(7, 1, 0);
         g_9b4130 = g_9b4130 + 1;
     case 11:

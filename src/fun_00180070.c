@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00180070 0x180070, 96 bytes */
-void FUN_00180070(Actor *p)
+/* actor_resetContactState 0x180070, 96 bytes */
+/* desc: Clears the actor's contact result fields and related temporary flags. */
+void actor_resetContactState(Actor *p)
 {
     p->i530 = 0;
     p->i538 &= 0xF0000;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_00189fe0(int p);
+extern char *side_getMemberActor(int p);
 extern int FUN_00143850(char *p, unsigned short v);
 
 /* bullet_cmdJumpIfOwnerBits484 0x149860, 112 bytes */
@@ -9,7 +9,7 @@ int bullet_cmdJumpIfOwnerBits484(unsigned short *a, char *b)
 {
     unsigned short x = a[0];
     unsigned short m = a[1];
-    char *o = FUN_00189fe0(*(int *)(b + 220));
+    char *o = side_getMemberActor(*(int *)(b + 220));
     if (*(unsigned short *)(o + 1156) & m) {
         FUN_00143850(b, x);
     }

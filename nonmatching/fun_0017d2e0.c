@@ -8,7 +8,7 @@
  * 93.8%, 't = a&0xf; t &= 0xf' 86.2%, '|= (u8)a & 0xf' 91.8%. CW CSEs a&0xf every way tried. */
 #include "symbols.h"
 
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern unsigned short g_9bb6b0[];
 extern short g_9bb6b8[];
 extern short g_9bb6c0[];
@@ -22,8 +22,8 @@ static inline unsigned short pad_dir(unsigned short x)
 
 static inline void pad_update(unsigned char i)
 {
-    unsigned short a = FUN_00171b30(i, 1);
-    unsigned short b = FUN_00171b30(i, 2);
+    unsigned short a = pad_getSlotInput(i, 1);
+    unsigned short b = pad_getSlotInput(i, 2);
     unsigned short t;
     g_9bb6b0[i] = 0;
     if (g_9bb6c0[i] > 0)

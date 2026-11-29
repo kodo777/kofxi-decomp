@@ -9,7 +9,7 @@ void FUN_00186570(char *obj)
     char *p;
     unsigned char notDone = 1;
     short r;
-    p = *(char **)((char *)FUN_00189f20(*(int *)(*(int *)(obj + 16) + 220)) + 16);
+    p = *(char **)((char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220)) + 16);
     FUN_00186e70(p);
     r = FUN_00181ac0(p);
     if (r != -1) {

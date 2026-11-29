@@ -37,7 +37,7 @@ typedef struct XEnt {
 } XEnt;
 typedef struct XRec { XEnt *a; XEnt *s2; XEnt *s1; int p0c, p10; unsigned short flags; char pad16[2]; } XRec;
 typedef struct XBlk { char pad[0x78]; struct { int pad[4]; int i10; } *p[3]; char pad84[0x248 - 0x84]; } XBlk;
-extern void FUN_00180070(XEnt *);
+extern void actor_resetContactState(XEnt *);
 extern int FUN_001601b0(void *);
 extern void FUN_00181a20(int);
 
@@ -92,7 +92,7 @@ void actor_updateLinkedPairs(void)
                     if (s2->hec == 0x142)
                         s2->h534 &= ~0xc;
                     FUN_0017e850();
-                    FUN_00180070(s2);
+                    actor_resetContactState(s2);
                 } else {
                     s2->x3c = s1->x0;
                     s2->y3e = s1->y2;
@@ -112,7 +112,7 @@ void actor_updateLinkedPairs(void)
                     if (s2->hec == 0x142)
                         s2->h534 &= ~0xc;
                     FUN_0017e850();
-                    FUN_00180070(s2);
+                    actor_resetContactState(s2);
                 } else {
                     s1->x3c = s2->x0;
                     s1->y3e = s2->y2;

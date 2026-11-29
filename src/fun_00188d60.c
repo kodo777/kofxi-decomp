@@ -1,6 +1,6 @@
 #include "symbols.h"
 #include "challenge.h"
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00188f40(char *p, short idx);
 extern int FUN_0018b570(char *p);
 
@@ -13,7 +13,7 @@ int FUN_00188d60(char *p)
     unsigned short c = 0;
 
     if (!(*(volatile unsigned int *)(p + 0x49c) & 0x8000100)) {
-        c = FUN_00171b30(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
+        c = pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
     }
     if (*(volatile unsigned int *)(p + 0x49c) & 0x8000100) return -1;
     if (*(unsigned int *)(p + 0x494) & 1) return -1;

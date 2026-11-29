@@ -1,8 +1,8 @@
 /* NON-MATCHING best attempt: best 95.0%: pragma opt_propagation off (optsweep hint) fixes length (92.7->95.0%, 532 bytes both); left: q(p+0x314) and later a share s1 while target puts them in s2 and o1 in s1 (o1/q swap), and in all three actor_getAnimScript/actor_getAnimFrameAttr calls target loads lw a0,0xdc(s4) before lhu a1/lbu a2, ours after (t0/a4 is just naming). Tried: decl order a,b,o2,o1,q (no change 95.0%), q assigned after o1 call (90.5%). Untried: cache p->dc in a local, inline helper for the 3-arg call prefix, permuter (reg-only near miss) */
 #include "symbols.h"
 
-extern char *FUN_00189fe0(int a);
-extern char *FUN_0018a010(int a);
+extern char *side_getMemberActor(int a);
+extern char *side_getPointActor(int a);
 extern void actor_getAnimScript(int a, int b, int c);
 extern void FUN_00141b90(void *);
 extern unsigned char actor_getAnimFrameAttr(int f, int id, int idx, int off, int t);
@@ -22,8 +22,8 @@ void FUN_0016b220(char *p)
     Q *q = (Q *)(p + 0x314);
     char *o2;
     int a, b;
-    o1 = FUN_00189fe0(*(int *)(p + 0xdc));
-    o2 = FUN_0018a010(*(int *)(p + 0xdc));
+    o1 = side_getMemberActor(*(int *)(p + 0xdc));
+    o2 = side_getPointActor(*(int *)(p + 0xdc));
     actor_getAnimScript(*(int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
     q->b |= 0x3f;
     *(unsigned int *)(p + 0x270) &= 0x600;

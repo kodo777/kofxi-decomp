@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int a);
+extern char *side_getPointActor(int a);
 extern unsigned *actor_getAnimScript(int a, unsigned short b, unsigned char c);
 extern short actor_getAttackParam(unsigned short a, unsigned short b, unsigned char c);
 extern SceneFn g_3631a0[];
@@ -11,7 +11,7 @@ extern void (*g_3631c0[])(char *);
 void actor_startPartnerAnim(char *p)
 {
     unsigned char a = 0, b = 0;
-    char *o = (char *)FUN_00189f20(*(int *)(p + 0xdc));
+    char *o = (char *)side_getMemberTask(*(int *)(p + 0xdc));
     unsigned id;
     char *s;
     char *t;
@@ -23,7 +23,7 @@ void actor_startPartnerAnim(char *p)
     unsigned char c;
     s = *(char **)(o + 0x10);
     q = (unsigned char *)p + 0x314;
-    t = FUN_0018a010(*(int *)(p + 0xdc));
+    t = side_getPointActor(*(int *)(p + 0xdc));
     id = *(unsigned short *)(s + 0xf0);
     if ((int)(id & 0xffff) >= 0x120) {
         if (*(short *)(p + 0x50c) == 0xffff)

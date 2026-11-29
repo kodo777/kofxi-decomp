@@ -13,7 +13,7 @@ extern TblEnt3ec g_3dc1c0[];
 extern short g_4121f0[];
 extern char g_411d20[];
 extern char g_411df0[];
-extern int FUN_00189fe0(int a);
+extern int side_getMemberActor(int a);
 extern unsigned char FUN_0012e830(unsigned short a, unsigned char b);
 extern float math_fabsf(float x);
 
@@ -51,7 +51,7 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
         }
     }
     if (kind == 30) {
-        char *o = (char *)FUN_00189fe0(S32(220));
+        char *o = (char *)side_getMemberActor(S32(220));
         U8(665) = *(unsigned char *)(o + 665);
         s3 = (TblEnt3ec *)((char *)g_3dc1c0 + *(unsigned short *)(o + 658) * 12);
     } else {
@@ -61,7 +61,7 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
         s2 = U16(1506) & 0x3f;
         v = TBL(s2);
     } else if (S32(220) & 0x1e08000) {
-        char *o = (char *)FUN_00189fe0(S32(220));
+        char *o = (char *)side_getMemberActor(S32(220));
         s2 = *(int *)(o + 220);
         v = *(unsigned short *)(o + 234);
     } else {

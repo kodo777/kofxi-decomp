@@ -7,8 +7,9 @@ typedef struct Slot171b30 {
 
 extern Slot171b30 D_9B48C0[];
 
-/* FUN_00171b30 0x171B30, 176 bytes */
-unsigned short FUN_00171b30(int i, unsigned int k)
+/* pad_getSlotInput 0x171B30, 176 bytes */
+/* desc: Returns the input word of the requested kind from a player's input slot. */
+unsigned short pad_getSlotInput(int i, unsigned int k)
 {
     Slot171b30 *p;
     FUN_001717c0();

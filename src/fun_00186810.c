@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void *FUN_00189fe0(int a);
+extern void *side_getMemberActor(int a);
 extern int FUN_001601a0(void *p);
 extern int actor_pickPartnerAnim(void *p);
 extern void actor_startPartnerAnim(void *p);
@@ -13,7 +13,7 @@ void FUN_00186810(void *arg0)
     short r;
     unsigned short st;
 
-    s0 = (char *)FUN_00189fe0(*(int *)(*(char **)((char *)arg0 + 0x10) + 0xdc));
+    s0 = (char *)side_getMemberActor(*(int *)(*(char **)((char *)arg0 + 0x10) + 0xdc));
     FUN_00186e70(s0);
     st = *(unsigned short *)(s0 + 0xec);
     if (st == 0x54) {

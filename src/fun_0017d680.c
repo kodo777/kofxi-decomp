@@ -10,7 +10,7 @@ typedef struct Obj17d {
 } Obj17d;
 extern void actor_clearShake(char *p);
 
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern unsigned short g_9bb6b0[];
 extern short g_9bb6b8[];
 extern short g_9bb6c0[];

@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 extern void side_directorRequestNextPhase(int a);
-extern void FUN_0018a010(int a);
+extern void side_getPointActor(int a);
 extern int FUN_0018e400(int a, int b, int c);
 extern void FUN_0012fe90(int a, int b);
 extern short g_9bda30;
@@ -38,7 +38,7 @@ void side_directorResultPose(int a)
         } else {
             if (*(unsigned short *)(u + 0xec) == 0 || g_9bda30 < 0) {
                 unsigned char c;
-                FUN_0018a010(*(int *)(u + 0xdc));
+                side_getPointActor(*(int *)(u + 0xdc));
                 c = g_sides[id].b06 != 0;
                 if (c) {
                     u[0x586] = 2;

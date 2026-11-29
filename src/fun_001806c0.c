@@ -15,13 +15,13 @@ typedef struct KObj {
     KEnt ent;
 } KObj;
 
-extern KObj *FUN_0018a010(KObj *p);
+extern KObj *side_getPointActor(KObj *p);
 
 /* FUN_001806c0 0x1806C0, 128 bytes */
 void FUN_001806c0(KObj *s)
 {
     KEnt *e = &s->ent;
-    KObj *r = FUN_0018a010(s->link);
+    KObj *r = side_getPointActor(s->link);
     e->a = 1;
     e->b = 0x35;
     e->d = 0;

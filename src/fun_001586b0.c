@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 extern void FUN_0014e3f0(int, int);
-extern int FUN_0018a010(int);
-extern int FUN_00189fe0(int);
+extern int side_getPointActor(int);
+extern int side_getMemberActor(int);
 extern void FUN_00164b80(void *);
 
 typedef struct E1586b0 { int v; int pad[8]; } E1586b0;
@@ -15,7 +15,7 @@ void fx_issueCodeTask(char *a0)
 {
     unsigned char *s1;
     char *s0 = *(char **)(a0 + 16);
-    s1 = (unsigned char *)FUN_0018a010(*(int *)(s0 + 0xdc));
+    s1 = (unsigned char *)side_getPointActor(*(int *)(s0 + 0xdc));
 
     if (s1[0x4f0] & 0x80) {
         FUN_0014e3f0(g_9b4088[(*(unsigned *)(s0 + 0xdc) & 0xc) >> 2].v, (int)s1);
@@ -32,7 +32,7 @@ void fx_issueCodeTask(char *a0)
     } else if (*(int *)(s0 + 0x5a0) == -1) {
         FUN_0014e3f0(g_9b4084[(*(unsigned *)(s0 + 0xdc) & 0xc) >> 2].v, (int)s1);
     } else {
-        FUN_0014e3f0(*(int *)(s0 + 0x5a0), FUN_00189fe0(*(int *)(s0 + 0xdc)));
+        FUN_0014e3f0(*(int *)(s0 + 0x5a0), side_getMemberActor(*(int *)(s0 + 0xdc)));
     }
     FUN_00164b80(a0);
 }

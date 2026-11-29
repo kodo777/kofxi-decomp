@@ -3,7 +3,7 @@
 #include "practice.h"
 
 extern short FUN_0019f780(short a, signed char b);
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 
 typedef struct DmgEnt { unsigned char pad[8]; short v; short max; unsigned char pad2[0x20 - 0xC]; } DmgEnt;
 typedef struct DmgSide { unsigned char pad0[0x14C]; DmgEnt ent[3]; unsigned char pad2[0x248 - 0x1AC]; } DmgSide;
@@ -58,7 +58,7 @@ void FUN_001870e0(DmgObj *o)
                 o->f4f0 |= 0x80;
                 o->da += 112;
                 if ((g_9bdb10 & 3) != 3) {
-                    FUN_001a0dc0(FUN_00189e10(side) & 0xff);
+                    FUN_001a0dc0(side_getOpponentIndex(side) & 0xff);
                     FUN_001a0e00(side, mem);
                 }
             }

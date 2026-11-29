@@ -189,7 +189,7 @@ void scene_OrderSelectDirectorTask(void)
             g_4158b0++;
         break;
     case 8:
-        FUN_0014e340();
+        snd_startFade0();
         director_createCtrlTask(62, 1, 0);
         g_4158b0++;
     case 9:

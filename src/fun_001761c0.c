@@ -13,8 +13,9 @@ typedef struct {
 
 extern Grp g_unk9B9E60[];
 
-/* FUN_001761c0 0x1761C0, 304 bytes */
-void FUN_001761c0(int idx, Rec *s)
+/* side_pushDamageRecord 0x1761C0, 304 bytes */
+/* desc: Appends a hit record to a side's 16-entry history and updates its running sum and maximum count. */
+void side_pushDamageRecord(int idx, Rec *s)
 {
   Grp *g = &g_unk9B9E60[idx];
   int i;

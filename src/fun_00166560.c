@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int FUN_00164c60();
-extern int FUN_0018ade0();
+extern int side_getH12();
 
 /* FUN_00166560 0x166560, 272 bytes */
 int FUN_00166560(char *arg0, int arg1)
@@ -16,7 +16,7 @@ int FUN_00166560(char *arg0, int arg1)
     if (*(short *)(arg0 + 0x4fe) != 0) {
         r |= 1;
     }
-    v = FUN_0018ade0(*(int *)(arg0 + 0xdc)) & 0xffff;
+    v = side_getH12(*(int *)(arg0 + 0xdc)) & 0xffff;
     if ((v & 0x20) && !(v & 4)) {
         r |= 1;
     }

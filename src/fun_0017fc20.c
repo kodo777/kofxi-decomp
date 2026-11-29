@@ -14,7 +14,7 @@ void FUN_0017fc20(char *a0)
     short r;
     unsigned char b;
 
-    s0 = (char *)((int *)FUN_00189f20(*(unsigned int *)(*(char **)(a0 + 0x10) + 0xdc)))[4];
+    s0 = (char *)((int *)side_getMemberTask(*(unsigned int *)(*(char **)(a0 + 0x10) + 0xdc)))[4];
     if (*(unsigned short *)(s0 + 0xf2) == 0xffff) {
         return;
     }

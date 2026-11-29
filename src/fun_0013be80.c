@@ -14,7 +14,7 @@ typedef struct TA {
     unsigned int f498;
 } TA;
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern int com_checkAttackThreat(int a, void *obj, int v, int *out);
 extern int FUN_00183570(void *obj, int side);
 extern int com_rollProjectileReaction(void *obj);
@@ -40,7 +40,7 @@ int com_checkReactions(TA *a)
     int out;
     Side *sp;
 
-    t = (TA *)FUN_0018a010(a->id);
+    t = (TA *)side_getPointActor(a->id);
     if (t == 0) {
         return 1;
     }

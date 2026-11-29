@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 extern short FUN_0018a210(int p);
 
 /* com_checkHealthCond 0x13EF70, 432 bytes */
@@ -11,7 +11,7 @@ int com_checkHealthCond(int kind, char *b)
     int x;
     int y;
 
-    o = FUN_0018a010(*(int *)(b + 220));
+    o = side_getPointActor(*(int *)(b + 220));
     if (o == 0) {
         return 0;
     }

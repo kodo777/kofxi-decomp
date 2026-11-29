@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern int FUN_00183570(int *p, int a);
 
 /* FUN_001410d0 0x1410D0, 352 bytes */
 int FUN_001410d0(int a0, int a1, int *a2)
 {
     int m = a1 % 5;
-    int *o = (int *)FUN_0018a010(a2[55]);
+    int *o = (int *)side_getPointActor(a2[55]);
     unsigned a;
 
     if (o == 0) {

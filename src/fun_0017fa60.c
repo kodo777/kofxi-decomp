@@ -6,7 +6,7 @@ extern void FUN_00185fb0(char *p);
 /* FUN_0017fa60 0x17FA60, 320 bytes */
 void FUN_0017fa60(char *obj)
 {
-    char *p = (char *)FUN_00189f20(*(int *)(*(int *)(obj + 16) + 220))[4];
+    char *p = (char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220))[4];
     short r;
     if (p[1406] > 0) {
         p[1406]--;
@@ -33,7 +33,7 @@ void FUN_0017fa60(char *obj)
             *(char *)(p + 246) = *(unsigned char *)(p + 1407);
         }
     }
-    r = FUN_0018aef0(p);
+    r = actor_runStateChecks(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);

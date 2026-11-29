@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getExtraTaskByIndex(unsigned a, unsigned char b);
-extern char *FUN_0018a010(int a);
+extern char *side_getPointActor(int a);
 extern unsigned *actor_getAnimScript(int a, unsigned short b, unsigned char c);
 extern short actor_getAttackParam(unsigned short a, unsigned short b, unsigned char c);
 extern SceneFn g_3631a0[];
@@ -22,7 +22,7 @@ void actor_startExtraAnim(Actor *p)
     unsigned char fl;
     unsigned char c;
     s = *(char **)(o + 0x10);
-    t = FUN_0018a010(p->id);
+    t = side_getPointActor(p->id);
     id = *(unsigned short *)(s + 0xf0);
     q = (unsigned char *)((char *)p) + 0x314;
     r = actor_getAnimScript(p->id, *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7));

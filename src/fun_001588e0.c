@@ -32,7 +32,7 @@ typedef struct E1588e0 { int v; int pad[8]; } E1588e0;
 extern E1588e0 g_9b4088[];
 extern char g_35e960[];
 
-extern int FUN_0018a010(int);
+extern int side_getPointActor(int);
 extern int FUN_001563d0(Obj *, short *, short *);
 extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
 extern void FUN_0015ef60(unsigned short, int *);
@@ -54,7 +54,7 @@ Par *FUN_001588e0(int k, Par *par, short *p)
     short y;
 
     s2 = par->obj;
-    FUN_0018a010(s2->st);
+    side_getPointActor(s2->st);
     s8 = p[0];
     x = s8;
     y = a0v = p[4];

@@ -7,9 +7,9 @@
 #undef FUN_0018a0e0
 extern unsigned short *FUN_0018de30(int a, int b);
 extern int FUN_00171ab0(int a);
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern unsigned char FUN_0018a0e0(int a);
-extern char *FUN_0018a010(int a);
+extern char *side_getPointActor(int a);
 
 #pragma push
 #pragma opt_dead_code off
@@ -25,7 +25,7 @@ unsigned char FUN_0018e400(int a, int b, int c)
     int i;
     unsigned char ok;
 
-    mask = FUN_00171b30(FUN_00171ab0(b), 1) & 0xf00;
+    mask = pad_getSlotInput(FUN_00171ab0(b), 1) & 0xf00;
     switch (a & 0xff) {
     case 0:
         p = FUN_0018de30(c & 0xff,7);
@@ -56,7 +56,7 @@ unsigned char FUN_0018e400(int a, int b, int c)
                     if ((w & 0x3f) == FUN_0018a0e0(b)) ok = 1;
                     break;
                 case 2:
-                    if ((w & 0x3f) == *(unsigned short *)(FUN_0018a010(b) + 0xea)) ok = 1;
+                    if ((w & 0x3f) == *(unsigned short *)(side_getPointActor(b) + 0xea)) ok = 1;
                     break;
                 case 3: ok = 1; break;
                 }

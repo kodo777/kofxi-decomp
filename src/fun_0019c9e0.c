@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 
 /* fun_0019c9e0 0x19C9E0, 112 bytes */
 void FUN_0019c9e0(char *a, unsigned short b)
@@ -11,7 +11,7 @@ void FUN_0019c9e0(char *a, unsigned short b)
     *(short *)(p + 256) = 1607;
     *(short *)(p + 260) = 600;
     *(int *)(a + 1176) |= 0x8000000;
-    o = FUN_0018a010(*(int *)(a + 220));
+    o = side_getPointActor(*(int *)(a + 220));
     *(int *)(a + 224) = *(int *)(o + 220);
     *(short *)(a + 232) = 0;
 }

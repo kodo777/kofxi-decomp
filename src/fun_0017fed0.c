@@ -3,24 +3,25 @@ extern unsigned char FUN_0033aaa0(void *a, unsigned char b);
 #include "actor.h"
 #include "scene.h"
 
-extern char *FUN_0018a010(unsigned int id);
+extern char *side_getPointActor(unsigned int id);
 extern char *FUN_0018d800(unsigned short a, unsigned char b);
-extern unsigned short FUN_0018ae50(int a);
-extern unsigned short FUN_0018ade0(int a);
+extern unsigned short side_getH12ByActor(int a);
+extern unsigned short side_getH12(int a);
 extern void side_setH12(int a, unsigned short v);
 
-/* FUN_0017fed0 0x17FED0, 416 bytes */
-short FUN_0017fed0(Actor *a, unsigned char b, unsigned char c, unsigned short *out)
+/* actor_applyHitEntry 0x17FED0, 416 bytes */
+/* desc: Reads an entry from the other actor's character table, updates side flags and returns its animation id. */
+short actor_applyHitEntry(Actor *a, unsigned char b, unsigned char c, unsigned short *out)
 {
-    char *p = FUN_0018a010(a->id);
+    char *p = side_getPointActor(a->id);
     int k = (unsigned char)p[0x378];
     short *e = (short *)(FUN_0018d800(a->hea, b) + c * 6);
     unsigned short f;
     unsigned char t;
     f = *out = e[0];
-    FUN_0018aea0(a->id, FUN_0018ae50(a->id) | 0x10);
-    side_setH12(a->id, FUN_0018ade0(a->id) & 0xfffb);
-    FUN_0018aea0(a->id, FUN_0018ae50(a->id) & 0xffe7);
+    side_setH12ByActor(a->id, side_getH12ByActor(a->id) | 0x10);
+    side_setH12(a->id, side_getH12(a->id) & 0xfffb);
+    side_setH12ByActor(a->id, side_getH12ByActor(a->id) & 0xffe7);
     if (f & 0x100) {
         return -1;
     }

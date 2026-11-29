@@ -1,12 +1,12 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 
 /* com_updateSituationFlags 0x13E9A0, 432 bytes */
 /* desc: Collects situation bits for the computer player from its own and its partner object's state flags. */
 void com_updateSituationFlags(char *o)
 {
-    char *t = FUN_0018a010(*(int *)(o + 0xdc));
+    char *t = side_getPointActor(*(int *)(o + 0xdc));
     if (t != 0) {
         if (*(int *)(o + 0x494) & 0x80000) {
             *(int *)(o + 0x238) |= 1;

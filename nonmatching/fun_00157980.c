@@ -34,7 +34,7 @@ typedef struct R157980 { char pad[0x10]; S157980 *p; } R157980;
 extern R157980 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
 extern void FUN_0015ef60(unsigned short, void *);
-extern int FUN_0018a010(unsigned);
+extern int side_getPointActor(unsigned);
 extern char D_35E918[];
 
 typedef struct E9b4088 { int v; int pad[8]; } E9b4088;
@@ -55,13 +55,13 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
 
     if (obj) {
         s1 = obj->p;
-        FUN_0018a010(s1->dc);
+        side_getPointActor(s1->dc);
         s1->w5a0 = -1;
         if (s1->b59c & 1) {
             for (i = 0; i < s1->b5a8; i++)
                 FUN_0015c870(s1->ent[i].a, s1->ent[i].b, s1->ent[i].c, s1->ent[i].d);
         }
-        FUN_0015c870(0x105, FUN_00189f20(s1->dc), 0);
+        FUN_0015c870(0x105, side_getMemberTask(s1->dc), 0);
     }
     r = fx_createEffectTask(obj, 0, FUN_0015c600, 0, 0, 0);
     if (!r) goto end;

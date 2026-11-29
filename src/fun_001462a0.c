@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern short *FUN_0018a010(int obj);
+extern short *side_getPointActor(int obj);
 extern void bullet_updateHoming(int obj, int b);
 
 /* bullet_cmdUpdateHomingToActor 0x1462A0, 368 bytes */
 /* desc: Script command that sets the homing target to an actor position plus offset and steers toward it. */
 int bullet_cmdUpdateHomingToActor(int unused, int obj, int b)
 {
-  short *p = FUN_0018a010(*((int *) (obj + 220)));
+  short *p = side_getPointActor(*((int *) (obj + 220)));
   int f = *((unsigned char *) (((char *) p) + 140));
   short x = p[0];
   short y = p[1];

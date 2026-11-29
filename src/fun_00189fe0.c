@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_00189fe0 0x189FE0, 48 bytes */
-int FUN_00189fe0(int a)
+/* side_getMemberActor 0x189FE0, 48 bytes */
+/* desc: Returns the actor work of the member selected by an actor id, or 0. */
+int side_getMemberActor(int a)
 {
-    int *p = FUN_00189f20(a);
+    int *p = side_getMemberTask(a);
     if (p == 0) {
         return 0;
     }

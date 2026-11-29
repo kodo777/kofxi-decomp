@@ -10,8 +10,8 @@ extern void FUN_00322b60(void);
 extern int FUN_00323b40(int a, int b);
 extern void FUN_003236d0(void);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_0014e340(void);
-extern int FUN_00171b30(int a, int b);
+extern void snd_startFade0(void);
+extern int pad_getSlotInput(int a, int b);
 
 /* FUN_00171380 0x171380, 1040 bytes */
 void FUN_00171380(int **a)
@@ -55,13 +55,13 @@ void FUN_00171380(int **a)
         g_9b4828 = 17;
     case 17:
         if (g_9bdb10 & 1) {
-            pad = FUN_00171b30(0, 2);
+            pad = pad_getSlotInput(0, 2);
         } else if (g_9bdb10 & 2) {
-            pad = FUN_00171b30(1, 2);
+            pad = pad_getSlotInput(1, 2);
         } else if (g_9bdb10 & 4) {
-            pad = FUN_00171b30(2, 2);
+            pad = pad_getSlotInput(2, 2);
         } else if (g_9bdb10 & 8) {
-            pad = FUN_00171b30(3, 2);
+            pad = pad_getSlotInput(3, 2);
         }
         if (g_9b4858 < 0) {
             g_9b4858 = 60;
@@ -92,7 +92,7 @@ void FUN_00171380(int **a)
         break;
     case 32:
         FUN_0014e3f0(294, 0);
-        FUN_0014e340();
+        snd_startFade0();
         director_createCtrlTask(*p, 1, 0);
         g_9b4828 = 33;
         break;

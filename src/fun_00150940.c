@@ -6,8 +6,9 @@ extern char g_92f310[];
 extern signed char g_92f338;
 extern signed char g_9bd9f8;
 
-/* FUN_00150940 0x150940, 608 bytes */
-void FUN_00150940(void)
+/* stage_selectForFight 0x150940, 608 bytes */
+/* desc: Chooses g_stageId for the coming fight according to game mode, settings and random numbers. */
+void stage_selectForFight(void)
 {
     g_92efd0 = 0;
     if (g_gameMode == 13) {

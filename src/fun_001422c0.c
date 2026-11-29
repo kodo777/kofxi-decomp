@@ -29,7 +29,7 @@ int fx_createActorEffectTask(short a0, int a1, unsigned short a2, int a3, int t0
             r = (int *)fx_createEffectTask(v, 0x800000, FUN_00141cf0, a3, t0, t1);
         }
     } else {
-        v = (int)FUN_00189f20(fl);
+        v = (int)side_getMemberTask(fl);
         if (a1) {
             r = (int *)fx_createEffectTask(v, 0x2000, FUN_00141cf0, a3, t0, t1);
         } else {

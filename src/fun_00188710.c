@@ -4,7 +4,7 @@ extern short D_00363EC0[];
 extern short D_00363EC8[];
 extern short D_00363ED0[];
 extern short D_00363ED8[];
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_0016a000(void *p);
 extern int FUN_001601a0(void *p);
 
@@ -15,7 +15,7 @@ int FUN_00188710(char *p)
     int r = 0;
 
     if (!(*(unsigned int *)(p + 0x49c) & 0x08000100)) {
-        r = FUN_00171b30(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
+        r = pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
     }
     if (*(unsigned int *)(p + 0x494) & 1) {
         return -1;

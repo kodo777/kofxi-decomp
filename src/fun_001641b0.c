@@ -4,7 +4,7 @@ extern void FUN_00189cd0();
 extern int FUN_0012e8f0();
 extern void FUN_00173b30();
 extern void FUN_001601c0();
-extern unsigned char *FUN_00189fe0();
+extern unsigned char *side_getMemberActor();
 extern char g_3d0a18[];
 
 /* bullet_initWork 0x1641B0, 784 bytes */
@@ -69,7 +69,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         } else {
 c2:
             if (a & 0x1e08000) {
-                a = *(int *)(FUN_00189fe0() + 220);
+                a = *(int *)(side_getMemberActor() + 220);
             }
         }
         FUN_0012e8f0(s0 + 652, FUN_0012e8c0(a));

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern unsigned char s_3dc770[];
 
 /* com_setGuardTarget 0x13CD80, 160 bytes */
@@ -8,7 +8,7 @@ extern unsigned char s_3dc770[];
 void com_setGuardTarget(char *a0, char *a1)
 {
     if (a1 == 0) {
-        a1 = (char *)FUN_0018a010(*(int *)(a0 + 220));
+        a1 = (char *)side_getPointActor(*(int *)(a0 + 220));
         if (a1 == 0) return;
     }
     g_415cb0 = (int)a1;

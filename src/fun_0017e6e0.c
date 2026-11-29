@@ -5,7 +5,7 @@ extern void FUN_00185fb0(char *p);
 /* FUN_0017e6e0 0x17E6E0, 160 bytes */
 void FUN_0017e6e0(char *obj)
 {
-    char *p = (char *)FUN_00189f20(*(int *)(*(int *)(obj + 16) + 220));
+    char *p = (char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220));
     short r;
     p = *(char **)(p + 16);
     FUN_00186e70(p);

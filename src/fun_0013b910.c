@@ -14,7 +14,7 @@ typedef struct Obj13b910 {
     char pad9[0x48c - 0x25f]; unsigned f48C; unsigned f490; unsigned f494; unsigned f498;
 } Obj13b910;
 
-int FUN_0018a010(int);
+int side_getPointActor(int);
 void com_resetState(Obj13b910 *);
 int practice_updateDummy(Obj13b910 *);
 int FUN_003543f0(Obj13b910 *);
@@ -36,7 +36,7 @@ int com_update(Obj13b910 *o)
 {
     int a, s;
     if (o == 0) return 0;
-    if (!FUN_0018a010(o->fDC)) return 0;
+    if (!side_getPointActor(o->fDC)) return 0;
     if (o->f498 & 0x40) {
         if (o->f25E != o->fF7) {
             com_resetState(o);

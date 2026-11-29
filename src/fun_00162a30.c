@@ -18,7 +18,7 @@ typedef struct Par { char pad[16]; Obj *o; } Par;
 typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsigned char b0F; unsigned char b10; } Info;
 typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
 extern Info *FUN_001559f0(void);
-extern Sub *FUN_00189fe0(int a);
+extern Sub *side_getMemberActor(int a);
 extern void FUN_00173920(Obj *o);
 extern void FUN_00193de0(Obj *o);
 
@@ -33,7 +33,7 @@ void FUN_00162a30(Par *p)
         if (o->h266 == 0) {
             FUN_00155ca0(p);
         } else {
-            if (!(FUN_00189fe0(o->fDC)->f270 & 0x3000)) {
+            if (!(side_getMemberActor(o->fDC)->f270 & 0x3000)) {
                 o->h266 = o->h266 - 1;
                 o->f4 = o->f4 - 0.001f;
             }

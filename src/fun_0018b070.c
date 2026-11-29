@@ -3,8 +3,9 @@
 extern short (*g_364080[])(int);
 extern unsigned char g_9bbb60;
 
-/* FUN_0018b070 0x18B070, 128 bytes */
-int FUN_0018b070(int a)
+/* actor_runPartnerChecks 0x18B070, 128 bytes */
+/* desc: Runs a four-entry table of partner state checks and returns the first result that is not -1. */
+int actor_runPartnerChecks(int a)
 {
     int i;
     for (i = 0; i < 4; i++) {

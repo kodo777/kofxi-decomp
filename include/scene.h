@@ -79,7 +79,7 @@ typedef struct Side {
     int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by FUN_0015e5d0 when playStyle != 0 (confirmed int) */
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */
     unsigned char pad70[0x78 - 0x70];
-    int          *memberPtr[3];/* 0x078 one per member, returned by FUN_00189f20 (confirmed) */
+    int          *memberPtr[3];/* 0x078 one per member, returned by side_getMemberTask (confirmed) */
     unsigned char pad84[0x90 - 0x84];    /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
     int           w90[6];      /* 0x090 cleared with wa8[] by FUN_0030da70 (confirmed int) */
     int           wa8[6];      /* 0x0A8 two ints per member, [member*2 + k] read by side_getMemberExtraTask / side_getExtraTaskByIndex (confirmed int; length likely) */

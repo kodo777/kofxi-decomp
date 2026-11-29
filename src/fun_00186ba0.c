@@ -1,15 +1,16 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern char *FUN_00189fe0(int p);
+extern char *side_getMemberActor(int p);
 extern void FUN_001681e0(char *o);
 extern void actor_startPartnerAnim(char *o);
 extern void FUN_00185fb0(char *o);
 extern short FUN_00181ac0(char *o);
 extern void *charRes_get(int);
 
-/* FUN_00186ba0 0x186BA0, 416 bytes */
-void FUN_00186ba0(char *a)
+/* actor_memberEnterFromEdge 0x186BA0, 416 bytes */
+/* desc: Moves a side's point actor just outside the view if it is offscreen and starts its next animation. */
+void actor_memberEnterFromEdge(char *a)
 {
     char *o;
     unsigned char s;
@@ -17,7 +18,7 @@ void FUN_00186ba0(char *a)
     short x;
     short r;
     s = 1;
-    o = FUN_00189fe0(*(int *)(*(char **)(a + 16) + 220));
+    o = side_getMemberActor(*(int *)(*(char **)(a + 16) + 220));
     FUN_00186e70(o);
     *(unsigned short *)(o + 932) |= 0x20;
     FUN_001681e0(o);

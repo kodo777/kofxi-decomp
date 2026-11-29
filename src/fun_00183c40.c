@@ -22,11 +22,11 @@ typedef struct Act {
     char           pad4f5[0x534 - 0x4f5];
     unsigned short h534;
 } Act;
-extern unsigned char FUN_00171b30(int a, int b);
+extern unsigned char pad_getSlotInput(int a, int b);
 extern int FUN_001601a0(void *p);
 extern void FUN_0017f860(Act *a, int b);
 extern void actor_startPartnerAnim(Act *a);
-extern unsigned short FUN_0018ade0(int a);
+extern unsigned short side_getH12(int a);
 extern int FUN_001837b0(Act *a, int side);
 extern int FUN_00183740(Act *a, int side);
 
@@ -76,7 +76,7 @@ void FUN_00183c40(void)
                 q = s3->f268;
                 {
                     int v = FUN_00171ab0(s3->id);
-                    s1 = (s3->flags49c & 0x08000100) ? 0 : FUN_00171b30(v, 1);
+                    s1 = (s3->flags49c & 0x08000100) ? 0 : pad_getSlotInput(v, 1);
                 }
                 if (s1 == 6) {
                     s2 = 2;
@@ -212,7 +212,7 @@ void FUN_00183c40(void)
                         }
                     }
                 }
-                if (s3->hF0 != 0xffff && !(FUN_0018ade0(s3->id) & 0x2020)) {
+                if (s3->hF0 != 0xffff && !(side_getH12(s3->id) & 0x2020)) {
                     actor_startPartnerAnim(s3);
                     if (g_settings.opt0 == 0) {
                         s3->flags270 &= ~0x200;

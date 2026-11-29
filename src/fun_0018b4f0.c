@@ -1,11 +1,11 @@
 #include "symbols.h"
 
-extern short *FUN_0018a010(int);
+extern short *side_getPointActor(int);
 
 /* FUN_0018b4f0 0x18B4F0, 128 bytes */
 void FUN_0018b4f0(Actor *obj)
 {
-    short *p = FUN_0018a010(obj->id);
+    short *p = side_getPointActor(obj->id);
     short a, b;
     obj->flags498 &= ~1;
     b = *p;

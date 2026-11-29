@@ -11,7 +11,7 @@ extern W24 g_9bb864[];
 extern W24 g_9bb868[];
 extern W24 g_9bb86c[], g_9bb870[];
 extern H24 g_9bb874[];
-extern ObjDC *FUN_00189fe0(int);
+extern ObjDC *side_getMemberActor(int);
 extern int actor_isTaskRefStale(ObjDC *);
 
 /* FUN_0017f860 0x17F860, 512 bytes */
@@ -29,7 +29,7 @@ void FUN_0017f860(Owner *o, unsigned short flag)
         if (a) {
             int fl = a->flags;
             if (fl & 0x100000) {
-                a = FUN_00189fe0(fl);
+                a = side_getMemberActor(fl);
                 o->p518 = a;
             }
             if (actor_isTaskRefStale(a))

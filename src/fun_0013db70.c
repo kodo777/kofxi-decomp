@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
 
 /* com_getThreatRangeBand 0x13DB70, 256 bytes */
 /* desc: Returns which of five distance bands a target falls in, using the matchup's range table. */
 int com_getThreatRangeBand(char *a0, short *a1)
 {
-    char *p = FUN_0018a010(*(int *)(a0 + 220));
+    char *p = side_getPointActor(*(int *)(a0 + 220));
     char *q;
     int d, k, i;
     unsigned char *r;

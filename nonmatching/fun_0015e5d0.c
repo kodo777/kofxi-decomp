@@ -1,6 +1,6 @@
 /* NON-MATCHING best attempt: best 81.8%: (81.7->81.8) ord = (unsigned char *)((char *)&g_sides[0].b28 + side * 0x248) gives the target's &b28+s0 base with lbu 0/1/2 (both sides); pad4c->i4c after header update. Tried: inline (&g_sides[side].b28)[k] (76.0%, each index gets its own base), non-volatile g_9b4150..416c (77.2%, sum loses reloads, dsll32/dsra32). Remaining: scheduling of the first block (target computes s08 base a3 and member base t1 before the b0a sw; b05/s1 base after the m01 stores; s08 loads 0,0x40,0x20), the final volatile sum load order (ours 4160,4158,4164,415c; target 4164,4158,415c,4160, same add tree 415c+(4160+(4158+4164))), and target bnez+sw delay vs our bnezl at the i4c += n tail. Ours 1044 vs 1040 bytes. */
 #include "symbols.h"
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 extern volatile unsigned char g_9b4148;
 extern volatile int g_9b4150, g_9b4154, g_9b4158, g_9b415c, g_9b4160, g_9b4164, g_9b4168, g_9b416c;
 extern volatile unsigned char g_9b4170, g_9b4172, g_9b4173, g_9b4174, g_9b4175, g_9b4176, g_9b4177;
@@ -35,7 +35,7 @@ void FUN_0015e5d0(int side)
     }
     g_9b4154 = side;
     b = g_sides[side].b05 * 0x70;
-    o = FUN_00189e10(side) & 0xff;
+    o = side_getOpponentIndex(side) & 0xff;
     ord = (unsigned char *)((char *)&g_sides[0].b28 + o * 0x248);
     g_9b4176 = g_sides[o].member[ord[1]].m01;
     g_9b4175 = g_sides[o].member[ord[0]].m01;

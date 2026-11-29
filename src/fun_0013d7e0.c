@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 int FUN_0018a210(unsigned int a);
 
 /* fun_0013d7e0 0x13D7E0, 128 bytes */
@@ -10,7 +10,7 @@ int com_getHealthCompareRank(char *a)
     char *o;
     int v;
 
-    o = FUN_0018a010(*(int *)(a + 220));
+    o = side_getPointActor(*(int *)(a + 220));
     if (o == 0) {
         return 1;
     }

@@ -7,7 +7,7 @@ extern int bullet_isPastTopEdge(char *, int, unsigned short);
 extern int bullet_isPastBottomEdge(char *, int, unsigned short);
 extern int bullet_isPastBackEdge(char *, int, unsigned short);
 extern int bullet_isPastFrontEdge(char *, int, unsigned short);
-extern char *FUN_0018a010(int);
+extern char *side_getPointActor(int);
 
 #define W(o, off) (*(int *)((o) + (off)))
 #define H(o, off) (*(unsigned short *)((o) + (off)))
@@ -150,22 +150,22 @@ short FUN_00149df0(char *o)
     if (H(o, 0x46c) & 0x10) {
         n = H(o, 0x454);
         x = H(o, 0x456); y = H(o, 0x458);
-        if (bullet_isPastTopEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x1000) }
+        if (bullet_isPastTopEdge(side_getPointActor(W(o, 0xdc)), x, y)) { SETH(o, n, 0x1000) }
     }
     if (H(o, 0x46c) & 0x20) {
         n = H(o, 0x45a);
         x = H(o, 0x45c); y = H(o, 0x45e);
-        if (bullet_isPastBottomEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x2000) }
+        if (bullet_isPastBottomEdge(side_getPointActor(W(o, 0xdc)), x, y)) { SETH(o, n, 0x2000) }
     }
     if (H(o, 0x46c) & 0x40) {
         n = H(o, 0x460);
         x = H(o, 0x462); y = H(o, 0x464);
-        if (bullet_isPastBackEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x4000) }
+        if (bullet_isPastBackEdge(side_getPointActor(W(o, 0xdc)), x, y)) { SETH(o, n, 0x4000) }
     }
     if (H(o, 0x46c) & 0x80) {
         n = H(o, 0x466);
         x = H(o, 0x468); y = H(o, 0x46a);
-        if (bullet_isPastFrontEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x8000) }
+        if (bullet_isPastFrontEdge(side_getPointActor(W(o, 0xdc)), x, y)) { SETH(o, n, 0x8000) }
     }
     return -1;
 }

@@ -2,8 +2,9 @@
 
 extern unsigned char actor_getSide(void);
 
-/* FUN_0018aea0 0x18AEA0, 80 bytes */
-int FUN_0018aea0(int unused, unsigned short arg)
+/* side_setH12ByActor 0x18AEA0, 80 bytes */
+/* desc: Stores the h12 field of the side found through actor_getSide. */
+int side_setH12ByActor(int unused, unsigned short arg)
 {
     g_sides[actor_getSide()].h12 = arg;
     return 0;

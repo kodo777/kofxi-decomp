@@ -2,7 +2,7 @@
 #include "scene.h"
 
 typedef struct { char pad[0xdc]; unsigned int id; } AA;
-extern AA *FUN_0018a010(int);
+extern AA *side_getPointActor(int);
 extern int math_compareOp(int a, int b, int op);
 extern int FUN_00143850(void *p, unsigned short v);
 
@@ -27,7 +27,7 @@ int bullet_cmdJumpIfActorSideMemberValue(unsigned short *arg0, char *arg1)
   unsigned char *new_var2;
   unsigned short op;
   unsigned short kind;
-  i = (FUN_0018a010(*((int *) (arg1 + 0xdc)))->id & 0xc) >> 2;
+  i = (side_getPointActor(*((int *) (arg1 + 0xdc)))->id & 0xc) >> 2;
   kind = arg0[3];
   s0 = arg0[0];
   cv = arg0[1];

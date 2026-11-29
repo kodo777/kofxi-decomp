@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00189fb0 0x189FB0, 48 bytes */
-int FUN_00189fb0(int i)
+/* side_getPointTaskByIndex 0x189FB0, 48 bytes */
+/* desc: Returns the first current-member task pointer of the side with the given index. */
+int side_getPointTaskByIndex(int i)
 {
     return g_sides[i].w64[0];
 }

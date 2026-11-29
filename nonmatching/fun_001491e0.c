@@ -4,7 +4,7 @@
 #include "symbols.h"
 #undef obj_clearFlagHandlers
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern int FUN_00142270(int p);
 extern void obj_clearFlagHandlers(int p, unsigned int v);
 
@@ -28,7 +28,7 @@ int FUN_001491e0(Arg1491e0 *a, char *b)
             p = (int)b;
             break;
         case 1:
-            p = FUN_0018a010(*(int *)(b + 220));
+            p = side_getPointActor(*(int *)(b + 220));
             break;
         }
         if (*(int *)(b + 220) & 0x1e03c00) {

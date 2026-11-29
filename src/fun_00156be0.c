@@ -1,8 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00156be0 0x156BE0, 48 bytes */
-int FUN_00156be0(char *a, char *b)
+/* fx_opSetSideFlag12 0x156BE0, 48 bytes */
+/* desc: Script op that applies the h12 flag change named by its byte argument to the owner's side. */
+int fx_opSetSideFlag12(char *a, char *b)
 {
-    FUN_00156a90(*(int *)(b + 0xdc), *a);
+    side_setH12FlagByIndex(*(int *)(b + 0xdc), *a);
     return 2;
 }

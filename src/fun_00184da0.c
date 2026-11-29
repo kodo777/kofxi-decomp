@@ -2,14 +2,15 @@
 #include "scene.h"
 
 extern int side_setH12(unsigned int a, unsigned short v);
-extern unsigned short FUN_0018ade0(int a);
+extern unsigned short side_getH12(int a);
 
-void FUN_00184da0(int *arg0)
+/* desc: Moves the side's h12 flag bits to their follow-on bits or clears them, and resets flags0c. */
+void side_ageH12Flags(int *arg0)
 {
     unsigned short v;
     unsigned char *p = (unsigned char *)arg0[4];
     unsigned int m = (*p & 0xc) >> 2;
-    v = FUN_0018ade0(*p);
+    v = side_getH12(*p);
 
     if (v & 0x10) {
         v &= 0xffcb;

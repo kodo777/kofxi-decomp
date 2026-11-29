@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_0018a010(int);
+extern int side_getPointActor(int);
 extern void com_updateRangeZone(void *);
 extern void com_applyGuardInput(int, void *);
 
@@ -8,7 +8,7 @@ extern void com_applyGuardInput(int, void *);
 /* desc: When an opponent exists, updates the range zone and applies the guard input, used by the practice dummy. */
 void com_forceGuard(int *p)
 {
-    if (FUN_0018a010(p[55]) != 0) {
+    if (side_getPointActor(p[55]) != 0) {
         g_415cb8 = 0;
         g_415cb0 = 0;
         com_updateRangeZone(p);

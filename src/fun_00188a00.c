@@ -12,7 +12,7 @@ typedef struct HitObj {
 } HitObj;
 
 extern short D_00363EC0[], D_00363EC8[], D_00363ED0[], D_00363ED8[];
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00188ce0(void *p);
 extern void FUN_0016a000(void *p);
 
@@ -26,7 +26,7 @@ short FUN_00188a00(HitObj *o)
   if (!(o->f49c & 0x08000100))
   {
     h = FUN_00171ab0(o->id);
-    k = FUN_00171b30(h, 1);
+    k = pad_getSlotInput(h, 1);
   }
   if (o->f494 & 1)
   {
@@ -53,7 +53,7 @@ short FUN_00188a00(HitObj *o)
     {
       a = 1;
     }
-    if (FUN_00171b30(h, 4))
+    if (pad_getSlotInput(h, 4))
     {
       b = 1;
     }

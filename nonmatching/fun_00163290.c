@@ -4,21 +4,21 @@
 #define side_findFreeExtraSlot FUN_00163080_shared_h
 #define FUN_00163500 FUN_00163500_shared_h
 #define actor_partnerFollowTask FUN_00163940_shared_h
-#define FUN_00189ef0 FUN_00189ef0_shared_h
+#define side_getSlot1Actor FUN_00189ef0_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
 #undef side_countFreeExtraSlots
 #undef side_findFreeExtraSlot
 #undef FUN_00163500
 #undef actor_partnerFollowTask
-#undef FUN_00189ef0
+#undef side_getSlot1Actor
 #undef task_create
 
 typedef struct O163290 { char pad[0x10]; char *p; } O163290;
 extern O163290 *task_create();
 extern short side_countFreeExtraSlots(unsigned);
 extern int side_findFreeExtraSlot(unsigned);
-extern unsigned char *FUN_00189ef0(int);
+extern unsigned char *side_getSlot1Actor(int);
 extern void FUN_00163500(O163290 *, void *);
 extern void FUN_00155ca0(void *);
 extern void FUN_00141cf0();
@@ -43,7 +43,7 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
 
     if (side_countFreeExtraSlots(*(unsigned *)(pd + 0xdc)) == 0)
         return 0;
-    q = FUN_00189ef0((*(unsigned *)(pd + 0xdc) & 0xc) >> 2);
+    q = side_getSlot1Actor((*(unsigned *)(pd + 0xdc) & 0xc) >> 2);
     if (q != 0 && q[((*(unsigned *)(pd + 0xdc) & 0x30) >> 4) + 4] == 5)
         six = 1ULL;
     if (six != 0) {

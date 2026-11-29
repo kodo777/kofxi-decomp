@@ -189,7 +189,7 @@ void scene_CharaSelectDirectorLoop(void)
             g_415958 = 0x13;
         break;
     case 0x13:
-        FUN_0014e340();
+        snd_startFade0();
         director_createCtrlTask(5, 1, 0);
         g_415958 = 0x14;
         break;

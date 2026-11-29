@@ -7,7 +7,7 @@ extern int *FUN_00189f60(unsigned int a);
 extern void FUN_001806c0(void *a);
 extern short FUN_00180640(void *a, void *b);
 extern short FUN_001802a0(void *a, void *b);
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern void FUN_0015f070(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);
 
@@ -76,7 +76,7 @@ short FUN_00180740(char *a)
         return t;
     }
     if ((*(unsigned int *)(a + 0x494) & 0x180) == 0x180) {
-        if (FUN_00171b30(FUN_00171ab0(*(unsigned int *)(a + 0xdc)), 2) & 0xffff) {
+        if (pad_getSlotInput(FUN_00171ab0(*(unsigned int *)(a + 0xdc)), 2) & 0xffff) {
             FUN_0015f070(a + 0x268, 1);
             *(short *)(a + 0x582) -= 4;
         }
@@ -103,7 +103,7 @@ short FUN_00180740(char *a)
         }
         *(short *)(a + 0x50c) = t;
         *(unsigned char *)(a + 0x4f0) &= 0xdf;
-        FUN_0015c870(0x101, FUN_00189f20(*(unsigned int *)(a + 0xdc)), *(short *)(a + 0x37c), *(short *)(a + 0x37e), *(unsigned char *)(a + 0x381), 1);
+        FUN_0015c870(0x101, side_getMemberTask(*(unsigned int *)(a + 0xdc)), *(short *)(a + 0x37c), *(short *)(a + 0x37e), *(unsigned char *)(a + 0x381), 1);
         return t;
     }
     return -1;

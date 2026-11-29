@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern unsigned char FUN_0013d8c0(char *o, char *p);
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern int com_updateRangeZone(char *o);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
@@ -19,7 +19,7 @@ void com_selectScript(char *o)
     char *q;
     char *r;
 
-    if (FUN_0018a010(*(int *)(o + 0xdc)) != 0) {
+    if (side_getPointActor(*(int *)(o + 0xdc)) != 0) {
         i = com_getReactionScriptId(o);
         *(char *)(o + 0x25a) = i;
         if (i == 0xff) {

@@ -19,7 +19,7 @@ typedef struct Ent1721e0 {
 
 extern Slot1721e0 D_9B48C0[];
 extern Ent1721e0 *FUN_0018a040(int);
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 extern int FUN_00171ab0(int);
 extern void FUN_00172740(int);
 extern void FUN_00172a10(int);
@@ -43,7 +43,7 @@ void FUN_001721e0(void)
             r = FUN_00171ab0(e->idDC);
             s = &D_9B48C0[r];
             if (!(s->f0 & 0x10)) {
-                o = FUN_0018a040(FUN_00189e10(i) & 0xff);
+                o = FUN_0018a040(side_getOpponentIndex(i) & 0xff);
                 if (e && o) {
                     if (e->v > o->v) s->f0 |= 1;
                     if (e->v < o->v) s->f0 &= 0xfffe;
@@ -67,7 +67,7 @@ void FUN_001721e0(void)
                     s = &D_9B48C0[r];
                     if (!(s->f0 & 0x10)) {
                         e = FUN_0018a040(i);
-                        o = FUN_0018a040(FUN_00189e10(i) & 0xff);
+                        o = FUN_0018a040(side_getOpponentIndex(i) & 0xff);
                         if (e && o) {
                             if (e->v > o->v) s->f0 |= 1;
                             if (e->v < o->v) s->f0 &= 0xfffe;

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char *FUN_001559f0();
-extern unsigned char *FUN_00189fe0();
+extern unsigned char *side_getMemberActor();
 extern void FUN_00173920();
 extern void FUN_00193de0();
 
@@ -21,7 +21,7 @@ void aft_ghostFadeTask(unsigned char *a0)
             p[686] = 0;
             p[726] = 0;
             p[766] = 0;
-            if ((*(unsigned int *)(FUN_00189fe0(*(int *)(p + 220)) + 624) & 0x3000) == 0) {
+            if ((*(unsigned int *)(side_getMemberActor(*(int *)(p + 220)) + 624) & 0x3000) == 0) {
                 *(unsigned short *)(p + 614) = *(unsigned short *)(p + 614) - 1;
                 *(float *)(p + 4) = *(float *)(p + 4) - 0.001f;
                 p[696] = p[696] - 15;

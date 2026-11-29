@@ -12,7 +12,7 @@ void FUN_00186660(void *arg0)
     unsigned short st;
     short r;
 
-    s0 = *(char **)((char *)FUN_00189f20(*(unsigned *)(*(char **)((char *)arg0 + 0x10) + 0xdc)) + 0x10);
+    s0 = *(char **)((char *)side_getMemberTask(*(unsigned *)(*(char **)((char *)arg0 + 0x10) + 0xdc)) + 0x10);
     FUN_00186e70(s0);
     st = *(unsigned short *)(s0 + 0xec);
     if (st == 0x41) {

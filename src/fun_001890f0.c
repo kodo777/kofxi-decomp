@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_00168470(char *p, int a);
 #include "challenge.h"
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern signed char FUN_001892e0(char *p);
 extern int (*D_363EE0[])(char *);
 extern int (*D_363F20[])(char *);
@@ -19,8 +19,8 @@ long FUN_001890f0(char *p)
 
     if (!(*(volatile unsigned int *)(p + 0x49c) & 0x8000100)) {
         int h = FUN_00171ab0(*(int *)(p + 0xdc));
-        s2 = FUN_00171b30(h, 1);
-        s3 = FUN_00171b30(h, 4);
+        s2 = pad_getSlotInput(h, 1);
+        s3 = pad_getSlotInput(h, 4);
     }
     if (*(unsigned int *)(p + 0x494) & 1) return -1;
     if (FUN_001892e0(p) == -1) return -1;

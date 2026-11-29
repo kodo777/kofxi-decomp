@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 96.8%: (was 94.8%) loop2 't++' moved into for-header after s step fixes increment order i,s,t (+0.1); split decls and 'i = 0;' as a statement right after t = &g_363e60[id*3] puts daddu s2 early (+1.9). Left: q in s2 vs target s1 / i s1 vs target s2 (try q declared at if-block top before t, or a separate counter), and order of sd/sw setup: target t, i=0, sd start, s3=t, sd, andi sw - put 'sd = &g_sides[id];' before 'sw = (unsigned char)id;' (currently sw first, untried) */
 #include "symbols.h"
 #include "scene.h"
-extern int FUN_00171b30(int a, int b);
+extern int pad_getSlotInput(int a, int b);
 extern void FUN_00160fd0(void *p);
 extern void side_directorRequestNextPhase(void *p);
 
@@ -17,7 +17,7 @@ void FUN_0017df70(void *arg0)
     unsigned char *pb;
 
     for (i = 0; i < 4; i++)
-        flags = (flags | FUN_00171b30(FUN_00171ab0(i), 2)) & 0xffff;
+        flags = (flags | pad_getSlotInput(FUN_00171ab0(i), 2)) & 0xffff;
     p = *(unsigned char **)((char *)arg0 + 0x10);
     id = *p;
     off = id * sizeof(Side);

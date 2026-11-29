@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 
 /* side_directorResultWait 0x17E540, 400 bytes */
 /* desc: Side director phase that watches for a button press or both sides finishing and then sets the skip/done flag. */
@@ -28,10 +28,10 @@ void side_directorResultWait(int *arg0)
     t = *(int *)(*(int *)((char *)&g_sides[0].w64[0] + off) + 0x10);
     if (n > 1) {
         if (!(*(unsigned char *)(t + 0x4f0) & 0x80)) {
-            r = FUN_00171b30(FUN_00171ab0(s), 2);
+            r = pad_getSlotInput(FUN_00171ab0(s), 2);
         }
     } else {
-        r = FUN_00171b30(FUN_00171ab0(s), 2);
+        r = pad_getSlotInput(FUN_00171ab0(s), 2);
     }
     side_collectMemberStateRequests(p);
     if (r & 0x1f00) g_1d4d918 |= 0x40;

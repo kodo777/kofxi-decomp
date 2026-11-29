@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_00189fe0(int a);
+extern char *side_getMemberActor(int a);
 extern int FUN_0018b170(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void FUN_00185fb0(char *p);
@@ -8,7 +8,7 @@ extern void FUN_00185fb0(char *p);
 /* FUN_001867a0 0x1867A0, 112 bytes */
 void FUN_001867a0(char *obj)
 {
-    char *p = FUN_00189fe0(*(int *)(*(int *)(obj + 16) + 220));
+    char *p = side_getMemberActor(*(int *)(*(int *)(obj + 16) + 220));
     short r;
     FUN_00186e70(p);
     r = FUN_0018b170(p);

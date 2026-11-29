@@ -27,7 +27,7 @@ int scene_GamePlayLoadAll(void)
     FUN_0015c2f0();
     file_resetLoadStatus();
     charRes_resetAll();
-    FUN_00150940();
+    stage_selectForFight();
     FUN_003206c0();
     g_1dcf370 = 0;
     g_9bced0 = 0;

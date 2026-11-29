@@ -4,7 +4,7 @@ typedef struct { short a, b; } P;
 typedef struct { P p[8]; } Tbl;
 extern Tbl g_tbl_363010;
 extern Tbl g_tbl_363030;
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 
 /* FUN_00166eb0 0x166EB0, 368 bytes: the two 32-byte tables are copied with an explicit pair loop (8 x {short,short}),
    which CW keeps rolled; a struct assignment gives lq/sq and a short-array for loop gets unrolled */
@@ -20,8 +20,8 @@ int FUN_00166eb0(int a, unsigned char k, int f)
         P *s = g_tbl_363030.p, *d = tb.p; int n = 8;
         do { *d++ = *s++; } while (--n > 0);
     }
-    if (f != 0) v = FUN_00171b30(a, 2) & 0xFF;
-    else v = FUN_00171b30(a, 1) & 0xFF;
+    if (f != 0) v = pad_getSlotInput(a, 2) & 0xFF;
+    else v = pad_getSlotInput(a, 1) & 0xFF;
     if (k == 0) return 1;
     if (k == 1) {
         if (v == 0) return 1;

@@ -1,11 +1,11 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 
 /* FUN_00167ab0 0x167AB0, 256 bytes */
 int FUN_00167ab0(char *a, char *b)
 {
-    char *p = FUN_0018a010(*(int *)(a + 220));
+    char *p = side_getPointActor(*(int *)(a + 220));
     unsigned short f = *(unsigned short *)(b + 14);
     if ((f & 0x40) && !(*(int *)(a + 1168) & 2)) {
         return 0;

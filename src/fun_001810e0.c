@@ -69,11 +69,11 @@ struct O1810 {
 extern void FUN_00185fc0(O1810 *p);
 extern void FUN_001899a0(O1810 *p);
 extern void FUN_0019f580(void *d, void *s, int n);
-extern void FUN_0017ea30(O1810 *p);
-extern char *FUN_0018a010(unsigned int id);
+extern void actor_resetMoveState(O1810 *p);
+extern char *side_getPointActor(unsigned int id);
 extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
-extern short FUN_0017fed0(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
-extern short FUN_0017fe30(O1810 *a, int b, unsigned char c, unsigned short *out);
+extern short actor_applyHitEntry(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
+extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned short *out);
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
 extern short FUN_00180640(O1810 *a, void *b);
 extern void FUN_0018b4f0(O1810 *p);
@@ -92,8 +92,9 @@ extern void array_setS16(short *arr, int idx, int val);
 extern void FUN_001619d0(short *p, int mode);
 extern int FUN_00180230(O1810 *a, O1810 *p, unsigned char c);
 
-/* FUN_001810e0 0x1810E0, 2368 bytes */
-short FUN_001810e0(O1810 *o)
+/* actor_checkContactType1 0x1810E0, 2368 bytes */
+/* desc: Handles contact requests of type 1 and returns the animation to start, or -1. */
+short actor_checkContactType1(O1810 *o)
 {
     short r = -1;
     unsigned short flags = 0;
@@ -118,7 +119,7 @@ short FUN_001810e0(O1810 *o)
         if (o->f36e & 0x20)
             o->f4eb = 1;
         if (o->f36d != 0x6f) {
-            FUN_0017ea30(o);
+            actor_resetMoveState(o);
             o->ff2 = 0xffff;
             o->f270 &= 0xffedb7ff;
         }
@@ -154,7 +155,7 @@ short FUN_001810e0(O1810 *o)
         else
             o->f49c &= ~0x20000000;
         if (o->f36d >= 0x70) {
-            FUN_0018a010(o->fdc);
+            side_getPointActor(o->fdc);
             if (o->f35c == 1 && o->f360 == o->f370) {
                 o->f36d = 0x30;
                 FUN_0019f580(o->f520, &o->f36c, 16);
@@ -165,7 +166,7 @@ short FUN_001810e0(O1810 *o)
             o->f51c = s;
             switch (FUN_0017fdd0((O1810 *)s, o->f378)) {
             case 0:
-                r = FUN_0017fed0(o->f51c, 0, o->f36d - 0x70, &flags);
+                r = actor_applyHitEntry(o->f51c, 0, o->f36d - 0x70, &flags);
                 if (!(flags & 0x200)) {
                     if (o->f8c & 0x80)
                         o->f8c &= 0x7f;
@@ -211,7 +212,7 @@ short FUN_001810e0(O1810 *o)
             o->f534 = 0;
             FUN_0017f860(o, o->f534);
             if (!(o->f36e & 0x10))
-                FUN_0015c870(0x101, FUN_00189f20(o->fdc), o->f37c, o->f37e, o->f381, 0);
+                FUN_0015c870(0x101, side_getMemberTask(o->fdc), o->f37c, o->f37e, o->f381, 0);
             return r;
         }
         if (o->f530 & 0x800) {
@@ -247,7 +248,7 @@ short FUN_001810e0(O1810 *o)
                 n = k;
                 if (n) {
                     array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
-                    FUN_0015c870(0x102, FUN_00189f20(o->fdc), n);
+                    FUN_0015c870(0x102, side_getMemberTask(o->fdc), n);
                 } else {
                     array_setS16(o->f28c, 1, 0);
                 }
@@ -271,7 +272,7 @@ short FUN_001810e0(O1810 *o)
             n = k;
             if (n) {
                 array_setS16(o->f28c, 1, ((s->f27f & 0xf0) >> 4) + 1);
-                FUN_0015c870(0x102, FUN_00189f20(o->fdc), n);
+                FUN_0015c870(0x102, side_getMemberTask(o->fdc), n);
             } else {
                 array_setS16(o->f28c, 1, 0);
             }
@@ -302,7 +303,7 @@ short FUN_001810e0(O1810 *o)
             o->f51c = o->f364;
             switch (FUN_0017fdd0(o, o->f35d)) {
             case 0:
-                r = FUN_0017fe30(o, 0, o->f368 - 0x70, &flags);
+                r = actor_applyAttackEntry(o, 0, o->f368 - 0x70, &flags);
                 break;
             }
         }

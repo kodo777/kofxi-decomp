@@ -54,7 +54,7 @@ typedef struct Actor {
     char           pad08d[0x090 - 0x08d];
     float          f090;      /* 0x090 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];
-    unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through FUN_00189e10 to the g_sides index (type confirmed, meaning likely) */
+    unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through side_getOpponentIndex to the g_sides index (type confirmed, meaning likely) */
     char           pad0e0[0x0ea - 0x0e0];
     unsigned short hea;       /* 0x0EA lhu; first argument of FUN_0018cc50 in the state entries (confirmed u16, meaning unknown) */
     unsigned short h0ec;      /* 0x0EC 4 fns, 1 seeded */

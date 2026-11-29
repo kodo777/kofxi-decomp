@@ -5,7 +5,7 @@
 extern float D_363ea0[4];
 extern float D_363eb0[4];
 extern short D_363e98[4];
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 extern int *FUN_00189f60(int);
 
 /* FUN_001859f0 0x1859F0, 1216 bytes */
@@ -37,7 +37,7 @@ void FUN_001859f0(unsigned char *p, short arg1)
     fb[2] = D_363eb0[2];
     fb[3] = D_363eb0[3];
     s2 = &g_sides[*p];
-    s6 = &g_sides[FUN_00189e10(*p) & 0xff];
+    s6 = &g_sides[side_getOpponentIndex(*p) & 0xff];
     s7 = (arg1 & 0xf0) >> 4;
     s8 = (arg1 & 0xf) + 1;
     s1 = (&g_sides[*p].b28)[s8];
@@ -65,7 +65,7 @@ void FUN_001859f0(unsigned char *p, short arg1)
         s4[0x36d] = 0;
         s4[0x36f] = 0;
         p[0x13] = s3[0x8c];
-        FUN_001732c0(*p, 16);
+        pad_clearSlotFlags(*p, 16);
         switch (s7) {
         case 0:
         case 2: {

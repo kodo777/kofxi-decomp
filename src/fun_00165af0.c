@@ -8,7 +8,7 @@ extern unsigned short *FUN_00166240(unsigned short a, int b);
 extern void FUN_00165f70(unsigned short a, int b, void *c);
 extern int FUN_00166bc0(char *a, void *b);
 extern void FUN_001680b0(char *a, void *b, int c);
-extern void FUN_001681a0(char *a, int i);
+extern void actor_clearSlot3B0(char *a, int i);
 extern unsigned short FUN_00165930(char *a);
 
 /* FUN_00165af0 0x165AF0, 1152 bytes */
@@ -30,7 +30,7 @@ int FUN_00165af0(char *a, int b)
         i = 0;
         q = a;
         do {
-            if (*(unsigned char *)(q + 0x3C2) >= 2) FUN_001681a0(a, i);
+            if (*(unsigned char *)(q + 0x3C2) >= 2) actor_clearSlot3B0(a, i);
             i++;
             q += 0x1C;
         } while (i < 2);
@@ -89,8 +89,8 @@ int FUN_00165af0(char *a, int b)
         *(unsigned char *)(a + 0x3E8) = *(unsigned char *)(a + 0x3C4);
         if (*(unsigned int *)(a + 0x3B4) & 1) FUN_00171810(s7, 2);
         FUN_00171810(s7, 4);
-        FUN_001681a0(a, 0);
-        FUN_001681a0(a, 1);
+        actor_clearSlot3B0(a, 0);
+        actor_clearSlot3B0(a, 1);
         if (g_gameMode == 7) {
             if ((g_challenge.flags & 0x80000000) && *(unsigned char *)(a + 0x3C8) == 0x97)
                 g_challenge.w0c |= 0x80000000;
@@ -106,8 +106,8 @@ int FUN_00165af0(char *a, int b)
         for (; j < 2; j++, q2 += 0x1C) {
             if (*(unsigned char *)(q2 + 0x3C2) < 2) {
                 if (*(unsigned char *)(q2 + 0x3C3) != 0) (*(unsigned char *)(q2 + 0x3C3))--;
-                if (*(unsigned char *)(q2 + 0x3C3) == 0) FUN_001681a0(a, j);
-                if (*(unsigned short *)(q2 + 0x3B8) != *(unsigned short *)(a + 0xEC)) FUN_001681a0(a, j);
+                if (*(unsigned char *)(q2 + 0x3C3) == 0) actor_clearSlot3B0(a, j);
+                if (*(unsigned short *)(q2 + 0x3B8) != *(unsigned short *)(a + 0xEC)) actor_clearSlot3B0(a, j);
             }
         }
     }

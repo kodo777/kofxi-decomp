@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00171810(int a, int b);
 extern int FUN_00171ff0(int a, int b, int c);
-extern void FUN_0017ea30(char *p);
+extern void actor_resetMoveState(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern int FUN_00166c40(char *o, short *b);
 
@@ -17,8 +17,8 @@ char *o;
             *(short *)(o + 0x50c) = 0x120;
             *(short *)(t + 0x50c) = 0x122;
             *(short *)(t + 0xf0) = 0x122;
-            FUN_0017ea30(o);
-            FUN_0017ea30(t);
+            actor_resetMoveState(o);
+            actor_resetMoveState(t);
             actor_startPartnerAnim(t);
             return 0x120;
         }
@@ -42,8 +42,8 @@ char *o;
                             *(short *)(o + 0x50c) = 0x120;
                             *(short *)(t + 0x50c) = 0x122;
                             *(short *)(t + 0xf0) = 0x122;
-                            FUN_0017ea30(o);
-                            FUN_0017ea30(t);
+                            actor_resetMoveState(o);
+                            actor_resetMoveState(t);
                             actor_startPartnerAnim(t);
                             return 0x120;
                         }

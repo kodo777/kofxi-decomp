@@ -1,8 +1,8 @@
 #include "divcheck.h"
 #include "symbols.h"
 
-extern char *FUN_00189fe0();
-extern char *FUN_0018a010();
+extern char *side_getMemberActor();
+extern char *side_getPointActor();
 
 /* bullet_cmdAddActorValue 0x148E90, 400 bytes */
 /* desc: Script command that adds an amount to a selected halfword field of the owner or linked actor, on the first frame, every
@@ -17,9 +17,9 @@ int bullet_cmdAddActorValue(short *p, char *ctx)
     char *r;
 
     if (p[4]) {
-        r = FUN_0018a010(*(int *)(ctx + 0xdc));
+        r = side_getPointActor(*(int *)(ctx + 0xdc));
     } else {
-        r = FUN_00189fe0(*(int *)(ctx + 0xdc));
+        r = side_getMemberActor(*(int *)(ctx + 0xdc));
     }
 
     switch (c) {

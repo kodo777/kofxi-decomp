@@ -242,7 +242,7 @@ extern unsigned char g_415d28;
 void charRes_resetAll(void);   /* 0x18D430 */
 void FUN_0032d1e0(void);   /* 0x32D1E0 */
 int file_clearLoadBuffers(void);   /* 0x18F460 */
-int *FUN_00189f20(unsigned int a);  /* 0x189F20 */
+int *side_getMemberTask(unsigned int a);  /* 0x189F20 */
 extern int g_9bbb70[32];
 void file_clearResGroup(int a);  /* 0x18D5A0 */
 extern signed char    g_1dde8e8;

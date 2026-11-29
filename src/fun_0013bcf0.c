@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int *FUN_0018a010(int p);
+extern int *side_getPointActor(int p);
 extern void com_tryRecoveryRoll(int *a);
 extern void com_chooseShiftPartner(int *a);
 extern void com_doShiftChange(int *a);
@@ -10,7 +10,7 @@ extern int g_415c70;
 /* desc: Handles special partner states that override the normal script and returns 1 when the frame is consumed. */
 int com_updateSpecialStates(int *a)
 {
-    int *p = FUN_0018a010(a[55]);
+    int *p = side_getPointActor(a[55]);
     if (p == 0) {
         return 1;
     }

@@ -18,7 +18,7 @@
 #undef com_getMatchupLevelBonus
 #undef FUN_0018dd20
 
-extern int FUN_0018a010(int);
+extern int side_getPointActor(int);
 extern int com_getDifficulty(void);
 extern int com_getSkillStep(void);
 extern int com_getHealthRank(char *);
@@ -41,7 +41,7 @@ int FUN_0013d540(char *obj)
     signed char *q;
     unsigned char *p;
     int sum;
-    o = FUN_0018a010(*(int *)(obj + 0xdc));
+    o = side_getPointActor(*(int *)(obj + 0xdc));
     if (o == 0) return 0;
     h = (*(unsigned int *)(o + 0xdc) & 0xc) >> 2;
     g = (*(unsigned int *)(obj + 0xdc) & 0xc) >> 2;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_0018a010(int p);
+extern int side_getPointActor(int p);
 extern int com_rollDecision(int p);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
@@ -9,7 +9,7 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 int com_tryRecoveryRollDir4(int *a)
 {
     int r;
-    if (FUN_0018a010(a[55]) == 0) {
+    if (side_getPointActor(a[55]) == 0) {
         return 0;
     }
     r = FUN_00171ab0(a[55]);

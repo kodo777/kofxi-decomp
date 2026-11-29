@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018a130 0x18A130, 48 bytes */
-unsigned char FUN_0018a130(int i)
+/* side_getCharaId 0x18A130, 48 bytes */
+/* desc: Returns the side's byte 0x04, the character number used to pick music. */
+unsigned char side_getCharaId(int i)
 {
     return g_sides[i].b04;
 }

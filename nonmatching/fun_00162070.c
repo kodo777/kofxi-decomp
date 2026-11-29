@@ -48,7 +48,7 @@ typedef struct HTask { char pad[16]; unsigned char *data; } HTask;
 
 extern char s_3dd420[];
 extern HTask *task_create(void (*fn)(void), char *name, int a, int b, void *c);
-extern unsigned char *FUN_00189fe0(int a);
+extern unsigned char *side_getMemberActor(int a);
 extern void FUN_00189cd0(int a, int b, void *p);
 extern void FUN_0015ed70(void *p);
 extern float FUN_0012f9c0(unsigned a, unsigned char b);
@@ -80,7 +80,7 @@ void FUN_00162070(char *a0)
     int k;
     short v;
 
-    p = FUN_00189fe0(*(int *)s);
+    p = side_getMemberActor(*(int *)s);
     if (!p)
         return;
     if (*(unsigned *)(p + 0x498) & 0x20000000)

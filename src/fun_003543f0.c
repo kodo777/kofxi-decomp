@@ -9,7 +9,7 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 extern void com_forceGuard(void *o);
 extern void FUN_00337cb0(int a, void *o);
 extern void FUN_00140740(int a, void *o);
-extern int FUN_0018a9f0(void *o, int a);
+extern int side_getShiftTarget(void *o, int a);
 extern int com_canShiftToPartner(void *o, int a);
 
 typedef struct Obj {
@@ -163,7 +163,7 @@ int FUN_003543f0(Obj *o)
     case 7:
         if (o->f494 & 1) {
         if (g_9bda70 & 1) {
-            if ((unsigned char)FUN_0018a9f0(o, 0) == 0xff) {
+            if ((unsigned char)side_getShiftTarget(o, 0) == 0xff) {
                 return 0;
             }
             if (com_canShiftToPartner(o, 0)) {
@@ -171,7 +171,7 @@ int FUN_003543f0(Obj *o)
                 FUN_00140740(9, o);
             }
         } else {
-            if ((unsigned char)FUN_0018a9f0(o, 1) == 0xff) {
+            if ((unsigned char)side_getShiftTarget(o, 1) == 0xff) {
                 return 0;
             }
             if (com_canShiftToPartner(o, 1)) {

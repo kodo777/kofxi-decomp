@@ -19,7 +19,7 @@
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
-#define FUN_00184da0 FUN_00184da0_shared_h
+#define side_ageH12Flags FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
 #define FUN_00189aa0 FUN_00189aa0_shared_h
 #define FUN_0018b7c0 FUN_0018b7c0_shared_h
@@ -55,7 +55,7 @@
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
-#define FUN_00184da0 FUN_00184da0_shared_h
+#define side_ageH12Flags FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
 #define FUN_00189aa0 FUN_00189aa0_shared_h
 #define FUN_0018a1c0 FUN_0018a1c0_shared_h
@@ -92,7 +92,7 @@
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef com_updateMemberControl
-#undef FUN_00184da0
+#undef side_ageH12Flags
 #undef FUN_001860f0
 #undef FUN_00189aa0
 #undef FUN_0018a1c0
@@ -128,7 +128,7 @@
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef com_updateMemberControl
-#undef FUN_00184da0
+#undef side_ageH12Flags
 #undef FUN_001860f0
 #undef FUN_00189aa0
 #undef FUN_0018b7c0
@@ -239,7 +239,7 @@ extern void obj_applyWorldShiftAndClear(void);
 extern void FUN_001940f0(void);
 extern void FUN_00183c40(void);
 extern void com_updateMemberControl(void);
-extern void FUN_00184da0(void);
+extern void side_ageH12Flags(void);
 extern void FUN_001860f0(void);
 extern void FUN_00141cf0(void);
 extern void FUN_0030f970(int);
@@ -559,7 +559,7 @@ void FUN_0030e8d0(int arg)
     for (i = 0; i < 2; i++) {
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->data = i;
-        t = task_create(FUN_00184da0, s_403630, i + 6, 1, 0);
+        t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
         base = (i & 3) | ((i * 4) & 0xc);
         *(char *)t->data = base | 0x100;
         p->w64[1] = (int)task_create((void (*)(void))g_363c40[0], s_403628, i + 10, 36, 0);

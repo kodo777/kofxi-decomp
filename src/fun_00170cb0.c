@@ -32,7 +32,7 @@ extern void FUN_00322030();
 extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 int FUN_00323b40(int a, int b);
-unsigned short FUN_00171b30(int a, int b);
+unsigned short pad_getSlotInput(int a, int b);
 extern void FUN_0019f300(char *s);
 void scene_ContinueDirectorTask(int p);
 void scene_ContinueCountdownLoop(int arg);
@@ -122,7 +122,7 @@ void scene_ContinueCountdownLoop(int arg)
             FUN_003236d0();
             g_9b4850 = 0x10;
     case 0x10:
-            pad = FUN_00171b30(s, 2);
+            pad = pad_getSlotInput(s, 2);
             if (g_9bdad0 & (1 << s)) {
                 g_9b4858 = 0;
                 g_9b4860 = 20;
@@ -151,7 +151,7 @@ void scene_ContinueCountdownLoop(int arg)
         break;
     case 0x20:
     l20:
-        FUN_0014e340();
+        snd_startFade0();
         FUN_00322b60();
         director_createCtrlTask(2, 1, 0);
         g_9b4850 = 0x21;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
 extern int com_getCornerState(char *, char *, int, int);
 
@@ -8,7 +8,7 @@ extern int com_getCornerState(char *, char *, int, int);
 /* desc: Computes a corner or distance zone relative to the opponent and stores it on the actor. */
 int com_updateRangeZone(char *a0)
 {
-    char *p = FUN_0018a010(*(int *)(a0 + 220));
+    char *p = side_getPointActor(*(int *)(a0 + 220));
     char *t;
     int r, d, i;
     unsigned char *q;

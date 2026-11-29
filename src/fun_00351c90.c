@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void FUN_002eccb0(void);
-extern unsigned short FUN_00171b30(int a, int b);
+extern unsigned short pad_getSlotInput(int a, int b);
 extern void FUN_0010f948(char *s);
 extern void FUN_002099d0(void (*fn)(void));
 extern char s_4054c8[];
@@ -24,9 +24,9 @@ void FUN_00351c90(void)
 
     g_1dfbdc0 = 0;
     if (mask == 1) {
-        g_1dfbdc0 = FUN_00171b30(0, 1);
+        g_1dfbdc0 = pad_getSlotInput(0, 1);
     } else if (mask == 2) {
-        g_1dfbdc0 = FUN_00171b30(1, 1);
+        g_1dfbdc0 = pad_getSlotInput(1, 1);
     }
     if (mask != 0) {
         if (mask & (1 << g_9e9490)) {

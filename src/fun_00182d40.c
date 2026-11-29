@@ -3,8 +3,8 @@
 
 extern int actor_getSide(int);
 extern void array_setS16(short *arr, int idx, short val);
-extern void FUN_0017ea30(void *);
-extern void FUN_00180070(void *);
+extern void actor_resetMoveState(void *);
+extern void actor_resetContactState(void *);
 extern void FUN_00182330(void *, int);
 extern int FUN_00182c60(void *, int);
 
@@ -67,7 +67,7 @@ void FUN_00182d40(A182D40 *o, int mode)
             if (t & 0x400) {
                 o->f2 = 293;
                 o->h50c = o->f2;
-                FUN_0017ea30(o);
+                actor_resetMoveState(o);
                 array_setS16(o->a28c, 1, 0);
                 o->f498 &= ~0xC00;
                 if (g_gameMode == 7 && ((o->id & 0xC) >> 2) == g_9e9720)
@@ -76,7 +76,7 @@ void FUN_00182d40(A182D40 *o, int mode)
             } else if (t & 0x800) {
                 o->f2 = 294;
                 o->h50c = o->f2;
-                FUN_0017ea30(o);
+                actor_resetMoveState(o);
                 array_setS16(o->a28c, 1, 0);
                 o->f498 &= ~0xC00;
                 if (g_gameMode == 7 && ((o->id & 0xC) >> 2) == g_9e9720)
@@ -87,7 +87,7 @@ void FUN_00182d40(A182D40 *o, int mode)
         FUN_00182330(o, 0);
         if (((o->f538 & 0xF0000) >> 16) - 6 < 2) {
             if (o->h292 == 5)
-                FUN_0015c870(0x31, FUN_00189f20(o->id), 0, 0);
+                FUN_0015c870(0x31, side_getMemberTask(o->id), 0, 0);
             array_setS16(o->a28c, 1, 0);
         }
     }
@@ -132,7 +132,7 @@ void FUN_00182d40(A182D40 *o, int mode)
         } else if (o->f2 == 0 || o->f2 == 5) {
             array_setS16(o->a28c, 1, 0);
             o->b8c &= 0x7f;
-            FUN_00180070(o);
+            actor_resetContactState(o);
             if (((o->id & 0x30) >> 4) != g_sides[(o->id & 0xC) >> 2].b28) {
                 o->f6 = 4;
                 o->f2 = 0x42;

@@ -14,7 +14,7 @@ typedef struct PickTask {
 extern PickTask *g_415c28[];
 extern unsigned short g_415960;
 extern unsigned char g_4159a0[];
-extern int FUN_00171b30(int a, int b);
+extern int pad_getSlotInput(int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 
 /* scene_LeaderSelectCursorTask 0x137710, 1168 bytes */
@@ -36,18 +36,18 @@ void scene_LeaderSelectCursorTask(PickTask *task)
             if (!(s->b50 & 2)) {
                 if (g_gameMode == 8) {
                     if (p->side == g_9e9748) {
-                        pad = FUN_00171b30(p->side, 2) & 0xFFFF;
-                        pad2 = FUN_00171b30(p->side, 1) & 0xFFFF;
+                        pad = pad_getSlotInput(p->side, 2) & 0xFFFF;
+                        pad2 = pad_getSlotInput(p->side, 1) & 0xFFFF;
                     } else if (g_415c28[p->side ^ 1]->pick->lock != 0) {
-                        pad = FUN_00171b30(p->side ^ 1, 2) & 0xFFFF;
-                        pad2 = FUN_00171b30(p->side ^ 1, 1) & 0xFFFF;
+                        pad = pad_getSlotInput(p->side ^ 1, 2) & 0xFFFF;
+                        pad2 = pad_getSlotInput(p->side ^ 1, 1) & 0xFFFF;
                     } else {
                         pad = 0;
                         pad2 = 0;
                     }
                 } else {
-                    pad = FUN_00171b30(p->side, 2) & 0xFFFF;
-                    pad2 = FUN_00171b30(p->side, 1) & 0xFFFF;
+                    pad = pad_getSlotInput(p->side, 2) & 0xFFFF;
+                    pad2 = pad_getSlotInput(p->side, 1) & 0xFFFF;
                 }
                 if (g_415960 != 0)
                     pad = 0x100;

@@ -3,7 +3,7 @@
 /* FUN_0019cc00 0x19CC00, 64 bytes */
 void FUN_0019cc00(char *p)
 {
-    FUN_001732c0((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 2);
+    pad_clearSlotFlags((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 2);
 }
 
 struct E8 { short a, b, c, d; };

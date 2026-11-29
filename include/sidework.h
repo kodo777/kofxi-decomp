@@ -1,6 +1,6 @@
 /* Three 0x24-byte records at 0x9B408C (second struct pass). FUN_0015c2f0/fx_resetScreenDimState clear the members one by one
  * (offsets +0x00..+0x0C int, +0x10 u8, +0x14 int, +0x18 u8 at 0x9B408C/0x9B40B0/0x9B40D4), interleaved with the
- * byte g_9b4070[1 + i]; FUN_00158fb0 clears [FUN_00189e10(side)].i00 (indexed form: stride 0x24 confirmed).
+ * byte g_9b4070[1 + i]; FUN_00158fb0 clears [side_getOpponentIndex(side)].i00 (indexed form: stride 0x24 confirmed).
  * Layout confirmed (lw/sw/sb offsets); meaning unknown, name guess. +0x1C..+0x23 never accessed in matched code. */
 #ifndef SIDEWORK_H
 #define SIDEWORK_H

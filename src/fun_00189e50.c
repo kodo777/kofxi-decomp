@@ -1,9 +1,9 @@
 #include "symbols.h"
 
-extern void FUN_00189e10(int);
+extern void side_getOpponentIndex(int);
 
 /* actor_getSide 0x189E50, 16 bytes */
 void actor_getSide(unsigned a)
 {
-    FUN_00189e10((a & 0xc) >> 2);
+    side_getOpponentIndex((a & 0xc) >> 2);
 }

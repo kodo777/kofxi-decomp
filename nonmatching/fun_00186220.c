@@ -1,19 +1,19 @@
 /* NON-MATCHING best attempt: best 95.6%: 'mask &=; notDone=0; f6=8' order in the 0x9f/flag else block fixes its li 8 placement (94.1 -> 95.6). Left: notDone gets s3 and the s3 ptr gets s1 (target s1/s3, the opposite), and the st==0 / st==5 else blocks still put lui in the bnel delay slot as v0 (target v1, li 8 first). Tried: notDone declared after the pointers 93.0% (shifts s2 too); f6=8 first in the 0/5 else blocks 87.8% (+8 bytes, breaks shared tails); mask-first in the 0/5 blocks not tried. Mostly register allocation: permuter candidate */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0018b070 FUN_0018b070_shared_h
+#define actor_runPartnerChecks FUN_0018b070_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00186e70 FUN_00186e70_shared_h
-#define FUN_0018b070 FUN_0018b070_shared_h
+#define actor_runPartnerChecks FUN_0018b070_shared_h
 #include "symbols.h"
 #undef FUN_00186e70
-#undef FUN_0018b070
-#undef FUN_0018b070
+#undef actor_runPartnerChecks
+#undef actor_runPartnerChecks
 #include "scene.h"
 
 extern void actor_startPartnerAnim(void *p);
 extern void FUN_00186e70(void *p);
 extern void FUN_00185fb0(void *p);
-extern int FUN_0018b070(void *p);
+extern int actor_runPartnerChecks(void *p);
 extern char *FUN_00189ec0(int a);
 
 /* FUN_00186220 0x186220, 560 bytes */
@@ -29,7 +29,7 @@ void FUN_00186220(void *arg0)
 
     notDone = 1;
     p = *(char **)((char *)arg0 + 0x10);
-    s2 = *(char **)((char *)FUN_00189f20(*(int *)(p + 0xdc)) + 0x10);
+    s2 = *(char **)((char *)side_getMemberTask(*(int *)(p + 0xdc)) + 0x10);
     s3 = FUN_00189ec0(*(int *)(s2 + 0xdc));
     p = *(char **)(*(char **)((char *)&g_sides[0].w64[0] + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x248) + 0x10);
     FUN_00186e70(s2);
@@ -78,7 +78,7 @@ void FUN_00186220(void *arg0)
         }
     }
     if (notDone) {
-        r = FUN_0018b070(s2);
+        r = actor_runPartnerChecks(s2);
         if (r != -1) {
             *(short *)(s2 + 0xf0) = r;
             actor_startPartnerAnim(s2);

@@ -12,11 +12,11 @@ void actor_partnerBlinkLoop(int arg)
     int t = *(int *)(arg + 16);
 
     o = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
-    FUN_00189f20(*(unsigned *)(o + 220));
+    side_getMemberTask(*(unsigned *)(o + 220));
     FUN_0018b4f0(o);
     *(unsigned *)(o + 624) |= 4;
     *(unsigned short *)(o + 932) |= 0x80;
-    FUN_00163630(o);
+    actor_partnerHandleContact(o);
     r = FUN_00149df0(o);
     if (r != -1) {
         *(unsigned short *)(o + 240) = r;

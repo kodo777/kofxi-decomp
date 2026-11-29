@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_00143850(char *p, unsigned short v);
-extern char *FUN_0018a010(int p);
+extern char *side_getPointActor(int p);
 extern int math_compareOp(int a, int b, int op);
 
 /* bullet_cmdJumpIfActorSideValueSum 0x1480d0, 160 bytes */
@@ -11,7 +11,7 @@ int bullet_cmdJumpIfActorSideValueSum(unsigned short *a, char *b)
     unsigned short v = a[0];
     short c = a[1];
     unsigned short op = a[2];
-    char *p = FUN_0018a010(*(int *)(b + 0xdc));
+    char *p = side_getPointActor(*(int *)(b + 0xdc));
     short r = FUN_0018a250((*(unsigned int *)(p + 0xdc) & 0xc) >> 2);
     if ((unsigned short)math_compareOp(r, c, op)) {
         FUN_00143850(b, v);

@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern char *FUN_00189fe0(int p);
+extern char *side_getMemberActor(int p);
 extern void FUN_001681e0(char *o);
 extern void actor_startPartnerAnim(char *o);
 extern void FUN_00185fb0(char *o);
@@ -9,7 +9,7 @@ extern void FUN_00185fb0(char *o);
 /* FUN_00186d40 0x186D40, 208 bytes */
 void FUN_00186d40(char *a)
 {
-    char *o = FUN_00189fe0(*(int *)(*(char **)(a + 16) + 220));
+    char *o = side_getMemberActor(*(int *)(*(char **)(a + 16) + 220));
     short x;
     FUN_00186e70(o);
     *(unsigned short *)(o + 932) |= 0x20;

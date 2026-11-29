@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
-extern char *FUN_00189fe0(int a);
+extern char *side_getMemberActor(int a);
 extern void FUN_0018b4f0(char *);
 extern void actor_partnerTask(int);
 
@@ -15,7 +15,7 @@ void actor_partnerFollowTask(int arg)
     int t = *(int *)(arg + 16);
 
     o = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
-    p = FUN_00189fe0(*(int *)(o + 220));
+    p = side_getMemberActor(*(int *)(o + 220));
     FUN_0018b4f0(o);
     *(short *)o = *(short *)p;
     *(int *)(o + 72) = 0;

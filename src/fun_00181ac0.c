@@ -19,8 +19,8 @@ typedef struct KO {
 } KO;
 
 extern unsigned char actor_isTaskRefStale(int v);
-extern short FUN_00180e60(KO *o);
-extern short FUN_001810e0(KO *o);
+extern short actor_checkContactType2(KO *o);
+extern short actor_checkContactType1(KO *o);
 extern short FUN_00180740(KO *o);
 extern void FUN_00182d40(KO *o, int a);
 extern void FUN_00187060(KO *o);
@@ -43,7 +43,7 @@ short FUN_00181ac0(KO *o)
         o->f530 &= ~0x80000;
     }
     if (!(o->f494 & 0x8000000)) FUN_00182d40(o, 1);
-    t = FUN_00180e60(o);
+    t = actor_checkContactType2(o);
     if (t != -1) {
         r = t;
         o->f49c &= ~0x40000000;
@@ -53,7 +53,7 @@ short FUN_00181ac0(KO *o)
             else if (o->fec == 0x125) o->f49c |= 0x40000000;
         }
     }
-    t = FUN_001810e0(o);
+    t = actor_checkContactType1(o);
     if (t != -1) r = t;
     FUN_00187060(o);
     t = FUN_00180740(o);

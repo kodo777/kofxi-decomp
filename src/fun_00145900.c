@@ -2,7 +2,7 @@
 #include "camera.h"
 
 extern short *FUN_00142270(void *obj);
-extern short *FUN_0018a010(int p);
+extern short *side_getPointActor(int p);
 
 typedef struct { short x, y; char pad[0x44]; int ox, oy; char pad2[0x3c]; unsigned char fl; char pad3[0x4f]; int p; } O;
 
@@ -22,7 +22,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
             o->ox = 0;
             break;
         case 2:
-            o->x = *FUN_0018a010(o->p);
+            o->x = *side_getPointActor(o->p);
             o->ox = 0;
             break;
         case 3: {
@@ -50,7 +50,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
             o->oy = 0;
             break;
         case 2:
-            o->y = FUN_0018a010(o->p)[1];
+            o->y = side_getPointActor(o->p)[1];
             o->oy = 0;
             break;
         case 3: {

@@ -15,7 +15,7 @@ void bullet_commandControlTask(char *arg0)
     *(unsigned int *)(p + 0x498) &= ~0x20;
     *(unsigned int *)(p + 0x498) &= ~0x80;
     FUN_0018b4f0(p);
-    FUN_00163e80(p);
+    bullet_handleContact(p);
     if (*(unsigned short *)(p + 0x5E0) & 0x8000) {
         bullet_deleteControlTask(arg0);
         return;

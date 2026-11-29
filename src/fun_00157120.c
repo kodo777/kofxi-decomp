@@ -39,7 +39,7 @@ typedef struct PObj {
 
 extern int FUN_001601a0(void *);
 extern void bullet_placeAtOwner(void *, void *);
-extern int FUN_00189e10(int);
+extern int side_getOpponentIndex(int);
 extern PEnt *FUN_0018a040(int);
 extern short g_9bda60;
 
@@ -56,8 +56,8 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
     s2 = obj->c5dc->b->e;
     flags = (unsigned short)((unsigned short)(a[1] << 8) | a[0]);
     if (flags & 0x1000) {
-        r = FUN_00189e10((s2->f_dc & 0xc) >> 2);
-        FUN_001732c0(r & 0xff, 6);
+        r = side_getOpponentIndex((s2->f_dc & 0xc) >> 2);
+        pad_clearSlotFlags(r & 0xff, 6);
     }
     for (i = 0; i < 16; i++) {
         if (!(flags & (1 << i)))

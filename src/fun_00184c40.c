@@ -12,7 +12,7 @@ typedef struct KP {
     unsigned int flags;
 } KP;
 
-extern KP *FUN_0018a010(struct KO *p);
+extern KP *side_getPointActor(struct KO *p);
 
 /* FUN_00184c40 0x184C40, 128 bytes */
 void FUN_00184c40(KP *a, int i)
@@ -21,7 +21,7 @@ void FUN_00184c40(KP *a, int i)
     if (!(a->flags & 1)) {
         o->s[i].h |= 8;
     }
-    if (!(FUN_0018a010(o->link)->flags & 1)) {
+    if (!(side_getPointActor(o->link)->flags & 1)) {
         o->s[i].h |= 0x20;
     }
 }
