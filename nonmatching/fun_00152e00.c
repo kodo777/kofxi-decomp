@@ -9,7 +9,7 @@ typedef struct { float x, y, z, w, v; unsigned char p, q, r, s; } Dst152e00;
 #pragma opt_dead_assignments off
 int FUN_00152e00(void)
 {
-    unsigned short *p = (unsigned short *)FUN_00152ae0(7);
+    unsigned short *p = (unsigned short *)stage_getParamSection(7);
     unsigned short n = *p;
     Src152e00 *src = (Src152e00 *)(p + 1);
     int i;

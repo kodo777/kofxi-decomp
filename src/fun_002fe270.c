@@ -6,8 +6,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void (*g_1dfbe80)(void);
 extern void (*g_1dfbe84)(void);
 
-/* FUN_002fe270 0x2FE270, 192 bytes */
-void FUN_002fe270(int a, void (*cb1)(void), void (*cb2)(void))
+/* menu_showChoiceDefaultSecond 0x2FE270, 192 bytes */
+/* desc: Shows a two-way choice message with the cursor starting on the second callback. */
+void menu_showChoiceDefaultSecond(int a, void (*cb1)(void), void (*cb2)(void))
 {
     FUN_001a4740(a & 0xffff);
     if (cb1) {

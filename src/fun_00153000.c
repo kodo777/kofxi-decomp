@@ -20,7 +20,7 @@ typedef struct {
 /* FUN_00153000 0x153000, 192 bytes */
 int FUN_00153000(short *dst, int idx)
 {
-    unsigned short *p = (unsigned short *)FUN_00152ae0(11);
+    unsigned short *p = (unsigned short *)stage_getParamSection(11);
     unsigned short count = *p++;
     Ent153000 *e;
     unsigned short a, b, c;

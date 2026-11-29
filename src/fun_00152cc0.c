@@ -4,7 +4,7 @@
 int FUN_00152cc0(void)
 {
     if (g_stageId < 9) {
-        char *p = FUN_00152ae0(3);
+        char *p = stage_getParamSection(3);
         unsigned short a;
         g_9b4530 = *(unsigned short *)(p + 12);
         a = *(unsigned short *)(p + 14);

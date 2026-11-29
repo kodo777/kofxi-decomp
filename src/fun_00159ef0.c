@@ -6,8 +6,9 @@ typedef struct O159ef0 { char pad[0x10]; S159ef0 *p; } O159ef0;
 extern O159ef0 *fx_createEffectTask(O159ef0 *, int, void *, int, int, int);
 extern char g_35e9b8[];
 
-/* FUN_00159ef0 0x159EF0, 176 bytes */
-O159ef0 *FUN_00159ef0(int a0, O159ef0 *o)
+/* fx_createScreenFlashTask 0x159EF0, 176 bytes */
+/* desc: When the settings flag allows it, creates a simple script effect task and sets the screen fade to white. */
+O159ef0 *fx_createScreenFlashTask(int a0, O159ef0 *o)
 {
     S159ef0 *s;
     O159ef0 *r;

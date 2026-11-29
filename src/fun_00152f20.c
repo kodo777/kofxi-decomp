@@ -6,7 +6,7 @@
 
 int FUN_00152f20(short *dst, int idx)
 {
-    unsigned short *tbl = (unsigned short *)FUN_00152ae0(10);
+    unsigned short *tbl = (unsigned short *)stage_getParamSection(10);
     unsigned short *e;
     unsigned short a, b, c;
     int bad = *tbl < idx;

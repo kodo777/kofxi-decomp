@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00151a70 0x151A70, 128 bytes */
-void FUN_00151a70(void)
+/* stage_updateEffects 0x151A70, 128 bytes */
+/* desc: Per-frame stage effects: applies dirty fade colours, draws the full-screen overlay if flagged and updates the screen
+ * shake. */
+void stage_updateEffects(void)
 {
     if (g_92f348 & 1) {
         if (!(g_92f348 & 2)) {

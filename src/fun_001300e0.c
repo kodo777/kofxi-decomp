@@ -9,6 +9,6 @@ void scene_AttractRankingLoop(int a)
 {
     if (g_4155c8 != 0) {
         side_setReady();
-        scene_change(FUN_00130130, a);
+        scene_change(scene_AttractRankingExit, a);
     }
 }

@@ -17,13 +17,13 @@ void FUN_002fff90(void)
             g_1cb0c20 = 1;
         }
         if (c != 2) {
-            FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
+            menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_002fff90);
         } else {
             switch (b) {
             case 0:
             case -1:
                 if (c != 2) {
-                    FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
+                    menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_002fff90);
                 } else {
                     if (d == 0) {
                         n++;
@@ -40,11 +40,11 @@ void FUN_002fff90(void)
                 if (c == 2) {
                     FUN_002099d0(FUN_002fda10);
                 } else {
-                    FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
+                    menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_002fff90);
                 }
                 break;
             default:
-                FUN_002fe270(0, 0, (void (*)(void))(int)FUN_002fff90);
+                menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_002fff90);
                 break;
             }
         }

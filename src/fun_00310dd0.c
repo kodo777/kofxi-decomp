@@ -25,9 +25,9 @@ void scene_GamePlayNextRoundLoop(int arg0)
         break;
     case 1:
         FUN_00322a70();
-        FUN_0017e940();
+        file_freeGamePlayBuffers();
         FUN_0017dbb0();
-        FUN_0015c450();
+        fx_resetScreenDimState();
         FUN_0018f1f0(0x30);
         FUN_0018f420((int *)&g_411d10);
         FUN_0018f420((int *)D_1D11508);
@@ -41,7 +41,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_00311270(&g_sides[1].member[1], 4);
         FUN_00311270(&g_sides[1].member[2], 5);
         FUN_0032d1d0();
-        FUN_0018f3e0();
+        file_resetGamePlayBufferPtrs();
         FUN_0018f1f0(0x31);
         g_1d4d910 += 1;
         break;
@@ -49,7 +49,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_00153870();
         FUN_00173890();
         FUN_0019f300(g_3d0a18);
-        FUN_0018f5a0();
+        file_freeLoadSlots();
         FUN_0018f880();
         FUN_003208a0();
         p = (int *)g_sides;

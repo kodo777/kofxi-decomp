@@ -11,8 +11,8 @@ void FUN_002ffa40(void)
     FUN_0011f348(0, 0);
     FUN_0011ed18(0, 0, &v);
     if (v == 0) {
-        FUN_002fe060(4, FUN_002ffd60);
+        menu_showMessageTimed(4, FUN_002ffd60);
         return;
     }
-    FUN_002fe0d0(22, FUN_002ffed0);
+    menu_showMessageConfirm(22, FUN_002ffed0);
 }

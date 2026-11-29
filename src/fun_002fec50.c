@@ -4,10 +4,11 @@ extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern void FUN_002099d0(void (*fn)(void));
 extern unsigned char g_1cb0c20;
 
-/* FUN_002fec50 0x2FEC50, 448 bytes */
-void FUN_002fec50(void)
+/* save_writeAskStart 0x2FEC50, 448 bytes */
+/* desc: Save flow state that shows the initial choice message leading to the card check. */
+void save_writeAskStart(void)
 {
-    FUN_002fe270(20, FUN_002fec70, 0);
+    menu_showChoiceDefaultSecond(20, FUN_002fec70, 0);
 }
 
 void FUN_002fec70(void)
@@ -23,13 +24,13 @@ void FUN_002fec70(void)
         FUN_0011ed18(0, 0, &c);
         if (a != 2) {
             g_1cb0c20 = 1;
-            FUN_002fe0d0(9, (void (*)(void))(int)FUN_002fec50);
+            menu_showMessageConfirm(9, (void (*)(void))(int)save_writeAskStart);
             return;
         } else {
             switch (c) {
             case -1:
                 if (g_1cb0c20 != 0) {
-                    FUN_002fe270(32, FUN_002fec70, 0);
+                    menu_showChoiceDefaultSecond(32, FUN_002fec70, 0);
                     return;
                 } else {
                     g_1cb0c20 = 1;
@@ -37,29 +38,29 @@ void FUN_002fec70(void)
                     if (b == 0) {
                         i++;
                         if (i >= 5) {
-                            FUN_002fe270(2, (void (*)(void))(int)FUN_002fee10, (void (*)(void))(int)FUN_002fec50);
+                            menu_showChoiceDefaultSecond(2, (void (*)(void))(int)save_writeFormatStart, (void (*)(void))(int)save_writeAskStart);
                             return;
                         }
                         continue;
                     }
-                    FUN_002099d0(FUN_002fef50);
+                    FUN_002099d0(save_writeCheckSpace);
                     return;
                 }
             case -2:
                 if (a == 2) {
                     if (g_1cb0c20 != 0) {
-                        FUN_002fe270(32, FUN_002fec70, 0);
+                        menu_showChoiceDefaultSecond(32, FUN_002fec70, 0);
                     } else {
                         g_1cb0c20 = 1;
                         continue;
                     }
                 } else {
-                    FUN_002fe0d0(9, (void (*)(void))(int)FUN_002fec50);
+                    menu_showMessageConfirm(9, (void (*)(void))(int)save_writeAskStart);
                 }
                 g_1cb0c20 = 1;
                 return;
             default:
-                FUN_002fe0d0(9, FUN_002fec50);
+                menu_showMessageConfirm(9, save_writeAskStart);
                 return;
             }
         }

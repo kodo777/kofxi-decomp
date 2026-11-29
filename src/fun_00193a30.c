@@ -6,6 +6,6 @@ void scene_Id30ALoop(int p)
 {
     if (g_9bcf20 != 0) {
         side_setReady();
-        scene_change(FUN_00193a80, p);
+        scene_change(scene_Id30AExit, p);
     }
 }

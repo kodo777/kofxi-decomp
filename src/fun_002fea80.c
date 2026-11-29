@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_002fea80 0x2FEA80, 400 bytes */
-int FUN_002fea80(void)
+/* save_getExistingSizeKb 0x2FEA80, 400 bytes */
+/* desc: Sums the size in KB of the existing save files on the memory card, or returns -1 if all three have the full size. */
+int save_getExistingSizeKb(void)
 {
     int info[31];
     int cnt;

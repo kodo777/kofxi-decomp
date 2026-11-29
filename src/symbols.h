@@ -189,7 +189,7 @@ void FUN_0019f540(void);              /* 0x19F540 */
 void gfx_swapQueue(void);              /* 0x303640 */
 void FUN_003036c0(void);
 void FUN_003036e0(void);
-void FUN_0012f670(void);
+void gfx_resetKeyedTable(void);
 void FUN_00303750(void);
 extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
@@ -601,7 +601,7 @@ extern short g_9b4510, g_9b4508; /* 0x9B4510, 0x9B4508 */
 struct GsQ { unsigned a, b, c, d; };
 extern struct GsQ * volatile g_1cc2480;  /* 0x1CC2480 packet write pointer */
 extern struct GsQ g_1cc24a0[];  /* 0x1CC24A0 packet buffer */
-extern char *FUN_00152ae0(unsigned char idx);
+extern char *stage_getParamSection(unsigned char idx);
 extern int g_9bd588;  /* 0x9BD588 */
 extern float g_9bd5a0[];  /* 0x9BD5A0 */
 extern char g_1c0a4c0[];  /* 0x1C0A4C0 */
@@ -627,7 +627,7 @@ void FUN_002fff00(void);                /* 0x2FFF00 */
 void FUN_002ff700(void);                /* 0x2FF700 */
 void FUN_002ff940(void);                /* 0x2FF940 */
 void func_003079C0(int);                /* 0x3079C0 (function-pointer-only target, no FUN_ name) */
-void FUN_002fe1b0(int, void (*)(void), void (*)(void)); /* 0x2FE1B0 */
+void menu_showChoiceDefaultFirst(int, void (*)(void), void (*)(void)); /* 0x2FE1B0 */
 void snd_init(void);                /* 0x14C2E0 */
 void FUN_00300490(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
@@ -649,7 +649,7 @@ int FUN_0019f5f0(int a, int b);   /* 0x19F5F0 */
 int FUN_0019f600(void);   /* 0x19F600 */
 extern signed char g_9bcf20;          /* 0x9BCF20 */
 void side_setReady(void);             /* 0x1A0CC0 */
-void FUN_00193a80(int p);            /* 0x193A80 */
+void scene_Id30AExit(int p);            /* 0x193A80 */
 
 extern char s_3e68f0[];
 extern char s_3e6960[];
@@ -726,7 +726,7 @@ extern char s_3e68b8[], s_3e68c8[], s_3e68d8[];
 void FUN_0020dcf0(int a, int b, int c, int d, int e, unsigned short f);  /* 0x20DCF0 */
 void FUN_0011f028(int a, int b, char *c, int d, int e, char *f); /* 0x11F028 */
 void FUN_0011ed18(int a, int b, int *c);                         /* 0x11ED18 */
-void FUN_002fe270(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */
+void menu_showChoiceDefaultSecond(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */
 void FUN_002ffb30(void);                                         /* 0x2FFB30 */
 void FUN_002ffed0(void);                                         /* 0x2FFED0 */
 extern char s_4030e0[];                                          /* 0x4030E0 */
@@ -851,7 +851,7 @@ extern unsigned char g_3d3e98[];       /* 0x3D3E98 */
 extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
 extern int  FUN_0032cf10(char *, int);   /* 0x32CF10 */
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
-extern void FUN_0018f5a0(void);       /* 0x18F5A0 */
+extern void file_freeLoadSlots(void);       /* 0x18F5A0 */
 extern void file_resetLoadStatus(void);       /* 0x197FF0 */
 extern int  g_1dc0390;                /* 0x1DC0390 */
 extern int  g_1dc03f8[];              /* 0x1DC03F8 */
@@ -911,7 +911,7 @@ extern char g_364c70[][8];   /* 0x364C70 */
 extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];
 extern int g_9bda10;         /* 0x9BDA10 */
 /* scene input handler (0x154AB0) */
-extern int  FUN_001745f0(int);        /* 0x1745F0 */
+extern int  pad_checkPauseRequest(int);        /* 0x1745F0 */
 extern void side_incContinueCount(unsigned char);  /* 0x1A0870 */
 extern void side_setOtherEntryPrompt(unsigned char);  /* 0x1A08B0 */
 extern void FUN_001a0900(void);       /* 0x1A0900 */

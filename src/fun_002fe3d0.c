@@ -5,8 +5,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void (*g_1dfbe80)(void);
 extern void (*g_1dfbe84)(void);
 
-/* FUN_002fe3d0 0x2FE3D0, 144 bytes */
-void FUN_002fe3d0(unsigned short a, void (*b)(void), void (*c)(void))
+/* menu_showChoiceAllModes 0x2FE3D0, 144 bytes */
+/* desc: Like menu_showChoiceDefaultFirst but uses the same handler in every game mode. */
+void menu_showChoiceAllModes(unsigned short a, void (*b)(void), void (*c)(void))
 {
     FUN_001a4740(a);
     if (b != 0) {

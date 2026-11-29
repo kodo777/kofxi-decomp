@@ -5,8 +5,9 @@ extern void (*g_1dfbe80)(void);
 extern void (*g_1dfbe84)(void);
 extern unsigned short g_1dfbe92;
 
-/* FUN_002fe330 0x2FE330, 160 bytes */
-void FUN_002fe330(int a, void (*cb1)(void), void (*cb2)(void))
+/* menu_showChoiceTimeout 0x2FE330, 160 bytes */
+/* desc: Shows a two-way choice that falls to the second callback after 900 frames. */
+void menu_showChoiceTimeout(int a, void (*cb1)(void), void (*cb2)(void))
 {
     FUN_001a4740(a & 0xffff);
     if (cb1) {

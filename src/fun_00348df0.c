@@ -70,13 +70,13 @@ void FUN_00348df0(void)
         case 5:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
-            FUN_00343700((int)FUN_002fec10, (SceneFn)FUN_00348d80);
+            FUN_00343700((int)save_startWriteFlow, (SceneFn)FUN_00348d80);
             FUN_00343580((void *)net_runStoredScene);
             break;
         case 6:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
-            FUN_00343700((int)FUN_002ff1f0, (SceneFn)FUN_00348d80);
+            FUN_00343700((int)save_startReadFlow, (SceneFn)FUN_00348d80);
             FUN_00343580((void *)net_runStoredScene);
             break;
         }

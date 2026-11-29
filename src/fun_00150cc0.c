@@ -21,7 +21,7 @@ void stage_createTasks(void)
         g_cam.homeY = g_stage.rangeY - 240;
         stage_applyFadeColors();
         FUN_00152e00();
-        t = task_create(FUN_00151a70, s_3dd0b0, 39, 4, 0);
+        t = task_create(stage_updateEffects, s_3dd0b0, 39, 4, 0);
         stage_createPanelTasks(t);
         stage_createObjectTasks(t);
         if (g_stageId == 3) {
@@ -37,7 +37,7 @@ void stage_createTasks(void)
         FUN_00152cc0();
         g_cam.homeX = g_stage.rangeX - 320;
         g_cam.homeY = g_stage.rangeY - 240;
-        task_create(FUN_00151a70, s_3dd0b0, 39, 4, 0);
+        task_create(stage_updateEffects, s_3dd0b0, 39, 4, 0);
         task_create(FUN_00154190, s_3dd0d0, 39, 0, 0);
     }
 }

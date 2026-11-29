@@ -35,11 +35,12 @@ void scene_ContinueLoop(int a)
 {
     if (g_9b4868 != 0) {
         side_setReady();
-        scene_change(FUN_00170ae0, a);
+        scene_change(scene_ContinueExit, a);
     }
 }
-/* FUN_00170ae0 0x170AE0, 64 bytes */
-void FUN_00170ae0(int a)
+/* scene_ContinueExit 0x170AE0, 64 bytes */
+/* desc: Resets systems, releases the continue scene and goes to the next scene. */
+void scene_ContinueExit(int a)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
@@ -68,6 +69,6 @@ void scene_CntDemoB(int p)
         *q = -1;
         scene_change(scene_CntDemoBLoop, p);
     } else {
-        scene_change(FUN_00170c70, p);
+        scene_change(scene_CntDemoBExit, p);
     }
 }

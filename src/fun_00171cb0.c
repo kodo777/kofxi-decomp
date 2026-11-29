@@ -2,8 +2,9 @@
 
 extern unsigned short g_charTbl[];
 
-/* FUN_00171cb0 0x171CB0, 144 bytes */
-unsigned short FUN_00171cb0(int a, int b)
+/* pad_getButtons 0x171CB0, 144 bytes */
+/* desc: Returns the button word of the selected kind from a player's pad record. */
+unsigned short pad_getButtons(int a, int b)
 {
     unsigned short *p = g_charTbl + a * 279;
     switch (b) {

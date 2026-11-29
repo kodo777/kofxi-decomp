@@ -5,7 +5,8 @@ extern unsigned char g_9b4070, g_9b4071, g_9b4072, g_9b4073, g_9b4074, g_9b4078,
 extern int g_9b407c;
 extern int g_9b40f8, g_9b40fc, g_9b4100, g_9b4104;
 
-void FUN_0015c450(void) {
+/* desc: Zeroes the effect list, the per-side screen dim counters and the side work records. */
+void fx_resetScreenDimState(void) {
     int i;
 
     g_9bd9c8 = 0;

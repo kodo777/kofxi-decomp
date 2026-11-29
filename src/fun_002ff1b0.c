@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-/* FUN_002ff1b0 0x2FF1B0, 64 bytes */
-void FUN_002ff1b0(void)
+/* save_writeFiles 0x2FF1B0, 64 bytes */
+/* desc: Writes the save files and shows the success or failure message. */
+void save_writeFiles(void)
 {
     if (FUN_002fe460() != 0) {
-        FUN_002fe060(8, 0);
+        menu_showMessageTimed(8, 0);
     } else {
-        FUN_002fe0d0(11, 0);
+        menu_showMessageConfirm(11, 0);
     }
 }

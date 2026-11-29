@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00152ae0 0x152AE0, 48 bytes */
-char *FUN_00152ae0(unsigned char idx)
+/* stage_getParamSection 0x152AE0, 48 bytes */
+/* desc: Returns a pointer to section idx of the loaded stage parameter block via its u16 offset table, or 0 if not loaded. */
+char *stage_getParamSection(unsigned char idx)
 {
     char *base = g_92ef88;
     if (base != 0) {

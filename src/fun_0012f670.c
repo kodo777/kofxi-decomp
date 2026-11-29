@@ -4,8 +4,9 @@ typedef struct { int a, b, c; } Ent12f670;
 extern short g_415500;
 extern Ent12f670 g_415200[64];
 
-/* FUN_0012f670 0x12F670, 144 bytes */
-void FUN_0012f670(void)
+/* gfx_resetKeyedTable 0x12F670, 144 bytes */
+/* desc: Clears the count and all 64 three-int entries of the keyed table that FUN_0012f700 adds to. */
+void gfx_resetKeyedTable(void)
 {
     int i;
     g_415500 = 0;

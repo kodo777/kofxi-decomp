@@ -21,14 +21,14 @@ void FUN_002ff960(void)
     FUN_0011ee38(0, 0, &a, 0, 0);
     FUN_0011ed18(0, 0, &b);
     if (a != 2) {
-        FUN_002fe0d0(33, FUN_002ffed0);
+        menu_showMessageConfirm(33, FUN_002ffed0);
     } else if (b == -1) {
         g_1cb0c28 = 1;
-        FUN_002fe270(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
+        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
     } else if (b == -2) {
         g_1cb0c28 = 1;
-        FUN_002fe270(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
+        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
     } else {
-        FUN_002fdff0(3, FUN_002ffa40);
+        menu_showMessageBrief(3, FUN_002ffa40);
     }
 }

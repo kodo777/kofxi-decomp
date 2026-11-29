@@ -11,7 +11,7 @@ void scene_debugStageSelect(void)
 
     gfx_setFadeColors(0, 0xffff00, 0);
     debug_printfStub(0x30002, s_3dd600);
-    pad = FUN_00171cb0(0, 2);
+    pad = pad_getButtons(0, 2);
     if (pad & 4) {
         g_92f338--;
         if (g_92f338 < 0) {

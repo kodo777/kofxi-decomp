@@ -1,14 +1,14 @@
 /* NON-MATCHING best attempt: best 87.3%: one shared local char *s assigned before the 2nd and 3rd gfx_drawString calls (s = g_3660c0[tens+20] / [ones+20]) fixes the 2nd call's arg schedule (84.3 -> 87.3); s only for the 2nd call or also s = s_366158 for the 1st call falls back to 84.3. Left: 1st call (target lwc1 f12 hoisted into prologue, 17.0 in v1), 3rd call (target: ones+20 first, then x/y lwc1, then string; ours beqzl hoists s1+20 into delay slot). Try separate locals for x2/y2 of 3rd call with s, or s declared before floats. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00171cb0 FUN_00171cb0_shared_h
+#define pad_getButtons FUN_00171cb0_shared_h
 #define FUN_0019f6d0 FUN_0019f6d0_shared_h
 #include "symbols.h"
-#undef FUN_00171cb0
+#undef pad_getButtons
 #undef FUN_0019f6d0
 
 extern int FUN_0019f6d0(int a);
 extern void FUN_001a0be0(unsigned char idx);
-extern unsigned short FUN_00171cb0(int a, int b);
+extern unsigned short pad_getButtons(int a, int b);
 
 /* FUN_00175160 0x175160, 896 bytes */
 void FUN_00175160(int a)
@@ -51,7 +51,7 @@ void FUN_00175160(int a)
             g_9bda7a = 59;
         }
     }
-    in = FUN_00171cb0(a, 2);
+    in = pad_getButtons(a, 2);
     if (g_9bda80 < 18 && (unsigned short)(in & 0x1f00)) {
         if (--g_9bda80 < 0) {
             g_9bda80 = 0;

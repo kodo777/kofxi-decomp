@@ -5,7 +5,7 @@
 /* FUN_00153260 0x153260, 224 bytes */
 int FUN_00153260(int a, short *p, int c)
 {
-    unsigned short *e = (unsigned short *)FUN_00152ae0(1);
+    unsigned short *e = (unsigned short *)stage_getParamSection(1);
     unsigned short buf[2];
     int i;
     int n;

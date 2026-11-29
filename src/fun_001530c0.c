@@ -5,7 +5,7 @@ typedef struct E { unsigned short a, b; int c, d, e, f; } E;
 /* FUN_001530c0 0x1530C0, 144 bytes */
 int FUN_001530c0(E *dst, int idx)
 {
-    unsigned short *tbl = (unsigned short *)FUN_00152ae0(9);
+    unsigned short *tbl = (unsigned short *)stage_getParamSection(9);
     int r = *tbl < idx;
     E *base = (E *)(tbl + 1);
     E *src;

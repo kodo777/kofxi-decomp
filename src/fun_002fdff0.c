@@ -5,7 +5,8 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void (*g_1dfbe80)(void);
 
 /* fun_002fdff0 0x2FDFF0, 112 bytes */
-void FUN_002fdff0(int a, void (*cb)(void))
+/* desc: Loads a message, stores the follow-up callback and shows it with a 2-frame wait. */
+void menu_showMessageBrief(int a, void (*cb)(void))
 {
     FUN_001a4740(a & 0xffff);
     if (cb != 0) {

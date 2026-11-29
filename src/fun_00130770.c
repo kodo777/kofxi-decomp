@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void FUN_0019f300(char *s);
-extern void FUN_0018f5a0(void);
+extern void file_freeLoadSlots(void);
 
 /* fun_00130770 0x130770, 112 bytes */
 /* desc: frees the two ranking resources; called by the ranking exit handler */
@@ -13,5 +13,5 @@ void scene_AttractRankingRelease(void)
     }
     FUN_0019f300(s_35c428);
     FUN_00322a70();
-    FUN_0018f5a0();
+    file_freeLoadSlots();
 }

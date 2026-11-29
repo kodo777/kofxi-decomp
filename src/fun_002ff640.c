@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-/* FUN_002ff640 0x2FF640, 80 bytes */
-void FUN_002ff640(void)
+/* save_readFiles 0x2FF640, 80 bytes */
+/* desc: Reads the save files and shows the success or failure message. */
+void save_readFiles(void)
 {
     if (FUN_002fe770() > 0) {
-        FUN_002fe060(14, 0);
+        menu_showMessageTimed(14, 0);
     } else {
-        FUN_002fe0d0(17, FUN_002ff230);
+        menu_showMessageConfirm(17, save_readAskStart);
     }
 }

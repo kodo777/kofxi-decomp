@@ -5,7 +5,7 @@
 int FUN_00152b10(void)
 {
     if (g_stageId < 9) {
-        unsigned short *p = (unsigned short *)FUN_00152ae0(2);
+        unsigned short *p = (unsigned short *)stage_getParamSection(2);
         g_stage.w = p[0];
         g_stage.h = p[1];
     } else {

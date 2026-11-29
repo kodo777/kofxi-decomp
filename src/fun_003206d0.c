@@ -19,7 +19,7 @@ int FUN_003206d0(void)
             g_1dc03f8[i] = FUN_0032c8b0(3, i + 1);
             i++;
         } while (i == 0);
-        FUN_0018f5a0();
+        file_freeLoadSlots();
         g_1dc03f0 = 0x20;
         break;
     case 0x20:

@@ -17,6 +17,6 @@ void scene_resetSystems(void)
     gfx_swapQueue();
     FUN_003036c0();
     FUN_003036e0();
-    FUN_0012f670();
+    gfx_resetKeyedTable();
     FUN_00303750();
 }

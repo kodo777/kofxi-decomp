@@ -4,7 +4,7 @@ extern char s_35d840[];
 extern int g_4159c0[];
 extern int g_415608;
 extern void FUN_0019f300(char *s);
-extern void FUN_0018f5a0(void);
+extern void file_freeLoadSlots(void);
 
 /* scene_CharaSelectRelease 0x131C70, 96 bytes */
 /* desc: frees chara select resources and clears its tables; called from the chara select exit */
@@ -23,5 +23,5 @@ void scene_CharaSelectRelease(void)
         p++;
     } while (i < 54);
     g_415608 = 0;
-    FUN_0018f5a0();
+    file_freeLoadSlots();
 }

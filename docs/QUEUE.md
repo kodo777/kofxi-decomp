@@ -363,7 +363,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 351 | 0x149d90 | FUN_00149d90 | 48 | leaf | - |  | matched | src/fun_00149d90.c |
 | 352 | 0x149dc0 | FUN_00149dc0 | 48 | leaf | - |  | matched | src/fun_00149dc0.c |
 | 353 | 0x152810 | FUN_00152810 | 48 | leaf | - |  | matched | src/fun_00152810.c |
-| 354 | 0x152ae0 | FUN_00152ae0 | 48 | leaf | - |  | matched | src/fun_00152ae0.c |
+| 354 | 0x152ae0 | stage_getParamSection | 48 | leaf | - |  | matched | src/fun_00152ae0.c |
 | 355 | 0x153340 | FUN_00153340 | 48 | leaf | - |  | matched | src/fun_00153340.c |
 | 356 | 0x1565e0 | FUN_001565e0 | 48 | leaf | - |  | matched | src/fun_001565e0.c |
 | 357 | 0x156690 | fx_opWaitOwnerFlag20 | 48 | leaf | - |  | matched | src/fun_00156690.c |
@@ -454,7 +454,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 442 | 0x18dc20 | FUN_0018dc20 | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
 | 443 | 0x18dd60 | FUN_0018dd60 | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
 | 444 | 0x18ddf0 | FUN_0018ddf0 | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
-| 445 | 0x18f3e0 | FUN_0018f3e0 | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
+| 445 | 0x18f3e0 | file_resetGamePlayBufferPtrs | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
 | 446 | 0x192d60 | FUN_00192d60 | 64 | leaf | - |  | matched | src/fun_00192d60.c |
 | 447 | 0x193f30 | FUN_00193f30 | 64 | leaf | - |  | matched | src/fun_00193f30.c |
 | 448 | 0x193f70 | FUN_00193f70 | 64 | leaf | - |  | matched | src/fun_00193f70.c |
@@ -674,7 +674,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
 | 663 | 0x341640 | FUN_00341640 | 128 | leaf | - |  | matched | src/fun_00341640.c |
 | 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked tier 20261126-092500: 80% -> 96.2% (gain) / batch note: best 96.2%: pragma push/opt_strength_reduction off/no_branch_likely on/pop + for(i=0,s=g_35c258,k=0;...) with p=&g_411d20[k], j=0 before lo/hi, *p = j ? hi : lo, decl order s before k (94.7->96.2). Left: g_411d20 base in v1 and lo in a1 (target base a1, lo v1), and target has an extra nop after else-arm move v0,v1 before the join (ours 1 word short). Untried: if(j)*p=hi;else *p=lo; (separate stores), lo/hi decl order, opt_repositioncode for the nop |
-| 665 | 0x12f670 | FUN_0012f670 | 144 | leaf | - |  | matched | src/fun_0012f670.c |
+| 665 | 0x12f670 | gfx_resetKeyedTable | 144 | leaf | - |  | matched | src/fun_0012f670.c |
 | 666 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
 | 668 | 0x1429e0 | FUN_001429e0 | 144 | leaf | fpu |  | matched | src/fun_001429e0.c |
@@ -686,7 +686,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 674 | 0x162ff0 | side_countFreeExtraSlots | 144 | leaf | - |  | matched | src/fun_00162ff0.c |
 | 675 | 0x1644c0 | bullet_countFreeSlots | 144 | leaf | - |  | matched | src/fun_001644c0.c |
 | 676 | 0x164550 | bullet_findFreeSlot | 144 | leaf | - |  | matched | src/fun_00164550.c |
-| 677 | 0x171cb0 | FUN_00171cb0 | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
+| 677 | 0x171cb0 | pad_getButtons | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
 | 678 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
 | 679 | 0x17ab20 | result_cmdKillObj | 144 | leaf | - |  | matched | src/fun_0017ab20.c |
 | 680 | 0x17af80 | result_resetObjTables | 144 | leaf | - |  | matched | src/fun_0017af80.c |
@@ -758,7 +758,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 746 | 0x13adf0 | FUN_0013adf0 | 208 | leaf | - |  | matched | src/fun_0013adf0.c |
 | 747 | 0x1432f0 | FUN_001432f0 | 208 | leaf | - |  | matched | src/fun_001432f0.c |
 | 748 | 0x1433c0 | FUN_001433c0 | 208 | leaf | - |  | matched | src/fun_001433c0.c |
-| 749 | 0x156450 | FUN_00156450 | 208 | leaf | - |  | matched | src/fun_00156450.c |
+| 749 | 0x156450 | side_setActorsFlag100 | 208 | leaf | - |  | matched | src/fun_00156450.c |
 | 750 | 0x156c50 | fx_opWaitTimerByMode | 208 | leaf | - |  | matched | src/fun_00156c50.c |
 | 751 | 0x171be0 | FUN_00171be0 | 208 | leaf | rodata1 |  | matched | src/fun_00171be0.c |
 | 752 | 0x177350 | FUN_00177350 | 208 | leaf | - |  | matched | src/fun_00177350.c |
@@ -851,7 +851,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 839 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
 | 840 | 0x156fc0 | fx_opRampDimLevel | 352 | leaf | fpu |  | matched | src/fun_00156fc0.c |
 | 841 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
-| 842 | 0x15c450 | FUN_0015c450 | 352 | leaf | - |  | matched | src/fun_0015c450.c |
+| 842 | 0x15c450 | fx_resetScreenDimState | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 843 | 0x15ca80 | gfx_selectQuadSide | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
 | 844 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_00190dd0.c |
 | 845 | 0x196f10 | FUN_00196f10 | 352 | leaf | - |  | matched | src/fun_00196f10.c |
@@ -1232,7 +1232,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1220 | 0x1503a0 | FUN_001503a0 | 64 | rest | calls3 | 001502a0 001503e0 00150570 | matched | src/fun_001503a0.c |
 | 1221 | 0x153830 | FUN_00153830 | 64 | rest | calls2 | 00153640 001537d0 | matched | src/fun_00153830.c |
 | 1222 | 0x1566c0 | fx_opWaitOwnerAnimFlag | 64 | rest | calls1 | 001601b0 | matched | src/fun_001566c0.c |
-| 1223 | 0x15dbf0 | FUN_0015dbf0 | 64 | rest | calls3 | 00155940 00155dc0 0015e550 | matched | src/fun_0015dbf0.c |
+| 1223 | 0x15dbf0 | scene_WinQuoteExit | 64 | rest | calls3 | 00155940 00155dc0 0015e550 | matched | src/fun_0015dbf0.c |
 | 1224 | 0x162030 | FUN_00162030 | 64 | rest | calls1 | 00161e80 | matched | src/fun_00162030.c |
 | 1225 | 0x163bd0 | scene_ReturnToTitleResetSides | 64 | rest | calls2 | scene_change side_resetByMode | matched | src/fun_00163bd0.c |
 | 1226 | 0x163c10 | scene_ReturnToTitleExit | 64 | rest | calls3 | slots_releaseAll task_initPool 00155dc0 | matched | src/fun_00163c10.c |
@@ -1241,8 +1241,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1229 | 0x167220 | FUN_00167220 | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
 | 1230 | 0x1677c0 | FUN_001677c0 | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
 | 1231 | 0x169f60 | FUN_00169f60 | 64 | rest | calls1 | 001684e0 | matched | src/fun_00169f60.c |
-| 1232 | 0x170ae0 | FUN_00170ae0 | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/scene_cntdemoa.c |
-| 1233 | 0x170c70 | FUN_00170c70 | 64 | rest | calls3 | 00155940 00155dc0 00171790 | matched | src/fun_00170c70.c |
+| 1232 | 0x170ae0 | scene_ContinueExit | 64 | rest | calls3 | 00155940 00155dc0 00171160 | matched | src/scene_cntdemoa.c |
+| 1233 | 0x170c70 | scene_CntDemoBExit | 64 | rest | calls3 | 00155940 00155dc0 00171790 | matched | src/fun_00170c70.c |
 | 1234 | 0x1726b0 | FUN_001726b0 | 64 | rest | calls1 | 001731c0 | matched | src/fun_001726b0.c |
 | 1235 | 0x175e70 | scene_requestId06 | 64 | rest | calls1 | 00156380 | matched | src/fun_00175e70.c |
 | 1236 | 0x1763f0 | result_loadTask | 64 | rest | calls2 | scene_change 0019f290 | matched | src/fun_001763f0.c |
@@ -1253,7 +1253,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1241 | 0x17a9c0 | result_cmdCreateMessTask | 64 | rest | calls1 | 001765d0 | matched | src/fun_0017a9c0.c |
 | 1242 | 0x17aab0 | FUN_0017aab0 | 64 | rest | calls1 | 0014e3f0 | matched | src/fun_0017aab0.c |
 | 1243 | 0x17e810 | FUN_0017e810 | 64 | rest | calls4 | 00184840 00186e10 001897f0 00193de0 | matched | src/fun_0017e810.c |
-| 1244 | 0x17e940 | FUN_0017e940 | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
+| 1244 | 0x17e940 | file_freeGamePlayBuffers | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
 | 1245 | 0x17ec50 | FUN_0017ec50 | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
 | 1246 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
 | 1247 | 0x18dc80 | FUN_0018dc80 | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
@@ -1261,7 +1261,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1249 | 0x18f420 | FUN_0018f420 | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
 | 1250 | 0x191c00 | FUN_00191c00 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191c00.c |
 | 1251 | 0x191cb0 | FUN_00191cb0 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191cb0.c |
-| 1252 | 0x193a80 | FUN_00193a80 | 64 | rest | calls3 | 00155940 00155dc0 00193d10 | matched | src/fun_00193a80.c |
+| 1252 | 0x193a80 | scene_Id30AExit | 64 | rest | calls3 | 00155940 00155dc0 00193d10 | matched | src/fun_00193a80.c |
 | 1253 | 0x19adb0 | FUN_0019adb0 | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0019adb0.c |
 | 1254 | 0x19c790 | FUN_0019c790 | 64 | rest | calls1 | array_setS16 | matched | src/fun_0019c790.c |
 | 1255 | 0x19cb70 | FUN_0019cb70 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cb70.c |
@@ -1279,9 +1279,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1267 | 0x209f00 | FUN_00209f00 | 64 | rest | calls1 | 002099d0 | matched | src/fun_00209f00.c |
 | 1268 | 0x209f40 | FUN_00209f40 | 64 | rest | calls2 | 001a3420 002099d0 | matched | src/fun_00209f40.c |
 | 1269 | 0x209fd0 | FUN_00209fd0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00209fd0.c |
-| 1270 | 0x2fec10 | FUN_002fec10 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | matched | src/fun_002fec10.c |
-| 1271 | 0x2ff1b0 | FUN_002ff1b0 | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | matched | src/fun_002ff1b0.c |
-| 1272 | 0x2ff1f0 | FUN_002ff1f0 | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | matched | src/fun_002ff1f0.c |
+| 1270 | 0x2fec10 | save_startWriteFlow | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | matched | src/fun_002fec10.c |
+| 1271 | 0x2ff1b0 | save_writeFiles | 64 | rest | calls3 | 002fe060 002fe0d0 002fe460 | matched | src/fun_002ff1b0.c |
+| 1272 | 0x2ff1f0 | save_startReadFlow | 64 | rest | calls3 | 001a4610 002fd030 002fdfa0 | matched | src/fun_002ff1f0.c |
 | 1273 | 0x2fff50 | FUN_002fff50 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_002fff50.c |
 | 1274 | 0x300450 | FUN_00300450 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_00300450.c |
 | 1275 | 0x3007f0 | FUN_003007f0 | 64 | rest | calls2 | 001a4610 002fdfa0 | matched | src/fun_003007f0.c |
@@ -1337,7 +1337,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1325 | 0x3507a0 | net_roomInfoAwaitReply | 64 | rest | calls3,rodata1 | 0010f948 003436e0 00347260 | matched | src/fun_003507a0.c |
 | 1326 | 0x351ee0 | net_resultSendInit | 64 | rest | calls2 | 002099d0 00224c60 | matched | src/fun_00351ee0.c |
 | 1327 | 0x1300e0 | scene_AttractRankingLoop | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_001300e0.c |
-| 1328 | 0x130130 | FUN_00130130 | 80 | rest | calls4 | 00130770 001548d0 00155940 00155dc0 | matched | src/fun_00130130.c |
+| 1328 | 0x130130 | scene_AttractRankingExit | 80 | rest | calls4 | 00130770 001548d0 00155940 00155dc0 | matched | src/fun_00130130.c |
 | 1329 | 0x139560 | scene_OrderSelectWaitExit | 80 | rest | calls1 | scene_change | matched | src/fun_00139560.c |
 | 1330 | 0x13afc0 | scene_OrderSelectDebugLoop | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
 | 1331 | 0x13cee0 | FUN_0013cee0 | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
@@ -1387,7 +1387,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1375 | 0x18de30 | FUN_0018de30 | 80 | rest | calls1 | 0018ddf0 | matched | src/fun_0018de30.c |
 | 1376 | 0x18e310 | FUN_0018e310 | 80 | rest | calls1 | 0018d740 | matched | src/fun_0018e310.c |
 | 1377 | 0x18e750 | FUN_0018e750 | 80 | rest | calls3 | 001a3db0 001a4370 heap_allocFirstFit64 | matched | src/fun_0018e750.c |
-| 1378 | 0x18f5a0 | FUN_0018f5a0 | 80 | rest | calls1 | 0018f420 | matched | src/fun_0018f5a0.c |
+| 1378 | 0x18f5a0 | file_freeLoadSlots | 80 | rest | calls1 | 0018f420 | matched | src/fun_0018f5a0.c |
 | 1379 | 0x18f880 | FUN_0018f880 | 80 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_0018f880.c |
 | 1380 | 0x190d20 | FUN_00190d20 | 80 | rest | calls2 | 0018fcc0 0018feb0 | matched | src/fun_00190d20.c |
 | 1381 | 0x191b10 | FUN_00191b10 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191b10.c |
@@ -1410,7 +1410,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1398 | 0x20a1d0 | FUN_0020a1d0 | 80 | rest | calls6 | 001a47c0 002099d0 task_setOrCreate 0020a220 0021fc08 00225ef | matched | src/fun_0020a1d0.c |
 | 1399 | 0x20bb80 | FUN_0020bb80 | 80 | rest | calls1 | 0020aa20 | matched | src/fun_0020bb80.c |
 | 1400 | 0x2fdfa0 | FUN_002fdfa0 | 80 | rest | calls2 | 002099d0 gfx_setFadeColors | matched | src/fun_002fdfa0.c |
-| 1401 | 0x2ff640 | FUN_002ff640 | 80 | rest | calls3 | 002fe060 002fe0d0 002fe770 | matched | src/fun_002ff640.c |
+| 1401 | 0x2ff640 | save_readFiles | 80 | rest | calls3 | 002fe060 002fe0d0 002fe770 | matched | src/fun_002ff640.c |
 | 1402 | 0x302ba0 | FUN_00302ba0 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302ba0.c |
 | 1403 | 0x302d10 | FUN_00302d10 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d10.c |
 | 1404 | 0x302d60 | FUN_00302d60 | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302d60.c |
@@ -1640,9 +1640,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1628 | 0x20d6c0 | FUN_0020d6c0 | 112 | rest | calls1 | 0020d5c0 | matched | src/fun_0020d6c0.c |
 | 1629 | 0x20da00 | FUN_0020da00 | 112 | rest | calls1 | 0020b3f0 | matched | src/fun_0020da00.c |
 | 1630 | 0x20e790 | FUN_0020e790 | 112 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e790.c |
-| 1631 | 0x2fdff0 | FUN_002fdff0 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fdff0.c |
-| 1632 | 0x2fe060 | FUN_002fe060 | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe060.c |
-| 1633 | 0x2feee0 | FUN_002feee0 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002feee0.c |
+| 1631 | 0x2fdff0 | menu_showMessageBrief | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fdff0.c |
+| 1632 | 0x2fe060 | menu_showMessageTimed | 112 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe060.c |
+| 1633 | 0x2feee0 | save_writeFormatCard | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002feee0.c |
 | 1634 | 0x2ff690 | FUN_002ff690 | 112 | rest | calls4 | 001a4610 002099d0 002fd030 002fdfa0 | matched | src/fun_002ff690.c |
 | 1635 | 0x2ffa40 | FUN_002ffa40 | 112 | rest | calls4 | 0011ed18 0011f348 002fe060 002fe0d0 | matched | src/fun_002ffa40.c |
 | 1636 | 0x300780 | FUN_00300780 | 112 | rest | calls1 | 003013a0 | matched | src/fun_00300780.c |
@@ -1699,7 +1699,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1687 | 0x147b20 | FUN_00147b20 | 128 | rest | calls4 | 00143850 math_compareOp actor_getSide 0018a520 | matched | src/fun_00147b20.c |
 | 1688 | 0x14a930 | FUN_0014a930 | 128 | rest | calls2 | 0018b4f0 0018b5a0 | matched | src/fun_0014a930.c |
 | 1689 | 0x14c6e0 | FUN_0014c6e0 | 128 | rest | calls6,rodata1 | 001284a8 0014b8a0 0014be50 0014c130 0014c760 001b3fa8 | matched | src/fun_0014c6e0.c |
-| 1690 | 0x151a70 | FUN_00151a70 | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
+| 1690 | 0x151a70 | stage_updateEffects | 128 | rest | calls3 | 00152930 00152c60 00153470 | matched | src/fun_00151a70.c |
 | 1691 | 0x152150 | FUN_00152150 | 128 | rest | calls2 | stage_outcode cam_outcode | matched | src/fun_00152150.c |
 | 1692 | 0x154680 | FUN_00154680 | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | matched | src/fun_00154680.c |
 | 1693 | 0x156910 | fx_setScreenColor | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
@@ -1743,7 +1743,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1731 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | matched | src/fun_0020dda0.c |
 | 1732 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | matched | src/fun_0020e440.c |
 | 1733 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | matched | src/fun_0020e910.c |
-| 1734 | 0x2fe0d0 | FUN_002fe0d0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe0d0.c |
+| 1734 | 0x2fe0d0 | menu_showMessageConfirm | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe0d0.c |
 | 1735 | 0x2ffab0 | FUN_002ffab0 | 128 | rest | calls4,rodata1 | 0011ed18 0011f028 002fdfa0 002fe270 | matched | src/fun_002ffab0.c |
 | 1736 | 0x2ffed0 | FUN_002ffed0 | 128 | rest | calls5 | 0014c2e0 scene_setNext 001a4610 002fdfa0 002fe1b0 | matched | src/fun_002ffed0.c |
 | 1737 | 0x3008e0 | FUN_003008e0 | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003008e0.c |
@@ -1820,7 +1820,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1808 | 0x208c60 | FUN_00208c60 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00208c60.c |
 | 1809 | 0x2097a0 | FUN_002097a0 | 144 | rest | calls1 | 00209730 | matched | src/fun_002097a0.c |
 | 1810 | 0x20da70 | FUN_0020da70 | 144 | rest | calls1 | 0020da00 | matched | src/fun_0020da70.c |
-| 1811 | 0x2fe3d0 | FUN_002fe3d0 | 144 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe3d0.c |
+| 1811 | 0x2fe3d0 | menu_showChoiceAllModes | 144 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe3d0.c |
 | 1812 | 0x307a00 | stage_findChildByName | 144 | rest | calls1 | 00129e28 | matched | src/fun_00307a00.c |
 | 1813 | 0x308730 | stage_findNodeInTree | 144 | rest | calls2 | 00129e28 00308730 | matched | src/fun_00308730.c |
 | 1814 | 0x312790 | FUN_00312790 | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | matched | src/fun_00312790.c |
@@ -1907,8 +1907,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1895 | 0x209e60 | FUN_00209e60 | 160 | rest | calls7 | 00156350 001a47c0 001a48c0 002099d0 task_setOrCreate 00225ef | matched | src/fun_00209e60.c |
 | 1896 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | failed | best 99.6%: only the lhu temp register differs (ours a0, target t1); tried while/for/continue, int/ushort/unsigned temp local, const local for 128, for(;;) with break |
 | 1897 | 0x20e6f0 | FUN_0020e6f0 | 160 | rest | calls2 | 0020a510 0020bb80 | matched | src/fun_0020e6f0.c |
-| 1898 | 0x2fe330 | FUN_002fe330 | 160 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe330.c |
-| 1899 | 0x2ff3d0 | FUN_002ff3d0 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | matched | src/fun_002ff3d0.c |
+| 1898 | 0x2fe330 | menu_showChoiceTimeout | 160 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe330.c |
+| 1899 | 0x2ff3d0 | save_readCheckData | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 002fe0d0 | matched | src/fun_002ff3d0.c |
 | 1900 | 0x300d40 | FUN_00300d40 | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 003008e0 00300960 | matched | src/fun_00300d40.c |
 | 1901 | 0x307630 | FUN_00307630 | 160 | rest | calls3 | 00102810 0010cee0 00307610 | deferred | deferred: parked tier 20261121-120507: no gain (94.5% -> 94.5%) on a second opus attempt / was failed: best 94.5%: addiu %lo(g_700000d0) still scheduled before lui 0x1000 (target: after lui hi(g_1d11db0)). Parked retry tried: 192-byte record struct view of g_700000d0 indexed by n (94.5%, same), volatile on both g_700000c0 stores (94.5%, same), n*192 + (int)g_700000d0 operand swap (worse, regs swap). Insensitive to volatility/indexing form; next: permuter |
 | 1902 | 0x308ad0 | stage_resolveSection8Nodes | 160 | rest | calls3 | 003087c0 00308800 00308860 | matched | src/fun_00308ad0.c |
@@ -1949,7 +1949,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1937 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | parked | parked tier 20261127-082030: 97.7% (structural 1 non-register, 6 register of 44 words) -> permuter / batch note: best 97.7%: head reg alloc unchanged (n/idx/tbl v1/a0/a1 vs a1/v1/a0, slt dest v1 vs v0, bnez vs bnezl); parked tier 20261127 tried: int n (97.7%), early return n<idx (80.1%, beqzl at+b), #pragma opt_common_subs off (worse, loop regs rotate + extra moves), static inline loop helper (worse, s1 spill), tbl assigned before n (97.7%, no effect); permuter candidate |
 | 1938 | 0x153470 | FUN_00153470 | 176 | rest | calls2 | 0019f2b0 0019f3a0 | matched | src/fun_00153470.c |
 | 1939 | 0x158800 | fx_cmdSpawnIssueCode | 176 | rest | calls1 | 00164aa0 | matched | src/fun_00158800.c |
-| 1940 | 0x159ef0 | FUN_00159ef0 | 176 | rest | calls2 | 00156910 00164aa0 | matched | src/fun_00159ef0.c |
+| 1940 | 0x159ef0 | fx_createScreenFlashTask | 176 | rest | calls2 | 00156910 00164aa0 | matched | src/fun_00159ef0.c |
 | 1941 | 0x160c20 | FUN_00160c20 | 176 | rest | calls1 | 00161010 | matched | src/fun_00160c20.c |
 | 1942 | 0x168d60 | FUN_00168d60 | 176 | rest | calls2 | 0018ad40 0018de30 | matched | src/fun_00168d60.c |
 | 1943 | 0x16be50 | FUN_0016be50 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016be50.c |
@@ -2079,8 +2079,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2067 | 0x20d790 | FUN_0020d790 | 192 | rest | calls1 | 0020d600 | matched | src/fun_0020d790.c |
 | 2068 | 0x20dc30 | FUN_0020dc30 | 192 | rest | calls2 | 0020a360 0020da70 | matched | src/fun_0020dc30.c |
 | 2069 | 0x20de20 | FUN_0020de20 | 192 | rest | calls2 | 0020a360 0020dcf0 | matched | src/fun_0020de20.c |
-| 2070 | 0x2fe1b0 | FUN_002fe1b0 | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe1b0.c |
-| 2071 | 0x2fe270 | FUN_002fe270 | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe270.c |
+| 2070 | 0x2fe1b0 | menu_showChoiceDefaultFirst | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe1b0.c |
+| 2071 | 0x2fe270 | menu_showChoiceDefaultSecond | 192 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe270.c |
 | 2072 | 0x306c90 | pause_returnToMenuPage | 192 | rest | calls2 | 00301ae0 003059e0 | matched | src/fun_00306c90.c |
 | 2073 | 0x30ba60 | FUN_0030ba60 | 192 | rest | calls1 | 0030b980 | matched | src/fun_0030ba60.c |
 | 2074 | 0x32be50 | obj_scriptOpSetVarRandom | 192 | rest | calls1,fpu | 0019f230 | matched | src/fun_0032be50.c |
@@ -2142,7 +2142,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2130 | 0x20b8e0 | FUN_0020b8e0 | 208 | rest | calls1 | 0020b020 | matched | src/fun_0020b8e0.c |
 | 2131 | 0x20df80 | FUN_0020df80 | 208 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020df80.c |
 | 2132 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | matched | src/fun_0020e370.c |
-| 2133 | 0x2fee10 | FUN_002fee10 | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | matched | src/fun_002fee10.c |
+| 2133 | 0x2fee10 | save_writeFormatStart | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | matched | src/fun_002fee10.c |
 | 2134 | 0x307b90 | stage_resetModelState | 208 | rest | calls2 | 00103a48 00103cc0 | matched | src/fun_00307b90.c |
 | 2135 | 0x30b980 | FUN_0030b980 | 208 | rest | calls1 | sceVu0CopyVector | matched | src/fun_0030b980.c |
 | 2136 | 0x31f390 | FUN_0031f390 | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | matched | src/fun_0031f390.c |
@@ -2276,7 +2276,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2264 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 00342c10 00342ca0 | matched | src/fun_00205650.c |
 | 2265 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | matched | src/fun_00205860.c |
 | 2266 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | matched | src/fun_0020d030.c |
-| 2267 | 0x2fef50 | FUN_002fef50 | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | matched | src/fun_002fef50.c |
+| 2267 | 0x2fef50 | save_writeCheckSpace | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | matched | src/fun_002fef50.c |
 | 2268 | 0x2ff940 | FUN_002ff940 | 256 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fdff0 002fe0d0 002fe270 | matched | src/fun_002ff940.c |
 | 2269 | 0x307a90 | FUN_00307a90 | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a90.c |
 | 2270 | 0x328600 | director_spriteOpStartChild | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | matched | src/fun_00328600.c |
@@ -2485,7 +2485,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2473 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | parked | parked tier 20261125-232259: 86.1% -> 88.7% (gain) / batch note: best 88.7% (was 86.1%): long RETURN type removes the dsll32/dsra32 tail (r long already); 1L constants + default: in 0x40 inner switch -> 88.7%. opt_repositioncode pragma made it worse (82.5%). Left: s0 constants are addiu not daddiu (target daddiu: try long long r, or (long) casts, or r declared after t1/t2), and 0x40 inner case 0x50 must be its own 's0=1; b end' block after the 0x40 body (target beq v0,a0 + nop) while 0x60 stays beql: try case 0x50 body with two statements/goto, or if-chain for that inner switch |
 | 2474 | 0x168f40 | FUN_00168f40 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | matched | src/fun_00168f40.c |
 | 2475 | 0x16a750 | FUN_0016a750 | 352 | rest | calls2,fpu | 003128d0 00312900 | matched | src/fun_0016a750.c |
-| 2476 | 0x1745f0 | FUN_001745f0 | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | matched | src/fun_001745f0.c |
+| 2476 | 0x1745f0 | pad_checkPauseRequest | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | matched | src/fun_001745f0.c |
 | 2477 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
 | 2478 | 0x18a9f0 | FUN_0018a9f0 | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
 | 2479 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
@@ -2494,7 +2494,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2482 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | matched | src/fun_0020c180.c |
 | 2483 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | matched | src/fun_0020c2e0.c |
 | 2484 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c600.c |
-| 2485 | 0x2ff050 | FUN_002ff050 | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | matched | src/fun_002ff050.c |
+| 2485 | 0x2ff050 | save_writeCheckCard | 352 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe0d0 002fe270 002fea | matched | src/fun_002ff050.c |
 | 2486 | 0x2fff90 | FUN_002fff90 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | matched | src/fun_002fff90.c |
 | 2487 | 0x300490 | FUN_00300490 | 352 | rest | calls4 | 0011ed18 0011ee38 002099d0 002fe270 | matched | src/fun_00300490.c |
 | 2488 | 0x3090f0 | FUN_003090f0 | 352 | rest | calls1 | 003087c0 | matched | src/fun_003090f0.c |
@@ -2569,7 +2569,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2557 | 0x1a11f0 | FUN_001a11f0 | 400 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | matched | src/fun_001a11f0.c |
 | 2558 | 0x204fa0 | FUN_00204fa0 | 400 | rest | calls2 | 00203960 00204480 | matched | src/fun_00204fa0.c |
 | 2559 | 0x20d430 | FUN_0020d430 | 400 | rest | calls6 | 00101150 001014c8 001017f0 0010cee0 0020d320 0020d380 | matched | src/fun_0020d430.c |
-| 2560 | 0x2fea80 | FUN_002fea80 | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | matched | src/fun_002fea80.c |
+| 2560 | 0x2fea80 | save_getExistingSizeKb | 400 | rest | calls2,rodata3 | 0011ed18 0011f028 | matched | src/fun_002fea80.c |
 | 2561 | 0x3005f0 | FUN_003005f0 | 400 | rest | calls7,rodata1 | 0011ed18 0011ee38 0011f028 002099d0 002fdff0 002fe1b0 002fe2 | matched | src/fun_003005f0.c |
 | 2562 | 0x300bb0 | FUN_00300bb0 | 400 | rest | calls7 | 0011ed18 0011ee38 001a4610 002099d0 002fe0d0 002fe1b0 003008 | matched | src/fun_00300bb0.c |
 | 2563 | 0x320d60 | scene_GamePlayLoadAll | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | matched | src/fun_00320d60.c |
@@ -2593,7 +2593,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2581 | 0x1a40d0 | FUN_001a40d0 | 416 | rest | calls8,rodata4 | 0011b970 0011c188 0011c3a8 0011c658 001284a8 001297c8 00129e | matched | src/fun_001a40d0.c |
 | 2582 | 0x1a4f20 | FUN_001a4f20 | 416 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4f20.c |
 | 2583 | 0x2062f0 | FUN_002062f0 | 416 | rest | calls2 | 00206190 002062c0 | parked | parked tier 20261126-092500: 93.3% -> 93.3% (no-gain) / batch note: best 93.3%: unchanged saved attempt. Tried 2026-11-26: optsweep hint #pragma opt_rotateloops off is WRONG here (target loops are rotated; pragma unrotates them, adds b/bnezl, far worse); static inline helper(dst,src,signed char *v) for the 2nd call (r folds to 3(s3), 7 regs, 90.7%); if(p[i]==0xff) continue + r=q+3 between the calls (same fold, 7 regs, 90.7%). Target has a nop in the beq delay slot and a nop after the 2nd jal before the loop-increment label in loop1 (ours fills beq slot with addiu r). Untried: r as a function-scope pointer assigned before loop / do-while, struct view of p (idx[3] + 3x9-byte records). |
-| 2584 | 0x2ff230 | FUN_002ff230 | 416 | rest | calls5 | 0011ed18 0011ee38 002099d0 002fe0d0 002fe270 | matched | src/fun_002ff230.c |
+| 2584 | 0x2ff230 | save_readAskStart | 416 | rest | calls5 | 0011ed18 0011ee38 002099d0 002fe0d0 002fe270 | matched | src/fun_002ff230.c |
 | 2585 | 0x328f50 | scene_GameOverDirectorTask | 416 | rest | calls12 | 0014bc30 scene_change 0018e750 0018f420 0018f460 0018f4b0 00 | matched | src/fun_00328f50.c |
 | 2586 | 0x340e10 | scene_GalleryViewer | 416 | rest | calls8 | 00301600 00301ae0 00302ae0 00302e50 00302ea0 0032fd40 003417 | matched | src/fun_00340e10.c |
 | 2587 | 0x3414a0 | FUN_003414a0 | 416 | rest | calls1,fpu | 003411b0 | deferred | deferred: parked tier 20261125-195908: no gain (84.8% -> 84.8%) on a second opus attempt / was failed: best 84.8%: parked-tier retry (3 attempts): peephole off alone gives same length, 82.3%; statement/decl order of t0(aa8)/a3(aac) has no effect - CW forward-substitutes single-use t0 into x so aac is computed first and t0 reconverted at once. Adding opt_propagation off fixes that (aa8 first, t0 kept in its own reg, reconverted late like target) but then 2048.0f (lui 0x4500/mtc1) is materialised once and shared instead of twice, 392 vs 404 bytes, 76.3%. Next: peephole off + opt_propagation off with 2048.0f defeated per use (e.g. opt_common_subs off too, or a separate constant per expression) |
@@ -2635,7 +2635,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2623 | 0x16e550 | FUN_0016e550 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016e550.c |
 | 2624 | 0x180c40 | FUN_00180c40 | 448 | rest | calls1 | 00180ba0 | matched | src/fun_00180c40.c |
 | 2625 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | matched | src/fun_001884c0.c |
-| 2626 | 0x2fec50 | FUN_002fec50 | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | matched | src/fun_002fec50.c |
+| 2626 | 0x2fec50 | save_writeAskStart | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | matched | src/fun_002fec50.c |
 | 2627 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030adb0.c |
 | 2628 | 0x311090 | scene_GamePlayStartBgm | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | matched | src/fun_00311090.c |
 | 2629 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |

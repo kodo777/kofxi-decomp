@@ -1,8 +1,8 @@
 /* NON-MATCHING best attempt: best 91.7% (saved attempt unchanged): parked retry 2026-11-26, 3 attempts: (1) optsweep hint push/opt_returnloopdepthinstatementvalue on/pop on the saved attempt = 86.6% objdiff (worse, though fewer words differ); (2) same but dropping opt_common_subs off = 84.1%: g_sceneId/g_gameMode now load once and the andi 0xffff before switch indices are gone (matches target), but CW CSEs andi(i,0xff) into an extra saved reg s0 at the loop top (frame 0x50 vs 0x40, s-regs shifted) and calls take s0; target passes s1 (i) directly to calls and redoes andi a0,s1,0xff only before each sllv; (3) + opt_propagation off = 84.0%, no change. Next: keep common_subs ON and find a source shape that stops the andi(i) CSE for the 1<<i bit tests only (e.g. a separate u8/int copy or macro for the shift operand, different i type), case 0x200 store order still differs */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00130130 FUN_00130130_shared_h
+#define scene_AttractRankingExit FUN_00130130_shared_h
 #define scene_OrderSelectExit FUN_001395b0_shared_h
-#define FUN_00170ae0 FUN_00170ae0_shared_h
+#define scene_ContinueExit FUN_00170ae0_shared_h
 #define FUN_0017b3d0 FUN_0017b3d0_shared_h
 #define FUN_0017baa0 FUN_0017baa0_shared_h
 #define scene_AttractTitleExit FUN_0017bca0_shared_h
@@ -16,9 +16,9 @@
 #define scene_MainMenu_C scene_MainMenu_C_shared_h
 #define side_flushPending side_flushPending_shared_h
 #include "symbols.h"
-#undef FUN_00130130
+#undef scene_AttractRankingExit
 #undef scene_OrderSelectExit
-#undef FUN_00170ae0
+#undef scene_ContinueExit
 #undef FUN_0017b3d0
 #undef FUN_0017baa0
 #undef scene_AttractTitleExit
@@ -41,12 +41,12 @@ void scene_ReturnToTitleExit(int);
 void FUN_0017baa0(int);
 void scene_OrderSelectExit(int);
 void scene_GamePlayNextRoundLoop(int);
-void FUN_00130130(int);
+void scene_AttractRankingExit(int);
 void FUN_00329560(int);
 void FUN_00329310(int);
 void FUN_0017b3d0(int);
-void FUN_0015dbf0(int);
-void FUN_00170ae0(int);
+void scene_WinQuoteExit(int);
+void scene_ContinueExit(int);
 void scene_AttractTitleExit(int);
 void scene_TitleToDemoExit(int);
 void FUN_00193980(int);
@@ -69,7 +69,7 @@ void FUN_00154ab0(void)
     unsigned char mode;
 
     for (; i < g_9bdaa0; i++) {
-        r = FUN_001745f0(i);
+        r = pad_checkPauseRequest(i);
         if (!r)
             continue;
         sid = g_sceneId;
@@ -222,14 +222,14 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     side_hideEntryPrompts();
-                    scene_setCurrent((int)FUN_00130130);
+                    scene_setCurrent((int)scene_AttractRankingExit);
                 } else {
                     scene_setNext(scene_Id200);
                     last = 2;
                     if (g_9bd9d0 == 255)
                         continue;
                     side_hideEntryPrompts();
-                    scene_setCurrent((int)FUN_00130130);
+                    scene_setCurrent((int)scene_AttractRankingExit);
                 }
                 break;
             case 6:
@@ -405,7 +405,7 @@ void FUN_00154ab0(void)
                 if (g_9bd9d0 == 255)
                     continue;
                 side_hideEntryPrompts();
-                scene_setCurrent((int)FUN_0015dbf0);
+                scene_setCurrent((int)scene_WinQuoteExit);
                 break;
             case 0:
             case 9:
@@ -439,7 +439,7 @@ void FUN_00154ab0(void)
                 if (g_9bd9d0 == 255)
                     continue;
                 side_hideEntryPrompts();
-                scene_setCurrent((int)FUN_00170ae0);
+                scene_setCurrent((int)scene_ContinueExit);
                 break;
             }
             break;

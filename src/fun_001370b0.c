@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0019f300(char *s);
-extern void FUN_0018f5a0(void);
+extern void file_freeLoadSlots(void);
 
 /* fun_001370b0 0x1370B0, 128 bytes */
 /* desc: releases tasks, slots, assets and leader select globals before leaving */
@@ -19,5 +19,5 @@ void scene_LeaderSelectRelease(void)
     g_415940 = 0;
     g_415944 = 0;
     g_415948 = 0;
-    FUN_0018f5a0();
+    file_freeLoadSlots();
 }

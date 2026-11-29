@@ -3,7 +3,7 @@
 /* FUN_00153150 0x153150, 160 bytes */
 int FUN_00153150(short *dst, int idx)
 {
-    unsigned short *tbl = (unsigned short *)FUN_00152ae0(8);
+    unsigned short *tbl = (unsigned short *)stage_getParamSection(8);
     int n = *tbl++;
     int bad = n < idx;
     int ret;

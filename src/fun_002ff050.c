@@ -2,34 +2,35 @@
 
 extern void FUN_0011ee38(int a, int b, int *c, int *d, int *e);
 
-/* FUN_002ff050 0x2FF050, 352 bytes */
-void FUN_002ff050(void)
+/* save_writeCheckCard 0x2FF050, 352 bytes */
+/* desc: Verifies card type, format and free space, then shows the saving notice. */
+void save_writeCheckCard(void)
 {
     int c, e, b, d;
 
     FUN_0011ee38(0, 0, &c, &d, &e);
     FUN_0011ed18(0, 0, &b);
     if (c != 2) {
-        FUN_002fe0d0(9, FUN_002fec50);
+        menu_showMessageConfirm(9, save_writeAskStart);
     } else if ((unsigned)(b + 2) < 2) {
-        FUN_002fe270(32, FUN_002fec70, 0);
+        menu_showChoiceDefaultSecond(32, FUN_002fec70, 0);
     } else if (e == 0) {
-        FUN_002fe270(2, FUN_002fee10, 0);
+        menu_showChoiceDefaultSecond(2, save_writeFormatStart, 0);
     } else {
         int r;
         if (d < 225) {
             FUN_0011f028(0, 0, s_4030e0, 0, -1, 0);
             FUN_0011ed18(0, 0, &b);
             if (b <= 0) {
-                FUN_002fe0d0(10, FUN_002fec50);
+                menu_showMessageConfirm(10, save_writeAskStart);
                 return;
             }
-            r = FUN_002fea80();
+            r = save_getExistingSizeKb();
             if (r >= 0 && r + d < 225) {
-                FUN_002fe0d0(10, FUN_002fec50);
+                menu_showMessageConfirm(10, save_writeAskStart);
                 return;
             }
         }
-        FUN_002fdff0(7, FUN_002ff1b0);
+        menu_showMessageBrief(7, save_writeFiles);
     }
 }

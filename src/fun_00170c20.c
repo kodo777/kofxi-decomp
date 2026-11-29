@@ -10,7 +10,7 @@ void scene_CntDemoBLoop(int a)
 {
     if (g_9b4830 != 0) {
         side_setReady();
-        scene_change(FUN_00170c70, a);
+        scene_change(scene_CntDemoBExit, a);
     }
     FUN_0031f4c0();
 }

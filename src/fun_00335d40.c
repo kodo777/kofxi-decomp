@@ -103,13 +103,13 @@ void FUN_00335d70(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrentAndNext((int)FUN_002fec10, (SceneFn)FUN_00335d70);
+            scene_setCurrentAndNext((int)save_startWriteFlow, (SceneFn)FUN_00335d70);
             g_1dde818 = 100;
         }
         break;
     case 5:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrentAndNext((int)FUN_002ff1f0, (SceneFn)FUN_00335d70);
+            scene_setCurrentAndNext((int)save_startReadFlow, (SceneFn)FUN_00335d70);
             g_1dde818 = 100;
         }
         break;

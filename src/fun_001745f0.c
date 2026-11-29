@@ -5,8 +5,9 @@ extern void FUN_0019f700(void *);
 extern void FUN_0019f6e0(int, void *);
 extern int FUN_001a3420(int, int, int);
 
-/* FUN_001745f0 0x1745F0, 352 bytes */
-int FUN_001745f0(int slot)
+/* pad_checkPauseRequest 0x1745F0, 352 bytes */
+/* desc: Checks a slot's controller and lock state and returns nonzero when its pause (start) input should be acted on. */
+int pad_checkPauseRequest(int slot)
 {
     struct { unsigned char hdr[24]; unsigned char t[1][3]; } s60;
     unsigned char sp30[48];

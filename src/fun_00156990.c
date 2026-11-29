@@ -35,7 +35,7 @@ int fx_opBeginScreenDim(unsigned char *p, Obj *o)
         break;
     }
     FUN_001527b0(0);
-    FUN_00156450(0);
+    side_setActorsFlag100(0);
     g_9b4070[(o->fDC & 0xc) >> 2]++;
     return 2;
 }

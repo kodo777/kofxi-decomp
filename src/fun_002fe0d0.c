@@ -5,8 +5,9 @@ extern void FUN_002fdca0(void);
 extern void FUN_002099d0(void (*fn)(void));
 extern void (*g_1dfbe80)(void);
 
-/* FUN_002fe0d0 0x2FE0D0, 128 bytes */
-void FUN_002fe0d0(int a, void (*cb)(void))
+/* menu_showMessageConfirm 0x2FE0D0, 128 bytes */
+/* desc: Loads a message and shows it with the single-callback handler chosen by game mode. */
+void menu_showMessageConfirm(int a, void (*cb)(void))
 {
     FUN_001a4740(a & 0xffff);
     if (cb != 0) {

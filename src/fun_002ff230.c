@@ -6,10 +6,11 @@ extern void FUN_002099d0(void (*f)(void));
 
 #define FP(f) ((void (*)(void))(int)(f))
 
-/* FUN_002ff230 0x2FF230, 32 bytes */
-void FUN_002ff230(void)
+/* save_readAskStart 0x2FF230, 32 bytes */
+/* desc: Load flow state that shows the initial choice message leading to the card check. */
+void save_readAskStart(void)
 {
-    FUN_002fe270(34, FUN_002ff250, 0);
+    menu_showChoiceDefaultSecond(34, FUN_002ff250, 0);
 }
 
 /* FUN_002ff250 0x2FF250 */
@@ -26,13 +27,13 @@ void FUN_002ff250(void)
         FUN_0011ed18(0, 0, &b);
         if (c != 2) {
             g_1cb0c20 = 1;
-            FUN_002fe0d0(16, FP(FUN_002ff230));
+            menu_showMessageConfirm(16, FP(save_readAskStart));
             return;
         }
         switch (b) {
         case -1:
             if (g_1cb0c20 != 0) {
-                FUN_002fe270(35, FUN_002ff250, 0);
+                menu_showChoiceDefaultSecond(35, FUN_002ff250, 0);
                 return;
             } else {
                 g_1cb0c20 = 1;
@@ -42,21 +43,21 @@ void FUN_002ff250(void)
                 i++;
                 if (i < 5)
                     continue;
-                FUN_002fe0d0(15, FUN_002ff230);
+                menu_showMessageConfirm(15, save_readAskStart);
                 return;
             }
-            FUN_002099d0(FUN_002ff3d0);
+            FUN_002099d0(save_readCheckData);
             return;
         case -2:
             if (g_1cb0c20 != 0) {
-                FUN_002fe270(35, FUN_002ff250, 0);
+                menu_showChoiceDefaultSecond(35, FUN_002ff250, 0);
             } else {
                 g_1cb0c20 = 1;
                 continue;
             }
             return;
         default:
-            FUN_002fe0d0(16, FP(FUN_002ff230));
+            menu_showMessageConfirm(16, FP(save_readAskStart));
             return;
         }
     } while (1);

@@ -20,20 +20,20 @@ void FUN_002ff700(void)
         FUN_0011ed18(0, 0, &c);
         if (a != 2) {
             g_1cb0c20 = 1;
-            FUN_002fe0d0(9, FP(FUN_002ffed0));
+            menu_showMessageConfirm(9, FP(FUN_002ffed0));
             return;
         }
         switch (c) {
         case -1:
             g_1cb0c28 = 1;
             if (g_1cb0c20 != 0) {
-                FUN_002fe270(12, FP(FUN_002ffab0), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(12, FP(FUN_002ffab0), FP(FUN_002ffed0));
                 return;
             }
             FUN_0011f028(0, 0, s_4030e0, 0, -1, 0);
             FUN_0011ed18(0, 0, &c);
             if (c > 0) {
-                FUN_002fe270(6, FP(FUN_002ffb30), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(6, FP(FUN_002ffb30), FP(FUN_002ffed0));
                 return;
             }
             g_1cb0c20 = 1;
@@ -42,7 +42,7 @@ void FUN_002ff700(void)
                 i++;
                 if (i < 5)
                     continue;
-                FUN_002fe270(2, FP(FUN_002ff960), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(2, FP(FUN_002ff960), FP(FUN_002ffed0));
                 return;
             }
             if (g_1cb0c28 != 0) {
@@ -55,18 +55,18 @@ void FUN_002ff700(void)
             if (a == 2) {
                 if (g_1cb0c20 != 0) {
                     g_1cb0c28 = 1;
-                    FUN_002fe270(12, FP(FUN_002ff700), FP(FUN_002ffed0));
+                    menu_showChoiceDefaultSecond(12, FP(FUN_002ff700), FP(FUN_002ffed0));
                 } else {
                     g_1cb0c20 = 1;
                     continue;
                 }
                 return;
             } else {
-                FUN_002fe0d0(9, FP(FUN_002ffed0));
+                menu_showMessageConfirm(9, FP(FUN_002ffed0));
                 return;
             }
         default:
-            FUN_002fe0d0(9, FP(FUN_002ffed0));
+            menu_showMessageConfirm(9, FP(FUN_002ffed0));
             return;
         }
     } while (1);

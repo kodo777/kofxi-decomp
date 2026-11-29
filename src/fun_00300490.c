@@ -19,14 +19,14 @@ loop:
         g_1cb0c20 = 1;
     }
     if (a != 2) {
-        FUN_002fe270(0, 0, (void (*)(void))(int)FUN_00300450);
+        menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_00300450);
         return;
     }
     switch (c) {
     case 0:
     case -1:
         if (a != 2) {
-            FUN_002fe270(0, 0, (void (*)(void))(int)FUN_00300490);
+            menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_00300490);
             return;
         }
         if (b == 0) {
@@ -43,10 +43,10 @@ loop:
             FUN_002099d0(FUN_002fda10);
             return;
         }
-        FUN_002fe270(0, 0, (void (*)(void))(int)FUN_00300490);
+        menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_00300490);
         return;
     default:
-        FUN_002fe270(0, 0, (void (*)(void))(int)FUN_00300490);
+        menu_showChoiceDefaultSecond(0, 0, (void (*)(void))(int)FUN_00300490);
         return;
     }
 }

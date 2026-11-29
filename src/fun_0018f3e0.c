@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018f3e0 0x18F3E0, 64 bytes */
-void FUN_0018f3e0(void)
+/* file_resetGamePlayBufferPtrs 0x18F3E0, 64 bytes */
+/* desc: Zeroes the gameplay buffer pointers and related handles without freeing them. */
+void file_resetGamePlayBufferPtrs(void)
 {
     g_9bbc00 = 0;
     g_9bb840 = 0;
