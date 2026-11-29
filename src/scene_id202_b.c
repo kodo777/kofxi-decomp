@@ -7,7 +7,7 @@ extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
 extern void gfx_setFadeColors(int, int, int);
 extern void FUN_002ff690(void);
-extern void FUN_003540b0(void);
+extern void scene_ChallengeSelectEnter(void);
 extern unsigned short g_9e9718;
 
 /* scene_MainMenu_B 0x306EC0, 288 bytes */
@@ -35,8 +35,8 @@ void scene_MainMenu_B(void)
     if (g_9e9718) {
         scene_setCurrent((int)FUN_00358030);
     } else if (FUN_002fd280()) {
-        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)FUN_003540b0);
+        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_ChallengeSelectEnter);
     } else {
-        scene_setCurrent((int)FUN_003540b0);
+        scene_setCurrent((int)scene_ChallengeSelectEnter);
     }
 }

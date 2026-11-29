@@ -11,7 +11,7 @@ void FUN_00150940(void)
 {
     g_92efd0 = 0;
     if (g_gameMode == 13) {
-        FUN_00350d10();
+        net_selectStage();
         return;
     }
     if (g_9ba208 & 0x100000) {

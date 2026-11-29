@@ -10,8 +10,9 @@ extern unsigned char (*g_1dfbf20)(void);
 extern void FUN_00353ec0(int);
 extern char s_405580[];
 
-/* FUN_003532a0 0x3532A0, 464 bytes */
-void FUN_003532a0(void)
+/* challenge_updateFight 0x3532A0, 464 bytes */
+/* desc: per-frame challenge mode fight update that runs the current challenge's check and handles clearing it */
+void challenge_updateFight(void)
 {
     unsigned char r;
     if (g_gameMode == 7 && g_9bd9d0 != 0xFF && (g_1d4d918 & 4)) {

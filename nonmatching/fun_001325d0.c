@@ -3,30 +3,30 @@
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define FUN_00171be0 FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
-#define FUN_00350e10 FUN_00350e10_shared_h
-#define FUN_00350ff0 FUN_00350ff0_shared_h
+#define net_sendCharaSelect FUN_00350e10_shared_h
+#define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00132290 FUN_00132290_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define FUN_00171be0 FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
-#define FUN_00350e10 FUN_00350e10_shared_h
-#define FUN_00350ff0 FUN_00350ff0_shared_h
+#define net_sendCharaSelect FUN_00350e10_shared_h
+#define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
 #undef FUN_00132290
 #undef menu_colorFromButtons
 #undef FUN_00171be0
 #undef FUN_00342e90
-#undef FUN_00350e10
-#undef FUN_00350ff0
+#undef net_sendCharaSelect
+#undef net_recvCharaSelect
 #undef Task
 #undef menu_colorFromButtons
 #undef FUN_00171be0
 #undef FUN_00342e90
-#undef FUN_00350e10
-#undef FUN_00350ff0
+#undef net_sendCharaSelect
+#undef net_recvCharaSelect
 #undef Task
 #include "../include/scene.h"
 
@@ -53,8 +53,8 @@ extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
 extern int FUN_00342e90(void);
-extern int FUN_00350ff0(void);
-extern int FUN_00350e10(void);
+extern int net_recvCharaSelect(void);
+extern int net_sendCharaSelect(void);
 extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 extern void FUN_0013adf0(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
@@ -150,7 +150,7 @@ void FUN_001325d0(Task *task)
             g_4159a0[side] = *((unsigned char *)sd + 0x130 + side * 32);
             if (g_gameMode == 13) {
                 int m = 1 << side;
-                if (!(g_415bf8 & m) && FUN_00350e10()) {
+                if (!(g_415bf8 & m) && net_sendCharaSelect()) {
                     g_415bf8 |= m & 0xFF;
                     sd->b50 |= 9;
                 }
@@ -323,7 +323,7 @@ void FUN_001325d0(Task *task)
     } else {
         if (g_gameMode == 13) {
             int m = 1 << side;
-            if (!(g_415bf8 & m) && FUN_00350ff0())
+            if (!(g_415bf8 & m) && net_recvCharaSelect())
                 g_415bf8 |= m & 0xFF;
         } else {
             g_415bf8 |= (1 << side) & 0xFF;

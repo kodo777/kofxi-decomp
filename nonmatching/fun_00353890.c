@@ -40,9 +40,9 @@ void FUN_00353890(void *arg)
         s->cnt++;
         if (s->cnt >= 301 || FUN_001a3420(g_9e9720, 0, 0x2000)) {
             if (!(g_1d4d918 & 0x100) && !(g_1d4d918 & 0x10000)) {
-                FUN_00352210();
+                challenge_resetUiState();
                 g_1dde7e0 = 0;
-                task_create(FUN_00353ce0, s_405580, 0, 0, 0);
+                task_create(challenge_closeBarsTask, s_405580, 0, 0, 0);
             }
             s->st++;
         }

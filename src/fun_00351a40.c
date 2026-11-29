@@ -17,8 +17,9 @@ extern char D_4054a8[];
 extern char D_4054b8[];
 extern char D_4054c0[];
 
-/* FUN_00351a40 0x351A40, 368 bytes */
-void FUN_00351a40(void)
+/* net_battleStartInit 0x351A40, 368 bytes */
+/* desc: sets up the random seed and on-screen win count strings, then waits for both peers to be ready */
+void net_battleStartInit(void)
 {
     g_1dfbe90 = 0;
     g_9e9488 = (g_9e9490 != 0) ^ 1;

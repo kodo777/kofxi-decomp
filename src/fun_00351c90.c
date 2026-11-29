@@ -67,5 +67,5 @@ void FUN_00351c90(void)
     }
     g_9e9478 = 0x1000000;
     FUN_002eccb0();
-    FUN_002099d0(FUN_00351ee0);
+    FUN_002099d0(net_resultSendInit);
 }

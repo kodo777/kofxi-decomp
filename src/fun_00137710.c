@@ -79,7 +79,7 @@ void scene_LeaderSelectCursorTask(PickTask *task)
                     return;
                 }
             } else if (g_gameMode == 0xD) {
-                if (p->lock != 1 && FUN_00351290() != 0) {
+                if (p->lock != 1 && net_sendLeaderSelect() != 0) {
                     p->lock = 1;
                     g_4159a0[p->side] = p->sel = s->b01;
                 }
@@ -89,7 +89,7 @@ void scene_LeaderSelectCursorTask(PickTask *task)
             }
             return;
         } else if (g_gameMode == 0xD) {
-            if (p->lock != 1 && FUN_00351300() != 0) {
+            if (p->lock != 1 && net_recvLeaderSelect() != 0) {
                 p->lock = 1;
                 g_4159a0[p->side] = p->sel = s->b01;
             }

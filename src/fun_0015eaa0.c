@@ -3,7 +3,7 @@
 
 extern unsigned char *g_9b4108;
 int FUN_00171b30(int, int);
-int FUN_00351c80(int);
+int net_getResultButtons(int);
 
 /* FUN_0015eaa0 0x15EAA0, 608 bytes */
 short FUN_0015eaa0(unsigned int side, unsigned char key, unsigned char dir, int flag)
@@ -45,7 +45,7 @@ short FUN_0015eaa0(unsigned int side, unsigned char key, unsigned char dir, int 
         if (key != 39) {
             unsigned int t;
             v = (unsigned short)FUN_00171b30(side, 1);
-            if (g_gameMode == 13) v = (unsigned short)FUN_00351c80(v);
+            if (g_gameMode == 13) v = (unsigned short)net_getResultButtons(v);
             t = (unsigned short)v;
             if (t & 0xf00) {
                 if (t & 0x100) bits = 0;

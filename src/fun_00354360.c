@@ -1,14 +1,15 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00354360 0x354360, 144 bytes */
-void FUN_00354360(void)
+/* pause_challengeRetryPage 0x354360, 144 bytes */
+/* desc: pause page that retries the challenge after the retry prompt */
+void pause_challengeRetryPage(void)
 {
     FUN_0015c2f0();
     scene_setCurrent((int)FUN_0030da70);
     FUN_0014b030();
     FUN_0033ba10();
-    FUN_003536a0();
+    challenge_resetForRetry();
     if (g_challenge.b00 == 0x13) {
         g_challenge.b0a = 0xC;
         FUN_0013b720();

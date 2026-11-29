@@ -5,8 +5,9 @@ extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
 
 #pragma opt_unroll_loops off
-/* FUN_003536a0 0x3536A0, 496 bytes */
-void FUN_003536a0(void)
+/* challenge_resetForRetry 0x3536A0, 496 bytes */
+/* desc: resets challenge and side state for a retry from the retry prompt and decrements one of the b45/b46 counters */
+void challenge_resetForRetry(void)
 {
     Side *s;
     int i;
@@ -63,5 +64,5 @@ void FUN_003536a0(void)
         c1--;
     (*(signed char *)&g_challenge.b45) = c1;
     (*(signed char *)&g_challenge.b46) = c2;
-    FUN_00352210();
+    challenge_resetUiState();
 }

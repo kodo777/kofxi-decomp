@@ -24,11 +24,11 @@ void D_3443F0(void)
             break;
         case 1:
             FUN_0014e3f0(0x126, 0);
-            FUN_00343630(FUN_00351fd0);
+            FUN_00343630(net_bootNtguiInit);
             break;
         case 2:
             FUN_0014e3f0(0x126, 0);
-            FUN_00343630(FUN_003520f0);
+            FUN_00343630(net_bootNf25Init);
             break;
         case 3:
             FUN_0014e3f0(0x126, 0);

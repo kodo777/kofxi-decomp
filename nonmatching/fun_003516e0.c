@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.9% (seed; saved code is 98.6% objdiff but structurally closer): int *p = w.idx; n = 0; for (i = 0, p = w.idx; ...) p[n++] = i; fixes the idx base (addiu sp,0x38 + sw 0(v1)) and loop 2 is now exact. Remaining: loop 1 schedules addiu v1,sp,0x38 before move a0,t0 (target after), and addu v0,a4,v0 operand order at &a->member[idx]. Tried: *p++ form (right base, wrong regs), m pointer walk (98.1%), p decl before i (worse), p=w.idx before n=0 (97.3%). Next: different init order only in loop 1 (p = w.idx after loop-1 setup of a, e.g. compute a after p), or m = a->member + w.idx[..] with a temp for a->member */
 #include "symbols.h"
 
-extern void FUN_00350dc0(void);
+extern void net_tickTimeout(void);
 extern void FUN_00127120(void *dst, void *src, int n);
 extern int FUN_002ed460(void *p, int n);
 extern int FUN_002ed2f0(void *p, int n, void *a, unsigned char *b);
@@ -31,7 +31,7 @@ void FUN_003516e0(void)
     int k;
     SideMember *m;
 
-    FUN_00350dc0();
+    net_tickTimeout();
     a = &g_sides[g_9e9490];
     b = &g_sides[g_9e9488];
     if (g_1dfbe80 != 0) {

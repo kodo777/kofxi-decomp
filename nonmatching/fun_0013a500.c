@@ -133,7 +133,7 @@ void FUN_0013a500(PickObj *obj)
                 g_sides[t->side].member[2].m10 = 2;
             }
             if (g_gameMode == 0xD) {
-                if (t->mode3 != 1 && FUN_00351390()) {
+                if (t->mode3 != 1 && net_sendOrderSelect()) {
                     t->mode3 = 1;
                     t->step = 3;
                 }
@@ -144,7 +144,7 @@ void FUN_0013a500(PickObj *obj)
         }
     } else {
         if (g_gameMode == 0xD) {
-            if (t->mode3 != 1 && FUN_00351420()) {
+            if (t->mode3 != 1 && net_recvOrderSelect()) {
                 FUN_0014e3f0(0x126, 0);
                 t->mode3 = 1;
                 t->step = 3;

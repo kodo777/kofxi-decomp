@@ -2,7 +2,7 @@
 
 extern int g_1d11db8;
 extern int pool_freeBlockCoalesce(int a);
-extern void FUN_003540b0(int);
+extern void scene_ChallengeSelectEnter(int);
 extern void FUN_002ff690(int);
 extern void scene_TitleMenu(int);
 
@@ -20,7 +20,7 @@ void FUN_003581e0(int arg0)
             return;
         }
         if (g_gameMode == 7) {
-            scene_setNext(FUN_003540b0);
+            scene_setNext(scene_ChallengeSelectEnter);
         } else {
             scene_setNext(scene_TitleMenu);
         }

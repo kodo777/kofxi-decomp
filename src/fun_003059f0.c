@@ -16,7 +16,7 @@ extern MenuEnt D_403540[];
 #include "challenge.h"
 extern char D_4035A0[];
 extern MenuEnt D_403430[6];
-extern char FUN_00354360[];
+extern char pause_challengeRetryPage[];
 extern char D_4035A8[];
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
@@ -224,7 +224,7 @@ void pause_challengeMenuPage(void)
             case 3:
                 file_invalidateLoadCache();
                 FUN_00301ae0(g_challenge.b00, 0xB);
-                task_create(FUN_003530f0, D_4035A0, 0, 0, 0);
+                task_create(pause_challengeDetailTask, D_4035A0, 0, 0, 0);
                 g_1dde810 = 0;
                 g_1dfbf28 = 0.95f;
                 g_1dde818 = 1;
@@ -253,7 +253,7 @@ void pause_challengeMenuPage(void)
             if (G_SEL == 1) {
                 if (g_1dde8f0 == 4) {
                     FUN_0014e3f0(0x126, 0);
-                    pause_setPage(FUN_003542f0);
+                    pause_setPage(pause_challengeRestartPage);
                 } else {
                     FUN_0014e3f0(0x126, 0);
                     pause_setPage(scene_MainMenu_B);
@@ -290,7 +290,7 @@ void FUN_003066e0(void)
     } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
         FUN_0014e3f0(0x126, 0);
         if (G_SEL == 1) {
-            pause_setPage(FUN_00354360);
+            pause_setPage(pause_challengeRetryPage);
         } else {
             pause_setPage(scene_MainMenu_B);
         }

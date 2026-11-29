@@ -6,8 +6,9 @@ static inline int center(int c, int s)
     return c - s / 2;
 }
 
-/* FUN_003530f0 0x3530F0, 432 bytes */
-void FUN_003530f0(void)
+/* pause_challengeDetailTask 0x3530F0, 432 bytes */
+/* desc: task created from the challenge pause menu that zooms in the current challenge's detail panel */
+void pause_challengeDetailTask(void)
 {
     int h, w, y, x;
     if (g_1dde818 != 1 || g_9e9738 == 0) {

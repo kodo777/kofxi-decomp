@@ -9,8 +9,9 @@ extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, 
 /* caller-side view: the original call site sign-extends (short), the callee matches as unsigned short */
 void FUN_00357ec0(short a);
 
-/* FUN_00353ce0 0x353CE0, 480 bytes */
-void FUN_00353ce0(int a)
+/* challenge_closeBarsTask 0x353CE0, 480 bytes */
+/* desc: closes black bars from top and bottom, then returns to the main menu on a clear or opens the retry prompt */
+void challenge_closeBarsTask(int a)
 {
     g_1dde7e0 += 2;
     if (g_1dde7e0 > 32 && !(g_1dde810 & 8)) {

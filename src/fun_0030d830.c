@@ -28,7 +28,7 @@ void scene_GamePlayLoadWaitLoop(int arg0)
                 g_9bda10 += 1;
             }
             if (g_gameMode == 13) {
-                FUN_00351940((int)FUN_0030da70);
+                net_startFightSync((int)FUN_0030da70);
             } else {
                 scene_change((SceneFn)FUN_0030da70, arg0);
             }
@@ -51,7 +51,7 @@ void scene_GamePlayLoadWaitLoop(int arg0)
                 g_9bda10 += 1;
             }
             if (g_gameMode == 13) {
-                FUN_00351940((int)FUN_0030da70);
+                net_startFightSync((int)FUN_0030da70);
             } else {
                 scene_change((SceneFn)FUN_0030da70, arg0);
             }

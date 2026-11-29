@@ -19,7 +19,7 @@ extern QF g_bc1_6[][3];
 extern QF g_bc1_9[][3];
 extern QB g_bc1_s[][3];
 extern void FUN_00304b30(GV *v, int n, int m);
-extern int FUN_003542b0(void);
+extern int challenge_isFlag8000Set(void);
 
 #define SIDEB(fld) (*((unsigned char *)&g_sides[0].fld + side * 0x248))
 #define MEMS(fld) (*(short *)((char *)&g_sides[0].member[0].fld + side * 0x248 + sel * 0x20))
@@ -39,7 +39,7 @@ void FUN_0018f8d0(int side, int idx)
     float e;
     unsigned int col;
 
-    if (FUN_003542b0() != 0) return;
+    if (challenge_isFlag8000Set() != 0) return;
     sel = *(idx + ((unsigned char *)&g_sides[0].b28 + side * 0x248));
     sa = MEMS(s08);
     sb = MEMS(s0a);

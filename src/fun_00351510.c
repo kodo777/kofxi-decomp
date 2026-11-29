@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00351510 0x351510, 192 bytes */
-void FUN_00351510(void)
+/* net_resolveColorClash 0x351510, 192 bytes */
+/* desc: flips the opposing member's colour when both sides picked the same character in the same colour */
+void net_resolveColorClash(void)
 {
   int i;
   int j;

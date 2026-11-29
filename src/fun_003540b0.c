@@ -17,8 +17,9 @@ extern char s_352240[];
 extern void file_invalidateLoadCache(void);
 extern void stage_stopCameraAnim(int a, TaskData *b);
 
-/* FUN_003540b0 0x3540B0, 176 bytes */
-void FUN_003540b0(void)
+/* scene_ChallengeSelectEnter 0x3540B0, 176 bytes */
+/* desc: sets game mode 7 and the menu backdrop, then makes the challenge select scene current */
+void scene_ChallengeSelectEnter(void)
 {
     TaskData *d;
     int v;

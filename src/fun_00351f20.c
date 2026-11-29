@@ -7,7 +7,8 @@ extern int g_1ddff88;
 extern int g_1de21d0;
 
 /* fun_00351f20 0x351F20, 112 bytes */
-void FUN_00351f20(void)
+/* desc: waits for the post-battle request to complete, sets reply pointers and continues the result sequence */
+void net_resultSendWaitLoop(void)
 {
     if (FUN_00346040() == 1) {
         g_1ddeab8 = (int)&g_1ddff88;

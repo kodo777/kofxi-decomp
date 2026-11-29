@@ -12,7 +12,7 @@ void s_3515d0(void)
     int i;
     int na, nb;
 
-    FUN_00351510();
+    net_resolveColorClash();
     na = 0;
     for (i = 0; i < 3; i++) {
         if (a->member[i].m05 >= 12) na++;

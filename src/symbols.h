@@ -696,7 +696,7 @@ extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
 void FUN_0015c2f0(void);  /* 0x15C2F0 */
 void FUN_0014b030(void);  /* 0x14B030 */
-void FUN_00353500(void);  /* 0x353500 */
+void challenge_resetForRestart(void);  /* 0x353500 */
 void FUN_0013b720(void);  /* 0x13B720 */
 void pause_close();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
 void FUN_0030da70();  /* 0x30DA70, scene fn: takes the scene_change argument */
@@ -760,8 +760,8 @@ void gfx_resetStillPacket(void);
 typedef int Q128_1da __attribute__((mode(TI)));
 extern volatile unsigned int g_1000a000;  /* 0x1000A000 */
 extern Q128_1da g_1da2aa0;  /* 0x1DA2AA0 */
-void FUN_00352210(void);
-void FUN_00353ce0(int);
+void challenge_resetUiState(void);
+void challenge_closeBarsTask(int);
 extern volatile unsigned short g_9bec44;  /* 0x9BEC44 */
 extern char g_4158a8;  /* 0x4158A8 */
 extern int g_1da2a10;  /* 0x1DA2A10 */

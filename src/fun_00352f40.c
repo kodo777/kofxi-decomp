@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
 
-/* FUN_00352f40 0x352F40, 432 bytes */
-void FUN_00352f40(void)
+/* scene_ChallengeSelectDetailTask 0x352F40, 432 bytes */
+/* desc: task that zooms in the selected challenge's detail panel while it is being confirmed */
+void scene_ChallengeSelectDetailTask(void)
 {
   float t;
   int w;

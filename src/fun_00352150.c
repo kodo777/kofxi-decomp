@@ -10,8 +10,9 @@ extern char s_3d96e0[];
 extern char s_405528[];
 extern unsigned char g_9e95d0;
 
-/* FUN_00352150 0x352150, 192 bytes */
-void FUN_00352150(void)
+/* net_bootNf25Exit 0x352150, 192 bytes */
+/* desc: shuts down and executes cdrom0:\NF25_CD.ELF */
+void net_bootNf25Exit(void)
 {
     while (g_1000a000 & 0x100) {
     }

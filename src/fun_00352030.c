@@ -10,8 +10,9 @@ extern char s_3d9688[];
 extern char s_405528[];
 extern unsigned char g_9e95d0;
 
-/* FUN_00352030 0x352030, 192 bytes */
-void FUN_00352030(void)
+/* net_bootNtguiExit 0x352030, 192 bytes */
+/* desc: shuts down and executes cdrom0:\NTGUI2.ELF */
+void net_bootNtguiExit(void)
 {
     while (g_1000a000 & 0x100) {
     }

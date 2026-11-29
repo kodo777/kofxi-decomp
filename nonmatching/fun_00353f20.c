@@ -6,8 +6,8 @@
 int FUN_00353f20(int arg)
 {
     if (g_challenge.b0b & 3) {
-        FUN_00352210();
-        scene_change(FUN_00353ce0, arg);
+        challenge_resetUiState();
+        scene_change(challenge_closeBarsTask, arg);
         gfx_setFadeColors(0, 0, 0);
         return 1;
     }
@@ -15,8 +15,8 @@ int FUN_00353f20(int arg)
         return 0;
     }
     if (g_challenge.b0a == 0) {
-        FUN_00352210();
-        scene_change(FUN_00353ce0, arg);
+        challenge_resetUiState();
+        scene_change(challenge_closeBarsTask, arg);
         return 1;
     }
     return 0;

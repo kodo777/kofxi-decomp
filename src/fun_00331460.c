@@ -66,7 +66,7 @@ void scene_MainMenuStartMode(signed char p)
         g_1dde800 = 0;
         g_1dde7f8 = 0;
         g_1dde820 = 19;
-        FUN_00353470();
+        challenge_resetState();
         g_1dfbf18 = 0;
         FUN_002fd260();
         FUN_00301ae0(0, 9);

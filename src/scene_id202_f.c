@@ -5,7 +5,7 @@ extern void slots_releaseAll(void);
 extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
 extern void FUN_002ff690(void);
-extern void FUN_003540b0(void);
+extern void scene_ChallengeSelectEnter(void);
 extern unsigned short g_9e9718;
 
 /* scene_MainMenu_F 0x353FC0, 240 bytes */
@@ -32,6 +32,6 @@ void scene_MainMenu_F(void)
     if (g_9e9718) {
         scene_setCurrent((int)FUN_00358030);
     } else {
-        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)FUN_003540b0);
+        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_ChallengeSelectEnter);
     }
 }

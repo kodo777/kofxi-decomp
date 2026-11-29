@@ -4,7 +4,7 @@
 #include "settings.h"
 
 extern char s_364290[];
-extern int FUN_003542b0(void);
+extern int challenge_isFlag8000Set(void);
 extern void FUN_0020a3e0(void);
 extern int FUN_00192d60(void);
 
@@ -24,7 +24,7 @@ void FUN_00192da0(char *a)
     int s1;
     Side *s0;
 
-    if (FUN_003542b0() != 0) {
+    if (challenge_isFlag8000Set() != 0) {
         return;
     }
     s1 = **(int **)(a + 16);

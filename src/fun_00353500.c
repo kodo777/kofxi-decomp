@@ -5,8 +5,9 @@ extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
 
 #pragma opt_unroll_loops off
-/* FUN_00353500 0x353500, 416 bytes */
-void FUN_00353500(void)
+/* challenge_resetForRestart 0x353500, 416 bytes */
+/* desc: resets challenge and side state for a restart from the pause menu, keeping the b45 and b46 counters */
+void challenge_resetForRestart(void)
 {
     Side *s;
     int i;
@@ -57,5 +58,5 @@ void FUN_00353500(void)
     g_1dfbf20();
     (*(signed char *)&g_challenge.b45) = c1;
     (*(signed char *)&g_challenge.b46) = c2;
-    FUN_00352210();
+    challenge_resetUiState();
 }

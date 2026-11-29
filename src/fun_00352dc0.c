@@ -8,8 +8,9 @@ extern void FUN_00302c50(unsigned short *, int, int, int);
 extern void FUN_00302b40(unsigned short *, int, int, int, int, int, int);
 extern void FUN_00302ae0(unsigned short *, int, int);
 
-/* FUN_00352dc0 0x352DC0, 288 bytes */
-void FUN_00352dc0(void)
+/* scene_ChallengeSelectCursorTask 0x352DC0, 288 bytes */
+/* desc: task that draws the challenge grid cursor, or the extra entry past number 40 */
+void scene_ChallengeSelectCursorTask(void)
 {
     int x, y, z;
     if (4 < g_1dde818 && g_1dde818 != 5) {

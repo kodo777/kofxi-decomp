@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00353470 0x353470, 144 bytes */
-void FUN_00353470(void)
+/* challenge_resetState 0x353470, 144 bytes */
+/* desc: clears the whole challenge progress state including the phase byte */
+void challenge_resetState(void)
 {
     g_challenge.b01 = 0;
     g_challenge.step = 0;

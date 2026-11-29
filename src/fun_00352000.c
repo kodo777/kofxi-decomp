@@ -1,10 +1,11 @@
 #include "symbols.h"
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00352000 0x352000, 48 bytes */
-void FUN_00352000(void)
+/* net_bootNtguiDelayLoop 0x352000, 48 bytes */
+/* desc: waits out the delay before launching NTGUI2.ELF */
+void net_bootNtguiDelayLoop(void)
 {
-    if (FUN_00351fa0() != 0) {
-        FUN_002099d0(FUN_00352030);
+    if (net_tickBootDelay() != 0) {
+        FUN_002099d0(net_bootNtguiExit);
     }
 }

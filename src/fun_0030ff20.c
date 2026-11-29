@@ -21,7 +21,7 @@ void scene_GamePlayFightLoop(int arg)
     FUN_003112f0();
     FUN_0012f960();
     FUN_0017db00(arg);
-    FUN_003532a0();
+    challenge_updateFight();
     if (g_1d4d918 & 0x80) {
         g_1d4d918 |= 0x100;
     } else if (g_1d4d918 & 0x40000) {

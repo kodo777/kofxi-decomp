@@ -62,8 +62,8 @@ void s_352240(void)
         g_1dde7d0++;
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde818++;
-            FUN_00352210();
-            task_create(FUN_00352dc0, s_405580, 0, 0, 0);
+            challenge_resetUiState();
+            task_create(scene_ChallengeSelectCursorTask, s_405580, 0, 0, 0);
         }
         break;
     case 2:
@@ -84,7 +84,7 @@ void s_352240(void)
         } else if (s0 & 0x2000) {
             FUN_0014e3f0(294, 0);
             FUN_00301ae0(g_1dde808, 10);
-            task_create(FUN_00352f40, s_405580, 0, 0, 0);
+            task_create(scene_ChallengeSelectDetailTask, s_405580, 0, 0, 0);
             g_1dfbf28 = 0.95f;
             g_1dde818 = 3;
         }
@@ -115,7 +115,7 @@ void s_352240(void)
         break;
     case 4:
         if (g_1dde810 & 8) {
-            FUN_00353470();
+            challenge_resetState();
             g_challenge.b00 = g_1dde808;
             g_settings.opt0 = 1;
             g_settings.opt3 = 0;
@@ -164,7 +164,7 @@ void s_352240(void)
             g_1dfbf20 = g_3d9870[g_challenge.b00];
             g_1dfbf20();
             scene_MainMenuStartMode(g_9e9720);
-            FUN_00352210();
+            challenge_resetUiState();
             g_1dde818 = 10;
         }
         break;
@@ -172,7 +172,7 @@ void s_352240(void)
         g_1dde800 = g_1dde808 % 10;
         g_1dde7f8 = g_1dde808 / 10;
         FUN_00301ae0(g_1dde808, 10);
-        task_create(FUN_00352f40, s_405580, 0, 0, 0);
+        task_create(scene_ChallengeSelectDetailTask, s_405580, 0, 0, 0);
         g_1dfbf28 = 0.95f;
         g_1dde818 = 3;
         break;

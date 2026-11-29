@@ -9,10 +9,11 @@ extern int FUN_002ed460(unsigned char *p, int n);
 #define F(k, f) (*(unsigned char *)((char *)&g_sides[0].member[k].f + g_9e9490 * 0x248))
 
 /* fun_00350e10 0x350E10, 480 bytes */
-int FUN_00350e10(void)
+/* desc: sends the local team's character ids and colours to the peer and records the picks, returning 1 once sent */
+int net_sendCharaSelect(void)
 {
     unsigned char buf[6];
-    FUN_00350dc0();
+    net_tickTimeout();
     buf[0] = F(0, charaId);
     buf[1] = F(1, charaId);
     buf[2] = F(2, charaId);

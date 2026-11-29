@@ -2,8 +2,9 @@
 #include "scene.h"
 extern int FUN_002ed2f0(unsigned char *p, int n, unsigned char *a, unsigned char *b);
 
-/* FUN_00351420 0x351420, 240 bytes */
-int FUN_00351420(void)
+/* net_recvOrderSelect 0x351420, 240 bytes */
+/* desc: receives the peer's three order bytes and sets each member's order position */
+int net_recvOrderSelect(void)
 {
     unsigned char buf[4];
     unsigned char t[4];
@@ -11,7 +12,7 @@ int FUN_00351420(void)
     int o;
     unsigned char *m;
 
-    FUN_00350dc0();
+    net_tickTimeout();
     if (FUN_002ed2f0(buf, 4, t, &c) != 0 && c != g_9e9490) {
         o = g_9e9488 * 0x248;
         (*((unsigned char *)&g_sides[0].b28 + o)) = buf[0];

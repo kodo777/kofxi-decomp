@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00351fa0 0x351FA0, 48 bytes */
-int FUN_00351fa0(void)
+/* net_tickBootDelay 0x351FA0, 48 bytes */
+/* desc: decrements the boot delay and returns 1 when it reaches zero */
+int net_tickBootDelay(void)
 {
     (*(volatile unsigned short *)&g_1dfbe90)--;
     return (*(volatile unsigned short *)&g_1dfbe90) ? 0 : 1;
