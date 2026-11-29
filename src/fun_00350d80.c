@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00350d80 0x350D80, 16 bytes */
-void FUN_00350d80(void)
+/* net_resetTimeout 0x350D80, 16 bytes */
+/* desc: Clears the frame counter that net_tickTimeout increments. */
+void net_resetTimeout(void)
 {
     g_1de4310 = 0;
 }

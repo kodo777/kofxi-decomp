@@ -21,7 +21,7 @@ void FUN_0016b760(int *arg)
     i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
     FUN_0017ec50(o, i);
-    FUN_0031f460((o->id & 0xC) >> 2, 0);
+    stage_setSideFlag((o->id & 0xC) >> 2, 0);
     ((Row *)((char *)g_sides + 0x164))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
     ((Row *)((char *)g_sides + 0x165))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
     FUN_00141b90(o);

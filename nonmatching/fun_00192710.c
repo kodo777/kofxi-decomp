@@ -9,7 +9,7 @@
 #undef side_addI44
 
 extern void hud_syncComboTaskPause(unsigned char *p);
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern void side_clearBonusCounters(int side);
 extern void side_addI44(int side, int n);
 
@@ -88,7 +88,7 @@ void FUN_00192710(Task192710 *t)
         p[1] = 1;
     case 1:
         hud_syncComboTaskPause(p);
-        if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x10;
+        if (director_isCtrlDone(p[2], 2) != 0) p[1] = 0x10;
         break;
     case 0x10:
         if (side != 0) {
@@ -105,7 +105,7 @@ void FUN_00192710(Task192710 *t)
         p[1] = 0x11;
     case 0x11:
         hud_syncComboTaskPause(p);
-        if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x12;
+        if (director_isCtrlDone(p[2], 2) != 0) p[1] = 0x12;
         break;
     case 0x12:
         hud_syncComboTaskPause(p);
@@ -121,7 +121,7 @@ void FUN_00192710(Task192710 *t)
         p[1] = 0x21;
     case 0x21:
         hud_syncComboTaskPause(p);
-        if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x30;
+        if (director_isCtrlDone(p[2], 2) != 0) p[1] = 0x30;
         break;
     case 0x30:
         if (B9 >= 30) {
@@ -152,7 +152,7 @@ void FUN_00192710(Task192710 *t)
         p[1] = 0x31;
     case 0x31:
         hud_syncComboTaskPause(p);
-        if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x40;
+        if (director_isCtrlDone(p[2], 2) != 0) p[1] = 0x40;
         break;
     case 0x40:
         break;

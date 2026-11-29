@@ -4,7 +4,7 @@
 extern unsigned char g_9bda50;
 extern unsigned int g_411d18;
 extern char s_3de8c0[];
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 
 /* FUN_00191dd0 0x191DD0, 960 bytes */
 void FUN_00191dd0(void *arg)
@@ -72,7 +72,7 @@ void FUN_00191dd0(void *arg)
         p[1] = 0x60;
         break;
     case 0x60:
-        if (FUN_00323b40(p[2], 2)) {
+        if (director_isCtrlDone(p[2], 2)) {
             p[1] = 0x70;
             g_sides[0].h12 |= 0x1000;
             g_sides[1].h12 |= 0x1000;

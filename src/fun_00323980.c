@@ -5,8 +5,9 @@ typedef struct { char pad[0x10]; S323980b *p; } S323980a;
 typedef struct { S323980a *a; char b; } S323980;
 extern S323980 *FUN_00321f90(void);
 
-/* FUN_00323980 0x323980, 96 bytes */
-void FUN_00323980(int a0, int a1)
+/* director_killCtrlTask 0x323980, 96 bytes */
+/* desc: Clears a control slot, flags its task for removal and kills the sprites belonging to it. */
+void director_killCtrlTask(int a0, int a1)
 {
     S323980 *p = FUN_00321f90();
     S323980a *q = p->a;

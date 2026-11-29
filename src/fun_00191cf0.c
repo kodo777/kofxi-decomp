@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 typedef struct { char pad[1]; unsigned char state; } St191cf0;
-extern int FUN_00323b40(int, int);
+extern int director_isCtrlDone(int, int);
 extern char s_3de8c0[];
 
 /* FUN_00191cf0 0x191CF0, 16 bytes */
@@ -19,7 +19,7 @@ void FUN_00191d00(Task *t)
         director_createCtrlTask(14, 1, 2);
         s->state = 1;
     case 1:
-        if (FUN_00323b40(14, 2)) {
+        if (director_isCtrlDone(14, 2)) {
             s->state = 2;
         }
         break;

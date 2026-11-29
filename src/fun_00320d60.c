@@ -21,14 +21,14 @@ int scene_GamePlayLoadAll(void)
     Side *s;
 
     FUN_00322030();
-    FUN_00322b60();
+    director_resetSlots();
     FUN_0017e850();
     FUN_0017dba0();
     FUN_0015c2f0();
     file_resetLoadStatus();
     charRes_resetAll();
     stage_selectForFight();
-    FUN_003206c0();
+    scene_GamePlayResetLoadScreen();
     g_1dcf370 = 0;
     g_9bced0 = 0;
     g_1dc03e8 = 0;

@@ -40,7 +40,7 @@ void FUN_001902f0(Fun1902f0Obj *obj)
         }
         w->state = 1;
     case 1:
-        if (FUN_00323b40(w->sel, 2) != 0) {
+        if (director_isCtrlDone(w->sel, 2) != 0) {
             w->state = 1;
         }
         break;

@@ -87,7 +87,7 @@ void FUN_0017df70(void *arg0)
                 side_applyMemberStateRequests(p);
                 side_directorRequestNextPhase(arg0);
                 *(unsigned short *)((char *)&g_sides[0].h12 + off) = 0;
-                FUN_0031f460((unsigned char)id, 0);
+                stage_setSideFlag((unsigned char)id, 0);
                 g_1d4d918 |= 2;
             }
         } else {

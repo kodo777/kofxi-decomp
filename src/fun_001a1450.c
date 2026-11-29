@@ -8,8 +8,10 @@ extern unsigned char g_9e95d0;
 extern Bf9 g_9be6c8, g_9be6f0, g_9be700, g_9be7f0;
 extern char g_9be690[];
 
-/* FUN_001a1450 0x1A1450, 208 bytes */
-void FUN_001a1450(void)
+/* gfx_setInterlaceMode 0x1A1450, 208 bytes */
+/* desc: Resets the display to 640x448 interlaced output, clears the flag byte and reinstalls the sound vsync callback; used when
+ * progressive mode is reverted. */
+void gfx_setInterlaceMode(void)
 {
     FUN_00100230(0, 1, 2, 0);
     FUN_00100dc0(g_9be690, 0, 640, 448, 1, 48, 1);

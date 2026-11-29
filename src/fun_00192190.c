@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char g_9bda50;
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 
 /* FUN_00192190 0x192190, 832 bytes */
 void FUN_00192190(char *arg)
@@ -82,7 +82,7 @@ void FUN_00192190(char *arg)
         p[1] = 0x50;
         break;
     case 0x50:
-        if (FUN_00323b40(p[2], 2) != 0) {
+        if (director_isCtrlDone(p[2], 2) != 0) {
             p[1] = 0x60;
         }
         break;

@@ -971,7 +971,7 @@
 0x300830	gfx_progressiveAskStart	likely
 0x300850	FUN_00300850	-
 0x300860	FUN_00300860	-
-0x1a1450	FUN_001a1450	-
+0x1a1450	gfx_setInterlaceMode	likely
 0x1D11DB8	g_1d11db8	-
 0x4035B0	s_4035b0	-
 0x103ac8	FUN_00103ac8	-
@@ -3978,3 +3978,18 @@
 0x1a10a0	gfx_putDrawEnvNoZTest	guess
 0x1a11f0	gfx_putDrawEnvZTest	guess
 0x1a1380	gfx_setProgressiveMode	confirmed
+0x1a1520	sys_vsyncExitCallback	guess
+0x1a1ab0	sys_checkSoftReset	likely
+0x314da0	gfx_drawSpriteList	likely
+0x31f460	stage_setSideFlag	likely
+0x3206c0	scene_GamePlayResetLoadScreen	likely
+0x3206d0	scene_GamePlayLoadScreenStep	likely
+0x322b60	director_resetSlots	likely
+0x322e60	director_getSpriteDepth	likely
+0x3236d0	director_killAllTasks	likely
+0x323860	director_getCtrlSignal	likely
+0x323980	director_killCtrlTask	likely
+0x323b40	director_isCtrlDone	likely
+0x323b70	director_isCtrlActive	likely
+0x350d80	net_resetTimeout	likely
+0x3541d0	scene_CharaSelectSetChallengeChara	likely

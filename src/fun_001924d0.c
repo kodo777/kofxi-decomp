@@ -1,12 +1,12 @@
 #include "symbols.h"
 
-extern int FUN_00323b70(int a, int b);
+extern int director_isCtrlActive(int a, int b);
 
 /* hud_syncComboTaskPause 0x1924D0, 576 bytes */
 /* desc: Sets or clears a halfword flag on entries 21 to 36 depending on whether entry 7 or 8 is active. */
 void hud_syncComboTaskPause(void)
 {
-    if (FUN_00323b70(7, 2) != 0 || FUN_00323b70(8, 2) != 0) {
+    if (director_isCtrlActive(7, 2) != 0 || director_isCtrlActive(8, 2) != 0) {
         FUN_00323510(21, 1, 2);
         FUN_00323510(22, 1, 2);
         FUN_00323510(23, 1, 2);

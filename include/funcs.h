@@ -1065,11 +1065,11 @@ void side_countKoByType(int);                                                   
 void side_countMemberKo(int, int);                                                               /* 0x1A0E00 */
 void sys_initBootDrawEnv(void);                                                                   /* 0x1A0F90 */
 void gfx_setProgressiveMode(void);                                                                   /* 0x1A1380 */
-void FUN_001a1450(void);                                                                   /* 0x1A1450 */
-int FUN_001a1520(void);                                                                    /* 0x1A1520 */
+void gfx_setInterlaceMode(void);                                                                   /* 0x1A1450 */
+int sys_vsyncExitCallback(void);                                                                    /* 0x1A1520 */
 void FUN_001a1550(void);                                                                   /* 0x1A1550 */
 void sys_main(int, char **);                                                           /* 0x1A1600 */
-int FUN_001a1ab0(void);                                                                    /* 0x1A1AB0 */
+int sys_checkSoftReset(void);                                                                    /* 0x1A1AB0 */
 void sys_softReset(void);                                                                   /* 0x1A1BF0 */
 void sys_resetGameGlobals(void);                                                                   /* 0x1A1C70 */
 void sys_initLibs(void);                                                                   /* 0x1A1D10 */
@@ -1380,7 +1380,7 @@ void gfx_flushPrintQueue(void);                                                 
 void sys_initGame(void);                                                                   /* 0x31F1F0 */
 void sys_resetToTitle(void);                                                                   /* 0x31F300 */
 void sys_updateFrame(void);                                                                   /* 0x31F390 */
-int FUN_0031f460(int, int);                                                                /* 0x31F460 */
+int stage_setSideFlag(int, int);                                                                /* 0x31F460 */
 unsigned char stage_getCombinedSideFlags(void);                                                          /* 0x31F480 */
 void cam_resetScroll(void);                                                                /* 0x31F610 */
 int cam_getScrollStepY(int);                                                                     /* 0x31FB40 */
@@ -1389,8 +1389,8 @@ void cam_clampScrollX(void);                                                    
 void cam_clampScrollY(void);                                                               /* 0x31FE50 */
 int cam_getScrollXModePriority(int);                                                                     /* 0x31FEA0 */
 int cam_getScrollYModePriority(int);                                                                     /* 0x31FF10 */
-void FUN_003206c0(void);                                                                   /* 0x3206C0 */
-int FUN_003206d0(void);                                                                    /* 0x3206D0 */
+void scene_GamePlayResetLoadScreen(void);                                                                   /* 0x3206C0 */
+int scene_GamePlayLoadScreenStep(void);                                                                    /* 0x3206D0 */
 void file_freePackSlot3(void);                                                                   /* 0x3208A0 */
 void scene_GamePlayResetLoadStep(void);                                                                   /* 0x3208D0 */
 int scene_GamePlayLoadStep(void);                                                                    /* 0x320900 */
@@ -1404,13 +1404,13 @@ void FUN_00322180(void);                                                        
 void FUN_00322a70(void);                                                                   /* 0x322A70 */
 unsigned short FUN_00322ae0(int);                                                          /* 0x322AE0 */
 void FUN_00322b00(void *);                                                                 /* 0x322B00 */
-void FUN_00322b60(void);                                                                   /* 0x322B60 */
-float FUN_00322e60(int, int);                                                              /* 0x322E60 */
+void director_resetSlots(void);                                                                   /* 0x322B60 */
+float director_getSpriteDepth(int, int);                                                              /* 0x322E60 */
 void FUN_003231a0(unsigned short, unsigned short, float, float);                           /* 0x3231A0 */
 void FUN_00323510(int, short, int);                                                        /* 0x323510 */
-void FUN_003236d0(void);                                                                   /* 0x3236D0 */
+void director_killAllTasks(void);                                                                   /* 0x3236D0 */
 void FUN_00323780(int, int);                                                               /* 0x323780 */
-void FUN_00323980(int, int);                                                               /* 0x323980 */
+void director_killCtrlTask(int, int);                                                               /* 0x323980 */
 void director_createSpriteTask(int, int, int, int, int, int);                                           /* 0x3239E0 */
 void FUN_00323ba0(float *, short, short, short, short, int, int, int);                     /* 0x323BA0 */
 int director_ctrlOpUnused(void);                                                                    /* 0x327C80 */
@@ -1814,7 +1814,7 @@ void net_roomEnterStatusLoop(void);                                             
 void FUN_00350ba0(void);                                                                   /* 0x350BA0 */
 void FUN_00350c30(void);                                                                   /* 0x350C30 */
 void net_selectStage(void);                                                                   /* 0x350D10 */
-void FUN_00350d80(void);                                                                   /* 0x350D80 */
+void net_resetTimeout(void);                                                                   /* 0x350D80 */
 void net_timeoutAbortExit(void);                                                                   /* 0x350D90 */
 void net_tickTimeout(void);                                                                   /* 0x350DC0 */
 int net_sendCharaSelect(void);                                                                    /* 0x350E10 */

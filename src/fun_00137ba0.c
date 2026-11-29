@@ -2,18 +2,18 @@
 
 #define BODY(A, B)                       \
     if (*(unsigned char *)p == 0) {                   \
-        FUN_00323980(5, 0);              \
-        FUN_00323980(6, 0);              \
-        FUN_00323980(7, 0);              \
-        FUN_00323980(8, 0);              \
-        FUN_00323980(9, 0);              \
+        director_killCtrlTask(5, 0);              \
+        director_killCtrlTask(6, 0);              \
+        director_killCtrlTask(7, 0);              \
+        director_killCtrlTask(8, 0);              \
+        director_killCtrlTask(9, 0);              \
         director_createCtrlTask(A, 1, 0);           \
     } else {                             \
-        FUN_00323980(34, 0);             \
-        FUN_00323980(35, 0);             \
-        FUN_00323980(36, 0);             \
-        FUN_00323980(37, 0);             \
-        FUN_00323980(38, 0);             \
+        director_killCtrlTask(34, 0);             \
+        director_killCtrlTask(35, 0);             \
+        director_killCtrlTask(36, 0);             \
+        director_killCtrlTask(37, 0);             \
+        director_killCtrlTask(38, 0);             \
         director_createCtrlTask(B, 1, 0);           \
     }                                    \
     p[1]++;                              \

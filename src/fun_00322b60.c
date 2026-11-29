@@ -5,8 +5,9 @@ typedef struct { char b[16]; float f; int pad; } Ent24;
 extern Ent24 g_1dc9410[];
 extern void FUN_00322b40(Ent24 *p);
 
-/* FUN_00322b60 0x322B60, 160 bytes */
-void FUN_00322b60(void)
+/* director_resetSlots 0x322B60, 160 bytes */
+/* desc: Clears all director control slots and sprite slots and refills the sprite slot depth ramp. */
+void director_resetSlots(void)
 {
     int i;
     float f = 1.0f;

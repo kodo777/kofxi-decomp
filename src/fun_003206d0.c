@@ -3,8 +3,9 @@ extern int FUN_003036a0();
 extern char s_3d0c60[];
 extern char s_403e00[];
 
-/* FUN_003206d0 0x3206D0, 464 bytes */
-int FUN_003206d0(void)
+/* scene_GamePlayLoadScreenStep 0x3206D0, 464 bytes */
+/* desc: Runs one step of loading PACK\LOAD.GRC and setting up the loading screen, returning 1 when finished. */
+int scene_GamePlayLoadScreenStep(void)
 {
     int i;
     switch (g_1dc03f0) {

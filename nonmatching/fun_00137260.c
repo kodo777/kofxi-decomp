@@ -32,7 +32,7 @@ extern SlotObj *g_415c00[];
 extern SlotObj *g_415c28[];
 extern SlotObj *g_415c30[][3];
 extern SlotObj *g_415c48[];
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 
 /* FUN_00137260 0x137260, 1200 bytes */
 void FUN_00137260(SlotObj *obj)
@@ -100,7 +100,7 @@ void FUN_00137260(SlotObj *obj)
         c->state = 3;
         break;
     case 3:
-        if (FUN_00323b40(c->b8, 0)) {
+        if (director_isCtrlDone(c->b8, 0)) {
             c->state = 0x30;
         }
         break;

@@ -30,7 +30,7 @@ void FUN_0016f800(int *arg)
     FUN_0017ec50(obj, j, 1200, i);
     obj->b8c |= 0x3C;
     obj->b8c |= 0x80;
-    FUN_0031f460((obj->id & 0xC) >> 2, 0);
+    stage_setSideFlag((obj->id & 0xC) >> 2, 0);
     g_sides[(obj->id & 0xC) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;
     g_sides[(obj->id & 0xC) >> 2].member[(obj->id & 0x30) >> 4].m19 = 0;
     FUN_00141b90(obj);

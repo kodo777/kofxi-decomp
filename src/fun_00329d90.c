@@ -4,7 +4,7 @@ extern short g_1dcf2a8;
 extern signed char g_1dcf2a0;
 extern unsigned char g_9bdb10;
 extern void side_resetByMode(int, int);
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern unsigned short pad_getSlotInput(int a, int b);
 
 /* scene_HowToDirectorLoop 0x329D90, 560 bytes */
@@ -33,7 +33,7 @@ void scene_HowToDirectorLoop(void)
     case 0:
         side_resetByMode(48, g_1dcf2a8);
         gfx_setFadeColors(0xffffff, 0xffffff, 0xffffff);
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(mode, 1, 0);
         director_createCtrlTask(9, 1, 0);
         g_1dcf2a8 = 1;
@@ -54,7 +54,7 @@ void scene_HowToDirectorLoop(void)
         if (pad & 0x1f00) {
             g_1dcf2a8 = 32;
         }
-        if (FUN_00323b40(mode, 0) == 0) {
+        if (director_isCtrlDone(mode, 0) == 0) {
             break;
         }
         g_1dcf2a8 = 32;
@@ -64,7 +64,7 @@ void scene_HowToDirectorLoop(void)
         g_1dcf2a8 = 33;
         break;
     case 33:
-        if (FUN_00323b40(8, 0) == 0) {
+        if (director_isCtrlDone(8, 0) == 0) {
             break;
         }
         g_1dcf2a8 = 48;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-int FUN_00323b40(int a, int b);
+int director_isCtrlDone(int a, int b);
 void pause_open();
 
 /* FUN_001917c0 0x1917C0, 256 bytes */
@@ -13,7 +13,7 @@ void FUN_001917c0(void *arg0)
         director_createCtrlTask(0, 1, 2);
         p[1] = 1;
     case 1:
-        if (FUN_00323b40(0, 2) == 0) {
+        if (director_isCtrlDone(0, 2) == 0) {
             return;
         }
         p[1] = 0x30;

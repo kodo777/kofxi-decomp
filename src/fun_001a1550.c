@@ -65,7 +65,7 @@ void FUN_001a1550(void)
     b.buf = FUN_001265f8(b.size);
     FUN_001b8298(&b);
     FUN_001b3670(0);
-    FUN_00102000(FUN_001a1520);
+    FUN_00102000(sys_vsyncExitCallback);
     FUN_001b48c8(2, 14);
     FUN_001b1d28();
 }
@@ -137,7 +137,7 @@ void sys_main(int argc, char **argv)
         do {
             FUN_001a21d0();
             FUN_00343980();
-        } while (FUN_001a1ab0() != 0);
+        } while (sys_checkSoftReset() != 0);
         g_9bda70 += 1;
         g_9bda28 = FUN_0019f600();
         sys_updateFrame();

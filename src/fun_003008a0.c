@@ -8,7 +8,7 @@ extern void FUN_002099d0(void (*fn)(void));
 void gfx_progressiveRevert(void)
 {
     if (g_415cf0 == 0) {
-        FUN_001a1450();
+        gfx_setInterlaceMode();
         FUN_002099d0(gfx_progressiveAskStart);
     }
 }

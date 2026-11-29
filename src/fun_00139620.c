@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00139d50(void);
 extern void FUN_0013a500(void);
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern void gfx_setFadeColors();
 
 extern char s_3dc650[];
@@ -38,7 +38,7 @@ void scene_OrderSelectDirectorTask(void)
         director_createCtrlTask(90, 1, 0);
         g_4158b0++;
     case 1:
-        if (!FUN_00323b40(90, 0))
+        if (!director_isCtrlDone(90, 0))
             break;
         g_4158b0++;
     case 2:
@@ -81,9 +81,9 @@ void scene_OrderSelectDirectorTask(void)
     case 3:
         {
             {
-                if (FUN_00323b40(g_415898, 0)) {
+                if (director_isCtrlDone(g_415898, 0)) {
                     if (g_gameMode == 13)
-                        FUN_00350d80();
+                        net_resetTimeout();
                     t = task_create(FUN_00139d50, s_3dc650, 10, 12, 0);
                     d = t->work;
                     d[0] = 0;
@@ -193,7 +193,7 @@ void scene_OrderSelectDirectorTask(void)
         director_createCtrlTask(62, 1, 0);
         g_4158b0++;
     case 9:
-        if (!FUN_00323b40(62, 0))
+        if (!director_isCtrlDone(62, 0))
             break;
         g_4158b0++;
         gfx_setFadeColors(0, 0, 0);

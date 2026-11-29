@@ -31,7 +31,7 @@ extern void file_resetLoadStatus(void);
 extern void FUN_00322030();
 extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
-int FUN_00323b40(int a, int b);
+int director_isCtrlDone(int a, int b);
 unsigned short pad_getSlotInput(int a, int b);
 extern void FUN_0019f300(char *s);
 void scene_ContinueDirectorTask(int p);
@@ -113,13 +113,13 @@ void scene_ContinueCountdownLoop(int arg)
         side_setReady();
         side_clearReady((unsigned char)s);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(0, 1, 0);
         g_9b4850 = 1;
         break;
     case 1:
-        if (FUN_00323b40(0, 0) != 0) {
-            FUN_003236d0();
+        if (director_isCtrlDone(0, 0) != 0) {
+            director_killAllTasks();
             g_9b4850 = 0x10;
     case 0x10:
             pad = pad_getSlotInput(s, 2);
@@ -136,14 +136,14 @@ void scene_ContinueCountdownLoop(int arg)
                 g_9b4860 = g_9b4860 - 1;
             }
             if (g_9b4860 < 0) {
-                FUN_003236d0();
+                director_killAllTasks();
                 g_9b4850 = 0x20;
                 g_9b4860 = 0;
                 goto l20;
             }
             if (g_9b4858 == 0) {
-                FUN_003236d0();
-                FUN_00322b60();
+                director_killAllTasks();
+                director_resetSlots();
                 director_createCtrlTask(1, 1, 0);
             }
             g_9b4858 = g_9b4858 + 1;
@@ -152,12 +152,12 @@ void scene_ContinueCountdownLoop(int arg)
     case 0x20:
     l20:
         snd_startFade0();
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(2, 1, 0);
         g_9b4850 = 0x21;
         break;
     case 0x21:
-        if (FUN_00323b40(2, 0) != 0) {
+        if (director_isCtrlDone(2, 0) != 0) {
             g_9b4850 = 0x30;
         }
         break;

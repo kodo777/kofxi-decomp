@@ -2,8 +2,8 @@
 
 extern void FUN_00322030(void);
 extern void file_resetLoadStatus(void);
-extern int FUN_00323860(int a, int b);
-extern int FUN_00323b40(int a, int b);
+extern int director_getCtrlSignal(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern void side_resetByMode(void);
 extern int FUN_00153830(void);
@@ -26,21 +26,21 @@ int scene_GamePlayLoadStep(void)
     int i, j, base;
     Side *s;
 
-    if ((FUN_00323860(0, 0) & 0xffff) != 0xffff) {
+    if ((director_getCtrlSignal(0, 0) & 0xffff) != 0xffff) {
         director_createCtrlTask(tbl[g_stageId], 1, 0);
     }
     g_1dc0380++;
     switch (g_1dc03e0) {
     case 0:
         FUN_00322030();
-        FUN_00322b60();
+        director_resetSlots();
         FUN_0017e850();
         FUN_0017dba0();
         FUN_0015c2f0();
         file_resetLoadStatus();
         charRes_resetAll();
         stage_selectForFight();
-        FUN_003206c0();
+        scene_GamePlayResetLoadScreen();
         g_1dcf370 = 0;
         g_9bced0 = 0;
         g_1dc03e8 = 0;
@@ -60,7 +60,7 @@ int scene_GamePlayLoadStep(void)
         break;
     case 1:
         side_resetByMode();
-        if (FUN_003206d0()) {
+        if (scene_GamePlayLoadScreenStep()) {
             fillFloatRamp(2.6f, 0.0001f, 256, 383);
             fillFloatRamp(15.0f, 0.01f, 384, 511);
             director_createCtrlTask(1, 1, 0);
@@ -99,7 +99,7 @@ int scene_GamePlayLoadStep(void)
         g_1dc03e0++;
         break;
     case 11:
-        if (FUN_00323b40(14, 0)) g_1dc03e0++;
+        if (director_isCtrlDone(14, 0)) g_1dc03e0++;
         break;
     case 12:
         g_1dc0388 = 0;

@@ -3,8 +3,9 @@
 
 typedef struct { char pad0[4]; unsigned short w4; char pad6[7]; unsigned char b13; } S3541d0;
 
-/* FUN_003541d0 0x3541D0, 224 bytes */
-void FUN_003541d0(unsigned char a, S3541d0 *p)
+/* scene_CharaSelectSetChallengeChara 0x3541D0, 224 bytes */
+/* desc: For the challenge player's side, forces the cursor character according to the challenge flags. */
+void scene_CharaSelectSetChallengeChara(unsigned char a, S3541d0 *p)
 {
     if (a == g_9e9720) {
         unsigned int f = g_challenge.flags;

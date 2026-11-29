@@ -6,9 +6,9 @@ extern int g_9b4858;
 extern int g_9b4860;
 extern unsigned char g_9b4830;
 extern unsigned char g_9bd9d8;
-extern void FUN_00322b60(void);
-extern int FUN_00323b40(int a, int b);
-extern void FUN_003236d0(void);
+extern void director_resetSlots(void);
+extern int director_isCtrlDone(int a, int b);
+extern void director_killAllTasks(void);
 extern void FUN_0014e3f0(int, int);
 extern void snd_startFade0(void);
 extern int pad_getSlotInput(int a, int b);
@@ -36,20 +36,20 @@ void FUN_00171380(int **a)
     switch (g_9b4828) {
     case 0:
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
-        FUN_00322b60();
+        director_resetSlots();
         *p = tbl[idx][0];
         director_createCtrlTask(*p, 1, 0);
         g_9b4858 = 60;
         g_9b4860 = 9;
         g_9b4828 = 1;
     case 1:
-        if (FUN_00323b40(*p, 0) == 0) {
+        if (director_isCtrlDone(*p, 0) == 0) {
             return;
         }
-        FUN_003236d0();
+        director_killAllTasks();
         g_9b4828 = 16;
     case 16:
-        FUN_00322b60();
+        director_resetSlots();
         *p = tbl[idx][1];
         director_createCtrlTask(*p, 1, 0);
         g_9b4828 = 17;
@@ -97,7 +97,7 @@ void FUN_00171380(int **a)
         g_9b4828 = 33;
         break;
     case 33:
-        if (FUN_00323b40(*p, 0) != 0) {
+        if (director_isCtrlDone(*p, 0) != 0) {
             gfx_setFadeColors(0, 0, 0);
             g_9b4828 = 48;
         }

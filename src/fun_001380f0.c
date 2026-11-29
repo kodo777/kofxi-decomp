@@ -22,7 +22,7 @@ typedef struct {
 
 extern char s_35d838[];
 
-extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
+extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, float z);
 extern void gfx_addSpriteEntry(EL *l, unsigned short a, short b, short c, float f0,
                          short d, short e, short f, short g,
                          unsigned short s0, unsigned short s8, unsigned char s10,
@@ -114,6 +114,6 @@ void scene_LeaderSelectMemberTask(int *arg)
         }
         break;
     }
-    FUN_00314da0(s_35d838, buf, l.count, s->x, s->y, s->z);
+    gfx_drawSpriteList(s_35d838, buf, l.count, s->x, s->y, s->z);
     s->prev = s->cur;
 }

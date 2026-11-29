@@ -4,14 +4,14 @@
 void FUN_00190c00(int a)
 {
     if (a == 0) {
-        FUN_00323980(61, 2);
-        FUN_00323980(64, 2);
-        FUN_00323980(62, 2);
-        FUN_00323980(65, 2);
+        director_killCtrlTask(61, 2);
+        director_killCtrlTask(64, 2);
+        director_killCtrlTask(62, 2);
+        director_killCtrlTask(65, 2);
     } else {
-        FUN_00323980(69, 2);
-        FUN_00323980(72, 2);
-        FUN_00323980(70, 2);
-        FUN_00323980(73, 2);
+        director_killCtrlTask(69, 2);
+        director_killCtrlTask(72, 2);
+        director_killCtrlTask(70, 2);
+        director_killCtrlTask(73, 2);
     }
 }

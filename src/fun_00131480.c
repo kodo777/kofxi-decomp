@@ -17,10 +17,10 @@ extern signed char g_35c4a0[];
 extern void FUN_0019f340(char *);
 extern void FUN_0019f330(int);
 extern void FUN_0019f310(int, int);
-extern int FUN_00323b40(int, int);
-extern int FUN_00323b70(int, int);
+extern int director_isCtrlDone(int, int);
+extern int director_isCtrlActive(int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_003541d0(int, void *);
+extern void scene_CharaSelectSetChallengeChara(int, void *);
 
 /* scene_CharaSelectDirectorLoop 0x131480, 2032 bytes */
 /* desc: chara select state machine; creates the 1P CTRL and 2P CTRL tasks and runs the timers */
@@ -42,7 +42,7 @@ void scene_CharaSelectDirectorLoop(void)
         FUN_0019f310(7, 0x10);
         FUN_0019f310(0xC, 0x20);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(1, 1, 0);
         director_createCtrlTask(0, 1, 0);
         director_createCtrlTask(3, 1, 0);
@@ -80,25 +80,25 @@ void scene_CharaSelectDirectorLoop(void)
         g_415958 = 1;
         break;
     case 1:
-        if (!FUN_00323b40(0, 0))
+        if (!director_isCtrlDone(0, 0))
             break;
         g_415958 = 0x10;
         /* fall through */
     case 0x10:
         if (g_gameMode == 0xD)
-            FUN_00350d80();
+            net_resetTimeout();
         a = task_create(FUN_001325d0, s_3dc500, 12, 28, 0)->work;
         a->i0 = 0;
         a->h6 = 0;
         a->h4 = 0;
-        a->f18 = FUN_00322e60(0x5e, 0);
+        a->f18 = director_getSpriteDepth(0x5e, 0);
         a->ha = 0;
         a->bc = 0;
         a->h8 = 0;
         a->b13 = 0;
         a->bd = a->h4;
         if (g_gameMode == 7)
-            FUN_003541d0(0, a);
+            scene_CharaSelectSetChallengeChara(0, a);
         if (g_gameMode == 0xD && FUN_00342e90() && g_sides[0].b0a == 1)
             a->bc = 1;
         a = task_create(FUN_001325d0, s_3dc508, 12, 28, 0)->work;
@@ -106,54 +106,54 @@ void scene_CharaSelectDirectorLoop(void)
         a->h6 = 0;
         a->h4 = 5;
         a->ha = 0;
-        a->f18 = FUN_00322e60(0x68, 0);
+        a->f18 = director_getSpriteDepth(0x68, 0);
         a->bc = 0;
         a->h8 = 0;
         a->b13 = 0;
         a->bd = a->h4;
         if (g_gameMode == 7)
-            FUN_003541d0(1, a);
+            scene_CharaSelectSetChallengeChara(1, a);
         if (g_gameMode == 0xD && FUN_00342e90() && g_sides[1].b0a == 1)
             a->bc = 1;
         b = task_create(scene_CharaSelectPickedTeamTask, s_3dc510, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
-        b->f8 = FUN_00322e60(0x6c, 0);
+        b->f8 = director_getSpriteDepth(0x6c, 0);
         b = task_create(scene_CharaSelectPickedTeamTask, s_3dc510, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;
-        b->f8 = FUN_00322e60(0x6f, 0);
+        b->f8 = director_getSpriteDepth(0x6f, 0);
         b = task_create(FUN_001338a0, s_3dc518, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
-        b->f8 = FUN_00322e60(0x72, 0);
+        b->f8 = director_getSpriteDepth(0x72, 0);
         b = task_create(FUN_001338a0, s_3dc528, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;
-        b->f8 = FUN_00322e60(0x73, 0);
+        b->f8 = director_getSpriteDepth(0x73, 0);
         c = task_create(scene_CharaSelectPortraitTask, s_3dc538, 12, 16, 0)->work;
         c->i0 = 0;
         c->h8 = 0;
         c->ha = 0;
-        c->fc = FUN_00322e60(3, 0);
+        c->fc = director_getSpriteDepth(3, 0);
         c = task_create(scene_CharaSelectPortraitTask, s_3dc540, 12, 16, 0)->work;
         c->i0 = 1;
         c->h8 = 0;
         c->ha = 0;
-        c->fc = FUN_00322e60(5, 0);
+        c->fc = director_getSpriteDepth(5, 0);
         g_415958 = 0x11;
         break;
     case 0x11:
         if (menu_hasAnyCharaUnlock()) {
-            if (!FUN_00323b70(4, 0))
+            if (!director_isCtrlActive(4, 0))
                 director_createCtrlTask(4, 1, 0);
         } else {
-            if (FUN_00323b70(4, 0))
-                FUN_00323980(4, 0);
+            if (director_isCtrlActive(4, 0))
+                director_killCtrlTask(4, 0);
         }
         if (g_gameMode == 0xD) {
             g_41597a--;
@@ -194,7 +194,7 @@ void scene_CharaSelectDirectorLoop(void)
         g_415958 = 0x14;
         break;
     case 0x14:
-        if (FUN_00323b40(5, 0))
+        if (director_isCtrlDone(5, 0))
             g_415958 = 0x30;
         break;
     case 0x30:

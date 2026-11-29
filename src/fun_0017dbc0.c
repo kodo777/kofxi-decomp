@@ -19,7 +19,7 @@ void side_directorSetup(int *arg0)
     p = *(unsigned char **)((char *)arg0 + 0x10);
     s = p[0];
     ((unsigned char *)&g_9bb838)[s] = 0;
-    FUN_0031f460(s, 3);
+    stage_setSideFlag(s, 3);
     i = 0;
     sb = (unsigned char *)&g_sides[s];
     q = sb;

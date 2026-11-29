@@ -15,7 +15,7 @@ extern void gfx_addSpriteEntryEx(L *l, short a1, unsigned short a2, short a3, fl
                          int p5, int p6, int p7, int p8,
                          short p9, short p10, short p11,
                          short p12, short p13, short p14, int p15);
-extern void FUN_00314da0(char *a, char *p, unsigned n, float x, float y, float z);
+extern void gfx_drawSpriteList(char *a, char *p, unsigned n, float x, float y, float z);
 extern char s_364290[];
 extern short g_9bd9b8;
 extern signed char g_9bcec8;
@@ -122,7 +122,7 @@ void FUN_00190f30(HudOwner *owner)
         director_createCtrlTask(37, 1, 2);
         h->fb8 = 1;
     case 1:
-        if (FUN_00323b40(37, 2)) {
+        if (director_isCtrlDone(37, 2)) {
             if (g_9bda60 < 11) h->fb8 = 32;
             else h->fb8 = 16;
         }
@@ -169,5 +169,5 @@ void FUN_00190f30(HudOwner *owner)
     }
     h->f16 += 4;
     if (h->f16 >= 0) h->f16 = 0;
-    FUN_00314da0(s_364290, buf, l.count, 0.0f, 0.0f, g_9bc8a8);
+    gfx_drawSpriteList(s_364290, buf, l.count, 0.0f, 0.0f, g_9bc8a8);
 }

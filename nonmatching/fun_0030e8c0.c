@@ -25,7 +25,7 @@
 #define FUN_0018b7c0 FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
-#define FUN_00322b60 FUN_00322b60_shared_h
+#define director_resetSlots FUN_00322b60_shared_h
 #define FUN_0033a790 FUN_0033a790_shared_h
 #define FUN_0033a950 FUN_0033a950_shared_h
 #define FUN_0033e170 FUN_0033e170_shared_h
@@ -62,7 +62,7 @@
 #define FUN_0018b7c0 FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
-#define FUN_00322b60 FUN_00322b60_shared_h
+#define director_resetSlots FUN_00322b60_shared_h
 #define FUN_0033a790 FUN_0033a790_shared_h
 #define FUN_0033a950 FUN_0033a950_shared_h
 #define FUN_0033e170 FUN_0033e170_shared_h
@@ -99,7 +99,7 @@
 #undef FUN_0018b7c0
 #undef FUN_0018e2e0
 #undef FUN_001940f0
-#undef FUN_00322b60
+#undef director_resetSlots
 #undef FUN_0033a790
 #undef FUN_0033a950
 #undef FUN_0033e170
@@ -134,7 +134,7 @@
 #undef FUN_0018b7c0
 #undef FUN_0018e2e0
 #undef FUN_001940f0
-#undef FUN_00322b60
+#undef director_resetSlots
 #undef FUN_0033a790
 #undef FUN_0033a950
 #undef FUN_0033e170
@@ -207,7 +207,7 @@ extern void FUN_00152290(void);
 extern void FUN_0017e850(void);
 extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
-extern void FUN_00322b60(void);
+extern void director_resetSlots(void);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0016a8b0(unsigned char idx, int arg);
@@ -490,7 +490,7 @@ void FUN_0030e8d0(int arg)
     g_1d4d918 = 0;
     g_9bb830[0] = 0;
     g_9bb831 = 0;
-    FUN_00322b60();
+    director_resetSlots();
     fillFloatRamp(3.0f, 0.01f, 1, 5);
     fillFloatRamp(15.0f, 0.01f, 6, 100);
     fillFloatRamp(2.6f, 0.0001f, 256, 300);

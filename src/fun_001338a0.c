@@ -15,7 +15,7 @@ extern char s_35d840[];
 extern unsigned char g_4159a0[];
 extern unsigned char g_415998[];
 
-extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
+extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, float z);
 extern void gfx_addSpriteEntry(EL *l, unsigned short a1, short a2, short a3, float f0,
                          unsigned short t0, unsigned short t1, short t2, short t3,
                          unsigned short p0, unsigned short p1, unsigned char p2,
@@ -79,5 +79,5 @@ void FUN_001338a0(int *arg)
             break;
         }
     }
-    FUN_00314da0(s_35d840, buf, l.count, s->x, s->y, s->z);
+    gfx_drawSpriteList(s_35d840, buf, l.count, s->x, s->y, s->z);
 }

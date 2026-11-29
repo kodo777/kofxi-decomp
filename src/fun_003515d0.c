@@ -25,6 +25,6 @@ void s_3515d0(void)
     g_1dfbe84 = 0;
     g_1dfbe88 = nb << 4;
     g_1dfbe8c = 0;
-    FUN_00350d80();
+    net_resetTimeout();
     FUN_002099d0(FUN_003516e0);
 }

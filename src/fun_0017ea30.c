@@ -23,7 +23,7 @@ void actor_resetMoveState(char *p)
     *(unsigned char *)(p + 0x8c) &= 0x3f;
     aft_requestStop(*(int *)(p + 0xdc));
     pad_clearSlotFlags((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 16);
-    FUN_0031f460((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 0);
+    stage_setSideFlag((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 0);
     if (!(*(unsigned *)(p + 0x494) & 1)) {
         actor_clearSlot3B0(p, 0);
         actor_clearSlot3B0(p, 1);

@@ -24,7 +24,7 @@ void FUN_0016f630(int *arg)
     *(short *)((char *)&g_sides[0].h2e + o) = 1200;
     FUN_0017ec50(obj);
     obj->b8c |= 0x3C;
-    FUN_0031f460((obj->id & 0xC) >> 2, 0);
+    stage_setSideFlag((obj->id & 0xC) >> 2, 0);
     *((char *)&g_sides[0].member[0].m18 + ((obj->id & 0xC) >> 2) * 0x248 + (((obj->id & 0x30) >> 4) << 5)) = 0;
     *((char *)&g_sides[0].member[0].m19 + ((obj->id & 0xC) >> 2) * 0x248 + (((obj->id & 0x30) >> 4) << 5)) = 0;
     *(short *)((char *)&g_sides[0].h30 + o + ((obj->id & 0x30) >> 4) * 2) = 0;

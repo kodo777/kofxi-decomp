@@ -26,7 +26,7 @@ extern char s_3dc640[];
 extern char s_3dc650[];
 extern char s_3dc678[];
 extern char s_3dc688[];
-extern int FUN_00323b40(int, int);
+extern int director_isCtrlDone(int, int);
 extern Task *g_415c00[2];
 extern Task *g_415c08[2];
 extern Task *g_415c30[2][3];
@@ -57,7 +57,7 @@ void FUN_001369a0(void)
     case 0:
         side_resetByMode();
         gfx_setFadeColors(0xffffff, 0xffffff, 0xffffff);
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(0, 1, 0);
         director_createCtrlTask(0x3c, 1, 0);
         director_createCtrlTask(0x51, 1, 0);
@@ -72,10 +72,10 @@ void FUN_001369a0(void)
         g_4158c0 = 1;
         return;
     case 1:
-        if (FUN_00323b40(tabA[g_sides[0].b05 - 1], 0) && FUN_00323b40(tabA[g_sides[1].b05 + 2], 0)) {
+        if (director_isCtrlDone(tabA[g_sides[0].b05 - 1], 0) && director_isCtrlDone(tabA[g_sides[1].b05 + 2], 0)) {
             g_4158c0++;
         case 2:
-            FUN_003236d0();
+            director_killAllTasks();
             g_4158c0 = 0x10;
             g_415d28 = 1;
             g_1dcf360 = 0;

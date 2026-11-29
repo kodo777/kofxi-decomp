@@ -8,8 +8,9 @@ typedef struct { char pad[0x10]; In20 *f10; } Ent20;
 extern Ent24 g_1dc9410[];
 extern void FUN_00322b40(Ent24 *p);
 
-/* FUN_003236d0 0x3236D0, 176 bytes */
-void FUN_003236d0(void)
+/* director_killAllTasks 0x3236D0, 176 bytes */
+/* desc: Flags the task of every occupied sprite slot and control slot for removal and clears the slots. */
+void director_killAllTasks(void)
 {
     int i;
     for (i = 0; i < 512; i++) {

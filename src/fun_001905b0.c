@@ -2,7 +2,7 @@
 #include "scene.h"
 
 extern unsigned char g_9bd9d8;
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern void FUN_0018d010(int a, int b, unsigned char c);
 
 typedef struct W {
@@ -71,7 +71,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         w->s1 = 1;
         break;
     case 1:
-        if (FUN_00323b40(w->n5, 2))
+        if (director_isCtrlDone(w->n5, 2))
             w->s1 = 16;
         break;
     case 16:
@@ -96,7 +96,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         w->s2 = 17;
         break;
     case 17:
-        if (FUN_00323b40(w->n6, 2))
+        if (director_isCtrlDone(w->n6, 2))
             w->s2 = 0;
         break;
     }
@@ -122,7 +122,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         w->s3 = 0x21;
         break;
     case 0x21:
-        if (FUN_00323b40(w->n7, 2))
+        if (director_isCtrlDone(w->n7, 2))
             w->s3 = 0x10;
         break;
     case 0x30:
@@ -140,7 +140,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         w->s3 = 0x41;
         break;
     case 0x41:
-        if (FUN_00323b40(w->n8, 2))
+        if (director_isCtrlDone(w->n8, 2))
             w->s3 = 0x30;
         break;
     }

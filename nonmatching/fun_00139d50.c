@@ -4,7 +4,7 @@
 typedef struct { int pad[4]; signed char *q; } E10;
 extern E10 *g_415c48[];
 extern E10 *g_415c18[];
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 
 typedef struct { float f[18]; } TC;
 typedef struct { float f[6]; } TA;
@@ -91,7 +91,7 @@ void FUN_00139d50(int *arg0)
         g_415c48[p->id]->q[1] = 0x40;
         p->st++;
     case 0x31:
-        if (FUN_00323b40(p->v8, 0))
+        if (director_isCtrlDone(p->v8, 0))
             p->st++;
         break;
     case 0x32:
@@ -110,7 +110,7 @@ void FUN_00139d50(int *arg0)
         }
         p->st++;
     case 0x41:
-        if (FUN_00323b40(p->v8, 0))
+        if (director_isCtrlDone(p->v8, 0))
             p->st = 0x50;
         break;
     case 0x50:

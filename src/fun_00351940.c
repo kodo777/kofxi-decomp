@@ -8,6 +8,6 @@ extern void FUN_002099d0(void (*fn)(void));
 void net_startFightSync(int a0)
 {
     g_1dfbe80 = a0;
-    FUN_00350d80();
+    net_resetTimeout();
     FUN_002099d0(net_sendWinStreakLoop);
 }

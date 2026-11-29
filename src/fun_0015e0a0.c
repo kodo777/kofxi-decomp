@@ -14,7 +14,7 @@ extern unsigned char g_9b4173;
 extern unsigned char g_9b4174;
 extern signed char g_9bd9f8;
 extern unsigned char g_9bdb10;
-extern int FUN_00323b40(int a, int b);
+extern int director_isCtrlDone(int a, int b);
 extern int side_getOpponentIndex(int);
 extern unsigned short pad_getSlotInput(int a, int b);
 
@@ -27,7 +27,7 @@ void scene_WinQuoteDirectorLoop(void)
     switch (g_9b4130) {
     case 0:
         side_setReady();
-        FUN_00322b60();
+        director_resetSlots();
         if (g_9b4170 == 3) {
             director_createCtrlTask(0, 1, 0);
         } else {
@@ -111,7 +111,7 @@ void scene_WinQuoteDirectorLoop(void)
                 side_setReady();
             }
         }
-        if (FUN_00323b40(4, 0) != 0) {
+        if (director_isCtrlDone(4, 0) != 0) {
             g_9b4130 = 10;
         }
         if (g_9b4140 < 0) {
@@ -137,7 +137,7 @@ void scene_WinQuoteDirectorLoop(void)
         director_createCtrlTask(7, 1, 0);
         g_9b4130 = g_9b4130 + 1;
     case 11:
-        if (FUN_00323b40(7, 0) != 0) {
+        if (director_isCtrlDone(7, 0) != 0) {
             g_9b4130 = 32;
             return;
         }

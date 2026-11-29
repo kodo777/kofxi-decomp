@@ -40,7 +40,7 @@ extern char s_3dc668[];
 extern char s_3dc678[];
 extern char s_3dc688[];
 extern void scene_LeaderSelectCursorTask(void);
-extern int FUN_00323b40(int, int);
+extern int director_isCtrlDone(int, int);
 extern void side_resetByMode(void);
 
 /* scene_LeaderSelectDirectorLoop 0x136040, 2400 bytes */
@@ -62,7 +62,7 @@ void scene_LeaderSelectDirectorLoop(void)
     case 0:
         side_resetByMode();
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
-        FUN_00322b60();
+        director_resetSlots();
         director_createCtrlTask(0, 1, 0);
         director_createCtrlTask(0x3C, 1, 0);
         director_createCtrlTask(0x51, 1, 0);
@@ -75,9 +75,9 @@ void scene_LeaderSelectDirectorLoop(void)
         g_4158c0 = 1;
         break;
     case 1:
-        if (!FUN_00323b40(D1[0][g_sides[0].b05 - 1], 0))
+        if (!director_isCtrlDone(D1[0][g_sides[0].b05 - 1], 0))
             break;
-        if (!FUN_00323b40(D1[1][g_sides[1].b05 - 1], 0))
+        if (!director_isCtrlDone(D1[1][g_sides[1].b05 - 1], 0))
             break;
         g_4158c0 = g_4158c0 + 1;
     case 2:
@@ -87,16 +87,16 @@ void scene_LeaderSelectDirectorLoop(void)
         task_create(FUN_0032d410, s_3dc640, 13, 0, 0);
         g_4158c0 = g_4158c0 + 1;
     case 3:
-        if (!FUN_00323b40(89, 0))
+        if (!director_isCtrlDone(89, 0))
             break;
-        FUN_003236d0();
+        director_killAllTasks();
         g_4158c0 = 0x10;
     case 0x10:
         director_createCtrlTask(1, 1, 0);
         director_createCtrlTask(0x3D, 1, 0);
         director_createCtrlTask(0x52, 1, 0);
         if (g_gameMode == 13)
-            FUN_00350d80();
+            net_resetTimeout();
         {
             Task *t0;
             Pa *pa;

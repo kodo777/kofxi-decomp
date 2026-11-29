@@ -3,8 +3,9 @@
 extern signed char g_9e9768;
 extern unsigned char g_9e9778;
 
-/* FUN_001a1ab0 0x1A1AB0, 320 bytes */
-int FUN_001a1ab0(void)
+/* sys_checkSoftReset 0x1A1AB0, 320 bytes */
+/* desc: Watches the held button combination on either pad from the main loop and performs a soft reset when it is newly pressed. */
+int sys_checkSoftReset(void)
 {
     int r;
 
