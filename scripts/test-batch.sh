@@ -159,7 +159,8 @@ case "$act" in
   scratch)  echo note > build/scratch/note.txt;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); printf '%s\ttest_namedByStub\tguess\tstub\n0x1\tbad name\tguess\tx\n' "$a" > "$out";;
-  namingedit) echo "/* edited by the naming agent */" >> src/symbols.h;;
+  namingedit) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); u=$(grep -m1 -o 'src/[A-Za-z0-9_]*\.c' "$ctx")   # one unit: a header edit rebuilds everything
+            printf '\n/* edited by the naming agent */\n' >> "${u:-src/symbols.h}";;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
