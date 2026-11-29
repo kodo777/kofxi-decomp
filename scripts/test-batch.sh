@@ -33,11 +33,11 @@
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
-# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 2700 = 45 min; a full run takes ~35 min; on expiry its whole process group is killed, sleeps included),
+# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 3600 = 60 min; a full run takes ~45 min since doccommit edits config/gap_pad.tsv (two full rebuilds); on expiry its whole process group is killed, sleeps included),
 # and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
 if [ -z "${TB_INNER:-}" ]; then
-  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-2700}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
-  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-2700} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
+  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-3600}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-3600} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
   exit $r
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
