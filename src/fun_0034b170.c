@@ -17,7 +17,7 @@ void net_categoryQuitConfirmLoop(void)
     if (pad & 0x2000) {
         if (g_1de4378 == 0) {
             FUN_0014e3f0(0x126, 0);
-            scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)s_3465e0);
+            scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)s_3465e0);
         } else {
             FUN_0014e3f0(0x13E, 0);
             FUN_002099d0(FUN_00348830);

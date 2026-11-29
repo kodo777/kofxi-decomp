@@ -14,5 +14,5 @@ void FUN_00345db0(int a, int b, short c, short d, long e)
     g_1dfbe90 = c;
     g_1dfbe92 = d;
     g_1dfbe88 = e;
-    FUN_002099d0(FUN_00345cf0);
+    FUN_002099d0(net_awaitStatusChangeLoop);
 }

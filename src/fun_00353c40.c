@@ -1,23 +1,24 @@
 #include "symbols.h"
 
-void FUN_00357ec0(unsigned short a);
+void unlock_queueFlag(unsigned short a);
 
-/* FUN_00353c40 0x353C40, 160 bytes */
-void FUN_00353c40(void)
+/* challenge_queuePlayCountUnlocks 0x353C40, 160 bytes */
+/* desc: queues further unlock flags once the challenge counter at g_9bec78 reaches 100, 150 and 200 */
+void challenge_queuePlayCountUnlocks(void)
 {
     if (g_9bec78 >= 100) {
-        FUN_00357ec0(0x2000);
+        unlock_queueFlag(0x2000);
     }
     if (g_9bec78 >= 150) {
-        FUN_00357ec0(0x80);
+        unlock_queueFlag(0x80);
     }
     if (g_9bec78 >= 200) {
-        FUN_00357ec0(0x20);
-        FUN_00357ec0(0x40);
-        FUN_00357ec0(0x100);
-        FUN_00357ec0(0x800);
-        FUN_00357ec0(0x1000);
-        FUN_00357ec0(0x200);
-        FUN_00357ec0(0x400);
+        unlock_queueFlag(0x20);
+        unlock_queueFlag(0x40);
+        unlock_queueFlag(0x100);
+        unlock_queueFlag(0x800);
+        unlock_queueFlag(0x1000);
+        unlock_queueFlag(0x200);
+        unlock_queueFlag(0x400);
     }
 }

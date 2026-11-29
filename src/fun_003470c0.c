@@ -7,8 +7,9 @@ extern void FUN_0034b090(int);
 extern void FUN_0034f670(int);
 extern void FUN_0034f340(int);
 
-/* FUN_003470c0 0x3470C0, 416 bytes */
-void FUN_003470c0(void)
+/* net_awaitReplyLoop 0x3470C0, 416 bytes */
+/* desc: waits for the server reply, dispatches to a handler by reply code or the stored next state, and aborts on error or timeout */
+void net_awaitReplyLoop(void)
 {
     if (g_1ddeac0) {
         switch (g_1ddeac8) {

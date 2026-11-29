@@ -20,7 +20,7 @@ void net_errorConfirmLoop(void)
             g_1ddeab8 = (int)&g_1ddfe80;
             g_1ddead0 = (int)&g_3d4200;
             g_3d40a0 = (int)&g_1de00e0;
-            scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)net_errorCloseSecondConn);
+            scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)net_errorCloseSecondConn);
         } else {
             FUN_002099d0(net_errorCloseSecondConn);
         }

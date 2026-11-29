@@ -17,7 +17,7 @@ extern void FUN_00350740(void);
 /* FUN_003506e0 0x3506E0 */
 void FUN_003506e0(void)
 {
-    scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)FUN_00350700);
+    scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)FUN_00350700);
 }
 
 /* FUN_00350700 */

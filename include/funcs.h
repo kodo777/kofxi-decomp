@@ -1679,11 +1679,11 @@ void D_345970(void);                                                            
 void net_netcnfDeleteWaitLoop(void);                                                                   /* 0x345A40 */
 void net_netcnfDeleteCancelInit(void);                                                                   /* 0x345AE0 */
 void net_netcnfSyncWaitLoop(void);                                                                   /* 0x345B20 */
-void FUN_00345cf0(void);                                                                   /* 0x345CF0 */
+void net_awaitStatusChangeLoop(void);                                                                   /* 0x345CF0 */
 void FUN_00345e00(void);                                                                   /* 0x345E00 */
-void FUN_00345e50(void);                                                                   /* 0x345E50 */
-void FUN_00345f70(void);                                                                   /* 0x345F70 */
-int FUN_00346040(void);                                                                    /* 0x346040 */
+void net_connectStartLoop(void);                                                                   /* 0x345E50 */
+void net_connectWaitLoop(void);                                                                   /* 0x345F70 */
+int net_getConnState(void);                                                                    /* 0x346040 */
 void FUN_00346100(void);                                                                   /* 0x346100 */
 void FUN_00346130(void);                                                                   /* 0x346130 */
 void FUN_00346160(void);                                                                   /* 0x346160 */
@@ -1707,10 +1707,10 @@ void FUN_00346b20(void);                                                        
 void FUN_00346b70(void);                                                                   /* 0x346B70 */
 void FUN_00346c20(void);                                                                   /* 0x346C20 */
 void net_abortSession(int);                                                                    /* 0x346C60 */
-void FUN_00346f10(void);                                                                   /* 0x346F10 */
-int FUN_00346f20(void);                                                                    /* 0x346F20 */
-void FUN_00347010(void);                                                                   /* 0x347010 */
-void FUN_003470c0(void);                                                                   /* 0x3470C0 */
+void net_abortCleanupStub(void);                                                                   /* 0x346F10 */
+int net_getSessionState(void);                                                                    /* 0x346F20 */
+void net_closeSessionLoop(void);                                                                   /* 0x347010 */
+void net_awaitReplyLoop(void);                                                                   /* 0x3470C0 */
 void FUN_003472a0(void);                                                                   /* 0x3472A0 */
 void FUN_00347390(void);                                                                   /* 0x347390 */
 void FUN_003473d0(void);                                                                   /* 0x3473D0 */
@@ -1796,7 +1796,7 @@ void FUN_00350250(void);                                                        
 void net_startMatchModeSetup(int);                                                                    /* 0x350360 */
 void net_roomCreatedInit(void);                                                                   /* 0x350470 */
 void net_matchWaitInit(void);                                                                   /* 0x3504B0 */
-void FUN_003504f0(void);                                                                   /* 0x3504F0 */
+void net_matchWaitLoop(void);                                                                   /* 0x3504F0 */
 void net_quitMatchFromPause(void);                                                                   /* 0x3505C0 */
 void FUN_003506e0(void);                                                                   /* 0x3506E0 */
 void FUN_00350700(void);                                                                   /* 0x350700 */
@@ -1810,12 +1810,12 @@ void FUN_003508e0(void);                                                        
 void FUN_00350950(void);                                                                   /* 0x350950 */
 void FUN_003509a0(void);                                                                   /* 0x3509A0 */
 void FUN_003509e0(void);                                                                   /* 0x3509E0 */
-void FUN_00350af0(void);                                                                   /* 0x350AF0 */
+void net_roomEnterStatusLoop(void);                                                                   /* 0x350AF0 */
 void FUN_00350ba0(void);                                                                   /* 0x350BA0 */
 void FUN_00350c30(void);                                                                   /* 0x350C30 */
 void net_selectStage(void);                                                                   /* 0x350D10 */
 void FUN_00350d80(void);                                                                   /* 0x350D80 */
-void FUN_00350d90(void);                                                                   /* 0x350D90 */
+void net_timeoutAbortExit(void);                                                                   /* 0x350D90 */
 void net_tickTimeout(void);                                                                   /* 0x350DC0 */
 int net_sendCharaSelect(void);                                                                    /* 0x350E10 */
 int net_recvCharaSelect(void);                                                                    /* 0x350FF0 */
@@ -1846,7 +1846,7 @@ void pause_challengeDetailTask(void);                                           
 void challenge_updateFight(void);                                                                   /* 0x3532A0 */
 void challenge_resetState(void);                                                                   /* 0x353470 */
 void challenge_resetForRetry(void);                                                                   /* 0x3536A0 */
-int FUN_00353c00(void);                                                                    /* 0x353C00 */
+int challenge_isAllCleared(void);                                                                    /* 0x353C00 */
 void scene_MainMenu_F(void);                                                               /* 0x353FC0 */
 int FUN_00354160(void);                                                                    /* 0x354160 */
 int challenge_isFlag8000Set(void);                                                                    /* 0x3542B0 */
@@ -1884,7 +1884,7 @@ int challenge_judgeCombo20(void);                                               
 int FUN_003579c0(void);                                                                    /* 0x3579C0 */
 int challenge_judgeExtendComboBothMarks(void);                                                                    /* 0x357AE0 */
 int challenge_judgeWinUnlock0400(void);                                                                    /* 0x357DC0 */
-void FUN_00357f00(void);                                                                   /* 0x357F00 */
+void unlock_queueAllRemaining(void);                                                                   /* 0x357F00 */
 void unlock_queueForChara(unsigned char);                                                          /* 0x357F30 */
 void unlock_queueByGameCount(void);                                                                   /* 0x357F90 */
 void scene_NewChallenger(int);                                                                    /* 0x358030 */

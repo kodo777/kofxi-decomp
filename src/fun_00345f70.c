@@ -5,8 +5,9 @@ extern int FUN_00345df0();
 extern void FUN_00345d70();
 extern void FUN_002099d0(void *);
 
-/* FUN_00345f70 0x345F70, 208 bytes */
-void FUN_00345f70(void)
+/* net_connectWaitLoop 0x345F70, 208 bytes */
+/* desc: follows the connect request status, retrying or waiting as needed, moving on when it reports 4 and aborting on failure */
+void net_connectWaitLoop(void)
 {
     int r = FUN_00345df0();
 

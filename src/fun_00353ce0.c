@@ -3,11 +3,11 @@ extern void FUN_00301ae0(int, int);
 #include "challenge.h"
 
 extern unsigned char g_9e9730;
-extern void FUN_00353c40(int, int);
+extern void challenge_queuePlayCountUnlocks(int, int);
 extern void pause_setPage(void *);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 /* caller-side view: the original call site sign-extends (short), the callee matches as unsigned short */
-void FUN_00357ec0(short a);
+void unlock_queueFlag(short a);
 
 /* challenge_closeBarsTask 0x353CE0, 480 bytes */
 /* desc: closes black bars from top and bottom, then returns to the main menu on a clear or opens the retry prompt */
@@ -19,16 +19,16 @@ void challenge_closeBarsTask(int a)
         g_1dde7e0 = 32;
         g_1dde810 = t;
         g_9bec78++;
-        FUN_00353c40(t, 32);
+        challenge_queuePlayCountUnlocks(t, 32);
         slots_releaseAll();
         gfx_setFadeColors(0, 0, 0);
         if ((*(volatile unsigned char *)&g_challenge.b0b) & 1) {
             int s = (*(short *)&g_challenge.h32);
             if (s != 0) {
-                FUN_00357ec0(s);
+                unlock_queueFlag(s);
             }
-            if (FUN_00353c00() != 0) {
-                FUN_00357f00();
+            if (challenge_isAllCleared() != 0) {
+                unlock_queueAllRemaining();
                 scene_GalleryUnlockAll();
             }
             scene_setCurrent((int)scene_MainMenu_F);

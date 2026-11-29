@@ -991,7 +991,7 @@
 0x3d6f68	g_3d6f68	-
 0x34a160	FUN_0034a160	-
 0x349a30	FUN_00349a30	-
-0x345cf0	FUN_00345cf0	-
+0x345cf0	net_awaitStatusChangeLoop	likely
 0x3d40a8	g_3d40a8	-
 0x1ddead8	g_1ddead8	-
 0x405180	s_405180	-
@@ -1124,7 +1124,7 @@
 0x3D40B0	g_3d40b0	-
 0x4050b8	s_4050b8	-
 0x345e00	FUN_00345e00	-
-0x347010	FUN_00347010	-
+0x347010	net_closeSessionLoop	likely
 0x348550	net_lobbyConnectInit	guess
 0x3d4310	g_3d4310	-
 0x3d4410	g_3d4410	-
@@ -1729,7 +1729,7 @@
 0x3d41d0	g_3d41d0	-
 0x3d41cc	g_3d41cc	-
 0x300f30	FUN_00300f30	-
-0x346f10	FUN_00346f10	-
+0x346f10	net_abortCleanupStub	guess
 0x1a4910	FUN_001a4910	-
 0x3433f0	FUN_003433f0	-
 0x3506e0	FUN_003506e0	-
@@ -3647,3 +3647,15 @@
 0x3428a0	scene_GalleryUnlockAll	likely
 0x3430a0	net_isInterfaceUp	likely
 0x3431d0	net_resetLinkCheck	likely
+0x345e50	net_connectStartLoop	guess
+0x345f70	net_connectWaitLoop	guess
+0x346040	net_getConnState	likely
+0x346f20	net_getSessionState	likely
+0x3470c0	net_awaitReplyLoop	likely
+0x3504f0	net_matchWaitLoop	likely
+0x350af0	net_roomEnterStatusLoop	guess
+0x350d90	net_timeoutAbortExit	likely
+0x353c00	challenge_isAllCleared	likely
+0x353c40	challenge_queuePlayCountUnlocks	likely
+0x357ec0	unlock_queueFlag	likely
+0x357f00	unlock_queueAllRemaining	likely

@@ -34,7 +34,7 @@ void net_abortSession(int arg)
     g_1dfbeb4 = 0;
     g_1dfbeb8 = 0;
     gfx_setFadeColors(0, 0, 0);
-    FUN_00346f10();
+    net_abortCleanupStub();
     slots_releaseAll();
     slots_resetGlobals();
     FUN_001a4610(0);
@@ -75,7 +75,7 @@ void net_abortSession(int arg)
             g_1ddeab8 = (int)g_1ddff88;
             g_1ddead0 = (int)&g_3d4420;
             g_3d40a0 = (int)g_1de21d0;
-            scene_setCurrentAndNext((int)FUN_00347010, FUN_003468a0);
+            scene_setCurrentAndNext((int)net_closeSessionLoop, FUN_003468a0);
         } else {
             scene_setCurrentAndNext((int)FUN_00346c20, FUN_003468a0);
         }

@@ -24,7 +24,7 @@ void func_003505E0(void)
     g_1dfbeb4 = 0;
     g_1dfbeb8 = 0;
     gfx_setFadeColors(0, 0, 0);
-    FUN_00346f10();
+    net_abortCleanupStub();
     slots_releaseAll();
     slots_resetGlobals();
     FUN_001a4610(0);

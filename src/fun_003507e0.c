@@ -23,7 +23,7 @@ void FUN_003507e0(void)
 /* 0x3507F0 */
 void FUN_003507f0(void)
 {
-    scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)FUN_00350810);
+    scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)FUN_00350810);
 }
 
 /* 0x350810 */

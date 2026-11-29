@@ -15,7 +15,7 @@ extern char g_405200[];
 void FUN_00347260(void *fn)
 {
     g_1dfbe96 = 1200;
-    scene_setCurrentAndNext((int)FUN_003470c0, (SceneFn)fn);
+    scene_setCurrentAndNext((int)net_awaitReplyLoop, (SceneFn)fn);
 }
 
 void FUN_00347280(void)

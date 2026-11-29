@@ -40,7 +40,7 @@ void FUN_00350950(void)
     g_1ddeab8 = (int)&g_1ddff04;
     g_1ddead0 = (int)&g_3d4310;
     g_3d40a0 = (int)&g_1de1158;
-    scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)FUN_003509a0);
+    scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)FUN_003509a0);
 }
 
 /* FUN_003509a0 0x3509A0 */
@@ -68,6 +68,6 @@ void FUN_003509e0(void)
         FUN_002ebe08(g_3d40a0, g_3d4530.name, g_3d4530.n, (signed char)i,
                      g_3d4640[(unsigned char)i], n, 0, 9999);
         g_1dfbe96 = 1200;
-        FUN_002099d0(FUN_00350af0);
+        FUN_002099d0(net_roomEnterStatusLoop);
     }
 }

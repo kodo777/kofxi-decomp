@@ -17,7 +17,7 @@ void net_errorCloseSecondConn(void)
         g_1ddeab8 = (int)&g_1ddff04;
         g_1ddead0 = (int)&g_3d4310;
         g_3d40a0 = (int)&g_1de1158;
-        scene_setCurrentAndNext((int)FUN_00347010, net_errorCloseThirdConn);
+        scene_setCurrentAndNext((int)net_closeSessionLoop, net_errorCloseThirdConn);
     } else {
         FUN_002099d0((void (*)(void))net_errorCloseThirdConn);
     }

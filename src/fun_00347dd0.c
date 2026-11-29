@@ -14,5 +14,5 @@ void net_serverSelectStoreAddr(void)
     p = (int *)&g_1dedddc0 + 0x40 / 4 - 0x40 / 4;
     FUN_00129f70(g_3d4310, &p[0x40 / 4]);
     g_3d4410 = p[0x80 / 4];
-    scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)net_lobbyConnectInit);
+    scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)net_lobbyConnectInit);
 }

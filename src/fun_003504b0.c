@@ -8,5 +8,5 @@ void net_matchWaitInit(void)
 {
     FUN_00300f30();
     g_1dfbe96 = 1200;
-    FUN_002099d0(FUN_003504f0);
+    FUN_002099d0(net_matchWaitLoop);
 }

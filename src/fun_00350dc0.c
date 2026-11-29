@@ -8,6 +8,6 @@ void net_tickTimeout(void)
 {
     g_1de4310++;
     if (g_1de4310 >= 1800) {
-        FUN_002099d0(FUN_00350d90);
+        FUN_002099d0(net_timeoutAbortExit);
     }
 }

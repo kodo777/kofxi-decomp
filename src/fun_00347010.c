@@ -3,14 +3,16 @@ extern void FUN_0020f5b0(int);
 extern void FUN_00345d70(void *, int, int, int);
 extern void FUN_002099d0(SceneFn);
 
-/* FUN_00347010 0x347010, 176 bytes */
-void FUN_00347010(void)
+/* net_closeSessionLoop 0x347010, 176 bytes */
+/* desc: closes the current session if it is open and waits until its status shows closed before continuing to the stored next
+ * state */
+void net_closeSessionLoop(void)
 {
-    int r = FUN_00346f20();
+    int r = net_getSessionState();
     switch (r) {
     case 1:
         FUN_0020f5b0(g_1ddeab8);
-        FUN_00345d70((void *)FUN_00346f20, r, 6000, 6);
+        FUN_00345d70((void *)net_getSessionState, r, 6000, 6);
         break;
     case 0:
         FUN_002099d0(g_92f78c);

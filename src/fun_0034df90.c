@@ -13,8 +13,8 @@ void FUN_0034dfa0(void)
 {
     g_9e9478 = 0x1000000;
     if (g_1ddfe50 == 2) {
-        scene_setCurrentAndNext((int)FUN_00347010, FUN_0034d4d0);
+        scene_setCurrentAndNext((int)net_closeSessionLoop, FUN_0034d4d0);
     } else {
-        scene_setCurrentAndNext((int)FUN_00347010, scene_WinQuote_B);
+        scene_setCurrentAndNext((int)net_closeSessionLoop, scene_WinQuote_B);
     }
 }

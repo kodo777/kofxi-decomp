@@ -17,5 +17,5 @@ void FUN_00345e00(void)
     FUN_001a48c0(0x12);
     task_setOrCreate((void *)FUN_003433f0, 0);
     task_setOrCreate(D_343FF0, 1);
-    FUN_002099d0(FUN_00345e50);
+    FUN_002099d0(net_connectStartLoop);
 }

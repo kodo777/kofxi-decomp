@@ -9,8 +9,9 @@ extern char s_405380[];
 extern int g_3d9650;
 extern unsigned short g_1dfbe96;
 
-/* FUN_00350af0 0x350AF0, 176 bytes */
-void FUN_00350af0(void)
+/* net_roomEnterStatusLoop 0x350AF0, 176 bytes */
+/* desc: polls a status after the room enter request, logs changes, advances when it reaches 5 and aborts on timeout */
+void net_roomEnterStatusLoop(void)
 {
     int v = FUN_002eda40(s_1ddfe60, s_1ddfe58);
     if (v == 5) {

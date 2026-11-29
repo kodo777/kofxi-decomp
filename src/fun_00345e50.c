@@ -10,8 +10,10 @@ extern char g_1ddeb00[];
 extern int g_3d41d0;
 extern int g_3d41cc;
 
-/* FUN_00345e50 0x345E50, 288 bytes */
-void FUN_00345e50(void)
+/* net_connectStartLoop 0x345E50, 288 bytes */
+/* desc: checks the status of the network object at g_3d40a8, issues the next set-up or connect request for that status and waits
+ * for it to change */
+void net_connectStartLoop(void)
 {
     int r = FUN_00345df0();
 
@@ -27,7 +29,7 @@ void FUN_00345e50(void)
     case 1:
     case 6:
         FUN_002215d8(g_3d40a8, g_1ddeb00, g_3d41d0, g_3d41cc);
-        FUN_00345db0(FUN_00345df0, r, 3600, 0, (unsigned long)FUN_00345f70);
+        FUN_00345db0(FUN_00345df0, r, 3600, 0, (unsigned long)net_connectWaitLoop);
         break;
     case -1:
         net_abortSession(0);

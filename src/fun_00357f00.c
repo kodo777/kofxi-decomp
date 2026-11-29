@@ -3,8 +3,9 @@
 #pragma push
 #pragma opt_propagation off
 
-/* FUN_00357f00 0x357F00, 48 bytes */
-void FUN_00357f00(void)
+/* unlock_queueAllRemaining 0x357F00, 48 bytes */
+/* desc: adds every not-yet-unlocked flag in the low 14 bits to the pending unlock mask */
+void unlock_queueAllRemaining(void)
 {
     unsigned short m = 0x3FFF;
     unsigned short v = m ^ g_9bec80;
