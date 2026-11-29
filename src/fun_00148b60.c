@@ -2,8 +2,9 @@
 extern float rand_unitFloat(void);
 extern void *FUN_001559f0(int);
 
-/* FUN_00148b60 0x148B60, 256 bytes */
-int FUN_00148b60(unsigned short *a, int b, int c)
+/* bullet_cmdSubParentVarRandom 0x148B60, 256 bytes */
+/* desc: Script command that subtracts a random amount from a script variable of the parent task's object. */
+int bullet_cmdSubParentVarRandom(unsigned short *a, int b, int c)
 {
     unsigned int i = a[0];
     unsigned int n = a[1];

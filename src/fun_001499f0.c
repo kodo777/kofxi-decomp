@@ -2,7 +2,9 @@
 #include "camera.h"
 
 
-int FUN_001499f0(unsigned short *a0, char *a1) {
+/* desc: Script command that, when the Y velocity is positive, places the object's Y at an offset from the stage or camera top
+ * margin and zeroes +0x4C. */
+int bullet_cmdSetYFromTopIfRising(unsigned short *a0, char *a1) {
     int k = a0[0];
     unsigned short v = a0[1];
     if (*(int *)(a1 + 28) > 0) {

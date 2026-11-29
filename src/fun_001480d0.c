@@ -4,8 +4,9 @@ extern int FUN_00143850(char *p, unsigned short v);
 extern char *FUN_0018a010(int p);
 extern int math_compareOp(int a, int b, int op);
 
-/* FUN_001480d0 0x1480d0, 160 bytes */
-int FUN_001480d0(unsigned short *a, char *b)
+/* bullet_cmdJumpIfActorSideValueSum 0x1480d0, 160 bytes */
+/* desc: Script command that jumps when the summed member values of the linked actor's side pass the comparison. */
+int bullet_cmdJumpIfActorSideValueSum(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     short c = a[1];

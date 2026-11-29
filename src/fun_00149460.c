@@ -4,8 +4,9 @@
 typedef struct { unsigned short flag; unsigned short mode; unsigned short x; unsigned short y; } P149460;
 typedef struct { short x; short y; char pad[0x84]; short ox; short oy; unsigned char fl; } O149460;
 
-/* FUN_00149460 0x149460, 640 bytes */
-int FUN_00149460(P149460 *p, O149460 *o)
+/* bullet_cmdSetHomingTarget 0x149460, 640 bytes */
+/* desc: Script command that sets the homing target point relative to the margins or the object, according to a mode. */
+int bullet_cmdSetHomingTarget(P149460 *p, O149460 *o)
 {
     int flag = p->flag;
     int mode = p->mode;

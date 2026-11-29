@@ -3,8 +3,9 @@
 extern int FUN_00143850(char *p, unsigned short v);
 extern int math_compareOp(int a, int b, int op);
 
-/* FUN_00148040 0x148040, 144 bytes */
-int FUN_00148040(unsigned short *a, char *b)
+/* bullet_cmdJumpIfSideValueSum 0x148040, 144 bytes */
+/* desc: Script command that jumps when the summed member values of its side pass the comparison. */
+int bullet_cmdJumpIfSideValueSum(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     short c = a[1];

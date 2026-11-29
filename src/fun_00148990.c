@@ -2,8 +2,9 @@
 extern float rand_unitFloat(void);
 extern unsigned short *FUN_001559f0(int);
 
-/* FUN_00148990 0x148990, 208 bytes */
-int FUN_00148990(unsigned short *a, int b, int c)
+/* bullet_cmdSetParentVarRandom 0x148990, 208 bytes */
+/* desc: Script command that sets a script variable of the parent task's object to a random value. */
+int bullet_cmdSetParentVarRandom(unsigned short *a, int b, int c)
 {
     unsigned int i = a[0];
     unsigned int n = a[1];

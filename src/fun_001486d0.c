@@ -1,7 +1,8 @@
 #include "symbols.h"
 extern float rand_unitFloat(void);
 
-int FUN_001486d0(unsigned short *p, char *b)
+/* desc: Script command that sets a script variable to a random value below the argument. */
+int bullet_cmdSetVarRandom(unsigned short *p, char *b)
 {
     unsigned short idx = p[0];
     unsigned int n = p[1];

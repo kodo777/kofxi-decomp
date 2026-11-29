@@ -3,8 +3,9 @@
 extern char *FUN_00189fe0(int p);
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00149860 0x149860, 112 bytes */
-int FUN_00149860(unsigned short *a, char *b)
+/* bullet_cmdJumpIfOwnerBits484 0x149860, 112 bytes */
+/* desc: Script command that jumps when the owner's halfword at +0x484 has any of the given bits. */
+int bullet_cmdJumpIfOwnerBits484(unsigned short *a, char *b)
 {
     unsigned short x = a[0];
     unsigned short m = a[1];

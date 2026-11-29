@@ -2,7 +2,8 @@
 extern float rand_unitFloat(void);
 extern int FUN_00143850(char *p, unsigned short v);
 
-int FUN_00148600(unsigned short *a, unsigned char *b) {
+/* desc: Script command that picks a random frame count in a range on the first frame and jumps once the frame counter reaches it. */
+int bullet_cmdJumpAfterRandomFrames(unsigned short *a, unsigned char *b) {
     unsigned short s0 = a[0];
     unsigned short s1 = a[1];
     unsigned short s3 = a[2];

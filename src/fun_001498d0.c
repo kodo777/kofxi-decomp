@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_001498d0 0x1498D0, 144 bytes */
-int FUN_001498d0(unsigned short *a, unsigned char *b)
+/* bullet_cmdSetXFromFrontEdge 0x1498D0, 144 bytes */
+/* desc: Script command that places the object's X at an offset from the stage or camera margin ahead of its facing and zeroes
+ * +0x48. */
+int bullet_cmdSetXFromFrontEdge(unsigned short *a, unsigned char *b)
 {
     unsigned int x = a[0];
     unsigned int y = a[1];

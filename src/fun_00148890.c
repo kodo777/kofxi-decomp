@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern float rand_unitFloat(void);
 
-/* FUN_00148890 0x148890, 256 bytes */
-int FUN_00148890(unsigned short *a, unsigned short *b)
+/* bullet_cmdSubVarRandom 0x148890, 256 bytes */
+/* desc: Script command that subtracts a random amount from a script variable. */
+int bullet_cmdSubVarRandom(unsigned short *a, unsigned short *b)
 {
     unsigned int i = a[0];
     unsigned int n = a[1];

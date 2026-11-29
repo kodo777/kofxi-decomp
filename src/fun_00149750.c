@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00149750 0x149750, 144 bytes */
-int FUN_00149750(unsigned short *a, unsigned char *b)
+/* bullet_cmdSetFlags8cBits 0x149750, 144 bytes */
+/* desc: Script command that independently keeps, clears or sets bits 8 and 4 of the byte at +0x8C. */
+int bullet_cmdSetFlags8cBits(unsigned short *a, unsigned char *b)
 {
     unsigned int x = a[0];
     unsigned int y = a[1];

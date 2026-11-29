@@ -2,8 +2,9 @@
 
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00148d10 0x148D10, 176 bytes */
-int FUN_00148d10(unsigned short *a, char *b)
+/* bullet_cmdJumpIfAtTarget 0x148D10, 176 bytes */
+/* desc: Script command that jumps when the object's position equals the homing target on the axes selected by the homing mode. */
+int bullet_cmdJumpIfAtTarget(unsigned short *a, char *b)
 {
     unsigned char t = *(unsigned char *)(b + 100);
     unsigned short v = *a;

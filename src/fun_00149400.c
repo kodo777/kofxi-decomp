@@ -2,8 +2,9 @@
 
 extern int FUN_00160f80(int a, int b, unsigned short x, unsigned short y, int e);
 
-/* FUN_00149400 0x149400, 96 bytes */
-int FUN_00149400(unsigned short *p, unsigned char *q)
+/* bullet_cmdLoadParamType6 0x149400, 96 bytes */
+/* desc: Script command that, on the first frame, runs parameter loader 6 with two values on the chosen channel. */
+int bullet_cmdLoadParamType6(unsigned short *p, unsigned char *q)
 {
     if (q[0x438] & 2) {
         unsigned short x = p[1];

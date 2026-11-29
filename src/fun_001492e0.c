@@ -2,8 +2,9 @@
 
 extern int FUN_00160f80(int a, unsigned short idx, short x, short y, int e);
 
-/* FUN_001492e0 0x1492E0, 96 bytes */
-int FUN_001492e0(unsigned short *p, unsigned char *q)
+/* bullet_cmdLoadParamType1 0x1492E0, 96 bytes */
+/* desc: Script command that, on the first frame, runs parameter loader 1 on the channel chosen by its argument. */
+int bullet_cmdLoadParamType1(unsigned short *p, unsigned char *q)
 {
     if (q[0x438] & 2) {
         if (*p != 0) {

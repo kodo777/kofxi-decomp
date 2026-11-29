@@ -247,9 +247,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 235 | 0x1475a0 | bullet_cmdClearFlag490Bit1 | 32 | leaf | - |  | matched | src/fun_001475a0.c |
 | 236 | 0x147660 | bullet_cmdSetFlag270Bit80000 | 32 | leaf | - |  | matched | src/fun_00147660.c |
 | 237 | 0x147680 | bullet_cmdClearFlag270Bit80000 | 32 | leaf | - |  | matched | src/fun_00147680.c |
-| 238 | 0x1486b0 | FUN_001486b0 | 32 | leaf | - |  | matched | src/fun_001486b0.c |
-| 239 | 0x1491a0 | FUN_001491a0 | 32 | leaf | - |  | matched | src/fun_001491a0.c |
-| 240 | 0x1491c0 | FUN_001491c0 | 32 | leaf | - |  | matched | src/fun_001491c0.c |
+| 238 | 0x1486b0 | bullet_cmdSetBranch100 | 32 | leaf | - |  | matched | src/fun_001486b0.c |
+| 239 | 0x1491a0 | bullet_cmdSetBranch400 | 32 | leaf | - |  | matched | src/fun_001491a0.c |
+| 240 | 0x1491c0 | bullet_cmdSetBranch200 | 32 | leaf | - |  | matched | src/fun_001491c0.c |
 | 241 | 0x155fe0 | scene_runCurrent | 32 | leaf | - |  | matched | src/fun_00155fe0.c |
 | 242 | 0x1585b0 | fx_cmdSetPendingCode | 32 | leaf | - |  | matched | src/fun_001585b0.c |
 | 243 | 0x15ed00 | FUN_0015ed00 | 32 | leaf | - |  | matched | src/fun_0015ed00.c |
@@ -420,7 +420,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 408 | 0x143880 | bullet_callScriptFunc | 64 | leaf | - |  | matched | src/fun_00143880.c |
 | 409 | 0x147540 | bullet_cmdBeginStep | 64 | leaf | - |  | matched | src/fun_00147540.c |
 | 410 | 0x147c40 | bullet_cmdSetSideFlag12Bit2 | 64 | leaf | - |  | matched | src/fun_00147c40.c |
-| 411 | 0x148c60 | FUN_00148c60 | 64 | leaf | - |  | matched | src/fun_00148c60.c |
+| 411 | 0x148c60 | bullet_cmdSetFacingFlag | 64 | leaf | - |  | matched | src/fun_00148c60.c |
 | 412 | 0x14a8f0 | FUN_0014a8f0 | 64 | leaf | - |  | matched | src/fun_0014a8f0.c |
 | 413 | 0x1507a0 | FUN_001507a0 | 64 | leaf | - |  | matched | src/fun_001507a0.c |
 | 414 | 0x150ee0 | FUN_00150ee0 | 64 | leaf | - |  | matched | src/fun_00150ee0.c |
@@ -496,8 +496,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 484 | 0x141230 | FUN_00141230 | 80 | leaf | - |  | matched | src/fun_00141230.c |
 | 485 | 0x1476c0 | bullet_cmdSetSpawnArea | 80 | leaf | - |  | matched | src/fun_001476c0.c |
 | 486 | 0x147710 | bullet_cmdSetSpawnArea_2 | 80 | leaf | - |  | matched | src/fun_00147710.c |
-| 487 | 0x149290 | FUN_00149290 | 80 | leaf | - |  | matched | src/fun_00149290.c |
-| 488 | 0x1499f0 | FUN_001499f0 | 80 | leaf | - |  | matched | src/fun_001499f0.c |
+| 487 | 0x149290 | bullet_cmdClearHoming | 80 | leaf | - |  | matched | src/fun_00149290.c |
+| 488 | 0x1499f0 | bullet_cmdSetYFromTopIfRising | 80 | leaf | - |  | matched | src/fun_001499f0.c |
 | 489 | 0x14d2a0 | FUN_0014d2a0 | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
 | 490 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
 | 491 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
@@ -678,9 +678,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 666 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | FUN_00141910 | 144 | leaf | - |  | matched | src/fun_00141910.c |
 | 668 | 0x1429e0 | math_referenceAngleDeg | 144 | leaf | fpu |  | matched | src/fun_001429e0.c |
-| 669 | 0x149750 | FUN_00149750 | 144 | leaf | - |  | matched | src/fun_00149750.c |
-| 670 | 0x1498d0 | FUN_001498d0 | 144 | leaf | - |  | matched | src/fun_001498d0.c |
-| 671 | 0x149960 | FUN_00149960 | 144 | leaf | - |  | matched | src/fun_00149960.c |
+| 669 | 0x149750 | bullet_cmdSetFlags8cBits | 144 | leaf | - |  | matched | src/fun_00149750.c |
+| 670 | 0x1498d0 | bullet_cmdSetXFromFrontEdge | 144 | leaf | - |  | matched | src/fun_001498d0.c |
+| 671 | 0x149960 | bullet_cmdSetXFromBackEdge | 144 | leaf | - |  | matched | src/fun_00149960.c |
 | 672 | 0x149a90 | FUN_00149a90 | 144 | leaf | - |  | matched | src/fun_00149a90.c |
 | 673 | 0x160e50 | FUN_00160e50 | 144 | leaf | - |  | matched | src/fun_00160e50.c |
 | 674 | 0x162ff0 | side_countFreeExtraSlots | 144 | leaf | - |  | matched | src/fun_00162ff0.c |
@@ -893,7 +893,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 881 | 0x149b20 | FUN_00149b20 | 624 | leaf | - |  | matched | src/fun_00149b20.c |
 | 882 | 0x17cff0 | scene_NameEntryInsertRecord | 624 | leaf | - |  | matched | src/fun_0017cff0.c |
 | 883 | 0x1455e0 | bullet_cmdSetScreenPos | 640 | leaf | - |  | matched | src/fun_001455e0.c |
-| 884 | 0x149460 | FUN_00149460 | 640 | leaf | - |  | matched | src/fun_00149460.c |
+| 884 | 0x149460 | bullet_cmdSetHomingTarget | 640 | leaf | - |  | matched | src/fun_00149460.c |
 | 885 | 0x20bbd0 | FUN_0020bbd0 | 640 | leaf | - |  | parked | parked tier 20261126-142500: 74.8% -> 79.1% (gain) / batch note: best 79.1%: opt_foldconstants off (push/pop) + sibling 0x20B3F0 branch shape (int t = b*16+0x7100; ((t-0x8000)*448/480+0x8000)&~15), plain constants (no k5/k8 locals): both if/else bodies and the tail match except register names, 2 words short; left: header p[0..11] where target hoists 5/8/0x5353 and reloads g_1c0a458 (lw t5) after the g_9cb280 read, ours keeps p (CSE). Adding opt_common_subs off as well brings the reload back but hoists 6/0x14 too: 73.6% (common_subs off alone 68.5%). Next: keep foldconstants off, force the reload another way (separate block-scoped pointer, or W()/Q64() macros over g_1c0a458 as in 0x20B3F0) |
 | 886 | 0x307390 | gfx_drawStillTile | 640 | leaf | - |  | matched | src/fun_00307390.c |
 | 887 | 0x197620 | FUN_00197620 | 656 | leaf | fpu |  | parked | parked tier 20261127-222810: 89.8% -> 94.7% (gain) / batch note: best 94.7%: (89.8->94.7) tail: r=c as the FIRST statement (before m=g_9b452c; t=2) and r=-c first in the if (not r=-r) fixed most of the g_cam scheduling. Left: inner if(ua&2) c=-c; return c gives beqzl to end (target beqz/nop, negate into a2, b end with move v0,a2 in delay); wrapping tail in else{} with one return c was worse (87.7); if(v) a=b gives beqz+nop (target bnezl v1 move a0,a1); li t2,2 after dsra32 r; in the if, r=-c goes to a1 + lui v0 for g_9b4528 (target r in v0, lui a1). m,r,t order in the if was worse (93.6). Try: t before m, opt_common_subs off, permuter |
@@ -1118,9 +1118,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1106 | 0x145860 | bullet_cmdFlipFacingIfFlag2 | 48 | rest | calls1 | 0018b580 | matched | src/fun_00145860.c |
 | 1107 | 0x147510 | bullet_cmdCallFunc_2 | 48 | rest | calls1 | 00143880 | matched | src/fun_00147510.c |
 | 1108 | 0x147ee0 | bullet_cmdSetSideSlotBit10 | 48 | rest | calls1 | 00173260 | matched | src/fun_00147ee0.c |
-| 1109 | 0x147f10 | FUN_00147f10 | 48 | rest | calls1 | 001732c0 | matched | src/fun_00147f10.c |
-| 1110 | 0x148e30 | FUN_00148e30 | 48 | rest | calls1 | 00142bb0 | matched | src/fun_00148e30.c |
-| 1111 | 0x148e60 | FUN_00148e60 | 48 | rest | calls1 | 00142d80 | matched | src/fun_00148e60.c |
+| 1109 | 0x147f10 | bullet_cmdClearSideSlotBit10 | 48 | rest | calls1 | 001732c0 | matched | src/fun_00147f10.c |
+| 1110 | 0x148e30 | bullet_cmdInitHoming | 48 | rest | calls1 | 00142bb0 | matched | src/fun_00148e30.c |
+| 1111 | 0x148e60 | bullet_cmdUpdateHoming | 48 | rest | calls1 | 00142d80 | matched | src/fun_00148e60.c |
 | 1112 | 0x14ac40 | FUN_0014ac40 | 48 | rest | calls1 | 001b3f90 | matched | src/fun_0014ac40.c |
 | 1113 | 0x14ac80 | FUN_0014ac80 | 48 | rest | calls2 | 001b1eb8 001e0b60 | matched | src/fun_0014ac80.c |
 | 1114 | 0x14b510 | FUN_0014b510 | 48 | rest | calls1 | 0014adf0 | matched | src/fun_0014b510.c |
@@ -1225,8 +1225,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1213 | 0x1473e0 | bullet_cmdSetSideObjBits20 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_001473e0.c |
 | 1214 | 0x147420 | bullet_cmdSetSideObjBits22 | 64 | rest | calls1 | 00189ec0 | matched | src/fun_00147420.c |
 | 1215 | 0x1474d0 | bullet_cmdCallFuncIfFlag2_2 | 64 | rest | calls1 | 00143880 | matched | src/fun_001474d0.c |
-| 1216 | 0x1497e0 | FUN_001497e0 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_001497e0.c |
-| 1217 | 0x149820 | FUN_00149820 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_00149820.c |
+| 1216 | 0x1497e0 | bullet_cmdSetOwnerBits486 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_001497e0.c |
+| 1217 | 0x149820 | bullet_cmdSetOwnerBits488 | 64 | rest | calls1 | 00189fe0 | matched | src/fun_00149820.c |
 | 1218 | 0x14a9c0 | FUN_0014a9c0 | 64 | rest | calls1,rodata1 | 001284a8 | matched | src/fun_0014a9c0.c |
 | 1219 | 0x14bd10 | FUN_0014bd10 | 64 | rest | calls1 | 001b04a0 | matched | src/fun_0014bd10.c |
 | 1220 | 0x1503a0 | FUN_001503a0 | 64 | rest | calls3 | 001502a0 001503e0 00150570 | matched | src/fun_001503a0.c |
@@ -1348,7 +1348,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1336 | 0x145460 | bullet_cmdSetOwnerVar | 80 | rest | calls1 | 00142270 | matched | src/fun_00145460.c |
 | 1337 | 0x1454b0 | bullet_cmdAddOwnerVar | 80 | rest | calls1 | 00142270 | matched | src/fun_001454b0.c |
 | 1338 | 0x145500 | bullet_cmdSubOwnerVar | 80 | rest | calls1 | 00142270 | matched | src/fun_00145500.c |
-| 1339 | 0x147f40 | FUN_00147f40 | 80 | rest | calls2 | 00143850 0018b570 | matched | src/fun_00147f40.c |
+| 1339 | 0x147f40 | bullet_cmdJumpIfFlag498Bit1 | 80 | rest | calls2 | 00143850 0018b570 | matched | src/fun_00147f40.c |
 | 1340 | 0x149a40 | FUN_00149a40 | 80 | rest | calls1 | 00189fe0 | matched | src/fun_00149a40.c |
 | 1341 | 0x14dda0 | FUN_0014dda0 | 80 | rest | calls1 | 0014d2a0 | matched | src/fun_0014dda0.c |
 | 1342 | 0x14df60 | FUN_0014df60 | 80 | rest | calls1 | 0018a010 | matched | src/fun_0014df60.c |
@@ -1488,11 +1488,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1476 | 0x144950 | bullet_cmdJumpIfOwnerFlag498Bit20 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00144950.c |
 | 1477 | 0x1453a0 | bullet_cmdJumpIfOwnerFlag270Bit10 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_001453a0.c |
 | 1478 | 0x145400 | bullet_cmdJumpIfOwnerFlag270Bit20 | 96 | rest | calls2 | 00142270 00143850 | matched | src/fun_00145400.c |
-| 1479 | 0x148470 | FUN_00148470 | 96 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_00148470.c |
-| 1480 | 0x1492e0 | FUN_001492e0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001492e0.c |
-| 1481 | 0x149340 | FUN_00149340 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149340.c |
-| 1482 | 0x1493a0 | FUN_001493a0 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001493a0.c |
-| 1483 | 0x149400 | FUN_00149400 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149400.c |
+| 1479 | 0x148470 | bullet_cmdJumpIfRoundTime | 96 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_00148470.c |
+| 1480 | 0x1492e0 | bullet_cmdLoadParamType1 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001492e0.c |
+| 1481 | 0x149340 | bullet_cmdLoadParamVelAccel | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149340.c |
+| 1482 | 0x1493a0 | bullet_cmdLoadParamType4 | 96 | rest | calls1 | 00160f80 | matched | src/fun_001493a0.c |
+| 1483 | 0x149400 | bullet_cmdLoadParamType6 | 96 | rest | calls1 | 00160f80 | matched | src/fun_00149400.c |
 | 1484 | 0x14b030 | FUN_0014b030 | 96 | rest | calls1 | 0014b090 | matched | src/fun_0014b030.c |
 | 1485 | 0x14d080 | FUN_0014d080 | 96 | rest | calls1 | 001b9280 | matched | src/fun_0014d080.c |
 | 1486 | 0x14d7d0 | FUN_0014d7d0 | 96 | rest | calls1,fpu | math_fabsf | matched | src/fun_0014d7d0.c |
@@ -1594,10 +1594,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1582 | 0x146490 | FUN_00146490 | 112 | rest | calls2 | 001645e0 00189f60 | matched | src/fun_00146490.c |
 | 1583 | 0x147460 | bullet_cmdJumpIfSideObjBits1E | 112 | rest | calls2 | 00143850 00189ec0 | matched | src/fun_00147460.c |
 | 1584 | 0x147bd0 | bullet_cmdJumpIfSideFlag12Bit1 | 112 | rest | calls1 | 00143850 | matched | src/fun_00147bd0.c |
-| 1585 | 0x148ca0 | FUN_00148ca0 | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00148ca0.c |
-| 1586 | 0x148dc0 | FUN_00148dc0 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_00148dc0.c |
-| 1587 | 0x1496e0 | FUN_001496e0 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_001496e0.c |
-| 1588 | 0x149860 | FUN_00149860 | 112 | rest | calls2 | 00143850 00189fe0 | matched | src/fun_00149860.c |
+| 1585 | 0x148ca0 | bullet_cmdJumpIfOwnerFlag498Bit20AndId | 112 | rest | calls2 | 00142270 00143850 | matched | src/fun_00148ca0.c |
+| 1586 | 0x148dc0 | bullet_cmdJumpIfFlags48cBits6000 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_00148dc0.c |
+| 1587 | 0x1496e0 | bullet_cmdJumpIfFlags48cBit20000 | 112 | rest | calls3 | 00143850 00189fe0 0018a010 | matched | src/fun_001496e0.c |
+| 1588 | 0x149860 | bullet_cmdJumpIfOwnerBits484 | 112 | rest | calls2 | 00143850 00189fe0 | matched | src/fun_00149860.c |
 | 1589 | 0x14acb0 | FUN_0014acb0 | 112 | rest | calls3 | 001b0348 001b0a60 001b1048 | matched | src/fun_0014acb0.c |
 | 1590 | 0x14d180 | slots_releaseFirstSix | 112 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d180.c |
 | 1591 | 0x1520e0 | FUN_001520e0 | 112 | rest | calls5 | 00152150 00152220 00161e10 00321c80 0032a050 | matched | src/fun_001520e0.c |
@@ -1788,7 +1788,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1776 | 0x142040 | FUN_00142040 | 144 | rest | calls3 | stage_outcodeFar stage_outcode cam_outcode | parked | parked tier 20261127-032500: 98.8% (register 6/33) -> permuter / batch note: best 98.8%: u16 callee returns plus one expression (u16 code = a / b / far); only the result register differs (ours v1 then a0, target keeps it in v0). No gain from: int s then u16 code from far or s (98.6), code from far then or-assign s (95.5), static inline helper returning u16 (98.8), int code with u16 cast (98.8); parked retry 2026-11-27: opt_common_subs off (worse, extra andi), split code=a/b; code=far/code (worse, extra andi), static inline setflags(o, u16 code) taking the OR as argument (98.8), short* param like the callees (98.8), opt_dead_assignments off (98.8) |
 | 1777 | 0x1444c0 | bullet_cmdJumpIfCount27B | 144 | rest | calls2 | 00143850 001601a0 | matched | src/fun_001444c0.c |
 | 1778 | 0x145550 | bullet_cmdJumpIfOwnerVar | 144 | rest | calls3 | 00142270 00143850 math_compareOp | matched | src/fun_00145550.c |
-| 1779 | 0x148040 | FUN_00148040 | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | matched | src/fun_00148040.c |
+| 1779 | 0x148040 | bullet_cmdJumpIfSideValueSum | 144 | rest | calls3 | 00143850 math_compareOp 0018a250 | matched | src/fun_00148040.c |
 | 1780 | 0x1530c0 | FUN_001530c0 | 144 | rest | calls1 | 00152ae0 | matched | src/fun_001530c0.c |
 | 1781 | 0x158620 | fx_cmdHoldFlags | 144 | rest | calls1 | 00164aa0 | matched | src/fun_00158620.c |
 | 1782 | 0x166e20 | FUN_00166e20 | 144 | rest | calls3 | 00166eb0 00167020 00171ab0 | matched | src/fun_00166e20.c |
@@ -1856,7 +1856,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1844 | 0x13e010 | FUN_0013e010 | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | matched | src/fun_0013e010.c |
 | 1845 | 0x13e540 | FUN_0013e540 | 160 | rest | calls2 | 0013e5e0 001601a0 | matched | src/fun_0013e540.c |
 | 1846 | 0x1475c0 | bullet_cmdJumpIfMemberValue | 160 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001475c0.c |
-| 1847 | 0x1480d0 | FUN_001480d0 | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | matched | src/fun_001480d0.c |
+| 1847 | 0x1480d0 | bullet_cmdJumpIfActorSideValueSum | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | matched | src/fun_001480d0.c |
 | 1848 | 0x14d0e0 | FUN_0014d0e0 | 160 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d0e0.c |
 | 1849 | 0x14e350 | snd_stepBgmFadeOut | 160 | rest | calls4 | 001b9370 001ba088 001ba138 001bb010 | matched | src/fun_0014e350.c |
 | 1850 | 0x153150 | FUN_00153150 | 160 | rest | calls1 | 00152ae0 | matched | src/fun_00153150.c |
@@ -1938,9 +1938,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1926 | 0x1394b0 | scene_OrderSelectLoop | 176 | rest | calls2 | scene_change side_setReady | matched | src/fun_001394b0.c |
 | 1927 | 0x13e440 | FUN_0013e440 | 176 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013e440.c |
 | 1928 | 0x13f9b0 | FUN_0013f9b0 | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | matched | src/fun_0013f9b0.c |
-| 1929 | 0x147f90 | FUN_00147f90 | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_00147f90.c |
-| 1930 | 0x148600 | FUN_00148600 | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | matched | src/fun_00148600.c |
-| 1931 | 0x148d10 | FUN_00148d10 | 176 | rest | calls1 | 00143850 | matched | src/fun_00148d10.c |
+| 1929 | 0x147f90 | bullet_cmdJumpIfActorMemberValue | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_00147f90.c |
+| 1930 | 0x148600 | bullet_cmdJumpAfterRandomFrames | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | matched | src/fun_00148600.c |
+| 1931 | 0x148d10 | bullet_cmdJumpIfAtTarget | 176 | rest | calls1 | 00143850 | matched | src/fun_00148d10.c |
 | 1932 | 0x1491e0 | FUN_001491e0 | 176 | rest | calls3 | 00142270 obj_clearFlagHandlers 0018a010 | parked | parked tier 20261126-222028: 99.7% (structural 2 non-register, 2 register of 44 words) -> permuter / batch note: best 99.7%: only the lhu order of a[0]/a[2] (target loads lo,hi,t; ours t,hi,lo so lo/t registers swap). Parked retry 2026-11-26 tried: opt_common_subs off (99.3%, also swaps call arg moves), switch(a[2]) inline (t load sinks into branch), unsigned short lo/hi, unsigned int t + switch((unsigned short)t), struct arg {lo,hi,t} with one-expr v (95%) and with separate locals (99.7%). Untried: opt_dead_assignments/opt_propagation off, schedule-related pragmas, permuter |
 | 1933 | 0x14b190 | FUN_0014b190 | 176 | rest | calls1 | 0014b2f0 | matched | src/fun_0014b190.c |
 | 1934 | 0x14b240 | FUN_0014b240 | 176 | rest | calls2 | 0014af50 0014b2f0 | matched | src/fun_0014b240.c |
@@ -2035,7 +2035,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2023 | 0x13e5e0 | FUN_0013e5e0 | 192 | rest | calls2 | 0013dd00 0018a010 | matched | src/fun_0013e5e0.c |
 | 2024 | 0x13edb0 | FUN_0013edb0 | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
 | 2025 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | deferred | deferred: parked tier 20261125-195908: no gain (97.5% -> 97.5%) on a second opus attempt / was failed: best 97.5%: v from a[0] / (a[1]<<16) then t from a[2] (no lo local) fixes a[2] in v1 but now a[0]/a[1] swap (target a2 holds a[0], a1 holds a[1]); dead 'move a0,v0' at 0x1451c0 still missing (ours 176 bytes). 2026-11-25: no_branch_likely pragma 86.8% (target uses beqzl, the pragma is wrong here); (a[1]<<16)/a[0] 97.4; v from a[0], t, then v /= a[1]<<16 97.0; plus instead of or 96.3; inverted if (!(mask)) {dispatch} else {F;dispatch} 89.5 but 180 bytes: it keeps a dead delay-slot copy (bnezl to the F block), so the dead move comes from branch-target block layout |
-| 2026 | 0x1486d0 | FUN_001486d0 | 192 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_001486d0.c |
+| 2026 | 0x1486d0 | bullet_cmdSetVarRandom | 192 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_001486d0.c |
 | 2027 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | matched | src/fun_00153000.c |
 | 2028 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | matched | src/fun_00153870.c |
 | 2029 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | matched | src/fun_00156280.c |
@@ -2106,7 +2106,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2094 | 0x12ed00 | gfx_tryLoadCharaPalettes_2 | 208 | rest | calls2,rodata1 | 0012e9c0 0032c8b0 | matched | src/fun_0012ed00.c |
 | 2095 | 0x13c5a0 | FUN_0013c5a0 | 208 | rest | calls3 | 0013e280 00183570 0018a010 | matched | src/fun_0013c5a0.c |
 | 2096 | 0x1419a0 | FUN_001419a0 | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | matched | src/fun_001419a0.c |
-| 2097 | 0x148990 | FUN_00148990 | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148990.c |
+| 2097 | 0x148990 | bullet_cmdSetParentVarRandom | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148990.c |
 | 2098 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |
 | 2099 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014ba80.c |
 | 2100 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | parked | pass 4 (2026-11-08): retried with slot.h, slti fixed, register choice left / batch note: best 96.1%: pass-4 retry (95.9% in today's objdiff, which now counts D_00419F10 vs g_slots+0x4150 names as arg mismatches): 'v > 15' gives the target's slti at/bnezl; left: register choice only (target v0/fv1 and in-place andi a0 for idx, ours v1/fv0/a1). Tried f*-15.0f, (idx & 0xff)*0x4180, decl order, != 0 test / earlier: only register naming differs (ours v1/fv0/a1 vs target v0/fv1/in-place a0); tried u8 vs int param, offset var, int return, in-place cast |
@@ -2254,10 +2254,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2242 | 0x13db70 | FUN_0013db70 | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | matched | src/fun_0013db70.c |
 | 2243 | 0x13e340 | FUN_0013e340 | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | matched | src/fun_0013e340.c |
 | 2244 | 0x13ee70 | FUN_0013ee70 | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013ee70.c |
-| 2245 | 0x148790 | FUN_00148790 | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148790.c |
-| 2246 | 0x148890 | FUN_00148890 | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148890.c |
-| 2247 | 0x148a60 | FUN_00148a60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148a60.c |
-| 2248 | 0x148b60 | FUN_00148b60 | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148b60.c |
+| 2245 | 0x148790 | bullet_cmdAddVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148790.c |
+| 2246 | 0x148890 | bullet_cmdSubVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148890.c |
+| 2247 | 0x148a60 | bullet_cmdAddParentVarRandom | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148a60.c |
+| 2248 | 0x148b60 | bullet_cmdSubParentVarRandom | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148b60.c |
 | 2249 | 0x14b090 | FUN_0014b090 | 256 | rest | calls2,rodata3 | 001284a8 0014adf0 | matched | src/fun_0014b090.c |
 | 2250 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bd50.c |
 | 2251 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | matched | src/fun_001502a0.c |
@@ -2382,7 +2382,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2370 | 0x13cb60 | com_selectScript | 304 | rest | calls5 | 0013d8c0 0013da20 0013e540 0018a010 0018dc80 | matched | src/fun_0013cb60.c |
 | 2371 | 0x13dd00 | FUN_0013dd00 | 304 | rest | calls3 | 0013dc70 0018a010 0018dc80 | matched | src/fun_0013dd00.c |
 | 2372 | 0x144f10 | bullet_cmdJumpRandom | 304 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00144f10.c |
-| 2373 | 0x1484d0 | FUN_001484d0 | 304 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001484d0.c |
+| 2373 | 0x1484d0 | bullet_cmdJumpIfScreenPos | 304 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001484d0.c |
 | 2374 | 0x14dfb0 | FUN_0014dfb0 | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | matched | src/fun_0014dfb0.c |
 | 2375 | 0x158480 | FUN_00158480 | 304 | rest | calls2 | 0015ef60 00164aa0 | matched | src/fun_00158480.c |
 | 2376 | 0x158e30 | FUN_00158e30 | 304 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00158e30.c |
@@ -2534,7 +2534,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2522 | 0x13d150 | FUN_0013d150 | 384 | rest | calls6,rodata1 | 0013d2d0 0013d360 0013db70 0013de30 0013e1d0 0013faf0 | matched | src/fun_0013d150.c |
 | 2523 | 0x140f50 | FUN_00140f50 | 384 | rest | calls4,rodata1 | 0013cc90 0013cd10 0013d4c0 0013e750 | matched | src/fun_00140f50.c |
 | 2524 | 0x143c60 | FUN_00143c60 | 384 | rest | calls2,fpu | 00189f60 003046e0 | deferred | deferred: parked tier 20261126-142500: no gain (86.1% -> 86.1%) on a second opus attempt / was failed: best 86.1%: optsweep pragma no_branch_likely is WRONG here (target uses beqzl twice; pragma -> 77.0%). Parked tier phase 2 tried: direct index-order stores v[0],v[4],v[6],v[2].. with no float temps (81.4%), f1=b->x computed before f0=t (83.6%, t/globals move to a4-a6 instead of t0-t2). Saved seed still best: only FP reg/schedule of t (f0) and reloaded b->x (f1) before v[4]/v[6] stores differs |
-| 2525 | 0x149020 | FUN_00149020 | 384 | rest | calls2,fpu | 00142270 00162fc0 | matched | src/fun_00149020.c |
+| 2525 | 0x149020 | bullet_cmdSetMemberExtraPos | 384 | rest | calls2,fpu | 00142270 00162fc0 | matched | src/fun_00149020.c |
 | 2526 | 0x162de0 | aft_ghostTrailTask | 384 | rest | calls10 | 00153520 001559f0 00155ca0 0015ef60 0015ef80 001601c0 001739 | matched | src/fun_00162de0.c |
 | 2527 | 0x166670 | FUN_00166670 | 384 | rest | calls1 | 00164b90 | matched | src/fun_00166670.c |
 | 2528 | 0x189aa0 | FUN_00189aa0 | 384 | rest | calls1 | 0018ded0 | matched | src/fun_00189aa0.c |
@@ -2551,8 +2551,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2539 | 0x143fe0 | bullet_cmdMoveToOwner | 400 | rest | calls1,fpu | 00142270 | matched | src/fun_00143fe0.c |
 | 2540 | 0x144170 | bullet_cmdMoveToActor | 400 | rest | calls1,fpu | 0018a010 | matched | src/fun_00144170.c |
 | 2541 | 0x147760 | bullet_cmdCreateRandomEffect | 400 | rest | calls2,fpu | 001422c0 rand_unitFloat | matched | src/fun_00147760.c |
-| 2542 | 0x1482e0 | FUN_001482e0 | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_001482e0.c |
-| 2543 | 0x148e90 | FUN_00148e90 | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | matched | src/fun_00148e90.c |
+| 2542 | 0x1482e0 | bullet_cmdJumpIfActorSideMemberValue | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_001482e0.c |
+| 2543 | 0x148e90 | bullet_cmdAddActorValue | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | matched | src/fun_00148e90.c |
 | 2544 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 heap_allocFirstFit64 003225e0 0032c890 003 | parked | parked tier 20261127-082030: 99.8% (register 2/100) -> permuter / batch note: best 99.8%: manual guard if (n != 0) { i = 0; do {...; e++; i++;} while (i < n); } with e = base set before n = *base puts i=0 in the beqz delay slot (98->99.8%); left: move s1,s2 (e=base) is scheduled before move s3,zero; target has i=0 first. Tried: e = base inside the if after i=0 (98%, extra nop), i=0 before the if (98%), e[i+1] indexing (worse), e declared before n/i (regs shift, worse). Next: permuter, or e = base after the if condition via a different temp. a4 vs t0 is objdiff naming only |
 | 2545 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_00157660.c |
 | 2546 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_001577f0.c |

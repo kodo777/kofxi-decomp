@@ -15,7 +15,7 @@ typedef struct StageInfo {
     short outLeft;             /* 0x10 x < outLeft -> 0x40 / -w -> 0x4000 (likely) */
     short outRight;            /* 0x12 x > outRight -> 0x80 / +w -> 0x8000 (likely) */
     char pad14[0x18 - 0x14];
-    short marginTop;           /* 0x18 o->y = marginTop + dy when flag bit 0 (bullet_cmdSetScreenPos/FUN_00149460) (likely) */
+    short marginTop;           /* 0x18 o->y = marginTop + dy when flag bit 0 (bullet_cmdSetScreenPos/bullet_cmdSetHomingTarget) (likely) */
     short marginBottom;        /* 0x1A h - 32 (PCSX2, confirmed) */
     short marginLeft;          /* 0x1C 32 (PCSX2, confirmed) */
     short marginRight;         /* 0x1E w - 32 = 1504 (PCSX2, confirmed) */

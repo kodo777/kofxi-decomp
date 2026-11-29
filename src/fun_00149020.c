@@ -5,7 +5,9 @@ typedef struct { short x; short y; char pad[0x44]; int a; int b; } FB;
 extern FA *FUN_00142270(void *);
 extern FB *side_getMemberExtraWork(int, int);
 
-int FUN_00149020(short *arg0, char *arg1)
+/* desc: Script command that, on the first frame, positions a side member's extra work at a facing-relative offset from the owning
+ * object. */
+int bullet_cmdSetMemberExtraPos(short *arg0, char *arg1)
 {
     unsigned short s1; short s2; short s0; FA *a; FB *b;
     if (((unsigned char *)arg1)[0x438] & 2) {

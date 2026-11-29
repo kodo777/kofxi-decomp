@@ -4,8 +4,10 @@
 extern char *FUN_00189fe0();
 extern char *FUN_0018a010();
 
-/* FUN_00148e90 0x148E90, 400 bytes */
-int FUN_00148e90(short *p, char *ctx)
+/* bullet_cmdAddActorValue 0x148E90, 400 bytes */
+/* desc: Script command that adds an amount to a selected halfword field of the owner or linked actor, on the first frame, every
+ * frame or periodically. */
+int bullet_cmdAddActorValue(short *p, char *ctx)
 {
     unsigned short type = p[0];
     short b = p[1];

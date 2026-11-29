@@ -6,13 +6,15 @@ extern AA *FUN_0018a010(int);
 extern int math_compareOp(int a, int b, int op);
 extern int FUN_00143850(void *p, unsigned short v);
 
-/* FUN_001482e0 0x1482e0, 400 bytes */
+/* bullet_cmdJumpIfActorSideMemberValue 0x1482e0, 400 bytes */
 static inline char *FUN_001482e0_inline(char *arg0, int arg1)
 {
   return arg0 + arg1;
 }
 
-int FUN_001482e0(unsigned short *arg0, char *arg1)
+/* desc: Script command that jumps when the value of a selected member (or the sum of two) on the linked actor's side passes the
+ * comparison. */
+int bullet_cmdJumpIfActorSideMemberValue(unsigned short *arg0, char *arg1)
 {
   int s1;
   unsigned short s0;

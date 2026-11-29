@@ -4,9 +4,10 @@
 extern int math_compareOp(int a, int b, int op);
 extern void FUN_00143850(void *a, int b);
 
-/* FUN_001484d0 0x1484D0, 300 bytes
+/* bullet_cmdJumpIfScreenPos 0x1484D0, 300 bytes
  * matched: decl order f,c,d,a,b (all with inits); f last scheduled the p[0] load late (99.8%). */
-int FUN_001484d0(unsigned short *p, short *q)
+/* desc: Script command that jumps when both the object's x and y offsets from the stage or camera margins pass their comparisons. */
+int bullet_cmdJumpIfScreenPos(unsigned short *p, short *q)
 {
     int f = p[0];
     unsigned short c = p[2];

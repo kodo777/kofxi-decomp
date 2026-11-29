@@ -3,7 +3,7 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 typedef struct CameraState {
-    short marginTop;           /* 0x18  y-top bound paired with marginBottom by a flag bit in FUN_00149b20/FUN_00149460 (top + dy vs bottom - dy); PCSX2: follows scrollY (224 -> 198 in a jump). Base rebased here in the third pass (likely) */
+    short marginTop;           /* 0x18  y-top bound paired with marginBottom by a flag bit in FUN_00149b20/bullet_cmdSetHomingTarget (top + dy vs bottom - dy); PCSX2: follows scrollY (224 -> 198 in a jump). Base rebased here in the third pass (likely) */
     short marginBottom;        /* 0x1A  scrollY + 448 = view bottom - 32 (143280); alt set 0x92F11A = stageH - 32 */
     short marginLeft;          /* 0x1C  scrollX + 32 (1432F0/1433C0); alt 0x92F11C = 32 */
     short marginRight;         /* 0x1E  scrollX + 608 = view right - 32; alt 0x92F11E = stageW - 32 */

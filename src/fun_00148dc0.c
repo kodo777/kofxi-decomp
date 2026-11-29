@@ -5,7 +5,8 @@ extern char *FUN_0018a010(int p);
 extern int FUN_00143850(char *p, unsigned short v);
 
 /* fun_00148dc0 0x148DC0, 112 bytes */
-int FUN_00148dc0(unsigned short *a, char *b)
+/* desc: Script command that jumps when the owner or linked actor has either of bits 0x6000 set at +0x48C. */
+int bullet_cmdJumpIfFlags48cBits6000(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     char *o;

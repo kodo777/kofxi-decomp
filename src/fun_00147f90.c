@@ -4,7 +4,8 @@ extern int FUN_0018a010(int p);
 extern int math_compareOp(int a, int b, int op);
 extern int FUN_00143850(char *p, unsigned short v);
 
-int FUN_00147f90(unsigned short *a, char *b)
+/* desc: Script command that jumps when the halfword at +0x08 of the linked actor's side member record passes the comparison. */
+int bullet_cmdJumpIfActorMemberValue(unsigned short *a, char *b)
 {
   unsigned short v;
   unsigned int idx;

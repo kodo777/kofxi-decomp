@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00149290(char *a0, char *a1) {
+/* desc: Script command that zeroes the homing parameter fields on the first frame. */
+int bullet_cmdClearHoming(char *a0, char *a1) {
     if (((unsigned char *)a1)[1080] & 2) {
         a1[101] = 0;
         *(int *)(a1 + 104) = 0;
