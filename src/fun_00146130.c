@@ -10,10 +10,11 @@ typedef struct {
 extern Pos146130 *FUN_00142270(char *obj);
 extern void bullet_updateHoming(char *obj, int b);
 
-/* FUN_00146130 0x146130, 368 bytes */
+/* bullet_cmdUpdateHomingToOwner 0x146130, 368 bytes */
 #pragma push
 #pragma opt_propagation off
-int FUN_00146130(int unused, char *obj, int b)
+/* desc: Script command that sets the homing target to the owner position plus offset and steers toward it. */
+int bullet_cmdUpdateHomingToOwner(int unused, char *obj, int b)
 {
     Pos146130 *p = FUN_00142270(obj);
     unsigned char fl = p->fl;

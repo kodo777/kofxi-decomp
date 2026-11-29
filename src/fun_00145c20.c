@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-/* opt_propagation off, same shape as the matched neighbour FUN_00145ca0 */
+/* opt_propagation off, same shape as the matched neighbour bullet_cmdSetHomingMode1 */
 #pragma push
 #pragma opt_propagation off
 
-/* FUN_00145c20 0x145C20, 128 bytes */
-int FUN_00145c20(unsigned short *a, unsigned char *b)
+/* bullet_cmdSetHomingMode0 0x145C20, 128 bytes */
+/* desc: Script command that on the first frame sets the homing axis mode, speed and related fields with the byte at +0x70 cleared. */
+int bullet_cmdSetHomingMode0(unsigned short *a, unsigned char *b)
 {
     if (b[0x438] & 2) {
         register float z = 0.0f;

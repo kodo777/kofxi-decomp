@@ -2,8 +2,9 @@
 
 extern void fx_createActorEffectTask(unsigned short a, unsigned short b, unsigned short c, short d, short e, void *p);
 
-/* FUN_00147760 0x147760, 400 bytes */
-int FUN_00147760(unsigned short *a, unsigned char *obj)
+/* bullet_cmdCreateRandomEffect 0x147760, 400 bytes */
+/* desc: Script command that creates one of two effects at a random position within the stored spawn area. */
+int bullet_cmdCreateRandomEffect(unsigned short *a, unsigned char *obj)
 {
     unsigned short x[2];
     unsigned short y[2];

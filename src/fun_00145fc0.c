@@ -3,10 +3,11 @@
 extern char *FUN_0018a010(int);
 extern int bullet_initHoming(char *, int);
 
-/* FUN_00145fc0 0x145FC0, 368 bytes */
+/* bullet_cmdStartHomingToActor 0x145FC0, 368 bytes */
 #pragma push
 #pragma opt_rebuildconditionals off
-int FUN_00145fc0(char *obj, char *o, int arg)
+/* desc: Script command that sets the homing target to an actor position plus offset and initialises homing. */
+int bullet_cmdStartHomingToActor(char *obj, char *o, int arg)
 {
     short *p = (short *)FUN_0018a010(*(int *)(o + 0xdc));
     int f = *((unsigned char *)p + 0x8c);

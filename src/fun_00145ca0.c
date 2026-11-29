@@ -4,8 +4,10 @@
 #pragma push
 #pragma opt_propagation off
 
-/* FUN_00145ca0 0x145CA0, 128 bytes */
-int FUN_00145ca0(unsigned short *a, unsigned char *b)
+/* bullet_cmdSetHomingMode1 0x145CA0, 128 bytes */
+/* desc: Script command that on the first frame sets the homing axis mode, speed and related fields with the byte at +0x70 set to
+ * 1. */
+int bullet_cmdSetHomingMode1(unsigned short *a, unsigned char *b)
 {
     if (b[0x438] & 2) {
         register float z = 0.0f;

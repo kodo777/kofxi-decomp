@@ -2,8 +2,9 @@
 
 extern char *FUN_00189ec0(int v);
 
-/* FUN_001473e0 0x1473E0, 64 bytes */
-int FUN_001473e0(unsigned short *a, char *b)
+/* bullet_cmdSetSideObjBits20 0x1473E0, 64 bytes */
+/* desc: Script command that sets bits in the halfword at +0x20 of the object returned by FUN_00189ec0. */
+int bullet_cmdSetSideObjBits20(unsigned short *a, char *b)
 {
     char *p = FUN_00189ec0(*(int *)(b + 220));
     *(unsigned short *)(p + 32) |= *a;

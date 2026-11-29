@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001475a0 0x1475A0, 32 bytes */
-int FUN_001475a0(void *a, char *b)
+/* bullet_cmdClearFlag490Bit1 0x1475A0, 32 bytes */
+/* desc: Script command that clears bit 1 of the flags at +0x490. */
+int bullet_cmdClearFlag490Bit1(void *a, char *b)
 {
     *(unsigned int *)(b + 0x490) &= ~1;
     return 0;

@@ -6,8 +6,10 @@ extern short *FUN_0018a010(int p);
 
 typedef struct { short x, y; char pad[0x44]; int ox, oy; char pad2[0x3c]; unsigned char fl; char pad3[0x4f]; int p; } O;
 
-/* FUN_00145900 0x145900, 656 bytes */
-int FUN_00145900(short *a, O *o)
+/* bullet_cmdSetPositionByMode 0x145900, 656 bytes */
+/* desc: Script command that on the first frame repositions each axis by a selected mode (owner, actor, edge offset or mirrored)
+ * and zeroes its offset. */
+int bullet_cmdSetPositionByMode(short *a, O *o)
 {
     short t = a[2];
     short b = a[3];

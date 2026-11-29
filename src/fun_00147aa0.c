@@ -5,7 +5,8 @@ extern int math_compareOp(int a, int b, int op);
 extern int FUN_00143850(char *p, unsigned short v);
 
 /* fun_00147aa0 0x147AA0, 128 bytes */
-int FUN_00147aa0(unsigned short *a, char *b)
+/* desc: Script command that jumps when its side's remaining member count passes the comparison. */
+int bullet_cmdJumpIfRemainingMembers(unsigned short *a, char *b)
 {
     unsigned short v;
     int s = side_countRemainingMembers((*(unsigned int *)(b + 0xdc) & 0xc) >> 2);

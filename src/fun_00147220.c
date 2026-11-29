@@ -4,7 +4,8 @@ extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 extern short *FUN_00142270(char *obj);
 extern void FUN_00143850(char *obj, unsigned short a);
 
-int FUN_00147220(unsigned short *p, char *obj)
+/* desc: Script command that jumps when the facing-relative x distance to the owner passes the signed limit, with a debug draw. */
+int bullet_cmdJumpIfOwnerXDistance(unsigned short *p, char *obj)
 {
     unsigned short a = p[0];
     short d = (short)(p[1] * *(float *)(obj + 0x90));

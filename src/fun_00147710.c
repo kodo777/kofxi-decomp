@@ -5,7 +5,8 @@ typedef struct {
     unsigned short c, d, e;
 } Args147710;
 
-int FUN_00147710(Args147710 *p) {
+/* desc: identical body to bullet_cmdSetSpawnArea apart from how the arguments are typed. */
+int bullet_cmdSetSpawnArea_2(Args147710 *p) {
     g_415cc8 = p->a;
     g_415cca = p->b;
     g_415ccc = p->c;

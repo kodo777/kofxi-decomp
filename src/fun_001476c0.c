@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001476c0 0x1476C0, 80 bytes */
-int FUN_001476c0(short *p)
+/* bullet_cmdSetSpawnArea 0x1476C0, 80 bytes */
+/* desc: Script command that stores the position, random ranges and extra value used by the random spawn commands. */
+int bullet_cmdSetSpawnArea(short *p)
 {
     g_415cc8 = p[0];
     g_415cca = p[1];

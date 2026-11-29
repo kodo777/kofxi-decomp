@@ -3,8 +3,9 @@
 extern char *FUN_00189ec0(int v);
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00147460 0x147460, 112 bytes */
-int FUN_00147460(unsigned short *a, char *b)
+/* bullet_cmdJumpIfSideObjBits1E 0x147460, 112 bytes */
+/* desc: Script command that jumps when the halfword at +0x1E of the object returned by FUN_00189ec0 has any of the given bits. */
+int bullet_cmdJumpIfSideObjBits1E(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     unsigned short m = a[1];

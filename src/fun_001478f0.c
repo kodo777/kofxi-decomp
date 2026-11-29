@@ -2,8 +2,9 @@
 
 extern void FUN_00142520(unsigned short a, unsigned short b, unsigned short c, short d, short e, unsigned short f, void *g);
 
-/* FUN_001478f0 0x1478F0, 432 bytes */
-int FUN_001478f0(unsigned short *p, unsigned char *q)
+/* bullet_cmdCreateRandomBullet 0x1478F0, 432 bytes */
+/* desc: Script command that creates one of two bullets at a random position within the stored spawn area. */
+int bullet_cmdCreateRandomBullet(unsigned short *p, unsigned char *q)
 {
     unsigned short x[8];
     int i;

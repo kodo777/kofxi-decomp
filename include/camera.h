@@ -10,8 +10,8 @@ typedef struct CameraState {
     volatile short scrollX;    /* 0x20  clamped to [0, stageW - 640] by 31FE00 (confirmed) */
     struct { volatile short v; } scrollY;   /* 0x22  clamped to [0, stageH - 480] by 31FE50; y-down (confirmed) */
     float scale;               /* 0x24 float, = 1.0f in cam_resetScroll (parked), constant 1.0 in PCSX2 (zoom/scale?, guess) */
-    short s28;                 /* 0x28 = 2 * p[0] in FUN_00147ba0 (confirmed short, meaning unknown) */
-    short s2a;                 /* 0x2A = 2 * p[1] in FUN_00147ba0 (confirmed short, meaning unknown) */
+    short s28;                 /* 0x28 = 2 * p[0] in bullet_cmdSetCamPair28 (confirmed short, meaning unknown) */
+    short s2a;                 /* 0x2A = 2 * p[1] in bullet_cmdSetCamPair28 (confirmed short, meaning unknown) */
     short viewTop;             /* 0x2C  = scrollY (1421F0 outcode bit 1) */
     short viewBottom;          /* 0x2E  = scrollY + 480 (outcode bit 2) */
     short viewLeft;            /* 0x30  = scrollX (outcode bit 4; 18BC20 uses +-32) */

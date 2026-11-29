@@ -158,45 +158,45 @@ int bullet_cmdSetOwnerVar(unsigned short *, int);                               
 int bullet_cmdAddOwnerVar(unsigned short *, int);                                                   /* 0x1454B0 */
 int bullet_cmdSubOwnerVar(unsigned short *, int);                                                   /* 0x145500 */
 int bullet_cmdJumpIfOwnerVar(unsigned short *, char *);                                                /* 0x145550 */
-int FUN_00145860(int, unsigned char *);                                                    /* 0x145860 */
-int FUN_00145890(unsigned short *, int);                                                   /* 0x145890 */
-int FUN_00145b90(void *, unsigned char *);                                                 /* 0x145B90 */
-int FUN_00145c20(unsigned short *, unsigned char *);                                       /* 0x145C20 */
-int FUN_00145ca0(unsigned short *, unsigned char *);                                       /* 0x145CA0 */
-int FUN_00145d20(unsigned short *, unsigned char *);                                       /* 0x145D20 */
-int FUN_00145e30(unsigned short *, char *);                                                /* 0x145E30 */
-int FUN_00145fc0(char *, char *, int);                                                     /* 0x145FC0 */
-int FUN_00146130(int, char *, int);                                                        /* 0x146130 */
-int FUN_001462a0(int, int, int);                                                           /* 0x1462A0 */
-int FUN_00146410(unsigned char *, unsigned char *);                                        /* 0x146410 */
-int FUN_00146430(unsigned char *, unsigned char *);                                        /* 0x146430 */
-int FUN_00146450(unsigned short *, char *);                                                /* 0x146450 */
+int bullet_cmdFlipFacingIfFlag2(int, unsigned char *);                                                    /* 0x145860 */
+int bullet_cmdJumpIfOwnerFlags281(unsigned short *, int);                                                   /* 0x145890 */
+int bullet_cmdRequestStepAdvance(void *, unsigned char *);                                                 /* 0x145B90 */
+int bullet_cmdSetHomingMode0(unsigned short *, unsigned char *);                                       /* 0x145C20 */
+int bullet_cmdSetHomingMode1(unsigned short *, unsigned char *);                                       /* 0x145CA0 */
+int bullet_cmdSetHomingAngles(unsigned short *, unsigned char *);                                       /* 0x145D20 */
+int bullet_cmdSetHomingOffset(unsigned short *, char *);                                                /* 0x145E30 */
+int bullet_cmdStartHomingToActor(char *, char *, int);                                                     /* 0x145FC0 */
+int bullet_cmdUpdateHomingToOwner(int, char *, int);                                                        /* 0x146130 */
+int bullet_cmdUpdateHomingToActor(int, int, int);                                                           /* 0x1462A0 */
+int bullet_cmdSetBits39F(unsigned char *, unsigned char *);                                        /* 0x146410 */
+int bullet_cmdClearBits39F(unsigned char *, unsigned char *);                                        /* 0x146430 */
+int bullet_cmdJumpIfByte5F0AtMost(unsigned short *, char *);                                                /* 0x146450 */
 int FUN_00146490(int, char *);                                                             /* 0x146490 */
 int FUN_00146b50(unsigned short *, char *);                                                /* 0x146B50 */
-int FUN_00146fe0(unsigned short *, char *);                                                /* 0x146FE0 */
-int FUN_00147000(unsigned short *, char *);                                                /* 0x147000 */
-int FUN_00147020(unsigned short *, char *);                                                /* 0x147020 */
-int FUN_00147040(unsigned short *, char *);                                                /* 0x147040 */
-int FUN_00147220(unsigned short *, char *);                                                /* 0x147220 */
-int FUN_001473e0(unsigned short *, char *);                                                /* 0x1473E0 */
-int FUN_00147420(unsigned short *, char *);                                                /* 0x147420 */
-int FUN_00147460(unsigned short *, char *);                                                /* 0x147460 */
-int FUN_001474d0(unsigned short *, unsigned char *);                                       /* 0x1474D0 */
-int FUN_00147510(unsigned short *, void *);                                                /* 0x147510 */
-int FUN_00147580(void *, char *);                                                          /* 0x147580 */
-int FUN_001475a0(void *, char *);                                                          /* 0x1475A0 */
-int FUN_00147660(void *, char *);                                                          /* 0x147660 */
-int FUN_00147680(void *, char *);                                                          /* 0x147680 */
-int FUN_001476a0(int, char *);                                                             /* 0x1476A0 */
-int FUN_001476c0(short *);                                                                 /* 0x1476C0 */
-int FUN_00147760(unsigned short *, unsigned char *);                                       /* 0x147760 */
-int FUN_001478f0(unsigned short *, unsigned char *);                                       /* 0x1478F0 */
-int FUN_00147aa0(unsigned short *, char *);                                                /* 0x147AA0 */
+int bullet_cmdSetOwnerBranch20(unsigned short *, char *);                                                /* 0x146FE0 */
+int bullet_cmdSetOwnerBranch40(unsigned short *, char *);                                                /* 0x147000 */
+int bullet_cmdSetOwnerBranch80(unsigned short *, char *);                                                /* 0x147020 */
+int bullet_cmdJumpIfOwnerXCrossed(unsigned short *, char *);                                                /* 0x147040 */
+int bullet_cmdJumpIfOwnerXDistance(unsigned short *, char *);                                                /* 0x147220 */
+int bullet_cmdSetSideObjBits20(unsigned short *, char *);                                                /* 0x1473E0 */
+int bullet_cmdSetSideObjBits22(unsigned short *, char *);                                                /* 0x147420 */
+int bullet_cmdJumpIfSideObjBits1E(unsigned short *, char *);                                                /* 0x147460 */
+int bullet_cmdCallFuncIfFlag2_2(unsigned short *, unsigned char *);                                       /* 0x1474D0 */
+int bullet_cmdCallFunc_2(unsigned short *, void *);                                                /* 0x147510 */
+int bullet_cmdClearRangeValues(void *, char *);                                                          /* 0x147580 */
+int bullet_cmdClearFlag490Bit1(void *, char *);                                                          /* 0x1475A0 */
+int bullet_cmdSetFlag270Bit80000(void *, char *);                                                          /* 0x147660 */
+int bullet_cmdClearFlag270Bit80000(void *, char *);                                                          /* 0x147680 */
+int bullet_cmdStopAfterimage(int, char *);                                                             /* 0x1476A0 */
+int bullet_cmdSetSpawnArea(short *);                                                                 /* 0x1476C0 */
+int bullet_cmdCreateRandomEffect(unsigned short *, unsigned char *);                                       /* 0x147760 */
+int bullet_cmdCreateRandomBullet(unsigned short *, unsigned char *);                                       /* 0x1478F0 */
+int bullet_cmdJumpIfRemainingMembers(unsigned short *, char *);                                                /* 0x147AA0 */
 int FUN_00147b20(unsigned short *, char *);                                                /* 0x147B20 */
-int FUN_00147ba0(short *);                                                                 /* 0x147BA0 */
-int FUN_00147bd0(unsigned short *, char *);                                                /* 0x147BD0 */
-int FUN_00147c40(int, int);                                                                /* 0x147C40 */
-int FUN_00147ee0(int, char *);                                                             /* 0x147EE0 */
+int bullet_cmdSetCamPair28(short *);                                                                 /* 0x147BA0 */
+int bullet_cmdJumpIfSideFlag12Bit1(unsigned short *, char *);                                                /* 0x147BD0 */
+int bullet_cmdSetSideFlag12Bit2(int, int);                                                                /* 0x147C40 */
+int bullet_cmdSetSideSlotBit10(int, char *);                                                             /* 0x147EE0 */
 int FUN_00147f10(int, char *);                                                             /* 0x147F10 */
 int FUN_00147f40(unsigned short *, char *);                                                /* 0x147F40 */
 int FUN_00147f90(unsigned short *, char *);                                                /* 0x147F90 */

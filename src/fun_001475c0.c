@@ -8,7 +8,8 @@ typedef struct {
     unsigned int flags;
 } S;
 
-int FUN_001475c0(unsigned short *a, S *b)
+/* desc: Script command that jumps when the halfword at +0x08 of its side member's record passes the comparison. */
+int bullet_cmdJumpIfMemberValue(unsigned short *a, S *b)
 {
     int v = a[0];
     unsigned int f = b->flags;
