@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00142520(unsigned short a, unsigned short b, unsigned short c, short d, short e, unsigned short f, void *g);
+extern void bullet_createFromCommand(unsigned short a, unsigned short b, unsigned short c, short d, short e, unsigned short f, void *g);
 
 /* bullet_cmdCreateRandomBullet 0x1478F0, 432 bytes */
 /* desc: Script command that creates one of two bullets at a random position within the stored spawn area. */
@@ -26,7 +26,7 @@ int bullet_cmdCreateRandomBullet(unsigned short *p, unsigned char *q)
         b = g_415cce;
         e = 2.0f * (b * rand_unitFloat());
         e -= b;
-        FUN_00142520(x[i + 6], x[i + 4], x[i + 2],
+        bullet_createFromCommand(x[i + 6], x[i + 4], x[i + 2],
                      g_415cc8 + d, g_415cca + e, x[i], q);
     }
     return 8;

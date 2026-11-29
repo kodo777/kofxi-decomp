@@ -1,16 +1,16 @@
 #include "symbols.h"
 
-extern int FUN_0013e200(int);
+extern int com_rollDecision(int);
 
 /* com_chooseGuardCancel 0x13C530, 112 bytes */
 /* desc: Rolls whether to cancel out of the current state and stores which of three cancel actions to use. */
 int com_chooseGuardCancel(char *p)
 {
     int r;
-    if (FUN_0013e200(3) == 0) {
+    if (com_rollDecision(3) == 0) {
         return 0;
     }
-    r = FUN_0013e280(1, 3);
+    r = com_pickWeightedChoice(1, 3);
     switch (r) {
     case 0:
         *(short *)(p + 576) = 0;

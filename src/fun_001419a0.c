@@ -3,8 +3,9 @@
 extern void FUN_0018b4f0(char *);
 extern void FUN_0016b220(char *);
 
-/* FUN_001419a0 0x1419A0, 208 bytes */
-void FUN_001419a0(char *arg0)
+/* bullet_commandControlTask 0x1419A0, 208 bytes */
+/* desc: Per-frame control task of script-created bullets that advances their command and deletes them when finished. */
+void bullet_commandControlTask(char *arg0)
 {
     char *p = *(char **)(arg0 + 0x10);
     short r;

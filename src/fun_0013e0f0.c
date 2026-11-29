@@ -3,8 +3,9 @@ extern int FUN_0013e750(int a, int i);
 
 extern int com_getScriptOpIndex(int a, int i);
 
-/* FUN_0013e0f0 0x13E0F0, 128 bytes */
-int FUN_0013e0f0(int a)
+/* com_getScriptOpMoveDirection 0x13E0F0, 128 bytes */
+/* desc: Maps a group-2 script opcode to a movement direction 0 or 1, or 2 when the byte is not in that group. */
+int com_getScriptOpMoveDirection(int a)
 {
     if (FUN_0013e750(a, 2)) {
         int q = com_getScriptOpIndex(a, 2) / 5;

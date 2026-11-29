@@ -2,7 +2,8 @@
 extern int FUN_0013e750(int a, int i);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-void FUN_00140350(int a, char *b)
+/* desc: Script op setup and update that holds the directional or dash input selected by the operand. */
+void com_startMoveOp(int a, char *b)
 {
     int r = FUN_00171ab0(*(int *)(b + 0xdc));
     int k = a / 5;

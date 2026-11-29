@@ -17,8 +17,9 @@ typedef struct Obj140580 {
     int   flags490;
 } Obj140580;
 
-/* FUN_00140580 0x140580, 448 bytes */
-void FUN_00140580(int n, Obj140580 *o)
+/* com_inputAttackButton 0x140580, 448 bytes */
+/* desc: Issues the button and stance input combination selected by the operand for an attack. */
+void com_inputAttackButton(int n, Obj140580 *o)
 {
     int s1 = FUN_00171ab0(*(int *)((char *)o + 0xdc));
     int q = n / 3;

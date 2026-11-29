@@ -2,7 +2,7 @@
 
 extern int FUN_0018a010(int);
 extern void com_updateRangeZone(void *);
-extern void FUN_0013faf0(int, void *);
+extern void com_applyGuardInput(int, void *);
 
 /* fun_0013c3f0 0x13C3F0, 128 bytes */
 /* desc: When an opponent exists, updates the range zone and applies the guard input, used by the practice dummy. */
@@ -13,9 +13,9 @@ void com_forceGuard(int *p)
         g_415cb0 = 0;
         com_updateRangeZone(p);
         if (g_gameMode == 8) {
-            FUN_0013faf0(0, p);
+            com_applyGuardInput(0, p);
         } else {
-            FUN_0013faf0(2, p);
+            com_applyGuardInput(2, p);
         }
     }
 }

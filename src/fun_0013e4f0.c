@@ -2,8 +2,9 @@
 
 extern unsigned char *FUN_0018dcc0(int a, int b);
 
-/* FUN_0013e4f0 0x13E4F0, 80 bytes */
-unsigned char FUN_0013e4f0(void)
+/* com_getGuardDecisionTime 0x13E4F0, 80 bytes */
+/* desc: Reads the guard decision timer length for the current AI level from the AI data table. */
+unsigned char com_getGuardDecisionTime(void)
 {
     unsigned char *p = FUN_0018dcc0(255, 0);
     if (p == 0) {

@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
 
-/* FUN_0013de30 0x13DE30, 320 bytes */
-int FUN_0013de30(char *a, char *b)
+/* com_isThreatInHeightRange 0x13DE30, 320 bytes */
+/* desc: Tests the attacker's vertical position against the per-matchup height window from the AI data table. */
+int com_isThreatInHeightRange(char *a, char *b)
 {
     char *o;
     char *t;

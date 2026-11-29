@@ -3,8 +3,9 @@
 extern unsigned char *FUN_0018dcc0(int a, int b);
 extern float rand_unitFloat(void);
 
-/* FUN_0013e280 0x13E280, 192 bytes */
-int FUN_0013e280(int a, int n)
+/* com_pickWeightedChoice 0x13E280, 192 bytes */
+/* desc: Picks one of n choices by weighted random from an AI data table row for the current AI level. */
+int com_pickWeightedChoice(int a, int n)
 {
     unsigned char *p;
     int sum, t, i;

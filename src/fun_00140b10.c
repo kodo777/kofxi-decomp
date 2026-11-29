@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_0013e440(int a);
+extern int com_getScriptWaitFrames(int a);
 extern void FUN_00140f50(int a, char *b, int c);
 
 /* FUN_00140b10 0x140B10, 240 bytes */
@@ -11,7 +11,7 @@ void FUN_00140b10(int a, char *b)
         *(int *)(b + 0x214) = 1;
     }
     if (*(int *)(b + 0x214) != 0) {
-        r = FUN_0013e440(a);
+        r = com_getScriptWaitFrames(a);
         if (*(int *)(b + 0x238) & 0x10000) {
             *(short *)(b + 0x20c) = r - *(short *)(b + 0x22a);
             *(short *)(b + 0x22a) = *(short *)(b + 0x22a) - (short)r;

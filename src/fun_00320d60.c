@@ -47,7 +47,7 @@ int scene_GamePlayLoadAll(void)
     side_resetByMode();
     FUN_00153830();
     FUN_0014b510(g_stageId);
-    FUN_0014b190();
+    snd_loadAllMemberBanks();
     FUN_0032d170();
     FUN_0018f790();
     FUN_0018d6c0();

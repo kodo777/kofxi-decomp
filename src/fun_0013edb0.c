@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0013edb0 0x13EDB0, 192 bytes */
-int FUN_0013edb0(int a, char *p)
+/* com_checkMemberValueCond 0x13EDB0, 192 bytes */
+/* desc: Script condition that tests whether a side or current-member value is positive. */
+int com_checkMemberValueCond(int a, char *p)
 {
     if (a == 0) {
         if (side_isMemberFieldNonPositive(*(unsigned *)(p + 0xdc)) == 0) {

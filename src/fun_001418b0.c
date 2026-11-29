@@ -11,12 +11,12 @@ typedef struct Obj {
     unsigned short f234;
 } Obj;
 
-extern void FUN_0013eb50(void *a, Obj *b);
+extern void com_checkSituationFlagCond(void *a, Obj *b);
 
 /* fun_001418b0 0x1418B0, 96 bytes */
 int FUN_001418b0(int unused, void *a, Obj *o)
 {
-    FUN_0013eb50(a, o);
+    com_checkSituationFlagCond(a, o);
     if (o->f220 == 0) {
         o->f214 = 1;
     }

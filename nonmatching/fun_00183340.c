@@ -13,7 +13,7 @@ int FUN_00183340(char *a, char *b)
     if (!(f & 0x800) && (!(f & 0x400) || (*(int *)(b + 0x494) & 0x200)) &&
         (*(int *)(a + 0x490) & 1) && !(*(int *)(b + 0x48c) & 0x6000)) {
     d = math_fabsf(*(short *)a - *(short *)b);
-    s = FUN_0013e6a0(*(unsigned char *)(a + 0x204));
+    s = com_getMoveRangeLimit(*(unsigned char *)(a + 0x204));
     k = actor_getAnimAttrType(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7), *(unsigned short *)(a + 0xec));
     t = k & 0xf0;
     switch (s) {

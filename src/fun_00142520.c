@@ -13,8 +13,9 @@ extern Obj *bullet_create(int, int, void *, void *, int, int, void *);
 extern void FUN_0016b220(Obj *);
 extern void FUN_00141cf0();
 
-/* FUN_00142520 0x142520, 688 bytes */
-int FUN_00142520(short a0, int a1, unsigned short a2, int a3, int t0, char t1, char *t2)
+/* bullet_createFromCommand 0x142520, 688 bytes */
+/* desc: Creates a bullet for the create-bullet script commands and initialises its action id, position and palette variant. */
+int bullet_createFromCommand(short a0, int a1, unsigned short a2, int a3, int t0, char t1, char *t2)
 {
     int v;
     Obj *o;
@@ -24,16 +25,16 @@ int FUN_00142520(short a0, int a1, unsigned short a2, int a3, int t0, char t1, c
     if (fl & 0x1e08000) {
         s = (int *)side_getExtraTaskByIndex(fl, *(unsigned char *)(t2 + 1521));
         if (a1) {
-            r = (int *)bullet_create((int)s, 0x400000, FUN_001419a0, FUN_00141cf0, a3, t0, t2);
+            r = (int *)bullet_create((int)s, 0x400000, bullet_commandControlTask, FUN_00141cf0, a3, t0, t2);
         } else {
-            r = (int *)bullet_create((int)s, 0x200000, FUN_001419a0, FUN_00141cf0, a3, t0, t2);
+            r = (int *)bullet_create((int)s, 0x200000, bullet_commandControlTask, FUN_00141cf0, a3, t0, t2);
         }
     } else {
         s = FUN_00189f20(fl);
         if (a1) {
-            r = (int *)bullet_create((int)s, 0x800, FUN_001419a0, FUN_00141cf0, a3, t0, t2);
+            r = (int *)bullet_create((int)s, 0x800, bullet_commandControlTask, FUN_00141cf0, a3, t0, t2);
         } else {
-            r = (int *)bullet_create((int)s, 0x400, FUN_001419a0, FUN_00141cf0, a3, t0, t2);
+            r = (int *)bullet_create((int)s, 0x400, bullet_commandControlTask, FUN_00141cf0, a3, t0, t2);
         }
     }
     if (r != 0) {

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *g_415ca8;
-extern short FUN_0013e4f0(void);
+extern short com_getGuardDecisionTime(void);
 
 /* com_updateGuardDecision 0x13C2A0, 336 bytes */
 /* desc: Maintains the guard decision timer against an attacker, choosing and then executing a response. */
@@ -22,7 +22,7 @@ int com_updateGuardDecision(char *a, char *b)
         }
         if (!(*(int *)(a + 0x23C) & 0x10)) {
             *(int *)(a + 0x23C) |= 0x10;
-            *(short *)(a + 0x246) = FUN_0013e4f0();
+            *(short *)(a + 0x246) = com_getGuardDecisionTime();
             com_chooseGuardResponse(a, b);
         }
     }

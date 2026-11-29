@@ -20,7 +20,7 @@ int com_rechooseBlockResponse(char *p)
     if (FUN_00183570(p, v) == 0) {
         return 0;
     }
-    r = FUN_0013e280(2, 3);
+    r = com_pickWeightedChoice(2, 3);
     switch (r) {
     default:
         break;

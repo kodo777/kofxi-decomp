@@ -2,8 +2,9 @@
 
 extern char *FUN_0018a010(int p);
 
-/* FUN_0013e5e0 0x13E5E0, 192 bytes */
-int FUN_0013e5e0(char *a)
+/* com_getOpponentMoveId 0x13E5E0, 192 bytes */
+/* desc: Returns the opponent's current move id, with special cases and a height-range filter. */
+int com_getOpponentMoveId(char *a)
 {
     char *o;
     int r;

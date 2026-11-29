@@ -1,8 +1,10 @@
 #include "symbols.h"
 extern float rand_unitFloat(void);
 
-/* FUN_0013df70 0x13DF70, 160 bytes */
-int FUN_0013df70(void)
+/* com_rollGroundScriptClass 0x13DF70, 160 bytes */
+/* desc: Picks one of 8 classes by weighted random from the AI-level row of table 7, used by FUN_0013d8c0 when the actor is not
+ * airborne. */
+int com_rollGroundScriptClass(void)
 {
     unsigned char *p;
     int sum;

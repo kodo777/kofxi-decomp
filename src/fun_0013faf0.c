@@ -6,13 +6,14 @@ extern int FUN_00183570(char *a, int side);
 extern int FUN_00183600(char *a, int side);
 extern int FUN_00183690(char *a, int side);
 extern void com_getThreatRangeBand(char *a, char *b);
-extern void FUN_0013e1d0(char *a, char *b);
+extern void com_getThreatRangeLimit(char *a, char *b);
 extern void com_inputGuardByHeight(char *a, char *b);
 
 #define K482(p) (*(unsigned short *)((p) + 0x482))
 
-/* FUN_0013faf0 0x13FAF0, 2144 bytes */
-void FUN_0013faf0(int mode, char *a)
+/* com_applyGuardInput 0x13FAF0, 2144 bytes */
+/* desc: Feeds the guard input to the computer or dummy controller according to the mode and incoming threat. */
+void com_applyGuardInput(int mode, char *a)
 {
     int i;
     char *q;
@@ -121,7 +122,7 @@ void FUN_0013faf0(int mode, char *a)
             if (g_sides[side].wa8[i] != 0 && (q = (char *)((int *)g_sides[side].wa8[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
                 com_getThreatRangeBand(a, q);
-                FUN_0013e1d0(a, q);
+                com_getThreatRangeLimit(a, q);
                 g_1dde8d0 = 5;
                 tgt = q;
                 hit = 1;
@@ -133,7 +134,7 @@ void FUN_0013faf0(int mode, char *a)
             if (g_sides[side].w100[i] != 0 && (q = (char *)((int *)g_sides[side].w100[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
                 com_getThreatRangeBand(a, q);
-                FUN_0013e1d0(a, q);
+                com_getThreatRangeLimit(a, q);
                 g_1dde8d0 = 5;
                 tgt = q;
                 hit = 1;

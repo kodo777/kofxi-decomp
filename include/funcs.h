@@ -69,26 +69,26 @@ int com_getHealthCompareRank(char *);                                           
 int com_getTimeRank(void);                                                                    /* 0x13D860 */
 int com_getSituationIndex(char *);                                                                  /* 0x13DC70 */
 int com_isTargetInHeightRange(char *);                                                                  /* 0x13DD00 */
-int FUN_0013de30(char *, char *);                                                          /* 0x13DE30 */
-int FUN_0013e0b0(char *);                                                                  /* 0x13E0B0 */
-int FUN_0013e0f0(int);                                                                     /* 0x13E0F0 */
-int FUN_0013e170(void);                                                                    /* 0x13E170 */
-int FUN_0013e1a0(void);                                                                    /* 0x13E1A0 */
-int FUN_0013e280(int, int);                                                                /* 0x13E280 */
-unsigned char FUN_0013e540(char *);                                                        /* 0x13E540 */
-unsigned char FUN_0013e6a0(int);                                                           /* 0x13E6A0 */
-unsigned char FUN_0013e6c0(int);                                                           /* 0x13E6C0 */
-unsigned char FUN_0013e6f0(char *, char *);                                                /* 0x13E6F0 */
+int com_isThreatInHeightRange(char *, char *);                                                          /* 0x13DE30 */
+int com_getStateMoveDirection(char *);                                                                  /* 0x13E0B0 */
+int com_getScriptOpMoveDirection(int);                                                                     /* 0x13E0F0 */
+int com_getDifficulty(void);                                                                    /* 0x13E170 */
+int com_getSkillStep(void);                                                                    /* 0x13E1A0 */
+int com_pickWeightedChoice(int, int);                                                                /* 0x13E280 */
+unsigned char com_getReactionScriptId(char *);                                                        /* 0x13E540 */
+unsigned char com_getMoveRangeLimit(int);                                                           /* 0x13E6A0 */
+unsigned char com_getLostMemberCount(int);                                                           /* 0x13E6C0 */
+unsigned char com_getMatchupLevelBonus(char *, char *);                                                /* 0x13E6F0 */
 int FUN_0013e850(int);                                                                     /* 0x13E850 */
 int side_checkGaugeLevel(int, char *);                                                     /* 0x13ED10 */
-int FUN_0013edb0(int, char *);                                                             /* 0x13EDB0 */
-int FUN_0013ee70(int, char *);                                                             /* 0x13EE70 */
-int FUN_0013ef70(int, char *);                                                             /* 0x13EF70 */
-int FUN_0013f120(int, char *);                                                             /* 0x13F120 */
-int FUN_0013f360(int, char *);                                                             /* 0x13F360 */
-int FUN_0013f9b0(char *);                                                                  /* 0x13F9B0 */
-void FUN_0013fa60(int, char *);                                                            /* 0x13FA60 */
-void FUN_00140350(int, char *);                                                            /* 0x140350 */
+int com_checkMemberValueCond(int, char *);                                                             /* 0x13EDB0 */
+int com_checkRandomCond(int, char *);                                                             /* 0x13EE70 */
+int com_checkHealthCond(int, char *);                                                             /* 0x13EF70 */
+int com_checkMemberCountCond(int, char *);                                                             /* 0x13F120 */
+int com_checkTimeCond(int, char *);                                                             /* 0x13F360 */
+int com_getNextOpTriggerType(char *);                                                                  /* 0x13F9B0 */
+void com_startStanceOp(int, char *);                                                            /* 0x13FA60 */
+void com_startMoveOp(int, char *);                                                            /* 0x140350 */
 void FUN_001408f0(int, char *);                                                            /* 0x1408F0 */
 void FUN_00140ab0(int, int);                                                               /* 0x140AB0 */
 void FUN_00140b10(int, char *);                                                            /* 0x140B10 */
@@ -98,7 +98,7 @@ int FUN_001410d0(int, int, int *);                                              
 int FUN_00141230(int, int, char *);                                                        /* 0x141230 */
 int FUN_00141280(int, int, char *);                                                        /* 0x141280 */
 int FUN_00141830(int, int, char *);                                                        /* 0x141830 */
-void FUN_001419a0(char *);                                                                 /* 0x1419A0 */
+void bullet_commandControlTask(char *);                                                                 /* 0x1419A0 */
 void FUN_00141c70(Actor *);                                                                 /* 0x141C70 */
 unsigned short stage_outcodeFar(short *);                                                  /* 0x1420D0 */
 float math_vectorAngleDeg(float, float);                                                          /* 0x1427D0 */
@@ -249,7 +249,7 @@ void snd_installVsyncCallback(void);                                            
 void FUN_0014ac80(void);                                                                   /* 0x14AC80 */
 void FUN_0014af50(void);                                                                   /* 0x14AF50 */
 void snd_loadSideCharaBank(unsigned short, unsigned char);                                          /* 0x14B090 */
-void FUN_0014b190(void);                                                                   /* 0x14B190 */
+void snd_loadAllMemberBanks(void);                                                                   /* 0x14B190 */
 void snd_reloadAllMemberBanks(void);                                                                   /* 0x14B240 */
 void FUN_0014b510(char);                                                                   /* 0x14B510 */
 int snd_pollMemberBankLoad(unsigned short, int, int);                                                /* 0x14B550 */

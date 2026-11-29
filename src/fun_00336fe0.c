@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void com_forceGuard(char *o);
-extern int FUN_0013e7f0(char *o, int a);
+extern int com_canShiftToPartner(char *o, int a);
 extern void FUN_00140740(int a, char *o);
 extern unsigned char FUN_0018a9f0(char *o, int a);
 extern void FUN_00337230(void);
@@ -44,14 +44,14 @@ int practice_updateDummy(char *o)
         if (*(int *)(o + 1172) & 1) {
             if (g_9bda70 & 1) {
                 if (FUN_0018a9f0(o, 0) != 255) {
-                    if (FUN_0013e7f0(o, 0)) {
+                    if (com_canShiftToPartner(o, 0)) {
                         *(int *)(o + 532) = 1;
                         FUN_00140740(9, o);
                     }
                 }
             } else {
                 if (FUN_0018a9f0(o, 1) != 255) {
-                    if (FUN_0013e7f0(o, 1)) {
+                    if (com_canShiftToPartner(o, 1)) {
                         *(int *)(o + 532) = 1;
                         FUN_00140740(10, o);
                     }

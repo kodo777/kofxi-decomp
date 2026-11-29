@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_0018a010(int p);
-extern int FUN_0013e200(int p);
+extern int com_rollDecision(int p);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
 /* fun_0013c800 0x13C800, 112 bytes */
@@ -13,7 +13,7 @@ int com_tryRecoveryRollDir8(int *a)
         return 0;
     }
     r = FUN_00171ab0(a[55]);
-    if (FUN_0013e200(5) == 0) {
+    if (com_rollDecision(5) == 0) {
         return 0;
     }
     FUN_0016a220(r, 8, 0x300, 1);

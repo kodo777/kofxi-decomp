@@ -3,8 +3,9 @@
 extern float rand_unitFloat(void);
 extern unsigned char g_3dc970[];
 
-/* FUN_0013e340 0x13E340, 256 bytes */
-int FUN_0013e340(unsigned char *p)
+/* com_pickCounterAttackType 0x13E340, 256 bytes */
+/* desc: Picks one of four counter attacks by random weights chosen from the attacker's move class. */
+int com_pickCounterAttackType(unsigned char *p)
 {
     int w[4];
     int sum;

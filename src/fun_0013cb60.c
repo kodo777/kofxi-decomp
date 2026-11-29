@@ -20,7 +20,7 @@ void com_selectScript(char *o)
     char *r;
 
     if (FUN_0018a010(*(int *)(o + 0xdc)) != 0) {
-        i = FUN_0013e540(o);
+        i = com_getReactionScriptId(o);
         *(char *)(o + 0x25a) = i;
         if (i == 0xff) {
             *(int *)(o + 0x208) = 0;

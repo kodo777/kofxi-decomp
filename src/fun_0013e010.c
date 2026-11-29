@@ -1,8 +1,10 @@
 #include "symbols.h"
 extern float rand_unitFloat(void);
 
-/* FUN_0013e010 0x13E010, 160 bytes */
-int FUN_0013e010(void)
+/* com_rollAirScriptClass 0x13E010, 160 bytes */
+/* desc: Picks one of 3 classes by weighted random from the AI-level row of table 8, used by FUN_0013d8c0 when the actor is
+ * airborne. */
+int com_rollAirScriptClass(void)
 {
     unsigned char *p;
     int sum;

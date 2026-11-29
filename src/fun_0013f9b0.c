@@ -3,8 +3,9 @@ extern int FUN_0013e750(int a, int i);
 
 extern int com_getScriptOpIndex(int a, int i);
 
-/* FUN_0013f9b0 0x13F9B0, 176 bytes */
-int FUN_0013f9b0(char *a)
+/* com_getNextOpTriggerType 0x13F9B0, 176 bytes */
+/* desc: Returns a code for the following script byte when it belongs to opcode group 8, else 0. */
+int com_getNextOpTriggerType(char *a)
 {
     unsigned char *p = *(unsigned char **)(a + 520) + 1;
 

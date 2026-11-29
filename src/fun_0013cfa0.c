@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "actor.h"
 
-extern int FUN_0013e7f0(void *o, int a);
+extern int com_canShiftToPartner(void *o, int a);
 extern void FUN_00140740(int a, void *o);
 
 /* com_doShiftChange 0x13CFA0, 288 bytes */
@@ -24,13 +24,13 @@ void com_doShiftChange(Actor *o)
     case 0:
         return;
     case 1:
-        if (FUN_0013e7f0(o, 0)) {
+        if (com_canShiftToPartner(o, 0)) {
             o->i214 = 1;
             FUN_00140740(9, o);
         }
         return;
     case 2:
-        if (FUN_0013e7f0(o, 1)) {
+        if (com_canShiftToPartner(o, 1)) {
             o->i214 = 1;
             FUN_00140740(10, o);
         }

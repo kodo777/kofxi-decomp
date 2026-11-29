@@ -2,8 +2,9 @@
 
 extern float rand_unitFloat(void);
 
-/* FUN_0013e440 0x13E440, 176 bytes */
-int FUN_0013e440(int a)
+/* com_getScriptWaitFrames 0x13E440, 176 bytes */
+/* desc: Converts a wait operand into a frame count, randomised for the higher operand values. */
+int com_getScriptWaitFrames(int a)
 {
     int r;
     if (a < 30) {

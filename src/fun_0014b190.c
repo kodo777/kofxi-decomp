@@ -2,8 +2,9 @@
 
 extern void snd_loadMemberBank(unsigned char a, int b, unsigned char c);
 
-/* FUN_0014b190 0x14B190, 176 bytes */
-void FUN_0014b190(void)
+/* snd_loadAllMemberBanks 0x14B190, 176 bytes */
+/* desc: Loads the sound banks of all six team members. */
+void snd_loadAllMemberBanks(void)
 {
     snd_loadMemberBank(g_sides[0].member[0].m01, 0, g_sides[0].member[0].m10);
     snd_loadMemberBank(g_sides[0].member[1].m01, 1, g_sides[0].member[1].m10);

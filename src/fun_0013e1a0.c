@@ -2,8 +2,9 @@
 
 extern unsigned char g_415c50;
 
-/* FUN_0013e1a0 0x13E1A0, 48 bytes */
-int FUN_0013e1a0(void)
+/* com_getSkillStep 0x13E1A0, 48 bytes */
+/* desc: Returns the second AI-level index g_415c50, clamped to 7. */
+int com_getSkillStep(void)
 {
     unsigned char v = g_415c50;
     if (v > 7) {

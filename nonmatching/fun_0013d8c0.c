@@ -17,7 +17,7 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
     }
     switch (k) {
     case 0:
-        t = FUN_0013df70();
+        t = com_rollGroundScriptClass();
         t += g_415c68;
         if (t < 0) t = 0;
         if (t >= 8) t = 7;
@@ -26,7 +26,7 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
         n += g_3dc750[t];
         break;
     case 1:
-        t = FUN_0013e010();
+        t = com_rollAirScriptClass();
         q = &g_3dc758[t];
         p[0x25b] = t;
         m = 2;
@@ -34,7 +34,7 @@ unsigned char FUN_0013d8c0(unsigned char *p, int n)
         n += *q;
         break;
     case 2:
-        t = FUN_0013e010();
+        t = com_rollAirScriptClass();
         q = &g_3dc760[t];
         p[0x25b] = t;
         m = 2;

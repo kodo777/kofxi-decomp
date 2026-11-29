@@ -4,7 +4,8 @@ extern unsigned char FUN_0018ab50(int a, int b);
 extern unsigned char FUN_0018a9f0(int a);
 
 /* fun_0013e7f0 0x13E7F0, 96 bytes */
-int FUN_0013e7f0(int a, int b)
+/* desc: Returns whether either of two shift checks allows switching to the given partner slot. */
+int com_canShiftToPartner(int a, int b)
 {
     if (FUN_0018a9f0(a) != 0xFF) {
         return 1;

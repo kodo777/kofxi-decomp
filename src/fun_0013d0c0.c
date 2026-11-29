@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_0018a010(int p);
-extern void FUN_0013faf0(int a, char *o);
+extern void com_applyGuardInput(int a, char *o);
 
 /* com_holdGuard 0x13D0C0, 144 bytes */
 /* desc: Keeps applying the guard input in the mode matching the current guard state while an opponent exists. */
@@ -9,11 +9,11 @@ void com_holdGuard(char *o)
 {
     if (FUN_0018a010(*(int *)(o + 0xdc)) != 0) {
         if (*(int *)(o + 0x23c) & 0x80) {
-            FUN_0013faf0(2, o);
+            com_applyGuardInput(2, o);
         } else if (*(unsigned char *)(o + 0x21c) == 0xb) {
-            FUN_0013faf0(1, o);
+            com_applyGuardInput(1, o);
         } else {
-            FUN_0013faf0(0, o);
+            com_applyGuardInput(0, o);
         }
         *(int *)(o + 0x238) &= ~0x40;
     }

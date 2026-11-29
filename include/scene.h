@@ -65,7 +65,7 @@ typedef struct Side {
     unsigned char b2c;         /* 0x02C lbu/sb (likely) */
     unsigned char pad2d;
     short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420; = 1200 by FUN_00170150 (confirmed short) */
-    short         h30[3];      /* 0x030 one short per member, indexed by b03 (current member?) in FUN_0013edb0, > 0 tested (confirmed short, meaning guess) */
+    short         h30[3];      /* 0x030 one short per member, indexed by b03 (current member?) in com_checkMemberValueCond, > 0 tested (confirmed short, meaning guess) */
     short         h36;         /* 0x036 = 600 by FUN_0016f320 / FUN_00170890 / FUN_001876a0 (confirmed short, meaning unknown) */
     int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, side_checkGaugeLevel compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */

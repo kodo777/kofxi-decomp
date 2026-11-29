@@ -13,8 +13,9 @@ typedef struct Obj {
     int f490;
 } Obj;
 
-/* FUN_0013f450 0x13F450, 432 bytes */
-int FUN_0013f450(unsigned int a0, Obj *o)
+/* com_checkActorStateCond 0x13F450, 432 bytes */
+/* desc: Script condition testing one of several state flags of the computer's own actor. */
+int com_checkActorStateCond(unsigned int a0, Obj *o)
 {
     switch (a0) {
     case 0:

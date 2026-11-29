@@ -2,8 +2,9 @@
 
 extern int FUN_0018a010(int p);
 
-/* FUN_0013eb50 0x13EB50, 448 bytes */
-int FUN_0013eb50(int n, char *p)
+/* com_checkSituationFlagCond 0x13EB50, 448 bytes */
+/* desc: Script condition that tests the collected situation flags, directly or inverted, and records the result. */
+int com_checkSituationFlagCond(int n, char *p)
 {
     if (!FUN_0018a010(*(int *)(p + 0xdc))) {
         return 0;

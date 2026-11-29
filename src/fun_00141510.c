@@ -42,7 +42,7 @@ int FUN_00141510(int unused, int mode, char *a)
     if (*(int *)(a + 0x208) - 1 == 0) {
         return;
     }
-    t = FUN_0013e0b0(a);
+    t = com_getStateMoveDirection(a);
     if (t == 2) {
         int x = *(int *)(a + 0x18);
         if (x > 0) {
@@ -50,7 +50,7 @@ int FUN_00141510(int unused, int mode, char *a)
         } else if (x < 0) {
             t = 1;
         } else if (*(int *)(a + 0x208) != 0) {
-            t = FUN_0013e0f0(*(unsigned char *)(*(int *)(a + 0x208) - 1));
+            t = com_getScriptOpMoveDirection(*(unsigned char *)(*(int *)(a + 0x208) - 1));
         } else {
             t = 0;
         }

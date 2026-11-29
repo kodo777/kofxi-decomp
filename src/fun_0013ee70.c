@@ -2,8 +2,9 @@
 
 extern float rand_unitFloat(void);
 
-/* FUN_0013ee70 0x13EE70, 256 bytes */
-int FUN_0013ee70(int n, char *o)
+/* com_checkRandomCond 0x13EE70, 256 bytes */
+/* desc: Script condition that rolls a random chance once and returns the remembered result afterwards. */
+int com_checkRandomCond(int n, char *o)
 {
     int r;
     int sh;

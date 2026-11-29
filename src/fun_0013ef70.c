@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int p);
 extern short FUN_0018a210(int p);
 
-/* FUN_0013ef70 0x13EF70, 432 bytes */
-int FUN_0013ef70(int kind, char *b)
+/* com_checkHealthCond 0x13EF70, 432 bytes */
+/* desc: Script condition comparing own and opponent health against each other or fixed thresholds. */
+int com_checkHealthCond(int kind, char *b)
 {
     char *o;
     int x;

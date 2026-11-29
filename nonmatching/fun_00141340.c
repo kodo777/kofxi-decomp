@@ -2,8 +2,8 @@
 #include "symbols.h"
 
 extern int FUN_0013e750(int a, int i);
-extern int FUN_0013f9b0(char *a);
-extern void FUN_0013f8a0(char *a);
+extern int com_getNextOpTriggerType(char *a);
+extern void com_prestartNextAction(char *a);
 extern int FUN_0013e850(int a);
 
 int FUN_00141340(int a0, int a1, char *p)
@@ -13,7 +13,7 @@ int FUN_00141340(int a0, int a1, char *p)
     if (*(short *)(p + 0x20c) != 0) {
         return 0;
     }
-    s0 = FUN_0013f9b0(p);
+    s0 = com_getNextOpTriggerType(p);
     if (FUN_0013e750(((unsigned char *)*(int *)(p + 0x208))[1], 6) ||
         FUN_0013e750(((unsigned char *)*(int *)(p + 0x208))[0], 6)) {
         *(short *)(p + 0x20c) = 0;
@@ -48,14 +48,14 @@ int FUN_00141340(int a0, int a1, char *p)
         return 2;
     }
     if (*(unsigned char *)(p + 0x282) != 0) {
-        FUN_0013f8a0(p);
+        com_prestartNextAction(p);
     } else if (*(unsigned char *)(p + 0x281) & 0x10) {
-        FUN_0013f8a0(p);
+        com_prestartNextAction(p);
     } else {
         f = *(int *)(p + 0x494);
         if ((f & 0x20000) && (f & 0x08000000) && FUN_0013e850((int)p) != 0) {
             *(int *)(p + 0x23c) |= 0x10000;
-            FUN_0013f8a0(p);
+            com_prestartNextAction(p);
         }
     }
     s0 = 0;

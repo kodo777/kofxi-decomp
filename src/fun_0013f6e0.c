@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int com_getScriptOpIndex(int a, int i);
-extern int FUN_0013f600(int a, void *o);
+extern int com_updateScriptWait(int a, void *o);
 extern Fn141910 g_35dd60[];
 
 typedef struct Obj13f6e0 {
@@ -18,8 +18,9 @@ typedef struct Obj13f6e0 {
     unsigned char  c25c;
 } Obj13f6e0;
 
-/* FUN_0013f6e0 0x13F6E0, 448 bytes */
-int FUN_0013f6e0(Obj13f6e0 *o)
+/* com_findNextActionOp 0x13F6E0, 448 bytes */
+/* desc: Scans ahead in the script past satisfied conditions and waits to the next action opcode and returns its group. */
+int com_findNextActionOp(Obj13f6e0 *o)
 {
     int s0;
     int r;
@@ -68,7 +69,7 @@ int FUN_0013f6e0(Obj13f6e0 *o)
             goto dflt;
         case 7:
             o->flags238 |= 0x10000;
-            if (FUN_0013f600(r, o)) {
+            if (com_updateScriptWait(r, o)) {
                 return -1;
             }
             o->p250++;

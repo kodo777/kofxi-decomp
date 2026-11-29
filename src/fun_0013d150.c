@@ -1,21 +1,21 @@
 #include "symbols.h"
 
 extern int com_getThreatRangeBand();
-extern int FUN_0013e1d0();
+extern int com_getThreatRangeLimit();
 extern int com_stepCounterRoll();
 extern int com_stepCounterAttack();
-extern void FUN_0013faf0();
+extern void com_applyGuardInput();
 
 /* com_executeGuardResponse 0x13D150, 384 bytes */
 /* desc: Once the attack is within range and height, carries out the chosen guard, roll or counter response. */
 int com_executeGuardResponse(char *o, void *p)
 {
     int a = com_getThreatRangeBand(o, p);
-    int b = FUN_0013e1d0(o, p);
+    int b = com_getThreatRangeLimit(o, p);
     if (*(int *)(o + 0x23c) & 0x800) {
         return 0;
     }
-    if (!FUN_0013de30(o, p)) {
+    if (!com_isThreatInHeightRange(o, p)) {
         return 0;
     }
     if (b < a) {
@@ -30,7 +30,7 @@ int com_executeGuardResponse(char *o, void *p)
     switch (*(short *)(o + 0x240)) {
     case 0:
         *(int *)(o + 0x23c) |= 0x200;
-        FUN_0013faf0(2, o);
+        com_applyGuardInput(2, o);
         *(int *)(o + 0x238) &= ~0x40;
         break;
     case 1:

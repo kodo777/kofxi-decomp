@@ -2,8 +2,9 @@
 
 extern unsigned char g_415c58;
 
-/* FUN_0013e170 0x13E170, 48 bytes */
-int FUN_0013e170(void)
+/* com_getDifficulty 0x13E170, 48 bytes */
+/* desc: Returns the computer difficulty value taken from the game options, clamped to 7. */
+int com_getDifficulty(void)
 {
     unsigned char v = g_415c58;
     if (v > 7) {

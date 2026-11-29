@@ -3,29 +3,29 @@
 #define com_getHealthRank FUN_0013d780_shared_h
 #define com_getHealthCompareRank FUN_0013d7e0_shared_h
 #define com_getTimeRank FUN_0013d860_shared_h
-#define FUN_0013e170 FUN_0013e170_shared_h
-#define FUN_0013e1a0 FUN_0013e1a0_shared_h
-#define FUN_0013e6c0 FUN_0013e6c0_shared_h
-#define FUN_0013e6f0 FUN_0013e6f0_shared_h
+#define com_getDifficulty FUN_0013e170_shared_h
+#define com_getSkillStep FUN_0013e1a0_shared_h
+#define com_getLostMemberCount FUN_0013e6c0_shared_h
+#define com_getMatchupLevelBonus FUN_0013e6f0_shared_h
 #define FUN_0018dd20 FUN_0018dd20_shared_h
 #include "symbols.h"
 #undef com_getHealthRank
 #undef com_getHealthCompareRank
 #undef com_getTimeRank
-#undef FUN_0013e170
-#undef FUN_0013e1a0
-#undef FUN_0013e6c0
-#undef FUN_0013e6f0
+#undef com_getDifficulty
+#undef com_getSkillStep
+#undef com_getLostMemberCount
+#undef com_getMatchupLevelBonus
 #undef FUN_0018dd20
 
 extern int FUN_0018a010(int);
-extern int FUN_0013e170(void);
-extern int FUN_0013e1a0(void);
+extern int com_getDifficulty(void);
+extern int com_getSkillStep(void);
 extern int com_getHealthRank(char *);
 extern int com_getHealthCompareRank(char *);
 extern int com_getTimeRank(void);
-extern unsigned char FUN_0013e6c0(int);
-extern unsigned char FUN_0013e6f0(char *, int);
+extern unsigned char com_getLostMemberCount(int);
+extern unsigned char com_getMatchupLevelBonus(char *, int);
 extern int FUN_0018dd20(int idx);
 extern unsigned char g_415c78;
 extern unsigned char g_415c80;
@@ -45,14 +45,14 @@ int FUN_0013d540(char *obj)
     if (o == 0) return 0;
     h = (*(unsigned int *)(o + 0xdc) & 0xc) >> 2;
     g = (*(unsigned int *)(obj + 0xdc) & 0xc) >> 2;
-    a = FUN_0013e170();
-    b = FUN_0013e1a0();
+    a = com_getDifficulty();
+    b = com_getSkillStep();
     c = com_getHealthRank(obj);
     d = com_getHealthCompareRank(obj);
     e = com_getTimeRank();
-    gu = FUN_0013e6c0(g);
-    hu = FUN_0013e6c0(h);
-    f = FUN_0013e6f0(obj, o);
+    gu = com_getLostMemberCount(g);
+    hu = com_getLostMemberCount(h);
+    f = com_getMatchupLevelBonus(obj, o);
     sum = 0;
     r = FUN_0018dd20(0);
     if (r == 0) return 0;

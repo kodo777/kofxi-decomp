@@ -30,7 +30,7 @@ void FUN_00140dd0(int idx, char *o)
             id = *(unsigned short *)p >> 8;
             *(int *)(o + 0x238) = 0;
             if (id < 2) {
-                FUN_00140350(id * 5 + 10, o);
+                com_startMoveOp(id * 5 + 10, o);
             } else if (id < 8) {
                 FUN_00140740(id - 2, o);
             } else if (id < 10) {

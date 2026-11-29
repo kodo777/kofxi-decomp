@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(unsigned o);
 extern int side_countRemainingMembers(unsigned char side);
 
-/* FUN_0013f120 0x13F120, 576 bytes */
-int FUN_0013f120(int idx, char *o)
+/* com_checkMemberCountCond 0x13F120, 576 bytes */
+/* desc: Script condition on the current member order or either side's remaining member count. */
+int com_checkMemberCountCond(int idx, char *o)
 {
     char *p = FUN_0018a010(*(unsigned *)(o + 0xdc));
     unsigned a;

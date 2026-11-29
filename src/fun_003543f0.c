@@ -10,7 +10,7 @@ extern void com_forceGuard(void *o);
 extern void FUN_00337cb0(int a, void *o);
 extern void FUN_00140740(int a, void *o);
 extern int FUN_0018a9f0(void *o, int a);
-extern int FUN_0013e7f0(void *o, int a);
+extern int com_canShiftToPartner(void *o, int a);
 
 typedef struct Obj {
     char pad000[0x1c];
@@ -166,7 +166,7 @@ int FUN_003543f0(Obj *o)
             if ((unsigned char)FUN_0018a9f0(o, 0) == 0xff) {
                 return 0;
             }
-            if (FUN_0013e7f0(o, 0)) {
+            if (com_canShiftToPartner(o, 0)) {
                 o->i214 = 1;
                 FUN_00140740(9, o);
             }
@@ -174,7 +174,7 @@ int FUN_003543f0(Obj *o)
             if ((unsigned char)FUN_0018a9f0(o, 1) == 0xff) {
                 return 0;
             }
-            if (FUN_0013e7f0(o, 1)) {
+            if (com_canShiftToPartner(o, 1)) {
                 o->i214 = 1;
                 FUN_00140740(10, o);
             }

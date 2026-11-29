@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-/* FUN_0013fa60 0x13FA60, 144 bytes */
-void FUN_0013fa60(int n, char *o)
+/* com_startStanceOp 0x13FA60, 144 bytes */
+/* desc: Script op setup that resets the op timers and, for higher operands, holds input 6. */
+void com_startStanceOp(int n, char *o)
 {
     int r;
     if (*(int *)(o + 0x214) != 0) {

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0013f450(int a, char *p);
+extern void com_checkActorStateCond(int a, char *p);
 
 /* FUN_00141830 0x141830, 128 bytes */
 int FUN_00141830(int x, int a, char *p)
@@ -10,7 +10,7 @@ int FUN_00141830(int x, int a, char *p)
         return 2;
     }
     if (*(int *)(p + 544) == 0) {
-        FUN_0013f450(a, p);
+        com_checkActorStateCond(a, p);
         *(int *)(p + 532) = 1;
     }
     if (*(int *)(p + 568) & 0x100) {

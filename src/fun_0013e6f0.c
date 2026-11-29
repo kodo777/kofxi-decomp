@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_0013e6f0 0x13E6F0, 96 bytes */
-unsigned char FUN_0013e6f0(char *a, char *b)
+/* desc: Reads the per-character-matchup byte from table 6 that is added into the AI level. */
+unsigned char com_getMatchupLevelBonus(char *a, char *b)
 {
     unsigned char *base = (unsigned char *)FUN_0018dd20(6);
     if (base == 0) {

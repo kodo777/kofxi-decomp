@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int com_getThreatRangeBand(void);
-extern void FUN_00140580(void *a, void *b);
+extern void com_inputAttackButton(void *a, void *b);
 
 /* desc: Counts down and issues the chosen counter attack input, abandoning it if the target is in the closest range band. */
 int com_stepCounterAttack(char *self, int unused, void *p) {
@@ -25,7 +25,7 @@ int com_stepCounterAttack(char *self, int unused, void *p) {
     } else {
         *(short *)(self + 0x20c) = 0;
     }
-    FUN_00140580(p, self);
+    com_inputAttackButton(p, self);
     if (*(short *)(self + 0x20c) == 0) {
         *(int *)(self + 0x214) = 1;
     }

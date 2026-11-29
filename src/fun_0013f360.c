@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_0013f360(int a, char *p) {
+/* desc: Script condition comparing the round timer against fixed thresholds. */
+int com_checkTimeCond(int a, char *p) {
     int v = g_415c60;
     switch (a) {
     case 0:
