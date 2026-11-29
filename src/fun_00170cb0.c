@@ -1,14 +1,42 @@
 #include "symbols.h"
-
-extern int g_9b4850, g_9b4858, g_9b4860, g_9b4870, g_9b4874, g_9b4888, g_9b4894;
-extern int g_363418, g_36341c;
+extern int g_9b4850;
+extern int g_9b4858;
+extern int g_9b4860;
+extern int g_9b4870;
+extern int g_9b4874;
+extern int g_9b4888;
+extern int g_9b4894;
+extern int g_363418;
+extern int g_36341c;
 extern float g_3635c8;
-extern char s_363420[], s_363340[], s_363350[];
+extern char s_363420[];
+extern char s_363340[];
+extern char s_363350[];
+extern unsigned char g_9bdad0;
+extern char g_9b4868;
+/* FUN_00171160 0x171160, 80 bytes */
+extern int g_9b4828;
+extern int g_9b4838;
+extern int g_9b483c;
+extern int g_9b4848;
+extern int g_3635b0;
+extern int D_9BBB74;
+extern char s_3635b8[];
+extern char s_3635c0[];
+extern char s_363428[];
+extern char s_363430[];
 extern int FUN_001983b0(int a);
 extern void FUN_00197ff0(void);
 extern void FUN_00322030();
 extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
+int FUN_00323b40(int a, int b);
+unsigned short FUN_00171b30(int a, int b);
+extern void FUN_0019f300(char *s);
+void FUN_00170cb0(int p);
+void FUN_00170ec0(int arg);
+void FUN_00171160(void);
+void FUN_001711b0(int p);
 
 /* FUN_00170cb0 0x170CB0, 528 bytes */
 void FUN_00170cb0(int p)
@@ -61,6 +89,134 @@ void FUN_00170cb0(int p)
             g_9b4850 = 0;
             FUN_0018f460();
             scene_change(FUN_00170ec0, p);
+        }
+        return;
+    }
+}
+/* FUN_00170ec0 0x170EC0, 672 bytes */
+void FUN_00170ec0(int arg)
+{
+    unsigned char i;
+    int s;
+    unsigned short pad;
+
+    for (i = 0; i < g_9bdaa0; i++) {
+        if (g_9bdb00 & (1 << (unsigned char)i)) {
+            s = (unsigned char)i;
+        }
+    }
+    switch (g_9b4850) {
+    case 0:
+        side_setReady();
+        FUN_001a0c70((unsigned char)s);
+        gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
+        FUN_00322b60();
+        FUN_00323890(0, 1, 0);
+        g_9b4850 = 1;
+        break;
+    case 1:
+        if (FUN_00323b40(0, 0) != 0) {
+            FUN_003236d0();
+            g_9b4850 = 0x10;
+    case 0x10:
+            pad = FUN_00171b30(s, 2);
+            if (g_9bdad0 & (1 << s)) {
+                g_9b4858 = 0;
+                g_9b4860 = 20;
+            }
+            if ((pad & 0x1F00) && g_9b4860 < 18) {
+                g_9b4858 = 0;
+                g_9b4860 = g_9b4860 - 1;
+            }
+            if (g_9b4858 >= 60) {
+                g_9b4858 = 0;
+                g_9b4860 = g_9b4860 - 1;
+            }
+            if (g_9b4860 < 0) {
+                FUN_003236d0();
+                g_9b4850 = 0x20;
+                g_9b4860 = 0;
+                goto l20;
+            }
+            if (g_9b4858 == 0) {
+                FUN_003236d0();
+                FUN_00322b60();
+                FUN_00323890(1, 1, 0);
+            }
+            g_9b4858 = g_9b4858 + 1;
+        }
+        break;
+    case 0x20:
+    l20:
+        FUN_0014e340();
+        FUN_00322b60();
+        FUN_00323890(2, 1, 0);
+        g_9b4850 = 0x21;
+        break;
+    case 0x21:
+        if (FUN_00323b40(2, 0) != 0) {
+            g_9b4850 = 0x30;
+        }
+        break;
+    case 0x30:
+        g_9b4868 = 1;
+        break;
+    }
+}
+void FUN_00171160(void)
+{
+    task_initPool();
+    FUN_0019f300(s_363420);
+    FUN_00322a70();
+    FUN_0018f420(&g_9b4870);
+    FUN_0018f420(&g_9b4874);
+}
+/* FUN_001711b0 0x1711B0, 464 bytes */
+void FUN_001711b0(int p)
+{
+    int tmp;
+    int i;
+    int *q;
+
+    switch (g_9b4828) {
+    case 0:
+        g_9b4838 = 0;
+        g_9b483c = 0;
+        FUN_00322030(0x30);
+        g_9b4828 = 0x10;
+    case 0x10:
+        tmp = FUN_0018e750((void *)g_3635b0);
+        g_9b4838 = FUN_001983b0(tmp);
+        FUN_0018f420(&tmp);
+    case 0x20:
+        g_9b4848 = g_9b4838;
+        g_9b4828 = 0x21;
+    case 0x21:
+        FUN_003036d0(s_3635c0);
+        FUN_00197ff0();
+        g_9b4828 = 0x22;
+        g_9bbb70[0] = 0;
+        D_9BBB74 = 0;
+        return;
+    case 0x22:
+        if (FUN_003036a0() != 0) {
+            g_9b4828 = 0x30;
+            FUN_00197ff0();
+            FUN_0018f460();
+            FUN_00322030();
+        }
+        return;
+    case 0x30:
+        if (FUN_0018f4b0((int *)s_3635b8, 1) != 0) {
+            q = g_9bbb70;
+            i = 0;
+            do {
+                FUN_003221b0(*q, 0, s_3635c0, s_363428, s_363430, 0, 0);
+                q++;
+            } while (++i == 0);
+            FUN_0018f460();
+            g_9b4828 = 0;
+            scene_change(FUN_00171380, p);
         }
         return;
     }
