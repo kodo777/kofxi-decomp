@@ -1492,6 +1492,7 @@ void FUN_003066e0(void);                                                        
 void FUN_00306830(void);                                                                   /* 0x306830 */
 void scene_MainMenu_A(void);                                                               /* 0x306D50 */
 void FUN_00306e50(void);                                                                   /* 0x306E50 */
+void scene_MainMenu_B(void);                                                               /* 0x306EC0 */
 void FUN_00306fe0(void);                                                                   /* 0x306FE0 */
 int FUN_00307040(int);                                                                     /* 0x307040 */
 void FUN_003070a0(void);                                                                   /* 0x3070A0 */
@@ -2115,7 +2116,23 @@ void FUN_003581e0(int);                                                         
 void FUN_003582d0(int);                                                                    /* 0x3582D0 */
 void FUN_0081c2c0(void);                                                                   /* 0x81C2C0 */
 void FUN_00886cc0(void);                                                                   /* 0x886CC0 */
+int func_00141980(int, int);
+int func_0017A420(int *, int *);
+short *func_0017AEC0(short *);
+void func_00184F40(int);
+int func_00194D30(void);
+int func_001950E0(int, unsigned char);
+int func_00195130(int, unsigned char);
+int func_00195160(int, unsigned char);
+void func_0019C7C0(void);
+void func_0019C810(void);
+void func_0019C990(void);
+void func_0019C9D0(void);
+void func_0019CD80(void);
+void func_0019D040(void);
+void func_0019D080(void);
 void func_00312370(void);
+int func_00321640(void);
 void func_00343480(void);
 void func_00343540(void);
 void func_003435A0(void);
@@ -2124,5 +2141,7 @@ void func_003472F0(void);
 void func_003493B0(void);
 void func_0034E060(int);
 void func_003505E0(void);
+int func_00354BF0(void);
+int func_00354C40(void);
 float sqrtf(float);
 #endif

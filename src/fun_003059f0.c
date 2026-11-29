@@ -23,7 +23,6 @@ extern int FUN_00336a10(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern void FUN_003059e0(void *);
 extern void FUN_00301fd0(void);
-extern void scene_MainMenu_B(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 void FUN_003059f0(void);
 void FUN_00305a00(void);
