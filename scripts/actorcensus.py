@@ -235,12 +235,12 @@ for d in body.split(';'):
 os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
 loads = lambda c: sum(v for k, v in c.items() if k.startswith('l'))
 with open(OUT, 'w') as o:
-    o.write('offset\twidths\tloads\tstores\tfunctions\tseeded_functions\texamples\tactor_h\n')
+    o.write('offset\twidths\tloads\tstores\tfunctions\tseeded_functions\texamples\tactor_h\tops\n')
     for off in sorted(acc):
         c = acc[off]; w = sorted({WID.get(k, 0) for k in c})
         ex = ' '.join(nm(f) for f in sorted(accf[off])[:6])
         mem = '%s %s' % members[off][::-1] if off in members else ''
-        o.write('0x%X\t%s\t%d\t%d\t%d\t%d\t%s\t%s\n' % (off, ','.join(map(str, w)), loads(c), sum(c.values()) - loads(c), len(accf[off]), len(accf[off] & seeded), ex, mem))
+        o.write('0x%X\t%s\t%d\t%d\t%d\t%d\t%s\t%s\t%s\n' % (off, ','.join(map(str, w)), loads(c), sum(c.values()) - loads(c), len(accf[off]), len(accf[off] & seeded), ex, mem, ' '.join('%s:%d' % kv for kv in sorted(c.items()))))
 nf = len([f for f in set(actor_params) | set(task_params) if f in fsize and (actor_params[f] or task_params[f])])
 offs = sorted(o for o in acc if o >= 0)
 conf = [o for o in offs if len({WID.get(k, 0) for k in acc[o]}) > 1]

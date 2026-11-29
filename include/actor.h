@@ -1,52 +1,311 @@
-/* Actor (fighter) object, third struct pass (2026-11-06). Heap/task data, not a global: the per-state entry handlers
- * FUN_0016b8d0..FUN_0016fbf0 get it as `((int *)task)[4]` (task record +0x10 = data pointer).
- * Only the members below are modelled; everything else is padding and the total size is unknown.
- * Confidence words as in include/scene.h: confirmed = type and offset seen in matched code and asm, likely = from usage,
- * guess = meaning inferred from call context. */
+/* Actor (fighter) object: the work area of the Actor tasks (task_create(..., 0x60C, ...) in FUN_001647c0 / FUN_00164aa0; their task
+ * functions get it as task->work, the per-state entry handlers FUN_0016b8d0..FUN_0016fbf0 as `((int *)task)[4]`). sizeof 0x60C (likely:
+ * the work size, and the highest access is the word at 0x608).
+ * Members: the named ones from earlier passes (confirmed/likely/guess as noted), plus one member per offset that the Actor census
+ * (docs/ACTOR-CENSUS.md, scripts/actorcensus.py) saw accessed: type from the access width and load signedness, name = type letter +
+ * offset (c signed char, b unsigned char, s short, h unsigned short, i int, f float). Each census comment gives the number of functions
+ * and how many of them were seeded from src/; "census-uncertain" = seen only in functions reached by propagation through calls.
+ * 0x100..0x1FF: no direct access found (indexed addressing is not traced yet): kept as an opaque array. */
 #ifndef ACTOR_H
 #define ACTOR_H
 
 typedef struct Actor {
-    char          pad000[0x18];
-    int           s18;         /* 0x018 lw; sign gives the facing-like result 1/2 of FUN_00168ce0 when no state bit decides (confirmed int, meaning guess) */
-    char          pad01c[0x8c - 0x1c];
-    unsigned char b8c;         /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/FUN_00170150, ^= 2 by FUN_0018b580 (confirmed u8, meaning unknown) */
-    char          pad08d[0xdc - 0x8d];
-    unsigned int  id;          /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through FUN_00189e10 to the g_sides index (type confirmed, meaning likely) */
-    char          pad0e0[0xea - 0xe0];
-    unsigned short hea;        /* 0x0EA lhu; first argument of FUN_0018cc50 in the state entries (confirmed u16, meaning unknown) */
-    char          pad0ec[0x20c - 0xec];
-    short         s20c;        /* 0x20C lh; == 0 starts the counter b260 in FUN_00141280 (confirmed short) */
-    char          pad20e[0x214 - 0x20e];
-    int           i214;        /* 0x214 sw 1 by FUN_00141280 (confirmed int, meaning unknown) */
-    char          pad218[0x260 - 0x218];
-    unsigned char b260;        /* 0x260 counter 0..4, reset to 0 by FUN_00141280 (confirmed u8) */
-    char          pad261[0x264 - 0x261];
-    unsigned char b264;        /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
-    char          pad265[0x270 - 0x265];
-    unsigned int  flags270;    /* 0x270 &= 0x600 by every state entry (confirmed u32, meaning unknown) */
-    char          pad274[0x3a4 - 0x274];
-    unsigned short h3a4;       /* 0x3A4 lhu/sh; |= 0x80 by FUN_0016f320 (confirmed u16, meaning unknown) */
-    char          pad3a6[0x48c - 0x3a6];
-    unsigned int  state;       /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by FUN_001890a0 etc. (confirmed u32, meaning likely) */
-    unsigned int  flags490;    /* 0x490 bits 3 / 0x2000 block state changes in FUN_00188f90, FUN_001895c0 (confirmed u32, meaning unknown) */
-    unsigned int  flags494;    /* 0x494 bits 0x200 / 0x08000400 block state changes in FUN_00189480, FUN_00188f90 (confirmed u32, meaning unknown) */
-    unsigned int  flags498;    /* 0x498 |= 0x10000000 by FUN_00170890 (confirmed u32, meaning unknown) */
-    char          pad49c[0x4a0 - 0x49c];
-    unsigned int  w4a0;        /* 0x4A0 low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
-    unsigned char b4a4;        /* 0x4A4 bits 0x80 / 0x40 tested by FUN_00188f90 / FUN_00188ce0 (confirmed u8) */
-    char          pad4a5[0x4fc - 0x4a5];
-    short         t4fc;        /* 0x4FC sh (confirmed short) */
-    short         timer;       /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
-    short         t500;        /* 0x500 sh/lh (confirmed short) */
-    short         t502;        /* 0x502 sh (confirmed short) */
-    char          pad504[0x5e0 - 0x504];
-    unsigned short h5e0;       /* 0x5E0 lhu/sh; |= 0x8000 by FUN_00164a20 when the actor is released (confirmed u16, meaning guess) */
-    char          pad5e2[0x5e4 - 0x5e2];
-    unsigned char slot5e4;     /* 0x5E4 lbu; index into Side.w100[] (FUN_00164a20), passed to FUN_001645e0 by FUN_00146490 (confirmed u8, meaning likely) */
+    short          s000;      /* 0x000 11 fns, 1 seeded */
+    short          s002;      /* 0x002 16 fns, 8 seeded */
+    float          f004;      /* 0x004 4 fns, 4 seeded */
+    char           pad008[0x00a - 0x008];
+    unsigned short h00a;      /* 0x00A sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h00c;      /* 0x00C sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h00e;      /* 0x00E sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h010;      /* 0x010 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h012;      /* 0x012 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h014;      /* 0x014 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad016[0x018 - 0x016];
+    int            s18;       /* 0x018 lw; sign gives the facing-like result 1/2 of FUN_00168ce0 when no state bit decides (confirmed int, meaning guess) */
+    int            i01c;      /* 0x01C 5 fns, census-uncertain (only propagated functions) */
+    int            i020;      /* 0x020 1 fn, census-uncertain (only propagated functions) */
+    int            i024;      /* 0x024 2 fns, census-uncertain (only propagated functions) */
+    int            i028;      /* 0x028 1 fn, census-uncertain (only propagated functions) */
+    int            i02c;      /* 0x02C 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b030;      /* 0x030 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b031;      /* 0x031 2 fns, census-uncertain (only propagated functions) */
+    char           pad032[0x034 - 0x032];
+    int            i034;      /* 0x034 1 fn, census-uncertain (only propagated functions) */
+    int            i038;      /* 0x038 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h03c;      /* 0x03C sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h03e;      /* 0x03E sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad040[0x048 - 0x040];
+    int            i048;      /* 0x048 2 fns, census-uncertain (only propagated functions) */
+    int            i04c;      /* 0x04C 2 fns, census-uncertain (only propagated functions) */
+    int            i050;      /* 0x050 1 fn, census-uncertain (only propagated functions) */
+    int            i054;      /* 0x054 1 fn, census-uncertain (only propagated functions) */
+    short          s058;      /* 0x058 1 fn, census-uncertain (only propagated functions) */
+    short          s05a;      /* 0x05A 1 fn, census-uncertain (only propagated functions) */
+    int            i05c;      /* 0x05C 1 fn, census-uncertain (only propagated functions) */
+    int            i060;      /* 0x060 1 fn, census-uncertain (only propagated functions) */
+    char           pad064[0x068 - 0x064];
+    int            i068;      /* 0x068 1 fn, census-uncertain (only propagated functions) */
+    int            i06c;      /* 0x06C 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b070;      /* 0x070 1 fn, census-uncertain (only propagated functions) */
+    char           pad071[0x074 - 0x071];
+    int            i074;      /* 0x074 1 fn, census-uncertain (only propagated functions) */
+    char           pad078[0x08c - 0x078];
+    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/FUN_00170150, ^= 2 by FUN_0018b580 (confirmed u8, meaning unknown) */
+    char           pad08d[0x090 - 0x08d];
+    float          f090;      /* 0x090 2 fns, census-uncertain (only propagated functions) */
+    char           pad094[0x0dc - 0x094];
+    unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through FUN_00189e10 to the g_sides index (type confirmed, meaning likely) */
+    char           pad0e0[0x0ea - 0x0e0];
+    unsigned short hea;       /* 0x0EA lhu; first argument of FUN_0018cc50 in the state entries (confirmed u16, meaning unknown) */
+    unsigned short h0ec;      /* 0x0EC 4 fns, 1 seeded */
+    unsigned short h0ee;      /* 0x0EE 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h0f0;      /* 0x0F0 5 fns, 2 seeded */
+    unsigned short h0f2;      /* 0x0F2 8 fns, 2 seeded */
+    unsigned short h0f4;      /* 0x0F4 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    char           pad0f6[0x0f7 - 0x0f6];
+    unsigned char  b0f7;      /* 0x0F7 6 fns, 1 seeded */
+    char           pad0f8[0x100 - 0x0f8];
+    unsigned char  unk100[0x100];  /* 0x100..0x1FF unknown: array or sub-object, only indexed accesses (not traced) */
+    int            i200;      /* 0x200 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b204;      /* 0x204 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    char           pad205[0x20c - 0x205];
+    short          s20c;      /* 0x20C lh; == 0 starts the counter b260 in FUN_00141280 (confirmed short) */
+    char           pad20e[0x214 - 0x20e];
+    int            i214;      /* 0x214 sw 1 by FUN_00141280 (confirmed int, meaning unknown) */
+    char           pad218[0x25d - 0x218];
+    unsigned char  b25d;      /* 0x25D 1 fn, 1 seeded */
+    char           pad25e[0x260 - 0x25e];
+    unsigned char  b260;      /* 0x260 counter 0..4, reset to 0 by FUN_00141280 (confirmed u8) */
+    char           pad261[0x264 - 0x261];
+    unsigned char  b264;      /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
+    char           pad265[0x266 - 0x265];
+    unsigned short h266;      /* 0x266 4 fns, 4 seeded */
+    char           pad268[0x270 - 0x268];
+    unsigned int   flags270;  /* 0x270 &= 0x600 by every state entry (confirmed u32, meaning unknown) */
+    unsigned short h274;      /* 0x274 1 fn, 1 seeded */
+    unsigned short h276;      /* 0x276 1 fn, census-uncertain (only propagated functions) */
+    char           pad278[0x27a - 0x278];
+    unsigned char  b27a;      /* 0x27A 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b27b;      /* 0x27B 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b27c;      /* 0x27C 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b27d;      /* 0x27D 1 fn, census-uncertain (only propagated functions) */
+    char           pad27e[0x280 - 0x27e];
+    unsigned char  b280;      /* 0x280 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b281;      /* 0x281 3 fns, census-uncertain (only propagated functions) */
+    unsigned char  b282;      /* 0x282 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b283;      /* 0x283 1 fn, census-uncertain (only propagated functions) */
+    char           pad284[0x285 - 0x284];
+    unsigned char  b285;      /* 0x285 1 fn, census-uncertain (only propagated functions) */
+    char           pad286[0x287 - 0x286];
+    unsigned char  b287;      /* 0x287 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h288;      /* 0x288 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b28a;      /* 0x28A 2 fns, census-uncertain (only propagated functions) */
+    char           pad28b[0x2ae - 0x28b];
+    unsigned char  b2ae;      /* 0x2AE sign unknown, 4 fns, 4 seeded */
+    char           pad2af[0x2b8 - 0x2af];
+    unsigned char  b2b8;      /* 0x2B8 1 fn, 1 seeded */
+    char           pad2b9[0x2d6 - 0x2b9];
+    unsigned char  b2d6;      /* 0x2D6 sign unknown, 4 fns, 4 seeded */
+    char           pad2d7[0x2e0 - 0x2d7];
+    unsigned char  b2e0;      /* 0x2E0 1 fn, 1 seeded */
+    char           pad2e1[0x2fe - 0x2e1];
+    unsigned char  b2fe;      /* 0x2FE sign unknown, 4 fns, 4 seeded */
+    char           pad2ff[0x308 - 0x2ff];
+    unsigned char  b308;      /* 0x308 1 fn, 1 seeded */
+    char           pad309[0x33c - 0x309];
+    short          s33c;      /* 0x33C 1 fn, census-uncertain (only propagated functions) */
+    short          s33e;      /* 0x33E 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b340;      /* 0x340 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b341;      /* 0x341 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b342;      /* 0x342 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b343;      /* 0x343 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b344;      /* 0x344 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    signed char    c345;      /* 0x345 1 fn, census-uncertain (only propagated functions) */
+    char           pad346[0x35c - 0x346];
+    unsigned char  b35c;      /* 0x35C 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b35d;      /* 0x35D 2 fns, census-uncertain (only propagated functions) */
+    char           pad35e[0x35f - 0x35e];
+    unsigned char  b35f;      /* 0x35F sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad360[0x364 - 0x360];
+    int            i364;      /* 0x364 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b368;      /* 0x368 1 fn, census-uncertain (only propagated functions) */
+    char           pad369[0x36c - 0x369];
+    unsigned char  b36c;      /* 0x36C 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b36d;      /* 0x36D sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad36e[0x36f - 0x36e];
+    unsigned char  b36f;      /* 0x36F sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad370[0x374 - 0x370];
+    int            i374;      /* 0x374 1 fn, census-uncertain (only propagated functions) */
+    char           pad378[0x39a - 0x378];
+    short          s39a;      /* 0x39A 6 fns, 4 seeded */
+    short          s39c;      /* 0x39C 6 fns, 4 seeded */
+    unsigned char  b39e;      /* 0x39E 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  b39f;      /* 0x39F 3 fns, census-uncertain (only propagated functions) */
+    char           pad3a0[0x3a1 - 0x3a0];
+    unsigned char  b3a1;      /* 0x3A1 1 fn, census-uncertain (only propagated functions) */
+    char           pad3a2[0x3a4 - 0x3a2];
+    unsigned short h3a4;      /* 0x3A4 lhu/sh; |= 0x80 by FUN_0016f320 (confirmed u16, meaning unknown) */
+    char           pad3a6[0x3df - 0x3a6];
+    unsigned char  b3df;      /* 0x3DF 1 fn, census-uncertain (only propagated functions) */
+    char           pad3e0[0x3e9 - 0x3e0];
+    unsigned char  b3e9;      /* 0x3E9 1 fn, 1 seeded */
+    char           pad3ea[0x3ec - 0x3ea];
+    unsigned char  b3ec;      /* 0x3EC 3 fns, census-uncertain (only propagated functions) */
+    char           pad3ed[0x3f0 - 0x3ed];
+    int            i3f0;      /* 0x3F0 1 fn, census-uncertain (only propagated functions) */
+    int            i3f4;      /* 0x3F4 1 fn, census-uncertain (only propagated functions) */
+    int            i3f8;      /* 0x3F8 4 fns, 1 seeded */
+    int            i3fc;      /* 0x3FC 4 fns, 1 seeded */
+    unsigned short h400;      /* 0x400 2 fns, 1 seeded */
+    unsigned short h402;      /* 0x402 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h404;      /* 0x404 3 fns, 1 seeded */
+    unsigned short h406;      /* 0x406 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h408;      /* 0x408 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h40a;      /* 0x40A sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h40c;      /* 0x40C sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad40e[0x410 - 0x40e];
+    int            i410;      /* 0x410 5 fns, 1 seeded */
+    unsigned short h414;      /* 0x414 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h416;      /* 0x416 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h418;      /* 0x418 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h41a;      /* 0x41A 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h41c;      /* 0x41C 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h41e;      /* 0x41E 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h420;      /* 0x420 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h422;      /* 0x422 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h424;      /* 0x424 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h426;      /* 0x426 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h428;      /* 0x428 1 fn, census-uncertain (only propagated functions) */
+    char           pad42a[0x42e - 0x42a];
+    unsigned short h42e;      /* 0x42E 3 fns, census-uncertain (only propagated functions) */
+    short          s430;      /* 0x430 3 fns, census-uncertain (only propagated functions) */
+    short          s432;      /* 0x432 3 fns, census-uncertain (only propagated functions) */
+    short          s434;      /* 0x434 3 fns, census-uncertain (only propagated functions) */
+    short          s436;      /* 0x436 3 fns, census-uncertain (only propagated functions) */
+    unsigned char  b438;      /* 0x438 6 fns, 1 seeded */
+    char           pad439[0x43a - 0x439];
+    unsigned short h43a;      /* 0x43A 2 fns, census-uncertain (only propagated functions) */
+    unsigned short h43c;      /* 0x43C 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h43e;      /* 0x43E 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h440;      /* 0x440 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h442;      /* 0x442 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h444;      /* 0x444 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h446;      /* 0x446 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h448;      /* 0x448 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h44a;      /* 0x44A 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h44c;      /* 0x44C 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h44e;      /* 0x44E 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h450;      /* 0x450 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h452;      /* 0x452 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h454;      /* 0x454 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h456;      /* 0x456 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h458;      /* 0x458 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h45a;      /* 0x45A 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h45c;      /* 0x45C 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h45e;      /* 0x45E 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h460;      /* 0x460 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h462;      /* 0x462 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h464;      /* 0x464 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h466;      /* 0x466 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h468;      /* 0x468 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h46a;      /* 0x46A 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h46c;      /* 0x46C 5 fns, 1 seeded; also accessed as 1,2 bytes */
+    char           pad46e[0x470 - 0x46e];
+    int            i470;      /* 0x470 3 fns, 1 seeded */
+    int            i474;      /* 0x474 4 fns, 1 seeded */
+    int            i478;      /* 0x478 2 fns, census-uncertain (only propagated functions) */
+    int            i47c;      /* 0x47C 2 fns, census-uncertain (only propagated functions) */
+    char           pad480[0x482 - 0x480];
+    unsigned short h482;      /* 0x482 1 fn, 1 seeded */
+    char           pad484[0x48c - 0x484];
+    unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by FUN_001890a0 etc. (confirmed u32, meaning likely) */
+    unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in FUN_00188f90, FUN_001895c0 (confirmed u32, meaning unknown) */
+    unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in FUN_00189480, FUN_00188f90 (confirmed u32, meaning unknown) */
+    unsigned int   flags498;  /* 0x498 |= 0x10000000 by FUN_00170890 (confirmed u32, meaning unknown) */
+    int            i49c;      /* 0x49C 8 fns, census-uncertain (only propagated functions) */
+    unsigned int   w4a0;      /* 0x4A0 low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
+    unsigned char  b4a4;      /* 0x4A4 bits 0x80 / 0x40 tested by FUN_00188f90 / FUN_00188ce0 (confirmed u8) */
+    char           pad4a5[0x4ba - 0x4a5];
+    unsigned short h4ba;      /* 0x4BA sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad4bc[0x4d4 - 0x4bc];
+    short          s4d4;      /* 0x4D4 14 fns, 14 seeded */
+    char           pad4d6[0x4da - 0x4d6];
+    short          s4da;      /* 0x4DA 2 fns, 1 seeded */
+    char           pad4dc[0x4e0 - 0x4dc];
+    short          s4e0;      /* 0x4E0 1 fn, 1 seeded */
+    char           pad4e2[0x4ea - 0x4e2];
+    unsigned char  b4ea;      /* 0x4EA sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad4eb[0x4f0 - 0x4eb];
+    unsigned char  b4f0;      /* 0x4F0 4 fns, 1 seeded */
+    signed char    c4f1;      /* 0x4F1 1 fn, 1 seeded */
+    signed char    c4f2;      /* 0x4F2 1 fn, 1 seeded */
+    signed char    c4f3;      /* 0x4F3 1 fn, 1 seeded */
+    char           pad4f4[0x4f6 - 0x4f4];
+    short          s4f6;      /* 0x4F6 3 fns, 1 seeded */
+    unsigned short h4f8;      /* 0x4F8 3 fns, 1 seeded */
+    char           pad4fa[0x4fc - 0x4fa];
+    short          t4fc;      /* 0x4FC sh (confirmed short) */
+    short          timer;     /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
+    short          t500;      /* 0x500 sh/lh (confirmed short) */
+    short          t502;      /* 0x502 sh (confirmed short) */
+    char           pad504[0x507 - 0x504];
+    unsigned char  b507;      /* 0x507 5 fns, 5 seeded */
+    char           pad508[0x50c - 0x508];
+    short          s50c;      /* 0x50C 1 fn, 1 seeded */
+    char           pad50e[0x510 - 0x50e];
+    int            i510;      /* 0x510 2 fns, 1 seeded */
+    unsigned char  b514;      /* 0x514 sign unknown, 1 fn, 1 seeded */
+    char           pad515[0x518 - 0x515];
+    int            i518;      /* 0x518 3 fns, census-uncertain (only propagated functions) */
+    int            i51c;      /* 0x51C 2 fns, census-uncertain (only propagated functions) */
+    char           pad520[0x530 - 0x520];
+    int            i530;      /* 0x530 5 fns, 1 seeded */
+    unsigned short h534;      /* 0x534 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    char           pad536[0x538 - 0x536];
+    int            i538;      /* 0x538 3 fns, census-uncertain (only propagated functions) */
+    unsigned short h53c;      /* 0x53C 1 fn, census-uncertain (only propagated functions) */
+    char           pad53e[0x540 - 0x53e];
+    unsigned char  b540;      /* 0x540 sign unknown, 3 fns, 1 seeded */
+    char           pad541[0x544 - 0x541];
+    int            i544;      /* 0x544 3 fns, 1 seeded */
+    int            i548;      /* 0x548 1 fn, census-uncertain (only propagated functions) */
+    int            i54c;      /* 0x54C 1 fn, census-uncertain (only propagated functions) */
+    int            i550;      /* 0x550 1 fn, census-uncertain (only propagated functions) */
+    int            i554;      /* 0x554 1 fn, census-uncertain (only propagated functions) */
+    int            i558;      /* 0x558 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b55c;      /* 0x55C sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    char           pad55d[0x560 - 0x55d];
+    int            i560;      /* 0x560 1 fn, census-uncertain (only propagated functions) */
+    int            i564;      /* 0x564 1 fn, census-uncertain (only propagated functions) */
+    int            i568;      /* 0x568 1 fn, census-uncertain (only propagated functions) */
+    int            i56c;      /* 0x56C 1 fn, census-uncertain (only propagated functions) */
+    int            i570;      /* 0x570 1 fn, census-uncertain (only propagated functions) */
+    int            i574;      /* 0x574 1 fn, census-uncertain (only propagated functions) */
+    char           pad578[0x57d - 0x578];
+    signed char    c57d;      /* 0x57D 1 fn, 1 seeded */
+    char           pad57e[0x582 - 0x57e];
+    unsigned short h582;      /* 0x582 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    char           pad584[0x5a0 - 0x584];
+    int            i5a0;      /* 0x5A0 1 fn, 1 seeded */
+    char           pad5a4[0x5dc - 0x5a4];
+    int            i5dc;      /* 0x5DC 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h5e0;      /* 0x5E0 lhu/sh; |= 0x8000 by FUN_00164a20 when the actor is released (confirmed u16, meaning guess) */
+    unsigned short h5e2;      /* 0x5E2 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (FUN_00164a20), passed to FUN_001645e0 by FUN_00146490 (confirmed u8, meaning likely) */
+    char           pad5e5[0x5e8 - 0x5e5];
+    int            i5e8;      /* 0x5E8 2 fns, 2 seeded */
+    unsigned short h5ec;      /* 0x5EC 1 fn, census-uncertain (only propagated functions) */
+    unsigned short h5ee;      /* 0x5EE 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b5f0;      /* 0x5F0 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  b5f1;      /* 0x5F1 4 fns, 2 seeded */
+    char           pad5f2[0x5f4 - 0x5f2];
+    int            i5f4;      /* 0x5F4 1 fn, 1 seeded */
+    char           pad5f8[0x608 - 0x5f8];
+    short          s608;      /* 0x608 1 fn, 1 seeded */
+    char           pad60a[0x60c - 0x60a];
 } Actor;
 
-/* Layout check of the modelled prefix (0x000..0x5E4); the real object is larger. */
-typedef char Actor_offset_check[(sizeof(((Actor *)0)->pad000) == 0x18 && sizeof(Actor) == 0x5e8) ? 1 : -1];
+/* Layout check: the full size (the work area of the Actor tasks). */
+typedef char Actor_size_check[sizeof(Actor) == 0x60c ? 1 : -1];
 
 #endif
