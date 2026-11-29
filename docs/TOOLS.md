@@ -228,3 +228,13 @@ per-function and member-address TSVs; docs/ACTOR-CENSUS.md describes the method 
 `python3 -I scripts/actorconv.py BASEDIR [UNIT ...]` (scratch worktree): in units with `Actor *v` variables, `*(T *)((char *)v + 0xOFF)`
 becomes `v->member` when include/actor.h has a member of exactly type T there; each unit is recompiled and kept only if its object equals
 BASEDIR's (a copy of build/src/ from a verified build). Casts whose type differs from the member are listed, not changed. `make verify` after.
+
+## Per-unit compiler pad (config/gap_pad.tsv, scripts/padscan.py; 2026-11-29)
+- scripts/gap.sh takes the pad for a unit (the source file's basename, so a saved attempt in nonmatching/ gets its unit's pad) from
+  config/gap_pad.tsv (`unit<TAB>pad<TAB>reason`), else 930; a GAP_ENV_PAD set by the caller still wins (scans). Objects depend on the file.
+- Rules: an entry only for a unit that fails at 930 and matches at the pad; the reason records the evidence (scan window); a merged file
+  has one pad (its unit); agents never edit the file (batch.sh's doc guards revert it; test-batch doccommit checks that).
+- `python3 -I scripts/padscan.py [--jobs N] [--step S] [UNIT ...]` compiles the saved attempts of parked/deferred rows at pads
+  0..2400 (step 100, plus 930) and counts differing words (relocations masked); MATCH-AT-PAD rows are candidates: start the unit from the
+  attempt, add the pad (mid-window), fn.py check, make verify. build/padscan.tsv has every pad's count.
+- First entry: fun_0032cc50 at 400 (window 0..680), matched 2026-11-29.

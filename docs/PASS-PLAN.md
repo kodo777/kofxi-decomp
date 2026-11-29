@@ -367,3 +367,11 @@ Confirmed: scrollX/scrollY (0x9BDB20/22), g_stageW/g_stageH (0x92F100/102; 0x92F
 = 0xFFFFFFFF gave a white top-left triangle at the next scene change).
 Refuted: 0x9BDB4A as `shakeOffset` (now `unk_4A`).
 Still open (user, later): 0x155A10 task pool breakpoint; 0x9BDB18 vs 0x9BDB22 during a shake (does the struct start at 0x9BDB18?).
+
+## Re-test list (run after every header, struct or naming pass; CPU)
+1. `make verify` (and test-batch if batch.sh/fn.py changed).
+2. `python3 -I scripts/check_nonmatching.py`: every saved attempt compiles; fix clashes with `REF=<before> python3 -I scripts/nmfix.py UNIT`.
+3. `REF=<commit before the pass> scripts/nmcmp.sh`: SAME means the attempt's stored % holds (REF compiled in a worktree: same paths).
+4. `python3 -I scripts/funcs_try.py BASEDIR`: excluded prototypes that a pass made compatible.
+5. `python3 -I scripts/padscan.py`: parked/deferred attempts that match at another compiler pad (config/gap_pad.tsv candidates).
+6. `python3 -I scripts/optsweep.py --parked`: pragma sweep of the parked attempts; phase 3 only for rows that improve.
