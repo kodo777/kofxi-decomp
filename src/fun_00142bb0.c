@@ -6,7 +6,8 @@ static inline float FUN_00142bb0_inline()
   return 0.0f;
 }
 
-int FUN_00142bb0(char *p)
+/* desc: Sets the initial velocity and heading angle toward the target point, limited by the speed and axis mode. */
+int bullet_initHoming(char *p)
 {
   int t = (*((int *) (p + 0x68))) * 2;
   float a = ((short) (t >> 16)) + (((float) (t & 0xffff)) / 65536.0f);
@@ -43,7 +44,7 @@ int FUN_00142bb0(char *p)
       *((int *) (p + 0x1c)) = 0x10000;
     }
   }
-  *((float *) (p + 0x78)) = FUN_001427d0(dx, dy);
+  *((float *) (p + 0x78)) = math_vectorAngleDeg(dx, dy);
   *((int *) (p + 0x20)) = 0;
   *((int *) (p + 0x24)) = 0;
   *((char *) (p + 0x30)) = 0;

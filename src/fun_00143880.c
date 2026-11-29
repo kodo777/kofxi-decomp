@@ -2,8 +2,9 @@
 
 extern SceneFn g_fnTable_35e030[];
 
-/* FUN_00143880 0x143880, 64 bytes */
-int FUN_00143880(int a0, int idx)
+/* bullet_callScriptFunc 0x143880, 64 bytes */
+/* desc: Calls the entry of the script function table selected by index on the object. */
+int bullet_callScriptFunc(int a0, int idx)
 {
     g_fnTable_35e030[idx](a0);
     return 1;

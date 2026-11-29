@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern short *FUN_0018a010(int obj);
-extern void FUN_00142d80(int obj, int b);
+extern void bullet_updateHoming(int obj, int b);
 
 /* FUN_001462a0 0x1462A0, 368 bytes */
 int FUN_001462a0(int unused, int obj, int b)
@@ -33,6 +33,6 @@ int FUN_001462a0(int unused, int obj, int b)
   }
   *((short *) (obj + 136)) = nx;
   *((short *) (obj + 138)) = ny;
-  FUN_00142d80(obj, b);
+  bullet_updateHoming(obj, b);
   return 0;
 }

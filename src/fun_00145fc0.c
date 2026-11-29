@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *FUN_0018a010(int);
-extern int FUN_00142bb0(char *, int);
+extern int bullet_initHoming(char *, int);
 
 /* FUN_00145fc0 0x145FC0, 368 bytes */
 #pragma push
@@ -18,7 +18,7 @@ int FUN_00145fc0(char *obj, char *o, int arg)
                 : (short)(y - *(short *)(o + 0x86) * *(float *)(o + 0x94));
     *(short *)(o + 0x88) = x;
     *(short *)(o + 0x8a) = y;
-    FUN_00142bb0(o, arg);
+    bullet_initHoming(o, arg);
     return 0;
 }
 #pragma pop

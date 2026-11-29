@@ -39,8 +39,9 @@ typedef struct {
     char f260;
 } S13b890;
 
-/* FUN_0013b890 0x13B890, 128 bytes */
-void FUN_0013b890(S13b890 *p)
+/* com_resetState 0x13B890, 128 bytes */
+/* desc: Clears the whole computer-player control block, called on setup and when the character changes. */
+void com_resetState(S13b890 *p)
 {
     p->f208 = 0;
     p->f20c = 0;

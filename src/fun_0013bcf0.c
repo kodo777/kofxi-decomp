@@ -6,8 +6,9 @@ extern void FUN_0013c870(int *a);
 extern void FUN_0013cfa0(int *a);
 extern int g_415c70;
 
-/* FUN_0013bcf0 0x13BCF0, 400 bytes */
-int FUN_0013bcf0(int *a)
+/* com_updateSpecialStates 0x13BCF0, 400 bytes */
+/* desc: Handles special partner states that override the normal script and returns 1 when the frame is consumed. */
+int com_updateSpecialStates(int *a)
 {
     int *p = FUN_0018a010(a[55]);
     if (p == 0) {

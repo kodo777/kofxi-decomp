@@ -2,8 +2,9 @@
 #include "camera.h"
 
 
-/* FUN_00143490 0x143490, 112 bytes */
-int FUN_00143490(short *p, int flag, unsigned short n)
+/* bullet_isPastTopEdge 0x143490, 112 bytes */
+/* desc: Returns 1 when an object with positive y velocity is past the top margin of the stage or camera. */
+int bullet_isPastTopEdge(short *p, int flag, unsigned short n)
 {
     if (*(int *)((char *)p + 0x1c) > 0) {
         if (flag != 0) {

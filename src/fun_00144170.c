@@ -18,8 +18,9 @@ typedef struct {
 } FB;
 extern FA *FUN_0018a010(int);
 
-/* FUN_00144170 0x144170, 400 bytes */
-int FUN_00144170(unsigned short *arg0, FB *arg1)
+/* bullet_cmdMoveToActor 0x144170, 400 bytes */
+/* desc: Script command that places the object at a facing-relative offset from its actor and zeroes its velocity. */
+int bullet_cmdMoveToActor(unsigned short *arg0, FB *arg1)
 {
     short s1; short s0; FA *a;
     s1 = arg0[0] * arg1->sx;

@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_001433c0 0x1433C0, 208 bytes */
-int FUN_001433c0(short *p, int a, unsigned short n)
+/* bullet_isPastFrontEdge 0x1433C0, 208 bytes */
+/* desc: Returns 1 when the object has reached the stage or camera margin ahead of its facing direction. */
+int bullet_isPastFrontEdge(short *p, int a, unsigned short n)
 {
     if (((unsigned char *)p)[0x8c] & 2) {
         if (a) {

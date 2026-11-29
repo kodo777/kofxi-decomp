@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int FUN_0018a040(int i);
-extern void FUN_0013b910(int o);
+extern void com_update(int o);
 
 /* FUN_00184cc0 0x184CC0, 224 bytes */
 void FUN_00184cc0(char *a0)
@@ -23,7 +23,7 @@ void FUN_00184cc0(char *a0)
     case 12:
     case 13:
         if ((*(int *)(o + 0x49c) & 0x8000100) == 0) {
-            FUN_0013b910((int)o);
+            com_update((int)o);
         }
         FUN_001726f0(FUN_00171ab0(*(int *)(o + 220)));
         break;

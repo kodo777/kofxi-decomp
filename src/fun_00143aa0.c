@@ -5,8 +5,9 @@ extern void FUN_00142520(unsigned short a, unsigned short b, unsigned short c, s
 typedef struct { unsigned short v[6]; } P;
 typedef struct { char pad[0x90]; float x, y; } Q;
 
-/* FUN_00143aa0 0x143AA0, 224 bytes */
-int FUN_00143aa0(P *a, Q *b)
+/* bullet_cmdCreateBullet 0x143AA0, 224 bytes */
+/* desc: Script command that creates a bullet at a scaled offset when the object's flag 2 is set. */
+int bullet_cmdCreateBullet(P *a, Q *b)
 {
     if (*((unsigned char *)b + 0x438) & 2) {
         FUN_00142520(a->v[0], a->v[1], a->v[2],

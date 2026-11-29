@@ -15,30 +15,31 @@ typedef struct Obj13b910 {
 } Obj13b910;
 
 int FUN_0018a010(int);
-void FUN_0013b890(Obj13b910 *);
+void com_resetState(Obj13b910 *);
 int FUN_00336fe0(Obj13b910 *);
 int FUN_003543f0(Obj13b910 *);
 unsigned char FUN_0013d540(Obj13b910 *);
 int cam_outcode(Obj13b910 *);
-int FUN_0013bcf0(Obj13b910 *);
-int FUN_0013be80(Obj13b910 *);
-int FUN_0013f680(void);
-void FUN_0013cb60(Obj13b910 *);
-void FUN_0013bc90(Obj13b910 *);
-void FUN_0013e9a0(Obj13b910 *);
-void FUN_0013cc90(int, Obj13b910 *);
-int FUN_0013cd10(int, Obj13b910 *);
-void FUN_0013cee0(Obj13b910 *);
+int com_updateSpecialStates(Obj13b910 *);
+int com_checkReactions(Obj13b910 *);
+int com_getThinkDelay(void);
+void com_selectScript(Obj13b910 *);
+void com_resetScriptState(Obj13b910 *);
+void com_updateSituationFlags(Obj13b910 *);
+void com_startScriptOp(int, Obj13b910 *);
+int com_checkScriptOpDone(int, Obj13b910 *);
+void com_applyInput(Obj13b910 *);
 
-/* FUN_0013b910 0x13B910, 896 bytes */
-int FUN_0013b910(Obj13b910 *o)
+/* com_update 0x13B910, 896 bytes */
+/* desc: Per-frame computer-player control: handles reactions, picks and steps a byte script, then applies the virtual input. */
+int com_update(Obj13b910 *o)
 {
     int a, s;
     if (o == 0) return 0;
     if (!FUN_0018a010(o->fDC)) return 0;
     if (o->f498 & 0x40) {
         if (o->f25E != o->fF7) {
-            FUN_0013b890(o);
+            com_resetState(o);
             o->f25E = o->fF7;
         }
     }
@@ -60,13 +61,13 @@ int FUN_0013b910(Obj13b910 *o)
     if (o->f48C & 0x2000) {
         if (cam_outcode(o)) o->f208 = 0;
     }
-    if (FUN_0013bcf0(o)) {
+    if (com_updateSpecialStates(o)) {
         o->f248 = 0;
         o->f24A = 0;
         return 0;
     }
     if (!(o->f238 & 0x40)) {
-        if (FUN_0013be80(o)) {
+        if (com_checkReactions(o)) {
             o->f248 = 0;
             o->f24A = 0;
             return 0;
@@ -78,7 +79,7 @@ int FUN_0013b910(Obj13b910 *o)
     if (a) {
         switch (o->f211) {
         case 0: {
-            int v = FUN_0013f680();
+            int v = com_getThinkDelay();
             if (v < 0) v = 0;
             o->f210 = v;
             o->f211 = 1;
@@ -91,14 +92,14 @@ int FUN_0013b910(Obj13b910 *o)
             o->f211 = 2;
         case 2:
             if (!(o->f490 & 2) || (o->f48C & 0x2000) || (o->f494 & 1) || (o->f494 & 0x200)) {
-                FUN_0013cb60(o);
-                FUN_0013bc90(o);
+                com_selectScript(o);
+                com_resetScriptState(o);
                 break;
             }
             return 0;
         }
     }
-    FUN_0013e9a0(o);
+    com_updateSituationFlags(o);
     a = 0;
     do {
         s = 0;
@@ -107,8 +108,8 @@ int FUN_0013b910(Obj13b910 *o)
             int r;
             if (o->f208 == 0) o->f21C = 0xff;
             else o->f21C = *o->f208;
-            FUN_0013cc90(o->f21C, o);
-            r = FUN_0013cd10(o->f21C, o);
+            com_startScriptOp(o->f21C, o);
+            r = com_checkScriptOpDone(o->f21C, o);
             if (r) {
                 if (o->f208) {
                     o->f208++;
@@ -121,6 +122,6 @@ int FUN_0013b910(Obj13b910 *o)
             }
         }
     } while (s);
-    FUN_0013cee0(o);
+    com_applyInput(o);
     return 0;
 }

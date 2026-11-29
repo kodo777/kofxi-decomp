@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001422c0(unsigned short a, unsigned short b, unsigned short c, short d, short e, void *p);
+extern void fx_createActorEffectTask(unsigned short a, unsigned short b, unsigned short c, short d, short e, void *p);
 
 /* FUN_00147760 0x147760, 400 bytes */
 int FUN_00147760(unsigned short *a, unsigned char *obj)
@@ -24,7 +24,7 @@ int FUN_00147760(unsigned short *a, unsigned char *obj)
         dx = (int)(2.0f * (w * rand_unitFloat())) - (unsigned short)w;
         h = g_415cce;
         dy = (int)(2.0f * (h * rand_unitFloat())) - (unsigned short)h;
-        FUN_001422c0(x[i], y[i], z[i], g_415cc8 + dx, g_415cca + dy, obj);
+        fx_createActorEffectTask(x[i], y[i], z[i], g_415cc8 + dx, g_415cca + dy, obj);
     }
     return 6;
 }

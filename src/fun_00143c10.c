@@ -7,7 +7,8 @@ int FUN_00143c10(unsigned char *a, int *b)
     return 1;
 }
 
-int FUN_00143c40(unsigned short *a, int *b)
+/* desc: Script command that arms conditional branch bit 0x10, tested against the owner's flags, with its target value. */
+int bullet_cmdSetOwnerBranch10(unsigned short *a, int *b)
 {
     b[260] |= 0x10;
     *(short *)((char *)b + 1052) = *a;

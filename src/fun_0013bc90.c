@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-void FUN_0013bc90(char *p) {
+/* desc: Resets the script timers, flags and input fields after a new computer-player script is selected. */
+void com_resetScriptState(char *p) {
     *(short *)(p + 0x244) = *(short *)(p + 0x242);
     *(short *)(p + 0x242) = 0;
     *(char *)(p + 0x211) = 0;

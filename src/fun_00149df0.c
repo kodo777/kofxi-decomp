@@ -3,10 +3,10 @@ extern int FUN_00143500(char *, unsigned short *);
 
 extern char *FUN_00142270(char *);
 extern int FUN_00143740(char *, unsigned short *);
-extern int FUN_00143490(char *, int, unsigned short);
-extern int FUN_00143280(char *, int, unsigned short);
-extern int FUN_001432f0(char *, int, unsigned short);
-extern int FUN_001433c0(char *, int, unsigned short);
+extern int bullet_isPastTopEdge(char *, int, unsigned short);
+extern int bullet_isPastBottomEdge(char *, int, unsigned short);
+extern int bullet_isPastBackEdge(char *, int, unsigned short);
+extern int bullet_isPastFrontEdge(char *, int, unsigned short);
 extern char *FUN_0018a010(int);
 
 #define W(o, off) (*(int *)((o) + (off)))
@@ -133,39 +133,39 @@ short FUN_00149df0(char *o)
 
     if (H(o, 0x46c) & 1) {
         n = H(o, 0x43c);
-        if (FUN_00143490(o, H(o, 0x43e), H(o, 0x440))) { SETH(o, n, 0x100) }
+        if (bullet_isPastTopEdge(o, H(o, 0x43e), H(o, 0x440))) { SETH(o, n, 0x100) }
     }
     if (H(o, 0x46c) & 2) {
         n = H(o, 0x442);
-        if (FUN_00143280(o, H(o, 0x444), H(o, 0x446))) { SETH(o, n, 0x200) }
+        if (bullet_isPastBottomEdge(o, H(o, 0x444), H(o, 0x446))) { SETH(o, n, 0x200) }
     }
     if (H(o, 0x46c) & 4) {
         n = H(o, 0x448);
-        if (FUN_001432f0(o, H(o, 0x44a), H(o, 0x44c))) { SETH(o, n, 0x400) }
+        if (bullet_isPastBackEdge(o, H(o, 0x44a), H(o, 0x44c))) { SETH(o, n, 0x400) }
     }
     if (H(o, 0x46c) & 8) {
         n = H(o, 0x44e);
-        if (FUN_001433c0(o, H(o, 0x450), H(o, 0x452))) { SETH(o, n, 0x800) }
+        if (bullet_isPastFrontEdge(o, H(o, 0x450), H(o, 0x452))) { SETH(o, n, 0x800) }
     }
     if (H(o, 0x46c) & 0x10) {
         n = H(o, 0x454);
         x = H(o, 0x456); y = H(o, 0x458);
-        if (FUN_00143490(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x1000) }
+        if (bullet_isPastTopEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x1000) }
     }
     if (H(o, 0x46c) & 0x20) {
         n = H(o, 0x45a);
         x = H(o, 0x45c); y = H(o, 0x45e);
-        if (FUN_00143280(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x2000) }
+        if (bullet_isPastBottomEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x2000) }
     }
     if (H(o, 0x46c) & 0x40) {
         n = H(o, 0x460);
         x = H(o, 0x462); y = H(o, 0x464);
-        if (FUN_001432f0(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x4000) }
+        if (bullet_isPastBackEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x4000) }
     }
     if (H(o, 0x46c) & 0x80) {
         n = H(o, 0x466);
         x = H(o, 0x468); y = H(o, 0x46a);
-        if (FUN_001433c0(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x8000) }
+        if (bullet_isPastFrontEdge(FUN_0018a010(W(o, 0xdc)), x, y)) { SETH(o, n, 0x8000) }
     }
     return -1;
 }

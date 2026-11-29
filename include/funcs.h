@@ -101,26 +101,26 @@ int FUN_00141830(int, int, char *);                                             
 void FUN_001419a0(char *);                                                                 /* 0x1419A0 */
 void FUN_00141c70(Actor *);                                                                 /* 0x141C70 */
 unsigned short stage_outcodeFar(short *);                                                  /* 0x1420D0 */
-float FUN_001427d0(float, float);                                                          /* 0x1427D0 */
-float FUN_001429e0(float);                                                                 /* 0x1429E0 */
-int FUN_00142a70(float);                                                                   /* 0x142A70 */
+float math_vectorAngleDeg(float, float);                                                          /* 0x1427D0 */
+float math_referenceAngleDeg(float);                                                                 /* 0x1429E0 */
+int math_angleQuadrant(float);                                                                   /* 0x142A70 */
 float math_wrapDegrees(float);                                                             /* 0x142AF0 */
 int FUN_00143970(unsigned short *, char *);                                                /* 0x143970 */
 int FUN_00143980(unsigned short *, char *);                                                /* 0x143980 */
-int FUN_001439c0(unsigned short *, char *);                                                /* 0x1439C0 */
-int FUN_00143b80(unsigned short *, char *);                                                /* 0x143B80 */
-int FUN_00143ba0(unsigned short *, char *);                                                /* 0x143BA0 */
-int FUN_00143bc0(unsigned short *, char *);                                                /* 0x143BC0 */
-int FUN_00143be0(unsigned short *, char *);                                                /* 0x143BE0 */
+int bullet_cmdCreateEffect(unsigned short *, char *);                                                /* 0x1439C0 */
+int bullet_cmdSetBranch01(unsigned short *, char *);                                                /* 0x143B80 */
+int bullet_cmdSetBranch02(unsigned short *, char *);                                                /* 0x143BA0 */
+int bullet_cmdSetBranch04(unsigned short *, char *);                                                /* 0x143BC0 */
+int bullet_cmdSetBranch08(unsigned short *, char *);                                                /* 0x143BE0 */
 int FUN_00143c00(void);                                                                    /* 0x143C00 */
 int FUN_00143c10(unsigned char *, int *);                                                  /* 0x143C10 */
-int FUN_00143c40(unsigned short *, int *);                                                 /* 0x143C40 */
+int bullet_cmdSetOwnerBranch10(unsigned short *, int *);                                                 /* 0x143C40 */
 int FUN_00143de0(unsigned short *, char *);                                                /* 0x143DE0 */
 int FUN_00143fd0(void *, short *);                                                         /* 0x143FD0 */
 int FUN_00144300(void *, unsigned char *);                                                 /* 0x144300 */
 int FUN_00144330(unsigned short *, char *);                                                /* 0x144330 */
-int FUN_00144350(unsigned short *, unsigned char *);                                       /* 0x144350 */
-int FUN_00144390(unsigned short *, int);                                                   /* 0x144390 */
+int bullet_cmdCallFuncIfFlag2(unsigned short *, unsigned char *);                                       /* 0x144350 */
+int bullet_cmdCallFunc(unsigned short *, int);                                                   /* 0x144390 */
 int FUN_001443c0(unsigned short *, unsigned char *);                                       /* 0x1443C0 */
 int FUN_00144420(void *, char *);                                                          /* 0x144420 */
 int FUN_00144440(void *, char *);                                                          /* 0x144440 */

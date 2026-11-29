@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_0013e750(int a, int i);
-extern void FUN_0013cc90(int a, char *o);
-extern int FUN_0013cd10(int a, char *o);
+extern void com_startScriptOp(int a, char *o);
+extern int com_checkScriptOpDone(int a, char *o);
 
 /* FUN_00140f50 0x140F50, 384 bytes */
 void FUN_00140f50(int unused, char *o, int flag)
@@ -53,8 +53,8 @@ void FUN_00140f50(int unused, char *o, int flag)
             ok = 0;
         }
         if (ok) {
-            FUN_0013cc90(c, o);
-            if (FUN_0013cd10(c, o)) {
+            com_startScriptOp(c, o);
+            if (com_checkScriptOpDone(c, o)) {
                 *(int *)(o + 0x214) = 1;
             }
         }

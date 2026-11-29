@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern float FUN_0011a828(float x);
 
-/* FUN_001427d0 0x1427D0, 528 bytes */
-float FUN_001427d0(float x, float y)
+/* math_vectorAngleDeg 0x1427D0, 528 bytes */
+/* desc: Returns the angle of the vector (x, y) in degrees from 0 to 360. */
+float math_vectorAngleDeg(float x, float y)
 {
     int q = 0;
     if (x < 0.0f && !(y < 0.0f)) {

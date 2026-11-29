@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00142a70 0x142A70, 128 bytes */
-int FUN_00142a70(float a)
+/* math_angleQuadrant 0x142A70, 128 bytes */
+/* desc: Returns the quadrant index 0-3 of an angle in degrees. */
+int math_angleQuadrant(float a)
 {
     int r = 0;
     if (a <= 90.0f) {

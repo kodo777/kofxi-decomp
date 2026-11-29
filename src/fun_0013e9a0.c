@@ -2,8 +2,9 @@
 
 extern char *FUN_0018a010(int p);
 
-/* FUN_0013e9a0 0x13E9A0, 432 bytes */
-void FUN_0013e9a0(char *o)
+/* com_updateSituationFlags 0x13E9A0, 432 bytes */
+/* desc: Collects situation bits for the computer player from its own and its partner object's state flags. */
+void com_updateSituationFlags(char *o)
 {
     char *t = FUN_0018a010(*(int *)(o + 0xdc));
     if (t != 0) {

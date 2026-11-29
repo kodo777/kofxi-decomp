@@ -9,7 +9,7 @@ typedef struct {
 } Pos145e50;
 
 extern Pos145e50 *FUN_00142270(char *obj);
-extern void FUN_00142bb0(char *a, int b);
+extern void bullet_initHoming(char *a, int b);
 
 /* FUN_00145e50 0x145E50, 368 bytes */
 #pragma push
@@ -30,7 +30,7 @@ int FUN_00145e50(int unused, char *obj, int arg)
         y = (short)(y - *(short *)(obj + 134) * *(float *)(obj + 148));
     *(short *)(obj + 136) = x;
     *(short *)(obj + 138) = y;
-    FUN_00142bb0(obj, arg);
+    bullet_initHoming(obj, arg);
     return 0;
 }
 #pragma pop

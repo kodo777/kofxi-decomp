@@ -13,8 +13,9 @@ extern Obj *fx_createEffectTask(int, int, void *, int, int, void *);
 extern void bullet_startPendingAnim(Obj *);
 extern void FUN_00141cf0();
 
-/* FUN_001422c0 0x1422C0, 608 bytes */
-int FUN_001422c0(short a0, int a1, unsigned short a2, int a3, int t0, char *t1)
+/* fx_createActorEffectTask 0x1422C0, 608 bytes */
+/* desc: Creates an effect task for an actor or extra object, sets its position values and starts the requested animation. */
+int fx_createActorEffectTask(short a0, int a1, unsigned short a2, int a3, int t0, char *t1)
 {
     int v;
     Obj *o;

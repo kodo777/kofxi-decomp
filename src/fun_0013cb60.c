@@ -7,8 +7,9 @@ extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned 
 
 #define G(n) (a1 = *(unsigned short *)(o + 0xea), a2 = *(unsigned char *)(o + 0xf7), FUN_0018dc80(*(int *)(o + 0xdc), a1, a2, n))
 
-/* FUN_0013cb60 0x13CB60, 304 bytes */
-void FUN_0013cb60(char *o)
+/* com_selectScript 0x13CB60, 304 bytes */
+/* desc: Chooses a new behaviour script through the data tables and stores its pointer, or null if none applies. */
+void com_selectScript(char *o)
 {
     unsigned short a1;
     unsigned char a2;

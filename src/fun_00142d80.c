@@ -3,20 +3,21 @@ extern float FUN_0019f060(int);
 extern float sqrtf(float);
 extern float FUN_0019f0c0(int);
 
-/* FUN_00142d80 0x142D80, 1280 bytes */
+/* bullet_updateHoming 0x142D80, 1280 bytes */
 static inline float FUN_00142d80_inline()
 {
   return 0.0f;
 }
 
-int FUN_00142d80(char *p)
+/* desc: Steers the velocity toward the target point each frame, limiting how far the heading angle can turn. */
+int bullet_updateHoming(char *p)
 {
   int t = (*((int *) (p + 0x68))) * 2;
   float *new_var;
   float a = ((short) (t >> 16)) + (((float) (t & 0xffff)) / 65536.0f);
   float dx = (*((short *) (p + 0x88))) - (*((short *) (p + 0)));
   float dy = (*((short *) (p + 0x8a))) - (*((short *) (p + 2)));
-  float lim = FUN_001427d0(dx, dy);
+  float lim = math_vectorAngleDeg(dx, dy);
   float w;
   if (lim <= math_wrapDegrees((*((float *) (p + 0x78))) + (*((float *) (p + 0x80)))))
   {
@@ -39,12 +40,12 @@ int FUN_00142d80(char *p)
         *((int *) (p + 0x18)) = 0;
         *((int *) (p + 0x1c)) = 0x10000;
       }
-      *((float *) (p + 0x78)) = FUN_001427d0(dx, dy);
+      *((float *) (p + 0x78)) = math_vectorAngleDeg(dx, dy);
     }
     else
     {
-      float c = FUN_001429e0(w);
-      int q = FUN_00142a70(w);
+      float c = math_referenceAngleDeg(w);
+      int q = math_angleQuadrant(w);
       int i = (int) c;
       unsigned f;
       dx = a * FUN_0019f060(i);
@@ -97,12 +98,12 @@ int FUN_00142d80(char *p)
         *((int *) (p + 0x18)) = 0;
         *((int *) (p + 0x1c)) = 0x10000;
       }
-      *((float *) (p + 0x78)) = FUN_001427d0(dx, dy);
+      *((float *) (p + 0x78)) = math_vectorAngleDeg(dx, dy);
     }
     else
     {
-      float c = FUN_001429e0(w);
-      int q = FUN_00142a70(w);
+      float c = math_referenceAngleDeg(w);
+      int q = math_angleQuadrant(w);
       int i = (int) c;
       unsigned f;
       float x = a * FUN_0019f060(i);

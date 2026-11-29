@@ -26,7 +26,9 @@ extern void FUN_0013d420(void *obj);
 extern int FUN_0013c5a0(void *obj);
 
 /* fun_0013be80 0x13BE80, 864 bytes */
-int FUN_0013be80(TA *a)
+/* desc: Checks opposing objects and partner state for things the computer player should react to, returning 1 when a reaction
+ * takes over. */
+int com_checkReactions(TA *a)
 {
     int side;
     TA *t;
