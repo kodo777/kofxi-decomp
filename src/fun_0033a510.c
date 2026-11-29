@@ -5,7 +5,7 @@
 void FUN_0033a510(void)
 {
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     side_deactivateAll();
     side_resetAll();
     g_9bdab9 = 1;

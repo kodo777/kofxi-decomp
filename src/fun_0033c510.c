@@ -35,7 +35,7 @@ void FUN_0033c510(void)
         FUN_0033b4e0();
         FUN_00301ae0(0, 7);
         FUN_003302f0();
-        FUN_00330330();
+        pause_createOverlayTask();
         FUN_0033ba10();
         task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
         G_CUR = 0;

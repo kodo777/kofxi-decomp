@@ -2,8 +2,9 @@
 
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
-/* FUN_0032fd40 0x32FD40, 128 bytes */
-int FUN_0032fd40(void)
+/* menu_stepFadeIn 0x32FD40, 128 bytes */
+/* desc: Lowers the fade level by 8, draws the fade quad and returns 1 when it reaches zero. */
+int menu_stepFadeIn(void)
 {
     g_1dde7e8 -= 8;
     if (g_1dde7e8 <= 0) {

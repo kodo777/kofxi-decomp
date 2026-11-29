@@ -118,7 +118,7 @@ void pause_open(void)
                 *(int *)&g_1dde8e8 = 0;
                 g_1dde8f0 = 0;
                 g_1dde818 = 0;
-                FUN_00330330();
+                pause_createOverlayTask();
             clear:
                 g_9bea22 &= 0xFFF7;
                 g_9bea2e &= 0xFFF7;

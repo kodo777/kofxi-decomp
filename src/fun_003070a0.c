@@ -8,7 +8,7 @@ extern void pause_setPage(void *a);
 void pause_openCommandListDirect(void)
 {
     int a;
-    FUN_00330330();
+    pause_createOverlayTask();
     if (g_gameMode == 0xE) {
         a = 0;
     } else {

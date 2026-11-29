@@ -3,8 +3,9 @@
 extern short *FUN_0018a040(int i);
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
-/* FUN_0032c610 0x32C610, 224 bytes */
-int FUN_0032c610(unsigned short *a, char *b)
+/* obj_scriptOpJumpIfPlayerCrossedX 0x32C610, 224 bytes */
+/* desc: Script op that jumps if any of four player objects has the given coordinate between its two stored positions. */
+int obj_scriptOpJumpIfPlayerCrossedX(unsigned short *a, char *b)
 {
   unsigned short v;
   int cnt;

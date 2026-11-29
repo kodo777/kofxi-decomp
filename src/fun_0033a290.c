@@ -8,7 +8,7 @@ void FUN_0033a290(void)
     FUN_0033ba10();
     task_initPool();
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     slots_releaseAll();
     slots_resetGlobals();
     side_resetAll();

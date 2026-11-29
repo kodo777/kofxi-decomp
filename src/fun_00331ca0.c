@@ -1,6 +1,6 @@
 #include "symbols.h"
-extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
@@ -17,7 +17,7 @@ void FUN_00331ca0(void)
 
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = g_1dde800;
         g_1dde818++;
         break;
@@ -25,27 +25,27 @@ void FUN_00331ca0(void)
         if (!(g_1dde7d0 & 1) && g_1dde7c8 < 11) {
             switch (g_1dde7c8) {
             case 0:
-                FUN_0032ff70(FUN_003321e0, 1, 0, 640, 48, 352);
+                menu_createItemTask(FUN_003321e0, 1, 0, 640, 48, 352);
                 g_1dde7c8++;
                 break;
             case 1: case 2: case 3: case 4: case 5: case 6:
-                FUN_0032ff70(FUN_003321e0, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 80, 352);
+                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 80, 352);
                 g_1dde7c8++;
                 break;
             case 7:
-                FUN_0032ff70(FUN_003321e0, 0, g_1dde7c8, -512, 288, 352);
+                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 288, 352);
                 g_1dde7c8++;
                 break;
             case 8:
-                FUN_0032ff70(FUN_003321e0, 0, g_1dde7c8, -512, 336, 352);
+                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 336, 352);
                 g_1dde7c8++;
                 break;
             case 9:
-                FUN_00330010(FUN_003321e0, 0, g_1dde7c8, -512, 400, 192);
+                menu_createLastItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 400, 192);
                 g_1dde7c8++;
                 break;
             case 10:
-                FUN_0032ff70(FUN_003321e0, 1, 10, 640, 400, 480);
+                menu_createItemTask(FUN_003321e0, 1, 10, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }

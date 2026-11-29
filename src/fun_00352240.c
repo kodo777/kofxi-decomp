@@ -8,15 +8,15 @@ extern unsigned char g_1dfbf18;
 extern signed char g_3d9810[][2];
 extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
-extern void FUN_0032ff70(void (*fn)(void), int a, signed char b, int c, int d, int e);
-extern void FUN_00330010(void (*fn)(void), int a, signed char b, int c, int d, int e);
+extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_00331460(unsigned char p);
+extern void scene_MainMenuStartMode(unsigned char p);
 extern void stage_playCameraAnimOnce(void);
-extern void FUN_003303d0(void);
+extern void scene_MainMenu(void);
 
 /* FUN_00352240 0x352240, 2288 bytes */
 void s_352240(void)
@@ -27,7 +27,7 @@ void s_352240(void)
 
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = g_challenge.b00;
         g_1dde800 = g_1dde808 % 10;
         g_1dde7f8 = g_1dde808 / 10;
@@ -39,22 +39,22 @@ void s_352240(void)
             switch (g_1dde7c8) {
             case 0:
             case 2:
-                FUN_0032ff70(FUN_00352b30, 0, g_1dde7c8, -640, g_1dde7c8 * 64 + 128, 80);
+                menu_createItemTask(FUN_00352b30, 0, g_1dde7c8, -640, g_1dde7c8 * 64 + 128, 80);
                 g_1dde7c8++;
                 break;
             case 1:
-                FUN_0032ff70(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
+                menu_createItemTask(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
                 g_1dde7c8++;
                 break;
             case 3:
-                FUN_00330010(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
+                menu_createLastItemTask(FUN_00352b30, 1, g_1dde7c8, 640, g_1dde7c8 * 64 + 128, 96);
                 g_1dde7c8++;
                 break;
             case 4:
-                FUN_0032ff70(FUN_00352b30, 0, 4, -288, 400, 96);
+                menu_createItemTask(FUN_00352b30, 0, 4, -288, 400, 96);
                 g_1dde7c8++;
             case 5:
-                FUN_0032ff70(FUN_00352b30, 1, 5, 640, 400, 480);
+                menu_createItemTask(FUN_00352b30, 1, 5, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -94,7 +94,7 @@ void s_352240(void)
         if (s0 & 0x2000) {
             FUN_0014e3f0(294, 0);
             g_9e9720 = (FUN_001a3420(0, 0, 0x2000) != 0) ^ 1;
-            task_create(FUN_0032fe70, s_405580, 0, 0, 0);
+            task_create(menu_closeBarsTask, s_405580, 0, 0, 0);
             g_1dde7e0 = 0;
             g_1dde810 = 0;
             g_1dde818 = 4;
@@ -163,7 +163,7 @@ void s_352240(void)
             g_1d4d918 = 0;
             g_1dfbf20 = g_3d9870[g_challenge.b00];
             g_1dfbf20();
-            FUN_00331460(g_9e9720);
+            scene_MainMenuStartMode(g_9e9720);
             FUN_00352210();
             g_1dde818 = 10;
         }
@@ -179,14 +179,14 @@ void s_352240(void)
     case 9:
         g_1dde7d0++;
         if (g_1dde7d0 > 30) {
-            scene_setCurrent((int)FUN_003303d0);
+            scene_setCurrent((int)scene_MainMenu);
             g_1dde820 = 0;
             g_1dde818 = 9;
             g_1dde800 = 4;
             g_1dde7f8 = 0;
             g_gameMode = 0;
             stage_playCameraAnimOnce();
-            scene_setCurrent((unsigned int)FUN_003303d0);
+            scene_setCurrent((unsigned int)scene_MainMenu);
         }
         break;
     }

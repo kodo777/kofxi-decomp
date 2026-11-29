@@ -5,7 +5,7 @@ typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char type; char pad; short x; short y; } SEnt;
 typedef struct { char pad[16]; SEnt *e; } Obj;
 
-extern void FUN_00330220(Obj *);
+extern void menu_updateItemExit(Obj *);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302cb0(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
@@ -21,7 +21,7 @@ void FUN_003321e0(Obj *o)
 {
     V12 *b = g_3d1b10;
     int x, y, i;
-    FUN_00330220(o);
+    menu_updateItemExit(o);
     x = o->e->x;
     y = o->e->y;
     switch (o->e->type) {

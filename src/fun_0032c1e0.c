@@ -2,8 +2,9 @@
 extern float FUN_0019f230(void);
 extern void *FUN_001559f0(int);
 
-/* FUN_0032c1e0 0x32C1E0, 256 bytes */
-int FUN_0032c1e0(unsigned short *a, int b, int c)
+/* obj_scriptOpAddParentVarRandom 0x32C1E0, 256 bytes */
+/* desc: Script op that adds a random amount scaled by the argument to a parent script variable. */
+int obj_scriptOpAddParentVarRandom(unsigned short *a, int b, int c)
 {
     unsigned int i = a[0];
     unsigned int n = a[1];

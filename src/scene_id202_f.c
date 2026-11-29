@@ -3,7 +3,7 @@
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void pool_resetSlots9eb900(void);
-extern void FUN_0032c7d0(void);
+extern void file_resetSceneResources(void);
 extern void FUN_002ff690(void);
 extern void FUN_003540b0(void);
 extern unsigned short g_9e9718;
@@ -15,7 +15,7 @@ void scene_MainMenu_F(void)
     slots_releaseAll();
     sys_resetGameGlobals();
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     side_deactivateAll();
     side_resetAll();
     side_clearStats();
@@ -24,7 +24,7 @@ void scene_MainMenu_F(void)
     g_9bda58[1] = 0;
     sys_resetGameGlobals();
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     side_clearEntryState(0);
     side_clearEntryState(1);
     setSceneId(0x202);

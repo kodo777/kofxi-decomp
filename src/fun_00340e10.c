@@ -22,7 +22,7 @@ void FUN_00340e10(void)
         FUN_003417f0(g_1ddea68 + g_1ddea64 * g_3d3ee8[g_1ddea78]);
         g_1dde7e8 = 255;
         g_1dde818++;
-        FUN_0032fd40();
+        menu_stepFadeIn();
     } else {
         FUN_00341cc0();
         if (g_1ddea74 != 0) {
@@ -31,7 +31,7 @@ void FUN_00340e10(void)
             FUN_00302ae0(s_3d3c44, 192, 380);
             FUN_00302ae0(s_3d3c50, 448, 380);
         }
-        if (g_1dde818 == 2 && FUN_0032fd40()) {
+        if (g_1dde818 == 2 && menu_stepFadeIn()) {
             g_1dde818 = 3;
         }
     }

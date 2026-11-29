@@ -8,7 +8,7 @@ extern int FUN_0011c3a8();
 extern int FUN_001a4270();
 extern void FUN_001284a8();
 extern void FUN_001a58d0();
-extern void FUN_0032cba0();
+extern void file_LoadBcccFileDecodeLoop();
 
 typedef struct Obj {
     char pad0[4];
@@ -26,8 +26,9 @@ typedef struct Obj {
     char v48;
 } Obj;
 
-/* FUN_0032cc50 0x32CC50, 384 bytes */
-void FUN_0032cc50(int *a0)
+/* file_LoadBcccFileReadLoop 0x32CC50, 384 bytes */
+/* desc: State of the LoadBCCCFile task that waits for the read, allocates the output from the header size and starts decoding. */
+void file_LoadBcccFileReadLoop(int *a0)
 {
     int sp4c, sp48, sp44;
     char sp40[4];
@@ -70,7 +71,7 @@ void FUN_0032cc50(int *a0)
             o->v48 = 0;
             o->v30 = s0;
             o->v38 = 0;
-            scene_change((SceneFn)FUN_0032cba0, (int)a0);
+            scene_change((SceneFn)file_LoadBcccFileDecodeLoop, (int)a0);
         }
     }
 }

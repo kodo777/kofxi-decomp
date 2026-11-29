@@ -45,7 +45,7 @@ void FUN_00340870(int arg)
                 g_1dde818 = 9;
                 g_1dde810 = 0;
                 FUN_00155ca0(arg, 9);
-                task_create(FUN_0032fdc0, s_404f08, 0, 0, 0);
+                task_create(menu_fadeOutTask, s_404f08, 0, 0, 0);
                 return;
             }
             break;
@@ -62,7 +62,7 @@ void FUN_00340870(int arg)
                 g_1dde818 = 9;
                 g_1dde810 = 0;
                 FUN_00155ca0(arg, 9);
-                task_create(FUN_0032fdc0, s_404f08, 0, 0, 0);
+                task_create(menu_fadeOutTask, s_404f08, 0, 0, 0);
                 return;
             }
             break;

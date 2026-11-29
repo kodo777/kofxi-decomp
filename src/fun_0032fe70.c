@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
-/* FUN_0032fe70 0x32FE70, 256 bytes */
-void FUN_0032fe70(void)
+/* menu_closeBarsTask 0x32FE70, 256 bytes */
+/* desc: Task that grows bars from the top and bottom of the screen and then sets a done flag. */
+void menu_closeBarsTask(void)
 {
     if (g_1dde818 == 0) {
         FUN_00155ca0();

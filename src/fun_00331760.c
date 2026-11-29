@@ -1,11 +1,11 @@
 #include "symbols.h"
 extern int  FUN_002fd160(int a);
-extern void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
-extern void FUN_00330010(void *a, int b, signed char c, int d, int e, int f);
+extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
+extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
 extern int  FUN_00336520(int a, int b);
 extern void stage_stopCameraAnim(void);
 extern void FUN_002ff690();
-extern char FUN_003303d0[];
+extern char scene_MainMenu[];
 extern int g_3d1850[];
 extern unsigned char g_3d1e78[];
 
@@ -14,18 +14,18 @@ void FUN_00331760(void)
 {
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = g_1dde800;
         g_1dde818 = g_1dde818 + 1;
         break;
     case 1:
         if (!(g_1dde7d0 & 3)) {
             if (g_1dde7c8 < 7) {
-                FUN_0032ff70(FUN_00331ae0, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 160, 32);
+                menu_createItemTask(FUN_00331ae0, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 160, 32);
                 g_1dde7c8 = g_1dde7c8 + 1;
             }
             if (g_1dde7c8 == 7) {
-                FUN_00330010(FUN_00331ae0, 1, g_1dde7c8, 640, 400, 480);
+                menu_createLastItemTask(FUN_00331ae0, 1, g_1dde7c8, 640, 400, 480);
                 g_1dde7c8 = g_1dde7c8 + 1;
             }
         }
@@ -65,15 +65,15 @@ void FUN_00331760(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_003303d0);
+            scene_setCurrent((int)scene_MainMenu);
             g_1dde820 = 0;
             g_1dde818 = 9;
             g_1dde800 = 5;
             g_1dde7f8 = 1;
             if (FUN_002fd160(5)) {
-                scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)FUN_003303d0);
+                scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu);
             } else {
-                scene_setCurrent((unsigned int)FUN_003303d0);
+                scene_setCurrent((unsigned int)scene_MainMenu);
             }
         }
         break;

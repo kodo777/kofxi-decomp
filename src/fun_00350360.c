@@ -13,7 +13,7 @@ void FUN_00350360(int arg0)
     FUN_00154700();
     g_1dfbdc8 = 0;
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     g_9bd9c0 = 0;
     FUN_00155780(arg0);
     g_9bdae0 |= 2;

@@ -5,7 +5,7 @@ extern void FUN_00301ae0(int, int);
 extern void slots_resetGlobals(void);
 extern void FUN_0014e3f0(int, int);
 extern void file_invalidateLoadCache(void);
-extern void FUN_003303d0(void);
+extern void scene_MainMenu(void);
 
 void scene_MainMenu_C(void)
 {
@@ -18,7 +18,7 @@ void scene_MainMenu_C(void)
     g_1dde7e8 = 0;
     g_1dde7d8 = 8;
     setSceneId(0x202);
-    scene_setCurrent((int)FUN_003303d0);
+    scene_setCurrent((int)scene_MainMenu);
     slots_resetGlobals();
     FUN_0014e3f0(294, 0);
     file_invalidateLoadCache();

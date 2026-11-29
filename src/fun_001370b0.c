@@ -11,7 +11,7 @@ void scene_LeaderSelectRelease(void)
     slots_releaseAll();
     slots_resetGlobals();
     FUN_0019f300(s_35d838);
-    FUN_0032c8e0(2);
+    file_freePackSlot(2);
     g_415930 = 0;
     g_415934 = 0;
     g_415938 = 0;

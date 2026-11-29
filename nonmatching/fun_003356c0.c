@@ -14,7 +14,7 @@ typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { unsigned short a, b, c; char r[6]; int w; } E16;
 typedef struct { unsigned short a, b, c; char r[4]; unsigned short w; } E12;
 
-extern void FUN_00330220(Arg *);
+extern void menu_updateItemExit(Arg *);
 extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302c50(char *, int, int, int);
 extern void FUN_00302e00(char *, int, int, int, int);
@@ -37,7 +37,7 @@ void FUN_003356c0(Arg *arg)
     char *base;
     volatile Col *c;
 
-    FUN_00330220(arg);
+    menu_updateItemExit(arg);
     e = arg->e;
     x = e->x;
     y = e->y;

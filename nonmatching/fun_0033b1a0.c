@@ -14,7 +14,7 @@ extern int g_1dde8b0;
 extern unsigned char g_1dde888;
 extern int g_9bda48;
 extern char s_404b90[];
-extern void FUN_0032fe70(void);
+extern void menu_closeBarsTask(void);
 extern void FUN_00127120(void *, void *, int);
 extern void pause_open(int);
 
@@ -75,7 +75,7 @@ void FUN_0033b1a0(int side)
             if (g_9e9738 == 0) {
                 g_9bda48 = 0;
                 g_1dde7e8 = 0;
-                task_create(FUN_0032fe70, s_404b90, 0, 0, 0);
+                task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
                 g_1dde818 = 8;
                 g_1dde810 = 0;
                 g_9e9738 = 1;

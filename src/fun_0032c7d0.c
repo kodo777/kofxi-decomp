@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032c7d0 0x32C7D0, 192 bytes */
-void FUN_0032c7d0(void)
+/* file_resetSceneResources 0x32C7D0, 192 bytes */
+/* desc: Clears loaded resource pointers, character resources, load buffers and resource groups. */
+void file_resetSceneResources(void)
 {
     g_1dcf380 = 0;
     g_1dcf384 = 0;

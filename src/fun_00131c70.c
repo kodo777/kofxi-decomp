@@ -14,7 +14,7 @@ void scene_CharaSelectRelease(void)
     int *p;
 
     FUN_0019f300(s_35d840);
-    FUN_0032c8e0(1);
+    file_freePackSlot(1);
     p = g_4159c0;
     i = 0;
     do {

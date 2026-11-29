@@ -19,8 +19,10 @@ typedef struct Ctx {
     char f48[1];
 } Ctx;
 
-/* FUN_0032cba0 0x32CBA0, 176 bytes */
-void FUN_0032cba0(int *arg)
+/* file_LoadBcccFileDecodeLoop 0x32CBA0, 176 bytes */
+/* desc: State of the LoadBCCCFile task that processes the loaded data in 0x40000-byte steps until done, then frees the temporary
+ * buffer. */
+void file_LoadBcccFileDecodeLoop(int *arg)
 {
     Ctx *c = (Ctx *)arg[4];
     int r;

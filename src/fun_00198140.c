@@ -13,7 +13,7 @@ void file_createLoadFileToBufferTask(int a0, int *out, int a2);
 /* desc: Creates the "LoadFile" task that loads the named file into a newly allocated block. */
 void file_createLoadFileTask(int a0, int *out, int a2)
 {
-    Task *t = task_create(FUN_0032ca40, "LoadFile", 63, 60, 0);
+    Task *t = task_create(file_LoadFileTask, "LoadFile", 63, 60, 0);
     TD *d;
     if (t == 0) {
         *out = -3;
@@ -36,7 +36,7 @@ void file_createLoadFileTask(int a0, int *out, int a2)
 /* desc: Creates the "LoadFile" task in the mode that loads into the already allocated destination block. */
 void file_createLoadFileToBufferTask(int a0, int *out, int a2)
 {
-    Task *t = task_create(FUN_0032ca40, "LoadFile", 63, 60, 0);
+    Task *t = task_create(file_LoadFileTask, "LoadFile", 63, 60, 0);
     TD *d;
     if (t == 0) {
         *out = -3;

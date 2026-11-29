@@ -7,23 +7,24 @@ extern char s_404648[];
 extern void FUN_0014cb80(int id);
 extern void stage_playCameraAnimOnce();
 extern void stage_stopCameraAnim(int a, void *b);
-extern void FUN_00330010(void *a, int b, signed char c, int d, int e, int f);
-extern void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
+extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
+extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern void FUN_0014e3f0(int a, int b);
 extern void pool_resetSlots9eb900(void);
-extern void FUN_0032c7d0(void);
-extern void FUN_00331460(signed char p);
+extern void file_resetSceneResources(void);
+extern void scene_MainMenuStartMode(signed char p);
 
-void FUN_003303d0(void)
+/* desc: Main menu scene handler: builds the items, moves the cursor and starts the chosen mode or returns to title. */
+void scene_MainMenu(void)
 {
     int s0;
     int *p;
 
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
         p =(int *)((int *)task_create(FUN_00331180, s_404648, 0, 0x34, 0))[4];
@@ -39,7 +40,7 @@ void FUN_003303d0(void)
         FUN_0014cb80(15);
         break;
     case 9:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
         stage_playCameraAnimOnce(3);
@@ -49,14 +50,14 @@ void FUN_003303d0(void)
     case 1:
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 6) {
             if (g_1dde7c8 == 5)
-                FUN_00330010(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createLastItemTask(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
             else
-                FUN_0032ff70(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createItemTask(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
             g_1dde7c8 += 1;
         }
         if (!(g_1dde7d0 & 3)) {
             if (--g_1dde7c0 >= 0)
-                FUN_0032ff70(FUN_00330d40, 1, g_1dde7c0 + 6, 640, g_1dde7c0 * 32 + 288, 352);
+                menu_createItemTask(FUN_00330d40, 1, g_1dde7c0 + 6, 640, g_1dde7c0 * 32 + 288, 352);
         }
         if ((g_1dde810 & 1) && (g_1dde810 & 2))
             g_1dde818 += 1;
@@ -81,7 +82,7 @@ void FUN_003303d0(void)
             FUN_00153870();
             sys_resetGameGlobals();
             pool_resetSlots9eb900();
-            FUN_0032c7d0();
+            file_resetSceneResources();
             sys_resetToTitle();
             slots_resetGlobals();
             break;
@@ -95,7 +96,7 @@ void FUN_003303d0(void)
             FUN_003302f0();
             stage_playCameraAnimOnce();
             if (g_1dde808 != 11 && g_1dde808 != 7 && g_1dde808 != 10) {
-                task_create(FUN_0032fe70, s_404648, 0, 0, 0);
+                task_create(menu_closeBarsTask, s_404648, 0, 0, 0);
                 g_1dde7e8 = 0;
                 g_1dde818 = 4;
             } else {
@@ -106,7 +107,7 @@ void FUN_003303d0(void)
     case 4:
         if (g_1dde810 & 12) {
             g_gameMode = g_1dde808;
-            FUN_00331460(g_9e9720);
+            scene_MainMenuStartMode(g_9e9720);
             g_1dde800 = 0;
             g_1dde7f8 = 0;
             g_1dde818 = 10;
@@ -115,7 +116,7 @@ void FUN_003303d0(void)
     case 5:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_gameMode = g_1dde808;
-            FUN_00331460(g_9e9720);
+            scene_MainMenuStartMode(g_9e9720);
             g_1dde818 = 0;
         }
         break;

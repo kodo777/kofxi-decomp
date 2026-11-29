@@ -1497,23 +1497,23 @@ int obj_scriptOpToggleFlipX(void *, unsigned char *);                           
 int obj_scriptOpClearWork26c(void *, short *);                                                         /* 0x32BA20 */
 int obj_scriptOpJumpIfPos(unsigned short *, short *);                                               /* 0x32BA40 */
 int obj_scriptOpFinishStep(void *, unsigned char *);                                                 /* 0x32BB30 */
-int FUN_0032bd60(unsigned short *, char *);                                                /* 0x32BD60 */
-int FUN_0032be10(unsigned short *, unsigned char *);                                       /* 0x32BE10 */
-int FUN_0032be50(unsigned short *, char *);                                                /* 0x32BE50 */
-int FUN_0032bf10(unsigned short *, unsigned short *);                                      /* 0x32BF10 */
-int FUN_0032c010(unsigned short *, unsigned short *);                                      /* 0x32C010 */
-int FUN_0032c110(unsigned short *, int, int);                                              /* 0x32C110 */
-int FUN_0032c1e0(unsigned short *, int, int);                                              /* 0x32C1E0 */
-int FUN_0032c2e0(unsigned short *, int, int);                                              /* 0x32C2E0 */
-int FUN_0032c3e0(unsigned short *, char *);                                                /* 0x32C3E0 */
-int FUN_0032c610(unsigned short *, char *);                                                /* 0x32C610 */
+int obj_scriptOpJumpAfterRandomFrames(unsigned short *, char *);                                                /* 0x32BD60 */
+int obj_scriptOpSetFlipX(unsigned short *, unsigned char *);                                       /* 0x32BE10 */
+int obj_scriptOpSetVarRandom(unsigned short *, char *);                                                /* 0x32BE50 */
+int obj_scriptOpAddVarRandom(unsigned short *, unsigned short *);                                      /* 0x32BF10 */
+int obj_scriptOpSubVarRandom(unsigned short *, unsigned short *);                                      /* 0x32C010 */
+int obj_scriptOpSetParentVarRandom(unsigned short *, int, int);                                              /* 0x32C110 */
+int obj_scriptOpAddParentVarRandom(unsigned short *, int, int);                                              /* 0x32C1E0 */
+int obj_scriptOpSubParentVarRandom(unsigned short *, int, int);                                              /* 0x32C2E0 */
+int obj_scriptOpStartDirectorCtrl(unsigned short *, char *);                                                /* 0x32C3E0 */
+int obj_scriptOpJumpIfPlayerCrossedX(unsigned short *, char *);                                                /* 0x32C610 */
 int FUN_0032c6f0(unsigned short *, char *);                                                /* 0x32C6F0 */
-int FUN_0032c740(unsigned short *, char *);                                                /* 0x32C740 */
-void FUN_0032c790(void);                                                                   /* 0x32C790 */
-void FUN_0032c8e0(int);                                                                    /* 0x32C8E0 */
-void FUN_0032c930(int *);                                                                  /* 0x32C930 */
-void FUN_0032ca40(int *);                                                                  /* 0x32CA40 */
-void FUN_0032cba0(int *);                                                                  /* 0x32CBA0 */
+int obj_scriptOpJumpIfDirectorDone(unsigned short *, char *);                                                /* 0x32C740 */
+void file_resetPackSlots(void);                                                                   /* 0x32C790 */
+void file_freePackSlot(int);                                                                    /* 0x32C8E0 */
+void file_LoadFileLoop(int *);                                                                  /* 0x32C930 */
+void file_LoadFileTask(int *);                                                                  /* 0x32CA40 */
+void file_LoadBcccFileDecodeLoop(int *);                                                                  /* 0x32CBA0 */
 int FUN_0032d0a0(void);                                                                    /* 0x32D0A0 */
 int FUN_0032d170(void);                                                                    /* 0x32D170 */
 void FUN_0032d1d0(void);                                                                   /* 0x32D1D0 */
@@ -1526,12 +1526,12 @@ void FUN_0032d410(void);                                                        
 void scene_MainMenu_C(void);                                                               /* 0x32FAF0 */
 void scene_MainMenu_D(void);                                                               /* 0x32FBA0 */
 void scene_MainMenu_E(void);                                                               /* 0x32FC40 */
-void FUN_0032fcd0(void);                                                                   /* 0x32FCD0 */
-int FUN_0032fd40(void);                                                                    /* 0x32FD40 */
-void FUN_0032fdc0(void);                                                                   /* 0x32FDC0 */
-void FUN_0032fe70(void);                                                                   /* 0x32FE70 */
+void menu_createBackdropTask(void);                                                                   /* 0x32FCD0 */
+int menu_stepFadeIn(void);                                                                    /* 0x32FD40 */
+void menu_fadeOutTask(void);                                                                   /* 0x32FDC0 */
+void menu_closeBarsTask(void);                                                                   /* 0x32FE70 */
 void FUN_003302f0(void);                                                                   /* 0x3302F0 */
-void FUN_00330330(void);                                                                   /* 0x330330 */
+void pause_createOverlayTask(void);                                                                   /* 0x330330 */
 void FUN_00330350(void);                                                                   /* 0x330350 */
 void FUN_00331760(void);                                                                   /* 0x331760 */
 void FUN_00331ae0(int *);                                                                  /* 0x331AE0 */

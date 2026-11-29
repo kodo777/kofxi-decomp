@@ -9,8 +9,9 @@ extern void s_352240();
 extern unsigned char g_9e9740;
 extern unsigned char g_1dfbf18;
 
-/* FUN_00331460 0x331460, 768 bytes */
-void FUN_00331460(signed char p)
+/* scene_MainMenuStartMode 0x331460, 768 bytes */
+/* desc: Releases menu resources and switches to the scene for the mode chosen on the main menu. */
+void scene_MainMenuStartMode(signed char p)
 {
     switch (g_1dde808) {
     case 0:

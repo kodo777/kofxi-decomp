@@ -7,7 +7,7 @@ void FUN_00153870(void)
     unsigned int i;
     int *p;
 
-    FUN_0032c8e0(4);
+    file_freePackSlot(4);
     p = g_92ef90;
     i = 0;
     do {

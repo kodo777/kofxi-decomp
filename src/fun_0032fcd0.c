@@ -12,7 +12,8 @@ typedef struct S32fcd0 {
 extern char s_404648[];
 
 /* fun_0032fcd0 0x32FCD0, 112 bytes */
-void FUN_0032fcd0(void)
+/* desc: Loads the menu graphics and creates the shared task that runs behind the menu screens. */
+void menu_createBackdropTask(void)
 {
     S32fcd0 *p;
     FUN_00301ae0(0, 0);

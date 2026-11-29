@@ -1,11 +1,12 @@
 #include "symbols.h"
 
 extern void FUN_003300b0();
-extern int FUN_00330180();
+extern int menu_slideItemOut();
 
 typedef struct { int pad[4]; char *p; } S330220;
 
-void FUN_00330220(S330220 *a)
+/* desc: Per-item state step that waits for the exit delay, slides the item out and ends its task. */
+void menu_updateItemExit(S330220 *a)
 {
     char *p = a->p;
     switch (p[1]) {
@@ -20,7 +21,7 @@ void FUN_00330220(S330220 *a)
         }
         break;
     case 2:
-        if (FUN_00330180(p)) FUN_00155ca0(a);
+        if (menu_slideItemOut(p)) FUN_00155ca0(a);
         break;
     }
 }

@@ -1,12 +1,12 @@
 #include "symbols.h"
-extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern int FUN_00336520(int a, int b);
 extern unsigned char g_3d2288[];
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;
-extern void FUN_00330220(Arg *);
+extern void menu_updateItemExit(Arg *);
 extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302ba0(char *, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -24,7 +24,7 @@ void FUN_00334f60(void)
 {
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = g_1dde800;
         g_1dde818++;
         break;
@@ -39,11 +39,11 @@ void FUN_00334f60(void)
             case 3:
             case 4:
             case 5:
-                FUN_0032ff70(FUN_00335250, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createItemTask(FUN_00335250, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
                 g_1dde7c8++;
                 break;
             case 6:
-                FUN_00330010(FUN_00335250, 1, 6, 640, 400, 480);
+                menu_createLastItemTask(FUN_00335250, 1, 6, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -90,7 +90,7 @@ void FUN_00335250(Arg *arg)
     int x, y, s;
     volatile Col *c;
 
-    FUN_00330220(arg);
+    menu_updateItemExit(arg);
     e = arg->e;
     x = e->x;
     y = e->y;

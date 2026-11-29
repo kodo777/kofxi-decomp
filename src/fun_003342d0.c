@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern int FUN_00128ef8(void);
 #include "menuctx.h"
-extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
+extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003347c0();
 extern int FUN_00336520(int, int);
 extern int FUN_003367c0(int, int);
@@ -21,7 +21,7 @@ void FUN_003342d0(void)
 
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = 0;
         g_1dde818++;
         FUN_001a4610(1);
@@ -36,11 +36,11 @@ void FUN_003342d0(void)
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 11) {
             switch (g_1dde7c8) {
             case 0:
-                FUN_0032ff70(FUN_003347c0, 1, 0, 640, 48, 360);
+                menu_createItemTask(FUN_003347c0, 1, 0, 640, 48, 360);
                 g_1dde7c8++;
                 break;
             case 1:
-                FUN_0032ff70(FUN_003347c0, 1, 1, 640, 96, 344);
+                menu_createItemTask(FUN_003347c0, 1, 1, 640, 96, 344);
                 g_1dde7c8++;
                 break;
             case 2:
@@ -50,15 +50,15 @@ void FUN_003342d0(void)
             case 6:
             case 7:
             case 8:
-                FUN_0032ff70(FUN_003347c0, 0, g_1dde7c8, -352, (g_1dde7c8 - 2) * 32 + 160, 200);
+                menu_createItemTask(FUN_003347c0, 0, g_1dde7c8, -352, (g_1dde7c8 - 2) * 32 + 160, 200);
                 g_1dde7c8++;
                 break;
             case 9:
-                FUN_00330010(FUN_003347c0, 0, 9, -352, 400, 200);
+                menu_createLastItemTask(FUN_003347c0, 0, 9, -352, 400, 200);
                 g_1dde7c8++;
                 break;
             case 10:
-                FUN_0032ff70(FUN_003347c0, 1, 10, 640, 400, 480);
+                menu_createItemTask(FUN_003347c0, 1, 10, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }

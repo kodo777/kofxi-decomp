@@ -2,8 +2,9 @@
 
 extern char s_404650[];
 
-/* FUN_00330330 0x330330, 160 bytes */
-void FUN_00330330(void)
+/* pause_createOverlayTask 0x330330, 160 bytes */
+/* desc: Creates the task named PAUSE. */
+void pause_createOverlayTask(void)
 {
     task_create(FUN_00330350, s_404650, 0, 0, 0);
 }

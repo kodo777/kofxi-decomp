@@ -37,7 +37,7 @@ void FUN_00337e70(void)
         t->c = 0;
         t->d = -64;
         t->b = 0;
-        FUN_00330330();
+        pause_createOverlayTask();
         g_1dde818++;
         break;
     }
@@ -94,7 +94,7 @@ void FUN_00337e70(void)
     case 3:
         if (FUN_0033a750()) {
             g_1dde7e8 = 0;
-            task_create(FUN_0032fe70, s_404b90, 0, 0, 0);
+            task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
             g_1dde818 = 8;
             g_1dde810 = 0;
         } else if ((g_1dde810 & 1) && (g_1dde810 & 2)) {

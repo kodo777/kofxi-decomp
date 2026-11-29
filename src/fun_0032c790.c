@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032c790 0x32C790, 64 bytes */
-void FUN_0032c790(void)
+/* file_resetPackSlots 0x32C790, 64 bytes */
+/* desc: Zeroes the six resource block pointers without freeing them. */
+void file_resetPackSlots(void)
 {
     g_1dcf380 = 0;
     g_1dcf384 = 0;

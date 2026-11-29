@@ -4,7 +4,7 @@ extern void FUN_003394c0(int, int, void *);
 
 typedef struct { int pad[4]; char *p; } S338b80;
 
-extern void FUN_00330220(S338b80 *);
+extern void menu_updateItemExit(S338b80 *);
 extern int *FUN_0018a040(int);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);
@@ -23,7 +23,7 @@ void FUN_00338b80(S338b80 *a)
     char *p;
     int x, y;
 
-    FUN_00330220(a);
+    menu_updateItemExit(a);
     p = a->p;
     x = *(short *)(p + 2);
     y = *(short *)(p + 4);

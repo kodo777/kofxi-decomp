@@ -2,8 +2,9 @@
 
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
-/* FUN_0032fdc0 0x32FDC0, 176 bytes */
-void FUN_0032fdc0(void)
+/* menu_fadeOutTask 0x32FDC0, 176 bytes */
+/* desc: Task that raises a full-screen fade to opaque and then sets a done flag. */
+void menu_fadeOutTask(void)
 {
     int t;
     if (g_1dde818 == 0) {

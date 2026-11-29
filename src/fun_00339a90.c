@@ -22,7 +22,7 @@ void FUN_00339a90(int arg0)
         } else {
             FUN_0014e3f0(0x126, 0);
             slots_resetGlobals();
-            task_create(FUN_0032fe70, s_404b90, 0, 0, 0);
+            task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
             FUN_00155ca0(arg0);
             g_1dde818 = 4;
         }

@@ -5,8 +5,8 @@ extern E12 g_3d2290[];
 extern char s_404648[];
 extern signed char g_9cb288;
 extern void FUN_00302ae0(void *, int, int);
-extern void FUN_0032ff70(void *, int, int, int, int, int);
-extern void FUN_00330010(void *, int, int, int, int, int);
+extern void menu_createItemTask(void *, int, int, int, int, int);
+extern void menu_createLastItemTask(void *, int, int, int, int, int);
 extern short FUN_001a3420(int, int, int);
 extern int FUN_00336520(int, int);
 extern int FUN_003367c0(int, int);
@@ -22,11 +22,11 @@ void FUN_00335d70(void)
 {
     switch (g_1dde818) {
     case 100:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde818 = 1;
         break;
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = 0;
         g_1dde818++;
         break;
@@ -35,21 +35,21 @@ void FUN_00335d70(void)
             if (g_1dde7c8 < 6) {
                 switch (g_1dde7c8) {
                 case 0:
-                    FUN_0032ff70((void *)FUN_003361d0, 1, (signed char)g_1dde7c8, 640, 64, 352);
+                    menu_createItemTask((void *)FUN_003361d0, 1, (signed char)g_1dde7c8, 640, 64, 352);
                     g_1dde7c8++;
                     break;
                 case 1:
                 case 2:
                 case 3:
-                    FUN_0032ff70((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 176 + (g_1dde7c8 - 1) * 32, 320);
+                    menu_createItemTask((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 176 + (g_1dde7c8 - 1) * 32, 320);
                     g_1dde7c8++;
                     break;
                 case 4:
-                    FUN_00330010((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 384, 192);
+                    menu_createLastItemTask((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 384, 192);
                     g_1dde7c8++;
                     break;
                 case 5:
-                    FUN_0032ff70((void *)FUN_003361d0, 1, 5, 640, 400, 480);
+                    menu_createItemTask((void *)FUN_003361d0, 1, 5, 640, 400, 480);
                     g_1dde7c8++;
                     break;
                 }

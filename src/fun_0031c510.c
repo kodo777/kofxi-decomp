@@ -23,8 +23,8 @@ typedef struct {
 typedef struct { char pad[0x36]; unsigned char flag; char pad2; float depth; } Src31c;
 
 extern void FUN_00127120(void *d, void *s, int n);
-extern void FUN_0032fa10(void);
-extern void FUN_0032fa80(void);
+extern void gfx_drawSpriteCallback(void);
+extern void gfx_drawSpriteOverlayCallback(void);
 
 /* FUN_0031c510 0x31C510, 880 bytes */
 void FUN_0031c510(float fx, float fy, float depth, int x, int y, void *p,
@@ -58,7 +58,7 @@ void FUN_0031c510(float fx, float fy, float depth, int x, int y, void *p,
         e->c70 = c;
         FUN_00127120(e->copy, src, 60);
         e->a60 = a60;
-        e->fn = FUN_0032fa10;
+        e->fn = gfx_drawSpriteCallback;
         if (src->flag != 0) {
             e = (Ent31c *)((char *)g_1da4df0 + (g_1da29e0++ * 7) * 0x28);
             e->key = (unsigned)(1000.0f * src->depth) + 0x80000000;
@@ -78,7 +78,7 @@ void FUN_0031c510(float fx, float fy, float depth, int x, int y, void *p,
             e->c70 = c;
             FUN_00127120(e->copy, src, 60);
             e->a60 = a60;
-            e->fn = FUN_0032fa80;
+            e->fn = gfx_drawSpriteOverlayCallback;
         }
     }
 }

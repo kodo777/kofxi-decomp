@@ -23,8 +23,9 @@ extern void FUN_0032ea10();
 extern void FUN_0032ee30();
 extern void FUN_0032f250();
 
-/* FUN_0032f4b0 0x32F4B0, 560 bytes */
-void FUN_0032f4b0(Cell *p)
+/* gfx_drawSpriteCell 0x32F4B0, 560 bytes */
+/* desc: Computes a scaled, optionally flipped sprite rectangle and draws it with the routine for the current blend mode. */
+void gfx_drawSpriteCell(Cell *p)
 {
     int a = p->a;
     int b = p->b;

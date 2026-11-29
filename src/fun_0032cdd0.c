@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_0032cc50(int p);
+void file_LoadBcccFileReadLoop(int p);
 
 extern int g_9bd3a0;
 int FUN_0011c188(int a);
@@ -25,8 +25,9 @@ typedef struct A32cdd0 {
     S32cdd0 *f10;
 } A32cdd0;
 
-/* FUN_0032cdd0 0x32CDD0, 320 bytes */
-void FUN_0032cdd0(A32cdd0 *a)
+/* file_LoadBcccFileTask 0x32CDD0, 320 bytes */
+/* desc: First state of the LoadBCCCFile task: looks up the file, allocates a temporary buffer and starts the read. */
+void file_LoadBcccFileTask(A32cdd0 *a)
 {
     int o1, o2, o3;
     char buf[4];
@@ -61,6 +62,6 @@ void FUN_0032cdd0(A32cdd0 *a)
         buf[2] = 0;
         s->f38 = 0;
         while (FUN_0011c3a8(o1, o3, s->f3c, buf) == 0) {}
-        scene_change((SceneFn)FUN_0032cc50, (int)a);
+        scene_change((SceneFn)file_LoadBcccFileReadLoop, (int)a);
     }
 }

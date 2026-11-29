@@ -3,8 +3,9 @@
 extern float FUN_0019f230(void);
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
-/* FUN_0032bd60 0x32BD60, 176 bytes */
-int FUN_0032bd60(unsigned short *a, char *b)
+/* obj_scriptOpJumpAfterRandomFrames 0x32BD60, 176 bytes */
+/* desc: Script op that picks a random wait between two bounds when flagged and jumps once the frame counter reaches it. */
+int obj_scriptOpJumpAfterRandomFrames(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     unsigned short x = a[1];

@@ -18,8 +18,9 @@ typedef struct TaskData {
 
 extern char s_404648[];
 
-/* FUN_0032ff70 0x32FF70, 160 bytes */
-void FUN_0032ff70(int a0, char a1, char a2, short a3, short a4, int a5)
+/* menu_createItemTask 0x32FF70, 160 bytes */
+/* desc: Creates a menu item task with the given handler, column, index and position. */
+void menu_createItemTask(int a0, char a1, char a2, short a3, short a4, int a5)
 {
     TaskData *p = task_create((void *)a0, s_404648, 0, 0x34, 0)->work;
     p->e = a1;

@@ -21,8 +21,9 @@ typedef struct Obj {
     short v38;
 } Obj;
 
-/* FUN_0032ca40 0x32CA40, 352 bytes */
-void FUN_0032ca40(int *a0)
+/* file_LoadFileTask 0x32CA40, 352 bytes */
+/* desc: First state of the LoadFile task: looks up the file, gets the destination block and starts the read. */
+void file_LoadFileTask(int *a0)
 {
     Obj *o;
     int sp5c, sp58, sp54;
@@ -63,7 +64,7 @@ void FUN_0032ca40(int *a0)
             *o->p24 = blk;
             while (FUN_0011c3a8(sp5c, sp54, blk, sp50) == 0) {
             }
-            scene_change((SceneFn)FUN_0032c930, (int)a0);
+            scene_change((SceneFn)file_LoadFileLoop, (int)a0);
         }
     }
 }

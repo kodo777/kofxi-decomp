@@ -320,7 +320,7 @@ extern int g_1d34720;
 extern void FUN_0030ab40(int *p, int v);
 extern char s_3dd148[];
 void pool_resetSlots9eb900(void);
-void FUN_0032c7d0(void);
+void file_resetSceneResources(void);
 int FUN_00152b10(void);
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);

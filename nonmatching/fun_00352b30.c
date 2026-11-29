@@ -6,7 +6,7 @@ typedef struct { unsigned short s[6]; } E352b30;
 extern E352b30 g_3d9700[];
 extern E352b30 g_3d970c, g_3d9718, g_3d9778;
 extern int g_3d9800[];
-extern void FUN_00330220(void);
+extern void menu_updateItemExit(void);
 extern void FUN_00302ae0(E352b30 *, int, int);
 extern void FUN_00302b40(E352b30 *, int, int, int, int, int, int);
 extern void FUN_00302cb0(E352b30 *, int, int, int, int);
@@ -21,7 +21,7 @@ void FUN_00352b30(S352b30 *a)
         FUN_00155ca0();
         return;
     }
-    FUN_00330220();
+    menu_updateItemExit();
     q = (signed char *)a->p;
     x = *(short *)(q + 2);
     y = *(short *)(q + 4);

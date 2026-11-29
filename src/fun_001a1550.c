@@ -130,7 +130,7 @@ void sys_main(int argc, char **argv)
     FUN_00203c50();
     FUN_002fd060();
     FUN_00311a40();
-    FUN_0032c790();
+    file_resetPackSlots();
     while (FUN_001010b8(0) == 0)
         ;
     for (;;) {

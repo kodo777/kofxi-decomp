@@ -19,8 +19,9 @@ typedef struct Obj {
     unsigned short cnt;
 } Obj;
 
-/* FUN_0032c930 0x32C930, 272 bytes */
-void FUN_0032c930(int *a0)
+/* file_LoadFileLoop 0x32C930, 272 bytes */
+/* desc: State of the LoadFile task that waits for the disc read, retries on error and reports completion. */
+void file_LoadFileLoop(int *a0)
 {
     Obj *o = *(Obj **)((char *)a0 + 16);
     int sp3c, sp38, sp34;

@@ -14,7 +14,8 @@ typedef struct S32fa80 {
 void FUN_0032f6e0(S32fa80 *p);
 
 /* fun_0032fa80 0x32FA80, 112 bytes */
-void FUN_0032fa80(S32fa80 *p)
+/* desc: Queued draw callback for the second pass of a sprite entry, queued when its source has the extra flag set. */
+void gfx_drawSpriteOverlayCallback(S32fa80 *p)
 {
     g_1da47a0 = 0;
     g_1da479c = 0;

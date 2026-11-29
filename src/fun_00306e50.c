@@ -9,7 +9,7 @@ void pause_quitToMainMenu(void)
     slots_releaseAll();
     sys_resetGameGlobals();
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     scene_MainMenu_C();
     side_deactivateAll();
     side_resetAll();

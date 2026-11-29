@@ -8,7 +8,7 @@ typedef struct { signed char t; char pad; short x; short y; } Inf;
 typedef struct { char pad[16]; Inf *inf; } Obj;
 
 extern int FUN_001a3210(void);
-extern void FUN_00330220(void *);
+extern void menu_updateItemExit(void *);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -26,7 +26,7 @@ void FUN_00330d40(Obj *o)
     Inf *p;
     volatile Col *c;
     k = (unsigned char)(FUN_001a3210() ? 11 : 9);
-    FUN_00330220(o);
+    menu_updateItemExit(o);
     p = o->inf;
     x = p->x;
     y = p->y;

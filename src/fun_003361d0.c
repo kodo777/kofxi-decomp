@@ -4,7 +4,7 @@ typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;
 
-extern void FUN_00330220(Arg *);
+extern void menu_updateItemExit(Arg *);
 extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302cb0(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -23,7 +23,7 @@ void FUN_003361d0(Arg *arg)
     int x, y;
     volatile Col *c;
 
-    FUN_00330220(arg);
+    menu_updateItemExit(arg);
     e = arg->e;
     x = e->x;
     y = e->y;

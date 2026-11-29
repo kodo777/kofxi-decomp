@@ -2,7 +2,9 @@
 
 extern void FUN_00322eb0(unsigned short a,int b, int c, float f0, float f1);
 
-int FUN_0032c3e0(unsigned short *a0, char *a1)
+/* desc: Script op that, when the object is flagged, creates a director control task for an id and places it using the object's
+ * position. */
+int obj_scriptOpStartDirectorCtrl(unsigned short *a0, char *a1)
 {
     unsigned short id = *a0;
     if (((unsigned char *)a1)[0x274] & 2) {

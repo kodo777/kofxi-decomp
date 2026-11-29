@@ -8,7 +8,8 @@ typedef struct {
     int dir;
 } Scroll;
 
-int FUN_00330180(Scroll *s) {
+/* desc: Slides a menu item off the left or right edge and flags completion. */
+int menu_slideItemOut(Scroll *s) {
     if (s->dir == 0) {
         s->x -= 48;
         if (s->x < -287) {

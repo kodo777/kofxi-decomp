@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032be10 0x32BE10, 64 bytes */
-int FUN_0032be10(unsigned short *a, unsigned char *b)
+/* obj_scriptOpSetFlipX 0x32BE10, 64 bytes */
+/* desc: Script op that sets or clears the object's X flip bit according to its argument. */
+int obj_scriptOpSetFlipX(unsigned short *a, unsigned char *b)
 {
     switch (*a) {
     case 0:

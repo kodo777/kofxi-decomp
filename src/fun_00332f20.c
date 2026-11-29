@@ -3,7 +3,7 @@
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char id; char pad; short x; short y; char pad2[0x16]; int f; } SelEnt;
 
-extern void FUN_00330220(void);
+extern void menu_updateItemExit(void);
 extern void FUN_00302ae0(void *, int, int);
 extern void FUN_00302cb0(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -21,7 +21,7 @@ void FUN_00332f20(int *obj)
     int i, y, x, j;
     volatile Col *c;
 
-    FUN_00330220();
+    menu_updateItemExit();
     e = (SelEnt *)obj[4];
     x = e->x;
     y = e->y;

@@ -4,9 +4,9 @@ extern void FUN_00340fb0(void);
 extern void FUN_00301ae0(int, int);
 extern void stage_stopCameraAnim(void);
 extern void stage_playCameraAnimOnce(int);
-extern void FUN_003303d0(void);
+extern void scene_MainMenu(void);
 extern int FUN_00336520(int, int);
-extern void FUN_0032ff70(int, char, char, short, int, int);
+extern void menu_createItemTask(int, char, char, short, int, int);
 extern int g_3d3790[];
 extern unsigned char g_3d37a0[];
 
@@ -17,7 +17,7 @@ void FUN_0033e400(void)
     unsigned char *p;
     switch (g_1dde818) {
     case 0:
-        FUN_0032fcd0();
+        menu_createBackdropTask();
         g_1dde808 = 0;
         g_1dde7f8 = 0;
         FUN_00340fb0();
@@ -29,11 +29,11 @@ void FUN_0033e400(void)
             case 0:
             case 1:
             case 2:
-                FUN_0032ff70((int)FUN_0033e790, 0, g_1dde7c8, -0x120, g_1dde7c8 * 32 + 0xc0, 32);
+                menu_createItemTask((int)FUN_0033e790, 0, g_1dde7c8, -0x120, g_1dde7c8 * 32 + 0xc0, 32);
                 g_1dde7c8++;
                 break;
             case 3:
-                FUN_0032ff70((int)FUN_0033e790, 1, 3, 0x280, 400, 480);
+                menu_createItemTask((int)FUN_0033e790, 1, 3, 0x280, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -83,7 +83,7 @@ void FUN_0033e400(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_003303d0);
+            scene_setCurrent((int)scene_MainMenu);
             g_1dde820 = 0;
             g_1dde800 = 4;
             g_1dde7f8 = 1;

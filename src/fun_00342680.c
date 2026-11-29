@@ -5,7 +5,7 @@ extern void FUN_00331180(void);
 typedef struct TData { int p0, p4, p8, pC, p10, p14; } TData;
 
 extern void pool_resetSlots9eb900(void);
-extern void FUN_0032c7d0(void);
+extern void file_resetSceneResources(void);
 extern void task_initPool(void);
 extern int FUN_00156280(void (*fn)(void), int b, int c, int d, int e);
 extern char s_404f08[];
@@ -15,7 +15,7 @@ void FUN_00342680(void)
 {
     TData *d;
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     FUN_00301ae0(0, 6);
     FUN_00301ae0(2, 12);
     FUN_00156280(FUN_0033f2c0, 0, 0, 0, 0);
@@ -30,6 +30,6 @@ void FUN_00342680(void)
     d->p10 = 0;
     d->p14 = 0;
     g_1dde818 = 0;
-    FUN_0032fcd0();
+    menu_createBackdropTask();
     g_9bdae0 |= 2;
 }

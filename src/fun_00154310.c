@@ -11,7 +11,7 @@ void stage_loadMenuBg(int arg)
     unsigned short y;
 
     pool_resetSlots9eb900();
-    FUN_0032c7d0();
+    file_resetSceneResources();
     gfx_setFadeColors(0, 0, 0);
     g_stageId = 9;
     g_9bda20 = 1;
