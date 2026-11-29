@@ -6,22 +6,23 @@ typedef struct S3238b {
 } S3238b;
 
 extern int **FUN_00321fe0(int a, int b);
-extern int FUN_00327ca0(int a, int b, int c);
+extern int director_getScriptData(int a, int b, int c);
 extern void FUN_00323540(int a, void *b, int c);
 extern char s_403ed8[];
 
-/* FUN_00323890 0x323890, 240 bytes */
-char *FUN_00323890(int a, int b, int c)
+/* director_createCtrlTask 0x323890, 240 bytes */
+/* desc: Creates the "Director Ctrl" script task for a script id if that script exists. */
+char *director_createCtrlTask(int a, int b, int c)
 {
     Task *t = 0;
     if (*FUN_00321fe0(a, c) != 0) {
-        t = task_create(FUN_00327cf0, s_403ed8, 0x40, 0x20, 0);
+        t = task_create(director_ctrlTask, s_403ed8, 0x40, 0x20, 0);
         if (t != 0) {
             S3238b *p = t->work;
             int v;
             p->f12 = a;
             p->f10 = 0;
-            v = FUN_00327ca0(p->f12, p->f10, c);
+            v = director_getScriptData(p->f12, p->f10, c);
             p->f4 = v;
             p->f8 = v;
             p->fC = 0;

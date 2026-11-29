@@ -2,9 +2,10 @@
 
 typedef struct { unsigned short a0, a2, a4, a6, a8, aA; short aC, aE, a10, a12, a14, a16, a18, a1A; } F328920In;
 
-int FUN_00328920(F328920In *in, char *o) {
+/* desc: Sprite opcode that starts a draw mode defined by four corner points and their colours. */
+int director_spriteOpStartGradientQuad(F328920In *in, char *o) {
     int t;
-    FUN_00328240(o);
+    director_spriteStopChild(o);
     *(unsigned short *)(o + 0xD4) &= 0xF87F;
     *(unsigned short *)(o + 0xD4) |= 0x200;
     *(unsigned short *)(o + 0xEA) = in->a0;

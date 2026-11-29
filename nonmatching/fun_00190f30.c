@@ -119,7 +119,7 @@ void FUN_00190f30(HudOwner *owner)
     }
     switch (h->fb8) {
     case 0:
-        FUN_00323890(37, 1, 2);
+        director_createCtrlTask(37, 1, 2);
         h->fb8 = 1;
     case 1:
         if (FUN_00323b40(37, 2)) {
@@ -128,15 +128,15 @@ void FUN_00190f30(HudOwner *owner)
         }
         break;
     case 16:
-        if (g_9bda60 % 10 == 9) FUN_00323890(39, 1, 2);
-        else FUN_00323890(41, 1, 2);
+        if (g_9bda60 % 10 == 9) director_createCtrlTask(39, 1, 2);
+        else director_createCtrlTask(41, 1, 2);
         h->fb8 = 17;
         break;
     case 17:
         break;
     case 32:
-        if (g_9bda60 % 10 == 9) FUN_00323890(40, 1, 2);
-        else FUN_00323890(42, 1, 2);
+        if (g_9bda60 % 10 == 9) director_createCtrlTask(40, 1, 2);
+        else director_createCtrlTask(42, 1, 2);
         h->fb8 = 33;
         break;
     case 33:

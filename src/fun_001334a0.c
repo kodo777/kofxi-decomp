@@ -17,7 +17,7 @@ extern char *g_415608;
 extern unsigned char g_4159a0[];
 
 extern void FUN_0019f340(char *s, int n);
-extern void FUN_00312a10(int a, char *b);
+extern void gfx_setSpriteSlotPalette(int a, char *b);
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
 extern void FUN_0013aec0(EL *l, short a1, short a2, short a3, float f0,
                          short t0, short t1, short t2, short t3,
@@ -58,9 +58,9 @@ void scene_CharaSelectPortraitTask(int *arg)
         t = (idx & 0x3f) + 7;
         FUN_0019f340(s_35d840, 360);
         if (idx >= 41) {
-            FUN_00312a10(t - 1, g_415608 + ((idx - 1) << 9));
+            gfx_setSpriteSlotPalette(t - 1, g_415608 + ((idx - 1) << 9));
         } else {
-            FUN_00312a10(t, g_415608 + (idx << 9));
+            gfx_setSpriteSlotPalette(t, g_415608 + (idx << 9));
         }
     }
     switch (kind) {

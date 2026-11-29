@@ -12,14 +12,14 @@ void scene_GamePlayLoadWaitLoop(int arg0)
         switch (g_9bda48) {
         case 0:
         case 1:
-            FUN_003208d0();
+            scene_GamePlayResetLoadStep();
             gfx_setStringColor(-1);
             gfx_drawStringf(14, 14, 15.5, 12, s_403618);
             g_9bdae0 |= 2;
             g_9bda48 += 1;
             break;
         case 2:
-            if (FUN_00320d60() != 0) {
+            if (scene_GamePlayLoadAll() != 0) {
                 g_9bda48 += 1;
             }
             break;
@@ -38,11 +38,11 @@ void scene_GamePlayLoadWaitLoop(int arg0)
     } else {
         switch (g_9bda48) {
         case 0:
-            FUN_003208d0();
+            scene_GamePlayResetLoadStep();
             g_9bda48 += 1;
             break;
         case 1:
-            if (FUN_00320900() != 0) {
+            if (scene_GamePlayLoadStep() != 0) {
                 g_9bda48 += 1;
             }
             break;

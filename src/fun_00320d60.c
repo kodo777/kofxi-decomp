@@ -4,7 +4,7 @@ extern void FUN_00322030(void);
 extern void file_resetLoadStatus(void);
 extern void side_resetByMode(void);
 extern void FUN_00153830(void);
-extern int FUN_003211f0(unsigned char *p);
+extern int scene_GamePlayLoadCharaAssetsAll(unsigned char *p);
 extern short g_1dcf370;
 extern unsigned char g_9bced0;
 extern unsigned char g_1dc03e8;
@@ -13,8 +13,9 @@ extern unsigned char g_9bd9a0;
 extern int g_1dc03a0[6];
 extern void *g_1dc03c0[6];
 
-/* FUN_00320d60 0x320D60, 400 bytes */
-int FUN_00320d60(void)
+/* scene_GamePlayLoadAll 0x320D60, 400 bytes */
+/* desc: Performs the whole GamePlay load in one call, used while the Now Loading screen is shown. */
+int scene_GamePlayLoadAll(void)
 {
     int i, j, base;
     Side *s;
@@ -52,7 +53,7 @@ int FUN_00320d60(void)
     FUN_0018d6c0();
     FUN_0012edd0();
     FUN_0018d640();
-    FUN_003211f0(&g_1dc03e8);
+    scene_GamePlayLoadCharaAssetsAll(&g_1dc03e8);
     g_1dc0388 = 0;
     FUN_001a58d0();
     return 1;

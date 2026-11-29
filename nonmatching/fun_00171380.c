@@ -38,7 +38,7 @@ void FUN_00171380(int **a)
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
         *p = tbl[idx][0];
-        FUN_00323890(*p, 1, 0);
+        director_createCtrlTask(*p, 1, 0);
         g_9b4858 = 60;
         g_9b4860 = 9;
         g_9b4828 = 1;
@@ -51,7 +51,7 @@ void FUN_00171380(int **a)
     case 16:
         FUN_00322b60();
         *p = tbl[idx][1];
-        FUN_00323890(*p, 1, 0);
+        director_createCtrlTask(*p, 1, 0);
         g_9b4828 = 17;
     case 17:
         if (g_9bdb10 & 1) {
@@ -93,7 +93,7 @@ void FUN_00171380(int **a)
     case 32:
         FUN_0014e3f0(294, 0);
         FUN_0014e340();
-        FUN_00323890(*p, 1, 0);
+        director_createCtrlTask(*p, 1, 0);
         g_9b4828 = 33;
         break;
     case 33:

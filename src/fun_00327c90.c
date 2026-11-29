@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00327c90 0x327C90, 16 bytes */
-int FUN_00327c90(void)
+/* director_spriteOpUnused 0x327C90, 16 bytes */
+/* desc: identical body to director_ctrlOpUnused; stub filling the unused entries of the Director Sprite opcode table. */
+int director_spriteOpUnused(void)
 {
     return 0;
 }

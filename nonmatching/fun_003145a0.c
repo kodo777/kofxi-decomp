@@ -3,7 +3,7 @@
 #include "symbols.h"
 #include "divcheck.h"
 
-extern float FUN_00312900(int a);
+extern float math_cosDeg(int a);
 
 typedef struct {
     int col;
@@ -54,7 +54,7 @@ void FUN_003145a0(Circ3145a0 *c)
     for (i = 0, a360 = 0; i < n; i++, a360 += 360) {
         ang = a360 / n;
         cs = math_sinDeg(ang);
-        sn = FUN_00312900(ang);
+        sn = math_cosDeg(ang);
         G[0] = cr;
         G[1] = cg;
         G[2] = cb;

@@ -3,8 +3,9 @@ extern void FUN_00154700(void);
 extern void FUN_00156280(void *scene, int a, int b, int c, int d);
 extern char scene_TitleMenu[];
 
-/* FUN_0031f300 0x31F300, 144 bytes */
-void FUN_0031f300(void)
+/* sys_resetToTitle 0x31F300, 144 bytes */
+/* desc: Resets the game subsystems on a soft reset and goes to the title menu. */
+void sys_resetToTitle(void)
 {
     FUN_001507a0();
     FUN_00303670();

@@ -4,8 +4,9 @@ extern int FUN_00321410(unsigned char *p, int a);
 extern unsigned char *g_1dc03c0[6];
 extern unsigned char g_1dc03a0[24];
 
-/* FUN_003211f0 0x3211F0, 176 bytes */
-int FUN_003211f0(void)
+/* scene_GamePlayLoadCharaAssetsAll 0x3211F0, 176 bytes */
+/* desc: Loads the common sprite data, a sound bank and all six team members' assets in one call. */
+int scene_GamePlayLoadCharaAssetsAll(void)
 {
     FUN_003215d0(0x30);
     snd_loadBank(2);

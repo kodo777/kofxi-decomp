@@ -52,32 +52,32 @@ void FUN_00192190(char *arg)
         g_1d4d918 |= 0x200;
         break;
     case 0x10:
-        FUN_00323890(19, 1, 2);
+        director_createCtrlTask(19, 1, 2);
         p[2] = 19;
         p[1] = 0x50;
         break;
     case 0x11:
-        FUN_00323890(16, 1, 2);
+        director_createCtrlTask(16, 1, 2);
         p[2] = 16;
         p[1] = 0x50;
         break;
     case 0x20:
-        FUN_00323890(20, 1, 2);
+        director_createCtrlTask(20, 1, 2);
         p[2] = 20;
         p[1] = 0x50;
         break;
     case 0x21:
-        FUN_00323890(17, 1, 2);
+        director_createCtrlTask(17, 1, 2);
         p[2] = 17;
         p[1] = 0x50;
         break;
     case 0x30:
-        FUN_00323890(18, 1, 2);
+        director_createCtrlTask(18, 1, 2);
         p[2] = 18;
         p[1] = 0x50;
         break;
     case 0x40:
-        FUN_00323890(15, 1, 2);
+        director_createCtrlTask(15, 1, 2);
         p[2] = 15;
         p[1] = 0x50;
         break;

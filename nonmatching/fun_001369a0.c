@@ -58,16 +58,16 @@ void FUN_001369a0(void)
         side_resetByMode();
         gfx_setFadeColors(0xffffff, 0xffffff, 0xffffff);
         FUN_00322b60();
-        FUN_00323890(0, 1, 0);
-        FUN_00323890(0x3c, 1, 0);
-        FUN_00323890(0x51, 1, 0);
-        FUN_00323890(tabA[g_sides[0].b05 - 1], 1, 0);
-        FUN_00323890(tabA[g_sides[1].b05 + 2], 1, 0);
+        director_createCtrlTask(0, 1, 0);
+        director_createCtrlTask(0x3c, 1, 0);
+        director_createCtrlTask(0x51, 1, 0);
+        director_createCtrlTask(tabA[g_sides[0].b05 - 1], 1, 0);
+        director_createCtrlTask(tabA[g_sides[1].b05 + 2], 1, 0);
         if (((signed char *)g_4158a0)[0] == 0) {
-            FUN_00323890(tabD[g_sides[0].b05 - 1], 1, 0);
+            director_createCtrlTask(tabD[g_sides[0].b05 - 1], 1, 0);
         }
         if (((signed char *)g_4158a0)[1] == 0) {
-            FUN_00323890(tabD[g_sides[1].b05 + 2], 1, 0);
+            director_createCtrlTask(tabD[g_sides[1].b05 + 2], 1, 0);
         }
         g_4158c0 = 1;
         return;
@@ -81,9 +81,9 @@ void FUN_001369a0(void)
             g_1dcf360 = 0;
             task_create(FUN_0032d410, s_3dc640, 13, 0, 0);
         case 16:
-            FUN_00323890(1, 1, 0);
-            FUN_00323890(0x3d, 1, 0);
-            FUN_00323890(0x52, 1, 0);
+            director_createCtrlTask(1, 1, 0);
+            director_createCtrlTask(0x3d, 1, 0);
+            director_createCtrlTask(0x52, 1, 0);
             t = task_create(scene_LeaderSelectSideSpritesTask, s_3dc640, 12, 0x90, 0);
             d = t->work;
             d->b0 = 0;

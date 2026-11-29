@@ -11,15 +11,16 @@ typedef struct T328600 {
 
 extern void FUN_00322eb0(int a, int b, int c, float d, float e);
 
-/* FUN_00328600 0x328600, 256 bytes */
-int FUN_00328600(unsigned short *a, T328600 *p)
+/* director_spriteOpStartChild 0x328600, 256 bytes */
+/* desc: Sprite opcode that starts a child director script attached to this sprite. */
+int director_spriteOpStartChild(unsigned short *a, T328600 *p)
 {
   unsigned short new_var;
   int id;
   T328600c *q;
   T328600b *t;
   unsigned short v;
-  FUN_00328240(p);
+  director_spriteStopChild(p);
   p->fD4 &= 0xf87f;
   p->fD4 |= 0x400;
   id = *a;
@@ -28,7 +29,7 @@ int FUN_00328600(unsigned short *a, T328600 *p)
     case 0:
 
     case 1:
-      t = (T328600b *) FUN_00323890(id & 0xffff, p->fE0, p->fDC);
+      t = (T328600b *) director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
       if (t)
     {
       new_var = p->fE2;
@@ -40,7 +41,7 @@ int FUN_00328600(unsigned short *a, T328600 *p)
       break;
 
     case 2:
-      t = (T328600b *) FUN_00323890(id & 0xffff, p->fE0, p->fDC);
+      t = (T328600b *) director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
       if (t)
     {
       FUN_00322eb0(id, p->fE0, p->fDC, p->f10, 0.001f);

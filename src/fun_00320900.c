@@ -18,15 +18,16 @@ extern unsigned char g_9bd9a0;
 extern int g_1dc03a0[6];
 extern void *g_1dc03c0[6];
 
-/* FUN_00320900 0x320900, 1120 bytes */
-int FUN_00320900(void)
+/* scene_GamePlayLoadStep 0x320900, 1120 bytes */
+/* desc: Runs one step of the staged GamePlay asset load and returns 1 when it is finished. */
+int scene_GamePlayLoadStep(void)
 {
     int tbl[17] = { 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23 };
     int i, j, base;
     Side *s;
 
     if ((FUN_00323860(0, 0) & 0xffff) != 0xffff) {
-        FUN_00323890(tbl[g_stageId], 1, 0);
+        director_createCtrlTask(tbl[g_stageId], 1, 0);
     }
     g_1dc0380++;
     switch (g_1dc03e0) {
@@ -62,8 +63,8 @@ int FUN_00320900(void)
         if (FUN_003206d0()) {
             fillFloatRamp(2.6f, 0.0001f, 256, 383);
             fillFloatRamp(15.0f, 0.01f, 384, 511);
-            FUN_00323890(1, 1, 0);
-            FUN_00323890(0, 1, 0);
+            director_createCtrlTask(1, 1, 0);
+            director_createCtrlTask(0, 1, 0);
             g_1dc03e0++;
         }
         break;
@@ -94,7 +95,7 @@ int FUN_00320900(void)
         if (FUN_00320ef0(&g_1dc03e8)) g_1dc03e0++;
         break;
     case 10:
-        FUN_00323890(14, 1, 0);
+        director_createCtrlTask(14, 1, 0);
         g_1dc03e0++;
         break;
     case 11:

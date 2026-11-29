@@ -33,8 +33,8 @@ void FUN_00329d90(void)
         side_resetByMode(48, g_1dcf2a8);
         gfx_setFadeColors(0xffffff, 0xffffff, 0xffffff);
         FUN_00322b60();
-        FUN_00323890(mode, 1, 0);
-        FUN_00323890(9, 1, 0);
+        director_createCtrlTask(mode, 1, 0);
+        director_createCtrlTask(9, 1, 0);
         g_1dcf2a8 = 1;
         break;
     case 1:
@@ -59,7 +59,7 @@ void FUN_00329d90(void)
         g_1dcf2a8 = 32;
     case 32:
         FUN_0014e340();
-        FUN_00323890(8, 1, 0);
+        director_createCtrlTask(8, 1, 0);
         g_1dcf2a8 = 33;
         break;
     case 33:

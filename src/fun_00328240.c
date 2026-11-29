@@ -11,7 +11,8 @@ typedef struct S328240 {
 extern S328240_e **FUN_00321f90(int a, int b);
 
 /* fun_00328240 0x328240, 112 bytes */
-int FUN_00328240(void *arg)
+/* desc: If the sprite is in child-script mode, kills the child script's slot and returns 1. */
+int director_spriteStopChild(void *arg)
 {
     S328240 *p = (S328240 *)arg;
     S328240_e *e;

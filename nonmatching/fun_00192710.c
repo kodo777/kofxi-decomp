@@ -79,10 +79,10 @@ void FUN_00192710(Task192710 *t)
     switch (p[1]) {
     case 0:
         if (side != 0) {
-            FUN_00323890(0x20, 1, 2);
+            director_createCtrlTask(0x20, 1, 2);
             p[2] = 0x20;
         } else {
-            FUN_00323890(0x19, 1, 2);
+            director_createCtrlTask(0x19, 1, 2);
             p[2] = 0x19;
         }
         p[1] = 1;
@@ -92,14 +92,14 @@ void FUN_00192710(Task192710 *t)
         break;
     case 0x10:
         if (side != 0) {
-            FUN_00323890(0x24, 1, 2);
-            FUN_00323890(0x1f, 1, 2);
-            if (flags & 2) FUN_00323890(0x22, 1, 2);
+            director_createCtrlTask(0x24, 1, 2);
+            director_createCtrlTask(0x1f, 1, 2);
+            if (flags & 2) director_createCtrlTask(0x22, 1, 2);
             p[2] = 0x1f;
         } else {
-            FUN_00323890(0x23, 1, 2);
-            FUN_00323890(0x18, 1, 2);
-            if (flags & 2) FUN_00323890(0x1b, 1, 2);
+            director_createCtrlTask(0x23, 1, 2);
+            director_createCtrlTask(0x18, 1, 2);
+            if (flags & 2) director_createCtrlTask(0x1b, 1, 2);
             p[2] = 0x18;
         }
         p[1] = 0x11;
@@ -112,10 +112,10 @@ void FUN_00192710(Task192710 *t)
         break;
     case 0x20:
         if (side != 0) {
-            FUN_00323890(0x21, 1, 2);
+            director_createCtrlTask(0x21, 1, 2);
             p[2] = 0x21;
         } else {
-            FUN_00323890(0x1a, 1, 2);
+            director_createCtrlTask(0x1a, 1, 2);
             p[2] = 0x1a;
         }
         p[1] = 0x21;
@@ -126,26 +126,26 @@ void FUN_00192710(Task192710 *t)
     case 0x30:
         if (B9 >= 30) {
             if (side != 0) {
-                FUN_00323890(0x1d, 1, 2);
+                director_createCtrlTask(0x1d, 1, 2);
                 p[2] = 0x1d;
             } else {
-                FUN_00323890(0x16, 1, 2);
+                director_createCtrlTask(0x16, 1, 2);
                 p[2] = 0x16;
             }
         } else if (B9 >= 20) {
             if (side != 0) {
-                FUN_00323890(0x1c, 1, 2);
+                director_createCtrlTask(0x1c, 1, 2);
                 p[2] = 0x1c;
             } else {
-                FUN_00323890(0x15, 1, 2);
+                director_createCtrlTask(0x15, 1, 2);
                 p[2] = 0x15;
             }
         } else if (B9 >= 10) {
             if (side != 0) {
-                FUN_00323890(0x1e, 1, 2);
+                director_createCtrlTask(0x1e, 1, 2);
                 p[2] = 0x1e;
             } else {
-                FUN_00323890(0x17, 1, 2);
+                director_createCtrlTask(0x17, 1, 2);
                 p[2] = 0x17;
             }
         }

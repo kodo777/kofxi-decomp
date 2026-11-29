@@ -29,73 +29,73 @@ void scene_WinQuoteDirectorLoop(void)
         side_setReady();
         FUN_00322b60();
         if (g_9b4170 == 3) {
-            FUN_00323890(0, 1, 0);
+            director_createCtrlTask(0, 1, 0);
         } else {
-            FUN_00323890(6, 1, 0);
+            director_createCtrlTask(6, 1, 0);
         }
-        FUN_00323890(4, 1, 0);
-        FUN_00323890(8, 1, 0);
+        director_createCtrlTask(4, 1, 0);
+        director_createCtrlTask(8, 1, 0);
         switch (g_9b4148) {
         case 0:
             if (g_9b4150 == 1) {
-                FUN_00323890(1, 1, 0);
+                director_createCtrlTask(1, 1, 0);
             } else {
-                FUN_00323890(5, 1, 0);
+                director_createCtrlTask(5, 1, 0);
             }
             break;
         case 1:
-            FUN_00323890(2, 1, 0);
+            director_createCtrlTask(2, 1, 0);
             g_9b4171 = 0;
             if (g_settings.b06 != 0)
             switch (g_settings.b06) {
             case 1:
                 if (g_9b416c >= 10) {
-                    FUN_00323890(3, 1, 0);
+                    director_createCtrlTask(3, 1, 0);
                     g_9b4171 = 1;
                 }
                 break;
             case 2:
                 if (g_9b416c >= 20) {
-                    FUN_00323890(3, 1, 0);
+                    director_createCtrlTask(3, 1, 0);
                     g_9b4171 = 1;
                 }
                 break;
             case 3:
                 if (g_9b416c >= 30) {
-                    FUN_00323890(3, 1, 0);
+                    director_createCtrlTask(3, 1, 0);
                     g_9b4171 = 1;
                 }
                 break;
             case 4:
                 if (g_9b416c > 0) {
-                    FUN_00323890(3, 1, 0);
+                    director_createCtrlTask(3, 1, 0);
                     g_9b4171 = 1;
                 }
                 break;
             }
             break;
         case 2:
-            FUN_00323890(5, 1, 0);
+            director_createCtrlTask(5, 1, 0);
             break;
         }
         switch (g_9b4170) {
         case 3:
             if (g_9b4174 >= 41) {
-                FUN_00323890(89, 1, 0);
+                director_createCtrlTask(89, 1, 0);
             } else {
-                FUN_00323890(g_9b4174 + 89, 1, 0);
+                director_createCtrlTask(g_9b4174 + 89, 1, 0);
             }
         case 2:
             if (g_9b4173 >= 41) {
-                FUN_00323890(49, 1, 0);
+                director_createCtrlTask(49, 1, 0);
             } else {
-                FUN_00323890(g_9b4173 + 49, 1, 0);
+                director_createCtrlTask(g_9b4173 + 49, 1, 0);
             }
         case 1:
             if (g_9b4172 >= 41) {
-                FUN_00323890(9, 1, 0);
+                director_createCtrlTask(9, 1, 0);
             } else {
-                FUN_00323890(g_9b4172 + 9, 1, 0);
+                director_createCtrlTask(g_9b4172 + 9, 1, 0);
             }
             break;
         }
@@ -134,7 +134,7 @@ void scene_WinQuoteDirectorLoop(void)
         break;
     case 10:
         FUN_0014e340();
-        FUN_00323890(7, 1, 0);
+        director_createCtrlTask(7, 1, 0);
         g_9b4130 = g_9b4130 + 1;
     case 11:
         if (FUN_00323b40(7, 0) != 0) {

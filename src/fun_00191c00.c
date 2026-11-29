@@ -4,8 +4,8 @@
 void FUN_00191c00(int a)
 {
     if (a) {
-        FUN_00323890(4, 1, 2);
+        director_createCtrlTask(4, 1, 2);
     } else {
-        FUN_00323890(3, 1, 2);
+        director_createCtrlTask(3, 1, 2);
     }
 }

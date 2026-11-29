@@ -82,7 +82,7 @@ void FUN_003303d0(void)
             sys_resetGameGlobals();
             pool_resetSlots9eb900();
             FUN_0032c7d0();
-            FUN_0031f300();
+            sys_resetToTitle();
             slots_resetGlobals();
             break;
         }

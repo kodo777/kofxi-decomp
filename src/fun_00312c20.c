@@ -4,8 +4,9 @@
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
-/* FUN_00312c20 0x312C20, 144 bytes */
-int FUN_00312c20(int a)
+/* gfx_texSizeLog2 0x312C20, 144 bytes */
+/* desc: Maps a power-of-two texture dimension to its size code and faults on unsupported sizes. */
+int gfx_texSizeLog2(int a)
 {
     if (a == 256) return 8;
     if (a == 128) return 7;

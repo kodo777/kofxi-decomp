@@ -3,7 +3,7 @@
 
 extern int g_39a850[];
 extern int g_39a860[];
-extern float FUN_00312900(int a);
+extern float math_cosDeg(int a);
 
 int FUN_0020a680(unsigned char arg0);
 
@@ -33,7 +33,7 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
         p = (long long *)g_1c0a460;
     }
     s = math_sinDeg(ang);
-    c = FUN_00312900(ang);
+    c = math_cosDeg(ang);
     cx = x + (w >> 1);
     cy = y + (h >> 1);
     /* regs */

@@ -93,10 +93,10 @@ void FUN_00137260(SlotObj *obj)
         p = g_415c28[c->side]->in;
         if (((signed char *)g_4158a0)[c->side] == 0) {
             c->b8 = tC[c->side][g_sides[c->side].b05 - 1][p->b1];
-            FUN_00323890(c->b8, 1, 0);
+            director_createCtrlTask(c->b8, 1, 0);
         }
         c->b8 = tB[c->side][g_sides[c->side].b05 - 1][p->b1];
-        FUN_00323890(c->b8, 1, 0);
+        director_createCtrlTask(c->b8, 1, 0);
         c->state = 3;
         break;
     case 3:

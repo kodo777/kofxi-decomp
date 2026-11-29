@@ -16,7 +16,7 @@ void sys_softReset(void)
     FUN_001a3130(1);
     pool_resetSlots9eb900();
     FUN_0032c7d0();
-    FUN_0031f300();
+    sys_resetToTitle();
     slots_resetGlobals();
     slots_releaseAll();
     g_35e078 = 0xFF;

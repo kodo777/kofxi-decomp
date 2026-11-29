@@ -120,11 +120,11 @@ void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
 void FUN_00301ac0();
 int  FUN_0032aa30(unsigned short a, unsigned short b, unsigned short c, short d, short e, int f);
 void FUN_00302020(void);
-int FUN_00328240(void *p);          /* 0x328240 */
+int director_spriteStopChild(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
 void stage_requestDraw(void);
-char *FUN_00323890(int a, int b, int c);  /* 0x323890 */
+char *director_createCtrlTask(int a, int b, int c);  /* 0x323890 */
 
 /* entry pool (task_initPool) */
 typedef struct Ent { char pad[0x22]; char f22; char pad2[0x34 - 0x23]; } Ent;

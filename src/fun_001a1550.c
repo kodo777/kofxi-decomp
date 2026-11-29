@@ -123,7 +123,7 @@ void sys_main(int argc, char **argv)
         } while (FUN_001a2d00() != 0);
     }
     FUN_001a7b70();
-    FUN_0031f1f0();
+    sys_initGame();
     g_9bda28 = FUN_0019f600();
     g_frameB = 0;
     FUN_003431f0();

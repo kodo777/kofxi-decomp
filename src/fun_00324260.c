@@ -19,7 +19,7 @@ DECL(1) DECL(2) DECL(3) DECL(4) DECL(5) DECL(6) DECL(7) DECL(8) DECL(9) DECL(10)
 
 extern short *FUN_00321fe0(int a, int b);
 extern short *FUN_00321f90(int a, int b);
-extern void FUN_00314430(int, float, float, float, float, float, int);
+extern void gfx_queueCircle(int, float, float, float, float, float, int);
 
 /* FUN_00324260 0x324260, 3024 bytes */
 void FUN_00324260(S324 *s)
@@ -148,12 +148,12 @@ void FUN_00324260(S324 *s)
             o[3].y = q->v[3].y - cy;
             o[3].z = q->v[3].z;
             o[3].col = q->v[3].col;
-            FUN_00312b40(o, 4);
+            gfx_queuePolygon(o, 4);
         } else {
             float dx = q->v[0].x - q->v[2].x;
             float px = q->v[0].x - (float)g_cam.viewLeft;
             float py = q->v[0].y - (float)g_cam.viewTop;
-            FUN_00314430(q->v[0].col, 1.0f, px, py, q->v[0].z, math_fabsf(dx) / 2.0f, 56);
+            gfx_queueCircle(q->v[0].col, 1.0f, px, py, q->v[0].z, math_fabsf(dx) / 2.0f, 56);
         }
     }
 }

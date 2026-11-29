@@ -41,10 +41,10 @@ void FUN_00139d50(int *arg0)
             m = g_sides[p->id].b28;
             v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
-            FUN_00323890(v, 1, 0);
+            director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 0), 1, 0);
+                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 0), 1, 0);
             if (q[3] != 0)
                 p->st = 0x30;
             else
@@ -61,10 +61,10 @@ void FUN_00139d50(int *arg0)
             m = g_sides[p->id].b29;
             v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
-            FUN_00323890(v, 1, 0);
+            director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 1), 1, 0);
+                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 1), 1, 0);
             if (q[3] != 0)
                 p->st = 0x30;
             else
@@ -80,10 +80,10 @@ void FUN_00139d50(int *arg0)
             m = g_sides[p->id].b2a;
             v = A(p->id, g_sides[p->id].b05 - 1);
             fl = g_sides[p->id].member[m].m10;
-            FUN_00323890(v, 1, 0);
+            director_createCtrlTask(v, 1, 0);
             p->v8 = v;
             if (fl & 0x80)
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 2), 1, 0);
+                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (unsigned char)m), 2), 1, 0);
             p->st = 0x30;
         }
         break;
@@ -98,13 +98,13 @@ void FUN_00139d50(int *arg0)
         break;
     case 0x40:
         v = A(p->id, g_sides[p->id].b05 - 1);
-        FUN_00323890(v, 1, 0);
+        director_createCtrlTask(v, 1, 0);
         p->v8 = v;
         if (g_sides[p->id].b05 > 0) {
             i = 0;
             j = 0;
             do {
-                FUN_00323890(C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), j), 1, 0);
+                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), j), 1, 0);
                 j++;
             } while (++i < g_sides[p->id].b05);
         }

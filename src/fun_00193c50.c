@@ -11,7 +11,7 @@ void scene_Id30AFadeLoop(void)
     case 0:
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
-        FUN_00323890(0, 1, 0);
+        director_createCtrlTask(0, 1, 0);
         g_9bcf28 = 1;
         break;
     case 1:

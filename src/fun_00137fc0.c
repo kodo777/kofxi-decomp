@@ -15,15 +15,15 @@ void FUN_00137fc0(int *arg0)
     case 0:
         break;
     case 0x10:
-        FUN_00323890(*(int *)&v.r[idx].a, 1, 0);
+        director_createCtrlTask(*(int *)&v.r[idx].a, 1, 0);
         p[1] = 0x40;
         break;
     case 0x20:
-        FUN_00323890(*(int *)&v.r[idx].b, 1, 0);
+        director_createCtrlTask(*(int *)&v.r[idx].b, 1, 0);
         p[1] = 0x40;
         break;
     case 0x30:
-        FUN_00323890(*(int *)&v.r[idx].c, 1, 0);
+        director_createCtrlTask(*(int *)&v.r[idx].c, 1, 0);
         p[1] = 0x40;
         break;
     case 0x40:

@@ -5,8 +5,9 @@ extern void FUN_00155ca0(void *t);
 extern void FUN_001a0560(void);
 extern int (*tbl_3d0d40[])(unsigned short *, char *, void *);
 
-/* FUN_00327cf0 0x327CF0, 544 bytes */
-void FUN_00327cf0(void *arg)
+/* director_ctrlTask 0x327CF0, 544 bytes */
+/* desc: Task function of "Director Ctrl" that interprets the control script opcodes each frame. */
+void director_ctrlTask(void *arg)
 {
     char *s4 = *(char **)((char *)arg + 0x10);
     unsigned short *s0 = FUN_00321f90(*(unsigned short *)(s4 + 0x12), *(short *)(s4 + 0x14));

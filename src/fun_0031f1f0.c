@@ -4,8 +4,9 @@ extern int g_9be470;
 extern unsigned char g_9e95b8;
 extern char D_3441F0[];
 
-/* FUN_0031f1f0 0x31F1F0, 272 bytes */
-void FUN_0031f1f0(void)
+/* sys_initGame 0x31F1F0, 272 bytes */
+/* desc: Called by sys_main to reset the game subsystems and choose the first scene. */
+void sys_initGame(void)
 {
     FUN_001503a0();
     FUN_001507a0();

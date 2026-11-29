@@ -35,7 +35,7 @@ void scene_OrderSelectDirectorTask(void)
             g_4158b0 = 3;
             break;
         }
-        FUN_00323890(90, 1, 0);
+        director_createCtrlTask(90, 1, 0);
         g_4158b0++;
     case 1:
         if (!FUN_00323b40(90, 0))
@@ -46,33 +46,33 @@ void scene_OrderSelectDirectorTask(void)
             {
                 switch (g_sides[0].b05) {
                 case 1:
-                    FUN_00323890(10, 1, 0);
-                    FUN_00323890(83, 1, 0);
+                    director_createCtrlTask(10, 1, 0);
+                    director_createCtrlTask(83, 1, 0);
                     g_415898 = 83;
                     break;
                 case 2:
-                    FUN_00323890(11, 1, 0);
-                    FUN_00323890(84, 1, 0);
+                    director_createCtrlTask(11, 1, 0);
+                    director_createCtrlTask(84, 1, 0);
                     g_415898 = 84;
                     break;
                 case 3:
-                    FUN_00323890(12, 1, 0);
-                    FUN_00323890(85, 1, 0);
+                    director_createCtrlTask(12, 1, 0);
+                    director_createCtrlTask(85, 1, 0);
                     g_415898 = 85;
                     break;
                 }
                 switch (g_sides[1].b05) {
                 case 1:
-                    FUN_00323890(39, 1, 0);
-                    FUN_00323890(86, 1, 0);
+                    director_createCtrlTask(39, 1, 0);
+                    director_createCtrlTask(86, 1, 0);
                     break;
                 case 2:
-                    FUN_00323890(40, 1, 0);
-                    FUN_00323890(87, 1, 0);
+                    director_createCtrlTask(40, 1, 0);
+                    director_createCtrlTask(87, 1, 0);
                     break;
                 case 3:
-                    FUN_00323890(41, 1, 0);
-                    FUN_00323890(88, 1, 0);
+                    director_createCtrlTask(41, 1, 0);
+                    director_createCtrlTask(88, 1, 0);
                     break;
                 }
                 g_4158b0++;
@@ -190,7 +190,7 @@ void scene_OrderSelectDirectorTask(void)
         break;
     case 8:
         FUN_0014e340();
-        FUN_00323890(62, 1, 0);
+        director_createCtrlTask(62, 1, 0);
         g_4158b0++;
     case 9:
         if (!FUN_00323b40(62, 0))

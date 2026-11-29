@@ -43,10 +43,10 @@ void scene_CharaSelectDirectorLoop(void)
         FUN_0019f310(0xC, 0x20);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
-        FUN_00323890(1, 1, 0);
-        FUN_00323890(0, 1, 0);
-        FUN_00323890(3, 1, 0);
-        FUN_00323890(2, 1, 0);
+        director_createCtrlTask(1, 1, 0);
+        director_createCtrlTask(0, 1, 0);
+        director_createCtrlTask(3, 1, 0);
+        director_createCtrlTask(2, 1, 0);
         FUN_0014e3f0(0x40A, 0);
         FUN_0014e3f0(0x164, 0);
         i = 0;
@@ -150,7 +150,7 @@ void scene_CharaSelectDirectorLoop(void)
     case 0x11:
         if (FUN_00131cd0()) {
             if (!FUN_00323b70(4, 0))
-                FUN_00323890(4, 1, 0);
+                director_createCtrlTask(4, 1, 0);
         } else {
             if (FUN_00323b70(4, 0))
                 FUN_00323980(4, 0);
@@ -190,7 +190,7 @@ void scene_CharaSelectDirectorLoop(void)
         break;
     case 0x13:
         FUN_0014e340();
-        FUN_00323890(5, 1, 0);
+        director_createCtrlTask(5, 1, 0);
         g_415958 = 0x14;
         break;
     case 0x14:

@@ -52,7 +52,7 @@ extern struct { unsigned short cnt; char p[22]; } g_1dc9424[];
 extern struct { unsigned char flag; char p[23]; } g_1dc941c[];
 extern int (*g_scriptOps[])(unsigned short *, Ctx327f10 *, void *);
 extern Rect327f10 *FUN_00321f90(int a, int b);
-extern unsigned short *FUN_00327ca0(unsigned short a, unsigned short b, int c);
+extern unsigned short *director_getScriptData(unsigned short a, unsigned short b, int c);
 extern void FUN_00322b40(Ent327f10 *p);
 extern void FUN_00323820(int a, int x, int y, int c);
 extern void FUN_00324260(Ctx327f10 *c);
@@ -84,7 +84,7 @@ void FUN_00327f10(Obj327f10 *obj)
         g_1dc9424[c->idx].cnt++;
         c->flags |= 8;
         if (c->flags & 4) {
-            c->pc = c->start =FUN_00327ca0(c->b, c->a, c->c);
+            c->pc = c->start =director_getScriptData(c->b, c->a, c->c);
             c->flags &= 0xfffb;
             c->f6 = 0;
         }

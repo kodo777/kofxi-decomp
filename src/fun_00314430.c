@@ -3,8 +3,9 @@ extern void FUN_003145a0(void);
 
 typedef struct { int col; float x; float y; float z; int s; char pad[0xfc]; int t; void (*fn)(void); } Ent118;
 
-/* FUN_00314430 0x314430, 368 bytes */
-void FUN_00314430(float a, float x, float y, float b, float z, int col, short s)
+/* gfx_queueCircle 0x314430, 368 bytes */
+/* desc: Culls against the screen and appends a depth-keyed circle entry (centre, radius, segment count, colour) to the draw queue. */
+void gfx_queueCircle(float a, float x, float y, float b, float z, int col, short s)
 {
     Ent118 *e;
     if (x + z < 0.0f) return;

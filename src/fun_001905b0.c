@@ -67,7 +67,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     switch (w->s1) {
     case 0:
         w->n5 = a[side][0];
-        FUN_00323890(w->n5, 1, 2);
+        director_createCtrlTask(w->n5, 1, 2);
         w->s1 = 1;
         break;
     case 1:
@@ -76,7 +76,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         break;
     case 16:
         w->n5 = a[side][1];
-        FUN_00323890(w->n5, 1, 2);
+        director_createCtrlTask(w->n5, 1, 2);
         w->s1 = 17;
         break;
     case 17:
@@ -85,14 +85,14 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     switch (w->s2) {
     case 0:
         w->n6 = b[side][0];
-        FUN_00323890(w->n6, 1, 2);
+        director_createCtrlTask(w->n6, 1, 2);
         w->s2 = 1;
         break;
     case 1:
         break;
     case 16:
         w->n6 = b[side][1];
-        FUN_00323890(w->n6, 1, 2);
+        director_createCtrlTask(w->n6, 1, 2);
         w->s2 = 17;
         break;
     case 17:
@@ -110,7 +110,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x10:
         FUN_00190c00(side);
         w->n7 = c[side][0];
-        FUN_00323890(w->n7, 1, 2);
+        director_createCtrlTask(w->n7, 1, 2);
         w->s3 = 0x11;
         break;
     case 0x11:
@@ -118,7 +118,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x20:
         FUN_00190c00(side);
         w->n7 = c[side][1];
-        FUN_00323890(w->n7, 1, 2);
+        director_createCtrlTask(w->n7, 1, 2);
         w->s3 = 0x21;
         break;
     case 0x21:
@@ -128,7 +128,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x30:
         FUN_00190c00(side);
         w->n8 = d[side][0];
-        FUN_00323890(w->n8, 1, 2);
+        director_createCtrlTask(w->n8, 1, 2);
         w->s3 = 0x31;
         break;
     case 0x31:
@@ -136,7 +136,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x40:
         FUN_00190c00(side);
         w->n8 = d[side][1];
-        FUN_00323890(w->n8, 1, 2);
+        director_createCtrlTask(w->n8, 1, 2);
         w->s3 = 0x41;
         break;
     case 0x41:

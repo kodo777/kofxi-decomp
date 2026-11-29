@@ -42,32 +42,32 @@ void FUN_00191dd0(void *arg)
         slots_resetGlobals();
         break;
     case 0x10:
-        FUN_00323890(0x35, 1, 2);
-        if (g_gameMode != 7) FUN_00323890(9, 1, 2);
+        director_createCtrlTask(0x35, 1, 2);
+        if (g_gameMode != 7) director_createCtrlTask(9, 1, 2);
         p[2] = 9;
         p[1] = 0x60;
         break;
     case 0x20:
-        FUN_00323890(0x35, 1, 2);
-        if (g_gameMode != 7) FUN_00323890(11, 1, 2);
+        director_createCtrlTask(0x35, 1, 2);
+        if (g_gameMode != 7) director_createCtrlTask(11, 1, 2);
         p[2] = 11;
         p[1] = 0x60;
         break;
     case 0x30:
-        FUN_00323890(0x35, 1, 2);
-        if (g_gameMode != 7) FUN_00323890(12, 1, 2);
+        director_createCtrlTask(0x35, 1, 2);
+        if (g_gameMode != 7) director_createCtrlTask(12, 1, 2);
         p[2] = 12;
         p[1] = 0x60;
         break;
     case 0x40:
-        FUN_00323890(0x35, 1, 2);
-        if (g_gameMode != 7) FUN_00323890(13, 1, 2);
+        director_createCtrlTask(0x35, 1, 2);
+        if (g_gameMode != 7) director_createCtrlTask(13, 1, 2);
         p[2] = 13;
         p[1] = 0x60;
         break;
     case 0x50:
-        FUN_00323890(0x35, 1, 2);
-        if (g_gameMode != 7) FUN_00323890(10, 1, 2);
+        director_createCtrlTask(0x35, 1, 2);
+        if (g_gameMode != 7) director_createCtrlTask(10, 1, 2);
         p[2] = 10;
         p[1] = 0x60;
         break;

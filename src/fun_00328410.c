@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00328410 0x328410, 48 bytes */
-int FUN_00328410(unsigned short *a, char *b)
+/* director_spriteOpWait 0x328410, 48 bytes */
+/* desc: Sprite opcode that holds the script for the given number of frames. */
+int director_spriteOpWait(unsigned short *a, char *b)
 {
     int r;
     (*(volatile unsigned short *)(b + 0xD6))++;

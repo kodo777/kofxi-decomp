@@ -4,5 +4,5 @@
 void FUN_00191c40(void)
 {
     FUN_00323980(8, 2);
-    FUN_00323890(7, 1, 2);
+    director_createCtrlTask(7, 1, 2);
 }

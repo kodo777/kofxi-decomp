@@ -6,7 +6,7 @@ extern char s_3de8f0[];
 /* FUN_00193970 0x193970, 12 bytes */
 void FUN_00193970(void)
 {
-    FUN_00323890(79, 1, 2);
+    director_createCtrlTask(79, 1, 2);
 }
 
 /* FUN_00193980 0x193980 */

@@ -40,8 +40,8 @@ typedef struct {
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, short f, short g);
 void FUN_001017f0(void *p, void *a);
 void FUN_00101150(int a, int b);
-int FUN_00312c20(int a);
-float FUN_00312900(int a);
+int gfx_texSizeLog2(int a);
+float math_cosDeg(int a);
 
 #define RGBA \
     t = g_1dc0370; \
@@ -139,7 +139,7 @@ void FUN_00313590(SprArg *a)
         al += fa >> 1;
     }
     fc = math_sinDeg(a->ang);
-    fs = FUN_00312900(a->ang);
+    fs = math_cosDeg(a->ang);
     for (j = 0; j < ny; j++) {
         x = x0;
         for (i = 0; i < nx; i++) {
@@ -183,9 +183,9 @@ void FUN_00313590(SprArg *a)
             p = (long *)(g_1dc0370 + 8);
             g_1dc0370 = (int *)p;
             if (hdr->type != 2) {
-                *p = ((long)k << 35) | (((long)FUN_00312c20(w) << 26) | 0x213480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                *p = ((long)k << 35) | (((long)gfx_texSizeLog2(w) << 26) | 0x213480 | ((long)gfx_texSizeLog2(h) << 30) | 0x400000000L) | 0x2000000000000000L;
             } else {
-                *p = ((long)k << 35) | (((long)FUN_00312c20(w) << 26) | 0x13480 | ((long)FUN_00312c20(h) << 30) | 0x400000000L) | 0x2000000000000000L;
+                *p = ((long)k << 35) | (((long)gfx_texSizeLog2(w) << 26) | 0x13480 | ((long)gfx_texSizeLog2(h) << 30) | 0x400000000L) | 0x2000000000000000L;
             }
             p = (long *)g_1dc0370;
             p[1] = 6;

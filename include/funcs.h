@@ -1367,18 +1367,18 @@ void net_authErrorShutdownWait(void);                                           
 void net_authErrorDelayLoop(void);                                                                   /* 0x312740 */
 void FUN_00312790(void);                                                                   /* 0x312790 */
 void FUN_00312820(void);                                                                   /* 0x312820 */
-float FUN_00312900(int);                                                                   /* 0x312900 */
+float math_cosDeg(int);                                                                   /* 0x312900 */
 void FUN_00312930(void);                                                                   /* 0x312930 */
-void FUN_00312a30(float, int, int, int, int, int, int, int, int, int, int, int, int);      /* 0x312A30 */
-void FUN_00312b40(void *, int);                                                            /* 0x312B40 */
-int FUN_00312c20(int);                                                                     /* 0x312C20 */
+void gfx_queueSprite(float, int, int, int, int, int, int, int, int, int, int, int, int);      /* 0x312A30 */
+void gfx_queuePolygon(void *, int);                                                            /* 0x312B40 */
+int gfx_texSizeLog2(int);                                                                     /* 0x312C20 */
 void FUN_0031c880(float, int, int, int);                                                   /* 0x31C880 */
 void FUN_0031e4e0(void);                                                                   /* 0x31E4E0 */
 void FUN_0031e550(void);                                                                   /* 0x31E550 */
 void FUN_0031e590(void);                                                                   /* 0x31E590 */
 void FUN_0031eeb0(void);                                                                   /* 0x31EEB0 */
-void FUN_0031f1f0(void);                                                                   /* 0x31F1F0 */
-void FUN_0031f300(void);                                                                   /* 0x31F300 */
+void sys_initGame(void);                                                                   /* 0x31F1F0 */
+void sys_resetToTitle(void);                                                                   /* 0x31F300 */
 void FUN_0031f390(void);                                                                   /* 0x31F390 */
 int FUN_0031f460(int, int);                                                                /* 0x31F460 */
 unsigned char FUN_0031f480(void);                                                          /* 0x31F480 */
@@ -1392,9 +1392,9 @@ int FUN_0031ff10(int);                                                          
 void FUN_003206c0(void);                                                                   /* 0x3206C0 */
 int FUN_003206d0(void);                                                                    /* 0x3206D0 */
 void FUN_003208a0(void);                                                                   /* 0x3208A0 */
-void FUN_003208d0(void);                                                                   /* 0x3208D0 */
-int FUN_00320900(void);                                                                    /* 0x320900 */
-int FUN_00320d60(void);                                                                    /* 0x320D60 */
+void scene_GamePlayResetLoadStep(void);                                                                   /* 0x3208D0 */
+int scene_GamePlayLoadStep(void);                                                                    /* 0x320900 */
+int scene_GamePlayLoadAll(void);                                                                    /* 0x320D60 */
 int FUN_00320ef0(unsigned char *);                                                         /* 0x320EF0 */
 int FUN_00321490(int);                                                                     /* 0x321490 */
 int FUN_003215d0(int);                                                                     /* 0x3215D0 */
@@ -1411,28 +1411,28 @@ void FUN_00323510(int, short, int);                                             
 void FUN_003236d0(void);                                                                   /* 0x3236D0 */
 void FUN_00323780(int, int);                                                               /* 0x323780 */
 void FUN_00323980(int, int);                                                               /* 0x323980 */
-void FUN_003239e0(int, int, int, int, int, int);                                           /* 0x3239E0 */
+void director_createSpriteTask(int, int, int, int, int, int);                                           /* 0x3239E0 */
 void FUN_00323ba0(float *, short, short, short, short, int, int, int);                     /* 0x323BA0 */
-int FUN_00327c80(void);                                                                    /* 0x327C80 */
-int FUN_00327c90(void);                                                                    /* 0x327C90 */
-void FUN_00327cf0(void *);                                                                 /* 0x327CF0 */
-int FUN_00328300(unsigned short *, unsigned short *);                                      /* 0x328300 */
-int FUN_00328330(void *, unsigned short *);                                                /* 0x328330 */
-int FUN_00328350(void *, unsigned short *);                                                /* 0x328350 */
-int FUN_00328370(void *, unsigned short *);                                                /* 0x328370 */
-int FUN_00328390(unsigned short *, short *);                                               /* 0x328390 */
-int FUN_003283d0(unsigned short *, unsigned char *);                                       /* 0x3283D0 */
-int FUN_00328410(unsigned short *, char *);                                                /* 0x328410 */
-int FUN_003285a0(unsigned short *, unsigned short *);                                      /* 0x3285A0 */
-int FUN_00328700(int, unsigned char *);                                                    /* 0x328700 */
-int FUN_00328740(unsigned short *, unsigned short *);                                      /* 0x328740 */
-int FUN_003287e0(unsigned short *, float *);                                               /* 0x3287E0 */
-int FUN_00328850(unsigned short *, unsigned char *);                                       /* 0x328850 */
-int FUN_00328890(unsigned short *, char *);                                                /* 0x328890 */
+int director_ctrlOpUnused(void);                                                                    /* 0x327C80 */
+int director_spriteOpUnused(void);                                                                    /* 0x327C90 */
+void director_ctrlTask(void *);                                                                 /* 0x327CF0 */
+int director_ctrlOpWait(unsigned short *, unsigned short *);                                      /* 0x328300 */
+int director_ctrlOpEnd(void *, unsigned short *);                                                /* 0x328330 */
+int director_ctrlOpHold(void *, unsigned short *);                                                /* 0x328350 */
+int director_ctrlOpLoop(void *, unsigned short *);                                                /* 0x328370 */
+int director_ctrlOpSetSlotSize(unsigned short *, short *);                                               /* 0x328390 */
+int director_ctrlOpSetSignal(unsigned short *, unsigned char *);                                       /* 0x3283D0 */
+int director_spriteOpWait(unsigned short *, char *);                                                /* 0x328410 */
+int director_spriteOpPlayAnim(unsigned short *, unsigned short *);                                      /* 0x3285A0 */
+int director_spriteOpStopEffect(int, unsigned char *);                                                    /* 0x328700 */
+int director_spriteOpSetPos(unsigned short *, unsigned short *);                                      /* 0x328740 */
+int director_spriteOpSetSize(unsigned short *, float *);                                               /* 0x3287E0 */
+int director_spriteOpSetAngle(unsigned short *, unsigned char *);                                       /* 0x328850 */
+int director_spriteOpSetAlpha(unsigned short *, char *);                                                /* 0x328890 */
 int FUN_00328a50(unsigned short *, short *);                                               /* 0x328A50 */
-int FUN_00328b00(void);                                                                    /* 0x328B00 */
-int FUN_00328b10(void *, unsigned short *);                                                /* 0x328B10 */
-int FUN_00328b30(void *, unsigned short *);                                                /* 0x328B30 */
+int director_spriteOpNop(void);                                                                    /* 0x328B00 */
+int director_spriteOpEnd(void *, unsigned short *);                                                /* 0x328B10 */
+int director_spriteOpHold(void *, unsigned short *);                                                /* 0x328B30 */
 int FUN_00328b50(void *, unsigned short *);                                                /* 0x328B50 */
 int FUN_00328c50(unsigned short *, char *);                                                /* 0x328C50 */
 void scene_Id307_E(int);                                                                   /* 0x328C70 */

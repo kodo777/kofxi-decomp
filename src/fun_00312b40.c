@@ -8,8 +8,9 @@ typedef struct { char pad; int v; } Unal;
 typedef struct { int id; char buf[0x10C]; int a; void (*fn)(void *); } Ent312;
 extern void *FUN_00127120(void *dst, void *src, int n);
 
-/* FUN_00312b40 0x312b40, 224 bytes */
-void FUN_00312b40(void *src, int n)
+/* gfx_queuePolygon 0x312b40, 224 bytes */
+/* desc: Appends up to 16 vertices to the draw queue as a depth-keyed polygon entry. */
+void gfx_queuePolygon(void *src, int n)
 {
     Ent312 *e;
     if (g_1da29e0 >= 400) {

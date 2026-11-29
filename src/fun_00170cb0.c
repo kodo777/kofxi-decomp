@@ -114,7 +114,7 @@ void scene_ContinueCountdownLoop(int arg)
         FUN_001a0c70((unsigned char)s);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
-        FUN_00323890(0, 1, 0);
+        director_createCtrlTask(0, 1, 0);
         g_9b4850 = 1;
         break;
     case 1:
@@ -144,7 +144,7 @@ void scene_ContinueCountdownLoop(int arg)
             if (g_9b4858 == 0) {
                 FUN_003236d0();
                 FUN_00322b60();
-                FUN_00323890(1, 1, 0);
+                director_createCtrlTask(1, 1, 0);
             }
             g_9b4858 = g_9b4858 + 1;
         }
@@ -153,7 +153,7 @@ void scene_ContinueCountdownLoop(int arg)
     l20:
         FUN_0014e340();
         FUN_00322b60();
-        FUN_00323890(2, 1, 0);
+        director_createCtrlTask(2, 1, 0);
         g_9b4850 = 0x21;
         break;
     case 0x21:

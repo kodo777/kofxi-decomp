@@ -13,7 +13,7 @@ void scene_AttractRankingPagesLoop(void) {
         side_resetByMode();
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
-        FUN_00323890(24, 1, 0);
+        director_createCtrlTask(24, 1, 0);
         g_4155c0 = 1;
         break;
     case 1:
@@ -21,7 +21,7 @@ void scene_AttractRankingPagesLoop(void) {
             FUN_003236d0();
             g_4155c0 = 2;
     case 2:
-            FUN_00323890(a[(signed char)g_4155d8], 1, 0);
+            director_createCtrlTask(a[(signed char)g_4155d8], 1, 0);
             g_4155c0 = 3;
         }
         break;
@@ -30,7 +30,7 @@ void scene_AttractRankingPagesLoop(void) {
             FUN_003236d0();
             g_4155c0 = 4;
     case 4:
-            FUN_00323890(25, 1, 0);
+            director_createCtrlTask(25, 1, 0);
             g_4155c0 = 5;
         }
         break;
@@ -42,7 +42,7 @@ void scene_AttractRankingPagesLoop(void) {
     case 16:
             gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
             FUN_00322b60();
-            FUN_00323890(11, 1, 0);
+            director_createCtrlTask(11, 1, 0);
             g_4155c0 = 17;
         }
         break;
@@ -51,7 +51,7 @@ void scene_AttractRankingPagesLoop(void) {
             FUN_003236d0();
             g_4155c0 = 18;
     case 18:
-            FUN_00323890(b[(signed char)g_4155d0], 1, 0);
+            director_createCtrlTask(b[(signed char)g_4155d0], 1, 0);
             g_4155c0 = 19;
         }
         break;
@@ -60,7 +60,7 @@ void scene_AttractRankingPagesLoop(void) {
             FUN_003236d0();
             g_4155c0 = 20;
     case 20:
-            FUN_00323890(12, 1, 0);
+            director_createCtrlTask(12, 1, 0);
             g_4155c0 = 21;
         }
         break;

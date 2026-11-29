@@ -29,14 +29,14 @@ void FUN_001902f0(Fun1902f0Obj *obj)
             } else {
                 w->sel = 0x30;
             }
-            FUN_00323890(w->sel, 1, 2);
+            director_createCtrlTask(w->sel, 1, 2);
         } else {
             if (g_sides[w->side].b05 == 1) {
                 w->sel = 0x36;
             } else {
                 w->sel = 0x2B;
             }
-            FUN_00323890(w->sel, 1, 2);
+            director_createCtrlTask(w->sel, 1, 2);
         }
         w->state = 1;
     case 1:
@@ -47,15 +47,15 @@ void FUN_001902f0(Fun1902f0Obj *obj)
     case 0x10:
         if (w->side != 0) {
             if (g_sides[w->side].b05 == 1) {
-                FUN_00323890(0x39, 1, 2);
+                director_createCtrlTask(0x39, 1, 2);
             } else {
-                FUN_00323890(0x31, 1, 2);
+                director_createCtrlTask(0x31, 1, 2);
             }
         } else {
             if (g_sides[w->side].b05 == 1) {
-                FUN_00323890(0x37, 1, 2);
+                director_createCtrlTask(0x37, 1, 2);
             } else {
-                FUN_00323890(0x2C, 1, 2);
+                director_createCtrlTask(0x2C, 1, 2);
             }
         }
         w->state = 0x11;
@@ -64,15 +64,15 @@ void FUN_001902f0(Fun1902f0Obj *obj)
         break;
     case 0x20:
         if (w->side != 0) {
-            FUN_00323890(0x31, 1, 2);
-            FUN_00323890(0x32, 1, 2);
-            FUN_00323890(0x33, 1, 2);
-            FUN_00323890(0x34, 1, 2);
+            director_createCtrlTask(0x31, 1, 2);
+            director_createCtrlTask(0x32, 1, 2);
+            director_createCtrlTask(0x33, 1, 2);
+            director_createCtrlTask(0x34, 1, 2);
         } else {
-            FUN_00323890(0x2C, 1, 2);
-            FUN_00323890(0x2D, 1, 2);
-            FUN_00323890(0x2E, 1, 2);
-            FUN_00323890(0x2F, 1, 2);
+            director_createCtrlTask(0x2C, 1, 2);
+            director_createCtrlTask(0x2D, 1, 2);
+            director_createCtrlTask(0x2E, 1, 2);
+            director_createCtrlTask(0x2F, 1, 2);
         }
         w->state = 0x21;
         break;

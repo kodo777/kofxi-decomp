@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00328300 0x328300, 48 bytes */
-int FUN_00328300(unsigned short *a, unsigned short *b)
+/* director_ctrlOpWait 0x328300, 48 bytes */
+/* desc: Control opcode that holds the script for the given number of frames. */
+int director_ctrlOpWait(unsigned short *a, unsigned short *b)
 {
     b[7] = b[7] + 1;
     if (b[7] >= *a) {

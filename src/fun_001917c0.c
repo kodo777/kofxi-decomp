@@ -10,7 +10,7 @@ void FUN_001917c0(void *arg0)
 
     switch (p[1]) {
     case 0:
-        FUN_00323890(0, 1, 2);
+        director_createCtrlTask(0, 1, 2);
         p[1] = 1;
     case 1:
         if (FUN_00323b40(0, 2) == 0) {

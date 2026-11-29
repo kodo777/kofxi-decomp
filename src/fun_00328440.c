@@ -8,8 +8,9 @@ typedef struct {
     char pad4[0x6c]; int i138;
 } F328440Obj;
 
-/* FUN_00328440 0x328440, 352 bytes */
-int FUN_00328440(F328440Rec *r, F328440Obj *o)
+/* director_spriteOpResetFrame 0x328440, 352 bytes */
+/* desc: Sprite opcode that reloads size, alpha and related fields from the current frame record. */
+int director_spriteOpResetFrame(F328440Rec *r, F328440Obj *o)
 {
     int m;
     r = &o->tbl[o->idx];

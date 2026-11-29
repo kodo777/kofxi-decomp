@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 98.7%: fixed y store order (y[0]=y[2]=y, y[1]=y[3]=y+h), q computed+stored BEFORE ox/oy (90->98.7), q->x[i]/q->y[i] indexing, 2nd expr a*s+b*c (fixes mtc1 order). Remaining: reg allocation only - ox/oy/strength-reduced ptr s4/s3/s5 vs target s5/s4/s3, sin/cos results fs0/fs1 swapped. Untried: float decl order with this layout, ox/oy decl/placement inside loop scope, explicit ptr with new layout */
 #include "symbols.h"
 
-extern float FUN_00312900(int a);
+extern float math_cosDeg(int a);
 
 typedef struct Quad {
     int x[4];
@@ -31,7 +31,7 @@ void FUN_00302f50(int x, int y, int p2, unsigned w, unsigned h, int p5, int p6, 
     ox = x + (w >> 1);
     oy = y + (h >> 1);
     s = math_sinDeg(ang);
-    c = FUN_00312900(ang);
+    c = math_cosDeg(ang);
     for (i = 0; i < 4; i++) {
         int a, b;
         q->x[i] -= ox;

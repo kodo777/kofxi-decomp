@@ -8,7 +8,7 @@ int FUN_0032c3e0(unsigned short *a0, char *a1)
     if (((unsigned char *)a1)[0x274] & 2) {
         char *r;
         int i = id & 0xffff;
-        r = FUN_00323890(i, 2, 1);
+        r = director_createCtrlTask(i, 2, 1);
         if (r) {
             FUN_00322eb0(id, 2, 1, *(float *)(a1 + 4), 0.001f);
             *(short *)(*(char **)(r + 0x10) + 0x1a) = *(unsigned char *)(a1 + 0x79);
