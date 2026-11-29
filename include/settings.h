@@ -23,7 +23,7 @@
 #define SETF_3 0x08   /* set at init; scene_CntDemoB takes the continue-demo task path when set (confirmed use) */
 #define SETF_4 0x10   /* set at init; tested at 0x14D7xx */
 #define SETF_5 0x20   /* set at init */
-#define SETF_6 0x40   /* tested by the scene 0x300 callback FUN_00130e30 */
+#define SETF_6 0x40   /* tested by the scene 0x300 callback scene_ModeSetupLoop */
 
 typedef struct Settings {
     unsigned char optB;        /* 0x00 (0x92F358) = g_gameOpts.o2 at init (confirmed copy; meaning unknown) */

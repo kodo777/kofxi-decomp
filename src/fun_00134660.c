@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00134660 0x134660, 96 bytes */
-void FUN_00134660(void)
+/* menu_saveLeaderDoneFlags 0x134660, 96 bytes */
+void menu_saveLeaderDoneFlags(void)
 {
     int i;
     Side *p;

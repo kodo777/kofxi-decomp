@@ -1,11 +1,11 @@
-/* NON-MATCHING best attempt: best 97.9%: only callee-saved register numbering differs (target flag=s0,side=s1,base=s2,b=s4,c=s3,argcopy=s5; ours flag=s2,side=s3,...). Instruction count identical. Tried flag types (uchar/int), inline t!=0 (worse 96.9%), arg copy var, int b/c, int return with uchar cast on FUN_00131e40 */
+/* NON-MATCHING best attempt: best 97.9%: only callee-saved register numbering differs (target flag=s0,side=s1,base=s2,b=s4,c=s3,argcopy=s5; ours flag=s2,side=s3,...). Instruction count identical. Tried flag types (uchar/int), inline t!=0 (worse 96.9%), arg copy var, int b/c, int return with uchar cast on menu_isCharaUnavailable */
 #include "symbols.h"
 
 extern float rand_unitFloat(void);
 extern unsigned char FUN_0018a1c0(void);
 extern void FUN_00311270(void *p, int n);
 extern void FUN_00321410(void *p, int n);
-extern int FUN_00131e40(int a, int b, int c);
+extern int menu_isCharaUnavailable(int a, int b, int c);
 extern void FUN_0014b240(void);
 
 /* FUN_0013b460 0x13B460, 384 bytes */
@@ -33,7 +33,7 @@ void FUN_0013b460(void)
         FUN_00311270(s + 0x18c, c);
         do {
             v = 48.0f * rand_unitFloat();
-        } while ((unsigned char)FUN_00131e40((unsigned char)flag, v, 1));
+        } while ((unsigned char)menu_isCharaUnavailable((unsigned char)flag, v, 1));
         *(unsigned char *)(s + 0x150) = v;
         *(unsigned char *)(s + 0x14d) = v;
         *(unsigned char *)(s + 0x170) = v;

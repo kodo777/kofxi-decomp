@@ -6,7 +6,7 @@ void FUN_001395b0(int arg)
 {
     g_9bd9d0 = 0xFF;
     FUN_00155940();
-    FUN_001370b0();
+    menu_leaderSelectRelease();
     if (g_9ba208 & 0x100000) {
         scene_change(FUN_0013afc0, arg);
     } else {

@@ -21,7 +21,7 @@ void FUN_0031f390(void) {
     if (g_9e9738 == 0) {
         FUN_00303830();
         FUN_001522e0();
-        FUN_0012ee10();
+        gfx_cyclePalettes();
         FUN_001739c0();
     }
     if (g_9e9738 == 0) {

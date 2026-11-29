@@ -49,7 +49,7 @@ extern char s_35d840[];
 
 extern unsigned short FUN_00171be0(int, int);
 extern int FUN_00132290(int, int, int);
-extern int FUN_00131e40(int, int, int);
+extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
 extern int FUN_00342e90(void);
@@ -258,7 +258,7 @@ void FUN_001325d0(Task *task)
                 s1 = 0x100;
             for (i = 0; i < n; i++) {
                 a->h4 = (&a->bd)[i];
-                if ((s1 & 0xCF00) && !FUN_00131e40(side, a->h4, 1)) {
+                if ((s1 & 0xCF00) && !menu_isCharaUnavailable(side, a->h4, 1)) {
                     s1 = FUN_00171be0(side, 1);
                     if (g_415960)
                         s1 = 0x100;

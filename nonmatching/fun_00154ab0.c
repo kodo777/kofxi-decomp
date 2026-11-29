@@ -425,7 +425,7 @@ void FUN_00154ab0(void)
                 FUN_00155780(i);
                 FUN_001a0870(i);
                 side_flushPending();
-                FUN_00130800();
+                menu_resetSelectTimers();
                 break;
             case 4:
                 if (r != 5)

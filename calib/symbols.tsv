@@ -1,6 +1,6 @@
 0x130000	scene_AttractRanking	confirmed
-0x1300e0	FUN_001300e0	-
-0x130180	FUN_00130180	-
+0x1300e0	scene_AttractRankingLoop	likely
+0x130180	scene_rankingLoadTask	likely
 0x1346c0	scene_AttractLeaderSel	confirmed
 0x14d1f0	slots_releaseAll	guess
 0x14d580	FUN_0014d580	-
@@ -937,8 +937,8 @@
 0x4053c0	s_4053c0	-
 0x1dfbe80	g_1dfbe80	-
 0x3E69B0	s_3e69b0	-
-0x130e70	FUN_00130e70	-
-0x134960	FUN_00134960	-
+0x130e70	scene_ModeSetupExit	likely
+0x134960	scene_LeaderSelectExit	guess
 0x139440	FUN_00139440	-
 0x3dcdb8	s_3dcdb8	-
 0x415cf8	g_415cf8	-
@@ -1136,7 +1136,7 @@
 0x155940	FUN_00155940	-
 0x329840	FUN_00329840	-
 0x3515d0	s_3515d0	-
-0x131c70	FUN_00131c70	-
+0x131c70	menu_charaSelectRelease	likely
 0x155dc0	FUN_00155dc0	-
 0x4158b0	g_4158b0	-
 0x4158a8	g_4158a8	-
@@ -1144,7 +1144,7 @@
 0x3dd320	s_3dd320	-
 0x139620	FUN_00139620	-
 0x1394b0	FUN_001394b0	-
-0x130800	FUN_00130800	-
+0x130800	menu_resetSelectTimers	likely
 0x35dd10	g_35dd10	-
 0x3dd100	s_3dd100	-
 0x3dd410	s_3dd410	-
@@ -1463,7 +1463,7 @@
 0x405528	s_405528	-
 0x9e95d0	g_9e95d0	-
 0x35C2F0	g_35c2f0	-
-0x12E9C0	FUN_0012e9c0	-
+0x12E9C0	gfx_loadCharaPalettePair	likely
 0x392150	g_392150	-
 0x1B9D68	FUN_001b9d68	-
 0x9ba1f8	g_9ba1f8	-
@@ -2079,7 +2079,7 @@
 0x415604	g_415604	-
 0x35c430	s_35c430	-
 0x35c438	s_35c438	-
-0x130360	FUN_00130360	-
+0x130360	scene_rankingPagesTask	likely
 0x3dca70	g_3dca70	-
 0x35e110	g_35e110	-
 0x3dce50	s_3dce50	-
@@ -2705,7 +2705,6 @@
 0x3d2f20	g_3d2f20	-
 0x3d2f40	g_3d2f40	-
 0x3d2f78	g_3d2f78	-
-
 0x35dbc0	g_35dbc0	-	0x48
 0x35dc10	g_35dc10	-	0x18
 0x35dc30	g_35dc30	-	0x24
@@ -2767,7 +2766,7 @@
 0x3d3eb8	g_3d3eb8	-
 0x3dc610	s_3dc610	-
 0x35d450	s_35d450	-
-0x136040	FUN_00136040	-
+0x136040	menu_leaderSelectDirectorTask	likely
 0x1369a0	FUN_001369a0	-
 0x4158d8	g_4158d8	-
 0x4158e4	g_4158e4	-
@@ -2973,3 +2972,24 @@
 0x3C0730	g_3c0730	-
 0x3C0770	g_3c0770	-
 0x3C0790	g_3c0790	-
+0x12ec30	gfx_tryLoadCharaPalettes	guess
+0x12ed00	gfx_tryLoadCharaPalettesAlt	guess
+0x12ee10	gfx_cyclePalettes	likely
+0x130770	scene_rankingRelease	likely
+0x1307e0	scene_setRankingPages	likely
+0x130840	menu_buildCharaUnlockMask	likely
+0x130980	menu_buildRandomTeams	likely
+0x130e30	scene_ModeSetupLoop	guess
+0x130fa0	scene_CharaSelectLoop	likely
+0x131100	scene_CharaSelectExit	likely
+0x131480	menu_charaSelectDirectorTask	likely
+0x131e40	menu_isCharaUnavailable	likely
+0x1334a0	menu_charaSelectPortraitTask	guess
+0x134000	menu_drawPickedTeamTask	likely
+0x134660	menu_saveLeaderDoneFlags	guess
+0x1347f0	menu_shouldSkipLeaderSelect	likely
+0x134930	scene_LeaderSelectLoop	likely
+0x1370b0	menu_leaderSelectRelease	likely
+0x137130	side_resetTeamWithChara	likely
+0x137710	menu_leaderCursorTask	confirmed
+0x1380f0	menu_drawLeaderMemberTask	guess

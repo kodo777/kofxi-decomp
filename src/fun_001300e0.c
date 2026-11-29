@@ -3,8 +3,8 @@
 extern unsigned char g_4155c8;
 extern void side_setReady(void);
 
-/* FUN_001300e0 0x1300E0, 80 bytes */
-void FUN_001300e0(int a)
+/* scene_AttractRankingLoop 0x1300E0, 80 bytes */
+void scene_AttractRankingLoop(int a)
 {
     if (g_4155c8 != 0) {
         side_setReady();

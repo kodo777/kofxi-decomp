@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern unsigned char FUN_0013b010(unsigned char a, unsigned char b);
 
-/* FUN_00137130 0x137130, 304 bytes */
-void FUN_00137130(int arg0, int arg1)
+/* side_resetTeamWithChara 0x137130, 304 bytes */
+void side_resetTeamWithChara(int arg0, int arg1)
 {
     int i;
     Side *s;

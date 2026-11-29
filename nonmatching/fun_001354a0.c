@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.9%: (header now has i4c, pad4c casts replaced so the attempt compiles) remaining: j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1, b2d strength-reduced to s6) + slti at vs v0 at the c>40 test in case 0x10 + jtbl name. Tried this round (no gain or worse): pragma opt_common_subs off (size change, much worse), static inline member_set helper for the loop body (worse, shifts s3/s4), block-local c in the loop (worse), separate counter k (no change), c assigned first in the body (99.5%) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00136040 FUN_00136040_shared_h
-#define FUN_00137130 FUN_00137130_shared_h
+#define menu_leaderSelectDirectorTask FUN_00136040_shared_h
+#define side_resetTeamWithChara FUN_00137130_shared_h
 #define FUN_0013b150 FUN_0013b150_shared_h
 #define FUN_0013b420 FUN_0013b420_shared_h
 #define FUN_0014bd10 FUN_0014bd10_shared_h
@@ -9,8 +9,8 @@
 #define FUN_0019fe60 FUN_0019fe60_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
-#undef FUN_00136040
-#undef FUN_00137130
+#undef menu_leaderSelectDirectorTask
+#undef side_resetTeamWithChara
 #undef FUN_0013b150
 #undef FUN_0013b420
 #undef FUN_0014bd10
@@ -30,12 +30,12 @@ extern char s_35d838[], s_35d450[], s_35d470[], s_3dc610[];
 extern void FUN_00322030();
 extern int FUN_003036a0();
 extern void FUN_003036d0();
-extern int FUN_00131e40(int, int, int);
-extern void FUN_00137130(int, int);
+extern int menu_isCharaUnavailable(int, int, int);
+extern void side_resetTeamWithChara(int, int);
 extern void FUN_0013b420(int);
 extern int FUN_0014bd50(int);
 extern void FUN_0014bd10(void);
-extern void FUN_00136040(int);
+extern void menu_leaderSelectDirectorTask(int);
 extern void FUN_001369a0(int);
 extern void FUN_0019fe60(int);
 extern unsigned char FUN_0013b150(unsigned short);
@@ -69,7 +69,7 @@ void FUN_001354a0(int arg)
                     case 1:
                         do {
                             r = 48.0f * rand_unitFloat();
-                        } while (FUN_00131e40(i, r, 1));
+                        } while (menu_isCharaUnavailable(i, r, 1));
                         m->charaId = r;
                         break;
                     case 2:
@@ -96,31 +96,31 @@ void FUN_001354a0(int arg)
                 switch (g_9bda08) {
                 case 0:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x21);
+                    side_resetTeamWithChara(i, 0x21);
                     break;
                 case 1:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x22);
+                    side_resetTeamWithChara(i, 0x22);
                     break;
                 case 2:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x23);
+                    side_resetTeamWithChara(i, 0x23);
                     break;
                 case 3:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x24);
+                    side_resetTeamWithChara(i, 0x24);
                     break;
                 case 4:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x25);
+                    side_resetTeamWithChara(i, 0x25);
                     break;
                 case 5:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x26);
+                    side_resetTeamWithChara(i, 0x26);
                     break;
                 case 6:
                     s->b05 = 1;
-                    FUN_00137130(i, 0x27);
+                    side_resetTeamWithChara(i, 0x27);
                     break;
                 case 7:
                 default:
@@ -134,15 +134,15 @@ void FUN_001354a0(int arg)
                                     goto reset;
                                 }
                                 s->b05 = 1;
-                                FUN_00137130(i, (unsigned char)y);
+                                side_resetTeamWithChara(i, (unsigned char)y);
                                 break;
                             }
                             s->b05 = 1;
-                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
+                            side_resetTeamWithChara(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
                         } else if (t == 3) {
                             if (g_gameMode == 7 && g_challenge.b2c != 0xFF) {
                                 s->b05 = 1;
-                                FUN_00137130(i, g_challenge.b2c);
+                                side_resetTeamWithChara(i, g_challenge.b2c);
                             } else {
                                 s->b05 = 1;
                                 FUN_0013b420(i);
@@ -154,9 +154,9 @@ void FUN_001354a0(int arg)
                                     if (g_challenge.b30 == 1) {
                                         s->b05 = 1;
                                         if ((unsigned char)y == 0xFE) {
-                                            FUN_00137130(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
+                                            side_resetTeamWithChara(i, (unsigned char)g_415ae0[g_9bd9f8][i][(unsigned char)(3.0f * rand_unitFloat())]);
                                         } else {
-                                            FUN_00137130(i, (unsigned char)y);
+                                            side_resetTeamWithChara(i, (unsigned char)y);
                                         }
                                         break;
                                     }
@@ -288,7 +288,7 @@ void FUN_001354a0(int arg)
         if (FUN_0014bd50(1)) {
             g_4158c0 = 0;
             if (g_settings.playStyle == 0)
-                scene_change(FUN_00136040, arg);
+                scene_change(menu_leaderSelectDirectorTask, arg);
             else
                 scene_change(FUN_001369a0, arg);
         }

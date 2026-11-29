@@ -11,10 +11,10 @@ extern int FUN_001983b0();
 extern void FUN_003225e0();
 extern void FUN_00322030();
 extern int FUN_003036a0();
-extern void FUN_00130360(int);
+extern void scene_rankingPagesTask(int);
 
-/* FUN_00130180 0x130180, 480 bytes */
-void FUN_00130180(int arg)
+/* scene_rankingLoadTask 0x130180, 480 bytes */
+void scene_rankingLoadTask(int arg)
 {
     int tmp;
     int i;
@@ -54,7 +54,7 @@ void FUN_00130180(int arg)
             } while (++i == 0);
             FUN_0018f460();
             g_4155c0 = 0;
-            scene_change(FUN_00130360, arg);
+            scene_change(scene_rankingPagesTask, arg);
         }
         break;
     }

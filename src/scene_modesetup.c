@@ -7,7 +7,7 @@ extern unsigned char g_9bda08;
 extern unsigned char g_9bd9f8;
 extern int           g_9bda10;
 extern void side_setReady(void);
-extern void FUN_00130840(int);
+extern void menu_buildCharaUnlockMask(int);
 extern void gfx_setFadeColors(int, int, int);
 extern int  FUN_00342e60(void);
 
@@ -82,9 +82,9 @@ void scene_ModeSetup(int p)
         break;
     }
     FUN_001507e0();
-    FUN_00130980(0);
-    FUN_00130840(1);
+    menu_buildRandomTeams(0);
+    menu_buildCharaUnlockMask(1);
     gfx_setFadeColors(0, 0, 0);
     setSceneId(0x300);
-    scene_change(FUN_00130e30, p);
+    scene_change(scene_ModeSetupLoop, p);
 }

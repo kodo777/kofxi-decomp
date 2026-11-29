@@ -2,15 +2,15 @@
 
 extern char g_4158b8;
 
-/* FUN_00134930 0x134930, 64 bytes */
-void FUN_00134930(int a)
+/* scene_LeaderSelectLoop 0x134930, 64 bytes */
+void scene_LeaderSelectLoop(int a)
 {
     if (g_4158b8) {
-        scene_change(FUN_00134960, a);
+        scene_change(scene_LeaderSelectExit, a);
     }
 }
 
-void FUN_00134960(int a)
+void scene_LeaderSelectExit(int a)
 {
     scene_change(FUN_00139440, a);
 }

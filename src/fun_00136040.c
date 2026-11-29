@@ -39,12 +39,12 @@ extern char s_3dc658[];
 extern char s_3dc668[];
 extern char s_3dc678[];
 extern char s_3dc688[];
-extern void FUN_00137710(void);
+extern void menu_leaderCursorTask(void);
 extern int FUN_00323b40(int, int);
 extern void side_resetByMode(void);
 
-/* FUN_00136040 0x136040, 2400 bytes */
-void FUN_00136040(void)
+/* menu_leaderSelectDirectorTask 0x136040, 2400 bytes */
+void menu_leaderSelectDirectorTask(void)
 {
     int A[6][3] = { {0x34, 0, 0}, {0x96, 0x96, 0}, {0x96, 0x34, 0x96},
                     {0x1BC, 0, 0}, {0x15A, 0x15A, 0}, {0x15A, 0x1BC, 0x15A} };
@@ -115,13 +115,13 @@ void FUN_00136040(void)
         {
             Task *t0;
             Pb *pb;
-            t0 = task_create(FUN_00137710, s_3dc658, 11, 3, 0);
+            t0 = task_create(menu_leaderCursorTask, s_3dc658, 11, 3, 0);
             pb = t0->work;
             pb->b0 = 0;
             pb->b1 = 0;
             pb->b2 = -1;
             g_415c28[pb->b0] = t0;
-            t0 = task_create(FUN_00137710, s_3dc668, 11, 3, 0);
+            t0 = task_create(menu_leaderCursorTask, s_3dc668, 11, 3, 0);
             pb = t0->work;
             pb->b0 = 1;
             pb->b1 = 0;
@@ -152,7 +152,7 @@ void FUN_00136040(void)
             for (i = 0; i < g_sides[s].b05; i++) {
                 Pd *p;
                 int r = s * 3 + (g_sides[s].b05 - 1);
-                t = task_create(FUN_001380f0, s_3dc650, 13, 0xB4, 0);
+                t = task_create(menu_drawLeaderMemberTask, s_3dc650, 13, 0xB4, 0);
                 p = (Pd *)t->work;
                 p->w0 = s;
                 p->w4 = i;

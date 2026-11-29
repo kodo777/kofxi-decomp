@@ -21,7 +21,7 @@ typedef struct SideMember {
     unsigned char m00;         /* 0x00 likely u8 */
     unsigned char m01;         /* 0x01 lbu/sb (likely) */
     unsigned char pad02[2];
-    unsigned char charaId;     /* 0x04 lbu; compared with character ids 30, 47 by FUN_00131e40 (likely) */
+    unsigned char charaId;     /* 0x04 lbu; compared with character ids 30, 47 by menu_isCharaUnavailable (likely) */
     unsigned char m05;         /* 0x05 likely */
     unsigned char m06;         /* 0x06 likely */
     unsigned char pad07;
@@ -41,8 +41,8 @@ typedef struct SideVec { short a, b, c; } SideVec;
 /* 0x9BDB50: per-side record, 0x248 bytes, 4 of them (loops run i < g_9bdaa0, which scene_ModeSetup sets to 2). */
 typedef struct Side {
     unsigned char b00;         /* 0x000 */
-    unsigned char b01;         /* 0x001 = 0 or 0xFF depending on g_settings.playStyle (FUN_00137130, likely) */
-    unsigned char b02;         /* 0x002 cleared by FUN_00137130 (likely) */
+    unsigned char b01;         /* 0x001 = 0 or 0xFF depending on g_settings.playStyle (side_resetTeamWithChara, likely) */
+    unsigned char b02;         /* 0x002 cleared by side_resetTeamWithChara (likely) */
     unsigned char b03;         /* 0x003 lbu (likely) */
     unsigned char b04;         /* 0x004 sb (likely) */
     unsigned char b05;         /* 0x005 lbu (likely) */
@@ -74,7 +74,7 @@ typedef struct Side {
     int           i44;        /* 0x044 passed to FUN_0017c330 (confirmed) */
     int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */
     int           i4c;         /* 0x04C lw/sw; += g_9bda90[side] when bit side of g_9bdb00 is set, copied to i44 by FUN_0030da70 (confirmed int) */
-    unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by FUN_00134660 (confirmed) */
+    unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by menu_saveLeaderDoneFlags (confirmed) */
     unsigned char pad51[0x54 - 0x51];
     int           i54, i58, i5c, i60; /* 0x054..0x060 lw, copied to the result globals g_9b4158/4160/4164/415c by FUN_0015e5d0 when playStyle != 0 (confirmed int) */
     int           w64[3];      /* 0x064 cleared by side_clearStats (confirmed int) */

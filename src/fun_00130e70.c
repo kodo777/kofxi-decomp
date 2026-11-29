@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 /* fun_00130e70 0x130E70, 112 bytes */
-void FUN_00130e70(int p)
+void scene_ModeSetupExit(int p)
 {
     g_9bd9d0 = 0xFF;
     FUN_00155940();

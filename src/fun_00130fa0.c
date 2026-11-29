@@ -21,8 +21,8 @@ static inline void swapSlot(unsigned char *cur, unsigned char val)
     }
 }
 
-/* FUN_00130fa0 0x130FA0, 352 bytes */
-void FUN_00130fa0(int arg)
+/* scene_CharaSelectLoop 0x130FA0, 352 bytes */
+void scene_CharaSelectLoop(int arg)
 {
     g_4159b0 &= 0x7f;
     g_4159b1 &= 0x7f;
@@ -34,6 +34,6 @@ void FUN_00130fa0(int arg)
     g_4159b8++;
     if (g_415950 != 0) {
         side_setReady();
-        scene_change(FUN_00131100, arg);
+        scene_change(scene_CharaSelectExit, arg);
     }
 }

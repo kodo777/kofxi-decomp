@@ -4,8 +4,8 @@ extern signed char g_35c4a0[11][3];   /* 0x35C4A0 */
 extern unsigned short g_415ae0[9][4][3];             /* 0x132240 */
 float rand_unitFloat(void);             /* 0x19F120 */
 
-/* FUN_00130980 0x130980, 512 bytes */
-void FUN_00130980(int arg)
+/* menu_buildRandomTeams 0x130980, 512 bytes */
+void menu_buildRandomTeams(int arg)
 {
     signed char sel = -1;
     char used[21];

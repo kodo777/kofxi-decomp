@@ -17,8 +17,8 @@ extern unsigned char g_4159a0[];
 extern int FUN_00171b30(int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 
-/* FUN_00137710 0x137710, 1168 bytes */
-void FUN_00137710(PickTask *task)
+/* menu_leaderCursorTask 0x137710, 1168 bytes */
+void menu_leaderCursorTask(PickTask *task)
 {
     int tbl[3][2] = { { 1, 2 }, { 0, 2 }, { 0, 1 } };
     unsigned short pad;

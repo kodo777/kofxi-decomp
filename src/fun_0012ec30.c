@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0012ec30 0x12EC30, 208 bytes */
-int FUN_0012ec30(unsigned char *p, int kind)
+/* gfx_tryLoadCharaPalettes 0x12EC30, 208 bytes */
+int gfx_tryLoadCharaPalettes(unsigned char *p, int kind)
 {
     switch ((unsigned char)kind) {
     case 0:
@@ -17,6 +17,6 @@ int FUN_0012ec30(unsigned char *p, int kind)
         break;
     }
     g_411d10 = FUN_0032c8b0(5, g_35c2f0[p[4]]);
-    FUN_0012e9c0(g_411d10, kind, p[4], p[5], p[6]);
+    gfx_loadCharaPalettePair(g_411d10, kind, p[4], p[5], p[6]);
     return 1;
 }

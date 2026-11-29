@@ -143,7 +143,7 @@ int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, return
 void FUN_00156350(int a, SceneFn b);   /* 0x156350: FUN_00156380(a); scene_setNext(b); */
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
 void FUN_00155940(void);               /* 0x155940 */
-void FUN_00131c70(void);               /* 0x131c70 */
+void menu_charaSelectRelease(void);               /* 0x131c70 */
 extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
 void FUN_00329840(int p);              /* 0x329840 */
@@ -780,7 +780,7 @@ typedef struct { short v[32]; } Tbl3630a0;
 extern Tbl3630a0 g_tbl_3630a0;
 extern int FUN_00173330(int a, int b, int c);
 extern unsigned char g_35c2f0[];
-extern void FUN_0012e9c0(int, int, int, int, int);
+extern void gfx_loadCharaPalettePair(int, int, int, int, int);
 extern char s_3df5f0[];
 extern char s_3df610[];
 extern char *volatile g_3d4098;
@@ -917,6 +917,6 @@ extern void FUN_001a08b0(unsigned char);  /* 0x1A08B0 */
 extern void FUN_001a0900(void);       /* 0x1A0900 */
 extern void FUN_001a0790(void);       /* 0x1A0790 */
 extern void FUN_003054d0();           /* 0x3054D0 */
-extern void FUN_00130800(void);       /* 0x130800 */
+extern void menu_resetSelectTimers(void);       /* 0x130800 */
 
 #include "funcs.h"   /* one prototype per function (scripts/funcs.py, docs/PASS-PLAN.md T5); declarations above stay where they are */

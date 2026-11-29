@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00130800(void);
+extern void menu_resetSelectTimers(void);
 extern char s_3dc708[];
 extern char g_4158b0;
 extern char g_4158a8;
@@ -11,6 +11,6 @@ void FUN_00139440(int arg)
     g_4158b0 = 0;
     g_4158a8 = 0;
     task_create(FUN_00139620, s_3dc708, 9, 4, 0);
-    FUN_00130800();
+    menu_resetSelectTimers();
     scene_change(FUN_001394b0, arg);
 }

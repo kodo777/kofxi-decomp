@@ -4,9 +4,9 @@
 #define FUNCS_H
 unsigned char FUN_0012e830(unsigned short, unsigned char);                                 /* 0x12E830 */
 int FUN_0012e8c0(unsigned int);                                                            /* 0x12E8C0 */
-int FUN_0012ed00(unsigned char *, int);                                                    /* 0x12ED00 */
+int gfx_tryLoadCharaPalettesAlt(unsigned char *, int);                                                    /* 0x12ED00 */
 int FUN_0012edd0(void);                                                                    /* 0x12EDD0 */
-int FUN_0012ee10(void);                                                                    /* 0x12EE10 */
+int gfx_cyclePalettes(void);                                                                    /* 0x12EE10 */
 void FUN_0012eef0(char *);                                                                 /* 0x12EEF0 */
 float math_fabsf(float);                                                                   /* 0x12EFB0 */
 int FUN_0012f700(int, int, int);                                                           /* 0x12F700 */
@@ -16,35 +16,35 @@ float FUN_0012fb50(float, unsigned int, unsigned char);                         
 void FUN_0012fdf0(unsigned int, int);                                                      /* 0x12FDF0 */
 void FUN_0012fff0(void);                                                                   /* 0x12FFF0 */
 void scene_AttractRanking(int);                                                            /* 0x130000 */
-void FUN_001300e0(int);                                                                    /* 0x1300E0 */
+void scene_AttractRankingLoop(int);                                                                    /* 0x1300E0 */
 void FUN_00130130(int);                                                                    /* 0x130130 */
-void FUN_00130180(int);                                                                    /* 0x130180 */
-void FUN_00130770(void);                                                                   /* 0x130770 */
-void FUN_001307e0(unsigned char, unsigned char);                                           /* 0x1307E0 */
-void FUN_00130980(int);                                                                    /* 0x130980 */
-void FUN_00130e30(int);                                                                    /* 0x130E30 */
-void FUN_00130e70(int);                                                                    /* 0x130E70 */
-void FUN_00130fa0(int);                                                                    /* 0x130FA0 */
-void FUN_00131100(int);                                                                    /* 0x131100 */
-void FUN_00131480(void);                                                                   /* 0x131480 */
+void scene_rankingLoadTask(int);                                                                    /* 0x130180 */
+void scene_rankingRelease(void);                                                                   /* 0x130770 */
+void scene_setRankingPages(unsigned char, unsigned char);                                           /* 0x1307E0 */
+void menu_buildRandomTeams(int);                                                                    /* 0x130980 */
+void scene_ModeSetupLoop(int);                                                                    /* 0x130E30 */
+void scene_ModeSetupExit(int);                                                                    /* 0x130E70 */
+void scene_CharaSelectLoop(int);                                                                    /* 0x130FA0 */
+void scene_CharaSelectExit(int);                                                                    /* 0x131100 */
+void menu_charaSelectDirectorTask(void);                                                                   /* 0x131480 */
 int FUN_00131cd0(void);                                                                    /* 0x131CD0 */
 void FUN_00132240(void);                                                                   /* 0x132240 */
 unsigned int FUN_00132290(int, unsigned short, int);                                       /* 0x132290 */
-void FUN_001334a0(int *);                                                                  /* 0x1334A0 */
+void menu_charaSelectPortraitTask(int *);                                                                  /* 0x1334A0 */
 void FUN_001338a0(int *);                                                                  /* 0x1338A0 */
-void FUN_00134000(int *);                                                                  /* 0x134000 */
-void FUN_00134660(void);                                                                   /* 0x134660 */
+void menu_drawPickedTeamTask(int *);                                                                  /* 0x134000 */
+void menu_saveLeaderDoneFlags(void);                                                                   /* 0x134660 */
 void scene_AttractLeaderSel(int);                                                          /* 0x1346C0 */
-int FUN_001347f0(void);                                                                    /* 0x1347F0 */
+int menu_shouldSkipLeaderSelect(void);                                                                    /* 0x1347F0 */
 void scene_LeaderSelect(int);                                                              /* 0x134850 */
-void FUN_00134930(int);                                                                    /* 0x134930 */
-void FUN_00134960(int);                                                                    /* 0x134960 */
-void FUN_00136040(void);                                                                   /* 0x136040 */
-void FUN_001370b0(void);                                                                   /* 0x1370B0 */
-void FUN_00137130(int, int);                                                               /* 0x137130 */
+void scene_LeaderSelectLoop(int);                                                                    /* 0x134930 */
+void scene_LeaderSelectExit(int);                                                                    /* 0x134960 */
+void menu_leaderSelectDirectorTask(void);                                                                   /* 0x136040 */
+void menu_leaderSelectRelease(void);                                                                   /* 0x1370B0 */
+void side_resetTeamWithChara(int, int);                                                               /* 0x137130 */
 void FUN_00137ba0(int *);                                                                  /* 0x137BA0 */
 void FUN_00137fc0(int *);                                                                  /* 0x137FC0 */
-void FUN_001380f0(int *);                                                                  /* 0x1380F0 */
+void menu_drawLeaderMemberTask(int *);                                                                  /* 0x1380F0 */
 void FUN_00138c50(int *);                                                                  /* 0x138C50 */
 void FUN_00139440(int);                                                                    /* 0x139440 */
 void FUN_001394b0(int);                                                                    /* 0x1394B0 */

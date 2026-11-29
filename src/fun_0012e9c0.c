@@ -5,8 +5,8 @@ extern char D_9BF240[];
 extern char D_9E7EE0[];
 extern void *FUN_0019f680(void *p, char *v, int n);
 
-/* FUN_0012e9c0 0x12E9C0, 624 bytes */
-void FUN_0012e9c0(int src, int a, int b, int c, int d)
+/* gfx_loadCharaPalettePair 0x12E9C0, 624 bytes */
+void gfx_loadCharaPalettePair(int src, int a, int b, int c, int d)
 {
     int i, j;
     short *p;

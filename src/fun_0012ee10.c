@@ -4,8 +4,8 @@ extern unsigned int g_411d18;
 extern int g_4151f0;
 extern unsigned short g_411df0[16][16];
 
-/* FUN_0012ee10 0x12EE10, 224 bytes */
-int FUN_0012ee10(void)
+/* gfx_cyclePalettes 0x12EE10, 224 bytes */
+int gfx_cyclePalettes(void)
 {
     int i, j;
     if (!(g_411d18 & 1)) {

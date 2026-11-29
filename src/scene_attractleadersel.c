@@ -12,9 +12,9 @@ extern int           g_9bda10;
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void slots32_release(void);
-extern void FUN_00130840(int);
+extern void menu_buildCharaUnlockMask(int);
 extern void side_setReady(void);
-extern void FUN_00130800(void);
+extern void menu_resetSelectTimers(void);
 
 void scene_AttractLeaderSel(int p)
 {
@@ -33,8 +33,8 @@ void scene_AttractLeaderSel(int p)
     g_9bd9f8 = 0;
     g_9bda10 = 0;
     FUN_001507e0();
-    FUN_00130980(0);
-    FUN_00130840(0);
+    menu_buildRandomTeams(0);
+    menu_buildCharaUnlockMask(0);
     g_gameMode = GM_ARCADE;
     g_settings.playStyle = 0;
     g_settings.opt0 = g_gameOpts.o0;
@@ -43,12 +43,12 @@ void scene_AttractLeaderSel(int p)
     setSceneId(0x104);
     scene_setNext(scene_AttractDemoFight);
     side_setReady();
-    FUN_00134660();
+    menu_saveLeaderDoneFlags();
     scene_setLabel("LEADER SEL DEBUG");
-    scene_change(FUN_00134930, p);
+    scene_change(scene_LeaderSelectLoop, p);
 }
-/* FUN_001347f0 0x1347F0, 96 bytes */
-int FUN_001347f0(void)
+/* menu_shouldSkipLeaderSelect 0x1347F0, 96 bytes */
+int menu_shouldSkipLeaderSelect(void)
 {
     if (g_sceneId == 0x102) {
         return 0;
@@ -71,16 +71,16 @@ void scene_LeaderSelect(int p)
     slots32_release();
     g_4158c0 = 0;
     g_4158b8 = 0;
-    if (FUN_001347f0()) {
+    if (menu_shouldSkipLeaderSelect()) {
         FUN_00134970();
         scene_change(scene_GamePlay, p);
         return;
     }
     task_create(FUN_001354a0, "LeaderDirector", 9, 4, 0);
     setSceneId(0x302);
-    FUN_00130800();
-    FUN_00134660();
+    menu_resetSelectTimers();
+    menu_saveLeaderDoneFlags();
     scene_setLabel("LEADER SELECT");
     scene_setNext(scene_GamePlay);
-    scene_change(FUN_00134930, p);
+    scene_change(scene_LeaderSelectLoop, p);
 }

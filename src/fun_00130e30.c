@@ -2,9 +2,9 @@
 
 extern void side_setReady(void);
 
-/* FUN_00130e30 0x130E30, 64 bytes */
-void FUN_00130e30(int a)
+/* scene_ModeSetupLoop 0x130E30, 64 bytes */
+void scene_ModeSetupLoop(int a)
 {
     side_setReady();
-    scene_change(FUN_00130e70, a);
+    scene_change(scene_ModeSetupExit, a);
 }

@@ -27,8 +27,8 @@ extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
     FUN_0013adf0(&l, 0, PX, PY, PF, U % 18 * 56, U / 18 * 56 + 616, 56, 56, \
                  PP, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
 
-/* FUN_00134000 0x134000, 1632 bytes */
-void FUN_00134000(int *arg)
+/* menu_drawPickedTeamTask 0x134000, 1632 bytes */
+void menu_drawPickedTeamTask(int *arg)
 {
     char buf[584];
     EL l;

@@ -2,7 +2,7 @@
 extern int FUN_0014b730(int, int, int);
 
 extern int FUN_0018e810(int);
-extern int FUN_0012ec30(void);
+extern int gfx_tryLoadCharaPalettes(void);
 extern int FUN_0014b540(int, int, int);
 
 /* FUN_003212a0 0x3212A0, 368 bytes */
@@ -17,7 +17,7 @@ int FUN_003212a0(unsigned char *p, int a1)
         break;
     case 1:
         if (g_3663c0 == -1) {
-            if (FUN_0012ec30()) g_1dc03d8++;
+            if (gfx_tryLoadCharaPalettes()) g_1dc03d8++;
         }
         break;
     case 2:

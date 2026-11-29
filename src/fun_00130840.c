@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00130840 0x130840, 320 bytes */
-void FUN_00130840(void)
+/* menu_buildCharaUnlockMask 0x130840, 320 bytes */
+void menu_buildCharaUnlockMask(void)
 {
     g_415a98 = 0;
     if (g_gameMode == GM_NETWORK_13 && FUN_00342e60() == 0)

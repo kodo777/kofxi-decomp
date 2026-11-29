@@ -28,7 +28,7 @@ void FUN_00155780(int side)
 {
     FUN_0019f740((unsigned char)side);
     FUN_00155780_body(side);
-    FUN_001307e0(0, 0);
+    scene_setRankingPages(0, 0);
     g_9bd9d8 = 0;
     FUN_0014e0e0();
 }

@@ -11,7 +11,7 @@ extern void FUN_001a4b00(void);
 extern void FUN_0032c7d0(void);
 extern void side_setReady(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void FUN_00130800(void);
+extern void menu_resetSelectTimers(void);
 
 void scene_CharaSelect(int p)
 {
@@ -26,8 +26,8 @@ void scene_CharaSelect(int p)
     g_415958 = 0;
     g_415950 = 0;
     task_create(FUN_00131170, s_3dc4e0, 9, 4, 0);
-    scene_change(FUN_00130fa0, p);
+    scene_change(scene_CharaSelectLoop, p);
     g_4158c0 = 0;
-    FUN_00130800();
+    menu_resetSelectTimers();
     g_415960 = 0;
 }

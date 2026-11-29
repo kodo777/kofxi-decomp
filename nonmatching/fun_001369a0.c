@@ -102,7 +102,7 @@ void FUN_001369a0(void)
             g_415c00[d->b0] = t;
             for (i = 0, sd = g_sides, i3 = 0, q = tabE[0]; i < 2; i++, sd++, i3 += 3, q += 3) {
                 for (j = 0; j < (n = sd->b05); j++) {
-                    t = task_create(FUN_001380f0, s_3dc650, 13, 0xb4, 0);
+                    t = task_create(menu_drawLeaderMemberTask, s_3dc650, 13, 0xb4, 0);
                     e = (T3 *)t->work;
                     e->i = i;
                     e->j = j;

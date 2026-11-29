@@ -6,8 +6,8 @@ extern int g_415608;
 extern void FUN_0019f300(char *s);
 extern void FUN_0018f5a0(void);
 
-/* FUN_00131c70 0x131C70, 96 bytes */
-void FUN_00131c70(void)
+/* menu_charaSelectRelease 0x131C70, 96 bytes */
+void menu_charaSelectRelease(void)
 {
     unsigned int i;
     int *p;

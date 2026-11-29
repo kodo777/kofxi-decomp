@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_00131e40 0x131E40, 1024 bytes */
+/* menu_isCharaUnavailable 0x131E40, 1024 bytes */
 static inline int sub(unsigned short id, int flag)
 {
     int r = 0;
@@ -90,7 +90,7 @@ static inline int team(int player, unsigned short id, int r)
     return r;
 }
 
-int FUN_00131e40(int player, unsigned short id, int flag)
+int menu_isCharaUnavailable(int player, unsigned short id, int flag)
 {
     int r;
 

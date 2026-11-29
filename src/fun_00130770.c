@@ -3,7 +3,7 @@ extern void FUN_0019f300(char *s);
 extern void FUN_0018f5a0(void);
 
 /* fun_00130770 0x130770, 112 bytes */
-void FUN_00130770(void)
+void scene_rankingRelease(void)
 {
     int i;
 

@@ -22,8 +22,8 @@ extern int FUN_00323b70(int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_003541d0(int, void *);
 
-/* FUN_00131480 0x131480, 2032 bytes */
-void FUN_00131480(void)
+/* menu_charaSelectDirectorTask 0x131480, 2032 bytes */
+void menu_charaSelectDirectorTask(void)
 {
     int i, j;
     unsigned short *p;
@@ -114,12 +114,12 @@ void FUN_00131480(void)
             FUN_003541d0(1, a);
         if (g_gameMode == 0xD && FUN_00342e90() && g_sides[1].b0a == 1)
             a->bc = 1;
-        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->work;
+        b = task_create(menu_drawPickedTeamTask, s_3dc510, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x6c, 0);
-        b = task_create(FUN_00134000, s_3dc510, 12, 12, 0)->work;
+        b = task_create(menu_drawPickedTeamTask, s_3dc510, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;
@@ -134,12 +134,12 @@ void FUN_00131480(void)
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = FUN_00322e60(0x73, 0);
-        c = task_create(FUN_001334a0, s_3dc538, 12, 16, 0)->work;
+        c = task_create(menu_charaSelectPortraitTask, s_3dc538, 12, 16, 0)->work;
         c->i0 = 0;
         c->h8 = 0;
         c->ha = 0;
         c->fc = FUN_00322e60(3, 0);
-        c = task_create(FUN_001334a0, s_3dc540, 12, 16, 0)->work;
+        c = task_create(menu_charaSelectPortraitTask, s_3dc540, 12, 16, 0)->work;
         c->i0 = 1;
         c->h8 = 0;
         c->ha = 0;

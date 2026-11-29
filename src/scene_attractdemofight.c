@@ -9,7 +9,7 @@ extern void gfx_setFadeColors(int, int, int);
 void scene_AttractDemoFight(int p)
 {
     setSceneId(0x102);
-    FUN_001307e0(0, 0);
+    scene_setRankingPages(0, 0);
     scene_setNext(scene_AttractRanking);
     g_9bda38 = 1200;
     gfx_setFadeColors(0, 0, 0);

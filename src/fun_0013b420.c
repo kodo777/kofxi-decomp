@@ -8,5 +8,5 @@ void FUN_0013b420(int a)
 {
     g_415bf0 = 0;
     FUN_0013b290();
-    FUN_00137130(a, FUN_0013b360());
+    side_resetTeamWithChara(a, FUN_0013b360());
 }

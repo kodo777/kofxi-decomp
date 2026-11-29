@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00131e40(int player, int id, int flag);
+extern int menu_isCharaUnavailable(int player, int id, int flag);
 
 #define T(i, k) (((unsigned char *)g_35c550)[(unsigned short)(i) * 10 + (k)])
 
@@ -15,7 +15,7 @@ extern int FUN_00131e40(int player, int id, int flag);
             s0 = x;                   \
             s1 = x;                   \
         }                             \
-    } while (FUN_00131e40(player, x, 0))
+    } while (menu_isCharaUnavailable(player, x, 0))
 
 /* FUN_00132290 0x132290, 832 bytes */
 unsigned int FUN_00132290(int player, unsigned short id, int mode)
@@ -40,7 +40,7 @@ unsigned int FUN_00132290(int player, unsigned short id, int mode)
     case 4:
         do {
             s0 = (unsigned short)(48.0f * rand_unitFloat());
-        } while (FUN_00131e40(player, s0, 1));
+        } while (menu_isCharaUnavailable(player, s0, 1));
         break;
     case 5:
         /* the real 2D declaration (unsigned char g_35c550[][10]) makes CW
@@ -51,7 +51,7 @@ unsigned int FUN_00132290(int player, unsigned short id, int mode)
                 s0 = g_35c550[g_35c550[s0][9]][7];
                 break;
             }
-            if (!FUN_00131e40(player, s0, 1))
+            if (!menu_isCharaUnavailable(player, s0, 1))
                 break;
         }
         break;

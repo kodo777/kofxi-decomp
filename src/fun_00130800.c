@@ -6,8 +6,8 @@ extern short g_415972;
 extern short g_415978;
 extern short g_41597a;
 
-/* FUN_00130800 0x130800, 64 bytes */
-void FUN_00130800(void)
+/* menu_resetSelectTimers 0x130800, 64 bytes */
+void menu_resetSelectTimers(void)
 {
     g_41597a = 90;
     g_415978 = 20;

@@ -9,7 +9,7 @@ void FUN_00130130(int a)
 {
     g_9bd9d0 = 0xFF;
     FUN_00155940();
-    FUN_00130770();
+    scene_rankingRelease();
     FUN_001548d0();
     FUN_00155dc0(a);
 }
