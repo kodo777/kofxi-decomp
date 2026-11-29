@@ -964,3 +964,16 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   to the file (test-batch doccommit, ALL PASS 146; test-batch limit raised to 60 min since that scenario rebuilds every object twice).
 - scripts/padscan.py over the 246 parked/deferred saved attempts, pads 0..2400 step 100: none matches at another pad; only fun_001859f0 is
   pad-sensitive (59 words at 930, 43 from 1300 up). Added to the re-test list (docs/PASS-PLAN.md).
+
+## 2026-11-29 Actor: symbols.h includes actor.h; raw users retyped
+- actor.h included from src/symbols.h (MATCH, saved attempts compile). Actor-typed prototypes into funcs.h with funcs_try: FUN_0016b700 kept;
+  FUN_0013cfa0, FUN_001699c0, FUN_0017fed0, FUN_0033a9b0 rejected (callers pass private views or call them undeclared).
+- scripts/actorretype.py, one function at a time, kept only if the defining unit and every caller compile to identical objects: 40 of the
+  79 raw users retyped (parameter or task-work local -> Actor *, raw offsets -> members, other uses cast back to the old type; funcs.h
+  prototypes updated with (Actor *) casts at the calls). 8 of those reverted again: census-propagated only, and none of their offsets is
+  used by a seeded function (0x0..0x6 point-like accesses in FUN_00143280/001432f0/001433c0/00143490/00143740, 0x280 in FUN_0017fdd0/
+  FUN_00180230, 0x35C..0x36F in FUN_00180170): an identical object does not show the pointer is an Actor. Kept 32; make verify MATCH;
+  nmcmp vs ebabc76a: 259 SAME (fun_0020ed00 is GCC).
+- Left 47: 11 task functions with the Actor local in another form, 7 with a private view struct parameter (S161040, Obj17e980, ...),
+  12 with int/char */void */int * parameters accessed in other forms, 3 whose code changes (CSE: FUN_0015f340, FUN_00164740, FUN_0016b500),
+  8 unproven (above). Evidence for an embedded struct: FUN_00141a70's Blk141 view at actor+0x3F0..0x480 (the halfword region 0x400..0x47F).

@@ -238,8 +238,9 @@ merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `m
 ### Actor (step 2, 2026-11-29)
 - include/actor.h is the full 0x60C object (218 members from docs/ACTOR-CENSUS.md; census-uncertain ones marked; 0x100..0x1FF opaque).
 - Done: units with `Actor *` variables use members (fun_001699c0 first, then scripts/actorconv.py: 16 units).
-- Next: the 79 matched functions that still use `char *`/`int` for the Actor (retype file by file, make verify); include actor.h from
-  src/symbols.h and rerun funcs.py so Actor prototypes go into include/funcs.h; trace indexed accesses for 0x100..0x1FF; names.
+- 2026-11-29: actor.h included from symbols.h; 32 of the 79 raw users retyped (scripts/actorretype.py); 47 left (docs/LOG.md: task locals
+  in other forms, private view structs, other access forms, 3 CSE changes, 8 unproven). Next: the private views (FUN_00141a70's Blk141 at
+  0x3F0 suggests an embedded struct 0x3F0..0x480), indexed accesses for 0x100..0x1FF, names.
 
 ### S1 field table (g_1c09bf8, name `MenuCtx`, guess)
 
