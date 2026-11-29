@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern void FUN_00155dc0(int a);
+extern void scene_gotoNext(int a);
 extern void FUN_0019eae0(unsigned short a);
 extern void FUN_0019eb30(unsigned short a);
 extern void FUN_00350530();
@@ -21,7 +21,7 @@ void FUN_0019d430(int p)
     FUN_001a0cf0();
     FUN_0018a1c0();
     if (g_sceneId == 0x102) {
-        FUN_00155dc0(p);
+        scene_gotoNext(p);
         FUN_001a0910();
         return;
     }

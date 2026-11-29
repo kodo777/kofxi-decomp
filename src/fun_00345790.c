@@ -8,5 +8,5 @@ void FUN_00345790(void)
 {
     FUN_001a48c0(g_1dfbe90);
     task_setOrCreate(D_343FF0, 1);
-    FUN_00156350((int)FUN_003445c0, (SceneFn)FUN_00344840);
+    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
 }

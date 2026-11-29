@@ -17,25 +17,25 @@ extern void FUN_002099d0(void *);
 void FUN_00346100(void)
 {
     g_3d40a0 = g_1de00e0;
-    FUN_00156350((int)func_00346050, (SceneFn)FUN_00346130);
+    scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_00346130);
 }
 
 void FUN_00346130(void)
 {
     g_3d40a0 = g_1de1158;
-    FUN_00156350((int)func_00346050, (SceneFn)FUN_00346160);
+    scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_00346160);
 }
 
 void FUN_00346160(void)
 {
     g_3d40a0 = g_1de21d0;
-    FUN_00156350((int)func_00346050, (SceneFn)FUN_00346190);
+    scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_00346190);
 }
 
 void FUN_00346190(void)
 {
     g_3d40a0 = g_1de3248;
-    FUN_00156350((int)func_00346050, (SceneFn)FUN_003123d0);
+    scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_003123d0);
 }
 
 void FUN_003461c0(void)

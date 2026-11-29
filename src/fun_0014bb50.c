@@ -10,8 +10,8 @@ extern int g_415d38;
 extern unsigned short g_35e200[];
 extern int g_3923d0[];
 
-/* FUN_0014bb50 0x14BB50, 224 bytes */
-int FUN_0014bb50(unsigned char a, unsigned char b)
+/* snd_pollBankLoad 0x14BB50, 224 bytes */
+int snd_pollBankLoad(unsigned char a, unsigned char b)
 {
     unsigned short idx;
 

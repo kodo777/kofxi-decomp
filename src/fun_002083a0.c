@@ -21,19 +21,19 @@ void FUN_002083a0(int unused)
     if (t & 0x2000) {
         if (g_menuCtx->f0 == 0xFF) {
             FUN_0014e3f0(0x126, 0);
-            FUN_00156380((int)FUN_002097a0);
+            scene_setCurrent((int)FUN_002097a0);
         } else {
             *(int *)((char *)g_menuCtx + 0x38) = 0;
             *(int *)((char *)g_menuCtx + 0x40) = 0;
             FUN_0014e3f0(0x126, 0);
             FUN_001272d8((char *)g_menuCtx + 0x14, 0, 0x14);
-            FUN_00156380((int)FUN_00208660);
+            scene_setCurrent((int)FUN_00208660);
             return;
         }
     } else if (t & 0x4000) {
         if (g_menuCtx->f1C == 0) {
             FUN_0014e3f0(0x13E, 0);
-            FUN_00156380((int)FUN_002097a0);
+            scene_setCurrent((int)FUN_002097a0);
         }
     }
     s0 = g_menuCtx->f14;

@@ -3,8 +3,8 @@ void FUN_0013b290(void);
 
 extern unsigned char g_415bf0;
 
-/* FUN_0013b420 0x13B420, 64 bytes */
-void FUN_0013b420(int a)
+/* side_resetTeamRandom 0x13B420, 64 bytes */
+void side_resetTeamRandom(int a)
 {
     g_415bf0 = 0;
     FUN_0013b290();

@@ -7,7 +7,7 @@ extern unsigned short g_35e180[];
 extern int g_392090[];
 extern char g_47b2c0[][0x46000];
 extern void FUN_001284a8(char *, ...);
-extern void FUN_0014adf0(unsigned short, void *);
+extern void file_loadAfsSync(unsigned short, void *);
 
 /* FUN_0014b090 0x14B090, 256 bytes */
 void FUN_0014b090(unsigned short a, unsigned char b)
@@ -26,7 +26,7 @@ void FUN_0014b090(unsigned short a, unsigned char b)
     if (v != 0xffff) {
         p = &g_415d40 + b;
         if (*p != j) {
-            FUN_0014adf0(v, g_47b2c0[b]);
+            file_loadAfsSync(v, g_47b2c0[b]);
             FUN_001284a8(s_3dce20, b, j, g_392090[j]);
             *p = a;
             FUN_001284a8(s_3dce38);

@@ -7,7 +7,7 @@ extern void FUN_002099d0(SceneFn fn);
 void FUN_00343460(int a)
 {
     g_frameA = 40;
-    FUN_00156350((int)FUN_00343420, (SceneFn)a);
+    scene_setCurrentAndNext((int)FUN_00343420, (SceneFn)a);
 }
 
 /* func_00343480 0x343480 */

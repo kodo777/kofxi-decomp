@@ -15,7 +15,7 @@ void scene_MainMenu_D(void)
     g_1dde7e8 = 0;
     g_1dde7d8 = 8;
     setSceneId(0x202);
-    FUN_00156380((int)FUN_003303d0);
+    scene_setCurrent((int)FUN_003303d0);
     slots_resetGlobals();
     FUN_00301fd0();
     FUN_00301ae0(0, 6);

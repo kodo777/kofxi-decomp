@@ -22,6 +22,6 @@ void FUN_00208290(int c)
     task_create(FUN_00207ca0, s_3ef820, 1, 0, c);
     task_create(FUN_00208100, s_3ef820, 0, 0, c);
     task_create(FUN_00207750, s_3ef820, 0, 0, c);
-    FUN_00156380((int)FUN_002083a0);
+    scene_setCurrent((int)FUN_002083a0);
     FUN_002083a0(0);
 }

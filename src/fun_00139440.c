@@ -4,13 +4,13 @@ extern char s_3dc708[];
 extern char g_4158b0;
 extern char g_4158a8;
 
-/* FUN_00139440 0x139440, 112 bytes */
-void FUN_00139440(int arg)
+/* scene_OrderSelect 0x139440, 112 bytes */
+void scene_OrderSelect(int arg)
 {
     side_flushPending();
     g_4158b0 = 0;
     g_4158a8 = 0;
-    task_create(FUN_00139620, s_3dc708, 9, 4, 0);
+    task_create(menu_orderSelectDirectorTask, s_3dc708, 9, 4, 0);
     menu_resetSelectTimers();
-    scene_change(FUN_001394b0, arg);
+    scene_change(scene_OrderSelectLoop, arg);
 }

@@ -45,17 +45,17 @@ void side_resetTeamWithChara(int, int);                                         
 void FUN_00137ba0(int *);                                                                  /* 0x137BA0 */
 void FUN_00137fc0(int *);                                                                  /* 0x137FC0 */
 void menu_drawLeaderMemberTask(int *);                                                                  /* 0x1380F0 */
-void FUN_00138c50(int *);                                                                  /* 0x138C50 */
-void FUN_00139440(int);                                                                    /* 0x139440 */
-void FUN_001394b0(int);                                                                    /* 0x1394B0 */
-void FUN_00139560(int);                                                                    /* 0x139560 */
-void FUN_001395b0(int);                                                                    /* 0x1395B0 */
-void FUN_00139620(void);                                                                   /* 0x139620 */
-void FUN_0013afc0(int);                                                                    /* 0x13AFC0 */
-unsigned char FUN_0013b150(unsigned short);                                                /* 0x13B150 */
+void menu_drawSideSpritesTask(int *);                                                                  /* 0x138C50 */
+void scene_OrderSelect(int);                                                                    /* 0x139440 */
+void scene_OrderSelectLoop(int);                                                                    /* 0x1394B0 */
+void scene_OrderSelectWaitExit(int);                                                                    /* 0x139560 */
+void scene_OrderSelectExit(int);                                                                    /* 0x1395B0 */
+void menu_orderSelectDirectorTask(void);                                                                   /* 0x139620 */
+void scene_debugPreGameLoop(int);                                                                    /* 0x13AFC0 */
+unsigned char menu_colorFromButtons(unsigned short);                                                /* 0x13B150 */
 void FUN_0013b1f0(unsigned char *, int);                                                   /* 0x13B1F0 */
 unsigned char FUN_0013b360(void);                                                          /* 0x13B360 */
-void FUN_0013b420(int);                                                                    /* 0x13B420 */
+void side_resetTeamRandom(int);                                                                    /* 0x13B420 */
 void FUN_0013b5e0(void);                                                                   /* 0x13B5E0 */
 int FUN_0013c2a0(char *, char *);                                                          /* 0x13C2A0 */
 int FUN_0013c670(int *);                                                                   /* 0x13C670 */
@@ -254,8 +254,8 @@ void FUN_0014b240(void);                                                        
 void FUN_0014b510(char);                                                                   /* 0x14B510 */
 int FUN_0014b550(unsigned short, int, int);                                                /* 0x14B550 */
 int FUN_0014ba80(signed char);                                                             /* 0x14BA80 */
-int FUN_0014bb50(unsigned char, unsigned char);                                            /* 0x14BB50 */
-void FUN_0014bc30(unsigned char);                                                          /* 0x14BC30 */
+int snd_pollBankLoad(unsigned char, unsigned char);                                            /* 0x14BB50 */
+void snd_loadBank(unsigned char);                                                          /* 0x14BC30 */
 void FUN_0014bd10(void);                                                                   /* 0x14BD10 */
 int FUN_0014bd50(unsigned char);                                                           /* 0x14BD50 */
 int FUN_0014be50(void);                                                                    /* 0x14BE50 */
@@ -267,7 +267,7 @@ unsigned char FUN_0014ce20(unsigned char, unsigned char, unsigned char);        
 int FUN_0014cef0(int);                                                                     /* 0x14CEF0 */
 void FUN_0014d080(int, int);                                                               /* 0x14D080 */
 void FUN_0014d0e0(void);                                                                   /* 0x14D0E0 */
-void FUN_0014d180(void);                                                                   /* 0x14D180 */
+void slots_releaseFirstSix(void);                                                                   /* 0x14D180 */
 int FUN_0014d2f0(unsigned short);                                                          /* 0x14D2F0 */
 float FUN_0014d660(short *);                                                               /* 0x14D660 */
 float FUN_0014d7d0(float);                                                                 /* 0x14D7D0 */
@@ -282,19 +282,19 @@ int FUN_0014df60(int, int **);                                                  
 void FUN_0014e0e0(void);                                                                   /* 0x14E0E0 */
 void FUN_0014e130(void);                                                                   /* 0x14E130 */
 void FUN_0014e180(int *);                                                                  /* 0x14E180 */
-void FUN_0014e250(unsigned char, unsigned char);                                           /* 0x14E250 */
+void snd_controlFade(unsigned char, unsigned char);                                           /* 0x14E250 */
 void FUN_0014e340(void);                                                                   /* 0x14E340 */
 void FUN_001502a0(int);                                                                    /* 0x1502A0 */
 void FUN_001503a0(void);                                                                   /* 0x1503A0 */
 void FUN_001503e0(void);                                                                   /* 0x1503E0 */
 void FUN_00150570(void);                                                                   /* 0x150570 */
 void FUN_001507a0(void);                                                                   /* 0x1507A0 */
-void FUN_001507e0(void);                                                                   /* 0x1507E0 */
+void stage_buildRandomOrder(void);                                                                   /* 0x1507E0 */
 void FUN_00150940(void);                                                                   /* 0x150940 */
-void FUN_00150cc0(void);                                                                   /* 0x150CC0 */
-void FUN_00151110(Task *);                                                                 /* 0x151110 */
+void stage_createTasks(void);                                                                   /* 0x150CC0 */
+void stage_createPanelTasks(Task *);                                                                 /* 0x151110 */
 void FUN_001516d0(void *);                                                                 /* 0x1516D0 */
-void FUN_00151820(void *);                                                                 /* 0x151820 */
+void stage_createObjectTasks(void *);                                                                 /* 0x151820 */
 void FUN_00151a70(void);                                                                   /* 0x151A70 */
 void FUN_001520e0(char *);                                                                 /* 0x1520E0 */
 void FUN_00152290(void);                                                                   /* 0x152290 */
@@ -303,7 +303,7 @@ void FUN_00152790(char *);                                                      
 void FUN_001527b0(int);                                                                    /* 0x1527B0 */
 void FUN_00152840(int);                                                                    /* 0x152840 */
 void FUN_00152930(void);                                                                   /* 0x152930 */
-int FUN_00152c60(void);                                                                    /* 0x152C60 */
+int stage_applyFadeColors(void);                                                                    /* 0x152C60 */
 int FUN_00152cc0(void);                                                                    /* 0x152CC0 */
 unsigned short FUN_00152ee0(void);                                                         /* 0x152EE0 */
 unsigned short FUN_00152f00(void);                                                         /* 0x152F00 */
@@ -316,10 +316,10 @@ void FUN_00153ec0(void *);                                                      
 void FUN_00154190(void);                                                                   /* 0x154190 */
 void FUN_00154680(void);                                                                   /* 0x154680 */
 void sys_resetForScene(void);                                                              /* 0x1558C0 */
-void FUN_00155dd0(void);                                                                   /* 0x155DD0 */
-void FUN_00155fe0(void);                                                                   /* 0x155FE0 */
-void *FUN_00156070(int);                                                                   /* 0x156070 */
-void FUN_00156200(void);                                                                   /* 0x156200 */
+void task_runAll(void);                                                                   /* 0x155DD0 */
+void scene_runCurrent(void);                                                                   /* 0x155FE0 */
+void *task_allocWork(int);                                                                   /* 0x156070 */
+void task_mergeFreeWork(void);                                                                   /* 0x156200 */
 int scene_setLabel(char *);                                                                /* 0x156390 */
 void FUN_00156450(unsigned char);                                                          /* 0x156450 */
 int FUN_001565e0(int, unsigned char *);                                                    /* 0x1565E0 */

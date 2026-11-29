@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "menuctx.h"
 extern void FUN_0014e3f0(int, int);
-extern int FUN_00156380(int);
+extern int scene_setCurrent(int);
 extern unsigned char FUN_00342af0(int a, int b, int c);
 extern unsigned char FUN_00342b80(int a, int b, int c);
 
@@ -37,7 +37,7 @@ void FUN_002094c0(void)
     if (p & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         FUN_002041d0(1);
-        FUN_00156380((int)FUN_00208cf0);
+        scene_setCurrent((int)FUN_00208cf0);
     } else if (p & 0x4000) {
         MenuCtx *c;
         FUN_0014e3f0(0x13e, 0);
@@ -47,7 +47,7 @@ void FUN_002094c0(void)
         FUN_00205250();
         FUN_002054b0();
         FUN_002041d0(1);
-        FUN_00156380((int)FUN_00208cf0);
+        scene_setCurrent((int)FUN_00208cf0);
     }
     if (PAD2 & 1) {
         FUN_00205800(g_menuCtx->f65, g_menuCtx->f64 + 1);

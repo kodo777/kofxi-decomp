@@ -10,7 +10,7 @@
 extern unsigned char g_415d18;
 extern int FUN_001b9370(int);
 extern void FUN_001284a8(char *, ...);
-extern void FUN_0014ca70(int);
+extern void slots_clearEntry(int);
 extern float FUN_0014d660(int);
 extern void FUN_0014d700(float, int);
 extern float FUN_0014d7d0(float);
@@ -51,7 +51,7 @@ int FUN_0014c760(void)
                 FUN_001284a8(s_3dcf40);
             }
             if (r == 5 || r == 0) {
-                FUN_0014ca70(i);
+                slots_clearEntry(i);
             } else {
                 p = (char *)s->f4140;
                 if (p != 0) {
@@ -86,16 +86,16 @@ int FUN_0014c760(void)
                 }
                 if (hit != 0) {
                     FUN_001b9280(*h);
-                    FUN_0014ca70(i);
+                    slots_clearEntry(i);
                 }
             }
             if ((*fm & 0x40000000) && (*(unsigned int *)(p + 0x494) & 1)) {
                 FUN_001b9280(*h);
-                FUN_0014ca70(i);
+                slots_clearEntry(i);
             }
             if ((*fm & 0x20000000) && (*(unsigned short *)(p + 0xEC) != (unsigned short)s->f4148)) {
                 FUN_001b9280(*h);
-                FUN_0014ca70(i);
+                slots_clearEntry(i);
             }
         }
     }

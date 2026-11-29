@@ -51,7 +51,7 @@ void FUN_00335420(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156380((int)FUN_00334f60);
+            scene_setCurrent((int)FUN_00334f60);
             g_1dde820 = 7;
             g_1dde800 = g_1dde808;
             g_1dde818 = 0;

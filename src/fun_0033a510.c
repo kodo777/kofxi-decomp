@@ -21,7 +21,7 @@ void FUN_0033a510(void)
     g_1dde8d0 = 0;
     task_initPool();
     slots_releaseAll();
-    FUN_00156380((int)scene_ModeSetup);
+    scene_setCurrent((int)scene_ModeSetup);
     FUN_00305940();
     g_1d11d40 = 0;
     gfx_setFadeColors(0, 0, 0);

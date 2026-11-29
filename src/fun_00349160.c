@@ -8,5 +8,5 @@ void FUN_00349160(void)
     g_1dfbeb0 = 0;
     g_1dfbeb4 = 0;
     g_1dfbeb8 = 0;
-    FUN_00156350(g_1dfbe9c, g_1dfbea0);
+    scene_setCurrentAndNext(g_1dfbe9c, g_1dfbea0);
 }

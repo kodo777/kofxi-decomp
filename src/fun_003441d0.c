@@ -7,7 +7,7 @@ extern void D_3441F0(int);
 /* FUN_003441d0 0x3441D0 */
 void FUN_003441d0(void)
 {
-    FUN_00156350((int)FUN_00300e50, (SceneFn)D_3441F0);
+    scene_setCurrentAndNext((int)FUN_00300e50, (SceneFn)D_3441F0);
 }
 
 /* 0x3441F0 */

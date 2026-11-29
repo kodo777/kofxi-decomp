@@ -71,7 +71,7 @@ int FUN_00320900(void)
         if (FUN_00153830()) g_1dc03e0 = 13;
         break;
     case 3:
-        FUN_00150cc0();
+        stage_createTasks();
         cam_resetScroll();
         g_1dc03e0++;
         break;

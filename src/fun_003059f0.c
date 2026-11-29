@@ -79,7 +79,7 @@ void FUN_00305a00(void)
                 FUN_0019ffc0(0);
                 FUN_0019ffc0(1);
                 g_9bd9f8 = 0;
-                FUN_00156380((int)scene_CharaSelect);
+                scene_setCurrent((int)scene_CharaSelect);
                 break;
             case 2:
                 FUN_003059e0(FUN_00307110);
@@ -364,7 +364,7 @@ void FUN_00306830(void)
                     FUN_001a01e0(0);
                     FUN_001a01e0(1);
                     g_9bd9f8 = 0;
-                    FUN_00156380((int)scene_CharaSelect);
+                    scene_setCurrent((int)scene_CharaSelect);
                 } else {
                     FUN_003059e0(scene_MainMenu_A);
                 }

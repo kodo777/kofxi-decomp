@@ -79,7 +79,7 @@ extern unsigned char  g_9bb578;       /* 0x9BB578 */
 extern unsigned char  g_9bec90[];     /* 0x9BEC90 */
 extern unsigned short g_9bb690;       /* 0x9BB690 */
 extern SceneFn        g_92f78c;       /* set by scene_setNext */
-extern int            g_92f788;       /* set by FUN_00156380 */
+extern int            g_92f788;       /* set by scene_setCurrent */
 extern char           g_92f780[];     /* 0x92F780 */
 
 /* scene 0x202 state block (bss 0x1DDE7D8..0x1DDE820) */
@@ -139,10 +139,10 @@ void *mem_setWords(void *dst, int v, int n);  /* 0x19F5B0 */
 
 void setSceneId(unsigned short id);   /* 0x1A0530 */
 int  scene_setNext(SceneFn fn);        /* 0x156340: stores the next-scene callback in g_92f78c, returns 1 */
-int  FUN_00156380(int v);              /* 0x156380: stores v in g_92f788, returns 1 */
-void FUN_00156350(int a, SceneFn b);   /* 0x156350: FUN_00156380(a); scene_setNext(b); */
+int  scene_setCurrent(int v);              /* 0x156380: stores v in g_92f788, returns 1 */
+void scene_setCurrentAndNext(int a, SceneFn b);   /* 0x156350: scene_setCurrent(a); scene_setNext(b); */
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
-void FUN_00155940(void);               /* 0x155940 */
+void scene_resetSystems(void);               /* 0x155940 */
 void menu_charaSelectRelease(void);               /* 0x131c70 */
 extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
@@ -628,7 +628,7 @@ void FUN_002ff700(void);                /* 0x2FF700 */
 void FUN_002ff940(void);                /* 0x2FF940 */
 void func_003079C0(int);                /* 0x3079C0 (function-pointer-only target, no FUN_ name) */
 void FUN_002fe1b0(int, void (*)(void), void (*)(void)); /* 0x2FE1B0 */
-void FUN_0014c2e0(void);                /* 0x14C2E0 */
+void snd_init(void);                /* 0x14C2E0 */
 void FUN_00300490(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
 void FUN_00103ac8(void *p, void *q);   /* 0x103AC8 */

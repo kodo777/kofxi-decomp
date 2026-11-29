@@ -39,5 +39,5 @@ void FUN_00345690(void)
     } while (1);
     FUN_001a48c0(v);
     task_setOrCreate(D_343FF0, 1);
-    FUN_00156350((int)FUN_003445c0, FUN_00344840);
+    scene_setCurrentAndNext((int)FUN_003445c0, FUN_00344840);
 }

@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* FUN_0013afc0 0x13AFC0, 80 bytes */
-void FUN_0013afc0(int p)
+/* scene_debugPreGameLoop 0x13AFC0, 80 bytes */
+void scene_debugPreGameLoop(int p)
 {
     FUN_00175ee0();
     if (FUN_00171b30(0, 2) & 0x100) {

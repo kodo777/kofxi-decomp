@@ -2,7 +2,7 @@
 
 typedef struct HB { struct HB *next; int size; } HB;
 
-void *FUN_00156070(int n)
+void *task_allocWork(int n)
 {
     int sz;
     HB *nb;

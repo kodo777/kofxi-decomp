@@ -179,14 +179,14 @@ void s_352240(void)
     case 9:
         g_1dde7d0++;
         if (g_1dde7d0 > 30) {
-            FUN_00156380((int)FUN_003303d0);
+            scene_setCurrent((int)FUN_003303d0);
             g_1dde820 = 0;
             g_1dde818 = 9;
             g_1dde800 = 4;
             g_1dde7f8 = 0;
             g_gameMode = 0;
             FUN_0030d630();
-            FUN_00156380((unsigned int)FUN_003303d0);
+            scene_setCurrent((unsigned int)FUN_003303d0);
         }
         break;
     }

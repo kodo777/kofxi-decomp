@@ -84,7 +84,7 @@ void FUN_001369a0(void)
             FUN_00323890(1, 1, 0);
             FUN_00323890(0x3d, 1, 0);
             FUN_00323890(0x52, 1, 0);
-            t = task_create(FUN_00138c50, s_3dc640, 12, 0x90, 0);
+            t = task_create(menu_drawSideSpritesTask, s_3dc640, 12, 0x90, 0);
             d = t->work;
             d->b0 = 0;
             d->b1 = -1;
@@ -92,7 +92,7 @@ void FUN_001369a0(void)
             d->h6 = 0;
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
-            t = task_create(FUN_00138c50, s_3dc678, 12, 0x90, 0);
+            t = task_create(menu_drawSideSpritesTask, s_3dc678, 12, 0x90, 0);
             d = t->work;
             d->b0 = 1;
             d->b1 = -1;

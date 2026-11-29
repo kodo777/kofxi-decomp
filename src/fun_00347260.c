@@ -15,12 +15,12 @@ extern char g_405200[];
 void FUN_00347260(void *fn)
 {
     g_1dfbe96 = 1200;
-    FUN_00156350((int)FUN_003470c0, (SceneFn)fn);
+    scene_setCurrentAndNext((int)FUN_003470c0, (SceneFn)fn);
 }
 
 void FUN_00347280(void)
 {
-    FUN_00156350((int)FUN_00209950, (SceneFn)FUN_003472a0);
+    scene_setCurrentAndNext((int)FUN_00209950, (SceneFn)FUN_003472a0);
 }
 
 void FUN_003472a0(void)
@@ -28,7 +28,7 @@ void FUN_003472a0(void)
     g_1ddeab8 = (int)g_1ddfe80;
     g_1ddead0 = (int)g_3d4200;
     g_3d40a0 = (int)g_1de00e0;
-    FUN_00156350((int)func_00346F30, (SceneFn)func_003472F0);
+    scene_setCurrentAndNext((int)func_00346F30, (SceneFn)func_003472F0);
 }
 
 void func_003472F0(void)

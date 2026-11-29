@@ -15,11 +15,11 @@ void FUN_00345a40(void)
         if (v[0] < 0) {
             FUN_001a48c0(0x33);
             task_setOrCreate(D_343FF0, 1);
-            FUN_00156350((int)FUN_003445c0, (SceneFn)FUN_00344840);
+            scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
         } else {
             FUN_001a48c0(0x34);
             task_setOrCreate(D_343FF0, 1);
-            FUN_00156350((int)FUN_00344610, (SceneFn)FUN_00344840);
+            scene_setCurrentAndNext((int)FUN_00344610, (SceneFn)FUN_00344840);
         }
     }
 }

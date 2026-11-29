@@ -7,8 +7,8 @@ extern void FUN_00153930(void);
 extern char s_3dd0b0[], s_3dd0b8[], s_3dd0c0[], s_3dd0d0[];
 extern void FUN_001541c0(int);
 
-/* FUN_00150cc0 0x150CC0, 432 bytes */
-void FUN_00150cc0(void)
+/* stage_createTasks 0x150CC0, 432 bytes */
+void stage_createTasks(void)
 {
     Task *t;
     g_92f348 = 0;
@@ -18,11 +18,11 @@ void FUN_00150cc0(void)
         FUN_00152cc0();
         g_cam.homeX = g_stage.rangeX - 320;
         g_cam.homeY = g_stage.rangeY - 240;
-        FUN_00152c60();
+        stage_applyFadeColors();
         FUN_00152e00();
         t = task_create(FUN_00151a70, s_3dd0b0, 39, 4, 0);
-        FUN_00151110(t);
-        FUN_00151820(t);
+        stage_createPanelTasks(t);
+        stage_createObjectTasks(t);
         if (g_stageId == 3) {
             t = task_create(FUN_00153ec0, s_3dd0b8, 39, 2008, 0);
             if (t) FUN_001541c0((int)t->work);

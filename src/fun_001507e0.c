@@ -7,8 +7,8 @@ extern char g_35e660[];
 extern char g_35e710[];
 extern float rand_unitFloat(void);
 
-/* FUN_001507e0 0x1507E0, 352 bytes */
-void FUN_001507e0(void)
+/* stage_buildRandomOrder 0x1507E0, 352 bytes */
+void stage_buildRandomOrder(void)
 {
     int k;
     int start;

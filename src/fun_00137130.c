@@ -34,7 +34,7 @@ void side_resetTeamWithChara(int arg0, int arg1)
         } else {
             q[4] = arg1;
             q[5] = 0xFF;
-            v = FUN_0013b150(0x100);
+            v = menu_colorFromButtons(0x100);
             v = FUN_0013b010(arg1, v);
             q[5] = v;
             q[6] = v;

@@ -7,7 +7,7 @@ extern unsigned char g_415d18;
 extern int g_87eae0;
 extern unsigned char g_87ead8;
 extern int g_8fe4c0;
-void FUN_0014ca70(int a);
+void slots_clearEntry(int a);
 
 /* slots_releaseAll 0x14D1F0, 176 bytes */
 void slots_releaseAll(void)
@@ -18,7 +18,7 @@ void slots_releaseAll(void)
         int t = s->f4144 & 0xFFF;
         if (t != 0x125 && t != 0x126 && t != 0x13E) {
             FUN_001b9280(s->f4);
-            FUN_0014ca70(i & 0xFF);
+            slots_clearEntry(i & 0xFF);
         }
     }
     g_415d18 = 0;

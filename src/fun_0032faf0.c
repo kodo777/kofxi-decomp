@@ -18,11 +18,11 @@ void scene_MainMenu_C(void)
     g_1dde7e8 = 0;
     g_1dde7d8 = 8;
     setSceneId(0x202);
-    FUN_00156380((int)FUN_003303d0);
+    scene_setCurrent((int)FUN_003303d0);
     slots_resetGlobals();
     FUN_0014e3f0(294, 0);
     FUN_00301fd0();
     FUN_00301ae0(0, 6);
     FUN_00301ae0(0, 9);
-    FUN_0014bc30(1);
+    snd_loadBank(1);
 }

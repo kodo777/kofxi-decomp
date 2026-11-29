@@ -8,7 +8,7 @@ extern unsigned char g_1dc03a0[24];
 int FUN_003211f0(void)
 {
     FUN_003215d0(0x30);
-    FUN_0014bc30(2);
+    snd_loadBank(2);
     FUN_0018ea60(0x31);
     FUN_00321410(g_1dc03c0[0], g_1dc03a0[0]);
     FUN_00321410(g_1dc03c0[1], g_1dc03a0[4]);

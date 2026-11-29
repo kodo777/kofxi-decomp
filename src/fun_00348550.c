@@ -6,5 +6,5 @@ extern void FUN_00348590(int);
 void FUN_00348550(void)
 {
     task_setOrCreate(FUN_003433f0, 0);
-    FUN_00156350((int)FUN_00209ab0, FUN_00348590);
+    scene_setCurrentAndNext((int)FUN_00209ab0, FUN_00348590);
 }

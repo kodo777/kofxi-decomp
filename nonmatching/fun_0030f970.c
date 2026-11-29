@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 93.6% (saved code below, volatile d version); parked tier 2026-11-26: struct views per task type (TObj/TFade/TB3), non-volatile stores + pragma: peephole off (still CSEs 1 into s0, and adds andi 0xff before the g_9b4820 &1 test), opt_common_subs off 79.0% (still s0/s1 frame 0x30), opt_propagation off 85.3% (now also CSEs 0x416f3333 into s1, frame 0x40, loops get top tests). So CW keeps constants in saved regs across task_create calls whatever the pass; target rematerialises li/lui+ori each time. Untried: i18 as float 14.0f/14.95f stores, each task init as a separate static helper (inline vs not), opt_dead_assignments off */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012f960 FUN_0012f960_shared_h
-#define FUN_0014d180 FUN_0014d180_shared_h
+#define slots_releaseFirstSix FUN_0014d180_shared_h
 #define FUN_00190c80 FUN_00190c80_shared_h
 #define FUN_00190d20 FUN_00190d20_shared_h
 #define FUN_001917c0 FUN_001917c0_shared_h
@@ -12,7 +12,7 @@
 #define Task Task_shared_h
 #include "symbols.h"
 #undef FUN_0012f960
-#undef FUN_0014d180
+#undef slots_releaseFirstSix
 #undef FUN_00190c80
 #undef FUN_00190d20
 #undef FUN_001917c0
@@ -37,7 +37,7 @@ extern void FUN_001905b0(void), FUN_00190d20(void), FUN_001917c0(void);
 extern void FUN_00192710(void), FUN_001918c0(void), FUN_00192da0(void);
 extern void FUN_0030ff20(int);
 extern void FUN_0012f960(void);
-extern void FUN_0014d180(void);
+extern void slots_releaseFirstSix(void);
 extern void FUN_0017db00(int);
 extern void FUN_00311090(int);
 extern unsigned char g_9b4820;
@@ -125,7 +125,7 @@ void FUN_0030f970(int arg)
         d = task_create(FUN_001917c0, s_4036d0, 0x39, 3, 0)->data;
         d[0] = 0;
         d[1] = 0;
-        FUN_0014d180();
+        slots_releaseFirstSix();
         d = task_create(FUN_00192710, s_4036d8, 0x39, 3, 0)->data;
         d[0] = 0;
         d[1] = 0x40;

@@ -32,7 +32,7 @@ void scene_AttractLeaderSel(int p)
     g_9bda08 = 0;
     g_9bd9f8 = 0;
     g_9bda10 = 0;
-    FUN_001507e0();
+    stage_buildRandomOrder();
     menu_buildRandomTeams(0);
     menu_buildCharaUnlockMask(0);
     g_gameMode = GM_ARCADE;

@@ -36,5 +36,5 @@ void FUN_003540b0(void)
     FUN_0030d680(v, d);
     g_gameMode = 7;
     g_1dfbf18 = 1;
-    FUN_00156380((int)s_352240);
+    scene_setCurrent((int)s_352240);
 }

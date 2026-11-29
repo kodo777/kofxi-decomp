@@ -26,8 +26,8 @@ extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
 #define CALL(A2, A3, T0, T1, T2) \
     FUN_0013adf0(&l, 0, A2, A3, 0.0f, T0, T1, T2, 24, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
 
-/* FUN_00138c50 0x138C50, 2032 bytes */
-void FUN_00138c50(int *arg)
+/* menu_drawSideSpritesTask 0x138C50, 2032 bytes */
+void menu_drawSideSpritesTask(int *arg)
 {
     char buf[960];
     EL l;

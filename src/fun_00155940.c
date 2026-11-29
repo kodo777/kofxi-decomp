@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00155940 0x155940, 160 bytes */
-void FUN_00155940(void)
+/* scene_resetSystems 0x155940, 160 bytes */
+void scene_resetSystems(void)
 {
     gfx_setFadeColors(0, 0, 0);
     task_initPool();

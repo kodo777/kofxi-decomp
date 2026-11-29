@@ -30,7 +30,7 @@ void FUN_00353ce0(int a)
                 FUN_00357f00();
                 FUN_003428a0();
             }
-            FUN_00156380((int)scene_MainMenu_F);
+            scene_setCurrent((int)scene_MainMenu_F);
         } else {
             g_9e9738 = 1;
             g_9e9730 = g_9e9720;

@@ -56,7 +56,7 @@ void FUN_00328f50(int arg)
             g_1dcf058 = 0;
             FUN_0018f460();
             scene_change((SceneFn)FUN_003290f0, arg);
-            FUN_0014bc30(3);
+            snd_loadBank(3);
         }
         return;
     }

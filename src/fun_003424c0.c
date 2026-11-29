@@ -19,18 +19,18 @@ void FUN_003424c0(void)
     switch (sel) {
     case 0:
         g_9bda08 = 10;
-        FUN_00156380((int)scene_Id307_G);
+        scene_setCurrent((int)scene_Id307_G);
         break;
     case 1:
         g_9bda08 = 11;
-        FUN_00156380((int)scene_Id307_F);
+        scene_setCurrent((int)scene_Id307_F);
         break;
     case 2:
         g_9bda08 = 12;
-        FUN_00156380((int)scene_Id307_B);
+        scene_setCurrent((int)scene_Id307_B);
         break;
     case 3:
-        FUN_00156380((int)scene_Id307_A);
+        scene_setCurrent((int)scene_Id307_A);
         g_9bda08 = 13;
         break;
     default:
@@ -41,7 +41,7 @@ void FUN_003424c0(void)
         g_sides[1].b04 = a;
         g_9bda08 = 14;
         g_sceneId = 1;
-        FUN_00156380((int)scene_Id307_C);
+        scene_setCurrent((int)scene_Id307_C);
         break;
     }
     g_sides[0].b06 = 1;

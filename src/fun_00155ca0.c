@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 extern struct Task *g_9affd4[];
-void FUN_00156140(void *p);
-void FUN_00156040(Task *t);
+void task_freeWork(void *p);
+void task_pushFreeSlot(Task *t);
 void FUN_001a0560(void);
 
 /* FUN_00155ca0 0x155CA0, 256 bytes: unlink task from per-id list */
@@ -18,7 +18,7 @@ void FUN_00155ca0(Task *t)
         head = *pHead;
         tail = *pTail;
         if (t->work != 0)
-            FUN_00156140(t->work);
+            task_freeWork(t->work);
         if (head == tail) {
             head = 0;
             tail = 0;
@@ -35,7 +35,7 @@ void FUN_00155ca0(Task *t)
         t->age = -1;
         *pHead = head;
         *pTail = tail;
-        FUN_00156040(t);
+        task_pushFreeSlot(t);
         return;
     }
     FUN_001a0560();

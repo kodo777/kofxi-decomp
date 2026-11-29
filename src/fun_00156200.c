@@ -2,7 +2,7 @@
 
 typedef struct Node { struct Node *next; int size; } Node;
 
-void FUN_00156200(void) {
+void task_mergeFreeWork(void) {
     Node *cur = *(Node **)&g_92f7b8;
     Node *n = cur->next;
     while (n != 0) {

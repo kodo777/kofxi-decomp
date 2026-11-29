@@ -13,5 +13,5 @@ void FUN_00344990(void)
     clearBuf_1de4380();
     g_1de4378 = 0;
     FUN_001a8b30(0x1000);
-    FUN_00156350((int)FUN_00345b20, FUN_003449f0);
+    scene_setCurrentAndNext((int)FUN_00345b20, FUN_003449f0);
 }

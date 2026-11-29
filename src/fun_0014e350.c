@@ -6,8 +6,8 @@ void FUN_001bb010(int a, int b);
 
 extern int g_8fe4c0;
 
-/* FUN_0014e350 0x14E350, 160 bytes */
-int FUN_0014e350(void)
+/* snd_stepBgmFadeOut 0x14E350, 160 bytes */
+int snd_stepBgmFadeOut(void)
 {
     if (FUN_001b9370(g_8fe4c0) == 3) {
         long v =FUN_001ba138(g_8fe4c0);

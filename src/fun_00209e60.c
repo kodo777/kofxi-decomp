@@ -8,7 +8,7 @@ extern short g_1dfbe92;
 /* FUN_00209e60 0x209E60, 160 bytes */
 void FUN_00209e60(void)
 {
-    FUN_00156350((int)FUN_0020a330, (SceneFn)FUN_00209e80);
+    scene_setCurrentAndNext((int)FUN_0020a330, (SceneFn)FUN_00209e80);
 }
 
 void FUN_00209e80(int a)

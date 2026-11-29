@@ -7,13 +7,13 @@ int scene_setNext(SceneFn fn)
     return 1;
 }
 
-void FUN_00156350(int a, SceneFn b)
+void scene_setCurrentAndNext(int a, SceneFn b)
 {
-    FUN_00156380(a);
+    scene_setCurrent(a);
     scene_setNext(b);
 }
 
-int FUN_00156380(int v)
+int scene_setCurrent(int v)
 {
     g_92f788 = v;
     return 1;

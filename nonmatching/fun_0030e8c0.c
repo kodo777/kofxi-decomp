@@ -3,7 +3,7 @@
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0013b5e0 FUN_0013b5e0_shared_h
 #define FUN_0014a930 FUN_0014a930_shared_h
-#define FUN_00150cc0 FUN_00150cc0_shared_h
+#define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
@@ -39,7 +39,7 @@
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0013b5e0 FUN_0013b5e0_shared_h
 #define FUN_0014a930 FUN_0014a930_shared_h
-#define FUN_00150cc0 FUN_00150cc0_shared_h
+#define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
@@ -76,7 +76,7 @@
 #undef FUN_0012f9c0
 #undef FUN_0013b5e0
 #undef FUN_0014a930
-#undef FUN_00150cc0
+#undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00154680
 #undef FUN_00161570
@@ -112,7 +112,7 @@
 #undef FUN_0012f9c0
 #undef FUN_0013b5e0
 #undef FUN_0014a930
-#undef FUN_00150cc0
+#undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00154680
 #undef FUN_00161570
@@ -200,7 +200,7 @@ extern void side_resetByMode(void);
 extern void practice_pickRandomStage(void);
 extern int sides_getB06Mask(void);
 extern void FUN_0033e170(unsigned char a);
-extern void FUN_00150cc0(void);
+extern void stage_createTasks(void);
 extern void cam_resetScroll(void);
 extern void FUN_001738a0(void);
 extern void FUN_00152290(void);
@@ -313,7 +313,7 @@ void FUN_0030e8d0(int arg)
             p++;
         }
     }
-    FUN_00150cc0();
+    stage_createTasks();
     cam_resetScroll();
     g_9bda50 = 3;
     g_9bda60 = 99;

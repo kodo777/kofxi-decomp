@@ -13,8 +13,8 @@ extern void FUN_001530c0(void *out, unsigned short a);
 extern void FUN_00153150(void *out, unsigned short a);
 extern void FUN_001531f0(void *out, short a);
 
-/* FUN_00151110 0x151110, 1472 bytes */
-void FUN_00151110(Task *arg)
+/* stage_createPanelTasks 0x151110, 1472 bytes */
+void stage_createPanelTasks(Task *arg)
 {
     int i;
     unsigned char n;

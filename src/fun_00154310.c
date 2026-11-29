@@ -2,8 +2,8 @@
 #include "camera.h"
 /* separate views of g_cam.scrollX/scrollY/homeX/homeY: through g_cam CW reorders these stores (see cam_resetScroll) */
 
-/* FUN_00154310 0x154310, 224 bytes */
-void FUN_00154310(int arg)
+/* stage_loadMenuBg 0x154310, 224 bytes */
+void stage_loadMenuBg(int arg)
 {
     char buf[64];
     int h;

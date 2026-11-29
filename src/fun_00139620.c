@@ -20,8 +20,8 @@ extern Task *g_415c08[2];
 extern Task *g_415c10[2];
 extern Task *g_415c18[2];
 
-/* FUN_00139620 0x139620, 1840 bytes */
-void FUN_00139620(void)
+/* menu_orderSelectDirectorTask 0x139620, 1840 bytes */
+void menu_orderSelectDirectorTask(void)
 {
     int i;
     int n;

@@ -25,7 +25,7 @@ void FUN_00331460(signed char p)
         FUN_00153870();
         FUN_002fd260();
         FUN_00301ae0(0, 9);
-        FUN_00156380((int)scene_ModeSetup);
+        scene_setCurrent((int)scene_ModeSetup);
         break;
     case 1:
     case 3:
@@ -52,7 +52,7 @@ void FUN_00331460(signed char p)
         g_9e95c8 = 0;
         FUN_00153870();
         FUN_002fd260();
-        FUN_00156380((int)scene_ModeSetup);
+        scene_setCurrent((int)scene_ModeSetup);
         if (g_1dde808 == 8) {
             FUN_0033dda0();
             FUN_00301ae0(0, 3);
@@ -69,7 +69,7 @@ void FUN_00331460(signed char p)
         g_1dfbf18 = 0;
         FUN_002fd260();
         FUN_00301ae0(0, 9);
-        FUN_00156380((int)s_352240);
+        scene_setCurrent((int)s_352240);
         break;
     case 11:
         g_1dde818 = 0;
@@ -77,21 +77,21 @@ void FUN_00331460(signed char p)
         g_1dde7f8 = 0;
         g_1dde820 = 1;
         FUN_002fd0b0();
-        FUN_00156380((int)FUN_00331760);
+        scene_setCurrent((int)FUN_00331760);
         break;
     case 10:
         g_1dde818 = 0;
         g_1dde800 = 0;
         g_1dde7f8 = 0;
         g_1dde820 = 14;
-        FUN_00156380((int)FUN_0033e400);
+        scene_setCurrent((int)FUN_0033e400);
         break;
     case 12:
         FUN_00301890();
         g_9bdae0 |= 2;
         FUN_00153870();
         FUN_002fd260();
-        FUN_00156380((int)FUN_003441d0);
+        scene_setCurrent((int)FUN_003441d0);
         break;
     }
 }

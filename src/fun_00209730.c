@@ -10,6 +10,6 @@ void FUN_00209730(void)
     g_1dde800 = 4;
     g_1dde7f8 = 0;
     g_1dde820 = 1;
-    FUN_00156380((int)FUN_00331760);
+    scene_setCurrent((int)FUN_00331760);
     task_create(FUN_00331180, s_3ef820, 0, 0x34, 0);
 }

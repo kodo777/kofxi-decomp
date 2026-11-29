@@ -2,5 +2,5 @@
 
 void FUN_0014e340(void)
 {
-    FUN_0014e250(1, 0);
+    snd_controlFade(1, 0);
 }

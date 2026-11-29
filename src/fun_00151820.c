@@ -41,8 +41,8 @@ extern void FUN_001521d0(void *);
 extern void FUN_00153000(Rec *, int);
 extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);
 
-/* FUN_00151820 0x151820, 592 bytes */
-void FUN_00151820(void *arg)
+/* stage_createObjectTasks 0x151820, 592 bytes */
+void stage_createObjectTasks(void *arg)
 {
     int n = (unsigned char)FUN_00152ee0();
     Rec r, q;

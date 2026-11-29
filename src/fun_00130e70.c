@@ -4,7 +4,7 @@
 void scene_ModeSetupExit(int p)
 {
     g_9bd9d0 = 0xFF;
-    FUN_00155940();
+    scene_resetSystems();
     if (g_settings.flags & 0x40) {
         scene_change(FUN_00329840, p);
         return;

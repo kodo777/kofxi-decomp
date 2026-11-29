@@ -36,5 +36,5 @@ void FUN_00344d70(void)
         }
     }
     g_1dfbe90 = 0x36;
-    FUN_00156350((int)FUN_003457e0, (SceneFn)FUN_00344380);
+    scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
 }

@@ -12,5 +12,5 @@ void scene_LeaderSelectLoop(int a)
 
 void scene_LeaderSelectExit(int a)
 {
-    scene_change(FUN_00139440, a);
+    scene_change(scene_OrderSelect, a);
 }

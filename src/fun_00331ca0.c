@@ -92,7 +92,7 @@ void FUN_00331ca0(void)
         }
         break;
     case 4:
-        FUN_00156380((int)FUN_00331760);
+        scene_setCurrent((int)FUN_00331760);
         g_1dde820 = 1;
         g_1dde818 = 0;
         g_1dde800 = 0;

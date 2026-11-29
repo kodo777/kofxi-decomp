@@ -40,7 +40,7 @@ extern void FUN_001284a8();
 extern int FUN_00129e28();
 extern void FUN_001a5908(int);
 extern void FUN_001a4b00(void);
-extern void FUN_0014c2e0(void);
+extern void snd_init(void);
 extern int FUN_001010b8(int);
 extern void FUN_0010cee0(int);
 extern void FUN_00101150(int, int);
@@ -108,7 +108,7 @@ void FUN_001a1600(int argc, char **argv)
     FUN_001a1f40();
     g_frameB = 0;
     FUN_001a1550();
-    FUN_0014c2e0();
+    snd_init();
     while (FUN_001010b8(0) == 0)
         ;
     if (g_9be470 != 0) {

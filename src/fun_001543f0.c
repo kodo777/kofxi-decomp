@@ -6,8 +6,8 @@ extern char s_3dd150[];
 extern void FUN_0019f300(char *s);
 extern void FUN_003225e0();
 
-/* FUN_001543f0 0x1543F0, 656 bytes */
-void FUN_001543f0(signed char stage)
+/* stage_load 0x1543F0, 656 bytes */
+void stage_load(signed char stage)
 {
     char buf[64];
     int blk;

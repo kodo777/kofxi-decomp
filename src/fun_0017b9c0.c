@@ -2,13 +2,13 @@
 
 extern signed char g_9ba218;
 extern int g_9bb698;
-extern signed char FUN_0014e350(void);
+extern signed char snd_stepBgmFadeOut(void);
 extern void FUN_0017a400(int a);
 
 /* FUN_0017b9c0 0x17B9C0, 224 bytes */
 void FUN_0017b9c0(int a)
 {
-    if (g_9ba218 != 0 && FUN_0014e350() == 0) {
+    if (g_9ba218 != 0 && snd_stepBgmFadeOut() == 0) {
         if (g_9bb698 < 255) {
             g_9bb698 = g_9bb698 + 2;
         }

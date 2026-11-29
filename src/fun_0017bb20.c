@@ -19,5 +19,5 @@ void scene_AttractTitle(int p)
     scene_change(FUN_0017bbd0, p);
     g_9ba220 = 0;
     g_9ba228 = 0;
-    FUN_0014bc30(0);
+    snd_loadBank(0);
 }

@@ -20,5 +20,5 @@ void FUN_00208660(int c)
         }
     }
     FUN_00203ea0(D_3998A0[g_menuCtx->f0]);
-    FUN_00156380((int)FUN_00208770);
+    scene_setCurrent((int)FUN_00208770);
 }

@@ -34,7 +34,7 @@ void scene_MainMenu_A(void)
     FUN_001a1c70();
     gfx_setFadeColors(0, 0, 0);
     if (FUN_002fd280()) {
-        FUN_00156350((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
+        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
     } else {
         scene_MainMenu_E();
     }

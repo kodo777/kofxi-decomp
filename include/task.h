@@ -1,5 +1,5 @@
-/* Task records (0x34 bytes): a pool of 256 (g_9b07e0, FUN_00156000/FUN_00156040), linked per priority list in
-   g_9affd0[prio] (head, tail), run each frame by FUN_00155dd0 in list order 0..255. docs/PASS-PLAN.md T1. */
+/* Task records (0x34 bytes): a pool of 256 (g_9b07e0, task_popFreeSlot/task_pushFreeSlot), linked per priority list in
+   g_9affd0[prio] (head, tail), run each frame by task_runAll in list order 0..255. docs/PASS-PLAN.md T1. */
 #ifndef TASK_H
 #define TASK_H
 

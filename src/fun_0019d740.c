@@ -69,7 +69,7 @@ void FUN_0019d740(int p)
                 scene_change(FUN_00358030, p);
                 return;
             }
-            FUN_00156350((int)FUN_002ff690, scene_TitleMenu);
+            scene_setCurrentAndNext((int)FUN_002ff690, scene_TitleMenu);
             return;
         case 1:
             scene_change(scene_Id200, p);

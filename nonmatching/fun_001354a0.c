@@ -2,8 +2,8 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_leaderSelectDirectorTask FUN_00136040_shared_h
 #define side_resetTeamWithChara FUN_00137130_shared_h
-#define FUN_0013b150 FUN_0013b150_shared_h
-#define FUN_0013b420 FUN_0013b420_shared_h
+#define menu_colorFromButtons FUN_0013b150_shared_h
+#define side_resetTeamRandom FUN_0013b420_shared_h
 #define FUN_0014bd10 FUN_0014bd10_shared_h
 #define FUN_0014bd50 FUN_0014bd50_shared_h
 #define FUN_0019fe60 FUN_0019fe60_shared_h
@@ -11,8 +11,8 @@
 #include "symbols.h"
 #undef menu_leaderSelectDirectorTask
 #undef side_resetTeamWithChara
-#undef FUN_0013b150
-#undef FUN_0013b420
+#undef menu_colorFromButtons
+#undef side_resetTeamRandom
 #undef FUN_0014bd10
 #undef FUN_0014bd50
 #undef FUN_0019fe60
@@ -32,13 +32,13 @@ extern int FUN_003036a0();
 extern void FUN_003036d0();
 extern int menu_isCharaUnavailable(int, int, int);
 extern void side_resetTeamWithChara(int, int);
-extern void FUN_0013b420(int);
+extern void side_resetTeamRandom(int);
 extern int FUN_0014bd50(int);
 extern void FUN_0014bd10(void);
 extern void menu_leaderSelectDirectorTask(int);
 extern void FUN_001369a0(int);
 extern void FUN_0019fe60(int);
-extern unsigned char FUN_0013b150(unsigned short);
+extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 
 /* FUN_001354a0 0x1354A0, 2976 bytes */
@@ -145,7 +145,7 @@ void FUN_001354a0(int arg)
                                 side_resetTeamWithChara(i, g_challenge.b2c);
                             } else {
                                 s->b05 = 1;
-                                FUN_0013b420(i);
+                                side_resetTeamRandom(i);
                             }
                         } else {
                             s->b05 = 3;
@@ -172,7 +172,7 @@ void FUN_001354a0(int arg)
                                         m->m00 = 0;
                                         m->m05 = 0xFF;
                                         c = g_challenge.b2d[j];
-                                        x = FUN_0013b150(0x100);
+                                        x = menu_colorFromButtons(0x100);
                                         x = FUN_0013b010(c, x);
                                         m->charaId = c;
                                         m->m05 = x;
@@ -201,7 +201,7 @@ void FUN_001354a0(int arg)
                                 m->m00 = 0;
                                 m->m05 = 0xFF;
                                 c = (unsigned char)g_415ae0[g_9bd9f8][i][j];
-                                x = FUN_0013b150(0x100);
+                                x = menu_colorFromButtons(0x100);
                                 x = FUN_0013b010(c, x);
                                 m->charaId = c;
                                 m->m05 = x;

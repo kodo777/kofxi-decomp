@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0013b150 0x13B150, 160 bytes */
-unsigned char FUN_0013b150(unsigned short arg0)
+/* menu_colorFromButtons 0x13B150, 160 bytes */
+unsigned char menu_colorFromButtons(unsigned short arg0)
 {
     int a1 = 0;
     int a0 = 0;

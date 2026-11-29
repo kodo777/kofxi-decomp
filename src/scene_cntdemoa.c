@@ -8,8 +8,8 @@ extern void side_setReady(void);
 /* FUN_00170a90 0x170A90, 80 bytes */
 extern char g_9b4868;
 void side_setReady(void);
-void FUN_00155940(void);
-void FUN_00155dc0(int a);
+void scene_resetSystems(void);
+void scene_gotoNext(int a);
 extern unsigned char g_9bdb00;
 extern unsigned char g_9b4830;
 extern int           g_9b4828;
@@ -41,9 +41,9 @@ void FUN_00170a90(int a)
 void FUN_00170ae0(int a)
 {
     g_9bd9d0 = 0xFF;
-    FUN_00155940();
+    scene_resetSystems();
     FUN_00171160();
-    FUN_00155dc0(a);
+    scene_gotoNext(a);
 }
 /* scene_CntDemoB 0x170B20, 256 bytes */
 void scene_CntDemoB(int p)

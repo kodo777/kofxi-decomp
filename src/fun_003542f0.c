@@ -5,7 +5,7 @@
 void FUN_003542f0(void)
 {
     FUN_0015c2f0();
-    FUN_00156380((int)FUN_0030da70);
+    scene_setCurrent((int)FUN_0030da70);
     FUN_0014b030();
     FUN_0033ba10();
     FUN_00353500();

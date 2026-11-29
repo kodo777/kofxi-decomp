@@ -131,7 +131,7 @@ void menu_leaderSelectDirectorTask(void)
         {
             Task *t0;
             Pc *pc;
-            t0 = task_create(FUN_00138c50, s_3dc640, 12, 0x90, 0);
+            t0 = task_create(menu_drawSideSpritesTask, s_3dc640, 12, 0x90, 0);
             pc = t0->work;
             pc->b0 = 0;
             pc->b1 = -1;
@@ -139,7 +139,7 @@ void menu_leaderSelectDirectorTask(void)
             pc->s6 = 0;
             pc->f8 = 0x41200000;
             g_415c00[pc->b0] = t0;
-            t0 = task_create(FUN_00138c50, s_3dc678, 12, 0x90, 0);
+            t0 = task_create(menu_drawSideSpritesTask, s_3dc678, 12, 0x90, 0);
             pc = t0->work;
             pc->b0 = 1;
             pc->b1 = -1;

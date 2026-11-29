@@ -2,15 +2,15 @@
 
 extern signed char g_9ba218;
 extern int g_9bb680;
-extern signed char FUN_0014e350(void);
+extern signed char snd_stepBgmFadeOut(void);
 extern void FUN_0017a400(int a);
-extern void FUN_00155dc0(int a);
+extern void scene_gotoNext(int a);
 extern void FUN_00342680(int a);
 
 /* FUN_0017b180 0x17B180, 272 bytes */
 void FUN_0017b180(int a)
 {
-    if (g_9ba218 != 0 && FUN_0014e350() == 0) {
+    if (g_9ba218 != 0 && snd_stepBgmFadeOut() == 0) {
         if (g_9bb680 < 255) {
             g_9bb680 = g_9bb680 + 2;
         }
@@ -28,7 +28,7 @@ void FUN_0017b180(int a)
             slots_resetGlobals();
             FUN_001a0910();
         } else {
-            FUN_00155dc0(a);
+            scene_gotoNext(a);
         }
     }
 }

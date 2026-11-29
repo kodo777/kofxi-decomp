@@ -4,6 +4,6 @@
 void FUN_00175e70(void)
 {
     if (g_sceneId != 6) {
-        FUN_00156380((int)scene_Id06);
+        scene_setCurrent((int)scene_Id06);
     }
 }

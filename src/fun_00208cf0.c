@@ -117,7 +117,7 @@ void FUN_00208cf0(void)
                 g_menuCtx->f6C = ((unsigned short (*)[512])g_9bf242)[g_menuCtx->f5C][(g_menuCtx->f64 + (g_menuCtx->f20 << 8)) + g_menuCtx->tbl[g_menuCtx->f65 + (g_menuCtx->f5C << 4)] * 16];
                 FUN_002041d0(2);
                 FUN_0014e3f0(0x126, 0);
-                FUN_00156380((int)FUN_002094c0);
+                scene_setCurrent((int)FUN_002094c0);
                 g_menuCtx->f61 = 0;
                 return;
             }
@@ -155,7 +155,7 @@ void FUN_00208cf0(void)
                         FUN_002081d0();
                     } else {
                         FUN_002041d0(0);
-                        FUN_00156380((int)FUN_00208770);
+                        scene_setCurrent((int)FUN_00208770);
                         g_menuCtx->f61 = 0;
                         g_menuCtx->fC = 0;
                         g_menuCtx->f64 = 0;

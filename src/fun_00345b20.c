@@ -14,16 +14,16 @@ void FUN_00345b20(void)
             switch (s.v) {
             case -15:
                 g_1dfbe90 = 46;
-                FUN_00156350((int)FUN_003457e0, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
                 return;
             case -1:
             case -14:
                 g_1dfbe90 = 48;
-                FUN_00156350((int)FUN_003457e0, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
                 return;
             case -100:
                 g_1dfbe90 = 36;
-                FUN_00156350((int)FUN_00345690, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_00345690, (SceneFn)FUN_00344380);
                 return;
             case -21:
                 g_1dfbe80 = 0;
@@ -33,15 +33,15 @@ void FUN_00345b20(void)
             case -10:
             case -11:
                 g_1dfbe90 = 55;
-                FUN_00156350((int)FUN_00345690, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_00345690, (SceneFn)FUN_00344380);
                 return;
             case -8:
                 g_1dfbe90 = 55;
-                FUN_00156350((int)FUN_00345690, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_00345690, (SceneFn)FUN_00344380);
                 return;
             default:
                 g_1dfbe90 = 53;
-                FUN_00156350((int)FUN_00345690, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)FUN_00345690, (SceneFn)FUN_00344380);
                 return;
             }
         } else {

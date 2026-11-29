@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00155dc0(int a);
+extern void scene_gotoNext(int a);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_0019f300(void *p);
 extern char D_1D11508[], g_3d0a18[];
@@ -18,7 +18,7 @@ void FUN_00310dd0(int arg0)
     gfx_setFadeColors(0, 0, 0);
     switch (g_1d4d910) {
     case 0:
-        FUN_00155940();
+        scene_resetSystems();
         FUN_00163e00();
         g_1d4d910 += 1;
         break;
@@ -103,7 +103,7 @@ void FUN_00310dd0(int arg0)
         g_1d4d910 += 1;
         break;
     case 4:
-        FUN_00155dc0(arg0);
+        scene_gotoNext(arg0);
         break;
     }
 }

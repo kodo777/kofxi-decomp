@@ -28,14 +28,14 @@ extern char g_92e700[];
 extern char g_8fe500[];
 extern char g_87eb00[];
 extern void FUN_0014ac40(void);
-extern void FUN_0014adf0(int, void *);
+extern void file_loadAfsSync(int, void *);
 extern void FUN_00119288();
 extern void FUN_001b3fa8(void);
 extern void FUN_001b40f0(void);
 extern void FUN_001010b8(int);
 
-/* FUN_0014c2e0 0x14C2E0, 1024 bytes */
-void FUN_0014c2e0(void)
+/* snd_init 0x14C2E0, 1024 bytes */
+void snd_init(void)
 {
     int cfg[5];
     unsigned short i;
@@ -91,8 +91,8 @@ void FUN_0014c2e0(void)
             s->f4 = FUN_001b87b8(1, (char *)s + 0x40, 0x4100);
             s->f0 = 0;
         }
-        FUN_0014adf0(3, FUN_00886cc0);
-        FUN_0014adf0(7, FUN_0081c2c0);
+        file_loadAfsSync(3, FUN_00886cc0);
+        file_loadAfsSync(7, FUN_0081c2c0);
         g_415d98 = 0xFF;
         FUN_0014c130();
         FUN_00119288(1, 0x8010, 0x980, 0x3FFF);

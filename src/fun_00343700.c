@@ -12,5 +12,5 @@ void FUN_00343700(int a, SceneFn b)
 
 void FUN_00343720(void)
 {
-    FUN_00156350(g_1dfbe9c, g_1dfbea0);
+    scene_setCurrentAndNext(g_1dfbe9c, g_1dfbea0);
 }

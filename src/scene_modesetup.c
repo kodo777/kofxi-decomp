@@ -81,7 +81,7 @@ void scene_ModeSetup(int p)
         }
         break;
     }
-    FUN_001507e0();
+    stage_buildRandomOrder();
     menu_buildRandomTeams(0);
     menu_buildCharaUnlockMask(1);
     gfx_setFadeColors(0, 0, 0);

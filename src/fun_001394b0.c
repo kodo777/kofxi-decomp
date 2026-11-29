@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
-/* FUN_001394b0 0x1394b0, 176 bytes */
-void FUN_001394b0(int a)
+/* scene_OrderSelectLoop 0x1394b0, 176 bytes */
+void scene_OrderSelectLoop(int a)
 {
     if (g_4158a8 != 0) {
         int i;
@@ -19,6 +19,6 @@ void FUN_001394b0(int a)
             p += 0x248;
         }
         side_setReady();
-        scene_change(FUN_00139560, a);
+        scene_change(scene_OrderSelectWaitExit, a);
     }
 }

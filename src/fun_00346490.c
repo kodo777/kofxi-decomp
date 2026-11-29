@@ -8,7 +8,7 @@ extern void FUN_002099d0(void (*fn)(void));
 /* FUN_00346490 0x346490, 176 bytes (two functions: 0x346490 and 0x3464b0) */
 void FUN_00346490(void)
 {
-    FUN_00156350((int)FUN_0020a1d0, (SceneFn)FUN_003464b0);
+    scene_setCurrentAndNext((int)FUN_0020a1d0, (SceneFn)FUN_003464b0);
 }
 
 void FUN_003464b0(void)

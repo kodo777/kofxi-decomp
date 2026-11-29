@@ -13,5 +13,5 @@ void FUN_00347dd0(void)
     p = (int *)&g_1dedddc0 + 0x40 / 4 - 0x40 / 4;
     FUN_00129f70(g_3d4310, &p[0x40 / 4]);
     g_3d4410 = p[0x80 / 4];
-    FUN_00156350((int)FUN_00347010, (SceneFn)FUN_00348550);
+    scene_setCurrentAndNext((int)FUN_00347010, (SceneFn)FUN_00348550);
 }

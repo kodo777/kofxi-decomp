@@ -93,7 +93,7 @@ void FUN_00335d70(void)
     }
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156380((int)FUN_00331760);
+            scene_setCurrent((int)FUN_00331760);
             g_1dde820 = 1;
             g_1dde818 = 0;
             g_1dde800 = 6;
@@ -102,13 +102,13 @@ void FUN_00335d70(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156350((int)FUN_002fec10, (SceneFn)FUN_00335d70);
+            scene_setCurrentAndNext((int)FUN_002fec10, (SceneFn)FUN_00335d70);
             g_1dde818 = 100;
         }
         break;
     case 5:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156350((int)FUN_002ff1f0, (SceneFn)FUN_00335d70);
+            scene_setCurrentAndNext((int)FUN_002ff1f0, (SceneFn)FUN_00335d70);
             g_1dde818 = 100;
         }
         break;

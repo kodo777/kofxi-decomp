@@ -10,5 +10,5 @@ void FUN_00344a30(void)
 {
     g_1de42f8 = g_1dfbe80;
     FUN_001a81e8(s_4050a0, 1);
-    FUN_00156350((int)FUN_00345b20, (SceneFn)FUN_00344a80);
+    scene_setCurrentAndNext((int)FUN_00345b20, (SceneFn)FUN_00344a80);
 }

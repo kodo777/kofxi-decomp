@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00155dc0(int a);
+extern void scene_gotoNext(int a);
 
 /* FUN_0017baa0 0x17BAA0, 128 bytes */
 void FUN_0017baa0(int a)
@@ -9,6 +9,6 @@ void FUN_0017baa0(int a)
         FUN_0017a5d0();
     }
     if (FUN_00178460() == 5) {
-        FUN_00155dc0(a);
+        scene_gotoNext(a);
     }
 }

@@ -1,6 +1,6 @@
 /* NON-MATCHING best attempt: best 91.8%: 90.4->91.8 via: #pragma opt_rebuildconditionals off (length now within 24 bytes, +0.1%); v&0xC block as if(bc) bc=0; else if(!h6){g 1 / g 3 / else 2} else bc=1 (+1.0%, target bnezl h6 to the bc=1 tail; side now s4 like target); n as switch(bc){case 2;case 1;case 0} (+0.3%, but target is beql bc,2 li s3,3 / beql bc,1 li s3,1 / beqz bc / b;nop / li s3,1: neither the if-chain nor this switch gives it). Moving the Side *sd decl (before/after s1,a2,v,t0) does not move sd off s2 (target s0; target s1=s1var, s2=i, s3=n). Remaining: sd/s1var/i reg alloc, t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, a->ha |= call operand order (target or v0,ha,call), 24 bytes short. Untried: for-loop forms of n-loops, other n-block if-forms, no_branch_likely or opt_repositioncode on top of rebuildconditionals */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0013b150 FUN_0013b150_shared_h
+#define menu_colorFromButtons FUN_0013b150_shared_h
 #define FUN_00171be0 FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
 #define FUN_00350e10 FUN_00350e10_shared_h
@@ -8,7 +8,7 @@
 #define Task Task_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00132290 FUN_00132290_shared_h
-#define FUN_0013b150 FUN_0013b150_shared_h
+#define menu_colorFromButtons FUN_0013b150_shared_h
 #define FUN_00171be0 FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
 #define FUN_00350e10 FUN_00350e10_shared_h
@@ -16,13 +16,13 @@
 #define Task Task_shared_h
 #include "symbols.h"
 #undef FUN_00132290
-#undef FUN_0013b150
+#undef menu_colorFromButtons
 #undef FUN_00171be0
 #undef FUN_00342e90
 #undef FUN_00350e10
 #undef FUN_00350ff0
 #undef Task
-#undef FUN_0013b150
+#undef menu_colorFromButtons
 #undef FUN_00171be0
 #undef FUN_00342e90
 #undef FUN_00350e10
@@ -55,7 +55,7 @@ extern int FUN_001a3420(int, int, int);
 extern int FUN_00342e90(void);
 extern int FUN_00350ff0(void);
 extern int FUN_00350e10(void);
-extern unsigned char FUN_0013b150(unsigned short);
+extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 extern void FUN_0013adf0(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
                          int s0, int s8, int s10, int s18, int s20, int i28, int i30, int i38, int i40);
@@ -266,7 +266,7 @@ void FUN_001325d0(Task *task)
                     if (FUN_001a3420(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
                         s1 |= 0x2000;
                     {
-                        unsigned char r = FUN_0013b150(s1);
+                        unsigned char r = menu_colorFromButtons(s1);
                         unsigned char *m = (unsigned char *)sd;
                         unsigned char w;
                         m[0x151 + a->h6 * 32] = 255;

@@ -77,7 +77,7 @@ void FUN_00341cc0(void)
                 FUN_00342680();
                 return;
             }
-            FUN_00156380((int)FUN_0033ea40);
+            scene_setCurrent((int)FUN_0033ea40);
             g_1dde818 = 0;
             g_1dde7e8 = 0xFF;
             g_1ddea60 = 1;

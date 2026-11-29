@@ -10,7 +10,7 @@ extern char s_405160[];
 
 void s_3465e0(void)
 {
-    FUN_00156350((int)FUN_0020a1d0, (SceneFn)FUN_00346600);
+    scene_setCurrentAndNext((int)FUN_0020a1d0, (SceneFn)FUN_00346600);
 }
 
 void FUN_00346600(void)

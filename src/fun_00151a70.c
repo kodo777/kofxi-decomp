@@ -5,7 +5,7 @@ void FUN_00151a70(void)
 {
     if (g_92f348 & 1) {
         if (!(g_92f348 & 2)) {
-            FUN_00152c60();
+            stage_applyFadeColors();
         }
         g_92f348 &= 0xFFFE;
     }

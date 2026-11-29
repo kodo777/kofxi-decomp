@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern void FUN_00155940(void);
-extern void FUN_00155dc0(int a);
+extern void scene_resetSystems(void);
+extern void scene_gotoNext(int a);
 
 /* FUN_00193a80 0x193A80, 64 bytes */
 void FUN_00193a80(int a)
 {
     g_9bd9d0 = 0xFF;
-    FUN_00155940();
+    scene_resetSystems();
     FUN_00193d10();
-    FUN_00155dc0(a);
+    scene_gotoNext(a);
 }

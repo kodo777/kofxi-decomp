@@ -10,8 +10,8 @@ extern char s_3dcfc0[];
 extern void FUN_0019f6b0(int, int, int);
 extern void FUN_00155ca0(int);
 
-/* FUN_0014e250 0x14E250, 240 bytes */
-void FUN_0014e250(unsigned char a, unsigned char b)
+/* snd_controlFade 0x14E250, 240 bytes */
+void snd_controlFade(unsigned char a, unsigned char b)
 {
     int o;
     switch (a) {

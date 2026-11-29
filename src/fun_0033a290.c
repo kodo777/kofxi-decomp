@@ -23,7 +23,7 @@ void FUN_0033a290(void)
     FUN_00306fe0();
     FUN_001a1c70();
     if (g_9cb288 != 0 && practice_optsChanged() != 0) {
-        FUN_00156350((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
+        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
         return;
     }
     scene_MainMenu_E();

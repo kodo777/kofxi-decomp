@@ -33,10 +33,10 @@ void scene_MainMenu_B(void)
     gfx_setFadeColors(0, 0, 0);
     g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {
-        FUN_00156380((int)FUN_00358030);
+        scene_setCurrent((int)FUN_00358030);
     } else if (FUN_002fd280()) {
-        FUN_00156350((int)FUN_002ff690, (SceneFn)FUN_003540b0);
+        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)FUN_003540b0);
     } else {
-        FUN_00156380((int)FUN_003540b0);
+        scene_setCurrent((int)FUN_003540b0);
     }
 }

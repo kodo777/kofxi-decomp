@@ -70,7 +70,7 @@ void FUN_0033e400(void)
         break;
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156380(g_3d3790[g_1dde808]);
+            scene_setCurrent(g_3d3790[g_1dde808]);
             p = g_3d37a0;
             i = g_1dde808;
             g_1ddea78 = i;
@@ -83,7 +83,7 @@ void FUN_0033e400(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            FUN_00156380((int)FUN_003303d0);
+            scene_setCurrent((int)FUN_003303d0);
             g_1dde820 = 0;
             g_1dde800 = 4;
             g_1dde7f8 = 1;

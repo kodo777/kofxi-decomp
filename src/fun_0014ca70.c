@@ -2,8 +2,8 @@
 #include "slot.h"
 
 
-/* FUN_0014ca70 0x14CA70, 128 bytes */
-void FUN_0014ca70(unsigned char a)
+/* slots_clearEntry 0x14CA70, 128 bytes */
+void slots_clearEntry(unsigned char a)
 {
     g_slots[a].f0 = 0;
     g_slots[a].f4140 = 0;

@@ -5,7 +5,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0014a930 FUN_0014a930_shared_h
-#define FUN_00150cc0 FUN_00150cc0_shared_h
+#define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
 #define FUN_001618e0 FUN_001618e0_shared_h
@@ -36,7 +36,7 @@
 #include "symbols.h"
 #undef FUN_0012f9c0
 #undef FUN_0014a930
-#undef FUN_00150cc0
+#undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00161570
 #undef FUN_001618e0
@@ -113,7 +113,7 @@ extern unsigned char g_9bd9d8;
 extern unsigned char g_9bdad8;
 extern char s_403628[], s_403630[], s_3636e8[];
 
-extern void FUN_00150cc0(void);
+extern void stage_createTasks(void);
 extern void cam_resetScroll(void);
 extern void FUN_001738a0(void);
 extern void FUN_00152290(void);
@@ -166,7 +166,7 @@ void FUN_0030da70(int arg)
     task_initPool();
     slots_releaseAll();
     g_9bda00 = 0;
-    FUN_00150cc0();
+    stage_createTasks();
     cam_resetScroll();
     g_9bda50 = 3;
     g_9bda60 = 99;

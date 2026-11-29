@@ -35,8 +35,8 @@ int FUN_0014ad20(unsigned short a, int b)
     g_415d08 = 0;
     return 1;
 }
-/* FUN_0014adf0 0x14ADF0, 352 bytes */
-unsigned long FUN_0014adf0(unsigned short a, int b)
+/* file_loadAfsSync 0x14ADF0, 352 bytes */
+unsigned long file_loadAfsSync(unsigned short a, int b)
 {
     int h;
     int s;

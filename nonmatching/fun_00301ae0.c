@@ -4,7 +4,7 @@
 extern void FUN_001a3f30(char *name, char *dst, int size);
 extern void FUN_003019d0(int a, char *b);
 extern int FUN_00342940();
-extern void FUN_00154310(char *s);
+extern void stage_loadMenuBg(char *s);
 extern void FUN_00127120(char *a, char *b, int c);
 
 extern char D_00D6D880[], D_00E2D880[], g_1ccf500[], D_01CEF900[];
@@ -84,7 +84,7 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
         }
         break;
     case 6:
-        FUN_00154310(s_4031f8);
+        stage_loadMenuBg(s_4031f8);
         break;
     case 10:
         if (g_unk_1cb0c70[10] != a) {

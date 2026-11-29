@@ -16,7 +16,7 @@ void FUN_0034e010(void)
     g_1ddeab8 = (int)&g_1ddff88;
     g_1ddead0 = (int)&g_3d4420;
     g_3d40a0 = (int)&g_1de21d0;
-    FUN_00156350((int)func_00346F30, func_0034E060);
+    scene_setCurrentAndNext((int)func_00346F30, func_0034E060);
 }
 
 /* FUN_0034e060 0x34E060 */

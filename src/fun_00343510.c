@@ -6,7 +6,7 @@ void FUN_00343510(int a)
 {
     g_frameA = 40;
     g_9bd9c0 = 0x3f800000;
-    FUN_00156350((int)func_00343480, (SceneFn)a);
+    scene_setCurrentAndNext((int)func_00343480, (SceneFn)a);
 }
 
 void func_00343540(void)

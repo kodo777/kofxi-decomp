@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-Task *FUN_00156000(void);
-void FUN_00156040(Task *t);
+Task *task_popFreeSlot(void);
+void task_pushFreeSlot(Task *t);
 
 Task *task_create(void *fn, char *name, int prio, int size, int arg)
 {
@@ -11,11 +11,11 @@ Task *task_create(void *fn, char *name, int prio, int size, int arg)
     void *buf;
     if (prio >= 256)
         return 0;
-    if ((t = FUN_00156000()) == 0)
+    if ((t = task_popFreeSlot()) == 0)
         return 0;
     if (size != 0) {
-        if ((buf = FUN_00156070(size)) == 0) {
-            FUN_00156040(t);
+        if ((buf = task_allocWork(size)) == 0) {
+            task_pushFreeSlot(t);
             return 0;
         }
         FUN_0019f590(buf, 0, size);

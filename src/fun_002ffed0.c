@@ -15,7 +15,7 @@ void FUN_002ffee0(void)
 /* 0x2FFF00 */
 void FUN_002fff00(void)
 {
-    FUN_0014c2e0();
+    snd_init();
     FUN_001a4610(2);
     g_9e9728 = 1;
     scene_setNext(func_003079C0);

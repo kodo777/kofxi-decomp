@@ -16,8 +16,8 @@ void FUN_0031f390(void) {
     }
     FUN_0014c6e0();
     FUN_00303750();
-    FUN_00155fe0();
-    FUN_00155dd0();
+    scene_runCurrent();
+    task_runAll();
     if (g_9e9738 == 0) {
         FUN_00303830();
         FUN_001522e0();
