@@ -893,6 +893,7 @@ int FUN_0018ddf0(unsigned short);                                               
 unsigned char FUN_0018e180(int, int, int, int, int);                                       /* 0x18E180 */
 short FUN_0018e2e0(unsigned char);                                                         /* 0x18E2E0 */
 int FUN_0018e7a0(void);                                                                    /* 0x18E7A0 */
+void FUN_0018efc0(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
 void FUN_0018f3e0(void);                                                                   /* 0x18F3E0 */
 int FUN_0018f5f0(void);                                                                    /* 0x18F5F0 */
 int FUN_0018f790(void);                                                                    /* 0x18F790 */
@@ -1467,7 +1468,9 @@ void FUN_00303260(void);                                                        
 void FUN_00303440(void);                                                                   /* 0x303440 */
 void FUN_00303480(float *);                                                                /* 0x303480 */
 void FUN_00303600(void);                                                                   /* 0x303600 */
+int FUN_00303610(char *);                                                            /* 0x303610 */
 int FUN_00303670(void);                                                                    /* 0x303670 */
+int FUN_003036d0(char *);                                                              /* 0x3036D0 */
 int FUN_003037c0(char *, short);                                                           /* 0x3037C0 */
 void FUN_00303830(void);                                                                   /* 0x303830 */
 void FUN_00303a30(float *);                                                                /* 0x303A30 */

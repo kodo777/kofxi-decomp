@@ -11,7 +11,6 @@ extern int g_9bcef8;
 extern int g_9bcf04;
 extern int g_9bcf1c;
 extern int g_9bcf10;
-extern void FUN_003036d0(char *);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
 
 /* FUN_0018f790 0x18F790, 240 bytes */

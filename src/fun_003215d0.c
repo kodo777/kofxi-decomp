@@ -1,16 +1,13 @@
 #include "symbols.h"
 
 extern int FUN_0018ea60(unsigned char);
-extern void FUN_0018efc0(unsigned char, void *, void *, void *, int);
-extern void FUN_003036d0(void *);
-extern void FUN_00303610(void *);
 extern char g_3d0a18[], g_1dc7010[], g_1dc0410[], g_403ec8[];
 
 /* FUN_003215d0 0x3215D0, 704 bytes */
 int FUN_003215d0(int a)
 {
     FUN_0018ea60(a);
-    FUN_0018efc0(a,g_3d0a18, g_1dc7010, g_1dc0410, 0x4000);
+    FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
     FUN_003036d0(g_3d0a18);
     FUN_00303610(g_403ec8);
     return 1;

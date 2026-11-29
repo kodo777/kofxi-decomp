@@ -127,18 +127,24 @@ for h in heads:
     k, isfn = ident(h)
     if k: by[k].append((h, isfn))
 drop, conflicts = set(), []
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import funcs as FN
+def fkey(h):   # a function declaration compares by its types (`extern`, parameter names and spelling ignored)
+    f = FN.parse_fn(norm(h)) if '(' in h else None
+    return ('fn', f[1], f[2]) if f else norm(h)
 for k, ds in by.items():
     if len(ds) < 2: continue
-    forms = {norm(h) for h, _ in ds}
+    forms = {fkey(h) for h, _ in ds}
     if len(forms) < 2: drop |= {h for h, _ in ds[1:]}; continue
     if all(f for _, f in ds):
         proto = [h for h, _ in ds if not re.search(r'\(\s*\)\s*;', h)]
         if len({norm(h) for h in proto}) == 1: drop |= {h for h, _ in ds if h != proto[0]}; continue
     alts = []                                        # one statement per distinct form, in unit order
     for h, _ in ds:
-        if norm(h) not in {norm(a) for a in alts}: alts.append(h)
+        if fkey(h) not in {fkey(a) for a in alts}: alts.append(h)
     conflicts.append((k, alts))
 heads = [h for h in heads if h not in drop]
+heads = [h for h in heads if not ident(h)[1]] + [h for h in heads if ident(h)[1]]   # function declarations after every type they may use
 import itertools
 choices = list(itertools.islice(itertools.product(*[range(len(a)) for _, a in conflicts]), 16))
 if len(choices) == 16 and conflicts: print('note: more than 16 declaration combinations, trying the first 16')

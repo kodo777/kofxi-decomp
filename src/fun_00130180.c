@@ -14,7 +14,6 @@ extern int FUN_0018f4b0();
 extern void FUN_003225e0();
 extern void FUN_00322030();
 extern int FUN_003036a0();
-extern void FUN_003036d0();
 extern void FUN_00130360(int);
 
 /* FUN_00130180 0x130180, 480 bytes */

@@ -13,7 +13,6 @@ extern char s_364290[];
 extern char s_3642a0[];
 extern char s_3642b0[];
 extern int FUN_003036a0(void);
-extern void FUN_003036d0(char *s);
 extern void FUN_00197ff0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 

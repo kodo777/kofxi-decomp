@@ -13,7 +13,6 @@ extern void FUN_00322030(float *p);
 extern int FUN_0018e750(int a);
 extern int FUN_001983b0(int a);
 extern void FUN_0018f420(int *p);
-extern void FUN_003036d0(char *s);
 extern void FUN_00197ff0(void);
 extern int FUN_003036a0(float *p);
 extern int FUN_0018f4b0(float *p, int a);

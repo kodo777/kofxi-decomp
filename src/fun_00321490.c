@@ -6,9 +6,6 @@ extern char g_403ec8[];
 extern char g_1dc7010[];
 extern char g_1dc0410[];
 int FUN_0018e810(unsigned char a);
-void FUN_0018efc0(unsigned char a, char *b, char *c, char *d, int e);
-void FUN_003036d0(char *a);
-int FUN_00303610(char *a);
 
 /* FUN_00321490 0x321490, 320 bytes */
 int FUN_00321490(int a)
@@ -17,7 +14,7 @@ int FUN_00321490(int a)
     switch (st) {
     case 0:
         if (FUN_0018e810(a)) {
-            FUN_0018efc0(a, g_3d0a18, g_1dc7010, g_1dc0410, 0x4000);
+            FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
             g_9bd9a0++;
         }
         break;
