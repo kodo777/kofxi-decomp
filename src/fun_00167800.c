@@ -14,8 +14,8 @@ int FUN_00167800(char *a, char *b)
     ext = 0;
     cnt = 0;
     i = (*(unsigned int *)(a + 0xdc) & 0xc) >> 2;
-    lim0 = FUN_0018cc20(i, 0);
-    lim1 = FUN_0018cc20(i, 1);
+    lim0 = side_getGaugeValue(i, 0);
+    lim1 = side_getGaugeValue(i, 1);
     if (*(unsigned char *)(b + 0x2a) < 2) {
         r = FUN_00167e00(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7),
                          *(unsigned short *)(a + 0xec), *(unsigned short *)b,

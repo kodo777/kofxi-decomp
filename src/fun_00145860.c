@@ -5,7 +5,7 @@
 int bullet_cmdFlipFacingIfFlag2(int a0, unsigned char *p)
 {
     if (p[0x438] & 2) {
-        FUN_0018b580((char *)p);
+        actor_turnAround((char *)p);
     }
     return 0;
 }

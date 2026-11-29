@@ -111,7 +111,7 @@ void scene_ContinueCountdownLoop(int arg)
     switch (g_9b4850) {
     case 0:
         side_setReady();
-        FUN_001a0c70((unsigned char)s);
+        side_clearReady((unsigned char)s);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
         FUN_00322b60();
         director_createCtrlTask(0, 1, 0);

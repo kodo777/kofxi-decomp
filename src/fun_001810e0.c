@@ -77,7 +77,7 @@ extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned s
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
 extern short FUN_00180640(O1810 *a, void *b);
 extern void FUN_0018b4f0(O1810 *p);
-extern int FUN_0018b570(O1810 *p);
+extern int actor_needsTurnAround(O1810 *p);
 extern void FUN_00180130(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void FUN_001800f0(O1810 *p);
@@ -86,7 +86,7 @@ extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
 extern void FUN_0017f860(O1810 *p, unsigned short a);
 extern int *FUN_00189f60(unsigned int a);
 extern void FUN_00180e00(O1810 *p, unsigned char flag);
-extern void FUN_001a0e50(O1810 *p, int flag);
+extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
 extern void FUN_001619d0(short *p, int mode);
@@ -197,7 +197,7 @@ short actor_checkContactType1(O1810 *o)
         }
         if (o->f530 & 0x400) {
             FUN_0018b4f0(o);
-            if (FUN_0018b570(o)) {
+            if (actor_needsTurnAround(o)) {
                 if (o->f8c & 0x80)
                     o->f8c = o->f8c & 0x7f;
                 else
@@ -236,7 +236,7 @@ short actor_checkContactType1(O1810 *o)
                 FUN_00180e00(o, k);
                 g_sides[(s->fdc & 0xc) >> 2].b07++;
             }
-            FUN_001a0e50(s, 0);
+            side_recordHitBonus(s, 0);
             FUN_0012fe90(o->fdc, 1);
             o->f28a = 0;
             if (o->f530 & 0x1000) {

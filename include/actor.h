@@ -50,7 +50,7 @@ typedef struct Actor {
     char           pad071[0x074 - 0x071];
     int            i074;      /* 0x074 1 fn, census-uncertain (only propagated functions) */
     char           pad078[0x08c - 0x078];
-    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/FUN_00170150, ^= 2 by FUN_0018b580 (confirmed u8, meaning unknown) */
+    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/FUN_00170150, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
     char           pad08d[0x090 - 0x08d];
     float          f090;      /* 0x090 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];

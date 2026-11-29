@@ -15,7 +15,8 @@ extern char g_9be5a0[], g_9be620[];
 extern void FUN_0010cee0(int);
 extern void FUN_00101150(int, int);
 
-void FUN_001a0f90(void)
+/* desc: Sets up the initial GS draw environment and clear packet at program start and sends it. */
+void sys_initBootDrawEnv(void)
 {
     FUN_001020a0(g_9be5a0, 0, 640, 448, 1, 48);
     FUN_00102280(g_9be620, 1, 1728, 1824, 640, 448, 0, 0, 0, 0, 0);

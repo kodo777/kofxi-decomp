@@ -45,8 +45,8 @@ extern int FUN_001010b8(int);
 extern void FUN_0010cee0(int);
 extern void FUN_00101150(int, int);
 extern int FUN_00101058(void *, int);
-extern void FUN_001a11f0(short);
-extern void FUN_001a10a0(short);
+extern void gfx_putDrawEnvZTest(short);
+extern void gfx_putDrawEnvNoZTest(short);
 
 /* FUN_001a1550 0x1A1550, 176 bytes */
 void FUN_001a1550(void)
@@ -77,7 +77,7 @@ void sys_main(int argc, char **argv)
     int i;
 
     FUN_001284a8(s_3df3b8);
-    FUN_001a0f90();
+    sys_initBootDrawEnv();
     FUN_0011ca10(sp);
     FUN_00128ee0(sp[0] / 256);
     FUN_001a5908(2);
@@ -114,7 +114,7 @@ void sys_main(int argc, char **argv)
         ;
     if (g_9be470 != 0) {
         if (FUN_00129e28(argv[2], s_3df3f0) == 0)
-            FUN_001a1380();
+            gfx_setProgressiveMode();
     } else if (FUN_001a2d00() != 0) {
         do {
             FUN_001010b8(0);
@@ -156,9 +156,9 @@ void sys_main(int argc, char **argv)
             FUN_001284a8(s_3df380);
         FUN_00101150(0, 0);
         FUN_0031e820();
-        FUN_001a11f0(g_frameB & 1);
+        gfx_putDrawEnvZTest(g_frameB & 1);
         FUN_0030d500();
-        FUN_001a10a0(g_frameB & 1);
+        gfx_putDrawEnvNoZTest(g_frameB & 1);
         gfx_flushDrawQueue();
         gfx_flushPrintQueue();
         FUN_0020ebb0();

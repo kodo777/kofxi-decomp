@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 
-void FUN_0019fe60(int slot) {
+/* desc: Zeroes the side's table of per-category counters at vec. */
+void side_clearBonusCounters(int slot) {
     Side *s = &g_sides[slot];
     char *p = (char *)s;
     int i = 0;

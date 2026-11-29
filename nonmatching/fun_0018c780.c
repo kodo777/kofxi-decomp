@@ -1,18 +1,18 @@
 /* NON-MATCHING best attempt: best 96.0%: case 1/2 'int x = e020(..); if (x) { short v = (short)x / 4;' fixed the missing re-sext, length now equal (94.5% -> 96.0%). Left: s1 (kind flag) / s3 (189fe0 result) register swap, and arg7 a->f36F lbu scheduled first in each c2d0/c600/c4d0 call (ours last). Tried this round: s1 as unsigned char (92.8%, adds andi), 7th callee param unsigned char (no change). Untried: optsweep no_branch_likely pragma (hint says 257 words differ), other decl permutations, permuter (only register words differ besides the lbu order) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0018c2d0 FUN_0018c2d0_shared_h
+#define actor_calcAttackDamage FUN_0018c2d0_shared_h
 #define FUN_0018c4d0 FUN_0018c4d0_shared_h
 #define FUN_0018c600 FUN_0018c600_shared_h
-#define FUN_00190d70 FUN_00190d70_shared_h
+#define actor_getDamageLevel FUN_00190d70_shared_h
 #define FUN_00190dd0 FUN_00190dd0_shared_h
 #define mem_setBytes FUN_0019f590_shared_h
 #define maxS16 maxS16_shared_h
 #define side_addI44 side_addI44_shared_h
 #include "symbols.h"
-#undef FUN_0018c2d0
+#undef actor_calcAttackDamage
 #undef FUN_0018c4d0
 #undef FUN_0018c600
-#undef FUN_00190d70
+#undef actor_getDamageLevel
 #undef FUN_00190dd0
 #undef mem_setBytes
 #undef maxS16
@@ -53,12 +53,12 @@ typedef struct Buf18c {
 
 extern void *mem_setBytes(void *p, int v, int n);
 extern Ob18c *side_getMemberActor(unsigned int a);
-extern unsigned int FUN_0018de80(Ob18c *o);
+extern unsigned int actor_getDamageSourceId(Ob18c *o);
 extern short actor_getAttackParam(int a, unsigned short b, int c);
-extern int FUN_0018c2d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
+extern int actor_calcAttackDamage(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int FUN_0018c4d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int FUN_0018c600(unsigned int, int, int, unsigned int, int, int, int, int, void *);
-extern int FUN_00190d70(int a);
+extern int actor_getDamageLevel(int a);
 extern int FUN_00190dd0(unsigned int a, int b);
 extern short maxS16(short a, short b);
 extern void side_addI44(int side, int n);
@@ -96,10 +96,10 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             } else {
                 s1 = 0;
             }
-            s2 = (short) FUN_0018c2d0(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
-            s6 = (short) FUN_0018c600(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s6 = (short) FUN_0018c600(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             fp = (short) actor_getAttackParam(s4->fEA, s0, 15) * 100;
-            t = FUN_00190d70((short) s2);
+            t = actor_getDamageLevel((short) s2);
             a->f4EC = a->f4EC - (short) FUN_00190dd0(s4->fDC, t);
             a->f4EE = maxS16(a->f4EE, (short) t);
             break;
@@ -116,8 +116,8 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             }
             s1 = 2;
             a->f4DC = a->f4DC + 1;
-            s2 = (short) FUN_0018c2d0(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
-            s7 = (short) FUN_0018c4d0(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s7 = (short) FUN_0018c4d0(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             break;
         }
         case 2: {
@@ -132,7 +132,7 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             }
             s1 = 3;
             a->f4DC = a->f4DC + 1;
-            s2 = (short) FUN_0018c2d0(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             s7 = 0;
             break;
         }

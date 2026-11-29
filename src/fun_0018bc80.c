@@ -3,8 +3,9 @@
 
 extern int actor_getAttackParam(int a, int b, int c);
 
-/* FUN_0018bc80 0x18BC80, 992 bytes */
-int FUN_0018bc80(int a0, int mask, int a2, int mode, int a4)
+/* actor_getAttackBaseDamage 0x18BC80, 992 bytes */
+/* desc: Reads the attack's damage parameter for the given hit kind and applies challenge overrides and flag multipliers. */
+int actor_getAttackBaseDamage(int a0, int mask, int a2, int mode, int a4)
 {
     int v;
     int i;

@@ -6,7 +6,7 @@
 #define FUN_0018a7a0 FUN_0018a7a0_shared_h
 #define actor_isAirborneAboveHeight FUN_0018ac80_shared_h
 #define FUN_0018acd0 FUN_0018acd0_shared_h
-#define FUN_0018cc20 FUN_0018cc20_shared_h
+#define side_getGaugeValue FUN_0018cc20_shared_h
 #include "symbols.h"
 #undef FUN_00167260
 #undef FUN_00168d60
@@ -14,7 +14,7 @@
 #undef FUN_0018a7a0
 #undef actor_isAirborneAboveHeight
 #undef FUN_0018acd0
-#undef FUN_0018cc20
+#undef side_getGaugeValue
 
 typedef struct XEnt {
     unsigned short a0;
@@ -44,7 +44,7 @@ extern int FUN_0018a8c0(char *p, int a);
 extern int side_getShiftTarget(char *p, int a);
 extern int FUN_0018ab50(char *p, int a);
 extern int FUN_0018acd0(char *p, int a);
-extern short FUN_0018cc20(int a, int b);
+extern short side_getGaugeValue(int a, int b);
 extern int FUN_0018e400(int a, int b, unsigned short c);
 
 /* FUN_001684e0 0x1684E0, 2048 bytes */
@@ -111,8 +111,8 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
                 if (e->flags & 0x8000) { if (!FUN_0018acd0(self, 0)) { e++; continue; } }
             }
             {
-                short c1 = FUN_0018cc20(k, 0);
-                short c2 = FUN_0018cc20(k, 1);
+                short c1 = side_getGaugeValue(k, 0);
+                short c2 = side_getGaugeValue(k, 1);
                 if (c1 >= e->minA && c2 >= e->minE && e->mask == (e->mask & mask)) {
                     if (e->mask) {
                         unsigned short q = FUN_00171ff0(ow, 1, ii) & 0x3F00;

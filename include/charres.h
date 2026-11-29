@@ -20,7 +20,7 @@ typedef struct CharRes {
     unsigned short *f34;       /* 0x34 class 0x600C00 offset table */
     int f38;                   /* 0x38 class 0x1803000 value (g_moveTblC) */
     unsigned short *f3c;       /* 0x3C class 0x1803000 offset table */
-    char *f40;                 /* 0x40 offset table, FUN_0018d800 returns p + ((u16 *)p)[b] (confirmed) */
+    char *f40;                 /* 0x40 offset table, actor_getCharHitTable returns p + ((u16 *)p)[b] (confirmed) */
     int f44;                   /* 0x44 returned by FUN_0018ddf0 (confirmed int) */
     int f48, f4c, f50, f54;
     int f58;                   /* 0x58 returned by FUN_0018d740 (confirmed int) */

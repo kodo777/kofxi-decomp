@@ -1,16 +1,16 @@
 /* NON-MATCHING best attempt: best 98.9%: on top of the earlier switch/side-branch shape: n-1 written in each arm (n = b + tbl[i*3+2] - 1 / n = b - 1; fixes the duplicated addiu -1, 97.5->97.9), B7 > 99 instead of 100 <= B7 (slti at, 98.0), int flags = 0 as an initialised declaration with p/side/s/flags all declared before the int tbl[33] initialiser (move s3,zero in the prologue, 98.0->98.9 together with tbl[i*3+k] indexing instead of an e += 3 pointer; the loop init order now matches). Remaining: loop registers only (target i=a1, vec ptr=a0, tbl ptr=v1, temps a2/a3; ours a3/a2/a1, temps v1/a0) plus the dsll32/dsra32 16 re-extend of vec[i].a before the >= 2 test (a (short) cast was a no-op; a short local had no extend either). opt_repositioncode pragma: same length but moves the B7==2 block to the end of the function (objdiff 0%), dropped. Untried: SideVec *v pointer local, int/short local for a with other decl positions, do-while loop */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_001924d0 FUN_001924d0_shared_h
-#define FUN_0019fe60 FUN_0019fe60_shared_h
+#define hud_syncComboTaskPause FUN_001924d0_shared_h
+#define side_clearBonusCounters FUN_0019fe60_shared_h
 #define side_addI44 side_addI44_shared_h
 #include "symbols.h"
-#undef FUN_001924d0
-#undef FUN_0019fe60
+#undef hud_syncComboTaskPause
+#undef side_clearBonusCounters
 #undef side_addI44
 
-extern void FUN_001924d0(unsigned char *p);
+extern void hud_syncComboTaskPause(unsigned char *p);
 extern int FUN_00323b40(int a, int b);
-extern void FUN_0019fe60(int side);
+extern void side_clearBonusCounters(int side);
 extern void side_addI44(int side, int n);
 
 typedef struct Task192710 { int pad[4]; unsigned char *p; } Task192710;
@@ -72,7 +72,7 @@ void FUN_00192710(Task192710 *t)
         if (sum != 0) {
             side_addI44(side, sum);
             s->i48 = sum;
-            FUN_0019fe60(side);
+            side_clearBonusCounters(side);
         }
     }
 
@@ -87,7 +87,7 @@ void FUN_00192710(Task192710 *t)
         }
         p[1] = 1;
     case 1:
-        FUN_001924d0(p);
+        hud_syncComboTaskPause(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x10;
         break;
     case 0x10:
@@ -104,11 +104,11 @@ void FUN_00192710(Task192710 *t)
         }
         p[1] = 0x11;
     case 0x11:
-        FUN_001924d0(p);
+        hud_syncComboTaskPause(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x12;
         break;
     case 0x12:
-        FUN_001924d0(p);
+        hud_syncComboTaskPause(p);
         break;
     case 0x20:
         if (side != 0) {
@@ -120,7 +120,7 @@ void FUN_00192710(Task192710 *t)
         }
         p[1] = 0x21;
     case 0x21:
-        FUN_001924d0(p);
+        hud_syncComboTaskPause(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x30;
         break;
     case 0x30:
@@ -151,7 +151,7 @@ void FUN_00192710(Task192710 *t)
         }
         p[1] = 0x31;
     case 0x31:
-        FUN_001924d0(p);
+        hud_syncComboTaskPause(p);
         if (FUN_00323b40(p[2], 2) != 0) p[1] = 0x40;
         break;
     case 0x40:

@@ -59,7 +59,7 @@ typedef struct Side {
     unsigned short h16;        /* 0x016 sh (likely) */
     unsigned char pad18[0x1c - 0x18];
     unsigned short h1c, h1e, h20, h22; /* 0x01C..0x022 sh, cleared by challenge_resetForRestart */
-    unsigned short h24;        /* 0x024 lhu/sh counter, ++ by FUN_001a0e00 when b01 == arg (likely) */
+    unsigned short h24;        /* 0x024 lhu/sh counter, ++ by side_countMemberKo when b01 == arg (likely) */
     unsigned short h26;        /* 0x026 lhu/sh counter, ++ otherwise (likely) */
     unsigned char b28, b29, b2a, b2b; /* 0x028..0x02B lbu/sb (likely) */
     unsigned char b2c;         /* 0x02C lbu/sb (likely) */
@@ -87,7 +87,7 @@ typedef struct Side {
     int           w100[16];    /* 0x100 int table indexed by Actor.slot5e4, cleared by bullet_deleteObjectTask (confirmed int; length guess, ends at objTbl) */
     int          *objTbl[3];   /* 0x140 one task pointer per member ((id & 0x30) >> 4), task[4] returned by aft_getWork (confirmed pointer) */
     SideMember    member[3];   /* 0x14C (confirmed stride 0x20) */
-    SideVec       vec[6];      /* 0x1AC cleared by FUN_0019fe60 (confirmed) */
+    SideVec       vec[6];      /* 0x1AC cleared by side_clearBonusCounters (confirmed) */
     unsigned char pad1d0[0x248 - 0x1d0];
 } Side;
 

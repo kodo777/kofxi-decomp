@@ -3,8 +3,9 @@
 extern short (*g_364090[])(int);
 extern unsigned char g_9bbb60;
 
-/* FUN_0018b0f0 0x18B0F0, 128 bytes */
-int FUN_0018b0f0(int a)
+/* actor_runBasicStateChecks 0x18B0F0, 128 bytes */
+/* desc: Runs the four checks in table g_364090 in order and returns the first state id that is not -1. */
+int actor_runBasicStateChecks(int a)
 {
     int i;
     for (i = 0; i < 4; i++) {

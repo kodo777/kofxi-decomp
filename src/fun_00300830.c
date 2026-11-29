@@ -23,6 +23,6 @@ void FUN_00300860(void)
     if (g_415cf0 != 0) {
         return;
     }
-    FUN_001a1380();
+    gfx_setProgressiveMode();
     menu_showChoiceTimeout(1001, 0, (void (*)(void))(int)gfx_progressiveRevert);
 }

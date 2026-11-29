@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_0018b580 0x18B580, 32 bytes */
-void FUN_0018b580(char *p)
+/* actor_turnAround 0x18B580, 32 bytes */
+/* desc: Flips the actor's facing bit and clears state bit 0. */
+void actor_turnAround(char *p)
 {
     ((Actor *)p)->b8c ^= 2;
     ((Actor *)p)->state &= ~1;

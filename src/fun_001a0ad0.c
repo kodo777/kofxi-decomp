@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001a0be0(int slot);
+extern void side_setEntryGameOver(int slot);
 
 /* side_setGameOverStates 0x1A0AD0, 176 bytes */
 /* desc: for each previous player clears its prompt flags and sets the entry state used when going to the GameOver scene */
@@ -13,7 +13,7 @@ void side_setGameOverStates(void)
         if (g_9bdb00 & m) {
             g_9bdaf0 &= ~m;
             g_9bdaf0 &= ~(m * 4);
-            FUN_001a0be0(i);
+            side_setEntryGameOver(i);
         }
     }
 }

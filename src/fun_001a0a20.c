@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001a0bc0(int slot);
+extern void side_setEntryContinue(int slot);
 
 /* side_setContinueStates 0x1A0A20, 176 bytes */
 /* desc: for each previous player clears its prompt flags and sets the entry state used when going to the Continue scene */
@@ -13,7 +13,7 @@ void side_setContinueStates(void)
         if (g_9bdb00 & m) {
             g_9bdaf0 &= ~m;
             g_9bdaf0 &= ~(m * 4);
-            FUN_001a0bc0(i);
+            side_setEntryContinue(i);
         }
     }
 }

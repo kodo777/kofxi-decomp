@@ -4,7 +4,7 @@ extern unsigned char FUN_0033aaa0(void *a, unsigned char b);
 #include "scene.h"
 
 extern char *side_getPointActor(unsigned int id);
-extern char *FUN_0018d800(unsigned short a, unsigned char b);
+extern char *actor_getCharHitTable(unsigned short a, unsigned char b);
 extern unsigned short side_getH12ByActor(int a);
 extern unsigned short side_getH12(int a);
 extern void side_setH12(int a, unsigned short v);
@@ -15,7 +15,7 @@ short actor_applyHitEntry(Actor *a, unsigned char b, unsigned char c, unsigned s
 {
     char *p = side_getPointActor(a->id);
     int k = (unsigned char)p[0x378];
-    short *e = (short *)(FUN_0018d800(a->hea, b) + c * 6);
+    short *e = (short *)(actor_getCharHitTable(a->hea, b) + c * 6);
     unsigned short f;
     unsigned char t;
     f = *out = e[0];

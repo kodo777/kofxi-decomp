@@ -2,7 +2,7 @@
 #include "challenge.h"
 extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00188f40(char *p, short idx);
-extern int FUN_0018b570(char *p);
+extern int actor_needsTurnAround(char *p);
 
 /* FUN_00188d60 0x188D60, 480 bytes */
 int FUN_00188d60(char *p)
@@ -23,7 +23,7 @@ int FUN_00188d60(char *p)
         }
     }
     if ((signed char)FUN_00188f90(p)) return -1;
-    r = FUN_0018bc20((short *)p);
+    r = cam_getEdgeSide((short *)p);
     if (r == 0) return -1;
     if (*(short *)(p + 2) > 0x260) return -1;
     if (!(*(unsigned char *)(p + 0x8c) & 2)) {
@@ -35,7 +35,7 @@ int FUN_00188d60(char *p)
         a = b;
         b = t;
     }
-    if (FUN_0018b570(p)) a = b;
+    if (actor_needsTurnAround(p)) a = b;
     if (c != a) return -1;
     if ((signed char)FUN_00188f40(p, r)) {
         *(unsigned char *)(p + 0x8c) ^= 2;

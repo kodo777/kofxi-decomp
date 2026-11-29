@@ -3,7 +3,8 @@
 extern int FUN_0018a210();
 extern float g_c1f0_0, g_c1f0_1, g_c1f0_2, g_c1f0_3, g_c1f0_4, g_c1f0_5;
 
-float FUN_0018c1f0(void)
+/* desc: Returns a damage scale looked up from the actor's remaining health percentage. */
+float actor_getHealthDamageScale(void)
 {
     float tbl[6];
     float t;

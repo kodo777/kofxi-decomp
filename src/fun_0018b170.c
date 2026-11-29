@@ -3,8 +3,9 @@
 extern short (*g_3640a0[])(int);
 extern unsigned char g_9bbb60;
 
-/* FUN_0018b170 0x18B170, 128 bytes */
-int FUN_0018b170(int a)
+/* actor_runCommandStateChecks 0x18B170, 128 bytes */
+/* desc: Runs the six checks in table g_3640a0, which include extra command checks, and returns the first state id that is not -1. */
+int actor_runCommandStateChecks(int a)
 {
     int i;
     for (i = 0; i < 6; i++) {

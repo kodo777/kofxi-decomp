@@ -3,8 +3,9 @@
 extern short (*g_3640f0[])(int);
 extern unsigned char g_9bbb60;
 
-/* FUN_0018b2a0 0x18B2A0, 128 bytes */
-int FUN_0018b2a0(int a)
+/* actor_runBasicStateChecks_2 0x18B2A0, 128 bytes */
+/* desc: identical body to actor_runBasicStateChecks apart from the table (g_3640f0, same entries). */
+int actor_runBasicStateChecks_2(int a)
 {
     int i;
     for (i = 0; i < 4; i++) {

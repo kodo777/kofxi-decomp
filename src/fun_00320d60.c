@@ -49,10 +49,10 @@ int scene_GamePlayLoadAll(void)
     FUN_0014b510(g_stageId);
     snd_loadAllMemberBanks();
     FUN_0032d170();
-    FUN_0018f790();
-    FUN_0018d6c0();
+    scene_GamePlayLoadPackImages();
+    scene_GamePlayBindPackEntry5();
     gfx_loadCyclePalettes();
-    FUN_0018d640();
+    scene_GamePlayBindPackEntries();
     scene_GamePlayLoadCharaAssetsAll(&g_1dc03e8);
     g_1dc0388 = 0;
     FUN_001a58d0();

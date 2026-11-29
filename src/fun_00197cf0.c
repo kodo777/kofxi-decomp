@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern char *FUN_0018d800();
+extern char *actor_getCharHitTable();
 extern unsigned char D_365BC0[];
 
 /* FUN_00197cf0 0x197CF0, 272 bytes */
@@ -25,6 +25,6 @@ int FUN_00197cf0(int a, int b)
     k = *(unsigned char *)(q + 0x49) - 0x70;
     if (k > 15)
         return -1;
-    t = (unsigned char *)FUN_0018d800(*(unsigned short *)(*(char **)(r + 8) + 0xea), 2);
+    t = (unsigned char *)actor_getCharHitTable(*(unsigned short *)(*(char **)(r + 8) + 0xea), 2);
     return -(short)(((unsigned char)(D_365BC0[(unsigned char)(t[k] + 0x80)] - 19)) >= 84);
 }

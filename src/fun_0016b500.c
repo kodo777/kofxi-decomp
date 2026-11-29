@@ -4,7 +4,7 @@
 void FUN_0016b500(char *a)
 {
     if (*(unsigned *)(a + 0x48c) & 1)
-        FUN_0018b580(a);
+        actor_turnAround(a);
     if (*(unsigned *)(a + 0x494) & 1) {
         switch ((*(unsigned *)(a + 0x538) & 0xf0000) >> 16) {
         case 5:

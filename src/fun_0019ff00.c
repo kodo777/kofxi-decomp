@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019ff00 0x19FF00, 192 bytes */
-void FUN_0019ff00(int slot)
+/* side_clearDamageHistory 0x19FF00, 192 bytes */
+/* desc: Zeroes the side's record area from 0x1f0 to 0x23c. */
+void side_clearDamageHistory(int slot)
 {
     char *p = (char *)&g_sides[slot];
     *(unsigned char *)(p + 0x23c) = 0xff;

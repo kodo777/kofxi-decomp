@@ -783,21 +783,21 @@ int actor_runPartnerChecks(int);                                                
 int side_isMemberFieldNonPositive(unsigned int);                                           /* 0x18B420 */
 void side_incCounter(unsigned char);                                                       /* 0x18B460 */
 unsigned char side_getMemberM01(unsigned int);                                             /* 0x18B4B0 */
-void FUN_0018b580(char *);                                                                 /* 0x18B580 */
+void actor_turnAround(char *);                                                                 /* 0x18B580 */
 unsigned char FUN_0018b5f0(int);                                                           /* 0x18B5F0 */
 unsigned char FUN_0018b7c0(int);                                                           /* 0x18B7C0 */
 int FUN_0018ba10(int, unsigned char *);                                                    /* 0x18BA10 */
 unsigned char FUN_0018bac0(void);                                                          /* 0x18BAC0 */
-int FUN_0018bc80(int, int, int, int, int);                                                 /* 0x18BC80 */
-float FUN_0018c120(unsigned int, int, int);                                                /* 0x18C120 */
-int FUN_0018c2d0(unsigned int, unsigned short, int, unsigned int, int, int, int, int);     /* 0x18C2D0 */
+int actor_getAttackBaseDamage(int, int, int, int, int);                                                 /* 0x18BC80 */
+float actor_getComboDamageScale(unsigned int, int, int);                                                /* 0x18C120 */
+int actor_calcAttackDamage(unsigned int, unsigned short, int, unsigned int, int, int, int, int);     /* 0x18C2D0 */
 int FUN_0018c4d0(int, unsigned short, int, int, int, int, int);                            /* 0x18C4D0 */
 int FUN_0018c600(int, unsigned short, int, int, int, int, int, int);                       /* 0x18C600 */
 short maxS16(short, short);                                                                /* 0x18C750 */
-short FUN_0018cc20(int, int);                                                              /* 0x18CC20 */
+short side_getGaugeValue(int, int);                                                              /* 0x18CC20 */
 void side_addI44(int, int);                                                                /* 0x18D3E0 */
-int FUN_0018d640(void);                                                                    /* 0x18D640 */
-int FUN_0018d6c0(void);                                                                    /* 0x18D6C0 */
+int scene_GamePlayBindPackEntries(void);                                                                    /* 0x18D640 */
+int scene_GamePlayBindPackEntry5(void);                                                                    /* 0x18D6C0 */
 int FUN_0018d6f0(void);                                                                    /* 0x18D6F0 */
 int FUN_0018d780(unsigned short);                                                          /* 0x18D780 */
 int FUN_0018d7c0(unsigned short);                                                          /* 0x18D7C0 */
@@ -820,12 +820,12 @@ void file_resetGamePlayBufferPtrs(void);                                        
 void FUN_0018f420(int *);                                                                  /* 0x18F420 */
 int file_loadListStep(int *, int);                                                              /* 0x18F4B0 */
 int FUN_0018f5f0(void);                                                                    /* 0x18F5F0 */
-int FUN_0018f790(void);                                                                    /* 0x18F790 */
+int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void FUN_0018f880(void);                                                                   /* 0x18F880 */
 void FUN_00190c00(int);                                                                    /* 0x190C00 */
 void FUN_00190c80(int *);                                                                  /* 0x190C80 */
 void FUN_00190d20(int *);                                                                  /* 0x190D20 */
-int FUN_00190d70(short);                                                                   /* 0x190D70 */
+int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
 signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */
 void FUN_001917c0(void *);                                                                 /* 0x1917C0 */
 void FUN_001918c0(void *);                                                                 /* 0x1918C0 */
@@ -836,7 +836,7 @@ void FUN_00191c00(int);                                                         
 void FUN_00191d00(Task *);                                                                 /* 0x191D00 */
 void FUN_00191dd0(void *);                                                                 /* 0x191DD0 */
 void FUN_00192190(char *);                                                                 /* 0x192190 */
-void FUN_001924d0(void);                                                                   /* 0x1924D0 */
+void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
 int FUN_00192d60(void);                                                                    /* 0x192D60 */
 void FUN_00193970(void);                                                                   /* 0x193970 */
 void FUN_00193980(int);                                                                    /* 0x193980 */
@@ -1044,8 +1044,8 @@ void FUN_0019f730(void);                                                        
 void FUN_0019f770(void);                                                                   /* 0x19F770 */
 int FUN_0019fd20(int, int);                                                                /* 0x19FD20 */
 void FUN_0019fdd0(void);                                                                   /* 0x19FDD0 */
-void FUN_0019fe60(int);                                                                    /* 0x19FE60 */
-void FUN_0019ff00(int);                                                                    /* 0x19FF00 */
+void side_clearBonusCounters(int);                                                                    /* 0x19FE60 */
+void side_clearDamageHistory(int);                                                                    /* 0x19FF00 */
 void FUN_001a01e0(int);                                                                    /* 0x1A01E0 */
 void side_resetAll(void);                                                                   /* 0x1A0430 */
 void FUN_001a04b0(void);                                                                   /* 0x1A04B0 */
@@ -1059,12 +1059,12 @@ void side_deactivateAll(void);                                                  
 void side_setContinueStates(void);                                                                   /* 0x1A0A20 */
 void side_setGameOverStates(void);                                                                   /* 0x1A0AD0 */
 void side_clearEntryState(unsigned char);                                                          /* 0x1A0B80 */
-void FUN_001a0c70(int);                                                                    /* 0x1A0C70 */
+void side_clearReady(int);                                                                    /* 0x1A0C70 */
 void side_flushPending(void);                                                              /* 0x1A0D40 */
-void FUN_001a0dc0(int);                                                                    /* 0x1A0DC0 */
-void FUN_001a0e00(int, int);                                                               /* 0x1A0E00 */
-void FUN_001a0f90(void);                                                                   /* 0x1A0F90 */
-void FUN_001a1380(void);                                                                   /* 0x1A1380 */
+void side_countKoByType(int);                                                                    /* 0x1A0DC0 */
+void side_countMemberKo(int, int);                                                               /* 0x1A0E00 */
+void sys_initBootDrawEnv(void);                                                                   /* 0x1A0F90 */
+void gfx_setProgressiveMode(void);                                                                   /* 0x1A1380 */
 void FUN_001a1450(void);                                                                   /* 0x1A1450 */
 int FUN_001a1520(void);                                                                    /* 0x1A1520 */
 void FUN_001a1550(void);                                                                   /* 0x1A1550 */

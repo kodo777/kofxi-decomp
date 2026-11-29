@@ -3,7 +3,7 @@
 extern void actor_startPartnerAnim(void *p);
 extern void FUN_00185fb0(void *p);
 extern short FUN_001601a0(void *p);
-extern short FUN_0018b0f0(void *p);
+extern short actor_runBasicStateChecks(void *p);
 
 /* FUN_00186660 0x186660, 320 bytes */
 void FUN_00186660(void *arg0)
@@ -32,7 +32,7 @@ void FUN_00186660(void *arg0)
         if (*(int *)(s0 + 0x494) & 0x200)
             s0[0xf6] = 2;
     }
-    r = FUN_0018b0f0(s0);
+    r = actor_runBasicStateChecks(s0);
     if (r != -1) {
         *(short *)(s0 + 0xf0) = r;
         actor_startPartnerAnim(s0);

@@ -106,8 +106,8 @@ void FUN_001a01e0(int slot)
     c[0x40] = 0;
     p->i3c = 0;
     c[0x41] = 0;
-    FUN_0019fe60(slot);
-    FUN_0019ff00(slot);
+    side_clearBonusCounters(slot);
+    side_clearDamageHistory(slot);
     c[0x242] = 0;
     *(int *)(c + 0x244) = 0;
     if (g_settings.playStyle == 1 || g_settings.playStyle == 3)

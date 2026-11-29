@@ -2,8 +2,9 @@
 
 extern int actor_getAttackParam(int, int, int);
 
-/* FUN_0018c120 0x18C120, 208 bytes */
-float FUN_0018c120(unsigned int a, int b, int c)
+/* actor_getComboDamageScale 0x18C120, 208 bytes */
+/* desc: Returns a damage scale that drops as the side's hit count reaches 3 or more, for attacks marked as scalable. */
+float actor_getComboDamageScale(unsigned int a, int b, int c)
 {
     unsigned int i = (a & 0xc) >> 2;
     unsigned char v = g_sides[i].b07;

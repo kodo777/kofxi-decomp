@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern int FUN_0018b570(char *p);
+extern int actor_needsTurnAround(char *p);
 
 /* FUN_0018b5a0 0x18B5A0, 80 bytes */
 char FUN_0018b5a0(char *p)
 {
-    char r = FUN_0018b570(p);
+    char r = actor_needsTurnAround(p);
     if (r) {
-        FUN_0018b580(p);
+        actor_turnAround(p);
     }
     return r;
 }

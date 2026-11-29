@@ -20,8 +20,9 @@ extern B16c g_9be4c0;
 extern B16c g_9be4d0;
 extern B8a g_9be530;
 
-/* FUN_001a10a0 0x1A10A0, 336 bytes */
-void FUN_001a10a0(int a)
+/* gfx_putDrawEnvNoZTest 0x1A10A0, 336 bytes */
+/* desc: Builds and sends the per-frame draw environment with the Z test argument 0. */
+void gfx_putDrawEnvNoZTest(int a)
 {
     FUN_001009e8(&g_9be4c0, 0, 0x280, 0x1C0, 0, 0x30);
     g_9be530.a = 0;

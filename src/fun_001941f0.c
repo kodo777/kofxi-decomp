@@ -4,7 +4,7 @@ extern int g_9bd170;
 extern int g_9bd0f0;
 extern int (*g_365ce0[])(char *, char *);
 extern int FUN_0018a040(void);
-extern char *FUN_0018d800(unsigned short a, unsigned char b);
+extern char *actor_getCharHitTable(unsigned short a, unsigned char b);
 
 struct E10 { unsigned char v0, v1, v2, pad[7]; };
 
@@ -29,7 +29,7 @@ int FUN_001941f0(char *a, char *b, unsigned char *c, unsigned char d)
         if (s1 >= 16) {
           return 0;
         } else {
-            v = (unsigned char)FUN_0018d800(*(unsigned short *)(a + 0xEA), 3)[s1] - 1;
+            v = (unsigned char)actor_getCharHitTable(*(unsigned short *)(a + 0xEA), 3)[s1] - 1;
             s0 = v % 4;
             k = v / 4;
             if (c[0] != 0 && s0 < c[1]) return 0;

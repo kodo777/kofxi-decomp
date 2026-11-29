@@ -21,7 +21,8 @@ extern U530 g_9be530;
 extern void FUN_0010cee0(int);
 extern void FUN_00101150(int, int);
 
-void FUN_001a11f0(int a)
+/* desc: Builds and sends the per-frame draw environment with the Z test argument 2. */
+void gfx_putDrawEnvZTest(int a)
 {
     int z = 0;
     FUN_001009e8(&g_9be4c0, 0, 640, 448, 2, 48);

@@ -2,13 +2,13 @@
 
 extern unsigned short g_9bd0e0;
 extern int g_9bd0f0;
-extern unsigned char *FUN_0018d800(unsigned short a, unsigned char b);
+extern unsigned char *actor_getCharHitTable(unsigned short a, unsigned char b);
 extern unsigned char D_365BC0[];
 extern int (*D_365EA0[])(int, int, int);
 
 short FUN_00195040(int a, int b, int c)
 {
-    return D_365EA0[D_365BC0[(unsigned char)(FUN_0018d800(g_9bd0e0, 2)[(unsigned char)((c & 0xff) - 0x70)] + 0x80)]](a, b, c);
+    return D_365EA0[D_365BC0[(unsigned char)(actor_getCharHitTable(g_9bd0e0, 2)[(unsigned char)((c & 0xff) - 0x70)] + 0x80)]](a, b, c);
 }
 
 int func_001950E0(int a, unsigned char b)

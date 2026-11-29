@@ -105,7 +105,7 @@ void scene_WinQuoteDirectorLoop(void)
         if (g_9b4150 == 1) {
             if (g_9bd9f8 != 7) {
                 if (g_9b4171 == 0) {
-                    FUN_001a0c70(side_getOpponentIndex(g_9b4154));
+                    side_clearReady(side_getOpponentIndex(g_9b4154));
                 }
             } else {
                 side_setReady();

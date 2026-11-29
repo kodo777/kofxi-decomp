@@ -6,7 +6,7 @@
 #define side_resetTeamRandom FUN_0013b420_shared_h
 #define FUN_0014bd10 FUN_0014bd10_shared_h
 #define FUN_0014bd50 FUN_0014bd50_shared_h
-#define FUN_0019fe60 FUN_0019fe60_shared_h
+#define side_clearBonusCounters FUN_0019fe60_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
 #undef scene_LeaderSelectDirectorLoop
@@ -15,7 +15,7 @@
 #undef side_resetTeamRandom
 #undef FUN_0014bd10
 #undef FUN_0014bd50
-#undef FUN_0019fe60
+#undef side_clearBonusCounters
 #undef FUN_003036d0
 #include "../include/challenge.h"
 
@@ -37,7 +37,7 @@ extern int FUN_0014bd50(int);
 extern void FUN_0014bd10(void);
 extern void scene_LeaderSelectDirectorLoop(int);
 extern void FUN_001369a0(int);
-extern void FUN_0019fe60(int);
+extern void side_clearBonusCounters(int);
 extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
 
@@ -182,7 +182,7 @@ void FUN_001354a0(int arg)
                                     s->i44 = 0;
                                     s->i48 = 0;
                                     s->i4c = 0;
-                                    FUN_0019fe60(i);
+                                    side_clearBonusCounters(i);
                                     break;
                                 }
                                 s->b01 = s->b05 * rand_unitFloat();
@@ -215,7 +215,7 @@ void FUN_001354a0(int arg)
                 s->i44 = 0;
                 s->i48 = 0;
                 s->i4c = 0;
-                FUN_0019fe60(i);
+                side_clearBonusCounters(i);
                 break;
             }
         }

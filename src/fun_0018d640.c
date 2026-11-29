@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018d640 0x18D640, 128 bytes */
-int FUN_0018d640(void)
+/* scene_GamePlayBindPackEntries 0x18D640, 128 bytes */
+/* desc: Stores pointers to entries 6 to 10 of pack 5 during gameplay loading. */
+int scene_GamePlayBindPackEntries(void)
 {
     g_9bb840 = FUN_0032c8b0(5, 6);
     g_9bb850 = FUN_0032c8b0(5, 7);

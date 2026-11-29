@@ -13,8 +13,9 @@ extern int g_9bcf1c;
 extern int g_9bcf10;
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
 
-/* FUN_0018f790 0x18F790, 240 bytes */
-int FUN_0018f790(void)
+/* scene_GamePlayLoadPackImages 0x18F790, 240 bytes */
+/* desc: Binds entries 1 to 4 of pack 5 and uploads entry 0 as a file during gameplay loading. */
+int scene_GamePlayLoadPackImages(void)
 {
     int i;
     for (i = 0; i < 4; i++) {

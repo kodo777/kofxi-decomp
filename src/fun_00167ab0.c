@@ -10,7 +10,7 @@ int FUN_00167ab0(char *a, char *b)
     if ((f & 0x40) && !(*(int *)(a + 1168) & 2)) {
         return 0;
     }
-    if ((f & 0x20) && FUN_0018bc20((short *)a) == 0) {
+    if ((f & 0x20) && cam_getEdgeSide((short *)a) == 0) {
         return 0;
     }
     f = *(unsigned short *)(b + 14);

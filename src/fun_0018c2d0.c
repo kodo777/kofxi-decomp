@@ -1,12 +1,13 @@
 #include "symbols.h"
 extern void FUN_001a3240(int, int);
-extern float FUN_0018c1f0(int);
+extern float actor_getHealthDamageScale(int);
 
-/* FUN_0018c2d0 0x18C2D0, 512 bytes */
-int FUN_0018c2d0(unsigned int a0, unsigned short a1, int a2, unsigned int a3, int t0, int t1, int t2, int t3)
+/* actor_calcAttackDamage 0x18C2D0, 512 bytes */
+/* desc: Computes the negative health change of a hit from base damage, rates, random variance and combo and health scaling. */
+int actor_calcAttackDamage(unsigned int a0, unsigned short a1, int a2, unsigned int a3, int t0, int t1, int t2, int t3)
 {
   int r = 0;
-  int s0 = (short) FUN_0018bc80(t0, t1, t2, t3, (unsigned char)((a3 & 0xc) >> 2));
+  int s0 = (short) actor_getAttackBaseDamage(t0, t1, t2, t3, (unsigned char)((a3 & 0xc) >> 2));
   if (s0 != 0)
   {
     int s1;
@@ -19,8 +20,8 @@ int FUN_0018c2d0(unsigned int a0, unsigned short a1, int a2, unsigned int a3, in
     s1 = v;
     s0 = (short) FUN_0018ded0(a0, (unsigned short) a1, 0);
     s2 = (short)((int)(9.0f * rand_unitFloat()) - 4);
-    f = FUN_0018c120(a3, t0, t2);
-    g = FUN_0018c1f0(a0);
+    f = actor_getComboDamageScale(a3, t0, t2);
+    g = actor_getHealthDamageScale(a0);
     v = (short)(int)((float) s1 * (g * (f * ((float)((short) s0 + (short) s2) / 100.0f))));
     if (v <= 0)
     {

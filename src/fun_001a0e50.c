@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a0e50 0x1a0e50, 320 bytes */
-void FUN_001a0e50(char *obj, int flag)
+/* side_recordHitBonus 0x1a0e50, 320 bytes */
+/* desc: Increments a bonus counter chosen by attack strength and contact flag and stores the current hit count. */
+void side_recordHitBonus(char *obj, int flag)
 {
     int idx;
     Side *s;

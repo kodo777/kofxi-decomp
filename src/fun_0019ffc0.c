@@ -113,8 +113,8 @@ void side_resetRecord(int n)
     p[0x40] = 0;
     *(int *)(p + 0x3C) = 0;
     p[0x41] = 0;
-    FUN_0019fe60(n);
-    FUN_0019ff00(n);
+    side_clearBonusCounters(n);
+    side_clearDamageHistory(n);
     p[0x242] = 0;
     *(int *)(p + 0x244) = 0;
     if (g_settings.playStyle == 1 || g_settings.playStyle == 3) {

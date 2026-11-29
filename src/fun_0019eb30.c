@@ -2,7 +2,7 @@
 
 extern void FUN_0019eda0(int);
 extern void FUN_0019ee70(int);
-extern void FUN_001a0be0(int);
+extern void side_setEntryGameOver(int);
 
 /* side_dropOut 0x19EB30, 208 bytes */
 /* desc: removes a side from play, registers its rankings, starts its entry countdown and sets its countdown flag */
@@ -18,6 +18,6 @@ void side_dropOut(int side)
     FUN_0019ee70(side);
     g_9bda78 = 0;
     g_9bda7a = 59;
-    FUN_001a0be0(side);
+    side_setEntryGameOver(side);
     g_9bdaf0 |= bit << 2;
 }

@@ -7,7 +7,7 @@
 #undef FUN_0019f6d0
 
 extern int FUN_0019f6d0(int a);
-extern void FUN_001a0be0(unsigned char idx);
+extern void side_setEntryGameOver(unsigned char idx);
 extern unsigned short pad_getButtons(int a, int b);
 
 /* FUN_00175160 0x175160, 896 bytes */
@@ -46,7 +46,7 @@ void FUN_00175160(int a)
             g_9bda80 = 0;
             g_9bdaf0 &= ~(1 << a);
             g_9bdaf0 |= (1 << a) * 4;
-            FUN_001a0be0(a & 0xff);
+            side_setEntryGameOver(a & 0xff);
             g_9bda78 = 0;
             g_9bda7a = 59;
         }
@@ -58,7 +58,7 @@ void FUN_00175160(int a)
             g_9bda82 = 0;
             g_9bdaf0 &= ~(1 << a);
             g_9bdaf0 |= (1 << a) * 4;
-            FUN_001a0be0(a & 0xff);
+            side_setEntryGameOver(a & 0xff);
             g_9bda78 = 0;
             g_9bda7a = 59;
         } else {

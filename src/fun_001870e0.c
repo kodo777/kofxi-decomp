@@ -58,8 +58,8 @@ void FUN_001870e0(DmgObj *o)
                 o->f4f0 |= 0x80;
                 o->da += 112;
                 if ((g_9bdb10 & 3) != 3) {
-                    FUN_001a0dc0(side_getOpponentIndex(side) & 0xff);
-                    FUN_001a0e00(side, mem);
+                    side_countKoByType(side_getOpponentIndex(side) & 0xff);
+                    side_countMemberKo(side, mem);
                 }
             }
             if (o->f4f0 & 0x80) {
