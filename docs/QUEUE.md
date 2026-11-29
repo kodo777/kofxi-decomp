@@ -603,7 +603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 591 | 0x1447c0 | FUN_001447c0 | 112 | leaf | fpu |  | matched | src/fun_001447c0.c |
 | 592 | 0x144830 | FUN_00144830 | 112 | leaf | fpu |  | matched | src/fun_00144830.c |
 | 593 | 0x1448a0 | FUN_001448a0 | 112 | leaf | fpu |  | matched | src/fun_001448a0.c |
-| 594 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | parked | parked tier 20261125-195908: 98.9% (register 5/28) -> permuter / batch note: best 98.9%: #pragma push/opt_dead_assignments off/pop around the function (88 -> 98.9%), float z=0.0f + 180.0f else now match; only left: target loads a[1] into v0 and a[0] into v1, ours swaps them (5 words). Tried: declaring int t before float z (same 98.9%), writing a[1]<<8 inline with no t (85.5%, the a[0] store moves first). Next: a u16/u8 temp for a[0], t as unsigned/short, or the permuter (register-only diff) |
+| 594 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | matched | src/fun_00145bb0.c |
 | 595 | 0x14da40 | FUN_0014da40 | 112 | leaf | - |  | matched | src/fun_0014da40.c |
 | 596 | 0x150e70 | FUN_00150e70 | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
 | 597 | 0x15ed90 | callQueueB_push | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
