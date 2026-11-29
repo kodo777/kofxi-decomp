@@ -3,24 +3,24 @@
 #define FUN_00144c70 FUN_00144c70_shared_h
 #define FUN_00149df0 FUN_00149df0_shared_h
 #define FUN_0014a6e0 FUN_0014a6e0_shared_h
-#define FUN_00164a20 FUN_00164a20_shared_h
+#define bullet_deleteObjectTask FUN_00164a20_shared_h
 #include "symbols.h"
 #undef FUN_00144c70
 #undef FUN_00149df0
 #undef FUN_0014a6e0
-#undef FUN_00164a20
+#undef bullet_deleteObjectTask
 
 extern void FUN_0018b4f0(char *);
 extern int FUN_00149df0(char *);
-extern void FUN_0016b440(char *);
-extern void FUN_00164740(char *, int);
+extern void bullet_startPendingAnim(char *);
+extern void bullet_placeAtOwner(char *, int);
 extern void FUN_0015f0a0(char *, char *);
 extern void FUN_00144c70(int, char *, char *);
 extern void FUN_0014a6e0(char *);
 extern unsigned short *FUN_0018d960(int, int, int);
 extern unsigned short *FUN_00141ca0(int, int, int);
 extern void FUN_001a0560(void);
-extern void FUN_00164a20(char *, int);
+extern void bullet_deleteObjectTask(char *, int);
 extern void FUN_00164b80(char *, int);
 extern char *FUN_00142270(char *);
 extern int (*g_opTable[])(unsigned short *, char *, char *);
@@ -47,16 +47,16 @@ void FUN_00141cf0(char *a)
         r = FUN_00149df0(p);
         if ((short)r != -1) {
             *(short *)(p + 0xf0) = r;
-            FUN_0016b440(p);
+            bullet_startPendingAnim(p);
         } else if (*(unsigned short *)(p + 0xf2) != 0xffff) {
             *(unsigned short *)(p + 0xf0) = *(unsigned short *)(p + 0xf2);
             *(unsigned short *)(p + 0xf2) = 0xffff;
-            FUN_0016b440(p);
+            bullet_startPendingAnim(p);
         }
     }
     if (*(unsigned int *)(p + 0xdc) & 0x1e03c00) {
         if (*(short *)(a + 0x20) == 0) {
-            FUN_00164740(p, *(int *)(p + 0x5f4));
+            bullet_placeAtOwner(p, *(int *)(p + 0x5f4));
         }
     }
     FUN_0015f0a0(p, a);
@@ -111,7 +111,7 @@ void FUN_00141cf0(char *a)
         s += n;
         if (f == 0x20) {
             if (*(unsigned int *)(p + 0xdc) & 0x600c00) {
-                FUN_00164a20(a, n * 2);
+                bullet_deleteObjectTask(a, n * 2);
             } else if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
                 FUN_00164b80(a, n * 2);
             }

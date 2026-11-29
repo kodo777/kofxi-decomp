@@ -16,7 +16,7 @@ void FUN_001419a0(char *arg0)
     FUN_0018b4f0(p);
     FUN_00163e80(p);
     if (*(unsigned short *)(p + 0x5E0) & 0x8000) {
-        FUN_001649d0(arg0);
+        bullet_deleteControlTask(arg0);
         return;
     }
     r = FUN_00149df0(p);

@@ -15,7 +15,7 @@ int FUN_00196170(int a0, int a1)
             return 0;
         }
         if (!(g_9bd148->f8c & 0x80)) {
-            if ((unsigned char)(FUN_00164b90(g_9bd188->fea, g_9bd188->ff7, g_9bd188->fec) & 0xf0) & 0x70) {
+            if ((unsigned char)(actor_getAnimAttrType(g_9bd188->fea, g_9bd188->ff7, g_9bd188->fec) & 0xf0) & 0x70) {
                 return 0;
             }
         }

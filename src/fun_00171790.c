@@ -3,8 +3,8 @@
 extern char s_3635c0[];
 void FUN_0019f300(char *s);
 
-/* FUN_00171790 0x171790, 48 bytes */
-void FUN_00171790(void)
+/* scene_cntDemoBRelease 0x171790, 48 bytes */
+void scene_cntDemoBRelease(void)
 {
     task_initPool();
     FUN_0019f300(s_3635c0);

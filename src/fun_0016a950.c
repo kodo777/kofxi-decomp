@@ -4,8 +4,8 @@
 extern char s_3dd458[];
 extern volatile char g_9b4820;
 
-/* FUN_0016a950 0x16A950, 256 bytes */
-void FUN_0016a950(short a, short b, short c, short d, int e, int f, int g, short h, int i)
+/* gfx_createSlideBoxTask 0x16A950, 256 bytes */
+void gfx_createSlideBoxTask(short a, short b, short c, short d, int e, int f, int g, short h, int i)
 {
     int *p;
     g_9b4820 = 0;

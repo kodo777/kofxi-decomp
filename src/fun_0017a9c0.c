@@ -4,7 +4,7 @@
 char *FUN_0017a9c0(char *p)
 {
     if (g_9baf68 != 0) {
-        FUN_001765d0();
+        result_createMessTask();
     }
     return p + 2;
 }

@@ -7,7 +7,7 @@ extern float g_363740[];
 extern int g_363750[];
 extern char s_366150[];
 extern char s_366148[];
-extern void FUN_001754e0(int, float, float);
+extern void hud_stepEntryCountdown(int, float, float);
 
 void FUN_00174f40()
 {
@@ -37,7 +37,7 @@ void FUN_00174f40()
             if (g_9bdaf0 & bit) {
                 FUN_00175160(i, x, y);
             } else if (g_9bdaf0 & (bit * 4)) {
-                FUN_001754e0(i, x, y);
+                hud_stepEntryCountdown(i, x, y);
             }
         }
     }

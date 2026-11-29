@@ -7,8 +7,8 @@ extern void FUN_001601c0();
 extern unsigned char *FUN_00189fe0();
 extern char g_3d0a18[];
 
-/* FUN_001641b0 0x1641B0, 784 bytes */
-void FUN_001641b0(unsigned char *a0, unsigned char *s2, int a2)
+/* bullet_initWork 0x1641B0, 784 bytes */
+void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
 {
     unsigned char *s0 = *(unsigned char **)(a0 + 16);
     int i;

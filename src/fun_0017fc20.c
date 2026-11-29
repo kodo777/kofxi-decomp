@@ -2,7 +2,7 @@
 #include "scene.h"
 #include "actor.h"
 
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern char *side_getMemberExtraWork(int a, int b);
 extern void FUN_0014e3f0(int, int);
 
@@ -19,7 +19,7 @@ void FUN_0017fc20(char *a0)
         return;
     }
     *(unsigned short *)(s0 + 0xf0) = *(unsigned short *)(s0 + 0xf2);
-    FUN_0016abf0(s0);
+    actor_startPartnerAnim(s0);
     *(unsigned short *)(s0 + 0xf2) = 0xffff;
     if (g_settings.playStyle == 0) {
         r = FUN_0018a250((*(unsigned int *)(s0 + 0xdc) & 0xc) >> 2);

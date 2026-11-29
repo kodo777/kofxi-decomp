@@ -19,7 +19,7 @@ int FUN_00195550(int a0, unsigned char a1)
     {
       if (!(*(unsigned char *) (g_9bd148 + 0x8C) & 0x80))
       {
-        unsigned char t = FUN_00164b90(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC));
+        unsigned char t = actor_getAnimAttrType(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC));
         switch (t & 0xF0)
         {
         case 0x20:

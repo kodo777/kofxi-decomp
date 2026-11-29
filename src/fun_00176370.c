@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00176370 0x176370, 128 bytes */
-void FUN_00176370(int *arg)
+/* result_taskCheckData 0x176370, 128 bytes */
+void result_taskCheckData(int *arg)
 {
     int s0 = arg[4];
     FUN_00177f30();
@@ -12,5 +12,5 @@ void FUN_00176370(int *arg)
         FUN_00155ca0(arg, 1);
         return;
     }
-    scene_change((SceneFn)FUN_00176430,(int)arg);
+    scene_change((SceneFn)result_taskSetupData,(int)arg);
 }

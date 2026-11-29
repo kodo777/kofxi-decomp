@@ -7,7 +7,7 @@ void FUN_003294c0(int a)
 {
     int r = 0;
     if ((unsigned)g_9ba228 > 200) {
-        r = FUN_00176930();
+        r = pad_isAnyActiveButtonPressed();
     }
     if (*(signed char *)&g_9ba220 != 0 || r != 0) {
         g_9ba218 = r;

@@ -1,9 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00176540 0x176540, 64 bytes */
-void FUN_00176540(int *a)
+/* result_taskStartBankLoad 0x176540, 64 bytes */
+void result_taskStartBankLoad(int *a)
 {
     unsigned char *p = (unsigned char *)a[4];
     snd_pollBankLoad(p[0xbc], p[0xbd]);
-    scene_change(FUN_00176580, (int)a);
+    scene_change(result_taskWaitBankLoad, (int)a);
 }

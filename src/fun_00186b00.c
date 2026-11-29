@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 
 /* FUN_00186b00 0x186B00, 160 bytes */
 void FUN_00186b00(char *p)
@@ -12,12 +12,12 @@ void FUN_00186b00(char *p)
     if (*(short *)p < lo) {
         p[246] = 5;
         *(short *)(p + 240) = 87;
-        FUN_0016abf0(p);
+        actor_startPartnerAnim(p);
         return;
     }
     if (hi < *(short *)p) {
         p[246] = 5;
         *(short *)(p + 240) = 87;
-        FUN_0016abf0(p);
+        actor_startPartnerAnim(p);
     }
 }

@@ -15,7 +15,7 @@ extern char s_363340[];
 extern char s_363350[];
 extern unsigned char g_9bdad0;
 extern char g_9b4868;
-/* FUN_00171160 0x171160, 80 bytes */
+/* scene_continueRelease 0x171160, 80 bytes */
 extern int g_9b4828;
 extern int g_9b4838;
 extern int g_9b483c;
@@ -34,13 +34,13 @@ extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 int FUN_00323b40(int a, int b);
 unsigned short FUN_00171b30(int a, int b);
 extern void FUN_0019f300(char *s);
-void FUN_00170cb0(int p);
-void FUN_00170ec0(int arg);
-void FUN_00171160(void);
-void FUN_001711b0(int p);
+void scene_continueDirectorTask(int p);
+void scene_continueCountdownStep(int arg);
+void scene_continueRelease(void);
+void scene_cntDemoBDirectorTask(int p);
 
-/* FUN_00170cb0 0x170CB0, 528 bytes */
-void FUN_00170cb0(int p)
+/* scene_continueDirectorTask 0x170CB0, 528 bytes */
+void scene_continueDirectorTask(int p)
 {
     int tmp;
     float f = g_3635c8;
@@ -89,13 +89,13 @@ void FUN_00170cb0(int p)
             FUN_003221b0(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
             g_9b4850 = 0;
             FUN_0018f460();
-            scene_change(FUN_00170ec0, p);
+            scene_change(scene_continueCountdownStep, p);
         }
         return;
     }
 }
-/* FUN_00170ec0 0x170EC0, 672 bytes */
-void FUN_00170ec0(int arg)
+/* scene_continueCountdownStep 0x170EC0, 672 bytes */
+void scene_continueCountdownStep(int arg)
 {
     unsigned char i;
     int s;
@@ -164,7 +164,7 @@ void FUN_00170ec0(int arg)
         break;
     }
 }
-void FUN_00171160(void)
+void scene_continueRelease(void)
 {
     task_initPool();
     FUN_0019f300(s_363420);
@@ -172,8 +172,8 @@ void FUN_00171160(void)
     FUN_0018f420(&g_9b4870);
     FUN_0018f420(&g_9b4874);
 }
-/* FUN_001711b0 0x1711B0, 464 bytes */
-void FUN_001711b0(int p)
+/* scene_cntDemoBDirectorTask 0x1711B0, 464 bytes */
+void scene_cntDemoBDirectorTask(int p)
 {
     int tmp;
     int i;

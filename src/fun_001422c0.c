@@ -9,8 +9,8 @@ typedef struct Obj {
 } Obj;
 
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
-extern Obj *FUN_00164aa0(int, int, void *, int, int, void *);
-extern void FUN_0016b440(Obj *);
+extern Obj *fx_createEffectTask(int, int, void *, int, int, void *);
+extern void bullet_startPendingAnim(Obj *);
 extern void FUN_00141cf0();
 
 /* FUN_001422c0 0x1422C0, 608 bytes */
@@ -23,16 +23,16 @@ int FUN_001422c0(short a0, int a1, unsigned short a2, int a3, int t0, char *t1)
     if (fl & 0x1e08000) {
         v = side_getExtraTaskByIndex(fl, *(unsigned char *)(t1 + 1521));
         if (a1) {
-            r = (int *)FUN_00164aa0(v, 0x1000000, FUN_00141cf0, a3, t0, t1);
+            r = (int *)fx_createEffectTask(v, 0x1000000, FUN_00141cf0, a3, t0, t1);
         } else {
-            r = (int *)FUN_00164aa0(v, 0x800000, FUN_00141cf0, a3, t0, t1);
+            r = (int *)fx_createEffectTask(v, 0x800000, FUN_00141cf0, a3, t0, t1);
         }
     } else {
         v = (int)FUN_00189f20(fl);
         if (a1) {
-            r = (int *)FUN_00164aa0(v, 0x2000, FUN_00141cf0, a3, t0, t1);
+            r = (int *)fx_createEffectTask(v, 0x2000, FUN_00141cf0, a3, t0, t1);
         } else {
-            r = (int *)FUN_00164aa0(v, 0x1000, FUN_00141cf0, a3, t0, t1);
+            r = (int *)fx_createEffectTask(v, 0x1000, FUN_00141cf0, a3, t0, t1);
         }
     }
     if (r != 0) {
@@ -56,7 +56,7 @@ int FUN_001422c0(short a0, int a1, unsigned short a2, int a3, int t0, char *t1)
     case 4: o->b8 = 5; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
     case 5: o->b8 = 6; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
     }
-    FUN_0016b440(o);
+    bullet_startPendingAnim(o);
     return 1;
     }
     return 0;

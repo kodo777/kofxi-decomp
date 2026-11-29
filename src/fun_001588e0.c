@@ -34,7 +34,7 @@ extern char g_35e960[];
 
 extern int FUN_0018a010(int);
 extern int FUN_001563d0(Obj *, short *, short *);
-extern Par *FUN_00164aa0(Par *, int, void *, int, int, int);
+extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
 extern void FUN_0015ef60(unsigned short, int *);
 extern void FUN_0015c820(Par *, short, short);
 
@@ -59,7 +59,7 @@ Par *FUN_001588e0(int k, Par *par, short *p)
     x = s8;
     y = a0v = p[4];
     if (!FUN_001563d0(s2, &x, &y)) return 0;
-    s5 = FUN_00164aa0(par, 0, FUN_0015c600, 0, 0, 0);
+    s5 = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
     if (s5) {
         q = s5->obj;
         st = (s2->b27e & 0x70) >> 4;

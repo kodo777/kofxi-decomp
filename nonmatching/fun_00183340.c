@@ -14,7 +14,7 @@ int FUN_00183340(char *a, char *b)
         (*(int *)(a + 0x490) & 1) && !(*(int *)(b + 0x48c) & 0x6000)) {
     d = math_fabsf(*(short *)a - *(short *)b);
     s = FUN_0013e6a0(*(unsigned char *)(a + 0x204));
-    k = FUN_00164b90(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7), *(unsigned short *)(a + 0xec));
+    k = actor_getAnimAttrType(*(unsigned short *)(a + 0xea), *(unsigned char *)(a + 0xf7), *(unsigned short *)(a + 0xec));
     t = k & 0xf0;
     switch (s) {
     case 0:

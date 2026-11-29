@@ -1,4 +1,4 @@
-/* Actor (fighter) object: the work area of the Actor tasks (task_create(..., 0x60C, ...) in FUN_001647c0 / FUN_00164aa0; their task
+/* Actor (fighter) object: the work area of the Actor tasks (task_create(..., 0x60C, ...) in bullet_create / fx_createEffectTask; their task
  * functions get it as task->work, the per-state entry handlers FUN_0016b8d0..FUN_0016fbf0 as `((int *)task)[4]`). sizeof 0x60C (likely:
  * the work size, and the highest access is the word at 0x608).
  * Members: the named ones from earlier passes (confirmed/likely/guess as noted), plus one member per offset that the Actor census
@@ -289,9 +289,9 @@ typedef struct Actor {
     int            i5a0;      /* 0x5A0 1 fn, 1 seeded */
     char           pad5a4[0x5dc - 0x5a4];
     int            i5dc;      /* 0x5DC 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h5e0;      /* 0x5E0 lhu/sh; |= 0x8000 by FUN_00164a20 when the actor is released (confirmed u16, meaning guess) */
+    unsigned short h5e0;      /* 0x5E0 lhu/sh; |= 0x8000 by bullet_deleteObjectTask when the actor is released (confirmed u16, meaning guess) */
     unsigned short h5e2;      /* 0x5E2 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (FUN_00164a20), passed to FUN_001645e0 by FUN_00146490 (confirmed u8, meaning likely) */
+    unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (bullet_deleteObjectTask), passed to bullet_transferToSide by FUN_00146490 (confirmed u8, meaning likely) */
     char           pad5e5[0x5e8 - 0x5e5];
     int            i5e8;      /* 0x5E8 2 fns, 2 seeded */
     unsigned short h5ec;      /* 0x5EC 1 fn, census-uncertain (only propagated functions) */

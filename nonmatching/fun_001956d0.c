@@ -20,7 +20,7 @@ int FUN_001956d0(int a0, unsigned char a1)
         if (*(unsigned int *)(p + 0x490) & 0x2000) {
             goto fail;
         }
-        t = FUN_00164b90(*(unsigned short *)(p + 0xEA), *(unsigned char *)(p + 0xF7), *(unsigned short *)(p + 0xEC));
+        t = actor_getAnimAttrType(*(unsigned short *)(p + 0xEA), *(unsigned char *)(p + 0xF7), *(unsigned short *)(p + 0xEC));
         switch (t & 0xF0) {
         case 0x20:
             r = 1;

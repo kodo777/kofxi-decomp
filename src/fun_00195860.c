@@ -16,7 +16,7 @@ int FUN_00195860(int a0, unsigned char a1)
   {
     if (!(g_9bd188->f490 & 0x2000) && (g_9bd148->f8c & 0x80))
     {
-      int t = FUN_00164b90(g_9bd188->fea, g_9bd188->ff7, g_9bd188->fec) & 0xff & 0xf0;
+      int t = actor_getAnimAttrType(g_9bd188->fea, g_9bd188->ff7, g_9bd188->fec) & 0xff & 0xf0;
       switch (t)
       {
       case 0x30:

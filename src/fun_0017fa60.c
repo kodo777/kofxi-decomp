@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern void FUN_0017f860(char *p, int a);
 extern void FUN_00185fb0(char *p);
 
@@ -36,7 +36,7 @@ void FUN_0017fa60(char *obj)
     r = FUN_0018aef0(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
-        FUN_0016abf0(p);
+        actor_startPartnerAnim(p);
     }
     FUN_00185fb0(p);
 }

@@ -83,8 +83,8 @@ typedef struct Side {
     unsigned char pad84[0x90 - 0x84];    /* 0x090..0x11C and 0x140..0x148 are ints cleared by side_clearStats */
     int           w90[6];      /* 0x090 cleared with wa8[] by FUN_0030da70 (confirmed int) */
     int           wa8[6];      /* 0x0A8 two ints per member, [member*2 + k] read by side_getMemberExtraTask / side_getExtraTaskByIndex (confirmed int; length likely) */
-    int           wc0[16];     /* 0x0C0 int table indexed by Actor.slot5e4, cleared by FUN_001649d0 (confirmed int; length guess) */
-    int           w100[16];    /* 0x100 int table indexed by Actor.slot5e4, cleared by FUN_00164a20 (confirmed int; length guess, ends at objTbl) */
+    int           wc0[16];     /* 0x0C0 int table indexed by Actor.slot5e4, cleared by bullet_deleteControlTask (confirmed int; length guess) */
+    int           w100[16];    /* 0x100 int table indexed by Actor.slot5e4, cleared by bullet_deleteObjectTask (confirmed int; length guess, ends at objTbl) */
     int          *objTbl[3];   /* 0x140 one task pointer per member ((id & 0x30) >> 4), task[4] returned by aft_getWork (confirmed pointer) */
     SideMember    member[3];   /* 0x14C (confirmed stride 0x20) */
     SideVec       vec[6];      /* 0x1AC cleared by FUN_0019fe60 (confirmed) */

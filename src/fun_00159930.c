@@ -6,7 +6,7 @@ typedef struct A159930 { short a; char pad[6]; short b; } A159930;
 
 extern char D_35E998[];
 extern int FUN_001563d0(S159930 *, short *, short *);
-extern O159930 *FUN_00164aa0(O159930 *, int, void *, int, int, int);
+extern O159930 *fx_createEffectTask(O159930 *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, void *);
 extern void FUN_0015c820(O159930 *, short, short);
 
@@ -21,7 +21,7 @@ O159930 *FUN_00159930(int a0, O159930 *o, A159930 *a)
     y = sy;
     x = sx;
     if (!FUN_001563d0(s, &sx, &sy)) return 0;
-    r = FUN_00164aa0(o,0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o,0, FUN_0015c600, 0, 0, 0);
     if (r) {
         unsigned d;
         o = (O159930 *)r->p;

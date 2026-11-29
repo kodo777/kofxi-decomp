@@ -25,7 +25,7 @@ typedef struct A1594c0 { short a; char pad[6]; short b; } A1594c0;
 
 extern char g_35e988[];
 extern int FUN_001563d0(S1594c0 *, short *, short *);
-extern O1594c0 *FUN_00164aa0(O1594c0 *, int, void *, int, int, int);
+extern O1594c0 *fx_createEffectTask(O1594c0 *, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char, int *);
 extern void FUN_0015c820(O1594c0 *, int, int);
 extern void FUN_0014e3f0(int, S1594c0 *);
@@ -48,7 +48,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     y = sy;
     if (!FUN_001563d0(s, &x, &y))
         return 0;
-    r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         t = r->p;
         d = s->dc & 0x3f;
@@ -80,7 +80,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     t->f2 = 0xffff;
     t->f5e0 = 0;
     if ((unsigned char)k >= 29) {
-        r2 = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+        r2 = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
         if (r2) {
             t = r2->p;
             FUN_0015ef60(24, &t->f268);

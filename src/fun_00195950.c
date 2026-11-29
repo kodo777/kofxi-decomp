@@ -18,7 +18,7 @@ int FUN_00195950(int a0, unsigned char a1)
     {
       return 0;
     }
-    switch ((unsigned char) FUN_00164b90(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0)
+    switch ((unsigned char) actor_getAnimAttrType(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0)
     {
       case 0x30:
       case 0x40:

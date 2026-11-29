@@ -8,7 +8,7 @@ void FUN_0017b920(int arg)
     int v = 0;
 
     if ((unsigned int)g_9ba228 > 200) {
-        v = FUN_00176930();
+        v = pad_isAnyActiveButtonPressed();
     }
     if ((signed char)g_9ba220 != 0 || v != 0) {
         g_9ba218 = v;

@@ -3,7 +3,7 @@
 
 extern char *FUN_00189fe0(int p);
 extern void FUN_001681e0(char *o);
-extern void FUN_0016abf0(char *o);
+extern void actor_startPartnerAnim(char *o);
 extern void FUN_00185fb0(char *o);
 extern short FUN_00181ac0(char *o);
 extern void *charRes_get(int);
@@ -35,14 +35,14 @@ void FUN_00186ba0(char *a)
         *(void **)(o + 156) = charRes_get(*(unsigned short *)(o + 234));
         *(int *)(o + 1176) &= ~0x08000000;
         *(unsigned short *)(o + 240) = *(unsigned short *)(o + 232);
-        FUN_0016abf0(o);
+        actor_startPartnerAnim(o);
         s = 0;
     }
     if (s) {
         r = FUN_00181ac0(o);
         if (r != -1) {
             *(short *)(o + 240) = r;
-            FUN_0016abf0(o);
+            actor_startPartnerAnim(o);
             s = 0;
         }
     }
@@ -50,14 +50,14 @@ void FUN_00186ba0(char *a)
         r = FUN_00149df0(o);
         if (r != -1) {
             *(short *)(o + 240) = r;
-            FUN_0016abf0(o);
+            actor_startPartnerAnim(o);
             s = 0;
         }
     }
     if (s) {
         if (*(unsigned short *)(o + 242) != 0xffff) {
             *(unsigned short *)(o + 240) = *(unsigned short *)(o + 242);
-            FUN_0016abf0(o);
+            actor_startPartnerAnim(o);
         }
     }
     FUN_00185fb0(o);

@@ -2,7 +2,7 @@
 extern void FUN_00171810(int a, int b);
 extern int FUN_00171ff0(int a, int b, int c);
 extern void FUN_0017ea30(char *p);
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern int FUN_00166c40(char *o, short *b);
 
 /* FUN_00169cd0 0x169CD0, 464 bytes */
@@ -19,7 +19,7 @@ char *o;
             *(short *)(t + 0xf0) = 0x122;
             FUN_0017ea30(o);
             FUN_0017ea30(t);
-            FUN_0016abf0(t);
+            actor_startPartnerAnim(t);
             return 0x120;
         }
         if (!(*(int *)(o + 0x49c) & 0x40000000)) {
@@ -44,7 +44,7 @@ char *o;
                             *(short *)(t + 0xf0) = 0x122;
                             FUN_0017ea30(o);
                             FUN_0017ea30(t);
-                            FUN_0016abf0(t);
+                            actor_startPartnerAnim(t);
                             return 0x120;
                         }
                     }

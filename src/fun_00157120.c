@@ -38,7 +38,7 @@ typedef struct PObj {
 } PObj;
 
 extern int FUN_001601a0(void *);
-extern void FUN_00164740(void *, void *);
+extern void bullet_placeAtOwner(void *, void *);
 extern int FUN_00189e10(int);
 extern PEnt *FUN_0018a040(int);
 extern short g_9bda60;
@@ -109,11 +109,11 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
             obj->f_270 &= ~0x4000;
             return 3;
         case 9:
-            FUN_00164740(obj, s2);
+            bullet_placeAtOwner(obj, s2);
             break;
         case 10:
             s0 = obj->tgt;
-            FUN_00164740(obj, s0);
+            bullet_placeAtOwner(obj, s0);
             if (s0->h_ec == 0x57)
                 obj->f_270 |= 4;
             else

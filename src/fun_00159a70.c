@@ -4,7 +4,7 @@ typedef struct S159A70 { char pad[0x8c]; unsigned char f8c; char pad1[0xdc - 0x8
 typedef struct O159A70 { char pad[0x10]; S159A70 *p; } O159A70;
 
 extern int FUN_001563d0(S159A70 *, short *, short *);
-extern O159A70 *FUN_00164aa0(O159A70 *, int, void *, int, int, int);
+extern O159A70 *fx_createEffectTask(O159A70 *, int, void *, int, int, int);
 extern void FUN_0015ef60(unsigned char, void *);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0015c820(O159A70 *, short, short);
@@ -20,7 +20,7 @@ O159A70 *FUN_00159a70(int a0, O159A70 *o, short *q)
     short y = q[4];
     short py = y;
     if (!FUN_001563d0(s, &px, &py)) return 0;
-    r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         int k = a0 & 0xff;
         S159A70 *t = r->p;

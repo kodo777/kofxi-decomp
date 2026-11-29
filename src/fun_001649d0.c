@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 
-/* FUN_001649d0 0x1649D0, 80 bytes */
-void FUN_001649d0(char *arg0)
+/* bullet_deleteControlTask 0x1649D0, 80 bytes */
+void bullet_deleteControlTask(char *arg0)
 {
     char *p = *(char **)(arg0 + 0x10);
     unsigned int idx = (*(unsigned int *)(p + 0xdc) & 0xc) >> 2;

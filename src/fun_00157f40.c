@@ -32,7 +32,7 @@ typedef struct P157f40 {
     unsigned char b18;
 } P157f40;
 
-extern R157f40 *FUN_00164aa0(void *, int, void *, int, int, int);
+extern R157f40 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, void *);
 extern void FUN_0014e3f0(int, void *);
 extern char D_35E920[];
@@ -42,7 +42,7 @@ R157f40 *FUN_00157f40(int a0, R157f40 *c, P157f40 *p)
 {
     R157f40 *r;
     S157f40 *s = c->p;
-    r = FUN_00164aa0(c, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(c, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         S157f40 *t = r->p;
         unsigned char k = p->b18;

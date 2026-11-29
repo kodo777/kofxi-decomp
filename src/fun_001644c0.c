@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001644c0 0x1644C0, 144 bytes */
-short FUN_001644c0(unsigned a)
+/* bullet_countFreeSlots 0x1644C0, 144 bytes */
+short bullet_countFreeSlots(unsigned a)
 {
     short n = 0;
     int i;

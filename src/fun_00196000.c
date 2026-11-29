@@ -21,7 +21,7 @@ int FUN_00196000(int a0, unsigned char a1)
       {
         if (!(*(unsigned char *) (g_9bd148 + 0x8C) & 0x80))
         {
-          if ((unsigned char) ((unsigned char) FUN_00164b90(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0) & 0x20)
+          if ((unsigned char) ((unsigned char) actor_getAnimAttrType(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0) & 0x20)
           {
             return 0;
           }

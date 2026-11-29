@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_00164a20 0x164A20, 128 bytes */
-void FUN_00164a20(int *p)
+/* bullet_deleteObjectTask 0x164A20, 128 bytes */
+void bullet_deleteObjectTask(int *p)
 {
     Actor *q = (Actor *)p[4];
     if (q) {

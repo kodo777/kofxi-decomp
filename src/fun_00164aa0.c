@@ -4,11 +4,11 @@ typedef struct S164aa0 { char pad[0xdc]; unsigned dc; char pad2[0x5dc - 0xe0]; v
 typedef struct C164aa0 { char pad[0xdc]; unsigned dc; } C164aa0;
 
 extern char s_3dd450[];
-extern void FUN_001641b0(Task *, C164aa0 *, int);
-extern void FUN_00164740(S164aa0 *, C164aa0 *);
+extern void bullet_initWork(Task *, C164aa0 *, int);
+extern void bullet_placeAtOwner(S164aa0 *, C164aa0 *);
 
-/* FUN_00164aa0 0x164AA0, 224 bytes */
-Task *FUN_00164aa0(void *a0, int a1, void *a2, short a3, short a4, C164aa0 *a5)
+/* fx_createEffectTask 0x164AA0, 224 bytes */
+Task *fx_createEffectTask(void *a0, int a1, void *a2, short a3, short a4, C164aa0 *a5)
 {
     Task *t;
     S164aa0 *s;
@@ -18,11 +18,11 @@ Task *FUN_00164aa0(void *a0, int a1, void *a2, short a3, short a4, C164aa0 *a5)
     if (!t) return 0;
     s = t->work;
     s->f5dc = t;
-    FUN_001641b0(t, a5, a1);
+    bullet_initWork(t, a5, a1);
     if (a5) {
         s->f5ec = a3;
         s->f5ee = a4;
-        FUN_00164740(s, a5);
+        bullet_placeAtOwner(s, a5);
     }
     return t;
 }

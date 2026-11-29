@@ -4,7 +4,7 @@ typedef struct S159030 { char pad[0x8c]; unsigned char f8c; char pad1[0xdc - 0x8
 typedef struct O159030 { char pad[0x10]; S159030 *p; } O159030;
 
 extern int FUN_001563d0(S159030 *, short *, short *);
-extern O159030 *FUN_00164aa0(O159030 *, int, void *, int, int, int);
+extern O159030 *fx_createEffectTask(O159030 *, int, void *, int, int, int);
 extern void FUN_0015ef60(unsigned short, void *);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_0015c820(O159030 *, short, short);
@@ -20,7 +20,7 @@ O159030 *FUN_00159030(int a0, O159030 *o, short *q)
     short y = q[4];
     short py = y;
     if (!FUN_001563d0(s, &px, &py)) return 0;
-    r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         unsigned char k = a0;
         S159030 *t = r->p;

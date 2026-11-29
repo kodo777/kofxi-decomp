@@ -7,7 +7,7 @@ typedef struct T158480 {
 typedef struct O158480 { char pad[0x10]; T158480 *p; } O158480;
 typedef struct A158480 { short a; char pad[6]; short b; char pad2[6]; unsigned char c; } A158480;
 
-extern O158480 *FUN_00164aa0(O158480 *, int, void *, int, int, int);
+extern O158480 *fx_createEffectTask(O158480 *, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char a, void *b);
 extern char D_35E930[];
 

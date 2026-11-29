@@ -404,11 +404,11 @@ signed char FUN_00163de0(void);                                                 
 int FUN_00163df0(void);                                                                    /* 0x163DF0 */
 void FUN_00163e00(void);                                                                   /* 0x163E00 */
 void FUN_00163e80(char *);                                                                 /* 0x163E80 */
-short FUN_001644c0(unsigned int);                                                          /* 0x1644C0 */
-short FUN_00164550(unsigned int);                                                          /* 0x164550 */
-void FUN_001649d0(char *);                                                                 /* 0x1649D0 */
-void FUN_00164a20(int *);                                                                  /* 0x164A20 */
-unsigned char FUN_00164b90(int, unsigned char, unsigned short);                            /* 0x164B90 */
+short bullet_countFreeSlots(unsigned int);                                                          /* 0x1644C0 */
+short bullet_findFreeSlot(unsigned int);                                                          /* 0x164550 */
+void bullet_deleteControlTask(char *);                                                                 /* 0x1649D0 */
+void bullet_deleteObjectTask(int *);                                                                  /* 0x164A20 */
+unsigned char actor_getAnimAttrType(int, unsigned char, unsigned short);                            /* 0x164B90 */
 int FUN_00164ea0(char *, int);                                                             /* 0x164EA0 */
 int FUN_001651b0(Actor *, int);                                                             /* 0x1651B0 */
 int FUN_001655b0(char *, char *);                                                          /* 0x1655B0 */
@@ -454,10 +454,10 @@ void FUN_0016a050(int, int, int);                                               
 int FUN_0016a310(int, int, unsigned short, int);                                           /* 0x16A310 */
 unsigned short FUN_0016a650(int, int, int, int);                                           /* 0x16A650 */
 void FUN_0016a8b0(unsigned char, int);                                                     /* 0x16A8B0 */
-void FUN_0016a950(short, short, short, short, int, int, int, short, int);                  /* 0x16A950 */
+void gfx_createSlideBoxTask(short, short, short, short, int, int, int, short, int);                  /* 0x16A950 */
 void FUN_0016aa50(int *);                                                                  /* 0x16AA50 */
 void FUN_0016abe0(char *);                                                                 /* 0x16ABE0 */
-void FUN_0016af30(Actor *);                                                                 /* 0x16AF30 */
+void actor_startExtraAnim(Actor *);                                                                 /* 0x16AF30 */
 void FUN_0016b700(Actor *);                                                                /* 0x16B700 */
 void FUN_0016b760(int *);                                                                  /* 0x16B760 */
 void FUN_0016b8d0(int *);                                                                  /* 0x16B8D0 */
@@ -551,20 +551,20 @@ void FUN_00170780(int *);                                                       
 void FUN_00170890(int *);                                                                  /* 0x170890 */
 void FUN_00170970(unsigned char *);                                                        /* 0x170970 */
 void scene_Continue(int);                                                                  /* 0x1709D0 */
-void FUN_00170a90(int);                                                                    /* 0x170A90 */
+void scene_ContinueLoop(int);                                                                    /* 0x170A90 */
 void FUN_00170ae0(int);                                                                    /* 0x170AE0 */
 void scene_CntDemoB(int);                                                                  /* 0x170B20 */
-void FUN_00170c20(int);                                                                    /* 0x170C20 */
+void scene_CntDemoBLoop(int);                                                                    /* 0x170C20 */
 void FUN_00170c70(int);                                                                    /* 0x170C70 */
-void FUN_00170cb0(int);                                                                    /* 0x170CB0 */
-void FUN_00170ec0(int);                                                                    /* 0x170EC0 */
-void FUN_00171160(void);                                                                   /* 0x171160 */
-void FUN_001711b0(int);                                                                    /* 0x1711B0 */
-void FUN_00171790(void);                                                                   /* 0x171790 */
+void scene_continueDirectorTask(int);                                                                    /* 0x170CB0 */
+void scene_continueCountdownStep(int);                                                                    /* 0x170EC0 */
+void scene_continueRelease(void);                                                                   /* 0x171160 */
+void scene_cntDemoBDirectorTask(int);                                                                    /* 0x1711B0 */
+void scene_cntDemoBRelease(void);                                                                   /* 0x171790 */
 void FUN_001717c0(void);                                                                   /* 0x1717C0 */
 void fx_initAll8(void);                                                                    /* 0x1717D0 */
 int FUN_00171ab0(int);                                                                     /* 0x171AB0 */
-void FUN_00171ad0(int);                                                                    /* 0x171AD0 */
+void side_clearStatSlot(int);                                                                    /* 0x171AD0 */
 unsigned int FUN_00171be0(int, unsigned int);                                              /* 0x171BE0 */
 unsigned short FUN_00171cb0(int, int);                                                     /* 0x171CB0 */
 unsigned short FUN_00171f40(int);                                                          /* 0x171F40 */
@@ -582,16 +582,16 @@ int FUN_00173ac0(char *, int);                                                  
 int FUN_00173b90(unsigned char *, unsigned char *);                                        /* 0x173B90 */
 void FUN_00174c70(int, int, int);                                                          /* 0x174C70 */
 void FUN_001755e0(unsigned char *, void *);                                                /* 0x1755E0 */
-void FUN_00175e70(void);                                                                   /* 0x175E70 */
+void scene_requestId06(void);                                                                   /* 0x175E70 */
 void FUN_00175eb0(void);                                                                   /* 0x175EB0 */
-void FUN_00175ee0(void);                                                                   /* 0x175EE0 */
+void scene_debugStageSelect(void);                                                                   /* 0x175EE0 */
 void result_resetState(void);                                                              /* 0x1762F0 */
-void FUN_001763f0(int);                                                                    /* 0x1763F0 */
-void FUN_00176430(int *);                                                                  /* 0x176430 */
-void FUN_00176480(int);                                                                    /* 0x176480 */
-void FUN_001764f0(int);                                                                    /* 0x1764F0 */
-void FUN_00176580(int);                                                                    /* 0x176580 */
-void FUN_001765d0(void);                                                                   /* 0x1765D0 */
+void result_taskStart(int);                                                                    /* 0x1763F0 */
+void result_taskSetupData(int *);                                                                  /* 0x176430 */
+void result_taskCheckLoad(int);                                                                    /* 0x176480 */
+void result_taskWaitLoad(int);                                                                    /* 0x1764F0 */
+void result_taskWaitBankLoad(int);                                                                    /* 0x176580 */
+void result_createMessTask(void);                                                                   /* 0x1765D0 */
 void FUN_00176760(Task *);                                                                 /* 0x176760 */
 void result_createTask(int, long);                                                         /* 0x1768A0 */
 signed char FUN_001769f0(unsigned char);                                                   /* 0x1769F0 */

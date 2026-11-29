@@ -3,8 +3,8 @@
 extern unsigned char g_9bdb10;
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* FUN_00176930 0x176930, 128 bytes */
-int FUN_00176930(void)
+/* pad_isAnyActiveButtonPressed 0x176930, 128 bytes */
+int pad_isAnyActiveButtonPressed(void)
 {
     int i;
     int r = 0;

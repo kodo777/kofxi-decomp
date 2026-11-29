@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00176330 0x176330, 64 bytes */
-void FUN_00176330(int *p)
+/* result_setDataPointers 0x176330, 64 bytes */
+void result_setDataPointers(int *p)
 {
     if (g_9baf68 != 0) {
         char *b = g_9baf68 + *(int *)(g_9baf68 + 12);

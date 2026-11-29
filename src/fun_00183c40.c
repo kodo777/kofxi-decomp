@@ -25,7 +25,7 @@ typedef struct Act {
 extern unsigned char FUN_00171b30(int a, int b);
 extern int FUN_001601a0(void *p);
 extern void FUN_0017f860(Act *a, int b);
-extern void FUN_0016abf0(Act *a);
+extern void actor_startPartnerAnim(Act *a);
 extern unsigned short FUN_0018ade0(int a);
 extern int FUN_001837b0(Act *a, int side);
 extern int FUN_00183740(Act *a, int side);
@@ -213,7 +213,7 @@ void FUN_00183c40(void)
                     }
                 }
                 if (s3->hF0 != 0xffff && !(FUN_0018ade0(s3->id) & 0x2020)) {
-                    FUN_0016abf0(s3);
+                    actor_startPartnerAnim(s3);
                     if (g_settings.opt0 == 0) {
                         s3->flags270 &= ~0x200;
                     }

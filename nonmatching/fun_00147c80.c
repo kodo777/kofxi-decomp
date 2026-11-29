@@ -22,7 +22,7 @@ int FUN_00147c80(unsigned short *p, int b)
         if (f & 1) one = 1;
         if (f & 2) {
             if (!(*(int *)(o + 0x494) & 1)) {
-                if (!(FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff))
+                if (!(actor_getAnimAttrType(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff))
                     m |= 2;
             }
         }
@@ -34,19 +34,19 @@ int FUN_00147c80(unsigned short *p, int b)
         }
         if (f & 8) {
             if (!(*(int *)(o + 0x494) & 1)) {
-                if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x50)
+                if ((actor_getAnimAttrType(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x50)
                     m |= 8;
             }
         }
         if (f & 0x10) {
             if (!(*(int *)(o + 0x494) & 1)) {
-                if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x30)
+                if ((actor_getAnimAttrType(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x30)
                     m |= 0x10;
             }
         }
         if (f & 0x20) {
             if (!(*(int *)(o + 0x494) & 1)) {
-                if ((FUN_00164b90(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x40)
+                if ((actor_getAnimAttrType(*(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), *(unsigned short *)(o + 0xec)) & 0xff) == 0x40)
                     m |= 0x20;
             }
         }

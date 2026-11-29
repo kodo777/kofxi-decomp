@@ -8,7 +8,7 @@ void side_clearStats(void)
     int *q;
 
     for (i = 0; i < 4; i++) {
-        FUN_00171ad0(i);
+        side_clearStatSlot(i);
         p[25] = 0;
         p[26] = 0;
         p[27] = 0;

@@ -10,7 +10,7 @@
 #undef FUN_0018b070
 #include "scene.h"
 
-extern void FUN_0016abf0(void *p);
+extern void actor_startPartnerAnim(void *p);
 extern void FUN_00186e70(void *p);
 extern void FUN_00185fb0(void *p);
 extern int FUN_0018b070(void *p);
@@ -40,7 +40,7 @@ void FUN_00186220(void *arg0)
         if (p == s2) {
             *(char *)(s2 + 0xf6) = 2;
             *(short *)(s2 + 0xf0) = 0;
-            FUN_0016abf0(s2);
+            actor_startPartnerAnim(s2);
             notDone = 0;
             *(int *)(s2 + 0x498) &= 0xefffffff;
             *(unsigned char *)(s3 + 0x16) &= 0xfc;
@@ -81,7 +81,7 @@ void FUN_00186220(void *arg0)
         r = FUN_0018b070(s2);
         if (r != -1) {
             *(short *)(s2 + 0xf0) = r;
-            FUN_0016abf0(s2);
+            actor_startPartnerAnim(s2);
         }
     }
     FUN_00185fb0(s2);

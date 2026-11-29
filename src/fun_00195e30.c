@@ -20,7 +20,7 @@ int FUN_00195e30(int a0, unsigned char a1)
       {
         return 0;
       }
-      if ((unsigned char) ((unsigned char) FUN_00164b90(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0) & 0x70)
+      if ((unsigned char) ((unsigned char) actor_getAnimAttrType(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), *(unsigned short *) (p + 0xEC)) & 0xF0) & 0x70)
       {
         return 0;
       }

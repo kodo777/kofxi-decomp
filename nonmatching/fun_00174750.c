@@ -4,7 +4,7 @@
 #define FUN_001502a0 FUN_001502a0_shared_h
 #define FUN_00174c70 FUN_00174c70_shared_h
 #define FUN_001755e0 FUN_001755e0_shared_h
-#define FUN_00175e70 FUN_00175e70_shared_h
+#define scene_requestId06 FUN_00175e70_shared_h
 #define FUN_0017c2b0 FUN_0017c2b0_shared_h
 #define FUN_0019f6c0 FUN_0019f6c0_shared_h
 #define FUN_0019f710 FUN_0019f710_shared_h
@@ -13,7 +13,7 @@
 #undef FUN_001502a0
 #undef FUN_00174c70
 #undef FUN_001755e0
-#undef FUN_00175e70
+#undef scene_requestId06
 #undef FUN_0017c2b0
 #undef FUN_0019f6c0
 #undef FUN_0019f710
@@ -38,7 +38,7 @@ extern void FUN_001502a0(int a);
 extern void FUN_0017c2b0(void);
 extern void FUN_00174c70(void *a, void *b);
 extern void FUN_001755e0(void *a, void *b);
-extern void FUN_00175e70(void);
+extern void scene_requestId06(void);
 
 /* FUN_00174750 0x174750, 1264 bytes */
 void FUN_00174750(void)
@@ -154,7 +154,7 @@ void FUN_00174750(void)
             FUN_00174c70(c, b);
         FUN_001755e0(c, b);
     } else {
-        FUN_00175e70();
+        scene_requestId06();
     }
     }
 }

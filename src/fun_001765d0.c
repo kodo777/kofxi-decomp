@@ -13,8 +13,8 @@ extern char s_3dd6c8[];
 extern char *g_9bd510;
 extern unsigned int g_9bae00;
 
-/* FUN_001765d0 0x1765D0, 192 bytes */
-void FUN_001765d0(void)
+/* result_createMessTask 0x1765D0, 192 bytes */
+void result_createMessTask(void)
 {
     char *base = g_9baf68;
     TaskData *d;

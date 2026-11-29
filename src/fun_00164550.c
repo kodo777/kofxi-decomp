@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_00164550 0x164550, 144 bytes */
-short FUN_00164550(unsigned int arg)
+/* bullet_findFreeSlot 0x164550, 144 bytes */
+short bullet_findFreeSlot(unsigned int arg)
 {
     int i = 0;
     unsigned char s = (arg & 0xc) >> 2;

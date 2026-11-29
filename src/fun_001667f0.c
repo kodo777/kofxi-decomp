@@ -4,7 +4,7 @@
 /* FUN_001667f0 0x1667F0, 944 bytes */
 int FUN_001667f0(Actor *a, unsigned short b, unsigned short c, unsigned char d)
 {
-    unsigned char k = FUN_00164b90(a->hea, a->b0f7, b) & 0xf0;
+    unsigned char k = actor_getAnimAttrType(a->hea, a->b0f7, b) & 0xf0;
     if (g_gameMode == 7) {
         if ((((a->id) & 0xc) >> 2) == g_9e9720) {
             a->i49c |= g_challenge.b44;

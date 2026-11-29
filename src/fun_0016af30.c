@@ -7,8 +7,8 @@ extern short FUN_0018e020(unsigned short a, unsigned short b, unsigned char c);
 extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 
-/* FUN_0016af30 0x16AF30, 752 bytes */
-void FUN_0016af30(Actor *p)
+/* actor_startExtraAnim 0x16AF30, 752 bytes */
+void actor_startExtraAnim(Actor *p)
 {
     unsigned char a = 0, b = 0;
     char *o = side_getExtraTaskByIndex(p->id, p->b5f1);
@@ -49,7 +49,7 @@ void FUN_0016af30(Actor *p)
     *(char *)(s + 0x4ea) = (fl >> 5) & 7;
     if (fl & 8) *(int *)(s + 0x490) |= 1;
     else *(int *)(s + 0x490) &= ~1;
-    c = FUN_00164b90(*(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec));
+    c = actor_getAnimAttrType(*(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec));
     switch (c) {
     case 0: case 0x10:
         *(int *)(s + 0x490) &= ~2;

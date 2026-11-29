@@ -1,10 +1,10 @@
 /* NON-MATCHING best attempt: best 99.9%: two fixes: FUN_001717c0 gets a (not a*0x1f; the callee's a*31 was only the index CSE) and #pragma push/opt_addtogetherconstantpartsoftreeexpressions off/pop, which fixes the prologue moves and the x-load operand order (without the pragma: 3 words). Only left: prologue 'addiu s2,s1,0x1c' (tab) and 'addiu s3,s1,0x11e' (tab2) come out in swapped order. Declaring p2 before p3 swaps s2/s3 throughout the loops instead. Untried: declare r/p2/p3 in other orders, init p2/p3 after the call, or drop p3 and use s->tab2 directly in cases 3/default. Near-register-only: a permuter candidate. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_001717c0 FUN_001717c0_shared_h
-#define FUN_00171ad0 FUN_00171ad0_shared_h
+#define side_clearStatSlot FUN_00171ad0_shared_h
 #include "symbols.h"
 #undef FUN_001717c0
-#undef FUN_00171ad0
+#undef side_clearStatSlot
 
 typedef struct SlotPair {
     unsigned short x;
@@ -25,7 +25,7 @@ typedef struct Slot {
 
 extern Slot D_9B48C0[];
 extern void FUN_001717c0(int);
-extern void FUN_00171ad0(int);
+extern void side_clearStatSlot(int);
 
 /* FUN_00171810 0x171810, 672 bytes */
 #pragma push
@@ -42,7 +42,7 @@ void FUN_00171810(int a, int mode)
     FUN_001717c0(a);
     switch (mode) {
     case 1:
-        FUN_00171ad0(a);
+        side_clearStatSlot(a);
         break;
     case 2:
         x = s->tab[s->f1a].x;
@@ -76,7 +76,7 @@ void FUN_00171810(int a, int mode)
     case -1:
         break;
     default:
-        FUN_00171ad0(a);
+        side_clearStatSlot(a);
         s->f1a = 0;
         for (i = 0; i < 64; i++) {
             p2->x = 0;

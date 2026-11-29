@@ -5,7 +5,7 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void FUN_00197ff0(void);
 extern void side_setReady(void);
-/* FUN_00170a90 0x170A90, 80 bytes */
+/* scene_ContinueLoop 0x170A90, 80 bytes */
 extern char g_9b4868;
 void side_setReady(void);
 void scene_resetSystems(void);
@@ -27,10 +27,10 @@ void scene_Continue(int p)
     side_setReady();
     g_9b4868 = 0;
     g_9b4850 = 0;
-    task_create(FUN_00170cb0, "cntDemoDirector", 9, 0, 0);
-    scene_change(FUN_00170a90, p);
+    task_create(scene_continueDirectorTask, "cntDemoDirector", 9, 0, 0);
+    scene_change(scene_ContinueLoop, p);
 }
-void FUN_00170a90(int a)
+void scene_ContinueLoop(int a)
 {
     if (g_9b4868 != 0) {
         side_setReady();
@@ -42,7 +42,7 @@ void FUN_00170ae0(int a)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
-    FUN_00171160();
+    scene_continueRelease();
     scene_gotoNext(a);
 }
 /* scene_CntDemoB 0x170B20, 256 bytes */
@@ -62,10 +62,10 @@ void scene_CntDemoB(int p)
     v = g_9bdb00;
     side_setReady();
     if ((g_settings.flags & SETF_3) && (v & 3) != 3) {
-        q = task_create(FUN_001711b0, "cntDemoDirector", 9, 4, 0)->work;
+        q = task_create(scene_cntDemoBDirectorTask, "cntDemoDirector", 9, 4, 0)->work;
         g_9b4828 = 0;
         *q = -1;
-        scene_change(FUN_00170c20, p);
+        scene_change(scene_CntDemoBLoop, p);
     } else {
         scene_change(FUN_00170c70, p);
     }

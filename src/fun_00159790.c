@@ -23,7 +23,7 @@ typedef struct Par {
 } Par;
 
 extern int FUN_001563d0(Obj *, short *, short *);
-extern Par *FUN_00164aa0(Par *, int, void *, int, int, int);
+extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, int *);
 extern void FUN_0015c820(Par *, int, int);
 
@@ -44,7 +44,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
     s3 = p[4];
     y = s3;
     if (!FUN_001563d0(s2, &x, &y)) return 0;
-    par = FUN_00164aa0(par, 0, FUN_0015c600, 0, 0, 0);
+    par = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
     if (par) {
         Obj *q = par->obj;
         unsigned char kind = k;

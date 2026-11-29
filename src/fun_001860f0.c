@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern void FUN_0016abf0(void *p);
+extern void actor_startPartnerAnim(void *p);
 extern void FUN_00185fb0(void *p);
 extern int FUN_0018afa0(void *p, int a);
 extern int FUN_0018ade0(int a);
@@ -29,7 +29,7 @@ void FUN_001860f0(void *arg0)
             *(int *)(s1 + 0x9c) = charRes_get(*(unsigned short *)(s1 + 0xea));
             *(int *)(s1 + 0x498) &= 0xf7ffffff;
             *(unsigned short *)(s1 + 0xf0) = *(unsigned short *)(s1 + 0xe8);
-            FUN_0016abf0(s1);
+            actor_startPartnerAnim(s1);
         }
     }
     FUN_00186e70(s1);
@@ -42,7 +42,7 @@ void FUN_001860f0(void *arg0)
             *(short *)(s1 + 0xf4) = r;
         } else {
             *(unsigned short *)(s1 + 0xf0) = r;
-            FUN_0016abf0(s1);
+            actor_startPartnerAnim(s1);
         }
     }
     FUN_00185fb0(s1);

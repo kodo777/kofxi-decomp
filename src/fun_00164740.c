@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00164740 0x164740, 128 bytes */
-void FUN_00164740(char *a, char *b)
+/* bullet_placeAtOwner 0x164740, 128 bytes */
+void bullet_placeAtOwner(char *a, char *b)
 {
     unsigned short x, y;
     unsigned char f;

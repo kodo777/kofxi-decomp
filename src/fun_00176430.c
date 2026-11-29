@@ -1,11 +1,11 @@
 #include "symbols.h"
-extern void FUN_00176330(int);
-extern void FUN_00176540(int);
+extern void result_setDataPointers(int);
+extern void result_taskStartBankLoad(int);
 
-void FUN_00176430(int *p)
+void result_taskSetupData(int *p)
 {
     int v = p[4];
     FUN_00177f70();
-    FUN_00176330(v);
-    scene_change(FUN_00176540, (int)p);
+    result_setDataPointers(v);
+    scene_change(result_taskStartBankLoad, (int)p);
 }

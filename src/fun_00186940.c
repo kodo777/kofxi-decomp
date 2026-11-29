@@ -2,7 +2,7 @@
 
 extern char *FUN_00189fe0(int a);
 extern int FUN_0018b2a0(char *p);
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern void FUN_00185fb0(char *p);
 
 /* FUN_00186940 0x186940, 112 bytes */
@@ -14,7 +14,7 @@ void FUN_00186940(char *obj)
     r = FUN_0018b2a0(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
-        FUN_0016abf0(p);
+        actor_startPartnerAnim(p);
     }
     FUN_00186b00(p);
     FUN_00185fb0(p);

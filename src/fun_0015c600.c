@@ -19,7 +19,7 @@ void FUN_0015c600(void *arg0)
             if (*(int *)(s0 + 0xdc) & 0x73000) {
                 FUN_00164b80(arg0);
             } else {
-                FUN_00164a20(arg0);
+                bullet_deleteObjectTask(arg0);
             }
             return;
         }

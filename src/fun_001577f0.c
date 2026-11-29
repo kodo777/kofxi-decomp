@@ -34,7 +34,7 @@ typedef struct S1577F0 {
 } S1577F0;
 typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
 
-extern R1577F0 *FUN_00164aa0(void *, int, void *, int, int, int);
+extern R1577F0 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void FUN_0015ef60(int, void *);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);
@@ -54,7 +54,7 @@ int FUN_001577f0(int a0, S1577F0 *self)
         return 1;
     }
     if ((*(short *)&g_cam.scrollY) + 0x2e0 < self->y) {
-        r = FUN_00164aa0(c, 0, FUN_0015c600, 0, 0, 0);
+        r = fx_createEffectTask(c, 0, FUN_0015c600, 0, 0, 0);
         if (r) {
             t = r->p;
             t->ea = 0x31;

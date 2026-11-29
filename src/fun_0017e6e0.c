@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern void FUN_00185fb0(char *p);
 
 /* FUN_0017e6e0 0x17E6E0, 160 bytes */
@@ -12,13 +12,13 @@ void FUN_0017e6e0(char *obj)
     r = FUN_00149df0(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
-        FUN_0016abf0(p);
+        actor_startPartnerAnim(p);
     }
     if (r == -1) {
         unsigned short t = *(unsigned short *)(p + 242);
         if (t != 0xffff) {
             *(unsigned short *)(p + 240) = t;
-            FUN_0016abf0(p);
+            actor_startPartnerAnim(p);
             *(unsigned short *)(p + 242) = 0xffff;
         }
     }

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001754e0 0x1754E0, 256 bytes */
-void FUN_001754e0(int a)
+/* hud_stepEntryCountdown 0x1754E0, 256 bytes */
+void hud_stepEntryCountdown(int a)
 {
     FUN_001788c0(g_363790[a], -4.0f, 17.0f, 512.0f, s_366220, g_9bd538, 0, 1, -1, 0);
     if (--g_9bda7a < 0) {

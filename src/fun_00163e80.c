@@ -9,10 +9,10 @@ extern short FUN_0017fe30(char *obj, int unused, int idx, unsigned short *out);
 extern int FUN_0017fdd0(char *p, int c);
 extern void FUN_00185fc0(char *p);
 extern void FUN_0012fe90(unsigned x, int a);
-extern void FUN_0016abf0(char *p);
+extern void actor_startPartnerAnim(char *p);
 extern void FUN_0016b220(char *p);
 extern void FUN_0014e3f0(int, char *);
-extern void FUN_001645e0(int a, int b, int c);
+extern void bullet_transferToSide(int a, int b, int c);
 
 /* FUN_00163e80 0x163E80, 816 bytes */
 void FUN_00163e80(char *p)
@@ -56,7 +56,7 @@ void FUN_00163e80(char *p)
                         unsigned id = *(unsigned *)(p + 0xdc);
                         char *t = *(char **)((char *)g_sides[(id & 0xc) >> 2].memberPtr[(id & 0x30) >> 4] + 16);
                         *(short *)(t + 0xf0) = r;
-                        FUN_0016abf0(t);
+                        actor_startPartnerAnim(t);
                         break;
                     }
                     case 1:
@@ -69,7 +69,7 @@ void FUN_00163e80(char *p)
                         break;
                     case 3:
                         *(short *)(p + 0xf0) = r;
-                        FUN_0016af30((Actor *)(p));
+                        actor_startExtraAnim((Actor *)(p));
                         break;
                     }
                 }
@@ -89,7 +89,7 @@ void FUN_00163e80(char *p)
                     FUN_0014e3f0(*(int *)(s0 + 0x5a4), s0);
                     *(unsigned char *)(s0 + 0x59c) &= 0xe7;
                 }
-                FUN_001645e0(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5e4), *(int *)(s0 + 0xdc));
+                bullet_transferToSide(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5e4), *(int *)(s0 + 0xdc));
                 FUN_001800f0(p);
                 *(int *)(p + 0x494) |= 0x200000;
                 FUN_00180170(p);

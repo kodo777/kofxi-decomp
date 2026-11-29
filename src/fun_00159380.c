@@ -20,7 +20,7 @@ typedef struct Obj {
 } Obj;
 
 extern int FUN_001563d0(Obj *o, short *a, short *b);
-extern Obj *FUN_00164aa0(Obj *o, int a, void *fn, int b, int c, int d);
+extern Obj *fx_createEffectTask(Obj *o, int a, void *fn, int b, int c, int d);
 extern void FUN_0015ef60(int a, void *p);
 extern void FUN_0015c820(Obj *o, int a, int b);
 extern char D_35E980[];
@@ -43,7 +43,7 @@ Obj *FUN_00159380(int arg0, Obj *arg1, Obj *arg2)
     sb = y;
     if (!FUN_001563d0(s, &sa, &sb))
         return 0;
-    r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         o = r->p10;
         FUN_0015ef60((unsigned char)((arg0 & 0xff) - 6), (char *)o + 0x268);

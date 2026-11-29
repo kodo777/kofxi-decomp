@@ -28,7 +28,7 @@ typedef struct O158 {
     E158 *e;
 } O158;
 
-extern O158 *FUN_00164aa0();
+extern O158 *fx_createEffectTask();
 extern char g_35e928[];
 
 /* fx_cmdSpawnSideSlotScript 0x158220, 608 bytes */
@@ -45,7 +45,7 @@ O158 *fx_cmdSpawnSideSlotScript(void *a0, O158 *a1, unsigned char *a2)
         return 0;
     if (s1 == 3)
         return 0;
-    s3 = FUN_00164aa0(a1, 0, fx_scriptTaskSimple, 0, 0, 0);
+    s3 = fx_createEffectTask(a1, 0, fx_scriptTaskSimple, 0, 0, 0);
     if (s3) {
         o = ((O158 *(*)[9])&g_sideWork[0].i0c)[(s2->fdc & 0xc) >> 2][0];
         if (o) {

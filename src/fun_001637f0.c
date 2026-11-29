@@ -35,12 +35,12 @@ void actor_partnerTask(int *a)
     r = FUN_00149df0(s0);
     if (r != -1) {
         *(unsigned short *)(s0 + 240) = r;
-        FUN_0016af30((Actor *)(s0));
+        actor_startExtraAnim((Actor *)(s0));
     } else {
         t = *(unsigned short *)(s0 + 242);
         if (t != 0xffff) {
             *(unsigned short *)(s0 + 240) = t;
-            FUN_0016af30((Actor *)(s0));
+            actor_startExtraAnim((Actor *)(s0));
         }
     }
 }

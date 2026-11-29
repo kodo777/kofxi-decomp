@@ -2,8 +2,8 @@
 
 extern unsigned short *FUN_0018da50(unsigned short);
 
-/* FUN_00164b90 0x164B90, 208 bytes */
-unsigned char FUN_00164b90(int a, unsigned char b, unsigned short c)
+/* actor_getAnimAttrType 0x164B90, 208 bytes */
+unsigned char actor_getAnimAttrType(int a, unsigned char b, unsigned short c)
 {
     unsigned char r = 0;
     char tbl[16] = { 0, 16, 32, 48, 64, 80, 96, 16, 16, 0, 16, 16, 0, 0, 0, 0 };

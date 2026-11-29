@@ -5,10 +5,10 @@ extern void FUN_00189fe0(int);
 extern char *FUN_0018a010(int a);
 extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
 
-/* FUN_0016b440 0x16B440, 192 bytes */
+/* bullet_startPendingAnim 0x16B440, 192 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_0016b440(Actor *p)
+void bullet_startPendingAnim(Actor *p)
 {
     unsigned id;
     unsigned char *q;

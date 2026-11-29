@@ -23,7 +23,7 @@ typedef struct A159c50 { short a; char pad[6]; short b; } A159c50;
 
 extern char g_35e9a8[];
 extern int FUN_001563d0(S159c50 *, short *, short *);
-extern O159c50 *FUN_00164aa0(O159c50 *, int, void *, int, int, int);
+extern O159c50 *fx_createEffectTask(O159c50 *, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char, int *);
 extern void FUN_0015c820(O159c50 *, int, int);
 
@@ -40,7 +40,7 @@ O159c50 *FUN_00159c50(int a0, O159c50 *o, A159c50 *a)
     y = sy;
     if (!FUN_001563d0(s, &x, &y))
         return 0;
-    r = FUN_00164aa0(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         S159c50 *t = r->p;
         int c = a0 & 0xff;

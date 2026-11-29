@@ -31,7 +31,7 @@ typedef struct S156d50 {
 typedef struct R156d50 { char pad[0x10]; S156d50 *p; } R156d50;
 typedef struct O156d50 { char pad[0x1c]; R156d50 *c; } O156d50;
 
-extern R156d50 *FUN_00164aa0(int, int, void *, int, int, int);
+extern R156d50 *fx_createEffectTask(int, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char, int *);
 extern char D_35E8C0[];
 
@@ -55,7 +55,7 @@ int fx_opSpawnRandomParticles(int a0, S156d50 *self)
     {
         self->cnt = self->cnt - 1;
         if (self->cnt == 0) {
-        R156d50 *r = FUN_00164aa0(0, 0, FUN_0015c600, 0, 0, 0);
+        R156d50 *r = fx_createEffectTask(0, 0, FUN_0015c600, 0, 0, 0);
         if (r) {
             S156d50 *t = r->p;
             unsigned d;

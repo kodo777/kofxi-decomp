@@ -4,7 +4,7 @@ void FUN_00328d00(int arg)
 {
     int r = 0;
     if ((unsigned)g_9ba228 > 200) {
-        r = FUN_00176930();
+        r = pad_isAnyActiveButtonPressed();
     }
     if (*(volatile signed char *)&g_9ba220 != 0 || r != 0) {
         scene_change(FUN_00328da0, arg);

@@ -2,10 +2,10 @@
 #include "scene.h"
 #include "actor.h"
 
-/* FUN_001645e0 0x1645E0, 352 bytes */
-void FUN_001645e0(unsigned int a, unsigned short b, unsigned int c)
+/* bullet_transferToSide 0x1645E0, 352 bytes */
+void bullet_transferToSide(unsigned int a, unsigned short b, unsigned int c)
 {
-  int n = (unsigned short) FUN_00164550(c);
+  int n = (unsigned short) bullet_findFreeSlot(c);
   if (n != (-1))
   {
     int sa = (a & 0xc) >> 2;

@@ -31,7 +31,7 @@ typedef struct S157980 {
 } S157980;
 typedef struct R157980 { char pad[0x10]; S157980 *p; } R157980;
 
-extern R157980 *FUN_00164aa0(void *, int, void *, int, int, int);
+extern R157980 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
 extern void FUN_0015ef60(unsigned short, void *);
 extern int FUN_0018a010(unsigned);
@@ -63,7 +63,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         }
         FUN_0015c870(0x105, FUN_00189f20(s1->dc), 0);
     }
-    r = FUN_00164aa0(obj, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(obj, 0, FUN_0015c600, 0, 0, 0);
     if (!r) goto end;
     s0 = r->p;
     x = a2[0];

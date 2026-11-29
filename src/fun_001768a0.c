@@ -7,7 +7,7 @@ extern char s_3dd6d8[];
 /* result_createTask 0x1768A0, 144 bytes */
 void result_createTask(int arg, long id)
 {
-    Task *t = task_create(FUN_001763f0, s_3dd6d8, 0, 0xD8, 0);
+    Task *t = task_create(result_taskStart, s_3dd6d8, 0, 0xD8, 0);
     TaskData *d;
     FUN_0019f590(t->work, 0, 0xD8);
     *(Task **)g_9ba240 = t;
