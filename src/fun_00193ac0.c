@@ -10,12 +10,9 @@ extern char s_364e38[];
 extern char s_364e40[];
 extern int g_9bbb70[];
 extern void FUN_00322030(float *p);
-extern int FUN_0018e750(int a);
 extern int FUN_001983b0(int a);
-extern void FUN_0018f420(int *p);
 extern void FUN_00197ff0(void);
 extern int FUN_003036a0(float *p);
-extern int FUN_0018f4b0(float *p, int a);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 
 /* FUN_00193ac0 0x193AC0, 400 bytes */
@@ -33,7 +30,7 @@ void FUN_00193ac0(int arg)
         FUN_00322030(p);
         g_9bcf28 = 0x10;
     case 0x10:
-        t = FUN_0018e750(g_365ba8);
+        t = FUN_0018e750((void *)g_365ba8);
         g_9bcf30 = FUN_001983b0(t);
         FUN_0018f420(&t);
         g_9bcf28 = 0x20;
@@ -52,7 +49,7 @@ void FUN_00193ac0(int arg)
             g_9bcf28 = 0x30;
         break;
     case 0x30:
-        if (FUN_0018f4b0(p, 1)) {
+        if (FUN_0018f4b0((int *)p, 1)) {
             FUN_003221b0(g_9bbb70[0], 0, s_365bb0, s_364e38, s_364e40, 0, 0);
             g_9bcf28 = 0;
             FUN_0018f460();

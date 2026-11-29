@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-void FUN_0018f420(void *);
-
 /* FUN_0018f1f0 0x18F1F0, 192 bytes */
 void FUN_0018f1f0(unsigned short id)
 {

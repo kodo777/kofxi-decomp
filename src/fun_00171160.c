@@ -4,7 +4,6 @@
 extern char s_363420[];
 extern int g_9b4870, g_9b4874;
 extern void FUN_0019f300(char *s);
-extern void FUN_0018f420(void *);
 
 void FUN_00171160(void)
 {

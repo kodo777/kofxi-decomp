@@ -10,11 +10,8 @@ extern unsigned short g_3d16c4;   /* 0x3D16C4 */
 extern short g_3d16ca;    /* 0x3D16CA */
 extern int g_1dcf2b0[9];/* 0x1DCF2B0 */
 extern char g_1dcf2e0[];  /* 0x1DCF2E0, 9 x 12 bytes */
-extern char g_1dcf0a0[];  /* 0x1DCF0A0 */
-extern int FUN_0018e750(int a);
+extern char g_1dcf0a0[];
 extern int FUN_001983b0(int a);
-extern void FUN_0018f420(int *p);
-extern int FUN_0018f4b0(int *p, int n);
 extern void FUN_0019f360(char *a, int b, int c, int d);
 extern void FUN_00322030(void);
 extern int FUN_003036a0(void);
@@ -50,16 +47,16 @@ void FUN_00329960(int a)
         for (i = 0; i < 9; i++) {
             switch (g_settings.b07) {
             case 0:
-                t = FUN_0018e750(g_3d1630[i]);
+                t = FUN_0018e750((void *)g_3d1630[i]);
                 break;
             case 1:
-                t = FUN_0018e750(g_3d1660[i]);
+                t = FUN_0018e750((void *)g_3d1660[i]);
                 break;
             case 2:
-                t = FUN_0018e750(g_3d1690[i]);
+                t = FUN_0018e750((void *)g_3d1690[i]);
                 break;
             default:
-                t = FUN_0018e750(g_3d1630[i]);
+                t = FUN_0018e750((void *)g_3d1630[i]);
                 break;
             }
             g_1dcf2b0[i] = FUN_001983b0(t);

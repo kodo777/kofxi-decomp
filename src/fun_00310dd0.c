@@ -2,7 +2,6 @@
 
 extern void FUN_00155dc0(int a);
 extern void FUN_0018f1f0(int a);
-extern void FUN_0018f420(void *p);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_0019f300(void *p);
 extern char D_1D11508[], g_3d0a18[];
@@ -30,8 +29,8 @@ void FUN_00310dd0(int arg0)
         FUN_0017dbb0();
         FUN_0015c450();
         FUN_0018f1f0(0x30);
-        FUN_0018f420(&g_411d10);
-        FUN_0018f420(D_1D11508);
+        FUN_0018f420((int *)&g_411d10);
+        FUN_0018f420((int *)D_1D11508);
         g_1d4d910 += 1;
         break;
     case 2:

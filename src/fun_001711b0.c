@@ -3,10 +3,7 @@
 extern int g_9b4828, g_9b4838, g_9b483c, g_9b4848, g_3635b0;
 extern int D_9BBB74;
 extern char s_3635b8[], s_3635c0[], s_363428[], s_363430[];
-extern int FUN_0018e750(void *a);
 extern int FUN_001983b0(int a);
-extern void FUN_0018f420(int *p);
-extern int FUN_0018f4b0(char *p, int n);
 extern void FUN_00197ff0(void);
 extern void FUN_00322030();
 extern int FUN_003036a0(void);
@@ -48,7 +45,7 @@ void FUN_001711b0(int p)
         }
         return;
     case 0x30:
-        if (FUN_0018f4b0(s_3635b8, 1) != 0) {
+        if (FUN_0018f4b0((int *)s_3635b8, 1) != 0) {
             q = g_9bbb70;
             i = 0;
             do {

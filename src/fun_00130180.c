@@ -7,10 +7,7 @@ extern int g_415604;
 extern int s_35c430[];
 extern char s_35c438[];
 extern void fillFloatRamp(unsigned short lo, unsigned short hi, float a, float b);
-extern int FUN_0018e750();
 extern int FUN_001983b0();
-extern void FUN_0018f420();
-extern int FUN_0018f4b0();
 extern void FUN_003225e0();
 extern void FUN_00322030();
 extern int FUN_003036a0();
@@ -28,7 +25,7 @@ void FUN_00130180(int arg)
         g_4155c0++;
     case 1:
         for (i = 0; i < 2; i++) {
-            tmp = FUN_0018e750(s_35c430[i]);
+            tmp = FUN_0018e750((void *)s_35c430[i]);
             g_4155e0[i] = FUN_001983b0(tmp);
             FUN_0018f420(&tmp);
         }
@@ -50,7 +47,7 @@ void FUN_00130180(int arg)
         }
         break;
     case 5:
-        if (FUN_0018f4b0(s_35c438, 1)) {
+        if (FUN_0018f4b0((int *)s_35c438, 1)) {
             i = 0;
             do {
                 FUN_003225e0(g_9bbb70[i], 0, s_35c428, 0, 0);
