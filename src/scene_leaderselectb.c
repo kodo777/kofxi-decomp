@@ -19,7 +19,7 @@ void scene_WinQuote_A(int p)
     g_9b4148 = 0;
     g_9b4140 = 0x96;
     task_create(FUN_0015dc30, "LeaderDirector", 9, 4, 0);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     scene_change(scene_WinQuoteLoop, p);
 }
 void scene_WinQuote_B(int p)
@@ -32,6 +32,6 @@ void scene_WinQuote_B(int p)
     g_9b4148 = 1;
     g_9b4140 = 0x96;
     task_create(FUN_0015dc30, "LeaderDirector", 9, 4, 0);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     scene_change(scene_WinQuoteLoop, p);
 }

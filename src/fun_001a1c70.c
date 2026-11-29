@@ -1,10 +1,11 @@
 #include "symbols.h"
 
-extern void FUN_00301fd0(void);
+extern void file_invalidateLoadCache(void);
 extern void FUN_0033ba10(void);
 
-/* FUN_001a1c70 0x1A1C70, 160 bytes */
-void FUN_001a1c70(void)
+/* sys_resetGameGlobals 0x1A1C70, 160 bytes */
+/* desc: resets the game mode to arcade and clears the global game state variables */
+void sys_resetGameGlobals(void)
 {
     g_gameMode = GM_ARCADE;
     g_9e9738 = 0;
@@ -18,7 +19,7 @@ void FUN_001a1c70(void)
     g_9bd590 = 0;
     g_9e95c0 = 0;
     g_9e95c8 = 0;
-    FUN_00301fd0();
+    file_invalidateLoadCache();
     FUN_00341080();
     FUN_0033ba10();
     g_9bda58[0] = 0;

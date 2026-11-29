@@ -8,7 +8,7 @@ void FUN_0017e9c0(unsigned char *p)
     *(int *)(p + 0x510) = 0;
     *(int *)(p + 0x518) = 0;
     *(int *)(p + 0x51C) = 0;
-    FUN_0019f590(p + 0x520, 0, 16);
+    mem_setBytes(p + 0x520, 0, 16);
     *(int *)(p + 0x530) = 0;
     *(short *)(p + 0x534) = 0;
     *(int *)(p + 0x538) = 0;

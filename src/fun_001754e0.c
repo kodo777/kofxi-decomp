@@ -10,7 +10,7 @@ void hud_stepEntryCountdown(int a)
         if (--g_9bda78 < 0) {
             g_9bda78 = 0;
             g_9bdaf0 &= ~((1 << a) * 4);
-            FUN_001a0b80(a & 0xff);
+            side_clearEntryState(a & 0xff);
         }
     }
 }

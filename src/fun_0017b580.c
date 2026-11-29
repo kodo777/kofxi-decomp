@@ -10,7 +10,7 @@ void scene_Id200Loop(int arg)
     }
     if (g_9bb690 > 3600 || (signed char)g_9ba220 == 1) {
         scene_change(scene_Id200Exit, arg);
-        FUN_001a0cf0();
+        side_hideEntryPrompts();
     }
     g_9bb690 = g_9bb690 + 1;
 }

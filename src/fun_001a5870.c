@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a5870 0x1A5870, 96 bytes */
-void FUN_001a5870(int arg0, void *arg1)
+/* pool_clearSlotTables 0x1A5870, 96 bytes */
+/* desc: clears the two 20-entry tables and the count that go with the slot pool */
+void pool_clearSlotTables(int arg0, void *arg1)
 {
     int i;
 

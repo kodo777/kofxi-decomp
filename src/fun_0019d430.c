@@ -3,29 +3,31 @@
 
 extern void scene_gotoNext(int a);
 extern void FUN_0019eae0(unsigned short a);
-extern void FUN_0019eb30(unsigned short a);
+extern void side_dropOut(unsigned short a);
 extern void FUN_00350530();
 extern void FUN_00351c90();
 extern unsigned char FUN_0018a490(void);
 extern void scene_CharaSelect(int p);
 extern signed char g_9bda08;
 
-/* FUN_0019d430 0x19D430, 784 bytes */
-void FUN_0019d430(int p)
+/* scene_dispatchAfterBattle 0x19D430, 784 bytes */
+/* desc: scene state that switches on the battle outcome code and moves to the matching next scene (win quote, continue, game over,
+ * name entry and so on) */
+void scene_dispatchAfterBattle(int p)
 {
     unsigned short r;
     unsigned short s;
     unsigned short x;
     unsigned char m;
 
-    FUN_001a0cf0();
+    side_hideEntryPrompts();
     FUN_0018a1c0();
     if (g_sceneId == 0x102) {
         scene_gotoNext(p);
-        FUN_001a0910();
+        side_deactivateAll();
         return;
     }
-    r = FUN_0019d250();
+    r = scene_getBattleOutcome();
     if (g_gameMode == 13 || g_gameMode == 14) {
         switch (r) {
         case 1:
@@ -69,18 +71,18 @@ void FUN_0019d430(int p)
             x = 0;
         }
         FUN_0019eae0(x);
-        FUN_0019eb30(s);
+        side_dropOut(s);
         scene_change(scene_WinQuote_B, p);
         break;
     case 3:
         scene_change(scene_Continue, p);
-        FUN_001a0910();
-        FUN_001a0a20();
+        side_deactivateAll();
+        side_setContinueStates();
         break;
     case 4:
         scene_change(scene_GameOver, p);
-        FUN_001a0910();
-        FUN_001a0ad0();
+        side_deactivateAll();
+        side_setGameOverStates();
         break;
     case 5:
         scene_change(scene_WinQuote_A, p);
@@ -91,7 +93,7 @@ void FUN_0019d430(int p)
         break;
     case 7:
         scene_change(scene_NameEntry, p);
-        FUN_001a0910();
+        side_deactivateAll();
         break;
     case 8:
         scene_change(scene_CharaSelect, p);

@@ -14,7 +14,7 @@ typedef struct {
 extern unsigned char g_1dfbf18;
 extern char s_405580[];
 extern char s_352240[];
-extern void FUN_00301fd0(void);
+extern void file_invalidateLoadCache(void);
 extern void FUN_0030d680(int a, TaskData *b);
 
 /* FUN_003540b0 0x3540B0, 176 bytes */
@@ -23,7 +23,7 @@ void FUN_003540b0(void)
     TaskData *d;
     int v;
     scene_MainMenu_E();
-    FUN_00301fd0();
+    file_invalidateLoadCache();
     g_1dde818 = 0;
     g_1dde820 = 19;
     d = task_create(FUN_00331180, s_405580, 0, 52, 0)->work;

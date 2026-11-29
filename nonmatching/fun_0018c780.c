@@ -5,7 +5,7 @@
 #define FUN_0018c600 FUN_0018c600_shared_h
 #define FUN_00190d70 FUN_00190d70_shared_h
 #define FUN_00190dd0 FUN_00190dd0_shared_h
-#define FUN_0019f590 FUN_0019f590_shared_h
+#define mem_setBytes FUN_0019f590_shared_h
 #define maxS16 maxS16_shared_h
 #define side_addI44 side_addI44_shared_h
 #include "symbols.h"
@@ -14,7 +14,7 @@
 #undef FUN_0018c600
 #undef FUN_00190d70
 #undef FUN_00190dd0
-#undef FUN_0019f590
+#undef mem_setBytes
 #undef maxS16
 #undef side_addI44
 
@@ -51,7 +51,7 @@ typedef struct Buf18c {
     short cc;
 } Buf18c;
 
-extern void *FUN_0019f590(void *p, int v, int n);
+extern void *mem_setBytes(void *p, int v, int n);
 extern Ob18c *FUN_00189fe0(unsigned int a);
 extern unsigned int FUN_0018de80(Ob18c *o);
 extern short actor_getAttackParam(int a, unsigned short b, int c);
@@ -81,7 +81,7 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
     s7 = 0;
     s6 = 0;
     s2 = 0;
-    FUN_0019f590(&buf, 0, 14);
+    mem_setBytes(&buf, 0, 14);
     s4 = a->f518;
     s3 = FUN_00189fe0(s4->fDC);
     s0 = a->f36F;

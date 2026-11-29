@@ -22,6 +22,6 @@ void FUN_0017b9c0(int a)
     }
     if (result_getClearState() == 5) {
         task_initPool();
-        scene_change((SceneFn)FUN_0019d740, a);
+        scene_change((SceneFn)scene_dispatchNext, a);
     }
 }

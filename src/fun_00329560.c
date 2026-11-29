@@ -24,7 +24,7 @@ void FUN_00329560(int a)
         if (g_gameMode == 10) {
             scene_change((SceneFn)FUN_00342680, a);
             slots_resetGlobals();
-            FUN_001a0910();
+            side_deactivateAll();
         } else {
             scene_gotoNext(a);
         }

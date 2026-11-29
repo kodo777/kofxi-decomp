@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a4b00 0x1A4B00, 128 bytes */
-void FUN_001a4b00(void)
+/* pool_resetSlots9eb900 0x1A4B00, 128 bytes */
+/* desc: clears the slot pool at g_9eb900 and sets up its initial head block */
+void pool_resetSlots9eb900(void)
 {
     int *p;
 
@@ -14,5 +15,5 @@ void FUN_001a4b00(void)
     p[2] = (int)g_9ed840;
     p[3] = 1;
     p[4] = 0x01200000;
-    FUN_001a5870(1, g_9ed840);
+    pool_clearSlotTables(1, g_9ed840);
 }

@@ -39,7 +39,7 @@ extern char s_3df380[], s_3df3b8[], s_3df3c8[], s_3df3d8[], s_3df3e0[], s_3df3e8
 extern void FUN_001284a8();
 extern int FUN_00129e28();
 extern void FUN_001a5908(int);
-extern void FUN_001a4b00(void);
+extern void pool_resetSlots9eb900(void);
 extern void snd_init(void);
 extern int FUN_001010b8(int);
 extern void FUN_0010cee0(int);
@@ -69,8 +69,9 @@ void FUN_001a1550(void)
     FUN_001b48c8(2, 14);
     FUN_001b1d28();
 }
-/* FUN_001a1600 0x1A1600, 1200 bytes */
-void FUN_001a1600(int argc, char **argv)
+/* sys_main 0x1A1600, 1200 bytes */
+/* desc: program entry: parses the arguments, initialises hardware and subsystems and runs the main frame loop */
+void sys_main(int argc, char **argv)
 {
     int sp[2];
     int i;
@@ -92,7 +93,7 @@ void FUN_001a1600(int argc, char **argv)
         if (FUN_00129e28(argv[1], s_3df3e8) == 0)
             g_9be470 = 2;
     }
-    FUN_001a1d10();
+    sys_initLibs();
     FUN_001a36f0();
     g_9be688 = FUN_001024e0(2);
     FUN_00100230(0, 1, 2, 0);
@@ -103,7 +104,7 @@ void FUN_001a1600(int argc, char **argv)
     g_9be7f0.x = 0x118;
     g_9be790 = 0x3f80000080000000LL;
     g_9be880 = 0x3f80000080000000LL;
-    FUN_001a4b00();
+    pool_resetSlots9eb900();
     FUN_001a77f0();
     FUN_001a1f40();
     g_frameB = 0;

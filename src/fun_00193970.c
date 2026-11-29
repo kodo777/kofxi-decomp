@@ -18,7 +18,7 @@ void FUN_00193980(int p)
     task_initPool();
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     g_9bcf20 = 0;
     g_9bcf28 = 0;
     task_create(scene_Id30ALoadTask, s_3de8f0, 9, 4, 0);

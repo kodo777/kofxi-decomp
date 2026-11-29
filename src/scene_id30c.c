@@ -12,7 +12,7 @@ void scene_NameEntry(int p)
     task_initPool();
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     scene_NameEntryInit();
     scene_change(scene_NameEntryLoop, p);
 }

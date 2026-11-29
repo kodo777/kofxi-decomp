@@ -34,7 +34,7 @@ void FUN_001548d0(void)
     g_92f350 = 0;
     scene_setRankingPages(0, 0);
     FUN_0019fdd0();
-    FUN_001a0430();
+    side_resetAll();
 }
 
 /* 86.5% variant (loop after, pairs written swapped; only the li 0xff hoist differs):

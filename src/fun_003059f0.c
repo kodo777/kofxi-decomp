@@ -22,7 +22,7 @@ extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char FUN_003365e0(int, int, int);
 extern void FUN_003059e0(void *);
-extern void FUN_00301fd0(void);
+extern void file_invalidateLoadCache(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 void FUN_003059f0(void);
 void FUN_00305a00(void);
@@ -76,8 +76,8 @@ void FUN_00305a00(void)
                 FUN_00305940();
                 task_initPool();
                 slots_releaseAll();
-                FUN_0019ffc0(0);
-                FUN_0019ffc0(1);
+                side_resetRecord(0);
+                side_resetRecord(1);
                 g_9bd9f8 = 0;
                 scene_setCurrent((int)scene_CharaSelect);
                 break;
@@ -219,7 +219,7 @@ void FUN_003061f0(void)
                 FUN_003059e0(FUN_00333300);
                 break;
             case 3:
-                FUN_00301fd0();
+                file_invalidateLoadCache();
                 FUN_00301ae0(g_challenge.b00, 0xB);
                 task_create(FUN_003530f0, D_4035A0, 0, 0, 0);
                 g_1dde810 = 0;
@@ -236,7 +236,7 @@ void FUN_003061f0(void)
     } else if (g_1dde818 == 1) {
         if (g_1dde810 & 2) {
             if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 || FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
-                FUN_00301fd0();
+                file_invalidateLoadCache();
                 FUN_00301ae0(0, 9);
                 g_1dde818 = 0;
             }

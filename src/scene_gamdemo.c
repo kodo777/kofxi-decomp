@@ -18,6 +18,6 @@ void scene_GameOver(int p)
     g_1dcf058 = 0;
     g_1dcf060 = 0;
     side_setReady();
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     scene_change(FUN_00328eb0, p);
 }

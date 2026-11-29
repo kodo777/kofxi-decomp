@@ -18,7 +18,7 @@ Task *task_create(void *fn, char *name, int prio, int size, int arg)
             task_pushFreeSlot(t);
             return 0;
         }
-        FUN_0019f590(buf, 0, size);
+        mem_setBytes(buf, 0, size);
     } else {
         buf = 0;
     }

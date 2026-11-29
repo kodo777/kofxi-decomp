@@ -5,7 +5,7 @@ extern int FUN_00128ef8(void);
 extern unsigned char g_9bda08;
 extern int g_1ddea64;
 extern int g_1ddea68;
-extern void FUN_00301fd0(void);
+extern void file_invalidateLoadCache(void);
 
 /* FUN_003424c0 0x3424C0, 448 bytes */
 void FUN_003424c0(void)
@@ -45,5 +45,5 @@ void FUN_003424c0(void)
         break;
     }
     g_sides[0].b06 = 1;
-    FUN_00301fd0();
+    file_invalidateLoadCache();
 }

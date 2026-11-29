@@ -1007,13 +1007,13 @@ void FUN_0019d150(void);                                                        
 void FUN_0019d180(unsigned char *);                                                        /* 0x19D180 */
 void FUN_0019d190(void);                                                                   /* 0x19D190 */
 void FUN_0019d1a0(void);                                                                   /* 0x19D1A0 */
-int FUN_0019d250(void);                                                                    /* 0x19D250 */
-void FUN_0019d430(int);                                                                    /* 0x19D430 */
-void FUN_0019d740(int);                                                                    /* 0x19D740 */
-void FUN_0019eaf0(void);                                                                   /* 0x19EAF0 */
-void FUN_0019ec00(void);                                                                   /* 0x19EC00 */
-void FUN_0019ecc0(void);                                                                   /* 0x19ECC0 */
-int FUN_0019ef10(int);                                                                     /* 0x19EF10 */
+int scene_getBattleOutcome(void);                                                                    /* 0x19D250 */
+void scene_dispatchAfterBattle(int);                                                                    /* 0x19D430 */
+void scene_dispatchNext(int);                                                                    /* 0x19D740 */
+void side_activateBoth(void);                                                                   /* 0x19EAF0 */
+void side_checkScoreRankings(void);                                                                   /* 0x19EC00 */
+void side_checkStreakRankings(void);                                                                   /* 0x19ECC0 */
+int side_pickRouteEvent(int);                                                                     /* 0x19EF10 */
 void rand_fillFloatTable(void);                                                            /* 0x19F180 */
 float FUN_0019f1e0(void);                                                                  /* 0x19F1E0 */
 void FUN_0019f2a0(void);                                                                   /* 0x19F2A0 */
@@ -1034,7 +1034,7 @@ float FUN_0019f4d0(float);                                                      
 void FUN_0019f4f0(void);                                                                   /* 0x19F4F0 */
 void FUN_0019f500(void);                                                                   /* 0x19F500 */
 void FUN_0019f550(void);                                                                   /* 0x19F550 */
-void *FUN_0019f590(void *, unsigned char, int);                                            /* 0x19F590 */
+void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *FUN_0019f5c0(void *, int, int);                                                      /* 0x19F5C0 */
 unsigned int FUN_0019f5d0(int);                                                            /* 0x19F5D0 */
 int FUN_0019f6c0(void);                                                                    /* 0x19F6C0 */
@@ -1047,18 +1047,18 @@ void FUN_0019fdd0(void);                                                        
 void FUN_0019fe60(int);                                                                    /* 0x19FE60 */
 void FUN_0019ff00(int);                                                                    /* 0x19FF00 */
 void FUN_001a01e0(int);                                                                    /* 0x1A01E0 */
-void FUN_001a0430(void);                                                                   /* 0x1A0430 */
+void side_resetAll(void);                                                                   /* 0x1A0430 */
 void FUN_001a04b0(void);                                                                   /* 0x1A04B0 */
 float FUN_001a0580(unsigned short);                                                        /* 0x1A0580 */
 int floatToFixed16(float);                                                                 /* 0x1A0610 */
-float FUN_001a0630(int);                                                                   /* 0x1A0630 */
+float math_fixed16ToFloat(int);                                                                   /* 0x1A0630 */
 void scene_GameOverExit(int);                                                              /* 0x1A0660 */
-void FUN_001a06c0(int);                                                                    /* 0x1A06C0 */
+void scene_GameOverExitLoop(int);                                                                    /* 0x1A06C0 */
 void scene_Id06(int);                                                                      /* 0x1A0700 */
-void FUN_001a0910(void);                                                                   /* 0x1A0910 */
-void FUN_001a0a20(void);                                                                   /* 0x1A0A20 */
-void FUN_001a0ad0(void);                                                                   /* 0x1A0AD0 */
-void FUN_001a0b80(unsigned char);                                                          /* 0x1A0B80 */
+void side_deactivateAll(void);                                                                   /* 0x1A0910 */
+void side_setContinueStates(void);                                                                   /* 0x1A0A20 */
+void side_setGameOverStates(void);                                                                   /* 0x1A0AD0 */
+void side_clearEntryState(unsigned char);                                                          /* 0x1A0B80 */
 void FUN_001a0c70(int);                                                                    /* 0x1A0C70 */
 void side_flushPending(void);                                                              /* 0x1A0D40 */
 void FUN_001a0dc0(int);                                                                    /* 0x1A0DC0 */
@@ -1068,11 +1068,11 @@ void FUN_001a1380(void);                                                        
 void FUN_001a1450(void);                                                                   /* 0x1A1450 */
 int FUN_001a1520(void);                                                                    /* 0x1A1520 */
 void FUN_001a1550(void);                                                                   /* 0x1A1550 */
-void FUN_001a1600(int, char **);                                                           /* 0x1A1600 */
+void sys_main(int, char **);                                                           /* 0x1A1600 */
 int FUN_001a1ab0(void);                                                                    /* 0x1A1AB0 */
-void FUN_001a1bf0(void);                                                                   /* 0x1A1BF0 */
-void FUN_001a1c70(void);                                                                   /* 0x1A1C70 */
-void FUN_001a1d10(void);                                                                   /* 0x1A1D10 */
+void sys_softReset(void);                                                                   /* 0x1A1BF0 */
+void sys_resetGameGlobals(void);                                                                   /* 0x1A1C70 */
+void sys_initLibs(void);                                                                   /* 0x1A1D10 */
 void FUN_001a1d50(void);                                                                   /* 0x1A1D50 */
 void FUN_001a1f40(void);                                                                   /* 0x1A1F40 */
 int FUN_001a2ca0(void);                                                                    /* 0x1A2CA0 */

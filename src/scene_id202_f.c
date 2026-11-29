@@ -2,7 +2,7 @@
 
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_001a4b00(void);
+extern void pool_resetSlots9eb900(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_002ff690(void);
 extern void FUN_003540b0(void);
@@ -13,20 +13,20 @@ void scene_MainMenu_F(void)
 {
     task_initPool();
     slots_releaseAll();
-    FUN_001a1c70();
-    FUN_001a4b00();
+    sys_resetGameGlobals();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
-    FUN_001a0910();
-    FUN_001a0430();
+    side_deactivateAll();
+    side_resetAll();
     side_clearStats();
     g_9bdae0 |= 2;
     g_9bda58[0] = 0;
     g_9bda58[1] = 0;
-    FUN_001a1c70();
-    FUN_001a4b00();
+    sys_resetGameGlobals();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
-    FUN_001a0b80(0);
-    FUN_001a0b80(1);
+    side_clearEntryState(0);
+    side_clearEntryState(1);
     setSceneId(0x202);
     g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {

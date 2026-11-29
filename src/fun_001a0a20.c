@@ -2,8 +2,9 @@
 
 extern void FUN_001a0bc0(int slot);
 
-/* FUN_001a0a20 0x1A0A20, 176 bytes */
-void FUN_001a0a20(void)
+/* side_setContinueStates 0x1A0A20, 176 bytes */
+/* desc: for each previous player clears its prompt flags and sets the entry state used when going to the Continue scene */
+void side_setContinueStates(void)
 {
     int i;
 

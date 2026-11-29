@@ -2,8 +2,10 @@
 
 extern unsigned short g_9bda88;
 
-/* FUN_0019ecc0 0x19ECC0, 224 bytes */
-void FUN_0019ecc0(void)
+/* side_checkStreakRankings 0x19ECC0, 224 bytes */
+/* desc: in game modes 0 and 6 records the streak-ranking position of each active side and sets the streak bit of g_9bda88 if any
+ * placed in the top ten */
+void side_checkStreakRankings(void)
 {
     int i;
     int v;

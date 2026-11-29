@@ -4,7 +4,7 @@ extern void FUN_00301ae0(int, int);
 /* scene 0x202 init, variant A' (scene_MainMenu_C, 176 bytes) */
 extern void slots_resetGlobals(void);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00301fd0(void);
+extern void file_invalidateLoadCache(void);
 extern void FUN_003303d0(void);
 
 void scene_MainMenu_C(void)
@@ -21,7 +21,7 @@ void scene_MainMenu_C(void)
     scene_setCurrent((int)FUN_003303d0);
     slots_resetGlobals();
     FUN_0014e3f0(294, 0);
-    FUN_00301fd0();
+    file_invalidateLoadCache();
     FUN_00301ae0(0, 6);
     FUN_00301ae0(0, 9);
     snd_loadBank(1);

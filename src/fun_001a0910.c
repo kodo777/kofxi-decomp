@@ -5,8 +5,9 @@ extern unsigned char g_9bdaf8;
 extern unsigned char g_9bdae8;
 extern unsigned char g_9bdaa0;
 
-/* FUN_001a0910 0x1A0910, 272 bytes */
-void FUN_001a0910(void)
+/* side_deactivateAll 0x1A0910, 272 bytes */
+/* desc: saves the active-side mask as the previous mask, clears the active and pending masks and marks every side inactive */
+void side_deactivateAll(void)
 {
     int i;
     if (g_9bdb10 != 0) {

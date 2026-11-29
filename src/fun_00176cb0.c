@@ -23,11 +23,11 @@ void FUN_00176cb0(void)
     g_9baf68 = 0;
     g_9ba798 = 0;
     g_9ba7a0 = 0;
-    FUN_0019f590(g_9bad80, 0, 0x80);
-    FUN_0019f590(g_9bacf0, 0, 0x80);
-    FUN_0019f590(g_9bac60, 0, 0x80);
-    FUN_0019f590(g_9babe0, 0, 0x80);
-    FUN_0019f590(g_9baf70, 0, 0x600);
+    mem_setBytes(g_9bad80, 0, 0x80);
+    mem_setBytes(g_9bacf0, 0, 0x80);
+    mem_setBytes(g_9bac60, 0, 0x80);
+    mem_setBytes(g_9babe0, 0, 0x80);
+    mem_setBytes(g_9baf70, 0, 0x600);
     mem_setWords(g_9ba580, 0, 0x80);
     mem_setWords(g_9ba380, 0, 0x80);
     g_3637e0 = -1;

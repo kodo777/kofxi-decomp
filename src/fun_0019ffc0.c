@@ -4,8 +4,9 @@ typedef struct Sub {
     unsigned char b[0x14C];
 } Sub;
 
-/* FUN_0019ffc0 0x19FFC0, 544 bytes */
-void FUN_0019ffc0(int n)
+/* side_resetRecord 0x19FFC0, 544 bytes */
+/* desc: resets the fields of one side's record to their defaults */
+void side_resetRecord(int n)
 {
     int i;
     unsigned char *p = (unsigned char *)&g_sides[n];

@@ -4,7 +4,7 @@
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void FUN_001a0760(int);
+extern void scene_Id06Loop(int);
 
 void scene_Id06(int p)
 {
@@ -13,5 +13,5 @@ void scene_Id06(int p)
     gfx_setFadeColors(0, 0, 0);
     setSceneId(6);
     gfx_loadFixFont();
-    scene_change(FUN_001a0760, p);
+    scene_change(scene_Id06Loop, p);
 }

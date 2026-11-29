@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00301fd0 0x301FD0, 80 bytes */
-void FUN_00301fd0(void)
+/* file_invalidateLoadCache 0x301FD0, 80 bytes */
+/* desc: fills the table of currently loaded resource ids with 0xFF so the next request reloads */
+void file_invalidateLoadCache(void)
 {
     int i = 0;
     unsigned char *p = g_unk_1cb0c70;

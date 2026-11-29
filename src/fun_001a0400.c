@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_001a0400 0x1A0400, 48 bytes */
-void FUN_001a0400(int slot)
+/* side_clearSlot 0x1A0400, 48 bytes */
+/* desc: marks one side inactive and resets its record */
+void side_clearSlot(int slot)
 {
     Side *p = &g_sides[slot];
     p->b0a = 0;
-    FUN_0019ffc0(slot);
+    side_resetRecord(slot);
 }

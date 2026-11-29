@@ -6,12 +6,12 @@ void FUN_00306e50(void)
 {
     task_initPool();
     slots_releaseAll();
-    FUN_001a1c70();
-    FUN_001a4b00();
+    sys_resetGameGlobals();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
     scene_MainMenu_C();
-    FUN_001a0910();
-    FUN_001a0430();
+    side_deactivateAll();
+    side_resetAll();
     FUN_00305940();
     FUN_003505c0();
 }

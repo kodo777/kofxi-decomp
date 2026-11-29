@@ -29,7 +29,7 @@ void FUN_00329310(int arg)
         if (g_gameMode == 10) {
             scene_change(FUN_00342680, arg);
             slots_resetGlobals();
-            FUN_001a0910();
+            side_deactivateAll();
         } else {
             scene_gotoNext(arg);
         }

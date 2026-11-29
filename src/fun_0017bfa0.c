@@ -21,7 +21,7 @@ void scene_NameEntryLoop(int p)
         } while (i < n);
     }
     if (cnt == 0) {
-        FUN_001a0cf0();
+        side_hideEntryPrompts();
         scene_change(scene_NameEntryExit, p);
     }
 }

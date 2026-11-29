@@ -8,6 +8,6 @@ void FUN_00328da0(int arg)
     }
     if (result_getClearState() == 5) {
         task_initPool();
-        scene_change(FUN_0019d740, arg);
+        scene_change(scene_dispatchNext, arg);
     }
 }

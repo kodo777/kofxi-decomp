@@ -13,7 +13,7 @@ void scene_Id307_F(int p)
     side_resetByMode();
     gfx_setFadeColors(0, 0, 0);
     setSceneId(0x307);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     result_resetState();
     result_createTask(p, 4);
     result_clearFlag();

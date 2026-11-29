@@ -3,7 +3,7 @@ extern void FUN_0034d4d0(int p);
 extern unsigned char FUN_0018a490(void);
 extern unsigned short FUN_00174c40(void);
 extern void FUN_0019eae0(unsigned char a);
-extern void FUN_0019eb30(unsigned char a);
+extern void side_dropOut(unsigned char a);
 extern void FUN_002ff690(void);
 extern void FUN_00350740(int p);
 extern void FUN_00342680(int p);
@@ -12,8 +12,9 @@ extern signed char g_9bda08;
 extern signed char g_9bd9f8;
 extern unsigned short g_9bda88;
 
-/* FUN_0019d740 0x19D740, 5024 bytes: scene exit dispatcher on g_sceneId */
-void FUN_0019d740(int p)
+/* scene_dispatchNext 0x19D740, 5024 bytes: scene exit dispatcher on g_sceneId */
+/* desc: scene exit dispatcher that picks the next scene from the current scene id, game mode and route progress */
+void scene_dispatchNext(int p)
 {
     int m;
     int i;
@@ -27,7 +28,7 @@ void FUN_0019d740(int p)
     unsigned char b;
     unsigned short id;
 
-    FUN_001a0cf0();
+    side_hideEntryPrompts();
     m = FUN_0018a1c0() & 3;
     for (k = 0; k < 4; k++) {
         if (!(m & (1 << k))) {
@@ -98,8 +99,8 @@ void FUN_0019d740(int p)
         }
     case 0x304:
         scene_change(scene_GameOver, p);
-        FUN_001a0910();
-        FUN_001a0ad0();
+        side_deactivateAll();
+        side_setGameOverStates();
         break;
     case 0x305:
         scene_change(scene_CharaSelect, p);
@@ -144,7 +145,7 @@ void FUN_0019d740(int p)
             if (g_gameMode == 10) {
                 scene_change(FUN_00342680, p);
                 slots_resetGlobals();
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             g_9bda08 = 15;
@@ -154,7 +155,7 @@ void FUN_0019d740(int p)
             if (g_gameMode == 10) {
                 scene_change(FUN_00342680, p);
                 slots_resetGlobals();
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             if (g_gameMode == 0 || g_gameMode == 4) {
@@ -164,22 +165,22 @@ void FUN_0019d740(int p)
             scene_change(scene_Id307_E, p);
             return;
         case 16:
-            FUN_0019ec00();
-            FUN_0019ecc0();
+            side_checkScoreRankings();
+            side_checkStreakRankings();
             if (g_9bda88 & 3) {
                 scene_change(scene_NameEntry, p);
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             scene_change(scene_GameOver, p);
-            FUN_001a0910();
-            FUN_001a0ad0();
+            side_deactivateAll();
+            side_setGameOverStates();
             return;
         }
     case 0x308:
         if (m == 0) {
             if (g_gameMode == 1 || g_gameMode == 3 || g_gameMode == 5) {
-                FUN_0019eaf0();
+                side_activateBoth();
                 scene_change(scene_CharaSelect, p);
                 return;
             }
@@ -190,7 +191,7 @@ void FUN_0019d740(int p)
             }
             if (g_9bda18 == -1 || g_sides[x].h14 < g_9bda18) {
                 if (g_9bd9f8 == 3) {
-                    switch (FUN_0019ef10(x)) {
+                    switch (side_pickRouteEvent(x)) {
                     case 0:
                         scene_change(scene_LeaderSelect, p);
                         return;
@@ -275,22 +276,22 @@ void FUN_0019d740(int p)
                     return;
                 }
             }
-            FUN_0019ec00();
-            FUN_0019ecc0();
+            side_checkScoreRankings();
+            side_checkStreakRankings();
             if (g_9bda88 & 3) {
                 scene_change(scene_NameEntry, p);
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             scene_change(scene_GameOver, p);
-            FUN_001a0910();
-            FUN_001a0ad0();
+            side_deactivateAll();
+            side_setGameOverStates();
             return;
         }
         switch (FUN_0018a490()) {
         case 0:
             if (g_9bd9f8 == 3) {
-                switch (FUN_0019ef10(i)) {
+                switch (side_pickRouteEvent(i)) {
                 case 0:
                     scene_change(scene_LeaderSelect, p);
                     return;
@@ -376,26 +377,26 @@ void FUN_0019d740(int p)
             }
         case 1:
         case 2:
-            FUN_0019ec00();
-            FUN_0019ecc0();
+            side_checkScoreRankings();
+            side_checkStreakRankings();
             if (g_9bda88 & 3) {
                 if (g_gameMode == 6) {
                     g_9bec44++;
                     FUN_00357f90();
                 }
                 scene_change(scene_NameEntry, p);
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             if (g_settings.flags & 4) {
                 scene_change(scene_Continue, p);
-                FUN_001a0910();
-                FUN_001a0a20();
+                side_deactivateAll();
+                side_setContinueStates();
                 return;
             }
             scene_change(scene_GameOver, p);
-            FUN_001a0910();
-            FUN_001a0ad0();
+            side_deactivateAll();
+            side_setGameOverStates();
             return;
         }
     case 0x309:
@@ -422,32 +423,32 @@ void FUN_0019d740(int p)
         if ((g_settings.flags & 4) && g_9bda08 < 12) {
             if ((g_9bdb00 & 3) == 3) {
                 scene_change(scene_GameOver, p);
-                FUN_001a0910();
-                FUN_001a0ad0();
+                side_deactivateAll();
+                side_setGameOverStates();
                 return;
             }
             if (g_9bda18 != -1) {
                 if (!(g_sides[0].h14 < g_9bda18)) {
                     scene_change(scene_GameOver, p);
-                    FUN_001a0910();
-                    FUN_001a0ad0();
+                    side_deactivateAll();
+                    side_setGameOverStates();
                     return;
                 }
                 if (!(g_sides[1].h14 < g_9bda18)) {
                     scene_change(scene_GameOver, p);
-                    FUN_001a0910();
-                    FUN_001a0ad0();
+                    side_deactivateAll();
+                    side_setGameOverStates();
                     return;
                 }
             }
             scene_change(scene_Continue, p);
-            FUN_001a0910();
-            FUN_001a0a20();
+            side_deactivateAll();
+            side_setContinueStates();
             return;
         }
         scene_change(scene_GameOver, p);
-        FUN_001a0910();
-        FUN_001a0ad0();
+        side_deactivateAll();
+        side_setGameOverStates();
         break;
     case 0x30d:
         scene_change(scene_LeaderSelect, p);
@@ -459,8 +460,8 @@ void FUN_0019d740(int p)
         if (m == 0) {
             if (g_prevSceneId != 0x308) {
                 scene_change(scene_GameOver, p);
-                FUN_001a0910();
-                FUN_001a0ad0();
+                side_deactivateAll();
+                side_setGameOverStates();
                 return;
             }
             b = sides_getB06Mask();
@@ -472,20 +473,20 @@ void FUN_0019d740(int p)
             }
             if (g_9bda18 == -1 || g_sides[y].h14 < g_9bda18) {
                 FUN_0019eae0(y);
-                FUN_0019eb30(t);
+                side_dropOut(t);
                 scene_change(scene_LeaderSelect, p);
                 return;
             }
-            FUN_0019ec00();
-            FUN_0019ecc0();
+            side_checkScoreRankings();
+            side_checkStreakRankings();
             if (g_9bda88 & 3) {
                 scene_change(scene_NameEntry, p);
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             scene_change(scene_GameOver, p);
-            FUN_001a0910();
-            FUN_001a0ad0();
+            side_deactivateAll();
+            side_setGameOverStates();
             return;
         }
         switch (FUN_0018a490()) {
@@ -551,28 +552,28 @@ void FUN_0019d740(int p)
             }
         case 1:
         case 2:
-            FUN_0019ec00();
-            FUN_0019ecc0();
+            side_checkScoreRankings();
+            side_checkStreakRankings();
             if (g_9bda88 & 3) {
                 scene_change(scene_NameEntry, p);
-                FUN_001a0910();
+                side_deactivateAll();
                 return;
             }
             if (g_settings.flags & 4) {
                 scene_change(scene_Continue, p);
-                FUN_001a0910();
-                FUN_001a0a20();
+                side_deactivateAll();
+                side_setContinueStates();
                 return;
             }
             scene_change(scene_GameOver, p);
-            FUN_001a0910();
-            FUN_001a0ad0();
+            side_deactivateAll();
+            side_setGameOverStates();
             return;
         }
     default:
         scene_change(scene_GameOver, p);
-        FUN_001a0910();
-        FUN_001a0ad0();
+        side_deactivateAll();
+        side_setGameOverStates();
         break;
     }
 }

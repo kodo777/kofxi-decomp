@@ -3,8 +3,9 @@
 extern float rand_unitFloat(void);
 extern short g_9bda68;
 
-/* FUN_0019ef10 0x19EF10, 336 bytes */
-int FUN_0019ef10(int a)
+/* side_pickRouteEvent 0x19EF10, 336 bytes */
+/* desc: chooses a value 0..5 from a side's performance counters, which the scene dispatcher uses to select a route event */
+int side_pickRouteEvent(int a)
 {
     Side *s = &g_sides[a];
     int v = ((unsigned short *)s)[0x22 / 2];

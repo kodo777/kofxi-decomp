@@ -16,7 +16,7 @@ void FUN_0015e5d0(int side)
     int i;
     unsigned char *ord;
 
-    FUN_0019f590((void *)&g_9b4150, 0, 40);
+    mem_setBytes((void *)&g_9b4150, 0, 40);
     g_9b4150 = g_sides[side].b0a;
     ord = (unsigned char *)((char *)&g_sides[0].b28 + side * 0x248);
     g_9b4173 = g_sides[side].member[ord[1]].m01;

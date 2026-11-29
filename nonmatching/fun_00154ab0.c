@@ -111,7 +111,7 @@ void FUN_00154ab0(void)
                 }
                 if (g_9bd9d0 == 255)
                     continue;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)scene_ReturnToTitleExit);
                 break;
             case 4:
@@ -126,7 +126,7 @@ void FUN_00154ab0(void)
                 }
                 if (g_9bd9d0 == 255)
                     continue;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)FUN_0017baa0);
                 break;
             case 8:
@@ -141,7 +141,7 @@ void FUN_00154ab0(void)
                 }
                 if (g_9bd9d0 == 255)
                     continue;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)FUN_003297d0);
                 break;
             }
@@ -159,7 +159,7 @@ void FUN_00154ab0(void)
                     last = 1;
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)scene_AttractTitleExit);
                 } else {
                     scene_setNext(scene_Id200);
@@ -167,7 +167,7 @@ void FUN_00154ab0(void)
                     last = 2;
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)scene_AttractTitleExit);
                 }
                 break;
@@ -180,7 +180,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     g_9bda48 = 0;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)scene_OrderSelectExit);
                 } else {
                     scene_setNext(scene_Id200);
@@ -188,7 +188,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     g_9bda48 = 0;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)scene_OrderSelectExit);
                 }
                 break;
@@ -201,7 +201,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     g_9bda48 = 0;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00310dd0);
                 } else {
                     scene_setNext(scene_Id200);
@@ -209,7 +209,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     g_9bda48 = 0;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00310dd0);
                 }
                 break;
@@ -221,14 +221,14 @@ void FUN_00154ab0(void)
                     last = 1;
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00130130);
                 } else {
                     scene_setNext(scene_Id200);
                     last = 2;
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00130130);
                 }
                 break;
@@ -288,14 +288,14 @@ void FUN_00154ab0(void)
                 if (g_9bdb10 & bit)
                     continue;
                 FUN_00155780(i);
-                FUN_001a0870(i);
+                side_incContinueCount(i);
                 g_9bdaf8 = 0;
                 g_9bdaf8 |= bit;
                 scene_setNext(FUN_00193980);
                 if (g_9bd9d0 == 255)
                     continue;
                 g_9bda48 = 0;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)scene_OrderSelectExit);
                 break;
             case 3:
@@ -305,14 +305,14 @@ void FUN_00154ab0(void)
                 if (!(g_9bdb10 & bit)) {
                     gfx_setFadeColors(0xff0000, 0xff0000, 0xff0000);
                     FUN_00155780(i);
-                    FUN_001a0870(i);
+                    side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bdaf8 |= bit;
                     scene_setNext(FUN_00193980);
                     if (g_9bd9d0 == 255)
                         continue;
                     g_9bda48 = 0;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00310dd0);
                 } else {
                     if (g_9bd9d0 == 255)
@@ -348,14 +348,14 @@ void FUN_00154ab0(void)
                     if (g_9bdb10 & bit)
                         continue;
                     FUN_00155780(i);
-                    FUN_001a0870(i);
+                    side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 8;
                     g_9bdaf8 |= bit;
                     scene_setNext(FUN_00193980);
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00329560);
                     break;
                 case 11:
@@ -363,14 +363,14 @@ void FUN_00154ab0(void)
                     if (g_9bdb10 & bit)
                         continue;
                     FUN_00155780(i);
-                    FUN_001a0870(i);
+                    side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 6;
                     g_9bdaf8 |= bit;
                     scene_setNext(FUN_00193980);
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_00329310);
                     break;
                 case 12:
@@ -378,14 +378,14 @@ void FUN_00154ab0(void)
                     if (g_9bdb10 & bit)
                         continue;
                     FUN_00155780(i);
-                    FUN_001a0870(i);
+                    side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 7;
                     g_9bdaf8 |= bit;
                     scene_setNext(FUN_00193980);
                     if (g_9bd9d0 == 255)
                         continue;
-                    FUN_001a0cf0();
+                    side_hideEntryPrompts();
                     scene_setCurrent((int)FUN_0017b3d0);
                     break;
                 }
@@ -397,14 +397,14 @@ void FUN_00154ab0(void)
                 if (g_9bdb10 & bit)
                     continue;
                 FUN_00155780(i);
-                FUN_001a0870(i);
+                side_incContinueCount(i);
                 g_9bda48 = 0;
                 g_9bdaf8 = 0;
                 g_9bdaf8 |= bit;
                 scene_setNext(FUN_00193980);
                 if (g_9bd9d0 == 255)
                     continue;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)FUN_0015dbf0);
                 break;
             case 0:
@@ -414,7 +414,7 @@ void FUN_00154ab0(void)
                 if (g_9bdb10 & (1 << i))
                     continue;
                 FUN_00155780(i);
-                FUN_001a0870(i);
+                side_incContinueCount(i);
                 side_flushPending();
                 break;
             case 1:
@@ -423,7 +423,7 @@ void FUN_00154ab0(void)
                 if (g_9bdb10 & (1 << i))
                     continue;
                 FUN_00155780(i);
-                FUN_001a0870(i);
+                side_incContinueCount(i);
                 side_flushPending();
                 menu_resetSelectTimers();
                 break;
@@ -433,12 +433,12 @@ void FUN_00154ab0(void)
                 if (g_9bdb10 & (1 << i))
                     continue;
                 FUN_00155780(i);
-                FUN_001a0870(i);
-                FUN_001a08b0(i);
+                side_incContinueCount(i);
+                side_setOtherEntryPrompt(i);
                 scene_setNext(scene_CntDemoB);
                 if (g_9bd9d0 == 255)
                     continue;
-                FUN_001a0cf0();
+                side_hideEntryPrompts();
                 scene_setCurrent((int)FUN_00170ae0);
                 break;
             }
@@ -448,5 +448,5 @@ void FUN_00154ab0(void)
         }
     }
     FUN_001a0900();
-    FUN_001a0790();
+    side_saveEntryStates();
 }

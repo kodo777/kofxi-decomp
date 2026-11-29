@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_001a3f30(char *path, int base, int off);
+extern int file_loadDataFile(char *path, int base, int off);
 
 /* FUN_00341720 0x341720, 208 bytes */
 void FUN_00341720(int arg0)
@@ -22,5 +22,5 @@ void FUN_00341720(int arg0)
     } else {
         FUN_001297c8(buf, s_405080, arg0 + 1);
     }
-    FUN_001a3f30(buf, (int)g_1ddea58, 0x500000);
+    file_loadDataFile(buf, (int)g_1ddea58, 0x500000);
 }

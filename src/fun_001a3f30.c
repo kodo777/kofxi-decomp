@@ -11,8 +11,9 @@ extern char s_3e6860[], s_3e6870[], s_3e6880[], s_3e68a0[];
 struct F1A3E { int f0; int pad[1]; int f8; int pad2[3]; int f18; int pad3[1]; };
 extern struct F1A3E g_366de0[920];   /* 0x366DE0, file table: name, ?, f8, sector f18 */
 
-/* FUN_001a3f30 0x1A3F30, 416 bytes */
-int FUN_001a3f30(char *path, int base, int off)
+/* file_loadDataFile 0x1A3F30, 416 bytes */
+/* desc: looks up a DATA file in the disc table, reads its sectors and decompresses it into the destination buffer */
+int file_loadDataFile(char *path, int base, int off)
 {
     char buf[256];
     char arg[4];

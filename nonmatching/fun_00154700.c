@@ -14,7 +14,7 @@ extern signed char g_9bd9d8;
 extern signed char g_9bdad0;
 void scene_setRankingPages(unsigned char a, unsigned char b);
 void FUN_0019fdd0(void);
-void FUN_001a0430(void);
+void side_resetAll(void);
 
 /* FUN_00154700 0x154700, 256 bytes */
 void FUN_00154700(void)
@@ -43,5 +43,5 @@ void FUN_00154700(void)
     }
     scene_setRankingPages(0, 0);
     FUN_0019fdd0();
-    FUN_001a0430();
+    side_resetAll();
 }

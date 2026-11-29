@@ -2,17 +2,17 @@
 /* (code below = the 81.2% version; the 72.5% mixed-array variant: d9f0/d9e0/d9f8/d9e8/d9d8/d9d0 as ((u8*)&g_9bd9d0)[off]) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0019fdd0 FUN_0019fdd0_shared_h
-#define FUN_001a0430 FUN_001a0430_shared_h
+#define side_resetAll FUN_001a0430_shared_h
 #include "symbols.h"
 #undef FUN_0019fdd0
-#undef FUN_001a0430
+#undef side_resetAll
 
 extern int g_9ba1f8;
 extern unsigned char g_9bda08, g_9bdb10, g_9bd9f0, g_9bdaf8, g_9bd9e0, g_9bdb00;
 extern short g_92f350;
 extern unsigned char g_9bd9f8, g_9bd9e8, g_9bd9d8, g_9bd9d0;
 extern void FUN_0019fdd0(int);
-extern void FUN_001a0430(void);
+extern void side_resetAll(void);
 
 /* FUN_00154800 0x154800, 208 bytes */
 void FUN_00154800(void)
@@ -39,5 +39,5 @@ void FUN_00154800(void)
     g_9bb828[3] = 0xFF;
     g_9bb820[3] = 0xFF;
     FUN_0019fdd0(2);
-    FUN_001a0430();
+    side_resetAll();
 }

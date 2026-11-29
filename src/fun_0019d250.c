@@ -3,8 +3,9 @@ extern unsigned char FUN_0018a490(void);
 extern signed char g_9bda08;
 extern unsigned short g_9bda88;
 
-/* FUN_0019d250 0x19D250, 480 bytes */
-int FUN_0019d250(void)
+/* scene_getBattleOutcome 0x19D250, 480 bytes */
+/* desc: returns the code (0..8) for what follows a battle, which the after-battle state switches on to pick the next scene */
+int scene_getBattleOutcome(void)
 {
     int a;
     int v;
@@ -57,11 +58,11 @@ int FUN_0019d250(void)
         return 2;
     }
     if (g_gameMode == 1 || g_gameMode == 3 || g_gameMode == 5) {
-        FUN_0019eaf0();
+        side_activateBoth();
         return 8;
     }
-    FUN_0019ec00();
-    FUN_0019ecc0();
+    side_checkScoreRankings();
+    side_checkStreakRankings();
     if (g_9bda88 & 3) {
         return 7;
     }

@@ -3,8 +3,9 @@
 extern unsigned short g_9bda88;
 extern unsigned char g_9bdb10;
 
-/* FUN_0019ec00 0x19EC00, 192 bytes */
-void FUN_0019ec00(void)
+/* side_checkScoreRankings 0x19EC00, 192 bytes */
+/* desc: records the score-ranking position of each active side and sets the score bit of g_9bda88 if any placed in the top ten */
+void side_checkScoreRankings(void)
 {
     int i;
     int r;

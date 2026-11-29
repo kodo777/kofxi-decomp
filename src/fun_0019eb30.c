@@ -4,8 +4,9 @@ extern void FUN_0019eda0(int);
 extern void FUN_0019ee70(int);
 extern void FUN_001a0be0(int);
 
-/* FUN_0019eb30 0x19EB30, 208 bytes */
-void FUN_0019eb30(int side)
+/* side_dropOut 0x19EB30, 208 bytes */
+/* desc: removes a side from play, registers its rankings, starts its entry countdown and sets its countdown flag */
+void side_dropOut(int side)
 {
     int s = side & 0xFF;
     int bit;

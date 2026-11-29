@@ -7,7 +7,7 @@ void side_flushPending(void)
     for (i = 0; i < 4; i++) {
         int bit = 1 << i;
         if (g_9bdb08 & bit) {
-            FUN_0019ffc0(i);
+            side_resetRecord(i);
             g_9bdb08 &= ~bit;
         }
     }

@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern void FUN_00343630(void (*)(void));
-extern void FUN_00301fd0(int, int);
+extern void file_invalidateLoadCache(int, int);
 extern void FUN_00301ae0(int, int);
 extern void FUN_00301890(void);
 extern void FUN_00350360(int);
@@ -24,7 +24,7 @@ void FUN_00350400(void)
     g_1ddfe40 = 0;
     g_gameMode = 14;
     g_9bdae0 = t | 2;
-    FUN_00301fd0(14, t);
+    file_invalidateLoadCache(14, t);
     FUN_00301ae0(0, 9);
     FUN_00301890();
     FUN_00350360(0);

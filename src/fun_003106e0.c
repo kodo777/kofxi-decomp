@@ -207,6 +207,6 @@ void FUN_003106e0(int arg0)
         }
         FUN_0019d1a0();
     }
-    FUN_0019d250();
+    scene_getBattleOutcome();
     scene_change(FUN_00310dd0, arg0);
 }

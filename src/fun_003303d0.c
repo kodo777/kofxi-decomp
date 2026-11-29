@@ -12,7 +12,7 @@ extern void FUN_0032ff70(void *a, int b, signed char c, int d, int e, int f);
 extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_001a4b00(void);
+extern void pool_resetSlots9eb900(void);
 extern void FUN_0032c7d0(void);
 extern void FUN_00331460(signed char p);
 
@@ -79,8 +79,8 @@ void FUN_003303d0(void)
             g_1dde818 += 1;
             FUN_0014e3f0(318, 0);
             FUN_00153870();
-            FUN_001a1c70();
-            FUN_001a4b00();
+            sys_resetGameGlobals();
+            pool_resetSlots9eb900();
             FUN_0032c7d0();
             FUN_0031f300();
             slots_resetGlobals();

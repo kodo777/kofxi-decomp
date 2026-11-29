@@ -26,7 +26,7 @@ extern unsigned char g_loadTbl4[];
 extern int g_loadTbl8[];
 extern int FUN_001a5130(char *, int, int);
 extern int FUN_001a5270(char *, int);
-extern int FUN_001a3f30(int, int, int);
+extern int file_loadDataFile(int, int, int);
 extern int FUN_001a54f0(char *, int, int);
 extern int FUN_001a5710(char *, int);
 extern void FUN_00342800(int, int);
@@ -93,7 +93,7 @@ void FUN_00176db0(char *p)
                 FUN_0018d6f0(g_3dd858, var, 3);
             }
             var = FUN_001a5270(g_9bad78, (int)p);
-            FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? FUN_001a3f30(s2, var, (int)p) : (int)FUN_001a3db0((void *)s2, var));
+            FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)FUN_001a3db0((void *)s2, var));
             FUN_001a5710(g_9bad78, var);
             FUN_0032c890(0, var);
             g_9baf68 = (char *)FUN_0032c8b0(0, 0);

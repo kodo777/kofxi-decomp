@@ -11,5 +11,5 @@ void scene_GameOverExit(int p)
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
     setSceneId(5);
-    scene_change(FUN_001a06c0, p);
+    scene_change(scene_GameOverExitLoop, p);
 }

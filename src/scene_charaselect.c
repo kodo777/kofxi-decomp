@@ -7,7 +7,7 @@ extern int           g_415958;
 extern short         g_415960;
 extern char s_3dc4e0[];
 
-extern void FUN_001a4b00(void);
+extern void pool_resetSlots9eb900(void);
 extern void FUN_0032c7d0(void);
 extern void side_setReady(void);
 extern void gfx_setFadeColors(int, int, int);
@@ -15,7 +15,7 @@ extern void menu_resetSelectTimers(void);
 
 void scene_CharaSelect(int p)
 {
-    FUN_001a4b00();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
     side_flushPending();
     side_setReady();

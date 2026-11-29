@@ -21,6 +21,6 @@ void FUN_00343330(void)
     gfx_swapQueue();
     FUN_003036c0();
     FUN_003036e0();
-    FUN_001a4b00();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
 }

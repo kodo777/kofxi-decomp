@@ -31,7 +31,7 @@ Hdr *result_cmdCreateObjTask(Hdr *h, Src *s)
     Task  *t = task_create(FUN_00176760, s_3de6d8, h->id, 216, 0);
     TData *d;
     int   *p;
-    FUN_0019f590(t->work, 0, 216);
+    mem_setBytes(t->work, 0, 216);
     g_tasks[h->id] = t;
     d = t->work;
     d->self = (int *)t;

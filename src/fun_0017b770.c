@@ -10,7 +10,7 @@ void scene_TitleMenuLoop(int arg)
     }
     if (g_9bb690 > 3600) {
         scene_change(scene_TitleMenuExit, arg);
-        FUN_001a0cf0();
+        side_hideEntryPrompts();
     }
     g_9bb690 = g_9bb690 + 1;
 }

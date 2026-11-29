@@ -2,8 +2,9 @@
 
 extern void FUN_001a0be0(int slot);
 
-/* FUN_001a0ad0 0x1A0AD0, 176 bytes */
-void FUN_001a0ad0(void)
+/* side_setGameOverStates 0x1A0AD0, 176 bytes */
+/* desc: for each previous player clears its prompt flags and sets the entry state used when going to the GameOver scene */
+void side_setGameOverStates(void)
 {
     int i;
 

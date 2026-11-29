@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019f590 0x19F590, 16 bytes */
-void *FUN_0019f590(void *p, unsigned char v, int n)
+/* mem_setBytes 0x19F590, 16 bytes */
+/* desc: byte-count memset wrapper, the byte counterpart of mem_setWords */
+void *mem_setBytes(void *p, unsigned char v, int n)
 {
     return FUN_001272d8(p, v, n);
 }

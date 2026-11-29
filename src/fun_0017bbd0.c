@@ -14,6 +14,6 @@ void scene_AttractTitleLoop(int a)
     }
     if ((signed char)g_9ba220 != 0) {
         scene_change(scene_AttractTitleExit, a);
-        FUN_001a0cf0();
+        side_hideEntryPrompts();
     }
 }

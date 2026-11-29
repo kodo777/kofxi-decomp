@@ -9,7 +9,7 @@ void result_createTask(int arg, long id)
 {
     Task *t = task_create(result_loadTask, s_3dd6d8, 0, 0xD8, 0);
     TaskData *d;
-    FUN_0019f590(t->work, 0, 0xD8);
+    mem_setBytes(t->work, 0, 0xD8);
     *(Task **)g_9ba240 = t;
     d = t->work;
     d->self = t;

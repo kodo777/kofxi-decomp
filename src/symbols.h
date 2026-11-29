@@ -109,10 +109,10 @@ extern unsigned char  g_9bdb08;      /* 0x9BDB08, per-slot pending bits */
 extern unsigned char  g_1d11500;     /* 0x1D11500 */
 extern unsigned char  g_9bdac0[];     /* 0x9BDAC0, per-slot bytes */
 extern unsigned char  g_9bda90[];     /* 0x9BDA90, per-slot bytes */
-void FUN_001a0400(int slot);          /* 0x1A0400 */
-void FUN_001a0cf0(void);              /* 0x1A0CF0 */
+void side_clearSlot(int slot);          /* 0x1A0400 */
+void side_hideEntryPrompts(void);              /* 0x1A0CF0 */
 void scene_NameEntryExit(int p);             /* 0x17C040 */
-void FUN_0019ffc0(int slot);         /* 0x19FFC0 */
+void side_resetRecord(int slot);         /* 0x19FFC0 */
 
 extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */
 extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
@@ -214,7 +214,7 @@ extern int           *g_9eb8f0;       /* 0x9EB8F0 */
 extern char           g_9ed840[];     /* 0x9ED840 */
 void *FUN_001272d8(void *p, int v, int n);  /* 0x1272D8 */
 int  *pool_allocSlot9eb900(void);             /* 0x1A49D0 */
-void  FUN_001a5870(int a, void *b);   /* 0x1A5870 */
+void  pool_clearSlotTables(int a, void *b);   /* 0x1A5870 */
 extern int            g_1dedd90;      /* 0x1DEDD90 */
 extern unsigned char  g_1de4308;      /* 0x1DE4308 */
 extern int g_1de4350;      /* 0x1DE4350 */
@@ -319,7 +319,7 @@ extern int g_1d34728;
 extern int g_1d34720;
 extern void FUN_0030ab40(int *p, int v);
 extern char s_3dd148[];
-void FUN_001a4b00(void);
+void pool_resetSlots9eb900(void);
 void FUN_0032c7d0(void);
 int FUN_00152b10(void);
 void FUN_001297c8();
@@ -912,10 +912,10 @@ extern char s_3de8c8[], s_3de8d0[], s_3de8d8[];
 extern int g_9bda10;         /* 0x9BDA10 */
 /* scene input handler (0x154AB0) */
 extern int  FUN_001745f0(int);        /* 0x1745F0 */
-extern void FUN_001a0870(unsigned char);  /* 0x1A0870 */
-extern void FUN_001a08b0(unsigned char);  /* 0x1A08B0 */
+extern void side_incContinueCount(unsigned char);  /* 0x1A0870 */
+extern void side_setOtherEntryPrompt(unsigned char);  /* 0x1A08B0 */
 extern void FUN_001a0900(void);       /* 0x1A0900 */
-extern void FUN_001a0790(void);       /* 0x1A0790 */
+extern void side_saveEntryStates(void);       /* 0x1A0790 */
 extern void FUN_003054d0();           /* 0x3054D0 */
 extern void menu_resetSelectTimers(void);       /* 0x130800 */
 

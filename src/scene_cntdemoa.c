@@ -23,7 +23,7 @@ void scene_Continue(int p)
     slots_releaseAll();
     file_resetLoadStatus();
     setSceneId(0x304);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     side_setReady();
     g_9b4868 = 0;
     g_9b4850 = 0;
@@ -58,7 +58,7 @@ void scene_CntDemoB(int p)
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
     setSceneId(0x305);
-    scene_setNext(FUN_0019d740);
+    scene_setNext(scene_dispatchNext);
     g_9b4830 = 0;
     v = g_9bdb00;
     side_setReady();

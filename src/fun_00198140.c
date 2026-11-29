@@ -22,7 +22,7 @@ void file_createLoadFileTask(int a0, int *out, int a2)
     d = t->work;
     d->a = 0;
     d->e = 0;
-    FUN_0019f590(d->name, 0, 32);
+    mem_setBytes(d->name, 0, 32);
     FUN_00129f70(d->name, a0);
     d->b = a2;
     if (out != 0) {
@@ -45,7 +45,7 @@ void file_createLoadFileToBufferTask(int a0, int *out, int a2)
     d = t->work;
     d->a = 0;
     d->e = 1;
-    FUN_0019f590(d->name, 0, 32);
+    mem_setBytes(d->name, 0, 32);
     FUN_00129f70(d->name, a0);
     d->b = a2;
     if (out != 0) {

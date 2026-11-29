@@ -10,7 +10,7 @@ extern void gfx_setFadeColors(int, int, int);
 void scene_GamePlay(int p)
 {
     setSceneId(0x303);
-    scene_setNext(FUN_0019d430);
+    scene_setNext(scene_dispatchAfterBattle);
     g_9bda38 = 0;
     g_1d4d910 = 0;
     g_9bda48 = 0;

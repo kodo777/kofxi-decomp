@@ -1,10 +1,11 @@
 #include "symbols.h"
 extern void FUN_00154800(void);
 
-/* FUN_001a06c0 0x1A06C0, 64 bytes */
-void FUN_001a06c0(int a)
+/* scene_GameOverExitLoop 0x1A06C0, 64 bytes */
+/* desc: state installed by scene_GameOverExit that does cleanup calls and hands over to the next-scene dispatcher */
+void scene_GameOverExitLoop(int a)
 {
     FUN_0019f730();
     FUN_00154800();
-    scene_change(FUN_0019d740, a);
+    scene_change(scene_dispatchNext, a);
 }

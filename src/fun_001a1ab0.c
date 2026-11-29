@@ -34,7 +34,7 @@ int FUN_001a1ab0(void)
             g_9e9768 |= 3;
         }
         if (g_9e9778 != 0) {
-            FUN_001a1bf0();
+            sys_softReset();
         }
         return 0;
     }

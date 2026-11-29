@@ -2,7 +2,7 @@
 extern void task_initPool(void);
 extern void side_resetByMode(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void FUN_001a4b00(void);
+extern void pool_resetSlots9eb900(void);
 extern void FUN_0032c7d0(void);
 
 void scene_TitleMenu(int p)
@@ -10,7 +10,7 @@ void scene_TitleMenu(int p)
     task_initPool();
     fx_initAll8();
     FUN_0032d220();
-    FUN_001a4b00();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
     gfx_setFadeColors(0, 0, 0);
     g_gameMode = GM_ARCADE;

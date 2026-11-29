@@ -4,10 +4,10 @@
 /* FUN_0033a510 0x33A510, 224 bytes */
 void FUN_0033a510(void)
 {
-    FUN_001a4b00();
+    pool_resetSlots9eb900();
     FUN_0032c7d0();
-    FUN_001a0910();
-    FUN_001a0430();
+    side_deactivateAll();
+    side_resetAll();
     g_9bdab9 = 1;
     g_9bdab8[0] = 1;
     g_sides[1].b0a = 1;

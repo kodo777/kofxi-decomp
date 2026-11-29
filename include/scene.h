@@ -50,7 +50,7 @@ typedef struct Side {
     unsigned char b07;         /* 0x007 most-used base after 0x000 (likely u8) */
     unsigned char b08;         /* 0x008 */
     unsigned char b09;         /* 0x009 lbu (likely) */
-    unsigned char b0a;         /* 0x00A cleared by FUN_001a0400 / FUN_001a0910 (confirmed) */
+    unsigned char b0a;         /* 0x00A cleared by side_clearSlot / side_deactivateAll (confirmed) */
     unsigned char pad0b;
     unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in FUN_00187a20, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
     unsigned char pad10[0x12 - 0x10];
