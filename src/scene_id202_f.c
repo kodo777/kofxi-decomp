@@ -30,7 +30,7 @@ void scene_MainMenu_F(void)
     setSceneId(0x202);
     g_gameMode = GM_CHALLENGE;
     if (g_9e9718) {
-        scene_setCurrent((int)FUN_00358030);
+        scene_setCurrent((int)scene_NewChallenger);
     } else {
         scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_ChallengeSelectEnter);
     }

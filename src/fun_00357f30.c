@@ -3,8 +3,9 @@
 extern unsigned char g_3d9960[];
 void FUN_00357ec0(unsigned short a);
 
-/* FUN_00357f30 0x357F30, 96 bytes */
-void FUN_00357f30(unsigned char a)
+/* unlock_queueForChara 0x357F30, 96 bytes */
+/* desc: Queues the unlocks that the 12-entry table lists for the given character id. */
+void unlock_queueForChara(unsigned char a)
 {
     unsigned int i;
     unsigned char *p = g_3d9960;

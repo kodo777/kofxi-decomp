@@ -4,8 +4,9 @@
 
 extern int FUN_0018a040(int);
 
-/* FUN_00355c40 0x355C40, 272 bytes */
-int FUN_00355c40(void)
+/* challenge_judgeSideFlag04x5 0x355C40, 272 bytes */
+/* desc: Challenge step handler that clears after the player's side flag 0x4 has been seen 5 times. */
+int challenge_judgeSideFlag04x5(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

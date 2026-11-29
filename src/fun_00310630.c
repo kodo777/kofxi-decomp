@@ -15,7 +15,7 @@ void scene_GamePlayRecordMembers(int arg0)
         p = (unsigned char *)g_sides + arg0 * 0x248;
         q = p + 5;
         do {
-            FUN_00357f30(p[0x14d]);
+            unlock_queueForChara(p[0x14d]);
             i++;
             p += 0x20;
         } while (i < *q);

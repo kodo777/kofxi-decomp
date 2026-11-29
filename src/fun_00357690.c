@@ -1,6 +1,8 @@
 #include "symbols.h"
 #include "challenge.h"
-int FUN_00357690(void) {
+/* desc: Challenge step handler with h3a = 2 and player per-side value 0 that clears on time over, with the opponent's gauges kept
+ * full. */
+int challenge_judgeSurvive2Hp0(void) {
     int i;
     switch (g_challenge.step) {
     case 0:

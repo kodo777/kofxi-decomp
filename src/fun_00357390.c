@@ -3,8 +3,9 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_00357390 0x357390, 144 bytes */
-int FUN_00357390(void)
+/* challenge_judgeWinNoTimeLimit 0x357390, 144 bytes */
+/* desc: Challenge step handler that sets no time limit and requires a plain win. */
+int challenge_judgeWinNoTimeLimit(void)
 {
     unsigned char c = g_challenge.step;
     switch (c) {

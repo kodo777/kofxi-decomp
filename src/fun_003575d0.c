@@ -3,8 +3,9 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_003575d0 0x3575D0, 192 bytes */
-int FUN_003575d0(void)
+/* challenge_judgeWinUnlock0200 0x3575D0, 192 bytes */
+/* desc: Challenge step handler that requires a win and grants unlock mask 0x200. */
+int challenge_judgeWinUnlock0200(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

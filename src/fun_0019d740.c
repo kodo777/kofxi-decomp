@@ -67,7 +67,7 @@ void scene_dispatchNext(int p)
         switch (FUN_00174c40()) {
         case 0:
             if (g_9e9718) {
-                scene_change(FUN_00358030, p);
+                scene_change(scene_NewChallenger, p);
                 return;
             }
             scene_setCurrentAndNext((int)FUN_002ff690, scene_TitleMenu);
@@ -382,7 +382,7 @@ void scene_dispatchNext(int p)
             if (g_9bda88 & 3) {
                 if (g_gameMode == 6) {
                     g_9bec44++;
-                    FUN_00357f90();
+                    unlock_queueByGameCount();
                 }
                 scene_change(scene_NameEntry, p);
                 side_deactivateAll();

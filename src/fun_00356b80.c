@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00356b80 0x356B80, 160 bytes */
-int FUN_00356b80(void)
+/* challenge_judgeSurvive15Hp0 0x356B80, 160 bytes */
+/* desc: Challenge step handler with h3a = 15 and player per-side value 0 that clears on time over and fails on KO. */
+int challenge_judgeSurvive15Hp0(void)
 {
     switch (g_challenge.step) {
     case 0:

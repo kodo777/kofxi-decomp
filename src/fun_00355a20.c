@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00355a20 0x355A20, 288 bytes */
-int FUN_00355a20(void)
+/* challenge_judgeEvent10000x10 0x355A20, 288 bytes */
+/* desc: Challenge step handler that clears after event bit 0x10000 of w0c has fired 10 times, granting unlock mask 0x800. */
+int challenge_judgeEvent10000x10(void)
 {
     unsigned int f;
     unsigned char s = g_challenge.step;

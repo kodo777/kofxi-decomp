@@ -6,8 +6,9 @@ void scene_TitleMenu(int p);
 void scene_ChallengeSelectEnter(int p);
 void FUN_002ff690(int p);
 
-/* FUN_003582d0 0x3582D0, 128 bytes */
-void FUN_003582d0(int p)
+/* scene_NewChallengerAllUnlockedWait 0x3582D0, 128 bytes */
+/* desc: Waits for the all-unlocked notice to finish, then leaves for challenge select or the title menu. */
+void scene_NewChallengerAllUnlockedWait(int p)
 {
     if (*(signed char *)&g_9ba220 != 0) {
         pool_freeBlockCoalesce(g_1d11db8);

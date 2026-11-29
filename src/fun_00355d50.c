@@ -4,8 +4,9 @@
 
 extern int FUN_0018a040(int);
 
-/* FUN_00355d50 0x355D50, 384 bytes */
-int FUN_00355d50(void)
+/* challenge_judgeEvent02x5 0x355D50, 384 bytes */
+/* desc: Challenge step handler that clears after event bit 0x2 of w0c has fired 5 times with the player's gauges kept full. */
+int challenge_judgeEvent02x5(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

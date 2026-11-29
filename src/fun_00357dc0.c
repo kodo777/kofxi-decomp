@@ -3,10 +3,11 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_00357dc0 0x357DC0, 256 bytes */
+/* challenge_judgeWinUnlock0400 0x357DC0, 256 bytes */
 #pragma push
 #pragma opt_propagation off
-int FUN_00357dc0(void)
+/* desc: Challenge step handler with player per-side value 56 that requires a win and grants unlock mask 0x400. */
+int challenge_judgeWinUnlock0400(void)
 {
   switch (g_challenge.step)
   {

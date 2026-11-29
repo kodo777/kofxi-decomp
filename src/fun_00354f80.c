@@ -2,8 +2,9 @@
 #include "challenge.h"
 
 
-/* FUN_00354f80 0x354F80, 304 bytes */
-int FUN_00354f80(void)
+/* challenge_judgeEvent08x10 0x354F80, 304 bytes */
+/* desc: Challenge step handler that clears after event bit 0x8 of w0c has fired 10 times and fails on KO or time over. */
+int challenge_judgeEvent08x10(void)
 {
     int s = g_challenge.step;
     switch (s) {

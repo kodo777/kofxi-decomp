@@ -2,8 +2,9 @@
 #include "challenge.h"
 
 
-/* FUN_00356c20 0x356C20, 496 bytes */
-int FUN_00356c20(void)
+/* challenge_judgeSideFlag08Then10 0x356C20, 496 bytes */
+/* desc: Challenge step handler that requires the player's side flag 0x8 followed by side flag 0x10. */
+int challenge_judgeSideFlag08Then10(void)
 {
     unsigned char s = g_challenge.step;
     switch (s) {

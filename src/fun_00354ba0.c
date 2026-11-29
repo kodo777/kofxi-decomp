@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00354ba0 0x354BA0 */
-int FUN_00354ba0(void)
+/* challenge_judgeWinMaskF8 0x354BA0 */
+/* desc: Challenge step handler that sets b30 and b44 = 0xF8, then returns the plain win/lose verdict (0 running, 1 clear, 2 fail). */
+int challenge_judgeWinMaskF8(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

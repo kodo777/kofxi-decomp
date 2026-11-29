@@ -27,7 +27,7 @@ typedef struct Challenge {
     unsigned char pad31;
     unsigned short h32;         /* 0xF02 */
     unsigned char b34, b35, b36, b37, b38, b39; /* 0xF04..0xF09 copied to g_sides[0/1].b28.. by challenge_resetForRestart */
-    short         h3a;          /* 0xF0A = 2/8/30, = -1 by FUN_00357390 (li -1: signed short, confirmed) */
+    short         h3a;          /* 0xF0A = 2/8/30, = -1 by challenge_judgeWinNoTimeLimit (li -1: signed short, confirmed) */
     unsigned short perSide[2];  /* 0xF0C indexed by g_9e9720 (side), cleared/set by the lesson steps (confirmed u16 array) */
     unsigned short h40, h42;    /* 0xF10, 0xF12 = 112 with perSide[] by FUN_00352240 */
     unsigned char b44, b45, b46;/* 0xF14..0xF16 */

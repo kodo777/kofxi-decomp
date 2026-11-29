@@ -5,8 +5,9 @@ extern short g_9bda62;
 extern short g_9bda64;
 extern int FUN_003114d0(void);
 
-/* FUN_00355b40 0x355B40, 256 bytes */
-int FUN_00355b40(void)
+/* challenge_judgeWinByTimeOver 0x355B40, 256 bytes */
+/* desc: Challenge step handler that clears only when the player is the winner at time over and fails on KO. */
+int challenge_judgeWinByTimeOver(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

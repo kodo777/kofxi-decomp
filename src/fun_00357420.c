@@ -3,8 +3,10 @@
 
 extern unsigned char *FUN_0018a040(int idx);
 
-/* FUN_00357420 0x357420, 432 bytes */
-int FUN_00357420(void)
+/* challenge_judgeComboKoHp59 0x357420, 432 bytes */
+/* desc: Challenge step handler that holds the opponent's health at 0x59 outside combos and clears when the opponent is knocked
+ * out. */
+int challenge_judgeComboKoHp59(void)
 {
     switch (g_challenge.step) {
     case 0:

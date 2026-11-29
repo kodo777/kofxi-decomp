@@ -3,8 +3,9 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_00356800 0x356800, 192 bytes */
-int FUN_00356800(void)
+/* challenge_judgeWinHp0 0x356800, 192 bytes */
+/* desc: Challenge step handler that sets the player's per-side value (apparently health) to 0 and requires a win. */
+int challenge_judgeWinHp0(void)
 {
     switch (g_challenge.step) {
     case 0:

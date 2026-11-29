@@ -3,8 +3,9 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_00356a50 0x356A50, 304 bytes */
-int FUN_00356a50(void)
+/* challenge_judgeTenWinsTimed 0x356A50, 304 bytes */
+/* desc: Challenge step handler that requires 10 wins before a 420-second countdown runs out. */
+int challenge_judgeTenWinsTimed(void)
 {
     switch ((*(unsigned char *)&g_challenge.step)) {
     case 0:

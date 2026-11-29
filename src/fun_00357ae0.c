@@ -2,8 +2,10 @@
 #include "challenge.h"
 #include "scene.h"
 
-/* FUN_00357ae0 0x357AE0, 736 bytes */
-int FUN_00357ae0(void)
+/* challenge_judgeExtendComboBothMarks 0x357AE0, 736 bytes */
+/* desc: Challenge step handler that, after both w10 marks 0x10000000 and 0x20000000 with 2 or more hits, requires the combo to
+ * rise further. */
+int challenge_judgeExtendComboBothMarks(void)
 {
     unsigned char t;
     unsigned char s = g_challenge.step;

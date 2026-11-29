@@ -4,8 +4,9 @@
 extern char *FUN_0018a040(int idx);
 extern void array_setS16(short *arr, int idx, short val);
 
-/* FUN_003565f0 0x3565F0, 528 bytes */
-int FUN_003565f0(void)
+/* challenge_judgeCombo15 0x3565F0, 528 bytes */
+/* desc: Challenge step handler that requires a combo count of at least 15 hits. */
+int challenge_judgeCombo15(void)
 {
     char *p;
 

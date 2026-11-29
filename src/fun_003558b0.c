@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_003558b0 0x3558B0, 368 bytes */
-int FUN_003558b0(void)
+/* challenge_judgeSideFlag10 0x3558B0, 368 bytes */
+/* desc: Challenge step handler whose objective is the player's side flag 0x10 occurring once. */
+int challenge_judgeSideFlag10(void)
 {
     unsigned char s = g_challenge.step;
     switch (s) {

@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_003552c0 0x3552C0, 304 bytes */
-int FUN_003552c0(void)
+/* challenge_judgeSurvive30Unlock0100 0x3552C0, 304 bytes */
+/* desc: Challenge step handler with h3a = 30 that clears on time over, fails on KO and grants unlock mask 0x100. */
+int challenge_judgeSurvive30Unlock0100(void)
 {
     unsigned char st = g_challenge.step;
 

@@ -2,8 +2,9 @@
 
 void FUN_00357ec0(unsigned short a);
 
-/* FUN_00357f90 0x357F90, 160 bytes */
-void FUN_00357f90(void)
+/* unlock_queueByGameCount 0x357F90, 160 bytes */
+/* desc: Queues unlocks as the game-mode-6 completion counter reaches 5, 10, 15, 20 and 25. */
+void unlock_queueByGameCount(void)
 {
     if (g_9bec44 >= 5) FUN_00357ec0(4);
     if (g_9bec44 >= 10) FUN_00357ec0(1);

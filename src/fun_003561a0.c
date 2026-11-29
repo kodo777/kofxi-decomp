@@ -5,8 +5,10 @@
 extern int FUN_003114d0(void);
 extern unsigned char g_3d986b;
 
-/* FUN_003561a0 0x3561a0, 704 bytes */
-int FUN_003561a0(void)
+/* challenge_judgeExtendComboEitherMark 0x3561a0, 704 bytes */
+/* desc: Challenge step handler that, after either of the w10 marks 0x10000000 or 0x20000000, requires the combo count to rise
+ * further. */
+int challenge_judgeExtendComboEitherMark(void)
 {
     int i;
     unsigned char b;

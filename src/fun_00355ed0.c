@@ -6,8 +6,10 @@ extern short g_9bda62;
 extern short g_9bda64;
 extern int FUN_0018a040(int);
 
-/* FUN_00355ed0 0x355ED0, 304 bytes */
-int FUN_00355ed0(void)
+/* challenge_judgeFoeSideFlag100 0x355ED0, 304 bytes */
+/* desc: Challenge step handler with no time limit that waits for the opponent's side flag 0x100 and then for the opponent actor's
+ * flag 1. */
+int challenge_judgeFoeSideFlag100(void)
 {
     int i;
     int r;

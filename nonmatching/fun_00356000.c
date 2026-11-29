@@ -56,4 +56,4 @@ int FUN_00356000(void)
 }
 #pragma pop
 
-/* FUN_003561a0 0x3561A0, 704 bytes */
+/* challenge_judgeExtendComboEitherMark 0x3561A0, 704 bytes */

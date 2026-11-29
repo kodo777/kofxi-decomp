@@ -2,8 +2,9 @@
 extern int g_1d11db8;
 extern void FUN_00358350();
 
-/* FUN_00358030 0x358030, 272 bytes */
-void FUN_00358030(int a)
+/* scene_NewChallenger 0x358030, 272 bytes */
+/* desc: Takes the next pending unlock, loads its PLUS\NEW%02X.DAT image and creates the NEW_CHALLENGER task. */
+void scene_NewChallenger(int a)
 {
     char buf[64];
     unsigned short i;
@@ -24,10 +25,11 @@ void FUN_00358030(int a)
     FUN_001a3db0(buf, g_1d11db8);
     *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
-    scene_change((SceneFn)FUN_003581e0, a);
+    scene_change((SceneFn)scene_NewChallengerWait, a);
 }
-/* FUN_00358140 0x358140, 160 bytes */
-void FUN_00358140(int a)
+/* scene_NewChallengerAllUnlocked 0x358140, 160 bytes */
+/* desc: Shows the extra NEW10.DAT notice through the NEW_CHALLENGER task once everything is unlocked. */
+void scene_NewChallengerAllUnlocked(int a)
 {
     char buf[64];
     task_initPool();
@@ -36,5 +38,5 @@ void FUN_00358140(int a)
     FUN_001a3db0(buf, g_1d11db8);
     *(int *)task_create(FUN_00358350, "NEW_CHALLENGER", 2, 4, 0)->work = 0;
     g_9ba220 = 0;
-    scene_change((SceneFn)FUN_003582d0, a);
+    scene_change((SceneFn)scene_NewChallengerAllUnlockedWait, a);
 }

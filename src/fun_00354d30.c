@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_00354d30 0x354D30, 240 bytes */
-int FUN_00354d30(void)
+/* challenge_judgeEvent01x5 0x354D30, 240 bytes */
+/* desc: Challenge step handler that clears after event bit 0x1 of w0c has fired 5 times and fails on KO or time over. */
+int challenge_judgeEvent01x5(void)
 {
     unsigned char s = g_challenge.step;
     switch (s) {

@@ -11,8 +11,9 @@ typedef struct Obj49C {
 extern Obj49C *FUN_0018a040(int a, int b, int c, int d);
 extern void array_setS16(short *arr, int idx, short val);
 
-/* FUN_00356e10 0x356E10, 176 bytes */
-Obj49C *FUN_00356e10(void)
+/* challenge_judgeWinActorFlag80 0x356E10, 176 bytes */
+/* desc: Challenge step handler that sets challenge flags and the player actor's f49c bit 0x80, then runs the plain win check. */
+Obj49C *challenge_judgeWinActorFlag80(void)
 {
     Obj49C *p;
     int t;

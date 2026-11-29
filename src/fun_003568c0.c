@@ -4,8 +4,9 @@
 
 extern int FUN_003114d0(int);
 
-/* FUN_003568c0 0x3568C0 */
-int FUN_003568c0(void)
+/* challenge_judgeWinFoeRegen 0x3568C0 */
+/* desc: Challenge step handler where the opponent's health slowly refills up to 37 and a win grants unlock mask 0x1000. */
+int challenge_judgeWinFoeRegen(void)
 {
     short *p;
 

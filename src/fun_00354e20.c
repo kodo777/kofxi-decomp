@@ -3,8 +3,9 @@
 
 extern int FUN_003114d0(void);
 
-/* FUN_00354e20 0x354E20, 176 bytes */
-int FUN_00354e20(void)
+/* challenge_judgeWinUnlock0020 0x354E20, 176 bytes */
+/* desc: Challenge step handler that keeps the player's gauges full and, on a win, sets clear-reward unlock mask 0x20. */
+int challenge_judgeWinUnlock0020(void)
 {
     unsigned char i = g_9e9720;
     *(int *)((char *)&g_sides[0].i3c + i * 0x248) = 0xE0;

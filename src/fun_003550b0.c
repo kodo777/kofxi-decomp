@@ -2,7 +2,8 @@
 #include "challenge.h"
 
 
-int FUN_003550b0(void) {
+/* desc: Challenge step handler that clears after event bit 0x4 of w0c has fired 10 times and fails on KO or time over. */
+int challenge_judgeEvent04x10(void) {
     unsigned char s = g_challenge.step;
     switch (s) {
     case 0:
