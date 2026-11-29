@@ -5,7 +5,6 @@ extern int g_3d40a0;
 extern int g_3d4310;
 extern int g_1ddff04;
 extern int g_1de1158;
-extern void func_00346F30(void);
 extern char g_405200[];
 extern void *FUN_00127120(void *d, const void *s, int n);
 

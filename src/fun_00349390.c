@@ -18,7 +18,6 @@ extern void FUN_0020e440(int, int, char *, char *);
 extern void FUN_0020e4e0(int, int, int, char *, char *);
 extern void FUN_0020dda0(int, int, char *);
 extern char s_3d6a50[];
-void func_003493B0(void);
 
 void FUN_00349390(void)
 {

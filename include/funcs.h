@@ -2115,5 +2115,14 @@ void FUN_003581e0(int);                                                         
 void FUN_003582d0(int);                                                                    /* 0x3582D0 */
 void FUN_0081c2c0(void);                                                                   /* 0x81C2C0 */
 void FUN_00886cc0(void);                                                                   /* 0x886CC0 */
+void func_00312370(void);
 void func_00343480(void);
+void func_00343540(void);
+void func_003435A0(void);
+void func_00346F30(void);
+void func_003472F0(void);
+void func_003493B0(void);
+void func_0034E060(int);
+void func_003505E0(void);
+float sqrtf(float);
 #endif

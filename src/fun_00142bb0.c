@@ -1,7 +1,5 @@
 #include "symbols.h"
 
-extern float sqrtf(float);
-
 static inline float FUN_00142bb0_inline()
 {
   return 0.0f;
