@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00144670 0x144670, 112 bytes */
-int FUN_00144670(unsigned short *a, char *b)
+/* bullet_cmdSetEdgeBranchFront 0x144670, 112 bytes */
+/* desc: Script command that arms a conditional branch taken when the object passes the front edge margin. */
+int bullet_cmdSetEdgeBranchFront(unsigned short *a, char *b)
 {
     unsigned int v;
     *(unsigned short *)(b + 1102) = a[0];

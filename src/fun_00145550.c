@@ -4,8 +4,9 @@ extern unsigned short *FUN_00142270(char *p);
 extern int FUN_00143850(char *p, unsigned short v);
 extern unsigned short math_compareOp(int a, int b, int c);
 
-/* FUN_00145550 0x145550, 144 bytes */
-int FUN_00145550(unsigned short *a, char *b)
+/* bullet_cmdJumpIfOwnerVar 0x145550, 144 bytes */
+/* desc: Script command that jumps when one of the owner's script variables passes a comparison. */
+int bullet_cmdJumpIfOwnerVar(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     unsigned short n = a[1];

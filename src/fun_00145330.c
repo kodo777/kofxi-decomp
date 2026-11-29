@@ -8,7 +8,8 @@ typedef struct {
     unsigned short arr[1];
 } S;
 
-int FUN_00145330(unsigned short *a, S *b)
+/* desc: Script command that jumps when a script variable passes a comparison. */
+int bullet_cmdJumpIfVar(unsigned short *a, S *b)
 {
     int v = a[0];
     if ((unsigned short)math_compareOp(b->arr[a[1]], a[2], a[3])) {

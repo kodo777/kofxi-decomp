@@ -2,8 +2,10 @@
 
 extern char *FUN_00142270(char *p);
 
-/* FUN_001450c0 0x1450C0, 112 bytes */
-int FUN_001450c0(unsigned short *a, char *b)
+/* bullet_cmdSetOwnerByteF7 0x1450C0, 112 bytes */
+/* desc: Script command that sets byte +0xF7 (an anim script selector) and flag 0x40 on the owner for some object types, otherwise
+ * on itself. */
+int bullet_cmdSetOwnerByteF7(unsigned short *a, char *b)
 {
     char *p;
     if (*(unsigned *)(b + 220) & 0x1E03C00) {

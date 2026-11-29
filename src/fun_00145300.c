@@ -2,8 +2,9 @@
 
 typedef struct { char pad[0x406]; unsigned short v[1]; } T145300;
 
-/* FUN_00145300 0x145300, 48 bytes */
-int FUN_00145300(unsigned short *a, T145300 *b)
+/* bullet_cmdSubVar 0x145300, 48 bytes */
+/* desc: Script command that subtracts from a script variable. */
+int bullet_cmdSubVar(unsigned short *a, T145300 *b)
 {
     b->v[a[0]] -= a[1];
     return 2;

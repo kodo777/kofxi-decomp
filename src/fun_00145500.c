@@ -2,8 +2,9 @@
 
 extern int FUN_00142270(int obj);
 
-/* FUN_00145500 0x145500, 80 bytes */
-int FUN_00145500(unsigned short *p, int obj)
+/* bullet_cmdSubOwnerVar 0x145500, 80 bytes */
+/* desc: Script command that subtracts from one of the owner's script variables. */
+int bullet_cmdSubOwnerVar(unsigned short *p, int obj)
 {
     unsigned short a = p[0];
     unsigned short b = p[1];

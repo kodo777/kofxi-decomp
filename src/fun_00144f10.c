@@ -2,8 +2,9 @@
 
 extern float rand_unitFloat(void);
 
-/* FUN_00144f10 0x144F10, 304 bytes */
-int FUN_00144f10(unsigned short *p, char *o)
+/* bullet_cmdJumpRandom 0x144F10, 304 bytes */
+/* desc: Script command that picks one of four jump targets at random using byte weights out of 256. */
+int bullet_cmdJumpRandom(unsigned short *p, char *o)
 {
     unsigned short v[4];
     unsigned short w[4];

@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00144c30 0x144C30, 64 bytes */
-int FUN_00144c30(int a, char *b)
+/* bullet_cmdEndStep 0x144C30, 64 bytes */
+/* desc: Script command that ends this frame's script run, moving on to the following commands if a step advance was requested and
+ * otherwise clearing the first-frame flag. */
+int bullet_cmdEndStep(int a, char *b)
 {
     *(int *)(b + 0x3FC) = a;
     if (*(unsigned char *)(b + 0x438) & 4) {

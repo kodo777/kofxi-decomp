@@ -2,8 +2,9 @@
 
 extern char *side_getMemberExtraWork(int a, int b);
 
-/* FUN_00145040 0x145040, 128 bytes */
-int FUN_00145040(unsigned char *a, char *b)
+/* bullet_cmdSetMemberExtraJump 0x145040, 128 bytes */
+/* desc: Script command that, on a step's first frame, sets the pending jump target in a side member's extra work. */
+int bullet_cmdSetMemberExtraJump(unsigned char *a, char *b)
 {
     if (((unsigned char *)b)[0x438] & 2) {
         unsigned short s = *(unsigned short *)(a + 2);
@@ -13,7 +14,8 @@ int FUN_00145040(unsigned char *a, char *b)
     return 2;
 }
 
-int FUN_00145090(void *unused, char *b)
+/* desc: Script command that returns the delete-task result for object types matching an id mask, and otherwise continues. */
+int bullet_cmdDeleteIfExtraType(void *unused, char *b)
 {
     return (*(int *)(b + 0xdc) & 0x1e73c00) ? 32 : 0;
 }

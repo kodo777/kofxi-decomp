@@ -2,8 +2,9 @@
 
 extern int FUN_00142270(int obj);
 
-/* FUN_001454b0 0x1454B0, 80 bytes */
-int FUN_001454b0(unsigned short *p, int obj)
+/* bullet_cmdAddOwnerVar 0x1454B0, 80 bytes */
+/* desc: Script command that adds to one of the owner's script variables. */
+int bullet_cmdAddOwnerVar(unsigned short *p, int obj)
 {
     unsigned short a = p[0];
     unsigned short b = p[1];

@@ -4,8 +4,10 @@ extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 extern int math_compareOp(int a, int b, int op);
 extern void FUN_00143850(char *obj, unsigned short a);
 
-/* FUN_001449b0 0x1449B0, 512 bytes */
-int FUN_001449b0(unsigned short *p, char *obj)
+/* bullet_cmdJumpIfOffsetInRange 0x1449B0, 512 bytes */
+/* desc: Script command that jumps when both values at +0x430 and +0x432 pass their comparisons with the given limits, drawing the
+ * range in debug mode. */
+int bullet_cmdJumpIfOffsetInRange(unsigned short *p, char *obj)
 {
   unsigned short a;
   unsigned short b;

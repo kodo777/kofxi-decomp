@@ -15,8 +15,10 @@ typedef struct {
     unsigned char f438;
 } Obj1455e0;
 
-/* FUN_001455e0 0x1455E0, 640 bytes */
-int FUN_001455e0(Cmd1455e0 *c, Obj1455e0 *o)
+/* bullet_cmdSetScreenPos 0x1455E0, 640 bytes */
+/* desc: Script command that, on a step's first frame, places or offsets the object relative to the stage or camera margins,
+ * optionally by facing. */
+int bullet_cmdSetScreenPos(Cmd1455e0 *c, Obj1455e0 *o)
 {
     int a = c->a;
     unsigned short mode = c->mode;

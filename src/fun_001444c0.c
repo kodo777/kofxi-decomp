@@ -3,8 +3,9 @@
 extern int FUN_00143850(char *p, unsigned short v);
 extern int FUN_001601a0(char *p);
 
-/* FUN_001444c0 0x1444C0, 144 bytes */
-int FUN_001444c0(unsigned short *a, char *b)
+/* bullet_cmdJumpIfCount27B 0x1444C0, 144 bytes */
+/* desc: Script command that jumps when bit 0x80 is set at +0x276 and the count byte at +0x27B has reached the argument. */
+int bullet_cmdJumpIfCount27B(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     unsigned short n = a[1];

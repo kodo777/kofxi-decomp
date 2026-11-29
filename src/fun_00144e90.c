@@ -2,8 +2,9 @@
 
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00144e90 0x144E90, 64 bytes */
-int FUN_00144e90(unsigned short *a, char *b)
+/* bullet_cmdJumpIfVelYAtMost 0x144E90, 64 bytes */
+/* desc: Script command that jumps when the 16.16 Y velocity is not above the argument. */
+int bullet_cmdJumpIfVelYAtMost(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     if (!(*(int *)(b + 28) > (int)(a[1] << 16))) {

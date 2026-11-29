@@ -2,8 +2,9 @@
 
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00144910 0x144910, 64 bytes */
-int FUN_00144910(unsigned short *a, char *b)
+/* bullet_cmdJumpIfFrameCountAtLeast 0x144910, 64 bytes */
+/* desc: Script command that jumps when the frame counter at +0x400 has reached the argument. */
+int bullet_cmdJumpIfFrameCountAtLeast(unsigned short *a, char *b)
 {
     unsigned short t = a[0];
     if (*(unsigned short *)(b + 0x400) >= a[1]) {

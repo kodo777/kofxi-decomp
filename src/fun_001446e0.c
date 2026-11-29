@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001446e0 0x1446e0, 112 bytes */
-int FUN_001446e0(unsigned short *a, char *b)
+/* bullet_cmdSetActorEdgeBranchFront 0x1446e0, 112 bytes */
+/* desc: Script command that arms a conditional branch taken when the linked actor passes the front edge margin. */
+int bullet_cmdSetActorEdgeBranchFront(unsigned short *a, char *b)
 {
     unsigned int v;
     *(unsigned short *)(b + 1126) = a[0];
