@@ -15,7 +15,7 @@ extern char D_4035A0[];
 extern char D_403598[];
 extern void scene_MainMenu_B(void);
 
-typedef struct { unsigned short x, y; char s[40]; } MenuEnt;
+typedef struct { unsigned short x, y; char text[40]; } MenuEnt;
 extern MenuEnt D_403430[6];
 
 void FUN_003061f0(void)
@@ -104,7 +104,7 @@ void FUN_003061f0(void)
     p = D_403430;
     for (i = 0; i < 6; i++, q++, p++) {
         g_1dde8e0 = g_1dde8f0 != i;
-        FUN_003396f0(p->x, p->y, q->s, g_1dde8e0);
+        FUN_003396f0(p->x, p->y, q->text, g_1dde8e0);
         if (g_1dde8f0 == i) {
             FUN_003396f0(p->x - 18, p->y, D_403598, 0);
         }

@@ -9,7 +9,7 @@ extern void FUN_003059e0(void *);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char FUN_00354360[];
 extern char D_4035A8[];
-extern char scene_MainMenu_B[];
+extern void scene_MainMenu_B(void);
 #define G_SEL (*(volatile int *)&g_1dde8e8)
 
 /* FUN_003066e0 0x3066E0, 336 bytes */
