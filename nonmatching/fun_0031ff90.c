@@ -1,5 +1,22 @@
 /* NON-MATCHING best attempt: best 99.4%: unchanged, only ternary cases 6-9,12-15 differ (dsll32 into v1 vs target a0; lh a0 vs v1; addu operand order). Parked retry tried: no (short) cast on ternary (99.4%, same), short temp from ternary (same), short t via if/else (90.0%: dsll32+dsra32 in each branch, +32 bytes, but temp lands in a0), int t via if/else (93.0%, +96 bytes). Ternary is the right shape; untried: long temp, FUN_0031fb80 declared short/int return, scrollX = t + scrollX, permuter on ternary form. Needs --rodata 0x403D80 0x403E00. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0018a070 FUN_0018a070_shared_h
+#define FUN_0031fb40 FUN_0031fb40_shared_h
+#define FUN_0031fd50 FUN_0031fd50_shared_h
+#define FUN_0031fea0 FUN_0031fea0_shared_h
+#define FUN_0031ff10 FUN_0031ff10_shared_h
+#define cam_clampScrollX cam_clampScrollX_shared_h
+#define cam_clampScrollY cam_clampScrollY_shared_h
 #include "symbols.h"
+#undef FUN_0018a070
+#undef FUN_0031fb40
+#undef FUN_0031fd50
+#undef FUN_0031fea0
+#undef FUN_0031ff10
+#undef cam_clampScrollX
+#undef cam_clampScrollY
+extern int cam_clampScrollX();   /* called undeclared in this attempt */
+extern int cam_clampScrollY();   /* called undeclared in this attempt */
 #include "camera.h"
 #include "scene.h"
 

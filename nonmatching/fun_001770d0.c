@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 99.2%: (was 96.9%) fixed: inline helper 'static inline int busy_check(int a){int b = FUN_00178040(a) != 0; return b ^ 1;}' with 'if (!busy_check(arg)) {g_9ba7b8 = j; return;} FUN_0019f390(j);' gives the target sltu/xori/bnezl; declaring 'int i; int j; int s3; int arg; int cnt;' at the top (j moved out of the inner block) fixes s3/s4/s5. Remaining: f/e swapped (target s2=f s1=e, ours s1=f s2=e; swapping their declaration order reorders the address computation instead, 92.6%) and the lui a0/v1 swap in the prologue. Next: declare f/e at function top, or try the permuter */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00178040 FUN_00178040_shared_h
+#define FUN_0019f390 FUN_0019f390_shared_h
 #include "symbols.h"
+#undef FUN_00178040
+#undef FUN_0019f390
 
 extern unsigned short g_9ba7c0;
 extern unsigned short g_9ba7b8;

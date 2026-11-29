@@ -1,5 +1,14 @@
 /* NON-MATCHING best attempt: best 98.7%: 96.8->98.7 by loading 0x482 into an int temp before the FUN_00141ca0 call and dropping volatile on its dc arg (non-volatile *(int*)(p+0xdc)). Left: join block order target lhu a2 482 / lw a1 dc / jal / lhu a0 ea, ours a0 ea / a1 dc / jal / a2 482 (temp declaration order c,b,e vs e,b,c and volatile ea did not change it); t+4 base still folded to lhu 6; extra nop after b at 0x141f0c; clamp daddiu vs addiu s0,31. opt_propagation off: 86.8% (worse, extra saved regs) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00144c70 FUN_00144c70_shared_h
+#define FUN_00149df0 FUN_00149df0_shared_h
+#define FUN_0014a6e0 FUN_0014a6e0_shared_h
+#define FUN_00164a20 FUN_00164a20_shared_h
 #include "symbols.h"
+#undef FUN_00144c70
+#undef FUN_00149df0
+#undef FUN_0014a6e0
+#undef FUN_00164a20
 
 extern void FUN_0018b4f0(char *);
 extern int FUN_00149df0(char *);

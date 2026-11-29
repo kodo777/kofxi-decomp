@@ -1,5 +1,12 @@
 /* NON-MATCHING best attempt: best 98.8%: hoisting int k = d + e; and passing i + k (for (i = 0, k = d + e; ...) or k = d+e before the loop, same result) stops CW strength-reducing i+(d+e) into a counter (98.1->98.8). Left: d/e param registers swapped (target d=s0,e=s1; ours d=s1,e=s0) and target computes addu s8,s0,s1 after the loop guard (beqz; move s3,zero) while ours computes it before. k = d+e inside the loop body or i+(d+e)/k=i copy re-enables the reduction (98.1); i + d + e is 94% (no reduction of i+d but extra stack spill). Untried: e + d order, k declared at top/other scope, while/do-while with explicit n!=0 guard containing k = d+e */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_001785d0 FUN_001785d0_shared_h
+#define FUN_0019f550 FUN_0019f550_shared_h
+#define FUN_001a04b0 FUN_001a04b0_shared_h
 #include "symbols.h"
+#undef FUN_001785d0
+#undef FUN_0019f550
+#undef FUN_001a04b0
 
 typedef struct {
     int pad0, pad4, pad8;

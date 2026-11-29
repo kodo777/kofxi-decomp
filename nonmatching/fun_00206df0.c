@@ -1,5 +1,18 @@
 /* NON-MATCHING best attempt: best 97.4%: (was 93.0%) #pragma opt_rebuildconditionals off (93->94), compound 'x += o->ex * sx' / 'y -= o->ey * sy' for the 0x600/0x604 adjustments (94->97.1: fixes the beqzl+lwc1 shape and the pre-loop x/y webs into callee-saved regs), 's = o->spr;' moved before FUN_0012eef0(o) (97.4: addiu s3 now in the jal delay slot). bx/by int copies of x/y after FUN_0019f2c0 were neutral. Remaining: x in s2 (target s1) and s in s1 (target s3); 'if (o->f270 & 4) return;' gives bnezl+ld ra, target is bnez to the shared epilogue (try wrapping the loop in if (!(o->f270 & 4)) {...}); c spill sq 0xc0 / d andi s7 order; pal/res slots 0x100/0x110 swapped; i++ daddiu. Next try: compound += for the dx/dy blocks too, the if-wrap for the return */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0012eef0 FUN_0012eef0_shared_h
+#define FUN_0012fb50 FUN_0012fb50_shared_h
+#define FUN_0018d780 FUN_0018d780_shared_h
+#define FUN_0019f2c0 FUN_0019f2c0_shared_h
+#define FUN_00206b30 FUN_00206b30_shared_h
+#define FUN_0031e550 FUN_0031e550_shared_h
 #include "symbols.h"
+#undef FUN_0012eef0
+#undef FUN_0012fb50
+#undef FUN_0018d780
+#undef FUN_0019f2c0
+#undef FUN_00206b30
+#undef FUN_0031e550
 #include "menuctx.h"
 
 typedef struct Ramp {

@@ -1,5 +1,37 @@
 /* NON-MATCHING best attempt: best 91.7% (saved attempt unchanged): parked retry 2026-11-26, 3 attempts: (1) optsweep hint push/opt_returnloopdepthinstatementvalue on/pop on the saved attempt = 86.6% objdiff (worse, though fewer words differ); (2) same but dropping opt_common_subs off = 84.1%: g_sceneId/g_gameMode now load once and the andi 0xffff before switch indices are gone (matches target), but CW CSEs andi(i,0xff) into an extra saved reg s0 at the loop top (frame 0x50 vs 0x40, s-regs shifted) and calls take s0; target passes s1 (i) directly to calls and redoes andi a0,s1,0xff only before each sllv; (3) + opt_propagation off = 84.0%, no change. Next: keep common_subs ON and find a source shape that stops the andi(i) CSE for the 1<<i bit tests only (e.g. a separate u8/int copy or macro for the shift operand, different i type), case 0x200 store order still differs */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00130130 FUN_00130130_shared_h
+#define FUN_001395b0 FUN_001395b0_shared_h
+#define FUN_00170ae0 FUN_00170ae0_shared_h
+#define FUN_0017b3d0 FUN_0017b3d0_shared_h
+#define FUN_0017baa0 FUN_0017baa0_shared_h
+#define FUN_0017bca0 FUN_0017bca0_shared_h
+#define FUN_00193980 FUN_00193980_shared_h
+#define FUN_00310dd0 FUN_00310dd0_shared_h
+#define FUN_00329310 FUN_00329310_shared_h
+#define FUN_00329560 FUN_00329560_shared_h
+#define FUN_003297d0 FUN_003297d0_shared_h
+#define scene_CntDemoB scene_CntDemoB_shared_h
+#define scene_Id200 scene_Id200_shared_h
+#define scene_MainMenu_C scene_MainMenu_C_shared_h
+#define side_flushPending side_flushPending_shared_h
 #include "symbols.h"
+#undef FUN_00130130
+#undef FUN_001395b0
+#undef FUN_00170ae0
+#undef FUN_0017b3d0
+#undef FUN_0017baa0
+#undef FUN_0017bca0
+#undef FUN_00193980
+#undef FUN_00310dd0
+#undef FUN_00329310
+#undef FUN_00329560
+#undef FUN_003297d0
+#undef scene_CntDemoB
+#undef scene_Id200
+#undef scene_MainMenu_C
+#undef side_flushPending
+extern int side_flushPending();   /* called undeclared in this attempt */
 
 extern unsigned char g_9bdaf8;
 extern int g_9bda48;

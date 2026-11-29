@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 95.6%: 'mask &=; notDone=0; f6=8' order in the 0x9f/flag else block fixes its li 8 placement (94.1 -> 95.6). Left: notDone gets s3 and the s3 ptr gets s1 (target s1/s3, the opposite), and the st==0 / st==5 else blocks still put lui in the bnel delay slot as v0 (target v1, li 8 first). Tried: notDone declared after the pointers 93.0% (shifts s2 too); f6=8 first in the 0/5 else blocks 87.8% (+8 bytes, breaks shared tails); mask-first in the 0/5 blocks not tried. Mostly register allocation: permuter candidate */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0018b070 FUN_0018b070_shared_h
 #include "symbols.h"
+#undef FUN_0018b070
 #include "scene.h"
 
 extern void FUN_0016abf0(void *p);

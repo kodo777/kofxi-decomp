@@ -1,5 +1,24 @@
 /* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0012f9c0 FUN_0012f9c0_shared_h
+#define FUN_0015ed70 FUN_0015ed70_shared_h
+#define FUN_00162940 FUN_00162940_shared_h
+#define FUN_00162b30 FUN_00162b30_shared_h
+#define FUN_00162c20 FUN_00162c20_shared_h
+#define FUN_00162de0 FUN_00162de0_shared_h
+#define FUN_00173b90 FUN_00173b90_shared_h
+#define FUN_00305060 FUN_00305060_shared_h
+#define task_create task_create_shared_h
 #include "symbols.h"
+#undef FUN_0012f9c0
+#undef FUN_0015ed70
+#undef FUN_00162940
+#undef FUN_00162b30
+#undef FUN_00162c20
+#undef FUN_00162de0
+#undef FUN_00173b90
+#undef FUN_00305060
+#undef task_create
 
 typedef struct HEnt {
     unsigned flags;

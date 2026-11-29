@@ -1,5 +1,8 @@
 /* NON-MATCHING best attempt: best 93.3%: unchanged saved attempt. Tried 2026-11-26: optsweep hint #pragma opt_rotateloops off is WRONG here (target loops are rotated; pragma unrotates them, adds b/bnezl, far worse); static inline helper(dst,src,signed char *v) for the 2nd call (r folds to 3(s3), 7 regs, 90.7%); if(p[i]==0xff) continue + r=q+3 between the calls (same fold, 7 regs, 90.7%). Target has a nop in the beq delay slot and a nop after the 2nd jal before the loop-increment label in loop1 (ours fills beq slot with addiu r). Untried: r as a function-scope pointer assigned before loop / do-while, struct view of p (idx[3] + 3x9-byte records). */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_002062c0 FUN_002062c0_shared_h
 #include "symbols.h"
+#undef FUN_002062c0
 
 extern short D_9BF240[]; /* 0x9BF240 */
 int FUN_002062c0(int); /* real definition is void(int); result is v0 of its callee */

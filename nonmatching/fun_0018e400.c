@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 93.5%: #pragma push/opt_dead_code off/pop + no r init (r = 0 only in an else of if(p)) + mask &= (unsigned short)bit fixes s8/r, frame, the mask loop and the final w&mask test (89.8->93.5). Remaining: first loop not rotated (ours b to bottom test, target blez n guard with b&0x200 hoisted to s7 and lhu w duplicated in preheader), so w&0x3f lands in s7 around the 0x18a0e0/0x18a010 calls; a/c param regs swapped (target a->s0 then mask, c->s1); 8 extra bytes (2 nops). Next: a loop shape or pragma (opt_loop_invariants/opt_rotateloops interplay with opt_dead_code off) that rotates the first loop */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00171ab0 FUN_00171ab0_shared_h
+#define FUN_0018a0e0 FUN_0018a0e0_shared_h
 #include "symbols.h"
+#undef FUN_00171ab0
+#undef FUN_0018a0e0
 extern unsigned short *FUN_0018de30(int a, int b);
 extern int FUN_00171ab0(int a);
 extern unsigned short FUN_00171b30(int a, int b);

@@ -1,5 +1,22 @@
 /* NON-MATCHING best attempt: best 99.9%: (header now has i4c, pad4c casts replaced so the attempt compiles) remaining: j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1, b2d strength-reduced to s6) + slti at vs v0 at the c>40 test in case 0x10 + jtbl name. Tried this round (no gain or worse): pragma opt_common_subs off (size change, much worse), static inline member_set helper for the loop body (worse, shifts s3/s4), block-local c in the loop (worse), separate counter k (no change), c assigned first in the body (99.5%) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00136040 FUN_00136040_shared_h
+#define FUN_00137130 FUN_00137130_shared_h
+#define FUN_0013b150 FUN_0013b150_shared_h
+#define FUN_0013b420 FUN_0013b420_shared_h
+#define FUN_0014bd10 FUN_0014bd10_shared_h
+#define FUN_0014bd50 FUN_0014bd50_shared_h
+#define FUN_0019fe60 FUN_0019fe60_shared_h
+#define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
+#undef FUN_00136040
+#undef FUN_00137130
+#undef FUN_0013b150
+#undef FUN_0013b420
+#undef FUN_0014bd10
+#undef FUN_0014bd50
+#undef FUN_0019fe60
+#undef FUN_003036d0
 #include "../include/challenge.h"
 
 extern unsigned char g_4158c0;

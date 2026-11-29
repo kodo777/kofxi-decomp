@@ -200,3 +200,12 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
   build, repeat, verify.
 - include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
 
+
+## Saved attempts after a header pass (scripts/nmcmp.sh, scripts/nmfix.py; 2026-11-29)
+- `REF=<commit> scripts/nmcmp.sh` compiles every nonmatching/ attempt as it is and as it was at REF (with REF's headers) and prints SAME /
+  DIFF / NOCOMPILE per attempt. SAME means the attempt's stored % (config/queue_pct.tsv) still holds.
+- `REF=<commit> python3 -I scripts/nmfix.py UNIT...` rewrites the named attempts from their REF version with the rename technique above
+  (each name the attempt declares itself, a private `Task`, and each include/funcs.h function it called undeclared, which then gets
+  `extern int f();`). Rerun nmcmp.sh: it should print SAME.
+- Header size alone can change register allocation: fun_0032cc50 compiles to different code with the T1/T5 headers even with every
+  declaration renamed back (0 differing words with the old headers, 27 with the new). Such an attempt is listed, not rewritten.

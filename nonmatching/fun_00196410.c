@@ -1,5 +1,12 @@
 /* NON-MATCHING best attempt: best 99.9%: only t register (target v0, ours v1) in b[4]-15 andi pair. Retry 2026-11-26 tried: static inline kind() helper for both (no change), register t (no change), int t (andi CSE'd, -4 bytes), t=b[4] uchar + recast twice (-4 bytes), int s0 (99.8%: t moves to v0 but lbu regs swap), int s0 declared first (same 99.8%), t before s0 with int s0 (back to 99.9%). Earlier: t inside && 97.1%, recasts, decl order, no r local */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00196ae0 FUN_00196ae0_shared_h
+#define FUN_00196f10 FUN_00196f10_shared_h
+#define FUN_00197070 FUN_00197070_shared_h
 #include "symbols.h"
+#undef FUN_00196ae0
+#undef FUN_00196f10
+#undef FUN_00197070
 
 extern char *g_9bd148;
 extern int g_9bd170;

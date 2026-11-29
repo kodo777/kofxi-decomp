@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 99.8%: only sw zero g_9bd4d8 / sw a2,0xc(s0) swapped in cases 0x41/0x51 (target order i4,f0,iC,sb 4f8,sw 4d8,sb b8 delay). Parked phase 2 tried (all no gain): g->iC=g_9bd4d8 with g->iC as call arg (99.8); i4,f0 before t read (99.8); 4f8=1 next to 4d8=0, before or after iC (97.5: lui 4d8 goes late); opt_common_subs off (much worse). Untried: volatile g_9bd4d8 (declared int in symbols.h, would change every user), b8 position, member types of G500, permuter (register-free store-order swap) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0019bf50 FUN_0019bf50_shared_h
+#define FUN_0019c060 FUN_0019c060_shared_h
 #include "symbols.h"
+#undef FUN_0019bf50
+#undef FUN_0019c060
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
 extern signed char g_9bd570, g_9bd568;

@@ -2,7 +2,68 @@
 /* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
  * 99.7%: left = g_415c58/50 block regs (b45/b46 and o1/sceneId/9bda08 one reg shifted; shared u8 local o,
  * declared first or last: no change), task-loop `or s0` operand order, addiu s5 %lo(g_sides) one slot early. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0012f9c0 FUN_0012f9c0_shared_h
+#define FUN_0014a930 FUN_0014a930_shared_h
+#define FUN_00150cc0 FUN_00150cc0_shared_h
+#define FUN_00152290 FUN_00152290_shared_h
+#define FUN_00161570 FUN_00161570_shared_h
+#define FUN_001618e0 FUN_001618e0_shared_h
+#define FUN_00161ab0 FUN_00161ab0_shared_h
+#define FUN_00161bb0 FUN_00161bb0_shared_h
+#define FUN_00161ed0 FUN_00161ed0_shared_h
+#define FUN_0016a8b0 FUN_0016a8b0_shared_h
+#define FUN_001738a0 FUN_001738a0_shared_h
+#define FUN_0017d790 FUN_0017d790_shared_h
+#define FUN_0017dba0 FUN_0017dba0_shared_h
+#define FUN_0017e850 FUN_0017e850_shared_h
+#define FUN_0017ec90 FUN_0017ec90_shared_h
+#define FUN_00183c40 FUN_00183c40_shared_h
+#define FUN_00184cc0 FUN_00184cc0_shared_h
+#define FUN_00184da0 FUN_00184da0_shared_h
+#define FUN_001860f0 FUN_001860f0_shared_h
+#define FUN_00189aa0 FUN_00189aa0_shared_h
+#define FUN_0018b7c0 FUN_0018b7c0_shared_h
+#define FUN_0018e2e0 FUN_0018e2e0_shared_h
+#define FUN_001940f0 FUN_001940f0_shared_h
+#define FUN_00322b60 FUN_00322b60_shared_h
+#define FUN_003231a0 FUN_003231a0_shared_h
+#define FUN_0033a790 FUN_0033a790_shared_h
+#define FUN_0033a950 FUN_0033a950_shared_h
+#define cam_resetScroll cam_resetScroll_shared_h
+#define practice_applyGaugeMode practice_applyGaugeMode_shared_h
+#define task_create task_create_shared_h
 #include "symbols.h"
+#undef FUN_0012f9c0
+#undef FUN_0014a930
+#undef FUN_00150cc0
+#undef FUN_00152290
+#undef FUN_00161570
+#undef FUN_001618e0
+#undef FUN_00161ab0
+#undef FUN_00161bb0
+#undef FUN_00161ed0
+#undef FUN_0016a8b0
+#undef FUN_001738a0
+#undef FUN_0017d790
+#undef FUN_0017dba0
+#undef FUN_0017e850
+#undef FUN_0017ec90
+#undef FUN_00183c40
+#undef FUN_00184cc0
+#undef FUN_00184da0
+#undef FUN_001860f0
+#undef FUN_00189aa0
+#undef FUN_0018b7c0
+#undef FUN_0018e2e0
+#undef FUN_001940f0
+#undef FUN_00322b60
+#undef FUN_003231a0
+#undef FUN_0033a790
+#undef FUN_0033a950
+#undef cam_resetScroll
+#undef practice_applyGaugeMode
+#undef task_create
 #include "scene.h"
 #include "challenge.h"
 #include "settings.h"

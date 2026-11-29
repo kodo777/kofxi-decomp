@@ -1,5 +1,22 @@
 /* NON-MATCHING best attempt: best 95.9%: local declaration order decides the s-regs: 'int h, g, d, a, o, b, e, c, f, r, gu, hu;' (o assigned after the decls) took 94.6->95.9, obj/g/d/a now right. Left: o s1/h s5 swapped (target o s5, h s1), so e6f0 arg moves are swapped, and stage 3/4 temps (target p a2, t a3, d*5 a0; ours a1/a2/v0). Separate gu/hu vars for the e6c0 results: no change; g computed before h: worse load order. Next: permute decl order of o vs h (e.g. 'int o, g, d, a, h, ...' or h after o), then stage-3 temps */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0013d780 FUN_0013d780_shared_h
+#define FUN_0013d7e0 FUN_0013d7e0_shared_h
+#define FUN_0013d860 FUN_0013d860_shared_h
+#define FUN_0013e170 FUN_0013e170_shared_h
+#define FUN_0013e1a0 FUN_0013e1a0_shared_h
+#define FUN_0013e6c0 FUN_0013e6c0_shared_h
+#define FUN_0013e6f0 FUN_0013e6f0_shared_h
+#define FUN_0018dd20 FUN_0018dd20_shared_h
 #include "symbols.h"
+#undef FUN_0013d780
+#undef FUN_0013d7e0
+#undef FUN_0013d860
+#undef FUN_0013e170
+#undef FUN_0013e1a0
+#undef FUN_0013e6c0
+#undef FUN_0013e6f0
+#undef FUN_0018dd20
 
 extern int FUN_0018a010(int);
 extern int FUN_0013e170(void);

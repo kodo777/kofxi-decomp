@@ -1,5 +1,14 @@
 /* NON-MATCHING best attempt: best 99.3%: same else-loop regalloc shift (target i a3/limit a2/ptr t0, ours i a1-a2/limit a0/ptr a1-a2). Parked retry 2026-11-27 tried: inverted if (g==0 first: 70.6%, layout flips), else loop inline with shared function-scope i (i a1), per-element static inline cv(&buf[i],pts) (no change), indexed pts[i] (95.6%, new induction ptr), explicit P2 *d=buf pointer walk (95.4%), both branches as static inlines conv3/conv2 (99.3%, unchanged). Not tried: buf/buf2 declaration swap, register keyword, pragma sweep. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0019f3b0 FUN_0019f3b0_shared_h
+#define FUN_0019f3c0 FUN_0019f3c0_shared_h
+#define FUN_0019f3d0 FUN_0019f3d0_shared_h
+#define FUN_0019f410 FUN_0019f410_shared_h
 #include "symbols.h"
+#undef FUN_0019f3b0
+#undef FUN_0019f3c0
+#undef FUN_0019f3d0
+#undef FUN_0019f410
 #include "camera.h"
 
 extern unsigned char g_1d11500;

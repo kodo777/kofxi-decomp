@@ -908,3 +908,10 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   defined between the functions. Merged 0x321490 (2), 0x170CB0 (4), 0x3059F0 (5). 0x150CC0 and 0x15D110 now need private-struct
   unification (T6). Finding on narrow parameter types (callers without prototypes in the original?) in docs/PASS-PLAN.md.
 
+
+## 2026-11-29 Saved attempts after T1/T5
+- 55 nonmatching/ attempts did not compile with include/task.h + include/funcs.h, 4 compiled to different code. Rebuilt 59 from their
+  pre-T1 versions (87e72248) with the rename technique (scripts/nmfix.py), not with casts: it keeps each attempt's own declarations, so
+  its code and stored % hold by construction. Check: scripts/nmcmp.sh against 87e72248: 260 of 261 SAME, all 261 compile.
+- Drop: fun_0032cc50 (stored 98.5%): with the new headers it compiles to different registers (27 of 96 words differ; 0 with the old
+  headers, i.e. it may be a full match in the old environment). Left as committed; listed for the re-sweep.

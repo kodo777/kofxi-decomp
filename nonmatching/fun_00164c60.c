@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 82.8%: unsigned short return type adds the target's andi in the final return delay slot (82.4 -> 82.8). Tried and worse: #pragma no_branch_likely (optsweep hint) 77.3%, target uses bnel/beql/bnezl so the hint is wrong; early-return 'if (!(j < hi-lo)) return 0' + while((e=q[0])!=0xffff) with hit=0 inside + u16 r 73.5% (regs shift s1/s2->s0/s1, c moves to s7). Still left: target computes hi-lo and base+hi eagerly before the j<cnt test (sw base@0xc0, sq 0xa0/0xb0); ours computes them lazily; e==0xffff break should be beql s7++. Untried: goto-shaped loops, permuter */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00164ea0 FUN_00164ea0_shared_h
+#define FUN_001651b0 FUN_001651b0_shared_h
 #include "symbols.h"
+#undef FUN_00164ea0
+#undef FUN_001651b0
 
 extern unsigned short *FUN_0018da50(unsigned short);
 extern int FUN_00164ea0(void *, unsigned short);

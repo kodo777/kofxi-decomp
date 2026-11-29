@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 82.7%: assigning s = g_cam.scale AFTER the viewTop statement (not as an initializer) went 57.9 -> 82.5%; v[0],v[1],v[2] assignment order (not reversed) 82.7%. Remaining: target loads scale between lh scrollY and lh s2a (before the viewTop store), ours loads it after the store; madd operand order differs (target 480*scale with 480 in ft5). A short y = scrollY local then s = scale then viewTop = y + s2a was worse. Untried: s*480.0f operand order, opt_propagation off / opt_common_subs off pragmas, the permuter */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00303480 FUN_00303480_shared_h
+#define FUN_00303600 FUN_00303600_shared_h
 #include "symbols.h"
+#undef FUN_00303480
+#undef FUN_00303600
 #include "camera.h"
 
 extern int g_3d09b0;

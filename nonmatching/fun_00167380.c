@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 98.6%: parked phase 2 (Opus), no gain. Same register-only diff: w0&0x4000 computed last into reused w0 reg (target: own reg a1, first) and 'and v0,v1,v0' operand order on mask2. Tried this round, all 98.6% with identical diff: fl=w0&0x4000 temp before s7/s5; fl/w0/w1/w2/msk declared at function scope. Worse: if(fl){recurse}else{loop} flips block order (~big drop); reading p[0..2] directly without u16 locals 94.5% (loses andi 0xffff zext of w1/w2, so u16 locals are right). Register allocation only: permuter. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00167670 FUN_00167670_shared_h
+#define FUN_00171f40 FUN_00171f40_shared_h
 #include "symbols.h"
+#undef FUN_00167670
+#undef FUN_00171f40
 
 typedef struct { char pad[0x1c]; unsigned short len; unsigned short code; } HistEnt;
 typedef struct { unsigned short pad[13]; unsigned short pos; unsigned int e[64]; } HistBuf;

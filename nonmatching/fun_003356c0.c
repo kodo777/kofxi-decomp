@@ -1,5 +1,12 @@
 /* NON-MATCHING best attempt: best 96.0%: x+136 written as an expression in the inner FUN_00335bf0/FUN_00302ae0(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00335b20 FUN_00335b20_shared_h
+#define FUN_00335bf0 FUN_00335bf0_shared_h
+#define FUN_00335d40 FUN_00335d40_shared_h
 #include "symbols.h"
+#undef FUN_00335b20
+#undef FUN_00335bf0
+#undef FUN_00335d40
 
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;

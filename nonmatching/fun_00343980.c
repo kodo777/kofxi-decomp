@@ -1,5 +1,32 @@
 /* NON-MATCHING best attempt: best 99.9%: only clamp 'li a0,99; sb a0' (ours v1). Parked retry tried (all still v1): reuse function-level r for lvl, g_9e9500 = r = 99, inline setLv(99), whole clamp in inline setLv(int v) (kept); setLv(unsigned char v) worse (size change). Earlier: g_9e9500=99 direct, uchar lvl. Permuter base score 10 found nothing twice */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00193980 FUN_00193980_shared_h
+#define FUN_00343020 FUN_00343020_shared_h
+#define FUN_00343100 FUN_00343100_shared_h
+#define FUN_00343330 FUN_00343330_shared_h
+#define FUN_00343740 FUN_00343740_shared_h
+#define FUN_00343880 FUN_00343880_shared_h
+#define FUN_00346c60 FUN_00346c60_shared_h
+#define FUN_0034a590 FUN_0034a590_shared_h
+#define FUN_0034dfa0 FUN_0034dfa0_shared_h
+#define FUN_0034f5e0 FUN_0034f5e0_shared_h
+#define FUN_003507b0 FUN_003507b0_shared_h
+#define FUN_00350850 FUN_00350850_shared_h
+#define FUN_00350950 FUN_00350950_shared_h
 #include "symbols.h"
+#undef FUN_00193980
+#undef FUN_00343020
+#undef FUN_00343100
+#undef FUN_00343330
+#undef FUN_00343740
+#undef FUN_00343880
+#undef FUN_00346c60
+#undef FUN_0034a590
+#undef FUN_0034dfa0
+#undef FUN_0034f5e0
+#undef FUN_003507b0
+#undef FUN_00350850
+#undef FUN_00350950
 
 extern void FUN_002249a0(void);
 extern void FUN_0020ed98(int *p);

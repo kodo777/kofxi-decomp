@@ -1,5 +1,22 @@
 /* NON-MATCHING best attempt: best 96.0%: case 1/2 'int x = e020(..); if (x) { short v = (short)x / 4;' fixed the missing re-sext, length now equal (94.5% -> 96.0%). Left: s1 (kind flag) / s3 (189fe0 result) register swap, and arg7 a->f36F lbu scheduled first in each c2d0/c600/c4d0 call (ours last). Tried this round: s1 as unsigned char (92.8%, adds andi), 7th callee param unsigned char (no change). Untried: optsweep no_branch_likely pragma (hint says 257 words differ), other decl permutations, permuter (only register words differ besides the lbu order) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0018c2d0 FUN_0018c2d0_shared_h
+#define FUN_0018c4d0 FUN_0018c4d0_shared_h
+#define FUN_0018c600 FUN_0018c600_shared_h
+#define FUN_00190d70 FUN_00190d70_shared_h
+#define FUN_00190dd0 FUN_00190dd0_shared_h
+#define FUN_0019f590 FUN_0019f590_shared_h
+#define maxS16 maxS16_shared_h
+#define side_addI44 side_addI44_shared_h
 #include "symbols.h"
+#undef FUN_0018c2d0
+#undef FUN_0018c4d0
+#undef FUN_0018c600
+#undef FUN_00190d70
+#undef FUN_00190dd0
+#undef FUN_0019f590
+#undef maxS16
+#undef side_addI44
 
 typedef struct Ob18c {
     char pad0[0xdc];

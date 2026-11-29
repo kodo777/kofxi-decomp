@@ -1,5 +1,14 @@
 /* NON-MATCHING best attempt: best 89.7%: 87.8->88.5 by explicit int *p pointer in the 0x10 loop and declaring src/dst before the counter in 0x20 (fixed s0/s1 and a1/a2 there); 88.5->89.7 by 'int st = g_415958; unsigned char ps;' declared first, switch(st), ps = g_settings.playStyle hoisted before the case-0 loop (dispatch now a2/a1/a0 like target). Remaining: case-0 store scheduling/regs (target 1=a3, 0xff=a2, 3=a1, ps=a0, loop t0/t1 v0; ours v0/a3/a1/.. with v1) and the 0x20 loop counter daddu a0 placed 3 slots later - permuter candidate */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00131480 FUN_00131480_shared_h
+#define FUN_0014bd10 FUN_0014bd10_shared_h
+#define FUN_0014bd50 FUN_0014bd50_shared_h
+#define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
+#undef FUN_00131480
+#undef FUN_0014bd10
+#undef FUN_0014bd50
+#undef FUN_003036d0
 
 extern int           g_415958;
 extern unsigned char g_4159a0, g_4159a1, g_4159a2, g_4159a3, g_4159a9, g_4159aa;

@@ -1,5 +1,22 @@
 /* NON-MATCHING best attempt: best 88.6% (unchanged): parked retry 2026-11-27 tried #pragma opt_propagation off (81.7%, +24 bytes), opt_common_subs off (69.1%, frame 0xa0), hoisting d=g_9b9e10.t and i=8 above the store block with sp (84.9%): all worse. Remaining: flag var s0 vs target s2; copy block scheduling (target loads c[0], c[12] into s4, c[1] first; ours c[1] first). Not yet tried: copies in natural field order, flag as unsigned char, separate per-byte globals instead of S9b9e10 struct */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0014e130 FUN_0014e130_shared_h
+#define FUN_001502a0 FUN_001502a0_shared_h
+#define FUN_00174c70 FUN_00174c70_shared_h
+#define FUN_001755e0 FUN_001755e0_shared_h
+#define FUN_00175e70 FUN_00175e70_shared_h
+#define FUN_0017c2b0 FUN_0017c2b0_shared_h
+#define FUN_0019f6c0 FUN_0019f6c0_shared_h
+#define FUN_0019f710 FUN_0019f710_shared_h
 #include "symbols.h"
+#undef FUN_0014e130
+#undef FUN_001502a0
+#undef FUN_00174c70
+#undef FUN_001755e0
+#undef FUN_00175e70
+#undef FUN_0017c2b0
+#undef FUN_0019f6c0
+#undef FUN_0019f710
 
 extern unsigned char g_9bdad0;
 extern unsigned char g_9bdac8;

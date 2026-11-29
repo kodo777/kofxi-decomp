@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 94.1%: structure identical, only s-reg permutation left (target s1=sub s2=a/in/i*2 s3=i*2 s4=entry s5=xx/k; ours s1=a/in/xx/k s2=entry s3=sub s4/s5=i*2) plus k-loop arg schedule. Tried this round: static inline drawText(x,y,str) wrapper for the loop calls 89.5% (inline args evaluated right-to-left, extra sext of x); local declaration order i/s/in/t/e/xx/k no change 94.1%; e->s. member access without s pointer local 93.9%. Untried: register keyword, k as int/short, pointer locals for &g_363888[i]/&g_363890[i], permuter. Earlier: y offset as static inline short calcY() computed once for both header calls and calcY(g_363890[i]+6) in the loop fixed size (2864) and the ternary/sext shape; slti at vs v0 in case 0x11 left. */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0017cff0 FUN_0017cff0_shared_h
+#define FUN_0017d260 FUN_0017d260_shared_h
 #include "symbols.h"
+#undef FUN_0017cff0
+#undef FUN_0017d260
 
 typedef struct {
     unsigned char state;   /* +0x24 of the entry */

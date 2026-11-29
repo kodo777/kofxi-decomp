@@ -1,5 +1,76 @@
 /* NON-MATCHING best attempt: best 97.0%: full body written (thunk 100%, 0x30E8D0 97.0%, 4264 vs 4256 bytes); own rodata --rodata 0x403680 0x4036b8 (two 6-entry jump tables, CW emits them in reverse source order); 0x9CB271/0x9CB272 are g_gameOpts.o1/.o2. 84.0 -> 93.9% from nested loops (CW only unrolls innermost: write for m<3 inside the side loops), gameMode switch cases in order 8/14/6, 7, 13, and the s08 >= 0 branch first; 93.9 -> 97.0% from p->memberPtr[m - 3] for the 0x6C task array (one IV p+4m with 0x78) plus local volatile g_9bda62 (target reloads it) and int sides_getB06Mask. Left: playStyle==2 branch has 2 extra andi s1,t7,0xff (target indexes member[] with the raw lbu t6, branches 1/3 do have the andi: try p->b28 expressions only there, keeping c for b03); g_sides lui/addiu order at the 4-side loop and the 2-side create loop heads; in the last 2-side loop base = (i&3)|((i*4)&0xc) is computed before FUN_0017d790 in ours, after it in the target (sq spill at 0xa0 either way); a0/a1 swapped for p and i in the mode-8 loop. optsweep schedule-off hint not used: the target is clearly scheduled */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0012f9c0 FUN_0012f9c0_shared_h
+#define FUN_0013b5e0 FUN_0013b5e0_shared_h
+#define FUN_0014a930 FUN_0014a930_shared_h
+#define FUN_00150cc0 FUN_00150cc0_shared_h
+#define FUN_00152290 FUN_00152290_shared_h
+#define FUN_00154680 FUN_00154680_shared_h
+#define FUN_00161570 FUN_00161570_shared_h
+#define FUN_001618e0 FUN_001618e0_shared_h
+#define FUN_00161ab0 FUN_00161ab0_shared_h
+#define FUN_00161bb0 FUN_00161bb0_shared_h
+#define FUN_00161ed0 FUN_00161ed0_shared_h
+#define FUN_0016a8b0 FUN_0016a8b0_shared_h
+#define FUN_001738a0 FUN_001738a0_shared_h
+#define FUN_0017d790 FUN_0017d790_shared_h
+#define FUN_0017dba0 FUN_0017dba0_shared_h
+#define FUN_0017e850 FUN_0017e850_shared_h
+#define FUN_0017ec90 FUN_0017ec90_shared_h
+#define FUN_00183c40 FUN_00183c40_shared_h
+#define FUN_00184cc0 FUN_00184cc0_shared_h
+#define FUN_00184da0 FUN_00184da0_shared_h
+#define FUN_001860f0 FUN_001860f0_shared_h
+#define FUN_00189aa0 FUN_00189aa0_shared_h
+#define FUN_0018b7c0 FUN_0018b7c0_shared_h
+#define FUN_0018e2e0 FUN_0018e2e0_shared_h
+#define FUN_001940f0 FUN_001940f0_shared_h
+#define FUN_00322b60 FUN_00322b60_shared_h
+#define FUN_0033a790 FUN_0033a790_shared_h
+#define FUN_0033a950 FUN_0033a950_shared_h
+#define FUN_0033e170 FUN_0033e170_shared_h
+#define cam_resetScroll cam_resetScroll_shared_h
+#define practice_applyGaugeMode practice_applyGaugeMode_shared_h
+#define practice_pickRandomStage practice_pickRandomStage_shared_h
+#define sides_getB06Mask sides_getB06Mask_shared_h
+#define task_create task_create_shared_h
+#define Task Task_shared_h
 #include "symbols.h"
+#undef FUN_0012f9c0
+#undef FUN_0013b5e0
+#undef FUN_0014a930
+#undef FUN_00150cc0
+#undef FUN_00152290
+#undef FUN_00154680
+#undef FUN_00161570
+#undef FUN_001618e0
+#undef FUN_00161ab0
+#undef FUN_00161bb0
+#undef FUN_00161ed0
+#undef FUN_0016a8b0
+#undef FUN_001738a0
+#undef FUN_0017d790
+#undef FUN_0017dba0
+#undef FUN_0017e850
+#undef FUN_0017ec90
+#undef FUN_00183c40
+#undef FUN_00184cc0
+#undef FUN_00184da0
+#undef FUN_001860f0
+#undef FUN_00189aa0
+#undef FUN_0018b7c0
+#undef FUN_0018e2e0
+#undef FUN_001940f0
+#undef FUN_00322b60
+#undef FUN_0033a790
+#undef FUN_0033a950
+#undef FUN_0033e170
+#undef cam_resetScroll
+#undef practice_applyGaugeMode
+#undef practice_pickRandomStage
+#undef sides_getB06Mask
+#undef task_create
+#undef Task
 #include "../include/scene.h"
 #include "../include/settings.h"
 #include "../include/challenge.h"

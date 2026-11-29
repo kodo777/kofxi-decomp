@@ -1,5 +1,12 @@
 /* NON-MATCHING best attempt: best 98.4%: only diff still sh v1,0x2e(sp) (dead r.d store) scheduled after sh a0,0x2a vs target after lw g_menuCtx. Parked retry 20261127 tried (no gain or worse): struct copy via cast *(struct R*)&g_39a380 (83.8%, base reg), extern struct R g_39a380 + r=g (91.8%, dead stores dropped), r.d=g_39a386 after v (93.3%, dead store dropped), short r[4] array (same 98.4), MenuCtx *p=g_menuCtx loaded before r[3] store (same), direct r.x=g without temporaries (same). Likely needs permuter or a scheduling pragma */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_002076c0 FUN_002076c0_shared_h
+#define FUN_0020c180 FUN_0020c180_shared_h
+#define FUN_00303440 FUN_00303440_shared_h
 #include "symbols.h"
+#undef FUN_002076c0
+#undef FUN_0020c180
+#undef FUN_00303440
 #include "../include/menuctx.h"
 
 extern void FUN_00207cf0(void *, void *, int, int, int, int);

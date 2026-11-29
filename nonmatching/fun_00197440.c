@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 95.7% (saved); retry opus 3 attempts: saved file now rebuilds at 87.3%; i,k,j,l order 87%; g_9bd140 store first 80.6%; da/db locals for a->fdc/b->fdc with i,k,j,l order 94.1% (gets dc loads+andi/srl i first right, still k/j s1/s2 swapped and andi 0x30 scheduling) */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00196ae0 FUN_00196ae0_shared_h
+#define math_fabsf math_fabsf_shared_h
 #include "symbols.h"
+#undef FUN_00196ae0
+#undef math_fabsf
 
 typedef struct {
     char pad0[0x90];

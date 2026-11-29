@@ -1,5 +1,10 @@
 /* NON-MATCHING best attempt: best 93.3%: if (g) instead of 0.0f != g fixes c.eq.s operand order (93.2->93.3). Remaining: only the 128.0f*g -> ushort block (target lui 0x4f00 after mtc1/mul, lw a1,f414c in bc1t delay slot, ours bc1tl + late lw v0). Tried with no change: int a = s->f414c temp before the conversion; inline (unsigned short)(unsigned short)(128.0f*g) in the call arg; g != 0.0f. Next: v as int/unsigned int, a different f414c member type (unsigned/short view), pragma/permuter */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0014d660 FUN_0014d660_shared_h
+#define FUN_0014d7d0 FUN_0014d7d0_shared_h
 #include "symbols.h"
+#undef FUN_0014d660
+#undef FUN_0014d7d0
 #include "slot.h"
 
 extern unsigned char g_415d18;

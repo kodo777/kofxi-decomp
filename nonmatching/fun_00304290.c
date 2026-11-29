@@ -1,5 +1,14 @@
 /* NON-MATCHING best attempt: best 99.3%: only register allocation differs (loop counter a1 vs target a3, temps a2/a0 vs t0/a2); tried i decl order, per-branch vars, register, pointer-walk vs indexed out */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_0019f3b0 FUN_0019f3b0_shared_h
+#define FUN_0019f3d0 FUN_0019f3d0_shared_h
+#define FUN_0019f440 FUN_0019f440_shared_h
+#define FUN_0019f460 FUN_0019f460_shared_h
 #include "symbols.h"
+#undef FUN_0019f3b0
+#undef FUN_0019f3d0
+#undef FUN_0019f440
+#undef FUN_0019f460
 #include "camera.h"
 
 extern unsigned char g_1d11500;

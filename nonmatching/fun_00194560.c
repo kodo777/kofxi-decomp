@@ -1,5 +1,14 @@
 /* NON-MATCHING best attempt: best 93.8% (saved, pre-pragma); pragma path: optsweep opt_returnloopdepthinstatementvalue on + no_branch_likely on around the saved code gives same length (1000 bytes) at 87.7% objdiff (no beqzl left; remaining: a+0x350 hoisted into s1 instead of addiu a1,s3,0x350 per call, frame 0x190 vs 0x180 = one extra saved reg, lhu g_9bd198 reload slot, g_sides/lui scheduling in 3rd loop). Adding opt_loop_invariants off + explicit Rec *r=&rec[sa][sl] in outer loop: worse 83.5%, 984 bytes. Next: the two pragmas plus a non-hoistable spelling of a+0x350 (struct member, via g_9bd0c0), or permuter on the pragma version */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_001941f0 FUN_001941f0_shared_h
+#define FUN_001944e0 FUN_001944e0_shared_h
+#define FUN_00196ae0 FUN_00196ae0_shared_h
+#define Task Task_shared_h
 #include "symbols.h"
+#undef FUN_001941f0
+#undef FUN_001944e0
+#undef FUN_00196ae0
+#undef Task
 
 typedef struct Rec {
     unsigned char f0, f1, p2[2];

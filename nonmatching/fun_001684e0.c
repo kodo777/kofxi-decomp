@@ -1,5 +1,20 @@
 /* NON-MATCHING best attempt: best 61.1%: length now matches (2044 = 2044): the e->mask check needs 'unsigned short m = e->a4 | e->mask; if (~m & q)' (gives target's or/andi/not/and; the inline ~(a|b)&q was nor, 2 words short). The optsweep pragma no_branch_likely is WRONG for this row: target uses beqzl/bnezl, the pragma drops to 58.2% and breaks the 0x2000..0x200 tail blocks. Left: regalloc only. Target spills the call(2)&0x3F00 value (sq 0xb0) and keeps mA/mB in stack slots 0xe0/0xf0, s0=mask s1=ow s2=s2 s3=e s7=ii; ours keeps the call(2) value in s7 (a block-local t2 temp gave identical code), s0=e s3=ow s6=ii, frame 0x100 vs 0x110. Next: permuter (register-only now), or local declaration order */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00167260 FUN_00167260_shared_h
+#define FUN_00168d60 FUN_00168d60_shared_h
+#define FUN_00171ab0 FUN_00171ab0_shared_h
+#define FUN_0018a7a0 FUN_0018a7a0_shared_h
+#define FUN_0018ac80 FUN_0018ac80_shared_h
+#define FUN_0018acd0 FUN_0018acd0_shared_h
+#define FUN_0018cc20 FUN_0018cc20_shared_h
 #include "symbols.h"
+#undef FUN_00167260
+#undef FUN_00168d60
+#undef FUN_00171ab0
+#undef FUN_0018a7a0
+#undef FUN_0018ac80
+#undef FUN_0018acd0
+#undef FUN_0018cc20
 
 typedef struct XEnt {
     unsigned short a0;

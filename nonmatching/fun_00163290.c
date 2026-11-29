@@ -1,5 +1,18 @@
 /* NON-MATCHING best attempt: best 93.1%: (90.8->93.1) swapping final arms to if (six != 0) =0xb else =0 gives the target beqzl and fixes size (612). Left: six li is addiu not daddiu (six++ on long long gives daddiu s,s,1 not zero-based and shifts regs to 90.8%; 1ULL/unsigned long long no change); s2/s3 swapped for i vs i*4 (six++ variant got i=s2 right); second task_create arg scheduling (target computes g_361f00+i*4 and FUN_00141cf0/a3 before the d1 stores). */
+/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
+#define FUN_00162ff0 FUN_00162ff0_shared_h
+#define FUN_00163080 FUN_00163080_shared_h
+#define FUN_00163500 FUN_00163500_shared_h
+#define FUN_00163940 FUN_00163940_shared_h
+#define FUN_00189ef0 FUN_00189ef0_shared_h
+#define task_create task_create_shared_h
 #include "symbols.h"
+#undef FUN_00162ff0
+#undef FUN_00163080
+#undef FUN_00163500
+#undef FUN_00163940
+#undef FUN_00189ef0
+#undef task_create
 
 typedef struct O163290 { char pad[0x10]; char *p; } O163290;
 extern O163290 *task_create();
