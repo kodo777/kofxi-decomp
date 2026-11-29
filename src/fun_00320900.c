@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_00322030(void);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern int FUN_00323860(int a, int b);
 extern int FUN_00323b40(int a, int b);
 extern void fillFloatRamp(float a, float b, int c, int d);
@@ -36,7 +36,7 @@ int FUN_00320900(void)
         FUN_0017e850();
         FUN_0017dba0();
         FUN_0015c2f0();
-        FUN_00197ff0();
+        file_resetLoadStatus();
         charRes_resetAll();
         FUN_00150940();
         FUN_003206c0();

@@ -9,7 +9,7 @@ extern int g_9bd430[];
 extern void FUN_0032d010(void *a, int n);
 extern int FUN_0032c8b0(int, int);
 extern int FUN_0032d2a0(int id);
-extern void FUN_00198200(void *buf, int *tbl, int *out);
+extern void file_createLoadFileToBufferTask(void *buf, int *tbl, int *out);
 extern void FUN_0018ec60(int a, int b);
 
 #define ST(r) (*(unsigned char *)&(r)->f94)
@@ -59,14 +59,14 @@ int FUN_0018e810(int a)
                 } else {
                     p = (int *)((int)&g_charRes[0].f78 + off);
                     *p = heap_allocFirstFit64(0x183800);
-                    FUN_00198200(buf, g_9bd430, p);
+                    file_createLoadFileToBufferTask(buf, g_9bd430, p);
                     ST(r) = ST(r) + 1;
                 }
             }
             break;
         case 1:
             if (FUN_00198080(0, 0) != -2) {
-                FUN_00197ff0();
+                file_resetLoadStatus();
                 ST(r) = ST(r) + 1;
             }
             break;
@@ -74,7 +74,7 @@ int FUN_0018e810(int a)
             FUN_0018ec60(a, s);
             *slot = s;
             g_charResCount++;
-            FUN_00197ff0();
+            file_resetLoadStatus();
             return 1;
         }
         return 0;

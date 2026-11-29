@@ -5,9 +5,9 @@
 #define FUN_0015e9e0 FUN_0015e9e0_shared_h
 #define FUN_0018e750 FUN_0018e750_shared_h
 #define FUN_0018f420 FUN_0018f420_shared_h
-#define FUN_0018f4b0 FUN_0018f4b0_shared_h
-#define FUN_0019b970 FUN_0019b970_shared_h
-#define FUN_0019be10 FUN_0019be10_shared_h
+#define file_loadListStep FUN_0018f4b0_shared_h
+#define file_createMesFontLoadTask FUN_0019b970_shared_h
+#define file_createMesDataLoadTask FUN_0019be10_shared_h
 #define FUN_001a58d0 FUN_001a58d0_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
@@ -16,9 +16,9 @@
 #undef FUN_0015e9e0
 #undef FUN_0018e750
 #undef FUN_0018f420
-#undef FUN_0018f4b0
-#undef FUN_0019b970
-#undef FUN_0019be10
+#undef file_loadListStep
+#undef file_createMesFontLoadTask
+#undef file_createMesDataLoadTask
 #undef FUN_001a58d0
 #undef FUN_003036d0
 
@@ -39,12 +39,12 @@ extern void FUN_0018f420(int *);
 extern void FUN_003036d0(char *);
 extern int FUN_003036a0(void);
 extern void FUN_00322030(void);
-extern int FUN_0018f4b0(char *, int);
+extern int file_loadListStep(char *, int);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
-extern void FUN_00197ff0(void);
-extern void FUN_0019b970(void);
+extern void file_resetLoadStatus(void);
+extern void file_createMesFontLoadTask(void);
 extern signed char FUN_0019c100(void);
-extern void FUN_0019be10(int);
+extern void file_createMesDataLoadTask(int);
 extern void snd_loadBank(int);
 extern void FUN_001a58d0(void);
 extern void scene_WinQuoteDirectorLoop(int);
@@ -104,44 +104,44 @@ void FUN_0015dc30(int p)
         g_9b448a = ++n;
         g_360d74 = n;
         FUN_003036d0(s_360d70);
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9b4130++;
         break;
     case 3:
         if (FUN_003036a0()) {
             FUN_00322030();
-            FUN_0018f460();
+            file_clearLoadBuffers();
             g_9b4130++;
         }
         break;
     case 4:
-        if (FUN_0018f4b0(s_361ce8, 1)) {
+        if (file_loadListStep(s_361ce8, 1)) {
             int *q = g_9bbb70;
             i = 0;
             do {
                 FUN_003221b0(*q, 0, s_360d70, s_360d80, s_360f90, 0, 0);
                 q++;
             } while (++i == 0);
-            FUN_0018f460();
+            file_clearLoadBuffers();
             g_9b4130++;
         }
         break;
     case 5:
-        if (FUN_0018f4b0(s_361cf0, 1)) {
+        if (file_loadListStep(s_361cf0, 1)) {
             g_9b4108 = g_9bbb70[0];
-            FUN_0018f460();
+            file_clearLoadBuffers();
             g_9b4130++;
         }
         break;
     case 6:
-        FUN_0019b970();
+        file_createMesFontLoadTask();
         g_9b4130++;
     case 7:
         if (FUN_0019c100() == 1)
             g_9b4130++;
         break;
     case 8:
-        FUN_0019be10(0);
+        file_createMesDataLoadTask(0);
         g_9b4130++;
     case 9:
         if (FUN_0019c100() == 1)

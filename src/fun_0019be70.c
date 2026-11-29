@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern signed char g_9bd570;
 extern int g_9bd510;
 
@@ -12,7 +12,7 @@ void FUN_0019be70(void *arg)
 
     switch (p->st) {
     case 0:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd570 = 0;
         g_9bd4d8 = 0;
         g_9bd4e0 = 0;

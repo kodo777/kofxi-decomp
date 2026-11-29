@@ -44,7 +44,7 @@ void FUN_0019ba00(void *arg)
             st[1] = 0x30;
         break;
     case 0x20:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd570 = 0;
         g_9bd4d8 = 0;
         g_9bd4e0 = 0;
@@ -55,7 +55,7 @@ void FUN_0019ba00(void *arg)
         if (r == 1) st[1] = 0x22;
         break;
     case 0x22:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd568 = 0;
         g_9bd4e8 = 0;
         g_9bd4f0 = 0;
@@ -73,7 +73,7 @@ void FUN_0019ba00(void *arg)
         }
         break;
     case 0x30:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd570 = 0;
         g_9bd4d8 = 0;
         g_9bd4e0 = 0;
@@ -84,7 +84,7 @@ void FUN_0019ba00(void *arg)
         if (r == 1) st[1] = 0x32;
         break;
     case 0x32:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd568 = 0;
         g_9bd4e8 = 0;
         g_9bd4f0 = 0;
@@ -104,7 +104,7 @@ void FUN_0019ba00(void *arg)
         }
         break;
     case 0x40:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd570 = 0;
         g_9bd4d8 = 0;
         g_9bd4e0 = 0;
@@ -117,7 +117,7 @@ void FUN_0019ba00(void *arg)
         }
         break;
     case 0x50:
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bd570 = 0;
         g_9bd4d8 = 0;
         g_9bd4e0 = 0;

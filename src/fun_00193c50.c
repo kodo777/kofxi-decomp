@@ -3,8 +3,9 @@
 extern signed char g_9bcf28;
 int FUN_00323b40(int a, int b);
 
-/* FUN_00193c50 0x193C50, 192 bytes */
-void FUN_00193c50(void)
+/* scene_Id30AFadeLoop 0x193C50, 192 bytes */
+/* desc: State of the scene 0x30A load task that waits on the fade and request, then sets the scene's ready flag. */
+void scene_Id30AFadeLoop(void)
 {
     switch (g_9bcf28) {
     case 0:

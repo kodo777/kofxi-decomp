@@ -71,7 +71,7 @@ void FUN_00329960(int a)
         g_1dcf2a8 = 33;
     case 33:
         FUN_003036d0(s_3d16b8);
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_1dcf2a8 = 34;
         g_9bbb70[0] = 0;
         g_9bbb70[1] = 0;
@@ -114,10 +114,10 @@ void FUN_00329960(int a)
             p = &w1[0];
             break;
         }
-        if (FUN_0018f4b0(p, 1)) {
+        if (file_loadListStep(p, 1)) {
             FUN_003225e0(g_9bbb70[0], 0, s_3d16b8, 0, 0);
             g_1dcf2a8 = 0;
-            FUN_0018f460();
+            file_clearLoadBuffers();
             scene_change((SceneFn)FUN_00329d90, a);
         }
         return;

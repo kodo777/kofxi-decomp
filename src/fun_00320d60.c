@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_00322030(void);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern void side_resetByMode(void);
 extern void FUN_00153830(void);
 extern int FUN_003211f0(unsigned char *p);
@@ -24,7 +24,7 @@ int FUN_00320d60(void)
     FUN_0017e850();
     FUN_0017dba0();
     FUN_0015c2f0();
-    FUN_00197ff0();
+    file_resetLoadStatus();
     charRes_resetAll();
     FUN_00150940();
     FUN_003206c0();

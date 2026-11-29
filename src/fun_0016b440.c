@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 
 extern void FUN_00189fe0(int);
 extern char *FUN_0018a010(int a);
-extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
+extern unsigned *actor_getAnimScript(int a, unsigned short b, unsigned char c);
 
 /* bullet_startPendingAnim 0x16B440, 192 bytes */
 #pragma push
@@ -17,7 +17,7 @@ void bullet_startPendingAnim(Actor *p)
     q = (unsigned char *)((char *)p) + 0x314;
     FUN_00189fe0(p->id);
     FUN_0018a010(p->id);
-    FUN_0018d960(p->id, p->hea, p->b0f7);
+    actor_getAnimScript(p->id, p->hea, p->b0f7);
     q[0x8b] |= 0x3f;
     p->flags270 &= 0x600;
     FUN_00141b90(((char *)p));

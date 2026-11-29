@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0018a520 0x18A520, 272 bytes */
-int FUN_0018a520(unsigned char side)
+/* side_countRemainingMembers 0x18A520, 272 bytes */
+/* desc: Counts the side's team members that are not knocked out, or in the other play styles those with a non-negative member
+ * value. */
+int side_countRemainingMembers(unsigned char side)
 {
     int n = 0;
     int i;

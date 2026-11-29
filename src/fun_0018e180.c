@@ -2,8 +2,9 @@
 
 extern unsigned short *FUN_0018e310(unsigned char a, unsigned char b);
 
-/* FUN_0018e180 0x18E180, 352 bytes */
-unsigned char FUN_0018e180(int f, int id, int idx, int off, int t)
+/* actor_getAnimFrameAttr 0x18E180, 352 bytes */
+/* desc: Reads the per-frame byte of the character's animation attribute table selected by the id flags, animation index and frame. */
+unsigned char actor_getAnimFrameAttr(int f, int id, int idx, int off, int t)
 {
     unsigned short *p;
     int o;

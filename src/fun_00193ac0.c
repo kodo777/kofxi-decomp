@@ -11,12 +11,13 @@ extern char s_364e40[];
 extern int g_9bbb70[];
 extern void FUN_00322030(float *p);
 extern int FUN_001983b0(int a);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern int FUN_003036a0(float *p);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 
-/* FUN_00193ac0 0x193AC0, 400 bytes */
-void FUN_00193ac0(int arg)
+/* scene_Id30ALoadTask 0x193AC0, 400 bytes */
+/* desc: Task created by scene 0x30A that loads its resources and file, then switches to the fade state. */
+void scene_Id30ALoadTask(int arg)
 {
     int t;
     float f = g_365bb8;
@@ -40,20 +41,20 @@ void FUN_00193ac0(int arg)
         g_9bcf28 = 0x21;
     case 0x21:
         FUN_003036d0(s_365bb0);
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9bcf28 = 0x22;
-        FUN_0018f460();
+        file_clearLoadBuffers();
         break;
     case 0x22:
         if (FUN_003036a0(p))
             g_9bcf28 = 0x30;
         break;
     case 0x30:
-        if (FUN_0018f4b0((int *)p, 1)) {
+        if (file_loadListStep((int *)p, 1)) {
             FUN_003221b0(g_9bbb70[0], 0, s_365bb0, s_364e38, s_364e40, 0, 0);
             g_9bcf28 = 0;
-            FUN_0018f460();
-            scene_change((SceneFn)FUN_00193c50, arg);
+            file_clearLoadBuffers();
+            scene_change((SceneFn)scene_Id30AFadeLoop, arg);
         }
         break;
     }

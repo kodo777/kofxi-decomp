@@ -54,7 +54,7 @@ typedef struct Buf18c {
 extern void *FUN_0019f590(void *p, int v, int n);
 extern Ob18c *FUN_00189fe0(unsigned int a);
 extern unsigned int FUN_0018de80(Ob18c *o);
-extern short FUN_0018e020(int a, unsigned short b, int c);
+extern short actor_getAttackParam(int a, unsigned short b, int c);
 extern int FUN_0018c2d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int FUN_0018c4d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int FUN_0018c600(unsigned int, int, int, unsigned int, int, int, int, int, void *);
@@ -89,8 +89,8 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
         switch (kind) {
         case 0: {
             int t;
-            s3->f4DC += FUN_0018e020(s4->fEA, s0, 11);
-            a->f4DC = a->f4DC + (short) (FUN_0018e020(s4->fEA, s0, 13) + 1);
+            s3->f4DC += actor_getAttackParam(s4->fEA, s0, 11);
+            a->f4DC = a->f4DC + (short) (actor_getAttackParam(s4->fEA, s0, 13) + 1);
             if (s4->f494 & 0x400000) {
                 s1 = 1;
             } else {
@@ -98,14 +98,14 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             }
             s2 = (short) FUN_0018c2d0(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             s6 = (short) FUN_0018c600(FUN_0018de80(a), a->fEA, a->fF8, FUN_0018de80(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
-            fp = (short) FUN_0018e020(s4->fEA, s0, 15) * 100;
+            fp = (short) actor_getAttackParam(s4->fEA, s0, 15) * 100;
             t = FUN_00190d70((short) s2);
             a->f4EC = a->f4EC - (short) FUN_00190dd0(s4->fDC, t);
             a->f4EE = maxS16(a->f4EE, (short) t);
             break;
         }
         case 1: {
-            int x = FUN_0018e020(s4->fEA, s0, 11);
+            int x = actor_getAttackParam(s4->fEA, s0, 11);
             if (x != 0) {
                 short v = (short)x / 4;
                 if (v != 0) {
@@ -121,7 +121,7 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             break;
         }
         case 2: {
-            int x = FUN_0018e020(s4->fEA, s0, 11);
+            int x = actor_getAttackParam(s4->fEA, s0, 11);
             if (x != 0) {
                 short v = (short)x / 4;
                 if (v != 0) {

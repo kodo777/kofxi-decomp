@@ -33,7 +33,7 @@ void stage_load(signed char stage)
             g_92ef80 = 0;
             g_92ef78 = 0;
         }
-        FUN_0018f2b0(2);
+        file_freeResGroup(2);
         FUN_0019f300(s_35e7b8);
         FUN_0019f300(s_35e7c0);
     }

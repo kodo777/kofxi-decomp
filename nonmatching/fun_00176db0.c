@@ -89,7 +89,7 @@ void FUN_00176db0(char *p)
             FUN_001a5130(g_9bad78, g_9ba780, (int)p);
             if (FUN_00176a20(id)) {
                 var = FUN_00178470(id, var);
-                FUN_00197ff0();
+                file_resetLoadStatus();
                 FUN_0018d6f0(g_3dd858, var, 3);
             }
             var = FUN_001a5270(g_9bad78, (int)p);

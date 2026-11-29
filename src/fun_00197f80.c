@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_001b04a0(int p);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern int g_9bd3a0;
 extern int g_9bd3b0[32];
 
@@ -15,6 +15,6 @@ void slots32_release(void)
             g_9bd3b0[i] = 0;
         }
     }
-    FUN_00197ff0();
+    file_resetLoadStatus();
     g_9bd3a0 = 0;
 }

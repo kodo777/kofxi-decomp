@@ -4,7 +4,7 @@ extern unsigned char g_1dcf360;
 extern unsigned char g_9e9700[];
 extern int g_9e9708[];
 extern int g_9bd430[];
-extern void FUN_00198200(char *a0, int *out, int *a2);
+extern void file_createLoadFileToBufferTask(char *a0, int *out, int *a2);
 extern void FUN_0032d010(char *a, int n);
 
 #define ODD(src) \
@@ -27,7 +27,7 @@ extern void FUN_0032d010(char *a, int n);
             p = &g_9e9708[i]; \
             *p = FUN_001a4c80(0x183800); \
             g_9e9700[i] = s0; \
-            FUN_00198200(buf, g_9bd430, p); \
+            file_createLoadFileToBufferTask(buf, g_9bd430, p); \
             g_1dcf360 = g_1dcf360 + 1; \
         } \
         break;
@@ -35,7 +35,7 @@ extern void FUN_0032d010(char *a, int n);
 #define EVEN \
         r = FUN_00198080(0, 0); \
         if (r == -2) break; \
-        FUN_00197ff0(); \
+        file_resetLoadStatus(); \
         g_1dcf360 = g_1dcf360 + 1;
 
 /* FUN_0032d410 0x32D410, 2160 bytes */
@@ -76,7 +76,7 @@ void FUN_0032d410(void)
     case 12:
         r = FUN_00198080(0, 0);
         if (r == -2) break;
-        FUN_00197ff0();
+        file_resetLoadStatus();
     case 13:
         g_1dcf360 = 0xFF;
         break;

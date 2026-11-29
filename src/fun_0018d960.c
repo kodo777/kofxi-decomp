@@ -1,8 +1,9 @@
 #include "symbols.h"
 
 
-/* FUN_0018d960 0x18D960, 240 bytes */
-unsigned short *FUN_0018d960(unsigned int flags, unsigned short a, unsigned char b, unsigned short *p)
+/* actor_getAnimScript 0x18D960, 240 bytes */
+/* desc: Returns the animation script for an index from the character resource table selected by the actor id flags. */
+unsigned short *actor_getAnimScript(unsigned int flags, unsigned short a, unsigned char b, unsigned short *p)
 {
     unsigned char i = g_charSlot[a];
     unsigned short v;

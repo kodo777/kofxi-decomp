@@ -4,7 +4,7 @@
  * character/resource id, map it through g_charSlot[id] and return one member.
  * Layout confirmed by charRes_clear (27 ints, 6 shorts, 7 ints, 1 byte; 0x98 stride from charRes_resetAll/charRes_get).
  * Meanings are guesses: 0x28/0x30/0x38 (int) + 0x2C/0x34/0x3C (offset tables) are picked by the object flag classes
- * 0x8300 / 0x600C00 / 0x1803000 in FUN_0018d890/FUN_0018d960; the offset tables are u16 offsets from the table start,
+ * 0x8300 / 0x600C00 / 0x1803000 in FUN_0018d890/actor_getAnimScript; the offset tables are u16 offsets from the table start,
  * 0xFFFF = use entry 0. Member names stay offset-based until the loader is matched. */
 #ifndef CHARRES_H
 #define CHARRES_H
@@ -15,7 +15,7 @@ typedef struct CharRes {
     int f20;                   /* 0x20 returned by FUN_0018dd60 (confirmed int) */
     int f24;                   /* 0x24 returned by FUN_0018da50 (confirmed int) */
     int f28;                   /* 0x28 class 0x8300 value, FUN_0018d890 (confirmed int; was symbol g_moveTbl) */
-    unsigned short *f2c;       /* 0x2C class 0x8300 offset table, FUN_0018d960 (confirmed) */
+    unsigned short *f2c;       /* 0x2C class 0x8300 offset table, actor_getAnimScript (confirmed) */
     int f30;                   /* 0x30 class 0x600C00 value (g_moveTblB) */
     unsigned short *f34;       /* 0x34 class 0x600C00 offset table */
     int f38;                   /* 0x38 class 0x1803000 value (g_moveTblC) */

@@ -9,7 +9,7 @@ void result_loadCheckLoad(int a)
 {
     int id = *(volatile unsigned char *)(*(int *)(a + 16) + 188);
     if (FUN_00176da0((short)id) != 0) {
-        FUN_0019b970();
+        file_createMesFontLoadTask();
         scene_change(result_loadWaitLoad, a);
         return;
     }

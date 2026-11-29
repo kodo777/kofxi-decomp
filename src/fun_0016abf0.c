@@ -1,8 +1,8 @@
 #include "symbols.h"
 
 extern char *FUN_0018a010(int a);
-extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
-extern short FUN_0018e020(unsigned short a, unsigned short b, unsigned char c);
+extern unsigned *actor_getAnimScript(int a, unsigned short b, unsigned char c);
+extern short actor_getAttackParam(unsigned short a, unsigned short b, unsigned char c);
 extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 
@@ -29,7 +29,7 @@ void actor_startPartnerAnim(char *p)
         if (*(short *)(p + 0x50c) == 0xffff)
             *(short *)(p + 0x50c) = id;
     }
-    r = FUN_0018d960(*(int *)(p + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(p + 0xf7));
+    r = actor_getAnimScript(*(int *)(p + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(p + 0xf7));
     if ((id & 0xffff) < *r) {
         struct { unsigned char a, b, c, d; } *e = (void *)(r + 1);
         a = e[id & 0xffff].a;
@@ -49,10 +49,10 @@ void actor_startPartnerAnim(char *p)
     *(unsigned short *)(s + 0xf2) = 0xffff;
     *(unsigned short *)(s + 0xf4) = 0xffff;
     *(int *)(s + 0x498) |= 0x20;
-    st = FUN_0018e180(*(volatile int *)(s + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec), 1);
-    *(short *)(s + 0x4da) += FUN_0018e020(*(unsigned short *)(s + 0xea), st, 10);
-    *(short *)(t + 0x4da) += FUN_0018e020(*(unsigned short *)(s + 0xea), st, 12);
-    fl = FUN_0018e180(*(volatile int *)(s + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec), 0);
+    st = actor_getAnimFrameAttr(*(volatile int *)(s + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec), 1);
+    *(short *)(s + 0x4da) += actor_getAttackParam(*(unsigned short *)(s + 0xea), st, 10);
+    *(short *)(t + 0x4da) += actor_getAttackParam(*(unsigned short *)(s + 0xea), st, 12);
+    fl = actor_getAnimFrameAttr(*(volatile int *)(s + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7), *(unsigned short *)(s + 0xec), 0);
     *(int *)(s + 0x49c) &= ~0xc00;
     if (fl & 1) *(int *)(s + 0x49c) |= 0x400;
     if (fl & 2) *(int *)(s + 0x49c) |= 0x800;
@@ -69,6 +69,6 @@ void actor_startPartnerAnim(char *p)
         break;
     }
     *(unsigned char *)(s + 0x3ec) = c;
-    side_addI44((*(unsigned *)(s + 0xdc) & 0xc) >> 2, FUN_0018e020(*(unsigned short *)(s + 0xea), st, 14) * 100);
-    FUN_001899c0(p, id);
+    side_addI44((*(unsigned *)(s + 0xdc) & 0xc) >> 2, actor_getAttackParam(*(unsigned short *)(s + 0xea), st, 14) * 100);
+    actor_setAnimSubScript(p, id);
 }

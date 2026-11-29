@@ -6,11 +6,12 @@ typedef struct {
     int  c;
     char e;
 } TD;
-void FUN_00198140(int a0, int *out, int a2);
-void FUN_00198200(int a0, int *out, int a2);
+void file_createLoadFileTask(int a0, int *out, int a2);
+void file_createLoadFileToBufferTask(int a0, int *out, int a2);
 
-/* FUN_00198140 0x198140, 192 bytes */
-void FUN_00198140(int a0, int *out, int a2)
+/* file_createLoadFileTask 0x198140, 192 bytes */
+/* desc: Creates the "LoadFile" task that loads the named file into a newly allocated block. */
+void file_createLoadFileTask(int a0, int *out, int a2)
 {
     Task *t = task_create(FUN_0032ca40, "LoadFile", 63, 60, 0);
     TD *d;
@@ -31,8 +32,9 @@ void FUN_00198140(int a0, int *out, int a2)
     }
     d->c = 0;
 }
-/* FUN_00198200 0x198200, 192 bytes */
-void FUN_00198200(int a0, int *out, int a2)
+/* file_createLoadFileToBufferTask 0x198200, 192 bytes */
+/* desc: Creates the "LoadFile" task in the mode that loads into the already allocated destination block. */
+void file_createLoadFileToBufferTask(int a0, int *out, int a2)
 {
     Task *t = task_create(FUN_0032ca40, "LoadFile", 63, 60, 0);
     TD *d;

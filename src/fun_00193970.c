@@ -21,6 +21,6 @@ void FUN_00193980(int p)
     scene_setNext(FUN_0019d740);
     g_9bcf20 = 0;
     g_9bcf28 = 0;
-    task_create(FUN_00193ac0, s_3de8f0, 9, 4, 0);
-    scene_change(FUN_00193a30, p);
+    task_create(scene_Id30ALoadTask, s_3de8f0, 9, 4, 0);
+    scene_change(scene_Id30ALoop, p);
 }

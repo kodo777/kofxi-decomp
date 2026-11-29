@@ -3,8 +3,9 @@
 
 extern void actor_startPartnerAnim(char *p);
 
-/* FUN_00186b00 0x186B00, 160 bytes */
-void FUN_00186b00(char *p)
+/* actor_startAnimIfOffscreen 0x186B00, 160 bytes */
+/* desc: Starts animation 87 on the actor when its x position is more than 128 outside the camera view. */
+void actor_startAnimIfOffscreen(char *p)
 {
     short lo = g_cam.viewLeft - 128;
     short hi = g_cam.viewRight + 128;

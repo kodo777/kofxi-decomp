@@ -79,7 +79,7 @@ extern short FUN_00180640(O1810 *a, void *b);
 extern void FUN_0018b4f0(O1810 *p);
 extern int FUN_0018b570(O1810 *p);
 extern void FUN_00180130(O1810 *p);
-extern void FUN_00180170(O1810 *p);
+extern void actor_clearContactRequests(O1810 *p);
 extern void FUN_001800f0(O1810 *p);
 extern void FUN_0018c780(O1810 *p, int a);
 extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
@@ -207,7 +207,7 @@ short FUN_001810e0(O1810 *o)
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
             FUN_00180c40(o, o->f57d, 0);
-            FUN_00180170(o);
+            actor_clearContactRequests(o);
             o->f534 = 0;
             FUN_0017f860(o, o->f534);
             if (!(o->f36e & 0x10))
@@ -221,7 +221,7 @@ short FUN_001810e0(O1810 *o)
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
             FUN_00180c40(o, o->f57d, 0);
-            FUN_00180170(o);
+            actor_clearContactRequests(o);
             if (!(o->f36e & 0x10)) {
                 if (s->f5dc)
                     v = s->f5dc;
@@ -242,7 +242,7 @@ short FUN_001810e0(O1810 *o)
                 FUN_0018c780(o, 0);
                 o->f57d = 0;
                 FUN_00180c40(o, o->f57d, 0);
-                FUN_00180170(o);
+                actor_clearContactRequests(o);
                 k = (s->f27f & 0xf0) >> 4;
                 n = k;
                 if (n) {
@@ -254,7 +254,7 @@ short FUN_001810e0(O1810 *o)
             } else {
             FUN_0018c780(o, 0);
             FUN_00180c40(o, o->f57d, flags);
-            FUN_00180170(o);
+            actor_clearContactRequests(o);
             k = (s->f27f & 0xf0) >> 4;
             if (o->f57d)
                 o->f534 = flags;
@@ -284,7 +284,7 @@ short FUN_001810e0(O1810 *o)
     if (o->f35c == 1) {
     s = o->f364;
     if (!(s->fdc & 0x300)) {
-        FUN_00180170(o);
+        actor_clearContactRequests(o);
         return -1;
     }
     if (o->f287 & 2)
@@ -315,7 +315,7 @@ short FUN_001810e0(O1810 *o)
         o->f57d = actor_lookupHitStopValue(o, 1, 0);
         FUN_00180c40(o, o->f57d, 0);
     }
-    FUN_00180170(o);
+    actor_clearContactRequests(o);
     return r;
     }
     return -1;

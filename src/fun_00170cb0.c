@@ -27,7 +27,7 @@ extern char s_3635c0[];
 extern char s_363428[];
 extern char s_363430[];
 extern int FUN_001983b0(int a);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern void FUN_00322030();
 extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
@@ -74,7 +74,7 @@ void scene_ContinueDirectorTask(int p)
         g_9b4850 = 0x21;
     case 0x21:
         FUN_003036d0(s_363420);
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9b4850 = 0x22;
         g_9bbb70[0] = 0;
         g_9bbb70[1] = 0;
@@ -86,10 +86,10 @@ void scene_ContinueDirectorTask(int p)
         }
         break;
     case 0x30:
-        if (FUN_0018f4b0((int *)pf, 1) != 0) {
+        if (file_loadListStep((int *)pf, 1) != 0) {
             FUN_003221b0(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
             g_9b4850 = 0;
-            FUN_0018f460();
+            file_clearLoadBuffers();
             scene_change(scene_ContinueCountdownLoop, p);
         }
         return;
@@ -198,7 +198,7 @@ void scene_CntDemoBDirectorTask(int p)
         g_9b4828 = 0x21;
     case 0x21:
         FUN_003036d0(s_3635c0);
-        FUN_00197ff0();
+        file_resetLoadStatus();
         g_9b4828 = 0x22;
         g_9bbb70[0] = 0;
         D_9BBB74 = 0;
@@ -206,20 +206,20 @@ void scene_CntDemoBDirectorTask(int p)
     case 0x22:
         if (FUN_003036a0() != 0) {
             g_9b4828 = 0x30;
-            FUN_00197ff0();
-            FUN_0018f460();
+            file_resetLoadStatus();
+            file_clearLoadBuffers();
             FUN_00322030();
         }
         return;
     case 0x30:
-        if (FUN_0018f4b0((int *)s_3635b8, 1) != 0) {
+        if (file_loadListStep((int *)s_3635b8, 1) != 0) {
             q = g_9bbb70;
             i = 0;
             do {
                 FUN_003221b0(*q, 0, s_3635c0, s_363428, s_363430, 0, 0);
                 q++;
             } while (++i == 0);
-            FUN_0018f460();
+            file_clearLoadBuffers();
             g_9b4828 = 0;
             scene_change(FUN_00171380, p);
         }

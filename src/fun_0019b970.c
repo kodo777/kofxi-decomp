@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_0019ba00(void);
 
-/* FUN_0019b970 0x19B970, 144 bytes */
-void FUN_0019b970(void)
+/* file_createMesFontLoadTask 0x19B970, 144 bytes */
+/* desc: Resets the message font globals and creates the "MES FONT LOAD" task. */
+void file_createMesFontLoadTask(void)
 {
     Task *t;
     g_9bd580 = 15.0f;

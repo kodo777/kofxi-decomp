@@ -2,8 +2,9 @@
 
 extern unsigned char *FUN_0018de30(int a, int b);
 
-/* FUN_0018e020 0x18E020, 352 bytes */
-short FUN_0018e020(unsigned char a, unsigned short b, unsigned char c)
+/* actor_getAttackParam 0x18E020, 352 bytes */
+/* desc: Reads one field of an 18-byte per-character attack record, such as the gauge or score amounts. */
+short actor_getAttackParam(unsigned char a, unsigned short b, unsigned char c)
 {
     short r = 0;
     unsigned char *p = FUN_0018de30(a, 0);

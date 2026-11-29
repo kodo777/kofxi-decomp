@@ -34,7 +34,7 @@ void FUN_00186570(char *obj)
         }
     }
     if (notDone) {
-        FUN_00186b00(p);
+        actor_startAnimIfOffscreen(p);
     }
     FUN_00185fb0(p);
 }

@@ -12,6 +12,6 @@ void scene_Id06(int p)
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
     setSceneId(6);
-    FUN_0019b790();
+    gfx_loadFixFont();
     scene_change(FUN_001a0760, p);
 }

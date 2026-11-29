@@ -42,18 +42,18 @@ void scene_AttractRankingLoadTask(int arg)
     case 4:
         if (FUN_003036a0()) {
             g_4155c0++;
-            FUN_00197ff0();
-            FUN_0018f460();
+            file_resetLoadStatus();
+            file_clearLoadBuffers();
             FUN_00322030();
         }
         break;
     case 5:
-        if (FUN_0018f4b0((int *)s_35c438, 1)) {
+        if (file_loadListStep((int *)s_35c438, 1)) {
             i = 0;
             do {
                 FUN_003225e0(g_9bbb70[i], 0, s_35c428, 0, 0);
             } while (++i == 0);
-            FUN_0018f460();
+            file_clearLoadBuffers();
             g_4155c0 = 0;
             scene_change(scene_AttractRankingPagesLoop, arg);
         }

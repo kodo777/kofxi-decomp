@@ -12,8 +12,9 @@ typedef struct {
 extern char s_3de920[];
 extern void FUN_0032cdd0(void);
 
-/* FUN_001982c0 0x1982C0, 192 bytes */
-void FUN_001982c0(int a0, int *out, int a2)
+/* file_createLoadBcccFileTask 0x1982C0, 192 bytes */
+/* desc: Creates the "LoadBCCCFile" task for the named file. */
+void file_createLoadBcccFileTask(int a0, int *out, int a2)
 {
     Task *t = task_create(FUN_0032cdd0, s_3de920, 63, 76, 0);
     TD *d;

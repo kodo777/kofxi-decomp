@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00180170 0x180170, 32 bytes */
-void FUN_00180170(char *p)
+/* actor_clearContactRequests 0x180170, 32 bytes */
+/* desc: Clears the two pending request byte groups at actor+0x35C and +0x36C after the contact handlers have consumed them. */
+void actor_clearContactRequests(char *p)
 {
     p[860] = 0;
     p[861] = 0;

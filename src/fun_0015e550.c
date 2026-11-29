@@ -9,7 +9,7 @@ void FUN_0015e550(void)
 {
     FUN_0019f300(s_360d70);
     FUN_00322a70();
-    FUN_0019acb0();
+    file_releaseMesData();
     FUN_0019adb0();
     FUN_0018f420((int *)g_9b4108);
     FUN_0018f420((int *)g_9b4110);

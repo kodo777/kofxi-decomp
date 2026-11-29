@@ -274,13 +274,13 @@ void FUN_001354a0(int arg)
     case 0x22:
         if (FUN_003036a0()) {
             g_4158c0 = 0x30;
-            FUN_00197ff0();
-            FUN_0018f460();
+            file_resetLoadStatus();
+            file_clearLoadBuffers();
         }
         break;
     case 0x30:
         FUN_003221b0(FUN_0032c8b0(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
-        FUN_0018f460();
+        file_clearLoadBuffers();
         g_4158c0 = 0x40;
         FUN_0014bd10();
         break;

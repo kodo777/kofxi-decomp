@@ -2,8 +2,9 @@
 extern void FUN_0019f300(char *s);
 extern void pool_freeBlockCoalesce(int p);
 
-/* FUN_0019acb0 0x19ACB0, 256 bytes */
-void FUN_0019acb0(void)
+/* file_releaseMesData 0x19ACB0, 256 bytes */
+/* desc: Frees the message font and message data blocks and releases the slots. */
+void file_releaseMesData(void)
 {
     int *p;
     slots32_release();

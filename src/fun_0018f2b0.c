@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018f2b0 0x18F2B0, 304 bytes */
-void FUN_0018f2b0(unsigned short a)
+/* file_freeResGroup 0x18F2B0, 304 bytes */
+/* desc: Frees the four resource blocks of the selected group and releases the slots. */
+void file_freeResGroup(unsigned short a)
 {
     switch (a) {
     case 0:

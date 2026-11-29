@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *FUN_0018a010(unsigned o);
-extern int FUN_0018a520(unsigned char side);
+extern int side_countRemainingMembers(unsigned char side);
 
 /* FUN_0013f120 0x13F120, 576 bytes */
 int FUN_0013f120(int idx, char *o)
@@ -34,22 +34,22 @@ int FUN_0013f120(int idx, char *o)
     }
     switch (k) {
     case 0:
-        if (FUN_0018a520(a) < 3) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) < 3) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     case 1:
-        if (FUN_0018a520(a) < 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) < 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     case 2:
-        if (FUN_0018a520(a) < 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) < 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     case 3:
-        if (FUN_0018a520(a) >= 3) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) >= 3) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     case 4:
-        if (FUN_0018a520(a) >= 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) >= 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     case 5:
-        if (FUN_0018a520(a) >= 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
+        if (side_countRemainingMembers(a) >= 2) { *(unsigned short *)(o + 0x234) |= 0x20; return 0; }
         break;
     }
     *(unsigned short *)(o + 0x234) &= ~0x20;

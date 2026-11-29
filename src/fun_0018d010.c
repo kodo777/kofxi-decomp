@@ -1,12 +1,12 @@
 #include "symbols.h"
 
-extern int FUN_0018a520(int);
+extern int side_countRemainingMembers(int);
 extern int versus_clampedDiff(unsigned char);
 
 /* FUN_0018d010 0x18D010, 976 bytes */
 void FUN_0018d010(int arg0, int arg1, int arg2)
 {
-    short n = 3 - FUN_0018a520(arg2);
+    short n = 3 - side_countRemainingMembers(arg2);
     if (n <= 0) n = 0;
     switch (arg0) {
     case 0:

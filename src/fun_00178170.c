@@ -47,7 +47,7 @@ void FUN_00178170(int *arg)
                 break;
             }
             if (P68[5]) {
-                FUN_0019acb0();
+                file_releaseMesData();
                 g_9bd514 = 0;
             }
             *(unsigned short *) st = ((unsigned short *) P68)[2];
@@ -76,9 +76,9 @@ void FUN_00178170(int *arg)
     }
     if (FUN_00176a80(*(unsigned char *) &g_9bad70)) {
         g_9bd514 = 0;
-        FUN_0019acb0();
+        file_releaseMesData();
     }
-    if (FUN_00176a20(*(unsigned char *) &g_9bad70))FUN_0018f2b0(3);
+    if (FUN_00176a20(*(unsigned char *) &g_9bad70))file_freeResGroup(3);
     g_3637d8 = -1;
     g_9ba788 = 0;
     g_3637e0 = -1;

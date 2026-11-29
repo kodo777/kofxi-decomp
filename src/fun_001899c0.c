@@ -2,8 +2,9 @@
 
 extern unsigned short *FUN_0018db40();
 
-/* FUN_001899c0 0x1899C0, 144 bytes */
-void FUN_001899c0(void *arg0, int arg1)
+/* actor_setAnimSubScript 0x1899C0, 144 bytes */
+/* desc: Points actor+0x200 at the per-character sub-script entry for the given index and loads its first byte as the count. */
+void actor_setAnimSubScript(void *arg0, int arg1)
 {
     char *p = (char *)arg0;
     unsigned short *t = FUN_0018db40(*(int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));

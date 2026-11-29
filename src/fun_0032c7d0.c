@@ -21,8 +21,8 @@ void FUN_0032c7d0(void)
     g_9bd4e0 = 0;
     g_415d28 = 0;
     FUN_0032d1e0();
-    FUN_0018f460();
-    FUN_0018d5a0(0);
-    FUN_0018d5a0(1);
-    FUN_0018d5a0(2);
+    file_clearLoadBuffers();
+    file_clearResGroup(0);
+    file_clearResGroup(1);
+    file_clearResGroup(2);
 }

@@ -11,7 +11,7 @@ extern char s_3d0e00[];
 extern char s_3d0e10[];
 extern void FUN_00322030(float *);
 extern int FUN_001983b0(int);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern int FUN_003036a0(float *);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
 
@@ -41,8 +41,8 @@ void FUN_00328f50(int arg)
         g_1dcf058 = 33;
     case 33:
         FUN_003036d0(s_3d1618);
-        FUN_00197ff0();
-        FUN_0018f460();
+        file_resetLoadStatus();
+        file_clearLoadBuffers();
         g_1dcf058 = 34;
         return;
     case 34:
@@ -51,10 +51,10 @@ void FUN_00328f50(int arg)
         }
         break;
     case 48:
-        if (FUN_0018f4b0((int *)p, 1) != 0) {
+        if (file_loadListStep((int *)p, 1) != 0) {
             FUN_003221b0(g_9bbb70[0], 0, s_3d1618, s_3d0e00, s_3d0e10, 0, 0);
             g_1dcf058 = 0;
-            FUN_0018f460();
+            file_clearLoadBuffers();
             scene_change((SceneFn)FUN_003290f0, arg);
             snd_loadBank(3);
         }

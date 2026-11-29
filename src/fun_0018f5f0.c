@@ -13,7 +13,7 @@ extern char s_364290[];
 extern char s_3642a0[];
 extern char s_3642b0[];
 extern int FUN_003036a0(void);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 
 /* FUN_0018f5f0 0x18F5F0, 416 bytes */
@@ -40,14 +40,14 @@ int FUN_0018f5f0(void)
         break;
     case 0x22:
         if (FUN_003036a0()) {
-            FUN_0018f460();
-            FUN_00197ff0();
+            file_clearLoadBuffers();
+            file_resetLoadStatus();
             g_9bced0 = 0x30;
         }
         break;
     case 0x30:
         FUN_003221b0(FUN_0032c8b0(5, 0), 0, s_364290, s_3642a0, s_3642b0, 2, 0);
-        FUN_0018f460();
+        file_clearLoadBuffers();
         g_9bced0 = 0x40;
         break;
     case 0x40:

@@ -16,6 +16,6 @@ void FUN_001867a0(char *obj)
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);
     }
-    FUN_00186b00(p);
+    actor_startAnimIfOffscreen(p);
     FUN_00185fb0(p);
 }

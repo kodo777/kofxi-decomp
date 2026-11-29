@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_0018e020(int a, int b, int c);
+extern int actor_getAttackParam(int a, int b, int c);
 
 /* FUN_0018bc80 0x18BC80, 992 bytes */
 int FUN_0018bc80(int a0, int mask, int a2, int mode, int a4)
@@ -10,7 +10,7 @@ int FUN_0018bc80(int a0, int mask, int a2, int mode, int a4)
     int i;
     switch (mode) {
     case 0:
-        v = (short)FUN_0018e020(a0, a2, 2);
+        v = (short)actor_getAttackParam(a0, a2, 2);
         if (g_gameMode == 7) {
             if (g_challenge.flags & 0x80000000) {
                 if ((unsigned short)a0 == 16 && !(g_challenge.w0c & 0x80000000)) v = 0;
@@ -24,7 +24,7 @@ int FUN_0018bc80(int a0, int mask, int a2, int mode, int a4)
         }
         break;
     case 1:
-        v = (short)FUN_0018e020(a0, a2, 3);
+        v = (short)actor_getAttackParam(a0, a2, 3);
         if (g_gameMode == 7) {
             if (g_challenge.flags & 0x80000000) {
                 if ((unsigned short)a0 == 16 && !(g_challenge.w0c & 0x80000000)) v = 0;
@@ -39,14 +39,14 @@ int FUN_0018bc80(int a0, int mask, int a2, int mode, int a4)
         break;
     case 2:
     case 3:
-        v = (short)FUN_0018e020(a0, a2, 8);
+        v = (short)actor_getAttackParam(a0, a2, 8);
         if (g_gameMode == 7) {
             if (v) g_challenge.flags |= 0x40000;
             if (g_challenge.flags & 0x20000) v = 0;
         }
         break;
     default:
-        v = (short)FUN_0018e020(a0, a2, 2);
+        v = (short)actor_getAttackParam(a0, a2, 2);
         break;
     }
     for (i = 0; i < 32; i++) {

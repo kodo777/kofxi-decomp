@@ -4,8 +4,9 @@ typedef struct TaskData { char b0; char b1; char b2; } TaskData;
 
 extern char s_3def48[];
 
-/* FUN_0019be10 0x19BE10, 96 bytes */
-void FUN_0019be10(char arg)
+/* file_createMesDataLoadTask 0x19BE10, 96 bytes */
+/* desc: Creates the "MES DATA LOAD" task for the given message data index. */
+void file_createMesDataLoadTask(char arg)
 {
     TaskData *d;
     g_9bd4f8 = 0;

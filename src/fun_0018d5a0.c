@@ -1,6 +1,7 @@
 #include "symbols.h"
-/* FUN_0018d5a0 0x18D5A0, 160 bytes */
-void FUN_0018d5a0(int i)
+/* file_clearResGroup 0x18D5A0, 160 bytes */
+/* desc: Zeroes the four resource pointers of the selected group without freeing them. */
+void file_clearResGroup(int i)
 {
     switch (i) {
     case 0:

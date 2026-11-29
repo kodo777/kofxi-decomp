@@ -1,9 +1,10 @@
 #include "symbols.h"
-extern void FUN_00198140(int a0, int *out, int *a2);
-extern void FUN_00197ff0(void);
+extern void file_createLoadFileTask(int a0, int *out, int *a2);
+extern void file_resetLoadStatus(void);
 extern int g_9bd430[32];
 
-int FUN_0018f4b0(int *p, int n)
+/* desc: Starts loading a list of files into the load buffers and returns 1 once all loads have finished. */
+int file_loadListStep(int *p, int n)
 {
     int i;
     int *b;
@@ -15,7 +16,7 @@ int FUN_0018f4b0(int *p, int n)
         b = g_9bbb70;
         a = g_9bd430;
         do {
-            FUN_00198140(*p, a, b);
+            file_createLoadFileTask(*p, a, b);
             p++;
             b++;
             a++;
@@ -26,7 +27,7 @@ int FUN_0018f4b0(int *p, int n)
     r = FUN_00198080(0, n - 1);
     if (r == -1 || r == -6) {
         slots32_release();
-        FUN_00197ff0();
+        file_resetLoadStatus();
         return 1;
     }
     return 0;

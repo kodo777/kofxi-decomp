@@ -12,8 +12,8 @@ void FUN_0030d830(int arg0)
         case 0:
         case 1:
             FUN_003208d0();
-            FUN_0019b800(-1);
-            FUN_0019b8c0(14, 14, 15.5, 12, s_403618);
+            gfx_setStringColor(-1);
+            gfx_drawStringf(14, 14, 15.5, 12, s_403618);
             g_9bdae0 |= 2;
             g_9bda48 += 1;
             break;

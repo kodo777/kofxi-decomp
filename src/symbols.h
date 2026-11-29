@@ -170,7 +170,7 @@ extern char s_366148[];                /* 0x366148 */
 extern float g_3636f0[];               /* 0x3636F0 */
 extern float g_363790[];               /* 0x363790 */
 void gfx_drawString(float a, float b, float c, float d, char *p, char *q, int e, int f, int g, int h); /* 0x1788C0 */
-void FUN_0019b800(int a);           /* 0x19B800 */
+void gfx_setStringColor(int a);           /* 0x19B800 */
 extern unsigned char  g_9bace8;       /* 0x9BACE8 */
 extern unsigned char  g_4155d8;       /* 0x4155D8 */
 extern unsigned char  g_4155d0;       /* 0x4155D0 */
@@ -236,15 +236,15 @@ int FUN_0032cf90(void *p, int a);
 void FUN_0032c890(int idx, int val);
 extern int g_1dcf380,g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
-extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object, not 8-aligned slots); FUN_0018d5a0(i) clears row 2-i, FUN_0018d710 returns [2][0] (layout confirmed, meaning unknown) */
+extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object, not 8-aligned slots); file_clearResGroup(i) clears row 2-i, FUN_0018d710 returns [2][0] (layout confirmed, meaning unknown) */
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
 extern unsigned char g_415d28;
 void charRes_resetAll(void);   /* 0x18D430 */
 void FUN_0032d1e0(void);   /* 0x32D1E0 */
-int FUN_0018f460(void);   /* 0x18F460 */
+int file_clearLoadBuffers(void);   /* 0x18F460 */
 int *FUN_00189f20(unsigned int a);  /* 0x189F20 */
 extern int g_9bbb70[32];
-void FUN_0018d5a0(int a);  /* 0x18D5A0 */
+void file_clearResGroup(int a);  /* 0x18D5A0 */
 extern signed char    g_1dde8e8;
 void FUN_00339e90(int a, int b, int c);  /* 0x339E90 */
 void FUN_001a3180(void);  /* 0x1A3180 */
@@ -852,7 +852,7 @@ extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
 extern int  FUN_0032cf10(char *, int);   /* 0x32CF10 */
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
 extern void FUN_0018f5a0(void);       /* 0x18F5A0 */
-extern void FUN_00197ff0(void);       /* 0x197FF0 */
+extern void file_resetLoadStatus(void);       /* 0x197FF0 */
 extern int  g_1dc0390;                /* 0x1DC0390 */
 extern int  g_1dc03f8[];              /* 0x1DC03F8 */
 extern int  g_1dc0400[];              /* 0x1DC0400 */

@@ -3,7 +3,7 @@ extern int           g_9b4850;
 extern void gfx_setFadeColors(int, int, int);
 extern void task_initPool(void);
 extern void slots_releaseAll(void);
-extern void FUN_00197ff0(void);
+extern void file_resetLoadStatus(void);
 extern void side_setReady(void);
 /* scene_ContinueLoop 0x170A90, 80 bytes */
 extern char g_9b4868;
@@ -21,7 +21,7 @@ void scene_Continue(int p)
     sys_resetForScene();
     task_initPool();
     slots_releaseAll();
-    FUN_00197ff0();
+    file_resetLoadStatus();
     setSceneId(0x304);
     scene_setNext(FUN_0019d740);
     side_setReady();

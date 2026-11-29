@@ -10,7 +10,7 @@ extern short g_9bda68;
 extern unsigned char g_9bdb10;
 extern void FUN_0017db00(int);
 extern void FUN_003112f0(void);
-extern int FUN_0018a520(unsigned char);
+extern int side_countRemainingMembers(unsigned char);
 extern void FUN_00310510(int *p);
 
 /* FUN_003106e0 0x3106E0, 1776 bytes */
@@ -43,14 +43,14 @@ void FUN_003106e0(int arg0)
             *(signed char *)(p + 0x242) += 1;
         }
         c = p[5];
-        if (c != FUN_0018a520(i)) {
+        if (c != side_countRemainingMembers(i)) {
             *(signed char *)(p + 0x242) = 0;
         }
         p += 0x248;
     }
     if (g_gameMode == 8) {
-        FUN_0019b800(-1);
-        FUN_0019b8c0(14, 14, 15.5, 12, s_403618);
+        gfx_setStringColor(-1);
+        gfx_drawStringf(14, 14, 15.5, 12, s_403618);
         scene_change(FUN_0030e8c0, arg0);
         return;
     }
@@ -71,7 +71,7 @@ void FUN_003106e0(int arg0)
             }
             s0 = 0;
             for (i = 0; i < 2; i++) {
-                if (FUN_0018a520(i) == 0) {
+                if (side_countRemainingMembers(i) == 0) {
                     s0 += i + 1;
                 }
             }

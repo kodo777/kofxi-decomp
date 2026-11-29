@@ -97,8 +97,8 @@ void FUN_00131170(int arg)
     case 0x22:
         if (!FUN_003036a0())
             break;
-        FUN_00197ff0();
-        FUN_0018f460();
+        file_resetLoadStatus();
+        file_clearLoadBuffers();
         g_415958 = 0x23;
         break;
     case 0x23:
@@ -108,7 +108,7 @@ void FUN_00131170(int arg)
         break;
     case 0x30:
         FUN_003221b0(FUN_0032c8b0(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
-        FUN_0018f460();
+        file_clearLoadBuffers();
         g_415958 = 0x40;
         FUN_0014bd10();
         break;

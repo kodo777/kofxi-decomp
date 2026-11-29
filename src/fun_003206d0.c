@@ -9,7 +9,7 @@ int FUN_003206d0(void)
     int i;
     switch (g_1dc03f0) {
     case 0:
-        FUN_0018f460();
+        file_clearLoadBuffers();
         g_1dc03f0 = 0x10;
         g_1dc0390 = 0;
     case 0x10:
@@ -35,14 +35,14 @@ int FUN_003206d0(void)
         break;
     case 0x22:
         if (FUN_003036a0()) {
-            FUN_0018f460();
-            FUN_00197ff0();
+            file_clearLoadBuffers();
+            file_resetLoadStatus();
             g_1dc03f0 = 0x30;
         }
         break;
     case 0x30:
         FUN_003221b0(FUN_0032c8b0(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
-        FUN_0018f460();
+        file_clearLoadBuffers();
         g_1dc03f0 = 0x40;
         break;
     case 0x40:

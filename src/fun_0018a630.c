@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern int FUN_0018a520(int);
+extern int side_countRemainingMembers(int);
 
 /* FUN_0018a630 0x18A630, 368 bytes */
 int FUN_0018a630(int a0, int a1)
@@ -19,7 +19,7 @@ int FUN_0018a630(int a0, int a1)
   {
     return new_var;
   }
-  if (FUN_0018a520(a0) < 2)
+  if (side_countRemainingMembers(a0) < 2)
   {
     return 0xFF;
   }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_0018e020(int, int, int);
+extern int actor_getAttackParam(int, int, int);
 
 /* FUN_0018c120 0x18C120, 208 bytes */
 float FUN_0018c120(unsigned int a, int b, int c)
@@ -10,7 +10,7 @@ float FUN_0018c120(unsigned int a, int b, int c)
     float r;
     if (v < 3) {
         r = 1.0f;
-    } else if ((unsigned char)FUN_0018e020(b, c, 1) != 0) {
+    } else if ((unsigned char)actor_getAttackParam(b, c, 1) != 0) {
         int t = (int)((unsigned)v >> 1) * 5 + 25;
         r = (float)(100 - t) / 100.0f;
     } else {
