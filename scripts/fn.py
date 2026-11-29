@@ -6,7 +6,8 @@
   done UNIT                 requires a byte-identical image (make verify); marks the queue row `matched`; prints the commit message
   fail UNIT "reason"        moves src/<unit>.c to nonmatching/<unit>.c, drops the unit, re-splits, marks the row `failed`
   draft ADDR                m2c draft (also printed by next/info)
-  rename ADDR NAME confirmed|likely|guess   symbol + all references (src, calib, queue), then runs `make split` itself; refuses while a batch is running
+  rename ADDR NAME confirmed|likely|guess [--no-split]   symbol + all references (src, calib, queue), then runs `make split` itself
+                            (not with --no-split); refuses while a batch is running (except batch.sh's naming step, scripts/naming.py)
   donepending               units `done` marked matched but never committed (interrupted before the commit): batch.sh pre-flight re-checks and commits them
   recover                   drop units whose src was never committed (interrupted run), keeps the attempt in nonmatching/
   skip ADDR "reason" --human  marks a row `skip`: a human decision only (agents and batch.sh never skip; an agent that cannot match a row
@@ -246,7 +247,9 @@ elif cmd == 'fail':
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
     # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md
-    if batch_running(): sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
+    # batch.sh's own naming step (scripts/naming.py apply, KOFXI_NAMING_APPLY=1 on its command line; agents cannot set it) may rename
+    if batch_running() and os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
+    nosplit = '--no-split' in sys.argv; sys.argv = [x for x in sys.argv if x != '--no-split']   # the caller runs make split once (naming.py apply)
     addr, new, conf = int(sys.argv[2], 0), sys.argv[3], sys.argv[4]
     if conf not in ('confirmed', 'likely', 'guess'): sys.exit('confidence must be confirmed|likely|guess')
     if not re.match(r'^[A-Za-z_]\w*$', new): sys.exit('bad identifier')
@@ -263,6 +266,7 @@ elif cmd == 'rename':
         if u != t: open(f, 'w').write(u)
     q = open('docs/QUEUE.md').read(); open('docs/QUEUE.md', 'w').write(re.sub(r'(\| 0x%x \| )%s( \|)' % (addr, re.escape(old)), r'\g<1>%s\2' % new, q))
     print('renamed %s -> %s (%s)' % (old, new, conf))
+    if nosplit: sys.exit(0)
     r = make('split'); w = len(re.findall(r'(?m)^(?:Range check triggered|.*warning)', r.stdout + r.stderr))
     print('make split: rc %d, %d warning(s)' % (r.returncode, w))
     if r.returncode: sys.exit(r.stderr[-400:])

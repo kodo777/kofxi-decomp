@@ -1,0 +1,228 @@
+"""Naming tier (docs/TOOLS.md "Naming tier"): bundles of about 40 matched but unnamed functions, the CPU-built context an agent reads,
+and the checked application of its proposals.
+
+  python3 -I scripts/naming.py build [--size 40]      (re)create config/naming_bundles.tsv from the queue (keeps the status of bundles
+                                                      whose function list is unchanged)
+  python3 -I scripts/naming.py peek                    next bundle id with status todo (or `none`)
+  python3 -I scripts/naming.py context ID              write build/naming/ID.md (the agent's input) and print its path
+  python3 -I scripts/naming.py apply ID FILE           validate the proposals in FILE (addr<TAB>name<TAB>confidence<TAB>reason), rename
+                                                      with fn.py, make split + make verify; commit, or restore every touched file to HEAD
+                                                      on failure. Only batch.sh runs it (KOFXI_NAMING_APPLY=1); needs a clean tree.
+  python3 -I scripts/naming.py status                  bundles per status
+
+Bundles: matched queue rows still named FUN_xxxxxxxx, labelled with a subsystem (the most common prefix of the named functions within
+two calls, else of the nearest named function by address), ordered scene, hud/gfx, cam first (docs/PASS-PLAN.md), then by address."""
+import collections, glob, os, re, struct, subprocess, sys
+
+ELF = 'analysis/work/SLPS_256.60'
+GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))
+game = lambda a: any(lo <= a < hi for lo, hi in GAME)
+BUN = 'config/naming_bundles.tsv'
+PRIO = ['scene', 'hud', 'gfx', 'cam']
+UTIL = {'math', 'rand', 'array', 'pool', 'list', 'max', 'min', 'float', 'sce', 'task', 'slots', 'mem', 'str', 'debug', 'crash'}   # helpers called from everywhere: no subsystem
+NAME_RE = re.compile(r'^[a-z][a-z0-9]*_[A-Za-z][A-Za-z0-9]*$')
+RESERVED = set('auto break case char const continue default do double else enum extern float for goto if int long register return short '
+               'signed sizeof static struct switch typedef union unsigned void volatile while main'.split())
+
+def queue():
+    out = {}
+    for l in open('docs/QUEUE.md'):
+        c = [x.strip() for x in l.split('|')]
+        if len(c) > 9 and c[1].isdigit(): out[int(c[2], 16)] = (c[3], int(c[4]) if c[4].isdigit() else 0, c[8])
+    return out
+def symnames():
+    n = {}
+    for l in open('config/symbol_addrs.txt'):
+        m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
+        if m: n.setdefault(int(m.group(2), 16), m.group(1))
+    return n
+def unnamed(name): return re.match(r'(FUN|func)_[0-9a-fA-F]{8}$', name) is not None
+def prefix(name):
+    if unnamed(name) or name.startswith(('D_', 'g_', 's_')): return None
+    m = re.match(r'([a-z][a-z0-9]*)(?:_|[A-Z])', name)
+    return m.group(1) if m else None
+
+def callgraph():
+    cache = 'build/naming/calls.tsv'
+    if not os.path.exists(cache) or os.path.getmtime(cache) < os.path.getmtime(ELF):
+        os.makedirs('build/naming', exist_ok=True)
+        F = sorted(int(l.split('\t')[0], 16) for l in open('build/fp.tsv') if not l.startswith('addr'))
+        import bisect
+        with open(cache, 'w') as o:
+            for lo, hi in GAME:
+                d = subprocess.run(['mips64-linux-gnu-objdump', '-d', '-m', 'mips:5900', '--start-address=0x%x' % lo, '--stop-address=0x%x' % hi, ELF],
+                                   capture_output=True, text=True).stdout
+                for m in re.finditer(r'^\s+([0-9a-f]+):\t[0-9a-f]+ \tjal\t0x([0-9a-f]+)', d, re.M):
+                    a = int(m.group(1), 16); i = bisect.bisect_right(F, a) - 1
+                    if i >= 0: o.write('%x\t%s\n' % (F[i], m.group(2)))
+    callees, callers = collections.defaultdict(set), collections.defaultdict(set)
+    for l in open(cache):
+        a, b = (int(x, 16) for x in l.split())
+        callees[a].add(b); callers[b].add(a)
+    return callees, callers
+
+def bundles_read():
+    if not os.path.exists(BUN): return []
+    out = []
+    for l in open(BUN):
+        if l.startswith('#') or not l.strip() or l.startswith('id\t'): continue
+        r = l.rstrip('\n').split('\t'); out.append(dict(id=r[0], subsystem=r[1], status=r[2], renames=r[3], addrs=r[4]))
+    return out
+def bundles_write(B):
+    with open(BUN, 'w') as f:
+        f.write('# naming tier bundles (scripts/naming.py build): id, subsystem, status todo|done|failed|empty, renames applied, function addresses\n')
+        f.write('id\tsubsystem\tstatus\trenames\taddrs\n')
+        for b in B: f.write('%s\t%s\t%s\t%s\t%s\n' % (b['id'], b['subsystem'], b['status'], b['renames'], b['addrs']))
+
+def build(size):
+    Q = queue(); N = symnames(); callees, callers = callgraph()
+    cand = sorted(a for a, (n, s, st) in Q.items() if st == 'matched' and unnamed(n) and game(a))
+    named = sorted(a for a in N if game(a) and prefix(N[a]) and prefix(N[a]) not in UTIL)
+    import bisect
+    def label(a):
+        c = collections.Counter()
+        near = set(callees[a]) | set(callers[a])
+        for x in list(near): near |= callees[x] | callers[x]
+        for x in near:
+            p = prefix(N.get(x, ''))
+            if p and p not in UTIL: c[p] += 2 if x in callers[a] else 1   # who calls it says more than what it calls
+        if c: return c.most_common(1)[0][0]
+        i = bisect.bisect_left(named, a)
+        best = min((abs(named[j] - a), named[j]) for j in (i - 1, i) if 0 <= j < len(named))[1] if named else None
+        return prefix(N[best]) if best else 'misc'
+    lab = {a: label(a) for a in cand}
+    groups = collections.defaultdict(list)
+    for a in cand: groups[lab[a]].append(a)
+    order = sorted(groups, key=lambda s: (PRIO.index(s) if s in PRIO else len(PRIO), min(groups[s])))
+    old = {b['addrs']: b for b in bundles_read()}
+    B = []; k = 0
+    for s in order:
+        g = groups[s]
+        for i in range(0, len(g), size):
+            k += 1; addrs = ','.join('%x' % a for a in g[i:i + size])
+            prev = old.get(addrs)
+            B.append(dict(id='n%03d' % k, subsystem=s, status=prev['status'] if prev else 'todo', renames=prev['renames'] if prev else '0', addrs=addrs))
+    bundles_write(B)
+    print('%d unnamed matched functions in %d bundles (%s)' % (len(cand), len(B), ', '.join('%s %d' % (s, len(groups[s])) for s in order[:12])))
+
+def cstring(a):
+    elf = open(ELF, 'rb').read(); o = a - 0xFFF00
+    if not (0 <= o < len(elf)): return None
+    e = elf.find(b'\0', o, o + 200)
+    if e < 0: return None
+    raw = elf[o:e]
+    try: s = raw.decode('shift_jis')
+    except UnicodeDecodeError: s = raw.decode('latin-1')
+    return s if s and all(ch.isprintable() for ch in s) else None
+
+def context(bid):
+    B = {b['id']: b for b in bundles_read()}
+    if bid not in B: sys.exit('no bundle %s' % bid)
+    b = B[bid]; Q = queue(); N = symnames(); callees, callers = callgraph()
+    nm = lambda a: N.get(a, 'FUN_%08x' % a)
+    units = {}
+    for l in open('config/cfiles.tsv'):
+        r = l.rstrip('\n').split('\t')
+        if len(r) >= 3 and r[1].startswith('0x'): units[(int(r[1], 16), int(r[2], 16))] = r[0]
+    def unit_of(a): return next((u for (lo, hi), u in units.items() if lo <= a < hi), None)
+    os.makedirs('build/naming', exist_ok=True)
+    out = ['# Naming bundle %s (subsystem guess: %s)' % (bid, b['subsystem']), '',
+           'Propose a name for each function below. Write ONLY the file `build/scratch/naming-%s.tsv`, one line per function you can name:' % bid,
+           '`ADDR<TAB>name<TAB>confidence<TAB>reason` (ADDR as in the headings, e.g. 0x13d0c0).', '',
+           '- Style: `prefix_camelCase` like the existing names (scene_AttractRanking, cam_resetScroll, actor_getSide, task_create,',
+           '  callQueueA_clear). The prefix is the subsystem (scene, hud, cam, actor, side, task, gfx, snd, file, pad, menu, ...).',
+           '- confidence: `confirmed` only with direct evidence (a string naming it, a debug/task name passed to it, an unmistakable role);',
+           '  `likely` from clear behaviour; `guess` otherwise. Skip a function rather than invent: no line is better than a wrong name.',
+           '- Names must be new (not used by another function) and unique in your file. Do not edit any other file, do not run fn.py rename:',
+           '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.', '']
+    for a in (int(x, 16) for x in b['addrs'].split(',')):
+        u = unit_of(a); src = open('src/%s.c' % u).read() if u and os.path.exists('src/%s.c' % u) else ''
+        body = ''
+        m = re.search(r'^[^\n;]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(nm(a)), src, re.M)
+        if m:
+            d = 0; j = m.end() - 1
+            for i in range(j, len(src)):
+                if src[i] == '{': d += 1
+                elif src[i] == '}':
+                    d -= 1
+                    if d == 0: body = src[m.start():i + 1]; break
+        lines = body.split('\n')
+        if len(lines) > 90: body = '\n'.join(lines[:90] + ['    /* ... %d more lines */' % (len(lines) - 90)])
+        strs = []
+        for s in sorted(set(re.findall(r'\b(s_[0-9a-f]{6})\b', body))):
+            t = cstring(int(s[2:], 16))
+            if t: strs.append('%s "%s"' % (s, t[:60]))
+        strs += ['"%s"' % x[:60] for x in re.findall(r'"((?:[^"\\]|\\.)*)"', body)][:6]
+        globs = sorted(set(re.findall(r'\b(g_\w+|D_[0-9A-Fa-f]+)\b', body)))[:20]
+        out += ['## %s (0x%x, %d bytes, src/%s.c)' % (nm(a), a, Q.get(a, ('', 0, ''))[1], u),
+                'callers: %s' % (' '.join(sorted(nm(x) for x in callers[a])[:12]) or '-'),
+                'callees: %s' % (' '.join(sorted(nm(x) for x in callees[a])[:16]) or '-')]
+        if strs: out.append('strings: ' + '; '.join(strs[:8]))
+        if globs: out.append('globals: ' + ' '.join(globs))
+        out += ['```c', body or '(definition not found)', '```', '']
+    p = 'build/naming/%s.md' % bid
+    open(p, 'w').write('\n'.join(out) + '\n'); print(p)
+
+def sh(args, **k): return subprocess.run(args, capture_output=True, text=True, **k)
+def apply(bid, path):
+    if os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('apply is run by batch.sh only (KOFXI_NAMING_APPLY=1)')
+    if sh(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.strip(): sys.exit('tree not clean')
+    B = bundles_read(); b = next((x for x in B if x['id'] == bid), None)
+    if not b: sys.exit('no bundle %s' % bid)
+    addrs = {int(x, 16) for x in b['addrs'].split(',')}
+    N = symnames(); used = {v for v in N.values()} | set(l.split('\t')[1] for l in open('calib/symbols.tsv') if '\t' in l)
+    good, bad, seen = [], [], set()
+    for l in (open(path).read().split('\n') if os.path.exists(path) else []):
+        if not l.strip() or l.startswith('#'): continue
+        f = l.split('\t')
+        if len(f) < 3: bad.append('malformed: %s' % l[:60]); continue
+        try: a = int(f[0], 16)
+        except ValueError: bad.append('bad address: %s' % f[0]); continue
+        name, conf = f[1].strip(), f[2].strip()
+        why = ('not in the bundle' if a not in addrs else 'already named' if not unnamed(N.get(a, 'FUN_%08x' % a)) else
+               'bad confidence' if conf not in ('confirmed', 'likely', 'guess') else 'bad name style' if not NAME_RE.match(name) or len(name) > 40 else
+               'reserved' if name.lower() in RESERVED else 'name in use' if name in used or name in seen else '')
+        if why: bad.append('0x%x %s: %s' % (a, name, why)); continue
+        seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else ''))
+    env = dict(os.environ, BATCH_RUNNING='1')
+    def restore():
+        sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt'])
+        sh(['make', '-s', 'split'], env=env)
+    done = []
+    for a, name, conf, why in good:
+        r = sh([sys.executable, '-I', 'scripts/fn.py', 'rename', hex(a), name, conf, '--no-split'], env=env)
+        if r.returncode: bad.append('0x%x %s: rename failed: %s' % (a, name, (r.stdout + r.stderr).strip()[-80:])); continue
+        done.append((a, name, conf, why))
+    status, msg = 'empty', ''
+    if done:
+        r = sh(['make', '-s', 'split'], env=env)
+        v = sh(['make', '-s', 'verify'], env=env)
+        if r.returncode or 'MATCH' not in v.stdout:
+            restore(); status = 'failed'; msg = 'make split/verify failed after %d renames; all restored' % len(done); done = []
+        else: status = 'done'
+    for x in B:
+        if x['id'] == bid: x['status'] = status; x['renames'] = str(len(done))
+    bundles_write(B)
+    os.makedirs('build/naming', exist_ok=True)
+    with open('build/naming/%s.result.txt' % bid, 'w') as f:
+        f.write('bundle %s: %s, %d renamed, %d rejected\n' % (bid, status, len(done), len(bad)))
+        for a, name, conf, why in done: f.write('renamed 0x%x %s (%s): %s\n' % (a, name, conf, why))
+        for x in bad: f.write('rejected %s\n' % x)
+        if msg: f.write(msg + '\n')
+    paths = ['src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', BUN]
+    sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
+    body = '\n'.join('0x%x %s (%s)' % (a, n, c) for a, n, c, _ in done)
+    sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' % (
+        bid, b['subsystem'], len(done), len(bad), (' (' + msg + ')') if msg else '', body)])
+    print('bundle %s: %s, %d renamed, %d rejected (build/naming/%s.result.txt)' % (bid, status, len(done), len(bad), bid))
+    return 0 if status != 'failed' else 1
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if not a: print(__doc__); sys.exit(2)
+    if a[0] == 'build': build(int(a[a.index('--size') + 1]) if '--size' in a else 40)
+    elif a[0] == 'peek': print(next((b['id'] for b in bundles_read() if b['status'] == 'todo'), 'none'))
+    elif a[0] == 'context' and len(a) == 2: context(a[1])
+    elif a[0] == 'apply' and len(a) == 3: sys.exit(apply(a[1], a[2]))
+    elif a[0] == 'status': print(dict(collections.Counter(b['status'] for b in bundles_read())))
+    else: print(__doc__); sys.exit(2)
