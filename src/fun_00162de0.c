@@ -26,8 +26,8 @@ extern void FUN_00193fb0(char *p);
 extern void FUN_00193de0(char *p);
 extern void FUN_00155ca0(void *a);
 
-/* FUN_00162de0 0x162DE0, 384 bytes */
-void FUN_00162de0(char *a)
+/* aft_ghostTrailTask 0x162DE0, 384 bytes */
+void aft_ghostTrailTask(char *a)
 {
     Tbl *t = FUN_001559f0(a);
     char *p;

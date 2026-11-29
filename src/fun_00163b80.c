@@ -10,5 +10,5 @@ void scene_ReturnToTitle(int p)
     slots_releaseAll();
     setSceneId(2);
     scene_setNext(scene_AttractTitle);
-    scene_change(FUN_00163bd0, p);
+    scene_change(scene_titleReturnResetSides, p);
 }

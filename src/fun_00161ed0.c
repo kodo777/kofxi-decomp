@@ -15,8 +15,8 @@ typedef struct {
 
 extern char s_3dd410[];
 
-/* FUN_00161ed0 0x161ED0, 112 bytes */
-void FUN_00161ed0(int unused, int val)
+/* aft_createCtrlTask 0x161ED0, 112 bytes */
+void aft_createCtrlTask(int unused, int val)
 {
     TaskData *d = task_create(FUN_00162070, s_3dd410, 53, 912, unused)->work;
     d->a = val;

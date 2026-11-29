@@ -8,7 +8,7 @@ typedef struct Obj {
     unsigned flags;
 } Obj;
 
-extern int FUN_001635f0(unsigned a, unsigned char b);
+extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern Obj *FUN_00164aa0(int, int, void *, int, int, void *);
 extern void FUN_0016b440(Obj *);
 extern void FUN_00141cf0();
@@ -21,7 +21,7 @@ int FUN_001422c0(short a0, int a1, unsigned short a2, int a3, int t0, char *t1)
     int *r;
     unsigned fl = *(unsigned *)(t1 + 220);
     if (fl & 0x1e08000) {
-        v = FUN_001635f0(fl, *(unsigned char *)(t1 + 1521));
+        v = side_getExtraTaskByIndex(fl, *(unsigned char *)(t1 + 1521));
         if (a1) {
             r = (int *)FUN_00164aa0(v, 0x1000000, FUN_00141cf0, a3, t0, t1);
         } else {

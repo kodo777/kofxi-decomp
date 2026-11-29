@@ -27,7 +27,7 @@ void FUN_00161a40(short *p)
     }
 }
 
-void FUN_00161ab0(void)
+void obj_applyWorldShiftWithCam(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
         unsigned i;
@@ -46,7 +46,7 @@ void FUN_00161ab0(void)
     }
 }
 
-void FUN_00161bb0(void)
+void obj_applyWorldShiftAndClear(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
         unsigned i;
@@ -67,13 +67,13 @@ void FUN_00161bb0(void)
     g_9b4508 = 0;
 }
 
-int FUN_00161ca0(void) { return 0; }
-int FUN_00161cb0(void) { return 0; }
-int FUN_00161cc0(void) { return 2; }
-int FUN_00161cd0(void) { return 4; }
-int FUN_00161ce0(void) { return 0; }
+int fx_paramSizeType0(void) { return 0; }
+int fx_paramSizeType1(void) { return 0; }
+int fx_paramSizeType2(void) { return 2; }
+int fx_paramSizeType3(void) { return 4; }
+int fx_paramLoadNone(void) { return 0; }
 
-int FUN_00161cf0(int a, float *p, int k)
+int fx_paramLoadUnit(int a, float *p, int k)
 {
     unsigned char c = k;
     switch (c) {

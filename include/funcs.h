@@ -369,37 +369,37 @@ int FUN_00160ee0(short *, char *, unsigned char);                               
 void FUN_00160fd0(void *);                                                                 /* 0x160FD0 */
 int FUN_00161010(int, int);                                                                /* 0x161010 */
 void FUN_00161570(void);                                                                   /* 0x161570 */
-void FUN_001618e0(void);                                                                   /* 0x1618E0 */
-void FUN_00161ab0(void);                                                                   /* 0x161AB0 */
-void FUN_00161bb0(void);                                                                   /* 0x161BB0 */
-int FUN_00161ca0(void);                                                                    /* 0x161CA0 */
-int FUN_00161cb0(void);                                                                    /* 0x161CB0 */
-int FUN_00161cc0(void);                                                                    /* 0x161CC0 */
-int FUN_00161cd0(void);                                                                    /* 0x161CD0 */
-int FUN_00161ce0(void);                                                                    /* 0x161CE0 */
-int FUN_00161cf0(int, float *, int);                                                       /* 0x161CF0 */
-int FUN_00161d40(unsigned short *, float *, unsigned char);                                /* 0x161D40 */
-int FUN_00161db0(short *, int *, unsigned char);                                           /* 0x161DB0 */
-void FUN_00161ed0(int, int);                                                               /* 0x161ED0 */
+void actor_updateStageHalfFlags(void);                                                                   /* 0x1618E0 */
+void obj_applyWorldShiftWithCam(void);                                                                   /* 0x161AB0 */
+void obj_applyWorldShiftAndClear(void);                                                                   /* 0x161BB0 */
+int fx_paramSizeType0(void);                                                                    /* 0x161CA0 */
+int fx_paramSizeType1(void);                                                                    /* 0x161CB0 */
+int fx_paramSizeType2(void);                                                                    /* 0x161CC0 */
+int fx_paramSizeType3(void);                                                                    /* 0x161CD0 */
+int fx_paramLoadNone(void);                                                                    /* 0x161CE0 */
+int fx_paramLoadUnit(int, float *, int);                                                       /* 0x161CF0 */
+int fx_paramLoadFixed88(unsigned short *, float *, unsigned char);                                /* 0x161D40 */
+int fx_paramLoadVelAccel(short *, int *, unsigned char);                                           /* 0x161DB0 */
+void aft_createCtrlTask(int, int);                                                               /* 0x161ED0 */
 void FUN_00162940(unsigned char *);                                                        /* 0x162940 */
 void FUN_00162b30(unsigned char *);                                                        /* 0x162B30 */
-void FUN_00162c20(unsigned char *);                                                        /* 0x162C20 */
-unsigned char FUN_00162d30(short);                                                         /* 0x162D30 */
-void FUN_00162de0(char *);                                                                 /* 0x162DE0 */
-short FUN_00162ff0(unsigned int);                                                          /* 0x162FF0 */
-int FUN_00163080(unsigned int);                                                            /* 0x163080 */
+void aft_ghostFadeTask(unsigned char *);                                                        /* 0x162C20 */
+unsigned char gfx_alphaByStageX(short);                                                         /* 0x162D30 */
+void aft_ghostTrailTask(char *);                                                                 /* 0x162DE0 */
+short side_countFreeExtraSlots(unsigned int);                                                          /* 0x162FF0 */
+int side_findFreeExtraSlot(unsigned int);                                                            /* 0x163080 */
 int FUN_00163100(int, unsigned char);                                                      /* 0x163100 */
 int FUN_00163150(int, unsigned char);                                                      /* 0x163150 */
 void FUN_00163500(unsigned char *, unsigned char *);                                       /* 0x163500 */
 void FUN_00163630(char *);                                                                 /* 0x163630 */
-void FUN_00163940(int);                                                                    /* 0x163940 */
-void FUN_00163a50(int);                                                                    /* 0x163A50 */
+void actor_partnerFollowTask(int);                                                                    /* 0x163940 */
+void actor_partnerBlinkTask(int);                                                                    /* 0x163A50 */
 void scene_ReturnToTitle(int);                                                             /* 0x163B80 */
-void FUN_00163bd0(int);                                                                    /* 0x163BD0 */
+void scene_titleReturnResetSides(int);                                                                    /* 0x163BD0 */
 void FUN_00163c50(void);                                                                   /* 0x163C50 */
 void FUN_00163c80(void);                                                                   /* 0x163C80 */
 void FUN_00163ce0(void);                                                                   /* 0x163CE0 */
-void FUN_00163d70(void);                                                                   /* 0x163D70 */
+void file_clearLoadHeap(void);                                                                   /* 0x163D70 */
 signed char FUN_00163de0(void);                                                            /* 0x163DE0 */
 int FUN_00163df0(void);                                                                    /* 0x163DF0 */
 void FUN_00163e00(void);                                                                   /* 0x163E00 */

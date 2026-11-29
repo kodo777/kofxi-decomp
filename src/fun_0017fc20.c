@@ -3,7 +3,7 @@
 #include "actor.h"
 
 extern void FUN_0016abf0(char *p);
-extern char *FUN_00162fc0(int a, int b);
+extern char *side_getMemberExtraWork(int a, int b);
 extern void FUN_0014e3f0(int, int);
 
 /* FUN_0017fc20 0x17FC20, 432 bytes */
@@ -30,7 +30,7 @@ void FUN_0017fc20(char *a0)
                 *(unsigned int *)((char *)&g_sides[0].flags0c + ((*(unsigned int *)(s0 + 0xdc) & 0xc) >> 2) * 0x248) |= 2;
                 *(char *)(s0 + 0x57c) = 60;
                 for (s1 = 0; s1 < 2; s1++) {
-                    char *p = FUN_00162fc0(*(int *)(s0 + 0xdc), s1 & 0xff);
+                    char *p = side_getMemberExtraWork(*(int *)(s0 + 0xdc), s1 & 0xff);
                     if (p != 0) {
                         *(char *)(p + 0x57c) = 60;
                     }

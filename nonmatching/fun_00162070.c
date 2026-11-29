@@ -4,8 +4,8 @@
 #define FUN_0015ed70 FUN_0015ed70_shared_h
 #define FUN_00162940 FUN_00162940_shared_h
 #define FUN_00162b30 FUN_00162b30_shared_h
-#define FUN_00162c20 FUN_00162c20_shared_h
-#define FUN_00162de0 FUN_00162de0_shared_h
+#define aft_ghostFadeTask FUN_00162c20_shared_h
+#define aft_ghostTrailTask FUN_00162de0_shared_h
 #define FUN_00173b90 FUN_00173b90_shared_h
 #define FUN_00305060 FUN_00305060_shared_h
 #define task_create task_create_shared_h
@@ -14,8 +14,8 @@
 #undef FUN_0015ed70
 #undef FUN_00162940
 #undef FUN_00162b30
-#undef FUN_00162c20
-#undef FUN_00162de0
+#undef aft_ghostFadeTask
+#undef aft_ghostTrailTask
 #undef FUN_00173b90
 #undef FUN_00305060
 #undef task_create
@@ -61,8 +61,8 @@ extern void FUN_001601c0(int a, int b, int c, int d, void *out);
 extern void FUN_00162940(void);
 extern void FUN_00162a30(void);
 extern void FUN_00162b30(void);
-extern void FUN_00162c20(void);
-extern void FUN_00162de0(void);
+extern void aft_ghostFadeTask(void);
+extern void aft_ghostTrailTask(void);
 
 /* FUN_00162070 0x162070, 2256 bytes
  * 99.6%. Solved: e = (HEnt *)((char *)s->e + s->idx * (int)sizeof(HEnt)) gives target addu a1,a1,s1.
@@ -117,10 +117,10 @@ void FUN_00162070(char *a0)
         case 0: t = task_create(FUN_00162940, s_3dd420, 54, 1548, a0); break;
         case 1: t = task_create(FUN_00162a30, s_3dd420, 54, 1548, a0); break;
         case 2: t = task_create(FUN_00162b30, s_3dd420, 54, 1548, a0); break;
-        case 3: t = task_create(FUN_00162c20, s_3dd420, 54, 1548, a0); break;
+        case 3: t = task_create(aft_ghostFadeTask, s_3dd420, 54, 1548, a0); break;
         case 4:
             if (s->h14 < 2)
-                t = task_create(FUN_00162de0, s_3dd420, 54, 1548, a0);
+                t = task_create(aft_ghostTrailTask, s_3dd420, 54, 1548, a0);
             break;
         }
         if (t) {

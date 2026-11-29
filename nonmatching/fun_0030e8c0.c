@@ -7,10 +7,10 @@
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
-#define FUN_001618e0 FUN_001618e0_shared_h
-#define FUN_00161ab0 FUN_00161ab0_shared_h
-#define FUN_00161bb0 FUN_00161bb0_shared_h
-#define FUN_00161ed0 FUN_00161ed0_shared_h
+#define actor_updateStageHalfFlags FUN_001618e0_shared_h
+#define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
+#define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
+#define aft_createCtrlTask FUN_00161ed0_shared_h
 #define FUN_0016a8b0 FUN_0016a8b0_shared_h
 #define FUN_001738a0 FUN_001738a0_shared_h
 #define FUN_0017d790 FUN_0017d790_shared_h
@@ -43,10 +43,10 @@
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00154680 FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
-#define FUN_001618e0 FUN_001618e0_shared_h
-#define FUN_00161ab0 FUN_00161ab0_shared_h
-#define FUN_00161bb0 FUN_00161bb0_shared_h
-#define FUN_00161ed0 FUN_00161ed0_shared_h
+#define actor_updateStageHalfFlags FUN_001618e0_shared_h
+#define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
+#define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
+#define aft_createCtrlTask FUN_00161ed0_shared_h
 #define FUN_0016a8b0 FUN_0016a8b0_shared_h
 #define FUN_001738a0 FUN_001738a0_shared_h
 #define FUN_0017d790 FUN_0017d790_shared_h
@@ -80,10 +80,10 @@
 #undef FUN_00152290
 #undef FUN_00154680
 #undef FUN_00161570
-#undef FUN_001618e0
-#undef FUN_00161ab0
-#undef FUN_00161bb0
-#undef FUN_00161ed0
+#undef actor_updateStageHalfFlags
+#undef obj_applyWorldShiftWithCam
+#undef obj_applyWorldShiftAndClear
+#undef aft_createCtrlTask
 #undef FUN_0016a8b0
 #undef FUN_001738a0
 #undef FUN_0017d790
@@ -116,10 +116,10 @@
 #undef FUN_00152290
 #undef FUN_00154680
 #undef FUN_00161570
-#undef FUN_001618e0
-#undef FUN_00161ab0
-#undef FUN_00161bb0
-#undef FUN_00161ed0
+#undef actor_updateStageHalfFlags
+#undef obj_applyWorldShiftWithCam
+#undef obj_applyWorldShiftAndClear
+#undef aft_createCtrlTask
 #undef FUN_0016a8b0
 #undef FUN_001738a0
 #undef FUN_0017d790
@@ -212,7 +212,7 @@ extern void fillFloatRamp(float a, float b, int c, int d);
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
 extern void FUN_0016a8b0(unsigned char idx, int arg);
 extern void FUN_0012f7f0(void);
-extern int *FUN_00161ed0(Task *t, int id);
+extern int *aft_createCtrlTask(Task *t, int id);
 extern void FUN_0017d790(void *a, int b);
 extern void FUN_00189cd0(int a, int b, Obj *p);
 extern void FUN_00160fe0(Obj *p, short a, short b);
@@ -229,13 +229,13 @@ extern void FUN_0033a950(void);
 
 extern void FUN_0017ec90(void);
 extern void FUN_00161570(void);
-extern void FUN_00161ab0(void);
+extern void obj_applyWorldShiftWithCam(void);
 extern void FUN_0031ff90(void);
 extern void FUN_00161680(void);
-extern void FUN_001618e0(void);
+extern void actor_updateStageHalfFlags(void);
 extern void FUN_0017f2d0(void);
 extern void FUN_0014a930(void);
-extern void FUN_00161bb0(void);
+extern void obj_applyWorldShiftAndClear(void);
 extern void FUN_001940f0(void);
 extern void FUN_00183c40(void);
 extern void FUN_00184cc0(void);
@@ -534,13 +534,13 @@ void FUN_0030e8d0(int arg)
     g_9b4508 = 0;
     task_create(FUN_0017ec90, s_403628, 36, 0, 0);
     task_create(FUN_00161570, s_403628, 36, 0, 0);
-    task_create(FUN_00161ab0, s_403628, 36, 0, 0);
+    task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
     task_create(FUN_0031ff90, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
-    task_create(FUN_001618e0, s_403628, 36, 0, 0);
+    task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
     task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
     task_create(FUN_0014a930, s_403628, 38, 0, 0);
-    task_create(FUN_00161bb0, s_403628, 56, 0, 0);
+    task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(FUN_001940f0, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
     FUN_0016a8b0(1, arg);
@@ -573,7 +573,7 @@ void FUN_0030e8d0(int arg)
             }
             p->memberPtr[m - 3] = (int *)task_create(FUN_001860f0, s_403628, i + 14, 1548, 0);
             p->memberPtr[m] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 1548, 0);
-            p->objTbl[m] = FUN_00161ed0((Task *)p->memberPtr[m], id);
+            p->objTbl[m] = aft_createCtrlTask((Task *)p->memberPtr[m], id);
         }
         p->w64[0] = (int)p->memberPtr[p->b03];
         p++;

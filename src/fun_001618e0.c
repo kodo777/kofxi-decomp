@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_001618e0 0x1618e0, 208 bytes */
-void FUN_001618e0(void)
+/* actor_updateStageHalfFlags 0x1618e0, 208 bytes */
+void actor_updateStageHalfFlags(void)
 {
     int i;
     int j;

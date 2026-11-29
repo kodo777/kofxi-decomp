@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00163d40 0x163D40, 48 bytes */
-void FUN_00163d40(int arg)
+/* file_setLoadHeap 0x163D40, 48 bytes */
+void file_setLoadHeap(int arg)
 {
     g_9b47d0 = 0;
     if (arg == 0) {

@@ -8,7 +8,7 @@ extern void FUN_00141a70(char *p);
 extern void FUN_0013b890(char *p);
 extern void FUN_00189990(char *p);
 extern void FUN_00193ea0(char *p);
-extern void FUN_001619b0(char *p);
+extern void actor_clearShake(char *p);
 
 /* FUN_00189cd0 0x189CD0, 240 bytes */
 void FUN_00189cd0(int a, short b, char *p)
@@ -42,5 +42,5 @@ void FUN_00189cd0(int a, short b, char *p)
     FUN_00189990(p);
     FUN_00193ea0(p);
     FUN_00189c20(p);
-    FUN_001619b0(p + 0x5f8);
+    actor_clearShake(p + 0x5f8);
 }

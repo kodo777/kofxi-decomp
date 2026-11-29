@@ -2,7 +2,7 @@
 
 extern void FUN_0032a050(void *p);
 extern void FUN_00321c80(void *p, void *q, int r);
-extern void FUN_00161e10(void *p);
+extern void fx_paramStep(void *p);
 extern void FUN_00152150(void *p);
 extern void FUN_00152220(void *p);
 
@@ -12,7 +12,7 @@ void FUN_001520e0(char *p)
     if (!(g_92f348 & 2)) {
         FUN_0032a050(p);
         FUN_00321c80(p, p + 0x124, *(unsigned char *)(p + 0x78));
-        FUN_00161e10(p + 0x4c);
+        fx_paramStep(p + 0x4c);
         *(float *)(p + 0x7c) = *(float *)(p + 0x4c);
         *(float *)(p + 0x80) = *(float *)(p + 0x50);
         FUN_00152150(p);

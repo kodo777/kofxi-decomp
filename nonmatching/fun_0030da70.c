@@ -8,10 +8,10 @@
 #define stage_createTasks FUN_00150cc0_shared_h
 #define FUN_00152290 FUN_00152290_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
-#define FUN_001618e0 FUN_001618e0_shared_h
-#define FUN_00161ab0 FUN_00161ab0_shared_h
-#define FUN_00161bb0 FUN_00161bb0_shared_h
-#define FUN_00161ed0 FUN_00161ed0_shared_h
+#define actor_updateStageHalfFlags FUN_001618e0_shared_h
+#define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
+#define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
+#define aft_createCtrlTask FUN_00161ed0_shared_h
 #define FUN_0016a8b0 FUN_0016a8b0_shared_h
 #define FUN_001738a0 FUN_001738a0_shared_h
 #define FUN_0017d790 FUN_0017d790_shared_h
@@ -39,10 +39,10 @@
 #undef stage_createTasks
 #undef FUN_00152290
 #undef FUN_00161570
-#undef FUN_001618e0
-#undef FUN_00161ab0
-#undef FUN_00161bb0
-#undef FUN_00161ed0
+#undef actor_updateStageHalfFlags
+#undef obj_applyWorldShiftWithCam
+#undef obj_applyWorldShiftAndClear
+#undef aft_createCtrlTask
 #undef FUN_0016a8b0
 #undef FUN_001738a0
 #undef FUN_0017d790
@@ -124,14 +124,14 @@ extern void FUN_00322b60(void);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern void FUN_003231a0(float a, float b, int c, int d);
 extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
-extern void FUN_0017ec90(void), FUN_00161570(void), FUN_00161ab0(void), FUN_0031ff90(void);
-extern void FUN_00161680(void), FUN_001618e0(void), FUN_0017f2d0(void), FUN_0014a930(void);
-extern void FUN_00161bb0(void), FUN_001940f0(void), FUN_00183c40(void);
+extern void FUN_0017ec90(void), FUN_00161570(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
+extern void FUN_00161680(void), actor_updateStageHalfFlags(void), FUN_0017f2d0(void), FUN_0014a930(void);
+extern void obj_applyWorldShiftAndClear(void), FUN_001940f0(void), FUN_00183c40(void);
 extern void FUN_00184cc0(void), FUN_00184da0(void), FUN_001860f0(void), FUN_00141cf0(void);
 extern void FUN_0016a8b0(unsigned char, int);
 extern int  versus_clampedDiff(int a);
 extern void FUN_0012f7f0(void);
-extern int  FUN_00161ed0(TaskRec *t, int id);
+extern int  aft_createCtrlTask(TaskRec *t, int id);
 extern void FUN_0017d790(void *p, int side);
 extern void FUN_00189cd0(int id, int c, ActorI *a);
 extern void FUN_00160fe0(ActorI *a, short b, int c);
@@ -318,13 +318,13 @@ void FUN_0030da70(int arg)
     g_9b4508 = 0;
     task_create(FUN_0017ec90, s_403628, 36, 0, 0);
     task_create(FUN_00161570, s_403628, 36, 0, 0);
-    task_create(FUN_00161ab0, s_403628, 36, 0, 0);
+    task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
     task_create(FUN_0031ff90, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
-    task_create(FUN_001618e0, s_403628, 36, 0, 0);
+    task_create(actor_updateStageHalfFlags, s_403628, 36, 0, 0);
     task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
     task_create(FUN_0014a930, s_403628, 38, 0, 0);
-    task_create(FUN_00161bb0, s_403628, 56, 0, 0);
+    task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(FUN_001940f0, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
     FUN_0016a8b0(1, arg);
@@ -371,7 +371,7 @@ void FUN_0030da70(int arg)
                 id = ((j << 4) & 0x30) | base | 0x200;
             (&s->w64[2])[j] = (int)task_create(FUN_001860f0, s_403628, i + 14, 0x60c, 0);
             s->memberPtr[j] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 0x60c, 0);
-            s->objTbl[j] = (int *)FUN_00161ed0((TaskRec *)s->memberPtr[j], id);
+            s->objTbl[j] = (int *)aft_createCtrlTask((TaskRec *)s->memberPtr[j], id);
         }
         s->w64[0] = (int)s->memberPtr[s->b03];
     }

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00161db0 0x161DB0, 96 bytes */
-int FUN_00161db0(short *a, int *b, unsigned char c)
+/* fx_paramLoadVelAccel 0x161DB0, 96 bytes */
+int fx_paramLoadVelAccel(short *a, int *b, unsigned char c)
 {
     int x = a[0];
     int y = a[1];

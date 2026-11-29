@@ -1,29 +1,29 @@
 /* NON-MATCHING best attempt: best 93.1%: (90.8->93.1) swapping final arms to if (six != 0) =0xb else =0 gives the target beqzl and fixes size (612). Left: six li is addiu not daddiu (six++ on long long gives daddiu s,s,1 not zero-based and shifts regs to 90.8%; 1ULL/unsigned long long no change); s2/s3 swapped for i vs i*4 (six++ variant got i=s2 right); second task_create arg scheduling (target computes g_361f00+i*4 and FUN_00141cf0/a3 before the d1 stores). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00162ff0 FUN_00162ff0_shared_h
-#define FUN_00163080 FUN_00163080_shared_h
+#define side_countFreeExtraSlots FUN_00162ff0_shared_h
+#define side_findFreeExtraSlot FUN_00163080_shared_h
 #define FUN_00163500 FUN_00163500_shared_h
-#define FUN_00163940 FUN_00163940_shared_h
+#define actor_partnerFollowTask FUN_00163940_shared_h
 #define FUN_00189ef0 FUN_00189ef0_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
-#undef FUN_00162ff0
-#undef FUN_00163080
+#undef side_countFreeExtraSlots
+#undef side_findFreeExtraSlot
 #undef FUN_00163500
-#undef FUN_00163940
+#undef actor_partnerFollowTask
 #undef FUN_00189ef0
 #undef task_create
 
 typedef struct O163290 { char pad[0x10]; char *p; } O163290;
 extern O163290 *task_create();
-extern short FUN_00162ff0(unsigned);
-extern int FUN_00163080(unsigned);
+extern short side_countFreeExtraSlots(unsigned);
+extern int side_findFreeExtraSlot(unsigned);
 extern unsigned char *FUN_00189ef0(int);
 extern void FUN_00163500(O163290 *, void *);
 extern void FUN_00155ca0(void *);
 extern void FUN_00141cf0();
-extern void FUN_001637f0();
-extern void FUN_00163940();
+extern void actor_partnerTask();
+extern void actor_partnerFollowTask();
 extern int g_361ef0[];
 extern int g_361f00[];
 extern char s_3dd428[];
@@ -41,21 +41,21 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
     int i;
     unsigned char *q;
 
-    if (FUN_00162ff0(*(unsigned *)(pd + 0xdc)) == 0)
+    if (side_countFreeExtraSlots(*(unsigned *)(pd + 0xdc)) == 0)
         return 0;
     q = FUN_00189ef0((*(unsigned *)(pd + 0xdc) & 0xc) >> 2);
     if (q != 0 && q[((*(unsigned *)(pd + 0xdc) & 0x30) >> 4) + 4] == 5)
         six = 1ULL;
     if (six != 0) {
         i = side;
-        t1 = task_create(FUN_00163940, s_3dd428, g_361ef0[i], 0x60c, arg);
+        t1 = task_create(actor_partnerFollowTask, s_3dd428, g_361ef0[i], 0x60c, arg);
     } else {
         i = side;
-        t1 = task_create(FUN_001637f0, s_3dd428, g_361ef0[i], 0x60c, arg);
+        t1 = task_create(actor_partnerTask, s_3dd428, g_361ef0[i], 0x60c, arg);
     }
     if (t1 == 0)
         return 0;
-    slot = FUN_00163080(*(unsigned *)(pd + 0xdc));
+    slot = side_findFreeExtraSlot(*(unsigned *)(pd + 0xdc));
     ((O163290 **)((char *)&g_sides[0].pad84[0xc] + i * 0x248))[slot] = t1;
     d1 = t1->p;
     *(unsigned *)(d1 + 0xdc) = *(unsigned char *)(pd + 0xdc) | 0x8000;

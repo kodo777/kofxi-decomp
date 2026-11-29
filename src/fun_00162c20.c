@@ -5,8 +5,8 @@ extern unsigned char *FUN_00189fe0();
 extern void FUN_00173920();
 extern void FUN_00193de0();
 
-/* FUN_00162c20 0x162C20, 272 bytes */
-void FUN_00162c20(unsigned char *a0)
+/* aft_ghostFadeTask 0x162C20, 272 bytes */
+void aft_ghostFadeTask(unsigned char *a0)
 {
     unsigned char *t = FUN_001559f0();
     unsigned char *p;

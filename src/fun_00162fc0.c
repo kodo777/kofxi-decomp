@@ -1,10 +1,10 @@
 #include "symbols.h"
 
-extern int *FUN_00162f60();
+extern int *side_getMemberExtraTask();
 
-/* FUN_00162fc0 0x162FC0, 48 bytes */
-int FUN_00162fc0(void)
+/* side_getMemberExtraWork 0x162FC0, 48 bytes */
+int side_getMemberExtraWork(void)
 {
-    int *p = FUN_00162f60();
+    int *p = side_getMemberExtraTask();
     return p ? p[4] : 0;
 }

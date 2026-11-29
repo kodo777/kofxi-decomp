@@ -8,7 +8,7 @@ typedef struct Obj17d {
     char pad2[0x5f8 - 0x498];
     char sub[1];
 } Obj17d;
-extern void FUN_001619b0(char *p);
+extern void actor_clearShake(char *p);
 
 extern unsigned short FUN_00171b30(int a, int b);
 extern unsigned short g_9bb6b0[];

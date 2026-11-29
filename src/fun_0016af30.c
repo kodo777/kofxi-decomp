@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_001635f0(unsigned a, unsigned char b);
+extern char *side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern char *FUN_0018a010(int a);
 extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
 extern short FUN_0018e020(unsigned short a, unsigned short b, unsigned char c);
@@ -11,7 +11,7 @@ extern void (*g_3631c0[])(char *);
 void FUN_0016af30(Actor *p)
 {
     unsigned char a = 0, b = 0;
-    char *o = FUN_001635f0(p->id, p->b5f1);
+    char *o = side_getExtraTaskByIndex(p->id, p->b5f1);
     unsigned id;
     char *s;
     char *t;

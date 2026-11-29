@@ -1,16 +1,16 @@
 #include "symbols.h"
 
-extern int FUN_001635f0(unsigned a, unsigned char b);
+extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern void FUN_0018b4f0(char *);
 
-/* FUN_00163a50 0x163a50, 304 bytes */
-void FUN_00163a50(int arg)
+/* actor_partnerBlinkTask 0x163a50, 304 bytes */
+void actor_partnerBlinkTask(int arg)
 {
     char *o;
     short r;
     int t = *(int *)(arg + 16);
 
-    o = *(char **)(FUN_001635f0(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
+    o = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
     FUN_00189f20(*(unsigned *)(o + 220));
     FUN_0018b4f0(o);
     *(unsigned *)(o + 624) |= 4;

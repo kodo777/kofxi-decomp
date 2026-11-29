@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001619b0 0x1619B0, 32 bytes */
-void FUN_001619b0(short *p)
+/* actor_clearShake 0x1619B0, 32 bytes */
+void actor_clearShake(short *p)
 {
     p[0] = 0;
     p[1] = 0;

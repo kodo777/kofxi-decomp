@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void array_setS16(short *arr, int idx, short val);
-extern void FUN_00161f40(int, int, int, int, int, int);
+extern void aft_start(int, int, int, int, int, int);
 
 typedef struct {
     short a;
@@ -28,7 +28,7 @@ void FUN_0019c670(Obj19c670 *a0, unsigned short a1)
     a0->ent[a1].b = 0x12C;
     a0->unkF7 = 1;
     a0->unk498 |= 0x40;
-    FUN_00161f40(a0->unkDC, 1, 4, 0x30, 8, 1);
+    aft_start(a0->unkDC, 1, 4, 0x30, 8, 1);
 }
 
 void FUN_0019c6c0(char *a0)

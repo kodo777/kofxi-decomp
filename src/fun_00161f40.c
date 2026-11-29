@@ -1,14 +1,14 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_00161e80();
+extern unsigned char *aft_getWork();
 
 struct E { unsigned short v; unsigned short pad[5]; };
 struct S { unsigned char pad[0x20]; struct E e[74]; };
 
-/* FUN_00161f40 0x161F40, 240 bytes */
-int FUN_00161f40(int a0, short a1, short a2, short a3, short a4, int a5)
+/* aft_start 0x161F40, 240 bytes */
+int aft_start(int a0, short a1, short a2, short a3, short a4, int a5)
 {
-    unsigned char *p = FUN_00161e80();
+    unsigned char *p = aft_getWork();
     if (p != 0) {
         int i;
         struct S *q = (struct S *)p;

@@ -18,7 +18,7 @@ typedef struct S32f6e0 {
     unsigned char flags;
 } S32f6e0;
 
-unsigned char FUN_00162d30(short a);
+unsigned char gfx_alphaByStageX(short a);
 void FUN_0032e0f0(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
 void FUN_0032f250(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l);
 
@@ -83,14 +83,14 @@ void FUN_0032f6e0(S32f6e0 *p)
             s0 = 0;
             s8 = 0;
             s7 = 0;
-            a3 = (FUN_00162d30(v1) + 1) >> 1;
+            a3 = (gfx_alphaByStageX(v1) + 1) >> 1;
             break;
         case 2:
         case 3:
             s0 = 128;
             s8 = s0;
             s7 = s0;
-            a3 = (FUN_00162d30(v1) + 1) >> 1;
+            a3 = (gfx_alphaByStageX(v1) + 1) >> 1;
             break;
         }
         if (fl & 1) {

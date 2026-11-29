@@ -87,5 +87,5 @@ void FUN_00178170(int *arg)
     st[4] = 5;
     g_9bace8 = 5;
     FUN_00155ca0(arg, 5);
-    FUN_00163d70();
+    file_clearLoadHeap();
 }

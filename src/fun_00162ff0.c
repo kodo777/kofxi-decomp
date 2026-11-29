@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00162ff0 0x162FF0, 144 bytes */
-short FUN_00162ff0(unsigned a)
+/* side_countFreeExtraSlots 0x162FF0, 144 bytes */
+short side_countFreeExtraSlots(unsigned a)
 {
     unsigned char s = (a & 0xC) >> 2;
     unsigned char t = ((a & 0x30) >> 4) * 2;

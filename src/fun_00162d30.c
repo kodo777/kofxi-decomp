@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00162d30 0x162D30, 176 bytes */
-unsigned char FUN_00162d30(short a)
+/* gfx_alphaByStageX 0x162D30, 176 bytes */
+unsigned char gfx_alphaByStageX(short a)
 {
     short v = (short)(int)((float)g_9b4538 - 0.3f * (float)(672 - a));
     short r;

@@ -37,7 +37,7 @@ extern unsigned char g_9bdaf8;
 extern int g_9bda48;
 extern signed char g_9bda08;
 extern unsigned char g_9e9730;
-void FUN_00163c10(int);
+void scene_titleReturnRelease(int);
 void FUN_0017baa0(int);
 void scene_OrderSelectExit(int);
 void FUN_00310dd0(int);
@@ -112,7 +112,7 @@ void FUN_00154ab0(void)
                 if (g_9bd9d0 == 255)
                     continue;
                 FUN_001a0cf0();
-                scene_setCurrent((int)FUN_00163c10);
+                scene_setCurrent((int)scene_titleReturnRelease);
                 break;
             case 4:
                 if (last == 1)

@@ -1,10 +1,10 @@
 #include "symbols.h"
-extern int FUN_001635f0(unsigned a, unsigned char b);
+extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern void FUN_0018b4f0(void *p);
 extern int cam_outcode(void *p);
 
-/* FUN_001637f0 0x1637F0, 336 bytes */
-void FUN_001637f0(int *a)
+/* actor_partnerTask 0x1637F0, 336 bytes */
+void actor_partnerTask(int *a)
 {
     char *s0;
     int v;
@@ -12,16 +12,16 @@ void FUN_001637f0(int *a)
     short r;
     int r0 = a[4];
 
-    s0 = *(char **)(FUN_001635f0(*(unsigned *)(r0 + 220), *(unsigned char *)(r0 + 1521)) + 16);
+    s0 = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(r0 + 220), *(unsigned char *)(r0 + 1521)) + 16);
     FUN_00189f20(*(int *)(s0 + 220));
     FUN_0018b4f0(s0);
     v = FUN_00189ef0((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
     if (*(signed char *)(s0 + 1404) >= 0) {
-        scene_change(FUN_00163a50, (int)a);
+        scene_change(actor_partnerBlinkTask, (int)a);
     } else {
         if (*(unsigned char *)(((*(unsigned int *)(s0 + 220) & 0x30) >> 4) + v + 4) == 5) {
             if (cam_outcode(s0)) {
-                scene_change(FUN_00163940, (int)a);
+                scene_change(actor_partnerFollowTask, (int)a);
                 *(int *)(s0 + 624) |= 4;
                 *(unsigned short *)(s0 + 932) |= 0x80;
                 *(short *)(s0 + 242) = 11;
