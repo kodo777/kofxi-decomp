@@ -156,7 +156,6 @@ FUN_0016abf0  compile error with the definition's prototype (conflict/upgrade pa
 FUN_0016af30  compile error with the definition's prototype (conflict/upgrade pass)
 FUN_0016b440  compile error with the definition's prototype (conflict/upgrade pass)
 FUN_0016b500  compile error with the definition's prototype (conflict/upgrade pass)
-FUN_00170ec0  compile error with the definition's prototype (conflict/upgrade pass)
 FUN_00171b30  compile error with the definition's prototype (conflict/upgrade pass)
 FUN_00173920  compile error with the definition's prototype (conflict/upgrade pass)
 FUN_00173ac0  compile error with the definition's prototype (conflict/upgrade pass)

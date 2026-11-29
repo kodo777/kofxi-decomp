@@ -637,6 +637,7 @@ void scene_CntDemoB(int);                                                       
 void FUN_00170c20(int);                                                                    /* 0x170C20 */
 void FUN_00170c70(int);                                                                    /* 0x170C70 */
 void FUN_00170cb0(int);                                                                    /* 0x170CB0 */
+void FUN_00170ec0(int);                                                                    /* 0x170EC0 */
 void FUN_00171160(void);                                                                   /* 0x171160 */
 void FUN_001711b0(int);                                                                    /* 0x1711B0 */
 void FUN_00171380(int);                                                                    /* 0x171380 */

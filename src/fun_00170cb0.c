@@ -9,7 +9,6 @@ extern void FUN_00197ff0(void);
 extern void FUN_00322030();
 extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
-extern void FUN_00170ec0(int p);
 
 /* FUN_00170cb0 0x170CB0, 528 bytes */
 void FUN_00170cb0(int p)

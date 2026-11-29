@@ -7,7 +7,7 @@ int FUN_00323b40(int a, int b);
 unsigned short FUN_00171b30(int a, int b);
 
 /* FUN_00170ec0 0x170EC0, 672 bytes */
-void FUN_00170ec0(void)
+void FUN_00170ec0(int arg)
 {
     unsigned char i;
     int s;
