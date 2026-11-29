@@ -957,3 +957,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Left: 79 matched census functions reach the Actor only through `char *`/`int` variables (list: `python3 -I scripts/actorcensus.py`, then
   docs/actor/actor_census_functions.tsv minus the units that declare Actor). Switching them retypes variables, where earlier passes saw
   CSE/register changes (FUN_00141280, FUN_00146490): file by file with make verify.
+- 2026-11-29 match: fun_0032cc50 (0x32CC50) with its per-unit pad 400 (config/gap_pad.tsv): the parked 98.5% attempt is byte-identical at pads 0..680.

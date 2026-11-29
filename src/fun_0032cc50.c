@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 98.5%: only s0/s1 swap (obj ptr vs size local); decl order, register, unsigned, if/else order tried */
 #include "symbols.h"
 
 extern int g_9bd3a0;
