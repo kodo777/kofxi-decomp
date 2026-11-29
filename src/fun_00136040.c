@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00137260(void);
 
 typedef struct Pa { unsigned char b0; signed char b1; int w4; } Pa;
 typedef struct Pb { unsigned char b0; signed char b1; signed char b2; } Pb;

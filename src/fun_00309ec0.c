@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00309e80(char *, int);
 
 typedef struct S {
     char p0[0x30];

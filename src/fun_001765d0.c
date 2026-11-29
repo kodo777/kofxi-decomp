@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0019adf0(void);
 
 typedef struct {
     short a;

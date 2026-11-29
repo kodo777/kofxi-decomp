@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern void FUN_00139d50(void);
+extern void FUN_0013a500(void);
 extern int FUN_00323b40(int a, int b);
 extern void gfx_setFadeColors();
 

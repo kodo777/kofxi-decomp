@@ -1,4 +1,5 @@
 #include "symbols.h"
+void FUN_002062f0(int a);
 #include "menuctx.h"
 
 void FUN_00206490(void)

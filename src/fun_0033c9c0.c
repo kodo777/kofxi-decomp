@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0033bb40(char *, int);
 
 typedef struct { unsigned short x, y; char d[40]; } SelEnt;
 extern SelEnt g_404a00[];

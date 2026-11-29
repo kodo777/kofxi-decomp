@@ -1,4 +1,7 @@
 #include "symbols.h"
+extern void FUN_00301ae0(int, int);
+extern void FUN_00330970(void);
+extern void FUN_0033cc90(int);
 
 typedef struct {
     char  a;

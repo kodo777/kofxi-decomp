@@ -1,4 +1,9 @@
 #include "symbols.h"
+extern void FUN_0011cad0(int);
+extern int FUN_0011cf28(int, int, void *);
+extern int FUN_0011d3f0(int, int);
+extern int FUN_0011d818(int, int, int, int);
+extern int FUN_0011d950(int, int, int, int);
 extern void FUN_00101150(int, int);
 extern char g_9beb40[], g_9bea40[], g_9e9600[];
 extern short g_9e95f0[2][4], g_9e95e0[2][4];

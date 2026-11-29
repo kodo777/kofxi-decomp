@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_001004e8(void *, int, int, int, int, int);
 
 typedef union {
     struct { unsigned short lo : 12; } h;

@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int  FUN_002fd280(void);
 
 extern void task_initPool(void);
 extern void slots_releaseAll(void);

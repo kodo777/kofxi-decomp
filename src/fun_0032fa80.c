@@ -1,4 +1,6 @@
 #include "symbols.h"
+void FUN_0032dc80(int a, int b);
+void FUN_0032dee0(int a, int b, int c, int d);
 
 typedef struct S32fa80 {
     char pad0[0xc];

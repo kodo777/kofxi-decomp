@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0019adf0(void);
 extern float FUN_003234f0(unsigned short a, unsigned short b);
 extern char s_4043b0[];
 extern volatile unsigned int g_9b4154;

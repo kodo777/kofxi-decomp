@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00207750(void);
 #include "menuctx.h"
 extern char s_3ef820[];
 

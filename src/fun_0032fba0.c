@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00301ae0(int, int);
 extern void slots_resetGlobals(void);
 extern void FUN_00301fd0(void);
 extern void FUN_003303d0(void);

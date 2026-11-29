@@ -1,6 +1,7 @@
 #define FUN_0020db00 FUN_0020db00_symbols_h
 #define FUN_00344720 FUN_00344720_symbols_h
 #include "symbols.h"
+extern void FUN_0020dee0(int a, int b, unsigned short *c, int d);
 #undef FUN_0020db00
 #undef FUN_00344720
 

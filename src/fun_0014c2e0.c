@@ -1,4 +1,18 @@
 #include "symbols.h"
+extern void FUN_00102000(void *);
+extern void FUN_00119130(void);
+extern void FUN_001aef20(int, void *, int, void *);
+extern int FUN_001af940(int);
+extern void FUN_001b3658(void *, int);
+extern void FUN_001b3670(int);
+extern void FUN_001b7f40(int);
+extern void FUN_001b85c8(int);
+extern int FUN_001b87b8(int, void *, int);
+extern void FUN_001b9d68(int, int, int);
+extern void FUN_001ba088(int, int);
+extern void FUN_001ba638(int, int);
+extern void FUN_0081c2c0(void);
+extern void FUN_00886cc0(void);
 #include "slot.h"
 
 extern int g_35e070;

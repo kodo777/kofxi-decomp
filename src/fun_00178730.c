@@ -1,4 +1,5 @@
 #include "symbols.h"
+void FUN_0031a9d0(int a, int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, int l, float x, float y, float z);
 
 typedef struct { float f[10]; } V10;
 void FUN_0031d590(unsigned int a, unsigned int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, float x, float y, float z);

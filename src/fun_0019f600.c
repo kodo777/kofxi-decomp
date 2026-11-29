@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern long FUN_001215e8(long a, int b);
+extern long FUN_001a6a40(void);
 
 /* fun_0019f600 0x19F600, 96 bytes */
 int FUN_0019f600(void)

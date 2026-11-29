@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00128ef8(void);
 #include "menuctx.h"
 extern void FUN_0032ff70(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_00330010(void (*fn)(), int a, signed char b, int c, int d, int e);

@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00205960(int a, int b, int c);
 #include "menuctx.h"
 
 extern char g_9bea26[];

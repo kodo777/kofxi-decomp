@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00205ea0(int, int);
 #include "menuctx.h"
 
 extern unsigned short g_9bea26;

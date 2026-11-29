@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0032a250(void *p);
 
 typedef struct S32A {
     char pad0[8];

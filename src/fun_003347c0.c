@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00334c10(int, int, int);
 #include "menuctx.h"
 
 typedef struct { unsigned short a, b, c, d; } Col;

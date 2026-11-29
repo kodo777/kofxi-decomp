@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern float FUN_00150ba0(int, int);
 
 typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsigned char bc, bd, be, bf, b10, b11; } Rec;
 typedef struct { unsigned char f; short x, y; } Pt;

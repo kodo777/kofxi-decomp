@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00128ef8(void);
 #include "scene.h"
 
 extern unsigned char g_9bda08;

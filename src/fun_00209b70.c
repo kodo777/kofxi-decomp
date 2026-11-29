@@ -1,4 +1,8 @@
 #include "symbols.h"
+extern int FUN_0021ee90(void);
+extern void FUN_0021ef78(void);
+extern void FUN_0021f018(char *);
+extern void FUN_0021f2c8(char *);
 extern void FUN_002099d0(void *);
 extern char s_3ef860[], s_3ef880[], s_3ef8c0[];
 extern char g_1c0a040[], g_1c0a020[];

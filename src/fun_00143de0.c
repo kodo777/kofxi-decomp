@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 typedef struct { int pad[4]; short *p; } Inner;
 extern Inner *FUN_00189f60(int);

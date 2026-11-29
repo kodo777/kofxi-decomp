@@ -1,4 +1,6 @@
 #include "symbols.h"
+void FUN_0031c9d0(void);
+void FUN_0031cfa0(void);
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;

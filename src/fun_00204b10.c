@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_0012a0f8(char *s);
 #include "menuctx.h"
 
 extern unsigned char D_3998A0[];

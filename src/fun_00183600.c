@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00183340(int a, int b);
 
 /* FUN_00183600 0x183600, 144 bytes */
 int FUN_00183600(int arg0, int arg1)

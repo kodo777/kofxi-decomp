@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00221870(int);
 extern void FUN_002099d0(void (*fn)(void));
 
 /* fun_003463d0 0x3463D0, 80 bytes */

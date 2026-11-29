@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern void FUN_00301ae0(int, int);
+extern void FUN_00331180(void);
 
 typedef struct TData { int p0, p4, p8, pC, p10, p14; } TData;
 

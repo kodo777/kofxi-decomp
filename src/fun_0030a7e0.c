@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern void FUN_001a77f0(void);
+extern void FUN_001a79b0(void);
 
 typedef struct B { char p[0x24]; unsigned f24; char q[0x158-0x28]; int f158; } B;
 typedef struct A { char p[0x10]; B *b; } A;

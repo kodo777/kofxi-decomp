@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern int actor_getSide(int);

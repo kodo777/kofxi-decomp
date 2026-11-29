@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int  FUN_002fd280(void);
 
 /* scene 0x202 init, variant A (scene_MainMenu_A, 256 bytes) */
 extern void task_initPool(void);

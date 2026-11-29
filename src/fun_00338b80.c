@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_003394c0(int, int, void *);
 #include "practice.h"
 
 typedef struct { int pad[4]; char *p; } S338b80;

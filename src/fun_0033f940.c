@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_003404d0(int, int, int, int);
 
 typedef struct XfEnt {
     signed char type;

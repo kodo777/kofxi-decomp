@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00353890(void);
 #include "challenge.h"
 #include "settings.h"
 

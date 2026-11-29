@@ -1,4 +1,7 @@
 #include "symbols.h"
+extern void FUN_00301600(int);
+extern void FUN_00301ae0(int, int);
+extern void FUN_00330970(void);
 
 typedef struct S32fcd0 {
     char pad0[1];

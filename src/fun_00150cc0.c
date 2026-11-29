@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern void FUN_00152e00(void);
+extern void FUN_00153930(void);
 #include "camera.h"
 #include "stage.h"
 

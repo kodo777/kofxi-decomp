@@ -1,4 +1,5 @@
 #include "symbols.h"
+void FUN_001b9280(int a);
 #include "slot.h"
 
 extern unsigned char g_415d18;

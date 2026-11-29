@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0020f5b0(int);
 extern void FUN_00345d70(void *, int, int, int);
 extern void FUN_002099d0(SceneFn);
 

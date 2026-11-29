@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_0014b730(int, int, int);
 
 extern int FUN_0018e810(int);
 extern int FUN_0012ec30(void);

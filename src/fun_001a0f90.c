@@ -1,4 +1,7 @@
 #include "symbols.h"
+extern void FUN_00100cd8(void *);
+extern void FUN_001020a0(void *, int, int, int, int, int);
+extern void FUN_00102280(void *, int, int, int, int, int, int, int, int, int, int);
 
 typedef union {
     __int128 q;

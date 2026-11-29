@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00141b90(void *);
 #include "scene.h"
 #include "actor.h"
 

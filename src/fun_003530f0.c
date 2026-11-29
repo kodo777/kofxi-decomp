@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
 
 static inline int center(int c, int s)
 {

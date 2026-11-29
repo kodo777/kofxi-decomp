@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_001770d0(void);
 
 typedef struct Ctx176 {
     char pad0[0xc];

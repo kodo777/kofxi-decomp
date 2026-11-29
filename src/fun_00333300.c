@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00301ae0(int, int);
 
 typedef struct { unsigned short a, b, c; char pad[6]; } PEnt;
 

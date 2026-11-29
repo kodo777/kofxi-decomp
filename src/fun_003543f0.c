@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern int FUN_00128ef8(void);
+extern int FUN_00143620(void *o, int a);
 #include "scene.h"
 #include "challenge.h"
 

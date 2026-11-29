@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_0020b020(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 
 typedef unsigned short u16;
 

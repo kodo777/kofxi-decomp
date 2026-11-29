@@ -1,4 +1,5 @@
 #include "symbols.h"
+void FUN_001b9280(int a);
 #include "slot.h"
 
 /* fun_0014d080 0x14D080, 96 bytes */

@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00331180(void);
 #include "divcheck.h"
 
 extern void FUN_0014e3f0(int, int);

@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern void FUN_00301ae0(int, int);
+extern void FUN_00352b30(void);
 #include "challenge.h"
 
 extern char s_405580[];

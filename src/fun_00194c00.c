@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_00196410(void *a, void *b);
 
 extern char *g_9bd148;
 extern unsigned char D_365BC0[];

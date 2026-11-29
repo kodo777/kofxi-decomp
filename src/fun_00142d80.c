@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern float FUN_0019f060(int);
+extern float sqrtf(float);
 extern float FUN_0019f0c0(int);
 
 /* FUN_00142d80 0x142D80, 1280 bytes */

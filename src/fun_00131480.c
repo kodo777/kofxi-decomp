@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_001325d0(void);
 #include "../include/scene.h"
 
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd; unsigned char pe[5]; unsigned char b13; unsigned char pf[4]; float f18; } TA;

@@ -1,4 +1,7 @@
 #include "symbols.h"
+extern void FUN_00100230(int, int, int, int);
+extern void FUN_00100dc0(void *, int, int, int, int, int, int);
+extern void FUN_001a77f0(void);
 
 typedef struct { unsigned short x : 9; unsigned short y : 7; } Bf9;
 extern unsigned char g_9e95d0;

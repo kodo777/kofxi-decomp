@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_00142040(char *a);
 
 extern int *FUN_00142270(char *a);
 extern void callQueueB_flush(char *a);

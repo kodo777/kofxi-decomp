@@ -1,5 +1,6 @@
 /* The unfolded -4.0f + 20.0f comes from a function-scope local `base = -4.0f` and a separate `y += 20.0f` statement. */
 #include "symbols.h"
+extern void FUN_00175160(int, float, float);
 
 extern float g_363730[];
 extern float g_363740[];

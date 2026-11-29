@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_002062f0(int a);
 #include "menuctx.h"
 
 #define B(o) (*((unsigned char *)g_menuCtx + (o)))

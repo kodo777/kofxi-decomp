@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern int FUN_0012a0f8(char *s);
 
 int FUN_00209cc0(char *a, char *b) {
     int len = FUN_0012a0f8(b);

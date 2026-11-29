@@ -1,4 +1,5 @@
 #include "symbols.h"
+void FUN_0020cde0(int);
 
 extern char g_1c0a3f0[];
 #define g_1c0a490p (*(__int128 **)&g_1c0a490)

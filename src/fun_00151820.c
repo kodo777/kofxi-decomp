@@ -1,4 +1,6 @@
 #include "symbols.h"
+extern float FUN_00150ba0(int, int);
+extern short FUN_00153370(int);
 
 typedef struct Rec {
     unsigned short id;

@@ -1,4 +1,5 @@
 #include "symbols.h"
+extern void FUN_001a8b30(int);
 
 extern void FUN_001a48c0(int);
 extern void task_setOrCreate(void *, int);
