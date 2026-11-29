@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_0032a0a0 0x32A0A0, 112 bytes */
+/* obj_animLoad 0x32A0A0, 112 bytes */
 typedef struct {
     unsigned short *w0;
     unsigned short *w4;
@@ -8,9 +8,10 @@ typedef struct {
     unsigned short sa;
 } Obj32a0a0;
 
-extern void FUN_00329ff0(void *p);
+extern void obj_animResetFrame(void *p);
 
-int FUN_0032a0a0(Obj32a0a0 *p)
+/* desc: Looks up the current animation number in the animation table and restarts playback on its data. */
+int obj_animLoad(Obj32a0a0 *p)
 {
     unsigned short *base = (unsigned short *)(g_92ef88 + *(unsigned short *)(g_92ef88 + 0x1a));
     unsigned short *q;
@@ -21,7 +22,7 @@ int FUN_0032a0a0(Obj32a0a0 *p)
         p->w0 = q;
         p->w4 = q;
         p->s8 &= 0xf77f;
-        FUN_00329ff0(p);
+        obj_animResetFrame(p);
         return 1;
     }
     return -1;

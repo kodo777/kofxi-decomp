@@ -18,13 +18,14 @@ typedef struct {
     unsigned int w2c0;
 } Obj32a880;
 
-extern void FUN_0032a7c0(Obj32a880 *o);
-extern unsigned short *FUN_0032a810(int idx);
+extern void obj_scriptResetState(Obj32a880 *o);
+extern unsigned short *obj_scriptGetData(int idx);
 extern void FUN_00155ca0(void *t);
 extern void FUN_001a0560(void);
 
-/* FUN_0032a880 0x32A880, 432 bytes */
-void FUN_0032a880(void *arg0)
+/* obj_scriptTask 0x32A880, 432 bytes */
+/* desc: Task function of a scripted object that applies script switches and interprets its opcodes each frame. */
+void obj_scriptTask(void *arg0)
 {
     Obj32a880 *o = *(Obj32a880 **)((char *)arg0 + 0x10);
     unsigned short *p;
@@ -36,11 +37,11 @@ void FUN_0032a880(void *arg0)
         o->s86 = o->s88;
         o->s88 = 0xffff;
         o->w2c0 |= 1;
-        FUN_0032a7c0(o);
+        obj_scriptResetState(o);
     }
     o->s88 = 0xffff;
     if (o->b274 & 1) {
-        o->p234 = FUN_0032a810(FUN_00153420(o->s86) & 0xffff);
+        o->p234 = obj_scriptGetData(FUN_00153420(o->s86) & 0xffff);
         o->p238 = o->p234;
         o->b274 &= 0xfe;
     }

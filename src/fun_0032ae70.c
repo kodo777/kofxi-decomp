@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_00153260(int a, char *b, int c);
 
-extern int FUN_0032a850(char *obj, unsigned short v);
+extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* FUN_0032ae70 0x32AE70, 96 bytes */
 int FUN_0032ae70(unsigned short *a, char *b)
@@ -11,7 +11,7 @@ int FUN_0032ae70(unsigned short *a, char *b)
     unsigned short y = a[2];
     if (*(int *)(b + 20) < 0) {
         if (FUN_00153260(x, b, y)) {
-            FUN_0032a850(b, v);
+            obj_scriptRequest(b, v);
         }
     }
     return 3;

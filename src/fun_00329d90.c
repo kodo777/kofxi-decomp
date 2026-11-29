@@ -7,8 +7,9 @@ extern void side_resetByMode(int, int);
 extern int FUN_00323b40(int a, int b);
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* FUN_00329d90 0x329D90, 560 bytes */
-void FUN_00329d90(void)
+/* scene_HowToDirectorLoop 0x329D90, 560 bytes */
+/* desc: Director state of the how-to scene that runs its control scripts, allows skipping by button and sets the done flag. */
+void scene_HowToDirectorLoop(void)
 {
     unsigned short pad = 0;
     int mode;

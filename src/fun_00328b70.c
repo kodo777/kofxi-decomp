@@ -8,8 +8,10 @@ extern unsigned char g_9b4175;
 
 typedef struct { char pad[0xD4]; unsigned short f; char pad2[4]; unsigned short g; char pad3[2]; unsigned short i; } Arg;
 
-/* FUN_00328b70 0x328B70, 224 bytes */
-int FUN_00328b70(unsigned short *p, Arg *q)
+/* director_spriteOpStartScriptTask 0x328B70, 224 bytes */
+/* desc: Sprite opcode that clears draw mode bits, creates a positioned task running FUN_0019adf0 and sets a float parameter from
+ * the slot table. */
+int director_spriteOpStartScriptTask(unsigned short *p, Arg *q)
 {
   unsigned short a = p[0];
   short b = ((short *) p)[1];

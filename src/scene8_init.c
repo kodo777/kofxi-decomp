@@ -21,9 +21,9 @@ void scene_TitleToDemo(int p)
     result_createTask(p, 14);
     result_clearFlag();
     if (g_settings.b08 == 1) {
-        scene_change(FUN_00329760, p);
+        scene_change(scene_TitleToDemoLoop, p);
     } else {
-        scene_change(FUN_003297d0, p);
+        scene_change(scene_TitleToDemoExit, p);
     }
     g_9ba220 = 0;
     g_9ba228 = 0;

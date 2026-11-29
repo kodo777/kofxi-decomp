@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_00329ff0 0x329FF0, 32 bytes */
+/* obj_animResetFrame 0x329FF0, 32 bytes */
 typedef struct {
     char pad[12];
     short s0c;
@@ -12,7 +12,8 @@ typedef struct {
     char b14;
 } Obj329ff0;
 
-void FUN_00329ff0(Obj329ff0 *p)
+/* desc: Clears the frame index, timer and counters of a scripted object's animation state. */
+void obj_animResetFrame(Obj329ff0 *p)
 {
     p->b10 = 0;
     p->b11 = 0;

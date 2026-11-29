@@ -13,8 +13,9 @@ typedef struct S32A {
     unsigned char f13;
 } S32A;
 
-/* FUN_0032a110 0x32A110, 320 bytes */
-int FUN_0032a110(char *a0)
+/* obj_animStep 0x32A110, 320 bytes */
+/* desc: Advances the animation frame timer, moving to the next frame or looping and setting the end flags. */
+int obj_animStep(char *a0)
 {
     unsigned short fl = *(unsigned short *)(a0 + 300);
     S32A *s = (S32A *)(a0 + 292);

@@ -17,8 +17,9 @@ extern void FUN_00322030(void);
 extern int FUN_003036a0(void);
 extern void FUN_003225e0(int a, int b, char *c, int d, int e);
 
-/* FUN_00329960 0x329960, 1072 bytes */
-void FUN_00329960(int a)
+/* scene_HowToDirectorTask 0x329960, 1072 bytes */
+/* desc: Task function of HowToDirector that loads the how-to data and files. */
+void scene_HowToDirectorTask(int a)
 {
     unsigned int i;
     int *pw;
@@ -118,7 +119,7 @@ void FUN_00329960(int a)
             FUN_003225e0(g_9bbb70[0], 0, s_3d16b8, 0, 0);
             g_1dcf2a8 = 0;
             file_clearLoadBuffers();
-            scene_change((SceneFn)FUN_00329d90, a);
+            scene_change((SceneFn)scene_HowToDirectorLoop, a);
         }
         return;
     }

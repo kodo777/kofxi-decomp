@@ -1,20 +1,23 @@
 #include "symbols.h"
 
 /* fun_0032ac70 0x32AC70, 112 bytes */
-int FUN_0032ac70(unsigned short *p, unsigned char *q, int r)
+/* desc: Script opcode that creates a child scripted object. */
+int obj_scriptOpSpawnChild(unsigned short *p, unsigned char *q, int r)
 {
     if (q[0x274] & 2) {
-        FUN_0032aa30(p[0], p[1], p[2], (short)p[3], (short)p[4], r);
+        obj_createScriptTask(p[0], p[1], p[2], (short)p[3], (short)p[4], r);
     }
     return 5;
 }
 
-int FUN_0032acc0(void)
+/* desc: Script opcode that does nothing and returns zero. */
+int obj_scriptOpNop(void)
 {
     return 0;
 }
 
-int FUN_0032acd0(void *a, short *b)
+/* desc: Script opcode that clears the object's script frame counter. */
+int obj_scriptOpResetFrameCount(void *a, short *b)
 {
     b[0x11e] = 0;
     return 0;

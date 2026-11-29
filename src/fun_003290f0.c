@@ -4,8 +4,9 @@ extern int g_1dcf058;
 extern unsigned char g_1dcf060;
 extern int FUN_00323b40(int a, int b);
 
-/* FUN_003290f0 0x3290F0, 176 bytes */
-void FUN_003290f0(void)
+/* scene_GameOverDirectorLoop 0x3290F0, 176 bytes */
+/* desc: Director state of scene_GameOver that starts the control script, waits for it to finish and sets the done flag. */
+void scene_GameOverDirectorLoop(void)
 {
     switch (g_1dcf058) {
     case 0:

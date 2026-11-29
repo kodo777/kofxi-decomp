@@ -11,8 +11,9 @@ typedef struct D {
 
 extern T *FUN_001559f0(int a);
 
-/* FUN_0032ace0 0x32ACE0, 240 bytes */
-int FUN_0032ace0(P *p, D *d, int c)
+/* obj_scriptOpFollowParent 0x32ACE0, 240 bytes */
+/* desc: Script opcode that copies the parent's facing and places the object at its offset from the parent. */
+int obj_scriptOpFollowParent(P *p, D *d, int c)
 {
     short px = p->x;
     short py = p->y;

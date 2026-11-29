@@ -4,7 +4,8 @@ extern unsigned char g_1dcf060;
 extern short g_1dcf068;
 
 /* fun_00328eb0 0x328EB0, 96 bytes */
-void FUN_00328eb0(int a)
+/* desc: Per-frame state of scene_GameOver that counts frames until its director sets the done flag. */
+void scene_GameOverLoop(int a)
 {
     if (g_1dcf060 != 0) {
         side_setReady();

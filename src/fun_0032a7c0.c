@@ -16,7 +16,8 @@ typedef struct {
     unsigned char b2bc;
 } Obj32a7c0;
 
-void FUN_0032a7c0(Obj32a7c0 *o) {
+/* desc: Resets the script fields of an object when it switches to another script. */
+void obj_scriptResetState(Obj32a7c0 *o) {
     o->b274 = 3;
     o->s88 = 0xffff;
     o->i234 = 0;

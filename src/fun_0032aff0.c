@@ -2,7 +2,7 @@
 #include "camera.h"
 #include "stage.h"
 
-extern int FUN_0032a850(char *obj, unsigned short v);
+extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* FUN_0032aff0 0x32AFF0, 304 bytes */
 int FUN_0032aff0(unsigned short *a, char *b)
@@ -18,7 +18,7 @@ int FUN_0032aff0(unsigned short *a, char *b)
             x = *(short *)b;
             if (x < 0) n++;
             if (g_stage.w < x) n++;
-            if (n != 0) FUN_0032a850(b, v);
+            if (n != 0) obj_scriptRequest(b, v);
         }
     } else if (((unsigned char *)b)[628] & 16) {
         short y = *(short *)(b + 2);
@@ -28,7 +28,7 @@ int FUN_0032aff0(unsigned short *a, char *b)
         x = *(short *)b;
         if (x < g_cam.viewLeft) n++;
         if (g_cam.viewRight < x) n++;
-        if (n != 0) FUN_0032a850(b, v);
+        if (n != 0) obj_scriptRequest(b, v);
     }
     return 2;
 }

@@ -19,8 +19,8 @@ extern void result_clearFlag(void);
 extern void scene_change(SceneFn, int);
 extern void scene_ReturnToTitle(int);
 extern void scene_AttractLeaderSel(int);
-extern void FUN_00329760(int);
-extern void FUN_003297d0(int);
+extern void scene_TitleToDemoLoop(int);
+extern void scene_TitleToDemoExit(int);
 
 void scene_TitleToDemo(int p)
 {
@@ -39,9 +39,9 @@ void scene_TitleToDemo(int p)
     result_createTask(p, 14);
     result_clearFlag();
     if (g_92f360 == 1) {
-        scene_change(FUN_00329760, p);
+        scene_change(scene_TitleToDemoLoop, p);
     } else {
-        scene_change(FUN_003297d0, p);
+        scene_change(scene_TitleToDemoExit, p);
     }
     g_9ba220 = 0;
     g_9ba228 = 0;

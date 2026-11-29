@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern float FUN_0019f230(void);
-extern int FUN_0032a850(char *obj, unsigned short v);
+extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* FUN_0032bd60 0x32BD60, 176 bytes */
 int FUN_0032bd60(unsigned short *a, char *b)
@@ -13,7 +13,7 @@ int FUN_0032bd60(unsigned short *a, char *b)
         *(unsigned short *)(b + 574) = x + (int)((float)(y - x) * FUN_0019f230());
     }
     if (*(unsigned short *)(b + 572) >= *(unsigned short *)(b + 574)) {
-        FUN_0032a850(b, v);
+        obj_scriptRequest(b, v);
     }
     return 3;
 }

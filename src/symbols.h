@@ -118,7 +118,7 @@ extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */
 extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
 void FUN_00301ac0();
-int  FUN_0032aa30(unsigned short a, unsigned short b, unsigned short c, short d, short e, int f);
+int  obj_createScriptTask(unsigned short a, unsigned short b, unsigned short c, short d, short e, int f);
 void FUN_00302020(void);
 int director_spriteStopChild(void *p);          /* 0x328240 */
 void FUN_00204890(void);
@@ -146,7 +146,7 @@ void scene_resetSystems(void);               /* 0x155940 */
 void scene_CharaSelectRelease(void);               /* 0x131c70 */
 extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
-void FUN_00329840(int p);              /* 0x329840 */
+void scene_HowTo(int p);              /* 0x329840 */
 extern unsigned char g_9e9738;        /* 0x9E9738 */
 void scene_CharaSelect(int p);         /* 0x130EE0 */
 extern int            g_1da2a00;

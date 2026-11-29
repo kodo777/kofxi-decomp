@@ -1,16 +1,17 @@
 #include "symbols.h"
 
 typedef struct { char pad[0x124]; char sub[8]; unsigned short flags; } O32a050;
-extern void FUN_0032a0a0(char *p);
-extern void FUN_0032a110(O32a050 *p);
+extern void obj_animLoad(char *p);
+extern void obj_animStep(O32a050 *p);
 
-/* FUN_0032a050 0x32A050, 80 bytes */
-int FUN_0032a050(O32a050 *p)
+/* obj_animUpdate 0x32A050, 80 bytes */
+/* desc: Loads a requested animation if flagged and then advances the object's animation. */
+int obj_animUpdate(O32a050 *p)
 {
     char *s = p->sub;
     if (p->flags & 8) {
-        FUN_0032a0a0(s);
+        obj_animLoad(s);
     }
-    FUN_0032a110(p);
+    obj_animStep(p);
     return 0;
 }

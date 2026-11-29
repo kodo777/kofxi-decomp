@@ -2,7 +2,7 @@
 #include "camera.h"
 
 extern int math_compareOp(int a, int b, int op);
-extern int FUN_0032a850(short *obj, unsigned short v);
+extern int obj_scriptRequest(short *obj, unsigned short v);
 
 /* FUN_0032ba40 0x32BA40, 240 bytes */
 int FUN_0032ba40(unsigned short *a, short *b)
@@ -25,7 +25,7 @@ int FUN_0032ba40(unsigned short *a, short *b)
     r1 = math_compareOp(x, c1, op1) & 0xffff;
     r2 = math_compareOp(y, c2, op2) & 0xffff;
     if ((r1 != 0) && (r2 != 0)) {
-        FUN_0032a850(b, v);
+        obj_scriptRequest(b, v);
     }
     return 6;
 }

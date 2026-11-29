@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern short *FUN_0018a040(int i);
-extern int FUN_0032a850(char *obj, unsigned short v);
+extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* FUN_0032c490 0x32C490, 384 bytes */
 int FUN_0032c490(unsigned short *p, char *obj)
@@ -31,10 +31,10 @@ int FUN_0032c490(unsigned short *p, char *obj)
     } while (i < 4);
     if (flag) {
         if (mode) {
-            if (n < 2) FUN_0032a850(obj, id);
-        } else if (n > 0) FUN_0032a850(obj, id);
+            if (n < 2) obj_scriptRequest(obj, id);
+        } else if (n > 0) obj_scriptRequest(obj, id);
     } else if (mode) {
-        if (n == 0) FUN_0032a850(obj, id);
-    } else if (n >= 2) FUN_0032a850(obj, id);
+        if (n == 0) obj_scriptRequest(obj, id);
+    } else if (n >= 2) obj_scriptRequest(obj, id);
     return 7;
 }

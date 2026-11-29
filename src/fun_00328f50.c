@@ -15,8 +15,9 @@ extern void file_resetLoadStatus(void);
 extern int FUN_003036a0(float *);
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);
 
-/* FUN_00328f50 0x328F50, 416 bytes */
-void FUN_00328f50(int arg)
+/* scene_GameOverDirectorTask 0x328F50, 416 bytes */
+/* desc: First state of the director task created by scene_GameOver, which loads its data and files and then switches to the loop. */
+void scene_GameOverDirectorTask(int arg)
 {
     int v;
     float f;
@@ -55,7 +56,7 @@ void FUN_00328f50(int arg)
             FUN_003221b0(g_9bbb70[0], 0, s_3d1618, s_3d0e00, s_3d0e10, 0, 0);
             g_1dcf058 = 0;
             file_clearLoadBuffers();
-            scene_change((SceneFn)FUN_003290f0, arg);
+            scene_change((SceneFn)scene_GameOverDirectorLoop, arg);
             snd_loadBank(3);
         }
         return;

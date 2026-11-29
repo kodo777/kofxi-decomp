@@ -4,8 +4,9 @@
 #define S32(o) (*(int *)((char *)p + (o)))
 #define S8(o) (*(char *)((char *)p + (o)))
 
-/* FUN_0032a750 0x32A750, 112 bytes */
-void FUN_0032a750(void *p)
+/* obj_scriptInitState 0x32A750, 112 bytes */
+/* desc: Initialises all the script-related fields of a newly created scripted object. */
+void obj_scriptInitState(void *p)
 {
     S16(0x88) = 0xffff;
     S8(0x274) = 3;

@@ -10,7 +10,7 @@
 #define scene_GamePlayNextRoundLoop FUN_00310dd0_shared_h
 #define FUN_00329310 FUN_00329310_shared_h
 #define FUN_00329560 FUN_00329560_shared_h
-#define FUN_003297d0 FUN_003297d0_shared_h
+#define scene_TitleToDemoExit FUN_003297d0_shared_h
 #define scene_CntDemoB scene_CntDemoB_shared_h
 #define scene_Id200 scene_Id200_shared_h
 #define scene_MainMenu_C scene_MainMenu_C_shared_h
@@ -26,7 +26,7 @@
 #undef scene_GamePlayNextRoundLoop
 #undef FUN_00329310
 #undef FUN_00329560
-#undef FUN_003297d0
+#undef scene_TitleToDemoExit
 #undef scene_CntDemoB
 #undef scene_Id200
 #undef scene_MainMenu_C
@@ -48,7 +48,7 @@ void FUN_0017b3d0(int);
 void FUN_0015dbf0(int);
 void FUN_00170ae0(int);
 void scene_AttractTitleExit(int);
-void FUN_003297d0(int);
+void scene_TitleToDemoExit(int);
 void FUN_00193980(int);
 void scene_TitleMenu(int);
 void scene_Id200(int);
@@ -142,7 +142,7 @@ void FUN_00154ab0(void)
                 if (g_9bd9d0 == 255)
                     continue;
                 side_hideEntryPrompts();
-                scene_setCurrent((int)FUN_003297d0);
+                scene_setCurrent((int)scene_TitleToDemoExit);
                 break;
             }
             break;

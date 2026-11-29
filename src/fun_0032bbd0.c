@@ -22,7 +22,7 @@ int FUN_0032bbd0(In32bbd0 *in, Sc32bbd0 *sc, int f)
         x = (int)(2.0f * (x * FUN_0019f230())) - (unsigned short)x;
         y = g_1dcf356;
         y = (int)(2.0f * (y * FUN_0019f230())) - (unsigned short)y;
-        FUN_0032aa30(e[i + 6], e[i + 4], e[i + 2], (short)(g_1dcf350 + x), (short)(g_1dcf352 + y), f);
+        obj_createScriptTask(e[i + 6], e[i + 4], e[i + 2], (short)(g_1dcf350 + x), (short)(g_1dcf352 + y), f);
     }
     return 6;
 }

@@ -36,7 +36,7 @@ typedef struct T151820 {
 
 extern char s_3dd0b0[];
 extern void FUN_00321c20(T151820 *);
-extern void FUN_0032a010(void *);
+extern void obj_animInit(void *);
 extern void FUN_001521d0(void *);
 extern void FUN_00153000(Rec *, int);
 extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);
@@ -54,9 +54,9 @@ void stage_createObjectTasks(void *arg)
     for (i = 0; i < n; i++) {
         FUN_00153000(&r, i);
         if (!(r.flags & 2)) {
-            t = task_create(FUN_0032a880, s_3dd0b0, 0x27, 0x2c8, (int)arg)->work;
+            t = task_create(obj_scriptTask, s_3dd0b0, 0x27, 0x2c8, (int)arg)->work;
             t->b79 = r.id;
-            FUN_0032a010((char *)t + 0x124);
+            obj_animInit((char *)t + 0x124);
             FUN_00321c20(t);
             t->b2c4 = r.be;
             if (r.flags & 1) {
@@ -82,7 +82,7 @@ void stage_createObjectTasks(void *arg)
             t->s84 = r.s6;
             t->s86 = FUN_00153370(t->s84);
             t->s88 = 0xffff;
-            FUN_0032a750(t);
+            obj_scriptInitState(t);
             FUN_001521d0((char *)t + 0x13c);
             if (*((unsigned char *)&g_92f130[t->b79][0] + 22)) {
                 t->f4 = 11.8f - FUN_00150ba0(t->b79, 1);
