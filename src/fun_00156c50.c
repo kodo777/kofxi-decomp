@@ -2,8 +2,8 @@
 
 extern signed char g_9b4070[];
 
-/* FUN_00156c50 0x156C50, 208 bytes */
-int FUN_00156c50(unsigned char *a, char *b)
+/* fx_opWaitTimerByMode 0x156C50, 208 bytes */
+int fx_opWaitTimerByMode(unsigned char *a, char *b)
 {
     unsigned int t;
 

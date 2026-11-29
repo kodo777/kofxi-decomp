@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern unsigned char FUN_0015cbe0();
+extern unsigned char gfx_stepQuadSideColor();
 extern void FUN_0015cde0();
 extern void FUN_0019f2f0();
 extern void FUN_0019f400();
@@ -18,8 +18,8 @@ typedef struct Obj {
     signed char b4a;
 } Obj;
 
-/* FUN_0015d550 0x15D550, 576 bytes */
-void FUN_0015d550(int *arg)
+/* fx_toolBackTask 0x15D550, 576 bytes */
+void fx_toolBackTask(int *arg)
 {
     float m0[16];
     float m1[16];
@@ -36,8 +36,8 @@ void FUN_0015d550(int *arg)
     k[6] = g_360d68;
     if (g_9b4074 != 0) {
         o = *(Obj **)((char *)arg + 0x10);
-        FUN_0015cbe0(o, o->b40, 1, 0x10);
-        t = FUN_0015cbe0(o, (signed char)-o->b40, 0, 0x10);
+        gfx_stepQuadSideColor(o, o->b40, 1, 0x10);
+        t = gfx_stepQuadSideColor(o, (signed char)-o->b40, 0, 0x10);
         if ((unsigned char)t) {
             o->b40 = -o->b40;
         }
@@ -55,22 +55,22 @@ void FUN_0015d550(int *arg)
             switch (o->b4a) {
             case 0:
                 o->b4a++;
-                FUN_0015d110(k[3], o->b48);
+                fx_createToolBackStripe(k[3], o->b48);
                 break;
             case 1:
                 o->b4a++;
-                FUN_0015d110(k[2], o->b48);
-                FUN_0015d110(k[4], o->b48);
+                fx_createToolBackStripe(k[2], o->b48);
+                fx_createToolBackStripe(k[4], o->b48);
                 break;
             case 2:
                 o->b4a++;
-                FUN_0015d110(k[1], o->b48);
-                FUN_0015d110(k[5], o->b48);
+                fx_createToolBackStripe(k[1], o->b48);
+                fx_createToolBackStripe(k[5], o->b48);
                 break;
             case 3:
                 o->b4a++;
-                FUN_0015d110(k[0], o->b48);
-                FUN_0015d110(k[6], o->b48);
+                fx_createToolBackStripe(k[0], o->b48);
+                fx_createToolBackStripe(k[6], o->b48);
                 break;
             }
         }

@@ -4,8 +4,8 @@ extern unsigned char g_9b4138;
 extern void side_setReady(void);
 extern void FUN_0015dbf0(int);
 
-/* FUN_0015dba0 0x15DBA0, 80 bytes */
-void FUN_0015dba0(int p)
+/* scene_WinQuoteLoop 0x15DBA0, 80 bytes */
+void scene_WinQuoteLoop(int p)
 {
     if (g_9b4138 != 0) {
         side_setReady();

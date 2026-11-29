@@ -3,7 +3,7 @@
 extern void FUN_001681e0(char *p);
 extern int FUN_0012e8f0(short *p, int c);
 extern void FUN_0017e9c0(char *p);
-extern void FUN_0015c5c0(char *p);
+extern void actor_resetFxState(char *p);
 extern void FUN_00141a70(char *p);
 extern void FUN_0013b890(char *p);
 extern void FUN_00189990(char *p);
@@ -35,7 +35,7 @@ void FUN_00189cd0(int a, short b, char *p)
     FUN_0015ed70(p + 0x268);
     FUN_00160fd0(p);
     FUN_0017e9c0(p);
-    FUN_0015c5c0(p);
+    actor_resetFxState(p);
     FUN_00141a70(p);
     FUN_00184700(p);
     FUN_0013b890(p);

@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern unsigned char FUN_0015cbe0();
+extern unsigned char gfx_stepQuadSideColor();
 extern void FUN_0019f2f0();
 extern void FUN_0019f400();
 extern void FUN_0019f430();
@@ -17,8 +17,8 @@ typedef struct Obj {
     signed char b4a;
 } Obj;
 
-/* FUN_0015cf70 0x15CF70, 416 bytes */
-void FUN_0015cf70(int *arg)
+/* fx_toolBackStripeTask 0x15CF70, 416 bytes */
+void fx_toolBackStripeTask(int *arg)
 {
     Obj *o;
     int i;
@@ -38,9 +38,9 @@ void FUN_0015cf70(int *arg)
             p += 4;
         }
         if (o->b48 != 0) {
-            t = FUN_0015cbe0(o, o->b4a, 3, 0x20000000);
+            t = gfx_stepQuadSideColor(o, o->b4a, 3, 0x20000000);
         } else {
-            t = FUN_0015cbe0(o, o->b4a, 2, 0x20000000);
+            t = gfx_stepQuadSideColor(o, o->b4a, 2, 0x20000000);
         }
         if ((unsigned char)t) {
             o->b4a = -o->b4a;
@@ -55,7 +55,7 @@ void FUN_0015cf70(int *arg)
             FUN_00155ca0(arg);
         }
         if (o->b49 == 5) {
-            FUN_0015d110(o->f44, o->b48);
+            fx_createToolBackStripe(o->f44, o->b48);
         }
     } else {
         g_9b4074 = 0;

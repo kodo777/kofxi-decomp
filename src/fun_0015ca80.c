@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0015ca80 0x15CA80, 352 bytes */
-void FUN_0015ca80(unsigned char mode, unsigned char *out, float *p)
+/* gfx_selectQuadSide 0x15CA80, 352 bytes */
+void gfx_selectQuadSide(unsigned char mode, unsigned char *out, float *p)
 {
     unsigned char flip = 0;
     int i;

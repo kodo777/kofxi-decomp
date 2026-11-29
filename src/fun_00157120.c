@@ -43,8 +43,8 @@ extern int FUN_00189e10(int);
 extern PEnt *FUN_0018a040(int);
 extern short g_9bda60;
 
-/* FUN_00157120 0x157120, 832 bytes */
-int FUN_00157120(unsigned char *a, PObj *obj)
+/* fx_opWaitConditions 0x157120, 832 bytes */
+int fx_opWaitConditions(unsigned char *a, PObj *obj)
 {
     unsigned int flags;
     int i;

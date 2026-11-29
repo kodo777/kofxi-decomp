@@ -18,8 +18,8 @@ extern int FUN_00323b40(int a, int b);
 extern int FUN_00189e10(int);
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* FUN_0015e0a0 0x15E0A0, 1200 bytes */
-void FUN_0015e0a0(void)
+/* scene_winQuoteDirectorStep 0x15E0A0, 1200 bytes */
+void scene_winQuoteDirectorStep(void)
 {
     unsigned short r;
 

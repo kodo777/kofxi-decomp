@@ -15,8 +15,8 @@ typedef struct Obj {
 extern FadeEnt g_9b4080[];
 extern signed char g_9b4070[];
 
-/* FUN_00156990 0x156990, 256 bytes */
-int FUN_00156990(unsigned char *p, Obj *o)
+/* fx_opBeginScreenDim 0x156990, 256 bytes */
+int fx_opBeginScreenDim(unsigned char *p, Obj *o)
 {
     unsigned char m = *p;
     g_9b4080[(o->fDC & 0xc) >> 2].mode = m;

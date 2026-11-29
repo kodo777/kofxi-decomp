@@ -35,13 +35,13 @@ extern R156d50 *FUN_00164aa0(int, int, void *, int, int, int);
 extern int FUN_0015ef60(unsigned char, int *);
 extern char D_35E8C0[];
 
-/* FUN_00156d50 0x156D50, 976 bytes */
+/* fx_opSpawnRandomParticles 0x156D50, 976 bytes */
 
 extern unsigned char g_9b4070;
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 
-/* FUN_00156fc0 0x156FC0 */
-int FUN_00156fc0(unsigned char *a0, S156d50 *self)
+/* fx_opRampDimLevel 0x156FC0 */
+int fx_opRampDimLevel(unsigned char *a0, S156d50 *self)
 {
     unsigned c;
     float *p;

@@ -58,4 +58,4 @@ O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
     return 0;
 }
 
-/* FUN_001585b0 0x1585B0, 32 bytes */
+/* fx_cmdSetPendingCode 0x1585B0, 32 bytes */

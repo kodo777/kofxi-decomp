@@ -9,8 +9,8 @@ typedef struct E1586b0 { int v; int pad[8]; } E1586b0;
 extern E1586b0 g_9b4084[];
 extern E1586b0 g_9b4088[];
 
-/* FUN_001586b0 0x1586B0, 336 bytes */
-void FUN_001586b0(char *a0)
+/* fx_issueCodeTask 0x1586B0, 336 bytes */
+void fx_issueCodeTask(char *a0)
 {
     unsigned char *s1;
     char *s0 = *(char **)(a0 + 16);

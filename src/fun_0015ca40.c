@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0015ca40 0x15CA40, 64 bytes */
-void FUN_0015ca40(float *d, float x, int w, float y, float z)
+/* gfx_makeVertex 0x15CA40, 64 bytes */
+void gfx_makeVertex(float *d, float x, int w, float y, float z)
 {
     volatile float v[4];
 

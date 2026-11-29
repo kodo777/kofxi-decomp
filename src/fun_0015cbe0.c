@@ -1,14 +1,14 @@
 #include "symbols.h"
 
-/* FUN_0015cbe0 0x15CBE0, 512 bytes */
-extern void FUN_0015ca80(unsigned char mode, unsigned char *out, void *p);
+/* gfx_stepQuadSideColor 0x15CBE0, 512 bytes */
+extern void gfx_selectQuadSide(unsigned char mode, unsigned char *out, void *p);
 
 typedef struct Vtx16 {
     int pad[3];
     unsigned int color;
 } Vtx16;
 
-signed char FUN_0015cbe0(Vtx16 *v, signed char sign, int mode, int delta)
+signed char gfx_stepQuadSideColor(Vtx16 *v, signed char sign, int mode, int delta)
 {
     unsigned char d[4];
     unsigned char flags[4] = {0, 0, 0, 0};
@@ -20,7 +20,7 @@ signed char FUN_0015cbe0(Vtx16 *v, signed char sign, int mode, int delta)
     d[1] = delta >> 8;
     d[2] = delta >> 16;
     d[3] = delta >> 24;
-    FUN_0015ca80(mode, flags, v);
+    gfx_selectQuadSide(mode, flags, v);
     for (i = 0; i < 4; i++, v++) {
         if (flags[i] != 0) {
             unsigned int col = v->color;

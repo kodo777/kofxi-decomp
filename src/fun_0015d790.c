@@ -6,10 +6,10 @@ typedef struct V4 {
 extern char s_3dd320[];
 extern signed char g_9b4070[];
 extern signed char g_9b4074;
-void FUN_0015ca40(V4 *d, float x, int w, float y, float z);
+void gfx_makeVertex(V4 *d, float x, int w, float y, float z);
 
-/* FUN_0015d790 0x15D790, 496 bytes */
-void FUN_0015d790(Actor *o)
+/* fx_createToolBack 0x15D790, 496 bytes */
+void fx_createToolBack(Actor *o)
 {
     Task *t;
     V4 *p;
@@ -17,19 +17,19 @@ void FUN_0015d790(Actor *o)
     V4 a, b, c, d;
 
     if (g_9b4074 == 0) {
-        t = task_create(FUN_0015d550, s_3dd320, 0x39, 0x4c, 0);
+        t = task_create(fx_toolBackTask, s_3dd320, 0x39, 0x4c, 0);
         if (t != 0) {
             FUN_0015c870(0x33, FUN_00189f20(o->id), 0, 0);
             g_9b4070[(o->id & 0xc) >> 2] += 4;
             g_9b4070[4] = 1; /* = g_9b4074; the array alias keeps the store after the indexed one */
             p = t->work;
-            FUN_0015ca40(&a, -400.0f, 0xff000000, -564.0f, 3.0f);
+            gfx_makeVertex(&a, -400.0f, 0xff000000, -564.0f, 3.0f);
             p[0] = a;
-            FUN_0015ca40(&b, 400.0f, 0xff000000, -564.0f, 3.0f);
+            gfx_makeVertex(&b, 400.0f, 0xff000000, -564.0f, 3.0f);
             p[1] = b;
-            FUN_0015ca40(&c, -400.0f, 0xff0000ff, -264.0f, 3.0f);
+            gfx_makeVertex(&c, -400.0f, 0xff0000ff, -264.0f, 3.0f);
             p[2] = c;
-            FUN_0015ca40(&d, 400.0f, 0xff0000ff, -264.0f, 3.0f);
+            gfx_makeVertex(&d, 400.0f, 0xff0000ff, -264.0f, 3.0f);
             p[3] = d;
             ((unsigned char *)p)[0x40] = 1;
             ((unsigned char *)p)[0x49] = 4;

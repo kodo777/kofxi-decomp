@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00156910 0x156910, 128 bytes */
-void FUN_00156910(unsigned char a)
+/* fx_setScreenColor 0x156910, 128 bytes */
+void fx_setScreenColor(unsigned char a)
 {
     switch (a) {
     case 2:

@@ -8,12 +8,12 @@ typedef struct A158800 { short a; char pad[6]; short b; } A158800;
 extern E158800 g_9b4084[];
 extern O158800 *FUN_00164aa0(O158800 *, int, void *, int, int, int);
 
-/* FUN_00158800 0x158800, 176 bytes */
-void FUN_00158800(int a0, O158800 *o, A158800 *a)
+/* fx_cmdSpawnIssueCode 0x158800, 176 bytes */
+void fx_cmdSpawnIssueCode(int a0, O158800 *o, A158800 *a)
 {
     S158800 *s = o->p;
     int v = (a->a << 16) + a->b;
-    O158800 *r = FUN_00164aa0(o, 0, FUN_001586b0, 0, 0, 0);
+    O158800 *r = FUN_00164aa0(o, 0, fx_issueCodeTask, 0, 0, 0);
     if (r) {
         S158800 *t = r->p;
         unsigned d = s->dc & 0x3f;

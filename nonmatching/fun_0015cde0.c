@@ -27,7 +27,7 @@ void FUN_0015cde0(float *dst, float *src, unsigned char type)
     clr_bytes(flags, 4);
     switch (type) {
     case 1:
-        FUN_0015ca80(1, flags, src);
+        gfx_selectQuadSide(1, flags, src);
         m = 0;
         for (i = 0; i < 4; i++) {
             if (flags[i]) {

@@ -325,33 +325,33 @@ void FUN_00156450(unsigned char);                                               
 int FUN_001565e0(int, unsigned char *);                                                    /* 0x1565E0 */
 int FUN_00156610(unsigned char *, char *);                                                 /* 0x156610 */
 int FUN_00156640(int, char *);                                                             /* 0x156640 */
-int FUN_00156690(int, char *);                                                             /* 0x156690 */
-int FUN_001566c0(int, int *);                                                              /* 0x1566C0 */
-int FUN_00156700(unsigned char *, char *);                                                 /* 0x156700 */
-void FUN_00156910(unsigned char);                                                          /* 0x156910 */
+int fx_opWaitOwnerFlag20(int, char *);                                                             /* 0x156690 */
+int fx_opWaitOwnerAnimFlag(int, int *);                                                              /* 0x1566C0 */
+int fx_opEndScreenDim(unsigned char *, char *);                                                 /* 0x156700 */
+void fx_setScreenColor(unsigned char);                                                          /* 0x156910 */
 void FUN_00156a90(int, signed char);                                                       /* 0x156A90 */
 int FUN_00156be0(char *, char *);                                                          /* 0x156BE0 */
 int FUN_00156c10(char *, char *);                                                          /* 0x156C10 */
-int FUN_00156c40(unsigned char *, char *);                                                 /* 0x156C40 */
-int FUN_00156c50(unsigned char *, char *);                                                 /* 0x156C50 */
-int FUN_00156d20(int, char *);                                                             /* 0x156D20 */
-int FUN_00157460(int, char *);                                                             /* 0x157460 */
+int fx_opSetTimer(unsigned char *, char *);                                                 /* 0x156C40 */
+int fx_opWaitTimerByMode(unsigned char *, char *);                                                 /* 0x156C50 */
+int fx_opWaitTimer(int, char *);                                                             /* 0x156D20 */
+int fx_opRecenterFighters(int, char *);                                                             /* 0x157460 */
 int FUN_00157970(void);                                                                    /* 0x157970 */
-void FUN_001585d0(int *);                                                                  /* 0x1585D0 */
-void FUN_001586b0(char *);                                                                 /* 0x1586B0 */
+void fx_releaseFlagsTask(int *);                                                                  /* 0x1585D0 */
+void fx_issueCodeTask(char *);                                                                 /* 0x1586B0 */
 int FUN_001588b0(char *, char *, short *);                                                 /* 0x1588B0 */
 int FUN_00158fb0(int, char *);                                                             /* 0x158FB0 */
-int FUN_00159350(unsigned char);                                                           /* 0x159350 */
+int fx_cmdSelectScreenPreset(unsigned char);                                                           /* 0x159350 */
 void FUN_0015c450(void);                                                                   /* 0x15C450 */
 void FUN_0015c600(void *);                                                                 /* 0x15C600 */
-void FUN_0015c6f0(void *);                                                                 /* 0x15C6F0 */
-void FUN_0015cf70(int *);                                                                  /* 0x15CF70 */
-void FUN_0015d110(float, signed char);                                                     /* 0x15D110 */
-void FUN_0015d550(int *);                                                                  /* 0x15D550 */
+void fx_scriptTaskSimple(void *);                                                                 /* 0x15C6F0 */
+void fx_toolBackStripeTask(int *);                                                                  /* 0x15CF70 */
+void fx_createToolBackStripe(float, signed char);                                                     /* 0x15D110 */
+void fx_toolBackTask(int *);                                                                  /* 0x15D550 */
 void scene_WinQuote_A(int);                                                                /* 0x15DA50 */
 void scene_WinQuote_B(int);                                                                /* 0x15DB00 */
-void FUN_0015dba0(int);                                                                    /* 0x15DBA0 */
-void FUN_0015e0a0(void);                                                                   /* 0x15E0A0 */
+void scene_WinQuoteLoop(int);                                                                    /* 0x15DBA0 */
+void scene_winQuoteDirectorStep(void);                                                                   /* 0x15E0A0 */
 void FUN_0015e550(void);                                                                   /* 0x15E550 */
 void FUN_0015e9e0(void);                                                                   /* 0x15E9E0 */
 short FUN_0015eaa0(unsigned int, unsigned char, unsigned char, int);                       /* 0x15EAA0 */

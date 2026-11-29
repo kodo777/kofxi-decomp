@@ -16,8 +16,8 @@ typedef struct Obj5C0 {
     unsigned short f5d0;
 } Obj5C0;
 
-/* FUN_0015c5c0 0x15C5C0, 64 bytes */
-void FUN_0015c5c0(Obj5C0 *o)
+/* actor_resetFxState 0x15C5C0, 64 bytes */
+void actor_resetFxState(Obj5C0 *o)
 {
     o->f59c &= 0x18;
     o->f5a8 = 0;

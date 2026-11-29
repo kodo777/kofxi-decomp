@@ -13,8 +13,8 @@ typedef struct FadeEnt {
 
 extern FadeEnt g_9b4080[];
 
-/* FUN_00156700 0x156700, 528 bytes */
-int FUN_00156700(unsigned char *a, char *p)
+/* fx_opEndScreenDim 0x156700, 528 bytes */
+int fx_opEndScreenDim(unsigned char *a, char *p)
 {
     int i;
     int all = 1;

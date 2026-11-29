@@ -1,8 +1,8 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_00157460 0x157460, 512 bytes */
-int FUN_00157460(int unused, char *p)
+/* fx_opRecenterFighters 0x157460, 512 bytes */
+int fx_opRecenterFighters(int unused, char *p)
 {
     int i, j;
     short d;

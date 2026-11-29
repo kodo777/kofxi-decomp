@@ -31,8 +31,8 @@ typedef struct O158 {
 extern O158 *FUN_00164aa0();
 extern char g_35e928[];
 
-/* FUN_00158220 0x158220, 608 bytes */
-O158 *FUN_00158220(void *a0, O158 *a1, unsigned char *a2)
+/* fx_cmdSpawnSideSlotScript 0x158220, 608 bytes */
+O158 *fx_cmdSpawnSideSlotScript(void *a0, O158 *a1, unsigned char *a2)
 {
     E158 *s2 = a1->e;
     int s1 = *a2;
@@ -45,7 +45,7 @@ O158 *FUN_00158220(void *a0, O158 *a1, unsigned char *a2)
         return 0;
     if (s1 == 3)
         return 0;
-    s3 = FUN_00164aa0(a1, 0, FUN_0015c6f0, 0, 0, 0);
+    s3 = FUN_00164aa0(a1, 0, fx_scriptTaskSimple, 0, 0, 0);
     if (s3) {
         o = ((O158 *(*)[9])&g_sideWork[0].i0c)[(s2->fdc & 0xc) >> 2][0];
         if (o) {

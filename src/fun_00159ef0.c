@@ -13,7 +13,7 @@ O159ef0 *FUN_00159ef0(int a0, O159ef0 *o)
     O159ef0 *r;
     if (g_settings.flags & 2) {
         s = o->p;
-        r = FUN_00164aa0(o, 0, FUN_0015c6f0, 0, 0, 0);
+        r = FUN_00164aa0(o, 0, fx_scriptTaskSimple, 0, 0, 0);
         if (r) {
             S159ef0 *t = r->p;
             unsigned d = s->dc & 0x3f;
@@ -23,7 +23,7 @@ O159ef0 *FUN_00159ef0(int a0, O159ef0 *o)
             t->f5e8 = g_35e9b8;
             t->f2 = 0xffff;
             t->f5e0 = 0;
-            FUN_00156910(1);
+            fx_setScreenColor(1);
             t->f266 = 4;
         }
         return r;

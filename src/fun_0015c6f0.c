@@ -4,8 +4,8 @@ extern void FUN_0015f0a0(void *a, void *b);
 extern void FUN_00164b80(void *a);
 extern int (*g_opTbl_35e8d0[])(unsigned char *, void *);
 
-/* FUN_0015c6f0 0x15C6F0, 208 bytes */
-void FUN_0015c6f0(void *arg0)
+/* fx_scriptTaskSimple 0x15C6F0, 208 bytes */
+void fx_scriptTaskSimple(void *arg0)
 {
     unsigned char *s1;
     char *s0;
