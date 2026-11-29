@@ -7,18 +7,19 @@ extern int g_1dde7f0[];
 extern int g_1dde7f4;
 #define g_9bea20x ((PEnt *)&g_9bea20)
 extern unsigned char g_9cb250[];
-extern void FUN_00332f20(void);
+extern void scene_KeyConfigItemTask(void);
 extern void pause_returnToMenuPage(void);
 extern void FUN_00339930(void);
 extern void pause_setPage(void (*)(void));
-extern void FUN_00336ea0(void (*)(void), int, int, int, int, int);
+extern void pause_createItemTask(void (*)(void), int, int, int, int, int);
 extern signed char FUN_003365e0(int, int, signed char);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_001a3180(void);
 extern char s_404650[];
 
-/* FUN_00333300 0x333300, 1584 bytes */
-void FUN_00333300(void)
+/* pause_keyConfigPage 0x333300, 1584 bytes */
+/* desc: Pause-menu version of the two-player key config screen, reusing its item and cursor tasks. */
+void pause_keyConfigPage(void)
 {
     unsigned short i;
     unsigned short j;
@@ -49,9 +50,9 @@ void FUN_00333300(void)
                 case 1: case 2: case 3: case 4: case 5:
                 case 6: case 7: case 8: case 9: case 10:
                     if (i == 0) {
-                        FUN_00336ea0(FUN_00332f20, i, c, -192, (c - 1) * 32 + 80, 96);
+                        pause_createItemTask(scene_KeyConfigItemTask, i, c, -192, (c - 1) * 32 + 80, 96);
                     } else {
-                        FUN_00336ea0(FUN_00332f20, i, c, 640, (c - 1) * 32 + 80, 352);
+                        pause_createItemTask(scene_KeyConfigItemTask, i, c, 640, (c - 1) * 32 + 80, 352);
                         g_1dde7c8++;
                     }
                     break;
@@ -60,15 +61,15 @@ void FUN_00333300(void)
             } while (i < 2);
             switch (g_1dde7c8) {
             case 0:
-                FUN_00336ea0(FUN_00332f20, 1, 0, 640, 48, 352);
+                pause_createItemTask(scene_KeyConfigItemTask, 1, 0, 640, 48, 352);
                 g_1dde7c8++;
                 break;
             case 11:
-                FUN_00336f40(FUN_00332f20, 0, 11, -512, 400, 192);
+                pause_createLastItemTask(scene_KeyConfigItemTask, 0, 11, -512, 400, 192);
                 g_1dde7c8++;
                 break;
             case 12:
-                FUN_00336ea0(FUN_00332f20, 1, 12, 640, 400, 480);
+                pause_createItemTask(scene_KeyConfigItemTask, 1, 12, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -78,7 +79,7 @@ void FUN_00333300(void)
             g_1dde818++;
             g_1dde810 = 0;
             do {
-                r = task_create(FUN_00333180, s_404650, 0, 52, 0);
+                r = task_create(scene_KeyConfigCursorTask, s_404650, 0, 52, 0);
                 *(int *)((char *)r->work + 28) = i;
                 i++;
             } while (i < 2);
@@ -134,7 +135,7 @@ void FUN_00333300(void)
             g_1dde818 = 1;
             if (g_gameMode == 8) {
                 FUN_00339930();
-                pause_setPage(FUN_00337e70);
+                pause_setPage(pause_practiceSettingsPage);
                 FUN_00301ae0(0, 3);
                 FUN_003302f0();
                 g_1dde810 |= 1;

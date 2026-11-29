@@ -5,12 +5,13 @@ extern int FUN_00336520(signed char a, int b);
 extern int FUN_003367c0(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
-extern void FUN_003321e0();
+extern void scene_GameSettingsItemTask();
 extern char s_404648[];
 #define GO(m) (*(signed char *)&g_gameOpts.m)
 
-/* FUN_00331ca0 0x331CA0, 1344 bytes */
-void FUN_00331ca0(void)
+/* scene_GameSettings 0x331CA0, 1344 bytes */
+/* desc: Option sub-screen that creates the item and cursor tasks and edits the g_gameOpts values, with reset to defaults. */
+void scene_GameSettings(void)
 {
     short s;
     int a, n;
@@ -25,34 +26,34 @@ void FUN_00331ca0(void)
         if (!(g_1dde7d0 & 1) && g_1dde7c8 < 11) {
             switch (g_1dde7c8) {
             case 0:
-                menu_createItemTask(FUN_003321e0, 1, 0, 640, 48, 352);
+                menu_createItemTask(scene_GameSettingsItemTask, 1, 0, 640, 48, 352);
                 g_1dde7c8++;
                 break;
             case 1: case 2: case 3: case 4: case 5: case 6:
-                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 80, 352);
+                menu_createItemTask(scene_GameSettingsItemTask, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 80, 352);
                 g_1dde7c8++;
                 break;
             case 7:
-                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 288, 352);
+                menu_createItemTask(scene_GameSettingsItemTask, 0, g_1dde7c8, -512, 288, 352);
                 g_1dde7c8++;
                 break;
             case 8:
-                menu_createItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 336, 352);
+                menu_createItemTask(scene_GameSettingsItemTask, 0, g_1dde7c8, -512, 336, 352);
                 g_1dde7c8++;
                 break;
             case 9:
-                menu_createLastItemTask(FUN_003321e0, 0, g_1dde7c8, -512, 400, 192);
+                menu_createLastItemTask(scene_GameSettingsItemTask, 0, g_1dde7c8, -512, 400, 192);
                 g_1dde7c8++;
                 break;
             case 10:
-                menu_createItemTask(FUN_003321e0, 1, 10, 640, 400, 480);
+                menu_createItemTask(scene_GameSettingsItemTask, 1, 10, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
         }
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde818++;
-            task_create(FUN_00332800, s_404648, 0, 0, 0);
+            task_create(scene_GameSettingsCursorTask, s_404648, 0, 0, 0);
         }
         g_1dde7d0++;
         break;

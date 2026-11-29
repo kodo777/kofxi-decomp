@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00342940 0x342940, 112 bytes */
-int FUN_00342940(void)
+/* scene_GalleryIsAllUnlocked 0x342940, 112 bytes */
+/* desc: Returns 1 when every entry in the gallery unlock table is marked unlocked. */
+int scene_GalleryIsAllUnlocked(void)
 {
     int i;
     for (i = 0; i < 40; i++) {

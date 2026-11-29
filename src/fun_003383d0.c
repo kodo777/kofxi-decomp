@@ -17,8 +17,9 @@ extern int g_1dde8f0;
 extern unsigned char g_1dde880;
 extern unsigned char g_9e9730;
 
-/* FUN_003383d0 0x3383D0, 1968 bytes */
-void FUN_003383d0(int a)
+/* pause_practiceSettingsTask 0x3383D0, 1968 bytes */
+/* desc: Input task of the practice settings page that moves the cursor and changes the g_practice values. */
+void pause_practiceSettingsTask(int a)
 {
     unsigned short pad;
     unsigned char s;
@@ -125,12 +126,12 @@ void FUN_003383d0(int a)
             case 13:
                 FUN_0014e3f0(0x126, 0);
                 *(int *)&g_1dde8e8 = 0;
-                scene_change((SceneFn)FUN_00339a90, a);
+                scene_change((SceneFn)pause_practiceSettingsConfirmCharaSelect, a);
                 break;
             case 14:
                 FUN_0014e3f0(0x126, 0);
                 *(int *)&g_1dde8e8 = 0;
-                scene_change((SceneFn)FUN_00339be0, a);
+                scene_change((SceneFn)pause_practiceSettingsConfirmMainMenu, a);
                 break;
             case 12:
                 FUN_0014e3f0(0x126, 0);

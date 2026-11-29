@@ -10,8 +10,9 @@ extern char s_3d3c44[];
 extern char s_3d3c50[];
 extern int g_3d3ee8[];
 
-/* FUN_00340e10 0x340E10, 416 bytes */
-void FUN_00340e10(void)
+/* scene_GalleryViewer 0x340E10, 416 bytes */
+/* desc: Full-screen gallery viewer scene that loads the selected picture, fades in and runs the viewer controls. */
+void scene_GalleryViewer(void)
 {
     if (g_1dde818 == 0) {
         g_1dde818++;
@@ -24,7 +25,7 @@ void FUN_00340e10(void)
         g_1dde818++;
         menu_stepFadeIn();
     } else {
-        FUN_00341cc0();
+        scene_GalleryViewerUpdate();
         if (g_1ddea74 != 0) {
             FUN_00302e50(s_3d3c5c, 0, 380, 640, 64, 160);
             FUN_00302ae0(s_3d3c38, 0, 380);

@@ -6,7 +6,8 @@ extern unsigned short g_3d2640[];
 extern unsigned short g_3d264c[];
 extern void FUN_00302ae0(unsigned short *, int, int);
 
-void FUN_00339d30(int a, int b, int c) {
+/* desc: Draws the practice settings confirmation graphic or YES/NO text according to the current choice. */
+void pause_drawPracticeConfirm(int a, int b, int c) {
     switch (a) {
     case 0:
         b = g_3d2830[g_1dde8f0 * 2] + 0x120;

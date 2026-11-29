@@ -15,7 +15,7 @@ void FUN_003581e0(int arg0)
             scene_change(FUN_00358030, arg0);
             return;
         }
-        if ((g_9bec80 & 0x3FFF) == 0x3FFF && FUN_00342940() != 0) {
+        if ((g_9bec80 & 0x3FFF) == 0x3FFF && scene_GalleryIsAllUnlocked() != 0) {
             scene_change(FUN_00358140, arg0);
             return;
         }

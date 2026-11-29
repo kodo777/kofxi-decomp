@@ -88,7 +88,7 @@ void FUN_00305a00(void)
             case 3:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                pause_setPage(FUN_00333300);
+                pause_setPage(pause_keyConfigPage);
                 break;
             case 4:
                 g_1dde818 = 1;
@@ -158,7 +158,7 @@ void pause_defaultMenuPage(void)
             case 2:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                pause_setPage(FUN_00333300);
+                pause_setPage(pause_keyConfigPage);
                 break;
             case 3:
                 g_1dde818 = 1;
@@ -182,7 +182,7 @@ void pause_defaultMenuPage(void)
             FUN_0014e3f0(0x13e, 0);
             g_1dde818 = 0;
         }
-        FUN_00339fd0();
+        menu_drawYesNo();
     }
 }
 /* desc: Six-item pause menu for challenge mode (game mode 7). */
@@ -219,7 +219,7 @@ void pause_challengeMenuPage(void)
             case 2:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                pause_setPage(FUN_00333300);
+                pause_setPage(pause_keyConfigPage);
                 break;
             case 3:
                 file_invalidateLoadCache();
@@ -346,7 +346,7 @@ void pause_versusMenuPage(void)
             case 3:
                 g_1dde808 = 0;
                 g_1dde818 = 0;
-                pause_setPage(FUN_00333300);
+                pause_setPage(pause_keyConfigPage);
                 break;
             case 4:
                 g_1dde818 = 1;

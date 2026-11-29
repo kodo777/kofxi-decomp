@@ -6,7 +6,7 @@ extern void FUN_0019eae0(unsigned char a);
 extern void side_dropOut(unsigned char a);
 extern void FUN_002ff690(void);
 extern void FUN_00350740(int p);
-extern void FUN_00342680(int p);
+extern void scene_GalleryReturnFromDemo(int p);
 extern void scene_TitleMenu(int p);
 extern signed char g_9bda08;
 extern signed char g_9bd9f8;
@@ -143,7 +143,7 @@ void scene_dispatchNext(int p)
             return;
         case 14:
             if (g_gameMode == 10) {
-                scene_change(FUN_00342680, p);
+                scene_change(scene_GalleryReturnFromDemo, p);
                 slots_resetGlobals();
                 side_deactivateAll();
                 return;
@@ -153,13 +153,13 @@ void scene_dispatchNext(int p)
             return;
         case 15:
             if (g_gameMode == 10) {
-                scene_change(FUN_00342680, p);
+                scene_change(scene_GalleryReturnFromDemo, p);
                 slots_resetGlobals();
                 side_deactivateAll();
                 return;
             }
             if (g_gameMode == 0 || g_gameMode == 4) {
-                FUN_00342770();
+                scene_GalleryUnlockOpponentChara();
             }
             g_9bda08 = 16;
             scene_change(scene_Id307_E, p);

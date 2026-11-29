@@ -6,12 +6,13 @@ extern unsigned char g_3d3f08[];
 extern void stage_stopCameraAnim(void);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void menu_createItemTask(void (*fn)(void), int b, signed char c, int d, int e, int f);
-extern void FUN_0033e330(void (*fn)(void), int a1, signed char a2, int a3, int t0,
+extern void scene_createGalleryItemTask(void (*fn)(void), int a1, signed char a2, int a3, int t0,
                          int t1, int t2, int t3, int s0, int s8);
 extern void FUN_0033f940(void);
 extern void FUN_0033e400(void);
 
-void FUN_0033ea40(void)
+/* desc: Gallery thumbnail list screen that builds the item tasks, pages through entries and opens the viewer. */
+void scene_GallerySelect(void)
 {
     int s0;
 
@@ -33,22 +34,22 @@ void FUN_0033ea40(void)
             case 1:
             case 2:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 3:
             case 4:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 5:
             case 6:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
                 g_1dde7c8 += 2;
                 break;
             case 7:
@@ -62,7 +63,7 @@ void FUN_0033ea40(void)
             }
         }
         if ((g_1dde810 & 1) && (g_1dde810 & 2) && g_1dde7c8 >= 9) {
-            task_create(FUN_00340870, s_404f08, 0, 0, 0);
+            task_create(scene_GalleryCursorTask, s_404f08, 0, 0, 0);
             g_1dde810 = 0;
             g_1dde818 += 1;
         }
@@ -94,22 +95,22 @@ void FUN_0033ea40(void)
             case 1:
             case 2:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 3:
             case 4:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 5:
             case 6:
                 s0 = (g_1dde7c8 - 1) * 3;
-                FUN_0033e330(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
-                FUN_0033e330(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
+                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
                 g_1dde7c8 += 2;
                 break;
             case 0:
@@ -120,7 +121,7 @@ void FUN_0033ea40(void)
             }
         }
         if (g_1dde810 & 2) {
-            task_create(FUN_00340870, s_404f08, 0, 0, 0);
+            task_create(scene_GalleryCursorTask, s_404f08, 0, 0, 0);
             g_1dde810 = 0;
             g_1dde818 = 2;
         }
@@ -128,7 +129,7 @@ void FUN_0033ea40(void)
     case 9:
         if ((g_1dde810 & 1) && (g_1dde810 & 2) && (g_1dde810 & 4)) {
             g_1ddea60 = 2;
-            scene_setCurrent((int)FUN_00340e10);
+            scene_setCurrent((int)scene_GalleryViewer);
             g_1dde818 = 0;
             FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, *(unsigned char *)&g_1dde7e8, 0, 0);
             g_1dde820 = 18;
@@ -142,7 +143,7 @@ void FUN_0033ea40(void)
             g_1dde800 = 1;
             if (!g_1ddea78)
                 g_1dde800 = 0;
-            FUN_00341080();
+            scene_GalleryInit();
         }
         break;
     }

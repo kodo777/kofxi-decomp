@@ -8,7 +8,7 @@ void pause_leaveCommandList(void)
 {
     if (g_9e95c0 == 9) {
         g_1dde818 = 1;
-        pause_setPage((void *)FUN_0033c510);
+        pause_setPage((void *)pause_practiceMenuPage);
     } else {
         g_9e95c0 = 0;
         pause_close();

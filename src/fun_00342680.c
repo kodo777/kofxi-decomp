@@ -10,15 +10,16 @@ extern void task_initPool(void);
 extern int FUN_00156280(void (*fn)(void), int b, int c, int d, int e);
 extern char s_404f08[];
 
-/* FUN_00342680 0x342680, 240 bytes */
-void FUN_00342680(void)
+/* scene_GalleryReturnFromDemo 0x342680, 240 bytes */
+/* desc: Scene state run after a gallery demo ends that reloads resources and returns to the demo list. */
+void scene_GalleryReturnFromDemo(void)
 {
     TData *d;
     pool_resetSlots9eb900();
     file_resetSceneResources();
     FUN_00301ae0(0, 6);
     FUN_00301ae0(2, 12);
-    FUN_00156280(FUN_0033f2c0, 0, 0, 0, 0);
+    FUN_00156280(scene_GalleryDemoSelect, 0, 0, 0, 0);
     task_initPool();
     g_1dde7e8 = 255;
     g_1ddea60 = 1;

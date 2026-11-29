@@ -10,8 +10,9 @@ extern Col g_3d20ac;
 extern char g_3d204c[], g_3d2064[], g_3d20a0[], g_3d20b8[];
 extern int g_1dde7f0[];
 
-/* FUN_00333180 0x333180, 384 bytes */
-void FUN_00333180(int a0)
+/* scene_KeyConfigCursorTask 0x333180, 384 bytes */
+/* desc: Per-player task that draws the key config cursor bar on the selected row. */
+void scene_KeyConfigCursorTask(int a0)
 {
     volatile Col *c;
     int i = ((Obj *)a0)->p->f1c;

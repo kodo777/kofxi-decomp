@@ -20,7 +20,7 @@ void sys_resetGameGlobals(void)
     g_9e95c0 = 0;
     g_9e95c8 = 0;
     file_invalidateLoadCache();
-    FUN_00341080();
+    scene_GalleryInit();
     FUN_0033ba10();
     g_9bda58[0] = 0;
     g_9bda58[1] = 0;

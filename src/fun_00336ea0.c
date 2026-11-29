@@ -18,8 +18,9 @@ typedef struct {
 
 extern char s_404b90[];
 
-/* FUN_00336ea0 0x336EA0, 160 bytes */
-void FUN_00336ea0(void (*fn)(void), char v, char a, short b, short c, int d)
+/* pause_createItemTask 0x336EA0, 160 bytes */
+/* desc: Creates a pause menu item task named PAUSE with its type, index, start position and target x. */
+void pause_createItemTask(void (*fn)(void), char v, char a, short b, short c, int d)
 {
     TaskData *t = task_create(fn, s_404b90, 0, 52, 0)->work;
     t->e = v;

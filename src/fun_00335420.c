@@ -3,8 +3,9 @@ extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003356c0();
 
-/* FUN_00335420 0x335420, 672 bytes */
-void FUN_00335420(void)
+/* scene_Records 0x335420, 672 bytes */
+/* desc: Shows one ranking table with ten entries in two columns and returns to the records menu on a button press. */
+void scene_Records(void)
 {
     int st;
 
@@ -51,7 +52,7 @@ void FUN_00335420(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00334f60);
+            scene_setCurrent((int)scene_RecordsMenu);
             g_1dde820 = 7;
             g_1dde800 = g_1dde808;
             g_1dde818 = 0;

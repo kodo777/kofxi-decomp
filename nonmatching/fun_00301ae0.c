@@ -3,7 +3,7 @@
 
 extern void file_loadDataFile(char *name, char *dst, int size);
 extern void FUN_003019d0(int a, char *b);
-extern int FUN_00342940();
+extern int scene_GalleryIsAllUnlocked();
 extern void stage_loadMenuBg(char *s);
 extern void FUN_00127120(char *a, char *b, int c);
 
@@ -21,7 +21,7 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
     switch (mode) {
     case 0:
         if ((g_9bec80 & 0x3fff) == 0x3fff) {
-            if (FUN_00342940()) {
+            if (scene_GalleryIsAllUnlocked()) {
                 a = 1;
             }
         }

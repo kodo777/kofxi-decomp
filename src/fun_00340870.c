@@ -9,8 +9,9 @@ extern int FUN_003367c0(signed char, signed char);
 extern int FUN_00336520(signed char, signed char);
 extern char s_404f08[];
 
-/* FUN_00340870 0x340870, 1440 bytes */
-void FUN_00340870(int arg)
+/* scene_GalleryCursorTask 0x340870, 1440 bytes */
+/* desc: Gallery list input task that moves the cursor, changes pages and opens the selected unlocked entry. */
+void scene_GalleryCursorTask(int arg)
 {
     unsigned v = FUN_001a3420(2, 2, 0) & 0xffff;
     int go = 0;
@@ -53,7 +54,7 @@ void FUN_00340870(int arg)
             if (g_1ddea68 + g_1ddea64 * 9 < 16) {
                 if (FUN_00341640(g_1ddea68)) {
                     FUN_0014e3f0(0x126, 0);
-                    FUN_003424c0();
+                    scene_GalleryPlayDemo();
                     FUN_00153870();
                 }
             } else if (FUN_00341640(g_1ddea68)) {

@@ -14,10 +14,11 @@ extern unsigned char g_3d1e88[], g_3d1e48[], g_3d1e40[], g_3d1e80[];
 extern char g_3d1ce4[], g_3d1cfc[];
 extern Col g_3d1cf0;
 
-/* FUN_003321e0 0x3321E0, 1568 bytes */
+/* scene_GameSettingsItemTask 0x3321E0, 1568 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_003321e0(Obj *o)
+/* desc: Item task of the game settings screen that draws each row's label and current g_gameOpts value. */
+void scene_GameSettingsItemTask(Obj *o)
 {
     V12 *b = g_3d1b10;
     int x, y, i;

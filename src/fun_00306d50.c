@@ -27,7 +27,7 @@ void scene_MainMenu_A(void)
     side_clearEntryState(0);
     side_clearEntryState(1);
     pause_close();
-    FUN_00339fd0();
+    menu_drawYesNo();
     side_deactivateAll();
     setSceneId(0x202);
     menu_setCursorFromGameMode();

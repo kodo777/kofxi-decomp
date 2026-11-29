@@ -9,8 +9,9 @@ extern Col g_3d1e10;
 extern char g_3d1cc0[], g_3d1cd8[], g_3d1e04[], g_3d1e1c[];
 extern int g_3d1e90[][2];
 
-/* FUN_00332800 0x332800, 384 bytes */
-void FUN_00332800(int a0)
+/* scene_GameSettingsCursorTask 0x332800, 384 bytes */
+/* desc: Task created by the game settings screen that draws the highlight bar on the selected row. */
+void scene_GameSettingsCursorTask(int a0)
 {
     volatile Col *c;
     int x = g_3d1e90[g_1dde808][0];

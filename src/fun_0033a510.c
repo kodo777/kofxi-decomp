@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0033a510 0x33A510, 224 bytes */
-void FUN_0033a510(void)
+/* practice_quitToModeSetup 0x33A510, 224 bytes */
+/* desc: Tears down the practice fight and sets the mode setup scene again. */
+void practice_quitToModeSetup(void)
 {
     pool_resetSlots9eb900();
     file_resetSceneResources();

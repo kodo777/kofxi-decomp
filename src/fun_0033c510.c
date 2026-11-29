@@ -26,8 +26,9 @@ typedef struct {
 #define G_SEL (*(int *)&g_1dde8e8)
 #define G_CUR (*(int *)&g_1dde8f0)
 
-/* FUN_0033c510 0x33C510, 1200 bytes */
-void FUN_0033c510(void)
+/* pause_practiceMenuPage 0x33C510, 1200 bytes */
+/* desc: Top pause page of practice mode that selects resume, reset, command list, settings or a confirmed quit action. */
+void pause_practiceMenuPage(void)
 {
     switch (g_1dde818) {
     case 0:
@@ -112,7 +113,7 @@ void FUN_0033c510(void)
                     T33c *t;
                     g_9bd590 = 0;
                     FUN_00339a40();
-                    pause_setPage(FUN_00337e70);
+                    pause_setPage(pause_practiceSettingsPage);
                     g_9e95c0 = 9;
                     g_practice.o0 = g_1dde880;
                     FUN_00301ae0(0, 3);

@@ -2,8 +2,9 @@
 
 extern unsigned char g_9bda50;
 
-/* FUN_00342770 0x342770, 144 bytes */
-void FUN_00342770(void)
+/* scene_GalleryUnlockOpponentChara 0x342770, 144 bytes */
+/* desc: In game mode 6, marks the opposing side's first character as unlocked in the gallery table and flags a save. */
+void scene_GalleryUnlockOpponentChara(void)
 {
     signed char v;
 

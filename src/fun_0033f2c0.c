@@ -6,7 +6,7 @@ extern unsigned char g_3d3f08[];
 extern char D_0105E880[];
 void stage_stopCameraAnim(void);
 void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
-void FUN_0033e330(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
+void scene_createGalleryItemTask(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
 void FUN_0033f940(void);
@@ -15,12 +15,13 @@ extern char s_404f08[];
 #define F940 ((void *)FUN_0033f940)
 
 #define SEQ(x) \
-    FUN_0033e330(F940, 1, 1, 608, 112, 64, 0, 1, x, 0); \
-    FUN_0033e330(F940, 0, 2, 32, 208, 576, 3, 4, 5, 0); \
-    FUN_0033e330(F940, 1, 3, 608, 304, 64, 6, 7, 8, 1)
+    scene_createGalleryItemTask(F940, 1, 1, 608, 112, 64, 0, 1, x, 0); \
+    scene_createGalleryItemTask(F940, 0, 2, 32, 208, 576, 3, 4, 5, 0); \
+    scene_createGalleryItemTask(F940, 1, 3, 608, 304, 64, 6, 7, 8, 1)
 
-/* FUN_0033f2c0 0x33F2C0, 1664 bytes */
-void FUN_0033f2c0(void)
+/* scene_GalleryDemoSelect 0x33F2C0, 1664 bytes */
+/* desc: Gallery list screen with a loaded page preview image, used for the category that replays demo scenes. */
+void scene_GalleryDemoSelect(void)
 {
     switch (g_1dde818) {
     case 0:
@@ -55,7 +56,7 @@ void FUN_0033f2c0(void)
             }
         }
         if ((g_1dde810 & 1) && (g_1dde810 & 2) && g_1dde7c8 >= 9) {
-            task_create((void *)FUN_00340870, s_404f08, 0, 0, 0);
+            task_create((void *)scene_GalleryCursorTask, s_404f08, 0, 0, 0);
             g_1dde810 = 0;
             g_1dde818 += 1;
         }
@@ -98,7 +99,7 @@ void FUN_0033f2c0(void)
             }
         }
         if (g_1dde810 & 2) {
-            task_create((void *)FUN_00340870, s_404f08, 0, 0, 0);
+            task_create((void *)scene_GalleryCursorTask, s_404f08, 0, 0, 0);
             g_1dde810 = 0;
             g_1dde818 = 2;
         }
@@ -106,7 +107,7 @@ void FUN_0033f2c0(void)
     case 9:
         if ((g_1dde810 & 1) && (g_1dde810 & 2) && (g_1dde810 & 4)) {
             g_1ddea60 = 2;
-            scene_setCurrent((int)FUN_00340e10);
+            scene_setCurrent((int)scene_GalleryViewer);
             g_1dde818 = 0;
             FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
             g_1dde820 = 0x12;
@@ -118,7 +119,7 @@ void FUN_0033f2c0(void)
             g_1dde820 = 14;
             g_1dde818 = 0;
             g_1dde800 = 2;
-            FUN_00341080();
+            scene_GalleryInit();
         }
         break;
     }

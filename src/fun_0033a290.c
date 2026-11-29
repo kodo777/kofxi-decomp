@@ -2,8 +2,9 @@
 extern void FUN_002ff690(void);
 extern unsigned char g_9cb288;
 
-/* FUN_0033a290 0x33A290, 256 bytes */
-void FUN_0033a290(void)
+/* practice_quitToMainMenu 0x33A290, 256 bytes */
+/* desc: Tears down the practice fight, resets sides and game globals and goes to the main menu. */
+void practice_quitToMainMenu(void)
 {
     FUN_0033ba10();
     task_initPool();

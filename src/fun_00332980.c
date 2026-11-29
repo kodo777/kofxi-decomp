@@ -7,18 +7,19 @@ typedef struct TData {
 
 
 extern char s_404648[];
-extern void FUN_00332f20(void);
+extern void scene_KeyConfigItemTask(void);
 extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
-extern void FUN_00336ea0(void (*fn)(void), int v, int a, int b, int c, int d);
+extern void pause_createItemTask(void (*fn)(void), int v, int a, int b, int c, int d);
 extern int g_1dde7f4;
 extern int FUN_003365e0(signed char a, signed char b, signed char c);
 extern void FUN_0014e3f0(int, int);
 extern int g_1dde7f0[];
 extern signed char g_9cb250[];
 
-/* FUN_00332980 0x332980, 1440 bytes */
-void FUN_00332980(void)
+/* scene_KeyConfig 0x332980, 1440 bytes */
+/* desc: Two-player option screen that assigns a function to each of eight buttons per player and toggles vibration. */
+void scene_KeyConfig(void)
 {
     int e;
     unsigned short m;
@@ -39,11 +40,11 @@ void FUN_00332980(void)
                 switch (g_1dde7c8) {
                 case 1: case 2: case 3: case 4: case 5:
                 case 6: case 7: case 8: case 9: case 10:
-                    task_create(FUN_00332f20, s_404648, 0, 52, 0);
+                    task_create(scene_KeyConfigItemTask, s_404648, 0, 52, 0);
                     if (i == 0) {
-                        FUN_00336ea0(FUN_00332f20, i, g_1dde7c8, -192, (g_1dde7c8 - 1) * 32 + 80, 96);
+                        pause_createItemTask(scene_KeyConfigItemTask, i, g_1dde7c8, -192, (g_1dde7c8 - 1) * 32 + 80, 96);
                     } else {
-                        FUN_00336ea0(FUN_00332f20, i, g_1dde7c8, 640, (g_1dde7c8 - 1) * 32 + 80, 352);
+                        pause_createItemTask(scene_KeyConfigItemTask, i, g_1dde7c8, 640, (g_1dde7c8 - 1) * 32 + 80, 352);
                         g_1dde7c8++;
                     }
                     break;
@@ -51,15 +52,15 @@ void FUN_00332980(void)
             }
             switch (g_1dde7c8) {
             case 0:
-                menu_createItemTask(FUN_00332f20, 1, 0, 640, 48, 352);
+                menu_createItemTask(scene_KeyConfigItemTask, 1, 0, 640, 48, 352);
                 g_1dde7c8++;
                 break;
             case 11:
-                menu_createLastItemTask(FUN_00332f20, 0, 11, -512, 400, 192);
+                menu_createLastItemTask(scene_KeyConfigItemTask, 0, 11, -512, 400, 192);
                 g_1dde7c8++;
                 break;
             case 12:
-                menu_createItemTask(FUN_00332f20, 1, 12, 640, 400, 480);
+                menu_createItemTask(scene_KeyConfigItemTask, 1, 12, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -68,7 +69,7 @@ void FUN_00332980(void)
             g_1dde818++;
             g_1dde810 = 0;
             for (i = 0; i < 2; i++) {
-                Task *t = task_create(FUN_00333180, s_404648, 0, 52, 0);
+                Task *t = task_create(scene_KeyConfigCursorTask, s_404648, 0, 52, 0);
                 ((TData *)t->work)->f1c = i;
             }
         }

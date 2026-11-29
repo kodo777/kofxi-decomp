@@ -12,8 +12,9 @@ extern void FUN_001a4610(int);
 extern char s_404648[];
 #define S8(x) (*(signed char *)&(x))
 
-/* FUN_003342d0 0x3342D0, 1264 bytes */
-void FUN_003342d0(void)
+/* scene_DisplaySettings 0x3342D0, 1264 bytes */
+/* desc: Option sub-screen with two signed -24..23 adjustments and several toggles, shown over a randomly loaded preview. */
+void scene_DisplaySettings(void)
 {
     short s0;
     int t;

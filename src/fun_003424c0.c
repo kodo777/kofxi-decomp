@@ -7,8 +7,9 @@ extern int g_1ddea64;
 extern int g_1ddea68;
 extern void file_invalidateLoadCache(void);
 
-/* FUN_003424c0 0x3424C0, 448 bytes */
-void FUN_003424c0(void)
+/* scene_GalleryPlayDemo 0x3424C0, 448 bytes */
+/* desc: Sets up the sides for the selected gallery demo entry and switches to the matching demo scene. */
+void scene_GalleryPlayDemo(void)
 {
     int sel = g_1ddea68 + g_1ddea64 * 9;
     int a;

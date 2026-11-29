@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00343330 0x343330, 192 bytes */
-void FUN_00343330(void)
+/* sys_releaseSceneSystems 0x343330, 192 bytes */
+/* desc: Resets the task, effect, result, character resource and file systems in one pass. */
+void sys_releaseSceneSystems(void)
 {
     FUN_00303670();
     FUN_00154700();

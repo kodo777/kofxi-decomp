@@ -19,8 +19,9 @@ extern Col g_3d1af0;
 extern char g_3d2230[];
 void FUN_00335250(Arg *arg);
 
-/* FUN_00334f60 0x334F60, 752 bytes */
-void FUN_00334f60(void)
+/* scene_RecordsMenu 0x334F60, 752 bytes */
+/* desc: Option sub-menu with five entries that each open a ranking table page, plus exit. */
+void scene_RecordsMenu(void)
 {
     switch (g_1dde818) {
     case 0:
@@ -66,7 +67,7 @@ void FUN_00334f60(void)
         break;
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00335420);
+            scene_setCurrent((int)scene_Records);
             g_1dde820 = g_3d2288[g_1dde808];
             g_1dde818 = 0;
             g_1dde800 = 0;

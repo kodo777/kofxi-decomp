@@ -3,7 +3,7 @@
 #define FUN_00193980 FUN_00193980_shared_h
 #define FUN_00343020 FUN_00343020_shared_h
 #define FUN_00343100 FUN_00343100_shared_h
-#define FUN_00343330 FUN_00343330_shared_h
+#define sys_releaseSceneSystems FUN_00343330_shared_h
 #define FUN_00343740 FUN_00343740_shared_h
 #define FUN_00343880 FUN_00343880_shared_h
 #define FUN_00346c60 FUN_00346c60_shared_h
@@ -17,7 +17,7 @@
 #undef FUN_00193980
 #undef FUN_00343020
 #undef FUN_00343100
-#undef FUN_00343330
+#undef sys_releaseSceneSystems
 #undef FUN_00343740
 #undef FUN_00343880
 #undef FUN_00346c60
@@ -40,7 +40,7 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_00346c60(int a);
 extern int  FUN_00343020(void *a, void *b);
 extern int  FUN_00343100(void);
-extern void FUN_00343330(void);
+extern void sys_releaseSceneSystems(void);
 extern void FUN_00343740(int a);
 extern void FUN_003437a0(void);
 extern void FUN_00343880(void);
@@ -168,7 +168,7 @@ void FUN_00343980(void)
                                 }
                                 slots_releaseAll();
                                 slots_resetGlobals();
-                                FUN_00343330();
+                                sys_releaseSceneSystems();
                                 FUN_002099d0(FUN_00193980);
                             }
                         } else if (g_1dfbea9) {

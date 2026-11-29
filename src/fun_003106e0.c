@@ -170,7 +170,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
                     g_sides[1].b06 = 0;
                     g_9bda50 = 0;
                 } else {
-                    FUN_00342770();
+                    scene_GalleryUnlockOpponentChara();
                     scene_GamePlayRecordMembers(1);
                     scene_change(FUN_0030e8d0, arg0);
                     return;
@@ -182,7 +182,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
                     g_sides[1].b06 = 1;
                     g_9bda50 = 1;
                 } else {
-                    FUN_00342770();
+                    scene_GalleryUnlockOpponentChara();
                     scene_GamePlayRecordMembers(0);
                     scene_change(FUN_0030e8d0, arg0);
                     return;

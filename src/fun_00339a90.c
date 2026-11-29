@@ -2,12 +2,14 @@
 
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00339d30(int);
+extern void pause_drawPracticeConfirm(int);
 extern char s_404b90[];
 #define G_SEL (*(int *)&g_1dde8e8)
 
-/* FUN_00339a90 0x339A90, 336 bytes */
-void FUN_00339a90(int arg0)
+/* pause_practiceSettingsConfirmCharaSelect 0x339A90, 336 bytes */
+/* desc: Yes/no confirmation state that on yes leaves practice through the mode setup scene, otherwise returns to the settings
+ * task. */
+void pause_practiceSettingsConfirmCharaSelect(int arg0)
 {
     int v;
     if (g_practice.o0 == 1) {
@@ -18,7 +20,7 @@ void FUN_00339a90(int arg0)
     if (v & 0x2000) {
         if (G_SEL == 0) {
             FUN_0014e3f0(0x126, 0);
-            scene_change(FUN_003383d0, arg0);
+            scene_change(pause_practiceSettingsTask, arg0);
         } else {
             FUN_0014e3f0(0x126, 0);
             slots_resetGlobals();
@@ -28,11 +30,11 @@ void FUN_00339a90(int arg0)
         }
     } else if (v & 0x4000) {
         FUN_0014e3f0(0x13e, 0);
-        scene_change(FUN_003383d0, arg0);
+        scene_change(pause_practiceSettingsTask, arg0);
     } else if (v & 0xa0) {
         FUN_0014e3f0(0x125, 0);
         G_SEL = !(G_SEL != 0);
     }
     FUN_003392e0();
-    FUN_00339d30(0);
+    pause_drawPracticeConfirm(0);
 }

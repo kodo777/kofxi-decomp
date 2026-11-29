@@ -12,7 +12,7 @@ int FUN_0033a220(void)
     g_1dde8d8 = 0;
     g_1dde8d0 = 0;
     if (FUN_0033a750() != 0) {
-        FUN_0033a6f0();
+        practice_reloadFight();
     }
     pause_close();
     return 1;

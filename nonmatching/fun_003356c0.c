@@ -2,11 +2,11 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00335b20 FUN_00335b20_shared_h
 #define FUN_00335bf0 FUN_00335bf0_shared_h
-#define FUN_00335d40 FUN_00335d40_shared_h
+#define scene_RecordsDrawCharaIcon FUN_00335d40_shared_h
 #include "symbols.h"
 #undef FUN_00335b20
 #undef FUN_00335bf0
-#undef FUN_00335d40
+#undef scene_RecordsDrawCharaIcon
 
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;
@@ -19,7 +19,7 @@ extern void FUN_00302ae0(char *, int, int);
 extern void FUN_00302c50(char *, int, int, int);
 extern void FUN_00302e00(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00335d40(int, int, int);
+extern void scene_RecordsDrawCharaIcon(int, int, int);
 extern void FUN_00335b20(int, int, int);
 extern void FUN_00335bf0(int, int, int);
 extern char g_3d2290[];
@@ -70,27 +70,27 @@ void FUN_003356c0(Arg *arg)
         switch (g_1dde820) {
         case 8: {
             E16 *p = &((E16 *)g_92ee90)[i];
-            FUN_00335d40(x, y, p->a);
-            FUN_00335d40(x + 40, y, p->b);
-            FUN_00335d40(x + 80, y, p->c);
+            scene_RecordsDrawCharaIcon(x, y, p->a);
+            scene_RecordsDrawCharaIcon(x + 40, y, p->b);
+            scene_RecordsDrawCharaIcon(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
             FUN_00335bf0(x + 136, y + 32, p->w);
             break;
         }
         case 10: {
             E16 *p = &((E16 *)g_92edf0)[i];
-            FUN_00335d40(x, y, p->a);
-            FUN_00335d40(x + 40, y, p->b);
-            FUN_00335d40(x + 80, y, p->c);
+            scene_RecordsDrawCharaIcon(x, y, p->a);
+            scene_RecordsDrawCharaIcon(x + 40, y, p->b);
+            scene_RecordsDrawCharaIcon(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
             FUN_00335bf0(x + 136, y + 32, p->w);
             break;
         }
         case 9: {
             E12 *p = &((E12 *)g_92ecd0)[i];
-            FUN_00335d40(x, y, p->a);
-            FUN_00335d40(x + 40, y, p->b);
-            FUN_00335d40(x + 80, y, p->c);
+            scene_RecordsDrawCharaIcon(x, y, p->a);
+            scene_RecordsDrawCharaIcon(x + 40, y, p->b);
+            scene_RecordsDrawCharaIcon(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
             FUN_00302ae0(base + 900, x + 136, y + 34);
             FUN_00335bf0(x + 136, y + 32, p->w);
@@ -98,14 +98,14 @@ void FUN_003356c0(Arg *arg)
         }
         case 11: {
             E16 *p = &((E16 *)g_92ed50)[i];
-            FUN_00335d40(x + 80, y, p->a);
+            scene_RecordsDrawCharaIcon(x + 80, y, p->a);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
             FUN_00335bf0(x + 136, y + 32, p->w);
             break;
         }
         case 12: {
             E12 *p = &((E12 *)g_92ec50)[i];
-            FUN_00335d40(x + 80, y, p->a);
+            scene_RecordsDrawCharaIcon(x + 80, y, p->a);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
             FUN_00302ae0(base + 900, x + 136, y + 34);
             FUN_00335bf0(x + 136, y + 32, p->w);

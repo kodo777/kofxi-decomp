@@ -13,8 +13,9 @@ extern unsigned char g_9cb250[];
 extern Col g_3d207c;
 extern char g_3d2088[];
 
-/* FUN_00332f20 0x332F20, 608 bytes */
-void FUN_00332f20(int *obj)
+/* scene_KeyConfigItemTask 0x332F20, 608 bytes */
+/* desc: Item task of the key config screen that draws a row's button, assigned function or vibration setting. */
+void scene_KeyConfigItemTask(int *obj)
 {
     char *base = g_3d1ef0;
     SelEnt *e;

@@ -13,7 +13,8 @@ extern int FUN_003367c0(int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_003361d0();
 
-void FUN_00335d40(int a, int b, unsigned short i)
+/* desc: Draws the small character icon for a character id in a ranking table entry. */
+void scene_RecordsDrawCharaIcon(int a, int b, unsigned short i)
 {
     FUN_00302ae0(&g_3d2290[i + 17], a, b);
 }

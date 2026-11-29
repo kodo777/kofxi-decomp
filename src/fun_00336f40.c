@@ -18,8 +18,9 @@ typedef struct {
 
 extern char s_404b90[];
 
-/* FUN_00336f40 0x336F40, 160 bytes */
-void FUN_00336f40(void (*fn)(void), char v, char a, short b, short c, int d)
+/* pause_createLastItemTask 0x336F40, 160 bytes */
+/* desc: Same as pause_createItemTask but sets the last-item flag in the task data. */
+void pause_createLastItemTask(void (*fn)(void), char v, char a, short b, short c, int d)
 {
     TaskData *t = task_create(fn, s_404b90, 0, 52, 0)->work;
     t->e = v;

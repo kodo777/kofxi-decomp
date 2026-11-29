@@ -4,7 +4,7 @@ extern signed char g_9ba218;
 extern int g_1dcf090;
 extern char snd_stepBgmFadeOut(void);
 extern void scene_gotoNext(int);
-extern void FUN_00342680(void);
+extern void scene_GalleryReturnFromDemo(void);
 
 void FUN_00329560(int a)
 {
@@ -22,7 +22,7 @@ void FUN_00329560(int a)
     }
     if (result_getClearState() == 5) {
         if (g_gameMode == 10) {
-            scene_change((SceneFn)FUN_00342680, a);
+            scene_change((SceneFn)scene_GalleryReturnFromDemo, a);
             slots_resetGlobals();
             side_deactivateAll();
         } else {

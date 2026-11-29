@@ -3,7 +3,8 @@ extern void FUN_0015c2f0(void);
 extern void FUN_0014b030(void);
 extern void FUN_0030da70(void);
 
-void FUN_0033a6f0(void)
+/* desc: Picks a random stage if needed and restarts the fight loading scene after practice options change. */
+void practice_reloadFight(void)
 {
     practice_pickRandomStage();
     FUN_0015c2f0();

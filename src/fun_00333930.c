@@ -7,8 +7,9 @@ extern void FUN_0014e3f0(int, int);
 extern short FUN_001a3420(int, int, int);
 extern char s_404648[];
 
-/* FUN_00333930 0x333930, 1072 bytes */
-void FUN_00333930(void)
+/* scene_SoundSettings 0x333930, 1072 bytes */
+/* desc: Option sub-screen with a few settings and a track test that plays the chosen BGM number. */
+void scene_SoundSettings(void)
 {
     short pad;
     int n;
