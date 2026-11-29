@@ -28,16 +28,17 @@
 #   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
+#   naming     naming tier: one valid + one bad proposal -> applied, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
-# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 3600 = 60 min; a full run takes ~45 min since doccommit edits config/gap_pad.tsv (two full rebuilds); on expiry its whole process group is killed, sleeps included),
+# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 4500 = 75 min; a full run takes ~55 min (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
 # and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
 if [ -z "${TB_INNER:-}" ]; then
-  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-3600}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
-  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-3600} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
+  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-4500}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-4500} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
   exit $r
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
@@ -156,6 +157,9 @@ case "$act" in
             echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
             git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
+  naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
+            a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); printf '%s\ttest_namedByStub\tguess\tstub\n0x1\tbad name\tguess\tx\n' "$a" > "$out";;
+  namingedit) echo "/* edited by the naming agent */" >> src/symbols.h;;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
   fail96)   a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(printf 'fun_%08x' $((a)))   # a scored failure, committed like an agent's wip
             python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; python3 -I scripts/fn.py fail "$u" "best 96.0%: test" >/dev/null 2>&1
@@ -491,6 +495,26 @@ pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" ||
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
 T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+
+# naming tier (batch.sh --tier naming): the stub writes one valid and one bad proposal for the first todo bundle -> batch.sh applies it (fn.py
+# rename, make split + verify, one commit "naming: bundle ..."), the bundle is done, tree clean; an agent that edits a tracked file stops the batch (exit 4)
+run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
+  local name=$1 n=$2 acts=$3 want=$4 rc
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
+  NB=$(python3 -I scripts/naming.py peek); echo "scenario $name (naming tier, N=$n, bundle $NB, actions: $acts)"
+  LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming "$n" 2>&1); rc=$?
+  echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -8
+  [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
+}
+run_naming naming 1 "naming" 0
+git log -1 --format=%s | grep -q "^naming: bundle $NB (.*): 1 renamed, 1 rejected" && ok "naming commit: 1 renamed, 1 rejected" || bad "naming commit: $(git log -1 --format=%s)"
+grep -q '^test_namedByStub = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByStub not in config/symbol_addrs.txt"
+awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundles.tsv | grep -q . && ok "bundle $NB done, 1 rename" || bad "bundle $NB status: $(awk -F'\t' -v b="$NB" '$1 == b' config/naming_bundles.tsv | cut -f1-4)"
+[ "$(python3 -I scripts/naming.py peek)" != "$NB" ] && ok "next peek moves on" || bad "peek still $NB"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
+run_naming namingedit 1 "namingedit" 4
+echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
+git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
 
 # doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended
 # out of HEAD (exit 0, tree clean, MATCHING-TIPS as before, no STRAYDOC.md), the appended LOG.md line kept
