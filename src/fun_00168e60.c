@@ -6,7 +6,7 @@ void FUN_00168e60(char *a)
 {
     int f;
     if (((Actor *)a)->flags490 & 0x2000) {
-        FUN_00168f40(a);
+        FUN_00168f40((Actor *)(a));
     } else {
         f = ((Actor *)a)->state;
         if (f & 0x20) {

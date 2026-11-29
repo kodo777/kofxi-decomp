@@ -22,11 +22,11 @@ void FUN_00163940(int arg)
     r = FUN_00149df0(o);
     if (r != -1) {
         *(unsigned short *)(o + 240) = r;
-        FUN_0016af30(o);
+        FUN_0016af30((Actor *)(o));
     } else {
         if (*(unsigned short *)(o + 242) != 0xffff) {
             *(unsigned short *)(o + 240) = *(unsigned short *)(o + 242);
-            FUN_0016af30(o);
+            FUN_0016af30((Actor *)(o));
         }
         if (*(unsigned *)(p + 1164) & 0x8000) {
             *(unsigned *)(o + 624) |= 4;

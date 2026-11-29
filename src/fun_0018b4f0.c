@@ -3,15 +3,15 @@
 extern short *FUN_0018a010(int);
 
 /* FUN_0018b4f0 0x18B4F0, 128 bytes */
-void FUN_0018b4f0(char *obj)
+void FUN_0018b4f0(Actor *obj)
 {
-    short *p = FUN_0018a010(*(int *)(obj + 0xdc));
+    short *p = FUN_0018a010(obj->id);
     short a, b;
-    *(unsigned int *)(obj + 0x498) &= ~1;
+    obj->flags498 &= ~1;
     b = *p;
-    a = *(short *)obj;
+    a = obj->s000;
     if (a != b) {
-        if (*(unsigned char *)(obj + 0x8c) & 2) {
+        if (obj->b8c & 2) {
             if (b > a) {
                 return;
             }
@@ -20,6 +20,6 @@ void FUN_0018b4f0(char *obj)
                 return;
             }
         }
-        *(unsigned int *)(obj + 0x498) |= 1;
+        obj->flags498 |= 1;
     }
 }

@@ -4,52 +4,52 @@ extern void array_setS16(short *arr, int idx, short val);
 extern void FUN_001899a0(unsigned char *p);
 
 /* FUN_001897f0 0x1897F0, 416 bytes */
-void FUN_001897f0(unsigned char *p)
+void FUN_001897f0(Actor *p)
 {
-    switch (*(unsigned short *)(p + 0x4f8)) {
+    switch (p->h4f8) {
     case 1:
-        array_setS16((short *)(p + 0x28c), 2, 24);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 24);
         break;
     case 2:
-        array_setS16((short *)(p + 0x28c), 2, 25);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 25);
         break;
     case 3:
-        array_setS16((short *)(p + 0x28c), 2, 26);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 26);
         break;
     case 4:
-        array_setS16((short *)(p + 0x28c), 2, 27);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 27);
         break;
     case 5:
-        array_setS16((short *)(p + 0x28c), 2, 29);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 29);
         break;
     case 6:
-        array_setS16((short *)(p + 0x28c), 2, 28);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 28);
         break;
     case 7:
-        array_setS16((short *)(p + 0x28c), 2, 34);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 34);
         break;
     case 8:
-        array_setS16((short *)(p + 0x28c), 2, 35);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 35);
         break;
     case 9:
-        array_setS16((short *)(p + 0x28c), 2, 36);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 36);
         break;
     case 10:
-        array_setS16((short *)(p + 0x28c), 2, 37);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 37);
         break;
     case 11:
-        array_setS16((short *)(p + 0x28c), 2, 38);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 38);
         break;
     case 12:
-        array_setS16((short *)(p + 0x28c), 2, 39);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 39);
         break;
     case 0:
-        array_setS16((short *)(p + 0x28c), 2, 0);
+        array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 0);
         break;
     }
-    if (*(short *)(p + 0x4f6) != 0) {
-        *(short *)(p + 0x4f6) = *(short *)(p + 0x4f6) - 1;
+    if (p->s4f6 != 0) {
+        p->s4f6 = p->s4f6 - 1;
     } else {
-        FUN_001899a0(p);
+        FUN_001899a0(((unsigned char *)p));
     }
 }

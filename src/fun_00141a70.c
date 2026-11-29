@@ -18,14 +18,14 @@ typedef struct {
 } Blk141;
 
 /* FUN_00141a70 0x141A70, 288 bytes */
-void FUN_00141a70(unsigned char *a0)
+void FUN_00141a70(Actor *a0)
 {
-    Blk141 *p = (Blk141 *)(a0 + 0x3F0);
+    Blk141 *p = (Blk141 *)(((unsigned char *)a0) + 0x3F0);
     unsigned char i;
     unsigned short *t;
 
-    *(unsigned short *)(a0 + 0xF2) = 0xFFFF;
-    *(unsigned short *)(a0 + 0x43A) = 0;
+    a0->h0f2 = 0xFFFF;
+    a0->h43a = 0;
     i = 0;
     do {
         t = &p->tbl[i];

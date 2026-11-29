@@ -69,7 +69,7 @@ void FUN_00163e80(char *p)
                         break;
                     case 3:
                         *(short *)(p + 0xf0) = r;
-                        FUN_0016af30(p);
+                        FUN_0016af30((Actor *)(p));
                         break;
                     }
                 }

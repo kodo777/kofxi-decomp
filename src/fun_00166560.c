@@ -8,7 +8,7 @@ int FUN_00166560(char *arg0, int arg1)
     unsigned short *p = (unsigned short *)((char *)(arg1 * 28) + (int)arg0 + 0x3ba);
     int r = 0;
     int v;
-    r |= FUN_001667f0(arg0, p[0], p[2], *(unsigned char *)((char *)p + 8));
+    r |= FUN_001667f0((Actor *)(arg0), p[0], p[2], *(unsigned char *)((char *)p + 8));
     r |= FUN_00166ba0(arg0);
     if (FUN_00164c60(arg0, p[0], 1) == 0) {
         r |= 1;

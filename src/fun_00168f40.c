@@ -9,12 +9,12 @@ extern int g_362d90[][3];
 #pragma push
 #pragma opt_rebuildconditionals off
 /* FUN_00168f40 0x168F40, 352 bytes */
-int FUN_00168f40(char *a)
+int FUN_00168f40(Actor *a)
 {
     unsigned char s2 = 0;
     int s1;
     int s0;
-    unsigned int f = *(unsigned int *)(a + 0x48C);
+    unsigned int f = a->state;
     if (f & 0x80) {
         s2 = 0;
     } else if (f & 0x100) {
@@ -26,14 +26,14 @@ int FUN_00168f40(char *a)
     } else if (f & 0x800) {
         s2 = 4;
     }
-    if (*(int *)(a + 0x1C) != 0) {
-        s1 = (unsigned char)FUN_00168ce0(a);
+    if (a->i01c != 0) {
+        s1 = (unsigned char)FUN_00168ce0(((char *)a));
     } else {
-        s1 = (unsigned char)FUN_00168d30(FUN_00168420(FUN_00171ab0(*(int *)(a + 0xDC))));
+        s1 = (unsigned char)FUN_00168d30(FUN_00168420(FUN_00171ab0(a->id)));
     }
-    s0 = (unsigned short)FUN_001684e0(a, g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
-    if (*(int *)(a + 0x1C) == 0 && *(int *)(a + 0x24) == 0 && (unsigned short)s0 != 0xFFFF) {
-        FUN_0018cc50(*(unsigned short *)(a + 0xEA), s1, s2, a);
+    s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
+    if (a->i01c == 0 && a->i024 == 0 && (unsigned short)s0 != 0xFFFF) {
+        FUN_0018cc50(a->hea, s1, s2, ((char *)a));
     }
     return s0;
 }

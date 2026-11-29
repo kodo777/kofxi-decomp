@@ -4,14 +4,14 @@ extern int versus_clampedDiff(int a);
 extern void FUN_0018d010(int a, int b, int c);
 
 /* FUN_0018ce80 0x18CE80, 400 bytes */
-void FUN_0018ce80(char *o)
+void FUN_0018ce80(Actor *o)
 {
     int i;
     int j;
-    char *row = o + 0x4a6;
+    char *row = ((char *)o) + 0x4a6;
     int side;
     char *sp;
-    side = (unsigned char)((*(unsigned int *)(o + 0xdc) & 0xc) >> 2);
+    side = (unsigned char)((o->id & 0xc) >> 2);
     sp = (char *)&g_sides[0] + side * 0x248;
 
     for (i = 0; i < 2; i++) {
@@ -21,7 +21,7 @@ void FUN_0018ce80(char *o)
                 if (g_gameMode == 13 && versus_clampedDiff(side) >= 5) {
                     p[0x34 / 2] = 0;
                 }
-                if (!(*(unsigned int *)(o + 0x49c) & 0x4000000)) {
+                if (!(o->i49c & 0x4000000)) {
                     *(int *)(sp + 0x38) += p[0x34 / 2];
                 } else {
                     if (p[0x34 / 2] <= 0) {

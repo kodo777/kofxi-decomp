@@ -2,7 +2,7 @@
 #include "scene.h"
 
 /* FUN_0018a7a0 0x18A7A0, 288 bytes */
-int FUN_0018a7a0(char *a0, int a1)
+int FUN_0018a7a0(Actor *a0, int a1)
 {
     int idx;
 
@@ -12,8 +12,8 @@ int FUN_0018a7a0(char *a0, int a1)
     if (g_gameMode == 8 && g_9e95c0 == 9) {
         return 0xFF;
     }
-    idx = ((unsigned)(*(int *)(a0 + 0xDC) & 0xC) >> 2) & 0xFF;
-    if (*(int *)(a0 + 0x49C) & 0x400000) {
+    idx = ((unsigned)(a0->id & 0xC) >> 2) & 0xFF;
+    if (a0->i49c & 0x400000) {
         return 0xFF;
     }
     if (g_1d4d918 & 0x10100) {
@@ -22,10 +22,10 @@ int FUN_0018a7a0(char *a0, int a1)
     if ((*((unsigned char *)&g_sides[0].b05 + (unsigned char)idx * 0x248)) == 1) {
         return 0xFF;
     }
-    if (*(int *)(a0 + 0x490) & 0x2000) {
+    if (a0->flags490 & 0x2000) {
         return 0xFF;
     }
-    if (*(int *)(a0 + 0x48C) & 0x76000) {
+    if (a0->state & 0x76000) {
         return 0xFF;
     }
     return FUN_0018a630(idx, a1);

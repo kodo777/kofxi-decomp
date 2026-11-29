@@ -99,7 +99,7 @@ int FUN_00141230(int, int, char *);                                             
 int FUN_00141280(int, int, char *);                                                        /* 0x141280 */
 int FUN_00141830(int, int, char *);                                                        /* 0x141830 */
 void FUN_001419a0(char *);                                                                 /* 0x1419A0 */
-void FUN_00141c70(char *);                                                                 /* 0x141C70 */
+void FUN_00141c70(Actor *);                                                                 /* 0x141C70 */
 unsigned short stage_outcodeFar(short *);                                                  /* 0x1420D0 */
 float FUN_001427d0(float, float);                                                          /* 0x1427D0 */
 float FUN_001429e0(float);                                                                 /* 0x1429E0 */
@@ -142,7 +142,7 @@ int FUN_00144950(unsigned short *, char *);                                     
 int FUN_001449b0(unsigned short *, char *);                                                /* 0x1449B0 */
 int FUN_00144bb0(unsigned short *, char *);                                                /* 0x144BB0 */
 int FUN_00144c30(int, char *);                                                             /* 0x144C30 */
-int FUN_00144c70(void *, char *, int);                                                     /* 0x144C70 */
+int FUN_00144c70(void *, Actor *, int);                                                     /* 0x144C70 */
 int FUN_00144e10(unsigned short *, char *);                                                /* 0x144E10 */
 int FUN_00144e50(unsigned short *, char *);                                                /* 0x144E50 */
 int FUN_00144e90(unsigned short *, char *);                                                /* 0x144E90 */
@@ -241,7 +241,7 @@ int FUN_00149a90(unsigned short *, unsigned char *);                            
 int FUN_00149d90(int, unsigned char *);                                                    /* 0x149D90 */
 int FUN_00149dc0(int, unsigned char *);                                                    /* 0x149DC0 */
 short FUN_00149df0(char *);                                                                /* 0x149DF0 */
-void FUN_0014a6e0(char *);                                                                 /* 0x14A6E0 */
+void FUN_0014a6e0(Actor *);                                                                 /* 0x14A6E0 */
 void FUN_0014a930(void);                                                                   /* 0x14A930 */
 int FUN_0014a9b0(void);                                                                    /* 0x14A9B0 */
 void FUN_0014a9c0(void);                                                                   /* 0x14A9C0 */
@@ -410,7 +410,7 @@ void FUN_001649d0(char *);                                                      
 void FUN_00164a20(int *);                                                                  /* 0x164A20 */
 unsigned char FUN_00164b90(int, unsigned char, unsigned short);                            /* 0x164B90 */
 int FUN_00164ea0(char *, int);                                                             /* 0x164EA0 */
-int FUN_001651b0(char *, int);                                                             /* 0x1651B0 */
+int FUN_001651b0(Actor *, int);                                                             /* 0x1651B0 */
 int FUN_001655b0(char *, char *);                                                          /* 0x1655B0 */
 void counters_clear(void);                                                                 /* 0x165950 */
 int FUN_001659a0(int);                                                                     /* 0x1659A0 */
@@ -420,7 +420,7 @@ int FUN_00165af0(char *, int);                                                  
 void FUN_001662c0(char *);                                                                 /* 0x1662C0 */
 int FUN_001662d0(char *);                                                                  /* 0x1662D0 */
 int FUN_00166670(char *, unsigned short, unsigned char);                                   /* 0x166670 */
-int FUN_001667f0(char *, unsigned short, unsigned short, unsigned char);                   /* 0x1667F0 */
+int FUN_001667f0(Actor *, unsigned short, unsigned short, unsigned char);                   /* 0x1667F0 */
 int FUN_00166ba0(char *);                                                                  /* 0x166BA0 */
 int FUN_00166d60(char *, char *);                                                          /* 0x166D60 */
 int FUN_00166e20(int, unsigned short *);                                                   /* 0x166E20 */
@@ -440,8 +440,8 @@ unsigned short FUN_00168280(unsigned short);                                    
 int FUN_001682e0(int, unsigned short, int, int);                                           /* 0x1682E0 */
 unsigned short FUN_00168420(int);                                                          /* 0x168420 */
 int FUN_00168ce0(char *);                                                                  /* 0x168CE0 */
-int FUN_00168d60(char *, unsigned short);                                                  /* 0x168D60 */
-int FUN_00168f40(char *);                                                                  /* 0x168F40 */
+int FUN_00168d60(Actor *, unsigned short);                                                  /* 0x168D60 */
+int FUN_00168f40(Actor *);                                                                  /* 0x168F40 */
 unsigned short FUN_001690a0(char *);                                                       /* 0x1690A0 */
 unsigned short FUN_00169210(char *);                                                       /* 0x169210 */
 unsigned short FUN_001692f0(char *);                                                       /* 0x1692F0 */
@@ -457,7 +457,7 @@ void FUN_0016a8b0(unsigned char, int);                                          
 void FUN_0016a950(short, short, short, short, int, int, int, short, int);                  /* 0x16A950 */
 void FUN_0016aa50(int *);                                                                  /* 0x16AA50 */
 void FUN_0016abe0(char *);                                                                 /* 0x16ABE0 */
-void FUN_0016af30(char *);                                                                 /* 0x16AF30 */
+void FUN_0016af30(Actor *);                                                                 /* 0x16AF30 */
 void FUN_0016b700(Actor *);                                                                /* 0x16B700 */
 void FUN_0016b760(int *);                                                                  /* 0x16B760 */
 void FUN_0016b8d0(int *);                                                                  /* 0x16B8D0 */
@@ -773,8 +773,8 @@ unsigned char FUN_0018a1c0(void);                                               
 short FUN_0018a250(unsigned char);                                                         /* 0x18A250 */
 unsigned char sides_getB06Mask(void);                                                      /* 0x18A2F0 */
 int FUN_0018a630(int, int);                                                                /* 0x18A630 */
-int FUN_0018a7a0(char *, int);                                                             /* 0x18A7A0 */
-int FUN_0018ac80(char *);                                                                  /* 0x18AC80 */
+int FUN_0018a7a0(Actor *, int);                                                             /* 0x18A7A0 */
+int FUN_0018ac80(Actor *);                                                                  /* 0x18AC80 */
 unsigned char FUN_0018acd0(char *);                                                        /* 0x18ACD0 */
 unsigned short FUN_0018ad40(int);                                                          /* 0x18AD40 */
 int FUN_0018aea0(int, unsigned short);                                                     /* 0x18AEA0 */
@@ -847,8 +847,8 @@ void FUN_00193d10(void);                                                        
 void FUN_00193d60(void);                                                                   /* 0x193D60 */
 void FUN_00193e80(unsigned short *);                                                       /* 0x193E80 */
 void FUN_00193e90(unsigned short *);                                                       /* 0x193E90 */
-void FUN_00193f30(char *);                                                                 /* 0x193F30 */
-void FUN_00193f70(char *);                                                                 /* 0x193F70 */
+void FUN_00193f30(Actor *);                                                                 /* 0x193F30 */
+void FUN_00193f70(Actor *);                                                                 /* 0x193F70 */
 void FUN_001940f0(void);                                                                   /* 0x1940F0 */
 int FUN_00194120(int, char *);                                                             /* 0x194120 */
 int FUN_00194160(int, char *);                                                             /* 0x194160 */

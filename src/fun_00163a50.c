@@ -19,7 +19,7 @@ void FUN_00163a50(int arg)
     r = FUN_00149df0(o);
     if (r != -1) {
         *(unsigned short *)(o + 240) = r;
-        FUN_0016af30(o);
+        FUN_0016af30((Actor *)(o));
     } else {
         if (*(signed char *)(o + 1404) == 0) {
             *(unsigned *)(o + 624) |= 4;
@@ -37,7 +37,7 @@ void FUN_00163a50(int arg)
         }
         if (*(unsigned short *)(o + 242) != 0xffff) {
             *(unsigned short *)(o + 240) = *(unsigned short *)(o + 242);
-            FUN_0016af30(o);
+            FUN_0016af30((Actor *)(o));
         }
     }
 }

@@ -8,10 +8,10 @@ extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 
 /* FUN_0016af30 0x16AF30, 752 bytes */
-void FUN_0016af30(char *p)
+void FUN_0016af30(Actor *p)
 {
     unsigned char a = 0, b = 0;
-    char *o = FUN_001635f0(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5f1));
+    char *o = FUN_001635f0(p->id, p->b5f1);
     unsigned id;
     char *s;
     char *t;
@@ -21,10 +21,10 @@ void FUN_0016af30(char *p)
     unsigned char fl;
     unsigned char c;
     s = *(char **)(o + 0x10);
-    t = FUN_0018a010(*(int *)(p + 0xdc));
+    t = FUN_0018a010(p->id);
     id = *(unsigned short *)(s + 0xf0);
-    q = (unsigned char *)p + 0x314;
-    r = FUN_0018d960(*(int *)(p + 0xdc), *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7));
+    q = (unsigned char *)((char *)p) + 0x314;
+    r = FUN_0018d960(p->id, *(unsigned short *)(s + 0xea), *(unsigned char *)(s + 0xf7));
     if ((id & 0xffff) < *r) {
         struct { unsigned char a, b, c, d; } *e = (void *)(r + 1);
         a = e[id & 0xffff].a;
@@ -60,5 +60,5 @@ void FUN_0016af30(char *p)
     }
     side_addI44((*(unsigned *)(s + 0xdc) & 0xc) >> 2, FUN_0018e020(*(unsigned short *)(s + 0xea), st, 14) * 100);
     *(unsigned char *)(s + 0x3ec) = c;
-    FUN_001899c0(p, id);
+    FUN_001899c0(((char *)p), id);
 }
