@@ -1,8 +1,6 @@
 #include "symbols.h"
 extern void FUN_00141b90(void *);
 #include "actor.h"
-
-extern void FUN_0016b700(void *);
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 

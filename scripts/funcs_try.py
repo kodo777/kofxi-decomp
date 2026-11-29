@@ -40,16 +40,15 @@ os.makedirs('build/funcs_try', exist_ok=True)
 log = open('build/funcs_try.tsv', 'a')
 kept = 0
 for n in names:
-    old = excl().get(n)
-    if old is None: continue
-    set_reason(n, None)
+    old = excl().get(n)        # None: a name that was never excluded (e.g. its types only now became shared)
+    if old is not None: set_reason(n, None)
     users = sorted(p for p in __import__('glob').glob('src/*.c') if re.search(r'\b%s\b' % re.escape(n), open(p).read()))
     snap = {p: open(p).read() for p in users + ['include/funcs.h']}
     r = subprocess.run([sys.executable, '-I', 'scripts/funcs.py', 'apply', '0', '0x40000000000', '--only', n, '--also', n], capture_output=True, text=True)
     added = re.search(r'added (\d+)', r.stdout)
     if not added or added.group(1) == '0':
         for p, t in snap.items(): open(p, 'w').write(t)
-        set_reason(n, old.split(None, 1)[1] if ' ' in old else 'not applicable')
+        if old is not None: set_reason(n, old.split(None, 1)[1] if ' ' in old else 'not applicable')
         print('%s SKIP (funcs.py would not add it: %s)' % (n, r.stdout.strip()[:80])); log.write('%s\tskip\t\n' % n); continue
     bad = []
     for p in users:

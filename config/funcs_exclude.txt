@@ -521,3 +521,7 @@ FUN_00357ec0  one-at-a-time retest: fun_00353ce0.c: code changes
 fillFloatRamp  one-at-a-time retest: fun_00320900.c: code changes
 FUN_0030afd0  compile error with the shared prototype (scripts/funcs.py batch 0x1A8250-0x330000)
 callQueueA_clear  one-at-a-time retest: fun_0015f340.c: compile error at `23: callQueueA_clear(p);` (function call 'callQueueA_clear(char *)' does not match 'callQueueA_clear()')
+FUN_0013cfa0  one-at-a-time retest: fun_0013bcf0.c: compile error at `48: FUN_0013cfa0(a);` (illegal implicit conversion from 'int *' to 'struct Actor *')
+FUN_001699c0  one-at-a-time retest: fun_001882f0.c: compile error at `10: r = FUN_001699c0();` (function call 'FUN_001699c0()' does not match 'FUN_001699c0(struct Actor *)')
+FUN_0017fed0  one-at-a-time retest: fun_001810e0.c: compile error at `167: r = FUN_0017fed0(o->f51c, 0, o->f36d - 0x70, &flags);` (illegal implicit conversion from 'struct O1810 *' to 'struct Actor *')
+FUN_0033a9b0  one-at-a-time retest: fun_001802a0.c: compile error at `81: c = FUN_0033a9b0(a, b, k) & 0xFF;` (illegal implicit conversion from 'struct LA *' to 'struct Actor *')

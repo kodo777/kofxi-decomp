@@ -458,6 +458,7 @@ void FUN_0016a950(short, short, short, short, int, int, int, short, int);       
 void FUN_0016aa50(int *);                                                                  /* 0x16AA50 */
 void FUN_0016abe0(char *);                                                                 /* 0x16ABE0 */
 void FUN_0016af30(char *);                                                                 /* 0x16AF30 */
+void FUN_0016b700(Actor *);                                                                /* 0x16B700 */
 void FUN_0016b760(int *);                                                                  /* 0x16B760 */
 void FUN_0016b8d0(int *);                                                                  /* 0x16B8D0 */
 void FUN_0016b970(int *);                                                                  /* 0x16B970 */
