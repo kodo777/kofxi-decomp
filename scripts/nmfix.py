@@ -5,7 +5,7 @@ Usage: REF=<commit> python3 -I scripts/nmfix.py UNIT...   (run scripts/nmcmp.sh 
 import re,sys,subprocess
 sys.path.append('scripts'); import funcs as FN
 import os
-REF='build/nmcheck/cmp-%s/ref/' % os.environ['REF']
+REF='build/nmcheck/wt-%s/' % subprocess.run(['git', 'rev-parse', '--short', os.environ['REF']], capture_output=True, text=True).stdout.strip()
 FH=set()
 for h in ('include/funcs.h','include/task.h'):
     for l in open(h):

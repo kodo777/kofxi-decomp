@@ -116,6 +116,13 @@ Compiles every `nonmatching/*.c` attempt with the build's CodeWarrior flags (4 i
 
 ## Compiler output depends on the environment size (2026-11-10)
 CodeWarrior under wibo can pick different registers depending on the size of its process environment. `scripts/gap.sh` therefore runs the compiler with `env -i`, a fixed PATH/HOME and a fixed pad (`GAP_ENV_PAD`, default 930). The checkout path reaches the compiler through argv as well, so gap.sh compiles through a fixed-length symlink (`/tmp/kg-<hash>`); a clone or worktree at another path then builds the same bytes. FUN_00159030 is the one known sensitive function: it matches only with a pad of 696..1160; a full rebuild without the pin differed in that function alone (12 bytes in an interactive shell, 27 with an empty environment). Before the pin a stale object hid it: `make verify` reused the `.o` the batch had built. The permuter's compile.sh (written by scripts/permute_setup.py) runs scripts/gap.sh, so its scores come from the same pipeline: matched FUN_00159030 and FUN_00148890 score 0, while the old direct-wibo compile.sh scored FUN_00159030 at 60 from an interactive shell. diffkind, check_nonmatching and nmref compile through scripts/gap.sh as well since 2026-11-16 (before, diffkind called 0x32CC50 exact while the build scored it 98.5%); `make verify` remains the authority.
+- **Second sensitive function (2026-11-29): fun_0032cc50 (parked, recorded 98.5%).** Its saved attempt is a full match (0 of 96 words differ)
+  with `GAP_ENV_PAD` 0..680 and has the s0/s1 swap from 690 up (the default is 930). The same holds for the argv: compiled from a longer
+  source/include path it matched even at 930. Header contents do not matter: old (87e72248) and new headers give the same code at the
+  same paths. FUN_00159030 needs 696..1160, so **no single pad serves both**. Over all 261 saved attempts at pads 0..2400 only one other
+  changes (fun_001859f0: 59 differing words, 43 from pad 1600 up). The original toolchain compiled each file from its own path, so
+  argv length varied per file; a per-unit pad (e.g. config/gap_pad.tsv read by gap.sh, default 930) would model that. Not adopted
+  (asked to report first).
 
 ## Permuter only (2026-11-11)
 `scripts/permute_only.sh SECONDS` keeps one permuter worker (`scripts/permute_all.sh`: its queue, then the parked tier) running until SECONDS have passed, then stops it and its permuter processes. It makes no Claude calls and no git writes; score-0 outputs are ported by the next batch pre-flight. It exports `PERMUTE_ONLY_END`, so the worker's parked tier keeps going outside a nightly unit. Compiles go through `scripts/gap.sh` as in a batch.
@@ -209,8 +216,8 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - `REF=<commit> python3 -I scripts/nmfix.py UNIT...` rewrites the named attempts from their REF version with the rename technique above
   (each name the attempt declares itself, a private `Task`, and each include/funcs.h function it called undeclared, which then gets
   `extern int f();`). Rerun nmcmp.sh: it should print SAME.
-- Header size alone can change register allocation: fun_0032cc50 compiles to different code with the T1/T5 headers even with every
-  declaration renamed back (0 differing words with the old headers, 27 with the new). Such an attempt is listed, not rewritten.
+- fun_0032cc50 is argv/environment-sensitive, not header-sensitive (2026-11-29, see "Compiler output depends on the environment size"); nmcmp.sh
+  compiles REF in a worktree so both sides have the same paths.
 
 ## Actor offset census (scripts/actorcensus.py; 2026-11-29)
 `python3 -I scripts/actorcensus.py [--min-callers N] [--out build/actor_census.tsv]` (CPU only, read-only): loads/stores through Actor

@@ -938,3 +938,11 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   per-function reason in config/funcs_exclude.txt: 470 compile errors (mostly implicit pointer/int conversions at a call), 51 code changes.
   funcs.h now 1915 prototypes. make verify MATCH. 7 saved attempts then clashed with the new prototypes; rewritten with nmfix.py, nmcmp.sh
   vs HEAD SAME, 261/261 compile. scripts/funcs_conflicts.sh removed.
+
+## 2026-11-29 Correction: fun_0032cc50 is argv/pad-sensitive, not header-sensitive
+- The "drop" above was a measurement artefact: nmcmp.sh compiled the REF copy from a longer path (build/nmcheck/.../ref/...), and the
+  longer argv alone moves fun_0032cc50 from s0 to s1. Same paths, old vs new headers (worktree at 87e72248): identical code for all 260
+  attempts that compile at REF (fun_0020ed00 is a GCC unit). nmcmp.sh now compiles REF in a detached worktree.
+- Pad scan (0..2400): fun_0032cc50 matches fully at pads <= 680 (the build uses 930; FUN_00159030 needs 696..1160). fun_001859f0 also
+  moves (59 -> 43 words from 1600). fun_0015dc30 and fun_00309e80 show 0 differing words (relocations masked) at every pad: their
+  remaining difference is in relocations/data; to check. Per-unit pad proposed in docs/TOOLS.md, not adopted.
