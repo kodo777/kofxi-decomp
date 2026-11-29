@@ -3,10 +3,11 @@
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 void FUN_001a48c0(int a);
 extern void D_343FF0(void);
-extern void FUN_00344840(int);
+extern void net_netcnfPromptInit(int);
 
-/* FUN_00345690 0x345690, 256 bytes */
-void FUN_00345690(void)
+/* net_netcnfCardErrorInit 0x345690, 256 bytes */
+/* desc: Checks the memory card state, picks the matching error message and waits for a button before restarting the prompt. */
+void net_netcnfCardErrorInit(void)
 {
     int b;
     int a;
@@ -39,5 +40,5 @@ void FUN_00345690(void)
     } while (1);
     FUN_001a48c0(v);
     task_setOrCreate(D_343FF0, 1);
-    scene_setCurrentAndNext((int)FUN_003445c0, FUN_00344840);
+    scene_setCurrentAndNext((int)FUN_003445c0, net_netcnfPromptInit);
 }

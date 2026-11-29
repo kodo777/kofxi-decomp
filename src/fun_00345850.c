@@ -6,7 +6,7 @@ extern void FUN_001a48c0(int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(int);
 extern char D_343FF0[];
-extern void FUN_00344840(void);
+extern void net_netcnfPromptInit(void);
 extern int g_1dfbe80;
 extern int g_1dfbe84;
 
@@ -20,7 +20,7 @@ void D_345850(void)
     if (a != 2 || c == -1) {
         FUN_001a48c0(0x39);
         task_setOrCreate(D_343FF0, 1);
-        scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
+        scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
     } else {
         r = FUN_001a3420(3, 0, 0);
         if (r & 0xA0) {

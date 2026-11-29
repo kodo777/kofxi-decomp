@@ -15,5 +15,5 @@ void FUN_00347fb0(void)
     FUN_001a48c0(0x19, 1, v);
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_00348020);
+    FUN_002099d0(net_serverSelectQuitConfirmLoop);
 }

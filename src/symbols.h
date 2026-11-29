@@ -642,7 +642,7 @@ void FUN_00348830(void);   /* 0x348830 */
 void FUN_0020fe58(int a, int b, void *c, int d);   /* 0x20FE58 */
 void FUN_00347260(void *cb);   /* 0x347260 */
 void FUN_00347410(void);   /* 0x347410 */
-void FUN_00350940(void);   /* 0x350940 */
+void net_roomEnterAwaitReply(void);   /* 0x350940 */
 void FUN_00347550(void);   /* 0x347550 */
 extern int g_9bda28;                    /* 0x9BDA28 */
 int FUN_0019f5f0(int a, int b);   /* 0x19F5F0 */

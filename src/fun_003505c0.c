@@ -4,8 +4,9 @@ extern int g_1ddfe50;
 void FUN_002099d0(void *p);
 void FUN_003433f0(void);
 
-/* FUN_003505c0 0x3505C0, 288 bytes (two functions: 0x3505c0 and 0x3505e0) */
-void FUN_003505c0(void)
+/* net_quitMatchFromPause 0x3505C0, 288 bytes (two functions: 0x3505c0 and 0x3505e0) */
+/* desc: Called when quitting from pause: resets the screen, sends the leave packet and returns to the lobby flow. */
+void net_quitMatchFromPause(void)
 {
     g_9e9478 = 0x100;
     g_1ddfe50 = 0;

@@ -27,7 +27,7 @@ void FUN_003470c0(void)
                         FUN_002099d0(FUN_0034f340);
                     return;
                 } else {
-                    FUN_00346c60(15);
+                    net_abortSession(15);
                     return;
                 }
             } else {
@@ -37,15 +37,15 @@ void FUN_003470c0(void)
             }
             break;
         case -2:
-            FUN_00346c60(13);
+            net_abortSession(13);
             break;
         case -1:
         case 5:
-            FUN_00346c60(15);
+            net_abortSession(15);
             break;
         }
     }
     g_1dfbe96--;
     if (g_1dfbe96 == 0)
-        FUN_00346c60(13);
+        net_abortSession(13);
 }

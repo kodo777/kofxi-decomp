@@ -20,8 +20,9 @@ extern void FUN_003461c0(int);
 extern void FUN_00346610(int);
 extern void FUN_003468a0(int);
 
-/* FUN_00346c60 0x346C60, 688 bytes */
-void FUN_00346c60(int arg)
+/* net_abortSession 0x346C60, 688 bytes */
+/* desc: Resets the screen and tasks, then tears down the network session according to the reason code. */
+void net_abortSession(int arg)
 {
     g_9e9478 = 1;
     FUN_00154700();

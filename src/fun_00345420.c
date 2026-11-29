@@ -17,7 +17,7 @@ void FUN_00345420(void)
   if (s1 & 0x2000)
   {
     FUN_0014e3f0(0x126, 0);
-    FUN_00343580(FUN_00345570);
+    FUN_00343580(net_netcnfCheckSelected);
     return;
   }
   if (s1 & 0x4000)

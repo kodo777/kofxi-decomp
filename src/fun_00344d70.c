@@ -10,8 +10,9 @@ extern char *g_3d4040;
 extern int FUN_00129e28(char *a, char *b);
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00344d70 0x344D70, 480 bytes */
-void FUN_00344d70(void)
+/* net_netcnfCheckEntries 0x344D70, 480 bytes */
+/* desc: Checks that each combination's two referenced settings exist and errors if no combination is complete. */
+void net_netcnfCheckEntries(void)
 {
     int j;
     int i;

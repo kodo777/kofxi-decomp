@@ -6,6 +6,6 @@ void FUN_003504f0(void)
 {
     g_1dfbe96 = g_1dfbe96 - 1;
     if (g_1dfbe96 == 0) {
-        FUN_00346c60(13);
+        net_abortSession(13);
     }
 }

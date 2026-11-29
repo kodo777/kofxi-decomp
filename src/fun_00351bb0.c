@@ -28,6 +28,6 @@ void FUN_00351bb0(void)
     }
     g_1dfbe90 = g_1dfbe90 + 1;
     if (g_1dfbe90 >= 1800) {
-        FUN_00346c60(9);
+        net_abortSession(9);
     }
 }

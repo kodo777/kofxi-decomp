@@ -4,7 +4,8 @@ extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void (*)(void));
 
-void FUN_00348020(void)
+/* desc: Yes/no loop that either disconnects and leaves or returns to the server selection list. */
+void net_serverSelectQuitConfirmLoop(void)
 {
     unsigned int s = FUN_001a3420(3, 0, 0) & 0xFFFF;
     if (s & 0xA0) {

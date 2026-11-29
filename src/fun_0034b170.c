@@ -5,8 +5,9 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern char s_3465e0[];
 
-/* FUN_0034b170 0x34B170, 192 bytes */
-void FUN_0034b170(void)
+/* net_categoryQuitConfirmLoop 0x34B170, 192 bytes */
+/* desc: Yes/no loop that either disconnects and goes back to the first server or returns to the category list. */
+void net_categoryQuitConfirmLoop(void)
 {
     int pad = FUN_001a3420(3, 0, 0) & 0xFFFF;
     if (pad & 0xA0) {

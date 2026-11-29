@@ -28,7 +28,7 @@ void func_00346050(void)
         FUN_002099d0(g_92f78c);
         break;
     case -1:
-        FUN_00346c60(1);
+        net_abortSession(1);
         break;
     }
 }

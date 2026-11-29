@@ -25,10 +25,10 @@ void FUN_00350c30(void)
         rand_fillFloatTable();
         g_9bdb10 = 3;
         g_9bdaf8 = 2;
-        FUN_00350360(g_9e9490);
+        net_startMatchModeSetup(g_9e9490);
     }
     g_1dfbe96 = g_1dfbe96 - 1;
     if (g_1dfbe96 == 0) {
-        FUN_00346c60(9);
+        net_abortSession(9);
     }
 }

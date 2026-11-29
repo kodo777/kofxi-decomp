@@ -2,8 +2,9 @@
 extern void FUN_0034d4d0(int);
 extern int g_1ddfe50;
 
-/* FUN_0034df90 0x34DF90, 128 bytes (incl. callback FUN_0034dfa0) */
-void FUN_0034df90(void)
+/* net_resultAwaitSecondReply 0x34DF90, 128 bytes (incl. callback FUN_0034dfa0) */
+/* desc: After the reply to the 0x1160 packet, waits for one more reply before continuing. */
+void net_resultAwaitSecondReply(void)
 {
     FUN_00347260((void *)FUN_0034dfa0);
 }

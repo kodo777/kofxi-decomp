@@ -3,8 +3,9 @@ extern void FUN_00301ae0(int, int);
 
 extern void file_invalidateLoadCache(int, int);
 
-/* FUN_00350530 0x350530, 144 bytes */
-void FUN_00350530(void)
+/* net_rematchAfterBattle 0x350530, 144 bytes */
+/* desc: Called after an online battle: releases slots, reloads for game mode 14 and re-enters mode setup. */
+void net_rematchAfterBattle(void)
 {
     unsigned char t;
     g_9e9738 = 0;
@@ -20,5 +21,5 @@ void FUN_00350530(void)
     file_invalidateLoadCache(14, t);
     FUN_00301ae0(0, 9);
     FUN_00301890();
-    FUN_00350360(0);
+    net_startMatchModeSetup(0);
 }

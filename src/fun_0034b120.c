@@ -10,5 +10,5 @@ void FUN_0034b120(void)
     g_1de4378 = 1;
     FUN_001a48c0(70);
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_0034b170);
+    FUN_002099d0(net_categoryQuitConfirmLoop);
 }

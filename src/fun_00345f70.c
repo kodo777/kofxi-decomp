@@ -14,7 +14,7 @@ void FUN_00345f70(void)
     case 1:
     case 6:
     case 7:
-        FUN_00346c60(0);
+        net_abortSession(0);
         break;
     case 2:
         FUN_00221660(g_3d40a8);
@@ -30,7 +30,7 @@ void FUN_00345f70(void)
     case 5:
         break;
     case -1:
-        FUN_00346c60(0);
+        net_abortSession(0);
         break;
     }
 }

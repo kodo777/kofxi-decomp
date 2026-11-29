@@ -6,7 +6,7 @@ extern void FUN_002099d0(void *);
 extern int FUN_001a3420(int, int, int);
 extern int FUN_00342af0(int, int, int);
 extern void FUN_00343580(void *);
-extern void FUN_0034f560(void);
+extern void net_searchFoundInit(void);
 extern void FUN_0034f5a0(void);
 extern void FUN_0034f670(void);
 extern void FUN_00350150(void);
@@ -107,7 +107,7 @@ void FUN_0034ef00(void)
                 FUN_002099d0(FUN_00350250);
                 return;
             }
-            if (a != 0) FUN_002099d0(FUN_0034f560);
+            if (a != 0) FUN_002099d0(net_searchFoundInit);
             return;
         } else {
             FUN_002099d0(FUN_0034f5a0);

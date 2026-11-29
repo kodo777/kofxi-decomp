@@ -4,8 +4,9 @@ extern void FUN_0010f948(char *s);
 extern void FUN_003436e0(void (*fn)(void));
 extern char s_405320[];
 
-/* FUN_003507a0 0x3507A0 */
-void FUN_003507a0(void)
+/* net_roomInfoAwaitReply 0x3507A0 */
+/* desc: After the reply to the 0x1150 packet, waits for the reply carrying the room information. */
+void net_roomInfoAwaitReply(void)
 {
     FUN_00347260(FUN_00350850);
 }

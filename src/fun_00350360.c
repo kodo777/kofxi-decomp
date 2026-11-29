@@ -2,8 +2,9 @@
 
 extern void FUN_002099d0(void (*fn)(int));
 
-/* FUN_00350360 0x350360, 144 bytes */
-void FUN_00350360(int arg0)
+/* net_startMatchModeSetup 0x350360, 144 bytes */
+/* desc: Resets tasks and loaded resources, sets the side given by the argument and enters scene_ModeSetup for an online match. */
+void net_startMatchModeSetup(int arg0)
 {
     g_9e9738 = 0;
     task_initPool();

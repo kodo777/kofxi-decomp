@@ -2,11 +2,12 @@
 
 extern void FUN_001a48c0(int);
 extern char D_343FF0[];
-extern void FUN_00344840(void);
+extern void net_netcnfPromptInit(void);
 
-void FUN_00345790(void)
+/* desc: Shows the error message held in the counter global and waits for a button before restarting the prompt. */
+void net_netcnfErrorInit(void)
 {
     FUN_001a48c0(g_1dfbe90);
     task_setOrCreate(D_343FF0, 1);
-    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
+    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
 }

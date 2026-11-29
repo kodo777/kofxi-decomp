@@ -10,10 +10,11 @@ extern char *g_3d4088;
 extern int g_1de4368;
 extern void FUN_0020e230(void *, int, int, int, int, int, int, int, int);
 extern void FUN_0020db80(int, int, int, int, int, void *);
-extern void FUN_0034e1e0(int, int, int);
+extern void net_drawRoomRowFrame(int, int, int);
 
-/* FUN_0034e790 0x34E790, 1312 bytes */
-void FUN_0034e790(void)
+/* net_roomListDrawTask 0x34E790, 1312 bytes */
+/* desc: Draws the paged list of up to seven rooms with name, status, number and selection frame. */
+void net_roomListDrawTask(void)
 {
     int i;
     int last = 7;
@@ -32,7 +33,7 @@ void FUN_0034e790(void)
                 mode = 4;
             else
                 mode = 3;
-            FUN_0034e1e0(mode, y, i == g_1de4378);
+            net_drawRoomRowFrame(mode, y, i == g_1de4378);
             if ((unsigned int)(*(unsigned char *)(g_3d4088 + off + 0x41) - 1) < 2) {
                 FUN_0020e230(g_3d9090, 0x3c, 0x48, y, 0, 0, mode, 0, 0x80);
             } else {
@@ -68,7 +69,7 @@ void FUN_0034e790(void)
     }
     mode = (last & 1) ? 4 : 3;
     y = last * 32 + 0x78;
-    FUN_0034e1e0(mode, y, last == g_1de4378);
+    net_drawRoomRowFrame(mode, y, last == g_1de4378);
     FUN_0020e230(g_3d9090, 0x3f, 0x90, y, 0, 0, mode, 0, 0x80);
     FUN_0020e230(g_3d9090, 0x3d, 0x138, y, 0, 0, mode, 0, 0x80);
 }

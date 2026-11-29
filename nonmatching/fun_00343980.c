@@ -6,10 +6,10 @@
 #define sys_releaseSceneSystems FUN_00343330_shared_h
 #define FUN_00343740 FUN_00343740_shared_h
 #define FUN_00343880 FUN_00343880_shared_h
-#define FUN_00346c60 FUN_00346c60_shared_h
+#define net_abortSession FUN_00346c60_shared_h
 #define FUN_0034a590 FUN_0034a590_shared_h
 #define FUN_0034dfa0 FUN_0034dfa0_shared_h
-#define FUN_0034f5e0 FUN_0034f5e0_shared_h
+#define net_searchNotFoundInit FUN_0034f5e0_shared_h
 #define FUN_003507b0 FUN_003507b0_shared_h
 #define FUN_00350850 FUN_00350850_shared_h
 #define FUN_00350950 FUN_00350950_shared_h
@@ -20,10 +20,10 @@
 #undef sys_releaseSceneSystems
 #undef FUN_00343740
 #undef FUN_00343880
-#undef FUN_00346c60
+#undef net_abortSession
 #undef FUN_0034a590
 #undef FUN_0034dfa0
-#undef FUN_0034f5e0
+#undef net_searchNotFoundInit
 #undef FUN_003507b0
 #undef FUN_00350850
 #undef FUN_00350950
@@ -37,7 +37,7 @@ extern void FUN_00210be0(int h, int *out, void *buf, int n);
 extern void FUN_001010b8(int a);
 extern void FUN_0010f948(char *s, int n);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_00346c60(int a);
+extern void net_abortSession(int a);
 extern int  FUN_00343020(void *a, void *b);
 extern int  FUN_00343100(void);
 extern void sys_releaseSceneSystems(void);
@@ -52,7 +52,7 @@ extern void FUN_0034dfa0(void);
 extern void FUN_003507b0(void);
 extern void FUN_00350850(void);
 extern void FUN_00350950(void);
-extern void FUN_0034f5e0(void);
+extern void net_searchNotFoundInit(void);
 extern char s_4050f0[];
 extern char s_9e9530[];
 extern char D_9e9570[];
@@ -126,9 +126,9 @@ void FUN_00343980(void)
                 FUN_00210d58(g_1ddeac0);
                 if (g_1ddfe7b) {
                     if (g_9e9478 & 0x7F0000) {
-                        FUN_00346c60(14);
+                        net_abortSession(14);
                     } else {
-                        FUN_00346c60(15);
+                        net_abortSession(15);
                     }
                 } else if (g_9e9478 & 0x7F0000) {
                     switch (g_1ddfe72) {
@@ -184,7 +184,7 @@ void FUN_00343980(void)
                             if (s->unk40 == 0) {
                                 FUN_002099d0(FUN_003507b0);
                             } else {
-                                FUN_002099d0(FUN_0034f5e0);
+                                FUN_002099d0(net_searchNotFoundInit);
                             }
                         }
                         break;
@@ -206,24 +206,24 @@ void FUN_00343980(void)
             case -2:
                 FUN_00210be0(g_1ddeac0, &out, buf, 0x400);
                 FUN_00210d58(g_1ddeac0);
-                FUN_00346c60(13);
+                net_abortSession(13);
                 break;
             case 5:
                 FUN_001272d8(buf, 0, 0x400);
                 FUN_00210be0(g_1ddeac0, &out, buf, 0x400);
                 FUN_00210d58(g_1ddeac0);
-                FUN_00346c60(15);
+                net_abortSession(15);
                 break;
             case -1:
                 FUN_001272d8(buf, 0, 0x400);
                 FUN_00210be0(g_1ddeac0, &out, buf, 0x400);
                 FUN_00210d58(g_1ddeac0);
-                FUN_00346c60(15);
+                net_abortSession(15);
                 break;
             }
         }
         if ((g_9e9478 & 0x7F0000) && FUN_00343100() < 0) {
-            FUN_00346c60(16);
+            net_abortSession(16);
         }
         if (FUN_002ece10(&s_1ddfe60, &s_1ddfe58) == 7) {
             cnt = 0;
@@ -235,7 +235,7 @@ void FUN_00343980(void)
                 FUN_002ece10(&s_1ddfe60, &s_1ddfe58);
                 FUN_0010f948(s_4050f0, cnt);
                 if (cnt >= 900) {
-                    FUN_00346c60(9);
+                    net_abortSession(9);
                     break;
                 }
             }

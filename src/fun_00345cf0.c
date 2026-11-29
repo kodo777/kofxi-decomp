@@ -18,6 +18,6 @@ void FUN_00345cf0(void) {
     t = (volatile Tmr345cf0 *)&g_1dfbe90;
     t->timer--;
     if (t->timer == 0) {
-        FUN_00346c60(g_1dfbe92);
+        net_abortSession(g_1dfbe92);
     }
 }

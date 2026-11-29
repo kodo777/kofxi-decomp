@@ -37,5 +37,5 @@ void FUN_00350740(void)
     buf = g_3d40b0;
     FUN_0020fe58(g_1ddeab8, 0x1150, &buf, 4);
     FUN_0010f948((int)s_405300);
-    FUN_00347260(FUN_003507a0);
+    FUN_00347260(net_roomInfoAwaitReply);
 }

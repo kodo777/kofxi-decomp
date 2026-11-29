@@ -44,5 +44,5 @@ void FUN_00346610(void)
     }
     task_setOrCreate(D_343FF0, 1);
     g_1dfbe90 = 120;
-    FUN_002099d0(FUN_003466f0);
+    FUN_002099d0(net_errorConfirmLoop);
 }

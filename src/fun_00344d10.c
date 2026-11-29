@@ -9,10 +9,10 @@ void FUN_00344d10(void)
     volatile unsigned short *t = (volatile unsigned short *)&g_1dfbe90;
     int v = *t + 1;
     if (v >= g_1de42f8) {
-        FUN_002099d0(FUN_00344d70);
+        FUN_002099d0(net_netcnfCheckEntries);
     } else {
         *t = v;
-        FUN_002099d0(FUN_00344ca0);
-        FUN_00344ca0();
+        FUN_002099d0(net_netcnfRequestEntry);
+        net_netcnfRequestEntry();
     }
 }

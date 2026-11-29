@@ -13,7 +13,7 @@ extern char *g_3d4088;
 extern int g_1de4368;
 extern void FUN_0020e230(char *, int, int, int, int, int, int, int, int);
 extern void FUN_0020db80(int, int, int, int, int);
-extern void FUN_0034e1e0(int, int, int);
+extern void net_drawRoomRowFrame(int, int, int);
 
 /* FUN_0034e2b0 0x34E2B0, 1248 bytes */
 void FUN_0034e2b0(void)
@@ -37,7 +37,7 @@ void FUN_0034e2b0(void)
             } else {
                 mode = 3;
             }
-            FUN_0034e1e0(mode, y, i == g_1de4378);
+            net_drawRoomRowFrame(mode, y, i == g_1de4378);
             t = *(unsigned char *)(g_3d4088 + off + 0x41);
             if (t - 1 < 2) {
                 FUN_0020e230(g_3d9090, 60, 72, y, 0, 0, mode, 0, 128);
@@ -72,7 +72,7 @@ void FUN_0034e2b0(void)
         mode = 3;
     }
     y = (first << 5) + 120;
-    FUN_0034e1e0(mode, y, first == g_1de4378);
+    net_drawRoomRowFrame(mode, y, first == g_1de4378);
     if (g_1dfbea9 != 0) {
         FUN_0020e230(g_3d9090, 62, 72, y, 0, 0, mode, 0, 128);
     } else {

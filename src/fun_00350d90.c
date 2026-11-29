@@ -7,5 +7,5 @@ extern void FUN_0010f948(char *);
 void FUN_00350d90(void)
 {
     FUN_0010f948(s_4053c0);
-    FUN_00346c60(9);
+    net_abortSession(9);
 }

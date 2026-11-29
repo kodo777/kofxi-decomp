@@ -19,7 +19,7 @@ int FUN_003440d0(unsigned short *p)
         } else {
             g_1de4310 += 1;
             if (g_1de4310 >= 600) {
-                FUN_00346c60(9);
+                net_abortSession(9);
             }
         }
         return 1;

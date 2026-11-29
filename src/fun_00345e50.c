@@ -30,7 +30,7 @@ void FUN_00345e50(void)
         FUN_00345db0(FUN_00345df0, r, 3600, 0, (unsigned long)FUN_00345f70);
         break;
     case -1:
-        FUN_00346c60(0);
+        net_abortSession(0);
         break;
     }
 }

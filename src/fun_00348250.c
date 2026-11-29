@@ -17,5 +17,5 @@ void FUN_00348250(void) {
     s.sp10 = g_1de4378 + 1;
     FUN_00129f70(s.sp14, s_9e9550);
     FUN_0020fe58(g_1ddeab8, 0x4220, &s, 0x24);
-    FUN_00347260(FUN_00347dd0);
+    FUN_00347260(net_serverSelectStoreAddr);
 }

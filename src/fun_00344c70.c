@@ -6,6 +6,6 @@ extern void FUN_002099d0(void *p);
 void FUN_00344c70(void)
 {
     g_1dfbe90 = 0;
-    FUN_002099d0((void *)FUN_00344ca0);
-    FUN_00344ca0();
+    FUN_002099d0((void *)net_netcnfRequestEntry);
+    net_netcnfRequestEntry();
 }

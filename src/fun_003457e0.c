@@ -13,6 +13,6 @@ void FUN_003457e0(void)
     task_setOrCreate(D_344000, 1);
     g_1de4378 = 1;
     g_1dfbe80 = D_345970;
-    g_1dfbe84 = FUN_00345ae0;
+    g_1dfbe84 = net_netcnfDeleteCancelInit;
     FUN_002099d0(D_345850);
 }

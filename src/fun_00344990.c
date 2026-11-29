@@ -3,15 +3,16 @@ extern void FUN_001a8b30(int);
 
 extern void FUN_001a48c0(int);
 extern char D_343FF0[];
-extern void FUN_003449f0(int);
+extern void net_netcnfRequestNetCount(int);
 
-/* FUN_00344990 0x344990, 96 bytes */
-void FUN_00344990(void)
+/* net_netcnfLoadInit 0x344990, 96 bytes */
+/* desc: Shows message 0x23, clears the config buffer and starts the asynchronous BWNETCNF read. */
+void net_netcnfLoadInit(void)
 {
     FUN_001a48c0(0x23);
     task_setOrCreate(D_343FF0, 1);
     clearBuf_1de4380();
     g_1de4378 = 0;
     FUN_001a8b30(0x1000);
-    scene_setCurrentAndNext((int)FUN_00345b20, FUN_003449f0);
+    scene_setCurrentAndNext((int)net_netcnfSyncWaitLoop, net_netcnfRequestNetCount);
 }

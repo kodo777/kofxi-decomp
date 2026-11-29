@@ -4,8 +4,9 @@ extern void FUN_001a48c0(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_343FF0[];
 
-/* FUN_0034f560 0x34F560, 64 bytes */
-void FUN_0034f560(void)
+/* net_searchFoundInit 0x34F560, 64 bytes */
+/* desc: Shows message 0x1E when the searched id is found in the list, then waits for a button. */
+void net_searchFoundInit(void)
 {
     g_9bd9c0 = 0;
     FUN_001a48c0(0x1E);

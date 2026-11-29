@@ -1,13 +1,14 @@
 #include "symbols.h"
 
-/* FUN_00345ae0 0x345AE0, 64 bytes */
+/* net_netcnfDeleteCancelInit 0x345AE0, 64 bytes */
 extern void FUN_001a48c0(int);
 extern char D_343FF0[];
-extern void FUN_00344840(void);
+extern void net_netcnfPromptInit(void);
 
-void FUN_00345ae0(void)
+/* desc: Shows message 0x31 after the delete question is declined and waits before restarting the prompt. */
+void net_netcnfDeleteCancelInit(void)
 {
     FUN_001a48c0(0x31);
     task_setOrCreate(D_343FF0, 1);
-    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
+    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
 }

@@ -10,8 +10,9 @@ extern int g_1ddff04;
 extern int g_1ddff88;
 extern int g_1de21d0;
 
-/* FUN_00346820 0x346820, 128 bytes */
-void FUN_00346820(void)
+/* net_errorCloseThirdConn 0x346820, 128 bytes */
+/* desc: Closes the third server connection and continues the error teardown. */
+void net_errorCloseThirdConn(void)
 {
     if (FUN_0020f2a8(&g_1ddff04) > 0) {
         g_1ddeab8 = (int)&g_1ddff88;

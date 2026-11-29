@@ -28,7 +28,7 @@ void FUN_0034f3d0(void)
             *(int *)(g_3d4088 + off + 0x48) = *(int *)(p + 8);
             *(char *)(g_3d4088 + off + 0x42) = FUN_0034a4e0(g_3d4088 + off);
             if (g_3d40b0 == *(int *)(g_3d4088 + off + 0x48)) {
-                FUN_002099d0(FUN_0034f560);
+                FUN_002099d0(net_searchFoundInit);
                 return;
             }
 #undef p
@@ -36,7 +36,7 @@ void FUN_0034f3d0(void)
         }
     }
     if (g_1de4370 == g_1de4368) {
-        FUN_002099d0(FUN_0034f5e0);
+        FUN_002099d0(net_searchNotFoundInit);
     } else {
         g_1de4370++;
         FUN_002099d0(FUN_0034f360);

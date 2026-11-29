@@ -3,10 +3,11 @@ extern int FUN_001a80e8(void);
 extern void FUN_001a8108(int *);
 extern void FUN_001a48c0(int);
 extern char D_343FF0[];
-extern void FUN_00344840(void);
+extern void net_netcnfPromptInit(void);
 
-/* FUN_00345a40 0x345A40, 160 bytes */
-void FUN_00345a40(void)
+/* net_netcnfDeleteWaitLoop 0x345A40, 160 bytes */
+/* desc: Waits for the config delete request to finish and shows the success or failure message. */
+void net_netcnfDeleteWaitLoop(void)
 {
     int v[196];
 
@@ -15,11 +16,11 @@ void FUN_00345a40(void)
         if (v[0] < 0) {
             FUN_001a48c0(0x33);
             task_setOrCreate(D_343FF0, 1);
-            scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)FUN_00344840);
+            scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
         } else {
             FUN_001a48c0(0x34);
             task_setOrCreate(D_343FF0, 1);
-            scene_setCurrentAndNext((int)FUN_00344610, (SceneFn)FUN_00344840);
+            scene_setCurrentAndNext((int)FUN_00344610, (SceneFn)net_netcnfPromptInit);
         }
     }
 }

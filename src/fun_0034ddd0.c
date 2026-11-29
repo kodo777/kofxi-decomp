@@ -46,5 +46,5 @@ void FUN_0034ddd0(void)
                  g_1de4318[4], g_1de4318[5], g_1de4318[6], g_1de4318[7], g_1de4318[8], g_1de4318[9]);
     g_9e9478 = 0x100000;
     FUN_0020fe58(g_1ddeab8, 0x1160, pkt, 0x54);
-    FUN_00347260((void *)FUN_0034df90);
+    FUN_00347260((void *)net_resultAwaitSecondReply);
 }

@@ -61,7 +61,7 @@ void FUN_0034ecb0(void)
     if (g_1de4378 < 0) {
         g_1de4378 = 0;
         if (g_1dedd90 == 0) {
-            task_setOrCreate(FUN_0034e790, 1);
+            task_setOrCreate(net_roomListDrawTask, 1);
         } else {
             task_setOrCreate(FUN_0034e2b0, 1);
         }

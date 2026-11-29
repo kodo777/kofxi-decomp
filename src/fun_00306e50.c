@@ -14,5 +14,5 @@ void pause_quitToMainMenu(void)
     side_deactivateAll();
     side_resetAll();
     pause_close();
-    FUN_003505c0();
+    net_quitMatchFromPause();
 }

@@ -27,8 +27,9 @@ extern char s_405360[], s_405370[];
 extern int g_1c0a020;
 extern short g_1dfbe96;
 
-/* FUN_00350940 0x350940, 8 bytes */
-void FUN_00350940(void)
+/* net_roomEnterAwaitReply 0x350940, 8 bytes */
+/* desc: After the reply to the 0x1210 packet, waits for one more reply before connecting onward. */
+void net_roomEnterAwaitReply(void)
 {
     FUN_00347260((void *)FUN_00350950);
 }

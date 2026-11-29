@@ -4,7 +4,7 @@
 extern void scene_gotoNext(int a);
 extern void FUN_0019eae0(unsigned short a);
 extern void side_dropOut(unsigned short a);
-extern void FUN_00350530();
+extern void net_rematchAfterBattle();
 extern void FUN_00351c90();
 extern unsigned char FUN_0018a490(void);
 extern void scene_CharaSelect(int p);
@@ -34,7 +34,7 @@ void scene_dispatchAfterBattle(int p)
         case 2:
             if (g_gameMode == 14) {
                 if (FUN_0018a490() != 0) {
-                    FUN_00350530();
+                    net_rematchAfterBattle();
                     return;
                 }
             } else {
@@ -44,7 +44,7 @@ void scene_dispatchAfterBattle(int p)
             break;
         case 4:
             if (g_gameMode == 14) {
-                scene_change(FUN_00350530, p);
+                scene_change(net_rematchAfterBattle, p);
                 return;
             }
             scene_change(FUN_00351c90, p);

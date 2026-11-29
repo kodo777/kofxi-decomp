@@ -27,5 +27,5 @@ void FUN_00350250(void)
     g_9e9488 = 0;
     FUN_0010f948(s_4052e0);
     FUN_0020fe58(g_1ddeab8, 0x1120, sp, 0x54);
-    FUN_00347260(FUN_00350470);
+    FUN_00347260(net_roomCreatedInit);
 }

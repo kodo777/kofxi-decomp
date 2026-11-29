@@ -4,8 +4,9 @@ extern void FUN_001a48c0(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_343FF0[];
 
-/* FUN_0034f5e0 0x34F5E0, 64 bytes */
-void FUN_0034f5e0(void)
+/* net_searchNotFoundInit 0x34F5E0, 64 bytes */
+/* desc: Shows message 0x1F when the last page has no entry with the searched id, then waits for a button. */
+void net_searchNotFoundInit(void)
 {
     g_9bd9c0 = 0;
     FUN_001a48c0(0x1F);
