@@ -256,7 +256,7 @@ elif cmd == 'rename':
     L = [l.split('\t') for l in open('calib/symbols.tsv').read().split('\n') if l.strip()]
     old = None
     for r in L:
-        if int(r[0], 0) == addr: old = r[1]; r[1:] = [new, conf]
+        if int(r[0], 0) == addr: old = r[1]; r[1:3] = [new, conf]   # keeps a global's size column
     if old is None: old = 'FUN_%08x' % addr; L.append([hex(addr), new, conf])
     open('calib/symbols.tsv', 'w').write(''.join('\t'.join(r) + '\n' for r in L))
     import glob

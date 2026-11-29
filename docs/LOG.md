@@ -986,3 +986,17 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   and parked are empty. Design choice: the agent never renames or edits tracked files itself (a tracked edit stops the batch, exit 4),
   so one bad bundle cannot leave the tree half-renamed. test-batch: scenarios naming + namingedit, ALL PASS 155 (the namingedit stub
   edits one .c unit: a header edit forces a full rebuild in the exit verify and ran over the 600 s per-call limit).
+
+## 2026-11-30 Naming tier n001-n005 reviewed; descriptions, convention, normalisation
+- Review of the first night (n001-n005, 161 renames): quality good, `guess` names kept.
+- Persisted: confidence was already in calib/symbols.tsv (all 161 checked); the reasons are now `/* desc: ... */` comments above each
+  definition (naming.py apply writes them; backfilled for n001-n005 with `naming.py backfill`). make verify MATCH with the comments.
+- Rule: no `Alt` names; identical bodies with no difference in use -> NAME_2 + "identical body to NAME". 0x12ED00
+  gfx_tryLoadCharaPalettesAlt -> gfx_tryLoadCharaPalettes_2 (identical body; only its caller differs: one-shot member load
+  FUN_00321410 vs the staged load FUN_003212a0).
+- Convention (scripts/naming.py CONVENTION, docs/TOOLS.md): scene_change(fn, task) only sets task->fn, so Loop/Exit handlers are task
+  states; Task = task_create's function; scene-owned code uses scene_<Scene> stems, menu_ only for cross-scene helpers. Normalised 34 of
+  the 161: e.g. menu_charaSelectDirectorTask -> scene_CharaSelectDirectorLoop (installed by scene_change, not task_create),
+  scene_titleReturnRelease -> scene_ReturnToTitleExit (a state, not a direct call), scene_rankingLoadTask -> scene_AttractRankingLoadTask,
+  result_task* -> result_load*, fx_createToolBack -> fx_createToolBackTask. make verify MATCH, 258/258 saved attempts compile.
+- fn.py rename kept only 3 columns of calib/symbols.tsv: it now keeps a global's size column.

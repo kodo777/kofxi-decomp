@@ -28,7 +28,7 @@
 #   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
-#   naming     naming tier: one valid + one bad proposal -> applied, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
+#   naming     naming tier: one valid + one bad-style + one Alt proposal -> one applied with its desc comment, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
@@ -158,7 +158,8 @@ case "$act" in
             git add docs/MATCHING-TIPS.md docs/LOG.md docs/STRAYDOC.md config/gap_pad.tsv; git commit -qm "wip: test doc commit" >/dev/null 2>&1;;
   scratch)  echo note > build/scratch/note.txt;;
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
-            a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); printf '%s\ttest_namedByStub\tguess\tstub\n0x1\tbad name\tguess\tx\n' "$a" > "$out";;
+            a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
+            printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
   namingedit) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); u=$(grep -m1 -o 'src/[A-Za-z0-9_]*\.c' "$ctx")   # one unit: a header edit rebuilds everything
             printf '\n/* edited by the naming agent */\n' >> "${u:-src/symbols.h}";;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
@@ -509,7 +510,9 @@ run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
 }
 run_naming naming 1 "naming" 0
-git log -1 --format=%s | grep -q "^naming: bundle $NB (.*): 1 renamed, 1 rejected" && ok "naming commit: 1 renamed, 1 rejected" || bad "naming commit: $(git log -1 --format=%s)"
+git log -1 --format=%s | grep -q "^naming: bundle $NB (.*): 1 renamed, 2 rejected" && ok "naming commit: 1 renamed, 2 rejected (bad style, Alt)" || bad "naming commit: $(git log -1 --format=%s)"
+grep -q 'test_namedAlt: Alt name' build/naming/$NB.result.txt && ok "Alt name rejected" || bad "Alt name not rejected: $(grep namedAlt build/naming/$NB.result.txt)"
+grep -B1 -h '^[a-z].*\btest_namedByStub *(' src/*.c | grep -q '^/\* desc: stub description \*/' && ok "desc comment above the renamed function" || bad "no desc comment above test_namedByStub"
 grep -q '^test_namedByStub = ' config/symbol_addrs.txt && ok "rename applied (symbol_addrs)" || bad "test_namedByStub not in config/symbol_addrs.txt"
 awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundles.tsv | grep -q . && ok "bundle $NB done, 1 rename" || bad "bundle $NB status: $(awk -F'\t' -v b="$NB" '$1 == b' config/naming_bundles.tsv | cut -f1-4)"
 [ "$(python3 -I scripts/naming.py peek)" != "$NB" ] && ok "next peek moves on" || bad "peek still $NB"

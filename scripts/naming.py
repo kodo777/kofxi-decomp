@@ -9,6 +9,7 @@ and the checked application of its proposals.
                                                       with fn.py, make split + make verify; commit, or restore every touched file to HEAD
                                                       on failure. Only batch.sh runs it (KOFXI_NAMING_APPLY=1); needs a clean tree.
   python3 -I scripts/naming.py status                  bundles per status
+  python3 -I scripts/naming.py backfill                desc comments (`/* desc: reason */` above the function) from build/naming/*.result.txt
 
 Bundles: matched queue rows still named FUN_xxxxxxxx, labelled with a subsystem (the most common prefix of the named functions within
 two calls, else of the nearest named function by address), ordered scene, hud/gfx, cam first (docs/PASS-PLAN.md), then by address."""
@@ -20,7 +21,25 @@ game = lambda a: any(lo <= a < hi for lo, hi in GAME)
 BUN = 'config/naming_bundles.tsv'
 PRIO = ['scene', 'hud', 'gfx', 'cam']
 UTIL = {'math', 'rand', 'array', 'pool', 'list', 'max', 'min', 'float', 'sce', 'task', 'slots', 'mem', 'str', 'debug', 'crash'}   # helpers called from everywhere: no subsystem
-NAME_RE = re.compile(r'^[a-z][a-z0-9]*_[A-Za-z][A-Za-z0-9]*$')
+NAME_RE = re.compile(r'^[a-z][a-z0-9]*_[A-Za-z][A-Za-z0-9]*(_[2-9])?$')   # NAME_2..9 only for an identical body (reason says so)
+ALT_RE = re.compile(r'Alt(?![a-z])')   # no 'Alt' names: name by usage, or NAME_2 with 'identical body to X'
+CONVENTION = '''Naming convention (docs/TOOLS.md "Naming tier"):
+- Prefix = subsystem, from the existing ones: scene hud gfx cam actor side task fx snd file pad stage bullet obj result aft slots menu
+  practice ... A new prefix only if none fits.
+- scene_ vs menu_: a scene-table entry is scene_<Scene> (capitalised, e.g. scene_CharaSelect). Everything a scene owns uses
+  scene_<Scene> as its stem: its task states, the tasks it or its director creates, its Init and Release (scene_CharaSelectLoop,
+  scene_CharaSelectDirectorLoop, scene_CharaSelectPortraitTask, scene_CharaSelectRelease). A scene family that shares code uses the
+  main scene's stem (scene_AttractLeaderSel + scene_LeaderSelect -> LeaderSelect). menu_ only for helpers used by more than one
+  scene family (menu_resetSelectTimers, menu_isCharaUnavailable).
+- Suffixes (scene_change(fn, task) only sets task->fn, so every handler is a state of some task):
+  <stem>Task  the function passed to task_create (the first state of a task);
+  <stem>Loop  a later state, installed with scene_change, that runs every frame until it switches;
+  <stem>Exit  the last state: tears down and moves on (scene_gotoNext, task end);
+  other later states: <stem><Phase> (scene_OrderSelectWaitExit);
+  <stem>Init  one-off setup called directly; <stem>Release  frees what the scene/task loaded, called directly (never a state).
+  A creator is <prefix>_create<Thing>Task (result_createTask, fx_createEffectTask). Task/Loop/Exit are never used for plain helpers.
+- No 'Alt', 'New', 'Other': name by what differs in use. If two bodies are identical and nothing in their use differs, name the
+  second NAME_2 and start its reason with "identical body to NAME".'''
 RESERVED = set('auto break case char const continue default do double else enum extern float for goto if int long register return short '
                'signed sizeof static struct switch typedef union unsigned void volatile while main'.split())
 
@@ -134,7 +153,8 @@ def context(bid):
            '- confidence: `confirmed` only with direct evidence (a string naming it, a debug/task name passed to it, an unmistakable role);',
            '  `likely` from clear behaviour; `guess` otherwise. Skip a function rather than invent: no line is better than a wrong name.',
            '- Names must be new (not used by another function) and unique in your file. Do not edit any other file, do not run fn.py rename:',
-           '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.', '']
+           '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.',
+           '- reason: one sentence saying what the function does; it is kept as a comment above the function.', ''] + CONVENTION.split('\n') + ['']
     for a in (int(x, 16) for x in b['addrs'].split(',')):
         u = unit_of(a); src = open('src/%s.c' % u).read() if u and os.path.exists('src/%s.c' % u) else ''
         body = ''
@@ -163,6 +183,34 @@ def context(bid):
     p = 'build/naming/%s.md' % bid
     open(p, 'w').write('\n'.join(out) + '\n'); print(p)
 
+def describe(name, desc):
+    """Write `/* desc: ... */` directly above the definition of NAME in src/ (below its `/* NAME 0xADDR, N bytes */` header); replaces an older desc."""
+    desc = ' '.join(desc.replace('*/', '* /').split())
+    if not desc: return False
+    import textwrap
+    w = textwrap.wrap('desc: ' + desc, 128)
+    com = '/* ' + '\n * '.join(w) + ' */\n'
+    for p in glob.glob('src/*.c'):
+        t = open(p).read()
+        m = re.search(r'^(?=[^\n;]*\b%s\s*\([^;{]*\)\s*\{)' % re.escape(name), t, re.M)   # the definition line: the comment goes right above it
+        if not m: continue
+        head = t[:m.start()]
+        old = re.search(r'/\* desc: (?:[^*]|\*(?!/))*\*/\n$', head)
+        if old: head = head[:old.start()]
+        open(p, 'w').write(head + com + t[m.start():]); return True
+    return False
+
+def backfill():
+    """desc comments for bundles applied before apply wrote them, from build/naming/*.result.txt (by address: later renames are followed)."""
+    N = symnames(); n = miss = 0
+    for f in sorted(glob.glob('build/naming/*.result.txt')):
+        for l in open(f):
+            m = re.match(r'renamed (0x[0-9a-f]+) \S+ \((\w+)\): (.*)', l)
+            if not m: continue
+            if describe(N.get(int(m.group(1), 16), ''), m.group(3)): n += 1
+            else: miss += 1; print('no definition found for', m.group(1))
+    print('%d desc comments written, %d not found' % (n, miss))
+
 def sh(args, **k): return subprocess.run(args, capture_output=True, text=True, **k)
 def apply(bid, path):
     if os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('apply is run by batch.sh only (KOFXI_NAMING_APPLY=1)')
@@ -181,7 +229,9 @@ def apply(bid, path):
         name, conf = f[1].strip(), f[2].strip()
         why = ('not in the bundle' if a not in addrs else 'already named' if not unnamed(N.get(a, 'FUN_%08x' % a)) else
                'bad confidence' if conf not in ('confirmed', 'likely', 'guess') else 'bad name style' if not NAME_RE.match(name) or len(name) > 40 else
-               'reserved' if name.lower() in RESERVED else 'name in use' if name in used or name in seen else '')
+               'reserved' if name.lower() in RESERVED else 'name in use' if name in used or name in seen else
+               'Alt name: name by usage, or NAME_2 with "identical body to NAME"' if ALT_RE.search(name) else
+               '_N suffix without "identical body to" in the reason' if re.search(r'_[2-9]$', name) and 'identical body to' not in (f[3] if len(f) > 3 else '') else '')
         if why: bad.append('0x%x %s: %s' % (a, name, why)); continue
         seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else ''))
     env = dict(os.environ, BATCH_RUNNING='1')
@@ -193,6 +243,7 @@ def apply(bid, path):
         r = sh([sys.executable, '-I', 'scripts/fn.py', 'rename', hex(a), name, conf, '--no-split'], env=env)
         if r.returncode: bad.append('0x%x %s: rename failed: %s' % (a, name, (r.stdout + r.stderr).strip()[-80:])); continue
         done.append((a, name, conf, why))
+    for a, name, conf, why in done: describe(name, why)
     status, msg = 'empty', ''
     if done:
         r = sh(['make', '-s', 'split'], env=env)
@@ -224,5 +275,6 @@ if __name__ == '__main__':
     elif a[0] == 'peek': print(next((b['id'] for b in bundles_read() if b['status'] == 'todo'), 'none'))
     elif a[0] == 'context' and len(a) == 2: context(a[1])
     elif a[0] == 'apply' and len(a) == 3: sys.exit(apply(a[1], a[2]))
+    elif a[0] == 'backfill': backfill()
     elif a[0] == 'status': print(dict(collections.Counter(b['status'] for b in bundles_read())))
     else: print(__doc__); sys.exit(2)

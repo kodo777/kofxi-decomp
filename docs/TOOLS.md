@@ -252,3 +252,14 @@ unnamed, prefix_camelCase, not reserved, name unused), renamed with `fn.py renam
 commit `naming: bundle ID (subsystem): n renamed, m rejected`, else every touched file is restored and the bundle is marked failed. Result
 per bundle: build/naming/ID.result.txt. `naming.py status` counts bundles; rebuild with `naming.py build` keeps the status of unchanged
 bundles. Tested by test-batch scenarios `naming` and `namingedit`.
+Persisted per name (2026-11-30): the confidence in calib/symbols.tsv (column 3, written by fn.py rename) and the agent's reason as
+`/* desc: ... */` directly above the definition in src/ (naming.py apply; `naming.py backfill` rewrites them from build/naming/*.result.txt).
+Later renames update names inside desc comments (fn.py rename rewrites every word match). Rules checked by apply: no `Alt` names (name by
+usage); `NAME_2`..`_9` only with a reason starting "identical body to NAME". The naming convention is the CONVENTION text in
+scripts/naming.py (it goes into every bundle's context):
+- prefix = subsystem; scene_<Scene> = scene-table entry; everything a scene owns (task states, tasks it or its director creates, Init,
+  Release) uses the capitalised scene stem (scene_CharaSelectLoop, scene_CharaSelectPortraitTask); a scene family shares the main scene's
+  stem (AttractLeaderSel -> LeaderSelect); menu_ only for helpers used by more than one scene family.
+- scene_change(fn, task) only sets task->fn, so handlers are task states: <stem>Task = the function given to task_create; <stem>Loop =
+  a later per-frame state; <stem>Exit = the last state; other states <stem><Phase>; <stem>Init / <stem>Release = direct calls, never
+  states; creators <prefix>_create<Thing>Task (result_createTask).
