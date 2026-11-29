@@ -11,8 +11,9 @@ typedef struct {
 extern Slot44 g_1cb0d00[];
 extern int g_1cb0c68;
 
-/* FUN_00302020 0x302020, 128 bytes */
-void FUN_00302020(void)
+/* gfx_clearUiQuadQueue 0x302020, 128 bytes */
+/* desc: Zeroes all 185 queued quad entries and the entry count. */
+void gfx_clearUiQuadQueue(void)
 {
     unsigned i;
     Slot44 *p = g_1cb0d00;

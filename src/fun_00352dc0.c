@@ -6,7 +6,7 @@ extern unsigned short g_3d973c[];
 extern unsigned short g_3d976c[];
 extern void FUN_00302c50(unsigned short *, int, int, int);
 extern void FUN_00302b40(unsigned short *, int, int, int, int, int, int);
-extern void FUN_00302ae0(unsigned short *, int, int);
+extern void gfx_drawUiPart(unsigned short *, int, int);
 
 /* scene_ChallengeSelectCursorTask 0x352DC0, 288 bytes */
 /* desc: task that draws the challenge grid cursor, or the extra entry past number 40 */
@@ -27,6 +27,6 @@ void scene_ChallengeSelectCursorTask(void)
         z = y * 64 + 112;
         if (y == 1 || y == 3)
             x += 16;
-        FUN_00302ae0(g_3d976c, x, z);
+        gfx_drawUiPart(g_3d976c, x, z);
     }
 }

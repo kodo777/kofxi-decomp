@@ -5,7 +5,7 @@ typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
 typedef struct { int pad[4]; MEnt *e; } Arg;
 
 extern void menu_updateItemExit(Arg *);
-extern void FUN_00302ae0(char *, int, int);
+extern void gfx_drawUiPart(char *, int, int);
 extern void FUN_00302cb0(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d1b10[];
@@ -29,29 +29,29 @@ void FUN_003361d0(Arg *arg)
     y = e->y;
     switch (e->t) {
     case 0:
-        FUN_00302ae0(b + 0x270, x, y);
+        gfx_drawUiPart(b + 0x270, x, y);
         break;
     case 1:
-        FUN_00302ae0(b + 0x288, x - 64, y);
+        gfx_drawUiPart(b + 0x288, x - 64, y);
         break;
     case 2:
-        FUN_00302ae0(b + 0x27c, x - 64, y);
+        gfx_drawUiPart(b + 0x27c, x - 64, y);
         break;
     case 3:
-        FUN_00302ae0(b + 0x294, x - 160, y);
-        FUN_00302ae0(b + 0x288, x - 64, y);
-        FUN_00302ae0(b + 0x60, x, y);
-        FUN_00302ae0(b + g_3d1e80[g_9cb288] * 12, x + 32, y);
+        gfx_drawUiPart(b + 0x294, x - 160, y);
+        gfx_drawUiPart(b + 0x288, x - 64, y);
+        gfx_drawUiPart(b + 0x60, x, y);
+        gfx_drawUiPart(b + g_3d1e80[g_9cb288] * 12, x + 32, y);
         break;
     case 5:
-        FUN_00302ae0(b + 0x6c, x, y);
+        gfx_drawUiPart(b + 0x6c, x, y);
         FUN_00302cb0(g_3d1ce4, x, y, -22488, 160);
         c = (volatile Col *)&g_3d1cf0;
         FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
         FUN_00302cb0(g_3d1cfc, x + 96, y, -22488, 160);
         break;
     case 4:
-        FUN_00302ae0(b + 0x78, x, y);
+        gfx_drawUiPart(b + 0x78, x, y);
         break;
     }
 }

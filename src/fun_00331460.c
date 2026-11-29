@@ -18,7 +18,7 @@ void scene_MainMenuStartMode(signed char p)
     case 2:
     case 4:
     case 6:
-        FUN_00301890();
+        gfx_initUiQuadBuffers();
         FUN_00154800();
         FUN_00155780(p);
         g_9bdae0 |= 2;
@@ -32,7 +32,7 @@ void scene_MainMenuStartMode(signed char p)
     case 3:
     case 5:
     case 8:
-        FUN_00301890();
+        gfx_initUiQuadBuffers();
         FUN_00155780(0);
         FUN_00155780(1);
         g_9bdae0 |= 2;
@@ -88,7 +88,7 @@ void scene_MainMenuStartMode(signed char p)
         scene_setCurrent((int)FUN_0033e400);
         break;
     case 12:
-        FUN_00301890();
+        gfx_initUiQuadBuffers();
         g_9bdae0 |= 2;
         FUN_00153870();
         FUN_002fd260();

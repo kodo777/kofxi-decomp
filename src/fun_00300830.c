@@ -7,7 +7,8 @@ extern unsigned char g_415cf0;
 extern void menu_showChoiceDefaultFirst(int id, void (*fn)(void), int arg);
 extern void FUN_002fdfa0(void (*fn)(void));
 
-void FUN_00300830(void)
+/* desc: Asks whether to switch to progressive scan output. */
+void gfx_progressiveAskStart(void)
 {
     menu_showChoiceDefaultFirst(1000, FUN_00300850, 0);
 }
@@ -23,5 +24,5 @@ void FUN_00300860(void)
         return;
     }
     FUN_001a1380();
-    menu_showChoiceTimeout(1001, 0, (void (*)(void))(int)FUN_003008a0);
+    menu_showChoiceTimeout(1001, 0, (void (*)(void))(int)gfx_progressiveRevert);
 }

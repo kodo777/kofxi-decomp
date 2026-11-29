@@ -4,7 +4,7 @@ extern int g_3d2830[];
 extern int g_3d2834[];
 extern unsigned short g_3d2640[];
 extern unsigned short g_3d264c[];
-extern void FUN_00302ae0(unsigned short *, int, int);
+extern void gfx_drawUiPart(unsigned short *, int, int);
 
 /* desc: Draws the practice settings confirmation graphic or YES/NO text according to the current choice. */
 void pause_drawPracticeConfirm(int a, int b, int c) {
@@ -29,9 +29,9 @@ void pause_drawPracticeConfirm(int a, int b, int c) {
     default:
     tail:
         if (G_SEL != 0) {
-            FUN_00302ae0(g_3d2640, b, c);
+            gfx_drawUiPart(g_3d2640, b, c);
         } else {
-            FUN_00302ae0(g_3d264c, b, c);
+            gfx_drawUiPart(g_3d264c, b, c);
         }
     }
 }

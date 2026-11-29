@@ -3,8 +3,9 @@ extern void FUN_0011ee38(int a, int b, int *c, int *d, int *e);
 extern char s_4030e0[];
 extern void FUN_002ffed0(void);
 
-/* FUN_002ffd60 0x2FFD60, 368 bytes */
-void FUN_002ffd60(void)
+/* save_autoShowSaving 0x2FFD60, 368 bytes */
+/* desc: Shows the saving notice and continues to the autosave write state. */
+void save_autoShowSaving(void)
 {
     menu_showMessageBrief(7, FUN_002ffd70);
 }

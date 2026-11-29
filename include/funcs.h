@@ -1239,37 +1239,37 @@ void FUN_002ff250(void);                                                        
 void save_readCheckData(void);                                                                   /* 0x2FF3D0 */
 void save_readFiles(void);                                                                   /* 0x2FF640 */
 void FUN_002ff960(void);                                                                   /* 0x2FF960 */
-void FUN_002ffa40(void);                                                                   /* 0x2FFA40 */
-void FUN_002ffab0(void);                                                                   /* 0x2FFAB0 */
-void FUN_002ffd60(void);                                                                   /* 0x2FFD60 */
+void save_autoFormatCard(void);                                                                   /* 0x2FFA40 */
+void save_autoCheckExistingData(void);                                                                   /* 0x2FFAB0 */
+void save_autoShowSaving(void);                                                                   /* 0x2FFD60 */
 void FUN_002ffd70(void);                                                                   /* 0x2FFD70 */
-void FUN_002fff50(void);                                                                   /* 0x2FFF50 */
-void FUN_003000f0(void);                                                                   /* 0x3000F0 */
-void FUN_00300270(void);                                                                   /* 0x300270 */
-void FUN_003003a0(void);                                                                   /* 0x3003A0 */
-void FUN_00300450(void);                                                                   /* 0x300450 */
-void FUN_003005f0(void);                                                                   /* 0x3005F0 */
-void FUN_00300780(void);                                                                   /* 0x300780 */
-void FUN_003007f0(void);                                                                   /* 0x3007F0 */
-void FUN_00300830(void);                                                                   /* 0x300830 */
+void save_startBootLoadFlow(void);                                                                   /* 0x2FFF50 */
+void save_bootCheckData(void);                                                                   /* 0x3000F0 */
+void save_bootRecheckCard(void);                                                                   /* 0x300270 */
+void save_bootReadFiles(void);                                                                   /* 0x3003A0 */
+void save_startArgBootLoadFlow(void);                                                                   /* 0x300450 */
+void save_argBootCheckData(void);                                                                   /* 0x3005F0 */
+void menu_drawQueuedMessageImages(void);                                                                   /* 0x300780 */
+void gfx_startProgressiveFlow(void);                                                                   /* 0x3007F0 */
+void gfx_progressiveAskStart(void);                                                                   /* 0x300830 */
 void FUN_00300850(void);                                                                   /* 0x300850 */
 void FUN_00300860(void);                                                                   /* 0x300860 */
-void FUN_003008a0(void);                                                                   /* 0x3008A0 */
-void FUN_003008e0(int, void (*)(void));                                                    /* 0x3008E0 */
-void FUN_00300960(unsigned short, void (*)(void));                                         /* 0x300960 */
-int FUN_00300a60(void);                                                                    /* 0x300A60 */
-void FUN_00300d40(void);                                                                   /* 0x300D40 */
-void FUN_00300de0(void);                                                                   /* 0x300DE0 */
+void gfx_progressiveRevert(void);                                                                   /* 0x3008A0 */
+void net_kddiShowMessageConfirm(int, void (*)(void));                                                    /* 0x3008E0 */
+void net_kddiShowMessageBrief(unsigned short, void (*)(void));                                         /* 0x300960 */
+int net_kddiReadFile(void);                                                                    /* 0x300A60 */
+void net_kddiCheckFile(void);                                                                   /* 0x300D40 */
+void net_kddiLoadFile(void);                                                                   /* 0x300DE0 */
 void FUN_00300e50(void);                                                                   /* 0x300E50 */
 void FUN_00300f30(void);                                                                   /* 0x300F30 */
-void FUN_00300f90(void);                                                                   /* 0x300F90 */
-char *FUN_00301110(unsigned short);                                                        /* 0x301110 */
-void FUN_00301130(int, int, int);                                                          /* 0x301130 */
-void FUN_003012f0(void);                                                                   /* 0x3012F0 */
-int FUN_003015b0(unsigned char *, unsigned char *, int);                                   /* 0x3015B0 */
-void FUN_00301890(void);                                                                   /* 0x301890 */
-void FUN_003021d0(void);                                                                   /* 0x3021D0 */
-void FUN_00302330(int);                                                                    /* 0x302330 */
+void net_checkMemoryCard(void);                                                                   /* 0x300F90 */
+char *menu_getMessageImageEntry(unsigned short);                                                        /* 0x301110 */
+void menu_queueMessageTile(int, int, int);                                                          /* 0x301130 */
+void menu_flushMessageTiles(void);                                                                   /* 0x3012F0 */
+int save_bytesDiffer(unsigned char *, unsigned char *, int);                                   /* 0x3015B0 */
+void gfx_initUiQuadBuffers(void);                                                                   /* 0x301890 */
+void gfx_uploadUiSharedTexture(void);                                                                   /* 0x3021D0 */
+void gfx_uploadUiSlotTexture(int);                                                                    /* 0x302330 */
 void FUN_00302bf0(unsigned short *, int, int, int, int);                                   /* 0x302BF0 */
 void FUN_00302d10(void);                                                                   /* 0x302D10 */
 void FUN_00302d60(void);                                                                   /* 0x302D60 */

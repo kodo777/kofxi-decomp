@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: x+136 written as an expression in the inner FUN_00335bf0/FUN_00302ae0(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) */
+/* NON-MATCHING best attempt: best 96.0%: x+136 written as an expression in the inner FUN_00335bf0/gfx_drawUiPart(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00335b20 FUN_00335b20_shared_h
 #define FUN_00335bf0 FUN_00335bf0_shared_h
@@ -15,7 +15,7 @@ typedef struct { unsigned short a, b, c; char r[6]; int w; } E16;
 typedef struct { unsigned short a, b, c; char r[4]; unsigned short w; } E12;
 
 extern void menu_updateItemExit(Arg *);
-extern void FUN_00302ae0(char *, int, int);
+extern void gfx_drawUiPart(char *, int, int);
 extern void FUN_00302c50(char *, int, int, int);
 extern void FUN_00302e00(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -46,27 +46,27 @@ void FUN_003356c0(Arg *arg)
     case 0:
         m = g_1dde820;
         if (m == 9) {
-            FUN_00302ae0(base, x, y);
-            FUN_00302ae0(base + 24, x + 136, y);
+            gfx_drawUiPart(base, x, y);
+            gfx_drawUiPart(base + 24, x + 136, y);
         } else {
             k = m - 8;
-            FUN_00302ae0(base + g_3d2630[k] * 12, x, y);
+            gfx_drawUiPart(base + g_3d2630[k] * 12, x, y);
         }
         break;
     case 1: case 2: case 3: case 4: case 5: case 6:
     case 7: case 8: case 9: case 10:
         i = e->t - 1;
         if (i < 5) {
-            FUN_00302ae0(base + 168, x, y);
+            gfx_drawUiPart(base + 168, x, y);
             FUN_00302e00(base + 168, x + 32, y, 224, 64);
-            FUN_00302ae0(base + 180, x + 256, y);
+            gfx_drawUiPart(base + 180, x + 256, y);
         } else {
-            FUN_00302ae0(base + 156, x, y);
+            gfx_drawUiPart(base + 156, x, y);
             FUN_00302e00(base + 168, x + 32, y, 224, 64);
-            FUN_00302ae0(base + 168, x + 256, y);
+            gfx_drawUiPart(base + 168, x + 256, y);
         }
         s2 = x + 136;
-        FUN_00302ae0(base + (i + 65) * 12, s2, y + 16);
+        gfx_drawUiPart(base + (i + 65) * 12, s2, y + 16);
         switch (g_1dde820) {
         case 8: {
             E16 *p = &((E16 *)g_92ee90)[i];
@@ -92,7 +92,7 @@ void FUN_003356c0(Arg *arg)
             scene_RecordsDrawCharaIcon(x + 40, y, p->b);
             scene_RecordsDrawCharaIcon(x + 80, y, p->c);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00302ae0(base + 900, x + 136, y + 34);
+            gfx_drawUiPart(base + 900, x + 136, y + 34);
             FUN_00335bf0(x + 136, y + 32, p->w);
             break;
         }
@@ -107,14 +107,14 @@ void FUN_003356c0(Arg *arg)
             E12 *p = &((E12 *)g_92ec50)[i];
             scene_RecordsDrawCharaIcon(x + 80, y, p->a);
             FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00302ae0(base + 900, x + 136, y + 34);
+            gfx_drawUiPart(base + 900, x + 136, y + 34);
             FUN_00335bf0(x + 136, y + 32, p->w);
             break;
         }
         }
         break;
     case 11:
-        FUN_00302ae0(base + 192, x, y);
+        gfx_drawUiPart(base + 192, x, y);
         FUN_00302c50(g_3d22e4, x, y, -22487);
         c = (volatile Col *)&g_3d22f0;
         FUN_00302ea0(x + 32, y - 16, -22487, 64, 32, c->a, c->b, c->c, c->d, 255, 0, 3);

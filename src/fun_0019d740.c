@@ -4,7 +4,7 @@ extern unsigned char FUN_0018a490(void);
 extern unsigned short FUN_00174c40(void);
 extern void FUN_0019eae0(unsigned char a);
 extern void side_dropOut(unsigned char a);
-extern void FUN_002ff690(void);
+extern void save_startAutoSaveFlow(void);
 extern void FUN_00350740(int p);
 extern void scene_GalleryReturnFromDemo(int p);
 extern void scene_TitleMenu(int p);
@@ -70,7 +70,7 @@ void scene_dispatchNext(int p)
                 scene_change(scene_NewChallenger, p);
                 return;
             }
-            scene_setCurrentAndNext((int)FUN_002ff690, scene_TitleMenu);
+            scene_setCurrentAndNext((int)save_startAutoSaveFlow, scene_TitleMenu);
             return;
         case 1:
             scene_change(scene_Id200, p);

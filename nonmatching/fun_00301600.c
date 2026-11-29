@@ -41,6 +41,6 @@ void FUN_00301600(unsigned char n)
     FUN_001014c8(g_1cc1d00, 0x3E80, 1, 0, 0, 0, 0x10, 0x10);
     g_1cb0cd0 = g_1cb0c88;
     g_1cb0c98 = g_1cb0c88 + 0x400;
-    FUN_00301ac0(g_1cb0c88);
-    FUN_00302020();
+    gfx_resetUiPacketPtr(g_1cb0c88);
+    gfx_clearUiQuadQueue();
 }

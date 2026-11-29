@@ -4,7 +4,7 @@
 extern void FUN_00343630(void (*)(void));
 extern void file_invalidateLoadCache(int, int);
 extern void FUN_00301ae0(int, int);
-extern void FUN_00301890(void);
+extern void gfx_initUiQuadBuffers(void);
 extern void net_startMatchModeSetup(int);
 void FUN_00350400(void);
 
@@ -26,6 +26,6 @@ void FUN_00350400(void)
     g_9bdae0 = t | 2;
     file_invalidateLoadCache(14, t);
     FUN_00301ae0(0, 9);
-    FUN_00301890();
+    gfx_initUiQuadBuffers();
     net_startMatchModeSetup(0);
 }

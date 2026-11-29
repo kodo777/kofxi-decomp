@@ -29,7 +29,7 @@ extern int g_3d3eb8[];
 extern unsigned int g_3d3ef8[];
 extern unsigned char g_3d3f08[];
 extern void FUN_00155ca0(void *);
-extern void FUN_00302ae0(void *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
 extern void FUN_00302e00(void *, int, int, int, int);
@@ -116,7 +116,7 @@ void FUN_0033f940(void **self)
         switch (p->type) {
         case 0:
             idx = g_1dde820 - 15;
-            FUN_00302ae0(b + g_3d3e90[idx] * 12, x, y);
+            gfx_drawUiPart(b + g_3d3e90[idx] * 12, x, y);
             FUN_003404d0(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
             break;
         case 1:
@@ -155,30 +155,30 @@ void FUN_0033f940(void **self)
         case 4: case 5: case 6:
             break;
         case 7:
-            FUN_00302ae0(b +156, x, y);
-            FUN_00302ae0(b +168, x + 64, y);
-            FUN_00302ae0(b +180, x + 128, y);
-            FUN_00302ae0(b +192, x + 192, y);
-            FUN_00302ae0(b +204, x + 256, y);
+            gfx_drawUiPart(b +156, x, y);
+            gfx_drawUiPart(b +168, x + 64, y);
+            gfx_drawUiPart(b +180, x + 128, y);
+            gfx_drawUiPart(b +192, x + 192, y);
+            gfx_drawUiPart(b +204, x + 256, y);
             break;
         case 8:
             if (g_1ddea7c) {
-                FUN_00302ae0(b +84, x, y);
+                gfx_drawUiPart(b +84, x, y);
                 FUN_00302b40(b +96, x + 32, y, -22477, 64, 32, 255);
-                FUN_00302ae0(b +108, x + 96, y);
+                gfx_drawUiPart(b +108, x + 96, y);
             } else {
                 FUN_00302ba0(b +48, x, y, 160);
                 FUN_00302b40(b +60, x + 32, y, -22477, 64, 32, 160);
                 FUN_00302ba0(b +72, x + 96, y, 160);
             }
-            FUN_00302ae0(b +36, x, y);
+            gfx_drawUiPart(b +36, x, y);
             break;
         }
     } else {
         switch (p->type) {
         case 0:
             idx = g_1dde820 - 15;
-            FUN_00302ae0(b + g_3d3e90[idx] * 12, x, y);
+            gfx_drawUiPart(b + g_3d3e90[idx] * 12, x, y);
             FUN_003404d0(*(unsigned char *)&g_1ddea64, g_3d3f08[g_1ddea78], x + 168, y);
             break;
         case 1: case 2: case 3: case 4: case 5: case 6:
@@ -211,23 +211,23 @@ void FUN_0033f940(void **self)
             }
             break;
         case 7:
-            FUN_00302ae0(b +156, x, y);
-            FUN_00302ae0(b +168, x + 64, y);
-            FUN_00302ae0(b +180, x + 128, y);
-            FUN_00302ae0(b +192, x + 192, y);
-            FUN_00302ae0(b +204, x + 256, y);
+            gfx_drawUiPart(b +156, x, y);
+            gfx_drawUiPart(b +168, x + 64, y);
+            gfx_drawUiPart(b +180, x + 128, y);
+            gfx_drawUiPart(b +192, x + 192, y);
+            gfx_drawUiPart(b +204, x + 256, y);
             break;
         case 8:
             if (g_1ddea7c) {
-                FUN_00302ae0(b +84, x, y);
+                gfx_drawUiPart(b +84, x, y);
                 FUN_00302b40(b +96, x + 32, y, -22477, 64, 32, 255);
-                FUN_00302ae0(b +108, x + 96, y);
+                gfx_drawUiPart(b +108, x + 96, y);
             } else {
                 FUN_00302ba0(b +48, x, y, 160);
                 FUN_00302b40(b +60, x + 32, y, -22477, 64, 32, 160);
                 FUN_00302ba0(b +72, x + 96, y, 160);
             }
-            FUN_00302ae0(b +36, x, y);
+            gfx_drawUiPart(b +36, x, y);
             break;
         }
     }

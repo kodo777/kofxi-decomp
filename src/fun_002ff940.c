@@ -6,8 +6,9 @@ extern char g_9cb288;
 extern char g_1cb0c28;
 extern void FUN_002099d0(void (*f)(void));
 
-/* FUN_002ff940 0x2FF940, 256 bytes */
-void FUN_002ff940(void)
+/* save_autoDisableExit 0x2FF940, 256 bytes */
+/* desc: Turns the autosave flag off and leaves the autosave flow. */
+void save_autoDisableExit(void)
 {
     g_9cb288 = 0;
     FUN_002099d0(FUN_002fda10);
@@ -24,11 +25,11 @@ void FUN_002ff960(void)
         menu_showMessageConfirm(33, FUN_002ffed0);
     } else if (b == -1) {
         g_1cb0c28 = 1;
-        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
+        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)save_autoCheckExistingData, (void (*)(void))(int)save_autoDisableExit);
     } else if (b == -2) {
         g_1cb0c28 = 1;
-        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)FUN_002ffab0, (void (*)(void))(int)FUN_002ff940);
+        menu_showChoiceDefaultSecond(12, (void (*)(void))(int)save_autoCheckExistingData, (void (*)(void))(int)save_autoDisableExit);
     } else {
-        menu_showMessageBrief(3, FUN_002ffa40);
+        menu_showMessageBrief(3, save_autoFormatCard);
     }
 }

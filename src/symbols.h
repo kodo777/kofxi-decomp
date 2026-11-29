@@ -117,9 +117,9 @@ void side_resetRecord(int slot);         /* 0x19FFC0 */
 extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */
 extern int g_1cb0ce0[], g_1cb0cb0[];   /* 0x1CB0CE0, 0x1CB0CB0 */
 void FUN_001014c8(void *p, short a, int b, int c, int d, int e, int f, int g);
-void FUN_00301ac0();
+void gfx_resetUiPacketPtr();
 int  obj_createScriptTask(unsigned short a, unsigned short b, unsigned short c, short d, short e, int f);
-void FUN_00302020(void);
+void gfx_clearUiQuadQueue(void);
 int director_spriteStopChild(void *p);          /* 0x328240 */
 void FUN_00204890(void);
 void FUN_00204490(void);
@@ -621,15 +621,15 @@ extern char g_9b47b8;  /* 0x9B47B8 */
 extern void *g_9ba344;                    /* 0x9BA344 */
 void FUN_001a4610(int a);              /* 0x1A4610 */
 void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
-void FUN_002fff90(void);                /* 0x2FFF90 */
+void save_bootDetectCard(void);                /* 0x2FFF90 */
 void FUN_002ffee0(void);                /* 0x2FFEE0 */
 void FUN_002fff00(void);                /* 0x2FFF00 */
-void FUN_002ff700(void);                /* 0x2FF700 */
-void FUN_002ff940(void);                /* 0x2FF940 */
+void save_autoDetectCard(void);                /* 0x2FF700 */
+void save_autoDisableExit(void);                /* 0x2FF940 */
 void func_003079C0(int);                /* 0x3079C0 (function-pointer-only target, no FUN_ name) */
 void menu_showChoiceDefaultFirst(int, void (*)(void), void (*)(void)); /* 0x2FE1B0 */
 void snd_init(void);                /* 0x14C2E0 */
-void FUN_00300490(void);                /* 0x300490 */
+void save_argBootDetectCard(void);                /* 0x300490 */
 extern int g_9e9728;                    /* 0x9E9728 */
 void FUN_00103ac8(void *p, void *q);   /* 0x103AC8 */
 void FUN_00103740(void *p, void *q, float f);   /* 0x103740 */
@@ -727,14 +727,14 @@ void FUN_0020dcf0(int a, int b, int c, int d, int e, unsigned short f);  /* 0x20
 void FUN_0011f028(int a, int b, char *c, int d, int e, char *f); /* 0x11F028 */
 void FUN_0011ed18(int a, int b, int *c);                         /* 0x11ED18 */
 void menu_showChoiceDefaultSecond(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */
-void FUN_002ffb30(void);                                         /* 0x2FFB30 */
+void save_autoCheckCard(void);                                         /* 0x2FFB30 */
 void FUN_002ffed0(void);                                         /* 0x2FFED0 */
 extern char s_4030e0[];                                          /* 0x4030E0 */
 extern char s_403110[], s_403130[];
 void FUN_0020e790(int a, unsigned short *p, int c);              /* 0x20E790 */
 int  FUN_00342d30(void);                                         /* 0x342D30 */
 void FUN_00300eb0(int);                                          /* 0x300EB0 */
-void FUN_00300bb0(void);                                         /* 0x300BB0 */
+void net_kddiCheckCard(void);                                         /* 0x300BB0 */
 extern char s_3d4680[], s_3d47f0[], s_3d4770[], s_3d4860[];
 extern int g_1dfbdc8;  /* 0x1DFBDC8 */
 void FUN_00154700(void);  /* 0x154700 */

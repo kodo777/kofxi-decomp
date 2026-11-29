@@ -4,7 +4,8 @@ extern void FUN_003013a0(int);
 /* fun_00300780 0x300780, 112 bytes */
 extern unsigned char g_1cb0c40;
 
-void FUN_00300780(void)
+/* desc: Called each frame by sys_main to draw the message images flagged in the pending bit mask and then clear it. */
+void menu_drawQueuedMessageImages(void)
 {
     int i;
 

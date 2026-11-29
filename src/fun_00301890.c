@@ -3,8 +3,9 @@
 extern char g_1ccf500[];
 extern int g_1cb0c58;
 
-/* FUN_00301890 0x301890, 320 bytes */
-void FUN_00301890(void)
+/* gfx_initUiQuadBuffers 0x301890, 320 bytes */
+/* desc: Sets up the image load packets and texture buffer addresses for the two texture slots and clears the quad queue. */
+void gfx_initUiQuadBuffers(void)
 {
     unsigned int i;
     char *p = g_1ccf500;
@@ -28,6 +29,6 @@ void FUN_00301890(void)
         m += 4;
         b += 96;
     }
-    FUN_00301ac0();
-    FUN_00302020();
+    gfx_resetUiPacketPtr();
+    gfx_clearUiQuadQueue();
 }

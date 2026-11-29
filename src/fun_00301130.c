@@ -3,8 +3,9 @@
 #define P ((long long *)g_1c0a458)
 #define W ((int *)g_1c0a458)
 
-/* FUN_00301130 0x301130, 448 bytes */
-void FUN_00301130(int a, int b, int c)
+/* menu_queueMessageTile 0x301130, 448 bytes */
+/* desc: Appends the GS packet for one 32x32 message image tile at the given position and texture slot. */
+void menu_queueMessageTile(int a, int b, int c)
 {
     P[0] = 0x1000000000000004LL;
     P[1] = 14;

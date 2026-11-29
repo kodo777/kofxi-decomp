@@ -163,7 +163,7 @@ void sys_main(int argc, char **argv)
         FUN_0031eeb0();
         FUN_0020ebb0();
         FUN_00303440();
-        FUN_00300780();
+        menu_drawQueuedMessageImages();
         pause_flushCommandListRender();
         FUN_001a7d60(g_frameB & 1);
         g_frameB += 1;

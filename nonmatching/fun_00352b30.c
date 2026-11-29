@@ -7,7 +7,7 @@ extern E352b30 g_3d9700[];
 extern E352b30 g_3d970c, g_3d9718, g_3d9778;
 extern int g_3d9800[];
 extern void menu_updateItemExit(void);
-extern void FUN_00302ae0(E352b30 *, int, int);
+extern void gfx_drawUiPart(E352b30 *, int, int);
 extern void FUN_00302b40(E352b30 *, int, int, int, int, int, int);
 extern void FUN_00302cb0(E352b30 *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -31,23 +31,23 @@ void FUN_00352b30(S352b30 *a)
         ym = y - 16;
         for (; i < 10; i++) {
             k = q[0] * 10 + i;
-            FUN_00302ae0(&g_3d9700[g_3d9800[g_9bec50[k]]], x + i * 48, y);
+            gfx_drawUiPart(&g_3d9700[g_3d9800[g_9bec50[k]]], x + i * 48, y);
             FUN_00302ea0(x + i * 48, ym, -22477, 32, 32, (k % 8) * 32, (k / 8) * 32 + 192, 32, 32, 255, 0, 1);
         }
         break;
     case 4:
         if (g_1dde818 == 3) {
             for (i = 0; i < 4; i++) {
-                FUN_00302ae0(&g_3d9700[i + 17], x + i * 64, y);
+                gfx_drawUiPart(&g_3d9700[i + 17], x + i * 64, y);
             }
         } else {
             for (i = 2; i < 4; i++) {
-                FUN_00302ae0(&g_3d9700[i + 17], x + i * 64, y);
+                gfx_drawUiPart(&g_3d9700[i + 17], x + i * 64, y);
             }
         }
         break;
     case 5:
-        FUN_00302ae0(&g_3d9778, x, y);
+        gfx_drawUiPart(&g_3d9778, x, y);
         FUN_00302cb0(g_3d9700, x, y, -22488, 160);
         FUN_00302b40(&g_3d970c, x + 32, y, -22488, 64, 32, 160);
         FUN_00302cb0(&g_3d9718, x + 96, y, -22488, 160);

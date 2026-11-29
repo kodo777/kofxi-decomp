@@ -5,8 +5,9 @@ extern __int128 g_1cc25c0;
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
-/* FUN_00302330 0x302330, 224 bytes */
-void FUN_00302330(int n)
+/* gfx_uploadUiSlotTexture 0x302330, 224 bytes */
+/* desc: Uploads the palette and texture of the numbered texture slot and sends the packet. */
+void gfx_uploadUiSlotTexture(int n)
 {
     FUN_0010cee0(0);
     FUN_001017f0(g_1cc2180 + n * 0x60, (void *)g_1cb0cb0[n]);

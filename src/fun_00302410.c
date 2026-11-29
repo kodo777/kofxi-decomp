@@ -34,7 +34,8 @@ struct Spr {
     G->c = s->z; \
     G->d = 0;
 
-void FUN_00302410(struct Spr *s)
+/* desc: Builds the GS packet for one queued quad from its texture flags, position, size and four corners. */
+void gfx_buildUiQuadPacket(struct Spr *s)
 {
     struct GsQ *w;
     unsigned long long *q;

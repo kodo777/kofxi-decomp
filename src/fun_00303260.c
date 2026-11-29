@@ -6,8 +6,8 @@ extern unsigned int g_1cb0c68;
 extern unsigned int g_1cb0c60;
 extern void FUN_00303170();
 extern void FUN_003020a0();
-extern void FUN_00302280();
-extern void FUN_00302410();
+extern void gfx_uploadUiEntryTexture();
+extern void gfx_buildUiQuadPacket();
 
 /* FUN_00303260 0x303260, 480 bytes */
 void FUN_00303260(void)
@@ -17,7 +17,7 @@ void FUN_00303260(void)
 
     FUN_00303170(g_1cb0d00, g_1cb0c68);
     g_1cb0c60 = 0;
-    FUN_00301ac0();
+    gfx_resetUiPacketPtr();
     i = 0;
     if (g_1cb0c68 != 0) {
         p = g_1cb0d00;
@@ -26,36 +26,36 @@ void FUN_00303260(void)
             if (f & 0x10) {
                 if (g_1cb0c60 != 0) {
                     FUN_003020a0();
-                    FUN_00301ac0();
+                    gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
-                FUN_00302410(p);
-                FUN_003021d0();
-                FUN_00301ac0();
+                gfx_buildUiQuadPacket(p);
+                gfx_uploadUiSharedTexture();
+                gfx_resetUiPacketPtr();
             } else if (f & 0x20) {
                 if (g_1cb0c60 != 0) {
                     FUN_003020a0();
-                    FUN_00301ac0();
+                    gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
-                FUN_00302410(p);
-                FUN_00302280(p);
-                FUN_00301ac0();
+                gfx_buildUiQuadPacket(p);
+                gfx_uploadUiEntryTexture(p);
+                gfx_resetUiPacketPtr();
             } else if (f & 0x40) {
                 if (g_1cb0c60 != 0) {
                     FUN_003020a0();
-                    FUN_00301ac0();
+                    gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
-                FUN_00302410(p);
-                FUN_00302330(p->flags & 0xf);
-                FUN_00301ac0();
+                gfx_buildUiQuadPacket(p);
+                gfx_uploadUiSlotTexture(p->flags & 0xf);
+                gfx_resetUiPacketPtr();
             } else {
-                FUN_00302410(p);
+                gfx_buildUiQuadPacket(p);
                 g_1cb0c60 = g_1cb0c60 + 1;
                 if (g_1cb0c60 >= 0xb8) {
                     FUN_003020a0();
-                    FUN_00301ac0();
+                    gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
             }

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_002ff690(void);
+extern void save_startAutoSaveFlow(void);
 extern unsigned char g_9cb288;
 
 /* practice_quitToMainMenu 0x33A290, 256 bytes */
@@ -24,7 +24,7 @@ void practice_quitToMainMenu(void)
     menu_setCursorFromGameMode();
     sys_resetGameGlobals();
     if (g_9cb288 != 0 && practice_optsChanged() != 0) {
-        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
+        scene_setCurrentAndNext((int)save_startAutoSaveFlow, (SceneFn)scene_MainMenu_E);
         return;
     }
     scene_MainMenu_E();

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00302ae0(char *, int, int);
+extern void gfx_drawUiPart(char *, int, int);
 extern char D_3D3158[];
 extern char D_3D3164[];
 extern char D_3D32E4[];
@@ -14,7 +14,7 @@ void FUN_0033c200(unsigned int a, int b, int c, int d)
     unsigned int x;
     unsigned short i;
     if (lo != 0 && (f & 0x3f00)) {
-        FUN_00302ae0(D_3D3158, b, c);
+        gfx_drawUiPart(D_3D3158, b, c);
         return;
     }
     if (lo != 0) {
@@ -30,7 +30,7 @@ void FUN_0033c200(unsigned int a, int b, int c, int d)
             else if (f & 4) i = 6;
             else i = 15;
         }
-        FUN_00302ae0(D_3D30B0 + i * 12, b, c);
+        gfx_drawUiPart(D_3D30B0 + i * 12, b, c);
     } else {
         unsigned int m = f & 0x3f00;
         if (m != 0) {
@@ -43,11 +43,11 @@ void FUN_0033c200(unsigned int a, int b, int c, int d)
             case 0x2000: i = 12; break;
             default: i = 14; break;
             }
-            FUN_00302ae0(D_3D30B0 + i * 12, b, c);
+            gfx_drawUiPart(D_3D30B0 + i * 12, b, c);
         } else if (d == 0) {
-            FUN_00302ae0(D_3D3164, b, c);
+            gfx_drawUiPart(D_3D3164, b, c);
         } else {
-            FUN_00302ae0(D_3D32E4, b, c);
+            gfx_drawUiPart(D_3D32E4, b, c);
         }
     }
 }

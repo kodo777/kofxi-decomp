@@ -8,8 +8,9 @@ void FUN_00271cc8(void *, void *, int);
 extern char s_403160[], s_403180[], s_4030d8[];
 extern void *g_1cb0c50;
 
-/* FUN_00300a60 0x300A60, 336 bytes */
-int FUN_00300a60(void)
+/* net_kddiReadFile 0x300A60, 336 bytes */
+/* desc: Reads the BIPSCD-00008 KDDI file from the memory card into the network settings text buffer. */
+int net_kddiReadFile(void)
 {
     int fd;
     int h;

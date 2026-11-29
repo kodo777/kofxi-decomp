@@ -6,8 +6,9 @@ extern __int128 g_1cc2490, g_1cc25c0;
 void FUN_001017f0(void *, int);
 void FUN_00101150(int, int);
 
-/* FUN_003021d0 0x3021D0, 176 bytes */
-void FUN_003021d0(void)
+/* gfx_uploadUiSharedTexture 0x3021D0, 176 bytes */
+/* desc: Uploads the shared palette and texture used by queued quads flagged 0x10 and sends the packet. */
+void gfx_uploadUiSharedTexture(void)
 {
     FUN_0010cee0(0);
     FUN_001017f0(g_1cc1e20, g_1cb0ca0);

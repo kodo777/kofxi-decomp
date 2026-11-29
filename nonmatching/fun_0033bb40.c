@@ -11,7 +11,7 @@ extern unsigned short D_3D3460[];
 extern unsigned short D_3D3410[];
 extern char D_3D3480[];
 extern char D_3D35C0[];
-extern void FUN_00302ae0(void *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern void FUN_00302ba0(void *, int, int, unsigned char);
 extern void FUN_0033c460();
 
@@ -23,7 +23,7 @@ static inline void drawBtn(unsigned short i)
 {
     int x = D_3D3410[i * 4];
     int y = D_3D3410[i * 4 + 2];
-    FUN_00302ae0(D_3D30B0 + D_3D3460[i] * 12, x, y);
+    gfx_drawUiPart(D_3D30B0 + D_3D3460[i] * 12, x, y);
     if (g_1dde818 == 3) {
         FUN_003396f0((unsigned short)x + 36, (unsigned short)y, D_3D35C0 + i * 32, 0);
     } else {
@@ -41,7 +41,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         g_1dde8a0 = p->e[g_1dde8c8];
     }
     if ((g_1dde8a0 & 0xff) && (g_1dde8a0 & 0x3f00)) {
-        FUN_00302ae0(D_3D30B0 + 0x1b0, 304, 24);
+        gfx_drawUiPart(D_3D30B0 + 0x1b0, 304, 24);
         if (!(flag & 0xff)) {
             FUN_0033c460(g_1dde8a0);
         }
@@ -58,7 +58,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         else if (b) v = 26;
         else if (g_1dde8a0 & 4) v = 28;
         else v = 37;
-        FUN_00302ae0(D_3D30B0 + (v & 0xffff) * 12, 304, 24);
+        gfx_drawUiPart(D_3D30B0 + (v & 0xffff) * 12, 304, 24);
     } else {
         switch (g_1dde8a0 & 0x3f00) {
         case 0x100: j = 31; goto draw;
@@ -74,15 +74,15 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             }
             flag = 1;
         draw:
-            FUN_00302ae0(D_3D30B0 + (j & 0xffff) * 12, 304, 24);
+            gfx_drawUiPart(D_3D30B0 + (j & 0xffff) * 12, 304, 24);
             break;
         case 0:
-            FUN_00302ae0(D_3D30B0 + 0x1bc, 304, 24);
+            gfx_drawUiPart(D_3D30B0 + 0x1bc, 304, 24);
             break;
         }
     }
     if (flag) {
-        FUN_00302ae0(D_3D30B0 + 0xf0, 336, 48);
+        gfx_drawUiPart(D_3D30B0 + 0xf0, 336, 48);
         FUN_0033c200((unsigned char)g_1dde8a0, 352, 48, 1);
         j = 1;
         if (g_1dde888 != 0) {
@@ -111,10 +111,10 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
                 } while (i < 6);
             }
         }
-        FUN_00302ae0(D_3D30B0 + 0xfc, (((j & 0xffff) + 1) & 0xffff) * 16 + 336, 48);
+        gfx_drawUiPart(D_3D30B0 + 0xfc, (((j & 0xffff) + 1) & 0xffff) * 16 + 336, 48);
     }
-    FUN_00302ae0(D_3D30B0 + 0x1c8, 272, 24);
-    FUN_00302ae0(D_3D30B0 + 0x1d4, 336, 24);
+    gfx_drawUiPart(D_3D30B0 + 0x1c8, 272, 24);
+    gfx_drawUiPart(D_3D30B0 + 0x1d4, 336, 24);
     {
         int c = g_1dde8c8;
         if (c >= 14) n = 14;
@@ -142,10 +142,10 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             j = j + 1;
         } while (j < n);
     }
-    FUN_00302ae0(D_3D30B0 + 0xc0, 16, 32);
-    FUN_00302ae0(D_3D30B0 + 0xc0, 32, 32);
-    FUN_00302ae0(D_3D30B0 + 0xcc, 608, 32);
-    FUN_00302ae0(D_3D30B0 + 0xcc, 592, 32);
+    gfx_drawUiPart(D_3D30B0 + 0xc0, 16, 32);
+    gfx_drawUiPart(D_3D30B0 + 0xc0, 32, 32);
+    gfx_drawUiPart(D_3D30B0 + 0xcc, 608, 32);
+    gfx_drawUiPart(D_3D30B0 + 0xcc, 592, 32);
     if (*(unsigned char *)(&g_9e8af0 + g_9e9730 * 12) != 3 && g_1dde888 != 0) {
         FUN_00302ba0(D_3D30B0 + 0x228, g_1dde8c0 * 16 + 352, 64, pct);
     }

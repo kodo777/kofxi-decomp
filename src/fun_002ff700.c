@@ -8,8 +8,10 @@ extern unsigned char g_1cb0c28;
 
 #define FP(f) ((void (*)(void))(int)(f))
 
-/* FUN_002ff700 0x2FF700, 576 bytes */
-void FUN_002ff700(void)
+/* save_autoDetectCard 0x2FF700, 576 bytes */
+/* desc: Autosave state that queries the memory card, retries, and branches to the format, overwrite or write path or to an error
+ * message. */
+void save_autoDetectCard(void)
 {
     int a, b, c;
     int i = 0;
@@ -27,13 +29,13 @@ void FUN_002ff700(void)
         case -1:
             g_1cb0c28 = 1;
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultSecond(12, FP(FUN_002ffab0), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(12, FP(save_autoCheckExistingData), FP(FUN_002ffed0));
                 return;
             }
             FUN_0011f028(0, 0, s_4030e0, 0, -1, 0);
             FUN_0011ed18(0, 0, &c);
             if (c > 0) {
-                menu_showChoiceDefaultSecond(6, FP(FUN_002ffb30), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(6, FP(save_autoCheckCard), FP(FUN_002ffed0));
                 return;
             }
             g_1cb0c20 = 1;
@@ -46,16 +48,16 @@ void FUN_002ff700(void)
                 return;
             }
             if (g_1cb0c28 != 0) {
-                FUN_002099d0(FP(FUN_002ffab0));
+                FUN_002099d0(FP(save_autoCheckExistingData));
                 return;
             }
-            FUN_002099d0(FP(FUN_002ffb30));
+            FUN_002099d0(FP(save_autoCheckCard));
             return;
         case -2:
             if (a == 2) {
                 if (g_1cb0c20 != 0) {
                     g_1cb0c28 = 1;
-                    menu_showChoiceDefaultSecond(12, FP(FUN_002ff700), FP(FUN_002ffed0));
+                    menu_showChoiceDefaultSecond(12, FP(save_autoDetectCard), FP(FUN_002ffed0));
                 } else {
                     g_1cb0c20 = 1;
                     continue;

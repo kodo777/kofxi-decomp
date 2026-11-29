@@ -4,7 +4,7 @@ typedef struct { int a, b, c; } E12;
 extern E12 g_3d2290[];
 extern char s_404648[];
 extern signed char g_9cb288;
-extern void FUN_00302ae0(void *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern void menu_createItemTask(void *, int, int, int, int, int);
 extern void menu_createLastItemTask(void *, int, int, int, int, int);
 extern short FUN_001a3420(int, int, int);
@@ -16,7 +16,7 @@ extern void FUN_003361d0();
 /* desc: Draws the small character icon for a character id in a ranking table entry. */
 void scene_RecordsDrawCharaIcon(int a, int b, unsigned short i)
 {
-    FUN_00302ae0(&g_3d2290[i + 17], a, b);
+    gfx_drawUiPart(&g_3d2290[i + 17], a, b);
 }
 
 void FUN_00335d70(void)

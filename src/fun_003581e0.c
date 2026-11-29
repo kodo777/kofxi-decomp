@@ -3,7 +3,7 @@
 extern int g_1d11db8;
 extern int pool_freeBlockCoalesce(int a);
 extern void scene_ChallengeSelectEnter(int);
-extern void FUN_002ff690(int);
+extern void save_startAutoSaveFlow(int);
 extern void scene_TitleMenu(int);
 
 /* scene_NewChallengerWait 0x3581E0, 240 bytes */
@@ -25,6 +25,6 @@ void scene_NewChallengerWait(int arg0)
         } else {
             scene_setNext(scene_TitleMenu);
         }
-        scene_change(FUN_002ff690, arg0);
+        scene_change(save_startAutoSaveFlow, arg0);
     }
 }

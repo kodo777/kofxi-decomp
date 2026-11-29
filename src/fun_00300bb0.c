@@ -7,8 +7,9 @@ extern unsigned char g_1cb0c20;
 
 #define FP(f) ((void (*)(void))(int)(f))
 
-/* FUN_00300bb0 0x300BB0, 400 bytes */
-void FUN_00300bb0(void)
+/* net_kddiCheckCard 0x300BB0, 400 bytes */
+/* desc: Queries the memory card with retries before looking for the KDDI file. */
+void net_kddiCheckCard(void)
 {
     int a, b, c;
     int i = 0;
@@ -26,7 +27,7 @@ void FUN_00300bb0(void)
         switch (c) {
         case -1:
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultFirst(36, FP(FUN_00300bb0), FP(FUN_002fda70));
+                menu_showChoiceDefaultFirst(36, FP(net_kddiCheckCard), FP(FUN_002fda70));
                 return;
             } else {
                 g_1cb0c20 = 1;
@@ -36,21 +37,21 @@ void FUN_00300bb0(void)
                 i++;
                 if (i < 5)
                     continue;
-                FUN_003008e0(24, FP(FUN_002fda70));
+                net_kddiShowMessageConfirm(24, FP(FUN_002fda70));
                 return;
             }
-            FUN_002099d0(FUN_00300d40);
+            FUN_002099d0(net_kddiCheckFile);
             return;
         case -2:
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultFirst(36, FP(FUN_00300bb0), FP(FUN_002fda70));
+                menu_showChoiceDefaultFirst(36, FP(net_kddiCheckCard), FP(FUN_002fda70));
             } else {
                 g_1cb0c20 = 1;
                 continue;
             }
             return;
         default:
-            FUN_003008e0(16, FP(FUN_002fda70));
+            net_kddiShowMessageConfirm(16, FP(FUN_002fda70));
             return;
         }
     } while (1);

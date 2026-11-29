@@ -6,8 +6,9 @@ extern void FUN_002fdae0(void);
 extern void (*g_1dfbe80)(void);
 extern void FUN_002099d0(void *);
 
-/* FUN_003009e0 0x3009E0, 128 bytes */
-void FUN_003009e0(unsigned short a, void (*cb)(void))
+/* net_kddiShowMessageTimed 0x3009E0, 128 bytes */
+/* desc: Loads a message, stores the follow-up callback and shows it with a 60-frame wait, for the KDDI file flow. */
+void net_kddiShowMessageTimed(unsigned short a, void (*cb)(void))
 {
     FUN_001a4740(a);
     if (cb == 0) {

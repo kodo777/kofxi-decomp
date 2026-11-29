@@ -4,7 +4,7 @@ extern void task_initPool(void);
 extern void slots_releaseAll(void);
 extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
-extern void FUN_002ff690(void);
+extern void save_startAutoSaveFlow(void);
 extern void scene_ChallengeSelectEnter(void);
 extern unsigned short g_9e9718;
 
@@ -32,6 +32,6 @@ void scene_MainMenu_F(void)
     if (g_9e9718) {
         scene_setCurrent((int)scene_NewChallenger);
     } else {
-        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_ChallengeSelectEnter);
+        scene_setCurrentAndNext((int)save_startAutoSaveFlow, (SceneFn)scene_ChallengeSelectEnter);
     }
 }

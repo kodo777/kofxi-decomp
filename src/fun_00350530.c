@@ -20,6 +20,6 @@ void net_rematchAfterBattle(void)
     g_gameMode = 14;
     file_invalidateLoadCache(14, t);
     FUN_00301ae0(0, 9);
-    FUN_00301890();
+    gfx_initUiQuadBuffers();
     net_startMatchModeSetup(0);
 }

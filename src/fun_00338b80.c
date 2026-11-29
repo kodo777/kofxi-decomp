@@ -6,7 +6,7 @@ typedef struct { int pad[4]; char *p; } S338b80;
 
 extern void menu_updateItemExit(S338b80 *);
 extern int *FUN_0018a040(int);
-extern void FUN_00302ae0(void *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern void FUN_00302b40(void *, int, int, int, int, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
 
@@ -32,11 +32,11 @@ void FUN_00338b80(S338b80 *a)
         FUN_00302b40(g_3d270c, x, y, -22492, 32, 32, 160);
         FUN_00302b40(g_3d2718, x + 32, y, -22492, 128, 32, 160);
         FUN_00302b40(g_3d2724, x + 160, y, -22492, 32, 32, 160);
-        FUN_00302ae0(g_3d2640[g_3d2790[p[0]]], x, y);
+        gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 1: case 3: case 5: case 7: case 9: case 11: case 13: case 15:
     case 17: case 19: case 22: case 23:
-        FUN_00302ae0(g_3d2640[g_3d2790[p[0]]], x, y);
+        gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 21: {
         int *s = FUN_0018a040(0);
@@ -45,7 +45,7 @@ void FUN_00338b80(S338b80 *a)
             || (s[0x494 / 4] & 0x10000) || (o[0x494 / 4] & 0x10000)) {
             FUN_00302ba0(g_3d2640[g_3d2790[p[0]]], x, y, 128);
         } else {
-            FUN_00302ae0(g_3d2640[g_3d2790[p[0]]], x, y);
+            gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         }
         break;
     }
@@ -53,7 +53,7 @@ void FUN_00338b80(S338b80 *a)
         FUN_00302b40(g_3d270c, x, y, -22492, 32, 32, 160);
         FUN_00302b40(g_3d2718, x + 32, y, -22492, 128, 32, 160);
         FUN_00302b40(g_3d2724, x + 160, y, -22492, 32, 32, 160);
-        FUN_00302ae0(g_3d2640[g_3d2790[p[0]]], x, y);
+        gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 25:
         FUN_00302bf0(g_3d2784, x, y, -22477, 90);

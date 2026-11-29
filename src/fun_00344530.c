@@ -3,7 +3,7 @@
 /* FUN_00344530 0x344530, 144 bytes */
 void FUN_00344530(void)
 {
-    scene_setCurrentAndNext((int)FUN_00300eb0, (SceneFn)FUN_00300bb0);
+    scene_setCurrentAndNext((int)FUN_00300eb0, (SceneFn)net_kddiCheckCard);
 }
 
 void D_344550(void)

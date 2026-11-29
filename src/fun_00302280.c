@@ -5,8 +5,9 @@ extern char g_1dde910[], g_1dde970[];
 void FUN_001017f0(void *, int);
 void FUN_00101150(int, int);
 
-/* FUN_00302280 0x302280, 176 bytes */
-void FUN_00302280(int *arg0)
+/* gfx_uploadUiEntryTexture 0x302280, 176 bytes */
+/* desc: Uploads the palette and texture pointed to by a queued quad entry and sends the packet. */
+void gfx_uploadUiEntryTexture(int *arg0)
 {
     FUN_0010cee0(0);
     FUN_001017f0(g_1dde910, arg0[16]);

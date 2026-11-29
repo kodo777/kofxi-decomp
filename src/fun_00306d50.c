@@ -8,7 +8,7 @@ extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
 extern void pause_close(void);
 extern void gfx_setFadeColors(int, int, int);
-extern void FUN_002ff690(void);
+extern void save_startAutoSaveFlow(void);
 
 void scene_MainMenu_A(void)
 {
@@ -34,7 +34,7 @@ void scene_MainMenu_A(void)
     sys_resetGameGlobals();
     gfx_setFadeColors(0, 0, 0);
     if (FUN_002fd280()) {
-        scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu_E);
+        scene_setCurrentAndNext((int)save_startAutoSaveFlow, (SceneFn)scene_MainMenu_E);
     } else {
         scene_MainMenu_E();
     }

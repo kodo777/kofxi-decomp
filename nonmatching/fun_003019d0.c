@@ -10,6 +10,6 @@ void FUN_003019d0(int arg0, int arg1)
     FUN_001014c8(g_1cc1e80 + slot * 0x60, (short)(slot * 4 + 0x3e80), 1, 0, 0, 0, 0x10, 0x10);
     g_1cb0ce0[slot] = arg1;
     g_1cb0cb0[slot] = arg1 + 0x400;
-    FUN_00301ac0();
-    FUN_00302020();
+    gfx_resetUiPacketPtr();
+    gfx_clearUiQuadQueue();
 }

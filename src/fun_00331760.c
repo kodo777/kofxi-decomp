@@ -4,7 +4,7 @@ extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int
 extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
 extern int  FUN_00336520(int a, int b);
 extern void stage_stopCameraAnim(void);
-extern void FUN_002ff690();
+extern void save_startAutoSaveFlow();
 extern char scene_MainMenu[];
 extern int g_3d1850[];
 extern unsigned char g_3d1e78[];
@@ -71,7 +71,7 @@ void FUN_00331760(void)
             g_1dde800 = 5;
             g_1dde7f8 = 1;
             if (FUN_002fd160(5)) {
-                scene_setCurrentAndNext((int)FUN_002ff690, (SceneFn)scene_MainMenu);
+                scene_setCurrentAndNext((int)save_startAutoSaveFlow, (SceneFn)scene_MainMenu);
             } else {
                 scene_setCurrent((unsigned int)scene_MainMenu);
             }

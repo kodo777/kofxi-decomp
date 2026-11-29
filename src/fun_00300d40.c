@@ -3,20 +3,21 @@ extern void FUN_002fda70(void);
 
 extern char s_4031a0[];
 
-/* FUN_00300d40 0x300D40, 160 bytes */
-void FUN_00300d40(void)
+/* net_kddiCheckFile 0x300D40, 160 bytes */
+/* desc: Checks that the KDDI file exists on the memory card and continues to reading it. */
+void net_kddiCheckFile(void)
 {
     int v;
 
     FUN_0011f028(0, 0, s_4031a0, 0, -1, 0);
     FUN_0011ed18(0, 0, &v);
     if (v < -10) {
-        FUN_003008e0(17, FUN_002fda70);
+        net_kddiShowMessageConfirm(17, FUN_002fda70);
         return;
     }
     if (v <= 0) {
-        FUN_003008e0(24, FUN_002fda70);
+        net_kddiShowMessageConfirm(24, FUN_002fda70);
         return;
     }
-    FUN_00300960(38, FUN_00300de0);
+    net_kddiShowMessageBrief(38, net_kddiLoadFile);
 }

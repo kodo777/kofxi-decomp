@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned short g_3d37b0[][6];
-extern void FUN_00302ae0(void *, int, int);
+extern void gfx_drawUiPart(void *, int, int);
 extern void FUN_00302ba0(void *, int, int, int);
 extern void FUN_00302e00(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -67,15 +67,15 @@ void FUN_0033e790(int *arg)
     if (e->type == 3)
         w = 64;
     if (g_1dde800 == e->type) {
-        FUN_00302ae0(g_3d37b0[7], x, y);
+        gfx_drawUiPart(g_3d37b0[7], x, y);
         FUN_00302e00(g_3d37b0[8], x + 32, y, w, 32);
-        FUN_00302ae0(g_3d37b0[9], x + 32 + w, y);
-        FUN_00302ae0(g_3d37b0[e->type], x, y);
+        gfx_drawUiPart(g_3d37b0[9], x + 32 + w, y);
+        gfx_drawUiPart(g_3d37b0[e->type], x, y);
     } else {
         FUN_00302ba0(g_3d37b0[4], x, y, 160);
         p = g_3d37b0[5];
         FUN_00302ea0(x + 32, y - 16, -22477, w, 32, p[0], p[1], p[2], p[3], 160, 0, 1);
         FUN_00302ba0(g_3d37b0[6], x + 32 + w, y, 160);
-        FUN_00302ae0(g_3d37b0[e->type], x, y);
+        gfx_drawUiPart(g_3d37b0[e->type], x, y);
     }
 }

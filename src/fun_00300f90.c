@@ -7,8 +7,9 @@ extern void FUN_0011ee38(int, int, int *, int, int *);
 extern void FUN_002099d0(void (*)(void));
 extern volatile unsigned char g_1cb0c20;
 
-/* FUN_00300f90 0x300F90, 384 bytes */
-void FUN_00300f90(void)
+/* net_checkMemoryCard 0x300F90, 384 bytes */
+/* desc: Queries the memory card with retries and error prompts, then leaves the message flow. */
+void net_checkMemoryCard(void)
 {
     int a;
     int b;
@@ -28,7 +29,7 @@ void FUN_00300f90(void)
         switch (c) {
         case -1:
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultFirst(0x25, (void (*)(void))(int)FUN_00300f90, (void (*)(void))(int)FUN_002fda30);
+                menu_showChoiceDefaultFirst(0x25, (void (*)(void))(int)net_checkMemoryCard, (void (*)(void))(int)FUN_002fda30);
                 return;
             }
             g_1cb0c20 = 1;
