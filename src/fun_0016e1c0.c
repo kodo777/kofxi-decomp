@@ -28,9 +28,9 @@ void FUN_0016e1c0(int *arg)
     obj->b8c |= 0x3c;
     FUN_0017ec50(obj);
     if (g_sides[(obj->id & 0xc) >> 2].h30[(obj->id & 0x30) >> 4] != 0) {
-        *(short *)((char *)obj + 0x4d4) = 0;
+        obj->s4d4 = 0;
     } else {
-        *(short *)((char *)obj + 0x4d4) /= 2;
+        obj->s4d4 /= 2;
     }
     FUN_00141b90(obj);
     g_sides[(obj->id & 0xc) >> 2].flags0c |= 0x20;

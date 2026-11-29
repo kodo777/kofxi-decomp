@@ -21,7 +21,7 @@ void FUN_00170030(int *arg)
     i = (obj->id & 0xc) >> 2;
     *(short *)((char *)&g_sides[0].h2e + i * 0x248) = 1200;
     *(short *)((char *)&g_sides[0].h30 + i * 0x248 + ((obj->id & 0x30) >> 4) * 2) = 1200;
-    *(short *)((char *)obj + 0x4d4) = 0;
+    obj->s4d4 = 0;
     *(unsigned short *)((char *)&g_sides[0].pad18[0] + i * 0x248) += 1;
     FUN_0017ec50(obj);
     FUN_00141b90(obj);

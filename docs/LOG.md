@@ -946,3 +946,14 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Pad scan (0..2400): fun_0032cc50 matches fully at pads <= 680 (the build uses 930; FUN_00159030 needs 696..1160). fun_001859f0 also
   moves (59 -> 43 words from 1600). fun_0015dc30 and fun_00309e80 show 0 differing words (relocations masked) at every pad: their
   remaining difference is in relocations/data; to check. Per-unit pad proposed in docs/TOOLS.md, not adopted.
+
+## 2026-11-29 Actor struct (include/actor.h, 0x60C)
+- Generated from the census: the 22 named members kept as they were, plus one member per accessed offset (type from width and load
+  sign; name = type letter + offset; comment = functions seen, seeded count, "census-uncertain" when only propagated functions use it).
+  218 members, no overlaps, all naturally aligned; 0x100..0x1FF one opaque array; size check sizeof == 0x60C. make verify MATCH.
+- First files: fun_001699c0 (17 raw offsets -> members), fun_0016e9b0 (B507 macro through pad504[3] -> b507); then scripts/actorconv.py
+  over every unit with `Actor *` variables: 21 more accesses in 16 units, none restored. Objects identical, make verify MATCH,
+  261/261 saved attempts compile (the one that uses Actor: same code).
+- Left: 79 matched census functions reach the Actor only through `char *`/`int` variables (list: `python3 -I scripts/actorcensus.py`, then
+  docs/actor/actor_census_functions.tsv minus the units that declare Actor). Switching them retypes variables, where earlier passes saw
+  CSE/register changes (FUN_00141280, FUN_00146490): file by file with make verify.

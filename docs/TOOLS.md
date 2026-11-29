@@ -223,3 +223,8 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 `python3 -I scripts/actorcensus.py [--min-callers N] [--out build/actor_census.tsv]` (CPU only, read-only): loads/stores through Actor
 pointers in the original code, from src/ seeds and 0x60C task creations, followed through registers and calls. Writes the per-offset,
 per-function and member-address TSVs; docs/ACTOR-CENSUS.md describes the method and the 2026-11-29 results.
+
+## Actor members (scripts/actorconv.py; 2026-11-29)
+`python3 -I scripts/actorconv.py BASEDIR [UNIT ...]` (scratch worktree): in units with `Actor *v` variables, `*(T *)((char *)v + 0xOFF)`
+becomes `v->member` when include/actor.h has a member of exactly type T there; each unit is recompiled and kept only if its object equals
+BASEDIR's (a copy of build/src/ from a verified build). Casts whose type differs from the member are listed, not changed. `make verify` after.

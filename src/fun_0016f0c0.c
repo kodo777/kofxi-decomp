@@ -26,8 +26,8 @@ void FUN_0016f0c0(int *arg)
     g_sides[i].b07 = 0;
     o->flags270 |= 0x4000;
     o->b8c |= 0x3C;
-    *(short *)((char *)o + 0x39a) = 600;
-    *(short *)((char *)o + 0x39c) = 600;
+    o->s39a = 600;
+    o->s39c = 600;
     FUN_0017ec50(o, i * 0x248, i);
     if (((short *)&((Row *)((char *)g_sides + 0x30))[(o->id & 0xC) >> 2])[(o->id & 0x30) >> 4] != 0) {
         ((T4d4 *)o)->h = 0;

@@ -20,7 +20,7 @@ void FUN_00170780(int *arg)
     s = (unsigned char)((obj->id & 0xc) >> 2);
     g_sides[s].h36 = 600;
     g_sides[s].h30[(obj->id & 0x30) >> 4] = 0;
-    *(short *)((char *)obj + 0x4d4) = 1200;
+    obj->s4d4 = 1200;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;

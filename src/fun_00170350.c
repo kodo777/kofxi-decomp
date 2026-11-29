@@ -21,7 +21,7 @@ void FUN_00170350(int *arg)
     *(short *)((char *)&g_sides[0].h36 + i * 0x248) = 600;
     *(short *)((char *)&g_sides[0].h2e + i * 0x248) = 1200;
     *(short *)((char *)&g_sides[0].h30 + i * 0x248 + ((obj->id & 0x30) >> 4) * 2) = 1200;
-    *(short *)((char *)obj + 0x4d4) = 0;
+    obj->s4d4 = 0;
     *(unsigned short *)((char *)&g_sides[0].pad18[0] + i * 0x248) += 1;
     obj->flags270 &= 0x600;
     *((unsigned char *)&g_sides[0].b07 + (actor_getSide(obj->id) & 0xff) * 0x248) = 0;

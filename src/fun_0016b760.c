@@ -15,8 +15,8 @@ void FUN_0016b760(int *arg)
     int i;
     FUN_0016b500(o);
     o->state &= 0x80800000;
-    *(short *)((char *)o + 0x4fe) = 0;
-    *(short *)((char *)o + 0x500) = 0;
+    o->timer = 0;
+    o->t500 = 0;
     o->flags270 &= 0x600;
     i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;

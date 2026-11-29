@@ -41,6 +41,6 @@ void FUN_0016e550(int *arg)
     ((V507 *)obj)->b = 0xFF;
     (*(unsigned short *)&((Row *)((char *)g_sides + 0x1a))[k])++;
     ((short *)&((Row *)((char *)g_sides + 0x30))[(obj->id & 0xC) >> 2])[(obj->id & 0x30) >> 4] = 1200;
-    *(short *)((char *)obj + 0x4d4) = 0;
+    obj->s4d4 = 0;
     FUN_00141b90(obj);
 }

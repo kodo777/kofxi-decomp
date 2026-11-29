@@ -235,6 +235,12 @@ merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `m
 |---|---|---|---|
 | T6 | Private structs with one name and two layouts | 0x15D110: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`), `V4` (`{x, y, z, w}` vs `float v[4]`); 0x150CC0: `Rec`, plus `FUN_00150f20(unsigned char *)` given a struct pointer | 0x15D110-0x15D980 (3), 0x150CC0-0x151A70 (7) |
 
+### Actor (step 2, 2026-11-29)
+- include/actor.h is the full 0x60C object (218 members from docs/ACTOR-CENSUS.md; census-uncertain ones marked; 0x100..0x1FF opaque).
+- Done: units with `Actor *` variables use members (fun_001699c0 first, then scripts/actorconv.py: 16 units).
+- Next: the 79 matched functions that still use `char *`/`int` for the Actor (retype file by file, make verify); include actor.h from
+  src/symbols.h and rerun funcs.py so Actor prototypes go into include/funcs.h; trace indexed accesses for 0x100..0x1FF; names.
+
 ### S1 field table (g_1c09bf8, name `MenuCtx`, guess)
 
 | Offset | Type | Seen in (FUN_00xxxxxx) | Notes |

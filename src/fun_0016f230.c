@@ -21,8 +21,8 @@ void FUN_0016f230(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    *(short *)((char *)obj + 0x39a) = 4;
-    *(short *)((char *)obj + 0x39c) = 4;
+    obj->s39a = 4;
+    obj->s39c = 4;
     FUN_0017ec50(obj, i * 0x248, i);
     FUN_00141b90(obj);
 }

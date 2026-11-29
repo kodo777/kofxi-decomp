@@ -26,6 +26,6 @@ void FUN_0016fc90(int *arg)
     FUN_0017ec50(obj, i);
     k = (obj->id & 0xC) >> 2;
     g_sides[k & 0xff].h30[(obj->id & 0x30) >> 4] = 0;
-    *(short *)((char *)obj + 0x4d4) = 1200;
+    obj->s4d4 = 1200;
     FUN_00141b90(obj);
 }
