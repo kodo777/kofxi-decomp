@@ -17,8 +17,9 @@ extern int menu_isCharaUnavailable(int player, int id, int flag);
         }                             \
     } while (menu_isCharaUnavailable(player, x, 0))
 
-/* FUN_00132290 0x132290, 832 bytes */
-unsigned int FUN_00132290(int player, unsigned short id, int mode)
+/* scene_CharaSelectMoveCursor 0x132290, 832 bytes */
+/* desc: Returns the new chara id after a cursor step, random pick or alternate toggle, skipping unavailable characters. */
+unsigned int scene_CharaSelectMoveCursor(int player, unsigned short id, int mode)
 {
     unsigned short s1 = id;
     unsigned int s0 = id;

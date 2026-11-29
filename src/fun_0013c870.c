@@ -2,8 +2,9 @@
 
 extern float rand_unitFloat(void);
 
-/* FUN_0013c870 0x13c870, 272 bytes */
-void FUN_0013c870(char *arg0)
+/* com_chooseShiftPartner 0x13c870, 272 bytes */
+/* desc: One time in four, picks the team member with the most health as the switch target and flags a pending switch. */
+void com_chooseShiftPartner(char *arg0)
 {
     if ((int)(4.0f * rand_unitFloat()) == 0) {
         int i;

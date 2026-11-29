@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int);
 extern int FUN_00183570(char *, int);
 
-/* FUN_0013c5a0 0x13C5A0, 208 bytes */
-int FUN_0013c5a0(char *p)
+/* com_rechooseBlockResponse 0x13C5A0, 208 bytes */
+/* desc: While blocking a projectile, picks a weighted response that sets or clears the keep-guarding flag. */
+int com_rechooseBlockResponse(char *p)
 {
     char *q = FUN_0018a010(*(int *)(p + 220));
     int r;

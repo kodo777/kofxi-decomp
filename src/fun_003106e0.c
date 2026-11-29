@@ -24,7 +24,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
     unsigned char r;
     unsigned char t;
 
-    FUN_0012f960();
+    gfx_resetDepthCounters();
     FUN_0017db00(arg0);
     if (g_gameMode != 7) {
         FUN_003112f0();

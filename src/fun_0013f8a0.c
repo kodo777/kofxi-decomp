@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_0013f6e0(void);
-extern int FUN_0013d510(int a, int i);
+extern int com_getScriptOpIndex(int a, int i);
 extern void (*g_35dcc0[])(int, void *);
 
 /* Members of the object used here; offsets 0x20C and 0x214 agree with Actor in include/actor.h. */
@@ -32,7 +32,7 @@ void FUN_0013f8a0(Obj13f8a0 *o)
     short s6 = o->s228;
     o->i214 = 1;
     if (i >= 0) {
-        g_35dcc0[i](FUN_0013d510(*p, i), o);
+        g_35dcc0[i](com_getScriptOpIndex(*p, i), o);
     } else {
         o->i214 = s3;
         o->s20c = s2;

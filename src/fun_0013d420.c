@@ -2,8 +2,9 @@
 extern void FUN_0013faf0(int, void *);
 extern void FUN_00140740(int a, void *o);
 
-/* FUN_0013d420 0x13D420, 160 bytes */
-void FUN_0013d420(char *o)
+/* com_startProjectileResponse 0x13D420, 160 bytes */
+/* desc: Picks by weight between guarding and two roll actions as the answer to a projectile. */
+void com_startProjectileResponse(char *o)
 {
     switch (FUN_0013e280(3, 3)) {
     case 0:

@@ -3,8 +3,9 @@
 extern int FUN_0018a010(int p);
 extern unsigned char s_3dc770[];
 
-/* FUN_0013cd80 0x13CD80, 160 bytes */
-void FUN_0013cd80(char *a0, char *a1)
+/* com_setGuardTarget 0x13CD80, 160 bytes */
+/* desc: Records the attacker being guarded and a guard height class derived from its attack. */
+void com_setGuardTarget(char *a0, char *a1)
 {
     if (a1 == 0) {
         a1 = (char *)FUN_0018a010(*(int *)(a0 + 220));

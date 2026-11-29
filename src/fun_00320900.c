@@ -86,7 +86,7 @@ int scene_GamePlayLoadStep(void)
         if (FUN_0018d6c0()) g_1dc03e0++;
         break;
     case 7:
-        if (FUN_0012edd0()) g_1dc03e0++;
+        if (gfx_loadCyclePalettes()) g_1dc03e0++;
         break;
     case 8:
         if (FUN_0018d640()) g_1dc03e0++;

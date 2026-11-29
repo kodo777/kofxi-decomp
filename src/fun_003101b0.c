@@ -15,7 +15,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
     int t;
 
     FUN_003112f0(arg);
-    FUN_0012f960();
+    gfx_resetDepthCounters();
     FUN_0017db00(arg);
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {

@@ -4,8 +4,9 @@
 extern int FUN_0013e7f0(void *o, int a);
 extern void FUN_00140740(int a, void *o);
 
-/* FUN_0013cfa0 0x13CFA0, 288 bytes */
-void FUN_0013cfa0(Actor *o)
+/* com_doShiftChange 0x13CFA0, 288 bytes */
+/* desc: Issues the switch-member input for the chosen partner when that slot is available. */
+void com_doShiftChange(Actor *o)
 {
     int r;
     int i;

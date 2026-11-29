@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0013d510(int a, int i);
+extern int com_getScriptOpIndex(int a, int i);
 extern int FUN_0013f600(int a, void *o);
 extern Fn141910 g_35dd60[];
 
@@ -37,8 +37,8 @@ int FUN_0013f6e0(Obj13f6e0 *o)
         if (o->c25c > 10) {
             return -1;
         }
-        s0 = FUN_0013d4c0(*o->p250);
-        r = FUN_0013d510(*o->p250, s0);
+        s0 = com_getScriptOpGroup(*o->p250);
+        r = com_getScriptOpIndex(*o->p250, s0);
         switch (s0) {
         case 0:
         case 2:

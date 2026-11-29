@@ -6,7 +6,7 @@ extern int FUN_00143620(void *o, int a);
 
 extern unsigned short g_3d9910[], g_3d9912[], g_3d9930[], g_3d9932[], g_3d9950[], g_3d9952[];
 extern void FUN_0016a220(int a, int b, int c, int d);
-extern void FUN_0013c3f0(void *o);
+extern void com_forceGuard(void *o);
 extern void FUN_00337cb0(int a, void *o);
 extern void FUN_00140740(int a, void *o);
 extern int FUN_0018a9f0(void *o, int a);
@@ -103,11 +103,11 @@ int FUN_003543f0(Obj *o)
         }
         break;
     case 5:
-        FUN_0013c3f0(o);
+        com_forceGuard(o);
         o->i208 = 0;
         return 0;
     case 6:
-        FUN_0013c3f0(o);
+        com_forceGuard(o);
         if (!(g_challenge.flags & 0x40000)) {
             if (o->f494 & 0x400) {
                 o->i214 = 1;

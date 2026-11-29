@@ -3,8 +3,9 @@
 extern char *g_415ca8;
 extern short FUN_0013e4f0(void);
 
-/* FUN_0013c2a0 0x13C2A0, 336 bytes */
-int FUN_0013c2a0(char *a, char *b)
+/* com_updateGuardDecision 0x13C2A0, 336 bytes */
+/* desc: Maintains the guard decision timer against an attacker, choosing and then executing a response. */
+int com_updateGuardDecision(char *a, char *b)
 {
     unsigned char t;
     *(short *)(a + 0x246) -= 1;
@@ -22,14 +23,14 @@ int FUN_0013c2a0(char *a, char *b)
         if (!(*(int *)(a + 0x23C) & 0x10)) {
             *(int *)(a + 0x23C) |= 0x10;
             *(short *)(a + 0x246) = FUN_0013e4f0();
-            FUN_0013c980(a, b);
+            com_chooseGuardResponse(a, b);
         }
     }
     if (*(int *)(a + 0x23C) & 0x20) {
         if (*(short *)(a + 0x246) <= 0) {
             *(int *)(a + 0x23C) &= ~0x20;
         }
-        if (FUN_0013d150(a, b) != 0) {
+        if (com_executeGuardResponse(a, b) != 0) {
             return 1;
         }
     }

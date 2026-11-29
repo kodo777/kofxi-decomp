@@ -37,8 +37,8 @@ void scene_CharaSelectDirectorLoop(void)
         side_resetByMode();
         FUN_0019f340(s_35d840);
         FUN_0019f330(0);
-        FUN_0012f700(0x100, 0x100, g_415608);
-        FUN_0012f700(0x200, 0x100, g_415608 + 0xA00);
+        gfx_setKeyedTableEntry(0x100, 0x100, g_415608);
+        gfx_setKeyedTableEntry(0x200, 0x100, g_415608 + 0xA00);
         FUN_0019f310(7, 0x10);
         FUN_0019f310(0xC, 0x20);
         gfx_setFadeColors(0xFFFFFF, 0xFFFFFF, 0xFFFFFF);
@@ -67,7 +67,7 @@ void scene_CharaSelectDirectorLoop(void)
                         case 0:
                             break;
                         case 1:
-                            g_sides[i].member[j].charaId = FUN_00132290(i, g_sides[i].member[j].charaId, 4);
+                            g_sides[i].member[j].charaId = scene_CharaSelectMoveCursor(i, g_sides[i].member[j].charaId, 4);
                             break;
                         case 2:
                             g_sides[i].member[j].charaId = g_35c4a0[r * 3 + j];
@@ -148,7 +148,7 @@ void scene_CharaSelectDirectorLoop(void)
         g_415958 = 0x11;
         break;
     case 0x11:
-        if (FUN_00131cd0()) {
+        if (menu_hasAnyCharaUnlock()) {
             if (!FUN_00323b70(4, 0))
                 director_createCtrlTask(4, 1, 0);
         } else {

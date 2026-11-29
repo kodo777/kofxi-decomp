@@ -21,7 +21,7 @@ void FUN_0013b5e0(void)
     b = f ? &g_sides[1] : &g_sides[0];
     base = f ? 0 : 3;
     t = base;
-    c = FUN_0013b360();
+    c = menu_drawRandomChara();
     if (b->member[0].m01 != a->member[0].m01) {
         FUN_00311270(&a->member[0], (unsigned char)t);
         FUN_00311270(&a->member[1], (unsigned char)t + 1);

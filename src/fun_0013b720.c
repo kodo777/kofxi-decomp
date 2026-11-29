@@ -26,7 +26,7 @@ void FUN_0013b720(void)
     if ((*(volatile unsigned int *)&g_challenge.flags) & 0x100) {
         c = g_3d985f[(*(volatile unsigned char *)&g_challenge.b0a)];
     } else {
-        c = FUN_0013b360();
+        c = menu_drawRandomChara();
     }
     if (b->member[0].m01 != a->member[0].m01) {
         FUN_00311270(&a->member[0], (unsigned char)t);

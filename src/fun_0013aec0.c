@@ -29,8 +29,9 @@ typedef struct {
     SprEnt *ents;
 } EntList;
 
-/* FUN_0013aec0 0x13AEC0, 256 bytes */
-void FUN_0013aec0(EntList *l, short a1, unsigned short a2, short a3, float f0,
+/* gfx_addSpriteEntryEx 0x13AEC0, 256 bytes */
+/* desc: Appends a sprite list entry like gfx_addSpriteEntry but with additional caller-supplied trailing fields. */
+void gfx_addSpriteEntryEx(EntList *l, short a1, unsigned short a2, short a3, float f0,
                   short t0, short t1, short t2, short t3,
                   unsigned short p0, unsigned short p1, unsigned char p2,
                   float f1, float f2,

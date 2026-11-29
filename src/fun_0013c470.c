@@ -4,7 +4,8 @@ extern int FUN_0018a010(int p);
 extern int FUN_0013e200(int p);
 
 /* fun_0013c470 0x13C470, 96 bytes */
-int FUN_0013c470(int *a)
+/* desc: Probability roll (table entry 1) for whether to react when an opposing projectile first appears. */
+int com_rollProjectileReaction(int *a)
 {
     if (FUN_0018a010(a[55]) == 0) {
         return 0;

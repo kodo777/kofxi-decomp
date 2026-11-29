@@ -24,7 +24,7 @@ int FUN_00141510(int unused, int mode, char *a)
         *(int *)(a + 0x214) = 1;
         return 1;
     }
-    k = FUN_0013dc70(a);
+    k = com_getSituationIndex(a);
     s1 = *(unsigned short *)(a + 0xea);
     s0 = *(unsigned char *)(a + 0xf7);
     tbl = FUN_0018dc80(*(int *)(a + 0xdc), s1, s0, 0);

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0013c3f0(char *o);
+extern void com_forceGuard(char *o);
 extern int FUN_0013e7f0(char *o, int a);
 extern void FUN_00140740(int a, char *o);
 extern unsigned char FUN_0018a9f0(char *o, int a);
@@ -24,20 +24,20 @@ int practice_updateDummy(char *o)
         case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
             break;
         default:
-            if (g_1d4d918 & 4) FUN_0013c3f0(o);
+            if (g_1d4d918 & 4) com_forceGuard(o);
             break;
         }
         break;
     case 3:
-        FUN_0013c3f0(o);
+        com_forceGuard(o);
         break;
     case 5: case 6:
-        if (!(*(int *)(o + 1172) & 0x400)) FUN_0013c3f0(o);
+        if (!(*(int *)(o + 1172) & 0x400)) com_forceGuard(o);
         break;
     case 2:
         if (g_1dde8d8 > 0) {
             g_1dde8d8 = g_1dde8d8 - 1;
-            FUN_0013c3f0(o);
+            com_forceGuard(o);
         }
         break;
     case 7:

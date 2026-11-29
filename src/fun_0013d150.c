@@ -1,15 +1,16 @@
 #include "symbols.h"
 
-extern int FUN_0013db70();
+extern int com_getThreatRangeBand();
 extern int FUN_0013e1d0();
-extern int FUN_0013d2d0();
-extern int FUN_0013d360();
+extern int com_stepCounterRoll();
+extern int com_stepCounterAttack();
 extern void FUN_0013faf0();
 
-/* FUN_0013d150 0x13D150, 384 bytes */
-int FUN_0013d150(char *o, void *p)
+/* com_executeGuardResponse 0x13D150, 384 bytes */
+/* desc: Once the attack is within range and height, carries out the chosen guard, roll or counter response. */
+int com_executeGuardResponse(char *o, void *p)
 {
-    int a = FUN_0013db70(o, p);
+    int a = com_getThreatRangeBand(o, p);
     int b = FUN_0013e1d0(o, p);
     if (*(int *)(o + 0x23c) & 0x800) {
         return 0;
@@ -33,19 +34,19 @@ int FUN_0013d150(char *o, void *p)
         *(int *)(o + 0x238) &= ~0x40;
         break;
     case 1:
-        if (!FUN_0013d2d0(o, p)) {
+        if (!com_stepCounterRoll(o, p)) {
             return 0;
         }
         break;
     case 2:
     case 3:
-        if (!FUN_0013d360(o, p, *(short *)(o + 0x240) - 2)) {
+        if (!com_stepCounterAttack(o, p, *(short *)(o + 0x240) - 2)) {
             return 0;
         }
         break;
     case 4:
     case 5:
-        if (!FUN_0013d360(o, p, *(short *)(o + 0x240) + 5)) {
+        if (!com_stepCounterAttack(o, p, *(short *)(o + 0x240) + 5)) {
             return 0;
         }
         break;

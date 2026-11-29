@@ -19,7 +19,7 @@ void scene_GamePlayFightLoop(int arg)
 {
     FUN_0033ae30();
     FUN_003112f0();
-    FUN_0012f960();
+    gfx_resetDepthCounters();
     FUN_0017db00(arg);
     challenge_updateFight();
     if (g_1d4d918 & 0x80) {

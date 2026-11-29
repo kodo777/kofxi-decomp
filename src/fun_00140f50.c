@@ -27,7 +27,7 @@ void FUN_00140f50(int unused, char *o, int flag)
     } while (FUN_0013e750(c, 7));
     {
         if (!flag) {
-            switch (FUN_0013d4c0(c)) {
+            switch (com_getScriptOpGroup(c)) {
             case 5:
             case 7:
                 break;

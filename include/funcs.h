@@ -5,12 +5,12 @@
 unsigned char FUN_0012e830(unsigned short, unsigned char);                                 /* 0x12E830 */
 int FUN_0012e8c0(unsigned int);                                                            /* 0x12E8C0 */
 int gfx_tryLoadCharaPalettes_2(unsigned char *, int);                                                    /* 0x12ED00 */
-int FUN_0012edd0(void);                                                                    /* 0x12EDD0 */
+int gfx_loadCyclePalettes(void);                                                                    /* 0x12EDD0 */
 int gfx_cyclePalettes(void);                                                                    /* 0x12EE10 */
 void FUN_0012eef0(char *);                                                                 /* 0x12EEF0 */
 float math_fabsf(float);                                                                   /* 0x12EFB0 */
-int FUN_0012f700(int, int, int);                                                           /* 0x12F700 */
-void FUN_0012f960(void);                                                                   /* 0x12F960 */
+int gfx_setKeyedTableEntry(int, int, int);                                                           /* 0x12F700 */
+void gfx_resetDepthCounters(void);                                                                   /* 0x12F960 */
 float FUN_0012f9c0(unsigned int, unsigned char);                                           /* 0x12F9C0 */
 float FUN_0012fb50(float, unsigned int, unsigned char);                                    /* 0x12FB50 */
 void FUN_0012fdf0(unsigned int, int);                                                      /* 0x12FDF0 */
@@ -27,9 +27,9 @@ void scene_ModeSetupExit(int);                                                  
 void scene_CharaSelectLoop(int);                                                                    /* 0x130FA0 */
 void scene_CharaSelectExit(int);                                                                    /* 0x131100 */
 void scene_CharaSelectDirectorLoop(void);                                                                   /* 0x131480 */
-int FUN_00131cd0(void);                                                                    /* 0x131CD0 */
+int menu_hasAnyCharaUnlock(void);                                                                    /* 0x131CD0 */
 void FUN_00132240(void);                                                                   /* 0x132240 */
-unsigned int FUN_00132290(int, unsigned short, int);                                       /* 0x132290 */
+unsigned int scene_CharaSelectMoveCursor(int, unsigned short, int);                                       /* 0x132290 */
 void scene_CharaSelectPortraitTask(int *);                                                                  /* 0x1334A0 */
 void FUN_001338a0(int *);                                                                  /* 0x1338A0 */
 void scene_CharaSelectPickedTeamTask(int *);                                                                  /* 0x134000 */
@@ -54,21 +54,21 @@ void scene_OrderSelectDirectorTask(void);                                       
 void scene_OrderSelectDebugLoop(int);                                                                    /* 0x13AFC0 */
 unsigned char menu_colorFromButtons(unsigned short);                                                /* 0x13B150 */
 void FUN_0013b1f0(unsigned char *, int);                                                   /* 0x13B1F0 */
-unsigned char FUN_0013b360(void);                                                          /* 0x13B360 */
+unsigned char menu_drawRandomChara(void);                                                          /* 0x13B360 */
 void side_resetTeamRandom(int);                                                                    /* 0x13B420 */
 void FUN_0013b5e0(void);                                                                   /* 0x13B5E0 */
-int FUN_0013c2a0(char *, char *);                                                          /* 0x13C2A0 */
-int FUN_0013c670(int *);                                                                   /* 0x13C670 */
+int com_updateGuardDecision(char *, char *);                                                          /* 0x13C2A0 */
+int com_tryRandomDirection(int *);                                                                   /* 0x13C670 */
 int FUN_0013c6f0(int *);                                                                   /* 0x13C6F0 */
-int FUN_0013c980(char *, char *);                                                          /* 0x13C980 */
-void FUN_0013cd80(char *, char *);                                                         /* 0x13CD80 */
-int FUN_0013d150(char *, void *);                                                          /* 0x13D150 */
-int FUN_0013d4c0(int);                                                                     /* 0x13D4C0 */
-int FUN_0013d780(char *);                                                                  /* 0x13D780 */
-int FUN_0013d7e0(char *);                                                                  /* 0x13D7E0 */
-int FUN_0013d860(void);                                                                    /* 0x13D860 */
-int FUN_0013dc70(char *);                                                                  /* 0x13DC70 */
-int FUN_0013dd00(char *);                                                                  /* 0x13DD00 */
+int com_chooseGuardResponse(char *, char *);                                                          /* 0x13C980 */
+void com_setGuardTarget(char *, char *);                                                         /* 0x13CD80 */
+int com_executeGuardResponse(char *, void *);                                                          /* 0x13D150 */
+int com_getScriptOpGroup(int);                                                                     /* 0x13D4C0 */
+int com_getHealthRank(char *);                                                                  /* 0x13D780 */
+int com_getHealthCompareRank(char *);                                                                  /* 0x13D7E0 */
+int com_getTimeRank(void);                                                                    /* 0x13D860 */
+int com_getSituationIndex(char *);                                                                  /* 0x13DC70 */
+int com_isTargetInHeightRange(char *);                                                                  /* 0x13DD00 */
 int FUN_0013de30(char *, char *);                                                          /* 0x13DE30 */
 int FUN_0013e0b0(char *);                                                                  /* 0x13E0B0 */
 int FUN_0013e0f0(int);                                                                     /* 0x13E0F0 */

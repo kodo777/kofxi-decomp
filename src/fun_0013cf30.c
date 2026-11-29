@@ -2,8 +2,9 @@
 
 extern void FUN_00140740(int a, void *o);
 
-/* FUN_0013cf30 0x13CF30, 112 bytes */
-void FUN_0013cf30(char *o)
+/* com_doGuardCancel 0x13CF30, 112 bytes */
+/* desc: Performs the cancel action previously chosen and stored at offset 0x240. */
+void com_doGuardCancel(char *o)
 {
     switch (*(short *)(o + 0x240)) {
     case 0:

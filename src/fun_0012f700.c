@@ -4,8 +4,10 @@ typedef struct { int a, b, c; } Ent12f700;
 extern unsigned short g_415500;
 extern Ent12f700 g_415200[64];
 
-/* FUN_0012f700 0x12F700, 240 bytes */
-int FUN_0012f700(int a, int b, int c)
+/* gfx_setKeyedTableEntry 0x12F700, 240 bytes */
+/* desc: Updates the value for a two-int key in the table cleared by gfx_resetKeyedTable, appending a new entry if the key is
+ * absent. */
+int gfx_setKeyedTableEntry(int a, int b, int c)
 {
     int i;
     int n = g_415500;

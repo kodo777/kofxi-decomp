@@ -22,7 +22,7 @@ int FUN_0013e5e0(char *a)
             }
         } else {
             r = *(unsigned char *)(o + 516);
-            c = FUN_0013dd00(a);
+            c = com_isTargetInHeightRange(a);
             if (c == 0 && !(*(unsigned int *)(o + 1172) & 1)) {
                 *(int *)(a + 520) = 0;
                 return c;

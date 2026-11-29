@@ -5,9 +5,9 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 extern int FUN_00183570(char *a, int side);
 extern int FUN_00183600(char *a, int side);
 extern int FUN_00183690(char *a, int side);
-extern void FUN_0013db70(char *a, char *b);
+extern void com_getThreatRangeBand(char *a, char *b);
 extern void FUN_0013e1d0(char *a, char *b);
-extern void FUN_0013ce20(char *a, char *b);
+extern void com_inputGuardByHeight(char *a, char *b);
 
 #define K482(p) (*(unsigned short *)((p) + 0x482))
 
@@ -120,7 +120,7 @@ void FUN_0013faf0(int mode, char *a)
         for (i = 0; i < 6; i++) {
             if (g_sides[side].wa8[i] != 0 && (q = (char *)((int *)g_sides[side].wa8[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
-                FUN_0013db70(a, q);
+                com_getThreatRangeBand(a, q);
                 FUN_0013e1d0(a, q);
                 g_1dde8d0 = 5;
                 tgt = q;
@@ -132,7 +132,7 @@ void FUN_0013faf0(int mode, char *a)
         for (i = 0; i < (g_settings.opt0 == 1 ? 8 : 16); i++) {
             if (g_sides[side].w100[i] != 0 && (q = (char *)((int *)g_sides[side].w100[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
-                FUN_0013db70(a, q);
+                com_getThreatRangeBand(a, q);
                 FUN_0013e1d0(a, q);
                 g_1dde8d0 = 5;
                 tgt = q;
@@ -161,7 +161,7 @@ void FUN_0013faf0(int mode, char *a)
             if (K482(p) == 123 || K482(p) == 124) mode = 1;
         }
     }
-    FUN_0013cd80(a, tgt);
+    com_setGuardTarget(a, tgt);
     if (hit) {
         *(unsigned int *)(a + 0x238) |= 0x40;
         switch (mode) {
@@ -175,7 +175,7 @@ void FUN_0013faf0(int mode, char *a)
             break;
         case 2:
             *(unsigned int *)(a + 0x23c) |= 0x80;
-            FUN_0013ce20(a, tgt);
+            com_inputGuardByHeight(a, tgt);
             break;
         }
         if (*(short *)(a + 0x20c) != 0) {

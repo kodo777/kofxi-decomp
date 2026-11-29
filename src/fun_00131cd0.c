@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00131cd0(void) {
+/* desc: Returns 1 if any of the tested unlock bits in g_9ba210 or the chara unlock mask g_415a98 is set. */
+int menu_hasAnyCharaUnlock(void) {
     int r = 0;
     if (g_9ba210 & 0x1) r = 1;
     if (g_9ba210 & 0x2) r = 1;

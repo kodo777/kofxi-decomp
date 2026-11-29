@@ -2,7 +2,7 @@
 extern unsigned char FUN_0013d8c0(char *o, char *p);
 
 extern int FUN_0018a010(int p);
-extern int FUN_0013da20(char *o);
+extern int com_updateRangeZone(char *o);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
 #define G(n) (a1 = *(unsigned short *)(o + 0xea), a2 = *(unsigned char *)(o + 0xf7), FUN_0018dc80(*(int *)(o + 0xdc), a1, a2, n))
@@ -26,7 +26,7 @@ void com_selectScript(char *o)
             *(int *)(o + 0x208) = 0;
             return;
         }
-        j = FUN_0013da20(o);
+        j = com_updateRangeZone(o);
         p = G(4);
         if (p != 0) {
             i = *(unsigned char *)(p + (j + (i * 8 + 2)));

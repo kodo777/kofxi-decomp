@@ -23,7 +23,7 @@ typedef struct {
 extern char s_35d838[];
 
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
-extern void FUN_0013adf0(EL *l, unsigned short a, short b, short c, float f0,
+extern void gfx_addSpriteEntry(EL *l, unsigned short a, short b, short c, float f0,
                          short d, short e, short f, short g,
                          unsigned short s0, unsigned short s8, unsigned char s10,
                          float f1, float f2,
@@ -31,13 +31,13 @@ extern void FUN_0013adf0(EL *l, unsigned short a, short b, short c, float f0,
                          int i28, int i30, int i38, int i40);
 
 #define CALLA(D, E) \
-    FUN_0013adf0(&l, 0, 0, 0, 0.0f, D, E, 144, 144, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
+    gfx_addSpriteEntry(&l, 0, 0, 0, 0.0f, D, E, 144, 144, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
 
 #define CALLB(B, C, F0, D, E, F, G, K) \
-    FUN_0013adf0(&l, 0, B, C, F0, D, E, F, G, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, K, K, K, K)
+    gfx_addSpriteEntry(&l, 0, B, C, F0, D, E, F, G, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, K, K, K, K)
 
 #define CALLC(S0) \
-    FUN_0013adf0(&l, (unsigned short)(s->base + s->kind * 3 + 1), 8, 8, 0.0f, 0, 0, 128, 128, S0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1)
+    gfx_addSpriteEntry(&l, (unsigned short)(s->base + s->kind * 3 + 1), 8, 8, 0.0f, 0, 0, 128, 128, S0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1)
 
 /* scene_LeaderSelectMemberTask 0x1380F0, 2912 bytes */
 /* desc: per-member task drawing leader select sprites with highlight and fade */
@@ -104,7 +104,7 @@ void scene_LeaderSelectMemberTask(int *arg)
     }
     switch (s->fade) {
     case 0:
-        FUN_0013adf0(&l, 0, 0, 0, 0.0f, 0, 360, 144, 144, 0, 0, 0, 1.0f, 1.0f, 1024, 1024,
+        gfx_addSpriteEntry(&l, 0, 0, 0, 0.0f, 0, 360, 144, 144, 0, 0, 0, 1.0f, 1.0f, 1024, 1024,
                      (s->alpha << 24) | 0xffffff, (s->alpha << 24) | 0xffffff,
                      (s->alpha << 24) | 0xffffff, (s->alpha << 24) | 0xffffff);
         s->alpha -= 18;

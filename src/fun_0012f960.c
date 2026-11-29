@@ -3,8 +3,9 @@
 extern unsigned char g_415508;
 extern unsigned char g_415510[];
 
-/* FUN_0012f960 0x12F960, 96 bytes */
-void FUN_0012f960(void)
+/* gfx_resetDepthCounters 0x12F960, 96 bytes */
+/* desc: Zeroes the per-layer, per-side counters used to offset draw depth and clears two related flags. */
+void gfx_resetDepthCounters(void)
 {
     int i, j;
     unsigned char *row, *p;

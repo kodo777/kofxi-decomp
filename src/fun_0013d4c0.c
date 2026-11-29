@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0013d4c0 0x13D4C0, 80 bytes */
-int FUN_0013d4c0(int a)
+/* com_getScriptOpGroup 0x13D4C0, 80 bytes */
+/* desc: Returns the index of the opcode range in g_3dcb70 that contains a script byte. */
+int com_getScriptOpGroup(int a)
 {
     int i;
     int v = a & 0xff;

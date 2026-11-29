@@ -1,13 +1,14 @@
 #include "symbols.h"
 
-extern int FUN_0013c790(int a);
-extern int FUN_0013c800(int a);
+extern int com_tryRecoveryRollDir4(int a);
+extern int com_tryRecoveryRollDir8(int a);
 
-/* FUN_0013c750 0x13C750, 64 bytes */
-int FUN_0013c750(int a)
+/* com_tryRecoveryRoll 0x13C750, 64 bytes */
+/* desc: Tries the two directional two-button roll inputs in turn and returns whether either was issued. */
+int com_tryRecoveryRoll(int a)
 {
-    if (FUN_0013c790(a) != 0) {
+    if (com_tryRecoveryRollDir4(a) != 0) {
         return 1;
     }
-    return FUN_0013c800(a) != 0;
+    return com_tryRecoveryRollDir8(a) != 0;
 }

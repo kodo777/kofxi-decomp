@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int p, int a, int b, int c);
 
-/* FUN_0013db70 0x13DB70, 256 bytes */
-int FUN_0013db70(char *a0, short *a1)
+/* com_getThreatRangeBand 0x13DB70, 256 bytes */
+/* desc: Returns which of five distance bands a target falls in, using the matchup's range table. */
+int com_getThreatRangeBand(char *a0, short *a1)
 {
     char *p = FUN_0018a010(*(int *)(a0 + 220));
     char *q;

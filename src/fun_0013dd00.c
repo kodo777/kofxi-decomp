@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int p);
 extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
-/* FUN_0013dd00 0x13DD00, 304 bytes */
-int FUN_0013dd00(char *o)
+/* com_isTargetInHeightRange 0x13DD00, 304 bytes */
+/* desc: Tests whether the opponent's vertical position lies inside the matchup table's height window for the current situation. */
+int com_isTargetInHeightRange(char *o)
 {
   char *t;
   int new_var;
@@ -18,7 +19,7 @@ int FUN_0013dd00(char *o)
   {
     return 0;
   }
-  s = FUN_0013dc70(o);
+  s = com_getSituationIndex(o);
   a1 = *((unsigned short *) (o + 0xea));
   a2 = *((unsigned char *) (o + 0xf7));
   p = FUN_0018dc80(*((int *) (o + 0xdc)), a1, a2, 0);

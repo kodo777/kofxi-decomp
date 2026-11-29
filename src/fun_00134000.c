@@ -15,7 +15,7 @@ extern char s_35d840[];
 extern unsigned short g_415980[];
 
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
-extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
+extern void gfx_addSpriteEntry(EL *l, unsigned short a1, short a2, short a3, float f0,
                          unsigned short t0, unsigned short t1, short t2, short t3,
                          unsigned short p0, unsigned short p1, unsigned char p2,
                          float f1, float f2,
@@ -24,7 +24,7 @@ extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
 
 #define U (idx < 41 ? idx : idx - 1)
 #define DRAW(PX, PY, PF, PP) \
-    FUN_0013adf0(&l, 0, PX, PY, PF, U % 18 * 56, U / 18 * 56 + 616, 56, 56, \
+    gfx_addSpriteEntry(&l, 0, PX, PY, PF, U % 18 * 56, U / 18 * 56 + 616, 56, 56, \
                  PP, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
 
 /* scene_CharaSelectPickedTeamTask 0x134000, 1632 bytes */

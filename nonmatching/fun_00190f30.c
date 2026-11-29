@@ -7,7 +7,7 @@ typedef struct { char pad[0x4ec]; short s4ec; short s4ee; } Memb;
 typedef struct { int count; char *ents; } L;
 
 extern Memb *side_getMemberField10(int side, int member);
-extern void FUN_0013aec0(L *l, short a1, unsigned short a2, short a3, float f0,
+extern void gfx_addSpriteEntryEx(L *l, short a1, unsigned short a2, short a3, float f0,
                          short t0, short t1, short t2, short t3,
                          unsigned short p0, unsigned short p1, unsigned char p2,
                          float f1, float f2,
@@ -155,15 +155,15 @@ void FUN_00190f30(HudOwner *owner)
     if (g_9bc8a8 == 0.0f) a1 = 0;
     if (a1) {
         if (g_settings.opt3 == 1) {
-            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            gfx_addSpriteEntryEx(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, h->f10, 8192);
             s2 = s3s + s2;
-            FUN_0013aec0(&l, 1, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            gfx_addSpriteEntryEx(&l, 1, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, col, col, col, col, 64, 0, 0, 0, 0, h->f10, 8192);
-            FUN_0013aec0(&l, 3, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            gfx_addSpriteEntryEx(&l, 3, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, h->f10, 0);
         } else {
-            FUN_0013aec0(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            gfx_addSpriteEntryEx(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, 0, 8192);
         }
     }

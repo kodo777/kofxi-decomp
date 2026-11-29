@@ -51,7 +51,7 @@ int scene_GamePlayLoadAll(void)
     FUN_0032d170();
     FUN_0018f790();
     FUN_0018d6c0();
-    FUN_0012edd0();
+    gfx_loadCyclePalettes();
     FUN_0018d640();
     scene_GamePlayLoadCharaAssetsAll(&g_1dc03e8);
     g_1dc0388 = 0;

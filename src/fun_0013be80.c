@@ -15,15 +15,15 @@ typedef struct TA {
 } TA;
 
 extern int FUN_0018a010(int p);
-extern int FUN_0013c1e0(int a, void *obj, int v, int *out);
+extern int com_checkAttackThreat(int a, void *obj, int v, int *out);
 extern int FUN_00183570(void *obj, int side);
-extern int FUN_0013c470(void *obj);
-extern int FUN_0013c4d0(void *obj);
-extern int FUN_0013c530(void *obj);
-extern void FUN_0013cf30(void *obj);
-extern void FUN_0013d0c0(void *obj);
-extern void FUN_0013d420(void *obj);
-extern int FUN_0013c5a0(void *obj);
+extern int com_rollProjectileReaction(void *obj);
+extern int com_rollProjectileRetry(void *obj);
+extern int com_chooseGuardCancel(void *obj);
+extern void com_doGuardCancel(void *obj);
+extern void com_holdGuard(void *obj);
+extern void com_startProjectileResponse(void *obj);
+extern int com_rechooseBlockResponse(void *obj);
 
 /* fun_0013be80 0x13BE80, 864 bytes */
 /* desc: Checks opposing objects and partner state for things the computer player should react to, returning 1 when a reaction
@@ -51,14 +51,14 @@ int com_checkReactions(TA *a)
     q = (int *)sp;
     p = q;
     do {
-        if (!(FUN_0013c1e0(1, a, p[0xa8 / 4], &out) != 0) == 0) {
+        if (!(com_checkAttackThreat(1, a, p[0xa8 / 4], &out) != 0) == 0) {
             return 1;
         }
         i++;
         p++;
     } while (i < 6);
     for (j = 0; j < (g_settings.opt0 == 1 ? 8 : 16); j++) {
-        if (FUN_0013c1e0(0, a, q[0x100 / 4], &out) != 0) {
+        if (com_checkAttackThreat(0, a, q[0x100 / 4], &out) != 0) {
             return 1;
         }
         q++;
@@ -79,12 +79,12 @@ int com_checkReactions(TA *a)
             int r = 0;
             if ((a->f23c & 0x100) == 0) {
                 a->f23c |= 0x100;
-                r = FUN_0013c470(a);
+                r = com_rollProjectileReaction(a);
             } else if (t->f498 & 0x80) {
-                r = FUN_0013c4d0(a);
+                r = com_rollProjectileRetry(a);
             }
             if (r != 0) {
-                FUN_0013d420(a);
+                com_startProjectileResponse(a);
                 return 1;
             }
         }
@@ -96,12 +96,12 @@ int com_checkReactions(TA *a)
     if (a->f494 & 0x400) {
         if ((a->f23c & 4) == 0) {
             a->f23c |= 4;
-            if (FUN_0013c530(a) != 0) {
+            if (com_chooseGuardCancel(a) != 0) {
                 a->f23c |= 8;
             }
         }
         if (a->f23c & 8) {
-            FUN_0013cf30(a);
+            com_doGuardCancel(a);
         }
         a->w208 = 0;
     } else {
@@ -109,11 +109,11 @@ int com_checkReactions(TA *a)
         a->f23c &= ~8;
     }
     if (a->f23c & 0x400) {
-        FUN_0013d0c0(a);
+        com_holdGuard(a);
     }
     if (a->f494 & 0x200) {
         a->f23c |= 0x200;
-        if ((t->f498 & 0x80) && FUN_0013c5a0(a) != 0) {
+        if ((t->f498 & 0x80) && com_rechooseBlockResponse(a) != 0) {
             a->w208 = 0;
         }
         return 1;

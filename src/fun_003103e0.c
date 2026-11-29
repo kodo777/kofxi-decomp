@@ -11,7 +11,7 @@ extern void FUN_003112f0(void);
 /* desc: Waits on a timer or flag at the end of a round, then starts the transition to the round result state. */
 void scene_GamePlayRoundEndWaitLoop(int arg)
 {
-    FUN_0012f960();
+    gfx_resetDepthCounters();
     FUN_0017db00(arg);
     FUN_003112f0();
     if (g_sceneId == 0x102) {

@@ -9,5 +9,5 @@ void side_resetTeamRandom(int a)
 {
     g_415bf0 = 0;
     FUN_0013b290();
-    side_resetTeamWithChara(a, FUN_0013b360());
+    side_resetTeamWithChara(a, menu_drawRandomChara());
 }

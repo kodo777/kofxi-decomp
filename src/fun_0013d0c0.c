@@ -3,8 +3,9 @@
 extern int FUN_0018a010(int p);
 extern void FUN_0013faf0(int a, char *o);
 
-/* FUN_0013d0c0 0x13D0C0, 144 bytes */
-void FUN_0013d0c0(char *o)
+/* com_holdGuard 0x13D0C0, 144 bytes */
+/* desc: Keeps applying the guard input in the mode matching the current guard state while an opponent exists. */
+void com_holdGuard(char *o)
 {
     if (FUN_0018a010(*(int *)(o + 0xdc)) != 0) {
         if (*(int *)(o + 0x23c) & 0x80) {

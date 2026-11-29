@@ -4,7 +4,8 @@ extern int FUN_0018a010(int p);
 extern int FUN_0013e200(int p);
 
 /* fun_0013c4d0 0x13C4D0, 96 bytes */
-int FUN_0013c4d0(int *a)
+/* desc: Probability roll (table entry 2) for reacting again while an opposing projectile is still present. */
+int com_rollProjectileRetry(int *a)
 {
     if (FUN_0018a010(a[55]) == 0) {
         return 0;

@@ -2,8 +2,9 @@
 
 extern int FUN_0013e200(int);
 
-/* FUN_0013c530 0x13C530, 112 bytes */
-int FUN_0013c530(char *p)
+/* com_chooseGuardCancel 0x13C530, 112 bytes */
+/* desc: Rolls whether to cancel out of the current state and stores which of three cancel actions to use. */
+int com_chooseGuardCancel(char *p)
 {
     int r;
     if (FUN_0013e200(3) == 0) {

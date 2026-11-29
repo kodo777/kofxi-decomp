@@ -5,7 +5,7 @@ extern short g_415500;
 extern Ent12f670 g_415200[64];
 
 /* gfx_resetKeyedTable 0x12F670, 144 bytes */
-/* desc: Clears the count and all 64 three-int entries of the keyed table that FUN_0012f700 adds to. */
+/* desc: Clears the count and all 64 three-int entries of the keyed table that gfx_setKeyedTableEntry adds to. */
 void gfx_resetKeyedTable(void)
 {
     int i;

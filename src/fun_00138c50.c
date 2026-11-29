@@ -16,7 +16,7 @@ typedef struct {
 extern char s_35d838[];
 
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
-extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
+extern void gfx_addSpriteEntry(EL *l, unsigned short a1, short a2, short a3, float f0,
                          unsigned short t0, unsigned short t1, short t2, short t3,
                          unsigned short p0, unsigned short p1, unsigned char p2,
                          float f1, float f2,
@@ -24,7 +24,7 @@ extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
                          int p5, int p6, int p7, int p8);
 
 #define CALL(A2, A3, T0, T1, T2) \
-    FUN_0013adf0(&l, 0, A2, A3, 0.0f, T0, T1, T2, 24, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
+    gfx_addSpriteEntry(&l, 0, A2, A3, 0.0f, T0, T1, T2, 24, 0, 0, 0, 1.0f, 1.0f, 1024, 1024, -1, -1, -1, -1)
 
 /* scene_LeaderSelectSideSpritesTask 0x138C50, 2032 bytes */
 /* desc: per-side task made by the leader select director; builds a sprite list chosen by side and sub-state and draws it */

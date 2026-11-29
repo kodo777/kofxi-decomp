@@ -1,9 +1,9 @@
 #include "symbols.h"
 
 extern int *FUN_0018a010(int p);
-extern void FUN_0013c750(int *a);
-extern void FUN_0013c870(int *a);
-extern void FUN_0013cfa0(int *a);
+extern void com_tryRecoveryRoll(int *a);
+extern void com_chooseShiftPartner(int *a);
+extern void com_doShiftChange(int *a);
 extern int g_415c70;
 
 /* com_updateSpecialStates 0x13BCF0, 400 bytes */
@@ -29,7 +29,7 @@ int com_updateSpecialStates(int *a)
         if (!(a[143] & 1)) {
             if (a[7] < 0) {
                 a[143] |= 1;
-                FUN_0013c750(a);
+                com_tryRecoveryRoll(a);
             }
         }
         a[130] = 0;
@@ -37,17 +37,17 @@ int com_updateSpecialStates(int *a)
     }
     a[143] &= ~1;
     if (a[293] & 0x80) {
-        FUN_0013c670(a);
+        com_tryRandomDirection(a);
         return 1;
     }
     if (g_415c70) {
         if ((a[293] & 1) || (a[293] & 0x400)) {
             if (!(a[143] & 0x4000)) {
                 a[143] |= 0x4000;
-                FUN_0013c870(a);
+                com_chooseShiftPartner(a);
             }
             if (a[143] & 0x8000) {
-                FUN_0013cfa0(a);
+                com_doShiftChange(a);
                 return 1;
             }
         } else {

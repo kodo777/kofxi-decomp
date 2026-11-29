@@ -4,7 +4,8 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 extern float rand_unitFloat(void);
 
 /* fun_0013c670 0x13C670, 128 bytes */
-int FUN_0013c670(int *a)
+/* desc: Passes a probability roll and then presses a random direction input. */
+int com_tryRandomDirection(int *a)
 {
     int r;
 

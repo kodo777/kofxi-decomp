@@ -8,8 +8,9 @@ extern unsigned char g_3dca70[];
 
 #define CLR do { *(int *)(a + 0x23c) &= ~0x10; *(int *)(a + 0x23c) &= ~0x20; *(int *)(a + 0x23c) |= 0x2000; return 0; } while (0)
 
-/* FUN_0013c980 0x13C980, 480 bytes */
-int FUN_0013c980(char *a, char *b)
+/* com_chooseGuardResponse 0x13C980, 480 bytes */
+/* desc: Rolls and picks a weighted response type to an incoming attack, rejecting choices unsuited to that attack's class. */
+int com_chooseGuardResponse(char *a, char *b)
 {
     int r;
     int c, d, e;

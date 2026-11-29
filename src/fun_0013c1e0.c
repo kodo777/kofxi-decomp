@@ -4,7 +4,8 @@ typedef struct S13 {
     short x;
 } S13;
 
-int FUN_0013c1e0(void *unused, char *self, char *other, int *out) {
+/* desc: Tests whether another object is attacking from the facing side and, if so, runs the guard decision against it. */
+int com_checkAttackThreat(void *unused, char *self, char *other, int *out) {
     char *c;
     if (other == 0) {
         return 0;
@@ -27,7 +28,7 @@ int FUN_0013c1e0(void *unused, char *self, char *other, int *out) {
     }
     *out = 1;
     *(int *)(self + 0x23c) |= 4;
-    if (FUN_0013c2a0(self, c)) {
+    if (com_updateGuardDecision(self, c)) {
         return 1;
     }
     return 0;

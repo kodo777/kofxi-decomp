@@ -5,7 +5,8 @@ extern int FUN_0013e200(int p);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
 /* fun_0013c800 0x13C800, 112 bytes */
-int FUN_0013c800(int *a)
+/* desc: Passes probability entry 5 and inputs direction code 8 with two buttons. */
+int com_tryRecoveryRollDir8(int *a)
 {
     int r;
     if (FUN_0018a010(a[55]) == 0) {

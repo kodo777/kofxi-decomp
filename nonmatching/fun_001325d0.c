@@ -7,7 +7,7 @@
 #define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00132290 FUN_00132290_shared_h
+#define scene_CharaSelectMoveCursor FUN_00132290_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define FUN_00171be0 FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
@@ -15,7 +15,7 @@
 #define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
-#undef FUN_00132290
+#undef scene_CharaSelectMoveCursor
 #undef menu_colorFromButtons
 #undef FUN_00171be0
 #undef FUN_00342e90
@@ -48,7 +48,7 @@ extern signed char g_35c4a0[];
 extern char s_35d840[];
 
 extern unsigned short FUN_00171be0(int, int);
-extern int FUN_00132290(int, int, int);
+extern int scene_CharaSelectMoveCursor(int, int, int);
 extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
@@ -57,7 +57,7 @@ extern int net_recvCharaSelect(void);
 extern int net_sendCharaSelect(void);
 extern unsigned char menu_colorFromButtons(unsigned short);
 extern unsigned char FUN_0013b010(unsigned char, unsigned char);
-extern void FUN_0013adf0(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
+extern void gfx_addSpriteEntry(EL *l, int a, int b, int c, float f0, float f1, float f2, int d, int e, int f, int g,
                          int s0, int s8, int s10, int s18, int s20, int i28, int i30, int i38, int i40);
 extern void FUN_00314da0(char *s, char *buf, int n, float x, float y, float z);
 
@@ -112,7 +112,7 @@ void FUN_001325d0(Task *task)
                             break;
                         case 1:
                             *p = 1;
-                            a->h4 = FUN_00132290(side, a->h4, 4);
+                            a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 4);
                             e[i] = a->h4;
                             break;
                         case 2:
@@ -195,10 +195,10 @@ void FUN_001325d0(Task *task)
                 switch (a->bc) {
                 case 0:
                     s1 = a2;
-                    if (s1 & 1) a->h4 = FUN_00132290(side, a->h4, 0);
-                    if (s1 & 2) a->h4 = FUN_00132290(side, a->h4, 1);
-                    if (s1 & 4) a->h4 = FUN_00132290(side, a->h4, 2);
-                    if (s1 & 8) a->h4 = FUN_00132290(side, a->h4, 3);
+                    if (s1 & 1) a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 0);
+                    if (s1 & 2) a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 1);
+                    if (s1 & 4) a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 2);
+                    if (s1 & 8) a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 3);
                     if (s1 & 0xFF) {
                         if (a->h8 == 0) {
                             FUN_0014e3f0(0x125, 0);
@@ -217,7 +217,7 @@ void FUN_001325d0(Task *task)
                         }
                     }
                     FUN_0014e3f0(0x125, 0);
-                    a->h4 = FUN_00132290(side, a->h4, 4);
+                    a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 4);
                     a->bd = a->h4;
                     a->b10 = 1;
                     break;
@@ -292,17 +292,17 @@ void FUN_001325d0(Task *task)
                 switch (side) {
                 case 0:
                     if (a->b13 & 8)
-                        FUN_0013adf0(&l, 3, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 3, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
                     else
-                        FUN_0013adf0(&l, 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
-                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 4, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 1, 0, 0, 1024, 1024, -1, -1, -1, -1);
                     break;
                 case 1:
                     if (a->b13 & 8)
-                        FUN_0013adf0(&l, 5, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 5, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
                     else
-                        FUN_0013adf0(&l, 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
-                    FUN_0013adf0(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
+                        gfx_addSpriteEntry(&l, 6, -11, -11, 0.0f, 1.0f, 1.0f, 0, 0, 64, 64, 0, 0, 0, 64, 64, -1, -1, -1, -1);
+                    gfx_addSpriteEntry(&l, 0, -7, -7, 0.03f, 1.0f, 1.0f, (unsigned short)s2[0], (unsigned short)s2[1], 56, 56, 0, 0, 0, 1024, 1024, -1, -1, -1, -1);
                     break;
                 }
                 FUN_00314da0(s_35d840, buf, l.count, (float)a->h14, (float)a->h16, a->f18);
@@ -316,7 +316,7 @@ void FUN_001325d0(Task *task)
                     FUN_0014e3f0(0x138, 0);
                 else if (g_415960 == 0)
                     FUN_0014e3f0(0x127, 0);
-                a->h4 = FUN_00132290(side, a->h4, 5);
+                a->h4 = scene_CharaSelectMoveCursor(side, a->h4, 5);
                 a->bd = a->h4;
             }
         }

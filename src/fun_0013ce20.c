@@ -2,8 +2,9 @@
 extern void FUN_0016a220();
 extern unsigned char s_3dc770[];
 
-/* FUN_0013ce20 0x13CE20, 192 bytes */
-void FUN_0013ce20(int *a, unsigned char *b)
+/* com_inputGuardByHeight 0x13CE20, 192 bytes */
+/* desc: Issues the guard direction input matching the attacker's attack height class. */
+void com_inputGuardByHeight(int *a, unsigned char *b)
 {
     int r;
     a[143] |= 0x80;

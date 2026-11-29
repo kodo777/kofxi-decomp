@@ -1,12 +1,13 @@
 #include "symbols.h"
 
-extern int FUN_0013db70(void);
+extern int com_getThreatRangeBand(void);
 extern void FUN_00140580(void *a, void *b);
 
-int FUN_0013d360(char *self, int unused, void *p) {
+/* desc: Counts down and issues the chosen counter attack input, abandoning it if the target is in the closest range band. */
+int com_stepCounterAttack(char *self, int unused, void *p) {
     int a;
     int b;
-    if (FUN_0013db70() <= 0) {
+    if (com_getThreatRangeBand() <= 0) {
         a = *(int *)(self + 0x23c) & ~0x10;
         b = a & ~0x20;
         *(int *)(self + 0x23c) = a;

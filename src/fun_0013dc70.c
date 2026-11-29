@@ -3,8 +3,9 @@
 extern char *FUN_0018a010(int p);
 extern int FUN_00183570(char *o, int v);
 
-/* FUN_0013dc70 0x13DC70, 144 bytes */
-int FUN_0013dc70(char *a)
+/* com_getSituationIndex 0x13DC70, 144 bytes */
+/* desc: Builds a 0-7 index from own airborne state, opponent airborne state and presence of an opposing projectile. */
+int com_getSituationIndex(char *a)
 {
     char *o = FUN_0018a010(*(int *)(a + 0xdc));
     int r;
