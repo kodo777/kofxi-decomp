@@ -238,3 +238,17 @@ BASEDIR's (a copy of build/src/ from a verified build). Casts whose type differs
   0..2400 (step 100, plus 930) and counts differing words (relocations masked); MATCH-AT-PAD rows are candidates: start the unit from the
   attempt, add the pad (mid-window), fn.py check, make verify. build/padscan.tsv has every pad's count.
 - First entry: fun_0032cc50 at 400 (window 0..680), matched 2026-11-29.
+
+## Naming tier (scripts/naming.py, `batch.sh --tier naming`; 2026-11-29)
+Work for the nights when nothing is left to match (todo, retry and the parked phase all empty): overnight.sh then runs
+`batch.sh --tier naming <rest of N>`. `naming.py build` groups the matched queue rows still named FUN_xxxxxxxx into bundles of 40
+(config/naming_bundles.tsv: id, subsystem guess, status todo|done|failed|empty, renames, addresses; scene, hud, gfx, cam first, then by
+address; 72 bundles from 2488 functions). Per bundle batch.sh writes the context (`naming.py context ID` -> build/naming/ID.md: each
+function's C, callers, callees, strings, globals and the naming rules), runs one Sonnet agent (NAMING_MODEL, NAMING_TIMEOUT 1800 s,
+NAMING_TURNS 80; tools Read/Grep/Glob/Write and `fn.py info` only) that writes build/scratch/naming-ID.tsv
+(`ADDR<TAB>name<TAB>confirmed|likely|guess<TAB>reason`) and nothing else, applies the usual stray/tracked-file checks (a tracked edit ->
+exit 4, nothing applied), then `KOFXI_NAMING_APPLY=1 naming.py apply ID FILE`: each line is validated (address in the bundle and still
+unnamed, prefix_camelCase, not reserved, name unused), renamed with `fn.py rename --no-split`, then one make split + make verify; MATCH ->
+commit `naming: bundle ID (subsystem): n renamed, m rejected`, else every touched file is restored and the bundle is marked failed. Result
+per bundle: build/naming/ID.result.txt. `naming.py status` counts bundles; rebuild with `naming.py build` keeps the status of unchanged
+bundles. Tested by test-batch scenarios `naming` and `namingedit`.

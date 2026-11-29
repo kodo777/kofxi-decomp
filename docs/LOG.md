@@ -977,3 +977,12 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - Left 47: 11 task functions with the Actor local in another form, 7 with a private view struct parameter (S161040, Obj17e980, ...),
   12 with int/char */void */int * parameters accessed in other forms, 3 whose code changes (CSE: FUN_0015f340, FUN_00164740, FUN_0016b500),
   8 unproven (above). Evidence for an embedded struct: FUN_00141a70's Blk141 view at actor+0x3F0..0x480 (the halfword region 0x400..0x47F).
+
+## 2026-11-29 Naming tier for batch.sh
+- Nights had no work left (parked tier empty; the permuter alone used 3 of 16 cores). New `batch.sh --tier naming`: scripts/naming.py
+  bundles the 2488 matched-but-unnamed functions into 72 bundles of 40 (config/naming_bundles.tsv; scene, hud, gfx, cam first). One
+  Sonnet agent per bundle reads a CPU-built context (code, callers/callees, strings, globals) and writes only a proposals TSV; batch.sh
+  validates and applies it (fn.py rename --no-split, one make split + verify, commit or restore). overnight.sh runs it once todo, retry
+  and parked are empty. Design choice: the agent never renames or edits tracked files itself (a tracked edit stops the batch, exit 4),
+  so one bad bundle cannot leave the tree half-renamed. test-batch: scenarios naming + namingedit, ALL PASS 155 (the namingedit stub
+  edits one .c unit: a header edit forces a full rebuild in the exit verify and ran over the 600 s per-call limit).

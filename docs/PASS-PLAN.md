@@ -369,6 +369,11 @@ Confirmed: scrollX/scrollY (0x9BDB20/22), g_stageW/g_stageH (0x92F100/102; 0x92F
 Refuted: 0x9BDB4A as `shakeOffset` (now `unk_4A`).
 Still open (user, later): 0x155A10 task pool breakpoint; 0x9BDB18 vs 0x9BDB22 during a shake (does the struct start at 0x9BDB18?).
 
+## Naming tier (2026-11-29)
+Unnamed matched functions are now named at night by `batch.sh --tier naming` (docs/TOOLS.md "Naming tier"): 72 bundles todo
+(`python3 -I scripts/naming.py status`). Review the `naming:` commits in the morning; names with confidence `guess` are candidates for a
+human pass. Run the re-test list after a night with naming commits (renames touch src/symbols.h and saved attempts).
+
 ## Re-test list (run after every header, struct or naming pass; CPU)
 1. `make verify` (and test-batch if batch.sh/fn.py changed).
 2. `python3 -I scripts/check_nonmatching.py`: every saved attempt compiles; fix clashes with `REF=<before> python3 -I scripts/nmfix.py UNIT`.
