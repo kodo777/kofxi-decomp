@@ -2,6 +2,7 @@
 #include "challenge.h"
 
 /* menu_buildCharaUnlockMask 0x130840, 320 bytes */
+/* desc: builds g_415a98 from save and challenge flags; the chara availability check tests its bits */
 void menu_buildCharaUnlockMask(void)
 {
     g_415a98 = 0;

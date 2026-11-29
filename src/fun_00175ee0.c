@@ -4,6 +4,7 @@ extern signed char g_92f338;
 void debug_printfStub(int a0, const char *a1, ...);
 
 /* scene_debugStageSelect 0x175EE0, 496 bytes */
+/* desc: prints STAGE SELECT and stage names; pad changes the index */
 void scene_debugStageSelect(void)
 {
     unsigned short pad;

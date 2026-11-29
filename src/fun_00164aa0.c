@@ -8,6 +8,7 @@ extern void bullet_initWork(Task *, C164aa0 *, int);
 extern void bullet_placeAtOwner(S164aa0 *, C164aa0 *);
 
 /* fx_createEffectTask 0x164AA0, 224 bytes */
+/* desc: creates the EFFECT task and initialises it from the owner */
 Task *fx_createEffectTask(void *a0, int a1, void *a2, short a3, short a4, C164aa0 *a5)
 {
     Task *t;

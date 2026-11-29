@@ -8,6 +8,7 @@ extern unsigned *FUN_0018d960(int a, unsigned short b, unsigned char c);
 /* bullet_startPendingAnim 0x16B440, 192 bytes */
 #pragma push
 #pragma opt_propagation off
+/* desc: applies pending anim h0f0 for bullet/effect tasks and resets flags */
 void bullet_startPendingAnim(Actor *p)
 {
     unsigned id;

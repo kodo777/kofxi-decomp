@@ -7,6 +7,7 @@ typedef struct R158620 { char pad[0x10]; S158620 *p; } R158620;
 extern R158620 *fx_createEffectTask(O158620 *, int, void *, int, int, int);
 
 /* fx_cmdHoldFlags 0x158620, 144 bytes */
+/* desc: sets bits 0x18 of the actor's flags and spawns the FUN_001585d0 release task */
 R158620 *fx_cmdHoldFlags(int a0, O158620 *o)
 {
     S158620 *s = o->p;

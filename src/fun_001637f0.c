@@ -4,6 +4,7 @@ extern void FUN_0018b4f0(void *p);
 extern int cam_outcode(void *p);
 
 /* actor_partnerTask 0x1637F0, 336 bytes */
+/* desc: task state driving the second actor linked through side+0xa8, switching to follow or blink states */
 void actor_partnerTask(int *a)
 {
     char *s0;
@@ -17,7 +18,7 @@ void actor_partnerTask(int *a)
     FUN_0018b4f0(s0);
     v = FUN_00189ef0((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
     if (*(signed char *)(s0 + 1404) >= 0) {
-        scene_change(actor_partnerBlinkTask, (int)a);
+        scene_change(actor_partnerBlinkLoop, (int)a);
     } else {
         if (*(unsigned char *)(((*(unsigned int *)(s0 + 220) & 0x30) >> 4) + v + 4) == 5) {
             if (cam_outcode(s0)) {

@@ -11,6 +11,7 @@ extern unsigned short g_35e200[];
 extern int g_3923d0[];
 
 /* snd_pollBankLoad 0x14BB50, 224 bytes */
+/* desc: starts an async read of a sound bank chosen by type, then polls it; returns 1 when finished */
 int snd_pollBankLoad(unsigned char a, unsigned char b)
 {
     unsigned short idx;

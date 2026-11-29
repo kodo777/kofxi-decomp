@@ -84,7 +84,7 @@ void FUN_001369a0(void)
             FUN_00323890(1, 1, 0);
             FUN_00323890(0x3d, 1, 0);
             FUN_00323890(0x52, 1, 0);
-            t = task_create(menu_drawSideSpritesTask, s_3dc640, 12, 0x90, 0);
+            t = task_create(scene_LeaderSelectSideSpritesTask, s_3dc640, 12, 0x90, 0);
             d = t->work;
             d->b0 = 0;
             d->b1 = -1;
@@ -92,7 +92,7 @@ void FUN_001369a0(void)
             d->h6 = 0;
             d->w8 = 0x41200000;
             g_415c00[d->b0] = t;
-            t = task_create(menu_drawSideSpritesTask, s_3dc678, 12, 0x90, 0);
+            t = task_create(scene_LeaderSelectSideSpritesTask, s_3dc678, 12, 0x90, 0);
             d = t->work;
             d->b0 = 1;
             d->b1 = -1;
@@ -102,7 +102,7 @@ void FUN_001369a0(void)
             g_415c00[d->b0] = t;
             for (i = 0, sd = g_sides, i3 = 0, q = tabE[0]; i < 2; i++, sd++, i3 += 3, q += 3) {
                 for (j = 0; j < (n = sd->b05); j++) {
-                    t = task_create(menu_drawLeaderMemberTask, s_3dc650, 13, 0xb4, 0);
+                    t = task_create(scene_LeaderSelectMemberTask, s_3dc650, 13, 0xb4, 0);
                     e = (T3 *)t->work;
                     e->i = i;
                     e->j = j;

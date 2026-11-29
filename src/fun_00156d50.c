@@ -36,6 +36,7 @@ extern int FUN_0015ef60(unsigned char, int *);
 extern char D_35E8C0[];
 
 /* fx_opSpawnRandomParticles 0x156D50, 976 bytes */
+/* desc: script op: while the owner holds the side slot, periodically spawns a child script at a random offset near it */
 int fx_opSpawnRandomParticles(int a0, S156d50 *self)
 {
     O156d50 *o = self->o;

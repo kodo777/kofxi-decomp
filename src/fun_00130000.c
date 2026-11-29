@@ -20,7 +20,7 @@ void scene_AttractRanking(int p)
     slots_releaseAll();
     g_4155c0 = 0;
     g_4155c8 = 0;
-    task_create(scene_rankingLoadTask, s_3dc460, 9, 4, 0);
+    task_create(scene_AttractRankingLoadTask, s_3dc460, 9, 4, 0);
     scene_setLabel(s_3dc470);
     gfx_setFadeColors(0, 0, 0);
     if (g_prevSceneId == 5) {

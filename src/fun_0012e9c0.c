@@ -6,6 +6,8 @@ extern char D_9E7EE0[];
 extern void *FUN_0019f680(void *p, char *v, int n);
 
 /* gfx_loadCharaPalettePair 0x12E9C0, 624 bytes */
+/* desc: copies two 256-colour palettes selected by chara and colour indices into the g_4121f0 slots and overwrites every 16th
+ * entry */
 void gfx_loadCharaPalettePair(int src, int a, int b, int c, int d)
 {
     int i, j;

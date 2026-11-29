@@ -1,6 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 /* scene_OrderSelectLoop 0x1394b0, 176 bytes */
+/* desc: waits for the director's done flag, copies each side's member bytes, readies sides, advances */
 void scene_OrderSelectLoop(int a)
 {
     if (g_4158a8 != 0) {

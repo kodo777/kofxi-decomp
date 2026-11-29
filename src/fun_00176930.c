@@ -4,6 +4,7 @@ extern unsigned char g_9bdb10;
 extern unsigned short FUN_00171b30(int a, int b);
 
 /* pad_isAnyActiveButtonPressed 0x176930, 128 bytes */
+/* desc: ORs pad input of active players and tests button mask 0x1f00 */
 int pad_isAnyActiveButtonPressed(void)
 {
     int i;

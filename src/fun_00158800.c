@@ -9,6 +9,7 @@ extern E158800 g_9b4084[];
 extern O158800 *fx_createEffectTask(O158800 *, int, void *, int, int, int);
 
 /* fx_cmdSpawnIssueCode 0x158800, 176 bytes */
+/* desc: spawns the FUN_001586b0 task with a code built from two parameters */
 void fx_cmdSpawnIssueCode(int a0, O158800 *o, A158800 *a)
 {
     S158800 *s = o->p;

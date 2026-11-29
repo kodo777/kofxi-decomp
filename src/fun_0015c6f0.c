@@ -4,8 +4,9 @@ extern void FUN_0015f0a0(void *a, void *b);
 extern void FUN_00164b80(void *a);
 extern int (*g_opTbl_35e8d0[])(unsigned char *, void *);
 
-/* fx_scriptTaskSimple 0x15C6F0, 208 bytes */
-void fx_scriptTaskSimple(void *arg0)
+/* fx_scriptSimpleTask 0x15C6F0, 208 bytes */
+/* desc: task running the bytecode through g_opTbl_35e8d0 until 0xff or yield, without the per-frame hooks of FUN_0015c600 */
+void fx_scriptSimpleTask(void *arg0)
 {
     unsigned char *s1;
     char *s0;

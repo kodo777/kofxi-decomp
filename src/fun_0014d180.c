@@ -6,6 +6,7 @@ extern unsigned char g_415d18;
 void slots_clearEntry(int a);
 
 /* fun_0014d180 0x14D180, 112 bytes */
+/* desc: stops and clears slots 0..5 */
 void slots_releaseFirstSix(void)
 {
     int i = 0;

@@ -4,7 +4,8 @@ extern void FUN_0019f300(char *s);
 extern void FUN_0018f5a0(void);
 
 /* fun_001370b0 0x1370B0, 128 bytes */
-void menu_leaderSelectRelease(void)
+/* desc: releases tasks, slots, assets and leader select globals before leaving */
+void scene_LeaderSelectRelease(void)
 {
     task_initPool();
     slots_releaseAll();

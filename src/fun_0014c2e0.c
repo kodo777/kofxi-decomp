@@ -35,6 +35,7 @@ extern void FUN_001b40f0(void);
 extern void FUN_001010b8(int);
 
 /* snd_init 0x14C2E0, 1024 bytes */
+/* desc: one-time sound setup: SPU commands, opens kofxibgm.afs, creates players and slots, loads base banks */
 void snd_init(void)
 {
     int cfg[5];

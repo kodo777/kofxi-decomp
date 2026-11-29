@@ -4,7 +4,8 @@ extern void side_resetByMode(void);
 extern int FUN_00323b40(int a, int b);
 extern unsigned char g_4155c0, g_4155c8;
 
-void scene_rankingPagesTask(void) {
+/* desc: steps through ranking screens with white fades and sets the ranking done flag */
+void scene_AttractRankingPagesLoop(void) {
     int a[11] = { 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 };
     int b[11] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
     switch (g_4155c0) {

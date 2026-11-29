@@ -8,6 +8,7 @@ typedef struct {
 extern Slot171ad0 D_9B48C0[];
 
 /* side_clearStatSlot 0x171AD0, 96 bytes */
+/* desc: zeroes one stats record; called by side_clearStats */
 void side_clearStatSlot(int i)
 {
     Slot171ad0 *p = &D_9B48C0[i];

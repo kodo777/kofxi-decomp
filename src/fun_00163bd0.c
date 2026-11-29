@@ -1,10 +1,11 @@
 #include "symbols.h"
 
 extern void side_resetByMode(void);
-extern void scene_titleReturnRelease(int);
+extern void scene_ReturnToTitleExit(int);
 
-void scene_titleReturnResetSides(int p)
+/* desc: follow-up state of scene_ReturnToTitle: resets sides then changes to the release step */
+void scene_ReturnToTitleResetSides(int p)
 {
     side_resetByMode();
-    scene_change(scene_titleReturnRelease, p);
+    scene_change(scene_ReturnToTitleExit, p);
 }

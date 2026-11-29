@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* menu_saveLeaderDoneFlags 0x134660, 96 bytes */
+/* desc: copies bit 2 of each side's b50 flags into g_4158a0 at leader select init */
 void menu_saveLeaderDoneFlags(void)
 {
     int i;

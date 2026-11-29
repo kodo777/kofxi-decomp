@@ -17,8 +17,9 @@ typedef struct Obj {
 } Obj;
 
 
-/* fx_createToolBackStripe 0x15D110, 1088 bytes */
-void fx_createToolBackStripe(float arg, signed char side)
+/* fx_createToolBackStripeTask 0x15D110, 1088 bytes */
+/* desc: task_create of the stripe task named TOOL_BACK, builds its four vertices for either side */
+void fx_createToolBackStripeTask(float arg, signed char side)
 {
     Task *t;
     Obj *o;

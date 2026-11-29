@@ -15,7 +15,7 @@ extern char s_363340[];
 extern char s_363350[];
 extern unsigned char g_9bdad0;
 extern char g_9b4868;
-/* scene_continueRelease 0x171160, 80 bytes */
+/* scene_ContinueRelease 0x171160, 80 bytes */
 extern int g_9b4828;
 extern int g_9b4838;
 extern int g_9b483c;
@@ -34,13 +34,14 @@ extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 int FUN_00323b40(int a, int b);
 unsigned short FUN_00171b30(int a, int b);
 extern void FUN_0019f300(char *s);
-void scene_continueDirectorTask(int p);
-void scene_continueCountdownStep(int arg);
-void scene_continueRelease(void);
-void scene_cntDemoBDirectorTask(int p);
+void scene_ContinueDirectorTask(int p);
+void scene_ContinueCountdownLoop(int arg);
+void scene_ContinueRelease(void);
+void scene_CntDemoBDirectorTask(int p);
 
-/* scene_continueDirectorTask 0x170CB0, 528 bytes */
-void scene_continueDirectorTask(int p)
+/* scene_ContinueDirectorTask 0x170CB0, 528 bytes */
+/* desc: cntDemoDirector task of scene_Continue; loads data then advances */
+void scene_ContinueDirectorTask(int p)
 {
     int tmp;
     float f = g_3635c8;
@@ -89,13 +90,14 @@ void scene_continueDirectorTask(int p)
             FUN_003221b0(g_9bbb70[0], 0, s_363420, s_363340, s_363350, 0, 0);
             g_9b4850 = 0;
             FUN_0018f460();
-            scene_change(scene_continueCountdownStep, p);
+            scene_change(scene_ContinueCountdownLoop, p);
         }
         return;
     }
 }
-/* scene_continueCountdownStep 0x170EC0, 672 bytes */
-void scene_continueCountdownStep(int arg)
+/* scene_ContinueCountdownLoop 0x170EC0, 672 bytes */
+/* desc: director step counting down from 20, hurried by button presses */
+void scene_ContinueCountdownLoop(int arg)
 {
     unsigned char i;
     int s;
@@ -164,7 +166,8 @@ void scene_continueCountdownStep(int arg)
         break;
     }
 }
-void scene_continueRelease(void)
+/* desc: frees the continue director's buffers before the next scene */
+void scene_ContinueRelease(void)
 {
     task_initPool();
     FUN_0019f300(s_363420);
@@ -172,8 +175,9 @@ void scene_continueRelease(void)
     FUN_0018f420(&g_9b4870);
     FUN_0018f420(&g_9b4874);
 }
-/* scene_cntDemoBDirectorTask 0x1711B0, 464 bytes */
-void scene_cntDemoBDirectorTask(int p)
+/* scene_CntDemoBDirectorTask 0x1711B0, 464 bytes */
+/* desc: cntDemoDirector task created by scene_CntDemoB */
+void scene_CntDemoBDirectorTask(int p)
 {
     int tmp;
     int i;

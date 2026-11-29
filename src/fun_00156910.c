@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* fx_setScreenColor 0x156910, 128 bytes */
+/* desc: sets all three fade colours to black, white or red by mode */
 void fx_setScreenColor(unsigned char a)
 {
     switch (a) {

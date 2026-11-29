@@ -5,6 +5,7 @@ extern int g_4151f0;
 extern unsigned short g_411df0[16][16];
 
 /* gfx_cyclePalettes 0x12EE10, 224 bytes */
+/* desc: every 4 frames rotates entries 1..15 of 16 palette rows unless a pause bit is set */
 int gfx_cyclePalettes(void)
 {
     int i, j;

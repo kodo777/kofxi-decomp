@@ -8,6 +8,7 @@ extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 
 /* actor_startExtraAnim 0x16AF30, 752 bytes */
+/* desc: same as 0x16abf0 for the side extra task chosen by index */
 void actor_startExtraAnim(Actor *p)
 {
     unsigned char a = 0, b = 0;

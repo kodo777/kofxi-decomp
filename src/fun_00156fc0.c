@@ -41,6 +41,7 @@ extern unsigned char g_9b4070;
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 
 /* fx_opRampDimLevel 0x156FC0 */
+/* desc: script op: raises a per-side float toward 1.0 and keeps the global maximum */
 int fx_opRampDimLevel(unsigned char *a0, S156d50 *self)
 {
     unsigned c;

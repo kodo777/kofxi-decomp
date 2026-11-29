@@ -8,6 +8,7 @@ extern char s_3dd0b0[], s_3dd0b8[], s_3dd0c0[], s_3dd0d0[];
 extern void FUN_001541c0(int);
 
 /* stage_createTasks 0x150CC0, 432 bytes */
+/* desc: stage setup: camera home, fade colors, background tasks including "Snow" and "LensFlare" */
 void stage_createTasks(void)
 {
     Task *t;

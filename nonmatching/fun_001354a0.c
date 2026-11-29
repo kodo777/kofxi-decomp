@@ -1,6 +1,6 @@
 /* NON-MATCHING best attempt: best 99.9%: (header now has i4c, pad4c casts replaced so the attempt compiles) remaining: j/c swapped s2/s1 in the g_challenge.b2d j-loop (target j=s2, c=s1, b2d strength-reduced to s6) + slti at vs v0 at the c>40 test in case 0x10 + jtbl name. Tried this round (no gain or worse): pragma opt_common_subs off (size change, much worse), static inline member_set helper for the loop body (worse, shifts s3/s4), block-local c in the loop (worse), separate counter k (no change), c assigned first in the body (99.5%) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define menu_leaderSelectDirectorTask FUN_00136040_shared_h
+#define scene_LeaderSelectDirectorLoop FUN_00136040_shared_h
 #define side_resetTeamWithChara FUN_00137130_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define side_resetTeamRandom FUN_0013b420_shared_h
@@ -9,7 +9,7 @@
 #define FUN_0019fe60 FUN_0019fe60_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
-#undef menu_leaderSelectDirectorTask
+#undef scene_LeaderSelectDirectorLoop
 #undef side_resetTeamWithChara
 #undef menu_colorFromButtons
 #undef side_resetTeamRandom
@@ -35,7 +35,7 @@ extern void side_resetTeamWithChara(int, int);
 extern void side_resetTeamRandom(int);
 extern int FUN_0014bd50(int);
 extern void FUN_0014bd10(void);
-extern void menu_leaderSelectDirectorTask(int);
+extern void scene_LeaderSelectDirectorLoop(int);
 extern void FUN_001369a0(int);
 extern void FUN_0019fe60(int);
 extern unsigned char menu_colorFromButtons(unsigned short);
@@ -288,7 +288,7 @@ void FUN_001354a0(int arg)
         if (FUN_0014bd50(1)) {
             g_4158c0 = 0;
             if (g_settings.playStyle == 0)
-                scene_change(menu_leaderSelectDirectorTask, arg);
+                scene_change(scene_LeaderSelectDirectorLoop, arg);
             else
                 scene_change(FUN_001369a0, arg);
         }

@@ -6,6 +6,7 @@ extern void FUN_00173920();
 extern void FUN_00193de0();
 
 /* aft_ghostFadeTask 0x162C20, 272 bytes */
+/* desc: AFT ghost task that also lowers three byte values by 15 per frame */
 void aft_ghostFadeTask(unsigned char *a0)
 {
     unsigned char *t = FUN_001559f0();

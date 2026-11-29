@@ -5,6 +5,7 @@ extern char s_3dd458[];
 extern volatile char g_9b4820;
 
 /* gfx_createSlideBoxTask 0x16A950, 256 bytes */
+/* desc: creates a task that draws a quad moving toward a target position */
 void gfx_createSlideBoxTask(short a, short b, short c, short d, int e, int f, int g, short h, int i)
 {
     int *p;

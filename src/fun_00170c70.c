@@ -8,6 +8,6 @@ void FUN_00170c70(int a)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
-    scene_cntDemoBRelease();
+    scene_CntDemoBRelease();
     scene_gotoNext(a);
 }

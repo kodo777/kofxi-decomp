@@ -27,6 +27,7 @@ extern void FUN_00193de0(char *p);
 extern void FUN_00155ca0(void *a);
 
 /* aft_ghostTrailTask 0x162DE0, 384 bytes */
+/* desc: AFT ghost task that replays position and sprite from the 74-entry history ring */
 void aft_ghostTrailTask(char *a)
 {
     Tbl *t = FUN_001559f0(a);

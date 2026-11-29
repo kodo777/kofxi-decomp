@@ -14,6 +14,7 @@ typedef struct FadeEnt {
 extern FadeEnt g_9b4080[];
 
 /* fx_opEndScreenDim 0x156700, 528 bytes */
+/* desc: script op: drops the per-side dim counter; when all are zero restores fade colours and actor flags and clears the state */
 int fx_opEndScreenDim(unsigned char *a, char *p)
 {
     int i;

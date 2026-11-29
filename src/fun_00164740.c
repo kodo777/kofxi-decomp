@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* bullet_placeAtOwner 0x164740, 128 bytes */
+/* desc: sets position to owner position plus offset, mirrored by the owner's flip flags */
 void bullet_placeAtOwner(char *a, char *b)
 {
     unsigned short x, y;

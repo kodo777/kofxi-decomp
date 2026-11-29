@@ -2,6 +2,7 @@
 #include "camera.h"
 
 /* fx_opRecenterFighters 0x157460, 512 bytes */
+/* desc: script op: shifts every side member's x by the camera scroll and a stored offset, in steps of 8 */
 int fx_opRecenterFighters(int unused, char *p)
 {
     int i, j;

@@ -34,8 +34,9 @@ extern void FUN_0013adf0(EL *l, unsigned short a1, short a2, short a3, float f0,
                          unsigned short p3, unsigned short p4,
                          int p5, int p6, int p7, int p8);
 
-/* menu_charaSelectPortraitTask 0x1334A0, 1024 bytes */
-void menu_charaSelectPortraitTask(int *arg)
+/* scene_CharaSelectPortraitTask 0x1334A0, 1024 bytes */
+/* desc: per-side task drawing a scrolling background and the portrait of the chara under the cursor */
+void scene_CharaSelectPortraitTask(int *arg)
 {
     char buf[200];
     EL l;

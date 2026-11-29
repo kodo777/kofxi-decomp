@@ -143,7 +143,7 @@ int  scene_setCurrent(int v);              /* 0x156380: stores v in g_92f788, re
 void scene_setCurrentAndNext(int a, SceneFn b);   /* 0x156350: scene_setCurrent(a); scene_setNext(b); */
 void scene_change(SceneFn fn, int p); /* 0x155DA0 */
 void scene_resetSystems(void);               /* 0x155940 */
-void menu_charaSelectRelease(void);               /* 0x131c70 */
+void scene_CharaSelectRelease(void);               /* 0x131c70 */
 extern void s_3515d0(void);              /* 0x3515D0 */
 void FUN_001a39a0(void);   /* 0x1A39A0 */
 void FUN_00329840(int p);              /* 0x329840 */

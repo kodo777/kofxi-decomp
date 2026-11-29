@@ -11,6 +11,7 @@ extern void FUN_0019f6b0(int, int, int);
 extern void FUN_00155ca0(int);
 
 /* snd_controlFade 0x14E250, 240 bytes */
+/* desc: either stops one sound and its task, or creates a "SOUND_FADE" task */
 void snd_controlFade(unsigned char a, unsigned char b)
 {
     int o;

@@ -14,6 +14,7 @@ extern char *g_9bd510;
 extern unsigned int g_9bae00;
 
 /* result_createMessTask 0x1765D0, 192 bytes */
+/* desc: creates MESS TASK from the text offset in the loaded block */
 void result_createMessTask(void)
 {
     char *base = g_9baf68;

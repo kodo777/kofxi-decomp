@@ -2,6 +2,7 @@
 
 typedef struct Node { struct Node *next; int size; } Node;
 
+/* desc: walks the task work heap merging adjacent free blocks */
 void task_mergeFreeWork(void) {
     Node *cur = *(Node **)&g_92f7b8;
     Node *n = cur->next;

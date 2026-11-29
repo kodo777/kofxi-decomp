@@ -10,6 +10,7 @@ extern E1586b0 g_9b4084[];
 extern E1586b0 g_9b4088[];
 
 /* fx_issueCodeTask 0x1586B0, 336 bytes */
+/* desc: one-shot task: passes a stored or per-side code to FUN_0014e3f0 for the actor, then deletes itself */
 void fx_issueCodeTask(char *a0)
 {
     unsigned char *s1;

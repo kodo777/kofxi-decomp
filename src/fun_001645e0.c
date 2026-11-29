@@ -3,6 +3,7 @@
 #include "actor.h"
 
 /* bullet_transferToSide 0x1645E0, 352 bytes */
+/* desc: moves a slot's two task pointers to another side's table and rewrites the object id */
 void bullet_transferToSide(unsigned int a, unsigned short b, unsigned int c)
 {
   int n = (unsigned short) bullet_findFreeSlot(c);

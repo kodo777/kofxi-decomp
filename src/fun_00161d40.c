@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* fx_paramLoadFixed88 0x161D40, 112 bytes */
+/* desc: loader table entry 2: sets one channel from an 8.8 fixed value and clears velocity and acceleration */
 int fx_paramLoadFixed88(unsigned short *a, float *b, unsigned char c)
 {
     float f = FUN_001a0580(*a);

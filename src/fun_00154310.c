@@ -3,6 +3,7 @@
 /* separate views of g_cam.scrollX/scrollY/homeX/homeY: through g_cam CW reorders these stores (see cam_resetScroll) */
 
 /* stage_loadMenuBg 0x154310, 224 bytes */
+/* desc: loads a "MENU\%s" background as stage id 9 and resets the camera */
 void stage_loadMenuBg(int arg)
 {
     char buf[64];

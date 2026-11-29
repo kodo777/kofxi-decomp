@@ -22,6 +22,7 @@ static inline void swapSlot(unsigned char *cur, unsigned char val)
 }
 
 /* scene_CharaSelectLoop 0x130FA0, 352 bytes */
+/* desc: per-frame handler set by scene_CharaSelect; changes to exit when the done flag is set */
 void scene_CharaSelectLoop(int arg)
 {
     g_4159b0 &= 0x7f;

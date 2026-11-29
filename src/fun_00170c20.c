@@ -5,6 +5,7 @@ extern void side_setReady(void);
 extern void FUN_0031f4c0(void);
 
 /* scene_CntDemoBLoop 0x170C20, 80 bytes */
+/* desc: loop step of scene_CntDemoB, waits for the director done flag */
 void scene_CntDemoBLoop(int a)
 {
     if (g_9b4830 != 0) {

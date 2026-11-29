@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* fun_00130e70 0x130E70, 112 bytes */
+/* desc: clears tasks and changes on to scene_CharaSelect or the alternate scene */
 void scene_ModeSetupExit(int p)
 {
     g_9bd9d0 = 0xFF;

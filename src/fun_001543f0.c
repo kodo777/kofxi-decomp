@@ -7,6 +7,7 @@ extern void FUN_0019f300(char *s);
 extern void FUN_003225e0();
 
 /* stage_load 0x1543F0, 656 bytes */
+/* desc: loads "BG\BG%02i.BCC" or "BG_BIN\KOF_%02i.BIN" for the given stage and sets up its data pointers */
 void stage_load(signed char stage)
 {
     char buf[64];

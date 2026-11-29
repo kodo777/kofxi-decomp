@@ -14,6 +14,7 @@ extern void FUN_00153150(void *out, unsigned short a);
 extern void FUN_001531f0(void *out, short a);
 
 /* stage_createPanelTasks 0x151110, 1472 bytes */
+/* desc: creates the "STAGE COLOR" and "STAGE PANEL" tasks from the stage records */
 void stage_createPanelTasks(Task *arg)
 {
     int i;

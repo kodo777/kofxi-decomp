@@ -17,8 +17,9 @@ extern unsigned char g_4159a0[];
 extern int FUN_00171b30(int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 
-/* menu_leaderCursorTask 0x137710, 1168 bytes */
-void menu_leaderCursorTask(PickTask *task)
+/* scene_LeaderSelectCursorTask 0x137710, 1168 bytes */
+/* desc: task created as LSelCorsol1P/2P; moves and confirms the leader cursor */
+void scene_LeaderSelectCursorTask(PickTask *task)
 {
     int tbl[3][2] = { { 1, 2 }, { 0, 2 }, { 0, 1 } };
     unsigned short pad;

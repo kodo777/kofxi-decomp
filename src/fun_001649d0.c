@@ -2,6 +2,7 @@
 
 
 /* bullet_deleteControlTask 0x1649D0, 80 bytes */
+/* desc: clears the side wc0 slot and deletes the control task */
 void bullet_deleteControlTask(char *arg0)
 {
     char *p = *(char **)(arg0 + 0x10);

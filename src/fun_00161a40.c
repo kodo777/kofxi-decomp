@@ -27,6 +27,7 @@ void FUN_00161a40(short *p)
     }
 }
 
+/* desc: adds the pending x/y shift to every listed object and to the camera scroll */
 void obj_applyWorldShiftWithCam(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
@@ -46,6 +47,7 @@ void obj_applyWorldShiftWithCam(void)
     }
 }
 
+/* desc: adds the pending x/y shift to listed objects not flagged out, then zeroes the shift */
 void obj_applyWorldShiftAndClear(void)
 {
     if (g_9b4510 != 0 || g_9b4508 != 0) {
@@ -67,12 +69,18 @@ void obj_applyWorldShiftAndClear(void)
     g_9b4508 = 0;
 }
 
+/* desc: entry 0 of size table g_361dd0, apparently paired with loader table g_361de0; returns 0 */
 int fx_paramSizeType0(void) { return 0; }
+/* desc: entry 1 of table g_361dd0; returns 0 */
 int fx_paramSizeType1(void) { return 0; }
+/* desc: entry 2 of table g_361dd0; returns 2, the bytes its loader reads */
 int fx_paramSizeType2(void) { return 2; }
+/* desc: entry 3 of table g_361dd0; returns 4, the bytes its loader reads */
 int fx_paramSizeType3(void) { return 4; }
+/* desc: entry 0 of loader table g_361de0; does nothing and returns 0 */
 int fx_paramLoadNone(void) { return 0; }
 
+/* desc: loader table entry 1: sets one channel to 1.0 with zero velocity and acceleration */
 int fx_paramLoadUnit(int a, float *p, int k)
 {
     unsigned char c = k;

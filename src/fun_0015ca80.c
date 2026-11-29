@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* gfx_selectQuadSide 0x15CA80, 352 bytes */
+/* desc: marks which of four quad vertices lie on one side by comparing coordinates, optionally inverted */
 void gfx_selectQuadSide(unsigned char mode, unsigned char *out, float *p)
 {
     unsigned char flip = 0;

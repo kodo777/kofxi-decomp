@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: retry: best 99.9%: CODE IS 100.0% in objdiff; only make verify differs because the unit was started without --rodata, so the jump table is not owned. Next: fn.py start 0x15dc30 --rodata 0x3dd3e0 0x3dd40c (jtbl 11 x 4 bytes), then check, should MATCH as is. Case 2 fix: #pragma push / opt_propagation off / pop around the function AND init the short chain from an int temp (int z; z = 0; n = z; then g_9b4482 = ++n ...), which gives the target's move v0,zero + dsll32/dsra32 sext (89.9% -> 100% code). Using the case-4 loop counter i instead of a separate z swaps s0/s1 in case 4. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define snd_loadBank FUN_0014bc30_shared_h
-#define scene_winQuoteDirectorStep FUN_0015e0a0_shared_h
+#define scene_WinQuoteDirectorLoop FUN_0015e0a0_shared_h
 #define FUN_0015e9e0 FUN_0015e9e0_shared_h
 #define FUN_0018e750 FUN_0018e750_shared_h
 #define FUN_0018f420 FUN_0018f420_shared_h
@@ -12,7 +12,7 @@
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
 #undef snd_loadBank
-#undef scene_winQuoteDirectorStep
+#undef scene_WinQuoteDirectorLoop
 #undef FUN_0015e9e0
 #undef FUN_0018e750
 #undef FUN_0018f420
@@ -47,7 +47,7 @@ extern signed char FUN_0019c100(void);
 extern void FUN_0019be10(int);
 extern void snd_loadBank(int);
 extern void FUN_001a58d0(void);
-extern void scene_winQuoteDirectorStep(int);
+extern void scene_WinQuoteDirectorLoop(int);
 
 /* FUN_0015dc30 0x15DC30, 1136 bytes */
 #pragma push
@@ -151,7 +151,7 @@ void FUN_0015dc30(int p)
         snd_loadBank(1);
         g_9b4130 = 0;
         FUN_001a58d0();
-        scene_change(scene_winQuoteDirectorStep, p);
+        scene_change(scene_WinQuoteDirectorLoop, p);
         break;
     }
 }

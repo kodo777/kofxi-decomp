@@ -8,6 +8,7 @@ extern char g_35e710[];
 extern float rand_unitFloat(void);
 
 /* stage_buildRandomOrder 0x1507E0, 352 bytes */
+/* desc: picks 8 distinct random entries from per-slot candidate lists into g_92f310, which is later read as the stage id */
 void stage_buildRandomOrder(void)
 {
     int k;

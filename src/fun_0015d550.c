@@ -19,6 +19,7 @@ typedef struct Obj {
 } Obj;
 
 /* fx_toolBackTask 0x15D550, 576 bytes */
+/* desc: TOOL_BACK task: pulses the gradient background and spawns stripes in stages */
 void fx_toolBackTask(int *arg)
 {
     float m0[16];
@@ -55,22 +56,22 @@ void fx_toolBackTask(int *arg)
             switch (o->b4a) {
             case 0:
                 o->b4a++;
-                fx_createToolBackStripe(k[3], o->b48);
+                fx_createToolBackStripeTask(k[3], o->b48);
                 break;
             case 1:
                 o->b4a++;
-                fx_createToolBackStripe(k[2], o->b48);
-                fx_createToolBackStripe(k[4], o->b48);
+                fx_createToolBackStripeTask(k[2], o->b48);
+                fx_createToolBackStripeTask(k[4], o->b48);
                 break;
             case 2:
                 o->b4a++;
-                fx_createToolBackStripe(k[1], o->b48);
-                fx_createToolBackStripe(k[5], o->b48);
+                fx_createToolBackStripeTask(k[1], o->b48);
+                fx_createToolBackStripeTask(k[5], o->b48);
                 break;
             case 3:
                 o->b4a++;
-                fx_createToolBackStripe(k[0], o->b48);
-                fx_createToolBackStripe(k[6], o->b48);
+                fx_createToolBackStripeTask(k[0], o->b48);
+                fx_createToolBackStripeTask(k[6], o->b48);
                 break;
             }
         }

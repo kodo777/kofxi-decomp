@@ -3,8 +3,9 @@
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern void FUN_0018b4f0(char *);
 
-/* actor_partnerBlinkTask 0x163a50, 304 bytes */
-void actor_partnerBlinkTask(int arg)
+/* actor_partnerBlinkLoop 0x163a50, 304 bytes */
+/* desc: task state counting down byte +0x57c while toggling flag 4 on the linked actor */
+void actor_partnerBlinkLoop(int arg)
 {
     char *o;
     short r;

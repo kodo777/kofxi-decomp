@@ -39,8 +39,9 @@ extern void FUN_0013adf0(EL *l, unsigned short a, short b, short c, float f0,
 #define CALLC(S0) \
     FUN_0013adf0(&l, (unsigned short)(s->base + s->kind * 3 + 1), 8, 8, 0.0f, 0, 0, 128, 128, S0, 0, 0, 1.0f, 1.0f, 128, 128, -1, -1, -1, -1)
 
-/* menu_drawLeaderMemberTask 0x1380F0, 2912 bytes */
-void menu_drawLeaderMemberTask(int *arg)
+/* scene_LeaderSelectMemberTask 0x1380F0, 2912 bytes */
+/* desc: per-member task drawing leader select sprites with highlight and fade */
+void scene_LeaderSelectMemberTask(int *arg)
 {
     char buf[960];
     EL l;

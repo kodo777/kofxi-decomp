@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* scene_resetSystems 0x155940, 160 bytes */
+/* desc: between scenes: clears fade, tasks, sound slots and graphics queues */
 void scene_resetSystems(void)
 {
     gfx_setFadeColors(0, 0, 0);

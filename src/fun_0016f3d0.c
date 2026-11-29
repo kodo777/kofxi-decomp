@@ -7,7 +7,7 @@ extern void FUN_0016b500(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
 extern void FUN_0017ec50(void *);
-extern void fx_createToolBack(void *);
+extern void fx_createToolBackTask(void *);
 
 /* FUN_0016f3d0 0x16F3D0, 304 bytes */
 void FUN_0016f3d0(int *arg)
@@ -26,6 +26,6 @@ void FUN_0016f3d0(int *arg)
     obj->flags270 |= 0x4000;
     obj->b8c |= 0x3C;
     FUN_0017ec50(obj);
-    fx_createToolBack(obj);
+    fx_createToolBackTask(obj);
     FUN_00141b90(obj);
 }

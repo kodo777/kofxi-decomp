@@ -2,6 +2,7 @@
 #include "actor.h"
 
 /* actor_updateStageHalfFlags 0x1618e0, 208 bytes */
+/* desc: for every side member sets actor flag 0x2000 when x < 0x2a0 and 0x1000 to the previous value */
 void actor_updateStageHalfFlags(void)
 {
     int i;

@@ -5,6 +5,7 @@ extern unsigned short g_415ae0[9][4][3];             /* 0x132240 */
 float rand_unitFloat(void);             /* 0x19F120 */
 
 /* menu_buildRandomTeams 0x130980, 512 bytes */
+/* desc: fills the g_415ae0 table with random non-repeating picks from the 11 preset teams */
 void menu_buildRandomTeams(int arg)
 {
     signed char sel = -1;

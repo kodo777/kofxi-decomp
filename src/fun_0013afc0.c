@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* scene_debugPreGameLoop 0x13AFC0, 80 bytes */
-void scene_debugPreGameLoop(int p)
+/* scene_OrderSelectDebugLoop 0x13AFC0, 80 bytes */
+/* desc: runs the debug-print selector and changes to scene_GamePlay on a pad press */
+void scene_OrderSelectDebugLoop(int p)
 {
     scene_debugStageSelect();
     if (FUN_00171b30(0, 2) & 0x100) {

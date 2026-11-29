@@ -27,9 +27,10 @@ void scene_Continue(int p)
     side_setReady();
     g_9b4868 = 0;
     g_9b4850 = 0;
-    task_create(scene_continueDirectorTask, "cntDemoDirector", 9, 0, 0);
+    task_create(scene_ContinueDirectorTask, "cntDemoDirector", 9, 0, 0);
     scene_change(scene_ContinueLoop, p);
 }
+/* desc: loop step of scene_Continue, waits for the director done flag */
 void scene_ContinueLoop(int a)
 {
     if (g_9b4868 != 0) {
@@ -42,7 +43,7 @@ void FUN_00170ae0(int a)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
-    scene_continueRelease();
+    scene_ContinueRelease();
     scene_gotoNext(a);
 }
 /* scene_CntDemoB 0x170B20, 256 bytes */
@@ -62,7 +63,7 @@ void scene_CntDemoB(int p)
     v = g_9bdb00;
     side_setReady();
     if ((g_settings.flags & SETF_3) && (v & 3) != 3) {
-        q = task_create(scene_cntDemoBDirectorTask, "cntDemoDirector", 9, 4, 0)->work;
+        q = task_create(scene_CntDemoBDirectorTask, "cntDemoDirector", 9, 4, 0)->work;
         g_9b4828 = 0;
         *q = -1;
         scene_change(scene_CntDemoBLoop, p);

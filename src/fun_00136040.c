@@ -39,12 +39,13 @@ extern char s_3dc658[];
 extern char s_3dc668[];
 extern char s_3dc678[];
 extern char s_3dc688[];
-extern void menu_leaderCursorTask(void);
+extern void scene_LeaderSelectCursorTask(void);
 extern int FUN_00323b40(int, int);
 extern void side_resetByMode(void);
 
-/* menu_leaderSelectDirectorTask 0x136040, 2400 bytes */
-void menu_leaderSelectDirectorTask(void)
+/* scene_LeaderSelectDirectorLoop 0x136040, 2400 bytes */
+/* desc: loads leader select assets and creates the LSelLine and LSelCorsol tasks */
+void scene_LeaderSelectDirectorLoop(void)
 {
     int A[6][3] = { {0x34, 0, 0}, {0x96, 0x96, 0}, {0x96, 0x34, 0x96},
                     {0x1BC, 0, 0}, {0x15A, 0x15A, 0}, {0x15A, 0x1BC, 0x15A} };
@@ -115,13 +116,13 @@ void menu_leaderSelectDirectorTask(void)
         {
             Task *t0;
             Pb *pb;
-            t0 = task_create(menu_leaderCursorTask, s_3dc658, 11, 3, 0);
+            t0 = task_create(scene_LeaderSelectCursorTask, s_3dc658, 11, 3, 0);
             pb = t0->work;
             pb->b0 = 0;
             pb->b1 = 0;
             pb->b2 = -1;
             g_415c28[pb->b0] = t0;
-            t0 = task_create(menu_leaderCursorTask, s_3dc668, 11, 3, 0);
+            t0 = task_create(scene_LeaderSelectCursorTask, s_3dc668, 11, 3, 0);
             pb = t0->work;
             pb->b0 = 1;
             pb->b1 = 0;
@@ -131,7 +132,7 @@ void menu_leaderSelectDirectorTask(void)
         {
             Task *t0;
             Pc *pc;
-            t0 = task_create(menu_drawSideSpritesTask, s_3dc640, 12, 0x90, 0);
+            t0 = task_create(scene_LeaderSelectSideSpritesTask, s_3dc640, 12, 0x90, 0);
             pc = t0->work;
             pc->b0 = 0;
             pc->b1 = -1;
@@ -139,7 +140,7 @@ void menu_leaderSelectDirectorTask(void)
             pc->s6 = 0;
             pc->f8 = 0x41200000;
             g_415c00[pc->b0] = t0;
-            t0 = task_create(menu_drawSideSpritesTask, s_3dc678, 12, 0x90, 0);
+            t0 = task_create(scene_LeaderSelectSideSpritesTask, s_3dc678, 12, 0x90, 0);
             pc = t0->work;
             pc->b0 = 1;
             pc->b1 = -1;
@@ -152,7 +153,7 @@ void menu_leaderSelectDirectorTask(void)
             for (i = 0; i < g_sides[s].b05; i++) {
                 Pd *p;
                 int r = s * 3 + (g_sides[s].b05 - 1);
-                t = task_create(menu_drawLeaderMemberTask, s_3dc650, 13, 0xB4, 0);
+                t = task_create(scene_LeaderSelectMemberTask, s_3dc650, 13, 0xB4, 0);
                 p = (Pd *)t->work;
                 p->w0 = s;
                 p->w4 = i;

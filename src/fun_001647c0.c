@@ -8,6 +8,7 @@ extern void bullet_initWork(char *a, char *b, int c);
 extern void bullet_placeAtOwner(char *a, char *b);
 
 /* bullet_create 0x1647C0, 528 bytes */
+/* desc: creates the BUL_CTL and BULLET tasks and registers them in side slots */
 char *bullet_create(char *parent, int a1, void *fn1, void *fn2, short x, short y, char *p)
 {
     unsigned char side;

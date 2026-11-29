@@ -1,16 +1,17 @@
 #include "symbols.h"
 
 extern int FUN_00176da0(int);
-extern void result_taskCheckData(int);
+extern void result_loadCheckData(int);
 
-/* result_taskCheckLoad 0x176480, 112 bytes */
-void result_taskCheckLoad(int a)
+/* result_loadCheckLoad 0x176480, 112 bytes */
+/* desc: task state choosing between a load wait and the data check */
+void result_loadCheckLoad(int a)
 {
     int id = *(volatile unsigned char *)(*(int *)(a + 16) + 188);
     if (FUN_00176da0((short)id) != 0) {
         FUN_0019b970();
-        scene_change(result_taskWaitLoad, a);
+        scene_change(result_loadWaitLoad, a);
         return;
     }
-    scene_change(result_taskCheckData, a);
+    scene_change(result_loadCheckData, a);
 }

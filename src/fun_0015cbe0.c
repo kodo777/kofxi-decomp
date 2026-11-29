@@ -8,6 +8,7 @@ typedef struct Vtx16 {
     unsigned int color;
 } Vtx16;
 
+/* desc: adds or subtracts a per-channel delta on the selected vertices with clamping, returns whether it clamped */
 signed char gfx_stepQuadSideColor(Vtx16 *v, signed char sign, int mode, int delta)
 {
     unsigned char d[4];

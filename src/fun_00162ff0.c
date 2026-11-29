@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* side_countFreeExtraSlots 0x162FF0, 144 bytes */
+/* desc: counts zero entries among the member's two slots at side+0x90 */
 short side_countFreeExtraSlots(unsigned a)
 {
     unsigned char s = (a & 0xC) >> 2;

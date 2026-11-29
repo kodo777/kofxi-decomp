@@ -20,8 +20,9 @@ extern Task *g_415c08[2];
 extern Task *g_415c10[2];
 extern Task *g_415c18[2];
 
-/* menu_orderSelectDirectorTask 0x139620, 1840 bytes */
-void menu_orderSelectDirectorTask(void)
+/* scene_OrderSelectDirectorTask 0x139620, 1840 bytes */
+/* desc: task created with the name "OrderDirector"; state machine driving the order select screen */
+void scene_OrderSelectDirectorTask(void)
 {
     int i;
     int n;

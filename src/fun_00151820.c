@@ -42,6 +42,7 @@ extern void FUN_00153000(Rec *, int);
 extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);
 
 /* stage_createObjectTasks 0x151820, 592 bytes */
+/* desc: creates one stage object task per record in stage data chunk 11 */
 void stage_createObjectTasks(void *arg)
 {
     int n = (unsigned char)FUN_00152ee0();

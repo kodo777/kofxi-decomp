@@ -3,7 +3,8 @@ extern void FUN_0019f300(char *s);
 extern void FUN_0018f5a0(void);
 
 /* fun_00130770 0x130770, 112 bytes */
-void scene_rankingRelease(void)
+/* desc: frees the two ranking resources; called by the ranking exit handler */
+void scene_AttractRankingRelease(void)
 {
     int i;
 

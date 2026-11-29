@@ -2,9 +2,10 @@
 
 extern void FUN_0019f290(int);
 
-/* result_taskStart 0x1763F0, 64 bytes */
-void result_taskStart(int a)
+/* result_loadTask 0x1763F0, 64 bytes */
+/* desc: first state of the task made by result_createTask */
+void result_loadTask(int a)
 {
     FUN_0019f290(0);
-    scene_change(result_taskCheckLoad, a);
+    scene_change(result_loadCheckLoad, a);
 }

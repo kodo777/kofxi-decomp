@@ -2,6 +2,7 @@
 
 typedef struct HB { struct HB *next; int size; } HB;
 
+/* desc: first-fit allocation from the task work heap; used by task_create */
 void *task_allocWork(int n)
 {
     int sz;

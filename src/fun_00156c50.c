@@ -3,6 +3,7 @@
 extern signed char g_9b4070[];
 
 /* fx_opWaitTimerByMode 0x156C50, 208 bytes */
+/* desc: script op: mode-dependent wait on the +0x266 timer (default 180), checking pause bits and the dim counter */
 int fx_opWaitTimerByMode(unsigned char *a, char *b)
 {
     unsigned int t;

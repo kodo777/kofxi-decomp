@@ -48,6 +48,7 @@ void scene_AttractLeaderSel(int p)
     scene_change(scene_LeaderSelectLoop, p);
 }
 /* menu_shouldSkipLeaderSelect 0x1347F0, 96 bytes */
+/* desc: predicate that makes scene_LeaderSelect go straight to gameplay */
 int menu_shouldSkipLeaderSelect(void)
 {
     if (g_sceneId == 0x102) {

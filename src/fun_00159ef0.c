@@ -13,7 +13,7 @@ O159ef0 *FUN_00159ef0(int a0, O159ef0 *o)
     O159ef0 *r;
     if (g_settings.flags & 2) {
         s = o->p;
-        r = fx_createEffectTask(o, 0, fx_scriptTaskSimple, 0, 0, 0);
+        r = fx_createEffectTask(o, 0, fx_scriptSimpleTask, 0, 0, 0);
         if (r) {
             S159ef0 *t = r->p;
             unsigned d = s->dc & 0x3f;

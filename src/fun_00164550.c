@@ -2,6 +2,7 @@
 #include "scene.h"
 
 /* bullet_findFreeSlot 0x164550, 144 bytes */
+/* desc: returns the first zero index in the side's wc0 table, or -1 */
 short bullet_findFreeSlot(unsigned int arg)
 {
     int i = 0;

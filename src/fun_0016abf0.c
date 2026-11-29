@@ -7,6 +7,7 @@ extern SceneFn g_3631a0[];
 extern void (*g_3631c0[])(char *);
 
 /* actor_startPartnerAnim 0x16ABF0, 832 bytes */
+/* desc: applies pending anim h0f0 to the partner object, runs its handlers and adds gauge gains */
 void actor_startPartnerAnim(char *p)
 {
     unsigned char a = 0, b = 0;

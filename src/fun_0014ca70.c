@@ -3,6 +3,7 @@
 
 
 /* slots_clearEntry 0x14CA70, 128 bytes */
+/* desc: zeroes the state fields of one g_slots entry */
 void slots_clearEntry(unsigned char a)
 {
     g_slots[a].f0 = 0;

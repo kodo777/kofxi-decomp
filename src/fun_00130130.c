@@ -9,7 +9,7 @@ void FUN_00130130(int a)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
-    scene_rankingRelease();
+    scene_AttractRankingRelease();
     FUN_001548d0();
     scene_gotoNext(a);
 }

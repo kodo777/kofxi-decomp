@@ -18,8 +18,9 @@ extern int FUN_00323b40(int a, int b);
 extern int FUN_00189e10(int);
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* scene_winQuoteDirectorStep 0x15E0A0, 1200 bytes */
-void scene_winQuoteDirectorStep(void)
+/* scene_WinQuoteDirectorLoop 0x15E0A0, 1200 bytes */
+/* desc: phase machine on g_9b4130 used with the win quote scenes; sets g_9b4138 when finished */
+void scene_WinQuoteDirectorLoop(void)
 {
     unsigned short r;
 

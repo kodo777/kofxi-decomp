@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* result_setDataPointers 0x176330, 64 bytes */
+/* desc: sets work pointers from offsets in the loaded block g_9baf68 */
 void result_setDataPointers(int *p)
 {
     if (g_9baf68 != 0) {

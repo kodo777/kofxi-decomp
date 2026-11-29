@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* actor_clearShake 0x1619B0, 32 bytes */
+/* desc: zeroes the counter, amplitudes and offsets of the actor+0x5f8 record that FUN_00161a40 steps as an alternating offset */
 void actor_clearShake(short *p)
 {
     p[0] = 0;

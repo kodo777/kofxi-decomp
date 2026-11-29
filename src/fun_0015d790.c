@@ -8,8 +8,9 @@ extern signed char g_9b4070[];
 extern signed char g_9b4074;
 void gfx_makeVertex(V4 *d, float x, int w, float y, float z);
 
-/* fx_createToolBack 0x15D790, 496 bytes */
-void fx_createToolBack(Actor *o)
+/* fx_createToolBackTask 0x15D790, 496 bytes */
+/* desc: creates the TOOL_BACK background task for an actor's side if not already active */
+void fx_createToolBackTask(Actor *o)
 {
     Task *t;
     V4 *p;

@@ -7,6 +7,7 @@
 typedef struct Hd { struct Hd *next; int size; } Hd;
 
 /* task_freeWork 0x156140, 192 bytes */
+/* desc: frees a task work block and merges it with its neighbours */
 void task_freeWork(Hd *cur)
 {
     Hd *t, *prev, *n;

@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* gfx_makeVertex 0x15CA40, 64 bytes */
+/* desc: builds a 4-word vertex from x, colour, y, z */
 void gfx_makeVertex(float *d, float x, int w, float y, float z)
 {
     volatile float v[4];

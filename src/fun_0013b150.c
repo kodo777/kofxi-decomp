@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* menu_colorFromButtons 0x13B150, 160 bytes */
+/* desc: maps pad button bits plus modifier bits to an index 0..13; used by character and leader select */
 unsigned char menu_colorFromButtons(unsigned short arg0)
 {
     int a1 = 0;

@@ -2,6 +2,7 @@
 extern unsigned char FUN_0013b010(unsigned char a, unsigned char b);
 
 /* side_resetTeamWithChara 0x137130, 304 bytes */
+/* desc: resets a side's leader fields and sets all three member slots to the given chara */
 void side_resetTeamWithChara(int arg0, int arg1)
 {
     int i;

@@ -18,6 +18,7 @@ typedef struct Obj {
 } Obj;
 
 /* fx_toolBackStripeTask 0x15CF70, 416 bytes */
+/* desc: TOOL_BACK task that moves and draws one gradient quad until its life expires */
 void fx_toolBackStripeTask(int *arg)
 {
     Obj *o;
@@ -55,7 +56,7 @@ void fx_toolBackStripeTask(int *arg)
             FUN_00155ca0(arg);
         }
         if (o->b49 == 5) {
-            fx_createToolBackStripe(o->f44, o->b48);
+            fx_createToolBackStripeTask(o->f44, o->b48);
         }
     } else {
         g_9b4074 = 0;

@@ -8,6 +8,7 @@ extern unsigned char *FUN_00189fe0();
 extern char g_3d0a18[];
 
 /* bullet_initWork 0x1641B0, 784 bytes */
+/* desc: fills a BULLET/EFFECT work from the owner's position, ids and fields, or from defaults */
 void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
 {
     unsigned char *s0 = *(unsigned char **)(a0 + 16);

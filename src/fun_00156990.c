@@ -16,6 +16,7 @@ extern FadeEnt g_9b4080[];
 extern signed char g_9b4070[];
 
 /* fx_opBeginScreenDim 0x156990, 256 bytes */
+/* desc: script op: sets the black/white/red fade colour, flags all actors and raises the per-side counter */
 int fx_opBeginScreenDim(unsigned char *p, Obj *o)
 {
     unsigned char m = *p;

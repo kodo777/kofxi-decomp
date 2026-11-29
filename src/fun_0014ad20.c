@@ -36,6 +36,7 @@ int FUN_0014ad20(unsigned short a, int b)
     return 1;
 }
 /* file_loadAfsSync 0x14ADF0, 352 bytes */
+/* desc: blocking ADXF read of an AFS file id with retry on "ADXF_ReadNw Read Err"; returns the sector-rounded size */
 unsigned long file_loadAfsSync(unsigned short a, int b)
 {
     int h;

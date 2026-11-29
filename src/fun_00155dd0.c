@@ -6,6 +6,7 @@ extern char s_3dd248[];
 int FUN_00129e28(char *a, char *b);
 
 /* task_runAll 0x155DD0, 528 bytes */
+/* desc: runs every task in all priority lists, only "PAUSE" tasks when paused, then merges the work heap */
 void task_runAll(void)
 {
     int i;

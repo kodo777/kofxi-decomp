@@ -17,6 +17,7 @@ typedef struct Obj5C0 {
 } Obj5C0;
 
 /* actor_resetFxState 0x15C5C0, 64 bytes */
+/* desc: actor init helper resetting the +0x59c..+0x5d0 fields later used by the fx commands */
 void actor_resetFxState(Obj5C0 *o)
 {
     o->f59c &= 0x18;

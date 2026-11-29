@@ -6,6 +6,7 @@ struct E { unsigned short v; unsigned short pad[5]; };
 struct S { unsigned char pad[0x20]; struct E e[74]; };
 
 /* aft_start 0x161F40, 240 bytes */
+/* desc: fills the AFT control work parameters and resets its 74 history entries */
 int aft_start(int a0, short a1, short a2, short a3, short a4, int a5)
 {
     unsigned char *p = aft_getWork();

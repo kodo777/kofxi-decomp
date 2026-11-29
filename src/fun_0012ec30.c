@@ -1,6 +1,7 @@
 #include "symbols.h"
 
 /* gfx_tryLoadCharaPalettes 0x12EC30, 208 bytes */
+/* desc: fetches the chara's palette file and calls the palette pair loader unless that side already has the chara */
 int gfx_tryLoadCharaPalettes(unsigned char *p, int kind)
 {
     switch ((unsigned char)kind) {

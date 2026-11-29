@@ -6,6 +6,7 @@ extern void FUN_0018b4f0(char *);
 extern void actor_partnerTask(int);
 
 /* actor_partnerFollowTask 0x163940, 272 bytes */
+/* desc: task state copying the owner's x and facing to the linked actor until an owner flag clears */
 void actor_partnerFollowTask(int arg)
 {
     char *p;

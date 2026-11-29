@@ -44,6 +44,7 @@ extern PEnt *FUN_0018a040(int);
 extern short g_9bda60;
 
 /* fx_opWaitConditions 0x157120, 832 bytes */
+/* desc: script op: 16-bit mask of conditions and per-tick actions, advances when an end condition holds */
 int fx_opWaitConditions(unsigned char *a, PObj *obj)
 {
     unsigned int flags;

@@ -12,6 +12,7 @@ extern void file_loadAfsSync(int, void (*)(void));
 extern void FUN_001284a8(char *, ...);
 
 /* snd_loadBank 0x14BC30, 224 bytes */
+/* desc: loads a sound bank if not current and prints "SOUND : [%02X] %s AcxReadStart" */
 void snd_loadBank(unsigned char a)
 {
     int i = a;
