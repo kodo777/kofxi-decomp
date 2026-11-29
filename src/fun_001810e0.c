@@ -74,7 +74,7 @@ extern char *FUN_0018a010(unsigned int id);
 extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
 extern short FUN_0017fed0(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
 extern short FUN_0017fe30(O1810 *a, int b, unsigned char c, unsigned short *out);
-extern signed char FUN_0017fba0(O1810 *p, int a, int b);
+extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
 extern short FUN_00180640(O1810 *a, void *b);
 extern void FUN_0018b4f0(O1810 *p);
 extern int FUN_0018b570(O1810 *p);
@@ -184,7 +184,7 @@ short FUN_001810e0(O1810 *o)
                 o->f530 |= 0x800;
                 break;
             }
-            o->f57d = FUN_0017fba0(o, 0, 0);
+            o->f57d = actor_lookupHitStopValue(o, 0, 0);
             o->f39a += 2;
         } else if (o->f36d == 0x6f) {
             r = -1;
@@ -192,7 +192,7 @@ short FUN_001810e0(O1810 *o)
             o->f57d = 0;
         } else {
             r = o->f50c = FUN_00180640(o, &o->f36c);
-            o->f57d = FUN_0017fba0(o, 0, 1);
+            o->f57d = actor_lookupHitStopValue(o, 0, 1);
         }
         if (o->f530 & 0x400) {
             FUN_0018b4f0(o);
@@ -205,7 +205,7 @@ short FUN_001810e0(O1810 *o)
             FUN_00180130(o);
             FUN_0018c780(o, 1);
             o->f57e = 1;
-            o->f57d = FUN_0017fba0(o, 0, 2);
+            o->f57d = actor_lookupHitStopValue(o, 0, 2);
             FUN_00180c40(o, o->f57d, 0);
             FUN_00180170(o);
             o->f534 = 0;
@@ -219,7 +219,7 @@ short FUN_001810e0(O1810 *o)
             FUN_00180130(o);
             FUN_0018c780(o, 2);
             o->f57e = 0;
-            o->f57d = FUN_0017fba0(o, 0, 0);
+            o->f57d = actor_lookupHitStopValue(o, 0, 0);
             FUN_00180c40(o, o->f57d, 0);
             FUN_00180170(o);
             if (!(o->f36e & 0x10)) {
@@ -312,7 +312,7 @@ short FUN_001810e0(O1810 *o)
             if (o->f368 >= 0x70)
                 o->f39a++;
         }
-        o->f57d = FUN_0017fba0(o, 1, 0);
+        o->f57d = actor_lookupHitStopValue(o, 1, 0);
         FUN_00180c40(o, o->f57d, 0);
     }
     FUN_00180170(o);

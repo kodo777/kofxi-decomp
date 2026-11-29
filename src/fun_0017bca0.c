@@ -2,7 +2,8 @@
 extern void scene_gotoNext(int a);
 
 /* fun_0017bca0 0x17BCA0, 112 bytes */
-void FUN_0017bca0(int a)
+/* desc: Last state of scene_AttractTitle: runs the result clear and goes to the next scene. */
+void scene_AttractTitleExit(int a)
 {
     if (result_getClearState() == 0) {
         result_startClear();

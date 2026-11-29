@@ -654,37 +654,37 @@ void scene_Id307_C(int);                                                        
 void FUN_0017b920(int);                                                                    /* 0x17B920 */
 void FUN_0017baa0(int);                                                                    /* 0x17BAA0 */
 void scene_AttractTitle(int);                                                              /* 0x17BB20 */
-void FUN_0017bbd0(int);                                                                    /* 0x17BBD0 */
-void FUN_0017bca0(int);                                                                    /* 0x17BCA0 */
+void scene_AttractTitleLoop(int);                                                                    /* 0x17BBD0 */
+void scene_AttractTitleExit(int);                                                                    /* 0x17BCA0 */
 void scene_Id307_D(int);                                                                   /* 0x17BD10 */
 void FUN_0017bdb0(int);                                                                    /* 0x17BDB0 */
 void FUN_0017be50(int);                                                                    /* 0x17BE50 */
 void scene_NameEntry(int);                                                                 /* 0x17BF20 */
-void FUN_0017bfa0(int);                                                                    /* 0x17BFA0 */
-void FUN_0017c0a0(void);                                                                   /* 0x17C0A0 */
-void FUN_0017c2b0(void);                                                                   /* 0x17C2B0 */
-int FUN_0017c330(unsigned int);                                                            /* 0x17C330 */
-int FUN_0017c410(unsigned short);                                                          /* 0x17C410 */
-void FUN_0017cff0(unsigned char);                                                          /* 0x17CFF0 */
-int FUN_0017d260(int);                                                                     /* 0x17D260 */
+void scene_NameEntryLoop(int);                                                                    /* 0x17BFA0 */
+void scene_NameEntryInit(void);                                                                   /* 0x17C0A0 */
+void scene_NameEntryStepSides(void);                                                                   /* 0x17C2B0 */
+int menu_findScoreRank(unsigned int);                                                            /* 0x17C330 */
+int menu_findStreakRank(unsigned short);                                                          /* 0x17C410 */
+void scene_NameEntryInsertRecord(unsigned char);                                                          /* 0x17CFF0 */
+int scene_NameEntryCheckBannedName(int);                                                                     /* 0x17D260 */
 void FUN_0017d790(unsigned char *, int);                                                   /* 0x17D790 */
-void FUN_0017d830(unsigned char *);                                                        /* 0x17D830 */
-void FUN_0017d950(unsigned char *);                                                        /* 0x17D950 */
+void side_collectMemberStateRequests(unsigned char *);                                                        /* 0x17D830 */
+void side_applyMemberStateRequests(unsigned char *);                                                        /* 0x17D950 */
 void FUN_0017dba0(void);                                                                   /* 0x17DBA0 */
 void FUN_0017dbb0(void);                                                                   /* 0x17DBB0 */
-void FUN_0017dbc0(int *);                                                                  /* 0x17DBC0 */
-void FUN_0017df10(void *);                                                                 /* 0x17DF10 */
-void FUN_0017e2d0(int);                                                                    /* 0x17E2D0 */
-void FUN_0017e540(int *);                                                                  /* 0x17E540 */
-void FUN_0017e6d0(void);                                                                   /* 0x17E6D0 */
+void side_directorSetup(int *);                                                                  /* 0x17DBC0 */
+void side_directorWaitStart(void *);                                                                 /* 0x17DF10 */
+void side_directorResultPose(int);                                                                    /* 0x17E2D0 */
+void side_directorResultWait(int *);                                                                  /* 0x17E540 */
+void side_directorIdle(void);                                                                   /* 0x17E6D0 */
 void FUN_0017e6e0(char *);                                                                 /* 0x17E6E0 */
 void FUN_0017e780(void);                                                                   /* 0x17E780 */
 void FUN_0017e790(char *, int);                                                            /* 0x17E790 */
-void FUN_0017e800(void);                                                                   /* 0x17E800 */
+void actor_queueDraw(void);                                                                   /* 0x17E800 */
 void FUN_0017e810(int);                                                                    /* 0x17E810 */
 void FUN_0017e850(void);                                                                   /* 0x17E850 */
 void FUN_0017e940(void);                                                                   /* 0x17E940 */
-void FUN_0017ec90(void);                                                                   /* 0x17EC90 */
+void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
 void FUN_0017fa60(char *);                                                                 /* 0x17FA60 */
 void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
 int FUN_00180190(char *, char *);                                                          /* 0x180190 */

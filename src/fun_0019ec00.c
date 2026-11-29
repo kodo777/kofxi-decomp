@@ -12,7 +12,7 @@ void FUN_0019ec00(void)
     g_9bda88 = g_9bda88 & 0xFFFE;
     for (i = 0; i < 4; i++) {
         if (g_9bdb10 & (1 << i)) {
-            r = FUN_0017c330(g_sides[i].i44);
+            r = menu_findScoreRank(g_sides[i].i44);
             if (r < 10) {
                 g_9bda88 = g_9bda88 | 1;
                 g_9bb828[i] = r;

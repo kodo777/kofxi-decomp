@@ -5,14 +5,14 @@
  * g_9bd9d0, g_9bdad8, g_9bdae0, g_9bdb00, ...), each holding one byte/halfword: those were separate globals in the
  * original and stay scalars (declared in src/symbols.h). Aggregates are only the slots holding more than one
  * accessed element:
- *   0x9BDA58  per-side bytes (g_9bda58[i] |= 1/2 in FUN_0017c0a0)                       confirmed array
+ *   0x9BDA58  per-side bytes (g_9bda58[i] |= 1/2 in scene_NameEntryInit)                       confirmed array
  *   0x9BDB50  4 x 0x248-byte per-side records (Side g_sides[4])                          confirmed stride
  * Member confidence: confirmed = type and offset seen in matched code and asm, likely = offset/type from the asm only,
  * guess = meaning inferred. Unknown ranges are padding. */
 #ifndef SCENE_H
 #define SCENE_H
 
-/* 0x9BDA58: per-side result bits. FUN_0017c0a0 sets bit 1 (FUN_0017c330(side.i44) < 10) or bit 2 (FUN_0017c410(side.h14) < 10);
+/* 0x9BDA58: per-side result bits. scene_NameEntryInit sets bit 1 (menu_findScoreRank(side.i44) < 10) or bit 2 (menu_findStreakRank(side.h14) < 10);
  * several scene inits clear [0] and [1]. Index is the side (< g_9bdaa0). 2 elements accessed directly (confirmed). */
 extern unsigned char g_9bda58[];
 
@@ -55,7 +55,7 @@ typedef struct Side {
     unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in FUN_00187a20, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
     unsigned char pad10[0x12 - 0x10];
     unsigned short h12;        /* 0x012 lhu/sh (likely) */
-    unsigned short h14;        /* 0x014 passed to FUN_0017c410 in endless mode (confirmed) */
+    unsigned short h14;        /* 0x014 passed to menu_findStreakRank in endless mode (confirmed) */
     unsigned short h16;        /* 0x016 sh (likely) */
     unsigned char pad18[0x1c - 0x18];
     unsigned short h1c, h1e, h20, h22; /* 0x01C..0x022 sh, cleared by FUN_00353500 */
@@ -71,7 +71,7 @@ typedef struct Side {
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char b40;         /* 0x040 lbu/sb, ++ with i38 carry on (b40 & 3) == 3 by FUN_001905b0 (likely) */
     unsigned char pad41[0x44 - 0x41];
-    int           i44;        /* 0x044 passed to FUN_0017c330 (confirmed) */
+    int           i44;        /* 0x044 passed to menu_findScoreRank (confirmed) */
     int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */
     int           i4c;         /* 0x04C lw/sw; += g_9bda90[side] when bit side of g_9bdb00 is set, copied to i44 by FUN_0030da70 (confirmed int) */
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by menu_saveLeaderDoneFlags (confirmed) */

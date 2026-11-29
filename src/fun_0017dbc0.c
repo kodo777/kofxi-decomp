@@ -1,10 +1,11 @@
 #include "symbols.h"
 extern void FUN_0018a010(int a);
 extern int FUN_0018e400(int a, int b, unsigned short c);
-extern void FUN_0017dac0(int *a);
+extern void side_directorRequestNextPhase(int *a);
 
-/* FUN_0017dbc0 0x17DBC0, 848 bytes */
-void FUN_0017dbc0(int *arg0)
+/* side_directorSetup 0x17DBC0, 848 bytes */
+/* desc: First side director phase: places the team members, picks their starting animations and requests their states. */
+void side_directorSetup(int *arg0)
 {
     int s;
     int i;
@@ -93,6 +94,6 @@ void FUN_0017dbc0(int *arg0)
         q++;
         t++;
     } while (i < 3);
-    FUN_0017d950(p);
-    FUN_0017dac0(arg0);
+    side_applyMemberStateRequests(p);
+    side_directorRequestNextPhase(arg0);
 }

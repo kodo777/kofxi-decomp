@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017fba0 0x17FBA0, 128 bytes */
-unsigned char FUN_0017fba0(char *a0, int a1, int a2)
+/* actor_lookupHitStopValue 0x17FBA0, 128 bytes */
+/* desc: Looks up a per-strength byte from g_363c60 using the attacker's level nibble, used as the actor's hit-freeze value. */
+unsigned char actor_lookupHitStopValue(char *a0, int a1, int a2)
 {
     int idx;
 

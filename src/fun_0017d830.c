@@ -6,8 +6,9 @@ typedef struct SlotSide { unsigned char pad[5]; unsigned char cnt; unsigned char
 
 #define SIDES ((SlotSide *)g_sides)
 
-/* FUN_0017d830 0x17d830, 288 bytes */
-void FUN_0017d830(unsigned char *arg0)
+/* side_collectMemberStateRequests 0x17d830, 288 bytes */
+/* desc: Moves state requests posted by the side's member and extra objects into the side director's work area. */
+void side_collectMemberStateRequests(unsigned char *arg0)
 {
   int i = 0;
   int off = (*arg0) * 0x248;

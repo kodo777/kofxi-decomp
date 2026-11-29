@@ -16,7 +16,7 @@
 #define FUN_0017d790 FUN_0017d790_shared_h
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define FUN_0017e850 FUN_0017e850_shared_h
-#define FUN_0017ec90 FUN_0017ec90_shared_h
+#define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define FUN_00184cc0 FUN_00184cc0_shared_h
 #define FUN_00184da0 FUN_00184da0_shared_h
@@ -52,7 +52,7 @@
 #define FUN_0017d790 FUN_0017d790_shared_h
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define FUN_0017e850 FUN_0017e850_shared_h
-#define FUN_0017ec90 FUN_0017ec90_shared_h
+#define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define FUN_00184cc0 FUN_00184cc0_shared_h
 #define FUN_00184da0 FUN_00184da0_shared_h
@@ -89,7 +89,7 @@
 #undef FUN_0017d790
 #undef FUN_0017dba0
 #undef FUN_0017e850
-#undef FUN_0017ec90
+#undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef FUN_00184cc0
 #undef FUN_00184da0
@@ -125,7 +125,7 @@
 #undef FUN_0017d790
 #undef FUN_0017dba0
 #undef FUN_0017e850
-#undef FUN_0017ec90
+#undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef FUN_00184cc0
 #undef FUN_00184da0
@@ -227,7 +227,7 @@ extern void FUN_0033a790(void);
 extern void practice_applyGaugeMode(void);
 extern void FUN_0033a950(void);
 
-extern void FUN_0017ec90(void);
+extern void actor_updateLinkedPairs(void);
 extern void FUN_00161570(void);
 extern void obj_applyWorldShiftWithCam(void);
 extern void FUN_0031ff90(void);
@@ -532,7 +532,7 @@ void FUN_0030e8d0(int arg)
     g_9bcec0 = 0;
     g_9b4510 = 0;
     g_9b4508 = 0;
-    task_create(FUN_0017ec90, s_403628, 36, 0, 0);
+    task_create(actor_updateLinkedPairs, s_403628, 36, 0, 0);
     task_create(FUN_00161570, s_403628, 36, 0, 0);
     task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
     task_create(FUN_0031ff90, s_403628, 36, 0, 0);

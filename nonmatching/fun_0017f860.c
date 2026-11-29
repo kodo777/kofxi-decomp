@@ -12,7 +12,7 @@ extern W24 g_9bb868[];
 extern W24 g_9bb86c[], g_9bb870[];
 extern H24 g_9bb874[];
 extern ObjDC *FUN_00189fe0(int);
-extern int FUN_0017f730(ObjDC *);
+extern int actor_isTaskRefStale(ObjDC *);
 
 /* FUN_0017f860 0x17F860, 512 bytes */
 void FUN_0017f860(Owner *o, unsigned short flag)
@@ -32,7 +32,7 @@ void FUN_0017f860(Owner *o, unsigned short flag)
                 a = FUN_00189fe0(fl);
                 o->p518 = a;
             }
-            if (FUN_0017f730(a))
+            if (actor_isTaskRefStale(a))
                 o->p518 = 0;
         }
         b = o->p51c ? o->p51c : 0;

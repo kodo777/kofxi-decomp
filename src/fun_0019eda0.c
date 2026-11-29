@@ -10,7 +10,7 @@ extern unsigned short g_9bb6c0[];
 void FUN_0019eda0(unsigned char a)
 {
     int i = a;
-    int r = FUN_0017c330(g_sides[i].i44);
+    int r = menu_findScoreRank(g_sides[i].i44);
     if (r < 10) {
         unsigned char *p = &g_9bda58[i];
         unsigned char t;

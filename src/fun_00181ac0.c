@@ -18,7 +18,7 @@ typedef struct KO {
     unsigned int f530;
 } KO;
 
-extern unsigned char FUN_0017f730(int v);
+extern unsigned char actor_isTaskRefStale(int v);
 extern short FUN_00180e60(KO *o);
 extern short FUN_001810e0(KO *o);
 extern short FUN_00180740(KO *o);
@@ -30,8 +30,8 @@ short FUN_00181ac0(KO *o)
 {
     short r = -1;
     short t;
-    if (FUN_0017f730(o->f518)) o->f518 = 0;
-    if (FUN_0017f730(o->f51c)) o->f51c = 0;
+    if (actor_isTaskRefStale(o->f518)) o->f518 = 0;
+    if (actor_isTaskRefStale(o->f51c)) o->f51c = 0;
     if (o->f530 & 0x40000) {
         if (o->f8c & 0x80) o->f8c = o->f8c & 0x7f;
         else o->f8c = o->f8c | 0x80;

@@ -41,7 +41,8 @@ extern void FUN_00180070(XEnt *);
 extern int FUN_001601b0(void *);
 extern void FUN_00181a20(int);
 
-void FUN_0017ec90(void)
+/* desc: Walks the table of linked actor records and copies positions and facing between the paired actors. */
+void actor_updateLinkedPairs(void)
 {
     int i, j;
     XRec *r;

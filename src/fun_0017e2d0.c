@@ -1,13 +1,15 @@
 #include "symbols.h"
 #include "scene.h"
-extern void FUN_0017dac0(int a);
+extern void side_directorRequestNextPhase(int a);
 extern void FUN_0018a010(int a);
 extern int FUN_0018e400(int a, int b, int c);
 extern void FUN_0012fe90(int a, int b);
 extern short g_9bda30;
 
-/* FUN_0017e2d0 0x17E2D0, 624 bytes */
-void FUN_0017e2d0(int a)
+/* side_directorResultPose 0x17E2D0, 624 bytes */
+/* desc: Side director phase that starts the end-of-round pose on the current member, depending on whether it is knocked out and
+ * whether the side won. */
+void side_directorResultPose(int a)
 {
     unsigned char *t = *(unsigned char **)(a + 16);
     unsigned char id = *t;
@@ -19,19 +21,19 @@ void FUN_0017e2d0(int a)
     u = *(unsigned char **)((char *)g_sides[id].w64[0] + 16);
     *(int *)(u + 0x494) = *(int *)(u + 0x494) & 0xF7FFFFFF;
     *(int *)(u + 0x270) = *(int *)(u + 0x270) & ~0x2600;
-    FUN_0017d830(t);
+    side_collectMemberStateRequests(t);
     for (i = 0; i < g_sides[*t].b05; i++) {
         t[10 + i] = t[16 + i];
         t[16 + i] = 0xff;
     }
-    FUN_0017d950(t);
+    side_applyMemberStateRequests(t);
     if (g_1d4d918 & 0x20) {
         if (u[0x4f0] & 0x80) {
             unsigned short h = *(unsigned short *)(u + 0xec);
             if (h >= 0x12b && h < 0x12e) {
                 *flag = 0xff;
-                FUN_0017d950(t);
-                FUN_0017dac0(a);
+                side_applyMemberStateRequests(t);
+                side_directorRequestNextPhase(a);
             }
         } else {
             if (*(unsigned short *)(u + 0xec) == 0 || g_9bda30 < 0) {
@@ -50,8 +52,8 @@ void FUN_0017e2d0(int a)
                 }
                 u[0xf6] = 0xff;
                 t[(((*(unsigned *)(u + 0xdc)) & 0x30) >> 4) + 10] = 1;
-                FUN_0017d950(t);
-                FUN_0017dac0(a);
+                side_applyMemberStateRequests(t);
+                side_directorRequestNextPhase(a);
             }
         }
     }

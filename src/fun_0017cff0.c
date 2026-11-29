@@ -3,8 +3,9 @@
 typedef struct { short x, y, z; char c6, c7, c8, c9; int w; } RecA;
 typedef struct { short x, y, z; char c6, c7, c8, c9; unsigned short w; } RecB;
 
-/* FUN_0017cff0 0x17CFF0, 624 bytes */
-void FUN_0017cff0(unsigned char id)
+/* scene_NameEntryInsertRecord 0x17CFF0, 624 bytes */
+/* desc: Shifts the ranking tables down and inserts the side's new record at its rank. */
+void scene_NameEntryInsertRecord(unsigned char id)
 {
     int off = id * 0x248;
     unsigned char *p = (unsigned char *)((char *)&g_sides[0].member[0].m01 + off);

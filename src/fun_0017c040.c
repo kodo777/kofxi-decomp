@@ -3,8 +3,9 @@
 extern unsigned short g_9bda88;
 extern void scene_gotoNext(int a);
 
-/* FUN_0017c040 0x17C040, 96 bytes */
-void FUN_0017c040(int a)
+/* scene_NameEntryExit 0x17C040, 96 bytes */
+/* desc: Last state of scene_NameEntry: resets tasks and slots and goes to the next scene. */
+void scene_NameEntryExit(int a)
 {
     g_9bd9d0 = 0xFF;
     task_initPool();

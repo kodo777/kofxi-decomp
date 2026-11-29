@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern unsigned short FUN_00171b30(int a, int b);
 
-/* FUN_0017e540 0x17E540, 400 bytes */
-void FUN_0017e540(int *arg0)
+/* side_directorResultWait 0x17E540, 400 bytes */
+/* desc: Side director phase that watches for a button press or both sides finishing and then sets the skip/done flag. */
+void side_directorResultWait(int *arg0)
 {
     int i;
     unsigned char n;
@@ -32,7 +33,7 @@ void FUN_0017e540(int *arg0)
     } else {
         r = FUN_00171b30(FUN_00171ab0(s), 2);
     }
-    FUN_0017d830(p);
+    side_collectMemberStateRequests(p);
     if (r & 0x1f00) g_1d4d918 |= 0x40;
     h = *(unsigned short *)((char *)&g_sides[0].h12 + off);
     if ((h & 1) || (h & 2)) ((unsigned char *)&g_9bb838)[s] = 0xff;

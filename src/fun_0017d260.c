@@ -3,8 +3,9 @@
 extern char g_3638a0[][4];
 int FUN_00129e28(char *a, int b);
 
-/* FUN_0017d260 0x17D260, 128 bytes */
-int FUN_0017d260(int arg)
+/* scene_NameEntryCheckBannedName 0x17D260, 128 bytes */
+/* desc: Compares the entered name against a list of 20 strings and returns 0 on a match, 2 otherwise. */
+int scene_NameEntryCheckBannedName(int arg)
 {
     int ret = 2;
     unsigned char i = 0;

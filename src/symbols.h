@@ -111,7 +111,7 @@ extern unsigned char  g_9bdac0[];     /* 0x9BDAC0, per-slot bytes */
 extern unsigned char  g_9bda90[];     /* 0x9BDA90, per-slot bytes */
 void FUN_001a0400(int slot);          /* 0x1A0400 */
 void FUN_001a0cf0(void);              /* 0x1A0CF0 */
-void FUN_0017c040(int p);             /* 0x17C040 */
+void scene_NameEntryExit(int p);             /* 0x17C040 */
 void FUN_0019ffc0(int slot);         /* 0x19FFC0 */
 
 extern char g_1cc2180[], g_1cc1e80[];  /* 0x1CC2180, 0x1CC1E80 */

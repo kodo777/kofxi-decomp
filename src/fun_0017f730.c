@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017f730 0x17F730, 304 bytes */
-unsigned char FUN_0017f730(int *obj)
+/* actor_isTaskRefStale 0x17F730, 304 bytes */
+/* desc: Returns 1 if the pointer is null or no longer matches any of its side's member or extra tasks. */
+unsigned char actor_isTaskRefStale(int *obj)
 {
     int found = 0;
     unsigned char side;

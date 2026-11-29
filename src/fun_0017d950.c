@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0017d950 0x17D950, 368 bytes */
-void FUN_0017d950(unsigned char *p)
+/* side_applyMemberStateRequests 0x17D950, 368 bytes */
+/* desc: Switches each member task with a pending request to the new state's handler and runs that state's entry hook. */
+void side_applyMemberStateRequests(unsigned char *p)
 {
     int i;
     for (i = 0; i < g_sides[*p].b05; i++) {

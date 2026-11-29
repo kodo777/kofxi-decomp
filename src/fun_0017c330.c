@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017c330 0x17C330, 224 bytes */
-int FUN_0017c330(unsigned arg)
+/* menu_findScoreRank 0x17C330, 224 bytes */
+/* desc: Returns the position (0-9) the given score would take in the current mode's ranking table, or 10 if it does not place. */
+int menu_findScoreRank(unsigned arg)
 {
     int i;
     Ent16 *p4;

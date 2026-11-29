@@ -3,7 +3,7 @@
 #include "scene.h"
 extern int FUN_00171b30(int a, int b);
 extern void FUN_00160fd0(void *p);
-extern void FUN_0017dac0(void *p);
+extern void side_directorRequestNextPhase(void *p);
 
 /* FUN_0017df70 0x17DF70, 864 bytes */
 void FUN_0017df70(void *arg0)
@@ -63,7 +63,7 @@ void FUN_0017df70(void *arg0)
         }
         *(unsigned short *)((char *)&g_sides[0].h12 + off) |= 2;
     }
-    FUN_0017d830(p);
+    side_collectMemberStateRequests(p);
     if (*(unsigned short *)((char *)&g_sides[0].h12 + off) & 2) {
         unsigned char *c = (unsigned char *)&g_9bb838 + id;
         if (*c != 0) {
@@ -84,8 +84,8 @@ void FUN_0017df70(void *arg0)
                         m->member[0].m19 = 0;
                     }
                 }
-                FUN_0017d950(p);
-                FUN_0017dac0(arg0);
+                side_applyMemberStateRequests(p);
+                side_directorRequestNextPhase(arg0);
                 *(unsigned short *)((char *)&g_sides[0].h12 + off) = 0;
                 FUN_0031f460((unsigned char)id, 0);
                 g_1d4d918 |= 2;

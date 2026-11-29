@@ -10,8 +10,9 @@ extern unsigned char  g_9bb6a8[];
 extern unsigned short g_9bb6c0[];
 extern unsigned char  g_gameMode;
 
-/* FUN_0017c0a0 0x17C0A0, 528 bytes */
-void FUN_0017c0a0(void)
+/* scene_NameEntryInit 0x17C0A0, 528 bytes */
+/* desc: Flags each side whose result qualifies for a ranking table and resets its name entry input state. */
+void scene_NameEntryInit(void)
 {
     int i;
     int j;
@@ -22,7 +23,7 @@ void FUN_0017c0a0(void)
         for (j = 0; j < 2; j++) {
             if ((g_9bdb00 & (1 << i)) && (g_9bda88 & (1 << j))) {
                 if (g_gameMode == GM_ENDLESS) {
-                    if (FUN_0017c410(g_sides[i].h14) < 10) {
+                    if (menu_findStreakRank(g_sides[i].h14) < 10) {
                         g_9bda58[i] |= 2;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;
@@ -31,7 +32,7 @@ void FUN_0017c0a0(void)
                         g_9bb6c0[i] = 0;
                     }
                 } else if (j == 0) {
-                    if (FUN_0017c330(g_sides[i].i44) < 10) {
+                    if (menu_findScoreRank(g_sides[i].i44) < 10) {
                         g_9bda58[i] |= 1;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;
@@ -40,7 +41,7 @@ void FUN_0017c0a0(void)
                         g_9bb6c0[i] = 0;
                     }
                 } else {
-                    if (FUN_0017c410(g_sides[i].h14) < 10) {
+                    if (menu_findStreakRank(g_sides[i].h14) < 10) {
                         g_9bda58[i] |= 2;
                         g_9bb6d0[i * 80 + 0x24] = 0;
                         g_9bb6b0[i] = 0;

@@ -12,7 +12,7 @@ void FUN_0019ecc0(void)
     if (g_gameMode == 0 || g_gameMode == 6) {
         for (i = 0; i < 4; i++) {
             if (g_9bdb10 & (1 << i)) {
-                v = FUN_0017c410(g_sides[i].h14);
+                v = menu_findStreakRank(g_sides[i].h14);
                 if (v < 10) {
                     g_9bda88 = g_9bda88 | 2;
                     g_4155d0 = v + 1;

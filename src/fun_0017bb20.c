@@ -16,7 +16,7 @@ void scene_AttractTitle(int p)
     result_resetState();
     result_createTask(p, 0);
     result_clearFlag();
-    scene_change(FUN_0017bbd0, p);
+    scene_change(scene_AttractTitleLoop, p);
     g_9ba220 = 0;
     g_9ba228 = 0;
     snd_loadBank(0);

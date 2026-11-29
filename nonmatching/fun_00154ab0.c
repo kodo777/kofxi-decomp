@@ -5,7 +5,7 @@
 #define FUN_00170ae0 FUN_00170ae0_shared_h
 #define FUN_0017b3d0 FUN_0017b3d0_shared_h
 #define FUN_0017baa0 FUN_0017baa0_shared_h
-#define FUN_0017bca0 FUN_0017bca0_shared_h
+#define scene_AttractTitleExit FUN_0017bca0_shared_h
 #define FUN_00193980 FUN_00193980_shared_h
 #define FUN_00310dd0 FUN_00310dd0_shared_h
 #define FUN_00329310 FUN_00329310_shared_h
@@ -21,7 +21,7 @@
 #undef FUN_00170ae0
 #undef FUN_0017b3d0
 #undef FUN_0017baa0
-#undef FUN_0017bca0
+#undef scene_AttractTitleExit
 #undef FUN_00193980
 #undef FUN_00310dd0
 #undef FUN_00329310
@@ -47,7 +47,7 @@ void FUN_00329310(int);
 void FUN_0017b3d0(int);
 void FUN_0015dbf0(int);
 void FUN_00170ae0(int);
-void FUN_0017bca0(int);
+void scene_AttractTitleExit(int);
 void FUN_003297d0(int);
 void FUN_00193980(int);
 void scene_TitleMenu(int);
@@ -160,7 +160,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     FUN_001a0cf0();
-                    scene_setCurrent((int)FUN_0017bca0);
+                    scene_setCurrent((int)scene_AttractTitleExit);
                 } else {
                     scene_setNext(scene_Id200);
                     scene_setNext(scene_MainMenu_C);
@@ -168,7 +168,7 @@ void FUN_00154ab0(void)
                     if (g_9bd9d0 == 255)
                         continue;
                     FUN_001a0cf0();
-                    scene_setCurrent((int)FUN_0017bca0);
+                    scene_setCurrent((int)scene_AttractTitleExit);
                 }
                 break;
             case 4:

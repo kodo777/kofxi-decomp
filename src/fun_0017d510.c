@@ -18,4 +18,5 @@ extern unsigned char g_9bb6a8[];
 extern unsigned short g_repeatDelayTbl[];
 
 /* FUN_0017d2e0 0x17D2E0 */
-void FUN_0017d510(Obj17d *o) { o->f494 &= ~0x8000000; o->f270 &= ~0x600; actor_clearShake(o->sub); }
+/* desc: Entry hook for member state 1: clears the hold flags and the shake. */
+void actor_enterMemberState1(Obj17d *o) { o->f494 &= ~0x8000000; o->f270 &= ~0x600; actor_clearShake(o->sub); }

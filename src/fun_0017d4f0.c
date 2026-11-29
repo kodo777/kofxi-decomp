@@ -18,4 +18,5 @@ extern unsigned char g_9bb6a8[];
 extern unsigned short g_repeatDelayTbl[];
 
 /* FUN_0017d2e0 0x17D2E0 */
-void FUN_0017d4f0(Obj17d *o) { o->f494 |= 0x8000000; }
+/* desc: Entry hook for member state 0 (g_tbl_363b40): sets actor flag 0x8000000. */
+void actor_enterMemberState0(Obj17d *o) { o->f494 |= 0x8000000; }

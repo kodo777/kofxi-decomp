@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0017c410 0x17C410, 176 bytes */
-int FUN_0017c410(unsigned short a)
+/* menu_findStreakRank 0x17C410, 176 bytes */
+/* desc: Returns the position (0-9) the given 16-bit count (side field h14) would take in the second ranking table, or 10 if it
+ * does not place. */
+int menu_findStreakRank(unsigned short a)
 {
     int i;
     switch (g_gameMode) {

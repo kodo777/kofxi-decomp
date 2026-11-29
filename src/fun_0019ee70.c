@@ -6,7 +6,7 @@ extern E80 D_9BB6F4[];
 void FUN_0019ee70(unsigned char a)
 {
     int i = a;
-    int r = FUN_0017c410(g_sides[i].h14);
+    int r = menu_findStreakRank(g_sides[i].h14);
     if (r < 10) {
         unsigned char *p = &g_9bda58[i];
         unsigned char t;

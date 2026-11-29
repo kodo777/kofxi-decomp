@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0017bbd0 0x17BBD0, 208 bytes */
-void FUN_0017bbd0(int a)
+/* scene_AttractTitleLoop 0x17BBD0, 208 bytes */
+/* desc: Per-frame state of scene_AttractTitle that counts the timer, draws a string late in the scene and switches to the exit
+ * state. */
+void scene_AttractTitleLoop(int a)
 {
     if (!((unsigned int)g_9ba228 <= 0x5AAU)) {
         FUN_0019b800(-1);
@@ -11,7 +13,7 @@ void FUN_0017bbd0(int a)
         g_9ba228 = g_9ba228 + 1;
     }
     if ((signed char)g_9ba220 != 0) {
-        scene_change(FUN_0017bca0, a);
+        scene_change(scene_AttractTitleExit, a);
         FUN_001a0cf0();
     }
 }

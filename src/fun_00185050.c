@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern void FUN_0017dac0(int a);
+extern void side_directorRequestNextPhase(int a);
 
 /* FUN_00185050 0x185050, 592 bytes */
 int FUN_00185050(int a)
@@ -33,13 +33,13 @@ int FUN_00185050(int a)
                 }
             }
         }
-        FUN_0017dac0(a);
+        side_directorRequestNextPhase(a);
         return 1;
     } else if (kind == 2) {
         int o = g_sides[*t].memberPtr[k][4];
         if (*(unsigned short *)(o + 0xec) == 0 &&
             *(unsigned short *)(o + 0xea) == g_sides[*t].member[k].m01) {
-            FUN_0017dac0(a);
+            side_directorRequestNextPhase(a);
             return 1;
         }
     }

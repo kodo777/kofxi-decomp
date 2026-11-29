@@ -13,6 +13,6 @@ void scene_NameEntry(int p)
     slots_releaseAll();
     gfx_setFadeColors(0, 0, 0);
     scene_setNext(FUN_0019d740);
-    FUN_0017c0a0();
-    scene_change(FUN_0017bfa0, p);
+    scene_NameEntryInit();
+    scene_change(scene_NameEntryLoop, p);
 }
