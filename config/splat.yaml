@@ -1963,7 +1963,7 @@ segments:
       - [0x10E7F0, c, fun_0020e6f0]   # game
       - [0x10E890, c, fun_0020e790]   # game
       - [0x10E900, c, fun_0020e800]   # game
-      - [0x10E920, asm, game_20e820]   # game
+      - [0x10E920, c, fun_0020e820]   # game
       - [0x10EA10, c, fun_0020e910]   # game
       - [0x10EA90, asm, game_20e990]   # game
       - [0x10EBA0, c, fun_0020eaa0]   # game
