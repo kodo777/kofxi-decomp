@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0031e590 0x31E590, 608 bytes */
-void FUN_0031e590(void)
+/* gfx_flushDrawQueue 0x31E590, 608 bytes */
+/* desc: Sorts the draw queue by depth, runs every entry's callback and empties the queue, replaying it while paused. */
+void gfx_flushDrawQueue(void)
 {
   int swapped;
   int j;

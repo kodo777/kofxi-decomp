@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0031ea20 0x31EA20, 80 bytes */
-int FUN_0031ea20(char c)
+/* gfx_getPrintGlyphIndex 0x31EA20, 80 bytes */
+/* desc: Returns the index of a character within the print font's 64-character table. */
+int gfx_getPrintGlyphIndex(char c)
 {
     int i = 0;
     char *p = s_3d0950;

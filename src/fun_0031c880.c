@@ -8,8 +8,9 @@ typedef struct { char pad; int v; } Unal;
 
 typedef struct { int w[0x44]; unsigned int a; void (*fn)(void); } Blk28;
 
-/* FUN_0031c880 0x31C880, 336 bytes */
-void FUN_0031c880(float f, int a0, int a1, int a2)
+/* gfx_queueMesTextDraw 0x31C880, 336 bytes */
+/* desc: Adds a pair of draw-queue entries at adjacent depths for the message script's text. */
+void gfx_queueMesTextDraw(float f, int a0, int a1, int a2)
 {
     Blk28 *b;
     unsigned int t;

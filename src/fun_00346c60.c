@@ -38,7 +38,7 @@ void net_abortSession(int arg)
     slots_releaseAll();
     slots_resetGlobals();
     FUN_001a4610(0);
-    FUN_003431d0();
+    net_resetLinkCheck();
     FUN_001a4910();
     g_9bd9c0 = 0;
     task_setOrCreate(FUN_003433f0, 0);
@@ -61,7 +61,7 @@ void net_abortSession(int arg)
         FUN_0021eda0();
         FUN_002eccb0();
         g_1dfbe90 = arg;
-        if (FUN_003430a0() == 0) {
+        if (net_isInterfaceUp() == 0) {
             if (g_9e9598 != 0) {
                 g_9e9598 -= 1;
             }

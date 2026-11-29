@@ -24,7 +24,7 @@ void FUN_00346610(void)
 
     FUN_0010f948(s_405160);
     v = g_1dfbe90;
-    if (FUN_003430a0() == 0) {
+    if (net_isInterfaceUp() == 0) {
         v = 16;
     }
     if (v == 2) {

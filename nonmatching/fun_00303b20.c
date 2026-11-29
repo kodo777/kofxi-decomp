@@ -21,7 +21,7 @@ typedef struct S303B20 {
 } S303B20;
 
 extern void FUN_0019f370(int);
-extern void FUN_00303d60(void *, int, int, int);
+extern void gfx_drawWorldVerts(void *, int, int, int);
 
 /* FUN_00303b20 0x303B20, 576 bytes */
 void FUN_00303b20(S303B20 *a)
@@ -73,7 +73,7 @@ void FUN_00303b20(S303B20 *a)
             a->f5C = b5C + x;
             a->f60 = y3 + y;
             a->f64 = b64 + z;
-            FUN_00303d60(&a->f8, 4, a->i7C, 0);
+            gfx_drawWorldVerts(&a->f8, 4, a->i7C, 0);
             j++;
             id++;
             x += sx;

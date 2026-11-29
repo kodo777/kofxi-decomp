@@ -6,8 +6,9 @@ typedef struct { char pad; int v; } Unal;
 
 typedef struct { char pad[0x110]; int a; void (*fn)(void); } Blk28;
 
-/* FUN_0031e4e0 0x31E4E0, 112 bytes */
-void FUN_0031e4e0(void)
+/* gfx_queueStillDraw 0x31E4E0, 112 bytes */
+/* desc: Adds the still-image redraw callback to the draw queue at depth zero. */
+void gfx_queueStillDraw(void)
 {
     Blk28 *b;
     if (g_1da29e0 >= 400) {

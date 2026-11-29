@@ -2,12 +2,13 @@
 
 extern int g_1cb0c68;
 
-/* FUN_00303440 0x303440, 64 bytes */
-void FUN_00303440(void)
+/* gfx_flushUiQuads 0x303440, 64 bytes */
+/* desc: Renders the queued UI quads once per frame and empties the queue. */
+void gfx_flushUiQuads(void)
 {
     if (g_gameMode == 10) {
         FUN_00341c70();
     }
-    FUN_00303260();
+    gfx_renderUiQuads();
     g_1cb0c68 = 0;
 }

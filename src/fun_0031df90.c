@@ -7,8 +7,9 @@ typedef struct { char pad; int v; } Unal;
 
 typedef struct { int id; float v; char pad[0x108]; unsigned a; void (*fn)(void); } Ent118; /* 0x31E0F0 */
 
-/* FUN_0031df90 0x31DF90, 352 bytes */
-void FUN_0031df90(int id, float f0, float f1)
+/* fx_queueParticleLayers 0x31DF90, 352 bytes */
+/* desc: Adds two draw-queue entries that draw an emitter's particles for two different speed keys and depths. */
+void fx_queueParticleLayers(int id, float f0, float f1)
 {
     Ent118 *e;
     if (g_1da29e0 >= 399) {

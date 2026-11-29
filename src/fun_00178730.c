@@ -2,7 +2,7 @@
 void FUN_0031a9d0(int a, int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, int l, float x, float y, float z);
 
 typedef struct { float f[10]; } V10;
-void FUN_0031d590(unsigned int a, unsigned int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, float x, float y, float z);
+void gfx_queueScaledSprite(unsigned int a, unsigned int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, float x, float y, float z);
 
 /* FUN_00178730 0x178730, 400 bytes */
 void FUN_00178730(short *a0, int **a1, int a2, int a3, int a4, int a5, V10 *p, float f0, float f1, float f2, float f3, float f4)
@@ -12,6 +12,6 @@ void FUN_00178730(short *a0, int **a1, int a2, int a3, int a4, int a5, V10 *p, f
     if (*a1 != 0) {
         FUN_0031a9d0(*(int *)((char *)*a1 + 8), 0, a4, a5, (int)f0, (int)f1, a2, a0[0], a0[1], a0[2], a0[3], 0, f2, v.f[8], v.f[9]);
     } else {
-        FUN_0031d590(f3, f4, a4, a5, (int)f0, (int)f1, a2, a0[0], a0[1], a0[2], a0[3], f2, v.f[8], v.f[9]);
+        gfx_queueScaledSprite(f3, f4, a4, a5, (int)f0, (int)f1, a2, a0[0], a0[1], a0[2], a0[3], f2, v.f[8], v.f[9]);
     }
 }

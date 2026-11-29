@@ -19,7 +19,7 @@ typedef struct { int pad[4]; ScrObj *o; int pad14; int pad18; int *tgt; } ScrArg
 extern unsigned char g_9bd508;
 extern char *g_9bd510;
 extern unsigned g_9bae00;
-extern void FUN_0031c880(float f, int a0, int a1, int a2);
+extern void gfx_queueMesTextDraw(float f, int a0, int a1, int a2);
 
 void FUN_0019aed0(ScrArg *arg0);
 typedef struct { unsigned a : 31; } Bf31;
@@ -251,7 +251,7 @@ void FUN_0019aed0(ScrArg *arg0)
     case 3:
         break;
     }
-    FUN_0031c880(g_9bd580, *(int *)(g_9bd530 + 8), o->n, (int)arg0);
+    gfx_queueMesTextDraw(g_9bd580, *(int *)(g_9bd530 + 8), o->n, (int)arg0);
     go = 0;
     if (o->vx) {
         if (o->vx > 0) {

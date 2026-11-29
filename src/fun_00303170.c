@@ -2,8 +2,9 @@
 
 typedef struct { unsigned int w[17]; } Ent17;
 
-/* FUN_00303170 0x303170, 240 bytes */
-void FUN_00303170(Ent17 *arr, int n)
+/* gfx_sortUiQuadsByDepth 0x303170, 240 bytes */
+/* desc: Bubble-sorts the queued UI quad entries by their depth word. */
+void gfx_sortUiQuadsByDepth(Ent17 *arr, int n)
 {
     int i, j;
     Ent17 tmp;

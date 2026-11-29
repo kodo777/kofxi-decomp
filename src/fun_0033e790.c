@@ -2,8 +2,8 @@
 
 extern unsigned short g_3d37b0[][6];
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302ba0(void *, int, int, int);
-extern void FUN_00302e00(void *, int, int, int, int);
+extern void gfx_drawUiPartAlpha(void *, int, int, int);
+extern void gfx_drawUiPartSized(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
 typedef struct SlideEnt {
@@ -68,14 +68,14 @@ void FUN_0033e790(int *arg)
         w = 64;
     if (g_1dde800 == e->type) {
         gfx_drawUiPart(g_3d37b0[7], x, y);
-        FUN_00302e00(g_3d37b0[8], x + 32, y, w, 32);
+        gfx_drawUiPartSized(g_3d37b0[8], x + 32, y, w, 32);
         gfx_drawUiPart(g_3d37b0[9], x + 32 + w, y);
         gfx_drawUiPart(g_3d37b0[e->type], x, y);
     } else {
-        FUN_00302ba0(g_3d37b0[4], x, y, 160);
+        gfx_drawUiPartAlpha(g_3d37b0[4], x, y, 160);
         p = g_3d37b0[5];
         FUN_00302ea0(x + 32, y - 16, -22477, w, 32, p[0], p[1], p[2], p[3], 160, 0, 1);
-        FUN_00302ba0(g_3d37b0[6], x + 32 + w, y, 160);
+        gfx_drawUiPartAlpha(g_3d37b0[6], x + 32 + w, y, 160);
         gfx_drawUiPart(g_3d37b0[e->type], x, y);
     }
 }

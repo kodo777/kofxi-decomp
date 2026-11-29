@@ -190,7 +190,7 @@ void gfx_swapQueue(void);              /* 0x303640 */
 void FUN_003036c0(void);
 void FUN_003036e0(void);
 void gfx_resetKeyedTable(void);
-void FUN_00303750(void);
+void gfx_clearPrimQueue(void);
 extern unsigned char  g_9bd9a8;       /* 0x9BD9A8 */
 extern unsigned char  g_9bd3a8;       /* 0x9BD3A8 */
 extern int            g_3663c0;       /* 0x3663C0 */
@@ -766,7 +766,7 @@ extern volatile unsigned short g_9bec44;  /* 0x9BEC44 */
 extern char g_4158a8;  /* 0x4158A8 */
 extern int g_1da2a10;  /* 0x1DA2A10 */
 extern short g_1da42c0[];  /* 0x1DA42C0 */
-void FUN_0031ea70(void);
+void gfx_resetPrintPacket(void);
 void FUN_0031ea90(void);
 void FUN_0031eb30(short *p);
 extern char s_4045d0[];             /* 0x4045D0 */

@@ -18,5 +18,5 @@ void scene_resetSystems(void)
     FUN_003036c0();
     FUN_003036e0();
     gfx_resetKeyedTable();
-    FUN_00303750();
+    gfx_clearPrimQueue();
 }

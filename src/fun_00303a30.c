@@ -4,7 +4,8 @@
 extern long fptodp(float f);            /* 0x12EFB0 */
 extern void gfx_queueCircle(int, long, long, long, long, long, int);
 
-void FUN_00303a30(float *p) {
+/* desc: Queues a circle for a primitive entry, positioned relative to the camera view. */
+void gfx_drawPrimCircle(float *p) {
     float y, x, dx;
     long a, b, c, d;
     x = p[2];

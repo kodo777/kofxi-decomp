@@ -7,8 +7,8 @@ typedef struct { int pad[4]; char *p; } S338b80;
 extern void menu_updateItemExit(S338b80 *);
 extern int *FUN_0018a040(int);
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302b40(void *, int, int, int, int, int, int);
-extern void FUN_00302ba0(void *, int, int, int);
+extern void gfx_drawUiPartSizedZAlpha(void *, int, int, int, int, int, int);
+extern void gfx_drawUiPartAlpha(void *, int, int, int);
 
 extern unsigned short g_3d2640[][6];
 extern int g_3d2790[];
@@ -29,9 +29,9 @@ void FUN_00338b80(S338b80 *a)
     y = *(short *)(p + 4);
     switch (p[0]) {
     case 0:
-        FUN_00302b40(g_3d270c, x, y, -22492, 32, 32, 160);
-        FUN_00302b40(g_3d2718, x + 32, y, -22492, 128, 32, 160);
-        FUN_00302b40(g_3d2724, x + 160, y, -22492, 32, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d270c, x, y, -22492, 32, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d2718, x + 32, y, -22492, 128, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d2724, x + 160, y, -22492, 32, 32, 160);
         gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 1: case 3: case 5: case 7: case 9: case 11: case 13: case 15:
@@ -43,20 +43,20 @@ void FUN_00338b80(S338b80 *a)
         int *o = FUN_0018a040(1);
         if ((s[0x48c / 4] & 0x6000) || (o[0x48c / 4] & 0x6000)
             || (s[0x494 / 4] & 0x10000) || (o[0x494 / 4] & 0x10000)) {
-            FUN_00302ba0(g_3d2640[g_3d2790[p[0]]], x, y, 128);
+            gfx_drawUiPartAlpha(g_3d2640[g_3d2790[p[0]]], x, y, 128);
         } else {
             gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         }
         break;
     }
     case 24:
-        FUN_00302b40(g_3d270c, x, y, -22492, 32, 32, 160);
-        FUN_00302b40(g_3d2718, x + 32, y, -22492, 128, 32, 160);
-        FUN_00302b40(g_3d2724, x + 160, y, -22492, 32, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d270c, x, y, -22492, 32, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d2718, x + 32, y, -22492, 128, 32, 160);
+        gfx_drawUiPartSizedZAlpha(g_3d2724, x + 160, y, -22492, 32, 32, 160);
         gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 25:
-        FUN_00302bf0(g_3d2784, x, y, -22477, 90);
+        gfx_drawUiPartRotated(g_3d2784, x, y, -22477, 90);
         break;
     case 2:
         if (g_practice.o0 == 1) {

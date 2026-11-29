@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00303600 0x303600, 16 bytes */
-void FUN_00303600(void)
+/* cam_setViewAngle 0x303600, 16 bytes */
+/* desc: Empty stub that the camera view update calls with an angle in 16-bit units. */
+void cam_setViewAngle(void)
 {
 }

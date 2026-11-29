@@ -40,7 +40,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_00311270(&g_sides[1].member[0], 3);
         FUN_00311270(&g_sides[1].member[1], 4);
         FUN_00311270(&g_sides[1].member[2], 5);
-        FUN_0032d1d0();
+        file_freePackSlot5();
         file_resetGamePlayBufferPtrs();
         FUN_0018f1f0(0x31);
         g_1d4d910 += 1;
@@ -51,7 +51,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_0019f300(g_3d0a18);
         file_freeLoadSlots();
         FUN_0018f880();
-        FUN_003208a0();
+        file_freePackSlot3();
         p = (int *)g_sides;
         for (i = 0; i < 4; i++) {
             p[25] = 0;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0031e550 0x31E550, 64 bytes */
-void FUN_0031e550(void)
+/* gfx_resetDrawTextureCache 0x31E550, 64 bytes */
+/* desc: Clears the remembered texture and palette upload state used by the draw-queue callbacks. */
+void gfx_resetDrawTextureCache(void)
 {
     g_1da47a0 = 0;
     g_1da479c = 0;

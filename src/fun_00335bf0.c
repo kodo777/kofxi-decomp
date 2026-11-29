@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "divcheck.h"
 
-extern void FUN_00302e00(void *, int, int, int, int);
+extern void gfx_drawUiPartSized(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char s_3d2620[];
 
@@ -15,7 +15,7 @@ void FUN_00335bf0(int x, int y, int value)
     int started;
     int ty;
 
-    FUN_00302e00(s_3d2620, x, y, 128, 16);
+    gfx_drawUiPartSized(s_3d2620, x, y, 128, 16);
     ty = y - 14;
     started = 0;
     div = 10000000;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00305060 0x305060, 48 bytes */
-void FUN_00305060(int *p, int a, int b)
+/* gfx_setSpriteCornerColors 0x305060, 48 bytes */
+/* desc: Writes one value into four consecutive per-corner words and a second value into the next four. */
+void gfx_setSpriteCornerColors(int *p, int a, int b)
 {
     p[6] = a;
     p[10] = b;

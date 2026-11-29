@@ -7,10 +7,11 @@ extern void FUN_0019f4e0(int a);
 extern void FUN_0019f290(int a);
 extern void FUN_0019f340(int a);
 extern void FUN_0019f370(int a);
-extern void FUN_00303d60(char *a, int b, int c, int d);
+extern void gfx_drawWorldVerts(char *a, int b, int c, int d);
 
-/* FUN_00303830 0x303830, 512 bytes */
-void FUN_00303830(void)
+/* gfx_drawPrimQueue 0x303830, 512 bytes */
+/* desc: Walks the primitive draw queue and draws each entry according to its type. */
+void gfx_drawPrimQueue(void)
 {
     int i;
     if (g_9bd9c8 & 2) {
@@ -29,7 +30,7 @@ void FUN_00303830(void)
                 }
                 FUN_0019f340(*(int *)(p + 4));
                 FUN_0019f370(*(short *)(p + 0x80));
-                FUN_00303d60(p + 8, 4, *(int *)(p + 0x7c), 0);
+                gfx_drawWorldVerts(p + 8, 4, *(int *)(p + 0x7c), 0);
                 break;
             case 1: {
                 float v[16];
@@ -53,7 +54,7 @@ void FUN_00303830(void)
                 break;
             }
             case 2:
-                FUN_00303a30((float *)p);
+                gfx_drawPrimCircle((float *)p);
                 break;
             case 3:
                 FUN_00303b20(p);

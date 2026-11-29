@@ -140,7 +140,7 @@ void sys_main(int argc, char **argv)
         } while (FUN_001a1ab0() != 0);
         g_9bda70 += 1;
         g_9bda28 = FUN_0019f600();
-        FUN_0031f390();
+        sys_updateFrame();
         if (g_9be498 != 0) {
             do {
                 FUN_001010b8(0);
@@ -159,10 +159,10 @@ void sys_main(int argc, char **argv)
         FUN_001a11f0(g_frameB & 1);
         FUN_0030d500();
         FUN_001a10a0(g_frameB & 1);
-        FUN_0031e590();
-        FUN_0031eeb0();
+        gfx_flushDrawQueue();
+        gfx_flushPrintQueue();
         FUN_0020ebb0();
-        FUN_00303440();
+        gfx_flushUiQuads();
         menu_drawQueuedMessageImages();
         pause_flushCommandListRender();
         FUN_001a7d60(g_frameB & 1);

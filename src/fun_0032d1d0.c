@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-void FUN_0032d1d0(void)
+/* desc: Frees file pack slot 5. */
+void file_freePackSlot5(void)
 {
     file_freePackSlot(5);
 }

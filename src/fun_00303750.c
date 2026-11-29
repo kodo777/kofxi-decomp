@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00303750 0x303750, 112 bytes */
-void FUN_00303750(void)
+/* gfx_clearPrimQueue 0x303750, 112 bytes */
+/* desc: Zeroes the 256-entry primitive draw queue and its count. */
+void gfx_clearPrimQueue(void)
 {
     int i;
     for (i = 0; i < 256; i++) {

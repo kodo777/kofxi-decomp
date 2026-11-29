@@ -12,7 +12,7 @@ extern unsigned short D_3D3410[];
 extern char D_3D3480[];
 extern char D_3D35C0[];
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302ba0(void *, int, int, unsigned char);
+extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
 extern void FUN_0033c460();
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */
@@ -147,7 +147,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     gfx_drawUiPart(D_3D30B0 + 0xcc, 608, 32);
     gfx_drawUiPart(D_3D30B0 + 0xcc, 592, 32);
     if (*(unsigned char *)(&g_9e8af0 + g_9e9730 * 12) != 3 && g_1dde888 != 0) {
-        FUN_00302ba0(D_3D30B0 + 0x228, g_1dde8c0 * 16 + 352, 64, pct);
+        gfx_drawUiPartAlpha(D_3D30B0 + 0x228, g_1dde8c0 * 16 + 352, 64, pct);
     }
     j = 0;
     do {

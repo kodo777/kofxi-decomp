@@ -7,7 +7,7 @@ typedef struct { char pad[16]; SEnt *e; } Obj;
 
 extern void menu_updateItemExit(Obj *);
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302cb0(void *, int, int, int, int);
+extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
 extern V12 g_3d1b10[];
 extern unsigned char g_3d1e88[], g_3d1e48[], g_3d1e40[], g_3d1e80[];
@@ -120,10 +120,10 @@ void scene_GameSettingsItemTask(Obj *o)
     case 10: {
         volatile Col *c;
         gfx_drawUiPart(&b[9], x, y);
-        FUN_00302cb0(g_3d1ce4, x, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d1ce4, x, y, -22488, 160);
         c = (volatile Col *)&g_3d1cf0;
         FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
-        FUN_00302cb0(g_3d1cfc, x + 96, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d1cfc, x + 96, y, -22488, 160);
         break;
     }
     case 9:

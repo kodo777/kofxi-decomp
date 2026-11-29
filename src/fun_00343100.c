@@ -7,7 +7,7 @@ int FUN_00343100(void)
     a = g_1ddfe48 + 1;
     g_1ddfe48 = a;
     if (a > 180) {
-        if (FUN_003430a0() == 0) {
+        if (net_isInterfaceUp() == 0) {
             b = g_1ddfe40 + 1;
             g_1ddfe40 = b;
             if (b > 3) {

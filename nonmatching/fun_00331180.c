@@ -1,15 +1,15 @@
 /* NON-MATCHING best attempt: best 98.5%: FIXED tail by 'if (v >= 90) v -= 90; else v += 270;' (96->96.5); FIXED head lw s0 order by assigning p = arg0[4] AFTER the first if (s==0 && g818==10 return) block (96.5->98.5; nested vs && same). Remaining: target puts lw s0 in delay slot of non-likely bnez a1 (first test) and li v0,19 at the branch target + bnel li 19 in the inner test; ours bnezl a1 (li 19 in delay), inner bne+nop, lw s0 at the join (1 extra insn). Tried: s declared before/after p, unsigned char s (worse), separate decl/assign. Untried: p assigned inside the s==0 branch and again after, permuter (few non-register words) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00302bf0 FUN_00302bf0_shared_h
-#define FUN_00302d10 FUN_00302d10_shared_h
+#define gfx_drawUiPartRotated FUN_00302bf0_shared_h
+#define gfx_drawUiFullScreenImage FUN_00302d10_shared_h
 #include "symbols.h"
-#undef FUN_00302bf0
-#undef FUN_00302d10
+#undef gfx_drawUiPartRotated
+#undef gfx_drawUiFullScreenImage
 
 extern unsigned char g_1dfbf18;
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00302d10(int);
-extern void FUN_00302bf0(void *, int, int, int, int);
+extern void gfx_drawUiFullScreenImage(int);
+extern void gfx_drawUiPartRotated(void *, int, int, int, int);
 extern char s_3d1890[];
 
 /* FUN_00331180 0x331180, 736 bytes */
@@ -50,9 +50,9 @@ void FUN_00331180(int *arg0)
         break;
     }
     if (g_1dde820 != 19)
-        FUN_00302d10(19);
+        gfx_drawUiFullScreenImage(19);
     else if (g_1dfbf18 == 0)
-        FUN_00302d10(19);
+        gfx_drawUiFullScreenImage(19);
     if (g_1dde820 == 0 || g_1dde820 == 1 || g_1dde820 == 14) {
         if (p[2] != g_1dde808) {
             p[5] = 5;
@@ -71,6 +71,6 @@ void FUN_00331180(int *arg0)
             v -= 90;
         else
             v += 270;
-        FUN_00302bf0(s_3d1890, 432, 16, -22457, v);
+        gfx_drawUiPartRotated(s_3d1890, 432, 16, -22457, v);
     }
 }

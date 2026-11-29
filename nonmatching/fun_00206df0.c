@@ -5,14 +5,14 @@
 #define FUN_0018d780 FUN_0018d780_shared_h
 #define FUN_0019f2c0 FUN_0019f2c0_shared_h
 #define FUN_00206b30 FUN_00206b30_shared_h
-#define FUN_0031e550 FUN_0031e550_shared_h
+#define gfx_resetDrawTextureCache FUN_0031e550_shared_h
 #include "symbols.h"
 #undef FUN_0012eef0
 #undef FUN_0012fb50
 #undef FUN_0018d780
 #undef FUN_0019f2c0
 #undef FUN_00206b30
-#undef FUN_0031e550
+#undef gfx_resetDrawTextureCache
 #include "menuctx.h"
 
 typedef struct Ramp {
@@ -88,7 +88,7 @@ extern int *charRes_get(unsigned short a);
 extern void FUN_0019f2c0(int a);
 extern int FUN_00160790(Ramp *p);
 extern void *FUN_00127120(void *d, const void *s, int n);
-extern void FUN_0031e550(void);
+extern void gfx_resetDrawTextureCache(void);
 extern void FUN_0032dc80(void *a, int b);
 extern void FUN_0032dee0(int a, int b, void *c, int d);
 extern void FUN_00206b30(int x, int y, int u, int v, int s, unsigned char fl);
@@ -243,7 +243,7 @@ void FUN_00206df0(MenuObj *o)
             if (fy) {
                 py = py - sy * (d * 8);
             }
-            FUN_0031e550();
+            gfx_resetDrawTextureCache();
             FUN_0032dc80(pal, 0);
             FUN_0032dee0(c, d, p + 4, res);
             if (g_1dde820 == 5) {

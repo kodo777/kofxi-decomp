@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003428a0 0x3428A0, 160 bytes */
-void FUN_003428a0(void)
+/* scene_GalleryUnlockAll 0x3428A0, 160 bytes */
+/* desc: Marks every entry in both parts of the gallery unlock table as unlocked and flags a save. */
+void scene_GalleryUnlockAll(void)
 {
     int i;
     unsigned char *p;

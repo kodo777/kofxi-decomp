@@ -8,6 +8,6 @@ void scene_HowToLoop(int a)
 {
     if (g_1dcf2a0 != 0) {
         side_setReady();
-        scene_change(FUN_00329920, a);
+        scene_change(scene_HowToExit, a);
     }
 }

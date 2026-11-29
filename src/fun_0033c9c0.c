@@ -9,7 +9,7 @@ extern char g_3d32fc[], g_3d3398[], g_3d3314[], g_3d3308[];
 extern unsigned char g_9e9730;
 extern int g_1dde8e0, g_1dde8b0, g_1dde864, g_1dde860;
 extern void gfx_drawUiPart(char *, int, int);
-extern void FUN_00302ba0(char *, int, int, int);
+extern void gfx_drawUiPartAlpha(char *, int, int, int);
 
 /* FUN_0033c9c0 0x33C9C0, 720 bytes */
 #pragma push
@@ -42,7 +42,7 @@ void FUN_0033c9c0(void *task)
         y = 128;
         gfx_drawUiPart(g_3d32fc, x, y);
         if (g_1dde8b0 != 0) {
-            FUN_00302ba0(g_3d3398, 352, x, 160);
+            gfx_drawUiPartAlpha(g_3d3398, 352, x, 160);
         }
         if (g_1dde864 != 0 && (unsigned)g_1dde860 >= 6) {
             gfx_drawUiPart(g_3d3314, 384, y + (g_1dde864 << 5));

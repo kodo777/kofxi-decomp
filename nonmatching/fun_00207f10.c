@@ -2,18 +2,18 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_002076c0 FUN_002076c0_shared_h
 #define FUN_0020c180 FUN_0020c180_shared_h
-#define FUN_00303440 FUN_00303440_shared_h
+#define gfx_flushUiQuads FUN_00303440_shared_h
 #include "symbols.h"
 #undef FUN_002076c0
 #undef FUN_0020c180
-#undef FUN_00303440
+#undef gfx_flushUiQuads
 #include "../include/menuctx.h"
 
 extern void FUN_00207cf0(void *, void *, int, int, int, int);
 extern void FUN_0020c180(char *);
 extern void FUN_0020c440(int, int);
 extern void FUN_002076c0(void);
-extern void FUN_00303440(void);
+extern void gfx_flushUiQuads(void);
 extern unsigned char g_39a360[];
 extern char g_39a368[], g_39a370[], g_39a378[];
 extern short g_39a380, g_39a382, g_39a384, g_39a386;
@@ -36,7 +36,7 @@ void FUN_00207f10(void *a0)
     r[2] = v;
     r[3] = v;
     FUN_00207cf0(g_39a368, g_39a370, 0, 0, 0, 64);
-    FUN_00303440();
+    gfx_flushUiQuads();
     if (g_1c0a060 & 1)
         FUN_0020c180(g_9eb7e8);
     if (g_1dde818 != 0) {

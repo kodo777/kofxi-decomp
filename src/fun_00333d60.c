@@ -5,7 +5,7 @@ typedef struct { signed char id; char pad; short x; short y; } SelEnt;
 
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302cb0(void *, int, int, int, int);
+extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d1b10[];
 extern unsigned char g_3d1e58[];
@@ -73,10 +73,10 @@ void FUN_00333d60(int *obj)
         break;
     case 7:
         gfx_drawUiPart(base + 108, x, y);
-        FUN_00302cb0(g_3d1ce4, x, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d1ce4, x, y, -22488, 160);
         c = (volatile Col *)&g_3d1cf0;
         FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
-        FUN_00302cb0(g_3d1cfc, x + 96, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d1cfc, x + 96, y, -22488, 160);
         break;
     case 6:
         gfx_drawUiPart(base + 120, x, y);

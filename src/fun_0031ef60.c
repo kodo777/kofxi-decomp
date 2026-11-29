@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int FUN_0012e610(char *buf, int fmt, char *ap);
-extern short FUN_0031ea20(int c);
+extern short gfx_getPrintGlyphIndex(int c);
 
 /* FUN_0031ef60 0x31EF60, 320 bytes */
 void FUN_0031ef60(int x, unsigned short y, int fmt, ...)
@@ -23,7 +23,7 @@ void FUN_0031ef60(int x, unsigned short y, int fmt, ...)
                 if (c2 >= 97 && c2 < 123) {
                     c2 = (unsigned short)(c2 - 32);
                 }
-                g = FUN_0031ea20(c2);
+                g = gfx_getPrintGlyphIndex(c2);
             }
             g_1da42c0[g_1da2a10 * 3] = x;
             g_1da42c0[g_1da2a10 * 3 + 1] = y * 16;

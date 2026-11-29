@@ -14,7 +14,7 @@ void FUN_00209e60(void)
 void FUN_00209e80(int a)
 {
     FUN_00225ef8(0);
-    if (FUN_003430a0() == 0) {
+    if (net_isInterfaceUp() == 0) {
         FUN_001a48c0(59);
         task_setOrCreate(FUN_00209830, 1);
     } else {

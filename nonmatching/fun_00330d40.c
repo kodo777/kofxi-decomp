@@ -10,7 +10,7 @@ typedef struct { char pad[16]; Inf *inf; } Obj;
 extern int FUN_001a3210(void);
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302ba0(void *, int, int, int);
+extern void gfx_drawUiPartAlpha(void *, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d1980[], g_3d1998[], g_3d19a4[], g_3d19bc[], g_3d19ec[], g_3d1a04[], g_3d1968[];
 extern Col g_3d198c, g_3d19b0, g_3d19f8;
@@ -35,12 +35,12 @@ void FUN_00330d40(Obj *o)
         int x256;
         int x32;
         int y16;
-        FUN_00302ba0(g_3d1980, x, y, 160);
+        gfx_drawUiPartAlpha(g_3d1980, x, y, 160);
         y16 = y - 16;
         x32 = x + 32;
         c = (volatile Col *)&g_3d198c;
         FUN_00302ea0(x32, y16, -22477, 208, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
-        FUN_00302ba0(g_3d1998, x + 240, y, 160);
+        gfx_drawUiPartAlpha(g_3d1998, x + 240, y, 160);
         gfx_drawUiPart(&g_3d18f0[g_3d1a38[p->t]], x, y);
         x256 = x + 256;
         e = &g_3d18f0[k];
@@ -68,10 +68,10 @@ void FUN_00330d40(Obj *o)
             gfx_drawUiPart(g_3d1a04, x + 224, y);
             gfx_drawUiPart(&g_3d18f0[g_3d1a38[p->t]], x, y);
         } else {
-            FUN_00302ba0(g_3d19a4, x, y, 160);
+            gfx_drawUiPartAlpha(g_3d19a4, x, y, 160);
             c = (volatile Col *)&g_3d19b0;
             FUN_00302ea0(x + 32, y - 16, -22477, 192, 32, c->a, c->b, c->c, c->d, 160, 0, 1);
-            FUN_00302ba0(g_3d19bc, x + 224, y, 160);
+            gfx_drawUiPartAlpha(g_3d19bc, x + 224, y, 160);
             gfx_drawUiPart(&g_3d18f0[g_3d1a38[p->t]], x, y);
         }
     }

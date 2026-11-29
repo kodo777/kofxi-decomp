@@ -6,8 +6,9 @@ typedef struct V28 { float x, y, z, w, u; int a, b; } V28;
 void FUN_0019f450();
 void FUN_0019f3e0();
 
-/* FUN_00303d60 0x303D60, 1328 bytes */
-void FUN_00303d60(V28 *src, int n, int tex)
+/* gfx_drawWorldVerts 0x303D60, 1328 bytes */
+/* desc: Copies vertices into camera-relative coordinates, optionally flipping y, and submits them for drawing. */
+void gfx_drawWorldVerts(V28 *src, int n, int tex)
 {
     int i;
     V28 *d;

@@ -2,7 +2,7 @@
 extern void FUN_00301600(int);
 extern void FUN_00301ae0(int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
-extern void FUN_00302e50(char *, int, int, int, int, int);
+extern void gfx_drawUiPartSizedAlpha(char *, int, int, int, int, int);
 extern void gfx_drawUiPart(char *, int, int);
 extern char s_3d3c5c[];
 extern char s_3d3c38[];
@@ -27,7 +27,7 @@ void scene_GalleryViewer(void)
     } else {
         scene_GalleryViewerUpdate();
         if (g_1ddea74 != 0) {
-            FUN_00302e50(s_3d3c5c, 0, 380, 640, 64, 160);
+            gfx_drawUiPartSizedAlpha(s_3d3c5c, 0, 380, 640, 64, 160);
             gfx_drawUiPart(s_3d3c38, 0, 380);
             gfx_drawUiPart(s_3d3c44, 192, 380);
             gfx_drawUiPart(s_3d3c50, 448, 380);

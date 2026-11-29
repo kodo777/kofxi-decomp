@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0031ea70 0x31EA70, 32 bytes */
-void FUN_0031ea70(void)
+/* gfx_resetPrintPacket 0x31EA70, 32 bytes */
+/* desc: Rewinds the print-text packet pointer and its glyph count. */
+void gfx_resetPrintPacket(void)
 {
     g_1da2a98 = g_1da2ab0;
     g_1da2a90 = 0;

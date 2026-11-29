@@ -11,7 +11,7 @@ typedef struct {
 } Emitter;
 
 extern float FUN_0019f230(void);
-extern void FUN_0031df90(Emitter *e, float a, float b);
+extern void fx_queueParticleLayers(Emitter *e, float a, float b);
 
 void FUN_00153ec0(void *arg)
 {
@@ -45,5 +45,5 @@ void FUN_00153ec0(void *arg)
             }
         }
     }
-    FUN_0031df90(e, 2.6f, 11.8f);
+    fx_queueParticleLayers(e, 2.6f, 11.8f);
 }

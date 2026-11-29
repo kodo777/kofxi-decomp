@@ -29,7 +29,7 @@ void challenge_closeBarsTask(int a)
             }
             if (FUN_00353c00() != 0) {
                 FUN_00357f00();
-                FUN_003428a0();
+                scene_GalleryUnlockAll();
             }
             scene_setCurrent((int)scene_MainMenu_F);
         } else {

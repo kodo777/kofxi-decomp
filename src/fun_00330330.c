@@ -16,11 +16,11 @@ void FUN_00330350(void)
     }
     if (g_gameMode == 8) {
         if (g_9e95c0 == 9) {
-            FUN_00302db0();
+            pause_drawDimOverlaySlot1();
         } else {
-            FUN_00302d60();
+            pause_drawDimOverlaySlot0();
         }
     } else {
-        FUN_00302db0();
+        pause_drawDimOverlaySlot1();
     }
 }

@@ -8,8 +8,8 @@ extern E352b30 g_3d970c, g_3d9718, g_3d9778;
 extern int g_3d9800[];
 extern void menu_updateItemExit(void);
 extern void gfx_drawUiPart(E352b30 *, int, int);
-extern void FUN_00302b40(E352b30 *, int, int, int, int, int, int);
-extern void FUN_00302cb0(E352b30 *, int, int, int, int);
+extern void gfx_drawUiPartSizedZAlpha(E352b30 *, int, int, int, int, int, int);
+extern void gfx_drawUiPartZAlpha(E352b30 *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
 /* FUN_00352b30 0x352B30, 656 bytes */
@@ -48,9 +48,9 @@ void FUN_00352b30(S352b30 *a)
         break;
     case 5:
         gfx_drawUiPart(&g_3d9778, x, y);
-        FUN_00302cb0(g_3d9700, x, y, -22488, 160);
-        FUN_00302b40(&g_3d970c, x + 32, y, -22488, 64, 32, 160);
-        FUN_00302cb0(&g_3d9718, x + 96, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d9700, x, y, -22488, 160);
+        gfx_drawUiPartSizedZAlpha(&g_3d970c, x + 32, y, -22488, 64, 32, 160);
+        gfx_drawUiPartZAlpha(&g_3d9718, x + 96, y, -22488, 160);
         break;
     }
 }

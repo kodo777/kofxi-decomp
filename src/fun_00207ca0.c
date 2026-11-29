@@ -8,5 +8,5 @@ void FUN_00207ca0(void)
         FUN_0020a3a0();
         return;
     }
-    FUN_00302d10();
+    gfx_drawUiFullScreenImage();
 }

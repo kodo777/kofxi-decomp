@@ -5,7 +5,7 @@ extern unsigned short g_3d9730[];
 extern unsigned short g_3d973c[];
 extern unsigned short g_3d976c[];
 extern void FUN_00302c50(unsigned short *, int, int, int);
-extern void FUN_00302b40(unsigned short *, int, int, int, int, int, int);
+extern void gfx_drawUiPartSizedZAlpha(unsigned short *, int, int, int, int, int, int);
 extern void gfx_drawUiPart(unsigned short *, int, int);
 
 /* scene_ChallengeSelectCursorTask 0x352DC0, 288 bytes */
@@ -19,7 +19,7 @@ void scene_ChallengeSelectCursorTask(void)
     }
     if (g_1dde808 >= 40) {
         FUN_00302c50(g_3d9724, 480, 400, -22487);
-        FUN_00302b40(g_3d9730, 512, 400, -22487, 64, 32, 255);
+        gfx_drawUiPartSizedZAlpha(g_3d9730, 512, 400, -22487, 64, 32, 255);
         FUN_00302c50(g_3d973c, 576, 400, -22487);
     } else {
         x = (g_1dde808 % 10) * 48 + 64;

@@ -4,18 +4,19 @@ typedef struct { unsigned char pad[0x3d]; unsigned char flags; unsigned char pad
 extern Slot44 g_1cb0d00[];
 extern unsigned int g_1cb0c68;
 extern unsigned int g_1cb0c60;
-extern void FUN_00303170();
+extern void gfx_sortUiQuadsByDepth();
 extern void FUN_003020a0();
 extern void gfx_uploadUiEntryTexture();
 extern void gfx_buildUiQuadPacket();
 
-/* FUN_00303260 0x303260, 480 bytes */
-void FUN_00303260(void)
+/* gfx_renderUiQuads 0x303260, 480 bytes */
+/* desc: Sorts the queued UI quads, builds their packets with the needed texture uploads and sends them in batches. */
+void gfx_renderUiQuads(void)
 {
     unsigned int i;
     Slot44 *p;
 
-    FUN_00303170(g_1cb0d00, g_1cb0c68);
+    gfx_sortUiQuadsByDepth(g_1cb0d00, g_1cb0c68);
     g_1cb0c60 = 0;
     gfx_resetUiPacketPtr();
     i = 0;

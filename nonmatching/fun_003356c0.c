@@ -17,7 +17,7 @@ typedef struct { unsigned short a, b, c; char r[4]; unsigned short w; } E12;
 extern void menu_updateItemExit(Arg *);
 extern void gfx_drawUiPart(char *, int, int);
 extern void FUN_00302c50(char *, int, int, int);
-extern void FUN_00302e00(char *, int, int, int, int);
+extern void gfx_drawUiPartSized(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void scene_RecordsDrawCharaIcon(int, int, int);
 extern void FUN_00335b20(int, int, int);
@@ -58,11 +58,11 @@ void FUN_003356c0(Arg *arg)
         i = e->t - 1;
         if (i < 5) {
             gfx_drawUiPart(base + 168, x, y);
-            FUN_00302e00(base + 168, x + 32, y, 224, 64);
+            gfx_drawUiPartSized(base + 168, x + 32, y, 224, 64);
             gfx_drawUiPart(base + 180, x + 256, y);
         } else {
             gfx_drawUiPart(base + 156, x, y);
-            FUN_00302e00(base + 168, x + 32, y, 224, 64);
+            gfx_drawUiPartSized(base + 168, x + 32, y, 224, 64);
             gfx_drawUiPart(base + 168, x + 256, y);
         }
         s2 = x + 136;

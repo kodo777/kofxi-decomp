@@ -7,7 +7,7 @@
 #define aft_ghostFadeTask FUN_00162c20_shared_h
 #define aft_ghostTrailTask FUN_00162de0_shared_h
 #define FUN_00173b90 FUN_00173b90_shared_h
-#define FUN_00305060 FUN_00305060_shared_h
+#define gfx_setSpriteCornerColors FUN_00305060_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
 #undef FUN_0012f9c0
@@ -17,7 +17,7 @@
 #undef aft_ghostFadeTask
 #undef aft_ghostTrailTask
 #undef FUN_00173b90
-#undef FUN_00305060
+#undef gfx_setSpriteCornerColors
 #undef task_create
 
 typedef struct HEnt {
@@ -53,7 +53,7 @@ extern void FUN_00189cd0(int a, int b, void *p);
 extern void FUN_0015ed70(void *p);
 extern float FUN_0012f9c0(unsigned a, unsigned char b);
 extern void FUN_00305090(unsigned a, unsigned short b, void *c, void *d);
-extern void FUN_00305060(void *a, int b, int c);
+extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
 extern void FUN_00193ea0(void *p);
 extern void FUN_00173b90(void *a, void *b);
@@ -155,7 +155,7 @@ void FUN_00162070(char *a0)
             *(int *)(q + 0x40) = *(int *)(p + 0x40);
             *(int *)(q + 0x44) = *(int *)(p + 0x44);
             FUN_00305090(*(unsigned *)(q + 0xdc), *(unsigned short *)(q + 0xea), q + 0x9c, p + 0x9c);
-            FUN_00305060(q + 0x9c, -1, 0);
+            gfx_setSpriteCornerColors(q + 0x9c, -1, 0);
             *(unsigned char *)(q + 0x298) = *(unsigned char *)(p + 0x298);
             if (s->mode == 1)
                 *(unsigned char *)(q + 0x298) += 4;

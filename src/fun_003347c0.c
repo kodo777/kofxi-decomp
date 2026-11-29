@@ -8,7 +8,7 @@ typedef struct { int pad[4]; SelEnt *p; } S3347c0;
 
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
-extern void FUN_00302cb0(void *, int, int, int, int);
+extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char g_3d20d0[];
 extern Col g_3d21d8;
@@ -89,10 +89,10 @@ void FUN_003347c0(S3347c0 *obj)
         break;
     case 10:
         gfx_drawUiPart(b + 180, x, y);
-        FUN_00302cb0(b + 228, x, y, -22488, 160);
+        gfx_drawUiPartZAlpha(b + 228, x, y, -22488, 160);
         c = (volatile Col *)&g_3d21c0;
         FUN_00302ea0(x + 32, y - 16, -22488, 64, 32, c->a, c->b, c->c, c->d, 160, 0, 3);
-        FUN_00302cb0(g_3d21cc, x + 96, y, -22488, 160);
+        gfx_drawUiPartZAlpha(g_3d21cc, x + 96, y, -22488, 160);
         break;
     case 9:
         gfx_drawUiPart(g_3d1b88, x, y);
