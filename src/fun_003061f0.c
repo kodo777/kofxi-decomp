@@ -7,9 +7,9 @@ extern int g_1dde8e0;
 #define G_SEL (*(volatile int *)&g_1dde8e8)
 extern int FUN_001a3420(int, int, int);
 extern void FUN_00301fd0(void);
-extern void FUN_003059e0(void (*)(void));
-extern signed char FUN_003365e0(int, int, signed char);
-extern int FUN_00336a10(int, signed char);
+extern void FUN_003059e0(void *);
+extern signed char FUN_003365e0(int, int, int);
+extern int FUN_00336a10(int, int);
 extern void FUN_0014e3f0(int, int);
 extern char D_4035A0[];
 extern char D_403598[];
@@ -35,14 +35,14 @@ void FUN_003061f0(void)
     pad = FUN_001a3420(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
         if (FUN_001a3420(g_9e9730, 1, 0x6000) == 0) {
-            g_1dde8f0 = FUN_003365e0(*(signed char *)&g_1dde8f0, 6, g_9e9730 + 1);
+            g_1dde8f0 = FUN_003365e0(*(signed char *)&g_1dde8f0, 6, (signed char)(g_9e9730 + 1));
         }
-        if (FUN_00336a10(0x2000, g_9e9730 + 1) != 0 && g_1dde8f0 == 0) {
+        if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
             FUN_00305940();
-        } else if (FUN_00336a10(0x4000, g_9e9730 + 1) != 0) {
+        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             FUN_00305940();
-        } else if (FUN_00336a10(0x2000, g_9e9730 + 1) != 0) {
+        } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x126, 0);
             switch (g_1dde8f0) {
             case 1:
@@ -70,7 +70,7 @@ void FUN_003061f0(void)
         }
     } else if (g_1dde818 == 1) {
         if (g_1dde810 & 2) {
-            if (FUN_00336a10(0x2000, g_9e9730 + 1) != 0 || FUN_00336a10(0x4000, g_9e9730 + 1) != 0) {
+            if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0 || FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
                 FUN_00301fd0();
                 FUN_00301ae0(0, 9);
                 g_1dde818 = 0;
@@ -81,7 +81,7 @@ void FUN_003061f0(void)
         if (pad & 0xA0) {
             FUN_0014e3f0(0x125, 0);
             G_SEL = (G_SEL != 0) ^ 1;
-        } else if (FUN_00336a10(0x2000, g_9e9730 + 1) != 0) {
+        } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
             if (G_SEL == 1) {
                 if (g_1dde8f0 == 4) {
                     FUN_0014e3f0(0x126, 0);
@@ -94,7 +94,7 @@ void FUN_003061f0(void)
                 FUN_0014e3f0(0x13E, 0);
                 g_1dde818 = 0;
             }
-        } else if (FUN_00336a10(0x4000, g_9e9730 + 1) != 0) {
+        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             g_1dde818 = 0;
         }

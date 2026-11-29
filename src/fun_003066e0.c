@@ -2,7 +2,7 @@
 
 extern int g_9bda40;
 extern unsigned char g_9e9730;
-extern short FUN_001a3420(int, int, int);
+extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_00336a10(int, int);
 extern void FUN_003059e0(void *);
@@ -18,7 +18,7 @@ void FUN_003066e0(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if (FUN_001a3420(g_9e9730, 0, 0) & 0xA0) {
+    if ((short)FUN_001a3420(g_9e9730, 0, 0) & 0xA0) {
         FUN_0014e3f0(0x125, 0);
         G_SEL = (G_SEL != 0) ^ 1;
     } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
