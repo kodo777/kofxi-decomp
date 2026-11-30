@@ -17,7 +17,7 @@ extern int FUN_0034a460(int, void *);
 extern unsigned char FUN_0034a590(void *);
 extern void FUN_002099d0(void *);
 extern void *FUN_00127120(void *, void *, int);
-extern void FUN_00350250(void);
+extern void net_sendCreateRoomRequest(void);
 extern void FUN_0034fc60(void);
 extern void FUN_00350150(void);
 extern void FUN_0034f710(void);
@@ -87,7 +87,7 @@ void FUN_0034f790(void)
         FUN_00129f70(D_9e9570, b + o + 0x20);
         FUN_00127120(g_1dfbdd0 + (g_1dfbe70 << 5), g_3d4088 + o, 0x20);
         g_1dfbe70++;
-        FUN_002099d0(FUN_00350250);
+        FUN_002099d0(net_sendCreateRoomRequest);
     } else if (g_1de4370 == g_1de4368) {
         if (g_1dfbeab == 2) {
             g_1de4370 = 0;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003508e0 0x3508E0, 96 bytes */
-void FUN_003508e0(void)
+/* net_sendRoomEnterRequest 0x3508E0, 96 bytes */
+/* desc: Sends a 4-byte request (id 0x1210) carrying the room id, then awaits net_roomEnterAwaitReply. */
+void net_sendRoomEnterRequest(void)
 {
     int v;
 

@@ -1732,7 +1732,7 @@
 0x346f10	net_abortCleanupStub	guess
 0x1a4910	net_loadBbmMenuData	likely
 0x3433f0	FUN_003433f0	-
-0x3506e0	FUN_003506e0	-
+0x3506e0	net_beginCloseSession	guess
 0x34e0e0	FUN_0034e0e0	-
 0x3d9724	g_3d9724	-
 0x3d9730	g_3d9730	-
@@ -4814,3 +4814,6 @@
 0x336ca0	opts_resetDisplay	guess
 0x336d00	opts_resetSound	guess
 0x34a0b0	net_clearRecentListEntry	likely
+0x350250	net_sendCreateRoomRequest	likely
+0x3508e0	net_sendRoomEnterRequest	likely
+0x350c30	net_roomRecvSeedPoll	guess

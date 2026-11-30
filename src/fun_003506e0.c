@@ -14,8 +14,9 @@ extern char g_1de1158[];
 extern char g_1ddff04[];
 extern void FUN_00350740(void);
 
-/* FUN_003506e0 0x3506E0 */
-void FUN_003506e0(void)
+/* net_beginCloseSession 0x3506E0 */
+/* desc: Switches the scene state to net_closeSessionLoop with a follow-up handler. */
+void net_beginCloseSession(void)
 {
     scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)FUN_00350700);
 }

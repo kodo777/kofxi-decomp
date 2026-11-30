@@ -48,5 +48,5 @@ void FUN_00350850(void)
     g_1dedd80 = p[0x48 / 4];
     FUN_00129f70(g_3d4310, &p[0x4c / 4]);
     g_3d4410 = p[0x8c / 4];
-    FUN_002099d0(FUN_003508e0);
+    FUN_002099d0(net_sendRoomEnterRequest);
 }

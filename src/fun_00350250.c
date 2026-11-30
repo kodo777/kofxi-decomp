@@ -2,7 +2,8 @@
 
 extern void FUN_0010f948(char *fmt, ...);
 
-void FUN_00350250(void)
+/* desc: Sends a 0x54-byte request (id 0x1120) with room settings, then awaits the reply in net_roomCreatedInit. */
+void net_sendCreateRoomRequest(void)
 {
     int sp[21];
     unsigned char v;

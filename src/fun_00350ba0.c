@@ -12,13 +12,13 @@ void net_roomSendSeedLoop(void)
 {
     FUN_0010f948(s_405398);
     if (g_9e9490 != 0) {
-        FUN_002099d0(FUN_00350c30);
-        FUN_00350c30();
+        FUN_002099d0(net_roomRecvSeedPoll);
+        net_roomRecvSeedPoll();
         return;
     }
     g_1dfbec0 = FUN_00128ef8();
     if (FUN_002ed460(&g_1dfbec0, 4) != 0) {
-        FUN_002099d0(FUN_00350c30);
-        FUN_00350c30();
+        FUN_002099d0(net_roomRecvSeedPoll);
+        net_roomRecvSeedPoll();
     }
 }

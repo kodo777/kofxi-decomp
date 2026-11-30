@@ -37,7 +37,7 @@ void func_003505E0(void)
     buf[2] = 1;
     FUN_0020fe58(g_1ddeab8, 4416, buf, 84);
     if (g_1dfbea9)
-        net_setAwaitReplyNext(FUN_003506e0);
+        net_setAwaitReplyNext(net_beginCloseSession);
     else
         net_setAwaitReplyNext(FUN_0034e0e0);
 }

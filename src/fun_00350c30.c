@@ -10,8 +10,9 @@ extern unsigned short g_1dfbe96;
 extern int FUN_002ed2f0(int *p, int n, char *a, char *b);
 extern void FUN_0010f948(char *s, int v);
 
-/* FUN_00350c30 0x350c30, 224 bytes */
-void FUN_00350c30(void)
+/* net_roomRecvSeedPoll 0x350c30, 224 bytes */
+/* desc: Polls for the 4-byte seed from the peer, then sets up the match and starts match mode, aborting on timeout. */
+void net_roomRecvSeedPoll(void)
 {
     char a[8];
 

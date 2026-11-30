@@ -10,7 +10,7 @@ extern void net_searchFoundInit(void);
 extern void FUN_0034f5a0(void);
 extern void FUN_0034f670(void);
 extern void FUN_00350150(void);
-extern void FUN_00350250(void);
+extern void net_sendCreateRoomRequest(void);
 extern void FUN_0034e160(void);
 extern void FUN_003507f0(void);
 extern char s_9e9550[];
@@ -104,7 +104,7 @@ void FUN_0034ef00(void)
                     if (t > 99) g_9e9500 = 99;
                 }
                 FUN_00129f70(D_9e9570, g_3d4088 + off + 0x20);
-                FUN_002099d0(FUN_00350250);
+                FUN_002099d0(net_sendCreateRoomRequest);
                 return;
             }
             if (a != 0) FUN_002099d0(net_searchFoundInit);
