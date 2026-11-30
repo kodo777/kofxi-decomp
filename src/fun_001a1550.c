@@ -106,7 +106,7 @@ void sys_main(int argc, char **argv)
     g_9be880 = 0x3f80000080000000LL;
     pool_resetSlots9eb900();
     FUN_001a77f0();
-    FUN_001a1f40();
+    pad_initAll();
     g_frameB = 0;
     FUN_001a1550();
     snd_init();

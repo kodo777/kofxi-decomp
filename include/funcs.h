@@ -1074,7 +1074,7 @@ void sys_softReset(void);                                                       
 void sys_resetGameGlobals(void);                                                                   /* 0x1A1C70 */
 void sys_initLibs(void);                                                                   /* 0x1A1D10 */
 void gfx_updateScreenOffset(void);                                                                   /* 0x1A1D50 */
-void FUN_001a1f40(void);                                                                   /* 0x1A1F40 */
+void pad_initAll(void);                                                                   /* 0x1A1F40 */
 int sys_getSoftResetPad(void);                                                                    /* 0x1A2CA0 */
 int sys_pollProgressiveCombo(void);                                                                    /* 0x1A2D00 */
 void pad_setDefaultKeyConfig(unsigned char);                                                          /* 0x1A2E20 */
@@ -1222,8 +1222,8 @@ void menu_showMessageConfirm(int, void (*)(void));                              
 void FUN_002fe150(int, void (*)(void));                                                    /* 0x2FE150 */
 void menu_showChoiceTimeout(int, void (*)(void), void (*)(void));                                    /* 0x2FE330 */
 void menu_showChoiceAllModes(unsigned short, void (*)(void), void (*)(void));                         /* 0x2FE3D0 */
-int FUN_002fe460(void);                                                                    /* 0x2FE460 */
-int FUN_002fe770(void);                                                                    /* 0x2FE770 */
+int save_writeSysFiles(void);                                                                    /* 0x2FE460 */
+int save_readSysFiles(void);                                                                    /* 0x2FE770 */
 int save_getExistingSizeKb(void);                                                                    /* 0x2FEA80 */
 void save_startWriteFlow(void);                                                                   /* 0x2FEC10 */
 void save_writeAskStart(void);                                                                   /* 0x2FEC50 */
@@ -1560,8 +1560,8 @@ int menu_isButtonPressed(unsigned short, signed char);                          
 int menu_isButtonPressedNoDir(unsigned short, char);                                                    /* 0x336A10 */
 int menu_checkButtonWithSound(unsigned short, char);                                                    /* 0x336AF0 */
 void gameOpts_reset(void);                                                                 /* 0x336C10 */
-void FUN_00336ca0(void);                                                                   /* 0x336CA0 */
-void FUN_00336d00(void);                                                                   /* 0x336D00 */
+void opts_resetDisplay(void);                                                                   /* 0x336CA0 */
+void opts_resetSound(void);                                                                   /* 0x336D00 */
 void FUN_00336d50(void);                                                                   /* 0x336D50 */
 void practice_resetOpts(void);                                                             /* 0x336E10 */
 unsigned char practice_findOptionIndex(unsigned char *, unsigned char);                                /* 0x336E50 */
@@ -1748,7 +1748,7 @@ void net_listNameConfirmLoop(void);                                             
 void net_listDuplicateConfirmLoop(void);                                                                   /* 0x349EF0 */
 void FUN_00349f60(void);                                                                   /* 0x349F60 */
 void FUN_0034a040(int);                                                                    /* 0x34A040 */
-void FUN_0034a0b0(void);                                                                   /* 0x34A0B0 */
+void net_clearRecentListEntry(void);                                                                   /* 0x34A0B0 */
 void FUN_0034a160(void);                                                                   /* 0x34A160 */
 void net_listDeleteConfirmLoop(void);                                                                   /* 0x34A1C0 */
 void FUN_0034a2a0(void);                                                                   /* 0x34A2A0 */

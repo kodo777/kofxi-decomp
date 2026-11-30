@@ -17,7 +17,7 @@ extern struct SV g_1dedddc0;
 /* FUN_003507e0 0x3507E0 */
 void FUN_003507e0(void)
 {
-    FUN_00347260(FUN_00350850);
+    net_setAwaitReplyNext(FUN_00350850);
 }
 
 /* 0x3507F0 */

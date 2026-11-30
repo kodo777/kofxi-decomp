@@ -9,8 +9,8 @@ extern void stage_playCameraAnimOnce();
 extern void stage_stopCameraAnim(int a, void *b);
 extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
 extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
-extern int FUN_00336520(signed char a, int b);
-extern int FUN_003367c0(signed char a, int b);
+extern int menu_stepSelectionVertical(signed char a, int b);
+extern int menu_stepSelectionHorizontal(signed char a, int b);
 extern void FUN_0014e3f0(int a, int b);
 extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
@@ -64,8 +64,8 @@ void scene_MainMenu(void)
         g_1dde7d0 += 1;
         break;
     case 2:
-        g_1dde800 = (signed char)FUN_00336520(g_1dde800, 6);
-        g_1dde7f8 = (signed char)FUN_003367c0(g_1dde7f8, 2);
+        g_1dde800 = (signed char)menu_stepSelectionVertical(g_1dde800, 6);
+        g_1dde7f8 = (signed char)menu_stepSelectionHorizontal(g_1dde7f8, 2);
         g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
         if (g_1dde800 < 3 && pad_isAnyPortDisconnected()) {
             g_1dde7f8 = 0;

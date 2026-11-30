@@ -40,7 +40,7 @@ void FUN_002ffd70(void)
                 }
             }
         }
-        if (FUN_002fe460()) {
+        if (save_writeSysFiles()) {
             menu_showMessageTimed(8, 0);
         } else {
             menu_showMessageConfirm(11, FUN_002ffed0);

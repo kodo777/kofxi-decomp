@@ -247,7 +247,7 @@ extern int g_9bbb70[32];
 void file_clearResGroup(int a);  /* 0x18D5A0 */
 extern signed char    g_1dde8e8;
 void menu_drawYesNoAt(int a, int b, int c);  /* 0x339E90 */
-void FUN_001a3180(void);  /* 0x1A3180 */
+void pad_resetKeyConfigState(void);  /* 0x1A3180 */
 extern unsigned char  g_9e9738;       /* 0x9E9738 */
 extern unsigned short g_9bea20, g_9bea2c;
 extern unsigned short g_9bea22;     /* 0x9BEA22 */
@@ -619,7 +619,7 @@ extern char g_9b47d8[];  /* 0x9B47D8 */
 extern char g_9b47c8;  /* 0x9B47C8 */
 extern char g_9b47b8;  /* 0x9B47B8 */
 extern void *g_9ba344;                    /* 0x9BA344 */
-void FUN_001a4610(int a);              /* 0x1A4610 */
+void sys_setMemoryLayout(int a);              /* 0x1A4610 */
 void FUN_002fdfa0(void (*fn)(void));    /* 0x2FDFA0 */
 void save_bootDetectCard(void);                /* 0x2FFF90 */
 void FUN_002ffee0(void);                /* 0x2FFEE0 */
@@ -640,7 +640,7 @@ extern int g_1ddeab8;                   /* 0x1DDEAB8 */
 extern int g_1dedd80;                   /* 0x1DEDD80 */
 void FUN_00348830(void);   /* 0x348830 */
 void FUN_0020fe58(int a, int b, void *c, int d);   /* 0x20FE58 */
-void FUN_00347260(void *cb);   /* 0x347260 */
+void net_setAwaitReplyNext(void *cb);   /* 0x347260 */
 void FUN_00347410(void);   /* 0x347410 */
 void net_roomEnterAwaitReply(void);   /* 0x350940 */
 void FUN_00347550(void);   /* 0x347550 */

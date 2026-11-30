@@ -87,7 +87,7 @@ void FUN_0034ef00(void)
             buf[0xdc / 4] = w;
             FUN_00129f70(&buf[0x50 / 4], s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, buf, 0x37C);
-            FUN_00347260(FUN_00350150);
+            net_setAwaitReplyNext(FUN_00350150);
         } else if (*(unsigned char *)(q + 0x41) == 0) {
             if (a == 1) {
                 int off;

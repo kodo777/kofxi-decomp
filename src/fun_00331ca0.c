@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern int FUN_00336520(signed char a, int b);
-extern int FUN_003367c0(signed char a, int b);
+extern int menu_stepSelectionVertical(signed char a, int b);
+extern int menu_stepSelectionHorizontal(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void scene_GameSettingsItemTask();
@@ -59,19 +59,19 @@ void scene_GameSettings(void)
         break;
     case 2:
         s = FUN_001a3420(2, 0, 0);
-        g_1dde808 = (signed char)FUN_00336520(g_1dde808, 12);
+        g_1dde808 = (signed char)menu_stepSelectionVertical(g_1dde808, 12);
         switch (g_1dde808) {
-        case 0: GO(o0) = FUN_003367c0(GO(o0), 2); break;
-        case 1: GO(o1) = FUN_003367c0(GO(o1), 8); break;
-        case 2: GO(o2) = FUN_003367c0(GO(o2), 6); break;
-        case 3: GO(o4) = FUN_003367c0(GO(o4), 3); break;
-        case 4: GO(o3) = FUN_003367c0(GO(o3), 2); break;
-        case 5: GO(o5) = FUN_003367c0(GO(o5), 8); break;
-        case 6: GO(o6) = FUN_003367c0(GO(o6), 8); break;
-        case 7: GO(o7) = FUN_003367c0(GO(o7), 2); break;
-        case 8: GO(o8) = FUN_003367c0(GO(o8), 2); break;
-        case 9: GO(o9) = FUN_003367c0(GO(o9), 2); break;
-        case 10: GO(oA) = FUN_003367c0(GO(oA), 2); break;
+        case 0: GO(o0) = menu_stepSelectionHorizontal(GO(o0), 2); break;
+        case 1: GO(o1) = menu_stepSelectionHorizontal(GO(o1), 8); break;
+        case 2: GO(o2) = menu_stepSelectionHorizontal(GO(o2), 6); break;
+        case 3: GO(o4) = menu_stepSelectionHorizontal(GO(o4), 3); break;
+        case 4: GO(o3) = menu_stepSelectionHorizontal(GO(o3), 2); break;
+        case 5: GO(o5) = menu_stepSelectionHorizontal(GO(o5), 8); break;
+        case 6: GO(o6) = menu_stepSelectionHorizontal(GO(o6), 8); break;
+        case 7: GO(o7) = menu_stepSelectionHorizontal(GO(o7), 2); break;
+        case 8: GO(o8) = menu_stepSelectionHorizontal(GO(o8), 2); break;
+        case 9: GO(o9) = menu_stepSelectionHorizontal(GO(o9), 2); break;
+        case 10: GO(oA) = menu_stepSelectionHorizontal(GO(oA), 2); break;
         }
         if (s & 1) {
             gameOpts_reset();

@@ -103,7 +103,7 @@ void scene_KeyConfig(void)
             }
             e = m & 0x2000;
             if ((e && g_1dde7f0[j] == 9) || (m & 0x4000)) {
-                FUN_001a3180();
+                pad_resetKeyConfigState();
                 if (e)
                     FUN_0014e3f0(294, 0);
                 else

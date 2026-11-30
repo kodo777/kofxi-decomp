@@ -14,7 +14,7 @@ extern void pause_setPage(void (*)(void));
 extern void pause_createItemTask(void (*)(void), int, int, int, int, int);
 extern signed char menu_moveCursorUpDown(int, int, signed char);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_001a3180(void);
+extern void pad_resetKeyConfigState(void);
 extern char s_404650[];
 
 /* pause_keyConfigPage 0x333300, 1584 bytes */
@@ -120,7 +120,7 @@ void pause_keyConfigPage(void)
                 } else {
                     FUN_0014e3f0(318, 0);
                 }
-                FUN_001a3180();
+                pad_resetKeyConfigState();
                 menu_resetItemAnimState();
                 g_1dde818 = 9;
             }

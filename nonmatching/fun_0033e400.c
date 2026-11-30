@@ -5,7 +5,7 @@ extern void FUN_00301ae0(int, int);
 extern void stage_stopCameraAnim(void);
 extern void stage_playCameraAnimOnce(int);
 extern void scene_MainMenu(void);
-extern int FUN_00336520(int, int);
+extern int menu_stepSelectionVertical(int, int);
 extern void menu_createItemTask(int, char, char, short, int, int);
 extern int g_3d3790[];
 extern unsigned char g_3d37a0[];
@@ -54,7 +54,7 @@ void FUN_0033e400(void)
                 stage_stopCameraAnim();
             }
         }
-        g_1dde808 = g_1dde800 = (signed char)FUN_00336520((signed char)g_1dde800, 4);
+        g_1dde808 = g_1dde800 = (signed char)menu_stepSelectionVertical((signed char)g_1dde800, 4);
         if (menu_checkButtonWithSound(0x2000, 3)) {
             g_1dde818 = 3;
             if (g_1dde808 == 3) {

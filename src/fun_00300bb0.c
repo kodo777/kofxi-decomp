@@ -14,7 +14,7 @@ void net_kddiCheckCard(void)
     int a, b, c;
     int i = 0;
 
-    FUN_001a4610(2);
+    sys_setMemoryLayout(2);
     g_9e9728 = 1;
     do {
         FUN_0011ee38(0, 0, &a, 0, &b);

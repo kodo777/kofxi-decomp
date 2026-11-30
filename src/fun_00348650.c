@@ -19,5 +19,5 @@ void FUN_00348680(void)
     char buf[32];
     FUN_00127120(buf, g_1dedda0, 32);
     FUN_0020fe58(g_1ddeab8, 13600, buf, 32);
-    FUN_00347260((void *)FUN_003486d0);
+    net_setAwaitReplyNext((void *)FUN_003486d0);
 }

@@ -10,8 +10,8 @@ void FUN_00336d50(void)
 {
     int p;
     gameOpts_reset();
-    FUN_00336ca0();
-    FUN_00336d00();
+    opts_resetDisplay();
+    opts_resetSound();
     practice_resetOpts();
     FUN_001272d8(g_9bec90, 0, 0x4A);
     FUN_001272d8(g_9bec40, 0, 6);

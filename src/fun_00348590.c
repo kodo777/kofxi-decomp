@@ -23,5 +23,5 @@ void FUN_003485e0(void)
     FUN_00127120(buf, g_1dedda0, 32);
     FUN_00129f70(buf + 32, (int)g_405200);
     FUN_0020fe58(g_1ddeab8, 12304, buf, 40);
-    FUN_00347260((void *)FUN_00348650);
+    net_setAwaitReplyNext((void *)FUN_00348650);
 }

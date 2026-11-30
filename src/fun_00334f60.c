@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern int FUN_00336520(int a, int b);
+extern int menu_stepSelectionVertical(int a, int b);
 extern unsigned char g_3d2288[];
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
@@ -54,7 +54,7 @@ void scene_RecordsMenu(void)
         g_1dde7d0++;
         break;
     case 2:
-        g_1dde808 = (signed char)FUN_00336520((signed char)g_1dde808, 6);
+        g_1dde808 = (signed char)menu_stepSelectionVertical((signed char)g_1dde808, 6);
         if (menu_checkButtonWithSound(0x2000, 3)) {
             g_1dde818 = 3;
             if (g_1dde808 == 5)

@@ -999,7 +999,7 @@
 0x1dedd80	g_1dedd80	-
 0x34f360	FUN_0034f360	-
 0x20fe58	FUN_0020fe58	-
-0x347260	FUN_00347260	-
+0x347260	net_setAwaitReplyNext	likely
 0x348830	FUN_00348830	-
 0x347410	FUN_00347410	-
 0x347550	FUN_00347550	-
@@ -4804,3 +4804,13 @@
 0x19fd20	actor_scaleChallengeDamage	likely
 0x1a01e0	side_resetSlot	likely
 0x1a0580	fx_fixed88ToFloat	likely
+0x1a1f40	pad_initAll	likely
+0x1a3180	pad_resetKeyConfigState	guess
+0x1a4610	sys_setMemoryLayout	guess
+0x2fe460	save_writeSysFiles	likely
+0x2fe770	save_readSysFiles	likely
+0x336520	menu_stepSelectionVertical	guess
+0x3367c0	menu_stepSelectionHorizontal	guess
+0x336ca0	opts_resetDisplay	guess
+0x336d00	opts_resetSound	guess
+0x34a0b0	net_clearRecentListEntry	likely

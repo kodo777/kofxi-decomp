@@ -9,8 +9,10 @@ extern char g_9beb40[], g_9bea40[], g_9e9600[];
 extern short g_9e95f0[2][4], g_9e95e0[2][4];
 extern unsigned char g_9bea18[2][4], g_9bea10[2][4], g_9bea08[2][4];
 
-/* FUN_001a1f40 0x1A1F40, 656 bytes */
-void FUN_001a1f40(void)
+/* pad_initAll 0x1A1F40, 656 bytes */
+/* desc: Boot-time pad init: opens both ports, waits for completion, clears per-port state arrays and sets default key configs and
+ * vibration. */
+void pad_initAll(void)
 {
     int i, j, r, busy;
     FUN_0011cad0(0);

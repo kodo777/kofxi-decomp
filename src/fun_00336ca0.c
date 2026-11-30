@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_00336ca0 0x336CA0, 96 bytes */
-void FUN_00336ca0(void)
+/* desc: Zeroes the display-settings option bytes g_9cb280..g_9cb286. */
+void opts_resetDisplay(void)
 {
     FUN_001272d8((void *)&g_9cb280, 0, 7);
     g_9cb280 = 0;

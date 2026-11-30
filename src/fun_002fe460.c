@@ -10,8 +10,9 @@ extern void *g_1cb0c50;
 extern void *g_1cb0c48;
 extern char s_4030d8[];
 
-/* FUN_002fe460 0x2FE460, 784 bytes */
-int FUN_002fe460(void)
+/* save_writeSysFiles 0x2FE460, 784 bytes */
+/* desc: Creates the BISLPS-25660SYS save dir and writes the data file, kof.ico and icon.sys to the memory card. */
+int save_writeSysFiles(void)
 {
     int r;
     int h;
@@ -82,8 +83,9 @@ int FUN_002fe460(void)
     FUN_0011ed18(0, 0, &r);
     return r >= 0;
 }
-/* FUN_002fe770 0x2FE770, 784 bytes */
-int FUN_002fe770(void)
+/* save_readSysFiles 0x2FE770, 784 bytes */
+/* desc: Reads and size-checks icon.sys, kof.ico and the BISLPS-25660SYS data file from the memory card. */
+int save_readSysFiles(void)
 {
     int r;
     int h;

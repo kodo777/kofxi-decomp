@@ -11,8 +11,9 @@ extern char g_1c0a040[];
 extern char g_1c0a020[];
 extern char g_405200[];
 
-/* FUN_00347260 0x347260, 304 bytes */
-void FUN_00347260(void *fn)
+/* net_setAwaitReplyNext 0x347260, 304 bytes */
+/* desc: Sets a 1200 timeout and switches to net_awaitReplyLoop with the given next scene function. */
+void net_setAwaitReplyNext(void *fn)
 {
     g_1dfbe96 = 1200;
     scene_setCurrentAndNext((int)net_awaitReplyLoop, (SceneFn)fn);
@@ -42,5 +43,5 @@ void func_003472F0(void)
     buf[9] = 4;
     FUN_00129f70(&buf[10], g_405200);
     FUN_0020fe58(g_1ddeab8, 0x4010, buf, 48);
-    FUN_00347260((void *)FUN_00347390);
+    net_setAwaitReplyNext((void *)FUN_00347390);
 }

@@ -4,7 +4,7 @@
  * prompt. */
 void gfx_startProgressiveFlow(void)
 {
-    FUN_001a4610(2);
+    sys_setMemoryLayout(2);
     g_9e9728 = 1;
     FUN_002fdfa0(gfx_progressiveAskStart);
 }

@@ -2,8 +2,9 @@
 extern unsigned short g_9bea26, g_9bea32;
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00336520 0x336520, 192 bytes */
-int FUN_00336520(int a, int b)
+/* menu_stepSelectionVertical 0x336520, 192 bytes */
+/* desc: Advances or reverses a wrapping selection index on pad bits 0x10/0x40 with a cursor sound. */
+int menu_stepSelectionVertical(int a, int b)
 {
     int m = (g_9bea26 | g_9bea32) & 0xffff;
     if (m & 0x50) {

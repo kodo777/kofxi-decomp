@@ -140,7 +140,7 @@ void FUN_0034fce0(void)
         pk.v = k;
         FUN_00129f70(pk.s, s_9e9550);
         FUN_0020fe58(g_1ddeab8, 0x1110, &pk, 0x37c);
-        FUN_00347260(FUN_00350150);
+        net_setAwaitReplyNext(FUN_00350150);
     } else {
         g_1de4370 += 1;
         FUN_002099d0(FUN_0034fc60);

@@ -15,7 +15,7 @@ void FUN_00300eb0(void)
     g_1dfbeb4 = 0;
     g_1dfbeb8 = 0;
     gfx_setFadeColors(0, 0, 0);
-    FUN_001a4610(2);
+    sys_setMemoryLayout(2);
     task_setOrCreate(FUN_003433f0, 0);
     menu_showChoiceAllModes(25, 0, (void (*)(void))(int)D_3441F0);
 }

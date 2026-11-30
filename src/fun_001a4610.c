@@ -9,8 +9,9 @@ extern char *g_9eb7c0;
 extern char *g_9eb7e0;
 extern char *g_9eb7f0;
 
-/* FUN_001a4610 0x1A4610, 304 bytes */
-void FUN_001a4610(int mode)
+/* sys_setMemoryLayout 0x1A4610, 304 bytes */
+/* desc: Carves the base heap pointer into mode-dependent sub-buffers (modes 0/2 vs 1) and initialises the menu context. */
+void sys_setMemoryLayout(int mode)
 {
     g_36e100 = mode;
     switch (mode) {

@@ -17,5 +17,5 @@ void FUN_0034a990(void)
     m.b = g_1dfbe90 * 5;
     FUN_00127120(m.buf, g_1dedda0, 32);
     FUN_0020fe58(g_1ddeab8, 0x3540, &m, 44);
-    FUN_00347260(FUN_0034aa00);
+    net_setAwaitReplyNext(FUN_0034aa00);
 }

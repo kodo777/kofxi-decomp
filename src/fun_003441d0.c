@@ -22,7 +22,7 @@ void D_3441F0(int a)
     g_1dfbeb8 = 0;
     gfx_setFadeColors(0, 0, 0);
     g_9e9478 = 1;
-    FUN_001a4610(0);
+    sys_setMemoryLayout(0);
     net_loadBbmMenuData();
     g_9bd9c0 = 0;
     FUN_002099d0(FUN_00344310);

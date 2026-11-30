@@ -27,7 +27,7 @@ void func_003505E0(void)
     net_abortCleanupStub();
     slots_releaseAll();
     slots_resetGlobals();
-    FUN_001a4610(0);
+    sys_setMemoryLayout(0);
     net_loadBbmMenuData();
     g_9bd9c0 = 0;
     task_setOrCreate(FUN_003433f0, 0);
@@ -37,7 +37,7 @@ void func_003505E0(void)
     buf[2] = 1;
     FUN_0020fe58(g_1ddeab8, 4416, buf, 84);
     if (g_1dfbea9)
-        FUN_00347260(FUN_003506e0);
+        net_setAwaitReplyNext(FUN_003506e0);
     else
-        FUN_00347260(FUN_0034e0e0);
+        net_setAwaitReplyNext(FUN_0034e0e0);
 }

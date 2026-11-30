@@ -8,7 +8,7 @@ extern char s_405320[];
 /* desc: After the reply to the 0x1150 packet, waits for the reply carrying the room information. */
 void net_roomInfoAwaitReply(void)
 {
-    FUN_00347260(FUN_00350850);
+    net_setAwaitReplyNext(FUN_00350850);
 }
 
 /* FUN_003507b0 0x3507B0 */

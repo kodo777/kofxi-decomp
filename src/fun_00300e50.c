@@ -5,7 +5,7 @@ extern int g_9e97b0;
 /* FUN_00300e50 0x300E50, 96 bytes */
 void FUN_00300e50(void)
 {
-    FUN_001a4610(2);
+    sys_setMemoryLayout(2);
     if (g_9e97b0 == 0) {
         FUN_002fe150(0x1f, scene_MainMenu_D);
     } else {

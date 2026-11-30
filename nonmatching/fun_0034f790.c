@@ -103,7 +103,7 @@ void FUN_0034f790(void)
             sp[0x37] = ((((((sp[1] + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
             FUN_00129f70((char *)sp + 0x50, s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, sp, 0x37c);
-            FUN_00347260(FUN_00350150);
+            net_setAwaitReplyNext(FUN_00350150);
         }
     } else {
         g_1de4370++;

@@ -17,7 +17,7 @@ void net_listDeleteConfirmLoop(void)
     if (s & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         if (g_1de4378 == 0) {
-            FUN_0034a0b0();
+            net_clearRecentListEntry();
             g_1de4378 = g_1dfbe96 % 20;
             FUN_002099d0(FUN_00349970, g_1dfbe96);
         } else {

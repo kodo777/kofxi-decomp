@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a3180 0x1A3180, 144 bytes */
-void FUN_001a3180(void)
+/* pad_resetKeyConfigState 0x1A3180, 144 bytes */
+/* desc: Clears per-port key-config buffers and counters for both ports and re-registers them. */
+void pad_resetKeyConfigState(void)
 {
     g_9be8e4 = 0;
     g_9be8dc = 0;

@@ -11,5 +11,5 @@ void FUN_00348340(void)
     buf[0] = g_1de4378 + 1;
     FUN_0020d910((unsigned short *)&buf[1], (unsigned short *)(g_3d4060 + 0x220));
     FUN_0020fe58(g_1ddeab8, 0x4220, buf, 36);
-    FUN_00347260(FUN_003473d0);
+    net_setAwaitReplyNext(FUN_003473d0);
 }

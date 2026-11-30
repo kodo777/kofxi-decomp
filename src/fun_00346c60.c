@@ -37,7 +37,7 @@ void net_abortSession(int arg)
     net_abortCleanupStub();
     slots_releaseAll();
     slots_resetGlobals();
-    FUN_001a4610(0);
+    sys_setMemoryLayout(0);
     net_resetLinkCheck();
     net_loadBbmMenuData();
     g_9bd9c0 = 0;

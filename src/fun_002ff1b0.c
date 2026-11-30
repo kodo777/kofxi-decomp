@@ -4,7 +4,7 @@
 /* desc: Writes the save files and shows the success or failure message. */
 void save_writeFiles(void)
 {
-    if (FUN_002fe460() != 0) {
+    if (save_writeSysFiles() != 0) {
         menu_showMessageTimed(8, 0);
     } else {
         menu_showMessageConfirm(11, 0);

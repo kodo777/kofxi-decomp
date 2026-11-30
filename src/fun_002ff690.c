@@ -15,7 +15,7 @@ void save_startAutoSaveFlow(void)
     if (g_9cb288 == 0) {
         FUN_002099d0(FUN_002fda10);
     } else {
-        FUN_001a4610(2);
+        sys_setMemoryLayout(2);
         g_9e9728 = 1;
         g_1cb0c28 = 0;
         FUN_002fd030();

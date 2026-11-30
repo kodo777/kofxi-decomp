@@ -3,7 +3,7 @@
 /* desc: Reads the save files during boot and shows the success or failure message. */
 void save_bootReadFiles(void) {
     int v;
-    v = FUN_002fe770();
+    v = save_readSysFiles();
     if (v > 0) {
         menu_showMessageTimed(14, 0);
         return;

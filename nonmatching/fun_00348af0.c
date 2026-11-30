@@ -20,5 +20,5 @@ void FUN_00348af0(void)
     FUN_00129f70(p.name, s_4050c0, g_1dedd90, g_3d4068);
     g_1dedd80 = cur_b();
     FUN_0020fe58(g_1ddeab8, 12592, &p, 16);
-    FUN_00347260((void *)FUN_0034b300);
+    net_setAwaitReplyNext((void *)FUN_0034b300);
 }

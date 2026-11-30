@@ -8,7 +8,7 @@ void FUN_00208290(int c)
 {
     task_initPool();
     if (g_1dde818 == 0) {
-        FUN_001a4610(1);
+        sys_setMemoryLayout(1);
         menu_loadCsetData();
     }
     task_initPool();

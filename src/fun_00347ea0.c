@@ -26,7 +26,7 @@ void FUN_00347ea0(void)
             FUN_001272d8(buf, 0, 0x20);
             FUN_00127120(buf, g_3d4060 + (s0 - 5) * 0x60, 0x20);
             FUN_0020fe58(g_1ddeab8, 0x4230, buf, 0x20);
-            FUN_00347260(FUN_003473d0);
+            net_setAwaitReplyNext(FUN_003473d0);
         } else {
             FUN_0014e3f0(0x13e, 0);
             FUN_002099d0(FUN_003474f0);

@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern int FUN_00336520(int, int);
-extern int FUN_003367c0();
+extern int menu_stepSelectionVertical(int, int);
+extern int menu_stepSelectionHorizontal();
 extern void FUN_0014e3f0(int, int);
 extern short FUN_001a3420(int, int, int);
 extern char s_404648[];
@@ -53,29 +53,29 @@ void scene_SoundSettings(void)
         break;
     case 2:
         pad = FUN_001a3420(2, 0, 0);
-        g_1dde808 = (signed char)FUN_00336520(*(signed char *)&g_1dde808, 6);
+        g_1dde808 = (signed char)menu_stepSelectionVertical(*(signed char *)&g_1dde808, 6);
         switch (g_1dde808) {
         case 0:
-            g_9cb268 = FUN_003367c0(*(signed char *)&g_9cb268, 2);
+            g_9cb268 = menu_stepSelectionHorizontal(*(signed char *)&g_9cb268, 2);
             break;
         case 1:
-            g_9cb269 = FUN_003367c0(*(signed char *)&g_9cb269, 2);
+            g_9cb269 = menu_stepSelectionHorizontal(*(signed char *)&g_9cb269, 2);
             break;
         case 2:
-            g_9cb26a = FUN_003367c0(*(signed char *)&g_9cb26a, 8);
+            g_9cb26a = menu_stepSelectionHorizontal(*(signed char *)&g_9cb26a, 8);
             break;
         case 3:
             scene_SoundSettingsStepOutput();
             break;
         case 4:
-            g_1dde7f8 = (signed char)FUN_003367c0(*(signed char *)&g_1dde7f8, 0x2f);
+            g_1dde7f8 = (signed char)menu_stepSelectionHorizontal(*(signed char *)&g_1dde7f8, 0x2f);
             if (menu_isButtonPressed(0x2000, 3)) {
                 snd_playBgmByListIndex(g_1dde7f8);
             }
             break;
         }
         if (pad & 1) {
-            FUN_00336d00();
+            opts_resetSound();
             g_1dde7f8 = 0;
             FUN_0014e3f0(0x126, 0);
         } else if (((pad & 0x2000) && g_1dde808 == 5) || (pad & 0x4000)) {

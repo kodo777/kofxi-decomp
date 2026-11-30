@@ -6,7 +6,7 @@ extern int g_1ddfe50;
 /* desc: After the reply to the 0x1160 packet, waits for one more reply before continuing. */
 void net_resultAwaitSecondReply(void)
 {
-    FUN_00347260((void *)FUN_0034dfa0);
+    net_setAwaitReplyNext((void *)FUN_0034dfa0);
 }
 
 void FUN_0034dfa0(void)

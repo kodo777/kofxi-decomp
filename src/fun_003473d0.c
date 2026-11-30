@@ -4,5 +4,5 @@
 void FUN_003473d0(void)
 {
     FUN_0020fe58(g_1ddeab8, 0x4210, 0, 0);
-    FUN_00347260(FUN_00347550);
+    net_setAwaitReplyNext(FUN_00347550);
 }

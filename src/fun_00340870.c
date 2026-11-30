@@ -5,8 +5,8 @@ extern int g_1ddea6c;
 extern int g_3d3ee8[];
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_003367c0(signed char, signed char);
-extern int FUN_00336520(signed char, signed char);
+extern int menu_stepSelectionHorizontal(signed char, signed char);
+extern int menu_stepSelectionVertical(signed char, signed char);
 extern char s_404f08[];
 
 /* scene_GalleryCursorTask 0x340870, 1440 bytes */
@@ -94,16 +94,16 @@ void scene_GalleryCursorTask(int arg)
             x = g_1ddea68 % 3;
             s1 = g_1ddea68 / 3;
             if (s1 >= s2) {
-                s0 = (signed char)FUN_003367c0(x, s3);
+                s0 = (signed char)menu_stepSelectionHorizontal(x, s3);
             } else {
-                s0 = (signed char)FUN_003367c0(x, 3);
+                s0 = (signed char)menu_stepSelectionHorizontal(x, 3);
             }
             if (s0 >= s3) {
-                s1 = (signed char)FUN_00336520(s1, s2 + 1);
+                s1 = (signed char)menu_stepSelectionVertical(s1, s2 + 1);
                 g_1ddea7c = s1 == s2;
             } else {
                 if (s2 > 0) {
-                    s1 = (signed char)FUN_00336520(s1, 4);
+                    s1 = (signed char)menu_stepSelectionVertical(s1, 4);
                 }
                 g_1ddea7c = s1 == 3;
             }
@@ -119,18 +119,18 @@ void scene_GalleryCursorTask(int arg)
             x = g_1ddea68 % 6;
             s3 = g_1ddea68 / 6;
             if (s3 >= s1) {
-                s0 = (signed char)FUN_003367c0(x, s2);
+                s0 = (signed char)menu_stepSelectionHorizontal(x, s2);
             } else {
-                s0 = (signed char)FUN_003367c0(x, 6);
+                s0 = (signed char)menu_stepSelectionHorizontal(x, 6);
             }
             if (s0 >= s2) {
-                s3 = (signed char)FUN_00336520(s3, s1 + 1);
+                s3 = (signed char)menu_stepSelectionVertical(s3, s1 + 1);
                 g_1ddea7c = s3 == s1;
             } else if (s1 > 0) {
-                s3 = (signed char)FUN_00336520(s3, 4);
+                s3 = (signed char)menu_stepSelectionVertical(s3, 4);
                 g_1ddea7c = s3 == 3;
             } else {
-                s3 = (signed char)FUN_00336520(s3, 2);
+                s3 = (signed char)menu_stepSelectionVertical(s3, 2);
                 g_1ddea7c = s3 == 1;
             }
             g_1ddea68 = s0 + s3 * 6;

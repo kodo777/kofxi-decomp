@@ -3,8 +3,9 @@
 extern int g_1dfbe88;
 extern unsigned short g_1dfbe96;
 
-/* FUN_0034a0b0 0x34A0B0, 176 bytes */
-void FUN_0034a0b0(void)
+/* net_clearRecentListEntry 0x34A0B0, 176 bytes */
+/* desc: Fills the selected recent-list entry (by mode 1 or 2) with 0xFF to clear it. */
+void net_clearRecentListEntry(void)
 {
     int i = g_1dfbe96 % 20;
     switch (g_1dfbe88) {

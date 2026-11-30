@@ -4,7 +4,7 @@ extern int FUN_002245e8(int a);
 extern void FUN_002ebe08(int a, char *b, int c, int d, char *e, int f, int g, int h);
 extern void FUN_002f1618(int a);
 
-extern void FUN_00347260(void *cb);
+extern void net_setAwaitReplyNext(void *cb);
 extern void FUN_002099d0(void (*fn)(void));
 extern int FUN_00221a58(int a);
 extern int FUN_002eda40(int a, int b);
@@ -31,7 +31,7 @@ extern short g_1dfbe96;
 /* desc: After the reply to the 0x1210 packet, waits for one more reply before connecting onward. */
 void net_roomEnterAwaitReply(void)
 {
-    FUN_00347260((void *)FUN_00350950);
+    net_setAwaitReplyNext((void *)FUN_00350950);
 }
 
 /* FUN_00350950 0x350950 */

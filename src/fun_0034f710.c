@@ -9,5 +9,5 @@ void FUN_0034f710(void)
     buf[1] = g_1de4370 * 5 * 4 + 1;
     buf[2] = 20;
     FUN_0020fe58(g_1ddeab8, 0x1410, buf, 12);
-    FUN_00347260(FUN_0034f790);
+    net_setAwaitReplyNext(FUN_0034f790);
 }

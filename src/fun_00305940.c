@@ -6,7 +6,7 @@
 /* desc: Clears the pause flag and the related side input bits to resume the game. */
 void pause_close(void)
 {
-    FUN_001a3180();
+    pad_resetKeyConfigState();
     if (g_gameMode == 8) {
         g_9bea22 &= ~9;
         g_9bea2e &= ~9;

@@ -11,5 +11,5 @@ void FUN_003487c0(void)
     buf[1] = 2;
     buf[3] = 6;
     FUN_0020fe58(g_1ddeab8, 0x3120, buf, 16);
-    FUN_00347260(FUN_00348830);
+    net_setAwaitReplyNext(FUN_00348830);
 }

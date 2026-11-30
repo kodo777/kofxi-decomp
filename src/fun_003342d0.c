@@ -4,11 +4,11 @@ extern int FUN_00128ef8(void);
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void FUN_003347c0();
-extern int FUN_00336520(int, int);
-extern int FUN_003367c0(int, int);
+extern int menu_stepSelectionVertical(int, int);
+extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
-extern void FUN_001a4610(int);
+extern void sys_setMemoryLayout(int);
 extern char s_404648[];
 #define S8(x) (*(signed char *)&(x))
 
@@ -25,7 +25,7 @@ void scene_DisplaySettings(void)
         menu_createBackdropTask();
         g_1dde808 = 0;
         g_1dde818++;
-        FUN_001a4610(1);
+        sys_setMemoryLayout(1);
         menu_loadCsetData();
         g_menuCtx->f0 = FUN_00128ef8() % 32;
         g_menuCtx->f64 = 0;
@@ -73,10 +73,10 @@ void scene_DisplaySettings(void)
         break;
     case 2:
         s0 = FUN_001a3420(2, 0, 0);
-        g_1dde808 = (signed char)FUN_00336520((signed char)g_1dde808, 8);
+        g_1dde808 = (signed char)menu_stepSelectionVertical((signed char)g_1dde808, 8);
         switch (g_1dde808) {
         case 0:
-            S8(g_9cb280) = FUN_003367c0(S8(g_9cb280), 2);
+            S8(g_9cb280) = menu_stepSelectionHorizontal(S8(g_9cb280), 2);
             break;
         case 1:
             g_1dde7f8 = g_9cb283 + 24;
@@ -91,20 +91,20 @@ void scene_DisplaySettings(void)
             g_9cb284 = t - 24;
             break;
         case 3:
-            S8(g_9cb282) = FUN_003367c0(S8(g_9cb282), 2);
+            S8(g_9cb282) = menu_stepSelectionHorizontal(S8(g_9cb282), 2);
             break;
         case 4:
-            S8(g_9cb281) = FUN_003367c0(S8(g_9cb281), 6);
+            S8(g_9cb281) = menu_stepSelectionHorizontal(S8(g_9cb281), 6);
             break;
         case 5:
-            S8(g_9cb285) = FUN_003367c0(S8(g_9cb285), 2);
+            S8(g_9cb285) = menu_stepSelectionHorizontal(S8(g_9cb285), 2);
             break;
         case 6:
-            S8(g_9cb286) = FUN_003367c0(S8(g_9cb286), 3);
+            S8(g_9cb286) = menu_stepSelectionHorizontal(S8(g_9cb286), 3);
             break;
         }
         if (s0 & 1) {
-            FUN_00336ca0();
+            opts_resetDisplay();
             FUN_0014e3f0(294, 0);
         }
         if (((s0 & 0x2000) && g_1dde808 == 7) || (s0 & 0x4000)) {

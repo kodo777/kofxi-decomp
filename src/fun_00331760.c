@@ -2,7 +2,7 @@
 extern int  FUN_002fd160(int a);
 extern void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
 extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
-extern int  FUN_00336520(int a, int b);
+extern int  menu_stepSelectionVertical(int a, int b);
 extern void stage_stopCameraAnim(void);
 extern void save_startAutoSaveFlow();
 extern char scene_MainMenu[];
@@ -35,7 +35,7 @@ void FUN_00331760(void)
         g_1dde7d0 = g_1dde7d0 + 1;
         break;
     case 2:
-        g_1dde800 = (signed char)FUN_00336520((signed char)g_1dde800, 8);
+        g_1dde800 = (signed char)menu_stepSelectionVertical((signed char)g_1dde800, 8);
         g_1dde808 = g_1dde800;
         if (menu_checkButtonWithSound(0x2000, 3)) {
             g_9e9480 = ((g_9bea22 & 0x2000) != 0) ^ 1;

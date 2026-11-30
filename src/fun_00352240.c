@@ -10,8 +10,8 @@ extern void (*g_3d9870[])(void);
 extern void (*g_1dfbf20)(void);
 extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
-extern int FUN_00336520(signed char a, int b);
-extern int FUN_003367c0(signed char a, int b);
+extern int menu_stepSelectionVertical(signed char a, int b);
+extern int menu_stepSelectionHorizontal(signed char a, int b);
 extern int FUN_001a3420(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void scene_MainMenuStartMode(unsigned char p);
@@ -70,9 +70,9 @@ void s_352240(void)
         s0 = FUN_001a3420(2, 0, 0);
         s1 = g_1dde800;
         if (g_1dde7f8 < 4)
-            g_1dde800 = (signed char)FUN_003367c0(g_1dde800, 10);
+            g_1dde800 = (signed char)menu_stepSelectionHorizontal(g_1dde800, 10);
         if (s1 == g_1dde800)
-            g_1dde7f8 = (signed char)FUN_00336520(g_1dde7f8, 5);
+            g_1dde7f8 = (signed char)menu_stepSelectionVertical(g_1dde7f8, 5);
         g_1dde808 = g_1dde800 + g_1dde7f8 * 10;
         if (((s0 & 0x2000) && g_1dde808 >= 40) || (s0 & 0x4000)) {
             if (s0 & 0x2000)

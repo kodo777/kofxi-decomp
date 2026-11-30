@@ -16,7 +16,7 @@ void FUN_002ffee0(void)
 void FUN_002fff00(void)
 {
     snd_init();
-    FUN_001a4610(2);
+    sys_setMemoryLayout(2);
     g_9e9728 = 1;
     scene_setNext(func_003079C0);
     FUN_002fdfa0(save_bootDetectCard);

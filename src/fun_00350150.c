@@ -37,5 +37,5 @@ void FUN_00350150(void)
     g_9e9488 = 1;
     FUN_0010f948(s_4050d0);
     FUN_0020fe58(g_1ddeab8, 0x1120, buf, 0x54);
-    FUN_00347260(FUN_003503f0);
+    net_setAwaitReplyNext(FUN_003503f0);
 }
