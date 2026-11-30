@@ -870,45 +870,45 @@ int actor_boxCheckFlag08(int, unsigned char);                                   
 int actor_boxCheckFlag04(int, unsigned char);                                                      /* 0x194F10 */
 int actor_boxCheckFlag02(int, unsigned char);                                                      /* 0x194F60 */
 int actor_boxCheckFlag01(int, unsigned char);                                                      /* 0x194FB0 */
-int FUN_00195000(int, unsigned char);                                                      /* 0x195000 */
-int FUN_00195020(int, unsigned char);                                                      /* 0x195020 */
-short FUN_00195040(int, int, int);                                                         /* 0x195040 */
-int FUN_00195550(int, unsigned char);                                                      /* 0x195550 */
-int FUN_00195610(int, unsigned char);                                                      /* 0x195610 */
-int FUN_00195770(int, unsigned char);                                                      /* 0x195770 */
-int FUN_00195860(int, unsigned char);                                                      /* 0x195860 */
-int FUN_00195950(int, unsigned char);                                                      /* 0x195950 */
-int FUN_00195a30(int, unsigned char);                                                      /* 0x195A30 */
+int actor_boxCheckOnlyKind6F(int, unsigned char);                                                      /* 0x195000 */
+int actor_boxCheckRejectKinds15To27(int, unsigned char);                                                      /* 0x195020 */
+short actor_boxCheckRemapKind(int, int, int);                                                         /* 0x195040 */
+int actor_boxCheckAttr20Flag80Off(int, unsigned char);                                                      /* 0x195550 */
+int actor_boxCheckAttr20Flag80On(int, unsigned char);                                                      /* 0x195610 */
+int actor_boxCheckBit2000OrAttr3To6Flag80Off(int, unsigned char);                                                      /* 0x195770 */
+int actor_boxCheckAttr3To6Flag80On(int, unsigned char);                                                      /* 0x195860 */
+int actor_boxCheckNoBit2000OrAttr3To6(int, unsigned char);                                                      /* 0x195950 */
+int actor_boxCheckStateC00Off(int, unsigned char);                                                      /* 0x195A30 */
 int FUN_00195a70(int, unsigned char);                                                      /* 0x195A70 */
 int FUN_00195b30(int, unsigned char);                                                      /* 0x195B30 */
-int FUN_00195bf0(int, unsigned char);                                                      /* 0x195BF0 */
+int actor_boxCheckParam4OffAttrBit20(int, unsigned char);                                                      /* 0x195BF0 */
 int FUN_00195ca0(int, unsigned char);                                                      /* 0x195CA0 */
-int FUN_00195d70(int, unsigned char);                                                      /* 0x195D70 */
-int FUN_00195e30(int, unsigned char);                                                      /* 0x195E30 */
-int FUN_00195ee0(int, unsigned char);                                                      /* 0x195EE0 */
-int FUN_00195f40(int, unsigned char);                                                      /* 0x195F40 */
+int actor_boxCheckParam4OffAttr70Flag80Off(int, unsigned char);                                                      /* 0x195D70 */
+int actor_boxCheckParam4OffNoBit2000OrAttr70(int, unsigned char);                                                      /* 0x195E30 */
+int actor_boxCheckParam4Off(int, unsigned char);                                                      /* 0x195EE0 */
+int actor_boxCheckParam4OnAttrBit20Flag80Off(int, unsigned char);                                                      /* 0x195F40 */
 int FUN_00196000(int, unsigned char);                                                      /* 0x196000 */
-int FUN_001960c0(int, unsigned char);                                                      /* 0x1960C0 */
+int actor_boxCheckParam4OnAttrBit20(int, unsigned char);                                                      /* 0x1960C0 */
 int FUN_00196170(int, int);                                                                /* 0x196170 */
-int FUN_00196240(int, unsigned char);                                                      /* 0x196240 */
-int FUN_00196300(int, unsigned char);                                                      /* 0x196300 */
-int FUN_001963b0(int, unsigned char);                                                      /* 0x1963B0 */
-void FUN_00196680(void);                                                                   /* 0x196680 */
-void FUN_00196690(void);                                                                   /* 0x196690 */
-void FUN_001966a0(void);                                                                   /* 0x1966A0 */
-void FUN_001966b0(void);                                                                   /* 0x1966B0 */
-void FUN_001966c0(void);                                                                   /* 0x1966C0 */
-void FUN_001966d0(void);                                                                   /* 0x1966D0 */
-void FUN_001966e0(void);                                                                   /* 0x1966E0 */
-void FUN_001966f0(void);                                                                   /* 0x1966F0 */
-void FUN_00196700(void);                                                                   /* 0x196700 */
-void FUN_00196710(void);                                                                   /* 0x196710 */
-void FUN_00196720(void);                                                                   /* 0x196720 */
-void FUN_00196730(void);                                                                   /* 0x196730 */
-void FUN_00196740(void);                                                                   /* 0x196740 */
-int FUN_00196ae0(short *, short *, short);                                                 /* 0x196AE0 */
-void FUN_00196f10(void);                                                                   /* 0x196F10 */
-void FUN_00197070(unsigned char *);                                                        /* 0x197070 */
+int actor_boxCheckParam4OnAttr70Flag80Off(int, unsigned char);                                                      /* 0x196240 */
+int actor_boxCheckParam4OnNoBit2000OrAttr70(int, unsigned char);                                                      /* 0x196300 */
+int actor_boxCheckParam4On(int, unsigned char);                                                      /* 0x1963B0 */
+void actor_clashCheckRanked(void);                                                                   /* 0x196680 */
+void actor_clashCheckRanked_2(void);                                                                   /* 0x196690 */
+void actor_clashCheckRanked_3(void);                                                                   /* 0x1966A0 */
+void actor_clashCheckRanked_4(void);                                                                   /* 0x1966B0 */
+void actor_clashCheckRanked_5(void);                                                                   /* 0x1966C0 */
+void actor_clashCheckRanked_6(void);                                                                   /* 0x1966D0 */
+void actor_clashCheckRanked_7(void);                                                                   /* 0x1966E0 */
+void actor_clashCheckRanked_8(void);                                                                   /* 0x1966F0 */
+void actor_clashCheckRanked_9(void);                                                                   /* 0x196700 */
+void actor_clashCheckThreshold(void);                                                                   /* 0x196710 */
+void actor_clashCheckThreshold_2(void);                                                                   /* 0x196720 */
+void actor_clashCheckThreshold_3(void);                                                                   /* 0x196730 */
+void actor_clashCheckThreshold_4(void);                                                                   /* 0x196740 */
+int actor_testBoxOverlap(short *, short *, short);                                                 /* 0x196AE0 */
+void actor_recordHitPoint(void);                                                                   /* 0x196F10 */
+void actor_loadAttackParam(unsigned char *);                                                        /* 0x197070 */
 unsigned char FUN_001970a0(int);                                                           /* 0x1970A0 */
 void FUN_00197230(void);                                                                   /* 0x197230 */
 void FUN_00197290(void);                                                                   /* 0x197290 */

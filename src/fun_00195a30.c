@@ -2,8 +2,9 @@
 
 extern int g_9bd170;
 
-/* FUN_00195a30 0x195A30, 64 bytes */
-int FUN_00195a30(int a, unsigned char b)
+/* actor_boxCheckStateC00Off 0x195A30, 64 bytes */
+/* desc: Box check handler that passes kinds outside 15-28 when state bits 0xC00 are clear. */
+int actor_boxCheckStateC00Off(int a, unsigned char b)
 {
     if (g_9bd170 & 0xC00) {
         return -1;

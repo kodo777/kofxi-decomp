@@ -4,8 +4,10 @@ extern unsigned int g_9bd170;
 extern struct { char pad0[0xea]; unsigned short fea; unsigned short fec; char pad1[9]; unsigned char ff7; char pad2[0x398]; unsigned int f490; } *g_9bd188;
 extern struct { char pad[0x8c]; unsigned char f8c; } *g_9bd148;
 
-/* FUN_00195770 0x195770, 240 bytes */
-int FUN_00195770(int a0, unsigned char a1)
+/* actor_boxCheckBit2000OrAttr3To6Flag80Off 0x195770, 240 bytes */
+/* desc: Box check handler passing kinds outside 15-28, with state bits 0xC00 clear, if actor bit 0x2000 is set, or box bit 0x80 is
+ * clear and the anim attribute class is 0x30-0x60. */
+int actor_boxCheckBit2000OrAttr3To6Flag80Off(int a0, unsigned char a1)
 {
   unsigned char r = 0;
   if (g_9bd170 & 0xc00)

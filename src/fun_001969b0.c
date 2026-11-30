@@ -28,8 +28,9 @@ extern int g_9bd170;
 extern int g_9bd0f0;
 extern Q *g_9bd148;
 
-/* FUN_001969b0 0x1969B0, 304 bytes */
-void FUN_001969b0(A *a, A *b) {
+/* actor_recordBoxContact 0x1969B0, 304 bytes */
+/* desc: Stores both sides' box data and actor pointers into the contact records and marks the current record as hit. */
+void actor_recordBoxContact(A *a, A *b) {
     R *r;
     Q *q;
     S *t;

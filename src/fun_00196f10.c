@@ -5,8 +5,9 @@ extern short g_9bd118, g_9bd138, g_9bd098, g_9bd0b8;
 extern short g_9bd110, g_9bd130, g_9bd090, g_9bd0b0;
 extern unsigned char g_9bd0e8, g_9bd078;
 
-/* FUN_00196f10 0x196F10, 352 bytes */
-void FUN_00196f10(void)
+/* actor_recordHitPoint 0x196F10, 352 bytes */
+/* desc: Computes the midpoint of the overlapping region of the two boxes and stores it in the contact record. */
+void actor_recordHitPoint(void)
 {
   short t0;
   short a1;

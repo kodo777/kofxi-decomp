@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_00196750(void);
 
-/* FUN_001966e0 0x1966E0, 16 bytes */
-void FUN_001966e0(void)
+/* actor_clashCheckRanked_7 0x1966E0, 16 bytes */
+/* desc: identical body to actor_clashCheckRanked */
+void actor_clashCheckRanked_7(void)
 {
     FUN_00196750();
 }

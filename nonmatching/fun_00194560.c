@@ -2,12 +2,12 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_tryRecordCatch FUN_001941f0_shared_h
 #define actor_resolveMutualCatch FUN_001944e0_shared_h
-#define FUN_00196ae0 FUN_00196ae0_shared_h
+#define actor_testBoxOverlap FUN_00196ae0_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
 #undef actor_tryRecordCatch
 #undef actor_resolveMutualCatch
-#undef FUN_00196ae0
+#undef actor_testBoxOverlap
 #undef Task
 
 typedef struct Rec {
@@ -62,7 +62,7 @@ extern unsigned char g_9bd168;
 
 extern int actor_tryRecordCatch(void *a, void *b, Rec *c, int d);
 extern int actor_resolveMutualCatch(Rec *a, Rec *b, Rec *c);
-extern int FUN_00196ae0(void *a, void *b, int c);
+extern int actor_testBoxOverlap(void *a, void *b, int c);
 
 #define N ((unsigned short)g_9bd198)
 
@@ -104,11 +104,11 @@ void FUN_00194560(void)
                 g_9bd158 = b->f90;
                 g_9bd150 = b->f94;
                 if (b->b39f & b->b39e & 0x10) {
-                    if (FUN_00196ae0((char *)b + 0x33c, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
+                    if (actor_testBoxOverlap((char *)b + 0x33c, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
                         actor_tryRecordCatch(b, a, &rec[sa][sl], 4);
                 }
                 if (g_9bd148[0x8b] & g_9bd148[0x8a] & 0x20) {
-                    if (FUN_00196ae0((char *)b + 0x346, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
+                    if (actor_testBoxOverlap((char *)b + 0x346, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
                         actor_tryRecordCatch(b, a, &rec[sa][sl], 5);
                 }
             }

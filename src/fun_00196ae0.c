@@ -32,8 +32,9 @@ extern short g_9bd118;
 extern short g_9bd110;
 extern short g_9bd190;
 
-/* FUN_00196ae0 0x196AE0, 1072 bytes */
-int FUN_00196ae0(short *a, short *b, short c)
+/* actor_testBoxOverlap 0x196AE0, 1072 bytes */
+/* desc: Tests two scaled and mirrored boxes for overlap on both axes, returning 0 if they overlap and -1 if not. */
+int actor_testBoxOverlap(short *a, short *b, short c)
 {
     short d, e, s;
     if (c > 0) return -1;

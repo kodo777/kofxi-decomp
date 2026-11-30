@@ -6,7 +6,9 @@ extern unsigned char *actor_getCharHitTable(unsigned short a, unsigned char b);
 extern unsigned char D_365BC0[];
 extern int (*D_365EA0[])(int, int, int);
 
-short FUN_00195040(int a, int b, int c)
+/* desc: Box check handler that remaps a character-specific kind through the character table and dispatches to that defense
+ * handler. */
+short actor_boxCheckRemapKind(int a, int b, int c)
 {
     return D_365EA0[D_365BC0[(unsigned char)(actor_getCharHitTable(g_9bd0e0, 2)[(unsigned char)((c & 0xff) - 0x70)] + 0x80)]](a, b, c);
 }

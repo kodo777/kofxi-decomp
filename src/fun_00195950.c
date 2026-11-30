@@ -3,8 +3,10 @@
 extern int g_9bd170;
 extern char *g_9bd188;
 
-/* FUN_00195950 0x195950, 224 bytes */
-int FUN_00195950(int a0, unsigned char a1)
+/* actor_boxCheckNoBit2000OrAttr3To6 0x195950, 224 bytes */
+/* desc: Box check handler passing kinds outside 15-28, with state bits 0xC00 clear, if actor bit 0x2000 is clear or the anim
+ * attribute class is 0x30-0x60. */
+int actor_boxCheckNoBit2000OrAttr3To6(int a0, unsigned char a1)
 {
   unsigned char r = 0;
   if (g_9bd170 & 0xC00)
