@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019cc00 0x19CC00, 64 bytes */
-void FUN_0019cc00(char *p)
+/* actor_clearPadSlotFlag2 0x19CC00, 64 bytes */
+/* desc: Clears pad slot flag 2 on the pad slot derived from the actor's field 0xdc bits 2-3. */
+void actor_clearPadSlotFlag2(char *p)
 {
     pad_clearSlotFlags((*(unsigned *)(p + 0xdc) & 0xc) >> 2, 2);
 }

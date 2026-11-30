@@ -3,7 +3,8 @@
 typedef struct { unsigned char b; char pad[79]; } E80;
 extern E80 D_9BB6F4[];
 
-void FUN_0019ee70(unsigned char a)
+/* desc: Looks up the side's win-streak rank and, if within the top 10, records it and flags the side as having a streak ranking. */
+void side_registerStreakRank(unsigned char a)
 {
     int i = a;
     int r = menu_findStreakRank(g_sides[i].h14);

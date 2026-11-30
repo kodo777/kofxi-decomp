@@ -1264,9 +1264,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1252 | 0x193a80 | scene_Id30AExit | 64 | rest | calls3 | 00155940 00155dc0 00193d10 | matched | src/fun_00193a80.c |
 | 1253 | 0x19adb0 | file_freeMesBuffer | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0019adb0.c |
 | 1254 | 0x19c790 | FUN_0019c790 | 64 | rest | calls1 | array_setS16 | matched | src/fun_0019c790.c |
-| 1255 | 0x19cb70 | FUN_0019cb70 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cb70.c |
-| 1256 | 0x19cc00 | FUN_0019cc00 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc00.c |
-| 1257 | 0x19cc90 | FUN_0019cc90 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc90.c |
+| 1255 | 0x19cb70 | actor_clearPadSlotFlag4 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cb70.c |
+| 1256 | 0x19cc00 | actor_clearPadSlotFlag2 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc00.c |
+| 1257 | 0x19cc90 | actor_clearPadSlotFlag8 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc90.c |
 | 1258 | 0x1a06c0 | scene_GameOverExitLoop | 64 | rest | calls3 | 00154800 scene_change 0019f730 | matched | src/fun_001a06c0.c |
 | 1259 | 0x1a1d10 | sys_initLibs | 64 | rest | calls5 | 001003d0 00102508 00102be8 00103068 001a1c70 | matched | src/fun_001a1d10.c |
 | 1260 | 0x1a4330 | FUN_001a4330 | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
@@ -1396,9 +1396,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1384 | 0x193a30 | scene_Id30ALoop | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00193a30.c |
 | 1385 | 0x193d10 | scene_Id30ARelease | 80 | rest | calls5 | task_initPool 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
 | 1386 | 0x19c720 | FUN_0019c720 | 80 | rest | calls1 | 00162030 | matched | src/fun_0019c720.c |
-| 1387 | 0x19cb20 | FUN_0019cb20 | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cb20.c |
-| 1388 | 0x19cbb0 | FUN_0019cbb0 | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cbb0.c |
-| 1389 | 0x19cc40 | FUN_0019cc40 | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cc40.c |
+| 1387 | 0x19cb20 | actor_setPadSlotFlag4Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cb20.c |
+| 1388 | 0x19cbb0 | actor_setPadSlotFlag2Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cbb0.c |
+| 1389 | 0x19cc40 | actor_setPadSlotFlag8Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cc40.c |
 | 1390 | 0x1a47c0 | net_loadKddiMessageData | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a47c0.c |
 | 1391 | 0x1a48c0 | FUN_001a48c0 | 80 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_001a48c0.c |
 | 1392 | 0x204f50 | FUN_00204f50 | 80 | rest | calls2 | 00203960 00204d20 | matched | src/fun_00204f50.c |
@@ -1899,7 +1899,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1887 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | parked | parked tier 20261127-082030: 99.8% (register 2/40) -> permuter / batch note: best 99.8%: goto-fail form with 'switch (t & 0xF0) { case 0x20: r = 1; break; }' instead of if((t&0xF0)==0x20) r=1 gives the beql+daddiu s0 flag (95.8 -> 99.8%); only left: slti v0,v0,14/bnezl v0 vs target slti at/bnezl at for the a1 test. Tried for that: 'return -1' (worse, reorders), switch a1 cases 15..28 (worse), '!(x>=14)' (same 99.8). int r loses beql. untried: a1 test via temp, int/signed a1 param, a1 test placed in the switch form, permuter |
 | 1888 | 0x1978b0 | actor_applyAllPushes | 160 | rest | calls1 | 00197950 | matched | src/fun_001978b0.c |
 | 1889 | 0x19c060 | gfx_stepUploadMesImage | 160 | rest | calls2 | 00198080 0019c130 | matched | src/fun_0019c060.c |
-| 1890 | 0x19ee70 | FUN_0019ee70 | 160 | rest | calls1 | 0017c410 | matched | src/fun_0019ee70.c |
+| 1890 | 0x19ee70 | side_registerStreakRank | 160 | rest | calls1 | 0017c410 | matched | src/fun_0019ee70.c |
 | 1891 | 0x1a3d10 | sys_createPowerOffThread | 160 | rest | calls6 | 0010ca60 0010caf0 0010cb50 0010cc60 0010dda0 0011b310 | matched | src/fun_001a3d10.c |
 | 1892 | 0x1a4e80 | heap_relocateBlock | 160 | rest | calls3 | 001a4a10 heap_allocFirstFit64 pool_freeBlockCoalesce | matched | src/fun_001a4e80.c |
 | 1893 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | matched | src/fun_00203da0.c |
@@ -2134,7 +2134,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2122 | 0x195ca0 | FUN_00195ca0 | 208 | rest | calls1 | 00164b90 | matched | src/fun_00195ca0.c |
 | 2123 | 0x196170 | FUN_00196170 | 208 | rest | calls1 | 00164b90 | matched | src/fun_00196170.c |
 | 2124 | 0x19eb30 | side_dropOut | 208 | rest | calls3 | 0019eda0 0019ee70 001a0be0 | matched | src/fun_0019eb30.c |
-| 2125 | 0x19eda0 | FUN_0019eda0 | 208 | rest | calls1 | 0017c330 | matched | src/fun_0019eda0.c |
+| 2125 | 0x19eda0 | side_registerScoreRank | 208 | rest | calls1 | 0017c330 | matched | src/fun_0019eda0.c |
 | 2126 | 0x1a1380 | gfx_setProgressiveMode | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | matched | src/fun_001a1380.c |
 | 2127 | 0x1a1450 | gfx_setInterlaceMode | 208 | rest | calls4 | 00100230 00100dc0 0014ac70 001a77f0 | matched | src/fun_001a1450.c |
 | 2128 | 0x1a3c40 | sys_powerOffThread | 208 | rest | calls8,rodata2 | 0010cc90 0010cca0 0010fec8 00114a18 0011c860 001284a8 0021ed | matched | src/fun_001a3c40.c |

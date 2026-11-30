@@ -970,12 +970,12 @@ void FUN_0019c9e0(char *, unsigned short);                                      
 void FUN_0019ca40(char *);                                                                 /* 0x19CA40 */
 void actor_selectCharRes(char *, unsigned short);                                                 /* 0x19CA50 */
 void FUN_0019cb00(char *, unsigned short);                                                 /* 0x19CB00 */
-void FUN_0019cb20(char *);                                                                 /* 0x19CB20 */
-void FUN_0019cb70(char *);                                                                 /* 0x19CB70 */
-void FUN_0019cbb0(char *);                                                                 /* 0x19CBB0 */
-void FUN_0019cc00(char *);                                                                 /* 0x19CC00 */
-void FUN_0019cc40(char *);                                                                 /* 0x19CC40 */
-void FUN_0019cc90(char *);                                                                 /* 0x19CC90 */
+void actor_setPadSlotFlag4Entry(char *);                                                                 /* 0x19CB20 */
+void actor_clearPadSlotFlag4(char *);                                                                 /* 0x19CB70 */
+void actor_setPadSlotFlag2Entry(char *);                                                                 /* 0x19CBB0 */
+void actor_clearPadSlotFlag2(char *);                                                                 /* 0x19CC00 */
+void actor_setPadSlotFlag8Entry(char *);                                                                 /* 0x19CC40 */
+void actor_clearPadSlotFlag8(char *);                                                                 /* 0x19CC90 */
 void FUN_0019ccd0(char *);                                                                 /* 0x19CCD0 */
 void FUN_0019cce0(void);                                                                   /* 0x19CCE0 */
 void FUN_0019ccf0(char *, unsigned short);                                                 /* 0x19CCF0 */

@@ -4785,3 +4785,11 @@
 0x19c4d0	spriteop_setScriptFloat	guess
 0x19c5d0	actor_clearVisibleFlag	guess
 0x19c630	actor_setVisibleFlag	guess
+0x19cb20	actor_setPadSlotFlag4Entry	guess
+0x19cb70	actor_clearPadSlotFlag4	likely
+0x19cbb0	actor_setPadSlotFlag2Entry	guess
+0x19cc00	actor_clearPadSlotFlag2	likely
+0x19cc40	actor_setPadSlotFlag8Entry	guess
+0x19cc90	actor_clearPadSlotFlag8	likely
+0x19eda0	side_registerScoreRank	likely
+0x19ee70	side_registerStreakRank	likely

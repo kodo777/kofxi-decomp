@@ -6,8 +6,9 @@ extern unsigned short g_9bb6b0[];
 extern unsigned short g_9bb6b8[];
 extern unsigned short g_9bb6c0[];
 
-/* FUN_0019eda0 0x19EDA0, 208 bytes */
-void FUN_0019eda0(unsigned char a)
+/* side_registerScoreRank 0x19EDA0, 208 bytes */
+/* desc: Looks up the side's score rank and, if within the top 10, records it and flags the side as having a score ranking. */
+void side_registerScoreRank(unsigned char a)
 {
     int i = a;
     int r = menu_findScoreRank(g_sides[i].i44);
