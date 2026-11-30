@@ -9,6 +9,6 @@ void rand_gameUnitFloat(void)
     if (g_gameMode != GM_NETWORK_13) {
         rand_unitFloat();
     } else {
-        FUN_0019f1e0();
+        rand_nextTableFloat();
     }
 }

@@ -164,7 +164,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 152 | 0x19f440 | FUN_0019f440 | 16 | leaf | - |  | matched | src/fun_0019f440.c |
 | 153 | 0x19f450 | FUN_0019f450 | 16 | leaf | - |  | matched | src/fun_0019f450.c |
 | 154 | 0x19f460 | FUN_0019f460 | 16 | leaf | - |  | matched | src/fun_0019f460.c |
-| 155 | 0x19f4d0 | FUN_0019f4d0 | 16 | leaf | fpu |  | matched | src/fun_0019f4d0.c |
+| 155 | 0x19f4d0 | math_truncFloat | 16 | leaf | fpu |  | matched | src/fun_0019f4d0.c |
 | 156 | 0x19f4e0 | FUN_0019f4e0 | 16 | leaf | - |  | matched | src/fun_0019f4e0.c |
 | 157 | 0x19f4f0 | FUN_0019f4f0 | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
 | 158 | 0x19f500 | FUN_0019f500 | 16 | leaf | - |  | matched | src/fun_0019f500.c |
@@ -299,8 +299,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 287 | 0x19d110 | FUN_0019d110 | 32 | leaf | - |  | matched | src/fun_0019d110.c |
 | 288 | 0x19d130 | FUN_0019d130 | 32 | leaf | - |  | matched | src/fun_0019d130.c |
 | 289 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | matched | src/fun_0019d160.c |
-| 290 | 0x19f5d0 | FUN_0019f5d0 | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
-| 291 | 0x19f660 | FUN_0019f660 | 32 | leaf | - |  | matched | src/fun_0019f660.c |
+| 290 | 0x19f5d0 | time_ticksToMs | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
+| 291 | 0x19f660 | time_msToTicks | 32 | leaf | - |  | matched | src/fun_0019f660.c |
 | 292 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
 | 293 | 0x1a0610 | floatToFixed16 | 32 | leaf | fpu |  | matched | src/fun_001a0610.c |
 | 294 | 0x1a0bc0 | side_setEntryContinue | 32 | leaf | - |  | matched | src/fun_001a0bc0.c |
@@ -1036,7 +1036,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1024 | 0x301ac0 | gfx_resetUiPacketPtr | 32 | scene-d3 | - |  | matched | src/fun_00301ac0.c |
 | 1025 | 0x302020 | gfx_clearUiQuadQueue | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
 | 1026 | 0x1a43f0 | file_decompressLz | 192 | scene-d3 | - |  | matched | src/fun_001a43f0.c |
-| 1027 | 0x19f1e0 | FUN_0019f1e0 | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
+| 1027 | 0x19f1e0 | rand_nextTableFloat | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
 | 1028 | 0x14c0c0 | snd_setBgmTrackVolume | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
 | 1029 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
 | 1030 | 0x13b360 | menu_drawRandomChara | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |

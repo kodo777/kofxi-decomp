@@ -1015,7 +1015,7 @@ void side_checkScoreRankings(void);                                             
 void side_checkStreakRankings(void);                                                                   /* 0x19ECC0 */
 int side_pickRouteEvent(int);                                                                     /* 0x19EF10 */
 void rand_fillFloatTable(void);                                                            /* 0x19F180 */
-float FUN_0019f1e0(void);                                                                  /* 0x19F1E0 */
+float rand_nextTableFloat(void);                                                                  /* 0x19F1E0 */
 void FUN_0019f2a0(void);                                                                   /* 0x19F2A0 */
 void FUN_0019f2c0(void);                                                                   /* 0x19F2C0 */
 void FUN_0019f2d0(void);                                                                   /* 0x19F2D0 */
@@ -1030,13 +1030,13 @@ void FUN_0019f420(void);                                                        
 void FUN_0019f440(void);                                                                   /* 0x19F440 */
 void FUN_0019f460(void);                                                                   /* 0x19F460 */
 float f32_roundAwayFromZero(float);                                                        /* 0x19F470 */
-float FUN_0019f4d0(float);                                                                 /* 0x19F4D0 */
+float math_truncFloat(float);                                                                 /* 0x19F4D0 */
 void FUN_0019f4f0(void);                                                                   /* 0x19F4F0 */
 void FUN_0019f500(void);                                                                   /* 0x19F500 */
 void gfx_pollTextureLoadStub(void);                                                                   /* 0x19F550 */
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *FUN_0019f5c0(void *, int, int);                                                      /* 0x19F5C0 */
-unsigned int FUN_0019f5d0(int);                                                            /* 0x19F5D0 */
+unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
 int FUN_0019f6c0(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
 void FUN_0019f710(void);                                                                   /* 0x19F710 */

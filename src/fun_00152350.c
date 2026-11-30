@@ -41,13 +41,13 @@ void stage_drawObjectParts(int arg)
             continue;
         *(unsigned char *)(s1 + 0x8a) = *(unsigned char *)(s0 + 0x14) ^ *(unsigned char *)(obj + 0x78);
         if (*(unsigned char *)(s1 + 0x8a) & 2)
-            *(short *)(s1 + 0x86) = -(short)FUN_0019f4d0(*(short *)(s0 + 0xe) * *(float *)(obj + 0x7c));
+            *(short *)(s1 + 0x86) = -(short)math_truncFloat(*(short *)(s0 + 0xe) * *(float *)(obj + 0x7c));
         else
-            *(short *)(s1 + 0x86) = FUN_0019f4d0(*(short *)(s0 + 0xe) * *(float *)(obj + 0x7c));
+            *(short *)(s1 + 0x86) = math_truncFloat(*(short *)(s0 + 0xe) * *(float *)(obj + 0x7c));
         if (*(unsigned char *)(s1 + 0x8a) & 1)
-            *(short *)(s1 + 0x88) = -(short)FUN_0019f4d0(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
+            *(short *)(s1 + 0x88) = -(short)math_truncFloat(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
         else
-            *(short *)(s1 + 0x88) = FUN_0019f4d0(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
+            *(short *)(s1 + 0x88) = math_truncFloat(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
         stage_getPartRecord(&a, *(unsigned short *)(s0 + 8));
         stage_getTextureSize(b, a.a0);
         *(int *)(s1 + 0x78) = 0;

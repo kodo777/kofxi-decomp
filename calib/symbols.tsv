@@ -4793,3 +4793,7 @@
 0x19cc90	actor_clearPadSlotFlag8	likely
 0x19eda0	side_registerScoreRank	likely
 0x19ee70	side_registerStreakRank	likely
+0x19f1e0	rand_nextTableFloat	likely
+0x19f4d0	math_truncFloat	likely
+0x19f5d0	time_ticksToMs	guess
+0x19f660	time_msToTicks	guess

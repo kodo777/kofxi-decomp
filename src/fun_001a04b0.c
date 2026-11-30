@@ -5,5 +5,5 @@ extern void fptodp(float f);               /* 0x1224C0 */
 /* desc: Converts the time elapsed since the frame start mark to milliseconds as a double. */
 void sys_getFrameElapsedMs(void)
 {
-    fptodp((float)FUN_0019f5d0(sys_getTimeDiff(g_9bda28, sys_getTimeMicros())) / 1000.0f);
+    fptodp((float)time_ticksToMs(sys_getTimeDiff(g_9bda28, sys_getTimeMicros())) / 1000.0f);
 }

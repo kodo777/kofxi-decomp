@@ -11,14 +11,14 @@ extern unsigned char g_9bac60[];
 extern unsigned char g_9babe0[];
 extern unsigned char g_9baf70[];
 extern int g_9ba380[];
-extern void *FUN_0019f660(int n);
+extern void *time_msToTicks(int n);
 
 /* result_initLoadTables 0x176CB0, 240 bytes */
 /* desc: Resets the demo load cursors and clears the per-resource state arrays. */
 void result_initLoadTables(void)
 {
     g_9ba790 = 0;
-    g_9ba7d8 = FUN_0019f660(0x3390);
+    g_9ba7d8 = time_msToTicks(0x3390);
     g_3637e8 = -1;
     g_3637d8 = -1;
     g_9baf68 = 0;
