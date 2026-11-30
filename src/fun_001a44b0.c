@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_001a44b0 0x1A44B0, 240 bytes */
-int FUN_001a44b0(unsigned char *src, unsigned char *dst, int len, unsigned char *st)
+/* file_decompressLzChunk 0x1A44B0, 240 bytes */
+/* desc: Decompresses one chunk of an LZ stream, keeping state across calls and returning a negative length if more input is
+ * needed. */
+int file_decompressLzChunk(unsigned char *src, unsigned char *dst, int len, unsigned char *st)
 {
   unsigned char *end = src + len;
   unsigned char n = *st;

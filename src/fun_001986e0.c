@@ -104,7 +104,7 @@ void file_unpackLzTask(LzCtx *ctx)
             st->src = 0;
             return;
         }
-    } while (FUN_0019f5f0(h, FUN_0019f600()) < limit);
+    } while (sys_getTimeDiff(h, sys_getTimeMicros()) < limit);
     st->dst = dst;
     st->src = src;
 }

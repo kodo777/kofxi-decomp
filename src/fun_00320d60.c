@@ -3,7 +3,7 @@
 extern void FUN_00322030(void);
 extern void file_resetLoadStatus(void);
 extern void side_resetByMode(void);
-extern void FUN_00153830(void);
+extern void stage_loadData(void);
 extern int scene_GamePlayLoadCharaAssetsAll(unsigned char *p);
 extern short g_1dcf370;
 extern unsigned char g_9bced0;
@@ -45,7 +45,7 @@ int scene_GamePlayLoadAll(void)
         }
     }
     side_resetByMode();
-    FUN_00153830();
+    stage_loadData();
     snd_loadStageBankSync(g_stageId);
     snd_loadAllMemberBanks();
     FUN_0032d170();

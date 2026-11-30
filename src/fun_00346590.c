@@ -10,6 +10,6 @@ void FUN_00346590(void)
         if (r != 7)
             return;
     }
-    FUN_001a39a0();
+    sys_swapIopModules();
     FUN_002099d0(FUN_00344380);
 }

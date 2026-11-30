@@ -13,8 +13,8 @@ typedef struct {
     unsigned char kind;
 } Hdr;
 
-extern void FUN_0019f350(void *dst, void *src, int a, int w, int h);
-extern void FUN_0019f360(void *a, void *b, int c, int d);
+extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
+extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
 void FUN_00177cf0(Hdr *h, int *out);
 
 /* FUN_00177cc0 0x177CC0 */
@@ -44,8 +44,8 @@ void FUN_00177cf0(Hdr *h, int *out)
         o = out;
         p = buf;
         do {
-            FUN_0019f350(p, src, fl, w, hh);
-            FUN_0019f360(o, p, base + i, 0x40800000);
+            gfx_setTextureInfoStub(p, src, fl, w, hh);
+            gfx_loadTextureStub(o, p, base + i, 0x40800000);
             i++;
             src += stride;
             p += 36;

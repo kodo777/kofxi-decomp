@@ -8,8 +8,9 @@ extern void FUN_0021eda0(void);
 extern void FUN_002eccb0(void);
 extern void FUN_001284a8(char *);
 
-/* FUN_001a3c40 0x1A3C40, 208 bytes */
-void FUN_001a3c40(int a)
+/* sys_powerOffThread 0x1A3C40, 208 bytes */
+/* desc: Thread that sleeps until woken, then shuts down devices including dev9 and powers the console off. */
+void sys_powerOffThread(int a)
 {
     int sp;
 

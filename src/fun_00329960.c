@@ -12,7 +12,7 @@ extern int g_1dcf2b0[9];/* 0x1DCF2B0 */
 extern char g_1dcf2e0[];  /* 0x1DCF2E0, 9 x 12 bytes */
 extern char g_1dcf0a0[];
 extern int FUN_001983b0(int a);
-extern void FUN_0019f360(char *a, int b, int c, int d);
+extern void gfx_loadTextureStub(char *a, int b, int c, int d);
 extern void FUN_00322030(void);
 extern int FUN_003036a0(void);
 extern void FUN_003225e0(int a, int b, char *c, int d, int e);
@@ -67,7 +67,7 @@ void scene_HowToDirectorTask(int a)
         return;
     case 32:
         for (i = 0; i < 9; i++) {
-            FUN_0019f360(g_1dcf2e0 + i * 12, g_1dcf2b0[i], i + 16, 0x40800000);
+            gfx_loadTextureStub(g_1dcf2e0 + i * 12, g_1dcf2b0[i], i + 16, 0x40800000);
         }
         g_1dcf2a8 = 33;
     case 33:

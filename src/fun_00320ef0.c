@@ -6,8 +6,8 @@ extern int FUN_0018e810(int);
 extern void heap_getFreeStats(int *a, int *b);
 extern int FUN_003212a0(int, int);
 extern void charRes_get(int);
-extern void FUN_0019f350(void *dst, void *src, int a, int w, int h);
-extern void FUN_0019f360(void *a, void *b, int c, int d);
+extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
+extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
 extern void FUN_0019f760(void *);
 extern int FUN_003036a0(void);
 extern char g_9b9dd0[];
@@ -87,9 +87,9 @@ int scene_GamePlayLoadResources(unsigned char *s)
     case 10:
         heap_getFreeStats(&a, &b);
         charRes_get(g_sides[0].member[0].m01);
-        FUN_0019f350(g_9b9dd0, 0, 0x500, 8, 0x80);
+        gfx_setTextureInfoStub(g_9b9dd0, 0, 0x500, 8, 0x80);
         for (i = 0; i < 1024; i++)
-            FUN_0019f360(g_9b6dd0 + i * 12, g_9b9dd0, i + 256, 0x8800000);
+            gfx_loadTextureStub(g_9b6dd0 + i * 12, g_9b9dd0, i + 256, 0x8800000);
         s_3636e8.n = 1024;
         FUN_0019f760(&s_3636e8);
         *s = 11;

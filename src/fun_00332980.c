@@ -83,7 +83,7 @@ void scene_KeyConfig(void)
             g_1dde7f0[j] = (signed char)menu_moveCursorUpDown(g_1dde7f0[j], 10, n);
             if (m & 1) {
                 FUN_0014e3f0(294, 0);
-                FUN_001a2e20(i);
+                pad_setDefaultKeyConfig(i);
             } else if (g_1dde7f0[j] < 8) {
                 {
                     signed char *row = &g_9cb250[j * 9];
@@ -93,12 +93,12 @@ void scene_KeyConfig(void)
                 if (m & 0xa0) {
                     ((unsigned char *)g_9cb250)[j * 9 + 8] = menu_moveCursorLeftRight(g_9cb250[j * 9 + 8], 2, n);
                     if (((unsigned char *)g_9cb250)[j * 9 + 8])
-                        FUN_001a30f0(i, 20);
+                        pad_startVibration(i, 20);
                 } else if (m & 0x2000) {
                     FUN_0014e3f0(293, 0);
                     ((unsigned char *)g_9cb250)[j * 9 + 8] ^= 1;
                     if (((unsigned char *)g_9cb250)[j * 9 + 8])
-                        FUN_001a30f0(i, 20);
+                        pad_startVibration(i, 20);
                 }
             }
             e = m & 0x2000;

@@ -21,7 +21,7 @@ extern void FUN_0032d010(char *a, int n);
             g_1dcf360 = g_1dcf360 + 2; \
             break; \
         } \
-        if (FUN_00198080(0, 0) == -1) { \
+        if (file_getLoadStatus(0, 0) == -1) { \
             FUN_0032d010(buf, s0); \
             i = FUN_0032d3d0(); \
             p = &g_9e9708[i]; \
@@ -33,7 +33,7 @@ extern void FUN_0032d010(char *a, int n);
         break;
 
 #define EVEN \
-        r = FUN_00198080(0, 0); \
+        r = file_getLoadStatus(0, 0); \
         if (r == -2) break; \
         file_resetLoadStatus(); \
         g_1dcf360 = g_1dcf360 + 1;
@@ -76,7 +76,7 @@ void scene_LeaderSelectCharaLoadTask(void)
     case 11:
         ODD(g_sides[0].member[0].charaId)
     case 12:
-        r = FUN_00198080(0, 0);
+        r = file_getLoadStatus(0, 0);
         if (r == -2) break;
         file_resetLoadStatus();
     case 13:

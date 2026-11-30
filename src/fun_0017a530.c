@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_0017a530 0x17A530, 96 bytes */
-void FUN_0017a530(unsigned char *p)
+/* desc: Chooses the clear-demo variant byte, using a separate picker for character 12. */
+void result_selectClearVariant(unsigned char *p)
 {
     p[0xBD] = FUN_0018a160();
     if (p[0xBC] == 12) {

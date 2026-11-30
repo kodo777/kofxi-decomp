@@ -1,20 +1,20 @@
-/* NON-MATCHING best attempt: best 95.3%: parked tier 2026-11-26, 6 checks: opt_dead_code off pragma (the optsweep hint) is worse, 85.6% (loops lose strength reduction, the dead copies are still dropped); separate size local, separate locals for the FUN_00178470/FUN_001a5270 results: unchanged 95.3%; early returns (inverted first condition becomes a sltiu range check, 89.8%); loops as static inline helpers with return inside the loop and *out param: 95.0%, dead copies still dropped. LEAD: saved regs go in reverse declaration order (locals in order size,h,var,s2,id gave id=s0,s2=s1,var=s2,p=s3, 93.9%), so keep id,s2,var order and add a local copy of p declared LAST (char *q = p; use q for p[0xbc]/p[0xbd]/FUN_0017a530 and the size) to get target q/size=s0, var=s1; dead delay-slot copies (0x176F2C, 0x176F5C, 0x177048) and nops (0x176EEC, 0x176F3C) still unexplained. Code below is the 95.3% version. */
+/* NON-MATCHING best attempt: best 95.3%: parked tier 2026-11-26, 6 checks: opt_dead_code off pragma (the optsweep hint) is worse, 85.6% (loops lose strength reduction, the dead copies are still dropped); separate size local, separate locals for the result_getClearResGroupId/FUN_001a5270 results: unchanged 95.3%; early returns (inverted first condition becomes a sltiu range check, 89.8%); loops as static inline helpers with return inside the loop and *out param: 95.0%, dead copies still dropped. LEAD: saved regs go in reverse declaration order (locals in order size,h,var,s2,id gave id=s0,s2=s1,var=s2,p=s3, 93.9%), so keep id,s2,var order and add a local copy of p declared LAST (char *q = p; use q for p[0xbc]/p[0xbd]/result_selectClearVariant and the size) to get target q/size=s0, var=s1; dead delay-slot copies (0x176F2C, 0x176F5C, 0x177048) and nops (0x176EEC, 0x176F3C) still unexplained. Code below is the 95.3% version. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_001769f0 FUN_001769f0_shared_h
-#define FUN_00176a20 FUN_00176a20_shared_h
-#define FUN_00178470 FUN_00178470_shared_h
-#define FUN_0017a530 FUN_0017a530_shared_h
-#define FUN_0018d6f0 FUN_0018d6f0_shared_h
+#define result_hasClearVariant FUN_001769f0_shared_h
+#define result_hasClearResGroup FUN_00176a20_shared_h
+#define result_getClearResGroupId FUN_00178470_shared_h
+#define result_selectClearVariant FUN_0017a530_shared_h
+#define file_loadResGroupStub FUN_0018d6f0_shared_h
 #define FUN_001a54f0 FUN_001a54f0_shared_h
 #define FUN_001a5710 FUN_001a5710_shared_h
 #define FUN_0032d220 FUN_0032d220_shared_h
 #define FUN_00342800 FUN_00342800_shared_h
 #include "symbols.h"
-#undef FUN_001769f0
-#undef FUN_00176a20
-#undef FUN_00178470
-#undef FUN_0017a530
-#undef FUN_0018d6f0
+#undef result_hasClearVariant
+#undef result_hasClearResGroup
+#undef result_getClearResGroupId
+#undef result_selectClearVariant
+#undef file_loadResGroupStub
 #undef FUN_001a54f0
 #undef FUN_001a5710
 #undef FUN_0032d220
@@ -31,11 +31,11 @@ extern int FUN_001a54f0(char *, int, int);
 extern int FUN_001a5710(char *, int);
 extern void FUN_00342800(int, int);
 extern void FUN_0032d220(void);
-extern int FUN_00178470(signed char, signed char);
-extern void FUN_0017a530(void *);
-extern int FUN_001769f0(unsigned char);
-extern int FUN_00176a20(unsigned char);
-extern int FUN_0018d6f0(char *, int, int);
+extern int result_getClearResGroupId(signed char, signed char);
+extern void result_selectClearVariant(void *);
+extern int result_hasClearVariant(unsigned char);
+extern int result_hasClearResGroup(unsigned char);
+extern int file_loadResGroupStub(char *, int, int);
 
 /* FUN_00176db0 0x176DB0, 784 bytes */
 void FUN_00176db0(char *p)
@@ -50,8 +50,8 @@ void FUN_00176db0(char *p)
     var = -1;
 
     if (g_9cb285 != 1 || g_gameMode == 10 || (id != 6 && id != 5 && id != 4 && id != 3)) {
-        if (FUN_001769f0(id)) {
-            FUN_0017a530(p);
+        if (result_hasClearVariant(id)) {
+            result_selectClearVariant(p);
             var = (unsigned char)p[0xbd];
             for (i = 0; i < 107; i++) {
                 if (id == g_loadTbl[i].id && var == g_loadTbl[i].var) {
@@ -87,10 +87,10 @@ void FUN_00176db0(char *p)
         g_9ba780 = heap_allocFirstFit64((int)p);
         if (g_9ba780 != 0) {
             FUN_001a5130(g_9bad78, g_9ba780, (int)p);
-            if (FUN_00176a20(id)) {
-                var = FUN_00178470(id, var);
+            if (result_hasClearResGroup(id)) {
+                var = result_getClearResGroupId(id, var);
                 file_resetLoadStatus();
-                FUN_0018d6f0(g_3dd858, var, 3);
+                file_loadResGroupStub(g_3dd858, var, 3);
             }
             var = FUN_001a5270(g_9bad78, (int)p);
             FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)file_loadDataSync((void *)s2, var));

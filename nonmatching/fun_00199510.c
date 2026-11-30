@@ -81,7 +81,7 @@ int FUN_00199510(int *ctx, char **out, unsigned limit)
             g_lzSrc = 0;
             return (int)*out;
         }
-    } while (FUN_0019f5f0(h, FUN_0019f600()) < limit);
+    } while (sys_getTimeDiff(h, sys_getTimeMicros()) < limit);
     return 0;
 }
 #pragma pop

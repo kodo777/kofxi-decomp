@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019f5f0 0x19F5F0, 16 bytes */
-int FUN_0019f5f0(int a, int b)
+/* sys_getTimeDiff 0x19F5F0, 16 bytes */
+/* desc: Returns the difference between a start time and an end time. */
+int sys_getTimeDiff(int a, int b)
 {
     return b - a;
 }

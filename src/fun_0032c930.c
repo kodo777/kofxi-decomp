@@ -5,7 +5,7 @@ extern char s_404590[], s_4045b0[];
 extern int FUN_0011b970();
 extern int FUN_0011c658();
 extern void FUN_001284a8();
-extern void FUN_001a4270();
+extern void file_findDiscEntry();
 extern int FUN_0011c3a8();
 
 typedef struct Obj {
@@ -31,7 +31,7 @@ void file_LoadFileLoop(int *a0)
     if (FUN_0011b970(1) == 0) {
         if (FUN_0011c658() != 0) {
             FUN_001284a8(s_404590, o->name);
-            FUN_001a4270(o->name, &sp3c, &sp38, &sp34);
+            file_findDiscEntry(o->name, &sp3c, &sp38, &sp34);
             sp30[2] = 0;
             sp30[0] = 30;
             sp30[1] = 1;

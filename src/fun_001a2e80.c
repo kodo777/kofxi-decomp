@@ -17,7 +17,8 @@ typedef struct {
 
 extern E9be8c0 g_9be8c0[2][4];
 
-void FUN_001a2e80(void) {
+/* desc: Initialises the per-port, per-slot vibration work entries. */
+void pad_initVibration(void) {
     unsigned char i;
     unsigned char j;
     E9be8c0 *p;

@@ -13,8 +13,9 @@ extern Bf9 g_9be6c8, g_9be6f0, g_9be700, g_9be7f0;
 extern char g_9be690[];
 extern char g_9be6b8[];
 
-/* FUN_001a1d50 0x1A1D50, 496 bytes */
-void FUN_001a1d50(void)
+/* gfx_updateScreenOffset 0x1A1D50, 496 bytes */
+/* desc: Rebuilds the display environment offsets when the screen position settings or display mode change. */
+void gfx_updateScreenOffset(void)
 {
     if (g_9be478 != g_9cb283 || g_9be480 != g_9cb284 || g_9be488 != g_9e95d0) {
         g_9be478 = g_9cb283;

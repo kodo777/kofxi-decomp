@@ -5,7 +5,7 @@ extern char s_4045b0[];
 extern int FUN_0011b970();
 extern int FUN_0011c658();
 extern int FUN_0011c3a8();
-extern int FUN_001a4270();
+extern int file_findDiscEntry();
 extern void FUN_001284a8();
 extern void FUN_001a58d0();
 extern void file_LoadBcccFileDecodeLoop();
@@ -39,7 +39,7 @@ void file_LoadBcccFileReadLoop(int *a0)
     o->v38 = o->v38 + 1;
     if (FUN_0011b970(1) == 0) {
         if (FUN_0011c658() != 0) {
-            FUN_001a4270(o->name, &sp4c, &sp48, &sp44);
+            file_findDiscEntry(o->name, &sp4c, &sp48, &sp44);
             sp40[0] = 30;
             sp40[1] = 1;
             sp40[2] = 0;

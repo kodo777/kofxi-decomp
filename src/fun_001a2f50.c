@@ -11,8 +11,9 @@ typedef struct S1A {
     short f24;
 } S1A;
 
-/* FUN_001a2f50 0x1A2F50, 416 bytes */
-void FUN_001a2f50(S1A *p)
+/* pad_updateVibration 0x1A2F50, 416 bytes */
+/* desc: Counts down a port's vibration timers and sends the actuator values to the pad. */
+void pad_updateVibration(S1A *p)
 {
     if (g_9bea00[p->f4][0] != 0) {
         if (g_9cb258[p->f4 * 9] != 0 && p->f0 != 0) {

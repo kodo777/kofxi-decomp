@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00178470 0x178470, 240 bytes */
-int FUN_00178470(int a, int b)
+/* result_getClearResGroupId 0x178470, 240 bytes */
+/* desc: Looks up the clear-demo resource id for a character, also matching the variant for characters that have flag bit 2. */
+int result_getClearResGroupId(int a, int b)
 {
     unsigned i;    if (FUN_00176a50(a & 0xff)) {
         for (i = 0; i < 15; i++) {

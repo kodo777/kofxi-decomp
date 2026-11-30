@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019b760 0x19B760, 48 bytes */
-int FUN_0019b760(void)
+/* gfx_loadResidentImagesCall 0x19B760, 48 bytes */
+/* desc: Thin wrapper that calls the resident image loader and returns its result. */
+int gfx_loadResidentImagesCall(void)
 {
     register int x;
     FUN_00312930();

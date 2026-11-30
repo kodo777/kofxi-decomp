@@ -2,8 +2,9 @@
 
 extern int g_9bd430[];
 
-/* FUN_00198080 0x198080, 192 bytes */
-signed char FUN_00198080(unsigned char a, unsigned char b)
+/* file_getLoadStatus 0x198080, 192 bytes */
+/* desc: Combines the load status codes of a range of load slots into one result. */
+signed char file_getLoadStatus(unsigned char a, unsigned char b)
 {
     int i;
     signed char r;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a2ca0 0x1A2CA0, 96 bytes */
-int FUN_001a2ca0(void)
+/* sys_getSoftResetPad 0x1A2CA0, 96 bytes */
+/* desc: Returns 1 or 2 for the pad holding the soft reset button combination, or 0. */
+int sys_getSoftResetPad(void)
 {
     if (((short)(g_9bea20 & 0xf09) ^ 0xf09) == 0) {
         return 1;

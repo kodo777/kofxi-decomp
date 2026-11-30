@@ -79,7 +79,7 @@ void result_clearTask(int *arg)
         g_9bd514 = 0;
         file_releaseMesData();
     }
-    if (FUN_00176a20(*(unsigned char *) &g_9bad70))file_freeResGroup(3);
+    if (result_hasClearResGroup(*(unsigned char *) &g_9bad70))file_freeResGroup(3);
     g_3637d8 = -1;
     g_9ba788 = 0;
     g_3637e0 = -1;

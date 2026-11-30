@@ -7,7 +7,7 @@ typedef struct { char b[12]; } Ent3;
 typedef struct { signed char t; char pad; short x; short y; } Inf;
 typedef struct { char pad[16]; Inf *inf; } Obj;
 
-extern int FUN_001a3210(void);
+extern int pad_isAnyPortDisconnected(void);
 extern void menu_updateItemExit(void *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, int);
@@ -25,7 +25,7 @@ void FUN_00330d40(Obj *o)
     int k;
     Inf *p;
     volatile Col *c;
-    k = (unsigned char)(FUN_001a3210() ? 11 : 9);
+    k = (unsigned char)(pad_isAnyPortDisconnected() ? 11 : 9);
     menu_updateItemExit(o);
     p = o->inf;
     x = p->x;

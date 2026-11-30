@@ -8,8 +8,9 @@ typedef struct {
     short d;
 } Tmp785d0;
 
-/* FUN_001785d0 0x1785D0, 160 bytes */
-void FUN_001785d0(char *obj, int b, short c)
+/* gfx_loadImagePalette 0x1785D0, 160 bytes */
+/* desc: Passes an image's palette data and a palette slot to the stubbed palette upload calls. */
+void gfx_loadImagePalette(char *obj, int b, short c)
 {
     Tmp785d0 t;
     Tmp785d0 *q = &t;

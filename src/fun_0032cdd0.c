@@ -4,7 +4,7 @@ void file_LoadBcccFileReadLoop(int p);
 extern int g_9bd3a0;
 int FUN_0011c188(int a);
 int FUN_0011c3a8(int a, int b, int c, char *d);
-int FUN_001a4270(int path, int *o1, int *o2, int *o3);
+int file_findDiscEntry(int path, int *o1, int *o2, int *o3);
 void pool_freeBlockCoalesce(int p);
 
 typedef struct S32cdd0 {
@@ -35,7 +35,7 @@ void file_LoadBcccFileTask(A32cdd0 *a)
 
     if (g_9bd3a0 == 0 && FUN_0011c188(1) != 6) {
         s = a->f10;
-        if (FUN_001a4270((int)&s->f4, &o1, &o2, &o3) < 0) {
+        if (file_findDiscEntry((int)&s->f4, &o1, &o2, &o3) < 0) {
             *(int *)1 = 1;
         }
         s->f30 = o3;

@@ -19,7 +19,7 @@ void file_loadMesDataTask(void *arg)
         g_9bd4e0 = 0;
         p->st = 1;
     case 1:
-        g_9bd570 = FUN_0019bf50(FUN_0019c400(p->idx), 1);
+        g_9bd570 = file_stepLoadMesFile(FUN_0019c400(p->idx), 1);
         if (g_9bd570 == 1) {
             t = g_9bd4d8;
             g_9bd510 = t;

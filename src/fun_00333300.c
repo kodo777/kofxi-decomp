@@ -94,7 +94,7 @@ void pause_keyConfigPage(void)
             g_1dde7f0[j] = menu_moveCursorUpDown(*(signed char *)&g_1dde7f0[j], 10, j + 1);
             if (pad & 1) {
                 FUN_0014e3f0(294, 0);
-                FUN_001a2e20((unsigned char)i);
+                pad_setDefaultKeyConfig((unsigned char)i);
             } else if (g_1dde7f0[j] < 8) {
                 p = g_9cb250 + j * 9;
                 p[g_1dde7f0[j]] = menu_moveCursorLeftRight(p[g_1dde7f0[j]], 13, j + 1);
@@ -103,14 +103,14 @@ void pause_keyConfigPage(void)
                     p = g_9cb250 + j * 9 + 8;
                     *p = menu_moveCursorLeftRight(*p, 2, j + 1);
                     if (*p) {
-                        FUN_001a30f0((unsigned char)i, 20);
+                        pad_startVibration((unsigned char)i, 20);
                     }
                 } else if (pad & 0x2000) {
                     FUN_0014e3f0(293, 0);
                     p = g_9cb250 + j * 9;
                     p[8] ^= 1;
                     if (p[8]) {
-                        FUN_001a30f0((unsigned char)i, 20);
+                        pad_startVibration((unsigned char)i, 20);
                     }
                 }
             }

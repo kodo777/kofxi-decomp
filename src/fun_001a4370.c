@@ -6,8 +6,9 @@ extern struct SceneEnt g_366de0[];
 extern void FUN_001297c8();
 extern int FUN_00129e28();
 
-/* FUN_001a4370 0x1A4370, 128 bytes */
-int FUN_001a4370(int arg)
+/* file_getDiscFileSize 0x1A4370, 128 bytes */
+/* desc: Looks up a DATA file in the disc file table and returns its size in bytes rounded to sectors. */
+int file_getDiscFileSize(int arg)
 {
     char buf[256];
     int i;

@@ -34,7 +34,7 @@ int FUN_0018e810(int a)
         r = (CharRes *)((char *)g_charRes + off);
         switch (ST(r)) {
         case 0:
-            if (FUN_00198080(0, 0) != -1) {
+            if (file_getLoadStatus(0, 0) != -1) {
                 return 0;
             }
             id = a;
@@ -65,7 +65,7 @@ int FUN_0018e810(int a)
             }
             break;
         case 1:
-            if (FUN_00198080(0, 0) != -2) {
+            if (file_getLoadStatus(0, 0) != -2) {
                 file_resetLoadStatus();
                 ST(r) = ST(r) + 1;
             }

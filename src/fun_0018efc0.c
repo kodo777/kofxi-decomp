@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-void FUN_0019f350(char *a, char *b, int c, int d, int e);
-void FUN_0019f360(char *a, char *b, char *c, int d);
+void gfx_setTextureInfoStub(char *a, char *b, int c, int d, int e);
+void gfx_loadTextureStub(char *a, char *b, char *c, int d);
 
 #define F(s, m) ((unsigned short)g_charRes[s].m)
 
@@ -21,8 +21,8 @@ void FUN_0018efc0(unsigned short id, int *out, char *p5, char *p4, char *p7)
         for (j = 0; j < F(slot, f6e); j++) {
             if (F(slot, f70) <= j + i * F(slot, f6e))
                 break;
-            FUN_0019f350(p4, src, 0x500, g_charRes[slot].f0c, g_charRes[slot].f10);
-            FUN_0019f360(p5, p4, p7 + k, 0x40800000);
+            gfx_setTextureInfoStub(p4, src, 0x500, g_charRes[slot].f0c, g_charRes[slot].f10);
+            gfx_loadTextureStub(p5, p4, p7 + k, 0x40800000);
             p4 += 36;
             p5 += 12;
             src += F(slot, f72);

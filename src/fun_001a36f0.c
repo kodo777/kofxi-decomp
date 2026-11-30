@@ -37,10 +37,11 @@ extern char D_3DF5D0[];
 typedef struct { char n[0x54]; } R54;
 extern R54 D_3669E0[];
 extern char D_366BE0[];
-void FUN_001a39a0(void);
+void sys_swapIopModules(void);
 
-/* FUN_001a36f0 0x1A36F0, 688 bytes */
-void FUN_001a36f0(void)
+/* sys_initIop 0x1A36F0, 688 bytes */
+/* desc: Prints "IOP Initializing...", reboots the IOP and loads the module list. */
+void sys_initIop(void)
 {
     Slot *e;
     Slot *p;
@@ -66,7 +67,7 @@ void FUN_001a36f0(void)
             int st = e->state;
             if (st == 1) {
                 if (FUN_00115fe8(p, 0, 0) > 0) {
-                    FUN_001a3d10();
+                    sys_createPowerOffThread();
                 }
             } else if (st == 2) {
                 while (FUN_00115fe8(p, 0x5A, D_3DF480) < 0) {
@@ -100,8 +101,9 @@ void FUN_001a36f0(void)
     }
     FUN_0010f948(s_3df518);
 }
-/* FUN_001a39a0 0x1A39A0, 672 bytes */
-void FUN_001a39a0(void)
+/* sys_swapIopModules 0x1A39A0, 672 bytes */
+/* desc: Stops and unloads one list of IOP modules and then loads another list. */
+void sys_swapIopModules(void)
 {
     int sp[1];
     int i;
@@ -139,7 +141,7 @@ void FUN_001a39a0(void)
             h = *(int *)(p + 0x50);
             if (h == 1) {
                 if (FUN_00115fe8(q, 0, 0) > 0) {
-                    FUN_001a3d10();
+                    sys_createPowerOffThread();
                 }
             } else if (h == 2) {
                 while (FUN_00115fe8(q, 0x5a, D_3DF480) < 0) {}

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001537d0 0x1537D0, 96 bytes */
-int FUN_001537d0(void)
+/* stage_loadModelData 0x1537D0, 96 bytes */
+/* desc: Loads and decompresses the BG_BIN stage file for stage ids 9 and up (numbered id - 8) and parses it as model data. */
+int stage_loadModelData(void)
 {
     char buf[32];
     FUN_001297c8(buf, s_3dd130, g_stageId - 8);

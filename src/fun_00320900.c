@@ -6,7 +6,7 @@ extern int director_getCtrlSignal(int a, int b);
 extern int director_isCtrlDone(int a, int b);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern void side_resetByMode(void);
-extern int FUN_00153830(void);
+extern int stage_loadData(void);
 extern void FUN_001284a8(char *, ...);
 extern char s_403e10[];
 extern short g_1dcf370;
@@ -69,7 +69,7 @@ int scene_GamePlayLoadStep(void)
         }
         break;
     case 2:
-        if (FUN_00153830()) g_1dc03e0 = 13;
+        if (stage_loadData()) g_1dc03e0 = 13;
         break;
     case 3:
         stage_createTasks();

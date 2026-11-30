@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f360 0x19F360, 16 bytes */
-void FUN_0019f360(void)
+/* gfx_loadTextureStub 0x19F360, 16 bytes */
+/* desc: Empty stub called after the texture descriptor setup with an output entry, the descriptor and a texture number. */
+void gfx_loadTextureStub(void)
 {
 }

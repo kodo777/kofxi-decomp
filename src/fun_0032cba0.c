@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_001284a8(char *, ...);
-extern int FUN_001a44b0(int, int, int, char *);
+extern int file_decompressLzChunk(int, int, int, char *);
 extern void pool_freeBlockCoalesce(int p);
 
 typedef struct Ctx {
@@ -27,7 +27,7 @@ void file_LoadBcccFileDecodeLoop(int *arg)
     Ctx *c = (Ctx *)arg[4];
     int r;
     c->cnt++;
-    r = FUN_001a44b0(c->f40, c->f44, 0x40000, c->f48);
+    r = file_decompressLzChunk(c->f40, c->f44, 0x40000, c->f48);
     if (r < 0) {
         r = -r;
         c->f40 += 0x40000;

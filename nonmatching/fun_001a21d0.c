@@ -9,7 +9,7 @@ extern int FUN_0011d558(int, int);
 extern int FUN_0011dad0(int, int, char *);
 extern int FUN_001a2570(unsigned char, int);
 extern void FUN_001a3130(unsigned char);
-extern void FUN_001a2f50(void *);
+extern void pad_updateVibration(void *);
 
 extern char g_9be8c0[][0xA0];
 extern char g_9be960[];
@@ -104,7 +104,7 @@ void FUN_001a21d0(void)
         g_9bea30 = 0;
         g_9bea32 = 0;
     }
-    FUN_001a2f50(g_9be8c0);
-    FUN_001a2f50(g_9be960);
+    pad_updateVibration(g_9be8c0);
+    pad_updateVibration(g_9be960);
 }
 #pragma pop

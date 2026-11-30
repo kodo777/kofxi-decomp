@@ -4,5 +4,5 @@
 /* desc: loads the resident image file into VRAM and returns -1 if that reports failure */
 int gfx_loadResidentImages(void)
 {
-    return -(FUN_0019b760() < 0);
+    return -(gfx_loadResidentImagesCall() < 0);
 }

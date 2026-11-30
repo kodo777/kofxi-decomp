@@ -10,7 +10,7 @@ int file_loadListStep(int *p, int n)
     int *b;
     int *a;
     signed char r;
-    if (FUN_00198080(0, n - 1) == -1) {
+    if (file_getLoadStatus(0, n - 1) == -1) {
         i = 0;
         if (n > 0) {
         b = g_9bbb70;
@@ -24,7 +24,7 @@ int file_loadListStep(int *p, int n)
         } while (i < n);
         }
     }
-    r = FUN_00198080(0, n - 1);
+    r = file_getLoadStatus(0, n - 1);
     if (r == -1 || r == -6) {
         slots32_release();
         file_resetLoadStatus();

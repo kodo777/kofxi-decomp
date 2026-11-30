@@ -31,7 +31,7 @@ void FUN_001a4610(int mode)
         g_menuCtx = (MenuCtx *)((char *)g_1c0a488 + 0xA0200);
         g_9eb7f0 = (char *)g_menuCtx + 0x10000;
         g_9eb7e0 = g_9eb7f0 + 0x300000;
-        FUN_001a45a0();
+        gfx_initMenuLoadImages();
         FUN_001272d8(g_menuCtx, 0, 0xE30);
         break;
     }

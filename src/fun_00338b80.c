@@ -61,7 +61,7 @@ void practice_settingsItemTask(S338b80 *a)
         break;
     case 2:
         if (g_practice.o0 == 1) {
-            FUN_001a3210();
+            pad_isAnyPortDisconnected();
             FUN_003394c0(x, y, g_3d28b0[g_practice.o0]);
         } else {
             FUN_003394c0(x, y, g_3d28b0[g_practice.o0]);

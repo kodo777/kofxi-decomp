@@ -21,7 +21,7 @@ void FUN_00307870(void)
         FUN_00307350(i);
         for (j = 0; j < 194; j++) {
             FUN_001010b8(0);
-            FUN_001a1d50();
+            gfx_updateScreenOffset();
             FUN_0010cee0(0);
             FUN_0010cee0(0);
             FUN_00101150(0, 0);

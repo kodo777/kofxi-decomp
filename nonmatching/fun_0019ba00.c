@@ -1,10 +1,10 @@
 /* NON-MATCHING best attempt: best 99.8%: only sw zero g_9bd4d8 / sw a2,0xc(s0) swapped in cases 0x41/0x51 (target order i4,f0,iC,sb 4f8,sw 4d8,sb b8 delay). Parked phase 2 tried (all no gain): g->iC=g_9bd4d8 with g->iC as call arg (99.8); i4,f0 before t read (99.8); 4f8=1 next to 4d8=0, before or after iC (97.5: lui 4d8 goes late); opt_common_subs off (much worse). Untried: volatile g_9bd4d8 (declared int in symbols.h, would change every user), b8 position, member types of G500, permuter (register-free store-order swap) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0019bf50 FUN_0019bf50_shared_h
-#define FUN_0019c060 FUN_0019c060_shared_h
+#define file_stepLoadMesFile FUN_0019bf50_shared_h
+#define gfx_stepUploadMesImage FUN_0019c060_shared_h
 #include "symbols.h"
-#undef FUN_0019bf50
-#undef FUN_0019c060
+#undef file_stepLoadMesFile
+#undef gfx_stepUploadMesImage
 
 extern char s_3deef8[], s_3def00[], s_3def28[], s_3def38[];
 extern signed char g_9bd570, g_9bd568;
@@ -13,8 +13,8 @@ typedef struct { int f0; int i4; char b8; char pad9[3]; int iC; } G500;
 extern int g_9bd4d8, g_9bd4e0, g_9bd4e8, g_9bd4f0, g_9bd520;
 extern unsigned char g_9bd578;
 extern signed char g_9bd4f8;
-extern signed char FUN_0019bf50(char *s, int n);
-extern signed char FUN_0019c060(char *p, int a, int b, int c);
+extern signed char file_stepLoadMesFile(char *s, int n);
+extern signed char gfx_stepUploadMesImage(char *p, int a, int b, int c);
 extern void FUN_0019f340(char *p);
 extern void FUN_0019f310(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
@@ -50,7 +50,7 @@ void FUN_0019ba00(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x21;
     case 0x21:
-        r = FUN_0019bf50(s_3def28, 0);
+        r = file_stepLoadMesFile(s_3def28, 0);
         g_9bd570 = r;
         if (r == 1) st[1] = 0x22;
         break;
@@ -62,7 +62,7 @@ void FUN_0019ba00(void *arg)
         g_9bd578 = 0;
         st[1] = 0x23;
     case 0x23:
-        r = FUN_0019c060(P530, 6, 16, 0);
+        r = gfx_stepUploadMesImage(P530, 6, 16, 0);
         g_9bd568 = r;
         if (r == 1) {
             g_9bd520 = g_9bd4e0;
@@ -79,7 +79,7 @@ void FUN_0019ba00(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x31;
     case 0x31:
-        r = FUN_0019bf50(s_3def38, 0);
+        r = file_stepLoadMesFile(s_3def38, 0);
         g_9bd570 = r;
         if (r == 1) st[1] = 0x32;
         break;
@@ -91,7 +91,7 @@ void FUN_0019ba00(void *arg)
         g_9bd578 = 0;
         st[1] = 0x33;
     case 0x33:
-        r = FUN_0019c060(P530, 6, 16, 0);
+        r = gfx_stepUploadMesImage(P530, 6, 16, 0);
         g_9bd568 = r;
         if (r == 1) {
             g_9bd520 = g_9bd4e0;
@@ -110,7 +110,7 @@ void FUN_0019ba00(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x41;
     case 0x41:
-        r = FUN_0019bf50(s_3def00, 1);
+        r = file_stepLoadMesFile(s_3def00, 1);
         g_9bd570 = r;
         if (r == 1) {
             BODY41
@@ -123,7 +123,7 @@ void FUN_0019ba00(void *arg)
         g_9bd4e0 = 0;
         st[1] = 0x51;
     case 0x51:
-        r = FUN_0019bf50(s_3deef8, 1);
+        r = file_stepLoadMesFile(s_3deef8, 1);
         g_9bd570 = r;
         if (r == 1) {
             BODY41

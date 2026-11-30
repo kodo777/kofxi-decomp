@@ -67,7 +67,7 @@ void scene_MainMenu(void)
         g_1dde800 = (signed char)FUN_00336520(g_1dde800, 6);
         g_1dde7f8 = (signed char)FUN_003367c0(g_1dde7f8, 2);
         g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
-        if (g_1dde800 < 3 && FUN_001a3210()) {
+        if (g_1dde800 < 3 && pad_isAnyPortDisconnected()) {
             g_1dde7f8 = 0;
             g_1dde808 = s_404658[g_1dde800];
         }
@@ -88,7 +88,7 @@ void scene_MainMenu(void)
             break;
         }
         if (s0) {
-            if ((g_1dde808 == 1 || g_1dde808 == 3 || g_1dde808 == 5) && FUN_001a3210())
+            if ((g_1dde808 == 1 || g_1dde808 == 3 || g_1dde808 == 5) && pad_isAnyPortDisconnected())
                 break;
             FUN_0014e3f0(294, 0);
             slots_resetGlobals();

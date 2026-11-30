@@ -33,8 +33,8 @@ void FUN_001a1f40(void)
             g_9bea08[i][j] = 0;
             g_9bea00[i][j] = 0;
         }
-        FUN_001a2e20(i);
+        pad_setDefaultKeyConfig(i);
     }
-    FUN_001a2e80();
+    pad_initVibration();
     FUN_00101150(0, 0);
 }

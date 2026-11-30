@@ -12,7 +12,7 @@ int sys_checkSoftReset(void)
     if (g_9e9478) {
         r = 0;
     } else {
-        r = FUN_001a2ca0();
+        r = sys_getSoftResetPad();
     }
     if (g_9e9728 != 0) {
         if (g_9e9728 < 0) {

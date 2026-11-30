@@ -94,7 +94,7 @@ void sys_main(int argc, char **argv)
             g_9be470 = 2;
     }
     sys_initLibs();
-    FUN_001a36f0();
+    sys_initIop();
     g_9be688 = FUN_001024e0(2);
     FUN_00100230(0, 1, 2, 0);
     FUN_00100dc0(g_9be690, 0, 640, 448, 1, 48, 1);
@@ -115,16 +115,16 @@ void sys_main(int argc, char **argv)
     if (g_9be470 != 0) {
         if (FUN_00129e28(argv[2], s_3df3f0) == 0)
             gfx_setProgressiveMode();
-    } else if (FUN_001a2d00() != 0) {
+    } else if (sys_pollProgressiveCombo() != 0) {
         do {
             FUN_001010b8(0);
             FUN_0010cee0(0);
             FUN_00101150(0, 0);
-        } while (FUN_001a2d00() != 0);
+        } while (sys_pollProgressiveCombo() != 0);
     }
     FUN_001a7b70();
     sys_initGame();
-    g_9bda28 = FUN_0019f600();
+    g_9bda28 = sys_getTimeMicros();
     g_frameB = 0;
     FUN_003431f0();
     FUN_00203c50();
@@ -139,7 +139,7 @@ void sys_main(int argc, char **argv)
             FUN_00343980();
         } while (sys_checkSoftReset() != 0);
         g_9bda70 += 1;
-        g_9bda28 = FUN_0019f600();
+        g_9bda28 = sys_getTimeMicros();
         sys_updateFrame();
         if (g_9be498 != 0) {
             do {
@@ -148,7 +148,7 @@ void sys_main(int argc, char **argv)
             } while (--g_9be498 != 0);
         }
         FUN_001010b8(0);
-        FUN_001a1d50();
+        gfx_updateScreenOffset();
         FUN_0010cee0(0);
         FUN_0010cee0(0);
         FUN_00101150(0, 0);

@@ -4,6 +4,6 @@
 int FUN_00178040(unsigned int a)
 {
     int g = g_9bda28;
-    int r = FUN_0019f600();
-    return -((unsigned int)FUN_0019f5f0(g, r) >= a);
+    int r = sys_getTimeMicros();
+    return -((unsigned int)sys_getTimeDiff(g, r) >= a);
 }

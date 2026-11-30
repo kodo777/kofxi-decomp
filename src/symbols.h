@@ -145,7 +145,7 @@ void scene_change(SceneFn fn, int p); /* 0x155DA0 */
 void scene_resetSystems(void);               /* 0x155940 */
 void scene_CharaSelectRelease(void);               /* 0x131c70 */
 extern void s_3515d0(void);              /* 0x3515D0 */
-void FUN_001a39a0(void);   /* 0x1A39A0 */
+void sys_swapIopModules(void);   /* 0x1A39A0 */
 void scene_HowTo(int p);              /* 0x329840 */
 extern unsigned char g_9e9738;        /* 0x9E9738 */
 void scene_CharaSelect(int p);         /* 0x130EE0 */
@@ -645,8 +645,8 @@ void FUN_00347410(void);   /* 0x347410 */
 void net_roomEnterAwaitReply(void);   /* 0x350940 */
 void FUN_00347550(void);   /* 0x347550 */
 extern int g_9bda28;                    /* 0x9BDA28 */
-int FUN_0019f5f0(int a, int b);   /* 0x19F5F0 */
-int FUN_0019f600(void);   /* 0x19F600 */
+int sys_getTimeDiff(int a, int b);   /* 0x19F5F0 */
+int sys_getTimeMicros(void);   /* 0x19F600 */
 extern signed char g_9bcf20;          /* 0x9BCF20 */
 void side_setReady(void);             /* 0x1A0CC0 */
 void scene_Id30AExit(int p);            /* 0x193A80 */

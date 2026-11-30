@@ -21,7 +21,7 @@ void net_connectStartLoop(void)
     case 0:
     case 8:
     case 7:
-        FUN_001a39a0();
+        sys_swapIopModules();
         FUN_00221af0(g_3d40a8, 3600);
         FUN_00224ae8(g_3d40a8, 0);
         FUN_00345d70(FUN_00345df0, r, 3600, 0);

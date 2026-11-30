@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_001a43f0 0x1A43F0, 192 bytes: byte-stream decompressor (0xC0|n: n==0 end, n==1 escaped
+/* file_decompressLz 0x1A43F0, 192 bytes: byte-stream decompressor (0xC0|n: n==0 end, n==1 escaped
  * literal, else copy n bytes from dst - off), returns bytes written. Reusing c for the offset
  * byte gives the target's register coalescing. */
-int FUN_001a43f0(unsigned char *src, unsigned char *dst)
+/* desc: Decompresses a whole LZ stream into a buffer and returns the output length. */
+int file_decompressLz(unsigned char *src, unsigned char *dst)
 {
     int n = 0;
     unsigned char c;

@@ -3,7 +3,7 @@
 extern int g_9bd3a0;
 extern int FUN_0011c188();
 extern int FUN_0011c3a8();
-extern int FUN_001a4270();
+extern int file_findDiscEntry();
 
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
@@ -33,7 +33,7 @@ void file_LoadFileTask(int *a0)
     if (g_9bd3a0 == 0) {
         if (FUN_0011c188(1) != 6) {
             o = *(Obj **)((char *)a0 + 16);
-            if (FUN_001a4270(o->name, &sp5c, &sp58, &sp54) < 0) {
+            if (file_findDiscEntry(o->name, &sp5c, &sp58, &sp54) < 0) {
                 ((Unal *)0)->v = 1;
             }
             o->v30 = sp54;
