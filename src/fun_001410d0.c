@@ -3,8 +3,10 @@
 extern int side_getPointActor(int p);
 extern int FUN_00183570(int *p, int a);
 
-/* FUN_001410d0 0x1410D0, 352 bytes */
-int FUN_001410d0(int a0, int a1, int *a2)
+/* com_checkMoveOpDone 0x1410D0, 352 bytes */
+/* desc: Script op completion check that ends a move op on a detected threat, an opponent state flag or timer expiry, as selected
+ * by the operand modulo 5. */
+int com_checkMoveOpDone(int a0, int a1, int *a2)
 {
     int m = a1 % 5;
     int *o = (int *)side_getPointActor(a2[55]);

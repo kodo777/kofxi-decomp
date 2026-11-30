@@ -2,7 +2,7 @@
 
 extern void com_forceGuard(char *o);
 extern int com_canShiftToPartner(char *o, int a);
-extern void FUN_00140740(int a, char *o);
+extern void com_startComboOp(int a, char *o);
 extern unsigned char side_getShiftTarget(char *o, int a);
 extern void practice_applyDummyAction(void);
 
@@ -46,14 +46,14 @@ int practice_updateDummy(char *o)
                 if (side_getShiftTarget(o, 0) != 255) {
                     if (com_canShiftToPartner(o, 0)) {
                         *(int *)(o + 532) = 1;
-                        FUN_00140740(9, o);
+                        com_startComboOp(9, o);
                     }
                 }
             } else {
                 if (side_getShiftTarget(o, 1) != 255) {
                     if (com_canShiftToPartner(o, 1)) {
                         *(int *)(o + 532) = 1;
-                        FUN_00140740(10, o);
+                        com_startComboOp(10, o);
                     }
                 }
             }

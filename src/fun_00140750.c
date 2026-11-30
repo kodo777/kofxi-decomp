@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-/* FUN_00140750 0x140750, 416 bytes */
-void FUN_00140750(unsigned int n, char *b)
+/* com_inputComboCommand 0x140750, 416 bytes */
+/* desc: Inputs the direction and button combination selected by the operand when a new op is pending, then resets the op timers. */
+void com_inputComboCommand(unsigned int n, char *b)
 {
     int r = FUN_00171ab0(*(int *)(b + 0xdc));
     if (*(int *)(b + 0x214) != 0) {

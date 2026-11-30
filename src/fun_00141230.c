@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00141230 0x141230, 80 bytes */
-int FUN_00141230(int a0, int a1, char *p)
+/* com_checkTimedOpDone 0x141230, 80 bytes */
+/* desc: Script op completion check that finishes when flag 0x400 or 0x800 is set or the op timer reaches zero. */
+int com_checkTimedOpDone(int a0, int a1, char *p)
 {
     int f = *(int *)(p + 568);
     if ((f & 0x400) || (f & 0x800)) {

@@ -1,12 +1,13 @@
 #include "symbols.h"
 
-extern int FUN_00141510(int a, int b, int c);
-extern void FUN_00140f50(int a, int b, int c);
+extern int com_checkRangeOpDone(int a, int b, int c);
+extern void com_replayPreviousOp(int a, int b, int c);
 
 /* fun_00140ab0 0x140AB0, 96 bytes */
-void FUN_00140ab0(int a, int b)
+/* desc: Script op setup that keeps replaying the previous action op while the range check for operand 6 is not yet met. */
+void com_startRangeWaitOp(int a, int b)
 {
-    if (FUN_00141510(6, a, b) == 0) {
-        FUN_00140f50(a, b, 1);
+    if (com_checkRangeOpDone(6, a, b) == 0) {
+        com_replayPreviousOp(a, b, 1);
     }
 }

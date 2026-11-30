@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-/* FUN_001408f0 0x1408F0, 448 bytes */
-void FUN_001408f0(int a, char *b)
+/* com_startButtonOp 0x1408F0, 448 bytes */
+/* desc: Script op setup that clears the input for operand 0, or else inputs one of five buttons, with or without direction code 6. */
+void com_startButtonOp(int a, char *b)
 {
     int s2;
     int s0;

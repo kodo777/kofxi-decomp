@@ -8,7 +8,7 @@ extern unsigned short g_3d9910[], g_3d9912[], g_3d9930[], g_3d9932[], g_3d9950[]
 extern void FUN_0016a220(int a, int b, int c, int d);
 extern void com_forceGuard(void *o);
 extern void practice_updateDummyJump(int a, void *o);
-extern void FUN_00140740(int a, void *o);
+extern void com_startComboOp(int a, void *o);
 extern int side_getShiftTarget(void *o, int a);
 extern int com_canShiftToPartner(void *o, int a);
 
@@ -113,7 +113,7 @@ int challenge_updateDummy(Obj *o)
         if (!(g_challenge.flags & 0x40000)) {
             if (o->f494 & 0x400) {
                 o->i214 = 1;
-                FUN_00140740(8, o);
+                com_startComboOp(8, o);
             }
             o->i208 = 0;
         } else if (!(o->f494 & 0x400)) {
@@ -170,7 +170,7 @@ int challenge_updateDummy(Obj *o)
             }
             if (com_canShiftToPartner(o, 0)) {
                 o->i214 = 1;
-                FUN_00140740(9, o);
+                com_startComboOp(9, o);
             }
         } else {
             if ((unsigned char)side_getShiftTarget(o, 1) == 0xff) {
@@ -178,7 +178,7 @@ int challenge_updateDummy(Obj *o)
             }
             if (com_canShiftToPartner(o, 1)) {
                 o->i214 = 1;
-                FUN_00140740(10, o);
+                com_startComboOp(10, o);
             }
         }
         }

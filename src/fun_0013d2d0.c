@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int com_getThreatRangeBand(char *o);
-extern void FUN_00140740(int a, char *o);
+extern void com_startComboOp(int a, char *o);
 
 /* com_stepCounterRoll 0x13D2D0, 144 bytes */
 /* desc: Starts the roll response once while the attacker is outside the closest range band, otherwise abandons the decision. */
@@ -21,7 +21,7 @@ int com_stepCounterRoll(char *o)
         if (!(f & 0x40)) {
             *(int *)(o + 0x23c) = f | 0x40;
             *(int *)(o + 0x214) = 1;
-            FUN_00140740(3, o);
+            com_startComboOp(3, o);
         }
         return 1;
     }

@@ -3,8 +3,9 @@ extern int FUN_0013e750(int a, int i);
 extern void com_startScriptOp(int a, char *o);
 extern int com_checkScriptOpDone(int a, char *o);
 
-/* FUN_00140f50 0x140F50, 384 bytes */
-void FUN_00140f50(int unused, char *o, int flag)
+/* com_replayPreviousOp 0x140F50, 384 bytes */
+/* desc: Searches back for the last earlier action op and runs its setup and completion check with separately saved op state. */
+void com_replayPreviousOp(int unused, char *o, int flag)
 {
     int c;
     int i;

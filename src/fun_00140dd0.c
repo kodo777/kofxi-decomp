@@ -1,11 +1,13 @@
 #include "symbols.h"
 
 extern char *com_getCharRangeList(int p, int a, int b, int c);
-extern void FUN_00140740(int a, char *o);
-extern void FUN_00140c00(int a, char *o);
+extern void com_startComboOp(int a, char *o);
+extern void com_startCommandOp(int a, char *o);
 
-/* FUN_00140dd0 0x140DD0, 368 bytes */
-void FUN_00140dd0(int idx, char *o)
+/* com_startRandomOp 0x140DD0, 368 bytes */
+/* desc: Script op setup that picks one of four weighted entries from the character's list at random and starts the matching move,
+ * combo, button or command op. */
+void com_startRandomOp(int idx, char *o)
 {
     char *t;
 
@@ -32,13 +34,13 @@ void FUN_00140dd0(int idx, char *o)
             if (id < 2) {
                 com_startMoveOp(id * 5 + 10, o);
             } else if (id < 8) {
-                FUN_00140740(id - 2, o);
+                com_startComboOp(id - 2, o);
             } else if (id < 10) {
-                FUN_00140740(id + 1, o);
+                com_startComboOp(id + 1, o);
             } else if (id < 20) {
-                FUN_001408f0(id - 9, o);
+                com_startButtonOp(id - 9, o);
             } else {
-                FUN_00140c00(id - 20, o);
+                com_startCommandOp(id - 20, o);
             }
             *(unsigned char *)(o + 0x254) = id;
             *(int *)(o + 0x214) = 0;
@@ -47,6 +49,6 @@ void FUN_00140dd0(int idx, char *o)
     } else {
         unsigned char c = *(unsigned char *)(o + 0x254);
         if (c >= 20)
-            FUN_00140c00(c - 20, o);
+            com_startCommandOp(c - 20, o);
     }
 }

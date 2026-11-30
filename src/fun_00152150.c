@@ -9,7 +9,8 @@ extern unsigned short stage_outcode(Obj152150 *p);
 extern unsigned short cam_outcode(Obj152150 *p);
 
 /* fun_00152150 0x152150, 128 bytes */
-unsigned short FUN_00152150(Obj152150 *p)
+/* desc: Combines the stage and camera outcodes and sets object flags for each axis group that is inside bounds. */
+unsigned short obj_markInsideBounds(Obj152150 *p)
 {
     unsigned short b = stage_outcode(p) | cam_outcode(p);
     if ((b & 0xf0) == 0) {

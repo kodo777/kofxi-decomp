@@ -14,7 +14,9 @@ typedef struct Obj {
 extern void com_checkSituationFlagCond(void *a, Obj *b);
 
 /* fun_001418b0 0x1418B0, 96 bytes */
-int FUN_001418b0(int unused, void *a, Obj *o)
+/* desc: Script op completion handler that evaluates a situation flag condition and ends the script if the condition result
+ * requires it. */
+int com_checkSituationOpDone(int unused, void *a, Obj *o)
 {
     com_checkSituationFlagCond(a, o);
     if (o->f220 == 0) {

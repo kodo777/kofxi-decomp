@@ -2,8 +2,10 @@
 
 extern void com_checkActorStateCond(int a, char *p);
 
-/* FUN_00141830 0x141830, 128 bytes */
-int FUN_00141830(int x, int a, char *p)
+/* com_checkStateWaitOpDone 0x141830, 128 bytes */
+/* desc: Script op completion check that tests an actor state condition and keeps the op going until the condition is recorded as
+ * met. */
+int com_checkStateWaitOpDone(int x, int a, char *p)
 {
     int f = *(int *)(p + 1168);
     if (!(f & 2) && !(f & 0x2000)) {

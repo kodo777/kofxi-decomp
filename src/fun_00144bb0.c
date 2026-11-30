@@ -4,8 +4,10 @@ extern int stage_outcode(char *p);
 extern int cam_outcode(char *p);
 extern int FUN_00143850(char *p, unsigned short v);
 
-/* FUN_00144bb0 0x144BB0, 128 bytes */
-int FUN_00144bb0(unsigned short *a, char *b)
+/* bullet_cmdBranchIfOutside 0x144BB0, 128 bytes */
+/* desc: Script command that jumps to the given step when the object is outside the stage bounds or the camera view, as its second
+ * argument selects. */
+int bullet_cmdBranchIfOutside(unsigned short *a, char *b)
 {
     unsigned short v = a[0];
     if (a[1] != 0) {

@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void com_applyGuardInput(int, void *);
-extern void FUN_00140740(int a, void *o);
+extern void com_startComboOp(int a, void *o);
 
 /* com_startProjectileResponse 0x13D420, 160 bytes */
 /* desc: Picks by weight between guarding and two roll actions as the answer to a projectile. */
@@ -14,11 +14,11 @@ void com_startProjectileResponse(char *o)
         break;
     case 1:
         *(int *)(o + 0x214) = 1;
-        FUN_00140740(3, o);
+        com_startComboOp(3, o);
         break;
     case 2:
         *(int *)(o + 0x214) = 1;
-        FUN_00140740(4, o);
+        com_startComboOp(4, o);
         break;
     }
 }

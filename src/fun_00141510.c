@@ -4,8 +4,10 @@
 extern char *side_getPointActor(int p);
 extern char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
-/* FUN_00141510 0x141510, 800 bytes */
-int FUN_00141510(int unused, int mode, char *a)
+/* com_checkRangeOpDone 0x141510, 800 bytes */
+/* desc: Script op completion check that finishes once the distance to the opponent or the camera margin passes the threshold from
+ * the character's range list. */
+int com_checkRangeOpDone(int unused, int mode, char *a)
 {
     char *o = side_getPointActor(*(int *)(a + 0xdc));
     int t;

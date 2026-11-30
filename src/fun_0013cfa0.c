@@ -2,7 +2,7 @@
 #include "actor.h"
 
 extern int com_canShiftToPartner(void *o, int a);
-extern void FUN_00140740(int a, void *o);
+extern void com_startComboOp(int a, void *o);
 
 /* com_doShiftChange 0x13CFA0, 288 bytes */
 /* desc: Issues the switch-member input for the chosen partner when that slot is available. */
@@ -26,13 +26,13 @@ void com_doShiftChange(Actor *o)
     case 1:
         if (com_canShiftToPartner(o, 0)) {
             o->i214 = 1;
-            FUN_00140740(9, o);
+            com_startComboOp(9, o);
         }
         return;
     case 2:
         if (com_canShiftToPartner(o, 1)) {
             o->i214 = 1;
-            FUN_00140740(10, o);
+            com_startComboOp(10, o);
         }
         return;
     }

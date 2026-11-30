@@ -1,10 +1,12 @@
 #include "symbols.h"
 
 extern int com_getScriptWaitFrames(int a);
-extern void FUN_00140f50(int a, char *b, int c);
+extern void com_replayPreviousOp(int a, char *b, int c);
 
-/* FUN_00140b10 0x140B10, 240 bytes */
-void FUN_00140b10(int a, char *b)
+/* com_startWaitOp 0x140B10, 240 bytes */
+/* desc: Script op setup that loads the wait length from com_getScriptWaitFrames and keeps replaying the previous action op during
+ * the wait. */
+void com_startWaitOp(int a, char *b)
 {
     int r;
     if (*(int *)(b + 0x220) != 0) {
@@ -32,7 +34,7 @@ void FUN_00140b10(int a, char *b)
         *(int *)(b + 0x220) = 0;
     }
     if (*(short *)(b + 0x20c) >= 0) {
-        FUN_00140f50(a, b, 0);
+        com_replayPreviousOp(a, b, 0);
     } else {
         *(short *)(b + 0x20c) = 0;
     }

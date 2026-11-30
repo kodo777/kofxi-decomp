@@ -2,8 +2,10 @@
 extern int com_getCharRangeList(int a, int b, int c, int d);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-/* FUN_00140c00 0x140C00, 464 bytes */
-void FUN_00140c00(char *a, char *b)
+/* com_startCommandOp 0x140C00, 464 bytes */
+/* desc: Script op setup and update that feeds the command input of the character move selected from the character's list by the
+ * operand. */
+void com_startCommandOp(char *a, char *b)
 {
     int s0;
     int r;

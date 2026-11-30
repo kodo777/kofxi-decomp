@@ -2,7 +2,7 @@
 extern int FUN_00128ef8(void);
 extern void FUN_0016a220(int a, int b, int c, int d);
 extern void practice_updateDummyJump(int a, char *o);
-extern void FUN_00140740(int a, char *o);
+extern void com_startComboOp(int a, char *o);
 extern int FUN_0018a040(int a);
 extern int FUN_001a3420(int a, int b, int c);
 
@@ -141,13 +141,13 @@ void practice_applyDummyAction(char *o)
     } else if (g_practice.o4 == 5) {
         if (OI(0x494) & 0x400) {
             OI(0x214) = 1;
-            FUN_00140740(6, o);
+            com_startComboOp(6, o);
         }
         OI(0x208) = 0;
     } else if (g_practice.o4 == 6) {
         if (OI(0x494) & 0x400) {
             OI(0x214) = 1;
-            FUN_00140740(7, o);
+            com_startComboOp(7, o);
         }
         OI(0x208) = 0;
     }

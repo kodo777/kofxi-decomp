@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_00140f40 0x140F40, 16 bytes */
-void FUN_00140f40(void)
+/* com_startNopOp 0x140F40, 16 bytes */
+/* desc: Empty function placed among the script op setup handlers. */
+void com_startNopOp(void)
 {
 }

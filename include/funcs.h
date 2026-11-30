@@ -89,17 +89,17 @@ int com_checkTimeCond(int, char *);                                             
 int com_getNextOpTriggerType(char *);                                                                  /* 0x13F9B0 */
 void com_startStanceOp(int, char *);                                                            /* 0x13FA60 */
 void com_startMoveOp(int, char *);                                                            /* 0x140350 */
-void FUN_001408f0(int, char *);                                                            /* 0x1408F0 */
-void FUN_00140ab0(int, int);                                                               /* 0x140AB0 */
-void FUN_00140b10(int, char *);                                                            /* 0x140B10 */
-void FUN_00140dd0(int, char *);                                                            /* 0x140DD0 */
-void FUN_00140f40(void);                                                                   /* 0x140F40 */
-int FUN_001410d0(int, int, int *);                                                         /* 0x1410D0 */
-int FUN_00141230(int, int, char *);                                                        /* 0x141230 */
-int FUN_00141280(int, int, char *);                                                        /* 0x141280 */
-int FUN_00141830(int, int, char *);                                                        /* 0x141830 */
+void com_startButtonOp(int, char *);                                                            /* 0x1408F0 */
+void com_startRangeWaitOp(int, int);                                                               /* 0x140AB0 */
+void com_startWaitOp(int, char *);                                                            /* 0x140B10 */
+void com_startRandomOp(int, char *);                                                            /* 0x140DD0 */
+void com_startNopOp(void);                                                                   /* 0x140F40 */
+int com_checkMoveOpDone(int, int, int *);                                                         /* 0x1410D0 */
+int com_checkTimedOpDone(int, int, char *);                                                        /* 0x141230 */
+int com_checkAttackOpDone(int, int, char *);                                                        /* 0x141280 */
+int com_checkStateWaitOpDone(int, int, char *);                                                        /* 0x141830 */
 void bullet_commandControlTask(char *);                                                                 /* 0x1419A0 */
-void FUN_00141c70(Actor *);                                                                 /* 0x141C70 */
+void bullet_requestStepAdvance(Actor *);                                                                 /* 0x141C70 */
 unsigned short stage_outcodeFar(short *);                                                  /* 0x1420D0 */
 float math_vectorAngleDeg(float, float);                                                          /* 0x1427D0 */
 float math_referenceAngleDeg(float);                                                                 /* 0x1429E0 */
@@ -140,7 +140,7 @@ int bullet_cmdSetActorEdgeBranchTop(unsigned short *, char *);                  
 int bullet_cmdJumpIfFrameCountAtLeast(unsigned short *, char *);                                                /* 0x144910 */
 int bullet_cmdJumpIfOwnerFlag498Bit20(unsigned short *, char *);                                                /* 0x144950 */
 int bullet_cmdJumpIfOffsetInRange(unsigned short *, char *);                                                /* 0x1449B0 */
-int FUN_00144bb0(unsigned short *, char *);                                                /* 0x144BB0 */
+int bullet_cmdBranchIfOutside(unsigned short *, char *);                                                /* 0x144BB0 */
 int bullet_cmdEndStep(int, char *);                                                             /* 0x144C30 */
 int FUN_00144c70(void *, Actor *, int);                                                     /* 0x144C70 */
 int bullet_cmdJumpIfVelXAtMost(unsigned short *, char *);                                                /* 0x144E10 */
@@ -296,7 +296,7 @@ void stage_createPanelTasks(Task *);                                            
 void FUN_001516d0(void *);                                                                 /* 0x1516D0 */
 void stage_createObjectTasks(void *);                                                                 /* 0x151820 */
 void stage_updateEffects(void);                                                                   /* 0x151A70 */
-void FUN_001520e0(char *);                                                                 /* 0x1520E0 */
+void obj_updateAnimMoveDraw(char *);                                                                 /* 0x1520E0 */
 void gfx_clearSpriteGroupQueue(void);                                                                   /* 0x152290 */
 void FUN_001522e0(void);                                                                   /* 0x1522E0 */
 void FUN_00152790(char *);                                                                 /* 0x152790 */

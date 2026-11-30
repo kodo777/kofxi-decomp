@@ -5,7 +5,7 @@
 int obj_scriptOpUpdateIfAnimSet(int a, char *obj)
 {
     if (obj[700] != 0) {
-        FUN_001520e0(obj);
+        obj_updateAnimMoveDraw(obj);
     }
     return 0;
 }

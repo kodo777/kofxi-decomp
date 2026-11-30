@@ -69,13 +69,13 @@ typedef struct Actor {
     int            i200;      /* 0x200 2 fns, census-uncertain (only propagated functions) */
     unsigned char  b204;      /* 0x204 sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad205[0x20c - 0x205];
-    short          s20c;      /* 0x20C lh; == 0 starts the counter b260 in FUN_00141280 (confirmed short) */
+    short          s20c;      /* 0x20C lh; == 0 starts the counter b260 in com_checkAttackOpDone (confirmed short) */
     char           pad20e[0x214 - 0x20e];
-    int            i214;      /* 0x214 sw 1 by FUN_00141280 (confirmed int, meaning unknown) */
+    int            i214;      /* 0x214 sw 1 by com_checkAttackOpDone (confirmed int, meaning unknown) */
     char           pad218[0x25d - 0x218];
     unsigned char  b25d;      /* 0x25D 1 fn, 1 seeded */
     char           pad25e[0x260 - 0x25e];
-    unsigned char  b260;      /* 0x260 counter 0..4, reset to 0 by FUN_00141280 (confirmed u8) */
+    unsigned char  b260;      /* 0x260 counter 0..4, reset to 0 by com_checkAttackOpDone (confirmed u8) */
     char           pad261[0x264 - 0x261];
     unsigned char  b264;      /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
     char           pad265[0x266 - 0x265];
