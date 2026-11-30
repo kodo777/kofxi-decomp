@@ -27,7 +27,7 @@ void FUN_0034ddd0(void)
     n += g_9e95a8;
     n += g_9e95ac;
     FUN_0010f948(s_405260, n);
-    if (FUN_00342eb0() == 0) {
+    if (net_isCountedLobbyType() == 0) {
         n = 0;
     }
     if (g_1ddfe50 == 2) {

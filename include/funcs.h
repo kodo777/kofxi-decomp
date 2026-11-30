@@ -1606,29 +1606,29 @@ void practice_applyRandomTeams(int);                                            
 void scene_GalleryItemTask(int *);                                                                  /* 0x33E790 */
 void scene_GallerySelect(void);                                                                   /* 0x33EA40 */
 void scene_GalleryDemoSelect(void);                                                                   /* 0x33F2C0 */
-unsigned char FUN_00340470(unsigned char, unsigned char, unsigned char);                   /* 0x340470 */
-void FUN_00340680(int, int, int);                                                          /* 0x340680 */
+unsigned char scene_GalleryPulseValue(unsigned char, unsigned char, unsigned char);                   /* 0x340470 */
+void scene_GalleryDrawThumbSlot(int, int, int);                                                          /* 0x340680 */
 void scene_GalleryCursorTask(int);                                                                    /* 0x340870 */
 void scene_GalleryViewer(void);                                                                   /* 0x340E10 */
 void scene_GalleryInit(void);                                                                   /* 0x341080 */
-void FUN_00341170(void);                                                                   /* 0x341170 */
-void FUN_00341190(void);                                                                   /* 0x341190 */
-void FUN_003411b0(int, int, int);                                                          /* 0x3411B0 */
-int FUN_00341640(int);                                                                     /* 0x341640 */
-int FUN_003416c0(int);                                                                     /* 0x3416C0 */
-void FUN_003417f0(int);                                                                    /* 0x3417F0 */
-void FUN_00341910(void);                                                                   /* 0x341910 */
-void FUN_00341c70(void);                                                                   /* 0x341C70 */
+void scene_GalleryViewerResetPacket(void);                                                                   /* 0x341170 */
+void scene_GalleryViewerResetPacket_2(void);                                                                   /* 0x341190 */
+void scene_GalleryViewerBuildTilePacket(int, int, int);                                                          /* 0x3411B0 */
+int scene_GalleryIsPageSlotUnlocked(int);                                                                     /* 0x341640 */
+int scene_GalleryIsEntryUnlocked(int);                                                                     /* 0x3416C0 */
+void scene_GalleryViewerOpenPicture(int);                                                                    /* 0x3417F0 */
+void scene_GalleryViewerDrawPicture(void);                                                                   /* 0x341910 */
+void scene_GalleryViewerDraw(void);                                                                   /* 0x341C70 */
 void scene_GalleryViewerUpdate(void);                                                                   /* 0x341CC0 */
 void scene_GalleryPlayDemo(void);                                                                   /* 0x3424C0 */
 void scene_GalleryUnlockOpponentChara(void);                                                                   /* 0x342770 */
 void scene_GalleryUnlockClearEntry(int, int);                                                               /* 0x342800 */
 void scene_GalleryUnlockAll(void);                                                                   /* 0x3428A0 */
 int scene_GalleryIsAllUnlocked(void);                                                                    /* 0x342940 */
-unsigned char FUN_00342ca0(unsigned char, unsigned char, unsigned short);                  /* 0x342CA0 */
-int FUN_00342e50(void);                                                                    /* 0x342E50 */
+unsigned char menu_stepValueLeftRight(unsigned char, unsigned char, unsigned short);                  /* 0x342CA0 */
+int net_getLobbyType(void);                                                                    /* 0x342E50 */
 int FUN_00342e90(void);                                                                    /* 0x342E90 */
-int FUN_00342eb0(void);                                                                    /* 0x342EB0 */
+int net_isCountedLobbyType(void);                                                                    /* 0x342EB0 */
 void FUN_00343000(void);                                                                   /* 0x343000 */
 int FUN_00343020(unsigned char *, unsigned char *);                                        /* 0x343020 */
 void clearBuf_1de4380(void);                                                               /* 0x343080 */

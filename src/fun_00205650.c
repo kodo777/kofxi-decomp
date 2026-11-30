@@ -11,8 +11,8 @@ void FUN_00205650(void)
     unsigned char r, g, b;
     FUN_00203960(&r, &g, &b, g_menuCtx->f65, g_menuCtx->f64 + 1);
     r = menu_stepValueLeftRightSe(32, r, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
-    g = FUN_00342ca0(32, g, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
-    b = FUN_00342ca0(32, b, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+    g = menu_stepValueLeftRight(32, g, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+    b = menu_stepValueLeftRight(32, b, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
     FUN_00203ba0(r, g, b, g_menuCtx->f65, g_menuCtx->f64 + 1);
     FUN_00205250();
 }

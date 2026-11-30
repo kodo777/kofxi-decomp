@@ -690,7 +690,7 @@ extern char s_405000[], s_405020[], s_405040[], s_405060[], s_405080[];
 extern int g_1ddea90;  /* 0x1DDEA90 */
 extern int g_1ddeaa0;    /* 0x1DDEAA0 */
 extern int g_1ddeaa4;    /* 0x1DDEAA4 */
-void FUN_00341720(int);  /* 0x341720 */
+void scene_GalleryViewerLoadPicture(int);  /* 0x341720 */
 void FUN_003410b0(void);  /* 0x3410B0 */
 extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
@@ -732,7 +732,7 @@ void FUN_002ffed0(void);                                         /* 0x2FFED0 */
 extern char s_4030e0[];                                          /* 0x4030E0 */
 extern char s_403110[], s_403130[];
 void FUN_0020e790(int a, unsigned short *p, int c);              /* 0x20E790 */
-int  FUN_00342d30(void);                                         /* 0x342D30 */
+int  net_stepPingPongBar(void);                                         /* 0x342D30 */
 void FUN_00300eb0(int);                                          /* 0x300EB0 */
 void net_kddiCheckCard(void);                                         /* 0x300BB0 */
 extern char s_3d4680[], s_3d47f0[], s_3d4770[], s_3d4860[];

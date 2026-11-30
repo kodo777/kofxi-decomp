@@ -3,15 +3,17 @@
 #define P64(o) (*(long *)(p + (o)))
 #define W32(o) (*(int *)(g_1ddea38 + (o)))
 
-/* FUN_00341190 0x341190, 32 bytes */
-void FUN_00341190(void)
+/* scene_GalleryViewerResetPacket_2 0x341190, 32 bytes */
+/* desc: identical body to scene_GalleryViewerResetPacket but on the second packet pointer and index globals. */
+void scene_GalleryViewerResetPacket_2(void)
 {
     g_1ddea30 = g_1ddea40 + 0x10;
     g_1dde8f8 = 0;
 }
 
-/* FUN_003411b0 0x3411b0, 740 bytes */
-void FUN_003411b0(int a, int b, int c)
+/* scene_GalleryViewerBuildTilePacket 0x3411b0, 740 bytes */
+/* desc: Appends the GS packet for one square textured tile of the viewed picture. */
+void scene_GalleryViewerBuildTilePacket(int a, int b, int c)
 {
     char *p = g_1ddea38;
 

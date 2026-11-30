@@ -2,8 +2,9 @@
 
 extern int versus_clampedDiff();
 
-/* FUN_00342f70 0x342F70, 144 bytes */
-int FUN_00342f70(void)
+/* versus_getHandicapDamageLevel 0x342F70, 144 bytes */
+/* desc: Returns the damage scale level for a side from the rating difference, or the neutral level outside lobby type 4. */
+int versus_getHandicapDamageLevel(void)
 {
     int d;
     if (g_1dedd90 != 4) {

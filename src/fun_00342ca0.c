@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00342ca0 0x342CA0, 96 bytes */
-unsigned char FUN_00342ca0(unsigned char max, unsigned char cur, unsigned short buttons)
+/* menu_stepValueLeftRight 0x342CA0, 96 bytes */
+/* desc: Decrements or increments a value on left or right input, clamped to the range below the maximum. */
+unsigned char menu_stepValueLeftRight(unsigned char max, unsigned char cur, unsigned short buttons)
 {
     int new_var;
     int v;

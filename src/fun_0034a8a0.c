@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_003429b0(void *, void *);
+extern int net_compareWideStrings(void *, void *);
 
 int FUN_0034a8a0(unsigned short *a, void *b)
 {
@@ -12,7 +12,7 @@ int FUN_0034a8a0(unsigned short *a, void *b)
     p = a;
     q = p;
     do {
-        if (FUN_003429b0(b, q) == 0)
+        if (net_compareWideStrings(b, q) == 0)
             return i;
         i++;
         q += 17;

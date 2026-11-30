@@ -17,5 +17,5 @@ void FUN_00341860(void)
     FUN_00102810(g_9be688, g_1ddea48);
     while (g_1000a000 & 0x100) {
     }
-    FUN_00341170();
+    scene_GalleryViewerResetPacket();
 }

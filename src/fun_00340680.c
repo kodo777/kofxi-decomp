@@ -8,14 +8,15 @@ static inline void drawC(char *p, int k, int x, int y)
     gfx_drawUiPart(p + k * 12, x, y);
 }
 
-/* FUN_00340680 0x340680, 496 bytes */
-void FUN_00340680(int a, int b, int i)
+/* scene_GalleryDrawThumbSlot 0x340680, 496 bytes */
+/* desc: Draws one gallery list slot, showing the locked placeholder when the entry is not unlocked. */
+void scene_GalleryDrawThumbSlot(int a, int b, int i)
 {
     char *p = g_3d3830;
 
     if (g_1ddea78 == 0) {
         if (i + g_1ddea64 * 18 < 40) {
-            if (FUN_00341640(i)) {
+            if (scene_GalleryIsPageSlotUnlocked(i)) {
                 gfx_drawUiPart(p + (i + (g_1ddea64 * 18 + 46)) * 12, a, b);
             } else {
                 gfx_drawUiPart(p + 144, a, b);
@@ -27,7 +28,7 @@ void FUN_00340680(int a, int b, int i)
         }
     } else if (i + g_1ddea64 * 9 < 34) {
         int o, k;
-        if (FUN_00341640(i)) {
+        if (scene_GalleryIsPageSlotUnlocked(i)) {
             gfx_drawUiPart(p + (i + 92) * 12, a, b);
         } else {
             gfx_drawUiPart(p + 1092, a, b);

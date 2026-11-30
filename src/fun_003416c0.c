@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003416c0 0x3416C0, 96 bytes */
-int FUN_003416c0(int a)
+/* scene_GalleryIsEntryUnlocked 0x3416C0, 96 bytes */
+/* desc: Returns whether the gallery entry with an absolute index is unlocked in the current category. */
+int scene_GalleryIsEntryUnlocked(int a)
 {
     int m = g_1ddea78;
     if (m == 0) {

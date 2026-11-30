@@ -1,10 +1,11 @@
 #include "symbols.h"
 
 extern int versus_clampedDiff(int a);
-extern void FUN_0018d010(int a, int b, int c);
+extern void side_clampStockGauge(int a, int b, int c);
 
-/* FUN_0018ce80 0x18CE80, 400 bytes */
-void FUN_0018ce80(Actor *o)
+/* actor_applyPendingStockGains 0x18CE80, 400 bytes */
+/* desc: Moves the actor's pending gauge gains into its side's two stock gauges and clamps each result. */
+void actor_applyPendingStockGains(Actor *o)
 {
     int i;
     int j;
@@ -36,7 +37,7 @@ void FUN_0018ce80(Actor *o)
                 *(int *)(sp + 0x38) += p[0x34 / 2];
                 p[0x34 / 2] = 0;
             }
-            FUN_0018d010(i, j, side);
+            side_clampStockGauge(i, j, side);
             p++;
         }
         row += 6;

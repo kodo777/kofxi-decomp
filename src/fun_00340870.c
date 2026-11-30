@@ -40,7 +40,7 @@ void scene_GalleryCursorTask(int arg)
         switch (g_1dde820) {
         case 15:
         case 16:
-            if (FUN_00341640(g_1ddea68)) {
+            if (scene_GalleryIsPageSlotUnlocked(g_1ddea68)) {
                 FUN_0014e3f0(0x126, 0);
                 g_1dde7e8 = 0;
                 g_1dde818 = 9;
@@ -52,12 +52,12 @@ void scene_GalleryCursorTask(int arg)
             break;
         case 17:
             if (g_1ddea68 + g_1ddea64 * 9 < 16) {
-                if (FUN_00341640(g_1ddea68)) {
+                if (scene_GalleryIsPageSlotUnlocked(g_1ddea68)) {
                     FUN_0014e3f0(0x126, 0);
                     scene_GalleryPlayDemo();
                     stage_releaseResources();
                 }
-            } else if (FUN_00341640(g_1ddea68)) {
+            } else if (scene_GalleryIsPageSlotUnlocked(g_1ddea68)) {
                 FUN_0014e3f0(0x126, 0);
                 g_1dde7e8 = 0;
                 g_1dde818 = 9;

@@ -69,7 +69,7 @@ typedef struct Side {
     short         h36;         /* 0x036 = 600 by FUN_0016f320 / actor_enterStateFlag10000000 / actor_recoverReserveHealth (confirmed short, meaning unknown) */
     int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, side_checkGaugeLevel compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
-    unsigned char b40;         /* 0x040 lbu/sb, ++ with i38 carry on (b40 & 3) == 3 by FUN_001905b0 (likely) */
+    unsigned char b40;         /* 0x040 lbu/sb, ++ with i38 carry on (b40 & 3) == 3 by hud_stockCtrlTask (likely) */
     unsigned char pad41[0x44 - 0x41];
     int           i44;        /* 0x044 passed to menu_findScoreRank (confirmed) */
     int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */

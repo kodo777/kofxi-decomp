@@ -2,8 +2,9 @@
 
 extern int file_loadDataFile(char *path, int base, int off);
 
-/* FUN_00341720 0x341720, 208 bytes */
-void FUN_00341720(int arg0)
+/* scene_GalleryViewerLoadPicture 0x341720, 208 bytes */
+/* desc: Builds the GALLERY picture file name for the category and index and loads it. */
+void scene_GalleryViewerLoadPicture(int arg0)
 {
     char buf[32];
 

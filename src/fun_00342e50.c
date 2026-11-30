@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00342e50 0x342E50, 16 bytes */
-int FUN_00342e50(void)
+/* net_getLobbyType 0x342E50, 16 bytes */
+/* desc: Returns the network lobby or match type value. */
+int net_getLobbyType(void)
 {
     return g_1dedd90;
 }

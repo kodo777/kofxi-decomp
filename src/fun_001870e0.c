@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "practice.h"
 
-extern short FUN_0019f780(short a, signed char b);
+extern short actor_scaleDamage(short a, signed char b);
 extern int side_getOpponentIndex(int);
 
 typedef struct DmgEnt { unsigned char pad[8]; short v; short max; unsigned char pad2[0x20 - 0xC]; } DmgEnt;
@@ -39,7 +39,7 @@ void actor_applyHealthDelta(DmgObj *o)
                     o->d6 = 180;
             }
             {
-                short r = FUN_0019f780(d, side);
+                short r = actor_scaleDamage(d, side);
                 e->v += r;
                 if (r > 0 && e->v >= e->max)
                     e->v = e->max;

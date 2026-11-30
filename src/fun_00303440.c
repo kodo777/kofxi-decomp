@@ -7,7 +7,7 @@ extern int g_1cb0c68;
 void gfx_flushUiQuads(void)
 {
     if (g_gameMode == 10) {
-        FUN_00341c70();
+        scene_GalleryViewerDraw();
     }
     gfx_renderUiQuads();
     g_1cb0c68 = 0;

@@ -8,7 +8,7 @@ extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, 
 extern void menu_createItemTask(void (*fn)(void), int b, signed char c, int d, int e, int f);
 extern void scene_createGalleryItemTask(void (*fn)(void), int a1, signed char a2, int a3, int t0,
                          int t1, int t2, int t3, int s0, int s8);
-extern void FUN_0033f940(void);
+extern void scene_GalleryListItemTask(void);
 extern void FUN_0033e400(void);
 
 /* desc: Gallery thumbnail list screen that builds the item tasks, pages through entries and opens the viewer. */
@@ -28,36 +28,36 @@ void scene_GallerySelect(void)
         if (!(g_1dde7d0 & 3)) {
             switch (g_1dde7c8) {
             case 0:
-                menu_createItemTask(FUN_0033f940, 1, g_1dde7c8, 640, 80, 320);
+                menu_createItemTask(scene_GalleryListItemTask, 1, g_1dde7c8, 640, 80, 320);
                 g_1dde7c8 += 1;
                 break;
             case 1:
             case 2:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 3:
             case 4:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 5:
             case 6:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
                 g_1dde7c8 += 2;
                 break;
             case 7:
-                menu_createItemTask(FUN_0033f940, 0, 7, -288, 400, 64);
+                menu_createItemTask(scene_GalleryListItemTask, 0, 7, -288, 400, 64);
                 g_1dde7c8 += 1;
                 break;
             case 8:
-                menu_createItemTask(FUN_0033f940, 1, 8, 640, 400, 480);
+                menu_createItemTask(scene_GalleryListItemTask, 1, 8, 640, 400, 480);
                 g_1dde7c8 += 1;
                 break;
             }
@@ -95,22 +95,22 @@ void scene_GallerySelect(void)
             case 1:
             case 2:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 128, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 128, 320, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 3:
             case 4:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 216, 24, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 216, 344, s0 + 3, s0 + 4, s0 + 5, 0);
                 g_1dde7c8 += 2;
                 break;
             case 5:
             case 6:
                 s0 = (g_1dde7c8 - 1) * 3;
-                scene_createGalleryItemTask(FUN_0033f940, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
-                scene_createGalleryItemTask(FUN_0033f940, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 0, g_1dde7c8, -288, 304, 0, s0, s0 + 1, s0 + 2, 0);
+                scene_createGalleryItemTask(scene_GalleryListItemTask, 1, g_1dde7c8 + 1, 608, 304, 320, s0 + 3, s0 + 4, s0 + 5, 1);
                 g_1dde7c8 += 2;
                 break;
             case 0:

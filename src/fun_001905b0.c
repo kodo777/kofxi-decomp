@@ -3,7 +3,7 @@
 
 extern unsigned char g_9bd9d8;
 extern int director_isCtrlDone(int a, int b);
-extern void FUN_0018d010(int a, int b, unsigned char c);
+extern void side_clampStockGauge(int a, int b, unsigned char c);
 
 typedef struct W {
     unsigned char side, s1, s2, s3, b4, n5, n6, n7, n8, pad9[3];
@@ -11,8 +11,8 @@ typedef struct W {
     int i10;
 } W;
 
-/* FUN_001905b0 0x1905B0, 1616 bytes */
-void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
+/* hud_stockCtrlTask 0x1905B0, 1616 bytes */
+void hud_stockCtrlTask(struct { char pad[0x10]; W *w; } *arg)
 {
     int a[2][2] = {{0x3a, 0x3b}, {0x42, 0x43}};
     int b[2][2] = {{0x3c, 0x3f}, {0x44, 0x47}};
@@ -33,8 +33,8 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
         if (f & 4)
             g_sides[side].i3c = 0xe0;
     }
-    FUN_0018d010(0, 0, side);
-    FUN_0018d010(1, 0, side);
+    side_clampStockGauge(0, 0, side);
+    side_clampStockGauge(1, 0, side);
     v38 = g_sides[side].i38 / 112;
     v3c = g_sides[side].i3c / 112;
     if (w->i0c != v38) {

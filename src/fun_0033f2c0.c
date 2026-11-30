@@ -9,10 +9,10 @@ void menu_createItemTask(void *a, int b, signed char c, int d, int e, int f);
 void scene_createGalleryItemTask(void *a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 
-void FUN_0033f940(void);
+void scene_GalleryListItemTask(void);
 void FUN_0033e400(void);
 extern char s_404f08[];
-#define F940 ((void *)FUN_0033f940)
+#define F940 ((void *)scene_GalleryListItemTask)
 
 #define SEQ(x) \
     scene_createGalleryItemTask(F940, 1, 1, 608, 112, 64, 0, 1, x, 0); \

@@ -35,7 +35,8 @@ extern void gfx_drawUiPartAlpha(void *, int, int, int);
 extern void gfx_drawUiPartSized(void *, int, int, int, int);
 extern void gfx_drawUiPartSizedAlpha(void *, int, int, int, int, int);
 
-void FUN_0033f940(void **self)
+/* desc: Slides a gallery menu item in, holds and slides it out, drawing its panel, thumbnails and cursor. */
+void scene_GalleryListItemTask(void **self)
 {
     XfEnt *p;
     int x, y;
@@ -43,7 +44,7 @@ void FUN_0033f940(void **self)
     int n, k, idx;
     char *b;
 
-    col = FUN_00340470(127, ((unsigned)g_9bda70 % 120 * 255) / 120 & 0xff, 224) & 0xff;
+    col = scene_GalleryPulseValue(127, ((unsigned)g_9bda70 % 120 * 255) / 120 & 0xff, 224) & 0xff;
     p = (XfEnt *)self[4];
     x = p->x;
     y = p->y;
@@ -129,9 +130,9 @@ void FUN_0033f940(void **self)
                 gfx_drawUiPartSized(b +540, x + 32, y, 640, 64);
             else
                 gfx_drawUiPartSizedAlpha(b +528, x + 32, y, 640, 64, 160);
-            FUN_00340680(x, y, k);
-            FUN_00340680(x + 184, y, k + 1);
-            FUN_00340680(x + 368, y, k + 2);
+            scene_GalleryDrawThumbSlot(x, y, k);
+            scene_GalleryDrawThumbSlot(x + 184, y, k + 1);
+            scene_GalleryDrawThumbSlot(x + 368, y, k + 2);
             gfx_drawUiPartSized(b +120, x + 32, y, 640, 64);
             if (n == g_1ddea68 / 3 && !g_1ddea7c)
                 gfx_drawUiPartAlpha(g_3d3c68, x + g_3d3ec8[g_1ddea68 % 3], y, col);
@@ -145,9 +146,9 @@ void FUN_0033f940(void **self)
                 gfx_drawUiPartSized(b + 540, x - 640, y, 608, 64);
             else
                 gfx_drawUiPartSizedAlpha(b + 528, x - 640, y, 608, 64, 160);
-            FUN_00340680(x - 496, y, k);
-            FUN_00340680(x - 312, y, k + 1);
-            FUN_00340680(x - 128, y, k + 2);
+            scene_GalleryDrawThumbSlot(x - 496, y, k);
+            scene_GalleryDrawThumbSlot(x - 312, y, k + 1);
+            scene_GalleryDrawThumbSlot(x - 128, y, k + 2);
             gfx_drawUiPartSized(b + 120, x - 640, y, 608, 64);
             if (n == g_1ddea68 / 3 && !g_1ddea7c)
                 gfx_drawUiPartAlpha(g_3d3c68, x - g_3d3ed8[g_1ddea68 % 3], y, col);
@@ -191,9 +192,9 @@ void FUN_0033f940(void **self)
                     gfx_drawUiPartSized(b +540, x + 32, y, 256, 64);
                 else
                     gfx_drawUiPartSizedAlpha(b +528, x + 32, y, 256, 64, 160);
-                FUN_00340680(x, y, k);
-                FUN_00340680(x + 88, y, k + 1);
-                FUN_00340680(x + 176, y, k + 2);
+                scene_GalleryDrawThumbSlot(x, y, k);
+                scene_GalleryDrawThumbSlot(x + 88, y, k + 1);
+                scene_GalleryDrawThumbSlot(x + 176, y, k + 2);
                 gfx_drawUiPartSized(b +120, x + 32, y, 256, 64);
                 if (n == g_1ddea68 / 3 && !g_1ddea7c)
                     gfx_drawUiPartAlpha(g_3d38b4, x + g_3d3ea8[g_1ddea68 % 3], y, col);
@@ -202,9 +203,9 @@ void FUN_0033f940(void **self)
                     gfx_drawUiPartSized(b +540, x, y, 256, 64);
                 else
                     gfx_drawUiPartSizedAlpha(b +528, x, y, 256, 64, 160);
-                FUN_00340680(x + 56, y, k);
-                FUN_00340680(x + 144, y, k + 1);
-                FUN_00340680(x + 232, y, k + 2);
+                scene_GalleryDrawThumbSlot(x + 56, y, k);
+                scene_GalleryDrawThumbSlot(x + 144, y, k + 1);
+                scene_GalleryDrawThumbSlot(x + 232, y, k + 2);
                 gfx_drawUiPartSized(b +120, x, y, 264, 64);
                 if (n == g_1ddea68 / 3 && !g_1ddea7c)
                     gfx_drawUiPartAlpha(g_3d38b4, x + g_3d3eb8[g_1ddea68 % 3], y, col);

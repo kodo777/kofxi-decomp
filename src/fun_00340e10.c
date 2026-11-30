@@ -20,7 +20,7 @@ void scene_GalleryViewer(void)
         FUN_00301600(4);
         FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, (unsigned char)g_1dde7e8, 0, 0);
     } else if (g_1dde818 == 1) {
-        FUN_003417f0(g_1ddea68 + g_1ddea64 * g_3d3ee8[g_1ddea78]);
+        scene_GalleryViewerOpenPicture(g_1ddea68 + g_1ddea64 * g_3d3ee8[g_1ddea78]);
         g_1dde7e8 = 255;
         g_1dde818++;
         menu_stepFadeIn();

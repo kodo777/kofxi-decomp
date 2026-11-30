@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00341640 0x341640, 128 bytes */
-int FUN_00341640(int a)
+/* scene_GalleryIsPageSlotUnlocked 0x341640, 128 bytes */
+/* desc: Returns whether the entry at a slot of the current gallery page is unlocked. */
+int scene_GalleryIsPageSlotUnlocked(int a)
 {
     int m = g_1ddea78;
     if (m == 0) {

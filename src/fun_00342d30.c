@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00342d30(void) {
+/* desc: Advances the back-and-forth target when progress changes and eases the position toward it. */
+int net_stepPingPongBar(void) {
     int target;
     int t;
 

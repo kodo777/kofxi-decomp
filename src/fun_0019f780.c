@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "divcheck.h"
 extern signed char g_9bd9f8;
-extern int FUN_00342f70();
+extern int versus_getHandicapDamageLevel();
 
 #define SCALE(a, v) \
     switch (v) { \
@@ -16,8 +16,10 @@ extern int FUN_00342f70();
     case 7: a = (short)(a / 2); break; \
     }
 
-/* FUN_0019f780 0x19F780, 1440 bytes */
-int FUN_0019f780(int a, char b)
+/* actor_scaleDamage 0x19F780, 1440 bytes */
+/* desc: Scales a negative health delta according to the game mode, damage option or handicap, keeping it at least one point of
+ * damage. */
+int actor_scaleDamage(int a, char b)
 {
     int v;
     double d;
@@ -38,7 +40,7 @@ int FUN_0019f780(int a, char b)
         }
         return a;
     } else if (t == 13) {
-        v = FUN_00342f70((char)b);
+        v = versus_getHandicapDamageLevel((char)b);
         SCALE(a, v);
         if ((short)a >= 0) a = -1;
         return a;

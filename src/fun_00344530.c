@@ -9,7 +9,7 @@ void FUN_00344530(void)
 void D_344550(void)
 {
     int v;
-    v = FUN_00342d30();
+    v = net_stepPingPongBar();
     FUN_0020a460();
     FUN_0020e910(g_1de4378, s_3d4680, s_3d47f0);
     FUN_0020e310(s_3d4680, s_3d4770);

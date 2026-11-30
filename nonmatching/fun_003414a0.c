@@ -1,10 +1,10 @@
 /* NON-MATCHING best attempt: best 84.8%: parked-tier retry (3 attempts): peephole off alone gives same length, 82.3%; statement/decl order of t0(aa8)/a3(aac) has no effect - CW forward-substitutes single-use t0 into x so aac is computed first and t0 reconverted at once. Adding opt_propagation off fixes that (aa8 first, t0 kept in its own reg, reconverted late like target) but then 2048.0f (lui 0x4500/mtc1) is materialised once and shared instead of twice, 392 vs 404 bytes, 76.3%. Next: peephole off + opt_propagation off with 2048.0f defeated per use (e.g. opt_common_subs off too, or a separate constant per expression) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_003411b0 FUN_003411b0_shared_h
+#define scene_GalleryViewerBuildTilePacket FUN_003411b0_shared_h
 #include "symbols.h"
-#undef FUN_003411b0
+#undef scene_GalleryViewerBuildTilePacket
 
-void FUN_003411b0(int a, int b, int c, int d);
+void scene_GalleryViewerBuildTilePacket(int a, int b, int c, int d);
 
 #pragma push
 #pragma peephole off
@@ -21,6 +21,6 @@ void FUN_003414a0(unsigned int a0, unsigned int a1)
     if (x + a2 < 1024) {
         a2 = 0;
     }
-    FUN_003411b0(x, y, a2, a3);
+    scene_GalleryViewerBuildTilePacket(x, y, a2, a3);
 }
 #pragma pop

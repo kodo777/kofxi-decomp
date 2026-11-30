@@ -1,11 +1,12 @@
 #include "symbols.h"
 
 /* fun_003417f0 0x3417F0, 112 bytes */
-void FUN_003417f0(int a)
+/* desc: Loads a gallery picture, reads its header words and sets up the viewer for it. */
+void scene_GalleryViewerOpenPicture(int a)
 {
   int *p;
   int *new_var;
-  FUN_00341720(a);
+  scene_GalleryViewerLoadPicture(a);
   new_var = (0, g_1ddea58);
   g_1ddea90 = a;
   if (((!p) && (!p)) && (!p))

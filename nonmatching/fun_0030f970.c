@@ -33,7 +33,7 @@ extern Rec40 g_bc7_0[4][2];
 extern char s_4036b8[], s_4036c0[], s_4036c8[], s_4036d0[], s_4036d8[];
 extern char s_4036e8[], s_4036f8[], s_403708[], s_403710[];
 extern void FUN_00190f30(void), FUN_001902f0(void), FUN_00190c80(void);
-extern void FUN_001905b0(void), FUN_00190d20(void), FUN_001917c0(void);
+extern void hud_stockCtrlTask(void), FUN_00190d20(void), FUN_001917c0(void);
 extern void FUN_00192710(void), hud_sideMessageTask(void), FUN_00192da0(void);
 extern void scene_GamePlayFightLoop(int);
 extern void gfx_resetDepthCounters(void);
@@ -104,7 +104,7 @@ void FUN_0030f970(int arg)
         *(volatile int *)(d + 0xc) = -1;
         d[0xb8] = 0;
         *(int *)task_create(FUN_00190c80, s_4036c8, 0x42, 4, 0)->data = 1U;
-        d = task_create(FUN_001905b0, s_4036c8, 0x39, 0x14, 0)->data;
+        d = task_create(hud_stockCtrlTask, s_4036c8, 0x39, 0x14, 0)->data;
         d[5] = 0xff; d[6] = 0xff; d[7] = 0xff; d[8] = 0xff;
         *(volatile int *)(d + 0xc) = 0;
         d[0] = 0;
@@ -112,7 +112,7 @@ void FUN_0030f970(int arg)
         d[1] = 0;
         d[2] = (unsigned char)1;
         d[3] = 0;
-        d = task_create(FUN_001905b0, s_4036c8, 0x39, 0x14, 0)->data;
+        d = task_create(hud_stockCtrlTask, s_4036c8, 0x39, 0x14, 0)->data;
         d[5] = 0xff; d[6] = 0xff; d[7] = 0xff; d[8] = 0xff;
         *(volatile int *)(d + 0xc) = 0;
         d[0] = (signed char)1;

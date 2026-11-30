@@ -102,7 +102,7 @@ void scene_GalleryViewerUpdate(void)
                     s3 += s1;
                     if (s3 < 16) s3 = g_3d3ef8[g_1ddea78] - 1;
                     else if ((unsigned)s3 >= g_3d3ef8[g_1ddea78]) s3 = 16;
-                } while (!FUN_003416c0(s3));
+                } while (!scene_GalleryIsEntryUnlocked(s3));
                 if (s0 != s3) {
                     g_1ddea64 = (unsigned)s3 / g_3d3ee8[g_1ddea78];
                     g_1ddea68 = (unsigned)s3 % g_3d3ee8[g_1ddea78];
@@ -116,7 +116,7 @@ void scene_GalleryViewerUpdate(void)
                     else if (s2 & 0x100) s3--;
                     if (s3 < 0) s3 = g_3d3ef8[g_1ddea78] - 1;
                     else if ((unsigned)s3 >= g_3d3ef8[g_1ddea78]) s3 = 0;
-                } while (!FUN_003416c0(s3));
+                } while (!scene_GalleryIsEntryUnlocked(s3));
                 if (s0 != s3) {
                     g_1ddea64 = (unsigned)s3 / g_3d3ee8[g_1ddea78];
                     g_1ddea68 = (unsigned)s3 % g_3d3ee8[g_1ddea78];

@@ -18,7 +18,7 @@ void FUN_003112f0(void)
     if (m == 3) return;
     if (g_gameMode == 13) {
         gfx_setStringColor(-1);
-        gfx_drawStringf(15, 28, 15.5, 12, s_403730, FUN_00342e50() + 1);
+        gfx_drawStringf(15, 28, 15.5, 12, s_403730, net_getLobbyType() + 1);
     } else if (g_gameMode == 6 || g_gameMode == 14) {
     } else if (g_gameMode == 7) {
         gfx_setStringColor(-1);

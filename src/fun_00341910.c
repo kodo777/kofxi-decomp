@@ -7,8 +7,9 @@ extern void FUN_00341860();
 extern void FUN_001017f0(void *, void *);
 extern void FUN_00101150(int, int);
 
-/* FUN_00341910 0x341910, 864 bytes */
-void FUN_00341910(void)
+/* scene_GalleryViewerDrawPicture 0x341910, 864 bytes */
+/* desc: Draws the visible tiles of the zoomed and panned gallery picture. */
+void scene_GalleryViewerDrawPicture(void)
 {
     int s3;
     int j;
@@ -18,7 +19,7 @@ void FUN_00341910(void)
     int t;
     float f;
 
-    FUN_00341170();
+    scene_GalleryViewerResetPacket();
     d = 128.0f * g_1ddea94;
     s3 = (int)(320.0f + (float)g_1ddeaa8 / 2.0f * g_1ddea94 - g_1ddea98) / d;
     if (s3 == 0)
