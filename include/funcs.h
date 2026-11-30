@@ -1042,14 +1042,14 @@ int FUN_0019f6d0(void);                                                         
 void FUN_0019f710(void);                                                                   /* 0x19F710 */
 void FUN_0019f730(void);                                                                   /* 0x19F730 */
 void FUN_0019f770(void);                                                                   /* 0x19F770 */
-int FUN_0019fd20(int, int);                                                                /* 0x19FD20 */
+int actor_scaleChallengeDamage(int, int);                                                                /* 0x19FD20 */
 void FUN_0019fdd0(void);                                                                   /* 0x19FDD0 */
 void side_clearBonusCounters(int);                                                                    /* 0x19FE60 */
 void side_clearDamageHistory(int);                                                                    /* 0x19FF00 */
-void FUN_001a01e0(int);                                                                    /* 0x1A01E0 */
+void side_resetSlot(int);                                                                    /* 0x1A01E0 */
 void side_resetAll(void);                                                                   /* 0x1A0430 */
 void sys_getFrameElapsedMs(void);                                                                   /* 0x1A04B0 */
-float FUN_001a0580(unsigned short);                                                        /* 0x1A0580 */
+float fx_fixed88ToFloat(unsigned short);                                                        /* 0x1A0580 */
 int floatToFixed16(float);                                                                 /* 0x1A0610 */
 float math_fixed16ToFloat(int);                                                                   /* 0x1A0630 */
 void scene_GameOverExit(int);                                                              /* 0x1A0660 */

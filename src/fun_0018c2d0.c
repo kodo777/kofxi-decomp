@@ -16,7 +16,7 @@ int actor_calcAttackDamage(unsigned int a0, unsigned short a1, int a2, unsigned 
     float f;
     float g;
     FUN_001a3240(s0, (char)((a0 & 0xc) >> 2));
-    v = (short) FUN_0019fd20((short)(((short) s0 * (short) actor_getDamageTableValue(a3, (unsigned short) t0, 1)) / 100), a0);
+    v = (short) actor_scaleChallengeDamage((short)(((short) s0 * (short) actor_getDamageTableValue(a3, (unsigned short) t0, 1)) / 100), a0);
     s1 = v;
     s0 = (short) actor_getDamageTableValue(a0, (unsigned short) a1, 0);
     s2 = (short)((int)(9.0f * rand_unitFloat()) - 4);

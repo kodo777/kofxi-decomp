@@ -366,8 +366,8 @@ void pause_versusMenuPage(void)
                     pause_close();
                     task_initPool();
                     slots_releaseAll();
-                    FUN_001a01e0(0);
-                    FUN_001a01e0(1);
+                    side_resetSlot(0);
+                    side_resetSlot(1);
                     g_9bd9f8 = 0;
                     scene_setCurrent((int)scene_CharaSelect);
                 } else {

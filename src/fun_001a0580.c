@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a0580 0x1A0580, 144 bytes */
-float FUN_001a0580(unsigned short a)
+/* fx_fixed88ToFloat 0x1A0580, 144 bytes */
+/* desc: Converts an 8.8 fixed-point u16 to a float (high byte + low byte/256). */
+float fx_fixed88ToFloat(unsigned short a)
 {
   unsigned int lo = a & 0xff;
   float new_var;

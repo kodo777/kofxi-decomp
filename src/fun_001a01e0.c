@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a01e0 0x1A01E0, 544 bytes */
-void FUN_001a01e0(int slot)
+/* side_resetSlot 0x1A01E0, 544 bytes */
+/* desc: Clears and reinitialises the per-side state fields of g_sides[slot] to defaults. */
+void side_resetSlot(int slot)
 {
     Side *p = &g_sides[slot];
     unsigned char *c = (unsigned char *)p;

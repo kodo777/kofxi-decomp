@@ -4801,3 +4801,6 @@
 0x321f90	director_getCtrlSlot	likely
 0x321fe0	director_getSpriteSlot	likely
 0x327f10	director_spriteTask	likely
+0x19fd20	actor_scaleChallengeDamage	likely
+0x1a01e0	side_resetSlot	likely
+0x1a0580	fx_fixed88ToFloat	likely
