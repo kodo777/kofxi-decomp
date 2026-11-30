@@ -77,7 +77,7 @@ int scene_GamePlayLoadStep(void)
         g_1dc03e0++;
         break;
     case 4:
-        if (FUN_0032d0a0()) g_1dc03e0++;
+        if (scene_GamePlayLoadPackSlot5Step()) g_1dc03e0++;
         break;
     case 5:
         if (scene_GamePlayLoadPackImagesStep()) g_1dc03e0++;

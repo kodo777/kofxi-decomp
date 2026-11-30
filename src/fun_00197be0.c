@@ -1,10 +1,11 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern short FUN_00197cf0(int a, int b);
+extern short actor_checkLinkSwap(int a, int b);
 
-/* FUN_00197be0 0x197BE0, 272 bytes */
-void FUN_00197be0(void)
+/* actor_updateLinkSwaps 0x197BE0, 272 bytes */
+/* desc: clears the swapped flags, then swaps the link data of every member that passes the swap check */
+void actor_updateLinkSwaps(void)
 {
     int i, j;
     for (i = 0; i < 4; i++) {
@@ -17,8 +18,8 @@ void FUN_00197be0(void)
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
-            if (FUN_00197cf0(i, j) == 0) {
-                FUN_00197e00(i, j);
+            if (actor_checkLinkSwap(i, j) == 0) {
+                actor_swapLinkRoles(i, j);
                 if (g_gameMode == 7 && (g_challenge.flags & 0x08000000)) {
                     g_challenge.w0c |= 0x08000000;
                 }

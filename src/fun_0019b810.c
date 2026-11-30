@@ -2,8 +2,9 @@
 extern int FUN_0012e610(char *buf, int a, char *ap);
 extern void gfx_queuePrintf(int a, int b, char *buf);
 
-/* FUN_0019b810 0x19B810, 176 bytes */
-int FUN_0019b810(int a0, ...)
+/* gfx_queuePrintfFormatted 0x19B810, 176 bytes */
+/* desc: formats a variable argument string into a buffer and queues it for printing at the given position */
+int gfx_queuePrintfFormatted(int a0, ...)
 {
     char buf[0x78];
     int r;

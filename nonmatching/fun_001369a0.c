@@ -79,7 +79,7 @@ void FUN_001369a0(void)
             g_4158c0 = 0x10;
             g_415d28 = 1;
             g_1dcf360 = 0;
-            task_create(FUN_0032d410, s_3dc640, 13, 0, 0);
+            task_create(scene_LeaderSelectCharaLoadTask, s_3dc640, 13, 0, 0);
         case 16:
             director_createCtrlTask(1, 1, 0);
             director_createCtrlTask(0x3d, 1, 0);

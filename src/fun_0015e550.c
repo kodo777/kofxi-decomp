@@ -11,7 +11,7 @@ void scene_WinQuoteRelease(void)
     debug_nameStub(s_360d70);
     file_freeExtraBlocks();
     file_releaseMesData();
-    FUN_0019adb0();
+    file_freeMesBuffer();
     FUN_0018f420((int *)g_9b4108);
     FUN_0018f420((int *)g_9b4110);
     FUN_0018f420((int *)g_9b4114);

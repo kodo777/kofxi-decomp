@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00303670 0x303670, 48 bytes */
-int FUN_00303670(void)
+/* gfx_loadResidentImages 0x303670, 48 bytes */
+/* desc: loads the resident image file into VRAM and returns -1 if that reports failure */
+int gfx_loadResidentImages(void)
 {
     return -(FUN_0019b760() < 0);
 }

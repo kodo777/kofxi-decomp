@@ -26,8 +26,9 @@ extern float g_9bd150;
 extern float g_9bd158;
 extern unsigned char g_9bd168;
 
-/* FUN_00197290 0x197290, 432 bytes */
-void FUN_00197290(void)
+/* actor_runPushChecks 0x197290, 432 bytes */
+/* desc: clears the push table, tests every pair of side members for body overlap and then applies the pushes */
+void actor_runPushChecks(void)
 {
     int i, j, k, l;
     Mem97m *m;
@@ -37,7 +38,7 @@ void FUN_00197290(void)
     Side *s;
     Side *t;
 
-    FUN_00197230();
+    actor_clearPushTable();
     for (i = 0; i < 4; i++) {
         s = &g_sides[i];
         for (j = 0; j < 3; j++) {
@@ -71,5 +72,5 @@ void FUN_00197290(void)
             }
         }
     }
-    FUN_001978b0();
+    actor_applyAllPushes();
 }

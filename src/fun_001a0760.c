@@ -5,5 +5,5 @@
 void scene_Id06Loop(void)
 {
     gfx_setStringColor(-1);
-    FUN_0019b810(15, 16, s_3df370);
+    gfx_queuePrintfFormatted(15, 16, s_3df370);
 }

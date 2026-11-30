@@ -4,7 +4,7 @@
 /* desc: Resets the task, effect, result, character resource and file systems in one pass. */
 void sys_releaseSceneSystems(void)
 {
-    FUN_00303670();
+    gfx_loadResidentImages();
     FUN_00154700();
     result_resetState();
     side_resetDamageState();

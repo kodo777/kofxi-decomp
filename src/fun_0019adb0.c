@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void pool_freeBlockCoalesce(int p);
 
-/* FUN_0019adb0 0x19ADB0, 64 bytes */
-void FUN_0019adb0(void)
+/* file_freeMesBuffer 0x19ADB0, 64 bytes */
+/* desc: frees the loaded message data block if there is one */
+void file_freeMesBuffer(void)
 {
     G9bd500 *g = &g_9bd500;
     if (g_9bd514 != 0) {

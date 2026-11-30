@@ -26,8 +26,9 @@ typedef struct Obj {
     (o)->u.sw.s1.e = te; (o)->u.sw.s1.f = tf; (o)->u.sw.s1.g = tg; (o)->u.sw.s1.h = th; \
 } while (0)
 
-/* FUN_00197e00 0x197E00, 384 bytes */
-int FUN_00197e00(int a, int b)
+/* actor_swapLinkRoles 0x197E00, 384 bytes */
+/* desc: marks a member and its linked actor and exchanges their link records and related fields */
+int actor_swapLinkRoles(int a, int b)
 {
     Obj *a0 = (Obj *)g_sides[a].memberPtr[b];
     Obj *v1;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00197bd0 0x197BD0, 16 bytes */
-void FUN_00197bd0(void)
+/* actor_runLinkSwaps 0x197BD0, 16 bytes */
+/* desc: wrapper that runs the linked-actor role swap pass after the queued hit checks */
+void actor_runLinkSwaps(void)
 {
-    FUN_00197be0();
+    actor_updateLinkSwaps();
 }

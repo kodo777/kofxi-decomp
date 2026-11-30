@@ -84,7 +84,7 @@ void scene_LeaderSelectDirectorLoop(void)
         director_createCtrlTask(89, 1, 0);
         g_415d28 = 1;
         g_1dcf360 = 0;
-        task_create(FUN_0032d410, s_3dc640, 13, 0, 0);
+        task_create(scene_LeaderSelectCharaLoadTask, s_3dc640, 13, 0, 0);
         g_4158c0 = g_4158c0 + 1;
     case 3:
         if (!director_isCtrlDone(89, 0))

@@ -10,7 +10,7 @@ void sys_initGame(void)
 {
     FUN_001503a0();
     FUN_001507a0();
-    FUN_00303670();
+    gfx_loadResidentImages();
     FUN_001549b0();
     FUN_00154700();
     result_resetState();

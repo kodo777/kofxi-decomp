@@ -22,8 +22,9 @@ extern int g_9bd170;
 extern Obj97 *g_9bd178;
 extern void *g_9bd188;
 
-/* FUN_001970f0 0x1970F0, 160 bytes */
-int FUN_001970f0(void)
+/* actor_setupCheckAttacker 0x1970F0, 160 bytes */
+/* desc: loads the queued attacker's box check globals and returns -1 if it should not be checked */
+int actor_setupCheckAttacker(void)
 {
     if (g_9bd170 & 0x708f00) {
         g_9bd188 = g_9bd178;

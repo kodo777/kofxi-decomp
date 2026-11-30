@@ -1,7 +1,8 @@
 #include "symbols.h"
-extern void FUN_00197950(void *obj, int side);
+extern void actor_applyPush(void *obj, int side);
 
-void FUN_001978b0(void) {
+/* desc: applies the accumulated push offsets to every active side member */
+void actor_applyAllPushes(void) {
     int i, j;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
@@ -9,7 +10,7 @@ void FUN_001978b0(void) {
             if (m != 0) {
                 char *o = *(char **)((char *)m + 0x10);
                 if ((*(unsigned short *)(o + 0x3a4) & 0x38) == 0) {
-                    FUN_00197950(o, i);
+                    actor_applyPush(o, i);
                 }
             }
         }

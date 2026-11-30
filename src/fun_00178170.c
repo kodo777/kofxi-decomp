@@ -31,7 +31,7 @@ void result_clearTask(int *arg)
 
     switch (st[4]) {
     case 1:
-        FUN_001986b0();
+        file_cancelUnpack();
         FUN_0019f540();
         if (g_9ba788) file_cancelAsyncLoad(&g_9bace0);
         if (g_3dd830[g_9bad70]) file_cancelAsyncLoad(&g_9ba790);

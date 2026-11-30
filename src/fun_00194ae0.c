@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *g_9bd148;
-extern short FUN_001970d0(void);
+extern short actor_checkDefenderBoxFlag(void);
 
 /* actor_checkBoxPairs 0x194AE0, 288 bytes */
 /* desc: Loops over the enabled attack boxes of one actor against the enabled boxes of the other. */
@@ -19,7 +19,7 @@ int actor_checkBoxPairs(void)
             if (*(unsigned short *) (g_9bd148 + 0x90) & 3)
                 return -1;
             for (j = 0; j < 4; j++) {
-                if ((b & (1 << j)) && FUN_001970d0() != -1)
+                if ((b & (1 << j)) && actor_checkDefenderBoxFlag() != -1)
                     actor_checkBoxPair(i, j);
             }
         }

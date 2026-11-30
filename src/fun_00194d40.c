@@ -6,7 +6,7 @@ extern unsigned char g_9bd078;
 /* desc: Box check handler that stores an attack parameter of the current character and returns 0. */
 int actor_attackCheckSetParam(int a, int b, int c)
 {
-    g_9bd078 = FUN_001970a0(c);
+    g_9bd078 = actor_getCheckAttackParam0(c);
     return 0;
 }
 

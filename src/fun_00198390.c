@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00198390 0x198390, 32 bytes */
-signed char FUN_00198390(void)
+/* file_isUnpackDone 0x198390, 32 bytes */
+/* desc: returns the unpack-finished flag bit */
+signed char file_isUnpackDone(void)
 {
     return g_9baf65 & 1;
 }

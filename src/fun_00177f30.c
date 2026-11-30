@@ -8,7 +8,7 @@ extern int g_9bace0;
 void result_resetLoadState(void)
 {
     FUN_0018f420((int *)g_9ba780);
-    FUN_00198380();
+    file_setUnpackDone();
     FUN_00176cb0();
     g_9bace0 = 0;
     result_resetObjTables();

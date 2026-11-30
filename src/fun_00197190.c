@@ -21,8 +21,9 @@ extern int g_9bd0f0;
 extern Obj97b *g_9bd0f8;
 extern void *g_9bd180;
 
-/* FUN_00197190 0x197190, 160 bytes */
-int FUN_00197190(void)
+/* actor_setupCheckDefender 0x197190, 160 bytes */
+/* desc: loads the queued defender's box check globals and returns -1 if it should not be checked */
+int actor_setupCheckDefender(void)
 {
     if (g_9bd0f0 & 0x608f00) {
         g_9bd180 = g_9bd0f8;

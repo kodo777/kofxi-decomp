@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00197230 0x197230, 96 bytes */
-void FUN_00197230(void)
+/* actor_clearPushTable 0x197230, 96 bytes */
+/* desc: clears the 12 by 12 table of push amounts between side members */
+void actor_clearPushTable(void)
 {
     int i, j;
     for (i = 0; i < 12; i++) {

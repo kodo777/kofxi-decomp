@@ -5,8 +5,9 @@ extern int g_9bd430[32];
 extern void file_resetLoadStatus(void);
 extern void file_createLoadBcccFileTask(int a0, int *out, int *a2);
 
-/* FUN_0032d0a0 0x32D0A0, 208 bytes */
-int FUN_0032d0a0(void)
+/* scene_GamePlayLoadPackSlot5Step 0x32D0A0, 208 bytes */
+/* desc: loads the language-specific packed file for GamePlay and installs it in pack slot 5, returning 1 when done */
+int scene_GamePlayLoadPackSlot5Step(void)
 {
     switch (g_1dcf370) {
     case 0:

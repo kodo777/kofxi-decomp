@@ -52,8 +52,9 @@ typedef struct LzCtx {
         } \
     }
 
-/* FUN_001986e0 0x1986E0, 3632 bytes: LZ unpack, 8 flag bits per group */
-void FUN_001986e0(LzCtx *ctx)
+/* file_unpackLzTask 0x1986E0, 3632 bytes: LZ unpack, 8 flag bits per group */
+/* desc: task that LZ-decompresses data over several frames within a time limit and then runs the completion callback */
+void file_unpackLzTask(LzCtx *ctx)
 {
     LzSt *p;
     LzSt *st;

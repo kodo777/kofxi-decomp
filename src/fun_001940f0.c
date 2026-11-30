@@ -7,5 +7,5 @@ void actor_runCollisionPass(void)
 {
     FUN_00194560();
     actor_runQueuedHitChecks();
-    FUN_00197290();
+    actor_runPushChecks();
 }

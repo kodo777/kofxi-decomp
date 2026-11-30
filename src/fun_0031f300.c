@@ -8,7 +8,7 @@ extern char scene_TitleMenu[];
 void sys_resetToTitle(void)
 {
     FUN_001507a0();
-    FUN_00303670();
+    gfx_loadResidentImages();
     FUN_00154700();
     result_resetState();
     side_resetDamageState();

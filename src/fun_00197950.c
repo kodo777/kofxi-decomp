@@ -12,7 +12,8 @@ typedef struct Obj97 {
     unsigned short f3a4;
 } Obj97;
 
-void FUN_00197950(short *p0)
+/* desc: combines one actor's push offsets, moves it within the camera margins or redistributes opposing pushes, and clears them */
+void actor_applyPush(short *p0)
 {
     Obj97 *o = (Obj97 *)p0;
     int i, j;

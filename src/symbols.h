@@ -610,7 +610,7 @@ extern char g_1de4380[];
 extern int g_frameA;  /* 0x1DE4348 */
 extern int g_9bd9c0;  /* 0x9BD9C0 */
 extern void FUN_00343650(int);
-int FUN_0019b810(int a, ...);  /* 0x19B810 */
+int gfx_queuePrintfFormatted(int a, ...);  /* 0x19B810 */
 extern char s_3df370[];     /* 0x3DF370 */
 extern int g_411de0;  /* 0x411DE0 */
 extern int file_getPackEntry(int, int);  /* 0x32C8B0 */

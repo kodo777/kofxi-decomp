@@ -19,7 +19,7 @@ extern int  FUN_00177750(int, int);
 void result_createReadTasks(void)
 {
     FUN_001769b0(g_9ba7a8);
-    FUN_00198380();
+    file_setUnpackDone();
     FUN_00176ab0(g_9baf68);
     file_setLoadHeap(g_9bad78);
     g_9ba378 = task_create(FUN_00177420, s_3de6a0, 0xFE, 0, 0);

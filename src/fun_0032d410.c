@@ -38,8 +38,10 @@ extern void FUN_0032d010(char *a, int n);
         file_resetLoadStatus(); \
         g_1dcf360 = g_1dcf360 + 1;
 
-/* FUN_0032d410 0x32D410, 2160 bytes */
-void FUN_0032d410(void)
+/* scene_LeaderSelectCharaLoadTask 0x32D410, 2160 bytes */
+/* desc: task created by the leader select director that loads a per-character file for each selected member into a three-entry
+ * cache */
+void scene_LeaderSelectCharaLoadTask(void)
 {
     char buf[256];
     unsigned char s0;

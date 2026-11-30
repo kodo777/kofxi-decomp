@@ -4,8 +4,9 @@ extern void file_resetLoadStatus(void);
 extern signed char g_9bd570;
 extern int g_9bd510;
 
-/* FUN_0019be70 0x19BE70, 224 bytes */
-void FUN_0019be70(void *arg)
+/* file_loadMesDataTask 0x19BE70, 224 bytes */
+/* desc: task that loads the language-specific message data file and publishes its buffer */
+void file_loadMesDataTask(void *arg)
 {
     struct { char pad[1]; unsigned char st; unsigned char idx; } *p = *(void **)((char *)arg + 0x10);
     int t;

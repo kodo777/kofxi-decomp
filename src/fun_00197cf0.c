@@ -4,8 +4,9 @@
 extern char *actor_getCharHitTable();
 extern unsigned char D_365BC0[];
 
-/* FUN_00197cf0 0x197CF0, 272 bytes */
-int FUN_00197cf0(int a, int b)
+/* actor_checkLinkSwap 0x197CF0, 272 bytes */
+/* desc: returns 0 when a side member's current box type and character hit table entry qualify it for a link swap, else -1 */
+int actor_checkLinkSwap(int a, int b)
 {
     int f = *(int *)((char *)&g_sides[0].w64[1] + a * 0x248);
     int g = ((int *)((char *)&g_sides[0].w64[2] + a * 0x248))[b];
