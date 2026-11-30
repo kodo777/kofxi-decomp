@@ -2,8 +2,9 @@
 
 extern void actor_getCharParamTable(int a, int b);
 
-/* FUN_00166240 0x166240, 128 bytes */
-void FUN_00166240(unsigned char a, unsigned char b)
+/* actor_getCharCmdList 0x166240, 128 bytes */
+/* desc: Fetches one of the character's four command lists (parameter tables 0 to 3). */
+void actor_getCharCmdList(unsigned char a, unsigned char b)
 {
     switch (b) {
     case 0:

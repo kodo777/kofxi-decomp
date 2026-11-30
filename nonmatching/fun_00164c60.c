@@ -1,14 +1,14 @@
 /* NON-MATCHING best attempt: best 82.8%: unsigned short return type adds the target's andi in the final return delay slot (82.4 -> 82.8). Tried and worse: #pragma no_branch_likely (optsweep hint) 77.3%, target uses bnel/beql/bnezl so the hint is wrong; early-return 'if (!(j < hi-lo)) return 0' + while((e=q[0])!=0xffff) with hit=0 inside + u16 r 73.5% (regs shift s1/s2->s0/s1, c moves to s7). Still left: target computes hi-lo and base+hi eagerly before the j<cnt test (sw base@0xc0, sq 0xa0/0xb0); ours computes them lazily; e==0xffff break should be beql s7++. Untried: goto-shaped loops, permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00164ea0 FUN_00164ea0_shared_h
-#define FUN_001651b0 FUN_001651b0_shared_h
+#define actor_getCancelCondition FUN_00164ea0_shared_h
+#define actor_getSlotCancelCondition FUN_001651b0_shared_h
 #include "symbols.h"
-#undef FUN_00164ea0
-#undef FUN_001651b0
+#undef actor_getCancelCondition
+#undef actor_getSlotCancelCondition
 
 extern unsigned short *actor_getCharAnimAttrTable(unsigned short);
-extern int FUN_00164ea0(void *, unsigned short);
-extern int FUN_001651b0(void *, unsigned short);
+extern int actor_getCancelCondition(void *, unsigned short);
+extern int actor_getSlotCancelCondition(void *, unsigned short);
 
 /* FUN_00164c60 0x164C60, 576 bytes */
 unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
@@ -66,8 +66,8 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
                 if (e == k) hit = 1;
                 if (hit) {
                     int r;
-                    if (c != 0) r = FUN_001651b0(a, arg);
-                    else r = FUN_00164ea0(a, arg);
+                    if (c != 0) r = actor_getSlotCancelCondition(a, arg);
+                    else r = actor_getCancelCondition(a, arg);
                     r &= 0xffff;
                     if (r != 0) return r;
                 }

@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern unsigned short *file_getGamePlayPack5Entry5(void);
-extern unsigned short FUN_00168280(unsigned short a);
+extern unsigned short pad_toDirBitInput(unsigned short a);
 extern unsigned char D_9B48C0[]; /* 0x22E-byte records */
 
 /* FUN_00167020 0x167020, 512 bytes */
@@ -54,7 +54,7 @@ int FUN_00167020(int a0, int a1, unsigned char a2)
                     }
                 }
                 idx = (*(unsigned short *)(rec + 0x1a) - i + 64) % 64;
-                v = (unsigned char)FUN_00168280(*(unsigned short *)(rec + idx * 4 + 0x1e));
+                v = (unsigned char)pad_toDirBitInput(*(unsigned short *)(rec + idx * 4 + 0x1e));
                 if (mask == 0 && (unsigned short)v == mask) {
                     return 1;
                 }

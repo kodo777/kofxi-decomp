@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern void FUN_00165f70(int a, int b, unsigned short *out);
+extern void actor_loadCharCmdEntry(int a, int b, unsigned short *out);
 
 /* fun_0016a650 0x16A650, 96 bytes */
 unsigned short FUN_0016a650(int unused, int a, int b, int mode)
 {
     unsigned short buf[24];
 
-    FUN_00165f70(a, b, buf);
+    actor_loadCharCmdEntry(a, b, buf);
     switch (mode) {
     case 1:
         return buf[5];

@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-/* FUN_001667f0 0x1667F0, 944 bytes */
-int FUN_001667f0(Actor *a, unsigned short b, unsigned short c, unsigned char d)
+/* actor_isMoveSealed 0x1667F0, 944 bytes */
+/* desc: Returns whether the move's attribute class is disabled for the actor and no allow flag overrides it. */
+int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned char d)
 {
     unsigned char k = actor_getAnimAttrType(a->hea, a->b0f7, b) & 0xf0;
     if (g_gameMode == 7) {

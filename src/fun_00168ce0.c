@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_00168ce0 0x168CE0, 80 bytes */
-int FUN_00168ce0(char *arg0)
+/* actor_getHorizontalMoveIndex 0x168CE0, 80 bytes */
+/* desc: Returns 0, 1 or 2 for neutral, positive or negative horizontal movement from the actor's state flags or velocity. */
+int actor_getHorizontalMoveIndex(char *arg0)
 {
     int flags = ((Actor *)arg0)->state;
     int r;

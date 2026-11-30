@@ -2,8 +2,9 @@
 
 extern char *side_getPointActor(int p);
 
-/* FUN_00167bb0 0x167BB0, 144 bytes */
-int FUN_00167bb0(char *a, char *b)
+/* actor_checkCmdPointMode 0x167BB0, 144 bytes */
+/* desc: Command check that the point actor's 0x2000 mode flag agrees with the entry's mode byte. */
+int actor_checkCmdPointMode(char *a, char *b)
 {
     int r = 0;
     char *p = side_getPointActor(*(int *)(a + 220));

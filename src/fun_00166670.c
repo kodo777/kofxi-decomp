@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00166670(char *p, unsigned short a1, unsigned char flag) {
+/* desc: Returns whether the actor has the allow flag for the given move's attribute class. */
+int actor_hasMoveAttrAllowFlag(char *p, unsigned short a1, unsigned char flag) {
   unsigned char t = actor_getAnimAttrType(*(unsigned short *) (p + 0xEA), *(unsigned char *) (p + 0xF7), a1) & 0xF0;
   if (flag & 1) {
     if (*(unsigned char *) (p + 0x281) & 0x20) return 1;

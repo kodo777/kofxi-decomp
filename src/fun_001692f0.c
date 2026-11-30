@@ -1,6 +1,6 @@
 #include "symbols.h"
 #include "challenge.h"
-extern unsigned char FUN_00168d30(int a);
+extern unsigned char pad_getHorizontalDirIndex(int a);
 extern int FUN_001684e0(char *a, int b, int c, int d);
 
 extern int g_362cd0[];
@@ -14,7 +14,7 @@ unsigned short FUN_001692f0(char *a)
     unsigned int f;
     unsigned int g;
     unsigned int i;
-    f = FUN_00168420(actor_getPadSlot(*(int *)(a + 0xDC))) & 0xFFFF;
+    f = pad_getSlotButtonsAndDir(actor_getPadSlot(*(int *)(a + 0xDC))) & 0xFFFF;
     if (g_gameMode == 7 && ((*(unsigned int *)(a + 0xDC) & 0xC) >> 2) == g_9e9720) {
         if ((*(volatile unsigned char *)&g_challenge.b0b) != 0) {
             f = 0;
@@ -23,7 +23,7 @@ unsigned short FUN_001692f0(char *a)
             f = (unsigned short)(f & 0xFFFE);
         }
     }
-    i = FUN_00168d30(f) & 0xFF;
+    i = pad_getHorizontalDirIndex(f) & 0xFF;
     g = f & 0xFFFF;
     if (g & 1) {
         return FUN_001684e0(a, g_362cd0[i & 0xFF], g_362d10[i & 0xFF], 0);

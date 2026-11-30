@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00167670 0x167670, 336 bytes */
-int FUN_00167670(unsigned short a, unsigned char b)
+/* pad_getDirectionSubMotion 0x167670, 336 bytes */
+/* desc: Returns the motion sub-sequence entry from a table selected by a direction bit and a variant index. */
+int pad_getDirectionSubMotion(unsigned short a, unsigned char b)
 {
     switch (a) {
     case 0x1:  return g_362fd0[b];

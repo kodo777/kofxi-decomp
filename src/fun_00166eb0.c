@@ -6,9 +6,10 @@ extern Tbl g_tbl_363010;
 extern Tbl g_tbl_363030;
 extern unsigned short pad_getSlotInput(int a, int b);
 
-/* FUN_00166eb0 0x166EB0, 368 bytes: the two 32-byte tables are copied with an explicit pair loop (8 x {short,short}),
+/* pad_checkSlotDirCode 0x166EB0, 368 bytes: the two 32-byte tables are copied with an explicit pair loop (8 x {short,short}),
    which CW keeps rolled; a struct assignment gives lq/sq and a short-array for loop gets unrolled */
-int FUN_00166eb0(int a, unsigned char k, int f)
+/* desc: Tests the pad slot's current direction against a numbered direction condition. */
+int pad_checkSlotDirCode(int a, unsigned char k, int f)
 {
     Tbl ta, tb;
     unsigned short v;

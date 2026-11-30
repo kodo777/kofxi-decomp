@@ -2,8 +2,9 @@
 
 extern char *side_getPointActor(int p);
 
-/* FUN_00167ab0 0x167AB0, 256 bytes */
-int FUN_00167ab0(char *a, char *b)
+/* actor_checkCmdPositionConditions 0x167AB0, 256 bytes */
+/* desc: Command check of airborne-like, screen-edge and point-actor state conditions from the entry's flags. */
+int actor_checkCmdPositionConditions(char *a, char *b)
 {
     char *p = side_getPointActor(*(int *)(a + 220));
     unsigned short f = *(unsigned short *)(b + 14);

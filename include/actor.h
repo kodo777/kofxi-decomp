@@ -21,7 +21,7 @@ typedef struct Actor {
     unsigned short h012;      /* 0x012 sign unknown, 2 fns, census-uncertain (only propagated functions) */
     unsigned short h014;      /* 0x014 sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad016[0x018 - 0x016];
-    int            s18;       /* 0x018 lw; sign gives the facing-like result 1/2 of FUN_00168ce0 when no state bit decides (confirmed int, meaning guess) */
+    int            s18;       /* 0x018 lw; sign gives the facing-like result 1/2 of actor_getHorizontalMoveIndex when no state bit decides (confirmed int, meaning guess) */
     int            i01c;      /* 0x01C 5 fns, census-uncertain (only propagated functions) */
     int            i020;      /* 0x020 1 fn, census-uncertain (only propagated functions) */
     int            i024;      /* 0x024 2 fns, census-uncertain (only propagated functions) */

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00168d30 0x168D30, 48 bytes */
-int FUN_00168d30(unsigned short a)
+/* pad_getHorizontalDirIndex 0x168D30, 48 bytes */
+/* desc: Returns 1 for input bit 8, 2 for bit 4 and 0 for neither. */
+int pad_getHorizontalDirIndex(unsigned short a)
 {
     if (a & 8) {
         return 1;

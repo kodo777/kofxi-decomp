@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001659a0 0x1659A0, 64 bytes */
-int FUN_001659a0(int idx)
+/* pad_markCommandChecked 0x1659A0, 64 bytes */
+/* desc: Returns the 2-bit cache field of a motion command and sets its checked bit. */
+int pad_markCommandChecked(int idx)
 {
     int sh = (idx & 0xf) * 2;
     int r = (g_9b47e0[idx >> 4] >> sh) & 3;

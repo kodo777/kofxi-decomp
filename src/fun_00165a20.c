@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00165a20 0x165A20, 208 bytes */
-short FUN_00165a20(char *a)
+/* actor_checkCommandMoves 0x165A20, 208 bytes */
+/* desc: Runs actor_tryCommandMoves on the command lists suited to the actor's current mode and returns the started move, or -1. */
+short actor_checkCommandMoves(char *a)
 {
     int r;
     unsigned char b;

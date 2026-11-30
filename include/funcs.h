@@ -409,37 +409,37 @@ short bullet_findFreeSlot(unsigned int);                                        
 void bullet_deleteControlTask(char *);                                                                 /* 0x1649D0 */
 void bullet_deleteObjectTask(int *);                                                                  /* 0x164A20 */
 unsigned char actor_getAnimAttrType(int, unsigned char, unsigned short);                            /* 0x164B90 */
-int FUN_00164ea0(char *, int);                                                             /* 0x164EA0 */
-int FUN_001651b0(Actor *, int);                                                             /* 0x1651B0 */
-int FUN_001655b0(char *, char *);                                                          /* 0x1655B0 */
+int actor_getCancelCondition(char *, int);                                                             /* 0x164EA0 */
+int actor_getSlotCancelCondition(Actor *, int);                                                             /* 0x1651B0 */
+int actor_checkCmdStateConditions(char *, char *);                                                          /* 0x1655B0 */
 void counters_clear(void);                                                                 /* 0x165950 */
-int FUN_001659a0(int);                                                                     /* 0x1659A0 */
-int FUN_001659e0(int);                                                                     /* 0x1659E0 */
-short FUN_00165a20(char *);                                                                /* 0x165A20 */
+int pad_markCommandChecked(int);                                                                     /* 0x1659A0 */
+int pad_markCommandMatched(int);                                                                     /* 0x1659E0 */
+short actor_checkCommandMoves(char *);                                                                /* 0x165A20 */
 int actor_tryCommandMoves(char *, int);                                                             /* 0x165AF0 */
-void FUN_001662c0(char *);                                                                 /* 0x1662C0 */
-int FUN_001662d0(char *);                                                                  /* 0x1662D0 */
-int FUN_00166670(char *, unsigned short, unsigned char);                                   /* 0x166670 */
-int FUN_001667f0(Actor *, unsigned short, unsigned short, unsigned char);                   /* 0x1667F0 */
-int FUN_00166ba0(char *);                                                                  /* 0x166BA0 */
-int FUN_00166d60(char *, char *);                                                          /* 0x166D60 */
-int FUN_00166e20(int, unsigned short *);                                                   /* 0x166E20 */
-int FUN_00166eb0(int, unsigned char, int);                                                 /* 0x166EB0 */
-void FUN_00167220(char *, unsigned short *);                                               /* 0x167220 */
-int FUN_00167260(int, int, unsigned short);                                                /* 0x167260 */
-int FUN_001672c0(int, int);                                                                /* 0x1672C0 */
-int FUN_00167670(unsigned short, unsigned char);                                           /* 0x167670 */
-int FUN_00167800(char *, char *);                                                          /* 0x167800 */
-int FUN_00167a00(unsigned char *, unsigned char *);                                        /* 0x167A00 */
-int FUN_00167ab0(char *, char *);                                                          /* 0x167AB0 */
-int FUN_00167bb0(char *, char *);                                                          /* 0x167BB0 */
-int FUN_00167df0(void);                                                                    /* 0x167DF0 */
-void FUN_00167f60(char *);                                                                 /* 0x167F60 */
-void FUN_00168240(char *, unsigned short);                                                 /* 0x168240 */
-unsigned short FUN_00168280(unsigned short);                                               /* 0x168280 */
-int FUN_001682e0(int, unsigned short, int, int);                                           /* 0x1682E0 */
-unsigned short FUN_00168420(int);                                                          /* 0x168420 */
-int FUN_00168ce0(char *);                                                                  /* 0x168CE0 */
+void actor_takeCmdSlot1Move(char *);                                                                 /* 0x1662C0 */
+int actor_payCmdGaugeCost(char *);                                                                  /* 0x1662D0 */
+int actor_hasMoveAttrAllowFlag(char *, unsigned short, unsigned char);                                   /* 0x166670 */
+int actor_isMoveSealed(Actor *, unsigned short, unsigned short, unsigned char);                   /* 0x1667F0 */
+int actor_isInHitStop(char *);                                                                  /* 0x166BA0 */
+int actor_checkCmdMashOrCharge(char *, char *);                                                          /* 0x166D60 */
+int actor_checkCmdDirection(int, unsigned short *);                                                   /* 0x166E20 */
+int pad_checkSlotDirCode(int, unsigned char, int);                                                 /* 0x166EB0 */
+void actor_checkCmdMotion(char *, unsigned short *);                                               /* 0x167220 */
+int pad_checkSlotCommand(int, int, unsigned short);                                                /* 0x167260 */
+int pad_checkSlotMotion(int, int);                                                                /* 0x1672C0 */
+int pad_getDirectionSubMotion(unsigned short, unsigned char);                                           /* 0x167670 */
+int actor_checkCmdGaugeCost(char *, char *);                                                          /* 0x167800 */
+int actor_checkCmdFlagMasks(unsigned char *, unsigned char *);                                        /* 0x167A00 */
+int actor_checkCmdPositionConditions(char *, char *);                                                          /* 0x167AB0 */
+int actor_checkCmdPointMode(char *, char *);                                                          /* 0x167BB0 */
+int actor_checkCmdAlways(void);                                                                    /* 0x167DF0 */
+void actor_applyCmdStartEffects(char *);                                                                 /* 0x167F60 */
+void actor_retargetCmdSlots(char *, unsigned short);                                                 /* 0x168240 */
+unsigned short pad_toDirBitInput(unsigned short);                                               /* 0x168280 */
+int pad_checkSlotMash(int, unsigned short, int, int);                                           /* 0x1682E0 */
+unsigned short pad_getSlotButtonsAndDir(int);                                                          /* 0x168420 */
+int actor_getHorizontalMoveIndex(char *);                                                                  /* 0x168CE0 */
 int FUN_00168d60(Actor *, unsigned short);                                                  /* 0x168D60 */
 int FUN_00168f40(Actor *);                                                                  /* 0x168F40 */
 unsigned short FUN_001690a0(char *);                                                       /* 0x1690A0 */

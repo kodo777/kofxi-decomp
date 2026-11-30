@@ -1,9 +1,11 @@
 #include "symbols.h"
 
-extern int FUN_001654d0(void *);
+extern int actor_getChildContactFlags(void *);
 
-/* FUN_00164ea0 0x164EA0, 784 bytes */
-int FUN_00164ea0(char *p, int m)
+/* actor_getCancelCondition 0x164EA0, 784 bytes */
+/* desc: Returns the first cancel-condition bit in the mask that the actor currently satisfies (used for the input-time cancel
+ * lookup), or 0. */
+int actor_getCancelCondition(char *p, int m)
 {
     int v;
     if (m & 0x8000) {
@@ -48,10 +50,10 @@ int FUN_00164ea0(char *p, int m)
     if ((m & 0x100) && (*(int *)(p + 0x494) & 0x2000)) {
         return 0x100;
     }
-    if ((m & 0x40) && (FUN_001654d0(p) & 2)) {
+    if ((m & 0x40) && (actor_getChildContactFlags(p) & 2)) {
         return 0x40;
     }
-    if ((m & 0x20) && (FUN_001654d0(p) & 1)) {
+    if ((m & 0x20) && (actor_getChildContactFlags(p) & 1)) {
         return 0x20;
     }
     if (m & 0x10) {

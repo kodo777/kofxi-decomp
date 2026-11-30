@@ -16,8 +16,10 @@ extern unsigned short *actor_getCharParamTable(unsigned char a, unsigned char b)
 extern unsigned short *actor_getCharBattleTableEntry(int a, int b, unsigned char c);
 extern short actor_getCharHitValue(int a, int b, unsigned char c);
 
-/* FUN_00165f70 0x165F70, 720 bytes */
-unsigned short FUN_00165f70(int a, int idx, Rec165 *o)
+/* actor_loadCharCmdEntry 0x165F70, 720 bytes */
+/* desc: Unpacks one 22-byte command record from the character's parameter table 4 and returns the record count, or 0 if out of
+ * range. */
+unsigned short actor_loadCharCmdEntry(int a, int idx, Rec165 *o)
 {
     unsigned short *tbl = actor_getCharParamTable(a, 4);
     unsigned short n = *tbl;

@@ -78,7 +78,7 @@ short actor_checkContactType2(char *p)
         r = actor_applyAttackEntry(p, 1, *(unsigned char *)(p + 0x368), &sp);
         if (r != -1) {
             FUN_001800d0(p);
-            FUN_00168240(p, (unsigned short)r);
+            actor_retargetCmdSlots(p, (unsigned short)r);
         }
         *(unsigned char *)(p + 0x57e) = 0;
         *(unsigned char *)(p + 0x57d) = 0;

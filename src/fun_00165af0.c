@@ -3,13 +3,13 @@ extern void FUN_00171810(int a, int b);
 extern int FUN_00171ff0(int a, int b, int c);
 #include "scene.h"
 #include "challenge.h"
-extern int FUN_001664f0(char *a);
-extern unsigned short *FUN_00166240(unsigned short a, int b);
-extern void FUN_00165f70(unsigned short a, int b, void *c);
-extern int FUN_00166bc0(char *a, void *b);
-extern void FUN_001680b0(char *a, void *b, int c);
+extern int actor_pollCmdSlots(char *a);
+extern unsigned short *actor_getCharCmdList(unsigned short a, int b);
+extern void actor_loadCharCmdEntry(unsigned short a, int b, void *c);
+extern int actor_checkCmdAll(char *a, void *b);
+extern void actor_storeCmdSlot(char *a, void *b, int c);
 extern void actor_clearSlot3B0(char *a, int i);
-extern unsigned short FUN_00165930(char *a);
+extern unsigned short actor_getCmdMoveOverrideStub(char *a);
 
 /* actor_tryCommandMoves 0x165AF0, 1152 bytes */
 /* desc: Scans the actor's command list against its input and, when one succeeds, starts it and returns its move value, otherwise
@@ -37,23 +37,23 @@ int actor_tryCommandMoves(char *a, int b)
             q += 0x1C;
         } while (i < 2);
     }
-    r = FUN_001664f0(a);
-    if ((r & 0xC) == 8) FUN_001662c0(a);
+    r = actor_pollCmdSlots(a);
+    if ((r & 0xC) == 8) actor_takeCmdSlot1Move(a);
     if ((r & 3) == 2) {
         s3 = 0;
     } else {
         n = FUN_00171ff0(s7, 5, 0) & 0xFFFF;
         for (i = 0; i < n; i++) {
             s3 = -1;
-            p = FUN_00166240(*(unsigned short *)(a + 0xEA), b);
+            p = actor_getCharCmdList(*(unsigned short *)(a + 0xEA), b);
             for (;;) {
                 v = *p;
                 if (v == 0xFFFF) break;
                 if (v & (0x80 >> *(unsigned char *)(a + 0xF7))) { p++; continue; }
-                FUN_00165f70(*(unsigned short *)(a + 0xEA), v >> 8, sp);
+                actor_loadCharCmdEntry(*(unsigned short *)(a + 0xEA), v >> 8, sp);
                 sp[0x28] = i;
                 sp[0x2A] = b;
-                r = FUN_00166bc0(a, sp);
+                r = actor_checkCmdAll(a, sp);
                 if (g_gameMode == 7 && r && g_challenge.b00 == 0
                     && ((*(unsigned int *)(a + 0xDC) & 0xC) >> 2) == g_9e9720) {
                     Side *sd = &g_sides[g_9e9720];
@@ -61,14 +61,14 @@ int actor_tryCommandMoves(char *a, int b)
                         r = 0;
                 }
                 if (!r) { p++; continue; }
-                FUN_001680b0(a, sp, b);
-                s0 = FUN_001664f0(a);
+                actor_storeCmdSlot(a, sp, b);
+                s0 = actor_pollCmdSlots(a);
                 switch (s0 & 0xC) {
                 case 4:
                     p++;
                     continue;
                 case 8:
-                    if (*(short *)(a + 0x502) == 0) FUN_001662c0(a);
+                    if (*(short *)(a + 0x502) == 0) actor_takeCmdSlot1Move(a);
                 default:
                     switch (s0 & 3) {
                     case 1: s3 = -2; break;
@@ -84,10 +84,10 @@ int actor_tryCommandMoves(char *a, int b)
     if (s3 == 0) {
     if (*(unsigned char *)(a + 0x3C2) != (unsigned char)b) return -1;
     {
-        unsigned short f = FUN_00165930(a);
+        unsigned short f = actor_getCmdMoveOverrideStub(a);
         if (f == 0) f = *(unsigned short *)(a + 0x3BA);
-        FUN_00167f60(a);
-        FUN_001662d0(a);
+        actor_applyCmdStartEffects(a);
+        actor_payCmdGaugeCost(a);
         *(unsigned char *)(a + 0x3E8) = *(unsigned char *)(a + 0x3C4);
         if (*(unsigned int *)(a + 0x3B4) & 1) FUN_00171810(s7, 2);
         FUN_00171810(s7, 4);
@@ -100,7 +100,7 @@ int actor_tryCommandMoves(char *a, int b)
         return f;
     }
     }
-    if (FUN_00166ba0(a) == 0) {
+    if (actor_isInHitStop(a) == 0) {
         char *q2;
         int j;
         j = 0;

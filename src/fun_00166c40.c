@@ -2,8 +2,10 @@
 extern int FUN_00171ff0(int a, int b, int c);
 extern int pad_matchInputMask(int a, unsigned short b, unsigned short c, unsigned short d);
 
-/* FUN_00166c40 0x166C40, 288 bytes */
-int FUN_00166c40(int obj, unsigned short *b)
+/* actor_checkCmdButtons 0x166C40, 288 bytes */
+/* desc: Command check that matches the actor's button input, in the entry's press or release mode, against the entry's button
+ * mask. */
+int actor_checkCmdButtons(int obj, unsigned short *b)
 {
     int v;
     int h = actor_getPadSlot(*(int *)(obj + 0xDC));

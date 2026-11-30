@@ -21,7 +21,8 @@ typedef struct HitOwner {
     HitSlot slot[2];
 } HitOwner;
 
-void FUN_001680b0(HitOwner *arg0, char *arg1, char arg2) {
+/* desc: Copies a passed command entry into the actor's first or second command slot. */
+void actor_storeCmdSlot(HitOwner *arg0, char *arg1, char arg2) {
     int idx;
 
     idx = 0;

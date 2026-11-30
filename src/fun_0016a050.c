@@ -15,7 +15,7 @@ typedef struct T16a050 {
 } T16a050;
 
 
-extern void FUN_00165f70(int a, int b, T16a050 *c);
+extern void actor_loadCharCmdEntry(int a, int b, T16a050 *c);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
 /* FUN_0016a050 0x16A050, 464 bytes */
@@ -29,7 +29,7 @@ void FUN_0016a050(int a0, int a1, int a2)
     unsigned short *q;
     unsigned short *p;
     int c;
-    FUN_00165f70(a1, a2, &t);
+    actor_loadCharCmdEntry(a1, a2, &t);
     if (t.b24 != 0) {
         FUN_0016a310(a0, t.h04, t.h08, 1);
         FUN_0016a310(a0, t.h04, 0, 1);

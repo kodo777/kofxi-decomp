@@ -16,8 +16,8 @@ unsigned short FUN_001690a0(char *p)
     if (*(unsigned int *)(p + 0x498) & 0x20) {
         return 0xffff;
     }
-    f = FUN_00168420(actor_getPadSlot(*(int *)(p + 0xdc)));
-    idx = FUN_00168ce0(p);
+    f = pad_getSlotButtonsAndDir(actor_getPadSlot(*(int *)(p + 0xdc)));
+    idx = actor_getHorizontalMoveIndex(p);
     FUN_0016a000(p);
     if (*(unsigned int *)(p + 0x48c) & 0x380000) {
         *(unsigned int *)(p + 0x498) |= 2;

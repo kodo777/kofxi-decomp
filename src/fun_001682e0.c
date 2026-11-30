@@ -3,8 +3,9 @@
 
 extern int pad_getSlotHistoryInput(int a, int b, int c);
 
-/* FUN_001682e0 0x1682E0, 320 bytes */
-int FUN_001682e0(int a, unsigned short mask, int div, int all)
+/* pad_checkSlotMash 0x1682E0, 320 bytes */
+/* desc: Returns whether the buttons were pressed repeatedly in the slot's input history fast enough for the given rate. */
+int pad_checkSlotMash(int a, unsigned short mask, int div, int all)
 {
     int count = 0;
     int i;
@@ -12,7 +13,7 @@ int FUN_001682e0(int a, unsigned short mask, int div, int all)
     int limit = 60 / div;
 
     for (i = 0; i < 64; i++) {
-        unsigned short bits = FUN_00168280((unsigned short)pad_getSlotHistoryInput(a, 2, i));
+        unsigned short bits = pad_toDirBitInput((unsigned short)pad_getSlotHistoryInput(a, 2, i));
         int hit;
         sum += (unsigned short)pad_getSlotHistoryInput(a, 6, i);
         hit = 0;

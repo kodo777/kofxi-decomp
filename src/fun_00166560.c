@@ -2,14 +2,15 @@
 extern int FUN_00164c60();
 extern int side_getH12();
 
-/* FUN_00166560 0x166560, 272 bytes */
-int FUN_00166560(char *arg0, int arg1)
+/* actor_isCmdSlotWaiting 0x166560, 272 bytes */
+/* desc: Returns nonzero while a stored command slot cannot start yet because of seals, hit state, cancel rules or side flags. */
+int actor_isCmdSlotWaiting(char *arg0, int arg1)
 {
     unsigned short *p = (unsigned short *)((char *)(arg1 * 28) + (int)arg0 + 0x3ba);
     int r = 0;
     int v;
-    r |= FUN_001667f0((Actor *)(arg0), p[0], p[2], *(unsigned char *)((char *)p + 8));
-    r |= FUN_00166ba0(arg0);
+    r |= actor_isMoveSealed((Actor *)(arg0), p[0], p[2], *(unsigned char *)((char *)p + 8));
+    r |= actor_isInHitStop(arg0);
     if (FUN_00164c60(arg0, p[0], 1) == 0) {
         r |= 1;
     }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00168240 0x168240, 64 bytes */
-void FUN_00168240(char *obj, unsigned short val)
+/* actor_retargetCmdSlots 0x168240, 64 bytes */
+/* desc: Replaces the current animation id with a new one in both command slots that reference it. */
+void actor_retargetCmdSlots(char *obj, unsigned short val)
 {
     int i = 0;
     char *p = obj;

@@ -1,6 +1,6 @@
 /* NON-MATCHING best attempt: best 61.1%: length now matches (2044 = 2044): the e->mask check needs 'unsigned short m = e->a4 | e->mask; if (~m & q)' (gives target's or/andi/not/and; the inline ~(a|b)&q was nor, 2 words short). The optsweep pragma no_branch_likely is WRONG for this row: target uses beqzl/bnezl, the pragma drops to 58.2% and breaks the 0x2000..0x200 tail blocks. Left: regalloc only. Target spills the call(2)&0x3F00 value (sq 0xb0) and keeps mA/mB in stack slots 0xe0/0xf0, s0=mask s1=ow s2=s2 s3=e s7=ii; ours keeps the call(2) value in s7 (a block-local t2 temp gave identical code), s0=e s3=ow s6=ii, frame 0x100 vs 0x110. Next: permuter (register-only now), or local declaration order */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00167260 FUN_00167260_shared_h
+#define pad_checkSlotCommand FUN_00167260_shared_h
 #define FUN_00168d60 FUN_00168d60_shared_h
 #define actor_getPadSlot FUN_00171ab0_shared_h
 #define FUN_0018a7a0 FUN_0018a7a0_shared_h
@@ -8,7 +8,7 @@
 #define FUN_0018acd0 FUN_0018acd0_shared_h
 #define side_getGaugeValue FUN_0018cc20_shared_h
 #include "symbols.h"
-#undef FUN_00167260
+#undef pad_checkSlotCommand
 #undef FUN_00168d60
 #undef actor_getPadSlot
 #undef FUN_0018a7a0
@@ -34,7 +34,7 @@ typedef struct XEnt {
 
 extern int actor_getPadSlot(int a);
 extern unsigned short FUN_00171ff0(int a, int b, int c);
-extern int FUN_00167260(int a, int b, int c);
+extern int pad_checkSlotCommand(int a, int b, int c);
 extern int FUN_00168470(char *p, int a);
 extern int FUN_00168d60(char *p, int a);
 extern void FUN_00171810(int a, int b);
@@ -89,7 +89,7 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
         for (j = 0; j < n; j++) {
             mask = (e->flags & 0x10000) ? mB : mA;
             if (e->id) {
-                if (!FUN_00167260(ow, e->id, 0)) { e++; continue; }
+                if (!pad_checkSlotCommand(ow, e->id, 0)) { e++; continue; }
             } else if (!g_settings.opt0 && ii >= 3) {
                 e++; continue;
             }

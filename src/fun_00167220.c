@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00167220 0x167220, 64 bytes */
-void FUN_00167220(char *a, unsigned short *b)
+/* actor_checkCmdMotion 0x167220, 64 bytes */
+/* desc: Command check that passes the entry's input code and flags to the pad command test. */
+void actor_checkCmdMotion(char *a, unsigned short *b)
 {
-    FUN_00167260(actor_getPadSlot(*(int *)(a + 0xdc)), b[2], b[7]);
+    pad_checkSlotCommand(actor_getPadSlot(*(int *)(a + 0xdc)), b[2], b[7]);
 }

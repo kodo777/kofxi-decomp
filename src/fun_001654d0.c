@@ -4,8 +4,9 @@
 #define SIDE(a) (((a)[0xdc / 4] & 0xc) >> 2)
 #define SLOT(a) (((a)[0xdc / 4] & 0x30) >> 4)
 
-/* FUN_001654d0 0x1654d0, 224 bytes */
-int FUN_001654d0(unsigned int *arg)
+/* actor_getChildContactFlags 0x1654d0, 224 bytes */
+/* desc: Scans the side's object list for entries with the same side and slot and returns bits describing their contact flags. */
+int actor_getChildContactFlags(unsigned int *arg)
 {
     int r = 0;
     int i = 0;

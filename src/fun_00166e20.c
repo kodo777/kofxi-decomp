@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern int FUN_00167020(int a, int b, int c);
 
-/* FUN_00166e20 0x166E20, 144 bytes */
-int FUN_00166e20(int a, unsigned short *b)
+/* actor_checkCmdDirection 0x166E20, 144 bytes */
+/* desc: Command check for the entry's required direction, either held now or found in the input history. */
+int actor_checkCmdDirection(int a, unsigned short *b)
 {
     int r;
     int f = 0;
@@ -11,7 +12,7 @@ int FUN_00166e20(int a, unsigned short *b)
         if (b[7] & 0x100) {
             f = 1;
         }
-        if (FUN_00166eb0(r, *(unsigned char *)((char *)b + 10), f) != 0) {
+        if (pad_checkSlotDirCode(r, *(unsigned char *)((char *)b + 10), f) != 0) {
             return 1;
         }
         return 0;

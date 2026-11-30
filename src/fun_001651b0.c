@@ -1,9 +1,11 @@
 #include "symbols.h"
 
-extern int FUN_001654d0(void *);
+extern int actor_getChildContactFlags(void *);
 
-/* FUN_001651b0 0x1651B0, 800 bytes */
-int FUN_001651b0(Actor *p, int m)
+/* actor_getSlotCancelCondition 0x1651B0, 800 bytes */
+/* desc: Variant of the cancel-condition test used when re-checking a stored command slot; returns the first satisfied bit of the
+ * mask, or 0. */
+int actor_getSlotCancelCondition(Actor *p, int m)
 {
     int v;
     if (m & 0x8000) {
@@ -42,10 +44,10 @@ int FUN_001651b0(Actor *p, int m)
     if ((m & 0x100) && (p->flags494 & 0x2000)) {
         return 0x100;
     }
-    if ((m & 0x40) && (FUN_001654d0(((char *)p)) & 2)) {
+    if ((m & 0x40) && (actor_getChildContactFlags(((char *)p)) & 2)) {
         return 0x40;
     }
-    if ((m & 0x20) && (FUN_001654d0(((char *)p)) & 1)) {
+    if ((m & 0x20) && (actor_getChildContactFlags(((char *)p)) & 1)) {
         return 0x20;
     }
     if (m & 0x10) {

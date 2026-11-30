@@ -2,8 +2,9 @@
 
 extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
-/* FUN_00167800 0x167800, 512 bytes */
-int FUN_00167800(char *a, char *b)
+/* actor_checkCmdGaugeCost 0x167800, 512 bytes */
+/* desc: Command check that both side gauges cover the entry's two costs. */
+int actor_checkCmdGaugeCost(char *a, char *b)
 {
     int cnt;
     long ext;

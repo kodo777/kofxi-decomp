@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned char FUN_00168d30(int a);
+extern unsigned char pad_getHorizontalDirIndex(int a);
 extern unsigned short FUN_001684e0(char *a, int b, int c, int d);
 extern void actor_loadJumpVelocity(unsigned short a, int b, unsigned char c, char *d);
 
@@ -27,9 +27,9 @@ int FUN_00168f40(Actor *a)
         s2 = 4;
     }
     if (a->i01c != 0) {
-        s1 = (unsigned char)FUN_00168ce0(((char *)a));
+        s1 = (unsigned char)actor_getHorizontalMoveIndex(((char *)a));
     } else {
-        s1 = (unsigned char)FUN_00168d30(FUN_00168420(actor_getPadSlot(a->id)));
+        s1 = (unsigned char)pad_getHorizontalDirIndex(pad_getSlotButtonsAndDir(actor_getPadSlot(a->id)));
     }
     s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
     if (a->i01c == 0 && a->i024 == 0 && (unsigned short)s0 != 0xFFFF) {

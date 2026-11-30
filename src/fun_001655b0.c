@@ -2,8 +2,9 @@
 
 extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
-/* FUN_001655b0 0x1655B0, 896 bytes */
-int FUN_001655b0(char *a, char *b)
+/* actor_checkCmdStateConditions 0x1655B0, 896 bytes */
+/* desc: Command check that tests the entry's condition bits against the actor's contact state, move attribute and play settings. */
+int actor_checkCmdStateConditions(char *a, char *b)
 {
     unsigned char r;
     unsigned short f;
@@ -36,9 +37,9 @@ int FUN_001655b0(char *a, char *b)
     }
     if (f & 0x80) {
         if (*(unsigned char *)(b + 0x2a) & 2) {
-            if (FUN_00166670(a, *(unsigned short *)b, 1) == 0) return 0;
+            if (actor_hasMoveAttrAllowFlag(a, *(unsigned short *)b, 1) == 0) return 0;
         } else {
-            if (FUN_00166670(a, *(unsigned short *)b, 0) == 0) return 0;
+            if (actor_hasMoveAttrAllowFlag(a, *(unsigned short *)b, 0) == 0) return 0;
         }
     }
     f = *(unsigned short *)(b + 0x1c);

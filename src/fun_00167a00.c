@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00167a00 0x167A00, 176 bytes */
-int FUN_00167a00(unsigned char *a, unsigned char *b)
+/* actor_checkCmdFlagMasks 0x167A00, 176 bytes */
+/* desc: Command check of the entry's forbidden and required bit masks against the actor's byte at 0x3e9. */
+int actor_checkCmdFlagMasks(unsigned char *a, unsigned char *b)
 {
   unsigned char new_var;
   register unsigned char x;

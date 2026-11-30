@@ -2,8 +2,9 @@
 
 extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
-/* FUN_001662d0 0x1662D0, 544 bytes */
-int FUN_001662d0(char *a)
+/* actor_payCmdGaugeCost 0x1662D0, 544 bytes */
+/* desc: Subtracts the stored command's two gauge costs from the actor's gauges. */
+int actor_payCmdGaugeCost(char *a)
 {
     short s1 = 0;
     short s0;

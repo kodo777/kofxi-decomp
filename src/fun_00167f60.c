@@ -4,8 +4,9 @@
 extern void actor_setColorEffect(void *a, int b, int c);
 extern int FUN_00167e00(unsigned short a, unsigned char b, unsigned short c, unsigned short d, unsigned int e);
 
-/* FUN_00167f60 0x167F60, 336 bytes */
-void FUN_00167f60(char *a)
+/* actor_applyCmdStartEffects 0x167F60, 336 bytes */
+/* desc: Applies colour effects and side or actor flags when a stored command starts. */
+void actor_applyCmdStartEffects(char *a)
 {
     unsigned int s0 = (*(unsigned int *)(a + 0xdc) & 0xc) >> 2;
     unsigned short s1 = *(unsigned short *)(a + 0x3ba);

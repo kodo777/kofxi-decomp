@@ -3,7 +3,7 @@ extern void FUN_00171810(int a, int b);
 extern int FUN_00171ff0(int a, int b, int c);
 extern void actor_resetMoveState(char *p);
 extern void actor_startPartnerAnim(char *p);
-extern int FUN_00166c40(char *o, short *b);
+extern int actor_checkCmdButtons(char *o, short *b);
 
 /* FUN_00169cd0 0x169CD0, 464 bytes */
 int FUN_00169cd0(o)
@@ -37,7 +37,7 @@ char *o;
                     buf[7] = 2;
                     buf[6] = 0;
                     if (*(unsigned short *)(p + 0x3ba) == *(unsigned short *)(t + 0xec)) {
-                        if (FUN_00166c40(o, buf)) {
+                        if (actor_checkCmdButtons(o, buf)) {
                             FUN_00171810(h, 4);
                             *(short *)(o + 0x50c) = 0x120;
                             *(short *)(t + 0x50c) = 0x122;
