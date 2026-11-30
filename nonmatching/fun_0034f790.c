@@ -12,9 +12,9 @@ extern char D_9e9570[];
 extern char s_9e9550[];
 extern void clearBuf_1de4380(void);
 extern void FUN_0020d6c0(void *, void *);
-extern unsigned char FUN_0034a4e0(void *);
-extern int FUN_0034a460(int, void *);
-extern unsigned char FUN_0034a590(void *);
+extern unsigned char net_getNameListFlags(void *);
+extern int net_isNameInList(int, void *);
+extern unsigned char net_getNameListFlagsFiltered(void *);
 extern void FUN_002099d0(void *);
 extern void *FUN_00127120(void *, void *, int);
 extern void net_sendCreateRoomRequest(void);
@@ -45,15 +45,15 @@ void FUN_0034f790(void)
             *(char *)(g_3d4088 + off + 0x43) = t >> 16;
             *(char *)(g_3d4088 + off + 0x44) = t;
             *(int *)(g_3d4088 + off + 0x48) = *(int *)(p + 8);
-            *(char *)(g_3d4088 + off + 0x42) = FUN_0034a4e0(g_3d4088 + off);
+            *(char *)(g_3d4088 + off + 0x42) = net_getNameListFlags(g_3d4088 + off);
             c = t >> 8;
             if (c != 0)
                 *(char *)(g_3d4088 + off + 0x41) = c;
             if (g_1dfbea9 == 1 || g_1dfbea8 == *(unsigned char *)(g_3d4088 + off + 0x44)
                 || (g_1dfbea9 == 2 && *(unsigned char *)(g_3d4088 + off + 0x41) == 1)) {
-                if (*(unsigned char *)(g_3d4088 + off + 0x40) == 1 && FUN_0034a460(g_1dfbe70, g_3d4088 + off) == 0) {
+                if (*(unsigned char *)(g_3d4088 + off + 0x40) == 1 && net_isNameInList(g_1dfbe70, g_3d4088 + off) == 0) {
                     if (g_1dfbea9 != 0) {
-                        unsigned int r = FUN_0034a590(g_3d4088 + off);
+                        unsigned int r = net_getNameListFlagsFiltered(g_3d4088 + off);
                         if (!(r & 1)) {
                             sel = i;
                             if (g_1dfbeab == 0)

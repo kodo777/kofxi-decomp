@@ -1639,7 +1639,7 @@ void net_resetLinkCheck(void);                                                  
 void FUN_003431f0(void);                                                                   /* 0x3431F0 */
 void sys_releaseSceneSystems(void);                                                                   /* 0x343330 */
 void FUN_00343420(void);                                                                   /* 0x343420 */
-void FUN_00343720(void);                                                                   /* 0x343720 */
+void net_gotoPendingScene(void);                                                                   /* 0x343720 */
 void FUN_00343740(int);                                                                    /* 0x343740 */
 void FUN_00343880(void);                                                                   /* 0x343880 */
 void FUN_00344030(void);                                                                   /* 0x344030 */
@@ -1752,9 +1752,9 @@ void net_clearRecentListEntry(void);                                            
 void FUN_0034a160(void);                                                                   /* 0x34A160 */
 void net_listDeleteConfirmLoop(void);                                                                   /* 0x34A1C0 */
 void FUN_0034a2a0(void);                                                                   /* 0x34A2A0 */
-int FUN_0034a460(int, void *);                                                             /* 0x34A460 */
-unsigned char FUN_0034a4e0(void *);                                                        /* 0x34A4E0 */
-unsigned char FUN_0034a590(void *);                                                        /* 0x34A590 */
+int net_isNameInList(int, void *);                                                             /* 0x34A460 */
+unsigned char net_getNameListFlags(void *);                                                        /* 0x34A4E0 */
+unsigned char net_getNameListFlagsFiltered(void *);                                                        /* 0x34A590 */
 int FUN_0034a710(int, void *);                                                             /* 0x34A710 */
 int FUN_0034a7d0(long);                                                                    /* 0x34A7D0 */
 void FUN_0034a940(void);                                                                   /* 0x34A940 */

@@ -5,7 +5,7 @@ extern int FUN_001a3420();
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
-extern void FUN_00343700(int, SceneFn);
+extern void net_setPendingScene(int, SceneFn);
 extern void FUN_003487c0(void);
 extern void FUN_00349200(void);
 
@@ -71,13 +71,13 @@ void net_optionMenuLoop(void)
         case 5:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
-            FUN_00343700((int)save_startWriteFlow, (SceneFn)FUN_00348d80);
+            net_setPendingScene((int)save_startWriteFlow, (SceneFn)FUN_00348d80);
             FUN_00343580((void *)net_runStoredScene);
             break;
         case 6:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
-            FUN_00343700((int)save_startReadFlow, (SceneFn)FUN_00348d80);
+            net_setPendingScene((int)save_startReadFlow, (SceneFn)FUN_00348d80);
             FUN_00343580((void *)net_runStoredScene);
             break;
         }

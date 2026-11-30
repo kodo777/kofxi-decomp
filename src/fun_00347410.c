@@ -6,8 +6,10 @@ extern char *g_3d4060;
 extern char g_1dedddc0[];
 extern void FUN_003433f0(void);
 
-/* FUN_00347410 0x347410, 224 bytes */
-void FUN_00347410(void)
+/* net_serverSelectInitFresh 0x347410, 224 bytes */
+/* desc: Clears the selection index, copies 5 server name entries from the received buffer, sets up server-select tasks and enters
+ * net_serverSelectLoop. */
+void net_serverSelectInitFresh(void)
 {
     int i;
     char *p;

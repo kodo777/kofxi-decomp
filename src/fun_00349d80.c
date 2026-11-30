@@ -8,7 +8,7 @@ extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*)(void));
-extern void FUN_00343700(void (*)(void), void (*)(void));
+extern void net_setPendingScene(void (*)(void), void (*)(void));
 extern void FUN_00349d20(void);
 extern void FUN_00347a30(void);
 extern void D_343FF0(void);
@@ -43,7 +43,7 @@ void net_listNameConfirmLoop(void)
                 FUN_002099d0(net_listDuplicateConfirmLoop);
             }
         } else {
-            FUN_00343700(FUN_00349d20, FUN_0034a090);
+            net_setPendingScene(FUN_00349d20, FUN_0034a090);
             g_1dfbe80 = g_1dfbe96;
             FUN_002099d0(FUN_00347a30);
         }

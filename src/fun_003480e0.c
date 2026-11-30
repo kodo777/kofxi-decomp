@@ -4,7 +4,7 @@ extern unsigned short FUN_001a3420(int, int, int);
 extern unsigned char menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
-extern void FUN_00343700(void *, void *);
+extern void net_setPendingScene(void *, void *);
 extern void FUN_00347a30(void);
 extern char D_3d4aa0[];
 extern char *g_3d4060;
@@ -27,7 +27,7 @@ void net_serverSelectLoop(void) {
         if (g_1de4378 < 5) {
             if (g_3d4060[g_1de4378 * 0x60] != 0x48) {
                 g_1dfbe84 = 0;
-                FUN_00343700(FUN_00348340, FUN_003474f0);
+                net_setPendingScene(FUN_00348340, FUN_003474f0);
                 g_1dfbe80 = g_1de4378;
                 FUN_00343580(FUN_00347a30);
             } else {

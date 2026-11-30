@@ -3,8 +3,9 @@
 extern int net_compareWideStrings(void *, void *);
 extern char g_1dfbdd0[];
 
-/* FUN_0034a460 0x34A460 */
-int FUN_0034a460(int n, void *p)
+/* net_isNameInList 0x34A460 */
+/* desc: Returns 1 if the given wide string matches any of n 0x20-byte entries in the name list, else 0. */
+int net_isNameInList(int n, void *p)
 {
     int i = 0;
     if (n > 0) {

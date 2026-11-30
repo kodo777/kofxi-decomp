@@ -7,7 +7,7 @@
 #define FUN_00343740 FUN_00343740_shared_h
 #define FUN_00343880 FUN_00343880_shared_h
 #define net_abortSession FUN_00346c60_shared_h
-#define FUN_0034a590 FUN_0034a590_shared_h
+#define net_getNameListFlagsFiltered FUN_0034a590_shared_h
 #define FUN_0034dfa0 FUN_0034dfa0_shared_h
 #define net_searchNotFoundInit FUN_0034f5e0_shared_h
 #define FUN_003507b0 FUN_003507b0_shared_h
@@ -21,7 +21,7 @@
 #undef FUN_00343740
 #undef FUN_00343880
 #undef net_abortSession
-#undef FUN_0034a590
+#undef net_getNameListFlagsFiltered
 #undef FUN_0034dfa0
 #undef net_searchNotFoundInit
 #undef FUN_003507b0
@@ -44,7 +44,7 @@ extern void sys_releaseSceneSystems(void);
 extern void FUN_00343740(int a);
 extern void FUN_003437a0(void);
 extern void FUN_00343880(void);
-extern unsigned char FUN_0034a590(void *p);
+extern unsigned char net_getNameListFlagsFiltered(void *p);
 extern int  FUN_002ece10(int *a, int *b);
 extern void FUN_0020d6c0(void *a, void *b);
 extern void FUN_00193980(void);
@@ -141,7 +141,7 @@ void FUN_00343980(void)
                                 FUN_00129f70(D_9e9570, s->name);
                                 setLv(s->unk4c);
                                 FUN_0020d6c0(s_9e9530, D_9e9570);
-                                v = FUN_0034a590(s_9e9530);
+                                v = net_getNameListFlagsFiltered(s_9e9530);
                                 a2 = g_1dedd90;
                                 if (a2 && g_1dfbea9) {
                                     if (v & 1) {

@@ -26,7 +26,7 @@ void FUN_0034f3d0(void)
             *(char *)(g_3d4088 + off + 0x43) = t >> 16;
             *(char *)(g_3d4088 + off + 0x44) = t;
             *(int *)(g_3d4088 + off + 0x48) = *(int *)(p + 8);
-            *(char *)(g_3d4088 + off + 0x42) = FUN_0034a4e0(g_3d4088 + off);
+            *(char *)(g_3d4088 + off + 0x42) = net_getNameListFlags(g_3d4088 + off);
             if (g_3d40b0 == *(int *)(g_3d4088 + off + 0x48)) {
                 FUN_002099d0(net_searchFoundInit);
                 return;

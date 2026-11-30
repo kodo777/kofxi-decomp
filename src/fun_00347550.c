@@ -7,8 +7,9 @@ extern int g_1dfbe80;
 extern char *g_3d4060;
 extern char g_1dedddc0[];
 
-/* FUN_00347550 0x347550, 240 bytes */
-void FUN_00347550(void)
+/* net_serverSelectInitKeepSel 0x347550, 240 bytes */
+/* desc: Same as the server-select init but keeps the previous selection from g_1dfbe80 instead of resetting it. */
+void net_serverSelectInitKeepSel(void)
 {
     int i;
     char *p;

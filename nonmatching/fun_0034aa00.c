@@ -5,7 +5,7 @@ extern unsigned int g_1dfbe80;
 extern void FUN_0034a990(void);
 extern void net_recentListSelectLoop(void);
 extern int FUN_0034a7d0(long);
-extern unsigned char FUN_0034a4e0(void *a);
+extern unsigned char net_getNameListFlags(void *a);
 extern void FUN_0020d6c0(void *dst, void *src);
 extern void FUN_002099d0(void (*fn)(void));
 
@@ -34,7 +34,7 @@ void FUN_0034aa00(void)
             if (FUN_0034a7d0(g_1dfbe80) != 0) {
                 if (*(unsigned short *)(E() + 2) != 0xffff) {
                     *E() = 1;
-                    *(E() + 1) = FUN_0034a4e0(E() + 2);
+                    *(E() + 1) = net_getNameListFlags(E() + 2);
                     g_1dfbe80++;
                 }
             }

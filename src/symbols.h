@@ -641,9 +641,9 @@ extern int g_1dedd80;                   /* 0x1DEDD80 */
 void FUN_00348830(void);   /* 0x348830 */
 void FUN_0020fe58(int a, int b, void *c, int d);   /* 0x20FE58 */
 void net_setAwaitReplyNext(void *cb);   /* 0x347260 */
-void FUN_00347410(void);   /* 0x347410 */
+void net_serverSelectInitFresh(void);   /* 0x347410 */
 void net_roomEnterAwaitReply(void);   /* 0x350940 */
-void FUN_00347550(void);   /* 0x347550 */
+void net_serverSelectInitKeepSel(void);   /* 0x347550 */
 extern int g_9bda28;                    /* 0x9BDA28 */
 int sys_getTimeDiff(int a, int b);   /* 0x19F5F0 */
 int sys_getTimeMicros(void);   /* 0x19F600 */

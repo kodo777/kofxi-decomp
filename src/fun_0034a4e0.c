@@ -2,7 +2,8 @@
 
 extern int net_compareWideStrings(void *, void *);
 
-unsigned char FUN_0034a4e0(void *a)
+/* desc: Compares a wide-string name against two 20-entry lists and returns a bitmask (1 = in first list, 2 = in second). */
+unsigned char net_getNameListFlags(void *a)
 {
     unsigned char r;
     int i;

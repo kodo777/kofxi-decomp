@@ -37,7 +37,7 @@ void FUN_0034ecb0(void)
             (g_3d4088 + off)[0x41] = v >> 8;
             (g_3d4088 + off)[0x44] = v;
             *(int *)(g_3d4088 + off + 0x48) = *(int *)(p + 8);
-            (g_3d4088 + off)[0x42] = FUN_0034a4e0(g_3d4088 + off);
+            (g_3d4088 + off)[0x42] = net_getNameListFlags(g_3d4088 + off);
             if (g_1dedd90 == 0) {
                 (g_3d4088 + off)[0x41] = 0;
             }

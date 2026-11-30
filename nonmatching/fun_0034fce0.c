@@ -43,9 +43,9 @@ extern char g_1dfbdd0[];
 extern char D_9e9570[];
 extern char s_9e9550[];
 extern void FUN_0020d6c0(void *a, void *b);
-extern unsigned char FUN_0034a4e0(void *a);
-extern int FUN_0034a460(int n, void *p);
-extern unsigned char FUN_0034a590(void *a);
+extern unsigned char net_getNameListFlags(void *a);
+extern int net_isNameInList(int n, void *p);
+extern unsigned char net_getNameListFlagsFiltered(void *a);
 extern void net_sendCreateRoomRequest(void);
 extern void FUN_0034fc60(void);
 extern void FUN_00350150(void);
@@ -78,16 +78,16 @@ void FUN_0034fce0(void)
             g_3d4088[i].f43 = w >> 16;
             g_3d4088[i].f44 = w;
             g_3d4088[i].f48 = p->f8;
-            g_3d4088[i].f42 = FUN_0034a4e0(&g_3d4088[i]);
+            g_3d4088[i].f42 = net_getNameListFlags(&g_3d4088[i]);
             t = w >> 8;
             if (t != 0) {
                 g_3d4088[i].f41 = t;
             }
             if (g_1dfbea9 == 1 || g_1dfbea8 == g_3d4088[i].f44
                 || (g_1dfbea9 == 2 && g_3d4088[i].f41 == 1)) {
-                if (g_3d4088[i].f40 == 1 && FUN_0034a460(g_1dfbe70, &g_3d4088[i]) == 0) {
+                if (g_3d4088[i].f40 == 1 && net_isNameInList(g_1dfbe70, &g_3d4088[i]) == 0) {
                     if (g_1dfbea9 != 0) {
-                        if (!(FUN_0034a590(&g_3d4088[i]) & 1)) {
+                        if (!(net_getNameListFlagsFiltered(&g_3d4088[i]) & 1)) {
                             sel = i;
                         }
                     } else {

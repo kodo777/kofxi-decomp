@@ -2,8 +2,9 @@
 
 extern int net_compareWideStrings(void *, void *);
 
-/* FUN_0034a590 0x34A590, 384 bytes */
-unsigned char FUN_0034a590(void *a)
+/* net_getNameListFlagsFiltered 0x34A590, 384 bytes */
+/* desc: Like net_getNameListFlags but gated by mode globals and per-entry flag bytes before setting each bit. */
+unsigned char net_getNameListFlagsFiltered(void *a)
 {
     unsigned char r = 0;
     int i;

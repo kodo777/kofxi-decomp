@@ -980,7 +980,7 @@
 0x3123d0	net_authStart	likely
 0x1dfbe9c	g_1dfbe9c	-
 0x1dfbea0	g_1dfbea0	-
-0x343720	FUN_00343720	-
+0x343720	net_gotoPendingScene	likely
 0x4050a0	s_4050a0	-
 0x1a81e8	FUN_001a81e8	-
 0x345b20	net_netcnfSyncWaitLoop	likely
@@ -1001,8 +1001,8 @@
 0x20fe58	FUN_0020fe58	-
 0x347260	net_setAwaitReplyNext	likely
 0x348830	FUN_00348830	-
-0x347410	FUN_00347410	-
-0x347550	FUN_00347550	-
+0x347410	net_serverSelectInitFresh	guess
+0x347550	net_serverSelectInitKeepSel	guess
 0x34B350	FUN_0034b350	-
 0x34B420	net_lobbyMenuLoop	likely
 0x4052f0	s_4052f0	-
@@ -1956,7 +1956,7 @@
 0x20dda0	FUN_0020dda0	-
 0x1de4368	g_1de4368	-
 0x3d4088	g_3d4088	-
-0x34a4e0	FUN_0034a4e0	-
+0x34a4e0	net_getNameListFlags	likely
 0x35e960	g_35e960	-
 0x35e990	g_35e990	-
 0x9bea00	g_9bea00	-
@@ -2633,7 +2633,7 @@
 0x343740	FUN_00343740	-
 0x3437a0	FUN_003437a0	-
 0x343880	FUN_00343880	-
-0x34a590	FUN_0034a590	-
+0x34a590	net_getNameListFlagsFiltered	guess
 0x2ece10	FUN_002ece10	-
 0x20d6c0	FUN_0020d6c0	-
 0x34f5e0	net_searchNotFoundInit	guess
@@ -4819,3 +4819,5 @@
 0x350c30	net_roomRecvSeedPoll	guess
 0x30a780	stage_clearOpaqueDrawTable	likely
 0x30d500	stage_drawFrame	likely
+0x343700	net_setPendingScene	likely
+0x34a460	net_isNameInList	likely
