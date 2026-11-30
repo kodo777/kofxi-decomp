@@ -5,8 +5,10 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 
-/* FUN_0016d430 0x16D430, 288 bytes */
-void FUN_0016d430(int *arg)
+/* actor_enterState08Slot38 0x16D430, 288 bytes */
+/* desc: State entry handler (g_3631c0 slot 38) that sets state bit 0x8, sets flags494 0x600 and flags270 0x4000 and clears the
+ * member's m18/m19. */
+void actor_enterState08Slot38(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;

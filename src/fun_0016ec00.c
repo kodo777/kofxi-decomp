@@ -8,8 +8,9 @@ extern void FUN_001897d0(void *);
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 
-/* FUN_0016ec00 0x16EC00, 304 bytes */
-void FUN_0016ec00(int *arg)
+/* actor_enterState2000Slot60 0x16EC00, 304 bytes */
+/* desc: State entry handler (g_3631c0 slot 60) that sets state bit 0x2000, starts the side's h36 timer and sets side flag 0x100. */
+void actor_enterState2000Slot60(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;

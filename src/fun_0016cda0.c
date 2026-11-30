@@ -7,8 +7,9 @@ extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 
-/* FUN_0016cda0 0x16CDA0, 272 bytes */
-void FUN_0016cda0(int *arg)
+/* actor_enterStateNoBitSlot32 0x16CDA0, 272 bytes */
+/* desc: State entry handler (g_3631c0 slot 32) that sets no state bit, sets flags494 0x200 and clears the member's m18/m19. */
+void actor_enterStateNoBitSlot32(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;

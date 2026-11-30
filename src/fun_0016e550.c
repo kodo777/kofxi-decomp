@@ -11,8 +11,10 @@ extern void FUN_0017ec50(void *, int);
 typedef struct { char a[0x248]; } Row;
 typedef struct { char pad[0x507]; unsigned char b; } V507;
 
-/* FUN_0016e550 0x16E550, 448 bytes */
-void FUN_0016e550(int *arg)
+/* actor_enterState4000Slot55 0x16E550, 448 bytes */
+/* desc: State entry handler (g_3631c0 slots 55 and 59) that sets state bit 0x4000, sets the side and member timers and selects a
+ * flags498 bit from b507. */
+void actor_enterState4000Slot55(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;

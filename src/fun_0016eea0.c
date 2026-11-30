@@ -10,8 +10,9 @@ extern void array_setS16(short *, int, short);
 /* b507 is read as a member but stored through a char pointer: a member store lets CW CSE &o->b507 into a1 (90.5%). */
 typedef struct { char pad[0x507]; unsigned char b507; } X;
 
-/* FUN_0016eea0 0x16EEA0, 256 bytes */
-void FUN_0016eea0(int *arg)
+/* actor_enterState4000Slot62 0x16EEA0, 256 bytes */
+/* desc: State entry handler (g_3631c0 slot 62) that sets state bit 0x4000 and selects flags498 bit 0x80000 or 0x100000 from b507. */
+void actor_enterState4000Slot62(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;

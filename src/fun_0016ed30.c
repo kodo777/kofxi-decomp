@@ -7,8 +7,10 @@ extern void FUN_0017ec50(void *, int);
 extern void actor_beginStateEntry(void *);
 typedef struct { char a[0x248]; } Row;
 
-/* FUN_0016ed30 0x16ED30, 368 bytes */
-void FUN_0016ed30(int *arg)
+/* actor_enterState2000Slot61 0x16ED30, 368 bytes */
+/* desc: State entry handler (g_3631c0 slot 61) that sets state bit 0x2000, sets the side's h2e timer and clears the member's
+ * flags. */
+void actor_enterState2000Slot61(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;

@@ -1797,12 +1797,12 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1785 | 0x16bab0 | actor_enterState04 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016bab0.c |
 | 1786 | 0x16bbe0 | actor_enterState10 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016bbe0.c |
 | 1787 | 0x16c8f0 | actor_enterState20080000 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016c8f0.c |
-| 1788 | 0x16ca20 | FUN_0016ca20 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016ca20.c |
-| 1789 | 0x16cab0 | FUN_0016cab0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cab0.c |
-| 1790 | 0x16cb40 | FUN_0016cb40 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cb40.c |
-| 1791 | 0x16cc80 | FUN_0016cc80 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cc80.c |
-| 1792 | 0x16cd10 | FUN_0016cd10 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cd10.c |
-| 1793 | 0x16e4c0 | FUN_0016e4c0 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e4c0.c |
+| 1788 | 0x16ca20 | actor_enterState20200000 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016ca20.c |
+| 1789 | 0x16cab0 | actor_enterState40400000 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cab0.c |
+| 1790 | 0x16cb40 | actor_enterState40 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cb40.c |
+| 1791 | 0x16cc80 | actor_enterState01 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cc80.c |
+| 1792 | 0x16cd10 | actor_enterState09 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cd10.c |
+| 1793 | 0x16e4c0 | actor_enterState4000 | 144 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e4c0.c |
 | 1794 | 0x183570 | FUN_00183570 | 144 | rest | calls1 | 00183340 | matched | src/fun_00183570.c |
 | 1795 | 0x183600 | FUN_00183600 | 144 | rest | calls1 | 00183340 | matched | src/fun_00183600.c |
 | 1796 | 0x1852a0 | FUN_001852a0 | 144 | rest | calls3 | 00185330 001854f0 0018a520 | matched | src/fun_001852a0.c |
@@ -1874,10 +1874,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1862 | 0x16c7b0 | actor_enterState20001000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016c7b0.c |
 | 1863 | 0x16c850 | actor_enterState40001000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016c850.c |
 | 1864 | 0x16c980 | actor_enterState20100000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016c980.c |
-| 1865 | 0x16df40 | FUN_0016df40 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016df40.c |
-| 1866 | 0x16dfe0 | FUN_0016dfe0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dfe0.c |
-| 1867 | 0x16e080 | FUN_0016e080 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e080.c |
-| 1868 | 0x16e120 | FUN_0016e120 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e120.c |
+| 1865 | 0x16df40 | actor_enterState01000000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016df40.c |
+| 1866 | 0x16dfe0 | actor_enterState02000000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dfe0.c |
+| 1867 | 0x16e080 | actor_enterState11000000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e080.c |
+| 1868 | 0x16e120 | actor_enterState12000000 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e120.c |
 | 1869 | 0x16fbf0 | FUN_0016fbf0 | 160 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016fbf0.c |
 | 1870 | 0x173920 | actor_addToDrawQueue | 160 | rest | calls2 | 001737a0 001a0560 | matched | src/fun_00173920.c |
 | 1871 | 0x1785d0 | FUN_001785d0 | 160 | rest | calls2 | 0019f320 0019f330 | matched | src/fun_001785d0.c |
@@ -1956,7 +1956,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1944 | 0x16c080 | actor_enterState100 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016c080.c |
 | 1945 | 0x16c2b0 | actor_enterState200 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016c2b0.c |
 | 1946 | 0x16c4e0 | actor_enterState400 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016c4e0.c |
-| 1947 | 0x16cbd0 | FUN_0016cbd0 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016cbd0.c |
+| 1947 | 0x16cbd0 | actor_enterState20000800 | 176 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016cbd0.c |
 | 1948 | 0x16f320 | FUN_0016f320 | 176 | rest | calls3 | 00141b90 0016b500 0017ec50 | matched | src/fun_0016f320.c |
 | 1949 | 0x1705a0 | FUN_001705a0 | 176 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_001705a0.c |
 | 1950 | 0x171b30 | pad_getSlotInput | 176 | rest | calls1,rodata1 | 001717c0 | matched | src/fun_00171b30.c |
@@ -2216,7 +2216,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2204 | 0x1631a0 | actor_createStartPartners | 240 | rest | calls2 | 0012f9c0 00163290 | matched | src/fun_001631a0.c |
 | 2205 | 0x163500 | actor_partnerInitWork | 240 | rest | calls4,fpu | 00173b90 00189cd0 charRes_get 003036f0 | matched | src/fun_00163500.c |
 | 2206 | 0x16a220 | FUN_0016a220 | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | matched | src/fun_0016a220.c |
-| 2207 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016f230.c |
+| 2207 | 0x16f230 | actor_enterState2000Slot65 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016f230.c |
 | 2208 | 0x176cb0 | FUN_00176cb0 | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | matched | src/fun_00176cb0.c |
 | 2209 | 0x178470 | FUN_00178470 | 240 | rest | calls1,rodata4 | 00176a50 | matched | src/fun_00178470.c |
 | 2210 | 0x186570 | FUN_00186570 | 240 | rest | calls7 | 00149df0 0016abf0 00181ac0 00185fb0 00186b00 00186e70 00189f | matched | src/fun_00186570.c |
@@ -2268,7 +2268,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2256 | 0x162a30 | FUN_00162a30 | 256 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162a30.c |
 | 2257 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | matched | src/fun_00167ab0.c |
 | 2258 | 0x16a950 | gfx_createSlideBoxTask | 256 | rest | calls1,rodata1 | task_create | matched | src/fun_0016a950.c |
-| 2259 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016eea0.c |
+| 2259 | 0x16eea0 | actor_enterState4000Slot62 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016eea0.c |
 | 2260 | 0x1739c0 | actor_flushDrawQueue | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | matched | src/fun_001739c0.c |
 | 2261 | 0x1754e0 | hud_stepEntryCountdown | 256 | rest | calls2,fpu | 001788c0 001a0b80 | matched | src/fun_001754e0.c |
 | 2262 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | matched | src/fun_001917c0.c |
@@ -2300,13 +2300,13 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2288 | 0x162c20 | aft_ghostFadeTask | 272 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162c20.c |
 | 2289 | 0x163940 | actor_partnerFollowTask | 272 | rest | calls6 | 00149df0 scene_change 001635f0 0016af30 00189fe0 0018b4f0 | matched | src/fun_00163940.c |
 | 2290 | 0x166560 | FUN_00166560 | 272 | rest | calls4 | 00164c60 001667f0 00166ba0 0018ade0 | matched | src/fun_00166560.c |
-| 2291 | 0x16cda0 | FUN_0016cda0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cda0.c |
-| 2292 | 0x16ceb0 | FUN_0016ceb0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016ceb0.c |
-| 2293 | 0x16d0e0 | FUN_0016d0e0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d0e0.c |
-| 2294 | 0x16d670 | FUN_0016d670 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d670.c |
-| 2295 | 0x16d780 | FUN_0016d780 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d780.c |
-| 2296 | 0x16d9b0 | FUN_0016d9b0 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d9b0.c |
-| 2297 | 0x16eaf0 | FUN_0016eaf0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016eaf0.c |
+| 2291 | 0x16cda0 | actor_enterStateNoBitSlot32 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016cda0.c |
+| 2292 | 0x16ceb0 | actor_enterStateNoBitSlot33 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016ceb0.c |
+| 2293 | 0x16d0e0 | actor_enterStateNoBitSlot35 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d0e0.c |
+| 2294 | 0x16d670 | actor_enterStateNoBitSlot40 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d670.c |
+| 2295 | 0x16d780 | actor_enterStateNoBitSlot41 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d780.c |
+| 2296 | 0x16d9b0 | actor_enterStateNoBitSlot43 | 272 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d9b0.c |
+| 2297 | 0x16eaf0 | actor_enterState4000Slot94 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016eaf0.c |
 | 2298 | 0x16f9b0 | FUN_0016f9b0 | 272 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016f9b0.c |
 | 2299 | 0x16ff20 | FUN_0016ff20 | 272 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_0016ff20.c |
 | 2300 | 0x170480 | FUN_00170480 | 272 | rest | calls4 | 00141b90 0016b700 0017ec50 actor_getSide | matched | src/fun_00170480.c |
@@ -2345,17 +2345,17 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2333 | 0x143500 | FUN_00143500 | 288 | rest | calls1,fpu | 00189f60 | parked | parked after batch 20261109-050500 / batch note: best 98.2%: only reg alloc differs (target q=a1,x=a0,e=v1; ours q=v1,x=a1,e=a0). Tried local x/e/q orders, ternary, if/else, Inner temp |
 | 2334 | 0x143620 | FUN_00143620 | 288 | rest | calls1,fpu | 00189f60 | parked | parked after batch 20261109-050500 / batch note: best 98.1%: only reg alloc differs (target q=a1,x=a0,e=v1; ours q=v1,x=a1,e=a0), same as sibling 0x143500. Tried local orders, int x, inlined derefs, ternary, split q decl |
 | 2335 | 0x166c40 | FUN_00166c40 | 288 | rest | calls3 | 00171ab0 00171ff0 001735d0 | matched | src/fun_00166c40.c |
-| 2336 | 0x16cfc0 | FUN_0016cfc0 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016cfc0.c |
-| 2337 | 0x16d1f0 | FUN_0016d1f0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d1f0.c |
-| 2338 | 0x16d310 | FUN_0016d310 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d310.c |
-| 2339 | 0x16d430 | FUN_0016d430 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016d430.c |
-| 2340 | 0x16d550 | FUN_0016d550 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d550.c |
-| 2341 | 0x16d890 | FUN_0016d890 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016d890.c |
-| 2342 | 0x16dac0 | FUN_0016dac0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dac0.c |
-| 2343 | 0x16dbe0 | FUN_0016dbe0 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dbe0.c |
-| 2344 | 0x16dd00 | FUN_0016dd00 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016dd00.c |
-| 2345 | 0x16de20 | FUN_0016de20 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016de20.c |
-| 2346 | 0x16efa0 | FUN_0016efa0 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016efa0.c |
+| 2336 | 0x16cfc0 | actor_enterStateNoBitSlot34 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016cfc0.c |
+| 2337 | 0x16d1f0 | actor_enterState08Slot36 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d1f0.c |
+| 2338 | 0x16d310 | actor_enterState08Slot37 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d310.c |
+| 2339 | 0x16d430 | actor_enterState08Slot38 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016d430.c |
+| 2340 | 0x16d550 | actor_enterState08Slot39 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016d550.c |
+| 2341 | 0x16d890 | actor_enterStateNoBitSlot42 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016d890.c |
+| 2342 | 0x16dac0 | actor_enterState08Slot44 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dac0.c |
+| 2343 | 0x16dbe0 | actor_enterState08Slot45 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016dbe0.c |
+| 2344 | 0x16dd00 | actor_enterState08Slot46 | 288 | rest | calls3 | 00141b90 0016b500 actor_getSide | matched | src/fun_0016dd00.c |
+| 2345 | 0x16de20 | actor_enterState08Slot47 | 288 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016de20.c |
+| 2346 | 0x16efa0 | actor_enterState4000Slot63 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016efa0.c |
 | 2347 | 0x16fc90 | FUN_0016fc90 | 288 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016fc90.c |
 | 2348 | 0x170030 | FUN_00170030 | 288 | rest | calls4 | 00141b90 0016b700 0017ec50 actor_getSide | matched | src/fun_00170030.c |
 | 2349 | 0x170230 | FUN_00170230 | 288 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_00170230.c |
@@ -2387,8 +2387,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2375 | 0x158480 | FUN_00158480 | 304 | rest | calls2 | 0015ef60 00164aa0 | matched | src/fun_00158480.c |
 | 2376 | 0x158e30 | FUN_00158e30 | 304 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00158e30.c |
 | 2377 | 0x163a50 | actor_partnerBlinkLoop | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | matched | src/fun_00163a50.c |
-| 2378 | 0x16e710 | FUN_0016e710 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e710.c |
-| 2379 | 0x16ec00 | FUN_0016ec00 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016ec00.c |
+| 2378 | 0x16e710 | actor_enterState2000Slot91 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e710.c |
+| 2379 | 0x16ec00 | actor_enterState2000Slot60 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016ec00.c |
 | 2380 | 0x16f3d0 | FUN_0016f3d0 | 304 | rest | calls6 | 00141b90 0015d790 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016f3d0.c |
 | 2381 | 0x16f500 | FUN_0016f500 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016f500.c |
 | 2382 | 0x16fac0 | FUN_0016fac0 | 304 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016fac0.c |
@@ -2424,7 +2424,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2412 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159930.c |
 | 2413 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159db0.c |
 | 2414 | 0x1682e0 | FUN_001682e0 | 320 | rest | calls2 | 00168280 00171d40 | matched | src/fun_001682e0.c |
-| 2415 | 0x16e9b0 | FUN_0016e9b0 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e9b0.c |
+| 2415 | 0x16e9b0 | actor_enterState4000Slot93 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e9b0.c |
 | 2416 | 0x176760 | FUN_00176760 | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | matched | src/fun_00176760.c |
 | 2417 | 0x17fa60 | FUN_0017fa60 | 320 | rest | calls6 | 0016abf0 0017f860 00185fb0 00186e70 00189f20 0018aef0 | matched | src/fun_0017fa60.c |
 | 2418 | 0x186660 | FUN_00186660 | 320 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189f20 0018b0f0 | matched | src/fun_00186660.c |
@@ -2516,10 +2516,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2504 | 0x1690a0 | FUN_001690a0 | 368 | rest | calls7 | 00168420 001684e0 00168ce0 0016a000 00171ab0 001886c0 0018cc | matched | src/fun_001690a0.c |
 | 2505 | 0x1696e0 | FUN_001696e0 | 368 | rest | calls4 | 00168420 001684e0 00168d30 00171ab0 | matched | src/fun_001696e0.c |
 | 2506 | 0x16b760 | actor_enterStateNeutral | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016b760.c |
-| 2507 | 0x16e350 | FUN_0016e350 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016e350.c |
-| 2508 | 0x16e840 | FUN_0016e840 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016e840.c |
-| 2509 | 0x16ed30 | FUN_0016ed30 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016ed30.c |
-| 2510 | 0x16f0c0 | FUN_0016f0c0 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016f0c0.c |
+| 2507 | 0x16e350 | actor_enterState2000Slot53 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016e350.c |
+| 2508 | 0x16e840 | actor_enterState2000Slot92 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016e840.c |
+| 2509 | 0x16ed30 | actor_enterState2000Slot61 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016ed30.c |
+| 2510 | 0x16f0c0 | actor_enterState2000Slot64 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016f0c0.c |
 | 2511 | 0x17d950 | side_applyMemberStateRequests | 368 | rest | calls1 | scene_change | matched | src/fun_0017d950.c |
 | 2512 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | matched | src/fun_0018a630.c |
 | 2513 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | matched | src/fun_00206530.c |
@@ -2558,7 +2558,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2546 | 0x1577f0 | fx_opRespawnPastBottom | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_001577f0.c |
 | 2547 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | parked | parked tier 20261125-195908: 93.5% -> 97.9% (gain) / batch note: best 97.9%: optsweep hint no_branch_likely on is WORSE here (89.2%, kills the needed beqzl/beql of the 1st switch); kept #pragma no_branch_likely off. n=0 moved BEFORE clr_bytes (fills beqz a0 delay, fixes prologue move/sq order: 93.5->97.6%); explicit pf=flags pointer with pf++ before src/dst += 4 fixes 2nd-loop increment order (97.9%). Left: only an alignment nop placement: ours pads after the clr loop (beqz a0 target 8-aligned, extra nop before andi), target instead pads after case-1 'b; addiu a1,a1,4' (15ce7c) so the case-1 loop head sits at 15ce60; objdiff still shows t0 vs a4 names for case-1 counter/pf but untagged. Try: case-1 loop as pointer/while form, if/else order in case-1 loop, permuter |
 | 2548 | 0x16aa50 | FUN_0016aa50 | 400 | rest | calls3,fpu | 00155ca0 00178990 00312b40 | matched | src/fun_0016aa50.c |
-| 2549 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e1c0.c |
+| 2549 | 0x16e1c0 | actor_enterState2000Slot52 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e1c0.c |
 | 2550 | 0x178730 | FUN_00178730 | 400 | rest | calls2,fpu | 0031a9d0 0031d590 | matched | src/fun_00178730.c |
 | 2551 | 0x17e540 | side_directorResultWait | 400 | rest | calls3 | 00171ab0 00171b30 0017d830 | matched | src/fun_0017e540.c |
 | 2552 | 0x182840 | FUN_00182840 | 400 | rest | calls5 | 00141a70 0017e980 00182330 actor_getSide 0018b5a0 | matched | src/fun_00182840.c |
@@ -2632,7 +2632,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2620 | 0x147220 | bullet_cmdJumpIfOwnerXDistance | 448 | rest | calls3,fpu | 00142270 00143850 003046e0 | matched | src/fun_00147220.c |
 | 2621 | 0x159190 | FUN_00159190 | 448 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159190.c |
 | 2622 | 0x163630 | actor_partnerHandleContact | 448 | rest | calls9 | 0016abf0 0016af30 0016b220 0017fe30 00180070 001800f0 001801 | matched | src/fun_00163630.c |
-| 2623 | 0x16e550 | FUN_0016e550 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016e550.c |
+| 2623 | 0x16e550 | actor_enterState4000Slot55 | 448 | rest | calls5 | 00141b90 0016b500 0017ec50 00189760 actor_getSide | matched | src/fun_0016e550.c |
 | 2624 | 0x180c40 | FUN_00180c40 | 448 | rest | calls1 | 00180ba0 | matched | src/fun_00180c40.c |
 | 2625 | 0x1884c0 | FUN_001884c0 | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | matched | src/fun_001884c0.c |
 | 2626 | 0x2fec50 | save_writeAskStart | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | matched | src/fun_002fec50.c |

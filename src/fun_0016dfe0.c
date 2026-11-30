@@ -6,8 +6,9 @@ extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 extern void actor_beginStateEntry(void *);
 
-/* FUN_0016dfe0 0x16DFE0, 160 bytes */
-void FUN_0016dfe0(int *arg)
+/* actor_enterState02000000 0x16DFE0, 160 bytes */
+/* desc: State entry handler (g_3631c0 slot 49) that sets state bit 0x02000000. */
+void actor_enterState02000000(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
