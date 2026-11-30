@@ -110,7 +110,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 98 | 0x194d70 | actor_attackCheckPass | 16 | leaf | - |  | matched | done before the queue existed |
 | 99 | 0x194e60 | actor_boxCheckReject | 16 | leaf | - |  | matched | src/fun_00194e60.c |
 | 100 | 0x198380 | file_setUnpackDone | 16 | leaf | - |  | matched | src/fun_00198380.c |
-| 101 | 0x19c4d0 | FUN_0019c4d0 | 16 | leaf | - |  | matched | src/fun_0019c4d0.c |
+| 101 | 0x19c4d0 | spriteop_setScriptFloat | 16 | leaf | - |  | matched | src/fun_0019c4d0.c |
 | 102 | 0x19c4e0 | FUN_0019c4e0 | 16 | leaf | - |  | matched | done before the queue existed |
 | 103 | 0x19c520 | FUN_0019c520 | 16 | leaf | - |  | matched | src/fun_0019c520.c |
 | 104 | 0x19c840 | FUN_0019c840 | 16 | leaf | - |  | matched | src/fun_0019c840.c |
@@ -271,8 +271,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 259 | 0x1970d0 | actor_checkDefenderBoxFlag | 32 | leaf | - |  | matched | src/fun_001970d0.c |
 | 260 | 0x198390 | file_isUnpackDone | 32 | leaf | - |  | matched | src/fun_00198390.c |
 | 261 | 0x19c4f0 | FUN_0019c4f0 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
-| 262 | 0x19c5d0 | FUN_0019c5d0 | 32 | leaf | - |  | matched | src/fun_0019c5d0.c |
-| 263 | 0x19c630 | FUN_0019c630 | 32 | leaf | - |  | matched | src/fun_0019c630.c |
+| 262 | 0x19c5d0 | actor_clearVisibleFlag | 32 | leaf | - |  | matched | src/fun_0019c5d0.c |
+| 263 | 0x19c630 | actor_setVisibleFlag | 32 | leaf | - |  | matched | src/fun_0019c630.c |
 | 264 | 0x19c650 | FUN_0019c650 | 32 | leaf | - |  | matched | src/fun_0019c650.c |
 | 265 | 0x19c770 | FUN_0019c770 | 32 | leaf | - |  | matched | src/fun_0019c770.c |
 | 266 | 0x19c7d0 | FUN_0019c7d0 | 32 | leaf | - |  | matched | src/fun_0019c7d0.c |

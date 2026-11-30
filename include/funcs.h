@@ -931,15 +931,15 @@ void file_loadMesDataTask(void *);                                              
 int file_stepLoadMesFile(int, unsigned char);                                                      /* 0x19BF50 */
 int gfx_stepUploadMesImage(int, int, int, int);                                                      /* 0x19C060 */
 int FUN_0019c400(unsigned char);                                                           /* 0x19C400 */
-void FUN_0019c4d0(float);                                                                  /* 0x19C4D0 */
+void spriteop_setScriptFloat(float);                                                                  /* 0x19C4D0 */
 void FUN_0019c4e0(void);                                                                   /* 0x19C4E0 */
 void FUN_0019c4f0(short (*)[4], unsigned short);                                           /* 0x19C4F0 */
 void FUN_0019c510(char *);                                                                 /* 0x19C510 */
 void FUN_0019c520(void);                                                                   /* 0x19C520 */
 void FUN_0019c530(char *, unsigned short);                                                 /* 0x19C530 */
 void FUN_0019c570(char *);                                                                 /* 0x19C570 */
-void FUN_0019c5d0(char *);                                                                 /* 0x19C5D0 */
-void FUN_0019c630(char *);                                                                 /* 0x19C630 */
+void actor_clearVisibleFlag(char *);                                                                 /* 0x19C5D0 */
+void actor_setVisibleFlag(char *);                                                                 /* 0x19C630 */
 void FUN_0019c650(char *);                                                                 /* 0x19C650 */
 void FUN_0019c6c0(char *);                                                                 /* 0x19C6C0 */
 void FUN_0019c720(char *);                                                                 /* 0x19C720 */

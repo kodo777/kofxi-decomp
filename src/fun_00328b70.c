@@ -31,6 +31,6 @@ int director_spriteOpStartScriptTask(unsigned short *p, Arg *q)
     d[0x13] = FUN_0015eaa0(g_9b4154, g_9b4172, g_9b4175 ^ 0, g_9b4171);
     g = q->g;
   }
-  FUN_0019c4d0(director_getSlotDepth(g, q->i));
+  spriteop_setScriptFloat(director_getSlotDepth(g, q->i));
   return 3;
 }

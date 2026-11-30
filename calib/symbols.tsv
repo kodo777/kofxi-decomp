@@ -4782,3 +4782,6 @@
 0x18ba10	result_matchClearTeam	likely
 0x18bac0	result_getTeamClearVariant	likely
 0x351c90	net_resultPrepare	likely
+0x19c4d0	spriteop_setScriptFloat	guess
+0x19c5d0	actor_clearVisibleFlag	guess
+0x19c630	actor_setVisibleFlag	guess
