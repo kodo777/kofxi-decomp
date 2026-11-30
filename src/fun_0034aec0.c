@@ -5,7 +5,8 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern unsigned short g_1dfbe96;
 
-void FUN_0034aec0(void)
+/* desc: Yes/no confirmation that adds the selected recent entry to a registered list. */
+void net_recentAddConfirmLoop(void)
 {
     unsigned int s = FUN_001a3420(3, 0, 0);
     if (s & 0xA0) {
@@ -15,7 +16,7 @@ void FUN_0034aec0(void)
     if (s & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         if (g_1de4378 == 0) {
-            FUN_0034af70();
+            net_recentAddToList();
         }
         g_1de4378 = g_1dfbe96;
         FUN_002099d0(FUN_0034abb0);

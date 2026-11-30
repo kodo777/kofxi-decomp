@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_0034b420 0x34B420, 272 bytes */
+/* net_lobbyMenuLoop 0x34B420, 272 bytes */
 extern int FUN_001a3420(int, int, int);
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
@@ -10,7 +10,8 @@ extern char FUN_0034c870[];
 extern char FUN_0034cb30[];
 extern char FUN_003487c0[];
 
-void FUN_0034b420(void)
+/* desc: Four-item lobby menu that opens one of the room screens or leaves on cancel. */
+void net_lobbyMenuLoop(void)
 {
     unsigned int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
     unsigned short b;

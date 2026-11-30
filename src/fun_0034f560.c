@@ -11,5 +11,5 @@ void net_searchFoundInit(void)
     g_9bd9c0 = 0;
     FUN_001a48c0(0x1E);
     task_setOrCreate(D_343FF0, 1);
-    FUN_002099d0(FUN_0034f620);
+    FUN_002099d0(net_searchResultConfirmLoop);
 }

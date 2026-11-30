@@ -5,7 +5,8 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern void FUN_00347280(void);
 
-void FUN_00346a70(void) {
+/* desc: Yes/no prompt after an error teardown that restarts the server connection or asks whether to quit. */
+void net_reconnectPromptLoop(void) {
     unsigned int s = FUN_001a3420(3, 0, 0);
     if (s & 0xA0) {
         FUN_0014e3f0(0x125, 0);

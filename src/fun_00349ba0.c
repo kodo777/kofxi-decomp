@@ -8,8 +8,9 @@ extern void FUN_002099d0(void *, int);
 extern unsigned char g_3d6f60[];
 extern unsigned char g_3d6f68[];
 
-/* FUN_00349ba0 0x349BA0, 384 bytes */
-void FUN_00349ba0(void)
+/* net_listEditLoop 0x349BA0, 384 bytes */
+/* desc: Edit popup for a list entry that changes its category byte or asks to delete it. */
+void net_listEditLoop(void)
 {
     struct Ent34 *e;
     int m, c, n;
@@ -33,6 +34,6 @@ void FUN_00349ba0(void)
         else e[m].b[0x20] = c - 1;
     } else if (s & 0x4000) {
         g_1de4378 = m;
-        FUN_002099d0((void *)FUN_00349a30, n);
+        FUN_002099d0((void *)net_listSelectLoop, n);
     }
 }

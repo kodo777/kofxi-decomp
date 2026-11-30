@@ -11,6 +11,6 @@ void FUN_003469c0(void)
         FUN_001a48c0(0x20);
         task_setOrCreate(D_344000, 1);
         g_1de4378 = 0;
-        FUN_002099d0(FUN_00346a70);
+        FUN_002099d0(net_reconnectPromptLoop);
     }
 }

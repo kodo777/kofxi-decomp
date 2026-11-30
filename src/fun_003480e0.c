@@ -11,7 +11,8 @@ extern char *g_3d4060;
 extern int g_1dfbe80;
 extern int g_1dfbe84;
 
-void FUN_003480e0(void) {
+/* desc: Handles the server selection list, including entering a server, password input, entry deletion prompt and quitting. */
+void net_serverSelectLoop(void) {
     int pad;
     unsigned p2;
     pad = FUN_001a3420(3, 2, 0) & 0xFFFF;

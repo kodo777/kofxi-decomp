@@ -20,7 +20,7 @@ void D_345970(void)
     if (a != 2 || c == -1) {
         FUN_001a48c0(0x39);
         task_setOrCreate(D_343FF0, 1);
-        scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
+        scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, (SceneFn)net_netcnfPromptInit);
     } else {
         FUN_001a48c0(0x32);
         task_setOrCreate(D_343FF0, 1);

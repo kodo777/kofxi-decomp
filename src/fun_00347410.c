@@ -26,5 +26,5 @@ void FUN_00347410(void)
     FUN_00300f30();
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(FUN_003483b0, 1);
-    FUN_00343460(FUN_003480e0);
+    FUN_00343460(net_serverSelectLoop);
 }

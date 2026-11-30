@@ -13,5 +13,5 @@ void FUN_0034a160(void)
     g_1de4378 = 1;
     FUN_001a48c0(0x44, 1, v);
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_0034a1c0);
+    FUN_002099d0(net_listDeleteConfirmLoop);
 }

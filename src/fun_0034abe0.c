@@ -8,8 +8,9 @@ extern char FUN_00349200[];
 extern char D_3D7680[];
 extern unsigned int g_1dfbe80;
 
-/* FUN_0034abe0 0x34ABE0, 208 bytes */
-void FUN_0034abe0(void)
+/* net_recentListSelectLoop 0x34ABE0, 208 bytes */
+/* desc: Selects an entry in the 20-entry recent list to add or remove its registration, or cancels to the list menu. */
+void net_recentListSelectLoop(void)
 {
     int s0 = FUN_001a3420(3, 2, 0) & 0xFFFF;
     unsigned short a1;

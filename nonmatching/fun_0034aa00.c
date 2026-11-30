@@ -3,7 +3,7 @@
 
 extern unsigned int g_1dfbe80;
 extern void FUN_0034a990(void);
-extern void FUN_0034abe0(void);
+extern void net_recentListSelectLoop(void);
 extern int FUN_0034a7d0(long);
 extern unsigned char FUN_0034a4e0(void *a);
 extern void FUN_0020d6c0(void *dst, void *src);
@@ -45,5 +45,5 @@ void FUN_0034aa00(void)
         FUN_002099d0(FUN_0034a990);
         return;
     }
-    FUN_002099d0(FUN_0034abe0);
+    FUN_002099d0(net_recentListSelectLoop);
 }

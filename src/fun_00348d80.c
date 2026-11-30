@@ -12,5 +12,5 @@ void FUN_00348d80(void)
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(FUN_00348bb0, 1);
     g_1dfbe90 = 0;
-    FUN_00343460(FUN_00348df0);
+    FUN_00343460(net_optionMenuLoop);
 }

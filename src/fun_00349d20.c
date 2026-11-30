@@ -15,5 +15,5 @@ void FUN_00349d20(void)
     FUN_001a48c0(0x1B, v);
     g_1de4378 = 1;
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_00349d80);
+    FUN_002099d0(net_listNameConfirmLoop);
 }

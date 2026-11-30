@@ -5,8 +5,9 @@ extern void FUN_0014e3f0(int, int);
 extern int FUN_00221740(int);
 extern void FUN_002099d0(void (*)(void));
 
-/* FUN_003462c0 0x3462C0, 208 bytes */
-void FUN_003462c0(void)
+/* net_connectErrorConfirmLoop 0x3462C0, 208 bytes */
+/* desc: Waits for confirm on the connection set-up error message, then continues according to the connection object's status. */
+void net_connectErrorConfirmLoop(void)
 {
     int r;
     if (FUN_001a3420(3, 0, 0x2000)) {

@@ -8,5 +8,5 @@ void FUN_00349240(void)
 {
     g_1de4378 = g_1dfbe88;
     task_setOrCreate(FUN_003491b0, 1);
-    FUN_00343460(FUN_00349280);
+    FUN_00343460(net_listMenuLoop);
 }

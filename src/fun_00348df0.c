@@ -9,8 +9,9 @@ extern void FUN_00343700(int, SceneFn);
 extern void FUN_003487c0(void);
 extern void FUN_00349200(void);
 
-/* FUN_00348df0 0x348DF0, 880 bytes */
-void FUN_00348df0(void)
+/* net_optionMenuLoop 0x348DF0, 880 bytes */
+/* desc: Handles the online option menu, changing four settings and opening the name lists, save or load. */
+void net_optionMenuLoop(void)
 {
     int s0 = FUN_001a3420(3, 2, 0) & 0xffff;
     if (g_1dfbea9 != 0) {

@@ -11,5 +11,5 @@ void FUN_00347640(void)
     FUN_001a48c0(0x1c);
     task_setOrCreate((void *)FUN_003433f0, 0);
     task_setOrCreate(D_343FF0, 1);
-    FUN_002099d0(FUN_00347690);
+    FUN_002099d0(net_serverEntryFailConfirmLoop);
 }

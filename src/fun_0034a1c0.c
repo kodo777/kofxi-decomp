@@ -5,8 +5,9 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0();
 extern unsigned short g_1dfbe96;
 
-/* FUN_0034a1c0 0x34A1C0, 224 bytes */
-void FUN_0034a1c0(void)
+/* net_listDeleteConfirmLoop 0x34A1C0, 224 bytes */
+/* desc: Yes/no confirmation that deletes the selected list entry or returns to its edit popup. */
+void net_listDeleteConfirmLoop(void)
 {
     unsigned int s = FUN_001a3420(3, 0, 0);
     if (s & 0xA0) {

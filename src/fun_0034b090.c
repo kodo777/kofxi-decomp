@@ -9,5 +9,5 @@ void FUN_0034b090(void)
 {
     FUN_001a48c0(45);
     task_setOrCreate((void (*)(void))D_343FF0, 1);
-    FUN_002099d0(FUN_0034b0d0);
+    FUN_002099d0(net_categoryEnterFailConfirmLoop);
 }

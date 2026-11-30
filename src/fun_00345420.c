@@ -8,8 +8,10 @@ extern void FUN_002099d0(void *, int);
 extern volatile unsigned char g_1de42f8;
 extern int g_1de42e0[];
 
-/* FUN_00345420 0x345420, 336 bytes */
-void FUN_00345420(void)
+/* net_netcnfSelectLoop 0x345420, 336 bytes */
+/* desc: Moves between the valid network-config combinations with left/right and checks the chosen one on confirm, or leaves on
+ * cancel. */
+void net_netcnfSelectLoop(void)
 {
   int s0 = g_1de4378;
   int s1 = FUN_001a3420(3, 2, 0) & 0xffff;

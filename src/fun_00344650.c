@@ -4,8 +4,9 @@ void FUN_0014e3f0(int, int);
 void FUN_002099d0(SceneFn fn);
 int FUN_001a3420(int, int, int);
 
-/* FUN_00344650 0x344650, 128 bytes */
-void FUN_00344650(void)
+/* net_netcnfConfirmTimedWaitLoop 0x344650, 128 bytes */
+/* desc: Switches to the stored next state when the countdown expires or confirm is pressed. */
+void net_netcnfConfirmTimedWaitLoop(void)
 {
     volatile unsigned short *t = (volatile unsigned short *)&g_1dfbe90;
     *t -= 1;

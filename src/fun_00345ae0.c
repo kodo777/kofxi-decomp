@@ -10,5 +10,5 @@ void net_netcnfDeleteCancelInit(void)
 {
     FUN_001a48c0(0x31);
     task_setOrCreate(D_343FF0, 1);
-    scene_setCurrentAndNext((int)FUN_003445c0, (SceneFn)net_netcnfPromptInit);
+    scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, (SceneFn)net_netcnfPromptInit);
 }

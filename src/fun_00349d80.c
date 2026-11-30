@@ -14,7 +14,8 @@ extern void FUN_00347a30(void);
 extern void D_343FF0(void);
 extern void FUN_0034a090(void);
 
-void FUN_00349d80(void)
+/* desc: Yes/no confirmation of an entered name that registers it unless it is a duplicate, or reopens name entry. */
+void net_listNameConfirmLoop(void)
 {
     int s1;
     int s0 = FUN_001a3420(3, 0, 0) & 0xFFFF;
@@ -39,7 +40,7 @@ void FUN_00349d80(void)
             } else {
                 FUN_001a48c0(0x45);
                 task_setOrCreate(D_343FF0, 1);
-                FUN_002099d0(FUN_00349ef0);
+                FUN_002099d0(net_listDuplicateConfirmLoop);
             }
         } else {
             FUN_00343700(FUN_00349d20, FUN_0034a090);

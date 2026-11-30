@@ -9,5 +9,5 @@ void FUN_00346930(void)
 {
     FUN_001a48c0(0x49);
     task_setOrCreate(D_343FF0, 1);
-    FUN_002099d0(FUN_00346970);
+    FUN_002099d0(net_errorLeaveConfirmLoop);
 }

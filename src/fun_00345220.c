@@ -34,6 +34,6 @@ void FUN_00345220(void)
     } else {
         *(unsigned short *)g_3d4058 = 0xffff;
     }
-    FUN_002099d0(FUN_00345420);
-    FUN_00345420();
+    FUN_002099d0(net_netcnfSelectLoop);
+    net_netcnfSelectLoop();
 }

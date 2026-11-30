@@ -11,12 +11,13 @@ extern char FUN_00349d20[];
 extern char FUN_0034a090[];
 extern char FUN_00347a30[];
 extern char FUN_00349240[];
-extern char FUN_00349ba0[];
+extern char net_listEditLoop[];
 extern int g_1dfbe88;
 extern int g_1dfbe80;
 
-/* FUN_00349a30 0x349A30, 368 bytes */
-void FUN_00349a30(void)
+/* net_listSelectLoop 0x349A30, 368 bytes */
+/* desc: Selects a slot in a registered name list, opening name entry for an empty slot or the edit popup for a used one. */
+void net_listSelectLoop(void)
 {
   int new_var;
   struct Ent34 *e;
@@ -55,7 +56,7 @@ void FUN_00349a30(void)
     {
       g_1de4378 = g_1de4378 + 0x28;
     }
-    FUN_002099d0(FUN_00349ba0);
+    FUN_002099d0(net_listEditLoop);
   }
   else
     if (a1 & 0x4000)

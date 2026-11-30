@@ -18,5 +18,5 @@ void FUN_00349970(void)
     } else {
         task_setOrCreate(FUN_00349680, 1);
     }
-    FUN_00343460(FUN_00349a30);
+    FUN_00343460(net_listSelectLoop);
 }

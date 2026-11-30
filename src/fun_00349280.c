@@ -6,8 +6,9 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern int g_1dfbe88;
 
-/* FUN_00349280 0x349280, 272 bytes */
-void FUN_00349280(void)
+/* net_listMenuLoop 0x349280, 272 bytes */
+/* desc: Three-item menu that opens the recent list or one of the two registered name lists. */
+void net_listMenuLoop(void)
 {
     unsigned int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
     unsigned short b;

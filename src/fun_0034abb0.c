@@ -5,5 +5,5 @@ void FUN_00343460(void (*fn)(void));
 void FUN_0034abb0(void)
 {
     task_setOrCreate(FUN_0034a2a0, 1);
-    FUN_00343460(FUN_0034abe0);
+    FUN_00343460(net_recentListSelectLoop);
 }

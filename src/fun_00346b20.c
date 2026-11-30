@@ -10,5 +10,5 @@ void FUN_00346b20(void)
     g_1de4378 = 1;
     FUN_001a48c0(0x19);
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_00346b70);
+    FUN_002099d0(net_reconnectQuitConfirmLoop);
 }

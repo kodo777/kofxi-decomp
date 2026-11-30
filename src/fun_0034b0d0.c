@@ -5,7 +5,8 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void (*fn)(void));
 
 /* fun_0034b0d0 0x34B0D0, 80 bytes */
-void FUN_0034b0d0(void)
+/* desc: Waits for confirm after the category request is refused (reply 0x3131), then sends the request flow again. */
+void net_categoryEnterFailConfirmLoop(void)
 {
     if (FUN_001a3420(3, 0, 0x2000)) {
         FUN_0014e3f0(0x126, 0);

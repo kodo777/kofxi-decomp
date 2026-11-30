@@ -3,7 +3,7 @@ extern void FUN_00225ed8(void);
 extern int FUN_00225ee8(void);
 
 extern char func_00346050[];
-extern char FUN_003462c0[];
+extern char net_connectErrorConfirmLoop[];
 extern char D_343FF0[];
 extern char g_1de00e0[];
 extern char g_1de1158[];
@@ -67,5 +67,5 @@ void FUN_003461c0(void)
         break;
     }
     task_setOrCreate(D_343FF0, 1);
-    FUN_002099d0(FUN_003462c0);
+    FUN_002099d0(net_connectErrorConfirmLoop);
 }

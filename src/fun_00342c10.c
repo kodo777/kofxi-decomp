@@ -2,8 +2,9 @@
 
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00342c10 0x342C10, 144 bytes */
-unsigned char FUN_00342c10(unsigned char count, unsigned char cur, unsigned short flags)
+/* menu_stepValueLeftRightSe 0x342C10, 144 bytes */
+/* desc: Steps a clamped value down or up on left/right and plays the cursor sound when it changes. */
+unsigned char menu_stepValueLeftRightSe(unsigned char count, unsigned char cur, unsigned short flags)
 {
     unsigned char old = cur;
     if (flags & 0x80) {

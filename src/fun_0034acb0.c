@@ -52,6 +52,6 @@ void FUN_0034acb0(void)
         g_1dfbe96 = g_1de4378;
         g_1de4378 = 1;
         task_setOrCreate(D_344000, 1);
-        FUN_002099d0(FUN_0034aec0);
+        FUN_002099d0(net_recentAddConfirmLoop);
     }
 }

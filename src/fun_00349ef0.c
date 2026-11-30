@@ -11,7 +11,8 @@ extern int g_1dfbe80;
 extern unsigned short g_1dfbe96;
 
 /* fun_00349ef0 0x349EF0, 112 bytes */
-void FUN_00349ef0(void)
+/* desc: Waits for confirm on the duplicate name message, then reopens name entry. */
+void net_listDuplicateConfirmLoop(void)
 {
     if (FUN_001a3420(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);

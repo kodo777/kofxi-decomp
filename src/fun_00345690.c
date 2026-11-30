@@ -40,5 +40,5 @@ void net_netcnfCardErrorInit(void)
     } while (1);
     FUN_001a48c0(v);
     task_setOrCreate(D_343FF0, 1);
-    scene_setCurrentAndNext((int)FUN_003445c0, net_netcnfPromptInit);
+    scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, net_netcnfPromptInit);
 }

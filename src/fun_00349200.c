@@ -6,5 +6,5 @@ void FUN_00349200(void)
 {
     g_1de4378 = 0;
     task_setOrCreate(FUN_003491b0, 1);
-    FUN_00343460(FUN_00349280);
+    FUN_00343460(net_listMenuLoop);
 }
