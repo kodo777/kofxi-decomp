@@ -11,8 +11,10 @@ extern void FUN_001680b0(char *a, void *b, int c);
 extern void actor_clearSlot3B0(char *a, int i);
 extern unsigned short FUN_00165930(char *a);
 
-/* FUN_00165af0 0x165AF0, 1152 bytes */
-int FUN_00165af0(char *a, int b)
+/* actor_tryCommandMoves 0x165AF0, 1152 bytes */
+/* desc: Scans the actor's command list against its input and, when one succeeds, starts it and returns its move value, otherwise
+ * -1. */
+int actor_tryCommandMoves(char *a, int b)
 {
     unsigned char sp[0x30];
     int s3 = -1;

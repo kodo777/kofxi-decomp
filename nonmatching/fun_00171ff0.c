@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern unsigned char D_9B48C0[];
-extern void FUN_001717c0(void);
+extern void pad_slotAccessStub(void);
 
 /* FUN_00171ff0 0x171FF0, 496 bytes */
 #pragma push
@@ -17,7 +17,7 @@ unsigned short FUN_00171ff0(int pl, int mode, int n)
     int i;
     unsigned short ex = extra[5];
 
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = D_9B48C0 + pl * 0x22e;
     pos = *(unsigned short *)(p + 0x11c);
     i0 = (pos - n + 64) % 64;

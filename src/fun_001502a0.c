@@ -20,7 +20,7 @@ void result_commitRecordStub(int arg)
         p = &g_92ef30;
         for (i = 0; i < 5; i++) {
             if (*p >= 5) {
-                FUN_001507a0();
+                pad_resetButtonConfig();
             }
             p++;
         }

@@ -43,18 +43,18 @@ void FUN_0013a500(PickObj *obj)
             } else {
                 if (g_gameMode == 8) {
                     if (t->side == g_9e9748) {
-                        s2 = FUN_00171be0(t->side, 1);
-                        v3 = FUN_00171be0(t->side, 1);
+                        s2 = pad_getSlotInputPracticeSwap(t->side, 1);
+                        v3 = pad_getSlotInputPracticeSwap(t->side, 1);
                     } else if (g_415c18[t->side ^ 1]->task->mode3) {
-                        s2 = FUN_00171be0(t->side ^ 1, 2);
-                        v3 = FUN_00171be0(t->side ^ 1, 1);
+                        s2 = pad_getSlotInputPracticeSwap(t->side ^ 1, 2);
+                        v3 = pad_getSlotInputPracticeSwap(t->side ^ 1, 1);
                     } else {
                         s2 = 0;
                         v3 = 0;
                     }
                 } else {
-                    s2 = FUN_00171be0(t->side, 1);
-                    v3 = FUN_00171be0(t->side, 1);
+                    s2 = pad_getSlotInputPracticeSwap(t->side, 1);
+                    v3 = pad_getSlotInputPracticeSwap(t->side, 1);
                 }
                 if (v3 & 0x1000)
                     s0 = 0x80;

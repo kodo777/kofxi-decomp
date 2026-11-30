@@ -9,8 +9,9 @@ typedef struct {
 
 extern Slot1726f0 D_9B48C0[];
 
-/* FUN_001726f0 0x1726F0, 80 bytes */
-void FUN_001726f0(int i)
+/* pad_updateSlotUnlessLocked 0x1726F0, 80 bytes */
+/* desc: Updates a player's input slot from the controller unless the slot's field at 0x22C is set. */
+void pad_updateSlotUnlessLocked(int i)
 {
     Slot1726f0 *p = &D_9B48C0[i];
     if (p->a22C == 0) {

@@ -24,7 +24,7 @@ typedef struct Slot173330 {
 extern Slot173330 D_9B48C0[];
 extern volatile unsigned short g_9b48a0[][2];
 extern volatile unsigned short g_9b48a2[][2];
-extern void FUN_001717c0(void);
+extern void pad_slotAccessStub(void);
 
 /* FUN_00173330 0x173330, 672 bytes */
 int FUN_00173330(int i, int a, int b)
@@ -41,7 +41,7 @@ int FUN_00173330(int i, int a, int b)
     int n;
     int j;
 
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = &D_9B48C0[i];
     if ((unsigned short)a & 0xF0) a = (unsigned short)(a & 0xFF0F);
     m = a;

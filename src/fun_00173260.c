@@ -7,9 +7,10 @@ typedef struct {
 
 extern Slot173260 D_9B48C0[];
 
-/* FUN_00173260 0x173260, 96 bytes */
-void FUN_00173260(int i, unsigned short mask)
+/* pad_setSlotFlags 0x173260, 96 bytes */
+/* desc: Sets the masked flag bits in a player's input slot. */
+void pad_setSlotFlags(int i, unsigned short mask)
 {
-    FUN_001717c0();
+    pad_slotAccessStub();
     D_9B48C0[i].flags |= mask;
 }

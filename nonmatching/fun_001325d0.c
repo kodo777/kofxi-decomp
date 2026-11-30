@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 91.8%: 90.4->91.8 via: #pragma opt_rebuildconditionals off (length now within 24 bytes, +0.1%); v&0xC block as if(bc) bc=0; else if(!h6){g 1 / g 3 / else 2} else bc=1 (+1.0%, target bnezl h6 to the bc=1 tail; side now s4 like target); n as switch(bc){case 2;case 1;case 0} (+0.3%, but target is beql bc,2 li s3,3 / beql bc,1 li s3,1 / beqz bc / b;nop / li s3,1: neither the if-chain nor this switch gives it). Moving the Side *sd decl (before/after s1,a2,v,t0) does not move sd off s2 (target s0; target s1=s1var, s2=i, s3=n). Remaining: sd/s1var/i reg alloc, t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, a->ha |= call operand order (target or v0,ha,call), 24 bytes short. Untried: for-loop forms of n-loops, other n-block if-forms, no_branch_likely or opt_repositioncode on top of rebuildconditionals */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_colorFromButtons FUN_0013b150_shared_h
-#define FUN_00171be0 FUN_00171be0_shared_h
+#define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
 #define net_sendCharaSelect FUN_00350e10_shared_h
 #define net_recvCharaSelect FUN_00350ff0_shared_h
@@ -9,7 +9,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_CharaSelectMoveCursor FUN_00132290_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
-#define FUN_00171be0 FUN_00171be0_shared_h
+#define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
 #define FUN_00342e90 FUN_00342e90_shared_h
 #define net_sendCharaSelect FUN_00350e10_shared_h
 #define net_recvCharaSelect FUN_00350ff0_shared_h
@@ -17,13 +17,13 @@
 #include "symbols.h"
 #undef scene_CharaSelectMoveCursor
 #undef menu_colorFromButtons
-#undef FUN_00171be0
+#undef pad_getSlotInputPracticeSwap
 #undef FUN_00342e90
 #undef net_sendCharaSelect
 #undef net_recvCharaSelect
 #undef Task
 #undef menu_colorFromButtons
-#undef FUN_00171be0
+#undef pad_getSlotInputPracticeSwap
 #undef FUN_00342e90
 #undef net_sendCharaSelect
 #undef net_recvCharaSelect
@@ -47,7 +47,7 @@ extern unsigned char g_415bf8;
 extern signed char g_35c4a0[];
 extern char s_35d840[];
 
-extern unsigned short FUN_00171be0(int, int);
+extern unsigned short pad_getSlotInputPracticeSwap(int, int);
 extern int scene_CharaSelectMoveCursor(int, int, int);
 extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
@@ -128,7 +128,7 @@ void FUN_001325d0(Task *task)
                 {
                     unsigned short *e2 = &g_415980[side * 3];
                     g_4159a0[side] = e2[0];
-                    a2 = FUN_00171be0(side, 2);
+                    a2 = pad_getSlotInputPracticeSwap(side, 2);
                     if (g_415960)
                         a2 = 0x100;
                     if (g_415bf8 & ~(1 << side) & 3)
@@ -159,9 +159,9 @@ void FUN_001325d0(Task *task)
                 g_415bf8 |= (1 << side) & 0xFF;
             }
         } else {
-            s1 = FUN_00171be0(side, 1);
+            s1 = pad_getSlotInputPracticeSwap(side, 1);
             if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && FUN_00342e90()) && (s1 & 0x2000)) {
-                v = FUN_00171be0(side, 2);
+                v = pad_getSlotInputPracticeSwap(side, 2);
                 if (v & 1) {
                     if (a->bc != 0) a->bc = 0; else a->bc = 1;
                 }
@@ -181,7 +181,7 @@ void FUN_001325d0(Task *task)
                 }
             }
             if (g_4159b0[side & 1] & 0x80) {
-                a2 = (FUN_00171be0(side, 7) | a->ha);
+                a2 = (pad_getSlotInputPracticeSwap(side, 7) | a->ha);
                 if (g_415960)
                     a2 = 0x100;
                 if (g_gameMode == 7) {
@@ -244,7 +244,7 @@ void FUN_001325d0(Task *task)
                 }
                 a->ha = 0;
             } else {
-                a->ha |= FUN_00171be0(side, 7);
+                a->ha |= pad_getSlotInputPracticeSwap(side, 7);
             }
 
             switch (a->bc) {
@@ -253,13 +253,13 @@ void FUN_001325d0(Task *task)
             case 0: n = 1; break;
             }
 
-            s1 = FUN_00171be0(side, 2);
+            s1 = pad_getSlotInputPracticeSwap(side, 2);
             if (g_415960)
                 s1 = 0x100;
             for (i = 0; i < n; i++) {
                 a->h4 = (&a->bd)[i];
                 if ((s1 & 0xCF00) && !menu_isCharaUnavailable(side, a->h4, 1)) {
-                    s1 = FUN_00171be0(side, 1);
+                    s1 = pad_getSlotInputPracticeSwap(side, 1);
                     if (g_415960)
                         s1 = 0x100;
                     s1 &= 0xDFFF;

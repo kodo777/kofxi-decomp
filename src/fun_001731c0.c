@@ -9,8 +9,9 @@ typedef struct {
 
 extern Slot1731c0 D_9B48C0[];
 
-/* FUN_001731c0 0x1731C0, 160 bytes */
-void FUN_001731c0(int i)
+/* pad_clearUnflaggedHoldTimes 0x1731C0, 160 bytes */
+/* desc: Zeroes each of a slot's six button hold counters whose keep flag (0x100 to 0x2000) is not set. */
+void pad_clearUnflaggedHoldTimes(int i)
 {
     Slot1731c0 *p = &D_9B48C0[i];
     if (!(p->flags & 0x100)) {

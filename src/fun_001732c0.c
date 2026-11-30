@@ -11,6 +11,6 @@ extern Slot1732c0 D_9B48C0[];
 /* desc: Clears the masked flag bits in a player's input slot. */
 void pad_clearSlotFlags(int i, unsigned short mask)
 {
-    FUN_001717c0();
+    pad_slotAccessStub();
     D_9B48C0[i].flags &= ~mask;
 }

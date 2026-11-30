@@ -19,10 +19,10 @@ short FUN_00165a20(char *a)
     }
     r = -1;
     if (*(unsigned char *)(a + 0x281) & 0x10) {
-        r = FUN_00165af0(a, (unsigned char)(b + 2));
+        r = actor_tryCommandMoves(a, (unsigned char)(b + 2));
     }
     if (r == -1) {
-        r = FUN_00165af0(a, b);
+        r = actor_tryCommandMoves(a, b);
     }
     if (r < 0) {
         r = -1;

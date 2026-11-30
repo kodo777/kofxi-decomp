@@ -23,7 +23,8 @@ typedef struct S173b30 {
     unsigned short f26;
 } S173b30;
 
-int FUN_00173b30(S173b30 *p)
+/* desc: Sets one sprite layer record to its default field values. */
+int actor_initSpriteLayer(S173b30 *p)
 {
     p->f10 = 1;
     p->f11 = 0;

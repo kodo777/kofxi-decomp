@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001735d0 0x1735D0, 128 bytes */
-int FUN_001735d0(unsigned int a, unsigned short b, unsigned short c, int d)
+/* pad_matchInputMask 0x1735D0, 128 bytes */
+/* desc: Tests an input value against required and allowed button masks, requiring all or any of the required bits. */
+int pad_matchInputMask(unsigned int a, unsigned short b, unsigned short c, int d)
 {
     unsigned short x;
     if (a != 0) {

@@ -285,10 +285,10 @@ void snd_SoundFadeTask(int *);                                                  
 void snd_controlFade(unsigned char, unsigned char);                                           /* 0x14E250 */
 void snd_startFade0(void);                                                                   /* 0x14E340 */
 void result_commitRecordStub(int);                                                                    /* 0x1502A0 */
-void FUN_001503a0(void);                                                                   /* 0x1503A0 */
+void result_initRankings(void);                                                                   /* 0x1503A0 */
 void result_initScoreRankings(void);                                                                   /* 0x1503E0 */
 void result_initStreakRankings(void);                                                                   /* 0x150570 */
-void FUN_001507a0(void);                                                                   /* 0x1507A0 */
+void pad_resetButtonConfig(void);                                                                   /* 0x1507A0 */
 void stage_buildRandomOrder(void);                                                                   /* 0x1507E0 */
 void stage_selectForFight(void);                                                                   /* 0x150940 */
 void stage_createTasks(void);                                                                   /* 0x150CC0 */
@@ -416,7 +416,7 @@ void counters_clear(void);                                                      
 int FUN_001659a0(int);                                                                     /* 0x1659A0 */
 int FUN_001659e0(int);                                                                     /* 0x1659E0 */
 short FUN_00165a20(char *);                                                                /* 0x165A20 */
-int FUN_00165af0(char *, int);                                                             /* 0x165AF0 */
+int actor_tryCommandMoves(char *, int);                                                             /* 0x165AF0 */
 void FUN_001662c0(char *);                                                                 /* 0x1662C0 */
 int FUN_001662d0(char *);                                                                  /* 0x1662D0 */
 int FUN_00166670(char *, unsigned short, unsigned char);                                   /* 0x166670 */
@@ -561,24 +561,24 @@ void scene_ContinueCountdownLoop(int);                                          
 void scene_ContinueRelease(void);                                                                   /* 0x171160 */
 void scene_CntDemoBDirectorTask(int);                                                                    /* 0x1711B0 */
 void scene_CntDemoBRelease(void);                                                                   /* 0x171790 */
-void FUN_001717c0(void);                                                                   /* 0x1717C0 */
+void pad_slotAccessStub(void);                                                                   /* 0x1717C0 */
 void fx_initAll8(void);                                                                    /* 0x1717D0 */
 int actor_getPadSlot(int);                                                                     /* 0x171AB0 */
 void side_clearStatSlot(int);                                                                    /* 0x171AD0 */
-unsigned int FUN_00171be0(int, unsigned int);                                              /* 0x171BE0 */
+unsigned int pad_getSlotInputPracticeSwap(int, unsigned int);                                              /* 0x171BE0 */
 unsigned short pad_getButtons(int, int);                                                     /* 0x171CB0 */
-unsigned short FUN_00171f40(int);                                                          /* 0x171F40 */
-void FUN_001726b0(void);                                                                   /* 0x1726B0 */
-void FUN_001726f0(int);                                                                    /* 0x1726F0 */
-void FUN_001731c0(int);                                                                    /* 0x1731C0 */
-void FUN_00173260(int, unsigned short);                                                    /* 0x173260 */
+unsigned short pad_getLastSlotDirection(int);                                                          /* 0x171F40 */
+void pad_clearAllUnflaggedHoldTimes(void);                                                                   /* 0x1726B0 */
+void pad_updateSlotUnlessLocked(int);                                                                    /* 0x1726F0 */
+void pad_clearUnflaggedHoldTimes(int);                                                                    /* 0x1731C0 */
+void pad_setSlotFlags(int, unsigned short);                                                    /* 0x173260 */
 void pad_clearSlotFlags(int, unsigned short);                                                    /* 0x1732C0 */
-int FUN_00173650(int, unsigned short, unsigned short, int);                                /* 0x173650 */
-int FUN_001737a0(int);                                                                     /* 0x1737A0 */
+int pad_checkSlotHoldTimes(int, unsigned short, unsigned short, int);                                /* 0x173650 */
+int actor_isUnknownDrawId(int);                                                                     /* 0x1737A0 */
 void FUN_00173890(void);                                                                   /* 0x173890 */
 void actor_resetDrawQueue(void);                                                                   /* 0x1738A0 */
 void actor_flushDrawQueue(void);                                                                   /* 0x1739C0 */
-int FUN_00173ac0(char *, int);                                                             /* 0x173AC0 */
+int actor_initSpriteLayers(char *, int);                                                             /* 0x173AC0 */
 int actor_copySpriteLayer(unsigned char *, unsigned char *);                                        /* 0x173B90 */
 void FUN_00174c70(int, int, int);                                                          /* 0x174C70 */
 void FUN_001755e0(unsigned char *, void *);                                                /* 0x1755E0 */

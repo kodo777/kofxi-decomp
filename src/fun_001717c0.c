@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001717c0 0x1717C0, 16 bytes */
-void FUN_001717c0(void)
+/* pad_slotAccessStub 0x1717C0, 16 bytes */
+/* desc: Empty function called by the input slot accessors before they touch a slot. */
+void pad_slotAccessStub(void)
 {
 }

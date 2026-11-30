@@ -32,7 +32,7 @@ void actor_initCommonWork(int a, short b, char *p)
     *(p + 0x4f0) = 0;
     actor_resetSlots3B0(p);
     FUN_0012e8f0((short *)(p + 0x28c), FUN_0012e8c0(*(int *)(p + 0xdc)));
-    FUN_00173ac0(p + 0x29c, 3);
+    actor_initSpriteLayers(p + 0x29c, 3);
     FUN_0015ed70(p + 0x268);
     actor_clearMoveVector(p);
     FUN_0017e9c0(p);

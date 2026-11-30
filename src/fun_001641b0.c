@@ -2,7 +2,7 @@
 
 extern void actor_initCommonWork();
 extern int FUN_0012e8f0();
-extern void FUN_00173b30();
+extern void actor_initSpriteLayer();
 extern void FUN_001601c0();
 extern unsigned char *side_getMemberActor();
 extern char g_3d0a18[];
@@ -101,8 +101,8 @@ c2:
     *(int *)(s0 + 172) = 0;
     s0[217] = 0;
     *(int *)(s0 + 168) = 1;
-    FUN_00173b30(s0 + 668);
-    FUN_00173b30(s0 + 708);
-    FUN_00173b30(s0 + 748);
+    actor_initSpriteLayer(s0 + 668);
+    actor_initSpriteLayer(s0 + 708);
+    actor_initSpriteLayer(s0 + 748);
     *(int *)(s0 + 1524) = 0;
 }

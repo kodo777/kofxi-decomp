@@ -10,15 +10,16 @@ typedef struct {
 
 extern Slot171f40 D_9B48C0[];
 
-/* FUN_00171f40 0x171F40, 176 bytes */
-unsigned short FUN_00171f40(int i)
+/* pad_getLastSlotDirection 0x171F40, 176 bytes */
+/* desc: Returns the most recent nonzero low (direction) byte found in a slot's input history, or 0. */
+unsigned short pad_getLastSlotDirection(int i)
 {
     Slot171f40 *p;
     unsigned short n;
     int v;
     int z;
 
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = &D_9B48C0[i];
     for (n = 0; n < 64; n++) {
         v = p->e[(unsigned short)((p->head - n + 64) % 64)].v;

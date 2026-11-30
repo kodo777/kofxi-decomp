@@ -7,7 +7,7 @@ extern char scene_TitleMenu[];
 /* desc: Resets the game subsystems on a soft reset and goes to the title menu. */
 void sys_resetToTitle(void)
 {
-    FUN_001507a0();
+    pad_resetButtonConfig();
     gfx_loadResidentImages();
     FUN_00154700();
     result_resetState();

@@ -2,8 +2,9 @@
 
 extern unsigned char D_9B48C0[];        /* 0x9B48C0, 0x22E-byte records */
 
-/* FUN_00171be0 0x171BE0, 208 bytes */
-unsigned int FUN_00171be0(int a, unsigned int b)
+/* pad_getSlotInputPracticeSwap 0x171BE0, 208 bytes */
+/* desc: Returns the requested input word of a player's slot, flipping the side index in practice mode when the mask allows. */
+unsigned int pad_getSlotInputPracticeSwap(int a, unsigned int b)
 {
     unsigned short *p;
 

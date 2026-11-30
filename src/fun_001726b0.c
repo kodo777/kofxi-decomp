@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-/* FUN_001726b0 0x1726B0, 64 bytes */
-void FUN_001726b0(void)
+/* pad_clearAllUnflaggedHoldTimes 0x1726B0, 64 bytes */
+/* desc: Per-frame loop over the eight input slots that clears the button hold counters not flagged to be kept. */
+void pad_clearAllUnflaggedHoldTimes(void)
 {
     int i = 0;
     do {
-        FUN_001731c0(i);
+        pad_clearUnflaggedHoldTimes(i);
         i++;
     } while (i < 8);
 }

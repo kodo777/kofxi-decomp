@@ -12,7 +12,7 @@ extern Slot171b30 D_9B48C0[];
 unsigned short pad_getSlotInput(int i, unsigned int k)
 {
     Slot171b30 *p;
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = &D_9B48C0[i];
     switch (k) {
     case 0: return p->f2;

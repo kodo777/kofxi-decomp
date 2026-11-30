@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001737a0 0x1737A0, 240 bytes */
-int FUN_001737a0(int a)
+/* actor_isUnknownDrawId 0x1737A0, 240 bytes */
+/* desc: Returns 1 when the high bits of an actor id match none of the known category values. */
+int actor_isUnknownDrawId(int a)
 {
     int v = a & ~0xFF;
     if (v != 0x4000 && v != 0x40000 && v != 0x20000 && v != 0x10000 &&

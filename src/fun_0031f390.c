@@ -26,6 +26,6 @@ void sys_updateFrame(void) {
         actor_flushDrawQueue();
     }
     if (g_9e9738 == 0) {
-        FUN_001726b0();
+        pad_clearAllUnflaggedHoldTimes();
     }
 }

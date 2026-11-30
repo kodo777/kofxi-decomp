@@ -6,7 +6,7 @@ void actor_addToDrawQueue(Actor *p)
 {
     if (((int *)p) != 0) {
         if ((unsigned)g_9b6dc0 < 128) {
-            if (FUN_001737a0(p->id) != 0) {
+            if (actor_isUnknownDrawId(p->id) != 0) {
                 FUN_001a0560();
             }
             g_9b6bc0[g_9b6dc0++] = (int)((int *)p);

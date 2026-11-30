@@ -15,10 +15,11 @@ static inline unsigned short slotA(Slot171d40 *p, unsigned short k)
     return p->e[k].a;
 }
 
-/* FUN_00171d40 0x171D40, 512 bytes */
+/* pad_getSlotHistoryInput 0x171D40, 512 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-unsigned short FUN_00171d40(int pl, int mode, int n)
+/* desc: Returns the requested input kind (held, pressed, released and so on) from a slot's history a given number of entries back. */
+unsigned short pad_getSlotHistoryInput(int pl, int mode, int n)
 {
     volatile unsigned short extra[12];
     Slot171d40 *p;
@@ -32,7 +33,7 @@ unsigned short FUN_00171d40(int pl, int mode, int n)
     unsigned short prs;
     unsigned short ex = extra[5];
 
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = &D_9B48C0[pl];
     i0 = (p->head - n + 64) % 64;
     k = (unsigned short)i0;

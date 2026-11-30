@@ -133,7 +133,7 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
             int a0 = (v & 0xc) >> 2;
             int a1 = (v & 0x30) >> 4;
             if (a1 == g_sides[a0].b28)
-                FUN_00173260(a0, 6);
+                pad_setSlotFlags(a0, 6);
             break;
         }
         }

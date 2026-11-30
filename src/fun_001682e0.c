@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "divcheck.h"
 
-extern int FUN_00171d40(int a, int b, int c);
+extern int pad_getSlotHistoryInput(int a, int b, int c);
 
 /* FUN_001682e0 0x1682E0, 320 bytes */
 int FUN_001682e0(int a, unsigned short mask, int div, int all)
@@ -12,9 +12,9 @@ int FUN_001682e0(int a, unsigned short mask, int div, int all)
     int limit = 60 / div;
 
     for (i = 0; i < 64; i++) {
-        unsigned short bits = FUN_00168280((unsigned short)FUN_00171d40(a, 2, i));
+        unsigned short bits = FUN_00168280((unsigned short)pad_getSlotHistoryInput(a, 2, i));
         int hit;
-        sum += (unsigned short)FUN_00171d40(a, 6, i);
+        sum += (unsigned short)pad_getSlotHistoryInput(a, 6, i);
         hit = 0;
         if (all) {
             if (mask == (mask & bits))

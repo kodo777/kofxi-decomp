@@ -8,8 +8,8 @@ extern char D_3441F0[];
 /* desc: Called by sys_main to reset the game subsystems and choose the first scene. */
 void sys_initGame(void)
 {
-    FUN_001503a0();
-    FUN_001507a0();
+    result_initRankings();
+    pad_resetButtonConfig();
     gfx_loadResidentImages();
     FUN_001549b0();
     FUN_00154700();

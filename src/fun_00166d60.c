@@ -17,9 +17,9 @@ int FUN_00166d60(char *a, char *b)
         unsigned short d = *(unsigned short *)(b + 0x12);
         if (d != 0) {
             if (*(unsigned short *)(b + 0xe) & 2) {
-                return FUN_00173650(r, *(unsigned short *)(b + 8), d, 1);
+                return pad_checkSlotHoldTimes(r, *(unsigned short *)(b + 8), d, 1);
             } else {
-                return FUN_00173650(r, *(unsigned short *)(b + 8), d, 0);
+                return pad_checkSlotHoldTimes(r, *(unsigned short *)(b + 8), d, 0);
             }
         }
     }

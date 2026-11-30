@@ -8,12 +8,13 @@ typedef struct Slot173650 {
 
 extern Slot173650 D_9B48C0[];
 
-/* FUN_00173650 0x173650, 336 bytes */
-int FUN_00173650(int i, unsigned short a, unsigned short b, int all)
+/* pad_checkSlotHoldTimes 0x173650, 336 bytes */
+/* desc: Tests whether any or all of the masked buttons have been held for at least the given number of frames. */
+int pad_checkSlotHoldTimes(int i, unsigned short a, unsigned short b, int all)
 {
     unsigned short m = 0;
     Slot173650 *p;
-    FUN_001717c0();
+    pad_slotAccessStub();
     p = &D_9B48C0[i];
     if (b <= p->v[0]) m |= 0x100;
     if (b <= p->v[1]) m |= 0x200;
