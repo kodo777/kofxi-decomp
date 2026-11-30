@@ -17,7 +17,7 @@ void FUN_0017df70(void *arg0)
     unsigned char *pb;
 
     for (i = 0; i < 4; i++)
-        flags = (flags | pad_getSlotInput(FUN_00171ab0(i), 2)) & 0xffff;
+        flags = (flags | pad_getSlotInput(actor_getPadSlot(i), 2)) & 0xffff;
     p = *(unsigned char **)((char *)arg0 + 0x10);
     id = *p;
     off = id * sizeof(Side);

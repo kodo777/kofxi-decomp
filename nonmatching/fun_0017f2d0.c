@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern float math_fabsf(float x);
-extern int FUN_00183ad0(void *p);
+extern int actor_getAnimGroup(void *p);
 extern signed char g_9b4070[];
 typedef struct FadeEnt2 {
     signed char mode;
@@ -86,7 +86,7 @@ void FUN_0017f2d0(void)
                     a->d50 = 0;
                     b->d50 = 0;
                 } else if (!(a->f490 & 0x2000)) {
-                    if (k == 0 || FUN_00183ad0(b) == 2) {
+                    if (k == 0 || actor_getAnimGroup(b) == 2) {
                         a->x = a->x + (short)b->d50;
                         b->d50 = 0;
                     }

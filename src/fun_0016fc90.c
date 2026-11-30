@@ -6,10 +6,11 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_0016fc90 0x16FC90, 288 bytes */
-void FUN_0016fc90(int *arg)
+/* actor_enterState44000EmptyMember 0x16FC90, 288 bytes */
+/* desc: State entry that sets state bits 0x44000, zeroes the member's side value and sets the actor's s4d4 to 1200. */
+void actor_enterState44000EmptyMember(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i, k;
@@ -23,7 +24,7 @@ void FUN_0016fc90(int *arg)
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     obj->flags270 |= 0x4000;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     k = (obj->id & 0xC) >> 2;
     g_sides[k & 0xff].h30[(obj->id & 0x30) >> 4] = 0;
     obj->s4d4 = 1200;

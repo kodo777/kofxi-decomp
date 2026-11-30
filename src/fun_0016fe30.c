@@ -2,10 +2,11 @@
 extern void FUN_00141b90(void *);
 #include "actor.h"
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_0016fe30 0x16FE30, 112 bytes */
-void FUN_0016fe30(int *arg)
+/* actor_enterStateClearFlags270 0x16FE30, 112 bytes */
+/* desc: State entry that clears the entry flags and all of flags270, then resets branch and contact state. */
+void actor_enterStateClearFlags270(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -13,6 +14,6 @@ void FUN_0016fe30(int *arg)
     obj->flags270 = 0;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

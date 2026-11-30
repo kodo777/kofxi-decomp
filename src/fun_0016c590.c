@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *p);
 extern void actor_beginStateEntry(void *p);
 extern void FUN_0018cc50(int a, int b, int c, void *d);
 extern unsigned int actor_getSide(int a);
-extern void FUN_0017ec50(void *p);
+extern void actor_resetBranchContactState(void *p);
 
 /* actor_enterState20000400 0x16C590, 192 bytes */
 /* desc: State entry handler that sets state bits 0x20000400 and loads motion parameters (mode 1, scale 3). */
@@ -23,6 +23,6 @@ void actor_enterState20000400(int *arg0)
     side = actor_getSide(s->id) & 0xFF;
     g_sides[side].b07 = 0;
     s->flags270 |= 0x4000;
-    FUN_0017ec50(s);
+    actor_resetBranchContactState(s);
     FUN_00141b90(s);
 }

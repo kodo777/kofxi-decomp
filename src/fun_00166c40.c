@@ -6,7 +6,7 @@ extern int FUN_001735d0(int a, unsigned short b, unsigned short c, unsigned shor
 int FUN_00166c40(int obj, unsigned short *b)
 {
     int v;
-    int h = FUN_00171ab0(*(int *)(obj + 0xDC));
+    int h = actor_getPadSlot(*(int *)(obj + 0xDC));
     unsigned char *p = (unsigned char *)b;
 
     if ((b[0xE] & 0x100) && p[0x28] != 0)

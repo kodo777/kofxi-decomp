@@ -3,10 +3,11 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 #include "scene.h"
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_00170480 0x170480, 272 bytes */
-void FUN_00170480(int *arg)
+/* actor_enterState20000KeepStateRefill 0x170480, 272 bytes */
+/* desc: State entry that adds state bit 0x20000 without beginning a new state entry, arms the side timer and refills the values. */
+void actor_enterState20000KeepStateRefill(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -22,6 +23,6 @@ void FUN_00170480(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

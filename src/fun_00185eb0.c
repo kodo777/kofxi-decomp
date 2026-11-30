@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00185eb0 0x185EB0, 96 bytes: swaps two member order bytes of a side and the members' back-indices */
-void FUN_00185eb0(int side, int a, int b) {
+/* side_swapMemberOrder 0x185EB0, 96 bytes: swaps two member order bytes of a side and the members' back-indices */
+/* desc: Swaps two entries of a side's member order and updates each member's position index. */
+void side_swapMemberOrder(int side, int a, int b) {
     int off = side * 0x248;
     unsigned char *ord = (unsigned char *)((char *)&g_sides[0].b28 + off);
     unsigned char x = ord[a];

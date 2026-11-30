@@ -15,7 +15,7 @@ int FUN_00188710(char *p)
     int r = 0;
 
     if (!(*(unsigned int *)(p + 0x49c) & 0x08000100)) {
-        r = pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
+        r = pad_getSlotInput(actor_getPadSlot(*(int *)(p + 0xdc)), 1);
     }
     if (*(unsigned int *)(p + 0x494) & 1) {
         return -1;

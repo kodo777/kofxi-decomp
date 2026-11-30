@@ -2,8 +2,9 @@
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
-/* FUN_0017e6e0 0x17E6E0, 160 bytes */
-void FUN_0017e6e0(char *obj)
+/* actor_updatePartnerBranches 0x17E6E0, 160 bytes */
+/* desc: Fetches the side member's actor and starts the partner animation chosen by its flag branches or its queued one. */
+void actor_updatePartnerBranches(char *obj)
 {
     char *p = (char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220));
     short r;

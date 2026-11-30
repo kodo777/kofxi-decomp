@@ -22,10 +22,10 @@ short FUN_00188a00(HitObj *o)
   short r = -1;
   unsigned short k = 0;
   int s;
-  int h = FUN_00171ab0(o->id);
+  int h = actor_getPadSlot(o->id);
   if (!(o->f49c & 0x08000100))
   {
-    h = FUN_00171ab0(o->id);
+    h = actor_getPadSlot(o->id);
     k = pad_getSlotInput(h, 1);
   }
   if (o->f494 & 1)

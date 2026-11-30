@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern short FUN_00181ac0(char *p);
+extern short actor_checkInterrupts(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
@@ -11,7 +11,7 @@ void FUN_00186570(char *obj)
     short r;
     p = *(char **)((char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220)) + 16);
     FUN_00186e70(p);
-    r = FUN_00181ac0(p);
+    r = actor_checkInterrupts(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);

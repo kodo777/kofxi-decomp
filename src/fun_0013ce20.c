@@ -8,7 +8,7 @@ void com_inputGuardByHeight(int *a, unsigned char *b)
 {
     int r;
     a[143] |= 0x80;
-    r = FUN_00171ab0(a[55]);
+    r = actor_getPadSlot(a[55]);
     switch (s_3dc770[b[516]]) {
     case 1:
     case 2:

@@ -4,10 +4,11 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_00170890 0x170890, 224 bytes */
-void FUN_00170890(int *arg)
+/* actor_enterStateFlag10000000 0x170890, 224 bytes */
+/* desc: State entry that sets flags498 bit 0x10000000 and arms the 600 side timer. */
+void actor_enterStateFlag10000000(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -20,6 +21,6 @@ void FUN_00170890(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

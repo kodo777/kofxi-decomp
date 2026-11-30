@@ -6,10 +6,11 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_0016f9b0 0x16F9B0, 272 bytes */
-void FUN_0016f9b0(int *arg)
+/* actor_enterState12000Timed 0x16F9B0, 272 bytes */
+/* desc: State entry that sets state bits 0x12000 and arms the side timers without creating the tool-back effect. */
+void actor_enterState12000Timed(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -25,6 +26,6 @@ void FUN_0016f9b0(int *arg)
     g_sides[i].b07 = 0;
     obj->flags270 |= 0x4000;
     obj->b8c |= 0x3C;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

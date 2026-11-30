@@ -6,7 +6,7 @@ int FUN_00166e20(int a, unsigned short *b)
 {
     int r;
     int f = 0;
-    r = FUN_00171ab0(*(int *)(a + 0xdc));
+    r = actor_getPadSlot(*(int *)(a + 0xdc));
     if (b[2] < 35) {
         if (b[7] & 0x100) {
             f = 1;

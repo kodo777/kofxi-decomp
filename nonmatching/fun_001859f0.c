@@ -116,9 +116,9 @@ void FUN_001859f0(unsigned char *p, short arg1)
         g_sides[*p].b03 = s1;
         g_sides[*p].h36 = 600;
         if (s7 == 3) {
-            FUN_00185f10(*p);
+            side_rotateMemberOrder(*p);
         } else {
-            FUN_00185eb0(*p, 0, s8);
+            side_swapMemberOrder(*p, 0, s8);
         }
     }
 }

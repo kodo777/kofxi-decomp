@@ -10,8 +10,9 @@ typedef struct Obj {
     int (*fnB[6])(struct Obj *);
 } Obj;
 
-/* FUN_00182c60 0x182C60, 224 bytes */
-int FUN_00182c60(Obj *o, int mode)
+/* actor_runBranchCallbacks 0x182C60, 224 bytes */
+/* desc: Calls one of the two branch callback lists and returns 1 as soon as a callback succeeds. */
+int actor_runBranchCallbacks(Obj *o, int mode)
 {
     int i;
     switch ((unsigned char)mode) {

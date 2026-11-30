@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 extern void actor_beginStateEntry(void *);
 typedef struct { char a[0x248]; } Row;
 
@@ -23,7 +23,7 @@ void actor_enterState2000Slot53(int *arg)
     o->flags270 &= 0x600;
     i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(o, i);
+    actor_resetBranchContactState(o, i);
     stage_setSideFlag((o->id & 0xC) >> 2, 0);
     ((Row *)((char *)g_sides + 0x164))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;
     ((Row *)((char *)g_sides + 0x165))[(o->id & 0xC) >> 2].a[((o->id & 0x30) >> 4) * 0x20] = 0;

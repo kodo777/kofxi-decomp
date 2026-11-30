@@ -5,7 +5,7 @@ extern char *side_getMemberActor(int p);
 extern void actor_resetSlots3B0(char *o);
 extern void actor_startPartnerAnim(char *o);
 extern void actor_updateFlagHandlers(char *o);
-extern short FUN_00181ac0(char *o);
+extern short actor_checkInterrupts(char *o);
 extern void *charRes_get(int);
 
 /* actor_memberEnterFromEdge 0x186BA0, 416 bytes */
@@ -40,7 +40,7 @@ void actor_memberEnterFromEdge(char *a)
         s = 0;
     }
     if (s) {
-        r = FUN_00181ac0(o);
+        r = actor_checkInterrupts(o);
         if (r != -1) {
             *(short *)(o + 240) = r;
             actor_startPartnerAnim(o);

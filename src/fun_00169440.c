@@ -11,7 +11,7 @@ extern char s_361f50[];
 unsigned short FUN_00169440(char *o)
 {
     unsigned char idx;
-    unsigned short s0 = FUN_00168420(FUN_00171ab0(*(int *)(o + 0xdc)));
+    unsigned short s0 = FUN_00168420(actor_getPadSlot(*(int *)(o + 0xdc)));
 
     if (g_gameMode == 7) {
         if (((*(unsigned int *)(o + 0xdc) & 0xc) >> 2) == g_9e9720) {

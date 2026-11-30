@@ -66,7 +66,7 @@ struct O1810 {
     short f5f8[1];
 };
 
-extern void FUN_00185fc0(O1810 *p);
+extern void side_setContactClass(O1810 *p);
 extern void FUN_001899a0(O1810 *p);
 extern void FUN_0019f580(void *d, void *s, int n);
 extern void actor_resetMoveState(O1810 *p);
@@ -75,7 +75,7 @@ extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
 extern short actor_applyHitEntry(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned short *out);
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
-extern short FUN_00180640(O1810 *a, void *b);
+extern short actor_getActivationMove(O1810 *a, void *b);
 extern void FUN_0018b4f0(O1810 *p);
 extern int actor_needsTurnAround(O1810 *p);
 extern void FUN_00180130(O1810 *p);
@@ -107,7 +107,7 @@ short actor_checkContactType1(O1810 *o)
 
     o->f4eb = 0;
     if (o->f35c == 1)
-        FUN_00185fc0(o);
+        side_setContactClass(o);
     if (o->f36c == 1) {
         s = o->f374;
         o->f498 &= ~0xc00;
@@ -192,7 +192,7 @@ short actor_checkContactType1(O1810 *o)
             o->f530 |= 0x1000;
             o->f57d = 0;
         } else {
-            r = o->f50c = FUN_00180640(o, &o->f36c);
+            r = o->f50c = actor_getActivationMove(o, &o->f36c);
             o->f57d = actor_lookupHitStopValue(o, 0, 1);
         }
         if (o->f530 & 0x400) {

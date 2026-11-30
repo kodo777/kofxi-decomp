@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int);
-extern int FUN_00171ab0(int);
+extern int actor_getPadSlot(int);
 extern int FUN_0016a220(int a, int b, int c, int d);
 
 /* FUN_0016a6b0 0x16A6B0, 160 bytes */
@@ -18,7 +18,7 @@ int FUN_0016a6b0(char *obj)
     if (s0 == 0) {
         return 0;
     }
-    r = FUN_00171ab0(*(int *)(obj + 0xdc));
+    r = actor_getPadSlot(*(int *)(obj + 0xdc));
     ec = *(unsigned short *)(s0 + 0xec);
     for (i = 0, p = s0; i < 2; i++, p += 0x1c) {
         if (*(unsigned short *)(p + 0x3ba) == ec) {

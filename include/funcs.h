@@ -527,28 +527,28 @@ void actor_enterState4000Slot63(int *);                                         
 void actor_enterState2000Slot64(int *);                                                                  /* 0x16F0C0 */
 void actor_enterState2000Slot65(int *);                                                                  /* 0x16F230 */
 void FUN_0016f320(int *);                                                                  /* 0x16F320 */
-void FUN_0016f3d0(int *);                                                                  /* 0x16F3D0 */
-void FUN_0016f500(int *);                                                                  /* 0x16F500 */
-void FUN_0016f630(int *);                                                                  /* 0x16F630 */
-void FUN_0016f800(int *);                                                                  /* 0x16F800 */
-void FUN_0016f9b0(int *);                                                                  /* 0x16F9B0 */
-void FUN_0016fac0(int *);                                                                  /* 0x16FAC0 */
-void FUN_0016fbf0(int *);                                                                  /* 0x16FBF0 */
-void FUN_0016fc90(int *);                                                                  /* 0x16FC90 */
-void FUN_0016fdb0(int *);                                                                  /* 0x16FDB0 */
-void FUN_0016fe30(int *);                                                                  /* 0x16FE30 */
-void FUN_0016fea0(int *);                                                                  /* 0x16FEA0 */
-void FUN_0016ff20(int *);                                                                  /* 0x16FF20 */
-void FUN_00170030(int *);                                                                  /* 0x170030 */
-void FUN_00170150(int *);                                                                  /* 0x170150 */
-void FUN_00170230(int *);                                                                  /* 0x170230 */
-void FUN_00170350(int *);                                                                  /* 0x170350 */
-void FUN_00170480(int *);                                                                  /* 0x170480 */
+void actor_enterState12000ToolBack(int *);                                                                  /* 0x16F3D0 */
+void actor_enterState12000GroundRefill(int *);                                                                  /* 0x16F500 */
+void actor_enterState44000ClearMember(int *);                                                                  /* 0x16F630 */
+void actor_enterState44000StageFlag(int *);                                                                  /* 0x16F800 */
+void actor_enterState12000Timed(int *);                                                                  /* 0x16F9B0 */
+void actor_enterState12000GroundRefillClear8c(int *);                                                                  /* 0x16FAC0 */
+void actor_enterState44000(int *);                                                                  /* 0x16FBF0 */
+void actor_enterState44000EmptyMember(int *);                                                                  /* 0x16FC90 */
+void actor_enterStateKeepBits(int *);                                                                  /* 0x16FDB0 */
+void actor_enterStateClearFlags270(int *);                                                                  /* 0x16FE30 */
+void actor_enterStateSetFlag800(int *);                                                                  /* 0x16FEA0 */
+void actor_enterState20000Refill(int *);                                                                  /* 0x16FF20 */
+void actor_enterState20000Flag800000(int *);                                                                  /* 0x170030 */
+void actor_enterState20000SideRefill(int *);                                                                  /* 0x170150 */
+void actor_enterState20000TimedRefill(int *);                                                                  /* 0x170230 */
+void actor_enterState20000Flag1000000(int *);                                                                  /* 0x170350 */
+void actor_enterState20000KeepStateRefill(int *);                                                                  /* 0x170480 */
 void FUN_00170590(void);                                                                   /* 0x170590 */
-void FUN_001705a0(int *);                                                                  /* 0x1705A0 */
-void FUN_00170650(int *);                                                                  /* 0x170650 */
-void FUN_00170780(int *);                                                                  /* 0x170780 */
-void FUN_00170890(int *);                                                                  /* 0x170890 */
+void actor_enterState10000(int *);                                                                  /* 0x1705A0 */
+void actor_enterState20000GroundRefill(int *);                                                                  /* 0x170650 */
+void actor_enterState40000(int *);                                                                  /* 0x170780 */
+void actor_enterStateFlag10000000(int *);                                                                  /* 0x170890 */
 void FUN_00170970(unsigned char *);                                                        /* 0x170970 */
 void scene_Continue(int);                                                                  /* 0x1709D0 */
 void scene_ContinueLoop(int);                                                                    /* 0x170A90 */
@@ -563,7 +563,7 @@ void scene_CntDemoBDirectorTask(int);                                           
 void scene_CntDemoBRelease(void);                                                                   /* 0x171790 */
 void FUN_001717c0(void);                                                                   /* 0x1717C0 */
 void fx_initAll8(void);                                                                    /* 0x1717D0 */
-int FUN_00171ab0(int);                                                                     /* 0x171AB0 */
+int actor_getPadSlot(int);                                                                     /* 0x171AB0 */
 void side_clearStatSlot(int);                                                                    /* 0x171AD0 */
 unsigned int FUN_00171be0(int, unsigned int);                                              /* 0x171BE0 */
 unsigned short pad_getButtons(int, int);                                                     /* 0x171CB0 */
@@ -677,7 +677,7 @@ void side_directorWaitStart(void *);                                            
 void side_directorResultPose(int);                                                                    /* 0x17E2D0 */
 void side_directorResultWait(int *);                                                                  /* 0x17E540 */
 void side_directorIdle(void);                                                                   /* 0x17E6D0 */
-void FUN_0017e6e0(char *);                                                                 /* 0x17E6E0 */
+void actor_updatePartnerBranches(char *);                                                                 /* 0x17E6E0 */
 void FUN_0017e780(void);                                                                   /* 0x17E780 */
 void actor_stepAnimAndMove(char *, int);                                                            /* 0x17E790 */
 void actor_queueDraw(void);                                                                   /* 0x17E800 */
@@ -685,7 +685,7 @@ void FUN_0017e810(int);                                                         
 void actor_clearLinkedPairs(void);                                                                   /* 0x17E850 */
 void file_freeGamePlayBuffers(void);                                                                   /* 0x17E940 */
 void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
-void FUN_0017fa60(char *);                                                                 /* 0x17FA60 */
+void actor_updatePartnerCountdown(char *);                                                                 /* 0x17FA60 */
 void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
 int FUN_00180190(char *, char *);                                                          /* 0x180190 */
 int FUN_00181cd0(void);                                                                    /* 0x181CD0 */
@@ -700,10 +700,10 @@ int FUN_001821e0(char *);                                                       
 int FUN_001822c0(unsigned char *);                                                         /* 0x1822C0 */
 int FUN_00182310(void);                                                                    /* 0x182310 */
 int FUN_00182320(void);                                                                    /* 0x182320 */
-void FUN_00182840(int *);                                                                  /* 0x182840 */
-int FUN_00183ad0(void *);                                                                  /* 0x183AD0 */
+void actor_startBranchScript(int *);                                                                  /* 0x182840 */
+int actor_getAnimGroup(void *);                                                                  /* 0x183AD0 */
 void FUN_00183c40(void);                                                                   /* 0x183C40 */
-short FUN_001844e0(char *);                                                                /* 0x1844E0 */
+short actor_checkReactionMove(char *);                                                                /* 0x1844E0 */
 void FUN_00184700(char *);                                                                 /* 0x184700 */
 void obj_clearFlagHandlers(int *, unsigned int);                                           /* 0x184BB0 */
 void com_updateMemberControl(char *);                                                                 /* 0x184CC0 */
@@ -714,8 +714,8 @@ short FUN_00185330(unsigned char *);                                            
 int FUN_00185400(char *);                                                                  /* 0x185400 */
 int FUN_00185970(char *);                                                                  /* 0x185970 */
 int FUN_001859c0(char *);                                                                  /* 0x1859C0 */
-void FUN_00185eb0(int, int, int);                                                          /* 0x185EB0 */
-void FUN_00185f10(int);                                                                    /* 0x185F10 */
+void side_swapMemberOrder(int, int, int);                                                          /* 0x185EB0 */
+void side_rotateMemberOrder(int);                                                                    /* 0x185F10 */
 void FUN_001860f0(void *);                                                                 /* 0x1860F0 */
 void FUN_00186450(char *);                                                                 /* 0x186450 */
 void FUN_00186570(char *);                                                                 /* 0x186570 */

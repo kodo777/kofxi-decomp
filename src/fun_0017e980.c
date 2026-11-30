@@ -10,7 +10,8 @@ typedef struct {
     int d[6];
 } Obj17e980;
 
-void FUN_0017e980(Obj17e980 *o) {
+/* desc: Zeroes the two branch callback counts and their six-entry lists. */
+void actor_clearBranchCallbacks(Obj17e980 *o) {
     o->a = 0;
     o->c = 0;
     o->b[0] = 0;

@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *);
+extern void actor_resetBranchContactState(void *);
 
 /* actor_enterState08Slot39 0x16D550, 288 bytes */
 /* desc: State entry handler (g_3631c0 slot 39) that sets state bit 0x8, sets flags494 0x200 and clears the member's m18/m19. */
@@ -19,7 +19,7 @@ void actor_enterState08Slot39(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj);
+    actor_resetBranchContactState(obj);
     g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;
     g_sides[(obj->id & 0xc) >> 2].member[(obj->id & 0x30) >> 4].m19 = 0;
     FUN_00141b90(obj);

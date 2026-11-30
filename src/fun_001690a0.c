@@ -16,7 +16,7 @@ unsigned short FUN_001690a0(char *p)
     if (*(unsigned int *)(p + 0x498) & 0x20) {
         return 0xffff;
     }
-    f = FUN_00168420(FUN_00171ab0(*(int *)(p + 0xdc)));
+    f = FUN_00168420(actor_getPadSlot(*(int *)(p + 0xdc)));
     idx = FUN_00168ce0(p);
     FUN_0016a000(p);
     if (*(unsigned int *)(p + 0x48c) & 0x380000) {

@@ -5,10 +5,11 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *);
+extern void actor_resetBranchContactState(void *);
 
-/* FUN_00170650 0x170650, 304 bytes */
-void FUN_00170650(int *arg)
+/* actor_enterState20000GroundRefill 0x170650, 304 bytes */
+/* desc: State entry that sets state bit 0x20000, puts the actor at height 0x2A0, arms the side timer and refills the values. */
+void actor_enterState20000GroundRefill(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     unsigned char i;
@@ -26,6 +27,6 @@ void FUN_00170650(int *arg)
     obj->s4d4 = 0;
     obj->flags270 &= 0x600;
     *((unsigned char *)&g_sides[0].b07 + (actor_getSide(obj->id) & 0xff) * 0x248) = 0;
-    FUN_0017ec50(obj);
+    actor_resetBranchContactState(obj);
     FUN_00141b90(obj);
 }

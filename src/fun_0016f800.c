@@ -5,11 +5,12 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int, int, int);
+extern void actor_resetBranchContactState(void *, int, int, int);
 extern void FUN_00189760(int, int, int, int, int);
 
-/* FUN_0016f800 0x16F800, 432 bytes */
-void FUN_0016f800(int *arg)
+/* actor_enterState44000StageFlag 0x16F800, 432 bytes */
+/* desc: State entry that sets state bits 0x44000, calls FUN_00189760, clears the stage side flag and two member bytes. */
+void actor_enterState44000StageFlag(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -27,7 +28,7 @@ void FUN_0016f800(int *arg)
     j = ((obj->id & 0xC) >> 2) & 0xff;
     g_sides[j].h2e = 1200;
     obj->flags270 |= 0x4000;
-    FUN_0017ec50(obj, j, 1200, i);
+    actor_resetBranchContactState(obj, j, 1200, i);
     obj->b8c |= 0x3C;
     obj->b8c |= 0x80;
     stage_setSideFlag((obj->id & 0xC) >> 2, 0);

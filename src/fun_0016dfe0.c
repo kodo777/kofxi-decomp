@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 extern void actor_beginStateEntry(void *);
 
 /* actor_enterState02000000 0x16DFE0, 160 bytes */
@@ -20,6 +20,6 @@ void actor_enterState02000000(int *arg)
     o->flags270 &= 0x600;
     i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(o, i);
+    actor_resetBranchContactState(o, i);
     FUN_00141b90(o);
 }

@@ -75,7 +75,7 @@ void FUN_00183c40(void)
                 s3 = (Act *)o[4];
                 q = s3->f268;
                 {
-                    int v = FUN_00171ab0(s3->id);
+                    int v = actor_getPadSlot(s3->id);
                     s1 = (s3->flags49c & 0x08000100) ? 0 : pad_getSlotInput(v, 1);
                 }
                 if (s1 == 6) {
@@ -86,7 +86,7 @@ void FUN_00183c40(void)
                     s2 = 0;
                 }
                 s0 = FUN_001837b0(s3, i);
-                mode = FUN_00183ad0(s3);
+                mode = actor_getAnimGroup(s3);
                 if (mode == 4) {
                     if (FUN_00183740(s3, i)) {
                         if (s2 == 1) {

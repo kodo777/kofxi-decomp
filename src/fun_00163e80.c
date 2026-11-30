@@ -7,7 +7,7 @@ extern void FUN_001800f0(char *p);
 extern int FUN_00180230(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern int FUN_0017fdd0(char *p, int c);
-extern void FUN_00185fc0(char *p);
+extern void side_setContactClass(char *p);
 extern void FUN_0012fe90(unsigned x, int a);
 extern void actor_startPartnerAnim(char *p);
 extern void FUN_0016b220(char *p);
@@ -26,7 +26,7 @@ void bullet_handleContact(char *p)
 
     sp = 0;
     if (*(unsigned char *)(p + 0x35c) == 1)
-        FUN_00185fc0(p);
+        side_setContactClass(p);
     if (*(unsigned char *)(p + 0x36c) == 1) {
         actor_resetContactState(p);
         *(int *)(p + 0x518) = *(int *)(p + 0x374);

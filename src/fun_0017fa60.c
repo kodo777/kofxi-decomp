@@ -3,8 +3,9 @@ extern void actor_startPartnerAnim(char *p);
 extern void FUN_0017f860(char *p, int a);
 extern void actor_updateFlagHandlers(char *p);
 
-/* FUN_0017fa60 0x17FA60, 320 bytes */
-void FUN_0017fa60(char *obj)
+/* actor_updatePartnerCountdown 0x17FA60, 320 bytes */
+/* desc: Counts down two byte timers on the side member's actor, then runs its state checks and starts any resulting animation. */
+void actor_updatePartnerCountdown(char *obj)
 {
     char *p = (char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220))[4];
     short r;

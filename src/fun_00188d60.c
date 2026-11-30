@@ -13,7 +13,7 @@ int FUN_00188d60(char *p)
     unsigned short c = 0;
 
     if (!(*(volatile unsigned int *)(p + 0x49c) & 0x8000100)) {
-        c = pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
+        c = pad_getSlotInput(actor_getPadSlot(*(int *)(p + 0xdc)), 1);
     }
     if (*(volatile unsigned int *)(p + 0x49c) & 0x8000100) return -1;
     if (*(unsigned int *)(p + 0x494) & 1) return -1;

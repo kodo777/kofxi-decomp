@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState09 0x16CD10, 144 bytes */
 /* desc: State entry handler (g_3631c0 slot 31) that sets state bits 0x9. */
@@ -20,6 +20,6 @@ void actor_enterState09(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

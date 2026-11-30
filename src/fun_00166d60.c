@@ -3,7 +3,7 @@
 /* FUN_00166d60 0x166D60, 192 bytes */
 int FUN_00166d60(char *a, char *b)
 {
-    int r = FUN_00171ab0(*(int *)(a + 0xdc));
+    int r = actor_getPadSlot(*(int *)(a + 0xdc));
     int c = *(unsigned char *)(b + 0x24);
     int ret = 1;
     if (c != 0) {

@@ -2,7 +2,7 @@
 
 extern volatile int g_363ca0[];
 extern void actor_requestSpriteAnim(unsigned short a, int *b);
-extern void FUN_0017e980(void *p);
+extern void actor_clearBranchCallbacks(void *p);
 extern void FUN_0017f860(void *p, unsigned short v);
 
 typedef struct S182330 {
@@ -32,8 +32,9 @@ typedef struct S182330 {
     int l2[6];
 } S182330;
 
-/* FUN_00182330 0x182330, 1296 bytes */
-void FUN_00182330(S182330 *p, int arg)
+/* actor_loadBranchEntry 0x182330, 1296 bytes */
+/* desc: Reads the next branch script entry, requests its animation and builds the branch callback lists from its flag bits. */
+void actor_loadBranchEntry(S182330 *p, int arg)
 {
     int n3 = 0, n2 = 0;
     int s1;
@@ -72,7 +73,7 @@ void FUN_00182330(S182330 *p, int arg)
 
         p->s53c = *p->pc++;
         actor_requestSpriteAnim(p->s53c, (int *)((char *)p + 616));
-        FUN_0017e980(p);
+        actor_clearBranchCallbacks(p);
 
         for (i = 0, q = (int *)g_363ca0; i < 6; i++, q++) {
             if ((s1 >> i) & 1) {

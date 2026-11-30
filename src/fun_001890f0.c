@@ -18,7 +18,7 @@ long FUN_001890f0(char *p)
     int a;
 
     if (!(*(volatile unsigned int *)(p + 0x49c) & 0x8000100)) {
-        int h = FUN_00171ab0(*(int *)(p + 0xdc));
+        int h = actor_getPadSlot(*(int *)(p + 0xdc));
         s2 = pad_getSlotInput(h, 1);
         s3 = pad_getSlotInput(h, 4);
     }

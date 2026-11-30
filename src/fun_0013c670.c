@@ -9,7 +9,7 @@ int com_tryRandomDirection(int *a)
 {
     int r;
 
-    r = FUN_00171ab0(a[55]);
+    r = actor_getPadSlot(a[55]);
     if (com_rollDecision(0) == 0) {
         return 0;
     }

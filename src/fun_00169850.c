@@ -14,7 +14,7 @@ unsigned short FUN_00169850(char *a)
     unsigned int f;
     unsigned int g;
     unsigned int i;
-    f = FUN_00168420(FUN_00171ab0(*(int *)(a + 0xDC))) & 0xFFFF;
+    f = FUN_00168420(actor_getPadSlot(*(int *)(a + 0xDC))) & 0xFFFF;
     if (g_gameMode == 7 && ((*(unsigned int *)(a + 0xDC) & 0xC) >> 2) == g_9e9720) {
         if ((*(volatile unsigned char *)&g_challenge.b0b) != 0) {
             f = 0;

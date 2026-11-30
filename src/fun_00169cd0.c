@@ -9,7 +9,7 @@ extern int FUN_00166c40(char *o, short *b);
 int FUN_00169cd0(o)
 char *o;
 {
-    int h = FUN_00171ab0(*(int *)(o + 0xdc));
+    int h = actor_getPadSlot(*(int *)(o + 0xdc));
     char *t = *(char **)(o + 0x51c);
     if ((*(int *)(o + 0x494) & 1) && t && !(*(unsigned short *)(o + 0x3a4) & 0x100) && (*(int *)(t + 0x498) & 0x4000)) {
         if (*(unsigned char *)(o + 0x287) & 4) {

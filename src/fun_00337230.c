@@ -20,7 +20,7 @@ void practice_applyDummyAction(char *o)
     int t;
     char *q;
 
-    s0 = FUN_00171ab0(OI(0xdc));
+    s0 = actor_getPadSlot(OI(0xdc));
     k = g_practice.o1;
     switch (k) {
     case 9:

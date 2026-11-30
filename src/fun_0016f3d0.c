@@ -6,11 +6,12 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
-extern void FUN_0017ec50(void *);
+extern void actor_resetBranchContactState(void *);
 extern void fx_createToolBackTask(void *);
 
-/* FUN_0016f3d0 0x16F3D0, 304 bytes */
-void FUN_0016f3d0(int *arg)
+/* actor_enterState12000ToolBack 0x16F3D0, 304 bytes */
+/* desc: State entry that sets state bits 0x12000, arms the side timers and creates the tool-back effect task. */
+void actor_enterState12000ToolBack(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     unsigned char j;
@@ -25,7 +26,7 @@ void FUN_0016f3d0(int *arg)
     g_sides[j].h2e = 1200;
     obj->flags270 |= 0x4000;
     obj->b8c |= 0x3C;
-    FUN_0017ec50(obj);
+    actor_resetBranchContactState(obj);
     fx_createToolBackTask(obj);
     FUN_00141b90(obj);
 }

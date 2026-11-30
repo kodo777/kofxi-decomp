@@ -9,7 +9,7 @@ void com_startButtonOp(int a, char *b)
     int s0;
     int r;
     if (*(int *)(b + 0x214) != 0) {
-        s2 = FUN_00171ab0(*(int *)(b + 0xdc));
+        s2 = actor_getPadSlot(*(int *)(b + 0xdc));
         if (a == 0) {
             *(int *)(b + 0x23c) |= 0x20000;
             *(short *)(b + 0x24c) = 0;

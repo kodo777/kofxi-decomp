@@ -25,8 +25,9 @@ extern short actor_checkActivationRequests(KO *o);
 extern void FUN_00182d40(KO *o, int a);
 extern void FUN_00187060(KO *o);
 
-/* FUN_00181ac0 0x181AC0, 528 bytes */
-short FUN_00181ac0(KO *o)
+/* actor_checkInterrupts 0x181AC0, 528 bytes */
+/* desc: Runs the branch, contact and activation checks and returns the move id to switch to, or -1. */
+short actor_checkInterrupts(KO *o)
 {
     short r = -1;
     short t;

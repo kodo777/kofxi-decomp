@@ -4,10 +4,11 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_00170150 0x170150, 224 bytes */
-void FUN_00170150(int *arg)
+/* actor_enterState20000SideRefill 0x170150, 224 bytes */
+/* desc: State entry that sets state bit 0x20000 and refills only the side value h2e. */
+void actor_enterState20000SideRefill(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -25,6 +26,6 @@ void FUN_00170150(int *arg)
     t = (obj->id & 0xc) >> 2;
     j = (unsigned char)t;
     g_sides[j].h2e = 1200;
-    FUN_0017ec50(obj, j);
+    actor_resetBranchContactState(obj, j);
     FUN_00141b90(obj);
 }

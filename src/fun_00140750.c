@@ -5,7 +5,7 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 /* desc: Inputs the direction and button combination selected by the operand when a new op is pending, then resets the op timers. */
 void com_inputComboCommand(unsigned int n, char *b)
 {
-    int r = FUN_00171ab0(*(int *)(b + 0xdc));
+    int r = actor_getPadSlot(*(int *)(b + 0xdc));
     if (*(int *)(b + 0x214) != 0) {
         *(int *)(b + 0x23c) |= 0x20000;
         *(short *)(b + 0x24c) = 0;

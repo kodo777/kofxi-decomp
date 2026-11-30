@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *p);
 #include "actor.h"
 
 extern void actor_beginStateEntry(void *p);
-extern void FUN_0017ec50(unsigned char *p);
+extern void actor_resetBranchContactState(unsigned char *p);
 
 /* FUN_00170970 0x170970, 96 bytes */
 void FUN_00170970(unsigned char *arg)
@@ -14,6 +14,6 @@ void FUN_00170970(unsigned char *arg)
     ((Actor *)p)->timer = 0;
     ((Actor *)p)->t500 = 0;
     ((Actor *)p)->flags270 &= 0x600;
-    FUN_0017ec50(p);
+    actor_resetBranchContactState(p);
     FUN_00141b90(p);
 }

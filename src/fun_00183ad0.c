@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00183ad0 0x183AD0, 368 bytes */
-int FUN_00183ad0(void *p)
+/* actor_getAnimGroup 0x183AD0, 368 bytes */
+/* desc: Maps the actor's value at 0xEC to a group number from 0 to 5. */
+int actor_getAnimGroup(void *p)
 {
     switch (*(unsigned short *)((char *)p + 0xEC)) {
     case 0x27: case 0x2B: case 0x2F: case 0x33:

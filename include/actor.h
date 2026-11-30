@@ -1,5 +1,5 @@
 /* Actor (fighter) object: the work area of the Actor tasks (task_create(..., 0x60C, ...) in bullet_create / fx_createEffectTask; their task
- * functions get it as task->work, the per-state entry handlers actor_enterState20000002..FUN_0016fbf0 as `((int *)task)[4]`). sizeof 0x60C (likely:
+ * functions get it as task->work, the per-state entry handlers actor_enterState20000002..actor_enterState44000 as `((int *)task)[4]`). sizeof 0x60C (likely:
  * the work size, and the highest access is the word at 0x608).
  * Members: the named ones from earlier passes (confirmed/likely/guess as noted), plus one member per offset that the Actor census
  * (docs/ACTOR-CENSUS.md, scripts/actorcensus.py) saw accessed: type from the access width and load signedness, name = type letter +
@@ -50,7 +50,7 @@ typedef struct Actor {
     char           pad071[0x074 - 0x071];
     int            i074;      /* 0x074 1 fn, census-uncertain (only propagated functions) */
     char           pad078[0x08c - 0x078];
-    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/FUN_00170150, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
+    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/actor_enterState20000SideRefill, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
     char           pad08d[0x090 - 0x08d];
     float          f090;      /* 0x090 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];
@@ -221,7 +221,7 @@ typedef struct Actor {
     unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by FUN_001890a0 etc. (confirmed u32, meaning likely) */
     unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in FUN_00188f90, FUN_001895c0 (confirmed u32, meaning unknown) */
     unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in FUN_00189480, FUN_00188f90 (confirmed u32, meaning unknown) */
-    unsigned int   flags498;  /* 0x498 |= 0x10000000 by FUN_00170890 (confirmed u32, meaning unknown) */
+    unsigned int   flags498;  /* 0x498 |= 0x10000000 by actor_enterStateFlag10000000 (confirmed u32, meaning unknown) */
     int            i49c;      /* 0x49C 8 fns, census-uncertain (only propagated functions) */
     unsigned int   w4a0;      /* 0x4A0 low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
     unsigned char  b4a4;      /* 0x4A4 bits 0x80 / 0x40 tested by FUN_00188f90 / FUN_00188ce0 (confirmed u8) */

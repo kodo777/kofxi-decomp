@@ -5,7 +5,7 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 /* desc: Drives the practice dummy's repeated jump inputs for the chosen jump type. */
 void practice_updateDummyJump(int x, char *p)
 {
-  int s0 = FUN_00171ab0(*((int *) (p + 0xdc)));
+  int s0 = actor_getPadSlot(*((int *) (p + 0xdc)));
   int k;
   char *new_var;
   register int st;

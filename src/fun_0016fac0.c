@@ -5,10 +5,11 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *);
+extern void actor_resetBranchContactState(void *);
 
-/* FUN_0016fac0 0x16FAC0, 304 bytes */
-void FUN_0016fac0(int *arg)
+/* actor_enterState12000GroundRefillClear8c 0x16FAC0, 304 bytes */
+/* desc: State entry like the 0x12000 ground refill but clearing bits 0x3C of byte 0x8C instead of setting them. */
+void actor_enterState12000GroundRefillClear8c(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     actor_beginStateEntry(obj);
@@ -21,6 +22,6 @@ void FUN_0016fac0(int *arg)
     g_sides[((obj->id & 0xC) >> 2)].h2e = 1200;
     g_sides[(obj->id & 0xC) >> 2].h30[(obj->id & 0x30) >> 4] = 1200;
     obj->s4d4 = 0;
-    FUN_0017ec50(obj);
+    actor_resetBranchContactState(obj);
     FUN_00141b90(obj);
 }

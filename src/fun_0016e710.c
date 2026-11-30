@@ -6,7 +6,7 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern void FUN_001897d0(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState2000Slot91 0x16E710, 304 bytes */
 /* desc: State entry handler (g_3631c0 slot 91) that sets state bit 0x2000, starts the side's h36 timer and sets side flag 0x80. */
@@ -28,7 +28,7 @@ void actor_enterState2000Slot91(int *arg)
     g_sides[i].b07 = 0;
     obj->flags270 |= 0x4000;
     obj->b8c |= 0x3C;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
     g_sides[(obj->id & 0xC) >> 2].flags0c |= 0x80;
 }

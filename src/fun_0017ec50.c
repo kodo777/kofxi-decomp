@@ -1,12 +1,13 @@
 #include "symbols.h"
 
-extern void FUN_0017e980(unsigned char *p);
+extern void actor_clearBranchCallbacks(unsigned char *p);
 extern void actor_resetContactState(unsigned char *p);
 
-/* FUN_0017ec50 0x17EC50, 64 bytes */
-void FUN_0017ec50(unsigned char *p)
+/* actor_resetBranchContactState 0x17EC50, 64 bytes */
+/* desc: Clears the branch callback lists, the contact state and the top two bits of byte 0x8C on state entry. */
+void actor_resetBranchContactState(unsigned char *p)
 {
-    FUN_0017e980(p);
+    actor_clearBranchCallbacks(p);
     actor_resetContactState(p);
     p[0x8c] &= 0x3f;
 }

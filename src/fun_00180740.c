@@ -4,9 +4,9 @@ typedef struct E180740 { int v; int pad[8]; } E180740;
 extern E180740 g_9b4088[];
 extern int actor_getSide(unsigned int a);
 extern int *FUN_00189f60(unsigned int a);
-extern void FUN_001806c0(void *a);
-extern short FUN_00180640(void *a, void *b);
-extern short FUN_001802a0(void *a, void *b);
+extern void actor_initDefaultContact(void *a);
+extern short actor_getActivationMove(void *a, void *b);
+extern short actor_pickActivationMove(void *a, void *b);
 extern unsigned short pad_getSlotInput(int a, int b);
 extern void actor_setFlag276Bit40(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);
@@ -30,7 +30,7 @@ short actor_checkActivationRequests(char *a)
             g_1d4d918 |= 0x80;
         }
         if (*(int *)(a + 0x528) == 0) {
-            FUN_001806c0(a);
+            actor_initDefaultContact(a);
         }
         g_9b4088[actor_getSide(*(unsigned int *)(a + 0xdc)) & 0xff].v = k;
         FUN_0015c870(0x106, FUN_00189f60(*(unsigned int *)(a + 0xdc)), 0, k);
@@ -55,13 +55,13 @@ short actor_checkActivationRequests(char *a)
             }
             return r;
         }
-        t = FUN_00180640(a, a + 0x520);
+        t = actor_getActivationMove(a, a + 0x520);
         *(short *)(a + 0x50c) = t;
         return t;
     }
     if ((*(unsigned char *)(a + 0x4f0) & 0x40) && !(*(unsigned int *)(a + 0x494) & 0x100)) {
         if (*(int *)(a + 0x528) == 0) {
-            FUN_001806c0(a);
+            actor_initDefaultContact(a);
         }
         {
             short *p = (short *)((char *)&g_sides[0].member[0].s0c + ((*(unsigned int *)(a + 0xdc) & 0xc) >> 2) * 0x248);
@@ -70,14 +70,14 @@ short actor_checkActivationRequests(char *a)
         *(short *)(a + 0x4ba) = 0xf0;
         *(short *)(a + 0x4bc) = 0;
         *(unsigned int *)(a + 0x494) |= 0x100;
-        t = FUN_001802a0(a, a + 0x520);
+        t = actor_pickActivationMove(a, a + 0x520);
         *(short *)(a + 0x50c) = t;
         *(short *)(a + 0x582) = 300;
         *(short *)(a + 0x39a) = 600;
         return t;
     }
     if ((*(unsigned int *)(a + 0x494) & 0x180) == 0x180) {
-        if (pad_getSlotInput(FUN_00171ab0(*(unsigned int *)(a + 0xdc)), 2) & 0xffff) {
+        if (pad_getSlotInput(actor_getPadSlot(*(unsigned int *)(a + 0xdc)), 2) & 0xffff) {
             actor_setFlag276Bit40(a + 0x268, 1);
             *(short *)(a + 0x582) -= 4;
         }

@@ -21,7 +21,7 @@ void com_startCommandOp(char *a, char *b)
         return;
     }
     if (*(int *)(b + 0x214) != 0) {
-        s0 = FUN_00171ab0(*(int *)(b + 0xdc));
+        s0 = actor_getPadSlot(*(int *)(b + 0xdc));
         r = com_getCharRangeList(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
         if (r == 0) {
             return;
@@ -43,7 +43,7 @@ void com_startCommandOp(char *a, char *b)
         *(short *)(b + 0x228) = *(short *)(b + 0x228) + 1;
     }
     if ((*(int *)(b + 0x238) & 0x2000) == 0) {
-        s0 = FUN_00171ab0(*(int *)(b + 0xdc));
+        s0 = actor_getPadSlot(*(int *)(b + 0xdc));
         r = com_getCharRangeList(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
         if (r != 0) {
             t = *(unsigned char *)((char *)r + (int)a);

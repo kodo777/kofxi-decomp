@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(void *);
-extern void FUN_0017ec50(void *);
+extern void actor_resetBranchContactState(void *);
 
 /* FUN_0016f320 0x16F320, 176 bytes */
 void FUN_0016f320(int *arg)
@@ -18,6 +18,6 @@ void FUN_0016f320(int *arg)
     obj->h3a4 |= 0x80;
     g_sides[i].h36 = 600;
     obj->flags270 = 4;
-    FUN_0017ec50(obj);
+    actor_resetBranchContactState(obj);
     FUN_00141b90(obj);
 }

@@ -29,7 +29,7 @@ int FUN_00168f40(Actor *a)
     if (a->i01c != 0) {
         s1 = (unsigned char)FUN_00168ce0(((char *)a));
     } else {
-        s1 = (unsigned char)FUN_00168d30(FUN_00168420(FUN_00171ab0(a->id)));
+        s1 = (unsigned char)FUN_00168d30(FUN_00168420(actor_getPadSlot(a->id)));
     }
     s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
     if (a->i01c == 0 && a->i024 == 0 && (unsigned short)s0 != 0xFFFF) {

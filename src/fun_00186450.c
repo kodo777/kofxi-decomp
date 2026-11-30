@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern short FUN_001601a0(char *p);
-extern short FUN_00181ac0(char *p);
+extern short actor_checkInterrupts(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
@@ -19,7 +19,7 @@ void FUN_00186450(char *obj)
         notDone = 0;
     }
     if (notDone) {
-        r = FUN_00181ac0(p);
+        r = actor_checkInterrupts(p);
         if (r != -1) {
             *(short *)(p + 240) = r;
             actor_startPartnerAnim(p);

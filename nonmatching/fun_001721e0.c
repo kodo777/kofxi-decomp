@@ -20,7 +20,7 @@ typedef struct Ent1721e0 {
 extern Slot1721e0 D_9B48C0[];
 extern Ent1721e0 *FUN_0018a040(int);
 extern int side_getOpponentIndex(int);
-extern int FUN_00171ab0(int);
+extern int actor_getPadSlot(int);
 extern void FUN_00172740(int);
 extern void FUN_00172a10(int);
 
@@ -40,7 +40,7 @@ void FUN_001721e0(void)
     for (i = 0; i < 4; i++) {
         e = FUN_0018a040(i);
         if (e) {
-            r = FUN_00171ab0(e->idDC);
+            r = actor_getPadSlot(e->idDC);
             s = &D_9B48C0[r];
             if (!(s->f0 & 0x10)) {
                 o = FUN_0018a040(side_getOpponentIndex(i) & 0xff);
@@ -61,7 +61,7 @@ void FUN_001721e0(void)
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
             if (g_sides[i].memberPtr[j]) {
-                r = FUN_00171ab0((j << 4 & 0x30) | ((i & 3) | (i * 4 & 0xc)) | 0x100);
+                r = actor_getPadSlot((j << 4 & 0x30) | ((i & 3) | (i * 4 & 0xc)) | 0x100);
                 p = &slot[r];
                 if (*p == -1) {
                     s = &D_9B48C0[r];

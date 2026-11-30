@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_00185f10 0x185F10, 160 bytes: rotates the side's member order bytes b28..b2a left by one, then member[order[j]].m10 = j.
+/* side_rotateMemberOrder 0x185F10, 160 bytes: rotates the side's member order bytes b28..b2a left by one, then member[order[j]].m10 = j.
  * The b28..b2a bytes are indexed as an array (&b28)[j]; the loops are the original's (CW unrolls them and keeps a separate
  * &b28 - 1 store base, which the straight-line version does not give). */
-void FUN_00185f10(int i)
+/* desc: Rotates a side's three-member order by one and updates each member's position index. */
+void side_rotateMemberOrder(int i)
 {
     int j;
     unsigned char t;

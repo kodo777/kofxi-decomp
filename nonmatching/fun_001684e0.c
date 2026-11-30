@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00167260 FUN_00167260_shared_h
 #define FUN_00168d60 FUN_00168d60_shared_h
-#define FUN_00171ab0 FUN_00171ab0_shared_h
+#define actor_getPadSlot FUN_00171ab0_shared_h
 #define FUN_0018a7a0 FUN_0018a7a0_shared_h
 #define actor_isAirborneAboveHeight FUN_0018ac80_shared_h
 #define FUN_0018acd0 FUN_0018acd0_shared_h
@@ -10,7 +10,7 @@
 #include "symbols.h"
 #undef FUN_00167260
 #undef FUN_00168d60
-#undef FUN_00171ab0
+#undef actor_getPadSlot
 #undef FUN_0018a7a0
 #undef actor_isAirborneAboveHeight
 #undef FUN_0018acd0
@@ -32,7 +32,7 @@ typedef struct XEnt {
     unsigned int flags;
 } XEnt;
 
-extern int FUN_00171ab0(int a);
+extern int actor_getPadSlot(int a);
 extern unsigned short FUN_00171ff0(int a, int b, int c);
 extern int FUN_00167260(int a, int b, int c);
 extern int FUN_00168470(char *p, int a);
@@ -64,7 +64,7 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
     int t;
 
     k = (*(unsigned int *)(self + 0xDC) & 0xC) >> 2;
-    ow = FUN_00171ab0(*(int *)(self + 0xDC));
+    ow = actor_getPadSlot(*(int *)(self + 0xDC));
     if (*(short *)(self + 0x4FE) != 0) {
         return 0xFFFF;
     }

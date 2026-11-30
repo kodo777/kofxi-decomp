@@ -26,7 +26,7 @@ void com_updateMemberControl(char *a0)
         if ((*(int *)(o + 0x49c) & 0x8000100) == 0) {
             com_update((int)o);
         }
-        FUN_001726f0(FUN_00171ab0(*(int *)(o + 220)));
+        FUN_001726f0(actor_getPadSlot(*(int *)(o + 220)));
         break;
     case 1:
     case 5:

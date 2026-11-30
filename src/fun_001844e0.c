@@ -1,12 +1,13 @@
 #include "symbols.h"
 
 extern int actor_getSide(int a);
-extern unsigned char FUN_00183930(void *a, int b);
+extern unsigned char actor_findMaxSideLevel(void *a, int b);
 extern void FUN_001619d0(void *a, unsigned short b);
 extern void actor_runParamLoader(int a, int b, unsigned short c, unsigned short d, int e);
 
-/* FUN_001844e0 0x1844E0, 544 bytes */
-short FUN_001844e0(char *p)
+/* actor_checkReactionMove 0x1844E0, 544 bytes */
+/* desc: When the required flags are set, picks a move id by level and group and sets up the actor's movement for it. */
+short actor_checkReactionMove(char *p)
 {
     short r = -1;
     short t0[64] = {
@@ -28,8 +29,8 @@ short FUN_001844e0(char *p)
     unsigned int n;
     int i;
 
-    s = FUN_00183930(p, actor_getSide(*(int *)(p + 0xdc)) & 0xff);
-    n = FUN_00183ad0(p);
+    s = actor_findMaxSideLevel(p, actor_getSide(*(int *)(p + 0xdc)) & 0xff);
+    n = actor_getAnimGroup(p);
     if ((*(int *)(p + 0x494) & 0x1600) == 0x1600 && n < 4) {
         *(unsigned char *)(p + 0x4f1) = 0;
         *(unsigned char *)(p + 0x4f2) = 0;

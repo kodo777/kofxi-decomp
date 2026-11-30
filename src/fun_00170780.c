@@ -4,10 +4,11 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
-/* FUN_00170780 0x170780, 272 bytes */
-void FUN_00170780(int *arg)
+/* actor_enterState40000 0x170780, 272 bytes */
+/* desc: State entry that sets state bit 0x40000, arms the side timer, zeroes the member value and sets s4d4 to 1200. */
+void actor_enterState40000(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
@@ -25,6 +26,6 @@ void FUN_00170780(int *arg)
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     obj->b8c |= 0x3c;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

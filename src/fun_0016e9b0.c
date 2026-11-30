@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_0017ec50(void *, int);
+extern void actor_resetBranchContactState(void *, int);
 
 /* Actor +0x507 (u8, 0/1 picks the flags498 bit, reset to 0xFF): no member yet, read through Actor's own padding.
  * A cast to a foreign struct made CW keep &obj->b507 in a register (94.2%); the Actor member access matches. */
@@ -25,7 +25,7 @@ void actor_enterState4000Slot93(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    FUN_0017ec50(obj, i);
+    actor_resetBranchContactState(obj, i);
     obj->flags498 &= 0xfff9ffff;
     k = obj->b507;
     if (k == 0) {

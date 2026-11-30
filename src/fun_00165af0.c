@@ -25,7 +25,7 @@ int FUN_00165af0(char *a, int b)
     unsigned short v;
     char *q;
 
-    s7 = FUN_00171ab0(*(int *)(a + 0xDC));
+    s7 = actor_getPadSlot(*(int *)(a + 0xDC));
     if ((unsigned char)b < 2 && !(*(unsigned char *)(a + 0x281) & 0x30)) {
         i = 0;
         q = a;

@@ -24,7 +24,7 @@ short FUN_001884c0(void *arg0)
     } else if (*(unsigned int *)(p + 0x49c) & 0x08000100) {
         s1 = 0;
     } else {
-        s1 = pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 1);
+        s1 = pad_getSlotInput(actor_getPadSlot(*(int *)(p + 0xdc)), 1);
     }
     if (FUN_00188680(arg0)) {
         return -1;
@@ -34,7 +34,7 @@ short FUN_001884c0(void *arg0)
             *(short *)(p + 0x4fc) -= 1;
         }
         if (*(short *)(p + 0x4fc) < 0) {
-            if (!(pad_getSlotInput(FUN_00171ab0(*(int *)(p + 0xdc)), 4) & 1)) {
+            if (!(pad_getSlotInput(actor_getPadSlot(*(int *)(p + 0xdc)), 4) & 1)) {
                 s0 = 2;
             }
             if ((*(unsigned char *)(p + 0x8c) ^ s0) & 2) {

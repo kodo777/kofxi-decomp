@@ -2,8 +2,9 @@
 
 typedef struct N185fc0 { char pad[0xdc]; unsigned dc; char pad2[0x3ec - 0xe0]; unsigned char b3ec; } N185fc0;
 
-/* FUN_00185fc0 0x185FC0, 304 bytes */
-void FUN_00185fc0(N185fc0 *p)
+/* side_setContactClass 0x185FC0, 304 bytes */
+/* desc: Stores a class from 0 to 3 in the actor's side record according to its byte 0x3EC. */
+void side_setContactClass(N185fc0 *p)
 {
     switch (p->b3ec) {
     case 0:

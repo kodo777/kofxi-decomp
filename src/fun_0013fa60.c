@@ -14,7 +14,7 @@ void com_startStanceOp(int n, char *o)
         *(short *)(o + 0x22a) = *(short *)(o + 0x228);
         *(short *)(o + 0x228) = 0;
     }
-    r = FUN_00171ab0(*(int *)(o + 0xdc));
+    r = actor_getPadSlot(*(int *)(o + 0xdc));
     if (n / 5 != 0) {
         FUN_0016a220(r, 6, 0, 1);
     }

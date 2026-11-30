@@ -17,8 +17,9 @@ typedef struct KObj {
 
 extern KObj *side_getPointActor(KObj *p);
 
-/* FUN_001806c0 0x1806C0, 128 bytes */
-void FUN_001806c0(KObj *s)
+/* actor_initDefaultContact 0x1806C0, 128 bytes */
+/* desc: Fills the actor's contact record with default values aimed at a side's point actor. */
+void actor_initDefaultContact(KObj *s)
 {
     KEnt *e = &s->ent;
     KObj *r = side_getPointActor(s->link);

@@ -1,8 +1,9 @@
 #include "symbols.h"
-extern int FUN_001802a0(void *a, void *b);
+extern int actor_pickActivationMove(void *a, void *b);
 
-/* FUN_00180640 0x180640, 128 bytes */
-short FUN_00180640(char *a, char *b)
+/* actor_getActivationMove 0x180640, 128 bytes */
+/* desc: Selects between the two activation move lookups according to the request kind and actor flags. */
+short actor_getActivationMove(char *a, char *b)
 {
     short r = -1;
     int t = *(unsigned char *)(b + 12);
@@ -10,7 +11,7 @@ short FUN_00180640(char *a, char *b)
         r = FUN_00180190(a, b);
     }
     if (!(*(int *)(a + 1328) & 0xc00)) {
-        r = FUN_001802a0(a, b);
+        r = actor_pickActivationMove(a, b);
     }
     return r;
 }

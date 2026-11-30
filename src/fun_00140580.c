@@ -21,7 +21,7 @@ typedef struct Obj140580 {
 /* desc: Issues the button and stance input combination selected by the operand for an attack. */
 void com_inputAttackButton(int n, Obj140580 *o)
 {
-    int s1 = FUN_00171ab0(*(int *)((char *)o + 0xdc));
+    int s1 = actor_getPadSlot(*(int *)((char *)o + 0xdc));
     int q = n / 3;
     int s0;
     switch (n % 3) {

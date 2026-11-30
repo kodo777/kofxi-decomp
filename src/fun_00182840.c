@@ -4,12 +4,13 @@
 typedef struct { unsigned short v; } H;
 extern int actor_getSide(int);
 extern void FUN_0018b5a0(void *, int);
-extern void FUN_0017e980(void *);
+extern void actor_clearBranchCallbacks(void *);
 extern void actor_resetBranchState(void *);
-extern void FUN_00182330(void *, int);
+extern void actor_loadBranchEntry(void *, int);
 
-/* FUN_00182840 0x182840, 400 bytes */
-void FUN_00182840(int *arg)
+/* actor_startBranchScript 0x182840, 400 bytes */
+/* desc: State entry that points the actor at the branch script for its move id and loads the first entry. */
+void actor_startBranchScript(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     unsigned char *p = (unsigned char *)o;
@@ -28,7 +29,7 @@ void FUN_00182840(int *arg)
         t = (short *)g_9bb850;
         *(short **)(p + 0x510) = (short *)((char *)t + (short)((unsigned int)((H *)(((unsigned short)(k - 16) << 1) + g_9bb850))[1].v >> 1) * 2);
     }
-    FUN_0017e980(o);
+    actor_clearBranchCallbacks(o);
     *(void **)(p + 0x544) = (void *)FUN_00182320;
     *(unsigned char *)(p + 0x540) = 1;
     o->state &= 0x1C;
@@ -39,7 +40,7 @@ void FUN_00182840(int *arg)
         p[0x8C] &= 0xC3;
     o->flags494 |= 1;
     actor_resetBranchState(o);
-    FUN_00182330(o, 1);
+    actor_loadBranchEntry(o, 1);
     *(unsigned int *)(p + 0x530) |= 0x80000000;
     p[0x514] = 0;
 }

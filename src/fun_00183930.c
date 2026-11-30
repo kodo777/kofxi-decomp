@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_00183930 0x183930, 416 bytes */
-signed char FUN_00183930(char *self, int side)
+/* actor_findMaxSideLevel 0x183930, 416 bytes */
+/* desc: Returns the highest byte 0x4EA among eligible actors listed in a side record and stores it on the caller. */
+signed char actor_findMaxSideLevel(char *self, int side)
 {
     int i;
     long best;

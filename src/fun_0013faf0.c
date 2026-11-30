@@ -28,7 +28,7 @@ void com_applyGuardInput(int mode, char *a)
 
     hit = 0;
     tgt = 0;
-    r = FUN_00171ab0(*(int *)(a + 0xdc));
+    r = actor_getPadSlot(*(int *)(a + 0xdc));
     o = side_getPointActor(*(int *)(a + 0xdc));
     if (o == 0) {
         return;

@@ -6,6 +6,6 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 void com_applyInput(unsigned char *a)
 {
     if (*(volatile unsigned short *)(a + 0x248) != 0 || *(volatile unsigned short *)(a + 0x24a) != 0) {
-        FUN_0016a220(FUN_00171ab0(*(int *)(a + 0xdc)), *(unsigned short *)(a + 0x24a), *(unsigned short *)(a + 0x248), 1);
+        FUN_0016a220(actor_getPadSlot(*(int *)(a + 0xdc)), *(unsigned short *)(a + 0x24a), *(unsigned short *)(a + 0x248), 1);
     }
 }

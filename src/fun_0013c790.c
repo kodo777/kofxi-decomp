@@ -12,7 +12,7 @@ int com_tryRecoveryRollDir4(int *a)
     if (side_getPointActor(a[55]) == 0) {
         return 0;
     }
-    r = FUN_00171ab0(a[55]);
+    r = actor_getPadSlot(a[55]);
     if (com_rollDecision(4) == 0) {
         return 0;
     }

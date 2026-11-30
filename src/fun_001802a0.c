@@ -31,8 +31,9 @@ typedef struct LC {
     unsigned char bc;
 } LC;
 
-/* FUN_001802a0 0x1802A0, 928 bytes */
-short FUN_001802a0(LA *a, LC *b)
+/* actor_pickActivationMove 0x1802A0, 928 bytes */
+/* desc: Looks up the move id for an activation request in a per-character table from the request, buttons and actor flags. */
+short actor_pickActivationMove(LA *a, LC *b)
 {
     unsigned short idx;
     unsigned char k;

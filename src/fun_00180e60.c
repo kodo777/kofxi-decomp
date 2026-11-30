@@ -11,7 +11,7 @@ extern void actor_clearContactRequests(void *p);
 extern void FUN_0017f860(void *p, int a);
 extern void side_recordHitBonus(void *p, int a);
 extern void FUN_0012fe90(unsigned a, int b);
-extern void FUN_00185fc0(void);
+extern void side_setContactClass(void);
 extern void actor_resetContactState(void *p);
 extern void FUN_001800d0(void *p);
 
@@ -69,7 +69,7 @@ short actor_checkContactType2(char *p)
             actor_clearContactRequests(p);
             return -1;
         }
-        FUN_00185fc0();
+        side_setContactClass();
         actor_resetContactState(p);
         *(char **)(p + 0x518) = o;
         *(char **)(p + 0x51c) = o;

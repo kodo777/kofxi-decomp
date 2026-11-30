@@ -5,7 +5,7 @@ extern void FUN_0016a220(int a, int b, int c, int d);
 /* desc: Script op setup and update that holds the directional or dash input selected by the operand. */
 void com_startMoveOp(int a, char *b)
 {
-    int r = FUN_00171ab0(*(int *)(b + 0xdc));
+    int r = actor_getPadSlot(*(int *)(b + 0xdc));
     int k = a / 5;
     if (*(int *)(b + 0x214) != 0) {
         if (FUN_0013e750(*(unsigned char *)(*(int *)(b + 0x208) + 1), 6) != 0) {

@@ -43,7 +43,7 @@ int challenge_updateDummy(Obj *o)
     if (g_gameMode != 7) {
         return 1;
     }
-    s0 = FUN_00171ab0(o->id);
+    s0 = actor_getPadSlot(o->id);
     switch (g_challenge.w18) {
     case 0:
         break;
