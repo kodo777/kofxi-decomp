@@ -1,6 +1,6 @@
 /* copy a block of fields between two objects reached via +0x10, then a 3-iteration sub-copy loop */
 extern void FUN_00189cd0(unsigned, unsigned, void *);
-extern void FUN_003036f0(void *);
+extern void gfx_initSpriteWork(void *);
 extern int  charRes_get(unsigned short);
 extern void actor_copySpriteLayer(void *, void *);
 extern char DAT_003636e8[];
@@ -23,7 +23,7 @@ void actor_partnerInitWork(int a, int b)
     *(int *)(d + 0x24) = 0;
     *(int *)(d + 0x26) = 0;
     *(float *)(d + 2) = *(float *)(s + 2) - 0.001f;
-    FUN_003036f0(d + 0x4E);
+    gfx_initSpriteWork(d + 0x4E);
     *(int *)(d + 0x4E) = charRes_get(d[0x75]);
     *(char **)(d + 0x50) = DAT_003636e8;
     for (i = 0; i < 3; i++) {

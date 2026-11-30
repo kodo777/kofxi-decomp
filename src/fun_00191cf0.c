@@ -24,7 +24,7 @@ void FUN_00191d00(Task *t)
         }
         break;
     case 2:
-        ((St191cf0 *)task_create(FUN_00192190, s_3de8c0, 57, 3, 0)->work)->state = 0;
+        ((St191cf0 *)task_create(hud_roundWinnerTask, s_3de8c0, 57, 3, 0)->work)->state = 0;
         g_1d4d918 |= 8;
         FUN_00155ca0(t);
         break;

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_00189cd0();
-extern void FUN_003036f0();
+extern void gfx_initSpriteWork();
 extern void *charRes_get();
 extern char s_3636e8[];
 
@@ -24,7 +24,7 @@ void actor_partnerInitWork(unsigned char *a0, unsigned char *a1)
     *(int *)(s0 + 72) = 0;
     *(int *)(s0 + 76) = 0;
     *(float *)(s0 + 4) = *(float *)(s1 + 4) - 0.001f;
-    FUN_003036f0(s0 + 156);
+    gfx_initSpriteWork(s0 + 156);
     *(void **)(s0 + 156) = charRes_get(*(unsigned short *)(s0 + 234));
     *(char **)(s0 + 160) = s_3636e8;
     for (i = 0; i < 3; i++) {

@@ -1,22 +1,23 @@
 #include "symbols.h"
-extern void FUN_00191c70(void *t);
-extern void FUN_00191c40(void *t);
-extern void FUN_00191ca0(void *t);
-extern void FUN_00191cb0(void *t);
+extern void hud_showSideMsgFlag10(void *t);
+extern void hud_showSideMsgFlag8(void *t);
+extern void hud_showSideMsgFlag1(void *t);
+extern void hud_showSideMsgFlag2(void *t);
 extern void FUN_00191cf0(void *t);
 
-/* FUN_001918c0 0x1918C0, 592 bytes */
-void FUN_001918c0(void *t)
+/* hud_sideMessageTask 0x1918C0, 592 bytes */
+/* desc: Per-side task that tests the side's event flag bits and starts the matching director controls. */
+void hud_sideMessageTask(void *t)
 {
     unsigned char *p = *(unsigned char **)((char *)t + 0x10);
 
-    if (g_sides[*p].flags0c & 0x20) FUN_00191b10(*p);
-    if (g_sides[*p].flags0c & 0x80) FUN_00191b60(*p);
-    if (g_sides[*p].flags0c & 0x100) FUN_00191bb0(*p);
-    if (g_sides[*p].flags0c & 0x4) FUN_00191c00(*p);
-    if (g_sides[*p].flags0c & 0x10) FUN_00191c70(t);
-    if (g_sides[*p].flags0c & 0x8) FUN_00191c40(t);
-    if (g_sides[*p].flags0c & 0x1) FUN_00191ca0(t);
-    if (g_sides[*p].flags0c & 0x2) FUN_00191cb0(t);
+    if (g_sides[*p].flags0c & 0x20) hud_showSideMsgFlag20(*p);
+    if (g_sides[*p].flags0c & 0x80) hud_showSideMsgFlag80(*p);
+    if (g_sides[*p].flags0c & 0x100) hud_showSideMsgFlag100(*p);
+    if (g_sides[*p].flags0c & 0x4) hud_showSideMsgFlag4(*p);
+    if (g_sides[*p].flags0c & 0x10) hud_showSideMsgFlag10(t);
+    if (g_sides[*p].flags0c & 0x8) hud_showSideMsgFlag8(t);
+    if (g_sides[*p].flags0c & 0x1) hud_showSideMsgFlag1(t);
+    if (g_sides[*p].flags0c & 0x2) hud_showSideMsgFlag2(t);
     if (g_sides[*p].flags0c & 0x40) FUN_00191cf0(t);
 }

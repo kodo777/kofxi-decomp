@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_0018de30(int a, int b);
+extern unsigned char *actor_getCharBattleTable(int a, int b);
 extern int FUN_00160f80(int a, int b, unsigned short x, unsigned short y, int e);
 extern short D_364288;
 extern short D_36428A;
@@ -18,7 +18,7 @@ void FUN_0018cc50(unsigned short a, unsigned char m, unsigned char n, int e)
     def[0] = D_364288;
     def[1] = D_36428A;
     def[2] = D_36428C;
-    p = (short *)FUN_0018de30(a, 2);
+    p = (short *)actor_getCharBattleTable(a, 2);
     if (p == 0) p = def;
     switch (m) {
     case 0: y = p[1]; z = p[2]; x = 0; break;

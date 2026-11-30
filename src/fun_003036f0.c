@@ -6,8 +6,9 @@ typedef struct S3036f0 {
     unsigned char f3C, f3D;
 } S3036f0;
 
-/* FUN_003036f0 0x3036F0, 96 bytes */
-void FUN_003036f0(S3036f0 *p)
+/* gfx_initSpriteWork 0x3036F0, 96 bytes */
+/* desc: Resets a sprite drawing work record to default scale, flags and white colours. */
+void gfx_initSpriteWork(S3036f0 *p)
 {
     p->f3C = 0;
     p->f14 = 0;

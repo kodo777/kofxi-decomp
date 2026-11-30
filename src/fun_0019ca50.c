@@ -1,8 +1,10 @@
 #include "symbols.h"
 extern int charRes_get(int);
 
-/* FUN_0019ca50 0x19ca50, 176 bytes */
-void FUN_0019ca50(char *p, unsigned short idx)
+/* actor_selectCharRes 0x19ca50, 176 bytes */
+/* desc: Points the actor at its side member's character resource, or marks it with character 0xCD when the indexed entry has flag
+ * 2. */
+void actor_selectCharRes(char *p, unsigned short idx)
 {
     int t;
     *(unsigned int *)(p + 0x498) |= 0x08000000;

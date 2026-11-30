@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00191b60 0x191B60, 80 bytes */
-void FUN_00191b60(int a)
+/* hud_showSideMsgFlag80 0x191B60, 80 bytes */
+/* desc: Starts the side's director control for event flag 0x80. */
+void hud_showSideMsgFlag80(int a)
 {
     switch (a) {
     case 0:

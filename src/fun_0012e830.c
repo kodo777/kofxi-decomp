@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char g_35c2e0[];
-extern unsigned char *FUN_0018de30(int a, int b);
+extern unsigned char *actor_getCharBattleTable(int a, int b);
 
 /* FUN_0012e830 0x12E830, 144 bytes */
 unsigned char FUN_0012e830(unsigned short a, unsigned char b)
@@ -11,7 +11,7 @@ unsigned char FUN_0012e830(unsigned short a, unsigned char b)
         if (b >= 15) {
             b &= 0xf;
         }
-        p = FUN_0018de30(a, 6);
+        p = actor_getCharBattleTable(a, 6);
         if (p != 0) {
             return p[b];
         }

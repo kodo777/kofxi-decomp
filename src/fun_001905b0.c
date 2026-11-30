@@ -61,7 +61,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
                 break;
             }
         } else {
-            FUN_00190c00(side);
+            hud_killStockCtrls(side);
         }
     }
     switch (w->s1) {
@@ -102,13 +102,13 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     }
     switch (w->s3) {
     case 0:
-        FUN_00190c00(side);
+        hud_killStockCtrls(side);
         w->s3 = 1;
         break;
     case 1:
         break;
     case 0x10:
-        FUN_00190c00(side);
+        hud_killStockCtrls(side);
         w->n7 = c[side][0];
         director_createCtrlTask(w->n7, 1, 2);
         w->s3 = 0x11;
@@ -116,7 +116,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x11:
         break;
     case 0x20:
-        FUN_00190c00(side);
+        hud_killStockCtrls(side);
         w->n7 = c[side][1];
         director_createCtrlTask(w->n7, 1, 2);
         w->s3 = 0x21;
@@ -126,7 +126,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
             w->s3 = 0x10;
         break;
     case 0x30:
-        FUN_00190c00(side);
+        hud_killStockCtrls(side);
         w->n8 = d[side][0];
         director_createCtrlTask(w->n8, 1, 2);
         w->s3 = 0x31;
@@ -134,7 +134,7 @@ void FUN_001905b0(struct { char pad[0x10]; W *w; } *arg)
     case 0x31:
         break;
     case 0x40:
-        FUN_00190c00(side);
+        hud_killStockCtrls(side);
         w->n8 = d[side][1];
         director_createCtrlTask(w->n8, 1, 2);
         w->s3 = 0x41;

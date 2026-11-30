@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
+/* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before gfx_copySpriteWorkChecked ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0012f9c0 FUN_0012f9c0_shared_h
 #define FUN_0015ed70 FUN_0015ed70_shared_h
@@ -52,7 +52,7 @@ extern unsigned char *side_getMemberActor(int a);
 extern void FUN_00189cd0(int a, int b, void *p);
 extern void FUN_0015ed70(void *p);
 extern float FUN_0012f9c0(unsigned a, unsigned char b);
-extern void FUN_00305090(unsigned a, unsigned short b, void *c, void *d);
+extern void gfx_copySpriteWorkChecked(unsigned a, unsigned short b, void *c, void *d);
 extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
 extern void FUN_00193ea0(void *p);
@@ -66,7 +66,7 @@ extern void aft_ghostTrailTask(void);
 
 /* FUN_00162070 0x162070, 2256 bytes
  * 99.6%. Solved: e = (HEnt *)((char *)s->e + s->idx * (int)sizeof(HEnt)) gives target addu a1,a1,s1.
- * Left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2); target loads it after
+ * Left: before gfx_copySpriteWorkChecked ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2); target loads it after
  * the 0x40/0x44 copies (after lhu a1). Tried: temps for h/w (either order), 8-byte struct copy (lwc1, worse),
  * ((int *)(q+0x40))[0/1], int-cast first arg: no change. */
 void FUN_00162070(char *a0)
@@ -154,7 +154,7 @@ void FUN_00162070(char *a0)
             *(float *)(q + 4) = FUN_0012f9c0(*(unsigned *)(q + 0xdc), *(unsigned char *)(q + 8));
             *(int *)(q + 0x40) = *(int *)(p + 0x40);
             *(int *)(q + 0x44) = *(int *)(p + 0x44);
-            FUN_00305090(*(unsigned *)(q + 0xdc), *(unsigned short *)(q + 0xea), q + 0x9c, p + 0x9c);
+            gfx_copySpriteWorkChecked(*(unsigned *)(q + 0xdc), *(unsigned short *)(q + 0xea), q + 0x9c, p + 0x9c);
             gfx_setSpriteCornerColors(q + 0x9c, -1, 0);
             *(unsigned char *)(q + 0x298) = *(unsigned char *)(p + 0x298);
             if (s->mode == 1)

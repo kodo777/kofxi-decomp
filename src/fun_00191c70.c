@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00191c70 0x191C70, 48 bytes */
-void FUN_00191c70(void)
+/* hud_showSideMsgFlag10 0x191C70, 48 bytes */
+/* desc: Kills director control 7 and starts control 8 for event flag 0x10. */
+void hud_showSideMsgFlag10(void)
 {
     director_killCtrlTask(7, 2);
     director_createCtrlTask(8, 1, 2);

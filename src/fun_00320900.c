@@ -92,7 +92,7 @@ int scene_GamePlayLoadStep(void)
         if (scene_GamePlayBindPackEntries()) g_1dc03e0++;
         break;
     case 9:
-        if (FUN_00320ef0(&g_1dc03e8)) g_1dc03e0++;
+        if (scene_GamePlayLoadResources(&g_1dc03e8)) g_1dc03e0++;
         break;
     case 10:
         director_createCtrlTask(14, 1, 0);

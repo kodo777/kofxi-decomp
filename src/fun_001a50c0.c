@@ -8,7 +8,8 @@ typedef struct Node {
     unsigned int size;
 } Node;
 
-void FUN_001a50c0(unsigned int *total, unsigned int *max) {
+/* desc: Walks the heap block list and returns the total and largest size of the blocks of kind 1. */
+void heap_getFreeStats(unsigned int *total, unsigned int *max) {
     Node *n = (Node *)g_9eb8f0;
     *total = 0;
     *max = 0;

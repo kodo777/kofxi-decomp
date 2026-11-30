@@ -12,7 +12,7 @@ typedef struct CharRes {
     int f00, f04, f08, f0c, f10, f14;
     int f18;                   /* 0x18 returned by FUN_0018d7c0 (confirmed int) */
     int f1c;                   /* 0x1C returned by actor_getCharSpriteTable (confirmed int) */
-    int f20;                   /* 0x20 returned by FUN_0018dd60 (confirmed int) */
+    int f20;                   /* 0x20 returned by actor_getCharParamTableBase (confirmed int) */
     int f24;                   /* 0x24 returned by actor_getCharAnimAttrTable (confirmed int) */
     int f28;                   /* 0x28 class 0x8300 value, actor_getCharMoveTable (confirmed int; was symbol g_moveTbl) */
     unsigned short *f2c;       /* 0x2C class 0x8300 offset table, actor_getAnimScript (confirmed) */
@@ -21,7 +21,7 @@ typedef struct CharRes {
     int f38;                   /* 0x38 class 0x1803000 value (g_moveTblC) */
     unsigned short *f3c;       /* 0x3C class 0x1803000 offset table */
     char *f40;                 /* 0x40 offset table, actor_getCharHitTable returns p + ((u16 *)p)[b] (confirmed) */
-    int f44;                   /* 0x44 returned by FUN_0018ddf0 (confirmed int) */
+    int f44;                   /* 0x44 returned by actor_getCharBattleTableBase (confirmed int) */
     int f48, f4c, f50, f54;
     int f58;                   /* 0x58 returned by actor_getCharFrameAttrTable (confirmed int) */
     unsigned short *f5c;       /* 0x5C optional offset table (NULL checked), com_getCharRangeData (confirmed) */

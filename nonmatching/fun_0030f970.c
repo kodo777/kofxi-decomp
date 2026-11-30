@@ -5,7 +5,7 @@
 #define FUN_00190c80 FUN_00190c80_shared_h
 #define FUN_00190d20 FUN_00190d20_shared_h
 #define FUN_001917c0 FUN_001917c0_shared_h
-#define FUN_001918c0 FUN_001918c0_shared_h
+#define hud_sideMessageTask FUN_001918c0_shared_h
 #define scene_GamePlayFightLoop FUN_0030ff20_shared_h
 #define scene_GamePlayStartBgm FUN_00311090_shared_h
 #define task_create task_create_shared_h
@@ -16,7 +16,7 @@
 #undef FUN_00190c80
 #undef FUN_00190d20
 #undef FUN_001917c0
-#undef FUN_001918c0
+#undef hud_sideMessageTask
 #undef scene_GamePlayFightLoop
 #undef scene_GamePlayStartBgm
 #undef task_create
@@ -34,7 +34,7 @@ extern char s_4036b8[], s_4036c0[], s_4036c8[], s_4036d0[], s_4036d8[];
 extern char s_4036e8[], s_4036f8[], s_403708[], s_403710[];
 extern void FUN_00190f30(void), FUN_001902f0(void), FUN_00190c80(void);
 extern void FUN_001905b0(void), FUN_00190d20(void), FUN_001917c0(void);
-extern void FUN_00192710(void), FUN_001918c0(void), FUN_00192da0(void);
+extern void FUN_00192710(void), hud_sideMessageTask(void), FUN_00192da0(void);
 extern void scene_GamePlayFightLoop(int);
 extern void gfx_resetDepthCounters(void);
 extern void slots_releaseFirstSix(void);
@@ -132,10 +132,10 @@ void FUN_0030f970(int arg)
         d = task_create(FUN_00192710, s_4036d8, 0x39, 3, 0)->data;
         d[0] = (short)1;
         d[1] = 0x40;
-        d = task_create(FUN_001918c0, s_4036e8, 0x39, 3, 0)->data;
+        d = task_create(hud_sideMessageTask, s_4036e8, 0x39, 3, 0)->data;
         d[0] = 0;
         d[1] = 0;
-        d = task_create(FUN_001918c0, s_4036f8, 0x39, 3, 0)->data;
+        d = task_create(hud_sideMessageTask, s_4036f8, 0x39, 3, 0)->data;
         d[0] = (char)1;
         d[1] = 0;
         *(int *)task_create(FUN_00192da0, s_403708, 0x42, 4, 0)->data = 0;

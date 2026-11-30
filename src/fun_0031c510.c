@@ -26,8 +26,9 @@ extern void FUN_00127120(void *d, void *s, int n);
 extern void gfx_drawSpriteCallback(void);
 extern void gfx_drawSpriteOverlayCallback(void);
 
-/* FUN_0031c510 0x31C510, 880 bytes */
-void FUN_0031c510(float fx, float fy, float depth, int x, int y, void *p,
+/* gfx_queueSpriteWithOverlay 0x31C510, 880 bytes */
+/* desc: Appends a sprite draw entry to the depth-keyed queue, plus a second overlay entry when the source requests it. */
+void gfx_queueSpriteWithOverlay(float fx, float fy, float depth, int x, int y, void *p,
                   int w, int h, unsigned char c, int a10, int a1c, int a18,
                   Src31c *src, int a60, long long a20, int s14, int a64)
 {

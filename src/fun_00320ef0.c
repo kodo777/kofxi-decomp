@@ -3,7 +3,7 @@
 extern void FUN_0019f380();
 extern void snd_resetSideCharaBanks(void);
 extern int FUN_0018e810(int);
-extern void FUN_001a50c0(int *a, int *b);
+extern void heap_getFreeStats(int *a, int *b);
 extern int FUN_003212a0(int, int);
 extern void charRes_get(int);
 extern void FUN_0019f350(void *dst, void *src, int a, int w, int h);
@@ -16,8 +16,10 @@ extern struct { int a; int n; } s_3636e8;
 extern int g_1dc03c0[6];
 extern unsigned char g_1dc03a0[24];
 
-/* FUN_00320ef0 0x320EF0, 768 bytes */
-int FUN_00320ef0(unsigned char *s)
+/* scene_GamePlayLoadResources 0x320EF0, 768 bytes */
+/* desc: Multi-step loader run by the GamePlay load step for common resources, sound banks and each team member, returning 1 when
+ * done. */
+int scene_GamePlayLoadResources(unsigned char *s)
 {
     int a, b;
     int i;
@@ -40,7 +42,7 @@ int FUN_00320ef0(unsigned char *s)
         break;
     case 3:
         if (FUN_0018e810(0x31)) {
-            FUN_001a50c0(&a, &b);
+            heap_getFreeStats(&a, &b);
             g_1dc0390 = a;
             g_1dc03d8 = 0;
             (*s)++;
@@ -83,7 +85,7 @@ int FUN_00320ef0(unsigned char *s)
         }
         break;
     case 10:
-        FUN_001a50c0(&a, &b);
+        heap_getFreeStats(&a, &b);
         charRes_get(g_sides[0].member[0].m01);
         FUN_0019f350(g_9b9dd0, 0, 0x500, 8, 0x80);
         for (i = 0; i < 1024; i++)

@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_0018de30 0x18DE30, 80 bytes */
-int FUN_0018de30(unsigned char a, unsigned char b)
+/* actor_getCharBattleTable 0x18DE30, 80 bytes */
+/* desc: Returns sub-table b of the character's f44 offset table, or 0 if absent or the offset is 0xFFFF. */
+int actor_getCharBattleTable(unsigned char a, unsigned char b)
 {
-    int base = FUN_0018ddf0(a);
+    int base = actor_getCharBattleTableBase(a);
     unsigned short off;
     if (base != 0) {
         off = *(unsigned short *)(base + b * 2);

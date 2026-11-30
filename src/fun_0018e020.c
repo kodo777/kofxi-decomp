@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_0018de30(int a, int b);
+extern unsigned char *actor_getCharBattleTable(int a, int b);
 
 /* actor_getAttackParam 0x18E020, 352 bytes */
 /* desc: Reads one field of an 18-byte per-character attack record, such as the gauge or score amounts. */
 short actor_getAttackParam(unsigned char a, unsigned short b, unsigned char c)
 {
     short r = 0;
-    unsigned char *p = FUN_0018de30(a, 0);
+    unsigned char *p = actor_getCharBattleTable(a, 0);
     if (p != 0) {
         p = p + b * 18;
         switch (c) {

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00190c00 0x190C00, 128 bytes */
-void FUN_00190c00(int a)
+/* hud_killStockCtrls 0x190C00, 128 bytes */
+/* desc: Kills one side's four director controls that the side gauge task shows for its stock level. */
+void hud_killStockCtrls(int a)
 {
     if (a == 0) {
         director_killCtrlTask(61, 2);

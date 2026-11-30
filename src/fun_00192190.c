@@ -3,8 +3,9 @@
 extern unsigned char g_9bda50;
 extern int director_isCtrlDone(int a, int b);
 
-/* FUN_00192190 0x192190, 832 bytes */
-void FUN_00192190(char *arg)
+/* hud_roundWinnerTask 0x192190, 832 bytes */
+/* desc: Task that picks and plays the round result announcement for the winning side or a draw, then flags it finished and ends. */
+void hud_roundWinnerTask(char *arg)
 {
     unsigned char *p = *(unsigned char **)(arg + 0x10);
 

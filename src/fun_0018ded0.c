@@ -1,14 +1,16 @@
 #include "symbols.h"
 #include "practice.h"
 
-extern unsigned short *FUN_0018de30(int a, int b);
+extern unsigned short *actor_getCharBattleTable(int a, int b);
 
-short FUN_0018ded0(int a, int b, int c)
+/* desc: Reads an entry of battle sub-table 1 and returns its low or high byte according to game mode, practice settings and play
+ * style. */
+short actor_getDamageTableValue(int a, int b, int c)
 {
     unsigned short *t;
     unsigned short v;
 
-    t = FUN_0018de30(b & 0xff, 1);
+    t = actor_getCharBattleTable(b & 0xff, 1);
     if (t != 0) {
         v = t[c & 0xff];
         if (g_gameMode == 8) {

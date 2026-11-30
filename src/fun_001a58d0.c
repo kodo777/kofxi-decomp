@@ -2,14 +2,14 @@
 #include "include_asm.h"
 
 extern void FUN_001284a8();
-extern void FUN_001a50c0(int *a, int *b);
+extern void heap_getFreeStats(int *a, int *b);
 extern char s_3e69b0[];
 
 /* FUN_001a58d0 0x1A58D0, 56 bytes */
 void FUN_001a58d0(void)
 {
     int a, b;
-    FUN_001a50c0(&a, &b);
+    heap_getFreeStats(&a, &b);
     FUN_001284a8(s_3e69b0, a, b);
 }
 

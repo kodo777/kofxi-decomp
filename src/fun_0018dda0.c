@@ -1,8 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0018dda0 0x18DDA0, 80 bytes */
-int FUN_0018dda0(unsigned char a, unsigned char b)
+/* actor_getCharParamTable 0x18DDA0, 80 bytes */
+/* desc: Returns sub-table b of the character's f20 offset table, or 0 if there is no table. */
+int actor_getCharParamTable(unsigned char a, unsigned char b)
 {
-    int p = FUN_0018dd60(a);
+    int p = actor_getCharParamTableBase(a);
     return p ? p + *(unsigned short *)(p + b * 2) : 0;
 }

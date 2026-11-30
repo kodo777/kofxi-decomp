@@ -806,9 +806,9 @@ char *com_getCharRangeData(int, unsigned short, unsigned char);                 
 int com_getCharDecisionData(unsigned short);                                                          /* 0x18DC20 */
 int com_getCommonDecisionData(void);                                                                    /* 0x18DC70 */
 int com_getCommonParamTable(int);                                                                     /* 0x18DD20 */
-int FUN_0018dd60(unsigned short);                                                          /* 0x18DD60 */
-int FUN_0018ddf0(unsigned short);                                                          /* 0x18DDF0 */
-short FUN_0018ded0(int, int, int);                                                         /* 0x18DED0 */
+int actor_getCharParamTableBase(unsigned short);                                                          /* 0x18DD60 */
+int actor_getCharBattleTableBase(unsigned short);                                                          /* 0x18DDF0 */
+short actor_getDamageTableValue(int, int, int);                                                         /* 0x18DED0 */
 unsigned char actor_getAnimFrameAttr(int, int, int, int, int);                                       /* 0x18E180 */
 short FUN_0018e2e0(unsigned char);                                                         /* 0x18E2E0 */
 int FUN_0018e750(void *);                                                                  /* 0x18E750 */
@@ -822,20 +822,20 @@ int file_loadListStep(int *, int);                                              
 int FUN_0018f5f0(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void FUN_0018f880(void);                                                                   /* 0x18F880 */
-void FUN_00190c00(int);                                                                    /* 0x190C00 */
+void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
 void FUN_00190c80(int *);                                                                  /* 0x190C80 */
 void FUN_00190d20(int *);                                                                  /* 0x190D20 */
 int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
 signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */
 void FUN_001917c0(void *);                                                                 /* 0x1917C0 */
-void FUN_001918c0(void *);                                                                 /* 0x1918C0 */
-void FUN_00191b10(int);                                                                    /* 0x191B10 */
-void FUN_00191b60(int);                                                                    /* 0x191B60 */
-void FUN_00191bb0(int);                                                                    /* 0x191BB0 */
-void FUN_00191c00(int);                                                                    /* 0x191C00 */
+void hud_sideMessageTask(void *);                                                                 /* 0x1918C0 */
+void hud_showSideMsgFlag20(int);                                                                    /* 0x191B10 */
+void hud_showSideMsgFlag80(int);                                                                    /* 0x191B60 */
+void hud_showSideMsgFlag100(int);                                                                    /* 0x191BB0 */
+void hud_showSideMsgFlag4(int);                                                                    /* 0x191C00 */
 void FUN_00191d00(Task *);                                                                 /* 0x191D00 */
 void FUN_00191dd0(void *);                                                                 /* 0x191DD0 */
-void FUN_00192190(char *);                                                                 /* 0x192190 */
+void hud_roundWinnerTask(char *);                                                                 /* 0x192190 */
 void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
 int FUN_00192d60(void);                                                                    /* 0x192D60 */
 void FUN_00193970(void);                                                                   /* 0x193970 */
@@ -968,7 +968,7 @@ void FUN_0019c9a0(char *, unsigned short);                                      
 void FUN_0019c9c0(char *);                                                                 /* 0x19C9C0 */
 void FUN_0019c9e0(char *, unsigned short);                                                 /* 0x19C9E0 */
 void FUN_0019ca40(char *);                                                                 /* 0x19CA40 */
-void FUN_0019ca50(char *, unsigned short);                                                 /* 0x19CA50 */
+void actor_selectCharRes(char *, unsigned short);                                                 /* 0x19CA50 */
 void FUN_0019cb00(char *, unsigned short);                                                 /* 0x19CB00 */
 void FUN_0019cb20(char *);                                                                 /* 0x19CB20 */
 void FUN_0019cb70(char *);                                                                 /* 0x19CB70 */
@@ -1395,7 +1395,7 @@ void file_freePackSlot3(void);                                                  
 void scene_GamePlayResetLoadStep(void);                                                                   /* 0x3208D0 */
 int scene_GamePlayLoadStep(void);                                                                    /* 0x320900 */
 int scene_GamePlayLoadAll(void);                                                                    /* 0x320D60 */
-int FUN_00320ef0(unsigned char *);                                                         /* 0x320EF0 */
+int scene_GamePlayLoadResources(unsigned char *);                                                         /* 0x320EF0 */
 int FUN_00321490(int);                                                                     /* 0x321490 */
 int FUN_003215d0(int);                                                                     /* 0x3215D0 */
 int FUN_00321ac0(short *, int *, unsigned char);                                           /* 0x321AC0 */

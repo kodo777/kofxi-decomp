@@ -5,7 +5,7 @@
 #include "symbols.h"
 #undef FUN_00171ab0
 #undef FUN_0018a0e0
-extern unsigned short *FUN_0018de30(int a, int b);
+extern unsigned short *actor_getCharBattleTable(int a, int b);
 extern int FUN_00171ab0(int a);
 extern unsigned short pad_getSlotInput(int a, int b);
 extern unsigned char FUN_0018a0e0(int a);
@@ -28,19 +28,19 @@ unsigned char FUN_0018e400(int a, int b, int c)
     mask = pad_getSlotInput(FUN_00171ab0(b), 1) & 0xf00;
     switch (a & 0xff) {
     case 0:
-        p = FUN_0018de30(c & 0xff,7);
+        p = actor_getCharBattleTable(c & 0xff,7);
         flag = 0;
         break;
     case 1:
-        p = FUN_0018de30(c & 0xff,8);
+        p = actor_getCharBattleTable(c & 0xff,8);
         flag = 0;
         break;
     case 2:
-        p = FUN_0018de30(c & 0xff,9);
+        p = actor_getCharBattleTable(c & 0xff,9);
         flag = 1;
         break;
     case 3:
-        p = FUN_0018de30(c & 0xff,10);
+        p = actor_getCharBattleTable(c & 0xff,10);
         flag = 0;
         break;
     }

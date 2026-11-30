@@ -38,7 +38,7 @@ extern void actor_selectColorEffect(unsigned char *o);
 extern void FUN_0019f2c0(int a);
 extern void gfx_stepAlphaRamp(unsigned char *p);
 extern void FUN_001a0560(void);
-extern void FUN_0031c510(float a, float b, float c, short d, short e, int f, int g, int h, int i, int j, int k, char *l, Out *m, int n, int o, int p, int q);
+extern void gfx_queueSpriteWithOverlay(float a, float b, float c, short d, short e, int f, int g, int h, int i, int j, int k, char *l, Out *m, int n, int o, int p, int q);
 
 /* FUN_00173c20 0x173C20, 2512 bytes */
 void FUN_00173c20(unsigned char *o)
@@ -200,7 +200,7 @@ void FUN_00173c20(unsigned char *o)
                     sx = sx - fx * (a240 << 3);
                 if (out.b30 & 1)
                     sy = sy - fy * (a224 << 3);
-                FUN_0031c510(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
+                gfx_queueSpriteWithOverlay(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
             }
             e += 0x28;
         }

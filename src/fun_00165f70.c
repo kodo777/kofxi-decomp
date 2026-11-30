@@ -12,14 +12,14 @@ typedef struct {
     unsigned short a4, a6, a8, aA, aC, aE, a10, a12, a14;
 } Src165;
 
-extern unsigned short *FUN_0018dda0(unsigned char a, unsigned char b);
+extern unsigned short *actor_getCharParamTable(unsigned char a, unsigned char b);
 extern unsigned short *FUN_0018e360(int a, int b, unsigned char c);
 extern short actor_getCharHitValue(int a, int b, unsigned char c);
 
 /* FUN_00165f70 0x165F70, 720 bytes */
 unsigned short FUN_00165f70(int a, int idx, Rec165 *o)
 {
-    unsigned short *tbl = FUN_0018dda0(a, 4);
+    unsigned short *tbl = actor_getCharParamTable(a, 4);
     unsigned short n = *tbl;
     char *base = (char *)(tbl + 1);
     if (idx < n) {

@@ -26,8 +26,9 @@ typedef struct {
     unsigned char f3D;
 } S;
 
-/* FUN_00305090 0x305090, 1088 bytes */
-int FUN_00305090(int a, int b, S *d, S *s)
+/* gfx_copySpriteWorkChecked 0x305090, 1088 bytes */
+/* desc: Copies a sprite drawing work record, asserting that its resource pointers fit the type flags, and stamps a magic value. */
+int gfx_copySpriteWorkChecked(int a, int b, S *d, S *s)
 {
     int t = a & ~0xFF;
     int r;
