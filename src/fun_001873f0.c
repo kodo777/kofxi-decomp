@@ -17,8 +17,9 @@
         } \
     }
 
-/* FUN_001873f0 0x1873F0, 688 bytes */
-void FUN_001873f0(char *o)
+/* actor_refillPracticeHealth 0x1873F0, 688 bytes */
+/* desc: In practice and some challenge conditions, refills the point member's health to 0x70 after a delay. */
+void actor_refillPracticeHealth(char *o)
 {
     unsigned int v;
     unsigned int side, idx;

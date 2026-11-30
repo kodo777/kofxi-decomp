@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001876a0 0x1876A0, 256 bytes */
-void FUN_001876a0(char *p)
+/* actor_recoverReserveHealth 0x1876A0, 256 bytes */
+/* desc: Slowly raises a reserve (non-point) member's health toward its second health value. */
+void actor_recoverReserveHealth(char *p)
 {
     short *a;
     short *m;

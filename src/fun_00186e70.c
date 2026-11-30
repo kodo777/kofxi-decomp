@@ -1,10 +1,11 @@
 #include "symbols.h"
-extern void FUN_00187030(char *o);
+extern void actor_tickTimer500(char *o);
 extern void FUN_0018b4f0(char *o);
 extern int actor_applyFlagRequests(unsigned short *p);
 
-/* FUN_00186e70 0x186E70, 400 bytes */
-void FUN_00186e70(char *o)
+/* actor_runPreUpdate 0x186E70, 400 bytes */
+/* desc: Per-frame setup run first by the member state handlers: clears one-frame flags, ticks timers and applies flag requests. */
+void actor_runPreUpdate(char *o)
 {
     *(unsigned int *)(o + 1176) &= 0xbfffffff;
     if (*(unsigned int *)(o + 1176) & 0x20) {
@@ -17,9 +18,9 @@ void FUN_00186e70(char *o)
     *(unsigned int *)(o + 1180) &= 0xfbffffff;
     *(unsigned short *)(o + 660) = *(unsigned short *)(o + 658);
     *(unsigned int *)(o + 1172) &= 0xff7bffff;
-    FUN_001879a0(o);
+    actor_tickGaugeLockTimer(o);
     actor_tickTimer(o);
-    FUN_00187030(o);
+    actor_tickTimer500(o);
     *(unsigned int *)(o + 1180) |= 0x100;
     if (!(g_1d4d918 & 0x10100)) {
         if (g_1d4d918 & 4) {

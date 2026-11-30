@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001877a0 0x1877A0, 272 bytes */
-void FUN_001877a0(char *p)
+/* actor_applyRecoverableHealthDelta 0x1877A0, 272 bytes */
+/* desc: Applies the pending delta at 0x4b0 to the member's second health value s0a, keeping it at or above health. */
+void actor_applyRecoverableHealthDelta(char *p)
 {
   unsigned char new_var;
   short *m;

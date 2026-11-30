@@ -17,7 +17,7 @@ void actor_updatePartnerCountdown(char *obj)
             *(unsigned short *)(p + 1332) |= 0x400;
         }
     }
-    FUN_00186e70(p);
+    actor_runPreUpdate(p);
     p[1405]--;
     if (p[1405] == 0) {
         if (*(unsigned short *)(p + 1332) & 0x40) {

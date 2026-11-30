@@ -5,8 +5,9 @@ extern unsigned short FUN_00169fd0();
 extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00164c60(void *a, int b, int c);
 
-/* FUN_001884c0 0x1884c0, 448 bytes */
-short FUN_001884c0(void *arg0)
+/* actor_checkRunStop 0x1884c0, 448 bytes */
+/* desc: State check that tries a command list, then returns move 31 once the held run direction is released. */
+short actor_checkRunStop(void *arg0)
 {
     unsigned short r;
     unsigned short s1;
@@ -26,7 +27,7 @@ short FUN_001884c0(void *arg0)
     } else {
         s1 = pad_getSlotInput(actor_getPadSlot(*(int *)(p + 0xdc)), 1);
     }
-    if (FUN_00188680(arg0)) {
+    if (actor_isRunStopBlocked(arg0)) {
         return -1;
     }
     if (*(unsigned int *)(p + 0x48c) & 0x100000) {

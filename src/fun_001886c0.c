@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001886c0 0x1886C0, 80 bytes */
-int FUN_001886c0(char *p)
+/* actor_startJumpAfterimage 0x1886C0, 80 bytes */
+/* desc: Starts the afterimage effect for a jump when flag 2 of 0x498 is set. */
+int actor_startJumpAfterimage(char *p)
 {
     if (!(*(int *)(p + 0x498) & 2)) {
         return 0;

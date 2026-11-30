@@ -4,14 +4,16 @@ extern short actor_checkInterrupts(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
-/* FUN_00186450 0x186450, 288 bytes */
-void FUN_00186450(char *obj)
+/* actor_runMemberState7 0x186450, 288 bytes */
+/* desc: Handler for member state 7 in g_tbl_363bc0: chains move 0x50 into 0x95 when its animation ends, otherwise runs interrupt,
+ * flag-branch and queued-move checks. */
+void actor_runMemberState7(char *obj)
 {
     char *p;
     unsigned char notDone = 1;
     short r;
     p = *(char **)((char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220)) + 16);
-    FUN_00186e70(p);
+    actor_runPreUpdate(p);
     if (*(unsigned short *)(p + 236) == 0x50 && FUN_001601a0(p + 0x268) > 0) {
         *(char *)(p + 246) = 6;
         *(short *)(p + 240) = 0x95;

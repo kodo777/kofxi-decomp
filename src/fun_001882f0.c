@@ -3,7 +3,8 @@
 extern int FUN_001699c0(void);
 
 /* fun_001882f0 0x1882F0, 112 bytes */
-short FUN_001882f0(char *a)
+/* desc: State check that runs the command and gauge-spending actions of FUN_001699c0 and returns the chosen move id. */
+short actor_checkGuardCancel(char *a)
 {
     unsigned short r;
     if (*(int *)(a + 1180) & 0x08000100) {

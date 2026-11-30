@@ -9,7 +9,7 @@ void actor_updatePartnerBranches(char *obj)
     char *p = (char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220));
     short r;
     p = *(char **)(p + 16);
-    FUN_00186e70(p);
+    actor_runPreUpdate(p);
     r = actor_checkFlagBranches(p);
     if (r != -1) {
         *(short *)(p + 240) = r;

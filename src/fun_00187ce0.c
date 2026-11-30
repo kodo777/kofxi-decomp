@@ -4,8 +4,9 @@
 typedef struct N187ce0 { char pad[0xdc]; unsigned dc; char pad2[0x4a6 - 0xe0]; short s4a6[0x20 / 2 + 3]; char pad3[0x4f0 - 0x4a6 - 0x26]; unsigned char b4f0; } N187ce0;
 typedef struct M187ce0 { char pad[0xe]; short h; } M187ce0;
 
-/* FUN_00187ce0 0x187CE0, 320 bytes */
-void FUN_00187ce0(N187ce0 *p)
+/* actor_regenGaugeS0e 0x187CE0, 320 bytes */
+/* desc: On a timer, refills member gauge s0e up to 0x70, or forces it to -1 for one practice dummy setting. */
+void actor_regenGaugeS0e(N187ce0 *p)
 {
     short *q = p->s4a6;
     M187ce0 *m = (M187ce0 *)&g_sides[(p->dc & 0xc) >> 2].member[(p->dc & 0x30) >> 4];

@@ -6,12 +6,14 @@ extern int actor_runBasicStateChecks_3(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
-/* FUN_001869b0 0x1869B0, 224 bytes */
-void FUN_001869b0(char *obj)
+/* actor_runMemberState12 0x1869B0, 224 bytes */
+/* desc: Handler for member state 12 in g_tbl_363bc0: sets byte 0xf6 under certain conditions, then runs the third basic state
+ * check table. */
+void actor_runMemberState12(char *obj)
 {
     char *p = side_getMemberActor(*(int *)(*(int *)(obj + 16) + 220));
     short r;
-    FUN_00186e70(p);
+    actor_runPreUpdate(p);
     if (*(unsigned short *)(p + 236) == 0x49) {
         if (FUN_001601a0(p + 616)) {
             *(char *)(p + 246) = 2;

@@ -32,7 +32,7 @@ void FUN_001860f0(void *arg0)
             actor_startPartnerAnim(s1);
         }
     }
-    FUN_00186e70(s1);
+    actor_runPreUpdate(s1);
     a1 = *(short *)s1;
     *(short *)((char *)&g_sides[0].pad1d0[0x70] + idx * 0x248) = a1;
     r = actor_runPartnerStateChecks(s1, a1);

@@ -16,8 +16,9 @@ extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00188ce0(void *p);
 extern void FUN_0016a000(void *p);
 
-/* FUN_00188a00 0x188a00, 736 bytes */
-short FUN_00188a00(HitObj *o)
+/* actor_checkAirJump 0x188a00, 736 bytes */
+/* desc: State check that starts an extra jump when up is pressed again in the air and the jump count allows it. */
+short actor_checkAirJump(HitObj *o)
 {
   short r = -1;
   unsigned short k = 0;

@@ -3,7 +3,8 @@
 extern int FUN_00168e60(void);
 
 /* fun_001883c0 0x1883C0, 112 bytes */
-short FUN_001883c0(char *a)
+/* desc: State check that runs the command handler chosen by the actor's current state bits through FUN_00168e60. */
+short actor_checkStateCommands(char *a)
 {
     unsigned short r;
     if (*(int *)(a + 1180) & 0x08000100) {

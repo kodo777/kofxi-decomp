@@ -2,16 +2,16 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_runPartnerChecks FUN_0018b070_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00186e70 FUN_00186e70_shared_h
+#define actor_runPreUpdate FUN_00186e70_shared_h
 #define actor_runPartnerChecks FUN_0018b070_shared_h
 #include "symbols.h"
-#undef FUN_00186e70
+#undef actor_runPreUpdate
 #undef actor_runPartnerChecks
 #undef actor_runPartnerChecks
 #include "scene.h"
 
 extern void actor_startPartnerAnim(void *p);
-extern void FUN_00186e70(void *p);
+extern void actor_runPreUpdate(void *p);
 extern void actor_updateFlagHandlers(void *p);
 extern int actor_runPartnerChecks(void *p);
 extern char *FUN_00189ec0(int a);
@@ -32,7 +32,7 @@ void FUN_00186220(void *arg0)
     s2 = *(char **)((char *)side_getMemberTask(*(int *)(p + 0xdc)) + 0x10);
     s3 = FUN_00189ec0(*(int *)(s2 + 0xdc));
     p = *(char **)(*(char **)((char *)&g_sides[0].w64[0] + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x248) + 0x10);
-    FUN_00186e70(s2);
+    actor_runPreUpdate(s2);
     st = *(unsigned short *)(s2 + 0xec);
     if (st == 0x51) {
         *(char *)(s2 + 0xf6) = 8;

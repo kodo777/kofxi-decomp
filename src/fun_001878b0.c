@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001878b0 0x1878B0, 240 bytes */
-void FUN_001878b0(unsigned char *p)
+/* actor_regenRecoverableHealth 0x1878B0, 240 bytes */
+/* desc: On a timer, raises the member's second health value s0a, keeping it between health and 0x70. */
+void actor_regenRecoverableHealth(unsigned char *p)
 {
   short *new_var;
   unsigned int v;

@@ -2,8 +2,9 @@
 #include "actor.h"
 #include "challenge.h"
 
-/* FUN_00188930 0x188930, 208 bytes */
-int FUN_00188930(char *p)
+/* actor_isJumpStartBlocked 0x188930, 208 bytes */
+/* desc: Returns -1 when flags, state or challenge rules forbid the jump start, otherwise 0. */
+int actor_isJumpStartBlocked(char *p)
 {
     unsigned int f;
     if (((Actor *)p)->flags490 & 3) return -1;

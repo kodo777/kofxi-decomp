@@ -4,7 +4,7 @@
  * Byte layout confirmed (memset size, lbu offsets); member meanings are guesses from the readers:
  *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].s0e = -1 (FUN_0033ab40/practice_resetMemberSubValues), o4 == 2: g_1dde8d8 = 60
  *   o6: 1 -> skill gauges (Side.i3c) = 224, 2/3 -> power gauges = 560 and skill = 224 (practice_applyGaugeMode)
- *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (FUN_00187ce0) */
+ *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (actor_regenGaugeS0e) */
 #ifndef PRACTICE_H
 #define PRACTICE_H
 typedef struct PracticeOpts {
@@ -13,7 +13,7 @@ typedef struct PracticeOpts {
     unsigned char o2;   /* 0x2 clamped/reset by practice_clampOpts; == 7 tested by practice_applySideControl */
     unsigned char o3;   /* 0x3 */
     unsigned char o4;   /* 0x4 cases 2, 3 (see above) */
-    unsigned char o5;   /* 0x5 == 0 tested in FUN_001873f0 */
+    unsigned char o5;   /* 0x5 == 0 tested in actor_refillPracticeHealth */
     unsigned char o6;   /* 0x6 gauge mode (guess) */
     unsigned char o7;   /* 0x7 */
     unsigned char o8;   /* 0x8 */

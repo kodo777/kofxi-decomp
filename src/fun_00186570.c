@@ -3,14 +3,16 @@ extern short actor_checkInterrupts(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
 
-/* FUN_00186570 0x186570, 240 bytes */
-void FUN_00186570(char *obj)
+/* actor_runMemberState8 0x186570, 240 bytes */
+/* desc: Handler for member state 8 in g_tbl_363bc0: runs interrupt, flag-branch and queued-move checks and, if none fires, the
+ * offscreen animation check. */
+void actor_runMemberState8(char *obj)
 {
     char *p;
     unsigned char notDone = 1;
     short r;
     p = *(char **)((char *)side_getMemberTask(*(int *)(*(int *)(obj + 16) + 220)) + 16);
-    FUN_00186e70(p);
+    actor_runPreUpdate(p);
     r = actor_checkInterrupts(p);
     if (r != -1) {
         *(short *)(p + 240) = r;

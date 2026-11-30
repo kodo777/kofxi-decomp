@@ -38,7 +38,7 @@ unsigned short FUN_001690a0(char *p)
     r = FUN_001684e0(p, g_362d50[(unsigned char)f][idx], g_362d90[(unsigned char)f][idx], 0);
     if (r != 0xffff) {
         FUN_0018cc50(*(unsigned short *)(p + 0xea), idx, f, p);
-        FUN_001886c0(p);
+        actor_startJumpAfterimage(p);
     }
     *(unsigned int *)(p + 0x498) &= ~2;
     return r;

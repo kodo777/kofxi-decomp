@@ -27,7 +27,7 @@ typedef struct SideMember {
     unsigned char pad07;
     short         s08;         /* 0x08 read as short by actor_getHealth (confirmed); = 0x70 with s0a in practice_resetMemberHealth when >= 0 */
     short         s0a;         /* 0x0A sh 0x70 by practice_resetMemberHealth (confirmed short) */
-    short         s0c;         /* 0x0C += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in FUN_00187a20 (confirmed short) */
+    short         s0c;         /* 0x0C += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in actor_applyGaugeS0cDelta (confirmed short) */
     short         s0e;         /* 0x0E = -1 by FUN_0033ab40/practice_resetMemberSubValues (confirmed short) */
     unsigned char m10;         /* 0x10 lbu (likely) */
     unsigned char pad11[7];
@@ -52,7 +52,7 @@ typedef struct Side {
     unsigned char b09;         /* 0x009 lbu (likely) */
     unsigned char b0a;         /* 0x00A cleared by side_clearSlot / side_deactivateAll (confirmed) */
     unsigned char pad0b;
-    unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in FUN_00187a20, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
+    unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in actor_applyGaugeS0cDelta, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
     unsigned char pad10[0x12 - 0x10];
     unsigned short h12;        /* 0x012 lhu/sh (likely) */
     unsigned short h14;        /* 0x014 passed to menu_findStreakRank in endless mode (confirmed) */
@@ -66,7 +66,7 @@ typedef struct Side {
     unsigned char pad2d;
     short         h2e;         /* 0x02E lh, <= 0 tested by FUN_0018b420; = 1200 by actor_enterState20000SideRefill (confirmed short) */
     short         h30[3];      /* 0x030 one short per member, indexed by b03 (current member?) in com_checkMemberValueCond, > 0 tested (confirmed short, meaning guess) */
-    short         h36;         /* 0x036 = 600 by FUN_0016f320 / actor_enterStateFlag10000000 / FUN_001876a0 (confirmed short, meaning unknown) */
+    short         h36;         /* 0x036 = 600 by FUN_0016f320 / actor_enterStateFlag10000000 / actor_recoverReserveHealth (confirmed short, meaning unknown) */
     int           i38;         /* 0x038 lw/sw; power gauge? 560 = 5 x 112 set by practice_applyGaugeMode, side_checkGaugeLevel compares with (n+1)*112 for n < 5 (guess) */
     int           i3c;         /* 0x03C lw/sw; skill gauge? 224 = 2 x 112 (same functions, n >= 5) (guess) */
     unsigned char b40;         /* 0x040 lbu/sb, ++ with i38 carry on (b40 & 3) == 3 by FUN_001905b0 (likely) */

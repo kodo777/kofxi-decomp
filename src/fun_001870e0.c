@@ -17,8 +17,9 @@ typedef struct DmgObj {
 
 #define DS ((DmgSide *)g_sides)
 
-/* FUN_001870e0 0x1870E0, 784 bytes */
-void FUN_001870e0(DmgObj *o)
+/* actor_applyHealthDelta 0x1870E0, 784 bytes */
+/* desc: Applies the pending health change at 0x4a8 to the side member's health, clamping it and handling the KO. */
+void actor_applyHealthDelta(DmgObj *o)
 {
     if (!(o->f4f0 & 0x80)) {
         unsigned int id = o->id;

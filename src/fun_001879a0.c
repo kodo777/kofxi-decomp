@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001879a0 0x1879A0, 128 bytes */
-void FUN_001879a0(char *p)
+/* actor_tickGaugeLockTimer 0x1879A0, 128 bytes */
+/* desc: Counts down the timer at 0x4ba and keeps flag 0x200 of 0x49c, which blocks changes to member gauge s0c, while it runs. */
+void actor_tickGaugeLockTimer(char *p)
 {
     char *q = p + 0x4A6;
     if (!(*(unsigned char *)(p + 0x4F0) & 0x80) && !(g_1d4d918 & 0x10100)) {

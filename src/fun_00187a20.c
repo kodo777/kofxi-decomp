@@ -12,8 +12,9 @@ typedef struct CmbObj {
 
 #define CS ((CmbSide *)g_sides)
 
-/* FUN_00187a20 0x187a20, 304 bytes */
-void FUN_00187a20(CmbObj *o)
+/* actor_applyGaugeS0cDelta 0x187a20, 304 bytes */
+/* desc: Applies the pending delta at 0x4bc to member gauge s0c and sets the depleted flags when it drops below zero. */
+void actor_applyGaugeS0cDelta(CmbObj *o)
 {
     CmbEnt *e = &CS[(o->id & 0xc) >> 2].ent[(o->id & 0x30) >> 4];
     short d = o->d;

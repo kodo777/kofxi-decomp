@@ -8,8 +8,9 @@ extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_0016a000(void *p);
 extern int FUN_001601a0(void *p);
 
-/* FUN_00188710 0x188710, 544 bytes */
-int FUN_00188710(char *p)
+/* actor_checkJumpStart 0x188710, 544 bytes */
+/* desc: State check that, when the jump startup animation ends, picks the jump move from direction, held up and the jump tables. */
+int actor_checkJumpStart(char *p)
 {
     int s1;
     int r = 0;
@@ -20,7 +21,7 @@ int FUN_00188710(char *p)
     if (*(unsigned int *)(p + 0x494) & 1) {
         return -1;
     }
-    if ((char)FUN_00188930(p)) {
+    if ((char)actor_isJumpStartBlocked(p)) {
         return -1;
     }
     if (!(short)FUN_001601a0(p + 0x268)) {
@@ -43,7 +44,7 @@ int FUN_00188710(char *p)
             r = D_00363ED8[s1];
         }
         *(unsigned int *)(p + 0x498) |= 2;
-        FUN_001886c0(p);
+        actor_startJumpAfterimage(p);
         *(unsigned int *)(p + 0x498) &= ~2;
         return r;
     } else {
@@ -52,7 +53,7 @@ int FUN_00188710(char *p)
         if (f & 1) {
             if (*(unsigned int *)(p + 0x498) & 2) {
                 r = D_00363ED8[s1];
-                FUN_001886c0(p);
+                actor_startJumpAfterimage(p);
             }
             *(unsigned int *)(p + 0x498) &= ~2;
             return r;
@@ -60,7 +61,7 @@ int FUN_00188710(char *p)
             r = D_00363EC8[s1];
             if (*(unsigned int *)(p + 0x498) & 2) {
                 r = D_00363ED0[s1];
-                FUN_001886c0(p);
+                actor_startJumpAfterimage(p);
             }
             *(unsigned int *)(p + 0x498) &= ~2;
             return r;

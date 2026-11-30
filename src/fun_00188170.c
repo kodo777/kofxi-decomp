@@ -1,14 +1,15 @@
 #include "symbols.h"
 
 extern char *FUN_00189ec0(int v);
-extern short FUN_00188220(char *a);
+extern short actor_checkMove148Allowed(char *a);
 extern short FUN_001601a0(char *p);
 
-/* FUN_00188170 0x188170, 176 bytes */
-int FUN_00188170(char *a)
+/* actor_checkMove148 0x188170, 176 bytes */
+/* desc: State check that returns move 148 when the current animation ends and the side flags allow it. */
+int actor_checkMove148(char *a)
 {
     unsigned char *p = (unsigned char *)FUN_00189ec0(*(int *)(a + 220));
-    if (FUN_00188220(a) != 0) {
+    if (actor_checkMove148Allowed(a) != 0) {
         return -1;
     }
     if (p[22] & 1) {

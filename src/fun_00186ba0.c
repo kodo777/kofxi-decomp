@@ -19,7 +19,7 @@ void actor_memberEnterFromEdge(char *a)
     short r;
     s = 1;
     o = side_getMemberActor(*(int *)(*(char **)(a + 16) + 220));
-    FUN_00186e70(o);
+    actor_runPreUpdate(o);
     *(unsigned short *)(o + 932) |= 0x20;
     actor_resetSlots3B0(o);
     *(int *)(o + 624) |= 4;

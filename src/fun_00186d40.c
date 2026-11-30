@@ -6,12 +6,14 @@ extern void actor_resetSlots3B0(char *o);
 extern void actor_startPartnerAnim(char *o);
 extern void actor_updateFlagHandlers(char *o);
 
-/* FUN_00186d40 0x186D40, 208 bytes */
-void FUN_00186d40(char *a)
+/* actor_runMemberState14 0x186D40, 208 bytes */
+/* desc: Handler for member state 14 in g_tbl_363bc0: moves an actor outside the camera view to 320 units beyond that edge and
+ * starts its queued move. */
+void actor_runMemberState14(char *a)
 {
     char *o = side_getMemberActor(*(int *)(*(char **)(a + 16) + 220));
     short x;
-    FUN_00186e70(o);
+    actor_runPreUpdate(o);
     *(unsigned short *)(o + 932) |= 0x20;
     actor_resetSlots3B0(o);
     *(int *)(o + 624) |= 4;

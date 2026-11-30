@@ -6,15 +6,17 @@ extern int actor_pickPartnerAnim(void *p);
 extern void actor_startPartnerAnim(void *p);
 extern void actor_updateFlagHandlers(void *p);
 
-/* FUN_00186810 0x186810, 304 bytes */
-void FUN_00186810(void *arg0)
+/* actor_runMemberState10 0x186810, 304 bytes */
+/* desc: Handler for member state 10 in g_tbl_363bc0: clears flag bits at 0x8c under certain conditions, then picks a partner
+ * animation. */
+void actor_runMemberState10(void *arg0)
 {
     char *s0;
     short r;
     unsigned short st;
 
     s0 = (char *)side_getMemberActor(*(int *)(*(char **)((char *)arg0 + 0x10) + 0xdc));
-    FUN_00186e70(s0);
+    actor_runPreUpdate(s0);
     st = *(unsigned short *)(s0 + 0xec);
     if (st == 0x54) {
         if (FUN_001601a0(s0 + 0x268)) {
