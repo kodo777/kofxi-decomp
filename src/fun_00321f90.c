@@ -1,8 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00321f90 0x321F90, 80 bytes */
-char *FUN_00321f90(int a, int b)
+/* director_getCtrlSlot 0x321F90, 80 bytes */
+/* desc: Returns the 20-byte control slot entry at bank base of b plus index a. */
+char *director_getCtrlSlot(int a, int b)
 {
-    unsigned short t = FUN_00321f70(b);
+    unsigned short t = director_getBankBase(b);
     return &g_1dcc410[(t + a) * 20];
 }

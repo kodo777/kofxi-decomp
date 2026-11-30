@@ -51,7 +51,7 @@ extern Ent327f10 g_1dc9410[];
 extern struct { unsigned short cnt; char p[22]; } g_1dc9424[];
 extern struct { unsigned char flag; char p[23]; } g_1dc941c[];
 extern int (*g_scriptOps[])(unsigned short *, Ctx327f10 *, void *);
-extern Rect327f10 *FUN_00321f90(int a, int b);
+extern Rect327f10 *director_getCtrlSlot(int a, int b);
 extern unsigned short *director_getScriptData(unsigned short a, unsigned short b, int c);
 extern void director_clearSpriteSlot(Ent327f10 *p);
 extern void director_setCtrlOffset(int a, int x, int y, int c);
@@ -60,8 +60,10 @@ extern void FUN_00324e30(Ctx327f10 *c);
 extern void FUN_00327240(Ctx327f10 *c);
 extern void FUN_001a0560(void);
 
-/* FUN_00327f10 0x327F10, 816 bytes */
-void FUN_00327f10(Obj327f10 *obj)
+/* director_spriteTask 0x327F10, 816 bytes */
+/* desc: Per-frame sprite task state: runs the script opcode interpreter via g_scriptOps then updates the shape, effect or offset
+ * by flag. */
+void director_spriteTask(Obj327f10 *obj)
 {
     Ctx327f10 *c = obj->ctx;
     unsigned short *pc;
@@ -135,11 +137,11 @@ void FUN_00327f10(Obj327f10 *obj)
         } else if (fl & 0x200) {
             FUN_00324e30(c);
         } else if (fl & 0x400) {
-            Rect327f10 *rc = FUN_00321f90(c->e4, c->c);
+            Rect327f10 *rc = director_getCtrlSlot(c->e4, c->c);
             short y;
             c->x2 = c->x - rc->w / 2;
             c->y2 = c->y - rc->h / 2;
-            rc = FUN_00321f90(c->b, c->c);
+            rc = director_getCtrlSlot(c->b, c->c);
             c->x2 += rc->x;
             c->y2 += rc->y;
             director_setCtrlOffset(c->e4, c->x2, c->y2, c->c);

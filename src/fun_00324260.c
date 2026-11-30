@@ -17,8 +17,8 @@ DECL(1) DECL(2) DECL(3) DECL(4) DECL(5) DECL(6) DECL(7) DECL(8) DECL(9) DECL(10)
     g_bc##n##_9 = q->v[3].x; g_bc##n##_10 = q->v[3].y; g_bc##n##_11 = q->v[3].z; \
     g_bc##n##_s = s->f1c;
 
-extern short *FUN_00321fe0(int a, int b);
-extern short *FUN_00321f90(int a, int b);
+extern short *director_getSpriteSlot(int a, int b);
+extern short *director_getCtrlSlot(int a, int b);
 extern void gfx_queueCircle(int, float, float, float, float, float, int);
 
 /* director_drawShape 0x324260, 3024 bytes */
@@ -33,8 +33,8 @@ void director_drawShape(S324 *s)
     unsigned fl;
     float X, Y, cx, cy;
 
-    r = FUN_00321f90(s->fda, s->fdc);
-    r2 = FUN_00321fe0(s->fda, s->fdc);
+    r = director_getCtrlSlot(s->fda, s->fdc);
+    r2 = director_getSpriteSlot(s->fda, s->fdc);
     if (r[5] != 0) return;
     e = s->pc8 + s->f0 * 14;
     q = &s->q;

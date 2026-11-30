@@ -1,8 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00321fe0 0x321FE0, 80 bytes */
-T_1dcd810 *FUN_00321fe0(int a, int b)
+/* director_getSpriteSlot 0x321FE0, 80 bytes */
+/* desc: Returns the sprite slot entry at bank base of b plus index a in g_1dcd810. */
+T_1dcd810 *director_getSpriteSlot(int a, int b)
 {
-    unsigned short t = FUN_00321f70(b);
+    unsigned short t = director_getBankBase(b);
     return &g_1dcd810[t + a];
 }

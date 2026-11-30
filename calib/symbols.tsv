@@ -4797,3 +4797,7 @@
 0x19f4d0	math_truncFloat	likely
 0x19f5d0	time_ticksToMs	guess
 0x19f660	time_msToTicks	guess
+0x321f70	director_getBankBase	likely
+0x321f90	director_getCtrlSlot	likely
+0x321fe0	director_getSpriteSlot	likely
+0x327f10	director_spriteTask	likely

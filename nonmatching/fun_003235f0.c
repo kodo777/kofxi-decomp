@@ -9,7 +9,7 @@ extern char g_1dc9414[];
 extern char g_1dc9418[];
 extern char g_1dc941c[];
 extern char g_1dc9424[];
-extern R3235f0 *FUN_00321f90(int a, int b);
+extern R3235f0 *director_getCtrlSlot(int a, int b);
 
 /* FUN_003235f0 0x3235F0, 224 bytes */
 int FUN_003235f0(int a0, int a1, Obj3235f0 *a2, int a3)
@@ -18,7 +18,7 @@ int FUN_003235f0(int a0, int a1, Obj3235f0 *a2, int a3)
     Obj3235f0 **p;
     int off;
     R3235f0 *r;
-    r = FUN_00321f90(a0, a3);
+    r = director_getCtrlSlot(a0, a3);
     off = a1 * 24;
     p = (Obj3235f0 **)(g_1dc9410 + off);
     old = *p;

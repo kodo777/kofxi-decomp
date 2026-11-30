@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short *FUN_00321f90(int a, int b);
+extern unsigned short *director_getCtrlSlot(int a, int b);
 extern void task_destroy(void *t);
 extern void FUN_001a0560(void);
 extern int (*tbl_3d0d40[])(unsigned short *, char *, void *);
@@ -10,7 +10,7 @@ extern int (*tbl_3d0d40[])(unsigned short *, char *, void *);
 void director_ctrlTask(void *arg)
 {
     char *s4 = *(char **)((char *)arg + 0x10);
-    unsigned short *s0 = FUN_00321f90(*(unsigned short *)(s4 + 0x12), *(short *)(s4 + 0x14));
+    unsigned short *s0 = director_getCtrlSlot(*(unsigned short *)(s4 + 0x12), *(short *)(s4 + 0x14));
     unsigned short *s3;
     unsigned short *s2;
     unsigned int s1;

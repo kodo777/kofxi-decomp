@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern T_1dcd810 *FUN_00321fe0(int a, int b);
+extern T_1dcd810 *director_getSpriteSlot(int a, int b);
 
 typedef struct { int a; int b; int c; short d; short e; short f; short g; } T_323ad0;
 
@@ -8,7 +8,7 @@ typedef struct { int a; int b; int c; short d; short e; short f; short g; } T_32
 /* desc: Initialises the script state of a new director sprite task from its script entry. */
 void director_initSpriteState(int a, int b, T_323ad0 *p, int c)
 {
-    T_1dcd810 *r = FUN_00321fe0(a, c);
+    T_1dcd810 *r = director_getSpriteSlot(a, c);
     p->d = 4;
     p->c = 0;
     p->f = b;

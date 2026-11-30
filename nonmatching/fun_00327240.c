@@ -8,7 +8,7 @@ extern int director_setQuadUv();   /* called undeclared in this attempt */
 #include "gamemode.h"
 #include "settings.h"
 
-extern T_1dcd810 *FUN_00321fe0(int a, int b);
+extern T_1dcd810 *director_getSpriteSlot(int a, int b);
 
 typedef struct Rec327240 {
     unsigned short w0;
@@ -84,9 +84,9 @@ void FUN_00327240(Obj327240 *o)
     unsigned short idx;
     short *q;
 
-    FUN_00321f70(o->dc);
-    rec = (short *)FUN_00321f90(o->da, o->dc);
-    e = FUN_00321fe0(o->da, o->dc);
+    director_getBankBase(o->dc);
+    rec = (short *)director_getCtrlSlot(o->da, o->dc);
+    e = director_getSpriteSlot(o->da, o->dc);
     if (rec[5] != 0)
         return;
     if (o->mode != 0)

@@ -5,7 +5,7 @@ typedef struct S3238b {
     unsigned short f10; unsigned short f12; short f14; short f16; short f18; short f1A; short f1C;
 } S3238b;
 
-extern int **FUN_00321fe0(int a, int b);
+extern int **director_getSpriteSlot(int a, int b);
 extern int director_getScriptData(int a, int b, int c);
 extern void director_setCtrlTask(int a, void *b, int c);
 extern char s_403ed8[];
@@ -15,7 +15,7 @@ extern char s_403ed8[];
 char *director_createCtrlTask(int a, int b, int c)
 {
     Task *t = 0;
-    if (*FUN_00321fe0(a, c) != 0) {
+    if (*director_getSpriteSlot(a, c) != 0) {
         t = task_create(director_ctrlTask, s_403ed8, 0x40, 0x20, 0);
         if (t != 0) {
             S3238b *p = t->work;
