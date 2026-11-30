@@ -4,5 +4,5 @@
 /* desc: Wrapper that unlinks and frees an effect task. */
 void fx_deleteTask(void)
 {
-    FUN_00155ca0();
+    task_destroy();
 }

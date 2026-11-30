@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 extern void pool_freeBlockCoalesce(int p);
 
 /* file_releaseMesData 0x19ACB0, 256 bytes */
@@ -15,7 +15,7 @@ void file_releaseMesData(void)
         p[3] = 0;
     }
     if (g_9bd530 != 0) {
-        FUN_0019f300((char *)&g_9bd530);
+        debug_nameStub((char *)&g_9bd530);
         pool_freeBlockCoalesce(g_9bd530);
         g_9bd530 = 0;
         g_9bd534 = 0;

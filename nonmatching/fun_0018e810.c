@@ -7,7 +7,7 @@
 
 extern int g_9bd430[];
 extern void FUN_0032d010(void *a, int n);
-extern int FUN_0032c8b0(int, int);
+extern int file_getPackEntry(int, int);
 extern int FUN_0032d2a0(int id);
 extern void file_createLoadFileToBufferTask(void *buf, int *tbl, int *out);
 extern void FUN_0018ec60(int a, int b);
@@ -42,13 +42,13 @@ int FUN_0018e810(int a)
             *p = 0;
             FUN_0032d010(buf, id);
             if (id == 48) {
-                *p = FUN_0032c8b0(5, 12);
+                *p = file_getPackEntry(5, 12);
                 ST(r) = 2;
             } else if (id == 49) {
-                *p = FUN_0032c8b0(5, 13);
+                *p = file_getPackEntry(5, 13);
                 ST(r) = 2;
             } else if (id == 40) {
-                *p = FUN_0032c8b0(5, 11);
+                *p = file_getPackEntry(5, 11);
                 ST(r) = 2;
             } else {
                 v = FUN_0032d2a0(id);

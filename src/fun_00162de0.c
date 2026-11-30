@@ -24,7 +24,7 @@ extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *ou
 extern void FUN_00173920(char *p);
 extern void FUN_00193fb0(char *p);
 extern void FUN_00193de0(char *p);
-extern void FUN_00155ca0(void *a);
+extern void task_destroy(void *a);
 
 /* aft_ghostTrailTask 0x162DE0, 384 bytes */
 /* desc: AFT ghost task that replays position and sprite from the 74-entry history ring */
@@ -37,7 +37,7 @@ void aft_ghostTrailTask(char *a)
     int k;
     if (t->flags & 1) {
         t->cnt--;
-        FUN_00155ca0(a);
+        task_destroy(a);
         return;
     }
     p = *(char **)(a + 16);

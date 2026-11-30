@@ -16,7 +16,7 @@ void scene_GamePlayRoundEndWaitLoop(int arg)
     FUN_003112f0();
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {
-            FUN_0016a8b0(0, arg);
+            gfx_createSlideBoxPair(0, arg);
             g_9b4820 = 0;
             g_9bda40 = 300;
             scene_change(scene_GamePlayRoundResultLoop, arg);
@@ -26,7 +26,7 @@ void scene_GamePlayRoundEndWaitLoop(int arg)
     g_9bda40--;
     if ((g_1d4d918 & 0x40) || g_9bda40 <= 0 || g_gameMode == 8) {
         if (g_gameMode != 7 || !FUN_00353f20(arg)) {
-            FUN_0016a8b0(0, arg);
+            gfx_createSlideBoxPair(0, arg);
             g_9b4820 = 0;
             g_9bda40 = 300;
             scene_change(scene_GamePlayRoundResultLoop, arg);

@@ -23,7 +23,7 @@ void FUN_001917c0(void *arg0)
         }
         g_1d4d918 |= 4;
         scene_GamePlayStartBgm(0);
-        FUN_00155ca0(arg0);
+        task_destroy(arg0);
         if (g_gameMode == 8) {
             g_9e95c8 = 0;
             if (g_1d11d40 == 0) {

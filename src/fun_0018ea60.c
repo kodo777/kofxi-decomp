@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_0032d010(void *a, int n);
-extern int FUN_0032c8b0(int, int);
-extern int FUN_001a3db0(void *a, int b);
+extern int file_getPackEntry(int, int);
+extern int file_loadDataSync(void *a, int b);
 extern void FUN_0018ec60(int a, int b);
 
 #define F78(s) (*(int *)((char *)&g_charRes[0].f78 + (unsigned char)(s) * 0x98))
@@ -24,11 +24,11 @@ int FUN_0018ea60(int a)
     g_9bbc40[id] = s;
     FUN_0032d010(buf, id);
     if (id == 48) {
-        F78(s) = FUN_0032c8b0(5, 12);
+        F78(s) = file_getPackEntry(5, 12);
     } else if (id == 49) {
-        F78(s) = FUN_0032c8b0(5, 13);
+        F78(s) = file_getPackEntry(5, 13);
     } else if (id == 40) {
-        F78(s) = FUN_0032c8b0(5, 11);
+        F78(s) = file_getPackEntry(5, 11);
     } else {
         r = FUN_0032d2a0(id);
         if (r != 0) {
@@ -36,7 +36,7 @@ int FUN_0018ea60(int a)
             FUN_0032d300(id);
         } else {
             F78(s) = heap_allocFirstFit64(0x183800);
-            FUN_001a3db0(buf, F78(s));
+            file_loadDataSync(buf, F78(s));
         }
     }
     FUN_0018ec60(a, s);

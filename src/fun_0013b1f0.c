@@ -2,8 +2,9 @@
 extern int FUN_00128ef8(void);
 #include "divcheck.h"
 
-/* FUN_0013b1f0 0x13B1F0, 160 bytes */
-void FUN_0013b1f0(unsigned char *p, int n)
+/* menu_shuffleBytes 0x13B1F0, 160 bytes */
+/* desc: Shuffles the first n bytes of an array with many random adjacent swaps. */
+void menu_shuffleBytes(unsigned char *p, int n)
 {
     int i;
     int r;

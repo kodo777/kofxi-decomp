@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0032c890 0x32C890, 32 bytes */
-void FUN_0032c890(int idx, int val)
+/* file_setPackSlot 0x32C890, 32 bytes */
+/* desc: Stores a loaded resource block pointer in the given pack slot. */
+void file_setPackSlot(int idx, int val)
 {
     (&g_1dcf380)[idx] = val;
 }

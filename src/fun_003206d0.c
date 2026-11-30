@@ -14,10 +14,10 @@ int scene_GamePlayLoadScreenStep(void)
         g_1dc03f0 = 0x10;
         g_1dc0390 = 0;
     case 0x10:
-        FUN_0032c890(3, FUN_0032cf10(s_403e00, 0x100000));
+        file_setPackSlot(3, FUN_0032cf10(s_403e00, 0x100000));
         i = 0;
         do {
-            g_1dc03f8[i] = FUN_0032c8b0(3, i + 1);
+            g_1dc03f8[i] = file_getPackEntry(3, i + 1);
             i++;
         } while (i == 0);
         file_freeLoadSlots();
@@ -42,7 +42,7 @@ int scene_GamePlayLoadScreenStep(void)
         }
         break;
     case 0x30:
-        FUN_003221b0(FUN_0032c8b0(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
+        FUN_003221b0(file_getPackEntry(3, 0), 0, s_3d0c60, s_3d0a20, s_3d0a30, 0, 0x180);
         file_clearLoadBuffers();
         g_1dc03f0 = 0x40;
         break;

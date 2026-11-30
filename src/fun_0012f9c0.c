@@ -4,8 +4,10 @@ extern unsigned char g_415510[6][11][2];
 extern unsigned char g_4155b0[][3];
 extern float g_35c320[][11];
 
-/* FUN_0012f9c0 0x12F9C0, 400 bytes */
-float FUN_0012f9c0(unsigned int a, unsigned char b)
+/* gfx_nextObjDepth 0x12F9C0, 400 bytes */
+/* desc: Returns the next draw depth for an object's layer and side, stepping a per-layer counter so each caller gets a slightly
+ * different value. */
+float gfx_nextObjDepth(unsigned int a, unsigned char b)
 {
     unsigned int idx, side, r, c;
     unsigned char set, i2;

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned short *FUN_00321f90(int a, int b);
-extern void FUN_00155ca0(void *t);
+extern void task_destroy(void *t);
 extern void FUN_001a0560(void);
 extern int (*tbl_3d0d40[])(unsigned short *, char *, void *);
 
@@ -16,13 +16,13 @@ void director_ctrlTask(void *arg)
     unsigned int s1;
     s0[8] = 0xffff;
     if (*(unsigned short *)(s4 + 0xc) & 0x40) {
-        FUN_00155ca0(arg);
+        task_destroy(arg);
         return;
     }
     if (*(unsigned short *)(s4 + 0xc) & 0x20) {
         *((char *)s0 + 4) = -2;
         *(int *)s0 = 0;
-        FUN_00155ca0(arg);
+        task_destroy(arg);
         return;
     }
     if (*(unsigned short *)(s4 + 0x18) == 2 && (g_92f348 & 0x20)) {

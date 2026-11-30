@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00189cd0();
+extern void actor_initCommonWork();
 extern void gfx_initSpriteWork();
 extern void *charRes_get();
 extern char s_3636e8[];
@@ -12,7 +12,7 @@ void actor_partnerInitWork(unsigned char *a0, unsigned char *a1)
     unsigned char *s1 = *(unsigned char **)(a1 + 16);
     unsigned char *s0 = *(unsigned char **)(a0 + 16);
     int i;
-    FUN_00189cd0(s1[220] | 0x8000, *(unsigned short *)(s0 + 234), s0);
+    actor_initCommonWork(s1[220] | 0x8000, *(unsigned short *)(s0 + 234), s0);
     *(float *)(s0 + 144) = *(float *)(s1 + 144);
     *(float *)(s0 + 148) = *(float *)(s1 + 148);
     *(short *)(s0 + 1516) = 0;

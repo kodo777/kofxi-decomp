@@ -20,7 +20,7 @@ extern short side_countFreeExtraSlots(unsigned);
 extern int side_findFreeExtraSlot(unsigned);
 extern unsigned char *side_getSlot1Actor(int);
 extern void actor_partnerInitWork(O163290 *, void *);
-extern void FUN_00155ca0(void *);
+extern void task_destroy(void *);
 extern void FUN_00141cf0();
 extern void actor_partnerTask();
 extern void actor_partnerFollowTask();
@@ -62,7 +62,7 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
     *(unsigned char *)(d1 + 0x5f1) = slot;
     t2 = task_create(FUN_00141cf0, s_3dd438, g_361f00[i], 0x60c, arg);
     if (t2 == 0) {
-        FUN_00155ca0(t1);
+        task_destroy(t1);
         return 0;
     }
     ((O163290 **)((char *)g_sides[0].wa8 + i * 0x248))[slot] = t2;

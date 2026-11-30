@@ -3,7 +3,7 @@
 /* FUN_0018a490 0x18A490, 144 bytes */
 int FUN_0018a490(void)
 {
-    unsigned char a = FUN_0018a1c0() & 3;
+    unsigned char a = sides_getCpuMask() & 3;
     int b = sides_getB06Mask() & 3;
 
     if (b == 0) {

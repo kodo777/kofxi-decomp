@@ -7,12 +7,12 @@ void pause_challengeRestartPage(void)
 {
     fx_resetScreenDimState_2();
     scene_setCurrent((int)FUN_0030da70);
-    FUN_0014b030();
+    snd_loadActiveCharaBanks();
     FUN_0033ba10();
     challenge_resetForRestart();
     if (g_challenge.b00 == 0x13) {
         g_challenge.b0a = 0xC;
-        FUN_0013b720();
+        side_setChallengeCpuTripleChara();
     }
     pause_close();
 }

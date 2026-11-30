@@ -88,7 +88,7 @@ void FUN_00137260(SlotObj *obj)
             q->i20 = -1;
             q->i14 = -1;
             q->i10 = -1;
-            FUN_00155ca0(o);
+            task_destroy(o);
         }
         p = g_415c28[c->side]->in;
         if (((signed char *)g_4158a0)[c->side] == 0) {

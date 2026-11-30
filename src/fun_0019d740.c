@@ -29,7 +29,7 @@ void scene_dispatchNext(int p)
     unsigned short id;
 
     side_hideEntryPrompts();
-    m = FUN_0018a1c0() & 3;
+    m = sides_getCpuMask() & 3;
     for (k = 0; k < 4; k++) {
         if (!(m & (1 << k))) {
             break;

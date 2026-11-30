@@ -18,7 +18,7 @@ void FUN_00352b30(S352b30 *a)
     signed char *q;
     int y, x, i, k, ym;
     if (g_1dde818 == 10) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     menu_updateItemExit();

@@ -18,7 +18,7 @@ int gfx_tryLoadCharaPalettes_2(unsigned char *p, int k)
         if (g_sides[1].member[0].charaId == p[4]) return;
         break;
     }
-    g_411d10 = FUN_0032c8b0(5, g_35c2f0[p[4]]);
+    g_411d10 = file_getPackEntry(5, g_35c2f0[p[4]]);
     gfx_loadCharaPalettePair(g_411d10, k, p[4], p[5], p[6]);
     return 1;
 }

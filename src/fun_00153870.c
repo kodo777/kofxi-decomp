@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 
 /* FUN_00153870 0x153870, 192 bytes */
 void FUN_00153870(void)
@@ -22,11 +22,11 @@ void FUN_00153870(void)
     g_92ef80 = 0;
     g_92ef78 = 0;
     file_freeResGroup(2);
-    FUN_0019f300(s_35e7b8);
-    FUN_0019f300(s_35e7c0);
+    debug_nameStub(s_35e7b8);
+    debug_nameStub(s_35e7c0);
     if (g_1d31e50 != 0) {
         pool_freeBlockCoalesce(g_1d31e50);
     }
     g_1d31e50 = 0;
-    FUN_00309730();
+    stage_clearModelBufferPtr();
 }

@@ -17,8 +17,9 @@ extern char g_3d28b0[][20], g_3d28f0[][20], g_3d29e0[][20], g_3d2a80[][20];
 extern char g_3d2ab0[][20], g_3d2b50[][20], g_3d2b80[][20], g_3d2bd0[][20];
 extern char g_3d2c40[][20], g_3d2dd0[][20], g_3d2e50[];
 
-/* FUN_00338b80 0x338B80, 1888 bytes */
-void FUN_00338b80(S338b80 *a)
+/* practice_settingsItemTask 0x338B80, 1888 bytes */
+/* desc: Item task of the practice settings page that animates and draws one label or option value. */
+void practice_settingsItemTask(S338b80 *a)
 {
     char *p;
     int x, y;

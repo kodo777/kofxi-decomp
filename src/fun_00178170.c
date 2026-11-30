@@ -86,6 +86,6 @@ void FUN_00178170(int *arg)
     g_3637e8 = -1;
     st[4] = 5;
     g_9bace8 = 5;
-    FUN_00155ca0(arg, 5);
+    task_destroy(arg, 5);
     file_clearLoadHeap();
 }

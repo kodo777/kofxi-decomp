@@ -1,19 +1,19 @@
-/* NON-MATCHING best attempt: best 97.0%: full body written (thunk 100%, 0x30E8D0 97.0%, 4264 vs 4256 bytes); own rodata --rodata 0x403680 0x4036b8 (two 6-entry jump tables, CW emits them in reverse source order); 0x9CB271/0x9CB272 are g_gameOpts.o1/.o2. 84.0 -> 93.9% from nested loops (CW only unrolls innermost: write for m<3 inside the side loops), gameMode switch cases in order 8/14/6, 7, 13, and the s08 >= 0 branch first; 93.9 -> 97.0% from p->memberPtr[m - 3] for the 0x6C task array (one IV p+4m with 0x78) plus local volatile g_9bda62 (target reloads it) and int sides_getB06Mask. Left: playStyle==2 branch has 2 extra andi s1,t7,0xff (target indexes member[] with the raw lbu t6, branches 1/3 do have the andi: try p->b28 expressions only there, keeping c for b03); g_sides lui/addiu order at the 4-side loop and the 2-side create loop heads; in the last 2-side loop base = (i&3)|((i*4)&0xc) is computed before FUN_0017d790 in ours, after it in the target (sq spill at 0xa0 either way); a0/a1 swapped for p and i in the mode-8 loop. optsweep schedule-off hint not used: the target is clearly scheduled */
+/* NON-MATCHING best attempt: best 97.0%: full body written (thunk 100%, 0x30E8D0 97.0%, 4264 vs 4256 bytes); own rodata --rodata 0x403680 0x4036b8 (two 6-entry jump tables, CW emits them in reverse source order); 0x9CB271/0x9CB272 are g_gameOpts.o1/.o2. 84.0 -> 93.9% from nested loops (CW only unrolls innermost: write for m<3 inside the side loops), gameMode switch cases in order 8/14/6, 7, 13, and the s08 >= 0 branch first; 93.9 -> 97.0% from p->memberPtr[m - 3] for the 0x6C task array (one IV p+4m with 0x78) plus local volatile g_9bda62 (target reloads it) and int sides_getB06Mask. Left: playStyle==2 branch has 2 extra andi s1,t7,0xff (target indexes member[] with the raw lbu t6, branches 1/3 do have the andi: try p->b28 expressions only there, keeping c for b03); g_sides lui/addiu order at the 4-side loop and the 2-side create loop heads; in the last 2-side loop base = (i&3)|((i*4)&0xc) is computed before side_initDirectorWork in ours, after it in the target (sq spill at 0xa0 either way); a0/a1 swapped for p and i in the mode-8 loop. optsweep schedule-off hint not used: the target is clearly scheduled */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0012f9c0 FUN_0012f9c0_shared_h
-#define FUN_0013b5e0 FUN_0013b5e0_shared_h
+#define gfx_nextObjDepth FUN_0012f9c0_shared_h
+#define side_setRandomCpuTripleChara FUN_0013b5e0_shared_h
 #define actor_updateListedFacing FUN_0014a930_shared_h
 #define stage_createTasks FUN_00150cc0_shared_h
-#define FUN_00152290 FUN_00152290_shared_h
-#define FUN_00154680 FUN_00154680_shared_h
+#define gfx_clearSpriteGroupQueue FUN_00152290_shared_h
+#define stage_loadRandomOther FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
 #define actor_updateStageHalfFlags FUN_001618e0_shared_h
 #define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
 #define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
 #define aft_createCtrlTask FUN_00161ed0_shared_h
-#define FUN_0016a8b0 FUN_0016a8b0_shared_h
+#define gfx_createSlideBoxPair FUN_0016a8b0_shared_h
 #define actor_resetDrawQueue FUN_001738a0_shared_h
-#define FUN_0017d790 FUN_0017d790_shared_h
+#define side_initDirectorWork FUN_0017d790_shared_h
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define actor_clearLinkedPairs FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
@@ -21,8 +21,8 @@
 #define com_updateMemberControl FUN_00184cc0_shared_h
 #define side_ageH12Flags FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
-#define FUN_00189aa0 FUN_00189aa0_shared_h
-#define FUN_0018b7c0 FUN_0018b7c0_shared_h
+#define actor_initGaugeParams FUN_00189aa0_shared_h
+#define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
@@ -36,20 +36,20 @@
 #define task_create task_create_shared_h
 #define Task Task_shared_h
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0012f9c0 FUN_0012f9c0_shared_h
-#define FUN_0013b5e0 FUN_0013b5e0_shared_h
+#define gfx_nextObjDepth FUN_0012f9c0_shared_h
+#define side_setRandomCpuTripleChara FUN_0013b5e0_shared_h
 #define actor_updateListedFacing FUN_0014a930_shared_h
 #define stage_createTasks FUN_00150cc0_shared_h
-#define FUN_00152290 FUN_00152290_shared_h
-#define FUN_00154680 FUN_00154680_shared_h
+#define gfx_clearSpriteGroupQueue FUN_00152290_shared_h
+#define stage_loadRandomOther FUN_00154680_shared_h
 #define FUN_00161570 FUN_00161570_shared_h
 #define actor_updateStageHalfFlags FUN_001618e0_shared_h
 #define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
 #define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
 #define aft_createCtrlTask FUN_00161ed0_shared_h
-#define FUN_0016a8b0 FUN_0016a8b0_shared_h
+#define gfx_createSlideBoxPair FUN_0016a8b0_shared_h
 #define actor_resetDrawQueue FUN_001738a0_shared_h
-#define FUN_0017d790 FUN_0017d790_shared_h
+#define side_initDirectorWork FUN_0017d790_shared_h
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define actor_clearLinkedPairs FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
@@ -57,9 +57,9 @@
 #define com_updateMemberControl FUN_00184cc0_shared_h
 #define side_ageH12Flags FUN_00184da0_shared_h
 #define FUN_001860f0 FUN_001860f0_shared_h
-#define FUN_00189aa0 FUN_00189aa0_shared_h
-#define FUN_0018a1c0 FUN_0018a1c0_shared_h
-#define FUN_0018b7c0 FUN_0018b7c0_shared_h
+#define actor_initGaugeParams FUN_00189aa0_shared_h
+#define sides_getCpuMask FUN_0018a1c0_shared_h
+#define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
@@ -73,20 +73,20 @@
 #define task_create task_create_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
-#undef FUN_0012f9c0
-#undef FUN_0013b5e0
+#undef gfx_nextObjDepth
+#undef side_setRandomCpuTripleChara
 #undef actor_updateListedFacing
 #undef stage_createTasks
-#undef FUN_00152290
-#undef FUN_00154680
+#undef gfx_clearSpriteGroupQueue
+#undef stage_loadRandomOther
 #undef FUN_00161570
 #undef actor_updateStageHalfFlags
 #undef obj_applyWorldShiftWithCam
 #undef obj_applyWorldShiftAndClear
 #undef aft_createCtrlTask
-#undef FUN_0016a8b0
+#undef gfx_createSlideBoxPair
 #undef actor_resetDrawQueue
-#undef FUN_0017d790
+#undef side_initDirectorWork
 #undef FUN_0017dba0
 #undef actor_clearLinkedPairs
 #undef actor_updateLinkedPairs
@@ -94,9 +94,9 @@
 #undef com_updateMemberControl
 #undef side_ageH12Flags
 #undef FUN_001860f0
-#undef FUN_00189aa0
-#undef FUN_0018a1c0
-#undef FUN_0018b7c0
+#undef actor_initGaugeParams
+#undef sides_getCpuMask
+#undef side_updateTeamId
 #undef FUN_0018e2e0
 #undef FUN_001940f0
 #undef director_resetSlots
@@ -109,20 +109,20 @@
 #undef sides_getB06Mask
 #undef task_create
 #undef Task
-#undef FUN_0012f9c0
-#undef FUN_0013b5e0
+#undef gfx_nextObjDepth
+#undef side_setRandomCpuTripleChara
 #undef actor_updateListedFacing
 #undef stage_createTasks
-#undef FUN_00152290
-#undef FUN_00154680
+#undef gfx_clearSpriteGroupQueue
+#undef stage_loadRandomOther
 #undef FUN_00161570
 #undef actor_updateStageHalfFlags
 #undef obj_applyWorldShiftWithCam
 #undef obj_applyWorldShiftAndClear
 #undef aft_createCtrlTask
-#undef FUN_0016a8b0
+#undef gfx_createSlideBoxPair
 #undef actor_resetDrawQueue
-#undef FUN_0017d790
+#undef side_initDirectorWork
 #undef FUN_0017dba0
 #undef actor_clearLinkedPairs
 #undef actor_updateLinkedPairs
@@ -130,8 +130,8 @@
 #undef com_updateMemberControl
 #undef side_ageH12Flags
 #undef FUN_001860f0
-#undef FUN_00189aa0
-#undef FUN_0018b7c0
+#undef actor_initGaugeParams
+#undef side_updateTeamId
 #undef FUN_0018e2e0
 #undef FUN_001940f0
 #undef director_resetSlots
@@ -192,10 +192,10 @@ extern char s_403628[];
 extern char s_403630[];
 extern char s_4036e8[];
 
-extern int FUN_0018a1c0(void);
+extern int sides_getCpuMask(void);
 extern void FUN_0013b460(void);
-extern void FUN_0013b5e0(void);
-extern void FUN_00154680(void);
+extern void side_setRandomCpuTripleChara(void);
+extern void stage_loadRandomOther(void);
 extern void side_resetByMode(void);
 extern void practice_pickRandomStage(void);
 extern int sides_getB06Mask(void);
@@ -203,26 +203,26 @@ extern void FUN_0033e170(unsigned char a);
 extern void stage_createTasks(void);
 extern void cam_resetScroll(void);
 extern void actor_resetDrawQueue(void);
-extern void FUN_00152290(void);
+extern void gfx_clearSpriteGroupQueue(void);
 extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
 extern void director_resetSlots(void);
 extern void fillFloatRamp(float a, float b, int c, int d);
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
-extern void FUN_0016a8b0(unsigned char idx, int arg);
+extern void gfx_createSlideBoxPair(unsigned char idx, int arg);
 extern void FUN_0012f7f0(void);
 extern int *aft_createCtrlTask(Task *t, int id);
-extern void FUN_0017d790(void *a, int b);
-extern void FUN_00189cd0(int a, int b, Obj *p);
+extern void side_initDirectorWork(void *a, int b);
+extern void actor_initCommonWork(int a, int b, Obj *p);
 extern void FUN_00160fe0(Obj *p, short a, short b);
-extern float FUN_0012f9c0(unsigned a, unsigned char b);
+extern float gfx_nextObjDepth(unsigned a, unsigned char b);
 extern int FUN_0018e2e0(unsigned short a);
-extern void FUN_00189aa0(int a, int b, Obj *p, unsigned char c, unsigned char d);
+extern void actor_initGaugeParams(int a, int b, Obj *p, unsigned char c, unsigned char d);
 extern char *charRes_get(unsigned short a);
-extern void FUN_00305010(void *a, void *b, void *c);
-extern void FUN_001631a0(Task *t);
-extern void FUN_0018b7c0(int a);
+extern void gfx_initSpriteWorkWithData(void *a, void *b, void *c);
+extern void actor_createStartPartners(Task *t);
+extern void side_updateTeamId(int a);
 extern void FUN_0033a790(void);
 extern void practice_applyGaugeMode(void);
 extern void FUN_0033a950(void);
@@ -288,17 +288,17 @@ void FUN_0030e8d0(int arg)
         if (g_9bda10 > 999) {
             g_9bda10 = 999;
         }
-        r = FUN_0018a1c0();
+        r = sides_getCpuMask();
         w = (r & 1) != 0;
         if (g_gameMode == 7) {
             g_sides[g_9e9720].h14++;
-            FUN_0013b720();
+            side_setChallengeCpuTripleChara();
         } else {
             g_sides[w].h14 = g_9bda10;
             FUN_0013b460();
-            FUN_0013b5e0();
+            side_setRandomCpuTripleChara();
         }
-        FUN_00154680();
+        stage_loadRandomOther();
         side_resetByMode();
     }
     if (g_gameMode == 8) {
@@ -395,7 +395,7 @@ void FUN_0030e8d0(int arg)
         g_9bda62 = g_9bda64 = -1;
     }
     actor_resetDrawQueue();
-    FUN_00152290();
+    gfx_clearSpriteGroupQueue();
     actor_clearLinkedPairs();
     FUN_0017dba0();
     fx_resetScreenDimState_2();
@@ -543,7 +543,7 @@ void FUN_0030e8d0(int arg)
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(FUN_001940f0, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
-    FUN_0016a8b0(1, arg);
+    gfx_createSlideBoxPair(1, arg);
     p = g_sides;
     for (i = 0; i < 4; i++) {
         for (m = 0; m < 3; m++) {
@@ -582,7 +582,7 @@ void FUN_0030e8d0(int arg)
     p = g_sides;
     tbl = (short *)g_363e60;
     for (i = 0; i < 2; i++) {
-        FUN_0017d790(((Task *)p->w64[1])->data, i);
+        side_initDirectorWork(((Task *)p->w64[1])->data, i);
         base = (i & 3) | ((i * 4) & 0xc);
         for (m = 0; m < p->b05; m++) {
             if (g_gameMode == 13) {
@@ -604,25 +604,25 @@ void FUN_0030e8d0(int arg)
             d->w49c = 0;
             t = (Task *)p->memberPtr[m];
             o = t->data;
-            FUN_00189cd0(id, c, o);
+            actor_initCommonWork(id, c, o);
             FUN_00160fe0(o, tbl[m * 2], 672);
             o->b08 = 0;
-            o->f04 = FUN_0012f9c0(o->id, o->b08);
+            o->f04 = gfx_nextObjDepth(o->id, o->b08);
             *(float *)&o->i90 = 2.0f;
             *(float *)&o->i94 = 2.0f;
             o->w49c |= 0x100;
             o->b4a4 = (short)FUN_0018e2e0(o->hea) >> 8;
-            FUN_00189aa0(id, c, o, i, m);
+            actor_initGaugeParams(id, c, o, i, m);
             o->b8c = 60;
             if (i == 0) {
                 o->b8c |= 2;
             }
-            FUN_00305010(o->s9c, s_4036e8, charRes_get(p->member[m].m01));
-            FUN_001631a0(t);
+            gfx_initSpriteWorkWithData(o->s9c, s_4036e8, charRes_get(p->member[m].m01));
+            actor_createStartPartners(t);
         }
         d = ((Task *)p->w64[0])->data;
         d->b8c &= 3;
-        FUN_0018b7c0(i);
+        side_updateTeamId(i);
         tbl += 6;
         p++;
     }
@@ -633,7 +633,7 @@ void FUN_0030e8d0(int arg)
         g_9bdad8 = 0;
     }
     if (g_gameMode == 4 || g_gameMode == 5) {
-        FUN_0014b030();
+        snd_loadActiveCharaBanks();
     }
     scene_change(FUN_0030f970, arg);
 }

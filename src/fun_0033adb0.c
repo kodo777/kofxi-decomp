@@ -12,6 +12,6 @@ void practice_pickRandomStage(void)
         } while (r == g_stageId);
         task_initPool();
         stage_load(r);
-        FUN_0014b510(g_stageId);
+        snd_loadStageBankSync(g_stageId);
     }
 }

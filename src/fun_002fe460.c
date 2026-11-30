@@ -43,7 +43,7 @@ int FUN_002fe460(void)
         return 0;
     }
     FUN_001272d8(g_1cb0c48, 0, 0x10000);
-    FUN_001a3db0("MC\\KOF.ICO", (int)g_1cb0c48);
+    file_loadDataSync("MC\\KOF.ICO", (int)g_1cb0c48);
     FUN_0011e6d8(0, 0, "kof.ico", 0x202);
     FUN_0011ed18(0, 0, &r);
     h = r;
@@ -61,7 +61,7 @@ int FUN_002fe460(void)
         return 0;
     }
     FUN_001272d8(g_1cb0c48, 0, 0x10000);
-    FUN_001a3db0("MC/ICON.SYS", (int)g_1cb0c48);
+    file_loadDataSync("MC/ICON.SYS", (int)g_1cb0c48);
     FUN_0011e6d8(0, 0, "icon.sys", 0x202);
     FUN_0011ed18(0, 0, &r);
     h = r;

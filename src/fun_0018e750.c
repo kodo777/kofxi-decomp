@@ -6,6 +6,6 @@ extern int FUN_001a4370(void);
 int FUN_0018e750(void *a)
 {
     int r = heap_allocFirstFit64(FUN_001a4370());
-    FUN_001a3db0(a, r);
+    file_loadDataSync(a, r);
     return r;
 }

@@ -77,6 +77,6 @@ void fx_toolBackTask(int *arg)
         }
     } else {
         g_9b4074 = 0;
-        FUN_00155ca0();
+        task_destroy();
     }
 }

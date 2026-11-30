@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00152290 0x152290, 80 bytes */
-void FUN_00152290(void)
+/* gfx_clearSpriteGroupQueue 0x152290, 80 bytes */
+/* desc: Empties the 64-entry queue of multi-part sprite objects waiting to be drawn. */
+void gfx_clearSpriteGroupQueue(void)
 {
     unsigned int i;
 

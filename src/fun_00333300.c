@@ -9,10 +9,10 @@ extern int g_1dde7f4;
 extern unsigned char g_9cb250[];
 extern void scene_KeyConfigItemTask(void);
 extern void pause_returnToMenuPage(void);
-extern void FUN_00339930(void);
+extern void practice_initSettingsMenu(void);
 extern void pause_setPage(void (*)(void));
 extern void pause_createItemTask(void (*)(void), int, int, int, int, int);
-extern signed char FUN_003365e0(int, int, signed char);
+extern signed char menu_moveCursorUpDown(int, int, signed char);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_001a3180(void);
 extern char s_404650[];
@@ -38,7 +38,7 @@ void pause_keyConfigPage(void)
         }
         g_1dde7f4 = 0;
         g_1dde7f0[0] = 0;
-        FUN_003302f0();
+        menu_resetItemAnimState();
         g_1dde818++;
         break;
     case 1:
@@ -91,17 +91,17 @@ void pause_keyConfigPage(void)
         do {
             j = i;
             pad = g_9bea20x[j].b;
-            g_1dde7f0[j] = FUN_003365e0(*(signed char *)&g_1dde7f0[j], 10, j + 1);
+            g_1dde7f0[j] = menu_moveCursorUpDown(*(signed char *)&g_1dde7f0[j], 10, j + 1);
             if (pad & 1) {
                 FUN_0014e3f0(294, 0);
                 FUN_001a2e20((unsigned char)i);
             } else if (g_1dde7f0[j] < 8) {
                 p = g_9cb250 + j * 9;
-                p[g_1dde7f0[j]] = FUN_003366d0(p[g_1dde7f0[j]], 13, j + 1);
+                p[g_1dde7f0[j]] = menu_moveCursorLeftRight(p[g_1dde7f0[j]], 13, j + 1);
             } else if (g_1dde7f0[j] == 8) {
                 if (pad & 0xa0) {
                     p = g_9cb250 + j * 9 + 8;
-                    *p = FUN_003366d0(*p, 2, j + 1);
+                    *p = menu_moveCursorLeftRight(*p, 2, j + 1);
                     if (*p) {
                         FUN_001a30f0((unsigned char)i, 20);
                     }
@@ -114,14 +114,14 @@ void pause_keyConfigPage(void)
                     }
                 }
             }
-            if ((FUN_00336a10(0x2000, j + 1) && g_1dde7f0[j] == 9) || FUN_00336a10(0x4000, j + 1)) {
-                if (FUN_00336a10(0x2000, j + 1) && g_1dde7f0[j] == 9) {
+            if ((menu_isButtonPressedNoDir(0x2000, j + 1) && g_1dde7f0[j] == 9) || menu_isButtonPressedNoDir(0x4000, j + 1)) {
+                if (menu_isButtonPressedNoDir(0x2000, j + 1) && g_1dde7f0[j] == 9) {
                     FUN_0014e3f0(294, 0);
                 } else {
                     FUN_0014e3f0(318, 0);
                 }
                 FUN_001a3180();
-                FUN_003302f0();
+                menu_resetItemAnimState();
                 g_1dde818 = 9;
             }
             i++;
@@ -129,15 +129,15 @@ void pause_keyConfigPage(void)
         break;
     case 9:
         if (g_1dde7d0++ > 30) {
-            FUN_003302f0();
+            menu_resetItemAnimState();
             g_1dde800 = 2;
             g_1dde7f8 = 0;
             g_1dde818 = 1;
             if (g_gameMode == 8) {
-                FUN_00339930();
+                practice_initSettingsMenu();
                 pause_setPage(pause_practiceSettingsPage);
                 FUN_00301ae0(0, 3);
-                FUN_003302f0();
+                menu_resetItemAnimState();
                 g_1dde810 |= 1;
                 g_1dde818 = 1;
             } else {

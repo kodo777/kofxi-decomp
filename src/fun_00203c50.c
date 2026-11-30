@@ -9,7 +9,7 @@ extern int pool_freeBlockCoalesce(int a);
 void FUN_00203c50(void)
 {
     int p = heap_allocFirstFit64(0xc800);
-    FUN_001a3db0(s_3ef788, p);
+    file_loadDataSync(s_3ef788, p);
     FUN_00127120(D_9BF240, p, 0xc000);
     pool_freeBlockCoalesce(p);
 }

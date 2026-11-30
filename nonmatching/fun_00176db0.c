@@ -93,10 +93,10 @@ void FUN_00176db0(char *p)
                 FUN_0018d6f0(g_3dd858, var, 3);
             }
             var = FUN_001a5270(g_9bad78, (int)p);
-            FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)FUN_001a3db0((void *)s2, var));
+            FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)file_loadDataSync((void *)s2, var));
             FUN_001a5710(g_9bad78, var);
-            FUN_0032c890(0, var);
-            g_9baf68 = (char *)FUN_0032c8b0(0, 0);
+            file_setPackSlot(0, var);
+            g_9baf68 = (char *)file_getPackEntry(0, 0);
         }
     }
 }

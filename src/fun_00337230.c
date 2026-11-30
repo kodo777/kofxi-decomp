@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_00128ef8(void);
 extern void FUN_0016a220(int a, int b, int c, int d);
-extern void FUN_00337cb0(int a, char *o);
+extern void practice_updateDummyJump(int a, char *o);
 extern void FUN_00140740(int a, char *o);
 extern int FUN_0018a040(int a);
 extern int FUN_001a3420(int a, int b, int c);
@@ -9,8 +9,9 @@ extern int FUN_001a3420(int a, int b, int c);
 #define OI(off) (*(int *)(o + (off)))
 #define OU(off) (*(unsigned int *)(o + (off)))
 
-/* FUN_00337230 0x337230, 2688 bytes */
-void FUN_00337230(char *o)
+/* practice_applyDummyAction 0x337230, 2688 bytes */
+/* desc: Feeds the practice dummy's inputs and states according to the selected dummy action options. */
+void practice_applyDummyAction(char *o)
 {
     unsigned int k;
     unsigned int x;
@@ -68,14 +69,14 @@ void FUN_00337230(char *o)
     case 3:
         if (!(g_9bda70 & 0x7f)) {
             OI(0x214) = 1;
-            FUN_00337cb0(1, o);
+            practice_updateDummyJump(1, o);
         }
         break;
     case 4:
         if (!(g_9bda70 & 0x7f)) {
             OI(0x214) = 1;
         }
-        FUN_00337cb0(7, o);
+        practice_updateDummyJump(7, o);
         break;
     case 5:
         if (!(g_9bda70 & 0x7f)) {
@@ -83,7 +84,7 @@ void FUN_00337230(char *o)
                 OI(0x214) = 1;
             }
         }
-        FUN_00337cb0(10, o);
+        practice_updateDummyJump(10, o);
         break;
     case 6:
         FUN_0016a220(s0, 9, 0, 1);

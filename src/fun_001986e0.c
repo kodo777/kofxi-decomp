@@ -66,7 +66,7 @@ void FUN_001986e0(LzCtx *ctx)
 
     if (*(char *)&g_9bd4b0) {
         g[0x165] |= 1;
-        FUN_00155ca0(ctx);
+        task_destroy(ctx);
         p->limit = 0;
         p->f20 = 0;
         p->rem = 0;
@@ -93,7 +93,7 @@ void FUN_001986e0(LzCtx *ctx)
             st->dst = dst;
             st->src = src;
             g[0x165] |= 1;
-            FUN_00155ca0(ctx);
+            task_destroy(ctx);
             if (st->cb) st->cb();
             st->limit = 0;
             st->f20 = 0;

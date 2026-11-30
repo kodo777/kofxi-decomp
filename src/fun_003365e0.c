@@ -4,8 +4,9 @@ extern void FUN_0014e3f0(int, int);
 extern unsigned short g_9bea26;
 extern unsigned short g_9bea32;
 
-/* FUN_003365e0 0x3365E0, 240 bytes */
-signed char FUN_003365e0(signed char a, signed char b, signed char c)
+/* menu_moveCursorUpDown 0x3365E0, 240 bytes */
+/* desc: Moves a wrapping cursor on up or down presses from the selected pads and plays the cursor sound. */
+signed char menu_moveCursorUpDown(signed char a, signed char b, signed char c)
 {
     unsigned short m = 0;
     if (c & 1) {

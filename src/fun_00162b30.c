@@ -11,14 +11,14 @@ void FUN_00162b30(unsigned char *a0)
     unsigned char *t = FUN_001559f0();
     unsigned char *p;
     if (t[16] & 1) {
-        FUN_00155ca0(a0);
+        task_destroy(a0);
     } else {
         p = *(unsigned char **)(a0 + 16);
         p[686] = 0;
         p[726] = 0;
         p[766] = 0;
         if (*(unsigned short *)(p + 614) == 0) {
-            FUN_00155ca0(a0);
+            task_destroy(a0);
         } else {
             if ((*(unsigned int *)(side_getMemberActor(*(int *)(p + 220)) + 624) & 0x3000) == 0) {
                 *(unsigned short *)(p + 614) = *(unsigned short *)(p + 614) - 1;

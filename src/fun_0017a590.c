@@ -5,7 +5,7 @@
 void result_endMessTask(void)
 {
     if (g_9ba344 != 0) {
-        FUN_00155ca0(g_9ba344);
+        task_destroy(g_9ba344);
         g_9ba344 = 0;
     }
 }

@@ -20,7 +20,7 @@ typedef struct {
 
 extern void obj_scriptResetState(Obj32a880 *o);
 extern unsigned short *obj_scriptGetData(int idx);
-extern void FUN_00155ca0(void *t);
+extern void task_destroy(void *t);
 extern void FUN_001a0560(void);
 
 /* obj_scriptTask 0x32A880, 432 bytes */
@@ -68,7 +68,7 @@ void obj_scriptTask(void *arg0)
             r = g_scriptOpTable[op](p, o, arg0);
             p += r & 0xf;
             if ((r & 0xf0) == 0x20) {
-                FUN_00155ca0(arg0);
+                task_destroy(arg0);
                 return;
             }
             if ((r & 0xf0) == 0x10) {

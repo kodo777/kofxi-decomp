@@ -247,13 +247,13 @@ void FUN_001354a0(int arg)
         g_415bf8 = 0;
         /* fall through */
     case 0x10:
-        FUN_0032c890(2, FUN_0032cf10(s_3dc610, 0x500000));
+        file_setPackSlot(2, FUN_0032cf10(s_3dc610, 0x500000));
         for (i = 0; i < 7; i++) {
             c = tmp[i];
             if (c > 40)
-                (&g_415930)[i] = FUN_0032c8b0(2, c);
+                (&g_415930)[i] = file_getPackEntry(2, c);
             else
-                (&g_415930)[i] = FUN_0032c8b0(2, c + 1);
+                (&g_415930)[i] = file_getPackEntry(2, c + 1);
         }
         g_4158c0 = 0x20;
         break;
@@ -279,7 +279,7 @@ void FUN_001354a0(int arg)
         }
         break;
     case 0x30:
-        FUN_003221b0(FUN_0032c8b0(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
+        FUN_003221b0(file_getPackEntry(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
         file_clearLoadBuffers();
         g_4158c0 = 0x40;
         FUN_0014bd10();

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00336e50 0x336E50, 80 bytes */
-unsigned char FUN_00336e50(unsigned char *p, unsigned char c)
+/* practice_findOptionIndex 0x336E50, 80 bytes */
+/* desc: Returns the index of a value in a 0xFF-terminated option list, or zero if absent. */
+unsigned char practice_findOptionIndex(unsigned char *p, unsigned char c)
 {
     unsigned char i = 0;
     while (*p != 0xFF) {

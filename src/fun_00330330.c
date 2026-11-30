@@ -12,7 +12,7 @@ void pause_createOverlayTask(void)
 void FUN_00330350(void)
 {
     if (g_9e9738 == 0) {
-        FUN_00155ca0();
+        task_destroy();
     }
     if (g_gameMode == 8) {
         if (g_9e95c0 == 9) {

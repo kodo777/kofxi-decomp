@@ -27,11 +27,11 @@ void FUN_00162a30(Par *p)
     Info *info = FUN_001559f0();
     Obj *o;
     if (info->b10 & 1) {
-        FUN_00155ca0(p);
+        task_destroy(p);
     } else {
         o = p->o;
         if (o->h266 == 0) {
-            FUN_00155ca0(p);
+            task_destroy(p);
         } else {
             if (!(side_getMemberActor(o->fDC)->f270 & 0x3000)) {
                 o->h266 = o->h266 - 1;

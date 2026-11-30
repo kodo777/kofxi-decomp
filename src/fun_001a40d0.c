@@ -15,8 +15,9 @@ extern struct F1A3E g_366de0[920];
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
-/* FUN_001a40d0 0x1A40D0, 416 bytes */
-int FUN_001a40d0(char *path, int base, int off)
+/* file_loadCompressedDataSync 0x1A40D0, 416 bytes */
+/* desc: Reads a compressed DATA file to the end of a buffer, decompresses it to the start and returns the output size. */
+int file_loadCompressedDataSync(char *path, int base, int off)
 {
     char buf[256];
     char arg[4];

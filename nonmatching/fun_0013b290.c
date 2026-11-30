@@ -18,7 +18,7 @@ void FUN_0013b290(void)
     unsigned int i;
 
     FUN_00127120(b, s_35c4f0, 33);
-    FUN_0013b1f0(b, 33);
+    menu_shuffleBytes(b, 33);
     FUN_00127120(g_415be1, s_35c518, 12);
     q = g_415be1 + 5;
     t = s_35c530 + 5;
@@ -27,6 +27,6 @@ void FUN_0013b290(void)
             *q = 0xFF;
         }
     }
-    FUN_0013b1f0(b + 33, 12);
+    menu_shuffleBytes(b + 33, 12);
     FUN_00127120(b + 45, s_35c528, 2);
 }

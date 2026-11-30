@@ -15,13 +15,13 @@ void FUN_0014e180(int *arg0)
         FUN_001ba088(g_8fe4c0, v - 5);
         if (v < -800) {
             FUN_001bb010(g_8fe4c0, 1);
-            FUN_00155ca0(arg0);
+            task_destroy(arg0);
         }
     } else {
         p[32]++;
         if (p[32] > 60) {
             FUN_001bb010(g_8fe4c0, 1);
-            FUN_00155ca0(arg0);
+            task_destroy(arg0);
         }
     }
 }

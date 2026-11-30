@@ -14,7 +14,7 @@ extern int g_3d3700[][8];
 extern unsigned short g_3d3760[][8];
 extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern signed char FUN_003365e0(int, int, int);
+extern signed char menu_moveCursorUpDown(int, int, int);
 
 typedef struct ListEnt33d070 {
     short pad0;
@@ -35,15 +35,15 @@ void FUN_0033d070(void)
     if (g_sides[g_9e9730].memberPtr[g_sides[g_9e9730].b03] == 0) {
         return;
     }
-    g_1dde860 = FUN_003366d0((signed char)g_1dde860, 8, (signed char)(g_9e9730 + 1));
-    g_1dde864 = FUN_003365e0((signed char)g_1dde864, 3, (signed char)(g_9e9730 + 1));
+    g_1dde860 = menu_moveCursorLeftRight((signed char)g_1dde860, 8, (signed char)(g_9e9730 + 1));
+    g_1dde864 = menu_moveCursorUpDown((signed char)g_1dde864, 3, (signed char)(g_9e9730 + 1));
     if ((pad & 0x20) && g_1dde860 == 7 && g_1dde864 != 0) {
         g_1dde860 = 0;
     } else if ((pad & 0x80) && g_1dde860 == 6 && *(volatile int *)&g_1dde864 != 0) {
         g_1dde860 = 5;
     }
 
-    if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1))) {
+    if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1))) {
         switch (g_3d3700[g_1dde864][g_1dde860]) {
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
         case 8: case 9: case 10: case 11: case 12: case 13: case 14:
@@ -181,9 +181,9 @@ void FUN_0033d070(void)
         if (e->count < g_1dde8c8) {
             g_1dde8c8--;
         }
-    } else if (FUN_00336a10(0x1000, (signed char)(g_9e9730 + 1))) {
+    } else if (menu_isButtonPressedNoDir(0x1000, (signed char)(g_9e9730 + 1))) {
         g_1dde8b0 ^= 1;
-    } else if (FUN_00336a10(0x8000, (signed char)(g_9e9730 + 1))) {
+    } else if (menu_isButtonPressedNoDir(0x8000, (signed char)(g_9e9730 + 1))) {
         FUN_0014e3f0(294, 0);
         if (g_1dde8b0 == 0) {
             g_1dde898 = 0;
@@ -196,7 +196,7 @@ void FUN_0033d070(void)
         g_1dde8c0 = 0;
         g_1dde888 = 1;
         g_1dde818 = 4;
-    } else if (FUN_00336a10(8, (signed char)(g_9e9730 + 1))) {
+    } else if (menu_isButtonPressedNoDir(8, (signed char)(g_9e9730 + 1))) {
         g_1dde818 = 1;
     }
 }

@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_00339930 0x339930, 272 bytes */
+/* practice_initSettingsMenu 0x339930, 272 bytes */
 #pragma push
 #pragma opt_common_subs off
-void FUN_00339930(int arg)
+/* desc: Sets the practice settings cursor and menu state, saving a copy of the options when opened from the start. */
+void practice_initSettingsMenu(int arg)
 {
     if (arg != 0) {
         g_1dde8f0 = 12;

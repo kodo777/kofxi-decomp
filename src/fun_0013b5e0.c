@@ -5,8 +5,9 @@ extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern void FUN_00311270(void *p, int a);
 extern void FUN_00321410(void *p, int a);
 
-/* FUN_0013b5e0 0x13B5E0, 320 bytes */
-void FUN_0013b5e0(void)
+/* side_setRandomCpuTripleChara 0x13B5E0, 320 bytes */
+/* desc: Gives the CPU side one randomly drawn character in all three member slots and reloads sprites and sound banks. */
+void side_setRandomCpuTripleChara(void)
 {
     Side *a;
     Side *b;
@@ -16,7 +17,7 @@ void FUN_0013b5e0(void)
     unsigned char r;
     int f;
 
-    f = FUN_0018a1c0() & 1;
+    f = sides_getCpuMask() & 1;
     a = f ? &g_sides[0] : &g_sides[1];
     b = f ? &g_sides[1] : &g_sides[0];
     base = f ? 0 : 3;

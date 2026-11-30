@@ -11,7 +11,8 @@ typedef struct {
 } S16a8b0;
 extern S16a8b0 g_3630e0[];
 
-void FUN_0016a8b0(unsigned char idx, int arg)
+/* desc: Creates the two slide box tasks described by one table entry. */
+void gfx_createSlideBoxPair(unsigned char idx, int arg)
 {
     S16a8b0 *p = &g_3630e0[idx];
     gfx_createSlideBoxTask(p->a0, p->b0, p->c0, p->d0, p->e0, p->f0, p->g0, p->h0, arg);

@@ -67,12 +67,12 @@ void FUN_00131170(int arg)
         }
         g_415bf8 = 0;
     case 0x10:
-        FUN_0032c890(1, FUN_0032cf10(s_3dc4f0, 0x600000));
+        file_setPackSlot(1, FUN_0032cf10(s_3dc4f0, 0x600000));
         {
             int *p = g_4159c0;
             unsigned k;
             for (k = 0; k < 54; k++) {
-                *p = FUN_0032c8b0(1, k + 1);
+                *p = file_getPackEntry(1, k + 1);
                 p++;
             }
         }
@@ -102,12 +102,12 @@ void FUN_00131170(int arg)
         g_415958 = 0x23;
         break;
     case 0x23:
-        g_415608 = FUN_0032c8b0(1, 0x37);
+        g_415608 = file_getPackEntry(1, 0x37);
         FUN_00322030();
         g_415958 = 0x30;
         break;
     case 0x30:
-        FUN_003221b0(FUN_0032c8b0(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
+        FUN_003221b0(file_getPackEntry(1, 0), 0, s_35d840, s_35c8a0, s_35c960, 0, 0);
         file_clearLoadBuffers();
         g_415958 = 0x40;
         FUN_0014bd10();

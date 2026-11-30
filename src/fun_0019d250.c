@@ -15,7 +15,7 @@ int scene_getBattleOutcome(void)
     if (g_sceneId == 0x102) {
         return 1;
     }
-    a = FUN_0018a1c0() & 3;
+    a = sides_getCpuMask() & 3;
     i = 0;
     for (i = 0; i < 4; i++) {
         if (g_9bdb10 & (1 << i)) {

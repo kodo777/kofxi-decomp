@@ -8,7 +8,7 @@ void FUN_00300f30(void)
 
     for (i = 0; i < 3; i++, p++) {
         if (*p != 0) {
-            FUN_00155ca0(*p);
+            task_destroy(*p);
             *p = 0;
         }
     }

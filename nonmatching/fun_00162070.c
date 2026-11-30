@@ -1,6 +1,6 @@
 /* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before gfx_copySpriteWorkChecked ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0012f9c0 FUN_0012f9c0_shared_h
+#define gfx_nextObjDepth FUN_0012f9c0_shared_h
 #define FUN_0015ed70 FUN_0015ed70_shared_h
 #define FUN_00162940 FUN_00162940_shared_h
 #define FUN_00162b30 FUN_00162b30_shared_h
@@ -10,7 +10,7 @@
 #define gfx_setSpriteCornerColors FUN_00305060_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
-#undef FUN_0012f9c0
+#undef gfx_nextObjDepth
 #undef FUN_0015ed70
 #undef FUN_00162940
 #undef FUN_00162b30
@@ -49,9 +49,9 @@ typedef struct HTask { char pad[16]; unsigned char *data; } HTask;
 extern char s_3dd420[];
 extern HTask *task_create(void (*fn)(void), char *name, int a, int b, void *c);
 extern unsigned char *side_getMemberActor(int a);
-extern void FUN_00189cd0(int a, int b, void *p);
+extern void actor_initCommonWork(int a, int b, void *p);
 extern void FUN_0015ed70(void *p);
-extern float FUN_0012f9c0(unsigned a, unsigned char b);
+extern float gfx_nextObjDepth(unsigned a, unsigned char b);
 extern void gfx_copySpriteWorkChecked(unsigned a, unsigned short b, void *c, void *d);
 extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
@@ -127,7 +127,7 @@ void FUN_00162070(char *a0)
             s->h14++;
             q = t->data;
             *(HTask **)(q + 0x5dc) = t;
-            FUN_00189cd0((*(unsigned *)(p + 0xdc) & 0x3f) | 0x100000, *(unsigned short *)(p + 0xea), q);
+            actor_initCommonWork((*(unsigned *)(p + 0xdc) & 0x3f) | 0x100000, *(unsigned short *)(p + 0xea), q);
             r = q + 0x268;
             FUN_0015ed70(r);
             for (i = 0; i < 10; i += 5) {
@@ -151,7 +151,7 @@ void FUN_00162070(char *a0)
             case 3: *(unsigned char *)(q + 8) = 7; break;
             case 4: *(unsigned char *)(q + 8) = 1; break;
             }
-            *(float *)(q + 4) = FUN_0012f9c0(*(unsigned *)(q + 0xdc), *(unsigned char *)(q + 8));
+            *(float *)(q + 4) = gfx_nextObjDepth(*(unsigned *)(q + 0xdc), *(unsigned char *)(q + 8));
             *(int *)(q + 0x40) = *(int *)(p + 0x40);
             *(int *)(q + 0x44) = *(int *)(p + 0x44);
             gfx_copySpriteWorkChecked(*(unsigned *)(q + 0xdc), *(unsigned short *)(q + 0xea), q + 0x9c, p + 0x9c);

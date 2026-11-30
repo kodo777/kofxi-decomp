@@ -6,8 +6,9 @@
 extern char *g_1d31e50;   /* heap block */
 extern char *g_1d31e58;
 
-/* FUN_00309710 0x309710, 32 bytes */
-void FUN_00309710(void)
+/* stage_parseModelData 0x309710, 32 bytes */
+/* desc: Sets the secondary buffer pointer past the loaded stage data and parses the model sections. */
+void stage_parseModelData(void)
 {
     g_1d31e58 = g_1d31e50 + 0x200000;
     FUN_00309630();

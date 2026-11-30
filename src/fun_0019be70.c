@@ -25,7 +25,7 @@ void FUN_0019be70(void *arg)
             g_9bd4d8 = 0;
             g_9bd514 = t;
             g_9bd4f8 = 1;
-            FUN_00155ca0(arg);
+            task_destroy(arg);
         }
     }
 }

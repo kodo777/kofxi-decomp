@@ -13,7 +13,7 @@ extern int g_3d2800[];
 extern char s_404b90[];
 extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern signed char FUN_003365e0(int, int, int);
+extern signed char menu_moveCursorUpDown(int, int, int);
 extern void pause_setPage(void *);
 
 typedef struct {
@@ -35,7 +35,7 @@ void pause_practiceMenuPage(void)
         FUN_0014d0e0();
         FUN_0033b4e0();
         FUN_00301ae0(0, 7);
-        FUN_003302f0();
+        menu_resetItemAnimState();
         pause_createOverlayTask();
         FUN_0033ba10();
         task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
@@ -44,15 +44,15 @@ void pause_practiceMenuPage(void)
         break;
     case 1:
         if (!FUN_001a3420(g_9e9730, 1, 0x6000)) {
-            G_CUR = FUN_003365e0((signed char)G_CUR, 9, (signed char)(g_9e9730 + 1));
+            G_CUR = menu_moveCursorUpDown((signed char)G_CUR, 9, (signed char)(g_9e9730 + 1));
         }
-        if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1))) {
+        if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1))) {
             FUN_0014e3f0(0x13e, 0);
             g_1dde8b8 = 8;
             G_CUR = 8;
             G_SEL = 0;
             g_1dde818 = 2;
-        } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1))) {
+        } else if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1))) {
             FUN_0014e3f0(0x126, 0);
             g_1dde8b8 = g_3d2800[G_CUR];
             switch (g_1dde8b8) {
@@ -96,7 +96,7 @@ void pause_practiceMenuPage(void)
         if (FUN_001a3420(g_9e9730, 0, 0) & 0xa0) {
             FUN_0014e3f0(0x125, 0);
             G_SEL = !G_SEL;
-        } else if (FUN_00336a10(0x2000, (signed char)(g_9e9730 + 1)) && g_1dde818 == 2) {
+        } else if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) && g_1dde818 == 2) {
             FUN_0014e3f0(0x126, 0);
             if (G_SEL == 1) {
                 int v = g_1dde8b8;
@@ -117,7 +117,7 @@ void pause_practiceMenuPage(void)
                     g_9e95c0 = 9;
                     g_practice.o0 = g_1dde880;
                     FUN_00301ae0(0, 3);
-                    FUN_003302f0();
+                    menu_resetItemAnimState();
                     t = task_create(FUN_00330970, s_404b90, 0, 0x34, 0)->work;
                     t->h2 = 0;
                     t->h4 = -64;
@@ -130,7 +130,7 @@ void pause_practiceMenuPage(void)
             } else {
                 g_1dde818 = 1;
             }
-        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1))) {
+        } else if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1))) {
             FUN_0014e3f0(0x13e, 0);
             g_1dde818 = 1;
         }

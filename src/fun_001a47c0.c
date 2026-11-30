@@ -8,5 +8,5 @@ void FUN_001a47c0(int n)
         n = 16;
     }
     FUN_001297c8(buf, s_3e68f0, n);
-    FUN_001a3db0(buf, (int)g_9eb7d8);
+    file_loadDataSync(buf, (int)g_9eb7d8);
 }

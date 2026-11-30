@@ -3,7 +3,7 @@
 extern int g_92ef58;
 extern char s_3dd118[];
 extern char s_3dd150[];
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 extern void FUN_003225e0();
 
 /* stage_load 0x1543F0, 656 bytes */
@@ -20,11 +20,11 @@ void stage_load(signed char stage)
     unsigned int off;
     unsigned int t;
 
-    FUN_00322a70();
+    file_freeExtraBlocks();
     if (g_9bda20 != 0) {
         blk = g_1d31e50;
         g_1d31e50 = 0;
-        FUN_00309730();
+        stage_clearModelBufferPtr();
     } else {
         if (g_92ef58 != 0) {
             blk = g_92ef58;
@@ -34,19 +34,19 @@ void stage_load(signed char stage)
             g_92ef78 = 0;
         }
         file_freeResGroup(2);
-        FUN_0019f300(s_35e7b8);
-        FUN_0019f300(s_35e7c0);
+        debug_nameStub(s_35e7b8);
+        debug_nameStub(s_35e7c0);
     }
     g_stageId = stage;
     if (g_stageId < 9) {
         FUN_001297c8(buf, s_3dd118, g_stageId);
         g_92ef58 = blk;
-        FUN_001a40d0(buf, blk, 0x380000);
-        FUN_0032c890(4, g_92ef58);
-        g_92ef70 = FUN_0032c8b0(4, 0);
-        g_92ef68 = FUN_0032c8b0(4, 1);
+        file_loadCompressedDataSync(buf, blk, 0x380000);
+        file_setPackSlot(4, g_92ef58);
+        g_92ef70 = file_getPackEntry(4, 0);
+        g_92ef68 = file_getPackEntry(4, 1);
         if (g_stageId == 4) {
-            g_92ef60 = FUN_0032c8b0(4, 2);
+            g_92ef60 = file_getPackEntry(4, 2);
         } else {
             g_92ef60 = 0;
         }
@@ -83,8 +83,8 @@ void stage_load(signed char stage)
         gfx_setFadeColors(0, 0, 0);
         FUN_001297c8(buf, s_3dd150, g_stageId - 8);
         g_1d31e50 = blk;
-        FUN_001a3db0(buf, blk);
-        FUN_00309710();
+        file_loadDataSync(buf, blk);
+        stage_parseModelData();
         g_9bda20 = 1;
     }
 }

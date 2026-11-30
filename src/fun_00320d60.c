@@ -46,7 +46,7 @@ int scene_GamePlayLoadAll(void)
     }
     side_resetByMode();
     FUN_00153830();
-    FUN_0014b510(g_stageId);
+    snd_loadStageBankSync(g_stageId);
     snd_loadAllMemberBanks();
     FUN_0032d170();
     scene_GamePlayLoadPackImages();

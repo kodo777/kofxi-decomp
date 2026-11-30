@@ -12,7 +12,7 @@ extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, i
 extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern void pause_createItemTask(void (*fn)(void), int v, int a, int b, int c, int d);
 extern int g_1dde7f4;
-extern int FUN_003365e0(signed char a, signed char b, signed char c);
+extern int menu_moveCursorUpDown(signed char a, signed char b, signed char c);
 extern void FUN_0014e3f0(int, int);
 extern int g_1dde7f0[];
 extern signed char g_9cb250[];
@@ -80,18 +80,18 @@ void scene_KeyConfig(void)
             j = i;
             n = j + 1;
             m = ((unsigned short *)((char *)&g_9bea20 + j * 12))[1];
-            g_1dde7f0[j] = (signed char)FUN_003365e0(g_1dde7f0[j], 10, n);
+            g_1dde7f0[j] = (signed char)menu_moveCursorUpDown(g_1dde7f0[j], 10, n);
             if (m & 1) {
                 FUN_0014e3f0(294, 0);
                 FUN_001a2e20(i);
             } else if (g_1dde7f0[j] < 8) {
                 {
                     signed char *row = &g_9cb250[j * 9];
-                    row[*(int *)((char *)g_1dde7f0 + j * 4)] = FUN_003366d0(row[g_1dde7f0[j]], 13, n);
+                    row[*(int *)((char *)g_1dde7f0 + j * 4)] = menu_moveCursorLeftRight(row[g_1dde7f0[j]], 13, n);
                 }
             } else if (g_1dde7f0[j] == 8) {
                 if (m & 0xa0) {
-                    ((unsigned char *)g_9cb250)[j * 9 + 8] = FUN_003366d0(g_9cb250[j * 9 + 8], 2, n);
+                    ((unsigned char *)g_9cb250)[j * 9 + 8] = menu_moveCursorLeftRight(g_9cb250[j * 9 + 8], 2, n);
                     if (((unsigned char *)g_9cb250)[j * 9 + 8])
                         FUN_001a30f0(i, 20);
                 } else if (m & 0x2000) {

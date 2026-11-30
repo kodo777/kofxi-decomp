@@ -38,6 +38,6 @@ void file_LoadBcccFileDecodeLoop(int *arg)
         }
         FUN_001284a8(s_4045d0, c->name, c->cnt);
         pool_freeBlockCoalesce(c->f3c);
-        FUN_00155ca0(arg);
+        task_destroy(arg);
     }
 }

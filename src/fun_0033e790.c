@@ -48,14 +48,14 @@ void FUN_0033e790(int *arg)
             x -= 48;
             if (x < -287) {
                 g_1dde810 |= 2;
-                FUN_00155ca0(arg);
+                task_destroy(arg);
                 return;
             }
         } else {
             x += 48;
             if (x > 640) {
                 g_1dde810 |= 2;
-                FUN_00155ca0(arg);
+                task_destroy(arg);
                 return;
             }
         }

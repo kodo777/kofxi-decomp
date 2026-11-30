@@ -22,12 +22,12 @@ int FUN_00153640(void)
 
     FUN_001297c8(buf, s_3dd118, g_stageId);
     g_92ef58 = heap_allocFirstFit64(0x380000);
-    FUN_001a40d0(buf, g_92ef58, 0x380000);
-    FUN_0032c890(4, g_92ef58);
-    g_92ef70 = FUN_0032c8b0(4, 0);
-    g_92ef68 = FUN_0032c8b0(4, 1);
+    file_loadCompressedDataSync(buf, g_92ef58, 0x380000);
+    file_setPackSlot(4, g_92ef58);
+    g_92ef70 = file_getPackEntry(4, 0);
+    g_92ef68 = file_getPackEntry(4, 1);
     if (g_stageId == 4) {
-        g_92ef60 = FUN_0032c8b0(4, 2);
+        g_92ef60 = file_getPackEntry(4, 2);
     } else {
         g_92ef60 = 0;
     }

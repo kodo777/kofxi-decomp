@@ -15,6 +15,6 @@ void bullet_deleteObjectTask(int *p)
             }
         }
         p[4] = 0;
-        FUN_00155ca0();
+        task_destroy();
     }
 }

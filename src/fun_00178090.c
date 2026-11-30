@@ -5,7 +5,7 @@ extern char g_9bacf0[];
 extern char g_9bad80[];
 extern int g_9ba380[];
 extern int g_9baf70[][3];
-extern void FUN_0019f300(int *p);
+extern void debug_nameStub(int *p);
 extern void FUN_001769b0(void *p);
 
 /* FUN_00178090 0x178090, 224 bytes */
@@ -18,7 +18,7 @@ void FUN_00178090(unsigned short id)
     if (idx < 128) {
         p = g_9baf70[idx];
         if (p[0] != 0) {
-            FUN_0019f300(p);
+            debug_nameStub(p);
             FUN_001769b0(p);
         }
         f = &g_9bac60[idx];

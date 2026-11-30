@@ -21,7 +21,7 @@ void menu_updateItemExit(S330220 *a)
         }
         break;
     case 2:
-        if (menu_slideItemOut(p)) FUN_00155ca0(a);
+        if (menu_slideItemOut(p)) task_destroy(a);
         break;
     }
 }

@@ -5,10 +5,11 @@ extern int g_3d2830[];
 extern int g_3d2834[];
 extern void gfx_drawUiPartSizedZAlpha(char *, int, int, int, int, int, int);
 
-/* FUN_003392e0 0x3392E0, 480 bytes */
+/* practice_drawSettingsCursor 0x3392E0, 480 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_003392e0(void)
+/* desc: Draws the highlight bar behind the selected row of the practice settings menu. */
+void practice_drawSettingsCursor(void)
 {
     int i, p;
     int x = g_3d2830[g_1dde8f0 * 2];

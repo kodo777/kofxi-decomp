@@ -15,5 +15,5 @@ void FUN_001a4810(int a)
     } else {
         FUN_001297c8(buf, s_3e6930, a);
     }
-    FUN_001a3db0(buf, (int)g_9eb7d8);
+    file_loadDataSync(buf, (int)g_9eb7d8);
 }

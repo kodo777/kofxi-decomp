@@ -161,7 +161,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
                 break;
             }
         } else {
-            r = FUN_0018a1c0();
+            r = sides_getCpuMask();
             t = r;
             switch (g_9bda50) {
             case 0:
@@ -197,7 +197,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
             }
         }
     }
-    n = FUN_0018a1c0() & 0xff;
+    n = sides_getCpuMask() & 0xff;
     if (n != 0) {
         t = n;
         if ((t & 1) && g_sides[1].b06 != 0) {

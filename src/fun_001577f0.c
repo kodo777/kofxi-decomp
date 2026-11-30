@@ -36,7 +36,7 @@ typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
 
 extern R1577F0 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
-extern void FUN_00305010(void *, void *, void *);
+extern void gfx_initSpriteWorkWithData(void *, void *, void *);
 extern void *charRes_get(int);
 extern char s_3636e8[];
 extern char D_35EBC0[];
@@ -59,7 +59,7 @@ int fx_opRespawnPastBottom(int a0, S1577F0 *self)
         if (r) {
             t = r->p;
             t->ea = 0x31;
-            FUN_00305010(t->name, s_3636e8, charRes_get(0x31));
+            gfx_initSpriteWorkWithData(t->name, s_3636e8, charRes_get(0x31));
             actor_requestSpriteAnim(self->w274, (char *)t + 0x268);
             t->dc = s->dc & 0x3f;
             t->dc = t->dc | 0x10000;
@@ -72,7 +72,7 @@ int fx_opRespawnPastBottom(int a0, S1577F0 *self)
             t->f2 = 0xffff;
             t->s5e0 = 0;
             t->b8 = 10;
-            t->f = FUN_0012f9c0(t->dc, t->b8);
+            t->f = gfx_nextObjDepth(t->dc, t->b8);
             t->flags |= 0x400;
             t->cnt = self->cnt + 1;
         }

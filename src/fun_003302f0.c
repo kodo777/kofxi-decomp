@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003302f0 0x3302F0, 64 bytes */
-void FUN_003302f0(void)
+/* menu_resetItemAnimState 0x3302F0, 64 bytes */
+/* desc: Resets the shared step counters and flags used by animated menu items. */
+void menu_resetItemAnimState(void)
 {
     g_1dde810 = 0;
     g_1dde7d0 = 0;

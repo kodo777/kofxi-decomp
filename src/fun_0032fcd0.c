@@ -19,7 +19,7 @@ void menu_createBackdropTask(void)
     FUN_00301ae0(0, 0);
     FUN_00301ae0(0, 1);
     FUN_00301600(4);
-    FUN_003302f0();
+    menu_resetItemAnimState();
     p = task_create(FUN_00330970, s_404648, 0, 0x34, 0)->work;
     p->f2 = 0;
     p->f4 = -0x40;

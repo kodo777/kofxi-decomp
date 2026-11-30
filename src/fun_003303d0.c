@@ -72,11 +72,11 @@ void scene_MainMenu(void)
             g_1dde808 = s_404658[g_1dde800];
         }
         s0 = 0;
-        if (FUN_003369a0(0x2000, 1))
+        if (menu_isButtonPressed(0x2000, 1))
             s0 = 1;
-        else if (FUN_003369a0(0x2000, 2))
+        else if (menu_isButtonPressed(0x2000, 2))
             s0 = 2;
-        else if (FUN_003369a0(0x4000, 3)) {
+        else if (menu_isButtonPressed(0x4000, 3)) {
             g_1dde818 += 1;
             FUN_0014e3f0(318, 0);
             FUN_00153870();
@@ -93,7 +93,7 @@ void scene_MainMenu(void)
             FUN_0014e3f0(294, 0);
             slots_resetGlobals();
             g_9e9720 = s0 - 1;
-            FUN_003302f0();
+            menu_resetItemAnimState();
             stage_playCameraAnimOnce();
             if (g_1dde808 != 11 && g_1dde808 != 7 && g_1dde808 != 10) {
                 task_create(menu_closeBarsTask, s_404648, 0, 0, 0);

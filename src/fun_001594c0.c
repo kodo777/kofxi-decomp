@@ -76,7 +76,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     t->x = x;
     t->y = y;
     t->f8 = 10;
-    t->f4 = FUN_0012f9c0(t->dc, t->f8);
+    t->f4 = gfx_nextObjDepth(t->dc, t->f8);
     t->f2 = 0xffff;
     t->f5e0 = 0;
     if ((unsigned char)k >= 29) {
@@ -93,7 +93,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
             t->x = x;
             t->y = y;
             t->f8 = 9;
-            t->f4 = FUN_0012f9c0(t->dc, t->f8);
+            t->f4 = gfx_nextObjDepth(t->dc, t->f8);
             t->f2 = 0xffff;
             t->f5e0 = 0;
         } else {

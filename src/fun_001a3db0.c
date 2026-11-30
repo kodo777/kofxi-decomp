@@ -10,8 +10,9 @@ extern char s_3e6860[], s_3e6870[], s_3e6880[], s_3e68a0[];
 struct F1A3D { int f0; int pad[1]; int f8; int pad2[3]; long long f18; };
 extern struct F1A3D g_366de0[920];
 
-/* FUN_001a3db0 0x1A3DB0, 384 bytes */
-int FUN_001a3db0(void *path, int base)
+/* file_loadDataSync 0x1A3DB0, 384 bytes */
+/* desc: Looks up a file under DATA in the disc table, reads it synchronously into a buffer and returns its size. */
+int file_loadDataSync(void *path, int base)
 {
     char buf[256];
     char arg[4];

@@ -18,7 +18,7 @@ void FUN_00336d50(void)
     FUN_001272d8(g_9bec50, 0, 0x2A);
     g_9bec80 = 0;
     p = heap_allocFirstFit64(0x20000);
-    FUN_001a3db0(g_4049e8, p);
+    file_loadDataSync(g_4049e8, p);
     FUN_00127120(g_9cb290, p, 0x1CC24);
     pool_freeBlockCoalesce(p);
 }

@@ -2,7 +2,7 @@
 
 extern void scene_gotoNext(int a);
 extern void FUN_00311270(void *p, int a);
-extern void FUN_0019f300(void *p);
+extern void debug_nameStub(void *p);
 extern char D_1D11508[], g_3d0a18[];
 extern int g_1d4d910;
 extern char g_9bd9d8;
@@ -24,7 +24,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         g_1d4d910 += 1;
         break;
     case 1:
-        FUN_00322a70();
+        file_freeExtraBlocks();
         file_freeGamePlayBuffers();
         FUN_0017dbb0();
         fx_resetScreenDimState();
@@ -48,7 +48,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
     case 3:
         FUN_00153870();
         FUN_00173890();
-        FUN_0019f300(g_3d0a18);
+        debug_nameStub(g_3d0a18);
         file_freeLoadSlots();
         FUN_0018f880();
         file_freePackSlot3();

@@ -13,7 +13,7 @@ void FUN_0033ba50(void), pause_practiceSettingsPage(void), pause_practiceMenuPag
 #define D_305DF0 ((void *)pause_defaultMenuPage)
 extern char D_00403298[];
 int FUN_001a3420(int a, int b, int c);
-void FUN_00339930(int a);
+void practice_initSettingsMenu(int a);
 void pause_setPage(void *a);
 
 /* pause_open 0x3054D0, 1040 bytes */
@@ -34,7 +34,7 @@ void pause_open(void)
                 if (FUN_001a3420(g_9e9748, 0, 8) == 0 && g_1d11d40 != 0) {
                     g_9e9738 = 0;
                 }
-                FUN_00339930(0);
+                practice_initSettingsMenu(0);
                 pause_setPage(D_337E70);
                 break;
             case 9:
@@ -66,7 +66,7 @@ void pause_open(void)
                 g_9bd590 = 1;
                 break;
             default:
-                FUN_00339930(0);
+                practice_initSettingsMenu(0);
                 pause_setPage(D_337E70);
                 break;
             }

@@ -179,7 +179,7 @@ extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
 void gfx_setFadeColors();  /* 0x31E7F0 */
 void task_initPool(void);              /* 0x155A10 */
-void FUN_00155ca0();             /* 0x155CA0 */
+void task_destroy();             /* 0x155CA0 */
 void slots_resetGlobals(void);              /* 0x14CC60 */
 void slots_releaseAll(void);              /* 0x14D1F0 */
 extern unsigned char g_35e060;    /* 0x35E060 */
@@ -233,7 +233,7 @@ extern int g_1dcf368;
 extern char g_3d1820[];
 extern int g_3d40b0;                    /* 0x3D40B0 */
 int FUN_0032cf90(void *p, int a);
-void FUN_0032c890(int idx, int val);
+void file_setPackSlot(int idx, int val);
 extern int g_1dcf380,g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
 extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object, not 8-aligned slots); file_clearResGroup(i) clears row 2-i, FUN_0018d710 returns [2][0] (layout confirmed, meaning unknown) */
@@ -324,9 +324,9 @@ void file_resetSceneResources(void);
 int FUN_00152b10(void);
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);
-int FUN_001a3db0(void *a, int b);
+int file_loadDataSync(void *a, int b);
 void FUN_00309630(void);              /* 0x309630 */
-void FUN_00309710(void);
+void stage_parseModelData(void);
 extern signed char    g_9cb26b;      /* 0x9CB26B */
 extern int            g_35e0e0[];     /* 0x35E0E0 */
 extern unsigned char  g_415598;       /* 0x415598 */
@@ -613,7 +613,7 @@ extern void FUN_00343650(int);
 int FUN_0019b810(int a, ...);  /* 0x19B810 */
 extern char s_3df370[];     /* 0x3DF370 */
 extern int g_411de0;  /* 0x411DE0 */
-extern int FUN_0032c8b0(int, int);  /* 0x32C8B0 */
+extern int file_getPackEntry(int, int);  /* 0x32C8B0 */
 extern void FUN_00163d80(void *);  /* 0x163D80 */
 extern char g_9b47d8[];  /* 0x9B47D8 */
 extern char g_9b47c8;  /* 0x9B47C8 */
@@ -674,7 +674,7 @@ extern char s_3d4880[], s_3d49d0[];
 extern int g_3d4050, g_3d4058;
 extern char s_3d64c0[], s_3d6700[], s_3d6610[];
 extern char s_3dd130[];
-int FUN_001a40d0();
+int file_loadCompressedDataSync();
 extern int g_9b4798;  /* 0x9B4798 */
 extern int g_9b47a0;  /* 0x9B47A0 */
 extern char g_9b47b0; /* 0x9B47B0 */
@@ -695,9 +695,9 @@ void FUN_003410b0(void);  /* 0x3410B0 */
 extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
 void fx_resetScreenDimState_2(void);  /* 0x15C2F0 */
-void FUN_0014b030(void);  /* 0x14B030 */
+void snd_loadActiveCharaBanks(void);  /* 0x14B030 */
 void challenge_resetForRestart(void);  /* 0x353500 */
-void FUN_0013b720(void);  /* 0x13B720 */
+void side_setChallengeCpuTripleChara(void);  /* 0x13B720 */
 void pause_close();  /* 0x305940; FUN_00343980 passes (lo, hi, flag) */
 void FUN_0030da70();  /* 0x30DA70, scene fn: takes the scene_change argument */
 extern int g_415930, g_415934, g_415938, g_41593c, g_415940, g_415944, g_415948;  /* 0x415930.. */
@@ -803,7 +803,7 @@ extern SceneFn g_1dfbe8c;extern unsigned short g_3d4c58[]; /* 0x3D4C58 */
 /* 0x2066a0 */
 extern char s_399e90[], s_399ea8[], s_399f14[], s_399f20[], s_39a028[];
 
-/* FUN_00339930 globals */
+/* practice_initSettingsMenu globals */
 extern unsigned char g_1dde868, g_1dde869, g_1dde86a, g_1dde86b, g_1dde86c, g_1dde86d, g_1dde86e, g_1dde870, g_1dde872;
 extern unsigned char g_9e94f0; /* 0x9E94F0 */
 extern unsigned char g_1dfbea8; /* 0x1DFBEA8 */

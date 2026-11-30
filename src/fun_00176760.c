@@ -47,9 +47,9 @@ void FUN_00176760(Task *t)
         Obj *p = o->link->work;
         p->flags |= 1;
         ((int *)g_9ba240)[o->slot] = 0;
-        FUN_00155ca0(t, p);
+        task_destroy(t, p);
     } else if (*s == 12) {
         ((int *)g_9ba240)[o->slot] = 0;
-        FUN_00155ca0(t);
+        task_destroy(t);
     }
 }

@@ -25,7 +25,7 @@ void pause_practiceSettingsConfirmCharaSelect(int arg0)
             FUN_0014e3f0(0x126, 0);
             slots_resetGlobals();
             task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
-            FUN_00155ca0(arg0);
+            task_destroy(arg0);
             g_1dde818 = 4;
         }
     } else if (v & 0x4000) {
@@ -35,6 +35,6 @@ void pause_practiceSettingsConfirmCharaSelect(int arg0)
         FUN_0014e3f0(0x125, 0);
         G_SEL = !(G_SEL != 0);
     }
-    FUN_003392e0();
+    practice_drawSettingsCursor();
     pause_drawPracticeConfirm(0);
 }

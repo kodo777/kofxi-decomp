@@ -89,7 +89,7 @@ void hud_roundWinnerTask(char *arg)
         break;
     case 0x60:
         g_1d4d918 |= 0x20;
-        FUN_00155ca0(arg);
+        task_destroy(arg);
         break;
     }
 }

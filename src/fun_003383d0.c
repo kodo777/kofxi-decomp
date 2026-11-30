@@ -2,9 +2,9 @@
 #include "practice.h"
 
 extern int FUN_001a3420(int, int, int);
-extern signed char FUN_003365e0(signed char, signed char, signed char);
+extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00155ca0(int);
+extern void task_destroy(int);
 extern int *FUN_0018a040(int);
 extern unsigned short g_9bea26;
 extern unsigned char *g_3d2e90[];
@@ -34,7 +34,7 @@ void pause_practiceSettingsTask(int a)
         s = g_9e9748 + 1;
     }
     if (FUN_001a3420(g_9e9748, 0, 8)) {
-        FUN_00155ca0(a);
+        task_destroy(a);
         g_1dde818 = 3;
         return;
     }
@@ -44,56 +44,56 @@ void pause_practiceSettingsTask(int a)
     }
     if (g_1dde8f0 == 0) {
         if (!FUN_001a3420(2, 1, 0x2000)) {
-            g_1dde8f0 = FUN_003365e0(g_1dde8f0, 15, s);
+            g_1dde8f0 = menu_moveCursorUpDown(g_1dde8f0, 15, s);
         }
     } else {
-        g_1dde8f0 = FUN_003365e0(g_1dde8f0, 15, s);
+        g_1dde8f0 = menu_moveCursorUpDown(g_1dde8f0, 15, s);
     }
     if ((pad & 0xa0) && !(pad & 0x50)) {
         switch (g_1dde8f0) {
         case 1:
-            g_practice.o0 = FUN_003366d0(g_practice.o0, 3, s);
+            g_practice.o0 = menu_moveCursorLeftRight(g_practice.o0, 3, s);
             break;
         case 2:
             if (g_practice.o0 != 1 && g_practice.o0 != 2) {
-                g_practice.o1 = FUN_003366d0(g_practice.o1, 12, s);
+                g_practice.o1 = menu_moveCursorLeftRight(g_practice.o1, 12, s);
             }
             break;
         case 3:
             if (g_practice.o0 != 1 && g_practice.o0 != 2 && g_practice.o1 != 11) {
                 p = g_3d2e90[g_practice.o1];
-                i = FUN_00336e50(p, g_practice.o2);
-                i = FUN_003366d0(i, g_3d2ec0[g_practice.o1], s);
+                i = practice_findOptionIndex(p, g_practice.o2);
+                i = menu_moveCursorLeftRight(i, g_3d2ec0[g_practice.o1], s);
                 g_practice.o2 = p[i];
             }
             break;
         case 4:
             if (g_practice.o0 != 2 && !(g_practice.o0 == 0 && g_practice.o1 == 11)) {
-                g_practice.o3 = FUN_003366d0(g_practice.o3, 2, s);
+                g_practice.o3 = menu_moveCursorLeftRight(g_practice.o3, 2, s);
             }
             break;
         case 5:
             if (g_practice.o0 != 1 && g_practice.o0 != 2 && g_practice.o1 != 7 && g_practice.o1 != 8
                 && g_practice.o1 != 10 && g_practice.o1 != 11) {
                 p = g_3d2f40[g_practice.o1];
-                i = FUN_00336e50(p, g_practice.o4);
-                i = FUN_003366d0(i, g_3d2f78[g_practice.o1], s);
+                i = practice_findOptionIndex(p, g_practice.o4);
+                i = menu_moveCursorLeftRight(i, g_3d2f78[g_practice.o1], s);
                 g_practice.o4 = p[i];
             }
             break;
         case 6:
-            g_practice.o5 = FUN_003366d0(g_practice.o5, 2, s);
+            g_practice.o5 = menu_moveCursorLeftRight(g_practice.o5, 2, s);
             break;
         case 7:
-            g_practice.o6 = FUN_003366d0(g_practice.o6, 4, s);
+            g_practice.o6 = menu_moveCursorLeftRight(g_practice.o6, 4, s);
             break;
         case 8:
             if (g_practice.o5 == 1) {
-                g_practice.o8 = FUN_003366d0(g_practice.o8, 5, s);
+                g_practice.o8 = menu_moveCursorLeftRight(g_practice.o8, 5, s);
             }
             break;
         case 9:
-            g_practice.o9 = FUN_003366d0(g_practice.o9, 18, s);
+            g_practice.o9 = menu_moveCursorLeftRight(g_practice.o9, 18, s);
             break;
         case 10:
             if (g_practice.o0 != 2) {
@@ -105,8 +105,8 @@ void pause_practiceSettingsTask(int a)
                     }
                 } else {
                     p = g_3d2ef0[g_practice.o1];
-                    i = FUN_00336e50(p, g_practice.oA);
-                    i = FUN_003366d0(i, g_3d2f20[g_practice.o1], s);
+                    i = practice_findOptionIndex(p, g_practice.oA);
+                    i = menu_moveCursorLeftRight(i, g_3d2f20[g_practice.o1], s);
                     g_practice.oA = p[i];
                 }
             }
@@ -114,14 +114,14 @@ void pause_practiceSettingsTask(int a)
         }
         practice_clampOpts();
     } else {
-        if (FUN_00336a10(0x2000, g_9e9748 + 1) && g_1dde8f0 == 0) {
+        if (menu_isButtonPressedNoDir(0x2000, g_9e9748 + 1) && g_1dde8f0 == 0) {
             if (g_1dde818 == 2) {
                 FUN_0014e3f0(0x126, 0);
-                FUN_00155ca0(a);
+                task_destroy(a);
                 g_1dde818 = 3;
                 return;
             }
-        } else if (FUN_003369a0(0x2000, s) && g_1dde818 == 2) {
+        } else if (menu_isButtonPressed(0x2000, s) && g_1dde818 == 2) {
             switch (g_1dde8f0) {
             case 13:
                 FUN_0014e3f0(0x126, 0);
@@ -136,8 +136,8 @@ void pause_practiceSettingsTask(int a)
             case 12:
                 FUN_0014e3f0(0x126, 0);
                 g_1dde818 = 6;
-                FUN_003302f0();
-                FUN_00155ca0(a);
+                menu_resetItemAnimState();
+                task_destroy(a);
                 break;
             case 11: {
                 int *x = FUN_0018a040(0);
@@ -145,13 +145,13 @@ void pause_practiceSettingsTask(int a)
                 if (!(x[0x48c / 4] & 0x6000) && !(y[0x48c / 4] & 0x6000)
                     && !(x[0x494 / 4] & 0x10000) && !(y[0x494 / 4] & 0x10000)) {
                     FUN_0014e3f0(0x126, 0);
-                    FUN_003302f0();
+                    menu_resetItemAnimState();
                     g_1dde818 = 7;
                     g_1dde8f0 = 0;
                     g_9e95c0 = 9;
                     g_1dde880 = 0;
                     if (g_practice.o0 == 1) {
-                        if (FUN_003369a0(0x2000, 1)) {
+                        if (menu_isButtonPressed(0x2000, 1)) {
                             g_9e9730 = 0;
                         } else {
                             g_9e9730 = 1;
@@ -166,12 +166,12 @@ void pause_practiceSettingsTask(int a)
                         }
                         g_9e9730 = g_9e9748;
                     }
-                    FUN_00155ca0(a);
+                    task_destroy(a);
                 }
                 break;
             }
             }
         }
     }
-    FUN_003392e0();
+    practice_drawSettingsCursor();
 }

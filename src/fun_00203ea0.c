@@ -25,7 +25,7 @@ void FUN_00203ea0(int a)
     }
     g_charRes[0].f78 = g_9eb7e0;
     g_charSlot[a] = 0;
-    FUN_001a3db0(buf, g_9eb7e0);
+    file_loadDataSync(buf, g_9eb7e0);
     FUN_0018ec60(a, 0);
     *(short *)((char *)g_menuCtx + 0x90e) = a;
     *(short *)((char *)g_menuCtx + 0xa98) = 0;

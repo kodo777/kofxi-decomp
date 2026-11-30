@@ -28,7 +28,7 @@ extern int g_3d3ea8[];
 extern int g_3d3eb8[];
 extern unsigned int g_3d3ef8[];
 extern unsigned char g_3d3f08[];
-extern void FUN_00155ca0(void *);
+extern void task_destroy(void *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartSizedZAlpha(void *, int, int, int, int, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, int);
@@ -93,7 +93,7 @@ void FUN_0033f940(void **self)
             if (x < -287) {
                 if (p->notify)
                     g_1dde810 |= 2;
-                FUN_00155ca0(self);
+                task_destroy(self);
                 return;
             }
         } else {
@@ -101,7 +101,7 @@ void FUN_0033f940(void **self)
             if (x > 640) {
                 if (p->notify)
                     g_1dde810 |= 2;
-                FUN_00155ca0(self);
+                task_destroy(self);
                 goto out;
             }
         }

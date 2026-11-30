@@ -85,7 +85,7 @@ void FUN_00191dd0(void *arg)
             char *q = task_create(hud_roundWinnerTask, s_3de8c0, 0x39, 3, 0)->work;
             q[1] = 0;
             g_1d4d918 |= 0x10;
-            FUN_00155ca0(arg, q);
+            task_destroy(arg, q);
         }
         break;
     }

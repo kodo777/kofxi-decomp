@@ -24,7 +24,7 @@ int FUN_0018f5f0(void)
     switch (g_9bced0) {
     case 0:
         for (i = 0; i < 4; i++) {
-            g_9bcee0[i] = FUN_0032c8b0(5, i + 1);
+            g_9bcee0[i] = file_getPackEntry(5, i + 1);
         }
         g_9bced0 = 0x20;
         break;
@@ -46,7 +46,7 @@ int FUN_0018f5f0(void)
         }
         break;
     case 0x30:
-        FUN_003221b0(FUN_0032c8b0(5, 0), 0, s_364290, s_3642a0, s_3642b0, 2, 0);
+        FUN_003221b0(file_getPackEntry(5, 0), 0, s_364290, s_3642a0, s_3642b0, 2, 0);
         file_clearLoadBuffers();
         g_9bced0 = 0x40;
         break;

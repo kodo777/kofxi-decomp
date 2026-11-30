@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_0016a220(int a, int b, int c, int d);
 
-/* FUN_00337cb0 0x337CB0, 448 bytes */
-void FUN_00337cb0(int x, char *p)
+/* practice_updateDummyJump 0x337CB0, 448 bytes */
+/* desc: Drives the practice dummy's repeated jump inputs for the chosen jump type. */
+void practice_updateDummyJump(int x, char *p)
 {
   int s0 = FUN_00171ab0(*((int *) (p + 0xdc)));
   int k;

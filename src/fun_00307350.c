@@ -8,5 +8,5 @@ void FUN_00307350(int a)
 {
     char buf[256];
     FUN_001297c8(buf, s_4035b0, a);
-    FUN_001a3db0(buf, g_1d11db8);
+    file_loadDataSync(buf, g_1d11db8);
 }

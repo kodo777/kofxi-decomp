@@ -23,7 +23,7 @@ void pause_practiceSettingsConfirmMainMenu(int arg0)
         } else {
             FUN_0014e3f0(0x126, 0);
             task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
-            FUN_00155ca0(arg0);
+            task_destroy(arg0);
             g_1dde818 = 5;
         }
     } else if (v & 0x4000) {
@@ -33,6 +33,6 @@ void pause_practiceSettingsConfirmMainMenu(int arg0)
         FUN_0014e3f0(0x125, 0);
         G_SEL = !(G_SEL != 0);
     }
-    FUN_003392e0();
+    practice_drawSettingsCursor();
     pause_drawPracticeConfirm(1);
 }

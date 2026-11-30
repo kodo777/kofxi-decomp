@@ -3,7 +3,7 @@
 extern char s_35d840[];
 extern int g_4159c0[];
 extern int g_415608;
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 extern void file_freeLoadSlots(void);
 
 /* scene_CharaSelectRelease 0x131C70, 96 bytes */
@@ -13,7 +13,7 @@ void scene_CharaSelectRelease(void)
     unsigned int i;
     int *p;
 
-    FUN_0019f300(s_35d840);
+    debug_nameStub(s_35d840);
     file_freePackSlot(1);
     p = g_4159c0;
     i = 0;

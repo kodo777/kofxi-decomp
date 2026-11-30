@@ -41,7 +41,7 @@ void file_LoadFileLoop(int *a0)
             if (o->p28 != 0) {
                 *o->p28 = o->v30;
             }
-            FUN_00155ca0(a0);
+            task_destroy(a0);
             if (g_9bd3a0 != 0) {
                 g_9bd3a0 -= 1;
             }

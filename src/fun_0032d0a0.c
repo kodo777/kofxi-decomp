@@ -15,7 +15,7 @@ int FUN_0032d0a0(void)
         g_1dcf370 = g_1dcf370 + 1;
     case 1:
         if (FUN_00198080(0, 1) != -2) {
-            FUN_0032c890(5, g_1dcf368);
+            file_setPackSlot(5, g_1dcf368);
             return 1;
         }
     default:

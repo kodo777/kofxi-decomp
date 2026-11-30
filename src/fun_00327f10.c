@@ -70,12 +70,12 @@ void FUN_00327f10(Obj327f10 *obj)
     int r;
 
     if (c->flags & 0x40) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     if (c->flags & 0x20) {
         FUN_00322b40(&g_1dc9410[c->idx]);
-        FUN_00155ca0(obj);
+        task_destroy(obj);
         return;
     }
     if (c->mode == 2 && (g_92f348 & 0x20)) {

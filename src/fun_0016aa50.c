@@ -13,7 +13,7 @@ void FUN_0016aa50(int *arg)
     int r0, r1, px, py;
     float fx, fy;
     if (g_9b4820 & 2) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     b = *(Box **)(arg + 4);

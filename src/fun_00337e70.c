@@ -21,7 +21,7 @@ typedef struct {
 
 extern char s_404b90[];
 extern void pause_setPage(void *);
-extern void FUN_00338b80(void);
+extern void practice_settingsItemTask(void);
 extern void pause_createItemTask(void (*fn)(void), char v, char a, short b, int c, int d);
 
 /* pause_practiceSettingsPage 0x337E70, 1376 bytes */
@@ -33,7 +33,7 @@ void pause_practiceSettingsPage(void)
         TaskData *t;
         FUN_0014d0e0();
         FUN_00301ae0(0, 3);
-        FUN_003302f0();
+        menu_resetItemAnimState();
         t = task_create(FUN_00330970, s_404b90, 0, 52, 0)->work;
         t->c = 0;
         t->d = -64;
@@ -46,7 +46,7 @@ void pause_practiceSettingsPage(void)
         if (!(g_1dde7d0 & 1) && g_1dde7c8 < 26) {
             switch (g_1dde7c8) {
             case 0:
-                pause_createItemTask(FUN_00338b80, 1, 0, 640, 64, 416);
+                pause_createItemTask(practice_settingsItemTask, 1, 0, 640, 64, 416);
                 g_1dde7c8++;
                 break;
             case 1:
@@ -60,24 +60,24 @@ void pause_practiceSettingsPage(void)
             case 17:
             case 19: {
                 int y = (g_1dde7c8 - 1) / 2 * 24 + 96;
-                pause_createItemTask(FUN_00338b80, 0, g_1dde7c8, -288, y, 64);
+                pause_createItemTask(practice_settingsItemTask, 0, g_1dde7c8, -288, y, 64);
                 g_1dde7c8++;
-                pause_createItemTask(FUN_00338b80, 1, g_1dde7c8, 736, y, 512);
+                pause_createItemTask(practice_settingsItemTask, 1, g_1dde7c8, 736, y, 512);
                 g_1dde7c8++;
                 break;
             }
             case 21:
             case 22:
             case 23:
-                pause_createItemTask(FUN_00338b80, 0, g_1dde7c8, -288, (g_1dde7c8 - 21) * 24 + 336, 64);
+                pause_createItemTask(practice_settingsItemTask, 0, g_1dde7c8, -288, (g_1dde7c8 - 21) * 24 + 336, 64);
                 g_1dde7c8++;
                 break;
             case 24:
-                pause_createItemTask(FUN_00338b80, 1, 24, 640, 416, 416);
+                pause_createItemTask(practice_settingsItemTask, 1, 24, 640, 416, 416);
                 g_1dde7c8++;
                 break;
             case 25:
-                pause_createLastItemTask(FUN_00338b80, 0, 25, -288, 304, 168);
+                pause_createLastItemTask(practice_settingsItemTask, 0, 25, -288, 304, 168);
                 g_1dde7c8++;
                 break;
             }
@@ -90,7 +90,7 @@ void pause_practiceSettingsPage(void)
         g_1dde7d0++;
         break;
     case 2:
-        FUN_003302f0();
+        menu_resetItemAnimState();
         break;
     case 3:
         if (FUN_0033a750()) {
@@ -119,7 +119,7 @@ void pause_practiceSettingsPage(void)
     case 6:
         if (g_1dde7d0++ > 30) {
             pause_setPage(pause_keyConfigPage);
-            FUN_003302f0();
+            menu_resetItemAnimState();
             g_1dde818 = 0;
         }
         break;
@@ -127,7 +127,7 @@ void pause_practiceSettingsPage(void)
         if (g_1dde7d0++ > 30) {
             task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
             pause_setPage(pause_practiceMenuPage);
-            FUN_003302f0();
+            menu_resetItemAnimState();
             FUN_0033ba10();
             FUN_00301ae0(0, 7);
             FUN_0033cc90(10);

@@ -25,5 +25,5 @@ void FUN_00334e00(int arg0)
         FUN_00302c50(g_3d1e1c, 312, y, -22487);
     }
     if (g_1dde818 >= 3)
-        FUN_00155ca0(arg0);
+        task_destroy(arg0);
 }

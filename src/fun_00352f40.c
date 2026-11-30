@@ -13,7 +13,7 @@ void scene_ChallengeSelectDetailTask(void)
   int x;
   if (!((g_1dde818 > 2) && (g_1dde818 <= (5 - 1))))
   {
-    FUN_00155ca0();
+    task_destroy();
     return;
   }
   if (g_1dfbf28 >= 0.05f)

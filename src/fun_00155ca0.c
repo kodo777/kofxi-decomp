@@ -5,8 +5,9 @@ void task_freeWork(void *p);
 void task_pushFreeSlot(Task *t);
 void FUN_001a0560(void);
 
-/* FUN_00155ca0 0x155CA0, 256 bytes: unlink task from per-id list */
-void FUN_00155ca0(Task *t)
+/* task_destroy 0x155CA0, 256 bytes: unlink task from per-id list */
+/* desc: Unlinks a task from its priority list, frees its work and returns it to the free slots. */
+void task_destroy(Task *t)
 {
     Task *head;
     Task *tail;

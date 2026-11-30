@@ -8,7 +8,7 @@ void FUN_0034a040(int idx)
     int *p = &g_1dfbeb0 + idx;
 
     if (*p != 0) {
-        FUN_00155ca0(*p);
+        task_destroy(*p);
         *p = 0;
     }
 }

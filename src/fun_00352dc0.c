@@ -14,7 +14,7 @@ void scene_ChallengeSelectCursorTask(void)
 {
     int x, y, z;
     if (4 < g_1dde818 && g_1dde818 != 5) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     if (g_1dde808 >= 40) {

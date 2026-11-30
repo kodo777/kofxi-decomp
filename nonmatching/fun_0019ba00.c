@@ -27,7 +27,7 @@ extern void pool_freeBlockCoalesce(int p);
     g->f0 = 0x40800000; \
     g_9bd4f8 = 1; \
     g->b8 = 0; \
-    FUN_00155ca0(arg, 0x40800000, t, 1);
+    task_destroy(arg, 0x40800000, t, 1);
 
 /* FUN_0019ba00 0x19BA00, 1040 bytes */
 void FUN_0019ba00(void *arg)

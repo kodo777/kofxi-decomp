@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00189aa0 0x189AA0, 384 bytes */
-void FUN_00189aa0(int a0, unsigned short a1, char *a2)
+/* actor_initGaugeParams 0x189AA0, 384 bytes */
+/* desc: Initialises an actor's gauge-like block, filling its limits from the character's damage table. */
+void actor_initGaugeParams(int a0, unsigned short a1, char *a2)
 {
   char *p;
   *(short *)(a2 + 0x4A6) = 300;

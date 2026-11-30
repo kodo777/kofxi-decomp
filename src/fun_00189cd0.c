@@ -10,8 +10,9 @@ extern void FUN_00189990(char *p);
 extern void FUN_00193ea0(char *p);
 extern void actor_clearShake(char *p);
 
-/* FUN_00189cd0 0x189CD0, 240 bytes */
-void FUN_00189cd0(int a, short b, char *p)
+/* actor_initCommonWork 0x189CD0, 240 bytes */
+/* desc: Initialises the work area shared by actors, partners and bullets and resets its sub-systems. */
+void actor_initCommonWork(int a, short b, char *p)
 {
     *(int *)(p + 0xdc) = a;
     *(short *)(p + 0xea) = b;

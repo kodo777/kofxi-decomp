@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00189cd0();
+extern void actor_initCommonWork();
 extern int FUN_0012e8f0();
 extern void FUN_00173b30();
 extern void FUN_001601c0();
@@ -19,7 +19,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
     int t;
     unsigned short h;
     if (s2) {
-        FUN_00189cd0((*(int *)(s2 + 220) & 0x3f) | a2, *(unsigned short *)(s2 + 234), s0);
+        actor_initCommonWork((*(int *)(s2 + 220) & 0x3f) | a2, *(unsigned short *)(s2 + 234), s0);
         t = *(int *)(s2 + 228) & 0x3f;
         *(int *)(s0 + 228) = t;
         *(int *)(s0 + 228) = t | a2;
@@ -34,7 +34,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         *(int *)(s0 + 76) = 0;
         *(float *)(s0 + 4) = 0.001f + *(float *)(s2 + 4);
         s0[8] = 1;
-        *(float *)(s0 + 4) = FUN_0012f9c0(*(int *)(s0 + 220), s0[8]);
+        *(float *)(s0 + 4) = gfx_nextObjDepth(*(int *)(s0 + 220), s0[8]);
         *(unsigned short *)(s0 + 1506) = *(unsigned short *)(s2 + 1506);
         *(int *)(s0 + 156) = *(int *)(s2 + 156);
         *(int *)(s0 + 160) = *(int *)(s2 + 160);
@@ -75,7 +75,7 @@ c2:
         FUN_0012e8f0(s0 + 652, FUN_0012e8c0(a));
         return;
     }
-    FUN_00189cd0(0x10000, 48, s0);
+    actor_initCommonWork(0x10000, 48, s0);
     s0[1521] = 0;
     *(int *)(s0 + 144) = 0x40000000;
     *(int *)(s0 + 148) = 0x40000000;
@@ -85,7 +85,7 @@ c2:
     *(int *)(s0 + 72) = 0;
     *(int *)(s0 + 76) = 0;
     s0[8] = 9;
-    *(float *)(s0 + 4) = FUN_0012f9c0(*(int *)(s0 + 220), s0[8]);
+    *(float *)(s0 + 4) = gfx_nextObjDepth(*(int *)(s0 + 220), s0[8]);
     s0[664] = 38;
     *(int *)(s0 + 164) = 0;
     *(char **)(s0 + 160) = g_3d0a18;

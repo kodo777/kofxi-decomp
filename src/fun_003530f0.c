@@ -12,7 +12,7 @@ void pause_challengeDetailTask(void)
 {
     int h, w, y, x;
     if (g_1dde818 != 1 || g_9e9738 == 0) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     if (g_1dfbf28 >= 0.05f) {

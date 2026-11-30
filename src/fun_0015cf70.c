@@ -53,13 +53,13 @@ void fx_toolBackStripeTask(int *arg)
         FUN_0019f420();
         FUN_0019f2e0();
         if (o->b49-- < 0) {
-            FUN_00155ca0(arg);
+            task_destroy(arg);
         }
         if (o->b49 == 5) {
             fx_createToolBackStripeTask(o->f44, o->b48);
         }
     } else {
         g_9b4074 = 0;
-        FUN_00155ca0();
+        task_destroy();
     }
 }

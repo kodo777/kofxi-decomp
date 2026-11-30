@@ -2,7 +2,7 @@
 
 extern char s_365bb0[];
 extern int g_9bcf30;
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 extern void file_freeLoadSlots(void);
 
 /* scene_Id30ARelease 0x193D10, 80 bytes */
@@ -10,8 +10,8 @@ extern void file_freeLoadSlots(void);
 void scene_Id30ARelease(void)
 {
     task_initPool();
-    FUN_0019f300(s_365bb0);
-    FUN_00322a70();
+    debug_nameStub(s_365bb0);
+    file_freeExtraBlocks();
     file_freeLoadSlots();
     FUN_0018f420(&g_9bcf30);
 }

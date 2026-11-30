@@ -23,19 +23,19 @@ void FUN_00331180(int *arg0)
 
     if (s == 0) {
         if (g_1dde818 == 10) {
-            FUN_00155ca0();
+            task_destroy();
             return;
         }
     }
     p = (int *)arg0[4];
     if (s == 19) {
         if (g_1dde818 == 10) {
-            FUN_00155ca0();
+            task_destroy();
             return;
         }
     }
     if (s == 18) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     stage_requestDraw();

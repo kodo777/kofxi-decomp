@@ -12,11 +12,11 @@ void aft_ghostFadeTask(unsigned char *a0)
     unsigned char *t = FUN_001559f0();
     unsigned char *p;
     if (t[16] & 1) {
-        FUN_00155ca0(a0);
+        task_destroy(a0);
     } else {
         p = *(unsigned char **)(a0 + 16);
         if (*(unsigned short *)(p + 614) == 0) {
-            FUN_00155ca0(a0);
+            task_destroy(a0);
         } else {
             p[686] = 0;
             p[726] = 0;

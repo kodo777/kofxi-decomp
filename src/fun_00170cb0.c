@@ -33,7 +33,7 @@ extern int FUN_003036a0(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 int director_isCtrlDone(int a, int b);
 unsigned short pad_getSlotInput(int a, int b);
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 void scene_ContinueDirectorTask(int p);
 void scene_ContinueCountdownLoop(int arg);
 void scene_ContinueRelease(void);
@@ -170,8 +170,8 @@ void scene_ContinueCountdownLoop(int arg)
 void scene_ContinueRelease(void)
 {
     task_initPool();
-    FUN_0019f300(s_363420);
-    FUN_00322a70();
+    debug_nameStub(s_363420);
+    file_freeExtraBlocks();
     FUN_0018f420(&g_9b4870);
     FUN_0018f420(&g_9b4874);
 }

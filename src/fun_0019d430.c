@@ -21,7 +21,7 @@ void scene_dispatchAfterBattle(int p)
     unsigned char m;
 
     side_hideEntryPrompts();
-    FUN_0018a1c0();
+    sides_getCpuMask();
     if (g_sceneId == 0x102) {
         scene_gotoNext(p);
         side_deactivateAll();

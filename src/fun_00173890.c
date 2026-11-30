@@ -2,9 +2,9 @@
 
 /* FUN_00173890 0x173890, 16 bytes */
 extern char s_3636e8[];
-extern void FUN_0019f300(char *s);
+extern void debug_nameStub(char *s);
 
 void FUN_00173890(void)
 {
-    FUN_0019f300(s_3636e8);
+    debug_nameStub(s_3636e8);
 }

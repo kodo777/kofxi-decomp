@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017d790 0x17d790, 160 bytes */
-void FUN_0017d790(unsigned char *arg0, int arg1)
+/* side_initDirectorWork 0x17d790, 160 bytes */
+/* desc: Initialises a side director's work area, marking the current member and clearing the posted state requests. */
+void side_initDirectorWork(unsigned char *arg0, int arg1)
 {
     int i;
     unsigned char *e;

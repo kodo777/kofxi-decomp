@@ -29,9 +29,9 @@ char *bullet_create(char *parent, int a1, void *fn1, void *fn2, short x, short y
     t2 = (char *)task_create(fn2, s_3dd448, g_361f30[side], 0, (int)parent);
     if (t1 == 0 || t2 == 0) {
         if (t1 != 0)
-            FUN_00155ca0(t1);
+            task_destroy(t1);
         if (t2 != 0)
-            FUN_00155ca0(t2);
+            task_destroy(t2);
         return 0;
     }
     if (p != 0) {

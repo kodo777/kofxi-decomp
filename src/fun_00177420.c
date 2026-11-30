@@ -19,7 +19,7 @@ void FUN_00177420(void)
     while (1) {
         idx = (short)FUN_00177350(s0);
         if (idx < 0) break;
-        g_9ba380[idx] = FUN_0032c8b0(0, idx + 1);
+        g_9ba380[idx] = file_getPackEntry(0, idx + 1);
         FUN_001a51f0(&g_9bad78, &a, &b);
         if (**(unsigned **)&g_9ba380[idx] > b) {
             g_9ba380[idx] = 0;

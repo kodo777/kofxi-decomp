@@ -23,7 +23,7 @@ void FUN_0033c9c0(void *task)
     p =&g_9e8b10 + g_9e9730 * 1204;
 
     if (g_9e9738 == 0 || g_9e95c0 == 0) {
-        FUN_00155ca0(task);
+        task_destroy(task);
         return;
     }
     switch (g_1dde818) {
@@ -54,7 +54,7 @@ void FUN_0033c9c0(void *task)
         FUN_0033bb40(p, 1);
         return;
     case 9:
-        FUN_00155ca0(task);
+        task_destroy(task);
         break;
     }
     {

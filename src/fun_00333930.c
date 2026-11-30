@@ -69,7 +69,7 @@ void scene_SoundSettings(void)
             break;
         case 4:
             g_1dde7f8 = (signed char)FUN_003367c0(*(signed char *)&g_1dde7f8, 0x2f);
-            if (FUN_003369a0(0x2000, 3)) {
+            if (menu_isButtonPressed(0x2000, 3)) {
                 FUN_0014caf0(g_1dde7f8);
             }
             break;

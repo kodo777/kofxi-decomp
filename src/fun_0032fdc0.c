@@ -8,14 +8,14 @@ void menu_fadeOutTask(void)
 {
     int t;
     if (g_1dde818 == 0) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     t = g_1dde7e8 + 8;
     g_1dde7e8 = t;
     if (t > 255) {
         g_1dde7e8 = 255;
-        FUN_00155ca0();
+        task_destroy();
         g_1dde810 |= 4;
     }
     FUN_00302ea0(0, -16, -1, 640, 480, 0, 0, 16, 16, g_1dde7e8 & 0xff, 0, 0);

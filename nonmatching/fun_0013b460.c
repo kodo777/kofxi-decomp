@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern float rand_unitFloat(void);
-extern unsigned char FUN_0018a1c0(void);
+extern unsigned char sides_getCpuMask(void);
 extern void FUN_00311270(void *p, int n);
 extern void FUN_00321410(void *p, int n);
 extern int menu_isCharaUnavailable(int a, int b, int c);
@@ -11,7 +11,7 @@ extern void snd_reloadAllMemberBanks(void);
 /* FUN_0013b460 0x13B460, 384 bytes */
 void FUN_0013b460(void)
 {
-    int t = FUN_0018a1c0() & 1;
+    int t = sides_getCpuMask() & 1;
     int flag = t != 0;
     char *s;
     unsigned char base;

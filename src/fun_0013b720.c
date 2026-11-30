@@ -7,8 +7,10 @@ extern void FUN_00311270(void *p, int a);
 extern void FUN_00321410(void *p, int a);
 extern unsigned char g_3d985f[];
 
-/* FUN_0013b720 0x13B720, 368 bytes */
-void FUN_0013b720(void)
+/* side_setChallengeCpuTripleChara 0x13B720, 368 bytes */
+/* desc: Fills the CPU side's three slots with one character, taken from the challenge table when flag 0x100 is set and drawn at
+ * random otherwise. */
+void side_setChallengeCpuTripleChara(void)
 {
     Side *a;
     Side *b;
@@ -18,7 +20,7 @@ void FUN_0013b720(void)
     unsigned char r;
     int f;
 
-    f = FUN_0018a1c0() & 1;
+    f = sides_getCpuMask() & 1;
     a = f ? &g_sides[0] : &g_sides[1];
     b = f ? &g_sides[1] : &g_sides[0];
     base = f ? 0 : 3;

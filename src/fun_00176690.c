@@ -38,7 +38,7 @@ void FUN_00176690(Arg176 *arg)
     if (c->fb8 & 1) {
         g_9ba220 = 1;
         *(int *)g_9ba240 = 0;
-        FUN_00155ca0(arg, 1);
+        task_destroy(arg, 1);
     } else {
         result_runScript(c);
     }

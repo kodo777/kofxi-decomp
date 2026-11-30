@@ -267,7 +267,7 @@ void FUN_0019aed0(ScrArg *arg0)
             if (o->y + (o->vy >> 16) < o->s34 - o->s30) go = 1;
         }
     }
-    if (go) FUN_00155ca0(arg0);
+    if (go) task_destroy(arg0);
     o->vx += o->ax;
     o->vy += o->ay;
 }

@@ -23,7 +23,7 @@ void FUN_00353890(void *arg)
     int x, y;
 
     if (g_1dde810 & 8) {
-        FUN_00155ca0();
+        task_destroy();
         return;
     }
     s = *(S353890 **)((char *)arg + 0x10);

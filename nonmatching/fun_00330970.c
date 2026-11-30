@@ -55,7 +55,7 @@ void FUN_00330970(Arg *a)
                 if (g_1dde818 == 9) {
                     p->st++;
                 } else if (g_1dde818 >= 10) {
-                    FUN_00155ca0();
+                    task_destroy();
                     return;
                 }
                 break;
@@ -70,7 +70,7 @@ void FUN_00330970(Arg *a)
         s2 = (short)(s2 - 6);
         if (s2 < -63) {
             g_1dde810 |= 1;
-            FUN_00155ca0();
+            task_destroy();
             return;
         }
         break;

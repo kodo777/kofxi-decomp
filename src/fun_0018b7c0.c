@@ -2,8 +2,9 @@
 
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
 
-/* FUN_0018b7c0 0x18B7C0, 592 bytes */
-unsigned char FUN_0018b7c0(int s)
+/* side_updateTeamId 0x18B7C0, 592 bytes */
+/* desc: Derives a side's team id from its members' team bits, stores it in the side and returns it. */
+unsigned char side_updateTeamId(int s)
 {
   unsigned char *p;
   long long a;

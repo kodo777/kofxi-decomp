@@ -7,7 +7,7 @@ extern int FUN_00143620(void *o, int a);
 extern unsigned short g_3d9910[], g_3d9912[], g_3d9930[], g_3d9932[], g_3d9950[], g_3d9952[];
 extern void FUN_0016a220(int a, int b, int c, int d);
 extern void com_forceGuard(void *o);
-extern void FUN_00337cb0(int a, void *o);
+extern void practice_updateDummyJump(int a, void *o);
 extern void FUN_00140740(int a, void *o);
 extern int side_getShiftTarget(void *o, int a);
 extern int com_canShiftToPartner(void *o, int a);
@@ -82,7 +82,7 @@ int FUN_003543f0(Obj *o)
             if (FUN_00128ef8() % 16 == 0) {
                 FUN_0016a220(s0, 0, 256, 1);
                 o->i214 = 1;
-                FUN_00337cb0(10, o);
+                practice_updateDummyJump(10, o);
                 r = 4.0 * FUN_00128ef8() / 2147483648.0;
                 switch (r) {
                 case 0:

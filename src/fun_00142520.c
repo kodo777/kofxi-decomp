@@ -47,17 +47,17 @@ int bullet_createFromCommand(short a0, int a1, unsigned short a2, int a3, int t0
     case 0:
         if (*(unsigned *)(t2 + 220) & 0x300) o->b8 = 1;
         else o->b8 = ((unsigned char *)t2)[8];
-        o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8);
+        o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8);
         break;
     case 1:
         if (*(unsigned *)(t2 + 220) & 0x300) o->b8 = 130;
         else o->b8 = ((unsigned char *)t2)[8] | 0x80;
-        o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8);
+        o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8);
         break;
-    case 2: o->b8 = 3; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
-    case 3: o->b8 = 4; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
-    case 4: o->b8 = 5; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
-    case 5: o->b8 = 6; o->f4 = FUN_0012f9c0(*(unsigned *)((char *)o + 220), o->b8); break;
+    case 2: o->b8 = 3; o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8); break;
+    case 3: o->b8 = 4; o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8); break;
+    case 4: o->b8 = 5; o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8); break;
+    case 5: o->b8 = 6; o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8); break;
     }
     *(unsigned *)((char *)o + 0x4a0) |= 0x20;
     FUN_0016b220(o);

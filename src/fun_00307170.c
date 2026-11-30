@@ -23,7 +23,7 @@ void pause_commandListPage(void)
         if (s & 1) {
             FUN_0014e3f0(0x13E, 0);
             pause_leaveCommandList();
-        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
+        } else if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             pause_leaveCommandList();
         }
@@ -31,14 +31,14 @@ void pause_commandListPage(void)
         if (s & 1) {
             FUN_0014e3f0(0x13E, 0);
             pause_leaveCommandList();
-        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
+        } else if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             pause_leaveCommandList();
         }
     } else {
         if (s & 8) {
             pause_close();
-        } else if (FUN_00336a10(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
+        } else if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1)) != 0) {
             FUN_0014e3f0(0x13E, 0);
             g_1dde818 = 0;
             pause_setPage(pause_returnToMenuPage);

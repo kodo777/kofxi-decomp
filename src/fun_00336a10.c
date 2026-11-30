@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00336a10 0x336A10, 224 bytes */
-int FUN_00336a10(unsigned short mask, char sides)
+/* menu_isButtonPressedNoDir 0x336A10, 224 bytes */
+/* desc: Tests for a button press in the mask on the selected pads, refusing while a direction is held. */
+int menu_isButtonPressedNoDir(unsigned short mask, char sides)
 {
     if (sides & 1) {
         unsigned short b = g_9bea24;

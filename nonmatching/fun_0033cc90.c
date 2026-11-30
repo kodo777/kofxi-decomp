@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.2% (saved attempt kept). Parked retry 2026-11-26, all worse: optsweep hint '#pragma opt_dead_code off' 73.9% (808 bytes, regs shift, g_1d509c0 still CSE'd); '#pragma opt_common_subs off' 55.2% (940 bytes); case 6 'if(s) p=(char*)g_1d509c0+0xE612; else p=(char*)g_1d509c0;' 81.3% (folds to lui/addiu g_1d509c0+0xe612, CSE into s0 remains). Target: s0=m, s1=s*1204, s2=s, s3=e; in case 10 f reuses s0 and d s3. g_1d509c0 (int[]) address still rematerialised per use in target; untried: different decl type for g_1d509c0 or FUN_001a3db0 arg type */
+/* NON-MATCHING best attempt: best 84.2% (saved attempt kept). Parked retry 2026-11-26, all worse: optsweep hint '#pragma opt_dead_code off' 73.9% (808 bytes, regs shift, g_1d509c0 still CSE'd); '#pragma opt_common_subs off' 55.2% (940 bytes); case 6 'if(s) p=(char*)g_1d509c0+0xE612; else p=(char*)g_1d509c0;' 81.3% (folds to lui/addiu g_1d509c0+0xe612, CSE into s0 remains). Target: s0=m, s1=s*1204, s2=s, s3=e; in case 10 f reuses s0 and d s3. g_1d509c0 (int[]) address still rematerialised per use in target; untried: different decl type for g_1d509c0 or file_loadDataSync arg type */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -52,12 +52,12 @@ void FUN_0033cc90(int a)
         break;
     case 6:
         g_1dde8c8 = 0;
-        FUN_001a3db0(s_404e70, (int)g_1d509c0);
+        file_loadDataSync(s_404e70, (int)g_1d509c0);
         p = (char *)g_1d509c0;
         if (s)
             p += 0xE612;
         FUN_00127120(g_9cb290 + s * 0xE612 + m * 1202, p + m * 1202, 1202);
-        FUN_001a3db0(s_404e80, (int)g_1d509c0);
+        file_loadDataSync(s_404e80, (int)g_1d509c0);
         goto L10;
     case 8:
     case 9:

@@ -4,7 +4,7 @@
 /* FUN_00311a40 0x311A40, 160 bytes */
 void FUN_00311a40(void)
 {
-    FUN_001a3db0(s_403770, (int)g_1d509c0);
+    file_loadDataSync(s_403770, (int)g_1d509c0);
     g_1d4d940 = 0;
     g_1d4d938 = 0;
     g_1d4d930 = 0;
