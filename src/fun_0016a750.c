@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0016a750 0x16A750, 352 bytes */
-void FUN_0016a750(float *p, float *q, int *ang, float *out)
+/* math_rotatePointAroundPivot 0x16A750, 352 bytes */
+/* desc: Rotates a 3D point around a pivot by three Euler angles in degrees. */
+void math_rotatePointAroundPivot(float *p, float *q, int *ang, float *out)
 {
     float dx, dz, dy;
     float sx, cx, sy, cy, sz, cz;

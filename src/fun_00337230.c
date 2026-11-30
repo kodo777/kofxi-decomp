@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int FUN_00128ef8(void);
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 extern void practice_updateDummyJump(int a, char *o);
 extern void com_startComboOp(int a, char *o);
 extern int FUN_0018a040(int a);
@@ -27,22 +27,22 @@ void practice_applyDummyAction(char *o)
         if (g_practice.o2 == 2 || g_practice.o2 == 4) {
             x = *(unsigned char *)&g_9bda70;
             if ((x < 132 && x > 124) || x > 252 || x == 0) {
-                FUN_0016a220(s0, 0, 0, 1);
+                pad_feedSlotCommand(s0, 0, 0, 1);
             } else {
-                FUN_0016a220(s0, 4, 0, 1);
+                pad_feedSlotCommand(s0, 4, 0, 1);
             }
         } else {
-            FUN_0016a220(s0, 4, 0, 1);
+            pad_feedSlotCommand(s0, 4, 0, 1);
         }
         break;
     case 10:
-        FUN_0016a220(s0, 8, 0, 1);
+        pad_feedSlotCommand(s0, 8, 0, 1);
         break;
     case 1:
         if (g_practice.o0 == 0 && k < 2) {
             if (g_practice.o4 == 1 || g_practice.o4 == 3) {
                 if (g_practice.o2 != 7) {
-                    FUN_0016a220(s0, 7, 0, 1);
+                    pad_feedSlotCommand(s0, 7, 0, 1);
                     break;
                 }
             }
@@ -52,19 +52,19 @@ void practice_applyDummyAction(char *o)
                 if (g_practice.o4 == 2) {
                     if (g_practice.o2 != 7) {
                         if (g_1dde8d8 > 0) {
-                            FUN_0016a220(s0, 7, 0, 1);
+                            pad_feedSlotCommand(s0, 7, 0, 1);
                         } else {
-                            FUN_0016a220(s0, 6, 0, 1);
+                            pad_feedSlotCommand(s0, 6, 0, 1);
                         }
                         break;
                     }
                 }
             }
         }
-        FUN_0016a220(s0, 6, 0, 1);
+        pad_feedSlotCommand(s0, 6, 0, 1);
         break;
     case 2:
-        FUN_0016a220(s0, 2, 0, 1);
+        pad_feedSlotCommand(s0, 2, 0, 1);
         break;
     case 3:
         if (!(g_9bda70 & 0x7f)) {
@@ -87,27 +87,27 @@ void practice_applyDummyAction(char *o)
         practice_updateDummyJump(10, o);
         break;
     case 6:
-        FUN_0016a220(s0, 9, 0, 1);
+        pad_feedSlotCommand(s0, 9, 0, 1);
         break;
     case 8:
-        FUN_0016a220(s0, 36, 0, 1);
+        pad_feedSlotCommand(s0, 36, 0, 1);
         break;
     case 7:
         f = OU(0x48c);
         if (!(f & 0x80000) && !(f & 0x100000) && !(f & 0x200000)) {
-            FUN_0016a220(s0, 35, 0, 1);
+            pad_feedSlotCommand(s0, 35, 0, 1);
         } else {
-            FUN_0016a220(s0, 4, 0, 1);
+            pad_feedSlotCommand(s0, 4, 0, 1);
         }
         break;
     }
 
     q = (char *)g_sides[g_9e9748].memberPtr[g_sides[g_9e9748].b03][4];
     if (g_practice.o1 == 0 && *(short *)(q + 0x4fe) != 0) {
-        FUN_0016a220(s0, 4, 0, 1);
+        pad_feedSlotCommand(s0, 4, 0, 1);
     }
     if (g_practice.oA == 0 && g_practice.o1 == 0 && FUN_001a3420(g_9e9748, 1, 1)) {
-        FUN_0016a220(s0, 4, 0, 1);
+        pad_feedSlotCommand(s0, 4, 0, 1);
     }
 
     if (g_practice.o4 == 4) {
@@ -124,7 +124,7 @@ void practice_applyDummyAction(char *o)
                                 if (!(f & 1)) {
                                     if (t < 0) {
                                         OU(0x23c) = f | 1;
-                                        FUN_0016a220(s0, 0, 0x300, 1);
+                                        pad_feedSlotCommand(s0, 0, 0x300, 1);
                                     }
                                 }
                                 OI(0x208) = 0;
@@ -165,15 +165,15 @@ void practice_applyDummyAction(char *o)
     case 2: case 3: case 4: case 6:                                        \
         if (OI(0x490) & 0x2000) {                                          \
             if (OI(0x1c) < 0 && *(short *)(o + 2) >= (THR))                \
-                FUN_0016a220(s0, 0, ARG2, 1);                              \
+                pad_feedSlotCommand(s0, 0, ARG2, 1);                              \
         }                                                                  \
         break;                                                             \
     case 5:                                                                \
         if ((OI(0x490) & 0x2000) && OI(0x214) == 1)                        \
-            FUN_0016a220(s0, 0, ARG2, 1);                                  \
+            pad_feedSlotCommand(s0, 0, ARG2, 1);                                  \
         break;                                                             \
     default:                                                               \
-        FUN_0016a220(s0, 0, ARG2, 1);                                      \
+        pad_feedSlotCommand(s0, 0, ARG2, 1);                                      \
         break;                                                             \
     }
 
@@ -195,16 +195,16 @@ void practice_applyDummyAction(char *o)
         *(short *)(o + 0x24c) = 0;
         *(short *)(o + 0x228) = 0;
         if ((unsigned)(2.0 * FUN_00128ef8() / 2147483648.0)) {
-            FUN_0016a220(s0, 4, 1024, 1);
+            pad_feedSlotCommand(s0, 4, 1024, 1);
         } else {
-            FUN_0016a220(s0, 4, 2048, 1);
+            pad_feedSlotCommand(s0, 4, 2048, 1);
         }
         break;
     case 6:
         if ((unsigned)(2.0 * FUN_00128ef8() / 2147483648.0)) {
-            FUN_0016a220(s0, 0, 2560, 1);
+            pad_feedSlotCommand(s0, 0, 2560, 1);
         } else {
-            FUN_0016a220(s0, 0, 1280, 1);
+            pad_feedSlotCommand(s0, 0, 1280, 1);
         }
         break;
     case 7:

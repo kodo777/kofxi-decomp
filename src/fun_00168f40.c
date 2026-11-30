@@ -8,8 +8,10 @@ extern int g_362d90[][3];
 
 #pragma push
 #pragma opt_rebuildconditionals off
-/* FUN_00168f40 0x168F40, 352 bytes */
-int FUN_00168f40(Actor *a)
+/* actor_checkCommandsFlag2000 0x168F40, 352 bytes */
+/* desc: When flags490 bit 0x2000 is set, checks the command list chosen by jump-type state bits and direction, reloading jump
+ * velocity on a match. */
+int actor_checkCommandsFlag2000(Actor *a)
 {
     unsigned char s2 = 0;
     int s1;

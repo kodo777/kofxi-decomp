@@ -878,7 +878,7 @@ extern unsigned char g_9b9e58; /* 0x9B9E58 */
 extern short g_9bda80;     /* 0x9BDA80 */
 extern short g_9bda82;     /* 0x9BDA82 */
 extern short stage_getParallaxScroll(int, int);
-extern void FUN_0016a750(float *, float *, int *, float *);
+extern void math_rotatePointAroundPivot(float *, float *, int *, float *);
 extern char g_1d31f80[], g_1d31fc0[];
 extern float g_3c06d0[], g_3c0700[];
 extern float g_3c06e0, g_3c06f0, g_3c06f4;

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 typedef struct Obj140580 {
     char  pad000[0x20c];
@@ -34,15 +34,15 @@ void com_inputAttackButton(int n, Obj140580 *o)
         switch (q) {
         case 0:
         case 1:
-            FUN_0016a220(s1, 0, 0, 1);
-            FUN_0016a220(s1, s0, 0, 1);
+            pad_feedSlotCommand(s1, 0, 0, 1);
+            pad_feedSlotCommand(s1, s0, 0, 1);
             o->i238 = 0;
             break;
         case 2:
         case 3:
-            FUN_0016a220(s1, 0, 0, 1);
-            FUN_0016a220(s1, 0x30, 0, 1);
-            FUN_0016a220(s1, s0, 0, 1);
+            pad_feedSlotCommand(s1, 0, 0, 1);
+            pad_feedSlotCommand(s1, 0x30, 0, 1);
+            pad_feedSlotCommand(s1, s0, 0, 1);
             break;
         }
         o->s20c = v;
@@ -53,7 +53,7 @@ void com_inputAttackButton(int n, Obj140580 *o)
         return;
     }
     if (q == 0 || q == 3) {
-        FUN_0016a220(s1, 0, 0, 1);
-        FUN_0016a220(s1, s0, 0, 1);
+        pad_feedSlotCommand(s1, 0, 0, 1);
+        pad_feedSlotCommand(s1, s0, 0, 1);
     }
 }

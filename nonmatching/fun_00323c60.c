@@ -74,7 +74,7 @@ void FUN_00323c60(float *out, float z, short x, short y, short w, short h,
             rot[0] = 0;
             rot[1] = 0;
             rot[2] = angle / 100.0f;
-            FUN_0016a750(ctr, pt, rot, res);
+            math_rotatePointAroundPivot(ctr, pt, rot, res);
             out[0] = res[0];
             out[1] = res[1];
             out[2] = z;

@@ -3,14 +3,15 @@
 #include "challenge.h"
 
 extern int FUN_001684e0(Actor *a, char *s, int n, int z);
-extern void FUN_001699a0(Actor *a);
+extern void actor_clearGuardCancelRequests(Actor *a);
 extern void actor_setColorEffect(Actor *a, int b, int c);
 extern char s_362a30[];
 extern char s_362970[];
 extern char s_3628c0[];
 
-/* FUN_001699c0 0x1699C0, 784 bytes */
-unsigned short FUN_001699c0(Actor *a)
+/* actor_tryGuardCancelCommands 0x1699C0, 784 bytes */
+/* desc: Checks the guard cancel command lists and pending request bits, returns the chosen move id and applies the color effect. */
+unsigned short actor_tryGuardCancelCommands(Actor *a)
 {
     unsigned short s0 = 0xffff;
 
@@ -28,7 +29,7 @@ unsigned short FUN_001699c0(Actor *a)
                 if (w & 1) {
                     a->s39a = 0;
                     a->s39c = 0;
-                    FUN_001699a0(a);
+                    actor_clearGuardCancelRequests(a);
                     s0 = 0x3d;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 8;
@@ -36,7 +37,7 @@ unsigned short FUN_001699c0(Actor *a)
                 } else if (w & 2) {
                     a->s39a = 0;
                     a->s39c = 0;
-                    FUN_001699a0(a);
+                    actor_clearGuardCancelRequests(a);
                     s0 = 0x3e;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 8;
@@ -44,7 +45,7 @@ unsigned short FUN_001699c0(Actor *a)
                 } else if (w & 4) {
                     a->s39a = 0;
                     a->s39c = 0;
-                    FUN_001699a0(a);
+                    actor_clearGuardCancelRequests(a);
                     s0 = 0xa7;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 4;
@@ -53,7 +54,7 @@ unsigned short FUN_001699c0(Actor *a)
                     a->s39a = 0;
                     a->s39c = 0;
                     a->b507 = FUN_0018a630((a->id & 0xc) >> 2, 0);
-                    FUN_001699a0(a);
+                    actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 2;
@@ -62,7 +63,7 @@ unsigned short FUN_001699c0(Actor *a)
                     a->s39a = 0;
                     a->s39c = 0;
                     a->b507 = FUN_0018a630((a->id & 0xc) >> 2, 1);
-                    FUN_001699a0(a);
+                    actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 2;

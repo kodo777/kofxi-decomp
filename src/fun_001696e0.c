@@ -7,8 +7,10 @@ extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_001696e0 0x1696E0, 368 bytes */
-unsigned short FUN_001696e0(char *o)
+/* actor_checkCommandsState380000 0x1696E0, 368 bytes */
+/* desc: Command check for state bits 0x380000, skipped on bit 0x80000, which needs input bits 1 and 8 together for the directional
+ * list. */
+unsigned short actor_checkCommandsState380000(char *o)
 {
     unsigned char idx;
     unsigned short s0;

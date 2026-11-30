@@ -3,7 +3,7 @@
 
 extern char *side_getPointActor(int);
 extern int actor_getPadSlot(int);
-extern int FUN_0016a220(int a, int b, int c, int d);
+extern int pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* FUN_0016a6b0 0x16A6B0, 160 bytes */
 #pragma push
@@ -22,7 +22,7 @@ int FUN_0016a6b0(char *obj)
     ec = *(unsigned short *)(s0 + 0xec);
     for (i = 0, p = s0; i < 2; i++, p += 0x1c) {
         if (*(unsigned short *)(p + 0x3ba) == ec) {
-            r = FUN_0016a220(r, 4, *(unsigned short *)(i * 0x1c + s0 + 0x3c6), 1);
+            r = pad_feedSlotCommand(r, 4, *(unsigned short *)(i * 0x1c + s0 + 0x3c6), 1);
             break;
         }
     }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0016a310 0x16A310, 192 bytes */
-int FUN_0016a310(int a0, int idx, unsigned short flags, int x)
+/* pad_feedSlotStep 0x16A310, 192 bytes */
+/* desc: Converts a direction index to direction bits, merges the buttons and writes that input to the pad slot. */
+int pad_feedSlotStep(int a0, int idx, unsigned short flags, int x)
 {
     short t[32];
     short *src = (short *)&g_tbl_3630a0;

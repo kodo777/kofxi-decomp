@@ -8,8 +8,9 @@ extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_00169850 0x169850, 336 bytes */
-unsigned short FUN_00169850(char *a)
+/* actor_checkCommandsDefault 0x169850, 336 bytes */
+/* desc: Command check used when none of the special state bits is set. */
+unsigned short actor_checkCommandsDefault(char *a)
 {
     unsigned int f;
     unsigned int g;

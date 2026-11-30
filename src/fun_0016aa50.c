@@ -4,8 +4,9 @@ extern unsigned char g_9b4820;
 typedef struct { int x, y, p, q; volatile int w, h, id; int d; } Box;
 typedef struct { float x, y, a; int b; } V;
 
-/* FUN_0016aa50 0x16AA50, 400 bytes */
-void FUN_0016aa50(int *arg)
+/* gfx_slideBoxTask 0x16AA50, 400 bytes */
+/* desc: Task that draws a quad easing toward its target position and flags arrival, created by gfx_createSlideBoxTask. */
+void gfx_slideBoxTask(int *arg)
 {
     volatile V v[4];
     volatile V *p;

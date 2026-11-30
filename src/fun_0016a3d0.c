@@ -11,8 +11,9 @@ typedef struct RbBuf {
 
 extern char s_362dd0[];
 
-/* FUN_0016a3d0 0x16A3D0, 640 bytes */
-int FUN_0016a3d0(RbBuf *p, unsigned short *q, int flag)
+/* pad_appendInputScript 0x16A3D0, 640 bytes */
+/* desc: Appends the entries of an input script to a slot's two input ring buffers, recursing once for a marked entry. */
+int pad_appendInputScript(RbBuf *p, unsigned short *q, int flag)
 {
     int n = *q++;
     unsigned short s0 = p->w1 + n;
@@ -48,7 +49,7 @@ int FUN_0016a3d0(RbBuf *p, unsigned short *q, int flag)
                 p->w2 = (p->w2 + 1) % 64;
             } else {
                 if (flag) return 0;
-                FUN_0016a3d0(p, (unsigned short *)s_362dd0, 1);
+                pad_appendInputScript(p, (unsigned short *)s_362dd0, 1);
             }
             i++;
         } while (i < n);

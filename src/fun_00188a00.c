@@ -14,7 +14,7 @@ typedef struct HitObj {
 extern short D_00363EC0[], D_00363EC8[], D_00363ED0[], D_00363ED8[];
 extern unsigned short pad_getSlotInput(int a, int b);
 extern int actor_isAirJumpBlocked(void *p);
-extern void FUN_0016a000(void *p);
+extern void actor_checkHyperJumpInput(void *p);
 
 /* actor_checkAirJump 0x188a00, 736 bytes */
 /* desc: State check that starts an extra jump when up is pressed again in the air and the jump count allows it. */
@@ -86,7 +86,7 @@ short actor_checkAirJump(HitObj *o)
     }
     o->cnt++;
     o->f49c |= 0x40000;
-    FUN_0016a000(o);
+    actor_checkHyperJumpInput(o);
     f = o->f48c;
     if (f & 0x80)
     {

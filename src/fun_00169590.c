@@ -7,8 +7,9 @@ extern int g_362d34[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_00169590 0x169590, 336 bytes */
-unsigned short FUN_00169590(char *o)
+/* actor_checkCommandsState4 0x169590, 336 bytes */
+/* desc: Command check for state bit 4, using its own directional command list tables. */
+unsigned short actor_checkCommandsState4(char *o)
 {
     unsigned char idx;
     unsigned short s0;

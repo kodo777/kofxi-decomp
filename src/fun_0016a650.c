@@ -3,7 +3,8 @@
 extern void actor_loadCharCmdEntry(int a, int b, unsigned short *out);
 
 /* fun_0016a650 0x16A650, 96 bytes */
-unsigned short FUN_0016a650(int unused, int a, int b, int mode)
+/* desc: Loads a character command record and returns the field selected by mode. */
+unsigned short com_getCharCmdInputField(int unused, int a, int b, int mode)
 {
     unsigned short buf[24];
 

@@ -5,7 +5,7 @@ extern int FUN_00143620(void *o, int a);
 #include "challenge.h"
 
 extern unsigned short g_3d9910[], g_3d9912[], g_3d9930[], g_3d9932[], g_3d9950[], g_3d9952[];
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 extern void com_forceGuard(void *o);
 extern void practice_updateDummyJump(int a, void *o);
 extern void com_startComboOp(int a, void *o);
@@ -53,7 +53,7 @@ int challenge_updateDummy(Obj *o)
         if (!(o->f23c & 1)) {
             if (o->i1c < 0) {
                 o->f23c |= 1;
-                FUN_0016a220(s0, 0, 0x300, 1);
+                pad_feedSlotCommand(s0, 0, 0x300, 1);
             }
         }
         o->i208 = 0;
@@ -68,12 +68,12 @@ int challenge_updateDummy(Obj *o)
                     o->f23c |= 0x20000;
                     o->s24c = 0;
                     o->s228 = 0;
-                    FUN_0016a220(s0, 0, 0, 1);
+                    pad_feedSlotCommand(s0, 0, 0, 1);
                     r = 2.0 * FUN_00128ef8() / 2147483648.0;
                     if (r) {
-                        FUN_0016a220(s0, 4, 1024, 1);
+                        pad_feedSlotCommand(s0, 4, 1024, 1);
                     } else {
-                        FUN_0016a220(s0, 4, 2048, 1);
+                        pad_feedSlotCommand(s0, 4, 2048, 1);
                     }
                 }
             }
@@ -82,22 +82,22 @@ int challenge_updateDummy(Obj *o)
     case 4:
         if (g_9bda70 & 0x1f) {
             if (FUN_00128ef8() % 16 == 0) {
-                FUN_0016a220(s0, 0, 256, 1);
+                pad_feedSlotCommand(s0, 0, 256, 1);
                 o->i214 = 1;
                 practice_updateDummyJump(10, o);
                 r = 4.0 * FUN_00128ef8() / 2147483648.0;
                 switch (r) {
                 case 0:
-                    FUN_0016a220(s0, 0, 256, 1);
+                    pad_feedSlotCommand(s0, 0, 256, 1);
                     break;
                 case 1:
-                    FUN_0016a220(s0, 0, 1024, 1);
+                    pad_feedSlotCommand(s0, 0, 1024, 1);
                     break;
                 case 2:
-                    FUN_0016a220(s0, 0, 512, 1);
+                    pad_feedSlotCommand(s0, 0, 512, 1);
                     break;
                 case 3:
-                    FUN_0016a220(s0, 0, 2048, 1);
+                    pad_feedSlotCommand(s0, 0, 2048, 1);
                     break;
                 }
                 return 0;
@@ -122,14 +122,14 @@ int challenge_updateDummy(Obj *o)
         return 0;
     case 8:
         if (g_9bda70 & 0x1f) {
-            FUN_0016a220(s0, 8, 0, 1);
+            pad_feedSlotCommand(s0, 8, 0, 1);
             return 0;
         }
         i = g_9e9720 ^ 1;
         if (*(int *)((char *)&g_sides[0].w100[0] + i * 0x248) == 0) {
             if (*(int *)((char *)&g_sides[0].w100[1] + i * 0x248) == 0) {
                 r = 6.0 * FUN_00128ef8() / 2147483648.0;
-                FUN_0016a220(s0, g_3d9910[r * 2], g_3d9912[r * 2], 1);
+                pad_feedSlotCommand(s0, g_3d9910[r * 2], g_3d9912[r * 2], 1);
             }
         }
         return 0;
@@ -138,13 +138,13 @@ int challenge_updateDummy(Obj *o)
             i = g_9e9720 ^ 1;
             if (*(int *)((char *)&g_sides[0].w100[0] + i * 0x248) == 0 &&
                 *(int *)((char *)&g_sides[0].w100[1] + i * 0x248) == 0 && g_9bda60 > 1) {
-                FUN_0016a220(s0, 54, 4096, 1);
+                pad_feedSlotCommand(s0, 54, 4096, 1);
             }
         }
         return 0;
     case 13:
         if (g_9bda70 & 0x7f) {
-            FUN_0016a220(s0, 38, 4096, 1);
+            pad_feedSlotCommand(s0, 38, 4096, 1);
         }
         return 0;
     case 11:
@@ -156,10 +156,10 @@ int challenge_updateDummy(Obj *o)
         r = 2.0 * FUN_00128ef8() / 2147483648.0;
         if (r) {
             r = 8.0 * FUN_00128ef8() / 2147483648.0;
-            FUN_0016a220(s0, g_3d9930[r * 2], g_3d9932[r * 2], 1);
+            pad_feedSlotCommand(s0, g_3d9930[r * 2], g_3d9932[r * 2], 1);
         } else {
             r = 2.0 * FUN_00128ef8() / 2147483648.0;
-            FUN_0016a220(s0, g_3d9950[r * 2], g_3d9952[r * 2], 1);
+            pad_feedSlotCommand(s0, g_3d9950[r * 2], g_3d9952[r * 2], 1);
         }
         return 0;
     case 7:
@@ -185,7 +185,7 @@ int challenge_updateDummy(Obj *o)
         return 0;
     case 10:
         if ((*(int *)&g_challenge.w24) > 0) {
-            FUN_0016a220(s0, 8, 0, 1);
+            pad_feedSlotCommand(s0, 8, 0, 1);
             (*(int *)&g_challenge.w24) = (*(int *)&g_challenge.w24) - 1;
             return 0;
         }

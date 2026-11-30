@@ -1,28 +1,29 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_00168e60 0x168E60, 224 bytes */
-void FUN_00168e60(char *a)
+/* actor_dispatchStateCommands 0x168E60, 224 bytes */
+/* desc: Picks the command check routine matching the actor's flags490 and state bits and runs it. */
+void actor_dispatchStateCommands(char *a)
 {
     int f;
     if (((Actor *)a)->flags490 & 0x2000) {
-        FUN_00168f40((Actor *)(a));
+        actor_checkCommandsFlag2000((Actor *)(a));
     } else {
         f = ((Actor *)a)->state;
         if (f & 0x20) {
-            FUN_001690a0(a);
+            actor_checkCommandsState20(a);
         } else if (f & 0x1000) {
-            FUN_00169210(a);
+            actor_checkCommandsState1000(a);
         } else if (f & 0x10) {
-            FUN_001692f0(a);
+            actor_checkCommandsState10(a);
         } else if (f & 8) {
-            FUN_00169440(a);
+            actor_checkCommandsState8(a);
         } else if (f & 4) {
-            FUN_00169590(a);
+            actor_checkCommandsState4(a);
         } else if (f & 0x380000) {
-            FUN_001696e0(a);
+            actor_checkCommandsState380000(a);
         } else {
-            FUN_00169850(a);
+            actor_checkCommandsDefault(a);
         }
     }
 }

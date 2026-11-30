@@ -7,8 +7,9 @@ extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_00169210 0x169210, 224 bytes */
-unsigned short FUN_00169210(char *a)
+/* actor_checkCommandsState1000 0x169210, 224 bytes */
+/* desc: Command check for state bit 0x1000 that picks the command list from the held input and direction. */
+unsigned short actor_checkCommandsState1000(char *a)
 {
     unsigned int f;
     unsigned int g;

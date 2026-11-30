@@ -7,8 +7,9 @@ extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_00169440 0x169440, 336 bytes */
-unsigned short FUN_00169440(char *o)
+/* actor_checkCommandsState8 0x169440, 336 bytes */
+/* desc: Command check for state bit 8 that picks the list from held input, with the challenge-mode input overrides. */
+unsigned short actor_checkCommandsState8(char *o)
 {
     unsigned char idx;
     unsigned short s0 = pad_getSlotButtonsAndDir(actor_getPadSlot(*(int *)(o + 0xdc)));

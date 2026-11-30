@@ -16,10 +16,12 @@ typedef struct T16a050 {
 
 
 extern void actor_loadCharCmdEntry(int a, int b, T16a050 *c);
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
-/* FUN_0016a050 0x16A050, 464 bytes */
-void FUN_0016a050(int a0, int a1, int a2)
+/* com_inputCharCommand 0x16A050, 464 bytes */
+/* desc: Feeds the pad input for one character command record, either mashing its button or picking one of its allowed buttons at
+ * random. */
+void com_inputCharCommand(int a0, int a1, int a2)
 {
     T16a050 t;
     unsigned short list[6];
@@ -31,15 +33,15 @@ void FUN_0016a050(int a0, int a1, int a2)
     int c;
     actor_loadCharCmdEntry(a1, a2, &t);
     if (t.b24 != 0) {
-        FUN_0016a310(a0, t.h04, t.h08, 1);
-        FUN_0016a310(a0, t.h04, 0, 1);
-        FUN_0016a310(a0, t.h04, t.h08, 1);
-        FUN_0016a310(a0, t.h04, 0, 1);
-        FUN_0016a310(a0, t.h04, t.h08, 1);
-        FUN_0016a310(a0, t.h04, 0, 1);
-        FUN_0016a310(a0, t.h04, t.h08, 1);
-        FUN_0016a310(a0, t.h04, 0, 1);
-        FUN_0016a310(a0, t.h04, t.h08, 1);
+        pad_feedSlotStep(a0, t.h04, t.h08, 1);
+        pad_feedSlotStep(a0, t.h04, 0, 1);
+        pad_feedSlotStep(a0, t.h04, t.h08, 1);
+        pad_feedSlotStep(a0, t.h04, 0, 1);
+        pad_feedSlotStep(a0, t.h04, t.h08, 1);
+        pad_feedSlotStep(a0, t.h04, 0, 1);
+        pad_feedSlotStep(a0, t.h04, t.h08, 1);
+        pad_feedSlotStep(a0, t.h04, 0, 1);
+        pad_feedSlotStep(a0, t.h04, t.h08, 1);
     } else {
         if (t.h0e & 2) {
             c = t.h08;
@@ -55,6 +57,6 @@ void FUN_0016a050(int a0, int a1, int a2)
             }
             c = list[(int)(n * rand_unitFloat())];
         }
-        FUN_0016a220(a0, t.h04, c, (unsigned short)(t.h12 + 1));
+        pad_feedSlotCommand(a0, t.h04, c, (unsigned short)(t.h12 + 1));
     }
 }

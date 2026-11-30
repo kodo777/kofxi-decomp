@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int com_getCharRangeList(int a, int b, int c, int d);
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* com_startCommandOp 0x140C00, 464 bytes */
 /* desc: Script op setup and update that feeds the command input of the character move selected from the character's list by the
@@ -27,10 +27,10 @@ void com_startCommandOp(char *a, char *b)
             return;
         }
         s3 = *(unsigned char *)((char *)r + (int)a) & 0x7f;
-        FUN_0016a220(s0, 0, 0, 0x10);
+        pad_feedSlotCommand(s0, 0, 0, 0x10);
         s3 = s3 & 0xff;
-        FUN_0016a050(s0, *(unsigned short *)(b + 0xea), s3);
-        *(short *)(b + 0x24c) = FUN_0016a650(s0, *(unsigned short *)(b + 0xea), s3, 2);
+        com_inputCharCommand(s0, *(unsigned short *)(b + 0xea), s3);
+        *(short *)(b + 0x24c) = com_getCharCmdInputField(s0, *(unsigned short *)(b + 0xea), s3, 2);
         *(int *)(b + 0x23c) = *(int *)(b + 0x23c) | 0x20000;
         *(int *)(b + 0x214) = 0;
         *(int *)(b + 0x238) = 0;
@@ -52,8 +52,8 @@ void com_startCommandOp(char *a, char *b)
                 if ((*(int *)(b + 0x238) & 0x4000) != 0) {
                     *(int *)(b + 0x238) = *(int *)(b + 0x238) | 0x2000;
                     s3 = s3 & 0xff;
-                    *(short *)(b + 0x248) = FUN_0016a650(s0, *(unsigned short *)(b + 0xea), s3, 0);
-                    *(short *)(b + 0x24a) = FUN_0016a650(s0, *(unsigned short *)(b + 0xea), s3, 1);
+                    *(short *)(b + 0x248) = com_getCharCmdInputField(s0, *(unsigned short *)(b + 0xea), s3, 0);
+                    *(short *)(b + 0x24a) = com_getCharCmdInputField(s0, *(unsigned short *)(b + 0xea), s3, 1);
                 }
             }
         }

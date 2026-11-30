@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 extern char *side_getPointActor(int id);
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 extern int FUN_00183570(char *a, int side);
 extern int FUN_00183600(char *a, int side);
 extern int FUN_00183690(char *a, int side);
@@ -35,7 +35,7 @@ void com_applyGuardInput(int mode, char *a)
     }
     side = (*(unsigned int *)(o + 0xdc) & 0xc) >> 2;
     if (mode == 1) {
-        FUN_0016a220(r, 6, 0, 1);
+        pad_feedSlotCommand(r, 6, 0, 1);
     }
     if (g_gameMode == 8) {
         m = *(signed char *)((char *)&g_sides[0].b03 + g_9e9748 * 0x248);
@@ -168,11 +168,11 @@ void com_applyGuardInput(int mode, char *a)
         switch (mode) {
         case 0:
             *(unsigned int *)(a + 0x23c) &= ~0x80;
-            FUN_0016a220(r, 8, 0, 1);
+            pad_feedSlotCommand(r, 8, 0, 1);
             break;
         case 1:
             *(unsigned int *)(a + 0x23c) &= ~0x80;
-            FUN_0016a220(r, 7, 0, 1);
+            pad_feedSlotCommand(r, 7, 0, 1);
             break;
         case 2:
             *(unsigned int *)(a + 0x23c) |= 0x80;

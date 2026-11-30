@@ -1,13 +1,15 @@
 #include "symbols.h"
-extern int FUN_0016a000(char *a);
+extern int actor_checkHyperJumpInput(char *a);
 extern int FUN_001684e0(char *a, int b, int c, int d);
 extern void actor_loadJumpVelocity(int, unsigned char, unsigned short, void *);
 
 extern int g_362d50[][3];
 extern int g_362d90[][3];
 
-/* FUN_001690a0 0x1690A0, 368 bytes */
-unsigned short FUN_001690a0(char *p)
+/* actor_checkCommandsState20 0x1690A0, 368 bytes */
+/* desc: Command check for state bit 0x20 (apparently jump startup) that, on a match, loads the jump velocity and starts the jump
+ * afterimage. */
+unsigned short actor_checkCommandsState20(char *p)
 {
     unsigned short r;
     unsigned short f;
@@ -18,7 +20,7 @@ unsigned short FUN_001690a0(char *p)
     }
     f = pad_getSlotButtonsAndDir(actor_getPadSlot(*(int *)(p + 0xdc)));
     idx = actor_getHorizontalMoveIndex(p);
-    FUN_0016a000(p);
+    actor_checkHyperJumpInput(p);
     if (*(unsigned int *)(p + 0x48c) & 0x380000) {
         *(unsigned int *)(p + 0x498) |= 2;
     }

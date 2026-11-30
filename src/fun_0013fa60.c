@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* com_startStanceOp 0x13FA60, 144 bytes */
 /* desc: Script op setup that resets the op timers and, for higher operands, holds input 6. */
@@ -16,6 +16,6 @@ void com_startStanceOp(int n, char *o)
     }
     r = actor_getPadSlot(*(int *)(o + 0xdc));
     if (n / 5 != 0) {
-        FUN_0016a220(r, 6, 0, 1);
+        pad_feedSlotCommand(r, 6, 0, 1);
     }
 }

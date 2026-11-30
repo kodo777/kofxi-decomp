@@ -10,7 +10,7 @@ void gfx_createSlideBoxTask(short a, short b, short c, short d, int e, int f, in
 {
     int *p;
     g_9b4820 = 0;
-    p = task_create(FUN_0016aa50, s_3dd458, 10, 32, i)->work;
+    p = task_create(gfx_slideBoxTask, s_3dd458, 10, 32, i)->work;
     p[0] = a << 16;
     p[1] = b << 16;
     p[2] = c << 16;

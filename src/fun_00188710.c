@@ -5,7 +5,7 @@ extern short D_00363EC8[];
 extern short D_00363ED0[];
 extern short D_00363ED8[];
 extern unsigned short pad_getSlotInput(int a, int b);
-extern int FUN_0016a000(void *p);
+extern int actor_checkHyperJumpInput(void *p);
 extern int FUN_001601a0(void *p);
 
 /* actor_checkJumpStart 0x188710, 544 bytes */
@@ -36,7 +36,7 @@ int actor_checkJumpStart(char *p)
     }
     *(unsigned char *)(p + 0x264) += 1;
     *(unsigned int *)(p + 0x49c) |= 0x40000;
-    FUN_0016a000(p);
+    actor_checkHyperJumpInput(p);
     if (*(unsigned int *)(p + 0x48c) & 0x380000) {
         unsigned short f = r;
         r = D_00363ED0[s1];

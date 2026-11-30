@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* practice_updateDummyJump 0x337CB0, 448 bytes */
 /* desc: Drives the practice dummy's repeated jump inputs for the chosen jump type. */
@@ -18,23 +18,23 @@ void practice_updateDummyJump(int x, char *p)
       case 0:
 
       case 1:
-        FUN_0016a220(s0, 0, 0, 1);
-        FUN_0016a220(s0, 3, 0, 1);
+        pad_feedSlotCommand(s0, 0, 0, 1);
+        pad_feedSlotCommand(s0, 3, 0, 1);
         *((int *) (p + 0x238)) = 0;
         *((int *) (p + 0x214)) = 0;
         break;
 
       case 2:
-        FUN_0016a220(s0, 0, 0, 1);
-        FUN_0016a220(s0, 0x30, 0, 1);
-        FUN_0016a220(s0, 3, 0, 1);
+        pad_feedSlotCommand(s0, 0, 0, 1);
+        pad_feedSlotCommand(s0, 0x30, 0, 1);
+        pad_feedSlotCommand(s0, 3, 0, 1);
         *((int *) (p + 0x214)) = 0;
         break;
 
       case 3:
-        FUN_0016a220(s0, 0, 0, 1);
-        FUN_0016a220(s0, 0x30, 0, 1);
-        FUN_0016a220(s0, 3, 0, 1);
+        pad_feedSlotCommand(s0, 0, 0, 1);
+        pad_feedSlotCommand(s0, 0x30, 0, 1);
+        pad_feedSlotCommand(s0, 3, 0, 1);
         *((int *) (p + 0x214)) = 20;
         break;
 
@@ -55,6 +55,6 @@ void practice_updateDummyJump(int x, char *p)
     {
       *((int *) ((new_var = p) + 0x214)) -= 1;
     }
-    FUN_0016a220(s0, 3, 0, 1);
+    pad_feedSlotCommand(s0, 3, 0, 1);
   }
 }

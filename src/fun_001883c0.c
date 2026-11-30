@@ -1,9 +1,9 @@
 #include "symbols.h"
 
-extern int FUN_00168e60(void);
+extern int actor_dispatchStateCommands(void);
 
 /* fun_001883c0 0x1883C0, 112 bytes */
-/* desc: State check that runs the command handler chosen by the actor's current state bits through FUN_00168e60. */
+/* desc: State check that runs the command handler chosen by the actor's current state bits through actor_dispatchStateCommands. */
 short actor_checkStateCommands(char *a)
 {
     unsigned short r;
@@ -13,7 +13,7 @@ short actor_checkStateCommands(char *a)
     if (*(int *)(a + 1172) & 1) {
         return -1;
     }
-    r = FUN_00168e60();
+    r = actor_dispatchStateCommands();
     if (r == 0xffff) {
         return -1;
     }

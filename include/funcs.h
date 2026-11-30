@@ -440,23 +440,23 @@ unsigned short pad_toDirBitInput(unsigned short);                               
 int pad_checkSlotMash(int, unsigned short, int, int);                                           /* 0x1682E0 */
 unsigned short pad_getSlotButtonsAndDir(int);                                                          /* 0x168420 */
 int actor_getHorizontalMoveIndex(char *);                                                                  /* 0x168CE0 */
-int FUN_00168d60(Actor *, unsigned short);                                                  /* 0x168D60 */
-int FUN_00168f40(Actor *);                                                                  /* 0x168F40 */
-unsigned short FUN_001690a0(char *);                                                       /* 0x1690A0 */
-unsigned short FUN_00169210(char *);                                                       /* 0x169210 */
-unsigned short FUN_001692f0(char *);                                                       /* 0x1692F0 */
-unsigned short FUN_00169440(char *);                                                       /* 0x169440 */
-unsigned short FUN_00169590(char *);                                                       /* 0x169590 */
-unsigned short FUN_001696e0(char *);                                                       /* 0x1696E0 */
-unsigned short FUN_00169850(char *);                                                       /* 0x169850 */
+int actor_isOpponentBeyondButtonRange(Actor *, unsigned short);                                                  /* 0x168D60 */
+int actor_checkCommandsFlag2000(Actor *);                                                                  /* 0x168F40 */
+unsigned short actor_checkCommandsState20(char *);                                                       /* 0x1690A0 */
+unsigned short actor_checkCommandsState1000(char *);                                                       /* 0x169210 */
+unsigned short actor_checkCommandsState10(char *);                                                       /* 0x1692F0 */
+unsigned short actor_checkCommandsState8(char *);                                                       /* 0x169440 */
+unsigned short actor_checkCommandsState4(char *);                                                       /* 0x169590 */
+unsigned short actor_checkCommandsState380000(char *);                                                       /* 0x1696E0 */
+unsigned short actor_checkCommandsDefault(char *);                                                       /* 0x169850 */
 unsigned short FUN_00169fa0(int);                                                          /* 0x169FA0 */
-void FUN_0016a050(int, int, int);                                                          /* 0x16A050 */
-int FUN_0016a310(int, int, unsigned short, int);                                           /* 0x16A310 */
-unsigned short FUN_0016a650(int, int, int, int);                                           /* 0x16A650 */
+void com_inputCharCommand(int, int, int);                                                          /* 0x16A050 */
+int pad_feedSlotStep(int, int, unsigned short, int);                                           /* 0x16A310 */
+unsigned short com_getCharCmdInputField(int, int, int, int);                                           /* 0x16A650 */
 void gfx_createSlideBoxPair(unsigned char, int);                                                     /* 0x16A8B0 */
 void gfx_createSlideBoxTask(short, short, short, short, int, int, int, short, int);                  /* 0x16A950 */
-void FUN_0016aa50(int *);                                                                  /* 0x16AA50 */
-void FUN_0016abe0(char *);                                                                 /* 0x16ABE0 */
+void gfx_slideBoxTask(int *);                                                                  /* 0x16AA50 */
+void actor_postUpdateTask(char *);                                                                 /* 0x16ABE0 */
 void actor_startExtraAnim(Actor *);                                                                 /* 0x16AF30 */
 void actor_clearStateEntryFlags(Actor *);                                                                /* 0x16B700 */
 void actor_enterStateNeutral(int *);                                                                  /* 0x16B760 */

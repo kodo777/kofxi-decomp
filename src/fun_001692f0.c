@@ -8,8 +8,9 @@ extern int g_362d10[];
 extern char s_362040[];
 extern char s_361f50[];
 
-/* FUN_001692f0 0x1692F0, 336 bytes */
-unsigned short FUN_001692f0(char *a)
+/* actor_checkCommandsState10 0x1692F0, 336 bytes */
+/* desc: Command check for state bit 0x10 that picks the list from held input, with the challenge-mode input overrides. */
+unsigned short actor_checkCommandsState10(char *a)
 {
     unsigned int f;
     unsigned int g;

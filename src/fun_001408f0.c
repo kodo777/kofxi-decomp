@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0016a220(int a, int b, int c, int d);
+extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* com_startButtonOp 0x1408F0, 448 bytes */
 /* desc: Script op setup that clears the input for operand 0, or else inputs one of five buttons, with or without direction code 6. */
@@ -26,22 +26,22 @@ void com_startButtonOp(int a, char *b)
             *(short *)(b + 0x24c) = 0;
             *(short *)(b + 0x22a) = *(short *)(b + 0x228);
             *(short *)(b + 0x228) = 0;
-            FUN_0016a220(s2, s0, 0, 1);
+            pad_feedSlotCommand(s2, s0, 0, 1);
             switch (r) {
             case 0:
-                FUN_0016a220(s2, s0, 0x100, 1);
+                pad_feedSlotCommand(s2, s0, 0x100, 1);
                 break;
             case 1:
-                FUN_0016a220(s2, s0, 0x200, 1);
+                pad_feedSlotCommand(s2, s0, 0x200, 1);
                 break;
             case 2:
-                FUN_0016a220(s2, s0, 0x400, 1);
+                pad_feedSlotCommand(s2, s0, 0x400, 1);
                 break;
             case 3:
-                FUN_0016a220(s2, s0, 0x800, 1);
+                pad_feedSlotCommand(s2, s0, 0x800, 1);
                 break;
             case 4:
-                FUN_0016a220(s2, s0, 0x1000, 1);
+                pad_feedSlotCommand(s2, s0, 0x1000, 1);
                 break;
             }
         }

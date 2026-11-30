@@ -2,8 +2,10 @@
 
 extern unsigned short *actor_getCharBattleTable(int a, int b);
 
-/* FUN_00168d60 0x168D60, 176 bytes */
-int FUN_00168d60(Actor *obj, unsigned short flags)
+/* actor_isOpponentBeyondButtonRange 0x168D60, 176 bytes */
+/* desc: Returns whether the opponent's horizontal distance is at least twice the character's table 5 range for the pressed attack
+ * button. */
+int actor_isOpponentBeyondButtonRange(Actor *obj, unsigned short flags)
 {
     unsigned short *p = actor_getCharBattleTable(obj->hea, 5);
     unsigned char idx;
