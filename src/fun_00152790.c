@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-extern void FUN_00151cb0(void *obj, void *p, unsigned char c, float x, float y, int flag);
+extern void stage_drawPanelQuad(void *obj, void *p, unsigned char c, float x, float y, int flag);
 
-/* FUN_00152790 0x152790, 32 bytes */
-void FUN_00152790(char *obj)
+/* stage_drawObjectPartQuad 0x152790, 32 bytes */
+/* desc: Draws the object's part quad using the object's layer and scale. */
+void stage_drawObjectPartQuad(char *obj)
 {
-    FUN_00151cb0(obj, obj + 0x8c, *(unsigned char *)(obj + 0x79), *(float *)(obj + 0x7c), *(float *)(obj + 0x80), 1);
+    stage_drawPanelQuad(obj, obj + 0x8c, *(unsigned char *)(obj + 0x79), *(float *)(obj + 0x7c), *(float *)(obj + 0x80), 1);
 }

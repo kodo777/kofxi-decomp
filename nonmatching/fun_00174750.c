@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 88.6% (unchanged): parked retry 2026-11-27 tried #pragma opt_propagation off (81.7%, +24 bytes), opt_common_subs off (69.1%, frame 0xa0), hoisting d=g_9b9e10.t and i=8 above the store block with sp (84.9%): all worse. Remaining: flag var s0 vs target s2; copy block scheduling (target loads c[0], c[12] into s4, c[1] first; ours c[1] first). Not yet tried: copies in natural field order, flag as unsigned char, separate per-byte globals instead of S9b9e10 struct */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0014e130 FUN_0014e130_shared_h
-#define FUN_001502a0 FUN_001502a0_shared_h
+#define snd_playSe13eFullVolume FUN_0014e130_shared_h
+#define result_commitRecordStub FUN_001502a0_shared_h
 #define FUN_00174c70 FUN_00174c70_shared_h
 #define FUN_001755e0 FUN_001755e0_shared_h
 #define scene_requestId06 FUN_00175e70_shared_h
@@ -9,8 +9,8 @@
 #define FUN_0019f6c0 FUN_0019f6c0_shared_h
 #define FUN_0019f710 FUN_0019f710_shared_h
 #include "symbols.h"
-#undef FUN_0014e130
-#undef FUN_001502a0
+#undef snd_playSe13eFullVolume
+#undef result_commitRecordStub
 #undef FUN_00174c70
 #undef FUN_001755e0
 #undef scene_requestId06
@@ -33,8 +33,8 @@ extern void FUN_0019f6f0(void *p);
 extern void FUN_0019f700(void *p);
 extern int FUN_0019f710(void);
 extern int FUN_0019f6c0(void);
-extern void FUN_0014e130(void);
-extern void FUN_001502a0(int a);
+extern void snd_playSe13eFullVolume(void);
+extern void result_commitRecordStub(int a);
 extern void scene_NameEntryStepSides(void);
 extern void FUN_00174c70(void *a, void *b);
 extern void FUN_001755e0(void *a, void *b);
@@ -60,9 +60,9 @@ void FUN_00174750(void)
         g_9bdad0 = 0;
         g_9b9e58 = FUN_0019f710();
         if (g_9b9e58 == 1) {
-            FUN_0014e130();
+            snd_playSe13eFullVolume();
         } else if (g_9b9e58 == 2) {
-            FUN_0014e130();
+            snd_playSe13eFullVolume();
         }
         if ((unsigned)(g_9b9e58 - 1) < 2) {
             if (c[1] == 0) {
@@ -139,11 +139,11 @@ void FUN_00174750(void)
             for (n = 0; n < g_9bdaa0; n++) {
                 unsigned char *p = &g_9bda58[n];
                 if (*p & 4) {
-                    FUN_001502a0(3);
+                    result_commitRecordStub(3);
                     *p &= 0xfb;
                 }
                 if (*p & 8) {
-                    FUN_001502a0(4);
+                    result_commitRecordStub(4);
                     *p &= 0xf7;
                 }
             }

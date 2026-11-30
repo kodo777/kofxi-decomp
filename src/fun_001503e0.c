@@ -4,8 +4,9 @@ extern float g_35e4c0[];
 
 #define C(k) { float v = s[k]; a[k] = v; b[k] = v; c[k] = v; }
 
-/* FUN_001503e0 0x1503E0, 400 bytes */
-void FUN_001503e0(void)
+/* result_initScoreRankings 0x1503E0, 400 bytes */
+/* desc: Fills the three score ranking tables from the default data. */
+void result_initScoreRankings(void)
 {
     int i = 0;
     float *s = g_35e4c0;

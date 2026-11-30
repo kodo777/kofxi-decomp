@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00150e70 0x150E70, 112 bytes */
-void FUN_00150e70(float *p, float a, float b, float c, float d, float e, float f)
+/* stage_setQuadUvs 0x150E70, 112 bytes */
+/* desc: Computes texture coordinates from a source rectangle and texture size and writes them to a four-vertex quad. */
+void stage_setQuadUvs(float *p, float a, float b, float c, float d, float e, float f)
 {
     float u0 = a / e;
     float u1 = u0 + c / e;

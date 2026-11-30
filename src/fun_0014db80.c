@@ -1,14 +1,15 @@
 #include "symbols.h"
 
-extern unsigned char FUN_0014d580(short *p);
-extern unsigned char FUN_0014d2a0(unsigned short *p);
+extern unsigned char snd_getStageSurfaceType(short *p);
+extern unsigned char snd_getCharaSeOffset(unsigned short *p);
 
-/* FUN_0014db80 0x14DB80, 208 bytes */
-unsigned int FUN_0014db80(unsigned int a, void **pp)
+/* snd_resolveSurfaceSeByChara 0x14DB80, 208 bytes */
+/* desc: Builds a group 6 sound code from the character's sound offset and the stage surface type. */
+unsigned int snd_resolveSurfaceSeByChara(unsigned int a, void **pp)
 {
-    unsigned int t = FUN_0014d580((short *)*pp);
+    unsigned int t = snd_getStageSurfaceType((short *)*pp);
     unsigned char r = 0;
-    r += FUN_0014d2a0((unsigned short *)*pp);
+    r += snd_getCharaSeOffset((unsigned short *)*pp);
     if (t != 0) {
         t = (unsigned char)(t - 1);
     }

@@ -30,5 +30,5 @@ void FUN_00155780(int side)
     FUN_00155780_body(side);
     scene_setRankingPages(0, 0);
     g_9bd9d8 = 0;
-    FUN_0014e0e0();
+    snd_playJoinSe();
 }

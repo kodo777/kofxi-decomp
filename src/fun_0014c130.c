@@ -10,8 +10,9 @@ extern int g_415d90;
 extern unsigned char g_415d98;
 extern unsigned char g_415d88;
 
-/* FUN_0014c130 0x14C130, 432 bytes */
-void FUN_0014c130(void)
+/* snd_applySoundOptions 0x14C130, 432 bytes */
+/* desc: Applies changes in the sound options (output mode and BGM volume level) to the sound system. */
+void snd_applySoundOptions(void)
 {
     int t;
 

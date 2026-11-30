@@ -70,7 +70,7 @@ void scene_SoundSettings(void)
         case 4:
             g_1dde7f8 = (signed char)FUN_003367c0(*(signed char *)&g_1dde7f8, 0x2f);
             if (menu_isButtonPressed(0x2000, 3)) {
-                FUN_0014caf0(g_1dde7f8);
+                snd_playBgmByListIndex(g_1dde7f8);
             }
             break;
         }

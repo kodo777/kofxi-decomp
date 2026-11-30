@@ -2,8 +2,9 @@
 #include "scene.h"
 extern int snd_pollStageBankStub(int);
 
-/* FUN_0014be50 0x14BE50, 624 bytes */
-int FUN_0014be50(void)
+/* snd_stepMatchBankLoad 0x14BE50, 624 bytes */
+/* desc: Steps a state machine that loads the six team members' sound banks and the stage bank, returning 1 when done. */
+int snd_stepMatchBankLoad(void)
 {
     switch (g_415d28) {
     case 0:

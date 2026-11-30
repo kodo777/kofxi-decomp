@@ -95,7 +95,7 @@ void snd_init(void)
         file_loadAfsSync(3, FUN_00886cc0);
         file_loadAfsSync(7, FUN_0081c2c0);
         g_415d98 = 0xFF;
-        FUN_0014c130();
+        snd_applySoundOptions();
         FUN_00119288(1, 0x8010, 0x980, 0x3FFF);
         FUN_00119288(1, 0x8010, 0xA80, 0x3FFF);
         FUN_00119288(1, 0x8010, 0x981, 0x3FFF);

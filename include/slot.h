@@ -6,9 +6,9 @@
 #define SLOT_H
 
 typedef struct Slot {
-    unsigned char f0;          /* 0x0000 in use: cleared by FUN_0014d080/slots_clearEntry, == 0 picked by FUN_0014cef0 (confirmed u8, meaning likely) */
+    unsigned char f0;          /* 0x0000 in use: cleared by slots_releaseIndex/slots_clearEntry, == 0 picked by FUN_0014cef0 (confirmed u8, meaning likely) */
     char          pad0001[3];
-    int           f4;          /* 0x0004 handle passed to FUN_001b9280 on release (FUN_0014d080, slots_releaseFirstSix, slots_releaseAll) (confirmed int) */
+    int           f4;          /* 0x0004 handle passed to FUN_001b9280 on release (slots_releaseIndex, slots_releaseFirstSix, slots_releaseAll) (confirmed int) */
     char          pad0008[0x4140 - 0x8];
     int           f4140;       /* 0x4140 cleared by slots_clearEntry (confirmed int) */
     unsigned int  f4144;       /* 0x4144 low 12 bits = id, 0x125/0x126/0x13E are kept by slots_releaseAll (confirmed u32, meaning likely) */
@@ -22,7 +22,7 @@ typedef struct Slot {
     unsigned char f4156;       /* 0x4156 compared with 1 by FUN_0014c760 (confirmed u8) */
     char          pad4157;
     int           f4158;       /* 0x4158 cleared by slots_clearEntry (confirmed int) */
-    int           f415c;       /* 0x415C passed to FUN_0014d660 by FUN_0014c760 (confirmed int) */
+    int           f415c;       /* 0x415C passed to snd_calcStagePan by FUN_0014c760 (confirmed int) */
     char          pad4160[0x4180 - 0x4160];
 } Slot;
 

@@ -19,8 +19,8 @@ typedef struct T32aa30 {
 extern char s_404580[];
 extern void FUN_00321c20(T32aa30 *);
 extern void obj_animInit(void *);
-extern void FUN_001521d0(void *);
-extern void FUN_00152810(void *);
+extern void obj_clearPartState(void *);
+extern void obj_initPartQuad(void *);
 
 /* obj_createScriptTask 0x32AA30, 464 bytes */
 /* desc: Creates a child scripted object task at an offset from its parent, running a given script. */
@@ -36,8 +36,8 @@ int obj_createScriptTask(unsigned short a, unsigned short b, unsigned short mode
     FUN_00321c20(t);
     obj_animInit((char *)t + 0x124);
     obj_scriptInitState(t);
-    FUN_001521d0((char *)t + 0x13c);
-    FUN_00152810((char *)t + 0x8c);
+    obj_clearPartState((char *)t + 0x13c);
+    obj_initPartQuad((char *)t + 0x8c);
     t->b79 = s->b79;
     t->x = s->x + dx;
     t->y = s->y + dy;

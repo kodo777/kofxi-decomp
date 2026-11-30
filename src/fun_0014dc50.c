@@ -1,13 +1,14 @@
 /* NON-MATCHING best attempt: best 86.7%: scheduling/regalloc differs; target keeps n in a1 via daddiu a1,0,4 (ours folds 4 as const into addiu v0,v0,4) and mask 0xEFFFFFFF built in v0/v1 so t lands in a0 not a2. Tried switch order (reverse source order of cases matches), if-chain, int/uchar/long long/register n */
 #include "symbols.h"
 
-int FUN_0014d580(short *p);
+int snd_getStageSurfaceType(short *p);
 
-/* FUN_0014dc50 0x14DC50, 336 bytes */
-unsigned int FUN_0014dc50(unsigned int a0, short **a1)
+/* snd_resolveSurfaceSeCharaSpecial 0x14DC50, 336 bytes */
+/* desc: Builds a group 6 surface sound code, substituting group 3 effects for three particular characters. */
+unsigned int snd_resolveSurfaceSeCharaSpecial(unsigned int a0, short **a1)
 {
   unsigned char n;
-  unsigned char t = FUN_0014d580(*a1);
+  unsigned char t = snd_getStageSurfaceType(*a1);
   g_35e060 = t;
   g_92ea20 = a0 & 0xEFFFFFFF;
   n = 4;

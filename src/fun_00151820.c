@@ -37,9 +37,9 @@ typedef struct T151820 {
 extern char s_3dd0b0[];
 extern void FUN_00321c20(T151820 *);
 extern void obj_animInit(void *);
-extern void FUN_001521d0(void *);
+extern void obj_clearPartState(void *);
 extern void FUN_00153000(Rec *, int);
-extern void FUN_00150f20(int, P78 *, P70 *, T151820 *);
+extern void stage_calcParallaxPos(int, P78 *, P70 *, T151820 *);
 
 /* stage_createObjectTasks 0x151820, 592 bytes */
 /* desc: creates one stage object task per record in stage data chunk 11 */
@@ -67,7 +67,7 @@ void stage_createObjectTasks(void *arg)
                 b.f = r.bd;
                 b.x = r.x;
                 b.y = r.y;
-                FUN_00150f20(q.id, &a, &b, t);
+                stage_calcParallaxPos(q.id, &a, &b, t);
             } else {
                 b.f = 0;
                 b.x = 0;
@@ -75,7 +75,7 @@ void stage_createObjectTasks(void *arg)
                 a.f = r.bd;
                 a.x = r.x;
                 a.y = r.y;
-                FUN_00150f20(t->b79, &a, &b, t);
+                stage_calcParallaxPos(t->b79, &a, &b, t);
             }
             t->i70 = 0;
             t->i74 = 0;
@@ -83,7 +83,7 @@ void stage_createObjectTasks(void *arg)
             t->s86 = FUN_00153370(t->s84);
             t->s88 = 0xffff;
             obj_scriptInitState(t);
-            FUN_001521d0((char *)t + 0x13c);
+            obj_clearPartState((char *)t + 0x13c);
             if (*((unsigned char *)&g_92f130[t->b79][0] + 22)) {
                 t->f4 = 11.8f - FUN_00150ba0(t->b79, 1);
             } else {

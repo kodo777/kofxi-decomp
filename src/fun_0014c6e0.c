@@ -5,11 +5,12 @@ extern void FUN_001284a8(char *);
 extern void FUN_001b3fa8(void);
 
 /* fun_0014c6e0 0x14C6E0, 128 bytes */
-void FUN_0014c6e0(void)
+/* desc: Runs the per-frame sound update: bank loading, option changes and sound slot upkeep. */
+void snd_updateFrame(void)
 {
     FUN_0014b8a0(0, 0);
-    FUN_0014be50();
-    FUN_0014c130();
+    snd_stepMatchBankLoad();
+    snd_applySoundOptions();
     if (FUN_0014c760() != 14) {
         FUN_001284a8(s_3dcf10);
     }

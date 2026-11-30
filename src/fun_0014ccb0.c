@@ -4,8 +4,10 @@ extern unsigned char g_9bdb10;
 extern unsigned char g_9bdaf8;
 extern unsigned char D_35E380[];
 
-/* FUN_0014ccb0 0x14CCB0, 368 bytes */
-unsigned char FUN_0014ccb0(void)
+/* snd_getStageTeamBgmId 0x14CCB0, 368 bytes */
+/* desc: Returns the BGM id chosen from the opposing side's team characters and the stage, which is 0 when the caller should use
+ * its own table. */
+unsigned char snd_getStageTeamBgmId(void)
 {
     int i;
     int s = 1;

@@ -4,8 +4,9 @@ typedef struct { short v[6]; } E12;
 extern E12 g_35e560[];
 extern E12 g_35e5e0[];
 
-/* FUN_00150570 0x150570, 560 bytes */
-void FUN_00150570(void)
+/* result_initStreakRankings 0x150570, 560 bytes */
+/* desc: Fills the two streak ranking tables from the default data. */
+void result_initStreakRankings(void)
 {
     int i = 0;
     E12 *a = g_35e560;

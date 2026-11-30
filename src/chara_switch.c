@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_0014d580(short *p)
+/* desc: Returns a small type code from the stage id and X position, used to choose a sound effect variant. */
+int snd_getStageSurfaceType(short *p)
 {
     int r;
     switch (g_stageId) {

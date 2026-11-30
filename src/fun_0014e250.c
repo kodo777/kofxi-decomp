@@ -30,7 +30,7 @@ void snd_controlFade(unsigned char a, unsigned char b)
         break;
     case 1:
         if (b < 6) {
-            char *p = task_create(FUN_0014e180, s_3dcfc0, 0x39, 0x24, 0)->work;
+            char *p = task_create(snd_SoundFadeTask, s_3dcfc0, 0x39, 0x24, 0)->work;
             p[0x20] = 0;
             p[8] = b;
         }

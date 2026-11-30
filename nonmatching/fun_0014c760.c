@@ -1,19 +1,19 @@
 /* NON-MATCHING best attempt: best 93.3%: if (g) instead of 0.0f != g fixes c.eq.s operand order (93.2->93.3). Remaining: only the 128.0f*g -> ushort block (target lui 0x4f00 after mtc1/mul, lw a1,f414c in bc1t delay slot, ours bc1tl + late lw v0). Tried with no change: int a = s->f414c temp before the conversion; inline (unsigned short)(unsigned short)(128.0f*g) in the call arg; g != 0.0f. Next: v as int/unsigned int, a different f414c member type (unsigned/short view), pragma/permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0014d660 FUN_0014d660_shared_h
-#define FUN_0014d7d0 FUN_0014d7d0_shared_h
+#define snd_calcStagePan FUN_0014d660_shared_h
+#define snd_calcPanGain FUN_0014d7d0_shared_h
 #include "symbols.h"
-#undef FUN_0014d660
-#undef FUN_0014d7d0
+#undef snd_calcStagePan
+#undef snd_calcPanGain
 #include "slot.h"
 
 extern unsigned char g_415d18;
 extern int FUN_001b9370(int);
 extern void FUN_001284a8(char *, ...);
 extern void slots_clearEntry(int);
-extern float FUN_0014d660(int);
+extern float snd_calcStagePan(int);
 extern void FUN_0014d700(float, int);
-extern float FUN_0014d7d0(float);
+extern float snd_calcPanGain(float);
 extern void FUN_001b9280(int);
 extern void FUN_001ba088(int, int);
 
@@ -58,13 +58,13 @@ int FUN_0014c760(void)
                     switch (s->f4156) {
                     case 1:
                         if (s->f415c != 0) {
-                            f = FUN_0014d660(s->f415c);
+                            f = snd_calcStagePan(s->f415c);
                             fl = &s->f4158;
                             if (*fl & 0x40000000) {
                                 FUN_0014d700(f, i);
                             }
                             if (*fl & 0x20000000) {
-                                g = FUN_0014d7d0(f);
+                                g = snd_calcPanGain(f);
                                 if (g) {
                                     v = 128.0f * g;
                                     FUN_001ba088(*h, s->f414c + (v - 128));

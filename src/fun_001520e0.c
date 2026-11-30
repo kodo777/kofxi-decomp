@@ -4,7 +4,7 @@ extern void obj_animUpdate(void *p);
 extern void FUN_00321c80(void *p, void *q, int r);
 extern void fx_paramStep(void *p);
 extern void obj_markInsideBounds(void *p);
-extern void FUN_00152220(void *p);
+extern void stage_queueObject(void *p);
 
 /* fun_001520e0 0x1520E0, 112 bytes */
 /* desc: Unless paused, updates the object's animation, motion and parameter step, marks its bounds flags and queues it on the
@@ -18,6 +18,6 @@ void obj_updateAnimMoveDraw(char *p)
         *(float *)(p + 0x7c) = *(float *)(p + 0x4c);
         *(float *)(p + 0x80) = *(float *)(p + 0x50);
         obj_markInsideBounds(p);
-        FUN_00152220(p);
+        stage_queueObject(p);
     }
 }

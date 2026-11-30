@@ -20,7 +20,7 @@ int file_loadDataSync(void *path, int base)
     int i;
     struct F1A3D *ent;
 
-    FUN_0014c6e0();
+    snd_updateFrame();
     FUN_001297c8(buf, s_3e6860, path);
     for (p = buf; *p; p++) {
         if (*p == '/') {

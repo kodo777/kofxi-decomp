@@ -3,8 +3,9 @@
 
 extern void FUN_0031b310(void *p, int a, int b, int c);
 
-/* FUN_00151cb0 0x151CB0, 1072 bytes */
-void FUN_00151cb0(short *a, char *b, unsigned char c, int d, float f1, float f2)
+/* stage_drawPanelQuad 0x151CB0, 1072 bytes */
+/* desc: Positions a panel quad using parallax scroll, flip flags and scale, then submits it for drawing. */
+void stage_drawPanelQuad(short *a, char *b, unsigned char c, int d, float f1, float f2)
 {
     float x, y, w, h, x2, y2;
     float hx = g_cam.homeX;

@@ -5,8 +5,9 @@ void FUN_001b9280(int a);
 extern unsigned char g_415d18;
 void slots_clearEntry(int a);
 
-/* FUN_0014d0e0 0x14D0E0, 160 bytes */
-void FUN_0014d0e0(void)
+/* slots_releaseForPause 0x14D0E0, 160 bytes */
+/* desc: Releases and clears sound slots 0 to 12 except those holding three kept sound ids, as used by the pause menu. */
+void slots_releaseForPause(void)
 {
     int i = 0;
     do {

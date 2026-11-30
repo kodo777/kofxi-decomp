@@ -3,8 +3,8 @@
 /* FUN_001503a0 0x1503A0, 64 bytes */
 void FUN_001503a0(void)
 {
-    FUN_001503e0();
-    FUN_00150570();
-    FUN_001502a0(3);
-    FUN_001502a0(4);
+    result_initScoreRankings();
+    result_initStreakRankings();
+    result_commitRecordStub(3);
+    result_commitRecordStub(4);
 }

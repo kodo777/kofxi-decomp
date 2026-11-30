@@ -2,8 +2,9 @@
 
 typedef struct { char pad[0x48c]; unsigned flags; } F48C;
 
-/* FUN_0014da40 0x14DA40, 112 bytes */
-long FUN_0014da40(long a, F48C **p)
+/* snd_resolveSeByActorFlags 0x14DA40, 112 bytes */
+/* desc: Chooses a group 1 sound code from the flag bits of the actor. */
+long snd_resolveSeByActorFlags(long a, F48C **p)
 {
     unsigned f = (*p)->flags;
     unsigned char v = 0x21;

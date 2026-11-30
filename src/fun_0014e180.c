@@ -6,8 +6,9 @@ void FUN_001bb010(int a, int b);
 
 extern int g_8fe4c0;
 
-/* FUN_0014e180 0x14E180, 208 bytes */
-void FUN_0014e180(int *arg0)
+/* snd_SoundFadeTask 0x14E180, 208 bytes */
+/* desc: Task created as SOUND_FADE that lowers the BGM volume each frame and then stops it and ends. */
+void snd_SoundFadeTask(int *arg0)
 {
     char *p = (char *)arg0[4];
     if (FUN_001b9370(g_8fe4c0) == 3) {

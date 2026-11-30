@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-extern unsigned char FUN_0014d2a0(unsigned short *p);
+extern unsigned char snd_getCharaSeOffset(unsigned short *p);
 
-/* FUN_0014dda0 0x14DDA0, 80 bytes */
-int FUN_0014dda0(int a, unsigned short **b)
+/* snd_resolveSeCharaGroup1 0x14DDA0, 80 bytes */
+/* desc: Maps a sound code to group 1 effect 0x30 or 0x31 according to the character. */
+int snd_resolveSeCharaGroup1(int a, unsigned short **b)
 {
     unsigned char c = 0x30;
-    c += FUN_0014d2a0(*b);
+    c += snd_getCharaSeOffset(*b);
     return (a & ~0xFFF) | (c | 0x100);
 }

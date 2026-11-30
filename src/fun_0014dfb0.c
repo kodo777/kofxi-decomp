@@ -9,8 +9,9 @@ extern void FUN_0019f690(int, int, int, int);
 extern void FUN_0019f6a0(int, int);
 extern void FUN_0019f6b0(int, int, int);
 
-/* FUN_0014dfb0 0x14DFB0, 304 bytes */
-void FUN_0014dfb0(unsigned int a, unsigned int b, int c)
+/* snd_startSeOnChannel 0x14DFB0, 304 bytes */
+/* desc: Looks up a sound code in its group's effect table and starts it on the given channel, optionally at full volume. */
+void snd_startSeOnChannel(unsigned int a, unsigned int b, int c)
 {
     unsigned char *p;
     int *q;

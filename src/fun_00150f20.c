@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-void FUN_00150f20(int idx, unsigned char *p, short *b, short *out) {
+/* desc: Computes an object's position from its base coordinates, anchor flags and the layer's parallax factors. */
+void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out) {
     short dx, dy, x, y;
     unsigned char f;
     dx = (short)(g_stage.rangeX - g_stage.rangeX * g_92f130[idx][0]);

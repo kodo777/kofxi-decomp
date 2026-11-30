@@ -15,8 +15,9 @@ typedef struct S1521d0 {
     unsigned short h24;
 } S1521d0;
 
-/* FUN_001521d0 0x1521D0, 80 bytes */
-int FUN_001521d0(S1521d0 *p)
+/* obj_clearPartState 0x1521D0, 80 bytes */
+/* desc: Resets the fields of an object's sprite part record to their defaults. */
+int obj_clearPartState(S1521d0 *p)
 {
     p->b0 = 0;
     p->h2 = 0;

@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_00151af0 0x151AF0, 448 bytes */
-short FUN_00151af0(int idx, int sel)
+/* stage_getParallaxScroll 0x151AF0, 448 bytes */
+/* desc: Returns the X or Y scroll offset of a parallax layer for the current camera position. */
+short stage_getParallaxScroll(int idx, int sel)
 {
     float a = g_cam.homeX;
     float b = g_cam.homeY;

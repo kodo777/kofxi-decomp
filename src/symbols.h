@@ -434,7 +434,7 @@ extern int g_3dcb70[]; /* 0x3DCB70 */
 extern int g_92eff0[]; /* 0x92EFF0 */
 extern unsigned int g_92f0f8; /* 0x92F0F8 */
 extern unsigned int g_92f0f0; /* 0x92F0F0 */
-extern void FUN_00152350(int);
+extern void stage_drawObjectParts(int);
 extern int *g_9b3fe0[]; /* 0x9B3FE0 */
 extern unsigned char g_9b4060; /* 0x9B4060 */
 
@@ -877,7 +877,7 @@ extern char g_3660c0[][8]; /* 0x3660C0, 8-byte stride strings */
 extern unsigned char g_9b9e58; /* 0x9B9E58 */
 extern short g_9bda80;     /* 0x9BDA80 */
 extern short g_9bda82;     /* 0x9BDA82 */
-extern short FUN_00151af0(int, int);
+extern short stage_getParallaxScroll(int, int);
 extern void FUN_0016a750(float *, float *, int *, float *);
 extern char g_1d31f80[], g_1d31fc0[];
 extern float g_3c06d0[], g_3c0700[];

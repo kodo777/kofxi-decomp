@@ -8,8 +8,9 @@ extern unsigned char g_9cb26a;
 extern int g_35e0b0[];
 extern int g_415d90;
 
-/* FUN_0014c0c0 0x14C0C0, 112 bytes */
-void FUN_0014c0c0(unsigned char a)
+/* snd_setBgmTrackVolume 0x14C0C0, 112 bytes */
+/* desc: Records the current BGM track number, picks its volume from the volume tables and applies it to the BGM player. */
+void snd_setBgmTrackVolume(unsigned char a)
 {
     g_35e058 = a;
     if (g_9cb269 != 0 && a > 0x24) {

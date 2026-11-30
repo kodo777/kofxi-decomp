@@ -258,48 +258,48 @@ int snd_pollBankLoad(unsigned char, unsigned char);                             
 void snd_loadBank(unsigned char);                                                          /* 0x14BC30 */
 void snd_cancelAfsRead(void);                                                                   /* 0x14BD10 */
 int snd_pollCommonBankLoad(unsigned char);                                                           /* 0x14BD50 */
-int FUN_0014be50(void);                                                                    /* 0x14BE50 */
-void FUN_0014c130(void);                                                                   /* 0x14C130 */
-void FUN_0014c6e0(void);                                                                   /* 0x14C6E0 */
-void FUN_0014caf0(int);                                                                    /* 0x14CAF0 */
+int snd_stepMatchBankLoad(void);                                                                    /* 0x14BE50 */
+void snd_applySoundOptions(void);                                                                   /* 0x14C130 */
+void snd_updateFrame(void);                                                                   /* 0x14C6E0 */
+void snd_playBgmByListIndex(int);                                                                    /* 0x14CAF0 */
 void FUN_0014cb20(void);                                                                   /* 0x14CB20 */
 unsigned char FUN_0014ce20(unsigned char, unsigned char, unsigned char);                   /* 0x14CE20 */
 int FUN_0014cef0(int);                                                                     /* 0x14CEF0 */
-void FUN_0014d080(int, int);                                                               /* 0x14D080 */
-void FUN_0014d0e0(void);                                                                   /* 0x14D0E0 */
+void slots_releaseIndex(int, int);                                                               /* 0x14D080 */
+void slots_releaseForPause(void);                                                                   /* 0x14D0E0 */
 void slots_releaseFirstSix(void);                                                                   /* 0x14D180 */
 int FUN_0014d2f0(unsigned short);                                                          /* 0x14D2F0 */
-float FUN_0014d660(short *);                                                               /* 0x14D660 */
-float FUN_0014d7d0(float);                                                                 /* 0x14D7D0 */
-int FUN_0014d830(int);                                                                     /* 0x14D830 */
-unsigned int FUN_0014d9e0(unsigned int, unsigned char);                                    /* 0x14D9E0 */
-unsigned int FUN_0014dab0(unsigned int, int *);                                            /* 0x14DAB0 */
-unsigned int FUN_0014db80(unsigned int, void **);                                          /* 0x14DB80 */
-unsigned int FUN_0014dc50(unsigned int, short **);                                         /* 0x14DC50 */
-int FUN_0014dda0(int, unsigned short **);                                                  /* 0x14DDA0 */
-int FUN_0014df50(int);                                                                     /* 0x14DF50 */
-int FUN_0014df60(int, int **);                                                             /* 0x14DF60 */
-void FUN_0014e0e0(void);                                                                   /* 0x14E0E0 */
-void FUN_0014e130(void);                                                                   /* 0x14E130 */
-void FUN_0014e180(int *);                                                                  /* 0x14E180 */
+float snd_calcStagePan(short *);                                                               /* 0x14D660 */
+float snd_calcPanGain(float);                                                                 /* 0x14D7D0 */
+int snd_resolveSeRandomGroup2(int);                                                                     /* 0x14D830 */
+unsigned int snd_resolveSeGroup2From2A(unsigned int, unsigned char);                                    /* 0x14D9E0 */
+unsigned int snd_resolveSurfaceSeByCode(unsigned int, int *);                                            /* 0x14DAB0 */
+unsigned int snd_resolveSurfaceSeByChara(unsigned int, void **);                                          /* 0x14DB80 */
+unsigned int snd_resolveSurfaceSeCharaSpecial(unsigned int, short **);                                         /* 0x14DC50 */
+int snd_resolveSeCharaGroup1(int, unsigned short **);                                                  /* 0x14DDA0 */
+int snd_resolveSeGroup1First(int);                                                                     /* 0x14DF50 */
+int snd_resolveSeForPointActor(int, int **);                                                             /* 0x14DF60 */
+void snd_playJoinSe(void);                                                                   /* 0x14E0E0 */
+void snd_playSe13eFullVolume(void);                                                                   /* 0x14E130 */
+void snd_SoundFadeTask(int *);                                                                  /* 0x14E180 */
 void snd_controlFade(unsigned char, unsigned char);                                           /* 0x14E250 */
 void snd_startFade0(void);                                                                   /* 0x14E340 */
-void FUN_001502a0(int);                                                                    /* 0x1502A0 */
+void result_commitRecordStub(int);                                                                    /* 0x1502A0 */
 void FUN_001503a0(void);                                                                   /* 0x1503A0 */
-void FUN_001503e0(void);                                                                   /* 0x1503E0 */
-void FUN_00150570(void);                                                                   /* 0x150570 */
+void result_initScoreRankings(void);                                                                   /* 0x1503E0 */
+void result_initStreakRankings(void);                                                                   /* 0x150570 */
 void FUN_001507a0(void);                                                                   /* 0x1507A0 */
 void stage_buildRandomOrder(void);                                                                   /* 0x1507E0 */
 void stage_selectForFight(void);                                                                   /* 0x150940 */
 void stage_createTasks(void);                                                                   /* 0x150CC0 */
 void stage_createPanelTasks(Task *);                                                                 /* 0x151110 */
-void FUN_001516d0(void *);                                                                 /* 0x1516D0 */
+void stage_PanelTask(void *);                                                                 /* 0x1516D0 */
 void stage_createObjectTasks(void *);                                                                 /* 0x151820 */
 void stage_updateEffects(void);                                                                   /* 0x151A70 */
 void obj_updateAnimMoveDraw(char *);                                                                 /* 0x1520E0 */
 void gfx_clearSpriteGroupQueue(void);                                                                   /* 0x152290 */
-void FUN_001522e0(void);                                                                   /* 0x1522E0 */
-void FUN_00152790(char *);                                                                 /* 0x152790 */
+void stage_drawObjectQueue(void);                                                                   /* 0x1522E0 */
+void stage_drawObjectPartQuad(char *);                                                                 /* 0x152790 */
 void stage_setEnabled(int);                                                                    /* 0x1527B0 */
 void FUN_00152840(int);                                                                    /* 0x152840 */
 void FUN_00152930(void);                                                                   /* 0x152930 */

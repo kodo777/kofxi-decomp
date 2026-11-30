@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00150ee0 0x150EE0, 64 bytes */
-void FUN_00150ee0(int *p, int a, int b, int c, int d, unsigned int e)
+/* stage_setQuadColors 0x150EE0, 64 bytes */
+/* desc: Writes four corner colours with a shared alpha into a four-vertex quad. */
+void stage_setQuadColors(int *p, int a, int b, int c, int d, unsigned int e)
 {
     unsigned int hi = (e & 0xff) << 24;
     p[5] = a | hi;

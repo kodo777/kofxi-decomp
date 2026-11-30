@@ -1,13 +1,14 @@
 #include "symbols.h"
 
-extern unsigned char FUN_0014d580(int);
+extern unsigned char snd_getStageSurfaceType(int);
 
-/* FUN_0014dab0 0x14DAB0, 208 bytes */
-unsigned int FUN_0014dab0(unsigned int arg0, int *arg1)
+/* snd_resolveSurfaceSeByCode 0x14DAB0, 208 bytes */
+/* desc: Builds a group 6 sound code from the requested code's low byte and the stage surface type. */
+unsigned int snd_resolveSurfaceSeByCode(unsigned int arg0, int *arg1)
 {
   unsigned char new_var;
   unsigned char a1;
-  int a0 = FUN_0014d580(*arg1);
+  int a0 = snd_getStageSurfaceType(*arg1);
   a1 = 2;
   switch ((unsigned char) arg0)
   {

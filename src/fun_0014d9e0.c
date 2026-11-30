@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0014d9e0 0x14D9E0, 96 bytes */
-unsigned FUN_0014d9e0(unsigned a, unsigned char c)
+/* snd_resolveSeGroup2From2A 0x14D9E0, 96 bytes */
+/* desc: Maps a sound code to group 2 effect 0x2A, 0x2B or 0x2C according to its low byte. */
+unsigned snd_resolveSeGroup2From2A(unsigned a, unsigned char c)
 {
     c = 42;
     switch ((unsigned char)a) {

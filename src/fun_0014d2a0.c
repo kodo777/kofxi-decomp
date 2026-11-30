@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0014d2a0 0x14D2A0, 80 bytes */
-int FUN_0014d2a0(unsigned short *p)
+/* snd_getCharaSeOffset 0x14D2A0, 80 bytes */
+/* desc: Returns 1 for four particular character ids and 0 otherwise, used as an offset into sound effect numbers. */
+int snd_getCharaSeOffset(unsigned short *p)
 {
     int r;
     switch (p[0x75]) {

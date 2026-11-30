@@ -9,7 +9,7 @@ extern unsigned char g_9cb269;
 extern unsigned short g_35e230[];
 extern unsigned short g_35e232[];
 extern unsigned short g_35e234[];
-void FUN_0014c0c0(unsigned char id);
+void snd_setBgmTrackVolume(unsigned char id);
 
 /* FUN_0014cb80 0x14CB80, 224 bytes */
 void FUN_0014cb80(unsigned char id)
@@ -25,7 +25,7 @@ void FUN_0014cb80(unsigned char id)
         } else {
             v = g_35e232[i];
         }
-        FUN_0014c0c0(id);
+        snd_setBgmTrackVolume(id);
         FUN_001bb010(g_8fe4c0, 1);
         FUN_001b4a30(g_8fe4c0, 0);
         FUN_001bbe20(g_8fe4c0, 0, v);

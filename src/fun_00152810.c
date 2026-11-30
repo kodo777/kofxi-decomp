@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-void FUN_00152810(int *p)
+/* desc: Initialises the drawing fields of an object's part quad. */
+void obj_initPartQuad(int *p)
 {
     p[30] = 0;
     p[1] = (int)s_35e7b8;

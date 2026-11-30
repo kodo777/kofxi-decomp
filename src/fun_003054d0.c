@@ -21,7 +21,7 @@ void pause_setPage(void *a);
 void pause_open(void)
 {
     if (g_gameMode != 8) {
-        FUN_0014d0e0();
+        slots_releaseForPause();
     }
     if (g_9bd590 == 0 && g_9e9738 == 0) {
         g_9e9738 = 1;
@@ -42,12 +42,12 @@ void pause_open(void)
                 g_1dde818 = 0;
                 break;
             case 1:
-                FUN_0014d0e0();
+                slots_releaseForPause();
                 g_9e9730 = 0;
                 pause_setPage(D_3070A0);
                 break;
             case 2:
-                FUN_0014d0e0();
+                slots_releaseForPause();
                 g_9e9730 = 1;
                 pause_setPage(D_3070A0);
                 break;

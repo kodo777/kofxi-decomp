@@ -31,7 +31,7 @@ void pause_practiceSettingsPage(void)
     switch (g_1dde818) {
     case 0: {
         TaskData *t;
-        FUN_0014d0e0();
+        slots_releaseForPause();
         FUN_00301ae0(0, 3);
         menu_resetItemAnimState();
         t = task_create(FUN_00330970, s_404b90, 0, 52, 0)->work;

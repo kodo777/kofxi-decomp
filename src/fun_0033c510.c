@@ -32,7 +32,7 @@ void pause_practiceMenuPage(void)
 {
     switch (g_1dde818) {
     case 0:
-        FUN_0014d0e0();
+        slots_releaseForPause();
         FUN_0033b4e0();
         FUN_00301ae0(0, 7);
         menu_resetItemAnimState();

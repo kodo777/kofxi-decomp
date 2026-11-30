@@ -29,8 +29,8 @@ void FUN_00324000(float *o, short x, short y, short w, short h, short dx, short 
         py += g_cam.viewTop;
         break;
     case 2:
-        px += FUN_00151af0(idx, 0);
-        py += FUN_00151af0(idx, 1);
+        px += stage_getParallaxScroll(idx, 0);
+        py += stage_getParallaxScroll(idx, 1);
         break;
     }
     if (flags & 1) {

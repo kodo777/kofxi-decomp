@@ -4,7 +4,8 @@ extern void FUN_0019f720(int, void *, int);
 extern char g_92ef40[];
 
 /* FUN_001502A0 0x1502A0, 256 bytes */
-void FUN_001502a0(int arg)
+/* desc: Passes the selected record table and its size to an empty function. */
+void result_commitRecordStub(int arg)
 {
     int i;
     unsigned short *p;

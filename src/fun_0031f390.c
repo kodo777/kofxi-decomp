@@ -15,13 +15,13 @@ void sys_updateFrame(void) {
     if (g_9e9738 == 0) {
         FUN_00174750();
     }
-    FUN_0014c6e0();
+    snd_updateFrame();
     gfx_clearPrimQueue();
     scene_runCurrent();
     task_runAll();
     if (g_9e9738 == 0) {
         gfx_drawPrimQueue();
-        FUN_001522e0();
+        stage_drawObjectQueue();
         gfx_cyclePalettes();
         actor_flushDrawQueue();
     }

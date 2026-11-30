@@ -6,9 +6,9 @@ typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
 extern char s_3dd0d8[], s_3dd0e8[];
 extern void FUN_00152f20(Rec *r, int idx);
-extern void FUN_00150e70(void *p, float a, float b, float c, float d, float e, float f);
-extern void FUN_00150ee0(void *p, int a, int b, int c, int d, unsigned int e);
-extern void FUN_00150f20(int idx, void *p, void *b, void *out);
+extern void stage_setQuadUvs(void *p, float a, float b, float c, float d, float e, float f);
+extern void stage_setQuadColors(void *p, int a, int b, int c, int d, unsigned int e);
+extern void stage_calcParallaxPos(int idx, void *p, void *b, void *out);
 extern void FUN_001530c0(void *out, unsigned short a);
 extern void FUN_00153150(void *out, unsigned short a);
 extern void FUN_001531f0(void *out, short a);
@@ -30,9 +30,9 @@ void stage_createPanelTasks(Task *arg)
         if (r.bf & 0x20)
             continue;
         if (r.bf & 1)
-            t = task_create(FUN_001516d0, s_3dd0d8, 0x27, 0xf0, (int)arg);
+            t = task_create(stage_PanelTask, s_3dd0d8, 0x27, 0xf0, (int)arg);
         else
-            t = task_create(FUN_001516d0, s_3dd0e8, 0x27, 0xf0, (int)arg);
+            t = task_create(stage_PanelTask, s_3dd0e8, 0x27, 0xf0, (int)arg);
         if (t) {
             Pt a, b;
             Rec r2;
@@ -79,7 +79,7 @@ void stage_createPanelTasks(Task *arg)
                 b.f = r.bc;
                 b.x = r.x;
                 b.y = r.y;
-                FUN_00150f20(r2.id, &a, &b, s1 + 0xa4);
+                stage_calcParallaxPos(r2.id, &a, &b, s1 + 0xa4);
             } else {
                 b.f = 0;
                 b.x = 0;
@@ -87,7 +87,7 @@ void stage_createPanelTasks(Task *arg)
                 a.f = r.bc;
                 a.x = r.x;
                 a.y = r.y;
-                FUN_00150f20(*(unsigned char *)(s1 + 3), &a, &b, s1 + 0xa4);
+                stage_calcParallaxPos(*(unsigned char *)(s1 + 3), &a, &b, s1 + 0xa4);
             }
             if (r.bf & 1) {
                 FUN_001530c0(&q, r.v6);
@@ -95,9 +95,9 @@ void stage_createPanelTasks(Task *arg)
                 *(unsigned short *)(s0 + 0x84) = q.b;
                 *(unsigned char *)(s0 + 0x8b) = 1;
                 *(short *)(s0 + 0x80) = 0;
-                FUN_00150e70(s0 + 8, 0.0f, 0.0f, (float)(unsigned int)q.a, (float)(unsigned int)q.b,
+                stage_setQuadUvs(s0 + 8, 0.0f, 0.0f, (float)(unsigned int)q.a, (float)(unsigned int)q.b,
                              (float)(unsigned int)q.a, (float)(unsigned int)q.b);
-                FUN_00150ee0(s0 + 8, q.c[0], q.c[1], q.c[2], q.c[3], r.bd);
+                stage_setQuadColors(s0 + 8, q.c[0], q.c[1], q.c[2], q.c[3], r.bd);
             } else {
                 struct { short a0; unsigned short v[4]; } u;
                 unsigned short w[2];
@@ -107,9 +107,9 @@ void stage_createPanelTasks(Task *arg)
                 *(unsigned short *)(s0 + 0x84) = u.v[3];
                 *(unsigned char *)(s0 + 0x8b) = 0;
                 *(short *)(s0 + 0x80) = u.a0;
-                FUN_00150e70(s0 + 8, (float)(unsigned int)u.v[0], (float)(unsigned int)u.v[1], (float)(unsigned int)u.v[2],
+                stage_setQuadUvs(s0 + 8, (float)(unsigned int)u.v[0], (float)(unsigned int)u.v[1], (float)(unsigned int)u.v[2],
                              (float)(unsigned int)u.v[3], (float)(unsigned int)w[0], (float)(unsigned int)w[1]);
-                FUN_00150ee0(s0 + 8, 0xffffff, 0xffffff, 0xffffff, 0xffffff, r.bd);
+                stage_setQuadColors(s0 + 8, 0xffffff, 0xffffff, 0xffffff, 0xffffff, r.bd);
             }
         }
     }

@@ -3,7 +3,7 @@
 extern unsigned char g_9bdaf8;
 extern signed char g_9bda08;
 extern unsigned short D_3C07B0[];
-unsigned short FUN_0014ccb0(void);
+unsigned short snd_getStageTeamBgmId(void);
 void FUN_0014cb80(int id);
 
 /* scene_GamePlayStartBgm 0x311090, 448 bytes */
@@ -15,7 +15,7 @@ void scene_GamePlayStartBgm(int arg)
   int s;
   unsigned char t;
   s = 0;
-  v = FUN_0014ccb0();
+  v = snd_getStageTeamBgmId();
   if (v == 0)
   {
     if ((g_9bdb10 & 3) == 3)
