@@ -4,10 +4,10 @@
 /* desc: Chooses the clear-demo variant byte, using a separate picker for character 12. */
 void result_selectClearVariant(unsigned char *p)
 {
-    p[0xBD] = FUN_0018a160();
+    p[0xBD] = result_getSideClearVariant();
     if (p[0xBC] == 12) {
-        p[0xBD] = FUN_0018bac0();
+        p[0xBD] = result_getTeamClearVariant();
     } else {
-        p[0xBD] = FUN_0018a160();
+        p[0xBD] = result_getSideClearVariant();
     }
 }

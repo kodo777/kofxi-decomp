@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "scene.h"
 
-/* FUN_0018a7a0 0x18A7A0, 288 bytes */
-int FUN_0018a7a0(Actor *a0, int a1)
+/* side_getCommandShiftTarget 0x18A7A0, 288 bytes */
+/* desc: Returns the shift member for an actor if the checks made for its command-check caller (including i49c bit 0x400000) allow
+ * it, else 0xFF. */
+int side_getCommandShiftTarget(Actor *a0, int a1)
 {
     int idx;
 
@@ -28,5 +30,5 @@ int FUN_0018a7a0(Actor *a0, int a1)
     if (a0->state & 0x76000) {
         return 0xFF;
     }
-    return FUN_0018a630(idx, a1);
+    return side_getShiftMember(idx, a1);
 }

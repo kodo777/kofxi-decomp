@@ -768,12 +768,12 @@ int side_getSlot1Actor(int);                                                    
 int side_getOpponentActor(void);                                                                    /* 0x18A070 */
 unsigned char side_getOpponentTeamId(void);                                                          /* 0x18A0E0 */
 unsigned char side_getCharaId(int);                                                           /* 0x18A130 */
-unsigned char FUN_0018a160(void);                                                          /* 0x18A160 */
+unsigned char result_getSideClearVariant(void);                                                          /* 0x18A160 */
 unsigned char sides_getCpuMask(void);                                                          /* 0x18A1C0 */
 short side_sumMemberHealth(unsigned char);                                                         /* 0x18A250 */
 unsigned char sides_getB06Mask(void);                                                      /* 0x18A2F0 */
-int FUN_0018a630(int, int);                                                                /* 0x18A630 */
-int FUN_0018a7a0(Actor *, int);                                                             /* 0x18A7A0 */
+int side_getShiftMember(int, int);                                                                /* 0x18A630 */
+int side_getCommandShiftTarget(Actor *, int);                                                             /* 0x18A7A0 */
 int actor_isAirborneAboveHeight(Actor *);                                                                  /* 0x18AC80 */
 unsigned char FUN_0018acd0(char *);                                                        /* 0x18ACD0 */
 unsigned short actor_getOpponentDistanceX(int);                                                          /* 0x18AD40 */
@@ -786,8 +786,8 @@ unsigned char side_getMemberM01(unsigned int);                                  
 void actor_turnAround(char *);                                                                 /* 0x18B580 */
 unsigned char FUN_0018b5f0(int);                                                           /* 0x18B5F0 */
 unsigned char side_updateTeamId(int);                                                           /* 0x18B7C0 */
-int FUN_0018ba10(int, unsigned char *);                                                    /* 0x18BA10 */
-unsigned char FUN_0018bac0(void);                                                          /* 0x18BAC0 */
+int result_matchClearTeam(int, unsigned char *);                                                    /* 0x18BA10 */
+unsigned char result_getTeamClearVariant(void);                                                          /* 0x18BAC0 */
 int actor_getAttackBaseDamage(int, int, int, int, int);                                                 /* 0x18BC80 */
 float actor_getComboDamageScale(unsigned int, int, int);                                                /* 0x18C120 */
 int actor_calcAttackDamage(unsigned int, unsigned short, int, unsigned int, int, int, int, int);     /* 0x18C2D0 */

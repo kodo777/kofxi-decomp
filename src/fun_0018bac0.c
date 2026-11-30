@@ -2,8 +2,10 @@
 
 extern unsigned char g_3641e0[];
 
-/* FUN_0018bac0 0x18BAC0, 352 bytes */
-unsigned char FUN_0018bac0(void)
+/* result_getTeamClearVariant 0x18BAC0, 352 bytes */
+/* desc: Picks the clear-demo variant from the first team table row that matches the side's three members, falling back to the
+ * side's b04. */
+unsigned char result_getTeamClearVariant(void)
 {
   int side = 0;
   unsigned char cur;
@@ -28,7 +30,7 @@ unsigned char FUN_0018bac0(void)
   }
   for (i = 0, p = g_3641e0; i < 14; i++)
   {
-    r = FUN_0018ba10(side, p);
+    r = result_matchClearTeam(side, p);
     if (r == 0x1c && cur != 7)
     {
       r = 0xff;

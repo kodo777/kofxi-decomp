@@ -36,7 +36,7 @@ int side_getShiftTarget(Actor *a0, int a1)
         return 0xFF;
     }
     if (a0->b287 & 8) {
-        return FUN_0018a630(idx, a1);
+        return side_getShiftMember(idx, a1);
     }
     return 0xFF;
 }

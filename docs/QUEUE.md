@@ -734,7 +734,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 722 | 0x184700 | actor_resetFlagHandlers | 176 | leaf | - |  | matched | src/fun_00184700.c |
 | 723 | 0x189c20 | actor_clearTimerBlock | 176 | leaf | - |  | matched | src/fun_00189c20.c |
 | 724 | 0x18aef0 | actor_runStateChecks | 176 | leaf | - |  | matched | src/fun_0018aef0.c |
-| 725 | 0x18ba10 | FUN_0018ba10 | 176 | leaf | - |  | matched | src/fun_0018ba10.c |
+| 725 | 0x18ba10 | result_matchClearTeam | 176 | leaf | - |  | matched | src/fun_0018ba10.c |
 | 726 | 0x19fd20 | FUN_0019fd20 | 176 | leaf | - |  | matched | src/fun_0019fd20.c |
 | 727 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | matched | src/fun_00203ba0.c |
 | 728 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked tier 20261126-193149: 73.7% -> 73.7% (no-gain) / batch note: best 73.7%: pure reg-alloc/scheduling: target puts every zero-store address in v1 (lui v1;sb serialized) and hoists lui a2/a1 for 470/460 early; ours alternates v1/a0. Parked tier 2026-11-26: object byte-identical (73.7%) with #pragma opt_propagation off and with local volatile casts on ALL ten zero/const stores (450-453,4b0,4a8,4a0,070,078,068): the store/lui schedule ignores volatility and this pragma. Earlier no effect: chained g_070=g_4a0=g_4a8=0, volatile on 070/078/068. Untried: opt_common_subs off, schedule/peephole pragmas, a struct for 0x1c0a450-0x1c0a4b0 (one symbol), statement reorder of pointer assignments; permuter |
@@ -1517,7 +1517,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1505 | 0x188360 | FUN_00188360 | 96 | rest | calls1 | 00168e10 | matched | src/fun_00188360.c |
 | 1506 | 0x1893a0 | actor_checkMove4 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001893a0.c |
 | 1507 | 0x1894f0 | actor_checkMove1 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001894f0.c |
-| 1508 | 0x18a160 | FUN_0018a160 | 96 | rest | calls1 | sides_getB06Mask | matched | src/fun_0018a160.c |
+| 1508 | 0x18a160 | result_getSideClearVariant | 96 | rest | calls1 | sides_getB06Mask | matched | src/fun_0018a160.c |
 | 1509 | 0x18dcc0 | com_getDecisionTable | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
 | 1510 | 0x19be10 | file_createMesDataLoadTask | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
 | 1511 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
@@ -2361,7 +2361,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2349 | 0x170230 | actor_enterState20000TimedRefill | 288 | rest | calls5 | 00141b90 0016b500 0016b700 0017ec50 actor_getSide | matched | src/fun_00170230.c |
 | 2350 | 0x177cc0 | result_loadVtransTexture | 288 | rest | calls2 | 0019f350 0019f360 | matched | src/fun_00177cc0.c |
 | 2351 | 0x186450 | actor_runMemberState7 | 288 | rest | calls7 | 00149df0 001601a0 0016abf0 00181ac0 00185fb0 00186e70 00189f | matched | src/fun_00186450.c |
-| 2352 | 0x18a7a0 | FUN_0018a7a0 | 288 | rest | calls1 | 0018a630 | matched | src/fun_0018a7a0.c |
+| 2352 | 0x18a7a0 | side_getCommandShiftTarget | 288 | rest | calls1 | 0018a630 | matched | src/fun_0018a7a0.c |
 | 2353 | 0x194ae0 | actor_checkBoxPairs | 288 | rest | calls2 | 00194c00 001970d0 | matched | src/fun_00194ae0.c |
 | 2354 | 0x1a2d00 | sys_pollProgressiveCombo | 288 | rest | calls1 | 001a21d0 | matched | src/fun_001a2d00.c |
 | 2355 | 0x1a4c80 | heap_allocFromTop64 | 288 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a4c80.c |
@@ -2488,7 +2488,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2476 | 0x1745f0 | pad_checkPauseRequest | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | matched | src/fun_001745f0.c |
 | 2477 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
 | 2478 | 0x18a9f0 | side_getShiftTarget | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
-| 2479 | 0x18bac0 | FUN_0018bac0 | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
+| 2479 | 0x18bac0 | result_getTeamClearVariant | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
 | 2480 | 0x18e020 | actor_getAttackParam | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018e020.c |
 | 2481 | 0x18e180 | actor_getAnimFrameAttr | 352 | rest | calls1 | 0018e310 | matched | src/fun_0018e180.c |
 | 2482 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | matched | src/fun_0020c180.c |
@@ -2521,7 +2521,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2509 | 0x16ed30 | actor_enterState2000Slot61 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0031f460 | matched | src/fun_0016ed30.c |
 | 2510 | 0x16f0c0 | actor_enterState2000Slot64 | 368 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016f0c0.c |
 | 2511 | 0x17d950 | side_applyMemberStateRequests | 368 | rest | calls1 | scene_change | matched | src/fun_0017d950.c |
-| 2512 | 0x18a630 | FUN_0018a630 | 368 | rest | calls1 | 0018a520 | matched | src/fun_0018a630.c |
+| 2512 | 0x18a630 | side_getShiftMember | 368 | rest | calls1 | 0018a520 | matched | src/fun_0018a630.c |
 | 2513 | 0x206530 | FUN_00206530 | 368 | rest | calls3 | 00204480 00204f50 00204fa0 | matched | src/fun_00206530.c |
 | 2514 | 0x2ffd60 | save_autoShowSaving | 368 | rest | calls9,rodata1 | 0011ed18 0011ee38 0011f028 002fdff0 002fe060 002fe0d0 002fe2 | matched | src/fun_002ffd60.c |
 | 2515 | 0x3212a0 | scene_GamePlayLoadMemberStep | 368 | rest | calls5,rodata1 | 0012ec30 0014b540 0014b730 00163100 0018e810 | matched | src/fun_003212a0.c |
@@ -2764,7 +2764,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2752 | 0x1918c0 | hud_sideMessageTask | 592 | rest | calls9 | 00191b10 00191b60 00191bb0 00191c00 00191c40 00191c70 00191c | matched | src/fun_001918c0.c |
 | 2753 | 0x336fe0 | practice_updateDummy | 592 | rest | calls5,rodata2 | 0013c3f0 0013e7f0 00140740 0018a9f0 00337230 | matched | src/fun_00336fe0.c |
 | 2754 | 0x34ecb0 | FUN_0034ecb0 | 592 | rest | calls7 | 00129f70 002099d0 task_setOrCreate 0020d6c0 clearBuf_1de4380 | matched | src/fun_0034ecb0.c |
-| 2755 | 0x351c90 | FUN_00351c90 | 592 | rest | calls5,rodata3 | 0010f948 00171b30 sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
+| 2755 | 0x351c90 | net_resultPrepare | 592 | rest | calls5,rodata3 | 0010f948 00171b30 sides_getB06Mask 002099d0 002eccb0 | matched | src/fun_00351c90.c |
 | 2756 | 0x1422c0 | fx_createActorEffectTask | 608 | rest | calls5,rodata1 | 0012f9c0 001635f0 00164aa0 0016b440 00189f20 | matched | src/fun_001422c0.c |
 | 2757 | 0x147c80 | FUN_00147c80 | 608 | rest | calls3 | 00142270 00143850 00164b90 | parked | parked tier 20261119-235940: 99.1% register-only -> permuter / batch note: best 99.1%: f < 2u fixed slti->sltiu (98.7->99.1). Only remaining diff: 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Tried (all worse or no change): o declared first assigned later 97.9%, r/one/m declared first 97.2%, v0..v2 as int 96.0%, register on o 99.1% no change. Untested: struct copy of p, reordered tail ifs. Good permuter candidate (pure regalloc). |
 | 2758 | 0x150940 | stage_selectForFight | 608 | rest | calls6 | dpmul dpdiv litodp dptoul 00128ef8 00350d10 | matched | src/fun_00150940.c |

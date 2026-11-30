@@ -1,11 +1,11 @@
 /* NON-MATCHING best attempt: best 98.0%: register numbering only (target uses a2/a3/t0 where ours a1/a2/a3; one more temp live in target, extra copy andi t0,v0,0xff). Tried u8/uint/int idx, separate copy var, mask placement, load order */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0018a630 FUN_0018a630_shared_h
+#define side_getShiftMember FUN_0018a630_shared_h
 #include "symbols.h"
-#undef FUN_0018a630
+#undef side_getShiftMember
 #include "scene.h"
 
-extern int FUN_0018a630(int a);
+extern int side_getShiftMember(int a);
 
 /* FUN_0018a8c0 0x18A8C0, 304 bytes */
 int FUN_0018a8c0(char *p)
@@ -23,5 +23,5 @@ int FUN_0018a8c0(char *p)
     if ((*((unsigned char *)&g_sides[0].b05 + (idx & 0xFF) * 0x248)) == 1) return 0xFF;
     if (*(int *)(p + 0x490) & 0x2000) return 0xFF;
     if (*(int *)(p + 0x48C) & 0x76000) return 0xFF;
-    return FUN_0018a630(idx);
+    return side_getShiftMember(idx);
 }

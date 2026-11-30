@@ -16,8 +16,10 @@ extern unsigned char g_9e94a0;
 extern unsigned char g_9e94f8;
 extern unsigned char g_9e9500;
 
-/* FUN_00351c90 0x351C90, 592 bytes */
-void FUN_00351c90(void)
+/* net_resultPrepare 0x351C90, 592 bytes */
+/* desc: Scene state after a net battle that works out win, loss or other result, updates the streak and result values, and starts
+ * the result send. */
+void net_resultPrepare(void)
 {
     int mask = sides_getB06Mask();
     int mode;

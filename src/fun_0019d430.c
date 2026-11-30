@@ -5,7 +5,7 @@ extern void scene_gotoNext(int a);
 extern void FUN_0019eae0(unsigned short a);
 extern void side_dropOut(unsigned short a);
 extern void net_rematchAfterBattle();
-extern void FUN_00351c90();
+extern void net_resultPrepare();
 extern unsigned char FUN_0018a490(void);
 extern void scene_CharaSelect(int p);
 extern signed char g_9bda08;
@@ -38,7 +38,7 @@ void scene_dispatchAfterBattle(int p)
                     return;
                 }
             } else {
-                scene_change(FUN_00351c90, p);
+                scene_change(net_resultPrepare, p);
                 return;
             }
             break;
@@ -47,7 +47,7 @@ void scene_dispatchAfterBattle(int p)
                 scene_change(net_rematchAfterBattle, p);
                 return;
             }
-            scene_change(FUN_00351c90, p);
+            scene_change(net_resultPrepare, p);
             return;
         }
     }

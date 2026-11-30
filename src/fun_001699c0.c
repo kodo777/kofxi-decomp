@@ -53,7 +53,7 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
                 } else if (w & 8) {
                     a->s39a = 0;
                     a->s39c = 0;
-                    a->b507 = FUN_0018a630((a->id & 0xc) >> 2, 0);
+                    a->b507 = side_getShiftMember((a->id & 0xc) >> 2, 0);
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
@@ -62,7 +62,7 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
                 } else if (w & 0x10) {
                     a->s39a = 0;
                     a->s39c = 0;
-                    a->b507 = FUN_0018a630((a->id & 0xc) >> 2, 1);
+                    a->b507 = side_getShiftMember((a->id & 0xc) >> 2, 1);
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {

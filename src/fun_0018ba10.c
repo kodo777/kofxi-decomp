@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0018ba10 0x18BA10, 176 bytes */
-int FUN_0018ba10(int arg0, unsigned char *arg1)
+/* result_matchClearTeam 0x18BA10, 176 bytes */
+/* desc: Returns the variant byte heading a table row if all three of a side's members appear in the row's nine character ids, else
+ * 0xFF. */
+int result_matchClearTeam(int arg0, unsigned char *arg1)
 {
   int ret = *(arg1++);
   unsigned char i;

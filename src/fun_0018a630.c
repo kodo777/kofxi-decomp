@@ -3,8 +3,10 @@
 
 extern int side_countRemainingMembers(int);
 
-/* FUN_0018a630 0x18A630, 368 bytes */
-int FUN_0018a630(int a0, int a1)
+/* side_getShiftMember 0x18A630, 368 bytes */
+/* desc: Returns the member slot (b29 or b2a, chosen by the second argument) that a side can shift to, or 0xFF if shifting is
+ * unavailable. */
+int side_getShiftMember(int a0, int a1)
 {
   volatile int pad;
   unsigned char *new_var2;

@@ -4776,3 +4776,9 @@
 0x342e50	net_getLobbyType	guess
 0x342eb0	net_isCountedLobbyType	guess
 0x342f70	versus_getHandicapDamageLevel	likely
+0x18a160	result_getSideClearVariant	guess
+0x18a630	side_getShiftMember	likely
+0x18a7a0	side_getCommandShiftTarget	guess
+0x18ba10	result_matchClearTeam	likely
+0x18bac0	result_getTeamClearVariant	likely
+0x351c90	net_resultPrepare	likely

@@ -3,7 +3,7 @@
 #define pad_checkSlotCommand FUN_00167260_shared_h
 #define actor_isOpponentBeyondButtonRange FUN_00168d60_shared_h
 #define actor_getPadSlot FUN_00171ab0_shared_h
-#define FUN_0018a7a0 FUN_0018a7a0_shared_h
+#define side_getCommandShiftTarget FUN_0018a7a0_shared_h
 #define actor_isAirborneAboveHeight FUN_0018ac80_shared_h
 #define FUN_0018acd0 FUN_0018acd0_shared_h
 #define side_getGaugeValue FUN_0018cc20_shared_h
@@ -11,7 +11,7 @@
 #undef pad_checkSlotCommand
 #undef actor_isOpponentBeyondButtonRange
 #undef actor_getPadSlot
-#undef FUN_0018a7a0
+#undef side_getCommandShiftTarget
 #undef actor_isAirborneAboveHeight
 #undef FUN_0018acd0
 #undef side_getGaugeValue
@@ -39,7 +39,7 @@ extern int FUN_00168470(char *p, int a);
 extern int actor_isOpponentBeyondButtonRange(char *p, int a);
 extern void FUN_00171810(int a, int b);
 extern int actor_isAirborneAboveHeight(char *p);
-extern int FUN_0018a7a0(char *p, int a);
+extern int side_getCommandShiftTarget(char *p, int a);
 extern int FUN_0018a8c0(char *p, int a);
 extern int side_getShiftTarget(char *p, int a);
 extern int FUN_0018ab50(char *p, int a);
@@ -96,8 +96,8 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
             if (e->flags) {
                 if (e->flags & 1) { if (!actor_isAirborneAboveHeight(self)) { e++; continue; } }
                 if (e->flags & 2) { if (!actor_isAirborneAboveHeight(self)) { e++; continue; } }
-                if (e->flags & 4) { s2 = FUN_0018a7a0(self, 0); if (s2 == 255) { e++; continue; } }
-                if (e->flags & 8) { s2 = FUN_0018a7a0(self, 1); if (s2 == 255) { e++; continue; } }
+                if (e->flags & 4) { s2 = side_getCommandShiftTarget(self, 0); if (s2 == 255) { e++; continue; } }
+                if (e->flags & 8) { s2 = side_getCommandShiftTarget(self, 1); if (s2 == 255) { e++; continue; } }
                 if (e->flags & 0x10) { s2 = FUN_0018a8c0(self, 0); if (s2 == 255) { e++; continue; } }
                 if (e->flags & 0x20) { s2 = FUN_0018a8c0(self, 1); if (s2 == 255) { e++; continue; } }
                 if (e->flags & 0x40) { s2 = side_getShiftTarget(self, 0); if (s2 == 255) { e++; continue; } }
