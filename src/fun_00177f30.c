@@ -9,7 +9,7 @@ void result_resetLoadState(void)
 {
     heap_freeAndClear((int *)g_9ba780);
     file_setUnpackDone();
-    FUN_00176cb0();
+    result_initLoadTables();
     g_9bace0 = 0;
     result_resetObjTables();
 }

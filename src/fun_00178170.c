@@ -14,7 +14,7 @@ extern short g_3637e0;
 extern short g_3637e8;
 #define P68 ((int *) g_9baf68)
 extern void FUN_0019f540(void);
-extern void FUN_001769b0(void *);
+extern void result_freeHeapPtr(void *);
 extern void heap_arenaClear(void *);
 extern void pool_freeBlockCoalesce(void *);
 
@@ -37,14 +37,14 @@ void result_clearTask(int *arg)
         if (g_3dd830[g_9bad70]) file_cancelAsyncLoad(&g_9ba790);
         st[4] = 2;
         g_9bace8 = 2;
-        if (FUN_00178040(lim)) return;
+        if (result_isTimeBudgetSpent(lim)) return;
     case 2:
-        FUN_001769b0(&g_9ba7a8);
+        result_freeHeapPtr(&g_9ba7a8);
         if (P68) {
             int r = FUN_00163df0();
             if (r == (int) P68 && FUN_00163de0() != 1) {
                 FUN_00163e00();
-                FUN_001769b0(&g_9baf68);
+                result_freeHeapPtr(&g_9baf68);
                 break;
             }
             if (P68[5]) {
@@ -52,16 +52,16 @@ void result_clearTask(int *arg)
                 g_9bd514 = 0;
             }
             *(unsigned short *) st = ((unsigned short *) P68)[2];
-            FUN_001769b0(&g_9ba7b0);
-            FUN_001769b0(&g_9baf68);
+            result_freeHeapPtr(&g_9ba7b0);
+            result_freeHeapPtr(&g_9baf68);
             st[4] = 3;
             g_9bace8 = 3;
-            if (FUN_00178040(lim)) return;
+            if (result_isTimeBudgetSpent(lim)) return;
     case 3:
             a = *(unsigned short *) st;
             for (b = *(unsigned short *) (st + 2); b < a; b++) {
-                FUN_00178090(b);
-                if (FUN_00178040(lim)) {
+                result_freeResEntry(b);
+                if (result_isTimeBudgetSpent(lim)) {
                     *(unsigned short *) (st + 2) = b + 1;
                     return;
                 }
@@ -75,7 +75,7 @@ void result_clearTask(int *arg)
         pool_freeBlockCoalesce((void *) g_9ba780);
         g_9ba780 = 0;
     }
-    if (FUN_00176a80(*(unsigned char *) &g_9bad70)) {
+    if (result_usesClearMesData(*(unsigned char *) &g_9bad70)) {
         g_9bd514 = 0;
         file_releaseMesData();
     }

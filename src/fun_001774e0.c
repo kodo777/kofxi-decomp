@@ -8,8 +8,9 @@ extern int g_9ba380[];
 extern int g_9bad78;
 extern void heap_arenaFree(int *id, unsigned addr);
 
-/* FUN_001774e0 0x1774e0, 192 bytes */
-void FUN_001774e0(void)
+/* result_onUnpackDone 0x1774e0, 192 bytes */
+/* desc: Unpack completion callback that frees the packed data, updates the entry flags and advances the read cursor. */
+void result_onUnpackDone(void)
 {
     short idx = g_3637d8;
     char *p = g_9bacf0 + idx;

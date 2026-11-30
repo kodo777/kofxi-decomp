@@ -14,8 +14,9 @@ extern void FUN_001789e0(Obj *o);
 extern void FUN_00178cf0(Obj *o);
 extern void FUN_0017a260(Obj *o);
 
-/* FUN_00176760 0x176760, 320 bytes */
-void FUN_00176760(Task *t)
+/* result_objTask 0x176760, 320 bytes */
+/* desc: DEMO_N_TASK object task that runs its script, dispatches by object kind and destroys itself on the end commands. */
+void result_objTask(Task *t)
 {
     short *s;
     Obj *o;

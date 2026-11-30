@@ -12,7 +12,7 @@ void director_resetSlots(void)
     int i;
     float f = 1.0f;
     for (i = 0; i < 256; i++) {
-        FUN_00322b00(&((Ent20 *)g_1dcc410)[i]);
+        director_clearControlSlot(&((Ent20 *)g_1dcc410)[i]);
     }
     for (i = 0; i < 512; i++) {
         director_clearSpriteSlot(&g_1dc9410[i]);

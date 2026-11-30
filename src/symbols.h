@@ -203,7 +203,7 @@ extern int            g_9ba204;       /* 0x9BA204 */
 extern int            g_9ba208;       /* 0x9BA208 */
 extern int            g_9ba20c;       /* 0x9BA20C */
 extern int            g_9ba210;       /* 0x9BA210 */
-void FUN_001760d0(void);              /* 0x1760D0 */
+void side_clearDamageRecords(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9bec78;       /* 0x9BEC78 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
@@ -503,8 +503,8 @@ extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
 extern signed char    g_9bb600[];     /* 0x9BB600 */
 extern void (*g_flagHandlers[32])(void *, int); /* 0x366240 */
 extern void (*g_flagClearHandlers[32])(void *, int); /* 0x366340 */
-extern void FUN_001756a0();
-extern void FUN_001756b0();
+extern void hud_drawCreditsStub();
+extern void hud_drawCredits();
 extern short g_9bda18;
 extern unsigned char g_9e9490; /* 0x9E9490 */
 extern unsigned char g_9e9488; /* 0x9E9488 */
@@ -714,8 +714,8 @@ typedef struct { int pad[5]; int p14; } G9bd500;
 extern G9bd500 g_9bd500; /* 0x9BD500 */
 extern int g_9bd514; /* 0x9BD514 */
 extern int g_9bda70; /* 0x9BDA70 */
-void FUN_00174cf0(int a, int b, int c);
-void FUN_00174f40();
+void hud_drawStartPrompt(int a, int b, int c);
+void hud_drawGameEntryPrompts();
 void FUN_00176db0(char *a);  /* 0x176DB0 */
 int  result_isDataLoaded(void);    /* 0x1770C0 */
 void result_resetLoadState(void);    /* 0x177F30 */

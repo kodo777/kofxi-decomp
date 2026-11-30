@@ -12,8 +12,9 @@ extern char s_3661b8[];
     r = g_3660c0[(I1) + 32]; \
     DRAW(X2, r)
 
-/* FUN_001756b0 0x1756B0, 1984 bytes */
-void FUN_001756b0(unsigned char *p)
+/* hud_drawCredits 0x1756B0, 1984 bytes */
+/* desc: Reads the two credit records and draws their labels, counts and fraction digits. */
+void hud_drawCredits(unsigned char *p)
 {
     unsigned char s[6];
     float x;

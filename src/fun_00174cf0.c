@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00174cf0 0x174CF0, 592 bytes */
-void FUN_00174cf0(int a0, int b0, int c)
+/* hud_drawStartPrompt 0x174CF0, 592 bytes */
+/* desc: Draws one of two prompt strings at fixed or per-side positions according to the entry flags and the counts in the input
+ * buffers. */
+void hud_drawStartPrompt(int a0, int b0, int c)
 {
     unsigned char *a = (unsigned char *)a0;
     unsigned char *b = (unsigned char *)b0;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00178560 0x178560, 96 bytes */
-int FUN_00178560(void)
+/* result_getExitScriptPos 0x178560, 96 bytes */
+/* desc: Returns the saved script position once the skip flag is set or the vtrans list is exhausted. */
+int result_getExitScriptPos(void)
 {
     if (g_9ba798 != 0) {
         return g_9ba7a0;

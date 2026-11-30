@@ -9,13 +9,14 @@ extern int FUN_0019f560(int);
 extern void FUN_0019f570(int, int, void *);
 extern void FUN_0019f280(int, int, int);
 
-/* FUN_00177750 0x177750, 624 bytes */
+/* result_loadPackDirectory 0x177750, 624 bytes */
 static inline int FUN_00177750_inline()
 {
   return FUN_00163e40();
 }
 
-int FUN_00177750(void)
+/* desc: Reads a file's entry count and 12-byte records from disc and copies two words per entry into a table. */
+int result_loadPackDirectory(void)
 {
   int n;
   int cnt;

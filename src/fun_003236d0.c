@@ -27,6 +27,6 @@ void director_killAllTasks(void)
             In20 *t = (*(Ent20 **)e)->f10;
             t->fC |= 0x40;
         }
-        FUN_00322b00(e);
+        director_clearControlSlot(e);
     }
 }

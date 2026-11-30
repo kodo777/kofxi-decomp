@@ -6,8 +6,9 @@ extern char g_9babe0[];
 extern char g_9bacf0[];
 extern int g_9baf70[][3];
 
-/* FUN_00177ba0 0x177BA0, 288 bytes */
-long FUN_00177ba0(void)
+/* result_getNextVtransIndex 0x177BA0, 288 bytes */
+/* desc: Returns the next resource index ready for transfer, or -1. */
+long result_getNextVtransIndex(void)
 {
     int cur = g_3637f8;
     int idx;

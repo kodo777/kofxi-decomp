@@ -28,7 +28,7 @@ extern char s_3de6d8[];
 /* desc: Script command that creates a DEMO_N_TASK object task with its own script data. */
 Hdr *result_cmdCreateObjTask(Hdr *h, Src *s)
 {
-    Task  *t = task_create(FUN_00176760, s_3de6d8, h->id, 216, 0);
+    Task  *t = task_create(result_objTask, s_3de6d8, h->id, 216, 0);
     TData *d;
     int   *p;
     mem_setBytes(t->work, 0, 216);

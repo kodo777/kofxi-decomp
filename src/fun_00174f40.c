@@ -9,7 +9,8 @@ extern char s_366150[];
 extern char s_366148[];
 extern void hud_stepEntryCountdown(int, float, float);
 
-void FUN_00174f40()
+/* desc: Draws each side's in-game entry prompt and runs its countdown according to the side entry bits. */
+void hud_drawGameEntryPrompts()
 {
     int i;
     float x, y;

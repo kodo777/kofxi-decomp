@@ -12,13 +12,15 @@ char result_hasClearResGroup(int c)
 {
     return g_ctype_tbl[c & 0xff] & 2;
 }
-/* FUN_00176a50 0x176A50, 48 bytes */
-char FUN_00176a50(int c)
+/* result_hasClearResSecondKey 0x176A50, 48 bytes */
+/* desc: Tests flag bit 2 of a character, which makes the clear resource lookup also match the second key. */
+char result_hasClearResSecondKey(int c)
 {
     return g_ctype_tbl[c & 0xff] & 4;
 }
-/* FUN_00176a80 0x176A80, 48 bytes */
-char FUN_00176a80(int c)
+/* result_usesClearMesData 0x176A80, 48 bytes */
+/* desc: Tests flag bit 3 of a character, which makes the clear demo release message data when it unloads. */
+char result_usesClearMesData(int c)
 {
     return g_ctype_tbl[c & 0xff] & 8;
 }

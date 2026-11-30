@@ -2,8 +2,9 @@
 
 extern short g_3637f0;
 
-/* FUN_00176bf0 0x176BF0, 192 bytes */
-void FUN_00176bf0(char *a, int b)
+/* result_fillResIndexTable 0x176BF0, 192 bytes */
+/* desc: Stores the resource indices of the script's read and vtrans commands into the table and resets both cursors. */
+void result_fillResIndexTable(char *a, int b)
 {
     char *p = a + b;
     int i = 0;

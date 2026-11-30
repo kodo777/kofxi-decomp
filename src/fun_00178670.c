@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-/* FUN_00178670 0x178670, 128 bytes */
-void FUN_00178670(float *p)
+/* gfx_initQuadParams 0x178670, 128 bytes */
+/* desc: Initialises a quad parameter block with zero corner offsets and unit scale. */
+void gfx_initQuadParams(float *p)
 {
-    FUN_001786f0(p, 0, 0.0f, 0.0f);
-    FUN_001786f0(p, 1, 0.0f, 0.0f);
-    FUN_001786f0(p, 2, 0.0f, 0.0f);
-    FUN_001786f0(p, 3, 0.0f, 0.0f);
-    FUN_00178720(p, 1.0f, 1.0f);
+    gfx_setQuadCornerOffset(p, 0, 0.0f, 0.0f);
+    gfx_setQuadCornerOffset(p, 1, 0.0f, 0.0f);
+    gfx_setQuadCornerOffset(p, 2, 0.0f, 0.0f);
+    gfx_setQuadCornerOffset(p, 3, 0.0f, 0.0f);
+    gfx_setQuadScale(p, 1.0f, 1.0f);
 }

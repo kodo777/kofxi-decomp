@@ -9,5 +9,5 @@ void side_resetDamageState(void)
     g_9ba210 = 0;
     g_9ba200 = 0;
     g_9ba204 = 0;
-    FUN_001760d0();
+    side_clearDamageRecords();
 }

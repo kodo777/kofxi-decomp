@@ -13,8 +13,9 @@ typedef struct {
 
 extern Grp g_unk9B9E60[4];
 
-/* FUN_001760d0 0x1760D0, 240 bytes */
-void FUN_001760d0(void)
+/* side_clearDamageRecords 0x1760D0, 240 bytes */
+/* desc: Zeroes the four damage record groups that side_pushDamageRecord fills. */
+void side_clearDamageRecords(void)
 {
     int j, i;
     for (i = 0; i < 4; i++) {

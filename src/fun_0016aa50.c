@@ -41,7 +41,7 @@ void gfx_slideBoxTask(int *arg)
     p[3].a = 16.0f;
     p[3].b = b->id;
     gfx_queuePolygon((void *)v, 4);
-    r0 = FUN_00178990(b->p, &b->x, b->d) & 0xff;
-    r1 = FUN_00178990(b->q, &b->y, b->d) & 0xff;
+    r0 = gfx_stepFixedToward(b->p, &b->x, b->d) & 0xff;
+    r1 = gfx_stepFixedToward(b->q, &b->y, b->d) & 0xff;
     if (((r0 + r1) & 0xff) == 2) g_9b4820 |= 1;
 }

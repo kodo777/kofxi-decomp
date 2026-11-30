@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00177f10 0x177F10, 32 bytes */
-int FUN_00177f10(unsigned short idx)
+/* result_getResData 0x177F10, 32 bytes */
+/* desc: Returns the unpacked data pointer of a resource index. */
+int result_getResData(unsigned short idx)
 {
     return g_9ba580[idx];
 }

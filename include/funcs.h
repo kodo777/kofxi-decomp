@@ -580,8 +580,8 @@ void actor_resetDrawQueue(void);                                                
 void actor_flushDrawQueue(void);                                                                   /* 0x1739C0 */
 int actor_initSpriteLayers(char *, int);                                                             /* 0x173AC0 */
 int actor_copySpriteLayer(unsigned char *, unsigned char *);                                        /* 0x173B90 */
-void FUN_00174c70(int, int, int);                                                          /* 0x174C70 */
-void FUN_001755e0(unsigned char *, void *);                                                /* 0x1755E0 */
+void hud_drawEntryPrompts(int, int, int);                                                          /* 0x174C70 */
+void hud_updateCredits(unsigned char *, void *);                                                /* 0x1755E0 */
 void scene_requestId06(void);                                                                   /* 0x175E70 */
 void side_resetDamageState(void);                                                                   /* 0x175EB0 */
 void scene_debugStageSelect(void);                                                                   /* 0x175EE0 */
@@ -592,35 +592,35 @@ void result_loadCheckLoad(int);                                                 
 void result_loadWaitLoad(int);                                                                    /* 0x1764F0 */
 void result_loadWaitBankLoad(int);                                                                    /* 0x176580 */
 void result_createMessTask(void);                                                                   /* 0x1765D0 */
-void FUN_00176760(Task *);                                                                 /* 0x176760 */
+void result_objTask(Task *);                                                                 /* 0x176760 */
 void result_createTask(int, long);                                                         /* 0x1768A0 */
 signed char result_hasClearVariant(unsigned char);                                                   /* 0x1769F0 */
 char result_hasClearResGroup(int);                                                                    /* 0x176A20 */
-char FUN_00176a50(int);                                                                    /* 0x176A50 */
-char FUN_00176a80(int);                                                                    /* 0x176A80 */
-void FUN_00176ab0(char *);                                                                 /* 0x176AB0 */
-void FUN_00176bf0(char *, int);                                                            /* 0x176BF0 */
-void FUN_00176cb0(void);                                                                   /* 0x176CB0 */
-void FUN_00177420(void);                                                                   /* 0x177420 */
-void FUN_001774e0(void);                                                                   /* 0x1774E0 */
-void FUN_001779c0(void);                                                                   /* 0x1779C0 */
-long FUN_00177ba0(void);                                                                   /* 0x177BA0 */
+char result_hasClearResSecondKey(int);                                                                    /* 0x176A50 */
+char result_usesClearMesData(int);                                                                    /* 0x176A80 */
+void result_buildResIndexTable(char *);                                                                 /* 0x176AB0 */
+void result_fillResIndexTable(char *, int);                                                            /* 0x176BF0 */
+void result_initLoadTables(void);                                                                   /* 0x176CB0 */
+void result_behindReadTask(void);                                                                   /* 0x177420 */
+void result_onUnpackDone(void);                                                                   /* 0x1774E0 */
+void result_behindVtransTask(void);                                                                   /* 0x1779C0 */
+long result_getNextVtransIndex(void);                                                                   /* 0x177BA0 */
 void result_createClearTask(void);                                                                   /* 0x177DE0 */
-int FUN_00177f10(unsigned short);                                                          /* 0x177F10 */
+int result_getResData(unsigned short);                                                          /* 0x177F10 */
 void result_createReadTasks(void);                                                                   /* 0x177F70 */
-int FUN_00178040(unsigned int);                                                            /* 0x178040 */
-void FUN_00178090(unsigned short);                                                         /* 0x178090 */
+int result_isTimeBudgetSpent(unsigned int);                                                            /* 0x178040 */
+void result_freeResEntry(unsigned short);                                                         /* 0x178090 */
 void result_clearTask(int *);                                                                  /* 0x178170 */
 void result_clearFlag(void);                                                               /* 0x178450 */
 signed char result_getClearState(void);                                                            /* 0x178460 */
 int result_getClearResGroupId(int, int);                                                                /* 0x178470 */
-int FUN_00178560(void);                                                                    /* 0x178560 */
+int result_getExitScriptPos(void);                                                                    /* 0x178560 */
 void result_setId(short);                                                                  /* 0x1785C0 */
 void gfx_loadImagePalette(char *, int, short);                                                     /* 0x1785D0 */
-void FUN_00178670(float *);                                                                /* 0x178670 */
-void FUN_001786f0(float *, unsigned char, float, float);                                   /* 0x1786F0 */
-void FUN_00178720(float *, float, float);                                                  /* 0x178720 */
-int FUN_00178990(int, int *, int);                                                         /* 0x178990 */
+void gfx_initQuadParams(float *);                                                                /* 0x178670 */
+void gfx_setQuadCornerOffset(float *, unsigned char, float, float);                                   /* 0x1786F0 */
+void gfx_setQuadScale(float *, float, float);                                                  /* 0x178720 */
+int gfx_stepFixedToward(int, int *, int);                                                         /* 0x178990 */
 void gfx_drawWhiteFade(int);                                                                    /* 0x17A3D0 */
 char *result_cmdReleaseSlot(short *);                                                               /* 0x17A430 */
 void *FUN_0017a4a0(short *);                                                               /* 0x17A4A0 */
@@ -1403,7 +1403,7 @@ int math_getDecimalDigit(int, int);                                             
 void FUN_00322180(void);                                                                   /* 0x322180 */
 void file_freeExtraBlocks(void);                                                                   /* 0x322A70 */
 unsigned short director_getBankSpriteBase(int);                                                          /* 0x322AE0 */
-void FUN_00322b00(void *);                                                                 /* 0x322B00 */
+void director_clearControlSlot(void *);                                                                 /* 0x322B00 */
 void director_resetSlots(void);                                                                   /* 0x322B60 */
 float director_getSpriteDepth(int, int);                                                              /* 0x322E60 */
 void director_setBattleDepthRamp(unsigned short, unsigned short, float, float);                           /* 0x3231A0 */

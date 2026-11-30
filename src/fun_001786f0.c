@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001786f0 0x1786F0, 48 bytes */
-void FUN_001786f0(float *p, unsigned char i, float x, float y)
+/* gfx_setQuadCornerOffset 0x1786F0, 48 bytes */
+/* desc: Sets the x and y offset of one of the four quad corners. */
+void gfx_setQuadCornerOffset(float *p, unsigned char i, float x, float y)
 {
     if (i < 4) {
         float *q = p + i * 2;

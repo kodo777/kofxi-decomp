@@ -7,7 +7,8 @@ extern int heap_arenaAlloc(void *, int);
 
 #pragma push
 #pragma opt_propagation off
-int FUN_00177e30(unsigned short idx) {
+/* desc: Allocates an entry's transfer buffer from its unpacked header if it does not have one. */
+int result_allocVtransBuffer(unsigned short idx) {
     unsigned char *s;
     int *e;
     int n;

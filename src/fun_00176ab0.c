@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-extern int FUN_00176ae0(void);
+extern int result_allocResIndexTable(void);
 
-/* FUN_00176ab0 0x176AB0, 48 bytes */
-void FUN_00176ab0(char *a)
+/* result_buildResIndexTable 0x176AB0, 48 bytes */
+/* desc: Allocates and fills the resource index table from a demo script. */
+void result_buildResIndexTable(char *a)
 {
-    FUN_00176bf0(a, FUN_00176ae0());
+    result_fillResIndexTable(a, result_allocResIndexTable());
 }

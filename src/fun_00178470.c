@@ -4,7 +4,7 @@
 /* desc: Looks up the clear-demo resource id for a character, also matching the variant for characters that have flag bit 2. */
 int result_getClearResGroupId(int a, int b)
 {
-    unsigned i;    if (FUN_00176a50(a & 0xff)) {
+    unsigned i;    if (result_hasClearResSecondKey(a & 0xff)) {
         for (i = 0; i < 15; i++) {
             if ((signed char)a == g_3dd770[i].k0 && (signed char)b == g_3dd770[i].k1)
                 return g_3dd770[i].v;

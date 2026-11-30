@@ -6,8 +6,9 @@ extern char *g_9ba7a0p;
 extern void *heap_arenaAlloc(void *, int);
 extern void FUN_0019f5a0(void *, int, int);
 
-/* FUN_00176ae0 0x176AE0, 272 bytes */
-int FUN_00176ae0(char *p)
+/* result_allocResIndexTable 0x176AE0, 272 bytes */
+/* desc: Counts the read and vtrans commands in a script, allocates the index table and returns the script offset. */
+int result_allocResIndexTable(char *p)
 {
     int a;
     int b;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00178040 0x178040, 80 bytes */
-int FUN_00178040(unsigned int a)
+/* result_isTimeBudgetSpent 0x178040, 80 bytes */
+/* desc: Returns nonzero once the time elapsed since the stored timestamp reaches the given budget. */
+int result_isTimeBudgetSpent(unsigned int a)
 {
     int g = g_9bda28;
     int r = sys_getTimeMicros();

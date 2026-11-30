@@ -4,8 +4,9 @@ void FUN_0031a9d0(int a, int b, int c, int d, int e, int f, unsigned char g, int
 typedef struct { float f[10]; } V10;
 void gfx_queueScaledSprite(unsigned int a, unsigned int b, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k, float x, float y, float z);
 
-/* FUN_00178730 0x178730, 400 bytes */
-void FUN_00178730(short *a0, int **a1, int a2, int a3, int a4, int a5, V10 *p, float f0, float f1, float f2, float f3, float f4)
+/* gfx_queueStringQuad 0x178730, 400 bytes */
+/* desc: Queues one textured or scaled sprite quad for gfx_drawString using the quad parameter block. */
+void gfx_queueStringQuad(short *a0, int **a1, int a2, int a3, int a4, int a5, V10 *p, float f0, float f1, float f2, float f3, float f4)
 {
     V10 v;
     v = *p;

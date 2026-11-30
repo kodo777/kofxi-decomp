@@ -19,14 +19,15 @@ extern unsigned g_9bae00;
 extern void result_runScript(Ctx176 *);
 extern void result_endMessTask(unsigned);
 
-/* FUN_00176690 0x176690, 208 bytes */
-void FUN_00176690(Arg176 *arg)
+/* result_messLoop 0x176690, 208 bytes */
+/* desc: State entered after the bank load that frees finished resources and runs the demo message script until it ends. */
+void result_messLoop(Arg176 *arg)
 {
     Ctx176 *c = arg->f10;
     int v;
 
     if (*(signed char *)&g_9bb578 == 0) {
-        v = FUN_00178560();
+        v = result_getExitScriptPos();
         if (v != 0) {
             c->fb4 = 1;
             c->fb8 &= ~0x10;
