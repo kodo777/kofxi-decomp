@@ -3,8 +3,9 @@
 typedef struct N9f { struct N9f *prev; struct N9f *next; unsigned addr; int state; unsigned size; } N9f;
 extern struct { N9f *head; int pad; } g_9eb8a4[];
 
-/* FUN_001a5270 0x1A5270, 288 bytes */
-int FUN_001a5270(int *id, unsigned sz)
+/* heap_arenaAlloc 0x1A5270, 288 bytes */
+/* desc: First-fit allocates a 64-byte-rounded block from the arena selected by id. */
+int heap_arenaAlloc(int *id, unsigned sz)
 {
     N9f *p = g_9eb8a4[*id].head;
     N9f *n;

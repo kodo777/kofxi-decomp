@@ -13,7 +13,7 @@ void net_authErrorConfirmLoop(void)
         if (FUN_00343180() != 0) {
             FUN_002099d0(FUN_00346930);
         } else {
-            FUN_001a4810(2);
+            net_loadDnasMessageData(2);
             g_1de4378 = 1;
             task_setOrCreate(func_00312370, 1);
             FUN_002099d0(net_authRetryPromptLoop);

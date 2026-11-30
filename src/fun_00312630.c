@@ -9,7 +9,7 @@ extern short g_1dfbe92;
 void net_authErrorInit(void)
 {
     net_resetLinkCheck();
-    FUN_001a4810(g_1dfbe90);
+    net_loadDnasMessageData(g_1dfbe90);
     if (g_1dfbe90 != 0) {
         task_setOrCreate(net_authErrorScreenTask, 1);
     } else {

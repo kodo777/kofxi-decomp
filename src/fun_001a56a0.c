@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-void FUN_001a56a0(int *a, int n)
+/* desc: Splits a block node at a given size and marks the remainder as used. */
+void heap_splitBlock(int *a, int n)
 {
     int rest = a[4] - n;
     int *p = pool_allocSlot9eb900();

@@ -5,7 +5,7 @@ extern void FUN_002099d0(void (*fn)(void));
 /* desc: Loads the first screen, creates its display task and switches to the authentication init state. */
 void net_authStart(void)
 {
-    FUN_001a4810(1);
+    net_loadDnasMessageData(1);
     task_setOrCreate(net_authScreenTask, 1);
     FUN_002099d0(FUN_00312410);
 }

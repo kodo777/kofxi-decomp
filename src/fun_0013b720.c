@@ -4,7 +4,7 @@
 #include "../include/scene.h"
 extern unsigned char FUN_0013b010(unsigned char a, int b);
 extern void FUN_00311270(void *p, int a);
-extern void FUN_00321410(void *p, int a);
+extern void scene_GamePlayLoadMemberNow(void *p, int a);
 extern unsigned char g_3d985f[];
 
 /* side_setChallengeCpuTripleChara 0x13B720, 368 bytes */
@@ -48,8 +48,8 @@ void side_setChallengeCpuTripleChara(void)
     a->member[1].pad02[0] = r;
     a->member[2].m05 = r;
     a->member[2].pad02[0] = r;
-    FUN_00321410(&a->member[0], (unsigned char)t);
-    FUN_00321410(&a->member[1], (unsigned char)t + 1);
-    FUN_00321410(&a->member[2], (unsigned char)t + 2);
+    scene_GamePlayLoadMemberNow(&a->member[0], (unsigned char)t);
+    scene_GamePlayLoadMemberNow(&a->member[1], (unsigned char)t + 1);
+    scene_GamePlayLoadMemberNow(&a->member[2], (unsigned char)t + 2);
     snd_reloadAllMemberBanks();
 }

@@ -3,8 +3,9 @@
 extern unsigned char g_9e9700[];
 extern int g_9e9708[];
 
-/* FUN_0032d2a0 0x32D2A0, 96 bytes */
-int FUN_0032d2a0(unsigned int id)
+/* file_findCachedCharaData 0x32D2A0, 96 bytes */
+/* desc: Returns the cached data block for a character id from the three-entry cache, or 0. */
+int file_findCachedCharaData(unsigned int id)
 {
     int i;
     id &= 0xff;

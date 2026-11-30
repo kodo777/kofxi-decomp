@@ -6,7 +6,7 @@ extern void FUN_002099d0(void (*fn)(void));
 void FUN_00209ab0(void)
 {
     FUN_00225ef8(0);
-    FUN_001a47c0(0);
+    net_loadKddiMessageData(0);
     task_setOrCreate(FUN_00209830, 1);
     g_1dfbe90 = 4;
     FUN_002099d0(FUN_00209b00);

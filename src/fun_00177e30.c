@@ -3,7 +3,7 @@
 extern char g_9bacf0[];
 extern int g_9baf70[][3];
 extern int g_9bad78;
-extern int FUN_001a5270(void *, int);
+extern int heap_arenaAlloc(void *, int);
 
 #pragma push
 #pragma opt_propagation off
@@ -21,7 +21,7 @@ int FUN_00177e30(unsigned short idx) {
     if (e[0] == 0) {
         s = (unsigned char *)g_9ba580[idx];
         n = s[20] * s[21];
-        p = FUN_001a5270(&g_9bad78, (sz * n + 31) & ~31);
+        p = heap_arenaAlloc(&g_9bad78, (sz * n + 31) & ~31);
         if (p != 0) {
             e[0] = p;
             e[1] = n;

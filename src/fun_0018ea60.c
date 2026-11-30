@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0032d010(void *a, int n);
+extern void file_buildCharaUniPath(void *a, int n);
 extern int file_getPackEntry(int, int);
 extern int file_loadDataSync(void *a, int b);
 extern void FUN_0018ec60(int a, int b);
@@ -22,7 +22,7 @@ int FUN_0018ea60(int a)
         return 1;
     }
     g_9bbc40[id] = s;
-    FUN_0032d010(buf, id);
+    file_buildCharaUniPath(buf, id);
     if (id == 48) {
         F78(s) = file_getPackEntry(5, 12);
     } else if (id == 49) {
@@ -30,10 +30,10 @@ int FUN_0018ea60(int a)
     } else if (id == 40) {
         F78(s) = file_getPackEntry(5, 11);
     } else {
-        r = FUN_0032d2a0(id);
+        r = file_findCachedCharaData(id);
         if (r != 0) {
-            F78(s) = FUN_001a4e80(r);
-            FUN_0032d300(id);
+            F78(s) = heap_relocateBlock(r);
+            file_freeCachedCharaData(id);
         } else {
             F78(s) = heap_allocFirstFit64(0x183800);
             file_loadDataSync(buf, F78(s));

@@ -8,7 +8,8 @@ typedef struct MemBlk {
     unsigned int size;
 } MemBlk;
 
-int FUN_001a4c80(int a)
+/* desc: Allocates a 64-byte-rounded block from the end of the last free heap block that is large enough. */
+int heap_allocFromTop64(int a)
 {
     unsigned int sz = a;
     MemBlk *p = (MemBlk *)g_9eb8f0;

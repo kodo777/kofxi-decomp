@@ -28,7 +28,7 @@ void func_003505E0(void)
     slots_releaseAll();
     slots_resetGlobals();
     FUN_001a4610(0);
-    FUN_001a4910();
+    net_loadBbmMenuData();
     g_9bd9c0 = 0;
     task_setOrCreate(FUN_003433f0, 0);
     FUN_001272d8(buf, 0, 84);

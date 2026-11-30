@@ -2,8 +2,9 @@
 
 extern unsigned char g_3d3f10[][2];
 
-/* FUN_00342800 0x342800, 160 bytes */
-void FUN_00342800(int a, int b)
+/* scene_GalleryUnlockClearEntry 0x342800, 160 bytes */
+/* desc: Marks the second-part gallery entry matching an id and variant as unlocked and flags a save. */
+void scene_GalleryUnlockClearEntry(int a, int b)
 {
     int i;
     int found = -1;

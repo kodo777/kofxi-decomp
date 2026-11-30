@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a4740 0x1A4740, 128 bytes */
-void FUN_001a4740(int a)
+/* menu_loadMcMessageData 0x1A4740, 128 bytes */
+/* desc: Loads the MC message data file (PG00, PG01 or MC%02X) for a message id into the shared menu buffer. */
+void menu_loadMcMessageData(int a)
 {
     char buf[256];
 

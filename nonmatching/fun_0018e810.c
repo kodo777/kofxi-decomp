@@ -1,14 +1,14 @@
 /* NON-MATCHING best attempt: best 98.5%: same size now; else-branch p = (int *)((int)&g_charRes[0].f78 + off) (int add, not char* add) defeats CW's CSE and gives the target's lui/addiu g_charRes+0x78 + addu s0,v1,s1 recompute (94.6 -> 98.5%). Only s-regs left: target s1=off s2=s/id s3=r, ours s1=r s2=off s3=s/id (plus a0/a1 swap for (u16)a and (u8)s at the top). Next: local declaration order (off/s/r), s as int, r computed before off, permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0032d2a0 FUN_0032d2a0_shared_h
+#define file_findCachedCharaData FUN_0032d2a0_shared_h
 #include "symbols.h"
-#undef FUN_0032d2a0
+#undef file_findCachedCharaData
 #include "charres.h"
 
 extern int g_9bd430[];
-extern void FUN_0032d010(void *a, int n);
+extern void file_buildCharaUniPath(void *a, int n);
 extern int file_getPackEntry(int, int);
-extern int FUN_0032d2a0(int id);
+extern int file_findCachedCharaData(int id);
 extern void file_createLoadFileToBufferTask(void *buf, int *tbl, int *out);
 extern void FUN_0018ec60(int a, int b);
 
@@ -40,7 +40,7 @@ int FUN_0018e810(int a)
             id = a;
             p = (int *)((char *)&g_charRes[0].f78 + off);
             *p = 0;
-            FUN_0032d010(buf, id);
+            file_buildCharaUniPath(buf, id);
             if (id == 48) {
                 *p = file_getPackEntry(5, 12);
                 ST(r) = 2;
@@ -51,10 +51,10 @@ int FUN_0018e810(int a)
                 *p = file_getPackEntry(5, 11);
                 ST(r) = 2;
             } else {
-                v = FUN_0032d2a0(id);
+                v = file_findCachedCharaData(id);
                 if (v != 0) {
-                    *p = FUN_001a4e80(v);
-                    FUN_0032d300(id);
+                    *p = heap_relocateBlock(v);
+                    file_freeCachedCharaData(id);
                     ST(r) = 2;
                 } else {
                     p = (int *)((int)&g_charRes[0].f78 + off);

@@ -5,7 +5,7 @@ extern unsigned char g_9e9700[];
 extern int g_9e9708[];
 extern int g_9bd430[];
 extern void file_createLoadFileToBufferTask(char *a0, int *out, int *a2);
-extern void FUN_0032d010(char *a, int n);
+extern void file_buildCharaUniPath(char *a, int n);
 
 #define ODD(src) \
         if (FUN_0032d390() == 0) { \
@@ -17,15 +17,15 @@ extern void FUN_0032d010(char *a, int n);
             g_1dcf360 = g_1dcf360 + 2; \
             break; \
         } \
-        if (FUN_0032d2a0(s0)) { \
+        if (file_findCachedCharaData(s0)) { \
             g_1dcf360 = g_1dcf360 + 2; \
             break; \
         } \
         if (file_getLoadStatus(0, 0) == -1) { \
-            FUN_0032d010(buf, s0); \
+            file_buildCharaUniPath(buf, s0); \
             i = FUN_0032d3d0(); \
             p = &g_9e9708[i]; \
-            *p = FUN_001a4c80(0x183800); \
+            *p = heap_allocFromTop64(0x183800); \
             g_9e9700[i] = s0; \
             file_createLoadFileToBufferTask(buf, g_9bd430, p); \
             g_1dcf360 = g_1dcf360 + 1; \

@@ -4,7 +4,7 @@ extern void FUN_0019f380();
 extern void snd_resetSideCharaBanks(void);
 extern int FUN_0018e810(int);
 extern void heap_getFreeStats(int *a, int *b);
-extern int FUN_003212a0(int, int);
+extern int scene_GamePlayLoadMemberStep(int, int);
 extern void charRes_get(int);
 extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
 extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
@@ -26,7 +26,7 @@ int scene_GamePlayLoadResources(unsigned char *s)
     switch (*s) {
     case 0:
         FUN_0019f380(1);
-        if (FUN_00321490(0x30)) {
+        if (scene_GamePlayLoadCommonSpriteStep(0x30)) {
             snd_resetSideCharaBanks();
             (*s)++;
         }
@@ -49,37 +49,37 @@ int scene_GamePlayLoadResources(unsigned char *s)
         }
         break;
     case 4:
-        if (FUN_003212a0(g_1dc03c0[0], g_1dc03a0[0])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[0], g_1dc03a0[0])) {
             g_1dc03d8 = 0;
             (*s)++;
         }
         break;
     case 5:
-        if (FUN_003212a0(g_1dc03c0[1], g_1dc03a0[4])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[1], g_1dc03a0[4])) {
             g_1dc03d8 = 0;
             (*s)++;
         }
         break;
     case 6:
-        if (FUN_003212a0(g_1dc03c0[2], g_1dc03a0[8])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[2], g_1dc03a0[8])) {
             g_1dc03d8 = 0;
             (*s)++;
         }
         break;
     case 7:
-        if (FUN_003212a0(g_1dc03c0[3], g_1dc03a0[12])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[3], g_1dc03a0[12])) {
             g_1dc03d8 = 0;
             (*s)++;
         }
         break;
     case 8:
-        if (FUN_003212a0(g_1dc03c0[4], g_1dc03a0[16])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[4], g_1dc03a0[16])) {
             g_1dc03d8 = 0;
             (*s)++;
         }
         break;
     case 9:
-        if (FUN_003212a0(g_1dc03c0[5], g_1dc03a0[20])) {
+        if (scene_GamePlayLoadMemberStep(g_1dc03c0[5], g_1dc03a0[20])) {
             g_1dc03d8 = 0;
             (*s)++;
         }

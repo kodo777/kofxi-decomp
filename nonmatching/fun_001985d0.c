@@ -6,7 +6,7 @@
 
 
 extern char s_3de988[];
-extern void *FUN_001a5270(void *, unsigned);
+extern void *heap_arenaAlloc(void *, unsigned);
 extern void file_unpackLzTask(void);
 extern void *FUN_0019f5c0(void *p, int v, int n);
 
@@ -16,7 +16,7 @@ void *FUN_001985d0(H1985d0 *a0, int a1, void *a2, int a3)
 {
     int s0 = a0->sz;
     unsigned n = (s0 + 32) & ~31;
-    void *v = FUN_001a5270(a2, n);
+    void *v = heap_arenaAlloc(a2, n);
     if (v) {
         char *p;
         g_9bd4b0 = 0;

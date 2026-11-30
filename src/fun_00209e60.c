@@ -18,7 +18,7 @@ void FUN_00209e80(int a)
         FUN_001a48c0(59);
         task_setOrCreate(FUN_00209830, 1);
     } else {
-        FUN_001a47c0(g_1dfbe90);
+        net_loadKddiMessageData(g_1dfbe90);
         task_setOrCreate(FUN_00209840, 1);
     }
     g_1dfbe92 = 30;

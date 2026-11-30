@@ -15,7 +15,7 @@ extern short g_3637e8;
 #define P68 ((int *) g_9baf68)
 extern void FUN_0019f540(void);
 extern void FUN_001769b0(void *);
-extern void FUN_001a57f0(void *);
+extern void heap_arenaClear(void *);
 extern void pool_freeBlockCoalesce(void *);
 
 /* result_clearTask 0x178170, 736 bytes */
@@ -71,7 +71,7 @@ void result_clearTask(int *arg)
         }
     }
     if (g_9ba780) {
-        FUN_001a57f0(g_9bad78);
+        heap_arenaClear(g_9bad78);
         pool_freeBlockCoalesce((void *) g_9ba780);
         g_9ba780 = 0;
     }

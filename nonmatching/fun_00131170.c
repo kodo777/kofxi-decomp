@@ -67,7 +67,7 @@ void FUN_00131170(int arg)
         }
         g_415bf8 = 0;
     case 0x10:
-        file_setPackSlot(1, FUN_0032cf10(s_3dc4f0, 0x600000));
+        file_setPackSlot(1, file_loadFileToNewBlock(s_3dc4f0, 0x600000));
         {
             int *p = g_4159c0;
             unsigned k;

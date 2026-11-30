@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00307800 0x307800, 112 bytes */
-void FUN_00307800(int a)
+/* gfx_setStillFadeByFrame 0x307800, 112 bytes */
+/* desc: Sets the still image brightness from the frame number, fading in and then out. */
+void gfx_setStillFadeByFrame(int a)
 {
     g_1d11d48 = 0x80;
     if (a < 0x20) {

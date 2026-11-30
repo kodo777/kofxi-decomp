@@ -1,35 +1,35 @@
-/* NON-MATCHING best attempt: best 95.3%: parked tier 2026-11-26, 6 checks: opt_dead_code off pragma (the optsweep hint) is worse, 85.6% (loops lose strength reduction, the dead copies are still dropped); separate size local, separate locals for the result_getClearResGroupId/FUN_001a5270 results: unchanged 95.3%; early returns (inverted first condition becomes a sltiu range check, 89.8%); loops as static inline helpers with return inside the loop and *out param: 95.0%, dead copies still dropped. LEAD: saved regs go in reverse declaration order (locals in order size,h,var,s2,id gave id=s0,s2=s1,var=s2,p=s3, 93.9%), so keep id,s2,var order and add a local copy of p declared LAST (char *q = p; use q for p[0xbc]/p[0xbd]/result_selectClearVariant and the size) to get target q/size=s0, var=s1; dead delay-slot copies (0x176F2C, 0x176F5C, 0x177048) and nops (0x176EEC, 0x176F3C) still unexplained. Code below is the 95.3% version. */
+/* NON-MATCHING best attempt: best 95.3%: parked tier 2026-11-26, 6 checks: opt_dead_code off pragma (the optsweep hint) is worse, 85.6% (loops lose strength reduction, the dead copies are still dropped); separate size local, separate locals for the result_getClearResGroupId/heap_arenaAlloc results: unchanged 95.3%; early returns (inverted first condition becomes a sltiu range check, 89.8%); loops as static inline helpers with return inside the loop and *out param: 95.0%, dead copies still dropped. LEAD: saved regs go in reverse declaration order (locals in order size,h,var,s2,id gave id=s0,s2=s1,var=s2,p=s3, 93.9%), so keep id,s2,var order and add a local copy of p declared LAST (char *q = p; use q for p[0xbc]/p[0xbd]/result_selectClearVariant and the size) to get target q/size=s0, var=s1; dead delay-slot copies (0x176F2C, 0x176F5C, 0x177048) and nops (0x176EEC, 0x176F3C) still unexplained. Code below is the 95.3% version. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define result_hasClearVariant FUN_001769f0_shared_h
 #define result_hasClearResGroup FUN_00176a20_shared_h
 #define result_getClearResGroupId FUN_00178470_shared_h
 #define result_selectClearVariant FUN_0017a530_shared_h
 #define file_loadResGroupStub FUN_0018d6f0_shared_h
-#define FUN_001a54f0 FUN_001a54f0_shared_h
-#define FUN_001a5710 FUN_001a5710_shared_h
+#define heap_arenaResize FUN_001a54f0_shared_h
+#define heap_arenaSplitPack FUN_001a5710_shared_h
 #define FUN_0032d220 FUN_0032d220_shared_h
-#define FUN_00342800 FUN_00342800_shared_h
+#define scene_GalleryUnlockClearEntry FUN_00342800_shared_h
 #include "symbols.h"
 #undef result_hasClearVariant
 #undef result_hasClearResGroup
 #undef result_getClearResGroupId
 #undef result_selectClearVariant
 #undef file_loadResGroupStub
-#undef FUN_001a54f0
-#undef FUN_001a5710
+#undef heap_arenaResize
+#undef heap_arenaSplitPack
 #undef FUN_0032d220
-#undef FUN_00342800
+#undef scene_GalleryUnlockClearEntry
 extern void FUN_001284a8(char *, ...);
 extern char g_9bad78[];
 extern int g_9ba780, g_9ba7a8;
 extern unsigned char g_loadTbl4[];
 extern int g_loadTbl8[];
 extern int FUN_001a5130(char *, int, int);
-extern int FUN_001a5270(char *, int);
+extern int heap_arenaAlloc(char *, int);
 extern int file_loadDataFile(int, int, int);
-extern int FUN_001a54f0(char *, int, int);
-extern int FUN_001a5710(char *, int);
-extern void FUN_00342800(int, int);
+extern int heap_arenaResize(char *, int, int);
+extern int heap_arenaSplitPack(char *, int);
+extern void scene_GalleryUnlockClearEntry(int, int);
 extern void FUN_0032d220(void);
 extern int result_getClearResGroupId(signed char, signed char);
 extern void result_selectClearVariant(void *);
@@ -80,7 +80,7 @@ void FUN_00176db0(char *p)
             g_9ba7a8 = 0;
             return;
         }
-        FUN_00342800(id, var);
+        scene_GalleryUnlockClearEntry(id, var);
         FUN_0032d220();
         FUN_001284a8(g_3de670);
         p = (char *)((g_sizeTbl[id] + 31) & ~31);
@@ -92,9 +92,9 @@ void FUN_00176db0(char *p)
                 file_resetLoadStatus();
                 file_loadResGroupStub(g_3dd858, var, 3);
             }
-            var = FUN_001a5270(g_9bad78, (int)p);
-            FUN_001a54f0(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)file_loadDataSync((void *)s2, var));
-            FUN_001a5710(g_9bad78, var);
+            var = heap_arenaAlloc(g_9bad78, (int)p);
+            heap_arenaResize(g_9bad78, var, g_flagTbl[id] ? file_loadDataFile(s2, var, (int)p) : (int)file_loadDataSync((void *)s2, var));
+            heap_arenaSplitPack(g_9bad78, var);
             file_setPackSlot(0, var);
             g_9baf68 = (char *)file_getPackEntry(0, 0);
         }

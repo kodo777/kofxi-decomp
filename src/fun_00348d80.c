@@ -6,7 +6,7 @@ extern void FUN_003433f0(void);
 void FUN_00348d80(void)
 {
     FUN_001a4610(0);
-    FUN_001a4910();
+    net_loadBbmMenuData();
     g_9bd9c0 = 0;
     g_gameMode = 12;
     task_setOrCreate(FUN_003433f0, 0);

@@ -9,7 +9,7 @@ extern void (*g_1dfbe80)(void);
 /* desc: Loads a message and shows it with the single-callback handler chosen by game mode. */
 void menu_showMessageConfirm(int a, void (*cb)(void))
 {
-    FUN_001a4740(a & 0xffff);
+    menu_loadMcMessageData(a & 0xffff);
     if (cb != 0) {
         g_1dfbe80 = cb;
     } else {

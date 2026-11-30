@@ -232,7 +232,7 @@ extern char s_4052c0[];    /* 0x4052C0 */
 extern int g_1dcf368;
 extern char g_3d1820[];
 extern int g_3d40b0;                    /* 0x3D40B0 */
-int FUN_0032cf90(void *p, int a);
+int file_loadCompressedToNewBlock(void *p, int a);
 void file_setPackSlot(int idx, int val);
 extern int g_1dcf380,g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
@@ -849,7 +849,7 @@ extern int (*g_scriptOpTable[])(unsigned short *, void *, void *);  /* 0x3D1720 
 extern char g_3d3830[];                /* 0x3D3830, stride 12 */
 extern unsigned char g_3d3e98[];       /* 0x3D3E98 */
 extern unsigned char g_3d3ea0[];       /* 0x3D3EA0 */
-extern int  FUN_0032cf10(char *, int);   /* 0x32CF10 */
+extern int  file_loadFileToNewBlock(char *, int);   /* 0x32CF10 */
 extern void FUN_003221b0(int, int, char *, char *, char *, int, int);  /* 0x3221B0 */
 extern void file_freeLoadSlots(void);       /* 0x18F5A0 */
 extern void file_resetLoadStatus(void);       /* 0x197FF0 */

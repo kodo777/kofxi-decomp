@@ -12,7 +12,7 @@ void FUN_00209950(void)
     FUN_00225ef8(0);
     FUN_0021ec38(0, 0x24, 0, 0, 0);
     FUN_00209870(s_1c09c10, s_1c09c00);
-    FUN_001a47c0(0);
+    net_loadKddiMessageData(0);
     task_setOrCreate(FUN_00209830, 1);
     g_1dfbe90 = 4;
     FUN_002099d0(FUN_00209a40);

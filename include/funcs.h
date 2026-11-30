@@ -1087,18 +1087,18 @@ void FUN_001a3d00(void);                                                        
 void sys_createPowerOffThread(void);                                                                   /* 0x1A3D10 */
 void FUN_001a4330(void);                                                                   /* 0x1A4330 */
 void gfx_initMenuLoadImages(void);                                                                   /* 0x1A45A0 */
-void FUN_001a4740(int);                                                                    /* 0x1A4740 */
-void FUN_001a47c0(int);                                                                    /* 0x1A47C0 */
-void FUN_001a4810(int);                                                                    /* 0x1A4810 */
-void FUN_001a48a0(void);                                                                   /* 0x1A48A0 */
-void FUN_001a4910(void);                                                                   /* 0x1A4910 */
-void FUN_001a4950(void);                                                                   /* 0x1A4950 */
-int FUN_001a4c80(int);                                                                     /* 0x1A4C80 */
-int FUN_001a4da0(int, int);                                                                /* 0x1A4DA0 */
-int FUN_001a4e80(int);                                                                     /* 0x1A4E80 */
-int FUN_001a4f20(int, unsigned int);                                                       /* 0x1A4F20 */
-unsigned int FUN_001a54f0(int *, unsigned int, unsigned int);                              /* 0x1A54F0 */
-void FUN_001a5710(int *, unsigned int *);                                                  /* 0x1A5710 */
+void menu_loadMcMessageData(int);                                                                    /* 0x1A4740 */
+void net_loadKddiMessageData(int);                                                                    /* 0x1A47C0 */
+void net_loadDnasMessageData(int);                                                                    /* 0x1A4810 */
+void net_loadBbmCharData(void);                                                                   /* 0x1A48A0 */
+void net_loadBbmMenuData(void);                                                                   /* 0x1A4910 */
+void menu_loadCsetData(void);                                                                   /* 0x1A4950 */
+int heap_allocFromTop64(int);                                                                     /* 0x1A4C80 */
+int heap_allocArray(int, int);                                                                /* 0x1A4DA0 */
+int heap_relocateBlock(int);                                                                     /* 0x1A4E80 */
+int heap_resizeBlock(int, unsigned int);                                                       /* 0x1A4F20 */
+unsigned int heap_arenaResize(int *, unsigned int, unsigned int);                              /* 0x1A54F0 */
+void heap_arenaSplitPack(int *, unsigned int *);                                                  /* 0x1A5710 */
 void FUN_001a58d0(void);                                                                   /* 0x1A58D0 */
 void FUN_00203940(int, int, int);                                                          /* 0x203940 */
 void FUN_00203a70(unsigned int *, int, int);                                               /* 0x203A70 */
@@ -1300,10 +1300,10 @@ int pause_getCommandListCharaId(int);                                           
 void pause_openCommandListDirect(void);                                                                   /* 0x3070A0 */
 void pause_openCommandList(void);                                                                   /* 0x307110 */
 void pause_commandListPage(void);                                                                   /* 0x307170 */
-void FUN_00307350(int);                                                                    /* 0x307350 */
+void gfx_loadLogoImage(int);                                                                    /* 0x307350 */
 void gfx_drawStillTile(int, int);                                                               /* 0x307390 */
-void FUN_003076d0(void);                                                                   /* 0x3076D0 */
-void FUN_00307800(int);                                                                    /* 0x307800 */
+void gfx_drawStillImageTiles(void);                                                                   /* 0x3076D0 */
+void gfx_setStillFadeByFrame(int);                                                                    /* 0x307800 */
 void FUN_00307a90(void);                                                                   /* 0x307A90 */
 void stage_resetModelState(void);                                                                   /* 0x307B90 */
 void stage_allocTextureBuffers(int *);                                                                  /* 0x308520 */
@@ -1396,8 +1396,8 @@ void scene_GamePlayResetLoadStep(void);                                         
 int scene_GamePlayLoadStep(void);                                                                    /* 0x320900 */
 int scene_GamePlayLoadAll(void);                                                                    /* 0x320D60 */
 int scene_GamePlayLoadResources(unsigned char *);                                                         /* 0x320EF0 */
-int FUN_00321490(int);                                                                     /* 0x321490 */
-int FUN_003215d0(int);                                                                     /* 0x3215D0 */
+int scene_GamePlayLoadCommonSpriteStep(int);                                                                     /* 0x321490 */
+int scene_GamePlayLoadCommonSprite(int);                                                                     /* 0x3215D0 */
 int FUN_00321ac0(short *, int *, unsigned char);                                           /* 0x321AC0 */
 int FUN_00321ec0(int, int);                                                                /* 0x321EC0 */
 void FUN_00322180(void);                                                                   /* 0x322180 */
@@ -1515,11 +1515,11 @@ void file_LoadFileLoop(int *);                                                  
 void file_LoadFileTask(int *);                                                                  /* 0x32CA40 */
 void file_LoadBcccFileDecodeLoop(int *);                                                                  /* 0x32CBA0 */
 int scene_GamePlayLoadPackSlot5Step(void);                                                                    /* 0x32D0A0 */
-int FUN_0032d170(void);                                                                    /* 0x32D170 */
+int scene_GamePlayLoadCommonPack(void);                                                                    /* 0x32D170 */
 void file_freePackSlot5(void);                                                                   /* 0x32D1D0 */
 void FUN_0032d220(void);                                                                   /* 0x32D220 */
-int FUN_0032d2a0(unsigned int);                                                            /* 0x32D2A0 */
-void FUN_0032d300(int);                                                                    /* 0x32D300 */
+int file_findCachedCharaData(unsigned int);                                                            /* 0x32D2A0 */
+void file_freeCachedCharaData(int);                                                                    /* 0x32D300 */
 int FUN_0032d390(void);                                                                    /* 0x32D390 */
 int FUN_0032d3d0(void);                                                                    /* 0x32D3D0 */
 void scene_LeaderSelectCharaLoadTask(void);                                                                   /* 0x32D410 */
@@ -1622,7 +1622,7 @@ void FUN_00341c70(void);                                                        
 void scene_GalleryViewerUpdate(void);                                                                   /* 0x341CC0 */
 void scene_GalleryPlayDemo(void);                                                                   /* 0x3424C0 */
 void scene_GalleryUnlockOpponentChara(void);                                                                   /* 0x342770 */
-void FUN_00342800(int, int);                                                               /* 0x342800 */
+void scene_GalleryUnlockClearEntry(int, int);                                                               /* 0x342800 */
 void scene_GalleryUnlockAll(void);                                                                   /* 0x3428A0 */
 int scene_GalleryIsAllUnlocked(void);                                                                    /* 0x342940 */
 unsigned char FUN_00342ca0(unsigned char, unsigned char, unsigned short);                  /* 0x342CA0 */

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a47c0 0x1A47C0, 80 bytes */
-void FUN_001a47c0(int n)
+/* net_loadKddiMessageData 0x1A47C0, 80 bytes */
+/* desc: Loads a KDDI data file, with the index capped at 16, into the shared menu buffer. */
+void net_loadKddiMessageData(int n)
 {
     char buf[64];
     if (n >= 16) {

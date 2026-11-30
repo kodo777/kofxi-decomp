@@ -2,8 +2,8 @@
 
 extern char g_9bad78[];
 extern int g_9ba7e0[];
-extern void *FUN_001a5270(void *, int);
-extern void FUN_001a5390(void *, void *);
+extern void *heap_arenaAlloc(void *, int);
+extern void heap_arenaFree(void *, void *);
 extern int FUN_00163e40(void);
 extern int FUN_0019f560(int);
 extern void FUN_0019f570(int, int, void *);
@@ -31,17 +31,17 @@ int FUN_00177750(void)
   h = FUN_00177750_inline();
   n = FUN_0019f560(2);
   sz1 = n << 11;
-  p = (unsigned short *) FUN_001a5270(g_9bad78, sz1);
+  p = (unsigned short *) heap_arenaAlloc(g_9bad78, sz1);
   if (p != 0)
   {
     cnt = 0;
     FUN_0019f5c0(p, cnt, sz1 >> 5);
     FUN_0019f570(h, n, p);
     cnt = *p;
-    FUN_001a5390(g_9bad78, p);
+    heap_arenaFree(g_9bad78, p);
     n2 = FUN_0019f560((cnt * 12) + 4);
     sz2 = n2 << 11;
-    q = (int *) FUN_001a5270(g_9bad78, sz2);
+    q = (int *) heap_arenaAlloc(g_9bad78, sz2);
     if (q != 0)
     {
       FUN_0019f5c0(q, 0, sz2 >> 5);
@@ -55,7 +55,7 @@ int FUN_00177750(void)
         g_9ba7e0[i * 2] = b[i * 3];
       }
 
-      FUN_001a5390(g_9bad78, q);
+      heap_arenaFree(g_9bad78, q);
       return h;
     }
     return 0;

@@ -6,8 +6,9 @@ typedef struct { char pad; int v; } Unal;
 typedef struct RB { struct RB *prev; struct RB *next; unsigned addr; int state; unsigned size; } RB;
 extern struct { RB *head; int pad; } g_9eb8a4[];
 
-/* FUN_001a54f0 0x1A54F0, 432 bytes */
-unsigned FUN_001a54f0(int *id, unsigned addr, unsigned sz)
+/* heap_arenaResize 0x1A54F0, 432 bytes */
+/* desc: Shrinks or grows an arena block in place using the following free block. */
+unsigned heap_arenaResize(int *id, unsigned addr, unsigned sz)
 {
     RB *b = g_9eb8a4[*id].head;
     unsigned d;

@@ -6,7 +6,7 @@ extern unsigned char g_9bac60[];
 extern char g_9bacf0[];
 extern int g_9ba380[];
 extern int g_9bad78;
-extern void FUN_001a5390(int *id, unsigned addr);
+extern void heap_arenaFree(int *id, unsigned addr);
 
 /* FUN_001774e0 0x1774e0, 192 bytes */
 void FUN_001774e0(void)
@@ -17,7 +17,7 @@ void FUN_001774e0(void)
     if (*p != 0) {
         int *q = g_9ba380 + idx;
         if (*q != 0) {
-            FUN_001a5390(&g_9bad78, *q);
+            heap_arenaFree(&g_9bad78, *q);
             *q = 0;
         }
         {

@@ -10,7 +10,7 @@ extern void (*g_1dfbe84)(void);
 /* desc: Shows a two-way choice message with the cursor starting on the second callback. */
 void menu_showChoiceDefaultSecond(int a, void (*cb1)(void), void (*cb2)(void))
 {
-    FUN_001a4740(a & 0xffff);
+    menu_loadMcMessageData(a & 0xffff);
     if (cb1) {
         g_1dfbe80 = cb1;
     } else {

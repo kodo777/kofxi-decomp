@@ -8,8 +8,9 @@ extern char *g_1c09bf0;
 extern char *g_9eb7c8;
 int file_loadDataFile(char *path, char *base, int off);
 
-/* FUN_001a4950 0x1A4950, 128 bytes */
-void FUN_001a4950(void)
+/* menu_loadCsetData 0x1A4950, 128 bytes */
+/* desc: Loads MENU\CSET.GRC and sets up the pointers to its sections. */
+void menu_loadCsetData(void)
 {
     char *p;
     file_loadDataFile(s_3e69a0, g_9eb7f0, 0x300000);

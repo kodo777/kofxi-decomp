@@ -5,8 +5,9 @@ extern int FUN_0018e810(int);
 extern int gfx_tryLoadCharaPalettes(void);
 extern int snd_pollMemberLoadStub(int, int, int);
 
-/* FUN_003212a0 0x3212A0, 368 bytes */
-int FUN_003212a0(unsigned char *p, int a1)
+/* scene_GamePlayLoadMemberStep 0x3212A0, 368 bytes */
+/* desc: Staged loader for one team member's sprite data, palettes, extra characters and sound; returns 1 when done. */
+int scene_GamePlayLoadMemberStep(unsigned char *p, int a1)
 {
     unsigned short id;
     if (p[1] == 255) p[1] = 0;

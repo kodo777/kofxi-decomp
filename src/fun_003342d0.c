@@ -26,7 +26,7 @@ void scene_DisplaySettings(void)
         g_1dde808 = 0;
         g_1dde818++;
         FUN_001a4610(1);
-        FUN_001a4950();
+        menu_loadCsetData();
         g_menuCtx->f0 = FUN_00128ef8() % 32;
         g_menuCtx->f64 = 0;
         FUN_002041a0();

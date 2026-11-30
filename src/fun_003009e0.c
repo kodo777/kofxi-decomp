@@ -10,7 +10,7 @@ extern void FUN_002099d0(void *);
 /* desc: Loads a message, stores the follow-up callback and shows it with a 60-frame wait, for the KDDI file flow. */
 void net_kddiShowMessageTimed(unsigned short a, void (*cb)(void))
 {
-    FUN_001a4740(a);
+    menu_loadMcMessageData(a);
     if (cb == 0) {
         g_1dfbe80 = FUN_002fda30;
     } else if ((int)cb == 1) {

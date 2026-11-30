@@ -4,10 +4,11 @@ typedef struct SN { int a; struct SN *next; unsigned *key; } SN;
 typedef struct SH { SN *head; int pad; } SH;
 
 extern SH g_9eb8a4[];
-void FUN_001a56a0(SN *a, int n);
+void heap_splitBlock(SN *a, int n);
 
-/* FUN_001a5710 0x1A5710, 224 bytes */
-void FUN_001a5710(int *id, unsigned *p)
+/* heap_arenaSplitPack 0x1A5710, 224 bytes */
+/* desc: Splits the arena block holding a pack into one block for the offset header and one per entry. */
+void heap_arenaSplitPack(int *id, unsigned *p)
 {
     unsigned *q;
     unsigned i;
@@ -19,7 +20,7 @@ void FUN_001a5710(int *id, unsigned *p)
             if (n->key == p) {
                 cnt = p[0];
                 q = p + 1;
-                FUN_001a56a0(n, cnt * 4 + 4);
+                heap_splitBlock(n, cnt * 4 + 4);
                 if (cnt > 1) {
                     unsigned m;
                     n = n->next;
@@ -27,7 +28,7 @@ void FUN_001a5710(int *id, unsigned *p)
                     for (i = 0; i < m; i++) {
                         unsigned v = q[0];
                         q++;
-                        FUN_001a56a0(n, q[0] - v);
+                        heap_splitBlock(n, q[0] - v);
                         n = n->next;
                     }
                 }

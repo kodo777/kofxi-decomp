@@ -247,7 +247,7 @@ void FUN_001354a0(int arg)
         g_415bf8 = 0;
         /* fall through */
     case 0x10:
-        file_setPackSlot(2, FUN_0032cf10(s_3dc610, 0x500000));
+        file_setPackSlot(2, file_loadFileToNewBlock(s_3dc610, 0x500000));
         for (i = 0; i < 7; i++) {
             c = tmp[i];
             if (c > 40)

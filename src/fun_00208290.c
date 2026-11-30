@@ -9,7 +9,7 @@ void FUN_00208290(int c)
     task_initPool();
     if (g_1dde818 == 0) {
         FUN_001a4610(1);
-        FUN_001a4950();
+        menu_loadCsetData();
     }
     task_initPool();
     g_menuCtx->f0 = 0;

@@ -2,7 +2,7 @@
 
 /* gfx_tryLoadCharaPalettes_2 0x12ED00, 208 bytes */
 /* desc: identical body to gfx_tryLoadCharaPalettes (0x12EC30): fetches the chara palette file and loads the palette pair unless
- * that side already has the chara; called by the one-shot member load FUN_00321410, the original by the staged load FUN_003212a0 */
+ * that side already has the chara; called by the one-shot member load scene_GamePlayLoadMemberNow, the original by the staged load scene_GamePlayLoadMemberStep */
 int gfx_tryLoadCharaPalettes_2(unsigned char *p, int k)
 {
     switch ((unsigned char)k) {

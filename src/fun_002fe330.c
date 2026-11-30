@@ -9,7 +9,7 @@ extern unsigned short g_1dfbe92;
 /* desc: Shows a two-way choice that falls to the second callback after 900 frames. */
 void menu_showChoiceTimeout(int a, void (*cb1)(void), void (*cb2)(void))
 {
-    FUN_001a4740(a & 0xffff);
+    menu_loadMcMessageData(a & 0xffff);
     if (cb1) {
         g_1dfbe80 = cb1;
     } else {

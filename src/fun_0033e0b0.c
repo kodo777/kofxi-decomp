@@ -2,7 +2,7 @@
 
 extern void menu_resetRandomCharaPool(unsigned char a);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
-extern int FUN_00321410(unsigned char *p, int a);
+extern int scene_GamePlayLoadMemberNow(unsigned char *p, int a);
 
 /* practice_pickRandomSideTeam 0x33E0B0, 192 bytes */
 /* desc: Picks three random characters for one side and loads them, without releasing the old ones first. */
@@ -31,7 +31,7 @@ void practice_pickRandomSideTeam(unsigned char arg)
         p[0x151] = r;
         p[0x14e] = r;
         p[0x152] = r;
-        FUN_00321410(p + 0x14c, n);
+        scene_GamePlayLoadMemberNow(p + 0x14c, n);
         p += 0x20;
         n++;
     }

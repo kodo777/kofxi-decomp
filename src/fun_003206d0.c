@@ -14,7 +14,7 @@ int scene_GamePlayLoadScreenStep(void)
         g_1dc03f0 = 0x10;
         g_1dc0390 = 0;
     case 0x10:
-        file_setPackSlot(3, FUN_0032cf10(s_403e00, 0x100000));
+        file_setPackSlot(3, file_loadFileToNewBlock(s_403e00, 0x100000));
         i = 0;
         do {
             g_1dc03f8[i] = file_getPackEntry(3, i + 1);

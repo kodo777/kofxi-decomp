@@ -10,15 +10,16 @@ int FUN_00101058(char *p, int a);
 int FUN_00101150(int a, int b);
 void FUN_001284a8(char *, ...);
 
-/* FUN_00307870 0x307870, 320 bytes */
-void FUN_00307870(void)
+/* gfx_playLogoSequence 0x307870, 320 bytes */
+/* desc: Shows the five logo images in turn, each with a fade in and out. */
+void gfx_playLogoSequence(void)
 {
     int i, j;
 
     g_1d11d48 = 0x80;
     g_1d11db8 = heap_allocFirstFit64(0x140000);
     for (i = 0; i < 5; i++) {
-        FUN_00307350(i);
+        gfx_loadLogoImage(i);
         for (j = 0; j < 194; j++) {
             FUN_001010b8(0);
             gfx_updateScreenOffset();
@@ -29,8 +30,8 @@ void FUN_00307870(void)
                 FUN_001284a8(s_4035c8);
             }
             FUN_00101150(0, 0);
-            FUN_00307800(j);
-            FUN_003076d0();
+            gfx_setStillFadeByFrame(j);
+            gfx_drawStillImageTiles();
             FUN_00102ab0(g_9be688, 0, 0);
             if (FUN_00101150(0, 0) != 0) {
                 for (;;) {

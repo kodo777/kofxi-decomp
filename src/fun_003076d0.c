@@ -6,8 +6,9 @@ extern char g_1d11d50[];
 void FUN_001017f0(void *p, int a);
 void FUN_00101150(int a, int b);
 
-/* FUN_003076d0 0x3076D0, 304 bytes */
-void FUN_003076d0(void)
+/* gfx_drawStillImageTiles 0x3076D0, 304 bytes */
+/* desc: Uploads and draws the still image as a grid of 5 by 4 tiles. */
+void gfx_drawStillImageTiles(void)
 {
     unsigned j, i;
     unsigned off;

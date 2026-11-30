@@ -46,11 +46,11 @@ void file_LoadBcccFileTask(A32cdd0 *a)
                 pool_freeBlockCoalesce(*s->f24);
                 *s->f24 = 0;
             }
-            s->f3c = FUN_001a4c80(0x180000);
+            s->f3c = heap_allocFromTop64(0x180000);
             if (s->f3c == 0) return;
             break;
         case 1:
-            s->f3c = FUN_001a4c80(0x180000);
+            s->f3c = heap_allocFromTop64(0x180000);
             if (s->f3c == 0) return;
             break;
         default:

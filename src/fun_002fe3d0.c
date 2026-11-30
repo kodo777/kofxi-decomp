@@ -9,7 +9,7 @@ extern void (*g_1dfbe84)(void);
 /* desc: Like menu_showChoiceDefaultFirst but uses the same handler in every game mode. */
 void menu_showChoiceAllModes(unsigned short a, void (*b)(void), void (*c)(void))
 {
-    FUN_001a4740(a);
+    menu_loadMcMessageData(a);
     if (b != 0) {
         g_1dfbe80 = b;
     } else {

@@ -3,8 +3,9 @@
 typedef struct HBlk { struct HBlk *prev; struct HBlk *next; unsigned addr; int free; unsigned size; } HBlk;
 extern struct { HBlk *head; int pad; } g_9eb8a4[];
 
-/* FUN_001a5390 0x1A5390, 352 bytes */
-void FUN_001a5390(int *id, unsigned addr)
+/* heap_arenaFree 0x1A5390, 352 bytes */
+/* desc: Frees the block at an address in an arena and merges it with free neighbours. */
+void heap_arenaFree(int *id, unsigned addr)
 {
     HBlk *b = g_9eb8a4[*id].head;
     HBlk *p;

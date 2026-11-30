@@ -2,8 +2,9 @@
 
 extern void FUN_00127120(void *dst, void *src, unsigned int n);
 
-/* FUN_001a4a10 0x1A4A10, 240 bytes */
-void FUN_001a4a10(unsigned char *dst, unsigned char *src, unsigned int n)
+/* heap_memmove 0x1A4A10, 240 bytes */
+/* desc: Copies a memory block, handling overlap by copying in chunks from the end. */
+void heap_memmove(unsigned char *dst, unsigned char *src, unsigned int n)
 {
     unsigned int d;
     unsigned int rem;

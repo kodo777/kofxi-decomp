@@ -11,7 +11,7 @@ int scene_setInitial(int a, int b, int c, int d, int e)
     G92 *g = (G92 *)g_92f780;
     int v;
     if (c != 0) {
-        v = FUN_001a4da0(1, (c + 31) & ~31);
+        v = heap_allocArray(1, (c + 31) & ~31);
         if (v == 0) {
             pool_freeBlockCoalesce((int)g);
             return 0;

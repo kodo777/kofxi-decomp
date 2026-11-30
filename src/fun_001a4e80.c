@@ -9,10 +9,11 @@ typedef struct PNode {
 } PNode;
 
 void pool_freeBlockCoalesce(int key);
-void FUN_001a4a10(int dst, int src, int size);
+void heap_memmove(int dst, int src, int size);
 
-/* FUN_001a4e80 0x1A4E80, 160 bytes */
-int FUN_001a4e80(int key)
+/* heap_relocateBlock 0x1A4E80, 160 bytes */
+/* desc: Frees a block, reallocates the same size first-fit and moves the contents there. */
+int heap_relocateBlock(int key)
 {
     PNode *n = (PNode *)g_9eb8f0;
     int size = 0;
@@ -28,6 +29,6 @@ int FUN_001a4e80(int key)
     if (size == 0)
         return 0;
     p = heap_allocFirstFit64(size);
-    FUN_001a4a10(p, key, size);
+    heap_memmove(p, key, size);
     return p;
 }

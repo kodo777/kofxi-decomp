@@ -6,10 +6,11 @@ extern char g_1dc7010[];
 extern char g_1dc0410[];
 int FUN_0018e810(unsigned char a);
 extern int FUN_0018ea60(unsigned char);
-int FUN_00321490(int a);
+int scene_GamePlayLoadCommonSpriteStep(int a);
 
-/* FUN_00321490 0x321490, 320 bytes */
-int FUN_00321490(int a)
+/* scene_GamePlayLoadCommonSpriteStep 0x321490, 320 bytes */
+/* desc: Staged loader for the common sprite data and its textures; returns 1 when done. */
+int scene_GamePlayLoadCommonSpriteStep(int a)
 {
     int st = g_9bd9a0;
     switch (st) {
@@ -42,8 +43,9 @@ int FUN_00321490(int a)
     }
     return 0;
 }
-/* FUN_003215d0 0x3215D0, 704 bytes */
-int FUN_003215d0(int a)
+/* scene_GamePlayLoadCommonSprite 0x3215D0, 704 bytes */
+/* desc: Loads the common sprite data and sets up its textures in one call. */
+int scene_GamePlayLoadCommonSprite(int a)
 {
     FUN_0018ea60(a);
     FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);

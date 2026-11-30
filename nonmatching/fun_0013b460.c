@@ -4,7 +4,7 @@
 extern float rand_unitFloat(void);
 extern unsigned char sides_getCpuMask(void);
 extern void FUN_00311270(void *p, int n);
-extern void FUN_00321410(void *p, int n);
+extern void scene_GamePlayLoadMemberNow(void *p, int n);
 extern int menu_isCharaUnavailable(int a, int b, int c);
 extern void snd_reloadAllMemberBanks(void);
 
@@ -40,9 +40,9 @@ void FUN_0013b460(void)
         *(unsigned char *)(s + 0x16d) = v;
         *(unsigned char *)(s + 0x190) = v;
         *(unsigned char *)(s + 0x18d) = v;
-        FUN_00321410(s + 0x14c, a);
-        FUN_00321410(s + 0x16c, b);
-        FUN_00321410(s + 0x18c, c);
+        scene_GamePlayLoadMemberNow(s + 0x14c, a);
+        scene_GamePlayLoadMemberNow(s + 0x16c, b);
+        scene_GamePlayLoadMemberNow(s + 0x18c, c);
         snd_reloadAllMemberBanks();
     }
 }

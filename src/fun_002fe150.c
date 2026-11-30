@@ -7,7 +7,7 @@ extern void (*g_1dfbe80)(void);
 /* fun_002fe150 0x2FE150, 96 bytes */
 void FUN_002fe150(int a, void (*cb)(void))
 {
-    FUN_001a4740(a & 0xffff);
+    menu_loadMcMessageData(a & 0xffff);
     if (cb != 0) {
         g_1dfbe80 = cb;
     } else {

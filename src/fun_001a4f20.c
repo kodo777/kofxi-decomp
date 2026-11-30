@@ -8,8 +8,9 @@ typedef struct RNode {
     unsigned int size;
 } RNode;
 
-/* FUN_001a4f20 0x1A4F20, 416 bytes */
-int FUN_001a4f20(int addr, unsigned int size)
+/* heap_resizeBlock 0x1A4F20, 416 bytes */
+/* desc: Shrinks or grows a heap block in place using the following free block. */
+int heap_resizeBlock(int addr, unsigned int size)
 {
     RNode *n;
     RNode *m;

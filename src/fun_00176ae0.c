@@ -3,7 +3,7 @@
 extern char g_9bad78[];
 extern short g_9ba7d0;
 extern char *g_9ba7a0p;
-extern void *FUN_001a5270(void *, int);
+extern void *heap_arenaAlloc(void *, int);
 extern void FUN_0019f5a0(void *, int, int);
 
 /* FUN_00176ae0 0x176AE0, 272 bytes */
@@ -32,7 +32,7 @@ int FUN_00176ae0(char *p)
     } while (c != 0xb);
     a = (a < b) ? b : a;
     sz = (a + 1) * 4;
-    g_9ba7b0 = FUN_001a5270(g_9bad78, sz);
+    g_9ba7b0 = heap_arenaAlloc(g_9bad78, sz);
     FUN_0019f5a0(g_9ba7b0, -1, sz >> 1);
     g_9ba7d0 = a;
     return off;

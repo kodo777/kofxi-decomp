@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void menu_resetRandomCharaPool(void);
 extern unsigned char FUN_0013b010(unsigned char a, int b);
-extern int FUN_00321410(unsigned char *p, int a);
+extern int scene_GamePlayLoadMemberNow(unsigned char *p, int a);
 
 /* practice_rerollSideTeam 0x33DFC0, 240 bytes */
 /* desc: Releases one side's character resources, picks three new random characters for it and loads them. */
@@ -30,7 +30,7 @@ void practice_rerollSideTeam(unsigned char a)
         s0[0x151] = d;
         s0[0x14E] = d;
         s0[0x152] = d;
-        FUN_00321410(s0 + 0x14C, m);
+        scene_GamePlayLoadMemberNow(s0 + 0x14C, m);
         s0 += 0x20;
         m++;
     }

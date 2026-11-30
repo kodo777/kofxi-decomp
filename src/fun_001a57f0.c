@@ -5,8 +5,9 @@ typedef struct SlotHead { SlotNode *head; int pad; } SlotHead;
 
 extern SlotHead g_9eb8a4[];
 
-/* FUN_001a57f0 0x1A57F0, 128 bytes */
-void FUN_001a57f0(int *p)
+/* heap_arenaClear 0x1A57F0, 128 bytes */
+/* desc: Releases every block node of an arena and empties it. */
+void heap_arenaClear(int *p)
 {
     SlotNode *n = g_9eb8a4[*p].head;
     if (n != 0) {

@@ -26,7 +26,7 @@ void net_battleStartInit(void)
     FUN_002edbe8(0x1C20);
     FUN_0010f948(D_4054a8, FUN_002edbd8());
     FUN_002edb98(2);
-    FUN_001a48a0();
+    net_loadBbmCharData();
     FUN_0020d6c0((unsigned short *)s_9e9530, (unsigned short *)D_9e9570);
     if (g_1dedd90 != 0) {
         FUN_0020d6c0((unsigned short *)s_9e94d0, (unsigned short *)D_4054b8);

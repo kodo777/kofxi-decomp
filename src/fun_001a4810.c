@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001a4810 0x1A4810, 144 bytes */
-void FUN_001a4810(int a)
+/* net_loadDnasMessageData 0x1A4810, 144 bytes */
+/* desc: Loads the DNAS data file for a network authentication code from DNAS0 or DNAS1 into the shared menu buffer. */
+void net_loadDnasMessageData(int a)
 {
     char buf[64];
 

@@ -2,8 +2,9 @@
 
 extern void FUN_0018ea60(int);
 
-/* FUN_00321410 0x321410, 128 bytes */
-int FUN_00321410(unsigned char *p, int a)
+/* scene_GamePlayLoadMemberNow 0x321410, 128 bytes */
+/* desc: Loads one team member's sprite data, palettes and extra characters in one call. */
+int scene_GamePlayLoadMemberNow(unsigned char *p, int a)
 {
     int id;
     if (p[1] == 0xFF) {

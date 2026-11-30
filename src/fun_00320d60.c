@@ -48,7 +48,7 @@ int scene_GamePlayLoadAll(void)
     stage_loadData();
     snd_loadStageBankSync(g_stageId);
     snd_loadAllMemberBanks();
-    FUN_0032d170();
+    scene_GamePlayLoadCommonPack();
     scene_GamePlayLoadPackImages();
     scene_GamePlayBindPackEntry5();
     gfx_loadCyclePalettes();
