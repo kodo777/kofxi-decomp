@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 extern int FUN_001601a0(char *p);
 
 /* bullet_cmdJumpIfCount27B 0x1444C0, 144 bytes */
@@ -15,7 +15,7 @@ int bullet_cmdJumpIfCount27B(unsigned short *a, char *b)
     }
     q = b + 0x268;
     if (FUN_001601a0(q) != 0 && n <= *(unsigned char *)(q + 0x13)) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 2;
 }

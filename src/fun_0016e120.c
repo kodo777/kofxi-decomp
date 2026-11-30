@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 
 /* FUN_0016e120 0x16E120, 160 bytes */
 void FUN_0016e120(int *arg)
@@ -12,7 +12,7 @@ void FUN_0016e120(int *arg)
     Actor *o = (Actor *)arg[4];
     int i;
     unsigned t;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     t = o->state & 0x92800001;
     o->state = t;
     o->state = t | 0x12000000;

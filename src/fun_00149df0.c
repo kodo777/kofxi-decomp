@@ -2,7 +2,7 @@
 extern int FUN_00143500(char *, unsigned short *);
 
 extern char *FUN_00142270(char *);
-extern int FUN_00143740(char *, unsigned short *);
+extern int actor_isPastOpponentOffsetX(char *, unsigned short *);
 extern int bullet_isPastTopEdge(char *, int, unsigned short);
 extern int bullet_isPastBottomEdge(char *, int, unsigned short);
 extern int bullet_isPastBackEdge(char *, int, unsigned short);
@@ -124,7 +124,7 @@ short actor_checkFlagBranches(char *o)
     }
     if (W(o, 0x470) & 2) {
         q = *(unsigned short **)(o + 0x47c);
-        if (FUN_00143740(o, q)) {
+        if (actor_isPastOpponentOffsetX(o, q)) {
             n = *q;
             if (n == 0xffff) W(o, 0x474) = W(o, 0x474) | 2;
             else W(o, 0x474) = W(o, 0x474) & ~2;

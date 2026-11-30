@@ -3,10 +3,11 @@ extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 typedef struct { int pad[4]; short *p; } Inner;
 extern Inner *FUN_00189f60(int);
-extern void FUN_00143850(char *obj, unsigned short a);
+extern void actor_requestScriptJump(char *obj, unsigned short a);
 
-/* FUN_00143de0 0x143DE0, 496 bytes */
-int FUN_00143de0(unsigned short *p, char *obj)
+/* bullet_cmdSetOpponentOffsetBranchX 0x143DE0, 496 bytes */
+/* desc: Script command that arms the opponent X-offset branch, tests it at once and draws a debug line when enabled. */
+int bullet_cmdSetOpponentOffsetBranchX(unsigned short *p, char *obj)
 {
     unsigned short a;
     short d;
@@ -23,9 +24,9 @@ int FUN_00143de0(unsigned short *p, char *obj)
         e = *q - *(short *)obj;
     }
     if (d < 0) {
-        if (e <= d) FUN_00143850(obj, a);
+        if (e <= d) actor_requestScriptJump(obj, a);
     } else {
-        if (e >= d) FUN_00143850(obj, a);
+        if (e >= d) actor_requestScriptJump(obj, a);
     }
     if (g_9ba208 & 0x800) {
         float v[10];

@@ -4,14 +4,15 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 
-/* FUN_0016ba10 0x16BA10, 160 bytes */
-void FUN_0016ba10(int *arg)
+/* actor_enterState04000000 0x16BA10, 160 bytes */
+/* desc: State entry handler that sets state bit 0x04000000 and starts a 60-count timer. */
+void actor_enterState04000000(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     o->state &= 0x84800000;
     o->state |= 0x04000000;
     o->timer = 60;

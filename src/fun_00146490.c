@@ -4,7 +4,8 @@ extern int *FUN_00189f60(int a);
 extern void bullet_transferToSide(int a, int b, int c);
 
 /* fun_00146490 0x146490, 112 bytes */
-int FUN_00146490(int unused, char *p)
+/* desc: Script command that gives the object the opponent's side bits, transferring it to that side if it is a side object. */
+int bullet_cmdSwitchToOpponentSide(int unused, char *p)
 {
     int *q = (int *)FUN_00189f60(*(int *)(p + 0xdc))[4];
     int f = *(int *)(p + 0xdc);

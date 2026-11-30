@@ -5,7 +5,7 @@ typedef struct { unsigned short v; } H;
 extern int actor_getSide(int);
 extern void FUN_0018b5a0(void *, int);
 extern void FUN_0017e980(void *);
-extern void FUN_00141a70(void *);
+extern void actor_resetBranchState(void *);
 extern void FUN_00182330(void *, int);
 
 /* FUN_00182840 0x182840, 400 bytes */
@@ -38,7 +38,7 @@ void FUN_00182840(int *arg)
     if (!(p[0x4F0] & 0x80))
         p[0x8C] &= 0xC3;
     o->flags494 |= 1;
-    FUN_00141a70(o);
+    actor_resetBranchState(o);
     FUN_00182330(o, 1);
     *(unsigned int *)(p + 0x530) |= 0x80000000;
     p[0x514] = 0;

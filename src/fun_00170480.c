@@ -11,7 +11,7 @@ void FUN_00170480(int *arg)
     Actor *obj = (Actor *)arg[4];
     int i;
     unsigned char j;
-    FUN_0016b700(obj);
+    actor_clearStateEntryFlags(obj);
     obj->state |= 0x20000;
     obj->b8c &= 0xC3;
     j = (obj->id & 0xC) >> 2;

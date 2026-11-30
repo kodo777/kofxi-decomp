@@ -9,7 +9,7 @@ void FUN_0016fea0(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     int i;
-    FUN_0016b700(obj);
+    actor_clearStateEntryFlags(obj);
     obj->flags270 &= 0x600;
     obj->flags270 |= 0x800;
     i = actor_getSide(obj->id) & 0xff;

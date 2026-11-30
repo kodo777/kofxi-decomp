@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern int FUN_00142270(int);
-extern void FUN_00143850(char *obj, unsigned short a);
+extern void actor_requestScriptJump(char *obj, unsigned short a);
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 extern float math_fabsf(float x);
 
@@ -49,9 +49,9 @@ int FUN_00146500(unsigned short *p, char *obj)
             hit = 1;
     }
     if (flag == 0 && hit == 1) {
-        FUN_00143850(obj, a);
+        actor_requestScriptJump(obj, a);
     } else if (flag == 1 && hit == 0) {
-        FUN_00143850(obj, a);
+        actor_requestScriptJump(obj, a);
     }
     if (g_9ba208 & 0x800) {
         float v[10];

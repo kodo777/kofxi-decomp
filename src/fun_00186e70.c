@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00187030(char *o);
 extern void FUN_0018b4f0(char *o);
-extern int FUN_0014a8f0(unsigned short *p);
+extern int actor_applyFlagRequests(unsigned short *p);
 
 /* FUN_00186e70 0x186E70, 400 bytes */
 void FUN_00186e70(char *o)
@@ -31,7 +31,7 @@ void FUN_00186e70(char *o)
         *(unsigned int *)(o + 1180) |= 0x8000000;
     }
     FUN_0018b4f0(o);
-    FUN_0014a8f0((unsigned short *)(o + 1156));
+    actor_applyFlagRequests((unsigned short *)(o + 1156));
     counters_clear();
     if (!(*(unsigned int *)(o + 624) & 0xdb600)) {
         *(short *)(o + 1282) -= 1;

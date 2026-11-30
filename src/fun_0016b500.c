@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0016b500 0x16B500, 512 bytes */
-void FUN_0016b500(char *a)
+/* actor_beginStateEntry 0x16B500, 512 bytes */
+/* desc: Common start of the state entry handlers: turns around if requested, sets follow-up values and clears transient flags. */
+void actor_beginStateEntry(char *a)
 {
     if (*(unsigned *)(a + 0x48c) & 1)
         actor_turnAround(a);

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char *actor_getCharBattleTable(int a, int b);
-extern int FUN_00160f80(int a, int b, unsigned short x, unsigned short y, int e);
+extern int actor_runParamLoader(int a, int b, unsigned short x, unsigned short y, int e);
 extern short D_364288;
 extern short D_36428A;
 extern short D_36428C;
@@ -32,6 +32,6 @@ void FUN_0018cc50(unsigned short a, unsigned char m, unsigned char n, int e)
     case 3: f = x; f *= 1.6f; x = f; break;
     case 4: break;
     }
-    FUN_00160f80(1, 3, x, 0, e);
-    FUN_00160f80(2, 4, y, z, e);
+    actor_runParamLoader(1, 3, x, 0, e);
+    actor_runParamLoader(2, 4, y, z, e);
 }

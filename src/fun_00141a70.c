@@ -17,8 +17,9 @@ typedef struct {
     int w80, w84, w88, w8C;
 } Blk141;
 
-/* FUN_00141a70 0x141A70, 288 bytes */
-void FUN_00141a70(Actor *a0)
+/* actor_resetBranchState 0x141A70, 288 bytes */
+/* desc: Clears the actor's script branch block at 0x3F0 and sets the pending jump target to 0xFFFF. */
+void actor_resetBranchState(Actor *a0)
 {
     Blk141 *p = (Blk141 *)(((unsigned char *)a0) + 0x3F0);
     unsigned char i;

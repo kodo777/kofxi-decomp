@@ -5,15 +5,16 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 typedef struct { char a[0x248]; } Row;
 
-/* FUN_0016b760 0x16B760, 368 bytes */
-void FUN_0016b760(int *arg)
+/* actor_enterStateNeutral 0x16B760, 368 bytes */
+/* desc: State entry handler that sets no new state bit and resets the timers and the side's per-member flags. */
+void actor_enterStateNeutral(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     o->state &= 0x80800000;
     o->timer = 0;
     o->t500 = 0;

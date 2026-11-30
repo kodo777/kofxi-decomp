@@ -10,7 +10,7 @@ void FUN_00170350(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     unsigned char i;
-    FUN_0016b700(obj);
+    actor_clearStateEntryFlags(obj);
     obj->state |= 0x20000;
     obj->b8c &= 0xc3;
     obj->flags498 |= 0x01000000;

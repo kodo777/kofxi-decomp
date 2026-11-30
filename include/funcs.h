@@ -115,7 +115,7 @@ int bullet_cmdSetBranch08(unsigned short *, char *);                            
 int FUN_00143c00(void);                                                                    /* 0x143C00 */
 int FUN_00143c10(unsigned char *, int *);                                                  /* 0x143C10 */
 int bullet_cmdSetOwnerBranch10(unsigned short *, int *);                                                 /* 0x143C40 */
-int FUN_00143de0(unsigned short *, char *);                                                /* 0x143DE0 */
+int bullet_cmdSetOpponentOffsetBranchX(unsigned short *, char *);                                                /* 0x143DE0 */
 int FUN_00143fd0(void *, short *);                                                         /* 0x143FD0 */
 int FUN_00144300(void *, unsigned char *);                                                 /* 0x144300 */
 int FUN_00144330(unsigned short *, char *);                                                /* 0x144330 */
@@ -171,8 +171,8 @@ int bullet_cmdUpdateHomingToActor(int, int, int);                               
 int bullet_cmdSetBits39F(unsigned char *, unsigned char *);                                        /* 0x146410 */
 int bullet_cmdClearBits39F(unsigned char *, unsigned char *);                                        /* 0x146430 */
 int bullet_cmdJumpIfByte5F0AtMost(unsigned short *, char *);                                                /* 0x146450 */
-int FUN_00146490(int, char *);                                                             /* 0x146490 */
-int FUN_00146b50(unsigned short *, char *);                                                /* 0x146B50 */
+int bullet_cmdSwitchToOpponentSide(int, char *);                                                             /* 0x146490 */
+int bullet_cmdJumpIfOpponentBoxOverlap(unsigned short *, char *);                                                /* 0x146B50 */
 int bullet_cmdSetOwnerBranch20(unsigned short *, char *);                                                /* 0x146FE0 */
 int bullet_cmdSetOwnerBranch40(unsigned short *, char *);                                                /* 0x147000 */
 int bullet_cmdSetOwnerBranch80(unsigned short *, char *);                                                /* 0x147020 */
@@ -192,7 +192,7 @@ int bullet_cmdSetSpawnArea(short *);                                            
 int bullet_cmdCreateRandomEffect(unsigned short *, unsigned char *);                                       /* 0x147760 */
 int bullet_cmdCreateRandomBullet(unsigned short *, unsigned char *);                                       /* 0x1478F0 */
 int bullet_cmdJumpIfRemainingMembers(unsigned short *, char *);                                                /* 0x147AA0 */
-int FUN_00147b20(unsigned short *, char *);                                                /* 0x147B20 */
+int bullet_cmdJumpIfOpponentRemainingMembers(unsigned short *, char *);                                                /* 0x147B20 */
 int bullet_cmdSetCamPair28(short *);                                                                 /* 0x147BA0 */
 int bullet_cmdJumpIfSideFlag12Bit1(unsigned short *, char *);                                                /* 0x147BD0 */
 int bullet_cmdSetSideFlag12Bit2(int, int);                                                                /* 0x147C40 */
@@ -458,34 +458,34 @@ void gfx_createSlideBoxTask(short, short, short, short, int, int, int, short, in
 void FUN_0016aa50(int *);                                                                  /* 0x16AA50 */
 void FUN_0016abe0(char *);                                                                 /* 0x16ABE0 */
 void actor_startExtraAnim(Actor *);                                                                 /* 0x16AF30 */
-void FUN_0016b700(Actor *);                                                                /* 0x16B700 */
-void FUN_0016b760(int *);                                                                  /* 0x16B760 */
-void FUN_0016b8d0(int *);                                                                  /* 0x16B8D0 */
-void FUN_0016b970(int *);                                                                  /* 0x16B970 */
-void FUN_0016ba10(int *);                                                                  /* 0x16BA10 */
-void FUN_0016bab0(int *);                                                                  /* 0x16BAB0 */
-void FUN_0016bb40(int *);                                                                  /* 0x16BB40 */
-void FUN_0016bbe0(int *);                                                                  /* 0x16BBE0 */
-void FUN_0016bc70(int *);                                                                  /* 0x16BC70 */
-void FUN_0016bd10(int *);                                                                  /* 0x16BD10 */
-void FUN_0016bdb0(int *);                                                                  /* 0x16BDB0 */
-void FUN_0016be50(int *);                                                                  /* 0x16BE50 */
-void FUN_0016bf00(int *);                                                                  /* 0x16BF00 */
-void FUN_0016bfc0(int *);                                                                  /* 0x16BFC0 */
-void FUN_0016c080(int *);                                                                  /* 0x16C080 */
-void FUN_0016c130(int *);                                                                  /* 0x16C130 */
-void FUN_0016c1f0(int *);                                                                  /* 0x16C1F0 */
-void FUN_0016c2b0(int *);                                                                  /* 0x16C2B0 */
-void FUN_0016c360(int *);                                                                  /* 0x16C360 */
-void FUN_0016c420(int *);                                                                  /* 0x16C420 */
-void FUN_0016c4e0(int *);                                                                  /* 0x16C4E0 */
-void FUN_0016c590(int *);                                                                  /* 0x16C590 */
-void FUN_0016c650(int *);                                                                  /* 0x16C650 */
-void FUN_0016c710(int *);                                                                  /* 0x16C710 */
-void FUN_0016c7b0(int *);                                                                  /* 0x16C7B0 */
-void FUN_0016c850(int *);                                                                  /* 0x16C850 */
-void FUN_0016c8f0(int *);                                                                  /* 0x16C8F0 */
-void FUN_0016c980(int *);                                                                  /* 0x16C980 */
+void actor_clearStateEntryFlags(Actor *);                                                                /* 0x16B700 */
+void actor_enterStateNeutral(int *);                                                                  /* 0x16B760 */
+void actor_enterState20000002(int *);                                                                  /* 0x16B8D0 */
+void actor_enterState40000002(int *);                                                                  /* 0x16B970 */
+void actor_enterState04000000(int *);                                                                  /* 0x16BA10 */
+void actor_enterState04(int *);                                                                  /* 0x16BAB0 */
+void actor_enterState08(int *);                                                                  /* 0x16BB40 */
+void actor_enterState10(int *);                                                                  /* 0x16BBE0 */
+void actor_enterState20(int *);                                                                  /* 0x16BC70 */
+void actor_enterState20000020(int *);                                                                  /* 0x16BD10 */
+void actor_enterState40000020(int *);                                                                  /* 0x16BDB0 */
+void actor_enterState80(int *);                                                                  /* 0x16BE50 */
+void actor_enterState20000080(int *);                                                                  /* 0x16BF00 */
+void actor_enterState40000080(int *);                                                                  /* 0x16BFC0 */
+void actor_enterState100(int *);                                                                  /* 0x16C080 */
+void actor_enterState20000100(int *);                                                                  /* 0x16C130 */
+void actor_enterState40000100(int *);                                                                  /* 0x16C1F0 */
+void actor_enterState200(int *);                                                                  /* 0x16C2B0 */
+void actor_enterState20000200(int *);                                                                  /* 0x16C360 */
+void actor_enterState40000200(int *);                                                                  /* 0x16C420 */
+void actor_enterState400(int *);                                                                  /* 0x16C4E0 */
+void actor_enterState20000400(int *);                                                                  /* 0x16C590 */
+void actor_enterState40000400(int *);                                                                  /* 0x16C650 */
+void actor_enterState1000(int *);                                                                  /* 0x16C710 */
+void actor_enterState20001000(int *);                                                                  /* 0x16C7B0 */
+void actor_enterState40001000(int *);                                                                  /* 0x16C850 */
+void actor_enterState20080000(int *);                                                                  /* 0x16C8F0 */
+void actor_enterState20100000(int *);                                                                  /* 0x16C980 */
 void FUN_0016ca20(int *);                                                                  /* 0x16CA20 */
 void FUN_0016cab0(int *);                                                                  /* 0x16CAB0 */
 void FUN_0016cb40(int *);                                                                  /* 0x16CB40 */

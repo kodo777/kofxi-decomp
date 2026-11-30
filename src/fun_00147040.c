@@ -2,7 +2,7 @@
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 extern short *FUN_00142270(char *obj);
-extern void FUN_00143850(char *obj, unsigned short a);
+extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* desc: Script command that jumps when the owner's x lies between the object's x and a point a facing-relative distance away, with
  * a debug draw. */
@@ -29,13 +29,13 @@ int bullet_cmdJumpIfOwnerXCrossed(unsigned short *p, char *obj)
   {
     if ((d <= (*q)) && (x >= (*q)))
     {
-      FUN_00143850(obj, a);
+      actor_requestScriptJump(obj, a);
     }
   }
   else
     if ((x <= (*q)) && (d >= (*q)))
   {
-    FUN_00143850(obj, a);
+    actor_requestScriptJump(obj, a);
   }
   if (g_9ba208 & 0x800)
   {

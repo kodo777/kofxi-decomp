@@ -4,14 +4,15 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 
-/* FUN_0016bab0 0x16BAB0, 144 bytes */
-void FUN_0016bab0(int *arg)
+/* actor_enterState04 0x16BAB0, 144 bytes */
+/* desc: State entry handler that masks the actor state word and sets state bit 0x4. */
+void actor_enterState04(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     o->state &= 0x80800004;
     o->state |= 4;
     o->flags270 &= 0x600;

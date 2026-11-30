@@ -2,7 +2,7 @@
 #include "camera.h"
 
 extern int math_compareOp(int a, int b, int op);
-extern void FUN_00143850(void *a, int b);
+extern void actor_requestScriptJump(void *a, int b);
 
 /* bullet_cmdJumpIfScreenPos 0x1484D0, 300 bytes
  * matched: decl order f,c,d,a,b (all with inits); f last scheduled the p[0] load late (99.8%). */
@@ -26,7 +26,7 @@ int bullet_cmdJumpIfScreenPos(unsigned short *p, short *q)
     e = math_compareOp(x, a, c) & 0xffff;
     g = math_compareOp(y, b, d) & 0xffff;
     if (e != 0 && g != 0) {
-        FUN_00143850(q, f);
+        actor_requestScriptJump(q, f);
     }
     return 6;
 }

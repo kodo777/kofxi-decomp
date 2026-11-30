@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 extern int math_compareOp(int a, int b, int op);
 
 /* bullet_cmdJumpIfSideValueSum 0x148040, 144 bytes */
@@ -12,7 +12,7 @@ int bullet_cmdJumpIfSideValueSum(unsigned short *a, char *b)
     unsigned short op = a[2];
     short r = FUN_0018a250((*(unsigned int *)(b + 0xdc) & 0xc) >> 2);
     if ((unsigned short)math_compareOp(r, c, op)) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 3;
 }

@@ -8,7 +8,7 @@ extern void FUN_001806c0(void *a);
 extern short FUN_00180640(void *a, void *b);
 extern short FUN_001802a0(void *a, void *b);
 extern unsigned short pad_getSlotInput(int a, int b);
-extern void FUN_0015f070(void *a, int b);
+extern void actor_setFlag276Bit40(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);
 
 /* actor_checkActivationRequests 0x180740, 1120 bytes */
@@ -78,7 +78,7 @@ short actor_checkActivationRequests(char *a)
     }
     if ((*(unsigned int *)(a + 0x494) & 0x180) == 0x180) {
         if (pad_getSlotInput(FUN_00171ab0(*(unsigned int *)(a + 0xdc)), 2) & 0xffff) {
-            FUN_0015f070(a + 0x268, 1);
+            actor_setFlag276Bit40(a + 0x268, 1);
             *(short *)(a + 0x582) -= 4;
         }
         if (g_1d4d918 & 0x10100) {

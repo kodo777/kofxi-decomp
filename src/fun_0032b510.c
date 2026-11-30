@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int math_compareOp(int a, int b, int op);
-extern void FUN_00143850(void *p, int v);
+extern void actor_requestScriptJump(void *p, int v);
 
 typedef struct {
     char pad[0x242];
@@ -14,7 +14,7 @@ int obj_scriptOpJumpIfVar(unsigned short *a, S *b)
 {
     int v = a[0];
     if ((unsigned short)math_compareOp(b->arr[a[1]], a[2], a[3])) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 4;
 }

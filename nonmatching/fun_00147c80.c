@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern char *FUN_00142270(int a);
-extern void FUN_00143850(char *a, unsigned short b);
+extern void actor_requestScriptJump(char *a, unsigned short b);
 
 /* FUN_00147c80 0x147c80, 608 bytes */
 int FUN_00147c80(unsigned short *p, int b)
@@ -60,11 +60,11 @@ int FUN_00147c80(unsigned short *p, int b)
     }
     if (r) {
         if (*(int *)(o + 0x490) & 0x2000) {
-            FUN_00143850(o, v2);
+            actor_requestScriptJump(o, v2);
         } else if (*(int *)(o + 0x48c) & 8) {
-            FUN_00143850(o, v1);
+            actor_requestScriptJump(o, v1);
         } else {
-            FUN_00143850(o, v0);
+            actor_requestScriptJump(o, v0);
         }
     }
     return 4;

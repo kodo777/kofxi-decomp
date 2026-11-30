@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00160f80 0x160F80, 80 bytes */
-int FUN_00160f80(int a, unsigned short idx, short x, short y, int e)
+/* actor_runParamLoader 0x160F80, 80 bytes */
+/* desc: Packs two shorts and calls the parameter loader selected by the low four bits of the index from the g_361da0 table. */
+int actor_runParamLoader(int a, unsigned short idx, short x, short y, int e)
 {
     short buf[2];
     buf[0] = x;

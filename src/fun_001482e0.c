@@ -4,7 +4,7 @@
 typedef struct { char pad[0xdc]; unsigned int id; } AA;
 extern AA *side_getPointActor(int);
 extern int math_compareOp(int a, int b, int op);
-extern int FUN_00143850(void *p, unsigned short v);
+extern int actor_requestScriptJump(void *p, unsigned short v);
 
 /* bullet_cmdJumpIfActorSideMemberValue 0x1482e0, 400 bytes */
 static inline char *FUN_001482e0_inline(char *arg0, int arg1)
@@ -60,7 +60,7 @@ int bullet_cmdJumpIfActorSideMemberValue(unsigned short *arg0, char *arg1)
 
   if (math_compareOp(s1, cv, op) & 0xffff)
   {
-    FUN_00143850(arg1, s0);
+    actor_requestScriptJump(arg1, s0);
   }
   return 4;
 }

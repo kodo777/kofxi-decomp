@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 #include "scene.h"
 
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_00189760(int, int, int, int, int);
 extern void FUN_0017ec50(void *, int);
@@ -18,7 +18,7 @@ void FUN_0016e550(int *arg)
     int i;
     int k;
     unsigned char t;
-    FUN_0016b500(obj);
+    actor_beginStateEntry(obj);
     obj->state = obj->state & 0x80804001;
     k = (obj->id & 0xC) >> 2;
     *(short *)&((Row *)((char *)g_sides + 0x2e))[k] = 1200;

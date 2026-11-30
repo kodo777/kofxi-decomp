@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 extern void array_setS16(short *, int, short);
 
 /* b507 is read as a member but stored through a char pointer: a member store lets CW CSE &o->b507 into a1 (90.5%). */
@@ -15,7 +15,7 @@ void FUN_0016eea0(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     o->state &= 0x80804001;
     o->state |= 0x4000;
     o->flags270 &= 0x600;

@@ -3,10 +3,11 @@ extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 typedef struct { short *p; } Inner;
 extern Inner *FUN_00189f60(int);
-extern void FUN_00143850(char *obj, unsigned short a);
+extern void actor_requestScriptJump(char *obj, unsigned short a);
 
-/* FUN_00146b50 0x146B50, 1168 bytes */
-int FUN_00146b50(unsigned short *p, char *obj)
+/* bullet_cmdJumpIfOpponentBoxOverlap 0x146B50, 1168 bytes */
+/* desc: Script command that jumps depending on whether a box does or does not overlap the opponent's box, with a debug rectangle. */
+int bullet_cmdJumpIfOpponentBoxOverlap(unsigned short *p, char *obj)
 {
     char *t;
     short hit = 0;
@@ -37,9 +38,9 @@ int FUN_00146b50(unsigned short *p, char *obj)
     if (dx <= qw + w2 && dy <= qh + h2)
         hit = 1;
     if (flag == 0 && hit == 1) {
-        FUN_00143850(obj, a);
+        actor_requestScriptJump(obj, a);
     } else if (flag == 1 && hit == 0) {
-        FUN_00143850(obj, a);
+        actor_requestScriptJump(obj, a);
     }
     if (g_9ba208 & 0x800) {
         float v[10];

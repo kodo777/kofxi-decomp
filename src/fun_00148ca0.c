@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *FUN_00142270(char *p);
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 
 /* fun_00148ca0 0x148CA0, 112 bytes */
 /* desc: Script command that jumps when the owning object has flag 0x20 at +0x498 and its halfword at +0xEC equals the argument. */
@@ -11,7 +11,7 @@ int bullet_cmdJumpIfOwnerFlag498Bit20AndId(unsigned short *a, char *b)
     unsigned short w = a[1];
     char *o = FUN_00142270(b);
     if ((*(int *)(o + 1176) & 0x20) && *(unsigned short *)(o + 236) == w) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 2;
 }

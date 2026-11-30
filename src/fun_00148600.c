@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern float rand_unitFloat(void);
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 
 /* desc: Script command that picks a random frame count in a range on the first frame and jumps once the frame counter reaches it. */
 int bullet_cmdJumpAfterRandomFrames(unsigned short *a, unsigned char *b) {
@@ -12,7 +12,7 @@ int bullet_cmdJumpAfterRandomFrames(unsigned short *a, unsigned char *b) {
         *(unsigned short *)(b + 0x402) = s2 + (int)((float)(s3 - s2) * rand_unitFloat());
     }
     if (*(unsigned short *)(b + 0x400) >= *(unsigned short *)(b + 0x402)) {
-        FUN_00143850((char *)b, s0);
+        actor_requestScriptJump((char *)b, s0);
     }
     return 3;
 }

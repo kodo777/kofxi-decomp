@@ -4,7 +4,7 @@ extern void actor_resetSlots3B0(char *p);
 extern int FUN_0012e8f0(short *p, int c);
 extern void FUN_0017e9c0(char *p);
 extern void actor_resetFxState(char *p);
-extern void FUN_00141a70(char *p);
+extern void actor_resetBranchState(char *p);
 extern void com_resetState(char *p);
 extern void FUN_00189990(char *p);
 extern void FUN_00193ea0(char *p);
@@ -37,7 +37,7 @@ void actor_initCommonWork(int a, short b, char *p)
     actor_clearMoveVector(p);
     FUN_0017e9c0(p);
     actor_resetFxState(p);
-    FUN_00141a70(p);
+    actor_resetBranchState(p);
     FUN_00184700(p);
     com_resetState(p);
     FUN_00189990(p);

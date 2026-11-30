@@ -2,7 +2,7 @@
 
 extern int side_getPointActor(int p);
 extern int math_compareOp(int a, int b, int op);
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 
 /* desc: Script command that jumps when the halfword at +0x08 of the linked actor's side member record passes the comparison. */
 int bullet_cmdJumpIfActorMemberValue(unsigned short *a, char *b)
@@ -14,7 +14,7 @@ int bullet_cmdJumpIfActorMemberValue(unsigned short *a, char *b)
   v = a[0];
   if (math_compareOp(g_sides[(f & 0xc) >> 2].member[(f & 0x30) >> 4].s08, (short) a[1], a[2]) & 0xffff)
   {
-    FUN_00143850(b, v);
+    actor_requestScriptJump(b, v);
   }
   return 3;
 }

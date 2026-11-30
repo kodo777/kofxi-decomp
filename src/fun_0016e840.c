@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 typedef struct { char a[0x248]; } Row;
 
 /* FUN_0016e840 0x16E840, 368 bytes */
@@ -12,7 +12,7 @@ void FUN_0016e840(int *arg)
 {
     Actor *o = (Actor *)arg[4];
     int i;
-    FUN_0016b500(o);
+    actor_beginStateEntry(o);
     o->state &= 0x80802001;
     *(short *)&((Row *)((char *)g_sides + 0x2e))[(o->id & 0xC) >> 2] = 1200;
     o->state |= 0x2000;

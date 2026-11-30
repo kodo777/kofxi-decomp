@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "challenge.h"
 #include "actor.h"
 
-extern void FUN_0016b500(void *);
+extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void FUN_0017ec50(void *, int);
 
@@ -17,7 +17,7 @@ void FUN_0016e9b0(int *arg)
     int i;
     unsigned int t;
     unsigned char k;
-    FUN_0016b500(obj);
+    actor_beginStateEntry(obj);
     t = obj->state & 0x80804001;
     obj->state = t;
     obj->state = t | 0x4000;

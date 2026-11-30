@@ -2,7 +2,7 @@
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 extern short *FUN_00142270(char *obj);
-extern void FUN_00143850(char *obj, unsigned short a);
+extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* desc: Script command that jumps when the facing-relative x distance to the owner passes the signed limit, with a debug draw. */
 int bullet_cmdJumpIfOwnerXDistance(unsigned short *p, char *obj)
@@ -17,9 +17,9 @@ int bullet_cmdJumpIfOwnerXDistance(unsigned short *p, char *obj)
         e = *q - *(short *)obj;
     }
     if (d < 0) {
-        if (e <= d) FUN_00143850(obj, a);
+        if (e <= d) actor_requestScriptJump(obj, a);
     } else {
-        if (e >= d) FUN_00143850(obj, a);
+        if (e >= d) actor_requestScriptJump(obj, a);
     }
     if (g_9ba208 & 0x800) {
         float v[10];

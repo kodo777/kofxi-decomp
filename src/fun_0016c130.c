@@ -2,18 +2,19 @@
 extern void FUN_00141b90(void *p);
 #include "actor.h"
 
-extern void FUN_0016b500(void *p);
+extern void actor_beginStateEntry(void *p);
 extern void FUN_0018cc50(int a, int b, int c, void *d);
 extern unsigned int actor_getSide(int a);
 extern void FUN_0017ec50(void *p);
 
-/* FUN_0016c130 0x16C130, 192 bytes */
-void FUN_0016c130(int *arg0)
+/* actor_enterState20000100 0x16C130, 192 bytes */
+/* desc: State entry handler that sets state bits 0x20000100 and loads motion parameters (mode 1, scale 1). */
+void actor_enterState20000100(int *arg0)
 {
     Actor *s = (Actor *)arg0[4];
     unsigned int t;
     unsigned int side;
-    FUN_0016b500(s);
+    actor_beginStateEntry(s);
     t = s->state & 0xA0800100;
     s->state = t;
     s->state = t | 0x20000100;

@@ -7,7 +7,7 @@ typedef struct {
 
 extern S *FUN_001559f0(int a);
 extern int math_compareOp(int a, int b, int op);
-extern void FUN_00143850(void *p, int v);
+extern void actor_requestScriptJump(void *p, int v);
 
 /* obj_scriptOpJumpIfParentVar 0x32B730, 144 bytes */
 /* desc: Script opcode that compares one of the parent's script variables and, if true, requests a jump. */
@@ -19,7 +19,7 @@ int obj_scriptOpJumpIfParentVar(unsigned short *a, void *b, int c)
     unsigned short y = a[3];
     S *s = FUN_001559f0(c);
     if (math_compareOp(s->arr[i], x, y) & 0xffff) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 4;
 }

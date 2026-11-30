@@ -1,5 +1,5 @@
 /* Actor (fighter) object: the work area of the Actor tasks (task_create(..., 0x60C, ...) in bullet_create / fx_createEffectTask; their task
- * functions get it as task->work, the per-state entry handlers FUN_0016b8d0..FUN_0016fbf0 as `((int *)task)[4]`). sizeof 0x60C (likely:
+ * functions get it as task->work, the per-state entry handlers actor_enterState20000002..FUN_0016fbf0 as `((int *)task)[4]`). sizeof 0x60C (likely:
  * the work size, and the highest access is the word at 0x608).
  * Members: the named ones from earlier passes (confirmed/likely/guess as noted), plus one member per offset that the Actor census
  * (docs/ACTOR-CENSUS.md, scripts/actorcensus.py) saw accessed: type from the access width and load signedness, name = type letter +
@@ -245,7 +245,7 @@ typedef struct Actor {
     unsigned short h4f8;      /* 0x4F8 3 fns, 1 seeded */
     char           pad4fa[0x4fc - 0x4fa];
     short          t4fc;      /* 0x4FC sh (confirmed short) */
-    short          timer;     /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by FUN_0016ba10 (confirmed short, meaning likely) */
+    short          timer;     /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by actor_enterState04000000 (confirmed short, meaning likely) */
     short          t500;      /* 0x500 sh/lh (confirmed short) */
     short          t502;      /* 0x502 sh (confirmed short) */
     char           pad504[0x507 - 0x504];
@@ -291,7 +291,7 @@ typedef struct Actor {
     int            i5dc;      /* 0x5DC 1 fn, census-uncertain (only propagated functions) */
     unsigned short h5e0;      /* 0x5E0 lhu/sh; |= 0x8000 by bullet_deleteObjectTask when the actor is released (confirmed u16, meaning guess) */
     unsigned short h5e2;      /* 0x5E2 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (bullet_deleteObjectTask), passed to bullet_transferToSide by FUN_00146490 (confirmed u8, meaning likely) */
+    unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (bullet_deleteObjectTask), passed to bullet_transferToSide by bullet_cmdSwitchToOpponentSide (confirmed u8, meaning likely) */
     char           pad5e5[0x5e8 - 0x5e5];
     int            i5e8;      /* 0x5E8 2 fns, 2 seeded */
     unsigned short h5ec;      /* 0x5EC 1 fn, census-uncertain (only propagated functions) */

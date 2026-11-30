@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int math_compareOp(int a, int b, int op);
-extern void FUN_00143850(void *p, int v);
+extern void actor_requestScriptJump(void *p, int v);
 
 typedef struct {
     char pad[0xdc];
@@ -16,7 +16,7 @@ int bullet_cmdJumpIfMemberValue(unsigned short *a, S *b)
     unsigned int g = (f & 0xc) >> 2;
     unsigned int r = (f & 0x30) >> 4;
     if ((unsigned short)math_compareOp(g_sides[g].member[r].s08, (short)a[1], a[2])) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 3;
 }

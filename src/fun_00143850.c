@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00143850(Actor *p, unsigned short v) {
+/* desc: Stores a pending script jump target, or sets bit 4 of b438 when the target is 0xFFFF. */
+int actor_requestScriptJump(Actor *p, unsigned short v) {
     if (v != 0xffff) {
         p->h0f2 = v;
     } else {

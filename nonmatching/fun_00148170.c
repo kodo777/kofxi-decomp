@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern int FUN_00143850(char *p, unsigned short v);
+extern int actor_requestScriptJump(char *p, unsigned short v);
 extern unsigned short math_compareOp(int a, int b, int c);
 
 /* FUN_00148170 0x148170, 368 bytes */
@@ -32,7 +32,7 @@ int FUN_00148170(unsigned short *a, char *b)
         break;
     }
     if (math_compareOp(r, n, x) != 0) {
-        FUN_00143850(b, v);
+        actor_requestScriptJump(b, v);
     }
     return 4;
 }

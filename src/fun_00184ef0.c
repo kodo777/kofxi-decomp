@@ -2,7 +2,7 @@
 #include "scene.h"
 
 extern void side_directorRequestNextPhase(int a, unsigned char *b, int c);
-extern void FUN_0014a8f0(unsigned char *a);
+extern void actor_applyFlagRequests(unsigned char *a);
 extern void FUN_001852a0(int a);
 extern void FUN_00185720(int a);
 
@@ -27,7 +27,7 @@ void func_00184F40(int a)
         t[10 + i] = t[16 + i];
         t[16 + i] = 0xff;
     }
-    FUN_0014a8f0(t + 30);
+    actor_applyFlagRequests(t + 30);
     FUN_001852a0(a);
     FUN_00185720(a);
     side_applyMemberStateRequests(t);
