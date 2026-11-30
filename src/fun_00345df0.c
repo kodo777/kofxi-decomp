@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001a48c0(int);
+extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_003433f0(void);
 extern char D_343FF0[];
@@ -14,7 +14,7 @@ void FUN_00345df0(void)
 /* FUN_00345e00 0x345E00 */
 void FUN_00345e00(void)
 {
-    FUN_001a48c0(0x12);
+    net_loadMessageFile(0x12);
     task_setOrCreate((void *)FUN_003433f0, 0);
     task_setOrCreate(D_343FF0, 1);
     FUN_002099d0(net_connectStartLoop);

@@ -12,8 +12,9 @@ extern void FUN_0030ad50();
 extern void FUN_0030af70();
 extern char g_1d347a0[];
 
-/* FUN_00309630 0x309630, 224 bytes */
-void FUN_00309630(void)
+/* stage_parseStageData 0x309630, 224 bytes */
+/* desc: Runs all stage data section parsers, resolves node references and builds the textures and transform tables. */
+void stage_parseStageData(void)
 {
     int v;
 

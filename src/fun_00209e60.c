@@ -1,6 +1,6 @@
 #include "symbols.h"
 void FUN_00225ef8(int a);
-void FUN_001a48c0(int a);
+void net_loadMessageFile(int a);
 void FUN_002099d0(void *fn);
 extern unsigned short g_1dfbe90;
 extern short g_1dfbe92;
@@ -15,7 +15,7 @@ void FUN_00209e80(int a)
 {
     FUN_00225ef8(0);
     if (net_isInterfaceUp() == 0) {
-        FUN_001a48c0(59);
+        net_loadMessageFile(59);
         task_setOrCreate(FUN_00209830, 1);
     } else {
         net_loadKddiMessageData(g_1dfbe90);

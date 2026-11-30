@@ -325,7 +325,7 @@ int FUN_00152b10(void);
 void FUN_001297c8();
 int heap_allocFirstFit64(int a);
 int file_loadDataSync(void *a, int b);
-void FUN_00309630(void);              /* 0x309630 */
+void stage_parseStageData(void);              /* 0x309630 */
 void stage_parseModelData(void);
 extern signed char    g_9cb26b;      /* 0x9CB26B */
 extern int            g_35e0e0[];     /* 0x35E0E0 */

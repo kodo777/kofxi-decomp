@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00193980 FUN_00193980_shared_h
 #define FUN_00343020 FUN_00343020_shared_h
-#define FUN_00343100 FUN_00343100_shared_h
+#define net_checkLinkTimeout FUN_00343100_shared_h
 #define sys_releaseSceneSystems FUN_00343330_shared_h
 #define FUN_00343740 FUN_00343740_shared_h
 #define FUN_00343880 FUN_00343880_shared_h
@@ -16,7 +16,7 @@
 #include "symbols.h"
 #undef FUN_00193980
 #undef FUN_00343020
-#undef FUN_00343100
+#undef net_checkLinkTimeout
 #undef sys_releaseSceneSystems
 #undef FUN_00343740
 #undef FUN_00343880
@@ -39,7 +39,7 @@ extern void FUN_0010f948(char *s, int n);
 extern void FUN_002099d0(void (*fn)(void));
 extern void net_abortSession(int a);
 extern int  FUN_00343020(void *a, void *b);
-extern int  FUN_00343100(void);
+extern int  net_checkLinkTimeout(void);
 extern void sys_releaseSceneSystems(void);
 extern void FUN_00343740(int a);
 extern void FUN_003437a0(void);
@@ -222,7 +222,7 @@ void FUN_00343980(void)
                 break;
             }
         }
-        if ((g_9e9478 & 0x7F0000) && FUN_00343100() < 0) {
+        if ((g_9e9478 & 0x7F0000) && net_checkLinkTimeout() < 0) {
             net_abortSession(16);
         }
         if (FUN_002ece10(&s_1ddfe60, &s_1ddfe58) == 7) {

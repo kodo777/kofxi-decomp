@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00343100 0x343100, 128 bytes */
-int FUN_00343100(void)
+/* net_checkLinkTimeout 0x343100, 128 bytes */
+/* desc: Every 180 frames checks whether the network interface is up and returns -1 after more than 3 consecutive failures. */
+int net_checkLinkTimeout(void)
 {
     int a, b;
     a = g_1ddfe48 + 1;

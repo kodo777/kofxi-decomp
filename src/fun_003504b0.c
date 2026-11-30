@@ -6,7 +6,7 @@ extern unsigned short g_1dfbe96;
 /* desc: Sets the 1200-frame timeout and enters the opponent wait loop. */
 void net_matchWaitInit(void)
 {
-    FUN_00300f30();
+    net_destroyPromptTasks();
     g_1dfbe96 = 1200;
     FUN_002099d0(net_matchWaitLoop);
 }

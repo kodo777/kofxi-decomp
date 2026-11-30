@@ -10,7 +10,7 @@ extern char g_1de1158[];
 extern char g_1de21d0[];
 extern char g_1de3248[];
 extern char *g_3d40a0;
-extern void FUN_001a48c0(int);
+extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void *);
 
 /* FUN_00346100 0x346100 */
@@ -51,19 +51,19 @@ void FUN_003461c0(void)
     switch (r) {
     case -20000:
     case -20001:
-        FUN_001a48c0(8);
+        net_loadMessageFile(8);
         break;
     case -20002:
-        FUN_001a48c0(60);
+        net_loadMessageFile(60);
         break;
     case -20003:
-        FUN_001a48c0(58);
+        net_loadMessageFile(58);
         break;
     case -20004:
-        FUN_001a48c0(6);
+        net_loadMessageFile(6);
         break;
     default:
-        FUN_001a48c0(8);
+        net_loadMessageFile(8);
         break;
     }
     task_setOrCreate(D_343FF0, 1);

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
-void FUN_001a48c0(int a);
+void net_loadMessageFile(int a);
 extern void D_343FF0(void);
 extern void net_netcnfPromptInit(int);
 
@@ -38,7 +38,7 @@ void net_netcnfCardErrorInit(void)
         }
         break;
     } while (1);
-    FUN_001a48c0(v);
+    net_loadMessageFile(v);
     task_setOrCreate(D_343FF0, 1);
     scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, net_netcnfPromptInit);
 }

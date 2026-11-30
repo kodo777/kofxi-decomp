@@ -10,8 +10,9 @@ void FUN_0030b230(void *a);
 void FUN_0030aa00(void *a);
 void gfx_drawBlackOverlay(float f);
 
-/* FUN_0030d500 0x30D500, 304 bytes */
-void FUN_0030d500(void)
+/* stage_drawFrame 0x30D500, 304 bytes */
+/* desc: Per-frame stage render entry called from sys_main: resets counters, updates anims, builds camera and draws all nodes. */
+void stage_drawFrame(void)
 {
     if (g_1d21e40 == 0) {
         if (g_9e9738 != 0) {

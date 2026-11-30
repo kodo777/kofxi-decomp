@@ -8,7 +8,7 @@ extern void D_3441F0(void);
 /* FUN_00300eb0 0x300EB0, 128 bytes */
 void FUN_00300eb0(void)
 {
-    FUN_00300f30();
+    net_destroyPromptTasks();
     g_9e9738 = 0;
     task_initPool();
     g_1dfbeb0 = 0;

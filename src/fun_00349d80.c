@@ -6,7 +6,7 @@ extern unsigned short g_1dfbe96;
 extern char *g_3d4060;
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_001a48c0(int);
+extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*)(void));
 extern void FUN_00343700(void (*)(void), void (*)(void));
 extern void FUN_00349d20(void);
@@ -38,7 +38,7 @@ void net_listNameConfirmLoop(void)
                 FUN_002099d0(FUN_00349f60);
                 FUN_00349f60();
             } else {
-                FUN_001a48c0(0x45);
+                net_loadMessageFile(0x45);
                 task_setOrCreate(D_343FF0, 1);
                 FUN_002099d0(net_listDuplicateConfirmLoop);
             }

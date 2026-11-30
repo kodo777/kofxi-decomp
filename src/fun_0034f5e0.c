@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001a48c0(int);
+extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_343FF0[];
 
@@ -9,7 +9,7 @@ extern char D_343FF0[];
 void net_searchNotFoundInit(void)
 {
     g_9bd9c0 = 0;
-    FUN_001a48c0(0x1F);
+    net_loadMessageFile(0x1F);
     task_setOrCreate(D_343FF0, 1);
     FUN_002099d0(net_searchResultConfirmLoop);
 }

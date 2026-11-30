@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned short FUN_0034a8a0(void *a, void *b, int c);
-extern void FUN_001a48c0(int a);
+extern void net_loadMessageFile(int a);
 extern void FUN_002099d0(void *p);
 extern void D_343FF0(void);
 extern void D_344000(void);
@@ -26,9 +26,9 @@ void FUN_0034acb0(void)
     }
     if (g_1dfbe94 == 0xFF) {
         if (s0 == 2) {
-            FUN_001a48c0(0x43);
+            net_loadMessageFile(0x43);
         } else {
-            FUN_001a48c0(0x42);
+            net_loadMessageFile(0x42);
         }
         task_setOrCreate(D_343FF0, 1);
         FUN_002099d0(FUN_0034b030);
@@ -45,9 +45,9 @@ void FUN_0034acb0(void)
         FUN_001272d8(q, 0xFF, 0x20);
     } else {
         if (s0 == 2) {
-            FUN_001a48c0(0x41);
+            net_loadMessageFile(0x41);
         } else {
-            FUN_001a48c0(0x40);
+            net_loadMessageFile(0x40);
         }
         g_1dfbe96 = g_1de4378;
         g_1de4378 = 1;

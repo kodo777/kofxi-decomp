@@ -39,7 +39,7 @@ void net_authStatusLoop(void)
         net_authEnterError(10, g_1da29d4);
         break;
     }
-    if (FUN_00343100() < 0) {
+    if (net_checkLinkTimeout() < 0) {
         net_authEnterError(16, 0);
     }
 }

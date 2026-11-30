@@ -2,7 +2,7 @@
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern unsigned short FUN_001a3420(int, int, int);
-extern void FUN_001a48c0(int);
+extern void net_loadMessageFile(int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(int);
 extern char D_343FF0[];
@@ -18,7 +18,7 @@ void D_345850(void)
     FUN_0011ee38(0, 0, &a, 0, &b);
     FUN_0011ed18(0, 0, &c);
     if (a != 2 || c == -1) {
-        FUN_001a48c0(0x39);
+        net_loadMessageFile(0x39);
         task_setOrCreate(D_343FF0, 1);
         scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, (SceneFn)net_netcnfPromptInit);
     } else {

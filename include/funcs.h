@@ -1261,7 +1261,7 @@ int net_kddiReadFile(void);                                                     
 void net_kddiCheckFile(void);                                                                   /* 0x300D40 */
 void net_kddiLoadFile(void);                                                                   /* 0x300DE0 */
 void FUN_00300e50(void);                                                                   /* 0x300E50 */
-void FUN_00300f30(void);                                                                   /* 0x300F30 */
+void net_destroyPromptTasks(void);                                                                   /* 0x300F30 */
 void net_checkMemoryCard(void);                                                                   /* 0x300F90 */
 char *menu_getMessageImageEntry(unsigned short);                                                        /* 0x301110 */
 void menu_queueMessageTile(int, int, int);                                                          /* 0x301130 */
@@ -1323,7 +1323,7 @@ void FUN_003098c0(void);                                                        
 void FUN_00309dc0(char *, char *, unsigned short *, int);                                  /* 0x309DC0 */
 void FUN_00309e20(char *, char *, unsigned short *, int);                                  /* 0x309E20 */
 void clearTable_1d34520(void);                                                             /* 0x30A730 */
-void FUN_0030a780(void);                                                                   /* 0x30A780 */
+void stage_clearOpaqueDrawTable(void);                                                                   /* 0x30A780 */
 void FUN_0030a7e0(void);                                                                   /* 0x30A7E0 */
 void FUN_0030a910(void);                                                                   /* 0x30A910 */
 void FUN_0030b260(void);                                                                   /* 0x30B260 */
@@ -1332,7 +1332,7 @@ void FUN_0030bb20(void);                                                        
 void stage_applyAlphaAnim(int *);                                                                  /* 0x30C780 */
 void stage_applyAlphaAnims(int *);                                                                  /* 0x30D2B0 */
 void stage_updateAnims(void *);                                                                 /* 0x30D4A0 */
-void FUN_0030d500(void);                                                                   /* 0x30D500 */
+void stage_drawFrame(void);                                                                   /* 0x30D500 */
 void scene_AttractDemoFight(int);                                                          /* 0x30D6C0 */
 void scene_GamePlay(int);                                                                  /* 0x30D750 */
 int scene_GamePlayShowsNowLoading(void);                                                                    /* 0x30D7D0 */
@@ -1633,7 +1633,7 @@ void FUN_00343000(void);                                                        
 int FUN_00343020(unsigned char *, unsigned char *);                                        /* 0x343020 */
 void clearBuf_1de4380(void);                                                               /* 0x343080 */
 int net_isInterfaceUp(void);                                                                    /* 0x3430A0 */
-int FUN_00343100(void);                                                                    /* 0x343100 */
+int net_checkLinkTimeout(void);                                                                    /* 0x343100 */
 int FUN_00343180(void);                                                                    /* 0x343180 */
 void net_resetLinkCheck(void);                                                                   /* 0x3431D0 */
 void FUN_003431f0(void);                                                                   /* 0x3431F0 */

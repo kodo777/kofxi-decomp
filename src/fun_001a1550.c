@@ -157,7 +157,7 @@ void sys_main(int argc, char **argv)
         FUN_00101150(0, 0);
         FUN_0031e820();
         gfx_putDrawEnvZTest(g_frameB & 1);
-        FUN_0030d500();
+        stage_drawFrame();
         gfx_putDrawEnvNoZTest(g_frameB & 1);
         gfx_flushDrawQueue();
         gfx_flushPrintQueue();

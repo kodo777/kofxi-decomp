@@ -17,7 +17,7 @@ void func_003505E0(void)
 {
     int buf[21];
 
-    FUN_00300f30();
+    net_destroyPromptTasks();
     g_9e9738 = 0;
     task_initPool();
     g_1dfbeb0 = 0;

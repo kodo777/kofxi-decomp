@@ -883,7 +883,7 @@
 0x00F90480	D_00F90480	-
 0x0105E880	D_0105E880	-
 0x01CB0C7C	D_01CB0C7C	-
-0x309630	FUN_00309630	-
+0x309630	stage_parseStageData	likely
 0x9BD588	g_9bd588	-
 0x9BD5A0	g_9bd5a0	-
 0x9cb26a	g_9cb26a	-
@@ -1728,7 +1728,7 @@
 0x343ff0	D_343FF0	-
 0x3d41d0	g_3d41d0	-
 0x3d41cc	g_3d41cc	-
-0x300f30	FUN_00300f30	-
+0x300f30	net_destroyPromptTasks	guess
 0x346f10	net_abortCleanupStub	guess
 0x1a4910	net_loadBbmMenuData	likely
 0x3433f0	FUN_003433f0	-
@@ -2021,7 +2021,7 @@
 0x346160	FUN_00346160	-
 0x346190	FUN_00346190	-
 0x3461c0	FUN_003461c0	-
-0x1a48c0	FUN_001a48c0	-
+0x1a48c0	net_loadMessageFile	likely
 0x225ed8	FUN_00225ed8	-
 0x225ee8	FUN_00225ee8	-
 0x3d6f70	s_3d6f70	-
@@ -2628,7 +2628,7 @@
 0x210be0	FUN_00210be0	-
 0x1010b8	FUN_001010b8	-
 0x343020	FUN_00343020	-
-0x343100	FUN_00343100	-
+0x343100	net_checkLinkTimeout	likely
 0x343330	sys_releaseSceneSystems	guess
 0x343740	FUN_00343740	-
 0x3437a0	FUN_003437a0	-
@@ -4817,3 +4817,5 @@
 0x350250	net_sendCreateRoomRequest	likely
 0x3508e0	net_sendRoomEnterRequest	likely
 0x350c30	net_roomRecvSeedPoll	guess
+0x30a780	stage_clearOpaqueDrawTable	likely
+0x30d500	stage_drawFrame	likely

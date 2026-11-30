@@ -15,19 +15,19 @@ void FUN_0030aa00(int *p)
     clearTable_1d34520();
     if (g_1d34738 != -1 && g_1d11de0 == 0) {
         g_1d320c0 = (int)g_1d32000;
-        FUN_0030a780();
+        stage_clearOpaqueDrawTable();
         FUN_0030a620(p, *p, 1 << g_1d34738);
         FUN_0030a910();
     }
     if (g_1d34740 != -1 && g_1d11de4 == 0) {
         g_1d320c0 = (int)g_1d32040;
-        FUN_0030a780();
+        stage_clearOpaqueDrawTable();
         FUN_0030a620(p, *p, 1 << g_1d34740);
         FUN_0030a910();
     }
     if (g_1d34748 != -1 && g_1d11de8 == 0) {
         g_1d320c0 = (int)g_1d32080;
-        FUN_0030a780();
+        stage_clearOpaqueDrawTable();
         FUN_0030a620(p, *p, 1 << g_1d34748);
         FUN_0030a910();
     }

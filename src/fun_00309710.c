@@ -11,5 +11,5 @@ extern char *g_1d31e58;
 void stage_parseModelData(void)
 {
     g_1d31e58 = g_1d31e50 + 0x200000;
-    FUN_00309630();
+    stage_parseStageData();
 }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_00300f30 0x300F30, 96 bytes */
-void FUN_00300f30(void)
+/* desc: Destroys and clears the three task handles held in the global task array. */
+void net_destroyPromptTasks(void)
 {
     int i;
     int *p = &g_1dfbeb0;

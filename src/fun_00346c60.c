@@ -27,7 +27,7 @@ void net_abortSession(int arg)
     g_9e9478 = 1;
     FUN_00154700();
     g_1dfbdc8 = 0;
-    FUN_00300f30();
+    net_destroyPromptTasks();
     g_9e9738 = 0;
     task_initPool();
     g_1dfbeb0 = 0;

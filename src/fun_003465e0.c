@@ -2,7 +2,7 @@
 
 /* 0x3465E0..0x3466F0: scene-style init stubs, 272 bytes */
 extern void FUN_0010f948(char *s);
-extern void FUN_001a48c0();
+extern void net_loadMessageFile();
 extern void FUN_002099d0(void *fn);
 extern void FUN_00347280(void);
 extern void D_343FF0(void);
@@ -28,17 +28,17 @@ void FUN_00346610(void)
         v = 16;
     }
     if (v == 2) {
-        FUN_001a48c0(3);
+        net_loadMessageFile(3);
     } else {
         if (v == 15) {
-            FUN_001a48c0(2);
+            net_loadMessageFile(2);
         } else {
             if (v == 16) {
-                FUN_001a48c0(59);
+                net_loadMessageFile(59);
             } else if (v == 13) {
-                FUN_001a48c0(1);
+                net_loadMessageFile(1);
             } else {
-                FUN_001a48c0(13);
+                net_loadMessageFile(13);
             }
         }
     }
