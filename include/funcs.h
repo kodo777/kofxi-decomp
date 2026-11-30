@@ -247,7 +247,7 @@ int FUN_0014a9b0(void);                                                         
 void snd_adxErrorCallback(void);                                                                   /* 0x14A9C0 */
 void snd_installVsyncCallback(void);                                                                   /* 0x14AC70 */
 void FUN_0014ac80(void);                                                                   /* 0x14AC80 */
-void FUN_0014af50(void);                                                                   /* 0x14AF50 */
+void snd_resetMemberBanks(void);                                                                   /* 0x14AF50 */
 void snd_loadSideCharaBank(unsigned short, unsigned char);                                          /* 0x14B090 */
 void snd_loadAllMemberBanks(void);                                                                   /* 0x14B190 */
 void snd_reloadAllMemberBanks(void);                                                                   /* 0x14B240 */
@@ -256,7 +256,7 @@ int snd_pollMemberBankLoad(unsigned short, int, int);                           
 int snd_pollStageBankLoad(signed char);                                                             /* 0x14BA80 */
 int snd_pollBankLoad(unsigned char, unsigned char);                                            /* 0x14BB50 */
 void snd_loadBank(unsigned char);                                                          /* 0x14BC30 */
-void FUN_0014bd10(void);                                                                   /* 0x14BD10 */
+void snd_cancelAfsRead(void);                                                                   /* 0x14BD10 */
 int snd_pollCommonBankLoad(unsigned char);                                                           /* 0x14BD50 */
 int FUN_0014be50(void);                                                                    /* 0x14BE50 */
 void FUN_0014c130(void);                                                                   /* 0x14C130 */
@@ -311,7 +311,7 @@ int FUN_00153420(int);                                                          
 void FUN_00153470(void);                                                                   /* 0x153470 */
 void FUN_00153520(void *);                                                                 /* 0x153520 */
 int FUN_001537d0(void);                                                                    /* 0x1537D0 */
-void FUN_00153870(void);                                                                   /* 0x153870 */
+void stage_releaseResources(void);                                                                   /* 0x153870 */
 void FUN_00153ec0(void *);                                                                 /* 0x153EC0 */
 void FUN_00154190(void);                                                                   /* 0x154190 */
 void stage_loadRandomOther(void);                                                                   /* 0x154680 */
@@ -352,7 +352,7 @@ void scene_WinQuote_A(int);                                                     
 void scene_WinQuote_B(int);                                                                /* 0x15DB00 */
 void scene_WinQuoteLoop(int);                                                                    /* 0x15DBA0 */
 void scene_WinQuoteDirectorLoop(void);                                                                   /* 0x15E0A0 */
-void FUN_0015e550(void);                                                                   /* 0x15E550 */
+void scene_WinQuoteRelease(void);                                                                   /* 0x15E550 */
 void FUN_0015e9e0(void);                                                                   /* 0x15E9E0 */
 short FUN_0015eaa0(unsigned int, unsigned char, unsigned char, int);                       /* 0x15EAA0 */
 unsigned short FUN_0015ed00(unsigned short **);                                            /* 0x15ED00 */
@@ -583,7 +583,7 @@ int actor_copySpriteLayer(unsigned char *, unsigned char *);                    
 void FUN_00174c70(int, int, int);                                                          /* 0x174C70 */
 void FUN_001755e0(unsigned char *, void *);                                                /* 0x1755E0 */
 void scene_requestId06(void);                                                                   /* 0x175E70 */
-void FUN_00175eb0(void);                                                                   /* 0x175EB0 */
+void side_resetDamageState(void);                                                                   /* 0x175EB0 */
 void scene_debugStageSelect(void);                                                                   /* 0x175EE0 */
 void result_resetState(void);                                                              /* 0x1762F0 */
 void result_loadTask(int);                                                                    /* 0x1763F0 */
@@ -610,7 +610,7 @@ int FUN_00177f10(unsigned short);                                               
 void result_createReadTasks(void);                                                                   /* 0x177F70 */
 int FUN_00178040(unsigned int);                                                            /* 0x178040 */
 void FUN_00178090(unsigned short);                                                         /* 0x178090 */
-void FUN_00178170(int *);                                                                  /* 0x178170 */
+void result_clearTask(int *);                                                                  /* 0x178170 */
 void result_clearFlag(void);                                                               /* 0x178450 */
 signed char result_getClearState(void);                                                            /* 0x178460 */
 int FUN_00178470(int, int);                                                                /* 0x178470 */
@@ -819,7 +819,7 @@ void file_freeResGroup(unsigned short);                                         
 void file_resetGamePlayBufferPtrs(void);                                                                   /* 0x18F3E0 */
 void FUN_0018f420(int *);                                                                  /* 0x18F420 */
 int file_loadListStep(int *, int);                                                              /* 0x18F4B0 */
-int FUN_0018f5f0(void);                                                                    /* 0x18F5F0 */
+int scene_GamePlayLoadPackImagesStep(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void FUN_0018f880(void);                                                                   /* 0x18F880 */
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
@@ -837,39 +837,39 @@ void FUN_00191d00(Task *);                                                      
 void FUN_00191dd0(void *);                                                                 /* 0x191DD0 */
 void hud_roundWinnerTask(char *);                                                                 /* 0x192190 */
 void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
-int FUN_00192d60(void);                                                                    /* 0x192D60 */
+int hud_isVersusMode(void);                                                                    /* 0x192D60 */
 void FUN_00193970(void);                                                                   /* 0x193970 */
 void FUN_00193980(int);                                                                    /* 0x193980 */
 void scene_Id30ALoop(int);                                                                    /* 0x193A30 */
 void scene_Id30ALoadTask(int);                                                                    /* 0x193AC0 */
 void scene_Id30AFadeLoop(void);                                                                   /* 0x193C50 */
 void scene_Id30ARelease(void);                                                                   /* 0x193D10 */
-void FUN_00193d60(void);                                                                   /* 0x193D60 */
+void actor_resetCollisionQueue(void);                                                                   /* 0x193D60 */
 void actor_clearBoxFlagBit0(unsigned short *);                                                       /* 0x193E80 */
 void actor_clearBoxFlagBits12(unsigned short *);                                                       /* 0x193E90 */
-void FUN_00193f30(Actor *);                                                                 /* 0x193F30 */
-void FUN_00193f70(Actor *);                                                                 /* 0x193F70 */
-void FUN_001940f0(void);                                                                   /* 0x1940F0 */
-int FUN_00194120(int, char *);                                                             /* 0x194120 */
-int FUN_00194160(int, char *);                                                             /* 0x194160 */
-int FUN_00194190(int, char *);                                                             /* 0x194190 */
-int FUN_001941c0(int, char *);                                                             /* 0x1941C0 */
-int FUN_001941d0(void);                                                                    /* 0x1941D0 */
-int FUN_001941e0(int, char *);                                                             /* 0x1941E0 */
-int FUN_001941f0(char *, char *, unsigned char *, unsigned char);                          /* 0x1941F0 */
-int FUN_001944e0(unsigned char *, unsigned char *, char *);                                /* 0x1944E0 */
-void FUN_00194950(void);                                                                   /* 0x194950 */
-int FUN_00194c00(unsigned short, unsigned short);                                          /* 0x194C00 */
-int FUN_00194d40(int, int, int);                                                           /* 0x194D40 */
-int FUN_00194d70(void);                                                                    /* 0x194D70 */
-short FUN_00194d80(int, int, int);                                                         /* 0x194D80 */
-short FUN_00194e10(int, int, int);                                                         /* 0x194E10 */
-int FUN_00194e60(int, int);                                                                /* 0x194E60 */
-int FUN_00194e70(int, unsigned char);                                                      /* 0x194E70 */
-int FUN_00194ec0(int, unsigned char);                                                      /* 0x194EC0 */
-int FUN_00194f10(int, unsigned char);                                                      /* 0x194F10 */
-int FUN_00194f60(int, unsigned char);                                                      /* 0x194F60 */
-int FUN_00194fb0(int, unsigned char);                                                      /* 0x194FB0 */
+void actor_tickHitCheckTimer(Actor *);                                                                 /* 0x193F30 */
+void actor_tickCatchCheckTimer(Actor *);                                                                 /* 0x193F70 */
+void actor_runCollisionPass(void);                                                                   /* 0x1940F0 */
+int actor_catchCondPosture01(int, char *);                                                             /* 0x194120 */
+int actor_catchCondPosture0(int, char *);                                                             /* 0x194160 */
+int actor_catchCondPosture1(int, char *);                                                             /* 0x194190 */
+int actor_catchCondPosture2(int, char *);                                                             /* 0x1941C0 */
+int actor_catchCondAlways(void);                                                                    /* 0x1941D0 */
+int actor_catchCondFlags18(int, char *);                                                             /* 0x1941E0 */
+int actor_tryRecordCatch(char *, char *, unsigned char *, unsigned char);                          /* 0x1941F0 */
+int actor_resolveMutualCatch(unsigned char *, unsigned char *, char *);                                /* 0x1944E0 */
+void actor_runQueuedHitChecks(void);                                                                   /* 0x194950 */
+int actor_checkBoxPair(unsigned short, unsigned short);                                          /* 0x194C00 */
+int actor_attackCheckSetParam(int, int, int);                                                           /* 0x194D40 */
+int actor_attackCheckPass(void);                                                                    /* 0x194D70 */
+short actor_attackCheckRemapKind(int, int, int);                                                         /* 0x194D80 */
+short actor_dispatchDefenseCheck(int, int, int);                                                         /* 0x194E10 */
+int actor_boxCheckReject(int, int);                                                                /* 0x194E60 */
+int actor_boxCheckFlag10(int, unsigned char);                                                      /* 0x194E70 */
+int actor_boxCheckFlag08(int, unsigned char);                                                      /* 0x194EC0 */
+int actor_boxCheckFlag04(int, unsigned char);                                                      /* 0x194F10 */
+int actor_boxCheckFlag02(int, unsigned char);                                                      /* 0x194F60 */
+int actor_boxCheckFlag01(int, unsigned char);                                                      /* 0x194FB0 */
 int FUN_00195000(int, unsigned char);                                                      /* 0x195000 */
 int FUN_00195020(int, unsigned char);                                                      /* 0x195020 */
 short FUN_00195040(int, int, int);                                                         /* 0x195040 */

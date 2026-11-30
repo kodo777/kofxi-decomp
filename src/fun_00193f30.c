@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00193f30 0x193F30, 64 bytes */
-void FUN_00193f30(Actor *p)
+/* actor_tickHitCheckTimer 0x193F30, 64 bytes */
+/* desc: Counts down the actor timer at 0x39A, used by the attack box check, unless blocking state flags are set. */
+void actor_tickHitCheckTimer(Actor *p)
 {
     char *b = ((char *)p) + 0x314;
     char *a = ((char *)p) + 0x268;

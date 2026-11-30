@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_001944e0(unsigned char *a, unsigned char *b, char *c) {
+/* desc: When two catch records target each other, discards the one or both according to their priority bytes. */
+int actor_resolveMutualCatch(unsigned char *a, unsigned char *b, char *c) {
     if (a[36] == b[38] && a[37] == b[39]) {
         if ((int)a[1] > (int)b[1]) {
             a[0] = 0;

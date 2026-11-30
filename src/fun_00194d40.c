@@ -2,15 +2,17 @@
 
 extern unsigned char g_9bd078;
 
-/* FUN_00194d40 0x194D40, 64 bytes */
-int FUN_00194d40(int a, int b, int c)
+/* actor_attackCheckSetParam 0x194D40, 64 bytes */
+/* desc: Box check handler that stores an attack parameter of the current character and returns 0. */
+int actor_attackCheckSetParam(int a, int b, int c)
 {
     g_9bd078 = FUN_001970a0(c);
     return 0;
 }
 
 /* 0x194D70 */
-int FUN_00194d70(void)
+/* desc: Box check handler that always returns 0 so checking continues. */
+int actor_attackCheckPass(void)
 {
     return 0;
 }

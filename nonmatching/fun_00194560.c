@@ -1,12 +1,12 @@
 /* NON-MATCHING best attempt: best 93.8% (saved, pre-pragma); pragma path: optsweep opt_returnloopdepthinstatementvalue on + no_branch_likely on around the saved code gives same length (1000 bytes) at 87.7% objdiff (no beqzl left; remaining: a+0x350 hoisted into s1 instead of addiu a1,s3,0x350 per call, frame 0x190 vs 0x180 = one extra saved reg, lhu g_9bd198 reload slot, g_sides/lui scheduling in 3rd loop). Adding opt_loop_invariants off + explicit Rec *r=&rec[sa][sl] in outer loop: worse 83.5%, 984 bytes. Next: the two pragmas plus a non-hoistable spelling of a+0x350 (struct member, via g_9bd0c0), or permuter on the pragma version */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_001941f0 FUN_001941f0_shared_h
-#define FUN_001944e0 FUN_001944e0_shared_h
+#define actor_tryRecordCatch FUN_001941f0_shared_h
+#define actor_resolveMutualCatch FUN_001944e0_shared_h
 #define FUN_00196ae0 FUN_00196ae0_shared_h
 #define Task Task_shared_h
 #include "symbols.h"
-#undef FUN_001941f0
-#undef FUN_001944e0
+#undef actor_tryRecordCatch
+#undef actor_resolveMutualCatch
 #undef FUN_00196ae0
 #undef Task
 
@@ -60,8 +60,8 @@ extern float g_9bd150;
 extern float g_9bd158;
 extern unsigned char g_9bd168;
 
-extern int FUN_001941f0(void *a, void *b, Rec *c, int d);
-extern int FUN_001944e0(Rec *a, Rec *b, Rec *c);
+extern int actor_tryRecordCatch(void *a, void *b, Rec *c, int d);
+extern int actor_resolveMutualCatch(Rec *a, Rec *b, Rec *c);
 extern int FUN_00196ae0(void *a, void *b, int c);
 
 #define N ((unsigned short)g_9bd198)
@@ -105,11 +105,11 @@ void FUN_00194560(void)
                 g_9bd150 = b->f94;
                 if (b->b39f & b->b39e & 0x10) {
                     if (FUN_00196ae0((char *)b + 0x33c, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
-                        FUN_001941f0(b, a, &rec[sa][sl], 4);
+                        actor_tryRecordCatch(b, a, &rec[sa][sl], 4);
                 }
                 if (g_9bd148[0x8b] & g_9bd148[0x8a] & 0x20) {
                     if (FUN_00196ae0((char *)b + 0x346, (char *)a + 0x350, *(short *)((char *)g_9bd0c8 + 0x88)) == 0)
-                        FUN_001941f0(b, a, &rec[sa][sl], 5);
+                        actor_tryRecordCatch(b, a, &rec[sa][sl], 5);
                 }
             }
         }
@@ -120,7 +120,7 @@ void FUN_00194560(void)
             if (p->f0) {
                 q = &rec[p->side][p->slot];
                 if (q->f0) {
-                    if (FUN_001944e0(p, q, &rec[q->side][q->slot]))
+                    if (actor_resolveMutualCatch(p, q, &rec[q->side][q->slot]))
                         break;
                 }
                 {

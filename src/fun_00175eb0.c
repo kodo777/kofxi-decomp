@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00175eb0 0x175EB0, 48 bytes */
-void FUN_00175eb0(void)
+/* side_resetDamageState 0x175EB0, 48 bytes */
+/* desc: Clears a few related globals and the per-side damage record groups. */
+void side_resetDamageState(void)
 {
     g_9ba208 = 0;
     g_9ba20c = 0;

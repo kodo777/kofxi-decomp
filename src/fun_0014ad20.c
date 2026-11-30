@@ -14,8 +14,10 @@ extern void FUN_001b3fa8();
 extern void FUN_001b40f0();
 extern void FUN_001010b8();
 
-/* FUN_0014ad20 0x14AD20, 208 bytes */
-int FUN_0014ad20(unsigned short a, int b)
+/* snd_pollAfsRead 0x14AD20, 208 bytes */
+/* desc: Polls the pending ADX file read, restarting it on a read error, and returns 1 after recording the result and closing the
+ * handle. */
+int snd_pollAfsRead(unsigned short a, int b)
 {
     int r = FUN_001b1328(g_415d08);
 

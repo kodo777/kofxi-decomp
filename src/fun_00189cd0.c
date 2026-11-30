@@ -7,7 +7,7 @@ extern void actor_resetFxState(char *p);
 extern void actor_resetBranchState(char *p);
 extern void com_resetState(char *p);
 extern void actor_resetColorEffect(char *p);
-extern void FUN_00193ea0(char *p);
+extern void actor_resetHitWork(char *p);
 extern void actor_clearShake(char *p);
 
 /* actor_initCommonWork 0x189CD0, 240 bytes */
@@ -41,7 +41,7 @@ void actor_initCommonWork(int a, short b, char *p)
     FUN_00184700(p);
     com_resetState(p);
     actor_resetColorEffect(p);
-    FUN_00193ea0(p);
+    actor_resetHitWork(p);
     actor_clearTimerBlock(p);
     actor_clearShake(p + 0x5f8);
 }

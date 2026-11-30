@@ -9,7 +9,7 @@ int FUN_0014be50(void)
     case 0:
         break;
     case 1:
-        FUN_0014af50();
+        snd_resetMemberBanks();
         g_415d28++;
         break;
     case 2:

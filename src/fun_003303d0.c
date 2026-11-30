@@ -79,7 +79,7 @@ void scene_MainMenu(void)
         else if (menu_isButtonPressed(0x4000, 3)) {
             g_1dde818 += 1;
             FUN_0014e3f0(318, 0);
-            FUN_00153870();
+            stage_releaseResources();
             sys_resetGameGlobals();
             pool_resetSlots9eb900();
             file_resetSceneResources();

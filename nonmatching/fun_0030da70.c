@@ -25,7 +25,7 @@
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
-#define FUN_001940f0 FUN_001940f0_shared_h
+#define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define FUN_003231a0 FUN_003231a0_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
@@ -56,7 +56,7 @@
 #undef actor_initGaugeParams
 #undef side_updateTeamId
 #undef FUN_0018e2e0
-#undef FUN_001940f0
+#undef actor_runCollisionPass
 #undef director_resetSlots
 #undef FUN_003231a0
 #undef practice_applySideControl
@@ -126,7 +126,7 @@ extern void FUN_003231a0(float a, float b, int c, int d);
 extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
 extern void actor_updateLinkedPairs(void), FUN_00161570(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
 extern void FUN_00161680(void), actor_updateStageHalfFlags(void), FUN_0017f2d0(void), actor_updateListedFacing(void);
-extern void obj_applyWorldShiftAndClear(void), FUN_001940f0(void), FUN_00183c40(void);
+extern void obj_applyWorldShiftAndClear(void), actor_runCollisionPass(void), FUN_00183c40(void);
 extern void com_updateMemberControl(void), side_ageH12Flags(void), FUN_001860f0(void), FUN_00141cf0(void);
 extern void gfx_createSlideBoxPair(unsigned char, int);
 extern int  versus_clampedDiff(int a);
@@ -325,7 +325,7 @@ void FUN_0030da70(int arg)
     task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
     task_create(actor_updateListedFacing, s_403628, 38, 0, 0);
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
-    task_create(FUN_001940f0, s_403628, 56, 0, 0);
+    task_create(actor_runCollisionPass, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
     gfx_createSlideBoxPair(1, arg);
 

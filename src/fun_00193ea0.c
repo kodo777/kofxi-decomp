@@ -2,7 +2,8 @@
 
 typedef struct { short a, b, c, d; } Ent193;
 
-void FUN_00193ea0(unsigned char *p)
+/* desc: Clears the actor's hit records, box data, hit timers and flags during common work setup. */
+void actor_resetHitWork(unsigned char *p)
 {
     int i = 0;
     unsigned char *q = p;

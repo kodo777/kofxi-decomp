@@ -8,6 +8,6 @@ void scene_WinQuoteExit(int *p)
 {
     g_9bd9d0 = 0xFF;
     scene_resetSystems();
-    FUN_0015e550();
+    scene_WinQuoteRelease();
     scene_gotoNext(p);
 }

@@ -18,8 +18,9 @@ extern void FUN_001769b0(void *);
 extern void FUN_001a57f0(void *);
 extern void pool_freeBlockCoalesce(void *);
 
-/* FUN_00178170 0x178170, 736 bytes */
-void FUN_00178170(int *arg)
+/* result_clearTask 0x178170, 736 bytes */
+/* desc: Task created as the demo clear task, which unloads the demo data over several frames and then destroys itself. */
+void result_clearTask(int *arg)
 {
     int a, b;
     unsigned lim;
@@ -32,8 +33,8 @@ void FUN_00178170(int *arg)
     case 1:
         FUN_001986b0();
         FUN_0019f540();
-        if (g_9ba788) FUN_00163d80(&g_9bace0);
-        if (g_3dd830[g_9bad70]) FUN_00163d80(&g_9ba790);
+        if (g_9ba788) file_cancelAsyncLoad(&g_9bace0);
+        if (g_3dd830[g_9bad70]) file_cancelAsyncLoad(&g_9ba790);
         st[4] = 2;
         g_9bace8 = 2;
         if (FUN_00178040(lim)) return;

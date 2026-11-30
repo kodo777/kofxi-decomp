@@ -8,8 +8,9 @@ extern void FUN_005072c0();
 extern void FUN_001b04a0(int a);
 extern void snd_resetSideCharaBanks(int a);
 
-/* FUN_0014af50 0x14AF50, 192 bytes */
-void FUN_0014af50(void)
+/* snd_resetMemberBanks 0x14AF50, 192 bytes */
+/* desc: Closes any pending read, resets the six member bank entries to empty and resets the side character banks. */
+void snd_resetMemberBanks(void)
 {
     unsigned long long v;
     if (g_415d08 != 0) {

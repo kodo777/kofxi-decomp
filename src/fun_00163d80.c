@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00163d80 0x163D80, 96 bytes */
-void FUN_00163d80(void *p)
+/* file_cancelAsyncLoad 0x163D80, 96 bytes */
+/* desc: Closes the given load handle if open and clears the load state globals. */
+void file_cancelAsyncLoad(void *p)
 {
     int *q = (int *)p;
     if (*q != 0) {

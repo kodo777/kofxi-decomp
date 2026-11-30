@@ -46,7 +46,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         g_1d4d910 += 1;
         break;
     case 3:
-        FUN_00153870();
+        stage_releaseResources();
         FUN_00173890();
         debug_nameStub(g_3d0a18);
         file_freeLoadSlots();

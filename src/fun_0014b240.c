@@ -5,7 +5,7 @@ extern void snd_loadMemberBank(unsigned char a, int b, unsigned char c);
 /* desc: Resets the member bank state and loads the sound banks of all six team members. */
 void snd_reloadAllMemberBanks(void)
 {
-    FUN_0014af50();
+    snd_resetMemberBanks();
     snd_loadMemberBank(g_sides[0].member[0].m01, 0, g_sides[0].member[0].m10);
     snd_loadMemberBank(g_sides[0].member[1].m01, 1, g_sides[0].member[1].m10);
     snd_loadMemberBank(g_sides[0].member[2].m01, 2, g_sides[0].member[2].m10);

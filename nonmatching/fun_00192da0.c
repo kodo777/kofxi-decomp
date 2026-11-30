@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.4%: KEY FIX (82.8->89.3): in C1 h14!=0 blocks assign the -1 and floats separately inside BOTH branches of if(FUN_00192d60()) ({float h,w,y; int m; if(..){h=512;m=-1;w=15.5;y=11;draw(s_366128)} else {same;draw(s_366120)}}) - two defs at the merge stop CW const-propagating m, so it stays in a saved reg (frame 0xa0, s5 saved, f20-f22 now match). short m adds dsll32/dsra32: use int. Still left: C1 loop regs reversed (target i=s2,m=s3,p=s4,x=s5; ours i=s4,x=s3,p=s2,m=s5: try declaring m/i/x/p in the block in other orders); other loops' g_3660c0 base-first scheduling (lui a0 %hi(g_3660c0) before lui 0x4150/addiu a1,v0,-28) and a load-delay nop in the 552 loop (ours 3048 vs 3024 bytes). optsweep pragma not tried this round. */
+/* NON-MATCHING best attempt: best 89.4%: KEY FIX (82.8->89.3): in C1 h14!=0 blocks assign the -1 and floats separately inside BOTH branches of if(hud_isVersusMode()) ({float h,w,y; int m; if(..){h=512;m=-1;w=15.5;y=11;draw(s_366128)} else {same;draw(s_366120)}}) - two defs at the merge stop CW const-propagating m, so it stays in a saved reg (frame 0xa0, s5 saved, f20-f22 now match). short m adds dsll32/dsra32: use int. Still left: C1 loop regs reversed (target i=s2,m=s3,p=s4,x=s5; ours i=s4,x=s3,p=s2,m=s5: try declaring m/i/x/p in the block in other orders); other loops' g_3660c0 base-first scheduling (lui a0 %hi(g_3660c0) before lui 0x4150/addiu a1,v0,-28) and a load-delay nop in the 552 loop (ours 3048 vs 3024 bytes). optsweep pragma not tried this round. */
 #include "symbols.h"
 #include "scene.h"
 #include "settings.h"
@@ -6,7 +6,7 @@
 extern char s_364290[];
 extern int challenge_isFlag8000Set(void);
 extern void FUN_0020a3e0(void);
-extern int FUN_00192d60(void);
+extern int hud_isVersusMode(void);
 
 #define DRAW(X, Y, S) gfx_drawString(X, Y, 15.5f, 512.0f, S, g_9bd538, 0, 1, -1, 0)
 #define LOOP(X0, N, Y) \
@@ -69,7 +69,7 @@ void FUN_00192da0(char *a)
                             if (s0->h14 != 0) {
                                 float h, w, y;
                                 int m;
-                                if (FUN_00192d60()) {
+                                if (hud_isVersusMode()) {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     gfx_drawString(64.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {
@@ -88,7 +88,7 @@ void FUN_00192da0(char *a)
                             if (s0->h14 != 0) {
                                 float h, w, y;
                                 int m;
-                                if (FUN_00192d60()) {
+                                if (hud_isVersusMode()) {
                                     h = 512.0f; m = -1; w = 15.5f; y = 11.0f;
                                     gfx_drawString(496.0f, y, w, h, s_366128, g_9bd538, 0, 1, m, 0);
                                 } else {

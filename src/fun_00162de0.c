@@ -22,7 +22,7 @@ extern int actor_requestSpriteAnim(unsigned short a, int *b);
 extern void FUN_0015ef80(char *p, void *a);
 extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *out);
 extern void actor_addToDrawQueue(char *p);
-extern void FUN_00193fb0(char *p);
+extern void actor_runBoxMaskHandlerBits67(char *p);
 extern void actor_queueCollision(char *p);
 extern void task_destroy(void *a);
 
@@ -63,7 +63,7 @@ void aft_ghostTrailTask(char *a)
         FUN_001601c0(3, 0, 0, 0, p + k * 40 + 692);
     FUN_00153520(p);
     actor_addToDrawQueue(p);
-    FUN_00193fb0(p);
+    actor_runBoxMaskHandlerBits67(p);
     if (t->flags & 2)
         actor_queueCollision(p);
 }

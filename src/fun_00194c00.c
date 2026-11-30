@@ -3,10 +3,11 @@ extern void FUN_00196410(void *a, void *b);
 
 extern char *g_9bd148;
 extern unsigned char D_365BC0[];
-extern short FUN_00194cf0(int a, int b, int c);
+extern short actor_dispatchAttackCheck(int a, int b, int c);
 
-/* FUN_00194c00 0x194C00, 240 bytes */
-int FUN_00194c00(unsigned short a, unsigned short b)
+/* actor_checkBoxPair 0x194C00, 240 bytes */
+/* desc: Checks one box against one box through the two handler tables and then the overlap routine. */
+int actor_checkBoxPair(unsigned short a, unsigned short b)
 {
     int t1;
     unsigned char *p;
@@ -20,10 +21,10 @@ int FUN_00194c00(unsigned short a, unsigned short b)
     t1 = q[4];
     t2 = D_365BC0[t0];
 
-    if (FUN_00194cf0(t2, t0, p[6]) == -1) {
+    if (actor_dispatchAttackCheck(t2, t0, p[6]) == -1) {
         return -1;
     }
-    if (FUN_00194e10(t2, t0, t1) == -1) {
+    if (actor_dispatchDefenseCheck(t2, t0, t1) == -1) {
         return -1;
     }
     FUN_00196410(p, q);

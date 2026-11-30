@@ -8,7 +8,7 @@ extern char g_47b2c0[];
 extern int g_415d08;
 extern int FUN_001284a8(char *, ...);
 extern int snd_startAfsRead(int, char *);
-extern int FUN_0014ad20(int, char *);
+extern int snd_pollAfsRead(int, char *);
 
 /* FUN_0014b730 0x14B730, 368 bytes */
 int FUN_0014b730(unsigned short a, int b, unsigned char fc)
@@ -32,7 +32,7 @@ int FUN_0014b730(unsigned short a, int b, unsigned char fc)
         return 0;
     }
     c = v;
-    if (FUN_0014ad20(id, g_47b2c0 + c * 0x46000) == 0) return 0;
+    if (snd_pollAfsRead(id, g_47b2c0 + c * 0x46000) == 0) return 0;
     (&g_415d40)[c] = a;
     FUN_001284a8(s_3dce38);
     return 1;

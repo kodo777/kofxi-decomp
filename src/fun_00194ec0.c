@@ -1,7 +1,8 @@
 #include "symbols.h"
 extern char *g_9bd148;
 
-int FUN_00194ec0(int a, unsigned char b)
+/* desc: Box check handler that rejects kinds 15-27 or when bit 0x08 of the current box data byte 0x8C is set. */
+int actor_boxCheckFlag08(int a, unsigned char b)
 {
   if (((unsigned char) (b - 15)) > (13 - 1))
   {

@@ -11,11 +11,11 @@ void sys_resetToTitle(void)
     FUN_00303670();
     FUN_00154700();
     result_resetState();
-    FUN_00175eb0();
+    side_resetDamageState();
     charRes_resetAll();
     scene_setInitial(scene_TitleMenu, 0, 0, 0, 0);
     task_initPool();
-    FUN_00193d60();
+    actor_resetCollisionQueue();
     actor_resetDrawQueue();
     fx_initAll8();
     FUN_00163c50();

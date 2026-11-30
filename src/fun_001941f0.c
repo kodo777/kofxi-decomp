@@ -8,8 +8,9 @@ extern char *actor_getCharHitTable(unsigned short a, unsigned char b);
 
 struct E10 { unsigned char v0, v1, v2, pad[7]; };
 
-/* FUN_001941f0 0x1941F0, 752 bytes */
-int FUN_001941f0(char *a, char *b, unsigned char *c, unsigned char d)
+/* actor_tryRecordCatch 0x1941F0, 752 bytes */
+/* desc: Tests one catch slot of an actor against a target and, if its condition passes, fills the pairwise hit record. */
+int actor_tryRecordCatch(char *a, char *b, unsigned char *c, unsigned char d)
 {
     unsigned char s0, s1;
     unsigned char u, k, a3, a2;

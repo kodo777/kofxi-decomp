@@ -14,7 +14,7 @@ void sys_initGame(void)
     FUN_001549b0();
     FUN_00154700();
     result_resetState();
-    FUN_00175eb0();
+    side_resetDamageState();
     charRes_resetAll();
     if (g_9be470 != 0) {
         g_9bdae0 |= 2;
@@ -28,7 +28,7 @@ void sys_initGame(void)
         }
     }
     task_initPool();
-    FUN_00193d60();
+    actor_resetCollisionQueue();
     actor_resetDrawQueue();
     fx_initAll8();
     FUN_00163c50();

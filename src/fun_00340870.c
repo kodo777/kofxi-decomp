@@ -55,7 +55,7 @@ void scene_GalleryCursorTask(int arg)
                 if (FUN_00341640(g_1ddea68)) {
                     FUN_0014e3f0(0x126, 0);
                     scene_GalleryPlayDemo();
-                    FUN_00153870();
+                    stage_releaseResources();
                 }
             } else if (FUN_00341640(g_1ddea68)) {
                 FUN_0014e3f0(0x126, 0);

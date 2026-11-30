@@ -16,8 +16,9 @@ extern int FUN_003036a0(void);
 extern void file_resetLoadStatus(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 
-/* FUN_0018f5f0 0x18F5F0, 416 bytes */
-int FUN_0018f5f0(void)
+/* scene_GamePlayLoadPackImagesStep 0x18F5F0, 416 bytes */
+/* desc: Non-blocking multi-frame version of the pack image load, returning 1 when done. */
+int scene_GamePlayLoadPackImagesStep(void)
 {
     int i;
 

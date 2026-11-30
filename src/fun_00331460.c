@@ -23,7 +23,7 @@ void scene_MainMenuStartMode(signed char p)
         FUN_00155780(p);
         g_9bdae0 |= 2;
         g_9e9718 = 0;
-        FUN_00153870();
+        stage_releaseResources();
         FUN_002fd260();
         FUN_00301ae0(0, 9);
         scene_setCurrent((int)scene_ModeSetup);
@@ -51,7 +51,7 @@ void scene_MainMenuStartMode(signed char p)
         g_1d11d40 = 0;
         g_9e9740 = 0;
         g_9e95c8 = 0;
-        FUN_00153870();
+        stage_releaseResources();
         FUN_002fd260();
         scene_setCurrent((int)scene_ModeSetup);
         if (g_1dde808 == 8) {
@@ -90,7 +90,7 @@ void scene_MainMenuStartMode(signed char p)
     case 12:
         gfx_initUiQuadBuffers();
         g_9bdae0 |= 2;
-        FUN_00153870();
+        stage_releaseResources();
         FUN_002fd260();
         scene_setCurrent((int)FUN_003441d0);
         break;

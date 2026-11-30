@@ -3,8 +3,9 @@
 extern char *g_9bd148;
 extern short FUN_001970d0(void);
 
-/* FUN_00194ae0 0x194AE0, 288 bytes */
-int FUN_00194ae0(void)
+/* actor_checkBoxPairs 0x194AE0, 288 bytes */
+/* desc: Loops over the enabled attack boxes of one actor against the enabled boxes of the other. */
+int actor_checkBoxPairs(void)
 {
     unsigned short i;
     unsigned short j;
@@ -19,7 +20,7 @@ int FUN_00194ae0(void)
                 return -1;
             for (j = 0; j < 4; j++) {
                 if ((b & (1 << j)) && FUN_001970d0() != -1)
-                    FUN_00194c00(i, j);
+                    actor_checkBoxPair(i, j);
             }
         }
     }

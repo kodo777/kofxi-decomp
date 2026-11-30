@@ -24,7 +24,7 @@
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
-#define FUN_001940f0 FUN_001940f0_shared_h
+#define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
 #define practice_resetMemberHealth FUN_0033a950_shared_h
@@ -61,7 +61,7 @@
 #define sides_getCpuMask FUN_0018a1c0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
-#define FUN_001940f0 FUN_001940f0_shared_h
+#define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
 #define practice_resetMemberHealth FUN_0033a950_shared_h
@@ -98,7 +98,7 @@
 #undef sides_getCpuMask
 #undef side_updateTeamId
 #undef FUN_0018e2e0
-#undef FUN_001940f0
+#undef actor_runCollisionPass
 #undef director_resetSlots
 #undef practice_applySideControl
 #undef practice_resetMemberHealth
@@ -133,7 +133,7 @@
 #undef actor_initGaugeParams
 #undef side_updateTeamId
 #undef FUN_0018e2e0
-#undef FUN_001940f0
+#undef actor_runCollisionPass
 #undef director_resetSlots
 #undef practice_applySideControl
 #undef practice_resetMemberHealth
@@ -236,7 +236,7 @@ extern void actor_updateStageHalfFlags(void);
 extern void FUN_0017f2d0(void);
 extern void actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void);
-extern void FUN_001940f0(void);
+extern void actor_runCollisionPass(void);
 extern void FUN_00183c40(void);
 extern void com_updateMemberControl(void);
 extern void side_ageH12Flags(void);
@@ -541,7 +541,7 @@ void FUN_0030e8d0(int arg)
     task_create(FUN_0017f2d0, s_403628, 36, 0, 0);
     task_create(actor_updateListedFacing, s_403628, 38, 0, 0);
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
-    task_create(FUN_001940f0, s_403628, 56, 0, 0);
+    task_create(actor_runCollisionPass, s_403628, 56, 0, 0);
     task_create(FUN_00183c40, s_403628, 18, 0, 0);
     gfx_createSlideBoxPair(1, arg);
     p = g_sides;

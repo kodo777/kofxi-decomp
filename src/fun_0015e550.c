@@ -4,8 +4,9 @@ extern char s_360d70[];
 extern char g_9b4108[], g_9b4110[], g_9b4114[], g_9b4118[], g_9b411c[], g_9b4120[];
 void debug_nameStub(char *s);
 
-/* FUN_0015e550 0x15E550, 128 bytes */
-void FUN_0015e550(void)
+/* scene_WinQuoteRelease 0x15E550, 128 bytes */
+/* desc: Frees the blocks, message data and buffers loaded by the win quote scene. */
+void scene_WinQuoteRelease(void)
 {
     debug_nameStub(s_360d70);
     file_freeExtraBlocks();

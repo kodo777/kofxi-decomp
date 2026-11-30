@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00193d60 0x193D60, 128 bytes */
-void FUN_00193d60(void)
+/* actor_resetCollisionQueue 0x193D60, 128 bytes */
+/* desc: Clears the 64-entry collision queue and its count. */
+void actor_resetCollisionQueue(void)
 {
     unsigned short i;
     int *p;

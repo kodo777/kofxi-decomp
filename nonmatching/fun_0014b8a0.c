@@ -3,7 +3,7 @@
 
 extern void FUN_001284a8(char *fmt, ...);
 extern void snd_startAfsRead();
-extern int FUN_0014ad20();
+extern int snd_pollAfsRead();
 extern char s_3dce00[], s_3dce20[], s_3dce38[];
 extern int g_415d08;
 extern unsigned char g_415d20;
@@ -42,7 +42,7 @@ void FUN_0014b8a0(unsigned short a, int b)
         break;
     }
     case 2:
-        if (FUN_0014ad20(g_35e180[(unsigned short)a], g_47b2c0 + (unsigned char)b * 0x46000) != 0) {
+        if (snd_pollAfsRead(g_35e180[(unsigned short)a], g_47b2c0 + (unsigned char)b * 0x46000) != 0) {
             FUN_001284a8(s_3dce38);
             g_415d20 = 0;
         }

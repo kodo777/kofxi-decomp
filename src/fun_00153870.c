@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void debug_nameStub(char *s);
 
-/* FUN_00153870 0x153870, 192 bytes */
-void FUN_00153870(void)
+/* stage_releaseResources 0x153870, 192 bytes */
+/* desc: Frees the stage's pack slot, resource group and model data block and clears the related pointers. */
+void stage_releaseResources(void)
 {
     unsigned int i;
     int *p;

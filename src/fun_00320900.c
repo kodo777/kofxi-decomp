@@ -80,7 +80,7 @@ int scene_GamePlayLoadStep(void)
         if (FUN_0032d0a0()) g_1dc03e0++;
         break;
     case 5:
-        if (FUN_0018f5f0()) g_1dc03e0++;
+        if (scene_GamePlayLoadPackImagesStep()) g_1dc03e0++;
         break;
     case 6:
         if (scene_GamePlayBindPackEntry5()) g_1dc03e0++;

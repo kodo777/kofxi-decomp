@@ -4,7 +4,7 @@
 #define side_resetTeamWithChara FUN_00137130_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define side_resetTeamRandom FUN_0013b420_shared_h
-#define FUN_0014bd10 FUN_0014bd10_shared_h
+#define snd_cancelAfsRead FUN_0014bd10_shared_h
 #define snd_pollCommonBankLoad FUN_0014bd50_shared_h
 #define side_clearBonusCounters FUN_0019fe60_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
@@ -13,7 +13,7 @@
 #undef side_resetTeamWithChara
 #undef menu_colorFromButtons
 #undef side_resetTeamRandom
-#undef FUN_0014bd10
+#undef snd_cancelAfsRead
 #undef snd_pollCommonBankLoad
 #undef side_clearBonusCounters
 #undef FUN_003036d0
@@ -34,7 +34,7 @@ extern int menu_isCharaUnavailable(int, int, int);
 extern void side_resetTeamWithChara(int, int);
 extern void side_resetTeamRandom(int);
 extern int snd_pollCommonBankLoad(int);
-extern void FUN_0014bd10(void);
+extern void snd_cancelAfsRead(void);
 extern void scene_LeaderSelectDirectorLoop(int);
 extern void FUN_001369a0(int);
 extern void side_clearBonusCounters(int);
@@ -282,7 +282,7 @@ void FUN_001354a0(int arg)
         FUN_003221b0(file_getPackEntry(2, 0), 0, s_35d838, s_35d450, s_35d470, 0, 0);
         file_clearLoadBuffers();
         g_4158c0 = 0x40;
-        FUN_0014bd10();
+        snd_cancelAfsRead();
         break;
     case 0x40:
         if (snd_pollCommonBankLoad(1)) {

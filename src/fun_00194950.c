@@ -6,10 +6,11 @@ extern int g_9bd0f0;
 extern int g_9bd0f8;
 extern short FUN_001970f0(void);
 extern short FUN_00197190(void);
-extern short FUN_00194ae0(void);
+extern short actor_checkBoxPairs(void);
 
-/* FUN_00194950 0x194950, 400 bytes */
-void FUN_00194950(void)
+/* actor_runQueuedHitChecks 0x194950, 400 bytes */
+/* desc: Checks every queued actor against every queued actor of another side, then empties the queue. */
+void actor_runQueuedHitChecks(void)
 {
     unsigned short i = 0;
     unsigned short j = 0;
@@ -27,7 +28,7 @@ void FUN_00194950(void)
                     g_9bd0f0 = g_9bd1a0[j * 2 + 1];
                     j++;
                     if (FUN_00197190() != -1 && (g_9bd170 & 0xC) != (g_9bd0f0 & 0xC)) {
-                        if (FUN_00194ae0() == -1) break;
+                        if (actor_checkBoxPairs() == -1) break;
                     }
                 }
                 j = 0;

@@ -55,7 +55,7 @@ extern float gfx_nextObjDepth(unsigned a, unsigned char b);
 extern void gfx_copySpriteWorkChecked(unsigned a, unsigned short b, void *c, void *d);
 extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
-extern void FUN_00193ea0(void *p);
+extern void actor_resetHitWork(void *p);
 extern void actor_copySpriteLayer(void *a, void *b);
 extern void FUN_001601c0(int a, int b, int c, int d, void *out);
 extern void FUN_00162940(void);
@@ -164,7 +164,7 @@ void FUN_00162070(char *a0)
             case 1: array_setS16((short *)(q + 0x28c), 1, 1); break;
             case 2: array_setS16((short *)(q + 0x28c), 1, 30); break;
             }
-            FUN_00193ea0(q);
+            actor_resetHitWork(q);
             if (s->flg & 2) {
                 unsigned char *c;
                 unsigned char *d;
