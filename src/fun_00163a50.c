@@ -17,7 +17,7 @@ void actor_partnerBlinkLoop(int arg)
     *(unsigned *)(o + 624) |= 4;
     *(unsigned short *)(o + 932) |= 0x80;
     actor_partnerHandleContact(o);
-    r = FUN_00149df0(o);
+    r = actor_checkFlagBranches(o);
     if (r != -1) {
         *(unsigned short *)(o + 240) = r;
         actor_startExtraAnim((Actor *)(o));

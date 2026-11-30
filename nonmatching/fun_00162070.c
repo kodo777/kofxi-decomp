@@ -6,7 +6,7 @@
 #define FUN_00162b30 FUN_00162b30_shared_h
 #define aft_ghostFadeTask FUN_00162c20_shared_h
 #define aft_ghostTrailTask FUN_00162de0_shared_h
-#define FUN_00173b90 FUN_00173b90_shared_h
+#define actor_copySpriteLayer FUN_00173b90_shared_h
 #define gfx_setSpriteCornerColors FUN_00305060_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
@@ -16,7 +16,7 @@
 #undef FUN_00162b30
 #undef aft_ghostFadeTask
 #undef aft_ghostTrailTask
-#undef FUN_00173b90
+#undef actor_copySpriteLayer
 #undef gfx_setSpriteCornerColors
 #undef task_create
 
@@ -56,7 +56,7 @@ extern void FUN_00305090(unsigned a, unsigned short b, void *c, void *d);
 extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
 extern void FUN_00193ea0(void *p);
-extern void FUN_00173b90(void *a, void *b);
+extern void actor_copySpriteLayer(void *a, void *b);
 extern void FUN_001601c0(int a, int b, int c, int d, void *out);
 extern void FUN_00162940(void);
 extern void FUN_00162a30(void);
@@ -191,7 +191,7 @@ void FUN_00162070(char *a0)
             }
             *(unsigned short *)(q + 0x266) = s->h6;
             for (i = 0; i < 3; i++) {
-                FUN_00173b90(q + 0x29c + i * 40, p + 0x29c + i * 40);
+                actor_copySpriteLayer(q + 0x29c + i * 40, p + 0x29c + i * 40);
                 switch (s->mode) {
                 case 0: FUN_001601c0(1, 0, 0, 0, q + 0x2b4 + i * 40); break;
                 case 1: FUN_001601c0(2, 0, 0, 0, q + 0x2b4 + i * 40); break;

@@ -4,7 +4,7 @@
 /* desc: Reads the per-character-matchup byte from table 6 that is added into the AI level. */
 unsigned char com_getMatchupLevelBonus(char *a, char *b)
 {
-    unsigned char *base = (unsigned char *)FUN_0018dd20(6);
+    unsigned char *base = (unsigned char *)com_getCommonParamTable(6);
     if (base == 0) {
         return 0;
     }

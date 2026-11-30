@@ -13,10 +13,10 @@
 #define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
 #define aft_createCtrlTask FUN_00161ed0_shared_h
 #define FUN_0016a8b0 FUN_0016a8b0_shared_h
-#define FUN_001738a0 FUN_001738a0_shared_h
+#define actor_resetDrawQueue FUN_001738a0_shared_h
 #define FUN_0017d790 FUN_0017d790_shared_h
 #define FUN_0017dba0 FUN_0017dba0_shared_h
-#define FUN_0017e850 FUN_0017e850_shared_h
+#define actor_clearLinkedPairs FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
 #define FUN_00183c40 FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
@@ -44,10 +44,10 @@
 #undef obj_applyWorldShiftAndClear
 #undef aft_createCtrlTask
 #undef FUN_0016a8b0
-#undef FUN_001738a0
+#undef actor_resetDrawQueue
 #undef FUN_0017d790
 #undef FUN_0017dba0
-#undef FUN_0017e850
+#undef actor_clearLinkedPairs
 #undef actor_updateLinkedPairs
 #undef FUN_00183c40
 #undef com_updateMemberControl
@@ -115,9 +115,9 @@ extern char s_403628[], s_403630[], s_3636e8[];
 
 extern void stage_createTasks(void);
 extern void cam_resetScroll(void);
-extern void FUN_001738a0(void);
+extern void actor_resetDrawQueue(void);
 extern void FUN_00152290(void);
-extern void FUN_0017e850(void);
+extern void actor_clearLinkedPairs(void);
 extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
 extern void director_resetSlots(void);
@@ -227,11 +227,11 @@ void FUN_0030da70(int arg)
     if (g_sceneId == 0x102) {
         g_9bda64 = 90; g_9bda62 = 90;
     }
-    FUN_001738a0();
+    actor_resetDrawQueue();
     FUN_00152290();
-    FUN_0017e850();
+    actor_clearLinkedPairs();
     FUN_0017dba0();
-    FUN_0015c2f0();
+    fx_resetScreenDimState_2();
     g_9ba1f8 = 0;
     FUN_0012e930();
 

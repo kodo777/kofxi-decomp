@@ -2,9 +2,9 @@
 #include "camera.h"
 
 extern char *side_getMemberActor(int p);
-extern void FUN_001681e0(char *o);
+extern void actor_resetSlots3B0(char *o);
 extern void actor_startPartnerAnim(char *o);
-extern void FUN_00185fb0(char *o);
+extern void actor_updateFlagHandlers(char *o);
 
 /* FUN_00186d40 0x186D40, 208 bytes */
 void FUN_00186d40(char *a)
@@ -13,7 +13,7 @@ void FUN_00186d40(char *a)
     short x;
     FUN_00186e70(o);
     *(unsigned short *)(o + 932) |= 0x20;
-    FUN_001681e0(o);
+    actor_resetSlots3B0(o);
     *(int *)(o + 624) |= 4;
     *(unsigned char *)(o + 140) |= 0x3c;
     x = *(short *)o;
@@ -26,5 +26,5 @@ void FUN_00186d40(char *a)
         *(unsigned short *)(o + 240) = *(unsigned short *)(o + 242);
         actor_startPartnerAnim(o);
     }
-    FUN_00185fb0(o);
+    actor_updateFlagHandlers(o);
 }

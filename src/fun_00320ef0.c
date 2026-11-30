@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0019f380();
-extern void FUN_0014b010(void);
+extern void snd_resetSideCharaBanks(void);
 extern int FUN_0018e810(int);
 extern void FUN_001a50c0(int *a, int *b);
 extern int FUN_003212a0(int, int);
@@ -25,17 +25,17 @@ int FUN_00320ef0(unsigned char *s)
     case 0:
         FUN_0019f380(1);
         if (FUN_00321490(0x30)) {
-            FUN_0014b010();
+            snd_resetSideCharaBanks();
             (*s)++;
         }
         FUN_0019f380(1);
         break;
     case 1:
-        if (FUN_0014bd50(2))
+        if (snd_pollCommonBankLoad(2))
             *s = 3;
         break;
     case 2:
-        if (FUN_0014ba80(g_stageId))
+        if (snd_pollStageBankLoad(g_stageId))
             *s = 3;
         break;
     case 3:

@@ -6,7 +6,7 @@ extern unsigned long long g_415d50, g_415d58, g_415d60, g_415d68, g_415d70, g_41
 extern unsigned char g_415d80, g_415d81, g_415d82, g_415d83, g_415d84, g_415d85;
 extern void FUN_005072c0();
 extern void FUN_001b04a0(int a);
-extern void FUN_0014b010(int a);
+extern void snd_resetSideCharaBanks(int a);
 
 /* FUN_0014af50 0x14AF50, 192 bytes */
 void FUN_0014af50(void)
@@ -30,5 +30,5 @@ void FUN_0014af50(void)
     g_415d70 = v;
     g_415d85 = 0xFF;
     g_415d78 = v;
-    FUN_0014b010(0xFF);
+    snd_resetSideCharaBanks(0xFF);
 }

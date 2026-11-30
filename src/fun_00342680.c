@@ -7,7 +7,7 @@ typedef struct TData { int p0, p4, p8, pC, p10, p14; } TData;
 extern void pool_resetSlots9eb900(void);
 extern void file_resetSceneResources(void);
 extern void task_initPool(void);
-extern int FUN_00156280(void (*fn)(void), int b, int c, int d, int e);
+extern int scene_setInitial(void (*fn)(void), int b, int c, int d, int e);
 extern char s_404f08[];
 
 /* scene_GalleryReturnFromDemo 0x342680, 240 bytes */
@@ -19,7 +19,7 @@ void scene_GalleryReturnFromDemo(void)
     file_resetSceneResources();
     FUN_00301ae0(0, 6);
     FUN_00301ae0(2, 12);
-    FUN_00156280(scene_GalleryDemoSelect, 0, 0, 0, 0);
+    scene_setInitial(scene_GalleryDemoSelect, 0, 0, 0, 0);
     task_initPool();
     g_1dde7e8 = 255;
     g_1ddea60 = 1;

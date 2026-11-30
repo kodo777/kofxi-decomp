@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern volatile int g_363ca0[];
-extern void FUN_0015ef60(unsigned short a, int *b);
+extern void actor_requestSpriteAnim(unsigned short a, int *b);
 extern void FUN_0017e980(void *p);
 extern void FUN_0017f860(void *p, unsigned short v);
 
@@ -71,7 +71,7 @@ void FUN_00182330(S182330 *p, int arg)
         }
 
         p->s53c = *p->pc++;
-        FUN_0015ef60(p->s53c, (int *)((char *)p + 616));
+        actor_requestSpriteAnim(p->s53c, (int *)((char *)p + 616));
         FUN_0017e980(p);
 
         for (i = 0, q = (int *)g_363ca0; i < 6; i++, q++) {

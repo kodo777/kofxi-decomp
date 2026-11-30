@@ -1,10 +1,11 @@
 #include "symbols.h"
 
-extern char *FUN_0018dc60(void);
+extern char *com_getCommonParamData(void);
 
-/* FUN_0018dd20 0x18DD20, 64 bytes */
-int FUN_0018dd20(int idx)
+/* com_getCommonParamTable 0x18DD20, 64 bytes */
+/* desc: Returns the indexed table inside the shared CPU parameter data. */
+int com_getCommonParamTable(int idx)
 {
-    char *base = FUN_0018dc60();
+    char *base = com_getCommonParamData();
     return base ? (int)base + *(unsigned short *)(base + (idx & 0xFF) * 2) : 0;
 }

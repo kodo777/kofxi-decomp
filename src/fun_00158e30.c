@@ -18,10 +18,10 @@ typedef struct O158e30 { char pad[0x10]; S158e30 *p; } O158e30;
 typedef struct A158e30 { short a; char pad[6]; short b; } A158e30;
 
 extern char g_35e968[];
-extern int FUN_001563d0(S158e30 *, short *, short *);
+extern int fx_applyFacingOffset(S158e30 *, short *, short *);
 extern O158e30 *fx_createEffectTask(O158e30 *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
-extern void FUN_0015c820(O158e30 *, int, int);
+extern void actor_requestSpriteAnim(int, void *);
+extern void fx_addFollowObject(O158e30 *, int, int);
 
 /* FUN_00158e30 0x158E30 */
 O158e30 *FUN_00158e30(int a0, O158e30 *o, A158e30 *a)
@@ -35,13 +35,13 @@ O158e30 *FUN_00158e30(int a0, O158e30 *o, A158e30 *a)
     /* the parameter o is reused for the child's work struct (o = r->p) */
 #define t ((S158e30 *)o)
     y = a2 = a->b;
-    if (!FUN_001563d0(s, &x, &y))
+    if (!fx_applyFacingOffset(s, &x, &y))
         return 0;
     r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
         unsigned d;
         o = (O158e30 *)r->p;
-        FUN_0015ef60(10, (char *)t + 0x268);
+        actor_requestSpriteAnim(10, (char *)t + 0x268);
         d = s->dc & 0x3f;
         t->dc = d;
         t->dc = d | 0x10000;
@@ -53,7 +53,7 @@ O158e30 *FUN_00158e30(int a0, O158e30 *o, A158e30 *a)
         t->ff2 = 0xffff;
         t->f5e0 = 0;
     }
-    FUN_0015c820(r, a1, a2);
+    fx_addFollowObject(r, a1, a2);
     return r;
 #undef t
 }

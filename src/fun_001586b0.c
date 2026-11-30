@@ -3,7 +3,7 @@
 extern void FUN_0014e3f0(int, int);
 extern int side_getPointActor(int);
 extern int side_getMemberActor(int);
-extern void FUN_00164b80(void *);
+extern void fx_deleteTask(void *);
 
 typedef struct E1586b0 { int v; int pad[8]; } E1586b0;
 extern E1586b0 g_9b4084[];
@@ -34,5 +34,5 @@ void fx_issueCodeTask(char *a0)
     } else {
         FUN_0014e3f0(*(int *)(s0 + 0x5a0), side_getMemberActor(*(int *)(s0 + 0xdc)));
     }
-    FUN_00164b80(a0);
+    fx_deleteTask(a0);
 }

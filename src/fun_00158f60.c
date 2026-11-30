@@ -18,10 +18,10 @@ typedef struct O158e30 { char pad[0x10]; S158e30 *p; } O158e30;
 typedef struct A158e30 { short a; char pad[6]; short b; } A158e30;
 
 extern char g_35e968[];
-extern int FUN_001563d0(S158e30 *, short *, short *);
+extern int fx_applyFacingOffset(S158e30 *, short *, short *);
 extern O158e30 *fx_createEffectTask(O158e30 *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
-extern void FUN_0015c820(O158e30 *, int, int);
+extern void actor_requestSpriteAnim(int, void *);
+extern void fx_addFollowObject(O158e30 *, int, int);
 
 /* FUN_00158e30 0x158E30 */
 

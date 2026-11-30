@@ -3,7 +3,7 @@
 extern int g_92ea30[];
 extern signed char g_92ec3a;
 extern unsigned char *FUN_0018d710(void);
-extern unsigned char *FUN_0018d720(void);
+extern unsigned char *snd_getGroup1SeTable(void);
 extern unsigned char *FUN_0018d730(void);
 extern void FUN_0019f690(int, int, int, int);
 extern void FUN_0019f6a0(int, int);
@@ -16,7 +16,7 @@ void FUN_0014dfb0(unsigned int a, unsigned int b, int c)
     int *q;
     switch ((a >> 8) & 0xf) {
     case 0: p = FUN_0018d710(); break;
-    case 1: p = FUN_0018d720(); break;
+    case 1: p = snd_getGroup1SeTable(); break;
     case 4: p = FUN_0018d730(); break;
     default: return;
     }

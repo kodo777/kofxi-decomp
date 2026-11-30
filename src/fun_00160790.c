@@ -22,8 +22,9 @@ typedef struct Chan {
     int w34, w38, w3c, w40, w44;
 } Chan;
 
-/* FUN_00160790 0x160790, 1168 bytes */
-int FUN_00160790(Ramp *p)
+/* gfx_stepAlphaRamp 0x160790, 1168 bytes */
+/* desc: Advances an alpha value by one frame in fixed, blink, accumulate or ping-pong mode. */
+int gfx_stepAlphaRamp(Ramp *p)
 {
     short a;
     short b;

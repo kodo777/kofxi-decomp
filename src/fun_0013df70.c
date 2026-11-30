@@ -10,7 +10,7 @@ int com_rollGroundScriptClass(void)
     int sum;
     int i;
     int r;
-    int base = FUN_0018dd20(7);
+    int base = com_getCommonParamTable(7);
 
     if (base == 0) {
         return 0;

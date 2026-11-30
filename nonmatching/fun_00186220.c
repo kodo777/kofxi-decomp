@@ -12,7 +12,7 @@
 
 extern void actor_startPartnerAnim(void *p);
 extern void FUN_00186e70(void *p);
-extern void FUN_00185fb0(void *p);
+extern void actor_updateFlagHandlers(void *p);
 extern int actor_runPartnerChecks(void *p);
 extern char *FUN_00189ec0(int a);
 
@@ -84,5 +84,5 @@ void FUN_00186220(void *arg0)
             actor_startPartnerAnim(s2);
         }
     }
-    FUN_00185fb0(s2);
+    actor_updateFlagHandlers(s2);
 }

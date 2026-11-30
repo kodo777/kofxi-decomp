@@ -1,8 +1,9 @@
 #include "symbols.h"
 
 
-/* FUN_0018dad0 0x18DAD0, 112 bytes */
-char *FUN_0018dad0(int unused, unsigned short a, unsigned char b)
+/* com_getCharRangeData 0x18DAD0, 112 bytes */
+/* desc: Returns the indexed entry of the character's CPU table at +0x5C, falling back to entry 0. */
+char *com_getCharRangeData(int unused, unsigned short a, unsigned char b)
 {
     unsigned short *p = g_charRes[g_charSlot[a]].f5c;
     unsigned short v;

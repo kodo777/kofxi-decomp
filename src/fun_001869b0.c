@@ -4,7 +4,7 @@ extern char *side_getMemberActor(int a);
 extern int FUN_001601a0(char *p);
 extern int actor_runBasicStateChecks_3(char *p);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_001869b0 0x1869B0, 224 bytes */
 void FUN_001869b0(char *obj)
@@ -28,5 +28,5 @@ void FUN_001869b0(char *obj)
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);
     }
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

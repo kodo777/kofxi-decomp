@@ -5,8 +5,9 @@ extern void FUN_003036f0();
 extern void *charRes_get();
 extern char s_3636e8[];
 
-/* FUN_00163500 0x163500, 240 bytes */
-void FUN_00163500(unsigned char *a0, unsigned char *a1)
+/* actor_partnerInitWork 0x163500, 240 bytes */
+/* desc: Initialises a newly created partner object's position, facing, resources and sprite layers from its parent. */
+void actor_partnerInitWork(unsigned char *a0, unsigned char *a1)
 {
     unsigned char *s1 = *(unsigned char **)(a1 + 16);
     unsigned char *s0 = *(unsigned char **)(a0 + 16);
@@ -27,7 +28,7 @@ void FUN_00163500(unsigned char *a0, unsigned char *a1)
     *(void **)(s0 + 156) = charRes_get(*(unsigned short *)(s0 + 234));
     *(char **)(s0 + 160) = s_3636e8;
     for (i = 0; i < 3; i++) {
-        FUN_00173b90(s0 + 668, s1 + 668);
+        actor_copySpriteLayer(s0 + 668, s1 + 668);
         s1 += 40;
         s0 += 40;
     }

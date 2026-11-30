@@ -1,13 +1,14 @@
 #include "symbols.h"
 
 /* fun_0018dcc0 0x18DCC0, 96 bytes */
-int FUN_0018dcc0(unsigned char a, unsigned char b)
+/* desc: Returns the indexed table from the shared (id 0xFF) or per-character CPU decision data. */
+int com_getDecisionTable(unsigned char a, unsigned char b)
 {
     int base;
     if (a == 0xFF) {
-        base = FUN_0018dc70();
+        base = com_getCommonDecisionData();
     } else {
-        base = FUN_0018dc20(a);
+        base = com_getCharDecisionData(a);
     }
     if (base != 0) {
         return base + *(unsigned short *)(base + b * 2);

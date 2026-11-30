@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_0018dcc0(int a, int b);
+extern unsigned char *com_getDecisionTable(int a, int b);
 extern float rand_unitFloat(void);
 
 /* com_pickWeightedChoice 0x13E280, 192 bytes */
@@ -10,7 +10,7 @@ int com_pickWeightedChoice(int a, int n)
     unsigned char *p;
     int sum, t, i;
 
-    p = FUN_0018dcc0(255, a);
+    p = com_getDecisionTable(255, a);
     if (p == 0) {
         return 0;
     }

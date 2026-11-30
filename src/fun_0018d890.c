@@ -1,8 +1,9 @@
 #include "symbols.h"
 
 
-/* FUN_0018d890 0x18D890, 208 bytes */
-int FUN_0018d890(unsigned short idx, unsigned int flags)
+/* actor_getCharMoveTable 0x18D890, 208 bytes */
+/* desc: Returns the character's table at +0x28, +0x30 or +0x38 according to the class flags. */
+int actor_getCharMoveTable(unsigned short idx, unsigned int flags)
 {
     int r;
     unsigned char i = g_charSlot[idx];

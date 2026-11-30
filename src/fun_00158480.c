@@ -8,7 +8,7 @@ typedef struct O158480 { char pad[0x10]; T158480 *p; } O158480;
 typedef struct A158480 { short a; char pad[6]; short b; char pad2[6]; unsigned char c; } A158480;
 
 extern O158480 *fx_createEffectTask(O158480 *, int, void *, int, int, int);
-extern int FUN_0015ef60(unsigned char a, void *b);
+extern int actor_requestSpriteAnim(unsigned char a, void *b);
 extern char D_35E930[];
 
 /* FUN_00158480 0x158480, 336 bytes */
@@ -40,7 +40,7 @@ O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
                 id = 26;
                 break;
             }
-            FUN_0015ef60(id & 0xff, (char *)t + 0x268);
+            actor_requestSpriteAnim(id & 0xff, (char *)t + 0x268);
             d = s->dc & 0x3f;
             t->dc = d;
             d |= 0x40000;

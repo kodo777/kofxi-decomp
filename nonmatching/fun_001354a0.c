@@ -5,7 +5,7 @@
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define side_resetTeamRandom FUN_0013b420_shared_h
 #define FUN_0014bd10 FUN_0014bd10_shared_h
-#define FUN_0014bd50 FUN_0014bd50_shared_h
+#define snd_pollCommonBankLoad FUN_0014bd50_shared_h
 #define side_clearBonusCounters FUN_0019fe60_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
@@ -14,7 +14,7 @@
 #undef menu_colorFromButtons
 #undef side_resetTeamRandom
 #undef FUN_0014bd10
-#undef FUN_0014bd50
+#undef snd_pollCommonBankLoad
 #undef side_clearBonusCounters
 #undef FUN_003036d0
 #include "../include/challenge.h"
@@ -33,7 +33,7 @@ extern void FUN_003036d0();
 extern int menu_isCharaUnavailable(int, int, int);
 extern void side_resetTeamWithChara(int, int);
 extern void side_resetTeamRandom(int);
-extern int FUN_0014bd50(int);
+extern int snd_pollCommonBankLoad(int);
 extern void FUN_0014bd10(void);
 extern void scene_LeaderSelectDirectorLoop(int);
 extern void FUN_001369a0(int);
@@ -285,7 +285,7 @@ void FUN_001354a0(int arg)
         FUN_0014bd10();
         break;
     case 0x40:
-        if (FUN_0014bd50(1)) {
+        if (snd_pollCommonBankLoad(1)) {
             g_4158c0 = 0;
             if (g_settings.playStyle == 0)
                 scene_change(scene_LeaderSelectDirectorLoop, arg);

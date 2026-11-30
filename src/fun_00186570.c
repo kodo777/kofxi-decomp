@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern short FUN_00181ac0(char *p);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_00186570 0x186570, 240 bytes */
 void FUN_00186570(char *obj)
@@ -18,7 +18,7 @@ void FUN_00186570(char *obj)
         notDone = 0;
     }
     if (notDone) {
-        r = FUN_00149df0(p);
+        r = actor_checkFlagBranches(p);
         if (r != -1) {
             *(short *)(p + 240) = r;
             actor_startPartnerAnim(p);
@@ -36,5 +36,5 @@ void FUN_00186570(char *obj)
     if (notDone) {
         actor_startAnimIfOffscreen(p);
     }
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

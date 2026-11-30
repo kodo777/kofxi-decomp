@@ -18,7 +18,7 @@ typedef struct {
 
 extern Tbl *FUN_001559f0(void *a);
 extern char *side_getMemberActor(int a);
-extern int FUN_0015ef60(unsigned short a, int *b);
+extern int actor_requestSpriteAnim(unsigned short a, int *b);
 extern void FUN_0015ef80(char *p, void *a);
 extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *out);
 extern void FUN_00173920(char *p);
@@ -50,7 +50,7 @@ void aft_ghostTrailTask(char *a)
         *(unsigned char *)(p + 140) = t->e[i].f22;
         *(int *)(p + 624) = t->e[i].f18;
         if (*(unsigned short *)(p + 628) != t->e[i].f20)
-            FUN_0015ef60(t->e[i].f20, (int *)(p + 616));
+            actor_requestSpriteAnim(t->e[i].f20, (int *)(p + 616));
         i = i + 1;
         if (i >= 74)
             i = 0;

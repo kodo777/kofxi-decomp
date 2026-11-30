@@ -33,10 +33,10 @@ extern E1588e0 g_9b4088[];
 extern char g_35e960[];
 
 extern int side_getPointActor(int);
-extern int FUN_001563d0(Obj *, short *, short *);
+extern int fx_applyFacingOffset(Obj *, short *, short *);
 extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
-extern void FUN_0015ef60(unsigned short, int *);
-extern void FUN_0015c820(Par *, short, short);
+extern void actor_requestSpriteAnim(unsigned short, int *);
+extern void fx_addFollowObject(Par *, short, short);
 
 #define SLOT(o) g_9b4088[((o)->st & 0xc) >> 2].v
 
@@ -58,7 +58,7 @@ Par *FUN_001588e0(int k, Par *par, short *p)
     s8 = p[0];
     x = s8;
     y = a0v = p[4];
-    if (!FUN_001563d0(s2, &x, &y)) return 0;
+    if (!fx_applyFacingOffset(s2, &x, &y)) return 0;
     s5 = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
     if (s5) {
         q = s5->obj;
@@ -66,27 +66,27 @@ Par *FUN_001588e0(int k, Par *par, short *p)
         switch (st) {
         case 0:
             r = (unsigned char)k % 3;
-            FUN_0015ef60(r, &q->sub);
-            if ((unsigned char)k == 3) FUN_0015ef60(2, &q->sub);
-            else FUN_0015ef60(r, &q->sub);
+            actor_requestSpriteAnim(r, &q->sub);
+            if ((unsigned char)k == 3) actor_requestSpriteAnim(2, &q->sub);
+            else actor_requestSpriteAnim(r, &q->sub);
             break;
         case 1:
             r = (unsigned char)k % 3;
-            FUN_0015ef60(r, &q->sub);
-            if ((unsigned char)k == 3) FUN_0015ef60(6, &q->sub);
-            else FUN_0015ef60(r + 4, &q->sub);
+            actor_requestSpriteAnim(r, &q->sub);
+            if ((unsigned char)k == 3) actor_requestSpriteAnim(6, &q->sub);
+            else actor_requestSpriteAnim(r + 4, &q->sub);
             break;
         case 2:
             r = (unsigned char)k % 3;
-            FUN_0015ef60(r, &q->sub);
-            if ((unsigned char)k == 3) FUN_0015ef60(2, &q->sub);
-            else FUN_0015ef60(r, &q->sub);
+            actor_requestSpriteAnim(r, &q->sub);
+            if ((unsigned char)k == 3) actor_requestSpriteAnim(2, &q->sub);
+            else actor_requestSpriteAnim(r, &q->sub);
             break;
         case 3:
             r = (unsigned char)k % 3;
-            FUN_0015ef60(r, &q->sub);
-            if ((unsigned char)k == 3) FUN_0015ef60(2, &q->sub);
-            else FUN_0015ef60(r, &q->sub);
+            actor_requestSpriteAnim(r, &q->sub);
+            if ((unsigned char)k == 3) actor_requestSpriteAnim(2, &q->sub);
+            else actor_requestSpriteAnim(r, &q->sub);
             break;
         }
         q->st = s2->st & 0x3f;
@@ -123,6 +123,6 @@ Par *FUN_001588e0(int k, Par *par, short *p)
         }
         if ((unsigned char)k > 5) FUN_0015c870(50, par, 0, 0);
     }
-    FUN_0015c820(s5, s8, a0v);
+    fx_addFollowObject(s5, s8, a0v);
     return s5;
 }

@@ -1,17 +1,17 @@
 /* NON-MATCHING best attempt: best 98.7%: 96.8->98.7 by loading 0x482 into an int temp before the FUN_00141ca0 call and dropping volatile on its dc arg (non-volatile *(int*)(p+0xdc)). Left: join block order target lhu a2 482 / lw a1 dc / jal / lhu a0 ea, ours a0 ea / a1 dc / jal / a2 482 (temp declaration order c,b,e vs e,b,c and volatile ea did not change it); t+4 base still folded to lhu 6; extra nop after b at 0x141f0c; clamp daddiu vs addiu s0,31. opt_propagation off: 86.8% (worse, extra saved regs) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00144c70 FUN_00144c70_shared_h
-#define FUN_00149df0 FUN_00149df0_shared_h
+#define actor_checkFlagBranches FUN_00149df0_shared_h
 #define bullet_applyFlagBranches FUN_0014a6e0_shared_h
 #define bullet_deleteObjectTask FUN_00164a20_shared_h
 #include "symbols.h"
 #undef FUN_00144c70
-#undef FUN_00149df0
+#undef actor_checkFlagBranches
 #undef bullet_applyFlagBranches
 #undef bullet_deleteObjectTask
 
 extern void FUN_0018b4f0(char *);
-extern int FUN_00149df0(char *);
+extern int actor_checkFlagBranches(char *);
 extern void bullet_startPendingAnim(char *);
 extern void bullet_placeAtOwner(char *, int);
 extern void FUN_0015f0a0(char *, char *);
@@ -21,7 +21,7 @@ extern unsigned short *actor_getAnimScript(int, int, int);
 extern unsigned short *FUN_00141ca0(int, int, int);
 extern void FUN_001a0560(void);
 extern void bullet_deleteObjectTask(char *, int);
-extern void FUN_00164b80(char *, int);
+extern void fx_deleteTask(char *, int);
 extern char *FUN_00142270(char *);
 extern int (*g_opTable[])(unsigned short *, char *, char *);
 
@@ -44,7 +44,7 @@ void FUN_00141cf0(char *a)
 
     if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
         FUN_0018b4f0(p);
-        r = FUN_00149df0(p);
+        r = actor_checkFlagBranches(p);
         if ((short)r != -1) {
             *(short *)(p + 0xf0) = r;
             bullet_startPendingAnim(p);
@@ -113,7 +113,7 @@ void FUN_00141cf0(char *a)
             if (*(unsigned int *)(p + 0xdc) & 0x600c00) {
                 bullet_deleteObjectTask(a, n * 2);
             } else if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
-                FUN_00164b80(a, n * 2);
+                fx_deleteTask(a, n * 2);
             }
             return;
         }

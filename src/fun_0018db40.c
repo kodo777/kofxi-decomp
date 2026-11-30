@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 
-unsigned short *FUN_0018db40(unsigned int flags, unsigned short idx, unsigned char sub) {
+/* desc: Returns the indexed sub-script table from the character resource, chosen by the class flags. */
+unsigned short *actor_getCharSubScriptTable(unsigned int flags, unsigned short idx, unsigned char sub) {
     unsigned char k = g_charSlot[idx];
     unsigned short *p;
     unsigned int v;

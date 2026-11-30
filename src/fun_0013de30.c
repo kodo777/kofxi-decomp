@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int p);
-extern char *FUN_0018dc80(int p, int a, int b, int c);
+extern char *com_getCharRangeList(int p, int a, int b, int c);
 
 /* com_isThreatInHeightRange 0x13DE30, 320 bytes */
 /* desc: Tests the attacker's vertical position against the per-matchup height window from the AI data table. */
@@ -21,7 +21,7 @@ int com_isThreatInHeightRange(char *a, char *b)
     } else {
         s = 8;
     }
-    t = FUN_0018dc80(*(int *)(a + 220), *(unsigned short *)(a + 234), *(unsigned char *)(a + 247), 0);
+    t = com_getCharRangeList(*(int *)(a + 220), *(unsigned short *)(a + 234), *(unsigned char *)(a + 247), 0);
     if (t == 0) {
         return 0;
     }

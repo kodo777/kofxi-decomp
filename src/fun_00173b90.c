@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-int FUN_00173b90(unsigned char *a, unsigned char *b) {
+/* desc: Copies the fields of one 0x28-byte sprite layer record to another. */
+int actor_copySpriteLayer(unsigned char *a, unsigned char *b) {
     a[0x11] = b[0x11];
     *(unsigned short *)(a + 8) = *(unsigned short *)(b + 8);
     a[0x12] = b[0x12];

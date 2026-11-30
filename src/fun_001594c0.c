@@ -24,12 +24,12 @@ typedef struct O1594c0 { char pad[0x10]; S1594c0 *p; } O1594c0;
 typedef struct A1594c0 { short a; char pad[6]; short b; } A1594c0;
 
 extern char g_35e988[];
-extern int FUN_001563d0(S1594c0 *, short *, short *);
+extern int fx_applyFacingOffset(S1594c0 *, short *, short *);
 extern O1594c0 *fx_createEffectTask(O1594c0 *, int, void *, int, int, int);
-extern int FUN_0015ef60(unsigned char, int *);
-extern void FUN_0015c820(O1594c0 *, int, int);
+extern int actor_requestSpriteAnim(unsigned char, int *);
+extern void fx_addFollowObject(O1594c0 *, int, int);
 extern void FUN_0014e3f0(int, S1594c0 *);
-extern void FUN_00164b80(O1594c0 *);
+extern void fx_deleteTask(O1594c0 *);
 
 /* FUN_001594c0 0x1594C0, 720 bytes */
 O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
@@ -46,7 +46,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     unsigned d;
     sy = a->b;
     y = sy;
-    if (!FUN_001563d0(s, &x, &y))
+    if (!fx_applyFacingOffset(s, &x, &y))
         return 0;
     r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
     if (r) {
@@ -72,7 +72,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
             break;
         }
     }
-    FUN_0015ef60(v & 0xff, &t->f268);
+    actor_requestSpriteAnim(v & 0xff, &t->f268);
     t->x = x;
     t->y = y;
     t->f8 = 10;
@@ -83,7 +83,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
         r2 = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
         if (r2) {
             t = r2->p;
-            FUN_0015ef60(24, &t->f268);
+            actor_requestSpriteAnim(24, &t->f268);
             d = s->dc & 0x3f;
             t->dc = d;
             t->dc = d | 0x10000;
@@ -97,11 +97,11 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
             t->f2 = 0xffff;
             t->f5e0 = 0;
         } else {
-            FUN_00164b80(r);
+            fx_deleteTask(r);
             r = 0;
         }
     }
-    FUN_0015c820(r, sx, sy);
-    FUN_0015c820(r2, sx, sy);
+    fx_addFollowObject(r, sx, sy);
+    fx_addFollowObject(r2, sx, sy);
     return r;
 }

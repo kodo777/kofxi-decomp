@@ -34,9 +34,9 @@ int scene_GamePlayLoadStep(void)
     case 0:
         FUN_00322030();
         director_resetSlots();
-        FUN_0017e850();
+        actor_clearLinkedPairs();
         FUN_0017dba0();
-        FUN_0015c2f0();
+        fx_resetScreenDimState_2();
         file_resetLoadStatus();
         charRes_resetAll();
         stage_selectForFight();
@@ -107,7 +107,7 @@ int scene_GamePlayLoadStep(void)
         FUN_001284a8(s_403e10, g_1dc0380);
         return 1;
     case 13:
-        if (FUN_0014ba80(g_stageId)) g_1dc03e0 = 3;
+        if (snd_pollStageBankLoad(g_stageId)) g_1dc03e0 = 3;
         break;
     }
     return 0;

@@ -23,7 +23,7 @@ void sys_updateFrame(void) {
         gfx_drawPrimQueue();
         FUN_001522e0();
         gfx_cyclePalettes();
-        FUN_001739c0();
+        actor_flushDrawQueue();
     }
     if (g_9e9738 == 0) {
         FUN_001726b0();

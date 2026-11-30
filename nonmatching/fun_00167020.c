@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 95.4%: same diffs (p[0]/a1 compare in v1 not at; andi s0 mask and p[t+1] addu order). Tried this round: positive if (u8)a1 < p[0] around body (worse), p[0] <= (u8)a1 (93.3, gets at but swaps operands and s-regs), p[0] in a local n with !(c < n) (no change), t before rec (no change), pragma opt_propagation off (88.5), opt_common_subs off (85.3). Likely permuter/register-allocation */
 #include "symbols.h"
 
-extern unsigned short *FUN_0018d700(void);
+extern unsigned short *file_getGamePlayPack5Entry5(void);
 extern unsigned short FUN_00168280(unsigned short a);
 extern unsigned char D_9B48C0[]; /* 0x22E-byte records */
 
@@ -30,7 +30,7 @@ int FUN_00167020(int a0, int a1, unsigned char a2)
     } else {
         mask = ~((unsigned short *)tbl)[a2 - 19] & 0xff;
     }
-    p = FUN_0018d700();
+    p = file_getGamePlayPack5Entry5();
     if (p == 0) {
         return 0;
     }

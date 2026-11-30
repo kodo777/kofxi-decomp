@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0018dc80(int a, int b, int c, int d);
+extern int com_getCharRangeList(int a, int b, int c, int d);
 extern void FUN_0016a220(int a, int b, int c, int d);
 
 /* FUN_00140c00 0x140C00, 464 bytes */
@@ -20,7 +20,7 @@ void FUN_00140c00(char *a, char *b)
     }
     if (*(int *)(b + 0x214) != 0) {
         s0 = FUN_00171ab0(*(int *)(b + 0xdc));
-        r = FUN_0018dc80(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
+        r = com_getCharRangeList(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
         if (r == 0) {
             return;
         }
@@ -42,7 +42,7 @@ void FUN_00140c00(char *a, char *b)
     }
     if ((*(int *)(b + 0x238) & 0x2000) == 0) {
         s0 = FUN_00171ab0(*(int *)(b + 0xdc));
-        r = FUN_0018dc80(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
+        r = com_getCharRangeList(*(int *)(b + 0xdc), *(unsigned short *)(b + 0xea), *(unsigned char *)(b + 0xf7), 1);
         if (r != 0) {
             t = *(unsigned char *)((char *)r + (int)a);
             s3 = t & 0x7f;

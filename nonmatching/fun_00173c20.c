@@ -1,13 +1,13 @@
 /* NON-MATCHING best attempt: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the side_getMemberTask index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0012eef0 FUN_0012eef0_shared_h
-#define FUN_0012fb50 FUN_0012fb50_shared_h
-#define FUN_0018d780 FUN_0018d780_shared_h
+#define actor_selectColorEffect FUN_0012eef0_shared_h
+#define gfx_nextLayerDepth FUN_0012fb50_shared_h
+#define actor_getCharSpriteTable FUN_0018d780_shared_h
 #define FUN_0019f2c0 FUN_0019f2c0_shared_h
 #include "symbols.h"
-#undef FUN_0012eef0
-#undef FUN_0012fb50
-#undef FUN_0018d780
+#undef actor_selectColorEffect
+#undef gfx_nextLayerDepth
+#undef actor_getCharSpriteTable
 #undef FUN_0019f2c0
 #include "camera.h"
 
@@ -30,13 +30,13 @@ typedef struct Out {
     float f38;
 } Out;
 
-extern int *FUN_0018d780(unsigned short a);
+extern int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
-extern float FUN_0012fb50(int fl, float f, int sel);
+extern float gfx_nextLayerDepth(int fl, float f, int sel);
 extern int FUN_0012efd0(unsigned char *o, unsigned char *e, int a, int b);
-extern void FUN_0012eef0(unsigned char *o);
+extern void actor_selectColorEffect(unsigned char *o);
 extern void FUN_0019f2c0(int a);
-extern void FUN_00160790(unsigned char *p);
+extern void gfx_stepAlphaRamp(unsigned char *p);
 extern void FUN_001a0560(void);
 extern void FUN_0031c510(float a, float b, float c, short d, short e, int f, int g, int h, int i, int j, int k, char *l, Out *m, int n, int o, int p, int q);
 
@@ -81,7 +81,7 @@ void FUN_00173c20(unsigned char *o)
     out.b = buf;
     out.f28 = fx;
     out.f2c = fy;
-    FUN_0012eef0(o);
+    actor_selectColorEffect(o);
     if (*(int *)(o + 0x270) & 4)
         return;
     FUN_0019f2c0(0x18000);
@@ -105,13 +105,13 @@ void FUN_00173c20(unsigned char *o)
             if (e[0x11] && e[0x10]) {
                 mode = e[0x12] & 3;
                 switch ((e[0x12] >> 4) & 0xf) {
-                case 0: fsel = *(float *)(o + 4) = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), o[8]); break;
-                case 1: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 1); break;
-                case 2: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 2); break;
-                case 3: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 3); break;
-                case 4: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 4); break;
-                case 5: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 5); break;
-                case 6: fsel = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 6); break;
+                case 0: fsel = *(float *)(o + 4) = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), o[8]); break;
+                case 1: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 1); break;
+                case 2: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 2); break;
+                case 3: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 3); break;
+                case 4: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 4); break;
+                case 5: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 5); break;
+                case 6: fsel = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 6); break;
                 }
                 switch (mode) {
                 case 3:
@@ -137,11 +137,11 @@ void FUN_00173c20(unsigned char *o)
                     s7 = 0x2000;
                     break;
                 }
-                tbl = FUN_0018d780(*(unsigned short *)(o + 0xea));
+                tbl = actor_getCharSpriteTable(*(unsigned short *)(o + 0xea));
                 if ((unsigned int)*tbl <= *(unsigned short *)(e + 8))
                     *(unsigned short *)(e + 8) = 0;
                 idx = tbl[*(unsigned short *)(e + 8) + 1];
-                p = (char *)FUN_0018d780(*(unsigned short *)(o + 0xea)) + idx;
+                p = (char *)actor_getCharSpriteTable(*(unsigned short *)(o + 0xea)) + idx;
                 *(int *)e = g_9b9e00;
                 if (s6[0x3d]) {
                     out.w14 = 0;
@@ -162,7 +162,7 @@ void FUN_00173c20(unsigned char *o)
                 if (s5 == 255)
                     s5 = (unsigned char)e[0x1c];
                 if (!(*(int *)(o + 0x270) & 0x49200) && !(*(int *)(o + 0x270) & 0x200000))
-                    FUN_00160790(e + 0x18);
+                    gfx_stepAlphaRamp(e + 0x18);
                 if (*(int *)(o + 0xdc) & 0x70000) {
                     s5 = 255;
                     i288 = 0;
@@ -180,7 +180,7 @@ void FUN_00173c20(unsigned char *o)
                 out.b36 = 1;
                 out.x = *(short *)o;
                 out.y = *(short *)(o + 2);
-                out.f38 = FUN_0012fb50(*(int *)(o + 0xdc), *(float *)(o + 4), 8);
+                out.f38 = gfx_nextLayerDepth(*(int *)(o + 0xdc), *(float *)(o + 4), 8);
                 if (!(*(int *)(o + 0xdc) & 0x300))
                     out.b36 = 0;
                 else if (*(int *)(o + 0x48c) & 0x8000)

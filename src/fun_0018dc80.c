@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_0018dc80 0x18DC80, 64 bytes */
-char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3)
+/* com_getCharRangeList 0x18DC80, 64 bytes */
+/* desc: Returns one of the sub-lists inside the character's CPU range entry. */
+char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3)
 {
-    char *p = FUN_0018dad0(a0, a1, a2);
+    char *p = com_getCharRangeData(a0, a1, a2);
     char *r;
     if (p != 0) {
         r = p + ((unsigned short *)p)[a3];

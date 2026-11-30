@@ -4,7 +4,7 @@ extern void *side_getMemberActor(int a);
 extern int FUN_001601a0(void *p);
 extern int actor_pickPartnerAnim(void *p);
 extern void actor_startPartnerAnim(void *p);
-extern void FUN_00185fb0(void *p);
+extern void actor_updateFlagHandlers(void *p);
 
 /* FUN_00186810 0x186810, 304 bytes */
 void FUN_00186810(void *arg0)
@@ -39,5 +39,5 @@ void FUN_00186810(void *arg0)
         *(short *)(s0 + 0xf0) = r;
         actor_startPartnerAnim(s0);
     }
-    FUN_00185fb0(s0);
+    actor_updateFlagHandlers(s0);
 }

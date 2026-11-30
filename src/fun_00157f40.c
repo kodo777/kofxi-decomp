@@ -33,7 +33,7 @@ typedef struct P157f40 {
 } P157f40;
 
 extern R157f40 *fx_createEffectTask(void *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
+extern void actor_requestSpriteAnim(int, void *);
 extern void FUN_0014e3f0(int, void *);
 extern char D_35E920[];
 
@@ -52,7 +52,7 @@ R157f40 *FUN_00157f40(int a0, R157f40 *c, P157f40 *p)
         switch (k) {
         case 1: {
             R157f40 *o;
-            FUN_0015ef60(0x48, &t->w268);
+            actor_requestSpriteAnim(0x48, &t->w268);
             FUN_0014e3f0(309, 0);
             o = (R157f40 *)g_sideWork[(s->dc & 0xc) >> 2].i00;
             if (o) {
@@ -68,9 +68,9 @@ R157f40 *FUN_00157f40(int a0, R157f40 *c, P157f40 *p)
         }
         default:
             if ((b & 3) == 3)
-                FUN_0015ef60(17, &t->w268);
+                actor_requestSpriteAnim(17, &t->w268);
             else
-                FUN_0015ef60((unsigned short)((b & 3) + 15), &t->w268);
+                actor_requestSpriteAnim((unsigned short)((b & 3) + 15), &t->w268);
             if (s->ea == 0x1c) {
                 FUN_0014e3f0(769, s);
             } else {

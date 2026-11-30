@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001738a0 0x1738A0, 128 bytes */
-void FUN_001738a0(void)
+/* actor_resetDrawQueue 0x1738A0, 128 bytes */
+/* desc: Clears the actor draw queue, its counters and related state. */
+void actor_resetDrawQueue(void)
 {
     int i;
     g_9b9e00 = 0;

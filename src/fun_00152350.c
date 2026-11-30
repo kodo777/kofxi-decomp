@@ -5,7 +5,7 @@ extern void FUN_00153150(void *out, unsigned short a);
 extern void FUN_001531f0(void *out, short a);
 extern void FUN_00150e70(void *p, float a, float b, float c, float d, float e, float f);
 extern void FUN_00150ee0(void *p, int a, int b, int c, int d, unsigned int e);
-extern void FUN_00160790(void *p);
+extern void gfx_stepAlphaRamp(void *p);
 
 /* FUN_00152350 0x152350, 1088 bytes */
 void FUN_00152350(int arg)
@@ -70,7 +70,7 @@ void FUN_00152350(int arg)
         *(short *)(s1 + 0x80) = a.a0;
         FUN_00150e70(s1 + 8, (float)(unsigned int)a.v[0], (float)(unsigned int)a.v[1], (float)(unsigned int)a.v[2],
                      (float)(unsigned int)a.v[3], (float)(unsigned int)b[0], (float)(unsigned int)b[1]);
-        FUN_00160790(s0 + 0x16);
+        gfx_stepAlphaRamp(s0 + 0x16);
         FUN_00150ee0(s1 + 8, 0xffffff, 0xffffff, 0xffffff, 0xffffff, *(unsigned char *)(s0 + 0x1a));
         FUN_00152790(obj);
     }

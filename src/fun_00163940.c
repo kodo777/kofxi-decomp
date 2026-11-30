@@ -20,7 +20,7 @@ void actor_partnerFollowTask(int arg)
     *(short *)o = *(short *)p;
     *(int *)(o + 72) = 0;
     *(unsigned char *)(o + 140) = *(unsigned char *)(p + 140);
-    r = FUN_00149df0(o);
+    r = actor_checkFlagBranches(o);
     if (r != -1) {
         *(unsigned short *)(o + 240) = r;
         actor_startExtraAnim((Actor *)(o));

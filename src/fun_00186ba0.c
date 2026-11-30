@@ -2,9 +2,9 @@
 #include "camera.h"
 
 extern char *side_getMemberActor(int p);
-extern void FUN_001681e0(char *o);
+extern void actor_resetSlots3B0(char *o);
 extern void actor_startPartnerAnim(char *o);
-extern void FUN_00185fb0(char *o);
+extern void actor_updateFlagHandlers(char *o);
 extern short FUN_00181ac0(char *o);
 extern void *charRes_get(int);
 
@@ -21,7 +21,7 @@ void actor_memberEnterFromEdge(char *a)
     o = side_getMemberActor(*(int *)(*(char **)(a + 16) + 220));
     FUN_00186e70(o);
     *(unsigned short *)(o + 932) |= 0x20;
-    FUN_001681e0(o);
+    actor_resetSlots3B0(o);
     *(int *)(o + 624) |= 4;
     x = *(short *)o;
     if (x < g_cam.viewLeft) {
@@ -48,7 +48,7 @@ void actor_memberEnterFromEdge(char *a)
         }
     }
     if (s) {
-        r = FUN_00149df0(o);
+        r = actor_checkFlagBranches(o);
         if (r != -1) {
             *(short *)(o + 240) = r;
             actor_startPartnerAnim(o);
@@ -61,5 +61,5 @@ void actor_memberEnterFromEdge(char *a)
             actor_startPartnerAnim(o);
         }
     }
-    FUN_00185fb0(o);
+    actor_updateFlagHandlers(o);
 }

@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void actor_startPartnerAnim(char *p);
 extern void FUN_0017f860(char *p, int a);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_0017fa60 0x17FA60, 320 bytes */
 void FUN_0017fa60(char *obj)
@@ -38,5 +38,5 @@ void FUN_0017fa60(char *obj)
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);
     }
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

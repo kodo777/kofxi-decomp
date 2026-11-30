@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern char *FUN_0018dc80(int p, int a, int b, int c);
+extern char *com_getCharRangeList(int p, int a, int b, int c);
 extern void FUN_00140740(int a, char *o);
 extern void FUN_00140c00(int a, char *o);
 
@@ -14,7 +14,7 @@ void FUN_00140dd0(int idx, char *o)
         *(int *)(o + 0x220) = 0;
     }
     if (*(int *)(o + 0x214) != 0) {
-        t = FUN_0018dc80(*(int *)(o + 0xdc), *(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), 2);
+        t = com_getCharRangeList(*(int *)(o + 0xdc), *(unsigned short *)(o + 0xea), *(unsigned char *)(o + 0xf7), 2);
         if (t != 0) {
             unsigned char *p;
             int sum, i, r, id;

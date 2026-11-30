@@ -11,8 +11,9 @@ extern void snd_startAfsRead(unsigned short, void (*)(void));
 extern int FUN_0014ad20(unsigned short, void (*)(void));
 extern void FUN_001284a8(char *, ...);
 
-/* FUN_0014bd50 0x14BD50, 256 bytes */
-int FUN_0014bd50(unsigned char a)
+/* snd_pollCommonBankLoad 0x14BD50, 256 bytes */
+/* desc: Asynchronously loads the indexed sound bank unless it is already current and returns 1 when finished. */
+int snd_pollCommonBankLoad(unsigned char a)
 {
     int i = a;
     if (g_35e078 == i) {

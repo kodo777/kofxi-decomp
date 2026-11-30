@@ -15,5 +15,5 @@ void fx_setScreenColor(unsigned char a)
         gfx_setFadeColors(0xFF000000, 0xFF000000, 0xFF000000);
         break;
     }
-    FUN_001527b0(0);
+    stage_setEnabled(0);
 }

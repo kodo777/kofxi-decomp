@@ -2,12 +2,12 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_CharaSelectDirectorLoop FUN_00131480_shared_h
 #define FUN_0014bd10 FUN_0014bd10_shared_h
-#define FUN_0014bd50 FUN_0014bd50_shared_h
+#define snd_pollCommonBankLoad FUN_0014bd50_shared_h
 #define FUN_003036d0 FUN_003036d0_shared_h
 #include "symbols.h"
 #undef scene_CharaSelectDirectorLoop
 #undef FUN_0014bd10
-#undef FUN_0014bd50
+#undef snd_pollCommonBankLoad
 #undef FUN_003036d0
 
 extern int           g_415958;
@@ -21,7 +21,7 @@ extern char s_3dc4f0[], s_35d840[], s_35c8a0[], s_35c960[];
 
 extern void scene_CharaSelectDirectorLoop(int);
 extern void FUN_0014bd10(void);
-extern int  FUN_0014bd50(int);
+extern int  snd_pollCommonBankLoad(int);
 extern void FUN_00322030(void);
 extern int  FUN_003036a0(void);
 extern void FUN_003036d0(char *);
@@ -113,7 +113,7 @@ void FUN_00131170(int arg)
         FUN_0014bd10();
         break;
     case 0x40:
-        if (!FUN_0014bd50(1))
+        if (!snd_pollCommonBankLoad(1))
             break;
         g_415958 = 0;
         scene_change(scene_CharaSelectDirectorLoop, arg);

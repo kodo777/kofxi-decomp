@@ -5,8 +5,9 @@ extern unsigned char g_4155b0[][3];
 extern float g_35c320[][11];
 extern float FUN_001a0560(void);
 
-/* FUN_0012fb50 0x12FB50, 672 bytes */
-float FUN_0012fb50(float x, unsigned int a, unsigned char b)
+/* gfx_nextLayerDepth 0x12FB50, 672 bytes */
+/* desc: Returns the draw depth for a layer, nudged by 0.001 per earlier use this frame, keeping the input depth for class 0x4000. */
+float gfx_nextLayerDepth(float x, unsigned int a, unsigned char b)
 {
     unsigned int side, r, c;
     unsigned char set, idx;

@@ -6,7 +6,7 @@
 #undef FUN_00164ea0
 #undef FUN_001651b0
 
-extern unsigned short *FUN_0018da50(unsigned short);
+extern unsigned short *actor_getCharAnimAttrTable(unsigned short);
 extern int FUN_00164ea0(void *, unsigned short);
 extern int FUN_001651b0(void *, unsigned short);
 
@@ -23,7 +23,7 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
     int i;
     int *tp;
 
-    p = FUN_0018da50(*(unsigned short *)(a + 0xea));
+    p = actor_getCharAnimAttrTable(*(unsigned short *)(a + 0xea));
     {
         unsigned off = p[a[0xf7]];
         if (off == 0xffff) {

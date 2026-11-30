@@ -44,7 +44,7 @@ int fx_opEndScreenDim(unsigned char *a, char *p)
     }
     if (all) {
         gfx_setFadeColors(0xff000000, 0xff000000, 0xff000000);
-        FUN_001527b0(1);
+        stage_setEnabled(1);
         side_setActorsFlag100(1);
         g_9b4070[0] = 0;
         g_9b4078 = 0;

@@ -14,8 +14,10 @@ extern int g_9b4100;
 extern int g_9b4104;
 extern int g_9bd9c0;
 
-/* FUN_0015c2f0 0x15C2F0, 352 bytes */
-void FUN_0015c2f0(void)
+/* fx_resetScreenDimState_2 0x15C2F0, 352 bytes */
+/* desc: identical body to fx_resetScreenDimState; zeroes the follow list, screen dim counters and side work records during loading
+ * and reloads. */
+void fx_resetScreenDimState_2(void)
 {
     int i;
 

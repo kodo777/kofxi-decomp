@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001681e0(char *p);
+extern void actor_resetSlots3B0(char *p);
 extern int FUN_0012e8f0(short *p, int c);
 extern void FUN_0017e9c0(char *p);
 extern void actor_resetFxState(char *p);
@@ -29,7 +29,7 @@ void FUN_00189cd0(int a, short b, char *p)
     *(int *)(p + 0x49c) = 0;
     *(int *)(p + 0x4a0) = 0;
     *(p + 0x4f0) = 0;
-    FUN_001681e0(p);
+    actor_resetSlots3B0(p);
     FUN_0012e8f0((short *)(p + 0x28c), FUN_0012e8c0(*(int *)(p + 0xdc)));
     FUN_00173ac0(p + 0x29c, 3);
     FUN_0015ed70(p + 0x268);

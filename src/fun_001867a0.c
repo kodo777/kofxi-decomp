@@ -3,7 +3,7 @@
 extern char *side_getMemberActor(int a);
 extern int actor_runCommandStateChecks(char *p);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_001867a0 0x1867A0, 112 bytes */
 void FUN_001867a0(char *obj)
@@ -17,5 +17,5 @@ void FUN_001867a0(char *obj)
         actor_startPartnerAnim(p);
     }
     actor_startAnimIfOffscreen(p);
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

@@ -91,7 +91,7 @@ void actor_updateLinkedPairs(void)
                     s2->h50c = 0x142;
                     if (s2->hec == 0x142)
                         s2->h534 &= ~0xc;
-                    FUN_0017e850();
+                    actor_clearLinkedPairs();
                     actor_resetContactState(s2);
                 } else {
                     s2->x3c = s1->x0;
@@ -111,7 +111,7 @@ void actor_updateLinkedPairs(void)
                     s2->h50c = 0x142;
                     if (s2->hec == 0x142)
                         s2->h534 &= ~0xc;
-                    FUN_0017e850();
+                    actor_clearLinkedPairs();
                     actor_resetContactState(s2);
                 } else {
                     s1->x3c = s2->x0;

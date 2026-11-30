@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int p);
-extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
+extern char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
 /* com_isTargetInHeightRange 0x13DD00, 304 bytes */
 /* desc: Tests whether the opponent's vertical position lies inside the matchup table's height window for the current situation. */
@@ -22,7 +22,7 @@ int com_isTargetInHeightRange(char *o)
   s = com_getSituationIndex(o);
   a1 = *((unsigned short *) (o + 0xea));
   a2 = *((unsigned char *) (o + 0xf7));
-  p = FUN_0018dc80(*((int *) (o + 0xdc)), a1, a2, 0);
+  p = com_getCharRangeList(*((int *) (o + 0xdc)), a1, a2, 0);
   if (p == 0)
   {
     return 0;

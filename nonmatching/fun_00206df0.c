@@ -1,15 +1,15 @@
-/* NON-MATCHING best attempt: best 97.4%: (was 93.0%) #pragma opt_rebuildconditionals off (93->94), compound 'x += o->ex * sx' / 'y -= o->ey * sy' for the 0x600/0x604 adjustments (94->97.1: fixes the beqzl+lwc1 shape and the pre-loop x/y webs into callee-saved regs), 's = o->spr;' moved before FUN_0012eef0(o) (97.4: addiu s3 now in the jal delay slot). bx/by int copies of x/y after FUN_0019f2c0 were neutral. Remaining: x in s2 (target s1) and s in s1 (target s3); 'if (o->f270 & 4) return;' gives bnezl+ld ra, target is bnez to the shared epilogue (try wrapping the loop in if (!(o->f270 & 4)) {...}); c spill sq 0xc0 / d andi s7 order; pal/res slots 0x100/0x110 swapped; i++ daddiu. Next try: compound += for the dx/dy blocks too, the if-wrap for the return */
+/* NON-MATCHING best attempt: best 97.4%: (was 93.0%) #pragma opt_rebuildconditionals off (93->94), compound 'x += o->ex * sx' / 'y -= o->ey * sy' for the 0x600/0x604 adjustments (94->97.1: fixes the beqzl+lwc1 shape and the pre-loop x/y webs into callee-saved regs), 's = o->spr;' moved before actor_selectColorEffect(o) (97.4: addiu s3 now in the jal delay slot). bx/by int copies of x/y after FUN_0019f2c0 were neutral. Remaining: x in s2 (target s1) and s in s1 (target s3); 'if (o->f270 & 4) return;' gives bnezl+ld ra, target is bnez to the shared epilogue (try wrapping the loop in if (!(o->f270 & 4)) {...}); c spill sq 0xc0 / d andi s7 order; pal/res slots 0x100/0x110 swapped; i++ daddiu. Next try: compound += for the dx/dy blocks too, the if-wrap for the return */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0012eef0 FUN_0012eef0_shared_h
-#define FUN_0012fb50 FUN_0012fb50_shared_h
-#define FUN_0018d780 FUN_0018d780_shared_h
+#define actor_selectColorEffect FUN_0012eef0_shared_h
+#define gfx_nextLayerDepth FUN_0012fb50_shared_h
+#define actor_getCharSpriteTable FUN_0018d780_shared_h
 #define FUN_0019f2c0 FUN_0019f2c0_shared_h
 #define FUN_00206b30 FUN_00206b30_shared_h
 #define gfx_resetDrawTextureCache FUN_0031e550_shared_h
 #include "symbols.h"
-#undef FUN_0012eef0
-#undef FUN_0012fb50
-#undef FUN_0018d780
+#undef actor_selectColorEffect
+#undef gfx_nextLayerDepth
+#undef actor_getCharSpriteTable
 #undef FUN_0019f2c0
 #undef FUN_00206b30
 #undef gfx_resetDrawTextureCache
@@ -81,12 +81,12 @@ extern short *g_1c09bf0;
 extern unsigned char D_3998A0[];
 extern short D_9BF240[][512];
 
-extern void FUN_0012eef0(MenuObj *o);
-extern float FUN_0012fb50(float x, unsigned int a, unsigned char b);
-extern unsigned int *FUN_0018d780(unsigned short a);
+extern void actor_selectColorEffect(MenuObj *o);
+extern float gfx_nextLayerDepth(float x, unsigned int a, unsigned char b);
+extern unsigned int *actor_getCharSpriteTable(unsigned short a);
 extern int *charRes_get(unsigned short a);
 extern void FUN_0019f2c0(int a);
-extern int FUN_00160790(Ramp *p);
+extern int gfx_stepAlphaRamp(Ramp *p);
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void gfx_resetDrawTextureCache(void);
 extern void FUN_0032dc80(void *a, int b);
@@ -154,7 +154,7 @@ void FUN_00206df0(MenuObj *o)
         y -= o->ey * sy;
     }
     s = o->spr;
-    FUN_0012eef0(o);
+    actor_selectColorEffect(o);
     if (o->f270 & 4) {
         return;
     }
@@ -169,33 +169,33 @@ void FUN_00206df0(MenuObj *o)
         if (s->vis && s->on) {
             switch ((s->mode >> 4) & 0xf) {
             case 0:
-                o->f4 = FUN_0012fb50(o->f4, o->fdc, o->f8);
+                o->f4 = gfx_nextLayerDepth(o->f4, o->fdc, o->f8);
                 break;
             case 1:
-                FUN_0012fb50(o->f4, o->fdc, 1);
+                gfx_nextLayerDepth(o->f4, o->fdc, 1);
                 break;
             case 2:
-                FUN_0012fb50(o->f4, o->fdc, 2);
+                gfx_nextLayerDepth(o->f4, o->fdc, 2);
                 break;
             case 3:
-                FUN_0012fb50(o->f4, o->fdc, 3);
+                gfx_nextLayerDepth(o->f4, o->fdc, 3);
                 break;
             case 4:
-                FUN_0012fb50(o->f4, o->fdc, 4);
+                gfx_nextLayerDepth(o->f4, o->fdc, 4);
                 break;
             case 5:
-                FUN_0012fb50(o->f4, o->fdc, 5);
+                gfx_nextLayerDepth(o->f4, o->fdc, 5);
                 break;
             case 6:
-                FUN_0012fb50(o->f4, o->fdc, 6);
+                gfx_nextLayerDepth(o->f4, o->fdc, 6);
                 break;
             }
-            tbl = FUN_0018d780(o->chr);
+            tbl = actor_getCharSpriteTable(o->chr);
             if (tbl[0] <= s->frame) {
                 s->frame = 0;
             }
             off = tbl[s->frame + 1];
-            p = (char *)FUN_0018d780(o->chr) + off;
+            p = (char *)actor_getCharSpriteTable(o->chr) + off;
             w = *(unsigned int *)p;
             s->pal = w;
             s->b14 = w >> 8;
@@ -221,7 +221,7 @@ void FUN_00206df0(MenuObj *o)
                 alpha = 255;
             }
             if (!(o->f270 & 0x49200) && !(o->f270 & 0x200000)) {
-                FUN_00160790(&s->ramp);
+                gfx_stepAlphaRamp(&s->ramp);
             }
             fl = s->flip ^ o->f8c;
             fx = fl & 2;

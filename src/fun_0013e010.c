@@ -10,7 +10,7 @@ int com_rollAirScriptClass(void)
     int sum;
     int i;
     int t;
-    int r = FUN_0018dd20(8);
+    int r = com_getCommonParamTable(8);
 
     if (r == 0) {
         return 0;

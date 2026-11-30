@@ -2,10 +2,10 @@
 extern void FUN_00189cd0(unsigned, unsigned, void *);
 extern void FUN_003036f0(void *);
 extern int  charRes_get(unsigned short);
-extern void FUN_00173b90(void *, void *);
+extern void actor_copySpriteLayer(void *, void *);
 extern char DAT_003636e8[];
 
-void FUN_00163500(int a, int b)
+void actor_partnerInitWork(int a, int b)
 {
     unsigned short *s, *d;
     int i;
@@ -27,7 +27,7 @@ void FUN_00163500(int a, int b)
     *(int *)(d + 0x4E) = charRes_get(d[0x75]);
     *(char **)(d + 0x50) = DAT_003636e8;
     for (i = 0; i < 3; i++) {
-        FUN_00173b90(d + 0x14E, s + 0x14E);
+        actor_copySpriteLayer(d + 0x14E, s + 0x14E);
         s += 0x14;
         d += 0x14;
     }

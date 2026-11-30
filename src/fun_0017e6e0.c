@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_0017e6e0 0x17E6E0, 160 bytes */
 void FUN_0017e6e0(char *obj)
@@ -9,7 +9,7 @@ void FUN_0017e6e0(char *obj)
     short r;
     p = *(char **)(p + 16);
     FUN_00186e70(p);
-    r = FUN_00149df0(p);
+    r = actor_checkFlagBranches(p);
     if (r != -1) {
         *(short *)(p + 240) = r;
         actor_startPartnerAnim(p);
@@ -22,5 +22,5 @@ void FUN_0017e6e0(char *obj)
             *(unsigned short *)(p + 242) = 0xffff;
         }
     }
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

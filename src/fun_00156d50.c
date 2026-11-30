@@ -32,7 +32,7 @@ typedef struct R156d50 { char pad[0x10]; S156d50 *p; } R156d50;
 typedef struct O156d50 { char pad[0x1c]; R156d50 *c; } O156d50;
 
 extern R156d50 *fx_createEffectTask(int, int, void *, int, int, int);
-extern int FUN_0015ef60(unsigned char, int *);
+extern int actor_requestSpriteAnim(unsigned char, int *);
 extern char D_35E8C0[];
 
 /* fx_opSpawnRandomParticles 0x156D50, 976 bytes */
@@ -63,7 +63,7 @@ int fx_opSpawnRandomParticles(int a0, S156d50 *self)
             unsigned char a;
             unsigned char b;
             unsigned short u;
-            FUN_0015ef60(self->b274, &t->f268);
+            actor_requestSpriteAnim(self->b274, &t->f268);
             d = s->dc & 0x3f;
             t->dc = d;
             t->dc = d | 0x10000;

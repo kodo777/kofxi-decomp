@@ -14,7 +14,7 @@ typedef struct {
 
 extern unsigned short *FUN_0018dda0(unsigned char a, unsigned char b);
 extern unsigned short *FUN_0018e360(int a, int b, unsigned char c);
-extern short FUN_0018d850(int a, int b, unsigned char c);
+extern short actor_getCharHitValue(int a, int b, unsigned char c);
 
 /* FUN_00165f70 0x165F70, 720 bytes */
 unsigned short FUN_00165f70(int a, int idx, Rec165 *o)
@@ -80,7 +80,7 @@ unsigned short FUN_00165f70(int a, int idx, Rec165 *o)
             {
                 unsigned short *p = FUN_0018e360(a, 1, o->w2);
                 if (p) {
-                    o->w0 = FUN_0018d850(a, 1, (((*p >> 8) & 0xff) - 1) & 0xff);
+                    o->w0 = actor_getCharHitValue(a, 1, (((*p >> 8) & 0xff) - 1) & 0xff);
                 } else {
                     o->w0 = 0;
                 }

@@ -2,14 +2,14 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define side_countFreeExtraSlots FUN_00162ff0_shared_h
 #define side_findFreeExtraSlot FUN_00163080_shared_h
-#define FUN_00163500 FUN_00163500_shared_h
+#define actor_partnerInitWork FUN_00163500_shared_h
 #define actor_partnerFollowTask FUN_00163940_shared_h
 #define side_getSlot1Actor FUN_00189ef0_shared_h
 #define task_create task_create_shared_h
 #include "symbols.h"
 #undef side_countFreeExtraSlots
 #undef side_findFreeExtraSlot
-#undef FUN_00163500
+#undef actor_partnerInitWork
 #undef actor_partnerFollowTask
 #undef side_getSlot1Actor
 #undef task_create
@@ -19,7 +19,7 @@ extern O163290 *task_create();
 extern short side_countFreeExtraSlots(unsigned);
 extern int side_findFreeExtraSlot(unsigned);
 extern unsigned char *side_getSlot1Actor(int);
-extern void FUN_00163500(O163290 *, void *);
+extern void actor_partnerInitWork(O163290 *, void *);
 extern void FUN_00155ca0(void *);
 extern void FUN_00141cf0();
 extern void actor_partnerTask();
@@ -70,7 +70,7 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
     *(O163290 **)(d2 + 0x5dc) = t2;
     *(short *)(d2 + 0xea) = b & 0xff;
     *(unsigned char *)(d2 + 0x5f1) = slot;
-    FUN_00163500(t2, arg);
+    actor_partnerInitWork(t2, arg);
     if (six != 0)
         *(short *)(d2 + 0xf2) = 0xb;
     else

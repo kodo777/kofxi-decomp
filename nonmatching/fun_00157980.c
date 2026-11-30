@@ -33,7 +33,7 @@ typedef struct R157980 { char pad[0x10]; S157980 *p; } R157980;
 
 extern R157980 *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void FUN_0015c600(void);
-extern void FUN_0015ef60(unsigned short, void *);
+extern void actor_requestSpriteAnim(unsigned short, void *);
 extern int side_getPointActor(unsigned);
 extern char D_35E918[];
 
@@ -93,14 +93,14 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
     case 3:
         v = c & 3;
         if (v == 3)
-            FUN_0015ef60(2, s0->w268);
+            actor_requestSpriteAnim(2, s0->w268);
         else
-            FUN_0015ef60(v, s0->w268);
+            actor_requestSpriteAnim(v, s0->w268);
         g_9b4088[(s1->dc & 0xc) >> 2].v = 0x112;
         FUN_0015c870(0x106, obj, 0, 0x10d);
         break;
     case 4:
-        FUN_0015ef60(8, s0->w268);
+        actor_requestSpriteAnim(8, s0->w268);
         g_9b4088[(s1->dc & 0xc) >> 2].v = 0x10f;
         FUN_0015c870(0x106, obj, 0, 0x10e);
         break;
@@ -109,9 +109,9 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         case 1:
             v = c & 3;
             if (v == 3)
-                FUN_0015ef60(6, s0->w268);
+                actor_requestSpriteAnim(6, s0->w268);
             else
-                FUN_0015ef60(v + 4, s0->w268);
+                actor_requestSpriteAnim(v + 4, s0->w268);
             FUN_0015c870(0x103, obj, x, y, c);
             switch (c % 4) {
             case 0: ev = 0x10a; break;
@@ -125,9 +125,9 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         case 3:
             v = c & 3;
             if (v == 3)
-                FUN_0015ef60(2, s0->w268);
+                actor_requestSpriteAnim(2, s0->w268);
             else
-                FUN_0015ef60(v, s0->w268);
+                actor_requestSpriteAnim(v, s0->w268);
             switch (c % 4) {
             case 0: ev = 0x12c; break;
             case 1: ev = 0x12d; break;
@@ -142,9 +142,9 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         case 4:
             v = c & 3;
             if (v == 3)
-                FUN_0015ef60(2, s0->w268);
+                actor_requestSpriteAnim(2, s0->w268);
             else
-                FUN_0015ef60(v, s0->w268);
+                actor_requestSpriteAnim(v, s0->w268);
             switch (c) {
             case 0: ev = 0x101; break;
             case 1: ev = 0x103; break;

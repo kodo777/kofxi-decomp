@@ -7,8 +7,9 @@ extern CheckFn g_tbl363fe0[];
 extern CheckFn g_tbl364040[];
 extern CheckFn g_tbl364060[];
 
-/* FUN_0018afa0 0x18AFA0, 208 bytes */
-int FUN_0018afa0(char *p)
+/* actor_runPartnerStateChecks 0x18AFA0, 208 bytes */
+/* desc: Picks a check table by the partner's state flags and returns the first state id that is not -1. */
+int actor_runPartnerStateChecks(char *p)
 {
     int i;
     int n;

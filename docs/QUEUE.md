@@ -98,10 +98,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 86 | 0x1899b0 | FUN_001899b0 | 16 | leaf | - |  | matched | src/fun_001899b0.c |
 | 87 | 0x18b570 | actor_needsTurnAround | 16 | leaf | - |  | matched | src/fun_0018b570.c |
 | 88 | 0x18d6f0 | FUN_0018d6f0 | 16 | leaf | - |  | matched | src/fun_0018d6f0.c |
-| 89 | 0x18d700 | FUN_0018d700 | 16 | leaf | - |  | matched | src/fun_0018d700.c |
-| 90 | 0x18d720 | FUN_0018d720 | 16 | leaf | - |  | matched | src/fun_0018d720.c |
-| 91 | 0x18dc60 | FUN_0018dc60 | 16 | leaf | - |  | matched | src/fun_0018dc60.c |
-| 92 | 0x18dc70 | FUN_0018dc70 | 16 | leaf | - |  | matched | src/fun_0018dc70.c |
+| 89 | 0x18d700 | file_getGamePlayPack5Entry5 | 16 | leaf | - |  | matched | src/fun_0018d700.c |
+| 90 | 0x18d720 | snd_getGroup1SeTable | 16 | leaf | - |  | matched | src/fun_0018d720.c |
+| 91 | 0x18dc60 | com_getCommonParamData | 16 | leaf | - |  | matched | src/fun_0018dc60.c |
+| 92 | 0x18dc70 | com_getCommonDecisionData | 16 | leaf | - |  | matched | src/fun_0018dc70.c |
 | 93 | 0x193e80 | FUN_00193e80 | 16 | leaf | - |  | matched | src/fun_00193e80.c |
 | 94 | 0x193e90 | FUN_00193e90 | 16 | leaf | - |  | matched | src/fun_00193e90.c |
 | 95 | 0x1941c0 | FUN_001941c0 | 16 | leaf | - |  | matched | done before the queue existed |
@@ -253,7 +253,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 241 | 0x155fe0 | scene_runCurrent | 32 | leaf | - |  | matched | src/fun_00155fe0.c |
 | 242 | 0x1585b0 | fx_cmdSetPendingCode | 32 | leaf | - |  | matched | src/fun_001585b0.c |
 | 243 | 0x15ed00 | FUN_0015ed00 | 32 | leaf | - |  | matched | src/fun_0015ed00.c |
-| 244 | 0x15ef60 | FUN_0015ef60 | 32 | leaf | - |  | matched | src/fun_0015ef60.c |
+| 244 | 0x15ef60 | actor_requestSpriteAnim | 32 | leaf | - |  | matched | src/fun_0015ef60.c |
 | 245 | 0x1619b0 | actor_clearShake | 32 | leaf | - |  | matched | src/fun_001619b0.c |
 | 246 | 0x166ba0 | FUN_00166ba0 | 32 | leaf | - |  | matched | src/fun_00166ba0.c |
 | 247 | 0x1699a0 | FUN_001699a0 | 32 | leaf | - |  | matched | src/fun_001699a0.c |
@@ -446,12 +446,12 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 434 | 0x18ae10 | side_setH12 | 64 | leaf | - |  | matched | src/fun_0018ae10.c |
 | 435 | 0x18b420 | side_isMemberFieldNonPositive | 64 | leaf | - |  | matched | src/fun_0018b420.c |
 | 436 | 0x18b4b0 | side_getMemberM01 | 64 | leaf | - |  | matched | src/fun_0018b4b0.c |
-| 437 | 0x18d740 | FUN_0018d740 | 64 | leaf | - |  | matched | src/fun_0018d740.c |
-| 438 | 0x18d780 | FUN_0018d780 | 64 | leaf | - |  | matched | src/fun_0018d780.c |
+| 437 | 0x18d740 | actor_getCharFrameAttrTable | 64 | leaf | - |  | matched | src/fun_0018d740.c |
+| 438 | 0x18d780 | actor_getCharSpriteTable | 64 | leaf | - |  | matched | src/fun_0018d780.c |
 | 439 | 0x18d7c0 | FUN_0018d7c0 | 64 | leaf | - |  | matched | src/fun_0018d7c0.c |
-| 440 | 0x18da50 | FUN_0018da50 | 64 | leaf | - |  | matched | src/fun_0018da50.c |
+| 440 | 0x18da50 | actor_getCharAnimAttrTable | 64 | leaf | - |  | matched | src/fun_0018da50.c |
 | 441 | 0x18da90 | charRes_get | 64 | leaf | - |  | matched | src/fun_0018da90.c |
-| 442 | 0x18dc20 | FUN_0018dc20 | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
+| 442 | 0x18dc20 | com_getCharDecisionData | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
 | 443 | 0x18dd60 | FUN_0018dd60 | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
 | 444 | 0x18ddf0 | FUN_0018ddf0 | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
 | 445 | 0x18f3e0 | file_resetGamePlayBufferPtrs | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
@@ -502,7 +502,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 490 | 0x1521d0 | FUN_001521d0 | 80 | leaf | - |  | matched | src/fun_001521d0.c |
 | 491 | 0x152290 | FUN_00152290 | 80 | leaf | - |  | matched | src/fun_00152290.c |
 | 492 | 0x158f60 | FUN_00158f60 | 80 | leaf | - |  | matched | src/fun_00158f60.c |
-| 493 | 0x15c820 | FUN_0015c820 | 80 | leaf | - |  | matched | src/fun_0015c820.c |
+| 493 | 0x15c820 | fx_addFollowObject | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 494 | 0x15ed20 | FUN_0015ed20 | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
 | 495 | 0x15ee90 | callQueueA_push | 80 | leaf | - |  | matched | src/fun_0015ee90.c |
 | 496 | 0x160f80 | FUN_00160f80 | 80 | leaf | - |  | matched | src/fun_00160f80.c |
@@ -556,13 +556,13 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 544 | 0x13bc90 | com_resetScriptState | 96 | leaf | - |  | matched | src/fun_0013bc90.c |
 | 545 | 0x13d860 | com_getTimeRank | 96 | leaf | - |  | matched | src/fun_0013d860.c |
 | 546 | 0x14d9e0 | FUN_0014d9e0 | 96 | leaf | - |  | matched | src/fun_0014d9e0.c |
-| 547 | 0x1527b0 | FUN_001527b0 | 96 | leaf | - |  | matched | src/fun_001527b0.c |
+| 547 | 0x1527b0 | stage_setEnabled | 96 | leaf | - |  | matched | src/fun_001527b0.c |
 | 548 | 0x1609e0 | FUN_001609e0 | 96 | leaf | - |  | matched | done before the queue existed |
 | 549 | 0x161db0 | fx_paramLoadVelAccel | 96 | leaf | - |  | matched | src/fun_00161db0.c |
 | 550 | 0x162f60 | side_getMemberExtraTask | 96 | leaf | - |  | matched | src/fun_00162f60.c |
 | 551 | 0x163c80 | FUN_00163c80 | 96 | leaf | - |  | matched | src/fun_00163c80.c |
 | 552 | 0x163ce0 | FUN_00163ce0 | 96 | leaf | - |  | matched | src/fun_00163ce0.c |
-| 553 | 0x1681e0 | FUN_001681e0 | 96 | leaf | - |  | matched | src/fun_001681e0.c |
+| 553 | 0x1681e0 | actor_resetSlots3B0 | 96 | leaf | - |  | matched | src/fun_001681e0.c |
 | 554 | 0x168280 | FUN_00168280 | 96 | leaf | - |  | matched | src/fun_00168280.c |
 | 555 | 0x16b700 | FUN_0016b700 | 96 | leaf | - |  | matched | src/fun_0016b700.c |
 | 556 | 0x173b30 | FUN_00173b30 | 96 | leaf | - |  | matched | src/fun_00173b30.c |
@@ -615,7 +615,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 603 | 0x1820a0 | FUN_001820a0 | 112 | leaf | - |  | matched | src/fun_001820a0.c |
 | 604 | 0x188f90 | FUN_00188f90 | 112 | leaf | - |  | matched | src/fun_00188f90.c |
 | 605 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
-| 606 | 0x18dad0 | FUN_0018dad0 | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
+| 606 | 0x18dad0 | com_getCharRangeData | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
 | 607 | 0x18e7a0 | FUN_0018e7a0 | 112 | leaf | - |  | matched | src/fun_0018e7a0.c |
 | 608 | 0x1a50c0 | FUN_001a50c0 | 112 | leaf | - |  | matched | src/fun_001a50c0.c |
 | 609 | 0x203cb0 | FUN_00203cb0 | 112 | leaf | - |  | matched | src/fun_00203cb0.c |
@@ -638,7 +638,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 626 | 0x145c20 | bullet_cmdSetHomingMode0 | 128 | leaf | fpu |  | matched | src/fun_00145c20.c |
 | 627 | 0x145ca0 | bullet_cmdSetHomingMode1 | 128 | leaf | fpu |  | matched | src/fun_00145ca0.c |
 | 628 | 0x156200 | task_mergeFreeWork | 128 | leaf | - |  | matched | src/fun_00156200.c |
-| 629 | 0x1563d0 | FUN_001563d0 | 128 | leaf | - |  | matched | src/fun_001563d0.c |
+| 629 | 0x1563d0 | fx_applyFacingOffset | 128 | leaf | - |  | matched | src/fun_001563d0.c |
 | 630 | 0x160a40 | FUN_00160a40 | 128 | leaf | - |  | matched | done before the queue existed |
 | 631 | 0x160b30 | FUN_00160b30 | 128 | leaf | - |  | matched | done before the queue existed |
 | 632 | 0x160cd0 | FUN_00160cd0 | 128 | leaf | - |  | matched | src/fun_00160cd0.c |
@@ -648,7 +648,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 636 | 0x164740 | bullet_placeAtOwner | 128 | leaf | - |  | matched | src/fun_00164740.c |
 | 637 | 0x166bc0 | FUN_00166bc0 | 128 | leaf | - |  | matched | src/fun_00166bc0.c |
 | 638 | 0x1735d0 | FUN_001735d0 | 128 | leaf | - |  | matched | src/fun_001735d0.c |
-| 639 | 0x1738a0 | FUN_001738a0 | 128 | leaf | - |  | matched | src/fun_001738a0.c |
+| 639 | 0x1738a0 | actor_resetDrawQueue | 128 | leaf | - |  | matched | src/fun_001738a0.c |
 | 640 | 0x17fba0 | actor_lookupHitStopValue | 128 | leaf | - |  | matched | src/fun_0017fba0.c |
 | 641 | 0x181d90 | FUN_00181d90 | 128 | leaf | - |  | matched | src/fun_00181d90.c |
 | 642 | 0x182020 | FUN_00182020 | 128 | leaf | - |  | matched | src/fun_00182020.c |
@@ -687,7 +687,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 675 | 0x1644c0 | bullet_countFreeSlots | 144 | leaf | - |  | matched | src/fun_001644c0.c |
 | 676 | 0x164550 | bullet_findFreeSlot | 144 | leaf | - |  | matched | src/fun_00164550.c |
 | 677 | 0x171cb0 | pad_getButtons | 144 | leaf | rodata1 |  | matched | src/fun_00171cb0.c |
-| 678 | 0x173b90 | FUN_00173b90 | 144 | leaf | - |  | matched | src/fun_00173b90.c |
+| 678 | 0x173b90 | actor_copySpriteLayer | 144 | leaf | - |  | matched | src/fun_00173b90.c |
 | 679 | 0x17ab20 | result_cmdKillObj | 144 | leaf | - |  | matched | src/fun_0017ab20.c |
 | 680 | 0x17af80 | result_resetObjTables | 144 | leaf | - |  | matched | src/fun_0017af80.c |
 | 681 | 0x1847b0 | obj_dispatchFlagHandlers | 144 | leaf | - |  | matched | src/fun_001847b0.c |
@@ -767,8 +767,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 755 | 0x185420 | FUN_00185420 | 208 | leaf | - |  | matched | src/fun_00185420.c |
 | 756 | 0x187b50 | FUN_00187b50 | 208 | leaf | - |  | matched | src/fun_00187b50.c |
 | 757 | 0x188930 | FUN_00188930 | 208 | leaf | - |  | matched | src/fun_00188930.c |
-| 758 | 0x18afa0 | FUN_0018afa0 | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
-| 759 | 0x18d890 | FUN_0018d890 | 208 | leaf | - |  | matched | src/fun_0018d890.c |
+| 758 | 0x18afa0 | actor_runPartnerStateChecks | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
+| 759 | 0x18d890 | actor_getCharMoveTable | 208 | leaf | - |  | matched | src/fun_0018d890.c |
 | 760 | 0x19c400 | FUN_0019c400 | 208 | leaf | rodata1 |  | matched | src/fun_0019c400.c |
 | 761 | 0x1a2e80 | FUN_001a2e80 | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
 | 762 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
@@ -783,7 +783,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 771 | 0x181f40 | FUN_00181f40 | 224 | leaf | - |  | matched | src/fun_00181f40.c |
 | 772 | 0x1821e0 | FUN_001821e0 | 224 | leaf | - |  | matched | src/fun_001821e0.c |
 | 773 | 0x182c60 | FUN_00182c60 | 224 | leaf | - |  | matched | src/fun_00182c60.c |
-| 774 | 0x18db40 | FUN_0018db40 | 224 | leaf | - |  | matched | src/fun_0018db40.c |
+| 774 | 0x18db40 | actor_getCharSubScriptTable | 224 | leaf | - |  | matched | src/fun_0018db40.c |
 | 775 | 0x1a0790 | side_saveEntryStates | 224 | leaf | - |  | matched | src/fun_001a0790.c |
 | 776 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
 | 777 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
@@ -801,7 +801,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 789 | 0x1760d0 | FUN_001760d0 | 240 | leaf | - |  | matched | src/fun_001760d0.c |
 | 790 | 0x17ad60 | result_cmdSetupObjType2 | 240 | leaf | fpu |  | matched | src/fun_0017ad60.c |
 | 791 | 0x17ae90 | FUN_0017ae90 | 240 | leaf | - |  | matched | src/fun_0017ae90.c |
-| 792 | 0x17e850 | FUN_0017e850 | 240 | leaf | - |  | matched | src/fun_0017e850.c |
+| 792 | 0x17e850 | actor_clearLinkedPairs | 240 | leaf | - |  | matched | src/fun_0017e850.c |
 | 793 | 0x1878b0 | FUN_001878b0 | 240 | leaf | - |  | matched | src/fun_001878b0.c |
 | 794 | 0x18d960 | actor_getAnimScript | 240 | leaf | - |  | matched | src/fun_0018d960.c |
 | 795 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
@@ -850,7 +850,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 838 | 0x322030 | FUN_00322030 | 336 | leaf | - |  | matched | src/fun_00322030.c |
 | 839 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
 | 840 | 0x156fc0 | fx_opRampDimLevel | 352 | leaf | fpu |  | matched | src/fun_00156fc0.c |
-| 841 | 0x15c2f0 | FUN_0015c2f0 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
+| 841 | 0x15c2f0 | fx_resetScreenDimState_2 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
 | 842 | 0x15c450 | fx_resetScreenDimState | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 843 | 0x15ca80 | gfx_selectQuadSide | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
 | 844 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_00190dd0.c |
@@ -885,7 +885,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 873 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | parked | parked tier 20261126-142500: 39.7% -> 91.2% (gain) / batch note: best 91.2%: optsweep pragma schedule off was a red herring (target fills delay slots; with it 40.2%). Win (39.7 -> 91.2): short x/y locals, compound o->x += x / -= x for o-relative cases, globals as o->x = g_cam.viewLeft + x (gives the dsll32/dsra32 16 exactly as target), each branch stores o->x/o->y directly, case source order 0,1,2,3, no pragma. Left: load order (target lhu mode, lh x, lh y, lhu t; ours y,t,x,mode), target does andi 0xffff on mode and tests t with plain beqz (ours the reverse: andi on t), default 'return 4' adds a stray b/nop (try dropping default). Next: unsigned short mode local declared first, t as int/unsigned, local order mode,x,y,t |
 | 874 | 0x150570 | FUN_00150570 | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 875 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
-| 876 | 0x160790 | FUN_00160790 | 576 | leaf | - |  | matched | src/fun_00160790.c |
+| 876 | 0x160790 | gfx_stepAlphaRamp | 576 | leaf | - |  | matched | src/fun_00160790.c |
 | 877 | 0x18b7c0 | FUN_0018b7c0 | 592 | leaf | - |  | matched | src/fun_0018b7c0.c |
 | 878 | 0x20cde0 | FUN_0020cde0 | 592 | leaf | - |  | deferred | deferred: group B (GS packet writers) below 80%: CW inline asm tested on 0x31EA90 2026-11-16, not a lever (docs/PARKED-GROUPS.md B); revive when there is a new technique / was parked: parked after batch 20261101-203811 / batch note: best 76.6%: GS sprite packet builder; a1/a3 (v/h) register assignment swapped vs target, ours 8 bytes short (missing extra g_1c0a458 pointer reloads/frame size 0x60 vs 0x70); tried declaration order, branch assignment order, long long s |
 | 879 | 0x31e590 | gfx_flushDrawQueue | 608 | leaf | - |  | matched | src/fun_0031e590.c |
@@ -1041,21 +1041,21 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1029 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
 | 1030 | 0x13b360 | menu_drawRandomChara | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |
 | 1031 | 0x13b290 | FUN_0013b290 | 208 | scene-d3 | calls2 | 00127120 0013b1f0 | parked | parked tier 20261126-042500: 86.9% -> 92.9% (gain) / batch note: best 92.9% (saved ptr-loop code, current objdiff; 2 words short): target q=(&g_415be1 in v0)+5 unfolded, t folded D_35C53A, 0xFF in v1 loaded after pointer setup, nop after sb. Parked attempt 2026-11-26: peephole off (optsweep hint) 92.9->89.0% (adds andi 0xffff x2, length ok); static inline mask_entries(unsigned char *p) with p[i]/s_35c530[i] 86.7% (fixes v1=0xFF,a3=i but still folds +5, hoists g_9bec80 lhu before pointer setup); same with the copy call inside the helper: identical 86.7%. Untried: char/short induction, while/do-while, 2D view of g_415be1, permuter |
-| 1032 | 0x14b010 | FUN_0014b010 | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
+| 1032 | 0x14b010 | snd_resetSideCharaBanks | 32 | scene-d3 | - |  | matched | src/fun_0014b010.c |
 | 1033 | 0x134960 | scene_LeaderSelectExit | 16 | rest | calls1 | scene_change | matched | done before the queue existed |
 | 1034 | 0x140740 | FUN_00140740 | 16 | rest | calls1 | 00140750 | matched | src/fun_00140740.c |
 | 1035 | 0x14ac70 | snd_installVsyncCallback | 16 | rest | calls1 | 00102000 | matched | src/fun_0014ac70.c |
 | 1036 | 0x14e340 | snd_startFade0 | 16 | rest | calls1 | 0014e250 | matched | src/fun_0014e340.c |
 | 1037 | 0x15c5b0 | FUN_0015c5b0 | 16 | rest | calls1 | 0015c5c0 | matched | src/fun_0015c5b0.c |
 | 1038 | 0x160fd0 | FUN_00160fd0 | 16 | rest | calls1 | 0019f590 | matched | src/fun_00160fd0.c |
-| 1039 | 0x164b80 | FUN_00164b80 | 16 | rest | calls1 | 00155ca0 | matched | src/fun_00164b80.c |
+| 1039 | 0x164b80 | fx_deleteTask | 16 | rest | calls1 | 00155ca0 | matched | src/fun_00164b80.c |
 | 1040 | 0x1662c0 | FUN_001662c0 | 16 | rest | calls1 | 001681a0 | matched | src/fun_001662c0.c |
 | 1041 | 0x16abe0 | FUN_0016abe0 | 16 | rest | calls1 | 00186e10 | matched | src/fun_0016abe0.c |
 | 1042 | 0x173890 | FUN_00173890 | 16 | rest | calls1 | 0019f300 | matched | src/fun_00173890.c |
 | 1043 | 0x176da0 | FUN_00176da0 | 16 | rest | calls1 | 00176a80 | matched | src/fun_00176da0.c |
 | 1044 | 0x17e800 | actor_queueDraw | 16 | rest | calls1 | 00173920 | matched | src/fun_0017e800.c |
 | 1045 | 0x1859e0 | FUN_001859e0 | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
-| 1046 | 0x185fb0 | FUN_00185fb0 | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
+| 1046 | 0x185fb0 | actor_updateFlagHandlers | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
 | 1047 | 0x189e50 | actor_getSide | 16 | rest | calls1 | 00189e10 | matched | src/fun_00189e50.c |
 | 1048 | 0x191ca0 | FUN_00191ca0 | 16 | rest | calls1 | 00323890 | matched | src/fun_00191ca0.c |
 | 1049 | 0x196680 | FUN_00196680 | 16 | rest | calls1 | 00196750 | matched | src/fun_00196680.c |
@@ -1255,9 +1255,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1243 | 0x17e810 | FUN_0017e810 | 64 | rest | calls4 | 00184840 00186e10 001897f0 00193de0 | matched | src/fun_0017e810.c |
 | 1244 | 0x17e940 | file_freeGamePlayBuffers | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
 | 1245 | 0x17ec50 | FUN_0017ec50 | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
-| 1246 | 0x18d850 | FUN_0018d850 | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
-| 1247 | 0x18dc80 | FUN_0018dc80 | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
-| 1248 | 0x18dd20 | FUN_0018dd20 | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018dd20.c |
+| 1246 | 0x18d850 | actor_getCharHitValue | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
+| 1247 | 0x18dc80 | com_getCharRangeList | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
+| 1248 | 0x18dd20 | com_getCommonParamTable | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018dd20.c |
 | 1249 | 0x18f420 | FUN_0018f420 | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
 | 1250 | 0x191c00 | FUN_00191c00 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191c00.c |
 | 1251 | 0x191cb0 | FUN_00191cb0 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191cb0.c |
@@ -1472,7 +1472,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1460 | 0x34f620 | FUN_0034f620 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034f620.c |
 | 1461 | 0x350dc0 | net_tickTimeout | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
 | 1462 | 0x351970 | net_sendWinStreakLoop | 80 | rest | calls3 | 002099d0 002ed460 00350dc0 | matched | src/fun_00351970.c |
-| 1463 | 0x12eef0 | FUN_0012eef0 | 96 | rest | calls2 | 0012e920 0012ef50 | matched | src/fun_0012eef0.c |
+| 1463 | 0x12eef0 | actor_selectColorEffect | 96 | rest | calls2 | 0012e920 0012ef50 | matched | src/fun_0012eef0.c |
 | 1464 | 0x131c70 | scene_CharaSelectRelease | 96 | rest | calls3 | 0018f5a0 0019f300 0032c8e0 | matched | src/fun_00131c70.c |
 | 1465 | 0x13c470 | com_rollProjectileReaction | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c470.c |
 | 1466 | 0x13c4d0 | com_rollProjectileRetry | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c4d0.c |
@@ -1518,7 +1518,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1506 | 0x1893a0 | FUN_001893a0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001893a0.c |
 | 1507 | 0x1894f0 | FUN_001894f0 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001894f0.c |
 | 1508 | 0x18a160 | FUN_0018a160 | 96 | rest | calls1 | sides_getB06Mask | matched | src/fun_0018a160.c |
-| 1509 | 0x18dcc0 | FUN_0018dcc0 | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
+| 1509 | 0x18dcc0 | com_getDecisionTable | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
 | 1510 | 0x19be10 | file_createMesDataLoadTask | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
 | 1511 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
 | 1512 | 0x19c9e0 | FUN_0019c9e0 | 96 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
@@ -2038,7 +2038,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2026 | 0x1486d0 | bullet_cmdSetVarRandom | 192 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_001486d0.c |
 | 2027 | 0x153000 | FUN_00153000 | 192 | rest | calls1 | 00152ae0 | matched | src/fun_00153000.c |
 | 2028 | 0x153870 | FUN_00153870 | 192 | rest | calls5 | 0018f2b0 0019f300 pool_freeBlockCoalesce 00309730 0032c8e0 | matched | src/fun_00153870.c |
-| 2029 | 0x156280 | FUN_00156280 | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | matched | src/fun_00156280.c |
+| 2029 | 0x156280 | scene_setInitial | 192 | rest | calls3 | 0019f580 001a4da0 pool_freeBlockCoalesce | matched | src/fun_00156280.c |
 | 2030 | 0x15e9e0 | FUN_0015e9e0 | 192 | rest | calls1 | 0015e5d0 | matched | src/fun_0015e9e0.c |
 | 2031 | 0x166d60 | FUN_00166d60 | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | matched | src/fun_00166d60.c |
 | 2032 | 0x1672c0 | FUN_001672c0 | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | matched | src/fun_001672c0.c |
@@ -2108,7 +2108,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2096 | 0x1419a0 | bullet_commandControlTask | 208 | rest | calls5 | 00149df0 00163e80 001649d0 0016b220 0018b4f0 | matched | src/fun_001419a0.c |
 | 2097 | 0x148990 | bullet_cmdSetParentVarRandom | 208 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148990.c |
 | 2098 | 0x14ad20 | FUN_0014ad20 | 208 | rest | calls5,rodata2 | 001284a8 0014acb0 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |
-| 2099 | 0x14ba80 | FUN_0014ba80 | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014ba80.c |
+| 2099 | 0x14ba80 | snd_pollStageBankLoad | 208 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014ba80.c |
 | 2100 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | parked | pass 4 (2026-11-08): retried with slot.h, slti fixed, register choice left / batch note: best 96.1%: pass-4 retry (95.9% in today's objdiff, which now counts D_00419F10 vs g_slots+0x4150 names as arg mismatches): 'v > 15' gives the target's slti at/bnezl; left: register choice only (target v0/fv1 and in-place andi a0 for idx, ours v1/fv0/a1). Tried f*-15.0f, (idx & 0xff)*0x4180, decl order, != 0 test / earlier: only register naming differs (ours v1/fv0/a1 vs target v0/fv1/in-place a0); tried u8 vs int param, offset var, int return, in-place cast |
 | 2101 | 0x14d830 | FUN_0014d830 | 208 | rest | calls1,fpu | 0019f230 | matched | src/fun_0014d830.c |
 | 2102 | 0x14dab0 | FUN_0014dab0 | 208 | rest | calls1 | 0014d580 | matched | src/fun_0014dab0.c |
@@ -2214,7 +2214,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2202 | 0x162940 | FUN_00162940 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162940.c |
 | 2203 | 0x162b30 | FUN_00162b30 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162b30.c |
 | 2204 | 0x1631a0 | FUN_001631a0 | 240 | rest | calls2 | 0012f9c0 00163290 | matched | src/fun_001631a0.c |
-| 2205 | 0x163500 | FUN_00163500 | 240 | rest | calls4,fpu | 00173b90 00189cd0 charRes_get 003036f0 | matched | src/fun_00163500.c |
+| 2205 | 0x163500 | actor_partnerInitWork | 240 | rest | calls4,fpu | 00173b90 00189cd0 charRes_get 003036f0 | matched | src/fun_00163500.c |
 | 2206 | 0x16a220 | FUN_0016a220 | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | matched | src/fun_0016a220.c |
 | 2207 | 0x16f230 | FUN_0016f230 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016f230.c |
 | 2208 | 0x176cb0 | FUN_00176cb0 | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | matched | src/fun_00176cb0.c |
@@ -2259,7 +2259,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2247 | 0x148a60 | bullet_cmdAddParentVarRandom | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148a60.c |
 | 2248 | 0x148b60 | bullet_cmdSubParentVarRandom | 256 | rest | calls2,fpu | 001559f0 rand_unitFloat | matched | src/fun_00148b60.c |
 | 2249 | 0x14b090 | snd_loadSideCharaBank | 256 | rest | calls2,rodata3 | 001284a8 0014adf0 | matched | src/fun_0014b090.c |
-| 2250 | 0x14bd50 | FUN_0014bd50 | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bd50.c |
+| 2250 | 0x14bd50 | snd_pollCommonBankLoad | 256 | rest | calls3,rodata2 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bd50.c |
 | 2251 | 0x1502a0 | FUN_001502a0 | 256 | rest | calls2 | 001507a0 0019f720 | matched | src/fun_001502a0.c |
 | 2252 | 0x154700 | FUN_00154700 | 256 | rest | calls3 | 001307e0 0019fdd0 001a0430 | parked | parked tier 20261127-222810: 86% -> 86.1% (gain) / batch note: best 86.1%: d9d0 before dad0/d9d8 (86.0->86.1); ours still pairs the last two stores (lui v1/lui v0) before li v1,255, target hoists li v1,255 + move a0/a1 so the last 3 stores are single lui v0/sb. Tried: 0xFF loop before the last stores (69.8%, every pair shifts), #pragma opt_propagation off (48.5%, loop not unrolled). Next: no_branch_likely/opt_common_subs pragmas, 0xFF in a local, call args in locals before the stores |
 | 2253 | 0x1549b0 | FUN_001549b0 | 256 | rest | calls1 | 00336d50 | deferred | deferred: parked tier 20261126-193149: no gain (70.5% -> 70.5%) on a second opus attempt / was failed: best 70.5%: plain (no volatile) /= chain gives the same 70.5% as all-volatile (CW reloads flags after each store anyway); a static inline setFlag(m) helper for the six ORs: same 70.5%; reading flags into a temp before the b0d store lets CW fold the OR chain (62.4%, 216 bytes). Target still holds 1 in t5 early and stores b0d after the SETF_1 lbu; ours stores b0d before it. Next: the permuter (register/schedule only) |
@@ -2269,7 +2269,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2257 | 0x167ab0 | FUN_00167ab0 | 256 | rest | calls2 | 0018a010 0018bc20 | matched | src/fun_00167ab0.c |
 | 2258 | 0x16a950 | gfx_createSlideBoxTask | 256 | rest | calls1,rodata1 | task_create | matched | src/fun_0016a950.c |
 | 2259 | 0x16eea0 | FUN_0016eea0 | 256 | rest | calls5 | array_setS16 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016eea0.c |
-| 2260 | 0x1739c0 | FUN_001739c0 | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | matched | src/fun_001739c0.c |
+| 2260 | 0x1739c0 | actor_flushDrawQueue | 256 | rest | calls7 | fptodp 0012fff0 00173c20 0019f4e0 0019f4f0 0019f500 001a0560 | matched | src/fun_001739c0.c |
 | 2261 | 0x1754e0 | hud_stepEntryCountdown | 256 | rest | calls2,fpu | 001788c0 001a0b80 | matched | src/fun_001754e0.c |
 | 2262 | 0x1917c0 | FUN_001917c0 | 256 | rest | calls6 | 00155ca0 00193970 003054d0 00311090 00323890 00323b40 | matched | src/fun_001917c0.c |
 | 2263 | 0x19acb0 | file_releaseMesData | 256 | rest | calls4 | slots32_release 0019f300 0019f540 pool_freeBlockCoalesce | matched | src/fun_0019acb0.c |
@@ -2554,8 +2554,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2542 | 0x1482e0 | bullet_cmdJumpIfActorSideMemberValue | 400 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_001482e0.c |
 | 2543 | 0x148e90 | bullet_cmdAddActorValue | 400 | rest | calls2,rodata1 | 00189fe0 0018a010 | matched | src/fun_00148e90.c |
 | 2544 | 0x153640 | FUN_00153640 | 400 | rest | calls6 | 001297c8 001a40d0 heap_allocFirstFit64 003225e0 0032c890 003 | parked | parked tier 20261127-082030: 99.8% (register 2/100) -> permuter / batch note: best 99.8%: manual guard if (n != 0) { i = 0; do {...; e++; i++;} while (i < n); } with e = base set before n = *base puts i=0 in the beqz delay slot (98->99.8%); left: move s1,s2 (e=base) is scheduled before move s3,zero; target has i=0 first. Tried: e = base inside the if after i=0 (98%, extra nop), i=0 before the if (98%), e[i+1] indexing (worse), e declared before n/i (regs shift, worse). Next: permuter, or e = base after the if condition via a different temp. a4 vs t0 is objdiff naming only |
-| 2545 | 0x157660 | FUN_00157660 | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_00157660.c |
-| 2546 | 0x1577f0 | FUN_001577f0 | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_001577f0.c |
+| 2545 | 0x157660 | fx_opRespawnPastTop | 400 | rest | calls5 | 0012f9c0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_00157660.c |
+| 2546 | 0x1577f0 | fx_opRespawnPastBottom | 400 | rest | calls6 | 0012f9c0 001527b0 0015ef60 00164aa0 charRes_get 00305010 | matched | src/fun_001577f0.c |
 | 2547 | 0x15cde0 | FUN_0015cde0 | 400 | rest | calls1,fpu | 0015ca80 | parked | parked tier 20261125-195908: 93.5% -> 97.9% (gain) / batch note: best 97.9%: optsweep hint no_branch_likely on is WORSE here (89.2%, kills the needed beqzl/beql of the 1st switch); kept #pragma no_branch_likely off. n=0 moved BEFORE clr_bytes (fills beqz a0 delay, fixes prologue move/sq order: 93.5->97.6%); explicit pf=flags pointer with pf++ before src/dst += 4 fixes 2nd-loop increment order (97.9%). Left: only an alignment nop placement: ours pads after the clr loop (beqz a0 target 8-aligned, extra nop before andi), target instead pads after case-1 'b; addiu a1,a1,4' (15ce7c) so the case-1 loop head sits at 15ce60; objdiff still shows t0 vs a4 names for case-1 counter/pf but untagged. Try: case-1 loop as pointer/while form, if/else order in case-1 loop, permuter |
 | 2548 | 0x16aa50 | FUN_0016aa50 | 400 | rest | calls3,fpu | 00155ca0 00178990 00312b40 | matched | src/fun_0016aa50.c |
 | 2549 | 0x16e1c0 | FUN_0016e1c0 | 400 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e1c0.c |
@@ -2800,7 +2800,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2788 | 0x301600 | FUN_00301600 | 656 | rest | calls3 | 001014c8 00301ac0 00302020 | parked | parked tier 20261127-032500: 99% (register 18/162) -> permuter / batch note: best 99.0%: base still s4 (target s0, shares n's reg), induction temps s3..s0 (target s4..s1). Parked-tier retry 2026-11-27 tried, all 99.0 unless noted: static inline loop-body helper setup_one(i, base); i=1 assigned before base; register int base; g_1cb0cb0[i] = g_1cb0ce0[i] + 0x400 (forwarded, same code); base + (i-1)*0x20400 with base local (85.8, extra reg). Pragma sweep: no gain. Earlier: i/base decl order, char* base, int param as base (85.8), base in inner block, signed i. Untried: explicit store-pointer locals, do-while with if (n >= 2) guard. |
 | 2789 | 0x30ff20 | scene_GamePlayFightLoop | 656 | rest | calls11,rodata2 | 0012f960 0014b8a0 0014e3f0 task_create scene_change 0017db00 | matched | src/fun_0030ff20.c |
 | 2790 | 0x352b30 | FUN_00352b30 | 656 | rest | calls6,rodata9 | 00155ca0 00302ae0 00302b40 00302cb0 00302ea0 00330220 | parked | parked tier 20261127-032500: 99.7% (register 9/163) -> permuter / batch note: best 99.7%: case4 fixed by writing x position as x + i*64 in both loops (no x+=64 / x+=128): strength reduction gives the separate s3 induction var in the else loop (99.2->99.7). Left: case0-3 only, ym (y-16) gets s4 and k (q[0]*10+i) s3; target ym s3, k s4. Tried: x + i*48 in case0-3 (no change), k at function scope, decl orders (y,x,i,ym,k)/(y,x,i,k,ym) same 99.7%, (k,ym,y,x,i) 99.5% (moves i too). Register-only: permuter candidate |
-| 2791 | 0x12fb50 | FUN_0012fb50 | 672 | rest | calls1,fpu | 001a0560 | matched | src/fun_0012fb50.c |
+| 2791 | 0x12fb50 | gfx_nextLayerDepth | 672 | rest | calls1,fpu | 001a0560 | matched | src/fun_0012fb50.c |
 | 2792 | 0x15f0a0 | FUN_0015f0a0 | 672 | rest | calls2 | 0018a010 0018ade0 | matched | src/fun_0015f0a0.c |
 | 2793 | 0x170ec0 | scene_ContinueCountdownLoop | 672 | rest | calls9 | 0014e340 00171b30 001a0c70 side_setReady gfx_setFadeColors 0 | matched | src/fun_00170cb0.c |
 | 2794 | 0x173330 | FUN_00173330 | 672 | rest | calls1 | 001717c0 | parked | parked tier 20261125-232259: 91.1% -> 92.3% (gain) / batch note: best 92.3%: separate extern symbol g_9b48a2 (0x9B48A2, [][2]) gives the target's second base (t0/a2), and volatile on both g_9b48a0/g_9b48a2 gives the serial load A/load B/or/store order (91.1 -> 91.8 -> 92.3). Loop: acc=0; j<2 {acc /= A[i][j]; A[i][j] = B[i][j];} B[i][0] = a. Remaining: andi a1,s1 for r=a (zero case) still hoisted above the loop (target does it in the else arm after b), acc zero init scheduled before the loads, clamp n>64 bnezl vs target beqzl (j=0 dup in delay slot), addu a0,v1,a0 operand order in e[head] address. Pragma opt_propagation off made it worse (89.7%). |
@@ -3009,7 +3009,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2997 | 0x183c40 | FUN_00183c40 | 2208 | rest | calls9 | 001601a0 0016abf0 00171ab0 00171b30 0017f860 00183740 001837 | matched | src/fun_00183c40.c |
 | 2998 | 0x162070 | FUN_00162070 | 2256 | rest | calls11,rodata5 | array_setS16 0012f9c0 task_create 0015ed70 001601c0 00173b90 | parked | parked tier 20261126-222028: 99.6% (structural 2 non-register, 0 register of 561 words) -> permuter / batch note: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before FUN_00305090 ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. |
 | 2999 | 0x13a500 | FUN_0013a500 | 2288 | rest | calls5,fpu | 0014e3f0 00171be0 rand_unitFloat 00351390 00351420 | parked | parked tier 20261125-232259: 90.3% -> 90.7% (gain) / batch note: best 90.7%: (90.3->90.7) random-pick block written if (b05 != 1) r = rand...; else r = 0; (target beql b05==1 -> r=0 likely-branch), length now equal. Tried: optsweep #pragma opt_propagation off = 88.3% (6.0f kept in fs0, frame 0x80; worse, not kept); dropping the 'c' local in the 3 pick blocks (col[last][N] used twice) = no change. Remaining: prologue btn[] init order (target: col src/dst addr setup, lh btn0->t1, lh btn1->t0 via own lui a1, then sh; ours interleaves sh after each lh) and pick-block scheduling (target loads col[last][N] before lui g_sides+0x28, a1=0 early) |
-| 3000 | 0x149df0 | FUN_00149df0 | 2288 | rest | calls8 | 00142270 00143280 001432f0 001433c0 00143490 00143500 001437 | matched | src/fun_00149df0.c |
+| 3000 | 0x149df0 | actor_checkFlagBranches | 2288 | rest | calls8 | 00142270 00143280 001432f0 001433c0 00143490 00143500 001437 | matched | src/fun_00149df0.c |
 | 3001 | 0x136040 | scene_LeaderSelectDirectorLoop | 2400 | rest | calls8,rodata11 | task_create side_resetByMode gfx_setFadeColors 00322b60 0032 | matched | src/fun_00136040.c |
 | 3002 | 0x19adf0 | FUN_0019adf0 | 2416 | rest | calls3,fpu | 00155ca0 scene_change 0031c880 | parked | parked tier 20261126-193149: 89.5% -> 89.9% (gain) / batch note: best 89.9%: row is two functions (0x19adf0 init now 96.4%, 0x19aed0 script interpreter 89.2%, reached only as scene_change(FUN_0019aed0) pointer; split the row). Init: g_9bae00 = ((unsigned long long)(g_9bae00 & 0xffff7fff) << 33) >> 33; gives the target and-then-dsll32/dsrl32 1 order, only an extra dsll32/dsra32 0 sign-extend before the and remains (try a signed/int cast inside, or a long long typed global view); g = ((struct{unsigned a:31;}*)&g)->a & 0xffff7fff gives the dsll32/dsrl32 pair but before the and (88.7%). #pragma peephole off (optsweep hint) is much worse when built through check: init 63.2%, interpreter 68.7% (sign-extends everywhere), do not use. Interpreter untouched: CW folds (x>>1)<<1 on the script offset into and -2 (target keeps srl/sll); o->flags/ctrl compare-chain scheduling; x/y store order in cases 8/c; final bound-check operand order (slt a0,a3 vs a2,a0) |
 | 3003 | 0x173c20 | FUN_00173c20 | 2512 | rest | calls10,fpu,rodata1 | 0012eef0 0012efd0 0012fb50 00160790 00189f20 0018d780 charRe | parked | parked tier 20261127-222810: 88.7% -> 91.4% (gain) / batch note: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the FUN_00189f20 index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. |

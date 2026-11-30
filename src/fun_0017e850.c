@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017e850 0x17E850, 240 bytes */
-void FUN_0017e850(void)
+/* actor_clearLinkedPairs 0x17E850, 240 bytes */
+/* desc: Zeroes the 32-entry table of linked actor pairs and its count. */
+void actor_clearLinkedPairs(void)
 {
     int i;
     Ent9bb860 *p;

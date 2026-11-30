@@ -35,14 +35,15 @@ typedef struct S1577F0 {
 typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
 
 extern R1577F0 *fx_createEffectTask(void *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
+extern void actor_requestSpriteAnim(int, void *);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);
 extern char s_3636e8[];
 extern char D_35EBC0[];
 
-/* FUN_001577f0 0x1577F0, 400 bytes */
-int FUN_001577f0(int a0, S1577F0 *self)
+/* fx_opRespawnPastBottom 0x1577F0, 400 bytes */
+/* desc: Effect script op that, once the effect is below the screen, spawns a successor 0x400 higher and ends the current one. */
+int fx_opRespawnPastBottom(int a0, S1577F0 *self)
 {
     R1577F0 *c = self->o->c;
     S1577F0 *s = c->p;
@@ -50,7 +51,7 @@ int FUN_001577f0(int a0, S1577F0 *self)
     S1577F0 *t;
     self->flags &= ~0x400;
     if (!(s->f490 & 0x2000) || self->cnt-- == 0) {
-        FUN_001527b0(1);
+        stage_setEnabled(1);
         return 1;
     }
     if ((*(short *)&g_cam.scrollY) + 0x2e0 < self->y) {
@@ -59,7 +60,7 @@ int FUN_001577f0(int a0, S1577F0 *self)
             t = r->p;
             t->ea = 0x31;
             FUN_00305010(t->name, s_3636e8, charRes_get(0x31));
-            FUN_0015ef60(self->w274, (char *)t + 0x268);
+            actor_requestSpriteAnim(self->w274, (char *)t + 0x268);
             t->dc = s->dc & 0x3f;
             t->dc = t->dc | 0x10000;
             t->p5e8 = D_35EBC0;

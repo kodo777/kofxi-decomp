@@ -5,10 +5,10 @@ typedef struct O159930 { char pad[0x10]; S159930 *p; } O159930;
 typedef struct A159930 { short a; char pad[6]; short b; } A159930;
 
 extern char D_35E998[];
-extern int FUN_001563d0(S159930 *, short *, short *);
+extern int fx_applyFacingOffset(S159930 *, short *, short *);
 extern O159930 *fx_createEffectTask(O159930 *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
-extern void FUN_0015c820(O159930 *, short, short);
+extern void actor_requestSpriteAnim(int, void *);
+extern void fx_addFollowObject(O159930 *, short, short);
 
 /* FUN_00159930 0x159930, 320 bytes */
 O159930 *FUN_00159930(int a0, O159930 *o, A159930 *a)
@@ -20,13 +20,13 @@ O159930 *FUN_00159930(int a0, O159930 *o, A159930 *a)
     sy = a->b;
     y = sy;
     x = sx;
-    if (!FUN_001563d0(s, &sx, &sy)) return 0;
+    if (!fx_applyFacingOffset(s, &sx, &sy)) return 0;
     r = fx_createEffectTask(o,0, FUN_0015c600, 0, 0, 0);
     if (r) {
         unsigned d;
         o = (O159930 *)r->p;
 #define t ((S159930 *)o)
-        FUN_0015ef60((unsigned char)(((unsigned char)a0) - 7), (char *)t + 0x268);
+        actor_requestSpriteAnim((unsigned char)(((unsigned char)a0) - 7), (char *)t + 0x268);
         d = s->dc & 0x3f;
         t->dc = d;
         t->dc = d | 0x10000;
@@ -39,6 +39,6 @@ O159930 *FUN_00159930(int a0, O159930 *o, A159930 *a)
         t->f5e0 = 0;
 #undef t
     }
-    FUN_0015c820(r, x, y);
+    fx_addFollowObject(r, x, y);
     return r;
 }

@@ -15,7 +15,8 @@ typedef struct S1681e0 {
     char pad6[0x1c - 0x19];
 } S1681e0;
 
-void FUN_001681e0(S1681e0 *p) {
+/* desc: Resets both records of the actor's array at +0x3B0 and the two bytes at +0x3E8. */
+void actor_resetSlots3B0(S1681e0 *p) {
     int i;
     *(char *)((char *)p + 0x3e8) = 0;
     *(char *)((char *)p + 0x3e9) = 0;

@@ -22,9 +22,9 @@ int scene_GamePlayLoadAll(void)
 
     FUN_00322030();
     director_resetSlots();
-    FUN_0017e850();
+    actor_clearLinkedPairs();
     FUN_0017dba0();
-    FUN_0015c2f0();
+    fx_resetScreenDimState_2();
     file_resetLoadStatus();
     charRes_resetAll();
     stage_selectForFight();

@@ -5,7 +5,7 @@
 /* desc: pause page that restarts the current challenge's fight */
 void pause_challengeRestartPage(void)
 {
-    FUN_0015c2f0();
+    fx_resetScreenDimState_2();
     scene_setCurrent((int)FUN_0030da70);
     FUN_0014b030();
     FUN_0033ba10();

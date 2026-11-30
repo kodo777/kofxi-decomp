@@ -6,8 +6,9 @@ extern int fptodp(float f);                /* 0x1224C0 */
 extern void FUN_0019f4e0(int a);            /* 0x19F500 */
 extern void FUN_001a0560(void);            /* 0x12FFF0 */
 
-/* FUN_001739c0 0x1739C0, 256 bytes */
-void FUN_001739c0(void)
+/* actor_flushDrawQueue 0x1739C0, 256 bytes */
+/* desc: Draws every queued actor, then empties the queue and resets the depth counters. */
+void actor_flushDrawQueue(void)
 {
     unsigned int i = 0;
     int *obj;

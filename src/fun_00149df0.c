@@ -22,7 +22,8 @@ extern char *side_getPointActor(int);
     else H(o, 0x46c) = H(o, 0x46c) & (0xffff ^ (bit));   \
     return (short)(n);
 
-short FUN_00149df0(char *o)
+/* desc: Tests the branch-request flags against the actor's current conditions and returns the first matching branch id, or -1. */
+short actor_checkFlagBranches(char *o)
 {
     char *p;
     unsigned short n;

@@ -20,7 +20,7 @@ void bullet_commandControlTask(char *arg0)
         bullet_deleteControlTask(arg0);
         return;
     }
-    r = FUN_00149df0(p);
+    r = actor_checkFlagBranches(p);
     if (r != -1) {
         *(unsigned short *)(p + 0xF0) = r;
         FUN_0016b220(p);

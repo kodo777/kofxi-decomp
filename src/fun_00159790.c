@@ -22,10 +22,10 @@ typedef struct Par {
     Obj *obj;
 } Par;
 
-extern int FUN_001563d0(Obj *, short *, short *);
+extern int fx_applyFacingOffset(Obj *, short *, short *);
 extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, int *);
-extern void FUN_0015c820(Par *, int, int);
+extern void actor_requestSpriteAnim(int, int *);
+extern void fx_addFollowObject(Par *, int, int);
 
 /* FUN_00159790 0x159790, 416 bytes */
 Par *FUN_00159790(int k, Par *par, short *p)
@@ -43,7 +43,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
     x = s4;
     s3 = p[4];
     y = s3;
-    if (!FUN_001563d0(s2, &x, &y)) return 0;
+    if (!fx_applyFacingOffset(s2, &x, &y)) return 0;
     par = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
     if (par) {
         Obj *q = par->obj;
@@ -59,7 +59,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
             t = kind + 4;
             break;
         }
-        FUN_0015ef60(t, &q->sub);
+        actor_requestSpriteAnim(t, &q->sub);
         q->st = s2->st & 0x3f;
         q->st = q->st | 0x10000;
         q->w5e8 = (int)g_35e990;
@@ -70,7 +70,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
         q->f2 = 0xffff;
         q->s5e0 = 0;
     }
-    FUN_0015c820(par, s4, s3);
+    fx_addFollowObject(par, s4, s3);
     return par;
     }
     return 0;

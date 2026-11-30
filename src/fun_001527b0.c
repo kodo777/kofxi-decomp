@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001527b0 0x1527B0, 96 bytes */
-void FUN_001527b0(int a)
+/* stage_setEnabled 0x1527B0, 96 bytes */
+/* desc: Clears (argument 1) or sets (argument 0) the stage-suppressed flag used during screen dim and marks the stage state dirty. */
+void stage_setEnabled(int a)
 {
     switch (a) {
     case 1:

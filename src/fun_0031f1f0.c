@@ -29,7 +29,7 @@ void sys_initGame(void)
     }
     task_initPool();
     FUN_00193d60();
-    FUN_001738a0();
+    actor_resetDrawQueue();
     fx_initAll8();
     FUN_00163c50();
 }

@@ -2,7 +2,7 @@
 extern short FUN_001601a0(char *p);
 extern short FUN_00181ac0(char *p);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_00185fb0(char *p);
+extern void actor_updateFlagHandlers(char *p);
 
 /* FUN_00186450 0x186450, 288 bytes */
 void FUN_00186450(char *obj)
@@ -27,7 +27,7 @@ void FUN_00186450(char *obj)
         }
     }
     if (notDone) {
-        r = FUN_00149df0(p);
+        r = actor_checkFlagBranches(p);
         if (r != -1) {
             *(short *)(p + 240) = r;
             actor_startPartnerAnim(p);
@@ -41,5 +41,5 @@ void FUN_00186450(char *obj)
             actor_startPartnerAnim(p);
         }
     }
-    FUN_00185fb0(p);
+    actor_updateFlagHandlers(p);
 }

@@ -11,7 +11,7 @@ void sys_releaseSceneSystems(void)
     charRes_resetAll();
     task_initPool();
     FUN_00193d60();
-    FUN_001738a0();
+    actor_resetDrawQueue();
     fx_initAll8();
     FUN_00163c50();
     slots32_release();

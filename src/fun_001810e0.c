@@ -159,7 +159,7 @@ short actor_checkContactType1(O1810 *o)
             if (o->f35c == 1 && o->f360 == o->f370) {
                 o->f36d = 0x30;
                 FUN_0019f580(o->f520, &o->f36c, 16);
-                FUN_0017e850();
+                actor_clearLinkedPairs();
             }
         }
         if (o->f36d >= 0x70) {

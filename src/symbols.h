@@ -694,7 +694,7 @@ void FUN_00341720(int);  /* 0x341720 */
 void FUN_003410b0(void);  /* 0x3410B0 */
 extern char g_1dedda0[];   /* 0x1DEDDA0 */
 void FUN_0034aa00(void);  /* 0x34AA00 */
-void FUN_0015c2f0(void);  /* 0x15C2F0 */
+void fx_resetScreenDimState_2(void);  /* 0x15C2F0 */
 void FUN_0014b030(void);  /* 0x14B030 */
 void challenge_resetForRestart(void);  /* 0x353500 */
 void FUN_0013b720(void);  /* 0x13B720 */

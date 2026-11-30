@@ -55,7 +55,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         s0[217] = s2[217];
         FUN_0012e8f0(s0 + 652, FUN_0012e8c0(*(int *)(s2 + 220)));
         for (i = 0, s3 = s2, s1 = s0; i < 3; i++) {
-            FUN_00173b90(s1 + 668, s3 + 668);
+            actor_copySpriteLayer(s1 + 668, s3 + 668);
             FUN_001601c0(1, 0, 0, 0, s1 + 692);
             s3 += 40;
             s1 += 40;

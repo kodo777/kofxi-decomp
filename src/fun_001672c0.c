@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_00167380(int a, void *b, int c, int d);
 
-extern unsigned short *FUN_0018d700(void);
+extern unsigned short *file_getGamePlayPack5Entry5(void);
 
 /* FUN_001672c0 0x1672C0, 192 bytes */
 int FUN_001672c0(int arg0, int arg1)
@@ -10,7 +10,7 @@ int FUN_001672c0(int arg0, int arg1)
     int f;
     int r;
 
-    p = FUN_0018d700();
+    p = file_getGamePlayPack5Entry5();
     if (p == 0) {
         r = 0;
     } else if (*p <= arg1) {

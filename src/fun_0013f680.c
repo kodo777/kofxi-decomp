@@ -6,7 +6,7 @@ unsigned char com_getThinkDelay(void)
 {
     int a = com_getDifficulty();
     int b = com_getSkillStep();
-    int p = FUN_0018dd20(5);
+    int p = com_getCommonParamTable(5);
     if (p == 0) {
         return 0;
     } else {

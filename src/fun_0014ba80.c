@@ -10,8 +10,9 @@ extern void FUN_001284a8(char *, ...);
 extern void snd_startAfsRead(unsigned short, void *);
 extern int FUN_0014ad20(unsigned short, void *);
 
-/* FUN_0014ba80 0x14BA80, 208 bytes */
-int FUN_0014ba80(signed char a)
+/* snd_pollStageBankLoad 0x14BA80, 208 bytes */
+/* desc: Starts an async read of the stage's sound bank, then polls it and returns 1 when finished. */
+int snd_pollStageBankLoad(signed char a)
 {
     if (g_415d08 == 0) {
         int i = a;

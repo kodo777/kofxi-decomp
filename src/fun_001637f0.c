@@ -33,7 +33,7 @@ void actor_partnerTask(int *a)
         }
     }
     actor_partnerHandleContact(s0);
-    r = FUN_00149df0(s0);
+    r = actor_checkFlagBranches(s0);
     if (r != -1) {
         *(unsigned short *)(s0 + 240) = r;
         actor_startExtraAnim((Actor *)(s0));

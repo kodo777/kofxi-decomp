@@ -7,7 +7,7 @@
 #define com_getSkillStep FUN_0013e1a0_shared_h
 #define com_getLostMemberCount FUN_0013e6c0_shared_h
 #define com_getMatchupLevelBonus FUN_0013e6f0_shared_h
-#define FUN_0018dd20 FUN_0018dd20_shared_h
+#define com_getCommonParamTable FUN_0018dd20_shared_h
 #include "symbols.h"
 #undef com_getHealthRank
 #undef com_getHealthCompareRank
@@ -16,7 +16,7 @@
 #undef com_getSkillStep
 #undef com_getLostMemberCount
 #undef com_getMatchupLevelBonus
-#undef FUN_0018dd20
+#undef com_getCommonParamTable
 
 extern int side_getPointActor(int);
 extern int com_getDifficulty(void);
@@ -26,7 +26,7 @@ extern int com_getHealthCompareRank(char *);
 extern int com_getTimeRank(void);
 extern unsigned char com_getLostMemberCount(int);
 extern unsigned char com_getMatchupLevelBonus(char *, int);
-extern int FUN_0018dd20(int idx);
+extern int com_getCommonParamTable(int idx);
 extern unsigned char g_415c78;
 extern unsigned char g_415c80;
 extern unsigned char g_415c88;
@@ -54,17 +54,17 @@ int FUN_0013d540(char *obj)
     hu = com_getLostMemberCount(h);
     f = com_getMatchupLevelBonus(obj, o);
     sum = 0;
-    r = FUN_0018dd20(0);
+    r = com_getCommonParamTable(0);
     if (r == 0) return 0;
     p = (unsigned char *)(r + (a + b * 8));
     g_415c78 = *p;
     sum += *p;
-    r = FUN_0018dd20(1);
+    r = com_getCommonParamTable(1);
     if (r == 0) return 0;
     p = (unsigned char *)(r + a);
     g_415c80 = *p;
     sum += *p;
-    r = FUN_0018dd20(2);
+    r = com_getCommonParamTable(2);
     if (r == 0) return 0;
     p = (unsigned char *)(r + e);
     q = (signed char *)p + d * 5;
@@ -73,7 +73,7 @@ int FUN_0013d540(char *obj)
     sum += *p;
     g_415c88 = t + *q;
     sum += (unsigned char)*q;
-    r = FUN_0018dd20(3);
+    r = com_getCommonParamTable(3);
     if (r == 0) return 0;
     p = (unsigned char *)(r + c);
     q = (signed char *)p + d * 4;
@@ -82,7 +82,7 @@ int FUN_0013d540(char *obj)
     sum += *p;
     g_415c90 = t + *q;
     sum += (unsigned char)*q;
-    r = FUN_0018dd20(4);
+    r = com_getCommonParamTable(4);
     if (r == 0) return 0;
     p = (unsigned char *)(r + (gu + (hu * 3)));
     g_415c98 = *p;

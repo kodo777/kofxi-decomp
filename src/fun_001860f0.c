@@ -2,8 +2,8 @@
 #include "scene.h"
 
 extern void actor_startPartnerAnim(void *p);
-extern void FUN_00185fb0(void *p);
-extern int FUN_0018afa0(void *p, int a);
+extern void actor_updateFlagHandlers(void *p);
+extern int actor_runPartnerStateChecks(void *p, int a);
 extern int side_getH12(int a);
 extern int charRes_get(int a);
 
@@ -35,7 +35,7 @@ void FUN_001860f0(void *arg0)
     FUN_00186e70(s1);
     a1 = *(short *)s1;
     *(short *)((char *)&g_sides[0].pad1d0[0x70] + idx * 0x248) = a1;
-    r = FUN_0018afa0(s1, a1);
+    r = actor_runPartnerStateChecks(s1, a1);
     if (r != -1) {
         m = side_getH12(*(int *)(s1 + 0xdc));
         if ((m & 0x2020) != 0) {
@@ -45,5 +45,5 @@ void FUN_001860f0(void *arg0)
             actor_startPartnerAnim(s1);
         }
     }
-    FUN_00185fb0(s1);
+    actor_updateFlagHandlers(s1);
 }

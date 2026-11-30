@@ -2,7 +2,7 @@
 #include "camera.h"
 
 extern char *side_getPointActor(int p);
-extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
+extern char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
 /* FUN_00141510 0x141510, 800 bytes */
 int FUN_00141510(int unused, int mode, char *a)
@@ -27,7 +27,7 @@ int FUN_00141510(int unused, int mode, char *a)
     k = com_getSituationIndex(a);
     s1 = *(unsigned short *)(a + 0xea);
     s0 = *(unsigned char *)(a + 0xf7);
-    tbl = FUN_0018dc80(*(int *)(a + 0xdc), s1, s0, 0);
+    tbl = com_getCharRangeList(*(int *)(a + 0xdc), s1, s0, 0);
     if (tbl == 0) {
         return 0;
     }

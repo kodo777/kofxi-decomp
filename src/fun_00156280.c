@@ -4,8 +4,9 @@ extern void pool_freeBlockCoalesce(int key);
 
 typedef struct { int p0, p4, p8, pC, p10, p14, p18, p1C; } G92;
 
-/* FUN_00156280 0x156280, 192 bytes */
-int FUN_00156280(int a, int b, int c, int d, int e)
+/* scene_setInitial 0x156280, 192 bytes */
+/* desc: Sets the scene context's current scene function and argument and allocates and fills its work buffer. */
+int scene_setInitial(int a, int b, int c, int d, int e)
 {
     G92 *g = (G92 *)g_92f780;
     int v;

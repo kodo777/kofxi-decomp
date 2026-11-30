@@ -35,14 +35,15 @@ typedef struct S157660 {
 typedef struct R157660 { char pad[0x10]; S157660 *p; } R157660;
 
 extern R157660 *fx_createEffectTask(void *, int, void *, int, int, int);
-extern void FUN_0015ef60(int, void *);
+extern void actor_requestSpriteAnim(int, void *);
 extern void FUN_00305010(void *, void *, void *);
 extern void *charRes_get(int);
 extern char s_3636e8[];
 extern char D_35EBB8[];
 
-/* FUN_00157660 0x157660, 400 bytes */
-int FUN_00157660(int a0, S157660 *self)
+/* fx_opRespawnPastTop 0x157660, 400 bytes */
+/* desc: Effect script op that, once the effect is above the screen, spawns a successor 0x400 lower and ends the current one. */
+int fx_opRespawnPastTop(int a0, S157660 *self)
 {
     R157660 *c = self->o->c;
     S157660 *s = c->p;
@@ -57,7 +58,7 @@ int FUN_00157660(int a0, S157660 *self)
         t = r->p;
         t->ea = 0x31;
         FUN_00305010(t->name, s_3636e8, charRes_get(0x31));
-        FUN_0015ef60(self->w274, (char *)t + 0x268);
+        actor_requestSpriteAnim(self->w274, (char *)t + 0x268);
         t->dc = s->dc & 0x3f;
         t->dc = t->dc | 0x10000;
         t->p5e8 = D_35EBB8;

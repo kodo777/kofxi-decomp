@@ -3,9 +3,9 @@ extern unsigned char FUN_0013d8c0(char *o, char *p);
 
 extern int side_getPointActor(int p);
 extern int com_updateRangeZone(char *o);
-extern char *FUN_0018dc80(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
+extern char *com_getCharRangeList(int a0, unsigned short a1, unsigned char a2, unsigned char a3);
 
-#define G(n) (a1 = *(unsigned short *)(o + 0xea), a2 = *(unsigned char *)(o + 0xf7), FUN_0018dc80(*(int *)(o + 0xdc), a1, a2, n))
+#define G(n) (a1 = *(unsigned short *)(o + 0xea), a2 = *(unsigned char *)(o + 0xf7), com_getCharRangeList(*(int *)(o + 0xdc), a1, a2, n))
 
 /* com_selectScript 0x13CB60, 304 bytes */
 /* desc: Chooses a new behaviour script through the data tables and stores its pointer, or null if none applies. */
