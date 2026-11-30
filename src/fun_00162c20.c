@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_001559f0();
+extern unsigned char *task_getParentWork();
 extern unsigned char *side_getMemberActor();
 extern void actor_addToDrawQueue();
 extern void actor_queueCollision();
@@ -9,7 +9,7 @@ extern void actor_queueCollision();
 /* desc: AFT ghost task that also lowers three byte values by 15 per frame */
 void aft_ghostFadeTask(unsigned char *a0)
 {
-    unsigned char *t = FUN_001559f0();
+    unsigned char *t = task_getParentWork();
     unsigned char *p;
     if (t[16] & 1) {
         task_destroy(a0);
@@ -28,7 +28,7 @@ void aft_ghostFadeTask(unsigned char *a0)
                 p[736] = p[736] - 15;
                 p[776] = p[776] - 15;
             }
-            FUN_00153520(p);
+            actor_applyCamOffsetX(p);
             actor_addToDrawQueue(p);
             if (t[16] & 2) {
                 actor_queueCollision(p);

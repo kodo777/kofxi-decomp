@@ -13,7 +13,8 @@ typedef struct {
 
 extern float rand_gameUnitFloat(void);
 
-void FUN_001541c0(Emitter *e)
+/* desc: Gives the 100 weather particles random positions, depths, fall speeds and kinds. */
+void stage_WeatherParticleInit(Emitter *e)
 {
     int i;
     Part *p = e->parts;

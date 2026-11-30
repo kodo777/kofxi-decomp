@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00152840 0x152840, 240 bytes */
-void FUN_00152840(int arg0)
+/* stage_startShake 0x152840, 240 bytes */
+/* desc: Starts a screen shake from one of three presets of rising vertical amplitude, lasting 20 frames. */
+void stage_startShake(int arg0)
 {
     g_92f348 |= 0x14;
     switch (arg0) {

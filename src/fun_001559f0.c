@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-extern int *FUN_001559e0(int *p);
+extern int *task_getParent(int *p);
 
-/* FUN_001559f0 0x1559F0, 32 bytes */
-int FUN_001559f0(int *p)
+/* task_getParentWork 0x1559F0, 32 bytes */
+/* desc: Returns the work area of the task's parent. */
+int task_getParentWork(int *p)
 {
-    return FUN_001559e0(p)[4];
+    return task_getParent(p)[4];
 }

@@ -38,21 +38,21 @@ extern char s_3dd0b0[];
 extern void FUN_00321c20(T151820 *);
 extern void obj_animInit(void *);
 extern void obj_clearPartState(void *);
-extern void FUN_00153000(Rec *, int);
+extern void stage_getObjectRecord(Rec *, int);
 extern void stage_calcParallaxPos(int, P78 *, P70 *, T151820 *);
 
 /* stage_createObjectTasks 0x151820, 592 bytes */
 /* desc: creates one stage object task per record in stage data chunk 11 */
 void stage_createObjectTasks(void *arg)
 {
-    int n = (unsigned char)FUN_00152ee0();
+    int n = (unsigned char)stage_getObjectCount();
     Rec r, q;
     P78 a;
     P70 b;
     T151820 *t;
     unsigned short i;
     for (i = 0; i < n; i++) {
-        FUN_00153000(&r, i);
+        stage_getObjectRecord(&r, i);
         if (!(r.flags & 2)) {
             t = task_create(obj_scriptTask, s_3dd0b0, 0x27, 0x2c8, (int)arg)->work;
             t->b79 = r.id;
@@ -60,7 +60,7 @@ void stage_createObjectTasks(void *arg)
             FUN_00321c20(t);
             t->b2c4 = r.be;
             if (r.flags & 1) {
-                FUN_00153000(&q, r.sa);
+                stage_getObjectRecord(&q, r.sa);
                 a.f = q.bd;
                 a.x = q.x;
                 a.y = q.y;

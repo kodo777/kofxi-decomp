@@ -16,7 +16,7 @@ typedef struct {
     } e[1];
 } Tbl;
 
-extern Tbl *FUN_001559f0(void *a);
+extern Tbl *task_getParentWork(void *a);
 extern char *side_getMemberActor(int a);
 extern int actor_requestSpriteAnim(unsigned short a, int *b);
 extern void FUN_0015ef80(char *p, void *a);
@@ -30,7 +30,7 @@ extern void task_destroy(void *a);
 /* desc: AFT ghost task that replays position and sprite from the 74-entry history ring */
 void aft_ghostTrailTask(char *a)
 {
-    Tbl *t = FUN_001559f0(a);
+    Tbl *t = task_getParentWork(a);
     char *p;
     char *o;
     short i;
@@ -61,7 +61,7 @@ void aft_ghostTrailTask(char *a)
     FUN_0015ef80(p, a);
     for (k = 0; k < 3; k++)
         FUN_001601c0(3, 0, 0, 0, p + k * 40 + 692);
-    FUN_00153520(p);
+    actor_applyCamOffsetX(p);
     actor_addToDrawQueue(p);
     actor_runBoxMaskHandlerBits67(p);
     if (t->flags & 2)

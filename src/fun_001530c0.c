@@ -2,8 +2,9 @@
 
 typedef struct E { unsigned short a, b; int c, d, e, f; } E;
 
-/* FUN_001530c0 0x1530C0, 144 bytes */
-int FUN_001530c0(E *dst, int idx)
+/* stage_getColorPanelRecord 0x1530C0, 144 bytes */
+/* desc: Copies the size and four corner colours of a colour panel from stage parameter section 9. */
+int stage_getColorPanelRecord(E *dst, int idx)
 {
     unsigned short *tbl = (unsigned short *)stage_getParamSection(9);
     int r = *tbl < idx;

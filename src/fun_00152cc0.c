@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00152cc0 0x152CC0, 320 bytes */
-int FUN_00152cc0(void)
+/* stage_loadShadowParams 0x152CC0, 320 bytes */
+/* desc: Loads the three per-stage values (mode, slope scale, alpha base) used by the floor shadow or reflection drawing, from the
+ * parameter block or from built-in defaults. */
+int stage_loadShadowParams(void)
 {
     if (g_stageId < 9) {
         char *p = stage_getParamSection(3);

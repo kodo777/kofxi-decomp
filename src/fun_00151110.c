@@ -5,13 +5,13 @@ typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsig
 typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
 extern char s_3dd0d8[], s_3dd0e8[];
-extern void FUN_00152f20(Rec *r, int idx);
+extern void stage_getPanelRecord(Rec *r, int idx);
 extern void stage_setQuadUvs(void *p, float a, float b, float c, float d, float e, float f);
 extern void stage_setQuadColors(void *p, int a, int b, int c, int d, unsigned int e);
 extern void stage_calcParallaxPos(int idx, void *p, void *b, void *out);
-extern void FUN_001530c0(void *out, unsigned short a);
-extern void FUN_00153150(void *out, unsigned short a);
-extern void FUN_001531f0(void *out, short a);
+extern void stage_getColorPanelRecord(void *out, unsigned short a);
+extern void stage_getPartRecord(void *out, unsigned short a);
+extern void stage_getTextureSize(void *out, short a);
 
 /* stage_createPanelTasks 0x151110, 1472 bytes */
 /* desc: creates the "STAGE COLOR" and "STAGE PANEL" tasks from the stage records */
@@ -24,9 +24,9 @@ void stage_createPanelTasks(Task *arg)
     char *s1;
     char *s0;
 
-    n = FUN_00152f00();
+    n = stage_getPanelCount();
     for (i = 0; i < n; i++) {
-        FUN_00152f20(&r, i);
+        stage_getPanelRecord(&r, i);
         if (r.bf & 0x20)
             continue;
         if (r.bf & 1)
@@ -72,7 +72,7 @@ void stage_createPanelTasks(Task *arg)
                 *(int *)(s0 + 0x7c) = 0;
             *(unsigned char *)(s0 + 0x8a) = r.b10 & 3;
             if (r.bf & 2) {
-                FUN_00152f20(&r2, r.b11);
+                stage_getPanelRecord(&r2, r.b11);
                 a.f = r2.bc;
                 a.x = r2.x;
                 a.y = r2.y;
@@ -90,7 +90,7 @@ void stage_createPanelTasks(Task *arg)
                 stage_calcParallaxPos(*(unsigned char *)(s1 + 3), &a, &b, s1 + 0xa4);
             }
             if (r.bf & 1) {
-                FUN_001530c0(&q, r.v6);
+                stage_getColorPanelRecord(&q, r.v6);
                 *(unsigned short *)(s0 + 0x82) = q.a;
                 *(unsigned short *)(s0 + 0x84) = q.b;
                 *(unsigned char *)(s0 + 0x8b) = 1;
@@ -101,8 +101,8 @@ void stage_createPanelTasks(Task *arg)
             } else {
                 struct { short a0; unsigned short v[4]; } u;
                 unsigned short w[2];
-                FUN_00153150(&u, r.v6);
-                FUN_001531f0(w, u.a0);
+                stage_getPartRecord(&u, r.v6);
+                stage_getTextureSize(w, u.a0);
                 *(unsigned short *)(s0 + 0x82) = u.v[2];
                 *(unsigned short *)(s0 + 0x84) = u.v[3];
                 *(unsigned char *)(s0 + 0x8b) = 0;

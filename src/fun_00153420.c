@@ -1,11 +1,13 @@
 #include "symbols.h"
 
-/* FUN_00153420 0x153420, 80 bytes */
-extern unsigned short *FUN_00153340(int idx);
+/* stage_getObjectScriptDataId 0x153420, 80 bytes */
+extern unsigned short *stage_getScriptSection(int idx);
 
-int FUN_00153420(int idx)
+/* desc: Looks up entry idx in section 1 of the stage script table block, giving the value passed to obj_scriptGetData, or -1 if
+ * out of range. */
+int stage_getObjectScriptDataId(int idx)
 {
-    unsigned short *p = FUN_00153340(1);
+    unsigned short *p = stage_getScriptSection(1);
     unsigned short i = idx;
     if (*p >= i) {
         return p[i + 1];

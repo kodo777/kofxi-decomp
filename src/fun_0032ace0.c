@@ -9,7 +9,7 @@ typedef struct D {
     char pad3[0x1b3]; int ox; int oy;
 } D;
 
-extern T *FUN_001559f0(int a);
+extern T *task_getParentWork(int a);
 
 /* obj_scriptOpFollowParent 0x32ACE0, 240 bytes */
 /* desc: Script opcode that copies the parent's facing and places the object at its offset from the parent. */
@@ -17,7 +17,7 @@ int obj_scriptOpFollowParent(P *p, D *d, int c)
 {
     short px = p->x;
     short py = p->y;
-    T *t = FUN_001559f0(c);
+    T *t = task_getParentWork(c);
     d->f78 = t->f78;
     if (t->f78 & 2) {
         d->x = t->x - (d->ox + px);

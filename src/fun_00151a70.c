@@ -12,7 +12,7 @@ void stage_updateEffects(void)
         g_92f348 &= 0xFFFE;
     }
     if (g_92f348 & 8) {
-        FUN_00153470();
+        stage_drawScreenOverlay();
     }
-    FUN_00152930();
+    stage_updateShake();
 }

@@ -12,7 +12,7 @@ typedef struct {
 
 extern float rand_gameUnitFloat(void);
 
-void FUN_001541c0(Emitter *e)
+void stage_WeatherParticleInit(Emitter *e)
 {
     int i;
     Part *p = e->parts;

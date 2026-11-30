@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern void FUN_00304290(float a, float b, int color, int c, float *pts, int n);
 
-extern void FUN_00153150(void *out, unsigned short a);
-extern void FUN_001531f0(void *out, short a);
+extern void stage_getPartRecord(void *out, unsigned short a);
+extern void stage_getTextureSize(void *out, short a);
 extern void stage_setQuadUvs(void *p, float a, float b, float c, float d, float e, float f);
 extern void stage_setQuadColors(void *p, int a, int b, int c, int d, unsigned int e);
 extern void gfx_stepAlphaRamp(void *p);
@@ -48,8 +48,8 @@ void stage_drawObjectParts(int arg)
             *(short *)(s1 + 0x88) = -(short)FUN_0019f4d0(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
         else
             *(short *)(s1 + 0x88) = FUN_0019f4d0(*(short *)(s0 + 0x10) * *(float *)(obj + 0x80));
-        FUN_00153150(&a, *(unsigned short *)(s0 + 8));
-        FUN_001531f0(b, a.a0);
+        stage_getPartRecord(&a, *(unsigned short *)(s0 + 8));
+        stage_getTextureSize(b, a.a0);
         *(int *)(s1 + 0x78) = 0;
         switch (*(unsigned char *)(s0 + 0x15)) {
         case 0:

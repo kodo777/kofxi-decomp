@@ -301,19 +301,19 @@ void gfx_clearSpriteGroupQueue(void);                                           
 void stage_drawObjectQueue(void);                                                                   /* 0x1522E0 */
 void stage_drawObjectPartQuad(char *);                                                                 /* 0x152790 */
 void stage_setEnabled(int);                                                                    /* 0x1527B0 */
-void FUN_00152840(int);                                                                    /* 0x152840 */
-void FUN_00152930(void);                                                                   /* 0x152930 */
+void stage_startShake(int);                                                                    /* 0x152840 */
+void stage_updateShake(void);                                                                   /* 0x152930 */
 int stage_applyFadeColors(void);                                                                    /* 0x152C60 */
-int FUN_00152cc0(void);                                                                    /* 0x152CC0 */
-unsigned short FUN_00152ee0(void);                                                         /* 0x152EE0 */
-unsigned short FUN_00152f00(void);                                                         /* 0x152F00 */
-int FUN_00153420(int);                                                                     /* 0x153420 */
-void FUN_00153470(void);                                                                   /* 0x153470 */
-void FUN_00153520(void *);                                                                 /* 0x153520 */
+int stage_loadShadowParams(void);                                                                    /* 0x152CC0 */
+unsigned short stage_getObjectCount(void);                                                         /* 0x152EE0 */
+unsigned short stage_getPanelCount(void);                                                         /* 0x152F00 */
+int stage_getObjectScriptDataId(int);                                                                     /* 0x153420 */
+void stage_drawScreenOverlay(void);                                                                   /* 0x153470 */
+void actor_applyCamOffsetX(void *);                                                                 /* 0x153520 */
 int FUN_001537d0(void);                                                                    /* 0x1537D0 */
 void stage_releaseResources(void);                                                                   /* 0x153870 */
-void FUN_00153ec0(void *);                                                                 /* 0x153EC0 */
-void FUN_00154190(void);                                                                   /* 0x154190 */
+void stage_WeatherParticleTask(void *);                                                                 /* 0x153EC0 */
+void stage_ModelDrawTask(void);                                                                   /* 0x154190 */
 void stage_loadRandomOther(void);                                                                   /* 0x154680 */
 void sys_resetForScene(void);                                                              /* 0x1558C0 */
 void task_runAll(void);                                                                   /* 0x155DD0 */

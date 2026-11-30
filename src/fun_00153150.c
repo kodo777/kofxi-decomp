@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00153150 0x153150, 160 bytes */
-int FUN_00153150(short *dst, int idx)
+/* stage_getPartRecord 0x153150, 160 bytes */
+/* desc: Reads a textured part record (texture index and source rectangle) from stage parameter section 8 and splits off its top
+ * flag bit. */
+int stage_getPartRecord(short *dst, int idx)
 {
     unsigned short *tbl = (unsigned short *)stage_getParamSection(8);
     int n = *tbl++;

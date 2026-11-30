@@ -13,7 +13,9 @@ typedef struct {
 extern float rand_gameUnitFloat(void);
 extern void fx_queueParticleLayers(Emitter *e, float a, float b);
 
-void FUN_00153ec0(void *arg)
+/* desc: Moves 100 falling particles with a randomly changing sideways drift, respawns those that leave the area and queues them
+ * for drawing. */
+void stage_WeatherParticleTask(void *arg)
 {
     int i;
     Emitter *e = *(Emitter **)((char *)arg + 0x10);

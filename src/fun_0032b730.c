@@ -5,7 +5,7 @@ typedef struct {
     unsigned short arr[1];
 } S;
 
-extern S *FUN_001559f0(int a);
+extern S *task_getParentWork(int a);
 extern int math_compareOp(int a, int b, int op);
 extern void actor_requestScriptJump(void *p, int v);
 
@@ -17,7 +17,7 @@ int obj_scriptOpJumpIfParentVar(unsigned short *a, void *b, int c)
     unsigned short i = a[1];
     unsigned short x = a[2];
     unsigned short y = a[3];
-    S *s = FUN_001559f0(c);
+    S *s = task_getParentWork(c);
     if (math_compareOp(s->arr[i], x, y) & 0xffff) {
         actor_requestScriptJump(b, v);
     }

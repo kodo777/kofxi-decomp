@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_00152930 0x152930, 432 bytes */
-void FUN_00152930(void)
+/* stage_updateShake 0x152930, 432 bytes */
+/* desc: Alternates the shake offset each frame while a shake is active and clears it when the duration runs out. */
+void stage_updateShake(void)
 {
     if (g_92f348 & 4) {
         if (g_92efe0 >= g_92efdf) {

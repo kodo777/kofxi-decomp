@@ -17,8 +17,9 @@ typedef struct {
     Ent153000 ent[1];
 } Tbl153000;
 
-/* FUN_00153000 0x153000, 192 bytes */
-int FUN_00153000(short *dst, int idx)
+/* stage_getObjectRecord 0x153000, 192 bytes */
+/* desc: Unpacks object record idx of stage parameter section 11, returning -1 if the index is out of range. */
+int stage_getObjectRecord(short *dst, int idx)
 {
     unsigned short *p = (unsigned short *)stage_getParamSection(11);
     unsigned short count = *p++;

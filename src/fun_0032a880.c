@@ -41,7 +41,7 @@ void obj_scriptTask(void *arg0)
     }
     o->s88 = 0xffff;
     if (o->b274 & 1) {
-        o->p234 = obj_scriptGetData(FUN_00153420(o->s86) & 0xffff);
+        o->p234 = obj_scriptGetData(stage_getObjectScriptDataId(o->s86) & 0xffff);
         o->p238 = o->p234;
         o->b274 &= 0xfe;
     }

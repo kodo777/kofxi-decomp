@@ -4,8 +4,9 @@ extern int g_35e7c8;
 void FUN_0019f2b0(int a, int b);
 void FUN_0019f3a0(float *v, int n, int m, int c);
 
-/* FUN_00153470 0x153470, 176 bytes */
-void FUN_00153470(void)
+/* stage_drawScreenOverlay 0x153470, 176 bytes */
+/* desc: Draws a 640x480 quad of a single colour over the screen with its own blend settings. */
+void stage_drawScreenOverlay(void)
 {
     float v[16];
     FUN_0019f2b0(0, 5);

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *FUN_001559f0();
+extern unsigned char *task_getParentWork();
 extern unsigned char *side_getMemberActor();
 extern void actor_addToDrawQueue();
 extern void actor_queueCollision();
@@ -8,7 +8,7 @@ extern void actor_queueCollision();
 /* FUN_00162940 0x162940, 240 bytes */
 void FUN_00162940(unsigned char *a0)
 {
-    unsigned char *t = FUN_001559f0();
+    unsigned char *t = task_getParentWork();
     unsigned char *p;
     if (t[16] & 1) {
         task_destroy(a0);
@@ -24,7 +24,7 @@ void FUN_00162940(unsigned char *a0)
             p[686] = 0;
             p[726] = 0;
             p[766] = 0;
-            FUN_00153520(p);
+            actor_applyCamOffsetX(p);
             actor_addToDrawQueue(p);
             if (t[16] & 2) {
                 actor_queueCollision(p);

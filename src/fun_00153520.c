@@ -8,7 +8,9 @@
     o[5] = o[0]; \
     o[7] = o[0];
 
-void FUN_00153520(void *p) {
+/* desc: For actors selected by flag bits, subtracts a camera offset from the X position and copies the result into the other X
+ * fields. */
+void actor_applyCamOffsetX(void *p) {
     short *o = (short *)p;
     unsigned flags = *(unsigned *)((char *)p + 0xdc);
     if (flags & 0x8300) {

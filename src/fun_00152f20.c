@@ -4,7 +4,8 @@
 #pragma push
 #pragma opt_propagation off
 
-int FUN_00152f20(short *dst, int idx)
+/* desc: Unpacks panel record idx of stage parameter section 10, returning -1 if the index is out of range. */
+int stage_getPanelRecord(short *dst, int idx)
 {
     unsigned short *tbl = (unsigned short *)stage_getParamSection(10);
     unsigned short *e;

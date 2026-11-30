@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001559e0 0x1559E0, 16 bytes */
-int FUN_001559e0(int *p)
+/* task_getParent 0x1559E0, 16 bytes */
+/* desc: Returns the task's creation argument, which callers use as the parent task. */
+int task_getParent(int *p)
 {
     return p[7];
 }

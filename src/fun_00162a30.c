@@ -17,14 +17,14 @@ typedef struct Obj {
 typedef struct Par { char pad[16]; Obj *o; } Par;
 typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsigned char b0F; unsigned char b10; } Info;
 typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
-extern Info *FUN_001559f0(void);
+extern Info *task_getParentWork(void);
 extern Sub *side_getMemberActor(int a);
 extern void actor_addToDrawQueue(Obj *o);
 extern void actor_queueCollision(Obj *o);
 
 void FUN_00162a30(Par *p)
 {
-    Info *info = FUN_001559f0();
+    Info *info = task_getParentWork();
     Obj *o;
     if (info->b10 & 1) {
         task_destroy(p);
@@ -40,7 +40,7 @@ void FUN_00162a30(Par *p)
             o->b2AE = 0;
             o->b2D6 = 0;
             o->b2FE = 0;
-            FUN_00153520(o);
+            actor_applyCamOffsetX(o);
             if (info->h0C & 1) {
                 actor_addToDrawQueue(o);
                 if (info->b10 & 2) {

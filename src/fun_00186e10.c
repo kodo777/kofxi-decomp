@@ -11,7 +11,7 @@ void actor_runPostUpdate(Actor *p)
     if (p->id & 0x300) {
         FUN_0018ce80();
     }
-    FUN_00153520(((char *)p));
+    actor_applyCamOffsetX(((char *)p));
     actor_tickHitCheckTimer((Actor *)(((char *)p)));
     actor_tickCatchCheckTimer((Actor *)(((char *)p)));
     actor_runBoxMaskHandlerBits67(((char *)p));
