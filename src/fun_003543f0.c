@@ -31,8 +31,10 @@ typedef struct Obj {
     unsigned int f494;
 } Obj;
 
-/* FUN_003543f0 0x3543F0, 1968 bytes */
-int FUN_003543f0(Obj *o)
+/* challenge_updateDummy 0x3543F0, 1968 bytes */
+/* desc: In game mode 7, drives the computer side with the scripted behaviour of the current challenge and returns 0 when normal AI
+ * must not run. */
+int challenge_updateDummy(Obj *o)
 {
     int s0;
     unsigned r;

@@ -38,7 +38,7 @@ void pause_practiceMenuPage(void)
         menu_resetItemAnimState();
         pause_createOverlayTask();
         FUN_0033ba10();
-        task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
+        task_create(practice_menuOverlayTask, s_404b90, 0, 0, 0);
         G_CUR = 0;
         g_1dde818 = g_1dde818 + 1;
         break;
@@ -112,7 +112,7 @@ void pause_practiceMenuPage(void)
                 case 8: {
                     T33c *t;
                     g_9bd590 = 0;
-                    FUN_00339a40();
+                    practice_reopenSettingsMenu();
                     pause_setPage(pause_practiceSettingsPage);
                     g_9e95c0 = 9;
                     g_practice.o0 = g_1dde880;

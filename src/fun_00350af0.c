@@ -16,7 +16,7 @@ void net_roomEnterStatusLoop(void)
     int v = FUN_002eda40(s_1ddfe60, s_1ddfe58);
     if (v == 5) {
         g_1dfbe96 = 1200;
-        FUN_002099d0(FUN_00350ba0);
+        FUN_002099d0(net_roomSendSeedLoop);
     }
     if (v != g_3d9650) {
         FUN_0010f948(s_405380, v);

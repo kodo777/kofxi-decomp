@@ -1,7 +1,9 @@
 #include "symbols.h"
 
 /* fun_00339a40 0x339A40, 80 bytes */
-void FUN_00339a40(void)
+/* desc: Sets the practice settings cursor to row 11 and resets the menu state and input lists when returning to settings from the
+ * practice pause menu. */
+void practice_reopenSettingsMenu(void)
 {
     g_1dde8f0 = 11;
     g_1dde818 = 0;

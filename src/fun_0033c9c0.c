@@ -11,10 +11,11 @@ extern int g_1dde8e0, g_1dde8b0, g_1dde864, g_1dde860;
 extern void gfx_drawUiPart(char *, int, int);
 extern void gfx_drawUiPartAlpha(char *, int, int, int);
 
-/* FUN_0033c9c0 0x33C9C0, 720 bytes */
+/* practice_menuOverlayTask 0x33C9C0, 720 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_0033c9c0(void *task)
+/* desc: Task that draws the practice pause menu items, confirm prompt, input palette and input list according to the menu state. */
+void practice_menuOverlayTask(void *task)
 {
     int i;
     char *p;
@@ -35,7 +36,7 @@ void FUN_0033c9c0(void *task)
         x = g_404a00[g_1dde8f0].x + 180;
         y = g_404a00[g_1dde8f0].y;
         FUN_003396f0(x, y, g_3d2f90 + (g_1dde8f0 << 5), 0);
-        FUN_00339e90(x + 36, y + 18, g_1dde8e8);
+        menu_drawYesNoAt(x + 36, y + 18, g_1dde8e8);
         break;
     case 3:
         x = 192;

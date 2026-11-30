@@ -487,7 +487,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 475 | 0x32d390 | FUN_0032d390 | 64 | leaf | - |  | matched | src/fun_0032d390.c |
 | 476 | 0x32d3d0 | FUN_0032d3d0 | 64 | leaf | - |  | matched | src/fun_0032d3d0.c |
 | 477 | 0x3302f0 | menu_resetItemAnimState | 64 | leaf | - |  | matched | src/fun_003302f0.c |
-| 478 | 0x33a750 | FUN_0033a750 | 64 | leaf | - |  | matched | src/fun_0033a750.c |
+| 478 | 0x33a750 | practice_needsFightReload | 64 | leaf | - |  | matched | src/fun_0033a750.c |
 | 479 | 0x353c00 | challenge_isAllCleared | 64 | leaf | - |  | matched | src/fun_00353c00.c |
 | 480 | 0x3542b0 | challenge_isFlag8000Set | 64 | leaf | - |  | matched | src/fun_003542b0.c |
 | 481 | 0x357ec0 | unlock_queueFlag | 64 | leaf | - |  | matched | src/fun_00357ec0.c |
@@ -806,7 +806,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 794 | 0x18d960 | actor_getAnimScript | 240 | leaf | - |  | matched | src/fun_0018d960.c |
 | 795 | 0x1a44b0 | FUN_001a44b0 | 240 | leaf | - |  | matched | src/fun_001a44b0.c |
 | 796 | 0x303170 | gfx_sortUiQuadsByDepth | 240 | leaf | - |  | matched | src/fun_00303170.c |
-| 797 | 0x33dda0 | FUN_0033dda0 | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
+| 797 | 0x33dda0 | menu_resetRandomCharaPool | 240 | leaf | - |  | matched | src/fun_0033dda0.c |
 | 798 | 0x354d30 | challenge_judgeEvent01x5 | 240 | leaf | - |  | matched | src/fun_00354d30.c |
 | 799 | 0x13aec0 | gfx_addSpriteEntryEx | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 800 | 0x161ab0 | obj_applyWorldShiftWithCam | 256 | leaf | - |  | matched | done before the queue existed |
@@ -825,7 +825,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 813 | 0x17d830 | side_collectMemberStateRequests | 288 | leaf | - |  | matched | src/fun_0017d830.c |
 | 814 | 0x3080a0 | stage_parseSection4 | 288 | leaf | - |  | matched | src/fun_003080a0.c |
 | 815 | 0x310510 | scene_GamePlayAddWinBonus | 288 | leaf | - |  | matched | src/fun_00310510.c |
-| 816 | 0x33ac10 | FUN_0033ac10 | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
+| 816 | 0x33ac10 | practice_resetMemberSubValues | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
 | 817 | 0x342d30 | FUN_00342d30 | 288 | leaf | - |  | matched | src/fun_00342d30.c |
 | 818 | 0x355a20 | challenge_judgeEvent10000x10 | 288 | leaf | - |  | matched | src/fun_00355a20.c |
 | 819 | 0x357690 | challenge_judgeSurvive2Hp0 | 288 | leaf | - |  | matched | src/fun_00357690.c |
@@ -841,7 +841,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 829 | 0x187ce0 | FUN_00187ce0 | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
 | 830 | 0x1a0e50 | side_recordHitBonus | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
 | 831 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
-| 832 | 0x33a790 | FUN_0033a790 | 320 | leaf | - |  | matched | src/fun_0033a790.c |
+| 832 | 0x33a790 | practice_applySideControl | 320 | leaf | - |  | matched | src/fun_0033a790.c |
 | 833 | 0x167670 | FUN_00167670 | 336 | leaf | - |  | matched | src/fun_00167670.c |
 | 834 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | parked | parked tier 20261122-172500: 98.9% register-only -> permuter / batch note: best 98.9%: only t/u reg swap left (target t=(a0[4]-15) in a2, u=(a1[4]-24) in a1; ours swapped, so slti v0 vs at). Fix that got 89->98.9: both ushort locals, assign u = a1[4]-24 BEFORE t = a0[4]-15 (schedule then matches), no hand-hoisting of g_9bd178/opt0 (loop regs t0-t3 now match; objdiff a4-a7 names are same regs). Next: declaration order of t/u, permuter |
 | 835 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
@@ -990,7 +990,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 978 | 0x18f460 | file_clearLoadBuffers | 80 | scene-d2 | - |  | matched | src/fun_0018f460.c |
 | 979 | 0x18d5a0 | file_clearResGroup | 160 | scene-d2 | - |  | matched | src/fun_0018d5a0.c |
 | 980 | 0x18d430 | charRes_resetAll | 192 | scene-d2 | calls1 | charRes_clear | matched | src/fun_0018d430.c |
-| 981 | 0x339e90 | FUN_00339e90 | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
+| 981 | 0x339e90 | menu_drawYesNoAt | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
 | 982 | 0x1a0400 | side_clearSlot | 48 | scene-d2 | calls1 | 0019ffc0 | matched | src/fun_001a0400.c |
 | 983 | 0x1a3180 | FUN_001a3180 | 144 | scene-d2 | calls2 | 0011da08 001272d8 | matched | src/fun_001a3180.c |
 | 984 | 0x33ba10 | FUN_0033ba10 | 48 | scene-d2 | - |  | matched | src/fun_0033ba10.c |
@@ -1107,7 +1107,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1095 | 0x20eb80 | FUN_0020eb80 | 32 | rest | calls1,rodata1 | 001297c8 | matched | src/fun_0020eb80.c |
 | 1096 | 0x32a010 | obj_animInit | 32 | rest | calls1 | 00329ff0 | matched | src/fun_0032a010.c |
 | 1097 | 0x336500 | FUN_00336500 | 32 | rest | calls1 | 00208290 | matched | src/fun_00336500.c |
-| 1098 | 0x339fb0 | FUN_00339fb0 | 32 | rest | calls1 | 00339e90 | matched | src/fun_00339fb0.c |
+| 1098 | 0x339fb0 | pause_drawYesNo | 32 | rest | calls1 | 00339e90 | matched | src/fun_00339fb0.c |
 | 1099 | 0x343080 | clearBuf_1de4380 | 32 | rest | calls1 | 001272d8 | matched | src/fun_00343080.c |
 | 1100 | 0x3436e0 | FUN_003436e0 | 32 | rest | calls1 | 00156350 | matched | src/fun_003436e0.c |
 | 1101 | 0x343720 | FUN_00343720 | 32 | rest | calls1 | 00156350 | matched | done before the queue existed |
@@ -1442,7 +1442,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1430 | 0x32c740 | obj_scriptOpJumpIfDirectorDone | 80 | rest | calls2 | 00323b40 0032a850 | matched | src/fun_0032c740.c |
 | 1431 | 0x32c8e0 | file_freePackSlot | 80 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032c8e0.c |
 | 1432 | 0x336d00 | FUN_00336d00 | 80 | rest | calls1 | 001272d8 | matched | src/fun_00336d00.c |
-| 1433 | 0x339a40 | FUN_00339a40 | 80 | rest | calls1 | 0033ba10 | matched | src/fun_00339a40.c |
+| 1433 | 0x339a40 | practice_reopenSettingsMenu | 80 | rest | calls1 | 0033ba10 | matched | src/fun_00339a40.c |
 | 1434 | 0x341c70 | FUN_00341c70 | 80 | rest | calls1 | 00341910 | matched | src/fun_00341c70.c |
 | 1435 | 0x343180 | FUN_00343180 | 80 | rest | calls1 | 00221a58 | matched | src/fun_00343180.c |
 | 1436 | 0x3445c0 | FUN_003445c0 | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_003445c0.c |
@@ -1563,7 +1563,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1551 | 0x32d170 | FUN_0032d170 | 96 | rest | calls2 | 0032c890 0032cf90 | matched | src/fun_0032d170.c |
 | 1552 | 0x336ca0 | FUN_00336ca0 | 96 | rest | calls1 | 001272d8 | matched | src/fun_00336ca0.c |
 | 1553 | 0x33a6f0 | practice_reloadFight | 96 | rest | calls5 | 0014b030 00156380 0015c2f0 practice_pickRandomStage 0033ba10 | matched | src/fun_0033a6f0.c |
-| 1554 | 0x33a950 | FUN_0033a950 | 96 | rest | calls1 | 0033ac10 | matched | src/fun_0033a950.c |
+| 1554 | 0x33a950 | practice_resetMemberHealth | 96 | rest | calls1 | 0033ac10 | matched | src/fun_0033a950.c |
 | 1555 | 0x3430a0 | net_isInterfaceUp | 96 | rest | calls1,rodata1 | 00260808 | matched | src/fun_003430a0.c |
 | 1556 | 0x343740 | FUN_00343740 | 96 | rest | calls2 | 001272d8 0020fe58 | matched | src/fun_00343740.c |
 | 1557 | 0x344990 | net_netcnfLoadInit | 96 | rest | calls5 | 00156350 001a48c0 001a8b30 task_setOrCreate clearBuf_1de4380 | matched | src/fun_00344990.c |
@@ -1664,7 +1664,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1652 | 0x32fa10 | gfx_drawSpriteCallback | 112 | rest | calls3 | 0032dc80 0032dee0 0032f4b0 | matched | src/fun_0032fa10.c |
 | 1653 | 0x32fa80 | gfx_drawSpriteOverlayCallback | 112 | rest | calls3 | 0032dc80 0032dee0 0032f6e0 | matched | src/fun_0032fa80.c |
 | 1654 | 0x32fcd0 | menu_createBackdropTask | 112 | rest | calls4,rodata1 | task_create 00301600 00301ae0 003302f0 | matched | src/fun_0032fcd0.c |
-| 1655 | 0x33a220 | FUN_0033a220 | 112 | rest | calls8 | 00305940 0033a6f0 0033a750 0033a790 practice_applyGaugeMode  | matched | src/fun_0033a220.c |
+| 1655 | 0x33a220 | practice_applySettings | 112 | rest | calls8 | 00305940 0033a6f0 0033a750 0033a790 practice_applyGaugeMode  | matched | src/fun_0033a220.c |
 | 1656 | 0x3417f0 | FUN_003417f0 | 112 | rest | calls2 | 003410b0 00341720 | matched | src/fun_003417f0.c |
 | 1657 | 0x343510 | FUN_00343510 | 112 | rest | calls2 | 00156350 002099d0 | matched | src/fun_00343510.c |
 | 1658 | 0x344310 | FUN_00344310 | 112 | rest | calls5 | 0010caf0 0010cb50 task_setOrCreate 00342d00 00343510 | matched | src/fun_00344310.c |
@@ -1761,7 +1761,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1749 | 0x336920 | FUN_00336920 | 128 | rest | calls1 | 0014e3f0 | matched | src/fun_00336920.c |
 | 1750 | 0x33ad30 | practice_changeStage | 128 | rest | calls3 | 0014b510 001543f0 task_initPool | matched | src/fun_0033ad30.c |
 | 1751 | 0x33adb0 | practice_pickRandomStage | 128 | rest | calls4 | 00128ef8 0014b510 001543f0 task_initPool | matched | src/fun_0033adb0.c |
-| 1752 | 0x33de90 | FUN_0033de90 | 128 | rest | calls1 | 00128ef8 | matched | src/fun_0033de90.c |
+| 1752 | 0x33de90 | menu_pickRandomPoolChara | 128 | rest | calls1 | 00128ef8 | matched | src/fun_0033de90.c |
 | 1753 | 0x343100 | FUN_00343100 | 128 | rest | calls1 | 003430a0 | matched | src/fun_00343100.c |
 | 1754 | 0x344290 | FUN_00344290 | 128 | rest | calls5 | 0010caf0 0010cb50 00154700 task_initPool 002099d0 | matched | src/fun_00344290.c |
 | 1755 | 0x344650 | FUN_00344650 | 128 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00344650.c |
@@ -1831,7 +1831,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1819 | 0x32d010 | FUN_0032d010 | 144 | rest | calls1,rodata4 | 001297c8 | matched | src/fun_0032d010.c |
 | 1820 | 0x32d300 | FUN_0032d300 | 144 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032d300.c |
 | 1821 | 0x336c10 | gameOpts_reset | 144 | rest | calls1 | 001272d8 | matched | src/fun_00336c10.c |
-| 1822 | 0x339f20 | FUN_00339f20 | 144 | rest | calls1,rodata4 | 003397f0 | matched | src/fun_00339f20.c |
+| 1822 | 0x339f20 | menu_drawYesNoCentered | 144 | rest | calls1,rodata4 | 003397f0 | matched | src/fun_00339f20.c |
 | 1823 | 0x3429b0 | FUN_003429b0 | 144 | rest | calls1 | 0020a360 | matched | src/fun_003429b0.c |
 | 1824 | 0x342af0 | FUN_00342af0 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00342af0.c |
 | 1825 | 0x342b80 | FUN_00342b80 | 144 | rest | calls1 | 0014e3f0 | matched | src/fun_00342b80.c |
@@ -1842,7 +1842,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1830 | 0x34f340 | FUN_0034f340 | 144 | rest | calls4 | 001272d8 002099d0 0020fe58 00347260 | matched | src/fun_0034f340.c |
 | 1831 | 0x350360 | net_startMatchModeSetup | 144 | rest | calls6 | 00154700 00155780 task_initPool 001a4b00 002099d0 0032c7d0 | matched | src/fun_00350360.c |
 | 1832 | 0x350530 | net_rematchAfterBattle | 144 | rest | calls7 | slots_resetGlobals slots_releaseAll task_initPool 00301890 0 | matched | src/fun_00350530.c |
-| 1833 | 0x350ba0 | FUN_00350ba0 | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | matched | src/fun_00350ba0.c |
+| 1833 | 0x350ba0 | net_roomSendSeedLoop | 144 | rest | calls5,rodata1 | 0010f948 00128ef8 002099d0 002ed460 00350c30 | matched | src/fun_00350ba0.c |
 | 1834 | 0x351300 | net_recvLeaderSelect | 144 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351300.c |
 | 1835 | 0x351390 | net_sendOrderSelect | 144 | rest | calls3,rodata1 | 0010f948 002ed460 00350dc0 | matched | src/fun_00351390.c |
 | 1836 | 0x354360 | pause_challengeRetryPage | 144 | rest | calls7 | 0013b720 0014b030 00156380 0015c2f0 00305940 0033ba10 003536 | matched | src/fun_00354360.c |
@@ -2007,8 +2007,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1995 | 0x32c3e0 | obj_scriptOpStartDirectorCtrl | 176 | rest | calls3,fpu | 00322eb0 00323820 00323890 | matched | src/fun_0032c3e0.c |
 | 1996 | 0x32cba0 | file_LoadBcccFileDecodeLoop | 176 | rest | calls4,rodata1 | 001284a8 00155ca0 001a44b0 pool_freeBlockCoalesce | matched | src/fun_0032cba0.c |
 | 1997 | 0x32fdc0 | menu_fadeOutTask | 176 | rest | calls2 | 00155ca0 00302ea0 | matched | src/fun_0032fdc0.c |
-| 1998 | 0x33cfc0 | FUN_0033cfc0 | 176 | rest | calls1 | 001271d0 | matched | src/fun_0033cfc0.c |
-| 1999 | 0x33df10 | FUN_0033df10 | 176 | rest | calls1 | 00311270 | matched | src/fun_0033df10.c |
+| 1998 | 0x33cfc0 | practice_deleteInputAtCursor | 176 | rest | calls1 | 001271d0 | matched | src/fun_0033cfc0.c |
+| 1999 | 0x33df10 | practice_releaseUnsharedMemberRes | 176 | rest | calls1 | 00311270 | matched | src/fun_0033df10.c |
 | 2000 | 0x341860 | FUN_00341860 | 176 | rest | calls3 | 00102810 0010cee0 00341170 | parked | parked tier 20261126-222028: 99.7% (register 1/44) -> permuter / batch note: best 99.7%: only addu operand order at 0x3418b8 (target addu v0,v0(scaled idx),a1(ptr); ptr loaded first). CW seems to put the pointer operand first in every form tried. Earlier: (__int128*)g[idx*12+1] (extra insns), &g[idx*192+16], (__int128*)g+idx*12 temp, int q=idx*192;q+=(int)g. 2026-11-26 Opus parked retry also tried (none better): q=g;q+=idx*192 (99.7 same), (char*)(idx*192+(int)g) (99.7 same), *(char*volatile*)&g reload (99.7 same), &((S192*)g)[idx] struct-of-192 and ((char(*)[192])g)[idx] (98.5: idx loaded first, addu ptr,scaled), (int*)g+idx*48 (98.5 same). Not tried: register keyword, permuter with stmt reordering, per-function pragmas |
 | 2001 | 0x342a40 | FUN_00342a40 | 176 | rest | calls1 | 0014e3f0 | matched | src/fun_00342a40.c |
 | 2002 | 0x343460 | FUN_00343460 | 176 | rest | calls2,fpu | 00156350 002099d0 | matched | src/fun_00343460.c |
@@ -2087,7 +2087,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2075 | 0x336520 | FUN_00336520 | 192 | rest | calls1 | 0014e3f0 | matched | src/fun_00336520.c |
 | 2076 | 0x3367c0 | FUN_003367c0 | 192 | rest | calls1 | 0014e3f0 | matched | src/fun_003367c0.c |
 | 2077 | 0x336d50 | FUN_00336d50 | 192 | rest | calls9,rodata1 | 00127120 001272d8 001a3db0 heap_allocFirstFit64 pool_freeBlo | matched | src/fun_00336d50.c |
-| 2078 | 0x33e0b0 | FUN_0033e0b0 | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | matched | src/fun_0033e0b0.c |
+| 2078 | 0x33e0b0 | practice_pickRandomSideTeam | 192 | rest | calls4 | 0013b010 00321410 0033dda0 0033de90 | matched | src/fun_0033e0b0.c |
 | 2079 | 0x343330 | sys_releaseSceneSystems | 192 | rest | calls17 | 00154700 task_initPool 00163c50 fx_initAll8 001738a0 00175eb | matched | src/fun_00343330.c |
 | 2080 | 0x3441d0 | FUN_003441d0 | 192 | rest | calls9 | 0010caf0 0010cb50 task_initPool 00156350 001a4610 001a4910 0 | matched | src/fun_003441d0.c |
 | 2081 | 0x3448d0 | net_netcnfPromptLoop | 192 | rest | calls4 | 0014e3f0 00156350 001a3420 002099d0 | matched | src/fun_003448d0.c |
@@ -2242,7 +2242,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2230 | 0x3365e0 | menu_moveCursorUpDown | 240 | rest | calls1 | 0014e3f0 | matched | src/fun_003365e0.c |
 | 2231 | 0x3366d0 | menu_moveCursorLeftRight | 240 | rest | calls1 | 0014e3f0 | matched | src/fun_003366d0.c |
 | 2232 | 0x33a9b0 | FUN_0033a9b0 | 240 | rest | calls1 | actor_getSide | matched | src/fun_0033a9b0.c |
-| 2233 | 0x33dfc0 | FUN_0033dfc0 | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | matched | src/fun_0033dfc0.c |
+| 2233 | 0x33dfc0 | practice_rerollSideTeam | 240 | rest | calls5 | 0013b010 00321410 0033dda0 0033de90 0033df10 | matched | src/fun_0033dfc0.c |
 | 2234 | 0x342680 | scene_GalleryReturnFromDemo | 240 | rest | calls7,rodata1 | task_initPool task_create 00156280 001a4b00 00301ae0 0032c7d | matched | src/fun_00342680.c |
 | 2235 | 0x346f20 | net_getSessionState | 240 | rest | calls6,rodata1 | 002099d0 0020f2a8 0020f2d8 00345d70 00346c60 00346f20 | matched | src/fun_00346f20.c |
 | 2236 | 0x347550 | FUN_00347550 | 240 | rest | calls6 | 00127120 task_setOrCreate 0020d6c0 00300f30 clearBuf_1de4380 | matched | src/fun_00347550.c |
@@ -2640,7 +2640,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2628 | 0x311090 | scene_GamePlayStartBgm | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | matched | src/fun_00311090.c |
 | 2629 | 0x331ae0 | FUN_00331ae0 | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
 | 2630 | 0x337cb0 | practice_updateDummyJump | 448 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_00337cb0.c |
-| 2631 | 0x33e170 | FUN_0033e170 | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | matched | src/fun_0033e170.c |
+| 2631 | 0x33e170 | practice_applyRandomTeams | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | matched | src/fun_0033e170.c |
 | 2632 | 0x3424c0 | scene_GalleryPlayDemo | 448 | rest | calls7 | dpmul dpdiv litodp dptoul 00128ef8 00156380 00301fd0 | matched | src/fun_003424c0.c |
 | 2633 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | matched | src/fun_00346100.c |
 | 2634 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
@@ -2660,7 +2660,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2648 | 0x32aa30 | obj_createScriptTask | 464 | rest | calls6,fpu,rodata1 | 001521d0 00152810 task_create 00321c20 0032a010 0032a750 | matched | src/fun_0032aa30.c |
 | 2649 | 0x335250 | FUN_00335250 | 464 | rest | calls4,rodata1 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00334f60.c |
 | 2650 | 0x3361d0 | FUN_003361d0 | 464 | rest | calls4,rodata1 | 00302ae0 00302cb0 00302ea0 00330220 | matched | src/fun_003361d0.c |
-| 2651 | 0x33c200 | FUN_0033c200 | 464 | rest | calls1 | 00302ae0 | matched | src/fun_0033c200.c |
+| 2651 | 0x33c200 | practice_drawInputIcon | 464 | rest | calls1 | 00302ae0 | matched | src/fun_0033c200.c |
 | 2652 | 0x345b20 | net_netcnfSyncWaitLoop | 464 | rest | calls4 | 00156350 001a80e8 001a8108 002099d0 | matched | src/fun_00345b20.c |
 | 2653 | 0x3532a0 | challenge_updateFight | 464 | rest | calls2,rodata2 | task_create 00353ec0 | matched | src/fun_003532a0.c |
 | 2654 | 0x3553f0 | challenge_judgeSideFlag80x5 | 464 | rest | calls1 | 0018a040 | matched | src/fun_003553f0.c |
@@ -2810,7 +2810,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2798 | 0x142520 | bullet_createFromCommand | 688 | rest | calls5,rodata1 | 0012f9c0 001635f0 001647c0 0016b220 00189f20 | matched | src/fun_00142520.c |
 | 2799 | 0x1a36f0 | FUN_001a36f0 | 688 | rest | calls13,rodata6 | 0010f948 001103a8 00111f08 00115098 00115778 00115fe8 001164 | matched | src/fun_001a36f0.c |
 | 2800 | 0x314180 | FUN_00314180 | 688 | rest | calls2,fpu | 00102810 0010cee0 | deferred | deferred: parked tier 20261126-042500: no gain (83.3% -> 83.3%) on a second opus attempt / was failed: best 83.3% (this run 74.3%): the queue's optsweep hint opt_rotateloops off makes it worse (66.0%): the target loop IS rotated (beqz s5 guard + bnez back-edge). An inline scaleY() called from the if-arm still folds to -0xf00. #pragma opt_propagation off around the saved code keeps the target's separate addiu 0x7100 / addiu -0x8000 in the if-arm (fold gone) but the function grows to 720 bytes (ori 0x8000 const hoisted, other propagation lost). Next: find a source form that blocks only that fold (e.g. a z temp reused elsewhere) under default opts, or opt_propagation off plus fixes for the rest |
-| 2801 | 0x33e790 | FUN_0033e790 | 688 | rest | calls5 | 00155ca0 00302ae0 00302ba0 00302e00 00302ea0 | matched | src/fun_0033e790.c |
+| 2801 | 0x33e790 | scene_GalleryItemTask | 688 | rest | calls5 | 00155ca0 00302ae0 00302ba0 00302e00 00302ea0 | matched | src/fun_0033e790.c |
 | 2802 | 0x346c60 | net_abortSession | 688 | rest | calls18,rodata1 | 0010f948 slots_resetGlobals slots_releaseAll 00154700 task_i | matched | src/fun_00346c60.c |
 | 2803 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | 00323890 00323b40 | matched | src/fun_001902f0.c |
 | 2804 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | matched | src/fun_00206b30.c |
@@ -2824,7 +2824,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2812 | 0x19c130 | FUN_0019c130 | 720 | rest | calls9 | 001230a0 001785d0 0019f340 0019f350 0019f360 0019f550 001a04 | parked | parked tier 20261127-032500: 98.8% (structural 3 non-register, 2 register of 178 words) -> permuter / batch note: best 98.8%: hoisting int k = d + e; and passing i + k (for (i = 0, k = d + e; ...) or k = d+e before the loop, same result) stops CW strength-reducing i+(d+e) into a counter (98.1->98.8). Left: d/e param registers swapped (target d=s0,e=s1; ours d=s1,e=s0) and target computes addu s8,s0,s1 after the loop guard (beqz; move s3,zero) while ours computes it before. k = d+e inside the loop body or i+(d+e)/k=i copy re-enables the reduction (98.1); i + d + e is 94% (no reduction of i+d but extra stack spill). Untried: e + d order, k declared at top/other scope, while/do-while with explicit n!=0 guard containing k = d+e |
 | 2813 | 0x205960 | FUN_00205960 | 720 | rest | calls3 | 00123140 00205c30 002076f0 | parked | parked tier 20261127-222810: 90.3% -> 90.3% (no-gain) / batch note: best 90.3%: parked retry 2026-11-27 (3 attempts, no gain). New observation: target a<32 path is beqzl v0 / delay 'move v0,s0' then 'sll v1,v0,2' (p = D+t*4 built from a v0 copy of t=a-24, s0) vs ours beqz+nop and sll from s0; tried k=t copy temp (copy-propagated away) and (unsigned)t*4 cast: no change. Register map target: a/b params and loop best/bestd in s2/s1, found s3, i s4, p s5, c s6, step s7; ours a/b s5/s4, i s2, found s1, p s3. End 'if(a==127)a=255' gives bnel vs target bne+nop. Untried: separate best/bestd locals instead of reusing params a/b, t declared as another type, ternary return for 127. |
 | 2814 | 0x309ec0 | FUN_00309ec0 | 720 | rest | calls8 | 00102810 00103418 0010cee0 00309770 00309a20 00309ca0 00309d | matched | src/fun_00309ec0.c |
-| 2815 | 0x33c9c0 | FUN_0033c9c0 | 720 | rest | calls6,rodata6 | 00155ca0 00302ae0 00302ba0 003396f0 00339e90 0033bb40 | matched | src/fun_0033c9c0.c |
+| 2815 | 0x33c9c0 | practice_menuOverlayTask | 720 | rest | calls6,rodata6 | 00155ca0 00302ae0 00302ba0 003396f0 00339e90 0033bb40 | matched | src/fun_0033c9c0.c |
 | 2816 | 0x349680 | FUN_00349680 | 720 | rest | calls8,rodata22 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e440 0020e4 | matched | src/fun_00349390.c |
 | 2817 | 0x157f40 | FUN_00157f40 | 736 | rest | calls3,rodata1 | 0014e3f0 0015ef60 00164aa0 | matched | src/fun_00157f40.c |
 | 2818 | 0x178170 | FUN_00178170 | 736 | rest | calls17,rodata1 | 00155ca0 00163d70 00163d80 00163de0 00163df0 00163e00 001769 | matched | src/fun_00178170.c |
@@ -2997,7 +2997,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2985 | 0x139d50 | FUN_00139d50 | 1968 | rest | calls2 | 00323890 00323b40 | parked | parked tier 20261125-232259: 87.7% -> 89.1% (gain) / batch note: best 89.1% (1976 vs 1968 bytes): with #pragma opt_propagation off (optsweep hint) the saved attempt is same length 86.8%; (unsigned char)m + 'q[3] != 0 -> 0x30 first' in 0x11/0x21 -> 88.2% but +2 words; 0x40 loop as 'if (b05 > 0) { i=0; j=0; do {... C(..,j) ...; j++;} while (++i < b05); }' -> 89.1%, now blez matches. Remaining: loop init still 'nop; daddu v0,0; daddu s2,0; sll s1,v0,2' vs target 'daddu s2,0 (delay); daddu s1,0' (s1 = byte-offset IV: try a pointer/int* into the C row or j += 4 byte offset); case bodies schedule fl (lb) before v (lw 0x8c) while target loads fl after v and computes c-base tid*72*8 before the 'li a1,1' |
 | 2986 | 0x172a10 | FUN_00172a10 | 1968 | rest | calls1,fpu | rand_unitFloat | parked | parked tier 20261125-195908: 94.4% -> 96.5% (gain) / batch note: best 96.5%: optsweep pragma (push / opt_addtogetherconstantpartsoftreeexpressions off / pop) took 94.4% -> 96.5%, same length; built with --rodata 0x363630 0x3636e8. Prologue and body match except: (1) ring writes 0x1730a8/0x173114/0x173154: target loads index into a0 first and computes idx*4 + p (addu a0,a0,s4), ours p + idx*4 with a0/a1 swapped; also the else-if addu v1,v1,s4. The pragma caused this (it matched without it). Writing idx + p->r1 / p->a1A + p->r1 changed nothing. (2) tail 0x172fa8-0x173030: target stores p->a4 right after p->a2 and loads p->a4/p->a2 for a6 before the hb[1]/ha[1] stores; ours sinks the p->a4 store and loads after. Taking p->a4/p->a2 into temps c/d before the stores gave identical code (96.5%). Moving the ha/hb pointers + n=0 before prev=p->a4 gave 96.4% (worse). Next: try the pragma only around a split (or a different opt_ pragma) so the ring part stays as before; try s5 stored via p->a4 = s5 before p->a2 = prev, or prev kept in p->a2 directly |
 | 2987 | 0x3383d0 | pause_practiceSettingsTask | 1968 | rest | calls15,rodata1 | 0014e3f0 00155ca0 scene_change 0018a040 001a3420 003302f0 00 | matched | src/fun_003383d0.c |
-| 2988 | 0x3543f0 | FUN_003543f0 | 1968 | rest | calls13,rodata7 | dpmul dpdiv litodp dptoul 00128ef8 0013c3f0 0013e7f0 0014074 | matched | src/fun_003543f0.c |
+| 2988 | 0x3543f0 | challenge_updateDummy | 1968 | rest | calls13,rodata7 | dpmul dpdiv litodp dptoul 00128ef8 0013c3f0 0013e7f0 0014074 | matched | src/fun_003543f0.c |
 | 2989 | 0x1756b0 | FUN_001756b0 | 1984 | rest | calls2,fpu | 001788c0 0019f6e0 | matched | src/fun_001756b0.c |
 | 2990 | 0x208cf0 | FUN_00208cf0 | 2000 | rest | calls20 | 0014e3f0 00156380 00203e40 002041d0 00205250 002052e0 002054 | matched | src/fun_00208cf0.c |
 | 2991 | 0x131480 | scene_CharaSelectDirectorLoop | 2032 | rest | calls22,fpu,rodata8 | 0012f700 00131cd0 00132290 0014e340 0014e3f0 task_create ran | matched | src/fun_00131480.c |

@@ -26,9 +26,9 @@
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
-#define FUN_0033a790 FUN_0033a790_shared_h
-#define FUN_0033a950 FUN_0033a950_shared_h
-#define FUN_0033e170 FUN_0033e170_shared_h
+#define practice_applySideControl FUN_0033a790_shared_h
+#define practice_resetMemberHealth FUN_0033a950_shared_h
+#define practice_applyRandomTeams FUN_0033e170_shared_h
 #define cam_resetScroll cam_resetScroll_shared_h
 #define practice_applyGaugeMode practice_applyGaugeMode_shared_h
 #define practice_pickRandomStage practice_pickRandomStage_shared_h
@@ -63,9 +63,9 @@
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define FUN_001940f0 FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
-#define FUN_0033a790 FUN_0033a790_shared_h
-#define FUN_0033a950 FUN_0033a950_shared_h
-#define FUN_0033e170 FUN_0033e170_shared_h
+#define practice_applySideControl FUN_0033a790_shared_h
+#define practice_resetMemberHealth FUN_0033a950_shared_h
+#define practice_applyRandomTeams FUN_0033e170_shared_h
 #define cam_resetScroll cam_resetScroll_shared_h
 #define practice_applyGaugeMode practice_applyGaugeMode_shared_h
 #define practice_pickRandomStage practice_pickRandomStage_shared_h
@@ -100,9 +100,9 @@
 #undef FUN_0018e2e0
 #undef FUN_001940f0
 #undef director_resetSlots
-#undef FUN_0033a790
-#undef FUN_0033a950
-#undef FUN_0033e170
+#undef practice_applySideControl
+#undef practice_resetMemberHealth
+#undef practice_applyRandomTeams
 #undef cam_resetScroll
 #undef practice_applyGaugeMode
 #undef practice_pickRandomStage
@@ -135,9 +135,9 @@
 #undef FUN_0018e2e0
 #undef FUN_001940f0
 #undef director_resetSlots
-#undef FUN_0033a790
-#undef FUN_0033a950
-#undef FUN_0033e170
+#undef practice_applySideControl
+#undef practice_resetMemberHealth
+#undef practice_applyRandomTeams
 #undef cam_resetScroll
 #undef practice_applyGaugeMode
 #undef practice_pickRandomStage
@@ -199,7 +199,7 @@ extern void stage_loadRandomOther(void);
 extern void side_resetByMode(void);
 extern void practice_pickRandomStage(void);
 extern int sides_getB06Mask(void);
-extern void FUN_0033e170(unsigned char a);
+extern void practice_applyRandomTeams(unsigned char a);
 extern void stage_createTasks(void);
 extern void cam_resetScroll(void);
 extern void actor_resetDrawQueue(void);
@@ -223,9 +223,9 @@ extern char *charRes_get(unsigned short a);
 extern void gfx_initSpriteWorkWithData(void *a, void *b, void *c);
 extern void actor_createStartPartners(Task *t);
 extern void side_updateTeamId(int a);
-extern void FUN_0033a790(void);
+extern void practice_applySideControl(void);
 extern void practice_applyGaugeMode(void);
-extern void FUN_0033a950(void);
+extern void practice_resetMemberHealth(void);
 
 extern void actor_updateLinkedPairs(void);
 extern void FUN_00161570(void);
@@ -304,7 +304,7 @@ void FUN_0030e8d0(int arg)
     if (g_gameMode == 8) {
         g_1dde8d0 = 0;
         practice_pickRandomStage();
-        FUN_0033e170(sides_getB06Mask());
+        practice_applyRandomTeams(sides_getB06Mask());
         p = g_sides;
         for (i = 0; i < 2; i++) {
             for (m = 0; m < 3; m++) {
@@ -627,9 +627,9 @@ void FUN_0030e8d0(int arg)
         p++;
     }
     if (g_gameMode == 8) {
-        FUN_0033a790();
+        practice_applySideControl();
         practice_applyGaugeMode();
-        FUN_0033a950();
+        practice_resetMemberHealth();
         g_9bdad8 = 0;
     }
     if (g_gameMode == 4 || g_gameMode == 5) {

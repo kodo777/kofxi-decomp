@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0033dda0 0x33DDA0, 240 bytes */
-void FUN_0033dda0(void)
+/* menu_resetRandomCharaPool 0x33DDA0, 240 bytes */
+/* desc: Rebuilds the 48-entry random character pool, excluding locked characters. */
+void menu_resetRandomCharaPool(void)
 {
     int i;
 

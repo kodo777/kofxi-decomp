@@ -3,8 +3,10 @@
 
 typedef struct { char pad[0x158]; short a, b; char pad2[0x1c]; short c, d; char pad3[0x1c]; short e, f; char pad4[0x248-0x19c]; } SideX;
 
-/* FUN_0033ac10 0x33AC10, 288 bytes */
-void FUN_0033ac10(void)
+/* practice_resetMemberSubValues 0x33AC10, 288 bytes */
+/* desc: Resets the values at member offsets 0x0C and 0x0E to 0x70 for both sides, marking the dummy's point member with -1 under
+ * option o4 == 3. */
+void practice_resetMemberSubValues(void)
 {
     signed char i;
     int s;

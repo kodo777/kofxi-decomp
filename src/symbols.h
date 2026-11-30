@@ -246,7 +246,7 @@ int *side_getMemberTask(unsigned int a);  /* 0x189F20 */
 extern int g_9bbb70[32];
 void file_clearResGroup(int a);  /* 0x18D5A0 */
 extern signed char    g_1dde8e8;
-void FUN_00339e90(int a, int b, int c);  /* 0x339E90 */
+void menu_drawYesNoAt(int a, int b, int c);  /* 0x339E90 */
 void FUN_001a3180(void);  /* 0x1A3180 */
 extern unsigned char  g_9e9738;       /* 0x9E9738 */
 extern unsigned short g_9bea20, g_9bea2c;
@@ -428,7 +428,7 @@ extern int g_1d4d920;                /* 0x1D4D920 */
 extern unsigned short *g_92ef78;      /* 0x92EF78 */
 extern unsigned char g_1dde86f;       /* 0x1DDE86F */
 extern unsigned char g_1dde871;       /* 0x1DDE871 */
-extern int FUN_0033a750(void);
+extern int practice_needsFightReload(void);
 extern unsigned char  g_9bec50[];     /* 0x9BEC50 */
 extern int g_3dcb70[]; /* 0x3DCB70 */
 extern int g_92eff0[]; /* 0x92EFF0 */

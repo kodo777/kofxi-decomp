@@ -6,8 +6,9 @@ extern char D_3D3164[];
 extern char D_3D32E4[];
 extern char D_3D30B0[];
 
-/* FUN_0033c200 0x33C200, 464 bytes */
-void FUN_0033c200(unsigned int a, int b, int c, int d)
+/* practice_drawInputIcon 0x33C200, 464 bytes */
+/* desc: Draws the UI icon for one input code (direction or button bits) at the given position. */
+void practice_drawInputIcon(unsigned int a, int b, int c, int d)
 {
     unsigned int lo = a & 0xff;
     unsigned int f = a & 0xffff;

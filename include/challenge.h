@@ -22,7 +22,7 @@ typedef struct Challenge {
     unsigned int  w24;          /* 0xEF4 */
     unsigned int  w28;          /* 0xEF8 */
     unsigned char b2c;          /* 0xEFC sb, = g_3d986b by FUN_00356000 */
-    unsigned char b2d[3];       /* 0xEFD..0xEFF = FUN_0033de90() x3, or 0/4/2, 30/31/32 by FUN_00352240 */
+    unsigned char b2d[3];       /* 0xEFD..0xEFF = menu_pickRandomPoolChara() x3, or 0/4/2, 30/31/32 by FUN_00352240 */
     unsigned char b30;          /* 0xF00 = 1 by the lesson steps (was the separate symbol g_1dfbf00) */
     unsigned char pad31;
     unsigned short h32;         /* 0xF02 */

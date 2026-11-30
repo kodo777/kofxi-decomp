@@ -93,14 +93,14 @@ void pause_practiceSettingsPage(void)
         menu_resetItemAnimState();
         break;
     case 3:
-        if (FUN_0033a750()) {
+        if (practice_needsFightReload()) {
             g_1dde7e8 = 0;
             task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
             g_1dde818 = 8;
             g_1dde810 = 0;
         } else if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde810 = 0;
-            if (FUN_0033a220())
+            if (practice_applySettings())
                 return;
         }
         break;
@@ -125,7 +125,7 @@ void pause_practiceSettingsPage(void)
         break;
     case 7:
         if (g_1dde7d0++ > 30) {
-            task_create(FUN_0033c9c0, s_404b90, 0, 0, 0);
+            task_create(practice_menuOverlayTask, s_404b90, 0, 0, 0);
             pause_setPage(pause_practiceMenuPage);
             menu_resetItemAnimState();
             FUN_0033ba10();
@@ -136,7 +136,7 @@ void pause_practiceSettingsPage(void)
         break;
     case 8:
         if (g_1dde810 & 8) {
-            FUN_0033a220();
+            practice_applySettings();
         }
         break;
     case 9:

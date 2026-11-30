@@ -2,8 +2,9 @@
 extern int FUN_00128ef8(void);
 extern unsigned char g_1dde84e;
 
-/* FUN_0033de90 0x33DE90, 128 bytes */
-int FUN_0033de90(void)
+/* menu_pickRandomPoolChara 0x33DE90, 128 bytes */
+/* desc: Picks a random unused entry from the random character pool and marks it used. */
+int menu_pickRandomPoolChara(void)
 {
     int r;
     do {

@@ -6,10 +6,11 @@ extern void FUN_00311270(void *p, int a);
 static inline void selectSide(unsigned char a) {
     g_sides[a].b06 = 1;
     g_sides[a ^ 1].b06 = 0;
-    FUN_0033dfc0(a ^ 1);
+    practice_rerollSideTeam(a ^ 1);
 }
 
-void FUN_0033e170(int arg0) {
+/* desc: Rerolls the teams of one or both sides according to practice option o8 and reloads the member sound banks. */
+void practice_applyRandomTeams(int arg0) {
     Side *s1;
     switch (g_practice.o8) {
     case 0:
@@ -18,13 +19,13 @@ void FUN_0033e170(int arg0) {
     case 1:
         g_sides[0].b06 = 0;
         g_sides[1].b06 = 1;
-        FUN_0033dfc0(0);
+        practice_rerollSideTeam(0);
         snd_reloadAllMemberBanks();
         return;
     case 2:
         g_sides[1].b06 = 0;
         g_sides[0].b06 = 1;
-        FUN_0033dfc0(1);
+        practice_rerollSideTeam(1);
         snd_reloadAllMemberBanks();
         return;
     case 4:
@@ -43,8 +44,8 @@ void FUN_0033e170(int arg0) {
         FUN_00311270(&s1->member[0], 3);
         FUN_00311270(&s1->member[1], 4);
         FUN_00311270(&s1->member[2], 5);
-        FUN_0033e0b0(0);
-        FUN_0033e0b0(1);
+        practice_pickRandomSideTeam(0);
+        practice_pickRandomSideTeam(1);
         snd_reloadAllMemberBanks();
         return;
     }

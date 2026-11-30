@@ -135,7 +135,7 @@ void s_352240(void)
                     p++;
                 }
                 for (i = 0; i < 3; i++)
-                    g_challenge.b2d[i] = FUN_0033de90();
+                    g_challenge.b2d[i] = menu_pickRandomPoolChara();
                 g_challenge.b2c = 0;
             }
             if (g_challenge.b2c == 252) {

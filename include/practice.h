@@ -2,7 +2,7 @@
  * practice_resetOpts clears all 11 (memset ..., 11) and sets oA = 2; practice_optsChanged compares the 11 bytes one by one with
  * g_practiceSaved (returns 1 when any differs: "options changed"); practice_clampOpts clamps o2/o4 depending on o0/o1.
  * Byte layout confirmed (memset size, lbu offsets); member meanings are guesses from the readers:
- *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].s0e = -1 (FUN_0033ab40/FUN_0033ac10), o4 == 2: g_1dde8d8 = 60
+ *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].s0e = -1 (FUN_0033ab40/practice_resetMemberSubValues), o4 == 2: g_1dde8d8 = 60
  *   o6: 1 -> skill gauges (Side.i3c) = 224, 2/3 -> power gauges = 560 and skill = 224 (practice_applyGaugeMode)
  *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (FUN_00187ce0) */
 #ifndef PRACTICE_H
@@ -10,7 +10,7 @@
 typedef struct PracticeOpts {
     unsigned char o0;   /* 0x0 */
     unsigned char o1;   /* 0x1 compared with 11 (0xB) */
-    unsigned char o2;   /* 0x2 clamped/reset by practice_clampOpts; == 7 tested by FUN_0033a790 */
+    unsigned char o2;   /* 0x2 clamped/reset by practice_clampOpts; == 7 tested by practice_applySideControl */
     unsigned char o3;   /* 0x3 */
     unsigned char o4;   /* 0x4 cases 2, 3 (see above) */
     unsigned char o5;   /* 0x5 == 0 tested in FUN_001873f0 */
@@ -27,7 +27,7 @@ extern PracticeOpts g_practice;       /* 0x9CB240 (guess) */
 
 /* 0x9CB270: another 11-byte option record (third struct pass). gameOpts_reset resets it (memset 11, then 1,3,2,1,1,3,3,0,0,0,0 for
  * o0..oA); scene_ModeSetup / scene_AttractLeaderSel copy o0/o3/o4 into g_settings.opt0/opt3/opt4 when a mode starts, FUN_001549b0
- * copies o2/o1 into g_settings.optB/optA, FUN_0033a790 copies o1 to g_415c58. The saved copy of the option area at 0x9E8AE0 has a
+ * copies o2/o1 into g_settings.optB/optA, practice_applySideControl copies o1 to g_415c58. The saved copy of the option area at 0x9E8AE0 has a
  * symbol at +0x30 (g_9e8b10) as well, so the area 0x9CB240..0x9CB288 mirrors 0x9E8AE0... (likely a config/save image).
  * Byte layout confirmed (memset size, sb offsets); meaning: the game's option menu (guess). Members are offset-named. */
 typedef struct GameOpts {

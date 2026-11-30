@@ -9,7 +9,7 @@ extern char g_9cb290[];
 extern int g_1dde8b0;
 extern char g_9e8b11, g_9e8b12, g_9e8b14, g_9e8af2, g_9e8af4;
 extern char s_404e70[], s_404e80[];
-extern void FUN_0033cfc0(void);
+extern void practice_deleteInputAtCursor(void);
 extern void FUN_00127120(void *dst, void *src, int n);
 
 /* FUN_0033cc90 0x33CC90, 816 bytes */
@@ -34,7 +34,7 @@ void FUN_0033cc90(int a)
                 int x = q[2];
                 if (x != 0) {
                     if ((unsigned short)x == q[3]) {
-                        FUN_0033cfc0();
+                        practice_deleteInputAtCursor();
                     } else {
                         g_1dde8c8++;
                     }

@@ -2,8 +2,9 @@
 
 void FUN_00311270(unsigned char *p, int a);
 
-/* FUN_0033df10 0x33DF10, 176 bytes */
-void FUN_0033df10(unsigned char a, unsigned char b)
+/* practice_releaseUnsharedMemberRes 0x33DF10, 176 bytes */
+/* desc: Releases a member's character resources unless the opposing side uses the same character. */
+void practice_releaseUnsharedMemberRes(unsigned char a, unsigned char b)
 {
     unsigned char *s0;
     unsigned char *s1;

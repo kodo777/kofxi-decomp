@@ -29,11 +29,11 @@ void FUN_0033e400(void)
             case 0:
             case 1:
             case 2:
-                menu_createItemTask((int)FUN_0033e790, 0, g_1dde7c8, -0x120, g_1dde7c8 * 32 + 0xc0, 32);
+                menu_createItemTask((int)scene_GalleryItemTask, 0, g_1dde7c8, -0x120, g_1dde7c8 * 32 + 0xc0, 32);
                 g_1dde7c8++;
                 break;
             case 3:
-                menu_createItemTask((int)FUN_0033e790, 1, 3, 0x280, 400, 480);
+                menu_createItemTask((int)scene_GalleryItemTask, 1, 3, 0x280, 400, 480);
                 g_1dde7c8++;
                 break;
             }

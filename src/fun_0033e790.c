@@ -12,8 +12,9 @@ typedef struct SlideEnt {
     int pad8, f0c, pad10, f14, f18;
 } SlideEnt;
 
-/* FUN_0033e790 0x33E790, 688 bytes */
-void FUN_0033e790(int *arg)
+/* scene_GalleryItemTask 0x33E790, 688 bytes */
+/* desc: Task for a gallery menu button that slides in, draws highlighted when selected and slides out. */
+void scene_GalleryItemTask(int *arg)
 {
     SlideEnt *e = (SlideEnt *)arg[4];
     int x = e->x;

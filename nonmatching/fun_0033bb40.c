@@ -83,12 +83,12 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     }
     if (flag) {
         gfx_drawUiPart(D_3D30B0 + 0xf0, 336, 48);
-        FUN_0033c200((unsigned char)g_1dde8a0, 352, 48, 1);
+        practice_drawInputIcon((unsigned char)g_1dde8a0, 352, 48, 1);
         j = 1;
         if (g_1dde888 != 0) {
             i = 1;
             do {
-                FUN_0033c200(g_3d33b8[(&g_1dde890)[i]], j * 16 + 352, 48, 1);
+                practice_drawInputIcon(g_3d33b8[(&g_1dde890)[i]], j * 16 + 352, 48, 1);
                 i = i + 1;
                 j = j + 1;
             } while (i < 6);
@@ -97,7 +97,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             do {
                 int t = g_1dde8a0 & D_3D33A8[i];
                 if (t) {
-                    FUN_0033c200(t & 0xffff, j * 16 + 352, 48, 1);
+                    practice_drawInputIcon(t & 0xffff, j * 16 + 352, 48, 1);
                     j = j + 1;
                 }
                 i = i + 1;
@@ -105,7 +105,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             i = j;
             if (i < 6) {
                 do {
-                    FUN_0033c200(0, j * 16 + 352, 48, 1);
+                    practice_drawInputIcon(0, j * 16 + 352, 48, 1);
                     i = i + 1;
                     j = j + 1;
                 } while (i < 6);
@@ -124,7 +124,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            FUN_0033c200(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
+            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
             j = j + 1;
         } while (j < n);
     }
@@ -138,7 +138,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            FUN_0033c200(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
+            practice_drawInputIcon(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
             j = j + 1;
         } while (j < n);
     }

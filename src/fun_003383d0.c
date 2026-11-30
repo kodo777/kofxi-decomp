@@ -156,12 +156,12 @@ void pause_practiceSettingsTask(int a)
                         } else {
                             g_9e9730 = 1;
                         }
-                        FUN_0033a790();
+                        practice_applySideControl();
                         g_1dde880 = 1;
                     } else {
                         if (g_practice.o0 == 2) {
                             g_practice.o0 = 0;
-                            FUN_0033a790();
+                            practice_applySideControl();
                             g_1dde880 = 2;
                         }
                         g_9e9730 = g_9e9748;

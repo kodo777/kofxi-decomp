@@ -1569,41 +1569,41 @@ void pause_createLastItemTask(void (*)(void), char, char, short, short, int);   
 void pause_practiceSettingsPage(void);                                                                   /* 0x337E70 */
 void pause_practiceSettingsTask(int);                                                                    /* 0x3383D0 */
 void practice_drawSettingsCursor(void);                                                                   /* 0x3392E0 */
-void FUN_00339a40(void);                                                                   /* 0x339A40 */
+void practice_reopenSettingsMenu(void);                                                                   /* 0x339A40 */
 void pause_practiceSettingsConfirmCharaSelect(int);                                                                    /* 0x339A90 */
 void pause_practiceSettingsConfirmMainMenu(int);                                                                    /* 0x339BE0 */
-void FUN_00339f20(int, int, int);                                                          /* 0x339F20 */
-void FUN_00339fb0(void);                                                                   /* 0x339FB0 */
+void menu_drawYesNoCentered(int, int, int);                                                          /* 0x339F20 */
+void pause_drawYesNo(void);                                                                   /* 0x339FB0 */
 void menu_drawYesNo(void);                                                                   /* 0x339FD0 */
 void practice_clampOpts(void);                                                             /* 0x339FF0 */
-int FUN_0033a220(void);                                                                    /* 0x33A220 */
+int practice_applySettings(void);                                                                    /* 0x33A220 */
 void practice_quitToMainMenu(void);                                                                   /* 0x33A290 */
 int practice_optsChanged(void);                                                            /* 0x33A390 */
 void practice_quitToModeSetup(void);                                                                   /* 0x33A510 */
 void side_clearStats(void);                                                                /* 0x33A5F0 */
 void practice_reloadFight(void);                                                                   /* 0x33A6F0 */
-void FUN_0033a790(void);                                                                   /* 0x33A790 */
+void practice_applySideControl(void);                                                                   /* 0x33A790 */
 void practice_applyGaugeMode(void);                                                        /* 0x33A8D0 */
-void FUN_0033a950(void);                                                                   /* 0x33A950 */
+void practice_resetMemberHealth(void);                                                                   /* 0x33A950 */
 void FUN_0033ab40(void);                                                                   /* 0x33AB40 */
-void FUN_0033ac10(void);                                                                   /* 0x33AC10 */
+void practice_resetMemberSubValues(void);                                                                   /* 0x33AC10 */
 void practice_changeStage(void);                                                           /* 0x33AD30 */
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */
 void FUN_0033b4e0(void);                                                                   /* 0x33B4E0 */
 void FUN_0033ba40(void);                                                                   /* 0x33BA40 */
 void FUN_0033bb30(void);                                                                   /* 0x33BB30 */
-void FUN_0033c200(unsigned int, int, int, int);                                            /* 0x33C200 */
+void practice_drawInputIcon(unsigned int, int, int, int);                                            /* 0x33C200 */
 void pause_practiceMenuPage(void);                                                                   /* 0x33C510 */
-void FUN_0033c9c0(void *);                                                                 /* 0x33C9C0 */
-void FUN_0033cfc0(void);                                                                   /* 0x33CFC0 */
+void practice_menuOverlayTask(void *);                                                                 /* 0x33C9C0 */
+void practice_deleteInputAtCursor(void);                                                                   /* 0x33CFC0 */
 void FUN_0033d070(void);                                                                   /* 0x33D070 */
 void FUN_0033d9b0(void);                                                                   /* 0x33D9B0 */
-int FUN_0033de90(void);                                                                    /* 0x33DE90 */
-void FUN_0033df10(unsigned char, unsigned char);                                           /* 0x33DF10 */
-void FUN_0033dfc0(unsigned char);                                                          /* 0x33DFC0 */
-void FUN_0033e0b0(unsigned char);                                                          /* 0x33E0B0 */
-void FUN_0033e170(int);                                                                    /* 0x33E170 */
-void FUN_0033e790(int *);                                                                  /* 0x33E790 */
+int menu_pickRandomPoolChara(void);                                                                    /* 0x33DE90 */
+void practice_releaseUnsharedMemberRes(unsigned char, unsigned char);                                           /* 0x33DF10 */
+void practice_rerollSideTeam(unsigned char);                                                          /* 0x33DFC0 */
+void practice_pickRandomSideTeam(unsigned char);                                                          /* 0x33E0B0 */
+void practice_applyRandomTeams(int);                                                                    /* 0x33E170 */
+void scene_GalleryItemTask(int *);                                                                  /* 0x33E790 */
 void scene_GallerySelect(void);                                                                   /* 0x33EA40 */
 void scene_GalleryDemoSelect(void);                                                                   /* 0x33F2C0 */
 unsigned char FUN_00340470(unsigned char, unsigned char, unsigned char);                   /* 0x340470 */
@@ -1811,7 +1811,7 @@ void FUN_00350950(void);                                                        
 void FUN_003509a0(void);                                                                   /* 0x3509A0 */
 void FUN_003509e0(void);                                                                   /* 0x3509E0 */
 void net_roomEnterStatusLoop(void);                                                                   /* 0x350AF0 */
-void FUN_00350ba0(void);                                                                   /* 0x350BA0 */
+void net_roomSendSeedLoop(void);                                                                   /* 0x350BA0 */
 void FUN_00350c30(void);                                                                   /* 0x350C30 */
 void net_selectStage(void);                                                                   /* 0x350D10 */
 void net_resetTimeout(void);                                                                   /* 0x350D80 */

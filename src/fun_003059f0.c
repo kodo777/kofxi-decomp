@@ -111,7 +111,7 @@ void FUN_00305a00(void)
             FUN_0014e3f0(0x13e, 0);
             g_1dde818 = 0;
         }
-        FUN_00339fb0();
+        pause_drawYesNo();
     }
 }
 /* pause_defaultMenuPage 0x305DF0, 1024 bytes */
@@ -266,7 +266,7 @@ void pause_challengeMenuPage(void)
             FUN_0014e3f0(0x13E, 0);
             g_1dde818 = 0;
         }
-        FUN_00339e90(0xF8, 0x110, G_SEL);
+        menu_drawYesNoAt(0xF8, 0x110, G_SEL);
     }
     q = D_403430;
     p = D_403430;
@@ -297,7 +297,7 @@ void FUN_003066e0(void)
     }
     FUN_00302ea0(-96, -96, -2, 768, 576, 0, 0, 32, 32, 255, 0, 1);
     FUN_003397f0(320, 164, D_4035A8, 0);
-    FUN_00339f20(320, 200, G_SEL);
+    menu_drawYesNoCentered(320, 200, G_SEL);
 }
 /* pause_versusMenuPage 0x306830, 1120 bytes */
 /* desc: Five-item pause menu for the versus modes, including return to character select. */
@@ -380,6 +380,6 @@ void pause_versusMenuPage(void)
             FUN_0014e3f0(0x13e, 0);
             g_1dde818 = 0;
         }
-        FUN_00339fb0();
+        pause_drawYesNo();
     }
 }

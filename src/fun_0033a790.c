@@ -3,8 +3,9 @@
 extern unsigned char g_415c58;
 extern unsigned char g_415c50;
 
-/* FUN_0033a790 0x33A790, 320 bytes */
-void FUN_0033a790(void)
+/* practice_applySideControl 0x33A790, 320 bytes */
+/* desc: Sets each team member's control flags to player or computer according to the practice options and the controlling side. */
+void practice_applySideControl(void)
 {
     int i, j;
     g_415c58 = g_gameOpts.o1;

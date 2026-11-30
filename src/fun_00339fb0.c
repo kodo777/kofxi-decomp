@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00339fb0 0x339FB0, 32 bytes */
-void FUN_00339fb0(void)
+/* pause_drawYesNo 0x339FB0, 32 bytes */
+/* desc: Draws the YES/NO choice at the fixed pause menu position using the current selection. */
+void pause_drawYesNo(void)
 {
-    FUN_00339e90(0xF8, 0xFE, g_1dde8e8);
+    menu_drawYesNoAt(0xF8, 0xFE, g_1dde8e8);
 }

@@ -3,7 +3,7 @@ extern void FUN_00154800(void);
 extern void FUN_002fd0b0(void);
 extern void FUN_002fd260(void);
 extern void FUN_00301ae0(int, int);
-extern void FUN_0033dda0(void);
+extern void menu_resetRandomCharaPool(void);
 extern void FUN_0033e400();
 extern void s_352240();
 extern unsigned char g_9e9740;
@@ -55,7 +55,7 @@ void scene_MainMenuStartMode(signed char p)
         FUN_002fd260();
         scene_setCurrent((int)scene_ModeSetup);
         if (g_1dde808 == 8) {
-            FUN_0033dda0();
+            menu_resetRandomCharaPool();
             FUN_00301ae0(0, 3);
         } else {
             FUN_00301ae0(0, 9);

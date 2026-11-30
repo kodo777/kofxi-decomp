@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_0033a950 0x33A950, 96 bytes */
-void FUN_0033a950(void)
+/* desc: Refills the two health values of every present member to 0x70 and then resets their other per-member values. */
+void practice_resetMemberHealth(void)
 {
     int i, j;
     for (i = 0; i < 2; i++) {
@@ -12,5 +13,5 @@ void FUN_0033a950(void)
             }
         }
     }
-    FUN_0033ac10();
+    practice_resetMemberSubValues();
 }

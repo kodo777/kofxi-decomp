@@ -28,8 +28,8 @@
 #define FUN_001940f0 FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define FUN_003231a0 FUN_003231a0_shared_h
-#define FUN_0033a790 FUN_0033a790_shared_h
-#define FUN_0033a950 FUN_0033a950_shared_h
+#define practice_applySideControl FUN_0033a790_shared_h
+#define practice_resetMemberHealth FUN_0033a950_shared_h
 #define cam_resetScroll cam_resetScroll_shared_h
 #define practice_applyGaugeMode practice_applyGaugeMode_shared_h
 #define task_create task_create_shared_h
@@ -59,8 +59,8 @@
 #undef FUN_001940f0
 #undef director_resetSlots
 #undef FUN_003231a0
-#undef FUN_0033a790
-#undef FUN_0033a950
+#undef practice_applySideControl
+#undef practice_resetMemberHealth
 #undef cam_resetScroll
 #undef practice_applyGaugeMode
 #undef task_create
@@ -142,9 +142,9 @@ extern void *charRes_get(int);
 extern void gfx_initSpriteWorkWithData(void *, void *, void *);
 extern void actor_createStartPartners(TaskRec *t);
 extern void side_updateTeamId(int side);
-extern void FUN_0033a790(void);
+extern void practice_applySideControl(void);
 extern void practice_applyGaugeMode(void);
-extern void FUN_0033a950(void);
+extern void practice_resetMemberHealth(void);
 extern void FUN_0030f970(int);
 
 void FUN_0030da70(int arg)
@@ -425,9 +425,9 @@ void FUN_0030da70(int arg)
     }
 
     if (g_gameMode == 8) {
-        FUN_0033a790();
+        practice_applySideControl();
         practice_applyGaugeMode();
-        FUN_0033a950();
+        practice_resetMemberHealth();
         g_9bdad8 = 0;
     }
     if (g_gameMode == 4 || g_gameMode == 5)
