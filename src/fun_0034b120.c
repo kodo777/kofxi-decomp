@@ -4,8 +4,9 @@ extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_344000[];
 
-/* FUN_0034b120 0x34B120, 80 bytes */
-void FUN_0034b120(void)
+/* net_categoryQuitConfirmInit 0x34B120, 80 bytes */
+/* desc: Loads message 70, creates the dialog task and installs net_categoryQuitConfirmLoop. */
+void net_categoryQuitConfirmInit(void)
 {
     g_1de4378 = 1;
     net_loadMessageFile(70);

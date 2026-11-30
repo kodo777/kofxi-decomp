@@ -9,7 +9,7 @@ extern unsigned short g_1dfbe96;
 /* FUN_00349f60 0x349F60, 224 bytes */
 void FUN_00349f60(void)
 {
-    FUN_0034a040(1);
+    net_destroyTaskSlot(1);
     g_1de4378 = g_1dfbe96;
     switch (g_1dfbe88) {
     case 1:

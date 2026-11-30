@@ -7,7 +7,7 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern void net_setPendingScene(int, SceneFn);
 extern void FUN_003487c0(void);
-extern void FUN_00349200(void);
+extern void net_listMenuInit(void);
 
 /* net_optionMenuLoop 0x348DF0, 880 bytes */
 /* desc: Handles the online option menu, changing four settings and opening the name lists, save or load. */
@@ -66,7 +66,7 @@ void net_optionMenuLoop(void)
         switch (g_1de4378) {
         case 4:
             FUN_0014e3f0(0x126, 0);
-            FUN_00343580((void *)FUN_00349200);
+            FUN_00343580((void *)net_listMenuInit);
             break;
         case 5:
             FUN_0014e3f0(0x126, 0);

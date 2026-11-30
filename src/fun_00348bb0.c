@@ -5,8 +5,9 @@ extern char s_3d61f0[], s_3d5bf0[], s_3d6330[], s_3d6380[], s_3d63b0[], s_3d63e0
 extern char s_3d6290[], s_3d5f60[], s_3d6420[], s_3d6440[];
 extern void FUN_0020e800(int a, char *b, char *c, int d);
 
-/* FUN_00348bb0 0x348bb0, 400 bytes */
-void FUN_00348bb0(void)
+/* net_optionMenuDraw 0x348bb0, 400 bytes */
+/* desc: Display task for the option menu that is paired with net_optionMenuLoop. */
+void net_optionMenuDraw(void)
 {
     FUN_0020a460();
     if ((unsigned)(g_1dfbea9 - 1) < 2U) {

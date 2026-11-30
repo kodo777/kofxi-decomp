@@ -7,7 +7,7 @@ extern void FUN_00343580(void *);
 extern void net_setPendingScene(void *, void *);
 extern void FUN_002099d0(void *);
 extern char D_3d6f10[];
-extern char FUN_00349d20[];
+extern char net_listNameConfirmInit[];
 extern char FUN_0034a090[];
 extern char FUN_00347a30[];
 extern char FUN_00349240[];
@@ -40,7 +40,7 @@ void net_listSelectLoop(void)
     if ((*((unsigned short *) (&e[g_1de4378]))) == 0xFFFF)
     {
       FUN_0014e3f0(0x126, 0);
-      net_setPendingScene(FUN_00349d20, FUN_0034a090);
+      net_setPendingScene(net_listNameConfirmInit, FUN_0034a090);
       g_1dfbe80 = g_1de4378;
       FUN_00343580(FUN_00347a30);
       return;

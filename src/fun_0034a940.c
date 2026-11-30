@@ -11,6 +11,6 @@ void FUN_0034a940(void)
     g_1dfbe92 = 0;
     g_1dfbe80 = 0;
     clearBuf_1de4380();
-    task_setOrCreate(FUN_0034a2a0, 1);
+    task_setOrCreate(net_recentListSelectDraw, 1);
     FUN_00343460(FUN_0034a990);
 }

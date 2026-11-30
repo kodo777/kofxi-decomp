@@ -20,7 +20,7 @@ void net_serverSelectLoop(void) {
     p2 = pad & 0xFFFF;
     if (p2 & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        FUN_00343580(FUN_00347fb0);
+        FUN_00343580(net_serverSelectQuitConfirmInit);
     }
     if (p2 & 0x2000) {
         FUN_0014e3f0(0x126, 0);
@@ -38,7 +38,7 @@ void net_serverSelectLoop(void) {
                 FUN_00343580(FUN_00347e30);
             }
         } else {
-            FUN_00343580(FUN_00347fb0);
+            FUN_00343580(net_serverSelectQuitConfirmInit);
         }
     }
 }

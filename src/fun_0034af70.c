@@ -28,7 +28,7 @@ void FUN_0034b030(void)
 {
     if (FUN_001a3420(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);
-        task_setOrCreate(FUN_0034a2a0, 1);
+        task_setOrCreate(net_recentListSelectDraw, 1);
         FUN_002099d0(net_recentListSelectLoop);
     }
 }

@@ -30,7 +30,7 @@ void net_listEditLoop(void)
     g_1de4378 = n;
     if (s & 0x2000) {
         FUN_0014e3f0(0x126, 0);
-        if (c == 3) FUN_00343580((void *)FUN_0034a160);
+        if (c == 3) FUN_00343580((void *)net_listDeleteConfirmInit);
         else e[m].b[0x20] = c - 1;
     } else if (s & 0x4000) {
         g_1de4378 = m;

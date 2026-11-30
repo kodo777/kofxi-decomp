@@ -6,8 +6,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern char FUN_003433f0[];
 extern char D_344000[];
 
-/* FUN_00347fb0 0x347FB0, 112 bytes */
-void FUN_00347fb0(void)
+/* net_serverSelectQuitConfirmInit 0x347FB0, 112 bytes */
+/* desc: Loads message 0x19, creates the menu/dialog tasks and installs net_serverSelectQuitConfirmLoop. */
+void net_serverSelectQuitConfirmInit(void)
 {
     int v = g_1de4378;
     g_1dfbe80 = v;

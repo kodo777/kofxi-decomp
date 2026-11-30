@@ -4,7 +4,7 @@ extern unsigned short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_setPendingScene(int, SceneFn);
 extern void FUN_002099d0(void (*)(void));
-extern void FUN_00349d20(void);
+extern void net_listNameConfirmInit(void);
 extern void FUN_0034a090(int);
 extern void FUN_00347a30(void);
 extern int g_1dfbe80;
@@ -16,7 +16,7 @@ void net_listDuplicateConfirmLoop(void)
 {
     if (FUN_001a3420(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);
-        net_setPendingScene((int)FUN_00349d20, FUN_0034a090);
+        net_setPendingScene((int)net_listNameConfirmInit, FUN_0034a090);
         g_1dfbe80 = g_1dfbe96;
         FUN_002099d0(FUN_00347a30);
     }

@@ -3,7 +3,8 @@
 extern int g_1dfbe80;
 
 /* fun_0034a040 0x34A040, 112 bytes */
-void FUN_0034a040(int idx)
+/* desc: Destroys the task stored in slot idx of a task-handle array and clears it. */
+void net_destroyTaskSlot(int idx)
 {
     int *p = &g_1dfbeb0 + idx;
 

@@ -10,7 +10,7 @@ void FUN_00348d80(void)
     g_9bd9c0 = 0;
     g_gameMode = 12;
     task_setOrCreate(FUN_003433f0, 0);
-    task_setOrCreate(FUN_00348bb0, 1);
+    task_setOrCreate(net_optionMenuDraw, 1);
     g_1dfbe90 = 0;
     FUN_00343460(net_optionMenuLoop);
 }

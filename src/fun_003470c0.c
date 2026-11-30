@@ -3,7 +3,7 @@
 extern unsigned short g_1dfbe96;
 extern void FUN_002099d0(SceneFn fn);
 extern void FUN_00347640(int);
-extern void FUN_0034b090(int);
+extern void net_categoryEnterFailConfirmInit(int);
 extern void FUN_0034f670(int);
 extern void FUN_0034f340(int);
 
@@ -19,7 +19,7 @@ void net_awaitReplyLoop(void)
                     FUN_002099d0(FUN_00347640);
                     return;
                 } else if (g_1ddfe72 == 0x3131) {
-                    FUN_002099d0(FUN_0034b090);
+                    FUN_002099d0(net_categoryEnterFailConfirmInit);
                     return;
                 } else if (g_1ddfe72 == 0x1121) {
                     if (g_1dedd90 && g_1dfbea9)

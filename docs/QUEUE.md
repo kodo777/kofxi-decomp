@@ -1201,7 +1201,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1189 | 0x3433f0 | FUN_003433f0 | 48 | rest | calls2 | 0020a3a0 0030d4f0 | matched | src/fun_003433f0.c |
 | 1190 | 0x344c70 | net_netcnfRequestEntryInit | 48 | rest | calls2 | 002099d0 00344ca0 | matched | src/fun_00344c70.c |
 | 1191 | 0x346460 | FUN_00346460 | 48 | rest | calls2 | 001a39a0 002099d0 | matched | src/fun_00346460.c |
-| 1192 | 0x34abb0 | FUN_0034abb0 | 48 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034abb0.c |
+| 1192 | 0x34abb0 | net_recentListSelectInit | 48 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034abb0.c |
 | 1193 | 0x350d90 | net_timeoutAbortExit | 48 | rest | calls2,rodata1 | 0010f948 00346c60 | matched | src/fun_00350d90.c |
 | 1194 | 0x351940 | net_startFightSync | 48 | rest | calls2 | 002099d0 00350d80 | matched | src/fun_00351940.c |
 | 1195 | 0x351fd0 | net_bootNtguiInit | 48 | rest | calls2 | 002099d0 00351f90 | matched | src/fun_00351fd0.c |
@@ -1322,12 +1322,12 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1310 | 0x347390 | FUN_00347390 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_00347390.c |
 | 1311 | 0x3473d0 | FUN_003473d0 | 64 | rest | calls2 | 0020fe58 00347260 | matched | src/fun_003473d0.c |
 | 1312 | 0x348550 | net_lobbyConnectInit | 64 | rest | calls2 | 00156350 task_setOrCreate | matched | src/fun_00348550.c |
-| 1313 | 0x348d40 | FUN_00348d40 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00348d40.c |
-| 1314 | 0x349200 | FUN_00349200 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00349200.c |
+| 1313 | 0x348d40 | net_optionMenuInit | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00348d40.c |
+| 1314 | 0x349200 | net_listMenuInit | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00349200.c |
 | 1315 | 0x349240 | FUN_00349240 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_00349240.c |
-| 1316 | 0x34b090 | FUN_0034b090 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b090.c |
-| 1317 | 0x34b3a0 | FUN_0034b3a0 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3a0.c |
-| 1318 | 0x34b3e0 | FUN_0034b3e0 | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3e0.c |
+| 1316 | 0x34b090 | net_categoryEnterFailConfirmInit | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b090.c |
+| 1317 | 0x34b3a0 | net_lobbyMenuInit | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3a0.c |
+| 1318 | 0x34b3e0 | net_lobbyMenuInitTop | 64 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_0034b3e0.c |
 | 1319 | 0x34f560 | net_searchFoundInit | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f560.c |
 | 1320 | 0x34f5a0 | FUN_0034f5a0 | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f5a0.c |
 | 1321 | 0x34f5e0 | net_searchNotFoundInit | 64 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034f5e0.c |
@@ -1462,13 +1462,13 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1450 | 0x347640 | FUN_00347640 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347640.c |
 | 1451 | 0x347690 | net_serverEntryFailConfirmLoop | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00347690.c |
 | 1452 | 0x349160 | net_runStoredScene | 80 | rest | calls2 | task_initPool 00156350 | matched | src/fun_00349160.c |
-| 1453 | 0x3491b0 | FUN_003491b0 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_003491b0.c |
-| 1454 | 0x34a040 | FUN_0034a040 | 80 | rest | calls1 | 00155ca0 | matched | src/fun_0034a040.c |
+| 1453 | 0x3491b0 | net_listMenuDraw | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_003491b0.c |
+| 1454 | 0x34a040 | net_destroyTaskSlot | 80 | rest | calls1 | 00155ca0 | matched | src/fun_0034a040.c |
 | 1455 | 0x34a940 | FUN_0034a940 | 80 | rest | calls3 | task_setOrCreate clearBuf_1de4380 00343460 | matched | src/fun_0034a940.c |
 | 1456 | 0x34b0d0 | net_categoryEnterFailConfirmLoop | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034b0d0.c |
-| 1457 | 0x34b120 | FUN_0034b120 | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b120.c |
+| 1457 | 0x34b120 | net_categoryQuitConfirmInit | 80 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034b120.c |
 | 1458 | 0x34b300 | FUN_0034b300 | 80 | rest | calls2 | 00129f70 002099d0 | matched | src/fun_0034b300.c |
-| 1459 | 0x34b350 | FUN_0034b350 | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
+| 1459 | 0x34b350 | net_lobbyMenuDraw | 80 | rest | calls3,rodata4 | 0020a460 0020e310 0020e910 | matched | src/fun_0034b350.c |
 | 1460 | 0x34f620 | net_searchResultConfirmLoop | 80 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0034f620.c |
 | 1461 | 0x350dc0 | net_tickTimeout | 80 | rest | calls1 | 002099d0 | matched | src/fun_00350dc0.c |
 | 1462 | 0x351970 | net_sendWinStreakLoop | 80 | rest | calls3 | 002099d0 002ed460 00350dc0 | matched | src/fun_00351970.c |
@@ -1571,9 +1571,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1559 | 0x345df0 | FUN_00345df0 | 96 | rest | calls4 | 001a48c0 002099d0 task_setOrCreate 00221a58 | matched | src/fun_00345df0.c |
 | 1560 | 0x3474f0 | FUN_003474f0 | 96 | rest | calls3 | task_setOrCreate 00300f30 00343460 | matched | src/fun_003474f0.c |
 | 1561 | 0x347dd0 | net_serverSelectStoreAddr | 96 | rest | calls2 | 00129f70 00156350 | matched | src/fun_00347dd0.c |
-| 1562 | 0x3499d0 | FUN_003499d0 | 96 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_003499d0.c |
-| 1563 | 0x349d20 | FUN_00349d20 | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00349d20.c |
-| 1564 | 0x34a160 | FUN_0034a160 | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
+| 1562 | 0x3499d0 | net_listEditInit | 96 | rest | calls2 | task_setOrCreate 00343460 | matched | src/fun_003499d0.c |
+| 1563 | 0x349d20 | net_listNameConfirmInit | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00349d20.c |
+| 1564 | 0x34a160 | net_listDeleteConfirmInit | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
 | 1565 | 0x3508e0 | net_sendRoomEnterRequest | 96 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003508e0.c |
 | 1566 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | matched | src/fun_00352ee0.c |
 | 1567 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
@@ -1675,7 +1675,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1663 | 0x3469c0 | FUN_003469c0 | 112 | rest | calls4 | 001a48c0 002099d0 task_setOrCreate 00343180 | matched | src/fun_003469c0.c |
 | 1664 | 0x347a30 | FUN_00347a30 | 112 | rest | calls3 | 001272d8 task_setOrCreate 00343460 | matched | src/fun_00347a30.c |
 | 1665 | 0x347e30 | FUN_00347e30 | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347e30.c |
-| 1666 | 0x347fb0 | FUN_00347fb0 | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347fb0.c |
+| 1666 | 0x347fb0 | net_serverSelectQuitConfirmInit | 112 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_00347fb0.c |
 | 1667 | 0x348340 | FUN_00348340 | 112 | rest | calls4 | 001272d8 0020d910 0020fe58 00347260 | matched | src/fun_00348340.c |
 | 1668 | 0x3487c0 | FUN_003487c0 | 112 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003487c0.c |
 | 1669 | 0x348d80 | FUN_00348d80 | 112 | rest | calls4 | 001a4610 001a4910 task_setOrCreate 00343460 | matched | src/fun_00348d80.c |
@@ -2575,7 +2575,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2563 | 0x320d60 | scene_GamePlayLoadAll | 400 | rest | calls22 | 0012edd0 0014b190 0014b510 slots_releaseAll 00150940 0015383 | matched | src/fun_00320d60.c |
 | 2564 | 0x32bbd0 | obj_scriptOpSpawnChildRandom | 400 | rest | calls2,fpu | 0019f230 0032aa30 | matched | src/fun_0032bbd0.c |
 | 2565 | 0x348960 | FUN_00348960 | 400 | rest | calls4,rodata2 | 0014e3f0 001a3420 00342a40 00343580 | parked | parked tier 20261127-082030: 94.9% -> 94.9% (no-gain) / batch note: best 94.9%: unsigned char cur = g_1dedd90+4 declared before the if is still best. Parked phase 2 tried: int cur + (unsigned char)cur at the call (93.9, 392 bytes, same entry order), (unsigned char)(g_1dedd90+4) inline in the call (86.2: g load sinks after the if), cur assigned after the if (86.2, same). Left: entry order (target D_3D58D0 addr first, then g_1dedd90, then g_3d4068) + andi a1 in beqz delay slot, and the dead andi 0x2000 after the 0x4000 block's b |
-| 2566 | 0x348bb0 | FUN_00348bb0 | 400 | rest | calls6,rodata24 | 0020a460 0020e310 0020e4c0 0020e790 0020e800 0020e910 | matched | src/fun_00348bb0.c |
+| 2566 | 0x348bb0 | net_optionMenuDraw | 400 | rest | calls6,rodata24 | 0020a460 0020e310 0020e4c0 0020e790 0020e800 0020e910 | matched | src/fun_00348bb0.c |
 | 2567 | 0x34b530 | FUN_0034b530 | 400 | rest | calls8,rodata8 | 0020a460 0020a660 0020dda0 0020de20 0020e310 0020e370 0020e4 | matched | src/fun_0034b530.c |
 | 2568 | 0x34f3d0 | FUN_0034f3d0 | 400 | rest | calls4 | 002099d0 0020d6c0 clearBuf_1de4380 0034a4e0 | matched | src/fun_0034f3d0.c |
 | 2569 | 0x354ba0 | challenge_judgeWinMaskF8 | 400 | rest | calls1 | 00354160 | matched | src/fun_00354ba0.c |
@@ -2643,7 +2643,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2631 | 0x33e170 | practice_applyRandomTeams | 448 | rest | calls4 | 0014b240 00311270 0033dfc0 0033e0b0 | matched | src/fun_0033e170.c |
 | 2632 | 0x3424c0 | scene_GalleryPlayDemo | 448 | rest | calls7 | dpmul dpdiv litodp dptoul 00128ef8 00156380 00301fd0 | matched | src/fun_003424c0.c |
 | 2633 | 0x346100 | FUN_00346100 | 448 | rest | calls6 | 00156350 001a48c0 002099d0 task_setOrCreate 00225ed8 00225ee | matched | src/fun_00346100.c |
-| 2634 | 0x34a2a0 | FUN_0034a2a0 | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
+| 2634 | 0x34a2a0 | net_recentListSelectDraw | 448 | rest | calls8,rodata16 | 0020a460 0020a660 0020dda0 0020e310 0020e370 0020e910 0020e9 | matched | src/fun_0034a2a0.c |
 | 2635 | 0x34ddd0 | FUN_0034ddd0 | 448 | rest | calls6,rodata2 | 0010f948 00127120 001272d8 0020fe58 00342eb0 00347260 | matched | src/fun_0034ddd0.c |
 | 2636 | 0x357030 | challenge_judgeComboKoHp38 | 448 | rest | calls1 | 0018a040 | matched | src/fun_00357030.c |
 | 2637 | 0x140c00 | com_startCommandOp | 464 | rest | calls5 | 0016a050 0016a220 0016a650 00171ab0 0018dc80 | matched | src/fun_00140c00.c |

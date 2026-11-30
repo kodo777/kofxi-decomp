@@ -11,9 +11,9 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern char D_3D58D0[];
 extern char D_3D5900[];
-extern void FUN_0034b120(void);
-extern void FUN_00348d40(void);
-extern void FUN_0034b3e0(void);
+extern void net_categoryQuitConfirmInit(void);
+extern void net_optionMenuInit(void);
+extern void net_lobbyMenuInitTop(void);
 extern void FUN_0034cd10(void);
 extern void FUN_00348af0(void);
 
@@ -29,14 +29,14 @@ void FUN_00348960(void)
     g_1dedd90 = sel;
     if ((unsigned short)pad & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        FUN_00343580((void *)FUN_0034b120);
+        FUN_00343580((void *)net_categoryQuitConfirmInit);
     } else if ((unsigned short)pad & 0x2000) {
         if (sel < 0) {
             FUN_0014e3f0(0x126, 0);
-            if (g_1dedd90 == -4) FUN_00343580((void *)FUN_00348d40);
-            if (g_1dedd90 == -3) FUN_00343580((void *)FUN_0034b3e0);
+            if (g_1dedd90 == -4) FUN_00343580((void *)net_optionMenuInit);
+            if (g_1dedd90 == -3) FUN_00343580((void *)net_lobbyMenuInitTop);
             if (g_1dedd90 == -2) FUN_00343580((void *)FUN_0034cd10);
-            if (g_1dedd90 == -1) FUN_00343580((void *)FUN_0034b120);
+            if (g_1dedd90 == -1) FUN_00343580((void *)net_categoryQuitConfirmInit);
         } else if (((struct Ent348 *)g_3d4068)[sel].a != 0) {
             FUN_0014e3f0(0x126, 0);
             FUN_00343580((void *)FUN_00348af0);

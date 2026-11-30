@@ -22,7 +22,7 @@ void net_listDeleteConfirmLoop(void)
             FUN_002099d0(FUN_00349970, g_1dfbe96);
         } else {
             g_1de4378 = g_1dfbe96;
-            FUN_002099d0(FUN_003499d0);
+            FUN_002099d0(net_listEditInit);
         }
     }
 }

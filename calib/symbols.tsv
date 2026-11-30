@@ -989,7 +989,7 @@
 0x1dfbe88	g_1dfbe88	-
 0x3d6f60	g_3d6f60	-
 0x3d6f68	g_3d6f68	-
-0x34a160	FUN_0034a160	-
+0x34a160	net_listDeleteConfirmInit	likely
 0x349a30	net_listSelectLoop	likely
 0x345cf0	net_awaitStatusChangeLoop	likely
 0x3d40a8	g_3d40a8	-
@@ -1003,7 +1003,7 @@
 0x348830	FUN_00348830	-
 0x347410	net_serverSelectInitFresh	guess
 0x347550	net_serverSelectInitKeepSel	guess
-0x34B350	FUN_0034b350	-
+0x34B350	net_lobbyMenuDraw	likely
 0x34B420	net_lobbyMenuLoop	likely
 0x4052f0	s_4052f0	-
 0x1DFBE96	g_1dfbe96	-
@@ -4826,3 +4826,17 @@
 0x344610	net_netcnfConfirmTimedWaitInit	likely
 0x344c70	net_netcnfRequestEntryInit	likely
 0x346c20	net_errorStartTask	likely
+0x347fb0	net_serverSelectQuitConfirmInit	likely
+0x348bb0	net_optionMenuDraw	likely
+0x348d40	net_optionMenuInit	likely
+0x3491b0	net_listMenuDraw	likely
+0x349200	net_listMenuInit	likely
+0x3499d0	net_listEditInit	likely
+0x349d20	net_listNameConfirmInit	likely
+0x34a040	net_destroyTaskSlot	guess
+0x34a2a0	net_recentListSelectDraw	likely
+0x34abb0	net_recentListSelectInit	likely
+0x34b090	net_categoryEnterFailConfirmInit	likely
+0x34b120	net_categoryQuitConfirmInit	likely
+0x34b3a0	net_lobbyMenuInit	likely
+0x34b3e0	net_lobbyMenuInitTop	guess

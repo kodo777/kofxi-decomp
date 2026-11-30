@@ -19,6 +19,6 @@ void net_recentAddConfirmLoop(void)
             net_recentAddToList();
         }
         g_1de4378 = g_1dfbe96;
-        FUN_002099d0(FUN_0034abb0);
+        FUN_002099d0(net_recentListSelectInit);
     }
 }

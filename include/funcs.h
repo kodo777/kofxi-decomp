@@ -1720,7 +1720,7 @@ void FUN_003476e0(int);                                                         
 void net_serverSelectStoreAddr(void);                                                                   /* 0x347DD0 */
 void FUN_00347e30(void);                                                                   /* 0x347E30 */
 void FUN_00347ea0(void);                                                                   /* 0x347EA0 */
-void FUN_00347fb0(void);                                                                   /* 0x347FB0 */
+void net_serverSelectQuitConfirmInit(void);                                                                   /* 0x347FB0 */
 void net_serverSelectQuitConfirmLoop(void);                                                                   /* 0x348020 */
 void net_serverSelectLoop(void);                                                                   /* 0x3480E0 */
 void FUN_00348250(void);                                                                   /* 0x348250 */
@@ -1732,26 +1732,26 @@ void FUN_00348650(void);                                                        
 void FUN_00348680(void);                                                                   /* 0x348680 */
 void FUN_003486d0(void);                                                                   /* 0x3486D0 */
 void FUN_00348740(void);                                                                   /* 0x348740 */
-void FUN_00348bb0(void);                                                                   /* 0x348BB0 */
-void FUN_00348d40(void);                                                                   /* 0x348D40 */
+void net_optionMenuDraw(void);                                                                   /* 0x348BB0 */
+void net_optionMenuInit(void);                                                                   /* 0x348D40 */
 void FUN_00348d80(void);                                                                   /* 0x348D80 */
 void net_optionMenuLoop(void);                                                                   /* 0x348DF0 */
 void net_runStoredScene(void);                                                                   /* 0x349160 */
-void FUN_003491b0(void);                                                                   /* 0x3491B0 */
+void net_listMenuDraw(void);                                                                   /* 0x3491B0 */
 void net_listMenuLoop(void);                                                                   /* 0x349280 */
 void FUN_00349390(void);                                                                   /* 0x349390 */
 void FUN_00349680(void);                                                                   /* 0x349680 */
 void FUN_00349950(void);                                                                   /* 0x349950 */
-void FUN_003499d0(void);                                                                   /* 0x3499D0 */
+void net_listEditInit(void);                                                                   /* 0x3499D0 */
 void net_listSelectLoop(void);                                                                   /* 0x349A30 */
 void net_listNameConfirmLoop(void);                                                                   /* 0x349D80 */
 void net_listDuplicateConfirmLoop(void);                                                                   /* 0x349EF0 */
 void FUN_00349f60(void);                                                                   /* 0x349F60 */
-void FUN_0034a040(int);                                                                    /* 0x34A040 */
+void net_destroyTaskSlot(int);                                                                    /* 0x34A040 */
 void net_clearRecentListEntry(void);                                                                   /* 0x34A0B0 */
-void FUN_0034a160(void);                                                                   /* 0x34A160 */
+void net_listDeleteConfirmInit(void);                                                                   /* 0x34A160 */
 void net_listDeleteConfirmLoop(void);                                                                   /* 0x34A1C0 */
-void FUN_0034a2a0(void);                                                                   /* 0x34A2A0 */
+void net_recentListSelectDraw(void);                                                                   /* 0x34A2A0 */
 int net_isNameInList(int, void *);                                                             /* 0x34A460 */
 unsigned char net_getNameListFlags(void *);                                                        /* 0x34A4E0 */
 unsigned char net_getNameListFlagsFiltered(void *);                                                        /* 0x34A590 */
@@ -1759,19 +1759,19 @@ int FUN_0034a710(int, void *);                                                  
 int FUN_0034a7d0(long);                                                                    /* 0x34A7D0 */
 void FUN_0034a940(void);                                                                   /* 0x34A940 */
 void FUN_0034a990(void);                                                                   /* 0x34A990 */
-void FUN_0034abb0(void);                                                                   /* 0x34ABB0 */
+void net_recentListSelectInit(void);                                                                   /* 0x34ABB0 */
 void net_recentListSelectLoop(void);                                                                   /* 0x34ABE0 */
 void FUN_0034acb0(void);                                                                   /* 0x34ACB0 */
 void net_recentAddConfirmLoop(void);                                                                   /* 0x34AEC0 */
 void net_recentAddToList(void);                                                                   /* 0x34AF70 */
 void FUN_0034b030(void);                                                                   /* 0x34B030 */
 void net_categoryEnterFailConfirmLoop(void);                                                                   /* 0x34B0D0 */
-void FUN_0034b120(void);                                                                   /* 0x34B120 */
+void net_categoryQuitConfirmInit(void);                                                                   /* 0x34B120 */
 void net_categoryQuitConfirmLoop(void);                                                                   /* 0x34B170 */
 void FUN_0034b230(void);                                                                   /* 0x34B230 */
 void FUN_0034b300(void);                                                                   /* 0x34B300 */
-void FUN_0034b3a0(void);                                                                   /* 0x34B3A0 */
-void FUN_0034b3e0(void);                                                                   /* 0x34B3E0 */
+void net_lobbyMenuInit(void);                                                                   /* 0x34B3A0 */
+void net_lobbyMenuInitTop(void);                                                                   /* 0x34B3E0 */
 void FUN_0034b530(void);                                                                   /* 0x34B530 */
 void FUN_0034b6c0(void);                                                                   /* 0x34B6C0 */
 void FUN_0034b870(void);                                                                   /* 0x34B870 */

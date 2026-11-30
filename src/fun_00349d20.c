@@ -6,8 +6,9 @@ extern void net_loadMessageFile(int, int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_344000[];
 
-/* FUN_00349d20 0x349D20, 96 bytes */
-void FUN_00349d20(void)
+/* net_listNameConfirmInit 0x349D20, 96 bytes */
+/* desc: Loads message 0x1B, creates the dialog task and installs net_listNameConfirmLoop. */
+void net_listNameConfirmInit(void)
 {
     int v = g_1dfbe80;
     g_1de4378 = v;
