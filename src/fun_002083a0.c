@@ -3,8 +3,8 @@ extern int FUN_00205960(int a, int b, int c);
 #include "menuctx.h"
 
 extern char g_9bea26[];
-extern int FUN_00342b80(int a, int b, int c);
-extern int FUN_00342af0(int a, int b, int c);
+extern int menu_stepIndexLeftRight(int a, int b, int c);
+extern int menu_stepIndexUpDown(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 
 /* FUN_002083a0 0x2083A0, 704 bytes */
@@ -39,9 +39,9 @@ void FUN_002083a0(int unused)
     s0 = g_menuCtx->f14;
     s1 = g_menuCtx->f18;
     if (g_menuCtx->f0 != 0xFF) {
-        g_menuCtx->f14 = FUN_00342b80(8, s0, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+        g_menuCtx->f14 = menu_stepIndexLeftRight(8, s0, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
     }
-    g_menuCtx->f18 = FUN_00342af0(7, g_menuCtx->f18, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+    g_menuCtx->f18 = menu_stepIndexUpDown(7, g_menuCtx->f18, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
     a2 = FUN_00208220();
     if ((unsigned)(g_menuCtx->f18 - 4) < 2) {
         if (g_menuCtx->f0 == 0xFF) {

@@ -3,8 +3,9 @@
 extern unsigned short g_9bea26, g_9bea32;
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00336880 0x336880, 160 bytes */
-void FUN_00336880(void)
+/* scene_SoundSettingsStepOutput 0x336880, 160 bytes */
+/* desc: Sound settings helper that cycles an 8-value option with left/right and plays the cursor sound. */
+void scene_SoundSettingsStepOutput(void)
 {
     unsigned int f = (unsigned short)(g_9bea26 | g_9bea32);
 

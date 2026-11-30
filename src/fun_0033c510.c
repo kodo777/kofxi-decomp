@@ -136,10 +136,10 @@ void pause_practiceMenuPage(void)
         }
         break;
     case 3:
-        FUN_0033d070();
+        practice_updateInputPalette();
         break;
     case 4:
-        FUN_0033d9b0();
+        practice_updateInputComposer();
         break;
     case 9:
         break;

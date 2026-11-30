@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern unsigned short *FUN_00153340(int idx);
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 
 /* FUN_00153370 0x153370, 176 bytes */
 unsigned short FUN_00153370(unsigned short idx)
@@ -16,7 +16,7 @@ unsigned short FUN_00153370(unsigned short idx)
 
     if (n >= idx) {
         tbl += idx * 4;
-        k = (short)(int)(4.0f * FUN_0019f230());
+        k = (short)(int)(4.0f * rand_gameUnitFloat());
         for (i = 0; i < 4; i++, k++) {
             v = tbl[k % 4];
             if (v != 0xffff) {

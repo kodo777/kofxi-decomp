@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned short *FUN_0018e360(unsigned short a, unsigned char b, unsigned char c);
+extern unsigned short *actor_getCharBattleTableEntry(unsigned short a, unsigned char b, unsigned char c);
 extern unsigned short g_361d00[];
 extern void FUN_0015c5b0(char *p);
 extern unsigned short g_361cf8[];
@@ -27,7 +27,7 @@ int FUN_0015f340(char *p, int a1)
         *(unsigned char *)(s1 + 0x19) &= 0x72;
         s0 = p + 0x314;
         if (*(unsigned short *)(s1 + 0x20) != 0xFFFF) {
-            e = FUN_0018e360(*(unsigned short *)(p + 0xea), 1, *(unsigned short *)(s1 + 0x20));
+            e = actor_getCharBattleTableEntry(*(unsigned short *)(p + 0xea), 1, *(unsigned short *)(s1 + 0x20));
             if (e == 0) {
                 e = g_361d00;
             }
@@ -53,7 +53,7 @@ int FUN_0015f340(char *p, int a1)
         }
         if (*(unsigned char *)(s1 + 0x14) >= *(unsigned char *)(s1 + 0x15)) {
             if (*(int *)(s1 + 8) & 8) {
-                FUN_00193e90((unsigned short *)(p + 0x314));
+                actor_clearBoxFlagBits12((unsigned short *)(p + 0x314));
                 *(unsigned char *)(s1 + 0x14) = 0;
                 *(unsigned char *)(s1 + 0x12) = 0;
                 if (*(unsigned short *)(s1 + 0xe) & 0xC000) {
@@ -72,8 +72,8 @@ int FUN_0015f340(char *p, int a1)
                 }
             }
             *(int *)(s1 + 8) |= 0x20;
-            FUN_0015f6d0(s1, FUN_0018d7c0(*(unsigned short *)(p + 0xea)), p + 0x29c, p, p + 0x314, a1, p);
-            FUN_00193e80((unsigned short *)(p + 0x314));
+            FUN_0015f6d0(s1, actor_getCharScriptBase(*(unsigned short *)(p + 0xea)), p + 0x29c, p, p + 0x314, a1, p);
+            actor_clearBoxFlagBit0((unsigned short *)(p + 0x314));
         }
         if (*(unsigned short *)(s1 + 0x20) != 0xFFFF) {
             *(unsigned short *)(s1 + 0x20) = 0xFFFF;
@@ -262,7 +262,7 @@ int FUN_0015f6d0(char *a, int b, char *c, char *d, char *e, int f, char *g)
         } while (more);
     }
     FUN_0015c5b0(g);
-    t = FUN_0018e360(*(unsigned short *)(g + 0xea), 0, *(unsigned char *)(a + 0x16) & 7);
+    t = actor_getCharBattleTableEntry(*(unsigned short *)(g + 0xea), 0, *(unsigned char *)(a + 0x16) & 7);
     if (t == 0) t = g_361cf8;
     w = t[0];
     *(unsigned char *)(e + 0x40) = w >> 8;

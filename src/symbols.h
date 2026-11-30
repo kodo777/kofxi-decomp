@@ -236,7 +236,7 @@ int FUN_0032cf90(void *p, int a);
 void file_setPackSlot(int idx, int val);
 extern int g_1dcf380,g_1dcf384, g_1dcf388, g_1dcf38c, g_1dcf390, g_1dcf394;
 extern int g_9bb840, g_9bb850, g_9bb848, g_9bbbf8, g_9bbbf0, g_9bbc00;
-extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object, not 8-aligned slots); file_clearResGroup(i) clears row 2-i, FUN_0018d710 returns [2][0] (layout confirmed, meaning unknown) */
+extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object, not 8-aligned slots); file_clearResGroup(i) clears row 2-i, snd_getGroup0SeTable returns [2][0] (layout confirmed, meaning unknown) */
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
 extern unsigned char g_415d28;
 void charRes_resetAll(void);   /* 0x18D430 */

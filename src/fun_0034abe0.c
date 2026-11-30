@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned int FUN_001a3420(int a, int b, int c);
-extern unsigned int FUN_00342a40(void *p, int a, int b);
+extern unsigned int menu_moveCursorByTable(void *p, int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_00343580(void *p);
 extern char FUN_00349200[];
@@ -14,7 +14,7 @@ void FUN_0034abe0(void)
     int s0 = FUN_001a3420(3, 2, 0) & 0xFFFF;
     unsigned short a1;
     int r;
-    r = FUN_00342a40(D_3D7680, (unsigned char)g_1de4378, s0) & 0xFF;
+    r = menu_moveCursorByTable(D_3D7680, (unsigned char)g_1de4378, s0) & 0xFF;
     a1 = s0;
     g_1de4378 = r;
     if (a1 & 0x4000) {

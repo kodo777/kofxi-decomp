@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int p);
-extern short FUN_0018a210(int p);
+extern short actor_getHealth(int p);
 
 /* com_checkHealthCond 0x13EF70, 432 bytes */
 /* desc: Script condition comparing own and opponent health against each other or fixed thresholds. */
@@ -15,8 +15,8 @@ int com_checkHealthCond(int kind, char *b)
     if (o == 0) {
         return 0;
     }
-    x = FUN_0018a210(*(int *)(b + 220));
-    y = FUN_0018a210(*(int *)(o + 220));
+    x = actor_getHealth(*(int *)(b + 220));
+    y = actor_getHealth(*(int *)(o + 220));
     switch (kind) {
     case 0:
         if (y < x) {

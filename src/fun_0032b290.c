@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 
 /* obj_scriptOpJumpRandom 0x32B290, 304 bytes */
 /* desc: Script opcode that requests one of four scripts chosen at random by weight. */
@@ -17,7 +17,7 @@ int obj_scriptOpJumpRandom(unsigned short *p, char *o)
     w[1] = p[4] & 0xff;
     w[2] = (p[5] >> 8) & 0xff;
     w[3] = p[5] & 0xff;
-    t = (unsigned short)(256.0f * FUN_0019f230());
+    t = (unsigned short)(256.0f * rand_gameUnitFloat());
     sum = 0;
     i = 0;
     do {

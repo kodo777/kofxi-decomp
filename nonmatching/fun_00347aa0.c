@@ -6,7 +6,7 @@ extern char s_3d4ad0[];
 extern char *g_3d4060;
 extern unsigned short g_3d4c58[];
 extern int FUN_001a3420(int, int, int);
-extern int FUN_00342a40(char *, int, int);
+extern int menu_moveCursorByTable(char *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(SceneFn);
 extern void FUN_00127120(void *, void *, int);
@@ -25,7 +25,7 @@ void FUN_00347aa0(void)
     unsigned short s;
     unsigned int q;
 
-    r = FUN_00342a40(s_3d4ad0, b & 0xff, pad);
+    r = menu_moveCursorByTable(s_3d4ad0, b & 0xff, pad);
     s = r & 0xff;
     q = (unsigned short)pad;
     if (q & 0x2000) {

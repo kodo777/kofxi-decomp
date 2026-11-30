@@ -65,7 +65,7 @@ void scene_SoundSettings(void)
             g_9cb26a = FUN_003367c0(*(signed char *)&g_9cb26a, 8);
             break;
         case 3:
-            FUN_00336880();
+            scene_SoundSettingsStepOutput();
             break;
         case 4:
             g_1dde7f8 = (signed char)FUN_003367c0(*(signed char *)&g_1dde7f8, 0x2f);

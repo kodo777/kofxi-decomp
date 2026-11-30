@@ -9,6 +9,6 @@ void net_authErrorDelayLoop(void)
 {
     g_1dfbe92 = g_1dfbe92 - 1;
     if (g_1dfbe92 == 0) {
-        FUN_002099d0(FUN_00312790);
+        FUN_002099d0(net_authErrorConfirmLoop);
     }
 }

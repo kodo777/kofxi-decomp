@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* fun_00180e00 0x180E00, 96 bytes */
-void FUN_00180e00(char *p, unsigned char flag)
+/* desc: For character 0x26 spawns an effect on contact when flagged, then clears the byte at +0xf7. */
+void actor_handleChar26Contact(char *p, unsigned char flag)
 {
     if (*(unsigned short *)(p + 0xea) == 0x26) {
         if (flag == 1) {

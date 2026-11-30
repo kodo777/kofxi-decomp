@@ -2,8 +2,9 @@
 
 extern unsigned char *actor_getCharBattleTable(int a, int b);
 
-/* FUN_0018e360 0x18E360, 160 bytes */
-unsigned char *FUN_0018e360(unsigned char a, unsigned char b, unsigned char c)
+/* actor_getCharBattleTableEntry 0x18E360, 160 bytes */
+/* desc: Returns the 6-byte entry of character battle table 3 or 4, or null. */
+unsigned char *actor_getCharBattleTableEntry(unsigned char a, unsigned char b, unsigned char c)
 {
     unsigned char *p;
     switch (b) {

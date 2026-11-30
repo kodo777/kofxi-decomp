@@ -2,8 +2,9 @@
 
 typedef struct { char pad[0x18]; int f18, f1c, f20, f24, f28, f2c; char b30, b31; char p[2]; int f34, f38, pad3c, f40, f44; } S160dd0;
 
-/* FUN_00160dd0 0x160DD0, 128 bytes */
-int FUN_00160dd0(short *p, S160dd0 *s, unsigned char k)
+/* actor_vecLoadOffset 0x160DD0, 128 bytes */
+/* desc: Movement-vector loader for a one-off position offset (high byte) on one axis, with velocity cleared. */
+int actor_vecLoadOffset(short *p, S160dd0 *s, unsigned char k)
 {
     short v = *p;
     switch (k) {

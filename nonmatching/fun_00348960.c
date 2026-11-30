@@ -6,7 +6,7 @@ struct Root348 { char pad[0xC8]; int unkC8; };
 
 extern struct Root348 *g_3d4068;
 extern int FUN_001a3420(int, int, int);
-extern int FUN_00342a40(void *, int, int);
+extern int menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern char D_3D58D0[];
@@ -25,7 +25,7 @@ void FUN_00348960(void)
     int sel;
     unsigned char cur = g_1dedd90 + 4;
     if (g_3d4068->unkC8 != 0) name = D_3D5900;
-    sel = (unsigned char)FUN_00342a40(name, cur, pad) - 4;
+    sel = (unsigned char)menu_moveCursorByTable(name, cur, pad) - 4;
     g_1dedd90 = sel;
     if ((unsigned short)pad & 0x4000) {
         FUN_0014e3f0(0x13E, 0);

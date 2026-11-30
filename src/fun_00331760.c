@@ -37,14 +37,14 @@ void FUN_00331760(void)
     case 2:
         g_1dde800 = (signed char)FUN_00336520((signed char)g_1dde800, 8);
         g_1dde808 = g_1dde800;
-        if (FUN_00336af0(0x2000, 3)) {
+        if (menu_checkButtonWithSound(0x2000, 3)) {
             g_9e9480 = ((g_9bea22 & 0x2000) != 0) ^ 1;
             g_1dde818 = 3;
             if (g_1dde808 == 7) {
                 g_1dde818 = 4;
             }
             g_1dde810 = 0;
-        } else if (FUN_00336af0(0x4000, 3)) {
+        } else if (menu_checkButtonWithSound(0x4000, 3)) {
             g_1dde818 = 4;
             g_1dde810 = 0;
         }

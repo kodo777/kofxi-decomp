@@ -5,13 +5,13 @@ extern int *FUN_00142270(char *a);
 extern void callQueueB_flush(char *a);
 extern void callQueueA_flush(char *a);
 extern void FUN_0015ef80(char *a, int b);
-extern void FUN_001614a0(char *a, char *b, int c);
-extern void FUN_00161a40(char *a);
-extern void FUN_00173920(char *a);
-extern void FUN_00186e10(char *a);
-extern void FUN_00193de0(char *a);
-extern void FUN_001897f0(char *a);
-extern void FUN_00189a50(char *a);
+extern void actor_updatePosition(char *a, char *b, int c);
+extern void actor_stepShake(char *a);
+extern void actor_addToDrawQueue(char *a);
+extern void actor_runPostUpdate(char *a);
+extern void actor_queueCollision(char *a);
+extern void actor_updateColorEffect(char *a);
+extern void actor_stepAnimSubScript(char *a);
 
 /* FUN_00144c70 0x144c70, 416 bytes */
 int FUN_00144c70(void *unused, Actor *p, int b)
@@ -29,8 +29,8 @@ int FUN_00144c70(void *unused, Actor *p, int b)
         p->s430 += (short)(p->s000 - p->s434);
         p->s432 += dy;
     }
-    FUN_001614a0(((char *)p), ((char *)p) + 0x268, p->b8c);
-    FUN_00161a40(((char *)p) + 0x5f8);
+    actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->b8c);
+    actor_stepShake(((char *)p) + 0x5f8);
     if (p->id & 0x1e03c00) {
         p->h43a = FUN_00142040(((char *)p));
     } else {
@@ -43,10 +43,10 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     FUN_00142040(((char *)p));
     callQueueB_flush(((char *)p));
     callQueueA_flush(((char *)p));
-    FUN_00173920(((char *)p));
-    FUN_00186e10(((char *)p));
-    FUN_00193de0(((char *)p));
-    FUN_001897f0(((char *)p));
-    FUN_00189a50(((char *)p));
+    actor_addToDrawQueue(((char *)p));
+    actor_runPostUpdate(((char *)p));
+    actor_queueCollision(((char *)p));
+    actor_updateColorEffect(((char *)p));
+    actor_stepAnimSubScript(((char *)p));
     return 0;
 }

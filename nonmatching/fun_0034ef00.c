@@ -4,7 +4,7 @@
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern int FUN_001a3420(int, int, int);
-extern int FUN_00342af0(int, int, int);
+extern int menu_stepIndexUpDown(int, int, int);
 extern void FUN_00343580(void *);
 extern void net_searchFoundInit(void);
 extern void FUN_0034f5a0(void);
@@ -62,7 +62,7 @@ void FUN_0034ef00(void)
     }
     if (cnt < g_1de4378) g_1de4378 = cnt;
     if (cnt != 0) {
-        g_1de4378 = FUN_00342af0((cnt + 1) & 0xFF, (unsigned char)g_1de4378, s1) & 0xFF;
+        g_1de4378 = menu_stepIndexUpDown((cnt + 1) & 0xFF, (unsigned char)g_1de4378, s1) & 0xFF;
     }
     if (s1 & 0x2000) {
         char *q = g_1de4378 * 0x4C + g_3d4088;

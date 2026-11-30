@@ -10,7 +10,7 @@ typedef struct {
     int t;
 } Emitter;
 
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 extern void fx_queueParticleLayers(Emitter *e, float a, float b);
 
 void FUN_00153ec0(void *arg)
@@ -20,8 +20,8 @@ void FUN_00153ec0(void *arg)
     Part *p;
     if (g_92f348 & 2) return;
     if (e->t-- == 0) {
-        e->dx = -10.0f * FUN_0019f230();
-        e->t = 60.0f * (5.0f * FUN_0019f230());
+        e->dx = -10.0f * rand_gameUnitFloat();
+        e->t = 60.0f * (5.0f * rand_gameUnitFloat());
     }
     i = 0;
     p = e->parts;
@@ -31,16 +31,16 @@ void FUN_00153ec0(void *arg)
         p->x += e->dx;
         if (i >= 70) {
             if (!(p->y < 704.0f) || p->x < 0.0f) {
-                p->y = 480.0f * FUN_0019f230() + (float)g_cam.viewTop;
-                p->x = 160.0f * FUN_0019f230() + (float)g_cam.viewRight;
-                if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
+                p->y = 480.0f * rand_gameUnitFloat() + (float)g_cam.viewTop;
+                p->x = 160.0f * rand_gameUnitFloat() + (float)g_cam.viewRight;
+                if (((int)(5.0f * rand_gameUnitFloat()) & 1) != 0) p->spd = 2.6f;
                 else p->spd = 11.8f;
             }
         } else {
             if (!(p->y < 704.0f) || p->x < 0.0f || !(p->x <= 1536.0f)) {
                 p->y = (float)g_cam.viewTop;
-                p->x = 1536.0f * FUN_0019f230();
-                if (((int)(5.0f * FUN_0019f230()) & 1) != 0) p->spd = 2.6f;
+                p->x = 1536.0f * rand_gameUnitFloat();
+                if (((int)(5.0f * rand_gameUnitFloat()) & 1) != 0) p->spd = 2.6f;
                 else p->spd = 11.8f;
             }
         }

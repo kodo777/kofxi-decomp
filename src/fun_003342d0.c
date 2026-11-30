@@ -80,13 +80,13 @@ void scene_DisplaySettings(void)
             break;
         case 1:
             g_1dde7f8 = g_9cb283 + 24;
-            t = FUN_00336920(g_1dde7f8, 48);
+            t = scene_DisplaySettingsStepValue(g_1dde7f8, 48);
             g_1dde7f8 = t;
             g_9cb283 = t - 24;
             break;
         case 2:
             g_1dde7f8 = g_9cb284 + 24;
-            t = FUN_00336920(g_1dde7f8, 48);
+            t = scene_DisplaySettingsStepValue(g_1dde7f8, 48);
             g_1dde7f8 = t;
             g_9cb284 = t - 24;
             break;

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00160ee0 0x160EE0, 160 bytes */
-int FUN_00160ee0(short *a, char *b, unsigned char mode)
+/* actor_vecLoadSwingAccel 0x160EE0, 160 bytes */
+/* desc: Movement-vector loader for oscillating motion with speed, acceleration and amplitude on one axis. */
+int actor_vecLoadSwingAccel(short *a, char *b, unsigned char mode)
 {
     int x = a[0];
     int y = a[1];

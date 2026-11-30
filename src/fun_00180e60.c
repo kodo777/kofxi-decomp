@@ -5,7 +5,7 @@ extern void actor_resetMoveState(void *p);
 extern short actor_applyHitEntry(void *a, int b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(void *a, int b, int c, unsigned short *out);
 extern void FUN_00180120(void *p);
-extern void FUN_00180e00(void *p, int f);
+extern void actor_handleChar26Contact(void *p, int f);
 extern void FUN_00180c40(void *p, int a, int b);
 extern void actor_clearContactRequests(void *p);
 extern void FUN_0017f860(void *p, int a);
@@ -48,7 +48,7 @@ short actor_checkContactType2(char *p)
         *(short *)(p + 0x50c) = r;
         if (r != -1) {
             FUN_00180120(p);
-            FUN_00180e00(p, c);
+            actor_handleChar26Contact(p, c);
         }
         *(unsigned int *)(p + 0x530) |= 1;
         *(unsigned char *)(p + 0x57e) = 0;

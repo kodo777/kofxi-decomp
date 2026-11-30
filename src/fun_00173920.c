@@ -1,7 +1,8 @@
 #include "symbols.h"
 extern void FUN_001a0560(void);
 
-void FUN_00173920(Actor *p)
+/* desc: Appends the actor to the 128-entry draw queue that actor_flushDrawQueue draws. */
+void actor_addToDrawQueue(Actor *p)
 {
     if (((int *)p) != 0) {
         if ((unsigned)g_9b6dc0 < 128) {

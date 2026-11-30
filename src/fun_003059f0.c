@@ -28,7 +28,7 @@ void pause_runPage(void);
 void FUN_00305a00(void);
 void pause_defaultMenuPage(void);
 void pause_challengeMenuPage(void);
-void FUN_003066e0(void);
+void pause_challengeRetryPromptPage(void);
 void pause_versusMenuPage(void);
 
 /* pause_runPage 0x3059F0, 16 bytes */
@@ -278,8 +278,9 @@ void pause_challengeMenuPage(void)
         }
     }
 }
-/* FUN_003066e0 0x3066E0, 336 bytes */
-void FUN_003066e0(void)
+/* pause_challengeRetryPromptPage 0x3066E0, 336 bytes */
+/* desc: Pause page with a Yes/No prompt that opens the challenge retry page on Yes. */
+void pause_challengeRetryPromptPage(void)
 {
     if (g_9bda40 > 0) {
         g_9bda40 = 300;

@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 
 /* obj_scriptOpSpawnChildRandom 0x32BBD0, 400 bytes */
 typedef struct { unsigned short v[6]; } In32bbd0;
@@ -19,11 +19,11 @@ int obj_scriptOpSpawnChildRandom(In32bbd0 *in, Sc32bbd0 *sc, int f)
         e[7] = in->v[3];
         e[5] = in->v[4];
         e[3] = in->v[5];
-        i = 2.0f * FUN_0019f230();
+        i = 2.0f * rand_gameUnitFloat();
         x = g_1dcf354;
-        x = (int)(2.0f * (x * FUN_0019f230())) - (unsigned short)x;
+        x = (int)(2.0f * (x * rand_gameUnitFloat())) - (unsigned short)x;
         y = g_1dcf356;
-        y = (int)(2.0f * (y * FUN_0019f230())) - (unsigned short)y;
+        y = (int)(2.0f * (y * rand_gameUnitFloat())) - (unsigned short)y;
         obj_createScriptTask(e[i + 6], e[i + 4], e[i + 2], (short)(g_1dcf350 + x), (short)(g_1dcf352 + y), f);
     }
     return 6;

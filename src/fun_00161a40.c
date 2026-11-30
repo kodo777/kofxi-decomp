@@ -8,8 +8,9 @@ typedef struct {
     short a, b;
 } Pos161;
 
-/* FUN_00161a40 0x161A40, 768 bytes */
-void FUN_00161a40(short *p)
+/* actor_stepShake 0x161A40, 768 bytes */
+/* desc: Steps the shake counter, applying the shake offsets on odd counts and zero otherwise. */
+void actor_stepShake(short *p)
 {
     int s = p[0];
     if (s != 0) {

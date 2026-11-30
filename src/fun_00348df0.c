@@ -2,7 +2,7 @@
 
 extern int g_3d64a0[];
 extern int FUN_001a3420();
-extern int FUN_00342af0(int, unsigned char, int);
+extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern void FUN_00343700(int, SceneFn);
@@ -14,9 +14,9 @@ void FUN_00348df0(void)
 {
     int s0 = FUN_001a3420(3, 2, 0) & 0xffff;
     if (g_1dfbea9 != 0) {
-        g_1de4378 = (unsigned char)FUN_00342af0(7, g_1de4378, s0);
+        g_1de4378 = (unsigned char)menu_stepIndexUpDown(7, g_1de4378, s0);
     } else {
-        g_1de4378 = g_3d64a0[(unsigned char)FUN_00342af0(7, g_1de4378, s0)];
+        g_1de4378 = g_3d64a0[(unsigned char)menu_stepIndexUpDown(7, g_1de4378, s0)];
     }
     s0 = (unsigned short)s0;
     if (s0 & 0x20) {

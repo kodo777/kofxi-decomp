@@ -21,7 +21,7 @@ typedef struct KO {
 extern unsigned char actor_isTaskRefStale(int v);
 extern short actor_checkContactType2(KO *o);
 extern short actor_checkContactType1(KO *o);
-extern short FUN_00180740(KO *o);
+extern short actor_checkActivationRequests(KO *o);
 extern void FUN_00182d40(KO *o, int a);
 extern void FUN_00187060(KO *o);
 
@@ -56,7 +56,7 @@ short FUN_00181ac0(KO *o)
     t = actor_checkContactType1(o);
     if (t != -1) r = t;
     FUN_00187060(o);
-    t = FUN_00180740(o);
+    t = actor_checkActivationRequests(o);
     if (t != -1) r = t;
     return r;
 }

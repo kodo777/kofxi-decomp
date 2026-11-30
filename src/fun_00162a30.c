@@ -19,8 +19,8 @@ typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsig
 typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
 extern Info *FUN_001559f0(void);
 extern Sub *side_getMemberActor(int a);
-extern void FUN_00173920(Obj *o);
-extern void FUN_00193de0(Obj *o);
+extern void actor_addToDrawQueue(Obj *o);
+extern void actor_queueCollision(Obj *o);
 
 void FUN_00162a30(Par *p)
 {
@@ -42,9 +42,9 @@ void FUN_00162a30(Par *p)
             o->b2FE = 0;
             FUN_00153520(o);
             if (info->h0C & 1) {
-                FUN_00173920(o);
+                actor_addToDrawQueue(o);
                 if (info->b10 & 2) {
-                    FUN_00193de0(o);
+                    actor_queueCollision(o);
                 }
             }
         }

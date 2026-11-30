@@ -1,15 +1,15 @@
 /* NON-MATCHING best attempt: best 96.3%: only diff is 6 dead branch-likely delay-slot copies kept by the target (li -193, sw 0x18, 2x lw 0x498, 2x move a0,s0), ours 632 vs 656 bytes. optsweep hint no_branch_likely on is a false lead (86.4%: target really uses beql). Also no gain: opt_returnloopdepthinstatementvalue on (96.3%), opt_repositioncode on (40.4%), opt_propagation off (94.0%), loop inlined into the body with direct goto tail from every exit (96.3%), diagnostic real return in the switch (93.9%, still no copies, so a return in a loop/switch is not the trigger here). Next: compare with matched neighbours 0x182xxx for a file-wide flag, or other pragma pairs (opt_dead_code off + peephole on etc.) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0017e790 FUN_0017e790_shared_h
+#define actor_stepAnimAndMove FUN_0017e790_shared_h
 #define actor_queueDraw FUN_0017e800_shared_h
 #define FUN_0017e810 FUN_0017e810_shared_h
 #include "symbols.h"
-#undef FUN_0017e790
+#undef actor_stepAnimAndMove
 #undef actor_queueDraw
 #undef FUN_0017e810
 #include "scene.h"
 
-extern void FUN_0017e790(char *, char *);
+extern void actor_stepAnimAndMove(char *, char *);
 extern void actor_queueDraw(char *);
 extern void FUN_0017e810(char *);
 extern void FUN_0017f860(char *, unsigned short);
@@ -45,7 +45,7 @@ void FUN_001829d0(char *arg)
 {
     char *o = *(char **)(arg + 0x10);
     int f;
-    FUN_0017e790(o, arg);
+    actor_stepAnimAndMove(o, arg);
     f = I(o, 0x530);
     if (f & 0xc0) {
         if (f & 0x40) {

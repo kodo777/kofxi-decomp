@@ -7,7 +7,7 @@ int FUN_0015ef80(Actor *p, int a1)
 {
     char *q = ((char *)p) + 0x268;
     if (p->flags270 & 8) {
-        FUN_0015eff0(q, FUN_0018d7c0(p->hea));
+        FUN_0015eff0(q, actor_getCharScriptBase(p->hea));
     }
     FUN_0015f340(((char *)p), a1);
     return 0;

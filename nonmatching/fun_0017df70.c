@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "scene.h"
 extern int pad_getSlotInput(int a, int b);
-extern void FUN_00160fd0(void *p);
+extern void actor_clearMoveVector(void *p);
 extern void side_directorRequestNextPhase(void *p);
 
 /* FUN_0017df70 0x17DF70, 864 bytes */
@@ -52,7 +52,7 @@ void FUN_0017df70(void *arg0)
                     *(short *)(q + 0xf2) = 0;
                     q[0xf6] = 2;
                 }
-                FUN_00160fd0(q);
+                actor_clearMoveVector(q);
                 *(short *)q = *t;
                 *(short *)(q + 2) = 0x2a0;
                 switch (sw) {

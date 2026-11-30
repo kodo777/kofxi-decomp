@@ -4,8 +4,9 @@ extern short FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 
-/* FUN_00312820 0x312820, 176 bytes */
-void FUN_00312820(void)
+/* net_authRetryPromptLoop 0x312820, 176 bytes */
+/* desc: Yes/No prompt after an authentication error that either restarts authentication or leaves. */
+void net_authRetryPromptLoop(void)
 {
     int v = FUN_001a3420(3, 0, 0);
     if (v & 0xa0) {

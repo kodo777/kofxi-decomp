@@ -2,8 +2,9 @@
 
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00328a50 0x328A50, 176 bytes */
-int FUN_00328a50(unsigned short *a, short *b)
+/* director_spriteOpPlaySound 0x328A50, 176 bytes */
+/* desc: Director sprite script op that plays a sound chosen by kind and id. */
+int director_spriteOpPlaySound(unsigned short *a, short *b)
 {
     unsigned short x = a[0];
     unsigned short y = a[1];

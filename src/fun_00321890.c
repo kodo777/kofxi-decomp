@@ -30,7 +30,7 @@ int FUN_00321890(short *a, S321890 *o, unsigned char k)
         o->v30 = 0;
         o->v24 = ((unsigned short *)a)[1] * 2;
         o->v20 = 2;
-        o->v10 = FUN_00161010(o->v10, o->v24);
+        o->v10 = math_mulFixed16(o->v10, o->v24);
         break;
     case 2:
         o->vc = 0;
@@ -39,7 +39,7 @@ int FUN_00321890(short *a, S321890 *o, unsigned char k)
         o->v34 = 0;
         o->v28 = ((unsigned short *)a)[1] * 2;
         o->v21 = 2;
-        o->v14 = FUN_00161010(o->v14, o->v28);
+        o->v14 = math_mulFixed16(o->v14, o->v28);
         break;
     }
     return 4;

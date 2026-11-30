@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018a210 0x18A210, 64 bytes */
-short FUN_0018a210(unsigned int a)
+/* actor_getHealth 0x18A210, 64 bytes */
+/* desc: Returns the side member's s08 value for the actor id, which the health checks use. */
+short actor_getHealth(unsigned int a)
 {
     return g_sides[(a & 0xc) >> 2].member[(a & 0x30) >> 4].s08;
 }

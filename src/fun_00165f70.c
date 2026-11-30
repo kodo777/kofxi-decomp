@@ -13,7 +13,7 @@ typedef struct {
 } Src165;
 
 extern unsigned short *actor_getCharParamTable(unsigned char a, unsigned char b);
-extern unsigned short *FUN_0018e360(int a, int b, unsigned char c);
+extern unsigned short *actor_getCharBattleTableEntry(int a, int b, unsigned char c);
 extern short actor_getCharHitValue(int a, int b, unsigned char c);
 
 /* FUN_00165f70 0x165F70, 720 bytes */
@@ -78,7 +78,7 @@ unsigned short FUN_00165f70(int a, int idx, Rec165 *o)
         case 3:
             o->w2 = v0;
             {
-                unsigned short *p = FUN_0018e360(a, 1, o->w2);
+                unsigned short *p = actor_getCharBattleTableEntry(a, 1, o->w2);
                 if (p) {
                     o->w0 = actor_getCharHitValue(a, 1, (((*p >> 8) & 0xff) - 1) & 0xff);
                 } else {

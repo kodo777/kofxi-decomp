@@ -2,8 +2,8 @@
 #include "menuctx.h"
 extern void FUN_0014e3f0(int, int);
 extern int scene_setCurrent(int);
-extern unsigned char FUN_00342af0(int a, int b, int c);
-extern unsigned char FUN_00342b80(int a, int b, int c);
+extern unsigned char menu_stepIndexUpDown(int a, int b, int c);
+extern unsigned char menu_stepIndexLeftRight(int a, int b, int c);
 
 extern unsigned short g_9bea26;
 extern unsigned short g_9bf242;
@@ -23,9 +23,9 @@ void FUN_002094c0(void)
     F24 = PAD0 & 0x800;
     FUN_002054b0();
     old = g_menuCtx->f68;
-    g_menuCtx->f68 = FUN_00342af0(3, old, PAD6);
+    g_menuCtx->f68 = menu_stepIndexUpDown(3, old, PAD6);
     if (old == g_menuCtx->f68) {
-        if (FUN_00342b80(3, 1, PAD6) != 1) {
+        if (menu_stepIndexLeftRight(3, 1, PAD6) != 1) {
             if (F24 != 0) {
                 FUN_00205650();
             } else {

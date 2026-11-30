@@ -2,8 +2,9 @@
 
 extern void FUN_0014e3f0(int a, int b);
 
-/* FUN_00342b80 0x342B80, 144 bytes */
-int FUN_00342b80(int n, int cur, unsigned short flags)
+/* menu_stepIndexLeftRight 0x342B80, 144 bytes */
+/* desc: Steps a wrapping index with left/right and plays the cursor sound when it changes. */
+int menu_stepIndexLeftRight(int n, int cur, unsigned short flags)
 {
     int c = cur & 0xff;
     int t;

@@ -3,8 +3,9 @@
 extern unsigned short g_9bea26, g_9bea32;
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00336920 0x336920, 128 bytes */
-int FUN_00336920(int a, int max)
+/* scene_DisplaySettingsStepValue 0x336920, 128 bytes */
+/* desc: Steps a display setting left or right within 0..max and plays the cursor sound. */
+int scene_DisplaySettingsStepValue(int a, int max)
 {
     int v = a;
     unsigned int f = (unsigned short)(g_9bea26 | g_9bea32);

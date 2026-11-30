@@ -32,8 +32,9 @@ typedef struct {
     int v74;
 } S161040;
 
-/* FUN_00161040 0x161040, 1120 bytes */
-void FUN_00161040(S161040 *p, void *unused, unsigned char mode)
+/* actor_stepMoveVector 0x161040, 1120 bytes */
+/* desc: Integrates the actor position by its movement vector, handling swing, friction and acceleration per axis. */
+void actor_stepMoveVector(S161040 *p, void *unused, unsigned char mode)
 {
     unsigned char flags;
     int px, py, t;
@@ -69,7 +70,7 @@ void FUN_00161040(S161040 *p, void *unused, unsigned char mode)
             px = px - p->v18 * 2;
         }
         if (p->c30 & 2) {
-            p->v18 = FUN_00161010(p->v18, p->v34);
+            p->v18 = math_mulFixed16(p->v18, p->v34);
         } else if (p->c30 & 1) {
             p->v18 += p->v20;
         }
@@ -109,7 +110,7 @@ void FUN_00161040(S161040 *p, void *unused, unsigned char mode)
             py = py - p->v1c * 2;
         }
         if (p->c31 & 2) {
-            p->v1c = FUN_00161010(p->v1c, p->v38);
+            p->v1c = math_mulFixed16(p->v1c, p->v38);
         } else if (p->c31 & 1) {
             p->v1c += p->v24;
         }
@@ -119,7 +120,7 @@ void FUN_00161040(S161040 *p, void *unused, unsigned char mode)
     p->y = py / 65536;
 
     if (p->c70) {
-        p->v68 = FUN_00161010(p->v68, p->v74);
+        p->v68 = math_mulFixed16(p->v68, p->v74);
     } else {
         p->v68 += p->v6c;
     }

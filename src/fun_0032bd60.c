@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* obj_scriptOpJumpAfterRandomFrames 0x32BD60, 176 bytes */
@@ -11,7 +11,7 @@ int obj_scriptOpJumpAfterRandomFrames(unsigned short *a, char *b)
     unsigned short x = a[1];
     unsigned short y = a[2];
     if (*(unsigned char *)(b + 628) & 2) {
-        *(unsigned short *)(b + 574) = x + (int)((float)(y - x) * FUN_0019f230());
+        *(unsigned short *)(b + 574) = x + (int)((float)(y - x) * rand_gameUnitFloat());
     }
     if (*(unsigned short *)(b + 572) >= *(unsigned short *)(b + 574)) {
         obj_scriptRequest(b, v);

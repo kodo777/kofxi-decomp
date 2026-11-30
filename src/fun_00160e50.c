@@ -28,8 +28,9 @@ typedef struct {
     int f60;
 } Out160e50;
 
-/* FUN_00160e50 0x160E50, 144 bytes */
-int FUN_00160e50(In160e50 *in, Out160e50 *out, unsigned char which)
+/* actor_vecLoadSwing 0x160E50, 144 bytes */
+/* desc: Movement-vector loader for oscillating motion (flag 0x10) with speed and amplitude on one axis. */
+int actor_vecLoadSwing(In160e50 *in, Out160e50 *out, unsigned char which)
 {
     int a = in->a;
     int b = in->b;

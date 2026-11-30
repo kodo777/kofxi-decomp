@@ -2,8 +2,9 @@
 
 extern unsigned char *side_getMemberActor(int a);
 
-/* FUN_00193de0 0x193DE0, 160 bytes */
-int FUN_00193de0(Actor *a)
+/* actor_queueCollision 0x193DE0, 160 bytes */
+/* desc: Adds the actor and its id to the 64-entry list that the pairwise collision pass consumes. */
+int actor_queueCollision(Actor *a)
 {
     int n;
     if (!(side_getMemberActor(a->id)[0x4f0] & 0x80) && !(a->h3a4 & 0x80) && (unsigned short)g_9bd198 < 64) {

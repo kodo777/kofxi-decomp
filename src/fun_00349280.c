@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int FUN_001a3420(int, int, int);
-extern int FUN_00342af0(int, unsigned char, int);
+extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
 extern int g_1dfbe88;
@@ -11,7 +11,7 @@ void FUN_00349280(void)
 {
     unsigned int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
     unsigned short b;
-    int r = FUN_00342af0(3, g_1de4378, pad) & 0xFF;
+    int r = menu_stepIndexUpDown(3, g_1de4378, pad) & 0xFF;
     b = pad;
     g_1de4378 = r;
     if (b & 0x4000) {

@@ -6,8 +6,8 @@ extern void FUN_002062f0(int a);
 
 extern char g_9bea26[];
 extern unsigned char D_3998A0[];
-extern int FUN_00342b80(int a, int b, int c);
-extern int FUN_00342af0(int a, int b, int c);
+extern int menu_stepIndexLeftRight(int a, int b, int c);
+extern int menu_stepIndexUpDown(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void FUN_00208290(void);
 
@@ -28,12 +28,12 @@ void FUN_00208770(void)
         }
     }
     if (B(0x61) == 0) {
-        B(0x62) = FUN_00342af0(5, B(0x62), *(unsigned short *)((char *)&g_9bea22 + g_9e9480 * 12));
+        B(0x62) = menu_stepIndexUpDown(5, B(0x62), *(unsigned short *)((char *)&g_9bea22 + g_9e9480 * 12));
     }
     switch (B(0x62)) {
     case 0:
         s0 = g_menuCtx->f0;
-        g_menuCtx->f0 = FUN_00342b80(0x30, s0, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+        g_menuCtx->f0 = menu_stepIndexLeftRight(0x30, s0, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
         g_menuCtx->f0 = FUN_00205860(s0, g_menuCtx->f0);
         B(0x4F1) = 0;
         B(0x4F8) = 0;
@@ -80,7 +80,7 @@ void FUN_00208770(void)
     case 4:
         B(0x4F8) = 0;
         if (B(0x61) != 0) {
-            B(0x63) = FUN_00342b80(2, B(0x63), *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+            B(0x63) = menu_stepIndexLeftRight(2, B(0x63), *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
         }
         if (*(unsigned short *)((char *)&g_9bea22 + g_9e9480 * 12) & 0x2000) {
             if (B(0x61) != 0) {

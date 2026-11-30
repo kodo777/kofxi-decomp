@@ -24,8 +24,9 @@ typedef struct ListEnt33d070 {
 
 #define LIST ((ListEnt33d070 *)(&g_9e8b10 + g_9e9730 * 0x4B4))
 
-/* FUN_0033d070 0x33D070, 2368 bytes */
-void FUN_0033d070(void)
+/* practice_updateInputPalette 0x33D070, 2368 bytes */
+/* desc: Practice input editor page that picks icons from a grid and inserts or overwrites them in the input list. */
+void practice_updateInputPalette(void)
 {
     ListEnt33d070 *e = LIST;
     unsigned short n;

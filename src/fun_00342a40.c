@@ -2,8 +2,9 @@
 
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00342a40 0x342A40, 176 bytes */
-unsigned char FUN_00342a40(unsigned char *p, unsigned char a, unsigned short f)
+/* menu_moveCursorByTable 0x342A40, 176 bytes */
+/* desc: Moves the cursor to the neighbour given by a four-direction table and plays the cursor sound. */
+unsigned char menu_moveCursorByTable(unsigned char *p, unsigned char a, unsigned short f)
 {
     unsigned char b = a;
     if (f & 0x10) {

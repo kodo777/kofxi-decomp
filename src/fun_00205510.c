@@ -3,7 +3,7 @@
 
 extern char g_9bea26[];
 extern void FUN_00203960(unsigned char *a, unsigned char *b, unsigned char *c, int d, int e);
-extern unsigned char FUN_00342b80(int a, int b, int c);
+extern unsigned char menu_stepIndexLeftRight(int a, int b, int c);
 
 /* FUN_00205510 0x205510, 320 bytes */
 void FUN_00205510(void)
@@ -12,13 +12,13 @@ void FUN_00205510(void)
     FUN_00203960(&a, &b, &c, g_menuCtx->f65, g_menuCtx->f64 + 1);
     switch (g_menuCtx->f68) {
     case 0:
-        a = FUN_00342b80(32, a, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+        a = menu_stepIndexLeftRight(32, a, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
         break;
     case 1:
-        b = FUN_00342b80(32, b, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+        b = menu_stepIndexLeftRight(32, b, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
         break;
     case 2:
-        c = FUN_00342b80(32, c, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
+        c = menu_stepIndexLeftRight(32, c, *(unsigned short *)(g_9bea26 + g_9e9480 * 12));
         break;
     }
     FUN_00203ba0(a, b, c, g_menuCtx->f65, g_menuCtx->f64 + 1);

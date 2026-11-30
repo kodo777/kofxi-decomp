@@ -45,7 +45,7 @@ void FUN_00321c80(S321c80 *o, short *p, int k)
             }
         }
         if (o->v20 & 2) {
-            o->v10 = FUN_00161010(o->v10, o->v24);
+            o->v10 = math_mulFixed16(o->v10, o->v24);
         } else if (o->v20 & 1) {
             o->v10 = o->v10 + o->v18;
         }
@@ -66,7 +66,7 @@ void FUN_00321c80(S321c80 *o, short *p, int k)
             }
         }
         if (o->v21 & 2) {
-            o->v14 = FUN_00161010(o->v14, o->v28);
+            o->v14 = math_mulFixed16(o->v14, o->v28);
         } else if (o->v21 & 1) {
             o->v14 = o->v14 + o->v1c;
         }

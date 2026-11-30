@@ -20,8 +20,9 @@ typedef struct List33d9b0 {
     unsigned short v[1];
 } List33d9b0;
 
-/* FUN_0033d9b0 0x33D9B0, 1008 bytes */
-void FUN_0033d9b0(void)
+/* practice_updateInputComposer 0x33D9B0, 1008 bytes */
+/* desc: Practice input editor page that composes one direction and button entry and writes it into the input list. */
+void practice_updateInputComposer(void)
 {
     List33d9b0 *e = (List33d9b0 *)(&g_9e8b10 + g_9e9730 * 0x4B4);
     unsigned short s0 = FUN_001a3420(g_9e9730, 2, 0);

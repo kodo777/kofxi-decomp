@@ -37,7 +37,7 @@ void challenge_closeBarsTask(int a)
             g_9e9730 = g_9e9720;
             *(int *)&g_1dde8e8 = 1;
             FUN_00301ae0(0, 9);
-            pause_setPage((void *)FUN_003066e0);
+            pause_setPage((void *)pause_challengeRetryPromptPage);
         }
     }
     if (g_1dde7e0 > 32) {

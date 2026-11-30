@@ -3,8 +3,9 @@
 extern void array_setS16(short *arr, int idx, short val);
 extern void FUN_001899a0(unsigned char *p);
 
-/* FUN_001897f0 0x1897F0, 416 bytes */
-void FUN_001897f0(Actor *p)
+/* actor_updateColorEffect 0x1897F0, 416 bytes */
+/* desc: Applies the colour effect code selected at +0x4f8 and counts down its timer, clearing it on expiry. */
+void actor_updateColorEffect(Actor *p)
 {
     switch (p->h4f8) {
     case 1:

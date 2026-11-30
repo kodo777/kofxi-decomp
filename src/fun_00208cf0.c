@@ -11,8 +11,8 @@ extern void FUN_00205c80(int, int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern unsigned char FUN_00208c60(int, int,unsigned short, int *);
 extern unsigned char FUN_00208bd0(unsigned char,unsigned char, unsigned short, int *);
-extern int FUN_00342af0(int, int, int);
-extern int FUN_00342b80(int, int, int);
+extern int menu_stepIndexUpDown(int, int, int);
+extern int menu_stepIndexLeftRight(int, int, int);
 /* FUN_00208cf0 0x208CF0, 2000 bytes */
 void FUN_00208cf0(void)
 {
@@ -54,10 +54,10 @@ void FUN_00208cf0(void)
         }
     } else {
         if (!(g_menuCtx->f61 & 2)) {
-            *s4 = FUN_00342b80(15, s0, (unsigned short)s5);
+            *s4 = menu_stepIndexLeftRight(15, s0, (unsigned short)s5);
         }
         if (!(g_menuCtx->f61 & 1)) {
-            *s3 = FUN_00342af0((unsigned char)s6, *s3, (unsigned short)s5);
+            *s3 = menu_stepIndexUpDown((unsigned char)s6, *s3, (unsigned short)s5);
         }
     }
     if ((s0 == 0 && *s4 == 14) || (s0 == 14 && *s4 == 0)) {
@@ -65,10 +65,10 @@ void FUN_00208cf0(void)
     }
     if (g_menuCtx->f18 != 0) {
         s5 = (unsigned short)s5;
-        if (FUN_00342af0(2, 0, s5) != 0) {
+        if (menu_stepIndexUpDown(2, 0, s5) != 0) {
             FUN_00205410();
         }
-        if (g_menuCtx->fC != 0 && FUN_00342b80(2, 0, s5) != 0 && g_menuCtx->f4F0 != 3) {
+        if (g_menuCtx->fC != 0 && menu_stepIndexLeftRight(2, 0, s5) != 0 && g_menuCtx->f4F0 != 3) {
             *s2 = 0;
             *s4 = 0;
             if (g_menuCtx->f1C == 0 && g_menuCtx->f4F0 != 3) {

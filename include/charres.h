@@ -10,7 +10,7 @@
 #define CHARRES_H
 typedef struct CharRes {
     int f00, f04, f08, f0c, f10, f14;
-    int f18;                   /* 0x18 returned by FUN_0018d7c0 (confirmed int) */
+    int f18;                   /* 0x18 returned by actor_getCharScriptBase (confirmed int) */
     int f1c;                   /* 0x1C returned by actor_getCharSpriteTable (confirmed int) */
     int f20;                   /* 0x20 returned by actor_getCharParamTableBase (confirmed int) */
     int f24;                   /* 0x24 returned by actor_getCharAnimAttrTable (confirmed int) */

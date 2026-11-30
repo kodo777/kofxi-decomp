@@ -1,13 +1,13 @@
 #include "symbols.h"
 
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 
 /* FUN_0014d900 0x14D900, 224 bytes */
 #pragma push
 #pragma opt_dead_code off
 int FUN_0014d900(int a)
 {
-  unsigned char n = 5.0f * FUN_0019f230();
+  unsigned char n = 5.0f * rand_gameUnitFloat();
   unsigned int i = (unsigned char) n;
   if (((int) i) >= 5)
   {

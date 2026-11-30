@@ -2,8 +2,9 @@
 
 extern void FUN_0014e3f0(int, int);
 
-/* FUN_00336af0 0x336AF0, 288 bytes */
-int FUN_00336af0(unsigned short a, char b)
+/* menu_checkButtonWithSound 0x336AF0, 288 bytes */
+/* desc: Tests the pressed buttons of either pad against a mask and plays the matching menu sound. */
+int menu_checkButtonWithSound(unsigned short a, char b)
 {
     if (b & 1) {
         if (g_9bea22 & a) {

@@ -2,8 +2,8 @@
 
 extern unsigned char *FUN_001559f0();
 extern unsigned char *side_getMemberActor();
-extern void FUN_00173920();
-extern void FUN_00193de0();
+extern void actor_addToDrawQueue();
+extern void actor_queueCollision();
 
 /* aft_ghostFadeTask 0x162C20, 272 bytes */
 /* desc: AFT ghost task that also lowers three byte values by 15 per frame */
@@ -29,9 +29,9 @@ void aft_ghostFadeTask(unsigned char *a0)
                 p[776] = p[776] - 15;
             }
             FUN_00153520(p);
-            FUN_00173920(p);
+            actor_addToDrawQueue(p);
             if (t[16] & 2) {
-                FUN_00193de0(p);
+                actor_queueCollision(p);
             }
         }
     }

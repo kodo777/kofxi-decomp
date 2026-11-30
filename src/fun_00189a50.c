@@ -12,7 +12,8 @@ typedef struct S189a50 {
     unsigned int flags498;
 } S189a50;
 
-void FUN_00189a50(S189a50 *p) {
+/* desc: Advances the animation sub-script pointer set by actor_setAnimSubScript and loads the next byte. */
+void actor_stepAnimSubScript(S189a50 *p) {
     unsigned char *c;
     if ((p->flags281 & 8) && (p->flags270 & 0x20)) {
         c = p->cur;

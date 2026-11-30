@@ -1,9 +1,9 @@
 #include "symbols.h"
-extern float FUN_0019f230(void);
+extern float rand_gameUnitFloat(void);
 /* FUN_0014d830 0x14D830, 208 bytes */
 int FUN_0014d830(int a)
 {
-    unsigned char t = 5.0f * FUN_0019f230();
+    unsigned char t = 5.0f * rand_gameUnitFloat();
     if (t >= 5) t = 0;
         switch (t) {
     case 0:

@@ -55,12 +55,12 @@ void scene_RecordsMenu(void)
         break;
     case 2:
         g_1dde808 = (signed char)FUN_00336520((signed char)g_1dde808, 6);
-        if (FUN_00336af0(0x2000, 3)) {
+        if (menu_checkButtonWithSound(0x2000, 3)) {
             g_1dde818 = 3;
             if (g_1dde808 == 5)
                 g_1dde818 = 4;
             g_1dde810 = 0;
-        } else if (FUN_00336af0(0x4000, 3)) {
+        } else if (menu_checkButtonWithSound(0x4000, 3)) {
             g_1dde818 = 4;
             g_1dde810 = 0;
         }

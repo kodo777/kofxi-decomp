@@ -85,7 +85,7 @@ extern void FUN_0018c780(O1810 *p, int a);
 extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
 extern void FUN_0017f860(O1810 *p, unsigned short a);
 extern int *FUN_00189f60(unsigned int a);
-extern void FUN_00180e00(O1810 *p, unsigned char flag);
+extern void actor_handleChar26Contact(O1810 *p, unsigned char flag);
 extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
@@ -233,7 +233,7 @@ short actor_checkContactType1(O1810 *o)
         } else {
             if (r != -1) {
                 FUN_00180130(o);
-                FUN_00180e00(o, k);
+                actor_handleChar26Contact(o, k);
                 g_sides[(s->fdc & 0xc) >> 2].b07++;
             }
             side_recordHitBonus(s, 0);

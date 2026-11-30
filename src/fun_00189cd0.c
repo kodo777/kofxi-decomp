@@ -34,7 +34,7 @@ void actor_initCommonWork(int a, short b, char *p)
     FUN_0012e8f0((short *)(p + 0x28c), FUN_0012e8c0(*(int *)(p + 0xdc)));
     FUN_00173ac0(p + 0x29c, 3);
     FUN_0015ed70(p + 0x268);
-    FUN_00160fd0(p);
+    actor_clearMoveVector(p);
     FUN_0017e9c0(p);
     actor_resetFxState(p);
     FUN_00141a70(p);

@@ -11,8 +11,9 @@ extern unsigned short pad_getSlotInput(int a, int b);
 extern void FUN_0015f070(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);
 
-/* FUN_00180740 0x180740, 1120 bytes */
-short FUN_00180740(char *a)
+/* actor_checkActivationRequests 0x180740, 1120 bytes */
+/* desc: Handles the pending activation request bits at +0x4f0 and returns the move id to start, or -1. */
+short actor_checkActivationRequests(char *a)
 {
     short r = -1;
     int k = 0x10f;

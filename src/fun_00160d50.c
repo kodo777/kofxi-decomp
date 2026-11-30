@@ -2,8 +2,9 @@
 
 typedef struct { char pad[0x18]; int f18, f1c, f20, f24, f28, f2c; char b30, b31; char p[2]; int f34, f38, pad3c, f40, f44; } S160d50;
 
-/* FUN_00160d50 0x160D50, 128 bytes */
-int FUN_00160d50(short *p, S160d50 *s, unsigned char k)
+/* actor_vecLoadMode8 0x160D50, 128 bytes */
+/* desc: Movement-vector loader that stores the raw value at +0x40/+0x44, zeroes speed and sets the axis flags to 8. */
+int actor_vecLoadMode8(short *p, S160d50 *s, unsigned char k)
 {
     short v = *p;
     switch (k) {

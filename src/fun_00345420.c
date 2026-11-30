@@ -3,7 +3,7 @@
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_00343580(void *);
-extern int FUN_00342b80(int, int, int);
+extern int menu_stepIndexLeftRight(int, int, int);
 extern void FUN_002099d0(void *, int);
 extern volatile unsigned char g_1de42f8;
 extern int g_1de42e0[];
@@ -26,7 +26,7 @@ void FUN_00345420(void)
     FUN_00343580(FUN_00344380);
     return;
   }
-  a1 = FUN_00342b80(g_1de42f8, (unsigned char) g_1de4378, s1) & 0xff;
+  a1 = menu_stepIndexLeftRight(g_1de42f8, (unsigned char) g_1de4378, s1) & 0xff;
   g_1de4378 = a1;
   while (g_1de42e0[a1] != 0)
   {
@@ -39,7 +39,7 @@ void FUN_00345420(void)
       a1 = a1 + 1;
       g_1de4378 = a1;
     }
-    a1 = FUN_00342b80(g_1de42f8, (unsigned char) g_1de4378, s1) & 0xff;
+    a1 = menu_stepIndexLeftRight(g_1de42f8, (unsigned char) g_1de4378, s1) & 0xff;
     g_1de4378 = a1;
   }
 

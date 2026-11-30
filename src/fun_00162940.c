@@ -2,8 +2,8 @@
 
 extern unsigned char *FUN_001559f0();
 extern unsigned char *side_getMemberActor();
-extern void FUN_00173920();
-extern void FUN_00193de0();
+extern void actor_addToDrawQueue();
+extern void actor_queueCollision();
 
 /* FUN_00162940 0x162940, 240 bytes */
 void FUN_00162940(unsigned char *a0)
@@ -25,9 +25,9 @@ void FUN_00162940(unsigned char *a0)
             p[726] = 0;
             p[766] = 0;
             FUN_00153520(p);
-            FUN_00173920(p);
+            actor_addToDrawQueue(p);
             if (t[16] & 2) {
-                FUN_00193de0(p);
+                actor_queueCollision(p);
             }
         }
     }
