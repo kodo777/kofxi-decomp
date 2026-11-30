@@ -20,7 +20,7 @@ void net_netcnfDeleteWaitLoop(void)
         } else {
             net_loadMessageFile(0x34);
             task_setOrCreate(D_343FF0, 1);
-            scene_setCurrentAndNext((int)FUN_00344610, (SceneFn)net_netcnfPromptInit);
+            scene_setCurrentAndNext((int)net_netcnfConfirmTimedWaitInit, (SceneFn)net_netcnfPromptInit);
         }
     }
 }

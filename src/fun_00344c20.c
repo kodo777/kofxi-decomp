@@ -10,5 +10,5 @@ extern char s_4050a0[];
 void net_netcnfRequestDevList(void)
 {
     FUN_001a8250(s_4050a0, 2, g_3d4000, g_1de4300);
-    scene_setCurrentAndNext((int)net_netcnfSyncWaitLoop, (SceneFn)FUN_00344c70);
+    scene_setCurrentAndNext((int)net_netcnfSyncWaitLoop, (SceneFn)net_netcnfRequestEntryInit);
 }

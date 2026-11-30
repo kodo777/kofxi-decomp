@@ -1644,16 +1644,16 @@ void FUN_00343740(int);                                                         
 void FUN_00343880(void);                                                                   /* 0x343880 */
 void FUN_00344030(void);                                                                   /* 0x344030 */
 void input_updateEdges(unsigned short, int);                                               /* 0x344040 */
-int FUN_003440d0(unsigned short *);                                                        /* 0x3440D0 */
+int net_exchangeInputFrame(unsigned short *);                                                        /* 0x3440D0 */
 void FUN_003441d0(void);                                                                   /* 0x3441D0 */
 void FUN_00344290(void);                                                                   /* 0x344290 */
 void FUN_00344310(void);                                                                   /* 0x344310 */
 void FUN_00344380(void);                                                                   /* 0x344380 */
 void FUN_00344530(void);                                                                   /* 0x344530 */
 void net_netcnfConfirmWaitLoop(void);                                                                   /* 0x3445C0 */
-void FUN_00344610(void);                                                                   /* 0x344610 */
+void net_netcnfConfirmTimedWaitInit(void);                                                                   /* 0x344610 */
 void net_netcnfConfirmTimedWaitLoop(void);                                                                   /* 0x344650 */
-void FUN_003446d0(unsigned short *);                                                       /* 0x3446D0 */
+void net_truncateNetcnfName(unsigned short *);                                                       /* 0x3446D0 */
 void FUN_003447d0(void);                                                                   /* 0x3447D0 */
 void net_netcnfPromptLoop(void);                                                                   /* 0x3448D0 */
 void net_netcnfRequestIfcCount(void);                                                                   /* 0x344A30 */
@@ -1661,7 +1661,7 @@ void net_netcnfRequestDevCount(void);                                           
 void net_netcnfRequestNetList(void);                                                                   /* 0x344AD0 */
 void net_netcnfRequestIfcList(void);                                                                   /* 0x344BD0 */
 void net_netcnfRequestDevList(void);                                                                   /* 0x344C20 */
-void FUN_00344c70(void);                                                                   /* 0x344C70 */
+void net_netcnfRequestEntryInit(void);                                                                   /* 0x344C70 */
 void net_netcnfRequestEntry(void);                                                                   /* 0x344CA0 */
 void FUN_00344d10(void);                                                                   /* 0x344D10 */
 void net_netcnfCheckEntries(void);                                                                   /* 0x344D70 */
@@ -1705,7 +1705,7 @@ void FUN_00346a30(void);                                                        
 void net_reconnectPromptLoop(void);                                                                   /* 0x346A70 */
 void FUN_00346b20(void);                                                                   /* 0x346B20 */
 void net_reconnectQuitConfirmLoop(void);                                                                   /* 0x346B70 */
-void FUN_00346c20(void);                                                                   /* 0x346C20 */
+void net_errorStartTask(void);                                                                   /* 0x346C20 */
 void net_abortSession(int);                                                                    /* 0x346C60 */
 void net_abortCleanupStub(void);                                                                   /* 0x346F10 */
 int net_getSessionState(void);                                                                    /* 0x346F20 */

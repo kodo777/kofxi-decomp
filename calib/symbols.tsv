@@ -4821,3 +4821,8 @@
 0x30d500	stage_drawFrame	likely
 0x343700	net_setPendingScene	likely
 0x34a460	net_isNameInList	likely
+0x3440d0	net_exchangeInputFrame	likely
+0x3446d0	net_truncateNetcnfName	guess
+0x344610	net_netcnfConfirmTimedWaitInit	likely
+0x344c70	net_netcnfRequestEntryInit	likely
+0x346c20	net_errorStartTask	likely

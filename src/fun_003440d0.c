@@ -4,8 +4,10 @@ extern void FUN_002ed718(int, void *, int, int);
 
 extern unsigned short g_1ddeae0;
 
-/* FUN_003440d0 0x3440D0, 256 bytes */
-int FUN_003440d0(unsigned short *p)
+/* net_exchangeInputFrame 0x3440D0, 256 bytes */
+/* desc: Sends the local pad word, receives both peers' words via input_updateEdges, and aborts the session after 600 frames
+ * without a reply. */
+int net_exchangeInputFrame(unsigned short *p)
 {
     if (g_9e9478 & 0xFE000000) {
         g_1ddeae0 = *p;

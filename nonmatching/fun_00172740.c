@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.6%: early return; at top (mode==14&&a!=0, a>=2), after FUN_003440d0 and after tail p[5]=p[2] keeps CW's dead branch-likely copies (94.2->96.6, length now equal; tip 'return keeps dead copies'). Only left: andi v1,v0,0xffff right after jal and lui/lhu g_sceneId scheduled before sll a0,a3,3 (ours: andi+lhu after addu). Tried this round: #pragma no_branch_likely on (layout right, loses all beqzl), opt_repositioncode on (40%). Next: pad/p computation order, p via char* offset, g_sceneId into a local before p */
+/* NON-MATCHING best attempt: best 96.6%: early return; at top (mode==14&&a!=0, a>=2), after net_exchangeInputFrame and after tail p[5]=p[2] keeps CW's dead branch-likely copies (94.2->96.6, length now equal; tip 'return keeps dead copies'). Only left: andi v1,v0,0xffff right after jal and lui/lhu g_sceneId scheduled before sll a0,a3,3 (ours: andi+lhu after addu). Tried this round: #pragma no_branch_likely on (layout right, loses all beqzl), opt_repositioncode on (40%). Next: pad/p computation order, p via char* offset, g_sceneId into a local before p */
 #include "symbols.h"
 
 extern unsigned short g_charTbl[];
@@ -7,7 +7,7 @@ extern unsigned short FUN_001a28b0(int, int);
 extern unsigned short FUN_0033b4f0(int, int);
 
 /* FUN_00172740 0x172740, 720 bytes
- * best 96.6% (2026-11-25): early `return;`s (top, after FUN_003440d0, tail p[5]=p[2]) keep CW's dead
+ * best 96.6% (2026-11-25): early `return;`s (top, after net_exchangeInputFrame, tail p[5]=p[2]) keep CW's dead
  * branch-likely copies, so length and branches match. Left: target schedules `andi v1,v0,0xffff` right
  * after the jal and `lui/lhu g_sceneId` before `sll a0,a3,3`; ours puts andi and the lhu after the addu.
  * Tried: no_branch_likely on (length right but loses beqzl), opt_repositioncode on (40%). */
@@ -48,7 +48,7 @@ void FUN_00172740(int a)
     }
     if (g_9e9478 & 0xFE000000) {
         if (g_9e9480 == a)
-            FUN_003440d0(&out);
+            net_exchangeInputFrame(&out);
         return;
     }
     p[1] = p[2];
