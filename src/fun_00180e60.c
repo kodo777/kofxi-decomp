@@ -6,7 +6,7 @@ extern short actor_applyHitEntry(void *a, int b, unsigned char c, unsigned short
 extern short actor_applyAttackEntry(void *a, int b, int c, unsigned short *out);
 extern void FUN_00180120(void *p);
 extern void actor_handleChar26Contact(void *p, int f);
-extern void FUN_00180c40(void *p, int a, int b);
+extern void actor_applyContactStateOverride(void *p, int a, int b);
 extern void actor_clearContactRequests(void *p);
 extern void FUN_0017f860(void *p, int a);
 extern void side_recordHitBonus(void *p, int a);
@@ -53,7 +53,7 @@ short actor_checkContactType2(char *p)
         *(unsigned int *)(p + 0x530) |= 1;
         *(unsigned char *)(p + 0x57e) = 0;
         *(unsigned char *)(p + 0x57d) = 0;
-        FUN_00180c40(p, *(unsigned char *)(p + 0x57d), 0);
+        actor_applyContactStateOverride(p, *(unsigned char *)(p + 0x57d), 0);
         actor_clearContactRequests(p);
         *(unsigned short *)(p + 0x534) = sp & ~0x40;
         FUN_0017f860(p, *(unsigned short *)(p + 0x534));
@@ -82,7 +82,7 @@ short actor_checkContactType2(char *p)
         }
         *(unsigned char *)(p + 0x57e) = 0;
         *(unsigned char *)(p + 0x57d) = 0;
-        FUN_00180c40(p, *(unsigned char *)(p + 0x57d), 0);
+        actor_applyContactStateOverride(p, *(unsigned char *)(p + 0x57d), 0);
         actor_clearContactRequests(p);
         return r;
     }

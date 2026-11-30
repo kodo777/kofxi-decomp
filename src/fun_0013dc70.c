@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int p);
-extern int FUN_00183570(char *o, int v);
+extern int com_isMemberAttackInRange(char *o, int v);
 
 /* com_getSituationIndex 0x13DC70, 144 bytes */
 /* desc: Builds a 0-7 index from own airborne state, opponent airborne state and presence of an opposing projectile. */
@@ -21,7 +21,7 @@ int com_getSituationIndex(char *a)
     if (*(unsigned int *)(o + 0x490) & 0x2000) {
         r += 2;
     }
-    if (FUN_00183570(a, f)) {
+    if (com_isMemberAttackInRange(a, f)) {
         r += 1;
     }
     return r;

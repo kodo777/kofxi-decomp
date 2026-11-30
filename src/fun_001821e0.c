@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001821e0 0x1821E0, 224 bytes */
-int FUN_001821e0(char *a)
+/* actor_branchCondLinkAtStageEdge 0x1821E0, 224 bytes */
+/* desc: Succeeds when the linked actor is at the stage margin in its movement direction or does not exist. */
+int actor_branchCondLinkAtStageEdge(char *a)
 {
     char *p;
     signed char dir;

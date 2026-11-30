@@ -9,8 +9,9 @@ typedef struct S181 {
     unsigned char f8c;
 } S181;
 
-/* FUN_00181e70 0x181E70, 208 bytes */
-int FUN_00181e70(S181 *p)
+/* actor_branchCondHitCamEdge 0x181E70, 208 bytes */
+/* desc: Succeeds when the actor reaches the camera margin in its movement direction, clamping it and stopping horizontal speed. */
+int actor_branchCondHitCamEdge(S181 *p)
 {
     int a = p->v18;
     char dir;

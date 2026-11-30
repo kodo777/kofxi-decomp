@@ -82,7 +82,7 @@ extern void FUN_00180130(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void FUN_001800f0(O1810 *p);
 extern void FUN_0018c780(O1810 *p, int a);
-extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
+extern void actor_applyContactStateOverride(O1810 *p, unsigned char a, unsigned char b);
 extern void FUN_0017f860(O1810 *p, unsigned short a);
 extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_handleChar26Contact(O1810 *p, unsigned char flag);
@@ -207,7 +207,7 @@ short actor_checkContactType1(O1810 *o)
             FUN_0018c780(o, 1);
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
-            FUN_00180c40(o, o->f57d, 0);
+            actor_applyContactStateOverride(o, o->f57d, 0);
             actor_clearContactRequests(o);
             o->f534 = 0;
             FUN_0017f860(o, o->f534);
@@ -221,7 +221,7 @@ short actor_checkContactType1(O1810 *o)
             FUN_0018c780(o, 2);
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
-            FUN_00180c40(o, o->f57d, 0);
+            actor_applyContactStateOverride(o, o->f57d, 0);
             actor_clearContactRequests(o);
             if (!(o->f36e & 0x10)) {
                 if (s->f5dc)
@@ -242,7 +242,7 @@ short actor_checkContactType1(O1810 *o)
             if (o->f530 & 0x1000) {
                 FUN_0018c780(o, 0);
                 o->f57d = 0;
-                FUN_00180c40(o, o->f57d, 0);
+                actor_applyContactStateOverride(o, o->f57d, 0);
                 actor_clearContactRequests(o);
                 k = (s->f27f & 0xf0) >> 4;
                 n = k;
@@ -254,7 +254,7 @@ short actor_checkContactType1(O1810 *o)
                 }
             } else {
             FUN_0018c780(o, 0);
-            FUN_00180c40(o, o->f57d, flags);
+            actor_applyContactStateOverride(o, o->f57d, flags);
             actor_clearContactRequests(o);
             k = (s->f27f & 0xf0) >> 4;
             if (o->f57d)
@@ -314,7 +314,7 @@ short actor_checkContactType1(O1810 *o)
                 o->f39a++;
         }
         o->f57d = actor_lookupHitStopValue(o, 1, 0);
-        FUN_00180c40(o, o->f57d, 0);
+        actor_applyContactStateOverride(o, o->f57d, 0);
     }
     actor_clearContactRequests(o);
     return r;

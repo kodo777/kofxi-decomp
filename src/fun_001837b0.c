@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001837b0 0x1837B0, 384 bytes */
-int FUN_001837b0(char *self, int side)
+/* actor_getIncomingGuardClass 0x1837B0, 384 bytes */
+/* desc: Returns the highest byte 0x4EA among the side's active attackers, remembering it on the actor. */
+int actor_getIncomingGuardClass(char *self, int side)
 {
     int i;
     int j;

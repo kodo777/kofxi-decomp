@@ -39,7 +39,7 @@ typedef struct XRec { XEnt *a; XEnt *s2; XEnt *s1; int p0c, p10; unsigned short 
 typedef struct XBlk { char pad[0x78]; struct { int pad[4]; int i10; } *p[3]; char pad84[0x248 - 0x84]; } XBlk;
 extern void actor_resetContactState(XEnt *);
 extern int FUN_001601b0(void *);
-extern void FUN_00181a20(int);
+extern void actor_flipLinkedPairFacing(int);
 
 /* desc: Walks the table of linked actor records and copies positions and facing between the paired actors. */
 void actor_updateLinkedPairs(void)
@@ -161,5 +161,5 @@ void actor_updateLinkedPairs(void)
     for (i = 0; i < 4; i++)
         for (j = 0; j < 3; j++)
             if (g_sides[i].memberPtr[j])
-                FUN_00181a20(g_sides[i].memberPtr[j][4]);
+                actor_flipLinkedPairFacing(g_sides[i].memberPtr[j][4]);
 }

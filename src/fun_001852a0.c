@@ -2,12 +2,13 @@
 extern void FUN_001854f0(unsigned char *p, int v);
 extern int side_countRemainingMembers(int v);
 
-/* FUN_001852a0 0x1852A0, 144 bytes */
-void FUN_001852a0(int *arg0)
+/* side_checkPartnerCallRequest 0x1852A0, 144 bytes */
+/* desc: Takes a pending partner call request and starts it when all team members remain. */
+void side_checkPartnerCallRequest(int *arg0)
 {
   int new_var;
   unsigned char *p = (unsigned char *) arg0[4];
-  short idx = FUN_00185330(p);
+  short idx = side_takePartnerCallRequest(p);
   new_var = idx;
   if (new_var >= 0)
   {

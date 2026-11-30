@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00184700 0x184700, 176 bytes */
-void FUN_00184700(char *p)
+/* actor_resetFlagHandlers 0x184700, 176 bytes */
+/* desc: Clears the actor's active flag mask and all 32 flag handler records. */
+void actor_resetFlagHandlers(char *p)
 {
     int i;
     *(int *)(p + 0xf8) = 0;

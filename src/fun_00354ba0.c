@@ -14,7 +14,7 @@ int challenge_judgeWinMaskF8(void)
     case 1:
         break;
     }
-    return FUN_00354160();
+    return challenge_checkMatchResult();
 }
 
 /* 0x354BF0 */
@@ -29,7 +29,7 @@ int func_00354BF0(void)
     case 1:
         break;
     }
-    return FUN_00354160();
+    return challenge_checkMatchResult();
 }
 
 /* 0x354C40 */

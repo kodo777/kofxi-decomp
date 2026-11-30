@@ -1,7 +1,8 @@
 #include "symbols.h"
 #include "camera.h"
 
-int FUN_00181f40(char *a)
+/* desc: Succeeds when the linked actor is at the camera margin in its movement direction or does not exist. */
+int actor_branchCondLinkAtCamEdge(char *a)
 {
   char *p;
   signed char dir;

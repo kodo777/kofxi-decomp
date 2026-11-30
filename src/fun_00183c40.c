@@ -27,8 +27,8 @@ extern int FUN_001601a0(void *p);
 extern void FUN_0017f860(Act *a, int b);
 extern void actor_startPartnerAnim(Act *a);
 extern unsigned short side_getH12(int a);
-extern int FUN_001837b0(Act *a, int side);
-extern int FUN_00183740(Act *a, int side);
+extern int actor_getIncomingGuardClass(Act *a, int side);
+extern int com_isAnyAttackInRange(Act *a, int side);
 
 /* FUN_00183c40 0x183C40, 2208 bytes */
 void FUN_00183c40(void)
@@ -85,10 +85,10 @@ void FUN_00183c40(void)
                 } else {
                     s2 = 0;
                 }
-                s0 = FUN_001837b0(s3, i);
+                s0 = actor_getIncomingGuardClass(s3, i);
                 mode = actor_getAnimGroup(s3);
                 if (mode == 4) {
-                    if (FUN_00183740(s3, i)) {
+                    if (com_isAnyAttackInRange(s3, i)) {
                         if (s2 == 1) {
                             s3->hF0 = T[s0][0];
                         } else if (s2 == 2) {
@@ -136,13 +136,13 @@ void FUN_00183c40(void)
                 } else if (mode == 0) {
                     if (FUN_001601a0(q)) {
                         if (s2 == 1) {
-                            if (!FUN_00183740(s3, i)) {
+                            if (!com_isAnyAttackInRange(s3, i)) {
                                 s3->hF0 = T[s0][3];
                             } else {
                                 s3->hF0 = T[s0][1];
                             }
                         } else if (s2 == 2) {
-                            if (!FUN_00183740(s3, i)) {
+                            if (!com_isAnyAttackInRange(s3, i)) {
                                 s3->hF0 = T[s0][7];
                             } else {
                                 s3->hF0 = T[s0][5];
@@ -160,7 +160,7 @@ void FUN_00183c40(void)
                         }
                     }
                 } else if (mode == 1) {
-                    if (!FUN_00183740(s3, i)) {
+                    if (!com_isAnyAttackInRange(s3, i)) {
                         if (s2 == 1 && s3->hEC != T[s0][3]) {
                             s3->hF0 = T[s0][3];
                         } else if (s2 == 2 && s3->hEC != T[s0][7]) {
@@ -179,7 +179,7 @@ void FUN_00183c40(void)
                     }
                 } else if (mode == 3) {
                     if (FUN_001601a0(s3->f268)) {
-                        if (FUN_00183740(s3, i)) {
+                        if (com_isAnyAttackInRange(s3, i)) {
                             if (s2 == 1) {
                                 s3->hF0 = T[s0][0];
                             } else if (s2 == 2) {
@@ -204,7 +204,7 @@ void FUN_00183c40(void)
                                 s3->hF0 = 0;
                             }
                         }
-                    } else if (FUN_00183740(s3, i)) {
+                    } else if (com_isAnyAttackInRange(s3, i)) {
                         if (s2 == 1 && s3->hEC != T[s0][3]) {
                             s3->hF0 = T[s0][0];
                         } else if (s2 == 2 && s3->hEC != T[s0][7]) {

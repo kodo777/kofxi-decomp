@@ -2,16 +2,16 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_stepAnimAndMove FUN_0017e790_shared_h
 #define actor_queueDraw FUN_0017e800_shared_h
-#define FUN_0017e810 FUN_0017e810_shared_h
+#define actor_finishFrameUpdate FUN_0017e810_shared_h
 #include "symbols.h"
 #undef actor_stepAnimAndMove
 #undef actor_queueDraw
-#undef FUN_0017e810
+#undef actor_finishFrameUpdate
 #include "scene.h"
 
 extern void actor_stepAnimAndMove(char *, char *);
 extern void actor_queueDraw(char *);
-extern void FUN_0017e810(char *);
+extern void actor_finishFrameUpdate(char *);
 extern void FUN_0017f860(char *, unsigned short);
 extern void FUN_00182d40(char *, int);
 
@@ -112,5 +112,5 @@ tail:
     if (!(I(o, 0x494) & 0x8000000)) {
         FUN_00182d40(o, 0);
     }
-    FUN_0017e810(o);
+    actor_finishFrameUpdate(o);
 }

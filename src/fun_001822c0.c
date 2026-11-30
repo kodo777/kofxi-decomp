@@ -14,12 +14,14 @@ int FUN_001822c0(unsigned char *p)
     return (*(unsigned int *)(q + 0x494) & 1) != 0;
 }
 
-int FUN_00182310(void)
+/* desc: Callback that always succeeds, placed among the branch conditions. */
+int actor_branchCondAlways(void)
 {
     return 1;
 }
 
-int FUN_00182320(void)
+/* desc: identical body to actor_branchCondAlways; always succeeds. */
+int actor_branchCondAlways_2(void)
 {
     return 1;
 }

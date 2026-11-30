@@ -7,10 +7,11 @@ typedef struct F185420Arg { char pad[0xdc]; unsigned dc; char pad2[0x498 - 0xe0]
 
 
 
-/* FUN_00185420 0x185420, 208 bytes */
+/* side_getPartnerCallMember 0x185420, 208 bytes */
 
-/* FUN_00185420 0x185420, 208 bytes */
-int FUN_00185420(F185420Arg *arg)
+/* side_getPartnerCallMember 0x185420, 208 bytes */
+/* desc: Picks which partner, 0 or 1, answers the call based on member flags. */
+int side_getPartnerCallMember(F185420Arg *arg)
 {
     int i;
     int n;

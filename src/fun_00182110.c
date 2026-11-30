@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00182110 0x182110, 208 bytes */
-int FUN_00182110(char *p)
+/* actor_branchCondHitStageEdge 0x182110, 208 bytes */
+/* desc: Succeeds when the actor reaches the stage margin in its movement direction, clamping it and stopping horizontal speed. */
+int actor_branchCondHitStageEdge(char *p)
 {
     int a = *(int *)(p + 0x18);
     signed char d;

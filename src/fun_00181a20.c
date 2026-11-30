@@ -11,8 +11,9 @@ typedef struct Obj181a20 {
     unsigned int f530;
 } Obj181a20;
 
-/* FUN_00181a20 0x181A20, 160 bytes */
-int FUN_00181a20(Obj181a20 *a)
+/* actor_flipLinkedPairFacing 0x181A20, 160 bytes */
+/* desc: Toggles facing bit 2 on an actor and its linked actor when their pending flip flags are set. */
+int actor_flipLinkedPairFacing(Obj181a20 *a)
 {
     Obj181a20 *b;
     if (a->f530 & 0x100000) {

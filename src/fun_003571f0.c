@@ -3,8 +3,9 @@
 
 extern unsigned char *FUN_0018a040(int i);
 
-/* FUN_003571f0 0x3571F0, 416 bytes */
-void FUN_003571f0(void)
+/* challenge_judgeWinFoeBoostByChara 0x3571F0, 416 bytes */
+/* desc: Challenge handler that gives the opponent flag effects chosen by its character value and fills its gauges. */
+void challenge_judgeWinFoeBoostByChara(void)
 {
     unsigned char st = (*(unsigned char *)&g_challenge.step);
     unsigned char *o;
@@ -40,5 +41,5 @@ void FUN_003571f0(void)
         g_sides[g_9e9720 ^ 1].i3c = 224;
         break;
     }
-    FUN_00354160();
+    challenge_checkMatchResult();
 }

@@ -125,7 +125,7 @@ void actor_loadBranchEntry(S182330 *p, int arg)
         }
 
         if (n3 == 0 && n2 == 0) {
-            p->l3[0] = (int)FUN_00181cd0;
+            p->l3[0] = (int)actor_branchCondNever;
             p->n3 = 1;
         }
         if (p->f538 & 0xC0) {

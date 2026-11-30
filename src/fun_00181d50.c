@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00181d50 0x181D50, 64 bytes */
-int FUN_00181d50(char *obj)
+/* actor_branchCondLinkFlag498Bit20 0x181D50, 64 bytes */
+/* desc: Marks the link flag and tests bit 0x20 of the linked actor's flags at 0x498, true when there is no linked actor. */
+int actor_branchCondLinkFlag498Bit20(char *obj)
 {
     char *p;
     *(unsigned int *)(obj + 0x530) |= 0x20000;

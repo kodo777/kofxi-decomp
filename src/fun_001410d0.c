@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int side_getPointActor(int p);
-extern int FUN_00183570(int *p, int a);
+extern int com_isMemberAttackInRange(int *p, int a);
 
 /* com_checkMoveOpDone 0x1410D0, 352 bytes */
 /* desc: Script op completion check that ends a move op on a detected threat, an opponent state flag or timer expiry, as selected
@@ -23,14 +23,14 @@ int com_checkMoveOpDone(int a0, int a1, int *a2)
         if (a2[142] & 0x400) {
             return 1;
         }
-        if (FUN_00183570(a2, a)) {
+        if (com_isMemberAttackInRange(a2, a)) {
             a2[133] = 1;
             a2[142] |= 0x400;
             return 1;
         }
         break;
     case 2:
-        if (FUN_00183570(a2, a)) {
+        if (com_isMemberAttackInRange(a2, a)) {
             a2[130] = 0;
             a2[133] = 1;
             return 1;

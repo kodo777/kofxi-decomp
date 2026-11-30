@@ -38,7 +38,7 @@ void actor_initCommonWork(int a, short b, char *p)
     actor_clearBranchState(p);
     actor_resetFxState(p);
     actor_resetBranchState(p);
-    FUN_00184700(p);
+    actor_resetFlagHandlers(p);
     com_resetState(p);
     actor_resetColorEffect(p);
     actor_resetHitWork(p);

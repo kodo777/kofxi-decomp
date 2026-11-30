@@ -9,8 +9,9 @@ typedef struct {
     short s15a;
 } SideX;
 
-/* FUN_003579c0 0x3579C0, 288 bytes */
-int FUN_003579c0(void)
+/* challenge_judgeWinFoeBoostOwnS15a 0x3579C0, 288 bytes */
+/* desc: Challenge handler that boosts the opponent's flags and gauges and sets the player's halfword 0x15A to -1. */
+int challenge_judgeWinFoeBoostOwnS15a(void)
 {
   int *new_var;
   int s = *((unsigned char *) (&g_challenge.step));
@@ -45,5 +46,5 @@ int FUN_003579c0(void)
 
   }
 
-  FUN_00354160();
+  challenge_checkMatchResult();
 }

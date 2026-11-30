@@ -2,8 +2,9 @@
 #include "camera.h"
 
 
-/* FUN_001820a0 0x1820A0, 112 bytes */
-int FUN_001820a0(char *a)
+/* actor_branchCondLinkNearCamTop 0x1820A0, 112 bytes */
+/* desc: Succeeds when the rising linked actor is within 0x128 of the camera top margin or does not exist. */
+int actor_branchCondLinkNearCamTop(char *a)
 {
     short *p;
     unsigned char ok;

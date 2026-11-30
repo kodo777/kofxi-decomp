@@ -1,11 +1,12 @@
 #include "symbols.h"
 
 extern void (*g_flagHandlersB[32])(void *, int); /* 0x3662C0 */
-extern int FUN_00184c40(void *, int);
+extern int actor_armFlagHandlerEnds(void *, int);
 extern int *side_getPointActor(int);
 
-/* FUN_00184840 0x184840, 880 bytes */
-void FUN_00184840(int *o)
+/* actor_tickFlagHandlers 0x184840, 880 bytes */
+/* desc: Checks the end conditions of each active flag handler, runs the survivors and clears the expired ones. */
+void actor_tickFlagHandlers(int *o)
 {
     int i;
     unsigned mask = 0;
@@ -29,7 +30,7 @@ void FUN_00184840(int *o)
     for (i = 0, e = (unsigned short *)o; i < 32; e += 4, i++) {
         bit = 1 << i;
         if (o[0xf8 / 4] & bit) {
-            FUN_00184c40(o, i);
+            actor_armFlagHandlerEnds(o, i);
             f = e[0x80];
             e[0x81] = 0;
             if ((f & 1) && (o[0x48c / 4] & 0x8000)) {

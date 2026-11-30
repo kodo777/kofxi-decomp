@@ -30,7 +30,7 @@ void actor_startBranchScript(int *arg)
         *(short **)(p + 0x510) = (short *)((char *)t + (short)((unsigned int)((H *)(((unsigned short)(k - 16) << 1) + g_9bb850))[1].v >> 1) * 2);
     }
     actor_clearBranchCallbacks(o);
-    *(void **)(p + 0x544) = (void *)FUN_00182320;
+    *(void **)(p + 0x544) = (void *)actor_branchCondAlways_2;
     *(unsigned char *)(p + 0x540) = 1;
     o->state &= 0x1C;
     o->flags490 &= 0x3000;

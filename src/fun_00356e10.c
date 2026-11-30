@@ -37,5 +37,5 @@ Obj49C *challenge_judgeWinActorFlag80(void)
     default:
         break;
     }
-    FUN_00354160();
+    challenge_checkMatchResult();
 }

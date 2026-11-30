@@ -1,17 +1,18 @@
 #include "symbols.h"
 
-extern int FUN_00183570(int a, int b);
-extern int FUN_00183600(int a, int b);
-extern int FUN_00183690(int a, int b);
+extern int com_isMemberAttackInRange(int a, int b);
+extern int com_isExtraAttackInRange(int a, int b);
+extern int com_isSlotAttackInRange(int a, int b);
 
 /* fun_00183740 0x183740, 112 bytes */
-int FUN_00183740(int a, int b)
+/* desc: Combines the member, extra and slot attack range checks. */
+int com_isAnyAttackInRange(int a, int b)
 {
-    if (FUN_00183570(a, b)) {
+    if (com_isMemberAttackInRange(a, b)) {
         return 1;
     }
-    if (FUN_00183600(a, b)) {
+    if (com_isExtraAttackInRange(a, b)) {
         return 1;
     }
-    return FUN_00183690(a, b) != 0;
+    return com_isSlotAttackInRange(a, b) != 0;
 }

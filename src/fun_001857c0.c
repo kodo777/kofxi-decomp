@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_001857c0 0x1857c0, 432 bytes */
-int FUN_001857c0(unsigned char *a)
+/* side_takeShiftRequest 0x1857c0, 432 bytes */
+/* desc: Consumes the current actor's shift request bits, records the shift kind and returns the encoded request or -1. */
+int side_takeShiftRequest(unsigned char *a)
 {
     int *m = g_sides[*a].memberPtr[g_sides[*a].b03];
     char *p = (char *)m[4];
@@ -28,8 +29,8 @@ int FUN_001857c0(unsigned char *a)
         if (*(unsigned int *)(p + 0x498) & 0x600000) {
             g_sides[*a].pad10[0] = 3;
         }
-        s = FUN_00185970(p);
-        t = FUN_001859c0(p);
+        s = side_getShiftRequestType(p);
+        t = side_getShiftRequestMember(p);
         *(unsigned int *)(p + 0x498) &= 0xff807fff;
         return (short)(s | t);
         }

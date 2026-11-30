@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getPointActor(int);
-extern int FUN_00183570(char *, int);
+extern int com_isMemberAttackInRange(char *, int);
 
 /* com_rechooseBlockResponse 0x13C5A0, 208 bytes */
 /* desc: While blocking a projectile, picks a weighted response that sets or clears the keep-guarding flag. */
@@ -17,7 +17,7 @@ int com_rechooseBlockResponse(char *p)
     if (*(int *)(p + 572) & 0x800) {
         return 0;
     }
-    if (FUN_00183570(p, v) == 0) {
+    if (com_isMemberAttackInRange(p, v) == 0) {
         return 0;
     }
     r = com_pickWeightedChoice(2, 3);

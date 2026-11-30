@@ -16,7 +16,7 @@ typedef struct TA {
 
 extern int side_getPointActor(int p);
 extern int com_checkAttackThreat(int a, void *obj, int v, int *out);
-extern int FUN_00183570(void *obj, int side);
+extern int com_isMemberAttackInRange(void *obj, int side);
 extern int com_rollProjectileReaction(void *obj);
 extern int com_rollProjectileRetry(void *obj);
 extern int com_chooseGuardCancel(void *obj);
@@ -74,7 +74,7 @@ int com_checkReactions(TA *a)
     } else {
         a->f23c &= ~0x800;
     }
-    if (FUN_00183570(a, side) != 0) {
+    if (com_isMemberAttackInRange(a, side) != 0) {
         if ((a->f494 & 0x200) == 0) {
             int r = 0;
             if ((a->f23c & 0x100) == 0) {

@@ -681,39 +681,39 @@ void actor_updatePartnerBranches(char *);                                       
 void FUN_0017e780(void);                                                                   /* 0x17E780 */
 void actor_stepAnimAndMove(char *, int);                                                            /* 0x17E790 */
 void actor_queueDraw(void);                                                                   /* 0x17E800 */
-void FUN_0017e810(int);                                                                    /* 0x17E810 */
+void actor_finishFrameUpdate(int);                                                                    /* 0x17E810 */
 void actor_clearLinkedPairs(void);                                                                   /* 0x17E850 */
 void file_freeGamePlayBuffers(void);                                                                   /* 0x17E940 */
 void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
 void actor_updatePartnerCountdown(char *);                                                                 /* 0x17FA60 */
 void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
 int FUN_00180190(char *, char *);                                                          /* 0x180190 */
-int FUN_00181cd0(void);                                                                    /* 0x181CD0 */
-short FUN_00181ce0(char *);                                                                /* 0x181CE0 */
-short FUN_00181d10(char *);                                                                /* 0x181D10 */
-int FUN_00181d40(char *);                                                                  /* 0x181D40 */
-int FUN_00181d50(char *);                                                                  /* 0x181D50 */
-int FUN_00181f40(char *);                                                                  /* 0x181F40 */
-int FUN_001820a0(char *);                                                                  /* 0x1820A0 */
-int FUN_00182110(char *);                                                                  /* 0x182110 */
-int FUN_001821e0(char *);                                                                  /* 0x1821E0 */
+int actor_branchCondNever(void);                                                                    /* 0x181CD0 */
+short actor_branchCondAnimEnd(char *);                                                                /* 0x181CE0 */
+short actor_branchCondLinkAnimEnd(char *);                                                                /* 0x181D10 */
+int actor_branchCondFlag498Bit20(char *);                                                                  /* 0x181D40 */
+int actor_branchCondLinkFlag498Bit20(char *);                                                                  /* 0x181D50 */
+int actor_branchCondLinkAtCamEdge(char *);                                                                  /* 0x181F40 */
+int actor_branchCondLinkNearCamTop(char *);                                                                  /* 0x1820A0 */
+int actor_branchCondHitStageEdge(char *);                                                                  /* 0x182110 */
+int actor_branchCondLinkAtStageEdge(char *);                                                                  /* 0x1821E0 */
 int FUN_001822c0(unsigned char *);                                                         /* 0x1822C0 */
-int FUN_00182310(void);                                                                    /* 0x182310 */
-int FUN_00182320(void);                                                                    /* 0x182320 */
+int actor_branchCondAlways(void);                                                                    /* 0x182310 */
+int actor_branchCondAlways_2(void);                                                                    /* 0x182320 */
 void actor_startBranchScript(int *);                                                                  /* 0x182840 */
 int actor_getAnimGroup(void *);                                                                  /* 0x183AD0 */
 void FUN_00183c40(void);                                                                   /* 0x183C40 */
 short actor_checkReactionMove(char *);                                                                /* 0x1844E0 */
-void FUN_00184700(char *);                                                                 /* 0x184700 */
+void actor_resetFlagHandlers(char *);                                                                 /* 0x184700 */
 void obj_clearFlagHandlers(int *, unsigned int);                                           /* 0x184BB0 */
 void com_updateMemberControl(char *);                                                                 /* 0x184CC0 */
 void side_ageH12Flags(int *);                                                                  /* 0x184DA0 */
 void FUN_00184ef0(int);                                                                    /* 0x184EF0 */
-int FUN_00185050(int);                                                                     /* 0x185050 */
-short FUN_00185330(unsigned char *);                                                       /* 0x185330 */
-int FUN_00185400(char *);                                                                  /* 0x185400 */
-int FUN_00185970(char *);                                                                  /* 0x185970 */
-int FUN_001859c0(char *);                                                                  /* 0x1859C0 */
+int side_directorCheckNextPhase(int);                                                                     /* 0x185050 */
+short side_takePartnerCallRequest(unsigned char *);                                                       /* 0x185330 */
+int side_getPartnerCallType(char *);                                                                  /* 0x185400 */
+int side_getShiftRequestType(char *);                                                                  /* 0x185970 */
+int side_getShiftRequestMember(char *);                                                                  /* 0x1859C0 */
 void side_swapMemberOrder(int, int, int);                                                          /* 0x185EB0 */
 void side_rotateMemberOrder(int);                                                                    /* 0x185F10 */
 void FUN_001860f0(void *);                                                                 /* 0x1860F0 */
@@ -1848,7 +1848,7 @@ void challenge_resetState(void);                                                
 void challenge_resetForRetry(void);                                                                   /* 0x3536A0 */
 int challenge_isAllCleared(void);                                                                    /* 0x353C00 */
 void scene_MainMenu_F(void);                                                               /* 0x353FC0 */
-int FUN_00354160(void);                                                                    /* 0x354160 */
+int challenge_checkMatchResult(void);                                                                    /* 0x354160 */
 int challenge_isFlag8000Set(void);                                                                    /* 0x3542B0 */
 void pause_challengeRestartPage(void);                                                                   /* 0x3542F0 */
 int challenge_judgeWinMaskF8(void);                                                                    /* 0x354BA0 */
@@ -1875,13 +1875,13 @@ int challenge_judgeTenWinsTimed(void);                                          
 int challenge_judgeSurvive15Hp0(void);                                                                    /* 0x356B80 */
 int challenge_judgeSideFlag08Then10(void);                                                                    /* 0x356C20 */
 int challenge_judgeComboKoHp38(void);                                                                    /* 0x357030 */
-void FUN_003571f0(void);                                                                   /* 0x3571F0 */
+void challenge_judgeWinFoeBoostByChara(void);                                                                   /* 0x3571F0 */
 int challenge_judgeWinNoTimeLimit(void);                                                                    /* 0x357390 */
 int challenge_judgeComboKoHp59(void);                                                                    /* 0x357420 */
 int challenge_judgeWinUnlock0200(void);                                                                    /* 0x3575D0 */
 int challenge_judgeSurvive2Hp0(void);                                                                    /* 0x357690 */
 int challenge_judgeCombo20(void);                                                                    /* 0x3577B0 */
-int FUN_003579c0(void);                                                                    /* 0x3579C0 */
+int challenge_judgeWinFoeBoostOwnS15a(void);                                                                    /* 0x3579C0 */
 int challenge_judgeExtendComboBothMarks(void);                                                                    /* 0x357AE0 */
 int challenge_judgeWinUnlock0400(void);                                                                    /* 0x357DC0 */
 void unlock_queueAllRemaining(void);                                                                   /* 0x357F00 */

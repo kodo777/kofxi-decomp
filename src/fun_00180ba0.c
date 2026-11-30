@@ -3,8 +3,9 @@
 typedef struct { unsigned char pad[16]; unsigned char *tbl; } Inner180;
 typedef struct { unsigned char pad0[0xdc]; unsigned int f; unsigned char pad1[0x16]; unsigned char st; } Obj180;
 
-/* FUN_00180ba0 0x180BA0, 160 bytes */
-unsigned char FUN_00180ba0(Obj180 *obj)
+/* actor_resolveReturnState 0x180BA0, 160 bytes */
+/* desc: Takes the pending or per-member default state byte for the actor and folds some values to 2. */
+unsigned char actor_resolveReturnState(Obj180 *obj)
 {
     unsigned char a = (obj->f & 0x30) >> 4;
     unsigned char b = (obj->f & 0xc) >> 2;

@@ -14,8 +14,9 @@ typedef struct KP {
 
 extern KP *side_getPointActor(struct KO *p);
 
-/* FUN_00184c40 0x184C40, 128 bytes */
-void FUN_00184c40(KP *a, int i)
+/* actor_armFlagHandlerEnds 0x184C40, 128 bytes */
+/* desc: Arms a flag handler's contact end conditions once the actor or the opponent point actor has bit 0 of 0x494 clear. */
+void actor_armFlagHandlerEnds(KP *a, int i)
 {
     KO *o = (KO *)a;
     if (!(a->flags & 1)) {

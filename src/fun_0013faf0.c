@@ -2,9 +2,9 @@
 #include "challenge.h"
 extern char *side_getPointActor(int id);
 extern void pad_feedSlotCommand(int a, int b, int c, int d);
-extern int FUN_00183570(char *a, int side);
-extern int FUN_00183600(char *a, int side);
-extern int FUN_00183690(char *a, int side);
+extern int com_isMemberAttackInRange(char *a, int side);
+extern int com_isExtraAttackInRange(char *a, int side);
+extern int com_isSlotAttackInRange(char *a, int side);
 extern void com_getThreatRangeBand(char *a, char *b);
 extern void com_getThreatRangeLimit(char *a, char *b);
 extern void com_inputGuardByHeight(char *a, char *b);
@@ -47,7 +47,7 @@ void com_applyGuardInput(int mode, char *a)
         ch = *(signed char *)((char *)&g_sides[0].member[0].m01 + g_9e9720 * 0x248 + m * 0x20);
         p = (char *)((int **)((char *)&g_sides[0].memberPtr + g_9e9720 * 0x248))[m][4];
     }
-    if (FUN_00183570(a, side)) {
+    if (com_isMemberAttackInRange(a, side)) {
         g_1dde8d0 = 5;
         tgt = o;
         hit = 1;
@@ -117,7 +117,7 @@ void com_applyGuardInput(int mode, char *a)
             }
         }
     }
-    if (FUN_00183600(a, side)) {
+    if (com_isExtraAttackInRange(a, side)) {
         for (i = 0; i < 6; i++) {
             if (g_sides[side].wa8[i] != 0 && (q = (char *)((int *)g_sides[side].wa8[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
@@ -129,7 +129,7 @@ void com_applyGuardInput(int mode, char *a)
             }
         }
     }
-    if (FUN_00183690(a, side)) {
+    if (com_isSlotAttackInRange(a, side)) {
         for (i = 0; i < (g_settings.opt0 == 1 ? 8 : 16); i++) {
             if (g_sides[side].w100[i] != 0 && (q = (char *)((int *)g_sides[side].w100[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {

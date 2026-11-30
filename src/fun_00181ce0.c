@@ -2,8 +2,9 @@
 
 extern int FUN_001601a0(unsigned short *p);
 
-/* FUN_00181ce0 0x181CE0, 48 bytes */
-short FUN_00181ce0(char *p)
+/* actor_branchCondAnimEnd 0x181CE0, 48 bytes */
+/* desc: Branch condition on the end flag of the actor's own animation. */
+short actor_branchCondAnimEnd(char *p)
 {
     return FUN_001601a0((unsigned short *)(p + 0x268));
 }

@@ -3,8 +3,9 @@
 
 extern void side_directorRequestNextPhase(int a);
 
-/* FUN_00185050 0x185050, 592 bytes */
-int FUN_00185050(int a)
+/* side_directorCheckNextPhase 0x185050, 592 bytes */
+/* desc: Requests the director's next phase when the current member's state and knockouts allow it. */
+int side_directorCheckNextPhase(int a)
 {
     unsigned char *t = *(unsigned char **)(a + 16);
     unsigned char kind;
