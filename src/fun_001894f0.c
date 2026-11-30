@@ -3,8 +3,9 @@
 
 extern int FUN_00164c60();
 
-/* FUN_001894f0 0x1894f0, 96 bytes */
-int FUN_001894f0(void *arg0)
+/* actor_checkMove1 0x1894f0, 96 bytes */
+/* desc: Returns move 1 when state bits 0x380000 and the timer are clear and the move is available. */
+int actor_checkMove1(void *arg0)
 {
     if (((Actor *)arg0)->state & 0x380000) {
         return -1;

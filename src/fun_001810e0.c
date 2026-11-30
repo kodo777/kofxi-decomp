@@ -67,7 +67,7 @@ struct O1810 {
 };
 
 extern void side_setContactClass(O1810 *p);
-extern void FUN_001899a0(O1810 *p);
+extern void actor_clearColorEffect(O1810 *p);
 extern void FUN_0019f580(void *d, void *s, int n);
 extern void actor_resetMoveState(O1810 *p);
 extern char *side_getPointActor(unsigned int id);
@@ -76,7 +76,7 @@ extern short actor_applyHitEntry(O1810 *a, unsigned char b, unsigned char c, uns
 extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned short *out);
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
 extern short actor_getActivationMove(O1810 *a, void *b);
-extern void FUN_0018b4f0(O1810 *p);
+extern void actor_updateTurnFlag(O1810 *p);
 extern int actor_needsTurnAround(O1810 *p);
 extern void FUN_00180130(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
@@ -84,7 +84,7 @@ extern void FUN_001800f0(O1810 *p);
 extern void FUN_0018c780(O1810 *p, int a);
 extern void FUN_00180c40(O1810 *p, unsigned char a, unsigned char b);
 extern void FUN_0017f860(O1810 *p, unsigned short a);
-extern int *FUN_00189f60(unsigned int a);
+extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_handleChar26Contact(O1810 *p, unsigned char flag);
 extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
@@ -111,7 +111,7 @@ short actor_checkContactType1(O1810 *o)
     if (o->f36c == 1) {
         s = o->f374;
         o->f498 &= ~0xc00;
-        FUN_001899a0(o);
+        actor_clearColorEffect(o);
         k = o->ff7;
         o->f36d &= 0x7f;
         FUN_0019f580(o->f520, &o->f36c, 16);
@@ -196,7 +196,7 @@ short actor_checkContactType1(O1810 *o)
             o->f57d = actor_lookupHitStopValue(o, 0, 1);
         }
         if (o->f530 & 0x400) {
-            FUN_0018b4f0(o);
+            actor_updateTurnFlag(o);
             if (actor_needsTurnAround(o)) {
                 if (o->f8c & 0x80)
                     o->f8c = o->f8c & 0x7f;
@@ -227,7 +227,7 @@ short actor_checkContactType1(O1810 *o)
                 if (s->f5dc)
                     v = s->f5dc;
                 else
-                    v = FUN_00189f60(o->fdc);
+                    v = side_getOpponentPointTask(o->fdc);
                 FUN_0015c870(0x101, v, o->f37c, o->f37e, o->f381, 0);
             }
         } else {
@@ -266,7 +266,7 @@ short actor_checkContactType1(O1810 *o)
                 if (s->f5dc)
                     v = s->f5dc;
                 else
-                    v = FUN_00189f60(o->fdc);
+                    v = side_getOpponentPointTask(o->fdc);
                 FUN_0015c870(0x100, v, o->f37c, o->f37e, o->f381, (s->f27e & 0x70) >> 4, k);
             }
             n = k;

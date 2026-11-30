@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
-extern void FUN_0018b4f0(void *p);
+extern void actor_updateTurnFlag(void *p);
 extern int cam_outcode(void *p);
 
 /* actor_partnerTask 0x1637F0, 336 bytes */
@@ -15,7 +15,7 @@ void actor_partnerTask(int *a)
 
     s0 = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(r0 + 220), *(unsigned char *)(r0 + 1521)) + 16);
     side_getMemberTask(*(int *)(s0 + 220));
-    FUN_0018b4f0(s0);
+    actor_updateTurnFlag(s0);
     v = side_getSlot1Actor((*(unsigned int *)(s0 + 220) & 0xc) >> 2);
     if (*(signed char *)(s0 + 1404) >= 0) {
         scene_change(actor_partnerBlinkLoop, (int)a);

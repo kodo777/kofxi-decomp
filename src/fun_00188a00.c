@@ -13,7 +13,7 @@ typedef struct HitObj {
 
 extern short D_00363EC0[], D_00363EC8[], D_00363ED0[], D_00363ED8[];
 extern unsigned short pad_getSlotInput(int a, int b);
-extern int FUN_00188ce0(void *p);
+extern int actor_isAirJumpBlocked(void *p);
 extern void FUN_0016a000(void *p);
 
 /* actor_checkAirJump 0x188a00, 736 bytes */
@@ -33,7 +33,7 @@ short actor_checkAirJump(HitObj *o)
   {
     return -1;
   }
-  if ((signed char) FUN_00188ce0(o))
+  if ((signed char) actor_isAirJumpBlocked(o))
   {
     return -1;
   }
@@ -101,13 +101,13 @@ short actor_checkAirJump(HitObj *o)
       if (f & 0x200)
     {
       r = D_00363ED0[s];
-      FUN_00189dc0(o, 0, 2, 15, 5, 0);
+      actor_startAfterimage(o, 0, 2, 15, 5, 0);
     }
     else
       if (f & 0x400)
     {
       r = D_00363ED8[s];
-      FUN_00189dc0(o, 0, 2, 15, 5, 0);
+      actor_startAfterimage(o, 0, 2, 15, 5, 0);
     }
   }
   return r;

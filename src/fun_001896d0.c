@@ -3,8 +3,9 @@
 
 extern int FUN_00164c60();
 
-/* FUN_001896d0 0x1896D0, 128 bytes */
-int FUN_001896d0(char *arg0)
+/* actor_checkMove10 0x1896D0, 128 bytes */
+/* desc: Returns move 10 when the state, flags and timers allow it and the move is available. */
+int actor_checkMove10(char *arg0)
 {
     if (((Actor *)arg0)->state & 0xFE0) {
         return -1;

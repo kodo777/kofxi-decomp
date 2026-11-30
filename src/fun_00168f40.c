@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern unsigned char FUN_00168d30(int a);
 extern unsigned short FUN_001684e0(char *a, int b, int c, int d);
-extern void FUN_0018cc50(unsigned short a, int b, unsigned char c, char *d);
+extern void actor_loadJumpVelocity(unsigned short a, int b, unsigned char c, char *d);
 
 extern int g_362d50[][3];
 extern int g_362d90[][3];
@@ -33,7 +33,7 @@ int FUN_00168f40(Actor *a)
     }
     s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
     if (a->i01c == 0 && a->i024 == 0 && (unsigned short)s0 != 0xFFFF) {
-        FUN_0018cc50(a->hea, s1, s2, ((char *)a));
+        actor_loadJumpVelocity(a->hea, s1, s2, ((char *)a));
     }
     return s0;
 }

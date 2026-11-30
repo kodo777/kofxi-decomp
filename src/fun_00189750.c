@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00189750 0x189750, 16 bytes */
-int FUN_00189750(void)
+/* actor_checkMoveNone 0x189750, 16 bytes */
+/* desc: Move check stub that always returns -1. */
+int actor_checkMoveNone(void)
 {
     return -1;
 }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_001899a0(void *p);
+extern void actor_clearColorEffect(void *p);
 extern void actor_resetMoveState(void *p);
 extern short actor_applyHitEntry(void *a, int b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(void *a, int b, int c, unsigned short *out);
@@ -25,7 +25,7 @@ short actor_checkContactType2(char *p)
         char *o = *(char **)(p + 0x374);
         int c;
         *(unsigned int *)(p + 0x498) &= ~0xc00;
-        FUN_001899a0(p);
+        actor_clearColorEffect(p);
         c = *(unsigned char *)(p + 0xf7);
         actor_resetMoveState(p);
         *(unsigned short *)(p + 0xf2) = 0xffff;

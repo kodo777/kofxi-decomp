@@ -1,6 +1,6 @@
 #include "symbols.h"
 #include "scene.h"
-extern unsigned char FUN_0033a9b0(void *a, void *b, int c);
+extern unsigned char practice_overrideActivationLevel(void *a, void *b, int c);
 extern unsigned char actor_getSide(unsigned int id);
 
 typedef struct LA {
@@ -79,8 +79,8 @@ short actor_pickActivationMove(LA *a, LC *b)
         }
     }
     if (k < 5) {
-        FUN_0033ab40();
-        c = FUN_0033a9b0(a, b, k) & 0xFF;
+        practice_applyActivationGaugeMode();
+        c = practice_overrideActivationLevel(a, b, k) & 0xFF;
         if ((unsigned)(c - 3) < 2) {
             a->w530 = a->w530 | 0x10000;
             *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getSide(a->id) & 0xFF) * 0x248) |= 4;
@@ -101,7 +101,7 @@ short actor_pickActivationMove(LA *a, LC *b)
         }
         return ((short *)g_9bb840)[idx];
     }
-    if ((FUN_0033a9b0(a, b, k) & 0xFF) == 6) {
+    if ((practice_overrideActivationLevel(a, b, k) & 0xFF) == 6) {
         idx += 30;
         a->w530 = a->w530 | 0x10000;
         *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getSide(a->id) & 0xFF) * 0x248) |= 4;

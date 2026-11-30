@@ -12,5 +12,5 @@ int FUN_00168d60(Actor *obj, unsigned short flags)
     else if (flags & 0x400) idx = 2;
     else if (flags & 0x800) idx = 3;
     else idx = 0;
-    return FUN_0018ad40(obj->id) >= p[(unsigned char)idx] * 2;
+    return actor_getOpponentDistanceX(obj->id) >= p[(unsigned char)idx] * 2;
 }

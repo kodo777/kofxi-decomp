@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0018b4f0(char *);
+extern void actor_updateTurnFlag(char *);
 extern void FUN_0016b220(char *);
 
 /* bullet_commandControlTask 0x1419A0, 208 bytes */
@@ -14,7 +14,7 @@ void bullet_commandControlTask(char *arg0)
     *(unsigned int *)(p + 0x494) &= 0xFDFFFFFF;
     *(unsigned int *)(p + 0x498) &= ~0x20;
     *(unsigned int *)(p + 0x498) &= ~0x80;
-    FUN_0018b4f0(p);
+    actor_updateTurnFlag(p);
     bullet_handleContact(p);
     if (*(unsigned short *)(p + 0x5E0) & 0x8000) {
         bullet_deleteControlTask(arg0);

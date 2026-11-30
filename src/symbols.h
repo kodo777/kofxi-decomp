@@ -468,7 +468,7 @@ extern int g_9ba7a0; /* 0x9BA7A0 */
 extern short *g_9ba7b0; /* 0x9BA7B0 */
 extern short g_3637f8; /* 0x3637F8 */
 int cam_getEdgeSide(short *p);
-void FUN_00189dc0(void *p, int a, int b, int c, int d, int e);
+void actor_startAfterimage(void *p, int a, int b, int c, int d, int e);
 extern short g_9bcf50[12][12];        /* 0x9BCF50 */
 typedef struct { int a; short b; short pad; } Ent1d1;
 extern Ent1d1 g_1d11540[256]; /* 0x1D11540 */

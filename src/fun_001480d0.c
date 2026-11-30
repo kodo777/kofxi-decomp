@@ -12,7 +12,7 @@ int bullet_cmdJumpIfActorSideValueSum(unsigned short *a, char *b)
     short c = a[1];
     unsigned short op = a[2];
     char *p = side_getPointActor(*(int *)(b + 0xdc));
-    short r = FUN_0018a250((*(unsigned int *)(p + 0xdc) & 0xc) >> 2);
+    short r = side_sumMemberHealth((*(unsigned int *)(p + 0xdc) & 0xc) >> 2);
     if ((unsigned short)math_compareOp(r, c, op)) {
         actor_requestScriptJump(b, v);
     }

@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 86.1%: optsweep pragma no_branch_likely is WRONG here (target uses beqzl twice; pragma -> 77.0%). Parked tier phase 2 tried: direct index-order stores v[0],v[4],v[6],v[2].. with no float temps (81.4%), f1=b->x computed before f0=t (83.6%, t/globals move to a4-a6 instead of t0-t2). Saved seed still best: only FP reg/schedule of t (f0) and reloaded b->x (f1) before v[4]/v[6] stores differs */
 #include "symbols.h"
 
-extern int *FUN_00189f60(int);
+extern int *side_getOpponentPointTask(int);
 extern void FUN_003046e0(float, float, int, int, float *, int);
 
 /* FUN_00143c60 0x143c60, 384 bytes */
@@ -14,7 +14,7 @@ int FUN_00143c60(char *a, char *b)
     *(int *)(b + 0x470) |= 1;
     *(char **)(b + 0x478) = a;
     d = *(unsigned short *)(a + 2) * *(float *)(b + 0x90);
-    FUN_00189f60(*(int *)(b + 0xdc));
+    side_getOpponentPointTask(*(int *)(b + 0xdc));
     if (*(unsigned char *)(b + 0x8c) & 2) {
         x = *(short *)b;
         t = x + d;

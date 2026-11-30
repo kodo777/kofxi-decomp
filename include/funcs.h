@@ -747,36 +747,36 @@ int actor_isRunStopBlocked(char *);                                             
 int actor_startJumpAfterimage(char *);                                                                  /* 0x1886C0 */
 int actor_checkJumpStart(char *);                                                                  /* 0x188710 */
 int actor_isJumpStartBlocked(char *);                                                                  /* 0x188930 */
-int FUN_00188d60(char *);                                                                  /* 0x188D60 */
-int FUN_00188f90(char *);                                                                  /* 0x188F90 */
-int FUN_00189000(char *);                                                                  /* 0x189000 */
-long FUN_001890f0(char *);                                                                 /* 0x1890F0 */
-int FUN_00189320(char *);                                                                  /* 0x189320 */
-int FUN_001893a0(void *);                                                                  /* 0x1893A0 */
-int FUN_00189400(char *);                                                                  /* 0x189400 */
-int FUN_00189480(void *);                                                                  /* 0x189480 */
-int FUN_001894f0(void *);                                                                  /* 0x1894F0 */
-int FUN_00189550(void *);                                                                  /* 0x189550 */
-int FUN_001895c0(void *);                                                                  /* 0x1895C0 */
-int FUN_00189650(char *);                                                                  /* 0x189650 */
-int FUN_001896d0(char *);                                                                  /* 0x1896D0 */
-int FUN_00189750(void);                                                                    /* 0x189750 */
+int actor_checkWallJump(char *);                                                                  /* 0x188D60 */
+int actor_isWallJumpBlocked(char *);                                                                  /* 0x188F90 */
+int actor_checkTurnMove(char *);                                                                  /* 0x189000 */
+long actor_checkDirectionMove(char *);                                                                 /* 0x1890F0 */
+int actor_checkMove0(char *);                                                                  /* 0x189320 */
+int actor_checkMove4(void *);                                                                  /* 0x1893A0 */
+int actor_checkMove4StateFlagGuard(char *);                                                                  /* 0x189400 */
+int actor_checkMove4FlagGuard(void *);                                                                  /* 0x189480 */
+int actor_checkMove1(void *);                                                                  /* 0x1894F0 */
+int actor_checkMove2(void *);                                                                  /* 0x189550 */
+int actor_checkMove8(void *);                                                                  /* 0x1895C0 */
+int actor_checkMove9(char *);                                                                  /* 0x189650 */
+int actor_checkMove10(char *);                                                                  /* 0x1896D0 */
+int actor_checkMoveNone(void);                                                                    /* 0x189750 */
 void actor_setAnimSubScript(void *, int);                                                            /* 0x1899C0 */
 void actor_initGaugeParams(int, unsigned short, char *);                                            /* 0x189AA0 */
-void FUN_00189c20(char *);                                                                 /* 0x189C20 */
+void actor_clearTimerBlock(char *);                                                                 /* 0x189C20 */
 int side_getSlot1Actor(int);                                                                     /* 0x189EF0 */
 int side_getOpponentActor(void);                                                                    /* 0x18A070 */
-unsigned char FUN_0018a0e0(void);                                                          /* 0x18A0E0 */
+unsigned char side_getOpponentTeamId(void);                                                          /* 0x18A0E0 */
 unsigned char side_getCharaId(int);                                                           /* 0x18A130 */
 unsigned char FUN_0018a160(void);                                                          /* 0x18A160 */
 unsigned char sides_getCpuMask(void);                                                          /* 0x18A1C0 */
-short FUN_0018a250(unsigned char);                                                         /* 0x18A250 */
+short side_sumMemberHealth(unsigned char);                                                         /* 0x18A250 */
 unsigned char sides_getB06Mask(void);                                                      /* 0x18A2F0 */
 int FUN_0018a630(int, int);                                                                /* 0x18A630 */
 int FUN_0018a7a0(Actor *, int);                                                             /* 0x18A7A0 */
 int actor_isAirborneAboveHeight(Actor *);                                                                  /* 0x18AC80 */
 unsigned char FUN_0018acd0(char *);                                                        /* 0x18ACD0 */
-unsigned short FUN_0018ad40(int);                                                          /* 0x18AD40 */
+unsigned short actor_getOpponentDistanceX(int);                                                          /* 0x18AD40 */
 int side_setH12ByActor(int, unsigned short);                                                     /* 0x18AEA0 */
 short actor_runStateChecks(void *);                                                                /* 0x18AEF0 */
 int actor_runPartnerChecks(int);                                                                     /* 0x18B070 */
@@ -1585,7 +1585,7 @@ void practice_reloadFight(void);                                                
 void practice_applySideControl(void);                                                                   /* 0x33A790 */
 void practice_applyGaugeMode(void);                                                        /* 0x33A8D0 */
 void practice_resetMemberHealth(void);                                                                   /* 0x33A950 */
-void FUN_0033ab40(void);                                                                   /* 0x33AB40 */
+void practice_applyActivationGaugeMode(void);                                                                   /* 0x33AB40 */
 void practice_resetMemberSubValues(void);                                                                   /* 0x33AC10 */
 void practice_changeStage(void);                                                           /* 0x33AD30 */
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */

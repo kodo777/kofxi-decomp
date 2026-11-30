@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
-extern void FUN_0018b4f0(char *);
+extern void actor_updateTurnFlag(char *);
 
 /* actor_partnerBlinkLoop 0x163a50, 304 bytes */
 /* desc: task state counting down byte +0x57c while toggling flag 4 on the linked actor */
@@ -13,7 +13,7 @@ void actor_partnerBlinkLoop(int arg)
 
     o = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
     side_getMemberTask(*(unsigned *)(o + 220));
-    FUN_0018b4f0(o);
+    actor_updateTurnFlag(o);
     *(unsigned *)(o + 624) |= 4;
     *(unsigned short *)(o + 932) |= 0x80;
     actor_partnerHandleContact(o);

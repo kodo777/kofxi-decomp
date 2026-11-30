@@ -5,8 +5,9 @@
 
 extern int actor_getSide(int);
 
-/* FUN_0033a9b0 0x33A9B0, 240 bytes */
-unsigned char FUN_0033a9b0(Actor *a, unsigned char *p, unsigned char v)
+/* practice_overrideActivationLevel 0x33A9B0, 240 bytes */
+/* desc: In practice mode, under an option setting, forces the picked activation value to 4 or 6. */
+unsigned char practice_overrideActivationLevel(Actor *a, unsigned char *p, unsigned char v)
 {
     if (g_gameMode != 8)
         return v;

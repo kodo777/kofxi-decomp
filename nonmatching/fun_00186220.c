@@ -14,7 +14,7 @@ extern void actor_startPartnerAnim(void *p);
 extern void actor_runPreUpdate(void *p);
 extern void actor_updateFlagHandlers(void *p);
 extern int actor_runPartnerChecks(void *p);
-extern char *FUN_00189ec0(int a);
+extern char *side_getSlot1ActorById(int a);
 
 /* FUN_00186220 0x186220, 560 bytes */
 void FUN_00186220(void *arg0)
@@ -30,7 +30,7 @@ void FUN_00186220(void *arg0)
     notDone = 1;
     p = *(char **)((char *)arg0 + 0x10);
     s2 = *(char **)((char *)side_getMemberTask(*(int *)(p + 0xdc)) + 0x10);
-    s3 = FUN_00189ec0(*(int *)(s2 + 0xdc));
+    s3 = side_getSlot1ActorById(*(int *)(s2 + 0xdc));
     p = *(char **)(*(char **)((char *)&g_sides[0].w64[0] + ((*(unsigned *)(p + 0xdc) & 0xc) >> 2) * 0x248) + 0x10);
     actor_runPreUpdate(s2);
     st = *(unsigned short *)(s2 + 0xec);

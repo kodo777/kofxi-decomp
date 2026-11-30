@@ -1,14 +1,14 @@
 /* NON-MATCHING best attempt: best 93.5%: #pragma push/opt_dead_code off/pop + no r init (r = 0 only in an else of if(p)) + mask &= (unsigned short)bit fixes s8/r, frame, the mask loop and the final w&mask test (89.8->93.5). Remaining: first loop not rotated (ours b to bottom test, target blez n guard with b&0x200 hoisted to s7 and lhu w duplicated in preheader), so w&0x3f lands in s7 around the 0x18a0e0/0x18a010 calls; a/c param regs swapped (target a->s0 then mask, c->s1); 8 extra bytes (2 nops). Next: a loop shape or pragma (opt_loop_invariants/opt_rotateloops interplay with opt_dead_code off) that rotates the first loop */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_getPadSlot FUN_00171ab0_shared_h
-#define FUN_0018a0e0 FUN_0018a0e0_shared_h
+#define side_getOpponentTeamId FUN_0018a0e0_shared_h
 #include "symbols.h"
 #undef actor_getPadSlot
-#undef FUN_0018a0e0
+#undef side_getOpponentTeamId
 extern unsigned short *actor_getCharBattleTable(int a, int b);
 extern int actor_getPadSlot(int a);
 extern unsigned short pad_getSlotInput(int a, int b);
-extern unsigned char FUN_0018a0e0(int a);
+extern unsigned char side_getOpponentTeamId(int a);
 extern char *side_getPointActor(int a);
 
 #pragma push
@@ -53,7 +53,7 @@ unsigned char FUN_0018e400(int a, int b, int c)
                 switch ((w >> 6) & 3) {
                 case 0: ok = 1; break;
                 case 1:
-                    if ((w & 0x3f) == FUN_0018a0e0(b)) ok = 1;
+                    if ((w & 0x3f) == side_getOpponentTeamId(b)) ok = 1;
                     break;
                 case 2:
                     if ((w & 0x3f) == *(unsigned short *)(side_getPointActor(b) + 0xea)) ok = 1;

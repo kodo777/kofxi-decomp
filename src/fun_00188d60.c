@@ -1,11 +1,12 @@
 #include "symbols.h"
 #include "challenge.h"
 extern unsigned short pad_getSlotInput(int a, int b);
-extern int FUN_00188f40(char *p, short idx);
+extern int actor_needsWallJumpFlip(char *p, short idx);
 extern int actor_needsTurnAround(char *p);
 
-/* FUN_00188d60 0x188D60, 480 bytes */
-int FUN_00188d60(char *p)
+/* actor_checkWallJump 0x188D60, 480 bytes */
+/* desc: Returns move 36 when the actor is at a screen edge and the pad holds the up diagonal away from it, otherwise -1. */
+int actor_checkWallJump(char *p)
 {
     short r;
     unsigned short a = 5;
@@ -22,7 +23,7 @@ int FUN_00188d60(char *p)
             if (g_challenge.b00 < 2) return -1;
         }
     }
-    if ((signed char)FUN_00188f90(p)) return -1;
+    if ((signed char)actor_isWallJumpBlocked(p)) return -1;
     r = cam_getEdgeSide((short *)p);
     if (r == 0) return -1;
     if (*(short *)(p + 2) > 0x260) return -1;
@@ -37,7 +38,7 @@ int FUN_00188d60(char *p)
     }
     if (actor_needsTurnAround(p)) a = b;
     if (c != a) return -1;
-    if ((signed char)FUN_00188f40(p, r)) {
+    if ((signed char)actor_needsWallJumpFlip(p, r)) {
         *(unsigned char *)(p + 0x8c) ^= 2;
     }
     return 0x24;

@@ -7,6 +7,6 @@ int actor_startJumpAfterimage(char *p)
     if (!(*(int *)(p + 0x498) & 2)) {
         return 0;
     }
-    FUN_00189dc0(p, 2, 2, 15, 5, 0);
+    actor_startAfterimage(p, 2, 2, 15, 5, 0);
     return 0;
 }

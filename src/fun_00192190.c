@@ -22,7 +22,7 @@ void hud_roundWinnerTask(char *arg)
             } else {
                 p[1] = 0x11;
                 if (g_settings.playStyle == 0) {
-                    if (FUN_0018a250(0) == 0x150) {
+                    if (side_sumMemberHealth(0) == 0x150) {
                         p[1] = 0x10;
                     }
                 } else if (g_sides[0].member[g_sides[0].b28].s08 == 0x70) {
@@ -36,7 +36,7 @@ void hud_roundWinnerTask(char *arg)
             } else {
                 p[1] = 0x21;
                 if (g_settings.playStyle == 0) {
-                    if (FUN_0018a250(1) == 0x150) {
+                    if (side_sumMemberHealth(1) == 0x150) {
                         p[1] = 0x20;
                     }
                 } else if (g_sides[1].member[g_sides[1].b28].s08 == 0x70) {

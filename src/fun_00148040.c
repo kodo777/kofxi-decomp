@@ -10,7 +10,7 @@ int bullet_cmdJumpIfSideValueSum(unsigned short *a, char *b)
     unsigned short v = a[0];
     short c = a[1];
     unsigned short op = a[2];
-    short r = FUN_0018a250((*(unsigned int *)(b + 0xdc) & 0xc) >> 2);
+    short r = side_sumMemberHealth((*(unsigned int *)(b + 0xdc) & 0xc) >> 2);
     if ((unsigned short)math_compareOp(r, c, op)) {
         actor_requestScriptJump(b, v);
     }

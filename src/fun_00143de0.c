@@ -2,7 +2,7 @@
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 typedef struct { int pad[4]; short *p; } Inner;
-extern Inner *FUN_00189f60(int);
+extern Inner *side_getOpponentPointTask(int);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* bullet_cmdSetOpponentOffsetBranchX 0x143DE0, 496 bytes */
@@ -17,7 +17,7 @@ int bullet_cmdSetOpponentOffsetBranchX(unsigned short *p, char *obj)
     *(unsigned short **)(obj + 0x47c) = p;
     a = p[0];
     d = (short)(p[1] * *(float *)(obj + 0x90));
-    q = FUN_00189f60(*(int *)(obj + 0xdc))->p;
+    q = side_getOpponentPointTask(*(int *)(obj + 0xdc))->p;
     if (!(*(unsigned char *)(obj + 0x8c) & 2)) {
         e = *(short *)obj - *q;
     } else {

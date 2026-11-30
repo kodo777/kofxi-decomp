@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "actor.h"
 
-/* FUN_00188ce0 0x188CE0, 128 bytes */
-int FUN_00188ce0(char *p)
+/* actor_isAirJumpBlocked 0x188CE0, 128 bytes */
+/* desc: Returns -1 when the air jump check is not allowed by the actor's capability bit, flags or state, otherwise 0. */
+int actor_isAirJumpBlocked(char *p)
 {
     int v;
     char c;

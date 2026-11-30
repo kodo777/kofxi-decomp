@@ -3,8 +3,9 @@
 
 extern int FUN_00164c60();
 
-/* FUN_00189400 0x189400, 128 bytes */
-int FUN_00189400(char *arg0)
+/* actor_checkMove4StateFlagGuard 0x189400, 128 bytes */
+/* desc: Returns move 4 after also rejecting state bits 0x380000 and flags494 bit 0x200. */
+int actor_checkMove4StateFlagGuard(char *arg0)
 {
     int v = ((Actor *)arg0)->state;
     if (v & 0x380000) {

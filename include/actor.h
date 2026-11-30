@@ -56,7 +56,7 @@ typedef struct Actor {
     char           pad094[0x0dc - 0x094];
     unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through side_getOpponentIndex to the g_sides index (type confirmed, meaning likely) */
     char           pad0e0[0x0ea - 0x0e0];
-    unsigned short hea;       /* 0x0EA lhu; first argument of FUN_0018cc50 in the state entries (confirmed u16, meaning unknown) */
+    unsigned short hea;       /* 0x0EA lhu; first argument of actor_loadJumpVelocity in the state entries (confirmed u16, meaning unknown) */
     unsigned short h0ec;      /* 0x0EC 4 fns, 1 seeded */
     unsigned short h0ee;      /* 0x0EE 3 fns, census-uncertain (only propagated functions) */
     unsigned short h0f0;      /* 0x0F0 5 fns, 2 seeded */
@@ -218,13 +218,13 @@ typedef struct Actor {
     char           pad480[0x482 - 0x480];
     unsigned short h482;      /* 0x482 1 fn, 1 seeded */
     char           pad484[0x48c - 0x484];
-    unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by FUN_001890a0 etc. (confirmed u32, meaning likely) */
-    unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in FUN_00188f90, FUN_001895c0 (confirmed u32, meaning unknown) */
-    unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in FUN_00189480, FUN_00188f90 (confirmed u32, meaning unknown) */
+    unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by actor_isTurnMoveBlocked etc. (confirmed u32, meaning likely) */
+    unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in actor_isWallJumpBlocked, actor_checkMove8 (confirmed u32, meaning unknown) */
+    unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in actor_checkMove4FlagGuard, actor_isWallJumpBlocked (confirmed u32, meaning unknown) */
     unsigned int   flags498;  /* 0x498 |= 0x10000000 by actor_enterStateFlag10000000 (confirmed u32, meaning unknown) */
     int            i49c;      /* 0x49C 8 fns, census-uncertain (only propagated functions) */
     unsigned int   w4a0;      /* 0x4A0 low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
-    unsigned char  b4a4;      /* 0x4A4 bits 0x80 / 0x40 tested by FUN_00188f90 / FUN_00188ce0 (confirmed u8) */
+    unsigned char  b4a4;      /* 0x4A4 bits 0x80 / 0x40 tested by actor_isWallJumpBlocked / actor_isAirJumpBlocked (confirmed u8) */
     char           pad4a5[0x4ba - 0x4a5];
     unsigned short h4ba;      /* 0x4BA sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad4bc[0x4d4 - 0x4bc];

@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
-extern void FUN_00189760(int, int, int, int, int);
+extern void actor_loadVelAccel(int, int, int, int, int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState44000EmptyMember 0x16FC90, 288 bytes */
@@ -17,7 +17,7 @@ void actor_enterState44000EmptyMember(int *arg)
     actor_beginStateEntry(obj);
     obj->state = obj->state & 0x80844001;
     obj->state |= 0x44000;
-    FUN_00189760(0xF300, 0, 0xC00, 0xF600, (int)obj);
+    actor_loadVelAccel(0xF300, 0, 0xC00, 0xF600, (int)obj);
     obj->b8c |= 0x3C;
     obj->h3a4 |= 0x80;
     obj->flags270 &= 0x600;

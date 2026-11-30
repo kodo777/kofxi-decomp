@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int, int);
 extern void actor_beginStateEntry(void *);
-extern void FUN_001897d0(void *);
+extern void actor_loadState2000VelAccel(void *);
 typedef struct { char a[0x248]; } Row;
 typedef struct { char p[0x4d4]; short h; } T4d4;
 
@@ -20,7 +20,7 @@ void actor_enterState2000Slot64(int *arg)
     o->state &= 0x80802001;
     o->state |= 0x2000;
     s = (o->id & 0xC) >> 2;
-    FUN_001897d0(o);
+    actor_loadState2000VelAccel(o);
     ((short *)&((Row *)((char *)g_sides + 0x36))[s])[0] = 600;
     o->flags270 &= 0x600;
     i = actor_getSide(o->id) & 0xff;

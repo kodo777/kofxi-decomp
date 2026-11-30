@@ -2,7 +2,7 @@
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
 typedef struct { short *p; } Inner;
-extern Inner *FUN_00189f60(int);
+extern Inner *side_getOpponentPointTask(int);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* bullet_cmdJumpIfOpponentBoxOverlap 0x146B50, 1168 bytes */
@@ -22,7 +22,7 @@ int bullet_cmdJumpIfOpponentBoxOverlap(unsigned short *p, char *obj)
     short x, y;
     short dx;
     short dy;
-    t = *(char **)((char *)FUN_00189f60(*(int *)(obj + 0xdc)) + 0x10);
+    t = *(char **)((char *)side_getOpponentPointTask(*(int *)(obj + 0xdc)) + 0x10);
     qw = *(unsigned char *)(t + 0x357) * *(float *)(t + 0x90);
     qh = *(unsigned char *)(t + 0x358) * *(float *)(t + 0x94);
     if (*(unsigned char *)(obj + 0x8c) & 2)

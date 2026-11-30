@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018a250 0x18A250, 160 bytes */
-short FUN_0018a250(unsigned char side)
+/* side_sumMemberHealth 0x18A250, 160 bytes */
+/* desc: Sums the health of a side's members, counting each negative value as -1. */
+short side_sumMemberHealth(unsigned char side)
 {
     short sum = 0;
     int i = 0;

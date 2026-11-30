@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void actor_tickTimer500(char *o);
-extern void FUN_0018b4f0(char *o);
+extern void actor_updateTurnFlag(char *o);
 extern int actor_applyFlagRequests(unsigned short *p);
 
 /* actor_runPreUpdate 0x186E70, 400 bytes */
@@ -31,7 +31,7 @@ void actor_runPreUpdate(char *o)
     if (*(unsigned int *)(o + 1176) & 0x8000000) {
         *(unsigned int *)(o + 1180) |= 0x8000000;
     }
-    FUN_0018b4f0(o);
+    actor_updateTurnFlag(o);
     actor_applyFlagRequests((unsigned short *)(o + 1156));
     counters_clear();
     if (!(*(unsigned int *)(o + 624) & 0xdb600)) {

@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-extern int *FUN_00189e60(void);
+extern int *side_getSlot1Task(void);
 
-/* FUN_00189ec0 0x189EC0, 48 bytes */
-int FUN_00189ec0(void)
+/* side_getSlot1ActorById 0x189EC0, 48 bytes */
+/* desc: Returns the actor work of the second current-member task for an actor id, or 0. */
+int side_getSlot1ActorById(void)
 {
-    int *p = FUN_00189e60();
+    int *p = side_getSlot1Task();
     if (p == 0) {
         return 0;
     }

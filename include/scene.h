@@ -28,7 +28,7 @@ typedef struct SideMember {
     short         s08;         /* 0x08 read as short by actor_getHealth (confirmed); = 0x70 with s0a in practice_resetMemberHealth when >= 0 */
     short         s0a;         /* 0x0A sh 0x70 by practice_resetMemberHealth (confirmed short) */
     short         s0c;         /* 0x0C += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in actor_applyGaugeS0cDelta (confirmed short) */
-    short         s0e;         /* 0x0E = -1 by FUN_0033ab40/practice_resetMemberSubValues (confirmed short) */
+    short         s0e;         /* 0x0E = -1 by practice_applyActivationGaugeMode/practice_resetMemberSubValues (confirmed short) */
     unsigned char m10;         /* 0x10 lbu (likely) */
     unsigned char pad11[7];
     unsigned char m18;         /* 0x18 likely u8 */

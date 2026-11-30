@@ -2,13 +2,14 @@
 extern int FUN_00168470(char *p, int a);
 #include "challenge.h"
 extern unsigned short pad_getSlotInput(int a, int b);
-extern signed char FUN_001892e0(char *p);
+extern signed char actor_isDirectionMoveBlocked(char *p);
 extern int (*D_363EE0[])(char *);
 extern int (*D_363F20[])(char *);
 extern int (*D_363F60[])(char *);
 
-/* FUN_001890f0 0x1890F0, 496 bytes */
-long FUN_001890f0(char *p)
+/* actor_checkDirectionMove 0x1890F0, 496 bytes */
+/* desc: Picks a move through a handler table indexed by the held pad direction and returns it if available. */
+long actor_checkDirectionMove(char *p)
 {
     unsigned short s3 = 0;
     unsigned short s2 = 0;
@@ -23,7 +24,7 @@ long FUN_001890f0(char *p)
         s3 = pad_getSlotInput(h, 4);
     }
     if (*(unsigned int *)(p + 0x494) & 1) return -1;
-    if (FUN_001892e0(p) == -1) return -1;
+    if (actor_isDirectionMoveBlocked(p) == -1) return -1;
     a = s2;
     v = (unsigned char)s2;
     if (g_gameMode == 7) {

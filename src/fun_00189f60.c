@@ -2,8 +2,9 @@
 
 extern unsigned char actor_getSide(void);
 
-/* FUN_00189f60 0x189F60, 80 bytes */
-int FUN_00189f60(void)
+/* side_getOpponentPointTask 0x189F60, 80 bytes */
+/* desc: Returns the point member's task of the side opposing the given actor. */
+int side_getOpponentPointTask(void)
 {
     return g_sides[actor_getSide()].w64[0];
 }

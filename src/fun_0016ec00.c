@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(void *);
-extern void FUN_001897d0(void *);
+extern void actor_loadState2000VelAccel(void *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
@@ -21,7 +21,7 @@ void actor_enterState2000Slot60(int *arg)
     obj->state = t;
     obj->state = t | 0x2000;
     k = (obj->id & 0xC) >> 2;
-    FUN_001897d0(obj);
+    actor_loadState2000VelAccel(obj);
     g_sides[k].h36 = 600;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;

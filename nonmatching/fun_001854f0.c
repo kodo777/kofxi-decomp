@@ -37,7 +37,7 @@ typedef struct F1854f0Arg {
 } F1854f0Arg;
 typedef struct F1854f0Ret { char pad[0x10]; short *p; } F1854f0Ret;
 
-extern F1854f0Ret *FUN_00189f60(int);
+extern F1854f0Ret *side_getOpponentPointTask(int);
 extern unsigned short tbl_363e90[];
 
 /* FUN_001854f0 0x1854F0, 560 bytes */
@@ -67,7 +67,7 @@ void FUN_001854f0(F1854f0Arg *arg, short v)
         s1->b36d = 0;
         s1->b36f = 0;
         {
-            short *p = FUN_00189f60(s1->dc)->p;
+            short *p = side_getOpponentPointTask(s1->dc)->p;
             int d;
             arg->b13 = s2->b8c;
             arg->h14 = *p;

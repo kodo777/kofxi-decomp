@@ -3,7 +3,7 @@
 typedef struct E180740 { int v; int pad[8]; } E180740;
 extern E180740 g_9b4088[];
 extern int actor_getSide(unsigned int a);
-extern int *FUN_00189f60(unsigned int a);
+extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_initDefaultContact(void *a);
 extern short actor_getActivationMove(void *a, void *b);
 extern short actor_pickActivationMove(void *a, void *b);
@@ -21,7 +21,7 @@ short actor_checkActivationRequests(char *a)
     short u;
     if ((*(unsigned char *)(a + 0x4f0) & 0x80) && !(*(unsigned int *)(a + 0x494) & 0x10000)) {
         if (g_settings.playStyle == 0) {
-            short v = FUN_0018a250((unsigned char)((*(unsigned int *)(a + 0xdc) & 0xc) >> 2));
+            short v = side_sumMemberHealth((unsigned char)((*(unsigned int *)(a + 0xdc) & 0xc) >> 2));
             unsigned char w = *((unsigned char *)&g_sides[0].b05 + ((*(unsigned int *)(a + 0xdc) & 0xc) >> 2) * 0x248);
             if (w + v == 0) {
                 g_1d4d918 |= 0x80;
@@ -33,7 +33,7 @@ short actor_checkActivationRequests(char *a)
             actor_initDefaultContact(a);
         }
         g_9b4088[actor_getSide(*(unsigned int *)(a + 0xdc)) & 0xff].v = k;
-        FUN_0015c870(0x106, FUN_00189f60(*(unsigned int *)(a + 0xdc)), 0, k);
+        FUN_0015c870(0x106, side_getOpponentPointTask(*(unsigned int *)(a + 0xdc)), 0, k);
         FUN_0014e3f0(0x2ff, a);
         *(unsigned int *)(a + 0x494) |= 0x10000;
         if (*(unsigned int *)(a + 0x494) & 0xc00) {

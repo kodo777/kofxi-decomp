@@ -6,8 +6,9 @@ extern short D_364288;
 extern short D_36428A;
 extern short D_36428C;
 
-/* FUN_0018cc50 0x18CC50, 560 bytes */
-void FUN_0018cc50(unsigned short a, unsigned char m, unsigned char n, int e)
+/* actor_loadJumpVelocity 0x18CC50, 560 bytes */
+/* desc: Loads jump motion values from the character battle table, picking direction by one mode and scaling by another. */
+void actor_loadJumpVelocity(unsigned short a, unsigned char m, unsigned char n, int e)
 {
     short o[3];
     short def[3];

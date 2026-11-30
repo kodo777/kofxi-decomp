@@ -3,12 +3,13 @@
 
 extern int FUN_00164c60();
 extern int actor_needsTurnAround();
-extern int FUN_001890a0();
+extern int actor_isTurnMoveBlocked();
 
-/* FUN_00189000 0x189000, 160 bytes */
-int FUN_00189000(char *arg0)
+/* actor_checkTurnMove 0x189000, 160 bytes */
+/* desc: Returns turn-around move 37 or 38 (chosen by state bit 8) when the actor needs to turn and the move is available. */
+int actor_checkTurnMove(char *arg0)
 {
-    if ((char)FUN_001890a0() < 0) {
+    if ((char)actor_isTurnMoveBlocked() < 0) {
         return -1;
     }
     if (actor_needsTurnAround(arg0) == 0) {

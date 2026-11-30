@@ -2,8 +2,9 @@
 
 extern short *side_getPointActor(int);
 
-/* FUN_0018b4f0 0x18B4F0, 128 bytes */
-void FUN_0018b4f0(Actor *obj)
+/* actor_updateTurnFlag 0x18B4F0, 128 bytes */
+/* desc: Sets flags498 bit 1 when the opponent is behind the actor, otherwise clears it. */
+void actor_updateTurnFlag(Actor *obj)
 {
     short *p = side_getPointActor(obj->id);
     short a, b;

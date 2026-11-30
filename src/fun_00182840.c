@@ -3,7 +3,7 @@
 
 typedef struct { unsigned short v; } H;
 extern int actor_getSide(int);
-extern void FUN_0018b5a0(void *, int);
+extern void actor_turnAroundIfNeeded(void *, int);
 extern void actor_clearBranchCallbacks(void *);
 extern void actor_resetBranchState(void *);
 extern void actor_loadBranchEntry(void *, int);
@@ -23,7 +23,7 @@ void actor_startBranchScript(int *arg)
         if ((unsigned int)(*(short *)(p + 0x50C) - 293) < 2) {
             i = actor_getSide(o->id) & 0xff;
             g_sides[i].b07 = 0;
-            FUN_0018b5a0(o, i);
+            actor_turnAroundIfNeeded(o, i);
         }
     } else {
         t = (short *)g_9bb850;

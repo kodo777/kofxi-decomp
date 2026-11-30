@@ -1,7 +1,8 @@
 #include "symbols.h"
 #include "actor.h"
 
-int FUN_001890a0(int *p) {
+/* desc: Returns -1 when the actor's state or flags forbid a turn-around move. */
+int actor_isTurnMoveBlocked(int *p) {
     if (((Actor *)p)->state & 0x1F787FE1) {
         return -1;
     }

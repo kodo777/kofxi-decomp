@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00189e60 0x189E60, 48 bytes */
-int FUN_00189e60(unsigned int a)
+/* side_getSlot1Task 0x189E60, 48 bytes */
+/* desc: Returns the second current-member task pointer of the side encoded in an actor id. */
+int side_getSlot1Task(unsigned int a)
 {
     return g_sides[(a & 0xc) >> 2].w64[1];
 }

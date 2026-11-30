@@ -2,7 +2,7 @@
 
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern char *side_getMemberActor(int a);
-extern void FUN_0018b4f0(char *);
+extern void actor_updateTurnFlag(char *);
 extern void actor_partnerTask(int);
 
 /* actor_partnerFollowTask 0x163940, 272 bytes */
@@ -16,7 +16,7 @@ void actor_partnerFollowTask(int arg)
 
     o = *(char **)(side_getExtraTaskByIndex(*(unsigned *)(t + 220), *(unsigned char *)(t + 1521)) + 16);
     p = side_getMemberActor(*(int *)(o + 220));
-    FUN_0018b4f0(o);
+    actor_updateTurnFlag(o);
     *(short *)o = *(short *)p;
     *(int *)(o + 72) = 0;
     *(unsigned char *)(o + 140) = *(unsigned char *)(p + 140);

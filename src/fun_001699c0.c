@@ -4,7 +4,7 @@
 
 extern int FUN_001684e0(Actor *a, char *s, int n, int z);
 extern void FUN_001699a0(Actor *a);
-extern void FUN_001899b0(Actor *a, int b, int c);
+extern void actor_setColorEffect(Actor *a, int b, int c);
 extern char s_362a30[];
 extern char s_362970[];
 extern char s_3628c0[];
@@ -74,7 +74,7 @@ unsigned short FUN_001699c0(Actor *a)
     if (s0 != 0xffff) {
         a->s39a = 0;
         a->s39c = 8;
-        FUN_001899b0(a, 1, 8);
+        actor_setColorEffect(a, 1, 8);
     }
     return s0;
 }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00189c20 0x189C20, 176 bytes */
-void FUN_00189c20(char *p)
+/* actor_clearTimerBlock 0x189C20, 176 bytes */
+/* desc: Zeroes the actor's block of timers and counters from 0x4a6 to 0x4ee. */
+void actor_clearTimerBlock(char *p)
 {
     int i;
     char *q;

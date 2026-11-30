@@ -1,8 +1,9 @@
 #include "symbols.h"
 
 
-/* FUN_0033ab40 0x33AB40, 208 bytes */
-void FUN_0033ab40(void)
+/* practice_applyActivationGaugeMode 0x33AB40, 208 bytes */
+/* desc: In practice mode, applies the gauge option on activation by arming a 60-frame timer or resetting the member's sub value. */
+void practice_applyActivationGaugeMode(void)
 {
     if (g_gameMode == 8) {
         switch (g_practice.o4) {

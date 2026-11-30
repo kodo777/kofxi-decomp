@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 typedef struct { short *p; } Inner;
-extern Inner *FUN_00189f60(int);
+extern Inner *side_getOpponentPointTask(int);
 
 /* FUN_00143500 0x143500, 288 bytes */
 int FUN_00143500(char *a, char *b)
@@ -10,7 +10,7 @@ int FUN_00143500(char *a, char *b)
     short d = (short)(int)((float)(unsigned int)*(unsigned short *)(b + 2) * *(float *)(a + 0x90));
     short x;
     short e;
-    short *q = *(short **)((char *)FUN_00189f60(*(int *)(a + 0xdc)) + 0x10);
+    short *q = *(short **)((char *)side_getOpponentPointTask(*(int *)(a + 0xdc)) + 0x10);
     if (*(unsigned char *)(a + 0x8c) & 2) {
         x = *(short *)a;
         e = x + d;

@@ -25,6 +25,6 @@ int FUN_00180190(char *a, char *b)
         *(unsigned int *)(a + 0x530) |= 0x800;
         break;
     }
-    FUN_0033ab40();
+    practice_applyActivationGaugeMode();
     return -1;
 }

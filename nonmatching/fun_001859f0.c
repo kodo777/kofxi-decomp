@@ -6,7 +6,7 @@ extern float D_363ea0[4];
 extern float D_363eb0[4];
 extern short D_363e98[4];
 extern int side_getOpponentIndex(int);
-extern int *FUN_00189f60(int);
+extern int *side_getOpponentPointTask(int);
 
 /* FUN_001859f0 0x1859F0, 1216 bytes */
 void FUN_001859f0(unsigned char *p, short arg1)
@@ -48,7 +48,7 @@ void FUN_001859f0(unsigned char *p, short arg1)
     s0 = ((int **)((char *)&g_sides[0].memberPtr[0] + *p * 0x248))[s1];
     s4 = (unsigned char *)s0[4];
     s3 = (unsigned char *)q1[4];
-    FUN_00189f60(*(int *)(s4 + 0xdc));
+    side_getOpponentPointTask(*(int *)(s4 + 0xdc));
     if (q0 && q1 && q2 && s0) {
         p[0xa + c] = ((int *)fb)[s7];
         *(unsigned short *)(s3 + 0x3a4) |= 0x20;

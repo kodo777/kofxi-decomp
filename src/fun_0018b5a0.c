@@ -2,8 +2,9 @@
 
 extern int actor_needsTurnAround(char *p);
 
-/* FUN_0018b5a0 0x18B5A0, 80 bytes */
-char FUN_0018b5a0(char *p)
+/* actor_turnAroundIfNeeded 0x18B5A0, 80 bytes */
+/* desc: Turns the actor around when it needs to and returns whether it did. */
+char actor_turnAroundIfNeeded(char *p)
 {
     char r = actor_needsTurnAround(p);
     if (r) {

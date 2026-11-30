@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
-extern void FUN_0018cc50(int, int, int, void *);
+extern void actor_loadJumpVelocity(int, int, int, void *);
 
 /* actor_enterState20000800 0x16CBD0, 176 bytes */
 /* desc: State entry handler (g_3631c0 slot 95) that sets state bits 0x20000800. */
@@ -18,7 +18,7 @@ void actor_enterState20000800(int *arg)
     obj->state &= 0x80800801;
     obj->state |= 0x800;
     obj->state |= 0x20000000;
-    FUN_0018cc50(obj->hea, 1, 4, obj);
+    actor_loadJumpVelocity(obj->hea, 1, 4, obj);
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;

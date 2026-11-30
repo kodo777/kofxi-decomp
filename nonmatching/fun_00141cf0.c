@@ -10,7 +10,7 @@
 #undef bullet_applyFlagBranches
 #undef bullet_deleteObjectTask
 
-extern void FUN_0018b4f0(char *);
+extern void actor_updateTurnFlag(char *);
 extern int actor_checkFlagBranches(char *);
 extern void bullet_startPendingAnim(char *);
 extern void bullet_placeAtOwner(char *, int);
@@ -43,7 +43,7 @@ void FUN_00141cf0(char *a)
     int f;
 
     if (*(unsigned int *)(p + 0xdc) & 0x1803000) {
-        FUN_0018b4f0(p);
+        actor_updateTurnFlag(p);
         r = actor_checkFlagBranches(p);
         if ((short)r != -1) {
             *(short *)(p + 0xf0) = r;

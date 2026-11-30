@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *p);
 #include "actor.h"
 
 extern void actor_beginStateEntry(void *p);
-extern void FUN_0018cc50(int a, int b, int c, void *d);
+extern void actor_loadJumpVelocity(int a, int b, int c, void *d);
 extern unsigned int actor_getSide(int a);
 extern void actor_resetBranchContactState(void *p);
 
@@ -18,7 +18,7 @@ void actor_enterState40000100(int *arg0)
     t = s->state & 0xC0800000;
     s->state = t;
     s->state = t | 0x40000100;
-    FUN_0018cc50(s->hea, 2, 1, s);
+    actor_loadJumpVelocity(s->hea, 2, 1, s);
     s->flags270 &= 0x600;
     side = actor_getSide(s->id) & 0xFF;
     g_sides[side].b07 = 0;

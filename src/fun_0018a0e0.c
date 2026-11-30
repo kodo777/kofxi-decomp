@@ -2,8 +2,9 @@
 
 extern unsigned char actor_getSide(void);
 
-/* FUN_0018a0e0 0x18A0E0, 80 bytes */
-unsigned char FUN_0018a0e0(void)
+/* side_getOpponentTeamId 0x18A0E0, 80 bytes */
+/* desc: Returns the team id byte of the opposing side. */
+unsigned char side_getOpponentTeamId(void)
 {
     return g_sides[actor_getSide()].b04;
 }
