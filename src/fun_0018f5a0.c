@@ -7,7 +7,7 @@ void file_freeLoadSlots(void)
     int i;
     int *p = g_9bbb70;
     for (i = 0; i < 32; i++) {
-        FUN_0018f420(p);
+        heap_freeAndClear(p);
         p++;
     }
 }

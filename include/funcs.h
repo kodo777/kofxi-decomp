@@ -353,7 +353,7 @@ void scene_WinQuote_B(int);                                                     
 void scene_WinQuoteLoop(int);                                                                    /* 0x15DBA0 */
 void scene_WinQuoteDirectorLoop(void);                                                                   /* 0x15E0A0 */
 void scene_WinQuoteRelease(void);                                                                   /* 0x15E550 */
-void FUN_0015e9e0(void);                                                                   /* 0x15E9E0 */
+void scene_WinQuoteCalcBonus(void);                                                                   /* 0x15E9E0 */
 short FUN_0015eaa0(unsigned int, unsigned char, unsigned char, int);                       /* 0x15EAA0 */
 unsigned short FUN_0015ed00(unsigned short **);                                            /* 0x15ED00 */
 void FUN_0015ed20(char *);                                                                 /* 0x15ED20 */
@@ -811,13 +811,13 @@ int actor_getCharBattleTableBase(unsigned short);                               
 short actor_getDamageTableValue(int, int, int);                                                         /* 0x18DED0 */
 unsigned char actor_getAnimFrameAttr(int, int, int, int, int);                                       /* 0x18E180 */
 short FUN_0018e2e0(unsigned char);                                                         /* 0x18E2E0 */
-int FUN_0018e750(void *);                                                                  /* 0x18E750 */
+int file_loadDataToNewBlock(void *);                                                                  /* 0x18E750 */
 int FUN_0018e7a0(void);                                                                    /* 0x18E7A0 */
 void FUN_0018efc0(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
 void FUN_0018f1f0(unsigned short);                                                         /* 0x18F1F0 */
 void file_freeResGroup(unsigned short);                                                         /* 0x18F2B0 */
 void file_resetGamePlayBufferPtrs(void);                                                                   /* 0x18F3E0 */
-void FUN_0018f420(int *);                                                                  /* 0x18F420 */
+void heap_freeAndClear(int *);                                                                  /* 0x18F420 */
 int file_loadListStep(int *, int);                                                              /* 0x18F4B0 */
 int scene_GamePlayLoadPackImagesStep(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
@@ -1099,7 +1099,7 @@ int heap_relocateBlock(int);                                                    
 int heap_resizeBlock(int, unsigned int);                                                       /* 0x1A4F20 */
 unsigned int heap_arenaResize(int *, unsigned int, unsigned int);                              /* 0x1A54F0 */
 void heap_arenaSplitPack(int *, unsigned int *);                                                  /* 0x1A5710 */
-void FUN_001a58d0(void);                                                                   /* 0x1A58D0 */
+void debug_printHeapFree(void);                                                                   /* 0x1A58D0 */
 void FUN_00203940(int, int, int);                                                          /* 0x203940 */
 void FUN_00203a70(unsigned int *, int, int);                                               /* 0x203A70 */
 void FUN_00203ba0(unsigned char, unsigned char, unsigned char, int, int);                  /* 0x203BA0 */
@@ -1280,7 +1280,7 @@ void cam_setEyePosition(float *);                                               
 void cam_setViewAngle(void);                                                                   /* 0x303600 */
 int FUN_00303610(char *);                                                                  /* 0x303610 */
 int gfx_loadResidentImages(void);                                                                    /* 0x303670 */
-int FUN_003036d0(char *);                                                                  /* 0x3036D0 */
+int gfx_requestTexUploadStub(char *);                                                                  /* 0x3036D0 */
 int FUN_003037c0(char *, short);                                                           /* 0x3037C0 */
 void gfx_drawPrimQueue(void);                                                                   /* 0x303830 */
 void gfx_drawPrimCircle(float *);                                                                /* 0x303A30 */
@@ -1399,20 +1399,20 @@ int scene_GamePlayLoadResources(unsigned char *);                               
 int scene_GamePlayLoadCommonSpriteStep(int);                                                                     /* 0x321490 */
 int scene_GamePlayLoadCommonSprite(int);                                                                     /* 0x3215D0 */
 int FUN_00321ac0(short *, int *, unsigned char);                                           /* 0x321AC0 */
-int FUN_00321ec0(int, int);                                                                /* 0x321EC0 */
+int math_getDecimalDigit(int, int);                                                                /* 0x321EC0 */
 void FUN_00322180(void);                                                                   /* 0x322180 */
 void file_freeExtraBlocks(void);                                                                   /* 0x322A70 */
-unsigned short FUN_00322ae0(int);                                                          /* 0x322AE0 */
+unsigned short director_getBankSpriteBase(int);                                                          /* 0x322AE0 */
 void FUN_00322b00(void *);                                                                 /* 0x322B00 */
 void director_resetSlots(void);                                                                   /* 0x322B60 */
 float director_getSpriteDepth(int, int);                                                              /* 0x322E60 */
-void FUN_003231a0(unsigned short, unsigned short, float, float);                           /* 0x3231A0 */
-void FUN_00323510(int, short, int);                                                        /* 0x323510 */
+void director_setBattleDepthRamp(unsigned short, unsigned short, float, float);                           /* 0x3231A0 */
+void director_setCtrlHidden(int, short, int);                                                        /* 0x323510 */
 void director_killAllTasks(void);                                                                   /* 0x3236D0 */
-void FUN_00323780(int, int);                                                               /* 0x323780 */
+void director_killCtrlSprites(int, int);                                                               /* 0x323780 */
 void director_killCtrlTask(int, int);                                                               /* 0x323980 */
 void director_createSpriteTask(int, int, int, int, int, int);                                           /* 0x3239E0 */
-void FUN_00323ba0(float *, short, short, short, short, int, int, int);                     /* 0x323BA0 */
+void director_setQuadUv(float *, short, short, short, short, int, int, int);                     /* 0x323BA0 */
 int director_ctrlOpUnused(void);                                                                    /* 0x327C80 */
 int director_spriteOpUnused(void);                                                                    /* 0x327C90 */
 void director_ctrlTask(void *);                                                                 /* 0x327CF0 */

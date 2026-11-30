@@ -35,7 +35,7 @@ typedef struct T151820 {
 } T151820;
 
 extern char s_3dd0b0[];
-extern void FUN_00321c20(T151820 *);
+extern void obj_paramClear(T151820 *);
 extern void obj_animInit(void *);
 extern void obj_clearPartState(void *);
 extern void stage_getObjectRecord(Rec *, int);
@@ -57,7 +57,7 @@ void stage_createObjectTasks(void *arg)
             t = task_create(obj_scriptTask, s_3dd0b0, 0x27, 0x2c8, (int)arg)->work;
             t->b79 = r.id;
             obj_animInit((char *)t + 0x124);
-            FUN_00321c20(t);
+            obj_paramClear(t);
             t->b2c4 = r.be;
             if (r.flags & 1) {
                 stage_getObjectRecord(&q, r.sa);

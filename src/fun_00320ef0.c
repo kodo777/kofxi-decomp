@@ -9,7 +9,7 @@ extern void charRes_get(int);
 extern void gfx_setTextureInfoStub(void *dst, void *src, int a, int w, int h);
 extern void gfx_loadTextureStub(void *a, void *b, int c, int d);
 extern void FUN_0019f760(void *);
-extern int FUN_003036a0(void);
+extern int gfx_isTexUploadDone(void);
 extern char g_9b9dd0[];
 extern char g_9b6dd0[];
 extern struct { int a; int n; } s_3636e8;
@@ -95,7 +95,7 @@ int scene_GamePlayLoadResources(unsigned char *s)
         *s = 11;
         break;
     case 11:
-        if (!FUN_003036a0())
+        if (!gfx_isTexUploadDone())
             break;
         (*s)++;
     case 12:

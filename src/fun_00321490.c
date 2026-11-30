@@ -21,7 +21,7 @@ int scene_GamePlayLoadCommonSpriteStep(int a)
         }
         break;
     case 1:
-        FUN_003036d0(g_3d0a18);
+        gfx_requestTexUploadStub(g_3d0a18);
         g_9bd9a0++;
         break;
     case 2:
@@ -49,7 +49,7 @@ int scene_GamePlayLoadCommonSprite(int a)
 {
     FUN_0018ea60(a);
     FUN_0018efc0((unsigned char)a, (int *)g_3d0a18, g_1dc7010, g_1dc0410, (char *)0x4000);
-    FUN_003036d0(g_3d0a18);
+    gfx_requestTexUploadStub(g_3d0a18);
     FUN_00303610(g_403ec8);
     return 1;
 }

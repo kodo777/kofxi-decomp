@@ -3,13 +3,14 @@
 typedef struct { char b[16]; int p10; } Inner;
 typedef struct { Inner *obj; int a; int b; int c[3]; } Ent24;
 extern Ent24 g_1dc9410[];
-extern void FUN_00322b40(Ent24 *p);
+extern void director_clearSpriteSlot(Ent24 *p);
 
 typedef struct { char b[0xD4]; unsigned short fl; } Obj;
 typedef struct { char b[16]; Obj *o; } Hold;
 
-/* FUN_00323780 0x323780, 160 bytes */
-void FUN_00323780(int a, int b)
+/* director_killCtrlSprites 0x323780, 160 bytes */
+/* desc: Flags for removal and clears every sprite slot owned by the given control slot and bank. */
+void director_killCtrlSprites(int a, int b)
 {
     int i;
     Ent24 *e = g_1dc9410;
@@ -19,7 +20,7 @@ void FUN_00323780(int a, int b)
                 Obj *o = ((Hold *)e->obj)->o;
                 o->fl |= 0x40;
             }
-            FUN_00322b40(e);
+            director_clearSpriteSlot(e);
         }
     }
 }

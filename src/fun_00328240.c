@@ -20,7 +20,7 @@ int director_spriteStopChild(void *arg)
         e = *FUN_00321f90(p->b, p->a);
         if (e != 0) {
             e->in->flags |= 0x20;
-            FUN_00323780(p->b, p->a);
+            director_killCtrlSprites(p->b, p->a);
         }
         return 1;
     }

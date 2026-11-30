@@ -7,8 +7,9 @@ typedef struct {
     char unkC;
 } S_00322b40;
 
-/* FUN_00322b40 0x322B40, 32 bytes */
-void FUN_00322b40(S_00322b40 *p)
+/* director_clearSpriteSlot 0x322B40, 32 bytes */
+/* desc: Resets one director sprite slot to the unoccupied state. */
+void director_clearSpriteSlot(S_00322b40 *p)
 {
     p->unk8 = 0xFF;
     p->unk4 = 0xFF;

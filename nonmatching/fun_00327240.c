@@ -1,9 +1,9 @@
 /* NON-MATCHING best attempt: best 93.5% (started with --rodata 0x3d0d20 0x3d0d40; keep it). Gains 82.8->90.8: r=&tbl[st] computed BEFORE o->sub.z=0 (reuses o->tbl reg a0 from the compares); mode switch with cases written ascending 0,1,2,3,4,0x119 (CW tests descending, bodies in source order, case 0 folded into beqzl delay slot). 90.8->92.2: range tests as st<=30 / st<=66 (gives slti at), i78 as switch(r->w2){case 0:0;case 1:0;case 2:0x2000} ascending. 92.2->93.5: unsigned short idx + case 0 s->s80=(short)idx gives the dsll32/dsra32 a1 sign-extend in both branches (short idx extends at load; s80=s80 is deleted). Remaining: callee-saved swap (target o=s1, rec/s=s0, e/idx=s2, r=s3; ours o=s0, s=s3, e/idx=s1, r=s2), arg regs a4-a7 vs t0-t3 in 323ba0 calls, 0x119 block loads g_cam.viewLeft into s1 early (target s2, later), ours 1 insn short (2620 vs 2624). Next: try declaration order of locals / declare s before rec/e for the s-register order. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00323ba0 FUN_00323ba0_shared_h
+#define director_setQuadUv FUN_00323ba0_shared_h
 #include "symbols.h"
-#undef FUN_00323ba0
-extern int FUN_00323ba0();   /* called undeclared in this attempt */
+#undef director_setQuadUv
+extern int director_setQuadUv();   /* called undeclared in this attempt */
 #include "camera.h"
 #include "gamemode.h"
 #include "settings.h"
@@ -127,11 +127,11 @@ void FUN_00327240(Obj327240 *o)
     idx = r->b4;
     q = (short *)(e->d + idx * 4);
     if (r->w0 != 0) {
-        FUN_00323ba0(p, 0, 0, (short)r->wa, (short)r->wc, q[0], q[1], o->i138);
+        director_setQuadUv(p, 0, 0, (short)r->wa, (short)r->wc, q[0], q[1], o->i138);
         s->s92 = o->fx / (float)(unsigned int)r->wa * (float)tbl[s->b8f];
         s->s94 = o->fy / (float)(unsigned int)r->wc * (float)tbl[s->b90];
         FUN_00324000(p, o->x, o->y, (short)r->wa, (short)r->wc, s->s92, s->s94, o->d4, o->f10, o->e0, o->e2);
-        FUN_00324230((unsigned int *)p, o->b1c);
+        director_setQuadAlpha((unsigned int *)p, o->b1c);
         switch (r->w2) {
         case 0:
             s->i78 = 0;
@@ -151,9 +151,9 @@ void FUN_00327240(Obj327240 *o)
         s->b8b = 3;
         s->b8c = 0;
     } else {
-        FUN_00323ba0(p, r->w6, r->w8, (short)r->wa, (short)r->wc, q[0], q[1], o->i138);
+        director_setQuadUv(p, r->w6, r->w8, (short)r->wa, (short)r->wc, q[0], q[1], o->i138);
         FUN_00323c60(p, o->f10, o->x, o->y, (short)o->fx, (short)o->fy, o->d4, o->e0, o->e2, o->w28);
-        FUN_00324230((unsigned int *)p, o->b1c);
+        director_setQuadAlpha((unsigned int *)p, o->b1c);
         if (o->w28 != 0)
             s->i78 = 0x2000;
         else {

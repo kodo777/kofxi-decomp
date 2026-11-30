@@ -13,5 +13,5 @@ void scene_Id30ARelease(void)
     debug_nameStub(s_365bb0);
     file_freeExtraBlocks();
     file_freeLoadSlots();
-    FUN_0018f420(&g_9bcf30);
+    heap_freeAndClear(&g_9bcf30);
 }

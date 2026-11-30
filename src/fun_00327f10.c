@@ -53,9 +53,9 @@ extern struct { unsigned char flag; char p[23]; } g_1dc941c[];
 extern int (*g_scriptOps[])(unsigned short *, Ctx327f10 *, void *);
 extern Rect327f10 *FUN_00321f90(int a, int b);
 extern unsigned short *director_getScriptData(unsigned short a, unsigned short b, int c);
-extern void FUN_00322b40(Ent327f10 *p);
-extern void FUN_00323820(int a, int x, int y, int c);
-extern void FUN_00324260(Ctx327f10 *c);
+extern void director_clearSpriteSlot(Ent327f10 *p);
+extern void director_setCtrlOffset(int a, int x, int y, int c);
+extern void director_drawShape(Ctx327f10 *c);
 extern void FUN_00324e30(Ctx327f10 *c);
 extern void FUN_00327240(Ctx327f10 *c);
 extern void FUN_001a0560(void);
@@ -74,7 +74,7 @@ void FUN_00327f10(Obj327f10 *obj)
         return;
     }
     if (c->flags & 0x20) {
-        FUN_00322b40(&g_1dc9410[c->idx]);
+        director_clearSpriteSlot(&g_1dc9410[c->idx]);
         task_destroy(obj);
         return;
     }
@@ -131,7 +131,7 @@ void FUN_00327f10(Obj327f10 *obj)
         if (fl & 0x80) {
             FUN_00327240(c);
         } else if (fl & 0x100) {
-            FUN_00324260(c);
+            director_drawShape(c);
         } else if (fl & 0x200) {
             FUN_00324e30(c);
         } else if (fl & 0x400) {
@@ -142,7 +142,7 @@ void FUN_00327f10(Obj327f10 *obj)
             rc = FUN_00321f90(c->b, c->c);
             c->x2 += rc->x;
             c->y2 += rc->y;
-            FUN_00323820(c->e4, c->x2, c->y2, c->c);
+            director_setCtrlOffset(c->e4, c->x2, c->y2, c->c);
         }
     }
 }

@@ -9,8 +9,8 @@ extern char s_35c438[];
 extern void fillFloatRamp(unsigned short lo, unsigned short hi, float a, float b);
 extern int FUN_001983b0();
 extern void FUN_003225e0();
-extern void FUN_00322030();
-extern int FUN_003036a0();
+extern void director_resetBanks();
+extern int gfx_isTexUploadDone();
 extern void scene_AttractRankingPagesLoop(int);
 
 /* scene_AttractRankingLoadTask 0x130180, 480 bytes */
@@ -26,9 +26,9 @@ void scene_AttractRankingLoadTask(int arg)
         g_4155c0++;
     case 1:
         for (i = 0; i < 2; i++) {
-            tmp = FUN_0018e750((void *)s_35c430[i]);
+            tmp = file_loadDataToNewBlock((void *)s_35c430[i]);
             g_4155e0[i] = FUN_001983b0(tmp);
-            FUN_0018f420(&tmp);
+            heap_freeAndClear(&tmp);
         }
     case 2:
         g_4155f8 = g_4155e0[0];
@@ -36,15 +36,15 @@ void scene_AttractRankingLoadTask(int arg)
         g_4155c0++;
         break;
     case 3:
-        FUN_003036d0(s_35c428);
+        gfx_requestTexUploadStub(s_35c428);
         g_4155c0++;
         break;
     case 4:
-        if (FUN_003036a0()) {
+        if (gfx_isTexUploadDone()) {
             g_4155c0++;
             file_resetLoadStatus();
             file_clearLoadBuffers();
-            FUN_00322030();
+            director_resetBanks();
         }
         break;
     case 5:

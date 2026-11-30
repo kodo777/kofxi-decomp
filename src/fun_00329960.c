@@ -13,8 +13,8 @@ extern char g_1dcf2e0[];  /* 0x1DCF2E0, 9 x 12 bytes */
 extern char g_1dcf0a0[];
 extern int FUN_001983b0(int a);
 extern void gfx_loadTextureStub(char *a, int b, int c, int d);
-extern void FUN_00322030(void);
-extern int FUN_003036a0(void);
+extern void director_resetBanks(void);
+extern int gfx_isTexUploadDone(void);
 extern void FUN_003225e0(int a, int b, char *c, int d, int e);
 
 /* scene_HowToDirectorTask 0x329960, 1072 bytes */
@@ -42,26 +42,26 @@ void scene_HowToDirectorTask(int a)
             *p = 0;
             p++;
         } while (i < 9);
-        FUN_00322030();
+        director_resetBanks();
         g_1dcf2a8 = 16;
     case 16:
         for (i = 0; i < 9; i++) {
             switch (g_settings.b07) {
             case 0:
-                t = FUN_0018e750((void *)g_3d1630[i]);
+                t = file_loadDataToNewBlock((void *)g_3d1630[i]);
                 break;
             case 1:
-                t = FUN_0018e750((void *)g_3d1660[i]);
+                t = file_loadDataToNewBlock((void *)g_3d1660[i]);
                 break;
             case 2:
-                t = FUN_0018e750((void *)g_3d1690[i]);
+                t = file_loadDataToNewBlock((void *)g_3d1690[i]);
                 break;
             default:
-                t = FUN_0018e750((void *)g_3d1630[i]);
+                t = file_loadDataToNewBlock((void *)g_3d1630[i]);
                 break;
             }
             g_1dcf2b0[i] = FUN_001983b0(t);
-            FUN_0018f420(&t);
+            heap_freeAndClear(&t);
         }
         g_1dcf2a8 = 32;
         return;
@@ -71,7 +71,7 @@ void scene_HowToDirectorTask(int a)
         }
         g_1dcf2a8 = 33;
     case 33:
-        FUN_003036d0(s_3d16b8);
+        gfx_requestTexUploadStub(s_3d16b8);
         file_resetLoadStatus();
         g_1dcf2a8 = 34;
         g_9bbb70[0] = 0;
@@ -79,9 +79,9 @@ void scene_HowToDirectorTask(int a)
         g_9bbb70[2] = 0;
         return;
     case 34:
-        if (FUN_003036a0()) {
+        if (gfx_isTexUploadDone()) {
             for (i = 0; i < 9; i++) {
-                FUN_0018f420((int *)&g_1dcf2b0[i]);
+                heap_freeAndClear((int *)&g_1dcf2b0[i]);
             }
             j = 0;
             pw = w0;

@@ -9,8 +9,9 @@ extern signed char g_1dcf054;
 extern int g_1dcf01c;
 extern int g_1dcf020;
 
-/* FUN_00322030 0x322030, 336 bytes */
-void FUN_00322030(void)
+/* director_resetBanks 0x322030, 336 bytes */
+/* desc: Clears the director script entry table, bank memory pointers and per-bank slot base counters. */
+void director_resetBanks(void)
 {
     int i;
     T_1dcd810 *p;

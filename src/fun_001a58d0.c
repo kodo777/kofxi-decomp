@@ -5,8 +5,9 @@ extern void FUN_001284a8();
 extern void heap_getFreeStats(int *a, int *b);
 extern char s_3e69b0[];
 
-/* FUN_001a58d0 0x1A58D0, 56 bytes */
-void FUN_001a58d0(void)
+/* debug_printHeapFree 0x1A58D0, 56 bytes */
+/* desc: Fetches the heap free statistics and passes both values to a format-string print routine. */
+void debug_printHeapFree(void)
 {
     int a, b;
     heap_getFreeStats(&a, &b);

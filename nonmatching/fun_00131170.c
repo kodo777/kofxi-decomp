@@ -3,12 +3,12 @@
 #define scene_CharaSelectDirectorLoop FUN_00131480_shared_h
 #define snd_cancelAfsRead FUN_0014bd10_shared_h
 #define snd_pollCommonBankLoad FUN_0014bd50_shared_h
-#define FUN_003036d0 FUN_003036d0_shared_h
+#define gfx_requestTexUploadStub FUN_003036d0_shared_h
 #include "symbols.h"
 #undef scene_CharaSelectDirectorLoop
 #undef snd_cancelAfsRead
 #undef snd_pollCommonBankLoad
-#undef FUN_003036d0
+#undef gfx_requestTexUploadStub
 
 extern int           g_415958;
 extern unsigned char g_4159a0, g_4159a1, g_4159a2, g_4159a3, g_4159a9, g_4159aa;
@@ -22,9 +22,9 @@ extern char s_3dc4f0[], s_35d840[], s_35c8a0[], s_35c960[];
 extern void scene_CharaSelectDirectorLoop(int);
 extern void snd_cancelAfsRead(void);
 extern int  snd_pollCommonBankLoad(int);
-extern void FUN_00322030(void);
-extern int  FUN_003036a0(void);
-extern void FUN_003036d0(char *);
+extern void director_resetBanks(void);
+extern int  gfx_isTexUploadDone(void);
+extern void gfx_requestTexUploadStub(char *);
 
 #pragma opt_unroll_loops off
 /* FUN_00131170 0x131170, 784 bytes */
@@ -91,11 +91,11 @@ void FUN_00131170(int arg)
         }
         g_415958 = 0x21;
     case 0x21:
-        FUN_003036d0(s_35d840);
+        gfx_requestTexUploadStub(s_35d840);
         g_415958 = 0x22;
         break;
     case 0x22:
-        if (!FUN_003036a0())
+        if (!gfx_isTexUploadDone())
             break;
         file_resetLoadStatus();
         file_clearLoadBuffers();
@@ -103,7 +103,7 @@ void FUN_00131170(int arg)
         break;
     case 0x23:
         g_415608 = file_getPackEntry(1, 0x37);
-        FUN_00322030();
+        director_resetBanks();
         g_415958 = 0x30;
         break;
     case 0x30:

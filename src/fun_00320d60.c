@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00322030(void);
+extern void director_resetBanks(void);
 extern void file_resetLoadStatus(void);
 extern void side_resetByMode(void);
 extern void stage_loadData(void);
@@ -20,7 +20,7 @@ int scene_GamePlayLoadAll(void)
     int i, j, base;
     Side *s;
 
-    FUN_00322030();
+    director_resetBanks();
     director_resetSlots();
     actor_clearLinkedPairs();
     FUN_0017dba0();
@@ -55,6 +55,6 @@ int scene_GamePlayLoadAll(void)
     scene_GamePlayBindPackEntries();
     scene_GamePlayLoadCharaAssetsAll(&g_1dc03e8);
     g_1dc0388 = 0;
-    FUN_001a58d0();
+    debug_printHeapFree();
     return 1;
 }

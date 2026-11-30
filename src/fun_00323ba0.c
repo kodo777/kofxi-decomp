@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00323ba0 0x323BA0, 192 bytes */
-void FUN_00323ba0(float *p, short x, short y, short w, short h, int tw, int th, int c)
+/* director_setQuadUv 0x323BA0, 192 bytes */
+/* desc: Fills the texture coordinates and colour of a four-vertex quad from a texel rectangle. */
+void director_setQuadUv(float *p, short x, short y, short w, short h, int tw, int th, int c)
 {
     float u0 = (float)x / (float)tw;
     float v0 = (float)y / (float)th;

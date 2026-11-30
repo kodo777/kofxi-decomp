@@ -7,7 +7,7 @@ extern int FUN_0011c658();
 extern int FUN_0011c3a8();
 extern int file_findDiscEntry();
 extern void FUN_001284a8();
-extern void FUN_001a58d0();
+extern void debug_printHeapFree();
 extern void file_LoadBcccFileDecodeLoop();
 
 typedef struct Obj {
@@ -63,7 +63,7 @@ void file_LoadBcccFileReadLoop(int *a0)
             break;
         }
         if (*o->p24 == 0) {
-            FUN_001a58d0();
+            debug_printHeapFree();
         } else {
             o->p40 = o->p3c;
             o->p40 = o->p40 + 1;

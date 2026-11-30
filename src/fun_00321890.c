@@ -18,8 +18,9 @@ typedef struct S321890 {
     int v34;
 } S321890;
 
-/* FUN_00321890 0x321890, 176 bytes */
-int FUN_00321890(short *a, S321890 *o, unsigned char k)
+/* obj_paramLoadVelScale 0x321890, 176 bytes */
+/* desc: Script parameter loader that sets an axis velocity with a multiplicative per-frame factor and consumes 4 bytes. */
+int obj_paramLoadVelScale(short *a, S321890 *o, unsigned char k)
 {
     int n = a[0];
     switch (k) {

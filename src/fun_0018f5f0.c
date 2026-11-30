@@ -12,7 +12,7 @@ extern int g_9bcf1c;
 extern char s_364290[];
 extern char s_3642a0[];
 extern char s_3642b0[];
-extern int FUN_003036a0(void);
+extern int gfx_isTexUploadDone(void);
 extern void file_resetLoadStatus(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 
@@ -36,11 +36,11 @@ int scene_GamePlayLoadPackImagesStep(void)
         g_9bcf1c = g_9bceec;
         g_9bced0 = 0x21;
     case 0x21:
-        FUN_003036d0(s_364290);
+        gfx_requestTexUploadStub(s_364290);
         g_9bced0 = 0x22;
         break;
     case 0x22:
-        if (FUN_003036a0()) {
+        if (gfx_isTexUploadDone()) {
             file_clearLoadBuffers();
             file_resetLoadStatus();
             g_9bced0 = 0x30;

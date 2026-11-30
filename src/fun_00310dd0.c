@@ -29,8 +29,8 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_0017dbb0();
         fx_resetScreenDimState();
         FUN_0018f1f0(0x30);
-        FUN_0018f420((int *)&g_411d10);
-        FUN_0018f420((int *)D_1D11508);
+        heap_freeAndClear((int *)&g_411d10);
+        heap_freeAndClear((int *)D_1D11508);
         g_1d4d910 += 1;
         break;
     case 2:

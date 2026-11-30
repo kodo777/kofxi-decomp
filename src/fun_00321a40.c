@@ -8,8 +8,9 @@ typedef struct {
     int f24, f28, f2C, f30, f34;
 } S321a40;
 
-/* FUN_00321a40 0x321a40, 128 bytes */
-int FUN_00321a40(short *a, S321a40 *s, int mode)
+/* obj_paramLoadOffset 0x321a40, 128 bytes */
+/* desc: Script parameter loader that sets an axis one-shot position offset from the high byte and clears its velocity. */
+int obj_paramLoadOffset(short *a, S321a40 *s, int mode)
 {
     short v = *a;
     unsigned char m = mode;

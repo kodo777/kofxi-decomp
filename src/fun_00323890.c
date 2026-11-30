@@ -7,7 +7,7 @@ typedef struct S3238b {
 
 extern int **FUN_00321fe0(int a, int b);
 extern int director_getScriptData(int a, int b, int c);
-extern void FUN_00323540(int a, void *b, int c);
+extern void director_setCtrlTask(int a, void *b, int c);
 extern char s_403ed8[];
 
 /* director_createCtrlTask 0x323890, 240 bytes */
@@ -30,9 +30,9 @@ char *director_createCtrlTask(int a, int b, int c)
             p->f18 = b;
             p->f1A = 0;
             p->f14 = c;
-            p->f16 = FUN_00322ae0(c);
+            p->f16 = director_getBankSpriteBase(c);
             p->f1C = -1;
-            FUN_00323540(a, t, c);
+            director_setCtrlTask(a, t, c);
         }
     }
     return (char *)t;

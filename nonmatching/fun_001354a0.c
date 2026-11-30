@@ -7,7 +7,7 @@
 #define snd_cancelAfsRead FUN_0014bd10_shared_h
 #define snd_pollCommonBankLoad FUN_0014bd50_shared_h
 #define side_clearBonusCounters FUN_0019fe60_shared_h
-#define FUN_003036d0 FUN_003036d0_shared_h
+#define gfx_requestTexUploadStub FUN_003036d0_shared_h
 #include "symbols.h"
 #undef scene_LeaderSelectDirectorLoop
 #undef side_resetTeamWithChara
@@ -16,7 +16,7 @@
 #undef snd_cancelAfsRead
 #undef snd_pollCommonBankLoad
 #undef side_clearBonusCounters
-#undef FUN_003036d0
+#undef gfx_requestTexUploadStub
 #include "../include/challenge.h"
 
 extern unsigned char g_4158c0;
@@ -27,9 +27,9 @@ extern unsigned short g_415ae0[9][4][3];
 extern signed char g_9bd9f8;
 extern signed char g_9bda08;
 extern char s_35d838[], s_35d450[], s_35d470[], s_3dc610[];
-extern void FUN_00322030();
-extern int FUN_003036a0();
-extern void FUN_003036d0();
+extern void director_resetBanks();
+extern int gfx_isTexUploadDone();
+extern void gfx_requestTexUploadStub();
 extern int menu_isCharaUnavailable(int, int, int);
 extern void side_resetTeamWithChara(int, int);
 extern void side_resetTeamRandom(int);
@@ -242,7 +242,7 @@ void FUN_001354a0(int arg)
             if (tmp[i] >= 48)
                 tmp[i] = 48;
         }
-        FUN_00322030();
+        director_resetBanks();
         g_4158c0 = 0x10;
         g_415bf8 = 0;
         /* fall through */
@@ -268,11 +268,11 @@ void FUN_001354a0(int arg)
         g_4158c0 = 0x21;
         /* fall through */
     case 0x21:
-        FUN_003036d0(s_35d838);
+        gfx_requestTexUploadStub(s_35d838);
         g_4158c0 = 0x22;
         break;
     case 0x22:
-        if (FUN_003036a0()) {
+        if (gfx_isTexUploadDone()) {
             g_4158c0 = 0x30;
             file_resetLoadStatus();
             file_clearLoadBuffers();

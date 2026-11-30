@@ -27,7 +27,7 @@
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
 #define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
-#define FUN_003231a0 FUN_003231a0_shared_h
+#define director_setBattleDepthRamp FUN_003231a0_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
 #define practice_resetMemberHealth FUN_0033a950_shared_h
 #define cam_resetScroll cam_resetScroll_shared_h
@@ -58,7 +58,7 @@
 #undef FUN_0018e2e0
 #undef actor_runCollisionPass
 #undef director_resetSlots
-#undef FUN_003231a0
+#undef director_setBattleDepthRamp
 #undef practice_applySideControl
 #undef practice_resetMemberHealth
 #undef cam_resetScroll
@@ -122,7 +122,7 @@ extern void FUN_0017dba0(void);
 extern void FUN_0012e930(void);
 extern void director_resetSlots(void);
 extern void fillFloatRamp(float a, float b, int c, int d);
-extern void FUN_003231a0(float a, float b, int c, int d);
+extern void director_setBattleDepthRamp(float a, float b, int c, int d);
 extern TaskRec *task_create(void *fn, char *name, int a, int b, int c);
 extern void actor_updateLinkedPairs(void), FUN_00161570(void), obj_applyWorldShiftWithCam(void), FUN_0031ff90(void);
 extern void FUN_00161680(void), actor_updateStageHalfFlags(void), FUN_0017f2d0(void), actor_updateListedFacing(void);
@@ -279,7 +279,7 @@ void FUN_0030da70(int arg)
     g_9bb831 = 0;
     director_resetSlots();
     fillFloatRamp(3.0f, 0.01f, 1, 5);
-    FUN_003231a0(15.0f, 0.01f, 6, 100);
+    director_setBattleDepthRamp(15.0f, 0.01f, 6, 100);
     fillFloatRamp(2.6f, 0.0001f, 256, 300);
 
     if (g_gameMode == 6 || g_gameMode == 14) {

@@ -16,6 +16,6 @@ void director_killCtrlTask(int a0, int a1)
     if (q) {
         S323980b *r = q->p;
         r->flags |= 0x40;
-        FUN_00323780(a0, a1);
+        director_killCtrlSprites(a0, a1);
     }
 }

@@ -2,8 +2,9 @@
 
 extern short *FUN_00321f90(int a, int b);
 
-/* FUN_00323820 0x323820, 64 bytes */
-void FUN_00323820(int a0, short a1, short a2, int a3)
+/* director_setCtrlOffset 0x323820, 64 bytes */
+/* desc: Sets the x and y offset that a control slot adds to its sprites. */
+void director_setCtrlOffset(int a0, short a1, short a2, int a3)
 {
     short *p = FUN_00321f90(a0, a3);
     p[3] = a1;

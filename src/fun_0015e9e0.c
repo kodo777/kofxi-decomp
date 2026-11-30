@@ -3,8 +3,10 @@ void FUN_0015e5d0(int);
 
 extern unsigned char g_9bda50;
 
-/* FUN_0015e9e0 0x15E9E0, 192 bytes */
-void FUN_0015e9e0(void)
+/* scene_WinQuoteCalcBonus 0x15E9E0, 192 bytes */
+/* desc: Runs the per-side result score calculation for the side picked by g_9bda50, or for every side whose b0a is 2, at the start
+ * of the win quote load task. */
+void scene_WinQuoteCalcBonus(void)
 {
     int i;
 

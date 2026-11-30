@@ -8,8 +8,9 @@ typedef struct S3235d { int f0; int f4; int f8; int fC; S3235c *f10; } S3235d;
 extern S3235d *FUN_00321f90(int a, int b);
 extern S3235b **FUN_00321fe0(int a, int b);
 
-/* FUN_00323540 0x323540, 176 bytes */
-int FUN_00323540(int a, int b, int c)
+/* director_setCtrlTask 0x323540, 176 bytes */
+/* desc: Stores a control task in its control slot and kills the task and sprites that previously occupied it. */
+int director_setCtrlTask(int a, int b, int c)
 {
     S3235a *p = (S3235a *)FUN_00321f90(a, c);
     S3235b **q = FUN_00321fe0(a, c);
@@ -24,7 +25,7 @@ int FUN_00323540(int a, int b, int c)
     if (old != 0) {
         S3235c *t = old->f10;
         t->fC |= 0x40;
-        FUN_00323780(a, c);
+        director_killCtrlSprites(a, c);
         return -1;
     }
     return 0;

@@ -20,8 +20,9 @@ typedef struct S321c80 {
     int v3c;
 } S321c80;
 
-/* FUN_00321c80 0x321C80, 576 bytes */
-void FUN_00321c80(S321c80 *o, short *p, int k)
+/* obj_paramStep 0x321C80, 576 bytes */
+/* desc: Applies the pending offsets and velocities to the object position, mirrored by the flip bits, and advances the velocities. */
+void obj_paramStep(S321c80 *o, short *p, int k)
 {
     unsigned char u = k;
     unsigned char lo = u & 3;

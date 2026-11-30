@@ -10,7 +10,7 @@ void file_freeExtraBlocks(void)
     int i;
     for (i = 0; i < 3; i++) {
         if (g_1dcf040[i].b != 0) {
-            FUN_0018f420((int *)&g_1dcf040[i]);
+            heap_freeAndClear((int *)&g_1dcf040[i]);
         } else {
             g_1dcf040[i].a = 0;
         }

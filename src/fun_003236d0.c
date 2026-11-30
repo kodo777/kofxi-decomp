@@ -6,7 +6,7 @@ typedef struct { int a; In24 *p; } H24;
 typedef struct { char pad[0x10]; In24 *f10; char pad2[4]; } Ent24;
 typedef struct { char pad[0x10]; In20 *f10; } Ent20;
 extern Ent24 g_1dc9410[];
-extern void FUN_00322b40(Ent24 *p);
+extern void director_clearSpriteSlot(Ent24 *p);
 
 /* director_killAllTasks 0x3236D0, 176 bytes */
 /* desc: Flags the task of every occupied sprite slot and control slot for removal and clears the slots. */
@@ -19,7 +19,7 @@ void director_killAllTasks(void)
             In24 *t = (*(Ent24 **)e)->f10;
             t->fD4 |= 0x40;
         }
-        FUN_00322b40(e);
+        director_clearSpriteSlot(e);
     }
     for (i = 0; i < 256; i++) {
         Ent20 *e = &((Ent20 *)g_1dcc410)[i];

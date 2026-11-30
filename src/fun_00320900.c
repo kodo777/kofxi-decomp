@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_00322030(void);
+extern void director_resetBanks(void);
 extern void file_resetLoadStatus(void);
 extern int director_getCtrlSignal(int a, int b);
 extern int director_isCtrlDone(int a, int b);
@@ -32,7 +32,7 @@ int scene_GamePlayLoadStep(void)
     g_1dc0380++;
     switch (g_1dc03e0) {
     case 0:
-        FUN_00322030();
+        director_resetBanks();
         director_resetSlots();
         actor_clearLinkedPairs();
         FUN_0017dba0();
@@ -103,7 +103,7 @@ int scene_GamePlayLoadStep(void)
         break;
     case 12:
         g_1dc0388 = 0;
-        FUN_001a58d0();
+        debug_printHeapFree();
         FUN_001284a8(s_403e10, g_1dc0380);
         return 1;
     case 13:

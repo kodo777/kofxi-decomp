@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void obj_animUpdate(void *p);
-extern void FUN_00321c80(void *p, void *q, int r);
+extern void obj_paramStep(void *p, void *q, int r);
 extern void fx_paramStep(void *p);
 extern void obj_markInsideBounds(void *p);
 extern void stage_queueObject(void *p);
@@ -13,7 +13,7 @@ void obj_updateAnimMoveDraw(char *p)
 {
     if (!(g_92f348 & 2)) {
         obj_animUpdate(p);
-        FUN_00321c80(p, p + 0x124, *(unsigned char *)(p + 0x78));
+        obj_paramStep(p, p + 0x124, *(unsigned char *)(p + 0x78));
         fx_paramStep(p + 0x4c);
         *(float *)(p + 0x7c) = *(float *)(p + 0x4c);
         *(float *)(p + 0x80) = *(float *)(p + 0x50);

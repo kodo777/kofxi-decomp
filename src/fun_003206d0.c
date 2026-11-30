@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_003036a0();
+extern int gfx_isTexUploadDone();
 extern char s_3d0c60[];
 extern char s_403e00[];
 
@@ -31,11 +31,11 @@ int scene_GamePlayLoadScreenStep(void)
         } while (i == 0);
         g_1dc03f0 = 0x21;
     case 0x21:
-        FUN_003036d0(s_3d0c60);
+        gfx_requestTexUploadStub(s_3d0c60);
         g_1dc03f0 = 0x22;
         break;
     case 0x22:
-        if (FUN_003036a0()) {
+        if (gfx_isTexUploadDone()) {
             file_clearLoadBuffers();
             file_resetLoadStatus();
             g_1dc03f0 = 0x30;

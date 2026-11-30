@@ -3,7 +3,7 @@
 typedef struct { char b[20]; } Ent20;
 typedef struct { char b[16]; float f; int pad; } Ent24;
 extern Ent24 g_1dc9410[];
-extern void FUN_00322b40(Ent24 *p);
+extern void director_clearSpriteSlot(Ent24 *p);
 
 /* director_resetSlots 0x322B60, 160 bytes */
 /* desc: Clears all director control slots and sprite slots and refills the sprite slot depth ramp. */
@@ -15,7 +15,7 @@ void director_resetSlots(void)
         FUN_00322b00(&((Ent20 *)g_1dcc410)[i]);
     }
     for (i = 0; i < 512; i++) {
-        FUN_00322b40(&g_1dc9410[i]);
+        director_clearSpriteSlot(&g_1dc9410[i]);
         g_1dc9410[i].f = f;
         f += 0.01f;
     }

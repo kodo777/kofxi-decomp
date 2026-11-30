@@ -12,10 +12,10 @@ void scene_WinQuoteRelease(void)
     file_freeExtraBlocks();
     file_releaseMesData();
     file_freeMesBuffer();
-    FUN_0018f420((int *)g_9b4108);
-    FUN_0018f420((int *)g_9b4110);
-    FUN_0018f420((int *)g_9b4114);
-    FUN_0018f420((int *)g_9b4118);
-    FUN_0018f420((int *)g_9b411c);
-    FUN_0018f420((int *)g_9b4120);
+    heap_freeAndClear((int *)g_9b4108);
+    heap_freeAndClear((int *)g_9b4110);
+    heap_freeAndClear((int *)g_9b4114);
+    heap_freeAndClear((int *)g_9b4118);
+    heap_freeAndClear((int *)g_9b411c);
+    heap_freeAndClear((int *)g_9b4120);
 }

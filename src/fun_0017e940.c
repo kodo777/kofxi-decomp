@@ -5,7 +5,7 @@
 void file_freeGamePlayBuffers(void)
 {
     g_9bb858 = 0;
-    FUN_0018f420(&g_9bb840);
-    FUN_0018f420(&g_9bb850);
-    FUN_0018f420(&g_9bb848);
+    heap_freeAndClear(&g_9bb840);
+    heap_freeAndClear(&g_9bb850);
+    heap_freeAndClear(&g_9bb848);
 }

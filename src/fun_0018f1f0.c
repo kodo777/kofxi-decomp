@@ -8,10 +8,10 @@ void FUN_0018f1f0(unsigned short id)
     if (i != 0xFF) {
         CharRes *r = &g_charRes[i];
         if (r->f14 != 0) {
-            FUN_0018f420(&r->f14);
+            heap_freeAndClear(&r->f14);
         }
         if (r->f78 != 0) {
-            FUN_0018f420(&r->f78);
+            heap_freeAndClear(&r->f78);
         }
         charRes_clear(r);
         *p = 0xFF;

@@ -9,8 +9,9 @@ extern float g_1dc9870, g_1dc9888, g_1dc98a0, g_1dc98e8, g_1dc9900;
 extern float g_1dc9918, g_1dc9930, g_1dc9948, g_1dc9960, g_1dc9978;
 extern float g_1dc9990, g_1dc99a8, g_1dc99c0, g_1dc99d8;
 
-/* FUN_003231a0 0x3231A0, 848 bytes */
-void FUN_003231a0(unsigned short lo, unsigned short hi, float a, float b)
+/* director_setBattleDepthRamp 0x3231A0, 848 bytes */
+/* desc: Writes a depth ramp over a sprite slot range and then copies chosen slot depths onto other slots, during battle init. */
+void director_setBattleDepthRamp(unsigned short lo, unsigned short hi, float a, float b)
 {
     int i;
     int k = 0;

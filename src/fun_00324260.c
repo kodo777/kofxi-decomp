@@ -21,8 +21,9 @@ extern short *FUN_00321fe0(int a, int b);
 extern short *FUN_00321f90(int a, int b);
 extern void gfx_queueCircle(int, float, float, float, float, float, int);
 
-/* FUN_00324260 0x324260, 3024 bytes */
-void FUN_00324260(S324 *s)
+/* director_drawShape 0x324260, 3024 bytes */
+/* desc: Builds and queues a flat polygon or circle primitive for a director sprite. */
+void director_drawShape(S324 *s)
 {
     Q324 *q;
     short *r, *r2;

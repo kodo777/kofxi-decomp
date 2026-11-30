@@ -7,7 +7,7 @@ extern int g_9bace0;
 /* desc: Frees the previous buffer and resets the demo load globals and object tables before the data is checked. */
 void result_resetLoadState(void)
 {
-    FUN_0018f420((int *)g_9ba780);
+    heap_freeAndClear((int *)g_9ba780);
     file_setUnpackDone();
     FUN_00176cb0();
     g_9bace0 = 0;

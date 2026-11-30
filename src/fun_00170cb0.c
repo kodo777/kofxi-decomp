@@ -28,8 +28,8 @@ extern char s_363428[];
 extern char s_363430[];
 extern int FUN_001983b0(int a);
 extern void file_resetLoadStatus(void);
-extern void FUN_00322030();
-extern int FUN_003036a0(void);
+extern void director_resetBanks();
+extern int gfx_isTexUploadDone(void);
 extern void FUN_003221b0(int a, int b, char *c, char *d, char *e, int f, int g);
 int director_isCtrlDone(int a, int b);
 unsigned short pad_getSlotInput(int a, int b);
@@ -52,20 +52,20 @@ void scene_ContinueDirectorTask(int p)
     case 0:
         g_9b4870 = 0;
         g_9b4874 = 0;
-        FUN_00322030(pf);
+        director_resetBanks(pf);
         g_9b4860 = 0x14;
         g_9b4858 = 0;
         g_9b4850 = 0x10;
     case 0x10:
-        tmp = FUN_0018e750((void *)g_363418);
+        tmp = file_loadDataToNewBlock((void *)g_363418);
         g_9b4870 = FUN_001983b0(tmp);
-        FUN_0018f420(&tmp);
+        heap_freeAndClear(&tmp);
         g_9b4850 = 0x11;
         return;
     case 0x11:
-        tmp = FUN_0018e750((void *)g_36341c);
+        tmp = file_loadDataToNewBlock((void *)g_36341c);
         g_9b4874 = FUN_001983b0(tmp);
-        FUN_0018f420(&tmp);
+        heap_freeAndClear(&tmp);
         g_9b4850 = 0x20;
         return;
     case 0x20:
@@ -73,7 +73,7 @@ void scene_ContinueDirectorTask(int p)
         g_9b4894 = g_9b4874;
         g_9b4850 = 0x21;
     case 0x21:
-        FUN_003036d0(s_363420);
+        gfx_requestTexUploadStub(s_363420);
         file_resetLoadStatus();
         g_9b4850 = 0x22;
         g_9bbb70[0] = 0;
@@ -81,7 +81,7 @@ void scene_ContinueDirectorTask(int p)
         g_9bbb70[2] = 0;
         return;
     case 0x22:
-        if (FUN_003036a0() != 0) {
+        if (gfx_isTexUploadDone() != 0) {
             g_9b4850 = 0x30;
         }
         break;
@@ -172,8 +172,8 @@ void scene_ContinueRelease(void)
     task_initPool();
     debug_nameStub(s_363420);
     file_freeExtraBlocks();
-    FUN_0018f420(&g_9b4870);
-    FUN_0018f420(&g_9b4874);
+    heap_freeAndClear(&g_9b4870);
+    heap_freeAndClear(&g_9b4874);
 }
 /* scene_CntDemoBDirectorTask 0x1711B0, 464 bytes */
 /* desc: cntDemoDirector task created by scene_CntDemoB */
@@ -187,28 +187,28 @@ void scene_CntDemoBDirectorTask(int p)
     case 0:
         g_9b4838 = 0;
         g_9b483c = 0;
-        FUN_00322030(0x30);
+        director_resetBanks(0x30);
         g_9b4828 = 0x10;
     case 0x10:
-        tmp = FUN_0018e750((void *)g_3635b0);
+        tmp = file_loadDataToNewBlock((void *)g_3635b0);
         g_9b4838 = FUN_001983b0(tmp);
-        FUN_0018f420(&tmp);
+        heap_freeAndClear(&tmp);
     case 0x20:
         g_9b4848 = g_9b4838;
         g_9b4828 = 0x21;
     case 0x21:
-        FUN_003036d0(s_3635c0);
+        gfx_requestTexUploadStub(s_3635c0);
         file_resetLoadStatus();
         g_9b4828 = 0x22;
         g_9bbb70[0] = 0;
         D_9BBB74 = 0;
         return;
     case 0x22:
-        if (FUN_003036a0() != 0) {
+        if (gfx_isTexUploadDone() != 0) {
             g_9b4828 = 0x30;
             file_resetLoadStatus();
             file_clearLoadBuffers();
-            FUN_00322030();
+            director_resetBanks();
         }
         return;
     case 0x30:

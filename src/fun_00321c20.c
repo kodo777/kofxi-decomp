@@ -9,8 +9,9 @@ typedef struct {
     int w44, w48;
 } Obj321c20;
 
-/* FUN_00321c20 0x321C20, 96 bytes */
-void FUN_00321c20(Obj321c20 *p)
+/* obj_paramClear 0x321C20, 96 bytes */
+/* desc: Zeroes the script motion parameter block of a newly created object. */
+void obj_paramClear(Obj321c20 *p)
 {
     p->s0 = 0;
     p->s2 = 0;

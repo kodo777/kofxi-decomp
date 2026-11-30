@@ -9,7 +9,7 @@ void scene_AttractRankingRelease(void)
     int i;
 
     for (i = 0; i < 2; i++) {
-        FUN_0018f420(&g_4155e0[i]);
+        heap_freeAndClear(&g_4155e0[i]);
     }
     debug_nameStub(s_35c428);
     file_freeExtraBlocks();

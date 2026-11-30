@@ -9,7 +9,7 @@ typedef struct T328600 {
     short pad3; unsigned short fE0; unsigned short fE2; unsigned short fE4;
 } T328600;
 
-extern void FUN_00322eb0(int a, int b, int c, float d, float e);
+extern void director_setScriptDepthRamp(int a, int b, int c, float d, float e);
 
 /* director_spriteOpStartChild 0x328600, 256 bytes */
 /* desc: Sprite opcode that starts a child director script attached to this sprite. */
@@ -44,7 +44,7 @@ int director_spriteOpStartChild(unsigned short *a, T328600 *p)
       t = (T328600b *) director_createCtrlTask(id & 0xffff, p->fE0, p->fDC);
       if (t)
     {
-      FUN_00322eb0(id, p->fE0, p->fDC, p->f10, 0.001f);
+      director_setScriptDepthRamp(id, p->fE0, p->fDC, p->f10, 0.001f);
       v = p->fE2;
       q = t->f10;
       q->f1A = v;
