@@ -1001,3 +1001,18 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   result_task* -> result_load*, fx_createToolBack -> fx_createToolBackTask. make verify MATCH, 258/258 saved attempts compile.
 - fn.py rename kept only 3 columns of calib/symbols.tsv: it now keeps a global's size column.
 - describe() first matched call sites too (2 backfilled comments landed in a caller; moved). test-batch ALL PASS 157 (naming: Alt rejected, desc comment written).
+
+## 2026-12-02 Build from a user-supplied ELF (private GitHub repo prep)
+- The ELF path is now `ORIG ?= orig/SLPS_256.60` (Makefile, exported; scripts read `$ORIG`); `orig/` is gitignored and refused by the
+  pre-commit hook. Locally orig/SLPS_256.60 is a symlink to the existing ELF. config/splat.base.yaml carries the top-level
+  `sha1: 5b40279f...` (VER 1.03); splat exits 2 on another file (tested). gen_splat_yaml.py fills target_path from ORIG.
+- README.md (what it is, ELF/compiler not included, setup: orig/, compiler, wibo, mwccgap + patch, .venv from requirements.txt;
+  make split && make verify) and requirements.txt (the venv's pinned splat stack).
+- config/ghidra_starts.txt (9331 function starts) is tracked, so fingerprint.py no longer needs the private Ghidra export
+  (`--from-ghidra` regenerates it); fp.tsv identical. inventory.py and gen_queue.py exit 0 with a message when analysis/ is missing;
+  CLAUDE.md marks analysis/notes as local only. History not rewritten (as decided).
+- Fresh clone (scratch, no analysis/, no network): ELF copied to orig/, compiler/wibo/mwccgap set up per README -> make split +
+  make verify MATCH, splat.yaml regenerated unchanged. Makefile now creates build/ before fp.tsv.
+- naming.py build appends the next round after the highest bundle id, keeping existing rows (it used to reuse n001.. and would have
+  overwritten build/naming results). test-batch builds a round when none is todo. Two test-batch runs started at once collide in
+  build/test-batch/ (both failed); one clean run: ALL PASS 157.
