@@ -1,6 +1,6 @@
 # SLPS_256.60 inventory (Phase 1, calibration only)
 
-Source: `analysis/work/SLPS_256.60` (VER 1.03) and the Ghidra export `SLPS_256.60.c` (2026-10-28, FUN_ names).
+Source: `orig/SLPS_256.60` (VER 1.03) and the Ghidra export `SLPS_256.60.c` (2026-10-28, FUN_ names).
 Regenerate the per-function table with `python3 -I scripts/inventory.py`.
 No disassembler is installed, so everything below comes from the Ghidra C export and raw ELF strings. No bytes have been compared yet.
 

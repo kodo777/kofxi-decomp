@@ -58,6 +58,7 @@ verify: build/slps.bin
 	  cmp $(ORIG) build/slps.bin | head -1; exit 1; fi
 
 build/fp.tsv: scripts/fingerprint.py config/ghidra_starts.txt $(wildcard config/extra_starts.tsv config/false_starts.tsv)
+	@mkdir -p $(@D)
 	python3 -I scripts/fingerprint.py > $@
 
 build/segments.tsv: build/fp.tsv scripts/segment.py
