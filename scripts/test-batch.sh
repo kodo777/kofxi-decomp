@@ -504,6 +504,8 @@ run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
   local name=$1 n=$2 acts=$3 want=$4 rc
   git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   make -s split >/dev/null 2>&1   # a previous naming scenario re-split build/ with its rename; the reset does not touch build/
+  if [ "$(python3 -I scripts/naming.py peek)" = none ]; then   # every real bundle done: add the next round's bundles in the test worktree
+    python3 -I scripts/naming.py build >/dev/null && git add config/naming_bundles.tsv && git commit -qm "test: next naming round" >/dev/null; fi
   NB=$(python3 -I scripts/naming.py peek); echo "scenario $name (naming tier, N=$n, bundle $NB, actions: $acts)"
   LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier naming "$n" 2>&1); rc=$?
   echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'naming|stopped|dirty' | cut -c1-200 | head -8

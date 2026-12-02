@@ -250,8 +250,8 @@ NAMING_TURNS 80; tools Read/Grep/Glob/Write and `fn.py info` only) that writes b
 exit 4, nothing applied), then `KOFXI_NAMING_APPLY=1 naming.py apply ID FILE`: each line is validated (address in the bundle and still
 unnamed, prefix_camelCase, not reserved, name unused), renamed with `fn.py rename --no-split`, then one make split + make verify; MATCH ->
 commit `naming: bundle ID (subsystem): n renamed, m rejected`, else every touched file is restored and the bundle is marked failed. Result
-per bundle: build/naming/ID.result.txt. `naming.py status` counts bundles; rebuild with `naming.py build` keeps the status of unchanged
-bundles. Tested by test-batch scenarios `naming` and `namingedit`.
+per bundle: build/naming/ID.result.txt. `naming.py status` counts bundles; `naming.py build` adds the next round (functions still unnamed and not in a
+todo bundle) as new bundles numbered after the highest id, keeping every existing row and its build/naming/ files. Tested by test-batch scenarios `naming` and `namingedit`.
 Persisted per name (2026-11-30): the confidence in calib/symbols.tsv (column 3, written by fn.py rename) and the agent's reason as
 `/* desc: ... */` directly above the definition in src/ (naming.py apply; `naming.py backfill` rewrites them from build/naming/*.result.txt).
 Later renames update names inside desc comments (fn.py rename rewrites every word match). Rules checked by apply: no `Alt` names (name by

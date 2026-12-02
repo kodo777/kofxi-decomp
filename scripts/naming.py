@@ -1,8 +1,9 @@
 """Naming tier (docs/TOOLS.md "Naming tier"): bundles of about 40 matched but unnamed functions, the CPU-built context an agent reads,
 and the checked application of its proposals.
 
-  python3 -I scripts/naming.py build [--size 40]      (re)create config/naming_bundles.tsv from the queue (keeps the status of bundles
-                                                      whose function list is unchanged)
+  python3 -I scripts/naming.py build [--size 40]      add bundles to config/naming_bundles.tsv for matched functions still unnamed and
+                                                      not in a todo bundle; existing rows (ids, status) are kept, new ids continue
+                                                      after the highest (build/naming/ID.* files are never reused)
   python3 -I scripts/naming.py peek                    next bundle id with status todo (or `none`)
   python3 -I scripts/naming.py context ID              write build/naming/ID.md (the agent's input) and print its path
   python3 -I scripts/naming.py apply ID FILE           validate the proposals in FILE (addr<TAB>name<TAB>confidence<TAB>reason), rename
@@ -95,7 +96,9 @@ def bundles_write(B):
 
 def build(size):
     Q = queue(); N = symnames(); callees, callers = callgraph()
-    cand = sorted(a for a, (n, s, st) in Q.items() if st == 'matched' and unnamed(n) and game(a))
+    old = bundles_read()   # kept as they are (ids, status, history); new bundles continue the numbering
+    pending = {int(x, 16) for b in old if b['status'] == 'todo' for x in b['addrs'].split(',') if x}
+    cand = sorted(a for a, (n, s, st) in Q.items() if st == 'matched' and unnamed(n) and game(a) and a not in pending)
     named = sorted(a for a in N if game(a) and prefix(N[a]) and prefix(N[a]) not in UTIL)
     import bisect
     def label(a):
@@ -113,16 +116,14 @@ def build(size):
     groups = collections.defaultdict(list)
     for a in cand: groups[lab[a]].append(a)
     order = sorted(groups, key=lambda s: (PRIO.index(s) if s in PRIO else len(PRIO), min(groups[s])))
-    old = {b['addrs']: b for b in bundles_read()}
-    B = []; k = 0
+    B = list(old); k = max([int(b['id'][1:]) for b in old] + [0])
     for s in order:
         g = groups[s]
         for i in range(0, len(g), size):
-            k += 1; addrs = ','.join('%x' % a for a in g[i:i + size])
-            prev = old.get(addrs)
-            B.append(dict(id='n%03d' % k, subsystem=s, status=prev['status'] if prev else 'todo', renames=prev['renames'] if prev else '0', addrs=addrs))
+            k += 1
+            B.append(dict(id='n%03d' % k, subsystem=s, status='todo', renames='0', addrs=','.join('%x' % a for a in g[i:i + size])))
     bundles_write(B)
-    print('%d unnamed matched functions in %d bundles (%s)' % (len(cand), len(B), ', '.join('%s %d' % (s, len(groups[s])) for s in order[:12])))
+    print('%d unnamed matched functions in %d new bundles (%s); %d bundles kept' % (len(cand), len(B) - len(old), ', '.join('%s %d' % (s, len(groups[s])) for s in order[:12]), len(old)))
 
 def cstring(a):
     elf = open(ELF, 'rb').read(); o = a - 0xFFF00
