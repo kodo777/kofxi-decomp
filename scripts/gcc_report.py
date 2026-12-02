@@ -1,8 +1,8 @@
 """Describe the GCC-built (div-trap) game functions of docs/GCC-UNITS.md: callees (tagged by library range), strings, callers and the scene
 functions that reach them. Usage: python3 -I scripts/gcc_report.py > build/gcc_report.txt"""
-import bisect, collections, json, re, struct
+import os, bisect, collections, json, re, struct
 OFF = 0xFFF00; CODE_HI = 0x358400
-e = open('analysis/work/SLPS_256.60', 'rb').read(); W = lambda a: struct.unpack_from('<I', e, a - OFF)[0]
+e = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read(); W = lambda a: struct.unpack_from('<I', e, a - OFF)[0]
 lab = {int(k, 16): v for k, v in json.load(open('build/labels.json')).items()}; A = sorted(lab); Aset = set(A)
 end = {A[i]: (A[i + 1] if i + 1 < len(A) else CODE_HI) for i in range(len(A))}
 names = {}

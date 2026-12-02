@@ -15,7 +15,7 @@ Bundles: matched queue rows still named FUN_xxxxxxxx, labelled with a subsystem 
 two calls, else of the nearest named function by address), ordered scene, hud/gfx, cam first (docs/PASS-PLAN.md), then by address."""
 import collections, glob, os, re, struct, subprocess, sys
 
-ELF = 'analysis/work/SLPS_256.60'
+ELF = os.environ.get('ORIG', 'orig/SLPS_256.60')
 GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))
 game = lambda a: any(lo <= a < hi for lo, hi in GAME)
 BUN = 'config/naming_bundles.tsv'

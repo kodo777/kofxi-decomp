@@ -7,7 +7,7 @@ Prints one row per build x flags (cell per function: OK, or diff-words/total, or
 import argparse, csv, glob, os, re, struct, subprocess, sys, itertools
 from concurrent.futures import ThreadPoolExecutor
 
-ELF = 'analysis/work/SLPS_256.60'
+ELF = os.environ.get('ORIG', 'orig/SLPS_256.60')
 VADDR_TO_OFF = 0xFFF00
 WIBO = 'tools/bin/wibo'
 BASE = ['-c', '-lang', 'c', '-sdatathreshold', '0']      # -sdatathreshold 0: original addresses globals with lui/lo16, not $gp

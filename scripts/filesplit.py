@@ -19,7 +19,7 @@ import bisect, collections, re, struct, sys, os
 SPAN = 12                       # max distance (in functions) between two users of one shared literal
 DATA, CONST, HI = 0x358400, 0x3D4700, 0x405700   # .data below CONST, .rodata (constants + strings) above (config/cfiles.tsv header)
 GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))
-elf = open('analysis/work/SLPS_256.60', 'rb').read()
+elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 W = lambda a: struct.unpack_from('<I', elf, a - 0xFFF00)[0]
 
 F = sorted((int(f[0], 16), int(f[1]) * 4) for f in (l.split('\t') for l in open('build/fp.tsv')) if f[0] != 'addr')

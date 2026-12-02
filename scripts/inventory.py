@@ -1,7 +1,7 @@
 """Map functions in the Ghidra export to the strings they reference and tag them by library family.
-Usage: python3 -I scripts/inventory.py > /path/to/out.tsv   (needs analysis/work/SLPS_256.60{,.c})"""
-import re, sys
-ELF, SRC = 'analysis/work/SLPS_256.60', 'analysis/work/SLPS_256.60.c'
+Usage: python3 -I scripts/inventory.py > /path/to/out.tsv   (needs orig/SLPS_256.60{,.c})"""
+import os, re, sys
+ELF, SRC = os.environ.get('ORIG', 'orig/SLPS_256.60'), 'orig/SLPS_256.60.c'
 elf = open(ELF, 'rb').read()
 def cstr(a):
     o = a - 0xFFF00
@@ -16,6 +16,7 @@ FAM = [  # (family, regex on referenced string) - first hit wins; order matters
  ('cri-adx/sound', r'ADX|adx|CRI|SRD:|DTR_|SOUND|ADXM|sjd|SJ|mps|MPS'),
  ('msl/runtime', r'bug in vfprintf|\bnan\b|inf\b|0123456789ABCDEF|0123456789abcdef|Unknown error|^C$|POSIX'),
 ]
+if not os.path.exists(SRC): print('inventory.py: %s not found (the Ghidra export is local only), skipping' % SRC, file=sys.stderr); sys.exit(0)
 fn, funcs, hdr = None, {}, re.compile(r'^[A-Za-z_][^;(]*\b(FUN_[0-9a-f]{8})\(.*\)\s*$')
 lit = re.compile(r'0x(3[5-9a-f][0-9a-f]{4}|40[0-5][0-9a-f]{3})\b')
 for line in open(SRC, encoding='utf-8', errors='replace'):

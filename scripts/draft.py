@@ -12,7 +12,7 @@ for l in open('config/symbol_addrs.txt'):
 os.makedirs('build/draft', exist_ok=True)
 # size: trim trailing padding nops
 size = end - addr
-code = open('analysis/work/SLPS_256.60', 'rb').read()[addr - 0xFFF00:end - 0xFFF00]
+code = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()[addr - 0xFFF00:end - 0xFFF00]
 while size > 8 and code[size - 4:size] == b'\0\0\0\0' and code[size - 12:size - 8] != b'\0\0\0\0' and False: size -= 4
 g = subprocess.run([sys.executable, '-I', 'scripts/asmgen.py', hex(addr), hex(size), name, '--auto'], capture_output=True, text=True)
 if g.returncode: sys.exit(g.stderr[-500:] or 'asmgen failed')

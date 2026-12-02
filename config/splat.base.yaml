@@ -1,8 +1,9 @@
 # splat config for SLPS_256.60 (KOF XI, NTSC-J 1.03). Coarse segments only; finer per-file splits come later.
 # ELF file offset = vram - 0xFFF00. The whole image is one RWX LOAD segment at 0x100000 (file offset 0x100).
+sha1: 5b40279f5de311847c5df352022dbb045d3ddd9c   # SLPS_256.60, NTSC-J VER 1.03 (splat refuses another file)
 options:
   basename: slps
-  target_path: analysis/work/SLPS_256.60
+  target_path: orig/SLPS_256.60
   base_path: ..
   platform: ps2
   compiler: MWCCPS2

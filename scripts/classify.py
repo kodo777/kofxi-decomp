@@ -6,8 +6,8 @@ Pocket review (after propagation): a function containing `syscall` is library (l
 Then every run of <=100 functions is re-examined against its neighbours: edges (calls, address constants) that leave the run go mostly
 to the other class -> the run flips (library->game only if every function is 16-aligned). Decisions are logged in the report.
 Outputs build/labels.json {hexaddr: 'game'|'lib'} and build/classify_report.txt (pockets, only-game-callee list, counts)."""
-import bisect, collections, json, struct
-e = open('analysis/work/SLPS_256.60', 'rb').read()
+import bisect, collections, json, os, struct
+e = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 W = lambda a: struct.unpack_from('<I', e, a - 0xFFF00)[0]
 CODE_HI = 0x358400
 seg = [(int(l.split('\t')[0], 16), float(l.split('\t')[1])) for l in open('build/segments.tsv')]

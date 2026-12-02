@@ -1,7 +1,7 @@
 """Build the objdiff 'target' objects: for each C unit in config/cfiles.tsv, the ORIGINAL code of that unit as an object file
 (build/target/<unit>.o), assembled from splat's own disassembly with the same symbol names as the C build (config/symbol_addrs.txt).
 splat only writes per-function asm (asm/nonmatchings/<unit>/*.s) for c segments whose .c file is missing, so it is run once more
-in build/target_work/ with an empty src/ and a copy of the config. Needs the original ELF (analysis/work/SLPS_256.60)."""
+in build/target_work/ with an empty src/ and a copy of the config. Needs the original ELF (orig/SLPS_256.60)."""
 import csv, glob, os, re, shutil, subprocess, sys
 W = 'build/target_work'
 shutil.rmtree(W, ignore_errors=True); os.makedirs(W + '/src'); os.makedirs(W + '/config')
@@ -10,7 +10,7 @@ y = re.sub(r'base_path: \S+', 'base_path: ..', y)
 for k, v in (('asm_path', 'asm'), ('src_path', 'src'), ('build_path', 'build'), ('ld_script_path', 'build/slps.ld'), ('symbol_addrs_path', 'config/symbol_addrs.txt'),
              ('undefined_funcs_auto_path', 'build/undefined_funcs_auto.txt'), ('undefined_syms_auto_path', 'build/undefined_syms_auto.txt'), ('reloc_addrs_path', 'config/reloc_addrs.txt')):
     y = re.sub(r'(?m)^(\s*%s:).*$' % k, r'\1 %s' % v, y)
-y = re.sub(r'target_path: \S+', 'target_path: ' + os.path.abspath('analysis/work/SLPS_256.60'), y)
+y = re.sub(r'target_path: \S+', 'target_path: ' + os.path.abspath(os.environ.get('ORIG', 'orig/SLPS_256.60')), y)
 open(W + '/config/splat.yaml', 'w').write(y); shutil.copy('config/symbol_addrs.txt', W + '/config/symbol_addrs.txt')
 r = subprocess.run([os.path.abspath('.venv/bin/python'), '-m', 'splat', 'split', 'config/splat.yaml'], cwd=W, capture_output=True, text=True)
 if r.returncode: print(r.stdout[-800:], r.stderr[-800:]); sys.exit(1)

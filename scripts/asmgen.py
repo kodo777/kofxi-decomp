@@ -19,7 +19,7 @@ labels = set()
 jt = None
 if JT:
     ta, tc = (int(x, 0) for x in JT.split(':'))
-    elf = open('analysis/work/SLPS_256.60', 'rb').read()
+    elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
     jt = [int.from_bytes(elf[ta - 0xFFF00 + 4 * k:ta - 0xFFF00 + 4 * k + 4], 'little') for k in range(tc)]
     assert all(addr <= x < end for x in jt), 'jump table entry outside function'
     sym[ta] = 'jtbl_%06x' % ta; labels.update(jt)

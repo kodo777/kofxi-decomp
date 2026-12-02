@@ -16,7 +16,7 @@ a = [x for x in sys.argv[1:] if not x.startswith('--')]
 if len(a) < 2: die('usage: filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]')
 START, END = int(a[0], 0), int(a[1], 0)
 NAME = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
-elf = open('analysis/work/SLPS_256.60', 'rb').read()
+elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 B = lambda x: elf[x - 0xFFF00]
 
 rows = open('config/cfiles.tsv').read().split('\n')

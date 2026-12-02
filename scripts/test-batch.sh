@@ -2,9 +2,9 @@
 # Regression test for scripts/batch.sh's housekeeping (stray files, dirty tree, STRAY_MAX), with a stub `claude` instead of the real agent.
 #   scripts/test-batch.sh [--reuse] [--keep]
 # A throwaway git worktree of HEAD (build/test-batch/wt, detached) runs the REAL scripts/batch.sh; the stub `claude` on PATH performs one scripted
-# action per item and exits 0. Nothing touches the main checkout: tools/ entries and analysis are symlinked READ-ONLY into the worktree, the permuter
+# action per item and exits 0. Nothing touches the main checkout: tools/ entries, orig/ (the ELF) and analysis are symlinked READ-ONLY into the worktree, the permuter
 # is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
-# tools/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
+# tools/, orig/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
 #   --reuse  keep using an existing worktree (build/test-batch/wt) instead of recreating it: skips the full rebuild (first run: a few minutes)
 #   --keep   leave the worktree in place afterwards (inspect build/test-batch/wt/logs and build/stray/)
 # Run from a linked worktree (git worktree add), it first links/copies the main checkout's ignored build inputs into that worktree (provision).
@@ -50,14 +50,14 @@ BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
 # (the user's own global excludes file is replaced by this setting, so its patterns are copied in, e.g. **/.claude/settings.local.json)
 GX=$(git config --get core.excludesFile 2>/dev/null || echo "${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore"); GX=${GX/#\~/$HOME}
-{ printf '.venv\nanalysis\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n'; [ -f "$GX" ] && cat "$GX"; } > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
+{ printf '.venv\nanalysis\norig\ntools/bin\ntools/dl\ntools/mwccgap\ntools/wibo\n'; [ -f "$GX" ] && cat "$GX"; } > "$BASE/excludes"; export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.excludesFile GIT_CONFIG_VALUE_0="$BASE/excludes"
 
 # provision SRC DST: give checkout DST the ignored build inputs of checkout SRC (each step only if DST lacks it, so it is safe to repeat):
 # analysis, .venv and tools/ entries symlinked (read-only use), build outputs (not permuter/test/stray/scratch dirs or nested worktrees), asm,
 # assets and include/macro.inc copied (reflink where possible; copied build outputs get fresh mtimes, so make does not rebuild them)
 provision() {
   local S=$1 D=$2 d c f b
-  [ -e "$D/analysis" ] || ln -s "$S/analysis" "$D/analysis"; [ -e "$D/.venv" ] || ln -s "$S/.venv" "$D/.venv"
+  [ -e "$D/orig" ] || ln -s "$S/orig" "$D/orig"; [ -e "$S/analysis" ] && { [ -e "$D/analysis" ] || ln -s "$S/analysis" "$D/analysis"; }; [ -e "$D/.venv" ] || ln -s "$S/.venv" "$D/.venv"
   for d in bin dl mwccgap; do [ -e "$D/tools/$d" ] || ln -s "$S/tools/$d" "$D/tools/$d"; done
   for c in "$S"/tools/compilers/*; do b=$(basename "$c"); [ "$b" = .gitkeep ] || [ -e "$D/tools/compilers/$b" ] || ln -s "$c" "$D/tools/compilers/$b"; done
   [ -d "$S/tools/wibo" ] && { [ -e "$D/tools/wibo" ] || ln -s "$S/tools/wibo" "$D/tools/wibo"; }
@@ -72,7 +72,7 @@ provision() {
 }
 # run from a linked worktree (git worktree add): it has none of those inputs, so take them from the main checkout first
 MAIN=$(cd "$(git rev-parse --path-format=absolute --git-common-dir)/.." && pwd)
-if [ "$MAIN" != "$ROOT" ] && { [ ! -e "$ROOT/analysis" ] || [ ! -e "$ROOT/build/labels.json" ] || [ ! -e "$ROOT/asm" ]; }; then
+if [ "$MAIN" != "$ROOT" ] && { [ ! -e "$ROOT/orig" ] || [ ! -e "$ROOT/build/labels.json" ] || [ ! -e "$ROOT/asm" ]; }; then
   echo "linked worktree: provisioning build inputs from $MAIN ..."; provision "$MAIN" "$ROOT"
 fi
 [ -z "$(git status --porcelain)" ] || { echo "main working tree not clean: the worktree is built from HEAD, commit first"; git status --short | head -5; exit 3; }
@@ -553,10 +553,10 @@ if [ $rc = 0 ] && [[ "$cand" =~ ^FUN_[0-9a-f]{8}\ fun_[0-9a-f]{8} ]]; then
 else bad "parked_perm.py: exit $rc, output '$cand'"; fi
 [ -z "$(git status --porcelain)" ] && ok "tree clean after parked_perm.py" || bad "parked_perm.py dirtied the tree"
 
-# ---- nothing written into the real tools/ or analysis/ ----
+# ---- nothing written into the real tools/, orig/ or analysis/ ----
 cd "$ROOT" || exit 2
-touched=$(find tools analysis/ -follow -newer "$MARK" -type f 2>/dev/null | head -5)
-[ -z "$touched" ] && ok "nothing modified under the real tools/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
+touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "$MARK" -type f 2>/dev/null | head -5)
+[ -z "$touched" ] && ok "nothing modified under the real tools/, orig/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
 [ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"

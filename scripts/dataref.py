@@ -1,8 +1,8 @@
 """Classify code references into the data region [0x358400, 0x405700) as read / write / address-taken / string / jump table,
 to estimate the .rodata/.data boundary (the ELF has no section headers). Writes build/dataref.tsv (addr, kind, from, op).
-Usage: python3 -I scripts/dataref.py   (needs analysis/work/SLPS_256.60, build/fp.tsv)"""
-import struct, collections, re
-e = open('analysis/work/SLPS_256.60', 'rb').read()
+Usage: python3 -I scripts/dataref.py   (needs orig/SLPS_256.60, build/fp.tsv)"""
+import os, struct, collections, re
+e = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 W = lambda a: struct.unpack_from('<I', e, a - 0xFFF00)[0]
 LO, HI, CODE = 0x358400, 0x405700, 0x358400
 LOADS = {0x20: 'lb', 0x21: 'lh', 0x23: 'lw', 0x24: 'lbu', 0x25: 'lhu', 0x27: 'lwu', 0x37: 'ld', 0x31: 'lwc1', 0x1E: 'lq', 0x1A: 'ldl', 0x1B: 'ldr', 0x22: 'lwl', 0x26: 'lwr'}

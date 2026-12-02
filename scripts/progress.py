@@ -16,7 +16,7 @@ names = {}
 for l in open('config/symbol_addrs.txt'):
     m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
     if m: names[int(m.group(2), 16)] = m.group(1)
-orig = open('analysis/work/SLPS_256.60', 'rb').read()
+orig = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 RO = '--ro' in sys.argv
 img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') and not RO else None
 rows = [r for r in csv.reader(open('config/cfiles.tsv'), delimiter='\t') if r and not r[0].startswith('#') and r[0] != 'name']

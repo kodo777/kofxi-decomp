@@ -84,7 +84,7 @@ def info(addr):
     print(sh([PY, '-I', 'scripts/dis.py', hex(addr), hex(sz)]).stdout.split('>:\n', 1)[-1])
     # game callers
     import struct
-    elf = open('analysis/work/SLPS_256.60', 'rb').read(); callers = []
+    elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read(); callers = []
     for p in range(0x100000, 0x358400, 4):
         w = struct.unpack_from('<I', elf, p - OFF)[0]
         if w >> 26 in (2, 3) and (w & 0x3FFFFFF) << 2 == addr: callers.append(p)
@@ -197,7 +197,7 @@ elif cmd == 'check':
     # whatever objdiff says about symbol names (an anonymous `@6` string label vs the target's s_xxxxxx) or offsets inside a
     # multi-function object (a merged file, docs/FILE-SPLITS.md); objdiff's own % and diff lines are shown only for real differences
     SA = {m.group(1): int(m.group(2), 16) for m in (re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l) for l in open('config/symbol_addrs.txt')) if m}
-    img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else b''; org = open('analysis/work/SLPS_256.60', 'rb').read()
+    img = open('build/slps.bin', 'rb').read() if os.path.exists('build/slps.bin') else b''; org = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
     def img_same(n, size):
         a = SA.get(n, int(n[4:], 16) if re.match(r'FUN_[0-9a-fA-F]{8}$', n) else None)
         return a is not None and size and img[a - 0xFFF00:a - 0xFFF00 + int(size)] == org[a - 0xFFF00:a - 0xFFF00 + int(size)]

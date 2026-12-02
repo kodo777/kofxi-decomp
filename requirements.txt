@@ -1,0 +1,11 @@
+# Python packages for `make split` (splat), installed into .venv/ (README.md)
+splat64==0.50.1
+spimdisasm==1.42.4
+rabbitizer==1.16.2
+PyYAML==6.0.3
+pylibyaml==0.1.0
+tqdm==4.67.1
+intervaltree==3.1.0
+colorama==0.4.6
+crunch64==0.6.2
+n64img==0.3.3

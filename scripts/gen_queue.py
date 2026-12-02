@@ -8,7 +8,7 @@ Usage: python3 -I scripts/gen_queue.py"""
 import csv, json, os, re, struct
 OFF = 0xFFF00; CODE_HI = 0x358400; DATA_LO = 0x3D4700
 lab = json.load(open('build/labels.json')); A = sorted(int(k, 16) for k in lab)
-elf = open('analysis/work/SLPS_256.60', 'rb').read()
+elf = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 names = {}
 for l in open('config/symbol_addrs.txt'):
     m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', l)
@@ -40,6 +40,8 @@ done = {a for r in cu for a in A if int(r[1], 0) <= a < int(r[2], 0)}
 ok = lambda a: lab[hex(a)] == 'game' and a % 16 == 0 and a not in syscall and a not in unc
 # scene tier
 scene = []
+if not os.path.exists('analysis/notes/SCENES.md'):   # local notes, not in git: regenerating without them would reorder the whole queue
+    print('gen_queue.py: analysis/notes/SCENES.md not found (local only), docs/QUEUE.md left as it is'); raise SystemExit(0)
 for l in open('analysis/notes/SCENES.md'):
     m = re.match(r'\|\s*(0x[0-9a-f]+|\d+)\s*\|\s*FUN_([0-9a-f]+)', l)
     if m and int(m.group(2), 16) not in scene: scene.append(int(m.group(2), 16))

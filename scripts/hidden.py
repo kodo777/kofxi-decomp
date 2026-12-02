@@ -11,9 +11,9 @@ past. Zero words after it are padding; the next non-zero word is a candidate sta
 Prints a summary; --write puts the accepted ones into config/extra_starts.tsv (addr, parent, kind, size). Reads the ELF and build/labels.json only.
 --write merges: every existing row is kept and only new accepted starts are added. Rows of kind `manual` are added by hand: starts this walk gets wrong, e.g. 0x196680..0x196740,
 16-byte `j f; nop` callbacks of a table (0x366040) that their parent calls through `jalr` (classified jtcase), and the two functions they reach."""
-import json, struct, sys
+import os, json, struct, sys
 OFF = 0xFFF00; CODE_HI = 0x358400; DATA_LO = 0x358400
-e = open('analysis/work/SLPS_256.60', 'rb').read()
+e = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()
 W = lambda a: struct.unpack_from('<I', e, a - OFF)[0]
 lab = json.load(open('build/labels.json')); A = sorted(int(k, 16) for k in lab)
 end = {A[i]: (A[i + 1] if i + 1 < len(A) else CODE_HI) for i in range(len(A))}

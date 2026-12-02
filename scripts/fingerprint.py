@@ -1,12 +1,21 @@
 """Per-function codegen features from the raw ELF: delay-slot fill, branch-likely use, etc. Used to tell CodeWarrior
 output (few filled delay slots, no branch-likely) from GCC-built library code. Writes TSV to stdout.
-Function starts = Ghidra FUN_ names in the export  U  all jal targets inside the code range."""
-import re, struct, sys
-ELF, SRC = 'analysis/work/SLPS_256.60', 'analysis/work/SLPS_256.60.c'
+Function starts = Ghidra FUN_ names (config/ghidra_starts.txt)  U  all jal targets inside the code range.
+  python3 -I scripts/fingerprint.py > build/fp.tsv
+  python3 -I scripts/fingerprint.py --from-ghidra     rewrite config/ghidra_starts.txt from the local Ghidra export
+                                                      (analysis/work/SLPS_256.60.c, not in git) and exit"""
+import os, re, struct, sys
+ELF, SRC = os.environ.get('ORIG', 'orig/SLPS_256.60'), 'analysis/work/SLPS_256.60.c'
 CODE_LO, CODE_HI = 0x100000, 0x35A000
 e = open(ELF, 'rb').read()
 W = lambda a: struct.unpack_from('<I', e, a - 0xFFF00)[0]
-starts = set(int(m, 16) for m in re.findall(r'^[A-Za-z_][^;(]*\bFUN_([0-9a-f]{8})\(.*\)\s*$', open(SRC, encoding='utf-8', errors='replace').read(), re.M))
+GS = 'config/ghidra_starts.txt'
+if '--from-ghidra' in sys.argv:
+    if not os.path.exists(SRC): sys.exit('%s not found (the Ghidra export is local only); config/ghidra_starts.txt left as it is' % SRC)
+    g = sorted(set(int(m, 16) for m in re.findall(r'^[A-Za-z_][^;(]*\bFUN_([0-9a-f]{8})\(.*\)\s*$', open(SRC, encoding='utf-8', errors='replace').read(), re.M)))
+    open(GS, 'w').write('# Ghidra FUN_ function starts from the export of SLPS_256.60 (scripts/fingerprint.py --from-ghidra); addresses only\n' + ''.join('%06x\n' % a for a in g))
+    print('%d starts -> %s' % (len(g), GS)); sys.exit(0)
+starts = {int(l, 16) for l in open(GS) if l.strip() and not l.startswith('#')}
 starts.add(0x100008)
 for a in range(CODE_LO, CODE_HI, 4):
     w = W(a)

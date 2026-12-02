@@ -1,11 +1,11 @@
 #!/bin/sh
-# Backstop to .gitignore: refuse commits containing the ELF, ISO, analysis/,
+# Backstop to .gitignore: refuse commits containing the ELF, ISO, analysis/, orig/,
 # compilers, or generated asm/bin. Install: ln -sf ../../scripts/hooks/pre-commit .git/hooks/pre-commit
 bad=0
 for f in $(git diff --cached --name-only --diff-filter=ACMR); do
   why=
   case "$f" in
-    analysis/*) why="under analysis/" ;;
+    analysis/*|orig/*) why="under analysis/ or orig/ (local only)" ;;
     tools/compilers/.gitkeep) ;;
     tools/compilers/*) why="under tools/compilers/" ;;
     *.elf|*.iso|*SLPS_256.60*) why="ELF/ISO" ;;

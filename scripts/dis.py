@@ -7,7 +7,7 @@ try:
     addr, size = int(sys.argv[1], 0), int(sys.argv[2], 0)
 except ValueError as e:
     sys.stderr.write('usage error: %s\n%s' % (e, USAGE)); sys.exit(0 if sys.argv[1:2] in (['-h'], ['--help']) else 2)
-d = open('analysis/work/SLPS_256.60', 'rb').read()[addr - 0xFFF00:addr - 0xFFF00 + size]
+d = open(os.environ.get('ORIG', 'orig/SLPS_256.60'), 'rb').read()[addr - 0xFFF00:addr - 0xFFF00 + size]
 with tempfile.TemporaryDirectory() as t:
     p = os.path.join(t, 'x.bin'); open(p, 'wb').write(d)
     r = subprocess.run(['mips64-linux-gnu-objdump', '-EL', '-m', 'mips:5900', '-b', 'binary', '-D', *(['-z'] if '--raw' in sys.argv else []),

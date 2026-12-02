@@ -1,5 +1,5 @@
 # KOF XI matching decompilation
-Target: analysis/work/SLPS_256.60 (SLPS_256.60, VER 1.03). Background: analysis/notes/FINDINGS.md, analysis/notes/SCENES.md.
+Target: orig/SLPS_256.60 (SLPS_256.60, VER 1.03, sha1 5b40279f...; not in git, README.md). Background (local only, not in git: analysis/ is a symlink to the private notes repo): analysis/notes/FINDINGS.md, analysis/notes/SCENES.md.
 Goal: C that compiles to byte-identical code with the original Metrowerks CodeWarrior PS2 compiler.
 
 # Rules

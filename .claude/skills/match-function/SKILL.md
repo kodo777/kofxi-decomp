@@ -14,7 +14,7 @@ Without an address take the first `todo` row of docs/QUEUE.md.
 - Use ONLY the commands in `allowed-tools`: `python3 -I scripts/fn.py ...`, `python3 -I scripts/dis.py`, `make`, `git add <paths>`, `git commit`, `grep`, `ls`, and Read/Edit/Write.
   No `cd` (the working directory is the repo root), no `&&`/`;` chains, no `git checkout --`/`restore`/`reset`/`clean`, no pip/curl/wget/downloads, no `rm`.
   If a step seems to need something else, record the reason in the queue note (`fn.py block`/`fail`) and move on; never ask the user.
-- Never edit: `analysis/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
+- Never edit: `analysis/`, `orig/`, `build/`, `asm/`, `config/splat*.yaml`, `config/symbol_addrs.txt` (generated), `docs/QUEUE.md` (use fn.py), the ELF.
 - Edit only: `src/<unit>.c`, `src/symbols.h`, `calib/symbols.tsv`, and one line of `docs/LOG.md` in the match commit. Never `config/gap_pad.tsv`
   (per-unit compiler pad: set only by a human after scripts/padscan.py; batch.sh reverts agent edits).
 - Never edit shared docs (`docs/MATCHING-TIPS.md`, `docs/PARKED-GROUPS.md`, `docs/TOOLS.md`, any other `docs/` file). Technique notes go in the row's

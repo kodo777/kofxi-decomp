@@ -15,7 +15,7 @@ import collections, glob, os, re, subprocess, sys
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 import funcs as FN
 
-ELF = 'analysis/work/SLPS_256.60'
+ELF = os.environ.get('ORIG', 'orig/SLPS_256.60')
 GAME = ((0x12E830, 0x1A8250), (0x2FDFF0, 0x358400))
 game = lambda a: any(lo <= a < hi for lo, hi in GAME)
 MINC = int(sys.argv[sys.argv.index('--min-callers') + 1]) if '--min-callers' in sys.argv else 1

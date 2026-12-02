@@ -1,5 +1,6 @@
 # CLAUDE.md rules: never commit the ELF, ISO, extracted assets or generated asm/bin
 analysis
+orig/
 *.elf
 *.iso
 SLPS_256.60*

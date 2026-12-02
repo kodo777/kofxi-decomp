@@ -1,4 +1,4 @@
-# Rebuild of SLPS_256.60 from splat asm. Needs analysis/work/SLPS_256.60 (not in git) for `split` and `verify`.
+# Rebuild of SLPS_256.60 from splat asm. Needs the original ELF at orig/SLPS_256.60 (not in git; README.md) for `split` and `verify`.
 MAKEFLAGS += -r
 .SUFFIXES:
 #   make split    splat -> asm/, build/slps.ld, assets/ ; then patch un-assemblable lines (scripts/fix_asm.py)
@@ -13,7 +13,8 @@ $(error a batch is in progress (build/batch.lock). `make status` is read-only; w
 endif
 endif
 endif
-ORIG    := analysis/work/SLPS_256.60
+ORIG    ?= orig/SLPS_256.60
+export ORIG                     # the scripts read the ELF from $$ORIG too (default orig/SLPS_256.60)
 PY      := .venv/bin/python
 AS      := mips64-linux-gnu-as -EL -march=r5900 -mabi=o64 -G0 -Iinclude
 LD      := mips64-linux-gnu-ld -EL
@@ -56,7 +57,7 @@ verify: build/slps.bin
 	  if [ "$$a" = "$$b" ]; then echo "MATCH: image is byte-identical"; else echo "DIFFERENT"; \
 	  cmp $(ORIG) build/slps.bin | head -1; exit 1; fi
 
-build/fp.tsv: scripts/fingerprint.py $(wildcard config/extra_starts.tsv config/false_starts.tsv)
+build/fp.tsv: scripts/fingerprint.py config/ghidra_starts.txt $(wildcard config/extra_starts.tsv config/false_starts.tsv)
 	python3 -I scripts/fingerprint.py > $@
 
 build/segments.tsv: build/fp.tsv scripts/segment.py
