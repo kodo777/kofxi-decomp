@@ -184,8 +184,9 @@ def context(bid):
     p = 'build/naming/%s.md' % bid
     open(p, 'w').write('\n'.join(out) + '\n'); print(p)
 
-def describe(name, desc):
-    """Write `/* desc: ... */` directly above the definition of NAME in src/ (below its `/* NAME 0xADDR, N bytes */` header); replaces an older desc."""
+def describe(name, desc, before=None):
+    """Write `/* desc: ... */` directly above the definition of NAME in src/ (below its `/* NAME 0xADDR, N bytes */` header); replaces an older desc.
+    Returns the file written (or None); BEFORE, if given, collects each file's text before its first comment (for desc_guard)."""
     desc = ' '.join(desc.replace('*/', '* /').split())
     if not desc: return False
     import textwrap
@@ -199,8 +200,26 @@ def describe(name, desc):
         head = t[:m.start()]
         old = re.search(r'/\* desc: (?:[^*]|\*(?!/))*\*/\n$', head)
         if old: head = head[:old.start()]
-        open(p, 'w').write(head + com + t[m.start():]); return True
-    return False
+        if before is not None: before.setdefault(p, t)
+        open(p, 'w').write(head + com + t[m.start():]); return p
+    return None
+
+DESC = 'config/naming_desc.tsv'
+def obj(p, env):
+    o = 'build/%s.o' % p
+    r = sh(['make', '-s', o], env=env)
+    return open(o, 'rb').read() if not r.returncode and os.path.exists(o) else None
+def desc_guard(before, env):
+    """Some units' code generation moves with the length of their source text (the CodeWarrior quirk behind GAP_ENV_PAD; e.g. 0x159A70
+    allocates s1/s2/s3 differently with a 117-byte comment). Compile each file written by describe() with and without its new comments; where
+    the object differs, drop the comments (the description goes to config/naming_desc.tsv instead). Returns the files reverted."""
+    moved = []
+    for p, plain in before.items():
+        com = open(p).read(); a = obj(p, env)
+        open(p, 'w').write(plain); b = obj(p, env)
+        if a is not None and a == b: open(p, 'w').write(com)
+        else: moved.append(p)
+    return moved
 
 def backfill():
     """desc comments for bundles applied before apply wrote them, from build/naming/*.result.txt (by address: later renames are followed)."""
@@ -238,18 +257,27 @@ def apply(bid, path):
         seen.add(name); good.append((a, name, conf, f[3].strip() if len(f) > 3 else ''))
     env = dict(os.environ, BATCH_RUNNING='1')
     def restore():
-        sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt'])
+        sh(['git', 'restore', '--source=HEAD', '--staged', '--worktree', '--', 'src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', DESC])
         sh(['make', '-s', 'split'], env=env)
     done = []
     for a, name, conf, why in good:
         r = sh([sys.executable, '-I', 'scripts/fn.py', 'rename', hex(a), name, conf, '--no-split'], env=env)
         if r.returncode: bad.append('0x%x %s: rename failed: %s' % (a, name, (r.stdout + r.stderr).strip()[-80:])); continue
         done.append((a, name, conf, why))
-    for a, name, conf, why in done: describe(name, why)
-    status, msg = 'empty', ''
+    before, where = {}, {}
+    for a, name, conf, why in done: where[name] = describe(name, why, before)
+    status, msg, notes = 'empty', '', []
     if done:
         r = sh(['make', '-s', 'split'], env=env)
         v = sh(['make', '-s', 'verify'], env=env)
+        moved = desc_guard(before, env) if r.returncode == 0 and 'MATCH' not in v.stdout else []
+        if moved:
+            with open(DESC, 'a') as f:
+                for a, name, conf, why in done:
+                    if where[name] in moved:
+                        f.write('0x%x\t%s\t%s\n' % (a, name, ' '.join(why.split())))
+                        notes.append('desc of %s kept in %s (a comment changes the code generation of %s)' % (name, DESC, where[name]))
+            v = sh(['make', '-s', 'verify'], env=env)
         if r.returncode or 'MATCH' not in v.stdout:
             restore(); status = 'failed'; msg = 'make split/verify failed after %d renames; all restored' % len(done); done = []
         else: status = 'done'
@@ -261,8 +289,9 @@ def apply(bid, path):
         f.write('bundle %s: %s, %d renamed, %d rejected\n' % (bid, status, len(done), len(bad)))
         for a, name, conf, why in done: f.write('renamed 0x%x %s (%s): %s\n' % (a, name, conf, why))
         for x in bad: f.write('rejected %s\n' % x)
+        for x in notes: f.write(x + '\n')
         if msg: f.write(msg + '\n')
-    paths = ['src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', BUN]
+    paths = ['src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', DESC, BUN]
     sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
     body = '\n'.join('0x%x %s (%s)' % (a, n, c) for a, n, c, _ in done)
     sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' % (

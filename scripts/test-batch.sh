@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Regression test for scripts/batch.sh's housekeeping (stray files, dirty tree, STRAY_MAX), with a stub `claude` instead of the real agent.
-#   scripts/test-batch.sh [--reuse] [--keep]
+#   scripts/test-batch.sh [--fresh] [--clean]
 # A throwaway git worktree of HEAD (build/test-batch/wt, detached) runs the REAL scripts/batch.sh; the stub `claude` on PATH performs one scripted
 # action per item and exits 0. Nothing touches the main checkout: tools/ entries, orig/ (the ELF) and analysis are symlinked READ-ONLY into the worktree, the permuter
 # is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
 # tools/, orig/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
-#   --reuse  keep using an existing worktree (build/test-batch/wt) instead of recreating it: skips the full rebuild (first run: a few minutes)
-#   --keep   leave the worktree in place afterwards (inspect build/test-batch/wt/logs and build/stray/)
+# By default an existing worktree (build/test-batch/wt) is reused (skips copying build/ and the full rebuild; first run: a few minutes) and kept
+# afterwards (inspect build/test-batch/wt/logs and build/stray/).  --fresh  recreate it;  --clean  remove it afterwards.  (--reuse/--keep: the
+# defaults, accepted.)  Only one test-batch at a time: build/test-batch.lock (flock); a second run refuses with exit 9.
 # Run from a linked worktree (git worktree add), it first links/copies the main checkout's ignored build inputs into that worktree (provision).
 # Scenarios (N = items per batch; every stub item otherwise does nothing, so it is an "unmatched" item):
 #   zero      item leaves a 0-byte file at the repo root          -> moved to build/stray/<stamp>/, batch finishes (exit 0)
@@ -43,8 +44,12 @@ if [ -z "${TB_INNER:-}" ]; then
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
-REUSE=0; KEEP=0
-for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; *) echo "usage: scripts/test-batch.sh [--reuse] [--keep]"; exit 2;; esac; done
+REUSE=1; KEEP=1
+for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUSE=0;; --clean) KEEP=0;; *) echo "usage: scripts/test-batch.sh [--fresh] [--clean]"; exit 2;; esac; done
+# two runs at once share build/test-batch/ and both fail: hold a lock for the whole run (fd 8 stays open in this shell; released at exit)
+mkdir -p build; exec 8>>build/test-batch.lock
+if ! flock -n 8; then echo "another test-batch.sh is running (pid $(cat build/test-batch.lock 2>/dev/null)), refusing"; exit 9; fi
+echo $$ > build/test-batch.lock
 if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)

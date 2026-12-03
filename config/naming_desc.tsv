@@ -1,0 +1,1 @@
+# addr	name	description: naming descriptions kept here instead of a /* desc: */ comment, because the comment changes that unit's code generation (scripts/naming.py desc_guard)
