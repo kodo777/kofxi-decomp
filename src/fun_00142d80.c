@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern float FUN_0019f060(int);
 extern float sqrtf(float);
-extern float FUN_0019f0c0(int);
+extern float math_sinAngle16(int);
 
 /* bullet_updateHoming 0x142D80, 1280 bytes */
 static inline float FUN_00142d80_inline()
@@ -49,7 +49,7 @@ int bullet_updateHoming(char *p)
       int i = (int) c;
       unsigned f;
       dx = a * FUN_0019f060(i);
-      dy = a * FUN_0019f0c0(i);
+      dy = a * math_sinAngle16(i);
       switch (q)
       {
         case 0:
@@ -107,7 +107,7 @@ int bullet_updateHoming(char *p)
       int i = (int) c;
       unsigned f;
       float x = a * FUN_0019f060(i);
-      float y = a * FUN_0019f0c0(i);
+      float y = a * math_sinAngle16(i);
       switch (q)
       {
         case 0:

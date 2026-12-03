@@ -4945,3 +4945,10 @@
 0x343000	menu_setConfirmPadPort	likely
 0x13e850	com_hasShiftPartner	likely
 0x13c6f0	com_trySpecialStateCommand	guess
+0x143970	bullet_cmdJump	likely
+0x143c00	bullet_cmdNop	guess
+0x143fd0	bullet_cmdResetFrameCount	likely
+0x144300	bullet_cmdEnableAutoFacing	likely
+0x144330	bullet_cmdSetWord42E	guess
+0x145bb0	bullet_cmdSetHomingSpeed	likely
+0x19f0c0	math_sinAngle16	likely

@@ -1,9 +1,11 @@
 #include "symbols.h"
 
-/* FUN_00145bb0 0x145BB0, 112 bytes */
+/* bullet_cmdSetHomingSpeed 0x145BB0, 112 bytes */
 #pragma push
 #pragma opt_dead_assignments off
-int FUN_00145bb0(unsigned short *a, char *b)
+/* desc: Script command that on the first frame sets the homing axis mode and speed, zeroes the turn fields and resets the heading
+ * to the facing direction. */
+int bullet_cmdSetHomingSpeed(unsigned short *a, char *b)
 {
   float *new_var;
   if ((*((unsigned char *) (b + 1080))) & 2)

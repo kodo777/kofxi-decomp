@@ -105,20 +105,20 @@ float math_vectorAngleDeg(float, float);                                        
 float math_referenceAngleDeg(float);                                                                 /* 0x1429E0 */
 int math_angleQuadrant(float);                                                                   /* 0x142A70 */
 float math_wrapDegrees(float);                                                             /* 0x142AF0 */
-int FUN_00143970(unsigned short *, char *);                                                /* 0x143970 */
+int bullet_cmdJump(unsigned short *, char *);                                                /* 0x143970 */
 int FUN_00143980(unsigned short *, char *);                                                /* 0x143980 */
 int bullet_cmdCreateEffect(unsigned short *, char *);                                                /* 0x1439C0 */
 int bullet_cmdSetBranch01(unsigned short *, char *);                                                /* 0x143B80 */
 int bullet_cmdSetBranch02(unsigned short *, char *);                                                /* 0x143BA0 */
 int bullet_cmdSetBranch04(unsigned short *, char *);                                                /* 0x143BC0 */
 int bullet_cmdSetBranch08(unsigned short *, char *);                                                /* 0x143BE0 */
-int FUN_00143c00(void);                                                                    /* 0x143C00 */
+int bullet_cmdNop(void);                                                                    /* 0x143C00 */
 int stage_cmdSetSideFlag(unsigned char *, int *);                                                  /* 0x143C10 */
 int bullet_cmdSetOwnerBranch10(unsigned short *, int *);                                                 /* 0x143C40 */
 int bullet_cmdSetOpponentOffsetBranchX(unsigned short *, char *);                                                /* 0x143DE0 */
-int FUN_00143fd0(void *, short *);                                                         /* 0x143FD0 */
-int FUN_00144300(void *, unsigned char *);                                                 /* 0x144300 */
-int FUN_00144330(unsigned short *, char *);                                                /* 0x144330 */
+int bullet_cmdResetFrameCount(void *, short *);                                                         /* 0x143FD0 */
+int bullet_cmdEnableAutoFacing(void *, unsigned char *);                                                 /* 0x144300 */
+int bullet_cmdSetWord42E(unsigned short *, char *);                                                /* 0x144330 */
 int bullet_cmdCallFuncIfFlag2(unsigned short *, unsigned char *);                                       /* 0x144350 */
 int bullet_cmdCallFunc(unsigned short *, int);                                                   /* 0x144390 */
 int bullet_cmdStartAfterimage(unsigned short *, unsigned char *);                                       /* 0x1443C0 */

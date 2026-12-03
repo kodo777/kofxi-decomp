@@ -28,7 +28,8 @@ int math_compareOp(int a, int b, int op)
     return 0;
 }
 
-int FUN_00143970(unsigned short *src, char *dst)
+/* desc: Script command that unconditionally stores its argument as the jump target at +0xf2. */
+int bullet_cmdJump(unsigned short *src, char *dst)
 {
     *(unsigned short *)(dst + 0xf2) = *src;
     return 1;

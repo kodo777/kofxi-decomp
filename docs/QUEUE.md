@@ -47,9 +47,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 35 | 0x12efa0 | array_setS16 | 16 | leaf | - |  | matched | src/fun_0012efa0.c |
 | 36 | 0x12fff0 | actor_resetDrawQueueCount | 16 | leaf | - |  | matched | src/fun_0012fff0.c |
 | 37 | 0x140f40 | com_startNopOp | 16 | leaf | - |  | matched | src/fun_00140f40.c |
-| 38 | 0x143970 | FUN_00143970 | 16 | leaf | - |  | matched | done before the queue existed |
-| 39 | 0x143c00 | FUN_00143c00 | 16 | leaf | - |  | matched | src/fun_00143c00.c |
-| 40 | 0x143fd0 | FUN_00143fd0 | 16 | leaf | - |  | matched | src/fun_00143fd0.c |
+| 38 | 0x143970 | bullet_cmdJump | 16 | leaf | - |  | matched | done before the queue existed |
+| 39 | 0x143c00 | bullet_cmdNop | 16 | leaf | - |  | matched | src/fun_00143c00.c |
+| 40 | 0x143fd0 | bullet_cmdResetFrameCount | 16 | leaf | - |  | matched | src/fun_00143fd0.c |
 | 41 | 0x1444b0 | bullet_cmdSkipWord | 16 | leaf | - |  | matched | src/fun_001444b0.c |
 | 42 | 0x14a9b0 | FUN_0014a9b0 | 16 | leaf | - |  | matched | src/fun_0014a9b0.c |
 | 43 | 0x14b540 | snd_pollMemberLoadStub | 16 | leaf | - |  | matched | src/fun_0014b540.c |
@@ -231,7 +231,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 219 | 0x143bc0 | bullet_cmdSetBranch04 | 32 | leaf | - |  | matched | src/fun_00143bc0.c |
 | 220 | 0x143be0 | bullet_cmdSetBranch08 | 32 | leaf | - |  | matched | src/fun_00143be0.c |
 | 221 | 0x143c40 | bullet_cmdSetOwnerBranch10 | 32 | leaf | - |  | matched | done before the queue existed |
-| 222 | 0x144330 | FUN_00144330 | 32 | leaf | - |  | matched | src/fun_00144330.c |
+| 222 | 0x144330 | bullet_cmdSetWord42E | 32 | leaf | - |  | matched | src/fun_00144330.c |
 | 223 | 0x144420 | bullet_cmdClearAfterimageFlag | 32 | leaf | - |  | matched | src/fun_00144420.c |
 | 224 | 0x144440 | bullet_cmdSetFlag3A4Bit10 | 32 | leaf | - |  | matched | src/fun_00144440.c |
 | 225 | 0x144460 | bullet_cmdClearFlag3A4Bit10 | 32 | leaf | - |  | matched | src/fun_00144460.c |
@@ -354,7 +354,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 342 | 0x13e1d0 | com_getThreatRangeLimit | 48 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
 | 343 | 0x141c70 | bullet_requestStepAdvance | 48 | leaf | - |  | matched | src/fun_00141c70.c |
 | 344 | 0x143850 | actor_requestScriptJump | 48 | leaf | - |  | matched | src/fun_00143850.c |
-| 345 | 0x144300 | FUN_00144300 | 48 | leaf | - |  | matched | src/fun_00144300.c |
+| 345 | 0x144300 | bullet_cmdEnableAutoFacing | 48 | leaf | - |  | matched | src/fun_00144300.c |
 | 346 | 0x144480 | bullet_cmdSetMask3E9 | 48 | leaf | - |  | matched | src/fun_00144480.c |
 | 347 | 0x145090 | bullet_cmdDeleteIfExtraType | 48 | leaf | - |  | matched | done before the queue existed |
 | 348 | 0x1452d0 | bullet_cmdAddVar | 48 | leaf | - |  | matched | src/fun_001452d0.c |
@@ -603,7 +603,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 591 | 0x1447c0 | bullet_cmdSetActorEdgeBranchBack | 112 | leaf | fpu |  | matched | src/fun_001447c0.c |
 | 592 | 0x144830 | bullet_cmdSetEdgeBranchTop | 112 | leaf | fpu |  | matched | src/fun_00144830.c |
 | 593 | 0x1448a0 | bullet_cmdSetActorEdgeBranchTop | 112 | leaf | fpu |  | matched | src/fun_001448a0.c |
-| 594 | 0x145bb0 | FUN_00145bb0 | 112 | leaf | fpu |  | matched | src/fun_00145bb0.c |
+| 594 | 0x145bb0 | bullet_cmdSetHomingSpeed | 112 | leaf | fpu |  | matched | src/fun_00145bb0.c |
 | 595 | 0x14da40 | snd_resolveSeByActorFlags | 112 | leaf | - |  | matched | src/fun_0014da40.c |
 | 596 | 0x150e70 | stage_setQuadUvs | 112 | leaf | fpu |  | matched | src/fun_00150e70.c |
 | 597 | 0x15ed90 | callQueueB_push | 112 | leaf | - |  | matched | src/fun_0015ed90.c |
@@ -1523,7 +1523,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1511 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
 | 1512 | 0x19c9e0 | FUN_0019c9e0 | 96 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
 | 1513 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 dpmul litodp dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
-| 1514 | 0x19f0c0 | FUN_0019f0c0 | 96 | rest | calls4,fpu | 0011ad70 dpmul litodp dptofp | matched | src/fun_0019f0c0.c |
+| 1514 | 0x19f0c0 | math_sinAngle16 | 96 | rest | calls4,fpu | 0011ad70 dpmul litodp dptofp | matched | src/fun_0019f0c0.c |
 | 1515 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
 | 1516 | 0x19f600 | sys_getTimeMicros | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
 | 1517 | 0x1a2e20 | pad_setDefaultKeyConfig | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
