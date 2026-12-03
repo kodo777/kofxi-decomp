@@ -1319,16 +1319,16 @@ void FUN_003090f0(int *);                                                       
 void FUN_00309250(void);                                                                   /* 0x309250 */
 void stage_clearModelBufferPtr(void);                                                                   /* 0x309730 */
 void FUN_00309740(float *, float *);                                                       /* 0x309740 */
-void FUN_003098c0(void);                                                                   /* 0x3098C0 */
+void stage_uploadAnimTextures(void);                                                                   /* 0x3098C0 */
 void FUN_00309dc0(char *, char *, unsigned short *, int);                                  /* 0x309DC0 */
 void FUN_00309e20(char *, char *, unsigned short *, int);                                  /* 0x309E20 */
 void clearTable_1d34520(void);                                                             /* 0x30A730 */
 void stage_clearOpaqueDrawTable(void);                                                                   /* 0x30A780 */
-void FUN_0030a7e0(void);                                                                   /* 0x30A7E0 */
+void stage_drawBlendedMeshes(void);                                                                   /* 0x30A7E0 */
 void FUN_0030a910(void);                                                                   /* 0x30A910 */
 void FUN_0030b260(void);                                                                   /* 0x30B260 */
 void sceVu0CopyVector(float *, float *);                                                   /* 0x30BA50 */
-void FUN_0030bb20(void);                                                                   /* 0x30BB20 */
+void stage_resetMeshVertices(void);                                                                   /* 0x30BB20 */
 void stage_applyAlphaAnim(int *);                                                                  /* 0x30C780 */
 void stage_applyAlphaAnims(int *);                                                                  /* 0x30D2B0 */
 void stage_updateAnims(void *);                                                                 /* 0x30D4A0 */

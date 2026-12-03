@@ -23,8 +23,9 @@ typedef struct A {
 extern int g_1d320c0;
 extern int FUN_00309a20(void *);
 
-/* FUN_00309ec0 0x309EC0, 720 bytes */
-void FUN_00309ec0(A *a)
+/* stage_drawMeshCulled48 0x309EC0, 720 bytes */
+/* desc: Transforms and draws a mesh with 48-byte output vertices, skipping bounding boxes that are off screen. */
+void stage_drawMeshCulled48(A *a)
 {
     S *s = a->s;
     int v;
@@ -43,7 +44,7 @@ void FUN_00309ec0(A *a)
     if (!v) v = s->f114;
     idx = s->f120;
     FUN_00309ca0(g_1d21e50, g_1d31f00, v, s->f110);
-    FUN_00309770(s->f17c);
+    stage_uploadMeshTexture(s->f17c);
     p = s->f180;
     if (p) {
         n = s->f11c / 50;

@@ -7,8 +7,9 @@ extern void FUN_001017f0(char *, int);
 extern void FUN_00101150(int, int);
 extern void FUN_0010cee0(int);
 
-/* FUN_003098c0 0x3098C0, 352 bytes */
-void FUN_003098c0(void)
+/* stage_uploadAnimTextures 0x3098C0, 352 bytes */
+/* desc: Once per frame, uploads the textures of the first seven slots according to each slot's state byte (8 or 4). */
+void stage_uploadAnimTextures(void)
 {
     int i;
     for (i = 0; i < 7; i++) {

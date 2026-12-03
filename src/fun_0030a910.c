@@ -4,10 +4,10 @@ typedef struct B { char p[0x24]; unsigned f24; char q[0x158-0x28]; int f158; } B
 typedef struct A { char p[0x10]; B *b; } A;
 extern int g_1d33ba8;
 extern A *g_1d33dc0[];
-extern void FUN_0030a190(A *, B *);
-extern void FUN_0030a3f0(A *, B *);
-extern void FUN_00309ec0(A *, B *);
-extern void FUN_0030a2b0(A *, B *);
+extern void stage_drawMeshUnculled48(A *, B *);
+extern void stage_drawMeshUnculled32(A *, B *);
+extern void stage_drawMeshCulled48(A *, B *);
+extern void stage_drawMeshCulled32(A *, B *);
 
 void FUN_0030a910(void)
 {
@@ -18,11 +18,11 @@ void FUN_0030a910(void)
         while (!(a = *p)) p++;
         b = a->b;
         if (b->f24 & 0x8000000) {
-            if (b->f158) FUN_0030a190(a, b);
-            else FUN_0030a3f0(a, b);
+            if (b->f158) stage_drawMeshUnculled48(a, b);
+            else stage_drawMeshUnculled32(a, b);
         } else {
-            if (b->f158) FUN_00309ec0(a, b);
-            else FUN_0030a2b0(a, b);
+            if (b->f158) stage_drawMeshCulled48(a, b);
+            else stage_drawMeshCulled32(a, b);
         }
         p++;
     }

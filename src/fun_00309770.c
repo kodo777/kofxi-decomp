@@ -6,8 +6,9 @@ extern char g_1d32da0[], g_1d321a0[];
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
-/* FUN_00309770 0x309770, 336 bytes */
-void FUN_00309770(int a)
+/* stage_uploadMeshTexture 0x309770, 336 bytes */
+/* desc: Uploads the texture for a mesh's texture id (7 and up) unless that id was the last one uploaded. */
+void stage_uploadMeshTexture(int a)
 {
     unsigned int id = ((int *)a)[24];
 

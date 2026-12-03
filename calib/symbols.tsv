@@ -1721,7 +1721,7 @@
 0x1d21e50	g_1d21e50	-
 0x103418	FUN_00103418	-
 0x309ca0	FUN_00309ca0	-
-0x309770	FUN_00309770	-
+0x309770	stage_uploadMeshTexture	likely
 0x309dc0	FUN_00309dc0	-
 0x405110	s_405110	-
 0x1ddeb00	g_1ddeb00	-
@@ -4892,3 +4892,13 @@
 0x3363a0	scene_SaveDataMenuCursorTask	likely
 0x19f6e0	pad_getCreditsStub	guess
 0x19f710	pad_getCoinEventStub	guess
+0x19f3e0	gfx_submitWorldVertsStub	guess
+0x19f450	gfx_submitWorldVertsFlippedStub	guess
+0x19f680	gfx_copyPaletteColors	likely
+0x3098c0	stage_uploadAnimTextures	guess
+0x309ec0	stage_drawMeshCulled48	likely
+0x30a190	stage_drawMeshUnculled48	likely
+0x30a2b0	stage_drawMeshCulled32	likely
+0x30a3f0	stage_drawMeshUnculled32	likely
+0x30a7e0	stage_drawBlendedMeshes	guess
+0x30bb20	stage_resetMeshVertices	likely

@@ -6,11 +6,13 @@ typedef struct B { char p[0x24]; unsigned f24; char q[0x158-0x28]; int f158; } B
 typedef struct A { char p[0x10]; B *b; } A;
 extern int g_1d33bc0[];
 extern int g_1d320c0;
-extern void FUN_00309ec0(A *);
-extern void FUN_0030a2b0(A *);
+extern void stage_drawMeshCulled48(A *);
+extern void stage_drawMeshCulled32(A *);
 
-/* FUN_0030a7e0 0x30A7E0, 304 bytes */
-void FUN_0030a7e0(void)
+/* stage_drawBlendedMeshes 0x30A7E0, 304 bytes */
+/* desc: Draws the nodes queued in the second draw table (g_1d34520), switching a render mode according to each node's flag
+ * 0x1000000. */
+void stage_drawBlendedMeshes(void)
 {
     A **p;
     int *q;
@@ -31,8 +33,8 @@ void FUN_0030a7e0(void)
         }
         g_1d320c0 = *q;
         a = *p;
-        if (a->b->f158) FUN_00309ec0(a);
-        else FUN_0030a2b0(a);
+        if (a->b->f158) stage_drawMeshCulled48(a);
+        else stage_drawMeshCulled32(a);
         p++; q++;
     }
     if (on) FUN_001a77f0();

@@ -38,7 +38,7 @@ void stage_drawFrame(void)
         FUN_0030b230(g_1d347a0);
         FUN_0030bf00(g_1d347a0);
         FUN_0030b260();
-        FUN_003098c0();
+        stage_uploadAnimTextures();
         FUN_0030aa00(g_1d347a0);
         if (g_9bd9c8 & 2) {
             gfx_drawBlackOverlay(g_9bd9c0_f);

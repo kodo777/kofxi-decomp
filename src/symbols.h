@@ -818,7 +818,7 @@ extern char g_1d21e50[];
 extern int g_1d21e18, g_1d21e30, g_1d21e10;
 void FUN_00103418(void *, void *, void *);
 void FUN_00309ca0(void *, void *, int, int);
-void FUN_00309770(int);
+void stage_uploadMeshTexture(int);
 extern signed char g_415c68;
 extern unsigned char g_3dc750[], g_3dc758[], g_3dc760[];
 int com_rollGroundScriptClass(void);

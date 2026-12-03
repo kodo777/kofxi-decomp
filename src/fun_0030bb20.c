@@ -6,7 +6,8 @@ extern void FUN_0010cee0(int a);
 extern void FUN_00127120(int a, int b, int c);
 
 /* fun_0030bb20 0x30BB20, 112 bytes */
-void FUN_0030bb20(void)
+/* desc: For each stage node with a working vertex buffer, copies the source vertex data back over it. */
+void stage_resetMeshVertices(void)
 {
     char *p;
     char *n;

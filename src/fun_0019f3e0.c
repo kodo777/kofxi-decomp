@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f3e0 0x19F3E0, 16 bytes */
-void FUN_0019f3e0(void)
+/* gfx_submitWorldVertsStub 0x19F3E0, 16 bytes */
+/* desc: Empty stub that gfx_drawWorldVerts calls with the camera-relative vertices on the non-flipped path. */
+void gfx_submitWorldVertsStub(void)
 {
 }

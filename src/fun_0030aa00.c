@@ -31,5 +31,5 @@ void FUN_0030aa00(int *p)
         FUN_0030a620(p, *p, 1 << g_1d34748);
         FUN_0030a910();
     }
-    FUN_0030a7e0();
+    stage_drawBlendedMeshes();
 }

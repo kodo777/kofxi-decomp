@@ -22,8 +22,9 @@ typedef struct Outer {
     int b8;
 } Outer;
 
-/* FUN_0030a2b0 0x30A2B0, 320 bytes */
-void FUN_0030a2b0(Outer *a)
+/* stage_drawMeshCulled32 0x30A2B0, 320 bytes */
+/* desc: Transforms and draws a mesh with 32-byte output vertices unless its bounding box is off screen. */
+void stage_drawMeshCulled32(Outer *a)
 {
     Inner *s = a->in;
     if (s->f11c != 0) {
@@ -37,7 +38,7 @@ void FUN_0030a2b0(Outer *a)
             v = s->f118;
             if (v == 0) v = s->f114;
             FUN_00309ca0(g_1d21e50, g_1d31f00, v, s->f110);
-            FUN_00309770(s->f17c);
+            stage_uploadMeshTexture(s->f17c);
             v = s->f11c;
             FUN_00309e20((char *)a->b8, g_1d21e50, (unsigned short *)s->f120, v);
             t = g_1d21e30;
