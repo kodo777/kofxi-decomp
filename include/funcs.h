@@ -1043,7 +1043,7 @@ void FUN_0019f710(void);                                                        
 void FUN_0019f730(void);                                                                   /* 0x19F730 */
 void FUN_0019f770(void);                                                                   /* 0x19F770 */
 int actor_scaleChallengeDamage(int, int);                                                                /* 0x19FD20 */
-void FUN_0019fdd0(void);                                                                   /* 0x19FDD0 */
+void side_applyContinueLimit(void);                                                                   /* 0x19FDD0 */
 void side_clearBonusCounters(int);                                                                    /* 0x19FE60 */
 void side_clearDamageHistory(int);                                                                    /* 0x19FF00 */
 void side_resetSlot(int);                                                                    /* 0x1A01E0 */
@@ -1440,7 +1440,7 @@ void FUN_00328d00(int);                                                         
 void FUN_00328da0(int);                                                                    /* 0x328DA0 */
 void scene_GameOver(int);                                                                  /* 0x328E10 */
 void scene_GameOverLoop(int);                                                                    /* 0x328EB0 */
-void FUN_00328f10(int);                                                                    /* 0x328F10 */
+void scene_GameOverReleaseExit(int);                                                                    /* 0x328F10 */
 void scene_GameOverDirectorTask(int);                                                                    /* 0x328F50 */
 void scene_GameOverDirectorLoop(void);                                                                   /* 0x3290F0 */
 void scene_GameOverRelease(void);                                                                   /* 0x3291A0 */
@@ -1533,25 +1533,25 @@ void menu_closeBarsTask(void);                                                  
 void menu_resetItemAnimState(void);                                                                   /* 0x3302F0 */
 void pause_createOverlayTask(void);                                                                   /* 0x330330 */
 void FUN_00330350(void);                                                                   /* 0x330350 */
-void FUN_00331760(void);                                                                   /* 0x331760 */
-void FUN_00331ae0(int *);                                                                  /* 0x331AE0 */
+void scene_OptionMenu(void);                                                                   /* 0x331760 */
+void scene_OptionMenuItemTask(int *);                                                                  /* 0x331AE0 */
 void scene_GameSettings(void);                                                                   /* 0x331CA0 */
 void scene_GameSettingsCursorTask(int);                                                                    /* 0x332800 */
 void scene_KeyConfig(void);                                                                   /* 0x332980 */
 void scene_KeyConfigCursorTask(int);                                                                    /* 0x333180 */
 void pause_keyConfigPage(void);                                                                   /* 0x333300 */
 void scene_SoundSettings(void);                                                                   /* 0x333930 */
-void FUN_00333d60(int *);                                                                  /* 0x333D60 */
-void FUN_00334170(int);                                                                    /* 0x334170 */
+void scene_SoundSettingsItemTask(int *);                                                                  /* 0x333D60 */
+void scene_SoundSettingsCursorTask(int);                                                                    /* 0x334170 */
 void scene_DisplaySettings(void);                                                                   /* 0x3342D0 */
-void FUN_00334e00(int);                                                                    /* 0x334E00 */
+void scene_DisplaySettingsCursorTask(int);                                                                    /* 0x334E00 */
 void scene_RecordsMenu(void);                                                                   /* 0x334F60 */
 void scene_Records(void);                                                                   /* 0x335420 */
-void FUN_00335b20(int, int, char *);                                                       /* 0x335B20 */
-void FUN_00335bf0(int, int, int);                                                          /* 0x335BF0 */
+void scene_RecordsDrawInitials(int, int, char *);                                                       /* 0x335B20 */
+void scene_RecordsDrawScore(int, int, int);                                                          /* 0x335BF0 */
 void scene_RecordsDrawCharaIcon(int, int, unsigned short);                                               /* 0x335D40 */
 void FUN_00335d70(void);                                                                   /* 0x335D70 */
-void FUN_003363a0(int);                                                                    /* 0x3363A0 */
+void scene_SaveDataMenuCursorTask(int);                                                                    /* 0x3363A0 */
 void FUN_00336500(void);                                                                   /* 0x336500 */
 signed char menu_moveCursorLeftRight(signed char, signed char, signed char);                           /* 0x3366D0 */
 void scene_SoundSettingsStepOutput(void);                                                                   /* 0x336880 */

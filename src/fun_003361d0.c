@@ -15,8 +15,9 @@ extern char g_3d1cfc[];
 extern Col g_3d1cf0;
 extern unsigned char g_9cb288;
 
-/* FUN_003361d0 0x3361D0, 464 bytes */
-void FUN_003361d0(Arg *arg)
+/* scene_SaveDataMenuItemTask 0x3361D0, 464 bytes */
+/* desc: Task that draws one row of the option sub-screen that saves and loads data. */
+void scene_SaveDataMenuItemTask(Arg *arg)
 {
     char *b = g_3d1b10;
     MEnt *e;

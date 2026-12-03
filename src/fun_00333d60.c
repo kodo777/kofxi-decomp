@@ -16,8 +16,9 @@ extern char g_3d1cfc[];
 extern unsigned char g_35e068;
 extern unsigned char g_3d1e68[];
 
-/* FUN_00333d60 0x333D60, 1040 bytes */
-void FUN_00333d60(int *obj)
+/* scene_SoundSettingsItemTask 0x333D60, 1040 bytes */
+/* desc: Task that draws one row of the sound settings screen with its current value. */
+void scene_SoundSettingsItemTask(int *obj)
 {
     char *base = g_3d1b10;
     SelEnt *e;

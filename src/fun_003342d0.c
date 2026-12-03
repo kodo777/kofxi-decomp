@@ -3,7 +3,7 @@ extern int FUN_00128ef8(void);
 #include "menuctx.h"
 extern void menu_createItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
 extern void menu_createLastItemTask(void (*fn)(), int a, signed char b, int c, int d, int e);
-extern void FUN_003347c0();
+extern void scene_DisplaySettingsItemTask();
 extern int menu_stepSelectionVertical(int, int);
 extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
@@ -37,11 +37,11 @@ void scene_DisplaySettings(void)
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 11) {
             switch (g_1dde7c8) {
             case 0:
-                menu_createItemTask(FUN_003347c0, 1, 0, 640, 48, 360);
+                menu_createItemTask(scene_DisplaySettingsItemTask, 1, 0, 640, 48, 360);
                 g_1dde7c8++;
                 break;
             case 1:
-                menu_createItemTask(FUN_003347c0, 1, 1, 640, 96, 344);
+                menu_createItemTask(scene_DisplaySettingsItemTask, 1, 1, 640, 96, 344);
                 g_1dde7c8++;
                 break;
             case 2:
@@ -51,15 +51,15 @@ void scene_DisplaySettings(void)
             case 6:
             case 7:
             case 8:
-                menu_createItemTask(FUN_003347c0, 0, g_1dde7c8, -352, (g_1dde7c8 - 2) * 32 + 160, 200);
+                menu_createItemTask(scene_DisplaySettingsItemTask, 0, g_1dde7c8, -352, (g_1dde7c8 - 2) * 32 + 160, 200);
                 g_1dde7c8++;
                 break;
             case 9:
-                menu_createLastItemTask(FUN_003347c0, 0, 9, -352, 400, 200);
+                menu_createLastItemTask(scene_DisplaySettingsItemTask, 0, 9, -352, 400, 200);
                 g_1dde7c8++;
                 break;
             case 10:
-                menu_createItemTask(FUN_003347c0, 1, 10, 640, 400, 480);
+                menu_createItemTask(scene_DisplaySettingsItemTask, 1, 10, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -67,7 +67,7 @@ void scene_DisplaySettings(void)
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde818++;
             g_1dde810 = 0;
-            task_create(FUN_00334e00, s_404648, 0, 0, 0);
+            task_create(scene_DisplaySettingsCursorTask, s_404648, 0, 0, 0);
         }
         g_1dde7d0++;
         break;
@@ -118,7 +118,7 @@ void scene_DisplaySettings(void)
         break;
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00331760);
+            scene_setCurrent((int)scene_OptionMenu);
             g_1dde820 = 1;
             g_1dde800 = 3;
             g_1dde7f8 = 0;

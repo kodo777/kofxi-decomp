@@ -1,11 +1,11 @@
-/* NON-MATCHING best attempt: best 96.0%: x+136 written as an expression in the inner FUN_00335bf0/gfx_drawUiPart(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) */
+/* NON-MATCHING best attempt: best 96.0%: x+136 written as an expression in the inner scene_RecordsDrawScore/gfx_drawUiPart(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00335b20 FUN_00335b20_shared_h
-#define FUN_00335bf0 FUN_00335bf0_shared_h
+#define scene_RecordsDrawInitials FUN_00335b20_shared_h
+#define scene_RecordsDrawScore FUN_00335bf0_shared_h
 #define scene_RecordsDrawCharaIcon FUN_00335d40_shared_h
 #include "symbols.h"
-#undef FUN_00335b20
-#undef FUN_00335bf0
+#undef scene_RecordsDrawInitials
+#undef scene_RecordsDrawScore
 #undef scene_RecordsDrawCharaIcon
 
 typedef struct { signed char t; signed char pad; short x; short y; } MEnt;
@@ -16,12 +16,12 @@ typedef struct { unsigned short a, b, c; char r[4]; unsigned short w; } E12;
 
 extern void menu_updateItemExit(Arg *);
 extern void gfx_drawUiPart(char *, int, int);
-extern void FUN_00302c50(char *, int, int, int);
+extern void gfx_drawUiPartZ(char *, int, int, int);
 extern void gfx_drawUiPartSized(char *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void scene_RecordsDrawCharaIcon(int, int, int);
-extern void FUN_00335b20(int, int, int);
-extern void FUN_00335bf0(int, int, int);
+extern void scene_RecordsDrawInitials(int, int, int);
+extern void scene_RecordsDrawScore(int, int, int);
 extern char g_3d2290[];
 extern char g_3d22e4[];
 extern Col g_3d22f0;
@@ -73,8 +73,8 @@ void FUN_003356c0(Arg *arg)
             scene_RecordsDrawCharaIcon(x, y, p->a);
             scene_RecordsDrawCharaIcon(x + 40, y, p->b);
             scene_RecordsDrawCharaIcon(x + 80, y, p->c);
-            FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(x + 136, y + 32, p->w);
+            scene_RecordsDrawInitials(x + 216, y + 16, (int)p->r);
+            scene_RecordsDrawScore(x + 136, y + 32, p->w);
             break;
         }
         case 10: {
@@ -82,8 +82,8 @@ void FUN_003356c0(Arg *arg)
             scene_RecordsDrawCharaIcon(x, y, p->a);
             scene_RecordsDrawCharaIcon(x + 40, y, p->b);
             scene_RecordsDrawCharaIcon(x + 80, y, p->c);
-            FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(x + 136, y + 32, p->w);
+            scene_RecordsDrawInitials(x + 216, y + 16, (int)p->r);
+            scene_RecordsDrawScore(x + 136, y + 32, p->w);
             break;
         }
         case 9: {
@@ -91,34 +91,34 @@ void FUN_003356c0(Arg *arg)
             scene_RecordsDrawCharaIcon(x, y, p->a);
             scene_RecordsDrawCharaIcon(x + 40, y, p->b);
             scene_RecordsDrawCharaIcon(x + 80, y, p->c);
-            FUN_00335b20(x + 216, y + 16, (int)p->r);
+            scene_RecordsDrawInitials(x + 216, y + 16, (int)p->r);
             gfx_drawUiPart(base + 900, x + 136, y + 34);
-            FUN_00335bf0(x + 136, y + 32, p->w);
+            scene_RecordsDrawScore(x + 136, y + 32, p->w);
             break;
         }
         case 11: {
             E16 *p = &((E16 *)g_92ed50)[i];
             scene_RecordsDrawCharaIcon(x + 80, y, p->a);
-            FUN_00335b20(x + 216, y + 16, (int)p->r);
-            FUN_00335bf0(x + 136, y + 32, p->w);
+            scene_RecordsDrawInitials(x + 216, y + 16, (int)p->r);
+            scene_RecordsDrawScore(x + 136, y + 32, p->w);
             break;
         }
         case 12: {
             E12 *p = &((E12 *)g_92ec50)[i];
             scene_RecordsDrawCharaIcon(x + 80, y, p->a);
-            FUN_00335b20(x + 216, y + 16, (int)p->r);
+            scene_RecordsDrawInitials(x + 216, y + 16, (int)p->r);
             gfx_drawUiPart(base + 900, x + 136, y + 34);
-            FUN_00335bf0(x + 136, y + 32, p->w);
+            scene_RecordsDrawScore(x + 136, y + 32, p->w);
             break;
         }
         }
         break;
     case 11:
         gfx_drawUiPart(base + 192, x, y);
-        FUN_00302c50(g_3d22e4, x, y, -22487);
+        gfx_drawUiPartZ(g_3d22e4, x, y, -22487);
         c = (volatile Col *)&g_3d22f0;
         FUN_00302ea0(x + 32, y - 16, -22487, 64, 32, c->a, c->b, c->c, c->d, 255, 0, 3);
-        FUN_00302c50(g_3d22fc, x + 96, y, -22487);
+        gfx_drawUiPartZ(g_3d22fc, x + 96, y, -22487);
         break;
     }
 }

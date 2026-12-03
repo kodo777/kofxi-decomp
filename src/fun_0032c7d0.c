@@ -21,7 +21,7 @@ void file_resetSceneResources(void)
     g_9bd4d8 = 0;
     g_9bd4e0 = 0;
     g_415d28 = 0;
-    FUN_0032d1e0();
+    file_clearCharaCache();
     file_clearLoadBuffers();
     file_clearResGroup(0);
     file_clearResGroup(1);

@@ -22,20 +22,20 @@ void save_autoDetectCard(void)
         FUN_0011ed18(0, 0, &c);
         if (a != 2) {
             g_1cb0c20 = 1;
-            menu_showMessageConfirm(9, FP(FUN_002ffed0));
+            menu_showMessageConfirm(9, FP(save_autoAskDisable));
             return;
         }
         switch (c) {
         case -1:
             g_1cb0c28 = 1;
             if (g_1cb0c20 != 0) {
-                menu_showChoiceDefaultSecond(12, FP(save_autoCheckExistingData), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(12, FP(save_autoCheckExistingData), FP(save_autoAskDisable));
                 return;
             }
             FUN_0011f028(0, 0, s_4030e0, 0, -1, 0);
             FUN_0011ed18(0, 0, &c);
             if (c > 0) {
-                menu_showChoiceDefaultSecond(6, FP(save_autoCheckCard), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(6, FP(save_autoCheckCard), FP(save_autoAskDisable));
                 return;
             }
             g_1cb0c20 = 1;
@@ -44,7 +44,7 @@ void save_autoDetectCard(void)
                 i++;
                 if (i < 5)
                     continue;
-                menu_showChoiceDefaultSecond(2, FP(FUN_002ff960), FP(FUN_002ffed0));
+                menu_showChoiceDefaultSecond(2, FP(FUN_002ff960), FP(save_autoAskDisable));
                 return;
             }
             if (g_1cb0c28 != 0) {
@@ -57,18 +57,18 @@ void save_autoDetectCard(void)
             if (a == 2) {
                 if (g_1cb0c20 != 0) {
                     g_1cb0c28 = 1;
-                    menu_showChoiceDefaultSecond(12, FP(save_autoDetectCard), FP(FUN_002ffed0));
+                    menu_showChoiceDefaultSecond(12, FP(save_autoDetectCard), FP(save_autoAskDisable));
                 } else {
                     g_1cb0c20 = 1;
                     continue;
                 }
                 return;
             } else {
-                menu_showMessageConfirm(9, FP(FUN_002ffed0));
+                menu_showMessageConfirm(9, FP(save_autoAskDisable));
                 return;
             }
         default:
-            menu_showMessageConfirm(9, FP(FUN_002ffed0));
+            menu_showMessageConfirm(9, FP(save_autoAskDisable));
             return;
         }
     } while (1);

@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern char s_3d189c[], s_3d18a8[], s_3d18b4[], s_3d18c0[], s_3d18cc[], s_3d18d8[], s_3d18e4[];
-extern void FUN_00302c50(void *, int, int, int);
+extern void gfx_drawUiPartZ(void *, int, int, int);
 extern void FUN_00352ee0(int, int);
 
 typedef struct {
@@ -78,29 +78,29 @@ void FUN_00330970(Arg *a)
     p->b = s0;
     s1 = s2;
     p->c = s2;
-    FUN_00302c50(s_3d189c, p->b, s1, -22457);
+    gfx_drawUiPartZ(s_3d189c, p->b, s1, -22457);
     if (g_gameMode == 8) {
-        FUN_00302c50(s_3d189c, p->b, s1, -22457);
-        FUN_00302c50(s_3d18e4, s0 + 64, s1, -22457);
-        FUN_00302c50(s_3d18a8, s0 + 288, s1, -22457);
+        gfx_drawUiPartZ(s_3d189c, p->b, s1, -22457);
+        gfx_drawUiPartZ(s_3d18e4, s0 + 64, s1, -22457);
+        gfx_drawUiPartZ(s_3d18a8, s0 + 288, s1, -22457);
     } else if (g_gameMode == 7) {
         FUN_00352ee0(s0, s1);
     } else {
-        FUN_00302c50(s_3d189c, p->b, s1, -22457);
+        gfx_drawUiPartZ(s_3d189c, p->b, s1, -22457);
         switch (g_1dde820) {
         case 0:
-            FUN_00302c50(s_3d18b4, s0 + 64, s1, -22457);
+            gfx_drawUiPartZ(s_3d18b4, s0 + 64, s1, -22457);
             break;
         case 1: case 2: case 3: case 4: case 5: case 13:
-            FUN_00302c50(s_3d18c0, s0 + 64, s1, -22457);
+            gfx_drawUiPartZ(s_3d18c0, s0 + 64, s1, -22457);
             break;
         case 7: case 8: case 9: case 10: case 11: case 12:
-            FUN_00302c50(s_3d18d8, s0 + 64, s1, -22457);
+            gfx_drawUiPartZ(s_3d18d8, s0 + 64, s1, -22457);
             break;
         case 14: case 15: case 16: case 17:
-            FUN_00302c50(s_3d18cc, s0 + 64, s1, -22457);
+            gfx_drawUiPartZ(s_3d18cc, s0 + 64, s1, -22457);
             break;
         }
-        FUN_00302c50(s_3d18a8, s0 + 288, s1, -22457);
+        gfx_drawUiPartZ(s_3d18a8, s0 + 288, s1, -22457);
     }
 }

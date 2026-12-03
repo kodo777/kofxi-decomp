@@ -11,7 +11,7 @@ extern short FUN_001a3420(int, int, int);
 extern int menu_stepSelectionVertical(int, int);
 extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_003361d0();
+extern void scene_SaveDataMenuItemTask();
 
 /* desc: Draws the small character icon for a character id in a ranking table entry. */
 void scene_RecordsDrawCharaIcon(int a, int b, unsigned short i)
@@ -36,21 +36,21 @@ void FUN_00335d70(void)
             if (g_1dde7c8 < 6) {
                 switch (g_1dde7c8) {
                 case 0:
-                    menu_createItemTask((void *)FUN_003361d0, 1, (signed char)g_1dde7c8, 640, 64, 352);
+                    menu_createItemTask((void *)scene_SaveDataMenuItemTask, 1, (signed char)g_1dde7c8, 640, 64, 352);
                     g_1dde7c8++;
                     break;
                 case 1:
                 case 2:
                 case 3:
-                    menu_createItemTask((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 176 + (g_1dde7c8 - 1) * 32, 320);
+                    menu_createItemTask((void *)scene_SaveDataMenuItemTask, 0, (signed char)g_1dde7c8, -512, 176 + (g_1dde7c8 - 1) * 32, 320);
                     g_1dde7c8++;
                     break;
                 case 4:
-                    menu_createLastItemTask((void *)FUN_003361d0, 0, (signed char)g_1dde7c8, -512, 384, 192);
+                    menu_createLastItemTask((void *)scene_SaveDataMenuItemTask, 0, (signed char)g_1dde7c8, -512, 384, 192);
                     g_1dde7c8++;
                     break;
                 case 5:
-                    menu_createItemTask((void *)FUN_003361d0, 1, 5, 640, 400, 480);
+                    menu_createItemTask((void *)scene_SaveDataMenuItemTask, 1, 5, 640, 400, 480);
                     g_1dde7c8++;
                     break;
                 }
@@ -59,7 +59,7 @@ void FUN_00335d70(void)
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde818++;
             g_1dde810 = 0;
-            task_create((void *)FUN_003363a0, s_404648, 0, 0, 0);
+            task_create((void *)scene_SaveDataMenuCursorTask, s_404648, 0, 0, 0);
         }
         g_1dde7d0++;
         break;
@@ -94,7 +94,7 @@ void FUN_00335d70(void)
     }
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00331760);
+            scene_setCurrent((int)scene_OptionMenu);
             g_1dde820 = 1;
             g_1dde818 = 0;
             g_1dde800 = 6;

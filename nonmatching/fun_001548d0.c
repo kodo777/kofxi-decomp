@@ -33,7 +33,7 @@ void FUN_001548d0(void)
     g_9bd9e0 = 0;
     g_92f350 = 0;
     scene_setRankingPages(0, 0);
-    FUN_0019fdd0();
+    side_applyContinueLimit();
     side_resetAll();
 }
 

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019fdd0 0x19FDD0, 144 bytes */
-void FUN_0019fdd0(void)
+/* side_applyContinueLimit 0x19FDD0, 144 bytes */
+/* desc: Sets the limit that a side's counter is checked against before Continue or GameOver, from a game setting. */
+void side_applyContinueLimit(void)
 {
     switch (g_settings.b06) {
     case 0: g_9bda18 = -1; break;

@@ -27,19 +27,19 @@ void scene_SoundSettings(void)
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 8) {
             switch (g_1dde7c8) {
             case 0:
-                menu_createItemTask(FUN_00333d60, 1, 0, 640, 64, 352);
+                menu_createItemTask(scene_SoundSettingsItemTask, 1, 0, 640, 64, 352);
                 g_1dde7c8++;
                 break;
             case 1: case 2: case 3: case 4: case 5:
-                menu_createItemTask(FUN_00333d60, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 144, 300);
+                menu_createItemTask(scene_SoundSettingsItemTask, 0, g_1dde7c8, -512, (g_1dde7c8 - 1) * 32 + 144, 300);
                 g_1dde7c8++;
                 break;
             case 6:
-                menu_createLastItemTask(FUN_00333d60, 0, 6, -512, 400, 192);
+                menu_createLastItemTask(scene_SoundSettingsItemTask, 0, 6, -512, 400, 192);
                 g_1dde7c8++;
                 break;
             case 7:
-                menu_createItemTask(FUN_00333d60, 1, 7, 640, 400, 480);
+                menu_createItemTask(scene_SoundSettingsItemTask, 1, 7, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -47,7 +47,7 @@ void scene_SoundSettings(void)
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
             g_1dde818++;
             g_1dde810 = 0;
-            task_create(FUN_00334170, s_404648, 0, 0, 0);
+            task_create(scene_SoundSettingsCursorTask, s_404648, 0, 0, 0);
         }
         g_1dde7d0++;
         break;
@@ -90,7 +90,7 @@ void scene_SoundSettings(void)
         break;
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00331760);
+            scene_setCurrent((int)scene_OptionMenu);
             g_1dde820 = 1;
             g_1dde800 = 2;
             g_1dde7f8 = 0;

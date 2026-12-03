@@ -19,25 +19,25 @@ void save_autoCheckCard(void)
         case -1:
         case -2:
             if (a != 2) {
-                menu_showMessageConfirm(9, FUN_002ffed0);
+                menu_showMessageConfirm(9, save_autoAskDisable);
                 return;
             }
             if (c == 0) {
                 if (++i < 5) continue;
-                menu_showChoiceDefaultSecond(2, FUN_002ff960, FUN_002ffed0);
+                menu_showChoiceDefaultSecond(2, FUN_002ff960, save_autoAskDisable);
                 return;
             }
             g_1cb0c28 = 1;
-            menu_showChoiceDefaultSecond(12, (void (*)(void))(int)save_autoCheckExistingData, (void (*)(void))(int)FUN_002ffed0);
+            menu_showChoiceDefaultSecond(12, (void (*)(void))(int)save_autoCheckExistingData, (void (*)(void))(int)save_autoAskDisable);
             return;
         case 0:
             if (a != 2) {
-                menu_showMessageConfirm(9, FUN_002ffed0);
+                menu_showMessageConfirm(9, save_autoAskDisable);
                 return;
             }
             if (c == 0) {
                 if (++i < 5) continue;
-                menu_showChoiceDefaultSecond(2, FUN_002ff960, FUN_002ffed0);
+                menu_showChoiceDefaultSecond(2, FUN_002ff960, save_autoAskDisable);
                 return;
             }
             {
@@ -47,22 +47,22 @@ void save_autoCheckCard(void)
                     if (r > 0) {
                         int v = save_getExistingSizeKb();
                         if (v >= 0 && v + b < 225) {
-                            menu_showMessageConfirm(10, FUN_002ffed0);
+                            menu_showMessageConfirm(10, save_autoAskDisable);
                             return;
                         }
                         FUN_002099d0(save_autoShowSaving);
                         return;
                     }
-                    menu_showMessageConfirm(10, FUN_002ffed0);
+                    menu_showMessageConfirm(10, save_autoAskDisable);
                     return;
                 }
                 FUN_002099d0(save_autoShowSaving);
                 return;
             }
         default:
-            menu_showMessageConfirm(9, FUN_002ffed0);
+            menu_showMessageConfirm(9, save_autoAskDisable);
             return;
         }
     }
-    menu_showChoiceDefaultSecond(2, FUN_002ff960, FUN_002ffed0);
+    menu_showChoiceDefaultSecond(2, FUN_002ff960, save_autoAskDisable);
 }

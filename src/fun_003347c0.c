@@ -23,8 +23,9 @@ extern unsigned char g_3d1e80[];
 extern char g_3d1b10[];
 extern char g_3d1b88[];
 
-/* FUN_003347c0 0x3347c0, 1104 bytes */
-void FUN_003347c0(S3347c0 *obj)
+/* scene_DisplaySettingsItemTask 0x3347c0, 1104 bytes */
+/* desc: Task that draws one row of the display settings screen with its current value. */
+void scene_DisplaySettingsItemTask(S3347c0 *obj)
 {
     char *b = g_3d20d0;
     int x, y;

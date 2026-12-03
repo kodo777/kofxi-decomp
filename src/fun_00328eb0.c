@@ -9,7 +9,7 @@ void scene_GameOverLoop(int a)
 {
     if (g_1dcf060 != 0) {
         side_setReady();
-        scene_change(FUN_00328f10, a);
+        scene_change(scene_GameOverReleaseExit, a);
     }
     g_1dcf068 = g_1dcf068 + 1;
 }

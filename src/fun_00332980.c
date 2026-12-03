@@ -114,7 +114,7 @@ void scene_KeyConfig(void)
         break;
     case 3:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00331760);
+            scene_setCurrent((int)scene_OptionMenu);
             g_1dde820 = 1;
             g_1dde800 = 1;
             g_1dde7f8 = 0;

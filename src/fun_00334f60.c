@@ -17,7 +17,7 @@ extern char g_3d1afc[];
 extern Col g_3d1acc;
 extern Col g_3d1af0;
 extern char g_3d2230[];
-void FUN_00335250(Arg *arg);
+void scene_RecordsMenuItemTask(Arg *arg);
 
 /* scene_RecordsMenu 0x334F60, 752 bytes */
 /* desc: Option sub-menu with five entries that each open a ranking table page, plus exit. */
@@ -40,11 +40,11 @@ void scene_RecordsMenu(void)
             case 3:
             case 4:
             case 5:
-                menu_createItemTask(FUN_00335250, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createItemTask(scene_RecordsMenuItemTask, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
                 g_1dde7c8++;
                 break;
             case 6:
-                menu_createLastItemTask(FUN_00335250, 1, 6, 640, 400, 480);
+                menu_createLastItemTask(scene_RecordsMenuItemTask, 1, 6, 640, 400, 480);
                 g_1dde7c8++;
                 break;
             }
@@ -75,7 +75,7 @@ void scene_RecordsMenu(void)
         break;
     case 4:
         if ((g_1dde810 & 1) && (g_1dde810 & 2)) {
-            scene_setCurrent((int)FUN_00331760);
+            scene_setCurrent((int)scene_OptionMenu);
             g_1dde820 = 1;
             g_1dde800 = 5;
             g_1dde7f8 = 0;
@@ -84,8 +84,9 @@ void scene_RecordsMenu(void)
         break;
     }
 }
-/* FUN_00335250 0x335250, 464 bytes */
-void FUN_00335250(Arg *arg)
+/* scene_RecordsMenuItemTask 0x335250, 464 bytes */
+/* desc: Task that draws one entry of the records menu, highlighted when selected. */
+void scene_RecordsMenuItemTask(Arg *arg)
 {
     MEnt *e;
     int x, y, s;

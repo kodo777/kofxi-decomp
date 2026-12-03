@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_002ffed0 0x2FFED0 */
-void FUN_002ffed0(void)
+/* save_autoAskDisable 0x2FFED0 */
+/* desc: Enters the autosave prompt state that offers to retry card detection or disable autosave. */
+void save_autoAskDisable(void)
 {
     FUN_002fdfa0(FUN_002ffee0);
 }

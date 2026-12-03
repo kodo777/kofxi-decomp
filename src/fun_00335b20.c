@@ -14,8 +14,9 @@ static inline int glyphV(int c)
     return (c / 16) * 16 + 320;
 }
 
-/* FUN_00335b20 0x335B20, 208 bytes */
-void FUN_00335b20(int x, int y, char *s)
+/* scene_RecordsDrawInitials 0x335B20, 208 bytes */
+/* desc: Draws three glyphs of a ranking entry's name string. */
+void scene_RecordsDrawInitials(int x, int y, char *s)
 {
     int i;
     int yy = y - 16;

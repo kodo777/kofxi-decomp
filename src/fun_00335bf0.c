@@ -6,8 +6,9 @@ extern void gfx_drawUiPartSized(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern char s_3d2620[];
 
-/* FUN_00335bf0 0x335BF0, 336 bytes */
-void FUN_00335bf0(int x, int y, int value)
+/* scene_RecordsDrawScore 0x335BF0, 336 bytes */
+/* desc: Draws a ranking entry's number as up to eight digits without leading zeros. */
+void scene_RecordsDrawScore(int x, int y, int value)
 {
     int d;
     int i;

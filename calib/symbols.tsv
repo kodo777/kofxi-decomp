@@ -1163,7 +1163,7 @@
 0x2fda70	FUN_002fda70	-
 0x2fec50	save_writeAskStart	likely
 0x2ffd60	save_autoShowSaving	likely
-0x2ffed0	FUN_002ffed0	-
+0x2ffed0	save_autoAskDisable	guess
 0x9cb288	g_9cb288	-
 0x1cb0c28	g_1cb0c28	-
 0x1cb0c40	g_1cb0c40	-
@@ -1895,7 +1895,7 @@
 0x35E968	g_35e968	-
 0x300270	save_bootRecheckCard	likely
 0x403150	s_403150	-
-0x302c50	FUN_00302c50	-
+0x302c50	gfx_drawUiPartZ	likely
 0x302ea0	FUN_00302ea0	-
 0x3d1e90	g_3d1e90	-
 0x1dde7f0	g_1dde7f0	-
@@ -2389,7 +2389,7 @@
 0x3d1850	g_3d1850	-
 0x3d1e78	g_3d1e78	-
 0x3303d0	scene_MainMenu	likely
-0x331ae0	FUN_00331ae0	-
+0x331ae0	scene_OptionMenuItemTask	likely
 0x361d00	g_361d00	-
 0x156FC0	fx_opRampDimLevel	guess
 0x35E8C0	D_35E8C0	-
@@ -4877,3 +4877,16 @@
 0x1917c0	scene_GamePlayStartCtrlTask	guess
 0x191cf0	hud_showSideMsgFlag40	likely
 0x191dd0	hud_koMessageTask	likely
+0x19fdd0	side_applyContinueLimit	guess
+0x328f10	scene_GameOverReleaseExit	guess
+0x32d1e0	file_clearCharaCache	likely
+0x331760	scene_OptionMenu	likely
+0x333d60	scene_SoundSettingsItemTask	likely
+0x334170	scene_SoundSettingsCursorTask	likely
+0x3347c0	scene_DisplaySettingsItemTask	likely
+0x334e00	scene_DisplaySettingsCursorTask	likely
+0x335250	scene_RecordsMenuItemTask	likely
+0x335b20	scene_RecordsDrawInitials	likely
+0x335bf0	scene_RecordsDrawScore	likely
+0x3361d0	scene_SaveDataMenuItemTask	likely
+0x3363a0	scene_SaveDataMenuCursorTask	likely

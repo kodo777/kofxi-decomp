@@ -78,7 +78,7 @@ void scene_MainMenuStartMode(signed char p)
         g_1dde7f8 = 0;
         g_1dde820 = 1;
         FUN_002fd0b0();
-        scene_setCurrent((int)FUN_00331760);
+        scene_setCurrent((int)scene_OptionMenu);
         break;
     case 10:
         g_1dde818 = 0;

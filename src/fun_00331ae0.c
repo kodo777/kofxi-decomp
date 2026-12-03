@@ -15,8 +15,9 @@ extern char g_3d1afc[];
 extern Col g_3d1acc;
 extern Col g_3d1af0;
 
-/* FUN_00331ae0 0x331ae0, 448 bytes */
-void FUN_00331ae0(int *obj)
+/* scene_OptionMenuItemTask 0x331ae0, 448 bytes */
+/* desc: Task that draws one entry of the option menu, highlighted when selected. */
+void scene_OptionMenuItemTask(int *obj)
 {
     SelEnt *e;
     int x, y, w;

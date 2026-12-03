@@ -240,7 +240,7 @@ extern int g_9bbc10[3][4];   /* 0x9BBC10, 12 ints at 4-byte spacing (one object,
 extern int g_411d10, g_9bd4d8, g_9bd4e0;
 extern unsigned char g_415d28;
 void charRes_resetAll(void);   /* 0x18D430 */
-void FUN_0032d1e0(void);   /* 0x32D1E0 */
+void file_clearCharaCache(void);   /* 0x32D1E0 */
 int file_clearLoadBuffers(void);   /* 0x18F460 */
 int *side_getMemberTask(unsigned int a);  /* 0x189F20 */
 extern int g_9bbb70[32];
@@ -728,7 +728,7 @@ void FUN_0011f028(int a, int b, char *c, int d, int e, char *f); /* 0x11F028 */
 void FUN_0011ed18(int a, int b, int *c);                         /* 0x11ED18 */
 void menu_showChoiceDefaultSecond(int a, void (*f)(void), void (*g)(void));      /* 0x2FE270 */
 void save_autoCheckCard(void);                                         /* 0x2FFB30 */
-void FUN_002ffed0(void);                                         /* 0x2FFED0 */
+void save_autoAskDisable(void);                                         /* 0x2FFED0 */
 extern char s_4030e0[];                                          /* 0x4030E0 */
 extern char s_403110[], s_403130[];
 void FUN_0020e790(int a, unsigned short *p, int c);              /* 0x20E790 */

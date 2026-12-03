@@ -9,8 +9,9 @@ extern char scene_MainMenu[];
 extern int g_3d1850[];
 extern unsigned char g_3d1e78[];
 
-/* FUN_00331760 0x331760, 896 bytes */
-void FUN_00331760(void)
+/* scene_OptionMenu 0x331760, 896 bytes */
+/* desc: Option menu that creates its entry tasks and switches to the chosen settings sub-screen or back to the main menu. */
+void scene_OptionMenu(void)
 {
     switch (g_1dde818) {
     case 0:
@@ -21,11 +22,11 @@ void FUN_00331760(void)
     case 1:
         if (!(g_1dde7d0 & 3)) {
             if (g_1dde7c8 < 7) {
-                menu_createItemTask(FUN_00331ae0, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 160, 32);
+                menu_createItemTask(scene_OptionMenuItemTask, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 160, 32);
                 g_1dde7c8 = g_1dde7c8 + 1;
             }
             if (g_1dde7c8 == 7) {
-                menu_createLastItemTask(FUN_00331ae0, 1, g_1dde7c8, 640, 400, 480);
+                menu_createLastItemTask(scene_OptionMenuItemTask, 1, g_1dde7c8, 640, 400, 480);
                 g_1dde7c8 = g_1dde7c8 + 1;
             }
         }
