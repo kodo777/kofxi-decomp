@@ -4940,3 +4940,6 @@
 0x19cec0	actor_setFlag49cBit4000000	likely
 0x19cef0	actor_setEntry100Type243	guess
 0x19f580	mem_copy	likely
+0x132240	menu_clearRandomTeamWork	guess
+0x336500	menu_enterCsetScreen	guess
+0x343000	menu_setConfirmPadPort	likely

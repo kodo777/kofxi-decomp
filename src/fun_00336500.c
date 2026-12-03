@@ -2,8 +2,10 @@
 
 extern void FUN_00208290(void);
 
-/* FUN_00336500 0x336500, 32 bytes */
-void FUN_00336500(void)
+/* menu_enterCsetScreen 0x336500, 32 bytes */
+/* desc: Clears the menu step and cursor globals, then jumps to FUN_00208290, the setup of the screen that loads the color set
+ * (Cset) data. */
+void menu_enterCsetScreen(void)
 {
     g_1dde818 = 0;
     g_1dde800 = 0;

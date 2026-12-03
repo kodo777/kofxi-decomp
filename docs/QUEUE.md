@@ -342,7 +342,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 330 | 0x341170 | scene_GalleryViewerResetPacket | 32 | leaf | - |  | matched | src/fun_00341170.c |
 | 331 | 0x341190 | scene_GalleryViewerResetPacket_2 | 32 | leaf | - |  | matched | src/fun_00341190.c |
 | 332 | 0x342e90 | FUN_00342e90 | 32 | leaf | - |  | matched | src/fun_00342e90.c |
-| 333 | 0x343000 | FUN_00343000 | 32 | leaf | - |  | matched | src/fun_00343000.c |
+| 333 | 0x343000 | menu_setConfirmPadPort | 32 | leaf | - |  | matched | src/fun_00343000.c |
 | 334 | 0x3431d0 | net_resetLinkCheck | 32 | leaf | - |  | matched | src/fun_003431d0.c |
 | 335 | 0x343700 | net_setPendingScene | 32 | leaf | - |  | matched | src/fun_00343700.c |
 | 336 | 0x34a090 | FUN_0034a090 | 32 | leaf | - |  | matched | done before the queue existed |
@@ -982,7 +982,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 970 | 0x156000 | task_popFreeSlot | 64 | scene-d2 | - |  | matched | src/fun_00156000.c |
 | 971 | 0x156070 | task_allocWork | 208 | scene-d2 | - |  | matched | src/fun_00156070.c |
 | 972 | 0x19f120 | rand_unitFloat | 96 | scene-d2 | calls4,fpu | fptodp dpdiv dptofp 00128ef8 | matched | src/fun_0019f120.c |
-| 973 | 0x132240 | FUN_00132240 | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
+| 973 | 0x132240 | menu_clearRandomTeamWork | 80 | scene-d2 | - |  | matched | src/fun_00132240.c |
 | 974 | 0x1a49d0 | pool_allocSlot9eb900 | 64 | scene-d2 | - |  | matched | src/fun_001a49d0.c |
 | 975 | 0x1a5870 | pool_clearSlotTables | 96 | scene-d2 | - |  | matched | src/fun_001a5870.c |
 | 976 | 0x1a4db0 | pool_freeBlockCoalesce | 208 | scene-d2 | - |  | matched | src/fun_001a4db0.c |
@@ -1106,7 +1106,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1094 | 0x20e800 | FUN_0020e800 | 32 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e800.c |
 | 1095 | 0x20eb80 | FUN_0020eb80 | 32 | rest | calls1,rodata1 | 001297c8 | matched | src/fun_0020eb80.c |
 | 1096 | 0x32a010 | obj_animInit | 32 | rest | calls1 | 00329ff0 | matched | src/fun_0032a010.c |
-| 1097 | 0x336500 | FUN_00336500 | 32 | rest | calls1 | 00208290 | matched | src/fun_00336500.c |
+| 1097 | 0x336500 | menu_enterCsetScreen | 32 | rest | calls1 | 00208290 | matched | src/fun_00336500.c |
 | 1098 | 0x339fb0 | pause_drawYesNo | 32 | rest | calls1 | 00339e90 | matched | src/fun_00339fb0.c |
 | 1099 | 0x343080 | clearBuf_1de4380 | 32 | rest | calls1 | 001272d8 | matched | src/fun_00343080.c |
 | 1100 | 0x3436e0 | FUN_003436e0 | 32 | rest | calls1 | 00156350 | matched | src/fun_003436e0.c |

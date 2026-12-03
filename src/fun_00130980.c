@@ -13,7 +13,7 @@ void menu_buildRandomTeams(int arg)
     char *p;
     int i, n, k, j;
 
-    FUN_00132240();
+    menu_clearRandomTeamWork();
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 21; j += 7)
             for (k = 0; k < 7; k++)

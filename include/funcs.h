@@ -28,7 +28,7 @@ void scene_CharaSelectLoop(int);                                                
 void scene_CharaSelectExit(int);                                                                    /* 0x131100 */
 void scene_CharaSelectDirectorLoop(void);                                                                   /* 0x131480 */
 int menu_hasAnyCharaUnlock(void);                                                                    /* 0x131CD0 */
-void FUN_00132240(void);                                                                   /* 0x132240 */
+void menu_clearRandomTeamWork(void);                                                                   /* 0x132240 */
 unsigned int scene_CharaSelectMoveCursor(int, unsigned short, int);                                       /* 0x132290 */
 void scene_CharaSelectPortraitTask(int *);                                                                  /* 0x1334A0 */
 void scene_CharaSelectSideSpriteListTask(int *);                                                                  /* 0x1338A0 */
@@ -1552,7 +1552,7 @@ void scene_RecordsDrawScore(int, int, int);                                     
 void scene_RecordsDrawCharaIcon(int, int, unsigned short);                                               /* 0x335D40 */
 void FUN_00335d70(void);                                                                   /* 0x335D70 */
 void scene_SaveDataMenuCursorTask(int);                                                                    /* 0x3363A0 */
-void FUN_00336500(void);                                                                   /* 0x336500 */
+void menu_enterCsetScreen(void);                                                                   /* 0x336500 */
 signed char menu_moveCursorLeftRight(signed char, signed char, signed char);                           /* 0x3366D0 */
 void scene_SoundSettingsStepOutput(void);                                                                   /* 0x336880 */
 int scene_DisplaySettingsStepValue(int, int);                                                                /* 0x336920 */
@@ -1629,7 +1629,7 @@ unsigned char menu_stepValueLeftRight(unsigned char, unsigned char, unsigned sho
 int net_getLobbyType(void);                                                                    /* 0x342E50 */
 int FUN_00342e90(void);                                                                    /* 0x342E90 */
 int net_isCountedLobbyType(void);                                                                    /* 0x342EB0 */
-void FUN_00343000(void);                                                                   /* 0x343000 */
+void menu_setConfirmPadPort(void);                                                                   /* 0x343000 */
 int FUN_00343020(unsigned char *, unsigned char *);                                        /* 0x343020 */
 void clearBuf_1de4380(void);                                                               /* 0x343080 */
 int net_isInterfaceUp(void);                                                                    /* 0x3430A0 */

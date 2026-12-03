@@ -19,7 +19,7 @@ void D_3443F0(void)
         switch (g_1de4378) {
         case 0:
             FUN_0014e3f0(0x126, 0);
-            FUN_00343000();
+            menu_setConfirmPadPort();
             FUN_00343580(FUN_00344530);
             break;
         case 1:
