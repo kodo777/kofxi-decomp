@@ -1,13 +1,14 @@
 #include "symbols.h"
 
-/* FUN_0017ae90 0x17AE90, 240 bytes: three small functions */
+/* result_cmdSetOwnResFlag2 0x17AE90, 240 bytes: three small functions */
 typedef struct B {
     char p0[0xc]; void *p0c; char p10[0xc]; unsigned int i1c; char p20[0x94];
     unsigned short sB4; char pB6[2]; unsigned int iB8;
 } B;
 extern unsigned char g_9bac60[];
 
-short *FUN_0017ae90(short *a, B *b)
+/* desc: Script command that sets flag value 2 on the resource index taken from the object's word at 0x1C. */
+short *result_cmdSetOwnResFlag2(short *a, B *b)
 {
     unsigned int n = b->i1c >> 12;
     unsigned char *p = g_9bac60;

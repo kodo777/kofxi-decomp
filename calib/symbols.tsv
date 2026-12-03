@@ -5052,3 +5052,15 @@
 0x1a1550	file_initFileSystem	guess
 0x1a4330	sys_waitDiscReady	guess
 0x3431f0	net_initState	likely
+0x163df0	file_getLoadTarget	guess
+0x176da0	result_checkUsesClearMesData	guess
+0x17a4a0	result_cmdSetResFlag4	likely
+0x17a500	result_cmdClearOwnResFlag4	likely
+0x17ab10	result_cmdNop	guess
+0x17ae50	result_cmdSetByte44	guess
+0x17ae60	result_cmdSetByte45	guess
+0x17ae70	result_cmdSetByteC0	guess
+0x17ae90	result_cmdSetOwnResFlag2	likely
+0x19f5a0	mem_setHalves	likely
+0x19f5c0	mem_setBlocks32	likely
+0x19f720	result_writeRecordNull	guess

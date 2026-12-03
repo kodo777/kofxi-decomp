@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0017ae50 0x17AE50, 16 bytes */
-short *FUN_0017ae50(short *a, char *b)
+/* result_cmdSetByte44 0x17AE50, 16 bytes */
+/* desc: Script command that stores its operand into the object's byte at 0x44. */
+short *result_cmdSetByte44(short *a, char *b)
 {
     b[0x44] = a[1];
     return a + 2;

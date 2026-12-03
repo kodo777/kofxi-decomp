@@ -70,17 +70,17 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 58 | 0x161ce0 | fx_paramLoadNone | 16 | leaf | - |  | matched | done before the queue existed |
 | 59 | 0x163d70 | file_clearLoadHeap | 16 | leaf | - |  | matched | src/fun_00163d70.c |
 | 60 | 0x163de0 | FUN_00163de0 | 16 | leaf | - |  | matched | src/fun_00163de0.c |
-| 61 | 0x163df0 | FUN_00163df0 | 16 | leaf | - |  | matched | src/fun_00163df0.c |
+| 61 | 0x163df0 | file_getLoadTarget | 16 | leaf | - |  | matched | src/fun_00163df0.c |
 | 62 | 0x167df0 | actor_checkCmdAlways | 16 | leaf | - |  | matched | src/fun_00167df0.c |
 | 63 | 0x170590 | FUN_00170590 | 16 | leaf | - |  | matched | src/fun_00170590.c |
 | 64 | 0x1756a0 | hud_drawCreditsStub | 16 | leaf | - |  | matched | src/fun_001756a0.c |
 | 65 | 0x1770c0 | result_isDataLoaded | 16 | leaf | - |  | matched | src/fun_001770c0.c |
 | 66 | 0x178460 | result_getClearState | 16 | leaf | - |  | matched | src/fun_00178460.c |
 | 67 | 0x178720 | gfx_setQuadScale | 16 | leaf | - |  | matched | src/fun_00178720.c |
-| 68 | 0x17ab10 | FUN_0017ab10 | 16 | leaf | - |  | matched | src/fun_0017ab10.c |
-| 69 | 0x17ae50 | FUN_0017ae50 | 16 | leaf | - |  | matched | src/fun_0017ae50.c |
-| 70 | 0x17ae60 | FUN_0017ae60 | 16 | leaf | - |  | matched | src/fun_0017ae60.c |
-| 71 | 0x17ae70 | FUN_0017ae70 | 16 | leaf | - |  | matched | src/fun_0017ae70.c |
+| 68 | 0x17ab10 | result_cmdNop | 16 | leaf | - |  | matched | src/fun_0017ab10.c |
+| 69 | 0x17ae50 | result_cmdSetByte44 | 16 | leaf | - |  | matched | src/fun_0017ae50.c |
+| 70 | 0x17ae60 | result_cmdSetByte45 | 16 | leaf | - |  | matched | src/fun_0017ae60.c |
+| 71 | 0x17ae70 | result_cmdSetByteC0 | 16 | leaf | - |  | matched | src/fun_0017ae70.c |
 | 72 | 0x17ae80 | result_cmdSkip | 16 | leaf | - |  | matched | src/fun_0017ae80.c |
 | 73 | 0x17dba0 | FUN_0017dba0 | 16 | leaf | - |  | matched | src/fun_0017dba0.c |
 | 74 | 0x17dbb0 | FUN_0017dbb0 | 16 | leaf | - |  | matched | src/fun_0017dbb0.c |
@@ -181,7 +181,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 169 | 0x19f6f0 | FUN_0019f6f0 | 16 | leaf | - |  | matched | src/fun_0019f6f0.c |
 | 170 | 0x19f700 | FUN_0019f700 | 16 | leaf | - |  | matched | src/fun_0019f700.c |
 | 171 | 0x19f710 | pad_getCoinEventStub | 16 | leaf | - |  | matched | src/fun_0019f710.c |
-| 172 | 0x19f720 | FUN_0019f720 | 16 | leaf | - |  | matched | src/fun_0019f720.c |
+| 172 | 0x19f720 | result_writeRecordNull | 16 | leaf | - |  | matched | src/fun_0019f720.c |
 | 173 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
 | 174 | 0x19f740 | FUN_0019f740 | 16 | leaf | - |  | matched | src/fun_0019f740.c |
 | 175 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
@@ -378,7 +378,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 366 | 0x176a50 | result_hasClearResSecondKey | 48 | leaf | rodata1 |  | matched | src/fun_001769f0.c |
 | 367 | 0x176a80 | result_usesClearMesData | 48 | leaf | rodata1 |  | matched | src/fun_001769f0.c |
 | 368 | 0x1786f0 | gfx_setQuadCornerOffset | 48 | leaf | - |  | matched | src/fun_001786f0.c |
-| 369 | 0x17a500 | FUN_0017a500 | 48 | leaf | - |  | matched | src/fun_0017a500.c |
+| 369 | 0x17a500 | result_cmdClearOwnResFlag4 | 48 | leaf | - |  | matched | src/fun_0017a500.c |
 | 370 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
 | 371 | 0x187000 | actor_tickTimer | 48 | leaf | - |  | matched | src/fun_00187000.c |
 | 372 | 0x187030 | actor_tickTimer500 | 48 | leaf | - |  | matched | src/fun_00187030.c |
@@ -567,7 +567,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 555 | 0x16b700 | actor_clearStateEntryFlags | 96 | leaf | - |  | matched | src/fun_0016b700.c |
 | 556 | 0x173b30 | actor_initSpriteLayer | 96 | leaf | - |  | matched | src/fun_00173b30.c |
 | 557 | 0x178560 | result_getExitScriptPos | 96 | leaf | - |  | matched | src/fun_00178560.c |
-| 558 | 0x17a4a0 | FUN_0017a4a0 | 96 | leaf | - |  | matched | src/fun_0017a4a0.c |
+| 558 | 0x17a4a0 | result_cmdSetResFlag4 | 96 | leaf | - |  | matched | src/fun_0017a4a0.c |
 | 559 | 0x17fdd0 | FUN_0017fdd0 | 96 | leaf | - |  | matched | src/fun_0017fdd0.c |
 | 560 | 0x180070 | actor_resetContactState | 96 | leaf | - |  | matched | src/fun_00180070.c |
 | 561 | 0x181e10 | FUN_00181e10 | 96 | leaf | - |  | deferred | deferred: parked tier 20261120-051500: no gain (97.5% -> 97.5%) on a second opus attempt / was failed: best 97.5%: only diff li a1,1 daddiu (target) vs addiu. Parked retry also tried (all addiu, 97.5%): long long, unsigned long, unsigned int with a=(unsigned char)1, a copied from a u8 local b=1 (constant folded); short local adds dsll32/dsra32 (worse); u8 local still daddiu+2 andi (90.6%). daddiu seems tied to a u8-typed variable at the join; next: u8 flag whose test avoids zero-extension (e.g. u8 inline returning the whole tail, init kept before NULL test) |
@@ -800,7 +800,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 788 | 0x1737a0 | actor_isUnknownDrawId | 240 | leaf | - |  | matched | src/fun_001737a0.c |
 | 789 | 0x1760d0 | side_clearDamageRecords | 240 | leaf | - |  | matched | src/fun_001760d0.c |
 | 790 | 0x17ad60 | result_cmdSetupObjType2 | 240 | leaf | fpu |  | matched | src/fun_0017ad60.c |
-| 791 | 0x17ae90 | FUN_0017ae90 | 240 | leaf | - |  | matched | src/fun_0017ae90.c |
+| 791 | 0x17ae90 | result_cmdSetOwnResFlag2 | 240 | leaf | - |  | matched | src/fun_0017ae90.c |
 | 792 | 0x17e850 | actor_clearLinkedPairs | 240 | leaf | - |  | matched | src/fun_0017e850.c |
 | 793 | 0x1878b0 | actor_regenRecoverableHealth | 240 | leaf | - |  | matched | src/fun_001878b0.c |
 | 794 | 0x18d960 | actor_getAnimScript | 240 | leaf | - |  | matched | src/fun_0018d960.c |
@@ -1052,7 +1052,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1040 | 0x1662c0 | actor_takeCmdSlot1Move | 16 | rest | calls1 | 001681a0 | matched | src/fun_001662c0.c |
 | 1041 | 0x16abe0 | actor_postUpdateTask | 16 | rest | calls1 | 00186e10 | matched | src/fun_0016abe0.c |
 | 1042 | 0x173890 | FUN_00173890 | 16 | rest | calls1 | 0019f300 | matched | src/fun_00173890.c |
-| 1043 | 0x176da0 | FUN_00176da0 | 16 | rest | calls1 | 00176a80 | matched | src/fun_00176da0.c |
+| 1043 | 0x176da0 | result_checkUsesClearMesData | 16 | rest | calls1 | 00176a80 | matched | src/fun_00176da0.c |
 | 1044 | 0x17e800 | actor_queueDraw | 16 | rest | calls1 | 00173920 | matched | src/fun_0017e800.c |
 | 1045 | 0x1859e0 | side_startShiftShortHanded | 16 | rest | calls1 | 001859f0 | matched | src/fun_001859e0.c |
 | 1046 | 0x185fb0 | actor_updateFlagHandlers | 16 | rest | calls1 | 00184840 | matched | src/fun_00185fb0.c |
@@ -1074,8 +1074,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1062 | 0x197bd0 | actor_runLinkSwaps | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
 | 1063 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
 | 1064 | 0x19f580 | mem_copy | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
-| 1065 | 0x19f5a0 | FUN_0019f5a0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
-| 1066 | 0x19f5c0 | FUN_0019f5c0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |
+| 1065 | 0x19f5a0 | mem_setHalves | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
+| 1066 | 0x19f5c0 | mem_setBlocks32 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |
 | 1067 | 0x19f680 | gfx_copyPaletteColors | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f680.c |
 | 1068 | 0x1a4da0 | heap_allocArray | 16 | rest | calls1 | heap_allocFirstFit64 | matched | src/fun_001a4da0.c |
 | 1069 | 0x204480 | FUN_00204480 | 16 | rest | calls1 | 0020b8e0 | matched | src/fun_00204480.c |

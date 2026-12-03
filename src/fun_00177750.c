@@ -36,7 +36,7 @@ int result_loadPackDirectory(void)
   if (p != 0)
   {
     cnt = 0;
-    FUN_0019f5c0(p, cnt, sz1 >> 5);
+    mem_setBlocks32(p, cnt, sz1 >> 5);
     FUN_0019f570(h, n, p);
     cnt = *p;
     heap_arenaFree(g_9bad78, p);
@@ -45,7 +45,7 @@ int result_loadPackDirectory(void)
     q = (int *) heap_arenaAlloc(g_9bad78, sz2);
     if (q != 0)
     {
-      FUN_0019f5c0(q, 0, sz2 >> 5);
+      mem_setBlocks32(q, 0, sz2 >> 5);
       FUN_0019f280(h, 0, 1);
       FUN_0019f570(h, n2, q);
       a = q + 2;

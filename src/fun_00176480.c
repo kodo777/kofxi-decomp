@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00176da0(int);
+extern int result_checkUsesClearMesData(int);
 extern void result_loadCheckData(int);
 
 /* result_loadCheckLoad 0x176480, 112 bytes */
@@ -8,7 +8,7 @@ extern void result_loadCheckData(int);
 void result_loadCheckLoad(int a)
 {
     int id = *(volatile unsigned char *)(*(int *)(a + 16) + 188);
-    if (FUN_00176da0((short)id) != 0) {
+    if (result_checkUsesClearMesData((short)id) != 0) {
         file_createMesFontLoadTask();
         scene_change(result_loadWaitLoad, a);
         return;

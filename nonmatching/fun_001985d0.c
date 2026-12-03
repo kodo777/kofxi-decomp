@@ -8,7 +8,7 @@
 extern char s_3de988[];
 extern void *heap_arenaAlloc(void *, unsigned);
 extern void file_unpackLzTask(void);
-extern void *FUN_0019f5c0(void *p, int v, int n);
+extern void *mem_setBlocks32(void *p, int v, int n);
 
 /* FUN_001985d0 0x1985D0, 224 bytes */
 typedef struct H1985d0 { int sz; char data[1]; } H1985d0;
@@ -20,7 +20,7 @@ void *FUN_001985d0(H1985d0 *a0, int a1, void *a2, int a3)
     if (v) {
         char *p;
         g_9bd4b0 = 0;
-        FUN_0019f5c0(v, 0, n >> 5);
+        mem_setBlocks32(v, 0, n >> 5);
         p = task_create(file_unpackLzTask, s_3de988, 255, 28, 0)->work;
         p[0] = 0;
         *(int *)(p + 4) = s0;

@@ -41,7 +41,7 @@ void result_clearTask(int *arg)
     case 2:
         result_freeHeapPtr(&g_9ba7a8);
         if (P68) {
-            int r = FUN_00163df0();
+            int r = file_getLoadTarget();
             if (r == (int) P68 && FUN_00163de0() != 1) {
                 FUN_00163e00();
                 result_freeHeapPtr(&g_9baf68);

@@ -4,7 +4,7 @@ extern char g_9bad78[];
 extern short g_9ba7d0;
 extern char *g_9ba7a0p;
 extern void *heap_arenaAlloc(void *, int);
-extern void FUN_0019f5a0(void *, int, int);
+extern void mem_setHalves(void *, int, int);
 
 /* result_allocResIndexTable 0x176AE0, 272 bytes */
 /* desc: Counts the read and vtrans commands in a script, allocates the index table and returns the script offset. */
@@ -34,7 +34,7 @@ int result_allocResIndexTable(char *p)
     a = (a < b) ? b : a;
     sz = (a + 1) * 4;
     g_9ba7b0 = heap_arenaAlloc(g_9bad78, sz);
-    FUN_0019f5a0(g_9ba7b0, -1, sz >> 1);
+    mem_setHalves(g_9ba7b0, -1, sz >> 1);
     g_9ba7d0 = a;
     return off;
 }

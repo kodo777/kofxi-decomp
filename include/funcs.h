@@ -401,7 +401,7 @@ void FUN_00163c80(void);                                                        
 void FUN_00163ce0(void);                                                                   /* 0x163CE0 */
 void file_clearLoadHeap(void);                                                                   /* 0x163D70 */
 signed char FUN_00163de0(void);                                                            /* 0x163DE0 */
-int FUN_00163df0(void);                                                                    /* 0x163DF0 */
+int file_getLoadTarget(void);                                                                    /* 0x163DF0 */
 void FUN_00163e00(void);                                                                   /* 0x163E00 */
 void bullet_handleContact(char *);                                                                 /* 0x163E80 */
 short bullet_countFreeSlots(unsigned int);                                                          /* 0x1644C0 */
@@ -623,8 +623,8 @@ void gfx_setQuadScale(float *, float, float);                                   
 int gfx_stepFixedToward(int, int *, int);                                                         /* 0x178990 */
 void gfx_drawWhiteFade(int);                                                                    /* 0x17A3D0 */
 char *result_cmdReleaseSlot(short *);                                                               /* 0x17A430 */
-void *FUN_0017a4a0(short *);                                                               /* 0x17A4A0 */
-int FUN_0017a500(int, int *);                                                              /* 0x17A500 */
+void *result_cmdSetResFlag4(short *);                                                               /* 0x17A4A0 */
+int result_cmdClearOwnResFlag4(int, int *);                                                              /* 0x17A500 */
 void result_selectClearVariant(unsigned char *);                                                        /* 0x17A530 */
 void result_startClear(void);                                                                   /* 0x17A5D0 */
 char *result_cmdCreateMessTask(char *);                                                                /* 0x17A9C0 */
@@ -632,11 +632,11 @@ void *result_cmdPlaySoundBank4(unsigned char *, unsigned char *);               
 void *result_cmdPlaySoundBank7(short *);                                                               /* 0x17AA50 */
 unsigned char *result_cmdPlaySoundBank1(unsigned char *);                                              /* 0x17AAB0 */
 int result_cmdHalt(int, int *);                                                              /* 0x17AAF0 */
-int FUN_0017ab10(int);                                                                     /* 0x17AB10 */
+int result_cmdNop(int);                                                                     /* 0x17AB10 */
 int result_cmdKillObj(int, char *);                                                             /* 0x17AB20 */
-short *FUN_0017ae50(short *, char *);                                                      /* 0x17AE50 */
-short *FUN_0017ae60(short *, char *);                                                      /* 0x17AE60 */
-short *FUN_0017ae70(short *, char *);                                                      /* 0x17AE70 */
+short *result_cmdSetByte44(short *, char *);                                                      /* 0x17AE50 */
+short *result_cmdSetByte45(short *, char *);                                                      /* 0x17AE60 */
+short *result_cmdSetByteC0(short *, char *);                                                      /* 0x17AE70 */
 char *result_cmdSkip(char *);                                                                /* 0x17AE80 */
 void result_resetObjTables(void);                                                                   /* 0x17AF80 */
 char *result_cmdFadeSound(char *, unsigned char *);                                               /* 0x17B010 */
@@ -1035,7 +1035,7 @@ void FUN_0019f4f0(void);                                                        
 void FUN_0019f500(void);                                                                   /* 0x19F500 */
 void gfx_pollTextureLoadStub(void);                                                                   /* 0x19F550 */
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
-void *FUN_0019f5c0(void *, int, int);                                                      /* 0x19F5C0 */
+void *mem_setBlocks32(void *, int, int);                                                      /* 0x19F5C0 */
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
 int FUN_0019f6c0(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
