@@ -1395,7 +1395,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1383 | 0x191bb0 | hud_showSideMsgFlag100 | 80 | rest | calls1 | 00323890 | matched | src/fun_00191bb0.c |
 | 1384 | 0x193a30 | scene_Id30ALoop | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_00193a30.c |
 | 1385 | 0x193d10 | scene_Id30ARelease | 80 | rest | calls5 | task_initPool 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00193d10.c |
-| 1386 | 0x19c720 | FUN_0019c720 | 80 | rest | calls1 | 00162030 | matched | src/fun_0019c720.c |
+| 1386 | 0x19c720 | actor_clearSelStopAfterimage | 80 | rest | calls1 | 00162030 | matched | src/fun_0019c720.c |
 | 1387 | 0x19cb20 | actor_setPadSlotFlag4Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cb20.c |
 | 1388 | 0x19cbb0 | actor_setPadSlotFlag2Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cbb0.c |
 | 1389 | 0x19cc40 | actor_setPadSlotFlag8Entry | 80 | rest | calls2 | array_setS16 00173260 | matched | src/fun_0019cc40.c |

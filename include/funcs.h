@@ -942,7 +942,7 @@ void actor_clearVisibleFlag(char *);                                            
 void actor_setVisibleFlag(char *);                                                                 /* 0x19C630 */
 void FUN_0019c650(char *);                                                                 /* 0x19C650 */
 void FUN_0019c6c0(char *);                                                                 /* 0x19C6C0 */
-void FUN_0019c720(char *);                                                                 /* 0x19C720 */
+void actor_clearSelStopAfterimage(char *);                                                                 /* 0x19C720 */
 void FUN_0019c770(char *, unsigned short);                                                 /* 0x19C770 */
 void FUN_0019c790(char *);                                                                 /* 0x19C790 */
 void FUN_0019c7d0(char *, unsigned short);                                                 /* 0x19C7D0 */

@@ -5070,3 +5070,4 @@
 0x19c4f0	actor_setEntry100Type643	likely
 0x19c510	actor_setArray28CEntry0To17	likely
 0x19c530	actor_setEntry100Type243Visible	likely
+0x19c720	actor_clearSelStopAfterimage	likely
