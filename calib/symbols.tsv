@@ -5092,3 +5092,5 @@
 0x30b980	stage_applyColorAnim	guess
 0x30ba60	stage_updateColorAnims	guess
 0x300e50	net_showBootMenuPrompt	guess
+0x3037c0	gfx_queuePrim	likely
+0x342e90	net_isLobbyTypeZero	likely

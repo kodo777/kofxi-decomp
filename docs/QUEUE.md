@@ -341,7 +341,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 329 | 0x32c890 | file_setPackSlot | 32 | leaf | - |  | matched | src/fun_0032c890.c |
 | 330 | 0x341170 | scene_GalleryViewerResetPacket | 32 | leaf | - |  | matched | src/fun_00341170.c |
 | 331 | 0x341190 | scene_GalleryViewerResetPacket_2 | 32 | leaf | - |  | matched | src/fun_00341190.c |
-| 332 | 0x342e90 | FUN_00342e90 | 32 | leaf | - |  | matched | src/fun_00342e90.c |
+| 332 | 0x342e90 | net_isLobbyTypeZero | 32 | leaf | - |  | matched | src/fun_00342e90.c |
 | 333 | 0x343000 | menu_setConfirmPadPort | 32 | leaf | - |  | matched | src/fun_00343000.c |
 | 334 | 0x3431d0 | net_resetLinkCheck | 32 | leaf | - |  | matched | src/fun_003431d0.c |
 | 335 | 0x343700 | net_setPendingScene | 32 | leaf | - |  | matched | src/fun_00343700.c |
@@ -623,7 +623,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 611 | 0x20a680 | FUN_0020a680 | 112 | leaf | - |  | matched | src/fun_0020a680.c |
 | 612 | 0x20d650 | FUN_0020d650 | 112 | leaf | - |  | matched | src/fun_0020d650.c |
 | 613 | 0x303750 | gfx_clearPrimQueue | 112 | leaf | - |  | matched | src/fun_00303750.c |
-| 614 | 0x3037c0 | FUN_003037c0 | 112 | leaf | - |  | matched | src/fun_003037c0.c |
+| 614 | 0x3037c0 | gfx_queuePrim | 112 | leaf | - |  | matched | src/fun_003037c0.c |
 | 615 | 0x307800 | gfx_setStillFadeByFrame | 112 | leaf | - |  | matched | src/fun_00307800.c |
 | 616 | 0x31e4e0 | gfx_queueStillDraw | 112 | leaf | - |  | matched | src/fun_0031e4e0.c |
 | 617 | 0x31fea0 | cam_getScrollXModePriority | 112 | leaf | - |  | matched | src/fun_0031fea0.c |

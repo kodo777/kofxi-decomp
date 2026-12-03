@@ -1281,7 +1281,7 @@ void cam_setViewAngle(void);                                                    
 int FUN_00303610(char *);                                                                  /* 0x303610 */
 int gfx_loadResidentImages(void);                                                                    /* 0x303670 */
 int gfx_requestTexUploadStub(char *);                                                                  /* 0x3036D0 */
-int FUN_003037c0(char *, short);                                                           /* 0x3037C0 */
+int gfx_queuePrim(char *, short);                                                           /* 0x3037C0 */
 void gfx_drawPrimQueue(void);                                                                   /* 0x303830 */
 void gfx_drawPrimCircle(float *);                                                                /* 0x303A30 */
 void gfx_setSpriteCornerColors(int *, int, int);                                                        /* 0x305060 */
@@ -1627,7 +1627,7 @@ void scene_GalleryUnlockAll(void);                                              
 int scene_GalleryIsAllUnlocked(void);                                                                    /* 0x342940 */
 unsigned char menu_stepValueLeftRight(unsigned char, unsigned char, unsigned short);                  /* 0x342CA0 */
 int net_getLobbyType(void);                                                                    /* 0x342E50 */
-int FUN_00342e90(void);                                                                    /* 0x342E90 */
+int net_isLobbyTypeZero(void);                                                                    /* 0x342E90 */
 int net_isCountedLobbyType(void);                                                                    /* 0x342EB0 */
 void menu_setConfirmPadPort(void);                                                                   /* 0x343000 */
 int net_compareName32(unsigned char *, unsigned char *);                                        /* 0x343020 */

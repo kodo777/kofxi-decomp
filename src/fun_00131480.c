@@ -99,7 +99,7 @@ void scene_CharaSelectDirectorLoop(void)
         a->bd = a->h4;
         if (g_gameMode == 7)
             scene_CharaSelectSetChallengeChara(0, a);
-        if (g_gameMode == 0xD && FUN_00342e90() && g_sides[0].b0a == 1)
+        if (g_gameMode == 0xD && net_isLobbyTypeZero() && g_sides[0].b0a == 1)
             a->bc = 1;
         a = task_create(FUN_001325d0, s_3dc508, 12, 28, 0)->work;
         a->i0 = 1;
@@ -113,7 +113,7 @@ void scene_CharaSelectDirectorLoop(void)
         a->bd = a->h4;
         if (g_gameMode == 7)
             scene_CharaSelectSetChallengeChara(1, a);
-        if (g_gameMode == 0xD && FUN_00342e90() && g_sides[1].b0a == 1)
+        if (g_gameMode == 0xD && net_isLobbyTypeZero() && g_sides[1].b0a == 1)
             a->bc = 1;
         b = task_create(scene_CharaSelectPickedTeamTask, s_3dc510, 12, 12, 0)->work;
         b->i0 = 0;

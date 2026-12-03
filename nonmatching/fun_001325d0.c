@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
-#define FUN_00342e90 FUN_00342e90_shared_h
+#define net_isLobbyTypeZero FUN_00342e90_shared_h
 #define net_sendCharaSelect FUN_00350e10_shared_h
 #define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
@@ -10,7 +10,7 @@
 #define scene_CharaSelectMoveCursor FUN_00132290_shared_h
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
-#define FUN_00342e90 FUN_00342e90_shared_h
+#define net_isLobbyTypeZero FUN_00342e90_shared_h
 #define net_sendCharaSelect FUN_00350e10_shared_h
 #define net_recvCharaSelect FUN_00350ff0_shared_h
 #define Task Task_shared_h
@@ -18,13 +18,13 @@
 #undef scene_CharaSelectMoveCursor
 #undef menu_colorFromButtons
 #undef pad_getSlotInputPracticeSwap
-#undef FUN_00342e90
+#undef net_isLobbyTypeZero
 #undef net_sendCharaSelect
 #undef net_recvCharaSelect
 #undef Task
 #undef menu_colorFromButtons
 #undef pad_getSlotInputPracticeSwap
-#undef FUN_00342e90
+#undef net_isLobbyTypeZero
 #undef net_sendCharaSelect
 #undef net_recvCharaSelect
 #undef Task
@@ -52,7 +52,7 @@ extern int scene_CharaSelectMoveCursor(int, int, int);
 extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
 extern int FUN_001a3420(int, int, int);
-extern int FUN_00342e90(void);
+extern int net_isLobbyTypeZero(void);
 extern int net_recvCharaSelect(void);
 extern int net_sendCharaSelect(void);
 extern unsigned char menu_colorFromButtons(unsigned short);
@@ -160,7 +160,7 @@ void FUN_001325d0(Task *task)
             }
         } else {
             s1 = pad_getSlotInputPracticeSwap(side, 1);
-            if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && FUN_00342e90()) && (s1 & 0x2000)) {
+            if (!(g_gameMode == 7 && (g_padBits & 0xB01E00)) && !(g_gameMode == 13 && net_isLobbyTypeZero()) && (s1 & 0x2000)) {
                 v = pad_getSlotInputPracticeSwap(side, 2);
                 if (v & 1) {
                     if (a->bc != 0) a->bc = 0; else a->bc = 1;
@@ -212,7 +212,7 @@ void FUN_001325d0(Task *task)
                     if (!(a2 & 0x2000)) {
                         if (a2 & 0xFF) {
                             a->bc = 0;
-                            if (g_gameMode == 13 && FUN_00342e90())
+                            if (g_gameMode == 13 && net_isLobbyTypeZero())
                                 a->bc = 1;
                         }
                     }
@@ -225,7 +225,7 @@ void FUN_001325d0(Task *task)
                     if (!(a2 & 0x2000)) {
                         if (a2 & 0xFF) {
                             a->bc = 0;
-                            if (g_gameMode == 13 && FUN_00342e90())
+                            if (g_gameMode == 13 && net_isLobbyTypeZero())
                                 a->bc = 1;
                         }
                     }
