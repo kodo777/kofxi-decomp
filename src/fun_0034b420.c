@@ -4,7 +4,7 @@
 extern int FUN_001a3420(int, int, int);
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern char FUN_0034c240[];
 extern char FUN_0034c870[];
 extern char FUN_0034cb30[];
@@ -24,18 +24,18 @@ void net_lobbyMenuLoop(void)
         switch (g_1de4378) {
         case 0:
         case 1:
-            FUN_00343580(FUN_0034c240);
+            net_startScreenExit(FUN_0034c240);
             break;
         case 2:
-            FUN_00343580(FUN_0034c870);
+            net_startScreenExit(FUN_0034c870);
             break;
         case 3:
-            FUN_00343580(FUN_0034cb30);
+            net_startScreenExit(FUN_0034cb30);
             break;
         }
     }
     if (b & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        FUN_00343580(FUN_003487c0);
+        net_startScreenExit(FUN_003487c0);
     }
 }

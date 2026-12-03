@@ -8,8 +8,9 @@ extern char s_4050c0[];
 extern char s_4050d0[];
 extern void FUN_0010f948(char *s);
 
-/* FUN_00343880 0x343880, 256 bytes */
-void FUN_00343880(void)
+/* net_sendRequest1120 0x343880, 256 bytes */
+/* desc: Builds a 0x54 byte message with the player id and version word and sends it with command 0x1120. */
+void net_sendRequest1120(void)
 {
     int buf[21];
     int v;

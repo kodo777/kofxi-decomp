@@ -3,7 +3,7 @@
 extern unsigned short FUN_001a3420(int, int, int);
 extern unsigned char menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern void net_setPendingScene(void *, void *);
 extern void FUN_002099d0(void *);
 extern char D_3d6f10[];
@@ -42,7 +42,7 @@ void net_listSelectLoop(void)
       FUN_0014e3f0(0x126, 0);
       net_setPendingScene(net_listNameConfirmInit, FUN_0034a090);
       g_1dfbe80 = g_1de4378;
-      FUN_00343580(FUN_00347a30);
+      net_startScreenExit(FUN_00347a30);
       return;
     }
     new_var2 = (unsigned char *) e;
@@ -62,6 +62,6 @@ void net_listSelectLoop(void)
     if (a1 & 0x4000)
   {
     FUN_0014e3f0(0x13E, 0);
-    FUN_00343580(FUN_00349240);
+    net_startScreenExit(FUN_00349240);
   }
 }

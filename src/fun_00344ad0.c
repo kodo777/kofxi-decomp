@@ -13,7 +13,7 @@ void net_netcnfRequestNetList(void)
     g_1de42f8[2] = g_1dfbe80;
     if (g_1dfbe80 + (g_1de42f8[0] + g_1de42f8[1]) == 0) {
         g_1dfbe90 = 0x24;
-        scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)FUN_00344380);
+        scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)net_bootMenuReturnInit);
         return;
     }
     if (g_1de42f8[0] > 6) {

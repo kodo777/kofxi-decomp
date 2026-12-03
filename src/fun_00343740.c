@@ -7,8 +7,9 @@ typedef struct {
     int pad[18];
 } Msg343740;
 
-/* FUN_00343740 0x343740, 96 bytes */
-void FUN_00343740(int arg)
+/* net_sendRequest1140 0x343740, 96 bytes */
+/* desc: Builds a small message with the current id and the argument and sends it with command 0x1140. */
+void net_sendRequest1140(int arg)
 {
     Msg343740 m;
 

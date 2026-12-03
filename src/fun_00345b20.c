@@ -15,16 +15,16 @@ void net_netcnfSyncWaitLoop(void)
             switch (s.v) {
             case -15:
                 g_1dfbe90 = 46;
-                scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfDeleteConfirmInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             case -1:
             case -14:
                 g_1dfbe90 = 48;
-                scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfDeleteConfirmInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             case -100:
                 g_1dfbe90 = 36;
-                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             case -21:
                 g_1dfbe80 = 0;
@@ -34,15 +34,15 @@ void net_netcnfSyncWaitLoop(void)
             case -10:
             case -11:
                 g_1dfbe90 = 55;
-                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             case -8:
                 g_1dfbe90 = 55;
-                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             default:
                 g_1dfbe90 = 53;
-                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)FUN_00344380);
+                scene_setCurrentAndNext((int)net_netcnfCardErrorInit, (SceneFn)net_bootMenuReturnInit);
                 return;
             }
         } else {

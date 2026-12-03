@@ -92,7 +92,7 @@ void scene_MainMenuStartMode(signed char p)
         g_9bdae0 |= 2;
         stage_releaseResources();
         FUN_002fd260();
-        scene_setCurrent((int)FUN_003441d0);
+        scene_setCurrent((int)net_bootMenuEnter);
         break;
     }
 }

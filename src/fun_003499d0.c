@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int g_1dfbe88;
-extern void FUN_00343460(void (*fn)(void));
+extern void net_startScreenEnter(void (*fn)(void));
 extern void net_listEditLoop(void);
 
 /* net_listEditInit 0x3499D0, 96 bytes */
@@ -13,5 +13,5 @@ void net_listEditInit(void)
     } else {
         task_setOrCreate(FUN_00349680, 1);
     }
-    FUN_00343460(net_listEditLoop);
+    net_startScreenEnter(net_listEditLoop);
 }

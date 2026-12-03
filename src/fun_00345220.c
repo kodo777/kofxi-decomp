@@ -8,8 +8,9 @@ void FUN_0020d730(unsigned short *dst, char *src);
 void FUN_0020d950(unsigned short *dst, char *src);
 void FUN_002099d0(void *);
 
-/* FUN_00345220 0x345220, 512 bytes */
-void FUN_00345220(void)
+/* net_netcnfSelectRefresh 0x345220, 512 bytes */
+/* desc: Rebuilds the names for the current netcnf entry and goes straight back to net_netcnfSelectLoop. */
+void net_netcnfSelectRefresh(void)
 {
     int i;
     int j;

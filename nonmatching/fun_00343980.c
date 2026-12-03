@@ -1,11 +1,11 @@
 /* NON-MATCHING best attempt: best 99.9%: only clamp 'li a0,99; sb a0' (ours v1). Parked retry tried (all still v1): reuse function-level r for lvl, g_9e9500 = r = 99, inline setLv(99), whole clamp in inline setLv(int v) (kept); setLv(unsigned char v) worse (size change). Earlier: g_9e9500=99 direct, uchar lvl. Permuter base score 10 found nothing twice */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00193980 FUN_00193980_shared_h
-#define FUN_00343020 FUN_00343020_shared_h
+#define net_compareName32 FUN_00343020_shared_h
 #define net_checkLinkTimeout FUN_00343100_shared_h
 #define sys_releaseSceneSystems FUN_00343330_shared_h
-#define FUN_00343740 FUN_00343740_shared_h
-#define FUN_00343880 FUN_00343880_shared_h
+#define net_sendRequest1140 FUN_00343740_shared_h
+#define net_sendRequest1120 FUN_00343880_shared_h
 #define net_abortSession FUN_00346c60_shared_h
 #define net_getNameListFlagsFiltered FUN_0034a590_shared_h
 #define FUN_0034dfa0 FUN_0034dfa0_shared_h
@@ -15,11 +15,11 @@
 #define FUN_00350950 FUN_00350950_shared_h
 #include "symbols.h"
 #undef FUN_00193980
-#undef FUN_00343020
+#undef net_compareName32
 #undef net_checkLinkTimeout
 #undef sys_releaseSceneSystems
-#undef FUN_00343740
-#undef FUN_00343880
+#undef net_sendRequest1140
+#undef net_sendRequest1120
 #undef net_abortSession
 #undef net_getNameListFlagsFiltered
 #undef FUN_0034dfa0
@@ -38,12 +38,12 @@ extern void FUN_001010b8(int a);
 extern void FUN_0010f948(char *s, int n);
 extern void FUN_002099d0(void (*fn)(void));
 extern void net_abortSession(int a);
-extern int  FUN_00343020(void *a, void *b);
+extern int  net_compareName32(void *a, void *b);
 extern int  net_checkLinkTimeout(void);
 extern void sys_releaseSceneSystems(void);
-extern void FUN_00343740(int a);
+extern void net_sendRequest1140(int a);
 extern void FUN_003437a0(void);
-extern void FUN_00343880(void);
+extern void net_sendRequest1120(void);
 extern unsigned char net_getNameListFlagsFiltered(void *p);
 extern int  FUN_002ece10(int *a, int *b);
 extern void FUN_0020d6c0(void *a, void *b);
@@ -110,7 +110,7 @@ void FUN_00343980(void)
                 if ((g_9e9478 & 0x7F0000) && g_1dfbdc8) {
                     switch (g_1ddfe72) {
                     case 0x1111:
-                        FUN_00343880();
+                        net_sendRequest1120();
                         g_1dfbdc8 = 0;
                         break;
                     case 0x1141:
@@ -135,7 +135,7 @@ void FUN_00343980(void)
                     case 0x1142: {
                         struct SV *s = &g_1dedddc0;
                         if (g_9e9490 == 0) {
-                            if (FUN_00343020(g_1dedda0, s) && s->unk40 == 0) {
+                            if (net_compareName32(g_1dedda0, s) && s->unk40 == 0) {
                                 int a2;
                                 unsigned char v;
                                 FUN_00129f70(D_9e9570, s->name);
@@ -146,11 +146,11 @@ void FUN_00343980(void)
                                 if (a2 && g_1dfbea9) {
                                     if (v & 1) {
                                         g_1dfbdc8 = 1;
-                                        FUN_00343740(1);
+                                        net_sendRequest1140(1);
                                         break;
                                     } else if (g_1dfbeab == 3 && !(v & 2)) {
                                         g_1dfbdc8 = 1;
-                                        FUN_00343740(1);
+                                        net_sendRequest1140(1);
                                         break;
                                     }
                                 }

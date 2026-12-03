@@ -3,8 +3,9 @@
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 extern void FUN_002099d0(SceneFn fn);
 
-/* FUN_00343580 0x343580 */
-void FUN_00343580(int a)
+/* net_startScreenExit 0x343580 */
+/* desc: Starts the 40 frame negative-count exit transition before the given state. */
+void net_startScreenExit(int a)
 {
     g_frameA = 0;
     scene_setCurrentAndNext((int)func_00343540, (SceneFn)a);

@@ -13,8 +13,9 @@ extern char *g_3d40a0;
 extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void *);
 
-/* FUN_00346100 0x346100 */
-void FUN_00346100(void)
+/* net_loadConfigChainInit 0x346100 */
+/* desc: First of a chain of states that feed four buffers in turn to func_00346050 before net_authStart. */
+void net_loadConfigChainInit(void)
 {
     g_3d40a0 = g_1de00e0;
     scene_setCurrentAndNext((int)func_00346050, (SceneFn)FUN_00346130);

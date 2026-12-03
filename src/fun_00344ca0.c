@@ -10,5 +10,5 @@ extern char *g_3d4040;
 void net_netcnfRequestEntry(void)
 {
     FUN_001a82e0(s_4050a0, 0, g_3d3f80 + g_1dfbe90 * 0x240 + 0x108, g_3d4040 + g_1dfbe90 * 0x1340);
-    scene_setCurrentAndNext((int)net_netcnfSyncWaitLoop, (SceneFn)FUN_00344d10);
+    scene_setCurrentAndNext((int)net_netcnfSyncWaitLoop, (SceneFn)net_netcnfNextEntry);
 }

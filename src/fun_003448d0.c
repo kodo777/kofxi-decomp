@@ -20,7 +20,7 @@ void net_netcnfPromptLoop(void)
             scene_setCurrentAndNext((int)net_checkMemoryCard, net_netcnfLoadInit);
         } else {
             FUN_0014e3f0(0x13E, 0);
-            FUN_002099d0(FUN_00344380);
+            FUN_002099d0(net_bootMenuReturnInit);
         }
     }
 }

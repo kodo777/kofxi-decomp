@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_00346390 0x346390, 64 bytes */
-void FUN_00346390(void)
+/* net_disconnectWaitUpLoop 0x346390, 64 bytes */
+/* desc: Waits for interface state 6 and then brings the interface down. */
+void net_disconnectWaitUpLoop(void)
 {
     if (FUN_00221a58(g_3d40a8) == 6) {
-        FUN_003463d0();
+        net_disconnectStop();
     }
 }

@@ -4,8 +4,9 @@ extern int FUN_0010cb50(void);
 extern void FUN_002099d0(void (*fn)(void));
 extern void D_3441F0(int);
 
-/* FUN_003441d0 0x3441D0 */
-void FUN_003441d0(void)
+/* net_bootMenuEnter 0x3441D0 */
+/* desc: Entry state of the network menu that goes through FUN_00300e50 to the setup which loads the BBM menu data. */
+void net_bootMenuEnter(void)
 {
     scene_setCurrentAndNext((int)FUN_00300e50, (SceneFn)D_3441F0);
 }
@@ -25,5 +26,5 @@ void D_3441F0(int a)
     sys_setMemoryLayout(0);
     net_loadBbmMenuData();
     g_9bd9c0 = 0;
-    FUN_002099d0(FUN_00344310);
+    FUN_002099d0(net_bootMenuInit);
 }

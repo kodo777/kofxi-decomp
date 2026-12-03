@@ -3,8 +3,9 @@
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 extern void FUN_002099d0(SceneFn fn);
 
-/* FUN_00343630 0x343630 */
-void FUN_00343630(int a)
+/* net_startScreenExitFade 0x343630 */
+/* desc: Starts the exit transition while fading the g_9bd9c0 level from 0 up to 1. */
+void net_startScreenExitFade(int a)
 {
     g_frameA = 0;
     g_9bd9c0 = 0;

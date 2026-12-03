@@ -5,7 +5,7 @@ extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern int FUN_001a3420(int, int, int);
 extern int menu_stepIndexUpDown(int, int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern void net_searchFoundInit(void);
 extern void FUN_0034f5a0(void);
 extern void FUN_0034f670(void);
@@ -116,6 +116,6 @@ void FUN_0034ef00(void)
         return;
     } else if (s1 & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        FUN_00343580(FUN_003507f0);
+        net_startScreenExit(FUN_003507f0);
     }
 }

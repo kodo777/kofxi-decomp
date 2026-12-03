@@ -6,8 +6,9 @@ extern int g_1dfbe88;
 extern short g_1dfbe92;
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00345db0 0x345DB0, 64 bytes */
-void FUN_00345db0(int a, int b, short c, short d, long e)
+/* net_awaitStatusChangeFrom 0x345DB0, 64 bytes */
+/* desc: Like net_awaitStatusChange but takes the reference status as an argument. */
+void net_awaitStatusChangeFrom(int a, int b, short c, short d, long e)
 {
     g_1dfbe84 = b;
     g_1dfbe80 = a;

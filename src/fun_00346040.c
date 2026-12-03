@@ -4,7 +4,7 @@ extern void FUN_00224c60(int a, int b, int c);
 
 extern int g_3d40a0;
 extern int g_3d41e0;
-extern void FUN_00345d70(void (*fn)(void), int a, int b, int c);
+extern void net_awaitStatusChange(void (*fn)(void), int a, int b, int c);
 extern void FUN_002099d0(SceneFn fn);
 
 /* net_getConnState 0x346040, 16 bytes */
@@ -23,7 +23,7 @@ void func_00346050(void)
     case 0:
     case 5:
         FUN_00224c60(g_3d40a0, g_3d40a8, g_3d41e0);
-        FUN_00345d70((void (*)(void))net_getConnState, r, 3600, 1);
+        net_awaitStatusChange((void (*)(void))net_getConnState, r, 3600, 1);
         break;
     case 1:
         FUN_002099d0(g_92f78c);

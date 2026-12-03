@@ -7,7 +7,8 @@ extern void *g_1dfbe80;
 extern void *g_1dfbe84;
 
 /* fun_003457e0 0x3457E0, 112 bytes */
-void FUN_003457e0(void)
+/* desc: Shows a confirmation message with yes and no callbacks, the no path being net_netcnfDeleteCancelInit. */
+void net_netcnfDeleteConfirmInit(void)
 {
     net_loadMessageFile(g_1dfbe90);
     task_setOrCreate(D_344000, 1);

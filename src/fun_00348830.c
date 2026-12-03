@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void FUN_00348960(void);
-extern void FUN_00343460(void *);
+extern void net_startScreenEnter(void *);
 extern char g_1dedddc0[];
 extern char *g_3d4068;
 extern int g_1de42c4, g_1de42c8, g_1de42cc, g_1de42d0, g_1de42d4;
@@ -34,5 +34,5 @@ void FUN_00348830(void)
         FUN_00129f70(g_3d4068 + idx * 0x28 + 8, p + 3);
         p += 0x61;
     }
-    FUN_00343460(FUN_00348960);
+    net_startScreenEnter(FUN_00348960);
 }

@@ -4,7 +4,7 @@ extern int g_3d64a0[];
 extern int FUN_001a3420();
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern void net_setPendingScene(int, SceneFn);
 extern void FUN_003487c0(void);
 extern void net_listMenuInit(void);
@@ -61,24 +61,24 @@ void net_optionMenuLoop(void)
     }
     if (s0 & 0x4000) {
         FUN_0014e3f0(0x13e, 0);
-        FUN_00343580((void *)FUN_003487c0);
+        net_startScreenExit((void *)FUN_003487c0);
     } else if (s0 & 0x2000) {
         switch (g_1de4378) {
         case 4:
             FUN_0014e3f0(0x126, 0);
-            FUN_00343580((void *)net_listMenuInit);
+            net_startScreenExit((void *)net_listMenuInit);
             break;
         case 5:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
             net_setPendingScene((int)save_startWriteFlow, (SceneFn)FUN_00348d80);
-            FUN_00343580((void *)net_runStoredScene);
+            net_startScreenExit((void *)net_runStoredScene);
             break;
         case 6:
             FUN_0014e3f0(0x126, 0);
             g_gameMode = 15;
             net_setPendingScene((int)save_startReadFlow, (SceneFn)FUN_00348d80);
-            FUN_00343580((void *)net_runStoredScene);
+            net_startScreenExit((void *)net_runStoredScene);
             break;
         }
     }

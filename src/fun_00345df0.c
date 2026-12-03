@@ -5,8 +5,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_003433f0(void);
 extern char D_343FF0[];
 
-/* FUN_00345df0 0x345DF0 */
-void FUN_00345df0(void)
+/* net_getIfState 0x345DF0 */
+/* desc: Queries the state of the current interface id. */
+void net_getIfState(void)
 {
     FUN_00221a58(g_3d40a8);
 }

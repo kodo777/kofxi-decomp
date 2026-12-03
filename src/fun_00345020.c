@@ -6,10 +6,11 @@ extern int g_1de42fc, g_1de4300;
 int FUN_00129e28(char *a, char *b);
 void FUN_0020d730(unsigned short *dst, char *src);
 void FUN_0020d950(unsigned short *dst, char *src);
-void FUN_00343460(void *);
+void net_startScreenEnter(void *);
 
-/* FUN_00345020 0x345020, 512 bytes */
-void FUN_00345020(void)
+/* net_netcnfSelectSetup 0x345020, 512 bytes */
+/* desc: Builds the displayed names for the current netcnf entry and enters net_netcnfSelectLoop with a transition. */
+void net_netcnfSelectSetup(void)
 {
     int i;
     int j;
@@ -34,5 +35,5 @@ void FUN_00345020(void)
     } else {
         *(unsigned short *)g_3d4058 = 0xffff;
     }
-    FUN_00343460(net_netcnfSelectLoop);
+    net_startScreenEnter(net_netcnfSelectLoop);
 }

@@ -31,8 +31,9 @@ extern void fx_addFollowObject(O1594c0 *, int, int);
 extern void FUN_0014e3f0(int, S1594c0 *);
 extern void fx_deleteTask(O1594c0 *);
 
-/* FUN_001594c0 0x1594C0, 720 bytes */
-O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
+/* fx_createFollowAnimEffect 0x1594C0, 720 bytes */
+/* desc: Spawns one or two follow effect objects with sprite anims 22 to 24 at a facing-adjusted offset from the owner. */
+O1594c0 *fx_createFollowAnimEffect(int k, O1594c0 *o, A1594c0 *a)
 {
     O1594c0 *r;
     O1594c0 *r2 = 0;

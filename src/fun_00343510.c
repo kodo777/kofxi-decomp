@@ -2,7 +2,8 @@
 extern void FUN_002099d0(SceneFn fn);
 
 /* fun_00343510 0x343510, 112 bytes */
-void FUN_00343510(int a)
+/* desc: Starts a 40 frame enter transition that also fades the g_9bd9c0 level from 1 to 0 before the given state. */
+void net_startScreenEnterFade(int a)
 {
     g_frameA = 40;
     g_9bd9c0 = 0x3f800000;

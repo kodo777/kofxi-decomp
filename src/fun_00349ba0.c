@@ -3,7 +3,7 @@
 extern int g_1dfbe88;
 extern int FUN_001a3420(int, int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern void FUN_002099d0(void *, int);
 extern unsigned char g_3d6f60[];
 extern unsigned char g_3d6f68[];
@@ -30,7 +30,7 @@ void net_listEditLoop(void)
     g_1de4378 = n;
     if (s & 0x2000) {
         FUN_0014e3f0(0x126, 0);
-        if (c == 3) FUN_00343580((void *)net_listDeleteConfirmInit);
+        if (c == 3) net_startScreenExit((void *)net_listDeleteConfirmInit);
         else e[m].b[0x20] = c - 1;
     } else if (s & 0x4000) {
         g_1de4378 = m;

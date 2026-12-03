@@ -17,16 +17,16 @@ void net_connectErrorConfirmLoop(void)
         case 0:
         case 7:
         case 8:
-            FUN_00346460();
+            net_disconnectExit();
             break;
         case 6:
-            FUN_003463d0();
+            net_disconnectStop();
             break;
         default:
             if (!FUN_00221740(g_3d40a8)) {
-                FUN_003463d0();
+                net_disconnectStop();
             } else {
-                FUN_002099d0(FUN_00346390);
+                FUN_002099d0(net_disconnectWaitUpLoop);
             }
             break;
         }

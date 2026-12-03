@@ -635,7 +635,7 @@ void FUN_00103ac8(void *p, void *q);   /* 0x103AC8 */
 void FUN_00103740(void *p, void *q, float f);   /* 0x103740 */
 extern int g_3d40a8;                    /* 0x3D40A8 */
 int FUN_00221a58(int a);   /* 0x221A58 */
-void FUN_003463d0(void);   /* 0x3463D0 */
+void net_disconnectStop(void);   /* 0x3463D0 */
 extern int g_1ddeab8;                   /* 0x1DDEAB8 */
 extern int g_1dedd80;                   /* 0x1DEDD80 */
 void FUN_00348830(void);   /* 0x348830 */
@@ -669,7 +669,7 @@ void FUN_0020a460(void);
 void FUN_0020e910(int a, char *b, char *c);
 void FUN_0020e310(char *a, char *b);
 void FUN_0020a660(unsigned int mode, int a1);
-void FUN_00344720(int a, int b, int c);
+void net_drawTextFitWidth(int a, int b, int c);
 extern char s_3d4880[], s_3d49d0[];
 extern int g_3d4050, g_3d4058;
 extern char s_3d64c0[], s_3d6700[], s_3d6610[];

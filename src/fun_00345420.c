@@ -2,7 +2,7 @@
 
 extern int FUN_001a3420(int, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern int menu_stepIndexLeftRight(int, int, int);
 extern void FUN_002099d0(void *, int);
 extern volatile unsigned char g_1de42f8;
@@ -19,13 +19,13 @@ void net_netcnfSelectLoop(void)
   if (s1 & 0x2000)
   {
     FUN_0014e3f0(0x126, 0);
-    FUN_00343580(net_netcnfCheckSelected);
+    net_startScreenExit(net_netcnfCheckSelected);
     return;
   }
   if (s1 & 0x4000)
   {
     FUN_0014e3f0(0x13e, 0);
-    FUN_00343580(FUN_00344380);
+    net_startScreenExit(net_bootMenuReturnInit);
     return;
   }
   a1 = menu_stepIndexLeftRight(g_1de42f8, (unsigned char) g_1de4378, s1) & 0xff;
@@ -47,6 +47,6 @@ void net_netcnfSelectLoop(void)
 
   if (a1 != s0)
   {
-    FUN_002099d0(FUN_00345220, a1);
+    FUN_002099d0(net_netcnfSelectRefresh, a1);
   }
 }

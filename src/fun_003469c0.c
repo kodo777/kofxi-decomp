@@ -5,7 +5,7 @@ extern char D_344000[];
 
 void FUN_003469c0(void)
 {
-    if (FUN_00343180() != 0) {
+    if (net_isLinkLost() != 0) {
         FUN_002099d0(FUN_00346930);
     } else {
         net_loadMessageFile(0x20);

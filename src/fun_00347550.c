@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00127120(void *, void *, int);
 extern void FUN_0020d6c0(void *, void *);
-extern void FUN_00343460(void *);
+extern void net_startScreenEnter(void *);
 extern void FUN_003433f0(void);
 extern int g_1dfbe80;
 extern char *g_3d4060;
@@ -28,5 +28,5 @@ void net_serverSelectInitKeepSel(void)
     net_destroyPromptTasks();
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(FUN_003483b0, 1);
-    FUN_00343460(net_serverSelectLoop);
+    net_startScreenEnter(net_serverSelectLoop);
 }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 extern void FUN_0020f5b0(int);
-extern void FUN_00345d70(void *, int, int, int);
+extern void net_awaitStatusChange(void *, int, int, int);
 extern void FUN_002099d0(SceneFn);
 
 /* net_closeSessionLoop 0x347010, 176 bytes */
@@ -12,7 +12,7 @@ void net_closeSessionLoop(void)
     switch (r) {
     case 1:
         FUN_0020f5b0(g_1ddeab8);
-        FUN_00345d70((void *)net_getSessionState, r, 6000, 6);
+        net_awaitStatusChange((void *)net_getSessionState, r, 6000, 6);
         break;
     case 0:
         FUN_002099d0(g_92f78c);

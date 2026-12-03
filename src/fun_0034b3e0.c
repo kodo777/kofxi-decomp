@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00343460(void (*fn)(void));
+extern void net_startScreenEnter(void (*fn)(void));
 extern void net_lobbyMenuDraw(void);
 extern void net_lobbyMenuLoop(void);
 
@@ -9,5 +9,5 @@ void net_lobbyMenuInitTop(void)
 {
     g_1de4378 = 0;
     task_setOrCreate(net_lobbyMenuDraw, 1);
-    FUN_00343460(net_lobbyMenuLoop);
+    net_startScreenEnter(net_lobbyMenuLoop);
 }

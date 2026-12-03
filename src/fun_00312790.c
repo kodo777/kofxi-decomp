@@ -10,7 +10,7 @@ void net_authErrorConfirmLoop(void)
 {
     if (FUN_001a3420(3, 0, 0x2000) != 0) {
         FUN_0014e3f0(0x126, 0);
-        if (FUN_00343180() != 0) {
+        if (net_isLinkLost() != 0) {
             FUN_002099d0(FUN_00346930);
         } else {
             net_loadDnasMessageData(2);

@@ -8,7 +8,7 @@ extern struct Root348 *g_3d4068;
 extern int FUN_001a3420(int, int, int);
 extern int menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(void *);
+extern void net_startScreenExit(void *);
 extern char D_3D58D0[];
 extern char D_3D5900[];
 extern void net_categoryQuitConfirmInit(void);
@@ -29,17 +29,17 @@ void FUN_00348960(void)
     g_1dedd90 = sel;
     if ((unsigned short)pad & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        FUN_00343580((void *)net_categoryQuitConfirmInit);
+        net_startScreenExit((void *)net_categoryQuitConfirmInit);
     } else if ((unsigned short)pad & 0x2000) {
         if (sel < 0) {
             FUN_0014e3f0(0x126, 0);
-            if (g_1dedd90 == -4) FUN_00343580((void *)net_optionMenuInit);
-            if (g_1dedd90 == -3) FUN_00343580((void *)net_lobbyMenuInitTop);
-            if (g_1dedd90 == -2) FUN_00343580((void *)FUN_0034cd10);
-            if (g_1dedd90 == -1) FUN_00343580((void *)net_categoryQuitConfirmInit);
+            if (g_1dedd90 == -4) net_startScreenExit((void *)net_optionMenuInit);
+            if (g_1dedd90 == -3) net_startScreenExit((void *)net_lobbyMenuInitTop);
+            if (g_1dedd90 == -2) net_startScreenExit((void *)FUN_0034cd10);
+            if (g_1dedd90 == -1) net_startScreenExit((void *)net_categoryQuitConfirmInit);
         } else if (((struct Ent348 *)g_3d4068)[sel].a != 0) {
             FUN_0014e3f0(0x126, 0);
-            FUN_00343580((void *)FUN_00348af0);
+            net_startScreenExit((void *)FUN_00348af0);
         }
     }
 }

@@ -3,11 +3,12 @@
 #define g_9bd9c0f (*(float *)&g_9bd9c0)
 extern void FUN_002099d0(SceneFn fn);
 
-/* FUN_00343460 0x343460 */
-void FUN_00343460(int a)
+/* net_startScreenEnter 0x343460 */
+/* desc: Sets a 40 frame countdown and runs the enter transition before the given state. */
+void net_startScreenEnter(int a)
 {
     g_frameA = 40;
-    scene_setCurrentAndNext((int)FUN_00343420, (SceneFn)a);
+    scene_setCurrentAndNext((int)net_screenEnterLoop, (SceneFn)a);
 }
 
 /* func_00343480 0x343480 */

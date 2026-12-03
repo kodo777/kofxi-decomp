@@ -2,7 +2,7 @@
 extern void FUN_0034e2b0(void);
 extern void FUN_0034ef00(void);
 extern void FUN_0020d6c0(void *dst, void *src);
-extern void FUN_00343460(void *);
+extern void net_startScreenEnter(void *);
 extern void FUN_002099d0();
 extern int g_1de4368;
 extern char *g_3d4088;
@@ -65,7 +65,7 @@ void FUN_0034ecb0(void)
         } else {
             task_setOrCreate(FUN_0034e2b0, 1);
         }
-        FUN_00343460(FUN_0034ef00);
+        net_startScreenEnter(FUN_0034ef00);
     } else {
         FUN_002099d0(FUN_0034ef00);
     }

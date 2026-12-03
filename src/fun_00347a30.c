@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_00343460(void *);
+extern void net_startScreenEnter(void *);
 extern char FUN_003433f0[];
 extern char FUN_003477d0[];
 extern char FUN_00347aa0[];
@@ -15,5 +15,5 @@ void FUN_00347a30(void)
     g_1dfbe92 = 0;
     g_1dfbe94 = 0;
     FUN_001272d8(g_3d4060 + 0x220, 0xFF, 0x20);
-    FUN_00343460(FUN_00347aa0);
+    net_startScreenEnter(FUN_00347aa0);
 }

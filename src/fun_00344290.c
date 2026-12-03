@@ -4,8 +4,9 @@ extern int FUN_0010cb50(void);
 extern void FUN_00154700(void);
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00344290 0x344290, 128 bytes */
-void FUN_00344290(void)
+/* net_exitToMainMenu 0x344290, 128 bytes */
+/* desc: Resets the task pool and network globals and switches to the main menu scene. */
+void net_exitToMainMenu(void)
 {
     g_9e9738 = 0;
     task_initPool();

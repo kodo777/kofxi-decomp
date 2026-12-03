@@ -2,13 +2,14 @@
 extern void FUN_0010caf0(int, int);
 extern int FUN_0010cb50(void);
 extern void net_resetPingPongBar(int);
-extern void FUN_00343510(void *);
+extern void net_startScreenEnterFade(void *);
 extern void FUN_003433f0(void);
 extern char D_344550[];
 extern char D_3443F0[];
 
 /* fun_00344310 0x344310, 112 bytes */
-void FUN_00344310(void)
+/* desc: Creates the network boot menu tasks and enters its loop with a fade transition. */
+void net_bootMenuInit(void)
 {
     g_9e9478 = 1;
     g_1de4378 = 0;
@@ -16,5 +17,5 @@ void FUN_00344310(void)
     FUN_0010caf0(FUN_0010cb50(), 0x25);
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(D_344550, 1);
-    FUN_00343510(D_3443F0);
+    net_startScreenEnterFade(D_3443F0);
 }

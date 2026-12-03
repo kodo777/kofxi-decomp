@@ -2,8 +2,9 @@
 
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00346590 0x346590, 80 bytes */
-void FUN_00346590(void)
+/* net_shutdownExit 0x346590, 80 bytes */
+/* desc: Waits for interface state 7 or 8, swaps IOP modules and returns to the boot menu. */
+void net_shutdownExit(void)
 {
     int r = FUN_00221a58(g_3d40a8);
     if (r != 8) {
@@ -11,5 +12,5 @@ void FUN_00346590(void)
             return;
     }
     sys_swapIopModules();
-    FUN_002099d0(FUN_00344380);
+    FUN_002099d0(net_bootMenuReturnInit);
 }

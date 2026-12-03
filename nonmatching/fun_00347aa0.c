@@ -8,7 +8,7 @@ extern unsigned short g_3d4c58[];
 extern int FUN_001a3420(int, int, int);
 extern int menu_moveCursorByTable(char *, int, int);
 extern void FUN_0014e3f0(int, int);
-extern void FUN_00343580(SceneFn);
+extern void net_startScreenExit(SceneFn);
 extern void FUN_00127120(void *, void *, int);
 extern void *FUN_001272d8(void *, int, int);
 
@@ -58,13 +58,13 @@ void FUN_00347aa0(void)
                     c++;
                 break;
             case 96:
-                FUN_00343580(g_1dfbea0);
+                net_startScreenExit(g_1dfbea0);
                 break;
             case 97:
                 if (*(unsigned short *)(g_3d4060 + 0x220) == 0xffff)
-                    FUN_00343580(g_1dfbea0);
+                    net_startScreenExit(g_1dfbea0);
                 else
-                    FUN_00343580((SceneFn)g_1dfbe9c);
+                    net_startScreenExit((SceneFn)g_1dfbe9c);
                 break;
             }
         }
@@ -77,7 +77,7 @@ void FUN_00347aa0(void)
     } else if (q & 8) {
         if (*(unsigned short *)(g_3d4060 + 0x220) != 0xffff) {
             FUN_0014e3f0(294, 0);
-            FUN_00343580((SceneFn)g_1dfbe9c);
+            net_startScreenExit((SceneFn)g_1dfbe9c);
             return;
         } else {
             FUN_0014e3f0(318, 0);

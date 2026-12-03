@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00344530 0x344530, 144 bytes */
-void FUN_00344530(void)
+/* net_kddiBootEnter 0x344530, 144 bytes */
+/* desc: Goes through FUN_00300eb0 and then on to net_kddiCheckCard. */
+void net_kddiBootEnter(void)
 {
     scene_setCurrentAndNext((int)FUN_00300eb0, (SceneFn)net_kddiCheckCard);
 }

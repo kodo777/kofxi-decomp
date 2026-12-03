@@ -32,10 +32,10 @@ void net_netcnfCheckEntries(void)
     }
     for (i = 0; i < g_1de42f8; i++) {
         if (g_1de42e0[i] == 0) {
-            FUN_002099d0(FUN_00344f50);
+            FUN_002099d0(net_netcnfSelectInit);
             return;
         }
     }
     g_1dfbe90 = 0x36;
-    scene_setCurrentAndNext((int)FUN_003457e0, (SceneFn)FUN_00344380);
+    scene_setCurrentAndNext((int)net_netcnfDeleteConfirmInit, (SceneFn)net_bootMenuReturnInit);
 }

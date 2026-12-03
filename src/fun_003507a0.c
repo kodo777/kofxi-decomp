@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0010f948(char *s);
-extern void FUN_003436e0(void (*fn)(void));
+extern void net_startScreenExitSlowFade(void (*fn)(void));
 extern char s_405320[];
 
 /* net_roomInfoAwaitReply 0x3507A0 */
@@ -15,5 +15,5 @@ void net_roomInfoAwaitReply(void)
 void FUN_003507b0(void)
 {
     FUN_0010f948(s_405320);
-    FUN_003436e0(FUN_003507e0);
+    net_startScreenExitSlowFade(FUN_003507e0);
 }

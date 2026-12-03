@@ -5,7 +5,8 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void (*g_1dfbe80)(void);
 
 /* fun_002fe150 0x2FE150, 96 bytes */
-void FUN_002fe150(int a, void (*cb)(void))
+/* desc: Loads memory card message data, stores the completion callback (or the default) and switches to the message state. */
+void menu_showMcMessage(int a, void (*cb)(void))
 {
     menu_loadMcMessageData(a & 0xffff);
     if (cb != 0) {
