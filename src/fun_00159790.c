@@ -27,8 +27,9 @@ extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, int *);
 extern void fx_addFollowObject(Par *, int, int);
 
-/* FUN_00159790 0x159790, 416 bytes */
-Par *FUN_00159790(int k, Par *par, short *p)
+/* fx_cmdSpawnOptionalFollowEffect 0x159790, 416 bytes */
+/* desc: When settings flag 1 is set, spawns a follow script effect whose animation is derived from command numbers 31 to 38. */
+Par *fx_cmdSpawnOptionalFollowEffect(int k, Par *par, short *p)
 {
     unsigned char t;
     int s4;

@@ -365,7 +365,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 353 | 0x152810 | obj_initPartQuad | 48 | leaf | - |  | matched | src/fun_00152810.c |
 | 354 | 0x152ae0 | stage_getParamSection | 48 | leaf | - |  | matched | src/fun_00152ae0.c |
 | 355 | 0x153340 | stage_getScriptSection | 48 | leaf | - |  | matched | src/fun_00153340.c |
-| 356 | 0x1565e0 | FUN_001565e0 | 48 | leaf | - |  | matched | src/fun_001565e0.c |
+| 356 | 0x1565e0 | fx_getCodeByActorFlags | 48 | leaf | - |  | matched | src/fun_001565e0.c |
 | 357 | 0x156690 | fx_opWaitOwnerFlag20 | 48 | leaf | - |  | matched | src/fun_00156690.c |
 | 358 | 0x156d20 | fx_opWaitTimer | 48 | leaf | - |  | matched | src/fun_00156d20.c |
 | 359 | 0x15f070 | actor_setFlag276Bit40 | 48 | leaf | - |  | matched | src/fun_0015f070.c |
@@ -501,7 +501,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 489 | 0x14d2a0 | snd_getCharaSeOffset | 80 | leaf | - |  | matched | src/fun_0014d2a0.c |
 | 490 | 0x1521d0 | obj_clearPartState | 80 | leaf | - |  | matched | src/fun_001521d0.c |
 | 491 | 0x152290 | gfx_clearSpriteGroupQueue | 80 | leaf | - |  | matched | src/fun_00152290.c |
-| 492 | 0x158f60 | FUN_00158f60 | 80 | leaf | - |  | matched | src/fun_00158f60.c |
+| 492 | 0x158f60 | fx_opSetOwnerFlags8 | 80 | leaf | - |  | matched | src/fun_00158f60.c |
 | 493 | 0x15c820 | fx_addFollowObject | 80 | leaf | - |  | matched | src/fun_0015c820.c |
 | 494 | 0x15ed20 | actor_clearAnimFrameData | 80 | leaf | - |  | matched | src/fun_0015ed20.c |
 | 495 | 0x15ee90 | callQueueA_push | 80 | leaf | - |  | matched | src/fun_0015ee90.c |
@@ -1126,7 +1126,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1114 | 0x14b510 | snd_loadStageBankSync | 48 | rest | calls1 | 0014adf0 | matched | src/fun_0014b510.c |
 | 1115 | 0x14caf0 | snd_playBgmByListIndex | 48 | rest | calls1 | 0014cb80 | matched | src/fun_0014caf0.c |
 | 1116 | 0x154190 | stage_ModelDrawTask | 48 | rest | calls1 | 0030d4f0 | matched | src/fun_00154190.c |
-| 1117 | 0x156610 | FUN_00156610 | 48 | rest | calls1 | 0015ef60 | matched | src/fun_00156610.c |
+| 1117 | 0x156610 | fx_opRequestAnim | 48 | rest | calls1 | 0015ef60 | matched | src/fun_00156610.c |
 | 1118 | 0x156be0 | fx_opSetSideFlag12 | 48 | rest | calls1 | 00156a90 | matched | src/fun_00156be0.c |
 | 1119 | 0x156c10 | fx_opSetSideFlag12_2 | 48 | rest | calls1 | 00156a90 | matched | src/fun_00156c10.c |
 | 1120 | 0x1588b0 | fx_opPlaySe | 48 | rest | calls1 | 0014e3f0 | matched | src/fun_001588b0.c |
@@ -1212,7 +1212,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1200 | 0x12edd0 | gfx_loadCyclePalettes | 64 | rest | calls2 | 0019f680 0032c8b0 | matched | src/fun_0012edd0.c |
 | 1201 | 0x130e30 | scene_ModeSetupLoop | 64 | rest | calls2 | scene_change side_setReady | matched | src/fun_00130e30.c |
 | 1202 | 0x13c750 | com_tryRecoveryRoll | 64 | rest | calls2 | 0013c790 0013c800 | matched | src/fun_0013c750.c |
-| 1203 | 0x143980 | FUN_00143980 | 64 | rest | calls1 | 0015ef60 | matched | src/fun_00143980.c |
+| 1203 | 0x143980 | fx_opRequestAnimIfFlag2 | 64 | rest | calls1 | 0015ef60 | matched | src/fun_00143980.c |
 | 1204 | 0x144350 | bullet_cmdCallFuncIfFlag2 | 64 | rest | calls1 | 00143880 | matched | src/fun_00144350.c |
 | 1205 | 0x144550 | bullet_cmdJumpIfFlags281 | 64 | rest | calls1 | 00143850 | matched | src/fun_00144550.c |
 | 1206 | 0x144910 | bullet_cmdJumpIfFrameCountAtLeast | 64 | rest | calls1 | 00143850 | matched | src/fun_00144910.c |
@@ -2384,8 +2384,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2372 | 0x144f10 | bullet_cmdJumpRandom | 304 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00144f10.c |
 | 2373 | 0x1484d0 | bullet_cmdJumpIfScreenPos | 304 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001484d0.c |
 | 2374 | 0x14dfb0 | snd_startSeOnChannel | 304 | rest | calls6 | 0018d710 0018d720 0018d730 0019f690 0019f6a0 0019f6b0 | matched | src/fun_0014dfb0.c |
-| 2375 | 0x158480 | FUN_00158480 | 304 | rest | calls2 | 0015ef60 00164aa0 | matched | src/fun_00158480.c |
-| 2376 | 0x158e30 | FUN_00158e30 | 304 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00158e30.c |
+| 2375 | 0x158480 | fx_cmdSpawnOptionalEffect | 304 | rest | calls2 | 0015ef60 00164aa0 | matched | src/fun_00158480.c |
+| 2376 | 0x158e30 | fx_cmdSpawnFollowAnim10 | 304 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00158e30.c |
 | 2377 | 0x163a50 | actor_partnerBlinkLoop | 304 | rest | calls6 | 00149df0 001635f0 00163630 0016af30 00189f20 0018b4f0 | matched | src/fun_00163a50.c |
 | 2378 | 0x16e710 | actor_enterState2000Slot91 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016e710.c |
 | 2379 | 0x16ec00 | actor_enterState2000Slot60 | 304 | rest | calls5 | 00141b90 0016b500 0017ec50 001897d0 actor_getSide | matched | src/fun_0016ec00.c |
@@ -2583,7 +2583,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2571 | 0x3568c0 | challenge_judgeWinFoeRegen | 400 | rest | calls1 | 003114d0 | matched | src/fun_003568c0.c |
 | 2572 | 0x140750 | com_inputComboCommand | 416 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_00140750.c |
 | 2573 | 0x144c70 | FUN_00144c70 | 416 | rest | calls12 | 00142040 00142270 callQueueB_flush callQueueA_flush 0015ef80 | matched | src/fun_00144c70.c |
-| 2574 | 0x159790 | FUN_00159790 | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159790.c |
+| 2574 | 0x159790 | fx_cmdSpawnOptionalFollowEffect | 416 | rest | calls4,rodata1 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159790.c |
 | 2575 | 0x15cf70 | fx_toolBackStripeTask | 416 | rest | calls9,fpu | 00155ca0 0015cbe0 0015d110 0019f2d0 0019f2e0 0019f2f0 0019f4 | matched | src/fun_0015cf70.c |
 | 2576 | 0x17fed0 | actor_applyHitEntry | 416 | rest | calls7 | 0018a010 0018ade0 side_setH12 0018ae50 0018aea0 0018d800 003 | matched | src/fun_0017fed0.c |
 | 2577 | 0x186ba0 | actor_memberEnterFromEdge | 416 | rest | calls9 | 00149df0 001681e0 0016abf0 00181ac0 00185fb0 00186e70 00189f | matched | src/fun_00186ba0.c |

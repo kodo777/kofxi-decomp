@@ -4952,3 +4952,10 @@
 0x144330	bullet_cmdSetWord42E	guess
 0x145bb0	bullet_cmdSetHomingSpeed	likely
 0x19f0c0	math_sinAngle16	likely
+0x143980	fx_opRequestAnimIfFlag2	guess
+0x156610	fx_opRequestAnim	likely
+0x1565e0	fx_getCodeByActorFlags	guess
+0x158480	fx_cmdSpawnOptionalEffect	likely
+0x158e30	fx_cmdSpawnFollowAnim10	likely
+0x159790	fx_cmdSpawnOptionalFollowEffect	likely
+0x158f60	fx_opSetOwnerFlags8	guess

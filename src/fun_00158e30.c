@@ -23,8 +23,9 @@ extern O158e30 *fx_createEffectTask(O158e30 *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
 extern void fx_addFollowObject(O158e30 *, int, int);
 
-/* FUN_00158e30 0x158E30 */
-O158e30 *FUN_00158e30(int a0, O158e30 *o, A158e30 *a)
+/* fx_cmdSpawnFollowAnim10 0x158E30 */
+/* desc: Spawns a script effect with animation 10 at a facing-adjusted offset and registers it as a follow object. */
+O158e30 *fx_cmdSpawnFollowAnim10(int a0, O158e30 *o, A158e30 *a)
 {
     O158e30 *r;
     S158e30 *s = o->p;
@@ -70,4 +71,4 @@ typedef struct S158f60 {
 } S158f60;
 typedef struct O158f60 { char pad[0x10]; S158f60 *p; } O158f60;
 
-/* FUN_00158f60 0x158F60 */
+/* fx_opSetOwnerFlags8 0x158F60 */

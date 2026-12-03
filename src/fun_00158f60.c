@@ -23,7 +23,7 @@ extern O158e30 *fx_createEffectTask(O158e30 *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
 extern void fx_addFollowObject(O158e30 *, int, int);
 
-/* FUN_00158e30 0x158E30 */
+/* fx_cmdSpawnFollowAnim10 0x158E30 */
 
 typedef struct S158f60 {
     char pad[0x319];
@@ -37,8 +37,9 @@ typedef struct S158f60 {
 } S158f60;
 typedef struct O158f60 { char pad[0x10]; S158f60 *p; } O158f60;
 
-/* FUN_00158f60 0x158F60 */
-int FUN_00158f60(int a0, O158f60 *o)
+/* fx_opSetOwnerFlags8 0x158F60 */
+/* desc: Sets bit 8 in four bytes spaced 10 apart (0x319 to 0x337) of the owner's work and returns 0. */
+int fx_opSetOwnerFlags8(int a0, O158f60 *o)
 {
     if (o) {
         S158f60 *s = o->p;

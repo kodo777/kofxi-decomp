@@ -11,8 +11,9 @@ extern O158480 *fx_createEffectTask(O158480 *, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char a, void *b);
 extern char D_35E930[];
 
-/* FUN_00158480 0x158480, 336 bytes */
-O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
+/* fx_cmdSpawnOptionalEffect 0x158480, 336 bytes */
+/* desc: When settings flag 1 is set, spawns a script effect with animation 26 to 28 at the given position, facing like its owner. */
+O158480 *fx_cmdSpawnOptionalEffect(int a0, O158480 *o, A158480 *a)
 {
     if (g_settings.flags & 1) {
         O158480 *r;

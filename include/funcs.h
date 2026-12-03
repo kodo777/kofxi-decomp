@@ -106,7 +106,7 @@ float math_referenceAngleDeg(float);                                            
 int math_angleQuadrant(float);                                                                   /* 0x142A70 */
 float math_wrapDegrees(float);                                                             /* 0x142AF0 */
 int bullet_cmdJump(unsigned short *, char *);                                                /* 0x143970 */
-int FUN_00143980(unsigned short *, char *);                                                /* 0x143980 */
+int fx_opRequestAnimIfFlag2(unsigned short *, char *);                                                /* 0x143980 */
 int bullet_cmdCreateEffect(unsigned short *, char *);                                                /* 0x1439C0 */
 int bullet_cmdSetBranch01(unsigned short *, char *);                                                /* 0x143B80 */
 int bullet_cmdSetBranch02(unsigned short *, char *);                                                /* 0x143BA0 */
@@ -322,8 +322,8 @@ void *task_allocWork(int);                                                      
 void task_mergeFreeWork(void);                                                                   /* 0x156200 */
 int scene_setLabel(char *);                                                                /* 0x156390 */
 void side_setActorsFlag100(unsigned char);                                                          /* 0x156450 */
-int FUN_001565e0(int, unsigned char *);                                                    /* 0x1565E0 */
-int FUN_00156610(unsigned char *, char *);                                                 /* 0x156610 */
+int fx_getCodeByActorFlags(int, unsigned char *);                                                    /* 0x1565E0 */
+int fx_opRequestAnim(unsigned char *, char *);                                                 /* 0x156610 */
 int fx_scriptWaitAnimEnd(int, char *);                                                             /* 0x156640 */
 int fx_opWaitOwnerFlag20(int, char *);                                                             /* 0x156690 */
 int fx_opWaitOwnerAnimFlag(int, int *);                                                              /* 0x1566C0 */

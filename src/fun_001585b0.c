@@ -11,7 +11,7 @@ extern O158480 *fx_createEffectTask(O158480 *, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char a, void *b);
 extern char D_35E930[];
 
-/* FUN_00158480 0x158480, 336 bytes */
+/* fx_cmdSpawnOptionalEffect 0x158480, 336 bytes */
 /* desc: stores a 32-bit code from two halves into the owner's +0x5a0, which FUN_001586b0 later issues */
 int fx_cmdSetPendingCode(int a0, O158480 *o, A158480 *a)
 {
