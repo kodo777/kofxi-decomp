@@ -1260,7 +1260,7 @@ void net_kddiShowMessageBrief(unsigned short, void (*)(void));                  
 int net_kddiReadFile(void);                                                                    /* 0x300A60 */
 void net_kddiCheckFile(void);                                                                   /* 0x300D40 */
 void net_kddiLoadFile(void);                                                                   /* 0x300DE0 */
-void FUN_00300e50(void);                                                                   /* 0x300E50 */
+void net_showBootMenuPrompt(void);                                                                   /* 0x300E50 */
 void net_destroyPromptTasks(void);                                                                   /* 0x300F30 */
 void net_checkMemoryCard(void);                                                                   /* 0x300F90 */
 char *menu_getMessageImageEntry(unsigned short);                                                        /* 0x301110 */

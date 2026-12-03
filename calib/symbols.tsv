@@ -5091,3 +5091,4 @@
 0x30b260	stage_buildViewMatrices	likely
 0x30b980	stage_applyColorAnim	guess
 0x30ba60	stage_updateColorAnims	guess
+0x300e50	net_showBootMenuPrompt	guess

@@ -5,10 +5,10 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void D_3441F0(int);
 
 /* net_bootMenuEnter 0x3441D0 */
-/* desc: Entry state of the network menu that goes through FUN_00300e50 to the setup which loads the BBM menu data. */
+/* desc: Entry state of the network menu that goes through net_showBootMenuPrompt to the setup which loads the BBM menu data. */
 void net_bootMenuEnter(void)
 {
-    scene_setCurrentAndNext((int)FUN_00300e50, (SceneFn)D_3441F0);
+    scene_setCurrentAndNext((int)net_showBootMenuPrompt, (SceneFn)D_3441F0);
 }
 
 /* 0x3441F0 */

@@ -1536,7 +1536,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1524 | 0x20d730 | FUN_0020d730 | 96 | rest | calls1 | 0020d600 | matched | src/fun_0020d730.c |
 | 1525 | 0x20e310 | FUN_0020e310 | 96 | rest | calls1 | 0020df80 | matched | src/fun_0020e310.c |
 | 1526 | 0x2fe150 | menu_showMcMessage | 96 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe150.c |
-| 1527 | 0x300e50 | FUN_00300e50 | 96 | rest | calls3 | 001a4610 002fe150 002fe270 | matched | src/fun_00300e50.c |
+| 1527 | 0x300e50 | net_showBootMenuPrompt | 96 | rest | calls3 | 001a4610 002fe150 002fe270 | matched | src/fun_00300e50.c |
 | 1528 | 0x300f30 | net_destroyPromptTasks | 96 | rest | calls1 | 00155ca0 | matched | src/fun_00300f30.c |
 | 1529 | 0x302ae0 | gfx_drawUiPart | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302ae0.c |
 | 1530 | 0x302b40 | gfx_drawUiPartSizedZAlpha | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302b40.c |

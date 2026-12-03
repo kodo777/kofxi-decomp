@@ -2,8 +2,10 @@
 
 extern int g_9e97b0;
 
-/* FUN_00300e50 0x300E50, 96 bytes */
-void FUN_00300e50(void)
+/* net_showBootMenuPrompt 0x300E50, 96 bytes */
+/* desc: State used by net_bootMenuEnter that shows memory card message 0x1f and returns to the main menu when g_9e97b0 is clear,
+ * or else shows choice prompt 0x17 whose second option returns to the main menu. */
+void net_showBootMenuPrompt(void)
 {
     sys_setMemoryLayout(2);
     if (g_9e97b0 == 0) {
