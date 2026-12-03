@@ -210,6 +210,13 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
 
 
+## Re-test pass (scripts/retest.sh; 2026-12-03)
+`scripts/retest.sh REF [--no-test-batch]` after a naming or struct pass (REF = the commit before it): make verify, make check-nonmatching,
+`NONAMES=1 REF=REF scripts/nmcmp.sh` (NONAMES maps every symbol name to its address in each tree, so renames compare SAME and a DIFF is a
+real code change), then for each DIFF attempt diffkind.py now and in REF's worktree next to the stored % (config/queue_pct.tsv), then
+test-batch. Output in build/retest/<stamp>/ (summary.txt, rescore.tsv). Exit 0 if verify, check-nonmatching and test-batch pass; DIFF
+attempts are listed for a look (better ones: `fn.py check` by hand), not failures.
+
 ## Saved attempts after a header pass (scripts/nmcmp.sh, scripts/nmfix.py; 2026-11-29)
 - `REF=<commit> scripts/nmcmp.sh` compiles every nonmatching/ attempt as it is and as it was at REF (with REF's headers) and prints SAME /
   DIFF / NOCOMPILE per attempt. SAME means the attempt's stored % (config/queue_pct.tsv) still holds.

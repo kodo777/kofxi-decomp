@@ -1016,3 +1016,17 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - naming.py build appends the next round after the highest bundle id, keeping existing rows (it used to reuse n001.. and would have
   overwritten build/naming results). test-batch builds a round when none is todo. Two test-batch runs started at once collide in
   build/test-batch/ (both failed); one clean run: ALL PASS 157.
+
+## 2026-12-03 n038 fixed; naming round 2 queued; test-batch lock; retest.sh
+- n038 (round 1, "make split/verify failed after 40 renames"): the renames are fine; the desc comment above 0x159A70
+  (fx_cmdSpawnEffectAnim39, 117 bytes) changes its register allocation (s1/s2/s3 swapped, 12 bytes). A one-word comment or a blank line
+  matches, a two-line comment or the same comment at the top of the file does not: code generation depends on the source length, the
+  same quirk as GAP_ENV_PAD (its neighbour FUN_00159030 is pad-sensitive, docs/TOOLS.md). Objects are deterministic (a harmless comment
+  gives an identical .o), so naming.py apply now, when verify fails, compiles each commented unit with and without its new comments and
+  drops them where the object differs; the description goes to config/naming_desc.tsv. Replayed in a scratch worktree: n038 40 renamed,
+  0x159A70's description in the TSV, MATCH (apply 5.5 min).
+- Round 2: n038 back to todo (it runs first) plus n073-n102 from `naming.py build` (438 more functions; 478 in all).
+- test-batch.sh: flock on build/test-batch.lock (a second run exits 9, tested); the worktree is reused and kept by default (`--fresh`,
+  `--clean`; --reuse/--keep accepted).
+- scripts/retest.sh REF: the re-test pass (verify, check-nonmatching, `NONAMES=1 nmcmp.sh` (new: names mapped to addresses, so a rename
+  compares SAME), diffkind rescore of DIFF attempts next to the stored %, test-batch).
