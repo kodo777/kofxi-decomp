@@ -5067,3 +5067,6 @@
 0x18a040	side_getPointActorByIndex	confirmed
 0x190c80	hud_sideGaugeBarsTask	likely
 0x353ec0	challenge_setActorClearFlags	guess
+0x19c4f0	actor_setEntry100Type643	likely
+0x19c510	actor_setArray28CEntry0To17	likely
+0x19c530	actor_setEntry100Type243Visible	likely

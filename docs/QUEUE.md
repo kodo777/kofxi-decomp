@@ -270,7 +270,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 258 | 0x195020 | actor_boxCheckRejectKinds15To27 | 32 | leaf | - |  | matched | src/fun_00195020.c |
 | 259 | 0x1970d0 | actor_checkDefenderBoxFlag | 32 | leaf | - |  | matched | src/fun_001970d0.c |
 | 260 | 0x198390 | file_isUnpackDone | 32 | leaf | - |  | matched | src/fun_00198390.c |
-| 261 | 0x19c4f0 | FUN_0019c4f0 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
+| 261 | 0x19c4f0 | actor_setEntry100Type643 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
 | 262 | 0x19c5d0 | actor_clearVisibleFlag | 32 | leaf | - |  | matched | src/fun_0019c5d0.c |
 | 263 | 0x19c630 | actor_setVisibleFlag | 32 | leaf | - |  | matched | src/fun_0019c630.c |
 | 264 | 0x19c650 | FUN_0019c650 | 32 | leaf | - |  | matched | src/fun_0019c650.c |
@@ -460,7 +460,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 448 | 0x193f70 | actor_tickCatchCheckTimer | 64 | leaf | - |  | matched | src/fun_00193f70.c |
 | 449 | 0x194120 | actor_catchCondPosture01 | 64 | leaf | - |  | matched | src/fun_00194120.c |
 | 450 | 0x195a30 | actor_boxCheckStateC00Off | 64 | leaf | - |  | matched | src/fun_00195a30.c |
-| 451 | 0x19c530 | FUN_0019c530 | 64 | leaf | - |  | matched | src/fun_0019c530.c |
+| 451 | 0x19c530 | actor_setEntry100Type243Visible | 64 | leaf | - |  | matched | src/fun_0019c530.c |
 | 452 | 0x19c5f0 | FUN_0019c5f0 | 64 | leaf | - |  | matched | src/fun_0019c5f0.c |
 | 453 | 0x19d090 | FUN_0019d090 | 64 | leaf | - |  | matched | src/fun_0019d090.c |
 | 454 | 0x19eaf0 | side_activateBoth | 64 | leaf | - |  | matched | src/fun_0019eaf0.c |
@@ -1072,7 +1072,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1060 | 0x196730 | actor_clashCheckThreshold_3 | 16 | rest | calls1 | 00196860 | matched | src/fun_00196730.c |
 | 1061 | 0x196740 | actor_clashCheckThreshold_4 | 16 | rest | calls1 | 00196860 | matched | src/fun_00196740.c |
 | 1062 | 0x197bd0 | actor_runLinkSwaps | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
-| 1063 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
+| 1063 | 0x19c510 | actor_setArray28CEntry0To17 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
 | 1064 | 0x19f580 | mem_copy | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
 | 1065 | 0x19f5a0 | mem_setHalves | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
 | 1066 | 0x19f5c0 | mem_setBlocks32 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |

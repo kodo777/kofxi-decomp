@@ -933,10 +933,10 @@ int gfx_stepUploadMesImage(int, int, int, int);                                 
 int file_getMesDataId(unsigned char);                                                           /* 0x19C400 */
 void spriteop_setScriptFloat(float);                                                                  /* 0x19C4D0 */
 void FUN_0019c4e0(void);                                                                   /* 0x19C4E0 */
-void FUN_0019c4f0(short (*)[4], unsigned short);                                           /* 0x19C4F0 */
-void FUN_0019c510(char *);                                                                 /* 0x19C510 */
+void actor_setEntry100Type643(short (*)[4], unsigned short);                                           /* 0x19C4F0 */
+void actor_setArray28CEntry0To17(char *);                                                                 /* 0x19C510 */
 void FUN_0019c520(void);                                                                   /* 0x19C520 */
-void FUN_0019c530(char *, unsigned short);                                                 /* 0x19C530 */
+void actor_setEntry100Type243Visible(char *, unsigned short);                                                 /* 0x19C530 */
 void FUN_0019c570(char *);                                                                 /* 0x19C570 */
 void actor_clearVisibleFlag(char *);                                                                 /* 0x19C5D0 */
 void actor_setVisibleFlag(char *);                                                                 /* 0x19C630 */
