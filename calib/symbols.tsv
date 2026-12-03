@@ -4916,3 +4916,11 @@
 0x180230	actor_isActivationUsable	guess
 0x183c40	actor_updateGuardInputs	guess
 0x1860f0	actor_updatePartner	likely
+0x18c060	actor_getAttackParam9	likely
+0x18c4d0	actor_calcAttackParam9Loss	guess
+0x18e2e0	actor_getCharBattleTable11Value	likely
+0x19c840	actor_setFlagFCBit0	likely
+0x19c880	actor_setFlagFCBit1	likely
+0x19c8c0	actor_setFlagFCBit2	likely
+0x19c900	actor_setFlagFCBit3	likely
+0x19c940	actor_setFlagFCBit4	likely

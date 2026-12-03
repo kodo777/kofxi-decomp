@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 96.0%: case 1/2 'int x = e020(..); if (x) { short v = (short)x / 4;' fixed the missing re-sext, length now equal (94.5% -> 96.0%). Left: s1 (kind flag) / s3 (189fe0 result) register swap, and arg7 a->f36F lbu scheduled first in each c2d0/c600/c4d0 call (ours last). Tried this round: s1 as unsigned char (92.8%, adds andi), 7th callee param unsigned char (no change). Untried: optsweep no_branch_likely pragma (hint says 257 words differ), other decl permutations, permuter (only register words differ besides the lbu order) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_calcAttackDamage FUN_0018c2d0_shared_h
-#define FUN_0018c4d0 FUN_0018c4d0_shared_h
+#define actor_calcAttackParam9Loss FUN_0018c4d0_shared_h
 #define FUN_0018c600 FUN_0018c600_shared_h
 #define actor_getDamageLevel FUN_00190d70_shared_h
 #define FUN_00190dd0 FUN_00190dd0_shared_h
@@ -10,7 +10,7 @@
 #define side_addI44 side_addI44_shared_h
 #include "symbols.h"
 #undef actor_calcAttackDamage
-#undef FUN_0018c4d0
+#undef actor_calcAttackParam9Loss
 #undef FUN_0018c600
 #undef actor_getDamageLevel
 #undef FUN_00190dd0
@@ -56,7 +56,7 @@ extern Ob18c *side_getMemberActor(unsigned int a);
 extern unsigned int actor_getDamageSourceId(Ob18c *o);
 extern short actor_getAttackParam(int a, unsigned short b, int c);
 extern int actor_calcAttackDamage(unsigned int, int, int, unsigned int, int, int, int, int, void *);
-extern int FUN_0018c4d0(unsigned int, int, int, unsigned int, int, int, int, int, void *);
+extern int actor_calcAttackParam9Loss(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int FUN_0018c600(unsigned int, int, int, unsigned int, int, int, int, int, void *);
 extern int actor_getDamageLevel(int a);
 extern int FUN_00190dd0(unsigned int a, int b);
@@ -117,7 +117,7 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
             s1 = 2;
             a->f4DC = a->f4DC + 1;
             s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
-            s7 = (short) FUN_0018c4d0(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
+            s7 = (short) actor_calcAttackParam9Loss(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             break;
         }
         case 2: {

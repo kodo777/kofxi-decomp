@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019c880 0x19C880, 16 bytes */
-void FUN_0019c880(unsigned char *p)
+/* actor_setFlagFCBit1 0x19C880, 16 bytes */
+/* desc: Sets bit 0x02 of the byte at offset 0xFC. */
+void actor_setFlagFCBit1(unsigned char *p)
 {
     p[252] |= 2;
 }

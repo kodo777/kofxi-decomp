@@ -791,7 +791,7 @@ unsigned char result_getTeamClearVariant(void);                                 
 int actor_getAttackBaseDamage(int, int, int, int, int);                                                 /* 0x18BC80 */
 float actor_getComboDamageScale(unsigned int, int, int);                                                /* 0x18C120 */
 int actor_calcAttackDamage(unsigned int, unsigned short, int, unsigned int, int, int, int, int);     /* 0x18C2D0 */
-int FUN_0018c4d0(int, unsigned short, int, int, int, int, int);                            /* 0x18C4D0 */
+int actor_calcAttackParam9Loss(int, unsigned short, int, int, int, int, int);                            /* 0x18C4D0 */
 int FUN_0018c600(int, unsigned short, int, int, int, int, int, int);                       /* 0x18C600 */
 short maxS16(short, short);                                                                /* 0x18C750 */
 short side_getGaugeValue(int, int);                                                              /* 0x18CC20 */
@@ -810,7 +810,7 @@ int actor_getCharParamTableBase(unsigned short);                                
 int actor_getCharBattleTableBase(unsigned short);                                                          /* 0x18DDF0 */
 short actor_getDamageTableValue(int, int, int);                                                         /* 0x18DED0 */
 unsigned char actor_getAnimFrameAttr(int, int, int, int, int);                                       /* 0x18E180 */
-short FUN_0018e2e0(unsigned char);                                                         /* 0x18E2E0 */
+short actor_getCharBattleTable11Value(unsigned char);                                                         /* 0x18E2E0 */
 int file_loadDataToNewBlock(void *);                                                                  /* 0x18E750 */
 int FUN_0018e7a0(void);                                                                    /* 0x18E7A0 */
 void FUN_0018efc0(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
@@ -948,19 +948,19 @@ void FUN_0019c790(char *);                                                      
 void FUN_0019c7d0(char *, unsigned short);                                                 /* 0x19C7D0 */
 void FUN_0019c7f0(char *);                                                                 /* 0x19C7F0 */
 void FUN_0019c820(char *, unsigned short);                                                 /* 0x19C820 */
-void FUN_0019c840(unsigned char *);                                                        /* 0x19C840 */
+void actor_setFlagFCBit0(unsigned char *);                                                        /* 0x19C840 */
 void FUN_0019c850(void);                                                                   /* 0x19C850 */
 void FUN_0019c860(char *, unsigned short);                                                 /* 0x19C860 */
-void FUN_0019c880(unsigned char *);                                                        /* 0x19C880 */
+void actor_setFlagFCBit1(unsigned char *);                                                        /* 0x19C880 */
 void FUN_0019c890(void);                                                                   /* 0x19C890 */
 void FUN_0019c8a0(char *, unsigned short);                                                 /* 0x19C8A0 */
-void FUN_0019c8c0(unsigned char *);                                                        /* 0x19C8C0 */
+void actor_setFlagFCBit2(unsigned char *);                                                        /* 0x19C8C0 */
 void FUN_0019c8d0(void);                                                                   /* 0x19C8D0 */
 void FUN_0019c8e0(char *, unsigned short);                                                 /* 0x19C8E0 */
-void FUN_0019c900(unsigned char *);                                                        /* 0x19C900 */
+void actor_setFlagFCBit3(unsigned char *);                                                        /* 0x19C900 */
 void FUN_0019c910(void);                                                                   /* 0x19C910 */
 void FUN_0019c920(char *, unsigned short);                                                 /* 0x19C920 */
-void FUN_0019c940(unsigned char *);                                                        /* 0x19C940 */
+void actor_setFlagFCBit4(unsigned char *);                                                        /* 0x19C940 */
 void FUN_0019c950(void);                                                                   /* 0x19C950 */
 void FUN_0019c960(char *, unsigned short);                                                 /* 0x19C960 */
 void FUN_0019c980(char *);                                                                 /* 0x19C980 */

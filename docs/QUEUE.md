@@ -113,15 +113,15 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 101 | 0x19c4d0 | spriteop_setScriptFloat | 16 | leaf | - |  | matched | src/fun_0019c4d0.c |
 | 102 | 0x19c4e0 | FUN_0019c4e0 | 16 | leaf | - |  | matched | done before the queue existed |
 | 103 | 0x19c520 | FUN_0019c520 | 16 | leaf | - |  | matched | src/fun_0019c520.c |
-| 104 | 0x19c840 | FUN_0019c840 | 16 | leaf | - |  | matched | src/fun_0019c840.c |
+| 104 | 0x19c840 | actor_setFlagFCBit0 | 16 | leaf | - |  | matched | src/fun_0019c840.c |
 | 105 | 0x19c850 | FUN_0019c850 | 16 | leaf | - |  | matched | src/fun_0019c850.c |
-| 106 | 0x19c880 | FUN_0019c880 | 16 | leaf | - |  | matched | src/fun_0019c880.c |
+| 106 | 0x19c880 | actor_setFlagFCBit1 | 16 | leaf | - |  | matched | src/fun_0019c880.c |
 | 107 | 0x19c890 | FUN_0019c890 | 16 | leaf | - |  | matched | src/fun_0019c890.c |
-| 108 | 0x19c8c0 | FUN_0019c8c0 | 16 | leaf | - |  | matched | src/fun_0019c8c0.c |
+| 108 | 0x19c8c0 | actor_setFlagFCBit2 | 16 | leaf | - |  | matched | src/fun_0019c8c0.c |
 | 109 | 0x19c8d0 | FUN_0019c8d0 | 16 | leaf | - |  | matched | src/fun_0019c8d0.c |
-| 110 | 0x19c900 | FUN_0019c900 | 16 | leaf | - |  | matched | src/fun_0019c900.c |
+| 110 | 0x19c900 | actor_setFlagFCBit3 | 16 | leaf | - |  | matched | src/fun_0019c900.c |
 | 111 | 0x19c910 | FUN_0019c910 | 16 | leaf | - |  | matched | src/fun_0019c910.c |
-| 112 | 0x19c940 | FUN_0019c940 | 16 | leaf | - |  | matched | src/fun_0019c940.c |
+| 112 | 0x19c940 | actor_setFlagFCBit4 | 16 | leaf | - |  | matched | src/fun_0019c940.c |
 | 113 | 0x19c950 | FUN_0019c950 | 16 | leaf | - |  | matched | src/fun_0019c950.c |
 | 114 | 0x19ca40 | FUN_0019ca40 | 16 | leaf | - |  | matched | done before the queue existed |
 | 115 | 0x19ccd0 | FUN_0019ccd0 | 16 | leaf | - |  | matched | src/fun_0019ccd0.c |
@@ -1162,9 +1162,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1150 | 0x18a010 | side_getPointActor | 48 | rest | calls1 | 00189f60 | matched | src/fun_0018a010.c |
 | 1151 | 0x18a040 | FUN_0018a040 | 48 | rest | calls1 | 00189fb0 | matched | src/fun_0018a040.c |
 | 1152 | 0x18a070 | side_getOpponentActor | 48 | rest | calls2 | 00189e10 00189fb0 | matched | src/fun_0018a070.c |
-| 1153 | 0x18c060 | FUN_0018c060 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
+| 1153 | 0x18c060 | actor_getAttackParam9 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
 | 1154 | 0x18d6c0 | scene_GamePlayBindPackEntry5 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d6c0.c |
-| 1155 | 0x18e2e0 | FUN_0018e2e0 | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018e2e0.c |
+| 1155 | 0x18e2e0 | actor_getCharBattleTable11Value | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018e2e0.c |
 | 1156 | 0x191c40 | hud_showSideMsgFlag8 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c40.c |
 | 1157 | 0x191c70 | hud_showSideMsgFlag10 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c70.c |
 | 1158 | 0x1940f0 | actor_runCollisionPass | 48 | rest | calls3 | 00194560 00194950 00197290 | matched | src/fun_001940f0.c |
@@ -2398,7 +2398,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2386 | 0x186810 | actor_runMemberState10 | 304 | rest | calls6 | 001601a0 0016abf0 00185fb0 00186e70 00189fe0 0018b1f0 | matched | src/fun_00186810.c |
 | 2387 | 0x18a8c0 | FUN_0018a8c0 | 304 | rest | calls1 | 0018a630 | parked | parked after batch 20261109-194712 / batch note: best 98.0%: register numbering only (target uses a2/a3/t0 where ours a1/a2/a3; one more temp live in target, extra copy andi t0,v0,0xff). Tried u8/uint/int idx, separate copy var, mask placement, load order |
 | 2388 | 0x18ab50 | FUN_0018ab50 | 304 | rest | calls1 | 0018a630 | parked | optsweep 2026-11-25: `#pragma push` / `#pragma opt_common_subs off` / ... / `#pragma pop` around the function takes the saved attempt from 37 words differ to 22 words differ (gap.sh build, nothing else changed); start from that, then fix the rest / parked after batch 20261109-194712 / batch note: best 95.9%: only register numbering differs (target keeps 0xdc-masked temp in a2, idx in v0, 0x49c test in v1; ours a1/v1/v0). Tried unsigned char idx, separate x local, unused a1 param, 1-arg callee proto, &0xff placement. |
-| 2389 | 0x18c4d0 | FUN_0018c4d0 | 304 | rest | calls2,fpu | 0018c060 0018ded0 | matched | src/fun_0018c4d0.c |
+| 2389 | 0x18c4d0 | actor_calcAttackParam9Loss | 304 | rest | calls2,fpu | 0018c060 0018ded0 | matched | src/fun_0018c4d0.c |
 | 2390 | 0x18f2b0 | file_freeResGroup | 304 | rest | calls2 | 0018f420 slots32_release | matched | src/fun_0018f2b0.c |
 | 2391 | 0x1a4610 | sys_setMemoryLayout | 304 | rest | calls3 | 001272d8 001a45a0 002fd030 | matched | src/fun_001a4610.c |
 | 2392 | 0x204890 | FUN_00204890 | 304 | rest | calls2 | 00204480 00204510 | deferred | deferred: parked tier 20261125-195908: no gain (93.4% -> 93.4%) on a second opus attempt / was failed: best 93.4%: parked phase 2: with opt_common_subs off (the optsweep hint): the original t/u pointers are still CSE'd into s0 (91.0%); separate block-scoped ushort* locals = per-call address but offsets fold into %lo (91.4%); Pos g_39a1cc[2] with g_39a1cc[1].x/.y direct = folds to %lo(g_39a1cc+4/+6) (91.2%). Target needs lui/addiu base in v0 then lhu 0/2(v0) per call, unfolded. Untried: a runtime index (arr[k] with k a variable/param), passing &arr[1] through a non-inline-visible path, opt_propagation off |

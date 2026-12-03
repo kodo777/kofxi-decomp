@@ -23,7 +23,7 @@
 #define actor_updatePartner FUN_001860f0_shared_h
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
-#define FUN_0018e2e0 FUN_0018e2e0_shared_h
+#define actor_getCharBattleTable11Value FUN_0018e2e0_shared_h
 #define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
@@ -60,7 +60,7 @@
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define sides_getCpuMask FUN_0018a1c0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
-#define FUN_0018e2e0 FUN_0018e2e0_shared_h
+#define actor_getCharBattleTable11Value FUN_0018e2e0_shared_h
 #define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define practice_applySideControl FUN_0033a790_shared_h
@@ -97,7 +97,7 @@
 #undef actor_initGaugeParams
 #undef sides_getCpuMask
 #undef side_updateTeamId
-#undef FUN_0018e2e0
+#undef actor_getCharBattleTable11Value
 #undef actor_runCollisionPass
 #undef director_resetSlots
 #undef practice_applySideControl
@@ -132,7 +132,7 @@
 #undef actor_updatePartner
 #undef actor_initGaugeParams
 #undef side_updateTeamId
-#undef FUN_0018e2e0
+#undef actor_getCharBattleTable11Value
 #undef actor_runCollisionPass
 #undef director_resetSlots
 #undef practice_applySideControl
@@ -217,7 +217,7 @@ extern void side_initDirectorWork(void *a, int b);
 extern void actor_initCommonWork(int a, int b, Obj *p);
 extern void FUN_00160fe0(Obj *p, short a, short b);
 extern float gfx_nextObjDepth(unsigned a, unsigned char b);
-extern int FUN_0018e2e0(unsigned short a);
+extern int actor_getCharBattleTable11Value(unsigned short a);
 extern void actor_initGaugeParams(int a, int b, Obj *p, unsigned char c, unsigned char d);
 extern char *charRes_get(unsigned short a);
 extern void gfx_initSpriteWorkWithData(void *a, void *b, void *c);
@@ -611,7 +611,7 @@ void FUN_0030e8d0(int arg)
             *(float *)&o->i90 = 2.0f;
             *(float *)&o->i94 = 2.0f;
             o->w49c |= 0x100;
-            o->b4a4 = (short)FUN_0018e2e0(o->hea) >> 8;
+            o->b4a4 = (short)actor_getCharBattleTable11Value(o->hea) >> 8;
             actor_initGaugeParams(id, c, o, i, m);
             o->b8c = 60;
             if (i == 0) {

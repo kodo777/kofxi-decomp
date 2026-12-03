@@ -24,7 +24,7 @@
 #define actor_updatePartner FUN_001860f0_shared_h
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
-#define FUN_0018e2e0 FUN_0018e2e0_shared_h
+#define actor_getCharBattleTable11Value FUN_0018e2e0_shared_h
 #define actor_runCollisionPass FUN_001940f0_shared_h
 #define director_resetSlots FUN_00322b60_shared_h
 #define director_setBattleDepthRamp FUN_003231a0_shared_h
@@ -55,7 +55,7 @@
 #undef actor_updatePartner
 #undef actor_initGaugeParams
 #undef side_updateTeamId
-#undef FUN_0018e2e0
+#undef actor_getCharBattleTable11Value
 #undef actor_runCollisionPass
 #undef director_resetSlots
 #undef director_setBattleDepthRamp
@@ -136,7 +136,7 @@ extern void side_initDirectorWork(void *p, int side);
 extern void actor_initCommonWork(int id, int c, ActorI *a);
 extern void FUN_00160fe0(ActorI *a, short b, int c);
 extern float gfx_nextObjDepth(unsigned a, unsigned char b);
-extern short FUN_0018e2e0(unsigned short a);
+extern short actor_getCharBattleTable11Value(unsigned short a);
 extern void actor_initGaugeParams(int id, int c, ActorI *a, unsigned char side, unsigned char m);
 extern void *charRes_get(int);
 extern void gfx_initSpriteWorkWithData(void *, void *, void *);
@@ -412,7 +412,7 @@ void FUN_0030da70(int arg)
             a->f90 = 2.0f;
             a->f94 = 2.0f;
             a->flags49c |= 0x100;
-            a->b4a4 = FUN_0018e2e0(a->hea) >> 8;
+            a->b4a4 = actor_getCharBattleTable11Value(a->hea) >> 8;
             actor_initGaugeParams(id, c, a, k, m);
             a->b8c = 60;
             if (k == 0)
