@@ -18,7 +18,7 @@ extern int g_1d33dc0[];
 extern int g_1d33ba8;
 extern int g_1d33bc0[];
 extern int g_1d320c0;
-extern void FUN_0030a510(int a, Node *n, unsigned int mask);
+extern void stage_collectDrawSubtree(int a, Node *n, unsigned int mask);
 
 /* stage_collectDrawNodes 0x30A620, 272 bytes */
 /* desc: Walks a node and its siblings, entering those matching the layer mask into the opaque or blended draw table. */
@@ -37,6 +37,6 @@ void stage_collectDrawNodes(int a, Node *n, unsigned int mask)
             g_1d33ba8++;
         }
     }
-    if (n->child) FUN_0030a510(a, n->child, mask);
+    if (n->child) stage_collectDrawSubtree(a, n->child, mask);
     if (n->next) stage_collectDrawNodes(a, n->next, mask);
 }

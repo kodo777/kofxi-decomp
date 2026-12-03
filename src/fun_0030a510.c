@@ -19,8 +19,10 @@ extern int g_1d33ba8;
 extern int g_1d33bc0[];
 extern int g_1d320c0;
 
-/* FUN_0030a510 0x30A510, 272 bytes */
-void FUN_0030a510(int a, Node *n, unsigned int mask)
+/* stage_collectDrawSubtree 0x30A510, 272 bytes */
+/* desc: Recursively walks a node subtree (children and siblings) and queues each node matching the mask into one of the two draw
+ * tables; used by stage_collectDrawNodes for child branches. */
+void stage_collectDrawSubtree(int a, Node *n, unsigned int mask)
 {
     Info *info = n->info;
     if (mask & info->flags) {
@@ -35,6 +37,6 @@ void FUN_0030a510(int a, Node *n, unsigned int mask)
             g_1d33ba8++;
         }
     }
-    if (n->child) FUN_0030a510(a, n->child, mask);
-    if (n->next) FUN_0030a510(a, n->next, mask);
+    if (n->child) stage_collectDrawSubtree(a, n->child, mask);
+    if (n->next) stage_collectDrawSubtree(a, n->next, mask);
 }
