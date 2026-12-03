@@ -54,8 +54,9 @@ extern void gfx_addSpriteEntry(EL *l, unsigned short a1, short a2, short a3, flo
         break; \
     }
 
-/* FUN_001338a0 0x1338A0, 1888 bytes */
-void FUN_001338a0(int *arg)
+/* scene_CharaSelectSideSpriteListTask 0x1338A0, 1888 bytes */
+/* desc: Per-side task created by the character select director that builds and draws a sprite list. */
+void scene_CharaSelectSideSpriteListTask(int *arg)
 {
     char buf[104];
     EL l;

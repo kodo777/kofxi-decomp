@@ -31,7 +31,7 @@ int menu_hasAnyCharaUnlock(void);                                               
 void FUN_00132240(void);                                                                   /* 0x132240 */
 unsigned int scene_CharaSelectMoveCursor(int, unsigned short, int);                                       /* 0x132290 */
 void scene_CharaSelectPortraitTask(int *);                                                                  /* 0x1334A0 */
-void FUN_001338a0(int *);                                                                  /* 0x1338A0 */
+void scene_CharaSelectSideSpriteListTask(int *);                                                                  /* 0x1338A0 */
 void scene_CharaSelectPickedTeamTask(int *);                                                                  /* 0x134000 */
 void menu_saveLeaderDoneFlags(void);                                                                   /* 0x134660 */
 void scene_AttractLeaderSel(int);                                                          /* 0x1346C0 */
@@ -42,8 +42,8 @@ void scene_LeaderSelectExit(int);                                               
 void scene_LeaderSelectDirectorLoop(void);                                                                   /* 0x136040 */
 void scene_LeaderSelectRelease(void);                                                                   /* 0x1370B0 */
 void side_resetTeamWithChara(int, int);                                                               /* 0x137130 */
-void FUN_00137ba0(int *);                                                                  /* 0x137BA0 */
-void FUN_00137fc0(int *);                                                                  /* 0x137FC0 */
+void scene_LeaderSelectSideCtrlTask(int *);                                                                  /* 0x137BA0 */
+void scene_LeaderSelectChoiceCtrlTask(int *);                                                                  /* 0x137FC0 */
 void scene_LeaderSelectMemberTask(int *);                                                                  /* 0x1380F0 */
 void scene_LeaderSelectSideSpritesTask(int *);                                                                  /* 0x138C50 */
 void scene_OrderSelect(int);                                                                    /* 0x139440 */
@@ -784,7 +784,7 @@ int side_isMemberFieldNonPositive(unsigned int);                                
 void side_incCounter(unsigned char);                                                       /* 0x18B460 */
 unsigned char side_getMemberM01(unsigned int);                                             /* 0x18B4B0 */
 void actor_turnAround(char *);                                                                 /* 0x18B580 */
-unsigned char FUN_0018b5f0(int);                                                           /* 0x18B5F0 */
+unsigned char side_getCharaFlagIndex(int);                                                           /* 0x18B5F0 */
 unsigned char side_updateTeamId(int);                                                           /* 0x18B7C0 */
 int result_matchClearTeam(int, unsigned char *);                                                    /* 0x18BA10 */
 unsigned char result_getTeamClearVariant(void);                                                          /* 0x18BAC0 */
@@ -821,20 +821,20 @@ void heap_freeAndClear(int *);                                                  
 int file_loadListStep(int *, int);                                                              /* 0x18F4B0 */
 int scene_GamePlayLoadPackImagesStep(void);                                                                    /* 0x18F5F0 */
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
-void FUN_0018f880(void);                                                                   /* 0x18F880 */
+void file_resetExtraBlocks(void);                                                                   /* 0x18F880 */
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
 void FUN_00190c80(int *);                                                                  /* 0x190C80 */
 void FUN_00190d20(int *);                                                                  /* 0x190D20 */
 int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
 signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */
-void FUN_001917c0(void *);                                                                 /* 0x1917C0 */
+void scene_GamePlayStartCtrlTask(void *);                                                                 /* 0x1917C0 */
 void hud_sideMessageTask(void *);                                                                 /* 0x1918C0 */
 void hud_showSideMsgFlag20(int);                                                                    /* 0x191B10 */
 void hud_showSideMsgFlag80(int);                                                                    /* 0x191B60 */
 void hud_showSideMsgFlag100(int);                                                                    /* 0x191BB0 */
 void hud_showSideMsgFlag4(int);                                                                    /* 0x191C00 */
 void FUN_00191d00(Task *);                                                                 /* 0x191D00 */
-void FUN_00191dd0(void *);                                                                 /* 0x191DD0 */
+void hud_koMessageTask(void *);                                                                 /* 0x191DD0 */
 void hud_roundWinnerTask(char *);                                                                 /* 0x192190 */
 void hud_syncComboTaskPause(void);                                                                   /* 0x1924D0 */
 int hud_isVersusMode(void);                                                                    /* 0x192D60 */

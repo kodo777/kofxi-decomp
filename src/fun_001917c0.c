@@ -3,8 +3,9 @@
 int director_isCtrlDone(int a, int b);
 void pause_open();
 
-/* FUN_001917c0 0x1917C0, 256 bytes */
-void FUN_001917c0(void *arg0)
+/* scene_GamePlayStartCtrlTask 0x1917C0, 256 bytes */
+/* desc: Runs the opening director control, then starts the battle BGM, ends itself and opens the pause menu in game mode 8. */
+void scene_GamePlayStartCtrlTask(void *arg0)
 {
     unsigned char *p = *(unsigned char **)((char *)arg0 + 16);
 

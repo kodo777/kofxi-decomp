@@ -3,8 +3,9 @@
 typedef struct { float a, b, c; } Row;
 typedef struct { Row r[2]; } T6;
 
-/* FUN_00137fc0 0x137FC0, 304 bytes */
-void FUN_00137fc0(int *arg0)
+/* scene_LeaderSelectChoiceCtrlTask 0x137FC0, 304 bytes */
+/* desc: Per-side leader select task that creates one director control from a table according to the requested state. */
+void scene_LeaderSelectChoiceCtrlTask(int *arg0)
 {
     T6 v = *(T6 *)g_35dba0;
     unsigned char *p = (unsigned char *)arg0[4];

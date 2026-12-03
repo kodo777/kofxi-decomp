@@ -4,7 +4,7 @@
 #define slots_releaseFirstSix FUN_0014d180_shared_h
 #define FUN_00190c80 FUN_00190c80_shared_h
 #define FUN_00190d20 FUN_00190d20_shared_h
-#define FUN_001917c0 FUN_001917c0_shared_h
+#define scene_GamePlayStartCtrlTask FUN_001917c0_shared_h
 #define hud_sideMessageTask FUN_001918c0_shared_h
 #define scene_GamePlayFightLoop FUN_0030ff20_shared_h
 #define scene_GamePlayStartBgm FUN_00311090_shared_h
@@ -15,7 +15,7 @@
 #undef slots_releaseFirstSix
 #undef FUN_00190c80
 #undef FUN_00190d20
-#undef FUN_001917c0
+#undef scene_GamePlayStartCtrlTask
 #undef hud_sideMessageTask
 #undef scene_GamePlayFightLoop
 #undef scene_GamePlayStartBgm
@@ -33,12 +33,12 @@ extern Rec40 g_bc7_0[4][2];
 extern char s_4036b8[], s_4036c0[], s_4036c8[], s_4036d0[], s_4036d8[];
 extern char s_4036e8[], s_4036f8[], s_403708[], s_403710[];
 extern void FUN_00190f30(void), FUN_001902f0(void), FUN_00190c80(void);
-extern void hud_stockCtrlTask(void), FUN_00190d20(void), FUN_001917c0(void);
+extern void hud_stockCtrlTask(void), FUN_00190d20(void), scene_GamePlayStartCtrlTask(void);
 extern void FUN_00192710(void), hud_sideMessageTask(void), FUN_00192da0(void);
 extern void scene_GamePlayFightLoop(int);
 extern void gfx_resetDepthCounters(void);
 extern void slots_releaseFirstSix(void);
-extern void FUN_0017db00(int);
+extern void side_applyPendingTaskStates(int);
 extern void scene_GamePlayStartBgm(int);
 extern unsigned char g_9b4820;
 extern Task *task_create(void (*fn)(void), char *name, int a, int b, int c);
@@ -122,7 +122,7 @@ void FUN_0030f970(int arg)
         d[3] = 0;
         *(int *)task_create(FUN_00190d20, s_4036c8, 0x42, 4, 0)->data = 0;
         *(int *)task_create(FUN_00190d20, s_4036c8, 0x42, 4, 0)->data = 1L;
-        d = task_create(FUN_001917c0, s_4036d0, 0x39, 3, 0)->data;
+        d = task_create(scene_GamePlayStartCtrlTask, s_4036d0, 0x39, 3, 0)->data;
         d[0] = 0;
         d[1] = 0;
         slots_releaseFirstSix();
@@ -142,7 +142,7 @@ void FUN_0030f970(int arg)
         *(int *)task_create(FUN_00192da0, s_403710, 0x42, 4, 0)->data = 1UL;
         scene_change(scene_GamePlayFightLoop, arg);
     }
-    FUN_0017db00(arg);
+    side_applyPendingTaskStates(arg);
     if (g_9b4820 & 1) {
         if (!(g_1d4d918 & 1)) {
             scene_GamePlayStartBgm(1);

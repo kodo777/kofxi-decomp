@@ -2,8 +2,9 @@
 #include "../include/scene.h"
 
 #pragma opt_unroll_loops off
-/* FUN_0017db00 0x17DB00, 160 bytes */
-void FUN_0017db00(void)
+/* side_applyPendingTaskStates 0x17DB00, 160 bytes */
+/* desc: For both sides, applies a pending request by setting the side task's handler from a table and clearing its state bytes. */
+void side_applyPendingTaskStates(void)
 {
     int i;
     unsigned char f;

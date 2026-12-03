@@ -8,7 +8,7 @@ extern unsigned char g_9bda50;
 extern unsigned char g_9b4820;
 extern short g_9bda68;
 extern unsigned char g_9bdb10;
-extern void FUN_0017db00(int);
+extern void side_applyPendingTaskStates(int);
 extern void FUN_003112f0(void);
 extern int side_countRemainingMembers(unsigned char);
 extern void scene_GamePlayAddWinBonus(int *p);
@@ -25,7 +25,7 @@ void scene_GamePlayRoundResultLoop(int arg0)
     unsigned char t;
 
     gfx_resetDepthCounters();
-    FUN_0017db00(arg0);
+    side_applyPendingTaskStates(arg0);
     if (g_gameMode != 7) {
         FUN_003112f0();
     }

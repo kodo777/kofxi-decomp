@@ -4,7 +4,7 @@ extern int FUN_00353f20(int);
 extern int g_9bda38;
 extern int g_9bda40;
 extern volatile char g_9b4820;
-extern void FUN_0017db00(int);
+extern void side_applyPendingTaskStates(int);
 extern void FUN_003112f0(void);
 
 /* scene_GamePlayRoundEndWaitLoop 0x3103E0, 304 bytes */
@@ -12,7 +12,7 @@ extern void FUN_003112f0(void);
 void scene_GamePlayRoundEndWaitLoop(int arg)
 {
     gfx_resetDepthCounters();
-    FUN_0017db00(arg);
+    side_applyPendingTaskStates(arg);
     FUN_003112f0();
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {

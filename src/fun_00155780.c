@@ -1,7 +1,7 @@
-#define FUN_00155780 FUN_00155780_symbols_h
+#define side_join FUN_00155780_symbols_h
 #include "symbols.h"
 #include "scene.h"
-#undef FUN_00155780
+#undef side_join
 
 extern unsigned char g_9bd9d8;
 extern void FUN_0019f740(int a);
@@ -23,8 +23,9 @@ static inline void FUN_00155780_body(unsigned char s)
     g_9bb820[s] = 0xFF;
 }
 
-/* FUN_00155780 0x155780, 320 bytes */
-void FUN_00155780(int side)
+/* side_join 0x155780, 320 bytes */
+/* desc: Marks a side as joined and active, resets its per-side state and plays the join sound. */
+void side_join(int side)
 {
     FUN_0019f740((unsigned char)side);
     FUN_00155780_body(side);

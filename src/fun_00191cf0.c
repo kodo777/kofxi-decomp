@@ -4,8 +4,9 @@ typedef struct { char pad[1]; unsigned char state; } St191cf0;
 extern int director_isCtrlDone(int, int);
 extern char s_3de8c0[];
 
-/* FUN_00191cf0 0x191CF0, 16 bytes */
-void FUN_00191cf0(void)
+/* hud_showSideMsgFlag40 0x191CF0, 16 bytes */
+/* desc: Side message handler for event flag 0x40, called by hud_sideMessageTask like its sibling flag handlers. */
+void hud_showSideMsgFlag40(void)
 {
     director_createCtrlTask(0x4A, 1, 2);
 }

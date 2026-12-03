@@ -125,12 +125,12 @@ void scene_CharaSelectDirectorLoop(void)
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = director_getSpriteDepth(0x6f, 0);
-        b = task_create(FUN_001338a0, s_3dc518, 12, 12, 0)->work;
+        b = task_create(scene_CharaSelectSideSpriteListTask, s_3dc518, 12, 12, 0)->work;
         b->i0 = 0;
         b->h4 = 0;
         b->h6 = 0;
         b->f8 = director_getSpriteDepth(0x72, 0);
-        b = task_create(FUN_001338a0, s_3dc528, 12, 12, 0)->work;
+        b = task_create(scene_CharaSelectSideSpriteListTask, s_3dc528, 12, 12, 0)->work;
         b->i0 = 1;
         b->h4 = 0;
         b->h6 = 0;

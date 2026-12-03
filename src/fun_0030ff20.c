@@ -8,7 +8,7 @@ extern unsigned char g_9bda50;
 extern unsigned char g_415d20;
 extern char s_403718[], s_403720[];
 extern void FUN_003112f0(void);
-extern void FUN_0017db00(int);
+extern void side_applyPendingTaskStates(int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_003114d0(void);
 
@@ -20,7 +20,7 @@ void scene_GamePlayFightLoop(int arg)
     FUN_0033ae30();
     FUN_003112f0();
     gfx_resetDepthCounters();
-    FUN_0017db00(arg);
+    side_applyPendingTaskStates(arg);
     challenge_updateFight();
     if (g_1d4d918 & 0x80) {
         g_1d4d918 |= 0x100;
@@ -29,7 +29,7 @@ void scene_GamePlayFightLoop(int arg)
         FUN_0014e3f0(0x127, 0);
     }
     if (g_1d4d918 & 0x100) {
-        ((unsigned char *)task_create(FUN_00191dd0, s_403718, 0x39, 3, 0)->work)[1] = 0;
+        ((unsigned char *)task_create(hud_koMessageTask, s_403718, 0x39, 3, 0)->work)[1] = 0;
     } else if (g_1d4d918 & 0x10000) {
         ((unsigned char *)task_create(FUN_00191d00, s_403720, 0x39, 3, 0)->work)[1] = 0;
     }

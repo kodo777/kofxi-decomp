@@ -287,7 +287,7 @@ void FUN_00154ab0(void)
                 bit = 1 << i;
                 if (g_9bdb10 & bit)
                     continue;
-                FUN_00155780(i);
+                side_join(i);
                 side_incContinueCount(i);
                 g_9bdaf8 = 0;
                 g_9bdaf8 |= bit;
@@ -304,7 +304,7 @@ void FUN_00154ab0(void)
                 bit = 1 << i;
                 if (!(g_9bdb10 & bit)) {
                     gfx_setFadeColors(0xff0000, 0xff0000, 0xff0000);
-                    FUN_00155780(i);
+                    side_join(i);
                     side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bdaf8 |= bit;
@@ -347,7 +347,7 @@ void FUN_00154ab0(void)
                     bit = 1 << i;
                     if (g_9bdb10 & bit)
                         continue;
-                    FUN_00155780(i);
+                    side_join(i);
                     side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 8;
@@ -362,7 +362,7 @@ void FUN_00154ab0(void)
                     bit = 1 << i;
                     if (g_9bdb10 & bit)
                         continue;
-                    FUN_00155780(i);
+                    side_join(i);
                     side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 6;
@@ -377,7 +377,7 @@ void FUN_00154ab0(void)
                     bit = 1 << i;
                     if (g_9bdb10 & bit)
                         continue;
-                    FUN_00155780(i);
+                    side_join(i);
                     side_incContinueCount(i);
                     g_9bdaf8 = 0;
                     g_9bda08 = 7;
@@ -396,7 +396,7 @@ void FUN_00154ab0(void)
                 bit = 1 << i;
                 if (g_9bdb10 & bit)
                     continue;
-                FUN_00155780(i);
+                side_join(i);
                 side_incContinueCount(i);
                 g_9bda48 = 0;
                 g_9bdaf8 = 0;
@@ -413,7 +413,7 @@ void FUN_00154ab0(void)
                     continue;
                 if (g_9bdb10 & (1 << i))
                     continue;
-                FUN_00155780(i);
+                side_join(i);
                 side_incContinueCount(i);
                 side_flushPending();
                 break;
@@ -422,7 +422,7 @@ void FUN_00154ab0(void)
                     continue;
                 if (g_9bdb10 & (1 << i))
                     continue;
-                FUN_00155780(i);
+                side_join(i);
                 side_incContinueCount(i);
                 side_flushPending();
                 menu_resetSelectTimers();
@@ -432,7 +432,7 @@ void FUN_00154ab0(void)
                     continue;
                 if (g_9bdb10 & (1 << i))
                     continue;
-                FUN_00155780(i);
+                side_join(i);
                 side_incContinueCount(i);
                 side_setOtherEntryPrompt(i);
                 scene_setNext(scene_CntDemoB);

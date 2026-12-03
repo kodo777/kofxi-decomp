@@ -50,7 +50,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
         FUN_00173890();
         debug_nameStub(g_3d0a18);
         file_freeLoadSlots();
-        FUN_0018f880();
+        file_resetExtraBlocks();
         file_freePackSlot3();
         p = (int *)g_sides;
         for (i = 0; i < 4; i++) {

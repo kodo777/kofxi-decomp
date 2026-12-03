@@ -50,7 +50,7 @@ void scene_GamePlayStartBgm(int arg)
       case 0x13:
 
       case 0x14:
-        t = FUN_0018b5f0(s);
+        t = side_getCharaFlagIndex(s);
         break;
 
     }

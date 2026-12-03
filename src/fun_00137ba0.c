@@ -19,8 +19,9 @@
     p[1]++;                              \
     break;
 
-/* FUN_00137ba0 0x137BA0, 1056 bytes */
-void FUN_00137ba0(int *arg)
+/* scene_LeaderSelectSideCtrlTask 0x137BA0, 1056 bytes */
+/* desc: Per-side leader select task that creates and kills director controls according to its state byte. */
+void scene_LeaderSelectSideCtrlTask(int *arg)
 {
     char *p = (char *)arg[4];
 

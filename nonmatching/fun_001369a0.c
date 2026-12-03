@@ -118,7 +118,7 @@ void FUN_001369a0(void)
                     g_415c30[e->i][e->j] = t;
                 }
             }
-            t = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
+            t = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
             d = t->work;
             d->b0 = 0;
             d->b1 = -1;
@@ -128,7 +128,7 @@ void FUN_001369a0(void)
             d->b92 = 0;
             d->h90 = 0xf8;
             g_415c48 = t;
-            t = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
+            t = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
             d = t->work;
             d->b0 = 1;
             d->b1 = -1;
@@ -138,7 +138,7 @@ void FUN_001369a0(void)
             d->b92 = 2;
             d->h90 = 0xf8;
             g_415c4c = t;
-            t = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
+            t = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
             d = t->work;
             d->b0 = 0;
             d->b1 = 0;
@@ -146,7 +146,7 @@ void FUN_001369a0(void)
             d->h6 = 0x199;
             d->w8 = 0x41700000;
             g_415c08[d->b0] = t;
-            t = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
+            t = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
             d = t->work;
             d->b0 = 1;
             d->b1 = 0;

@@ -16,7 +16,7 @@ void net_startMatchModeSetup(int arg0)
     pool_resetSlots9eb900();
     file_resetSceneResources();
     g_9bd9c0 = 0;
-    FUN_00155780(arg0);
+    side_join(arg0);
     g_9bdae0 |= 2;
     FUN_002099d0(scene_ModeSetup);
 }

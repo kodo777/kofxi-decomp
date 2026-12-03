@@ -172,7 +172,7 @@ void scene_LeaderSelectDirectorLoop(void)
         {
             Task *t0;
             Pe *pe;
-            t0 = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
+            t0 = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
             pe = t0->work;
             pe->b0 = 0;
             pe->b1 = -1;
@@ -182,7 +182,7 @@ void scene_LeaderSelectDirectorLoop(void)
             pe->b92 = 0;
             pe->s90 = 0xF8;
             g_415c48 = t0;
-            t0 = task_create(FUN_00137ba0, s_3dc688, 14, 0x94, 0);
+            t0 = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
             pe = t0->work;
             pe->b0 = 1;
             pe->b1 = -1;
@@ -196,7 +196,7 @@ void scene_LeaderSelectDirectorLoop(void)
         {
             Task *t0;
             Pc *pc;
-            t0 = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
+            t0 = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
             pc = t0->work;
             pc->b0 = 0;
             pc->b1 = 0;
@@ -204,7 +204,7 @@ void scene_LeaderSelectDirectorLoop(void)
             pc->s6 = 0x199;
             pc->f8 = 0x41700000;
             g_415c08[pc->b0] = t0;
-            t0 = task_create(FUN_00137fc0, s_3dc688, 15, 0x90, 0);
+            t0 = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
             pc = t0->work;
             pc->b0 = 1;
             pc->b1 = 0;

@@ -6,8 +6,9 @@ extern unsigned int g_411d18;
 extern char s_3de8c0[];
 extern int director_isCtrlDone(int a, int b);
 
-/* FUN_00191dd0 0x191DD0, 960 bytes */
-void FUN_00191dd0(void *arg)
+/* hud_koMessageTask 0x191DD0, 960 bytes */
+/* desc: Task created with the KO name that shows the knockout message control and then creates the round winner task. */
+void hud_koMessageTask(void *arg)
 {
     unsigned char *p = *(unsigned char **)((char *)arg + 0x10);
     switch ((unsigned char)p[1]) {

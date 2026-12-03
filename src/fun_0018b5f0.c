@@ -2,8 +2,9 @@
 
 extern struct { unsigned v : 24; unsigned pad : 8; } D_364120[];
 
-/* FUN_0018b5f0 0x18B5F0, 464 bytes */
-unsigned char FUN_0018b5f0(int s)
+/* side_getCharaFlagIndex 0x18B5F0, 464 bytes */
+/* desc: Returns the bit index of the table flag belonging to the side's current character, used when starting the battle BGM. */
+unsigned char side_getCharaFlagIndex(int s)
 {
     unsigned char *p;
     unsigned v;

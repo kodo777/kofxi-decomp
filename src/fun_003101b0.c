@@ -3,7 +3,7 @@
 extern int g_9bda38;
 extern int g_9bda40;
 extern unsigned char g_9bda50;
-extern void FUN_0017db00(int);
+extern void side_applyPendingTaskStates(int);
 extern void FUN_003112f0(int);
 extern unsigned char *FUN_0018a040(int);
 
@@ -16,7 +16,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
 
     FUN_003112f0(arg);
     gfx_resetDepthCounters();
-    FUN_0017db00(arg);
+    side_applyPendingTaskStates(arg);
     if (g_sceneId == 0x102) {
         if (--g_9bda38 <= 0) {
             scene_change(scene_GamePlayRoundEndWaitLoop, arg);

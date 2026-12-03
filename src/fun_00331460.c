@@ -20,7 +20,7 @@ void scene_MainMenuStartMode(signed char p)
     case 6:
         gfx_initUiQuadBuffers();
         FUN_00154800();
-        FUN_00155780(p);
+        side_join(p);
         g_9bdae0 |= 2;
         g_9e9718 = 0;
         stage_releaseResources();
@@ -33,8 +33,8 @@ void scene_MainMenuStartMode(signed char p)
     case 5:
     case 8:
         gfx_initUiQuadBuffers();
-        FUN_00155780(0);
-        FUN_00155780(1);
+        side_join(0);
+        side_join(1);
         g_9bdae0 |= 2;
         g_9e9748 = p;
         g_practiceSaved.o0 = g_practice.o0;
