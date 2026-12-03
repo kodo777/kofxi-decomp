@@ -13,7 +13,8 @@ extern MenuText *g_3d4078;
 extern char s_3d83d0[], s_3d84f0[], s_3d86e0[], s_3d86d0[], s_3d86f0[];
 extern void FUN_0020df80(char *a, char *b);
 
-void FUN_0034b870(void)
+/* desc: Draws the text fields of the g_3d4078 record, each group gated by a flag in the record. */
+void net_drawInfoPanel(void)
 {
     FUN_0020a460();
     FUN_0020e310(s_3d83d0, s_3d84f0);

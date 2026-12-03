@@ -14,8 +14,9 @@ extern char g_3d4530[];
 struct SV { int a; int b[16]; int c; int d; int e[16]; int f; };
 extern struct SV g_1dedddc0;
 
-/* FUN_003507e0 0x3507E0 */
-void FUN_003507e0(void)
+/* net_roomInfoAwaitAfterFade 0x3507E0 */
+/* desc: After the slow screen exit, waits for the reply carrying the room information in FUN_00350850. */
+void net_roomInfoAwaitAfterFade(void)
 {
     net_setAwaitReplyNext(FUN_00350850);
 }

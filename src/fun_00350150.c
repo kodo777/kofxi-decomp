@@ -9,8 +9,9 @@ extern char s_4050c0[];
 extern char s_4050d0[];
 extern void FUN_0010f948(char *s);   /* 0x3503F0 */
 
-/* FUN_00350150 0x350150, 256 bytes */
-void FUN_00350150(void)
+/* net_createRoomReply 0x350150, 256 bytes */
+/* desc: Takes the new room id from the reply to the 0x1110 packet and sends the 0x1120 request for it. */
+void net_createRoomReply(void)
 {
     int buf[21];
     int v;

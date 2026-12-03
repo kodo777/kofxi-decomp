@@ -15,5 +15,5 @@ void net_roomInfoAwaitReply(void)
 void FUN_003507b0(void)
 {
     FUN_0010f948(s_405320);
-    net_startScreenExitSlowFade(FUN_003507e0);
+    net_startScreenExitSlowFade(net_roomInfoAwaitAfterFade);
 }

@@ -222,7 +222,7 @@ extern int g_1de4358;      /* 0x1DE4358 */
 extern int g_1de4360;      /* 0x1DE4360 */
 extern int g_1de4378;      /* 0x1DE4378 */
 extern int g_1de4370;      /* 0x1DE4370 */
-void FUN_0034ecb0(void);   /* 0x34ECB0 */
+void net_roomListReply(void);   /* 0x34ECB0 */
 void FUN_0034f790(void);   /* 0x34F790 */
 extern int g_1dfbe70;      /* 0x1DFBE70 */
 extern int g_1ddeab8;      /* 0x1DDEAB8 */

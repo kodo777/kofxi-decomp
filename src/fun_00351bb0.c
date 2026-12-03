@@ -11,8 +11,10 @@ extern void (*g_1dfbe80)(void);
 extern int FUN_002eda40(char *a, char *b);
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_00351bb0 0x351BB0, 208 bytes */
-void FUN_00351bb0(void)
+/* net_battleStartWaitLoop 0x351BB0, 208 bytes */
+/* desc: Waits for the ready state set up by net_battleStartInit, then resets fight state and continues, aborting after 1800
+ * frames. */
+void net_battleStartWaitLoop(void)
 {
     if (FUN_002eda40(s_1ddfe60, s_1ddfe58) == 7) {
         g_9e9478 = 0xFF000000;

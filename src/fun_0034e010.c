@@ -28,5 +28,5 @@ void func_0034E060(int unused)
     FUN_00127120(&buf[1], g_1dedda0, 32);
     FUN_00129f70(&buf[9], g_405200);
     FUN_0020fe58(g_1ddeab8, 0x1010, buf, 44);
-    net_setAwaitReplyNext((void *)FUN_0034e0e0);
+    net_setAwaitReplyNext((void *)net_requestRoomList);
 }

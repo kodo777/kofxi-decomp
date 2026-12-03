@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0034f710 0x34F710, 128 bytes */
-void FUN_0034f710(void)
+/* net_autoMatchRequestPage 0x34F710, 128 bytes */
+/* desc: Requests the 20-entry room page g_1de4370 for the auto-match search handled by FUN_0034f790. */
+void net_autoMatchRequestPage(void)
 {
     int buf[3];
     FUN_001272d8(buf, 0, 12);

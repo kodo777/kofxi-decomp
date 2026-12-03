@@ -47,8 +47,8 @@ extern unsigned char net_getNameListFlags(void *a);
 extern int net_isNameInList(int n, void *p);
 extern unsigned char net_getNameListFlagsFiltered(void *a);
 extern void net_sendCreateRoomRequest(void);
-extern void FUN_0034fc60(void);
-extern void FUN_00350150(void);
+extern void net_autoMatchRetryRequestPage(void);
+extern void net_createRoomReply(void);
 extern void FUN_002099d0(void (*cb)(void));
 extern void FUN_00127120(void *dst, void *src, int n);
 extern void clearBuf_1de4380(void);
@@ -140,10 +140,10 @@ void FUN_0034fce0(void)
         pk.v = k;
         FUN_00129f70(pk.s, s_9e9550);
         FUN_0020fe58(g_1ddeab8, 0x1110, &pk, 0x37c);
-        net_setAwaitReplyNext(FUN_00350150);
+        net_setAwaitReplyNext(net_createRoomReply);
     } else {
         g_1de4370 += 1;
-        FUN_002099d0(FUN_0034fc60);
+        FUN_002099d0(net_autoMatchRetryRequestPage);
     }
 }
 #pragma pop

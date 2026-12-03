@@ -14,6 +14,6 @@ void net_resultSendWaitLoop(void)
         g_1ddeab8 = (int)&g_1ddff88;
         g_1ddead0 = (int)&g_3d4420;
         g_3d40a0 = (int)&g_1de21d0;
-        FUN_002099d0(FUN_0034ddd0);
+        FUN_002099d0(net_sendBattleResult);
     }
 }

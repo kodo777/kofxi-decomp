@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0034e0e0 0x34E0E0, 128 bytes */
-void FUN_0034e0e0(void)
+/* net_requestRoomList 0x34E0E0, 128 bytes */
+/* desc: Resets the page and cursor and requests the first seven-entry page of the room list. */
+void net_requestRoomList(void)
 {
     int buf[3];
     g_1de4370 = 0;
@@ -11,5 +12,5 @@ void FUN_0034e0e0(void)
     buf[1] = 1;
     buf[2] = 7;
     FUN_0020fe58(g_1ddeab8, 0x1410, buf, 12);
-    net_setAwaitReplyNext(FUN_0034ecb0);
+    net_setAwaitReplyNext(net_roomListReply);
 }

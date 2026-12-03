@@ -8,8 +8,9 @@ extern int g_1de4368;
 extern char *g_3d4088;
 extern int g_1dedddc0[];
 
-/* FUN_0034ecb0 0x34ECB0, 592 bytes */
-void FUN_0034ecb0(void)
+/* net_roomListReply 0x34ECB0, 592 bytes */
+/* desc: Parses the room list reply into g_3d4088 entries and enters or resumes the room list screen. */
+void net_roomListReply(void)
 {
     int i;
     struct { int a; int n; } *b = (void *)g_1dedddc0;
@@ -54,7 +55,7 @@ void FUN_0034ecb0(void)
         }
     } else if (a < g_1de4370) {
         g_1de4370 = a;
-        FUN_002099d0(FUN_0034e160, a);
+        FUN_002099d0(net_requestRoomListPage, a);
         return;
     }
     g_1dfbe90 = 0;

@@ -1,8 +1,9 @@
 #include "symbols.h"
 void FUN_0034fce0(void);
 
-/* FUN_0034fc60 0x34FC60, 128 bytes */
-void FUN_0034fc60(void)
+/* net_autoMatchRetryRequestPage 0x34FC60, 128 bytes */
+/* desc: Requests a 20-entry room page for the second auto-match search handled by FUN_0034fce0. */
+void net_autoMatchRetryRequestPage(void)
 {
     int buf[3];
 

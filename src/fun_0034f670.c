@@ -3,8 +3,9 @@
 extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_0010f948(char *s, int a);
 
-/* FUN_0034f670 0x34F670, 160 bytes */
-void FUN_0034f670(void)
+/* net_autoMatchInit 0x34F670, 160 bytes */
+/* desc: Resets the auto-match pass counter g_1dfbe70 and requests the first 20-entry room page. */
+void net_autoMatchInit(void)
 {
     g_1dfbe70 = 0;
     FUN_002099d0(FUN_0034f690);

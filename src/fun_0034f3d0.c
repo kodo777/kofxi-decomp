@@ -7,8 +7,9 @@ extern char *g_3d4088;
 extern void FUN_0020d6c0(void *, void *);
 extern void FUN_002099d0(void *);
 
-/* FUN_0034f3d0 0x34F3D0, 400 bytes */
-void FUN_0034f3d0(void)
+/* net_findRoomReply 0x34F3D0, 400 bytes */
+/* desc: Parses a 20-entry room page, looks for the id g_3d40b0 and goes to search found, the next page or not found. */
+void net_findRoomReply(void)
 {
     int i;
     struct Hdr *h = (struct Hdr *)g_1dedddc0;

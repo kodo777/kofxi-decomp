@@ -4,8 +4,8 @@ extern unsigned short g_1dfbe96;
 extern void FUN_002099d0(SceneFn fn);
 extern void net_serverEntryFailConfirmInit(int);
 extern void net_categoryEnterFailConfirmInit(int);
-extern void FUN_0034f670(int);
-extern void FUN_0034f340(int);
+extern void net_autoMatchInit(int);
+extern void net_findRoomInit(int);
 
 /* net_awaitReplyLoop 0x3470C0, 416 bytes */
 /* desc: waits for the server reply, dispatches to a handler by reply code or the stored next state, and aborts on error or timeout */
@@ -23,9 +23,9 @@ void net_awaitReplyLoop(void)
                     return;
                 } else if (g_1ddfe72 == 0x1121) {
                     if (g_1dedd90 && g_1dfbea9)
-                        FUN_002099d0(FUN_0034f670);
+                        FUN_002099d0(net_autoMatchInit);
                     else
-                        FUN_002099d0(FUN_0034f340);
+                        FUN_002099d0(net_findRoomInit);
                     return;
                 } else {
                     net_abortSession(15);

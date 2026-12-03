@@ -7,11 +7,11 @@ extern int FUN_001a3420(int, int, int);
 extern int menu_stepIndexUpDown(int, int, int);
 extern void net_startScreenExit(void *);
 extern void net_searchFoundInit(void);
-extern void FUN_0034f5a0(void);
-extern void FUN_0034f670(void);
-extern void FUN_00350150(void);
+extern void net_roomUnavailableInit(void);
+extern void net_autoMatchInit(void);
+extern void net_createRoomReply(void);
 extern void net_sendCreateRoomRequest(void);
-extern void FUN_0034e160(void);
+extern void net_requestRoomListPage(void);
 extern void FUN_003507f0(void);
 extern char s_9e9550[];
 extern int g_1de4368;
@@ -29,7 +29,7 @@ void FUN_0034ef00(void)
 
     (*(volatile unsigned short *)&g_1dfbe90)++;
     if (*(volatile unsigned short *)&g_1dfbe90 >= 300) {
-        FUN_002099d0(FUN_0034e160);
+        FUN_002099d0(net_requestRoomListPage);
         return;
     }
     s1 = FUN_001a3420(3, 2, 0) & 0xFFFF;
@@ -51,7 +51,7 @@ void FUN_0034ef00(void)
         }
     }
     if (s0 != g_1de4370) {
-        FUN_002099d0(FUN_0034e160);
+        FUN_002099d0(net_requestRoomListPage);
         return;
     }
     cnt = 0;
@@ -71,7 +71,7 @@ void FUN_0034ef00(void)
             FUN_0014e3f0(0x126, 0);
             if (g_1dedd90 != 0 && g_1dfbea9 != 0) {
                 g_1dfbe70 = 0;
-                FUN_002099d0(FUN_0034f670);
+                FUN_002099d0(net_autoMatchInit);
                 return;
             }
             FUN_001272d8(buf, 0, 0x37C);
@@ -87,7 +87,7 @@ void FUN_0034ef00(void)
             buf[0xdc / 4] = w;
             FUN_00129f70(&buf[0x50 / 4], s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, buf, 0x37C);
-            net_setAwaitReplyNext(FUN_00350150);
+            net_setAwaitReplyNext(net_createRoomReply);
         } else if (*(unsigned char *)(q + 0x41) == 0) {
             if (a == 1) {
                 int off;
@@ -110,7 +110,7 @@ void FUN_0034ef00(void)
             if (a != 0) FUN_002099d0(net_searchFoundInit);
             return;
         } else {
-            FUN_002099d0(FUN_0034f5a0);
+            FUN_002099d0(net_roomUnavailableInit);
             return;
         }
         return;

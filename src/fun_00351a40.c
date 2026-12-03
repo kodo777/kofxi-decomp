@@ -44,5 +44,5 @@ void net_battleStartInit(void)
         }
     }
     FUN_002ec430();
-    FUN_002099d0((void *)FUN_00351bb0);
+    FUN_002099d0((void *)net_battleStartWaitLoop);
 }

@@ -12,8 +12,9 @@ extern char s_405280[];
 extern void FUN_0010f948(char *s, ...);
 extern void *FUN_00127120(void *d, const void *s, int n);
 
-/* FUN_0034ddd0 0x34DDD0, 448 bytes */
-void FUN_0034ddd0(void)
+/* net_sendBattleResult 0x34DDD0, 448 bytes */
+/* desc: Builds and sends the 0x1160 packet from the post-battle sequence and awaits the reply in net_resultAwaitSecondReply. */
+void net_sendBattleResult(void)
 {
     int pkt[21];
     int n;

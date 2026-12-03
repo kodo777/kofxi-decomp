@@ -39,5 +39,5 @@ void func_003505E0(void)
     if (g_1dfbea9)
         net_setAwaitReplyNext(net_beginCloseSession);
     else
-        net_setAwaitReplyNext(FUN_0034e0e0);
+        net_setAwaitReplyNext(net_requestRoomList);
 }

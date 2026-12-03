@@ -18,9 +18,9 @@ extern unsigned char net_getNameListFlagsFiltered(void *);
 extern void FUN_002099d0(void *);
 extern void *FUN_00127120(void *, void *, int);
 extern void net_sendCreateRoomRequest(void);
-extern void FUN_0034fc60(void);
-extern void FUN_00350150(void);
-extern void FUN_0034f710(void);
+extern void net_autoMatchRetryRequestPage(void);
+extern void net_createRoomReply(void);
+extern void net_autoMatchRequestPage(void);
 
 /* FUN_0034f790 0x34F790, 1232 bytes */
 void FUN_0034f790(void)
@@ -91,7 +91,7 @@ void FUN_0034f790(void)
     } else if (g_1de4370 == g_1de4368) {
         if (g_1dfbeab == 2) {
             g_1de4370 = 0;
-            FUN_002099d0(FUN_0034fc60);
+            FUN_002099d0(net_autoMatchRetryRequestPage);
         } else {
             int sp[0xdf];
             unsigned char v = g_1dedd90 == 0 ? g_9e94f0 : g_9e94f8;
@@ -103,10 +103,10 @@ void FUN_0034f790(void)
             sp[0x37] = ((((((sp[1] + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
             FUN_00129f70((char *)sp + 0x50, s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, sp, 0x37c);
-            net_setAwaitReplyNext(FUN_00350150);
+            net_setAwaitReplyNext(net_createRoomReply);
         }
     } else {
         g_1de4370++;
-        FUN_002099d0(FUN_0034f710);
+        FUN_002099d0(net_autoMatchRequestPage);
     }
 }

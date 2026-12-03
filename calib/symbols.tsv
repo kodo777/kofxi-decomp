@@ -1225,7 +1225,7 @@
 0x9bd514	g_9bd514	-
 0x348590	net_lobbyConnectStart	likely
 0x350850	FUN_00350850	-
-0x3507e0	FUN_003507e0	-
+0x3507e0	net_roomInfoAwaitAfterFade	guess
 0x3507b0	FUN_003507b0	-
 0x405320	s_405320	-
 0x405340	s_405340	-
@@ -1733,7 +1733,7 @@
 0x1a4910	net_loadBbmMenuData	likely
 0x3433f0	FUN_003433f0	-
 0x3506e0	net_beginCloseSession	guess
-0x34e0e0	FUN_0034e0e0	-
+0x34e0e0	net_requestRoomList	likely
 0x3d9724	g_3d9724	-
 0x3d9730	g_3d9730	-
 0x3d973c	g_3d973c	-
@@ -2184,7 +2184,7 @@
 0x360d60	g_360d60	-
 0x360d64	g_360d64	-
 0x360d68	g_360d68	-
-0x34e160	FUN_0034e160	-
+0x34e160	net_requestRoomListPage	likely
 0x34e790	net_roomListDrawTask	guess
 0x34e2b0	FUN_0034e2b0	-
 0x34ef00	FUN_0034ef00	-
@@ -5022,3 +5022,14 @@
 0x34b300	net_categoryEnterReply	likely
 0x34b530	net_drawEntryTable	guess
 0x34b6c0	net_drawEntryTableWide	guess
+0x34b870	net_drawInfoPanel	guess
+0x34ddd0	net_sendBattleResult	likely
+0x34ecb0	net_roomListReply	likely
+0x34f340	net_findRoomInit	likely
+0x34f3d0	net_findRoomReply	likely
+0x34f5a0	net_roomUnavailableInit	guess
+0x34f670	net_autoMatchInit	likely
+0x34f710	net_autoMatchRequestPage	likely
+0x34fc60	net_autoMatchRetryRequestPage	likely
+0x350150	net_createRoomReply	likely
+0x351bb0	net_battleStartWaitLoop	likely
