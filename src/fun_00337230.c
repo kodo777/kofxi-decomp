@@ -3,7 +3,7 @@ extern int FUN_00128ef8(void);
 extern void pad_feedSlotCommand(int a, int b, int c, int d);
 extern void practice_updateDummyJump(int a, char *o);
 extern void com_startComboOp(int a, char *o);
-extern int FUN_0018a040(int a);
+extern int side_getPointActorByIndex(int a);
 extern int FUN_001a3420(int a, int b, int c);
 
 #define OI(off) (*(int *)(o + (off)))
@@ -115,7 +115,7 @@ void practice_applyDummyAction(char *o)
         case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 9: case 10:
             if (OI(0x494) & 1) {
                 if (((OU(0x538) & 0xf0000) >> 16) != 8) {
-                    FUN_0018a040(g_9e9748 ^ 1);
+                    side_getPointActorByIndex(g_9e9748 ^ 1);
                     if (OI(0x490) & 0x2000) {
                         t = OI(0x1c);
                         if (t < 0) {

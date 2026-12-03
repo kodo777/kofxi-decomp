@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern unsigned char *FUN_0018a040();
+extern unsigned char *side_getPointActorByIndex();
 extern void obj_dispatchFlagHandlers();
 
 typedef struct {
@@ -32,7 +32,7 @@ int challenge_judgeWinFoeBoostOwnS15a(void)
     }
     else
     {
-      unsigned char *o = FUN_0018a040(g_9e9720 ^ 1);
+      unsigned char *o = side_getPointActorByIndex(g_9e9720 ^ 1);
       if (o[0xf7] == 0)
       {
         obj_dispatchFlagHandlers(o, 0x5000000);

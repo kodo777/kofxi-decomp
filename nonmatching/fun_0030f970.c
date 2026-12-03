@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_resetDepthCounters FUN_0012f960_shared_h
 #define slots_releaseFirstSix FUN_0014d180_shared_h
-#define FUN_00190c80 FUN_00190c80_shared_h
+#define hud_sideGaugeBarsTask FUN_00190c80_shared_h
 #define FUN_00190d20 FUN_00190d20_shared_h
 #define scene_GamePlayStartCtrlTask FUN_001917c0_shared_h
 #define hud_sideMessageTask FUN_001918c0_shared_h
@@ -13,7 +13,7 @@
 #include "symbols.h"
 #undef gfx_resetDepthCounters
 #undef slots_releaseFirstSix
-#undef FUN_00190c80
+#undef hud_sideGaugeBarsTask
 #undef FUN_00190d20
 #undef scene_GamePlayStartCtrlTask
 #undef hud_sideMessageTask
@@ -32,7 +32,7 @@ extern Rec40 g_bc1_0[4][3];
 extern Rec40 g_bc7_0[4][2];
 extern char s_4036b8[], s_4036c0[], s_4036c8[], s_4036d0[], s_4036d8[];
 extern char s_4036e8[], s_4036f8[], s_403708[], s_403710[];
-extern void FUN_00190f30(void), FUN_001902f0(void), FUN_00190c80(void);
+extern void FUN_00190f30(void), FUN_001902f0(void), hud_sideGaugeBarsTask(void);
 extern void hud_stockCtrlTask(void), FUN_00190d20(void), scene_GamePlayStartCtrlTask(void);
 extern void FUN_00192710(void), hud_sideMessageTask(void), FUN_00192da0(void);
 extern void scene_GamePlayFightLoop(int);
@@ -95,7 +95,7 @@ void FUN_0030f970(int arg)
         *(volatile int *)(d + 0x18) = 0x416f3333;
         *(volatile int *)(d + 0xc) = -1;
         d[0xb8] = 0;
-        *(volatile int *)task_create(FUN_00190c80, s_4036c8, 0x42, 4, 0)->data = 0;
+        *(volatile int *)task_create(hud_sideGaugeBarsTask, s_4036c8, 0x42, 4, 0)->data = 0;
         d = task_create(FUN_001902f0, s_4036c0, 0x39, 0xbc, 0)->data;
         *(volatile int *)(d + 8) = 1;
         *(volatile short *)(d + 0x14) = 0x280;
@@ -103,7 +103,7 @@ void FUN_0030f970(int arg)
         *(volatile int *)(d + 0x18) = 0x416f3333;
         *(volatile int *)(d + 0xc) = -1;
         d[0xb8] = 0;
-        *(int *)task_create(FUN_00190c80, s_4036c8, 0x42, 4, 0)->data = 1U;
+        *(int *)task_create(hud_sideGaugeBarsTask, s_4036c8, 0x42, 4, 0)->data = 1U;
         d = task_create(hud_stockCtrlTask, s_4036c8, 0x39, 0x14, 0)->data;
         d[5] = 0xff; d[6] = 0xff; d[7] = 0xff; d[8] = 0xff;
         *(volatile int *)(d + 0xc) = 0;

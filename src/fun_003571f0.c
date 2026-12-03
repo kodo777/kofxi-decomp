@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern unsigned char *FUN_0018a040(int i);
+extern unsigned char *side_getPointActorByIndex(int i);
 
 /* challenge_judgeWinFoeBoostByChara 0x3571F0, 416 bytes */
 /* desc: Challenge handler that gives the opponent flag effects chosen by its character value and fills its gauges. */
@@ -20,7 +20,7 @@ void challenge_judgeWinFoeBoostByChara(void)
             (*(unsigned char *)&g_challenge.step) = st + 1;
         break;
     case 2:
-        o = FUN_0018a040(g_9e9720 ^ 1);
+        o = side_getPointActorByIndex(g_9e9720 ^ 1);
         k = g_sides[g_9e9720 ^ 1].member[g_sides[g_9e9720 ^ 1].b03].m01;
         if (k == 4) {
             if (o[0xF7] == 0) {

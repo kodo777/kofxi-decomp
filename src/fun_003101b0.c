@@ -5,7 +5,7 @@ extern int g_9bda40;
 extern unsigned char g_9bda50;
 extern void side_applyPendingTaskStates(int);
 extern void FUN_003112f0(int);
-extern unsigned char *FUN_0018a040(int);
+extern unsigned char *side_getPointActorByIndex(int);
 
 /* scene_GamePlayFinishPoseLoop 0x3101B0, 560 bytes */
 /* desc: After the round is decided, sets the winner and loser states and waits before the next round-end state. */
@@ -31,7 +31,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
             switch (g_9bda50) {
             case 0:
                 g_sides[0].member[g_sides[0].b03].m18 = 1;
-                o = FUN_0018a040(1);
+                o = side_getPointActorByIndex(1);
                 if (o) {
                     o[0x8c] &= 3;
                     o[0x8c] |= 0x3c;
@@ -39,7 +39,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
                 break;
             case 1:
                 g_sides[1].member[g_sides[1].b03].m18 = 1;
-                o = FUN_0018a040(0);
+                o = side_getPointActorByIndex(0);
                 if (o) {
                     o[0x8c] &= 3;
                     o[0x8c] |= 0x3c;

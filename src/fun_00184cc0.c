@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0018a040(int i);
+extern int side_getPointActorByIndex(int i);
 extern void com_update(int o);
 
 /* com_updateMemberControl 0x184CC0, 224 bytes */
@@ -10,7 +10,7 @@ void com_updateMemberControl(char *a0)
     unsigned char *p = (unsigned char *)side_getSlot1Actor(*q);
     char *o;
     if (p == 0) return;
-    o = (char *)FUN_0018a040(*q);
+    o = (char *)side_getPointActorByIndex(*q);
     if (o == 0) return;
     if ((*(int *)(o + 220) & 0x200) == 0) return;
     if (g_9ba208 & 0x8000) return;

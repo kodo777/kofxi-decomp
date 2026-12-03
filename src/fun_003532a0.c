@@ -7,7 +7,7 @@ typedef struct TaskP { char b0; char b1; char pad[0x12]; int w14; } TaskP;
 
 extern unsigned char (*g_3d9870[])(void);
 extern unsigned char (*g_1dfbf20)(void);
-extern void FUN_00353ec0(int);
+extern void challenge_setActorClearFlags(int);
 extern char s_405580[];
 
 /* challenge_updateFight 0x3532A0, 464 bytes */
@@ -47,7 +47,7 @@ void challenge_updateFight(void)
             }
             break;
         case 2:
-            FUN_00353ec0(2);
+            challenge_setActorClearFlags(2);
             break;
         }
     }

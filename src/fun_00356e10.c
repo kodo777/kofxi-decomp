@@ -8,7 +8,7 @@ typedef struct Obj49C {
     unsigned int f49c;
 } Obj49C;
 
-extern Obj49C *FUN_0018a040(int a, int b, int c, int d);
+extern Obj49C *side_getPointActorByIndex(int a, int b, int c, int d);
 extern void array_setS16(short *arr, int idx, short val);
 
 /* challenge_judgeWinActorFlag80 0x356E10, 176 bytes */
@@ -28,7 +28,7 @@ Obj49C *challenge_judgeWinActorFlag80(void)
         t = (*(int *)&g_challenge.flags) | 0x80;
         (*(int *)&g_challenge.flags) = t | b;
         (*(int *)&g_challenge.flags) |= a;
-        p = FUN_0018a040(g_9e9720, a, b, t);
+        p = side_getPointActorByIndex(g_9e9720, a, b, t);
         if (p == 0) {
             return 0;
         }

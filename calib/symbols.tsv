@@ -5064,3 +5064,6 @@
 0x19f5a0	mem_setHalves	likely
 0x19f5c0	mem_setBlocks32	likely
 0x19f720	result_writeRecordNull	guess
+0x18a040	side_getPointActorByIndex	confirmed
+0x190c80	hud_sideGaugeBarsTask	likely
+0x353ec0	challenge_setActorClearFlags	guess

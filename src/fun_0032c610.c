@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern short *FUN_0018a040(int i);
+extern short *side_getPointActorByIndex(int i);
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* obj_scriptOpJumpIfPlayerCrossedX 0x32C610, 224 bytes */
@@ -17,7 +17,7 @@ int obj_scriptOpJumpIfPlayerCrossedX(unsigned short *a, char *b)
   y = a[1];
   do
   {
-    short *p = FUN_0018a040(i);
+    short *p = side_getPointActorByIndex(i);
     if (p)
     {
       short lo = p[0];

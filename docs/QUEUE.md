@@ -1160,7 +1160,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1148 | 0x189ec0 | side_getSlot1ActorById | 48 | rest | calls1 | 00189e60 | matched | src/fun_00189ec0.c |
 | 1149 | 0x189ef0 | side_getSlot1Actor | 48 | rest | calls1 | 00189e90 | matched | src/fun_00189ef0.c |
 | 1150 | 0x18a010 | side_getPointActor | 48 | rest | calls1 | 00189f60 | matched | src/fun_0018a010.c |
-| 1151 | 0x18a040 | FUN_0018a040 | 48 | rest | calls1 | 00189fb0 | matched | src/fun_0018a040.c |
+| 1151 | 0x18a040 | side_getPointActorByIndex | 48 | rest | calls1 | 00189fb0 | matched | src/fun_0018a040.c |
 | 1152 | 0x18a070 | side_getOpponentActor | 48 | rest | calls2 | 00189e10 00189fb0 | matched | src/fun_0018a070.c |
 | 1153 | 0x18c060 | actor_getAttackParam9 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
 | 1154 | 0x18d6c0 | scene_GamePlayBindPackEntry5 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d6c0.c |
@@ -1576,7 +1576,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1564 | 0x34a160 | net_listDeleteConfirmInit | 96 | rest | calls3 | 001a48c0 002099d0 task_setOrCreate | matched | src/fun_0034a160.c |
 | 1565 | 0x3508e0 | net_sendRoomEnterRequest | 96 | rest | calls3 | 001272d8 0020fe58 00347260 | matched | src/fun_003508e0.c |
 | 1566 | 0x352ee0 | FUN_00352ee0 | 96 | rest | calls1,rodata2 | 00302c50 | matched | src/fun_00352ee0.c |
-| 1567 | 0x353ec0 | FUN_00353ec0 | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
+| 1567 | 0x353ec0 | challenge_setActorClearFlags | 96 | rest | calls2 | array_setS16 0018a040 | matched | src/fun_00353ec0.c |
 | 1568 | 0x357f30 | unlock_queueForChara | 96 | rest | calls1,rodata1 | 00357ec0 | matched | src/fun_00357f30.c |
 | 1569 | 0x130770 | scene_AttractRankingRelease | 112 | rest | calls4 | 0018f420 0018f5a0 0019f300 00322a70 | matched | src/fun_00130770.c |
 | 1570 | 0x130e70 | scene_ModeSetupExit | 112 | rest | calls2 | 00155940 scene_change | matched | src/fun_00130e70.c |
@@ -1894,7 +1894,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1882 | 0x189000 | actor_checkTurnMove | 160 | rest | calls3 | 00164c60 001890a0 0018b570 | matched | src/fun_00189000.c |
 | 1883 | 0x18ad40 | actor_getOpponentDistanceX | 160 | rest | calls3,fpu | math_fabsf 00189f20 00189f60 | matched | src/fun_0018ad40.c |
 | 1884 | 0x18e360 | actor_getCharBattleTableEntry | 160 | rest | calls1 | 0018de30 | matched | src/fun_0018e360.c |
-| 1885 | 0x190c80 | FUN_00190c80 | 160 | rest | calls2 | 0018f8d0 001900c0 | matched | src/fun_00190c80.c |
+| 1885 | 0x190c80 | hud_sideGaugeBarsTask | 160 | rest | calls2 | 0018f8d0 001900c0 | matched | src/fun_00190c80.c |
 | 1886 | 0x193de0 | actor_queueCollision | 160 | rest | calls1 | 00189fe0 | matched | src/fun_00193de0.c |
 | 1887 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | parked | parked tier 20261127-082030: 99.8% (register 2/40) -> permuter / batch note: best 99.8%: goto-fail form with 'switch (t & 0xF0) { case 0x20: r = 1; break; }' instead of if((t&0xF0)==0x20) r=1 gives the beql+daddiu s0 flag (95.8 -> 99.8%); only left: slti v0,v0,14/bnezl v0 vs target slti at/bnezl at for the a1 test. Tried for that: 'return -1' (worse, reorders), switch a1 cases 15..28 (worse), '!(x>=14)' (same 99.8). int r loses beql. untried: a1 test via temp, int/signed a1 param, a1 test placed in the switch form, permuter |
 | 1888 | 0x1978b0 | actor_applyAllPushes | 160 | rest | calls1 | 00197950 | matched | src/fun_001978b0.c |

@@ -4,7 +4,7 @@
 
 extern short g_9bda62;
 extern short g_9bda64;
-extern int FUN_0018a040(int);
+extern int side_getPointActorByIndex(int);
 
 /* challenge_judgeFoeSideFlag100 0x355ED0, 304 bytes */
 /* desc: Challenge step handler with no time limit that waits for the opponent's side flag 0x100 and then for the opponent actor's
@@ -30,7 +30,7 @@ int challenge_judgeFoeSideFlag100(void)
             (*(int *)&g_challenge.w10) |= 0x20;
             return 0;
         }
-        r = FUN_0018a040(i);
+        r = side_getPointActorByIndex(i);
         if (((*(int *)&g_challenge.w10) & 0x20) && (*(unsigned int *)(r + 0x494) & 1)) {
             return 1;
         }

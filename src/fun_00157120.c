@@ -40,7 +40,7 @@ typedef struct PObj {
 extern int actor_isAnimEnd(void *);
 extern void bullet_placeAtOwner(void *, void *);
 extern int side_getOpponentIndex(int);
-extern PEnt *FUN_0018a040(int);
+extern PEnt *side_getPointActorByIndex(int);
 extern short g_9bda60;
 
 /* fx_opWaitConditions 0x157120, 832 bytes */
@@ -88,7 +88,7 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
                 return 3;
             break;
         case 5:
-            if (FUN_0018a040((s2->f_dc & 0xc) >> 2)->f_494 & 1)
+            if (side_getPointActorByIndex((s2->f_dc & 0xc) >> 2)->f_494 & 1)
                 return 3;
             break;
         case 6:

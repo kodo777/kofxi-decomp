@@ -18,7 +18,7 @@ typedef struct Ent1721e0 {
 } Ent1721e0;
 
 extern Slot1721e0 D_9B48C0[];
-extern Ent1721e0 *FUN_0018a040(int);
+extern Ent1721e0 *side_getPointActorByIndex(int);
 extern int side_getOpponentIndex(int);
 extern int actor_getPadSlot(int);
 extern void FUN_00172740(int);
@@ -38,12 +38,12 @@ void FUN_001721e0(void)
     for (i = 0; i < 8; i++) slot[i] = -1;
     mask = g_9bdb00 | g_9bdb10;
     for (i = 0; i < 4; i++) {
-        e = FUN_0018a040(i);
+        e = side_getPointActorByIndex(i);
         if (e) {
             r = actor_getPadSlot(e->idDC);
             s = &D_9B48C0[r];
             if (!(s->f0 & 0x10)) {
-                o = FUN_0018a040(side_getOpponentIndex(i) & 0xff);
+                o = side_getPointActorByIndex(side_getOpponentIndex(i) & 0xff);
                 if (e && o) {
                     if (e->v > o->v) s->f0 |= 1;
                     if (e->v < o->v) s->f0 &= 0xfffe;
@@ -66,8 +66,8 @@ void FUN_001721e0(void)
                 if (*p == -1) {
                     s = &D_9B48C0[r];
                     if (!(s->f0 & 0x10)) {
-                        e = FUN_0018a040(i);
-                        o = FUN_0018a040(side_getOpponentIndex(i) & 0xff);
+                        e = side_getPointActorByIndex(i);
+                        o = side_getPointActorByIndex(side_getOpponentIndex(i) & 0xff);
                         if (e && o) {
                             if (e->v > o->v) s->f0 |= 1;
                             if (e->v < o->v) s->f0 &= 0xfffe;

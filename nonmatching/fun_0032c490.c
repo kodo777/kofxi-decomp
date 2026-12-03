@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.1%: tail fixed (96->99.1%) by ordering the flag==0 branch as else if (mode) {n==0} else {n>=2} with unsigned short mode (no andi). Only reg alloc in the entry-compare loop left: target ex->v0 (reuses e's reg), ey->v1; ours ex->v1, ey->a0. Tried: short/int ex/ey locals in-block and at function scope, e as int vs short*, reusing e for ex, single && condition (worse). Group E levers n/a (no globals); permuter candidate. */
 #include "symbols.h"
 
-extern short *FUN_0018a040(int i);
+extern short *side_getPointActorByIndex(int i);
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* FUN_0032c490 0x32C490, 384 bytes */
@@ -19,7 +19,7 @@ int FUN_0032c490(unsigned short *p, char *obj)
     short ex, ey;
     int e;
     do {
-        e = (int)FUN_0018a040(i);
+        e = (int)side_getPointActorByIndex(i);
         if (e) {
             ey = ((short *)e)[1];
             ex = ((short *)e)[0];

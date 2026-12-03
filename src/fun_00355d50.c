@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern int FUN_0018a040(int);
+extern int side_getPointActorByIndex(int);
 
 /* challenge_judgeEvent02x5 0x355D50, 384 bytes */
 /* desc: Challenge step handler that clears after event bit 0x2 of w0c has fired 5 times with the player's gauges kept full. */
@@ -17,7 +17,7 @@ int challenge_judgeEvent02x5(void)
     case 1:
         g_sides[g_9e9720].i38 = 560;
         g_sides[g_9e9720].i3c = 224;
-        FUN_0018a040(g_9e9720);
+        side_getPointActorByIndex(g_9e9720);
         if (g_challenge.w0c & 2) {
             g_challenge.w0c &= ~2;
             if (++(*(int *)&g_challenge.w24) >= 5) {

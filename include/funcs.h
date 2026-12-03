@@ -823,7 +823,7 @@ int scene_GamePlayLoadPackImagesStep(void);                                     
 int scene_GamePlayLoadPackImages(void);                                                                    /* 0x18F790 */
 void file_resetExtraBlocks(void);                                                                   /* 0x18F880 */
 void hud_killStockCtrls(int);                                                                    /* 0x190C00 */
-void FUN_00190c80(int *);                                                                  /* 0x190C80 */
+void hud_sideGaugeBarsTask(int *);                                                                  /* 0x190C80 */
 void FUN_00190d20(int *);                                                                  /* 0x190D20 */
 int actor_getDamageLevel(short);                                                                   /* 0x190D70 */
 signed char FUN_00190dd0(unsigned int, signed char);                                       /* 0x190DD0 */

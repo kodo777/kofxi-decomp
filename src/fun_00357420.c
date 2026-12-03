@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern unsigned char *FUN_0018a040(int idx);
+extern unsigned char *side_getPointActorByIndex(int idx);
 
 /* challenge_judgeComboKoHp59 0x357420, 432 bytes */
 /* desc: Challenge step handler that holds the opponent's health at 0x59 outside combos and clears when the opponent is knocked
@@ -18,7 +18,7 @@ int challenge_judgeComboKoHp59(void)
         g_challenge.step += 1;
         break;
     case 1:
-        if (FUN_0018a040(g_9e9720 ^ 1)[0x4f0] & 0x80) {
+        if (side_getPointActorByIndex(g_9e9720 ^ 1)[0x4f0] & 0x80) {
             return 1;
         }
         {

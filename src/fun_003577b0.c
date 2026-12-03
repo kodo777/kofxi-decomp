@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern char *FUN_0018a040(int idx);
+extern char *side_getPointActorByIndex(int idx);
 extern void array_setS16(short *arr, int idx, short val);
 
 /* challenge_judgeCombo20 0x3577B0, 528 bytes */
@@ -21,7 +21,7 @@ int challenge_judgeCombo20(void)
         g_challenge.flags |= 0x40;
         i = g_9e9720;
         g_sides[i].i3c = 224;
-        p = FUN_0018a040(i);
+        p = side_getPointActorByIndex(i);
         *(unsigned int *)(p + 0x49c) |= 0x60;
         array_setS16((short *)(p + 0x28c), 0, 40);
         *(unsigned int *)(p + 0x49c) |= 0x200;

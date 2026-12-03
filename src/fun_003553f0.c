@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern int FUN_0018a040(int);
+extern int side_getPointActorByIndex(int);
 
 /* challenge_judgeSideFlag80x5 0x3553F0, 464 bytes */
 /* desc: Challenge step handler that clears after the player's side flag 0x80 has been seen 5 times. */
@@ -17,7 +17,7 @@ int challenge_judgeSideFlag80x5(void)
     case 1:
         g_sides[g_9e9720].i3c = 224;
         g_sides[g_9e9720].i38 = 560;
-        if (!FUN_0018a040(g_9e9720)) {
+        if (!side_getPointActorByIndex(g_9e9720)) {
             return 0;
         }
         if (g_sides[g_9e9720].flags0c & 0x80) {

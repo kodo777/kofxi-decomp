@@ -5,7 +5,7 @@ extern void FUN_003394c0(int, int, void *);
 typedef struct { int pad[4]; char *p; } S338b80;
 
 extern void menu_updateItemExit(S338b80 *);
-extern int *FUN_0018a040(int);
+extern int *side_getPointActorByIndex(int);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartSizedZAlpha(void *, int, int, int, int, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, int);
@@ -40,8 +40,8 @@ void practice_settingsItemTask(S338b80 *a)
         gfx_drawUiPart(g_3d2640[g_3d2790[p[0]]], x, y);
         break;
     case 21: {
-        int *s = FUN_0018a040(0);
-        int *o = FUN_0018a040(1);
+        int *s = side_getPointActorByIndex(0);
+        int *o = side_getPointActorByIndex(1);
         if ((s[0x48c / 4] & 0x6000) || (o[0x48c / 4] & 0x6000)
             || (s[0x494 / 4] & 0x10000) || (o[0x494 / 4] & 0x10000)) {
             gfx_drawUiPartAlpha(g_3d2640[g_3d2790[p[0]]], x, y, 128);

@@ -5,7 +5,7 @@ extern int FUN_001a3420(int, int, int);
 extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
 extern void task_destroy(int);
-extern int *FUN_0018a040(int);
+extern int *side_getPointActorByIndex(int);
 extern unsigned short g_9bea26;
 extern unsigned char *g_3d2e90[];
 extern signed char g_3d2ec0[];
@@ -140,8 +140,8 @@ void pause_practiceSettingsTask(int a)
                 task_destroy(a);
                 break;
             case 11: {
-                int *x = FUN_0018a040(0);
-                int *y = FUN_0018a040(1);
+                int *x = side_getPointActorByIndex(0);
+                int *y = side_getPointActorByIndex(1);
                 if (!(x[0x48c / 4] & 0x6000) && !(y[0x48c / 4] & 0x6000)
                     && !(x[0x494 / 4] & 0x10000) && !(y[0x494 / 4] & 0x10000)) {
                     FUN_0014e3f0(0x126, 0);

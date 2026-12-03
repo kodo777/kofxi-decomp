@@ -1,9 +1,9 @@
-/* NON-MATCHING best attempt: best 98.7%: removing default: from the switch fixed the layout (97.0->98.7, size equal); int p / extern int FUN_0018a040 neutral. Only diff: p==NULL target beqzl v0,epilogue+4 with ld ra in delay (returns p's own 0) vs ours beqz v0 -> move v0,zero; nop. else{return p;} fixes that branch but duplicates the return-2 block (95.6); early if(p==0) return 0 (92.4). Next: pragmas (no_branch_likely off/opt_propagation) on the no-default form, return-variable shapes, permuter (register-free diff) */
+/* NON-MATCHING best attempt: best 98.7%: removing default: from the switch fixed the layout (97.0->98.7, size equal); int p / extern int side_getPointActorByIndex neutral. Only diff: p==NULL target beqzl v0,epilogue+4 with ld ra in delay (returns p's own 0) vs ours beqz v0 -> move v0,zero; nop. else{return p;} fixes that branch but duplicates the return-2 block (95.6); early if(p==0) return 0 (92.4). Next: pragmas (no_branch_likely off/opt_propagation) on the no-default form, return-variable shapes, permuter (register-free diff) */
 #include "symbols.h"
 #include "challenge.h"
 
 extern int FUN_003114d0(void);
-extern int FUN_0018a040(int i);
+extern int side_getPointActorByIndex(int i);
 extern void array_setS16(short *arr, int idx, short val);
 
 /* FUN_00356ec0 0x356EC0, 360 bytes. best 98.7%: no default: in the switch (97.0 -> 98.7, same size now).
@@ -27,7 +27,7 @@ int FUN_00356ec0(void)
         g_sides[g_9e9720].i3c = 224;
         g_sides[g_9e9720 ^ 1].i38 = 560;
         g_sides[g_9e9720 ^ 1].i3c = 224;
-        p = FUN_0018a040(g_9e9720);
+        p = side_getPointActorByIndex(g_9e9720);
         if (p != 0) {
             *(unsigned int *)((char *)p + 0x49c) |= 0x80;
             array_setS16((short *)((char *)p + 652), 0, 40);
