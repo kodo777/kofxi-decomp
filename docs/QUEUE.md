@@ -123,8 +123,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 111 | 0x19c910 | FUN_0019c910 | 16 | leaf | - |  | matched | src/fun_0019c910.c |
 | 112 | 0x19c940 | actor_setFlagFCBit4 | 16 | leaf | - |  | matched | src/fun_0019c940.c |
 | 113 | 0x19c950 | FUN_0019c950 | 16 | leaf | - |  | matched | src/fun_0019c950.c |
-| 114 | 0x19ca40 | FUN_0019ca40 | 16 | leaf | - |  | matched | done before the queue existed |
-| 115 | 0x19ccd0 | FUN_0019ccd0 | 16 | leaf | - |  | matched | src/fun_0019ccd0.c |
+| 114 | 0x19ca40 | actor_setFlags49cMask70 | 16 | leaf | - |  | matched | done before the queue existed |
+| 115 | 0x19ccd0 | actor_clearBytes2D4And2FC | 16 | leaf | - |  | matched | src/fun_0019ccd0.c |
 | 116 | 0x19cce0 | FUN_0019cce0 | 16 | leaf | - |  | matched | src/fun_0019cce0.c |
 | 117 | 0x19cd30 | FUN_0019cd30 | 16 | leaf | - |  | matched | src/fun_0019cd30.c |
 | 118 | 0x19ce00 | FUN_0019ce00 | 16 | leaf | - |  | matched | src/fun_0019ce00.c |
@@ -283,14 +283,14 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 271 | 0x19c920 | FUN_0019c920 | 32 | leaf | - |  | matched | src/fun_0019c920.c |
 | 272 | 0x19c960 | FUN_0019c960 | 32 | leaf | - |  | matched | src/fun_0019c960.c |
 | 273 | 0x19c9a0 | FUN_0019c9a0 | 32 | leaf | - |  | matched | src/fun_0019c9a0.c |
-| 274 | 0x19cb00 | FUN_0019cb00 | 32 | leaf | - |  | matched | src/fun_0019cb00.c |
-| 275 | 0x19ccf0 | FUN_0019ccf0 | 32 | leaf | - |  | matched | src/fun_0019ccf0.c |
-| 276 | 0x19cd10 | FUN_0019cd10 | 32 | leaf | - |  | matched | src/fun_0019cd10.c |
-| 277 | 0x19cd40 | FUN_0019cd40 | 32 | leaf | - |  | matched | src/fun_0019cd40.c |
-| 278 | 0x19cd90 | FUN_0019cd90 | 32 | leaf | - |  | matched | src/fun_0019cd90.c |
-| 279 | 0x19ce10 | FUN_0019ce10 | 32 | leaf | - |  | matched | src/fun_0019ce10.c |
-| 280 | 0x19cea0 | FUN_0019cea0 | 32 | leaf | - |  | matched | src/fun_0019cea0.c |
-| 281 | 0x19cec0 | FUN_0019cec0 | 32 | leaf | - |  | matched | src/fun_0019cec0.c |
+| 274 | 0x19cb00 | actor_setEntry100Type217 | 32 | leaf | - |  | matched | src/fun_0019cb00.c |
+| 275 | 0x19ccf0 | actor_setEntry100Type207 | 32 | leaf | - |  | matched | src/fun_0019ccf0.c |
+| 276 | 0x19cd10 | actor_setBytes2B9To33 | 32 | leaf | - |  | matched | src/fun_0019cd10.c |
+| 277 | 0x19cd40 | actor_setEntry100Type2C0 | 32 | leaf | - |  | matched | src/fun_0019cd40.c |
+| 278 | 0x19cd90 | actor_clearEntry100Count | 32 | leaf | - |  | matched | src/fun_0019cd90.c |
+| 279 | 0x19ce10 | actor_clearEntry100Count_2 | 32 | leaf | - |  | matched | src/fun_0019ce10.c |
+| 280 | 0x19cea0 | actor_setEntry100Type203 | 32 | leaf | - |  | matched | src/fun_0019cea0.c |
+| 281 | 0x19cec0 | actor_setFlag49cBit4000000 | 32 | leaf | - |  | matched | src/fun_0019cec0.c |
 | 282 | 0x19cff0 | FUN_0019cff0 | 32 | leaf | - |  | matched | src/fun_0019cff0.c |
 | 283 | 0x19d010 | FUN_0019d010 | 32 | leaf | - |  | matched | src/fun_0019d010.c |
 | 284 | 0x19d050 | FUN_0019d050 | 32 | leaf | - |  | matched | src/fun_0019d050.c |
@@ -528,8 +528,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 516 | 0x194f10 | actor_boxCheckFlag04 | 80 | leaf | - |  | matched | src/fun_00194f10.c |
 | 517 | 0x194f60 | actor_boxCheckFlag02 | 80 | leaf | - |  | matched | src/fun_00194f60.c |
 | 518 | 0x194fb0 | actor_boxCheckFlag01 | 80 | leaf | - |  | matched | src/fun_00194fb0.c |
-| 519 | 0x19cdb0 | FUN_0019cdb0 | 80 | leaf | - |  | matched | src/fun_0019cdb0.c |
-| 520 | 0x19cef0 | FUN_0019cef0 | 80 | leaf | - |  | matched | src/fun_0019cef0.c |
+| 519 | 0x19cdb0 | actor_tickEntry100Count | 80 | leaf | - |  | matched | src/fun_0019cdb0.c |
+| 520 | 0x19cef0 | actor_setEntry100Type243 | 80 | leaf | - |  | matched | src/fun_0019cef0.c |
 | 521 | 0x1a08b0 | side_setOtherEntryPrompt | 80 | leaf | - |  | matched | src/fun_001a08b0.c |
 | 522 | 0x1a0c70 | side_clearReady | 80 | leaf | - |  | matched | src/fun_001a0c70.c |
 | 523 | 0x1a0cf0 | side_hideEntryPrompts | 80 | leaf | - |  | matched | src/fun_001a0cf0.c |
@@ -577,7 +577,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 565 | 0x195ee0 | actor_boxCheckParam4Off | 96 | leaf | - |  | matched | src/fun_00195ee0.c |
 | 566 | 0x1963b0 | actor_boxCheckParam4On | 96 | leaf | - |  | matched | src/fun_001963b0.c |
 | 567 | 0x197230 | actor_clearPushTable | 96 | leaf | - |  | matched | src/fun_00197230.c |
-| 568 | 0x19ce30 | FUN_0019ce30 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
+| 568 | 0x19ce30 | actor_tickEntry100CountIfIdBit200 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
 | 569 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 570 | 0x1a2ca0 | sys_getSoftResetPad | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
 | 571 | 0x2076f0 | FUN_002076f0 | 96 | leaf | - |  | matched | src/fun_002076f0.c |
@@ -1073,7 +1073,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1061 | 0x196740 | actor_clashCheckThreshold_4 | 16 | rest | calls1 | 00196860 | matched | src/fun_00196740.c |
 | 1062 | 0x197bd0 | actor_runLinkSwaps | 16 | rest | calls1 | 00197be0 | matched | src/fun_00197bd0.c |
 | 1063 | 0x19c510 | FUN_0019c510 | 16 | rest | calls1 | array_setS16 | matched | src/fun_0019c510.c |
-| 1064 | 0x19f580 | FUN_0019f580 | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
+| 1064 | 0x19f580 | mem_copy | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f580.c |
 | 1065 | 0x19f5a0 | FUN_0019f5a0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5a0.c |
 | 1066 | 0x19f5c0 | FUN_0019f5c0 | 16 | rest | calls1 | 001272d8 | matched | src/fun_0019f5c0.c |
 | 1067 | 0x19f680 | gfx_copyPaletteColors | 16 | rest | calls1 | 00127120 | matched | src/fun_0019f680.c |
@@ -1096,7 +1096,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1084 | 0x17d770 | actor_enterMemberState14 | 32 | rest | calls1 | 001619b0 | matched | src/fun_0017d770.c |
 | 1085 | 0x1897d0 | actor_loadState2000VelAccel | 32 | rest | calls1 | 00189760 | matched | src/fun_001897d0.c |
 | 1086 | 0x19c980 | FUN_0019c980 | 32 | rest | calls1 | array_setS16 | matched | src/fun_0019c980.c |
-| 1087 | 0x19c9c0 | FUN_0019c9c0 | 32 | rest | calls1 | array_setS16 | matched | src/fun_0019c9c0.c |
+| 1087 | 0x19c9c0 | actor_setArray28CEntry0To22 | 32 | rest | calls1 | array_setS16 | matched | src/fun_0019c9c0.c |
 | 1088 | 0x19d030 | FUN_0019d030 | 32 | rest | calls1 | array_setS16 | matched | src/fun_0019d030.c |
 | 1089 | 0x19d070 | FUN_0019d070 | 32 | rest | calls1 | array_setS16 | matched | src/fun_0019d070.c |
 | 1090 | 0x1a48a0 | net_loadBbmCharData | 32 | rest | calls1,rodata1 | 001a3f30 | matched | src/fun_001a48a0.c |
@@ -1175,7 +1175,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1163 | 0x1970a0 | actor_getCheckAttackParam0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001970a0.c |
 | 1164 | 0x19b760 | gfx_loadResidentImagesCall | 48 | rest | calls1 | 00312930 | matched | src/fun_0019b760.c |
 | 1165 | 0x19c7f0 | FUN_0019c7f0 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019c7f0.c |
-| 1166 | 0x19cd60 | FUN_0019cd60 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019cd60.c |
+| 1166 | 0x19cd60 | actor_setFlags49cMask3C00000 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019cd60.c |
 | 1167 | 0x1a0760 | scene_Id06Loop | 48 | rest | calls2,rodata1 | 0019b800 0019b810 | matched | src/fun_001a0760.c |
 | 1168 | 0x1a1520 | sys_vsyncExitCallback | 48 | rest | calls1 | 001b3f90 | matched | src/fun_001a1520.c |
 | 1169 | 0x2041a0 | FUN_002041a0 | 48 | rest | calls2 | 002041d0 00205210 | matched | src/fun_002041a0.c |

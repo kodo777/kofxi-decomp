@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0019f580(int d, int s, int n);
+extern void mem_copy(int d, int s, int n);
 extern void pool_freeBlockCoalesce(int key);
 
 typedef struct { int p0, p4, p8, pC, p10, p14, p18, p1C; } G92;
@@ -24,7 +24,7 @@ int scene_setInitial(int a, int b, int c, int d, int e)
     g->p10 = v;
     g->pC = 0;
     if (d != 0 && v != 0) {
-        FUN_0019f580(v, d, c);
+        mem_copy(v, d, c);
     }
     return 1;
 }

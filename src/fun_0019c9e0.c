@@ -16,7 +16,8 @@ void FUN_0019c9e0(char *a, unsigned short b)
     *(short *)(a + 232) = 0;
 }
 
-void FUN_0019ca40(char *a)
+/* desc: ORs 0x70 into the actor word at 0x49C. */
+void actor_setFlags49cMask70(char *a)
 {
     *(int *)(a + 1180) |= 0x70;
 }

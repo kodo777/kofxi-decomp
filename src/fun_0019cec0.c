@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019cec0 0x19CEC0, 32 bytes */
-void FUN_0019cec0(int *a)
+/* actor_setFlag49cBit4000000 0x19CEC0, 32 bytes */
+/* desc: ORs 0x04000000 into the actor word at 0x49C. */
+void actor_setFlag49cBit4000000(int *a)
 {
     a[0x49c / 4] |= 0x04000000;
 }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019cd10 0x19CD10, 32 bytes */
-void FUN_0019cd10(char *a)
+/* actor_setBytes2B9To33 0x19CD10, 32 bytes */
+/* desc: Sets the actor bytes at 0x2B9, 0x2E1 and 0x309 (stride 0x28) to 0x33. */
+void actor_setBytes2B9To33(char *a)
 {
     a[0x2B9] = 0x33;
     a[0x2E1] = 0x33;

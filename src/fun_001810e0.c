@@ -68,7 +68,7 @@ struct O1810 {
 
 extern void side_setContactClass(O1810 *p);
 extern void actor_clearColorEffect(O1810 *p);
-extern void FUN_0019f580(void *d, void *s, int n);
+extern void mem_copy(void *d, void *s, int n);
 extern void actor_resetMoveState(O1810 *p);
 extern char *side_getPointActor(unsigned int id);
 extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
@@ -114,7 +114,7 @@ short actor_checkContactType1(O1810 *o)
         actor_clearColorEffect(o);
         k = o->ff7;
         o->f36d &= 0x7f;
-        FUN_0019f580(o->f520, &o->f36c, 16);
+        mem_copy(o->f520, &o->f36c, 16);
         o->f518 = s;
         if (o->f36e & 0x20)
             o->f4eb = 1;
@@ -158,7 +158,7 @@ short actor_checkContactType1(O1810 *o)
             side_getPointActor(o->fdc);
             if (o->f35c == 1 && o->f360 == o->f370) {
                 o->f36d = 0x30;
-                FUN_0019f580(o->f520, &o->f36c, 16);
+                mem_copy(o->f520, &o->f36c, 16);
                 actor_clearLinkedPairs();
             }
         }

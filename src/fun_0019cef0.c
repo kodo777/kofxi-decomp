@@ -1,6 +1,8 @@
 #include "symbols.h"
 
-void FUN_0019cef0(char *a, unsigned short idx) {
+/* desc: Fills the indexed entry at actor+0x100 with 0x243 and a duration chosen by g_settings.opt0, sets byte 0xF7 and flag 0x40
+ * at 0x498. */
+void actor_setEntry100Type243(char *a, unsigned short idx) {
     char *p = (char *)(idx * 8) + (int)a;
     short *q = (short *)(p + 0x104);
     *(short *)(p + 0x100) = 0x243;
