@@ -3,7 +3,7 @@
 #ifndef FUNCS_H
 #define FUNCS_H
 unsigned char FUN_0012e830(unsigned short, unsigned char);                                 /* 0x12E830 */
-int FUN_0012e8c0(unsigned int);                                                            /* 0x12E8C0 */
+int actor_getColorSlotBase(unsigned int);                                                            /* 0x12E8C0 */
 int gfx_tryLoadCharaPalettes_2(unsigned char *, int);                                                    /* 0x12ED00 */
 int gfx_loadCyclePalettes(void);                                                                    /* 0x12EDD0 */
 int gfx_cyclePalettes(void);                                                                    /* 0x12EE10 */
@@ -14,7 +14,7 @@ void gfx_resetDepthCounters(void);                                              
 float gfx_nextObjDepth(unsigned int, unsigned char);                                           /* 0x12F9C0 */
 float gfx_nextLayerDepth(float, unsigned int, unsigned char);                                    /* 0x12FB50 */
 void FUN_0012fdf0(unsigned int, int);                                                      /* 0x12FDF0 */
-void FUN_0012fff0(void);                                                                   /* 0x12FFF0 */
+void actor_resetDrawQueueCount(void);                                                                   /* 0x12FFF0 */
 void scene_AttractRanking(int);                                                            /* 0x130000 */
 void scene_AttractRankingLoop(int);                                                                    /* 0x1300E0 */
 void scene_AttractRankingExit(int);                                                                    /* 0x130130 */
@@ -113,7 +113,7 @@ int bullet_cmdSetBranch02(unsigned short *, char *);                            
 int bullet_cmdSetBranch04(unsigned short *, char *);                                                /* 0x143BC0 */
 int bullet_cmdSetBranch08(unsigned short *, char *);                                                /* 0x143BE0 */
 int FUN_00143c00(void);                                                                    /* 0x143C00 */
-int FUN_00143c10(unsigned char *, int *);                                                  /* 0x143C10 */
+int stage_cmdSetSideFlag(unsigned char *, int *);                                                  /* 0x143C10 */
 int bullet_cmdSetOwnerBranch10(unsigned short *, int *);                                                 /* 0x143C40 */
 int bullet_cmdSetOpponentOffsetBranchX(unsigned short *, char *);                                                /* 0x143DE0 */
 int FUN_00143fd0(void *, short *);                                                         /* 0x143FD0 */
@@ -324,7 +324,7 @@ int scene_setLabel(char *);                                                     
 void side_setActorsFlag100(unsigned char);                                                          /* 0x156450 */
 int FUN_001565e0(int, unsigned char *);                                                    /* 0x1565E0 */
 int FUN_00156610(unsigned char *, char *);                                                 /* 0x156610 */
-int FUN_00156640(int, char *);                                                             /* 0x156640 */
+int fx_scriptWaitAnimEnd(int, char *);                                                             /* 0x156640 */
 int fx_opWaitOwnerFlag20(int, char *);                                                             /* 0x156690 */
 int fx_opWaitOwnerAnimFlag(int, int *);                                                              /* 0x1566C0 */
 int fx_opEndScreenDim(unsigned char *, char *);                                                 /* 0x156700 */
@@ -368,7 +368,7 @@ int FUN_00160cd0(short *, int *, unsigned char);                                
 int actor_vecLoadSwingAccel(short *, char *, unsigned char);                                          /* 0x160EE0 */
 void actor_clearMoveVector(void *);                                                                 /* 0x160FD0 */
 int math_mulFixed16(int, int);                                                                /* 0x161010 */
-void FUN_00161570(void);                                                                   /* 0x161570 */
+void actor_applyMirrorOffsets(void);                                                                   /* 0x161570 */
 void actor_updateStageHalfFlags(void);                                                                   /* 0x1618E0 */
 void obj_applyWorldShiftWithCam(void);                                                                   /* 0x161AB0 */
 void obj_applyWorldShiftAndClear(void);                                                                   /* 0x161BB0 */
@@ -687,7 +687,7 @@ void file_freeGamePlayBuffers(void);                                            
 void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
 void actor_updatePartnerCountdown(char *);                                                                 /* 0x17FA60 */
 void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
-int FUN_00180190(char *, char *);                                                          /* 0x180190 */
+int actor_selectActivationType(char *, char *);                                                          /* 0x180190 */
 int actor_branchCondNever(void);                                                                    /* 0x181CD0 */
 short actor_branchCondAnimEnd(char *);                                                                /* 0x181CE0 */
 short actor_branchCondLinkAnimEnd(char *);                                                                /* 0x181D10 */
@@ -702,7 +702,7 @@ int actor_branchCondAlways(void);                                               
 int actor_branchCondAlways_2(void);                                                                    /* 0x182320 */
 void actor_startBranchScript(int *);                                                                  /* 0x182840 */
 int actor_getAnimGroup(void *);                                                                  /* 0x183AD0 */
-void FUN_00183c40(void);                                                                   /* 0x183C40 */
+void actor_updateGuardInputs(void);                                                                   /* 0x183C40 */
 short actor_checkReactionMove(char *);                                                                /* 0x1844E0 */
 void actor_resetFlagHandlers(char *);                                                                 /* 0x184700 */
 void obj_clearFlagHandlers(int *, unsigned int);                                           /* 0x184BB0 */
@@ -716,7 +716,7 @@ int side_getShiftRequestType(char *);                                           
 int side_getShiftRequestMember(char *);                                                                  /* 0x1859C0 */
 void side_swapMemberOrder(int, int, int);                                                          /* 0x185EB0 */
 void side_rotateMemberOrder(int);                                                                    /* 0x185F10 */
-void FUN_001860f0(void *);                                                                 /* 0x1860F0 */
+void actor_updatePartner(void *);                                                                 /* 0x1860F0 */
 void actor_runMemberState7(char *);                                                                 /* 0x186450 */
 void actor_runMemberState8(char *);                                                                 /* 0x186570 */
 void actor_runMemberState3(void *);                                                                 /* 0x186660 */

@@ -78,7 +78,7 @@ extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
 extern short actor_getActivationMove(O1810 *a, void *b);
 extern void actor_updateTurnFlag(O1810 *p);
 extern int actor_needsTurnAround(O1810 *p);
-extern void FUN_00180130(O1810 *p);
+extern void actor_applyActivationFlags(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void FUN_001800f0(O1810 *p);
 extern void FUN_0018c780(O1810 *p, int a);
@@ -90,7 +90,7 @@ extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
 extern void FUN_001619d0(short *p, int mode);
-extern int FUN_00180230(O1810 *a, O1810 *p, unsigned char c);
+extern int actor_isActivationUsable(O1810 *a, O1810 *p, unsigned char c);
 
 /* actor_checkContactType1 0x1810E0, 2368 bytes */
 /* desc: Handles contact requests of type 1 and returns the animation to start, or -1. */
@@ -203,7 +203,7 @@ short actor_checkContactType1(O1810 *o)
                 else
                     o->f8c = o->f8c | 0x80;
             }
-            FUN_00180130(o);
+            actor_applyActivationFlags(o);
             FUN_0018c780(o, 1);
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
@@ -217,7 +217,7 @@ short actor_checkContactType1(O1810 *o)
         }
         if (o->f530 & 0x800) {
             o->f8c &= 0x7f;
-            FUN_00180130(o);
+            actor_applyActivationFlags(o);
             FUN_0018c780(o, 2);
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
@@ -232,7 +232,7 @@ short actor_checkContactType1(O1810 *o)
             }
         } else {
             if (r != -1) {
-                FUN_00180130(o);
+                actor_applyActivationFlags(o);
                 actor_handleChar26Contact(o, k);
                 g_sides[(s->fdc & 0xc) >> 2].b07++;
             }
@@ -308,7 +308,7 @@ short actor_checkContactType1(O1810 *o)
             }
         }
         FUN_001800f0(o);
-        if (!FUN_00180230(o->f364, o, o->f35d)) {
+        if (!actor_isActivationUsable(o->f364, o, o->f35d)) {
             o->f494 |= 0x80000;
             if (o->f368 >= 0x70)
                 o->f39a++;

@@ -30,8 +30,10 @@ extern unsigned short side_getH12(int a);
 extern int actor_getIncomingGuardClass(Act *a, int side);
 extern int com_isAnyAttackInRange(Act *a, int side);
 
-/* FUN_00183c40 0x183C40, 2208 bytes */
-void FUN_00183c40(void)
+/* actor_updateGuardInputs 0x183C40, 2208 bytes */
+/* desc: Per frame, for both sides, reads each member's direction input against incoming attacks and picks guard-related moves and
+ * timers. */
+void actor_updateGuardInputs(void)
 {
     unsigned short A[2][16] = {
         { 0, 8, 4, 0xffff, 2, 10, 4, 0xffff, 1, 9, 4, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff },

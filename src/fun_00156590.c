@@ -5,8 +5,9 @@ extern void actor_runPostUpdate(int a);
 extern void actor_queueCollision(int a);
 extern void actor_updateColorEffect(int a);
 
-/* FUN_00156590 0x156590, 80 bytes */
-int FUN_00156590(int unused, int arg)
+/* fx_scriptUpdateActor 0x156590, 80 bytes */
+/* desc: Effect script step that queues the actor for drawing and collision, runs post update and color effect, and keeps running. */
+int fx_scriptUpdateActor(int unused, int arg)
 {
     actor_addToDrawQueue(arg);
     actor_runPostUpdate(arg);

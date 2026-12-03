@@ -13,8 +13,10 @@ typedef struct {
     unsigned int f270;
 } Ent161;
 
-/* FUN_00161570 0x161570 */
-void FUN_00161570(void)
+/* actor_applyMirrorOffsets 0x161570 */
+/* desc: For each listed actor, recomputes flagged positions as base plus or minus twice the delta by facing bits and copies the
+ * result. */
+void actor_applyMirrorOffsets(void)
 {
     unsigned int i;
     i = 0;

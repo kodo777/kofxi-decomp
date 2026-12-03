@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void fx_stepFrame(void *a, void *b, void *c);
-extern void FUN_00156590(void *a, void *b);
+extern void fx_scriptUpdateActor(void *a, void *b);
 extern void fx_deleteTask(void *a);
 extern int (*g_opTbl_35e8d0[])(unsigned char *, void *);
 
@@ -27,7 +27,7 @@ void fx_scriptTask(void *arg0)
         r = g_opTbl_35e8d0[*s1](s1 + 1, s0) & 0xff;
         s1 += r & ~0x80;
         if (r & 0x80) {
-            FUN_00156590(s1, s0);
+            fx_scriptUpdateActor(s1, s0);
             *(unsigned char **)(s0 + 0x5e8) = s1;
             return;
         }

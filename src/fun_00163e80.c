@@ -1,10 +1,10 @@
 #include "symbols.h"
 
 extern void actor_resetContactState(char *p);
-extern void FUN_00180130(char *p);
+extern void actor_applyActivationFlags(char *p);
 extern void actor_clearContactRequests(char *p);
 extern void FUN_001800f0(char *p);
-extern int FUN_00180230(unsigned a, char *p, unsigned char c);
+extern int actor_isActivationUsable(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern int FUN_0017fdd0(char *p, int c);
 extern void side_setContactClass(char *p);
@@ -30,7 +30,7 @@ void bullet_handleContact(char *p)
     if (*(unsigned char *)(p + 0x36c) == 1) {
         actor_resetContactState(p);
         *(int *)(p + 0x518) = *(int *)(p + 0x374);
-        FUN_00180130(p);
+        actor_applyActivationFlags(p);
         *(unsigned char *)(p + 0x5f0) -= 1;
         *(int *)(p + 0x494) |= 1;
         *(int *)(p + 0x530) |= 1;
@@ -100,7 +100,7 @@ void bullet_handleContact(char *p)
         *(unsigned char *)(p + 0x5f0) -= 1;
         FUN_001800f0(p);
         if ((*(unsigned *)(s0 + 0xdc) & 0x8300) && (*(unsigned char *)(p + 0x35d) < 15 || *(unsigned char *)(p + 0x35d) >= 28)) {
-            if (FUN_00180230(*(unsigned *)(p + 0x364), p, *(unsigned char *)(p + 0x35d)) == 0)
+            if (actor_isActivationUsable(*(unsigned *)(p + 0x364), p, *(unsigned char *)(p + 0x35d)) == 0)
                 *(int *)(p + 0x494) |= 0x80000;
         } else
             *(int *)(p + 0x494) |= 0x100000;

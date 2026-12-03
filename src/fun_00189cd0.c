@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void actor_resetSlots3B0(char *p);
-extern int FUN_0012e8f0(short *p, int c);
+extern int actor_initColorEffectState(short *p, int c);
 extern void actor_clearBranchState(char *p);
 extern void actor_resetFxState(char *p);
 extern void actor_resetBranchState(char *p);
@@ -31,7 +31,7 @@ void actor_initCommonWork(int a, short b, char *p)
     *(int *)(p + 0x4a0) = 0;
     *(p + 0x4f0) = 0;
     actor_resetSlots3B0(p);
-    FUN_0012e8f0((short *)(p + 0x28c), FUN_0012e8c0(*(int *)(p + 0xdc)));
+    actor_initColorEffectState((short *)(p + 0x28c), actor_getColorSlotBase(*(int *)(p + 0xdc)));
     actor_initSpriteLayers(p + 0x29c, 3);
     actor_initAnimWork(p + 0x268);
     actor_clearMoveVector(p);

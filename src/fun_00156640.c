@@ -2,8 +2,9 @@
 
 extern int actor_isAnimEnd(unsigned short *p);
 
-/* FUN_00156640 0x156640, 80 bytes */
-int FUN_00156640(int unused, char *p)
+/* fx_scriptWaitAnimEnd 0x156640, 80 bytes */
+/* desc: Effect script step that keeps running until the actor's animation ends, unless blocking state flags are set. */
+int fx_scriptWaitAnimEnd(int unused, char *p)
 {
     if (*(int *)(p + 0x270) & 0x49200) {
         return 0x80;

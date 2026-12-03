@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void actor_initCommonWork();
-extern int FUN_0012e8f0();
+extern int actor_initColorEffectState();
 extern void actor_initSpriteLayer();
 extern void actor_runVectorOp();
 extern unsigned char *side_getMemberActor();
@@ -53,7 +53,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         *(short *)(s0 + 214) = *(short *)(s2 + 214);
         s0[216] = s2[216];
         s0[217] = s2[217];
-        FUN_0012e8f0(s0 + 652, FUN_0012e8c0(*(int *)(s2 + 220)));
+        actor_initColorEffectState(s0 + 652, actor_getColorSlotBase(*(int *)(s2 + 220)));
         for (i = 0, s3 = s2, s1 = s0; i < 3; i++) {
             actor_copySpriteLayer(s1 + 668, s3 + 668);
             actor_runVectorOp(1, 0, 0, 0, s1 + 692);
@@ -72,7 +72,7 @@ c2:
                 a = *(int *)(side_getMemberActor() + 220);
             }
         }
-        FUN_0012e8f0(s0 + 652, FUN_0012e8c0(a));
+        actor_initColorEffectState(s0 + 652, actor_getColorSlotBase(a));
         return;
     }
     actor_initCommonWork(0x10000, 48, s0);

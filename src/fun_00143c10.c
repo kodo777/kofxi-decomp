@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00143c10 0x143C10, 80 bytes */
-int FUN_00143c10(unsigned char *a, int *b)
+/* stage_cmdSetSideFlag 0x143C10, 80 bytes */
+/* desc: Callback that sets the stage side flag for the side taken from an actor's id bits and returns 1. */
+int stage_cmdSetSideFlag(unsigned char *a, int *b)
 {
     stage_setSideFlag(((unsigned)b[55] & 0xC) >> 2, *a);
     return 1;

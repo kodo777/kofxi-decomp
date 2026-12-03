@@ -4902,3 +4902,17 @@
 0x30a3f0	stage_drawMeshUnculled32	likely
 0x30a7e0	stage_drawBlendedMeshes	guess
 0x30bb20	stage_resetMeshVertices	likely
+0x12e8c0	actor_getColorSlotBase	guess
+0x12e8f0	actor_initColorEffectState	guess
+0x12e920	actor_resetColorEffectIndex	guess
+0x12ef50	actor_setColorEffectByPriority	likely
+0x12fff0	actor_resetDrawQueueCount	guess
+0x143c10	stage_cmdSetSideFlag	guess
+0x156590	fx_scriptUpdateActor	likely
+0x156640	fx_scriptWaitAnimEnd	likely
+0x161570	actor_applyMirrorOffsets	guess
+0x180130	actor_applyActivationFlags	guess
+0x180190	actor_selectActivationType	likely
+0x180230	actor_isActivationUsable	guess
+0x183c40	actor_updateGuardInputs	guess
+0x1860f0	actor_updatePartner	likely

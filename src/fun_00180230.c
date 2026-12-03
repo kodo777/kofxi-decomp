@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00180230 0x180230, 112 bytes */
-short FUN_00180230(void *a0, unsigned char *p, unsigned char c)
+/* actor_isActivationUsable 0x180230, 112 bytes */
+/* desc: Returns 1 if the activation move kind 28 to 30 is permitted by the character flags. */
+short actor_isActivationUsable(void *a0, unsigned char *p, unsigned char c)
 {
     short r = 0;
     switch ((unsigned char)(c - 28)) {

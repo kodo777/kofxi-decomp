@@ -35,5 +35,5 @@ void actor_flushDrawQueue(void)
     g_9b9df8 = g_9b9e00;
     g_9b6dc8 = 0;
     g_9b6dc0 = 0;
-    FUN_0012fff0();
+    actor_resetDrawQueueCount();
 }

@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0012e8f0 0x12E8F0, 48 bytes */
-int FUN_0012e8f0(short *p, char c)
+/* actor_initColorEffectState 0x12E8F0, 48 bytes */
+/* desc: Clears a small effect state record and stores its slot byte during actor and bullet work init. */
+int actor_initColorEffectState(short *p, char c)
 {
     *(char *)(p + 6) = c;
     p[3] = 0;

@@ -6,7 +6,7 @@
 #define stage_createTasks FUN_00150cc0_shared_h
 #define gfx_clearSpriteGroupQueue FUN_00152290_shared_h
 #define stage_loadRandomOther FUN_00154680_shared_h
-#define FUN_00161570 FUN_00161570_shared_h
+#define actor_applyMirrorOffsets FUN_00161570_shared_h
 #define actor_updateStageHalfFlags FUN_001618e0_shared_h
 #define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
 #define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
@@ -17,10 +17,10 @@
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define actor_clearLinkedPairs FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
-#define FUN_00183c40 FUN_00183c40_shared_h
+#define actor_updateGuardInputs FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
 #define side_ageH12Flags FUN_00184da0_shared_h
-#define FUN_001860f0 FUN_001860f0_shared_h
+#define actor_updatePartner FUN_001860f0_shared_h
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
 #define FUN_0018e2e0 FUN_0018e2e0_shared_h
@@ -42,7 +42,7 @@
 #define stage_createTasks FUN_00150cc0_shared_h
 #define gfx_clearSpriteGroupQueue FUN_00152290_shared_h
 #define stage_loadRandomOther FUN_00154680_shared_h
-#define FUN_00161570 FUN_00161570_shared_h
+#define actor_applyMirrorOffsets FUN_00161570_shared_h
 #define actor_updateStageHalfFlags FUN_001618e0_shared_h
 #define obj_applyWorldShiftWithCam FUN_00161ab0_shared_h
 #define obj_applyWorldShiftAndClear FUN_00161bb0_shared_h
@@ -53,10 +53,10 @@
 #define FUN_0017dba0 FUN_0017dba0_shared_h
 #define actor_clearLinkedPairs FUN_0017e850_shared_h
 #define actor_updateLinkedPairs FUN_0017ec90_shared_h
-#define FUN_00183c40 FUN_00183c40_shared_h
+#define actor_updateGuardInputs FUN_00183c40_shared_h
 #define com_updateMemberControl FUN_00184cc0_shared_h
 #define side_ageH12Flags FUN_00184da0_shared_h
-#define FUN_001860f0 FUN_001860f0_shared_h
+#define actor_updatePartner FUN_001860f0_shared_h
 #define actor_initGaugeParams FUN_00189aa0_shared_h
 #define sides_getCpuMask FUN_0018a1c0_shared_h
 #define side_updateTeamId FUN_0018b7c0_shared_h
@@ -79,7 +79,7 @@
 #undef stage_createTasks
 #undef gfx_clearSpriteGroupQueue
 #undef stage_loadRandomOther
-#undef FUN_00161570
+#undef actor_applyMirrorOffsets
 #undef actor_updateStageHalfFlags
 #undef obj_applyWorldShiftWithCam
 #undef obj_applyWorldShiftAndClear
@@ -90,10 +90,10 @@
 #undef FUN_0017dba0
 #undef actor_clearLinkedPairs
 #undef actor_updateLinkedPairs
-#undef FUN_00183c40
+#undef actor_updateGuardInputs
 #undef com_updateMemberControl
 #undef side_ageH12Flags
-#undef FUN_001860f0
+#undef actor_updatePartner
 #undef actor_initGaugeParams
 #undef sides_getCpuMask
 #undef side_updateTeamId
@@ -115,7 +115,7 @@
 #undef stage_createTasks
 #undef gfx_clearSpriteGroupQueue
 #undef stage_loadRandomOther
-#undef FUN_00161570
+#undef actor_applyMirrorOffsets
 #undef actor_updateStageHalfFlags
 #undef obj_applyWorldShiftWithCam
 #undef obj_applyWorldShiftAndClear
@@ -126,10 +126,10 @@
 #undef FUN_0017dba0
 #undef actor_clearLinkedPairs
 #undef actor_updateLinkedPairs
-#undef FUN_00183c40
+#undef actor_updateGuardInputs
 #undef com_updateMemberControl
 #undef side_ageH12Flags
-#undef FUN_001860f0
+#undef actor_updatePartner
 #undef actor_initGaugeParams
 #undef side_updateTeamId
 #undef FUN_0018e2e0
@@ -228,7 +228,7 @@ extern void practice_applyGaugeMode(void);
 extern void practice_resetMemberHealth(void);
 
 extern void actor_updateLinkedPairs(void);
-extern void FUN_00161570(void);
+extern void actor_applyMirrorOffsets(void);
 extern void obj_applyWorldShiftWithCam(void);
 extern void FUN_0031ff90(void);
 extern void FUN_00161680(void);
@@ -237,10 +237,10 @@ extern void FUN_0017f2d0(void);
 extern void actor_updateListedFacing(void);
 extern void obj_applyWorldShiftAndClear(void);
 extern void actor_runCollisionPass(void);
-extern void FUN_00183c40(void);
+extern void actor_updateGuardInputs(void);
 extern void com_updateMemberControl(void);
 extern void side_ageH12Flags(void);
-extern void FUN_001860f0(void);
+extern void actor_updatePartner(void);
 extern void FUN_00141cf0(void);
 extern void FUN_0030f970(int);
 
@@ -533,7 +533,7 @@ void FUN_0030e8d0(int arg)
     g_9b4510 = 0;
     g_9b4508 = 0;
     task_create(actor_updateLinkedPairs, s_403628, 36, 0, 0);
-    task_create(FUN_00161570, s_403628, 36, 0, 0);
+    task_create(actor_applyMirrorOffsets, s_403628, 36, 0, 0);
     task_create(obj_applyWorldShiftWithCam, s_403628, 36, 0, 0);
     task_create(FUN_0031ff90, s_403628, 36, 0, 0);
     task_create(FUN_00161680, s_403628, 36, 0, 0);
@@ -542,7 +542,7 @@ void FUN_0030e8d0(int arg)
     task_create(actor_updateListedFacing, s_403628, 38, 0, 0);
     task_create(obj_applyWorldShiftAndClear, s_403628, 56, 0, 0);
     task_create(actor_runCollisionPass, s_403628, 56, 0, 0);
-    task_create(FUN_00183c40, s_403628, 18, 0, 0);
+    task_create(actor_updateGuardInputs, s_403628, 18, 0, 0);
     gfx_createSlideBoxPair(1, arg);
     p = g_sides;
     for (i = 0; i < 4; i++) {
@@ -571,7 +571,7 @@ void FUN_0030e8d0(int arg)
             } else {
                 id = ((m * 16) & 0x30) | base | 0x200;
             }
-            p->memberPtr[m - 3] = (int *)task_create(FUN_001860f0, s_403628, i + 14, 1548, 0);
+            p->memberPtr[m - 3] = (int *)task_create(actor_updatePartner, s_403628, i + 14, 1548, 0);
             p->memberPtr[m] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 1548, 0);
             p->objTbl[m] = aft_createCtrlTask((Task *)p->memberPtr[m], id);
         }

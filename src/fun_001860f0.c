@@ -7,8 +7,10 @@ extern int actor_runPartnerStateChecks(void *p, int a);
 extern int side_getH12(int a);
 extern int charRes_get(int a);
 
-/* FUN_001860f0 0x1860F0, 304 bytes */
-void FUN_001860f0(void *arg0)
+/* actor_updatePartner 0x1860F0, 304 bytes */
+/* desc: Per-frame update of a partner actor: refreshes its character resources if requested, runs pre-update, state checks and
+ * flag handlers. */
+void actor_updatePartner(void *arg0)
 {
     unsigned a0;
     unsigned idx;
