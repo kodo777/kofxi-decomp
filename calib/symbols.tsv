@@ -2337,7 +2337,7 @@
 0x1A54F0	heap_arenaResize	likely
 0x1A5710	heap_arenaSplitPack	likely
 0x342800	scene_GalleryUnlockClearEntry	guess
-0x32D220	FUN_0032d220	-
+0x32D220	file_freeAllCachedCharaData	likely
 0x1284A8	FUN_001284a8	-
 0x178470	result_getClearResGroupId	guess
 0x17A530	result_selectClearVariant	guess
@@ -5044,3 +5044,8 @@
 0x184ef0	side_directorBattleStart	guess
 0x174c40	scene_getDispatchChoiceStub	guess
 0x19eae0	side_keepWinnerStub	guess
+0x19c400	file_getMesDataId	likely
+0x312930	gfx_uploadResidentImages	likely
+0x322180	director_rewindToBankBase	guess
+0x32d390	file_countFreeCharaCacheSlots	likely
+0x32d3d0	file_findFreeCharaCacheSlot	likely

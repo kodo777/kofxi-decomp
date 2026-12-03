@@ -3,8 +3,9 @@
 extern void FUN_001017f0();
 extern void FUN_00101150();
 
-/* FUN_00312930 0x312930, 224 bytes */
-void FUN_00312930(void)
+/* gfx_uploadResidentImages 0x312930, 224 bytes */
+/* desc: Loads a resident image file into a temporary buffer, uploads its image and palette to GS memory and frees the buffer. */
+void gfx_uploadResidentImages(void)
 {
     unsigned int buf = heap_allocFirstFit64(0x10000);
     file_loadDataSync(g_403d78, buf);

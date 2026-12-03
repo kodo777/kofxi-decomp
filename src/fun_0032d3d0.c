@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_0032d3d0 0x32D3D0, 64 bytes */
+/* file_findFreeCharaCacheSlot 0x32D3D0, 64 bytes */
 extern unsigned char g_9e9700[];
 
-int FUN_0032d3d0(void)
+/* desc: Returns the index of the first empty character data cache entry, or -1. */
+int file_findFreeCharaCacheSlot(void)
 {
     int i;
     for (i = 0; i < 3; i++) {

@@ -8,7 +8,7 @@ extern void file_createLoadFileToBufferTask(char *a0, int *out, int *a2);
 extern void file_buildCharaUniPath(char *a, int n);
 
 #define ODD(src) \
-        if (FUN_0032d390() == 0) { \
+        if (file_countFreeCharaCacheSlots() == 0) { \
             g_1dcf360 = 0xFF; \
             break; \
         } \
@@ -23,7 +23,7 @@ extern void file_buildCharaUniPath(char *a, int n);
         } \
         if (file_getLoadStatus(0, 0) == -1) { \
             file_buildCharaUniPath(buf, s0); \
-            i = FUN_0032d3d0(); \
+            i = file_findFreeCharaCacheSlot(); \
             p = &g_9e9708[i]; \
             *p = heap_allocFromTop64(0x183800); \
             g_9e9700[i] = s0; \

@@ -1,9 +1,10 @@
 #include "symbols.h"
 
-/* FUN_0032d390 0x32D390, 64 bytes */
+/* file_countFreeCharaCacheSlots 0x32D390, 64 bytes */
 extern unsigned char g_9e9700[];
 
-int FUN_0032d390(void)
+/* desc: Counts the empty entries of the three-entry character data cache. */
+int file_countFreeCharaCacheSlots(void)
 {
     int n = 0;
     int i;

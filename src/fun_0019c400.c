@@ -4,8 +4,9 @@
 typedef struct { int a, b, c; } TblEnt366090;
 extern TblEnt366090 g_366090[];   /* 0x366090 */
 
-/* FUN_0019c400 0x19C400, 208 bytes */
-int FUN_0019c400(unsigned char i)
+/* file_getMesDataId 0x19C400, 208 bytes */
+/* desc: Returns the message data file id from a three-column table according to the language setting. */
+int file_getMesDataId(unsigned char i)
 {
     switch (g_settings.b07) {
     case 0: return g_366090[i].b;

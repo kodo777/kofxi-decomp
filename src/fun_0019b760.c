@@ -5,6 +5,6 @@
 int gfx_loadResidentImagesCall(void)
 {
     register int x;
-    FUN_00312930();
+    gfx_uploadResidentImages();
     return x;
 }

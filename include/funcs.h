@@ -930,7 +930,7 @@ void file_createMesDataLoadTask(char);                                          
 void file_loadMesDataTask(void *);                                                                 /* 0x19BE70 */
 int file_stepLoadMesFile(int, unsigned char);                                                      /* 0x19BF50 */
 int gfx_stepUploadMesImage(int, int, int, int);                                                      /* 0x19C060 */
-int FUN_0019c400(unsigned char);                                                           /* 0x19C400 */
+int file_getMesDataId(unsigned char);                                                           /* 0x19C400 */
 void spriteop_setScriptFloat(float);                                                                  /* 0x19C4D0 */
 void FUN_0019c4e0(void);                                                                   /* 0x19C4E0 */
 void FUN_0019c4f0(short (*)[4], unsigned short);                                           /* 0x19C4F0 */
@@ -1368,7 +1368,7 @@ void net_authErrorDelayLoop(void);                                              
 void net_authErrorConfirmLoop(void);                                                                   /* 0x312790 */
 void net_authRetryPromptLoop(void);                                                                   /* 0x312820 */
 float math_cosDeg(int);                                                                   /* 0x312900 */
-void FUN_00312930(void);                                                                   /* 0x312930 */
+void gfx_uploadResidentImages(void);                                                                   /* 0x312930 */
 void gfx_queueSprite(float, int, int, int, int, int, int, int, int, int, int, int, int);      /* 0x312A30 */
 void gfx_queuePolygon(void *, int);                                                            /* 0x312B40 */
 int gfx_texSizeLog2(int);                                                                     /* 0x312C20 */
@@ -1400,7 +1400,7 @@ int scene_GamePlayLoadCommonSpriteStep(int);                                    
 int scene_GamePlayLoadCommonSprite(int);                                                                     /* 0x3215D0 */
 int obj_paramLoadVelMode16(short *, int *, unsigned char);                                           /* 0x321AC0 */
 int math_getDecimalDigit(int, int);                                                                /* 0x321EC0 */
-void FUN_00322180(void);                                                                   /* 0x322180 */
+void director_rewindToBankBase(void);                                                                   /* 0x322180 */
 void file_freeExtraBlocks(void);                                                                   /* 0x322A70 */
 unsigned short director_getBankSpriteBase(int);                                                          /* 0x322AE0 */
 void director_clearControlSlot(void *);                                                                 /* 0x322B00 */
@@ -1517,11 +1517,11 @@ void file_LoadBcccFileDecodeLoop(int *);                                        
 int scene_GamePlayLoadPackSlot5Step(void);                                                                    /* 0x32D0A0 */
 int scene_GamePlayLoadCommonPack(void);                                                                    /* 0x32D170 */
 void file_freePackSlot5(void);                                                                   /* 0x32D1D0 */
-void FUN_0032d220(void);                                                                   /* 0x32D220 */
+void file_freeAllCachedCharaData(void);                                                                   /* 0x32D220 */
 int file_findCachedCharaData(unsigned int);                                                            /* 0x32D2A0 */
 void file_freeCachedCharaData(int);                                                                    /* 0x32D300 */
-int FUN_0032d390(void);                                                                    /* 0x32D390 */
-int FUN_0032d3d0(void);                                                                    /* 0x32D3D0 */
+int file_countFreeCharaCacheSlots(void);                                                                    /* 0x32D390 */
+int file_findFreeCharaCacheSlot(void);                                                                    /* 0x32D3D0 */
 void scene_LeaderSelectCharaLoadTask(void);                                                                   /* 0x32D410 */
 void scene_MainMenu_C(void);                                                               /* 0x32FAF0 */
 void scene_MainMenu_D(void);                                                               /* 0x32FBA0 */

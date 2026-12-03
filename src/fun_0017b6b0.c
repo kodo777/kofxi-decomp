@@ -9,7 +9,7 @@ void scene_TitleMenu(int p)
 {
     task_initPool();
     fx_initAll8();
-    FUN_0032d220();
+    file_freeAllCachedCharaData();
     pool_resetSlots9eb900();
     file_resetSceneResources();
     gfx_setFadeColors(0, 0, 0);

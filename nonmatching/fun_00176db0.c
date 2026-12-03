@@ -7,7 +7,7 @@
 #define file_loadResGroupStub FUN_0018d6f0_shared_h
 #define heap_arenaResize FUN_001a54f0_shared_h
 #define heap_arenaSplitPack FUN_001a5710_shared_h
-#define FUN_0032d220 FUN_0032d220_shared_h
+#define file_freeAllCachedCharaData FUN_0032d220_shared_h
 #define scene_GalleryUnlockClearEntry FUN_00342800_shared_h
 #include "symbols.h"
 #undef result_hasClearVariant
@@ -17,7 +17,7 @@
 #undef file_loadResGroupStub
 #undef heap_arenaResize
 #undef heap_arenaSplitPack
-#undef FUN_0032d220
+#undef file_freeAllCachedCharaData
 #undef scene_GalleryUnlockClearEntry
 extern void FUN_001284a8(char *, ...);
 extern char g_9bad78[];
@@ -30,7 +30,7 @@ extern int file_loadDataFile(int, int, int);
 extern int heap_arenaResize(char *, int, int);
 extern int heap_arenaSplitPack(char *, int);
 extern void scene_GalleryUnlockClearEntry(int, int);
-extern void FUN_0032d220(void);
+extern void file_freeAllCachedCharaData(void);
 extern int result_getClearResGroupId(signed char, signed char);
 extern void result_selectClearVariant(void *);
 extern int result_hasClearVariant(unsigned char);
@@ -81,7 +81,7 @@ void FUN_00176db0(char *p)
             return;
         }
         scene_GalleryUnlockClearEntry(id, var);
-        FUN_0032d220();
+        file_freeAllCachedCharaData();
         FUN_001284a8(g_3de670);
         p = (char *)((g_sizeTbl[id] + 31) & ~31);
         g_9ba780 = heap_allocFirstFit64((int)p);

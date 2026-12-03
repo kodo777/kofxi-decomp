@@ -70,7 +70,7 @@ void stage_load(signed char stage)
                     g_92ef78 = (unsigned short *)((char *)tbl + off);
                     break;
                 case 3:
-                    FUN_00322180();
+                    director_rewindToBankBase();
                     FUN_003225e0(tbl, 3, s_35e7b8, 1, 0x100);
                     break;
                 }
