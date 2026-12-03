@@ -708,7 +708,7 @@ void actor_resetFlagHandlers(char *);                                           
 void obj_clearFlagHandlers(int *, unsigned int);                                           /* 0x184BB0 */
 void com_updateMemberControl(char *);                                                                 /* 0x184CC0 */
 void side_ageH12Flags(int *);                                                                  /* 0x184DA0 */
-void FUN_00184ef0(int);                                                                    /* 0x184EF0 */
+void side_directorBattleStart(int);                                                                    /* 0x184EF0 */
 int side_directorCheckNextPhase(int);                                                                     /* 0x185050 */
 short side_takePartnerCallRequest(unsigned char *);                                                       /* 0x185330 */
 int side_getPartnerCallType(char *);                                                                  /* 0x185400 */

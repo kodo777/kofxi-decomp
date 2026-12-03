@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018a490 0x18A490, 144 bytes */
-int FUN_0018a490(void)
+/* side_getBattleWinnerType 0x18A490, 144 bytes */
+/* desc: Returns 2 if no side has its b06 (winner) bit set, 1 if a CPU side has it, else 0. */
+int side_getBattleWinnerType(void)
 {
     unsigned char a = sides_getCpuMask() & 3;
     int b = sides_getB06Mask() & 3;

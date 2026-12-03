@@ -6,8 +6,9 @@ extern void actor_applyFlagRequests(unsigned char *a);
 extern void side_checkPartnerCallRequest(int a);
 extern void side_checkShiftRequest(int a);
 
-/* FUN_00184ef0 0x184EF0, 352 bytes */
-void FUN_00184ef0(int a)
+/* side_directorBattleStart 0x184EF0, 352 bytes */
+/* desc: Side director phase that clears flag 0x20 on the first member's actor and requests the next phase. */
+void side_directorBattleStart(int a)
 {
     unsigned char *t = *(unsigned char **)(a + 16);
     unsigned char id = *t;

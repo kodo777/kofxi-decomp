@@ -133,7 +133,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 121 | 0x19d150 | FUN_0019d150 | 16 | leaf | - |  | matched | src/fun_0019d150.c |
 | 122 | 0x19d180 | FUN_0019d180 | 16 | leaf | - |  | matched | src/fun_0019d180.c |
 | 123 | 0x19d190 | FUN_0019d190 | 16 | leaf | - |  | matched | src/fun_0019d190.c |
-| 124 | 0x19eae0 | FUN_0019eae0 | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
+| 124 | 0x19eae0 | side_keepWinnerStub | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
 | 125 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
 | 126 | 0x19f280 | FUN_0019f280 | 16 | leaf | - |  | matched | src/fun_0019f280.c |
 | 127 | 0x19f290 | FUN_0019f290 | 16 | leaf | - |  | matched | src/fun_0019f290.c |
@@ -369,7 +369,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 357 | 0x156690 | fx_opWaitOwnerFlag20 | 48 | leaf | - |  | matched | src/fun_00156690.c |
 | 358 | 0x156d20 | fx_opWaitTimer | 48 | leaf | - |  | matched | src/fun_00156d20.c |
 | 359 | 0x15f070 | actor_setFlag276Bit40 | 48 | leaf | - |  | matched | src/fun_0015f070.c |
-| 360 | 0x160fe0 | FUN_00160fe0 | 48 | leaf | - |  | matched | src/fun_00160fe0.c |
+| 360 | 0x160fe0 | actor_setPosition | 48 | leaf | - |  | matched | src/fun_00160fe0.c |
 | 361 | 0x161010 | math_mulFixed16 | 48 | leaf | - |  | matched | src/fun_00161010.c |
 | 362 | 0x163d40 | file_setLoadHeap | 48 | leaf | - |  | matched | src/fun_00163d40.c |
 | 363 | 0x168d30 | pad_getHorizontalDirIndex | 48 | leaf | - |  | matched | src/fun_00168d30.c |
@@ -1137,7 +1137,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1125 | 0x169fa0 | FUN_00169fa0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fa0.c |
 | 1126 | 0x169fd0 | actor_checkRunStopCommands | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fd0.c |
 | 1127 | 0x171790 | scene_CntDemoBRelease | 48 | rest | calls3 | task_initPool 0019f300 00322a70 | matched | src/fun_00171790.c |
-| 1128 | 0x174c40 | FUN_00174c40 | 48 | rest | calls2 | 0019f6f0 0019f700 | matched | src/fun_00174c40.c |
+| 1128 | 0x174c40 | scene_getDispatchChoiceStub | 48 | rest | calls2 | 0019f6f0 0019f700 | matched | src/fun_00174c40.c |
 | 1129 | 0x175eb0 | side_resetDamageState | 48 | rest | calls1 | 001760d0 | matched | src/fun_00175eb0.c |
 | 1130 | 0x176ab0 | result_buildResIndexTable | 48 | rest | calls2 | 00176ae0 00176bf0 | matched | src/fun_00176ab0.c |
 | 1131 | 0x17a3d0 | gfx_drawWhiteFade | 48 | rest | calls1 | 0017a360 | matched | src/fun_0017a3d0.c |
@@ -1809,7 +1809,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1797 | 0x188430 | FUN_00188430 | 144 | rest | calls1 | 00169fa0 | matched | src/fun_00188430.c |
 | 1798 | 0x1895c0 | actor_checkMove8 | 144 | rest | calls1 | 00164c60 | matched | src/fun_001895c0.c |
 | 1799 | 0x1899c0 | actor_setAnimSubScript | 144 | rest | calls1 | 0018db40 | matched | src/fun_001899c0.c |
-| 1800 | 0x18a490 | FUN_0018a490 | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | matched | src/fun_0018a490.c |
+| 1800 | 0x18a490 | side_getBattleWinnerType | 144 | rest | calls2 | 0018a1c0 sides_getB06Mask | matched | src/fun_0018a490.c |
 | 1801 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | 0018e020 | deferred | deferred: parked tier 20261126-042500: no gain (95.3% -> 95.3%) on a second opus attempt / was failed: best 95.3%: saved switch form unchanged (case 3 r=0;break -> move in b slot, target 'move v0,zero; b end; nop'). Tried without gain: if(c==3//c==2) return 0 before switch (81.6%), case 2 r=0;break + case 3 return 0 (95.3%), case 3 r=c-3 (93.5%, not folded, slot filled with dsra32), case 3 r=0;return r (95.3%), #pragma opt_repositioncode on (95.3%), case 3 if(a) r=0; else r=0 (95.3%). Untried: int r, goto into case 3 from elsewhere, opt_* pragmas other than repositioncode/no_branch_likely, permuter |
 | 1802 | 0x194d80 | actor_attackCheckRemapKind | 144 | rest | calls1 | 0018d800 | matched | src/fun_00194d80.c |
 | 1803 | 0x19b970 | file_createMesFontLoadTask | 144 | rest | calls1,rodata1 | task_create | matched | src/fun_0019b970.c |
@@ -2486,7 +2486,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2474 | 0x168f40 | actor_checkCommandsFlag2000 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | matched | src/fun_00168f40.c |
 | 2475 | 0x16a750 | math_rotatePointAroundPivot | 352 | rest | calls2,fpu | 003128d0 00312900 | matched | src/fun_0016a750.c |
 | 2476 | 0x1745f0 | pad_checkPauseRequest | 352 | rest | calls4 | 0019f6e0 0019f6f0 0019f700 001a3420 | matched | src/fun_001745f0.c |
-| 2477 | 0x184ef0 | FUN_00184ef0 | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
+| 2477 | 0x184ef0 | side_directorBattleStart | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
 | 2478 | 0x18a9f0 | side_getShiftTarget | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
 | 2479 | 0x18bac0 | result_getTeamClearVariant | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
 | 2480 | 0x18e020 | actor_getAttackParam | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018e020.c |

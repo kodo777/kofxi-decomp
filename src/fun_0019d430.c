@@ -2,11 +2,11 @@
 #include "challenge.h"
 
 extern void scene_gotoNext(int a);
-extern void FUN_0019eae0(unsigned short a);
+extern void side_keepWinnerStub(unsigned short a);
 extern void side_dropOut(unsigned short a);
 extern void net_rematchAfterBattle();
 extern void net_resultPrepare();
-extern unsigned char FUN_0018a490(void);
+extern unsigned char side_getBattleWinnerType(void);
 extern void scene_CharaSelect(int p);
 extern signed char g_9bda08;
 
@@ -33,7 +33,7 @@ void scene_dispatchAfterBattle(int p)
         case 1:
         case 2:
             if (g_gameMode == 14) {
-                if (FUN_0018a490() != 0) {
+                if (side_getBattleWinnerType() != 0) {
                     net_rematchAfterBattle();
                     return;
                 }
@@ -70,7 +70,7 @@ void scene_dispatchAfterBattle(int p)
             s = x;
             x = 0;
         }
-        FUN_0019eae0(x);
+        side_keepWinnerStub(x);
         side_dropOut(s);
         scene_change(scene_WinQuote_B, p);
         break;

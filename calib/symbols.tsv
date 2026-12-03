@@ -5039,3 +5039,8 @@
 0x321ac0	obj_paramLoadVelMode16	guess
 0x321b50	obj_paramLoadVelAccelMode16	guess
 0x32c6f0	obj_scriptOpJumpIfShakePreset	likely
+0x160fe0	actor_setPosition	likely
+0x18a490	side_getBattleWinnerType	likely
+0x184ef0	side_directorBattleStart	guess
+0x174c40	scene_getDispatchChoiceStub	guess
+0x19eae0	side_keepWinnerStub	guess

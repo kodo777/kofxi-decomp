@@ -1,8 +1,8 @@
 #include "symbols.h"
 extern void FUN_0034d4d0(int p);
-extern unsigned char FUN_0018a490(void);
-extern unsigned short FUN_00174c40(void);
-extern void FUN_0019eae0(unsigned char a);
+extern unsigned char side_getBattleWinnerType(void);
+extern unsigned short scene_getDispatchChoiceStub(void);
+extern void side_keepWinnerStub(unsigned char a);
 extern void side_dropOut(unsigned char a);
 extern void save_startAutoSaveFlow(void);
 extern void FUN_00350740(int p);
@@ -49,7 +49,7 @@ void scene_dispatchNext(int p)
     }
     switch (id) {
     case 1:
-        switch (FUN_00174c40()) {
+        switch (scene_getDispatchChoiceStub()) {
         case 0:
             scene_change(scene_TitleMenu, p);
             return;
@@ -64,7 +64,7 @@ void scene_dispatchNext(int p)
             return;
         }
     case 5:
-        switch (FUN_00174c40()) {
+        switch (scene_getDispatchChoiceStub()) {
         case 0:
             if (g_9e9718) {
                 scene_change(scene_NewChallenger, p);
@@ -83,7 +83,7 @@ void scene_dispatchNext(int p)
             return;
         }
     case 7:
-        switch (FUN_00174c40()) {
+        switch (scene_getDispatchChoiceStub()) {
         case 0:
             scene_change(scene_TitleMenu, p);
             return;
@@ -288,7 +288,7 @@ void scene_dispatchNext(int p)
             side_setGameOverStates();
             return;
         }
-        switch (FUN_0018a490()) {
+        switch (side_getBattleWinnerType()) {
         case 0:
             if (g_9bd9f8 == 3) {
                 switch (side_pickRouteEvent(i)) {
@@ -472,7 +472,7 @@ void scene_dispatchNext(int p)
                 y = 0;
             }
             if (g_9bda18 == -1 || g_sides[y].h14 < g_9bda18) {
-                FUN_0019eae0(y);
+                side_keepWinnerStub(y);
                 side_dropOut(t);
                 scene_change(scene_LeaderSelect, p);
                 return;
@@ -489,7 +489,7 @@ void scene_dispatchNext(int p)
             side_setGameOverStates();
             return;
         }
-        switch (FUN_0018a490()) {
+        switch (side_getBattleWinnerType()) {
         case 0:
             if (g_9bd9f8 == 4) {
                 switch (g_9bda08) {

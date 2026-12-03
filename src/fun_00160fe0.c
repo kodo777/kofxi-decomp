@@ -11,8 +11,10 @@ typedef struct {
     int x4c;
 } S160fe0;
 
-/* FUN_00160fe0 0x160FE0, 48 bytes */
-void FUN_00160fe0(S160fe0 *p, short a, short b)
+/* actor_setPosition 0x160FE0, 48 bytes */
+/* desc: Sets an actor's x/y position, copies it to the first two halfwords and clears the words at 0x48 and 0x4c; battle scene
+ * init uses it to place team members. */
+void actor_setPosition(S160fe0 *p, short a, short b)
 {
     p->x3c = a;
     p->x3e = b;

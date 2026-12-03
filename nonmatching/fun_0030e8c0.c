@@ -215,7 +215,7 @@ extern void FUN_0012f7f0(void);
 extern int *aft_createCtrlTask(Task *t, int id);
 extern void side_initDirectorWork(void *a, int b);
 extern void actor_initCommonWork(int a, int b, Obj *p);
-extern void FUN_00160fe0(Obj *p, short a, short b);
+extern void actor_setPosition(Obj *p, short a, short b);
 extern float gfx_nextObjDepth(unsigned a, unsigned char b);
 extern int actor_getCharBattleTable11Value(unsigned short a);
 extern void actor_initGaugeParams(int a, int b, Obj *p, unsigned char c, unsigned char d);
@@ -605,7 +605,7 @@ void FUN_0030e8d0(int arg)
             t = (Task *)p->memberPtr[m];
             o = t->data;
             actor_initCommonWork(id, c, o);
-            FUN_00160fe0(o, tbl[m * 2], 672);
+            actor_setPosition(o, tbl[m * 2], 672);
             o->b08 = 0;
             o->f04 = gfx_nextObjDepth(o->id, o->b08);
             *(float *)&o->i90 = 2.0f;

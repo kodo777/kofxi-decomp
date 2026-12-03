@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned char FUN_0018a490(void);
+extern unsigned char side_getBattleWinnerType(void);
 extern signed char g_9bda08;
 extern unsigned short g_9bda88;
 
@@ -23,7 +23,7 @@ int scene_getBattleOutcome(void)
         }
     }
     if (a != 0) {
-        r = FUN_0018a490();
+        r = side_getBattleWinnerType();
         if (g_1d4d918 & 0x10000) {
         } else {
             switch (r) {
