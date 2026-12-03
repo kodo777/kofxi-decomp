@@ -5049,3 +5049,6 @@
 0x322180	director_rewindToBankBase	guess
 0x32d390	file_countFreeCharaCacheSlots	likely
 0x32d3d0	file_findFreeCharaCacheSlot	likely
+0x1a1550	file_initFileSystem	guess
+0x1a4330	sys_waitDiscReady	guess
+0x3431f0	net_initState	likely

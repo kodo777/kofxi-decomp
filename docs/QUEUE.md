@@ -1269,7 +1269,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1257 | 0x19cc90 | actor_clearPadSlotFlag8 | 64 | rest | calls1 | 001732c0 | matched | src/fun_0019cc90.c |
 | 1258 | 0x1a06c0 | scene_GameOverExitLoop | 64 | rest | calls3 | 00154800 scene_change 0019f730 | matched | src/fun_001a06c0.c |
 | 1259 | 0x1a1d10 | sys_initLibs | 64 | rest | calls5 | 001003d0 00102508 00102be8 00103068 001a1c70 | matched | src/fun_001a1d10.c |
-| 1260 | 0x1a4330 | FUN_001a4330 | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
+| 1260 | 0x1a4330 | sys_waitDiscReady | 64 | rest | calls3 | 0011b970 0011c658 0011c7a8 | matched | src/fun_001a4330.c |
 | 1261 | 0x1a4910 | net_loadBbmMenuData | 64 | rest | calls2,rodata2 | 00154310 001a3f30 | matched | src/fun_001a4910.c |
 | 1262 | 0x204440 | FUN_00204440 | 64 | rest | calls1 | 00204480 | matched | src/fun_00204440.c |
 | 1263 | 0x205210 | FUN_00205210 | 64 | rest | calls1 | 00205180 | matched | src/fun_00205210.c |
@@ -1977,7 +1977,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1965 | 0x19d1a0 | FUN_0019d1a0 | 176 | rest | calls1 | 0018a490 | matched | src/fun_0019d1a0.c |
 | 1966 | 0x1a0a20 | side_setContinueStates | 176 | rest | calls1 | 001a0bc0 | matched | src/fun_001a0a20.c |
 | 1967 | 0x1a0ad0 | side_setGameOverStates | 176 | rest | calls1 | 001a0be0 | matched | src/fun_001a0ad0.c |
-| 1968 | 0x1a1550 | FUN_001a1550 | 176 | rest | calls8,rodata2 | 00102000 001265f8 001272d8 001b1d28 001b3670 001b48c8 001b81 | matched | src/fun_001a1550.c |
+| 1968 | 0x1a1550 | file_initFileSystem | 176 | rest | calls8,rodata2 | 00102000 001265f8 001272d8 001b1d28 001b3670 001b48c8 001b81 | matched | src/fun_001a1550.c |
 | 1969 | 0x2052e0 | FUN_002052e0 | 176 | rest | calls2 | 00203a70 00205130 | matched | src/fun_002052e0.c |
 | 1970 | 0x209cc0 | FUN_00209cc0 | 176 | rest | calls1 | 0012a0f8 | matched | src/fun_00209cc0.c |
 | 1971 | 0x20a120 | FUN_0020a120 | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_0020a120.c |
@@ -2442,7 +2442,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2430 | 0x32a110 | obj_animStep | 320 | rest | calls1 | 0032a250 | matched | src/fun_0032a110.c |
 | 2431 | 0x32cdd0 | file_LoadBcccFileTask | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change 001a4270 001a4c80 pool_freeBl | matched | src/fun_0032cdd0.c |
 | 2432 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | parked | parked tier 20261126-193149: 84.2% -> 93.2% (gain) / batch note: best 93.2%: glyphU/glyphV static inline helpers (int c; c -= 32; as in sibling 0x335B20) fix the loop body (84.2% -> 93.2%); left: yy = y - 16 after base coalesces into y's s-reg (target: y s3, yy s0, 5 saved regs) and base ternary gives bnezl where target has bnez + li in delay. no_branch_likely on / opt_common_subs off both worse. Register-only, permuter candidate |
-| 2433 | 0x3431f0 | FUN_003431f0 | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
+| 2433 | 0x3431f0 | net_initState | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
 | 2434 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 001a3420 00342af0 00343000 00343580 00343630 | matched | src/fun_003443f0.c |
 | 2435 | 0x13c2a0 | com_updateGuardDecision | 336 | rest | calls3 | 0013c980 0013d150 0013e4f0 | matched | src/fun_0013c2a0.c |
 | 2436 | 0x13da20 | com_updateRangeZone | 336 | rest | calls5,fpu | math_fabsf 0013dc70 0013e8b0 0018a010 0018dc80 | matched | src/fun_0013da20.c |

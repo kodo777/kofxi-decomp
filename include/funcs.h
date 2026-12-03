@@ -1067,7 +1067,7 @@ void sys_initBootDrawEnv(void);                                                 
 void gfx_setProgressiveMode(void);                                                                   /* 0x1A1380 */
 void gfx_setInterlaceMode(void);                                                                   /* 0x1A1450 */
 int sys_vsyncExitCallback(void);                                                                    /* 0x1A1520 */
-void FUN_001a1550(void);                                                                   /* 0x1A1550 */
+void file_initFileSystem(void);                                                                   /* 0x1A1550 */
 void sys_main(int, char **);                                                           /* 0x1A1600 */
 int sys_checkSoftReset(void);                                                                    /* 0x1A1AB0 */
 void sys_softReset(void);                                                                   /* 0x1A1BF0 */
@@ -1085,7 +1085,7 @@ void sys_initIop(void);                                                         
 void sys_powerOffThread(int);                                                                    /* 0x1A3C40 */
 void FUN_001a3d00(void);                                                                   /* 0x1A3D00 */
 void sys_createPowerOffThread(void);                                                                   /* 0x1A3D10 */
-void FUN_001a4330(void);                                                                   /* 0x1A4330 */
+void sys_waitDiscReady(void);                                                                   /* 0x1A4330 */
 void gfx_initMenuLoadImages(void);                                                                   /* 0x1A45A0 */
 void menu_loadMcMessageData(int);                                                                    /* 0x1A4740 */
 void net_loadKddiMessageData(int);                                                                    /* 0x1A47C0 */
@@ -1636,7 +1636,7 @@ int net_isInterfaceUp(void);                                                    
 int net_checkLinkTimeout(void);                                                                    /* 0x343100 */
 int net_isLinkLost(void);                                                                    /* 0x343180 */
 void net_resetLinkCheck(void);                                                                   /* 0x3431D0 */
-void FUN_003431f0(void);                                                                   /* 0x3431F0 */
+void net_initState(void);                                                                   /* 0x3431F0 */
 void sys_releaseSceneSystems(void);                                                                   /* 0x343330 */
 void net_screenEnterLoop(void);                                                                   /* 0x343420 */
 void net_gotoPendingScene(void);                                                                   /* 0x343720 */

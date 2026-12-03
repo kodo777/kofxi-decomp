@@ -9,7 +9,7 @@ extern unsigned char g_9e9778;
 void sys_softReset(void)
 {
     FUN_0019f770();
-    FUN_001a4330();
+    sys_waitDiscReady();
     FUN_00206490();
     sys_resetGameGlobals();
     FUN_001a3130(0);

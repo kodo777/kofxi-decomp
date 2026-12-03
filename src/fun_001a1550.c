@@ -48,8 +48,10 @@ extern int FUN_00101058(void *, int);
 extern void gfx_putDrawEnvZTest(short);
 extern void gfx_putDrawEnvNoZTest(short);
 
-/* FUN_001a1550 0x1A1550, 176 bytes */
-void FUN_001a1550(void)
+/* file_initFileSystem 0x1A1550, 176 bytes */
+/* desc: Boot-time setup called by sys_main that passes the "data" directory and "zdx\0flistht.dir" file list to library routines,
+ * then installs the vsync callback. */
+void file_initFileSystem(void)
 {
     ObjA a;
     ObjB b;
@@ -108,7 +110,7 @@ void sys_main(int argc, char **argv)
     FUN_001a77f0();
     pad_initAll();
     g_frameB = 0;
-    FUN_001a1550();
+    file_initFileSystem();
     snd_init();
     while (FUN_001010b8(0) == 0)
         ;
@@ -126,7 +128,7 @@ void sys_main(int argc, char **argv)
     sys_initGame();
     g_9bda28 = sys_getTimeMicros();
     g_frameB = 0;
-    FUN_003431f0();
+    net_initState();
     FUN_00203c50();
     FUN_002fd060();
     FUN_00311a40();

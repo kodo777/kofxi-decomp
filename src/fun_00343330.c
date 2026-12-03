@@ -15,7 +15,7 @@ void sys_releaseSceneSystems(void)
     fx_initAll8();
     FUN_00163c50();
     slots32_release();
-    FUN_001a4330();
+    sys_waitDiscReady();
     g_9bd9a8 = 0;
     g_3663c0 = -1;
     g_3663c8 = -1;
