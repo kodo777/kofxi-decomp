@@ -15,7 +15,7 @@ void FUN_0030adb0(int a0, Node *n)
     FUN_00103cc0(g_1d31f40);
     FUN_00103cc0(m1);
     FUN_00103a48(m1, m1, o + 0x40);
-    FUN_00309740((float *)m1, o + 0x38);
+    stage_scaleMatrixAxes((float *)m1, o + 0x38);
     FUN_00103cc0(m2);
     for (i = 0; i < 3; i++) {
         float f = o[0x30 + i];

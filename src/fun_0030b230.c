@@ -1,11 +1,12 @@
 #include "symbols.h"
 
-extern void FUN_0030afd0(int *a, int b);
+extern void stage_updateNodeTransforms(int *a, int b);
 
-/* FUN_0030b230 0x30B230, 48 bytes */
-void FUN_0030b230(int *a)
+/* stage_updateTreeTransforms 0x30B230, 48 bytes */
+/* desc: Per-frame wrapper that updates flagged node transforms from the tree root if there is one. */
+void stage_updateTreeTransforms(int *a)
 {
     if (*a != 0) {
-        FUN_0030afd0(a, *a);
+        stage_updateNodeTransforms(a, *a);
     }
 }

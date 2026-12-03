@@ -2,7 +2,7 @@
 #define FUN_00300eb0 FUN_00300eb0_symbols_h
 #include "symbols.h"
 #undef FUN_00300eb0
-extern void FUN_003433f0(void);
+extern void net_stageDrawTask(void);
 extern void D_3441F0(void);
 
 /* FUN_00300eb0 0x300EB0, 128 bytes */
@@ -16,6 +16,6 @@ void FUN_00300eb0(void)
     g_1dfbeb8 = 0;
     gfx_setFadeColors(0, 0, 0);
     sys_setMemoryLayout(2);
-    task_setOrCreate(FUN_003433f0, 0);
+    task_setOrCreate(net_stageDrawTask, 0);
     menu_showChoiceAllModes(25, 0, (void (*)(void))(int)D_3441F0);
 }

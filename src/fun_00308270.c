@@ -3,8 +3,10 @@
 extern ListNode g_1d34cc0[]; /* 0x1D34CC0 */
 extern char g_1d339a0[]; /* 0x1D339A0 */
 
-/* FUN_00308270 0x308270, 304 bytes */
-void FUN_00308270(unsigned char **arg0)
+/* stage_parseSection6 0x308270, 304 bytes */
+/* desc: Parses the sixth stage data section, linking its 0x10010-byte blocks into a list; sits between the section 5 and section 7
+ * parsers. */
+void stage_parseSection6(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;

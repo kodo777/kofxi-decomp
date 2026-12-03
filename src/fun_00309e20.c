@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_00309e20 0x309E20, 96 bytes: whole-function inline asm (hand-written, addi/bne form) */
-void FUN_00309e20(char *dst, char *base, unsigned short *idx, int n)
+/* stage_copyIndexedVerts32 0x309E20, 96 bytes: whole-function inline asm (hand-written, addi/bne form) */
+/* desc: Copies indexed quadwords into the vertex slots of 32-byte-stride triangle packets. */
+void stage_copyIndexedVerts32(char *dst, char *base, unsigned short *idx, int n)
 {
     __asm__ __volatile__(
         "daddu $8,$6,$0\n"

@@ -2,7 +2,7 @@
 
 extern int g_1ddfe50;
 void FUN_002099d0(void *p);
-void FUN_003433f0(void);
+void net_stageDrawTask(void);
 
 /* net_quitMatchFromPause 0x3505C0, 288 bytes (two functions: 0x3505c0 and 0x3505e0) */
 /* desc: Called when quitting from pause: resets the screen, sends the leave packet and returns to the lobby flow. */
@@ -30,7 +30,7 @@ void func_003505E0(void)
     sys_setMemoryLayout(0);
     net_loadBbmMenuData();
     g_9bd9c0 = 0;
-    task_setOrCreate(FUN_003433f0, 0);
+    task_setOrCreate(net_stageDrawTask, 0);
     FUN_001272d8(buf, 0, 84);
     buf[0] = g_3d40b0;
     buf[1] = 1;

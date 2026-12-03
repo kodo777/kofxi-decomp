@@ -4,11 +4,11 @@ extern void FUN_00103b18(void *d, void *s);
 extern void FUN_00103e80(float a, void *d, void *s);
 extern void FUN_00103f78(float a, void *d, void *s);
 extern void FUN_00103d90(float a, void *d, void *s);
-extern void FUN_0030ab40(int *a0, int nn);
+extern void stage_calcNodeTransforms(int *a0, int nn);
 typedef struct Node { char pad0[4]; struct Node *n4; struct Node *n8; int pad; float *obj; char pad14[0x8c]; char mA0[0x20]; char m20[1]; } Node;
 
-/* FUN_0030afd0 0x30AFD0, 608 bytes */
-void FUN_0030afd0(a0, n) int *a0; Node *n;
+/* stage_updateNodeTransforms 0x30AFD0, 608 bytes */
+void stage_updateNodeTransforms(a0, n) int *a0; Node *n;
 {
     float *o = n->obj;
     char m2[64];
@@ -27,7 +27,7 @@ void FUN_0030afd0(a0, n) int *a0; Node *n;
         }
         FUN_00103cc0(m1);
         FUN_00103a48(m1, m1, o + 0x34);
-        FUN_00309740((float *)m1, o + 0x2c);
+        stage_scaleMatrixAxes((float *)m1, o + 0x2c);
         FUN_00103cc0(m2);
         for (i = 0; i < 3; i++) {
             float f = o[0x30 + i];
@@ -45,9 +45,9 @@ void FUN_0030afd0(a0, n) int *a0; Node *n;
         FUN_001038a8(&g_1d31eb0, &g_1d31eb0, o + 0x30);
         FUN_00103ac8((char *)n + 0xA0, &g_1d31eb0);
         FUN_00103b18((char *)n + 0x20, g_1d31f40);
-        if (n->n8) FUN_0030ab40(a0, (int)n->n8);
+        if (n->n8) stage_calcNodeTransforms(a0, (int)n->n8);
     } else {
-        if (n->n8) FUN_0030afd0(a0, n->n8);
+        if (n->n8) stage_updateNodeTransforms(a0, n->n8);
     }
-    if (n->n4) FUN_0030afd0(a0, n->n4);
+    if (n->n4) stage_updateNodeTransforms(a0, n->n4);
 }

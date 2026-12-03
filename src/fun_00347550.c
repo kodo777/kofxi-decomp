@@ -2,7 +2,7 @@
 extern void FUN_00127120(void *, void *, int);
 extern void FUN_0020d6c0(void *, void *);
 extern void net_startScreenEnter(void *);
-extern void FUN_003433f0(void);
+extern void net_stageDrawTask(void);
 extern int g_1dfbe80;
 extern char *g_3d4060;
 extern char g_1dedddc0[];
@@ -26,7 +26,7 @@ void net_serverSelectInitKeepSel(void)
         off += 0x60;
     }
     net_destroyPromptTasks();
-    task_setOrCreate(FUN_003433f0, 0);
+    task_setOrCreate(net_stageDrawTask, 0);
     task_setOrCreate(net_serverSelectDraw, 1);
     net_startScreenEnter(net_serverSelectLoop);
 }

@@ -4,11 +4,11 @@ extern void stage_parseSection2();
 extern void stage_parseSection3();
 extern void stage_parseSection4();
 extern void stage_parseSection5();
-extern void FUN_00308270();
+extern void stage_parseSection6();
 extern void stage_parseSection7();
 extern void stage_parseSection8();
 extern void FUN_00308b70();
-extern void FUN_0030ad50();
+extern void stage_initNodeTransforms();
 extern void FUN_0030af70();
 extern char g_1d347a0[];
 
@@ -18,7 +18,7 @@ void stage_parseStageData(void)
 {
     int v;
 
-    FUN_00307a90();
+    stage_clearModelPools();
     stage_resetModelState();
     v = g_1d31e50;
     stage_parseObjectTree(&v);
@@ -26,10 +26,10 @@ void stage_parseStageData(void)
     stage_parseSection3(&v);
     stage_parseSection4(&v);
     stage_parseSection5(&v);
-    FUN_00308270(&v);
+    stage_parseSection6(&v);
     stage_parseSection7(&v);
     stage_parseSection8(&v);
-    FUN_003090f0(&v);
+    stage_parseSection9(&v);
     stage_allocTextureBuffers(&v);
     stage_linkObjectRefs();
     stage_resolveObjectAndSection3Nodes();
@@ -38,8 +38,8 @@ void stage_parseStageData(void)
     stage_copyTextureImages();
     stage_resolveSection7Nodes();
     stage_resolveSection8Nodes();
-    FUN_00309250();
+    stage_initTextureDescriptors();
     FUN_00308b70();
-    FUN_0030ad50(g_1d347a0);
+    stage_initNodeTransforms(g_1d347a0);
     FUN_0030af70(g_1d347a0);
 }

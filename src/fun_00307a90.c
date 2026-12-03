@@ -6,8 +6,9 @@ extern int g_headB; /* 0x1D347BC */
 extern char g_poolB[]; /* 0x1D347C0 */
 extern char g_1d34cc0[]; /* 0x1D34CC0 */
 
-/* FUN_00307a90 0x307A90, 256 bytes */
-void FUN_00307a90(void)
+/* stage_clearModelPools 0x307A90, 256 bytes */
+/* desc: Zeroes the model list heads and clears the node and record pools before stage data is parsed. */
+void stage_clearModelPools(void)
 {
     g_1d347a0 = 0;
     g_nodeHead = 0;

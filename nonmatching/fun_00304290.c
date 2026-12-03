@@ -2,21 +2,21 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_0019f3b0 FUN_0019f3b0_shared_h
 #define FUN_0019f3d0 FUN_0019f3d0_shared_h
-#define FUN_0019f440 FUN_0019f440_shared_h
-#define FUN_0019f460 FUN_0019f460_shared_h
+#define gfx_drawPolygonVertsStub FUN_0019f440_shared_h
+#define gfx_drawPolygonVerts2dStub FUN_0019f460_shared_h
 #include "symbols.h"
 #undef FUN_0019f3b0
 #undef FUN_0019f3d0
-#undef FUN_0019f440
-#undef FUN_0019f460
+#undef gfx_drawPolygonVertsStub
+#undef gfx_drawPolygonVerts2dStub
 #include "camera.h"
 
 extern unsigned char g_1d11500;
 extern long fptodp(float f);
 extern void FUN_0019f3b0(long d, int a, int b);
 extern void FUN_0019f3d0(void);
-extern void FUN_0019f440(float *p, int n);
-extern void FUN_0019f460(float *p, long d, int n);
+extern void gfx_drawPolygonVertsStub(float *p, int n);
+extern void gfx_drawPolygonVerts2dStub(float *p, long d, int n);
 
 /* FUN_00304290 0x304290, 1104 bytes */
 void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
@@ -32,7 +32,7 @@ void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
             buf2[i * 3 + 2] = z;
             pts += 2;
         }
-        FUN_0019f440(buf2, n);
+        gfx_drawPolygonVertsStub(buf2, n);
     } else {
         int j;
         for (j = 0; j < n; j++) {
@@ -40,7 +40,7 @@ void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
             buf[j * 2 + 1] = pts[1] - g_cam.viewTop;
             pts += 2;
         }
-        FUN_0019f460(buf, fptodp(z), n);
+        gfx_drawPolygonVerts2dStub(buf, fptodp(z), n);
     }
     FUN_0019f3d0();
 }

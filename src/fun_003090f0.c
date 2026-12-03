@@ -3,8 +3,9 @@
 extern int g_1d347a0[];
 extern int stage_findNode(int *a, int *b);
 
-/* FUN_003090f0 0x3090F0, 352 bytes */
-void FUN_003090f0(int *pp)
+/* stage_parseSection9 0x3090F0, 352 bytes */
+/* desc: Parses the section after section 8: three view layer indices, their camera nodes and the following tables. */
+void stage_parseSection9(int *pp)
 {
     int *p = (int *)*pp;
     int *q;

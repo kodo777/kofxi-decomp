@@ -37,7 +37,7 @@ void stage_drawMeshUnculled32(Outer *a)
         FUN_00309ca0(g_1d21e50, g_1d31f00, v, s->f110);
         stage_uploadMeshTexture(s->f17c);
         v = s->f11c;
-        FUN_00309e20((char *)a->b8, g_1d21e50, (unsigned short *)s->f120, v);
+        stage_copyIndexedVerts32((char *)a->b8, g_1d21e50, (unsigned short *)s->f120, v);
         t = g_1d21e30;
         g_1d21e30 = t + s->f11c;
         FUN_0010cee0(0);

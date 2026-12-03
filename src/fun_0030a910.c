@@ -9,7 +9,8 @@ extern void stage_drawMeshUnculled32(A *, B *);
 extern void stage_drawMeshCulled48(A *, B *);
 extern void stage_drawMeshCulled32(A *, B *);
 
-void FUN_0030a910(void)
+/* desc: Draws every entry of the opaque draw table with the culled or unculled, 32 or 48 mesh routine. */
+void stage_drawOpaqueMeshes(void)
 {
     A **p = g_1d33dc0;
     A *a;

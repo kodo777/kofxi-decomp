@@ -1027,8 +1027,8 @@ void FUN_0019f3d0(void);                                                        
 void FUN_0019f3f0(void);                                                                   /* 0x19F3F0 */
 void FUN_0019f410(void);                                                                   /* 0x19F410 */
 void FUN_0019f420(void);                                                                   /* 0x19F420 */
-void FUN_0019f440(void);                                                                   /* 0x19F440 */
-void FUN_0019f460(void);                                                                   /* 0x19F460 */
+void gfx_drawPolygonVertsStub(void);                                                                   /* 0x19F440 */
+void gfx_drawPolygonVerts2dStub(void);                                                                   /* 0x19F460 */
 float f32_roundAwayFromZero(float);                                                        /* 0x19F470 */
 float math_truncFloat(float);                                                                 /* 0x19F4D0 */
 void FUN_0019f4f0(void);                                                                   /* 0x19F4F0 */
@@ -1304,7 +1304,7 @@ void gfx_loadLogoImage(int);                                                    
 void gfx_drawStillTile(int, int);                                                               /* 0x307390 */
 void gfx_drawStillImageTiles(void);                                                                   /* 0x3076D0 */
 void gfx_setStillFadeByFrame(int);                                                                    /* 0x307800 */
-void FUN_00307a90(void);                                                                   /* 0x307A90 */
+void stage_clearModelPools(void);                                                                   /* 0x307A90 */
 void stage_resetModelState(void);                                                                   /* 0x307B90 */
 void stage_allocTextureBuffers(int *);                                                                  /* 0x308520 */
 int stage_findSiblingData(char *, char *);                                                          /* 0x308670 */
@@ -1315,18 +1315,18 @@ void stage_resolveSection5Nodes(void);                                          
 void stage_copyTextureImages(void);                                                                   /* 0x308A20 */
 void stage_resolveSection7Nodes(void);                                                                   /* 0x308A80 */
 void stage_resolveSection8Nodes(void);                                                                   /* 0x308AD0 */
-void FUN_003090f0(int *);                                                                  /* 0x3090F0 */
-void FUN_00309250(void);                                                                   /* 0x309250 */
+void stage_parseSection9(int *);                                                                  /* 0x3090F0 */
+void stage_initTextureDescriptors(void);                                                                   /* 0x309250 */
 void stage_clearModelBufferPtr(void);                                                                   /* 0x309730 */
-void FUN_00309740(float *, float *);                                                       /* 0x309740 */
+void stage_scaleMatrixAxes(float *, float *);                                                       /* 0x309740 */
 void stage_uploadAnimTextures(void);                                                                   /* 0x3098C0 */
-void FUN_00309dc0(char *, char *, unsigned short *, int);                                  /* 0x309DC0 */
-void FUN_00309e20(char *, char *, unsigned short *, int);                                  /* 0x309E20 */
+void stage_copyIndexedVerts48(char *, char *, unsigned short *, int);                                  /* 0x309DC0 */
+void stage_copyIndexedVerts32(char *, char *, unsigned short *, int);                                  /* 0x309E20 */
 void clearTable_1d34520(void);                                                             /* 0x30A730 */
 void stage_clearOpaqueDrawTable(void);                                                                   /* 0x30A780 */
 void stage_drawBlendedMeshes(void);                                                                   /* 0x30A7E0 */
-void FUN_0030a910(void);                                                                   /* 0x30A910 */
-void FUN_0030b260(void);                                                                   /* 0x30B260 */
+void stage_drawOpaqueMeshes(void);                                                                   /* 0x30A910 */
+void stage_buildViewMatrices(void);                                                                   /* 0x30B260 */
 void sceVu0CopyVector(float *, float *);                                                   /* 0x30BA50 */
 void stage_resetMeshVertices(void);                                                                   /* 0x30BB20 */
 void stage_applyAlphaAnim(int *);                                                                  /* 0x30C780 */

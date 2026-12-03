@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int g_1d320c0;
-int FUN_00309a20(void *);
+int stage_isBoxCulled(void *);
 
 typedef struct Inner {
     char pad0[0x24];
@@ -33,14 +33,14 @@ void stage_drawMeshCulled32(Outer *a)
         if (a->in->flags & 0x4000000) {
             FUN_00103418(g_1d31f00, g_1d31f00, g_1d31ec0);
         }
-        if (s->f118 != 0 || FUN_00309a20(s->m30) == 0) {
+        if (s->f118 != 0 || stage_isBoxCulled(s->m30) == 0) {
             g_1d21e18 += s->f11c;
             v = s->f118;
             if (v == 0) v = s->f114;
             FUN_00309ca0(g_1d21e50, g_1d31f00, v, s->f110);
             stage_uploadMeshTexture(s->f17c);
             v = s->f11c;
-            FUN_00309e20((char *)a->b8, g_1d21e50, (unsigned short *)s->f120, v);
+            stage_copyIndexedVerts32((char *)a->b8, g_1d21e50, (unsigned short *)s->f120, v);
             t = g_1d21e30;
             g_1d21e30 = t + s->f11c;
             FUN_0010cee0(0);

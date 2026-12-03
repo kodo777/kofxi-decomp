@@ -2,17 +2,18 @@
 
 extern char g_nodes307c60[];
 extern char g_nodes2_307c60[];
-extern void FUN_0030b980(int a, char *b);
+extern void stage_applyColorAnim(int a, char *b);
 
-/* FUN_0030ba60 0x30BA60, 192 bytes */
-void FUN_0030ba60(int a)
+/* stage_updateColorAnims 0x30BA60, 192 bytes */
+/* desc: Applies each entry of the animation list and advances its frame counter, wrapping or stopping at the end. */
+void stage_updateColorAnims(int a)
 {
     char *p;
     unsigned int n;
     p = g_nodes307c60;
     if (*(int *)g_nodes2_307c60 != 0) {
         do {
-            FUN_0030b980(a, p);
+            stage_applyColorAnim(a, p);
             if ((*(unsigned int *)(*(char **)(p + 0x10) + 0x24) & 0x10000000) == 0) {
                 n = *(unsigned int *)(p + 0xb0) + 1;
                 *(unsigned int *)(p + 0xb0) = n;

@@ -4,7 +4,7 @@ extern void FUN_0020d6c0(unsigned short *dst, unsigned short *src);
 extern void net_startScreenEnter(void *);
 extern char *g_3d4060;
 extern char g_1dedddc0[];
-extern void FUN_003433f0(void);
+extern void net_stageDrawTask(void);
 
 /* net_serverSelectInitFresh 0x347410, 224 bytes */
 /* desc: Clears the selection index, copies 5 server name entries from the received buffer, sets up server-select tasks and enters
@@ -26,7 +26,7 @@ void net_serverSelectInitFresh(void)
         off += 0x60;
     }
     net_destroyPromptTasks();
-    task_setOrCreate(FUN_003433f0, 0);
+    task_setOrCreate(net_stageDrawTask, 0);
     task_setOrCreate(net_serverSelectDraw, 1);
     net_startScreenEnter(net_serverSelectLoop);
 }

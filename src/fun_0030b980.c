@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0030b980 0x30B980, 208 bytes */
-void FUN_0030b980(void *unused, char *arg)
+/* stage_applyColorAnim 0x30B980, 208 bytes */
+/* desc: Copies the current animation frame's vectors into the object's vector fields at 0xB0, 0xC0 or 0xD0. */
+void stage_applyColorAnim(void *unused, char *arg)
 {
   unsigned char *p = *((unsigned char **) (arg + 0x10));
   unsigned int i;

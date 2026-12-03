@@ -1,7 +1,8 @@
 #include "symbols.h"
 
 /* 0x309740, 48 bytes: scale diagonal of a 3x4 matrix by a vector (VU0 macro inline asm) */
-void FUN_00309740(float *m, float *v)
+/* desc: Scales the first three rows of a matrix by the x, y and z of a vector using VU0. */
+void stage_scaleMatrixAxes(float *m, float *v)
 {
     __asm__ __volatile__(
         "lqc2 $vf15,0x0(%1)\n"

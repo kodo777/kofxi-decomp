@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f440 0x19F440, 16 bytes */
-void FUN_0019f440(void)
+/* gfx_drawPolygonVertsStub 0x19F440, 16 bytes */
+/* desc: Empty stub taking the three-component vertex buffer and count in one branch of the polygon draw at 0x304290. */
+void gfx_drawPolygonVertsStub(void)
 {
 }

@@ -2,7 +2,7 @@
 
 extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_003433f0(void);
+extern void net_stageDrawTask(void);
 extern char D_343FF0[];
 
 /* net_getIfState 0x345DF0 */
@@ -16,7 +16,7 @@ void net_getIfState(void)
 void FUN_00345e00(void)
 {
     net_loadMessageFile(0x12);
-    task_setOrCreate((void *)FUN_003433f0, 0);
+    task_setOrCreate((void *)net_stageDrawTask, 0);
     task_setOrCreate(D_343FF0, 1);
     FUN_002099d0(net_connectStartLoop);
 }

@@ -1,8 +1,9 @@
 #include "symbols.h"
 extern void FUN_00309d70(float *out, void *m, int a, int n);
 
-/* FUN_00309a20 0x309A20, 640 bytes */
-int FUN_00309a20(int a)
+/* stage_isBoxCulled 0x309A20, 640 bytes */
+/* desc: Transforms eight box corners and returns 1 if all lie beyond one screen edge. */
+int stage_isBoxCulled(int a)
 {
     float v[8][4];
     FUN_00309d70(&v[0][0], g_1d31f00, a, 8);

@@ -9,8 +9,9 @@ extern char g_1d32da0[];
 extern void FUN_001017f0(void *p, int a);
 extern void FUN_00101150(int a, int b);
 
-/* FUN_00309250 0x309250, 992 bytes */
-void FUN_00309250(void)
+/* stage_initTextureDescriptors 0x309250, 992 bytes */
+/* desc: Builds the texture and palette upload descriptors for each of the 32 stage texture slots according to its type. */
+void stage_initTextureDescriptors(void)
 {
     int i;
     for (i = 0; i < 32; i++) {

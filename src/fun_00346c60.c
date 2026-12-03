@@ -15,7 +15,7 @@ extern int g_3d40a0;
 extern int g_1ddead0;
 extern int g_9e9598;
 extern unsigned int g_9e9590;
-extern void FUN_003433f0(void);
+extern void net_stageDrawTask(void);
 extern void FUN_003461c0(int);
 extern void FUN_00346610(int);
 extern void net_linkDownErrorInit(int);
@@ -41,7 +41,7 @@ void net_abortSession(int arg)
     net_resetLinkCheck();
     net_loadBbmMenuData();
     g_9bd9c0 = 0;
-    task_setOrCreate(FUN_003433f0, 0);
+    task_setOrCreate(net_stageDrawTask, 0);
     FUN_0010f948(g_4051a0, arg);
     if (arg == 0) {
         FUN_00224050(g_1de00e0);

@@ -6,8 +6,8 @@ extern unsigned char g_1d21e38;
 extern int g_1d21e08, g_1d21e28, g_1d31e60, g_1d31e68;
 extern char g_1d347a0[];
 #define g_9bd9c0_f (*(float *)&g_9bd9c0)
-void FUN_0030b230(void *a);
-void FUN_0030aa00(void *a);
+void stage_updateTreeTransforms(void *a);
+void stage_drawLayers(void *a);
 void gfx_drawBlackOverlay(float f);
 
 /* stage_drawFrame 0x30D500, 304 bytes */
@@ -35,11 +35,11 @@ void stage_drawFrame(void)
         if (g_9e9738 == 0) {
             stage_updateAnims(g_1d347a0);
         }
-        FUN_0030b230(g_1d347a0);
+        stage_updateTreeTransforms(g_1d347a0);
         FUN_0030bf00(g_1d347a0);
-        FUN_0030b260();
+        stage_buildViewMatrices();
         stage_uploadAnimTextures();
-        FUN_0030aa00(g_1d347a0);
+        stage_drawLayers(g_1d347a0);
         if (g_9bd9c8 & 2) {
             gfx_drawBlackOverlay(g_9bd9c0_f);
         }

@@ -3,7 +3,8 @@
 
 typedef struct Cam30b260 { char pad[0xa0]; float rx, ry, rz; int pad2; int b0; } Cam30b260;
 
-void FUN_0030b260(void)
+/* desc: Builds the projection and per-layer view matrices from the camera scroll and the stage camera nodes. */
+void stage_buildViewMatrices(void)
 {
   float sp60[4];
   float sp20[16];
@@ -28,7 +29,7 @@ void FUN_0030b260(void)
   {
     FUN_00104148(g_1d31fc0, &g_3c06f0, g_3c0700, g_3c06d0);
     FUN_00103cc0(sp20);
-    FUN_0030b940((char *) sp60, ((char *) g_1d34778) + 0x20);
+    stage_getScaledNodePos((char *) sp60, ((char *) g_1d34778) + 0x20);
     FUN_001039e0(-1.0f, sp60, sp60);
     FUN_00103a48(sp20, sp20, sp60);
     FUN_00103d90(-((Cam30b260 *) g_1d34778)->rz, sp20, sp20);
@@ -56,7 +57,7 @@ void FUN_0030b260(void)
   {
     FUN_00104148(g_1d31fc0, &g_3c06f0, g_3c0700, g_3c06d0);
     FUN_00103cc0(sp20);
-    FUN_0030b940((char *) sp60, ((char *) g_1d34770) + 0x20);
+    stage_getScaledNodePos((char *) sp60, ((char *) g_1d34770) + 0x20);
     FUN_001039e0(-1.0f, sp60, sp60);
     FUN_00103a48(sp20, sp20, sp60);
     FUN_00103d90(-((Cam30b260 *) g_1d34770)->rz, sp20, sp20);
@@ -77,7 +78,7 @@ void FUN_0030b260(void)
   {
     FUN_00104148(g_1d31fc0, &g_3c06f0, g_3c0700, g_3c06d0);
     FUN_00103cc0(sp20);
-    FUN_0030b940((char *) sp60, ((char *) g_1d34768) + 0x20);
+    stage_getScaledNodePos((char *) sp60, ((char *) g_1d34768) + 0x20);
     FUN_001039e0(-1.0f, sp60, sp60);
     FUN_00103a48(sp20, sp20, sp60);
     FUN_00103d90(-((Cam30b260 *) g_1d34768)->rz, sp20, sp20);
