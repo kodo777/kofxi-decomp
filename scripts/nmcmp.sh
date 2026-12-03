@@ -5,7 +5,7 @@
 # the same relative paths: the compiler's argv (source path, -i paths) changes register allocation like the environment size does
 # (docs/TOOLS.md, "Compiler output depends on the environment size"), and a copy at a longer path gave a false DIFF (fun_0032cc50).
 R=$(cd "$(dirname "$0")/.." && pwd); cd "$R" || exit 1; REF=${REF:?set REF=commit to compare against}; REF=$(git rev-parse --short "$REF") || exit 1
-S=$R/build/nmcheck/cmp-$REF$([ "${NONAMES:-0}" = 1 ] && echo -nn); W=$R/build/nmcheck/wt-$REF; mkdir -p $S
+S=$R/build/nmcheck/cmp-$REF$([ "${NONAMES:-0}" = 1 ] && printf %s -nn); W=$R/build/nmcheck/wt-$REF; mkdir -p $S
 if [ ! -d "$W" ]; then
   git worktree add -q --detach "$W" "$REF" || exit 1
   mkdir -p "$W/tools"
@@ -13,8 +13,13 @@ if [ ! -d "$W" ]; then
     if [ -d "$W/tools/$b" ] && [ ! -L "$W/tools/$b" ]; then for e in "$t"/*; do [ -e "$W/tools/$b/$(basename "$e")" ] || ln -s "$(realpath "$e")" "$W/tools/$b/$(basename "$e")"; done
     else ln -sfn "$(realpath "$t")" "$W/tools/$b"; fi; done
 fi
+# INCLUDE_ASM attempts need build/asm_inc (scripts/inc_asm.py, from the split asm/): split the REF worktree once (orig/, .venv and, for commits before config/ghidra_starts.txt, analysis/ linked)
+if [ ! -f "$W/build/split.stamp" ]; then
+  for x in orig .venv analysis; do [ -e "$R/$x" ] && [ ! -e "$W/$x" ] && ln -s "$(realpath "$R/$x")" "$W/$x"; done
+  (cd "$W" && BATCH_RUNNING=1 make -s split >/dev/null 2>&1) || { echo "nmcmp: make split failed in $W"; exit 1; }
+fi
 [ "$(git -C "$W" rev-parse --short HEAD)" = "$REF" ] || { echo "nmcmp: $W is not at $REF"; exit 1; }
-comp() { (cd "$1" && rm -f "build/nmcmp/$2.o" && mkdir -p build/nmcmp && scripts/gap.sh mwcps2-3.0.1b198-051011 "nonmatching/$2.c" "build/nmcmp/$2.o" -O4,p -i "$1/src" -i "$1/include" >/dev/null 2>&1); }
+comp() { (cd "$1" && rm -f "build/nmcmp/$2.o" && mkdir -p build/nmcmp && { ! grep -q build/asm_inc "nonmatching/$2.c" || python3 -I scripts/inc_asm.py --src "nonmatching/$2.c" >/dev/null 2>&1; } && scripts/gap.sh mwcps2-3.0.1b198-051011 "nonmatching/$2.c" "build/nmcmp/$2.o" -O4,p -i "$1/src" -i "$1/include" >/dev/null 2>&1); }
 # NONAMES=1: every symbol name of that tree's config/symbol_addrs.txt is replaced by its address first, so a rename (naming pass) is SAME
 nonames() { if [ "${NONAMES:-0}" = 1 ]; then python3 -I -c '
 import re, sys

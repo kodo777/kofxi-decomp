@@ -39,7 +39,8 @@ if len(sys.argv) < 2 or (sys.argv[1] == '--src' and len(sys.argv) < 3): sys.exit
 L = labels()
 if sys.argv[1] == '--src':
     for n in re.findall(r'INCLUDE_ASM\(\s*"%s"\s*,\s*(FUN_[0-9a-f]{8})\s*\)' % D, open(sys.argv[2]).read()):
-        if not os.path.exists('%s/%s.s' % (D, n)): gen(int(n[4:], 16), L)
+        f = '%s/%s.s' % (D, n)   # regenerated when older than the last split (symbol names in asm/ change with renames)
+        if not os.path.exists(f) or (os.path.exists('build/split.stamp') and os.path.getmtime(f) < os.path.getmtime('build/split.stamp')): gen(int(n[4:], 16), L)
 else:
     a = int(sys.argv[1], 0); e = unit_end(a, L)
     for s in ([a] if '--all' in sys.argv else []) + [s for s in L if a < s < e]:
