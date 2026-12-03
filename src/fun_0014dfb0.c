@@ -5,9 +5,9 @@ extern signed char g_92ec3a;
 extern unsigned char *snd_getGroup0SeTable(void);
 extern unsigned char *snd_getGroup1SeTable(void);
 extern unsigned char *snd_getGroup4SeTable(void);
-extern void FUN_0019f690(int, int, int, int);
+extern void snd_startSeStub(int, int, int, int);
 extern void FUN_0019f6a0(int, int);
-extern void FUN_0019f6b0(int, int, int);
+extern void snd_setVolumeStub(int, int, int);
 
 /* snd_startSeOnChannel 0x14DFB0, 304 bytes */
 /* desc: Looks up a sound code in its group's effect table and starts it on the given channel, optionally at full volume. */
@@ -24,12 +24,12 @@ void snd_startSeOnChannel(unsigned int a, unsigned int b, int c)
     if (p) {
         p += (a & 0xff) * 8;
         q = &g_92ea30[b & 0xff];
-        FUN_0019f690(*q, 0, (p[1] << 8) + p[0] & 0xffff, 0);
+        snd_startSeStub(*q, 0, (p[1] << 8) + p[0] & 0xffff, 0);
         FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);
         if (c) {
-            FUN_0019f6b0(*q, 127, 0);
+            snd_setVolumeStub(*q, 127, 0);
         } else {
-            FUN_0019f6b0(*q, g_92ec3a, 0);
+            snd_setVolumeStub(*q, g_92ec3a, 0);
         }
     }
 }

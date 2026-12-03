@@ -172,9 +172,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 160 | 0x19f560 | FUN_0019f560 | 16 | leaf | - |  | matched | src/fun_0019f560.c |
 | 161 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
 | 162 | 0x19f5f0 | sys_getTimeDiff | 16 | leaf | - |  | matched | src/fun_0019f5f0.c |
-| 163 | 0x19f690 | FUN_0019f690 | 16 | leaf | - |  | matched | src/fun_0019f690.c |
+| 163 | 0x19f690 | snd_startSeStub | 16 | leaf | - |  | matched | src/fun_0019f690.c |
 | 164 | 0x19f6a0 | FUN_0019f6a0 | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
-| 165 | 0x19f6b0 | FUN_0019f6b0 | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
+| 165 | 0x19f6b0 | snd_setVolumeStub | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
 | 166 | 0x19f6c0 | FUN_0019f6c0 | 16 | leaf | - |  | matched | src/fun_0019f6c0.c |
 | 167 | 0x19f6d0 | FUN_0019f6d0 | 16 | leaf | - |  | matched | src/fun_0019f6d0.c |
 | 168 | 0x19f6e0 | pad_getCreditsStub | 16 | leaf | - |  | matched | src/fun_0019f6e0.c |

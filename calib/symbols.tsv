@@ -4959,3 +4959,5 @@
 0x158e30	fx_cmdSpawnFollowAnim10	likely
 0x159790	fx_cmdSpawnOptionalFollowEffect	likely
 0x158f60	fx_opSetOwnerFlags8	guess
+0x19f690	snd_startSeStub	likely
+0x19f6b0	snd_setVolumeStub	likely
