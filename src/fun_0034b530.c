@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_0034b530 0x34B530, 400 bytes */
+/* net_drawEntryTable 0x34B530, 400 bytes */
 extern unsigned short g_1dfbe92;
 extern char *g_3d4070;
 extern char s_3d7ec0[], s_3d80f0[], s_3d8180[], s_3d8230[];
@@ -10,7 +10,8 @@ extern void FUN_0020de20(int, int, int, char *);
 extern void FUN_0020dda0(int, int, char *);
 extern char s_3d8200[];
 
-void FUN_0034b530(void)
+/* desc: Draws a 20-row table of text columns from the g_3d4070 records. */
+void net_drawEntryTable(void)
 {
     int i;
     int off, j, y;

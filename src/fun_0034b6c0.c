@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-/* FUN_0034b6c0 0x34B6C0, 432 bytes */
+/* net_drawEntryTableWide 0x34B6C0, 432 bytes */
 extern unsigned short g_1dfbe92;
 extern char *g_3d4070;
 extern char s_3d7ec0[], s_3d8250[], s_3d8300[], s_3d8380[], s_3d83b0[];
@@ -9,7 +9,8 @@ extern void FUN_0020e440(int, int, char *, char *);
 extern void FUN_0020de20(int, int, int, char *);
 extern void FUN_0020dda0(int, int, char *);
 
-void FUN_0034b6c0(void)
+/* desc: Draws the 20-row g_3d4070 table with a different, five-column layout. */
+void net_drawEntryTableWide(void)
 {
     int i;
     int off, j, y;

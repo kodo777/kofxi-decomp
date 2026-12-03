@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_0034a8a0(void *a, void *b, int c);
+extern unsigned short net_findNameOrFreeSlot(void *a, void *b, int c);
 extern void net_loadMessageFile(int a);
 extern void FUN_002099d0(void *p);
 extern void D_343FF0(void);
@@ -8,8 +8,9 @@ extern void D_344000(void);
 extern volatile unsigned short g_1dfbe94;
 extern unsigned short g_1dfbe96;
 
-/* FUN_0034acb0 0x34ACB0, 528 bytes */
-void FUN_0034acb0(void)
+/* net_recentToggleRegistration 0x34ACB0, 528 bytes */
+/* desc: Removes a recent entry from the chosen list or prompts to add it, with errors when full. */
+void net_recentToggleRegistration(void)
 {
     int s0, idx, s1;
     unsigned char *p;
@@ -19,10 +20,10 @@ void FUN_0034acb0(void)
     idx = g_1de4378 % 20;
     if (s0 == 2) {
         s1 = idx * 34;
-        g_1dfbe94 = FUN_0034a8a0(g_9bece0, g_3d4098 + s1 + 2, g_1de4378);
+        g_1dfbe94 = net_findNameOrFreeSlot(g_9bece0, g_3d4098 + s1 + 2, g_1de4378);
     } else {
         s1 = idx * 34;
-        g_1dfbe94 = FUN_0034a8a0(g_9bef90, g_3d4098 + s1 + 2, g_1de4378);
+        g_1dfbe94 = net_findNameOrFreeSlot(g_9bef90, g_3d4098 + s1 + 2, g_1de4378);
     }
     if (g_1dfbe94 == 0xFF) {
         if (s0 == 2) {

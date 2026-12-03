@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0034b230 0x34B230, 208 bytes */
-void FUN_0034b230(void)
+/* net_categorySelectDraw 0x34B230, 208 bytes */
+/* desc: Draw task of the category screen showing the six category counts. */
+void net_categorySelectDraw(void)
 {
     int i;
     FUN_0020a460();

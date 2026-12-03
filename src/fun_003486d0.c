@@ -8,9 +8,10 @@ extern int g_1dedd88;
 extern int g_1dedd80;
 extern char s_4050c0[];
 extern void FUN_002099d0();
-extern void FUN_003487c0(void);
+extern void net_requestCategoryList(void);
 
-void FUN_003486d0(void) {
+/* desc: Stores three values from the reply, clamping one to 1..99, and continues to the next request. */
+void net_playerInfoReply(void) {
     int *p = (int *)&g_1dedddc0 + 0x58 / 4 - 0x58 / 4;
     int x, w, v;
     v = p[0x60 / 4];
@@ -32,5 +33,5 @@ void FUN_00348740(void) {
     FUN_00129f70(s.n, s_4050c0);
     g_1dedd80 = g_1dedd88;
     FUN_0020fe58(g_1ddeab8, 0x3130, &s, 16);
-    net_setAwaitReplyNext(FUN_003487c0);
+    net_setAwaitReplyNext(net_requestCategoryList);
 }

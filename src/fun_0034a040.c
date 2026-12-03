@@ -14,7 +14,8 @@ void net_destroyTaskSlot(int idx)
     }
 }
 
-void FUN_0034a090(void)
+/* desc: Restores the saved slot cursor and re-enters the name list. */
+void net_listSelectRestoreCursor(void)
 {
     g_1de4378 = g_1dfbe80;
     FUN_00349970();

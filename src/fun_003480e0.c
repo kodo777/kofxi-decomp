@@ -5,7 +5,7 @@ extern unsigned char menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
 extern void net_setPendingScene(void *, void *);
-extern void FUN_00347a30(void);
+extern void net_nameEntryInit(void);
 extern char D_3d4aa0[];
 extern char *g_3d4060;
 extern int g_1dfbe80;
@@ -27,15 +27,15 @@ void net_serverSelectLoop(void) {
         if (g_1de4378 < 5) {
             if (g_3d4060[g_1de4378 * 0x60] != 0x48) {
                 g_1dfbe84 = 0;
-                net_setPendingScene(FUN_00348340, FUN_003474f0);
+                net_setPendingScene(net_sendNewServerEntry, net_serverSelectReturn);
                 g_1dfbe80 = g_1de4378;
-                net_startScreenExit(FUN_00347a30);
+                net_startScreenExit(net_nameEntryInit);
             } else {
-                net_startScreenExit(FUN_00348250);
+                net_startScreenExit(net_sendServerEnterRequest);
             }
         } else if (g_1de4378 < 10) {
             if (g_3d4060[g_1de4378 * 0x60 - 0x1e0] == 0x48) {
-                net_startScreenExit(FUN_00347e30);
+                net_startScreenExit(net_serverDeleteConfirmInit);
             }
         } else {
             net_startScreenExit(net_serverSelectQuitConfirmInit);

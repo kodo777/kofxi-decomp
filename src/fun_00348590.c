@@ -8,7 +8,8 @@ extern int g_1de1158;
 extern char g_405200[];
 extern void *FUN_00127120(void *d, const void *s, int n);
 
-void FUN_00348590(void)
+/* desc: Sets the connection buffers for the lobby server and starts connecting. */
+void net_lobbyConnectStart(void)
 {
     g_1ddeab8 = (int)&g_1ddff04;
     g_1ddead0 = (int)&g_3d4310;
@@ -23,5 +24,5 @@ void FUN_003485e0(void)
     FUN_00127120(buf, g_1dedda0, 32);
     FUN_00129f70(buf + 32, (int)g_405200);
     FUN_0020fe58(g_1ddeab8, 12304, buf, 40);
-    net_setAwaitReplyNext((void *)FUN_00348650);
+    net_setAwaitReplyNext((void *)net_lobbyLoginReply);
 }

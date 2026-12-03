@@ -11,7 +11,7 @@ void net_listEditInit(void)
     if (g_1dfbe88 == 1) {
         task_setOrCreate(func_003493B0, 1);
     } else {
-        task_setOrCreate(FUN_00349680, 1);
+        task_setOrCreate(net_nameListDrawSecond, 1);
     }
     net_startScreenEnter(net_listEditLoop);
 }

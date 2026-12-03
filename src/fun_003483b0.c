@@ -3,8 +3,9 @@
 extern char *g_3d4060;
 extern void FUN_0020df80(void *a, void *b);
 
-/* FUN_003483b0 0x3483B0, 416 bytes */
-void FUN_003483b0(void)
+/* net_serverSelectDraw 0x3483B0, 416 bytes */
+/* desc: Draw task of the server selection screen with its five named entry rows. */
+void net_serverSelectDraw(void)
 {
     int i;
     int off;

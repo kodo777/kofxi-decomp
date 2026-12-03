@@ -5,7 +5,7 @@ extern void FUN_002099d0(void (*fn)(void));
 void FUN_00209f80(void)
 {
     if (net_isLinkLost() != 0) {
-        FUN_002099d0(FUN_00346930);
+        FUN_002099d0(net_linkLostErrorInit);
         return;
     }
     FUN_002099d0(FUN_00209fd0);

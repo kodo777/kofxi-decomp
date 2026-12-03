@@ -6,8 +6,9 @@ extern void (*g_1dfbe80)(void);
 extern int g_1dfbe88;
 extern unsigned short g_1dfbe96;
 
-/* FUN_00349f60 0x349F60, 224 bytes */
-void FUN_00349f60(void)
+/* net_listRegisterName 0x349F60, 224 bytes */
+/* desc: Copies the typed name into the selected list slot and returns to the list. */
+void net_listRegisterName(void)
 {
     net_destroyTaskSlot(1);
     g_1de4378 = g_1dfbe96;

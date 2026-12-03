@@ -7,8 +7,9 @@ typedef struct {
     char name[32];
 } Rec34a7d0;
 
-/* FUN_0034a7d0 0x34A7D0, 208 bytes */
-int FUN_0034a7d0(long n)
+/* net_isRecentEntryUnique 0x34A7D0, 208 bytes */
+/* desc: Returns true if a recent entry's name matches no earlier entry and is not the player's own. */
+int net_isRecentEntryUnique(long n)
 {
     int i;
     Rec34a7d0 *t;

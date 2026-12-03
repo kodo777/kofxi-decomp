@@ -3,10 +3,11 @@ extern void net_loadMessageFile(int);
 extern void FUN_002099d0(void (*fn)(void));
 extern char D_344000[];
 
-void FUN_003469c0(void)
+/* desc: Opens the reconnect Yes/No prompt, or the link-lost error if the link is down. */
+void net_reconnectPromptInit(void)
 {
     if (net_isLinkLost() != 0) {
-        FUN_002099d0(FUN_00346930);
+        FUN_002099d0(net_linkLostErrorInit);
     } else {
         net_loadMessageFile(0x20);
         task_setOrCreate(D_344000, 1);

@@ -5,8 +5,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern void FUN_003433f0(void);
 extern char D_343FF0[];
 
-/* FUN_00347640 0x347640, 80 bytes */
-void FUN_00347640(void)
+/* net_serverEntryFailConfirmInit 0x347640, 80 bytes */
+/* desc: Shows message 0x1c after reply 0x4221 and waits in net_serverEntryFailConfirmLoop. */
+void net_serverEntryFailConfirmInit(void)
 {
     net_loadMessageFile(0x1c);
     task_setOrCreate((void *)FUN_003433f0, 0);

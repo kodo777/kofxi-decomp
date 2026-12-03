@@ -3,7 +3,8 @@
 extern void *FUN_00127120(void *d, const void *s, int n);
 
 /* fun_0034a990 0x34A990, 112 bytes */
-void FUN_0034a990(void)
+/* desc: Sends request 0x3540 for a page of the recent list. */
+void net_requestRecentList(void)
 {
     struct {
         int a;

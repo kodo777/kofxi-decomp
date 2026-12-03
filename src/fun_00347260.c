@@ -43,5 +43,5 @@ void func_003472F0(void)
     buf[9] = 4;
     FUN_00129f70(&buf[10], g_405200);
     FUN_0020fe58(g_1ddeab8, 0x4010, buf, 48);
-    net_setAwaitReplyNext((void *)FUN_00347390);
+    net_setAwaitReplyNext((void *)net_requestServerListFresh);
 }

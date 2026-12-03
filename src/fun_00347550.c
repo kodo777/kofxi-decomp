@@ -27,6 +27,6 @@ void net_serverSelectInitKeepSel(void)
     }
     net_destroyPromptTasks();
     task_setOrCreate(FUN_003433f0, 0);
-    task_setOrCreate(FUN_003483b0, 1);
+    task_setOrCreate(net_serverSelectDraw, 1);
     net_startScreenEnter(net_serverSelectLoop);
 }

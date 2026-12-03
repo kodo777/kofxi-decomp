@@ -638,7 +638,7 @@ int FUN_00221a58(int a);   /* 0x221A58 */
 void net_disconnectStop(void);   /* 0x3463D0 */
 extern int g_1ddeab8;                   /* 0x1DDEAB8 */
 extern int g_1dedd80;                   /* 0x1DEDD80 */
-void FUN_00348830(void);   /* 0x348830 */
+void net_categorySelectInit(void);   /* 0x348830 */
 void FUN_0020fe58(int a, int b, void *c, int d);   /* 0x20FE58 */
 void net_setAwaitReplyNext(void *cb);   /* 0x347260 */
 void net_serverSelectInitFresh(void);   /* 0x347410 */

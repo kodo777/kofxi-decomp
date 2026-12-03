@@ -6,8 +6,9 @@ extern char *g_3d4068;
 extern int g_1de42c4, g_1de42c8, g_1de42cc, g_1de42d0, g_1de42d4;
 extern void FUN_003433f0(void);
 
-/* FUN_00348830 0x348830, 304 bytes */
-void FUN_00348830(void)
+/* net_categorySelectInit 0x348830, 304 bytes */
+/* desc: Parses the category list reply into six slots and enters the category screen. */
+void net_categorySelectInit(void)
 {
     int i;
     int n;
@@ -16,7 +17,7 @@ void FUN_00348830(void)
 
     p = (int *)g_1dedddc0;
     task_setOrCreate(FUN_003433f0, 0);
-    task_setOrCreate(FUN_0034b230, 1);
+    task_setOrCreate(net_categorySelectDraw, 1);
     clearBuf_1de4380();
     g_1de42c0[0] = -1;
     i = 0;

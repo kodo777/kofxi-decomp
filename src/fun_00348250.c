@@ -6,7 +6,8 @@ extern char s_9e9550[];
 extern void *FUN_00127120(void *d, const void *s, int n);
 extern void FUN_0020d6c0(void *a, void *b);
 
-void FUN_00348250(void) {
+/* desc: Copies the selected entry's two strings and sends request 0x4220 for it. */
+void net_sendServerEnterRequest(void) {
     struct { int sp10; char sp14[32]; } s;
 
     g_9e94a0 = 0;

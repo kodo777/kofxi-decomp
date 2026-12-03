@@ -2,9 +2,9 @@
 #include "symbols.h"
 
 extern unsigned int g_1dfbe80;
-extern void FUN_0034a990(void);
+extern void net_requestRecentList(void);
 extern void net_recentListSelectLoop(void);
-extern int FUN_0034a7d0(long);
+extern int net_isRecentEntryUnique(long);
 extern unsigned char net_getNameListFlags(void *a);
 extern void FUN_0020d6c0(void *dst, void *src);
 extern void FUN_002099d0(void (*fn)(void));
@@ -31,7 +31,7 @@ void FUN_0034aa00(void)
         it = (char *)g;
         for (j = 0; j < g->n; j++, it += 0x94) {
             FUN_0020d6c0(E() + 2, it + 0x110);
-            if (FUN_0034a7d0(g_1dfbe80) != 0) {
+            if (net_isRecentEntryUnique(g_1dfbe80) != 0) {
                 if (*(unsigned short *)(E() + 2) != 0xffff) {
                     *E() = 1;
                     *(E() + 1) = net_getNameListFlags(E() + 2);
@@ -42,7 +42,7 @@ void FUN_0034aa00(void)
     }
     if (g_1dfbe90 < 4) {
         g_1dfbe90++;
-        FUN_002099d0(FUN_0034a990);
+        FUN_002099d0(net_requestRecentList);
         return;
     }
     FUN_002099d0(net_recentListSelectLoop);

@@ -18,7 +18,7 @@ extern unsigned int g_9e9590;
 extern void FUN_003433f0(void);
 extern void FUN_003461c0(int);
 extern void FUN_00346610(int);
-extern void FUN_003468a0(int);
+extern void net_linkDownErrorInit(int);
 
 /* net_abortSession 0x346C60, 688 bytes */
 /* desc: Resets the screen and tasks, then tears down the network session according to the reason code. */
@@ -68,16 +68,16 @@ void net_abortSession(int arg)
             if (g_9e9590 < 10) {
                 g_9e9590 += 1;
             }
-            scene_setCurrentAndNext((int)net_errorStartTask, FUN_003468a0);
+            scene_setCurrentAndNext((int)net_errorStartTask, net_linkDownErrorInit);
             return;
         }
         if (FUN_0020f2a8(g_1ddff88) > 0) {
             g_1ddeab8 = (int)g_1ddff88;
             g_1ddead0 = (int)&g_3d4420;
             g_3d40a0 = (int)g_1de21d0;
-            scene_setCurrentAndNext((int)net_closeSessionLoop, FUN_003468a0);
+            scene_setCurrentAndNext((int)net_closeSessionLoop, net_linkDownErrorInit);
         } else {
-            scene_setCurrentAndNext((int)net_errorStartTask, FUN_003468a0);
+            scene_setCurrentAndNext((int)net_errorStartTask, net_linkDownErrorInit);
         }
         return;
     } else {

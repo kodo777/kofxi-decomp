@@ -6,8 +6,9 @@ extern void FUN_002099d0(void (*fn)(void));
 extern char FUN_003433f0[];
 extern char D_344000[];
 
-/* FUN_00347e30 0x347E30, 112 bytes */
-void FUN_00347e30(void)
+/* net_serverDeleteConfirmInit 0x347E30, 112 bytes */
+/* desc: Saves the selection and opens the deletion prompt for a server list entry. */
+void net_serverDeleteConfirmInit(void)
 {
     int v = g_1de4378;
     g_1dfbe80 = v;
@@ -15,5 +16,5 @@ void FUN_00347e30(void)
     net_loadMessageFile(0x18, 1, v);
     task_setOrCreate(FUN_003433f0, 0);
     task_setOrCreate(D_344000, 1);
-    FUN_002099d0(FUN_00347ea0);
+    FUN_002099d0(net_serverDeleteConfirmLoop);
 }

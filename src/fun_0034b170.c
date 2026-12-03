@@ -20,7 +20,7 @@ void net_categoryQuitConfirmLoop(void)
             scene_setCurrentAndNext((int)net_closeSessionLoop, (SceneFn)s_3465e0);
         } else {
             FUN_0014e3f0(0x13E, 0);
-            FUN_002099d0(FUN_00348830);
+            FUN_002099d0(net_categorySelectInit);
         }
     }
 }

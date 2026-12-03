@@ -2,7 +2,7 @@
 
 extern int FUN_0020f2a8(void *p);
 extern void FUN_002099d0(void (*fn)(void));
-extern void FUN_003469c0(int);
+extern void net_reconnectPromptInit(int);
 extern int g_1ddead0;
 extern int g_3d40a0;
 extern int g_3d4420;
@@ -18,8 +18,8 @@ void net_errorCloseThirdConn(void)
         g_1ddeab8 = (int)&g_1ddff88;
         g_1ddead0 = (int)&g_3d4420;
         g_3d40a0 = (int)&g_1de21d0;
-        scene_setCurrentAndNext((int)net_closeSessionLoop, FUN_003469c0);
+        scene_setCurrentAndNext((int)net_closeSessionLoop, net_reconnectPromptInit);
     } else {
-        FUN_002099d0((void (*)(void))FUN_003469c0);
+        FUN_002099d0((void (*)(void))net_reconnectPromptInit);
     }
 }

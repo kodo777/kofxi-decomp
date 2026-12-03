@@ -1,5 +1,5 @@
 #include "symbols.h"
-/* FUN_00349390 0x349390, 752 bytes */
+/* net_listMenuBackToOption 0x349390, 752 bytes */
 extern char s_3d6750[];
 extern char s_3d69b0[];
 extern char s_3d6bc0[];
@@ -19,10 +19,11 @@ extern void FUN_0020e4e0(int, int, int, char *, char *);
 extern void FUN_0020dda0(int, int, char *);
 extern char s_3d6a50[];
 
-void FUN_00349390(void)
+/* desc: Leaves the list menu for the option menu with the cursor on its list item. */
+void net_listMenuBackToOption(void)
 {
     g_1de4378 = 4;
-    FUN_002099d0(FUN_00348d80);
+    FUN_002099d0(net_optionMenuSetup);
 }
 
 void func_003493B0(void)
@@ -91,7 +92,8 @@ void func_003493B0(void)
         }
     }
 }
-void FUN_00349680(void)
+/* desc: Draws the second registered name list, the g_9bece0 counterpart of the draw at 0x3493b0. */
+void net_nameListDrawSecond(void)
 {
     int a = g_1de4378 % 20;
     int b = g_1de4378 / 20;

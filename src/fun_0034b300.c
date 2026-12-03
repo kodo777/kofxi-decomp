@@ -5,8 +5,9 @@ extern int g_3d4520;
 extern int g_1dedddc0[];
 extern void FUN_002099d0(void (*fn)(void));
 
-/* FUN_0034b300 0x34B300, 80 bytes */
-void FUN_0034b300(void)
+/* net_categoryEnterReply 0x34B300, 80 bytes */
+/* desc: Stores the server address from the reply and connects to it. */
+void net_categoryEnterReply(void)
 {
     int p;
 

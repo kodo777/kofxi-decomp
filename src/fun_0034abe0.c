@@ -26,6 +26,6 @@ void net_recentListSelectLoop(void)
     }
     if ((a1 & 0x2000) && ((unsigned int)(r % 20) < g_1dfbe80)) {
         FUN_0014e3f0(0x126, 0);
-        FUN_0034acb0();
+        net_recentToggleRegistration();
     }
 }

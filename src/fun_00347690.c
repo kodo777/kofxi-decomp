@@ -10,6 +10,6 @@ void net_serverEntryFailConfirmLoop(void)
 {
     if (FUN_001a3420(3, 0, 0x2000)) {
         FUN_0014e3f0(0x126, 0);
-        FUN_002099d0(FUN_00347390);
+        FUN_002099d0(net_requestServerListFresh);
     }
 }

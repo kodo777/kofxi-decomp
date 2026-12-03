@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_003476e0 0x3476E0, 240 bytes */
-void FUN_003476e0(int a0)
+/* net_drawCharGrid 0x3476E0, 240 bytes */
+/* desc: Draws two 9 by 5 grids of consecutive glyph tiles for one character page of text entry. */
+void net_drawCharGrid(int a0)
 {
     int i, j, t;
 

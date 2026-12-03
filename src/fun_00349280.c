@@ -17,21 +17,21 @@ void net_listMenuLoop(void)
     g_1de4378 = r;
     if (b & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        net_startScreenExit(FUN_00349390);
+        net_startScreenExit(net_listMenuBackToOption);
     } else if (b & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         switch (g_1de4378) {
         case 0:
             g_1dfbe88 = 0;
-            net_startScreenExit(FUN_0034a940);
+            net_startScreenExit(net_recentListLoadInit);
             break;
         case 1:
             g_1dfbe88 = 1;
-            net_startScreenExit(FUN_00349950);
+            net_startScreenExit(net_listSelectInit);
             break;
         case 2:
             g_1dfbe88 = 2;
-            net_startScreenExit(FUN_00349950);
+            net_startScreenExit(net_listSelectInit);
             break;
         }
     }

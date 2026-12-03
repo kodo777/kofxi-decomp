@@ -8,7 +8,7 @@ extern void net_startScreenExit(void *);
 extern char FUN_0034c240[];
 extern char FUN_0034c870[];
 extern char FUN_0034cb30[];
-extern char FUN_003487c0[];
+extern char net_requestCategoryList[];
 
 /* desc: Four-item lobby menu that opens one of the room screens or leaves on cancel. */
 void net_lobbyMenuLoop(void)
@@ -36,6 +36,6 @@ void net_lobbyMenuLoop(void)
     }
     if (b & 0x4000) {
         FUN_0014e3f0(0x13E, 0);
-        net_startScreenExit(FUN_003487c0);
+        net_startScreenExit(net_requestCategoryList);
     }
 }

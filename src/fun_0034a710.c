@@ -2,8 +2,9 @@
 
 extern int net_compareWideStrings(void *, void *);
 
-/* FUN_0034a710 0x34A710, 192 bytes */
-int FUN_0034a710(int kind, void *name)
+/* net_findNameListIndex 0x34A710, 192 bytes */
+/* desc: Returns the index of a name in one of the two 20-entry name lists, or -1. */
+int net_findNameListIndex(int kind, void *name)
 {
     int i;
     switch (kind) {

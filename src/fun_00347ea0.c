@@ -7,8 +7,9 @@ extern void FUN_00127120(void *, void *, int);
 extern int g_1dfbe80;
 extern char *g_3d4060;
 
-/* FUN_00347ea0 0x347EA0, 272 bytes */
-void FUN_00347ea0(void)
+/* net_serverDeleteConfirmLoop 0x347EA0, 272 bytes */
+/* desc: Yes/No loop that sends delete request 0x4230 for the entry or returns to the server list. */
+void net_serverDeleteConfirmLoop(void)
 {
     char buf[32];
     int pad;
@@ -26,10 +27,10 @@ void FUN_00347ea0(void)
             FUN_001272d8(buf, 0, 0x20);
             FUN_00127120(buf, g_3d4060 + (s0 - 5) * 0x60, 0x20);
             FUN_0020fe58(g_1ddeab8, 0x4230, buf, 0x20);
-            net_setAwaitReplyNext(FUN_003473d0);
+            net_setAwaitReplyNext(net_requestServerListKeepSel);
         } else {
             FUN_0014e3f0(0x13e, 0);
-            FUN_002099d0(FUN_003474f0);
+            FUN_002099d0(net_serverSelectReturn);
         }
     }
 }

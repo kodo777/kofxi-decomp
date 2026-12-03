@@ -2,7 +2,8 @@
 
 extern int net_compareWideStrings(void *, void *);
 
-int FUN_0034a8a0(unsigned short *a, void *b)
+/* desc: Returns the slot holding a name, else the first empty slot, else 255. */
+int net_findNameOrFreeSlot(unsigned short *a, void *b)
 {
     int i;
     unsigned short *p;

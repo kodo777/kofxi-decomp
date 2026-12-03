@@ -10,8 +10,9 @@ extern char s_3d5310[];
 extern char s_3d51c0[];
 extern void FUN_0020e230(char *, int, int, int, int, int, int, int, int);
 
-/* FUN_003477d0 0x3477D0, 608 bytes */
-void FUN_003477d0(void)
+/* net_nameEntryDraw 0x3477D0, 608 bytes */
+/* desc: Per-frame draw of the text entry screen with cursor, typed string and character grid. */
+void net_nameEntryDraw(void)
 {
     unsigned short a = g_1dfbe90;
     unsigned short b = g_1dfbe92;
@@ -43,6 +44,6 @@ void FUN_003477d0(void)
     FUN_0020a660(4, 0);
     FUN_0020db00(304, 64, g_3d4060 + 544);
     FUN_0020a660(5, 0);
-    FUN_003476e0(a);
+    net_drawCharGrid(a);
     FUN_0020e310(s_3d4c60, s_3d51c0);
 }

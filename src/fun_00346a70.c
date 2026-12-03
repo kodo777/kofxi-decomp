@@ -18,7 +18,7 @@ void net_reconnectPromptLoop(void) {
             FUN_002099d0(FUN_00347280);
         } else {
             FUN_0014e3f0(0x13E, 0);
-            FUN_002099d0(FUN_00346b20);
+            FUN_002099d0(net_reconnectQuitConfirmInit);
         }
     }
 }
