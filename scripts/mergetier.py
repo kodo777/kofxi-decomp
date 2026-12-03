@@ -117,8 +117,8 @@ lines.append(''); lines.append('%d runs, %d units.' % (len(runs), sum(len(r) for
 if not DRY:
     old = open(REV).read() if os.path.exists(REV) else ''
     if old != '\n'.join(lines) + '\n': open(REV, 'w').write('\n'.join(lines) + '\n')
-    if dirty():
-        sh(['git', 'add', '--', ATT, REV])
+    sh(['git', 'add', '--'] + [p for p in (ATT, REV) if os.path.exists(p)])   # REV may be new (untracked): stage it explicitly
+    if sh(['git', 'diff', '--cached', '--quiet']).returncode:
         sh(['git', 'commit', '-q', '-m', 'merge tier: attempts and review list\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'])
     if dirty(): print('mergetier: tree not clean at the end:'); print(dirty()); sys.exit(3)
     v = sh(['make', '-s', 'verify'], env=env)
