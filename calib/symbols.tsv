@@ -791,7 +791,7 @@
 0x35e4c0	g_35e4c0	-
 0x18a2f0	sides_getB06Mask	guess
 0x3411b0	scene_GalleryViewerBuildTilePacket	likely
-0x13f570	FUN_0013f570	-
+0x13f570	com_checkScriptFlagToggle	guess
 0x364120	D_364120	-
 0x9bda78	g_9bda78	-
 0x9bda7a	g_9bda7a	-
@@ -4943,3 +4943,5 @@
 0x132240	menu_clearRandomTeamWork	guess
 0x336500	menu_enterCsetScreen	guess
 0x343000	menu_setConfirmPadPort	likely
+0x13e850	com_hasShiftPartner	likely
+0x13c6f0	com_trySpecialStateCommand	guess

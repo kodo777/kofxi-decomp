@@ -41,7 +41,9 @@ int com_checkActorStateCond(unsigned int a0, Obj *o)
     return 0;
 }
 
-int FUN_0013f570(int a0, Obj *o)
+/* desc: Script-condition style handler that sets or clears bit 0x100 of field 0x234 according to bit 0x20000 of field 0x238 and
+ * the case argument. */
+int com_checkScriptFlagToggle(int a0, Obj *o)
 {
     int r;
     switch (a0) {

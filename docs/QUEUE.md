@@ -675,7 +675,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 663 | 0x341640 | scene_GalleryIsPageSlotUnlocked | 128 | leaf | - |  | matched | src/fun_00341640.c |
 | 664 | 0x12e930 | FUN_0012e930 | 144 | leaf | - |  | parked | parked tier 20261126-092500: 80% -> 96.2% (gain) / batch note: best 96.2%: pragma push/opt_strength_reduction off/no_branch_likely on/pop + for(i=0,s=g_35c258,k=0;...) with p=&g_411d20[k], j=0 before lo/hi, *p = j ? hi : lo, decl order s before k (94.7->96.2). Left: g_411d20 base in v1 and lo in a1 (target base a1, lo v1), and target has an extra nop after else-arm move v0,v1 before the join (ours 1 word short). Untried: if(j)*p=hi;else *p=lo; (separate stores), lo/hi decl order, opt_repositioncode for the nop |
 | 665 | 0x12f670 | gfx_resetKeyedTable | 144 | leaf | - |  | matched | src/fun_0012f670.c |
-| 666 | 0x13f570 | FUN_0013f570 | 144 | leaf | - |  | matched | done before the queue existed |
+| 666 | 0x13f570 | com_checkScriptFlagToggle | 144 | leaf | - |  | matched | done before the queue existed |
 | 667 | 0x141910 | com_checkCondOpDone | 144 | leaf | - |  | matched | src/fun_00141910.c |
 | 668 | 0x1429e0 | math_referenceAngleDeg | 144 | leaf | fpu |  | matched | src/fun_001429e0.c |
 | 669 | 0x149750 | bullet_cmdSetFlags8cBits | 144 | leaf | - |  | matched | src/fun_00149750.c |
@@ -1476,11 +1476,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1464 | 0x131c70 | scene_CharaSelectRelease | 96 | rest | calls3 | 0018f5a0 0019f300 0032c8e0 | matched | src/fun_00131c70.c |
 | 1465 | 0x13c470 | com_rollProjectileReaction | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c470.c |
 | 1466 | 0x13c4d0 | com_rollProjectileRetry | 96 | rest | calls2 | 0013e200 0018a010 | matched | src/fun_0013c4d0.c |
-| 1467 | 0x13c6f0 | FUN_0013c6f0 | 96 | rest | calls3 | 0013e200 0016a6b0 0018a010 | matched | src/fun_0013c6f0.c |
+| 1467 | 0x13c6f0 | com_trySpecialStateCommand | 96 | rest | calls3 | 0013e200 0016a6b0 0018a010 | matched | src/fun_0013c6f0.c |
 | 1468 | 0x13d780 | com_getHealthRank | 96 | rest | calls1 | 0018a210 | matched | src/fun_0013d780.c |
 | 1469 | 0x13e6f0 | com_getMatchupLevelBonus | 96 | rest | calls1 | 0018dd20 | matched | src/fun_0013e6f0.c |
 | 1470 | 0x13e7f0 | com_canShiftToPartner | 96 | rest | calls2 | 0018a9f0 0018ab50 | matched | src/fun_0013e7f0.c |
-| 1471 | 0x13e850 | FUN_0013e850 | 96 | rest | calls1 | 0018a8c0 | matched | src/fun_0013e850.c |
+| 1471 | 0x13e850 | com_hasShiftPartner | 96 | rest | calls1 | 0018a8c0 | matched | src/fun_0013e850.c |
 | 1472 | 0x13f680 | com_getThinkDelay | 96 | rest | calls3 | 0013e170 0013e1a0 0018dd20 | matched | src/fun_0013f680.c |
 | 1473 | 0x140ab0 | com_startRangeWaitOp | 96 | rest | calls2 | 00140f50 00141510 | matched | src/fun_00140ab0.c |
 | 1474 | 0x1418b0 | com_checkSituationOpDone | 96 | rest | calls1 | 0013eb50 | matched | src/fun_001418b0.c |

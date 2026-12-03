@@ -18,7 +18,7 @@ int com_updateSpecialStates(int *a)
         if (!(a[143] & 2)) {
             if (a[293] & 1) {
                 a[143] |= 2;
-                FUN_0013c6f0(a);
+                com_trySpecialStateCommand(a);
             }
         }
         a[130] = 0;

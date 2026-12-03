@@ -4,7 +4,7 @@
 extern int FUN_0013e750(int a, int i);
 extern int com_getNextOpTriggerType(char *a);
 extern void com_prestartNextAction(char *a);
-extern int FUN_0013e850(int a);
+extern int com_hasShiftPartner(int a);
 
 int FUN_00141340(int a0, int a1, char *p)
 {
@@ -53,7 +53,7 @@ int FUN_00141340(int a0, int a1, char *p)
         com_prestartNextAction(p);
     } else {
         f = *(int *)(p + 0x494);
-        if ((f & 0x20000) && (f & 0x08000000) && FUN_0013e850((int)p) != 0) {
+        if ((f & 0x20000) && (f & 0x08000000) && com_hasShiftPartner((int)p) != 0) {
             *(int *)(p + 0x23c) |= 0x10000;
             com_prestartNextAction(p);
         }

@@ -59,7 +59,7 @@ void side_resetTeamRandom(int);                                                 
 void side_setRandomCpuTripleChara(void);                                                                   /* 0x13B5E0 */
 int com_updateGuardDecision(char *, char *);                                                          /* 0x13C2A0 */
 int com_tryRandomDirection(int *);                                                                   /* 0x13C670 */
-int FUN_0013c6f0(int *);                                                                   /* 0x13C6F0 */
+int com_trySpecialStateCommand(int *);                                                                   /* 0x13C6F0 */
 int com_chooseGuardResponse(char *, char *);                                                          /* 0x13C980 */
 void com_setGuardTarget(char *, char *);                                                         /* 0x13CD80 */
 int com_executeGuardResponse(char *, void *);                                                          /* 0x13D150 */
@@ -79,7 +79,7 @@ unsigned char com_getReactionScriptId(char *);                                  
 unsigned char com_getMoveRangeLimit(int);                                                           /* 0x13E6A0 */
 unsigned char com_getLostMemberCount(int);                                                           /* 0x13E6C0 */
 unsigned char com_getMatchupLevelBonus(char *, char *);                                                /* 0x13E6F0 */
-int FUN_0013e850(int);                                                                     /* 0x13E850 */
+int com_hasShiftPartner(int);                                                                     /* 0x13E850 */
 int side_checkGaugeLevel(int, char *);                                                     /* 0x13ED10 */
 int com_checkMemberValueCond(int, char *);                                                             /* 0x13EDB0 */
 int com_checkRandomCond(int, char *);                                                             /* 0x13EE70 */
