@@ -1398,7 +1398,7 @@ int scene_GamePlayLoadAll(void);                                                
 int scene_GamePlayLoadResources(unsigned char *);                                                         /* 0x320EF0 */
 int scene_GamePlayLoadCommonSpriteStep(int);                                                                     /* 0x321490 */
 int scene_GamePlayLoadCommonSprite(int);                                                                     /* 0x3215D0 */
-int FUN_00321ac0(short *, int *, unsigned char);                                           /* 0x321AC0 */
+int obj_paramLoadVelMode16(short *, int *, unsigned char);                                           /* 0x321AC0 */
 int math_getDecimalDigit(int, int);                                                                /* 0x321EC0 */
 void FUN_00322180(void);                                                                   /* 0x322180 */
 void file_freeExtraBlocks(void);                                                                   /* 0x322A70 */
@@ -1507,7 +1507,7 @@ int obj_scriptOpAddParentVarRandom(unsigned short *, int, int);                 
 int obj_scriptOpSubParentVarRandom(unsigned short *, int, int);                                              /* 0x32C2E0 */
 int obj_scriptOpStartDirectorCtrl(unsigned short *, char *);                                                /* 0x32C3E0 */
 int obj_scriptOpJumpIfPlayerCrossedX(unsigned short *, char *);                                                /* 0x32C610 */
-int FUN_0032c6f0(unsigned short *, char *);                                                /* 0x32C6F0 */
+int obj_scriptOpJumpIfShakePreset(unsigned short *, char *);                                                /* 0x32C6F0 */
 int obj_scriptOpJumpIfDirectorDone(unsigned short *, char *);                                                /* 0x32C740 */
 void file_resetPackSlots(void);                                                                   /* 0x32C790 */
 void file_freePackSlot(int);                                                                    /* 0x32C8E0 */

@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00321ac0 0x321AC0, 144 bytes */
-int FUN_00321ac0(short *a, int *b, unsigned char kind)
+/* obj_paramLoadVelMode16 0x321AC0, 144 bytes */
+/* desc: Script parameter loader that sets an axis velocity and an extra high-byte value with parameter mode 16 and consumes 4
+ * bytes. */
+int obj_paramLoadVelMode16(short *a, int *b, unsigned char kind)
 {
     int y;
     int x;

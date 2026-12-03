@@ -2,7 +2,9 @@
 
 typedef struct { int pre[2]; int pad0[2]; int a[2]; int b[2]; char d[2]; char pad1[2]; int e[2]; int pad3; int f[2]; int pad2[2]; short g[2]; int h[2]; } T321b50;
 
-int FUN_00321b50(short *src, T321b50 *dst, unsigned char mode) {
+/* desc: Script parameter loader that sets an axis velocity, acceleration and extra high-byte value with parameter mode 16 and
+ * consumes 6 bytes. */
+int obj_paramLoadVelAccelMode16(short *src, T321b50 *dst, unsigned char mode) {
     short x = src[0];
     short y = src[1];
     short z = src[2];

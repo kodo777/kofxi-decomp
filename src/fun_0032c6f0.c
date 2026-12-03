@@ -3,7 +3,8 @@
 extern int obj_scriptRequest(char *obj, unsigned short v);
 
 /* fun_0032c6f0 0x32C6F0, 80 bytes */
-int FUN_0032c6f0(unsigned short *p, char *obj)
+/* desc: Script op that jumps when a screen shake is active and its preset number equals the argument. */
+int obj_scriptOpJumpIfShakePreset(unsigned short *p, char *obj)
 {
     unsigned short a = p[0];
     unsigned short b = p[1];

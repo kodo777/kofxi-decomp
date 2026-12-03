@@ -5033,3 +5033,9 @@
 0x34fc60	net_autoMatchRetryRequestPage	likely
 0x350150	net_createRoomReply	likely
 0x351bb0	net_battleStartWaitLoop	likely
+0x14d900	snd_resolveSeRandomGroup2From3	likely
+0x321940	obj_paramLoadMode4	guess
+0x3219c0	obj_paramLoadMode8	guess
+0x321ac0	obj_paramLoadVelMode16	guess
+0x321b50	obj_paramLoadVelAccelMode16	guess
+0x32c6f0	obj_scriptOpJumpIfShakePreset	likely

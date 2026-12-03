@@ -667,8 +667,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 655 | 0x203960 | FUN_00203960 | 128 | leaf | - |  | matched | src/fun_00203960.c |
 | 656 | 0x203d20 | FUN_00203d20 | 128 | leaf | - |  | matched | src/fun_00203d20.c |
 | 657 | 0x31ff10 | cam_getScrollYModePriority | 128 | leaf | - |  | matched | src/fun_0031ff10.c |
-| 658 | 0x321940 | FUN_00321940 | 128 | leaf | - |  | matched | src/fun_00321940.c |
-| 659 | 0x3219c0 | FUN_003219c0 | 128 | leaf | - |  | matched | src/fun_003219c0.c |
+| 658 | 0x321940 | obj_paramLoadMode4 | 128 | leaf | - |  | matched | src/fun_00321940.c |
+| 659 | 0x3219c0 | obj_paramLoadMode8 | 128 | leaf | - |  | matched | src/fun_003219c0.c |
 | 660 | 0x321a40 | obj_paramLoadOffset | 128 | leaf | - |  | matched | src/fun_00321a40.c |
 | 661 | 0x32bb50 | obj_scriptOpSetRandomSpawnArea | 128 | leaf | fpu |  | matched | src/fun_0032bb50.c |
 | 662 | 0x33a8d0 | practice_applyGaugeMode | 128 | leaf | - |  | matched | src/fun_0033a8d0.c |
@@ -698,7 +698,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 686 | 0x2039e0 | FUN_002039e0 | 144 | leaf | - |  | matched | src/fun_002039e0.c |
 | 687 | 0x203a70 | FUN_00203a70 | 144 | leaf | - |  | matched | src/fun_00203a70.c |
 | 688 | 0x312c20 | gfx_texSizeLog2 | 144 | leaf | - |  | matched | src/fun_00312c20.c |
-| 689 | 0x321ac0 | FUN_00321ac0 | 144 | leaf | - |  | matched | src/fun_00321ac0.c |
+| 689 | 0x321ac0 | obj_paramLoadVelMode16 | 144 | leaf | - |  | matched | src/fun_00321ac0.c |
 | 690 | 0x33c3d0 | FUN_0033c3d0 | 144 | leaf | - |  | deferred | deferred: parked tier 20261120-213008: no gain (96.4% -> 96.4%) on a second opus attempt / was failed: best 96.4%: only diff is first-emitted group compare (0x800) beql v1,v0,end + move v0,zero (target: beq to r=0 block + nop). Retry 3 tried: group break + trailing return 0 (78.0%, block merges into epilogue), if-chain with // (worse), 0x1000/0 merged as one return 0 + default return 1 (worse), default label placed first (96.4%, no change), nested switch (outer 0/0x1000, inner group/default) (96.4%, identical). Compare order = reverse source label order. Not yet tried: short/char m, goto, ternary, permuter |
 | 691 | 0x342770 | scene_GalleryUnlockOpponentChara | 144 | leaf | - |  | matched | src/fun_00342770.c |
 | 692 | 0x342ee0 | versus_clampedDiff | 144 | leaf | - |  | matched | src/fun_00342ee0.c |
@@ -773,7 +773,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 761 | 0x1a2e80 | pad_initVibration | 208 | leaf | - |  | matched | src/fun_001a2e80.c |
 | 762 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
 | 763 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
-| 764 | 0x321b50 | FUN_00321b50 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
+| 764 | 0x321b50 | obj_paramLoadVelAccelMode16 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
 | 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
 | 766 | 0x33ab40 | practice_applyActivationGaugeMode | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 767 | 0x12ee10 | gfx_cyclePalettes | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
@@ -1438,7 +1438,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1426 | 0x32b640 | obj_scriptOpSetParentVar | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b640.c |
 | 1427 | 0x32b690 | obj_scriptOpAddParentVar | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b690.c |
 | 1428 | 0x32b6e0 | obj_scriptOpSubParentVar | 80 | rest | calls1 | 001559f0 | matched | src/fun_0032b6e0.c |
-| 1429 | 0x32c6f0 | FUN_0032c6f0 | 80 | rest | calls1 | 0032a850 | matched | src/fun_0032c6f0.c |
+| 1429 | 0x32c6f0 | obj_scriptOpJumpIfShakePreset | 80 | rest | calls1 | 0032a850 | matched | src/fun_0032c6f0.c |
 | 1430 | 0x32c740 | obj_scriptOpJumpIfDirectorDone | 80 | rest | calls2 | 00323b40 0032a850 | matched | src/fun_0032c740.c |
 | 1431 | 0x32c8e0 | file_freePackSlot | 80 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0032c8e0.c |
 | 1432 | 0x336d00 | opts_resetSound | 80 | rest | calls1 | 001272d8 | matched | src/fun_00336d00.c |
@@ -2165,7 +2165,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2153 | 0x1439c0 | bullet_cmdCreateEffect | 224 | rest | calls1,fpu | 001422c0 | matched | src/fun_001439c0.c |
 | 2154 | 0x143aa0 | bullet_cmdCreateBullet | 224 | rest | calls1,fpu | 00142520 | matched | src/fun_00143aa0.c |
 | 2155 | 0x14bb50 | snd_pollBankLoad | 224 | rest | calls3,rodata1 | 001284a8 0014acb0 0014ad20 | matched | src/fun_0014bb50.c |
-| 2156 | 0x14d900 | FUN_0014d900 | 224 | rest | calls1,fpu | 0019f230 | matched | src/fun_0014d900.c |
+| 2156 | 0x14d900 | snd_resolveSeRandomGroup2From3 | 224 | rest | calls1,fpu | 0019f230 | matched | src/fun_0014d900.c |
 | 2157 | 0x152e00 | FUN_00152e00 | 224 | rest | calls1,fpu | 00152ae0 | parked | parked tier 20261125-195908: 89% -> 94.1% (gain) / batch note: best 94.1%: #pragma push/opt_dead_assignments off/pop (optsweep hint) on the h-walk attempt gives the target nx=src+8 (a2), src=nx+4 shape, 224 bytes, 89->94.1%. Left: only registers, plus the loop limit andi n&0xff is scheduled before the dst lui/addiu (ours a2) where the target has it after them (v1). That shifts nx a2->a1 and temps a0/a1->v1/a0. Tried: unsigned char n with i<n (88.1%, drops the g_92f120 reload); cnt=n&0xff local assigned after dst setup (same 94.1%, no change). Register-only now -> permuter candidate. Untried: volatile/register on nx, opt_common_subs off as well, static inline loop body |
 | 2158 | 0x152f20 | stage_getPanelRecord | 224 | rest | calls1 | 00152ae0 | matched | src/fun_00152f20.c |
 | 2159 | 0x153260 | FUN_00153260 | 224 | rest | calls1 | 00152ae0 | parked | parked after batch 20261108-063500 / batch note: best 95.7%: instructions identical, only register allocation differs (target keeps n/i/p0/&buf in t1/t3/t0/t2, ours in a0/a1/v1/a7); tried decl order, post-incr, hoisted locals |

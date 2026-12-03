@@ -8,8 +8,9 @@ typedef struct {
     int f24, f28, f2C, f30, f34;
 } S3219c0;
 
-/* FUN_003219c0 0x3219c0, 128 bytes */
-int FUN_003219c0(short *a, S3219c0 *s, int mode)
+/* obj_paramLoadMode8 0x3219c0, 128 bytes */
+/* desc: Script parameter loader that stores an axis value unshifted with parameter mode 8, clears its motion and consumes 2 bytes. */
+int obj_paramLoadMode8(short *a, S3219c0 *s, int mode)
 {
     short v = *a;
     unsigned char m = mode;
