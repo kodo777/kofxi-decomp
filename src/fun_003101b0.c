@@ -58,7 +58,7 @@ void scene_GamePlayFinishPoseLoop(int arg)
     g_9bda40 = t;
     if ((g_1d4d918 & 0x18) || t <= 0) {
         g_9bda40 = 900;
-        FUN_0033ba10();
+        practice_clearInputPlayFlags();
         scene_change(scene_GamePlayRoundEndWaitLoop, arg);
     }
 }

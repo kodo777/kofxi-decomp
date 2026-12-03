@@ -17,7 +17,7 @@ void practice_quitToModeSetup(void)
     g_sides[0].h16 = 0;
     g_9bdb10 = 3;
     side_clearStats();
-    FUN_0033ba10();
+    practice_clearInputPlayFlags();
     g_1dde8d8 = 0;
     g_1dde8d0 = 0;
     task_initPool();

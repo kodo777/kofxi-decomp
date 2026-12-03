@@ -70,7 +70,7 @@ void FUN_0033cc90(int a)
     case 10:
     L10:
         g_9e95c0 = 9;
-        FUN_0033ba10();
+        practice_clearInputPlayFlags();
         f = &g_9e8b10 + s * 1204;
         d = (unsigned short *)(g_9cb290 + s * 0xE612 + m * 1202);
         FUN_00127120(f + 4, d + 1, 1200);

@@ -9,7 +9,7 @@ int practice_applySettings(void)
     practice_applyGaugeMode();
     practice_resetMemberHealth();
     practice_changeStage();
-    FUN_0033ba40();
+    practice_applySettingsStub();
     g_1dde8d8 = 0;
     g_1dde8d0 = 0;
     if (practice_needsFightReload() != 0) {

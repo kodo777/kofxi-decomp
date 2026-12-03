@@ -5095,3 +5095,7 @@
 0x3037c0	gfx_queuePrim	likely
 0x342e90	net_isLobbyTypeZero	likely
 0x30a510	stage_collectDrawSubtree	likely
+0x311270	side_releaseMemberCharRes	likely
+0x33ba10	practice_clearInputPlayFlags	guess
+0x33ba40	practice_applySettingsStub	likely
+0x33bb30	practice_inputPaletteOpenExit	likely

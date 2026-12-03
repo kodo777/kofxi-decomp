@@ -1590,8 +1590,8 @@ void practice_resetMemberSubValues(void);                                       
 void practice_changeStage(void);                                                           /* 0x33AD30 */
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */
 void FUN_0033b4e0(void);                                                                   /* 0x33B4E0 */
-void FUN_0033ba40(void);                                                                   /* 0x33BA40 */
-void FUN_0033bb30(void);                                                                   /* 0x33BB30 */
+void practice_applySettingsStub(void);                                                                   /* 0x33BA40 */
+void practice_inputPaletteOpenExit(void);                                                                   /* 0x33BB30 */
 void practice_drawInputIcon(unsigned int, int, int, int);                                            /* 0x33C200 */
 void pause_practiceMenuPage(void);                                                                   /* 0x33C510 */
 void practice_menuOverlayTask(void *);                                                                 /* 0x33C9C0 */

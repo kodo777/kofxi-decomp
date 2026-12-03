@@ -13,5 +13,5 @@ void practice_reloadFight(void)
     g_1dde8d8 = 0;
     g_1dde8d0 = 0;
     snd_loadActiveCharaBanks();
-    FUN_0033ba10();
+    practice_clearInputPlayFlags();
 }

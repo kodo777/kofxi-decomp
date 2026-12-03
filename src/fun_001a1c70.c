@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void file_invalidateLoadCache(void);
-extern void FUN_0033ba10(void);
+extern void practice_clearInputPlayFlags(void);
 
 /* sys_resetGameGlobals 0x1A1C70, 160 bytes */
 /* desc: resets the game mode to arcade and clears the global game state variables */
@@ -21,7 +21,7 @@ void sys_resetGameGlobals(void)
     g_9e95c8 = 0;
     file_invalidateLoadCache();
     scene_GalleryInit();
-    FUN_0033ba10();
+    practice_clearInputPlayFlags();
     g_9bda58[0] = 0;
     g_9bda58[1] = 0;
 }

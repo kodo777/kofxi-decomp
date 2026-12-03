@@ -43,7 +43,7 @@ void FUN_0033b1a0(int side)
                 unsigned char c;
                 unsigned short *p;
                 char *q;
-                FUN_0033ba10(3, other);
+                practice_clearInputPlayFlags(3, other);
                 c = M01(side);
                 *(&g_9e8b11 + side * 0x4b4) = c;
                 p = (unsigned short *)(g_9cb290 + side * 0xe612 + c * 0x4b2);

@@ -1,9 +1,9 @@
 /* NON-MATCHING best attempt: best 90.0%: #pragma opt_common_subs off lifts 88.7->90.0 (mult now before sh; still lui hi(g_1dde8c8) hoisted to slot 3, mult dest v1 vs a1, andi a0 vs daddu a0 for FUN_0033c3d0 arg). opt_propagation off is worse (80.4%, adds loop guard). Next: opt_common_subs off combined with source variants (k=g_1dde8c8 local, v unsigned int / int arg), or permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0033bb30 FUN_0033bb30_shared_h
+#define practice_inputPaletteOpenExit FUN_0033bb30_shared_h
 #define practice_updateInputPalette FUN_0033d070_shared_h
 #include "symbols.h"
-#undef FUN_0033bb30
+#undef practice_inputPaletteOpenExit
 #undef practice_updateInputPalette
 
 extern unsigned char g_9e9730;
@@ -11,7 +11,7 @@ extern short g_1dde8a8;
 extern char g_1dde888;
 extern unsigned short g_3d33f0[];
 extern int FUN_0033c3d0(int a);
-extern void FUN_0033bb30(int a);
+extern void practice_inputPaletteOpenExit(int a);
 extern void practice_updateInputPalette(int a);
 extern void pause_setPage(void *a);
 
@@ -43,6 +43,6 @@ void FUN_0033ba50(int arg)
     g_1dde8a8 = i;
     g_1dde888 = 0;
     pause_setPage((void *)practice_updateInputPalette);
-    scene_change(FUN_0033bb30, arg);
+    scene_change(practice_inputPaletteOpenExit, arg);
 }
 #pragma pop

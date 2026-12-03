@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
 
-extern void FUN_00311270(void *p, int a);
+extern void side_releaseMemberCharRes(void *p, int a);
 
 static inline void selectSide(unsigned char a) {
     g_sides[a].b06 = 1;
@@ -37,13 +37,13 @@ void practice_applyRandomTeams(int arg0) {
     case 3:
         g_sides[0].b06 = 0;
         g_sides[1].b06 = 0;
-        FUN_00311270(&g_sides[0].member[0], 0);
-        FUN_00311270(&g_sides[0].member[1], 1);
-        FUN_00311270(&g_sides[0].member[2], 2);
+        side_releaseMemberCharRes(&g_sides[0].member[0], 0);
+        side_releaseMemberCharRes(&g_sides[0].member[1], 1);
+        side_releaseMemberCharRes(&g_sides[0].member[2], 2);
         s1 = &g_sides[1];
-        FUN_00311270(&s1->member[0], 3);
-        FUN_00311270(&s1->member[1], 4);
-        FUN_00311270(&s1->member[2], 5);
+        side_releaseMemberCharRes(&s1->member[0], 3);
+        side_releaseMemberCharRes(&s1->member[1], 4);
+        side_releaseMemberCharRes(&s1->member[2], 5);
         practice_pickRandomSideTeam(0);
         practice_pickRandomSideTeam(1);
         snd_reloadAllMemberBanks();

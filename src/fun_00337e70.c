@@ -128,7 +128,7 @@ void pause_practiceSettingsPage(void)
             task_create(practice_menuOverlayTask, s_404b90, 0, 0, 0);
             pause_setPage(pause_practiceMenuPage);
             menu_resetItemAnimState();
-            FUN_0033ba10();
+            practice_clearInputPlayFlags();
             FUN_00301ae0(0, 7);
             FUN_0033cc90(10);
             g_1dde818 = 1;

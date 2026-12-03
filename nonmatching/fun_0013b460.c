@@ -3,7 +3,7 @@
 
 extern float rand_unitFloat(void);
 extern unsigned char sides_getCpuMask(void);
-extern void FUN_00311270(void *p, int n);
+extern void side_releaseMemberCharRes(void *p, int n);
 extern void scene_GamePlayLoadMemberNow(void *p, int n);
 extern int menu_isCharaUnavailable(int a, int b, int c);
 extern void snd_reloadAllMemberBanks(void);
@@ -26,11 +26,11 @@ void FUN_0013b460(void)
         int b;
         int c;
         unsigned char v;
-        FUN_00311270(s + 0x14c, a);
+        side_releaseMemberCharRes(s + 0x14c, a);
         b = a + 1;
-        FUN_00311270(s + 0x16c, b);
+        side_releaseMemberCharRes(s + 0x16c, b);
         c = a + 2;
-        FUN_00311270(s + 0x18c, c);
+        side_releaseMemberCharRes(s + 0x18c, c);
         do {
             v = 48.0f * rand_unitFloat();
         } while ((unsigned char)menu_isCharaUnavailable((unsigned char)flag, v, 1));

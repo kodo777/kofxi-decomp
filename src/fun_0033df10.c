@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-void FUN_00311270(unsigned char *p, int a);
+void side_releaseMemberCharRes(unsigned char *p, int a);
 
 /* practice_releaseUnsharedMemberRes 0x33DF10, 176 bytes */
 /* desc: Releases a member's character resources unless the opposing side uses the same character. */
@@ -19,6 +19,6 @@ void practice_releaseUnsharedMemberRes(unsigned char a, unsigned char b)
     e = (unsigned char *)((b << 5) + (int)s0);
     v = e[0x14D];
     if (s1[0x14D] != v && s1[0x16D] != v && s1[0x18D] != v) {
-        FUN_00311270(e + 0x14C, (unsigned char)n + b);
+        side_releaseMemberCharRes(e + 0x14C, (unsigned char)n + b);
     }
 }

@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0033bb30 0x33BB30, 16 bytes */
-void FUN_0033bb30(void)
+/* practice_inputPaletteOpenExit 0x33BB30, 16 bytes */
+/* desc: Last state of the task that opens the practice input palette directly (FUN_0033ba50): sets the pause flag and destroys the
+ * task. */
+void practice_inputPaletteOpenExit(void)
 {
     g_9e9738 = 1;
     task_destroy();

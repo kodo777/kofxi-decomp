@@ -2,7 +2,7 @@
 #include "scene.h"
 #include "../include/scene.h"
 extern unsigned char FUN_0013b010(unsigned char a, int b);
-extern void FUN_00311270(void *p, int a);
+extern void side_releaseMemberCharRes(void *p, int a);
 extern void scene_GamePlayLoadMemberNow(void *p, int a);
 
 /* side_setRandomCpuTripleChara 0x13B5E0, 320 bytes */
@@ -24,9 +24,9 @@ void side_setRandomCpuTripleChara(void)
     t = base;
     c = menu_drawRandomChara();
     if (b->member[0].m01 != a->member[0].m01) {
-        FUN_00311270(&a->member[0], (unsigned char)t);
-        FUN_00311270(&a->member[1], (unsigned char)t + 1);
-        FUN_00311270(&a->member[2], (unsigned char)t + 2);
+        side_releaseMemberCharRes(&a->member[0], (unsigned char)t);
+        side_releaseMemberCharRes(&a->member[1], (unsigned char)t + 1);
+        side_releaseMemberCharRes(&a->member[2], (unsigned char)t + 2);
     }
     r = FUN_0013b010(c, 0);
     a->member[0].charaId = c;

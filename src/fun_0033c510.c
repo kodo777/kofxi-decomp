@@ -37,7 +37,7 @@ void pause_practiceMenuPage(void)
         FUN_00301ae0(0, 7);
         menu_resetItemAnimState();
         pause_createOverlayTask();
-        FUN_0033ba10();
+        practice_clearInputPlayFlags();
         task_create(practice_menuOverlayTask, s_404b90, 0, 0, 0);
         G_CUR = 0;
         g_1dde818 = g_1dde818 + 1;
@@ -59,14 +59,14 @@ void pause_practiceMenuPage(void)
             case 0:
                 g_1dde8c8 = 0;
                 FUN_0033b4e0();
-                FUN_0033ba10();
+                practice_clearInputPlayFlags();
                 g_1dde818 = 0;
                 pause_close();
                 break;
             case 1:
                 g_1dde8c8 = 0;
                 FUN_0033b4e0();
-                FUN_0033ba10();
+                practice_clearInputPlayFlags();
                 g_1dde818 = 0;
                 pause_close();
                 break;

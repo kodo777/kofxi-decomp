@@ -6,7 +6,7 @@ extern unsigned char g_9cb288;
 /* desc: Tears down the practice fight, resets sides and game globals and goes to the main menu. */
 void practice_quitToMainMenu(void)
 {
-    FUN_0033ba10();
+    practice_clearInputPlayFlags();
     task_initPool();
     pool_resetSlots9eb900();
     file_resetSceneResources();

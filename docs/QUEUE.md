@@ -217,7 +217,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 205 | 0x32b3c0 | obj_scriptOpSkip2Args_2 | 16 | leaf | - |  | matched | src/fun_0032b3c0.c |
 | 206 | 0x32b3d0 | obj_scriptOpEndTask | 16 | leaf | - |  | matched | src/fun_0032b3d0.c |
 | 207 | 0x33b4e0 | FUN_0033b4e0 | 16 | leaf | - |  | matched | src/fun_0033b4e0.c |
-| 208 | 0x33ba40 | FUN_0033ba40 | 16 | leaf | - |  | matched | src/fun_0033ba40.c |
+| 208 | 0x33ba40 | practice_applySettingsStub | 16 | leaf | - |  | matched | src/fun_0033ba40.c |
 | 209 | 0x342e50 | net_getLobbyType | 16 | leaf | - |  | matched | src/fun_00342e50.c |
 | 210 | 0x344030 | FUN_00344030 | 16 | leaf | - |  | matched | src/fun_00344030.c |
 | 211 | 0x346f10 | net_abortCleanupStub | 16 | leaf | - |  | matched | src/fun_00346f10.c |
@@ -993,7 +993,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 981 | 0x339e90 | menu_drawYesNoAt | 144 | scene-d2 | calls1,rodata4 | 003396f0 | matched | src/fun_00339e90.c |
 | 982 | 0x1a0400 | side_clearSlot | 48 | scene-d2 | calls1 | 0019ffc0 | matched | src/fun_001a0400.c |
 | 983 | 0x1a3180 | pad_resetKeyConfigState | 144 | scene-d2 | calls2 | 0011da08 001272d8 | matched | src/fun_001a3180.c |
-| 984 | 0x33ba10 | FUN_0033ba10 | 48 | scene-d2 | - |  | matched | src/fun_0033ba10.c |
+| 984 | 0x33ba10 | practice_clearInputPlayFlags | 48 | scene-d2 | - |  | matched | src/fun_0033ba10.c |
 | 985 | 0x341080 | scene_GalleryInit | 48 | scene-d2 | - |  | matched | src/fun_00341080.c |
 | 986 | 0x171ad0 | side_clearStatSlot | 96 | scene-d2 | - |  | matched | src/fun_00171ad0.c |
 | 987 | 0x342940 | scene_GalleryIsAllUnlocked | 112 | scene-d2 | - |  | matched | src/fun_00342940.c |
@@ -1084,7 +1084,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1072 | 0x20eba0 | FUN_0020eba0 | 16 | rest | calls1 | 00129f70 | matched | src/fun_0020eba0.c |
 | 1073 | 0x3087c0 | stage_findNode | 16 | rest | calls1 | 00308730 | matched | src/fun_003087c0.c |
 | 1074 | 0x32d1d0 | file_freePackSlot5 | 16 | rest | calls1 | 0032c8e0 | matched | src/fun_0032d1d0.c |
-| 1075 | 0x33bb30 | FUN_0033bb30 | 16 | rest | calls1 | 00155ca0 | matched | src/fun_0033bb30.c |
+| 1075 | 0x33bb30 | practice_inputPaletteOpenExit | 16 | rest | calls1 | 00155ca0 | matched | src/fun_0033bb30.c |
 | 1076 | 0x1476a0 | bullet_cmdStopAfterimage | 32 | rest | calls1 | 00162030 | matched | src/fun_001476a0.c |
 | 1077 | 0x152790 | stage_drawObjectPartQuad | 32 | rest | calls1 | 00151cb0 | matched | src/fun_00152790.c |
 | 1078 | 0x152ee0 | stage_getObjectCount | 32 | rest | calls1 | 00152ae0 | matched | src/fun_00152ee0.c |
@@ -1751,7 +1751,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1739 | 0x3009e0 | net_kddiShowMessageTimed | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003009e0.c |
 | 1740 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | matched | src/fun_00300eb0.c |
 | 1741 | 0x30d300 | stage_stopAnimTree | 128 | rest | calls1 | 0030d300 | matched | src/fun_0030d300.c |
-| 1742 | 0x311270 | FUN_00311270 | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
+| 1742 | 0x311270 | side_releaseMemberCharRes | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
 | 1743 | 0x312410 | net_authBootInit | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_00312410.c |
 | 1744 | 0x321410 | scene_GamePlayLoadMemberNow | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | matched | src/fun_00321410.c |
 | 1745 | 0x3288a0 | director_spriteOpStartQuadEffect | 128 | rest | calls1 | 00328240 | matched | src/fun_003288a0.c |

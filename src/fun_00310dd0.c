@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void scene_gotoNext(int a);
-extern void FUN_00311270(void *p, int a);
+extern void side_releaseMemberCharRes(void *p, int a);
 extern void debug_nameStub(void *p);
 extern char D_1D11508[], g_3d0a18[];
 extern int g_1d4d910;
@@ -34,12 +34,12 @@ void scene_GamePlayNextRoundLoop(int arg0)
         g_1d4d910 += 1;
         break;
     case 2:
-        FUN_00311270(&g_sides[0].member[0], 0);
-        FUN_00311270(&g_sides[0].member[1], 1);
-        FUN_00311270(&g_sides[0].member[2], 2);
-        FUN_00311270(&g_sides[1].member[0], 3);
-        FUN_00311270(&g_sides[1].member[1], 4);
-        FUN_00311270(&g_sides[1].member[2], 5);
+        side_releaseMemberCharRes(&g_sides[0].member[0], 0);
+        side_releaseMemberCharRes(&g_sides[0].member[1], 1);
+        side_releaseMemberCharRes(&g_sides[0].member[2], 2);
+        side_releaseMemberCharRes(&g_sides[1].member[0], 3);
+        side_releaseMemberCharRes(&g_sides[1].member[1], 4);
+        side_releaseMemberCharRes(&g_sides[1].member[2], 5);
         file_freePackSlot5();
         file_resetGamePlayBufferPtrs();
         FUN_0018f1f0(0x31);

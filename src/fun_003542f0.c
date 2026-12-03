@@ -8,7 +8,7 @@ void pause_challengeRestartPage(void)
     fx_resetScreenDimState_2();
     scene_setCurrent((int)FUN_0030da70);
     snd_loadActiveCharaBanks();
-    FUN_0033ba10();
+    practice_clearInputPlayFlags();
     challenge_resetForRestart();
     if (g_challenge.b00 == 0x13) {
         g_challenge.b0a = 0xC;

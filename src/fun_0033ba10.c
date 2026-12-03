@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_0033ba10 0x33BA10, 48 bytes */
-void FUN_0033ba10(void)
+/* practice_clearInputPlayFlags 0x33BA10, 48 bytes */
+/* desc: Clears the leading byte of both sides' practice input lists and of both sides' 12-byte records at g_9e8af0, apparently
+ * stopping input playback. */
+void practice_clearInputPlayFlags(void)
 {
     g_9e8b10 = 0;
     g_9e8fc4 = 0;

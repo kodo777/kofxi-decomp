@@ -288,7 +288,7 @@ extern char g_9be8cb[], g_9be96b[];
 void FUN_0011da08(int a, int b, char *c);  /* 0x11DA08 */
 
 extern char g_9e8b10, g_9e8fc4, g_9e8af0, g_9e8afc;
-void FUN_0033ba10();  /* 0x33BA10 */
+void practice_clearInputPlayFlags();  /* 0x33BA10 */
 extern int g_9bda20;
 extern float g_92f130[][6], g_92f134[][6];
 extern unsigned short g_92f348;
