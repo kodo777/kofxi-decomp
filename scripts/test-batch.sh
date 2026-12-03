@@ -50,6 +50,7 @@ for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUS
 mkdir -p build; exec 8>>build/test-batch.lock
 if ! flock -n 8; then echo "another test-batch.sh is running (pid $(cat build/test-batch.lock 2>/dev/null)), refusing"; exit 9; fi
 echo $$ > build/test-batch.lock
+export MERGE_TIER=0   # the merge tier (pre-flight) is tested in scenario "merge" only (a real filemerge is a split + verify)
 if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
@@ -93,6 +94,9 @@ T() {   # T CMD... : run CMD under SCEN_TIMEOUT; on expiry say so loudly (fd 3 r
 # ---- worktree ----
 if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
   echo "reusing $WT"; git -C "$WT" reset -q --hard && git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" 2>/dev/null
+  # its ignored asm/ and build/ come from an older HEAD (renames since then change symbol names): split again, and drop objects a killed
+  # compile left empty, before the pre-build
+  (cd "$WT" && find build -name '*.o' -size 0 -delete 2>/dev/null; make -s split > /dev/null 2>&1) || { echo "make split failed in the reused $WT (try --fresh)"; exit 2; }
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune
   git worktree add -q --detach "$WT" HEAD || exit 2
@@ -335,6 +339,31 @@ echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-o
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
+
+# merge tier in pre-flight (scripts/mergetier.py) with a stub filemerge and injected candidates: an evidence-backed candidate that matches
+# is committed as "merge: ...", a failing one is recorded and not committed, ineligible ones (not all matched, conflict) are not tried,
+# nothing is tried twice, the review list is written, tree clean
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+mkdir -p "$BASE/merge"; cat > "$BASE/merge/stub.sh" <<'MEOF'
+#!/bin/bash
+if [ "$1" = 0xAAA ]; then printf '# stub merge %s\n' "$1" >> config/cfiles.tsv; echo "MATCH: stub $1-$2"; exit 0; fi
+echo "DIFFERENT: stub $1-$2"; exit 1
+MEOF
+chmod +x "$BASE/merge/stub.sh"
+printf 'start\tend\tfunctions\tall_matched_c\tunits\tconflict\tevidence\n0xAAA\t0xBBB\t2\tTrue\tu1 u2\t\tshared/strong rodata\n0xCCC\t0xDDD\t2\tTrue\tu3 u4\t\tinverted/strong data\n0xEEE\t0xFFF\t2\tFalse\tu5 u6\t\tshared/strong\n0x111\t0x222\t2\tTrue\tu7 u8\tdivcheck\tshared/strong\n' > "$BASE/merge/cand.tsv"
+echo "scenario merge (pre-flight merge tier, stub filemerge)"
+mhead=$(git rev-parse HEAD)
+out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+echo "$out" | grep "merge:" | sed 's/^/    | /' | head -6
+[ "$rc" = 0 ] && ok "pre-flight with the merge tier: exit 0" || bad "pre-flight with the merge tier: exit $rc"
+git log --format=%s "$mhead"..HEAD | grep -q "^merge: 0xAAA-0xBBB" && ok "matching candidate committed" || bad "no 'merge: 0xAAA-0xBBB' commit"
+git log --format=%s "$mhead"..HEAD | grep -q "^merge: 0xCCC" && bad "failing candidate committed" || ok "failing candidate not committed"
+grep -q "^0xCCC	0xDDD	u3 u4	.*	different	" config/merge_attempts.tsv && ok "failing candidate recorded" || bad "0xCCC not in config/merge_attempts.tsv"
+grep -qE "^0x(EEE|111)	" config/merge_attempts.tsv && bad "ineligible candidate tried" || ok "ineligible candidates (not all matched, conflict) not tried"
+[ -s docs/MERGE-REVIEW.md ] && git cat-file -e HEAD:docs/MERGE-REVIEW.md 2>/dev/null && ok "review list written and committed" || bad "docs/MERGE-REVIEW.md missing from HEAD"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; git status --short | head -4; }
+out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
+echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-flight tries nothing again" || bad "second pre-flight: $(echo "$out" | grep 'merge:' | head -2)"
 
 # parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
 run_parked parkedrm 1 "startrmlimit" 7

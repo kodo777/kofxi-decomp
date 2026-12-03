@@ -11,7 +11,8 @@
 # Stop-loss: an item that still fails after the Opus retry (and is not routed to the permuter) is parked (fn.py park --keep-note); permuter losses go to
 #   build/park_pending.tsv and are applied with `fn.py park-pending` between batches. `fn.py parked` lists them (weekly report).
 # Pre-flight (after the lock): recover, requeue interrupted rows, apply park-pending, commit that bookkeeping, then dirty tree / failing verify -> exit 3,
-#   then port permuter score-0 results (scripts/permport.py: verified and committed automatically, else left pending with a note).
+#   then port permuter score-0 results (scripts/permport.py: verified and committed automatically, else left pending with a note),
+#   then the merge tier (scripts/mergetier.py: evidence-backed file merges, CPU only; MERGE_TIER=0 skips it).
 # `batch.sh --tier retry N` runs only the retry rows.
 # `batch.sh --tier naming N` (overnight.sh falls through to it after the parked tier): N bundles of config/naming_bundles.tsv (scripts/naming.py).
 #   For each: naming.py context writes build/naming/<id>.md; $NAMING_MODEL (sonnet) reads it and writes only build/scratch/naming-<id>.tsv
@@ -184,6 +185,12 @@ if ! make -s verify > /dev/null 2>&1; then say "make verify FAILED in pre-flight
 # permuter score-0 results are ported automatically (scripts/permport.py: substitute the function, fn.py check, make verify, commit; a failure is rolled back and left pending with a note in build/permuter/<name>/port.txt)
 python3 -I scripts/permport.py 2>&1 | sed 's/^/pre-flight: permport: /' | tee -a "$SUMMARY"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "permport failed or could not roll back, refusing to start"; exit 3; fi
+# merge tier (CPU only): matched units that layout evidence puts in one file are merged (scripts/mergetier.py: filesplit candidates,
+# filemerge, commit "merge: ..."; failures recorded in config/merge_attempts.tsv; name-prefix runs only listed in docs/MERGE-REVIEW.md). MERGE_TIER=0 skips it.
+if [ "${MERGE_TIER:-1}" = 1 ]; then
+  python3 -I scripts/mergetier.py 2>&1 | sed 's/^/pre-flight: merge: /' | tee -a "$SUMMARY"
+  if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "merge tier failed (tree not clean or make verify not MATCH), refusing to start"; exit 3; fi
+fi
 if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
 if [ -z "${KOFXI_NIGHTLY:-}" ]; then
   awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && say "pre-flight: one-off batch, no permuter started (nightly only; routed rows wait in build/permuter_queue.tsv)"

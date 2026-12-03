@@ -67,6 +67,9 @@ Pool boundaries seen while doing this (evidence for the neighbours, not yet used
 
 ## Not merged yet (reason)
 
+Since 2026-12-04 the merge tier (scripts/mergetier.py, docs/TOOLS.md) tries new evidence-backed candidates at every batch pre-flight;
+its results are in config/merge_attempts.tsv, and name-prefix runs (no layout evidence) are listed in docs/MERGE-REVIEW.md.
+
 All are type disagreements between the units (each matched alone with its own private view). The fixes are in
 docs/PASS-PLAN.md, items T1-T5.
 

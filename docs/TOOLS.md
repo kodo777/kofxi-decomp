@@ -210,6 +210,18 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
 
 
+## Merge tier (scripts/mergetier.py; 2026-12-04)
+CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by hand: `python3 -I scripts/mergetier.py [--dry-run] [--retry]`).
+- Auto-merges only layout evidence: scripts/filesplit.py candidates (shared constants/strings, inverted data order) whose functions are all
+  matched C units, spanning 2+ units, with no conflict listed. Each goes through scripts/filemerge.py (split + verify, restored on DIFFERENT);
+  MATCH is committed as `merge: START-END, N units -> one file (filesplit ...)`.
+- config/merge_attempts.tsv records every try (range, units, date, result, reason); a row is not retried while its range and units are the
+  same (`--retry` forces it). Seeded with the five T-item ranges (docs/PASS-PLAN.md) and 0x32C930 (`file_findDiscEntry` void/int conflict).
+  At most MERGE_MAX (2) tries per run, since a filemerge is a split + verify per declaration combination.
+- Name-prefix runs (3+ adjacent units whose names share a prefix) are never merged: docs/MERGE-REVIEW.md (regenerated) lists them with any
+  filesplit candidate that overlaps, for review by hand.
+- test-batch scenario `merge` (stub filemerge, injected candidates); every other scenario runs with MERGE_TIER=0.
+
 ## Re-test pass (scripts/retest.sh; 2026-12-03)
 `scripts/retest.sh REF [--no-test-batch]` after a naming or struct pass (REF = the commit before it): make verify, make check-nonmatching,
 `NONAMES=1 REF=REF scripts/nmcmp.sh` (NONAMES maps every symbol name to its address in each tree, so renames compare SAME and a DIFF is a
