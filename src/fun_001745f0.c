@@ -2,7 +2,7 @@
 
 extern void FUN_0019f6f0(void *);
 extern void FUN_0019f700(void *);
-extern void FUN_0019f6e0(int, void *);
+extern void pad_getCreditsStub(int, void *);
 extern int FUN_001a3420(int, int, int);
 
 /* pad_checkPauseRequest 0x1745F0, 352 bytes */
@@ -19,10 +19,10 @@ int pad_checkPauseRequest(int slot)
     FUN_0019f700(sp30);
     if (sp60[1] == 0) {
         i = slot & 0xff;
-        FUN_0019f6e0(0, s60.t[i]);
+        pad_getCreditsStub(0, s60.t[i]);
     } else {
         i = slot & 0xff;
-        FUN_0019f6e0(i, s60.t[i]);
+        pad_getCreditsStub(i, s60.t[i]);
     }
     if (!(g_9bdad8 & (1 << (unsigned char)slot)) && !(g_9bda58[i] & 3)
         && ((v = g_9bdab8[i]) == 0 || v == 2 || g_sceneId == 0x303)) {

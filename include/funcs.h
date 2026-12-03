@@ -1039,7 +1039,7 @@ void *FUN_0019f5c0(void *, int, int);                                           
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
 int FUN_0019f6c0(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
-void FUN_0019f710(void);                                                                   /* 0x19F710 */
+void pad_getCoinEventStub(void);                                                                   /* 0x19F710 */
 void FUN_0019f730(void);                                                                   /* 0x19F730 */
 void FUN_0019f770(void);                                                                   /* 0x19F770 */
 int actor_scaleChallengeDamage(int, int);                                                                /* 0x19FD20 */

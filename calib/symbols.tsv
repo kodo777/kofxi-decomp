@@ -4890,3 +4890,5 @@
 0x335bf0	scene_RecordsDrawScore	likely
 0x3361d0	scene_SaveDataMenuItemTask	likely
 0x3363a0	scene_SaveDataMenuCursorTask	likely
+0x19f6e0	pad_getCreditsStub	guess
+0x19f710	pad_getCoinEventStub	guess

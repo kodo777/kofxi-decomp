@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_0019f6e0(int, unsigned char *);
+extern void pad_getCreditsStub(int, unsigned char *);
 extern char s_3661b0[];
 extern char s_3661b8[];
 
@@ -21,8 +21,8 @@ void hud_drawCredits(unsigned char *p)
     char *r;
     int t, u, v, w;
 
-    FUN_0019f6e0(0, &s[0]);
-    FUN_0019f6e0(1, &s[3]);
+    pad_getCreditsStub(0, &s[0]);
+    pad_getCreditsStub(1, &s[3]);
     DRAW(44.0f, s_3661b0);
     x = 492.0f;
     if (p[7] != 1)

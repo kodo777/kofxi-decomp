@@ -7,7 +7,7 @@
 #define scene_requestId06 FUN_00175e70_shared_h
 #define scene_NameEntryStepSides FUN_0017c2b0_shared_h
 #define FUN_0019f6c0 FUN_0019f6c0_shared_h
-#define FUN_0019f710 FUN_0019f710_shared_h
+#define pad_getCoinEventStub FUN_0019f710_shared_h
 #include "symbols.h"
 #undef snd_playSe13eFullVolume
 #undef result_commitRecordStub
@@ -16,7 +16,7 @@
 #undef scene_requestId06
 #undef scene_NameEntryStepSides
 #undef FUN_0019f6c0
-#undef FUN_0019f710
+#undef pad_getCoinEventStub
 
 extern unsigned char g_9bdad0;
 extern unsigned char g_9bdac8;
@@ -31,7 +31,7 @@ typedef struct {
 extern S9b9e10 g_9b9e10;
 extern void FUN_0019f6f0(void *p);
 extern void FUN_0019f700(void *p);
-extern int FUN_0019f710(void);
+extern int pad_getCoinEventStub(void);
 extern int FUN_0019f6c0(void);
 extern void snd_playSe13eFullVolume(void);
 extern void result_commitRecordStub(int a);
@@ -58,7 +58,7 @@ void FUN_00174750(void)
         FUN_0019f6f0(c);
         FUN_0019f700(b);
         g_9bdad0 = 0;
-        g_9b9e58 = FUN_0019f710();
+        g_9b9e58 = pad_getCoinEventStub();
         if (g_9b9e58 == 1) {
             snd_playSe13eFullVolume();
         } else if (g_9b9e58 == 2) {

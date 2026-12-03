@@ -177,10 +177,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 165 | 0x19f6b0 | FUN_0019f6b0 | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
 | 166 | 0x19f6c0 | FUN_0019f6c0 | 16 | leaf | - |  | matched | src/fun_0019f6c0.c |
 | 167 | 0x19f6d0 | FUN_0019f6d0 | 16 | leaf | - |  | matched | src/fun_0019f6d0.c |
-| 168 | 0x19f6e0 | FUN_0019f6e0 | 16 | leaf | - |  | matched | src/fun_0019f6e0.c |
+| 168 | 0x19f6e0 | pad_getCreditsStub | 16 | leaf | - |  | matched | src/fun_0019f6e0.c |
 | 169 | 0x19f6f0 | FUN_0019f6f0 | 16 | leaf | - |  | matched | src/fun_0019f6f0.c |
 | 170 | 0x19f700 | FUN_0019f700 | 16 | leaf | - |  | matched | src/fun_0019f700.c |
-| 171 | 0x19f710 | FUN_0019f710 | 16 | leaf | - |  | matched | src/fun_0019f710.c |
+| 171 | 0x19f710 | pad_getCoinEventStub | 16 | leaf | - |  | matched | src/fun_0019f710.c |
 | 172 | 0x19f720 | FUN_0019f720 | 16 | leaf | - |  | matched | src/fun_0019f720.c |
 | 173 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
 | 174 | 0x19f740 | FUN_0019f740 | 16 | leaf | - |  | matched | src/fun_0019f740.c |

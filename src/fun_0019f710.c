@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f710 0x19F710, 16 bytes */
-void FUN_0019f710(void)
+/* pad_getCoinEventStub 0x19F710, 16 bytes */
+/* desc: Empty stub whose result FUN_00174750 reads as an event code, playing a sound effect when it is 1 or 2. */
+void pad_getCoinEventStub(void)
 {
 }
