@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern char *side_getMemberActor(int a);
-extern int FUN_001601a0(char *p);
+extern int actor_isAnimEnd(char *p);
 extern int actor_runBasicStateChecks_3(char *p);
 extern void actor_startPartnerAnim(char *p);
 extern void actor_updateFlagHandlers(char *p);
@@ -15,7 +15,7 @@ void actor_runMemberState12(char *obj)
     short r;
     actor_runPreUpdate(p);
     if (*(unsigned short *)(p + 236) == 0x49) {
-        if (FUN_001601a0(p + 616)) {
+        if (actor_isAnimEnd(p + 616)) {
             *(char *)(p + 246) = 2;
         }
     } else if (*(unsigned short *)(p + 236) == 0) {

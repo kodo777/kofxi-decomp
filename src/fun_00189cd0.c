@@ -33,7 +33,7 @@ void actor_initCommonWork(int a, short b, char *p)
     actor_resetSlots3B0(p);
     FUN_0012e8f0((short *)(p + 0x28c), FUN_0012e8c0(*(int *)(p + 0xdc)));
     actor_initSpriteLayers(p + 0x29c, 3);
-    FUN_0015ed70(p + 0x268);
+    actor_initAnimWork(p + 0x268);
     actor_clearMoveVector(p);
     actor_clearBranchState(p);
     actor_resetFxState(p);

@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.1%: f < 2u fixed slti->sltiu (98.7->99.1). Only remaining diff: 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Tried (all worse or no change): o declared first assigned later 97.9%, r/one/m declared first 97.2%, v0..v2 as int 96.0%, register on o 99.1% no change. Untested: struct copy of p, reordered tail ifs. Good permuter candidate (pure regalloc). */
 #include "symbols.h"
 
-extern char *FUN_00142270(int a);
+extern char *actor_getOwnerActor(int a);
 extern void actor_requestScriptJump(char *a, unsigned short b);
 
 /* FUN_00147c80 0x147c80, 608 bytes */
@@ -14,7 +14,7 @@ int FUN_00147c80(unsigned short *p, int b)
     unsigned char r = 0;
     unsigned char one = 0;
     unsigned short m = 0;
-    char *o =FUN_00142270(b);
+    char *o =actor_getOwnerActor(b);
 
     if (f < 2u) {
         r = 1;

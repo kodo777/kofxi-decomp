@@ -4,7 +4,7 @@ extern unsigned char g_9bdaf8;
 extern signed char g_9bda08;
 extern unsigned short D_3C07B0[];
 unsigned short snd_getStageTeamBgmId(void);
-void FUN_0014cb80(int id);
+void snd_playBgm(int id);
 
 /* scene_GamePlayStartBgm 0x311090, 448 bytes */
 /* desc: Picks the music track, from a request or a character's table entry, and starts it depending on the current setting. */
@@ -66,13 +66,13 @@ void scene_GamePlayStartBgm(int arg)
     if (g_9bda08 == 7)
     {
       slots_resetGlobals();
-      FUN_0014cb80(((unsigned char) v) | 0x400);
+      snd_playBgm(((unsigned char) v) | 0x400);
     }
   }
   else
     if (g_9bda08 != 7)
   {
     slots_resetGlobals();
-    FUN_0014cb80(((unsigned char) v) | 0x400);
+    snd_playBgm(((unsigned char) v) | 0x400);
   }
 }

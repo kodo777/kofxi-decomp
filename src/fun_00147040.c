@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
-extern short *FUN_00142270(char *obj);
+extern short *actor_getOwnerActor(char *obj);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* desc: Script command that jumps when the owner's x lies between the object's x and a point a facing-relative distance away, with
@@ -11,7 +11,7 @@ int bullet_cmdJumpIfOwnerXCrossed(unsigned short *p, char *obj)
   unsigned short a = p[0];
   short d = (short) (p[1] * (*((float *) (obj + 0x90))));
   short *new_var;
-  short *q = FUN_00142270(obj);
+  short *q = actor_getOwnerActor(obj);
   int new_var2;
   short x;
   new_var = (short *) obj;

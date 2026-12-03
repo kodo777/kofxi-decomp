@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 
-extern short *FUN_00142270(char *obj);
+extern short *actor_getOwnerActor(char *obj);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
 
 /* desc: Script command that jumps when the facing-relative x distance to the owner passes the signed limit, with a debug draw. */
@@ -10,7 +10,7 @@ int bullet_cmdJumpIfOwnerXDistance(unsigned short *p, char *obj)
     unsigned short a = p[0];
     short d = (short)(p[1] * *(float *)(obj + 0x90));
     short e;
-    short *q = FUN_00142270(obj);
+    short *q = actor_getOwnerActor(obj);
     if (!(*(unsigned char *)(obj + 0x8c) & 2)) {
         e = *(short *)obj - *q;
     } else {

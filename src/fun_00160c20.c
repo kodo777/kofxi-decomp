@@ -23,8 +23,9 @@ typedef struct {
     int v44;
 } S160C20Out;
 
-/* FUN_00160c20 0x160C20, 176 bytes */
-int FUN_00160c20(S160C20In *in, S160C20Out *out, unsigned char mode)
+/* actor_vecLoadVelDamped 0x160C20, 176 bytes */
+/* desc: Vector op that sets a velocity and a factor, and scales the velocity by that factor. */
+int actor_vecLoadVelDamped(S160C20In *in, S160C20Out *out, unsigned char mode)
 {
     int a = in->a;
     switch (mode) {

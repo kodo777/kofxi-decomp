@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.9%: only FPU reg choice in obj-side madd/msub (target cvt(w1) f5, f90 load f4; ours swapped). Retry tried: w1*f90+x order, comma temp for f90, (fw=w1) assignment temp both sides, int w1=(short)(...). Parked retry 2026-11-26 also tried: f90*w1+x order (no change), static inline addmul(w,s,b) forcing arg order (madd operands swap, regs don't), opt_common_subs off (breaks t90 CSE, much worse), ternary x=(c)?a:b (97.5%, drops per-branch trunc), float *sc=obj+0x90 local (kept in GPR, worse), opt_dead_assignments off (no change). cvt(w1) always gets f4 regardless of operand order */
 #include "symbols.h"
 
-extern int FUN_00142270(int);
+extern int actor_getOwnerActor(int);
 extern void actor_requestScriptJump(char *obj, unsigned short a);
 extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
 extern float math_fabsf(float x);
@@ -22,7 +22,7 @@ int FUN_00146500(unsigned short *p, char *obj)
     short x, y;
     short dx;
     short dy;
-    t =(char *)FUN_00142270((int)obj);
+    t =(char *)actor_getOwnerActor((int)obj);
     qw = *(unsigned char *)(t + 0x357) * *(float *)(t + 0x90);
     qh = *(unsigned char *)(t + 0x358) * *(float *)(t + 0x94);
     if (*(unsigned char *)(obj + 0x8c) & 2)

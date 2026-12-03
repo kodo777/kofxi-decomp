@@ -3,8 +3,9 @@
 extern int side_getH12(int a);
 extern char *side_getPointActor(void);
 
-/* FUN_0015f0a0 0x15F0A0, 672 bytes */
-int FUN_0015f0a0(Actor *p, short *q)
+/* actor_updateAnimFreeze 0x15F0A0, 672 bytes */
+/* desc: Sets or clears the animation freeze bits from the side flags of the actor and its point actor. */
+int actor_updateAnimFreeze(Actor *p, short *q)
 {
     unsigned int *w = (unsigned int *)(((char *)p) + 0x268);
     unsigned short t;

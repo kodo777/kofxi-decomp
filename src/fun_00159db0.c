@@ -43,7 +43,7 @@ Obj *FUN_00159db0(int arg0, Obj *arg1, Obj *arg2)
     sb = y;
     if (!fx_applyFacingOffset(s, &sa, &sb))
         return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         o = r->p10;
         actor_requestSpriteAnim((unsigned char)((arg0 & 0xff) - 3), (char *)o + 0x268);

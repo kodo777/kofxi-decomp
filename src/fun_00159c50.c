@@ -40,7 +40,7 @@ O159c50 *FUN_00159c50(int a0, O159c50 *o, A159c50 *a)
     y = sy;
     if (!fx_applyFacingOffset(s, &x, &y))
         return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         S159c50 *t = r->p;
         int c = a0 & 0xff;

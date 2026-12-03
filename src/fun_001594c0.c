@@ -48,7 +48,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     y = sy;
     if (!fx_applyFacingOffset(s, &x, &y))
         return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         t = r->p;
         d = s->dc & 0x3f;
@@ -80,7 +80,7 @@ O1594c0 *FUN_001594c0(int k, O1594c0 *o, A1594c0 *a)
     t->f2 = 0xffff;
     t->f5e0 = 0;
     if ((unsigned char)k >= 29) {
-        r2 = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+        r2 = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
         if (r2) {
             t = r2->p;
             actor_requestSpriteAnim(24, &t->f268);

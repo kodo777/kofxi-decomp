@@ -21,7 +21,7 @@ O159930 *FUN_00159930(int a0, O159930 *o, A159930 *a)
     y = sy;
     x = sx;
     if (!fx_applyFacingOffset(s, &sx, &sy)) return 0;
-    r = fx_createEffectTask(o,0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o,0, fx_scriptTask, 0, 0, 0);
     if (r) {
         unsigned d;
         o = (O159930 *)r->p;

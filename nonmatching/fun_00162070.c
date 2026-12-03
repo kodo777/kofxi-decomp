@@ -1,7 +1,7 @@
 /* NON-MATCHING best attempt: best 99.6%: SOLVED e-index add order with e=(HEnt *)((char *)s->e + s->idx*(int)sizeof(HEnt)) (gives addu a1,a1,s1). Only diff left: before gfx_copySpriteWorkChecked ours hoists lw a0,0xdc(s2) above sw v0,0x40(s2) (target loads it after the 0x40/0x44 copies, after lhu a1,0xea). Tried with no change: temps h/w for args (both orders), ((int *)(q+0x40))[0/1] copies, int-cast first arg; 8-byte struct copy gives lwc1 (98.6%). Only one instruction misplaced: permuter candidate. Earlier: nested copy loop, (unsigned char) OR casts, for(i=0,c=p,d=q;...) as before. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_nextObjDepth FUN_0012f9c0_shared_h
-#define FUN_0015ed70 FUN_0015ed70_shared_h
+#define actor_initAnimWork FUN_0015ed70_shared_h
 #define FUN_00162940 FUN_00162940_shared_h
 #define FUN_00162b30 FUN_00162b30_shared_h
 #define aft_ghostFadeTask FUN_00162c20_shared_h
@@ -11,7 +11,7 @@
 #define task_create task_create_shared_h
 #include "symbols.h"
 #undef gfx_nextObjDepth
-#undef FUN_0015ed70
+#undef actor_initAnimWork
 #undef FUN_00162940
 #undef FUN_00162b30
 #undef aft_ghostFadeTask
@@ -50,14 +50,14 @@ extern char s_3dd420[];
 extern HTask *task_create(void (*fn)(void), char *name, int a, int b, void *c);
 extern unsigned char *side_getMemberActor(int a);
 extern void actor_initCommonWork(int a, int b, void *p);
-extern void FUN_0015ed70(void *p);
+extern void actor_initAnimWork(void *p);
 extern float gfx_nextObjDepth(unsigned a, unsigned char b);
 extern void gfx_copySpriteWorkChecked(unsigned a, unsigned short b, void *c, void *d);
 extern void gfx_setSpriteCornerColors(void *a, int b, int c);
 extern void array_setS16(short *arr, int idx, short val);
 extern void actor_resetHitWork(void *p);
 extern void actor_copySpriteLayer(void *a, void *b);
-extern void FUN_001601c0(int a, int b, int c, int d, void *out);
+extern void actor_runVectorOp(int a, int b, int c, int d, void *out);
 extern void FUN_00162940(void);
 extern void FUN_00162a30(void);
 extern void FUN_00162b30(void);
@@ -129,7 +129,7 @@ void FUN_00162070(char *a0)
             *(HTask **)(q + 0x5dc) = t;
             actor_initCommonWork((*(unsigned *)(p + 0xdc) & 0x3f) | 0x100000, *(unsigned short *)(p + 0xea), q);
             r = q + 0x268;
-            FUN_0015ed70(r);
+            actor_initAnimWork(r);
             for (i = 0; i < 10; i += 5) {
                 for (k = 0; k < 5; k++)
                     r[22 + i + k] = p[0x27e + i + k];
@@ -193,11 +193,11 @@ void FUN_00162070(char *a0)
             for (i = 0; i < 3; i++) {
                 actor_copySpriteLayer(q + 0x29c + i * 40, p + 0x29c + i * 40);
                 switch (s->mode) {
-                case 0: FUN_001601c0(1, 0, 0, 0, q + 0x2b4 + i * 40); break;
-                case 1: FUN_001601c0(2, 0, 0, 0, q + 0x2b4 + i * 40); break;
-                case 2: FUN_001601c0(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
-                case 3: FUN_001601c0(9, 0xffff, 0x1000, 0, q + 0x2b4 + i * 40); break;
-                case 4: FUN_001601c0(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 0: actor_runVectorOp(1, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 1: actor_runVectorOp(2, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 2: actor_runVectorOp(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
+                case 3: actor_runVectorOp(9, 0xffff, 0x1000, 0, q + 0x2b4 + i * 40); break;
+                case 4: actor_runVectorOp(3, 0, 0, 0, q + 0x2b4 + i * 40); break;
                 }
             }
             *(short *)(q + 0x608) = 0;

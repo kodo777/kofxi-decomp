@@ -5,8 +5,9 @@ extern unsigned char *g_9b4108;
 int pad_getSlotInput(int, int);
 int net_getResultButtons(int);
 
-/* FUN_0015eaa0 0x15EAA0, 608 bytes */
-short FUN_0015eaa0(unsigned int side, unsigned char key, unsigned char dir, int flag)
+/* result_pickWinQuoteId 0x15EAA0, 608 bytes */
+/* desc: Picks a message id for a character pair, with a button override and a random fallback among eight. */
+short result_pickWinQuoteId(unsigned int side, unsigned char key, unsigned char dir, int flag)
 {
     short base = 0;
     int bits = -1;

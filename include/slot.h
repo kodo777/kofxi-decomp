@@ -6,14 +6,14 @@
 #define SLOT_H
 
 typedef struct Slot {
-    unsigned char f0;          /* 0x0000 in use: cleared by slots_releaseIndex/slots_clearEntry, == 0 picked by FUN_0014cef0 (confirmed u8, meaning likely) */
+    unsigned char f0;          /* 0x0000 in use: cleared by slots_releaseIndex/slots_clearEntry, == 0 picked by snd_checkSeSlotFree (confirmed u8, meaning likely) */
     char          pad0001[3];
     int           f4;          /* 0x0004 handle passed to FUN_001b9280 on release (slots_releaseIndex, slots_releaseFirstSix, slots_releaseAll) (confirmed int) */
     char          pad0008[0x4140 - 0x8];
     int           f4140;       /* 0x4140 cleared by slots_clearEntry (confirmed int) */
     unsigned int  f4144;       /* 0x4144 low 12 bits = id, 0x125/0x126/0x13E are kept by slots_releaseAll (confirmed u32, meaning likely) */
     short         f4148;       /* 0x4148 cleared by slots_clearEntry (confirmed short) */
-    unsigned char f414a;       /* 0x414A compared by FUN_0014ce20 (confirmed u8) */
+    unsigned char f414a;       /* 0x414A compared by snd_findSeSlot (confirmed u8) */
     char          pad414b;
     int           f414c;       /* 0x414C base value added to a scaled float, passed to FUN_001ba088 (likely int) */
     int           f4150;      /* 0x4150 last value given to FUN_001b9d68 by the parked FUN_0014d700 (volume-like, -15..15; likely int, meaning guess) */

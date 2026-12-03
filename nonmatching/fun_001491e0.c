@@ -5,7 +5,7 @@
 #undef obj_clearFlagHandlers
 
 extern int side_getPointActor(int p);
-extern int FUN_00142270(int p);
+extern int actor_getOwnerActor(int p);
 extern void obj_clearFlagHandlers(int p, unsigned int v);
 
 typedef struct {
@@ -32,7 +32,7 @@ int FUN_001491e0(Arg1491e0 *a, char *b)
             break;
         }
         if (*(int *)(b + 220) & 0x1e03c00) {
-            obj_clearFlagHandlers(FUN_00142270(p), v);
+            obj_clearFlagHandlers(actor_getOwnerActor(p), v);
         } else {
             obj_clearFlagHandlers(p, v);
         }

@@ -14,7 +14,7 @@ extern void actor_updateTurnFlag(char *);
 extern int actor_checkFlagBranches(char *);
 extern void bullet_startPendingAnim(char *);
 extern void bullet_placeAtOwner(char *, int);
-extern void FUN_0015f0a0(char *, char *);
+extern void actor_updateAnimFreeze(char *, char *);
 extern void FUN_00144c70(int, char *, char *);
 extern void bullet_applyFlagBranches(char *);
 extern unsigned short *actor_getAnimScript(int, int, int);
@@ -22,7 +22,7 @@ extern unsigned short *FUN_00141ca0(int, int, int);
 extern void FUN_001a0560(void);
 extern void bullet_deleteObjectTask(char *, int);
 extern void fx_deleteTask(char *, int);
-extern char *FUN_00142270(char *);
+extern char *actor_getOwnerActor(char *);
 extern int (*g_opTable[])(unsigned short *, char *, char *);
 
 typedef struct { unsigned short a, b; } Entry141;
@@ -59,7 +59,7 @@ void FUN_00141cf0(char *a)
             bullet_placeAtOwner(p, *(int *)(p + 0x5f4));
         }
     }
-    FUN_0015f0a0(p, a);
+    actor_updateAnimFreeze(p, a);
     *(unsigned char *)(p + 0x438) &= 0x1f;
     if (*(unsigned int *)(p + 0x270) & 0x49200) {
         FUN_00144c70(0, p, a);
@@ -132,7 +132,7 @@ tail:
         return;
     }
     if (*(unsigned int *)(p + 0xdc) & 0x608c00) {
-        char *q = FUN_00142270(p);
+        char *q = actor_getOwnerActor(p);
         *(unsigned char *)(q + 0x3e9) |= *(unsigned char *)(p + 0x3e9);
     }
 }

@@ -263,12 +263,12 @@ void snd_applySoundOptions(void);                                               
 void snd_updateFrame(void);                                                                   /* 0x14C6E0 */
 void snd_playBgmByListIndex(int);                                                                    /* 0x14CAF0 */
 void FUN_0014cb20(void);                                                                   /* 0x14CB20 */
-unsigned char FUN_0014ce20(unsigned char, unsigned char, unsigned char);                   /* 0x14CE20 */
-int FUN_0014cef0(int);                                                                     /* 0x14CEF0 */
+unsigned char snd_findSeSlot(unsigned char, unsigned char, unsigned char);                   /* 0x14CE20 */
+int snd_checkSeSlotFree(int);                                                                     /* 0x14CEF0 */
 void slots_releaseIndex(int, int);                                                               /* 0x14D080 */
 void slots_releaseForPause(void);                                                                   /* 0x14D0E0 */
 void slots_releaseFirstSix(void);                                                                   /* 0x14D180 */
-int FUN_0014d2f0(unsigned short);                                                          /* 0x14D2F0 */
+int snd_getStageSeFlag(unsigned short);                                                          /* 0x14D2F0 */
 float snd_calcStagePan(short *);                                                               /* 0x14D660 */
 float snd_calcPanGain(float);                                                                 /* 0x14D7D0 */
 int snd_resolveSeRandomGroup2(int);                                                                     /* 0x14D830 */
@@ -339,11 +339,11 @@ int fx_opRecenterFighters(int, char *);                                         
 int FUN_00157970(void);                                                                    /* 0x157970 */
 void fx_releaseFlagsTask(int *);                                                                  /* 0x1585D0 */
 void fx_issueCodeTask(char *);                                                                 /* 0x1586B0 */
-int FUN_001588b0(char *, char *, short *);                                                 /* 0x1588B0 */
+int fx_opPlaySe(char *, char *, short *);                                                 /* 0x1588B0 */
 int FUN_00158fb0(int, char *);                                                             /* 0x158FB0 */
 int fx_cmdSelectScreenPreset(unsigned char);                                                           /* 0x159350 */
 void fx_resetScreenDimState(void);                                                                   /* 0x15C450 */
-void FUN_0015c600(void *);                                                                 /* 0x15C600 */
+void fx_scriptTask(void *);                                                                 /* 0x15C600 */
 void fx_scriptSimpleTask(void *);                                                                 /* 0x15C6F0 */
 void fx_toolBackStripeTask(int *);                                                                  /* 0x15CF70 */
 void fx_createToolBackStripeTask(float, signed char);                                                     /* 0x15D110 */
@@ -354,16 +354,16 @@ void scene_WinQuoteLoop(int);                                                   
 void scene_WinQuoteDirectorLoop(void);                                                                   /* 0x15E0A0 */
 void scene_WinQuoteRelease(void);                                                                   /* 0x15E550 */
 void scene_WinQuoteCalcBonus(void);                                                                   /* 0x15E9E0 */
-short FUN_0015eaa0(unsigned int, unsigned char, unsigned char, int);                       /* 0x15EAA0 */
-unsigned short FUN_0015ed00(unsigned short **);                                            /* 0x15ED00 */
-void FUN_0015ed20(char *);                                                                 /* 0x15ED20 */
-void FUN_0015ed70(char *);                                                                 /* 0x15ED70 */
+short result_pickWinQuoteId(unsigned int, unsigned char, unsigned char, int);                       /* 0x15EAA0 */
+unsigned short actor_readScriptU16(unsigned short **);                                            /* 0x15ED00 */
+void actor_clearAnimFrameData(char *);                                                                 /* 0x15ED20 */
+void actor_initAnimWork(char *);                                                                 /* 0x15ED70 */
 int callQueueB_push(int, int, short, short);                                               /* 0x15ED90 */
 int callQueueB_clear(void);                                                                /* 0x15EE00 */
 int callQueueA_push(int, int);                                                             /* 0x15EE90 */
-int FUN_0015f340(char *, int);                                                             /* 0x15F340 */
-int FUN_0015f6d0(char *, int, char *, char *, char *, int, char *);                        /* 0x15F6D0 */
-int FUN_001609d0(void);                                                                    /* 0x1609D0 */
+int actor_tickAnimScript(char *, int);                                                             /* 0x15F340 */
+int actor_decodeAnimFrame(char *, int, char *, char *, char *, int, char *);                        /* 0x15F6D0 */
+int actor_vecOpNop(void);                                                                    /* 0x1609D0 */
 int FUN_00160cd0(short *, int *, unsigned char);                                           /* 0x160CD0 */
 int actor_vecLoadSwingAccel(short *, char *, unsigned char);                                          /* 0x160EE0 */
 void actor_clearMoveVector(void *);                                                                 /* 0x160FD0 */

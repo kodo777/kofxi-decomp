@@ -5,7 +5,8 @@ typedef struct {
     unsigned short g, h, i, j, k;
 } S160750;
 
-void FUN_00160750(S160750 *p) {
+/* desc: Resets one sprite layer record to its default values. */
+void actor_resetSpriteLayer(S160750 *p) {
     p->a = 0;
     p->b = 0;
     p->c = 255;

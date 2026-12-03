@@ -9,8 +9,9 @@ typedef struct Pair {
 extern short g_35e3b0; /* 0x35E3B0 */
 extern short g_35e3b2; /* 0x35E3B2 */
 
-/* FUN_0014ce20 0x14CE20, 208 bytes */
-unsigned char FUN_0014ce20(unsigned char a, unsigned char b, unsigned char c)
+/* snd_findSeSlot 0x14CE20, 208 bytes */
+/* desc: Returns the first free slot in a range, else the lowest-priority one if it is below the given priority, else 0xff. */
+unsigned char snd_findSeSlot(unsigned char a, unsigned char b, unsigned char c)
 {
     volatile Pair best;
     unsigned char i;

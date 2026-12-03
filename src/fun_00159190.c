@@ -20,7 +20,7 @@ O159190 *FUN_00159190(int a0, O159190 *o, short *q)
     short y = q[4];
     short py = y;
     if (!fx_applyFacingOffset(s, &px, &py)) return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         unsigned char k = a0;
         S159190 *t = r->p;

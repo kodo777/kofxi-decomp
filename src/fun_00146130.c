@@ -7,7 +7,7 @@ typedef struct {
     unsigned char fl;
 } Pos146130;
 
-extern Pos146130 *FUN_00142270(char *obj);
+extern Pos146130 *actor_getOwnerActor(char *obj);
 extern void bullet_updateHoming(char *obj, int b);
 
 /* bullet_cmdUpdateHomingToOwner 0x146130, 368 bytes */
@@ -16,7 +16,7 @@ extern void bullet_updateHoming(char *obj, int b);
 /* desc: Script command that sets the homing target to the owner position plus offset and steers toward it. */
 int bullet_cmdUpdateHomingToOwner(int unused, char *obj, int b)
 {
-    Pos146130 *p = FUN_00142270(obj);
+    Pos146130 *p = actor_getOwnerActor(obj);
     unsigned char fl = p->fl;
     short x = p->x;
     short y = p->y;

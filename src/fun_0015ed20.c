@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0015ed20 0x15ED20, 80 bytes */
-void FUN_0015ed20(char *p)
+/* actor_clearAnimFrameData 0x15ED20, 80 bytes */
+/* desc: Clears the decoded frame bytes and flags of an animation work block. */
+void actor_clearAnimFrameData(char *p)
 {
     p[0x12] = 0;
     p[0x13] = 0;

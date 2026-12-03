@@ -4,7 +4,7 @@ extern void FUN_00331180(void);
 
 extern char s_404658[];
 extern char s_404648[];
-extern void FUN_0014cb80(int id);
+extern void snd_playBgm(int id);
 extern void stage_playCameraAnimOnce();
 extern void stage_stopCameraAnim(int a, void *b);
 extern void menu_createLastItemTask(void *a, int b, signed char c, int d, int e, int f);
@@ -37,7 +37,7 @@ void scene_MainMenu(void)
         p[6] = 0;
         stage_stopCameraAnim(s0, p);
         g_1dde818 += 1;
-        FUN_0014cb80(15);
+        snd_playBgm(15);
         break;
     case 9:
         menu_createBackdropTask();
@@ -45,7 +45,7 @@ void scene_MainMenu(void)
         g_1dde7c0 = 3;
         stage_playCameraAnimOnce(3);
         g_1dde818 = 1;
-        FUN_0014cb80(15);
+        snd_playBgm(15);
         break;
     case 1:
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 6) {

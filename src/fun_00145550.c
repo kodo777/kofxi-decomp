@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short *FUN_00142270(char *p);
+extern unsigned short *actor_getOwnerActor(char *p);
 extern int actor_requestScriptJump(char *p, unsigned short v);
 extern unsigned short math_compareOp(int a, int b, int c);
 
@@ -12,7 +12,7 @@ int bullet_cmdJumpIfOwnerVar(unsigned short *a, char *b)
     unsigned short n = a[1];
     unsigned short x = a[2];
     unsigned short y = a[3];
-    unsigned short *q =FUN_00142270(b);
+    unsigned short *q =actor_getOwnerActor(b);
     if (math_compareOp((q + 0x203)[n], x, y) != 0) {
         actor_requestScriptJump(b, v);
     }

@@ -14,7 +14,7 @@ typedef struct {
     char p5[0x40];
     unsigned char fl;
 } FB;
-extern FA *FUN_00142270(void *);
+extern FA *actor_getOwnerActor(void *);
 
 /* bullet_cmdMoveToOwner 0x143FE0, 400 bytes */
 /* desc: Script command that places the object at a facing-relative offset from its owner and zeroes its velocity. */
@@ -23,7 +23,7 @@ int bullet_cmdMoveToOwner(unsigned short *arg0, FB *arg1)
     short s1; short s0; FA *a;
     s1 = arg0[0] * arg1->sx;
     s0 = arg0[1] * arg1->sy;
-    a = FUN_00142270(arg1);
+    a = actor_getOwnerActor(arg1);
     if (a->flags & 2) {
         arg1->x = a->x + (arg1->ox + s1);
         arg1->vx = 0;

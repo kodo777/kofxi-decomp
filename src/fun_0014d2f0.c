@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0014d2f0 0x14D2F0, 656 bytes */
-int FUN_0014d2f0(unsigned short idx)
+/* snd_getStageSeFlag 0x14D2F0, 656 bytes */
+/* desc: Looks up a per-stage 0/1 table entry for an index. */
+int snd_getStageSeFlag(unsigned short idx)
 {
     char t0[9]  = { 0, 0, 0, 0, 0, 1, 1, 1, 1 };
     char t1[13] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1 };

@@ -2,7 +2,7 @@
 
 extern void actor_startPartnerAnim(void *p);
 extern void actor_updateFlagHandlers(void *p);
-extern short FUN_001601a0(void *p);
+extern short actor_isAnimEnd(void *p);
 extern short actor_runBasicStateChecks(void *p);
 
 /* actor_runMemberState3 0x186660, 320 bytes */
@@ -18,13 +18,13 @@ void actor_runMemberState3(void *arg0)
     actor_runPreUpdate(s0);
     st = *(unsigned short *)(s0 + 0xec);
     if (st == 0x41) {
-        if (FUN_001601a0(s0 + 0x268) > 0)
+        if (actor_isAnimEnd(s0 + 0x268) > 0)
             s0[0xf6] = 2;
     } else if (st == 0x45) {
-        if (FUN_001601a0(s0 + 0x268) > 0)
+        if (actor_isAnimEnd(s0 + 0x268) > 0)
             s0[0xf6] = 2;
     } else if (st == 0x4d) {
-        if (FUN_001601a0(s0 + 0x268) > 0)
+        if (actor_isAnimEnd(s0 + 0x268) > 0)
             s0[0xf6] = 2;
     } else if (st == 0) {
         s0[0xf6] = 2;

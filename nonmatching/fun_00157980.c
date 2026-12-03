@@ -1,8 +1,8 @@
 /* NON-MATCHING best attempt: best 98.3%: all s-regs now match (decl order: s1=0 first, then int i, s0, r, rest; i before s0 coalesces i with r->p). Only diff left: loop FUN_0015c870(ent[i].a,.b,.c,.d) arg load order (target lh d 5b6, lhu a 5ac, lw b 5b0, lh c 5b4 in jal delay slot; ours c,d,b,a with lhu a in delay slot). Tried: explicit E157980 *e pointer loop (96.0%, worse). Untried: casted prototype for the loop call, field types/order in E157980, arg expressions via temps, while loop. Jump table: --rodata 0x3dd290 0x3dd2b0. Permuter candidate (>=98%, scheduling only). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0015c600 FUN_0015c600_shared_h
+#define fx_scriptTask FUN_0015c600_shared_h
 #include "symbols.h"
-#undef FUN_0015c600
+#undef fx_scriptTask
 #include "scene.h"
 
 typedef struct E157980 { unsigned short a; short pad; int b; short c; short d; } E157980;
@@ -32,7 +32,7 @@ typedef struct S157980 {
 typedef struct R157980 { char pad[0x10]; S157980 *p; } R157980;
 
 extern R157980 *fx_createEffectTask(void *, int, void *, int, int, int);
-extern void FUN_0015c600(void);
+extern void fx_scriptTask(void);
 extern void actor_requestSpriteAnim(unsigned short, void *);
 extern int side_getPointActor(unsigned);
 extern char D_35E918[];
@@ -63,7 +63,7 @@ R157980 *FUN_00157980(int a0, R157980 *obj, long long *a2)
         }
         FUN_0015c870(0x105, side_getMemberTask(s1->dc), 0);
     }
-    r = fx_createEffectTask(obj, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(obj, 0, fx_scriptTask, 0, 0, 0);
     if (!r) goto end;
     s0 = r->p;
     x = a2[0];

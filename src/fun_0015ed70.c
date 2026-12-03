@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0015ed70 0x15ED70, 32 bytes */
-void FUN_0015ed70(char *p)
+/* actor_initAnimWork 0x15ED70, 32 bytes */
+/* desc: Initialises an animation work block: script pointers, requested script id and frame data. */
+void actor_initAnimWork(char *p)
 {
     *(int *)p = 0;
     *(int *)(p + 4) = 0;
@@ -9,5 +10,5 @@ void FUN_0015ed70(char *p)
     *(short *)(p + 12) = 0;
     *(char *)(p + 34) = 0;
     *(unsigned short *)(p + 32) = 0xffff;
-    FUN_0015ed20(p);
+    actor_clearAnimFrameData(p);
 }

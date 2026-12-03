@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char com_getOpponentMoveId(void *p);
-extern int FUN_001601a0(void *p);
+extern int actor_isAnimEnd(void *p);
 extern char *g_415ca8;
 
 /* com_getReactionScriptId 0x13E540, 160 bytes */
@@ -17,7 +17,7 @@ unsigned char com_getReactionScriptId(char *a)
     } else {
         r = com_getOpponentMoveId(a);
     }
-    if (r == 0xF5 && FUN_001601a0(a + 0x268) == 0) {
+    if (r == 0xF5 && actor_isAnimEnd(a + 0x268) == 0) {
         r = 0xFF;
     }
     return r;

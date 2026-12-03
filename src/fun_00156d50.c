@@ -56,7 +56,7 @@ int fx_opSpawnRandomParticles(int a0, S156d50 *self)
     {
         self->cnt = self->cnt - 1;
         if (self->cnt == 0) {
-        R156d50 *r = fx_createEffectTask(0, 0, FUN_0015c600, 0, 0, 0);
+        R156d50 *r = fx_createEffectTask(0, 0, fx_scriptTask, 0, 0, 0);
         if (r) {
             S156d50 *t = r->p;
             unsigned d;

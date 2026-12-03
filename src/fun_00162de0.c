@@ -19,8 +19,8 @@ typedef struct {
 extern Tbl *task_getParentWork(void *a);
 extern char *side_getMemberActor(int a);
 extern int actor_requestSpriteAnim(unsigned short a, int *b);
-extern void FUN_0015ef80(char *p, void *a);
-extern int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, void *out);
+extern void actor_stepAnim(char *p, void *a);
+extern int actor_runVectorOp(unsigned short idx, short a1, int a2, short a3, void *out);
 extern void actor_addToDrawQueue(char *p);
 extern void actor_runBoxMaskHandlerBits67(char *p);
 extern void actor_queueCollision(char *p);
@@ -58,9 +58,9 @@ void aft_ghostTrailTask(char *a)
     } else {
         *(int *)(p + 624) |= 0x3000;
     }
-    FUN_0015ef80(p, a);
+    actor_stepAnim(p, a);
     for (k = 0; k < 3; k++)
-        FUN_001601c0(3, 0, 0, 0, p + k * 40 + 692);
+        actor_runVectorOp(3, 0, 0, 0, p + k * 40 + 692);
     actor_applyCamOffsetX(p);
     actor_addToDrawQueue(p);
     actor_runBoxMaskHandlerBits67(p);

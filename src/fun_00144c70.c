@@ -1,10 +1,10 @@
 #include "symbols.h"
 extern int FUN_00142040(char *a);
 
-extern int *FUN_00142270(char *a);
+extern int *actor_getOwnerActor(char *a);
 extern void callQueueB_flush(char *a);
 extern void callQueueA_flush(char *a);
-extern void FUN_0015ef80(char *a, int b);
+extern void actor_stepAnim(char *a, int b);
 extern void actor_updatePosition(char *a, char *b, int c);
 extern void actor_stepShake(char *a);
 extern void actor_addToDrawQueue(char *a);
@@ -17,13 +17,13 @@ extern void actor_stepAnimSubScript(char *a);
 int FUN_00144c70(void *unused, Actor *p, int b)
 {
     if (p->id & 0x1402800) {
-        if (*(int *)((char *)FUN_00142270(((char *)p)) + 0x494) & 0x8000000) {
+        if (*(int *)((char *)actor_getOwnerActor(((char *)p)) + 0x494) & 0x8000000) {
             p->flags270 |= 0x18000;
         } else {
             p->flags270 &= 0xfffe7fff;
         }
     }
-    FUN_0015ef80(((char *)p), b);
+    actor_stepAnim(((char *)p), b);
     {
         short dy = p->s002 - p->s436;
         p->s430 += (short)(p->s000 - p->s434);

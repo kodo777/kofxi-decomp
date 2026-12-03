@@ -17,8 +17,9 @@ typedef struct {
 typedef int (*VecFn)(unsigned short *, VecOut *, unsigned char);
 extern VecFn g_vecFnTable[];
 
-/* FUN_001601c0 0x1601C0 */
-int FUN_001601c0(unsigned short idx, short a1, int a2, short a3, VecOut *out)
+/* actor_runVectorOp 0x1601C0 */
+/* desc: Dispatches a motion vector load through the vector function table. */
+int actor_runVectorOp(unsigned short idx, short a1, int a2, short a3, VecOut *out)
 {
     short buf[4];
     buf[0] = a1;

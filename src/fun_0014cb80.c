@@ -11,8 +11,9 @@ extern unsigned short g_35e232[];
 extern unsigned short g_35e234[];
 void snd_setBgmTrackVolume(unsigned char id);
 
-/* FUN_0014cb80 0x14CB80, 224 bytes */
-void FUN_0014cb80(unsigned char id)
+/* snd_playBgm 0x14CB80, 224 bytes */
+/* desc: Starts the BGM track given by id from a track table when none is already flagged as active. */
+void snd_playBgm(unsigned char id)
 {
     unsigned short v;
     unsigned int i;

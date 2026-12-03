@@ -3,8 +3,9 @@
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern int side_getMemberActor(int a);
 
-/* FUN_00142270 0x142270, 80 bytes */
-int FUN_00142270(Actor *obj)
+/* actor_getOwnerActor 0x142270, 80 bytes */
+/* desc: Returns the owning actor from the id bits, either an extra side task's work or the side member actor. */
+int actor_getOwnerActor(Actor *obj)
 {
     unsigned a = *(unsigned *)(((int)obj) + 220);
     if (a & 0x1e00000) {

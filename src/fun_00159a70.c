@@ -20,7 +20,7 @@ O159A70 *FUN_00159a70(int a0, O159A70 *o, short *q)
     short y = q[4];
     short py = y;
     if (!fx_applyFacingOffset(s, &px, &py)) return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         int k = a0 & 0xff;
         S159A70 *t = r->p;

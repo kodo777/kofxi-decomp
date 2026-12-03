@@ -24,7 +24,7 @@ O158480 *FUN_00158480(int a0, O158480 *o, A158480 *a)
         x = a->a;
         y = a->b;
         c = a->c;
-        r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+        r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
         if (r) {
             int k = c & 3;
             T158480 *t = r->p;

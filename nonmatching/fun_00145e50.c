@@ -8,7 +8,7 @@ typedef struct {
     unsigned char fl;
 } Pos145e50;
 
-extern Pos145e50 *FUN_00142270(char *obj);
+extern Pos145e50 *actor_getOwnerActor(char *obj);
 extern void bullet_initHoming(char *a, int b);
 
 /* FUN_00145e50 0x145E50, 368 bytes */
@@ -16,7 +16,7 @@ extern void bullet_initHoming(char *a, int b);
 #pragma opt_propagation off
 int FUN_00145e50(int unused, char *obj, int arg)
 {
-    Pos145e50 *p = FUN_00142270(obj);
+    Pos145e50 *p = actor_getOwnerActor(obj);
     unsigned char fl = p->fl;
     int x = p->x;
     int y = p->y;

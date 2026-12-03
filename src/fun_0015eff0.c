@@ -1,8 +1,9 @@
 #include "symbols.h"
 #include "callq.h"
 
-/* FUN_0015eff0 0x15EFF0, 128 bytes */
-int FUN_0015eff0(int *p, unsigned short *q)
+/* actor_applyAnimRequest 0x15EFF0, 128 bytes */
+/* desc: Switches the animation script pointer to the requested index when it is within the table count. */
+int actor_applyAnimRequest(int *p, unsigned short *q)
 {
     unsigned short a = q[0];
     if (!(p[2] & 0x49200)) {
@@ -14,7 +15,7 @@ int FUN_0015eff0(int *p, unsigned short *q)
             p[0] = v;
             p[1] = v;
             p[2] = p[2] & ~0x880;
-            FUN_0015ed20((char *)p);
+            actor_clearAnimFrameData((char *)p);
             return 1;
         }
     }

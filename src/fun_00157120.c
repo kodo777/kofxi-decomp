@@ -37,7 +37,7 @@ typedef struct PObj {
     short ox, oy;
 } PObj;
 
-extern int FUN_001601a0(void *);
+extern int actor_isAnimEnd(void *);
 extern void bullet_placeAtOwner(void *, void *);
 extern int side_getOpponentIndex(int);
 extern PEnt *FUN_0018a040(int);
@@ -64,11 +64,11 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
             continue;
         switch (i) {
         case 0:
-            if (FUN_001601a0(obj->w268))
+            if (actor_isAnimEnd(obj->w268))
                 return 3;
             break;
         case 1:
-            if (FUN_001601a0(obj->w268)) {
+            if (actor_isAnimEnd(obj->w268)) {
                 g_sideWork[(s2->f_dc & 0xc) >> 2].i04 = 0;
                 return 3;
             }

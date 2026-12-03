@@ -55,7 +55,7 @@ int fx_opRespawnPastBottom(int a0, S1577F0 *self)
         return 1;
     }
     if ((*(short *)&g_cam.scrollY) + 0x2e0 < self->y) {
-        r = fx_createEffectTask(c, 0, FUN_0015c600, 0, 0, 0);
+        r = fx_createEffectTask(c, 0, fx_scriptTask, 0, 0, 0);
         if (r) {
             t = r->p;
             t->ea = 0x31;

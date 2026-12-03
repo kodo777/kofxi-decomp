@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "camera.h"
 
-extern short *FUN_00142270(void *obj);
+extern short *actor_getOwnerActor(void *obj);
 extern short *side_getPointActor(int p);
 
 typedef struct { short x, y; char pad[0x44]; int ox, oy; char pad2[0x3c]; unsigned char fl; char pad3[0x4f]; int p; } O;
@@ -18,7 +18,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
         case 0:
             break;
         case 1:
-            o->x = *FUN_00142270(o);
+            o->x = *actor_getOwnerActor(o);
             o->ox = 0;
             break;
         case 2:
@@ -26,7 +26,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
             o->ox = 0;
             break;
         case 3: {
-            short *q = FUN_00142270(o);
+            short *q = actor_getOwnerActor(o);
             if (o->fl & 2) {
                 o->x = o->x + (short)(672 - q[1]);
             } else {
@@ -46,7 +46,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
         case 0:
             break;
         case 1:
-            o->y = FUN_00142270(o)[1];
+            o->y = actor_getOwnerActor(o)[1];
             o->oy = 0;
             break;
         case 2:
@@ -54,7 +54,7 @@ int bullet_cmdSetPositionByMode(short *a, O *o)
             o->oy = 0;
             break;
         case 3: {
-            short *q = FUN_00142270(o);
+            short *q = actor_getOwnerActor(o);
             if (((unsigned char *)q)[0x8c] & 2) {
                 o->y = o->y + (short)(q[0] - g_cam.viewLeft);
             } else {

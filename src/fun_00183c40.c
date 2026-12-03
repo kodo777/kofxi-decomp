@@ -23,7 +23,7 @@ typedef struct Act {
     unsigned short h534;
 } Act;
 extern unsigned char pad_getSlotInput(int a, int b);
-extern int FUN_001601a0(void *p);
+extern int actor_isAnimEnd(void *p);
 extern void FUN_0017f860(Act *a, int b);
 extern void actor_startPartnerAnim(Act *a);
 extern unsigned short side_getH12(int a);
@@ -134,7 +134,7 @@ void FUN_00183c40(void)
                         }
                     }
                 } else if (mode == 0) {
-                    if (FUN_001601a0(q)) {
+                    if (actor_isAnimEnd(q)) {
                         if (s2 == 1) {
                             if (!com_isAnyAttackInRange(s3, i)) {
                                 s3->hF0 = T[s0][3];
@@ -178,7 +178,7 @@ void FUN_00183c40(void)
                         }
                     }
                 } else if (mode == 3) {
-                    if (FUN_001601a0(s3->f268)) {
+                    if (actor_isAnimEnd(s3->f268)) {
                         if (com_isAnyAttackInRange(s3, i)) {
                             if (s2 == 1) {
                                 s3->hF0 = T[s0][0];

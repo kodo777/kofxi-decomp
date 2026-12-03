@@ -4,7 +4,7 @@
 /* FUN_00203e40 0x203E40, 96 bytes */
 void FUN_00203e40(short a)
 {
-    FUN_0015ed70((char *)g_menuCtx + 0xa8c);
+    actor_initAnimWork((char *)g_menuCtx + 0xa8c);
     FUN_00203da0();
     *(short *)((char *)g_menuCtx + 0xa98) = a;
     *(int *)((char *)g_menuCtx + 0x30) = 0;

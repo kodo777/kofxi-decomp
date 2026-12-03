@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_00142270(char *p);
+extern int actor_getOwnerActor(char *p);
 extern int actor_requestScriptJump(char *p, unsigned short v);
 
 /* bullet_cmdJumpIfOwnerFlag270Bit10 0x1453a0, 96 bytes */
@@ -8,7 +8,7 @@ extern int actor_requestScriptJump(char *p, unsigned short v);
 int bullet_cmdJumpIfOwnerFlag270Bit10(unsigned short *a, char *b)
 {
     unsigned short t = a[0];
-    if (*(unsigned *)(FUN_00142270(b) + 624) & 0x10) {
+    if (*(unsigned *)(actor_getOwnerActor(b) + 624) & 0x10) {
         actor_requestScriptJump(b, t);
     }
     return 1;

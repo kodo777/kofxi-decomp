@@ -3,7 +3,7 @@
 extern void actor_initCommonWork();
 extern int FUN_0012e8f0();
 extern void actor_initSpriteLayer();
-extern void FUN_001601c0();
+extern void actor_runVectorOp();
 extern unsigned char *side_getMemberActor();
 extern char g_3d0a18[];
 
@@ -56,7 +56,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         FUN_0012e8f0(s0 + 652, FUN_0012e8c0(*(int *)(s2 + 220)));
         for (i = 0, s3 = s2, s1 = s0; i < 3; i++) {
             actor_copySpriteLayer(s1 + 668, s3 + 668);
-            FUN_001601c0(1, 0, 0, 0, s1 + 692);
+            actor_runVectorOp(1, 0, 0, 0, s1 + 692);
             s3 += 40;
             s1 += 40;
         }

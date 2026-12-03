@@ -44,7 +44,7 @@ Par *FUN_00159790(int k, Par *par, short *p)
     s3 = p[4];
     y = s3;
     if (!fx_applyFacingOffset(s2, &x, &y)) return 0;
-    par = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
+    par = fx_createEffectTask(par, 0, fx_scriptTask, 0, 0, 0);
     if (par) {
         Obj *q = par->obj;
         unsigned char kind = k;

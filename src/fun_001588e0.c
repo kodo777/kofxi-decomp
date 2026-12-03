@@ -59,7 +59,7 @@ Par *FUN_001588e0(int k, Par *par, short *p)
     x = s8;
     y = a0v = p[4];
     if (!fx_applyFacingOffset(s2, &x, &y)) return 0;
-    s5 = fx_createEffectTask(par, 0, FUN_0015c600, 0, 0, 0);
+    s5 = fx_createEffectTask(par, 0, fx_scriptTask, 0, 0, 0);
     if (s5) {
         q = s5->obj;
         st = (s2->b27e & 0x70) >> 4;

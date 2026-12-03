@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int FUN_00143500(char *, unsigned short *);
 
-extern char *FUN_00142270(char *);
+extern char *actor_getOwnerActor(char *);
 extern int actor_isPastOpponentOffsetX(char *, unsigned short *);
 extern int bullet_isPastTopEdge(char *, int, unsigned short);
 extern int bullet_isPastBottomEdge(char *, int, unsigned short);
@@ -35,7 +35,7 @@ short actor_checkFlagBranches(char *o)
     W(o, 0x410) = W(o, 0x410) & 0x7ff;
     H(o, 0x46c) = *(unsigned char *)(o + 0x46c);
     W(o, 0x474) = 0;
-    p = FUN_00142270(o);
+    p = actor_getOwnerActor(o);
 
     if (W(o, 0xdc) & 0x1e0bc00) {
         if (W(o, 0x410) & 0x10) {

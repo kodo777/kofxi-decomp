@@ -37,7 +37,7 @@ O158e30 *FUN_00158e30(int a0, O158e30 *o, A158e30 *a)
     y = a2 = a->b;
     if (!fx_applyFacingOffset(s, &x, &y))
         return 0;
-    r = fx_createEffectTask(o, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         unsigned d;
         o = (O158e30 *)r->p;

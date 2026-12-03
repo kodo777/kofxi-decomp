@@ -86,12 +86,14 @@ int gfx_stepAlphaRamp(Ramp *p)
     return 0;
 }
 
-int FUN_001609d0(void)
+/* desc: Vector table op that does nothing and consumes no data. */
+int actor_vecOpNop(void)
 {
     return 0;
 }
 
-int FUN_001609e0(void *unused, Chan *c, unsigned char m)
+/* desc: Vector op that zeroes the offset, velocity and acceleration of the selected axis. */
+int actor_vecClearAxis(void *unused, Chan *c, unsigned char m)
 {
     switch (m) {
     case 1:
@@ -114,7 +116,8 @@ int FUN_001609e0(void *unused, Chan *c, unsigned char m)
     return 0;
 }
 
-int FUN_00160a40(short *p, Chan *c, unsigned char m)
+/* desc: Vector op that sets only the offset of the selected axis. */
+int actor_vecSetOffset(short *p, Chan *c, unsigned char m)
 {
     short v = *p;
 
@@ -139,7 +142,8 @@ int FUN_00160a40(short *p, Chan *c, unsigned char m)
     return 2;
 }
 
-int FUN_00160ac0(short *p, Chan *c, unsigned char m)
+/* desc: Vector op that sets only the velocity of the selected axis. */
+int actor_vecLoadVel(short *p, Chan *c, unsigned char m)
 {
     int v = *p;
 
@@ -164,7 +168,8 @@ int FUN_00160ac0(short *p, Chan *c, unsigned char m)
     return 2;
 }
 
-int FUN_00160b30(short *p, Chan *c, unsigned char m)
+/* desc: Vector op that sets the velocity and acceleration of the selected axis. */
+int actor_vecLoadVelAccel(short *p, Chan *c, unsigned char m)
 {
     int v = p[0];
     int w = p[1];
@@ -190,7 +195,8 @@ int FUN_00160b30(short *p, Chan *c, unsigned char m)
     return 4;
 }
 
-int FUN_00160bb0(short *p, Chan *c, unsigned char m)
+/* desc: Vector op that sets the acceleration of the selected axis. */
+int actor_vecLoadAccel(short *p, Chan *c, unsigned char m)
 {
     int v = *p;
 

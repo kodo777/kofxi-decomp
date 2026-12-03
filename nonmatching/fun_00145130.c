@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern int side_getPointActor(int p);
-extern int FUN_00142270(int obj);
+extern int actor_getOwnerActor(int obj);
 extern void obj_dispatchFlagHandlers(int obj, int v);
 
 /* FUN_00145130 0x145130, 192 bytes */
@@ -21,7 +21,7 @@ int FUN_00145130(unsigned short *a, int obj)
             break;
         }
         if (*(int *)(obj + 220) & 0x1e03c00) {
-            o = FUN_00142270(o);
+            o = actor_getOwnerActor(o);
             obj_dispatchFlagHandlers(o, v);
         } else {
             obj_dispatchFlagHandlers(o, v);

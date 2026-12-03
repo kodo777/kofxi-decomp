@@ -6,7 +6,7 @@ extern short D_00363ED0[];
 extern short D_00363ED8[];
 extern unsigned short pad_getSlotInput(int a, int b);
 extern int actor_checkHyperJumpInput(void *p);
-extern int FUN_001601a0(void *p);
+extern int actor_isAnimEnd(void *p);
 
 /* actor_checkJumpStart 0x188710, 544 bytes */
 /* desc: State check that, when the jump startup animation ends, picks the jump move from direction, held up and the jump tables. */
@@ -24,7 +24,7 @@ int actor_checkJumpStart(char *p)
     if ((char)actor_isJumpStartBlocked(p)) {
         return -1;
     }
-    if (!(short)FUN_001601a0(p + 0x268)) {
+    if (!(short)actor_isAnimEnd(p + 0x268)) {
         return -1;
     }
     s1 = 0;

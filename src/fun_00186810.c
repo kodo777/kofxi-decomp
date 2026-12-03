@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void *side_getMemberActor(int a);
-extern int FUN_001601a0(void *p);
+extern int actor_isAnimEnd(void *p);
 extern int actor_pickPartnerAnim(void *p);
 extern void actor_startPartnerAnim(void *p);
 extern void actor_updateFlagHandlers(void *p);
@@ -19,7 +19,7 @@ void actor_runMemberState10(void *arg0)
     actor_runPreUpdate(s0);
     st = *(unsigned short *)(s0 + 0xec);
     if (st == 0x54) {
-        if (FUN_001601a0(s0 + 0x268)) {
+        if (actor_isAnimEnd(s0 + 0x268)) {
             *(unsigned char *)(s0 + 0x8c) &= 0xc3;
             *(unsigned char *)(s0 + 0xf6) = 2;
         }

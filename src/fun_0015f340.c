@@ -8,8 +8,9 @@ extern Fn15f6d0 g_vecFnTable[16];
 #define g_361d20 g_vecFnTable
 #define g_361da0_ ((Fn15f6d0 *)g_361da0)
 
-/* FUN_0015f340 0x15F340, 912 bytes */
-int FUN_0015f340(char *p, int a1)
+/* actor_tickAnimScript 0x15F340, 912 bytes */
+/* desc: Advances the animation frame timer and decodes the next frame when the duration expires. */
+int actor_tickAnimScript(char *p, int a1)
 {
     char *s1 = p + 0x268;
     char *s0;
@@ -72,7 +73,7 @@ int FUN_0015f340(char *p, int a1)
                 }
             }
             *(int *)(s1 + 8) |= 0x20;
-            FUN_0015f6d0(s1, actor_getCharScriptBase(*(unsigned short *)(p + 0xea)), p + 0x29c, p, p + 0x314, a1, p);
+            actor_decodeAnimFrame(s1, actor_getCharScriptBase(*(unsigned short *)(p + 0xea)), p + 0x29c, p, p + 0x314, a1, p);
             actor_clearBoxFlagBit0((unsigned short *)(p + 0x314));
         }
         if (*(unsigned short *)(s1 + 0x20) != 0xFFFF) {
@@ -111,8 +112,9 @@ int FUN_0015f340(char *p, int a1)
     }
     return 0;
 }
-/* FUN_0015f6d0 0x15F6D0, 2768 bytes */
-int FUN_0015f6d0(char *a, int b, char *c, char *d, char *e, int f, char *g)
+/* actor_decodeAnimFrame 0x15F6D0, 2768 bytes */
+/* desc: Decodes one animation script frame record into the animation work and collision boxes. */
+int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char *g)
 {
     unsigned char *cur;
     unsigned char m;
@@ -177,7 +179,7 @@ int FUN_0015f6d0(char *a, int b, char *c, char *d, char *e, int f, char *g)
         char *q;
         for (i = 0, q = e; i < 4; i++, q += 10) {
             if (*(unsigned char *)(a + 0x1c) & (1 << i)) {
-                w = FUN_0015ed00((unsigned short **)&cur);
+                w = actor_readScriptU16((unsigned short **)&cur);
                 *(unsigned char *)(q + 4) = (w >> 8) & 0x7f;
                 *(unsigned char *)(q + 5) = ((w >> 15) & 1) << 2;
                 *(unsigned char *)(q + 6) = w & 0x3f;

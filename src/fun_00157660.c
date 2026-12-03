@@ -53,7 +53,7 @@ int fx_opRespawnPastTop(int a0, S157660 *self)
     if ((s->f498 & 0x20) || self->cnt-- == 0)
         return 1;
     if (self->y < (*(short *)&g_cam.scrollY) - 0x100) {
-    r = fx_createEffectTask(c, 0, FUN_0015c600, 0, 0, 0);
+    r = fx_createEffectTask(c, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         t = r->p;
         t->ea = 0x31;
