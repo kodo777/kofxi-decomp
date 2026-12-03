@@ -1030,3 +1030,7 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   `--clean`; --reuse/--keep accepted).
 - scripts/retest.sh REF: the re-test pass (verify, check-nonmatching, `NONAMES=1 nmcmp.sh` (new: names mapped to addresses, so a rename
   compares SAME), diffkind rescore of DIFF attempts next to the stored %, test-batch).
+- retest.sh against the round-1 start (7dba7840, i.e. the whole of naming round 1): verify MATCH, 257/257 saved attempts compile, nmcmp
+  NONAMES 256 SAME, 0 DIFF, 1 REFFAIL (fun_0020ed00: its INCLUDE_ASM needs build/asm_inc, which nmcmp's REF worktree never splits; the
+  attempt is GCC library code at 57.9%), test-batch ALL PASS 157. RETEST PASS. (A test-batch run before it failed only "main working tree
+  still clean": I edited docs during the run; every scenario passed.)
