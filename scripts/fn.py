@@ -246,7 +246,8 @@ elif cmd == 'fail':
     P = read_pct(); P[addr] = max(P.get(addr, 0.0), pv); write_pct(P)
     setrow(addr, 'failed', why); print('unit dropped; best attempt kept in nonmatching/%s.c' % u)
 elif cmd == 'rename':
-    # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md
+    # rename ADDR NEWNAME CONFIDENCE : calib/symbols.tsv (addr, name, confidence), every reference in src/, nonmatching/, calib/, docs/QUEUE.md,
+    # config/funcs_exclude.txt
     # batch.sh's own naming step (scripts/naming.py apply, KOFXI_NAMING_APPLY=1 on its command line; agents cannot set it) may rename
     if batch_running() and os.environ.get('KOFXI_NAMING_APPLY') != '1': sys.exit('a batch is running (build/batch.lock); rename rewrites src/, calib/ and re-splits, refusing')
     nosplit = '--no-split' in sys.argv; sys.argv = [x for x in sys.argv if x != '--no-split']   # the caller runs make split once (naming.py apply)
@@ -265,6 +266,10 @@ elif cmd == 'rename':
         t = open(f).read(); u = re.sub(r'\b%s\b' % re.escape(old), new, t)
         if u != t: open(f, 'w').write(u)
     q = open('docs/QUEUE.md').read(); open('docs/QUEUE.md', 'w').write(re.sub(r'(\| 0x%x \| )%s( \|)' % (addr, re.escape(old)), r'\g<1>%s\2' % new, q))
+    # config/funcs_exclude.txt names functions kept out of include/funcs.h (scripts/funcs.py): a stale name there would let funcs.py add it back
+    if os.path.exists('config/funcs_exclude.txt'):
+        x = open('config/funcs_exclude.txt').read(); y = re.sub(r'(?m)^%s\b' % re.escape(old), new, x)
+        if y != x: open('config/funcs_exclude.txt', 'w').write(y)
     print('renamed %s -> %s (%s)' % (old, new, conf))
     if nosplit: sys.exit(0)
     r = make('split'); w = len(re.findall(r'(?m)^(?:Range check triggered|.*warning)', r.stdout + r.stderr))
