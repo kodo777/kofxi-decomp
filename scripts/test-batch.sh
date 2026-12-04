@@ -576,6 +576,7 @@ grep -q "state: name already in the struct" build/members/$MB.result.txt && ok "
 awk -F'\t' -v b="$MB" '$1 == b && $3 == "done" && $4 == "1"' config/member_bundles.tsv | grep -q . && ok "bundle $MB done, 1 rename" || bad "bundle $MB: $(awk -F'\t' -v b="$MB" '$1 == b' config/member_bundles.tsv | cut -f1-4)"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the members tier" || { bad "tree dirty after members:"; git status --short | head -4; }
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1   # undo the naming scenarios' re-split for the scenarios below
+make -s -j"$(nproc)" verify >/dev/null 2>&1   # the members scenario touched include/actor.h: rebuild every unit in parallel now, not serially in the next batch.sh
 
 # doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended
 # out of HEAD (exit 0, tree clean, MATCHING-TIPS as before, no STRAYDOC.md), the appended LOG.md line kept
