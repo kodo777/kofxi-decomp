@@ -1080,3 +1080,15 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   aligns a string literal of <= 4 bytes to 4 (1/2/4-byte literals: readelf align 4) and 5+ bytes to 8. Written `" \0\0\0"` (5 bytes):
   MATCH (7 units). docs/MATCHING-TIPS.md "Short string literals".
 - make verify MATCH, make check-nonmatching 257/257 after each step.
+- Member naming tier (scripts/membername.py, `batch.sh --tier members`, overnight.sh after the naming phase; docs/TOOLS.md): 207
+  offset-named Actor members in 11 bundles (config/member_bundles.tsv). Tested in a scratch worktree: s000/s002 -> posX/posY (45 s),
+  b8c -> sideBits renamed in 32 files and left in the 19 where it belongs to another struct (compile check per file), MATCH; bad style,
+  existing name and out-of-bundle proposals rejected. test-batch scenario `members`. check_nonmatching.py now generates build/asm_inc for
+  INCLUDE_ASM attempts (a fresh worktree failed fun_0020ed00).
+- T3-T6 in one Opus session (analyst, own worktree, merged as 94f90001): include/discfile.h FileEnt (T3), include/padslot.h PadSlot for the
+  8 pad slots at 0x9B48C0 = g_padSlots (T4), one V4/Obj (T6 0x15D110), PanelRec/ObjRec (T6 0x150CC0); merges 0x1A3DB0 (6), 0x16A050 (4),
+  0x15D110 (3), 0x150CC0 (7). Details in its own section above. Checked after the merge: split + verify MATCH, 257/257 attempts compile,
+  structguard clean; retest.sh 044b059c: 257 SAME, test-batch ALL PASS 171. Only 0x32C930 is left in "Not merged yet".
+- test-batch: the members scenario touches include/actor.h, so the next scenario's serial make rebuilt everything and doccommit hit the
+  600 s limit; a parallel make verify after the members scenario fixes it. .claude/worktrees/ (agent worktrees) is gitignored.
+- T2 was asked to go into the queue; it needed no queue item (a cast at the caller, see above).
