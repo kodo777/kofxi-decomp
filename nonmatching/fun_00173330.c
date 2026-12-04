@@ -1,5 +1,7 @@
 /* NON-MATCHING best attempt: best 92.3%: separate extern symbol g_9b48a2 (0x9B48A2, [][2]) gives the target's second base (t0/a2), and volatile on both g_9b48a0/g_9b48a2 gives the serial load A/load B/or/store order (91.1 -> 91.8 -> 92.3). Loop: acc=0; j<2 {acc |= A[i][j]; A[i][j] = B[i][j];} B[i][0] = a. Remaining: andi a1,s1 for r=a (zero case) still hoisted above the loop (target does it in the else arm after b), acc zero init scheduled before the loads, clamp n>64 bnezl vs target beqzl (j=0 dup in delay slot), addu a0,v1,a0 operand order in e[head] address. Pragma opt_propagation off made it worse (89.7%). */
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 
 typedef struct Slot173330 {
     char pad0[2];
@@ -21,7 +23,7 @@ typedef struct Slot173330 {
     unsigned short f22c;
 } Slot173330;
 
-extern Slot173330 D_9B48C0[];
+extern Slot173330 g_padSlots[];
 extern volatile unsigned short g_9b48a0[][2];
 extern volatile unsigned short g_9b48a2[][2];
 extern void pad_slotAccessStub(void);
@@ -42,7 +44,7 @@ int FUN_00173330(int i, int a, int b)
     int j;
 
     pad_slotAccessStub();
-    p = &D_9B48C0[i];
+    p = &g_padSlots[i];
     if ((unsigned short)a & 0xF0) a = (unsigned short)(a & 0xFF0F);
     m = a;
     if (m & 0x100) p->v[0] = b; else p->v[0] = 0;

@@ -2,7 +2,9 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define pad_slotAccessStub FUN_001717c0_shared_h
 #define side_clearStatSlot FUN_00171ad0_shared_h
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 #undef pad_slotAccessStub
 #undef side_clearStatSlot
 
@@ -23,7 +25,7 @@ typedef struct Slot {
     unsigned short pad22c;
 } Slot;
 
-extern Slot D_9B48C0[];
+extern Slot g_padSlots[];
 extern void pad_slotAccessStub(int);
 extern void side_clearStatSlot(int);
 
@@ -32,7 +34,7 @@ extern void side_clearStatSlot(int);
 #pragma opt_addtogetherconstantpartsoftreeexpressions off
 void FUN_00171810(int a, int mode)
 {
-    Slot *s = &D_9B48C0[a];
+    Slot *s = &g_padSlots[a];
     SlotPair *p3 = s->tab2;
     SlotPair *p2 = s->tab;
     unsigned short *r = s->f224;

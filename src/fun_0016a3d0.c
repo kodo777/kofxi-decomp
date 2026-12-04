@@ -1,23 +1,14 @@
 #include "symbols.h"
 
-typedef struct RbEnt { unsigned short a; unsigned short b; } RbEnt;
-typedef struct RbBuf {
-    char pad[0x1a];
-    unsigned short w1;
-    RbEnt e1[64];
-    unsigned short w2;
-    RbEnt e2[64];
-} RbBuf;
-
 extern char s_362dd0[];
 
 /* pad_appendInputScript 0x16A3D0, 640 bytes */
 /* desc: Appends the entries of an input script to a slot's two input ring buffers, recursing once for a marked entry. */
-int pad_appendInputScript(RbBuf *p, unsigned short *q, int flag)
+int pad_appendInputScript(PadSlot *p, unsigned short *q, int flag)
 {
     int n = *q++;
-    unsigned short s0 = p->w1 + n;
-    unsigned short s6 = p->w2 + n;
+    unsigned short s0 = p->head + n;
+    unsigned short s6 = p->head2 + n;
     int i = 0;
     if (n > 0) {
         do {
@@ -40,13 +31,13 @@ int pad_appendInputScript(RbBuf *p, unsigned short *q, int flag)
                 else if (m & 0x80) x = 10;
                 else x = 0;
                 if (x & 0xf0) x &= 0xff0f;
-                p->e1[k1].b = x;
+                p->hist[k1].input = x;
                 t = idx + 1;
-                p->e1[k1].a = t;
-                p->w1 = (p->w1 + 1) % 64;
-                p->e2[k2].b = x;
-                p->e2[k2].a = t;
-                p->w2 = (p->w2 + 1) % 64;
+                p->hist[k1].frames = t;
+                p->head = (p->head + 1) % 64;
+                p->hist2[k2].input = x;
+                p->hist2[k2].frames = t;
+                p->head2 = (p->head2 + 1) % 64;
             } else {
                 if (flag) return 0;
                 pad_appendInputScript(p, (unsigned short *)s_362dd0, 1);

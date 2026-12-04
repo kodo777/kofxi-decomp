@@ -2,13 +2,15 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define pad_getDirectionSubMotion FUN_00167670_shared_h
 #define pad_getLastSlotDirection FUN_00171f40_shared_h
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 #undef pad_getDirectionSubMotion
 #undef pad_getLastSlotDirection
 
 typedef struct { char pad[0x1c]; unsigned short len; unsigned short code; } HistEnt;
 typedef struct { unsigned short pad[13]; unsigned short pos; unsigned int e[64]; } HistBuf;
-extern HistBuf D_9B48C0[];
+extern HistBuf g_padSlots[];
 extern unsigned short pad_toDirBitInput(unsigned short a);
 extern int pad_getDirectionSubMotion(unsigned short a, unsigned char b);
 extern unsigned short pad_getLastSlotDirection(int a, int b);
@@ -32,7 +34,7 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
     unsigned short mask2;
     unsigned char done = 0;
     unsigned short *sub;
-    t = (HistBuf *)((char *)D_9B48C0 + a * 0x22e);
+    t = (HistBuf *)((char *)g_padSlots + a * 0x22e);
     p++;
     for (i = 0; i < n; i++) {
         w0 = p[0]; w1 = p[1]; w2 = p[2];
