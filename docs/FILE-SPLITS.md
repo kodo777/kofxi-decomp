@@ -67,6 +67,8 @@ Pool boundaries seen while doing this (evidence for the neighbours, not yet used
 
 ## Not merged yet (reason)
 
+0x13E1D0-0x13E6C0 (9 functions) merged 2026-12-04 by the merge tier after T2 (a cast at the caller, docs/PASS-PLAN.md).
+
 Since 2026-12-04 the merge tier (scripts/mergetier.py, docs/TOOLS.md) tries new evidence-backed candidates at every batch pre-flight;
 its results are in config/merge_attempts.tsv, and name-prefix runs (no layout evidence) are listed in docs/MERGE-REVIEW.md.
 
@@ -77,7 +79,6 @@ docs/PASS-PLAN.md, items T1-T5.
 |---|---|---|---|
 | 0x150CC0-0x151A70 | 7 | T1 done; now: two units define a private `Rec` differently, and `FUN_00150f20` takes `unsigned char *` where a caller passes a struct pointer | T6 private structs |
 | 0x15D110-0x15D980 | 3 | T1 done; now: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`) and `V4` (`{x, y, z, w}` vs `float v[4]`) differ between the units; `FUN_0015ca40(V4 *)` called with `&a.x` | T6 private structs |
-| 0x13E1D0-0x13E6C0 | 9 | FUN_0013e540 needs `unsigned char FUN_0013e5e0(...)` (target masks the result with `andi 0xff`); the definition matched as `int`; switching the return type alone breaks it (34 bytes) | T2 re-match |
 | 0x1A3DB0-0x1A43F0 | 6 | `g_366de0[920]` declared as `struct F1A3D`, `F1A3E`, `F1A42` and `SceneEnt` | T3 one struct |
 | 0x16A050-0x16A650 | 4 | `FUN_0016a3d0(struct RbBuf *, ...)` called with `D_9B48C0 + a0 * 0x22e` (`unsigned char *`) | T4 RbBuf array |
 

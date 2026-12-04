@@ -115,6 +115,15 @@ Compiles every `nonmatching/*.c` attempt with the build's CodeWarrior flags (4 i
   - check it is applied: `git -C tools/mwccgap apply --check -R ../../patches/mwccgap-brokenpipe.patch` (succeeds only if applied). `scripts/batch.sh` pre-flight runs this check and warns loudly if it fails.
 
 ## Compiler output depends on the environment size (2026-11-10)
+- **Source file size (2026-12-04, n038).** The size in bytes of the .c file the compiler reads is a second input, besides the environment
+  size. Position, content and line count do not matter (a comment at the top, above the definition or at the end gives the same result),
+  nor do the headers (src/symbols.h +3 KB: no change). Observed boundaries: 2071|2072 and 4088|4089 bytes.
+  - fun_00159a70 (0x159A70) at pad 930: <= 2071 bytes match, 2072..4088 another register allocation, >= 4089 match again (up to 17 KB
+    tested). Pad x size map: >= 4089 bytes match at every pad 0..1200, <= 2071 only at pads 700..1000, 2072..4088 never.
+  - All 2703 units padded to 4100 bytes (trailing comment): 2698 objects identical, 5 differ (fun_00187ce0, fun_001986e0, fun_00204be0,
+    fun_0032cc50, fun_00335bf0); each of the 5 matches only while its file stays <= ~4088 bytes, at no pad 0..2400 above it.
+  - So gap.sh cannot make the output size-independent; it could only pin each unit to a size class (proposal in docs/LOG.md 2026-12-04).
+    naming.py's desc_guard handles comments meanwhile. Scan: `scripts/sizefloor.sh FLOOR [UNIT...]` (same/DIFF per unit, padded to FLOOR bytes).
 CodeWarrior under wibo can pick different registers depending on the size of its process environment. `scripts/gap.sh` therefore runs the compiler with `env -i`, a fixed PATH/HOME and a fixed pad (`GAP_ENV_PAD`, default 930). The checkout path reaches the compiler through argv as well, so gap.sh compiles through a fixed-length symlink (`/tmp/kg-<hash>`); a clone or worktree at another path then builds the same bytes. FUN_00159030 is the one known sensitive function: it matches only with a pad of 696..1160; a full rebuild without the pin differed in that function alone (12 bytes in an interactive shell, 27 with an empty environment). Before the pin a stale object hid it: `make verify` reused the `.o` the batch had built. The permuter's compile.sh (written by scripts/permute_setup.py) runs scripts/gap.sh, so its scores come from the same pipeline: matched FUN_00159030 and FUN_00148890 score 0, while the old direct-wibo compile.sh scored FUN_00159030 at 60 from an interactive shell. diffkind, check_nonmatching and nmref compile through scripts/gap.sh as well since 2026-11-16 (before, diffkind called 0x32CC50 exact while the build scored it 98.5%); `make verify` remains the authority.
 - **Second sensitive function (2026-11-29): fun_0032cc50 (parked, recorded 98.5%).** Its saved attempt is a full match (0 of 96 words differ)
   with `GAP_ENV_PAD` 0..680 and has the s0/s1 swap from 690 up (the default is 930). The same holds for the argv: compiled from a longer

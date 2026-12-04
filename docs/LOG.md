@@ -1034,3 +1034,28 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   NONAMES 256 SAME, 0 DIFF, 1 REFFAIL (fun_0020ed00: its INCLUDE_ASM needs build/asm_inc, which nmcmp's REF worktree never splits; the
   attempt is GCC library code at 57.9%), test-batch ALL PASS 157. RETEST PASS. (A test-batch run before it failed only "main working tree
   still clean": I edited docs during the run; every scenario passed.)
+
+## 2026-12-04 Round 2 retest; merge tier; T2; source-size sensitivity
+- permport (pre-flight step) by hand: nothing new; --retry: 0x18FEB0, 0x311EB0 still pending (old port.txt notes). make verify MATCH.
+- Naming round 2 (n038 + n073-n102) ran overnight. n038: the agent proposed 28 of 40 and left 0x159A70 unnamed, so desc_guard
+  did not trigger; 12 of n038's functions stay unnamed for a later round.
+- retest.sh c1fb8ca3 (round 2): verify MATCH, 257/257 attempts compile, nmcmp NONAMES 257 SAME, 0 DIFF, test-batch ALL PASS 165. RETEST PASS.
+  Fixes on the way: nmcmp's REF worktree is split (INCLUDE_ASM attempts compare; fun_0020ed00 REFFAIL -> SAME), `echo -nn` printed
+  nothing (NONAMES shared the plain cache dir), inc_asm --src regenerates pieces older than the last split; test-batch re-splits and
+  cleans a reused worktree (a reused worktree from before round 2 failed to link, then an interrupted run's untracked file).
+- fn.py rename did not update config/funcs_exclude.txt: 440 of 526 names were stale FUN_ names after the two rounds (a funcs.py apply
+  would have put them back into funcs.h). Repaired by address; rename and naming.py now cover the file.
+- Merge tier (scripts/mergetier.py, batch.sh pre-flight, docs/TOOLS.md): auto-merges filesplit-evidence candidates only; tries in
+  config/merge_attempts.tsv (seeded with the T-item ranges and 0x32C930: file_findDiscEntry void/int conflict); name-prefix runs (242
+  runs, 1925 units) only in docs/MERGE-REVIEW.md. First real merge: 0x13E1D0-0x13E6C0 (9 units).
+- T2 needed no re-match: the caller casts `(unsigned char)` at both calls of the int definition (byte-identical), which unblocked that merge.
+- Source-size sensitivity (n038): only the .c file's byte size matters (not position, content, lines or headers); boundaries 2071|2072 and
+  4088|4089. 0x159A70: <= 2071 and >= 4089 match, 2072..4088 not; >= 4089 matches at every pad 0..1200, <= 2071 only at 700..1000. All units
+  padded to 4100: 2698 identical, 5 differ, and those 5 match only <= ~4088 at any pad. Tool: scripts/sizefloor.sh.
+- Proposal (not adopted): gap.sh pins a size class instead of normalising (no single size suits every unit): pad each source to >= 4096+
+  bytes before compiling, except the units listed in a config/size_small.txt (the 5 above; regenerated with sizefloor.sh). The padded copy
+  goes through a second fixed-length symlink (/tmp/kp-<hash>/src/<unit>.c, same argv length as now). Gains: comments, longer names and other
+  edits can no longer move the 2698 units across a boundary, 0x159A70-like units become robust to the environment size too (0..1200),
+  and new matches are found under the same rule. Cost: one more per-unit table like gap_pad.tsv; the 5 listed units stay fragile
+  (desc_guard still covers them). Check before adopting: a full build with the rule (expected MATCH) and check-nonmatching/nmcmp for the
+  saved attempts (an attempt's best % may move).
