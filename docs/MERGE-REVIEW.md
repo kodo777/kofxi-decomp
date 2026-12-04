@@ -17,7 +17,7 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict |
 | 0x13B890-0x13D540 | 34 | com | com_resetState .. com_getScriptOpIndex | 0x13C980-0x13DA20 not all matched |
 | 0x13D780-0x13D8C0 | 3 | com | com_getHealthRank .. com_getTimeRank | 0x13C980-0x13DA20 not all matched |
-| 0x13DA20-0x13E750 | 22 | com | com_updateRangeZone .. com_getMatchupLevelBonus | 0x13E1D0-0x13E6C0 all matched |
+| 0x13DA20-0x13E750 | 14 | com | com_updateRangeZone .. com_getMatchupLevelBonus | 0x13E1D0-0x13E6C0 all matched |
 | 0x13E7F0-0x13ED10 | 5 | com | com_canShiftToPartner .. com_checkSituationFlagCond | - |
 | 0x13EDB0-0x141340 | 27 | com | com_checkMemberValueCond .. com_checkAttackOpDone | - |
 | 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - |
@@ -249,4 +249,4 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched |
 
-242 runs, 1925 units.
+242 runs, 1917 units.
