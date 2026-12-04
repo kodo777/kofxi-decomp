@@ -96,6 +96,8 @@ if [ $REUSE = 1 ] && [ -d "$WT/.git" -o -f "$WT/.git" ]; then
   echo "reusing $WT"; git -C "$WT" reset -q --hard && git -C "$WT" checkout -q --detach "$(git rev-parse HEAD)" 2>/dev/null
   # its ignored asm/ and build/ come from an older HEAD (renames since then change symbol names): split again, and drop objects a killed
   # compile left empty, before the pre-build
+  # (an interrupted run may also have left untracked files: cleaned like between scenarios)
+  git -C "$WT" clean -fdq -e build -e logs -e tmp
   (cd "$WT" && find build -name '*.o' -size 0 -delete 2>/dev/null; make -s split > /dev/null 2>&1) || { echo "make split failed in the reused $WT (try --fresh)"; exit 2; }
 else
   [ -e "$WT" ] && { git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; }; git worktree prune
