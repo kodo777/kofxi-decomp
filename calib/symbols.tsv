@@ -276,7 +276,7 @@
 0x9bb6c0	g_9bb6c0	-
 0x19f5b0	mem_setWords	guess
 0x9bd560	g_9bd560	-
-0x9B48C0	D_9B48C0	-
+0x9B48C0	g_padSlots	likely	0x1170
 0x9BAD70	g_9bad70	-
 0x415d08	g_415d08	-
 0x415d00	g_415d00	-
@@ -681,7 +681,6 @@
 0x1ddeaac	g_1ddeaac	-
 0x9e9488	g_9e9488	-
 0x415bf8	g_415bf8	-
-0x9b48c0	D_9B48C0	-
 0x9ba7d0	g_9ba7d0	-
 0x9bac60	g_9bac60	-
 0x9ba380	g_9ba380	-

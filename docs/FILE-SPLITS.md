@@ -72,15 +72,14 @@ Pool boundaries seen while doing this (evidence for the neighbours, not yet used
 Since 2026-12-04 the merge tier (scripts/mergetier.py, docs/TOOLS.md) tries new evidence-backed candidates at every batch pre-flight;
 its results are in config/merge_attempts.tsv, and name-prefix runs (no layout evidence) are listed in docs/MERGE-REVIEW.md.
 
-All are type disagreements between the units (each matched alone with its own private view). The fixes are in
-docs/PASS-PLAN.md, items T1-T5.
+The T-item ranges are all merged (2026-12-04, docs/PASS-PLAN.md "Status after T3, T4 and T6"): 0x1A3DB0-0x1A43F0 (6, T3 FileEnt),
+0x16A050-0x16A650 (4, T4 PadSlot; `--no-strings`, caller `unsigned short c`), 0x15D110-0x15D980 (3, T6 V4/Obj), 0x150CC0-0x151A70 (7, T6
+PanelRec/ObjRec and casts; the 2-byte " " literal written `" \0\0\0"` for its 8-byte alignment). Still open: 0x32C930-0x32CDD0
+(`file_findDiscEntry` void/int declaration conflict, config/merge_attempts.tsv).
 
 | Range | Functions | Disagreement | Fix |
 |---|---|---|---|
-| 0x150CC0-0x151A70 | 7 | T1 done; now: two units define a private `Rec` differently, and `FUN_00150f20` takes `unsigned char *` where a caller passes a struct pointer | T6 private structs |
-| 0x15D110-0x15D980 | 3 | T1 done; now: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`) and `V4` (`{x, y, z, w}` vs `float v[4]`) differ between the units; `FUN_0015ca40(V4 *)` called with `&a.x` | T6 private structs |
-| 0x1A3DB0-0x1A43F0 | 6 | `g_366de0[920]` declared as `struct F1A3D`, `F1A3E`, `F1A42` and `SceneEnt` | T3 one struct |
-| 0x16A050-0x16A650 | 4 | `FUN_0016a3d0(struct RbBuf *, ...)` called with `D_9B48C0 + a0 * 0x22e` (`unsigned char *`) | T4 RbBuf array |
+| 0x32C930-0x32CDD0 | 4 | `extern void file_findDiscEntry();` vs `extern int file_findDiscEntry();` (both tried: no match; compile error with void) | not yet |
 
-filemerge tries each unit's variant of a disagreeing declaration (up to 16 combinations) and `make verify` decides. These eight
-fail in every combination: CW rejects the implicit pointer conversions, and the return-type cases change code.
+filemerge tries each unit's variant of a disagreeing declaration (up to 16 combinations) and `make verify` decides. The eight T-item
+ranges failed in every combination: CW rejects the implicit pointer conversions, and the return-type cases change code.

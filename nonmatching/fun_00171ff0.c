@@ -1,7 +1,9 @@
 /* NON-MATCHING best attempt: best 89.0%: opt_rotateloops off pragma + for loop = 82.1% (488 bytes, but an unrotated 'b' to the test); the pragma + do{...i++;}while(i<2) gives a bottom-test loop like the target, 89.0%, 480 bytes (target has 3 extra nops: 2 after the break beqz, 1 after the loop). Real layout: rec size 0x22e, pos u16 @0x11c, hist[64] of {u16 pad; u16 btn} @0x11e (btn @0x120+i*4), u16 @0x21e right after. Struct view PadRec + int i0/j0 = (u16)(...) and hist[(u16)i0] indexing: 88.0%, still no re-mask andi before sll, and acc=0/i=0 still placed late. Untried: for(;;) with explicit if(++i>=2) break; acc/i declared before pos; an index macro. */
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 
-extern unsigned char D_9B48C0[];
+extern unsigned char g_padSlots[];
 extern void pad_slotAccessStub(void);
 
 /* FUN_00171ff0 0x171FF0, 496 bytes */
@@ -18,7 +20,7 @@ unsigned short FUN_00171ff0(int pl, int mode, int n)
     unsigned short ex = extra[5];
 
     pad_slotAccessStub();
-    p = D_9B48C0 + pl * 0x22e;
+    p = g_padSlots + pl * 0x22e;
     pos = *(unsigned short *)(p + 0x11c);
     i0 = (pos - n + 64) % 64;
     i1 = (i0 + 63) % 64;

@@ -1,5 +1,7 @@
 /* NON-MATCHING best attempt: best 99.3% (was 61.6%): register-only now. Fixes: if/else inverted (if (g_9e9478 & 0xff000000) {2-loops} else {8-loop}), mask as unsigned char (hoisted, frame now 0xd0), loop-invariant id bits grouped ((j<<4&0x30) | ((i&3)|(i*4&0xc)) | 0x100), p=&slot[r] pointer in loop 2, first-loop compare as e->v > o->v, same var i for loop 1 as loop 2 (98.4->99.3). Left: loop1 e/s in s2/s3 vs s3/s2, init -1/g_9bdb00 temps a0/v1 vs v1/a0, first 2-loop ptr/counter a2/a1 vs a1/a2; permuter candidate */
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 
 typedef struct Slot1721e0 {
     unsigned short f0;
@@ -17,7 +19,7 @@ typedef struct Ent1721e0 {
     int idDC;
 } Ent1721e0;
 
-extern Slot1721e0 D_9B48C0[];
+extern Slot1721e0 g_padSlots[];
 extern Ent1721e0 *side_getPointActorByIndex(int);
 extern int side_getOpponentIndex(int);
 extern int actor_getPadSlot(int);
@@ -41,7 +43,7 @@ void FUN_001721e0(void)
         e = side_getPointActorByIndex(i);
         if (e) {
             r = actor_getPadSlot(e->idDC);
-            s = &D_9B48C0[r];
+            s = &g_padSlots[r];
             if (!(s->f0 & 0x10)) {
                 o = side_getPointActorByIndex(side_getOpponentIndex(i) & 0xff);
                 if (e && o) {
@@ -64,7 +66,7 @@ void FUN_001721e0(void)
                 r = actor_getPadSlot((j << 4 & 0x30) | ((i & 3) | (i * 4 & 0xc)) | 0x100);
                 p = &slot[r];
                 if (*p == -1) {
-                    s = &D_9B48C0[r];
+                    s = &g_padSlots[r];
                     if (!(s->f0 & 0x10)) {
                         e = side_getPointActorByIndex(i);
                         o = side_getPointActorByIndex(side_getOpponentIndex(i) & 0xff);
@@ -86,36 +88,36 @@ void FUN_001721e0(void)
     }
     if (g_9e9478 & 0xff000000) {
         for (i = 0; i < 2; i++) {
-            D_9B48C0[i].h222++;
-            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
-                D_9B48C0[i].h222 = 0;
-                D_9B48C0[i].h220 = 8;
+            g_padSlots[i].h222++;
+            if (g_padSlots[i].h222 >= g_padSlots[i].h220) {
+                g_padSlots[i].h222 = 0;
+                g_padSlots[i].h220 = 8;
             }
         }
         for (i = 0; i < 2; i++) {
             FUN_00172740(i);
             if (slot[i] == -1) {
                 slot[i] = i;
-                D_9B48C0[i].f0 &= 0xfffe;
+                g_padSlots[i].f0 &= 0xfffe;
             }
         }
         for (i = 0; i < 2; i++) {
-            D_9B48C0[i].h22c = 0;
+            g_padSlots[i].h22c = 0;
             FUN_00172a10(i);
         }
     } else {
         for (i = 0; i < 8; i++) {
-            D_9B48C0[i].h222++;
-            if (D_9B48C0[i].h222 >= D_9B48C0[i].h220) {
-                D_9B48C0[i].h222 = 0;
-                D_9B48C0[i].h220 = 8;
+            g_padSlots[i].h222++;
+            if (g_padSlots[i].h222 >= g_padSlots[i].h220) {
+                g_padSlots[i].h222 = 0;
+                g_padSlots[i].h220 = 8;
             }
             FUN_00172740(i);
             if (slot[i] == -1) {
                 slot[i] = i;
-                D_9B48C0[i].f0 &= 0xfffe;
+                g_padSlots[i].f0 &= 0xfffe;
             }
-            D_9B48C0[i].h22c = 0;
+            g_padSlots[i].h22c = 0;
             if ((mask & (1 << slot[i])) && i < 4) FUN_00172a10(i);
         }
     }

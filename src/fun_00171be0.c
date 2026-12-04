@@ -1,12 +1,11 @@
 #include "symbols.h"
 
-extern unsigned char D_9B48C0[];        /* 0x9B48C0, 0x22E-byte records */
 
 /* pad_getSlotInputPracticeSwap 0x171BE0, 208 bytes */
 /* desc: Returns the requested input word of a player's slot, flipping the side index in practice mode when the mask allows. */
 unsigned int pad_getSlotInputPracticeSwap(int a, unsigned int b)
 {
-    unsigned short *p;
+    PadSlot *p;
 
     if (g_gameMode == 8) {
         int c = g_9e9748;
@@ -15,15 +14,15 @@ unsigned int pad_getSlotInputPracticeSwap(int a, unsigned int b)
             a ^= 1;
         }
     }
-    p = (unsigned short *)(D_9B48C0 + a * 0x22e);
+    p = &g_padSlots[a];
     switch (b) {
-    case 0: return p[1];
-    case 1: return p[2];
-    case 2: return p[3];
-    case 3: return p[4];
-    case 4: return p[0];
-    case 7: return p[5];
-    case 8: return p[6];
+    case 0: return p->prev;
+    case 1: return p->cur;
+    case 2: return p->press;
+    case 3: return p->rel;
+    case 4: return p->flags;
+    case 7: return p->held;
+    case 8: return p->kind8;
     }
     return 0;
 }

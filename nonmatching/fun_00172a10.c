@@ -1,5 +1,7 @@
 /* NON-MATCHING best attempt: best 96.5%: optsweep pragma (push / opt_addtogetherconstantpartsoftreeexpressions off / pop) took 94.4% -> 96.5%, same length; built with --rodata 0x363630 0x3636e8. Prologue and body match except: (1) ring writes 0x1730a8/0x173114/0x173154: target loads index into a0 first and computes idx*4 + p (addu a0,a0,s4), ours p + idx*4 with a0/a1 swapped; also the else-if addu v1,v1,s4. The pragma caused this (it matched without it). Writing idx + p->r1 / p->a1A + p->r1 changed nothing. (2) tail 0x172fa8-0x173030: target stores p->a4 right after p->a2 and loads p->a4/p->a2 for a6 before the hb[1]/ha[1] stores; ours sinks the p->a4 store and loads after. Taking p->a4/p->a2 into temps c/d before the stores gave identical code (96.5%). Moving the ha/hb pointers + n=0 before prev=p->a4 gave 96.4% (worse). Next: try the pragma only around a split (or a different opt_ pragma) so the ring part stays as before; try s5 stored via p->a4 = s5 before p->a2 = prev, or prev kept in p->a2 directly */
+#define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
+#undef g_padSlots
 
 typedef struct {
     unsigned short a, b;
@@ -21,7 +23,7 @@ typedef struct {
     unsigned short a0, a2, a4, a6;
 } In172a10;
 
-extern Slot172a10 D_9B48C0[];
+extern Slot172a10 g_padSlots[];
 extern Slot172a10 g_charTbl[];
 extern unsigned short g_9b48a0[][2];
 extern unsigned short g_9b489e[][2];
@@ -41,7 +43,7 @@ void FUN_00172a10(int i)
     int k, t;
     Ring *e;
     unsigned short prev, *hb, *ha, n, idx;
-    Slot172a10 *p = &D_9B48C0[i];
+    Slot172a10 *p = &g_padSlots[i];
     Slot172a10 *q = &g_charTbl[i];
 
     in1 = q->a4;

@@ -270,3 +270,9 @@ A jump table, constant or local-array template that the original packs right bef
 - File-boundary evidence: a matched neighbour that the same pragma would change cannot share the file. `opt_propagation off` changes none of
   the matched functions from 0x152790 to 0x153870 (0x152350 and 0x153EC0 do change), so 0x152F20/0x153000 may share a file compiled with it.
 
+
+## Short string literals align to 4 (2026-12-04, merge 0x150CC0)
+With `#pragma readonly_strings on` CW gives a literal of <= 4 bytes (terminator included) a 4-aligned section and a longer one 8 (16 when
+over 16 bytes). The original stage_createTasks pool has its 2-byte " " at 0x3DD0D0 right after "LensFlare" (ends 0x3DD0CA), i.e. at 8
+alignment; `" \0\0\0"` (5 bytes) reproduces it. When a merged file's string pool is off by 4 after a 1..4-byte literal, pad that literal
+to 5 bytes with `\0`. scripts/filemerge.py does not do this yet (it writes the literal as text).

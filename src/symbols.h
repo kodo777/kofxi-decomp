@@ -13,6 +13,8 @@
 #include "sidework.h"
 #include "task.h"
 #include "actor.h"
+#include "discfile.h"
+#include "padslot.h"
 typedef void (*SceneFn)(int);
 
 /* scene state (bss) */

@@ -1059,3 +1059,24 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   and new matches are found under the same rule. Cost: one more per-unit table like gap_pad.tsv; the 5 listed units stay fragile
   (desc_guard still covers them). Check before adopting: a full build with the rule (expected MATCH) and check-nonmatching/nmcmp for the
   saved attempts (an attempt's best % may move).
+
+## 2026-12-04 T3-T6 struct pass
+- T3 done: include/discfile.h `FileEnt` (0x20) for `g_366de0[920]` (disc file table: name, lsn 0x08, size 0x10, sector count 0x18 as a
+  union of `int w` (lw users) and `long long d` (ld users)); the four private views (F1A3D, F1A3E, F1A42, SceneEnt) are gone. make verify
+  MATCH unchanged. Merge 0x1A3DB0-0x1A43F0 (6 units) MATCH.
+- T4 done, wider than planned: the 0x22E records at 0x9B48C0 are the 8 pad input slots (8 * 0x22E reaches g_charTbl at 0x9B5A30 exactly).
+  include/padslot.h `PadSlot` (flags, prev/cur/press/rel, held, kind8, holdTime[6], head + hist[64], head2 + hist2[64], count, repeat
+  period/timer, turbo[4], lock) replaces RbBuf and 11 private SlotXXXX views in 12 units; D_9B48C0 -> g_padSlots (likely; a duplicate
+  calib row dropped). 171f40's byte view of the input halfword is `*(unsigned char *)&p->hist[k].input` (same code). The 7 saved
+  attempts with their own declaration use the symbols.h rename technique (nmcmp: all SAME).
+  Merge 0x16A050-0x16A650 needed `--no-strings` (s_362dd0 is a data table that lies before other files' data, not a string of this file)
+  and com_inputCharCommand's `c` as `unsigned short`: the callee pad_feedSlotCommand masks its `unsigned short a2` itself (int a2 drops
+  that andi), and with an `int c` the caller gains one. MATCH.
+- T6 done: 0x15D110: one `V4 {x,y,z,w}` and the `V4 f[4]` + `f44` Obj in all three units; fx_createToolBackTask calls gfx_makeVertex
+  with `&a.x` and the definition's `float *` prototype. Merge (3 units) MATCH.
+  0x150CC0: `Rec` renamed PanelRec (stage_createPanelTasks) / ObjRec (stage_createObjectTasks), they are different records; the
+  definition prototypes of stage_calcParallaxPos/stage_setQuadUvs/stage_setQuadColors with pointer casts at the calls (no code change).
+  The merge then differed only in the string pool: the 2-byte " " (0x3DD0D0) followed LensFlare (ends 0x3DD0CA) at 8 alignment, but CW
+  aligns a string literal of <= 4 bytes to 4 (1/2/4-byte literals: readelf align 4) and 5+ bytes to 8. Written `" \0\0\0"` (5 bytes):
+  MATCH (7 units). docs/MATCHING-TIPS.md "Short string literals".
+- make verify MATCH, make check-nonmatching 257/257 after each step.
