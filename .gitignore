@@ -30,3 +30,5 @@ tmp/
 
 # PCSX2 patch/cheat files are disc-specific: never in the repo (keep them in ~/re/kofxips2/patches)
 *.pnach
+# Claude Code agent worktrees (isolated sessions)
+.claude/worktrees/
