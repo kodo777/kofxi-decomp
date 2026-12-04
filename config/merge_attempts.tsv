@@ -1,5 +1,4 @@
 # merge tier attempts (scripts/mergetier.py): start end units date result detail; a row is not retried while range and units are unchanged
-0x13E1D0	0x13E6C0	fun_0013e1d0 fun_0013e200 fun_0013e280 fun_0013e340 fun_0013e440 fun_0013e4f0 fun_0013e540 fun_0013e5e0 fun_0013e6a0	2026-11-28	different	T2 (docs/PASS-PLAN.md): FUN_0013e540 needs unsigned char FUN_0013e5e0(...); the definition matched as int
 0x150CC0	0x151A70	fun_00150cc0 fun_00150e70 fun_00150ee0 fun_00150f20 fun_00151110 fun_001516d0 fun_00151820	2026-11-28	different	T6: two units define a private Rec differently; FUN_00150f20(unsigned char *) given a struct pointer
 0x15D110	0x15D980	fun_0015d110 fun_0015d550 fun_0015d790	2026-11-28	different	T6: Obj and V4 have two layouts between the units
 0x16A050	0x16A650	fun_0016a050 fun_0016a220 fun_0016a310 fun_0016a3d0	2026-11-28	different	T4: FUN_0016a3d0(struct RbBuf *) called with D_9B48C0 + a0 * 0x22e
