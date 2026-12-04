@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Unattended nightly driver: scripts/overnight.sh [N] (default 150)
 # Loops `scripts/batch.sh N`; each round first runs `batch.sh --tier retry N` when retry rows exist, then `batch.sh <rest of N>` (todo), then,
-# once todo and retry are empty, `batch.sh --tier parked <rest>` (parked phase), and when that is done too `batch.sh --tier naming <rest>`. On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
+# once todo and retry are empty, `batch.sh --tier parked <rest>` (parked phase), and when that is done too `batch.sh --tier naming <rest>`,
+# then `batch.sh --tier members <rest>` (struct member names). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. Exit 10 (claude sign-in/auth failure, scripts/authcheck.py) stops at once with a loud line: no sleep, no restart.
 # If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
 # the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results). Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
@@ -73,6 +74,13 @@ while :; do
      && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && [ "$(python3 -I scripts/naming.py peek)" != none ]; then
     log "round: nothing left to match, naming tier ($(python3 -I scripts/naming.py status))"
     run_batch --tier naming "$left"; log "batch.sh --tier naming exited $code"
+    [ "$code" -eq 0 ] && left=$((left - $(grep -c '^\[[0-9]*/[0-9]*\] naming bundle' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0)))
+  fi
+  # member naming phase: function naming bundles done too -> struct member bundles (scripts/membername.py) with what is left of N
+  if [ "$code" -eq 0 ] && [ "$left" -gt 0 ] && [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] \
+     && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && [ "$(python3 -I scripts/naming.py peek)" = none ] && [ "$(python3 -I scripts/membername.py peek)" != none ]; then
+    log "round: function naming done, member naming tier ($(python3 -I scripts/membername.py status))"
+    run_batch --tier members "$left"; log "batch.sh --tier members exited $code"
   fi
   if [ "$code" -eq 10 ]; then log "!!!!!! STOPPING: claude sign-in/auth failure (batch.sh exit 10; see the batch log above). Not a usage limit, so no sleep or restart. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then start again !!!!!!"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }

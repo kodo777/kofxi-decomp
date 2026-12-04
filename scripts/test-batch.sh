@@ -29,6 +29,8 @@
 #   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
+#   members    member naming tier (--tier members): one valid + one bad-style + one existing-name proposal -> one member renamed in
+#              include/actor.h and its uses, committed `members: bundle ...`, bundle done
 #   naming     naming tier: one valid + one bad-style + one Alt proposal -> one applied with its desc comment, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
@@ -171,6 +173,9 @@ case "$act" in
   naming)   ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
             a=$(grep -m1 -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | grep -o '0x[0-9a-f]*'); b=$(grep -o '^## [A-Za-z0-9_]* (0x[0-9a-f]*' "$ctx" | sed -n 2p | grep -o '0x[0-9a-f]*')
             printf '%s\ttest_namedByStub\tguess\tstub description\n0x1\tbad name\tguess\tx\n%s\ttest_namedAlt\tguess\tsecond caller\n' "$a" "$b" > "$out";;
+  members)  ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); out=$(printf '%s' "$*" | sed -n 's/.*proposals to \([^ ]*\) and nothing.*/\1/p')
+            m1=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 1p | awk '{print $2}'); m2=$(grep -o '^## [a-z][A-Za-z0-9]* (0x' "$ctx" | sed -n 2p | awk '{print $2}')
+            printf '%s\ttestMemberStub\tguess\tstub description\nzz\tBad_Name\tguess\tx\n%s\tstate\tguess\tclash with an existing member\n' "$m1" "$m2" > "$out";;
   namingedit) ctx=$(printf '%s' "$*" | sed -n 's/.*Read \([^ ]*\) and follow.*/\1/p'); u=$(grep -m1 -o 'src/[A-Za-z0-9_]*\.c' "$ctx")   # one unit: a header edit rebuilds everything
             printf '\n/* edited by the naming agent */\n' >> "${u:-src/symbols.h}";;
   authfail) echo "Invalid API key · Please run /login"; exit 1;;
@@ -558,6 +563,18 @@ awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundl
 run_naming namingedit 1 "namingedit" 4
 echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
+# member naming tier (batch.sh --tier members, scripts/membername.py): same flow as naming, for struct Actor's offset-named members
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
+MB=$(python3 -I scripts/membername.py peek); echo "scenario members (member naming tier, N=1, bundle $MB, actions: members)"
+: > "$BASE/actions"; echo members >> "$BASE/actions"
+LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier members 1 2>&1); rc=$?
+echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'bundle|stopped|dirty' | cut -c1-200 | head -6
+[ "$rc" = 0 ] && ok "members tier: exit 0" || bad "members tier: exit $rc"
+git log -1 --format=%s | grep -q "^members: bundle $MB (Actor): 1 renamed, 2 rejected" && ok "members commit: 1 renamed, 2 rejected" || bad "members commit: $(git log -1 --format=%s)"
+grep -q 'testMemberStub;.*was [a-z0-9]* (guess): stub description' include/actor.h && ok "member renamed in actor.h with its reason" || bad "testMemberStub not in include/actor.h"
+grep -q "state: name already in the struct" build/members/$MB.result.txt && ok "existing member name rejected" || bad "existing name not rejected: $(grep state build/members/$MB.result.txt)"
+awk -F'\t' -v b="$MB" '$1 == b && $3 == "done" && $4 == "1"' config/member_bundles.tsv | grep -q . && ok "bundle $MB done, 1 rename" || bad "bundle $MB: $(awk -F'\t' -v b="$MB" '$1 == b' config/member_bundles.tsv | cut -f1-4)"
+[ -z "$(git status --porcelain)" ] && ok "tree clean after the members tier" || { bad "tree dirty after members:"; git status --short | head -4; }
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1   # undo the naming scenarios' re-split for the scenarios below
 
 # doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended

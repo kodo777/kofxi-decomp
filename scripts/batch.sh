@@ -15,6 +15,7 @@
 #   then the merge tier (scripts/mergetier.py: evidence-backed file merges, CPU only; MERGE_TIER=0 skips it).
 # `batch.sh --tier retry N` runs only the retry rows.
 # `batch.sh --tier naming N` (overnight.sh falls through to it after the parked tier): N bundles of config/naming_bundles.tsv (scripts/naming.py).
+# `batch.sh --tier members N` (after the naming tier): the same flow for struct member names, bundles of config/member_bundles.tsv (scripts/membername.py).
 #   For each: naming.py context writes build/naming/<id>.md; $NAMING_MODEL (sonnet) reads it and writes only build/scratch/naming-<id>.tsv
 #   (tools: Read/Grep/Glob/Write, fn.py info); then batch.sh itself runs `KOFXI_NAMING_APPLY=1 naming.py apply` (validates, fn.py rename,
 #   make split + verify, commits or restores to HEAD). Usage limit / timeout / sign-in exits as for items; a failed bundle does not stop the batch.
@@ -43,11 +44,12 @@
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
 # Permissions are passed explicitly (docs/HEADLESS.md); nothing here uses cd, downloads, push or destructive git.
 set -u
-TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked|naming N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
-N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming] N [attempt-limit]}
+TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier retry|todo|parked|naming|members N}; shift 2; fi   # --tier retry: only the retry rows (Opus first), no 3-in-a-row stop
+N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members] N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
 NAMING_MODEL=${NAMING_MODEL:-sonnet}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
+NTOOL=scripts/naming.py; [ "$TIER" = members ] && NTOOL=scripts/membername.py   # --tier members: struct member names (scripts/membername.py), same flow
 ITEM_SCALE_MAX=${ITEM_SCALE_MAX:-3}
 ESC_MIN=${ESC_MIN:-95}
 PERM_MIN=${PERM_MIN:-95}
@@ -261,8 +263,8 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 named=0; named_bundles=0
 run_naming() {
   local bid ctx log out rc pre res
-  bid=$(python3 -I scripts/naming.py peek); [ "$bid" = none ] && { reason="naming tier: no todo bundle left"; return 2; }
-  ctx=$(python3 -I scripts/naming.py context "$bid") || { reason="naming.py context failed for $bid"; code=6; return 1; }
+  bid=$(python3 -I $NTOOL peek); [ "$bid" = none ] && { reason="naming tier: no todo bundle left"; return 2; }
+  ctx=$(python3 -I $NTOOL context "$bid") || { reason="$NTOOL context failed for $bid"; code=6; return 1; }
   log=logs/$STAMP-naming-$bid.txt; out=build/scratch/naming-$bid.tsv; pre=$(git rev-parse HEAD); rm -f "$out"; mkdir -p build/scratch
   say "[$i/$N] naming bundle $bid [$NAMING_MODEL] -> $log"
   timeout "$NAMING_TIMEOUT" claude --model "$NAMING_MODEL" -p "Read $ctx and follow its instructions: write your proposals to $out and nothing else, then stop." \
@@ -281,7 +283,7 @@ run_naming() {
     reason="naming bundle $bid: the agent changed tracked files or committed (it may only write $out), stopped (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1
   fi
   [ -s "$out" ] || say "    naming bundle $bid: no proposals file"
-  res=$(KOFXI_NAMING_APPLY=1 python3 -I scripts/naming.py apply "$bid" "$out" 2>&1); say "    $res"
+  res=$(KOFXI_NAMING_APPLY=1 python3 -I $NTOOL apply "$bid" "$out" 2>&1); say "    $res"
   named_bundles=$((named_bundles + 1)); named=$((named + $(echo "$res" | sed -n 's/.*, \([0-9]*\) renamed.*/\1/p' | head -1 | grep . || echo 0)))
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after naming bundle $bid, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after naming bundle $bid, stopped (see $log.verify)"; code=5; return 1; fi
@@ -290,7 +292,7 @@ run_naming() {
 
 for ((i = 1; i <= N; i++)); do
   routed=0
-  if [ "$TIER" = naming ]; then run_naming; nr=$?; [ $nr -eq 0 ] && continue; [ $nr -eq 2 ] && code=0; break; fi
+  if [ "$TIER" = naming ] || [ "$TIER" = members ]; then run_naming; nr=$?; [ $nr -eq 0 ] && continue; [ $nr -eq 2 ] && code=0; break; fi
   addr=$(python3 -I scripts/fn.py peek ${TIER:+--tier $TIER})
   if [ "$addr" = none ]; then reason="queue empty"; break; fi
   say "[$i/$N] $addr"; cur=$addr
@@ -407,7 +409,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"; parked=$((parked + 1
 done
 say "stopped: $reason"
 if make -s verify 2>&1 | tail -1 | tee -a "$SUMMARY" | grep -q MATCH; then :; else say "WARNING: image does not verify"; [ $code -eq 0 ] && code=5; fi
-say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$([ "$TIER" = naming ] && echo ", naming: $named_bundles bundles, $named renamed")"
+say "this batch: $matched matched ($opus_matched by $OPUS_MODEL), $failed not matched, $opus_used $OPUS_MODEL retries, $perm_routed routed to the permuter, $parked parked$({ [ "$TIER" = naming ] || [ "$TIER" = members ]; } && echo ", $TIER: $named_bundles bundles, $named renamed")"
 # one commit for the model log (tracked: docs/MODELS.tsv = batch, address, result, model)
 if [ -s "$MODELS" ] && [ -z "$(git status --porcelain)" ]; then
   awk -v b="$STAMP" '{print b "\t" $0}' "$MODELS" >> docs/MODELS.tsv

@@ -9,6 +9,8 @@ units = args or sorted(os.path.basename(p)[:-2] for p in glob.glob('nonmatching/
 def build(u):
     o = '%s/%s.o' % (OUT, u)
     if os.path.exists(o): os.remove(o)
+    if 'build/asm_inc' in open('nonmatching/%s.c' % u).read():   # INCLUDE_ASM pieces: generated like the Makefile does for src/
+        subprocess.run([sys.executable, '-I', R + '/scripts/inc_asm.py', '--src', 'nonmatching/%s.c' % u], capture_output=True)
     r = subprocess.run([R + '/scripts/gap.sh', 'mwcps2-3.0.1b198-051011', os.path.abspath('nonmatching/%s.c' % u), o, '-O4,p', '-i', R + '/src', '-i', R + '/include'],
                        capture_output=True, text=True)   # same pipeline as the build (gap.sh: fixed environment and path)
     ok = r.returncode == 0 and os.path.exists(o)

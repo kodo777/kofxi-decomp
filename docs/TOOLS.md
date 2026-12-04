@@ -219,6 +219,18 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - include/funcs.h is included at the end of src/symbols.h. Only types from headers that symbols.h includes may appear in it.
 
 
+## Member naming tier (scripts/membername.py; 2026-12-04)
+`batch.sh --tier members N` (overnight.sh runs it after the function naming tier): the naming-tier flow for struct Actor's offset-named
+members (include/actor.h: s002, b8c, ...; 207 members in 11 bundles of 20, config/member_bundles.tsv; `membername.py build` adds new ones).
+- context: build/members/<id>.md per member: declaration and census comment, docs/actor/actor_census.tsv row (widths, loads/stores,
+  example functions by current name), every `->name`/`.name` use with its function. The agent writes old/new/confidence/reason only.
+- apply (batch.sh, KOFXI_NAMING_APPLY=1): lowerCamelCase 2..24 chars, not a C keyword or macro, not already a member; renames the declaration
+  (comment `0xOFF was OLD (conf): reason | census comment`) and the uses in src/ and nonmatching/, compiles each touched file; a file
+  that fails held another struct's member of the same name and is reverted (b8c: 32 files Actor, 19 other structs); a file failing both ways,
+  or a use in another header, rejects the member. Then make split + parallel make verify (actor.h rebuilds everything, ~1 min); not MATCH
+  restores all. Commit `members: bundle <id> (Actor): k renamed, j rejected`; results in build/members/<id>.result.txt.
+- test-batch scenario `members`.
+
 ## Merge tier (scripts/mergetier.py; 2026-12-04)
 CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by hand: `python3 -I scripts/mergetier.py [--dry-run] [--retry]`).
 - Auto-merges only layout evidence: scripts/filesplit.py candidates (shared constants/strings, inverted data order) whose functions are all
