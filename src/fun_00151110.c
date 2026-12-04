@@ -1,14 +1,14 @@
 #include "symbols.h"
 extern float FUN_00150ba0(int, int);
 
-typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsigned char bc, bd, be, bf, b10, b11; } Rec;
+typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsigned char bc, bd, be, bf, b10, b11; } PanelRec;
 typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
 extern char s_3dd0d8[], s_3dd0e8[];
-extern void stage_getPanelRecord(Rec *r, int idx);
-extern void stage_setQuadUvs(void *p, float a, float b, float c, float d, float e, float f);
-extern void stage_setQuadColors(void *p, int a, int b, int c, int d, unsigned int e);
-extern void stage_calcParallaxPos(int idx, void *p, void *b, void *out);
+extern void stage_getPanelRecord(PanelRec *r, int idx);
+extern void stage_setQuadUvs(float *p, float a, float b, float c, float d, float e, float f);
+extern void stage_setQuadColors(int *p, int a, int b, int c, int d, unsigned int e);
+extern void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out);
 extern void stage_getColorPanelRecord(void *out, unsigned short a);
 extern void stage_getPartRecord(void *out, unsigned short a);
 extern void stage_getTextureSize(void *out, short a);
@@ -19,7 +19,7 @@ void stage_createPanelTasks(Task *arg)
 {
     int i;
     unsigned char n;
-    Rec r;
+    PanelRec r;
     Task *t;
     char *s1;
     char *s0;
@@ -35,7 +35,7 @@ void stage_createPanelTasks(Task *arg)
             t = task_create(stage_PanelTask, s_3dd0e8, 0x27, 0xf0, (int)arg);
         if (t) {
             Pt a, b;
-            Rec r2;
+            PanelRec r2;
             Q q;
             s1 = t->work;
             *(unsigned char *)(s1 + 3) = r.id;
@@ -79,7 +79,7 @@ void stage_createPanelTasks(Task *arg)
                 b.f = r.bc;
                 b.x = r.x;
                 b.y = r.y;
-                stage_calcParallaxPos(r2.id, &a, &b, s1 + 0xa4);
+                stage_calcParallaxPos(r2.id, (unsigned char *)&a, (short *)&b, (short *)(s1 + 0xa4));
             } else {
                 b.f = 0;
                 b.x = 0;
@@ -87,7 +87,7 @@ void stage_createPanelTasks(Task *arg)
                 a.f = r.bc;
                 a.x = r.x;
                 a.y = r.y;
-                stage_calcParallaxPos(*(unsigned char *)(s1 + 3), &a, &b, s1 + 0xa4);
+                stage_calcParallaxPos(*(unsigned char *)(s1 + 3), (unsigned char *)&a, (short *)&b, (short *)(s1 + 0xa4));
             }
             if (r.bf & 1) {
                 stage_getColorPanelRecord(&q, r.v6);
@@ -95,9 +95,9 @@ void stage_createPanelTasks(Task *arg)
                 *(unsigned short *)(s0 + 0x84) = q.b;
                 *(unsigned char *)(s0 + 0x8b) = 1;
                 *(short *)(s0 + 0x80) = 0;
-                stage_setQuadUvs(s0 + 8, 0.0f, 0.0f, (float)(unsigned int)q.a, (float)(unsigned int)q.b,
+                stage_setQuadUvs((float *)(s0 + 8), 0.0f, 0.0f, (float)(unsigned int)q.a, (float)(unsigned int)q.b,
                              (float)(unsigned int)q.a, (float)(unsigned int)q.b);
-                stage_setQuadColors(s0 + 8, q.c[0], q.c[1], q.c[2], q.c[3], r.bd);
+                stage_setQuadColors((int *)(s0 + 8), q.c[0], q.c[1], q.c[2], q.c[3], r.bd);
             } else {
                 struct { short a0; unsigned short v[4]; } u;
                 unsigned short w[2];
@@ -107,9 +107,9 @@ void stage_createPanelTasks(Task *arg)
                 *(unsigned short *)(s0 + 0x84) = u.v[3];
                 *(unsigned char *)(s0 + 0x8b) = 0;
                 *(short *)(s0 + 0x80) = u.a0;
-                stage_setQuadUvs(s0 + 8, (float)(unsigned int)u.v[0], (float)(unsigned int)u.v[1], (float)(unsigned int)u.v[2],
+                stage_setQuadUvs((float *)(s0 + 8), (float)(unsigned int)u.v[0], (float)(unsigned int)u.v[1], (float)(unsigned int)u.v[2],
                              (float)(unsigned int)u.v[3], (float)(unsigned int)w[0], (float)(unsigned int)w[1]);
-                stage_setQuadColors(s0 + 8, 0xffffff, 0xffffff, 0xffffff, 0xffffff, r.bd);
+                stage_setQuadColors((int *)(s0 + 8), 0xffffff, 0xffffff, 0xffffff, 0xffffff, r.bd);
             }
         }
     }

@@ -2,12 +2,12 @@
 extern float FUN_00150ba0(int, int);
 extern short FUN_00153370(int);
 
-typedef struct Rec {
+typedef struct ObjRec {
     unsigned short id;
     short x, y;
     unsigned short s6, s8, sa;
     unsigned char flags, bd, be;
-} Rec;
+} ObjRec;
 typedef struct P78 { unsigned char f; char pad; short x, y; } P78;
 typedef struct P70 { unsigned char f; char pad; short x, y; } P70;
 typedef struct T151820 {
@@ -38,15 +38,15 @@ extern char s_3dd0b0[];
 extern void obj_paramClear(T151820 *);
 extern void obj_animInit(void *);
 extern void obj_clearPartState(void *);
-extern void stage_getObjectRecord(Rec *, int);
-extern void stage_calcParallaxPos(int, P78 *, P70 *, T151820 *);
+extern void stage_getObjectRecord(ObjRec *, int);
+extern void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out);
 
 /* stage_createObjectTasks 0x151820, 592 bytes */
 /* desc: creates one stage object task per record in stage data chunk 11 */
 void stage_createObjectTasks(void *arg)
 {
     int n = (unsigned char)stage_getObjectCount();
-    Rec r, q;
+    ObjRec r, q;
     P78 a;
     P70 b;
     T151820 *t;
@@ -67,7 +67,7 @@ void stage_createObjectTasks(void *arg)
                 b.f = r.bd;
                 b.x = r.x;
                 b.y = r.y;
-                stage_calcParallaxPos(q.id, &a, &b, t);
+                stage_calcParallaxPos(q.id, (unsigned char *)&a, (short *)&b, (short *)t);
             } else {
                 b.f = 0;
                 b.x = 0;
@@ -75,7 +75,7 @@ void stage_createObjectTasks(void *arg)
                 a.f = r.bd;
                 a.x = r.x;
                 a.y = r.y;
-                stage_calcParallaxPos(t->b79, &a, &b, t);
+                stage_calcParallaxPos(t->b79, (unsigned char *)&a, (short *)&b, (short *)t);
             }
             t->i70 = 0;
             t->i74 = 0;
