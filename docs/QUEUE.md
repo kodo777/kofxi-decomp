@@ -225,7 +225,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 213 | 0x351c80 | net_getResultButtons | 16 | leaf | - |  | matched | src/fun_00351c80.c |
 | 214 | 0x351f90 | net_setBootDelay | 16 | leaf | - |  | matched | src/fun_00351f90.c |
 | 215 | 0x12efb0 | math_fabsf | 32 | leaf | fpu |  | matched | src/fun_0012efb0.c |
-| 216 | 0x13e6a0 | com_getMoveRangeLimit | 32 | leaf | rodata1 |  | matched | src/fun_0013e6a0.c |
+| 216 | 0x13e6a0 | com_getMoveRangeLimit | 32 | leaf | rodata1 |  | matched | src/fun_0013e1d0.c |
 | 217 | 0x143b80 | bullet_cmdSetBranch01 | 32 | leaf | - |  | matched | src/fun_00143b80.c |
 | 218 | 0x143ba0 | bullet_cmdSetBranch02 | 32 | leaf | - |  | matched | src/fun_00143ba0.c |
 | 219 | 0x143bc0 | bullet_cmdSetBranch04 | 32 | leaf | - |  | matched | src/fun_00143bc0.c |
@@ -1341,7 +1341,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1329 | 0x139560 | scene_OrderSelectWaitExit | 80 | rest | calls1 | scene_change | matched | src/fun_00139560.c |
 | 1330 | 0x13afc0 | scene_OrderSelectDebugLoop | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
 | 1331 | 0x13cee0 | com_applyInput | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
-| 1332 | 0x13e4f0 | com_getGuardDecisionTime | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e4f0.c |
+| 1332 | 0x13e4f0 | com_getGuardDecisionTime | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e1d0.c |
 | 1333 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | parked | parked tier 20261126-042500: 96.8% (register 7/17) -> permuter / batch note: best 96.8%: #pragma push/opt_common_subs off/pop around the original q=p+1; return (char*)(q+*p)+q[idx]; takes 85% -> 96.8% (7 register-only words: ours a0=n,a1=q,v0/v1 swapped in tail; target a1=n,a0=q, final addu v0,v0,v1). With the pragma, n=*p as a separate first local and char *base=(char*)(q+*p); return base+q[idx]; give identical code (no gain). Register-only: permuter candidate with the pragma kept |
 | 1334 | 0x142270 | actor_getOwnerActor | 80 | rest | calls2 | 001635f0 00189fe0 | matched | src/fun_00142270.c |
 | 1335 | 0x145040 | bullet_cmdSetMemberExtraJump | 80 | rest | calls1 | 00162fc0 | matched | src/fun_00145040.c |
@@ -1691,7 +1691,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1679 | 0x13cc90 | com_startScriptOp | 128 | rest | calls2 | 0013d4c0 0013d510 | matched | src/fun_0013cc90.c |
 | 1680 | 0x13d7e0 | com_getHealthCompareRank | 128 | rest | calls2 | 0018a010 0018a210 | matched | src/fun_0013d7e0.c |
 | 1681 | 0x13e0f0 | com_getScriptOpMoveDirection | 128 | rest | calls2 | 0013d510 0013e750 | matched | src/fun_0013e0f0.c |
-| 1682 | 0x13e200 | com_rollDecision | 128 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e200.c |
+| 1682 | 0x13e200 | com_rollDecision | 128 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 1683 | 0x13f600 | com_updateScriptWait | 128 | rest | calls1 | 0013e440 | matched | src/fun_0013f600.c |
 | 1684 | 0x141830 | com_checkStateWaitOpDone | 128 | rest | calls1 | 0013f450 | matched | src/fun_00141830.c |
 | 1685 | 0x144bb0 | bullet_cmdBranchIfOutside | 128 | rest | calls3 | stage_outcode cam_outcode 00143850 | matched | src/fun_00144bb0.c |
@@ -1854,7 +1854,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1842 | 0x13d420 | com_startProjectileResponse | 160 | rest | calls3 | 0013e280 0013faf0 00140740 | matched | src/fun_0013d420.c |
 | 1843 | 0x13df70 | com_rollGroundScriptClass | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | matched | src/fun_0013df70.c |
 | 1844 | 0x13e010 | com_rollAirScriptClass | 160 | rest | calls2,fpu | 0018dd20 rand_unitFloat | matched | src/fun_0013e010.c |
-| 1845 | 0x13e540 | com_getReactionScriptId | 160 | rest | calls2 | 0013e5e0 001601a0 | matched | src/fun_0013e540.c |
+| 1845 | 0x13e540 | com_getReactionScriptId | 160 | rest | calls2 | 0013e5e0 001601a0 | matched | src/fun_0013e1d0.c |
 | 1846 | 0x1475c0 | bullet_cmdJumpIfMemberValue | 160 | rest | calls2 | 00143850 math_compareOp | matched | src/fun_001475c0.c |
 | 1847 | 0x1480d0 | bullet_cmdJumpIfActorSideValueSum | 160 | rest | calls4 | 00143850 math_compareOp 0018a010 0018a250 | matched | src/fun_001480d0.c |
 | 1848 | 0x14d0e0 | slots_releaseForPause | 160 | rest | calls2 | 0014ca70 001b9280 | matched | src/fun_0014d0e0.c |
@@ -1936,7 +1936,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1924 | 0x357f90 | unlock_queueByGameCount | 160 | rest | calls1 | 00357ec0 | matched | src/fun_00357f90.c |
 | 1925 | 0x358140 | scene_NewChallengerAllUnlocked | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change 001a3db0 hea | matched | src/fun_00358030.c |
 | 1926 | 0x1394b0 | scene_OrderSelectLoop | 176 | rest | calls2 | scene_change side_setReady | matched | src/fun_001394b0.c |
-| 1927 | 0x13e440 | com_getScriptWaitFrames | 176 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013e440.c |
+| 1927 | 0x13e440 | com_getScriptWaitFrames | 176 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 1928 | 0x13f9b0 | com_getNextOpTriggerType | 176 | rest | calls2,rodata1 | 0013d510 0013e750 | matched | src/fun_0013f9b0.c |
 | 1929 | 0x147f90 | bullet_cmdJumpIfActorMemberValue | 176 | rest | calls3 | 00143850 math_compareOp 0018a010 | matched | src/fun_00147f90.c |
 | 1930 | 0x148600 | bullet_cmdJumpAfterRandomFrames | 176 | rest | calls2,fpu | 00143850 rand_unitFloat | matched | src/fun_00148600.c |
@@ -2031,8 +2031,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2019 | 0x13c1e0 | com_checkAttackThreat | 192 | rest | calls1 | 0013c2a0 | matched | src/fun_0013c1e0.c |
 | 2020 | 0x13ce20 | com_inputGuardByHeight | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_0013ce20.c |
 | 2021 | 0x13d360 | com_stepCounterAttack | 192 | rest | calls2 | 0013db70 00140580 | matched | src/fun_0013d360.c |
-| 2022 | 0x13e280 | com_pickWeightedChoice | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e280.c |
-| 2023 | 0x13e5e0 | com_getOpponentMoveId | 192 | rest | calls2 | 0013dd00 0018a010 | matched | src/fun_0013e5e0.c |
+| 2022 | 0x13e280 | com_pickWeightedChoice | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e1d0.c |
+| 2023 | 0x13e5e0 | com_getOpponentMoveId | 192 | rest | calls2 | 0013dd00 0018a010 | matched | src/fun_0013e1d0.c |
 | 2024 | 0x13edb0 | com_checkMemberValueCond | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
 | 2025 | 0x145130 | FUN_00145130 | 192 | rest | calls3 | 00142270 obj_dispatchFlagHandlers 0018a010 | deferred | deferred: parked tier 20261125-195908: no gain (97.5% -> 97.5%) on a second opus attempt / was failed: best 97.5%: v from a[0] / (a[1]<<16) then t from a[2] (no lo local) fixes a[2] in v1 but now a[0]/a[1] swap (target a2 holds a[0], a1 holds a[1]); dead 'move a0,v0' at 0x1451c0 still missing (ours 176 bytes). 2026-11-25: no_branch_likely pragma 86.8% (target uses beqzl, the pragma is wrong here); (a[1]<<16)/a[0] 97.4; v from a[0], t, then v /= a[1]<<16 97.0; plus instead of or 96.3; inverted if (!(mask)) {dispatch} else {F;dispatch} 89.5 but 180 bytes: it keeps a dead delay-slot copy (bnezl to the F block), so the dead move comes from branch-target block layout |
 | 2026 | 0x1486d0 | bullet_cmdSetVarRandom | 192 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_001486d0.c |
@@ -2252,7 +2252,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2240 | 0x351420 | net_recvOrderSelect | 240 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351420.c |
 | 2241 | 0x3581e0 | scene_NewChallengerWait | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce 00342940 | matched | src/fun_003581e0.c |
 | 2242 | 0x13db70 | com_getThreatRangeBand | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | matched | src/fun_0013db70.c |
-| 2243 | 0x13e340 | com_pickCounterAttackType | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | matched | src/fun_0013e340.c |
+| 2243 | 0x13e340 | com_pickCounterAttackType | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 2244 | 0x13ee70 | com_checkRandomCond | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013ee70.c |
 | 2245 | 0x148790 | bullet_cmdAddVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148790.c |
 | 2246 | 0x148890 | bullet_cmdSubVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148890.c |
