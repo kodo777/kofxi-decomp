@@ -207,8 +207,8 @@ merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `m
 |---|---|---|---|
 | T1 | **done 2026-11-29** (include/task.h). **`Task`** (`task_create` 0x155B50, task data block) | `task_create` returns `O151820 *`, `Task *` or `TObj *` in different units; last argument `int c` vs `Task *c`; function argument `void *` / `void (*)(void)` / `void (*)()`. One `include/task.h`: a `Task` struct with the union of the fields the private views use, and one prototype. The task pool (`task_initPool` 0x155A10: `g_9b07e0[256]` -> `&g_9b0be0[i]`) gives the stride. | 0x150CC0-0x151A70 (7 functions), 0x15D110-0x15D980 (3); also makes every `task_create` caller consistent |
 | T2 | **done 2026-12-04** (no re-match: the definition stays `int`, the caller com_getReactionScriptId casts `(unsigned char)` at both calls; 0x13E1D0 merged by the merge tier). `FUN_0013e5e0` return type | Its caller FUN_0013e540 needs `unsigned char` (target masks the result with `andi 0xff`); it matched as `int FUN_0013e5e0(char *a)`, and switching the return type alone breaks it (34 bytes differ). Re-match it with `unsigned char`. | 0x13E1D0-0x13E6C0 (9) |
-| T3 | `g_366de0` file table (0x366DE0, 920 entries: name, ?, f8, sector f18) | Four private views: `struct F1A3D`, `F1A3E`, `F1A42`, `SceneEnt`. One struct in include/. | 0x1A3DB0-0x1A43F0 (6) |
-| T4 | `struct RbBuf` | `FUN_0016a3d0` takes `struct RbBuf *`; a caller passes `D_9B48C0 + a0 * 0x22e` as `unsigned char *` (0x22E-byte records: an `RbBuf` array at 0x9B48C0). | 0x16A050-0x16A650 (4) |
+| T3 | **done 2026-12-04** (include/discfile.h `FileEnt`; merged). `g_366de0` file table (0x366DE0, 920 entries: name, ?, f8, sector f18) | Four private views: `struct F1A3D`, `F1A3E`, `F1A42`, `SceneEnt`. One struct in include/. | 0x1A3DB0-0x1A43F0 (6) |
+| T4 | **done 2026-12-04** (include/padslot.h `PadSlot`, `g_padSlots[8]`; merged). `struct RbBuf` | `FUN_0016a3d0` takes `struct RbBuf *`; a caller passes `D_9B48C0 + a0 * 0x22e` as `unsigned char *` (0x22E-byte records: an `RbBuf` array at 0x9B48C0). | 0x16A050-0x16A650 (4) |
 | T5 | **done 2026-11-29** (include/funcs.h, see below). Shared prototypes | Same callee declared differently between units: `FUN_0018efc0` (`char *` vs `void *` args), `FUN_003036d0` (`char *` / `void *`), `FUN_00303610` (`int` vs `void` return); `FUN_001a3420` (`int` vs `short` return), `FUN_00336a10`, `FUN_003365e0` (`int` vs `signed char` arg), `FUN_003059e0`; `FUN_0018e750` (`int` vs `void *`), `FUN_0018f420` (`int *` / `void *`), `FUN_0018f4b0` (`float *` vs `char *`). CW rejects the implicit pointer conversions, so one prototype per callee plus casts at call sites, verified per file. The return-type ones (`short`/`int`, `int`/`void`) need the real type. | 0x321490-0x321890 (2), 0x3059F0-0x306C90 (5), 0x170CB0-0x171380 (4) |
 
 #### Status after T1 and T5 (2026-11-29)
@@ -233,7 +233,19 @@ merge it unblocks. After each fix, rerun `scripts/filemerge.py START END` and `m
 
 | # | Item | Disagreement | Unblocks |
 |---|---|---|---|
-| T6 | Private structs with one name and two layouts | 0x15D110: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`), `V4` (`{x, y, z, w}` vs `float v[4]`); 0x150CC0: `Rec`, plus `FUN_00150f20(unsigned char *)` given a struct pointer | 0x15D110-0x15D980 (3), 0x150CC0-0x151A70 (7) |
+| T6 | **done 2026-12-04** (both ranges merged). Private structs with one name and two layouts | 0x15D110: `Obj` (`float f[4][4]` vs `V4 f[4]` + `f44`), `V4` (`{x, y, z, w}` vs `float v[4]`); 0x150CC0: `Rec`, plus `FUN_00150f20(unsigned char *)` given a struct pointer | 0x15D110-0x15D980 (3), 0x150CC0-0x151A70 (7) |
+
+#### Status after T3, T4 and T6 (2026-12-04, docs/LOG.md "T3-T6 struct pass")
+
+- **T3:** include/discfile.h `FileEnt` (0x20; sector count at 0x18 is a union `int w` / `long long d`: the units load it with lw or ld).
+- **T4:** the 0x22E records are the 8 pad input slots (0x9B48C0..0x9B5A30). include/padslot.h `PadSlot`, `g_padSlots[8]` (was
+  D_9B48C0); 12 units switched, 7 saved attempts keep their own views through the symbols.h rename technique.
+- **T6:** one V4/Obj in 0x15D110; PanelRec/ObjRec plus definition prototypes with casts in 0x150CC0.
+- **Merges:** 0x1A3DB0 (6 units), 0x16A050 (4, `--no-strings`, caller `unsigned short c`), 0x15D110 (3), 0x150CC0 (7, `" \0\0\0"` for a
+  short string's 8-byte alignment). Every T-item range is merged; config/merge_attempts.tsv rows say `match`.
+- **Left:** g_366de0 keeps its address name; pad_feedSlotCommand is still in config/funcs_exclude.txt (its caller's code change is solved
+  in the merged file by `unsigned short c`, so a funcs.py retest may move it into funcs.h); filemerge.py could pad 1..4-byte literals when
+  the pool needs 8 alignment (docs/MATCHING-TIPS.md "Short string literals").
 
 ### Actor (step 2, 2026-11-29)
 - include/actor.h is the full 0x60C object (218 members from docs/ACTOR-CENSUS.md; census-uncertain ones marked; 0x100..0x1FF opaque).
