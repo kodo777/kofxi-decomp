@@ -9,10 +9,13 @@ extern void FUN_0019f430();
 extern signed char g_9b4074;
 extern float g_360d50, g_360d54, g_360d58, g_360d5c, g_360d60, g_360d64, g_360d68;
 
+typedef struct V4 { float x, y, z, w; } V4;
+
 typedef struct Obj {
-    float f[4][4];
+    V4 f[4];
     signed char b40;
-    char pad41[7];
+    char pad41[3];
+    float f44;
     signed char b48;
     signed char b49;
     signed char b4a;

@@ -1,12 +1,10 @@
 #include "symbols.h"
 
-typedef struct V4 {
-    float v[4];
-} V4;
+typedef struct V4 { float x, y, z, w; } V4;
 extern char s_3dd320[];
 extern signed char g_9b4070[];
 extern signed char g_9b4074;
-void gfx_makeVertex(V4 *d, float x, int w, float y, float z);
+extern void gfx_makeVertex(float *d, float x, int w, float y, float z);
 
 /* fx_createToolBackTask 0x15D790, 496 bytes */
 /* desc: creates the TOOL_BACK background task for an actor's side if not already active */
@@ -24,13 +22,13 @@ void fx_createToolBackTask(Actor *o)
             g_9b4070[(o->id & 0xc) >> 2] += 4;
             g_9b4070[4] = 1; /* = g_9b4074; the array alias keeps the store after the indexed one */
             p = t->work;
-            gfx_makeVertex(&a, -400.0f, 0xff000000, -564.0f, 3.0f);
+            gfx_makeVertex(&a.x, -400.0f, 0xff000000, -564.0f, 3.0f);
             p[0] = a;
-            gfx_makeVertex(&b, 400.0f, 0xff000000, -564.0f, 3.0f);
+            gfx_makeVertex(&b.x, 400.0f, 0xff000000, -564.0f, 3.0f);
             p[1] = b;
-            gfx_makeVertex(&c, -400.0f, 0xff0000ff, -264.0f, 3.0f);
+            gfx_makeVertex(&c.x, -400.0f, 0xff0000ff, -264.0f, 3.0f);
             p[2] = c;
-            gfx_makeVertex(&d, 400.0f, 0xff0000ff, -264.0f, 3.0f);
+            gfx_makeVertex(&d.x, 400.0f, 0xff0000ff, -264.0f, 3.0f);
             p[3] = d;
             ((unsigned char *)p)[0x40] = 1;
             ((unsigned char *)p)[0x49] = 4;
