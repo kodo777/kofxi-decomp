@@ -2042,7 +2042,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2030 | 0x15e9e0 | scene_WinQuoteCalcBonus | 192 | rest | calls1 | 0015e5d0 | matched | src/fun_0015e9e0.c |
 | 2031 | 0x166d60 | actor_checkCmdMashOrCharge | 192 | rest | calls3 | 001682e0 00171ab0 00173650 | matched | src/fun_00166d60.c |
 | 2032 | 0x1672c0 | pad_checkSlotMotion | 192 | rest | calls4 | 001659a0 001659e0 00167380 0018d700 | matched | src/fun_001672c0.c |
-| 2033 | 0x16a310 | pad_feedSlotStep | 192 | rest | calls1 | 00173330 | matched | src/fun_0016a310.c |
+| 2033 | 0x16a310 | pad_feedSlotStep | 192 | rest | calls1 | 00173330 | matched | src/fun_0016a050.c |
 | 2034 | 0x16b440 | bullet_startPendingAnim | 192 | rest | calls4 | 00141b90 00189fe0 0018a010 0018d960 | matched | src/fun_0016b440.c |
 | 2035 | 0x16bf00 | actor_enterState20000080 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016bf00.c |
 | 2036 | 0x16bfc0 | actor_enterState40000080 | 192 | rest | calls5 | 00141b90 0016b500 0017ec50 actor_getSide 0018cc50 | matched | src/fun_0016bfc0.c |
@@ -2215,7 +2215,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2203 | 0x162b30 | FUN_00162b30 | 240 | rest | calls6,fpu | 00153520 001559f0 00155ca0 00173920 00189fe0 00193de0 | matched | src/fun_00162b30.c |
 | 2204 | 0x1631a0 | actor_createStartPartners | 240 | rest | calls2 | 0012f9c0 00163290 | matched | src/fun_001631a0.c |
 | 2205 | 0x163500 | actor_partnerInitWork | 240 | rest | calls4,fpu | 00173b90 00189cd0 charRes_get 003036f0 | matched | src/fun_00163500.c |
-| 2206 | 0x16a220 | pad_feedSlotCommand | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | matched | src/fun_0016a220.c |
+| 2206 | 0x16a220 | pad_feedSlotCommand | 240 | rest | calls3 | 0016a310 0016a3d0 0018d700 | matched | src/fun_0016a050.c |
 | 2207 | 0x16f230 | actor_enterState2000Slot65 | 240 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016f230.c |
 | 2208 | 0x176cb0 | result_initLoadTables | 240 | rest | calls3 | 0019f590 mem_setWords 0019f660 | matched | src/fun_00176cb0.c |
 | 2209 | 0x178470 | result_getClearResGroupId | 240 | rest | calls1,rodata4 | 00176a50 | matched | src/fun_00178470.c |
@@ -2787,7 +2787,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2775 | 0x2041d0 | FUN_002041d0 | 624 | rest | calls1 | 001272d8 | matched | src/fun_002041d0.c |
 | 2776 | 0x2094c0 | FUN_002094c0 | 624 | rest | calls10 | 0014e3f0 00156380 002041d0 00205250 002054b0 00205510 002056 | matched | src/fun_002094c0.c |
 | 2777 | 0x32e0f0 | FUN_0032e0f0 | 624 | rest | calls2 | 00102810 0010cee0 | parked | parked tier 20261126-092500: 53.1% -> 76.1% (gain) / batch note: best 76.1%: sequential packet writes through a pointer (long long *p; *p++ = ... x12, then int *q = (int*)p; *q++ = ...) keep the base in a register like the target (was 53.1% with char* b + offsets, which folds); left: base gets v1 not t4, q becomes a second base (v1+0x60) where target uses one, stack-arg load order/regs, and a1*16+0x7000-0x8000 folds to -0x1000 (target keeps addiu 0x7000 then -0x8000). Tried: opt_propagation off pragma (52.6%, reloads stack args), one int *p with p+=2 for the dwords (65.3% with y hoisted, 71.2% with y per-branch); next try one pointer of a struct/union type, or a temp for (a1*16+0x7000) only in the true branch |
-| 2778 | 0x16a3d0 | pad_appendInputScript | 640 | rest | calls1 | 0016a3d0 | matched | src/fun_0016a3d0.c |
+| 2778 | 0x16a3d0 | pad_appendInputScript | 640 | rest | calls1 | 0016a3d0 | matched | src/fun_0016a050.c |
 | 2779 | 0x1770d0 | FUN_001770d0 | 640 | rest | calls4 | 001769b0 00178040 0019f340 0019f390 | parked | parked tier 20261125-232259: 99.2% (register 21/158) -> permuter / batch note: best 99.2%: (was 96.9%) fixed: inline helper 'static inline int busy_check(int a){int b = FUN_00178040(a) != 0; return b ^ 1;}' with 'if (!busy_check(arg)) {g_9ba7b8 = j; return;} FUN_0019f390(j);' gives the target sltu/xori/bnezl; declaring 'int i; int j; int s3; int arg; int cnt;' at the top (j moved out of the inner block) fixes s3/s4/s5. Remaining: f/e swapped (target s2=f s1=e, ours s1=f s2=e; swapping their declaration order reorders the address computation instead, 92.6%) and the lui a0/v1 swap in the prologue. Next: declare f/e at function top, or try the permuter |
 | 2780 | 0x180e60 | actor_checkContactType2 | 640 | rest | calls15 | 0012fe90 00168240 0017ea30 0017f860 0017fe30 0017fed0 001800 | matched | src/fun_00180e60.c |
 | 2781 | 0x197950 | actor_applyPush | 640 | rest | calls1,fpu | math_fabsf | matched | src/fun_00197950.c |
