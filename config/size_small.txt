@@ -1,0 +1,7 @@
+# Units compiled without the size floor (scripts/gap.sh GAP_SIZE_FLOOR): each matches as it is (< 4089 bytes) and differs when
+# padded to >= 4089 bytes at every GAP_ENV_PAD (scripts/sizefloor.sh 4100, 2026-12-04). One unit (file basename) per line.
+fun_00187ce0
+fun_001986e0
+fun_00204be0
+fun_0032cc50
+fun_00335bf0

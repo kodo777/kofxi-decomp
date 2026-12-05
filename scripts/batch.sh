@@ -99,10 +99,10 @@ case "$auth" in WARNING*) say "!!!!!! $auth !!!!!!";; *) say "pre-flight: claude
 # doc_strays TAG : tracked docs/ files edited but not committed (anything but docs/QUEUE.md and docs/MODELS.tsv, which are bookkeeping) are saved
 #   as a patch in build/stray/<stamp>/ and reverted to HEAD, logged loudly; the batch goes on. Agents do not edit shared docs mid-batch: technique
 #   notes go in the row's queue note (fn.py fail reason) or the match's LOG line, and passes update docs/MATCHING-TIPS.md (skill "Learn").
-#   config/gap_pad.tsv (per-unit compiler environment pad) is guarded the same way, here and in commit_doc_guard: only a human sets a pad.
+#   config/gap_pad.tsv (per-unit compiler environment pad) and config/size_small.txt (size-floor exemptions) are guarded the same way, here and in commit_doc_guard: only a human sets a pad.
 doc_strays() {
   local f p k dst=build/stray/$STAMP
-  for f in $(git diff --name-only HEAD -- docs/ config/gap_pad.tsv | grep -vxE 'docs/(QUEUE\.md|MODELS\.tsv)'); do
+  for f in $(git diff --name-only HEAD -- docs/ config/gap_pad.tsv config/size_small.txt | grep -vxE 'docs/(QUEUE\.md|MODELS\.tsv)'); do
     mkdir -p "$dst"; p=$dst/$1-${f//\//__}.patch; k=1; while [ -e "$p" ]; do k=$((k + 1)); p=$dst/$1-${f//\//__}.$k.patch; done
     git diff HEAD -- "$f" > "$p" && git restore --source=HEAD --staged --worktree -- "$f" && say "!!!!!! uncommitted edit of $f ($1) saved as $p and reverted: agents do not edit shared docs mid-batch (apply it by hand if it is worth keeping: git apply $p) !!!!!!"
   done
@@ -115,7 +115,7 @@ LOG_ADD_MAX=${LOG_ADD_MAX:-4}
 commit_doc_guard() {
   local pre=$2 f p k na nd bad=() dst=build/stray/$STAMP
   [ -n "$pre" ] && [ "$(git rev-parse HEAD)" != "$pre" ] || return 0
-  for f in $(git diff --name-only "$pre" HEAD -- docs/ config/gap_pad.tsv | grep -vxE 'docs/(QUEUE\.md|MODELS\.tsv)'); do
+  for f in $(git diff --name-only "$pre" HEAD -- docs/ config/gap_pad.tsv config/size_small.txt | grep -vxE 'docs/(QUEUE\.md|MODELS\.tsv)'); do
     if [ "$f" = docs/LOG.md ]; then read -r na nd _ <<< "$(git diff --numstat "$pre" HEAD -- "$f")"
       [ "${nd:-1}" = 0 ] && [ "${na:-0}" -le "$LOG_ADD_MAX" ] && continue; fi
     bad+=("$f")

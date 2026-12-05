@@ -30,6 +30,19 @@ PAD=$(printf '%*s' "${GAP_ENV_PAD:-${UP:-930}}" '' | tr ' ' x)
 # The checkout path reaches the compiler too (argv), so everything goes through a fixed-length symlink; any clone or worktree then builds the same bytes.
 L=/tmp/kg-$(printf %s "$R" | md5sum | cut -c1-12); ln -sfn "$R" "$L"
 case "$INA" in "$R"/*) INL=$L${INA#"$R"};; *) INL=$INA;; esac; case "$OUTA" in "$R"/*) OUTL=$L${OUTA#"$R"};; *) OUTL=$OUTA;; esac
+# Size floor (2026-12-05): the size in bytes of the .c file the compiler reads also changes register allocation (boundaries 2071|2072 and
+# 4088|4089; docs/TOOLS.md "Source file size"). Every source smaller than GAP_SIZE_FLOOR (default 4096) is compiled from a copy padded with a
+# trailing comment to that size, so edits (comments, renames) cannot move a unit across a boundary. Units listed in config/size_small.txt
+# (one unit per line, `#` comments; only ones that match unpadded and differ padded: scripts/sizefloor.sh) are compiled as they are.
+# The copy is reached through a second fixed-length symlink (/tmp/kz-<hash> -> build/szf) at the same relative path, so argv has the same
+# length as for the original; quoted includes still resolve through the -i paths. GAP_SIZE_FLOOR=0 turns it off (scans).
+FL=${GAP_SIZE_FLOOR:-4096}; SZ=$(wc -c < "$INA")
+if [ "$FL" -gt 0 ] && [ "$SZ" -lt "$FL" ] && ! { [ -f "$R/config/size_small.txt" ] && grep -qx "$(basename "$INA" .c)" "$R/config/size_small.txt"; }; then
+  L2=/tmp/kz-$(printf %s "$R" | md5sum | cut -c1-12); mkdir -p "$R/build/szf"; ln -sfn "$R/build/szf" "$L2"
+  case "$INA" in "$R"/*) REL=${INA#"$R"/};; *) REL=ext/$(printf %s "$(dirname "$INA")" | md5sum | cut -c1-12)/$(basename "$INA");; esac
+  mkdir -p "$R/build/szf/$(dirname "$REL")"; T="$R/build/szf/$REL.$$"; N=$((FL - SZ))
+  { cat "$INA"; printf '/*%s*/\n' "$(printf '%*s' $((N > 5 ? N - 5 : 0)) '' | tr ' ' x)"; } > "$T"; mv -f "$T" "$R/build/szf/$REL"
+  INL=$L2/$REL; fi
 n=$#; while [ "$n" -gt 0 ]; do a=$1; shift; case "$a" in "$R"/*) a=$L${a#"$R"};; esac; set -- "$@" "$a"; n=$((n-1)); done
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" --mwcc-path "$L/tools/compilers/$B/mwccps2.exe" \
   --use-wibo --wibo-path "$L/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
