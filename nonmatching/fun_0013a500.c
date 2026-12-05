@@ -1,4 +1,5 @@
-/* NON-MATCHING best attempt: best 90.7%: (90.3->90.7) random-pick block written if (b05 != 1) r = rand...; else r = 0; (target beql b05==1 -> r=0 likely-branch), length now equal. Tried: optsweep #pragma opt_propagation off = 88.3% (6.0f kept in fs0, frame 0x80; worse, not kept); dropping the 'c' local in the 3 pick blocks (col[last][N] used twice) = no change. Remaining: prologue btn[] init order (target: col src/dst addr setup, lh btn0->t1, lh btn1->t0 via own lui a1, then sh; ours interleaves sh after each lh) and pick-block scheduling (target loads col[last][N] before lui g_sides+0x28, a1=0 early) */
+/* NON-MATCHING best attempt: best 98.3%: (90.7->96.6->98.3) #pragma opt_unpromotetypes on at file top (+5.9) and the random-pick block written with q=perm[r] and q[0..2] used directly (no a/b/c locals) (+1.7; pick block now identical). Remaining: (1) 3x 'MEMB(...) = t->step | s0': target lb a2,0x1(s1), ours lbu under unpromotetypes; '(int)t->step | s0' no change, next try a signed char/int local or s0 typed signed char, or push/pop the pragma off around these statements; (2) prologue btn[] init: target lui a1 for btn1, lh btn0->t1, lh btn1->t0, then sh both; ours interleaves sh after each lh; (3) btn-scan loop regs t1-t3 vs ours a5-a7 (regs 8-11 vs 12-15) */
+#pragma opt_unpromotetypes on
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -94,7 +95,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x100) && !(t->mask & 1)) {
                     if (btn[last] & 0x100) {
                         SLOTP(t->side, t->step) = col[last][0];
-                        MEMB(t->side, col[last][0]) = t->step | s0;
+                        MEMB(t->side, col[last][0]) = (int)t->step | s0;
                         t->mask |= 1;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -104,7 +105,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x200) && !(t->mask & 2)) {
                     if (btn[last] & 0x200) {
                         SLOTP(t->side, t->step) = col[last][1];
-                        MEMB(t->side, col[last][1]) = t->step | s0;
+                        MEMB(t->side, col[last][1]) = (int)t->step | s0;
                         t->mask |= 2;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -114,7 +115,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x400) && !(t->mask & 4)) {
                     if (btn[last] & 0x400) {
                         SLOTP(t->side, t->step) = col[last][2];
-                        MEMB(t->side, col[last][2]) = t->step | s0;
+                        MEMB(t->side, col[last][2]) = (int)t->step | s0;
                         t->mask |= 4;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -153,23 +154,18 @@ void FUN_0013a500(PickObj *obj)
             t->mode3 = 1;
             if (t->step < g_sides[t->side].b05) {
                 int r;
-                unsigned char a, b, c;
+                unsigned char *q;
                 if (g_sides[t->side].b05 != 1)
                     r = (int)(6.0f * (6.0f * rand_unitFloat())) % 6;
                 else
                     r = 0;
-                {
-                    unsigned char *q = perm[r];
-                    a = q[0];
-                    b = q[1];
-                    c = q[2];
-                }
-                SLOT(t->side, 0) = a;
-                g_sides[t->side].member[a].m10 = 0;
-                SLOT(t->side, 1) = b;
-                g_sides[t->side].member[b].m10 = 1;
-                SLOT(t->side, 2) = c;
-                g_sides[t->side].member[c].m10 = 2;
+                q = perm[r];
+                SLOT(t->side, 0) = q[0];
+                g_sides[t->side].member[q[0]].m10 = 0;
+                SLOT(t->side, 1) = q[1];
+                g_sides[t->side].member[q[1]].m10 = 1;
+                SLOT(t->side, 2) = q[2];
+                g_sides[t->side].member[q[2]].m10 = 2;
                 FUN_0014e3f0(0x126, 0);
             }
             t->step = 3;
