@@ -5,7 +5,7 @@ int actor_requestScriptJump(Actor *p, unsigned short v) {
     if (v != 0xffff) {
         p->jumpAnimId = v;
     } else {
-        p->b438 |= 4;
+        p->scriptCtrlFlags |= 4;
     }
     return 1;
 }

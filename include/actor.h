@@ -178,27 +178,27 @@ typedef struct Actor {
     unsigned short branchJumpId400;      /* 0x428 was h428 (likely): Jump target of conditional branch bit 0x400. | 1 fn, census-uncertain (only propagated functions) */
     char           pad42a[0x42e - 0x42a];
     unsigned short outcodeIgnoreMask;      /* 0x42E was h42e (guess): Mask set by a script command; outcode bits not covered by it end the script run early in FUN_00144c70. | 3 fns, census-uncertain (only propagated functions) */
-    short          s430;      /* 0x430 3 fns, census-uncertain (only propagated functions) */
-    short          s432;      /* 0x432 3 fns, census-uncertain (only propagated functions) */
-    short          s434;      /* 0x434 3 fns, census-uncertain (only propagated functions) */
-    short          s436;      /* 0x436 3 fns, census-uncertain (only propagated functions) */
-    unsigned char  b438;      /* 0x438 6 fns, 1 seeded */
+    short          rangeOffsetX;      /* 0x430 was s430 (likely): X value that FUN_00144c70 accumulates (posX - s434 base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
+    short          rangeOffsetY;      /* 0x432 was s432 (likely): Y value that FUN_00144c70 accumulates (posY - base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
+    short          rangeBaseX;      /* 0x434 was s434 (guess): Subtracted from posX before adding to the X range value; zeroed together with it. | 3 fns, census-uncertain (only propagated functions) */
+    short          rangeBaseY;      /* 0x436 was s436 (guess): Subtracted from posY before adding to the Y range value; zeroed together with it. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned char  scriptCtrlFlags;      /* 0x438 was b438 (likely): Bit byte for script execution: step-advance request (2), jump-to-end request (4), outcode results (8, 0x10), script-ran (0x20). | 6 fns, 1 seeded */
     char           pad439[0x43a - 0x439];
-    unsigned short h43a;      /* 0x43A 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h43c;      /* 0x43C 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h43e;      /* 0x43E 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h440;      /* 0x440 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h442;      /* 0x442 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h444;      /* 0x444 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h446;      /* 0x446 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h448;      /* 0x448 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h44a;      /* 0x44A 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h44c;      /* 0x44C 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h44e;      /* 0x44E 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h450;      /* 0x450 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h452;      /* 0x452 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h454;      /* 0x454 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h456;      /* 0x456 3 fns, census-uncertain (only propagated functions) */
+    unsigned short outcodeBits;      /* 0x43A was h43a (confirmed): Holds the stage/camera outcode bits returned by FUN_00142040, tested against outcodeIgnoreMask. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short topEdgeJumpId;      /* 0x43C was h43c (confirmed): Jump target taken when bullet_isPastTopEdge passes for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short topEdgeUseStage;      /* 0x43E was h43e (confirmed): Argument of bullet_isPastTopEdge selecting stage margins (nonzero) over camera margins. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short topEdgeMargin;      /* 0x440 was h440 (confirmed): Margin distance argument of bullet_isPastTopEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short bottomEdgeJumpId;      /* 0x442 was h442 (confirmed): Jump target taken when bullet_isPastBottomEdge passes for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short bottomEdgeUseStage;      /* 0x444 was h444 (confirmed): Argument of bullet_isPastBottomEdge selecting stage margins (nonzero) over camera margins. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short bottomEdgeMargin;      /* 0x446 was h446 (confirmed): Margin distance argument of bullet_isPastBottomEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short backEdgeJumpId;      /* 0x448 was h448 (confirmed): Jump target taken when bullet_isPastBackEdge passes for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short backEdgeUseStage;      /* 0x44A was h44a (confirmed): Argument of bullet_isPastBackEdge selecting stage margins (nonzero) over camera margins. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short backEdgeMargin;      /* 0x44C was h44c (confirmed): Margin distance argument of bullet_isPastBackEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short frontEdgeJumpId;      /* 0x44E was h44e (confirmed): Jump target taken when bullet_isPastFrontEdge passes for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short frontEdgeUseStage;      /* 0x450 was h450 (confirmed): Argument of bullet_isPastFrontEdge selecting stage margins (nonzero) over camera margins. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short frontEdgeMargin;      /* 0x452 was h452 (confirmed): Margin distance argument of bullet_isPastFrontEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointTopJumpId;      /* 0x454 was h454 (confirmed): Jump target taken when the side point actor passes bullet_isPastTopEdge. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointTopUseStage;      /* 0x456 was h456 (confirmed): Stage-versus-camera selector of the point actor top edge test. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short h458;      /* 0x458 3 fns, census-uncertain (only propagated functions) */
     unsigned short h45a;      /* 0x45A 3 fns, census-uncertain (only propagated functions) */
     unsigned short h45c;      /* 0x45C 3 fns, census-uncertain (only propagated functions) */

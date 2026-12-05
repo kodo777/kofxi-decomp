@@ -25,19 +25,19 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     }
     actor_stepAnim(((char *)p), b);
     {
-        short dy = p->posY - p->s436;
-        p->s430 += (short)(p->posX - p->s434);
-        p->s432 += dy;
+        short dy = p->posY - p->rangeBaseY;
+        p->rangeOffsetX += (short)(p->posX - p->rangeBaseX);
+        p->rangeOffsetY += dy;
     }
     actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->flipFlags);
     actor_stepShake(((char *)p) + 0x5f8);
     if (p->id & 0x1e03c00) {
-        p->h43a = FUN_00142040(((char *)p));
+        p->outcodeBits = FUN_00142040(((char *)p));
     } else {
-        p->h43a = 0;
+        p->outcodeBits = 0;
     }
     p->outcodeIgnoreMask &= 0xfff;
-    if (p->h43a & ~p->outcodeIgnoreMask & 0xffff) {
+    if (p->outcodeBits & ~p->outcodeIgnoreMask & 0xffff) {
         return p->jumpAnimId != 0xffff ? 0 : 0x20;
     }
     FUN_00142040(((char *)p));
