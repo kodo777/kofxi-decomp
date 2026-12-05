@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 58.7% (saved); 2026-11-26: '#pragma opt_propagation off' (with opt_branchlessexpensivethandiv on) + 'char *p = g_1dde510' finally gives the target's single lui/addiu base register with 0x..(base) stores (55.6%, 996 vs 1056 bytes), but the early locals x0=a0*16+0x6C00 etc. then pin 4 s-regs (frame 0x50) and g_9cb280 is read once into s0; next: keep opt_propagation off but write the arg*16+K expressions inline at each store (target CSEs only x0/a1-term in t8/a1) and only a11/a10 loaded once. Saved SCALE also lacked the +0x8000: correct is ((v-0x8000)*0x1C0/480+0x8000)&~0xF (addiu 32767; addiu 1). Constant base (char*)0x1DDE510 folds lo into offsets (58.6%); struct extern + (char*)&g+off gave per-store lui (40.3%) */
+/* NON-MATCHING best attempt: best 68.0%: '#pragma opt_common_subs off' (+propagation off, branchlessexpensivethandiv on) 55.6->66.2%; CONV as inline function conv(v){if(g_9cb280) v=...; return v;} 66.4% (target's second-half shape is exactly 'if(g) t8=scale(t8)' in place, first half both branches recompute a1*16+0x7000 into t8 => inline fn whose arg is the expression); y0/x1/y1 assigned at first use (W(0x84)=conv(y0=a1*16+0x7000), W(0xB0)=x1=...) 68.0%. Remaining: ours still hoists y0 (sll/addiu t4) to the very top before x0 and loads a10/a11 early, keeps base in a0 not t7; target computes only x0 at entry, y0 inside each branch of the first conv, a10/a11 loaded after sd 0x58. next: try conv as a macro with an if-statement block, or pass a1*16+0x7000 directly without the y0 assignment and reuse via a second expression */
 #include "symbols.h"
 
 extern char g_1dde510[];
@@ -7,20 +7,29 @@ extern __int128 g_1dde690;
 
 #define Q(off) (*(long long *)(p + (off)))
 #define W(off) (*(int *)(p + (off)))
-#define CONV(v) (g_9cb280 ? (((v) - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF : (v))
+#define CONV(v) conv(v)
+
+inline int conv(int v)
+{
+    if (g_9cb280) {
+        v = ((v - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF;
+    }
+    return v;
+}
 
 #pragma push
 #pragma opt_branchlessexpensivethandiv on
 #pragma opt_propagation off
+#pragma opt_common_subs off
 /* FUN_0032ea10 0x32EA10, 1056 bytes */
 void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
     char *p = g_1dde510;
     int x0 = a0 * 16 + 0x6C00;
-    int y0 = a1 * 16 + 0x7000;
-    int x1 = a2 * 16 + 0x6C00;
-    int y1 = a3 * 16 + 0x7000;
+    int y0;
+    int x1;
+    int y1;
     int h;
 
     Q(0x00) = 0x1000000000000004LL;
@@ -44,7 +53,7 @@ void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x58) = 0x513513LL;
     W(0x78) = a10;
     W(0x7C) = a11;
-    W(0x84) = CONV(y0);
+    W(0x84) = CONV(y0 = a1 * 16 + 0x7000);
     W(0xAC) = a11;
     W(0x88) = -22477;
     W(0x8C) = 0;
@@ -55,8 +64,8 @@ void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0xA0) = a8;
     W(0xA4) = a9;
     W(0xA8) = a10;
-    W(0xB0) = x1;
-    W(0xB4) = CONV(y1);
+    W(0xB0) = x1 = a2 * 16 + 0x6C00;
+    W(0xB4) = CONV(y1 = a3 * 16 + 0x7000);
     W(0x120) = a4;
     W(0xB8) = -22477;
     W(0x124) = a5;
