@@ -1092,3 +1092,35 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - test-batch: the members scenario touches include/actor.h, so the next scenario's serial make rebuilt everything and doccommit hit the
   600 s limit; a parallel make verify after the members scenario fixes it. .claude/worktrees/ (agent worktrees) is gitignored.
 - T2 was asked to go into the queue; it needed no queue item (a cast at the caller, see above).
+
+## 2026-12-05/06: size floor, members review, 0x32C930 merged, targeted parked phase 3
+
+- Permuter: today's runs ended at scores 55..335 (none 0); permport had nothing to port; make verify MATCH.
+- **Size floor** (scripts/gap.sh, docs/TOOLS.md "Source file size"): every source < 4096 bytes is compiled from a copy padded to 4096 with a
+  trailing comment (build/szf, reached through /tmp/kz-<hash> so argv keeps its length); config/size_small.txt (human-only, guarded by
+  batch.sh like gap_pad.tsv) lists the units compiled as they are. Full rebuild MATCH. The n038 case: 0x159A70 grown to 2982 bytes differs
+  with the floor off and matches with it. retest.sh vs 0cc99ea90: verify MATCH, 257/257 attempts compile, NONAMES 256 SAME, 1 DIFF:
+  fun_00187e30 (parked) 14 -> 25 register words at the same 82 (its objdiff % went up, 93.2 -> 94.7). test-batch's only failure was the
+  members scenario (all 11 bundles done, nothing to run): it now commits a fixture bundle of the offset-named members still left
+  (i050 i054 h0f4 b264 b283 b3df s4d4) when peek is none; ALL PASS 171.
+- naming_desc.tsv fallbacks: none existed (no naming round needed the fallback since desc_guard), so nothing to move back inline.
+- **m006's 36 rejections** were not struct conflicts: the agent also proposed names for 0x430..0x482, outside its bundle; apply refused
+  them ("not in the bundle") and m007 (20) and m008 (16) named all 36. No rename by hand needed. Members tier total: 200 of 207 renamed;
+  left: i050 i054 h0f4 b264 b283 b3df s4d4 (agents gave no name).
+- **0x32C930-0x32CDD0 merged** (4 units). The void/int declaration was not the blocker (0x32C930 alone compiles the same with `int`).
+  Real blockers: (1) three units each had a local `struct Obj` (one task object): unified to 0x32CC50's definition, `cnt` = `v38`;
+  (2) 0x32CC50 (file_LoadBcccFileReadLoop) has the s0/s1 swap in any file >= 4089 bytes, at every pad (merged 5.1 KB: 98.4% at pads
+  0..2000). The merged file is kept at 3748 bytes (tab indentation; the four desc texts in config/naming_desc.tsv) and listed in
+  config/size_small.txt; it matches at the default pad, so the old fun_0032cc50 gap_pad row is gone. filemerge also drops multi-line
+  desc comments (0x32CBA0's): worth fixing in filemerge.py.
+- **Targeted phase 3**: optsweep.py now compiles through gap.sh (pads, size floor; before it ran wibo directly). optsweep --parked
+  (243 rows x 35 variants, 2 min at 14 jobs): 79 rows improved by a single pragma, one of them to 0 words (0x145E50);
+  0x15DC30 was at 0 words already at base. scripts/parked_rescore.py (new) rebuilt
+  every parked/deferred attempt and scored it with objdiff (unit %, functions weighted by size: a first version took only the row-address
+  function and called 0x30E8C0's 16-byte thunk 100%). Two matches straight from it:
+  - 0x145E50: saved attempt + `#pragma opt_rebuildconditionals off` -> MATCH (commit "match: fun_00145e50 ... via #pragma").
+  - 0x15DC30: saved attempt, started with its jump table (`--rodata 0x3dd3e0 0x3dd40c`) as its queue note said -> MATCH.
+  13 more rows improved over their recorded % (11 by a pragma variant, 2 by the headers) -> config/parked_order.txt with `only`
+  (fn.py peek picks listed rows only; `fn.py brief` shows the rescore reason and the pragma to try), phase 3 started. 0x167C40 and
+  0x18AB50 are register-only and wait for the parked permuter first. The other 228 rows wait for a later phase.
+- test-batch on the phase-3 tools (only line, rescore reason in brief, members fixture): ALL PASS 172.
