@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.2%: unchanged by fl=a[0x4f0] local read first, by dropping the id local (two direct *(a+0xdc) reads), identical diff each time; #pragma opt_propagation off worse (lbu 4f0 moves after addiu s0, extra lui/addiu g_sides). Target order lbu 4f0, addiu s0, lw dc; ours lw dc, addiu s0, lbu 4f0 with i/m regs swapped (i in a0 / m a3 in target). Next: no_branch_likely / opt_common_subs off pragmas, permuter (register-only diff) */
+/* NON-MATCHING best attempt: best 94.7%: register-only + lbu 4f0 placement; unchanged by swapping Side* /short* declaration order; worse: bitfield struct view of +0xdc (90.0%, dsll32/dsrl32 + lbu), fl = a[0x4f0] & 0x80 as uchar local (93.5%, extra andi 0xff). Target: s0=p, s1=s, i in a0, m in a3, lbu 4f0 first. Next: permuter, no_branch_likely / opt_common_subs off pragmas */
 #include "symbols.h"
 #include "scene.h"
 
@@ -7,8 +7,8 @@ extern int versus_clampedDiff();
 /* FUN_00187e30 0x187E30, 336 bytes */
 void FUN_00187e30(unsigned char *a)
 {
-    Side *s;
     short *p;
+    Side *s;
     int v;
     short d;
     unsigned int i, m, b;
