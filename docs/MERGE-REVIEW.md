@@ -40,7 +40,7 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x14D7D0-0x14DDF0 | 9 | snd | snd_calcPanGain .. snd_resolveSeCharaGroup1 | - |
 | 0x14DF50-0x14E3F0 | 9 | snd | snd_resolveSeGroup1First .. snd_stepBgmFadeOut | - |
 | 0x1502A0-0x1507A0 | 4 | result | result_commitRecordStub .. result_initStreakRankings | 0x14E3F0-0x150940 not all matched |
-| 0x150CC0-0x1520E0 | 10 | stage | stage_createTasks .. stage_drawPanelQuad | 0x150CC0-0x151A70 all matched |
+| 0x150CC0-0x1520E0 | 4 | stage | stage_createTasks .. stage_drawPanelQuad | 0x150CC0-0x151A70 all matched |
 | 0x1520E0-0x152220 | 3 | obj | obj_updateAnimMoveDraw .. obj_clearPartState | - |
 | 0x1522E0-0x152810 | 4 | stage | stage_drawObjectQueue .. stage_setEnabled | - |
 | 0x152840-0x152B10 | 3 | stage | stage_startShake .. stage_getParamSection | - |
@@ -53,7 +53,6 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x156BE0-0x157980 | 11 | fx | fx_opSetSideFlag12 .. fx_opRespawnPastBottom | - |
 | 0x158220-0x1588E0 | 8 | fx | fx_cmdSpawnSideSlotScript .. fx_opPlaySe | - |
 | 0x15CA40-0x15CDE0 | 3 | gfx | gfx_makeVertex .. gfx_stepQuadSideColor | - |
-| 0x15CF70-0x15D980 | 4 | fx | fx_toolBackStripeTask .. fx_createToolBackTask | 0x15D110-0x15D980 all matched |
 | 0x15DA50-0x15DC30 | 3 | scene | scene_WinQuote_A .. scene_WinQuoteExit | 0x15DA50-0x15DBA0 all matched |
 | 0x15ED00-0x15ED90 | 3 | actor | actor_readScriptU16 .. actor_initAnimWork | - |
 | 0x15ED90-0x15EE90 | 3 | callQueueB | callQueueB_push .. callQueueB_flush | - |
@@ -74,7 +73,6 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x167F60-0x168280 | 5 | actor | actor_applyCmdStartEffects .. actor_retargetCmdSlots | 0x166EB0-0x16A000 not all matched |
 | 0x168280-0x168470 | 3 | pad | pad_toDirBitInput .. pad_getSlotButtonsAndDir | 0x166EB0-0x16A000 not all matched |
 | 0x168E60-0x169CD0 | 11 | actor | actor_dispatchStateCommands .. actor_tryGuardCancelCommands | 0x166EB0-0x16A000 not all matched |
-| 0x16A220-0x16A650 | 3 | pad | pad_feedSlotCommand .. pad_appendInputScript | 0x16A050-0x16A650 all matched |
 | 0x16A8B0-0x16ABE0 | 3 | gfx | gfx_createSlideBoxPair .. gfx_slideBoxTask | - |
 | 0x16ABE0-0x16B220 | 3 | actor | actor_postUpdateTask .. actor_startExtraAnim | - |
 | 0x16B500-0x16F320 | 69 | actor | actor_beginStateEntry .. actor_enterState2000Slot65 | - |
@@ -150,8 +148,7 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x1A1AB0-0x1A1D50 | 4 | sys | sys_checkSoftReset .. sys_initLibs | - |
 | 0x1A2E20-0x1A3130 | 4 | pad | pad_setDefaultKeyConfig .. pad_startVibration | - |
 | 0x1A36F0-0x1A3DB0 | 3 | sys | sys_initIop .. sys_createPowerOffThread | 0x1A36F0-0x1A3C40 all matched |
-| 0x1A3DB0-0x1A4330 | 4 | file | file_loadDataSync .. file_findDiscEntry | 0x1A3DB0-0x1A43F0 all matched |
-| 0x1A4370-0x1A45A0 | 3 | file | file_getDiscFileSize .. file_decompressLzChunk | 0x1A3DB0-0x1A43F0 all matched |
+| 0x1A3DB0-0x1A45A0 | 3 | file | file_loadDataSync .. file_decompressLzChunk | 0x1A3DB0-0x1A43F0 all matched |
 | 0x1A47C0-0x1A4950 | 5 | net | net_loadKddiMessageData .. net_loadBbmMenuData | - |
 | 0x1A4B80-0x1A4DB0 | 3 | heap | heap_allocFirstFit64 .. heap_allocArray | - |
 | 0x1A4E80-0x1A5130 | 3 | heap | heap_relocateBlock .. heap_getFreeStats | - |
@@ -249,4 +246,4 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched |
 
-242 runs, 1917 units.
+239 runs, 1900 units.
