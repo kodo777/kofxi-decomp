@@ -95,35 +95,35 @@ typedef struct Actor {
     unsigned char  cancelAllowBits;      /* 0x282 was b282 (likely): Frame record byte with one bit per move attribute class that lets actor_isMoveSealed permit that class. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  b283;      /* 0x283 1 fn, census-uncertain (only propagated functions) */
     char           pad284[0x285 - 0x284];
-    unsigned char  b285;      /* 0x285 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  boxEnableBits;      /* 0x285 was b285 (likely): Frame record byte whose low 6 bits actor_decodeAnimFrame copies into the box flag byte at 0x39E, with bit 0x10 forced while a box override is applied. | 1 fn, census-uncertain (only propagated functions) */
     char           pad286[0x287 - 0x286];
-    unsigned char  b287;      /* 0x287 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h288;      /* 0x288 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b28a;      /* 0x28A 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  frameActionBits;      /* 0x287 was b287 (guess): Frame record byte whose bits gate per-frame actions: bit 8 allows a member shift and bits 0x80/0x40 hold the anchor position. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short pendingBoxId;      /* 0x288 was h288 (likely): actor_tickAnimScript loads the battle table box entry with this index into the fifth box and resets it to 0xFFFF. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  prevFrameFlags;      /* 0x28A was b28a (likely): actor_tickAnimScript keeps the last value of frame byte 0x283 here to detect a change of its bit 0x20. | 2 fns, census-uncertain (only propagated functions) */
     char           pad28b[0x2ae - 0x28b];
-    unsigned char  b2ae;      /* 0x2AE sign unknown, 4 fns, 4 seeded */
+    unsigned char  part0AttrBits;      /* 0x2AE was b2ae (guess): Attribute byte of the first 40-byte sprite part record, decoded from the frame script and cleared by the ghost tasks. | sign unknown, 4 fns, 4 seeded */
     char           pad2af[0x2b8 - 0x2af];
-    unsigned char  b2b8;      /* 0x2B8 1 fn, 1 seeded */
+    unsigned char  part0Alpha;      /* 0x2B8 was b2b8 (guess): Byte of the first sprite part that aft_ghostFadeTask lowers by 15 per frame, apparently fading it out. | 1 fn, 1 seeded */
     char           pad2b9[0x2d6 - 0x2b9];
-    unsigned char  b2d6;      /* 0x2D6 sign unknown, 4 fns, 4 seeded */
+    unsigned char  part1AttrBits;      /* 0x2D6 was b2d6 (guess): Attribute byte of the second sprite part record, decoded from the frame script and cleared by the ghost tasks. | sign unknown, 4 fns, 4 seeded */
     char           pad2d7[0x2e0 - 0x2d7];
-    unsigned char  b2e0;      /* 0x2E0 1 fn, 1 seeded */
+    unsigned char  part1Alpha;      /* 0x2E0 was b2e0 (guess): Byte of the second sprite part that aft_ghostFadeTask lowers by 15 per frame, apparently fading it out. | 1 fn, 1 seeded */
     char           pad2e1[0x2fe - 0x2e1];
-    unsigned char  b2fe;      /* 0x2FE sign unknown, 4 fns, 4 seeded */
+    unsigned char  part2AttrBits;      /* 0x2FE was b2fe (guess): Attribute byte of the third sprite part record, decoded from the frame script and cleared by the ghost tasks. | sign unknown, 4 fns, 4 seeded */
     char           pad2ff[0x308 - 0x2ff];
-    unsigned char  b308;      /* 0x308 1 fn, 1 seeded */
+    unsigned char  part2Alpha;      /* 0x308 was b308 (guess): Byte of the third sprite part that aft_ghostFadeTask lowers by 15 per frame, apparently fading it out. | 1 fn, 1 seeded */
     char           pad309[0x33c - 0x309];
-    short          s33c;      /* 0x33C 1 fn, census-uncertain (only propagated functions) */
-    short          s33e;      /* 0x33E 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b340;      /* 0x340 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b341;      /* 0x341 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b342;      /* 0x342 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b343;      /* 0x343 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b344;      /* 0x344 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    signed char    c345;      /* 0x345 1 fn, census-uncertain (only propagated functions) */
+    short          box4OffsetX;      /* 0x33C was s33c (likely): X offset (script byte times 2) of the fifth 10-byte collision box record. | 1 fn, census-uncertain (only propagated functions) */
+    short          box4OffsetY;      /* 0x33E was s33e (likely): Y offset (script byte times 2) of the fifth 10-byte collision box record. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  box4Type;      /* 0x340 was b340 (guess): First byte of the box entry, stored at record offset 4 like the type field of the script boxes. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  box4Flags;      /* 0x341 was b341 (guess): Record offset 5 of the fifth box, cleared whenever an entry is loaded. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  box4Attr;      /* 0x342 was b342 (guess): Low byte of the first box entry word, stored at record offset 6. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  box4Width;      /* 0x343 was b343 (guess): High byte of the box entry size word, apparently the box width. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  box4Height;      /* 0x344 was b344 (guess): Low byte of the box entry size word, apparently the box height. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    signed char    box4OverrideId;      /* 0x345 was c345 (likely): Holds the index of the battle table entry loaded into the fifth box; values 0..3 are checked to clear the override bit. | 1 fn, census-uncertain (only propagated functions) */
     char           pad346[0x35c - 0x346];
-    unsigned char  b35c;      /* 0x35C 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b35d;      /* 0x35D 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  dealtContactRequest;      /* 0x35C was b35c (likely): Set from the contact record on the actor that made the contact; bullet_handleContact processes it when it is 1. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  dealtContactKind;      /* 0x35D was b35d (guess): Second byte of the same request, used by bullet_handleContact as the activation move kind of the contact. | 2 fns, census-uncertain (only propagated functions) */
     char           pad35e[0x35f - 0x35e];
     unsigned char  b35f;      /* 0x35F sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad360[0x364 - 0x360];

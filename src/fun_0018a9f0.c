@@ -35,7 +35,7 @@ int side_getShiftTarget(Actor *a0, int a1)
     if (a0->state & 0x76000) {
         return 0xFF;
     }
-    if (a0->b287 & 8) {
+    if (a0->frameActionBits & 8) {
         return side_getShiftMember(idx, a1);
     }
     return 0xFF;
