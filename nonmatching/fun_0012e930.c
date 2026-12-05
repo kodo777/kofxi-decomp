@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.2%: pragma push/opt_strength_reduction off/no_branch_likely on/pop + for(i=0,s=g_35c258,k=0;...) with p=&g_411d20[k], j=0 before lo/hi, *p = j ? hi : lo, decl order s before k (94.7->96.2). Left: g_411d20 base in v1 and lo in a1 (target base a1, lo v1), and target has an extra nop after else-arm move v0,v1 before the join (ours 1 word short). Untried: if(j)*p=hi;else *p=lo; (separate stores), lo/hi decl order, opt_repositioncode for the nop */
+/* NON-MATCHING best attempt: best 99.4%: + #pragma opt_rebuildconditionals off (inside push/pop with opt_strength_reduction off, no_branch_likely on) fixes size and the nop (96.2->99.4). Left: only lo/hi register swap (target lo=v1, hi=a0; ours lo=a0, hi=v1); t0..t2 vs a4..a6 are the same regs. Tried without gain: lo/hi decl order (no change), if(j)*p=hi;else*p=lo (84.9), temp v=*s (no change), hi computed before lo (86.0: regs become right but lhu/andi schedule differs, with or without temp v). Untried: permuter (register-only), *p = !j ? lo : hi, lo/hi as int */
 #include "symbols.h"
 
 extern int g_411d18;
@@ -8,6 +8,7 @@ extern unsigned short g_35c258[];
 #pragma push
 #pragma opt_strength_reduction off
 #pragma no_branch_likely on
+#pragma opt_rebuildconditionals off
 /* FUN_0012e930 0x12E930, 144 bytes */
 int FUN_0012e930(void)
 {
