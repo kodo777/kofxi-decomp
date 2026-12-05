@@ -882,7 +882,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 870 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | matched | src/fun_0020be50.c |
 | 871 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
 | 872 | 0x356c20 | challenge_judgeSideFlag08Then10 | 496 | leaf | - |  | matched | src/fun_00356c20.c |
-| 873 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | parked | parked tier 20261126-142500: 39.7% -> 91.2% (gain) / batch note: best 91.2%: optsweep pragma schedule off was a red herring (target fills delay slots; with it 40.2%). Win (39.7 -> 91.2): short x/y locals, compound o->x += x / -= x for o-relative cases, globals as o->x = g_cam.viewLeft + x (gives the dsll32/dsra32 16 exactly as target), each branch stores o->x/o->y directly, case source order 0,1,2,3, no pragma. Left: load order (target lhu mode, lh x, lh y, lhu t; ours y,t,x,mode), target does andi 0xffff on mode and tests t with plain beqz (ours the reverse: andi on t), default 'return 4' adds a stray b/nop (try dropping default). Next: unsigned short mode local declared first, t as int/unsigned, local order mode,x,y,t |
+| 873 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | matched | src/fun_0032b7c0.c |
 | 874 | 0x150570 | result_initStreakRankings | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 875 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 876 | 0x160790 | gfx_stepAlphaRamp | 576 | leaf | - |  | matched | src/fun_00160790.c |

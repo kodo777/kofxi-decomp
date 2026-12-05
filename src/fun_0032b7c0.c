@@ -1,6 +1,7 @@
-/* NON-MATCHING best attempt: best 91.2%: optsweep pragma schedule off was a red herring (target fills delay slots; with it 40.2%). Win (39.7 -> 91.2): short x/y locals, compound o->x += x / -= x for o-relative cases, globals as o->x = g_cam.viewLeft + x (gives the dsll32/dsra32 16 exactly as target), each branch stores o->x/o->y directly, case source order 0,1,2,3, no pragma. Left: load order (target lhu mode, lh x, lh y, lhu t; ours y,t,x,mode), target does andi 0xffff on mode and tests t with plain beqz (ours the reverse: andi on t), default 'return 4' adds a stray b/nop (try dropping default). Next: unsigned short mode local declared first, t as int/unsigned, local order mode,x,y,t */
 #include "symbols.h"
 #include "camera.h"
+
+#pragma opt_repositioncode on
 
 typedef struct { unsigned short a; unsigned short mode; short x; short y; } Arg0;
 typedef struct { short x; short y; char pad[0x74]; unsigned char f; } Arg1;
@@ -9,11 +10,12 @@ typedef struct { short x; short y; char pad[0x74]; unsigned char f; } Arg1;
 int FUN_0032b7c0(Arg0 *p, unsigned char *q)
 {
     Arg1 *o = (Arg1 *)q;
+    int t = p->a;
+    unsigned short mode = p->mode;
     short x = p->x;
     short y = p->y;
-    unsigned short t = p->a;
     if (q[628] & 2) {
-        switch (p->mode) {
+        switch (mode) {
         case 0:
             if (t != 0) {
                 o->x = x;
