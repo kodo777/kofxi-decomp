@@ -36,8 +36,8 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     } else {
         p->h43a = 0;
     }
-    p->h42e &= 0xfff;
-    if (p->h43a & ~p->h42e & 0xffff) {
+    p->outcodeIgnoreMask &= 0xfff;
+    if (p->h43a & ~p->outcodeIgnoreMask & 0xffff) {
         return p->jumpAnimId != 0xffff ? 0 : 0x20;
     }
     FUN_00142040(((char *)p));

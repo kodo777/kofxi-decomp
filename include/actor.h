@@ -156,28 +156,28 @@ typedef struct Actor {
     int            spawnArgY;      /* 0x3F4 was i3f4 (guess): Effect creation stores the second sign-extended position argument here, next to the one at 0x3F0. | 1 fn, census-uncertain (only propagated functions) */
     int            cmdScriptPtr;      /* 0x3F8 was i3f8 (likely): Pointer to the command script opcodes that FUN_00141cf0 executes each frame. | 4 fns, 1 seeded */
     int            cmdScriptNextPtr;      /* 0x3FC was i3fc (likely): Script pointer that bullet_requestStepAdvance copies into the executing pointer at 0x3F8. | 4 fns, 1 seeded */
-    unsigned short h400;      /* 0x400 2 fns, 1 seeded */
-    unsigned short h402;      /* 0x402 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h404;      /* 0x404 3 fns, 1 seeded */
-    unsigned short h406;      /* 0x406 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h408;      /* 0x408 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h40a;      /* 0x40A sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h40c;      /* 0x40C sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short scriptFrameCount;      /* 0x400 was h400 (confirmed): Frame counter incremented each command script run, cleared by bullet_cmdResetFrameCount and tested by the frame-count jump. | 2 fns, 1 seeded */
+    unsigned short randomWaitFrames;      /* 0x402 was h402 (likely): Random frame count picked by bullet_cmdJumpAfterRandomFrames and compared with the script frame counter. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short stepFrameCount;      /* 0x404 was h404 (likely): Counter cleared on each step advance, incremented per script run and used for periodic commands. | 3 fns, 1 seeded */
+    unsigned short scriptVar0;      /* 0x406 was h406 (likely): Element 0 of the script variable halfword array written by bullet_cmdSetVar and bullet_cmdSetVarRandom. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short scriptVar1;      /* 0x408 was h408 (likely): Element 1 of the script variable halfword array starting at 0x406. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short scriptVar2;      /* 0x40A was h40a (likely): Element 2 of the script variable halfword array starting at 0x406. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short scriptVar3;      /* 0x40C was h40c (likely): Element 3 of the script variable halfword array starting at 0x406. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad40e[0x410 - 0x40e];
-    int            i410;      /* 0x410 5 fns, 1 seeded */
-    unsigned short h414;      /* 0x414 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h416;      /* 0x416 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h418;      /* 0x418 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h41a;      /* 0x41A 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h41c;      /* 0x41C 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h41e;      /* 0x41E 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h420;      /* 0x420 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h422;      /* 0x422 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h424;      /* 0x424 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h426;      /* 0x426 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h428;      /* 0x428 1 fn, census-uncertain (only propagated functions) */
+    int            branchFlags;      /* 0x410 was i410 (likely): Conditional branch bits: low bits arm each condition, bits 17 and up request a step advance when its target is 0xFFFF. | 5 fns, 1 seeded */
+    unsigned short branchJumpId01;      /* 0x414 was h414 (likely): Jump target of conditional branch bit 0x01. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId02;      /* 0x416 was h416 (likely): Jump target of conditional branch bit 0x02. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId04;      /* 0x418 was h418 (likely): Jump target of conditional branch bit 0x04. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId08;      /* 0x41A was h41a (likely): Jump target of conditional branch bit 0x08. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short ownerJumpId10;      /* 0x41C was h41c (likely): Jump target of owner-conditional branch bit 0x10. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short ownerJumpId20;      /* 0x41E was h41e (likely): Jump target of owner-conditional branch bit 0x20. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned short ownerJumpId40;      /* 0x420 was h420 (likely): Jump target of owner-conditional branch bit 0x40. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short ownerJumpId80;      /* 0x422 was h422 (likely): Jump target of owner-conditional branch bit 0x80. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId100;      /* 0x424 was h424 (likely): Jump target of conditional branch bit 0x100. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId200;      /* 0x426 was h426 (likely): Jump target of conditional branch bit 0x200. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short branchJumpId400;      /* 0x428 was h428 (likely): Jump target of conditional branch bit 0x400. | 1 fn, census-uncertain (only propagated functions) */
     char           pad42a[0x42e - 0x42a];
-    unsigned short h42e;      /* 0x42E 3 fns, census-uncertain (only propagated functions) */
+    unsigned short outcodeIgnoreMask;      /* 0x42E was h42e (guess): Mask set by a script command; outcode bits not covered by it end the script run early in FUN_00144c70. | 3 fns, census-uncertain (only propagated functions) */
     short          s430;      /* 0x430 3 fns, census-uncertain (only propagated functions) */
     short          s432;      /* 0x432 3 fns, census-uncertain (only propagated functions) */
     short          s434;      /* 0x434 3 fns, census-uncertain (only propagated functions) */
