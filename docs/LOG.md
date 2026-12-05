@@ -1124,3 +1124,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   (fn.py peek picks listed rows only; `fn.py brief` shows the rescore reason and the pragma to try), phase 3 started. 0x167C40 and
   0x18AB50 are register-only and wait for the parked permuter first. The other 228 rows wait for a later phase.
 - test-batch on the phase-3 tools (only line, rescore reason in brief, members fixture): ALL PASS 172.
+- match: fun_00204510 (0x204510), parked 98.9 -> 99.7% with #pragma opt_optimizecontrolflow off (optsweep hint), -> 100% by writing the mode==0 early return as `if (a == b) ; else return;` (target beq-to-body + b-return instead of bne-to-return; also fixed the mode register).
