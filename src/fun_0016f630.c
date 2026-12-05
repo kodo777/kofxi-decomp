@@ -18,7 +18,7 @@ void actor_enterState44000ClearMember(int *arg)
     obj->state = obj->state & 0x80844001;
     obj->state |= 0x44000;
     obj->flipFlags |= 0x3C;
-    obj->h3a4 |= 0x80;
+    obj->collisionFlags |= 0x80;
     obj->flags270 &= 0x600;
     g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
     o = (unsigned char)((obj->id & 0xC) >> 2) * 0x248;

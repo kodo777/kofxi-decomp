@@ -29,6 +29,6 @@ void bullet_startPendingAnim(Actor *p)
     p->flags498 |= 0x20;
     p->flags490 &= ~1;
     p->flags490 &= ~2;
-    p->b3ec = 0;
+    p->moveAttrType = 0;
 }
 #pragma pop

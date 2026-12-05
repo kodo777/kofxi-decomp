@@ -27,8 +27,8 @@ void actor_enterState2000Slot64(int *arg)
     g_sides[i].b07 = 0;
     o->flags270 |= 0x4000;
     o->flipFlags |= 0x3C;
-    o->s39a = 600;
-    o->s39c = 600;
+    o->hitCheckTimer = 600;
+    o->catchCheckTimer = 600;
     actor_resetBranchContactState(o, i * 0x248, i);
     if (((short *)&((Row *)((char *)g_sides + 0x30))[(o->id & 0xC) >> 2])[(o->id & 0x30) >> 4] != 0) {
         ((T4d4 *)o)->h = 0;

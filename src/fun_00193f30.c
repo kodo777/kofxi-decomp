@@ -6,7 +6,7 @@ void actor_tickHitCheckTimer(Actor *p)
 {
     char *b = ((char *)p) + 0x314;
     char *a = ((char *)p) + 0x268;
-    short n = p->s39a;
+    short n = p->hitCheckTimer;
     if (n != 0 && !(*(int *)(a + 8) & 0xDB600)) {
         *(short *)(b + 0x86) = n - 1;
     }

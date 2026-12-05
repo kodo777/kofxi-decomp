@@ -27,32 +27,32 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
             if (!(a->flags494 & 0x8000000)) {
                 unsigned int w = a->w4a0;
                 if (w & 1) {
-                    a->s39a = 0;
-                    a->s39c = 0;
+                    a->hitCheckTimer = 0;
+                    a->catchCheckTimer = 0;
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x3d;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 8;
                     }
                 } else if (w & 2) {
-                    a->s39a = 0;
-                    a->s39c = 0;
+                    a->hitCheckTimer = 0;
+                    a->catchCheckTimer = 0;
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x3e;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 8;
                     }
                 } else if (w & 4) {
-                    a->s39a = 0;
-                    a->s39c = 0;
+                    a->hitCheckTimer = 0;
+                    a->catchCheckTimer = 0;
                     actor_clearGuardCancelRequests(a);
                     s0 = 0xa7;
                     if (g_gameMode == 7 && ((a->id & 0xc) >> 2) == g_9e9720) {
                         g_challenge.w0c |= 4;
                     }
                 } else if (w & 8) {
-                    a->s39a = 0;
-                    a->s39c = 0;
+                    a->hitCheckTimer = 0;
+                    a->catchCheckTimer = 0;
                     a->b507 = side_getShiftMember((a->id & 0xc) >> 2, 0);
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
@@ -60,8 +60,8 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
                         g_challenge.w0c |= 2;
                     }
                 } else if (w & 0x10) {
-                    a->s39a = 0;
-                    a->s39c = 0;
+                    a->hitCheckTimer = 0;
+                    a->catchCheckTimer = 0;
                     a->b507 = side_getShiftMember((a->id & 0xc) >> 2, 1);
                     actor_clearGuardCancelRequests(a);
                     s0 = 0x46;
@@ -73,8 +73,8 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
         }
     }
     if (s0 != 0xffff) {
-        a->s39a = 0;
-        a->s39c = 8;
+        a->hitCheckTimer = 0;
+        a->catchCheckTimer = 8;
         actor_setColorEffect(a, 1, 8);
     }
     return s0;

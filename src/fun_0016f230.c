@@ -22,8 +22,8 @@ void actor_enterState2000Slot65(int *arg)
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
-    obj->s39a = 4;
-    obj->s39c = 4;
+    obj->hitCheckTimer = 4;
+    obj->catchCheckTimer = 4;
     actor_resetBranchContactState(obj, i * 0x248, i);
     FUN_00141b90(obj);
 }

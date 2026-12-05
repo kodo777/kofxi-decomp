@@ -125,37 +125,37 @@ typedef struct Actor {
     unsigned char  dealtContactRequest;      /* 0x35C was b35c (likely): Set from the contact record on the actor that made the contact; bullet_handleContact processes it when it is 1. | 2 fns, census-uncertain (only propagated functions) */
     unsigned char  dealtContactKind;      /* 0x35D was b35d (guess): Second byte of the same request, used by bullet_handleContact as the activation move kind of the contact. | 2 fns, census-uncertain (only propagated functions) */
     char           pad35e[0x35f - 0x35e];
-    unsigned char  b35f;      /* 0x35F sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  dealtContactParam;      /* 0x35F was b35f (guess): Fourth byte of the dealt contact request, copied from the second box byte in the catch record and cleared with the request. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad360[0x364 - 0x360];
-    int            i364;      /* 0x364 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b368;      /* 0x368 1 fn, census-uncertain (only propagated functions) */
+    int            dealtContactTarget;      /* 0x364 was i364 (likely): Other actor of the dealt contact request; bullet_handleContact and actor_checkContactType2 store it as the contact object. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  dealtContactAttackId;      /* 0x368 was b368 (guess): actor_applyAttackEntry takes this byte (minus 0x70 in the bullet handlers) as the attack entry index. | 1 fn, census-uncertain (only propagated functions) */
     char           pad369[0x36c - 0x369];
-    unsigned char  b36c;      /* 0x36C 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b36d;      /* 0x36D sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  takenContactRequest;      /* 0x36C was b36c (likely): Request byte of the second contact group, tested for 1 or 2 by the contact handlers and cleared after use. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  takenContactKind;      /* 0x36D was b36d (likely): Second byte of the received request, passed to actor_applyHitEntry as the hit entry index. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad36e[0x36f - 0x36e];
-    unsigned char  b36f;      /* 0x36F sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  takenContactParam;      /* 0x36F was b36f (guess): Fourth byte of the received request, parallel to the fourth byte of the dealt request and cleared with it. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad370[0x374 - 0x370];
-    int            i374;      /* 0x374 1 fn, census-uncertain (only propagated functions) */
+    int            takenContactSource;      /* 0x374 was i374 (likely): Other actor of the received request; the handlers store it as the contact object and credit it the hit bonus. | 1 fn, census-uncertain (only propagated functions) */
     char           pad378[0x39a - 0x378];
-    short          s39a;      /* 0x39A 6 fns, 4 seeded */
-    short          s39c;      /* 0x39C 6 fns, 4 seeded */
-    unsigned char  b39e;      /* 0x39E 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b39f;      /* 0x39F 3 fns, census-uncertain (only propagated functions) */
+    short          hitCheckTimer;      /* 0x39A was s39a (likely): Countdown ticked by actor_tickHitCheckTimer and used by the attack box check. | 6 fns, 4 seeded */
+    short          catchCheckTimer;      /* 0x39C was s39c (likely): Countdown ticked by actor_tickCatchCheckTimer and used by the catch box check. | 6 fns, 4 seeded */
+    unsigned char  boxActiveBits;      /* 0x39E was b39e (likely): Box bits decoded from each animation frame, ANDed with the mask at 0x39F to decide which box checks run. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  boxArmedMask;      /* 0x39F was b39f (guess): Mask ANDed with the frame's box bits; its low six bits are set again when a new animation starts. | 3 fns, census-uncertain (only propagated functions) */
     char           pad3a0[0x3a1 - 0x3a0];
-    unsigned char  b3a1;      /* 0x3A1 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  boxModeBits;      /* 0x3A1 was b3a1 (guess): Frame-decoded bit pairs; bits 2-3 select the handler run by actor_runBoxMaskHandlerBits23. | 1 fn, census-uncertain (only propagated functions) */
     char           pad3a2[0x3a4 - 0x3a2];
-    unsigned short h3a4;      /* 0x3A4 lhu/sh; |= 0x80 by FUN_0016f320 (confirmed u16, meaning unknown) */
+    unsigned short collisionFlags;      /* 0x3A4 was h3a4 (guess): Bit word reset with the hit work; mask 0x38 disables push and box handlers set or clear its other bits. | lhu/sh; |= 0x80 by FUN_0016f320 (confirmed u16, meaning unknown) */
     char           pad3a6[0x3df - 0x3a6];
     unsigned char  b3df;      /* 0x3DF 1 fn, census-uncertain (only propagated functions) */
     char           pad3e0[0x3e9 - 0x3e0];
-    unsigned char  b3e9;      /* 0x3E9 1 fn, 1 seeded */
+    unsigned char  childSignalBits;      /* 0x3E9 was b3e9 (guess): Cleared each script step on fighters and ORed into the owner's byte by child objects. | 1 fn, 1 seeded */
     char           pad3ea[0x3ec - 0x3ea];
-    unsigned char  b3ec;      /* 0x3EC 3 fns, census-uncertain (only propagated functions) */
+    unsigned char  moveAttrType;      /* 0x3EC was b3ec (confirmed): Stores the actor_getAnimAttrType result (0x00 to 0x60) of the started move, used to class contacts and hit bonuses. | 3 fns, census-uncertain (only propagated functions) */
     char           pad3ed[0x3f0 - 0x3ed];
-    int            i3f0;      /* 0x3F0 1 fn, census-uncertain (only propagated functions) */
-    int            i3f4;      /* 0x3F4 1 fn, census-uncertain (only propagated functions) */
-    int            i3f8;      /* 0x3F8 4 fns, 1 seeded */
-    int            i3fc;      /* 0x3FC 4 fns, 1 seeded */
+    int            spawnArgX;      /* 0x3F0 was i3f0 (guess): Effect and bullet creation store a sign-extended position argument here; branch state reset clears it. | 1 fn, census-uncertain (only propagated functions) */
+    int            spawnArgY;      /* 0x3F4 was i3f4 (guess): Effect creation stores the second sign-extended position argument here, next to the one at 0x3F0. | 1 fn, census-uncertain (only propagated functions) */
+    int            cmdScriptPtr;      /* 0x3F8 was i3f8 (likely): Pointer to the command script opcodes that FUN_00141cf0 executes each frame. | 4 fns, 1 seeded */
+    int            cmdScriptNextPtr;      /* 0x3FC was i3fc (likely): Script pointer that bullet_requestStepAdvance copies into the executing pointer at 0x3F8. | 4 fns, 1 seeded */
     unsigned short h400;      /* 0x400 2 fns, 1 seeded */
     unsigned short h402;      /* 0x402 sign unknown, 1 fn, census-uncertain (only propagated functions) */
     unsigned short h404;      /* 0x404 3 fns, 1 seeded */

@@ -15,7 +15,7 @@ void FUN_0016f320(int *arg)
     i = (obj->id & 0xc) >> 2;
     obj->state |= 0xc000;
     obj->flipFlags |= 0x3c;
-    obj->h3a4 |= 0x80;
+    obj->collisionFlags |= 0x80;
     g_sides[i].h36 = 600;
     obj->flags270 = 4;
     actor_resetBranchContactState(obj);
