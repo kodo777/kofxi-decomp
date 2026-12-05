@@ -12,7 +12,7 @@ int actor_getHorizontalMoveIndex(char *arg0)
     } else if (flags & 0x40000000) {
         r = 2;
     } else {
-        int v = ((Actor *)arg0)->s18;
+        int v = ((Actor *)arg0)->velX;
         if (v < 0) {
             r = 2;
         } else {

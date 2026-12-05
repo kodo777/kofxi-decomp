@@ -10,7 +10,7 @@ void actor_updateTurnFlag(Actor *obj)
     short a, b;
     obj->flags498 &= ~1;
     b = *p;
-    a = obj->s000;
+    a = obj->posX;
     if (a != b) {
         if (obj->b8c & 2) {
             if (b > a) {

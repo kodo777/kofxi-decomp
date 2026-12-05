@@ -28,13 +28,13 @@ int actor_checkCommandsFlag2000(Actor *a)
     } else if (f & 0x800) {
         s2 = 4;
     }
-    if (a->i01c != 0) {
+    if (a->velY != 0) {
         s1 = (unsigned char)actor_getHorizontalMoveIndex(((char *)a));
     } else {
         s1 = (unsigned char)pad_getHorizontalDirIndex(pad_getSlotButtonsAndDir(actor_getPadSlot(a->id)));
     }
     s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
-    if (a->i01c == 0 && a->i024 == 0 && (unsigned short)s0 != 0xFFFF) {
+    if (a->velY == 0 && a->accelY == 0 && (unsigned short)s0 != 0xFFFF) {
         actor_loadJumpVelocity(a->hea, s1, s2, ((char *)a));
     }
     return s0;

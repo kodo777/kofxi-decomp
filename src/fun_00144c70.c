@@ -25,8 +25,8 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     }
     actor_stepAnim(((char *)p), b);
     {
-        short dy = p->s002 - p->s436;
-        p->s430 += (short)(p->s000 - p->s434);
+        short dy = p->posY - p->s436;
+        p->s430 += (short)(p->posX - p->s434);
         p->s432 += dy;
     }
     actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->b8c);

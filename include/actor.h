@@ -10,29 +10,29 @@
 #define ACTOR_H
 
 typedef struct Actor {
-    short          s000;      /* 0x000 11 fns, 1 seeded */
-    short          s002;      /* 0x002 16 fns, 8 seeded */
-    float          f004;      /* 0x004 4 fns, 4 seeded */
+    short          posX;      /* 0x000 was s000 (confirmed): Integer X position: movement integrates into it and the edge tests compare it with the stage and camera left/right margins. | 11 fns, 1 seeded */
+    short          posY;      /* 0x002 was s002 (confirmed): Integer Y position: movement integrates into it and the edge tests compare it with the top and bottom margins. | 16 fns, 8 seeded */
+    float          drawDepth;      /* 0x004 was f004 (guess): Float lowered by 0.001 per frame by the ghost tasks, apparently to order the afterimage in drawing. | 4 fns, 4 seeded */
     char           pad008[0x00a - 0x008];
-    unsigned short h00a;      /* 0x00A sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h00c;      /* 0x00C sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h00e;      /* 0x00E sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h010;      /* 0x010 sign unknown, 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h012;      /* 0x012 sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h014;      /* 0x014 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short prevPosX;      /* 0x00A was h00a (likely): actor_updatePosition saves posX here before stepping the movement vector. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short prevPosY;      /* 0x00C was h00c (likely): actor_updatePosition saves posY here before stepping the movement vector. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short movedPosX;      /* 0x00E was h00e (guess): Copy of posX taken right after the movement step in actor_updatePosition; also rewritten after the camera offset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short movedPosY;      /* 0x010 was h010 (guess): Copy of posY taken right after the movement step in actor_updatePosition. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short anchorPosX;      /* 0x012 was h012 (guess): Copy of posX that is held when bit 0x80 of the byte at 0x287 is set. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short anchorPosY;      /* 0x014 was h014 (guess): Copy of posY that is held when bit 0x40 of the byte at 0x287 is set. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad016[0x018 - 0x016];
-    int            s18;       /* 0x018 lw; sign gives the facing-like result 1/2 of actor_getHorizontalMoveIndex when no state bit decides (confirmed int, meaning guess) */
-    int            i01c;      /* 0x01C 5 fns, census-uncertain (only propagated functions) */
-    int            i020;      /* 0x020 1 fn, census-uncertain (only propagated functions) */
-    int            i024;      /* 0x024 2 fns, census-uncertain (only propagated functions) */
-    int            i028;      /* 0x028 1 fn, census-uncertain (only propagated functions) */
-    int            i02c;      /* 0x02C 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b030;      /* 0x030 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b031;      /* 0x031 2 fns, census-uncertain (only propagated functions) */
+    int            velX;       /* 0x018 was s18 (confirmed): 16.16 X velocity added (doubled, signed by facing) to the position by actor_stepMoveVector. | lw; sign gives the facing-like result 1/2 of actor_getHorizontalMoveIndex when no state bit decides (confirmed int, meaning guess) */
+    int            velY;      /* 0x01C was i01c (confirmed): 16.16 Y velocity added to the Y position by actor_stepMoveVector; its sign gates the top and bottom edge tests. | 5 fns, census-uncertain (only propagated functions) */
+    int            accelX;      /* 0x020 was i020 (confirmed): Added to the X velocity each step by actor_stepMoveVector. | 1 fn, census-uncertain (only propagated functions) */
+    int            accelY;      /* 0x024 was i024 (confirmed): Added to the Y velocity each step by actor_stepMoveVector. | 2 fns, census-uncertain (only propagated functions) */
+    int            stepX;      /* 0x028 was i028 (likely): One-shot whole-pixel X displacement, applied (doubled, signed by facing) and then zeroed by actor_stepMoveVector. | 1 fn, census-uncertain (only propagated functions) */
+    int            stepY;      /* 0x02C was i02c (likely): One-shot whole-pixel Y displacement, applied and then zeroed by actor_stepMoveVector. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  moveFlagsX;      /* 0x030 was b030 (likely): X movement mode bits in actor_stepMoveVector: 0x10 swing, 2 friction, 1 acceleration. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  moveFlagsY;      /* 0x031 was b031 (likely): Y movement mode bits in actor_stepMoveVector: 0x10 swing, 2 friction, 1 acceleration. | 2 fns, census-uncertain (only propagated functions) */
     char           pad032[0x034 - 0x032];
-    int            i034;      /* 0x034 1 fn, census-uncertain (only propagated functions) */
-    int            i038;      /* 0x038 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h03c;      /* 0x03C sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    int            frictionX;      /* 0x034 was i034 (likely): Fixed-point factor the X velocity is multiplied by when X move flag bit 2 is set. | 1 fn, census-uncertain (only propagated functions) */
+    int            frictionY;      /* 0x038 was i038 (likely): Fixed-point factor the Y velocity is multiplied by when Y move flag bit 2 is set. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short activePosX;      /* 0x03C was h03c (guess): Copy of posX updated only while the X acceleration or friction move flags are set (also rewritten after the camera offset). | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     unsigned short h03e;      /* 0x03E sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad040[0x048 - 0x040];
     int            i048;      /* 0x048 2 fns, census-uncertain (only propagated functions) */
