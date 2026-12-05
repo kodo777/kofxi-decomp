@@ -35,7 +35,7 @@ int actor_getSlotCancelCondition(Actor *p, int m)
     if ((m & 0x400) && (p->flags494 & 0x20000) && (p->flags490 & 2)) {
         return 0x400;
     }
-    if ((m & 0x200) && (p->flags494 & 0x20000) && (p->flags490 & 2) && !(p->i49c & 0x80000)) {
+    if ((m & 0x200) && (p->flags494 & 0x20000) && (p->flags490 & 2) && !(p->restrictFlags & 0x80000)) {
         return 0x200;
     }
     if ((m & 0x80) && (p->flags494 & 0x4000)) {

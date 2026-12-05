@@ -7,7 +7,7 @@ int actor_isAirJumpBlocked(char *p)
 {
     int v;
     char c;
-    if (!(((Actor *)p)->b4a4 & 0x40)) return -1;
+    if (!(((Actor *)p)->abilityFlags & 0x40)) return -1;
     if (((Actor *)p)->flags490 & 3) return -1;
     if (((Actor *)p)->flags494 & 0x08000400) return -1;
     v = ((Actor *)p)->state;

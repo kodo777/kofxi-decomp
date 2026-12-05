@@ -22,7 +22,7 @@ void actor_applyPendingStockGains(Actor *o)
                 if (g_gameMode == 13 && versus_clampedDiff(side) >= 5) {
                     p[0x34 / 2] = 0;
                 }
-                if (!(o->i49c & 0x4000000)) {
+                if (!(o->restrictFlags & 0x4000000)) {
                     *(int *)(sp + 0x38) += p[0x34 / 2];
                 } else {
                     if (p[0x34 / 2] <= 0) {

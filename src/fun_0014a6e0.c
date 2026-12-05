@@ -13,14 +13,14 @@ void bullet_applyFlagBranches(Actor *p)
     if (p->branchFlags & 0x80000) bullet_requestStepAdvance((Actor *)(((char *)p)));
     if (p->branchFlags & 0x100000) bullet_requestStepAdvance((Actor *)(((char *)p)));
     if (p->branchFlags & 0x2000000) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x100) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x200) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x400) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x800) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x1000) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x2000) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x4000) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->h46c & 0x8000) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->i474 & 1) bullet_requestStepAdvance((Actor *)(((char *)p)));
-    if (p->i474 & 2) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x100) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x200) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x400) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x800) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x1000) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x2000) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x4000) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->edgeBranchFlags & 0x8000) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->condAdvanceFlags & 1) bullet_requestStepAdvance((Actor *)(((char *)p)));
+    if (p->condAdvanceFlags & 2) bullet_requestStepAdvance((Actor *)(((char *)p)));
 }

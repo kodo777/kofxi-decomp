@@ -13,5 +13,5 @@ unsigned char FUN_0018acd0(char *a)
     if (((Actor *)a)->state & 0x76000) {
         return 0;
     }
-    return ((((Actor *)a)->w4a0 & 0x1F) != 0) ^ 1;
+    return ((((Actor *)a)->guardCancelFlags & 0x1F) != 0) ^ 1;
 }

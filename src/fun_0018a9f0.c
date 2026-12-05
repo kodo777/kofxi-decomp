@@ -14,10 +14,10 @@ int side_getShiftTarget(Actor *a0, int a1)
         return 0xFF;
     }
     idx = ((unsigned)(a0->id & 0xC) >> 2) & 0xFF;
-    if (a0->i49c & 0x2000000) {
+    if (a0->restrictFlags & 0x2000000) {
         return 0xFF;
     }
-    if (a0->i49c & 0x20000000) {
+    if (a0->restrictFlags & 0x20000000) {
         return 0xFF;
     }
     if (g_1d4d918 & 0x10100) {

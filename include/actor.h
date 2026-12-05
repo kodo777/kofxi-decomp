@@ -199,34 +199,34 @@ typedef struct Actor {
     unsigned short frontEdgeMargin;      /* 0x452 was h452 (confirmed): Margin distance argument of bullet_isPastFrontEdge for this actor. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short pointTopJumpId;      /* 0x454 was h454 (confirmed): Jump target taken when the side point actor passes bullet_isPastTopEdge. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short pointTopUseStage;      /* 0x456 was h456 (confirmed): Stage-versus-camera selector of the point actor top edge test. | 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h458;      /* 0x458 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h45a;      /* 0x45A 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h45c;      /* 0x45C 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h45e;      /* 0x45E 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h460;      /* 0x460 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h462;      /* 0x462 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h464;      /* 0x464 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h466;      /* 0x466 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h468;      /* 0x468 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h46a;      /* 0x46A 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h46c;      /* 0x46C 5 fns, 1 seeded; also accessed as 1,2 bytes */
+    unsigned short pointTopMargin;      /* 0x458 was h458 (confirmed): Margin argument of the point actor's bullet_isPastTopEdge test in actor_checkFlagBranches. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBottomJumpId;      /* 0x45A was h45a (confirmed): Jump target returned when the side point actor passes bullet_isPastBottomEdge. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBottomUseStage;      /* 0x45C was h45c (confirmed): Stage-versus-camera selector argument of the point actor bottom edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBottomMargin;      /* 0x45E was h45e (confirmed): Margin argument of the point actor bottom edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBackJumpId;      /* 0x460 was h460 (confirmed): Jump target returned when the side point actor passes bullet_isPastBackEdge. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBackUseStage;      /* 0x462 was h462 (confirmed): Stage-versus-camera selector argument of the point actor back edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointBackMargin;      /* 0x464 was h464 (confirmed): Margin argument of the point actor back edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointFrontJumpId;      /* 0x466 was h466 (confirmed): Jump target returned when the side point actor passes bullet_isPastFrontEdge. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointFrontUseStage;      /* 0x468 was h468 (confirmed): Stage-versus-camera selector argument of the point actor front edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pointFrontMargin;      /* 0x46A was h46a (confirmed): Margin argument of the point actor front edge test. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short edgeBranchFlags;      /* 0x46C was h46c (confirmed): Low byte arms the eight edge tests and bits 0x100..0x8000 record those that passed with target 0xFFFF. | 5 fns, 1 seeded; also accessed as 1,2 bytes */
     char           pad46e[0x470 - 0x46e];
-    int            i470;      /* 0x470 3 fns, 1 seeded */
-    int            i474;      /* 0x474 4 fns, 1 seeded */
-    int            i478;      /* 0x478 2 fns, census-uncertain (only propagated functions) */
-    int            i47c;      /* 0x47C 2 fns, census-uncertain (only propagated functions) */
+    int            condBranchFlags;      /* 0x470 was i470 (likely): Bit 1 and bit 2 arm the two opponent-relative conditional branches tested by actor_checkFlagBranches. | 3 fns, 1 seeded */
+    int            condAdvanceFlags;      /* 0x474 was i474 (likely): Bits 1/2 are set when an armed condition passes with target 0xFFFF, and bullet_applyFlagBranches then advances the step. | 4 fns, 1 seeded */
+    int            oppBranchArgs;      /* 0x478 was i478 (likely): Script argument pointer stored by the command at 0x143C60 and read for conditional branch 1 (opponent X position test). | 2 fns, census-uncertain (only propagated functions) */
+    int            oppOffsetBranchArgs;      /* 0x47C was i47c (confirmed): Script argument pointer stored by bullet_cmdSetOpponentOffsetBranchX and passed to actor_isPastOpponentOffsetX. | 2 fns, census-uncertain (only propagated functions) */
     char           pad480[0x482 - 0x480];
-    unsigned short h482;      /* 0x482 1 fn, 1 seeded */
+    unsigned short subScriptId;      /* 0x482 was h482 (likely): Taken from the anim script entry of the current frame and passed to FUN_00141ca0 to select the sub script. | 1 fn, 1 seeded */
     char           pad484[0x48c - 0x484];
     unsigned int   state;     /* 0x48C state bit word: each state entry masks it and sets its own bit(s); tested by actor_isTurnMoveBlocked etc. (confirmed u32, meaning likely) */
     unsigned int   flags490;  /* 0x490 bits 3 / 0x2000 block state changes in actor_isWallJumpBlocked, actor_checkMove8 (confirmed u32, meaning unknown) */
     unsigned int   flags494;  /* 0x494 bits 0x200 / 0x08000400 block state changes in actor_checkMove4FlagGuard, actor_isWallJumpBlocked (confirmed u32, meaning unknown) */
     unsigned int   flags498;  /* 0x498 |= 0x10000000 by actor_enterStateFlag10000000 (confirmed u32, meaning unknown) */
-    int            i49c;      /* 0x49C 8 fns, census-uncertain (only propagated functions) */
-    unsigned int   w4a0;      /* 0x4A0 low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
-    unsigned char  b4a4;      /* 0x4A4 bits 0x80 / 0x40 tested by actor_isWallJumpBlocked / actor_isAirJumpBlocked (confirmed u8) */
+    int            restrictFlags;      /* 0x49C was i49c (likely): Bits disable move attribute classes, character shifting, stock gains and gauge changes. | 8 fns, census-uncertain (only propagated functions) */
+    unsigned int   guardCancelFlags;      /* 0x4A0 was w4a0 (likely): Low five bits are guard cancel requests consumed by actor_tryGuardCancelCommands; bit 0x20 is also used elsewhere. | low 5 bits tested by FUN_0018acd0 (confirmed u32, meaning unknown) */
+    unsigned char  abilityFlags;      /* 0x4A4 was b4a4 (likely): Loaded from a per-character battle table; bit 0x40 permits air jumps and bit 0x80 wall jumps. | bits 0x80 / 0x40 tested by actor_isWallJumpBlocked / actor_isAirJumpBlocked (confirmed u8) */
     char           pad4a5[0x4ba - 0x4a5];
-    unsigned short h4ba;      /* 0x4BA sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short gaugeLockTimer;      /* 0x4BA was h4ba (confirmed): Counted down by actor_tickGaugeLockTimer, which keeps the gauge lock flag set while it runs. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad4bc[0x4d4 - 0x4bc];
     short          s4d4;      /* 0x4D4 14 fns, 14 seeded */
     char           pad4d6[0x4da - 0x4d6];

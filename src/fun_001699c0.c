@@ -25,7 +25,7 @@ unsigned short actor_tryGuardCancelCommands(Actor *a)
                 s0 = FUN_001684e0(a, s_3628c0, 7, 0);
             }
             if (!(a->flags494 & 0x8000000)) {
-                unsigned int w = a->w4a0;
+                unsigned int w = a->guardCancelFlags;
                 if (w & 1) {
                     a->hitCheckTimer = 0;
                     a->catchCheckTimer = 0;

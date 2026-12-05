@@ -8,15 +8,15 @@ int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned ch
     unsigned char k = actor_getAnimAttrType(a->charId, a->animScriptSet, b) & 0xf0;
     if (g_gameMode == 7) {
         if ((((a->id) & 0xc) >> 2) == g_9e9720) {
-            a->i49c |= g_challenge.b44;
+            a->restrictFlags |= g_challenge.b44;
             if (g_challenge.b0b != 0) {
-                a->i49c &= ~1;
+                a->restrictFlags &= ~1;
             }
         }
     }
     switch (k) {
     case 0:
-        if (a->i49c & 1) {
+        if (a->restrictFlags & 1) {
             if (g_gameMode == 7 && g_challenge.b0b == 0) {
                 if (b != 0 && b != 4 && b != 6) return 1;
             } else {
@@ -25,10 +25,10 @@ int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned ch
         }
         break;
     case 0x10:
-        if (a->i49c & 2) return 1;
+        if (a->restrictFlags & 2) return 1;
         break;
     case 0x20:
-        if (a->i49c & 4) {
+        if (a->restrictFlags & 4) {
             if (g_gameMode == 7 && g_challenge.b0b == 0 && g_challenge.b00 == 1 && a->b3df != 0) {
                 if (b != 0xb0 && b != 0x5e && b != 0xb1 && b != 0x61) return 1;
             } else {
@@ -37,16 +37,16 @@ int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned ch
         }
         break;
     case 0x30:
-        if (a->i49c & 8) return 1;
+        if (a->restrictFlags & 8) return 1;
         break;
     case 0x40:
-        if (a->i49c & 0x10) return 1;
+        if (a->restrictFlags & 0x10) return 1;
         break;
     case 0x50:
-        if (a->i49c & 0x20) return 1;
+        if (a->restrictFlags & 0x20) return 1;
         break;
     case 0x60:
-        if (a->i49c & 0x40) return 1;
+        if (a->restrictFlags & 0x40) return 1;
         break;
     }
     if (d & 2) {
