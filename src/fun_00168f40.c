@@ -35,7 +35,7 @@ int actor_checkCommandsFlag2000(Actor *a)
     }
     s0 = (unsigned short)FUN_001684e0(((char *)a), g_362d50[(unsigned char)s2][(unsigned char)s1], g_362d90[(unsigned char)s2][(unsigned char)s1], 0);
     if (a->velY == 0 && a->accelY == 0 && (unsigned short)s0 != 0xFFFF) {
-        actor_loadJumpVelocity(a->hea, s1, s2, ((char *)a));
+        actor_loadJumpVelocity(a->charId, s1, s2, ((char *)a));
     }
     return s0;
 }

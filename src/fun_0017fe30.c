@@ -8,7 +8,7 @@ extern int side_setH12(unsigned int a, unsigned short v);
 /* desc: Reads an entry from the actor's own character table, updates side flags and returns its animation id. */
 short actor_applyAttackEntry(Actor *obj, int unused, unsigned char idx, short *out)
 {
-    short *e = (short *)(actor_getCharHitTable(obj->hea) + idx * 6);
+    short *e = (short *)(actor_getCharHitTable(obj->charId) + idx * 6);
     unsigned short f = *out = e[0];
     side_setH12(obj->id, ((unsigned short)(side_getH12(obj->id) | 0x10)) & 0xdfdf);
     if ((unsigned short)f & 0x80)

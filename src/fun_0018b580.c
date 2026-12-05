@@ -5,6 +5,6 @@
 /* desc: Flips the actor's facing bit and clears state bit 0. */
 void actor_turnAround(char *p)
 {
-    ((Actor *)p)->b8c ^= 2;
+    ((Actor *)p)->flipFlags ^= 2;
     ((Actor *)p)->state &= ~1;
 }

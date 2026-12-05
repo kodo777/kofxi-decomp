@@ -15,7 +15,7 @@ short actor_applyHitEntry(Actor *a, unsigned char b, unsigned char c, unsigned s
 {
     char *p = side_getPointActor(a->id);
     int k = (unsigned char)p[0x378];
-    short *e = (short *)(actor_getCharHitTable(a->hea, b) + c * 6);
+    short *e = (short *)(actor_getCharHitTable(a->charId, b) + c * 6);
     unsigned short f;
     unsigned char t;
     f = *out = e[0];

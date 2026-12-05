@@ -7,7 +7,7 @@ extern unsigned short *actor_getCharBattleTable(int a, int b);
  * button. */
 int actor_isOpponentBeyondButtonRange(Actor *obj, unsigned short flags)
 {
-    unsigned short *p = actor_getCharBattleTable(obj->hea, 5);
+    unsigned short *p = actor_getCharBattleTable(obj->charId, 5);
     unsigned char idx;
     if (flags & 0x100) idx = 0;
     else if (flags & 0x200) idx = 1;

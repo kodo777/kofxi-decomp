@@ -29,7 +29,7 @@ int FUN_00144c70(void *unused, Actor *p, int b)
         p->s430 += (short)(p->posX - p->s434);
         p->s432 += dy;
     }
-    actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->b8c);
+    actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->flipFlags);
     actor_stepShake(((char *)p) + 0x5f8);
     if (p->id & 0x1e03c00) {
         p->h43a = FUN_00142040(((char *)p));
@@ -38,7 +38,7 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     }
     p->h42e &= 0xfff;
     if (p->h43a & ~p->h42e & 0xffff) {
-        return p->h0f2 != 0xffff ? 0 : 0x20;
+        return p->jumpAnimId != 0xffff ? 0 : 0x20;
     }
     FUN_00142040(((char *)p));
     callQueueB_flush(((char *)p));

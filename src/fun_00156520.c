@@ -13,7 +13,7 @@ int fx_stepFrame(int unused, Actor *p, int v)
 {
     actor_updateAnimFreeze(((char *)p), v);
     actor_stepAnim(((char *)p), v);
-    actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->b8c);
+    actor_updatePosition(((char *)p), ((char *)p) + 0x268, p->flipFlags);
     actor_stepShake((short *)(((char *)p) + 0x5F8));
     callQueueB_flush(((char *)p));
     callQueueA_flush(((char *)p));

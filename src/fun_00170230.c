@@ -17,7 +17,7 @@ void actor_enterState20000TimedRefill(int *arg)
     actor_clearStateEntryFlags(obj);
     obj->state &= 0x80800001;
     obj->state |= 0x20000;
-    obj->b8c &= 0xc3;
+    obj->flipFlags &= 0xc3;
     i = (obj->id & 0xc) >> 2;
     *(short *)((char *)&g_sides[0].h36 + i * 0x248) = 600;
     *(short *)((char *)&g_sides[0].h2e + i * 0x248) = 1200;

@@ -26,7 +26,7 @@ void actor_enterState4000Slot55(int *arg)
     *(short *)&((Row *)((char *)g_sides + 0x2e))[k] = 1200;
     obj->state |= 0x4000;
     actor_loadVelAccel(0xF300, 0, 0xC00, 0xF600, (int)obj);
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     obj->h3a4 |= 0x80;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;

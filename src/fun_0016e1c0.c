@@ -27,7 +27,7 @@ void actor_enterState2000Slot52(int *arg)
     side = actor_getSide(obj->id) & 0xFF;
     g_sides[side].b07 = 0;
     obj->flags270 |= 0x4000;
-    obj->b8c |= 0x3c;
+    obj->flipFlags |= 0x3c;
     actor_resetBranchContactState(obj);
     if (g_sides[(obj->id & 0xc) >> 2].h30[(obj->id & 0x30) >> 4] != 0) {
         obj->s4d4 = 0;

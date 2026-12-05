@@ -14,7 +14,7 @@ void FUN_0016f320(int *arg)
     obj->state &= 0x8080c001;
     i = (obj->id & 0xc) >> 2;
     obj->state |= 0xc000;
-    obj->b8c |= 0x3c;
+    obj->flipFlags |= 0x3c;
     obj->h3a4 |= 0x80;
     g_sides[i].h36 = 600;
     obj->flags270 = 4;

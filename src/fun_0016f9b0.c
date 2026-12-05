@@ -25,7 +25,7 @@ void actor_enterState12000Timed(int *arg)
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     obj->flags270 |= 0x4000;
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);
 }

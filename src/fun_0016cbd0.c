@@ -18,7 +18,7 @@ void actor_enterState20000800(int *arg)
     obj->state &= 0x80800801;
     obj->state |= 0x800;
     obj->state |= 0x20000000;
-    actor_loadJumpVelocity(obj->hea, 1, 4, obj);
+    actor_loadJumpVelocity(obj->charId, 1, 4, obj);
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;

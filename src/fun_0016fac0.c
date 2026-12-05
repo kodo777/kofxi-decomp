@@ -15,7 +15,7 @@ void actor_enterState12000GroundRefillClear8c(int *arg)
     actor_beginStateEntry(obj);
     obj->state = obj->state & 0x80812001;
     obj->state |= 0x12000;
-    obj->b8c &= 0xC3;
+    obj->flipFlags &= 0xC3;
     *(short *)((char *)obj + 2) = 0x2A0;
     obj->flags270 &= 0x600;
     g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;

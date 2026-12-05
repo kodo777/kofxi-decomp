@@ -26,7 +26,7 @@ void actor_enterState2000Slot64(int *arg)
     i = actor_getSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
     o->flags270 |= 0x4000;
-    o->b8c |= 0x3C;
+    o->flipFlags |= 0x3C;
     o->s39a = 600;
     o->s39c = 600;
     actor_resetBranchContactState(o, i * 0x248, i);

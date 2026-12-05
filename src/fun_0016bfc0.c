@@ -18,7 +18,7 @@ void actor_enterState40000080(int *arg0)
     t = s->state & 0xA0800080;
     s->state = t;
     s->state = t | 0x40000080;
-    actor_loadJumpVelocity(s->hea, 2, 0, s);
+    actor_loadJumpVelocity(s->charId, 2, 0, s);
     s->flags270 &= 0x600;
     side = actor_getSide(s->id) & 0xFF;
     g_sides[side].b07 = 0;

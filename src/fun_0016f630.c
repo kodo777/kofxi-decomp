@@ -17,14 +17,14 @@ void actor_enterState44000ClearMember(int *arg)
     actor_beginStateEntry(obj);
     obj->state = obj->state & 0x80844001;
     obj->state |= 0x44000;
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     obj->h3a4 |= 0x80;
     obj->flags270 &= 0x600;
     g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
     o = (unsigned char)((obj->id & 0xC) >> 2) * 0x248;
     *(short *)((char *)&g_sides[0].h2e + o) = 1200;
     actor_resetBranchContactState(obj);
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     stage_setSideFlag((obj->id & 0xC) >> 2, 0);
     *((char *)&g_sides[0].member[0].m18 + ((obj->id & 0xC) >> 2) * 0x248 + (((obj->id & 0x30) >> 4) << 5)) = 0;
     *((char *)&g_sides[0].member[0].m19 + ((obj->id & 0xC) >> 2) * 0x248 + (((obj->id & 0x30) >> 4) << 5)) = 0;

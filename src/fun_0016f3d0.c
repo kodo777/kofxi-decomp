@@ -25,7 +25,7 @@ void actor_enterState12000ToolBack(int *arg)
     g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
     g_sides[j].h2e = 1200;
     obj->flags270 |= 0x4000;
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     actor_resetBranchContactState(obj);
     fx_createToolBackTask(obj);
     FUN_00141b90(obj);

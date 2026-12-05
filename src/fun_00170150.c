@@ -19,7 +19,7 @@ void actor_enterState20000SideRefill(int *arg)
     t = obj->state & 0x80800001;
     obj->state = t;
     obj->state = t | 0x20000;
-    obj->b8c |= 0x3c;
+    obj->flipFlags |= 0x3c;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;

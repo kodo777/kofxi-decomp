@@ -25,7 +25,7 @@ void actor_resetBranchState(Actor *a0)
     unsigned char i;
     unsigned short *t;
 
-    a0->h0f2 = 0xFFFF;
+    a0->jumpAnimId = 0xFFFF;
     a0->h43a = 0;
     i = 0;
     do {

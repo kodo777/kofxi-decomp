@@ -33,34 +33,34 @@ typedef struct Actor {
     int            frictionX;      /* 0x034 was i034 (likely): Fixed-point factor the X velocity is multiplied by when X move flag bit 2 is set. | 1 fn, census-uncertain (only propagated functions) */
     int            frictionY;      /* 0x038 was i038 (likely): Fixed-point factor the Y velocity is multiplied by when Y move flag bit 2 is set. | 1 fn, census-uncertain (only propagated functions) */
     unsigned short activePosX;      /* 0x03C was h03c (guess): Copy of posX updated only while the X acceleration or friction move flags are set (also rewritten after the camera offset). | sign unknown, 2 fns, census-uncertain (only propagated functions) */
-    unsigned short h03e;      /* 0x03E sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short activePosY;      /* 0x03E was h03e (likely): actor_updatePosition copies posY here only while the Y acceleration or friction move flags are set, mirroring activePosX. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad040[0x048 - 0x040];
-    int            i048;      /* 0x048 2 fns, census-uncertain (only propagated functions) */
-    int            i04c;      /* 0x04C 2 fns, census-uncertain (only propagated functions) */
+    int            posFracX;      /* 0x048 was i048 (confirmed): actor_stepMoveVector combines it as the low 16 bits with posX and stores the remainder back; bullet_placeAtOwner zeroes it when setting posX. | 2 fns, census-uncertain (only propagated functions) */
+    int            posFracY;      /* 0x04C was i04c (confirmed): actor_stepMoveVector combines it as the low 16 bits with posY and stores the remainder back; bullet_placeAtOwner zeroes it when setting posY. | 2 fns, census-uncertain (only propagated functions) */
     int            i050;      /* 0x050 1 fn, census-uncertain (only propagated functions) */
     int            i054;      /* 0x054 1 fn, census-uncertain (only propagated functions) */
-    short          s058;      /* 0x058 1 fn, census-uncertain (only propagated functions) */
-    short          s05a;      /* 0x05A 1 fn, census-uncertain (only propagated functions) */
-    int            i05c;      /* 0x05C 1 fn, census-uncertain (only propagated functions) */
-    int            i060;      /* 0x060 1 fn, census-uncertain (only propagated functions) */
+    short          swingRangeX;      /* 0x058 was s058 (likely): In X swing mode its magnitude bounds swingOffsetX and its sign, flipped at the bound, gives the swing direction. | 1 fn, census-uncertain (only propagated functions) */
+    short          swingRangeY;      /* 0x05A was s05a (likely): In Y swing mode its magnitude bounds swingOffsetY and its sign, flipped at the bound, gives the swing direction. | 1 fn, census-uncertain (only propagated functions) */
+    int            swingOffsetX;      /* 0x05C was i05c (likely): Accumulates the signed X velocity in swing mode and is compared against the X swing range to reverse direction. | 1 fn, census-uncertain (only propagated functions) */
+    int            swingOffsetY;      /* 0x060 was i060 (likely): Accumulates the signed Y velocity in swing mode and is compared against the Y swing range to reverse direction. | 1 fn, census-uncertain (only propagated functions) */
     char           pad064[0x068 - 0x064];
-    int            i068;      /* 0x068 1 fn, census-uncertain (only propagated functions) */
-    int            i06c;      /* 0x06C 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b070;      /* 0x070 1 fn, census-uncertain (only propagated functions) */
+    int            extraValue;      /* 0x068 was i068 (guess): A third fixed-point value that actor_stepMoveVector either scales by i074 or advances by i06c each step; what it drives is unknown. | 1 fn, census-uncertain (only propagated functions) */
+    int            extraDelta;      /* 0x06C was i06c (guess): Added to the value at 0x068 each step by actor_stepMoveVector when the byte at 0x070 is zero. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  useExtraFactor;      /* 0x070 was b070 (guess): Nonzero makes actor_stepMoveVector multiply the value at 0x068 by the factor at 0x074 instead of adding the delta at 0x06C. | 1 fn, census-uncertain (only propagated functions) */
     char           pad071[0x074 - 0x071];
-    int            i074;      /* 0x074 1 fn, census-uncertain (only propagated functions) */
+    int            extraFactor;      /* 0x074 was i074 (guess): Fixed-point factor applied to the value at 0x068 when the byte at 0x070 is nonzero. | 1 fn, census-uncertain (only propagated functions) */
     char           pad078[0x08c - 0x078];
-    unsigned char  b8c;       /* 0x08C lbu/sb; |= 0x3C by FUN_0016f320/actor_enterState20000SideRefill, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
+    unsigned char  flipFlags;       /* 0x08C was b8c (likely): Mask 2 mirrors X (facing, toggled on turn-around) and mask 1 mirrors Y in bullet_placeAtOwner and the movement step. | lbu/sb; |= 0x3C by FUN_0016f320/actor_enterState20000SideRefill, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
     char           pad08d[0x090 - 0x08d];
-    float          f090;      /* 0x090 2 fns, census-uncertain (only propagated functions) */
+    float          scaleX;      /* 0x090 was f090 (guess): Float multiplied into an X distance limit before comparing it with the distance to the opponent. | 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];
     unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through side_getOpponentIndex to the g_sides index (type confirmed, meaning likely) */
     char           pad0e0[0x0ea - 0x0e0];
-    unsigned short hea;       /* 0x0EA lhu; first argument of actor_loadJumpVelocity in the state entries (confirmed u16, meaning unknown) */
-    unsigned short h0ec;      /* 0x0EC 4 fns, 1 seeded */
-    unsigned short h0ee;      /* 0x0EE 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h0f0;      /* 0x0F0 5 fns, 2 seeded */
-    unsigned short h0f2;      /* 0x0F2 8 fns, 2 seeded */
+    unsigned short charId;       /* 0x0EA was hea (likely): Used as the character index for the script base, animation scripts and character battle tables. | lhu; first argument of actor_loadJumpVelocity in the state entries (confirmed u16, meaning unknown) */
+    unsigned short animId;      /* 0x0EC was h0ec (likely): bullet_startPendingAnim installs the pending id here and it indexes the current animation's frame attributes. | 4 fns, 1 seeded */
+    unsigned short prevAnimId;      /* 0x0EE was h0ee (likely): bullet_startPendingAnim saves the old animation id here before installing the new one. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short pendingAnimId;      /* 0x0F0 was h0f0 (confirmed): Holds the animation id that bullet_startPendingAnim consumes and then resets to 0xFFFF. | 5 fns, 2 seeded */
+    unsigned short jumpAnimId;      /* 0x0F2 was h0f2 (likely): actor_requestScriptJump stores a target here that the control task later moves into the pending animation id, with 0xFFFF meaning none. | 8 fns, 2 seeded */
     unsigned short h0f4;      /* 0x0F4 sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad0f6[0x0f7 - 0x0f6];
     unsigned char  b0f7;      /* 0x0F7 6 fns, 1 seeded */

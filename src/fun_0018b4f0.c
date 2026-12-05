@@ -12,7 +12,7 @@ void actor_updateTurnFlag(Actor *obj)
     b = *p;
     a = obj->posX;
     if (a != b) {
-        if (obj->b8c & 2) {
+        if (obj->flipFlags & 2) {
             if (b > a) {
                 return;
             }

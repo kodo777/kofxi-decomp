@@ -5,7 +5,7 @@
 /* desc: Returns whether the move's attribute class is disabled for the actor and no allow flag overrides it. */
 int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned char d)
 {
-    unsigned char k = actor_getAnimAttrType(a->hea, a->b0f7, b) & 0xf0;
+    unsigned char k = actor_getAnimAttrType(a->charId, a->b0f7, b) & 0xf0;
     if (g_gameMode == 7) {
         if ((((a->id) & 0xc) >> 2) == g_9e9720) {
             a->i49c |= g_challenge.b44;

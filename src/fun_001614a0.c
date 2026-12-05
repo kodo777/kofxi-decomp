@@ -17,7 +17,7 @@ void actor_updatePosition(Actor *a, char *b, unsigned char mode)
         a->activePosX = a->posX;
     }
     if (a->moveFlagsY & 3) {
-        a->h03e = a->posY;
+        a->activePosY = a->posY;
     }
     if ((*(unsigned char *)(b + 0x1f) & 0x80) == 0) {
         a->anchorPosX = a->posX;

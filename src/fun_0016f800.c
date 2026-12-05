@@ -29,8 +29,8 @@ void actor_enterState44000StageFlag(int *arg)
     g_sides[j].h2e = 1200;
     obj->flags270 |= 0x4000;
     actor_resetBranchContactState(obj, j, 1200, i);
-    obj->b8c |= 0x3C;
-    obj->b8c |= 0x80;
+    obj->flipFlags |= 0x3C;
+    obj->flipFlags |= 0x80;
     stage_setSideFlag((obj->id & 0xC) >> 2, 0);
     g_sides[(obj->id & 0xC) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;
     g_sides[(obj->id & 0xC) >> 2].member[(obj->id & 0x30) >> 4].m19 = 0;

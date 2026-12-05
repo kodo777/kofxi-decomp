@@ -8,7 +8,7 @@ int actor_stepAnim(Actor *p, int a1)
 {
     char *q = ((char *)p) + 0x268;
     if (p->flags270 & 8) {
-        actor_applyAnimRequest(q, actor_getCharScriptBase(p->hea));
+        actor_applyAnimRequest(q, actor_getCharScriptBase(p->charId));
     }
     actor_tickAnimScript(((char *)p), a1);
     return 0;

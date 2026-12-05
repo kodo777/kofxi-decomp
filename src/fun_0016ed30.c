@@ -18,7 +18,7 @@ void actor_enterState2000Slot61(int *arg)
     o->state &= 0x80802001;
     *(short *)&((Row *)((char *)g_sides + 0x2e))[(o->id & 0xC) >> 2] = 1200;
     o->state |= 0x2000;
-    o->b8c &= 0xC3;
+    o->flipFlags &= 0xC3;
     *(short *)((char *)o + 2) = 0x2a0;
     o->flags270 &= 0x600;
     i = actor_getSide(o->id) & 0xff;

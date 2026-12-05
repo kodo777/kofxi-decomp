@@ -18,7 +18,7 @@ void actor_enterState44000EmptyMember(int *arg)
     obj->state = obj->state & 0x80844001;
     obj->state |= 0x44000;
     actor_loadVelAccel(0xF300, 0, 0xC00, 0xF600, (int)obj);
-    obj->b8c |= 0x3C;
+    obj->flipFlags |= 0x3C;
     obj->h3a4 |= 0x80;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;

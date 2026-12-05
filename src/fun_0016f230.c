@@ -17,7 +17,7 @@ void actor_enterState2000Slot65(int *arg)
     obj->state = obj->state & 0x80802001;
     g_sides[(obj->id & 0xC) >> 2].h2e = 1200;
     obj->state |= 0x2000;
-    obj->b8c &= 0xC3;
+    obj->flipFlags &= 0xC3;
     *(short *)((char *)obj + 2) = 0x2A0;
     obj->flags270 &= 0x600;
     i = actor_getSide(obj->id) & 0xff;

@@ -13,7 +13,7 @@ void actor_enterState20000Flag800000(int *arg)
     unsigned char i;
     actor_clearStateEntryFlags(obj);
     obj->state |= 0x20000;
-    obj->b8c &= 0xc3;
+    obj->flipFlags &= 0xc3;
     obj->flags498 |= 0x800000;
     obj->flags270 &= 0x600;
     *((unsigned char *)&g_sides[0].b07 + (actor_getSide(obj->id) & 0xff) * 0x248) = 0;

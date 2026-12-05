@@ -14,7 +14,7 @@ void actor_enterState20000KeepStateRefill(int *arg)
     unsigned char j;
     actor_clearStateEntryFlags(obj);
     obj->state |= 0x20000;
-    obj->b8c &= 0xC3;
+    obj->flipFlags &= 0xC3;
     j = (obj->id & 0xC) >> 2;
     g_sides[j].h36 = 600;
     g_sides[j].h2e = 1200;

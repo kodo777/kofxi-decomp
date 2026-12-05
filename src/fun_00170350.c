@@ -13,7 +13,7 @@ void actor_enterState20000Flag1000000(int *arg)
     unsigned char i;
     actor_clearStateEntryFlags(obj);
     obj->state |= 0x20000;
-    obj->b8c &= 0xc3;
+    obj->flipFlags &= 0xc3;
     obj->flags498 |= 0x01000000;
     i = (obj->id & 0xc) >> 2;
     /* best attempt 99.7%: only the order of `li t0,600` vs `addiu v1,%lo(g_9bdb80)` differs */

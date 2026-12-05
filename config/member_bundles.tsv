@@ -1,6 +1,6 @@
 # member naming bundles (scripts/membername.py): id struct status renames members
 m001	Actor	done	20	s000,s002,f004,h00a,h00c,h00e,h010,h012,h014,s18,i01c,i020,i024,i028,i02c,b030,b031,i034,i038,h03c
-m002	Actor	todo	0	h03e,i048,i04c,i050,i054,s058,s05a,i05c,i060,i068,i06c,b070,i074,b8c,f090,hea,h0ec,h0ee,h0f0,h0f2
+m002	Actor	done	18	h03e,i048,i04c,i050,i054,s058,s05a,i05c,i060,i068,i06c,b070,i074,b8c,f090,hea,h0ec,h0ee,h0f0,h0f2
 m003	Actor	todo	0	h0f4,b0f7,i200,b204,s20c,i214,b25d,b260,b264,h266,h274,h276,b27a,b27b,b27c,b27d,b280,b281,b282,b283
 m004	Actor	todo	0	b285,b287,h288,b28a,b2ae,b2b8,b2d6,b2e0,b2fe,b308,s33c,s33e,b340,b341,b342,b343,b344,c345,b35c,b35d
 m005	Actor	todo	0	b35f,i364,b368,b36c,b36d,b36f,i374,s39a,s39c,b39e,b39f,b3a1,h3a4,b3df,b3e9,b3ec,i3f0,i3f4,i3f8,i3fc
