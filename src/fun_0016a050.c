@@ -12,7 +12,6 @@ typedef struct T16a050 {
     unsigned char b24;
     char pad25[0x30 - 0x25];
 } T16a050;
-/* com_inputCharCommand 0x16A050, 464 bytes */
 extern char s_362dd0[];
 extern void actor_loadCharCmdEntry(int a, int b, T16a050 *c);
 extern unsigned short *file_getGamePlayPack5Entry5(void);
@@ -21,6 +20,9 @@ int pad_feedSlotCommand(int a0, int a1, unsigned short a2, int a3);
 int pad_feedSlotStep(int a0, int idx, unsigned short flags, int x);
 int pad_appendInputScript(PadSlot *p, unsigned short *q, int flag);
 
+/* com_inputCharCommand 0x16A050, 464 bytes */
+/* desc: Feeds the pad input for one character command record, either mashing its button or picking one of its allowed buttons at
+ * random. */
 void com_inputCharCommand(int a0, int a1, int a2)
 {
     T16a050 t;
@@ -83,6 +85,7 @@ int pad_feedSlotCommand(int a0, int a1, unsigned short a2, int a3)
   pad_feedSlotStep(a0, 0, a2 & 0x3f00, a3);
   return 0;
 }
+/* pad_feedSlotStep 0x16A310, 192 bytes */
 /* desc: Converts a direction index to direction bits, merges the buttons and writes that input to the pad slot. */
 int pad_feedSlotStep(int a0, int idx, unsigned short flags, int x)
 {
@@ -113,6 +116,7 @@ int pad_feedSlotStep(int a0, int idx, unsigned short flags, int x)
     FUN_00173330(a0, (unsigned short)((flags & 0x3f00) | v), x);
     return 1;
 }
+/* pad_appendInputScript 0x16A3D0, 640 bytes */
 /* desc: Appends the entries of an input script to a slot's two input ring buffers, recursing once for a marked entry. */
 int pad_appendInputScript(PadSlot *p, unsigned short *q, int flag)
 {

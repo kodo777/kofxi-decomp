@@ -1,6 +1,5 @@
 #include "symbols.h"
 extern unsigned char tbl_3dc870[];
-/* com_getThreatRangeLimit 0x13E1D0, 48 bytes */
 extern unsigned char g_3dc970[];
 extern char *g_415ca8;
 extern unsigned char *com_getDecisionTable(int a, int b);
@@ -17,6 +16,7 @@ unsigned char com_getReactionScriptId(char *a);
 int com_getOpponentMoveId(char *a);
 unsigned char com_getMoveRangeLimit(int a);
 
+/* com_getThreatRangeLimit 0x13E1D0, 48 bytes */
 /* desc: Looks up the range-band limit for the attacker's current move id, defaulting to 3. */
 int com_getThreatRangeLimit(int a0, char *a1)
 {
@@ -26,6 +26,7 @@ int com_getThreatRangeLimit(int a0, char *a1)
     }
     return v;
 }
+/* com_rollDecision 0x13E200, 128 bytes */
 /* desc: Random yes/no check against the probability byte for a decision category at the current AI level. */
 int com_rollDecision(unsigned char *a)
 {
@@ -36,6 +37,7 @@ int com_rollDecision(unsigned char *a)
     p += (int)a + g_415cc0 * 9;
     return (int)*p >= (int)(256.0f * rand_unitFloat());
 }
+/* com_pickWeightedChoice 0x13E280, 192 bytes */
 /* desc: Picks one of n choices by weighted random from an AI data table row for the current AI level. */
 int com_pickWeightedChoice(int a, int n)
 {
@@ -65,6 +67,7 @@ int com_pickWeightedChoice(int a, int n)
     }
     return i;
 }
+/* com_pickCounterAttackType 0x13E340, 256 bytes */
 /* desc: Picks one of four counter attacks by random weights chosen from the attacker's move class. */
 int com_pickCounterAttackType(unsigned char *p)
 {
@@ -95,6 +98,7 @@ int com_pickCounterAttackType(unsigned char *p)
     if (i >= 4) i = 3;
     return i;
 }
+/* com_getScriptWaitFrames 0x13E440, 176 bytes */
 /* desc: Converts a wait operand into a frame count, randomised for the higher operand values. */
 int com_getScriptWaitFrames(int a)
 {
@@ -111,6 +115,7 @@ int com_getScriptWaitFrames(int a)
     }
     return r;
 }
+/* com_getGuardDecisionTime 0x13E4F0, 80 bytes */
 /* desc: Reads the guard decision timer length for the current AI level from the AI data table. */
 unsigned char com_getGuardDecisionTime(void)
 {
@@ -123,6 +128,7 @@ unsigned char com_getGuardDecisionTime(void)
         return *(unsigned char *)((int)p + off);
     }
 }
+/* com_getReactionScriptId 0x13E540, 160 bytes */
 /* desc: Chooses the id used to select a script from the opponent's move, returning 0xFF when none applies. */
 unsigned char com_getReactionScriptId(char *a)
 {
@@ -140,6 +146,7 @@ unsigned char com_getReactionScriptId(char *a)
     }
     return r;
 }
+/* com_getOpponentMoveId 0x13E5E0, 192 bytes */
 /* desc: Returns the opponent's current move id, with special cases and a height-range filter. */
 int com_getOpponentMoveId(char *a)
 {
@@ -169,6 +176,7 @@ int com_getOpponentMoveId(char *a)
         return r & 0xff;
     }
 }
+/* com_getMoveRangeLimit 0x13E6A0, 32 bytes */
 /* desc: Returns the range-band limit table entry for a move id. */
 unsigned char com_getMoveRangeLimit(int a)
 {

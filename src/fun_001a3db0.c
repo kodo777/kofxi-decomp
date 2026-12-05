@@ -1,5 +1,4 @@
 #include "symbols.h"
-/* file_loadDataSync 0x1A3DB0, 384 bytes */
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
@@ -19,6 +18,7 @@ int file_findDiscEntry(int path, int *o1, int *o2, int *o3);
 void sys_waitDiscReady(void);
 int file_getDiscFileSize(int arg);
 
+/* file_loadDataSync 0x1A3DB0, 384 bytes */
 /* desc: Looks up a file under DATA in the disc table, reads it synchronously into a buffer and returns its size. */
 int file_loadDataSync(void *path, int base)
 {
@@ -59,6 +59,7 @@ found:
     } while (FUN_0011c658() != 0);
     return (int)(g_366de0[i].nsect.d << 11);
 }
+/* file_loadDataFile 0x1A3F30, 416 bytes */
 /* desc: looks up a DATA file in the disc table, reads its sectors and decompresses it into the destination buffer */
 int file_loadDataFile(char *path, int base, int off)
 {
@@ -107,6 +108,7 @@ int file_loadDataFile(char *path, int base, int off)
     } while (FUN_0011c658() != 0);
     return file_decompressLz(adr, base);
 }
+/* file_loadCompressedDataSync 0x1A40D0, 416 bytes */
 /* desc: Reads a compressed DATA file to the end of a buffer, decompresses it to the start and returns the output size. */
 int file_loadCompressedDataSync(char *path, int base, int off)
 {
@@ -172,6 +174,7 @@ int file_findDiscEntry(int path, int *o1, int *o2, int *o3)
     *o3 = 0;
     return -1;
 }
+/* sys_waitDiscReady 0x1A4330, 64 bytes */
 /* desc: Spins on library status calls until they report ready, during soft reset and scene system release. */
 void sys_waitDiscReady(void)
 {
@@ -181,6 +184,7 @@ void sys_waitDiscReady(void)
         FUN_0011b970(0);
     } while (FUN_0011c658() != 1);
 }
+/* file_getDiscFileSize 0x1A4370, 128 bytes */
 /* desc: Looks up a DATA file in the disc file table and returns its size in bytes rounded to sectors. */
 int file_getDiscFileSize(int arg)
 {

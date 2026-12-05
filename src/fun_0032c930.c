@@ -1,6 +1,5 @@
 #include "symbols.h"
 extern int g_9bd3a0;
-/* file_LoadFileLoop 0x32C930, 272 bytes */
 #pragma pack(1)
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
@@ -47,6 +46,7 @@ void file_LoadFileTask(int *a0);
 void file_LoadBcccFileDecodeLoop(int *arg);
 void file_LoadBcccFileReadLoop(int *a0);
 
+/* file_LoadFileLoop 0x32C930, 272 bytes */
 void file_LoadFileLoop(int *a0)
 {
 	Obj *o = *(Obj **)((char *)a0 + 16);
@@ -75,6 +75,7 @@ void file_LoadFileLoop(int *a0)
 		}
 	}
 }
+/* file_LoadFileTask 0x32CA40, 352 bytes */
 void file_LoadFileTask(int *a0)
 {
 	Obj *o;
@@ -120,6 +121,7 @@ void file_LoadFileTask(int *a0)
 		}
 	}
 }
+/* file_LoadBcccFileDecodeLoop 0x32CBA0, 176 bytes */
 void file_LoadBcccFileDecodeLoop(int *arg)
 {
 	Ctx *c = (Ctx *)arg[4];
@@ -139,6 +141,7 @@ void file_LoadBcccFileDecodeLoop(int *arg)
 		task_destroy(arg);
 	}
 }
+/* file_LoadBcccFileReadLoop 0x32CC50, 384 bytes */
 void file_LoadBcccFileReadLoop(int *a0)
 {
 	int sp4c, sp48, sp44;

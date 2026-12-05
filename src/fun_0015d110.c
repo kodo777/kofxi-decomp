@@ -10,7 +10,6 @@ typedef struct Obj {
     signed char b49;
     signed char b4a;
 } Obj;
-/* fx_createToolBackStripeTask 0x15D110, 1088 bytes */
 #include "camera.h"
 extern signed char g_9b4074;
 extern float g_360d50;
@@ -31,6 +30,7 @@ void fx_createToolBackStripeTask(float arg, signed char side);
 void fx_toolBackTask(int *arg);
 void fx_createToolBackTask(Actor *o);
 
+/* fx_createToolBackStripeTask 0x15D110, 1088 bytes */
 /* desc: task_create of the stripe task named TOOL_BACK, builds its four vertices for either side */
 void fx_createToolBackStripeTask(float arg, signed char side)
 {
@@ -72,6 +72,7 @@ void fx_createToolBackStripeTask(float arg, signed char side)
         }
     }
 }
+/* fx_toolBackTask 0x15D550, 576 bytes */
 /* desc: TOOL_BACK task: pulses the gradient background and spawns stripes in stages */
 void fx_toolBackTask(int *arg)
 {
@@ -133,6 +134,7 @@ void fx_toolBackTask(int *arg)
         task_destroy();
     }
 }
+/* fx_createToolBackTask 0x15D790, 496 bytes */
 /* desc: creates the TOOL_BACK background task for an actor's side if not already active */
 void fx_createToolBackTask(Actor *o)
 {

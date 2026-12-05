@@ -1,7 +1,6 @@
 #include "symbols.h"
 #include "camera.h"
 #include "stage.h"
-/* stage_createTasks 0x150CC0, 432 bytes */
 typedef struct { unsigned short id; short x, y; unsigned short v6, v8, va; unsigned char bc, bd, be, bf, b10, b11; } PanelRec;
 typedef struct { unsigned char f; short x, y; } Pt;
 typedef struct { unsigned short a, b; int c[4]; } Q;
@@ -68,6 +67,7 @@ void stage_createPanelTasks(Task *arg);
 void stage_PanelTask(void *arg0);
 void stage_createObjectTasks(void *arg);
 
+/* stage_createTasks 0x150CC0, 432 bytes */
 /* desc: stage setup: camera home, fade colors, background tasks including "Snow" and "LensFlare" */
 void stage_createTasks(void)
 {
@@ -101,6 +101,7 @@ void stage_createTasks(void)
         task_create(stage_ModelDrawTask, " \0\0\0", 39, 0, 0); /* " " at 8 alignment: CW aligns a string of <= 4 bytes to 4, 5+ to 8 */
     }
 }
+/* stage_setQuadUvs 0x150E70, 112 bytes */
 /* desc: Computes texture coordinates from a source rectangle and texture size and writes them to a four-vertex quad. */
 void stage_setQuadUvs(float *p, float a, float b, float c, float d, float e, float f)
 {
@@ -126,6 +127,7 @@ void stage_setQuadUvs(float *p, float a, float b, float c, float d, float e, flo
     ((int *)p)[26] = -1;
     ((int *)p)[27] = 0;
 }
+/* stage_setQuadColors 0x150EE0, 64 bytes */
 /* desc: Writes four corner colours with a shared alpha into a four-vertex quad. */
 void stage_setQuadColors(int *p, int a, int b, int c, int d, unsigned int e)
 {
@@ -163,6 +165,7 @@ void stage_calcParallaxPos(int idx, unsigned char *p, short *b, short *out) {
     out[0] = x + b[1];
     out[1] = y + b[2];
 }
+/* stage_createPanelTasks 0x151110, 1472 bytes */
 /* desc: creates the "STAGE COLOR" and "STAGE PANEL" tasks from the stage records */
 void stage_createPanelTasks(Task *arg)
 {
@@ -283,6 +286,7 @@ void stage_PanelTask(void *arg0) {
         stage_drawPanelQuad(&o->a4, (char *)o + 0xC, o->b3, 0, o->f4, o->f8);
     }
 }
+/* stage_createObjectTasks 0x151820, 592 bytes */
 /* desc: creates one stage object task per record in stage data chunk 11 */
 void stage_createObjectTasks(void *arg)
 {
