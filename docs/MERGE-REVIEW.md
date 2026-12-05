@@ -199,7 +199,7 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x32A740-0x32B7C0 | 44 | obj | obj_animIsLastFrameDone .. obj_scriptOpJumpIfParentVar | - |
 | 0x32B9C0-0x32C490 | 16 | obj | obj_scriptOpToggleFlipX .. obj_scriptOpStartDirectorCtrl | - |
 | 0x32C610-0x32C790 | 3 | obj | obj_scriptOpJumpIfPlayerCrossedX .. obj_scriptOpJumpIfDirectorDone | - |
-| 0x32C790-0x32D0A0 | 13 | file | file_resetPackSlots .. file_buildCharaUniPath | 0x32C930-0x32CDD0 all matched |
+| 0x32C790-0x32D0A0 | 10 | file | file_resetPackSlots .. file_buildCharaUniPath | 0x32C930-0x32CDD0 all matched |
 | 0x32D1D0-0x32D410 | 7 | file | file_freePackSlot5 .. file_findFreeCharaCacheSlot | - |
 | 0x32FAF0-0x32FCD0 | 3 | scene | scene_MainMenu_C .. scene_MainMenu_E | - |
 | 0x32FCD0-0x3300B0 | 6 | menu | menu_createBackdropTask .. menu_createLastItemTask | - |
@@ -246,4 +246,4 @@ Look for string/constant sharing or data order the tool missed before merging on
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched |
 
-239 runs, 1900 units.
+239 runs, 1897 units.
