@@ -1,1 +1,5 @@
 # addr	name	description: naming descriptions kept here instead of a /* desc: */ comment, because the comment changes that unit's code generation (scripts/naming.py desc_guard)
+0x32c930	file_LoadFileLoop	State of the LoadFile task that waits for the disc read, retries on error and reports completion. (merged file src/fun_0032c930.c is kept <= 4088 bytes: docs/TOOLS.md "Source file size")
+0x32ca40	file_LoadFileTask	First state of the LoadFile task: looks up the file, gets the destination block and starts the read. (merged file kept <= 4088 bytes)
+0x32cba0	file_LoadBcccFileDecodeLoop	State of the LoadBCCCFile task that processes the loaded data in 0x40000-byte steps until done, then frees the temporary buffer. (merged file kept <= 4088 bytes)
+0x32cc50	file_LoadBcccFileReadLoop	State of the LoadBCCCFile task that waits for the read, allocates the output from the header size and starts decoding. (merged file kept <= 4088 bytes)

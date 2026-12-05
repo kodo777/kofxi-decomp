@@ -3,5 +3,7 @@
 fun_00187ce0
 fun_001986e0
 fun_00204be0
-fun_0032cc50
 fun_00335bf0
+# fun_0032c930 (merged 0x32C930-0x32CDD0, 2026-12-06): file_LoadBcccFileReadLoop (0x32CC50) has the s0/s1 swap in a file >= 4089 bytes at
+# every pad; the merged file (tabs, desc texts in config/naming_desc.tsv) is 3748 bytes and matches at the default pad 930.
+fun_0032c930

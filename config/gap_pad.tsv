@@ -1,3 +1,2 @@
 # Per-unit GAP_ENV_PAD (read by scripts/gap.sh; default 930). unit<TAB>pad<TAB>reason. Rules (docs/TOOLS.md): only for a unit that fails at
 # 930 and matches at the pad, with the evidence as the reason; a merged file has one pad (its unit); agents never edit this file (batch.sh reverts it).
-fun_0032cc50	400	saved attempt has the s0/s1 swap at 930 (27 of 96 words differ) and is byte-identical at 0..680 (scan 2026-11-29); 400 is mid-window

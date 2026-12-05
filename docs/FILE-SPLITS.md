@@ -74,12 +74,12 @@ its results are in config/merge_attempts.tsv, and name-prefix runs (no layout ev
 
 The T-item ranges are all merged (2026-12-04, docs/PASS-PLAN.md "Status after T3, T4 and T6"): 0x1A3DB0-0x1A43F0 (6, T3 FileEnt),
 0x16A050-0x16A650 (4, T4 PadSlot; `--no-strings`, caller `unsigned short c`), 0x15D110-0x15D980 (3, T6 V4/Obj), 0x150CC0-0x151A70 (7, T6
-PanelRec/ObjRec and casts; the 2-byte " " literal written `" \0\0\0"` for its 8-byte alignment). Still open: 0x32C930-0x32CDD0
-(`file_findDiscEntry` void/int declaration conflict, config/merge_attempts.tsv).
+PanelRec/ObjRec and casts; the 2-byte " " literal written `" \0\0\0"` for its 8-byte alignment). Merged later (2026-12-06): 0x32C930-0x32CDD0
+(the void/int declaration was not the blocker: see the table below).
 
 | Range | Functions | Disagreement | Fix |
 |---|---|---|---|
-| 0x32C930-0x32CDD0 | 4 | `extern void file_findDiscEntry();` vs `extern int file_findDiscEntry();` (both tried: no match; compile error with void) | not yet |
+| 0x32C930-0x32CDD0 | 4 | not the declaration (`int` alone gives the same code for 0x32C930): three units defined their own `struct Obj` (one task object; unified to the 0x32CC50 one, `cnt` = `v38`), and 0x32CC50 has the s0/s1 swap in a file >= 4089 bytes at every pad, so the merged file is kept at 3748 bytes (tab indentation, desc texts in config/naming_desc.tsv) and listed in config/size_small.txt | merged 2026-12-06 |
 
 filemerge tries each unit's variant of a disagreeing declaration (up to 16 combinations) and `make verify` decides. The eight T-item
 ranges failed in every combination: CW rejects the implicit pointer conversions, and the return-type cases change code.
