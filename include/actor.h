@@ -265,32 +265,32 @@ typedef struct Actor {
     int            branchEntryBits;      /* 0x538 was i538 (confirmed): The two header words of the current branch script entry, decoded as flag bits by actor_loadBranchEntry. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short branchSpriteAnimId;      /* 0x53C was h53c (confirmed): Sprite animation id read from the branch entry and passed to actor_requestSpriteAnim. | 1 fn, census-uncertain (only propagated functions) */
     char           pad53e[0x540 - 0x53e];
-    unsigned char  b540;      /* 0x540 sign unknown, 3 fns, 1 seeded */
+    unsigned char  branchCondCount;      /* 0x540 was b540 (confirmed): Number of entries in the first branch callback list, which actor_runBranchCallbacks iterates in its default mode. | sign unknown, 3 fns, 1 seeded */
     char           pad541[0x544 - 0x541];
-    int            i544;      /* 0x544 3 fns, 1 seeded */
-    int            i548;      /* 0x548 1 fn, census-uncertain (only propagated functions) */
-    int            i54c;      /* 0x54C 1 fn, census-uncertain (only propagated functions) */
-    int            i550;      /* 0x550 1 fn, census-uncertain (only propagated functions) */
-    int            i554;      /* 0x554 1 fn, census-uncertain (only propagated functions) */
-    int            i558;      /* 0x558 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b55c;      /* 0x55C sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    int            branchCond0;      /* 0x544 was i544 (confirmed): Entry 0 of the first branch condition callback list built by actor_loadBranchEntry and run by actor_runBranchCallbacks. | 3 fns, 1 seeded */
+    int            branchCond1;      /* 0x548 was i548 (confirmed): Entry 1 of the first branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCond2;      /* 0x54C was i54c (confirmed): Entry 2 of the first branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCond3;      /* 0x550 was i550 (confirmed): Entry 3 of the first branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCond4;      /* 0x554 was i554 (confirmed): Entry 4 of the first branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCond5;      /* 0x558 was i558 (confirmed): Entry 5 of the first branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  branchCondAltCount;      /* 0x55C was b55c (confirmed): Number of entries in the second branch callback list, run by actor_runBranchCallbacks when mode is 1. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad55d[0x560 - 0x55d];
-    int            i560;      /* 0x560 1 fn, census-uncertain (only propagated functions) */
-    int            i564;      /* 0x564 1 fn, census-uncertain (only propagated functions) */
-    int            i568;      /* 0x568 1 fn, census-uncertain (only propagated functions) */
-    int            i56c;      /* 0x56C 1 fn, census-uncertain (only propagated functions) */
-    int            i570;      /* 0x570 1 fn, census-uncertain (only propagated functions) */
-    int            i574;      /* 0x574 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt0;      /* 0x560 was i560 (confirmed): Entry 0 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt1;      /* 0x564 was i564 (confirmed): Entry 1 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt2;      /* 0x568 was i568 (confirmed): Entry 2 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt3;      /* 0x56C was i56c (confirmed): Entry 3 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt4;      /* 0x570 was i570 (confirmed): Entry 4 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
+    int            branchCondAlt5;      /* 0x574 was i574 (confirmed): Entry 5 of the second branch condition callback list. | 1 fn, census-uncertain (only propagated functions) */
     char           pad578[0x57d - 0x578];
-    signed char    c57d;      /* 0x57D 1 fn, 1 seeded */
+    signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; FUN_001684e0 adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
-    unsigned short h582;      /* 0x582 sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short timedModeTimer;      /* 0x582 was h582 (likely): Set to 300 when activation request bit 0x40 starts, counted down (faster on input), and the mode flags are cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad584[0x5a0 - 0x584];
-    int            i5a0;      /* 0x5A0 1 fn, 1 seeded */
+    int            pendingIssueCode;      /* 0x5A0 was i5a0 (likely): Code stored by fx_cmdSetPendingCode and later passed to FUN_0014e3f0 by fx_issueCodeTask, with -1 meaning none. | 1 fn, 1 seeded */
     char           pad5a4[0x5dc - 0x5a4];
-    int            i5dc;      /* 0x5DC 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h5e0;      /* 0x5E0 lhu/sh; |= 0x8000 by bullet_deleteObjectTask when the actor is released (confirmed u16, meaning guess) */
-    unsigned short h5e2;      /* 0x5E2 1 fn, census-uncertain (only propagated functions) */
+    int            bulletTask;      /* 0x5DC was i5dc (confirmed): bullet_create stores the BULLET task paired with this work area here. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short releaseFlags;      /* 0x5E0 was h5e0 (likely): Cleared at bullet creation; bit 0x8000 is set on deletion and makes fx_scriptTask delete itself. | lhu/sh; |= 0x8000 by bullet_deleteObjectTask when the actor is released (confirmed u16, meaning guess) */
+    unsigned short originalOwnerId;      /* 0x5E2 was h5e2 (likely): Holds the low id bits of another owner with 0x8000 as a valid mark, saved at creation or before a transfer to the other side. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (bullet_deleteObjectTask), passed to bullet_transferToSide by bullet_cmdSwitchToOpponentSide (confirmed u8, meaning likely) */
     char           pad5e5[0x5e8 - 0x5e5];
     int            i5e8;      /* 0x5E8 2 fns, 2 seeded */

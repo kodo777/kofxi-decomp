@@ -7,7 +7,7 @@ void bullet_deleteObjectTask(int *p)
 {
     Actor *q = (Actor *)p[4];
     if (q) {
-        q->h5e0 |= 0x8000;
+        q->releaseFlags |= 0x8000;
         {
             int idx = q->slot5e4;
             if (!(idx <= -1)) {
