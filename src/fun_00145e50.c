@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: #pragma opt_propagation off (push/pop) + struct view of p (short x,y; u8 fl at 0x8c), fl local loaded first: fixes lbu fl->a1 first (94.8 -> 99.3%). Left: x/y registers swapped (target x->a0, y->v1; ours x->v1, y->a0). Declaring y before x only swaps load order (99.4%), not the binding. Without the pragma the struct view is identical to the old 94.8%. Try: permuter from this file, or opt_common_subs off together with opt_propagation off, x/y as short locals under the pragma. */
+#pragma opt_rebuildconditionals off
 #include "symbols.h"
 
 typedef struct {
