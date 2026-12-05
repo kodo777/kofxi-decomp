@@ -5,7 +5,7 @@
 /* desc: Returns whether the move's attribute class is disabled for the actor and no allow flag overrides it. */
 int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned char d)
 {
-    unsigned char k = actor_getAnimAttrType(a->charId, a->b0f7, b) & 0xf0;
+    unsigned char k = actor_getAnimAttrType(a->charId, a->animScriptSet, b) & 0xf0;
     if (g_gameMode == 7) {
         if ((((a->id) & 0xc) >> 2) == g_9e9720) {
             a->i49c |= g_challenge.b44;
@@ -50,17 +50,17 @@ int actor_isMoveSealed(Actor *a, unsigned short b, unsigned short c, unsigned ch
         break;
     }
     if (d & 2) {
-        if (a->b281 & 0x20) return 0;
+        if (a->animFrameBits & 0x20) return 0;
     } else {
         if (c & 0x7800) switch (k) {
-        case 0: if (a->b282 & 1) return 0; break;
-        case 0x10: if (a->b282 & 2) return 0; break;
-        case 0x20: if (a->b282 & 4) return 0; break;
-        case 0x30: if (a->b282 & 8) return 0; break;
-        case 0x40: if (a->b282 & 0x10) return 0; break;
-        case 0x50: if (a->b282 & 0x20) return 0; break;
-        case 0x60: if (a->b282 & 0x40) return 0; break;
-        case 0x70: if (a->b282 & 0x80) return 0; break;
+        case 0: if (a->cancelAllowBits & 1) return 0; break;
+        case 0x10: if (a->cancelAllowBits & 2) return 0; break;
+        case 0x20: if (a->cancelAllowBits & 4) return 0; break;
+        case 0x30: if (a->cancelAllowBits & 8) return 0; break;
+        case 0x40: if (a->cancelAllowBits & 0x10) return 0; break;
+        case 0x50: if (a->cancelAllowBits & 0x20) return 0; break;
+        case 0x60: if (a->cancelAllowBits & 0x40) return 0; break;
+        case 0x70: if (a->cancelAllowBits & 0x80) return 0; break;
         } else return 0;
     }
     return 1;

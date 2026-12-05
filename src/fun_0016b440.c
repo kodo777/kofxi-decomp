@@ -17,7 +17,7 @@ void bullet_startPendingAnim(Actor *p)
     q = (unsigned char *)((char *)p) + 0x314;
     side_getMemberActor(p->id);
     side_getPointActor(p->id);
-    actor_getAnimScript(p->id, p->charId, p->b0f7);
+    actor_getAnimScript(p->id, p->charId, p->animScriptSet);
     q[0x8b] |= 0x3f;
     p->flags270 &= 0x600;
     FUN_00141b90(((char *)p));

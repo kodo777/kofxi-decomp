@@ -25,13 +25,13 @@ void com_doShiftChange(Actor *o)
         return;
     case 1:
         if (com_canShiftToPartner(o, 0)) {
-            o->i214 = 1;
+            o->comOpFirstStep = 1;
             com_startComboOp(9, o);
         }
         return;
     case 2:
         if (com_canShiftToPartner(o, 1)) {
-            o->i214 = 1;
+            o->comOpFirstStep = 1;
             com_startComboOp(10, o);
         }
         return;

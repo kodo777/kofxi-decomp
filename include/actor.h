@@ -63,36 +63,36 @@ typedef struct Actor {
     unsigned short jumpAnimId;      /* 0x0F2 was h0f2 (likely): actor_requestScriptJump stores a target here that the control task later moves into the pending animation id, with 0xFFFF meaning none. | 8 fns, 2 seeded */
     unsigned short h0f4;      /* 0x0F4 sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad0f6[0x0f7 - 0x0f6];
-    unsigned char  b0f7;      /* 0x0F7 6 fns, 1 seeded */
+    unsigned char  animScriptSet;      /* 0x0F7 was b0f7 (likely): Selector passed with charId to the anim script, sub-script and attribute-type lookups; a script command sets it. | 6 fns, 1 seeded */
     char           pad0f8[0x100 - 0x0f8];
     unsigned char  unk100[0x100];  /* 0x100..0x1FF unknown: array or sub-object, only indexed accesses (not traced) */
-    int            i200;      /* 0x200 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b204;      /* 0x204 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    int            subScriptPtr;      /* 0x200 was i200 (confirmed): actor_setAnimSubScript points it at the sub-script entry and actor_stepAnimSubScript advances it as a byte cursor. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  subScriptValue;      /* 0x204 was b204 (likely): Holds the byte last read from the sub-script, which computer-player code range-tests; actor_updateLinkedPairs also writes it directly. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad205[0x20c - 0x205];
-    short          s20c;      /* 0x20C lh; == 0 starts the counter b260 in com_checkAttackOpDone (confirmed short) */
+    short          comOpTimer;      /* 0x20C was s20c (likely): Computer-player input code loads it with 6, and com_checkAttackOpDone treats zero as the op timer having expired. | lh; == 0 starts the counter b260 in com_checkAttackOpDone (confirmed short) */
     char           pad20e[0x214 - 0x20e];
-    int            i214;      /* 0x214 sw 1 by com_checkAttackOpDone (confirmed int, meaning unknown) */
+    int            comOpFirstStep;      /* 0x214 was i214 (guess): Set to 1 when a computer-player op finishes or a script is reset; input ops act while it is nonzero and then clear it. | sw 1 by com_checkAttackOpDone (confirmed int, meaning unknown) */
     char           pad218[0x25d - 0x218];
-    unsigned char  b25d;      /* 0x25D 1 fn, 1 seeded */
+    unsigned char  comShiftTargetId;      /* 0x25D was b25d (likely): com_doShiftChange matches it against the side's member ids to choose which partner to switch to. | 1 fn, 1 seeded */
     char           pad25e[0x260 - 0x25e];
-    unsigned char  b260;      /* 0x260 counter 0..4, reset to 0 by com_checkAttackOpDone (confirmed u8) */
+    unsigned char  comOpExpireCount;      /* 0x260 was b260 (likely): com_checkAttackOpDone counts op timer expiries here up to 4 and resets it when the op completes. | counter 0..4, reset to 0 by com_checkAttackOpDone (confirmed u8) */
     char           pad261[0x264 - 0x261];
     unsigned char  b264;      /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
     char           pad265[0x266 - 0x265];
-    unsigned short h266;      /* 0x266 4 fns, 4 seeded */
+    unsigned short effectTimer;      /* 0x266 was h266 (likely): Effect script ops set and count down this wait timer, and an afterimage task destroys itself when it reaches zero. | 4 fns, 4 seeded */
     char           pad268[0x270 - 0x268];
     unsigned int   flags270;  /* 0x270 &= 0x600 by every state entry (confirmed u32, meaning unknown) */
-    unsigned short h274;      /* 0x274 1 fn, 1 seeded */
-    unsigned short h276;      /* 0x276 1 fn, census-uncertain (only propagated functions) */
+    unsigned short spriteAnimId;      /* 0x274 was h274 (guess): aft_ghostTrailTask compares it with the recorded history value and requests that sprite anim when they differ. | 1 fn, 1 seeded */
+    unsigned short animCtrlFlags;      /* 0x276 was h276 (likely): Frame control word of the anim work: decoded from the script, with loop/end bits 0xC000 and a 0x80 bit set when the last frame expires. | 1 fn, census-uncertain (only propagated functions) */
     char           pad278[0x27a - 0x278];
-    unsigned char  b27a;      /* 0x27A 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b27b;      /* 0x27B 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b27c;      /* 0x27C 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b27d;      /* 0x27D 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  animFrameIndex;      /* 0x27A was b27a (likely): actor_tickAnimScript increments it on each new frame and zeroes it after a frame carrying a loop or end marker. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  animLoopCount;      /* 0x27B was b27b (likely): Incremented each time a loop or end marker frame is passed, and a script command jumps once it reaches a given count. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  animFrameTimer;      /* 0x27C was b27c (confirmed): actor_tickAnimScript advances it each tick and decodes the next frame when it reaches the duration at 0x27D. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  animFrameDuration;      /* 0x27D was b27d (confirmed): Loaded from the frame record's first byte and compared with the frame timer. | 1 fn, census-uncertain (only propagated functions) */
     char           pad27e[0x280 - 0x27e];
-    unsigned char  b280;      /* 0x280 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  b281;      /* 0x281 3 fns, census-uncertain (only propagated functions) */
-    unsigned char  b282;      /* 0x282 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  activationFlags;      /* 0x280 was b280 (guess): Frame record byte whose bits 0x80 and 0x40 forbid activation move kinds 28 and 29. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  animFrameBits;      /* 0x281 was b281 (likely): Flag byte decoded from the frame record; its bits control facing flip, sub-script stepping, script jumps and move sealing. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned char  cancelAllowBits;      /* 0x282 was b282 (likely): Frame record byte with one bit per move attribute class that lets actor_isMoveSealed permit that class. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  b283;      /* 0x283 1 fn, census-uncertain (only propagated functions) */
     char           pad284[0x285 - 0x284];
     unsigned char  b285;      /* 0x285 1 fn, census-uncertain (only propagated functions) */
