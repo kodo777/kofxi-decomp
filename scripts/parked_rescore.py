@@ -2,7 +2,7 @@
   python3 -I scripts/parked_rescore.py [--no-build] [--order]
 1. Compiles each nonmatching/<unit>.c of a parked or deferred queue row through scripts/check_nonmatching.py (gap.sh: same pipeline as the
    build, size floor and pads included; objects in build/nmcheck/) unless --no-build.
-2. objdiff-cli of that object against build/target/<unit>.o: the row's function % now (the metric `fn.py check` reports and agents record).
+2. objdiff-cli of that object against build/target/<unit>.o: the unit's % now (its functions weighted by size) (the metric `fn.py check` reports and agents record).
 3. When build/optsweep/parked_sweep.tsv is newer than the attempt objects' run (optsweep.py --parked), the best single-pragma variant's
    object is scored the same way (pragma %).
 4. Writes build/rescore/parked_rescore.tsv (addr, status, recorded %, now %, pragma variant, pragma %, new best %, improved) and prints the
@@ -38,10 +38,10 @@ def pct(obj, unit, addr):
     if not (os.path.exists(obj) and os.path.exists(t)): return None
     d = subprocess.run(['tools/bin/objdiff-cli', 'diff', '-1', t, '-2', obj, '-o', '-', '--format', 'json'], capture_output=True, text=True)
     if d.returncode: return None
-    j = json.loads(d.stdout); name = SYMS.get(addr, 'FUN_%08x' % addr)
-    for s in j['left']['symbols']:
-        if s.get('kind') == 'SYMBOL_FUNCTION' and s['name'] in (name, 'FUN_%08x' % addr, 'FUN_%08X' % addr): return s.get('match_percent')
-    return None
+    # every function of the unit, weighted by size (a unit can start with a thunk: 0x30E8C0 is 16 bytes, its body 0x30E8D0 4256)
+    j = json.loads(d.stdout); F = [s for s in j['left']['symbols'] if s.get('kind') == 'SYMBOL_FUNCTION' and int(s.get('size') or 0)]
+    if not F or any(s.get('match_percent') is None for s in F): return None
+    return sum(s['match_percent'] * int(s['size']) for s in F) / sum(int(s['size']) for s in F)
 
 SW = {}
 sweep = 'build/optsweep/parked_sweep.tsv'
@@ -80,7 +80,9 @@ if '--order' in sys.argv:
                 '# on %s: rows whose saved attempt (or its best single-pragma variant, optsweep.py --parked) now scores above the recorded best %%,\n'
                 '# by the new best %%. `only`: unlisted rows are not picked this phase (they wait for a later one).\nonly\n' % __import__('datetime').date.today().isoformat())
         for a, st, rec, now, tag, pp, best in imp:
-            f.write('0x%x\t%s\t%s\t%s\n' % (a, f2(best), 'was %s' % f2(rec), ('pragma: %s' % tag) if pp is not None and pp >= (now or 0) and pp > (rec or 0) else 'headers'))
+            why = 'rescore %s: the saved attempt scores %s%% now (recorded %s%%)' % (__import__('datetime').date.today().isoformat(), f2(now), f2(rec))
+            if pp is not None and pp > (now or 0): why += '; with `#pragma %s` at the top of the file it scores %s%% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around the function if the unit is merged later)' % (tag, f2(pp))
+            f.write('0x%x\t%s\twas %s\t%s\n' % (a, f2(best), f2(rec), why))
     rv = [a for a, st, *_ in imp if st == 'deferred']   # the parked tier picks parked rows only: an improved deferred row is revived
     for a in rv: subprocess.run([PY, '-I', 'scripts/fn.py', 'revive', '0x%x' % a], capture_output=True)
     print('config/parked_order.txt: %d rows, only; %d deferred rows revived (fn.py revive)' % (len(imp), len(rv)))

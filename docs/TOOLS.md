@@ -170,6 +170,12 @@ The layout is unchanged for 16-aligned starts (make verify MATCH before any unit
 - Each item: one Opus attempt (OPUS_LIMIT), prompt = the usual /match-function line plus `fn.py brief ADDR` (group cause and techniques from docs/PARKED-GROUPS.md, group from config/parked_groups.tsv over docs/PARKED.tsv, and the row's queue note). Outcome: matched; `perm_ok` (>= PERM_MIN % and register-only, or at most PERM_NONREG_MAX = 4 non-register words at the same length) -> permuter queue (row parked); no attempt recorded at all -> `deferred`; no gain with an earlier Opus attempt on record (docs/MODELS.tsv or a no-gain parked attempt) -> `deferred`; otherwise parked again (`gain`/`no-gain`). A low % alone no longer defers (dropped 2026-11-25: rows below 80% matched 29% in phase 1, more than the 80-90% bands). Each outcome is committed (`queue: parked tier ADDR: ...`).
 - A cut-off attempt (usage limit, timeout, signal) is not counted: batch.sh saves the row's queue line (`fn.py inflight save`), and pre-flight restores it (`inflight restore`) before requeueing interrupted rows, so the row stays parked instead of going to todo.
 - New phase (every parked row gets one more attempt): `python3 -I scripts/fn.py parked-phase new`.
+- Targeted phase (2026-12-06): `python3 -I scripts/parked_rescore.py [--no-build] [--order]` compiles every parked/deferred row's saved
+  attempt against the current headers (check_nonmatching.py: gap.sh, size floor, pads) and scores it with objdiff (the % `fn.py check`
+  reports and agents record), plus the best single-pragma variant from `optsweep.py --parked` when there is one; writes
+  build/rescore/parked_rescore.tsv (recorded %, now %, pragma variant and %, new best, improved) and lists rows whose new best is above the
+  recorded %. `--order` writes config/parked_order.txt with those rows by new best % and an `only` line (fn.py peek then picks listed rows
+  only: the rest wait for a later phase) and revives improved deferred rows. Then `fn.py parked-phase new`.
 - `deferred`: out of every tier, counted by `make status`; `fn.py defer ADDR "why"`, `fn.py deferred` lists them, `fn.py revive ADDR` -> parked, `fn.py retry ADDR` -> retry tier. Group B rows below 80% were deferred on 2026-11-16 after the inline-asm test (docs/PARKED-GROUPS.md B).
 - test-batch.sh scenarios: permok (the routing rule, 8 cases), parked, parkedlow (50% with no gain on a first attempt stays parked), parkeddefer (no gain on a second attempt -> deferred), parkedcut (stub `startlimit`: restored, not counted), overnight parked fall-through.
 
@@ -210,6 +216,9 @@ The claude.ai login of the interactive CLI expires (the logs warn "this sign-in 
 - `python3 -I scripts/optsweep.py --parked` then compiles every parked/deferred row's nonmatching/ attempt with each effective single setting and
   writes build/optsweep/parked_sweep.tsv (base and best differing words, every improving variant), printing the improved rows by pragma and by
   address run (neighbours sharing a pragma suggest a file boundary). Scratch only under build/optsweep/; CPU only, no Claude calls.
+- Since 2026-12-06 every optsweep compile goes through scripts/gap.sh (fixed environment and path, config/gap_pad.tsv, the size floor),
+  the source named after the unit (build/optsweep/<unit>/<variant>/<unit>.c, so per-unit pads and size_small entries apply); before, it
+  ran wibo directly, so its base counts could differ from the build's (sweeps before that: build/optsweep/parked_sweep-20261125.tsv).
 
 ## Shared prototypes (scripts/funcs.py, include/funcs.h; 2026-11-29)
 - `python3 -I scripts/funcs.py survey [--list CLASS]` (read-only) classifies every function's private declarations against its matched

@@ -355,6 +355,9 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
           % (a, P.get(a, '?'), g or 'unknown', uname(a).lower()))
     if prior: print('Parked-tier attempts so far: ' + '; '.join('phase %s %s %s->%s' % (x[1], x[5], x[3], x[4]) for x in prior))
     print('Queue note: ' + c[9])
+    if os.path.exists('config/parked_order.txt'):   # this phase's reason for picking the row (scripts/parked_rescore.py --order)
+        o = next((l.rstrip('\n').split('\t') for l in open('config/parked_order.txt') if l.startswith('0x') and int(l.split()[0], 16) == a), None)
+        if o and len(o) > 3: print('Why this row now: ' + o[3])
     print(sec or 'No group notes; read docs/MATCHING-TIPS.md for the difference kind you see.')
 elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
     a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')

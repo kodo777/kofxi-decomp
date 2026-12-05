@@ -26,7 +26,7 @@
 #   authout    `claude auth status` says signed out -> pre-flight refuses, exit 10, no item run;  authsoon: ends in 1 day -> loud WARNING, runs
 #   parkedrm   a cut-off parked-tier item that left a staged deletion of its saved attempt (D + ??) -> pre-flight restores the row (parked),
 #              the attempt is tracked and committed, tree clean, exit 0
-#   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one
+#   order      config/parked_order.txt: a listed low-% row is picked before every unlisted one; with `only`, unlisted rows are not picked
 #   doneint    a cut-off parked-tier item after `fn.py done` passed (a real matched unit turned back into a parked 99.99% row) that also edited
 #              docs/MATCHING-TIPS.md -> the match is committed (and recorded for the phase); the doc edit is saved to build/stray/ as a patch and reverted
 #   members    member naming tier (--tier members): one valid + one bad-style + one existing-name proposal -> one member renamed in
@@ -126,6 +126,12 @@ for _, i in sorted(par)[:4]:
 open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY2
   git commit -qam "test: 4 parked rows -> todo (the queue has fewer than 4 todo rows)"; WTHEAD=$(git rev-parse HEAD); echo "queue had < 4 todo rows: 4 lowest-% parked rows made todo (test commit)"
+fi
+# a targeted phase (`only` line in config/parked_order.txt, scripts/parked_rescore.py --order) limits the pick to its listed rows: the parked
+# scenarios below choose their own rows, so drop the line here (test commit); the `order` scenario tests `only` itself
+if [ -f config/parked_order.txt ] && grep -qx only config/parked_order.txt; then
+  sed -i '/^only$/d' config/parked_order.txt; git add config/parked_order.txt; git commit -qm "test: parked_order.txt without the only line"
+  WTHEAD=$(git rev-parse HEAD); echo "parked_order.txt had an only line: dropped (test commit)"
 fi
 # the parked scenarios need a parked row left in the current phase: once a phase is complete in the real queue, start the next one (test commit)
 if [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ]; then
@@ -393,6 +399,8 @@ PY3
 )
 printf '# test\n%s\ttest\n' "$OLAST" > config/parked_order.txt
 [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$OLAST" ] && ok "parked_order.txt: listed row $OLAST picked first" || bad "parked_order.txt: peek is $(python3 -I scripts/fn.py peek --tier parked), not the listed $OLAST"
+echo only >> config/parked_order.txt; python3 -I scripts/fn.py parked-attempt "$OLAST" 1 1 no-gain >/dev/null
+[ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] && ok "parked_order.txt only: no unlisted row picked once the listed one is attempted" || bad "parked_order.txt only: peek is $(python3 -I scripts/fn.py peek --tier parked), not none"
 git checkout -q -- config 2>/dev/null
 
 # parked tier, cut off after `fn.py done` passed: a real matched unit is turned into a parked row (fn.py fail + park, 99.99%), the stub runs start + done,
