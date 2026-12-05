@@ -1125,3 +1125,4 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
   0x18AB50 are register-only and wait for the parked permuter first. The other 228 rows wait for a later phase.
 - test-batch on the phase-3 tools (only line, rescore reason in brief, members fixture): ALL PASS 172.
 - match: fun_00204510 (0x204510), parked 98.9 -> 99.7% with #pragma opt_optimizecontrolflow off (optsweep hint), -> 100% by writing the mode==0 early return as `if (a == b) ; else return;` (target beq-to-body + b-return instead of bne-to-return; also fixed the mode register).
+- match: fun_003114d0 (0x3114D0), parked 95.6 -> 97.9% with #pragma opt_dead_assignments off (optsweep hint), -> 100% by writing both side-HP lookups as `unsigned char o0 = g_sides[0].b28; y = g_sides[1].member[g_sides[1].b28].s08; x = g_sides[0].member[o0].s08;` (only the side0 byte in a temp; under the pragma the old two-temp form compiled to the exact side-mirror of the target).
