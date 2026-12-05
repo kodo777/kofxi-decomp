@@ -48,15 +48,15 @@ def queue():
 def size_of(a):
     return queue().get(a, (None, None))[1]
 
-def compile_obj(src_text, o, flags):
-    src = o[:-2] + '.c'; open(src, 'w').write(src_text)
+def compile_obj(src_text, o, flags, unit=None):
+    """Compile src_text through scripts/gap.sh like the build (fixed environment and path, config/gap_pad.tsv, the size floor and
+    config/size_small.txt, all keyed by the source's basename: so the source is written as <dir of o>/<unit>.c when unit is given)."""
+    src = os.path.join(os.path.dirname(o), unit + '.c') if unit else o[:-2] + '.c'; open(src, 'w').write(src_text)
     if os.path.exists(o): os.remove(o)
-    try:   # some pragma settings send CW into an endless loop (opt_serializeassignments on: 2 of 400 units ran 43 min): a hung compile is a failure
-        subprocess.run([R + '/tools/bin/wibo', 'mwccps2.exe', '-c', '-lang', 'c', '-sdatathreshold', '0'] + flags + ['-i', R + '/src', '-i', R + '/include', '-o', o, src],
-                       cwd=CC, capture_output=True, env=dict(os.environ, MWCIncludes='/nonexistent'), timeout=int(os.environ.get('CC_TIMEOUT', 60)))
-    except subprocess.TimeoutExpired:
-        if os.path.exists(o): os.remove(o)
-        return False
+    # some pragma settings send CW into an endless loop (opt_serializeassignments on: 2 of 400 units ran 43 min): a hung compile is a failure
+    r = subprocess.run([R + '/scripts/gap.sh', 'mwcps2-3.0.1b198-051011', src, o] + flags + ['-i', R + '/src', '-i', R + '/include'],
+                       capture_output=True, env=dict(os.environ, GAP_TIMEOUT=os.environ.get('CC_TIMEOUT', '60')))
+    if r.returncode and os.path.exists(o): os.remove(o)
     return os.path.exists(o)
 
 def score(o, addr, size, sym=None):
@@ -81,8 +81,10 @@ for _l in open('config/symbol_addrs.txt'):   # renamed functions keep their addr
 def run(job):
     unit, addr, size, tag, flags, pragma = job
     d = '%s/%s' % (OUT, unit); os.makedirs(d, exist_ok=True)
-    safe = re.sub(r'[^A-Za-z0-9]+', '_', tag); o = '%s/%s.o' % (d, safe)
-    if not compile_obj(pragma + open('%s/nonmatching/%s.c' % (R, unit)).read(), o, flags): return tag, None
+    safe = re.sub(r'[^A-Za-z0-9]+', '_', tag); os.makedirs('%s/%s' % (d, safe), exist_ok=True); o = '%s/%s/%s.o' % (d, safe, unit)
+    src = open('%s/nonmatching/%s.c' % (R, unit)).read()
+    if 'build/asm_inc' in src: subprocess.run([sys.executable, '-I', R + '/scripts/inc_asm.py', '--src', 'nonmatching/%s.c' % unit], capture_output=True)
+    if not compile_obj(pragma + src, o, flags, unit): return tag, None
     return tag, score(o, addr, size, SYMS.get(addr))
 
 def verify(n):

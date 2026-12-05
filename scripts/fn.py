@@ -23,7 +23,7 @@
                             start/check/done refuse while there is one. --fresh: also the struct sizes in calib/symbols.tsv are up to date
   defer ADDR "reason"       parked/failed/retry/blocked row -> `deferred`: given up for now (no tier picks it; make status counts it); `revive ADDR` makes it `parked` again,
                             `retry ADDR` sends it to the retry tier; `deferred` lists them
-  peek [--tier retry|todo|parked]  next address a batch would take; parked tier: rows listed in config/parked_order.txt first (file order), then parked rows by best % (closest first, then smaller), skipping rows
+  peek [--tier retry|todo|parked]  next address a batch would take; parked tier: rows listed in config/parked_order.txt first (file order; with an `only` line, listed rows only), then parked rows by best % (closest first, then smaller), skipping rows
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
@@ -144,6 +144,8 @@ elif cmd == 'peek':
                     and ('FUN_%08X' % int(c[2], 16)) not in inperm]
             # config/parked_order.txt (optional): listed rows first, in file order (e.g. phase 2: pragma-sweep rows by % after the pragma, then revived rows)
             order = {int(a, 16): i for i, a in enumerate(l.split()[0] for l in open('config/parked_order.txt') if l.startswith('0x'))} if os.path.exists('config/parked_order.txt') else {}   # rank among listed rows (not line number)
+            if os.path.exists('config/parked_order.txt') and any(l.strip() == 'only' for l in open('config/parked_order.txt')):
+                cand = [c for c in cand if int(c[2], 16) in order]   # `only` line: unlisted rows wait for a later phase (scripts/parked_rescore.py --order)
             cand.sort(key=lambda c: (order.get(int(c[2], 16), len(order)), -P.get(int(c[2], 16), -1), int(c[4]) if c[4].isdigit() else 0, int(c[2], 16)))
             c = cand[0] if cand else None
         else: c = next((c for _, c in R if c[8] == ('todo' if t == 'todo' else t)), None)

@@ -565,7 +565,14 @@ echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
 # member naming tier (batch.sh --tier members, scripts/membername.py): same flow as naming, for struct Actor's offset-named members
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
-MB=$(python3 -I scripts/membername.py peek); echo "scenario members (member naming tier, N=1, bundle $MB, actions: members)"
+MB=$(python3 -I scripts/membername.py peek)
+if [ "$MB" = none ]; then   # every real bundle is done: a fixture bundle of the offset-named members still left, committed in the worktree only
+  ML=$(python3 -I -c "import re; O = re.compile(r'^[sfhbicw][0-9a-f]{2,3}$'); print(','.join(m.group(1) for m in (re.match(r'\s+[A-Za-z_][\w ]*?\**\s*\b([a-z]\w*)(\[[^]]*\])*;\s*/\* 0x', l) for l in open('include/actor.h')) if m and O.match(m.group(1))))")
+  [ "$(echo "$ML" | tr ',' '\n' | grep -c .)" -ge 2 ] || bad "members fixture: fewer than 2 offset-named members left in include/actor.h ($ML)"
+  printf 'mtest\tActor\ttodo\t0\t%s\n' "$ML" >> config/member_bundles.tsv; git add config/member_bundles.tsv; git commit -qm "test: fixture member bundle" >/dev/null 2>&1
+  MB=$(python3 -I scripts/membername.py peek)
+fi
+echo "scenario members (member naming tier, N=1, bundle $MB, actions: members)"
 : > "$BASE/actions"; echo members >> "$BASE/actions"
 LAST_OUT=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh --tier members 1 2>&1); rc=$?
 echo "$LAST_OUT" | sed 's/^/    | /' | grep -E 'bundle|stopped|dirty' | cut -c1-200 | head -6
