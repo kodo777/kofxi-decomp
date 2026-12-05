@@ -4,6 +4,6 @@
 /* desc: Sets the actor's colour effect code and its duration. */
 void actor_setColorEffect(Actor *p, short a, short b)
 {
-    p->h4f8 = a;
-    p->s4f6 = b;
+    p->colorEffectId = a;
+    p->colorEffectTimer = b;
 }

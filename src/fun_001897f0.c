@@ -7,7 +7,7 @@ extern void actor_clearColorEffect(unsigned char *p);
 /* desc: Applies the colour effect code selected at +0x4f8 and counts down its timer, clearing it on expiry. */
 void actor_updateColorEffect(Actor *p)
 {
-    switch (p->h4f8) {
+    switch (p->colorEffectId) {
     case 1:
         array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 24);
         break;
@@ -48,8 +48,8 @@ void actor_updateColorEffect(Actor *p)
         array_setS16((short *)(((unsigned char *)p) + 0x28c), 2, 0);
         break;
     }
-    if (p->s4f6 != 0) {
-        p->s4f6 = p->s4f6 - 1;
+    if (p->colorEffectTimer != 0) {
+        p->colorEffectTimer = p->colorEffectTimer - 1;
     } else {
         actor_clearColorEffect(((unsigned char *)p));
     }

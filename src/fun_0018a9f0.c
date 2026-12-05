@@ -23,7 +23,7 @@ int side_getShiftTarget(Actor *a0, int a1)
     if (g_1d4d918 & 0x10100) {
         return 0xFF;
     }
-    if (a0->b4f0 & 0xC0) {
+    if (a0->activationReqBits & 0xC0) {
         return 0xFF;
     }
     if ((*((unsigned char *)&g_sides[0].b05 + (unsigned char)idx * 0x248)) == 1) {

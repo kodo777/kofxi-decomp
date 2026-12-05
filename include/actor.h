@@ -230,40 +230,40 @@ typedef struct Actor {
     char           pad4bc[0x4d4 - 0x4bc];
     short          s4d4;      /* 0x4D4 14 fns, 14 seeded */
     char           pad4d6[0x4da - 0x4d6];
-    short          s4da;      /* 0x4DA 2 fns, 1 seeded */
+    short          stockGain0;      /* 0x4DA was s4da (likely): Pending gauge change that actor_applyPendingStockGains adds into the first side stock gauge and clears; attacks add to it and command costs subtract from it. | 2 fns, 1 seeded */
     char           pad4dc[0x4e0 - 0x4dc];
-    short          s4e0;      /* 0x4E0 1 fn, 1 seeded */
+    short          stockGain1;      /* 0x4E0 was s4e0 (likely): Pending change for the second side stock gauge (row i=1 in actor_applyPendingStockGains), reduced by the command's second gauge cost. | 1 fn, 1 seeded */
     char           pad4e2[0x4ea - 0x4e2];
-    unsigned char  b4ea;      /* 0x4EA sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  attackLevel;      /* 0x4EA was b4ea (guess): 3-bit value taken from the anim frame attribute, compared across actors for the highest and used to pick hit bonus counters. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad4eb[0x4f0 - 0x4eb];
-    unsigned char  b4f0;      /* 0x4F0 4 fns, 1 seeded */
-    signed char    c4f1;      /* 0x4F1 1 fn, 1 seeded */
-    signed char    c4f2;      /* 0x4F2 1 fn, 1 seeded */
-    signed char    c4f3;      /* 0x4F3 1 fn, 1 seeded */
+    unsigned char  activationReqBits;      /* 0x4F0 was b4f0 (likely): Bits 0x80/0x40/0x20 are the pending activation requests handled by actor_checkActivationRequests. | 4 fns, 1 seeded */
+    signed char    guardCancelTimer1;      /* 0x4F1 was c4f1 (likely): Signed countdown clamped to -1 that clears flags494 0x2000 on expiry; while >= 0 a guard cancel command list is checked. | 1 fn, 1 seeded */
+    signed char    guardCancelTimer2;      /* 0x4F2 was c4f2 (likely): Signed countdown clamped to -1 that clears flags494 0x4000 on expiry; while >= 0 a guard cancel command list is checked. | 1 fn, 1 seeded */
+    signed char    guardCancelTimer3;      /* 0x4F3 was c4f3 (likely): Signed countdown clamped to -1 that gates a guard cancel command list and the guard animation choice. | 1 fn, 1 seeded */
     char           pad4f4[0x4f6 - 0x4f4];
-    short          s4f6;      /* 0x4F6 3 fns, 1 seeded */
-    unsigned short h4f8;      /* 0x4F8 3 fns, 1 seeded */
+    short          colorEffectTimer;      /* 0x4F6 was s4f6 (confirmed): Duration set by actor_setColorEffect and counted down by actor_updateColorEffect, which clears the effect on expiry. | 3 fns, 1 seeded */
+    unsigned short colorEffectId;      /* 0x4F8 was h4f8 (confirmed): Colour effect code set by actor_setColorEffect and switched on by actor_updateColorEffect. | 3 fns, 1 seeded */
     char           pad4fa[0x4fc - 0x4fa];
     short          t4fc;      /* 0x4FC sh (confirmed short) */
     short          timer;     /* 0x4FE counted down to 0 by actor_tickTimer, set to 60 by actor_enterState04000000 (confirmed short, meaning likely) */
     short          t500;      /* 0x500 sh/lh (confirmed short) */
     short          t502;      /* 0x502 sh (confirmed short) */
     char           pad504[0x507 - 0x504];
-    unsigned char  b507;      /* 0x507 5 fns, 5 seeded */
+    unsigned char  shiftMemberIndex;      /* 0x507 was b507 (likely): Holds side_getShiftMember's result for guard cancel move 0x46; state entries read it as 0/1 and reset it to 0xFF. | 5 fns, 5 seeded */
     char           pad508[0x50c - 0x508];
-    short          s50c;      /* 0x50C 1 fn, 1 seeded */
+    short          branchMoveId;      /* 0x50C was s50c (confirmed): Move id (0x120 and up) that actor_startBranchScript uses to select the branch script. | 1 fn, 1 seeded */
     char           pad50e[0x510 - 0x50e];
-    int            i510;      /* 0x510 2 fns, 1 seeded */
-    unsigned char  b514;      /* 0x514 sign unknown, 1 fn, 1 seeded */
+    int            branchScriptPtr;      /* 0x510 was i510 (confirmed): Pointer into the branch script, set by actor_startBranchScript and advanced by actor_loadBranchEntry. | 2 fns, 1 seeded */
+    unsigned char  branchEndedFlag;      /* 0x514 was b514 (likely): Cleared when a branch script starts and set to 1 once the entry's end bit 0x8000 has been handled. | sign unknown, 1 fn, 1 seeded */
     char           pad515[0x518 - 0x515];
-    int            i518;      /* 0x518 3 fns, census-uncertain (only propagated functions) */
-    int            i51c;      /* 0x51C 2 fns, census-uncertain (only propagated functions) */
+    int            contactActor;      /* 0x518 was i518 (likely): Pointer to the other actor of the current contact, stored by the contact handlers and used for linked pairs. | 3 fns, census-uncertain (only propagated functions) */
+    int            linkedHitActor;      /* 0x51C was i51c (guess): Actor pointer stored with i518 on special contacts and passed to actor_applyHitEntry. | 2 fns, census-uncertain (only propagated functions) */
     char           pad520[0x530 - 0x520];
-    int            i530;      /* 0x530 5 fns, 1 seeded */
-    unsigned short h534;      /* 0x534 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    int            contactResultBits;      /* 0x530 was i530 (likely): Bit word of contact outcomes set by the contact handlers and cleared by actor_resetContactState. | 5 fns, 1 seeded */
+    unsigned short contactEffectBits;      /* 0x534 was h534 (guess): Flag word from the applied hit entry, passed to FUN_0017f860 and cleared on contact reset. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad536[0x538 - 0x536];
-    int            i538;      /* 0x538 3 fns, census-uncertain (only propagated functions) */
-    unsigned short h53c;      /* 0x53C 1 fn, census-uncertain (only propagated functions) */
+    int            branchEntryBits;      /* 0x538 was i538 (confirmed): The two header words of the current branch script entry, decoded as flag bits by actor_loadBranchEntry. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short branchSpriteAnimId;      /* 0x53C was h53c (confirmed): Sprite animation id read from the branch entry and passed to actor_requestSpriteAnim. | 1 fn, census-uncertain (only propagated functions) */
     char           pad53e[0x540 - 0x53e];
     unsigned char  b540;      /* 0x540 sign unknown, 3 fns, 1 seeded */
     char           pad541[0x544 - 0x541];

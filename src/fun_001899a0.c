@@ -4,6 +4,6 @@
 /* desc: Clears the actor's colour effect code and timer. */
 void actor_clearColorEffect(Actor *p)
 {
-    p->h4f8 = 0;
-    p->s4f6 = 0;
+    p->colorEffectId = 0;
+    p->colorEffectTimer = 0;
 }
