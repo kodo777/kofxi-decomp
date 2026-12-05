@@ -12,7 +12,7 @@ extern void (*g_3631c0[])(char *);
 void actor_startExtraAnim(Actor *p)
 {
     unsigned char a = 0, b = 0;
-    char *o = side_getExtraTaskByIndex(p->id, p->b5f1);
+    char *o = side_getExtraTaskByIndex(p->id, p->extraSlot);
     unsigned id;
     char *s;
     char *t;

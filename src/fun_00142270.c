@@ -9,7 +9,7 @@ int actor_getOwnerActor(Actor *obj)
 {
     unsigned a = *(unsigned *)(((int)obj) + 220);
     if (a & 0x1e00000) {
-        return *(int *)(side_getExtraTaskByIndex(a, obj->b5f1) + 16);
+        return *(int *)(side_getExtraTaskByIndex(a, obj->extraSlot) + 16);
     }
     return side_getMemberActor(a);
 }

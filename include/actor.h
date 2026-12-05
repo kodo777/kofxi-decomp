@@ -293,15 +293,15 @@ typedef struct Actor {
     unsigned short originalOwnerId;      /* 0x5E2 was h5e2 (likely): Holds the low id bits of another owner with 0x8000 as a valid mark, saved at creation or before a transfer to the other side. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  slot5e4;   /* 0x5E4 lbu; index into Side.w100[] (bullet_deleteObjectTask), passed to bullet_transferToSide by bullet_cmdSwitchToOpponentSide (confirmed u8, meaning likely) */
     char           pad5e5[0x5e8 - 0x5e5];
-    int            i5e8;      /* 0x5E8 2 fns, 2 seeded */
-    unsigned short h5ec;      /* 0x5EC 1 fn, census-uncertain (only propagated functions) */
-    unsigned short h5ee;      /* 0x5EE 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b5f0;      /* 0x5F0 1 fn, census-uncertain (only propagated functions) */
-    unsigned char  b5f1;      /* 0x5F1 4 fns, 2 seeded */
+    int            fxScriptPtr;      /* 0x5E8 was i5e8 (confirmed): fx_scriptTask and fx_scriptSimpleTask read the effect bytecode pointer from it, interpret opcodes there and store the advanced pointer back. | 2 fns, 2 seeded */
+    unsigned short ownerOffsetX;      /* 0x5EC was h5ec (likely): bullet_create stores the spawn x offset here and bullet_placeAtOwner adds it (mirrored by facing) to the owner's posX; some effect scripts reuse it. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned short ownerOffsetY;      /* 0x5EE was h5ee (likely): bullet_create stores the spawn y offset here and bullet_placeAtOwner adds it (mirrored by flip flags) to the owner's posY. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  hitsLeft;      /* 0x5F0 was b5f0 (likely): Set from a bullet-creation argument, decremented by bullet_handleContact on each processed contact and tested by a jump-if-at-most script command. | 1 fn, census-uncertain (only propagated functions) */
+    unsigned char  extraSlot;      /* 0x5F1 was b5f1 (confirmed): Holds the side's extra-task slot index (from side_findFreeExtraSlot) and is passed to side_getExtraTaskByIndex. | 4 fns, 2 seeded */
     char           pad5f2[0x5f4 - 0x5f2];
-    int            i5f4;      /* 0x5F4 1 fn, 1 seeded */
+    int            ownerActor;      /* 0x5F4 was i5f4 (likely): bullet_initWork stores the parent actor work here (0 if none) and FUN_00141cf0 passes it to bullet_placeAtOwner as the owner. | 1 fn, 1 seeded */
     char           pad5f8[0x608 - 0x5f8];
-    short          s608;      /* 0x608 1 fn, 1 seeded */
+    short          trailReadIndex;      /* 0x608 was s608 (confirmed): aft_ghostTrailTask uses it as the read index into the 74-entry history ring, advancing and wrapping it each replayed frame. | 1 fn, 1 seeded */
     char           pad60a[0x60c - 0x60a];
 } Actor;
 
