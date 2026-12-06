@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void actor_stepMoveVector(void *p, void *q, unsigned char mode);
+extern void actor_stepMoveVector(Actor *p, void *q, unsigned char mode);
 
 /* actor_updatePosition 0x1614A0, 208 bytes */
 /* desc: Saves the previous position, steps the movement vector unless frozen, and records the new position copies. */
@@ -9,7 +9,7 @@ void actor_updatePosition(Actor *a, char *b, unsigned char mode)
     a->prevPosX = a->posX;
     a->prevPosY = a->posY;
     if (!(*(int *)(b + 8) & 0x92400)) {
-        actor_stepMoveVector(((short *)a), b, mode);
+        actor_stepMoveVector(a, b, mode);
     }
     a->movedPosX = a->posX;
     a->movedPosY = a->posY;

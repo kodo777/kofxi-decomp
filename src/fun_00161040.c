@@ -1,40 +1,9 @@
 #include "symbols.h"
 
-typedef struct {
-    short x;
-    short y;
-    char pad4[0x14];
-    int v18;
-    int v1c;
-    int v20;
-    int v24;
-    int v28;
-    int v2c;
-    unsigned char c30;
-    unsigned char c31;
-    char pad32[2];
-    int v34;
-    int v38;
-    char pad3c[0xc];
-    int v48;
-    int v4c;
-    int v50;
-    int v54;
-    short s58;
-    short s5a;
-    int v5c;
-    int v60;
-    char pad64[4];
-    int v68;
-    int v6c;
-    unsigned char c70;
-    char pad71[3];
-    int v74;
-} S161040;
 
 /* actor_stepMoveVector 0x161040, 1120 bytes */
 /* desc: Integrates the actor position by its movement vector, handling swing, friction and acceleration per axis. */
-void actor_stepMoveVector(S161040 *p, void *unused, unsigned char mode)
+void actor_stepMoveVector(Actor *p, void *unused, unsigned char mode)
 {
     unsigned char flags;
     int px, py, t;
@@ -42,86 +11,86 @@ void actor_stepMoveVector(S161040 *p, void *unused, unsigned char mode)
     flags = mode & 3;
     flags ^= (mode >> 6) & 3;
 
-    if (p->c30 & 0x10) {
+    if (p->moveFlagsX & 0x10) {
         char s;
-        px = (p->x << 16) + p->v48;
-        s = p->s58 < 0 ? -1 : 1;
+        px = (p->posX << 16) + p->posFracX;
+        s = p->swingRangeX < 0 ? -1 : 1;
         if (flags & 2) {
-            px = px + s * (p->v18 * 2);
+            px = px + s * (p->velX * 2);
         } else {
-            px = px - s * (p->v18 * 2);
+            px = px - s * (p->velX * 2);
         }
-        p->v5c += p->v18 * s;
-        if (math_fabsf(p->s58) < math_fabsf(p->v5c / 65536)) {
-            p->s58 = -p->s58;
+        p->swingOffsetX += p->velX * s;
+        if (math_fabsf(p->swingRangeX) < math_fabsf(p->swingOffsetX / 65536)) {
+            p->swingRangeX = -p->swingRangeX;
         }
-        p->v18 += p->v20;
+        p->velX += p->accelX;
     } else {
         if (flags & 2) {
-            p->x += (short)(p->v28 * 2);
+            p->posX += (short)(p->stepX * 2);
         } else {
-            p->x -= (short)(p->v28 * 2);
+            p->posX -= (short)(p->stepX * 2);
         }
-        p->v28 = 0;
-        px = (p->x << 16) + p->v48;
+        p->stepX = 0;
+        px = (p->posX << 16) + p->posFracX;
         if (flags & 2) {
-            px = px + p->v18 * 2;
+            px = px + p->velX * 2;
         } else {
-            px = px - p->v18 * 2;
+            px = px - p->velX * 2;
         }
-        if (p->c30 & 2) {
-            p->v18 = math_mulFixed16(p->v18, p->v34);
-        } else if (p->c30 & 1) {
-            p->v18 += p->v20;
+        if (p->moveFlagsX & 2) {
+            p->velX = math_mulFixed16(p->velX, p->frictionX);
+        } else if (p->moveFlagsX & 1) {
+            p->velX += p->accelX;
         }
     }
-    p->v50 = 0;
-    p->v48 = px % 65536;
-    p->x = px / 65536;
-    if (px < 0 && p->v48 > 0) {
-        p->v48 -= 0x10000;
+    p->i050 = 0;
+    p->posFracX = px % 65536;
+    p->posX = px / 65536;
+    if (px < 0 && p->posFracX > 0) {
+        p->posFracX -= 0x10000;
     }
 
-    if (p->c31 & 0x10) {
+    if (p->moveFlagsY & 0x10) {
         char s;
-        py = (p->y << 16) + p->v4c;
-        s = p->s5a < 0 ? -1 : 1;
+        py = (p->posY << 16) + p->posFracY;
+        s = p->swingRangeY < 0 ? -1 : 1;
         if (flags & 1) {
-            py = py + s * (p->v1c * 2);
+            py = py + s * (p->velY * 2);
         } else {
-            py = py - s * (p->v1c * 2);
+            py = py - s * (p->velY * 2);
         }
-        p->v60 += p->v1c * s;
-        if (math_fabsf(p->s5a) < math_fabsf(p->v60 / 65536)) {
-            p->s5a = -p->s5a;
+        p->swingOffsetY += p->velY * s;
+        if (math_fabsf(p->swingRangeY) < math_fabsf(p->swingOffsetY / 65536)) {
+            p->swingRangeY = -p->swingRangeY;
         }
-        p->v1c += p->v24;
+        p->velY += p->accelY;
     } else {
         if (flags & 1) {
-            p->y += (short)(p->v2c * 2);
+            p->posY += (short)(p->stepY * 2);
         } else {
-            p->y -= (short)(p->v2c * 2);
+            p->posY -= (short)(p->stepY * 2);
         }
-        p->v2c = 0;
-        py = (p->y << 16) + p->v4c;
+        p->stepY = 0;
+        py = (p->posY << 16) + p->posFracY;
         if (flags & 1) {
-            py = py + p->v1c * 2;
+            py = py + p->velY * 2;
         } else {
-            py = py - p->v1c * 2;
+            py = py - p->velY * 2;
         }
-        if (p->c31 & 2) {
-            p->v1c = math_mulFixed16(p->v1c, p->v38);
-        } else if (p->c31 & 1) {
-            p->v1c += p->v24;
+        if (p->moveFlagsY & 2) {
+            p->velY = math_mulFixed16(p->velY, p->frictionY);
+        } else if (p->moveFlagsY & 1) {
+            p->velY += p->accelY;
         }
     }
-    p->v54 = 0;
-    p->v4c = py % 65536;
-    p->y = py / 65536;
+    p->i054 = 0;
+    p->posFracY = py % 65536;
+    p->posY = py / 65536;
 
-    if (p->c70) {
-        p->v68 = math_mulFixed16(p->v68, p->v74);
+    if (p->useExtraFactor) {
+        p->extraValue = math_mulFixed16(p->extraValue, p->extraFactor);
     } else {
-        p->v68 += p->v6c;
+        p->extraValue += p->extraDelta;
     }
 }
