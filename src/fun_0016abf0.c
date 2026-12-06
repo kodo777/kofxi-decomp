@@ -70,5 +70,5 @@ void actor_startPartnerAnim(char *p)
     }
     *(unsigned char *)(s + 0x3ec) = c;
     side_addI44((*(unsigned *)(s + 0xdc) & 0xc) >> 2, actor_getAttackParam(*(unsigned short *)(s + 0xea), st, 14) * 100);
-    actor_setAnimSubScript(p, id);
+    actor_setAnimSubScript((Actor *)p, id);
 }

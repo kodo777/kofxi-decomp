@@ -3,7 +3,7 @@
 extern void actor_resetContactState(char *p);
 extern void actor_applyActivationFlags(char *p);
 extern void actor_clearContactRequests(char *p);
-extern void FUN_001800f0(char *p);
+extern void FUN_001800f0(Actor *p);
 extern int actor_isActivationUsable(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern void actor_startPartnerAnim(char *p);
@@ -57,7 +57,7 @@ void actor_partnerHandleContact(char *p)
                 break;
             }
         }
-        FUN_001800f0(p);
+        FUN_001800f0((Actor *)p);
         if (actor_isActivationUsable(*(unsigned *)(p + 0x364), p, *(char *)(p + 0x35d)) == 0)
             *(int *)(p + 0x494) |= 0x80000;
         actor_clearContactRequests(p);

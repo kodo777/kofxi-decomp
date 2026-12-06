@@ -7,7 +7,7 @@ extern void FUN_00141b90(void *);
 extern unsigned char actor_getAnimFrameAttr(int f, int id, int idx, int off, int t);
 extern short actor_getAttackParam(unsigned short a, int b, unsigned char c);
 extern void side_addI44(int a, int b);
-extern void actor_setAnimSubScript(void *, int);
+extern void actor_setAnimSubScript(Actor *, int);
 
 typedef struct { char pad[0x8b]; unsigned char b; } Q;
 
@@ -48,6 +48,6 @@ void FUN_0016b220(char *p)
     if (*(unsigned int *)(p + 0x4a0) & 0x20) *(unsigned char *)(p + 0x3ec) = *(unsigned char *)(o1 + 0x3ec);
     *(unsigned int *)(p + 0x4a0) &= ~0x20;
     side_addI44((*(unsigned int *)(o1 + 0xdc) & 0xc) >> 2, actor_getAttackParam(*(unsigned short *)(o1 + 0xea), a, 14) * 100);
-    actor_setAnimSubScript(p, sv);
+    actor_setAnimSubScript((Actor *)p, sv);
 }
 #pragma pop

@@ -66,7 +66,7 @@ typedef struct Actor {
     unsigned char  animScriptSet;      /* 0x0F7 was b0f7 (likely): Selector passed with charId to the anim script, sub-script and attribute-type lookups; a script command sets it. | 6 fns, 1 seeded */
     char           pad0f8[0x100 - 0x0f8];
     unsigned char  unk100[0x100];  /* 0x100..0x1FF unknown: array or sub-object, only indexed accesses (not traced) */
-    int            subScriptPtr;      /* 0x200 was i200 (confirmed): actor_setAnimSubScript points it at the sub-script entry and actor_stepAnimSubScript advances it as a byte cursor. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char *subScriptPtr;      /* 0x200 was i200 (confirmed): actor_setAnimSubScript points it at the sub-script entry and actor_stepAnimSubScript advances it as a byte cursor. | 2 fns, census-uncertain (only propagated functions) */
     unsigned char  subScriptValue;      /* 0x204 was b204 (likely): Holds the byte last read from the sub-script, which computer-player code range-tests; actor_updateLinkedPairs also writes it directly. | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad205[0x20c - 0x205];
     short          comOpTimer;      /* 0x20C was s20c (likely): Computer-player input code loads it with 6, and com_checkAttackOpDone treats zero as the op timer having expired. | lh; == 0 starts the counter b260 in com_checkAttackOpDone (confirmed short) */

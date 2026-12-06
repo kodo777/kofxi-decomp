@@ -61,5 +61,5 @@ void actor_startExtraAnim(Actor *p)
     }
     side_addI44((*(unsigned *)(s + 0xdc) & 0xc) >> 2, actor_getAttackParam(*(unsigned short *)(s + 0xea), st, 14) * 100);
     *(unsigned char *)(s + 0x3ec) = c;
-    actor_setAnimSubScript(((char *)p), id);
+    actor_setAnimSubScript(p, id);
 }

@@ -761,7 +761,7 @@ int actor_checkMove8(void *);                                                   
 int actor_checkMove9(char *);                                                                  /* 0x189650 */
 int actor_checkMove10(char *);                                                                  /* 0x1896D0 */
 int actor_checkMoveNone(void);                                                                    /* 0x189750 */
-void actor_setAnimSubScript(void *, int);                                                            /* 0x1899C0 */
+void actor_setAnimSubScript(Actor *, int);                                                           /* 0x1899C0 */
 void actor_initGaugeParams(int, unsigned short, char *);                                            /* 0x189AA0 */
 void actor_clearTimerBlock(char *);                                                                 /* 0x189C20 */
 int side_getSlot1Actor(int);                                                                     /* 0x189EF0 */
