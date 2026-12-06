@@ -10,6 +10,6 @@ int actor_stepAnim(Actor *p, int a1)
     if (p->flags270 & 8) {
         actor_applyAnimRequest(q, actor_getCharScriptBase(p->charId));
     }
-    actor_tickAnimScript(((char *)p), a1);
+    actor_tickAnimScript(p, a1);
     return 0;
 }

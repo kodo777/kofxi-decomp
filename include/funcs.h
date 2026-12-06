@@ -361,8 +361,8 @@ void actor_initAnimWork(char *);                                                
 int callQueueB_push(int, int, short, short);                                               /* 0x15ED90 */
 int callQueueB_clear(void);                                                                /* 0x15EE00 */
 int callQueueA_push(int, int);                                                             /* 0x15EE90 */
-int actor_tickAnimScript(char *, int);                                                             /* 0x15F340 */
-int actor_decodeAnimFrame(char *, int, char *, char *, char *, int, char *);                        /* 0x15F6D0 */
+int actor_tickAnimScript(Actor *, int);                                                            /* 0x15F340 */
+int actor_decodeAnimFrame(char *, int, char *, Actor *, char *, int, Actor *);                      /* 0x15F6D0 */
 int actor_vecOpNop(void);                                                                    /* 0x1609D0 */
 int FUN_00160cd0(short *, int *, unsigned char);                                           /* 0x160CD0 */
 int actor_vecLoadSwingAccel(short *, char *, unsigned char);                                          /* 0x160EE0 */

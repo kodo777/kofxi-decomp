@@ -10,25 +10,26 @@ extern Fn15f6d0 g_vecFnTable[16];
 
 /* actor_tickAnimScript 0x15F340, 912 bytes */
 /* desc: Advances the animation frame timer and decodes the next frame when the duration expires. */
-int actor_tickAnimScript(char *p, int a1)
+int actor_tickAnimScript(Actor *p, int a1)
 {
-    char *s1 = p + 0x268;
+    char *pp = (char *)p;
+    char *s1 = pp + 0x268;
     char *s0;
     unsigned short *e;
     unsigned short w;
     unsigned int t;
     int v;
 
-    *(int *)(p + 0x270) &= ~0x30;
+    p->flags270 &= ~0x30;
     callQueueB_clear();
-    callQueueA_clear(p);
+    callQueueA_clear(pp);
     v = *(int *)(s1 + 8);
     if (!(v & 0x49200)) {
       if (!(v & 0x200000)) {
         *(unsigned char *)(s1 + 0x19) &= 0x72;
-        s0 = p + 0x314;
+        s0 = pp + 0x314;
         if (*(unsigned short *)(s1 + 0x20) != 0xFFFF) {
-            e = actor_getCharBattleTableEntry(*(unsigned short *)(p + 0xea), 1, *(unsigned short *)(s1 + 0x20));
+            e = actor_getCharBattleTableEntry(p->charId, 1, *(unsigned short *)(s1 + 0x20));
             if (e == 0) {
                 e = g_361d00;
             }
@@ -54,7 +55,7 @@ int actor_tickAnimScript(char *p, int a1)
         }
         if (*(unsigned char *)(s1 + 0x14) >= *(unsigned char *)(s1 + 0x15)) {
             if (*(int *)(s1 + 8) & 8) {
-                actor_clearBoxFlagBits12((unsigned short *)(p + 0x314));
+                actor_clearBoxFlagBits12((unsigned short *)(pp + 0x314));
                 *(unsigned char *)(s1 + 0x14) = 0;
                 *(unsigned char *)(s1 + 0x12) = 0;
                 if (*(unsigned short *)(s1 + 0xe) & 0xC000) {
@@ -63,7 +64,7 @@ int actor_tickAnimScript(char *p, int a1)
                 }
                 *(int *)(s1 + 8) &= ~8;
                 *(int *)(s1 + 8) |= 0x10;
-                *(int *)(p + 0x494) &= 0xFF810000 | 0xFFFF;
+                p->flags494 &= 0xFF810000 | 0xFFFF;
             } else {
                 *(unsigned char *)(s1 + 0x14) = 0;
                 *(unsigned char *)(s1 + 0x12) += 1;
@@ -73,8 +74,8 @@ int actor_tickAnimScript(char *p, int a1)
                 }
             }
             *(int *)(s1 + 8) |= 0x20;
-            actor_decodeAnimFrame(s1, actor_getCharScriptBase(*(unsigned short *)(p + 0xea)), p + 0x29c, p, p + 0x314, a1, p);
-            actor_clearBoxFlagBit0((unsigned short *)(p + 0x314));
+            actor_decodeAnimFrame(s1, actor_getCharScriptBase(p->charId), pp + 0x29c, p, pp + 0x314, a1, p);
+            actor_clearBoxFlagBit0((unsigned short *)(pp + 0x314));
         }
         if (*(unsigned short *)(s1 + 0x20) != 0xFFFF) {
             *(unsigned short *)(s1 + 0x20) = 0xFFFF;
@@ -83,9 +84,9 @@ int actor_tickAnimScript(char *p, int a1)
         }
         if ((*(unsigned char *)(s1 + 0x22) ^ *(unsigned char *)(s1 + 0x1b)) & 0x20) {
             if (*(unsigned char *)(s1 + 0x1b) & 0x20) {
-                FUN_0012fdf0(*(unsigned *)(p + 0xdc), 1);
+                FUN_0012fdf0(p->id, 1);
             } else {
-                FUN_0012fdf0(*(unsigned *)(p + 0xdc), 0);
+                FUN_0012fdf0(p->id, 0);
             }
         }
         *(unsigned char *)(s1 + 0x22) = *(unsigned char *)(s1 + 0x1b);
@@ -94,7 +95,7 @@ int actor_tickAnimScript(char *p, int a1)
         } else {
             *(unsigned char *)(s1 + 0x14) += 1;
         }
-        if (*(int *)(p + 0x494) & 0x08000000) {
+        if (p->flags494 & 0x08000000) {
             *(int *)(s1 + 8) |= 0x200000;
         }
       } else {
@@ -114,7 +115,7 @@ int actor_tickAnimScript(char *p, int a1)
 }
 /* actor_decodeAnimFrame 0x15F6D0, 2768 bytes */
 /* desc: Decodes one animation script frame record into the animation work and collision boxes. */
-int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char *g)
+int actor_decodeAnimFrame(char *a, int b, char *c, Actor *d, char *e, int f, Actor *g)
 {
     unsigned char *cur;
     unsigned char m;
@@ -229,11 +230,11 @@ int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char
         unsigned char hiN = (*(unsigned short *)(a + 0x10) & 0xf0) >> 4;
         unsigned char loN = *(unsigned short *)(a + 0x10) & 0xf;
         if (*(int *)(a + 8) & 0x4800) {
-            cur += g_361da0_[hiN](cur, d, 0);
-            cur += g_361da0_[loN](cur, d, 0);
+            cur += g_361da0_[hiN](cur, (char *)d, 0);
+            cur += g_361da0_[loN](cur, (char *)d, 0);
         } else {
-            cur += g_361da0_[hiN](cur, d, 1);
-            cur += g_361da0_[loN](cur, d, 2);
+            cur += g_361da0_[hiN](cur, (char *)d, 1);
+            cur += g_361da0_[loN](cur, (char *)d, 2);
         }
     }
     if (*(unsigned short *)(a + 0x10) & 0x4000) {
@@ -263,8 +264,8 @@ int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char
             more = (hi & 0x8000) != 0;
         } while (more);
     }
-    FUN_0015c5b0(g);
-    t = actor_getCharBattleTableEntry(*(unsigned short *)(g + 0xea), 0, *(unsigned char *)(a + 0x16) & 7);
+    FUN_0015c5b0((char *)g);
+    t = actor_getCharBattleTableEntry(g->charId, 0, *(unsigned char *)(a + 0x16) & 7);
     if (t == 0) t = g_361cf8;
     w = t[0];
     *(unsigned char *)(e + 0x40) = w >> 8;
@@ -294,17 +295,17 @@ int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char
     else *(unsigned short *)(e + 0x90) &= 0xfff7;
     if (*(unsigned char *)(a + 0x1f) & 0x10) *(unsigned short *)(e + 0x90) |= 0x40;
     else *(unsigned short *)(e + 0x90) &= 0xffbf;
-    if (*(int *)(g + 0x498) & 0x4000) {
-        if (*(unsigned char *)(a + 0x19) & 2) *(int *)(g + 0x49c) &= ~0x20000;
-        else *(int *)(g + 0x49c) |= 0x20000;
+    if (g->flags498 & 0x4000) {
+        if (*(unsigned char *)(a + 0x19) & 2) g->restrictFlags &= ~0x20000;
+        else g->restrictFlags |= 0x20000;
     } else {
-        *(int *)(g + 0x49c) &= ~0x20000;
+        g->restrictFlags &= ~0x20000;
     }
-    if (*(unsigned char *)(a + 0x19) & 2) *(int *)(g + 0x498) |= 0x4000;
-    else *(int *)(g + 0x498) &= ~0x4000;
-    *(int *)(g + 0x49c) &= ~0xc00;
-    if (*(unsigned char *)(a + 0x16) & 0x80) *(int *)(g + 0x49c) |= 0x400;
-    if (*(unsigned char *)(a + 0x16) & 8) *(int *)(g + 0x49c) |= 0x800;
+    if (*(unsigned char *)(a + 0x19) & 2) g->flags498 |= 0x4000;
+    else g->flags498 &= ~0x4000;
+    g->restrictFlags &= ~0xc00;
+    if (*(unsigned char *)(a + 0x16) & 0x80) g->restrictFlags |= 0x400;
+    if (*(unsigned char *)(a + 0x16) & 8) g->restrictFlags |= 0x800;
     if (*(unsigned char *)(a + 0x19) & 0x40) {
         *(unsigned char *)(e + 5) |= 0x20;
         *(unsigned char *)(e + 0xf) |= 0x20;
@@ -320,6 +321,6 @@ int actor_decodeAnimFrame(char *a, int b, char *c, char *d, char *e, int f, char
         *(unsigned char *)(e + 0x2d) &= 0xdf;
         *(unsigned char *)(e + 0x37) &= 0xdf;
     }
-    if (*(unsigned char *)(a + 0x19) & 1) *(unsigned char *)(g + 0x8c) ^= 2;
+    if (*(unsigned char *)(a + 0x19) & 1) g->flipFlags ^= 2;
     return 0;
 }
