@@ -1195,3 +1195,14 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   past-cap usage-limit fallback, shared as permute_rest()), no Claude calls, then stops with "runtime cap reached (permuter-only time used)".
   test-batch scenario `allempty` (todo/retry rows skipped, `only` order file with no rows, stub worker, PERMUTE_ONLY_MAX=20): ALL PASS 188.
   The first run failed its setup only (WTHEAD's 4 test todo rows were left), fixed in the scenario.
+
+## 2026-12-06: make permute-start JOBS=n, several functions in parallel
+
+- `make permute-start [HOURS] [JOBS=3]` passes JOBS to permute_only.sh (nightly.sh validates it: a positive integer, else exit 2).
+- Question: one function at -j12, or 3 functions at -j4? build/permuter/summary.txt: of the 66 score-0 results with a known run time
+  (-j3), 47 came within 5 min, 54 within 15, 57 within 60, 63 within 120. Per-function search pays off early, so several functions at once
+  should find more zeros per hour (an inference from this data, not a head-to-head run). Chosen: JOBS >= 8 -> JOBS/4 workers at -j4
+  (JOBS=12: 3 x -j4); below 8, one worker at -jJOBS. nightly-start keeps the low default (3, one worker) because it shares the CPU with builds.
+- Several workers: picks under build/permuter/pick.lock, claim in build/permuter/inflight/NAME (PID; stale if dead, released after
+  each item and on a failed setup); claimed queue lines and parked rows are skipped. test-batch: default one worker at -j3, PERM_JOBS=12
+  three at -j4 all stopped at the deadline, JOBS=0 refused, parked_perm skips a live claim and ignores a stale one. ALL PASS 194.
