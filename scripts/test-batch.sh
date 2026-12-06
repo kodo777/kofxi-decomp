@@ -470,6 +470,7 @@ R = [c[2] for c in ([x.strip() for x in l.split('|')] for l in open('docs/QUEUE.
 print(min(R, key=lambda a: P.get(a, -1)))
 PY3
 )
+echo 999 > config/parked_phase.txt   # a phase with no attempts yet: rows the real phase already tried (e.g. tonight's `only` rows) would be skipped
 printf '# test\n%s\ttest\n' "$OLAST" > config/parked_order.txt
 [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$OLAST" ] && ok "parked_order.txt: listed row $OLAST picked first" || bad "parked_order.txt: peek is $(python3 -I scripts/fn.py peek --tier parked), not the listed $OLAST"
 echo only >> config/parked_order.txt; python3 -I scripts/fn.py parked-attempt "$OLAST" 1 1 no-gain >/dev/null
