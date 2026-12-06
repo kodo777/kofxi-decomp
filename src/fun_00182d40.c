@@ -5,7 +5,7 @@ extern int actor_getSide(int);
 extern void array_setS16(short *arr, int idx, short val);
 extern void actor_resetMoveState(void *);
 extern void actor_resetContactState(void *);
-extern void actor_loadBranchEntry(void *, int);
+extern void actor_loadBranchEntry(Actor *, int);
 extern int actor_runBranchCallbacks(void *, int);
 
 typedef struct A182D40 {
@@ -84,7 +84,7 @@ void FUN_00182d40(A182D40 *o, int mode)
                 return;
             }
         }
-        actor_loadBranchEntry(o, 0);
+        actor_loadBranchEntry((Actor *)o, 0);
         if (((o->f538 & 0xF0000) >> 16) - 6 < 2) {
             if (o->h292 == 5)
                 FUN_0015c870(0x31, side_getMemberTask(o->id), 0, 0);

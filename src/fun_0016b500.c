@@ -7,7 +7,7 @@ void actor_beginStateEntry(Actor *a)
     if (a->state & 1)
         actor_turnAround((char *)a);
     if (a->flags494 & 1) {
-        switch (((unsigned)a->branchEntryBits & 0xf0000) >> 16) {
+        switch ((a->branchEntryBits & 0xf0000) >> 16) {
         case 5:
             a->hitCheckTimer = 2;
             a->catchCheckTimer = 9;

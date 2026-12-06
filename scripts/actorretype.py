@@ -23,11 +23,11 @@ t = FN.strip_comments(open('include/actor.h').read())
 body = t[t.index('{', t.index('typedef struct Actor')) + 1:t.index('} Actor;')]
 MEM, off = {}, 0
 for d in body.split(';'):
-    m = re.match(r'\s*([\w ]+?)\s+(\w+)\s*(?:\[\s*(.*?)\s*\])?\s*$', d)
+    m = re.match(r'\s*([\w ]+?)\s*(\*+|\s)\s*(\w+)\s*(?:\[\s*(.*?)\s*\])?\s*$', d)   # pointer members (`short *p`) are 4 bytes
     if not m: continue
-    ty, name, n = m.group(1).strip(), m.group(2), m.group(3)
+    ty, name, n = m.group(1).strip() + (' ' + m.group(2) if '*' in m.group(2) else ''), m.group(3), m.group(4)
     if not name.startswith(('pad', 'unk')): MEM[off] = (ty, name)
-    off += SZ[ty] * (eval(n, {}) if n else 1)
+    off += (4 if '*' in ty else SZ[ty]) * (eval(n, {}) if n else 1)
 def canon(ty):
     ty = re.sub(r'\s+', ' ', ty.strip())
     return {'unsigned': 'unsigned int', 'signed': 'int', 'signed int': 'int', 'char': 'signed char'}.get(ty, ty)

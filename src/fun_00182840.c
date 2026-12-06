@@ -4,9 +4,9 @@
 typedef struct { unsigned short v; } H;
 extern int actor_getSide(int);
 extern void actor_turnAroundIfNeeded(void *, int);
-extern void actor_clearBranchCallbacks(void *);
+extern void actor_clearBranchCallbacks(Actor *);
 extern void actor_resetBranchState(void *);
-extern void actor_loadBranchEntry(void *, int);
+extern void actor_loadBranchEntry(Actor *, int);
 
 /* actor_startBranchScript 0x182840, 400 bytes */
 /* desc: State entry that points the actor at the branch script for its move id and loads the first entry. */
