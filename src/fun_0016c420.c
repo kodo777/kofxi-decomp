@@ -2,7 +2,7 @@
 extern void FUN_00141b90(void *p);
 #include "actor.h"
 
-extern void actor_beginStateEntry(void *p);
+extern void actor_beginStateEntry(Actor *p);
 extern void actor_loadJumpVelocity(int a, int b, int c, Actor *d);
 extern unsigned int actor_getSide(int a);
 extern void actor_resetBranchContactState(void *p);

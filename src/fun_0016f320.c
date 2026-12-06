@@ -2,7 +2,7 @@
 extern void FUN_00141b90(void *);
 #include "actor.h"
 
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 extern void actor_resetBranchContactState(void *);
 
 /* FUN_0016f320 0x16F320, 176 bytes */

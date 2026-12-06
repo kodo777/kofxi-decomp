@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 #include "actor.h"
 
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *);
 

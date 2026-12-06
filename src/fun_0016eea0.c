@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 extern void array_setS16(short *, int, short);
 
 /* b507 is read as a member but stored through a char pointer: a member store lets CW CSE &o->b507 into a1 (90.5%). */

@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 
 /* actor_enterState02000000 0x16DFE0, 160 bytes */
 /* desc: State entry handler (g_3631c0 slot 49) that sets state bit 0x02000000. */

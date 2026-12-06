@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int, int);
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 extern void actor_loadState2000VelAccel(Actor *);
 typedef struct { char a[0x248]; } Row;
 typedef struct { char p[0x4d4]; short h; } T4d4;

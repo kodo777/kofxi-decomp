@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
-extern void actor_beginStateEntry(void *);
+extern void actor_beginStateEntry(Actor *);
 
 /* actor_enterState44000 0x16FBF0, 160 bytes */
 /* desc: Minimal state entry that sets state bits 0x44000, clears the side byte b07 and resets branch and contact state. */
