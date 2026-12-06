@@ -5,7 +5,10 @@
 # then `batch.sh --tier members <rest>` (struct member names). On exit 7 (usage limit) it parses "resets [Mon D, ]H[:MM]am|pm (Australia/Melbourne)" from the newest item log,
 # sleeps until 5 minutes after that time, and restarts. Exit 10 (claude sign-in/auth failure, scripts/authcheck.py) stops at once with a loud line: no sleep, no restart.
 # If that time is past the runtime cap (e.g. the weekly limit), it does not stop: it keeps
-# the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results). Stops on exit 0 or any other code (3 dirty/verify, 4, 5, 6 infra, 8 timeout, 9 locked).
+# the permuter worker on the parked tier until the cap (scripts/permute_only.sh, no Claude calls; the next pre-flight ports score-0 results).
+# Exit 0 with every tier empty (todo, retry, this phase's parked rows, naming and member bundles) and time left on the cap: the same
+# permuter-only fallback until the cap instead of stopping. Exit 0 with work left (N used up) stops; so does any other code (3 dirty/verify,
+# 4, 5, 6 infra, 8 timeout, 9 locked).
 # Limits: MAX_RUNTIME seconds (default 36000 = 10 h) and MAX_RESTARTS (default 6). Log: logs/overnight-<stamp>.log.
 # Run it detached with `scripts/nightly.sh start [N]` (make nightly-start): unit kofxi-batch, --collect, explicit PATH, systemd-inhibit.
 #   watch: make nightly-follow | tail -f logs/overnight-*.log     stop: make nightly-stop     state: make nightly-status
@@ -50,6 +53,17 @@ log "overnight $STAMP: batch.sh $N, max runtime ${MAX_RUNTIME}s, max restarts $M
 run_batch() {   # run_batch ARGS... : one batch.sh, background + wait so the signal trap runs at once; sets code
   ( set -o pipefail; scripts/batch.sh "$@" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; code=$?
 }
+# permuter only (no Claude calls) for the rest of the runtime cap, then stop: permute_rest REASON
+permute_rest() {
+  local left=$((START + MAX_RUNTIME - $(date +%s))); [ -n "${PERMUTE_ONLY_MAX:-}" ] && [ "$left" -gt "$PERMUTE_ONLY_MAX" ] && left=$PERMUTE_ONLY_MAX   # PERMUTE_ONLY_MAX: test-batch.sh only
+  log "$1: permuter only (no Claude calls) for the remaining $((left / 60)) min"
+  if [ "$left" -gt 0 ]; then ( scripts/permute_only.sh "$left" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; fi
+  log "stopping: runtime cap reached (permuter-only time used)"
+}
+all_empty() {   # every tier empty: nothing for Claude to do until a new phase or new bundles
+  [ "$(python3 -I scripts/fn.py peek)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier retry)" = none ] && [ "$(python3 -I scripts/fn.py peek --tier parked)" = none ] \
+    && [ "$(python3 -I scripts/naming.py peek)" = none ] && [ "$(python3 -I scripts/membername.py peek)" = none ]
+}
 # items the newest batch summary started ([i/N] lines)
 items_run() { grep -c '^\[[0-9]*/[0-9]*\] 0x' "$(ls -t logs/batch-*.txt 2>/dev/null | head -1)" 2>/dev/null || echo 0; }
 while :; do
@@ -83,6 +97,7 @@ while :; do
     run_batch --tier members "$left"; log "batch.sh --tier members exited $code"
   fi
   if [ "$code" -eq 10 ]; then log "!!!!!! STOPPING: claude sign-in/auth failure (batch.sh exit 10; see the batch log above). Not a usage limit, so no sleep or restart. Run \`claude auth login\` or set up the long-lived token (docs/TOOLS.md 'Sign-in for the nightly unit'), then start again !!!!!!"; break; fi
+  if [ "$code" -eq 0 ] && [ $(( $(date +%s) - START )) -lt "$MAX_RUNTIME" ] && all_empty; then permute_rest "every tier empty (todo, retry, parked phase $(python3 -I scripts/fn.py parked-phase), naming, members) with time left on the cap"; break; fi
   [ "$code" -eq 7 ] || { log "stopping: exit $code (0 = done; anything but 7 needs a look)"; break; }
   if [ "$restarts" -ge "$MAX_RESTARTS" ]; then log "stopping: $MAX_RESTARTS restarts used"; break; fi
   ilog=$(ls -t logs/2*-0x*.txt 2>/dev/null | head -1)
@@ -90,10 +105,7 @@ while :; do
   if [ -z "$wake" ]; then log "stopping: exit 7 but no 'resets ...' line in $ilog (not a usage limit?)"; break; fi
   now=$(date +%s)
   if [ $((wake - START)) -gt "$MAX_RUNTIME" ]; then
-    left=$((START + MAX_RUNTIME - now)); [ -n "${PERMUTE_ONLY_MAX:-}" ] && [ "$left" -gt "$PERMUTE_ONLY_MAX" ] && left=$PERMUTE_ONLY_MAX   # PERMUTE_ONLY_MAX: test-batch.sh only
-    log "usage limit resets $(date -d @"$wake" '+%F %T'), past the runtime cap: permuter only (no Claude calls) for the remaining $((left / 60)) min"
-    if [ "$left" -gt 0 ]; then ( scripts/permute_only.sh "$left" 2>&1 | tee -a "$OLOG" ) & bpid=$!; wait "$bpid"; fi
-    log "stopping: runtime cap reached (permuter-only time used)"; break
+    permute_rest "usage limit resets $(date -d @"$wake" '+%F %T'), past the runtime cap"; break
   fi
   restarts=$((restarts + 1)); log "usage limit ($(grep -h -o -i 'resets[^·]*' "$ilog" | tail -1)); sleeping until $(date -d @"$wake" '+%F %T') (restart $restarts/$MAX_RESTARTS)"
   [ "$wake" -gt "$now" ] && sleep $((wake - now))

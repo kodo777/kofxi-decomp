@@ -34,6 +34,7 @@
 #   naming     naming tier: one valid + one bad-style + one Alt proposal -> one applied with its desc comment, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
+#   allempty   overnight.sh with every tier empty and time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 #   mergecomments  merge tier with the real filemerge on two small units with comments of every kind -> merged, every comment kept above its
 #              function, MATCH; a merge that would drop a comment -> REFUSED, exit 2, units untouched
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
@@ -620,6 +621,22 @@ pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" ||
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
 T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+# overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
+# with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
+printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt; git commit -qm "test: parked phase done (only, no rows)"
+printf 'zero\nzero\n' > "$BASE/actions"; echo "scenario overnight all tiers empty (stub worker, 20 s permuter-only)"; t0=$(date +%s)
+EMP="$(python3 -I scripts/fn.py peek) $(python3 -I scripts/fn.py peek --tier retry) $(python3 -I scripts/fn.py peek --tier parked) $(python3 -I scripts/naming.py peek) $(python3 -I scripts/membername.py peek)"
+[ "$EMP" = "none none none none none" ] || bad "all-empty setup: peeks are '$EMP' (todo retry parked naming members), not all none"
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/overnight.sh 3 2>&1); rc=$?
+el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'every tier|permuter only|stopping' | sed 's/^/    | /' | cut -c1-200 | head -4
+[ "$rc" = 0 ] && ok "exit 0" || bad "exit $rc, expected 0"
+echo "$out" | grep -q 'every tier empty .* with time left on the cap: permuter only' && ok "all tiers empty: permuter only instead of stopping" || bad "no 'every tier empty ... permuter only' line"
+echo "$out" | grep -q 'stopping: exit 0' && bad "stopped at exit 0 without the permuter-only time" || ok "no plain exit-0 stop"
+grep -q '^started PERMUTE_ONLY_END=set' "$BASE/fw.log" 2>/dev/null && ok "worker started with the deadline" || bad "stub worker not started"
+grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap (${el} s)" || bad "stub worker not stopped"
+[ "$(grep -c . "$BASE/actions")" = 2 ] && ok "no Claude call" || bad "Claude called $((2 - $(grep -c . "$BASE/actions"))) times"
+pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
 
 # naming tier (batch.sh --tier naming): the stub writes one valid and one bad proposal for the first todo bundle -> batch.sh applies it (fn.py
 # rename, make split + verify, one commit "naming: bundle ..."), the bundle is done, tree clean; an agent that edits a tracked file stops the batch (exit 4)
