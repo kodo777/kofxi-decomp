@@ -3,17 +3,21 @@
 # failures to it), pops one line at a time, gives it HOURS hours (default 2, stops early on score 0), then takes the next.
 # Parked tier: when the queue is empty and a nightly run is active (unit kofxi-batch or kofxi-permute, or a scripts/permute_only.sh deadline in
 # PERMUTE_ONLY_END; a one-off batch.sh does not count), it takes the next parked row
-# from scripts/parked_perm.py (register-only parked rows, then group F in config/parked_perm.tsv), runs it PARKED_H hours (default 3; 0 disables)
-# at nice 10 with the same JOBS, and records it in build/permuter/parked_tried.tsv (never retried; delete a line to retry). The queue is checked
+# from scripts/parked_perm.py (register-only parked rows, then group F in config/parked_perm.tsv), runs it PARKED_H hours (default 0.5; 0
+# disables the tier) at nice 10 with the same JOBS, and records it in build/permuter/parked_tried.tsv with its base score and `turn 1`. Once every
+# candidate has had its first turn, rows whose turn lowered the score without reaching 0 get one second turn of PARKED_H2 hours (default 2;
+# 0: no second turns), seeded from their best output (`turn 2`; never run again after that; delete the lines to retry). The queue is checked
 # again before every parked item, so batch routes go first. Exits when both are empty or no nightly run is active.
-# Results: build/permuter/<name>/output-*/ and build/permuter/<name>.log, one line per item in build/permuter/summary.txt. Never touches src/ or git.
+# Results: build/permuter/<name>/output-*/ and build/permuter/<name>.log, one line per item in build/permuter/summary.txt and one row per finished
+# run in build/permuter/runs.tsv (start, end, seconds, tier, turn, hour cap, jobs, base, best: scripts/permstats.py prints finds per hour by setting;
+# a run cut off by a deadline or stop is not recorded). Never touches src/ or git.
 # Score-0 outputs are ported and verified by batch.sh pre-flight (scripts/permport.py). Queue losses go to build/park_pending.tsv; parked-tier
 # losses do not (the row is already parked).
 # Several workers may run at once (scripts/permute_only.sh, PERM_PAR): each picks under build/permuter/pick.lock and claims its function in
 # build/permuter/inflight/<NAME> (its PID; a claim whose PID is gone is stale), so no two take the same queue line or parked row.
-# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (3).
+# Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (0.5), PARKED_H2 (2).
 cd "$(dirname "$0")/.." || exit 1
-H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-3}; Q=build/permuter_queue.tsv; mkdir -p build/permuter/inflight; touch $Q
+H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-0.5}; export PARKED_H2=${PARKED_H2:-2}; Q=build/permuter_queue.tsv; R=build/permuter/runs.tsv; mkdir -p build/permuter/inflight; touch $Q
 claimed() { local f=build/permuter/inflight/$1; [ -f "$f" ] && kill -0 "$(cat "$f")" 2>/dev/null; }
 trap 'rm -f build/permuter/inflight/${n:-none}' EXIT
 nightly_active() {
@@ -31,14 +35,20 @@ while :; do
     line=$(python3 -I scripts/parked_perm.py); [ -z "$line" ] && { exec 7>&-; break; }
     tier=parked; tag=" (parked tier)"; hours=$PH; nice=10
   fi
-  set -- $line; n=$1; u=$2; seed=${3:-}
+  set -- $line; n=$1; u=$2; seed=${3:-}; turn=-
+  if [ $tier = parked ]; then turn=1   # parked_perm.py returns a row with a `turn 1` record only when it is due its second turn
+    grep -q "^0x${n#FUN_}	.*	turn 1\$" build/permuter/parked_tried.tsv 2>/dev/null && { turn=2; hours=$PARKED_H2; tag=" (parked tier, turn 2)"; }
+  fi
   echo $$ > "build/permuter/inflight/$n"; exec 7>&-
   python3 -I scripts/permute_setup.py "$n" "$u" $seed >/dev/null || { echo "$(date +%F\ %T) $n setup failed ($tier)" >> build/permuter/summary.txt
-    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; rm -f "build/permuter/inflight/$n"; continue; }
-  timeout "${hours}h" nice -n "$nice" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
-  best=$(ls -d build/permuter/$n/output-* 2>/dev/null | sed 's|.*/output-||; s|-.*||' | sort -n | head -1)
+    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\t-\tdone\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; rm -f "build/permuter/inflight/$n"; continue; }
+  t0=$(date +%s); timeout "${hours}h" nice -n "$nice" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
+  best=$(ls -d build/permuter/$n/output-* 2>/dev/null | sed 's|.*/output-||; s|-.*||' | sort -n | head -1); t1=$(date +%s)
+  base=$(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1 | grep -o '[0-9]*$')
+  [ -s $R ] || printf 'start\tend\tsecs\tname\ttier\tturn\thours\tjobs\tbase\tbest\n' > $R
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -d @$t0 +%F\ %T)" "$(date -d @$t1 +%F\ %T)" $((t1 - t0)) "$n" $tier $turn "$hours" "$J" "${base:--}" "${best:-none}" >> $R
   echo "$(date +%F\ %T) $n done$tag: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}" >> build/permuter/summary.txt
-  if [ $tier = parked ]; then printf '0x%s\t%s\tbest %s (%sh)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" "$hours" >> build/permuter/parked_tried.tsv
+  if [ $tier = parked ]; then printf '0x%s\t%s\tbest %s (%sh)\tbase %s\tturn %s\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" "$hours" "${base:--}" $turn >> build/permuter/parked_tried.tsv
   else [ "${best:-none}" = 0 ] || printf '0x%s\tpermuter %s: no score-0 candidate (best %s, base score as logged in summary.txt)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" >> build/park_pending.tsv; fi
   rm -f "build/permuter/inflight/$n"
 done

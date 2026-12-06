@@ -4,7 +4,7 @@
 # No Claude calls and no git writes; score-0 outputs are ported by the next batch pre-flight (scripts/permport.py) as usual.
 # Used by overnight.sh when a usage limit resets after the runtime cap (e.g. the weekly limit), and by the kofxi-permute unit
 # (make permute-start HOURS=n, scripts/nightly.sh). The compiles go through scripts/gap.sh (fixed environment and path), as in a batch.
-# Environment: PERM_H (2), PERM_JOBS (3), PERM_PARKED_H (3) as in batch.sh; PERMUTE_LOG (append the output there too);
+# Environment: PERM_H (2), PERM_JOBS (3), PERM_PARKED_H (0.5), PERM_PARKED_H2 (2) as in batch.sh; PERMUTE_LOG (append the output there too);
 # PERM_PAR: functions permuted in parallel (default PERM_JOBS / 4 when PERM_JOBS >= 8, else 1), each worker gets PERM_JOBS / PERM_PAR jobs.
 # Most score-0 results come early (2026-12-06, summary.txt: 47 of 66 within 5 min at -j3, 54 within 15 min), so more functions at once
 # find more of them per hour than more jobs on one function;
@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.." || exit 1
 SECS=${1:?usage: scripts/permute_only.sh SECONDS}
 [[ "$SECS" =~ ^[0-9]+$ ]] || { echo "SECONDS must be a whole number (got '$SECS')"; exit 2; }
 WORKER=${PERMUTE_WORKER:-scripts/permute_all.sh}
-PERM_H=${PERM_H:-2}; PERM_JOBS=${PERM_JOBS:-3}; PERM_PARKED_H=${PERM_PARKED_H:-3}
+PERM_H=${PERM_H:-2}; PERM_JOBS=${PERM_JOBS:-3}; PERM_PARKED_H=${PERM_PARKED_H:-0.5}; PERM_PARKED_H2=${PERM_PARKED_H2:-2}
 PAR=${PERM_PAR:-$(( PERM_JOBS >= 8 ? PERM_JOBS / 4 : 1 ))}; [ "$PAR" -ge 1 ] || PAR=1; WJ=$(( PERM_JOBS / PAR )); [ "$WJ" -ge 1 ] || WJ=1
 END=$(( $(date +%s) + SECS )); export PERMUTE_ONLY_END=$END   # permute_all.sh keeps its parked tier going until then
 [ -n "${PERMUTE_LOG:-}" ] && { mkdir -p "$(dirname "$PERMUTE_LOG")"; exec > >(tee -a "$PERMUTE_LOG") 2>&1; }
@@ -33,8 +33,8 @@ if [ -n "$(mine)" ]; then
   say "worker already running; keeping it until $(date -d @"$END" '+%F %T')"
 else
   if [ -z "${PERMUTE_WORKER:-}" ] && [ ! -x tools/dl/permuter/venv/bin/python ]; then say "permuter not installed (tools/dl/permuter, docs/TOOLS.md): nothing to do"; exit 0; fi
-  for i in $(seq "$PAR"); do PARKED_H=$PERM_PARKED_H nohup "$WORKER" "$PERM_H" "$WJ" >/dev/null 2>&1 & sleep 1; done
-  say "$PAR worker(s) started, $WJ jobs each (parked tier ${PERM_PARKED_H} h/item) until $(date -d @"$END" '+%F %T')"
+  for i in $(seq "$PAR"); do PARKED_H=$PERM_PARKED_H PARKED_H2=$PERM_PARKED_H2 nohup "$WORKER" "$PERM_H" "$WJ" >/dev/null 2>&1 & sleep 1; done
+  say "$PAR worker(s) started, $WJ jobs each (parked tier ${PERM_PARKED_H} h first turn, ${PERM_PARKED_H2} h second) until $(date -d @"$END" '+%F %T')"
 fi
 while [ "$(date +%s)" -lt "$END" ]; do
   [ -n "$(mine)" ] || { say "workers finished: nothing left to permute"; exit 0; }

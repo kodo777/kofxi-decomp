@@ -635,6 +635,21 @@ if [ -n "$PP1" ]; then
   [ "$PP2" != "$PP1" ] && ok "parked_perm skips $PP1 while another worker has claimed it (picks ${PP2:-none})" || bad "parked_perm picked the claimed $PP1"
   [ "$PP3" = "$PP1" ] && ok "a stale claim (dead PID) does not block $PP1" || bad "stale claim: picked ${PP3:-none}, not $PP1"
 else bad "parked_perm: no candidate to test the claim with"; fi
+# parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)
+mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | cut -f1 | head -4)
+if [ ${#PC[@]} = 4 ]; then
+  PT=build/permuter/parked_tried.tsv; mkdir -p build/permuter; rm -f "$BASE/pt.bak"; [ -f $PT ] && cp $PT "$BASE/pt.bak"
+  { printf '%s\t2026-12-06\tbest 40 (0.5h)\tbase 100\tturn 1\n' "${PC[0]}"     # improved: due a second turn
+    printf '%s\t2026-12-06\tbest 100 (0.5h)\tbase 100\tturn 1\n' "${PC[1]}"    # no gain: done
+    printf '%s\t2026-11-24\tbest 40 (3h)\n' "${PC[2]}"                         # before turns (3 h run): done
+    printf '%s\t2026-12-06\tbest 40 (0.5h)\tbase 100\tturn 1\n%s\t2026-12-06\tbest 30 (2h)\tbase 40\tturn 2\n' "${PC[3]}" "${PC[3]}"; } >> $PT
+  L=$(PERM_MIN=95 PARKED_H2=2 python3 -I scripts/parked_perm.py --list)
+  [ "$(echo "$L" | grep 'turn 2' | cut -f1)" = "${PC[0]}" ] && ok "second turn due for ${PC[0]} only (improved 100 -> 40)" || bad "second-turn rows: $(echo "$L" | grep 'turn 2' | cut -f1 | tr '\n' ' ')"
+  [ "$(echo "$L" | tail -1 | cut -f1)" = "${PC[0]}" ] && ok "second turns after every first turn" || bad "last candidate $(echo "$L" | tail -1 | cut -f1), not ${PC[0]}"
+  for i in 1 2 3; do echo "$L" | grep -q "^${PC[$i]}	" && bad "${PC[$i]} listed again" || ok "${PC[$i]} not run again (record $i)"; done
+  PERM_MIN=95 PARKED_H2=0 python3 -I scripts/parked_perm.py --list | grep -q 'turn 2' && bad "PARKED_H2=0 still lists second turns" || ok "PARKED_H2=0: no second turns"
+  if [ -f "$BASE/pt.bak" ]; then mv "$BASE/pt.bak" $PT; else rm -f $PT; fi
+else bad "parked turns: fewer than 4 parked_perm candidates"; fi
 # overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
 # with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"

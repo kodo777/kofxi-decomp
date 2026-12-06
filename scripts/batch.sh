@@ -38,7 +38,8 @@
 # Attempt limit (the skill's build/diff rounds): LIMIT (6) for Sonnet on todo rows; OPUS_LIMIT (3) for Opus, raised to OPUS_LIMIT_HI (6) in the
 #   retry and parked tiers when the row's best recorded % (config/queue_pct.tsv) is already >= LIMIT_HI_MIN (95): the large rows stop on attempts, not time.
 # Environment: ITEM_TIMEOUT (2400 s per started KB of the function, up to ITEM_SCALE_MAX = 3 times; --max-turns 120 scales the same way), PERM_MIN (95), ESC_MIN (95), OPUS_MAX (3, 0 disables escalation), OPUS_LIMIT (3), INFRA_MAX (3), SONNET_MODEL, OPUS_MODEL,
-#   PERM_H (2) / PERM_JOBS (3): hours per queued permuter item and its job count, PERM_PARKED_H (3, 0 disables): hours per parked-tier item.
+#   PERM_H (2) / PERM_JOBS (3): hours per queued permuter item and its job count, PERM_PARKED_H (0.5, 0 disables): hours of a parked-tier
+#   item's first turn, PERM_PARKED_H2 (2, 0: none): hours of the second turn rows that improved without a match get after all first turns.
 # Parked-permuter tier: pre-flight starts scripts/permute_all.sh (one worker, PERM_JOBS jobs) if it is not running; when its queue is empty it
 #   permutes parked rows (scripts/parked_perm.py) while the nightly run is active. Score-0 results are ported by the permport step below.
 # The agent keeps scratch notes in build/scratch/ (gitignored) and creates no other files; clean_strays below is a backstop (moves leftovers to build/stray/<stamp>/).
@@ -62,7 +63,8 @@ INFRA_MAX=${INFRA_MAX:-3}
 STRAY_MAX=${STRAY_MAX:-3}
 PERM_H=${PERM_H:-2}
 PERM_JOBS=${PERM_JOBS:-3}
-PERM_PARKED_H=${PERM_PARKED_H:-3}
+PERM_PARKED_H=${PERM_PARKED_H:-0.5}
+PERM_PARKED_H2=${PERM_PARKED_H2:-2}
 # one permuter worker at most (capped at PERM_JOBS jobs so the desktop stays responsive); it outlives batch.sh but not the nightly unit.
 # Nightly only (KOFXI_NIGHTLY=1, exported by overnight.sh): a one-off batch.sh starts no worker, so nothing keeps running after it; rows it routes stay in build/permuter_queue.tsv for the next nightly run.
 # perm_ok PCT KIND: route to the permuter? PCT >= PERM_MIN and the diffkind KIND is register-only, or structural with at most PERM_NONREG_MAX (4)
@@ -70,7 +72,7 @@ PERM_PARKED_H=${PERM_PARKED_H:-3}
 perm_ok() { [ -n "$1" ] && awk -v p="$1" -v m="$PERM_MIN" -v k="$2" -v x="$PERM_NONREG_MAX" 'BEGIN{
   if (p+0 < m+0) exit 1; if (k ~ /^register/) exit 0
   if (k ~ /^structural [0-9]+ non-register/) { split(k, w, " "); exit !(w[2]+0 <= x+0) }; exit 1 }'; }
-start_worker() { [ -n "${KOFXI_NIGHTLY:-}" ] || return 0; pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
+start_worker() { [ -n "${KOFXI_NIGHTLY:-}" ] || return 0; pgrep -f scripts/permute_all.sh >/dev/null || (PARKED_H=$PERM_PARKED_H PARKED_H2=$PERM_PARKED_H2 nohup scripts/permute_all.sh "$PERM_H" "$PERM_JOBS" >/dev/null 2>&1 &); }
 strays_in_row=0
 SONNET_MODEL=${SONNET_MODEL:-sonnet}
 OPUS_MODEL=${OPUS_MODEL:-opus}

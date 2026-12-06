@@ -12,6 +12,10 @@
 #   ~/.config/kofxi/claude.env (KOFXI_CLAUDE_ENV) exists it is the unit's EnvironmentFile: CLAUDE_CODE_OAUTH_TOKEN=<token from `claude setup-token`>.
 set -u
 cd "$(dirname "$0")/.." || exit 1
+# permuter turn lengths (hours, decimals allowed; batch.sh/permute_all.sh defaults 0.5 and 2): passed into the unit when set,
+# e.g. PERM_PARKED_H=1 make nightly-start
+PENV=(); for v in PERM_PARKED_H PERM_PARKED_H2; do x=${!v:-}; [ -z "$x" ] && continue
+  [[ "$x" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "$v must be a number of hours (got '$x')"; exit 2; }; PENV+=(--setenv=$v="$x"); done
 UNIT=kofxi-batch; PUNIT=kofxi-permute
 TOKENF=${KOFXI_CLAUDE_ENV:-$HOME/.config/kofxi/claude.env}   # optional: CLAUDE_CODE_OAUTH_TOKEN=<token from `claude setup-token`>, mode 600
 PATHV="$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/bin:/usr/bin:/bin"
@@ -35,7 +39,7 @@ case "${1:-}" in
     # MERGE_TIER=0 make nightly-start: the merge tier (pre-flight) is skipped for this run (it was off by default 2026-12-06 until filemerge kept comments)
     [ "${MERGE_TIER:-1}" = 1 ] || echo "merge tier off for this run (MERGE_TIER=0)"
     systemd-run --user --collect --unit="$UNIT" --description="KOF XI overnight matching" --working-directory="$PWD" \
-      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=MAX_RUNTIME="$RUNTIME" --setenv=MERGE_TIER="${MERGE_TIER:-1}" "${EXTRA[@]}" \
+      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=MAX_RUNTIME="$RUNTIME" --setenv=MERGE_TIER="${MERGE_TIER:-1}" "${PENV[@]}" "${EXTRA[@]}" \
       systemd-inhibit --what=sleep:idle --who=kofxi-batch --why="overnight matching batch" scripts/overnight.sh "$N"
     echo "started $UNIT (N=$N, runtime cap ${HOURS} h = ${RUNTIME} s). follow: scripts/nightly.sh follow   stop: scripts/nightly.sh stop   progress: make status" ;;
   stop)   # note the request in both logs first (batch.sh and overnight.sh log the signal itself when they receive it)
@@ -49,7 +53,7 @@ case "${1:-}" in
     if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a batch is running (build/batch.lock)"; exit 9; fi
     systemctl --user reset-failed "$PUNIT" 2>/dev/null; PLOG=logs/permute-$(date +%Y%m%d-%H%M%S).log
     systemd-run --user --collect --unit="$PUNIT" --description="KOF XI permuter only" --working-directory="$PWD" \
-      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=PERMUTE_LOG="$PLOG" --setenv=PERM_JOBS="$PJ" \
+      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=PERMUTE_LOG="$PLOG" --setenv=PERM_JOBS="$PJ" "${PENV[@]}" \
       systemd-inhibit --what=sleep:idle --who=kofxi-permute --why="permuter-only run" scripts/permute_only.sh "$RUNTIME"
     echo "started $PUNIT (permuter only, ${HOURS} h = ${RUNTIME} s, $PJ jobs; log $PLOG). stop: make permute-stop   status: systemctl --user status $PUNIT" ;;
   permute-stop) systemctl --user stop "$PUNIT" && echo "stopped $PUNIT (score-0 outputs are ported by the next batch pre-flight)" ;;
