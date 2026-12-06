@@ -11,7 +11,7 @@ void actor_runPostUpdate(Actor *p)
     if (p->id & 0x300) {
         actor_applyPendingStockGains();
     }
-    actor_applyCamOffsetX(((char *)p));
+    actor_applyCamOffsetX((Actor *)(((char *)p)));
     actor_tickHitCheckTimer((Actor *)(((char *)p)));
     actor_tickCatchCheckTimer((Actor *)(((char *)p)));
     actor_runBoxMaskHandlerBits67(((char *)p));

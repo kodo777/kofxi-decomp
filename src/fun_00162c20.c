@@ -28,7 +28,7 @@ void aft_ghostFadeTask(unsigned char *a0)
                 p[736] = p[736] - 15;
                 p[776] = p[776] - 15;
             }
-            actor_applyCamOffsetX(p);
+            actor_applyCamOffsetX((Actor *)p);
             actor_addToDrawQueue(p);
             if (t[16] & 2) {
                 actor_queueCollision(p);

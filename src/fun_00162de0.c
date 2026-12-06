@@ -61,7 +61,7 @@ void aft_ghostTrailTask(char *a)
     actor_stepAnim(p, a);
     for (k = 0; k < 3; k++)
         actor_runVectorOp(3, 0, 0, 0, p + k * 40 + 692);
-    actor_applyCamOffsetX(p);
+    actor_applyCamOffsetX((Actor *)p);
     actor_addToDrawQueue(p);
     actor_runBoxMaskHandlerBits67(p);
     if (t->flags & 2)

@@ -40,7 +40,7 @@ void FUN_00162a30(Par *p)
             o->b2AE = 0;
             o->b2D6 = 0;
             o->b2FE = 0;
-            actor_applyCamOffsetX(o);
+            actor_applyCamOffsetX((Actor *)o);
             if (info->h0C & 1) {
                 actor_addToDrawQueue(o);
                 if (info->b10 & 2) {

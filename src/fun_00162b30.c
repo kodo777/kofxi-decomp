@@ -24,7 +24,7 @@ void FUN_00162b30(unsigned char *a0)
                 *(unsigned short *)(p + 614) = *(unsigned short *)(p + 614) - 1;
                 *(float *)(p + 4) = *(float *)(p + 4) - 0.001f;
             }
-            actor_applyCamOffsetX(p);
+            actor_applyCamOffsetX((Actor *)p);
             actor_addToDrawQueue(p);
             if (t[16] & 2) {
                 actor_queueCollision(p);

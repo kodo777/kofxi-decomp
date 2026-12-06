@@ -309,7 +309,7 @@ unsigned short stage_getObjectCount(void);                                      
 unsigned short stage_getPanelCount(void);                                                         /* 0x152F00 */
 int stage_getObjectScriptDataId(int);                                                                     /* 0x153420 */
 void stage_drawScreenOverlay(void);                                                                   /* 0x153470 */
-void actor_applyCamOffsetX(void *);                                                                 /* 0x153520 */
+void actor_applyCamOffsetX(Actor *);                                                                /* 0x153520 */
 int stage_loadModelData(void);                                                                    /* 0x1537D0 */
 void stage_releaseResources(void);                                                                   /* 0x153870 */
 void stage_WeatherParticleTask(void *);                                                                 /* 0x153EC0 */
