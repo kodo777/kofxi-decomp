@@ -1186,3 +1186,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   (opt_returnloopdepthinstatementvalue on), 0x167C40 98.0 (headers), 0x18AB50 96.7 (opt_common_subs off); phase 4. Of these, peek takes
   0x167380 now (the permuter tried it today: 315 -> 55); 0x330D40 waits in the permuter queue, 0x167C40 and 0x18AB50 are register-only
   and wait for the parked permuter. Stale queue line FUN_00145e50 (matched 12-05) dropped from build/permuter_queue.tsv.
+
+## 2026-12-06: overnight.sh permuter-only when every tier is empty
+
+- Nightly 20261206-181130 ran its one phase-4 item (0x167380 -> permuter at 99.9%) and stopped at exit 0 at 18:15 with ~10 h of cap left.
+  overnight.sh now checks, on exit 0 before the cap, whether every tier is empty (fn.py peek, peek --tier retry, peek --tier parked,
+  naming.py peek, membername.py peek all `none`); if so it runs scripts/permute_only.sh for the rest of the cap (same path as the
+  past-cap usage-limit fallback, shared as permute_rest()), no Claude calls, then stops with "runtime cap reached (permuter-only time used)".
+  test-batch scenario `allempty` (todo/retry rows skipped, `only` order file with no rows, stub worker, PERMUTE_ONLY_MAX=20): ALL PASS 188.
+  The first run failed its setup only (WTHEAD's 4 test todo rows were left), fixed in the scenario.
