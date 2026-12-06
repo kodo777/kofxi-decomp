@@ -1,7 +1,6 @@
 #include "symbols.h"
 #include "camera.h"
 
-typedef struct O1577F0 { char pad[0x1c]; struct R1577F0 *c; } O1577F0;
 typedef struct S1577F0 {
     short x;
     short y;
@@ -27,14 +26,13 @@ typedef struct S1577F0 {
     char pad276[0x490 - 0x276];
     unsigned f490;
     char pad494[0x5dc - 0x494];
-    struct O1577F0 *o;
+    Task *o;
     short s5e0;
     char pad5e2[0x5e8 - 0x5e2];
     void *p5e8;
 } S1577F0;
-typedef struct R1577F0 { char pad[0x10]; S1577F0 *p; } R1577F0;
 
-extern R1577F0 *fx_createEffectTask(void *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
 extern void gfx_initSpriteWorkWithData(void *, void *, void *);
 extern void *charRes_get(int);
@@ -45,9 +43,9 @@ extern char D_35EBC0[];
 /* desc: Effect script op that, once the effect is below the screen, spawns a successor 0x400 higher and ends the current one. */
 int fx_opRespawnPastBottom(int a0, S1577F0 *self)
 {
-    R1577F0 *c = self->o->c;
-    S1577F0 *s = c->p;
-    R1577F0 *r;
+    Task *c = (Task *)self->o->arg;
+    S1577F0 *s = ((S1577F0 *)c->work);
+    Task *r;
     S1577F0 *t;
     self->flags &= ~0x400;
     if (!(s->f490 & 0x2000) || self->cnt-- == 0) {
@@ -57,7 +55,7 @@ int fx_opRespawnPastBottom(int a0, S1577F0 *self)
     if ((*(short *)&g_cam.scrollY) + 0x2e0 < self->y) {
         r = fx_createEffectTask(c, 0, fx_scriptTask, 0, 0, 0);
         if (r) {
-            t = r->p;
+            t = ((S1577F0 *)r->work);
             t->ea = 0x31;
             gfx_initSpriteWorkWithData(t->name, s_3636e8, charRes_get(0x31));
             actor_requestSpriteAnim(self->w274, (char *)t + 0x268);

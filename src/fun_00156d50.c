@@ -23,15 +23,13 @@ typedef struct S156d50 {
     char pad8[0x498 - 0x299];
     unsigned f498;
     char pad8b[0x5dc - 0x49c];
-    struct O156d50 *o;
+    struct Task *o;
     unsigned short f5e0;
     char pad9[0x5e8 - 0x5e2];
     void *p5e8;
 } S156d50;
-typedef struct R156d50 { char pad[0x10]; S156d50 *p; } R156d50;
-typedef struct O156d50 { char pad[0x1c]; R156d50 *c; } O156d50;
 
-extern R156d50 *fx_createEffectTask(int, int, void *, int, int, int);
+extern Task *fx_createEffectTask(int, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char, int *);
 extern char D_35E8C0[];
 
@@ -39,8 +37,8 @@ extern char D_35E8C0[];
 /* desc: script op: while the owner holds the side slot, periodically spawns a child script at a random offset near it */
 int fx_opSpawnRandomParticles(int a0, S156d50 *self)
 {
-    O156d50 *o = self->o;
-    S156d50 *s = o->c->p;
+    Task *o = self->o;
+    S156d50 *s = ((S156d50 *)((Task *)o->arg)->work);
     int *slot = (int *)((char *)&g_sideWork[0].i0c + ((s->dc & 0xc) >> 2) * 0x24);
     if ((int)o != *slot) {
         self->f5e0 |= 0x8000;
@@ -56,9 +54,9 @@ int fx_opSpawnRandomParticles(int a0, S156d50 *self)
     {
         self->cnt = self->cnt - 1;
         if (self->cnt == 0) {
-        R156d50 *r = fx_createEffectTask(0, 0, fx_scriptTask, 0, 0, 0);
+        Task *r = fx_createEffectTask(0, 0, fx_scriptTask, 0, 0, 0);
         if (r) {
-            S156d50 *t = r->p;
+            S156d50 *t = ((S156d50 *)r->work);
             unsigned d;
             unsigned char a;
             unsigned char b;

@@ -3,9 +3,8 @@
 typedef struct { int a, b, c; } V12;
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char type; char pad; short x; short y; } SEnt;
-typedef struct { char pad[16]; SEnt *e; } Obj;
 
-extern void menu_updateItemExit(Obj *);
+extern void menu_updateItemExit(Task *);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
@@ -18,14 +17,14 @@ extern Col g_3d1cf0;
 #pragma push
 #pragma opt_propagation off
 /* desc: Item task of the game settings screen that draws each row's label and current g_gameOpts value. */
-void scene_GameSettingsItemTask(Obj *o)
+void scene_GameSettingsItemTask(Task *o)
 {
     V12 *b = g_3d1b10;
     int x, y, i;
     menu_updateItemExit(o);
-    x = o->e->x;
-    y = o->e->y;
-    switch (o->e->type) {
+    x = ((SEnt *)o->work)->x;
+    y = ((SEnt *)o->work)->y;
+    switch (((SEnt *)o->work)->type) {
     case 0:
         gfx_drawUiPart(b, x, y);
         break;

@@ -14,7 +14,6 @@ typedef struct Obj {
     char pad2D7[0x2FE - 0x2D7];
     char b2FE;
 } Obj;
-typedef struct Par { char pad[16]; Obj *o; } Par;
 typedef struct Info { char pad[12]; unsigned short h0C; unsigned char b0E; unsigned char b0F; unsigned char b10; } Info;
 typedef struct Sub { char pad[0x270]; unsigned int f270; } Sub;
 extern Info *task_getParentWork(void);
@@ -22,14 +21,14 @@ extern Sub *side_getMemberActor(int a);
 extern void actor_addToDrawQueue(Obj *o);
 extern void actor_queueCollision(Obj *o);
 
-void FUN_00162a30(Par *p)
+void FUN_00162a30(Task *p)
 {
     Info *info = task_getParentWork();
     Obj *o;
     if (info->b10 & 1) {
         task_destroy(p);
     } else {
-        o = p->o;
+        o = ((Obj *)p->work);
         if (o->h266 == 0) {
             task_destroy(p);
         } else {

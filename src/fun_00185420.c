@@ -2,7 +2,6 @@
 #include "scene.h"
 
 typedef struct F185420Inner { char pad[0x498]; unsigned flags; } F185420Inner;
-typedef struct F185420Obj { char pad[0x10]; F185420Inner *inner; } F185420Obj;
 typedef struct F185420Arg { char pad[0xdc]; unsigned dc; char pad2[0x498 - 0xe0]; unsigned flags; } F185420Arg;
 
 
@@ -16,7 +15,7 @@ int side_getPartnerCallMember(F185420Arg *arg)
     int i;
     int n;
     unsigned int s;
-    F185420Obj *obj;
+    Task *obj;
     unsigned char *p;
     Side *side;
 
@@ -28,8 +27,8 @@ int side_getPartnerCallMember(F185420Arg *arg)
             side = &g_sides[s];
             p = (unsigned char *)side;
             do {
-                obj = (F185420Obj *)side->memberPtr[p[0x28]];
-                if (obj != 0 && (obj->inner->flags & 0x800000)) {
+                obj = (Task *)side->memberPtr[p[0x28]];
+                if (obj != 0 && (((F185420Inner *)obj->work)->flags & 0x800000)) {
                     switch (i) {
                     case 0:
                         return 1;

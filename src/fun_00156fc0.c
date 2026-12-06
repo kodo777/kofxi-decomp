@@ -23,15 +23,13 @@ typedef struct S156d50 {
     char pad8[0x498 - 0x299];
     unsigned f498;
     char pad8b[0x5dc - 0x49c];
-    struct O156d50 *o;
+    struct Task *o;
     unsigned short f5e0;
     char pad9[0x5e8 - 0x5e2];
     void *p5e8;
 } S156d50;
-typedef struct R156d50 { char pad[0x10]; S156d50 *p; } R156d50;
-typedef struct O156d50 { char pad[0x1c]; R156d50 *c; } O156d50;
 
-extern R156d50 *fx_createEffectTask(int, int, void *, int, int, int);
+extern Task *fx_createEffectTask(int, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char, int *);
 extern char D_35E8C0[];
 
@@ -49,7 +47,7 @@ int fx_opRampDimLevel(unsigned char *a0, S156d50 *self)
     float f;
     switch (a0[1]) {
     case 1:
-        if (self->o->c->p->f498 & 0x20) {
+        if (((S156d50 *)((Task *)self->o->arg)->work)->f498 & 0x20) {
             return 3;
         }
     }

@@ -26,13 +26,7 @@ typedef struct PObj {
     char p3[0x518 - 0x274];
     PEnt *tgt;
     char p4[0x5dc - 0x51c];
-    struct PA {
-        char p[0x1c];
-        struct PB {
-            char p[0x10];
-            PEnt *e;
-        } *b;
-    } *c5dc;
+    Task *c5dc;           /* 0x5DC the paired BULLET task (Actor.bulletTask); its arg is the parent task */
     char p5[0x5ec - 0x5e0];
     short ox, oy;
 } PObj;
@@ -53,7 +47,7 @@ int fx_opWaitConditions(unsigned char *a, PObj *obj)
     PEnt *s0;
     int r;
 
-    s2 = obj->c5dc->b->e;
+    s2 = ((PEnt *)((Task *)obj->c5dc->arg)->work);
     flags = (unsigned short)((unsigned short)(a[1] << 8) | a[0]);
     if (flags & 0x1000) {
         r = side_getOpponentIndex((s2->f_dc & 0xc) >> 2);

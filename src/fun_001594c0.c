@@ -20,25 +20,24 @@ typedef struct S1594c0 {
     char pad6[0x5e8 - 0x5e2];
     void *f5e8;
 } S1594c0;
-typedef struct O1594c0 { char pad[0x10]; S1594c0 *p; } O1594c0;
 typedef struct A1594c0 { short a; char pad[6]; short b; } A1594c0;
 
 extern char g_35e988[];
 extern int fx_applyFacingOffset(S1594c0 *, short *, short *);
-extern O1594c0 *fx_createEffectTask(O1594c0 *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char, int *);
-extern void fx_addFollowObject(O1594c0 *, int, int);
+extern void fx_addFollowObject(Task *, int, int);
 extern void FUN_0014e3f0(int, S1594c0 *);
-extern void fx_deleteTask(O1594c0 *);
+extern void fx_deleteTask(Task *);
 
 /* fx_createFollowAnimEffect 0x1594C0, 720 bytes */
 /* desc: Spawns one or two follow effect objects with sprite anims 22 to 24 at a facing-adjusted offset from the owner. */
-O1594c0 *fx_createFollowAnimEffect(int k, O1594c0 *o, A1594c0 *a)
+Task *fx_createFollowAnimEffect(int k, Task *o, A1594c0 *a)
 {
-    O1594c0 *r;
-    O1594c0 *r2 = 0;
+    Task *r;
+    Task *r2 = 0;
     unsigned char v;
-    S1594c0 *s = o->p;
+    S1594c0 *s = ((S1594c0 *)o->work);
     S1594c0 *t;
     int sx = a->a;
     int sy;
@@ -51,7 +50,7 @@ O1594c0 *fx_createFollowAnimEffect(int k, O1594c0 *o, A1594c0 *a)
         return 0;
     r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
-        t = r->p;
+        t = ((S1594c0 *)r->work);
         d = s->dc & 0x3f;
         t->dc = d;
         t->dc = d | 0x10000;
@@ -83,7 +82,7 @@ O1594c0 *fx_createFollowAnimEffect(int k, O1594c0 *o, A1594c0 *a)
     if ((unsigned char)k >= 29) {
         r2 = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
         if (r2) {
-            t = r2->p;
+            t = ((S1594c0 *)r2->work);
             actor_requestSpriteAnim(24, &t->f268);
             d = s->dc & 0x3f;
             t->dc = d;

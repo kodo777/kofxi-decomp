@@ -21,7 +21,6 @@ typedef struct S157f40 {
     char pad5ec[0x60a - 0x5ec];
     unsigned short h60a;
 } S157f40;
-typedef struct R157f40 { char pad[0x10]; S157f40 *p; } R157f40;
 typedef struct P157f40 {
     short x;
     char pad2[6];
@@ -32,31 +31,31 @@ typedef struct P157f40 {
     unsigned char b18;
 } P157f40;
 
-extern R157f40 *fx_createEffectTask(void *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(void *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
 extern void FUN_0014e3f0(int, void *);
 extern char D_35E920[];
 
 /* FUN_00157f40 0x157F40, 736 bytes */
-R157f40 *FUN_00157f40(int a0, R157f40 *c, P157f40 *p)
+Task *FUN_00157f40(int a0, Task *c, P157f40 *p)
 {
-    R157f40 *r;
-    S157f40 *s = c->p;
+    Task *r;
+    S157f40 *s = ((S157f40 *)c->work);
     r = fx_createEffectTask(c, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
-        S157f40 *t = r->p;
+        S157f40 *t = ((S157f40 *)r->work);
         unsigned char k = p->b18;
         short x = p->x;
         short y = p->y;
         unsigned char b = p->b10;
         switch (k) {
         case 1: {
-            R157f40 *o;
+            Task *o;
             actor_requestSpriteAnim(0x48, &t->w268);
             FUN_0014e3f0(309, 0);
-            o = (R157f40 *)g_sideWork[(s->dc & 0xc) >> 2].i00;
+            o = (Task *)g_sideWork[(s->dc & 0xc) >> 2].i00;
             if (o) {
-                S157f40 *q = o->p;
+                S157f40 *q = ((S157f40 *)o->work);
                 unsigned h = q->h60a;
                 if (h & 0x100) {
                     if ((h & 0xff) == 1)

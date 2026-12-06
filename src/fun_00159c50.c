@@ -18,20 +18,19 @@ typedef struct S159c50 {
     char pad6[0x5e8 - 0x5e2];
     void *f5e8;
 } S159c50;
-typedef struct O159c50 { char pad[0x10]; S159c50 *p; } O159c50;
 typedef struct A159c50 { short a; char pad[6]; short b; } A159c50;
 
 extern char g_35e9a8[];
 extern int fx_applyFacingOffset(S159c50 *, short *, short *);
-extern O159c50 *fx_createEffectTask(O159c50 *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char, int *);
-extern void fx_addFollowObject(O159c50 *, int, int);
+extern void fx_addFollowObject(Task *, int, int);
 
 /* FUN_00159c50 0x159C50, 352 bytes */
-O159c50 *FUN_00159c50(int a0, O159c50 *o, A159c50 *a)
+Task *FUN_00159c50(int a0, Task *o, A159c50 *a)
 {
-    S159c50 *s = o->p;
-    O159c50 *r;
+    S159c50 *s = ((S159c50 *)o->work);
+    Task *r;
     int sx = a->a;
     int sy;
     short x = sx;
@@ -42,7 +41,7 @@ O159c50 *FUN_00159c50(int a0, O159c50 *o, A159c50 *a)
         return 0;
     r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
-        S159c50 *t = r->p;
+        S159c50 *t = ((S159c50 *)r->work);
         int c = a0 & 0xff;
         unsigned char v;
         unsigned d;

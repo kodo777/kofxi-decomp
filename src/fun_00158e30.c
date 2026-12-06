@@ -14,26 +14,25 @@ typedef struct S158e30 {
     char pad4[0x5e8 - 0x5e2];
     void *f5e8;
 } S158e30;
-typedef struct O158e30 { char pad[0x10]; S158e30 *p; } O158e30;
 typedef struct A158e30 { short a; char pad[6]; short b; } A158e30;
 
 extern char g_35e968[];
 extern int fx_applyFacingOffset(S158e30 *, short *, short *);
-extern O158e30 *fx_createEffectTask(O158e30 *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
-extern void fx_addFollowObject(O158e30 *, int, int);
+extern void fx_addFollowObject(Task *, int, int);
 
 /* fx_cmdSpawnFollowAnim10 0x158E30 */
 /* desc: Spawns a script effect with animation 10 at a facing-adjusted offset and registers it as a follow object. */
-O158e30 *fx_cmdSpawnFollowAnim10(int a0, O158e30 *o, A158e30 *a)
+Task *fx_cmdSpawnFollowAnim10(int a0, Task *o, A158e30 *a)
 {
-    O158e30 *r;
-    S158e30 *s = o->p;
+    Task *r;
+    S158e30 *s = ((S158e30 *)o->work);
     int a1 = a->a;
     int a2;
     short x = a1;
     short y;
-    /* the parameter o is reused for the child's work struct (o = r->p) */
+    /* the parameter o is reused for the child's work struct (o = ((S158e30 *)r->work)) */
 #define t ((S158e30 *)o)
     y = a2 = a->b;
     if (!fx_applyFacingOffset(s, &x, &y))
@@ -41,7 +40,7 @@ O158e30 *fx_cmdSpawnFollowAnim10(int a0, O158e30 *o, A158e30 *a)
     r = fx_createEffectTask(o, 0, fx_scriptTask, 0, 0, 0);
     if (r) {
         unsigned d;
-        o = (O158e30 *)r->p;
+        o = (Task *)((S158e30 *)r->work);
         actor_requestSpriteAnim(10, (char *)t + 0x268);
         d = s->dc & 0x3f;
         t->dc = d;
@@ -69,6 +68,5 @@ typedef struct S158f60 {
     char pad3[9];
     unsigned char f337;
 } S158f60;
-typedef struct O158f60 { char pad[0x10]; S158f60 *p; } O158f60;
 
 /* fx_opSetOwnerFlags8 0x158F60 */

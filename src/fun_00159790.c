@@ -17,19 +17,15 @@ typedef struct Obj {
     int w5e8;
 } Obj;
 
-typedef struct Par {
-    char pad[0x10];
-    Obj *obj;
-} Par;
 
 extern int fx_applyFacingOffset(Obj *, short *, short *);
-extern Par *fx_createEffectTask(Par *, int, void *, int, int, int);
+extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, int *);
-extern void fx_addFollowObject(Par *, int, int);
+extern void fx_addFollowObject(Task *, int, int);
 
 /* fx_cmdSpawnOptionalFollowEffect 0x159790, 416 bytes */
 /* desc: When settings flag 1 is set, spawns a follow script effect whose animation is derived from command numbers 31 to 38. */
-Par *fx_cmdSpawnOptionalFollowEffect(int k, Par *par, short *p)
+Task *fx_cmdSpawnOptionalFollowEffect(int k, Task *par, short *p)
 {
     unsigned char t;
     int s4;
@@ -39,7 +35,7 @@ Par *fx_cmdSpawnOptionalFollowEffect(int k, Par *par, short *p)
     short y;
 
     if (g_settings.flags & 1) {
-    s2 = par->obj;
+    s2 = ((Obj *)par->work);
     s4 = p[0];
     x = s4;
     s3 = p[4];
@@ -47,7 +43,7 @@ Par *fx_cmdSpawnOptionalFollowEffect(int k, Par *par, short *p)
     if (!fx_applyFacingOffset(s2, &x, &y)) return 0;
     par = fx_createEffectTask(par, 0, fx_scriptTask, 0, 0, 0);
     if (par) {
-        Obj *q = par->obj;
+        Obj *q = ((Obj *)par->work);
         unsigned char kind = k;
         switch (kind) {
         case 31: case 32: case 33:

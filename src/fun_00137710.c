@@ -6,12 +6,8 @@ typedef struct Pick {
     signed char lock;
 } Pick;
 
-typedef struct PickTask {
-    char pad[0x10];
-    Pick *pick;
-} PickTask;
 
-extern PickTask *g_415c28[];
+extern Task *g_415c28[];
 extern unsigned short g_415960;
 extern unsigned char g_4159a0[];
 extern int pad_getSlotInput(int a, int b);
@@ -19,7 +15,7 @@ extern void FUN_0014e3f0(int a, int b);
 
 /* scene_LeaderSelectCursorTask 0x137710, 1168 bytes */
 /* desc: task created as LSelCorsol1P/2P; moves and confirms the leader cursor */
-void scene_LeaderSelectCursorTask(PickTask *task)
+void scene_LeaderSelectCursorTask(Task *task)
 {
     int tbl[3][2] = { { 1, 2 }, { 0, 2 }, { 0, 1 } };
     unsigned short pad;
@@ -28,7 +24,7 @@ void scene_LeaderSelectCursorTask(PickTask *task)
     Side *s;
     int t;
 
-    p = task->pick;
+    p = (Pick *)task->work;
     s = &g_sides[p->side];
 
     if (p->lock >= 0) {
@@ -38,7 +34,7 @@ void scene_LeaderSelectCursorTask(PickTask *task)
                     if (p->side == g_9e9748) {
                         pad = pad_getSlotInput(p->side, 2) & 0xFFFF;
                         pad2 = pad_getSlotInput(p->side, 1) & 0xFFFF;
-                    } else if (g_415c28[p->side ^ 1]->pick->lock != 0) {
+                    } else if (((Pick *)g_415c28[p->side ^ 1]->work)->lock != 0) {
                         pad = pad_getSlotInput(p->side ^ 1, 2) & 0xFFFF;
                         pad2 = pad_getSlotInput(p->side ^ 1, 1) & 0xFFFF;
                     } else {
