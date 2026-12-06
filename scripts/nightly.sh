@@ -31,10 +31,10 @@ case "${1:-}" in
     auth=$( [ -f "$TOKENF" ] && { set -a; . "$TOKENF"; set +a; }; PATH="$PATHV" python3 -I scripts/authcheck.py status 2>&1 ) || { echo "!!!!!! $auth: not starting (claude auth login, or the token in $TOKENF; docs/TOOLS.md 'Sign-in for the nightly unit') !!!!!!"; exit 10; }
     case "$auth" in WARNING*) echo "!!!!!! $auth !!!!!!";; *) echo "claude $auth";; esac
     systemctl --user reset-failed "$UNIT" 2>/dev/null
-    # merge tier off by default until filemerge.py keeps every comment (multi-line /* desc: */ and per-unit name lines were dropped; LOG 2026-12-06)
-    [ "${MERGE_TIER:-0}" = 1 ] || echo "merge tier off for this run (MERGE_TIER=0)"
+    # MERGE_TIER=0 make nightly-start: the merge tier (pre-flight) is skipped for this run (it was off by default 2026-12-06 until filemerge kept comments)
+    [ "${MERGE_TIER:-1}" = 1 ] || echo "merge tier off for this run (MERGE_TIER=0)"
     systemd-run --user --collect --unit="$UNIT" --description="KOF XI overnight matching" --working-directory="$PWD" \
-      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=MAX_RUNTIME="$RUNTIME" --setenv=MERGE_TIER="${MERGE_TIER:-0}" "${EXTRA[@]}" \
+      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=MAX_RUNTIME="$RUNTIME" --setenv=MERGE_TIER="${MERGE_TIER:-1}" "${EXTRA[@]}" \
       systemd-inhibit --what=sleep:idle --who=kofxi-batch --why="overnight matching batch" scripts/overnight.sh "$N"
     echo "started $UNIT (N=$N, runtime cap ${HOURS} h = ${RUNTIME} s). follow: scripts/nightly.sh follow   stop: scripts/nightly.sh stop   progress: make status" ;;
   stop)   # note the request in both logs first (batch.sh and overnight.sh log the signal itself when they receive it)

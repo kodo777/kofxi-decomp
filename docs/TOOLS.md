@@ -257,7 +257,13 @@ CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by
   At most MERGE_MAX (2) tries per run, since a filemerge is a split + verify per declaration combination.
 - Name-prefix runs (3+ adjacent units whose names share a prefix) are never merged: docs/MERGE-REVIEW.md (regenerated) lists them with any
   filesplit candidate that overlaps, for review by hand.
-- test-batch scenario `merge` (stub filemerge, injected candidates); every other scenario runs with MERGE_TIER=0.
+- Comments (since 2026-12-06): filemerge keeps every comment of the units. The comment block directly above a function (its name line, its
+  `/* desc: */`, one line or several) goes with the function body; header comments are their own statements, deduplicated by their text; a
+  comment on a declaration becomes its own line. A merge whose file would still lose a comment (e.g. one struct with a different comment
+  inside it in two units) is REFUSED (exit 2, units restored). Before the fix every name line after the first unit's and every multi-line
+  desc was dropped; the six merges up to 2026-12-05 were repaired by hand (LOG 2026-12-06).
+- test-batch scenario `merge` (stub filemerge, injected candidates) and `mergecomments` (the real filemerge on two small matched units with
+  comments of every kind; and the refusal); every other scenario runs with MERGE_TIER=0.
 
 ## Re-test pass (scripts/retest.sh; 2026-12-03)
 `scripts/retest.sh REF [--no-test-batch]` after a naming or struct pass (REF = the commit before it): make verify, make check-nonmatching,

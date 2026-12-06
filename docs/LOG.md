@@ -1129,3 +1129,23 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - match: fun_0016b220 (0x16B220), parked 95.0 -> 95.5% adding #pragma opt_unpromotetypes on to opt_propagation off (fixed the o1/q s1/s2 swap), -> 100% by reading p+0xdc as `*(volatile int *)` in the 3 actor_getAnimScript/actor_getAnimFrameAttr calls (volatile load is emitted first, lw a0 before lhu a1/lbu a2; same as fun_0016abf0).
 - match: fun_0032b7c0 (0x32B7C0), parked 91.2 -> 93.5% with #pragma opt_repositioncode on (optsweep hint), -> 97.4% with `unsigned short mode` local (gives the target andi 0xffff on mode) and `int t` (plain beqz), -> 100% by declaring locals t, mode, x, y (register order a4/a3/a2/v0 follows reverse declaration order; x before y fixes the lh order).
 - match: fun_0014dea0 (0x14DEA0), parked 82.2% -> 86.3% with no pragma and an `unsigned char c` constant (daddiu 10, the uchar rule), -> 100% by assigning `c = 10;` after the clamp `if (t >= 2) t = 0;` (declared before it, the li was hoisted into a bnez delay slot; after it, CW copies it into the bnezl likely slot and the fall-through arm as the target does).
+
+## 2026-12-06: filemerge dropped comments; fixed, merges repaired
+
+- After phase 3's nightly (02:18-02:47: the 9 `only` rows, 5 matched by Opus: 0x204510, 0x3114D0, 0x16B220, 0x32B7C0, 0x14DEA0; 0x12E930
+  99.4% -> permuter; the naming and members tiers had nothing left, so it stopped at exit 0) the merge tier was turned off by default for
+  nightly runs (scripts/nightly.sh passes MERGE_TIER to the unit, default 0) until the fix below; now back to 1.
+- **Audit** of all six `merge:` commits (54f9d889d 244ea284c 4338a68e7 880fb2c5a 74465743f 6e449cc71; today's pre-flight merged nothing):
+  28 comments lost, every per-unit name line (`/* name 0xADDR, N bytes */`) after the first and 0x16A050's two-line desc; single-line
+  descs directly above their function survived. 0x32C930's four descs were already in config/naming_desc.tsv (the file is kept <= 4088 bytes).
+  Cause: filemerge's statements() normalised every comment-only header statement to "" (norm() strips comments), so only the first
+  survived dedup, and a comment over several lines was glued to the next declaration (dropped with it when that was a duplicate).
+- **Repair** (48d8cdf28): each lost comment put back directly above its function (found by address; name lines with the current name),
+  the stranded first name line moved above its function too; make verify MATCH. 0x32C930 stays 3898 bytes.
+- **filemerge.py**: the comment block above each function travels with its body; multi-line comments and trailing comments on declarations
+  are their own header statements, deduplicated by text; a merge whose file would still lose a comment is REFUSED (exit 2, restored).
+  Replays: 0x13E1D0's nine units from 6e449cc71^ -> MATCH with all 18 comments above their functions; 0x16A050 from 880fb2c5a^ keeps every
+  comment (DIFFERENT as expected: that merge also needed a hand type change).
+- test-batch scenario `mergecomments` (real filemerge via the merge tier on two small matched units with comments of every kind, and the
+  refusal): 9 checks pass. The `order` scenario picked a row tonight's real phase 3 had already tried, so peek skipped it: it now uses a
+  fresh phase (999). test-batch ALL PASS 181. Merge tier back on by default for nightly runs.
