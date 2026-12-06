@@ -1206,3 +1206,17 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - Several workers: picks under build/permuter/pick.lock, claim in build/permuter/inflight/NAME (PID; stale if dead, released after
   each item and on a failed setup); claimed queue lines and parked rows are skipped. test-batch: default one worker at -j3, PERM_JOBS=12
   three at -j4 all stopped at the deadline, JOBS=0 refused, parked_perm skips a live claim and ignores a stale one. ALL PASS 194.
+
+## 2026-12-07: parked permuter turns (30 min first, 2 h second)
+
+- summary.txt: 54 of 66 score-0 finds came within 15 min; the parked tier's 3 h per function spent most of each run after any find would have
+  come. PERM_PARKED_H default 3 -> 0.5 (hours, first turn for every candidate); then PERM_PARKED_H2 (default 2) gives one second turn, seeded
+  from the best output, to rows whose first turn lowered the score without reaching 0 (by best score ascending). Records from before turns
+  (55 rows, 3 h runs) count as done. Both settings pass through nightly.sh into kofxi-batch / kofxi-permute when set.
+- Logs to compare: build/permuter/runs.tsv (one row per finished run: start, end, secs, tier, turn, hour cap, jobs, base, best) and
+  scripts/permstats.py (finds per hour by setting). Baseline from summary.txt (run time estimated from line gaps): parked tier at 3 h:
+  61 runs, 116.7 h, 20 zeros = 0.17/h, median 2 min to a find; queue at 2 h: 148 runs, 214.8 h, 59 zeros = 0.27/h.
+- test-batch: parked_perm picks the turn-2 row only after every first turn, only for base > best > 0, never again after turn 2 or for
+  pre-turn records, none with PARKED_H2=0. ALL PASS 200 (TB_TIMEOUT=9000 SCEN_TIMEOUT=1500: the first run timed out in retrypark with the
+  3 x -j4 permute unit loading the CPU, load ~19 on 16 cores; it also left that scenario's batch.sh running after the outer timeout,
+  which held the test-batch lock: test-batch's timeout kills only its direct child).
