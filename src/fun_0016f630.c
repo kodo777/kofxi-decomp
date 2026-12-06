@@ -6,7 +6,7 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *);
-extern void FUN_0015d980(void *);
+extern void FUN_0015d980(Actor *);
 
 /* actor_enterState44000ClearMember 0x16F630, 464 bytes */
 /* desc: State entry that sets state bits 0x44000, zeroes the member's side-slot values and moves the 1200 into the actor. */

@@ -22,7 +22,7 @@ extern int actor_requestSpriteAnim(unsigned short a, int *b);
 extern void actor_stepAnim(char *p, void *a);
 extern int actor_runVectorOp(unsigned short idx, short a1, int a2, short a3, void *out);
 extern void actor_addToDrawQueue(char *p);
-extern void actor_runBoxMaskHandlerBits67(char *p);
+extern void actor_runBoxMaskHandlerBits67(Actor *p);
 extern void actor_queueCollision(char *p);
 extern void task_destroy(void *a);
 
@@ -63,7 +63,7 @@ void aft_ghostTrailTask(char *a)
         actor_runVectorOp(3, 0, 0, 0, p + k * 40 + 692);
     actor_applyCamOffsetX((Actor *)p);
     actor_addToDrawQueue(p);
-    actor_runBoxMaskHandlerBits67(p);
+    actor_runBoxMaskHandlerBits67((Actor *)p);
     if (t->flags & 2)
         actor_queueCollision(p);
 }

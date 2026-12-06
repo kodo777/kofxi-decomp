@@ -11,7 +11,7 @@ extern void actor_addToDrawQueue(char *a);
 extern void actor_runPostUpdate(char *a);
 extern void actor_queueCollision(char *a);
 extern void actor_updateColorEffect(char *a);
-extern void actor_stepAnimSubScript(char *a);
+extern void actor_stepAnimSubScript(Actor *a);
 
 /* FUN_00144c70 0x144c70, 416 bytes */
 int FUN_00144c70(void *unused, Actor *p, int b)
@@ -47,6 +47,6 @@ int FUN_00144c70(void *unused, Actor *p, int b)
     actor_runPostUpdate(((char *)p));
     actor_queueCollision(((char *)p));
     actor_updateColorEffect(((char *)p));
-    actor_stepAnimSubScript(((char *)p));
+    actor_stepAnimSubScript(p);
     return 0;
 }

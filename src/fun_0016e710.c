@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(void *);
-extern void actor_loadState2000VelAccel(void *);
+extern void actor_loadState2000VelAccel(Actor *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
