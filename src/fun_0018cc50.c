@@ -8,7 +8,7 @@ extern short D_36428C;
 
 /* actor_loadJumpVelocity 0x18CC50, 560 bytes */
 /* desc: Loads jump motion values from the character battle table, picking direction by one mode and scaling by another. */
-void actor_loadJumpVelocity(unsigned short a, unsigned char m, unsigned char n, int e)
+void actor_loadJumpVelocity(unsigned short a, unsigned char m, unsigned char n, Actor *e)
 {
     short o[3];
     short def[3];
@@ -33,6 +33,6 @@ void actor_loadJumpVelocity(unsigned short a, unsigned char m, unsigned char n, 
     case 3: f = x; f *= 1.6f; x = f; break;
     case 4: break;
     }
-    actor_runParamLoader(1, 3, x, 0, e);
-    actor_runParamLoader(2, 4, y, z, e);
+    actor_runParamLoader(1, 3, x, 0, (int)e);
+    actor_runParamLoader(2, 4, y, z, (int)e);
 }

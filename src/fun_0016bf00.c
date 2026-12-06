@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(void *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *, int);
-extern void actor_loadJumpVelocity(int, int, int, void *);
+extern void actor_loadJumpVelocity(int, int, int, Actor *);
 
 /* actor_enterState20000080 0x16BF00, 192 bytes */
 /* desc: State entry handler that sets state bits 0x20000080 and loads motion parameters (mode 1, scale 0). */

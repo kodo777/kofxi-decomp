@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int actor_checkHyperJumpInput(char *a);
 extern int FUN_001684e0(char *a, int b, int c, int d);
-extern void actor_loadJumpVelocity(int, unsigned char, unsigned short, void *);
+extern void actor_loadJumpVelocity(int, unsigned char, unsigned short, Actor *);
 
 extern int g_362d50[][3];
 extern int g_362d90[][3];
@@ -39,7 +39,7 @@ unsigned short actor_checkCommandsState20(char *p)
     }
     r = FUN_001684e0(p, g_362d50[(unsigned char)f][idx], g_362d90[(unsigned char)f][idx], 0);
     if (r != 0xffff) {
-        actor_loadJumpVelocity(*(unsigned short *)(p + 0xea), idx, f, p);
+        actor_loadJumpVelocity(*(unsigned short *)(p + 0xea), idx, f, (Actor *)p);
         actor_startJumpAfterimage(p);
     }
     *(unsigned int *)(p + 0x498) &= ~2;
