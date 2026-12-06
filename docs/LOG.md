@@ -1149,3 +1149,40 @@ Menu cursor draw (grid of 10 columns, x += 16 on rows 1 and 3, else draws three 
 - test-batch scenario `mergecomments` (real filemerge via the merge tier on two small matched units with comments of every kind, and the
   refusal): 9 checks pass. The `order` scenario picked a row tonight's real phase 3 had already tried, so peek skipped it: it now uses a
   fresh phase (999). test-batch ALL PASS 181. Merge tier back on by default for nightly runs.
+
+## 2026-12-06: structural pass (Actor users, Task views, members), parked phase 4
+
+Done in a scratch worktree, one function or unit at a time, each compared object-for-object (disassembly + relocations) with a verified
+baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250 SAME. 12 commits `types:`/`members:`.
+- **Raw Actor users.** At function level 32 census functions were still raw (the 47 of 2026-11-29 included units since typed by later
+  work). Proof rule, the same one that rejected the 8 on 11-29, now written down: a parameter becomes `Actor *` only if (1) at least one
+  call site provably passes an Actor (census flow from the 11-29 seeds, which predate any retype; or a caller variable already typed Actor),
+  (2) the function itself uses an offset >= 0x100 that seeded functions use at the same width (or passes the pointer to a proven Actor
+  parameter), and (3) no caller is known to pass something else. build/scratch/actorproof.py reports (1) and (2) per function.
+  - Typed (19): 0x153520, 0x15D980, 0x1699A0, 0x1897D0, 0x189A50 (S189a50 gone), 0x193FB0/0x194050 and their table handlers (O193/O194
+    gone), 0x161040 (S161040: all 24 fields are Actor members), 0x18CC50 (4th param), 0x16B500 (one of the 3 that changed code: by hand,
+    members, now SAME), 0x15F340 (the second one: `char *pp` alias keeps the original address computations, else CW CSEs p+0x314),
+    0x15F6D0 (4th and 7th params), 0x17E980 (Obj17e980 gone), 0x182330 (S182330 gone), 0x1800F0, 0x1899C0, and the task functions
+    0x1419A0, 0x15C6F0, 0x1860F0 (work loaded as `Actor *`). Callers updated (private externs, casts where they hold another type).
+  - actor.h from the evidence: branchCond[6]/branchCondAlt[6] arrays (actor_loadBranchEntry indexes them with the counts); pointer members
+    short *branchScriptPtr, unsigned char *subScriptPtr, unsigned char *fxScriptPtr; unsigned branchEntryBits/contactResultBits.
+    scripts/actorconv.py and actorretype.py now parse pointer members (4 bytes; they skipped them, which would shift later offsets).
+  - Left (13), with the reason: the 8 unproven of 11-29 (unchanged: point-like 0x0..0x6, or 0x280/0x35C.. not used by seeds);
+    0x13E7F0 and 0x18B5A0 (no own offsets, pass the pointer to int/char * callees); 0x1654D0 (only 0xDC); 0x185FC0 (0xDC, 0x3EC: no seed
+    uses 0x3EC); 0x164740 (callers pass bullet/effect work views, code changes). actor_updatePartner shows Actor offsets 0x9C, 0xE0, 0xE4,
+    0xE8 with no member yet (left raw).
+- **Task views.** 30 units: `{ char pad[0x10]; X *p; }` views -> `Task *` and `((X *)t->work)` (fx command/effect functions: the parent
+  passed to fx_createEffectTask is Task.arg, and O156d50-style views read 0x1C = Task.arg; scene/actor task functions; side member tasks via
+  Side.memberPtr; director control slots, whose first word is director_createCtrlTask's task; hud_stockCtrlTask). Not converted, no task
+  evidence: 0x30A7E0/0x30A910 (stage draw nodes), 0x17D830/0x180BA0/0x18DE80 (Side.w64[]/0x6C slots: only read as +16, no creation site),
+  0x323780 (Ent24.obj), 0x3236D0 (the 20-byte slot entry is not a Task; its first word is), 0x15C7C0 (no caller in C). The fx work areas
+  are created by fx_createEffectTask with size 0x60C (the Actor size): their private S* views are the next Actor candidates.
+- **Members.** h0f4 -> queuedMoveId (likely: queued by actor_updatePartner, taken by actor_takeQueuedMoveF4, reset with the other anim
+  requests), b264 -> jumpStartCount (guess: cleared entering states 0x20/0x20000020/0x40000020, ++ by actor_checkJumpStart). Not clear
+  from their users, left: i050, i054 (only zeroed after each axis step), b283 (no user in C), b3df (one challenge-mode test), s4d4 (written
+  only: 1200, halved, 0). 202 of 207 named.
+- **Parked phase 4.** optsweep --parked: 236 rows, 71 improved by a single pragma, none to 0 words. parked_rescore.py: 4 rows above their
+  recorded best -> config/parked_order.txt (`only`) by new best: 0x167380 99.5 (opt_dead_assignments off), 0x330D40 99.1
+  (opt_returnloopdepthinstatementvalue on), 0x167C40 98.0 (headers), 0x18AB50 96.7 (opt_common_subs off); phase 4. Of these, peek takes
+  0x167380 now (the permuter tried it today: 315 -> 55); 0x330D40 waits in the permuter queue, 0x167C40 and 0x18AB50 are register-only
+  and wait for the parked permuter. Stale queue line FUN_00145e50 (matched 12-05) dropped from build/permuter_queue.tsv.
