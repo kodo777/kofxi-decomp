@@ -624,7 +624,14 @@ T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-
 # overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
 # with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
-printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt; git commit -qm "test: parked phase done (only, no rows)"
+python3 -I - <<'PY2'
+L = open('docs/QUEUE.md').read().split('\n')
+for i, l in enumerate(L):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): c[8] = 'skip'; L[i] = ' | '.join(c).strip()
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY2
+printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt docs/QUEUE.md; git commit -qm "test: no todo/retry rows, parked phase done (only, no rows)"
 printf 'zero\nzero\n' > "$BASE/actions"; echo "scenario overnight all tiers empty (stub worker, 20 s permuter-only)"; t0=$(date +%s)
 EMP="$(python3 -I scripts/fn.py peek) $(python3 -I scripts/fn.py peek --tier retry) $(python3 -I scripts/fn.py peek --tier parked) $(python3 -I scripts/naming.py peek) $(python3 -I scripts/membername.py peek)"
 [ "$EMP" = "none none none none none" ] || bad "all-empty setup: peeks are '$EMP' (todo retry parked naming members), not all none"
