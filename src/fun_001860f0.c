@@ -41,7 +41,7 @@ void actor_updatePartner(void *arg0)
     if (r != -1) {
         m = side_getH12(s1->id);
         if ((m & 0x2020) != 0) {
-            s1->h0f4 = r;
+            s1->queuedMoveId = r;
         } else {
             s1->pendingAnimId = r;
             actor_startPartnerAnim(s1);

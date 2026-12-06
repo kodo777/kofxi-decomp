@@ -61,7 +61,7 @@ typedef struct Actor {
     unsigned short prevAnimId;      /* 0x0EE was h0ee (likely): bullet_startPendingAnim saves the old animation id here before installing the new one. | 3 fns, census-uncertain (only propagated functions) */
     unsigned short pendingAnimId;      /* 0x0F0 was h0f0 (confirmed): Holds the animation id that bullet_startPendingAnim consumes and then resets to 0xFFFF. | 5 fns, 2 seeded */
     unsigned short jumpAnimId;      /* 0x0F2 was h0f2 (likely): actor_requestScriptJump stores a target here that the control task later moves into the pending animation id, with 0xFFFF meaning none. | 8 fns, 2 seeded */
-    unsigned short h0f4;      /* 0x0F4 sign unknown, 2 fns, census-uncertain (only propagated functions) */
+    unsigned short queuedMoveId;      /* 0x0F4 was h0f4 (likely): Move id queued by actor_updatePartner while the side flags 0x2020 are set, returned and reset to 0xFFFF by actor_takeQueuedMoveF4 (and with the other animation requests on state reset). | sign unknown, 2 fns, census-uncertain (only propagated functions) */
     char           pad0f6[0x0f7 - 0x0f6];
     unsigned char  animScriptSet;      /* 0x0F7 was b0f7 (likely): Selector passed with charId to the anim script, sub-script and attribute-type lookups; a script command sets it. | 6 fns, 1 seeded */
     char           pad0f8[0x100 - 0x0f8];
@@ -77,7 +77,7 @@ typedef struct Actor {
     char           pad25e[0x260 - 0x25e];
     unsigned char  comOpExpireCount;      /* 0x260 was b260 (likely): com_checkAttackOpDone counts op timer expiries here up to 4 and resets it when the op completes. | counter 0..4, reset to 0 by com_checkAttackOpDone (confirmed u8) */
     char           pad261[0x264 - 0x261];
-    unsigned char  b264;      /* 0x264 sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
+    unsigned char  jumpStartCount;      /* 0x264 was b264 (guess): Cleared on entering the jump states 0x20/0x20000020/0x40000020 and incremented by actor_checkJumpStart when the jump startup animation ends. | sb 0 at the end of some state entries (confirmed u8, meaning unknown) */
     char           pad265[0x266 - 0x265];
     unsigned short effectTimer;      /* 0x266 was h266 (likely): Effect script ops set and count down this wait timer, and an afterimage task destroys itself when it reaches zero. | 4 fns, 4 seeded */
     char           pad268[0x270 - 0x268];

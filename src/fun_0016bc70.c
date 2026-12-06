@@ -22,5 +22,5 @@ void actor_enterState20(int *arg)
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(o, i);
     FUN_00141b90(o);
-    o->b264 = 0;
+    o->jumpStartCount = 0;
 }

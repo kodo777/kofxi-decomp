@@ -25,7 +25,7 @@ void bullet_startPendingAnim(Actor *p)
     p->animId = id;
     p->pendingAnimId = 0xffff;
     p->jumpAnimId = 0xffff;
-    p->h0f4 = 0xffff;
+    p->queuedMoveId = 0xffff;
     p->flags498 |= 0x20;
     p->flags490 &= ~1;
     p->flags490 &= ~2;
