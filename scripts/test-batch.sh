@@ -34,6 +34,8 @@
 #   naming     naming tier: one valid + one bad-style + one Alt proposal -> one applied with its desc comment, committed, bundle done; namingedit: agent edits a tracked file -> exit 4
 #   doccommit  the agent commits a docs/ edit (not QUEUE/MODELS, not an appended LOG line) and a config/gap_pad.tsv line -> saved under build/stray/, amended out of HEAD
 #   authfail   an item log with an auth error (plus the routine expiry warning every log has) -> exit 10, not 7; overnight.sh stops on it, no sleep
+#   mergecomments  merge tier with the real filemerge on two small units with comments of every kind -> merged, every comment kept above its
+#              function, MATCH; a merge that would drop a comment -> REFUSED, exit 2, units untouched
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
@@ -377,6 +379,77 @@ grep -qE "^0x(EEE|111)	" config/merge_attempts.tsv && bad "ineligible candidate 
 [ -z "$(git status --porcelain)" ] && ok "tree clean after the merge tier" || { bad "tree dirty after the merge tier:"; git status --short | head -4; }
 out=$(MERGE_TIER=1 MERGE_TOOL="$BASE/merge/stub.sh" MERGE_CANDIDATES="$BASE/merge/cand.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
 echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-flight tries nothing again" || bad "second pre-flight: $(echo "$out" | grep 'merge:' | head -2)"
+
+# merge tier with the REAL scripts/filemerge.py: two adjacent small matched units (picked here: no strings, statics, types or pragmas) with
+# comments of every kind (a multi-line /* desc: */ above the function, the units' name lines, a header comment shared by both, a two-line
+# header comment, a trailing comment on a duplicate extern) -> committed `merge: ...`, every comment in the merged file, make verify MATCH,
+# tree clean. Then a merge that would lose a comment (one struct, a different comment inside it in each unit) -> filemerge REFUSED, exit 2,
+# the units untouched.
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+MCP=$(python3 -I - <<'PY3'
+import re, os
+Q = {}
+for l in open('docs/QUEUE.md'):
+    c = [x.strip() for x in l.split('|')]
+    if len(c) > 9 and c[1].isdigit(): Q[int(c[2], 16)] = c[8]
+U = sorted((int(r[1], 16), int(r[2], 16), r[0], len(r)) for r in (l.split('\t') for l in open('config/cfiles.tsv').read().split('\n')) if len(r) >= 3 and r[1].startswith('0x'))
+def small(s, e, u):
+    p = 'src/%s.c' % u
+    if not os.path.exists(p): return False
+    t = open(p).read()
+    if re.search(r'\bstatic\b|s_[0-9a-f]{6}|INCLUDE_ASM|asm_inc|#pragma|\bstruct\b|typedef|/\*[^\n]*\n[^\n]*\*/', t) or len(t) > 900: return False
+    fs = [x for x in Q if s <= x < e]
+    return bool(fs) and all(Q[x] == 'matched' for x in fs)
+for a, b in zip(U, U[1:]):
+    if a[1] == b[0] and a[3] == 3 and b[3] == 3 and small(*a[:3]) and small(*b[:3]):
+        print('0x%x 0x%x %s %s' % (a[0], b[1], a[2], b[2])); break
+PY3
+)
+read -r MCS MCE MCA MCB <<< "$MCP"
+echo "scenario mergecomments (merge tier, real filemerge: $MCA + $MCB, $MCS-$MCE)"
+if [ -z "$MCB" ]; then bad "mergecomments: no pair of small adjacent matched units found"; else
+python3 -I - "src/$MCA.c" "src/$MCB.c" <<'PY3'
+import re, sys
+a, b = sys.argv[1], sys.argv[2]
+s = open(a).read()
+s = s.replace('#include "symbols.h"\n', '#include "symbols.h"\n/* tbmc header note, shared by both units */\n/* tbmc header note of the first unit only,\n * over two lines */\n', 1)
+m = re.search(r'^(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', s, re.M)
+s = s[:m.start()] + '/* desc: tbmc multi-line description of the first function,\n * second line. */\n' + s[m.start():]
+open(a, 'w').write(s)
+ex = re.search(r'^extern [^\n]*;$', s, re.M)          # a duplicate of the first unit's first extern, with a trailing comment
+t = open(b).read()
+t = t.replace('#include "symbols.h"\n', '#include "symbols.h"\n/* tbmc header note, shared by both units */\n' + (ex.group(0) + ' /* tbmc trailing comment on a duplicate extern */\n' if ex else '/* tbmc trailing comment on a duplicate extern */\n'), 1)
+open(b, 'w').write(t)
+PY3
+git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: comment fixture for the merge tier"
+MCC=$(cat "src/$MCA.c" "src/$MCB.c" | python3 -I -c "import re, sys; [print(re.sub(r'\s+', ' ', c)) for c in dict.fromkeys(re.findall(r'/\*(?:[^*]|\*(?!/))*\*/', sys.stdin.read()))]")
+printf 'start\tend\tfunctions\tall_matched_c\tunits\tconflict\tevidence\n%s\t%s\t2\tTrue\t%s %s\t\tshared/strong rodata\n' "$MCS" "$MCE" "$MCA" "$MCB" > "$BASE/merge/cand_mc.tsv"
+mhead=$(git rev-parse HEAD)
+out=$(MERGE_TIER=1 MERGE_CANDIDATES="$BASE/merge/cand_mc.tsv" STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+echo "$out" | grep "merge:" | sed 's/^/    | /' | cut -c1-200 | head -4
+[ "$rc" = 0 ] && ok "pre-flight with the real filemerge: exit 0" || bad "pre-flight with the real filemerge: exit $rc"
+git log --format=%s "$mhead"..HEAD | grep -qi "^merge: $MCS-" && ok "merge committed" || bad "no 'merge: $MCS-...' commit"
+[ ! -e "src/$MCB.c" ] && [ -f "src/$MCA.c" ] && ok "two units -> src/$MCA.c" || bad "units not merged (src/$MCB.c still there)"
+MCM=$(python3 -I -c "import re, sys; print(re.sub(r'\s+', ' ', open(sys.argv[1]).read()))" "src/$MCA.c")
+MCL=$(echo "$MCC" | while IFS= read -r c; do case "$MCM" in *"$c"*) ;; *) echo "$c";; esac; done)
+[ -z "$MCL" ] && ok "every comment of the units kept ($(echo "$MCC" | grep -c .))" || bad "comments lost by the merge: $MCL"
+python3 -I - "src/$MCA.c" "$MCB" <<'PY3' && ok "desc and name lines directly above their functions" || bad "comment blocks not above their functions"
+import re, sys
+t = open(sys.argv[1]).read()
+sys.exit(0 if re.search(r'second line\. \*/\n[A-Za-z_][^\n]*\(', t) and re.search(r'/\* \w+ 0x[0-9A-F]+, \d+ bytes \*/\n(?:/\*[^\n]*\*/\n)*[A-Za-z_][^\n]*\b\w+\s*\(', t[t.index('second line'):]) else 1)
+PY3
+make -s verify 2>/dev/null | grep -q 'MATCH: image is byte-identical' && ok "make verify MATCH after the merge" || bad "make verify not MATCH after the merge"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+# a merge that would drop a comment is refused
+git reset -q --hard "$mhead"; make -s split >/dev/null 2>&1
+sed -i '1a typedef struct { int a; /* tbmc first */ } TbmcS;' "src/$MCA.c"; sed -i '1a typedef struct { int a; /* tbmc second */ } TbmcS;' "src/$MCB.c"
+git add "src/$MCA.c" "src/$MCB.c"; git commit -qm "test: conflicting comments"
+out=$(T python3 -I scripts/filemerge.py "$MCS" "$MCE" 2>&1); rc=$?
+echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
+[ "$rc" = 2 ] && echo "$out" | grep -q "^REFUSED: the merged file would drop 1 comment" && ok "filemerge refuses a merge that loses a comment (exit 2)" || bad "filemerge on lost comment: exit $rc, $(echo "$out" | head -1)"
+[ -z "$(git status --porcelain)" ] && ok "units untouched after the refusal" || { bad "tree dirty after the refusal:"; git status --short | head -4; }
+make -s split >/dev/null 2>&1
+fi
 
 # parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
 run_parked parkedrm 1 "startrmlimit" 7

@@ -3,7 +3,7 @@
   python3 -I scripts/filemerge.py START END [--name UNIT] [--keep-on-fail] [--no-strings]
 START..END must be covered exactly by consecutive config/cfiles.tsv units whose functions are all `matched`.
 The merged file gets the first unit's name (or --name), every unit's header lines once (in order) and the function bodies
-in address order. String literals: `extern char s_xxxxxx[];` strings used only by functions inside the range become C literals,
+in address order; every comment is kept (the comment block above a function stays with it; a merge that would lose one is refused). String literals: `extern char s_xxxxxx[];` strings used only by functions inside the range become C literals,
 (`#pragma readonly_strings on` is the build default, src/symbols.h: CW emits them as .rodata, one section per string, deduplicated, 8-aligned or
 16-aligned when longer than 16 bytes, in order of first use; that reproduces the original string pools), and the
 merged unit owns the pool's address range. Then `make split` + `make -s verify`. On a DIFFERENT image the change is undone
@@ -56,15 +56,22 @@ def cstring(x):
         x += 1
     return '"' + ''.join(out) + '"', x + 1     # literal, end (after the NUL)
 
+CM = re.compile(r'/\*(?:[^*]|\*(?!/))*\*/')          # one C comment (no nesting)
+def cnorm(c): return re.sub(r'\s+', ' ', c)
 def statements(head):   # split a unit's header into statements (preprocessor lines, comments, `;`-terminated declarations at brace depth 0)
-    out, cur, depth = [], [], 0
+    out, cur, depth, com = [], [], 0, []      # com: lines of a comment spanning several lines
     for l in head.split('\n'):
         s = l.strip()
-        if not cur and (not s or s.startswith('#') or (s.startswith('/*') and s.endswith('*/'))):
+        if com or (not cur and s.startswith('/*') and '*/' not in s):     # a comment over several lines is one statement
+            com.append(l)
+            if '*/' in s: out.append('\n'.join(com)); com = []
+            continue
+        if not cur and (not s or s.startswith('#') or (s.startswith('/*') and s.endswith('*/') and not CM.sub('', s).strip())):
             if s: out.append(l)
             continue
-        cur.append(l); depth += l.count('{') - l.count('}')
-        if depth == 0 and s.endswith(';'): out.append('\n'.join(cur)); cur = []
+        cur.append(l); code = CM.sub('', l); depth += code.count('{') - code.count('}')
+        if depth == 0 and code.strip().endswith(';'): out.append('\n'.join(cur)); cur = []
+    if com: out.append('\n'.join(com))
     if cur: out.append('\n'.join(cur))
     return out
 def ident(stmt):          # declared identifier of a simple extern declaration, else None
@@ -78,16 +85,26 @@ def split_decl(stmt):    # `extern T a[], *b, c;` -> one declaration per name (f
     if not m or ',' not in m.group(2): return [stmt]
     items = [x.strip() for x in m.group(2).split(',')]
     if not all(re.match(r'^\**\s*\w+\s*(\[[^\]]*\])*$', x) for x in items): return [stmt]
-    return ['extern %s %s;' % (m.group(1), x) for x in items]
+    out = ['extern %s %s;' % (m.group(1), x) for x in items]
+    if m.group(3): out.append(m.group(3))    # the trailing comment, kept as its own statement
+    return out
 heads, bodies, seen = [], [], set()
+allc = []                                    # every comment of every unit: each must be in the merged file (checked below)
+def keep(d):                                 # one header statement, deduplicated: comments by their text, code by norm()
+    k = ('c', cnorm(d.strip())) if not CM.sub('', d).strip() else norm(d)
+    if k not in seen: seen.add(k); heads.append(d)
 for p in srcs:
-    t = open(p).read()
-    m = re.search(r'^(?:/\*[^\n]*\*/\n)?(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
+    t = open(p).read(); allc += [cnorm(c) for c in CM.findall(t)]
+    m = re.search(r'^(?!extern|typedef|#)[A-Za-z_][\w \*]*\b\w+\s*\([^;{]*\)\s*\{', t, re.M)
     if not m: die('no function definition found in ' + p)
-    head, body = t[:m.start()], t[m.start():]
+    # the comment block directly above the first function (its name line, its desc, over one or several lines) goes with the body
+    blk = re.search(r'(?:^[ \t]*/\*(?:[^*]|\*(?!/))*\*/[ \t]*\n)*\Z', t[:m.start()], re.M)
+    head, body = t[:blk.start()], t[blk.start():]
     for l in statements(head):
         for d in split_decl(l):
-            if norm(d) not in seen: seen.add(norm(d)); heads.append(d)
+            if CM.search(d) and '{' not in d and CM.sub('', d).strip():   # a declaration with comments: the comments become statements of their own
+                keep(CM.sub('', d).strip()); [keep(c) for c in CM.findall(d)]
+            else: keep(d)
     bodies.append(body.strip('\n'))
 text = '\n'.join(bodies)
 lits, strs = {}, []
@@ -176,6 +193,10 @@ last = ''
 for ci, ch in enumerate(choices):
     lose = {h for (k, alts), c in zip(conflicts, ch) for j, h in enumerate(alts) if j != c}
     hs = [h for h in heads if h not in lose]
+    out = cnorm('\n'.join(hs) + '\n' + text)
+    miss = [c for c in dict.fromkeys(allc) if c not in out]
+    if miss:   # never merge away a comment (a /* desc: */, a unit's name line): the units are restored and the merge refused
+        restore(); die('the merged file would drop %d comment(s) of the units: %s' % (len(miss), ' | '.join(c[:80] for c in miss)))
     clean_objs(); open('src/%s.c' % name, 'w').write(pre + '\n'.join(hs) + '\n\n' + text + '\n')
     r = subprocess.run(['make', '-s', 'split'], capture_output=True, text=True)
     v = subprocess.run(['make', '-s', 'verify'], capture_output=True, text=True)
