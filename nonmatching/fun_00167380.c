@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: parked phase 2 (Opus), no gain. Same register-only diff: w0&0x4000 computed last into reused w0 reg (target: own reg a1, first) and 'and v0,v1,v0' operand order on mask2. Tried this round, all 98.6% with identical diff: fl=w0&0x4000 temp before s7/s5; fl/w0/w1/w2/msk declared at function scope. Worse: if(fl){recurse}else{loop} flips block order (~big drop); reading p[0..2] directly without u16 locals 94.5% (loses andi 0xffff zext of w1/w2, so u16 locals are right). Register allocation only: permuter. */
+/* NON-MATCHING best attempt: best 99.9%: with pragma opt_dead_assignments off before the function (98.4 to 99.8) and fl = w0 & 0x4000 assigned between the w0 and w1 reads (99.8 to 99.9; fixes fl in a1, w1 a0, w2 v1). Only diff left: word 79 'and v0,v1,v0' (target) vs 'and v0,v0,v1' in mask2 = msk & pad_toDirBitInput(e->code). Tried: swapped C operands (no change); mask2 = call then mask2 &= msk (fixes operand order but adds andi zext, 98.8); mask2 = msk then mask2 &= call (frame +0x10, worse); no fl variable (worse). Next: int temp for the call result, msk as unsigned short or unsigned int, or permuter (register only). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define pad_getDirectionSubMotion FUN_00167670_shared_h
 #define pad_getLastSlotDirection FUN_00171f40_shared_h
@@ -16,6 +16,7 @@ extern int pad_getDirectionSubMotion(unsigned short a, unsigned char b);
 extern unsigned short pad_getLastSlotDirection(int a, int b);
 
 /* FUN_00167380 0x167380, 752 bytes */
+#pragma opt_dead_assignments off
 int FUN_00167380(int a, unsigned short *p, int off, int flag)
 {
     unsigned short w0, w1, w2;
@@ -37,8 +38,7 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
     t = (HistBuf *)((char *)g_padSlots + a * 0x22e);
     p++;
     for (i = 0; i < n; i++) {
-        w0 = p[0]; w1 = p[1]; w2 = p[2];
-        fl = w0 & 0x4000;
+        w0 = p[0]; fl = w0 & 0x4000; w1 = p[1]; w2 = p[2];
         s7 = w0 & 0x1f;
         s5 = (w0 & 0xfe0) >> 5;
         p += 3;
