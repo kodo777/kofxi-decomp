@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Nightly run as a systemd user unit (survives closing the terminal):  scripts/nightly.sh start [N] [HOURS] | stop | follow | status
-# Permuter only (no batch, no Claude calls; for days when the allowance is exhausted):  scripts/nightly.sh permute-start [HOURS] | permute-stop
-#   unit kofxi-permute runs scripts/permute_only.sh for HOURS (default 10), log logs/permute-<stamp>.log; the next batch pre-flight ports score-0 results.
+# Permuter only (no batch, no Claude calls; for days when the allowance is exhausted):  scripts/nightly.sh permute-start [HOURS] [JOBS] | permute-stop
+#   unit kofxi-permute runs scripts/permute_only.sh for HOURS (default 10) with JOBS permuter jobs (default 3; >= 8: JOBS/4 functions in parallel
+#   at -j4), log logs/permute-<stamp>.log; the next batch pre-flight ports score-0 results.
 # HOURS (default 10) is the overall runtime cap (overnight.sh MAX_RUNTIME), including sleeps for usage limits.
 # Also available as make nightly-start [N=150] [HOURS=10] / nightly-stop / nightly-follow / nightly-status (these are allowed while a batch runs).
 # The unit is kofxi-batch (--collect, so a finished/failed unit is garbage-collected and the name can be reused), PATH is set explicitly
@@ -43,15 +44,16 @@ case "${1:-}" in
           systemctl --user stop "$UNIT" && echo "stopped $UNIT (an item in progress is recovered by the next batch's pre-flight)" ;;
   permute-start)
     HOURS=${2:-10}; RUNTIME=$(hours "$HOURS") || { echo "$RUNTIME"; exit 2; }
+    PJ=${3:-3}; [[ "$PJ" =~ ^[0-9]+$ ]] && [ "$PJ" -gt 0 ] || { echo "JOBS must be a positive integer (got '$PJ')"; exit 2; }
     for u in "$UNIT" "$PUNIT"; do systemctl --user is-active --quiet "$u" && { echo "$u is running: one permuter worker at most (stop it first)"; exit 9; }; done
     if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a batch is running (build/batch.lock)"; exit 9; fi
     systemctl --user reset-failed "$PUNIT" 2>/dev/null; PLOG=logs/permute-$(date +%Y%m%d-%H%M%S).log
     systemd-run --user --collect --unit="$PUNIT" --description="KOF XI permuter only" --working-directory="$PWD" \
-      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=PERMUTE_LOG="$PLOG" \
+      --setenv=PATH="$PATHV" --setenv=HOME="$HOME" --setenv=PERMUTE_LOG="$PLOG" --setenv=PERM_JOBS="$PJ" \
       systemd-inhibit --what=sleep:idle --who=kofxi-permute --why="permuter-only run" scripts/permute_only.sh "$RUNTIME"
-    echo "started $PUNIT (permuter only, ${HOURS} h = ${RUNTIME} s; log $PLOG). stop: make permute-stop   status: systemctl --user status $PUNIT" ;;
+    echo "started $PUNIT (permuter only, ${HOURS} h = ${RUNTIME} s, $PJ jobs; log $PLOG). stop: make permute-stop   status: systemctl --user status $PUNIT" ;;
   permute-stop) systemctl --user stop "$PUNIT" && echo "stopped $PUNIT (score-0 outputs are ported by the next batch pre-flight)" ;;
   follow) exec journalctl --user -u "$UNIT" -f -n 40 ;;
   status) systemctl --user status "$UNIT" --no-pager 2>&1 | head -12; ls -t logs/overnight-*.log 2>/dev/null | head -1 | xargs -r tail -n 5; python3 -I scripts/progress.py --ro ;;
-  *) echo "usage: scripts/nightly.sh start [N] [HOURS] | stop | follow | status | permute-start [HOURS] | permute-stop"; exit 2 ;;
+  *) echo "usage: scripts/nightly.sh start [N] [HOURS] | stop | follow | status | permute-start [HOURS] [JOBS] | permute-stop"; exit 2 ;;
 esac

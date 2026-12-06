@@ -604,7 +604,7 @@ echo "$out" | grep -q "^\[1/1\] $PROW" && ok "parked row $PROW run" || bad "park
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
 cat > "$BASE/bin/fakeworker" <<'EOF'
 #!/usr/bin/env bash
-echo "started PERMUTE_ONLY_END=${PERMUTE_ONLY_END:+set}" >> "$(dirname "$0")/../fw.log"
+echo "started PERMUTE_ONLY_END=${PERMUTE_ONLY_END:+set} args=$*" >> "$(dirname "$0")/../fw.log"
 trap 'echo stopped >> "$(dirname "$0")/../fw.log"; exit 0' TERM
 sleep 600 & wait $!
 EOF
@@ -621,6 +621,20 @@ pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" ||
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
 T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+grep -q '^started .* args=2 3$' "$BASE/fw.log" 2>/dev/null && [ "$(grep -c '^started' "$BASE/fw.log")" = 1 ] && ok "default PERM_JOBS=3: one worker at -j3" || bad "default: worker starts $(grep '^started' "$BASE/fw.log" | tr '\n' ';')"
+rm -f "$BASE/fw.log"; PERM_JOBS=12 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
+[ "$rc" = 0 ] && [ "$(grep -c '^started .* args=2 4$' "$BASE/fw.log" 2>/dev/null)" = 3 ] && ok "PERM_JOBS=12: three workers at -j4" || bad "PERM_JOBS=12: exit $rc, starts: $(grep '^started' "$BASE/fw.log" 2>/dev/null | tr '\n' ';')"
+[ "$(grep -c '^stopped' "$BASE/fw.log" 2>/dev/null)" = 3 ] && ! pgrep -f "$BASE/bin/fakeworker" >/dev/null && ok "all three stopped at the deadline" || bad "workers stopped: $(grep -c '^stopped' "$BASE/fw.log" 2>/dev/null) of 3"
+T scripts/nightly.sh permute-start 1 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects JOBS=0 (no unit started)" || bad "permute-start accepted JOBS=0"
+# two workers never take the same parked row: a row claimed by a live worker (build/permuter/inflight/NAME = its PID) is skipped
+PP1=$(PERM_MIN=95 python3 -I scripts/parked_perm.py | cut -d' ' -f1)
+if [ -n "$PP1" ]; then
+  mkdir -p build/permuter/inflight; sleep 300 & SPID=$!; echo $SPID > "build/permuter/inflight/$PP1"
+  PP2=$(PERM_MIN=95 python3 -I scripts/parked_perm.py | cut -d' ' -f1); kill $SPID 2>/dev/null; wait $SPID 2>/dev/null
+  PP3=$(PERM_MIN=95 python3 -I scripts/parked_perm.py | cut -d' ' -f1); rm -f "build/permuter/inflight/$PP1"
+  [ "$PP2" != "$PP1" ] && ok "parked_perm skips $PP1 while another worker has claimed it (picks ${PP2:-none})" || bad "parked_perm picked the claimed $PP1"
+  [ "$PP3" = "$PP1" ] && ok "a stale claim (dead PID) does not block $PP1" || bad "stale claim: picked ${PP3:-none}, not $PP1"
+else bad "parked_perm: no candidate to test the claim with"; fi
 # overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
 # with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"

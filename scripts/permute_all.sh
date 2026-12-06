@@ -9,26 +9,36 @@
 # Results: build/permuter/<name>/output-*/ and build/permuter/<name>.log, one line per item in build/permuter/summary.txt. Never touches src/ or git.
 # Score-0 outputs are ported and verified by batch.sh pre-flight (scripts/permport.py). Queue losses go to build/park_pending.tsv; parked-tier
 # losses do not (the row is already parked).
+# Several workers may run at once (scripts/permute_only.sh, PERM_PAR): each picks under build/permuter/pick.lock and claims its function in
+# build/permuter/inflight/<NAME> (its PID; a claim whose PID is gone is stale), so no two take the same queue line or parked row.
 # Usage: scripts/permute_all.sh [HOURS] [JOBS]   (setup: docs/TOOLS.md). Environment: PARKED_H (3).
 cd "$(dirname "$0")/.." || exit 1
-H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-3}; Q=build/permuter_queue.tsv; mkdir -p build/permuter; touch $Q
+H=${1:-2}; J=${2:-4}; PH=${PARKED_H:-3}; Q=build/permuter_queue.tsv; mkdir -p build/permuter/inflight; touch $Q
+claimed() { local f=build/permuter/inflight/$1; [ -f "$f" ] && kill -0 "$(cat "$f")" 2>/dev/null; }
+trap 'rm -f build/permuter/inflight/${n:-none}' EXIT
 nightly_active() {
   [ -n "${PERMUTE_ONLY_END:-}" ] && [ "$(date +%s)" -lt "$PERMUTE_ONLY_END" ] && return 0
   systemctl --user is-active --quiet kofxi-batch 2>/dev/null || systemctl --user is-active --quiet kofxi-permute 2>/dev/null
 }
 while :; do
+  exec 7>build/permuter/pick.lock; flock 7   # one pick at a time: the queue line or parked row, then its claim
   line=$(flock $Q sh -c "head -n1 $Q; sed -i 1d $Q"); tier=queue; tag=; hours=$H; nice=0
+  if [ -n "$line" ] && claimed "${line%%[[:space:]]*}"; then
+    echo "$(date +%F\ %T) ${line%%[[:space:]]*} skipped: another worker is permuting it" >> build/permuter/summary.txt; exec 7>&-; continue
+  fi
   if [ -z "$line" ]; then
-    awk -v h="$PH" 'BEGIN{exit !(h+0 > 0)}' && nightly_active || break
-    line=$(python3 -I scripts/parked_perm.py); [ -z "$line" ] && break
+    awk -v h="$PH" 'BEGIN{exit !(h+0 > 0)}' && nightly_active || { exec 7>&-; break; }
+    line=$(python3 -I scripts/parked_perm.py); [ -z "$line" ] && { exec 7>&-; break; }
     tier=parked; tag=" (parked tier)"; hours=$PH; nice=10
   fi
   set -- $line; n=$1; u=$2; seed=${3:-}
+  echo $$ > "build/permuter/inflight/$n"; exec 7>&-
   python3 -I scripts/permute_setup.py "$n" "$u" $seed >/dev/null || { echo "$(date +%F\ %T) $n setup failed ($tier)" >> build/permuter/summary.txt
-    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; continue; }
+    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; rm -f "build/permuter/inflight/$n"; continue; }
   timeout "${hours}h" nice -n "$nice" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
   best=$(ls -d build/permuter/$n/output-* 2>/dev/null | sed 's|.*/output-||; s|-.*||' | sort -n | head -1)
   echo "$(date +%F\ %T) $n done$tag: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}" >> build/permuter/summary.txt
   if [ $tier = parked ]; then printf '0x%s\t%s\tbest %s (%sh)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" "$hours" >> build/permuter/parked_tried.tsv
   else [ "${best:-none}" = 0 ] || printf '0x%s\tpermuter %s: no score-0 candidate (best %s, base score as logged in summary.txt)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" >> build/park_pending.tsv; fi
+  rm -f "build/permuter/inflight/$n"
 done

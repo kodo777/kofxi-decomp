@@ -95,9 +95,11 @@ nightly-follow:
 	@scripts/nightly.sh follow
 nightly-status:
 	@scripts/nightly.sh status
-# permuter only (no batch, no Claude calls): make permute-start [HOURS=10] | permute-stop  (unit kofxi-permute, scripts/permute_only.sh)
+# permuter only (no batch, no Claude calls): make permute-start [HOURS=10] [JOBS=3] | permute-stop  (unit kofxi-permute, scripts/permute_only.sh;
+# JOBS >= 8 runs JOBS/4 functions in parallel at -j4 each, below 8 one function at -jJOBS; nightly-start keeps 3: it shares the CPU with builds)
+JOBS ?= 3
 permute-start:
-	@scripts/nightly.sh permute-start $(HOURS)
+	@scripts/nightly.sh permute-start $(HOURS) $(JOBS)
 permute-stop:
 	@scripts/nightly.sh permute-stop
 .PHONY: nightly-start nightly-stop nightly-follow nightly-status permute-start permute-stop
