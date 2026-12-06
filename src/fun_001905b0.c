@@ -12,13 +12,13 @@ typedef struct W {
 } W;
 
 /* hud_stockCtrlTask 0x1905B0, 1616 bytes */
-void hud_stockCtrlTask(struct { char pad[0x10]; W *w; } *arg)
+void hud_stockCtrlTask(Task *arg)
 {
     int a[2][2] = {{0x3a, 0x3b}, {0x42, 0x43}};
     int b[2][2] = {{0x3c, 0x3f}, {0x44, 0x47}};
     int c[2][2] = {{0x3d, 0x40}, {0x45, 0x48}};
     int d[2][5] = {{0x3e, 0x41, 0, 0, 0}, {0x46, 0x49, 0, 0, 0}};
-    W *w = arg->w;
+    W *w = ((W *)arg->work);
     int side = w->side;
     int flags = 0;
     int v38, v3c;
