@@ -42,7 +42,7 @@
 #   (every stub item log starts with the routine "sign-in ends between" warning: the usage-limit scenarios must still exit 7)
 # Exit status 0 only if every scenario behaved as listed.
 set -u
-# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 4500 = 75 min; a full run takes ~55 min (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
+# hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 7200 = 2 h; a full run takes ~80 min (2026-12-07; was ~55) (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
 # and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
 # The outer run (this block) holds the lock, pauses the permuter, runs the inner run in a session of its own and, whatever way that ends
 # (pass, fail, timeout, Ctrl-C/TERM), kills every process left in that session: a scenario's `timeout` puts batch.sh in a process group of its
@@ -94,13 +94,13 @@ if [ -z "${TB_INNER:-}" ]; then
     resume log; rm -f $LK
   }
   trap 'finish; exit 130' INT; trap 'finish; exit 143' TERM
-  TB_INNER=1 setsid -w timeout -k 30 "${TB_TIMEOUT:-4500}" "$ROOT/scripts/$(basename "$0")" "$@" & bg=$!
+  TB_INNER=1 setsid -w timeout -k 30 "${TB_TIMEOUT:-7200}" "$ROOT/scripts/$(basename "$0")" "$@" & bg=$!
   for i in $(seq 50); do   # the session id: $bg itself once setsid has run in it, or its child if setsid had to fork
     s=$(ps -o sid= -p $bg 2>/dev/null | tr -d ' '); [ "$s" = "$bg" ] && { sp=$bg; break; }
     c=$(pgrep -P $bg | head -1); [ -n "$c" ] && [ "$(ps -o sid= -p "$c" 2>/dev/null | tr -d ' ')" = "$c" ] && { sp=$c; break; }; sleep 0.1; done
   [ -n "$sp" ] || echo "WARNING: test-batch could not find the run's session id: leftovers will not be killed at exit"
   wait $bg; r=$?
-  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-4500} s (a scenario hung): SOME FAILED"; r=124; fi
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-7200} s (a scenario hung): SOME FAILED"; r=124; fi
   finish; exit $r
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
@@ -699,25 +699,25 @@ else bad "parked_perm: no candidate to test the claim with"; fi
 # session kill. Fake processes named like the real ones, cwd = the worktree.
 echo "scenario guards (test-batch lock, permuter pause, session kill)"; LKW=build/test-batch.lock; mkdir -p build/test-batch; rm -f build/permuter/pauses.tsv
 bash -c 'sleep 300; :' scripts/test-batch.sh & LP=$!; sleep 0.3; echo $LP > $LKW
-out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+out=$(env -u TB_INNER TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 9 ] && echo "$out" | grep -q "another test-batch.sh is running (pid $LP)" && ok "live lock: refused (exit 9)" || bad "live lock: exit $rc: $out"
 kill $LP 2>/dev/null; wait $LP 2>/dev/null
-out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+out=$(env -u TB_INNER TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 0 ] && echo "$out" | grep -q "stale build/test-batch.lock (pid $LP: gone" && [ ! -e $LKW ] && ok "dead PID: stale lock removed with a line, run went ahead, lock released" || bad "dead PID lock: exit $rc: $(echo "$out" | head -3)"
 sleep 300 & LP=$!; echo $LP > $LKW
-out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?; kill $LP 2>/dev/null; wait $LP 2>/dev/null
+out=$(env -u TB_INNER TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?; kill $LP 2>/dev/null; wait $LP 2>/dev/null
 [ $rc = 0 ] && echo "$out" | grep -q "stale build/test-batch.lock (pid $LP" && ok "PID alive but not a test-batch.sh (reused): stale" || bad "reused PID lock: exit $rc: $(echo "$out" | head -3)"
 mkdir -p "$BASE/fakeperm/scripts"; printf 'sleep 300\n' > "$BASE/fakeperm/scripts/permute_all.sh"   # cmdline bash .../scripts/permute_all.sh, cwd the worktree
 bash "$BASE/fakeperm/scripts/permute_all.sh" & FW=$!; sleep 0.3
 bash -c 'sleep 300; : scripts/permute_all.sh' & NW=$!   # only mentions the script: never paused
-out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+out=$(env -u TB_INNER TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 echo "$out" | grep -q "state $FW T" && ok "permuter worker paused (SIGSTOP) during the run" || bad "worker not stopped during the run: $(echo "$out" | grep -E 'state|WARN' | tr '\n' ';')"
 echo "$out" | grep -q "state $NW " && bad "a shell that only mentions permute_all.sh was paused" || ok "a shell that only mentions permute_all.sh is left alone"
 [ "$(awk '{print $3}' /proc/$FW/stat 2>/dev/null)" != T ] && echo "$out" | grep -q 'permuter workers resumed' && ok "worker resumed at exit" || bad "worker state after the run: $(awk '{print $3}' /proc/$FW/stat 2>/dev/null)"
 [ "$(grep -c . build/permuter/pauses.tsv 2>/dev/null)" = 1 ] && ok "pause logged in build/permuter/pauses.tsv" || bad "pauses.tsv: $(cat build/permuter/pauses.tsv 2>/dev/null)"
 op=$(echo "$out" | grep -o 'orphan [0-9]*' | cut -d' ' -f2)
 [ -n "$op" ] && ! kill -0 "$op" 2>/dev/null && ! pgrep -f tb-orphan >/dev/null && ok "a process the run left in its own group was killed at exit" || bad "leftover ${op:-?} still running"
-out=$(TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+out=$(env -u TB_INNER TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 9 ] && echo "$out" | grep -q 'refusing' && [ ! -e $LKW ] && ok "TB_PERMUTER=refuse: exit 9, no lock left" || bad "TB_PERMUTER=refuse: exit $rc: $out"
 pkill -P $FW 2>/dev/null; kill $FW $NW 2>/dev/null; wait $FW $NW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
 # batch.sh: a stale build/batch.lock (dead PID) is removed with a line and the batch runs
