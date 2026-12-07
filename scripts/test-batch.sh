@@ -769,6 +769,23 @@ op=$(echo "$out" | grep -o 'orphan [0-9]*' | cut -d' ' -f2)
 out=$(env -u TB_INNER TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 9 ] && echo "$out" | grep -q 'refusing' && [ ! -e $LKW ] && ok "TB_PERMUTER=refuse: exit 9, no lock left" || bad "TB_PERMUTER=refuse: exit $rc: $out"
 pkill -P $FW 2>/dev/null; kill $FW $NW 2>/dev/null; wait $FW $NW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
+# quick mode's change -> groups map (scripts/tb_groups.py), on throwaway commits in the worktree
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
+tbg() { python3 -I scripts/tb_groups.py --base HEAD~1 2>/dev/null; }
+echo '- test line' >> docs/LOG.md; git commit -qam "test: docs only"
+[ "$(tbg)" = none ] && ok "tb_groups: docs-only change -> none" || bad "tb_groups docs-only: $(tbg)"
+out=$(env -u TB_INNER scripts/test-batch.sh --base=HEAD~1 2>&1); rc=$?
+[ $rc = 0 ] && echo "$out" | grep -q 'no scenario needed' && ok "quick run with nothing to test: exit 0 at once" || bad "quick none: exit $rc: $(echo "$out" | tail -2)"
+sed -i '/^if tb_group naming; then$/a # test: a line inside the naming block' scripts/test-batch.sh; git commit -qam "test: naming block"
+[ "$(tbg)" = naming ] && ok "tb_groups: test-batch.sh hunk inside the naming block -> naming" || bad "tb_groups naming hunk: $(tbg)"
+echo '# test' >> scripts/overnight.sh; git commit -qam "test: overnight"
+[ "$(tbg)" = overnight ] && ok "tb_groups: scripts/overnight.sh -> overnight" || bad "tb_groups overnight: $(tbg)"
+sed -i '2a # test: shared header line' scripts/test-batch.sh; git commit -qam "test: shared"
+[ "$(tbg)" = all ] && ok "tb_groups: shared test-batch.sh code -> all" || bad "tb_groups shared: $(tbg)"
+echo '# test' > scripts/tb_newtool.sh; git add scripts/tb_newtool.sh; git commit -qm "test: new tool"
+[ "$(tbg)" = all ] && ok "tb_groups: a script not in the map -> all" || bad "tb_groups unknown: $(tbg)"
+out=$(env -u TB_INNER scripts/test-batch.sh --only=bogus 2>&1); [ $? = 2 ] && ok "--only with an unknown group: exit 2" || bad "--only=bogus accepted"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 # batch.sh: a stale build/batch.lock (dead PID) is removed with a line and the batch runs
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
 sleep 1 & DP=$!; wait $DP; echo "$DP 20000101-000000" > build/batch.lock
