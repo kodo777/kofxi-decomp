@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Regression test for scripts/batch.sh's housekeeping (stray files, dirty tree, STRAY_MAX), with a stub `claude` instead of the real agent.
-#   scripts/test-batch.sh [--fresh] [--clean]
+#   scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]
+# Quick (default): only the scenario groups the change needs (scripts/tb_groups.py maps the files changed since the last full pass, or since
+# the merge-base with master on a branch, to groups; `none` -> nothing to run, exit 0). --full: every group, permuter workers paused by default,
+# the pass recorded in build/test-batch/last_full.txt (the quick base on master): run it before merging tool changes to master and weekly.
+# Groups (blocks `if tb_group NAME; then` ... `fi  # NAME`): stray restart alias permok parked merge auth overnight permute guards naming members doccommit.
 # A throwaway git worktree of HEAD (build/test-batch/wt, detached) runs the REAL scripts/batch.sh; the stub `claude` on PATH performs one scripted
 # action per item and exits 0. Nothing touches the main checkout: tools/ entries, orig/ (the ELF) and analysis are symlinked READ-ONLY into the worktree, the permuter
 # is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree), and at the end the script checks that nothing under the real
@@ -9,7 +13,7 @@
 # afterwards (inspect build/test-batch/wt/logs and build/stray/).  --fresh  recreate it;  --clean  remove it afterwards.  (--reuse/--keep: the
 # defaults, accepted.)  Only one test-batch at a time: build/test-batch.lock (the outer run's PID; a second run refuses with exit 9, a stale lock is removed
 # with a line). The run is a session of its own: at exit or timeout every process left in it is killed. Permuter workers of this checkout are
-# paused (SIGSTOP) for the run and resumed at exit (TB_PERMUTER=pause|refuse|run).
+# paused (SIGSTOP) for a full run and resumed at exit; a quick run leaves them running (TB_PERMUTER=pause|refuse|run overrides).
 # Run from a linked worktree (git worktree add), it first links/copies the main checkout's ignored build inputs into that worktree (provision).
 # Scenarios (N = items per batch; every stub item otherwise does nothing, so it is an "unmatched" item):
 #   zero      item leaves a 0-byte file at the repo root          -> moved to build/stray/<stamp>/, batch finishes (exit 0)
@@ -49,6 +53,21 @@ set -u
 # own, which a group kill misses (2026-12-06: a batch.sh outlived a timed-out run, kept running and blocked the next one).
 if [ -z "${TB_INNER:-}" ]; then
   ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2; mkdir -p build/test-batch build/permuter
+  # mode: quick (default) runs only the scenario groups the change needs (scripts/tb_groups.py: files changed since the last full pass on
+  # master, or since the merge-base on a branch); --full runs every group, pauses the permuter by default and records the pass in
+  # build/test-batch/last_full.txt; --only=G1,G2 runs those groups; --base=REF sets the quick base
+  MODE=quick; ONLY=; TBB=
+  for a in "$@"; do case "$a" in --full) MODE=full;; --quick) MODE=quick;; --only=*) MODE=only; ONLY=${a#--only=};; --base=*) TBB=${a#--base=};;
+    --fresh|--clean|--reuse|--keep) ;; *) echo "usage: scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]"; exit 2;; esac; done
+  ALLG="stray restart alias permok parked merge auth overnight permute guards naming members doccommit"
+  if [ -n "${TB_LOCKTEST:-}" ] || [ $MODE = full ]; then TB_GROUPS=all; MODE=full
+  elif [ $MODE = only ]; then for g in ${ONLY//,/ }; do [[ " $ALLG " == *" $g "* ]] || { echo "unknown group '$g' (groups: $ALLG)"; exit 2; }; done; TB_GROUPS=$ONLY
+  else TB_GROUPS=$(python3 -I scripts/tb_groups.py ${TBB:+--base "$TBB"} 2> build/test-batch/groups.why) || { cat build/test-batch/groups.why; exit 2; }
+    sed 's/^/quick: /' build/test-batch/groups.why
+    [ "$TB_GROUPS" = all ] && MODE=full
+    [ "$TB_GROUPS" = none ] && { echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+  fi
+  export TB_GROUPS TB_MODE=$MODE; echo "test-batch: $MODE run, groups: $TB_GROUPS"
   # one run at a time: build/test-batch.lock holds the outer run's PID. A lock whose PID is gone (power cut, kill -9) or now belongs to
   # something that is not a test-batch.sh (a PID reused after a reboot) is stale: removed with a line, not a refusal.
   LK=build/test-batch.lock
@@ -80,9 +99,9 @@ if [ -z "${TB_INNER:-}" ]; then
   PW=$(for p in $(pgrep -f 'permute_all\.sh'); do [[ "$anc" == *" $p "* ]] && continue
     [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$ROOT" ] && isworker "$p" && echo "$p"; done)
   if [ -n "$PW" ]; then
-    case "${TB_PERMUTER:-pause}" in
+    case "${TB_PERMUTER:-$([ $MODE = full ] && echo pause || echo run)}" in   # pausing is the full suite's default only
       refuse) echo "permuter workers are running in this checkout (pids $(echo $PW)): refusing (TB_PERMUTER=pause pauses them for the run; or make permute-stop)"; rm -f $LK; exit 9 ;;
-      run) echo "WARNING: permuter workers running (pids $(echo $PW)), left running (TB_PERMUTER=run): scenarios may hit SCEN_TIMEOUT under the load" ;;
+      run) echo "note: permuter workers running (pids $(echo $PW)), left running ($MODE run; TB_PERMUTER=pause pauses them): a scenario may hit SCEN_TIMEOUT under the load" ;;
       *) PIDS=$(for p in $PW; do tree "$p"; done | tr '\n' ' '); date '+%F %T' > $PZ.start; echo "$PIDS" > $PZ; kill -STOP $PIDS 2>/dev/null
          echo "WARNING: permuter workers running (pids $(echo $PW)): paused for this run ($(echo $PIDS | wc -w) processes, SIGSTOP), resumed at exit (TB_PERMUTER=refuse|run)" ;;
     esac
@@ -106,7 +125,9 @@ fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
 REUSE=1; KEEP=1
-for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUSE=0;; --clean) KEEP=0;; *) echo "usage: scripts/test-batch.sh [--fresh] [--clean]"; exit 2;; esac; done
+for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUSE=0;; --clean) KEEP=0;; --full|--quick|--only=*|--base=*) ;; *) echo "usage: scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF] [--fresh] [--clean]"; exit 2;; esac; done
+TB_GROUPS=${TB_GROUPS:-all}
+tb_group() { [ "$TB_GROUPS" = all ] || [[ ",$TB_GROUPS," == *",$1,"* ]]; }   # scenario groups of this run (outer run: quick/full/--only)
 # (the lock, build/test-batch.lock, is held by the outer run above)
 mkdir -p build
 if [ -n "${TB_LOCKTEST:-}" ]; then   # test hook (scenario "guards"): the outer run's lock and pause only; leave a process in a group of its own, as T does, and show the paused states
@@ -292,6 +313,16 @@ PY
 setup_restart() { setup_interrupted; }
 setup_restartsrc() { setup_interrupted && echo 'int oops;' > src/oops.c; }
 
+# stub permuter worker (overnight, permute groups): logs its start (deadline set?, args) and its stop
+cat > "$BASE/bin/fakeworker" <<'EOF'
+#!/usr/bin/env bash
+echo "started PERMUTE_ONLY_END=${PERMUTE_ONLY_END:+set} args=$*" >> "$(dirname "$0")/../fw.log"
+trap 'echo stopped >> "$(dirname "$0")/../fw.log"; exit 0' TERM
+sleep 600 & wait $!
+EOF
+chmod +x "$BASE/bin/fakeworker"
+
+if tb_group stray; then
 run zero 1 "zero" 0;            expect_moved zero-length.txt; [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 run tmpnote 1 "tmpnote" 0;      expect_moved LOG.md.tmpnote;  [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 run scratch 1 "scratch" 0;      expect_count 0;               [ -f build/scratch/note.txt ] && ok "build/scratch note left alone" || bad "scratch note missing"
@@ -301,6 +332,8 @@ run three 3 "zero tmpnote zero" 4;  expect_count 3
 echo "$LAST_OUT" | grep -q 'stray files after 3 items in a row' && ok "reported: STRAY_MAX" || bad "no STRAY_MAX line"
 echo "$LAST_OUT" | grep -q '^\[3/3\]' && ok "stopped on item 3" || bad "did not reach item 3"
 
+fi  # stray
+if tb_group restart; then
 # restart after an interruption + pending park: pre-flight must commit its own bookkeeping and go on
 RUN_PARKED_H=3 run oneoff 1 "none" 0
 echo "$LAST_OUT" | grep -q 'one-off batch, no permuter' && ok "one-off batch: reported no permuter" || bad "one-off batch: no 'no permuter' line"
@@ -329,11 +362,13 @@ echo "$LAST_OUT" | grep -q 'working tree not clean, refusing to start' && ok "re
 git log --format=%s "$WTHEAD"..HEAD | grep -q 'pre-flight before batch' && bad "bookkeeping was committed despite src/oops.c" || ok "nothing committed"
 [ -f src/oops.c ] && ok "src/oops.c left in place" || bad "src/oops.c removed"
 
+fi  # restart
 # per-item budget: ITEM_TIMEOUT (120 s in these tests) and 120 turns per started KB of the row, at most 3 times
 check_scale() {   # check_scale ADDR OUTPUT
   local sz kb; sz=$(python3 -I scripts/fn.py size "$1"); kb=$(( (sz + 1023) / 1024 )); [ $kb -lt 1 ] && kb=1; [ $kb -gt 3 ] && kb=3
   echo "$2" | grep -q "$1 -> .*($sz bytes: timeout $((120 * kb))s, $((120 * kb)) turns)" && ok "$1 ($sz bytes): timeout $((120 * kb)) s, $((120 * kb)) turns" || bad "$1 ($sz bytes): no 'timeout $((120 * kb))s, $((120 * kb)) turns' line"
 }
+if tb_group restart; then
 # skip is human-only: fn.py skip refuses without --human (exit 2, row unchanged); batch.sh parks (never skips) a row whose Opus retry ended without a result
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 SROW=$(python3 -I scripts/fn.py peek); nskip0=$(grep -c '| skip |' docs/QUEUE.md)
@@ -349,6 +384,8 @@ grep "| $SROW |" docs/QUEUE.md | grep -q 'ended without a result' && ok "park no
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: park $SROW after interrupted retry" && ok "park committed" || bad "no 'queue: park $SROW after interrupted retry' commit"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 
+fi  # restart
+if tb_group alias; then
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
 setup_aliasleft() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv; echo 'extern unsigned char g_test_alias;' >> src/symbols.h; }
 setup_aliascommit() { printf '0x9bdc9d\tg_test_alias\t-\n' >> calib/symbols.tsv && git commit -qam "test: alias inside g_sides"; }
@@ -363,6 +400,8 @@ echo "$LAST_OUT" | grep -q 'use `g_sides\[0\].member\[0\].m01`' && ok "refusal n
 u=$(head -1 config/cfiles.tsv | cut -f1); out=$(python3 -I scripts/fn.py check "$u" 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'fn.py check refused' && ok "fn.py check refuses while the alias exists" || bad "fn.py check did not refuse (exit $rc)"
 
+fi  # alias
+if tb_group permok; then
 # permuter routing rule (perm_ok in batch.sh): >= PERM_MIN % and register-only, or <= PERM_NONREG_MAX non-register words at the same length
 echo "scenario permok (routing rule)"
 ( PERM_MIN=95; PERM_NONREG_MAX=4; eval "$(sed -n '/^perm_ok()/,/; }$/p' scripts/batch.sh)"
@@ -371,6 +410,7 @@ echo "scenario permok (routing rule)"
     IFS='|' read -r p k w <<< "$c"; perm_ok "$p" "$k" && g=y || g=n; [ "$g" = "$w" ] || r="$r [$p% $k: got $g]"; done
   [ -z "$r" ] ) && ok "perm_ok: 8 cases" || bad "perm_ok gave wrong answers (run the cases by hand)"
 
+fi  # permok
 # parked tier (batch.sh --tier parked): the closest parked row gets one Opus attempt with its group notes in the prompt; the attempt is recorded
 # for the phase; a cut-off attempt leaves the row parked (pre-flight restores it, not requeued to todo); a low % alone does not defer, no gain on a
 # second attempt does (PSETUP: optional function run after the reset, before the batch)
@@ -384,6 +424,7 @@ run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh
   echo "$LAST_OUT" | grep -E '^\[|parked tier|deferred|restored|stopped' | sed 's/^/    | /' | head -6
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
 }
+if tb_group parked; then
 run_parked parked 1 "none" 0
 grep -q "This is a parked row" "$BASE/args" 2>/dev/null && grep -q "Queue note:" "$BASE/args" && ok "prompt carries the parked brief" || bad "no parked brief in the prompt"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && ok "attempt recorded for phase $PPHASE" || bad "no parked_attempts.tsv line for $PROW"
@@ -416,6 +457,8 @@ echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-o
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
 
+fi  # parked
+if tb_group merge; then
 # merge tier in pre-flight (scripts/mergetier.py) with a stub filemerge and injected candidates: an evidence-backed candidate that matches
 # is committed as "merge: ...", a failing one is recorded and not committed, ineligible ones (not all matched, conflict) are not tried,
 # nothing is tried twice, the review list is written, tree clean
@@ -512,6 +555,8 @@ echo "$out" | sed 's/^/    | /' | cut -c1-200 | head -2
 make -s split >/dev/null 2>&1
 fi
 
+fi  # merge
+if tb_group parked; then
 # parked tier, cut off after `git rm` of the saved attempt (what `fn.py done` stages): pre-flight must leave the attempt tracked, not D + ??
 run_parked parkedrm 1 "startrmlimit" 7
 RMU=$(python3 -I scripts/fn.py unitof "$PROW")
@@ -575,6 +620,8 @@ git diff --quiet HEAD -- docs/MATCHING-TIPS.md && ok "MATCHING-TIPS.md reverted 
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
 make -s verify 2>&1 | tail -1 | grep -q MATCH && ok "image byte-identical" || bad "make verify failed"
 
+fi  # parked
+if tb_group overnight; then
 # overnight.sh: each round runs the retry tier first, then the rest of N on the todo rows (one retry row kept, the others parked for the test)
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
 read -r RROW TROW < <(python3 -I - <<'PY'
@@ -623,6 +670,8 @@ out=$(STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH"
 echo "$out" | grep -q "retry tier: opus first (1), attempt limit 6 (best 96%)" && ok "retry tier line: attempt limit 6 (best 96%)" || bad "retry tier line: $(echo "$out" | grep 'retry tier:')"
 grep -q "(attempt limit 6)" "$BASE/args" && ok "retry row at 96%: prompt has attempt limit 6" || bad "retry row at 96%: $(grep -o 'attempt limit [0-9]*' "$BASE/args")"
 
+fi  # overnight
+if tb_group auth; then
 # sign-in: signed out -> pre-flight refuses (exit 10, no claude -p call); ends within 3 days -> loud warning, runs; an auth error in an item log -> exit 10
 RUN_AUTH=out run authout 1 "none" 10
 echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN: claude is NOT signed in.*Refusing to start (exit 10)' && ok "signed out: loud refusal" || bad "no 'CLAUDE SIGN-IN ... Refusing' line"
@@ -637,6 +686,8 @@ echo "$LAST_OUT" | grep -q 'CLAUDE SIGN-IN/AUTH FAILURE on 0x[0-9a-f]* (claude e
 [ -z "$(git status --porcelain)" ] && ok "tree clean (item recovered)" || bad "tree dirty after the auth failure"
 run limitwarn 1 "limit" 7
 echo "$LAST_OUT" | grep -q 'AUTH FAILURE' && bad "usage limit (with the routine sign-in warning) taken for an auth failure" || ok "usage limit with the routine sign-in warning: exit 7, not 10"
+fi  # auth
+if tb_group overnight; then
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; printf 'authfail\nnone\n' > "$BASE/actions"; echo "scenario overnight auth failure"; t0=$(date +%s)
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 T scripts/overnight.sh 2 2>&1); rc=$?
 echo "$out" | grep -E 'STOPPING|exited|sleeping' | cut -c1-160 | sed 's/^/    | /' | head -4
@@ -662,12 +713,6 @@ echo "$out" | grep -q "^\[1/1\] $PROW" && ok "parked row $PROW run" || bad "park
 
 # overnight.sh: a usage limit that resets after the runtime cap -> permuter only until the cap (stub worker), no further Claude calls
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
-cat > "$BASE/bin/fakeworker" <<'EOF'
-#!/usr/bin/env bash
-echo "started PERMUTE_ONLY_END=${PERMUTE_ONLY_END:+set} args=$*" >> "$(dirname "$0")/../fw.log"
-trap 'echo stopped >> "$(dirname "$0")/../fw.log"; exit 0' TERM
-sleep 600 & wait $!
-EOF
 chmod +x "$BASE/bin/fakeworker"; printf 'limit\nzero\nzero\n' > "$BASE/actions"; echo "scenario overnight past-cap limit (stub worker, 20 s permuter-only)"; t0=$(date +%s)
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 PERMUTE_ONLY_MAX=20 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/overnight.sh 3 2>&1); rc=$?
 el=$(( $(date +%s) - t0 )); echo "$out" | grep -E 'usage limit|permute-only|stopping' | sed 's/^/    | /' | head -6
@@ -677,6 +722,8 @@ grep -q '^started PERMUTE_ONLY_END=set' "$BASE/fw.log" 2>/dev/null && ok "worker
 grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap" || bad "stub worker not stopped"
 [ "$(grep -c . "$BASE/actions")" = 2 ] && ok "one Claude call only (none after the limit)" || bad "Claude called $((3 - $(grep -c . "$BASE/actions"))) times"
 pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
+fi  # overnight
+if tb_group permute; then
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
@@ -695,6 +742,8 @@ if [ -n "$PP1" ]; then
   [ "$PP2" != "$PP1" ] && ok "parked_perm skips $PP1 while another worker has claimed it (picks ${PP2:-none})" || bad "parked_perm picked the claimed $PP1"
   [ "$PP3" = "$PP1" ] && ok "a stale claim (dead PID) does not block $PP1" || bad "stale claim: picked ${PP3:-none}, not $PP1"
 else bad "parked_perm: no candidate to test the claim with"; fi
+fi  # permute
+if tb_group guards; then
 # test-batch's own guards, on the worktree's copy with the TB_LOCKTEST hook (outer run only): PID lock (live, dead, reused PID), permuter pause,
 # session kill. Fake processes named like the real ones, cwd = the worktree.
 echo "scenario guards (test-batch lock, permuter pause, session kill)"; LKW=build/test-batch.lock; mkdir -p build/test-batch; rm -f build/permuter/pauses.tsv
@@ -725,6 +774,8 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf bu
 sleep 1 & DP=$!; wait $DP; echo "$DP 20000101-000000" > build/batch.lock
 out=$(PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 [ $rc != 9 ] && echo "$out" | grep -q "stale build/batch.lock ($DP " && ok "batch.sh: stale batch.lock removed with a line, batch ran" || bad "batch.sh stale lock: exit $rc: $(echo "$out" | grep -iE 'lock|refus' | head -2)"
+fi  # guards
+if tb_group permute; then
 # parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)
 mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | cut -f1 | head -4)
 if [ ${#PC[@]} = 4 ]; then
@@ -740,6 +791,8 @@ if [ ${#PC[@]} = 4 ]; then
   PERM_MIN=95 PARKED_H2=0 python3 -I scripts/parked_perm.py --list | grep -q 'turn 2' && bad "PARKED_H2=0 still lists second turns" || ok "PARKED_H2=0: no second turns"
   if [ -f "$BASE/pt.bak" ]; then mv "$BASE/pt.bak" $PT; else rm -f $PT; fi
 else bad "parked turns: fewer than 4 parked_perm candidates"; fi
+fi  # permute
+if tb_group overnight; then
 # overnight.sh: every tier empty (no todo/retry rows, parked phase done: an `only` order file listing no row, naming and member bundles done)
 # with time left on the cap -> permuter only until the cap (stub worker), no Claude call, exit 0
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv "$BASE/fw.log"
@@ -764,6 +817,8 @@ grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "worker stopped at the cap (
 [ "$(grep -c . "$BASE/actions")" = 2 ] && ok "no Claude call" || bad "Claude called $((2 - $(grep -c . "$BASE/actions"))) times"
 pgrep -f "$BASE/bin/fakeworker" >/dev/null && bad "stub worker still running" || ok "no worker left running"
 
+fi  # overnight
+if tb_group naming; then
 # naming tier (batch.sh --tier naming): the stub writes one valid and one bad proposal for the first todo bundle -> batch.sh applies it (fn.py
 # rename, make split + verify, one commit "naming: bundle ..."), the bundle is done, tree clean; an agent that edits a tracked file stops the batch (exit 4)
 run_naming() {   # run_naming NAME N "actions" EXPECTED_EXIT
@@ -788,6 +843,8 @@ awk -F'\t' -v b="$NB" '$1 == b && $3 == "done" && $4 == "1"' config/naming_bundl
 run_naming namingedit 1 "namingedit" 4
 echo "$LAST_OUT" | grep -q "the agent changed tracked files" && ok "tracked edit by the naming agent: stopped" || bad "no 'agent changed tracked files' line"
 git log -1 --format=%s | grep -q '^naming:' && bad "a naming commit was made after a tracked edit" || ok "no naming commit after the tracked edit"
+fi  # naming
+if tb_group members; then
 # member naming tier (batch.sh --tier members, scripts/membername.py): same flow as naming, for struct Actor's offset-named members
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1
 MB=$(python3 -I scripts/membername.py peek)
@@ -810,6 +867,8 @@ awk -F'\t' -v b="$MB" '$1 == b && $3 == "done" && $4 == "1"' config/member_bundl
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; make -s split >/dev/null 2>&1   # undo the naming scenarios' re-split for the scenarios below
 make -s -j"$(nproc)" verify >/dev/null 2>&1   # the members scenario touched include/actor.h: rebuild every unit in parallel now, not serially in the next batch.sh
 
+fi  # members
+if tb_group doccommit; then
 # doccommit: the agent COMMITS a MATCHING-TIPS edit, a new docs/ file and one LOG.md line -> the first two saved under build/stray/ and amended
 # out of HEAD (exit 0, tree clean, MATCHING-TIPS as before, no STRAYDOC.md), the appended LOG.md line kept
 run doccommit 1 "doccommit" 0
@@ -821,6 +880,8 @@ git show HEAD:docs/LOG.md | grep -q 'test LOG line of the match commit' && ok "a
 git diff --quiet "$WTHEAD" HEAD -- config/gap_pad.tsv && ok "agent's config/gap_pad.tsv edit amended out of HEAD" || bad "config/gap_pad.tsv still changed in HEAD"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty"; git status --short | head -5; }
 
+fi  # doccommit
+if tb_group overnight; then
 # overnight.sh: a 5-hour limit that resets within the cap (stub: now + 2 min) -> sleeps until reset + MARGIN, restarts, finishes.
 # MARGIN=-180 puts the wake time at or before now, so the restart is immediate but the reset line is still parsed (no fixed dates anywhere).
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
@@ -833,6 +894,8 @@ echo "$out" | grep -q 'past the runtime cap' && bad "within-cap reset treated as
 [ "$(grep -c . "$BASE/actions")" = 0 ] && ok "second Claude call made after the restart" || bad "$(grep -c . "$BASE/actions") action(s) left"
 [ "$el" -lt 120 ] && ok "no real sleep (${el} s)" || bad "took ${el} s"
 
+fi  # overnight
+if tb_group permute; then
 # parked-permuter tier: the candidate picker (read-only on the queue) returns a parked row with a nonmatching/ attempt
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; cand=$(python3 -I scripts/parked_perm.py); rc=$?
 if [ $rc = 0 ] && [[ "$cand" =~ ^FUN_[0-9a-f]{8}\ fun_[0-9a-f]{8} ]]; then
@@ -841,6 +904,7 @@ if [ $rc = 0 ] && [[ "$cand" =~ ^FUN_[0-9a-f]{8}\ fun_[0-9a-f]{8} ]]; then
 else bad "parked_perm.py: exit $rc, output '$cand'"; fi
 [ -z "$(git status --porcelain)" ] && ok "tree clean after parked_perm.py" || bad "parked_perm.py dirtied the tree"
 
+fi  # permute
 # ---- nothing written into the real tools/, orig/ or analysis/ ----
 cd "$ROOT" || exit 2
 touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "$MARK" -type f 2>/dev/null | head -5)
@@ -848,5 +912,11 @@ touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "
 [ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"
-[ $fail = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
+if [ $fail = 0 ] && [ "$TB_GROUPS" = all ]; then echo "$(git -C "$ROOT" rev-parse HEAD) $(date +%F)" > "$BASE/last_full.txt"; fi
+LF=$(cat "$BASE/last_full.txt" 2>/dev/null)
+if [ "$TB_GROUPS" = all ]; then [ $fail = 0 ] && echo "ALL PASS (full suite)" || echo "SOME FAILED"
+else [ $fail = 0 ] && echo "ALL PASS (quick: $TB_GROUPS)" || echo "SOME FAILED (quick: $TB_GROUPS)"
+  echo "full suite last passed: ${LF:-never}. Run scripts/test-batch.sh --full before merging tool changes to master, and weekly"
+  [ -n "$LF" ] && [ $(( ($(date +%s) - $(date -d "${LF#* }" +%s)) / 86400 )) -ge 7 ] && echo "!!!!!! the last full pass is a week old or more: run scripts/test-batch.sh --full !!!!!!"
+fi
 exit $fail

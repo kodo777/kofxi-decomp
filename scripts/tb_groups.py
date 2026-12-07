@@ -1,0 +1,70 @@
+"""Which scripts/test-batch.sh scenario groups a change needs (quick mode).
+  python3 -I scripts/tb_groups.py [--base REF]   -> prints `all`, `none` or a comma list of groups on stdout, the reasons on stderr
+Changed files = `git diff --name-only BASE HEAD`. BASE: --base REF; on a branch other than master, its merge-base with master; on master,
+the commit of the last full pass (build/test-batch/last_full.txt, written by test-batch.sh --full when everything passed). No usable base
+(no full pass recorded, or that commit is not an ancestor of HEAD) -> all.
+Mapping: MAP below (a script -> the groups that exercise it). scripts/test-batch.sh itself: each changed hunk -> the group block that holds it
+(`if tb_group NAME; then` ... `fi  # NAME`); a change outside every block (shared setup, helpers) -> all. Another file under scripts/,
+patches/ or tools/, or the Makefile -> all (unknown to the map: safer to run everything). Other files (src/, docs/, config/, ...) need no
+test-batch scenario."""
+import os, re, subprocess, sys
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
+GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'doccommit']
+BATCH = [g for g in GROUPS if g != 'permute']   # every group that runs batch.sh (guards: its stale batch.lock check)
+MAP = {
+    'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH,
+    'scripts/overnight.sh': ['overnight'],
+    'scripts/permute_only.sh': ['permute', 'overnight'], 'scripts/permute_all.sh': ['permute'], 'scripts/parked_perm.py': ['permute'],
+    'scripts/nightly.sh': ['permute'],
+    'scripts/mergetier.py': ['merge'], 'scripts/filemerge.py': ['merge'],
+    'scripts/authcheck.py': ['auth', 'overnight'],
+    'scripts/structguard.py': ['alias'],
+    'scripts/naming.py': ['naming'], 'scripts/membername.py': ['members'],
+    'scripts/progress.py': ['parked'], 'scripts/diffkind.py': ['restart', 'parked', 'permute'],
+    'scripts/permport.py': ['stray'],          # runs in every pre-flight; the stray group is the cheapest full pre-flight
+    'scripts/tb_groups.py': ['guards'],
+    'scripts/permstats.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
+}
+def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
+def say(*a): print(*a, file=sys.stderr)
+def out(x): print(x); sys.exit(0)
+
+args = sys.argv[1:]
+if args and (args[0] != '--base' or len(args) != 2): sys.exit(__doc__)
+base = args[1] if args else None
+if not base:
+    br = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    if br not in ('master', 'HEAD'):
+        base = git('merge-base', 'master', 'HEAD').stdout.strip(); say('base: merge-base of %s with master (%s)' % (br, base[:9]))
+    else:
+        f = 'build/test-batch/last_full.txt'
+        base = open(f).read().split()[0] if os.path.exists(f) else ''
+        if not base: say('no full pass recorded (build/test-batch/last_full.txt): all'); out('all')
+        say('base: last full pass %s' % open(f).read().strip())
+if git('merge-base', '--is-ancestor', base, 'HEAD').returncode:
+    say('base %s is not an ancestor of HEAD: all' % base[:9]); out('all')
+files = [f for f in git('diff', '--name-only', base, 'HEAD').stdout.split('\n') if f]
+need = set()
+for f in files:
+    if f == 'scripts/test-batch.sh':
+        lines = open(f).read().split('\n'); owner = [None] * (len(lines) + 2); cur = None
+        for i, l in enumerate(lines, 1):
+            m = re.match(r'if tb_group (\w+); then', l)
+            if m: cur = m.group(1)
+            owner[i] = cur
+            if re.match(r'fi  # \w+$', l): cur = None
+        hunks = re.findall(r'^@@ -\S+ \+(\d+)(?:,(\d+))? @@', git('diff', '-U0', base, 'HEAD', '--', f).stdout, re.M)
+        gs = set()
+        for s, n in hunks:
+            s, n = int(s), int(n if n != '' else 1)
+            for i in (range(s, s + n) if n else [s]):   # a pure deletion: the line after it
+                g = owner[i] if i < len(owner) else None
+                if g is None: say('%s: line %d is outside every scenario group (shared code): all' % (f, i)); out('all')
+                gs.add(g)
+        say('%s: changed in groups %s' % (f, ','.join(sorted(gs)))); need |= gs
+    elif f in MAP:
+        say('%s -> %s' % (f, ','.join(MAP[f]) or 'no scenario')); need |= set(MAP[f])
+    elif f.startswith(('scripts/', 'patches/', 'tools/')) or f == 'Makefile':
+        say('%s: not in the scripts -> scenarios map: all' % f); out('all')
+if not need: say('%d file(s) changed since the base, none exercised by test-batch' % len(files)); out('none')
+out(','.join(g for g in GROUPS if g in need))
