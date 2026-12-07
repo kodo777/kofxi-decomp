@@ -7,7 +7,9 @@
 # tools/, orig/ or analysis/ was modified (PYTHONDONTWRITEBYTECODE=1 keeps python from writing caches there).
 # By default an existing worktree (build/test-batch/wt) is reused (skips copying build/ and the full rebuild; first run: a few minutes) and kept
 # afterwards (inspect build/test-batch/wt/logs and build/stray/).  --fresh  recreate it;  --clean  remove it afterwards.  (--reuse/--keep: the
-# defaults, accepted.)  Only one test-batch at a time: build/test-batch.lock (flock); a second run refuses with exit 9.
+# defaults, accepted.)  Only one test-batch at a time: build/test-batch.lock (the outer run's PID; a second run refuses with exit 9, a stale lock is removed
+# with a line). The run is a session of its own: at exit or timeout every process left in it is killed. Permuter workers of this checkout are
+# paused (SIGSTOP) for the run and resumed at exit (TB_PERMUTER=pause|refuse|run).
 # Run from a linked worktree (git worktree add), it first links/copies the main checkout's ignored build inputs into that worktree (provision).
 # Scenarios (N = items per batch; every stub item otherwise does nothing, so it is an "unmatched" item):
 #   zero      item leaves a 0-byte file at the repo root          -> moved to build/stray/<stamp>/, batch finishes (exit 0)
@@ -42,21 +44,73 @@
 set -u
 # hang guard: the whole run under `timeout` (TB_TIMEOUT s, default 4500 = 75 min; a full run takes ~55 min (doccommit edits config/gap_pad.tsv: two full rebuilds; naming applies a rename: split + verify); on expiry its whole process group is killed, sleeps included),
 # and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT s (default 600, function T), so a hang fails loudly
+# The outer run (this block) holds the lock, pauses the permuter, runs the inner run in a session of its own and, whatever way that ends
+# (pass, fail, timeout, Ctrl-C/TERM), kills every process left in that session: a scenario's `timeout` puts batch.sh in a process group of its
+# own, which a group kill misses (2026-12-06: a batch.sh outlived a timed-out run, kept running and blocked the next one).
 if [ -z "${TB_INNER:-}" ]; then
-  TB_INNER=1 timeout -k 30 "${TB_TIMEOUT:-4500}" "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"; r=$?
-  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-4500} s (a scenario hung; all its processes were killed): SOME FAILED"; r=124; fi
-  exit $r
+  ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2; mkdir -p build/test-batch build/permuter
+  # one run at a time: build/test-batch.lock holds the outer run's PID. A lock whose PID is gone (power cut, kill -9) or now belongs to
+  # something that is not a test-batch.sh (a PID reused after a reboot) is stale: removed with a line, not a refusal.
+  LK=build/test-batch.lock
+  if [ -e $LK ]; then lp=$(head -c 32 $LK | tr -dc '0-9')
+    if [ -n "$lp" ] && kill -0 "$lp" 2>/dev/null && tr '\0' ' ' < "/proc/$lp/cmdline" 2>/dev/null | grep -q 'test-batch\.sh'; then
+      echo "another test-batch.sh is running (pid $lp), refusing"; exit 9; fi
+    echo "stale $LK (pid ${lp:-none}: gone or not a test-batch.sh): removed"; rm -f $LK
+  fi
+  ( set -C; echo $$ > $LK ) 2>/dev/null || { echo "another test-batch.sh took $LK just now, refusing"; exit 9; }
+  # permuter workers of this checkout (scripts/permute_all.sh: kofxi-permute, or a nightly's worker) slow every scenario (load ~19 with
+  # JOBS=12: retrypark timed out). TB_PERMUTER=pause (default): SIGSTOP them and their children for the run, SIGCONT at exit, the pause logged
+  # in build/permuter/pauses.tsv (scripts/permstats.py subtracts it; the paused item's hour cap keeps counting, so its run is cut short);
+  # refuse: exit 9 with a message; run: leave them running (warning).
+  PZ=build/test-batch/paused.pids
+  tree() { local c; echo "$1"; for c in $(pgrep -P "$1"); do tree "$c"; done; }
+  resume() {   # resume [log]: SIGCONT the paused processes (also those a killed earlier run left stopped)
+    [ -s $PZ ] || { rm -f $PZ $PZ.start; return 0; }
+    kill -CONT $(cat $PZ) 2>/dev/null
+    if [ "${1:-}" = log ]; then printf '%s\t%s\n' "$(cat $PZ.start)" "$(date '+%F %T')" >> build/permuter/pauses.tsv; echo "test-batch: permuter workers resumed (SIGCONT)"
+    else echo "test-batch: resumed processes a previous run left paused ($(wc -w < $PZ))"; fi
+    rm -f $PZ $PZ.start
+  }
+  resume
+  PW=$(for p in $(pgrep -f 'scripts/permute_all\.sh'); do [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$ROOT" ] && echo "$p"; done)
+  if [ -n "$PW" ]; then
+    case "${TB_PERMUTER:-pause}" in
+      refuse) echo "permuter workers are running in this checkout (pids $(echo $PW)): refusing (TB_PERMUTER=pause pauses them for the run; or make permute-stop)"; rm -f $LK; exit 9 ;;
+      run) echo "WARNING: permuter workers running (pids $(echo $PW)), left running (TB_PERMUTER=run): scenarios may hit SCEN_TIMEOUT under the load" ;;
+      *) PIDS=$(for p in $PW; do tree "$p"; done | tr '\n' ' '); date '+%F %T' > $PZ.start; echo "$PIDS" > $PZ; kill -STOP $PIDS 2>/dev/null
+         echo "WARNING: permuter workers running (pids $(echo $PW)): paused for this run ($(echo $PIDS | wc -w) processes, SIGSTOP), resumed at exit (TB_PERMUTER=refuse|run)" ;;
+    esac
+  fi
+  sp=; finish() {   # kill what is left of the run's session, resume the permuter, drop the lock
+    local n=0 i; if [ -n "$sp" ]; then n=$(pgrep -s "$sp" | wc -l)
+      if [ "$n" -gt 0 ]; then pkill -TERM -s "$sp"; for i in $(seq 20); do pgrep -s "$sp" >/dev/null || break; sleep 0.5; done; pkill -KILL -s "$sp"
+        echo "test-batch: killed $n process(es) left by the run (session $sp)"; fi; fi
+    resume log; rm -f $LK
+  }
+  trap 'finish; exit 130' INT; trap 'finish; exit 143' TERM
+  TB_INNER=1 setsid -w timeout -k 30 "${TB_TIMEOUT:-4500}" "$ROOT/scripts/$(basename "$0")" "$@" & bg=$!
+  for i in $(seq 50); do   # the session id: $bg itself once setsid has run in it, or its child if setsid had to fork
+    s=$(ps -o sid= -p $bg 2>/dev/null | tr -d ' '); [ "$s" = "$bg" ] && { sp=$bg; break; }
+    c=$(pgrep -P $bg | head -1); [ -n "$c" ] && [ "$(ps -o sid= -p "$c" 2>/dev/null | tr -d ' ')" = "$c" ] && { sp=$c; break; }; sleep 0.1; done
+  [ -n "$sp" ] || echo "WARNING: test-batch could not find the run's session id: leftovers will not be killed at exit"
+  wait $bg; r=$?
+  if [ $r = 124 ] || [ $r = 137 ]; then echo "!!!!!! test-batch.sh TIMED OUT after ${TB_TIMEOUT:-4500} s (a scenario hung): SOME FAILED"; r=124; fi
+  finish; exit $r
 fi
 SCEN_TIMEOUT=${SCEN_TIMEOUT:-600}
 ROOT=$(cd "$(dirname "$0")/.." && pwd); cd "$ROOT" || exit 2
 REUSE=1; KEEP=1
 for a in "$@"; do case "$a" in --reuse) REUSE=1;; --keep) KEEP=1;; --fresh) REUSE=0;; --clean) KEEP=0;; *) echo "usage: scripts/test-batch.sh [--fresh] [--clean]"; exit 2;; esac; done
-# two runs at once share build/test-batch/ and both fail: hold a lock for the whole run (fd 8 stays open in this shell; released at exit)
-mkdir -p build; exec 8>>build/test-batch.lock
-if ! flock -n 8; then echo "another test-batch.sh is running (pid $(cat build/test-batch.lock 2>/dev/null)), refusing"; exit 9; fi
-echo $$ > build/test-batch.lock
+# (the lock, build/test-batch.lock, is held by the outer run above)
+mkdir -p build
+if [ -n "${TB_LOCKTEST:-}" ]; then   # test hook (scenario "guards"): the outer run's lock and pause only; leave a process in a group of its own, as T does, and show the paused states
+  timeout 300 bash -c 'sleep 300; :' tb-orphan & echo "orphan $!"
+  for p in $(cat build/test-batch/paused.pids 2>/dev/null); do echo "state $p $(awk '{print $3}' "/proc/$p/stat" 2>/dev/null)"; done
+  exit 0
+fi
 export MERGE_TIER=0   # the merge tier (pre-flight) is tested in scenario "merge" only (a real filemerge is a split + verify)
-if [ -f build/batch.lock ] && kill -0 "$(cut -d' ' -f1 build/batch.lock)" 2>/dev/null; then echo "a real batch is running, refusing"; exit 9; fi
+bp=$(cut -d' ' -f1 build/batch.lock 2>/dev/null)
+if [ -n "$bp" ] && kill -0 "$bp" 2>/dev/null && tr '\0' ' ' < "/proc/$bp/cmdline" 2>/dev/null | grep -q 'scripts/batch\.sh'; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
 # .gitignore patterns like `tools/bin/` do not match a symlink: ignore the symlinked entries for every git command of this test (env config; no repo file is touched)
 # (the user's own global excludes file is replaced by this setting, so its patterns are copied in, e.g. **/.claude/settings.local.json)
@@ -635,6 +689,33 @@ if [ -n "$PP1" ]; then
   [ "$PP2" != "$PP1" ] && ok "parked_perm skips $PP1 while another worker has claimed it (picks ${PP2:-none})" || bad "parked_perm picked the claimed $PP1"
   [ "$PP3" = "$PP1" ] && ok "a stale claim (dead PID) does not block $PP1" || bad "stale claim: picked ${PP3:-none}, not $PP1"
 else bad "parked_perm: no candidate to test the claim with"; fi
+# test-batch's own guards, on the worktree's copy with the TB_LOCKTEST hook (outer run only): PID lock (live, dead, reused PID), permuter pause,
+# session kill. Fake processes named like the real ones, cwd = the worktree.
+echo "scenario guards (test-batch lock, permuter pause, session kill)"; LKW=build/test-batch.lock; mkdir -p build/test-batch; rm -f build/permuter/pauses.tsv
+bash -c 'sleep 300; :' scripts/test-batch.sh & LP=$!; sleep 0.3; echo $LP > $LKW
+out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+[ $rc = 9 ] && echo "$out" | grep -q "another test-batch.sh is running (pid $LP)" && ok "live lock: refused (exit 9)" || bad "live lock: exit $rc: $out"
+kill $LP 2>/dev/null; wait $LP 2>/dev/null
+out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+[ $rc = 0 ] && echo "$out" | grep -q "stale build/test-batch.lock (pid $LP: gone" && [ ! -e $LKW ] && ok "dead PID: stale lock removed with a line, run went ahead, lock released" || bad "dead PID lock: exit $rc: $(echo "$out" | head -3)"
+sleep 300 & LP=$!; echo $LP > $LKW
+out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?; kill $LP 2>/dev/null; wait $LP 2>/dev/null
+[ $rc = 0 ] && echo "$out" | grep -q "stale build/test-batch.lock (pid $LP" && ok "PID alive but not a test-batch.sh (reused): stale" || bad "reused PID lock: exit $rc: $(echo "$out" | head -3)"
+bash -c 'sleep 300; :' scripts/permute_all.sh & FW=$!; sleep 0.3
+out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+echo "$out" | grep -q "state $FW T" && ok "permuter worker paused (SIGSTOP) during the run" || bad "worker not stopped during the run: $(echo "$out" | grep -E 'state|WARN' | tr '\n' ';')"
+[ "$(awk '{print $3}' /proc/$FW/stat 2>/dev/null)" != T ] && echo "$out" | grep -q 'permuter workers resumed' && ok "worker resumed at exit" || bad "worker state after the run: $(awk '{print $3}' /proc/$FW/stat 2>/dev/null)"
+[ "$(grep -c . build/permuter/pauses.tsv 2>/dev/null)" = 1 ] && ok "pause logged in build/permuter/pauses.tsv" || bad "pauses.tsv: $(cat build/permuter/pauses.tsv 2>/dev/null)"
+op=$(echo "$out" | grep -o 'orphan [0-9]*' | cut -d' ' -f2)
+[ -n "$op" ] && ! kill -0 "$op" 2>/dev/null && ! pgrep -f tb-orphan >/dev/null && ok "a process the run left in its own group was killed at exit" || bad "leftover ${op:-?} still running"
+out=$(TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
+[ $rc = 9 ] && echo "$out" | grep -q 'refusing' && [ ! -e $LKW ] && ok "TB_PERMUTER=refuse: exit 9, no lock left" || bad "TB_PERMUTER=refuse: exit $rc: $out"
+pkill -P $FW 2>/dev/null; kill $FW 2>/dev/null; wait $FW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
+# batch.sh: a stale build/batch.lock (dead PID) is removed with a line and the batch runs
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
+sleep 1 & DP=$!; wait $DP; echo "$DP 20000101-000000" > build/batch.lock
+out=$(PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+[ $rc != 9 ] && echo "$out" | grep -q "stale build/batch.lock ($DP " && ok "batch.sh: stale batch.lock removed with a line, batch ran" || bad "batch.sh stale lock: exit $rc: $(echo "$out" | grep -iE 'lock|refus' | head -2)"
 # parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)
 mapfile -t PC < <(PERM_MIN=95 python3 -I scripts/parked_perm.py --list | cut -f1 | head -4)
 if [ ${#PC[@]} = 4 ]; then

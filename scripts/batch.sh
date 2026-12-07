@@ -83,10 +83,15 @@ SUMMARY=logs/batch-$STAMP.txt
 MODELS=logs/models-$STAMP.tsv
 ALLOWED=("Bash(python3 -I scripts/fn.py *)" "Bash(python3 -I scripts/dis.py *)" "Bash(make *)" "Bash(git add *)" "Bash(git commit *)" "Bash(git status*)" "Bash(git diff*)" "Bash(git log*)" "Bash(grep *)" "Bash(ls *)")
 LOCK=build/batch.lock
-if [ -f "$LOCK" ] && kill -0 "$(cut -d' ' -f1 "$LOCK")" 2>/dev/null; then echo "another batch is running ($(cat "$LOCK")), refusing to start"; exit 9; fi
+STALE=   # a lock naming a dead PID (power cut, kill -9) or a PID that is no longer a scripts/batch.sh (reused after a reboot) is stale: removed, logged
+if [ -f "$LOCK" ]; then lp=$(cut -d' ' -f1 "$LOCK")
+  if [ -n "$lp" ] && kill -0 "$lp" 2>/dev/null && tr '\0' ' ' < "/proc/$lp/cmdline" 2>/dev/null | grep -q 'scripts/batch\.sh'; then echo "another batch is running ($(cat "$LOCK")), refusing to start"; exit 9; fi
+  STALE="stale $LOCK ($(cat "$LOCK"): pid gone or not a batch.sh): removed"; echo "$STALE"; rm -f "$LOCK"
+fi
 mkdir -p build; echo "$$ $STAMP" > "$LOCK"; trap 'rm -f "$LOCK"' EXIT   # Makefile refuses to run while this exists (unless BATCH_RUNNING is set)
 export BATCH_RUNNING=1
 say() { echo "$@" | tee -a "$SUMMARY"; }
+[ -n "$STALE" ] && echo "$STALE" >> "$SUMMARY"
 cur=none   # item being worked on (set in the main loop), named in the signal line
 # SIGTERM (systemctl stop / make nightly-stop) and SIGINT: write the line straight to the summary (the stdout pipe may already be gone), leave the
 # interrupted item for the next pre-flight (recover/requeue), exit 143/130. The EXIT trap above removes the lock.

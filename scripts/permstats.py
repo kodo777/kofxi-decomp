@@ -3,6 +3,7 @@ From build/permuter/runs.tsv (one row per finished run, written by scripts/permu
 the runs, permuter hours used, score-0 finds, finds per hour, runs improved without a match (best < base), and the median minutes to a find.
 Then the same for the runs logged before runs.tsv existed (summary.txt lines with a best score, queue 2 h / parked 3 h caps): their run time
 is estimated as the gap to the previous summary line, capped at the hour cap (one worker at a time then), so it is a rough baseline only.
+Paused time (test-batch.sh SIGSTOPs the workers, build/permuter/pauses.tsv) is subtracted from the runs it overlaps.
 Read-only."""
 import os, re, statistics, sys
 from datetime import datetime
@@ -27,6 +28,9 @@ def table(title, runs):   # runs: (key, secs, base, best)
     print('  %-26s %5d %8.1f %6d %8.2f' % ('all', len(a), h, z, z / h if h else 0))
 
 num = lambda x: int(x) if x.isdigit() else None
+PAUSES = [tuple(T(x) for x in l.rstrip('\n').split('\t')[:2]) for l in open('build/permuter/pauses.tsv') if l.count('\t') >= 1] if os.path.exists('build/permuter/pauses.tsv') else []
+def paused(a, b):   # seconds of [a, b] spent paused
+    return sum(max(0, (min(b, e) - max(a, s)).total_seconds()) for s, e in PAUSES)
 runs, first = [], None
 if os.path.exists('build/permuter/runs.tsv'):
     for l in list(open('build/permuter/runs.tsv'))[1:]:
@@ -34,7 +38,7 @@ if os.path.exists('build/permuter/runs.tsv'):
         if len(f) < 10: continue
         first = first or f[0]
         if f[0] < since: continue
-        runs.append(('%s %s %sh -j%s' % (f[4], f[5], f[6], f[7]), int(f[2]), num(f[8]), num(f[9])))
+        runs.append(('%s %s %sh -j%s' % (f[4], f[5], f[6], f[7]), max(0, int(f[2]) - paused(T(f[0]), T(f[1]))), num(f[8]), num(f[9])))
 table('build/permuter/runs.tsv%s:' % (' since ' + since if since else ''), runs)
 
 old, prev = [], None
