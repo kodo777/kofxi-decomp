@@ -72,7 +72,13 @@ if [ -z "${TB_INNER:-}" ]; then
     rm -f $PZ $PZ.start
   }
   resume
-  PW=$(for p in $(pgrep -f 'scripts/permute_all\.sh'); do [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$ROOT" ] && echo "$p"; done)
+  # a worker is a bash/sh running scripts/permute_all.sh (argv[1]) in this checkout; never this run's own ancestors (a shell whose command line
+  # merely mentions the script, e.g. `pgrep -f scripts/permute_all.sh`, must not be stopped: 2026-12-07 that stopped this run's own parent)
+  isworker() { local a; mapfile -d '' -t a < "/proc/$1/cmdline" 2>/dev/null || return 1
+    case "${a[0]##*/}" in bash|sh) ;; *) return 1 ;; esac; [[ "${a[1]:-}" == *scripts/permute_all.sh ]]; }
+  anc=" $$ "; q=$$; while q=$(ps -o ppid= -p "$q" 2>/dev/null | tr -d ' '); [ -n "$q" ] && [ "$q" -gt 1 ]; do anc="$anc$q "; done
+  PW=$(for p in $(pgrep -f 'permute_all\.sh'); do [[ "$anc" == *" $p "* ]] && continue
+    [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$ROOT" ] && isworker "$p" && echo "$p"; done)
   if [ -n "$PW" ]; then
     case "${TB_PERMUTER:-pause}" in
       refuse) echo "permuter workers are running in this checkout (pids $(echo $PW)): refusing (TB_PERMUTER=pause pauses them for the run; or make permute-stop)"; rm -f $LK; exit 9 ;;
@@ -701,16 +707,19 @@ out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 sleep 300 & LP=$!; echo $LP > $LKW
 out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?; kill $LP 2>/dev/null; wait $LP 2>/dev/null
 [ $rc = 0 ] && echo "$out" | grep -q "stale build/test-batch.lock (pid $LP" && ok "PID alive but not a test-batch.sh (reused): stale" || bad "reused PID lock: exit $rc: $(echo "$out" | head -3)"
-bash -c 'sleep 300; :' scripts/permute_all.sh & FW=$!; sleep 0.3
+mkdir -p "$BASE/fakeperm/scripts"; printf 'sleep 300\n' > "$BASE/fakeperm/scripts/permute_all.sh"   # cmdline bash .../scripts/permute_all.sh, cwd the worktree
+bash "$BASE/fakeperm/scripts/permute_all.sh" & FW=$!; sleep 0.3
+bash -c 'sleep 300; : scripts/permute_all.sh' & NW=$!   # only mentions the script: never paused
 out=$(TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 echo "$out" | grep -q "state $FW T" && ok "permuter worker paused (SIGSTOP) during the run" || bad "worker not stopped during the run: $(echo "$out" | grep -E 'state|WARN' | tr '\n' ';')"
+echo "$out" | grep -q "state $NW " && bad "a shell that only mentions permute_all.sh was paused" || ok "a shell that only mentions permute_all.sh is left alone"
 [ "$(awk '{print $3}' /proc/$FW/stat 2>/dev/null)" != T ] && echo "$out" | grep -q 'permuter workers resumed' && ok "worker resumed at exit" || bad "worker state after the run: $(awk '{print $3}' /proc/$FW/stat 2>/dev/null)"
 [ "$(grep -c . build/permuter/pauses.tsv 2>/dev/null)" = 1 ] && ok "pause logged in build/permuter/pauses.tsv" || bad "pauses.tsv: $(cat build/permuter/pauses.tsv 2>/dev/null)"
 op=$(echo "$out" | grep -o 'orphan [0-9]*' | cut -d' ' -f2)
 [ -n "$op" ] && ! kill -0 "$op" 2>/dev/null && ! pgrep -f tb-orphan >/dev/null && ok "a process the run left in its own group was killed at exit" || bad "leftover ${op:-?} still running"
 out=$(TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 9 ] && echo "$out" | grep -q 'refusing' && [ ! -e $LKW ] && ok "TB_PERMUTER=refuse: exit 9, no lock left" || bad "TB_PERMUTER=refuse: exit $rc: $out"
-pkill -P $FW 2>/dev/null; kill $FW 2>/dev/null; wait $FW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
+pkill -P $FW 2>/dev/null; kill $FW $NW 2>/dev/null; wait $FW $NW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
 # batch.sh: a stale build/batch.lock (dead PID) is removed with a line and the batch runs
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv
 sleep 1 & DP=$!; wait $DP; echo "$DP 20000101-000000" > build/batch.lock
