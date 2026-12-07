@@ -1236,3 +1236,15 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - TB_TIMEOUT default 4500 -> 7200: an unloaded full run takes ~80 min now (it timed out at 75 min in naming with load ~1.6).
 - test-batch scenario `guards` (nested outer run of the worktree's copy with a TB_LOCKTEST hook): live lock refused, dead and reused PID
   stale, worker paused and resumed, pause logged, a leftover in its own group killed, TB_PERMUTER=refuse; batch.sh stale lock. ALL PASS 210.
+
+## 2026-12-07: test-batch quick mode
+
+- test-batch's scenarios are in 13 groups (`if tb_group NAME; then` ... `fi  # NAME`; shared helpers and the fakeworker stub outside them).
+  Quick (default): scripts/tb_groups.py maps the files changed since the base (master: the last full pass in build/test-batch/last_full.txt;
+  a branch: merge-base with master; --base=REF) to groups; test-batch.sh's own hunks map to the block holding them, shared code and unknown
+  scripts/tools/patches/Makefile to all, non-tool files to none (exit 0 at once). --only=G1,G2 runs named groups. --full runs every group and
+  records last_full.txt on a pass.
+- TB_PERMUTER: pause is the default for full runs only; quick and --only runs leave the workers running (a note line).
+- Timings: --only=guards ~1 min (worktree reuse + pre-build); full ~61 min with the workers paused.
+- Checks (guards group): docs-only -> none and a quick run exits 0, a hunk in the naming block -> naming, overnight.sh -> overnight, shared
+  test-batch.sh code -> all, an unmapped script -> all, --only=bogus refused. Full suite ALL PASS 217; last_full.txt = dab736a73.
