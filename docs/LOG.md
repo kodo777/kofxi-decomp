@@ -1220,3 +1220,19 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   pre-turn records, none with PARKED_H2=0. ALL PASS 200 (TB_TIMEOUT=9000 SCEN_TIMEOUT=1500: the first run timed out in retrypark with the
   3 x -j4 permute unit loading the CPU, load ~19 on 16 cores; it also left that scenario's batch.sh running after the outer timeout,
   which held the test-batch lock: test-batch's timeout kills only its direct child).
+
+## 2026-12-07: test-batch guards (session kill, PID locks, permuter pause)
+
+- Session kill: the outer test-batch.sh runs the inner run under `setsid -w timeout` and, at any exit (pass, fail, timeout, INT/TERM), kills
+  every process left in that session. A scenario's `timeout` makes its own process group, so the old group kill missed it: on 12-06 a
+  batch.sh outlived a timed-out run and held the old flock (fd 8 was inherited by every child), so the next run refused.
+- PID locks: build/test-batch.lock (the outer PID, created with noclobber) replaces the flock; batch.sh's build/batch.lock check now also
+  needs the PID to be a scripts/batch.sh. A dead or reused PID (a power cut left test-batch.lock behind) -> `stale ...: removed` line,
+  the run goes ahead (batch.sh writes the line to its summary too).
+- Load: permuter workers of the checkout are SIGSTOPped for the run and SIGCONTed at exit (TB_PERMUTER=pause default | refuse | run),
+  pause intervals in build/permuter/pauses.tsv, subtracted by permstats.py. First version matched any process whose command line mentioned
+  scripts/permute_all.sh and stopped the shell running the smoke test (and so the test itself); now a worker is a bash/sh with the script
+  as argv[1], never one of the run's ancestors (test: a shell that only mentions the script is left alone).
+- TB_TIMEOUT default 4500 -> 7200: an unloaded full run takes ~80 min now (it timed out at 75 min in naming with load ~1.6).
+- test-batch scenario `guards` (nested outer run of the worktree's copy with a TB_LOCKTEST hook): live lock refused, dead and reused PID
+  stale, worker paused and resumed, pause logged, a leftover in its own group killed, TB_PERMUTER=refuse; batch.sh stale lock. ALL PASS 210.
