@@ -768,7 +768,7 @@ op=$(echo "$out" | grep -o 'orphan [0-9]*' | cut -d' ' -f2)
 [ -n "$op" ] && ! kill -0 "$op" 2>/dev/null && ! pgrep -f tb-orphan >/dev/null && ok "a process the run left in its own group was killed at exit" || bad "leftover ${op:-?} still running"
 out=$(env -u TB_INNER TB_PERMUTER=refuse TB_LOCKTEST=1 scripts/test-batch.sh 2>&1); rc=$?
 [ $rc = 9 ] && echo "$out" | grep -q 'refusing' && [ ! -e $LKW ] && ok "TB_PERMUTER=refuse: exit 9, no lock left" || bad "TB_PERMUTER=refuse: exit $rc: $out"
-pkill -P $FW 2>/dev/null; kill $FW $NW 2>/dev/null; wait $FW $NW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
+pkill -P $FW 2>/dev/null; pkill -P $NW 2>/dev/null; pkill -P $LP 2>/dev/null; kill $FW $NW 2>/dev/null; wait $FW $NW 2>/dev/null; pkill -f tb-orphan 2>/dev/null
 # quick mode's change -> groups map (scripts/tb_groups.py), on throwaway commits in the worktree
 git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 tbg() { python3 -I scripts/tb_groups.py --base HEAD~1 2>/dev/null; }
