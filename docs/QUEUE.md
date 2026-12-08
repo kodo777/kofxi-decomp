@@ -721,8 +721,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 709 | 0x1970f0 | actor_setupCheckAttacker | 160 | leaf | - |  | matched | src/fun_001969b0.c |
 | 710 | 0x197190 | actor_setupCheckDefender | 160 | leaf | - |  | matched | src/fun_001969b0.c |
 | 711 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | matched | src/fun_00203b00.c |
-| 712 | 0x307f20 | stage_parseSection2 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
-| 713 | 0x308480 | stage_parseSection8 | 160 | leaf | - |  | matched | src/fun_00308480.c |
+| 712 | 0x307f20 | stage_parseSection2 | 160 | leaf | - |  | matched | src/fun_00307a00.c |
+| 713 | 0x308480 | stage_parseSection8 | 160 | leaf | - |  | matched | src/fun_00307a00.c |
 | 714 | 0x330180 | menu_slideItemOut | 160 | leaf | - |  | matched | src/fun_00330180.c |
 | 715 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked tier 20261127-222810: 97% (structural 2 non-register, 0 register of 40 words) -> permuter / batch note: best 97.0%: 'if (mode!=8) return v;' then 'switch (o0) { case 2: return v; }' (one-case switch) gives target's beql for o0 (90.5->97.0). Only diff left: o1==11 test is beql v0,v1,ret / move v0,a1 (threaded to the jr) where target has beq to the shared move + nop. Tried same 97.0%: o1 as 'if (o1==11) {} else if (...)', o1 as switch {case 11: break; default: ...}. Untried: per-function '#pragma opt_repositioncode on' or 'no_branch_likely' only around... (needs function-wide; would also lose o0's beql), o1 test as its own one-case switch with 'return v' moved after, permuter (2 words) |
 | 716 | 0x342800 | scene_GalleryUnlockClearEntry | 160 | leaf | - |  | matched | src/fun_00342800.c |
@@ -739,7 +739,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 727 | 0x203ba0 | FUN_00203ba0 | 176 | leaf | - |  | matched | src/fun_00203ba0.c |
 | 728 | 0x20a460 | FUN_0020a460 | 176 | leaf | - |  | parked | parked tier 20261126-193149: 73.7% -> 73.7% (no-gain) / batch note: best 73.7%: pure reg-alloc/scheduling: target puts every zero-store address in v1 (lui v1;sb serialized) and hoists lui a2/a1 for 470/460 early; ours alternates v1/a0. Parked tier 2026-11-26: object byte-identical (73.7%) with #pragma opt_propagation off and with local volatile casts on ALL ten zero/const stores (450-453,4b0,4a8,4a0,070,078,068): the store/lui schedule ignores volatility and this pragma. Earlier no effect: chained g_070=g_4a0=g_4a8=0, volatile on 070/078/068. Untried: opt_common_subs off, schedule/peephole pragmas, a struct for 0x1c0a450-0x1c0a4b0 (one symbol), statement reorder of pointer assignments; permuter |
 | 729 | 0x302ea0 | FUN_00302ea0 | 176 | leaf | - |  | parked | parked tier 20261126-193149: 75.9% -> 75.9% (no-gain) / batch note: best 75.9%: parked retry 2026-11-26 (3 attempts): opt_propagation off on p=&g[g_cnt++] 75.7% and on n/off-before-store 75.7% (byte-identical to no pragma: source order of idx*17 vs counter store is normalised away), static inline setEnt(&g[g_cnt++],...) 71.7% (drops s0 use, 164 bytes). Target keeps idx*17 in s0 computed before the counter sw and defers lw 0x30/lbu 0x28(sp) into v1. Untried: opt_common_subs off, schedule/peephole pragmas, int (*)[17] row view, volatile counter |
-| 730 | 0x3081c0 | stage_parseSection5 | 176 | leaf | - |  | matched | src/fun_003081c0.c |
+| 730 | 0x3081c0 | stage_parseSection5 | 176 | leaf | - |  | matched | src/fun_00307a00.c |
 | 731 | 0x321ec0 | math_getDecimalDigit | 176 | leaf | - |  | matched | src/fun_00321ec0.c |
 | 732 | 0x32b3e0 | obj_scriptOpSetYBelowBottom | 176 | leaf | fpu |  | matched | src/fun_0032b3e0.c |
 | 733 | 0x33c460 | FUN_0033c460 | 176 | leaf | - |  | parked | parked tier 20261127-222810: 83.5% -> 83.5% (no-gain) / batch note: best 83.5%: loop 1 is g_3d33d0[i] i=1..8 (real table, shared with FUN_0033d9b0; same code as g_3d33d2[i-1]); u16 param + explicit table ptr t assigned before p fixes loop-2 lui order (t then p) but loses the andi hoist (79.8%); locals mask/id declared first hoist andi too early + extra andi in loop 2; remaining: hoist andi 0xffff/0xff after g_1dde891 store, drop loop-1 nop, target nop after p++ in loop 2; next: u16 param + t pointer + locals, pragma sweep (opt_propagation off / opt_common_subs off) |
@@ -787,8 +787,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 775 | 0x1a0790 | side_saveEntryStates | 224 | leaf | - |  | matched | src/fun_001a0790.c |
 | 776 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
 | 777 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
-| 778 | 0x307fc0 | stage_parseSection3 | 224 | leaf | - |  | matched | src/fun_00307fc0.c |
-| 779 | 0x3083a0 | stage_parseSection7 | 224 | leaf | - |  | matched | src/fun_003083a0.c |
+| 778 | 0x307fc0 | stage_parseSection3 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
+| 779 | 0x3083a0 | stage_parseSection7 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 780 | 0x336a10 | menu_isButtonPressedNoDir | 224 | leaf | - |  | matched | src/fun_00336a10.c |
 | 781 | 0x3541d0 | scene_CharaSelectSetChallengeChara | 224 | leaf | - |  | matched | src/fun_003541d0.c |
 | 782 | 0x12f700 | gfx_setKeyedTableEntry | 240 | leaf | - |  | matched | src/fun_0012f700.c |
@@ -823,7 +823,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 811 | 0x153520 | actor_applyCamOffsetX | 288 | leaf | - |  | matched | src/fun_00153520.c |
 | 812 | 0x177ba0 | result_getNextVtransIndex | 288 | leaf | - |  | matched | src/fun_00177ba0.c |
 | 813 | 0x17d830 | side_collectMemberStateRequests | 288 | leaf | - |  | matched | src/fun_0017d830.c |
-| 814 | 0x3080a0 | stage_parseSection4 | 288 | leaf | - |  | matched | src/fun_003080a0.c |
+| 814 | 0x3080a0 | stage_parseSection4 | 288 | leaf | - |  | matched | src/fun_00307a00.c |
 | 815 | 0x310510 | scene_GamePlayAddWinBonus | 288 | leaf | - |  | matched | src/fun_00310510.c |
 | 816 | 0x33ac10 | practice_resetMemberSubValues | 288 | leaf | - |  | matched | src/fun_0033ac10.c |
 | 817 | 0x342d30 | net_stepPingPongBar | 288 | leaf | - |  | matched | src/fun_00342d30.c |
@@ -845,7 +845,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 833 | 0x167670 | pad_getDirectionSubMotion | 336 | leaf | - |  | matched | src/fun_00167670.c |
 | 834 | 0x196860 | FUN_00196860 | 336 | leaf | - |  | parked | parked tier 20261122-172500: 98.9% register-only -> permuter / batch note: best 98.9%: only t/u reg swap left (target t=(a0[4]-15) in a2, u=(a1[4]-24) in a1; ours swapped, so slti v0 vs at). Fix that got 89->98.9: both ushort locals, assign u = a1[4]-24 BEFORE t = a0[4]-15 (schedule then matches), no hand-hoisting of g_9bd178/opt0 (loop regs t0-t3 now match; objdiff a4-a7 names are same regs). Next: declaration order of t/u, permuter |
 | 835 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
-| 836 | 0x308520 | stage_allocTextureBuffers | 336 | leaf | - |  | matched | src/fun_00308520.c |
+| 836 | 0x308520 | stage_allocTextureBuffers | 336 | leaf | - |  | matched | src/fun_00307a00.c |
 | 837 | 0x31c880 | gfx_queueMesTextDraw | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
 | 838 | 0x322030 | director_resetBanks | 336 | leaf | - |  | matched | src/fun_00321f70.c |
 | 839 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
@@ -900,7 +900,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 888 | 0x311c00 | FUN_00311c00 | 656 | leaf | - |  | parked | parked tier 20261125-195908: 41.9% -> 96.6% (gain) / batch note: best 96.6%: #pragma push/opt_propagation off/pop gives 96.6% (rest of the a4-a7 vs t0-t3 lines in objdiff are only register naming, same numbers); left: scheduling at the top, target does addiu a2,0x3480 + dsll32 t3 (zero-extend of (u32)(t+13440)) before lui 0x1000 and lui v1 %hi(g_1d4d950) sits between sq s2/sq s1, ours puts lui 0x1000 first; tried t+=13440 then (u64)t (94.5%, worse) and shift chain in place on unsigned a2 param (96.6%, same). Next: build the Q(32) value in a u64 local before Q(0), or swap Q(0)/Q(32) source order with explicit temps |
 | 889 | 0x17a650 | result_runScript | 672 | leaf | fpu |  | matched | src/fun_0017a650.c |
 | 890 | 0x1873f0 | actor_refillPracticeHealth | 688 | leaf | - |  | matched | src/fun_001873f0.c |
-| 891 | 0x307c60 | stage_parseObjectTree | 704 | leaf | - |  | matched | src/fun_00307c60.c |
+| 891 | 0x307c60 | stage_parseObjectTree | 704 | leaf | - |  | matched | src/fun_00307a00.c |
 | 892 | 0x3561a0 | challenge_judgeExtendComboEitherMark | 704 | leaf | - |  | matched | src/fun_003561a0.c |
 | 893 | 0x1a3420 | FUN_001a3420 | 720 | leaf | - |  | deferred | deferred: parked tier 20261119-011500: no gain (99.4% -> 99.4%) on a second opus attempt / was failed: best 99.4%: only diff r &= c emits andi a2 before and (target and; andi after). Tried c unsigned int/long long (same), (unsigned short)(r & c) and ((int)r & c) casts (extra andi), int r + ushort casts on chains (worse), return c ? r & c : r (98.8%). Next: permuter, or c copied into a ushort/int local before the test |
 | 894 | 0x357ae0 | challenge_judgeExtendComboBothMarks | 736 | leaf | - |  | matched | src/fun_00357ae0.c |
@@ -1082,7 +1082,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1070 | 0x204b00 | FUN_00204b00 | 16 | rest | calls1 | 0020b9b0 | matched | src/fun_00204b00.c |
 | 1071 | 0x2099d0 | FUN_002099d0 | 16 | rest | calls1 | 00156380 | matched | src/fun_002099d0.c |
 | 1072 | 0x20eba0 | FUN_0020eba0 | 16 | rest | calls1 | 00129f70 | matched | src/fun_0020eba0.c |
-| 1073 | 0x3087c0 | stage_findNode | 16 | rest | calls1 | 00308730 | matched | src/fun_003087c0.c |
+| 1073 | 0x3087c0 | stage_findNode | 16 | rest | calls1 | 00308730 | matched | src/fun_00307a00.c |
 | 1074 | 0x32d1d0 | file_freePackSlot5 | 16 | rest | calls1 | 0032c8e0 | matched | src/fun_0032d1d0.c |
 | 1075 | 0x33bb30 | practice_inputPaletteOpenExit | 16 | rest | calls1 | 00155ca0 | matched | src/fun_0033bb30.c |
 | 1076 | 0x1476a0 | bullet_cmdStopAfterimage | 32 | rest | calls1 | 00162030 | matched | src/fun_001476a0.c |
@@ -1545,8 +1545,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1533 | 0x302cb0 | gfx_drawUiPartZAlpha | 96 | rest | calls1 | 00302ea0 | matched | src/fun_00302cb0.c |
 | 1534 | 0x3058e0 | pause_leaveCommandList | 96 | rest | calls2 | 00305940 003059e0 | matched | src/fun_003058e0.c |
 | 1535 | 0x307110 | pause_openCommandList | 96 | rest | calls4 | 003059e0 00307040 00307170 00312250 | matched | src/fun_00307110.c |
-| 1536 | 0x308670 | stage_findSiblingData | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308670.c |
-| 1537 | 0x3086d0 | stage_linkObjectRefs | 96 | rest | calls1 | 00308670 | matched | src/fun_003086d0.c |
+| 1536 | 0x308670 | stage_findSiblingData | 96 | rest | calls1 | 00129e28 | matched | src/fun_00307a00.c |
+| 1537 | 0x3086d0 | stage_linkObjectRefs | 96 | rest | calls1 | 00308670 | matched | src/fun_00307a00.c |
 | 1538 | 0x308800 | stage_findSiblingByName | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308800.c |
 | 1539 | 0x308a20 | stage_copyTextureImages | 96 | rest | calls1 | 00127120 | matched | src/fun_00308a20.c |
 | 1540 | 0x30ad50 | stage_initNodeTransforms | 96 | rest | calls2 | 00103cc0 0030ab40 | matched | src/fun_0030ad50.c |
@@ -1822,7 +1822,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1810 | 0x20da70 | FUN_0020da70 | 144 | rest | calls1 | 0020da00 | matched | src/fun_0020da70.c |
 | 1811 | 0x2fe3d0 | menu_showChoiceAllModes | 144 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe3d0.c |
 | 1812 | 0x307a00 | stage_findChildByName | 144 | rest | calls1 | 00129e28 | matched | src/fun_00307a00.c |
-| 1813 | 0x308730 | stage_findNodeInTree | 144 | rest | calls2 | 00129e28 00308730 | matched | src/fun_00308730.c |
+| 1813 | 0x308730 | stage_findNodeInTree | 144 | rest | calls2 | 00129e28 00308730 | matched | src/fun_00307a00.c |
 | 1814 | 0x312790 | net_authErrorConfirmLoop | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | matched | src/fun_003122f0.c |
 | 1815 | 0x31f300 | sys_resetToTitle | 144 | rest | calls12 | 001507a0 00154700 task_initPool 00156280 00163c50 fx_initAll | matched | src/fun_0031f300.c |
 | 1816 | 0x329840 | scene_HowTo | 144 | rest | calls7,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00329840.c |
@@ -2143,7 +2143,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2131 | 0x20df80 | FUN_0020df80 | 208 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | matched | src/fun_0020df80.c |
 | 2132 | 0x20e370 | FUN_0020e370 | 208 | rest | calls1 | 0020e050 | matched | src/fun_0020e370.c |
 | 2133 | 0x2fee10 | save_writeFormatStart | 208 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe270 | matched | src/fun_002fee10.c |
-| 2134 | 0x307b90 | stage_resetModelState | 208 | rest | calls2 | 00103a48 00103cc0 | matched | src/fun_00307b90.c |
+| 2134 | 0x307b90 | stage_resetModelState | 208 | rest | calls2 | 00103a48 00103cc0 | matched | src/fun_00307a00.c |
 | 2135 | 0x30b980 | stage_applyColorAnim | 208 | rest | calls1 | sceVu0CopyVector | matched | src/fun_0030b980.c |
 | 2136 | 0x31f390 | sys_updateFrame | 208 | rest | calls13 | 0012ee10 0014c6e0 001522e0 00154ab0 00155dd0 00155fe0 001721 | matched | src/fun_0031f390.c |
 | 2137 | 0x32c110 | obj_scriptOpSetParentVarRandom | 208 | rest | calls2,fpu | 001559f0 0019f230 | matched | src/fun_0032c110.c |
@@ -2278,7 +2278,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2266 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | matched | src/fun_0020d030.c |
 | 2267 | 0x2fef50 | save_writeCheckSpace | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 002fe0d0 002fe270 002ff050 | matched | src/fun_002fef50.c |
 | 2268 | 0x2ff940 | save_autoDisableExit | 256 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fdff0 002fe0d0 002fe270 | matched | src/fun_002ff940.c |
-| 2269 | 0x307a90 | stage_clearModelPools | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a90.c |
+| 2269 | 0x307a90 | stage_clearModelPools | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a00.c |
 | 2270 | 0x328600 | director_spriteOpStartChild | 256 | rest | calls3,fpu | 00322eb0 00323890 00328240 | matched | src/fun_00328600.c |
 | 2271 | 0x32bf10 | obj_scriptOpAddVarRandom | 256 | rest | calls1,fpu | 0019f230 | matched | src/fun_0032bf10.c |
 | 2272 | 0x32c010 | obj_scriptOpSubVarRandom | 256 | rest | calls1,fpu | 0019f230 | matched | src/fun_0032c010.c |
@@ -2405,7 +2405,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2393 | 0x300270 | save_bootRecheckCard | 304 | rest | calls5 | 0011ed18 0011ee38 002fdff0 002fe0d0 002fe1b0 | matched | src/fun_00300270.c |
 | 2394 | 0x3020a0 | FUN_003020a0 | 304 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | parked | parked tier 20261127-132501: 94.7% -> 94.7% (no-gain) / batch note: best 94.7%: lw g_1cb0c60 still scheduled after addiu %lo(g_1cc24a0) (target before). Parked retry tried: p = g_1cc24a0 + n*18 pointer arith (same 94.7), n = g_1cb0c60*18 local after the sq clear (same 94.7), base p = g_1cc24a0 before n read then p += n (worse, regs shift). Order is insensitive to expression shape; maybe needs a pragma/optsweep or a struct for 0x1cc2490 tag+buffer |
 | 2395 | 0x3076d0 | gfx_drawStillImageTiles | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 00307390 00307610 003076 | matched | src/fun_003076d0.c |
-| 2396 | 0x308270 | stage_parseSection6 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00308270.c |
+| 2396 | 0x308270 | stage_parseSection6 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00307a00.c |
 | 2397 | 0x30a7e0 | stage_drawBlendedMeshes | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | matched | src/fun_0030a7e0.c |
 | 2398 | 0x30d500 | stage_drawFrame | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | matched | src/fun_0030c780.c |
 | 2399 | 0x3103e0 | scene_GamePlayRoundEndWaitLoop | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | matched | src/fun_003103e0.c |
