@@ -1248,3 +1248,26 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - Timings: --only=guards ~1 min (worktree reuse + pre-build); full ~61 min with the workers paused.
 - Checks (guards group): docs-only -> none and a quick run exits 0, a hunk in the naming block -> naming, overnight.sh -> overnight, shared
   test-batch.sh code -> all, an unmapped script -> all, --only=bogus refused. Full suite ALL PASS 217; last_full.txt = dab736a73.
+
+## 2026-12-08: name-prefix runs reviewed, 9 files merged on review evidence
+
+- Ranking of the 239 MERGE-REVIEW runs (one-off script, not in the repo; output was build/merge/review_rank.tsv): calls between units of
+  the run, functions called only from inside it, data items only the run's units use, function-pointer tables, struct types, divcheck and
+  pragma consistency, size class (config/size_small.txt), filesplit candidates crossing the run. No run has layout proof (filesplit would
+  have found it), so this is circumstantial evidence only. Top 20 shown to the user.
+- Decisions (config/merge_review.tsv, with reasons): yes 0x307A00, 0x19FDD0, 0x19F120, 0x1969B0, 0x3122F0, 0x321F70, 0x194950, 0x30C780;
+  0x18DC20 + 0x18DD60 merged as one file 0x18DB40-0x18E400 (the same table-getter pattern across the com_/actor_ name change); no to
+  the rest (filesplit conflict: 0x14ACB0, 0x185720; table-only: 0x146B50, 0x16F3D0, 0x32B9C0, 0x3565F0; mixed topic: 0x1884C0, 0x1A0910,
+  0x1785D0; weak: 0x162F60).
+- filemerge: 3 merged as they were (0x19F120, 0x321F70, 0x19FDD0). 6 failed to compile, the T-item pattern: each unit's loose declarations
+  (int returns, missing or extra arguments, char[] vs struct views of one global, two different local structs both named R) clash once
+  the definitions are in the same file. Fixed in a scratch worktree with casts and declaration changes, each to make verify MATCH, then
+  fast-forwarded to master and verified again (MATCH). Two kinds of fix changed code and needed the caller's view: a parameter declared
+  unsigned char drops the caller's `andi 0xff` (definition takes int and narrows inside: actor_getCharBattleTable,
+  actor_dispatchAttackCheck), and an int view of a short return drops the sign extension (caller casts). Calling through a cast function
+  pointer is not an option (CW emits jalr). A one-argument call to a two-parameter function: old-style definition (stage_findNodeInTree).
+- filemerge bug found: header statements were deduplicated by text, including `#pragma pack(1)` / `#pragma pack()`, so the second unit's
+  packed struct lost its pack (0x307A00: Unal308480's unaligned store became an aligned `sw`). filemerge now keeps every preprocessor line
+  other than #include. Earlier merges: none had two pack pairs (the 6 merges up to 12-06 all verified MATCH, so none was affected).
+- mergetier.py shows config/merge_review.tsv decisions in a Reviewed column; docs/FILE-SPLITS.md has a "Merged by review (confidence:
+  review)" section apart from the evidence-backed files.
