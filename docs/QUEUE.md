@@ -268,7 +268,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 256 | 0x18b580 | actor_turnAround | 32 | leaf | - |  | matched | src/fun_0018b580.c |
 | 257 | 0x195000 | actor_boxCheckOnlyKind6F | 32 | leaf | - |  | matched | src/fun_00195000.c |
 | 258 | 0x195020 | actor_boxCheckRejectKinds15To27 | 32 | leaf | - |  | matched | src/fun_00195020.c |
-| 259 | 0x1970d0 | actor_checkDefenderBoxFlag | 32 | leaf | - |  | matched | src/fun_001970d0.c |
+| 259 | 0x1970d0 | actor_checkDefenderBoxFlag | 32 | leaf | - |  | matched | src/fun_001969b0.c |
 | 260 | 0x198390 | file_isUnpackDone | 32 | leaf | - |  | matched | src/fun_00198390.c |
 | 261 | 0x19c4f0 | actor_setEntry100Type643 | 32 | leaf | - |  | matched | src/fun_0019c4f0.c |
 | 262 | 0x19c5d0 | actor_clearVisibleFlag | 32 | leaf | - |  | matched | src/fun_0019c5d0.c |
@@ -576,7 +576,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 564 | 0x190d70 | actor_getDamageLevel | 96 | leaf | - |  | matched | src/fun_00190d70.c |
 | 565 | 0x195ee0 | actor_boxCheckParam4Off | 96 | leaf | - |  | matched | src/fun_00195ee0.c |
 | 566 | 0x1963b0 | actor_boxCheckParam4On | 96 | leaf | - |  | matched | src/fun_001963b0.c |
-| 567 | 0x197230 | actor_clearPushTable | 96 | leaf | - |  | matched | src/fun_00197230.c |
+| 567 | 0x197230 | actor_clearPushTable | 96 | leaf | - |  | matched | src/fun_001969b0.c |
 | 568 | 0x19ce30 | actor_tickEntry100CountIfIdBit200 | 96 | leaf | - |  | matched | src/fun_0019ce30.c |
 | 569 | 0x19f470 | f32_roundAwayFromZero | 96 | leaf | fpu |  | matched | src/fun_0019f470.c |
 | 570 | 0x1a2ca0 | sys_getSoftResetPad | 96 | leaf | - |  | matched | src/fun_001a2ca0.c |
@@ -718,8 +718,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 706 | 0x18a250 | side_sumMemberHealth | 160 | leaf | - |  | matched | src/fun_0018a250.c |
 | 707 | 0x193fb0 | actor_runBoxMaskHandlerBits67 | 160 | leaf | - |  | matched | src/fun_00193fb0.c |
 | 708 | 0x194050 | actor_runBoxMaskHandlerBits23 | 160 | leaf | - |  | matched | src/fun_00194050.c |
-| 709 | 0x1970f0 | actor_setupCheckAttacker | 160 | leaf | - |  | matched | src/fun_001970f0.c |
-| 710 | 0x197190 | actor_setupCheckDefender | 160 | leaf | - |  | matched | src/fun_00197190.c |
+| 709 | 0x1970f0 | actor_setupCheckAttacker | 160 | leaf | - |  | matched | src/fun_001969b0.c |
+| 710 | 0x197190 | actor_setupCheckDefender | 160 | leaf | - |  | matched | src/fun_001969b0.c |
 | 711 | 0x203b00 | FUN_00203b00 | 160 | leaf | - |  | matched | src/fun_00203b00.c |
 | 712 | 0x307f20 | stage_parseSection2 | 160 | leaf | - |  | matched | src/fun_00307f20.c |
 | 713 | 0x308480 | stage_parseSection8 | 160 | leaf | - |  | matched | src/fun_00308480.c |
@@ -854,7 +854,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 842 | 0x15c450 | fx_resetScreenDimState | 352 | leaf | - |  | matched | src/fun_0015c450.c |
 | 843 | 0x15ca80 | gfx_selectQuadSide | 352 | leaf | fpu |  | matched | src/fun_0015ca80.c |
 | 844 | 0x190dd0 | FUN_00190dd0 | 352 | leaf | - |  | matched | src/fun_00190dd0.c |
-| 845 | 0x196f10 | actor_recordHitPoint | 352 | leaf | - |  | matched | src/fun_00196f10.c |
+| 845 | 0x196f10 | actor_recordHitPoint | 352 | leaf | - |  | matched | src/fun_001969b0.c |
 | 846 | 0x1a5390 | heap_arenaFree | 352 | leaf | - |  | matched | src/fun_001a5390.c |
 | 847 | 0x31df90 | fx_queueParticleLayers | 352 | leaf | fpu |  | matched | src/fun_0031df90.c |
 | 848 | 0x328440 | director_spriteOpResetFrame | 352 | leaf | fpu |  | matched | src/fun_00328440.c |
@@ -1171,8 +1171,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1159 | 0x194160 | actor_catchCondPosture0 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194160.c |
 | 1160 | 0x194190 | actor_catchCondPosture1 | 48 | rest | calls1 | 00194120 | matched | src/fun_00194190.c |
 | 1161 | 0x194d40 | actor_attackCheckSetParam | 48 | rest | calls1 | 001970a0 | matched | src/fun_00194d40.c |
-| 1162 | 0x197070 | actor_loadAttackParam | 48 | rest | calls1 | 0018e020 | matched | src/fun_00197070.c |
-| 1163 | 0x1970a0 | actor_getCheckAttackParam0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001970a0.c |
+| 1162 | 0x197070 | actor_loadAttackParam | 48 | rest | calls1 | 0018e020 | matched | src/fun_001969b0.c |
+| 1163 | 0x1970a0 | actor_getCheckAttackParam0 | 48 | rest | calls1 | 0018e020 | matched | src/fun_001969b0.c |
 | 1164 | 0x19b760 | gfx_loadResidentImagesCall | 48 | rest | calls1 | 00312930 | matched | src/fun_0019b760.c |
 | 1165 | 0x19c7f0 | FUN_0019c7f0 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019c7f0.c |
 | 1166 | 0x19cd60 | actor_setFlags49cMask3C00000 | 48 | rest | calls1 | array_setS16 | matched | src/fun_0019cd60.c |
@@ -2613,7 +2613,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2601 | 0x1775a0 | FUN_001775a0 | 432 | rest | calls2 | 00198390 001985d0 | parked | parked tier 20261125-232259: 93.1% -> 93.1% (no-gain) / batch note: best 93.1% (saved attempt, no pragma). With #pragma opt_dead_code off the length matches (420 bytes) but objdiff is 87.8%: same 2 issues remain: (1) idx<n exit still slt at/beqzl (target slt v1/bnez/nop/b epilogue+4) - nesting as if(idx>=-1){if(idx>=n)return; if(!F()//g>=0)return;...} made it 428 bytes and 85.9%; (2) after the loop ours copies idx into a second reg (bgezl s1 + dsll32 s0 in delay, then dsll32/dsra32 s0,s1 again) where target keeps idx in s1 throughout; this also swaps v0/v1 in the FUN_001985d0 arg setup. short vs long param: identical output. Untried: write idx = arg only on the break path (idx = (short)i; arg = idx), goto-based retry instead of re-assign, temp for g_9ba380[idx], unsigned cast for idx<n |
 | 2602 | 0x17fc20 | FUN_0017fc20 | 432 | rest | calls5 | 0014e3f0 00162fc0 0016abf0 00189f20 0018a250 | matched | src/fun_0017fc20.c |
 | 2603 | 0x1857c0 | side_takeShiftRequest | 432 | rest | calls2 | 00185970 001859c0 | matched | src/fun_001857c0.c |
-| 2604 | 0x197290 | actor_runPushChecks | 432 | rest | calls3 | 00197230 00197440 001978b0 | matched | src/fun_00197290.c |
+| 2604 | 0x197290 | actor_runPushChecks | 432 | rest | calls3 | 00197230 00197440 001978b0 | matched | src/fun_001969b0.c |
 | 2605 | 0x1a54f0 | heap_arenaResize | 432 | rest | calls1 | pool_allocSlot9eb900 | matched | src/fun_001a54f0.c |
 | 2606 | 0x203ea0 | FUN_00203ea0 | 432 | rest | calls6,rodata2 | 00127120 001297c8 0018ec60 001a3db0 00203da0 00203e40 | matched | src/fun_00203ea0.c |
 | 2607 | 0x311f50 | pause_renderCommandListPage | 432 | rest | calls5 | 0010cee0 00311ae0 00311c00 00311e90 00311eb0 | matched | src/fun_00311f50.c |
@@ -2912,7 +2912,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2900 | 0x32ea10 | FUN_0032ea10 | 1056 | rest | calls2 | 00102810 0010cee0 | parked | parked tier 20261206-021813: 58.7% -> 68% (gain) / batch note: best 68.0%: '#pragma opt_common_subs off' (+propagation off, branchlessexpensivethandiv on) 55.6->66.2%; CONV as inline function conv(v){if(g_9cb280) v=...; return v;} 66.4% (target's second-half shape is exactly 'if(g) t8=scale(t8)' in place, first half both branches recompute a1*16+0x7000 into t8 => inline fn whose arg is the expression); y0/x1/y1 assigned at first use (W(0x84)=conv(y0=a1*16+0x7000), W(0xB0)=x1=...) 68.0%. Remaining: ours still hoists y0 (sll/addiu t4) to the very top before x0 and loads a10/a11 early, keeps base in a0 not t7; target computes only x0 at entry, y0 inside each branch of the first conv, a10/a11 loaded after sd 0x58. next: try conv as a macro with an if-statement block, or pass a1*16+0x7000 directly without the y0 assignment and reuse via a second expression |
 | 2901 | 0x32ee30 | FUN_0032ee30 | 1056 | rest | calls2 | 00102810 0010cee0 | parked | parked tier 20261126-142500: 56.2% -> 79.8% (gain) / batch note: best 79.8%: (was 56.2%) struct S510 extern via 'register char *b' + opt_optimizecontrolflow off pragma + raw x=a1*16+0x7000 kept as a variable for the 3rd/4th scale (target's t8/a1 reuse) + do{}while tail (fixes the extra beqz under the pragma); left: register allocation: target base t7, a8..a10 in t6/t5/t4 with a10/a11 loaded late, s0 spill in 1st CV and 32-byte frame; ours base t4, stack args t8/t7/t6 loaded up front, no s0. b declared after locals gave 78.0% (base a0), register on b/x 79.8% |
 | 2902 | 0x151cb0 | stage_drawPanelQuad | 1072 | rest | calls1,fpu | 0031b310 | matched | src/fun_00151cb0.c |
-| 2903 | 0x196ae0 | actor_testBoxOverlap | 1072 | rest | calls1,fpu | math_fabsf | matched | src/fun_00196ae0.c |
+| 2903 | 0x196ae0 | actor_testBoxOverlap | 1072 | rest | calls1,fpu | math_fabsf | matched | src/fun_001969b0.c |
 | 2904 | 0x329960 | scene_HowToDirectorTask | 1072 | rest | calls18 | scene_change 0018e750 0018f420 0018f460 0018f4b0 00197ff0 00 | matched | src/fun_00329960.c |
 | 2905 | 0x32e5e0 | FUN_0032e5e0 | 1072 | rest | calls2 | 00102810 0010cee0 | parked | parked tier 20261126-193149: 66.5% -> 66.5% (no-gain) / batch note: best 66.5% (saved attempt kept): 2026-11-26 Opus: g_1dde500/g_1dde690 must be __int128 (target does sq zero + sw 0x10000018 / sq zero + sw 0x70000000, saved attempt lacks both, add them). #pragma schedule off is NOT the original (49.2%: leaves nops in delay slots the target fills). static inline conv() helper + __int128 fix + single s=p11*96/128: 62.5%. volatile long long/int casts through char *b: identical 62.5% (no effect). Target keeps all 0x1dde510 stores in exact source order (ours reorders sd 0x10/0x30 ahead) and loads p10/p11 from stack late, p11 reloaded for *96/128; still frame 16 vs 32 (no s0). Next: a real volatile struct global with members (not casts), or separate per-field globals |
 | 2906 | 0x333930 | scene_SoundSettings | 1072 | rest | calls14,rodata2 | 0014caf0 slots_resetGlobals 0014e3f0 task_create 00156380 00 | matched | src/fun_00333930.c |
