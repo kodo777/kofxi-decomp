@@ -194,7 +194,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 182 | 0x3059e0 | pause_setPage | 16 | leaf | - |  | matched | src/fun_003059e0.c |
 | 183 | 0x309730 | stage_clearModelBufferPtr | 16 | leaf | - |  | matched | src/fun_00309730.c |
 | 184 | 0x30ba50 | sceVu0CopyVector | 16 | leaf | - |  | matched | src/fun_0030ba50.c |
-| 185 | 0x30d4f0 | stage_requestDraw | 16 | leaf | - |  | matched | src/fun_0030d4f0.c |
+| 185 | 0x30d4f0 | stage_requestDraw | 16 | leaf | - |  | matched | src/fun_0030c780.c |
 | 186 | 0x3122a0 | pause_requestCommandListRender | 16 | leaf | - |  | matched | src/fun_003122a0.c |
 | 187 | 0x3206c0 | scene_GamePlayResetLoadScreen | 16 | leaf | - |  | matched | src/fun_003206c0.c |
 | 188 | 0x327c80 | director_ctrlOpUnused | 16 | leaf | - |  | matched | src/fun_00327c80.c |
@@ -314,7 +314,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 302 | 0x301110 | menu_getMessageImageEntry | 32 | leaf | - |  | matched | src/fun_00301110.c |
 | 303 | 0x3036a0 | gfx_isTexUploadDone | 32 | leaf | - |  | matched | src/fun_003036a0.c |
 | 304 | 0x307610 | gfx_resetStillPacket | 32 | leaf | - |  | matched | src/fun_00307610.c |
-| 305 | 0x30d3d0 | stage_stopAnimEntry | 32 | leaf | - |  | matched | src/fun_0030d3d0.c |
+| 305 | 0x30d3d0 | stage_stopAnimEntry | 32 | leaf | - |  | matched | src/fun_0030c780.c |
 | 306 | 0x311250 | FUN_00311250 | 32 | leaf | - |  | matched | src/fun_00311250.c |
 | 307 | 0x311e90 | pause_resetCommandListPacket | 32 | leaf | - |  | matched | src/fun_00311e90.c |
 | 308 | 0x312a10 | gfx_setSpriteSlotPalette | 32 | leaf | - |  | matched | src/fun_00312a10.c |
@@ -474,7 +474,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 462 | 0x20d910 | FUN_0020d910 | 64 | leaf | - |  | matched | src/fun_0020d910.c |
 | 463 | 0x308860 | stage_findNodeById | 64 | leaf | - |  | matched | src/fun_00308860.c |
 | 464 | 0x309e80 | FUN_00309e80 | 64 | leaf | - |  | asm-only | hand-written asm in the original (addi+bne zero,a1; bltzl; lq/sq); stays asm |
-| 465 | 0x30d680 | stage_stopCameraAnim | 64 | leaf | - |  | matched | src/fun_0030d680.c |
+| 465 | 0x30d680 | stage_stopCameraAnim | 64 | leaf | - |  | matched | src/fun_0030c780.c |
 | 466 | 0x312100 | pause_hasCommandListPage | 64 | leaf | - |  | matched | src/fun_00312100.c |
 | 467 | 0x31e550 | gfx_resetDrawTextureCache | 64 | leaf | - |  | matched | src/fun_0031e550.c |
 | 468 | 0x31f480 | stage_getCombinedSideFlags | 64 | leaf | - |  | matched | src/fun_0031f480.c |
@@ -544,7 +544,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 532 | 0x3015b0 | save_bytesDiffer | 80 | leaf | - |  | matched | src/fun_003015b0.c |
 | 533 | 0x309d70 | FUN_00309d70 | 80 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/vmulax/vdiv/sqc2); no C equivalent |
 | 534 | 0x30a730 | clearTable_1d34520 | 80 | leaf | - |  | matched | src/fun_0030a730.c |
-| 535 | 0x30d630 | stage_playCameraAnimOnce | 80 | leaf | - |  | matched | src/fun_0030d630.c |
+| 535 | 0x30d630 | stage_playCameraAnimOnce | 80 | leaf | - |  | matched | src/fun_0030c780.c |
 | 536 | 0x312250 | pause_setCommandListPage | 80 | leaf | - |  | matched | src/fun_00312250.c |
 | 537 | 0x31ea20 | gfx_getPrintGlyphIndex | 80 | leaf | - |  | matched | src/fun_0031ea20.c |
 | 538 | 0x31fe00 | cam_clampScrollX | 80 | leaf | - |  | matched | src/fun_0031fe00.c |
@@ -1422,9 +1422,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1410 | 0x308980 | stage_resolveSection4Nodes | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308980.c |
 | 1411 | 0x3089d0 | stage_resolveSection5Nodes | 80 | rest | calls1 | 003087c0 | matched | src/fun_003089d0.c |
 | 1412 | 0x308a80 | stage_resolveSection7Nodes | 80 | rest | calls1 | 003087c0 | matched | src/fun_00308a80.c |
-| 1413 | 0x30d2b0 | stage_applyAlphaAnims | 80 | rest | calls1 | 0030c780 | matched | src/fun_0030d2b0.c |
-| 1414 | 0x30d380 | stage_stopAnimNode | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030d380.c |
-| 1415 | 0x30d4a0 | stage_updateAnims | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
+| 1413 | 0x30d2b0 | stage_applyAlphaAnims | 80 | rest | calls1 | 0030c780 | matched | src/fun_0030c780.c |
+| 1414 | 0x30d380 | stage_stopAnimNode | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030c780.c |
+| 1415 | 0x30d4a0 | stage_updateAnims | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030c780.c |
 | 1416 | 0x312740 | net_authErrorDelayLoop | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
 | 1417 | 0x31f610 | cam_resetScroll | 80 | rest | calls1 | 0031f4c0 | matched | src/fun_0031f610.c |
 | 1418 | 0x321f90 | director_getCtrlSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f70.c |
@@ -1750,7 +1750,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1738 | 0x300960 | net_kddiShowMessageBrief | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_00300960.c |
 | 1739 | 0x3009e0 | net_kddiShowMessageTimed | 128 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_003009e0.c |
 | 1740 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | matched | src/fun_00300eb0.c |
-| 1741 | 0x30d300 | stage_stopAnimTree | 128 | rest | calls1 | 0030d300 | matched | src/fun_0030d300.c |
+| 1741 | 0x30d300 | stage_stopAnimTree | 128 | rest | calls1 | 0030d300 | matched | src/fun_0030c780.c |
 | 1742 | 0x311270 | side_releaseMemberCharRes | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
 | 1743 | 0x312410 | net_authBootInit | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_00312410.c |
 | 1744 | 0x321410 | scene_GamePlayLoadMemberNow | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | matched | src/fun_00321410.c |
@@ -1991,7 +1991,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1979 | 0x3012f0 | menu_flushMessageTiles | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | matched | src/fun_003012f0.c |
 | 1980 | 0x3021d0 | gfx_uploadUiSharedTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
 | 1981 | 0x302280 | gfx_uploadUiEntryTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
-| 1982 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030d3f0.c |
+| 1982 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030c780.c |
 | 1983 | 0x310630 | scene_GamePlayRecordMembers | 176 | rest | calls1 | 00357f30 | matched | src/fun_00310630.c |
 | 1984 | 0x312630 | net_authErrorInit | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | matched | src/fun_00312630.c |
 | 1985 | 0x312820 | net_authRetryPromptLoop | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00312820.c |
@@ -2407,7 +2407,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2395 | 0x3076d0 | gfx_drawStillImageTiles | 304 | rest | calls7 | 00101150 001014c8 001017f0 0010cee0 00307390 00307610 003076 | matched | src/fun_003076d0.c |
 | 2396 | 0x308270 | stage_parseSection6 | 304 | rest | calls1 | 001272d8 | matched | src/fun_00308270.c |
 | 2397 | 0x30a7e0 | stage_drawBlendedMeshes | 304 | rest | calls4 | 001a77f0 001a79b0 00309ec0 0030a2b0 | matched | src/fun_0030a7e0.c |
-| 2398 | 0x30d500 | stage_drawFrame | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | matched | src/fun_0030d500.c |
+| 2398 | 0x30d500 | stage_drawFrame | 304 | rest | calls7 | 003098c0 0030aa00 0030b230 0030b260 0030bf00 0030d4a0 0031f0 | matched | src/fun_0030c780.c |
 | 2399 | 0x3103e0 | scene_GamePlayRoundEndWaitLoop | 304 | rest | calls6 | 0012f960 scene_change 0016a8b0 0017db00 003112f0 00353f20 | matched | src/fun_003103e0.c |
 | 2400 | 0x328920 | director_spriteOpStartGradientQuad | 304 | rest | calls1,fpu | 00328240 | matched | src/fun_00328920.c |
 | 2401 | 0x32aff0 | obj_scriptOpJumpIfOffscreen | 304 | rest | calls1 | 0032a850 | matched | src/fun_0032aff0.c |
