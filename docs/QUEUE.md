@@ -1005,7 +1005,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 993 | 0x189fe0 | side_getMemberActor | 48 | scene-d2 | calls1 | 00189f20 | matched | src/fun_00189fe0.c |
 | 994 | 0x18a210 | actor_getHealth | 64 | scene-d2 | - |  | matched | src/fun_0018a210.c |
 | 995 | 0x189f20 | side_getMemberTask | 64 | scene-d2 | - |  | matched | src/fun_00189f20.c |
-| 996 | 0x19f230 | rand_gameUnitFloat | 64 | scene-d2 | calls2 | rand_unitFloat 0019f1e0 | matched | src/fun_0019f230.c |
+| 996 | 0x19f230 | rand_gameUnitFloat | 64 | scene-d2 | calls2 | rand_unitFloat 0019f1e0 | matched | src/fun_0019f120.c |
 | 997 | 0x14cef0 | snd_checkSeSlotFree | 64 | scene-d2 | - |  | matched | src/fun_0014cef0.c |
 | 998 | 0x14cb20 | FUN_0014cb20 | 96 | scene-d2 | calls4 | 0014c0c0 001b4a30 001bb010 001bc0e0 | matched | src/fun_0014cb20.c |
 | 999 | 0x14aaf0 | FUN_0014aaf0 | 144 | scene-d2 | fpu |  | parked | parked tier 20261126-193149: 68.4% -> 72.4% (gain) / batch note: best 72.4% (140 B, size matches): float m=999.0f, d=255.0f locals under #pragma push/opt_propagation off/opt_common_subs off/pop keep div.s at run time; return f - 999.0f rematerialises. opt_foldconstants off alone still folds (59.8%); opt_propagation off alone 60.7% (999 CSE'd into ft1). Left: register/schedule diffs (ours mtc1 v0,fv1/v1,fv0 swapped, 250.0f loaded earlier, f=0.0f re-mtc1 zero instead of mov.s from the compare 0). Untried: opt_common_subs off only, 250.0f as a local, mul written 250.0f*(m/d), other pragma combos (optsweep). |
@@ -1036,7 +1036,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1024 | 0x301ac0 | gfx_resetUiPacketPtr | 32 | scene-d3 | - |  | matched | src/fun_00301ac0.c |
 | 1025 | 0x302020 | gfx_clearUiQuadQueue | 128 | scene-d3 | - |  | matched | src/fun_00302020.c |
 | 1026 | 0x1a43f0 | file_decompressLz | 192 | scene-d3 | - |  | matched | src/fun_001a43f0.c |
-| 1027 | 0x19f1e0 | rand_nextTableFloat | 80 | scene-d3 | - |  | matched | src/fun_0019f1e0.c |
+| 1027 | 0x19f1e0 | rand_nextTableFloat | 80 | scene-d3 | - |  | matched | src/fun_0019f120.c |
 | 1028 | 0x14c0c0 | snd_setBgmTrackVolume | 112 | scene-d3 | calls1 | 001ba088 | matched | src/fun_0014c0c0.c |
 | 1029 | 0x15c7c0 | FUN_0015c7c0 | 96 | scene-d3 | - |  | matched | src/fun_0015c7c0.c |
 | 1030 | 0x13b360 | menu_drawRandomChara | 192 | scene-d3 | calls1 | 0013b290 | matched | src/fun_0013b360.c |
@@ -1524,7 +1524,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1512 | 0x19c9e0 | FUN_0019c9e0 | 96 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
 | 1513 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 dpmul litodp dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
 | 1514 | 0x19f0c0 | math_sinAngle16 | 96 | rest | calls4,fpu | 0011ad70 dpmul litodp dptofp | matched | src/fun_0019f0c0.c |
-| 1515 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f180.c |
+| 1515 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f120.c |
 | 1516 | 0x19f600 | sys_getTimeMicros | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
 | 1517 | 0x1a2e20 | pad_setDefaultKeyConfig | 96 | rest | calls1 | 00127120 | matched | src/fun_001a2e20.c |
 | 1518 | 0x203c50 | FUN_00203c50 | 96 | rest | calls4,rodata1 | 00127120 001a3db0 heap_allocFirstFit64 pool_freeBlockCoalesc | matched | src/fun_00203c50.c |

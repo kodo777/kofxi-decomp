@@ -1606,9 +1606,6 @@ segments:
       - [0x9F160, asm, game_19f060]   # game
       - [0x9F1C0, c, fun_0019f0c0]   # game
       - [0x9F220, c, fun_0019f120]   # game
-      - [0x9F280, c, fun_0019f180]   # game
-      - [0x9F2E0, c, fun_0019f1e0]   # game
-      - [0x9F330, c, fun_0019f230]   # game
       - [0x9F370, c, fun_0019f270]   # game
       - [0x9F380, c, fun_0019f280]   # game
       - [0x9F390, c, fun_0019f290]   # game
