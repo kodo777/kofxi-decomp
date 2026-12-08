@@ -1,0 +1,24 @@
+# Name-prefix runs reviewed by hand (docs/MERGE-REVIEW.md). start end decision date reason. Human-only: decisions by the user, reasons
+# from the review ranking (build/merge/rank.py: calls between units of the run, data only the run's units use, filesplit crossing, tables,
+# topic). yes/merged = merged with scripts/filemerge.py on review evidence ("review" confidence in docs/FILE-SPLITS.md); no = not merged.
+# mergetier.py shows the decision in MERGE-REVIEW.md for a run with the same range, so it is not asked again; a run whose range changes is.
+0x307A00	0x3087D0	yes	2026-12-08	private data: 8 .bss items (model pools) shared by several units, used by no other function
+0x14ACB0	0x14B730	no	2026-12-08	filesplit conflict: candidate 0x14B090-0x14BA70 crosses the run end (the file continues into the next snd run)
+0x1884C0	0x189E10	no	2026-12-08	mixed topic: move checks, then colour effect / anim sub-script / gauge init (maybe two files)
+0x19FDD0	0x1A04B0	yes	2026-12-08	internal calls: all 5 game calls stay inside (side_resetAll -> resetSlot -> clear*)
+0x19F120	0x19F270	yes	2026-12-08	internal calls (3 of 3) and private data (2 .bss items, the table and seed)
+0x146B50	0x147C80	no	2026-12-08	table-only: 27 consecutive entries of one handler table, no calls between units
+0x1969B0	0x197440	yes	2026-12-08	private data: 7 .bss items (push table) shared across units
+0x3122F0	0x3128D0	yes	2026-12-08	internal calls (4, 3 functions called only from inside) and private data (3 items)
+0x162F60	0x163100	no	2026-12-08	weak: one internal call, no shared data
+0x16F3D0	0x170590	no	2026-12-08	table-only: one state table, no calls between units
+0x321F70	0x3221B0	yes	2026-12-08	internal calls (2 of 2) and private data (2 .bss items)
+0x194950	0x1956D0	yes	2026-12-08	internal calls (4, 4 called only from inside) and private data (2 .data items)
+0x18DD60	0x18E400	merged	2026-12-08	merged with 0x18DC20-0x18DD60 as 0x18DB40-0x18E400: internal calls (11 of 12), one table-getter file across the com_/actor_ name change
+0x32B9C0	0x32C490	no	2026-12-08	table-only: 16 entries of one op table, no calls between units
+0x1A0910	0x1A0F90	no	2026-12-08	mixed topic: entry states and KO counts, no shared data
+0x18DC20	0x18DD60	merged	2026-12-08	merged with 0x18DD60-0x18E400 as 0x18DB40-0x18E400 (see that row)
+0x30C780	0x30D6C0	yes	2026-12-08	internal calls (7, 7 functions called only from inside)
+0x185720	0x1859F0	no	2026-12-08	filesplit conflict: inside candidate 0x1829D0-0x185EB0, the real file is larger
+0x1785D0	0x1789E0	no	2026-12-08	mixed topic: palette loading and fixed-point stepping
+0x3565F0	0x356EC0	no	2026-12-08	table-only: Challenge struct and one table, no calls or shared data (nearby challenge runs suggest a larger file)

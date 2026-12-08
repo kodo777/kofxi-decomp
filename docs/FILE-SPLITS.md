@@ -36,6 +36,9 @@ merged where the evidence forces it.
 
 ## Verified files
 
+Confidence **evidence**: the layout proves the functions share a file (the evidence column). Files merged on review
+evidence only are listed separately under "Merged by review" below.
+
 | File (unit) | Range | Functions | Evidence | Rodata owned |
 |---|---|---|---|---|
 | src/scene_attractleadersel.c | 0x1346C0-0x134930 | scene_AttractLeaderSel, FUN_001347f0, scene_LeaderSelect | string 0x3DC5A8 "LeaderDirector" used once in the image by 0x1346C0 and 0x134850 (deduplicated) | strings 0x3DC5A8-0x3DC5E8 |
@@ -64,6 +67,31 @@ Pool boundaries seen while doing this (evidence for the neighbours, not yet used
 - **Before 0x3DC5A8:** a jump table at 0x3DC590 used by 0x1322C0.
 - **After 0x3DC5E8:** a jump table at 0x3DC5F0 used by code at 0x134C5C.
 - This is consistent with link order on both sides, so neither neighbour is excluded from the file.
+
+## Merged by review (confidence: review)
+
+These files have **no layout proof**. They are name-prefix runs from docs/MERGE-REVIEW.md that the user accepted on review evidence:
+calls between the units of the run, data that only the run's units use, functions called only from inside the run. Each decision
+and its reason is in config/merge_review.tsv. `make verify` MATCH shows the merge keeps the image byte-identical; it does not prove
+the boundary. If later evidence (a shared constant or string, inverted data order) puts a boundary inside one of these files, or
+extends it, the file is split or regrouped.
+
+| File (unit) | Range | Units | Review reason | Fixes the shared file needed |
+|---|---|---|---|---|
+| src/fun_0019f120.c | 0x19F120-0x19F270 | 4 (rand_) | internal calls (3 of 3), private data (table, seed) | none |
+| src/fun_00321f70.c | 0x321F70-0x3221B0 | 5 (director_) | internal calls (2 of 2), private data (2 .bss) | none |
+| src/fun_0019fdd0.c | 0x19FDD0-0x1A04B0 | 7 (side_ reset/clear) | internal calls (all 5) | none |
+| src/fun_0030c780.c | 0x30C780-0x30D6C0 | 11 (stage_ anim) | internal calls (7, 7 called only from inside) | stage_stopAnimEntry takes the 4 arguments its caller passes; `(int)a`; stage_updateAnimStopTimers(a) |
+| src/fun_0018db40.c | 0x18DB40-0x18E400 | 18 (com_/actor_ table getters, two runs as one) | internal calls (11 of 12) | `(void *)` casts on int-returning getters; actor_getCharBattleTable takes (int, int) and narrows inside |
+| src/fun_003122f0.c | 0x3122F0-0x3128D0 | 13 (net_auth) | internal calls, private data (3) | g_1da29d0/g_1da29c0 one Ev type; FUN_00273a80/FUN_00347280 unprototyped; `(short)` at one FUN_001a3420 call |
+| src/fun_001969b0.c | 0x1969B0-0x197440 | 10 (actor_ box contact/push) | private data (7 .bss, push table) | second local struct R renamed R6; g_9bd178 Obj97 *; casts for g_9bd148, g_9bd0c0, g_9bd140 |
+| src/fun_00194950.c | 0x194950-0x1956D0 | 18 (actor_ hit checks) | internal calls, private data (2 .data) | actor_dispatchAttackCheck takes (int, int, int), narrows inside; `(short)actor_checkBoxPairs()` |
+| src/fun_00307a00.c | 0x307A00-0x3087D0 | 16 (stage_ model tree) | private data (8 .bss, model pools) | g_1d33ba0 through `*(int *)&`; char[]/N307c60 casts; `&g_1d347a0`; stage_findNodeInTree old-style; Unal308480 packed again |
+
+The fixes follow the T-item pattern: in one file, the definitions' prototypes replace each unit's own loose declarations, and CW
+rejects implicit pointer/int conversions. Where a declaration changed the code (an `andi 0xff` or a `short` sign extension the old
+declaration produced), the definition takes the caller's view and narrows inside, or the caller casts. Every file: make verify MATCH
+(2026-12-08).
 
 ## Not merged yet (reason)
 

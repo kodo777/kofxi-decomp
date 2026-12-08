@@ -259,6 +259,13 @@ CPU only, run by batch.sh pre-flight after permport (`MERGE_TIER=0` skips it; by
   At most MERGE_MAX (2) tries per run, since a filemerge is a split + verify per declaration combination.
 - Name-prefix runs (3+ adjacent units whose names share a prefix) are never merged: docs/MERGE-REVIEW.md (regenerated) lists them with any
   filesplit candidate that overlaps, for review by hand.
+- Review decisions (since 2026-12-08): config/merge_review.tsv (human-only; start, end, yes/no/merged, date, reason) records each
+  name-prefix run the user decided on; MERGE-REVIEW.md shows the decision in its Reviewed column for a run with the same range, so it is
+  not asked again (a run whose range changes is). Runs merged on review are listed under "Merged by review" (confidence: review) in
+  docs/FILE-SPLITS.md, apart from the evidence-backed files. The review ranking (calls between units, data only the run uses, filesplit
+  crossings, tables, divcheck/pragma, size) was a one-off script (2026-12-08 LOG entry), not part of the tier.
+- filemerge keeps every preprocessor line other than `#include` (since 2026-12-08): a second unit's `#pragma pack(1)` ... `#pragma pack()`
+  pair used to be dropped as a duplicate header line, which left that unit's struct unpacked (0x307A00: an unaligned store became `sw`).
 - Comments (since 2026-12-06): filemerge keeps every comment of the units. The comment block directly above a function (its name line, its
   `/* desc: */`, one line or several) goes with the function body; header comments are their own statements, deduplicated by their text; a
   comment on a declaration becomes its own line. A merge whose file would still lose a comment (e.g. one struct with a different comment

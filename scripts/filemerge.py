@@ -91,7 +91,10 @@ def split_decl(stmt):    # `extern T a[], *b, c;` -> one declaration per name (f
 heads, bodies, seen = [], [], set()
 allc = []                                    # every comment of every unit: each must be in the merged file (checked below)
 def keep(d):                                 # one header statement, deduplicated: comments by their text, code by norm()
-    k = ('c', cnorm(d.strip())) if not CM.sub('', d).strip() else norm(d)
+    s = d.strip()
+    if s.startswith('#') and not s.startswith('#include'):   # #pragma/#define/#undef/#if change state: each unit's stays where it is
+        heads.append(d); return                                 # (a second `#pragma pack(1)` ... `#pragma pack()` pair dropped as a
+    k = ('c', cnorm(s)) if not CM.sub('', d).strip() else norm(d)   # duplicate left its struct unpacked, 2026-12-08)
     if k not in seen: seen.add(k); heads.append(d)
 for p in srcs:
     t = open(p).read(); allc += [cnorm(c) for c in CM.findall(t)]
