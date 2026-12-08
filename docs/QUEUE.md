@@ -1187,8 +1187,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1175 | 0x303610 | FUN_00303610 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_00303610.c |
 | 1176 | 0x303670 | gfx_loadResidentImages | 48 | rest | calls1 | 0019b760 | matched | src/fun_00303670.c |
 | 1177 | 0x30b230 | stage_updateTreeTransforms | 48 | rest | calls1 | 0030afd0 | matched | src/fun_0030b230.c |
-| 1178 | 0x3123a0 | net_authErrorScreenTask | 48 | rest | calls2 | 0020a3c0 0020a400 | matched | src/fun_003123a0.c |
-| 1179 | 0x3125a0 | net_authShutdownExit | 48 | rest | calls2 | 002099d0 00273a80 | matched | src/fun_003125a0.c |
+| 1178 | 0x3123a0 | net_authErrorScreenTask | 48 | rest | calls2 | 0020a3c0 0020a400 | matched | src/fun_003122f0.c |
+| 1179 | 0x3125a0 | net_authShutdownExit | 48 | rest | calls2 | 002099d0 00273a80 | matched | src/fun_003122f0.c |
 | 1180 | 0x3208a0 | file_freePackSlot3 | 48 | rest | calls2 | 0019f300 0032c8e0 | matched | src/fun_003208a0.c |
 | 1181 | 0x323510 | director_setCtrlHidden | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323510.c |
 | 1182 | 0x323860 | director_getCtrlSignal | 48 | rest | calls1 | 00321f90 | matched | src/fun_00323860.c |
@@ -1290,8 +1290,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1278 | 0x307350 | gfx_loadLogoImage | 64 | rest | calls2,rodata1 | 001297c8 001a3db0 | matched | src/fun_00307350.c |
 | 1279 | 0x30b940 | stage_getScaledNodePos | 64 | rest | calls2 | 00103740 00103ac8 | matched | src/fun_0030b940.c |
 | 1280 | 0x3122b0 | pause_flushCommandListRender | 64 | rest | calls1 | 00311f50 | matched | src/fun_003122b0.c |
-| 1281 | 0x312360 | net_authScreenTask | 64 | rest | calls2 | 0020a3c0 0020a420 | matched | src/fun_00312360.c |
-| 1282 | 0x3123d0 | net_authStart | 64 | rest | calls3 | 001a4810 002099d0 task_setOrCreate | matched | src/fun_003123d0.c |
+| 1281 | 0x312360 | net_authScreenTask | 64 | rest | calls2 | 0020a3c0 0020a420 | matched | src/fun_003122f0.c |
+| 1282 | 0x3123d0 | net_authStart | 64 | rest | calls3 | 001a4810 002099d0 task_setOrCreate | matched | src/fun_003122f0.c |
 | 1283 | 0x322b00 | director_clearControlSlot | 64 | rest | calls1 | 0019f590 | matched | src/fun_00322b00.c |
 | 1284 | 0x323820 | director_setCtrlOffset | 64 | rest | calls1 | 00321f90 | matched | src/fun_00323820.c |
 | 1285 | 0x328390 | director_ctrlOpSetSlotSize | 64 | rest | calls1 | 00321f90 | matched | src/fun_00328390.c |
@@ -1425,7 +1425,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1413 | 0x30d2b0 | stage_applyAlphaAnims | 80 | rest | calls1 | 0030c780 | matched | src/fun_0030c780.c |
 | 1414 | 0x30d380 | stage_stopAnimNode | 80 | rest | calls1 | 0030d300 | matched | src/fun_0030c780.c |
 | 1415 | 0x30d4a0 | stage_updateAnims | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030c780.c |
-| 1416 | 0x312740 | net_authErrorDelayLoop | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
+| 1416 | 0x312740 | net_authErrorDelayLoop | 80 | rest | calls1 | 002099d0 | matched | src/fun_003122f0.c |
 | 1417 | 0x31f610 | cam_resetScroll | 80 | rest | calls1 | 0031f4c0 | matched | src/fun_0031f610.c |
 | 1418 | 0x321f90 | director_getCtrlSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f70.c |
 | 1419 | 0x321fe0 | director_getSpriteSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f70.c |
@@ -1551,8 +1551,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1539 | 0x308a20 | stage_copyTextureImages | 96 | rest | calls1 | 00127120 | matched | src/fun_00308a20.c |
 | 1540 | 0x30ad50 | stage_initNodeTransforms | 96 | rest | calls2 | 00103cc0 0030ab40 | matched | src/fun_0030ad50.c |
 | 1541 | 0x30af70 | FUN_0030af70 | 96 | rest | calls2 | 00103cc0 0030adb0 | matched | src/fun_0030af70.c |
-| 1542 | 0x3125d0 | net_authEnterError | 96 | rest | calls2 | 002099d0 0020eb80 | matched | src/fun_003125d0.c |
-| 1543 | 0x3126e0 | net_authErrorShutdownWait | 96 | rest | calls3 | 002099d0 00273a80 00273e90 | matched | src/fun_003126e0.c |
+| 1542 | 0x3125d0 | net_authEnterError | 96 | rest | calls2 | 002099d0 0020eb80 | matched | src/fun_003122f0.c |
+| 1543 | 0x3126e0 | net_authErrorShutdownWait | 96 | rest | calls3 | 002099d0 00273a80 00273e90 | matched | src/fun_003122f0.c |
 | 1544 | 0x323980 | director_killCtrlTask | 96 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00323980.c |
 | 1545 | 0x3285a0 | director_spriteOpPlayAnim | 96 | rest | calls1 | 00328240 | matched | src/fun_003285a0.c |
 | 1546 | 0x328eb0 | scene_GameOverLoop | 96 | rest | calls2 | scene_change side_setReady | matched | src/fun_00328eb0.c |
@@ -1752,7 +1752,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1740 | 0x300eb0 | FUN_00300eb0 | 128 | rest | calls6 | task_initPool 001a4610 task_setOrCreate 002fe3d0 00300f30 gf | matched | src/fun_00300eb0.c |
 | 1741 | 0x30d300 | stage_stopAnimTree | 128 | rest | calls1 | 0030d300 | matched | src/fun_0030c780.c |
 | 1742 | 0x311270 | side_releaseMemberCharRes | 128 | rest | calls1 | 0018f1f0 | matched | src/fun_00311270.c |
-| 1743 | 0x312410 | net_authBootInit | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_00312410.c |
+| 1743 | 0x312410 | net_authBootInit | 128 | rest | calls6 | 0011c188 001272d8 002099d0 002741e8 003122f0 00312490 | matched | src/fun_003122f0.c |
 | 1744 | 0x321410 | scene_GamePlayLoadMemberNow | 128 | rest | calls3 | 0012ed00 00163150 0018ea60 | matched | src/fun_00321410.c |
 | 1745 | 0x3288a0 | director_spriteOpStartQuadEffect | 128 | rest | calls1 | 00328240 | matched | src/fun_003288a0.c |
 | 1746 | 0x32cf10 | file_loadFileToNewBlock | 128 | rest | calls3 | 001a3f30 heap_allocFirstFit64 001a4f20 | matched | src/fun_0032cf10.c |
@@ -1823,7 +1823,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1811 | 0x2fe3d0 | menu_showChoiceAllModes | 144 | rest | calls2 | 001a4740 002099d0 | matched | src/fun_002fe3d0.c |
 | 1812 | 0x307a00 | stage_findChildByName | 144 | rest | calls1 | 00129e28 | matched | src/fun_00307a00.c |
 | 1813 | 0x308730 | stage_findNodeInTree | 144 | rest | calls2 | 00129e28 00308730 | matched | src/fun_00308730.c |
-| 1814 | 0x312790 | net_authErrorConfirmLoop | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | matched | src/fun_00312790.c |
+| 1814 | 0x312790 | net_authErrorConfirmLoop | 144 | rest | calls6 | 0014e3f0 001a3420 001a4810 002099d0 task_setOrCreate 0034318 | matched | src/fun_003122f0.c |
 | 1815 | 0x31f300 | sys_resetToTitle | 144 | rest | calls12 | 001507a0 00154700 task_initPool 00156280 00163c50 fx_initAll | matched | src/fun_0031f300.c |
 | 1816 | 0x329840 | scene_HowTo | 144 | rest | calls7,rodata1 | slots_releaseAll sys_resetForScene task_initPool task_create | matched | src/fun_00329840.c |
 | 1817 | 0x32add0 | obj_scriptOpJumpAfterAnimLoops | 144 | rest | calls2 | 0032a740 0032a850 | matched | src/fun_0032add0.c |
@@ -1993,8 +1993,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1981 | 0x302280 | gfx_uploadUiEntryTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_00302280.c |
 | 1982 | 0x30d3f0 | stage_updateAnimStopTimers | 176 | rest | calls2 | 0030d380 0030d3d0 | matched | src/fun_0030c780.c |
 | 1983 | 0x310630 | scene_GamePlayRecordMembers | 176 | rest | calls1 | 00357f30 | matched | src/fun_00310630.c |
-| 1984 | 0x312630 | net_authErrorInit | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | matched | src/fun_00312630.c |
-| 1985 | 0x312820 | net_authRetryPromptLoop | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_00312820.c |
+| 1984 | 0x312630 | net_authErrorInit | 176 | rest | calls6 | 001a4810 002099d0 task_setOrCreate 00273a80 00273d78 003431d | matched | src/fun_003122f0.c |
+| 1985 | 0x312820 | net_authRetryPromptLoop | 176 | rest | calls3 | 0014e3f0 001a3420 002099d0 | matched | src/fun_003122f0.c |
 | 1986 | 0x31eeb0 | gfx_flushPrintQueue | 176 | rest | calls3 | 0031ea70 0031ea90 0031eb30 | matched | src/fun_0031eeb0.c |
 | 1987 | 0x31fd50 | cam_getMidpointScrollStepX | 176 | rest | calls3,fpu | math_fabsf 0018a040 0031fb80 | matched | src/fun_0031fd50.c |
 | 1988 | 0x3211f0 | scene_GamePlayLoadCharaAssetsAll | 176 | rest | calls4 | 0014bc30 0018ea60 00321410 003215d0 | matched | src/fun_003211f0.c |
@@ -2327,7 +2327,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2315 | 0x20e990 | FUN_0020e990 | 272 | rest | calls3 | 0020a510 0020b7d0 0020ba90 | parked | parked tier 20261125-195908: 98.8% (register 9/67) -> permuter / batch note: best 98.8%: pragma opt_dead_assignments off + unsigned short idx (was int) + idx=p[0] before a2=p[8] in flag==0 branch, static inline ent(base,u16 i) helper kept (inlining it by hand drops to 85.3%): 85.2->98.8, same length; remaining: b7d0 branch does andi idx before andi w (target: andi a2,w first), ba90 branch ent temp lands in a4/v1 instead of v1/v0 with p[5] lhu into v0 not t0 (arg-order/scheduling); try w as unsigned short local, ent args order, or passing p[5] via a temp |
 | 2316 | 0x30a510 | stage_collectDrawSubtree | 272 | rest | calls1 | 0030a510 | matched | src/fun_0030a510.c |
 | 2317 | 0x30a620 | stage_collectDrawNodes | 272 | rest | calls2 | 0030a510 0030a620 | matched | src/fun_0030a620.c |
-| 2318 | 0x312490 | net_authStatusLoop | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | matched | src/fun_00312490.c |
+| 2318 | 0x312490 | net_authStatusLoop | 272 | rest | calls7,rodata1 | 0010f948 00127088 00127120 002099d0 00273e90 003125d0 003431 | matched | src/fun_003122f0.c |
 | 2319 | 0x31f1f0 | sys_initGame | 272 | rest | calls14 | 001503a0 001507a0 00154700 001549b0 task_initPool 00156350 0 | matched | src/fun_0031f1f0.c |
 | 2320 | 0x329310 | FUN_00329310 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329310.c |
 | 2321 | 0x329560 | FUN_00329560 | 272 | rest | calls8 | slots_resetGlobals 0014e350 scene_change 00155dc0 00178460 0 | matched | src/fun_00329560.c |
