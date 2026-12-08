@@ -100,8 +100,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 88 | 0x18d6f0 | file_loadResGroupStub | 16 | leaf | - |  | matched | src/fun_0018d6f0.c |
 | 89 | 0x18d700 | file_getGamePlayPack5Entry5 | 16 | leaf | - |  | matched | src/fun_0018d700.c |
 | 90 | 0x18d720 | snd_getGroup1SeTable | 16 | leaf | - |  | matched | src/fun_0018d720.c |
-| 91 | 0x18dc60 | com_getCommonParamData | 16 | leaf | - |  | matched | src/fun_0018dc60.c |
-| 92 | 0x18dc70 | com_getCommonDecisionData | 16 | leaf | - |  | matched | src/fun_0018dc70.c |
+| 91 | 0x18dc60 | com_getCommonParamData | 16 | leaf | - |  | matched | src/fun_0018db40.c |
+| 92 | 0x18dc70 | com_getCommonDecisionData | 16 | leaf | - |  | matched | src/fun_0018db40.c |
 | 93 | 0x193e80 | actor_clearBoxFlagBit0 | 16 | leaf | - |  | matched | src/fun_00193e80.c |
 | 94 | 0x193e90 | actor_clearBoxFlagBits12 | 16 | leaf | - |  | matched | src/fun_00193e90.c |
 | 95 | 0x1941c0 | actor_catchCondPosture2 | 16 | leaf | - |  | matched | done before the queue existed |
@@ -451,9 +451,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 439 | 0x18d7c0 | actor_getCharScriptBase | 64 | leaf | - |  | matched | src/fun_0018d7c0.c |
 | 440 | 0x18da50 | actor_getCharAnimAttrTable | 64 | leaf | - |  | matched | src/fun_0018da50.c |
 | 441 | 0x18da90 | charRes_get | 64 | leaf | - |  | matched | src/fun_0018da90.c |
-| 442 | 0x18dc20 | com_getCharDecisionData | 64 | leaf | - |  | matched | src/fun_0018dc20.c |
-| 443 | 0x18dd60 | actor_getCharParamTableBase | 64 | leaf | - |  | matched | src/fun_0018dd60.c |
-| 444 | 0x18ddf0 | actor_getCharBattleTableBase | 64 | leaf | - |  | matched | src/fun_0018ddf0.c |
+| 442 | 0x18dc20 | com_getCharDecisionData | 64 | leaf | - |  | matched | src/fun_0018db40.c |
+| 443 | 0x18dd60 | actor_getCharParamTableBase | 64 | leaf | - |  | matched | src/fun_0018db40.c |
+| 444 | 0x18ddf0 | actor_getCharBattleTableBase | 64 | leaf | - |  | matched | src/fun_0018db40.c |
 | 445 | 0x18f3e0 | file_resetGamePlayBufferPtrs | 64 | leaf | - |  | matched | src/fun_0018f3e0.c |
 | 446 | 0x192d60 | hud_isVersusMode | 64 | leaf | - |  | matched | src/fun_00192d60.c |
 | 447 | 0x193f30 | actor_tickHitCheckTimer | 64 | leaf | - |  | matched | src/fun_00193f30.c |
@@ -520,7 +520,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 508 | 0x18b460 | side_incCounter | 80 | leaf | - |  | matched | src/fun_0018b460.c |
 | 509 | 0x18d3e0 | side_addI44 | 80 | leaf | - |  | matched | src/fun_0018d3e0.c |
 | 510 | 0x18d800 | actor_getCharHitTable | 80 | leaf | - |  | matched | src/fun_0018d800.c |
-| 511 | 0x18de80 | actor_getDamageSourceId | 80 | leaf | - |  | matched | src/fun_0018de80.c |
+| 511 | 0x18de80 | actor_getDamageSourceId | 80 | leaf | - |  | matched | src/fun_0018db40.c |
 | 512 | 0x194cf0 | actor_dispatchAttackCheck | 80 | leaf | - |  | matched | src/fun_00194cf0.c |
 | 513 | 0x194e10 | actor_dispatchDefenseCheck | 80 | leaf | - |  | matched | src/fun_00194e10.c |
 | 514 | 0x194e70 | actor_boxCheckFlag10 | 80 | leaf | - |  | matched | src/fun_00194e70.c |
@@ -1164,7 +1164,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1152 | 0x18a070 | side_getOpponentActor | 48 | rest | calls2 | 00189e10 00189fb0 | matched | src/fun_0018a070.c |
 | 1153 | 0x18c060 | actor_getAttackParam9 | 48 | rest | calls1 | 0018e020 | matched | src/fun_0018c060.c |
 | 1154 | 0x18d6c0 | scene_GamePlayBindPackEntry5 | 48 | rest | calls1 | 0032c8b0 | matched | src/fun_0018d6c0.c |
-| 1155 | 0x18e2e0 | actor_getCharBattleTable11Value | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018e2e0.c |
+| 1155 | 0x18e2e0 | actor_getCharBattleTable11Value | 48 | rest | calls1 | 0018de30 | matched | src/fun_0018db40.c |
 | 1156 | 0x191c40 | hud_showSideMsgFlag8 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c40.c |
 | 1157 | 0x191c70 | hud_showSideMsgFlag10 | 48 | rest | calls2 | 00323890 00323980 | matched | src/fun_00191c70.c |
 | 1158 | 0x1940f0 | actor_runCollisionPass | 48 | rest | calls3 | 00194560 00194950 00197290 | matched | src/fun_001940f0.c |
@@ -1256,8 +1256,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1244 | 0x17e940 | file_freeGamePlayBuffers | 64 | rest | calls1 | 0018f420 | matched | src/fun_0017e940.c |
 | 1245 | 0x17ec50 | actor_resetBranchContactState | 64 | rest | calls2 | 0017e980 00180070 | matched | src/fun_0017ec50.c |
 | 1246 | 0x18d850 | actor_getCharHitValue | 64 | rest | calls1 | 0018d800 | matched | src/fun_0018d850.c |
-| 1247 | 0x18dc80 | com_getCharRangeList | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018dc80.c |
-| 1248 | 0x18dd20 | com_getCommonParamTable | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018dd20.c |
+| 1247 | 0x18dc80 | com_getCharRangeList | 64 | rest | calls1 | 0018dad0 | matched | src/fun_0018db40.c |
+| 1248 | 0x18dd20 | com_getCommonParamTable | 64 | rest | calls1 | 0018dc60 | matched | src/fun_0018db40.c |
 | 1249 | 0x18f420 | heap_freeAndClear | 64 | rest | calls1 | pool_freeBlockCoalesce | matched | src/fun_0018f420.c |
 | 1250 | 0x191c00 | hud_showSideMsgFlag4 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191c00.c |
 | 1251 | 0x191cb0 | hud_showSideMsgFlag2 | 64 | rest | calls1 | 00323890 | matched | src/fun_00191cb0.c |
@@ -1383,9 +1383,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1371 | 0x18ae50 | side_getH12ByActor | 80 | rest | calls1 | actor_getSide | matched | src/fun_0018ae50.c |
 | 1372 | 0x18aea0 | side_setH12ByActor | 80 | rest | calls1 | actor_getSide | matched | src/fun_0018aea0.c |
 | 1373 | 0x18b5a0 | actor_turnAroundIfNeeded | 80 | rest | calls2 | 0018b570 0018b580 | matched | src/fun_0018b5a0.c |
-| 1374 | 0x18dda0 | actor_getCharParamTable | 80 | rest | calls1 | 0018dd60 | matched | src/fun_0018dda0.c |
-| 1375 | 0x18de30 | actor_getCharBattleTable | 80 | rest | calls1 | 0018ddf0 | matched | src/fun_0018de30.c |
-| 1376 | 0x18e310 | actor_getCharFrameAttrEntry | 80 | rest | calls1 | 0018d740 | matched | src/fun_0018e310.c |
+| 1374 | 0x18dda0 | actor_getCharParamTable | 80 | rest | calls1 | 0018dd60 | matched | src/fun_0018db40.c |
+| 1375 | 0x18de30 | actor_getCharBattleTable | 80 | rest | calls1 | 0018ddf0 | matched | src/fun_0018db40.c |
+| 1376 | 0x18e310 | actor_getCharFrameAttrEntry | 80 | rest | calls1 | 0018d740 | matched | src/fun_0018db40.c |
 | 1377 | 0x18e750 | file_loadDataToNewBlock | 80 | rest | calls3 | 001a3db0 001a4370 heap_allocFirstFit64 | matched | src/fun_0018e750.c |
 | 1378 | 0x18f5a0 | file_freeLoadSlots | 80 | rest | calls1 | 0018f420 | matched | src/fun_0018f5a0.c |
 | 1379 | 0x18f880 | file_resetExtraBlocks | 80 | rest | calls2 | 0019f300 00322a70 | matched | src/fun_0018f880.c |
@@ -1518,7 +1518,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1506 | 0x1893a0 | actor_checkMove4 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001893a0.c |
 | 1507 | 0x1894f0 | actor_checkMove1 | 96 | rest | calls1 | 00164c60 | matched | src/fun_001894f0.c |
 | 1508 | 0x18a160 | result_getSideClearVariant | 96 | rest | calls1 | sides_getB06Mask | matched | src/fun_0018a160.c |
-| 1509 | 0x18dcc0 | com_getDecisionTable | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018dcc0.c |
+| 1509 | 0x18dcc0 | com_getDecisionTable | 96 | rest | calls2 | 0018dc20 0018dc70 | matched | src/fun_0018db40.c |
 | 1510 | 0x19be10 | file_createMesDataLoadTask | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
 | 1511 | 0x19c570 | FUN_0019c570 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
 | 1512 | 0x19c9e0 | FUN_0019c9e0 | 96 | rest | calls1 | 0018a010 | matched | src/fun_0019c9e0.c |
@@ -1893,7 +1893,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1881 | 0x186b00 | actor_startAnimIfOffscreen | 160 | rest | calls1 | 0016abf0 | matched | src/fun_00186b00.c |
 | 1882 | 0x189000 | actor_checkTurnMove | 160 | rest | calls3 | 00164c60 001890a0 0018b570 | matched | src/fun_00189000.c |
 | 1883 | 0x18ad40 | actor_getOpponentDistanceX | 160 | rest | calls3,fpu | math_fabsf 00189f20 00189f60 | matched | src/fun_0018ad40.c |
-| 1884 | 0x18e360 | actor_getCharBattleTableEntry | 160 | rest | calls1 | 0018de30 | matched | src/fun_0018e360.c |
+| 1884 | 0x18e360 | actor_getCharBattleTableEntry | 160 | rest | calls1 | 0018de30 | matched | src/fun_0018db40.c |
 | 1885 | 0x190c80 | hud_sideGaugeBarsTask | 160 | rest | calls2 | 0018f8d0 001900c0 | matched | src/fun_00190c80.c |
 | 1886 | 0x193de0 | actor_queueCollision | 160 | rest | calls1 | 00189fe0 | matched | src/fun_00193de0.c |
 | 1887 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | 00164b90 | parked | parked tier 20261127-082030: 99.8% (register 2/40) -> permuter / batch note: best 99.8%: goto-fail form with 'switch (t & 0xF0) { case 0x20: r = 1; break; }' instead of if((t&0xF0)==0x20) r=1 gives the beql+daddiu s0 flag (95.8 -> 99.8%); only left: slti v0,v0,14/bnezl v0 vs target slti at/bnezl at for the a1 test. Tried for that: 'return -1' (worse, reorders), switch a1 cases 15..28 (worse), '!(x>=14)' (same 99.8). int r loses beql. untried: a1 test via temp, int/signed a1 param, a1 test placed in the switch form, permuter |
@@ -2461,7 +2461,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2449 | 0x184da0 | side_ageH12Flags | 336 | rest | calls2 | 0018ade0 side_setH12 | matched | src/fun_00184da0.c |
 | 2450 | 0x187e30 | FUN_00187e30 | 336 | rest | calls1 | versus_clampedDiff | parked | parked tier 20261206-021813: 93.2% -> 94.7% (gain) / batch note: best 94.7%: register-only + lbu 4f0 placement; unchanged by swapping Side*/short* declaration order; worse: bitfield struct view of +0xdc (90.0%, dsll32/dsrl32 + lbu), fl = a[0x4f0] & 0x80 as uchar local (93.5%, extra andi 0xff). Target: s0=p, s1=s, i in a0, m in a3, lbu 4f0 first. Next: permuter, no_branch_likely / opt_common_subs off pragmas |
 | 2451 | 0x18c600 | FUN_0018c600 | 336 | rest | calls2,fpu | 0018c090 0018ded0 | matched | src/fun_0018c600.c |
-| 2452 | 0x18ded0 | actor_getDamageTableValue | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018ded0.c |
+| 2452 | 0x18ded0 | actor_getDamageTableValue | 336 | rest | calls1 | 0018de30 | matched | src/fun_0018db40.c |
 | 2453 | 0x19ef10 | side_pickRouteEvent | 336 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0019ef10.c |
 | 2454 | 0x1a10a0 | gfx_putDrawEnvNoZTest | 336 | rest | calls4 | 001009e8 00100cd8 00101150 0010cee0 | matched | src/fun_001a10a0.c |
 | 2455 | 0x20ebb0 | FUN_0020ebb0 | 336 | rest | calls9,fpu | fptodp 0020c180 0020c2e0 0020c550 0020c600 0020cd00 0020d030 | matched | src/fun_0020ebb0.c |
@@ -2489,8 +2489,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2477 | 0x184ef0 | side_directorBattleStart | 352 | rest | calls7 | 0014a8f0 0017d830 0017d950 0017dac0 00185050 001852a0 001857 | matched | src/fun_00184ef0.c |
 | 2478 | 0x18a9f0 | side_getShiftTarget | 352 | rest | calls1 | 0018a630 | matched | src/fun_0018a9f0.c |
 | 2479 | 0x18bac0 | result_getTeamClearVariant | 352 | rest | calls2 | sides_getB06Mask 0018ba10 | matched | src/fun_0018bac0.c |
-| 2480 | 0x18e020 | actor_getAttackParam | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018e020.c |
-| 2481 | 0x18e180 | actor_getAnimFrameAttr | 352 | rest | calls1 | 0018e310 | matched | src/fun_0018e180.c |
+| 2480 | 0x18e020 | actor_getAttackParam | 352 | rest | calls1,rodata1 | 0018de30 | matched | src/fun_0018db40.c |
+| 2481 | 0x18e180 | actor_getAnimFrameAttr | 352 | rest | calls1 | 0018e310 | matched | src/fun_0018db40.c |
 | 2482 | 0x20c180 | FUN_0020c180 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020bbd0 0020c040 0020c0 | matched | src/fun_0020c180.c |
 | 2483 | 0x20c2e0 | FUN_0020c2e0 | 352 | rest | calls8 | 00101150 001014c8 001017f0 0010cee0 0020be50 0020c040 0020c0 | matched | src/fun_0020c2e0.c |
 | 2484 | 0x20c600 | FUN_0020c600 | 352 | rest | calls3 | 00102810 0010cee0 0020c440 | matched | src/fun_0020c600.c |
