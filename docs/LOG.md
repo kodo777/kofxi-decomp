@@ -1271,3 +1271,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   other than #include. Earlier merges: none had two pack pairs (the 6 merges up to 12-06 all verified MATCH, so none was affected).
 - mergetier.py shows config/merge_review.tsv decisions in a Reviewed column; docs/FILE-SPLITS.md has a "Merged by review (confidence:
   review)" section apart from the evidence-backed files.
+- Full test-batch after these tool changes (filemerge preprocessor lines, mergetier Reviewed column): ALL PASS 217 (~58 min, no permuter
+  running); build/test-batch/last_full.txt = 1b7bfb6d1 2026-12-08.
