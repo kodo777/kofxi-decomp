@@ -401,7 +401,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 389 | 0x3128d0 | math_sinDeg | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
 | 390 | 0x312900 | math_cosDeg | 48 | leaf | rodata1 |  | matched | src/fun_003128d0.c |
 | 391 | 0x3208d0 | scene_GamePlayResetLoadStep | 48 | leaf | - |  | matched | src/fun_003208d0.c |
-| 392 | 0x322180 | director_rewindToBankBase | 48 | leaf | - |  | matched | src/fun_00322180.c |
+| 392 | 0x322180 | director_rewindToBankBase | 48 | leaf | - |  | matched | src/fun_00321f70.c |
 | 393 | 0x324230 | director_setQuadAlpha | 48 | leaf | - |  | matched | src/fun_00324230.c |
 | 394 | 0x328300 | director_ctrlOpWait | 48 | leaf | - |  | matched | src/fun_00328300.c |
 | 395 | 0x328410 | director_spriteOpWait | 48 | leaf | - |  | matched | src/fun_00328410.c |
@@ -847,7 +847,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 835 | 0x20a510 | FUN_0020a510 | 336 | leaf | rodata1 |  | matched | src/fun_0020a510.c |
 | 836 | 0x308520 | stage_allocTextureBuffers | 336 | leaf | - |  | matched | src/fun_00308520.c |
 | 837 | 0x31c880 | gfx_queueMesTextDraw | 336 | leaf | fpu |  | matched | src/fun_0031c880.c |
-| 838 | 0x322030 | director_resetBanks | 336 | leaf | - |  | matched | src/fun_00322030.c |
+| 838 | 0x322030 | director_resetBanks | 336 | leaf | - |  | matched | src/fun_00321f70.c |
 | 839 | 0x12fe90 | FUN_0012fe90 | 352 | leaf | - |  | parked | permuter 2026-11-02: no score-0 candidate (best 100, base score as logged in summary.txt) / batch note: best 97.5%: only old/n register swap (a2/a3) in the first loop differs; tail needs do-while; tried decl order, int copies |
 | 840 | 0x156fc0 | fx_opRampDimLevel | 352 | leaf | fpu |  | matched | src/fun_00156fc0.c |
 | 841 | 0x15c2f0 | fx_resetScreenDimState_2 | 352 | leaf | - |  | matched | src/fun_0015c2f0.c |
@@ -1427,8 +1427,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1415 | 0x30d4a0 | stage_updateAnims | 80 | rest | calls6 | 0030ba60 0030c060 0030c2a0 0030c700 0030d2b0 0030d3f0 | matched | src/fun_0030d4a0.c |
 | 1416 | 0x312740 | net_authErrorDelayLoop | 80 | rest | calls1 | 002099d0 | matched | src/fun_00312740.c |
 | 1417 | 0x31f610 | cam_resetScroll | 80 | rest | calls1 | 0031f4c0 | matched | src/fun_0031f610.c |
-| 1418 | 0x321f90 | director_getCtrlSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f90.c |
-| 1419 | 0x321fe0 | director_getSpriteSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321fe0.c |
+| 1418 | 0x321f90 | director_getCtrlSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f70.c |
+| 1419 | 0x321fe0 | director_getSpriteSlot | 80 | rest | calls1 | 00321f70 | matched | src/fun_00321f70.c |
 | 1420 | 0x322e60 | director_getSpriteDepth | 80 | rest | calls1 | 00322ae0 | matched | src/fun_00322e60.c |
 | 1421 | 0x327ca0 | director_getScriptData | 80 | rest | calls1 | 00321fe0 | matched | src/fun_00327ca0.c |
 | 1422 | 0x3282b0 | FUN_003282b0 | 80 | rest | calls1 | 003239e0 | parked | parked tier 20261125-232259: 77.1% -> 77.1% (no-gain) / batch note: best 77.1%: parked retry 2026-11-26: opt_common_subs off pragma alone on the saved attempt = 62.8% (same 72-byte length, but q is copied to a5 and sum is masked into a2 directly); p->x/p->y copied into locals first = 77.1% (no change); static inline helper taking the ushort sum + p,q = 77.1% (inlined into identical code). Target evaluates sum into a0 and q18/p2 into v1/v0 and moves them, so the args look like temps made before the call. Not tried: pragma + inline helper, pragma + int prototype with an (unsigned short) cast, K&R call, q/p as the same struct type |
