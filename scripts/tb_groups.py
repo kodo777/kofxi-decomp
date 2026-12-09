@@ -23,7 +23,7 @@ MAP = {
     'scripts/progress.py': ['parked'], 'scripts/diffkind.py': ['restart', 'parked', 'permute'],
     'scripts/permport.py': ['stray'],          # runs in every pre-flight; the stray group is the cheapest full pre-flight
     'scripts/tb_groups.py': ['guards'],
-    'scripts/permstats.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
+    'scripts/permstats.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
 def say(*a): print(*a, file=sys.stderr)

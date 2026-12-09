@@ -1285,3 +1285,21 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 12 renames (fn.py rename, make verify MATCH, 250/250 nonmatching compile). Among them, com_inputAttackButton -> com_startJumpOp:
   its direction codes 2/3/9 are up/up-forward/up-back and it ends when airborne. com_stepCounterAttack and
   com_pickCounterAttackType call it, so those names are suspect (left alone).
+
+## 2026-12-09: script dumper (scripts/dumpscripts.py), AI-VM open questions answered
+- scripts/dumpscripts.py reads the disc image in place (its own ISO 9660 reader, the BCC LZ format of file_decompressLzChunk) and
+  writes build/scripts/ (gitignored): per character the CPU AI data and its 256 scripts, the fighter, bullet and effect object
+  scripts, the PLA variants when they differ, common.txt (FIGHT/FIGHTA.BCC input scripts and CPU tables) and stats.txt. 50
+  characters in about 23 s. The object-script word counts (each handler's constant return) decode every script with no stray
+  word.
+- Answers (docs/AI-VM.md):
+  - jump types: pad command 0x30 = input script 13 (632146), which leaves a down in the history, so the four types are jump /
+    hop / hyper hop / super jump;
+  - 0x1000/0x2000 are key functions 6/5 (5th and 6th pad buttons by default, g_3663d0); E is used in 129 command records,
+    mostly supers;
+  - Side.b01 is the team leader (the group 15 op gates Leader DMs);
+  - group-16 bits 4/1 come from the contact handlers (actor_markAttackContact, was FUN_001800f0);
+  - the end modes 3/4 bit is the opponent's anim sub-script step;
+  - group 18: operand 0 is used once in the game, operands 1-10 never.
+- Renamed com_stepCounterAttack -> com_stepJumpResponse and com_pickCounterAttackType -> com_pickJumpResponseType: they pick jump
+  operands 0/1/9/10. make verify MATCH, 250/250 nonmatching compile.

@@ -99,8 +99,19 @@ Input goes through `pad_feedSlotCommand(slot, dir, buttons, frames)`:
   8 forward.
 - dir >= 0x23 plays input script dir-0x23 from gameplay pack 5 entry 5: 0x23 run (dash), 0x24 backstep, 0x30 is used before
   jumps.
-- Buttons are bits 0x100-0x2000. 0x100/0x200/0x400/0x800 are probably A/B/C/D *(inferred: 0x300 with forward/back is the roll,
-  forward+0x400/0x800 a throw)*. 0x1000 and 0x2000 are the two other buttons.
+- Buttons are bits 0x100-0x2000. FUN_001a28b0 maps each of the 8 physical pad buttons to a key function (the key config row
+  g_9cb250, defaults at 0x366400 = {1,2,3,4,6,5,7,12}), and `g_3663d0[function]` gives the bits:
+
+  | Function | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | Bits | 0x100 | 0x200 | 0x400 | 0x800 | 0x2000 | 0x1000 | 0x300 | 0x500 | 0xA00 | 0x1C00 | 0x1400 | none |
+
+  So 0x100-0x800 are A-D (0x300 with forward/back is the roll), and **0x1000 (E here) and 0x2000 (F)** are two more real buttons,
+  on the 5th and 6th pad buttons by default. Command records press E in 129 records over the cast; scripts mostly use them right
+  after a power-gauge condition (supers such as 236236+E). F is in 3 records. Group 4's standalone "F" op (`combo F; end`, 53
+  uses) is probably the taunt *(inferred; not checked against the move it starts)*.
+- A command record's button word can hold several bits (0x500 A|C in 94 records, 0xA00 B|D in 59). com_inputCharCommand then
+  presses one of them at random, unless the record's flag 2 asks for all of them together.
 
 ## How scripts are stored and chosen
 
@@ -191,7 +202,7 @@ runs again every frame after that.
 | 0 | the timer runs out (1 frame) |
 | 1 | an opponent attack comes in range (com_isMemberAttackInRange); latched in 0x238 bit 0x400 for the rest of the script |
 | 2 | as 1, but the script is aborted |
-| 3 | the opponent's +0x498 bit 0x80 is set (latched 0x800) |
+| 3 | the opponent's +0x498 bit 0x80 is set (latched 0x800): their animation sub-script stepped (actor_setAnimSubScript / actor_stepAnimSubScript set it), i.e. the opponent's move reached its next marked frame |
 | 4 | as 3, but the script is aborted |
 
 On its own the op lasts one frame. A wait after it holds it (group 7).
@@ -218,16 +229,21 @@ and Challenge also forces a crouch guard against some of them.
 jump type:
 - 0: held jump;
 - 1: tap (hop);
-- 2: input script 0x30 then a tap;
-- 3: 0x30 then held. *(inferred: hyper hop / super jump)*
+- 2: input script 0x30 then a tap: hyper hop;
+- 3: 0x30 then held: super jump.
+
+Pad command 0x30 is input script 13, 6-3-2-1-4-6 (build/scripts/common.txt). That puts a down input in the history just before
+the up press, which is what turns a jump into a hyper hop or super jump. In the scripts all four types are used, in about equal
+numbers (77-135 per operand).
 
 It does nothing while the actor is airborne (+0x490 bit 0x2000). The timer is 6 frames. com_checkJumpOpDone ends the op when:
 - the actor is airborne;
 - for back jumps, the actor is in a run state;
 - or the timer has run out five times.
 
-com_stepCounterAttack also calls this op with operands from com_pickCounterAttackType (0-3 or 7-10). So those "counter attacks"
-are jumps over the threat, and their names are suspect.
+com_stepJumpResponse (was com_stepCounterAttack) also calls this op, for the guard response chosen by com_chooseGuardResponse.
+com_pickJumpResponseType (was com_pickCounterAttackType) returns 0-3, so +0x240 holds 2-5. That gives operands 0, 1, 9, 10: jump
+up, jump forward, super jump up, super jump forward. The weights depend on the attacker's move class.
 
 **Group 4, button pairs (0x30-0x3E).** com_startComboOp is a thunk to com_inputComboCommand. The op first feeds neutral, then:
 
@@ -235,10 +251,10 @@ are jumps over the threat, and their names are suspect.
 |---|---|
 | 0 | forward + 0x400 (C: throw?) |
 | 1 | forward + 0x800 (D: throw?) |
-| 2 | 0x2000 |
+| 2 | F (0x2000), probably the taunt |
 | 3, 6 | forward + A+B (forward roll) |
 | 4, 7 | back + A+B (back roll) |
-| 5, 8 | 0x1000 |
+| 5, 8 | E (0x1000) |
 | 9 | A+C (0x500) |
 | 10 | B+D (0xA00) |
 | 11-14 | neutral only |
@@ -335,8 +351,8 @@ pass the done handler returns 2 and the next op runs in the same frame. Group 16
 
 | Group | n | Passes when |
 |---|---|---|
-| 11 member value | 0 | side_isMemberFieldNonPositive(own side) |
-|  | 1 | own side `h30[current member]` <= 0 (field meaning unknown) |
+| 11 member value | 0 | side_isMemberFieldNonPositive(own side) (used once) |
+|  | 1 | own side `h30[current member]` <= 0 (never used, so Side.h30 stays unexplained here) |
 | 12 random | 0-3 | a 1 in 2, 4, 8 or 16 chance |
 |  | 4-6 | a 3 in 4, 7 in 8 or 15 in 16 chance |
 | 13 health (max 112) | 0 / 1 | own <= opponent / own >= opponent |
@@ -344,15 +360,24 @@ pass the done handler returns 2 and the next op runs in the same frame. Group 16
 |  | 5-7 | own < 84 / 56 / 28 |
 | 14 gauge | 0-4 | power gauge (Side.i38) >= 1-5 stocks (x112) |
 |  | 5-6 | skill gauge (Side.i3c) >= 1-2 stocks |
-| 15 team | 0 / 1 | own / opponent side: `b01 == b03` (current member is the side's b01 member); always passes when playStyle != 0 |
+| 15 team | 0 / 1 | own / opponent side: `b01 == b03`, the fighter on point is the team **leader** (b01 = leader index). Always passes when playStyle != 0. Operand 0 is used 165 times. 93 of those are followed by `need power>=2`, most of the rest directly by an E super command, so it gates the Leader Desperation Move *(inferred)*. |
 |  | 2-7 | own remaining members >= 3, >= 2, >= 2, < 3, < 2, < 2 |
 |  | 8-13 | the same for the opponent |
-| 16 situation | 0-3 | 0x238 bit set: 1 (own +0x494 bit 0x80000), 2 (opponent +0x494 bit 0x200), 4 (own +0x494 bit 0x20000), 0x10 (opponent +0x530 bit 0x10000) |
+| 16 situation | 0-3 | 0x238 bit set (sources below the table) |
 |  | 4-7 | the same bits clear |
 | 17 time | 0-4 | round timer `g_415c60` <= 50 / 40 / 30 / 20 / 10 |
-| 18 flag | 0 | 0x238 bit 0x20000 (own +0x494 bit 0x1000000) set |
+| 18 flag | 0 | 0x238 bit 0x20000 (own +0x494 bit 0x1000000) set. Used once in the whole game. |
 |  | 1 | returns 0 either way, and fails only when the flag is set |
-|  | 2-10 | unused: no case, so the return value is undefined and +0x234 is unchanged |
+|  | 2-10 | no case, so the return value is undefined and +0x234 is unchanged. Never used: no script in the game uses operands 1-10 (build/scripts/stats.txt). |
+
+Group 16 bits, as com_updateSituationFlags collects them:
+
+| 0x238 bit | Source | Meaning |
+|---|---|---|
+| 1 (856 uses) | own +0x494 bit 0x80000 | set in the contact handlers when actor_isActivationUsable fails. Scripts use it as a confirm after an attack, followed by `need power>=2` (68), `need power>=1` (57), a random chance or a skip, then a special or super. |
+| 4 (538 uses) | own +0x494 bit 0x20000 | set together with 0x40000 by actor_markAttackContact (0x1800F0, was FUN_001800f0) on every contact of the own attack. It is the hit/guard confirm before chaining specials, and com_checkInputOpDone needs it, with 0x8000000, for a shift. |
+| 2 (31 uses) | opponent +0x494 bit 0x200 | set by a group of state entry handlers (g_3631c0 slots 32-47) *(meaning of those states not established)* |
+| 0x10 (4 uses) | opponent +0x530 bit 0x10000 | contact result bit set in a hit-table handler (0x17FED0) when the outcome class is 3, 4 or 6 |
 
 The random condition rolls once per op (0x238 bit 8) and returns the stored result afterwards.
 
@@ -413,12 +438,36 @@ separate job.
 | 0x13D8C0 | FUN_0013d8c0 | com_pickClassScript | likely |
 | 0x13D540 | FUN_0013d540 | com_calcAiLevel | likely |
 
-Open questions:
-- the meaning of opponent +0x498 bit 0x80 (end modes 3/4);
-- the situation bits of group 16;
-- Side.h30 and b01;
-- the jump types of group 3;
-- the buttons 0x1000/0x2000;
-- whether any script uses group 18 operands 2-10.
+## Script dump (scripts/dumpscripts.py)
 
-A dump of the scripts themselves (gameplay pack 5 and the character resources) would answer most of these.
+`python3 -I scripts/dumpscripts.py [--iso PATH] [--chara ID,...]` reads the disc image (default ../kofxips2/original/kofxi.iso
+or $KOFXI_ISO; a small read-only ISO 9660 reader, nothing is extracted). It writes build/scripts/, which is gitignored: game data
+is never committed.
+- Per character, `<id>_<NAME>/`:
+  - cpu.txt: range table, command list with the decoded command records (motion in numpad notation + buttons, move id), random
+    rows, class records, reaction table, and the 256 scripts with the mnemonics of this doc;
+  - moves_fighter/bullet/effect.txt: object scripts split into frame steps, with the g_opTable handler names and their argument
+    words;
+  - `*_a.txt`: the PLA/PLA2 variant, read when g_settings.opt0 = 1, written only when it differs. That is 10 characters' AI
+    data, e.g. Ash's range rows for CHICK.
+- common.txt: FIGHT.BCC and FIGHTA.BCC (pack slot 5; the LZ format of file_decompressLzChunk). It holds the input scripts
+  (entry 5) and the CPU parameter and decision tables (entries 9 and 10).
+- stats.txt: opcode use over the cast.
+
+Formats it relies on, all from the code:
+- UNI file = the char resource blob of FUN_0018ec60 (u32 count, `type<<24 | offset` words). Type 18 is the AI block, 1 the
+  parameter tables (sub-table 4 = 22-byte command records, actor_loadCharCmdEntry), 4/6/8 the fighter/bullet/effect script
+  tables, 5/7/9 their anim index tables.
+- AI block: an 8-entry variant table (only entry 0 used); sub-list sizes 48x72 range bytes, 48 commands, 16 random rows,
+  256 class records, 255 reaction rows, 256 scripts (the directory header is the count).
+- Object script word counts per op are the handlers' constant return values (every handler has one; 0x28/0x5C end the frame
+  step, 0x29/0x30 may delete). They decode every script of every character with no stray word.
+- Character names come from the fixed-width table at 0x3998F0: 48 names, assumed in id order. Ids 0x30 and 0x31 (no name, no
+  AI block) are CHR30/CHR31.
+
+Still open:
+- Side.h30 (no script uses that test);
+- what opponent +0x494 bit 0x200 means (the states that set it);
+- the exact rule behind own +0x494 bit 0x80000 (actor_isActivationUsable);
+- whether F (0x2000) is the taunt;
+- what g_settings.opt0 selects (FIGHTA/PLA: the slot-object count also halves, com_applyGuardInput).
