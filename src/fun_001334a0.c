@@ -16,7 +16,7 @@ extern char s_35d840[];
 extern char *g_415608;
 extern unsigned char g_4159a0[];
 
-extern void FUN_0019f340(char *s, int n);
+extern void gfx_bindTextureStub(char *s, int n);
 extern void gfx_setSpriteSlotPalette(int a, char *b);
 extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, float z);
 extern void gfx_addSpriteEntryEx(EL *l, short a1, short a2, short a3, float f0,
@@ -56,7 +56,7 @@ void scene_CharaSelectPortraitTask(int *arg)
     idx = g_4159a0[kind];
     if (idx != 255) {
         t = (idx & 0x3f) + 7;
-        FUN_0019f340(s_35d840, 360);
+        gfx_bindTextureStub(s_35d840, 360);
         if (idx >= 41) {
             gfx_setSpriteSlotPalette(t - 1, g_415608 + ((idx - 1) << 9));
         } else {

@@ -14,8 +14,8 @@ extern unsigned short g_415960;
 extern short g_415968, g_41596a, g_415978, g_41597a;
 extern unsigned short g_415980[];
 extern signed char g_35c4a0[];
-extern void FUN_0019f340(char *);
-extern void FUN_0019f330(int);
+extern void gfx_bindTextureStub(char *);
+extern void gfx_setPaletteFormatStub(int);
 extern void FUN_0019f310(int, int);
 extern int director_isCtrlDone(int, int);
 extern int director_isCtrlActive(int, int);
@@ -35,8 +35,8 @@ void scene_CharaSelectDirectorLoop(void)
     switch (g_415958) {
     case 0:
         side_resetByMode();
-        FUN_0019f340(s_35d840);
-        FUN_0019f330(0);
+        gfx_bindTextureStub(s_35d840);
+        gfx_setPaletteFormatStub(0);
         gfx_setKeyedTableEntry(0x100, 0x100, g_415608);
         gfx_setKeyedTableEntry(0x200, 0x100, g_415608 + 0xA00);
         FUN_0019f310(7, 0x10);

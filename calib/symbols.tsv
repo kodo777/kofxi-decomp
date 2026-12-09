@@ -162,9 +162,9 @@
 0x3660AC	g_3660ac	-
 0x3660B2	g_3660b2	-
 0x9BD540	g_9bd540	-
-0x19F750	FUN_0019f750	-
-0x19F330	FUN_0019f330	-
-0x19F320	FUN_0019f320	-
+0x19F750	gfx_registerImageStub	guess
+0x19F330	gfx_setPaletteFormatStub	guess
+0x19F320	gfx_uploadPaletteStub	likely
 0x19B800	gfx_setStringColor	guess
 0x9BACE8	g_9bace8	-
 0x3dd6d8	s_3dd6d8	-
@@ -2428,7 +2428,7 @@
 0x3def38	s_3def38	-
 0x9bd568	g_9bd568	-
 0x19c060	gfx_stepUploadMesImage	guess
-0x19f340	FUN_0019f340	-
+0x19f340	gfx_bindTextureStub	guess
 0x19f310	FUN_0019f310	-
 0x9bd0a8	g_9bd0a8	-
 0x9bd0a0	g_9bd0a0	-
@@ -5114,3 +5114,7 @@
 0x19d180	actor_setFlagFCBit5	likely
 0x342e60	net_getMatchRule	guess
 0x19f6c0	pad_getScene06RequestStub	likely
+0x19f4e0	gfx_setDarkenLevelStub	likely
+0x19f500	gfx_beginDarkenStub	guess
+0x19f4f0	gfx_endDarkenStub	guess
+0x19f290	gfx_setDrawFlagsStub	guess

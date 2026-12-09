@@ -15,7 +15,7 @@ extern unsigned char g_9bd578;
 extern signed char g_9bd4f8;
 extern signed char file_stepLoadMesFile(char *s, int n);
 extern signed char gfx_stepUploadMesImage(char *p, int a, int b, int c);
-extern void FUN_0019f340(char *p);
+extern void gfx_bindTextureStub(char *p);
 extern void FUN_0019f310(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
 
@@ -67,7 +67,7 @@ void FUN_0019ba00(void *arg)
         if (r == 1) {
             g_9bd520 = g_9bd4e0;
             g_9bd4e0 = 0;
-            FUN_0019f340(P530);
+            gfx_bindTextureStub(P530);
             FUN_0019f310(0, 6);
             st[1] = 0x40;
         }
@@ -98,7 +98,7 @@ void FUN_0019ba00(void *arg)
             g_9bd4e0 = 0;
             pool_freeBlockCoalesce(g_9bd520);
             g_9bd520 = 0;
-            FUN_0019f340(P530);
+            gfx_bindTextureStub(P530);
             FUN_0019f310(0, 6);
             st[1] = 0x50;
         }

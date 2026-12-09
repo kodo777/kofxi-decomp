@@ -1031,8 +1031,8 @@ void gfx_drawPolygonVertsStub(void);                                            
 void gfx_drawPolygonVerts2dStub(void);                                                                   /* 0x19F460 */
 float f32_roundAwayFromZero(float);                                                        /* 0x19F470 */
 float math_truncFloat(float);                                                                 /* 0x19F4D0 */
-void FUN_0019f4f0(void);                                                                   /* 0x19F4F0 */
-void FUN_0019f500(void);                                                                   /* 0x19F500 */
+void gfx_endDarkenStub(void);                                                                   /* 0x19F4F0 */
+void gfx_beginDarkenStub(void);                                                                   /* 0x19F500 */
 void gfx_pollTextureLoadStub(void);                                                                   /* 0x19F550 */
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *mem_setBlocks32(void *, int, int);                                                      /* 0x19F5C0 */

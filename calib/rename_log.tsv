@@ -2729,3 +2729,11 @@
 1796808554	sym	FUN_0019d180	actor_setFlagFCBit5	fn.py rename 0x19d180
 1796808971	sym	FUN_00342e60	net_getMatchRule	fn.py rename 0x342e60
 1796809379	sym	FUN_0019f6c0	pad_getScene06RequestStub	fn.py rename 0x19f6c0
+1796809830	sym	FUN_0019f320	gfx_uploadPaletteStub	fn.py rename 0x19f320
+1796809830	sym	FUN_0019f330	gfx_setPaletteFormatStub	fn.py rename 0x19f330
+1796809830	sym	FUN_0019f340	gfx_bindTextureStub	fn.py rename 0x19f340
+1796809830	sym	FUN_0019f4e0	gfx_setDarkenLevelStub	fn.py rename 0x19f4e0
+1796809830	sym	FUN_0019f500	gfx_beginDarkenStub	fn.py rename 0x19f500
+1796809830	sym	FUN_0019f4f0	gfx_endDarkenStub	fn.py rename 0x19f4f0
+1796809830	sym	FUN_0019f750	gfx_registerImageStub	fn.py rename 0x19f750
+1796809831	sym	FUN_0019f290	gfx_setDrawFlagsStub	fn.py rename 0x19f290

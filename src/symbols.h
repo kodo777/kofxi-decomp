@@ -160,9 +160,9 @@ extern char           s_3660a8[];     /* 0x3660A8 */
 extern unsigned short g_3660ac;       /* 0x3660AC */
 extern short          g_3660b2;       /* 0x3660B2 */
 extern char           g_9bd540[];     /* 0x9BD540 */
-int  FUN_0019f750(char *a, char *b);  /* 0x19F750 */
-void FUN_0019f330(int a);             /* 0x19F330 */
-void FUN_0019f320(int a, int b, char *c);  /* 0x19F320 */
+int  gfx_registerImageStub(char *a, char *b);  /* 0x19F750 */
+void gfx_setPaletteFormatStub(int a);             /* 0x19F330 */
+void gfx_uploadPaletteStub(int a, int b, char *c);  /* 0x19F320 */
 void scene_TitleMenuExit(int a);              /* 0x17B830 */
 extern char g_9bd538[];                /* 0x9BD538 */
 extern char s_366230[];                /* 0x366230 */

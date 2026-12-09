@@ -21,7 +21,7 @@ typedef struct {
 typedef struct { int *p; unsigned int n; } Out;
 
 extern void gfx_loadImagePalette(Img *a, int b, int c);
-extern void FUN_0019f340(Out *a);
+extern void gfx_bindTextureStub(Out *a);
 extern void gfx_setTextureInfoStub(int a, int b, int c, int d, int e);
 extern void gfx_loadTextureStub(int a, int b, int c, int d);
 extern int gfx_pollTextureLoadStub(Out *a);
@@ -66,7 +66,7 @@ int FUN_0019c130(Img *a, Out *b, int c, int d, int e)
             flags |= 0x700;
             break;
         }
-        FUN_0019f340(b);
+        gfx_bindTextureStub(b);
         for (i = 0, k = d + e; i < b->n; i++) {
             gfx_setTextureInfoStub(g_9bd4e8 + i * 36, (int)a + a->off + i * stride, flags, a->w, a->h);
             gfx_loadTextureStub(g_9bd4f0 + i * 12, g_9bd4e8 + i * 36, i + k, 0x40800000);

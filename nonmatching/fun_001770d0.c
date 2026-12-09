@@ -14,7 +14,7 @@ extern unsigned char g_9babe0[];
 extern unsigned char g_9baf70[];
 extern int g_9ba380[];
 extern int g_9ba7d8;
-extern void FUN_0019f340(void *p);
+extern void gfx_bindTextureStub(void *p);
 extern void FUN_0019f390(int i);
 extern int result_isTimeBudgetSpent(int a);
 extern void result_freeHeapPtr(void *p);
@@ -51,7 +51,7 @@ void FUN_001770d0(void)
             }
             if (e[0] != 0) {
                 int n;
-                FUN_0019f340(e);
+                gfx_bindTextureStub(e);
                 if (i == g_363800) {
                     s3 = g_9ba7b8;
                 }

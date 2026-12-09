@@ -87,13 +87,13 @@ void scene_HowToDirectorTask(int a)
             pw = w0;
             ps = sh4;
             for (; j < 4; j++) {
-                FUN_0019f750((char *)*pw, s_3d16c0);
-                FUN_0019f330(g_3d16c4);
-                FUN_0019f320(*ps, g_3d16ca, g_1dcf0a0);
+                gfx_registerImageStub((char *)*pw, s_3d16c0);
+                gfx_setPaletteFormatStub(g_3d16c4);
+                gfx_uploadPaletteStub(*ps, g_3d16ca, g_1dcf0a0);
                 pw++;
                 ps++;
             }
-            FUN_0019f340(s_3d16b8);
+            gfx_bindTextureStub(s_3d16b8);
             for (i = 0; i < 9; i++) {
                 FUN_0019f310(i, tbl9[i]);
             }

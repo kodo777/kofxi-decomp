@@ -11,8 +11,8 @@ extern int g_35e810, g_35e814, g_35e818, g_35e81c, g_35e820, g_35e824;
 extern Kf g_35e82c[];
 extern Kf g_35e830[];
 extern Kf g_35e82e[], g_35e832[], g_35e836[];
-extern void FUN_0019f340(char *s);
-extern void FUN_0019f290(int n);
+extern void gfx_bindTextureStub(char *s);
+extern void gfx_setDrawFlagsStub(int n);
 
 /* FUN_00153930 0x153930, 1424 bytes */
 #pragma push
@@ -49,8 +49,8 @@ void FUN_00153930(unsigned char alpha)
     s7 -= s1;
     s8 -= s6;
     col = (alpha << 24) | 0xffffff;
-    FUN_0019f340(s_35e7c0);
-    FUN_0019f290(0x2000);
+    gfx_bindTextureStub(s_35e7c0);
+    gfx_setDrawFlagsStub(0x2000);
     for (i = 0; i < 7; i++) {
         int cx, cy, j;
         int hw, hh;

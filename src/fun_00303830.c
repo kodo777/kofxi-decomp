@@ -3,9 +3,9 @@ extern void FUN_00303b20(char *a);
 extern void FUN_00304b30(float *a, int b, int c);
 
 extern int fptodp(float f);
-extern void FUN_0019f4e0(int a);
-extern void FUN_0019f290(int a);
-extern void FUN_0019f340(int a);
+extern void gfx_setDarkenLevelStub(int a);
+extern void gfx_setDrawFlagsStub(int a);
+extern void gfx_bindTextureStub(int a);
 extern void FUN_0019f370(int a);
 extern void gfx_drawWorldVerts(char *a, int b, int c, int d);
 
@@ -15,8 +15,8 @@ void gfx_drawPrimQueue(void)
 {
     int i;
     if (g_9bd9c8 & 2) {
-        FUN_0019f4e0(fptodp(*(float *)&g_9bd9c0));
-        FUN_0019f500();
+        gfx_setDarkenLevelStub(fptodp(*(float *)&g_9bd9c0));
+        gfx_beginDarkenStub();
     }
     for (i = 0; i < (unsigned short)g_1d11530; i++) {
         char *p = *(char **)&g_1d11540[i];
@@ -24,11 +24,11 @@ void gfx_drawPrimQueue(void)
             switch (*(unsigned char *)(p + 0x8b)) {
             case 0:
                 if (*(int *)(p + 0x78) == 0) {
-                    FUN_0019f290(0);
+                    gfx_setDrawFlagsStub(0);
                 } else {
-                    FUN_0019f290(0x2000);
+                    gfx_setDrawFlagsStub(0x2000);
                 }
-                FUN_0019f340(*(int *)(p + 4));
+                gfx_bindTextureStub(*(int *)(p + 4));
                 FUN_0019f370(*(short *)(p + 0x80));
                 gfx_drawWorldVerts(p + 8, 4, *(int *)(p + 0x7c), 0);
                 break;
@@ -63,6 +63,6 @@ void gfx_drawPrimQueue(void)
         }
     }
     if (g_9bd9c8 & 2) {
-        FUN_0019f4f0();
+        gfx_endDarkenStub();
     }
 }

@@ -136,7 +136,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 124 | 0x19eae0 | side_keepWinnerStub | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
 | 125 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
 | 126 | 0x19f280 | FUN_0019f280 | 16 | leaf | - |  | matched | src/fun_0019f280.c |
-| 127 | 0x19f290 | FUN_0019f290 | 16 | leaf | - |  | matched | src/fun_0019f290.c |
+| 127 | 0x19f290 | gfx_setDrawFlagsStub | 16 | leaf | - |  | matched | src/fun_0019f290.c |
 | 128 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
 | 129 | 0x19f2b0 | gfx_setRenderStateStub | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
 | 130 | 0x19f2c0 | FUN_0019f2c0 | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
@@ -145,7 +145,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 133 | 0x19f2f0 | FUN_0019f2f0 | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
 | 134 | 0x19f300 | debug_nameStub | 16 | leaf | - |  | matched | src/fun_0019f300.c |
 | 135 | 0x19f310 | FUN_0019f310 | 16 | leaf | - |  | matched | src/fun_0019f310.c |
-| 136 | 0x19f340 | FUN_0019f340 | 16 | leaf | - |  | matched | src/fun_0019f340.c |
+| 136 | 0x19f340 | gfx_bindTextureStub | 16 | leaf | - |  | matched | src/fun_0019f340.c |
 | 137 | 0x19f350 | gfx_setTextureInfoStub | 16 | leaf | - |  | matched | src/fun_0019f350.c |
 | 138 | 0x19f360 | gfx_loadTextureStub | 16 | leaf | - |  | matched | src/fun_0019f360.c |
 | 139 | 0x19f370 | FUN_0019f370 | 16 | leaf | - |  | matched | src/fun_0019f370.c |
@@ -165,9 +165,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 153 | 0x19f450 | gfx_submitWorldVertsFlippedStub | 16 | leaf | - |  | matched | src/fun_0019f450.c |
 | 154 | 0x19f460 | gfx_drawPolygonVerts2dStub | 16 | leaf | - |  | matched | src/fun_0019f460.c |
 | 155 | 0x19f4d0 | math_truncFloat | 16 | leaf | fpu |  | matched | src/fun_0019f4d0.c |
-| 156 | 0x19f4e0 | FUN_0019f4e0 | 16 | leaf | - |  | matched | src/fun_0019f4e0.c |
-| 157 | 0x19f4f0 | FUN_0019f4f0 | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
-| 158 | 0x19f500 | FUN_0019f500 | 16 | leaf | - |  | matched | src/fun_0019f500.c |
+| 156 | 0x19f4e0 | gfx_setDarkenLevelStub | 16 | leaf | - |  | matched | src/fun_0019f4e0.c |
+| 157 | 0x19f4f0 | gfx_endDarkenStub | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
+| 158 | 0x19f500 | gfx_beginDarkenStub | 16 | leaf | - |  | matched | src/fun_0019f500.c |
 | 159 | 0x19f550 | gfx_pollTextureLoadStub | 16 | leaf | - |  | matched | src/fun_0019f550.c |
 | 160 | 0x19f560 | FUN_0019f560 | 16 | leaf | - |  | matched | src/fun_0019f560.c |
 | 161 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
@@ -967,10 +967,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 955 | 0x17c0a0 | scene_NameEntryInit | 528 | scene-d1 | calls2 | 0017c330 0017c410 | matched | src/fun_0017c0a0.c |
 | 956 | 0x14ca70 | slots_clearEntry | 128 | scene-d2 | - |  | matched | src/fun_0014ca70.c |
 | 957 | 0x19f5b0 | mem_setWords | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f5b0.c |
-| 958 | 0x19f750 | FUN_0019f750 | 16 | scene-d2 | - |  | matched | src/fun_0019f750.c |
+| 958 | 0x19f750 | gfx_registerImageStub | 16 | scene-d2 | - |  | matched | src/fun_0019f750.c |
 | 959 | 0x19b800 | gfx_setStringColor | 16 | scene-d2 | - |  | matched | src/fun_0019b800.c |
-| 960 | 0x19f330 | FUN_0019f330 | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
-| 961 | 0x19f320 | FUN_0019f320 | 16 | scene-d2 | - |  | matched | src/fun_0019f320.c |
+| 960 | 0x19f330 | gfx_setPaletteFormatStub | 16 | scene-d2 | - |  | matched | src/fun_0019f330.c |
+| 961 | 0x19f320 | gfx_uploadPaletteStub | 16 | scene-d2 | - |  | matched | src/fun_0019f320.c |
 | 962 | 0x171810 | FUN_00171810 | 672 | scene-d2 | calls2 | 001717c0 00171ad0 | parked | parked tier 20261125-195908: 99.9% (structural 2 non-register, 0 register of 166 words) -> permuter / batch note: best 99.9%: two fixes: FUN_001717c0 gets a (not a*0x1f; the callee's a*31 was only the index CSE) and #pragma push/opt_addtogetherconstantpartsoftreeexpressions off/pop, which fixes the prologue moves and the x-load operand order (without the pragma: 3 words). Only left: prologue 'addiu s2,s1,0x1c' (tab) and 'addiu s3,s1,0x11e' (tab2) come out in swapped order. Declaring p2 before p3 swaps s2/s3 throughout the loops instead. Untried: declare r/p2/p3 in other orders, init p2/p3 after the call, or drop p3 and use s->tab2 directly in cases 3/default. Near-register-only: a permuter candidate. |
 | 963 | 0x19f590 | mem_setBytes | 16 | scene-d2 | calls1 | 001272d8 | matched | src/fun_0019f590.c |
 | 964 | 0x1785c0 | result_setId | 16 | scene-d2 | - |  | matched | src/fun_001785c0.c |

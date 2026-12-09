@@ -3,7 +3,7 @@
 extern void FUN_00173c20(int *p);
 
 extern int fptodp(float f);                /* 0x1224C0 */
-extern void FUN_0019f4e0(int a);            /* 0x19F500 */
+extern void gfx_setDarkenLevelStub(int a);            /* 0x19F500 */
 extern void FUN_001a0560(void);            /* 0x12FFF0 */
 
 /* actor_flushDrawQueue 0x1739C0, 256 bytes */
@@ -21,12 +21,12 @@ void actor_flushDrawQueue(void)
             FUN_001a0560();
         }
         if (g_9bd9c8 & 1) {
-            FUN_0019f4e0(fptodp(*(float *)&g_9bd9c0));
-            FUN_0019f500();
+            gfx_setDarkenLevelStub(fptodp(*(float *)&g_9bd9c0));
+            gfx_beginDarkenStub();
         }
         FUN_00173c20(obj);
         if (g_9bd9c8 & 2) {
-            FUN_0019f4f0();
+            gfx_endDarkenStub();
         }
         i++;
         p++;
