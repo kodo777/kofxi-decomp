@@ -26,8 +26,10 @@ extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern int actor_requestSpriteAnim(unsigned char, int *);
 extern void fx_addFollowObject(Task *, int, int);
 
-/* FUN_00159c50 0x159C50, 352 bytes */
-Task *FUN_00159c50(int a0, Task *o, A159c50 *a)
+/* fx_cmdSpawnFollowAnim41to44 0x159C50, 352 bytes */
+/* desc: Effect command handler for commands 45 to 48 and 82 to 84 (table at 0x35ea20) that spawns a follow script effect with
+ * sprite animation 41 to 44, using the +3 palette variant for the second range. */
+Task *fx_cmdSpawnFollowAnim41to44(int a0, Task *o, A159c50 *a)
 {
     S159c50 *s = ((S159c50 *)o->work);
     Task *r;

@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f2d0 0x19F2D0, 16 bytes */
-void FUN_0019f2d0(void)
+/* gfx_beginOverlayDrawStub 0x19F2D0, 16 bytes */
+/* desc: Empty stub that the TOOL_BACK tasks call first, before setting the draw offset and submitting their quads. */
+void gfx_beginOverlayDrawStub(void)
 {
 }

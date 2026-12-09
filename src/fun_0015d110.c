@@ -23,8 +23,8 @@ extern signed char g_9b4070[];
 extern void gfx_makeVertex(float *d, float x, int w, float y, float z);
 extern unsigned char gfx_stepQuadSideColor();
 extern void FUN_0015cde0();
-extern void FUN_0019f2f0();
-extern void FUN_0019f400();
+extern void gfx_setDrawOffsetStub();
+extern void gfx_drawVertexStripStub();
 extern void FUN_0019f430();
 void fx_createToolBackStripeTask(float arg, signed char side);
 void fx_toolBackTask(int *arg);
@@ -98,13 +98,13 @@ void fx_toolBackTask(int *arg)
         }
         FUN_0015cde0(m0, o, 0);
         FUN_0015cde0(m1, o, 1);
-        FUN_0019f2d0();
-        FUN_0019f2f0(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
+        gfx_beginOverlayDrawStub();
+        gfx_setDrawOffsetStub(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
         FUN_0019f430(0);
-        FUN_0019f400(m0, 4);
-        FUN_0019f400(m1, 4);
+        gfx_drawVertexStripStub(m0, 4);
+        gfx_drawVertexStripStub(m1, 4);
         FUN_0019f420();
-        FUN_0019f2e0();
+        gfx_endOverlayDrawStub();
         if (o->b49-- < 0) {
             o->b49 = 4;
             switch (o->b4a) {

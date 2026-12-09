@@ -2,8 +2,8 @@
 #include "camera.h"
 
 extern unsigned char gfx_stepQuadSideColor();
-extern void FUN_0019f2f0();
-extern void FUN_0019f400();
+extern void gfx_setDrawOffsetStub();
+extern void gfx_drawVertexStripStub();
 extern void FUN_0019f430();
 extern char g_9b4074;
 
@@ -46,12 +46,12 @@ void fx_toolBackStripeTask(int *arg)
         if ((unsigned char)t) {
             o->b4a = -o->b4a;
         }
-        FUN_0019f2d0();
-        FUN_0019f2f0(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
+        gfx_beginOverlayDrawStub();
+        gfx_setDrawOffsetStub(0, (g_cam.viewRight + g_cam.viewLeft) / 2, 0, 0);
         FUN_0019f430(1);
-        FUN_0019f400(o, 4);
+        gfx_drawVertexStripStub(o, 4);
         FUN_0019f420();
-        FUN_0019f2e0();
+        gfx_endOverlayDrawStub();
         if (o->b49-- < 0) {
             task_destroy(arg);
         }

@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f2e0 0x19F2E0, 16 bytes */
-void FUN_0019f2e0(void)
+/* gfx_endOverlayDrawStub 0x19F2E0, 16 bytes */
+/* desc: Empty stub that the TOOL_BACK tasks call last, after submitting their quads. */
+void gfx_endOverlayDrawStub(void)
 {
 }

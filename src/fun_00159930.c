@@ -9,8 +9,10 @@ extern Task *fx_createEffectTask(Task *, int, void *, int, int, int);
 extern void actor_requestSpriteAnim(int, void *);
 extern void fx_addFollowObject(Task *, short, short);
 
-/* FUN_00159930 0x159930, 320 bytes */
-Task *FUN_00159930(int a0, Task *o, A159930 *a)
+/* fx_cmdSpawnFollowAnim32to33 0x159930, 320 bytes */
+/* desc: Effect command handler for commands 39 and 40 (table at 0x35ea20) that spawns a follow script effect at a facing-adjusted
+ * offset with sprite animation command-7 (32 or 33). */
+Task *fx_cmdSpawnFollowAnim32to33(int a0, Task *o, A159930 *a)
 {
     S159930 *s = ((S159930 *)o->work);
     Task *r;

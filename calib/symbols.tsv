@@ -5172,3 +5172,11 @@
 0x19c9e0	actor_setEntry100Type647Dur600	likely
 0x158fb0	fx_opSetOwnerFlags10ClearOppSlot	likely
 0x19f740	side_onJoinStub	likely
+0x159380	fx_cmdSpawnFollowAnim19to20	likely
+0x159930	fx_cmdSpawnFollowAnim32to33	likely
+0x159c50	fx_cmdSpawnFollowAnim41to44	likely
+0x159db0	fx_cmdSpawnFollowAnim46	likely
+0x19f2d0	gfx_beginOverlayDrawStub	guess
+0x19f2e0	gfx_endOverlayDrawStub	guess
+0x19f2f0	gfx_setDrawOffsetStub	guess
+0x19f400	gfx_drawVertexStripStub	guess

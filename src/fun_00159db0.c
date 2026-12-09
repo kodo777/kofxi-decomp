@@ -25,8 +25,10 @@ extern void actor_requestSpriteAnim(int a, void *p);
 extern void fx_addFollowObject(Obj *o, int a, int b);
 extern char g_35e9b0[];
 
-/* FUN_00159db0 0x159DB0, 320 bytes */
-Obj *FUN_00159db0(int arg0, Obj *arg1, Obj *arg2)
+/* fx_cmdSpawnFollowAnim46 0x159DB0, 320 bytes */
+/* desc: Effect command handler for command 49 (table at 0x35ea20) that spawns a follow script effect at a facing-adjusted offset
+ * with sprite animation command-3 (46). */
+Obj *fx_cmdSpawnFollowAnim46(int arg0, Obj *arg1, Obj *arg2)
 {
     Obj *r;
     int x;

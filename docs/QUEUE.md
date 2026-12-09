@@ -140,9 +140,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 128 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
 | 129 | 0x19f2b0 | gfx_setRenderStateStub | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
 | 130 | 0x19f2c0 | FUN_0019f2c0 | 16 | leaf | - |  | matched | src/fun_0019f2c0.c |
-| 131 | 0x19f2d0 | FUN_0019f2d0 | 16 | leaf | - |  | matched | src/fun_0019f2d0.c |
-| 132 | 0x19f2e0 | FUN_0019f2e0 | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
-| 133 | 0x19f2f0 | FUN_0019f2f0 | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
+| 131 | 0x19f2d0 | gfx_beginOverlayDrawStub | 16 | leaf | - |  | matched | src/fun_0019f2d0.c |
+| 132 | 0x19f2e0 | gfx_endOverlayDrawStub | 16 | leaf | - |  | matched | src/fun_0019f2e0.c |
+| 133 | 0x19f2f0 | gfx_setDrawOffsetStub | 16 | leaf | - |  | matched | src/fun_0019f2f0.c |
 | 134 | 0x19f300 | debug_nameStub | 16 | leaf | - |  | matched | src/fun_0019f300.c |
 | 135 | 0x19f310 | FUN_0019f310 | 16 | leaf | - |  | matched | src/fun_0019f310.c |
 | 136 | 0x19f340 | gfx_bindTextureStub | 16 | leaf | - |  | matched | src/fun_0019f340.c |
@@ -157,7 +157,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 145 | 0x19f3d0 | gfx_endPrimStub | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
 | 146 | 0x19f3e0 | gfx_submitWorldVertsStub | 16 | leaf | - |  | matched | src/fun_0019f3e0.c |
 | 147 | 0x19f3f0 | FUN_0019f3f0 | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
-| 148 | 0x19f400 | FUN_0019f400 | 16 | leaf | - |  | matched | src/fun_0019f400.c |
+| 148 | 0x19f400 | gfx_drawVertexStripStub | 16 | leaf | - |  | matched | src/fun_0019f400.c |
 | 149 | 0x19f410 | gfx_drawPrimVertsStub | 16 | leaf | - |  | matched | src/fun_0019f410.c |
 | 150 | 0x19f420 | FUN_0019f420 | 16 | leaf | - |  | matched | src/fun_0019f420.c |
 | 151 | 0x19f430 | FUN_0019f430 | 16 | leaf | - |  | matched | src/fun_0019f430.c |
@@ -2420,9 +2420,9 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2408 | 0x13de30 | com_isThreatInHeightRange | 320 | rest | calls2 | 0018a010 0018dc80 | matched | src/fun_0013de30.c |
 | 2409 | 0x152cc0 | stage_loadShadowParams | 320 | rest | calls1,fpu | 00152ae0 | matched | src/fun_00152cc0.c |
 | 2410 | 0x155780 | side_join | 320 | rest | calls3 | 001307e0 0014e0e0 0019f740 | matched | src/fun_00155780.c |
-| 2411 | 0x159380 | FUN_00159380 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159380.c |
-| 2412 | 0x159930 | FUN_00159930 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159930.c |
-| 2413 | 0x159db0 | FUN_00159db0 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159db0.c |
+| 2411 | 0x159380 | fx_cmdSpawnFollowAnim19to20 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159380.c |
+| 2412 | 0x159930 | fx_cmdSpawnFollowAnim32to33 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159930.c |
+| 2413 | 0x159db0 | fx_cmdSpawnFollowAnim46 | 320 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159db0.c |
 | 2414 | 0x1682e0 | pad_checkSlotMash | 320 | rest | calls2 | 00168280 00171d40 | matched | src/fun_001682e0.c |
 | 2415 | 0x16e9b0 | actor_enterState4000Slot93 | 320 | rest | calls4 | 00141b90 0016b500 0017ec50 actor_getSide | matched | src/fun_0016e9b0.c |
 | 2416 | 0x176760 | result_objTask | 320 | rest | calls5 | 00155ca0 001789e0 00178cf0 0017a260 0017a650 | matched | src/fun_00176760.c |
@@ -2480,7 +2480,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2468 | 0x13d8c0 | com_pickClassScript | 352 | rest | calls3,fpu,rodata3 | 0013df70 0013e010 rand_unitFloat | parked | parked tier 20261127-222810: 86.4% -> 94.8% (gain) / batch note: best 94.8%: case1/2 as q=&g_3dc758[t]; p[0x25b]=t; m=2; p[0x25b]/=0x40; n+=*q; (pointer to table elem before the store: 86.4->94.8). Only diff left: target loads *q (lbu v0,0(v0)) between the p[0x25b] reload and ori, ours loads it after the sb, swapping v0/v1. Next lever: v=*q right after the p[0x25b] reload or before /= (v=*q; p[0x25b]/=..; n+=v), or n+=*q before /=. tried: v=tbl[t] before store (87.2), opt_propagation off (no effect, 86.4) |
 | 2469 | 0x1410d0 | com_checkMoveOpDone | 352 | rest | calls2 | 00183570 0018a010 | matched | src/fun_001410d0.c |
 | 2470 | 0x159030 | fx_cmdSpawnFollowAnimByCmd | 352 | rest | calls5 | 0014e3f0 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159030.c |
-| 2471 | 0x159c50 | FUN_00159c50 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159c50.c |
+| 2471 | 0x159c50 | fx_cmdSpawnFollowAnim41to44 | 352 | rest | calls4 | 001563d0 0015c820 0015ef60 00164aa0 | matched | src/fun_00159c50.c |
 | 2472 | 0x1645e0 | bullet_transferToSide | 352 | rest | calls1 | 00164550 | matched | src/fun_001645e0.c |
 | 2473 | 0x167e00 | FUN_00167e00 | 352 | rest | calls1 | 00164b90 | parked | parked tier 20261125-232259: 86.1% -> 88.7% (gain) / batch note: best 88.7% (was 86.1%): long RETURN type removes the dsll32/dsra32 tail (r long already); 1L constants + default: in 0x40 inner switch -> 88.7%. opt_repositioncode pragma made it worse (82.5%). Left: s0 constants are addiu not daddiu (target daddiu: try long long r, or (long) casts, or r declared after t1/t2), and 0x40 inner case 0x50 must be its own 's0=1; b end' block after the 0x40 body (target beq v0,a0 + nop) while 0x60 stays beql: try case 0x50 body with two statements/goto, or if-chain for that inner switch |
 | 2474 | 0x168f40 | actor_checkCommandsFlag2000 | 352 | rest | calls6 | 00168420 001684e0 00168ce0 00168d30 00171ab0 0018cc50 | matched | src/fun_00168f40.c |

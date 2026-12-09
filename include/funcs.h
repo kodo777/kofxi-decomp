@@ -1018,8 +1018,8 @@ void rand_fillFloatTable(void);                                                 
 float rand_nextTableFloat(void);                                                                  /* 0x19F1E0 */
 void FUN_0019f2a0(void);                                                                   /* 0x19F2A0 */
 void FUN_0019f2c0(void);                                                                   /* 0x19F2C0 */
-void FUN_0019f2d0(void);                                                                   /* 0x19F2D0 */
-void FUN_0019f2e0(void);                                                                   /* 0x19F2E0 */
+void gfx_beginOverlayDrawStub(void);                                                                   /* 0x19F2D0 */
+void gfx_endOverlayDrawStub(void);                                                                   /* 0x19F2E0 */
 void FUN_0019f390(void);                                                                   /* 0x19F390 */
 void gfx_beginPrimStub(void);                                                                   /* 0x19F3B0 */
 void gfx_drawPrimVerts2dStub(void);                                                                   /* 0x19F3C0 */
