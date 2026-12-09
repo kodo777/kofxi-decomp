@@ -1550,7 +1550,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1538 | 0x308800 | stage_findSiblingByName | 96 | rest | calls1 | 00129e28 | matched | src/fun_00308800.c |
 | 1539 | 0x308a20 | stage_copyTextureImages | 96 | rest | calls1 | 00127120 | matched | src/fun_00308a20.c |
 | 1540 | 0x30ad50 | stage_initNodeTransforms | 96 | rest | calls2 | 00103cc0 0030ab40 | matched | src/fun_0030ad50.c |
-| 1541 | 0x30af70 | FUN_0030af70 | 96 | rest | calls2 | 00103cc0 0030adb0 | matched | src/fun_0030af70.c |
+| 1541 | 0x30af70 | stage_initNodeBaseMatrices | 96 | rest | calls2 | 00103cc0 0030adb0 | matched | src/fun_0030af70.c |
 | 1542 | 0x3125d0 | net_authEnterError | 96 | rest | calls2 | 002099d0 0020eb80 | matched | src/fun_003122f0.c |
 | 1543 | 0x3126e0 | net_authErrorShutdownWait | 96 | rest | calls3 | 002099d0 00273a80 00273e90 | matched | src/fun_003122f0.c |
 | 1544 | 0x323980 | director_killCtrlTask | 96 | rest | calls2 | 00321f90 00323780 | matched | src/fun_00323980.c |
@@ -2636,7 +2636,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2624 | 0x180c40 | actor_applyContactStateOverride | 448 | rest | calls1 | 00180ba0 | matched | src/fun_00180c40.c |
 | 2625 | 0x1884c0 | actor_checkRunStop | 448 | rest | calls5 | 00164c60 00169fd0 00171ab0 00171b30 00188680 | matched | src/fun_001884c0.c |
 | 2626 | 0x2fec50 | save_writeAskStart | 448 | rest | calls6 | 0011ed18 0011ee38 002099d0 002fd4a0 002fe0d0 002fe270 | matched | src/fun_002fec50.c |
-| 2627 | 0x30adb0 | FUN_0030adb0 | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030adb0.c |
+| 2627 | 0x30adb0 | stage_calcNodeBaseMatrices | 448 | rest | calls9,fpu | 00103418 00103a48 00103b18 00103cc0 00103d90 00103e80 00103f | matched | src/fun_0030adb0.c |
 | 2628 | 0x311090 | scene_GamePlayStartBgm | 448 | rest | calls5 | 0014cb80 slots_resetGlobals 0014ccb0 0018a130 0018b5f0 | matched | src/fun_00311090.c |
 | 2629 | 0x331ae0 | scene_OptionMenuItemTask | 448 | rest | calls4 | 00302ae0 00302ba0 00302ea0 00330220 | matched | src/fun_00331ae0.c |
 | 2630 | 0x337cb0 | practice_updateDummyJump | 448 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_00337cb0.c |

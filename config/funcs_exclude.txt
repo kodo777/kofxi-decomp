@@ -367,7 +367,7 @@ stage_findNode  one-at-a-time retest: fun_003088a0.c: compile error at `25: n->r
 stage_isBoxCulled  one-at-a-time retest: fun_00309ec0.c: compile error at `39: if (s->f118 == 0 && FUN_00309a20(s->m30)) return;` (illegal implicit conversion from 'char[224]' to 'int')
 stage_drawLayers  one-at-a-time retest: fun_0030d500.c: compile error at `40: FUN_0030aa00(g_1d347a0);` (illegal implicit conversion from 'char[]' to 'int *')
 stage_initNodeTransforms  one-at-a-time retest: fun_00309630.c: compile error at `41: FUN_0030ad50(g_1d347a0);` (illegal implicit conversion from 'char[]' to 'int *')
-FUN_0030af70  one-at-a-time retest: fun_00309630.c: compile error at `42: FUN_0030af70(g_1d347a0);` (illegal implicit conversion from 'char[]' to 'int *')
+stage_initNodeBaseMatrices  one-at-a-time retest: fun_00309630.c: compile error at `42: FUN_0030af70(g_1d347a0);` (illegal implicit conversion from 'char[]' to 'int *')
 stage_updateTreeTransforms  one-at-a-time retest: fun_0030d500.c: compile error at `36: FUN_0030b230(g_1d347a0);` (illegal implicit conversion from 'char[]' to 'int *')
 stage_applyColorAnim  one-at-a-time retest: fun_0030ba60.c: compile error at `14: FUN_0030b980(a, p);` (illegal implicit conversion from 'int' to 'void *')
 stage_updateColorAnims  one-at-a-time retest: fun_0030d4a0.c: compile error at `12: FUN_0030ba60(a);` (illegal implicit conversion from 'void *' to 'int')

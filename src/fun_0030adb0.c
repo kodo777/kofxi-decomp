@@ -5,8 +5,10 @@ extern void FUN_00103f78(float a, void *d, void *s);
 extern void FUN_00103d90(float a, void *d, void *s);
 typedef struct Node { char pad0[4]; struct Node *n4; struct Node *n8; int pad; float *obj; char pad14[0x4c]; char m60[1]; } Node;
 
-/* FUN_0030adb0 0x30ADB0, 448 bytes */
-void FUN_0030adb0(int a0, Node *n)
+/* stage_calcNodeBaseMatrices 0x30ADB0, 448 bytes */
+/* desc: Recursively builds each node's own matrix (at node+0x60, not composed with the parent) from the second set of scale,
+ * rotation and translation fields at obj+0xE0..0x100, wrapping the angles to +-pi. */
+void stage_calcNodeBaseMatrices(int a0, Node *n)
 {
     float *o = n->obj;
     char m2[64];
@@ -31,6 +33,6 @@ void FUN_0030adb0(int a0, Node *n)
     FUN_00103418(m1, m1, m2);
     FUN_00103418(g_1d31f40, g_1d31f40, m1);
     FUN_00103b18(n->m60, g_1d31f40);
-    if (n->n8) FUN_0030adb0(a0, n->n8);
-    if (n->n4) FUN_0030adb0(a0, n->n4);
+    if (n->n8) stage_calcNodeBaseMatrices(a0, n->n8);
+    if (n->n4) stage_calcNodeBaseMatrices(a0, n->n4);
 }

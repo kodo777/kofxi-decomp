@@ -119,7 +119,7 @@ n116	file	done	5	163100,163150,163e00,173890,17dbb0,18e7a0,18ec60
 n117	sys	done	2	163c50,163c80,163ce0,19f770
 n118	result	done	4	163de0,163e40,19f280,19f390,19f560,19f570
 n119	spriteop	empty	0	19c4e0
-n120	stage	todo	0	30adb0,30af70
+n120	stage	done	2	30adb0,30af70
 n121	challenge	todo	0	3114d0
 n122	pause	todo	0	33b4e0
 n123	input	todo	0	344030

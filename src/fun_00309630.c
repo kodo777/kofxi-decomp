@@ -9,7 +9,7 @@ extern void stage_parseSection7();
 extern void stage_parseSection8();
 extern void FUN_00308b70();
 extern void stage_initNodeTransforms();
-extern void FUN_0030af70();
+extern void stage_initNodeBaseMatrices();
 extern char g_1d347a0[];
 
 /* stage_parseStageData 0x309630, 224 bytes */
@@ -41,5 +41,5 @@ void stage_parseStageData(void)
     stage_initTextureDescriptors();
     FUN_00308b70();
     stage_initNodeTransforms(g_1d347a0);
-    FUN_0030af70(g_1d347a0);
+    stage_initNodeBaseMatrices(g_1d347a0);
 }
