@@ -9,8 +9,10 @@ extern void FUN_0014e3f0(int, int);
 extern void fx_addFollowObject(Task *, short, short);
 extern char g_35e978[];
 
-/* FUN_00159190 0x159190, 448 bytes */
-Task *FUN_00159190(int a0, Task *o, short *q)
+/* fx_cmdSpawnFollowAnim15to17 0x159190, 448 bytes */
+/* desc: Spawns a follow script effect at a facing-adjusted offset with animation 15 to 17 chosen from the command number, playing
+ * sound 0x11e or 0x11f. */
+Task *fx_cmdSpawnFollowAnim15to17(int a0, Task *o, short *q)
 {
     Task *r;
     S159190 *s = ((S159190 *)o->work);

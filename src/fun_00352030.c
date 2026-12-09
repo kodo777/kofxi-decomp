@@ -16,7 +16,7 @@ void net_bootNtguiExit(void)
 {
     while (g_1000a000 & 0x100) {
     }
-    FUN_0014ac80();
+    snd_shutdown();
     FUN_0011cd60();
     do {
     } while (FUN_00114a18(s_405528, 0x4402, 0, 0, 0, 0) < 0);

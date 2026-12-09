@@ -2778,3 +2778,10 @@
 1796811190	sym	FUN_0019f3c0	gfx_drawPrimVerts2dStub	fn.py rename 0x19f3c0
 1796811610	sym	FUN_0014a9b0	bullet_scriptFuncNop	fn.py rename 0x14a9b0
 1796811610	sym	FUN_0019f6a0	snd_setSeParamStub	fn.py rename 0x19f6a0
+1796812059	sym	FUN_0014ac80	snd_shutdown	fn.py rename 0x14ac80
+1796812059	sym	FUN_0014cb20	snd_playBgmFromMemory	fn.py rename 0x14cb20
+1796812059	sym	FUN_00157f40	fx_cmdSpawnSideSlotEffect	fn.py rename 0x157f40
+1796812059	sym	FUN_00159030	fx_cmdSpawnFollowAnimByCmd	fn.py rename 0x159030
+1796812059	sym	FUN_00159190	fx_cmdSpawnFollowAnim15to17	fn.py rename 0x159190
+1796812059	sym	FUN_00159a70	fx_cmdSpawnFollowAnim35to39	fn.py rename 0x159a70
+1796812059	sym	FUN_00336d50	opts_resetAllDefaults	fn.py rename 0x336d50

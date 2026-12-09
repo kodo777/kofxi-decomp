@@ -36,8 +36,10 @@ extern void actor_requestSpriteAnim(int, void *);
 extern void FUN_0014e3f0(int, void *);
 extern char D_35E920[];
 
-/* FUN_00157f40 0x157F40, 736 bytes */
-Task *FUN_00157f40(int a0, Task *c, P157f40 *p)
+/* fx_cmdSpawnSideSlotEffect 0x157F40, 736 bytes */
+/* desc: Spawns a script effect (anim 0x48 or 15 to 17 with a sound), ends the effect held in the side's first slot and stores the
+ * new one there. */
+Task *fx_cmdSpawnSideSlotEffect(int a0, Task *c, P157f40 *p)
 {
     Task *r;
     S157f40 *s = ((S157f40 *)c->work);

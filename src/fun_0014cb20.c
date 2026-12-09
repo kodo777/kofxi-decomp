@@ -7,8 +7,9 @@ extern int g_8fe4c0;
 void snd_setBgmTrackVolume(void);
 void FUN_005072c0(void);
 
-/* FUN_0014cb20 0x14CB20, 96 bytes */
-void FUN_0014cb20(void)
+/* snd_playBgmFromMemory 0x14CB20, 96 bytes */
+/* desc: Like snd_playBgm but restarts the BGM player on an in-memory data block instead of an AFS track. */
+void snd_playBgmFromMemory(void)
 {
     snd_setBgmTrackVolume();
     FUN_001bb010(g_8fe4c0, 1);

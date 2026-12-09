@@ -246,7 +246,7 @@ void actor_updateListedFacing(void);                                            
 int bullet_scriptFuncNop(void);                                                                    /* 0x14A9B0 */
 void snd_adxErrorCallback(void);                                                                   /* 0x14A9C0 */
 void snd_installVsyncCallback(void);                                                                   /* 0x14AC70 */
-void FUN_0014ac80(void);                                                                   /* 0x14AC80 */
+void snd_shutdown(void);                                                                   /* 0x14AC80 */
 void snd_resetMemberBanks(void);                                                                   /* 0x14AF50 */
 void snd_loadSideCharaBank(unsigned short, unsigned char);                                          /* 0x14B090 */
 void snd_loadAllMemberBanks(void);                                                                   /* 0x14B190 */
@@ -262,7 +262,7 @@ int snd_stepMatchBankLoad(void);                                                
 void snd_applySoundOptions(void);                                                                   /* 0x14C130 */
 void snd_updateFrame(void);                                                                   /* 0x14C6E0 */
 void snd_playBgmByListIndex(int);                                                                    /* 0x14CAF0 */
-void FUN_0014cb20(void);                                                                   /* 0x14CB20 */
+void snd_playBgmFromMemory(void);                                                                   /* 0x14CB20 */
 unsigned char snd_findSeSlot(unsigned char, unsigned char, unsigned char);                   /* 0x14CE20 */
 int snd_checkSeSlotFree(int);                                                                     /* 0x14CEF0 */
 void slots_releaseIndex(int, int);                                                               /* 0x14D080 */
@@ -1562,7 +1562,7 @@ int menu_checkButtonWithSound(unsigned short, char);                            
 void gameOpts_reset(void);                                                                 /* 0x336C10 */
 void opts_resetDisplay(void);                                                                   /* 0x336CA0 */
 void opts_resetSound(void);                                                                   /* 0x336D00 */
-void FUN_00336d50(void);                                                                   /* 0x336D50 */
+void opts_resetAllDefaults(void);                                                                   /* 0x336D50 */
 void practice_resetOpts(void);                                                             /* 0x336E10 */
 unsigned char practice_findOptionIndex(unsigned char *, unsigned char);                                /* 0x336E50 */
 void pause_createLastItemTask(void (*)(void), char, char, short, short, int);                          /* 0x336F40 */
