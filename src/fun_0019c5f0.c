@@ -10,8 +10,9 @@ typedef struct S19c5f0 {
     int flags;
 } S19c5f0;
 
-/* FUN_0019c5f0 0x19C5F0, 64 bytes */
-void FUN_0019c5f0(S19c5f0 *p, unsigned short idx)
+/* actor_setEntry100Type243Dur480Visible 0x19C5F0, 64 bytes */
+/* desc: Writes 0x243 and 0x1E0 into the indexed 8-byte entry at actor+0x100, sets byte 0xF7 to 1 and flag 0x40 at 0x498. */
+void actor_setEntry100Type243Dur480Visible(S19c5f0 *p, unsigned short idx)
 {
     p->e[idx].x = 0x243;
     p->e[idx].y = 0x1E0;

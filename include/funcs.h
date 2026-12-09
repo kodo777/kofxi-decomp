@@ -882,14 +882,14 @@ int actor_boxCheckStateC00Off(int, unsigned char);                              
 int FUN_00195a70(int, unsigned char);                                                      /* 0x195A70 */
 int FUN_00195b30(int, unsigned char);                                                      /* 0x195B30 */
 int actor_boxCheckParam4OffAttrBit20(int, unsigned char);                                                      /* 0x195BF0 */
-int FUN_00195ca0(int, unsigned char);                                                      /* 0x195CA0 */
+int actor_boxCheckP4OffNo2000OrAttr70F80Off(int, unsigned char);                                                      /* 0x195CA0 */
 int actor_boxCheckParam4OffAttr70Flag80Off(int, unsigned char);                                                      /* 0x195D70 */
 int actor_boxCheckParam4OffNoBit2000OrAttr70(int, unsigned char);                                                      /* 0x195E30 */
 int actor_boxCheckParam4Off(int, unsigned char);                                                      /* 0x195EE0 */
 int actor_boxCheckParam4OnAttrBit20Flag80Off(int, unsigned char);                                                      /* 0x195F40 */
 int FUN_00196000(int, unsigned char);                                                      /* 0x196000 */
 int actor_boxCheckParam4OnAttrBit20(int, unsigned char);                                                      /* 0x1960C0 */
-int FUN_00196170(int, int);                                                                /* 0x196170 */
+int actor_boxCheckP4OnNo2000OrAttr70F80Off(int, int);                                                                /* 0x196170 */
 int actor_boxCheckParam4OnAttr70Flag80Off(int, unsigned char);                                                      /* 0x196240 */
 int actor_boxCheckParam4OnNoBit2000OrAttr70(int, unsigned char);                                                      /* 0x196300 */
 int actor_boxCheckParam4On(int, unsigned char);                                                      /* 0x1963B0 */
@@ -937,34 +937,34 @@ void actor_setEntry100Type643(short (*)[4], unsigned short);                    
 void actor_setArray28CEntry0To17(char *);                                                                 /* 0x19C510 */
 void FUN_0019c520(void);                                                                   /* 0x19C520 */
 void actor_setEntry100Type243Visible(char *, unsigned short);                                                 /* 0x19C530 */
-void FUN_0019c570(char *);                                                                 /* 0x19C570 */
+void actor_setVisible28CTo23Flag4000000(char *);                                                                 /* 0x19C570 */
 void actor_clearVisibleFlag(char *);                                                                 /* 0x19C5D0 */
 void actor_setVisibleFlag(char *);                                                                 /* 0x19C630 */
-void FUN_0019c650(char *);                                                                 /* 0x19C650 */
+void actor_clearVisibleFlag_3(char *);                                                                 /* 0x19C650 */
 void FUN_0019c6c0(char *);                                                                 /* 0x19C6C0 */
 void actor_clearSelStopAfterimage(char *);                                                                 /* 0x19C720 */
-void FUN_0019c770(char *, unsigned short);                                                 /* 0x19C770 */
-void FUN_0019c790(char *);                                                                 /* 0x19C790 */
-void FUN_0019c7d0(char *, unsigned short);                                                 /* 0x19C7D0 */
-void FUN_0019c7f0(char *);                                                                 /* 0x19C7F0 */
-void FUN_0019c820(char *, unsigned short);                                                 /* 0x19C820 */
+void actor_setEntry100Type203Dur300_2(char *, unsigned short);                                                 /* 0x19C770 */
+void actor_clearFlag49cBit80000Set28CTo31(char *);                                                                 /* 0x19C790 */
+void actor_setEntry100Type42Dur600(char *, unsigned short);                                                 /* 0x19C7D0 */
+void actor_setFlags49cMask78Set28CTo40(char *);                                                                 /* 0x19C7F0 */
+void actor_setEntry100Type203Dur600(char *, unsigned short);                                                 /* 0x19C820 */
 void actor_setFlagFCBit0(unsigned char *);                                                        /* 0x19C840 */
 void FUN_0019c850(void);                                                                   /* 0x19C850 */
-void FUN_0019c860(char *, unsigned short);                                                 /* 0x19C860 */
+void actor_setEntry100Type203Dur600_2(char *, unsigned short);                                                 /* 0x19C860 */
 void actor_setFlagFCBit1(unsigned char *);                                                        /* 0x19C880 */
 void FUN_0019c890(void);                                                                   /* 0x19C890 */
-void FUN_0019c8a0(char *, unsigned short);                                                 /* 0x19C8A0 */
+void actor_setEntry100Type203Dur600_3(char *, unsigned short);                                                 /* 0x19C8A0 */
 void actor_setFlagFCBit2(unsigned char *);                                                        /* 0x19C8C0 */
 void FUN_0019c8d0(void);                                                                   /* 0x19C8D0 */
-void FUN_0019c8e0(char *, unsigned short);                                                 /* 0x19C8E0 */
+void actor_setEntry100Type203Dur600_4(char *, unsigned short);                                                 /* 0x19C8E0 */
 void actor_setFlagFCBit3(unsigned char *);                                                        /* 0x19C900 */
 void FUN_0019c910(void);                                                                   /* 0x19C910 */
-void FUN_0019c920(char *, unsigned short);                                                 /* 0x19C920 */
+void actor_setEntry100Type203Dur600_5(char *, unsigned short);                                                 /* 0x19C920 */
 void actor_setFlagFCBit4(unsigned char *);                                                        /* 0x19C940 */
 void FUN_0019c950(void);                                                                   /* 0x19C950 */
-void FUN_0019c960(char *, unsigned short);                                                 /* 0x19C960 */
-void FUN_0019c980(char *);                                                                 /* 0x19C980 */
-void FUN_0019c9a0(char *, unsigned short);                                                 /* 0x19C9A0 */
+void actor_setEntry100Type203Dur300_3(char *, unsigned short);                                                 /* 0x19C960 */
+void actor_setArray28CEntry0To21(char *);                                                                 /* 0x19C980 */
+void actor_setEntry100Type203Dur300_4(char *, unsigned short);                                                 /* 0x19C9A0 */
 void actor_setArray28CEntry0To22(char *);                                                                 /* 0x19C9C0 */
 void FUN_0019c9e0(char *, unsigned short);                                                 /* 0x19C9E0 */
 void actor_setFlags49cMask70(char *);                                                                 /* 0x19CA40 */
@@ -993,12 +993,12 @@ void actor_setFlag49cBit4000000(int *);                                         
 void FUN_0019cee0(void);                                                                   /* 0x19CEE0 */
 void actor_setEntry100Type243(char *, unsigned short);                                                 /* 0x19CEF0 */
 void FUN_0019cf40(char *);                                                                 /* 0x19CF40 */
-void FUN_0019cff0(char *);                                                                 /* 0x19CFF0 */
-void FUN_0019d010(char *, unsigned short);                                                 /* 0x19D010 */
-void FUN_0019d030(char *);                                                                 /* 0x19D030 */
-void FUN_0019d050(char *, unsigned short);                                                 /* 0x19D050 */
-void FUN_0019d070(char *);                                                                 /* 0x19D070 */
-void FUN_0019d090(char *, unsigned short);                                                 /* 0x19D090 */
+void actor_clearVisibleFlag_4(char *);                                                                 /* 0x19CFF0 */
+void actor_setEntry100Type243Dur480(char *, unsigned short);                                                 /* 0x19D010 */
+void actor_setArray28CEntry0To23(char *);                                                                 /* 0x19D030 */
+void actor_setEntry100Type40Dur0(char *, unsigned short);                                                 /* 0x19D050 */
+void actor_setArray28CEntry0To32(char *);                                                                 /* 0x19D070 */
+void actor_setEntry100Type203Dur480Visible(char *, unsigned short);                                                 /* 0x19D090 */
 void actor_setVisibleFlag_2(char *);                                                                 /* 0x19D0D0 */
 void actor_clearVisibleFlag_2(char *);                                                                 /* 0x19D0F0 */
 void actor_setEntry100Type203Dur300(char *, unsigned short);                                                 /* 0x19D110 */

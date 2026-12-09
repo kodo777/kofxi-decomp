@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0019c650 0x19C650, 32 bytes */
-void FUN_0019c650(char *a)
+/* actor_clearVisibleFlag_3 0x19C650, 32 bytes */
+/* desc: identical body to actor_clearVisibleFlag: clears byte 0xF7 and sets flag 0x40 in the word at 0x498. */
+void actor_clearVisibleFlag_3(char *a)
 {
     a[0xf7] = 0;
     *(int *)(a + 0x498) |= 0x40;

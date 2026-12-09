@@ -21,8 +21,10 @@ typedef struct {
     int unk498;
 } Obj19c670;
 
-/* FUN_0019c670 0x19C670, 176 bytes (two functions) */
-void FUN_0019c670(Obj19c670 *a0, unsigned short a1)
+/* actor_setEntry100Type203WithAfterimage 0x19C670, 176 bytes (two functions) */
+/* desc: Writes 0x203 and 0x12C into the indexed 8-byte entry at actor+0x100, sets byte 0xF7 and flag 0x40 at 0x498, and starts an
+ * afterimage with aft_start on the actor's 0xDC id. */
+void actor_setEntry100Type203WithAfterimage(Obj19c670 *a0, unsigned short a1)
 {
     a0->ent[a1].a = 0x203;
     a0->ent[a1].b = 0x12C;
