@@ -1349,3 +1349,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - scripts/ignoreguard.sh (docs/TOOLS.md ".gitignore guard"): pre-flight refuses with exit 3 and the pre-commit hook aborts when the
   rules no longer ignore build/, orig/, *.pnach, asm/, assets/, the ELF/ISO, tools, ... or start ignoring sources. Checked by hand: OK on
   the current file, fails on build/ + *.pnach removed and on a catch-all `*`; OK in the test-batch worktree (symlinked orig/tools).
+- Full test-batch on 61082a5b1 (naming round 3, rename history, all-empty fix, .gitignore guard): ALL PASS 220 (last_full 61082a5b1).
+  Nightly started: make nightly-start N=150 HOURS=8 (naming round 3 on Opus first; permuter kept running).
