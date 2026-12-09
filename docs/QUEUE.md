@@ -216,7 +216,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 204 | 0x32afe0 | obj_scriptOpSkip6Args | 16 | leaf | - |  | matched | done before the queue existed |
 | 205 | 0x32b3c0 | obj_scriptOpSkip2Args_2 | 16 | leaf | - |  | matched | src/fun_0032b3c0.c |
 | 206 | 0x32b3d0 | obj_scriptOpEndTask | 16 | leaf | - |  | matched | src/fun_0032b3d0.c |
-| 207 | 0x33b4e0 | FUN_0033b4e0 | 16 | leaf | - |  | matched | src/fun_0033b4e0.c |
+| 207 | 0x33b4e0 | practice_pauseMenuStub | 16 | leaf | - |  | matched | src/fun_0033b4e0.c |
 | 208 | 0x33ba40 | practice_applySettingsStub | 16 | leaf | - |  | matched | src/fun_0033ba40.c |
 | 209 | 0x342e50 | net_getLobbyType | 16 | leaf | - |  | matched | src/fun_00342e50.c |
 | 210 | 0x344030 | FUN_00344030 | 16 | leaf | - |  | matched | src/fun_00344030.c |

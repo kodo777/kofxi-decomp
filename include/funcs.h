@@ -1589,7 +1589,7 @@ void practice_applyActivationGaugeMode(void);                                   
 void practice_resetMemberSubValues(void);                                                                   /* 0x33AC10 */
 void practice_changeStage(void);                                                           /* 0x33AD30 */
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */
-void FUN_0033b4e0(void);                                                                   /* 0x33B4E0 */
+void practice_pauseMenuStub(void);                                                                   /* 0x33B4E0 */
 void practice_applySettingsStub(void);                                                                   /* 0x33BA40 */
 void practice_inputPaletteOpenExit(void);                                                                   /* 0x33BB30 */
 void practice_drawInputIcon(unsigned int, int, int, int);                                            /* 0x33C200 */

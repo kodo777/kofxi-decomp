@@ -33,7 +33,7 @@ void pause_practiceMenuPage(void)
     switch (g_1dde818) {
     case 0:
         slots_releaseForPause();
-        FUN_0033b4e0();
+        practice_pauseMenuStub();
         FUN_00301ae0(0, 7);
         menu_resetItemAnimState();
         pause_createOverlayTask();
@@ -58,14 +58,14 @@ void pause_practiceMenuPage(void)
             switch (g_1dde8b8) {
             case 0:
                 g_1dde8c8 = 0;
-                FUN_0033b4e0();
+                practice_pauseMenuStub();
                 practice_clearInputPlayFlags();
                 g_1dde818 = 0;
                 pause_close();
                 break;
             case 1:
                 g_1dde8c8 = 0;
-                FUN_0033b4e0();
+                practice_pauseMenuStub();
                 practice_clearInputPlayFlags();
                 g_1dde818 = 0;
                 pause_close();

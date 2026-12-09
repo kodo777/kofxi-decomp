@@ -5194,3 +5194,4 @@
 0x30adb0	stage_calcNodeBaseMatrices	likely
 0x30af70	stage_initNodeBaseMatrices	likely
 0x3114d0	side_judgeMatchWinner	likely
+0x33b4e0	practice_pauseMenuStub	guess
