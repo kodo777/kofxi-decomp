@@ -8,7 +8,7 @@ extern unsigned char g_9e9778;
 /* desc: tears down and reinitialises subsystems and globals when the main loop requests a reset */
 void sys_softReset(void)
 {
-    FUN_0019f770();
+    sys_softResetStub();
     sys_waitDiscReady();
     FUN_00206490();
     sys_resetGameGlobals();

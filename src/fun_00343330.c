@@ -13,7 +13,7 @@ void sys_releaseSceneSystems(void)
     actor_resetCollisionQueue();
     actor_resetDrawQueue();
     fx_initAll8();
-    FUN_00163c50();
+    sys_clearSceneWorkBuffers();
     slots32_release();
     sys_waitDiscReady();
     g_9bd9a8 = 0;

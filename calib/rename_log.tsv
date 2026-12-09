@@ -2805,3 +2805,5 @@
 1796813760	sym	FUN_00163e00	file_resetAsyncLoad	fn.py rename 0x163e00
 1796813760	sym	FUN_0018e7a0	file_findFreeCharResSlot	fn.py rename 0x18e7a0
 1796813760	sym	FUN_0018ec60	file_parseCharResSections	fn.py rename 0x18ec60
+1796814173	sym	FUN_00163c50	sys_clearSceneWorkBuffers	fn.py rename 0x163c50
+1796814173	sym	FUN_0019f770	sys_softResetStub	fn.py rename 0x19f770

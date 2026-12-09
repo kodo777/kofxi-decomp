@@ -18,5 +18,5 @@ void sys_resetToTitle(void)
     actor_resetCollisionQueue();
     actor_resetDrawQueue();
     fx_initAll8();
-    FUN_00163c50();
+    sys_clearSceneWorkBuffers();
 }

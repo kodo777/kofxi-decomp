@@ -185,7 +185,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 173 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
 | 174 | 0x19f740 | side_onJoinStub | 16 | leaf | - |  | matched | src/fun_0019f740.c |
 | 175 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
-| 176 | 0x19f770 | FUN_0019f770 | 16 | leaf | - |  | matched | src/fun_0019f770.c |
+| 176 | 0x19f770 | sys_softResetStub | 16 | leaf | - |  | matched | src/fun_0019f770.c |
 | 177 | 0x1a0900 | side_entryPollDoneStub | 16 | leaf | - |  | matched | src/fun_001a0900.c |
 | 178 | 0x303600 | cam_setViewAngle | 16 | leaf | - |  | matched | src/fun_00303600.c |
 | 179 | 0x3036c0 | FUN_003036c0 | 16 | leaf | - |  | matched | src/fun_003036c0.c |
@@ -1132,7 +1132,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1120 | 0x1588b0 | fx_opPlaySe | 48 | rest | calls1 | 0014e3f0 | matched | src/fun_001588b0.c |
 | 1121 | 0x159350 | fx_cmdSelectScreenPreset | 48 | rest | calls1 | 00152840 | matched | src/fun_00159350.c |
 | 1122 | 0x162fc0 | side_getMemberExtraWork | 48 | rest | calls1 | 00162f60 | matched | src/fun_00162fc0.c |
-| 1123 | 0x163c50 | FUN_00163c50 | 48 | rest | calls2 | 00163c80 00163ce0 | matched | src/fun_00163c50.c |
+| 1123 | 0x163c50 | sys_clearSceneWorkBuffers | 48 | rest | calls2 | 00163c80 00163ce0 | matched | src/fun_00163c50.c |
 | 1124 | 0x169ea0 | FUN_00169ea0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169ea0.c |
 | 1125 | 0x169fa0 | FUN_00169fa0 | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fa0.c |
 | 1126 | 0x169fd0 | actor_checkRunStopCommands | 48 | rest | calls1 | 001684e0 | matched | src/fun_00169fd0.c |

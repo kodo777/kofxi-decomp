@@ -396,7 +396,7 @@ void actor_partnerFollowTask(int);                                              
 void actor_partnerBlinkLoop(int);                                                                    /* 0x163A50 */
 void scene_ReturnToTitle(int);                                                             /* 0x163B80 */
 void scene_ReturnToTitleResetSides(int);                                                                    /* 0x163BD0 */
-void FUN_00163c50(void);                                                                   /* 0x163C50 */
+void sys_clearSceneWorkBuffers(void);                                                                   /* 0x163C50 */
 void FUN_00163c80(void);                                                                   /* 0x163C80 */
 void FUN_00163ce0(void);                                                                   /* 0x163CE0 */
 void file_clearLoadHeap(void);                                                                   /* 0x163D70 */
@@ -1041,7 +1041,7 @@ int pad_getScene06RequestStub(void);                                            
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
 void pad_getCoinEventStub(void);                                                                   /* 0x19F710 */
 void FUN_0019f730(void);                                                                   /* 0x19F730 */
-void FUN_0019f770(void);                                                                   /* 0x19F770 */
+void sys_softResetStub(void);                                                                   /* 0x19F770 */
 int actor_scaleChallengeDamage(int, int);                                                                /* 0x19FD20 */
 void side_applyContinueLimit(void);                                                                   /* 0x19FDD0 */
 void side_clearBonusCounters(int);                                                                    /* 0x19FE60 */
