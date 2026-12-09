@@ -1342,3 +1342,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   setup did not empty the naming tier, and round 3 (n103-n123 todo) made `naming.py peek` non-empty -> setup now marks queued
   naming/member bundles done (test-batch.sh). (2) "main working tree changed": the main checkout was changed during the run (my
   commits, plus `build/` un-ignored and staged outside this session at 18:23). Re-run --full once the main tree is clean.
+
+## 2026-12-09 .gitignore guard
+- At 18:23 the `build/` line was removed from .gitignore and build/ (with build/scripts game data dumps) staged outside the batch;
+  the pre-commit hook's build/* rule stopped the commit. Unstaged and .gitignore restored on the user's word.
+- scripts/ignoreguard.sh (docs/TOOLS.md ".gitignore guard"): pre-flight refuses with exit 3 and the pre-commit hook aborts when the
+  rules no longer ignore build/, orig/, *.pnach, asm/, assets/, the ELF/ISO, tools, ... or start ignoring sources. Checked by hand: OK on
+  the current file, fails on build/ + *.pnach removed and on a catch-all `*`; OK in the test-batch worktree (symlinked orig/tools).

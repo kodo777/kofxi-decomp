@@ -791,6 +791,16 @@ git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf bu
 sleep 1 & DP=$!; wait $DP; echo "$DP 20000101-000000" > build/batch.lock
 out=$(PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 [ $rc != 9 ] && echo "$out" | grep -q "stale build/batch.lock ($DP " && ok "batch.sh: stale batch.lock removed with a line, batch ran" || bad "batch.sh stale lock: exit $rc: $(echo "$out" | grep -iE 'lock|refus' | head -2)"
+# .gitignore guard (scripts/ignoreguard.sh): OK on the repo's file; with build/ no longer ignored, pre-flight refuses (exit 3) and the
+# pre-commit hook aborts a commit
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray
+scripts/ignoreguard.sh >/dev/null 2>&1 && ok "ignoreguard: OK on the repo's .gitignore" || bad "ignoreguard fails on the unchanged .gitignore"
+sed -i '/^build\/$/d' .gitignore; git commit -q --no-verify -am "test: build/ no longer ignored"
+out=$(PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 1 2>&1); rc=$?
+[ $rc = 3 ] && echo "$out" | grep -q "NO LONGER IGNORES build/" && echo "$out" | grep -q "NOT ignored.*build/x" && ok "pre-flight: broken .gitignore refused loudly (exit 3)" || bad "broken .gitignore: batch.sh exit $rc: $(echo "$out" | tail -2)"
+echo '- test' >> docs/LOG.md; git add docs/LOG.md
+git commit -qm "test: commit with a broken .gitignore" >/dev/null 2>&1 && bad "pre-commit hook let a commit through with build/ not ignored" || ok "pre-commit hook: commit aborted (.gitignore guard)"
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp
 fi  # guards
 if tb_group permute; then
 # parked turns: every first turn before any second turn; a second turn only for a row whose one record is a `turn 1` that improved (base > best > 0)

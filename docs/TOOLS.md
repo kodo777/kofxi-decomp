@@ -350,3 +350,14 @@ scripts/naming.py (it goes into every bundle's context):
 - scene_change(fn, task) only sets task->fn, so handlers are task states: <stem>Task = the function given to task_create; <stem>Loop =
   a later per-frame state; <stem>Exit = the last state; other states <stem><Phase>; <stem>Init / <stem>Release = direct calls, never
   states; creators <prefix>_create<Thing>Task (result_createTask).
+
+## .gitignore guard (scripts/ignoreguard.sh; 2026-12-09)
+The ignore rules are what keeps the ELF, ISO, game data dumps (build/scripts/), extracted assets, asm/, PCSX2 .pnach files and the
+compilers out of git. `scripts/ignoreguard.sh` checks them: 30 path names that must be ignored (build/..., orig/..., SLPS_256.60,
+analysis, *.elf, *.iso, *.pnach, asm/, assets/, *.bin, *.s, *.o, out/, logs/, tmp/, .venv/, tools/compilers|bin|dl|mwccgap|wibo,
+include/macro.inc, src/auto/, calib/gap/asm/) and 8 that must not be (src/*.c, include/*.h, scripts/, docs/, config/, nonmatching/,
+tools/compilers/.gitkeep, .gitignore). It runs `git check-ignore` in an empty scratch repo holding only copies of .gitignore and
+info/exclude, so symlinked orig/analysis/tools entries, the user's global excludes and test-batch's env excludes play no part.
+On a miss it prints `!!!!!! .gitignore GUARD ...` with the paths and exits 1. Callers: batch.sh pre-flight, before any pre-flight
+commit (exit 3, loud line) and scripts/hooks/pre-commit (commit aborted; the hook is .git/hooks/pre-commit -> scripts/hooks/pre-commit).
+Tested in test-batch group guards (pre-flight refusal, hook refusal). To add a path: append it to MUST or MUSTNOT.

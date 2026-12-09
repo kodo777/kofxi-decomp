@@ -1,6 +1,9 @@
 #!/bin/sh
 # Backstop to .gitignore: refuse commits containing the ELF, ISO, analysis/, orig/,
 # compilers, or generated asm/bin. Install: ln -sf ../../scripts/hooks/pre-commit .git/hooks/pre-commit
+# the ignore rules themselves (scripts/ignoreguard.sh): build/, orig/, *.pnach, asm/ ... must stay ignored
+g=$(git rev-parse --show-toplevel)/scripts/ignoreguard.sh
+if [ -x "$g" ] && ! "$g" >/dev/null; then echo "pre-commit: commit aborted (.gitignore guard)" >&2; exit 1; fi
 bad=0
 for f in $(git diff --cached --name-only --diff-filter=ACMR); do
   why=

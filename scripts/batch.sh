@@ -137,6 +137,12 @@ commit_doc_guard() {
   done
   git commit -q --amend --no-edit --only -- "${bad[@]}" || say "!!!!!! amending the docs edit out of HEAD failed after $1 (see git status)"
 }
+# .gitignore guard (scripts/ignoreguard.sh): build/ (game data dumps), orig/, *.pnach, asm/, assets/, tools ... must stay ignored, or a
+# pre-flight or agent commit could take them in; refuses loudly (exit 3) before anything is committed
+if ! ig=$(scripts/ignoreguard.sh 2>&1); then
+  say "!!!!!! pre-flight: .gitignore NO LONGER IGNORES build/, orig/, *.pnach, asm/ ... (scripts/ignoreguard.sh), refusing to start; restore it (git checkout .gitignore) !!!!!!"
+  echo "$ig" | tee -a "$SUMMARY"; exit 3
+fi
 # pre-flight (safe when there is nothing to do): recover interrupted units, requeue rows left "interrupted run, never verified" (usage limit/timeout),
 # apply build/park_pending.tsv, commit the queue/nonmatching bookkeeping, then require a clean tree and a byte-identical image (exit 3 otherwise)
 # finish_done TAG : an item cut off after `fn.py done` passed but before its commit (row `matched`, src/<unit>.c untracked): re-check it (fn.py check:
