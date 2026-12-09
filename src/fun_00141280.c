@@ -1,9 +1,9 @@
 #include "symbols.h"
 
-/* com_checkAttackOpDone 0x141280, 192 bytes */
+/* com_checkJumpOpDone 0x141280, 192 bytes */
 /* desc: Script op completion check for attack inputs that finishes on an actor state flag or after the op timer has expired
  * several times. */
-int com_checkAttackOpDone(int unused, int a, char *p)
+int com_checkJumpOpDone(int unused, int a, char *p)
 {
   int f;
   if ((a % 3) == 2)

@@ -2,7 +2,7 @@
 
 extern int com_findNextActionOp(void);
 extern int com_getScriptOpIndex(int a, int i);
-extern void (*g_35dcc0[])(int, void *);
+extern void (*g_comOpStart[])(int, void *);
 
 /* Members of the object used here; offsets 0x20C and 0x214 agree with Actor in include/actor.h. */
 typedef struct Obj13f8a0 {
@@ -33,7 +33,7 @@ void com_prestartNextAction(Obj13f8a0 *o)
     short s6 = o->s228;
     o->i214 = 1;
     if (i >= 0) {
-        g_35dcc0[i](com_getScriptOpIndex(*p, i), o);
+        g_comOpStart[i](com_getScriptOpIndex(*p, i), o);
     } else {
         o->i214 = s3;
         o->s20c = s2;

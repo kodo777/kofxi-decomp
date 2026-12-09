@@ -80,7 +80,7 @@ unsigned char com_getMoveRangeLimit(int);                                       
 unsigned char com_getLostMemberCount(int);                                                           /* 0x13E6C0 */
 unsigned char com_getMatchupLevelBonus(char *, char *);                                                /* 0x13E6F0 */
 int com_hasShiftPartner(int);                                                                     /* 0x13E850 */
-int side_checkGaugeLevel(int, char *);                                                     /* 0x13ED10 */
+int com_checkGaugeCond(int, char *);                                                     /* 0x13ED10 */
 int com_checkMemberValueCond(int, char *);                                                             /* 0x13EDB0 */
 int com_checkRandomCond(int, char *);                                                             /* 0x13EE70 */
 int com_checkHealthCond(int, char *);                                                             /* 0x13EF70 */
@@ -96,7 +96,7 @@ void com_startRandomOp(int, char *);                                            
 void com_startNopOp(void);                                                                   /* 0x140F40 */
 int com_checkMoveOpDone(int, int, int *);                                                         /* 0x1410D0 */
 int com_checkTimedOpDone(int, int, char *);                                                        /* 0x141230 */
-int com_checkAttackOpDone(int, int, char *);                                                        /* 0x141280 */
+int com_checkJumpOpDone(int, int, char *);                                                        /* 0x141280 */
 int com_checkStateWaitOpDone(int, int, char *);                                                        /* 0x141830 */
 void bullet_commandControlTask(char *);                                                                 /* 0x1419A0 */
 void bullet_requestStepAdvance(Actor *);                                                                 /* 0x141C70 */
@@ -1891,7 +1891,7 @@ void scene_NewChallenger(int);                                                  
 void scene_NewChallengerAllUnlocked(int);                                                                    /* 0x358140 */
 void scene_NewChallengerWait(int);                                                                    /* 0x3581E0 */
 void scene_NewChallengerAllUnlockedWait(int);                                                                    /* 0x3582D0 */
-int func_00141980(int, int);
+int com_checkEndOpDone(int, int);
 int func_0017A420(int *, int *);
 short *func_0017AEC0(short *);
 void func_00184F40(int);

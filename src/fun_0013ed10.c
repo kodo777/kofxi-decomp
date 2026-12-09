@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* side_checkGaugeLevel 0x13ED10, 160 bytes */
-int side_checkGaugeLevel(int a, char *p)
+/* com_checkGaugeCond 0x13ED10, 160 bytes */
+int com_checkGaugeCond(int a, char *p)
 {
     int idx;
     int lim;

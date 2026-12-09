@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0013e750(int a, int i);
+extern int com_isScriptOpInGroup(int a, int i);
 extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* desc: Script op setup and update that holds the directional or dash input selected by the operand. */
@@ -8,7 +8,7 @@ void com_startMoveOp(int a, char *b)
     int r = actor_getPadSlot(*(int *)(b + 0xdc));
     int k = a / 5;
     if (*(int *)(b + 0x214) != 0) {
-        if (FUN_0013e750(*(unsigned char *)(*(int *)(b + 0x208) + 1), 6) != 0) {
+        if (com_isScriptOpInGroup(*(unsigned char *)(*(int *)(b + 0x208) + 1), 6) != 0) {
             *(short *)(b + 0x20c) = 0;
             *(int *)(b + 0x214) = 0;
             *(int *)(b + 0x238) = 0;

@@ -1,12 +1,12 @@
 /* NON-MATCHING best attempt: best 99.9%: only the final compare differs. New this round: ternary/if-else with > 0x64 and s0 = store = 1 give the right lhu v0 / slti at / bnezl at,end + move v0,zero but leave an extra b end after the sw (99.1%, 460 bytes); goto to the s0==1 return-0 block with !(x > 0x64) gives the exact shape and size (456 bytes, slti at) but bnez at goes to that block (0x141420) instead of being chained to the epilogue as bnezl with the delay copied (98.9%); with < 0x65 the goto gives slti v0. && form: slti/xori/sltu. Next: find why CW chains the target's branch through the b end;move v0,zero block (maybe a plain return 0 nested as if (s0 != 1) {...} return 0;) */
 #include "symbols.h"
 
-extern int FUN_0013e750(int a, int i);
+extern int com_isScriptOpInGroup(int a, int i);
 extern int com_getNextOpTriggerType(char *a);
 extern void com_prestartNextAction(char *a);
 extern int com_hasShiftPartner(int a);
 
-int FUN_00141340(int a0, int a1, char *p)
+int com_checkInputOpDone(int a0, int a1, char *p)
 {
     int s0;
     int f;
@@ -14,8 +14,8 @@ int FUN_00141340(int a0, int a1, char *p)
         return 0;
     }
     s0 = com_getNextOpTriggerType(p);
-    if (FUN_0013e750(((unsigned char *)*(int *)(p + 0x208))[1], 6) ||
-        FUN_0013e750(((unsigned char *)*(int *)(p + 0x208))[0], 6)) {
+    if (com_isScriptOpInGroup(((unsigned char *)*(int *)(p + 0x208))[1], 6) ||
+        com_isScriptOpInGroup(((unsigned char *)*(int *)(p + 0x208))[0], 6)) {
         *(short *)(p + 0x20c) = 0;
         *(int *)(p + 0x214) = 0;
         *(int *)(p + 0x238) = 0;

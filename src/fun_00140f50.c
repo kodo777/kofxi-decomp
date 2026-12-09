@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0013e750(int a, int i);
+extern int com_isScriptOpInGroup(int a, int i);
 extern void com_startScriptOp(int a, char *o);
 extern int com_checkScriptOpDone(int a, char *o);
 
@@ -25,7 +25,7 @@ void com_replayPreviousOp(int unused, char *o, int flag)
         if (i >= 11) {
             return;
         }
-    } while (FUN_0013e750(c, 7));
+    } while (com_isScriptOpInGroup(c, 7));
     {
         if (!flag) {
             switch (com_getScriptOpGroup(c)) {
@@ -50,7 +50,7 @@ void com_replayPreviousOp(int unused, char *o, int flag)
                 break;
             }
         }
-        if (FUN_0013e750(c, 19) || FUN_0013e750(c, 6) || FUN_0013e750(c, 7)) {
+        if (com_isScriptOpInGroup(c, 19) || com_isScriptOpInGroup(c, 6) || com_isScriptOpInGroup(c, 7)) {
             ok = 0;
         }
         if (ok) {

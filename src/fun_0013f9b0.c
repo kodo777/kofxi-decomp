@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern int FUN_0013e750(int a, int i);
+extern int com_isScriptOpInGroup(int a, int i);
 
 extern int com_getScriptOpIndex(int a, int i);
 
@@ -9,7 +9,7 @@ int com_getNextOpTriggerType(char *a)
 {
     unsigned char *p = *(unsigned char **)(a + 520) + 1;
 
-    if (!FUN_0013e750(p[0], 8)) {
+    if (!com_isScriptOpInGroup(p[0], 8)) {
         return 0;
     }
     switch ((unsigned char)com_getScriptOpIndex(p[0], 8)) {

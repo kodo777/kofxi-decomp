@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned char FUN_0013d8c0(char *o, char *p);
+extern unsigned char com_pickClassScript(char *o, char *p);
 
 extern int side_getPointActor(int p);
 extern int com_updateRangeZone(char *o);
@@ -33,7 +33,7 @@ void com_selectScript(char *o)
             *(short *)(o + 0x256) = i;
             p = G(3);
             if (p != 0) {
-                i = FUN_0013d8c0(o, p + (i * 24 + 2));
+                i = com_pickClassScript(o, p + (i * 24 + 2));
                 *(short *)(o + 0x258) = i;
                 p = G(5);
                 if (p != 0) {

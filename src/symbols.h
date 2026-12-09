@@ -432,7 +432,7 @@ extern unsigned char g_1dde86f;       /* 0x1DDE86F */
 extern unsigned char g_1dde871;       /* 0x1DDE871 */
 extern int practice_needsFightReload(void);
 extern unsigned char  g_9bec50[];     /* 0x9BEC50 */
-extern int g_3dcb70[]; /* 0x3DCB70 */
+extern int g_comOpGroupLast[]; /* 0x3DCB70 */
 extern int g_92eff0[]; /* 0x92EFF0 */
 extern unsigned int g_92f0f8; /* 0x92F0F8 */
 extern unsigned int g_92f0f0; /* 0x92F0F0 */
@@ -499,7 +499,7 @@ extern short          g_9bd198;       /* 0x9BD198 */
 extern int            g_9bd1a0[];     /* 0x9BD1A0 */
 extern int            g_9bd1a4[];     /* 0x9BD1A4 */
 typedef void (*Fn141910)(void *, void *);
-extern Fn141910 g_35dd60[]; /* 0x35DD60 */
+extern Fn141910 g_comOpCond[]; /* 0x35DD60 */
 extern unsigned char  g_9bb570;       /* 0x9BB570 */
 extern unsigned char  g_9bb580[];     /* 0x9BB580, stride 2 */
 extern signed char    g_9bb600[];     /* 0x9BB600 */

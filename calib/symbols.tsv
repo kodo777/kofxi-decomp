@@ -515,7 +515,7 @@
 0x3d2db0	g_3d2db0	-
 0x9bec50	g_9bec50	-
 0x3DC1C0	g_3dc1c0	-
-0x3DCB70	g_3dcb70	-
+0x3DCB70	g_comOpGroupLast	confirmed
 0x92eff0	g_92eff0	-
 0x92f0f8	g_92f0f8	-
 0x92f0f0	g_92f0f0	-
@@ -598,7 +598,7 @@
 0x35c258	g_35c258	-
 0x415200	g_415200	-	0x300
 0x415500	g_415500	-
-0x35dd60	g_35dd60	-
+0x35dd60	g_comOpCond	confirmed
 0x009B5A30	g_charTbl	-
 0x9bb570	g_9bb570	-
 0x9bb580	g_9bb580	-
@@ -1144,7 +1144,7 @@
 0x139620	scene_OrderSelectDirectorTask	confirmed
 0x1394b0	scene_OrderSelectLoop	likely
 0x130800	menu_resetSelectTimers	likely
-0x35dd10	g_35dd10	-
+0x35dd10	g_comOpDone	confirmed
 0x3dd100	s_3dd100	-
 0x3dd410	s_3dd410	-
 0x1c0a210	g_1c0a210	-
@@ -1210,7 +1210,7 @@
 0x18a010	side_getPointActor	likely
 0x13da20	com_updateRangeZone	likely
 0x13faf0	com_applyGuardInput	likely
-0x35dcc0	g_35dcc0	-
+0x35dcc0	g_comOpStart	confirmed
 0x3dcf10	s_3dcf10	-
 0x3dcf40	s_3dcf40	-
 0x415d10	g_415d10	-
@@ -1272,7 +1272,7 @@
 0x18da90	charRes_get	likely
 0x339ff0	practice_clampOpts	guess
 0x33a5f0	side_clearStats	guess
-0x13ed10	side_checkGaugeLevel	guess
+0x13ed10	com_checkGaugeCond	confirmed
 0x2ffee0	FUN_002ffee0	-
 0x2fff00	FUN_002fff00	-
 0x2ff700	save_autoDetectCard	likely
@@ -3908,7 +3908,7 @@
 0x13f9b0	com_getNextOpTriggerType	guess
 0x13fa60	com_startStanceOp	guess
 0x140350	com_startMoveOp	likely
-0x140580	com_inputAttackButton	likely
+0x140580	com_startJumpOp	likely
 0x1419a0	bullet_commandControlTask	likely
 0x142520	bullet_createFromCommand	likely
 0x14b190	snd_loadAllMemberBanks	likely
@@ -4174,7 +4174,7 @@
 0x140f50	com_replayPreviousOp	likely
 0x1410d0	com_checkMoveOpDone	likely
 0x141230	com_checkTimedOpDone	guess
-0x141280	com_checkAttackOpDone	likely
+0x141280	com_checkJumpOpDone	likely
 0x141510	com_checkRangeOpDone	likely
 0x141830	com_checkStateWaitOpDone	likely
 0x1418b0	com_checkSituationOpDone	likely
@@ -5098,3 +5098,8 @@
 0x33ba10	practice_clearInputPlayFlags	guess
 0x33ba40	practice_applySettingsStub	likely
 0x33bb30	practice_inputPaletteOpenExit	likely
+0x141340	com_checkInputOpDone	likely
+0x13e750	com_isScriptOpInGroup	confirmed
+0x13d8c0	com_pickClassScript	likely
+0x13d540	com_calcAiLevel	likely
+0x141980	com_checkEndOpDone	likely

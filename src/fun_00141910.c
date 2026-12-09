@@ -6,12 +6,12 @@ typedef struct S141910 {
     char pad2[0x220 - 0x218]; int f220; char pad3[0x234 - 0x224]; unsigned short f234;
 } S141910;
 
-/* desc: Script op completion handler that evaluates the condition through the g_35dd60 handler for the op group and ends the
+/* desc: Script op completion handler that evaluates the condition through the g_comOpCond handler for the op group and ends the
  * script if the result requires it. */
 int com_checkCondOpDone(int a, void *b, S141910 *c)
 {
     if (c->f220 == 0) {
-        g_35dd60[a](b, c);
+        g_comOpCond[a](b, c);
         c->f214 = 1;
     }
     if (c->f234 != 0) {
@@ -20,7 +20,7 @@ int com_checkCondOpDone(int a, void *b, S141910 *c)
     return 2;
 }
 
-int func_00141980(int a, int b)
+int com_checkEndOpDone(int a, int b)
 {
     return b != 0 ? 0 : 2;
 }

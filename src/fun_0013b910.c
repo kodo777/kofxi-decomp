@@ -18,7 +18,7 @@ int side_getPointActor(int);
 void com_resetState(Obj13b910 *);
 int practice_updateDummy(Obj13b910 *);
 int challenge_updateDummy(Obj13b910 *);
-unsigned char FUN_0013d540(Obj13b910 *);
+unsigned char com_calcAiLevel(Obj13b910 *);
 int cam_outcode(Obj13b910 *);
 int com_updateSpecialStates(Obj13b910 *);
 int com_checkReactions(Obj13b910 *);
@@ -48,7 +48,7 @@ int com_update(Obj13b910 *o)
     a = 0;
     o->f242++;
     o->f23C &= ~0x10000;
-    g_415cc0 = FUN_0013d540(o);
+    g_415cc0 = com_calcAiLevel(o);
     if ((o->f494 & 1) || (o->f48C & 0x2000)) o->f238 |= 0x20;
     if (o->f494 & 1) {
         if (!(o->f23C & 0x40000)) {

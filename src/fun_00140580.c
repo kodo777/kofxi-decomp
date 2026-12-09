@@ -17,9 +17,9 @@ typedef struct Obj140580 {
     int   flags490;
 } Obj140580;
 
-/* com_inputAttackButton 0x140580, 448 bytes */
+/* com_startJumpOp 0x140580, 448 bytes */
 /* desc: Issues the button and stance input combination selected by the operand for an attack. */
-void com_inputAttackButton(int n, Obj140580 *o)
+void com_startJumpOp(int n, Obj140580 *o)
 {
     int s1 = actor_getPadSlot(*(int *)((char *)o + 0xdc));
     int q = n / 3;

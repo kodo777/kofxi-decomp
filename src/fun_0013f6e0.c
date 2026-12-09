@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern int com_getScriptOpIndex(int a, int i);
 extern int com_updateScriptWait(int a, void *o);
-extern Fn141910 g_35dd60[];
+extern Fn141910 g_comOpCond[];
 
 typedef struct Obj13f6e0 {
     char           pad000[0x208];
@@ -58,7 +58,7 @@ int com_findNextActionOp(Obj13f6e0 *o)
         case 16:
         case 17:
         case 18:
-            if (((int (*)(int, void *))g_35dd60[s0])(r, o)) {
+            if (((int (*)(int, void *))g_comOpCond[s0])(r, o)) {
                 o->p250++;
                 o->c25c++;
                 continue;

@@ -34,7 +34,7 @@ extern unsigned char g_415c90;
 extern unsigned char g_415c98;
 extern unsigned char g_415ca0;
 
-int FUN_0013d540(char *obj)
+int com_calcAiLevel(char *obj)
 {
     int h, g, d, a, o, b, e, c, f, r, gu, hu;
     unsigned char t;

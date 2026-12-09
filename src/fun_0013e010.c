@@ -2,7 +2,7 @@
 extern float rand_unitFloat(void);
 
 /* com_rollAirScriptClass 0x13E010, 160 bytes */
-/* desc: Picks one of 3 classes by weighted random from the AI-level row of table 8, used by FUN_0013d8c0 when the actor is
+/* desc: Picks one of 3 classes by weighted random from the AI-level row of table 8, used by com_pickClassScript when the actor is
  * airborne. */
 int com_rollAirScriptClass(void)
 {
