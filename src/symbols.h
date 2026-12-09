@@ -209,7 +209,7 @@ void side_clearDamageRecords(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9bec78;       /* 0x9BEC78 */
 extern unsigned short g_9e9718;       /* 0x9E9718 */
-int  FUN_00342e60(void);              /* 0x342E60 */
+int  net_getMatchRule(void);              /* 0x342E60 */
 extern char           g_9eb900[];     /* 0x9EB900, 8000 bytes */
 extern char           g_9eb8a0[];     /* 0x9EB8A0, 80 bytes */
 extern int           *g_9eb8f0;       /* 0x9EB8F0 */

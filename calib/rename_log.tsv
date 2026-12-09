@@ -2727,3 +2727,4 @@
 1796808554	sym	FUN_0019d130	actor_setFlag49cBit4000000_2	fn.py rename 0x19d130
 1796808554	sym	FUN_0019d160	actor_setEntry100Type2C0Dur0	fn.py rename 0x19d160
 1796808554	sym	FUN_0019d180	actor_setFlagFCBit5	fn.py rename 0x19d180
+1796808971	sym	FUN_00342e60	net_getMatchRule	fn.py rename 0x342e60

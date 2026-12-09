@@ -9,7 +9,7 @@ extern int           g_9bda10;
 extern void side_setReady(void);
 extern void menu_buildCharaUnlockMask(int);
 extern void gfx_setFadeColors(int, int, int);
-extern int  FUN_00342e60(void);
+extern int  net_getMatchRule(void);
 
 void scene_ModeSetup(int p)
 {
@@ -55,7 +55,7 @@ void scene_ModeSetup(int p)
         g_settings.opt3 = 0;
         break;
     case GM_NETWORK_13:
-        switch (FUN_00342e60()) {
+        switch (net_getMatchRule()) {
         case 0:
         case 1:
             g_settings.playStyle = 0;
