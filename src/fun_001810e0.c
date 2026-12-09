@@ -80,7 +80,7 @@ extern void actor_updateTurnFlag(O1810 *p);
 extern int actor_needsTurnAround(O1810 *p);
 extern void actor_applyActivationFlags(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
-extern void FUN_001800f0(Actor *p);
+extern void actor_markAttackContact(Actor *p);
 extern void FUN_0018c780(O1810 *p, int a);
 extern void actor_applyContactStateOverride(O1810 *p, unsigned char a, unsigned char b);
 extern void FUN_0017f860(O1810 *p, unsigned short a);
@@ -307,7 +307,7 @@ short actor_checkContactType1(O1810 *o)
                 break;
             }
         }
-        FUN_001800f0((Actor *)o);
+        actor_markAttackContact((Actor *)o);
         if (!actor_isActivationUsable(o->f364, o, o->f35d)) {
             o->f494 |= 0x80000;
             if (o->f368 >= 0x70)

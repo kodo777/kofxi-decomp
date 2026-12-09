@@ -3867,7 +3867,7 @@
 0x13d0c0	com_holdGuard	likely
 0x13d150	com_executeGuardResponse	likely
 0x13d2d0	com_stepCounterRoll	guess
-0x13d360	com_stepCounterAttack	guess
+0x13d360	com_stepJumpResponse	likely
 0x13d420	com_startProjectileResponse	likely
 0x13d4c0	com_getScriptOpGroup	likely
 0x13d510	com_getScriptOpIndex	likely
@@ -3885,7 +3885,7 @@
 0x13e1d0	com_getThreatRangeLimit	likely
 0x13e200	com_rollDecision	likely
 0x13e280	com_pickWeightedChoice	likely
-0x13e340	com_pickCounterAttackType	likely
+0x13e340	com_pickJumpResponseType	likely
 0x13e440	com_getScriptWaitFrames	likely
 0x13e4f0	com_getGuardDecisionTime	likely
 0x13e540	com_getReactionScriptId	guess
@@ -5103,3 +5103,4 @@
 0x13d8c0	com_pickClassScript	likely
 0x13d540	com_calcAiLevel	likely
 0x141980	com_checkEndOpDone	likely
+0x1800f0	actor_markAttackContact	likely

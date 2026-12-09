@@ -379,7 +379,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 367 | 0x176a80 | result_usesClearMesData | 48 | leaf | rodata1 |  | matched | src/fun_001769f0.c |
 | 368 | 0x1786f0 | gfx_setQuadCornerOffset | 48 | leaf | - |  | matched | src/fun_001786f0.c |
 | 369 | 0x17a500 | result_cmdClearOwnResFlag4 | 48 | leaf | - |  | matched | src/fun_0017a500.c |
-| 370 | 0x1800f0 | FUN_001800f0 | 48 | leaf | - |  | matched | src/fun_001800f0.c |
+| 370 | 0x1800f0 | actor_markAttackContact | 48 | leaf | - |  | matched | src/fun_001800f0.c |
 | 371 | 0x187000 | actor_tickTimer | 48 | leaf | - |  | matched | src/fun_00187000.c |
 | 372 | 0x187030 | actor_tickTimer500 | 48 | leaf | - |  | matched | src/fun_00187030.c |
 | 373 | 0x189e60 | side_getSlot1Task | 48 | leaf | - |  | matched | src/fun_00189e60.c |
@@ -2030,7 +2030,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2018 | 0x356e10 | challenge_judgeWinActorFlag80 | 176 | rest | calls3 | array_setS16 0018a040 00354160 | matched | src/fun_00356e10.c |
 | 2019 | 0x13c1e0 | com_checkAttackThreat | 192 | rest | calls1 | 0013c2a0 | matched | src/fun_0013c1e0.c |
 | 2020 | 0x13ce20 | com_inputGuardByHeight | 192 | rest | calls2,rodata1 | 0016a220 00171ab0 | matched | src/fun_0013ce20.c |
-| 2021 | 0x13d360 | com_stepCounterAttack | 192 | rest | calls2 | 0013db70 00140580 | matched | src/fun_0013d360.c |
+| 2021 | 0x13d360 | com_stepJumpResponse | 192 | rest | calls2 | 0013db70 00140580 | matched | src/fun_0013d360.c |
 | 2022 | 0x13e280 | com_pickWeightedChoice | 192 | rest | calls2,fpu | 0018dcc0 rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 2023 | 0x13e5e0 | com_getOpponentMoveId | 192 | rest | calls2 | 0013dd00 0018a010 | matched | src/fun_0013e1d0.c |
 | 2024 | 0x13edb0 | com_checkMemberValueCond | 192 | rest | calls1 | side_isMemberFieldNonPositive | matched | src/fun_0013edb0.c |
@@ -2252,7 +2252,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2240 | 0x351420 | net_recvOrderSelect | 240 | rest | calls2 | 002ed2f0 00350dc0 | matched | src/fun_00351420.c |
 | 2241 | 0x3581e0 | scene_NewChallengerWait | 240 | rest | calls4 | scene_change scene_setNext pool_freeBlockCoalesce 00342940 | matched | src/fun_003581e0.c |
 | 2242 | 0x13db70 | com_getThreatRangeBand | 256 | rest | calls3,fpu | math_fabsf 0018a010 0018dc80 | matched | src/fun_0013db70.c |
-| 2243 | 0x13e340 | com_pickCounterAttackType | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | matched | src/fun_0013e1d0.c |
+| 2243 | 0x13e340 | com_pickJumpResponseType | 256 | rest | calls1,fpu,rodata1 | rand_unitFloat | matched | src/fun_0013e1d0.c |
 | 2244 | 0x13ee70 | com_checkRandomCond | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_0013ee70.c |
 | 2245 | 0x148790 | bullet_cmdAddVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148790.c |
 | 2246 | 0x148890 | bullet_cmdSubVarRandom | 256 | rest | calls1,fpu | rand_unitFloat | matched | src/fun_00148890.c |

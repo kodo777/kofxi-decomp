@@ -3,8 +3,9 @@
 extern int com_getThreatRangeBand(void);
 extern void com_startJumpOp(void *a, void *b);
 
-/* desc: Counts down and issues the chosen counter attack input, abandoning it if the target is in the closest range band. */
-int com_stepCounterAttack(char *self, int unused, void *p) {
+/* desc: Counts down and feeds the chosen jump response (com_startJumpOp operand 0, 1, 9 or 10: jump up / forward, super jump up /
+ * forward) to get over an incoming attack, abandoning it if the threat is in the closest range band. */
+int com_stepJumpResponse(char *self, int unused, void *p) {
     int a;
     int b;
     if (com_getThreatRangeBand() <= 0) {

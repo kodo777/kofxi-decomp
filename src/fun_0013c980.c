@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int com_rollDecision(int p);
-extern int com_pickCounterAttackType(void *a, int b, int c, int d);
+extern int com_pickJumpResponseType(void *a, int b, int c, int d);
 extern unsigned char g_3dc970[];
 extern unsigned char s_3dc770[];
 extern unsigned char g_3dca70[];
@@ -37,7 +37,7 @@ int com_chooseGuardResponse(char *a, char *b)
     case 2:
         if (c == 4 || c == 3 || e == 4 || d == 1 || (e - 8) < 2u) CLR;
         *(int *)(a + 0x23c) &= ~0x40;
-        *(short *)(a + 0x240) = com_pickCounterAttackType(b, e, d, c) + 2;
+        *(short *)(a + 0x240) = com_pickJumpResponseType(b, e, d, c) + 2;
         break;
     }
     *(int *)(a + 0x23c) &= ~0x2000;

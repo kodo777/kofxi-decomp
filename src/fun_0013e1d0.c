@@ -9,7 +9,7 @@ extern char *side_getPointActor(int p);
 int com_getThreatRangeLimit(int a0, char *a1);
 int com_rollDecision(unsigned char *a);
 int com_pickWeightedChoice(int a, int n);
-int com_pickCounterAttackType(unsigned char *p);
+int com_pickJumpResponseType(unsigned char *p);
 int com_getScriptWaitFrames(int a);
 unsigned char com_getGuardDecisionTime(void);
 unsigned char com_getReactionScriptId(char *a);
@@ -67,9 +67,10 @@ int com_pickWeightedChoice(int a, int n)
     }
     return i;
 }
-/* com_pickCounterAttackType 0x13E340, 256 bytes */
-/* desc: Picks one of four counter attacks by random weights chosen from the attacker's move class. */
-int com_pickCounterAttackType(unsigned char *p)
+/* com_pickJumpResponseType 0x13E340, 256 bytes */
+/* desc: Picks the jump response to an incoming attack (0 jump up, 1 jump forward, 2 super jump up, 3 super jump forward) by random
+ * weights chosen from the attacker's move class. */
+int com_pickJumpResponseType(unsigned char *p)
 {
     int w[4];
     int sum;

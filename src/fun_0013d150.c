@@ -3,7 +3,7 @@
 extern int com_getThreatRangeBand();
 extern int com_getThreatRangeLimit();
 extern int com_stepCounterRoll();
-extern int com_stepCounterAttack();
+extern int com_stepJumpResponse();
 extern void com_applyGuardInput();
 
 /* com_executeGuardResponse 0x13D150, 384 bytes */
@@ -40,13 +40,13 @@ int com_executeGuardResponse(char *o, void *p)
         break;
     case 2:
     case 3:
-        if (!com_stepCounterAttack(o, p, *(short *)(o + 0x240) - 2)) {
+        if (!com_stepJumpResponse(o, p, *(short *)(o + 0x240) - 2)) {
             return 0;
         }
         break;
     case 4:
     case 5:
-        if (!com_stepCounterAttack(o, p, *(short *)(o + 0x240) + 5)) {
+        if (!com_stepJumpResponse(o, p, *(short *)(o + 0x240) + 5)) {
             return 0;
         }
         break;

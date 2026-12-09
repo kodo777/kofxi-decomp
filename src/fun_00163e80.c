@@ -3,7 +3,7 @@
 extern void actor_resetContactState(char *p);
 extern void actor_applyActivationFlags(char *p);
 extern void actor_clearContactRequests(char *p);
-extern void FUN_001800f0(Actor *p);
+extern void actor_markAttackContact(Actor *p);
 extern int actor_isActivationUsable(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern int FUN_0017fdd0(char *p, int c);
@@ -91,14 +91,14 @@ void bullet_handleContact(char *p)
                     *(unsigned char *)(s0 + 0x59c) &= 0xe7;
                 }
                 bullet_transferToSide(*(int *)(p + 0xdc), *(unsigned char *)(p + 0x5e4), *(int *)(s0 + 0xdc));
-                FUN_001800f0((Actor *)p);
+                actor_markAttackContact((Actor *)p);
                 *(int *)(p + 0x494) |= 0x200000;
                 actor_clearContactRequests(p);
                 return;
             }
         }
         *(unsigned char *)(p + 0x5f0) -= 1;
-        FUN_001800f0((Actor *)p);
+        actor_markAttackContact((Actor *)p);
         if ((*(unsigned *)(s0 + 0xdc) & 0x8300) && (*(unsigned char *)(p + 0x35d) < 15 || *(unsigned char *)(p + 0x35d) >= 28)) {
             if (actor_isActivationUsable(*(unsigned *)(p + 0x364), p, *(unsigned char *)(p + 0x35d)) == 0)
                 *(int *)(p + 0x494) |= 0x80000;
