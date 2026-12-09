@@ -2269,7 +2269,7 @@ segments:
       - [0x22A150, c, fun_0032a050]   # game
       - [0x22A1A0, c, fun_0032a0a0]   # game
       - [0x22A210, c, fun_0032a110]   # game
-      - [0x22A350, asm, game_32a250]   # game
+      - [0x22A350, c, fun_0032a250]   # game
       - [0x22A840, c, fun_0032a740]   # game
       - [0x22A850, c, fun_0032a750]   # game
       - [0x22A8C0, c, fun_0032a7c0]   # game
