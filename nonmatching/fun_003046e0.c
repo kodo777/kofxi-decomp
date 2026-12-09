@@ -1,22 +1,22 @@
 /* NON-MATCHING best attempt: best 99.3%: same else-loop regalloc shift (target i a3/limit a2/ptr t0, ours i a1-a2/limit a0/ptr a1-a2). Parked retry 2026-11-27 tried: inverted if (g==0 first: 70.6%, layout flips), else loop inline with shared function-scope i (i a1), per-element static inline cv(&buf[i],pts) (no change), indexed pts[i] (95.6%, new induction ptr), explicit P2 *d=buf pointer walk (95.4%), both branches as static inlines conv3/conv2 (99.3%, unchanged). Not tried: buf/buf2 declaration swap, register keyword, pragma sweep. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_0019f3b0 FUN_0019f3b0_shared_h
-#define FUN_0019f3c0 FUN_0019f3c0_shared_h
-#define FUN_0019f3d0 FUN_0019f3d0_shared_h
-#define FUN_0019f410 FUN_0019f410_shared_h
+#define gfx_beginPrimStub FUN_0019f3b0_shared_h
+#define gfx_drawPrimVerts2dStub FUN_0019f3c0_shared_h
+#define gfx_endPrimStub FUN_0019f3d0_shared_h
+#define gfx_drawPrimVertsStub FUN_0019f410_shared_h
 #include "symbols.h"
-#undef FUN_0019f3b0
-#undef FUN_0019f3c0
-#undef FUN_0019f3d0
-#undef FUN_0019f410
+#undef gfx_beginPrimStub
+#undef gfx_drawPrimVerts2dStub
+#undef gfx_endPrimStub
+#undef gfx_drawPrimVertsStub
 #include "camera.h"
 
 extern unsigned char g_1d11500;
 extern long fptodp(float f);
-extern void FUN_0019f3b0(long d, int a, int b);
-extern void FUN_0019f3d0(void);
-extern void FUN_0019f410(float *p, int n);
-extern void FUN_0019f3c0(float *p, long d, int n);
+extern void gfx_beginPrimStub(long d, int a, int b);
+extern void gfx_endPrimStub(void);
+extern void gfx_drawPrimVertsStub(float *p, int n);
+extern void gfx_drawPrimVerts2dStub(float *p, long d, int n);
 
 /* FUN_003046e0 0x3046E0, 1104 bytes */
 typedef struct P2 { float x, y; } P2;
@@ -48,13 +48,13 @@ void FUN_003046e0(int a, int b, P2 *pts, int n, float f, float z)
     int i;
     P3 buf2[16];
     P2 buf[16];
-    FUN_0019f3b0(fptodp(f), a, b);
+    gfx_beginPrimStub(fptodp(f), a, b);
     if (g_1d11500 != 0) {
         conv3(pts, n, buf2, z);
-        FUN_0019f410((float *)buf2, n);
+        gfx_drawPrimVertsStub((float *)buf2, n);
     } else {
         conv2(pts, n, buf);
-        FUN_0019f3c0((float *)buf, fptodp(z), n);
+        gfx_drawPrimVerts2dStub((float *)buf, fptodp(z), n);
     }
-    FUN_0019f3d0();
+    gfx_endPrimStub();
 }

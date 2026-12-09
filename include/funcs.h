@@ -1021,11 +1021,11 @@ void FUN_0019f2c0(void);                                                        
 void FUN_0019f2d0(void);                                                                   /* 0x19F2D0 */
 void FUN_0019f2e0(void);                                                                   /* 0x19F2E0 */
 void FUN_0019f390(void);                                                                   /* 0x19F390 */
-void FUN_0019f3b0(void);                                                                   /* 0x19F3B0 */
-void FUN_0019f3c0(void);                                                                   /* 0x19F3C0 */
-void FUN_0019f3d0(void);                                                                   /* 0x19F3D0 */
+void gfx_beginPrimStub(void);                                                                   /* 0x19F3B0 */
+void gfx_drawPrimVerts2dStub(void);                                                                   /* 0x19F3C0 */
+void gfx_endPrimStub(void);                                                                   /* 0x19F3D0 */
 void FUN_0019f3f0(void);                                                                   /* 0x19F3F0 */
-void FUN_0019f410(void);                                                                   /* 0x19F410 */
+void gfx_drawPrimVertsStub(void);                                                                   /* 0x19F410 */
 void FUN_0019f420(void);                                                                   /* 0x19F420 */
 void gfx_drawPolygonVertsStub(void);                                                                   /* 0x19F440 */
 void gfx_drawPolygonVerts2dStub(void);                                                                   /* 0x19F460 */

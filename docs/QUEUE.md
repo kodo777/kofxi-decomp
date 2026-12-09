@@ -152,13 +152,13 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 140 | 0x19f380 | FUN_0019f380 | 16 | leaf | - |  | matched | src/fun_0019f380.c |
 | 141 | 0x19f390 | FUN_0019f390 | 16 | leaf | - |  | matched | src/fun_0019f390.c |
 | 142 | 0x19f3a0 | gfx_drawScreenVertsStub | 16 | leaf | - |  | matched | src/fun_0019f3a0.c |
-| 143 | 0x19f3b0 | FUN_0019f3b0 | 16 | leaf | - |  | matched | src/fun_0019f3b0.c |
-| 144 | 0x19f3c0 | FUN_0019f3c0 | 16 | leaf | - |  | matched | src/fun_0019f3c0.c |
-| 145 | 0x19f3d0 | FUN_0019f3d0 | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
+| 143 | 0x19f3b0 | gfx_beginPrimStub | 16 | leaf | - |  | matched | src/fun_0019f3b0.c |
+| 144 | 0x19f3c0 | gfx_drawPrimVerts2dStub | 16 | leaf | - |  | matched | src/fun_0019f3c0.c |
+| 145 | 0x19f3d0 | gfx_endPrimStub | 16 | leaf | - |  | matched | src/fun_0019f3d0.c |
 | 146 | 0x19f3e0 | gfx_submitWorldVertsStub | 16 | leaf | - |  | matched | src/fun_0019f3e0.c |
 | 147 | 0x19f3f0 | FUN_0019f3f0 | 16 | leaf | - |  | matched | src/fun_0019f3f0.c |
 | 148 | 0x19f400 | FUN_0019f400 | 16 | leaf | - |  | matched | src/fun_0019f400.c |
-| 149 | 0x19f410 | FUN_0019f410 | 16 | leaf | - |  | matched | src/fun_0019f410.c |
+| 149 | 0x19f410 | gfx_drawPrimVertsStub | 16 | leaf | - |  | matched | src/fun_0019f410.c |
 | 150 | 0x19f420 | FUN_0019f420 | 16 | leaf | - |  | matched | src/fun_0019f420.c |
 | 151 | 0x19f430 | FUN_0019f430 | 16 | leaf | - |  | matched | src/fun_0019f430.c |
 | 152 | 0x19f440 | gfx_drawPolygonVertsStub | 16 | leaf | - |  | matched | src/fun_0019f440.c |
@@ -2506,7 +2506,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2494 | 0x339d30 | pause_drawPracticeConfirm | 352 | rest | calls2,rodata4 | 00302ae0 003396f0 | matched | src/fun_00339d30.c |
 | 2495 | 0x13b720 | side_setChallengeCpuTripleChara | 368 | rest | calls6,rodata1 | 0013b010 0013b360 0014b240 0018a1c0 00311270 00321410 | matched | src/fun_0013b720.c |
 | 2496 | 0x140dd0 | com_startRandomOp | 368 | rest | calls6,fpu | 00140350 00140740 001408f0 00140c00 0018dc80 rand_unitFloat | matched | src/fun_00140dd0.c |
-| 2497 | 0x145e50 | FUN_00145e50 | 368 | rest | calls2,fpu | 00142270 00142bb0 | matched | src/fun_00145e50.c |
+| 2497 | 0x145e50 | bullet_cmdStartHomingToOwner | 368 | rest | calls2,fpu | 00142270 00142bb0 | matched | src/fun_00145e50.c |
 | 2498 | 0x145fc0 | bullet_cmdStartHomingToActor | 368 | rest | calls2,fpu | 00142bb0 0018a010 | matched | src/fun_00145fc0.c |
 | 2499 | 0x146130 | bullet_cmdUpdateHomingToOwner | 368 | rest | calls2,fpu | 00142270 00142d80 | matched | src/fun_00146130.c |
 | 2500 | 0x1462a0 | bullet_cmdUpdateHomingToActor | 368 | rest | calls2,fpu | 00142d80 0018a010 | matched | src/fun_001462a0.c |

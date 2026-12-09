@@ -11,10 +11,11 @@ typedef struct {
 extern Pos145e50 *actor_getOwnerActor(char *obj);
 extern void bullet_initHoming(char *a, int b);
 
-/* FUN_00145e50 0x145E50, 368 bytes */
+/* bullet_cmdStartHomingToOwner 0x145E50, 368 bytes */
 #pragma push
 #pragma opt_propagation off
-int FUN_00145e50(int unused, char *obj, int arg)
+/* desc: Script command that sets the homing target to the owner position plus the facing-scaled offset and initialises homing. */
+int bullet_cmdStartHomingToOwner(int unused, char *obj, int arg)
 {
     Pos145e50 *p = actor_getOwnerActor(obj);
     unsigned char fl = p->fl;

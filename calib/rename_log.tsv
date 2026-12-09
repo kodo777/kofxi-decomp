@@ -2771,3 +2771,8 @@
 1796810782	sym	FUN_0019d050	actor_setEntry100Type40Dur0	fn.py rename 0x19d050
 1796810782	sym	FUN_0019d070	actor_setArray28CEntry0To32	fn.py rename 0x19d070
 1796810782	sym	FUN_0019d090	actor_setEntry100Type203Dur480Visible	fn.py rename 0x19d090
+1796811189	sym	FUN_00145e50	bullet_cmdStartHomingToOwner	fn.py rename 0x145e50
+1796811190	sym	FUN_0019f3b0	gfx_beginPrimStub	fn.py rename 0x19f3b0
+1796811190	sym	FUN_0019f3d0	gfx_endPrimStub	fn.py rename 0x19f3d0
+1796811190	sym	FUN_0019f410	gfx_drawPrimVertsStub	fn.py rename 0x19f410
+1796811190	sym	FUN_0019f3c0	gfx_drawPrimVerts2dStub	fn.py rename 0x19f3c0

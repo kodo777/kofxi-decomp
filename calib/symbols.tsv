@@ -5152,3 +5152,8 @@
 0x19d050	actor_setEntry100Type40Dur0	likely
 0x19d070	actor_setArray28CEntry0To32	likely
 0x19d090	actor_setEntry100Type203Dur480Visible	likely
+0x145e50	bullet_cmdStartHomingToOwner	likely
+0x19f3b0	gfx_beginPrimStub	guess
+0x19f3d0	gfx_endPrimStub	guess
+0x19f410	gfx_drawPrimVertsStub	guess
+0x19f3c0	gfx_drawPrimVerts2dStub	guess
