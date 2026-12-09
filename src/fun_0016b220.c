@@ -11,11 +11,13 @@ extern void actor_setAnimSubScript(Actor *, int);
 
 typedef struct { char pad[0x8b]; unsigned char b; } Q;
 
-/* FUN_0016b220 0x16B220, 544 bytes */
+/* bullet_startPendingAttackAnim 0x16B220, 544 bytes */
 #pragma push
 #pragma opt_propagation off
 #pragma opt_unpromotetypes on
-void FUN_0016b220(char *p)
+/* desc: Installs the pending animation, loads its frame attribute flags and adds the attack's gauge parameters to the owner
+ * member, the point actor and the side. */
+void bullet_startPendingAttackAnim(char *p)
 {
     int sv =*(unsigned short *)(p + 0xf0);
     char *o1;

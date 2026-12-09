@@ -10,7 +10,7 @@ extern int FUN_0017fdd0(char *p, int c);
 extern void side_setContactClass(char *p);
 extern void FUN_0012fe90(unsigned x, int a);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_0016b220(char *p);
+extern void bullet_startPendingAttackAnim(char *p);
 extern void FUN_0014e3f0(int, char *);
 extern void bullet_transferToSide(int a, int b, int c);
 
@@ -62,11 +62,11 @@ void bullet_handleContact(char *p)
                     }
                     case 1:
                         *(short *)(p + 0xf0) = r;
-                        FUN_0016b220(p);
+                        bullet_startPendingAttackAnim(p);
                         break;
                     case 2:
                         *(short *)(p + 0xf0) = r;
-                        FUN_0016b220(p);
+                        bullet_startPendingAttackAnim(p);
                         break;
                     case 3:
                         *(short *)(p + 0xf0) = r;

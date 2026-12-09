@@ -10,7 +10,7 @@ typedef struct Obj {
 
 extern int side_getExtraTaskByIndex(unsigned a, unsigned char b);
 extern Obj *bullet_create(int, int, void *, void *, int, int, void *);
-extern void FUN_0016b220(Obj *);
+extern void bullet_startPendingAttackAnim(Obj *);
 extern void FUN_00141cf0();
 
 /* bullet_createFromCommand 0x142520, 688 bytes */
@@ -60,7 +60,7 @@ int bullet_createFromCommand(short a0, int a1, unsigned short a2, int a3, int t0
     case 5: o->b8 = 6; o->f4 = gfx_nextObjDepth(*(unsigned *)((char *)o + 220), o->b8); break;
     }
     *(unsigned *)((char *)o + 0x4a0) |= 0x20;
-    FUN_0016b220(o);
+    bullet_startPendingAttackAnim(o);
     *(char *)((char *)o + 0x3e8) = 0;
     *(unsigned char *)((char *)o + 0x3e9) = *(unsigned char *)((char *)((int *)s)[4] + 0x3e8);
     return 1;

@@ -3,7 +3,9 @@
 extern unsigned char *side_getOpponentPointTask(void *p);
 
 /* fun_001822c0 0x1822C0, 112 bytes */
-int FUN_001822c0(unsigned char *p)
+/* desc: Branch condition that sets contact bit 0x20000 and succeeds when the opponent point actor is missing or has flags494 bit 1
+ * set. */
+int actor_branchCondOpponentFlag1(unsigned char *p)
 {
     unsigned char *q;
     *(unsigned int *)(p + 0x530) |= 0x20000;

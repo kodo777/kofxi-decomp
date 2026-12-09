@@ -5,8 +5,9 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(Actor *);
 extern void actor_resetBranchContactState(void *);
 
-/* FUN_0016f320 0x16F320, 176 bytes */
-void FUN_0016f320(int *arg)
+/* actor_enterStateC000 0x16F320, 176 bytes */
+/* desc: State entry that sets state bits 0xC000, flip and collision flags, the side's 600-frame h36 timer and flags270 = 4. */
+void actor_enterStateC000(int *arg)
 {
     Actor *obj = (Actor *)arg[4];
     unsigned char i;

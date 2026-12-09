@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void actor_updateTurnFlag(char *);
-extern void FUN_0016b220(char *);
+extern void bullet_startPendingAttackAnim(char *);
 
 /* bullet_commandControlTask 0x1419A0, 208 bytes */
 /* desc: Per-frame control task of script-created bullets that advances their command and deletes them when finished. */
@@ -23,11 +23,11 @@ void bullet_commandControlTask(char *arg0)
     r = actor_checkFlagBranches((char *)p);
     if (r != -1) {
         p->pendingAnimId = r;
-        FUN_0016b220((char *)p);
+        bullet_startPendingAttackAnim((char *)p);
     }
     u = p->jumpAnimId;
     if (u != 0xffff) {
         p->pendingAnimId = u;
-        FUN_0016b220((char *)p);
+        bullet_startPendingAttackAnim((char *)p);
     }
 }

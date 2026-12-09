@@ -5,8 +5,9 @@ extern void FUN_00141b90(void *p);
 extern void actor_beginStateEntry(Actor *p);
 extern void actor_resetBranchContactState(unsigned char *p);
 
-/* FUN_00170970 0x170970, 96 bytes */
-void FUN_00170970(unsigned char *arg)
+/* actor_enterStateReset 0x170970, 96 bytes */
+/* desc: State entry that keeps only state bits 0x80800000, zeroes the timers and resets the branch and contact state. */
+void actor_enterStateReset(unsigned char *arg)
 {
     unsigned char *p = *(unsigned char **)(arg + 0x10);
     actor_beginStateEntry((Actor *)p);

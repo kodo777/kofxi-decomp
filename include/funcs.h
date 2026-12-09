@@ -142,7 +142,7 @@ int bullet_cmdJumpIfOwnerFlag498Bit20(unsigned short *, char *);                
 int bullet_cmdJumpIfOffsetInRange(unsigned short *, char *);                                                /* 0x1449B0 */
 int bullet_cmdBranchIfOutside(unsigned short *, char *);                                                /* 0x144BB0 */
 int bullet_cmdEndStep(int, char *);                                                             /* 0x144C30 */
-int FUN_00144c70(void *, Actor *, int);                                                     /* 0x144C70 */
+int bullet_stepAndDraw(void *, Actor *, int);                                                     /* 0x144C70 */
 int bullet_cmdJumpIfVelXAtMost(unsigned short *, char *);                                                /* 0x144E10 */
 int bullet_cmdJumpIfVelXAtLeast(unsigned short *, char *);                                                /* 0x144E50 */
 int bullet_cmdJumpIfVelYAtMost(unsigned short *, char *);                                                /* 0x144E90 */
@@ -364,7 +364,7 @@ int callQueueA_push(int, int);                                                  
 int actor_tickAnimScript(Actor *, int);                                                            /* 0x15F340 */
 int actor_decodeAnimFrame(char *, int, char *, Actor *, char *, int, Actor *);                      /* 0x15F6D0 */
 int actor_vecOpNop(void);                                                                    /* 0x1609D0 */
-int FUN_00160cd0(short *, int *, unsigned char);                                           /* 0x160CD0 */
+int actor_vecLoadMode4(short *, int *, unsigned char);                                           /* 0x160CD0 */
 int actor_vecLoadSwingAccel(short *, char *, unsigned char);                                          /* 0x160EE0 */
 void actor_clearMoveVector(void *);                                                                 /* 0x160FD0 */
 int math_mulFixed16(int, int);                                                                /* 0x161010 */
@@ -381,7 +381,7 @@ int fx_paramLoadUnit(int, float *, int);                                        
 int fx_paramLoadFixed88(unsigned short *, float *, unsigned char);                                /* 0x161D40 */
 int fx_paramLoadVelAccel(short *, int *, unsigned char);                                           /* 0x161DB0 */
 void aft_createCtrlTask(int, int);                                                               /* 0x161ED0 */
-void FUN_00162940(unsigned char *);                                                        /* 0x162940 */
+void aft_ghostTask(unsigned char *);                                                        /* 0x162940 */
 void FUN_00162b30(unsigned char *);                                                        /* 0x162B30 */
 void aft_ghostFadeTask(unsigned char *);                                                        /* 0x162C20 */
 unsigned char gfx_alphaByStageX(short);                                                         /* 0x162D30 */
@@ -526,7 +526,7 @@ void actor_enterState4000Slot62(int *);                                         
 void actor_enterState4000Slot63(int *);                                                                  /* 0x16EFA0 */
 void actor_enterState2000Slot64(int *);                                                                  /* 0x16F0C0 */
 void actor_enterState2000Slot65(int *);                                                                  /* 0x16F230 */
-void FUN_0016f320(int *);                                                                  /* 0x16F320 */
+void actor_enterStateC000(int *);                                                                  /* 0x16F320 */
 void actor_enterState12000ToolBack(int *);                                                                  /* 0x16F3D0 */
 void actor_enterState12000GroundRefill(int *);                                                                  /* 0x16F500 */
 void actor_enterState44000ClearMember(int *);                                                                  /* 0x16F630 */
@@ -549,7 +549,7 @@ void actor_enterState10000(int *);                                              
 void actor_enterState20000GroundRefill(int *);                                                                  /* 0x170650 */
 void actor_enterState40000(int *);                                                                  /* 0x170780 */
 void actor_enterStateFlag10000000(int *);                                                                  /* 0x170890 */
-void FUN_00170970(unsigned char *);                                                        /* 0x170970 */
+void actor_enterStateReset(unsigned char *);                                                        /* 0x170970 */
 void scene_Continue(int);                                                                  /* 0x1709D0 */
 void scene_ContinueLoop(int);                                                                    /* 0x170A90 */
 void scene_ContinueExit(int);                                                                    /* 0x170AE0 */
@@ -697,7 +697,7 @@ int actor_branchCondLinkAtCamEdge(char *);                                      
 int actor_branchCondLinkNearCamTop(char *);                                                                  /* 0x1820A0 */
 int actor_branchCondHitStageEdge(char *);                                                                  /* 0x182110 */
 int actor_branchCondLinkAtStageEdge(char *);                                                                  /* 0x1821E0 */
-int FUN_001822c0(unsigned char *);                                                         /* 0x1822C0 */
+int actor_branchCondOpponentFlag1(unsigned char *);                                                         /* 0x1822C0 */
 int actor_branchCondAlways(void);                                                                    /* 0x182310 */
 int actor_branchCondAlways_2(void);                                                                    /* 0x182320 */
 void actor_startBranchScript(int *);                                                                  /* 0x182840 */

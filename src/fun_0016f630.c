@@ -6,7 +6,7 @@ extern void FUN_00141b90(void *);
 extern void actor_beginStateEntry(Actor *);
 extern int actor_getSide(int);
 extern void actor_resetBranchContactState(void *);
-extern void FUN_0015d980(Actor *);
+extern void fx_clearSideScreenDim(Actor *);
 
 /* actor_enterState44000ClearMember 0x16F630, 464 bytes */
 /* desc: State entry that sets state bits 0x44000, zeroes the member's side-slot values and moves the 1200 into the actor. */
@@ -30,6 +30,6 @@ void actor_enterState44000ClearMember(int *arg)
     *((char *)&g_sides[0].member[0].m19 + ((obj->id & 0xC) >> 2) * 0x248 + (((obj->id & 0x30) >> 4) << 5)) = 0;
     *(short *)((char *)&g_sides[0].h30 + o + ((obj->id & 0x30) >> 4) * 2) = 0;
     obj->s4d4 = 1200;
-    FUN_0015d980(obj);
+    fx_clearSideScreenDim(obj);
     FUN_00141b90(obj);
 }

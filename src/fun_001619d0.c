@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_001619d0 0x1619D0, 112 bytes */
-void FUN_001619d0(short *p, int mode)
+/* actor_startShake 0x1619D0, 112 bytes */
+/* desc: Starts the actor+0x5f8 shake record with a 20-frame counter and amplitude -1 or -2 by mode and clears its offsets (the
+ * counterpart of actor_clearShake). */
+void actor_startShake(short *p, int mode)
 {
     switch (mode) {
     case 0:

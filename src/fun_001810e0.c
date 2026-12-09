@@ -89,7 +89,7 @@ extern void actor_handleChar26Contact(O1810 *p, unsigned char flag);
 extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
-extern void FUN_001619d0(short *p, int mode);
+extern void actor_startShake(short *p, int mode);
 extern int actor_isActivationUsable(O1810 *a, O1810 *p, unsigned char c);
 
 /* actor_checkContactType1 0x1810E0, 2368 bytes */
@@ -277,7 +277,7 @@ short actor_checkContactType1(O1810 *o)
                 array_setS16(o->f28c, 1, 0);
             }
             if (o->f57d)
-                FUN_001619d0(o->f5f8, tbl[o->f381]);
+                actor_startShake(o->f5f8, tbl[o->f381]);
             }
             return r;
         }

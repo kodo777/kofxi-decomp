@@ -5,8 +5,10 @@ extern unsigned char *side_getMemberActor();
 extern void actor_addToDrawQueue();
 extern void actor_queueCollision();
 
-/* FUN_00162940 0x162940, 240 bytes */
-void FUN_00162940(unsigned char *a0)
+/* aft_ghostTask 0x162940, 240 bytes */
+/* desc: AFT ghost task that counts down the ghost's lifetime and depth while the owner is not frozen, then draws it and queues its
+ * collision. */
+void aft_ghostTask(unsigned char *a0)
 {
     unsigned char *t = task_getParentWork();
     unsigned char *p;

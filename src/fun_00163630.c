@@ -7,7 +7,7 @@ extern void actor_markAttackContact(Actor *p);
 extern int actor_isActivationUsable(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern void actor_startPartnerAnim(char *p);
-extern void FUN_0016b220(char *p);
+extern void bullet_startPendingAttackAnim(char *p);
 
 /* actor_partnerHandleContact 0x163630, 448 bytes */
 /* desc: Processes a partner actor's pending contact requests, starting the resulting animations or effects. */
@@ -45,11 +45,11 @@ void actor_partnerHandleContact(char *p)
             }
             case 1:
                 *(short *)(p + 0xf0) = r;
-                FUN_0016b220(p);
+                bullet_startPendingAttackAnim(p);
                 break;
             case 2:
                 *(short *)(p + 0xf0) = r;
-                FUN_0016b220(p);
+                bullet_startPendingAttackAnim(p);
                 break;
             case 3:
                 *(short *)(p + 0xf0) = r;

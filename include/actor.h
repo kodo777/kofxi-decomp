@@ -50,7 +50,7 @@ typedef struct Actor {
     char           pad071[0x074 - 0x071];
     int            extraFactor;      /* 0x074 was i074 (guess): Fixed-point factor applied to the value at 0x068 when the byte at 0x070 is nonzero. | 1 fn, census-uncertain (only propagated functions) */
     char           pad078[0x08c - 0x078];
-    unsigned char  flipFlags;       /* 0x08C was b8c (likely): Mask 2 mirrors X (facing, toggled on turn-around) and mask 1 mirrors Y in bullet_placeAtOwner and the movement step. | lbu/sb; |= 0x3C by FUN_0016f320/actor_enterState20000SideRefill, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
+    unsigned char  flipFlags;       /* 0x08C was b8c (likely): Mask 2 mirrors X (facing, toggled on turn-around) and mask 1 mirrors Y in bullet_placeAtOwner and the movement step. | lbu/sb; |= 0x3C by actor_enterStateC000/actor_enterState20000SideRefill, ^= 2 by actor_turnAround (confirmed u8, meaning unknown) */
     char           pad08d[0x090 - 0x08d];
     float          scaleX;      /* 0x090 was f090 (guess): Float multiplied into an X distance limit before comparing it with the distance to the opponent. | 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];
@@ -144,7 +144,7 @@ typedef struct Actor {
     char           pad3a0[0x3a1 - 0x3a0];
     unsigned char  boxModeBits;      /* 0x3A1 was b3a1 (guess): Frame-decoded bit pairs; bits 2-3 select the handler run by actor_runBoxMaskHandlerBits23. | 1 fn, census-uncertain (only propagated functions) */
     char           pad3a2[0x3a4 - 0x3a2];
-    unsigned short collisionFlags;      /* 0x3A4 was h3a4 (guess): Bit word reset with the hit work; mask 0x38 disables push and box handlers set or clear its other bits. | lhu/sh; |= 0x80 by FUN_0016f320 (confirmed u16, meaning unknown) */
+    unsigned short collisionFlags;      /* 0x3A4 was h3a4 (guess): Bit word reset with the hit work; mask 0x38 disables push and box handlers set or clear its other bits. | lhu/sh; |= 0x80 by actor_enterStateC000 (confirmed u16, meaning unknown) */
     char           pad3a6[0x3df - 0x3a6];
     unsigned char  b3df;      /* 0x3DF 1 fn, census-uncertain (only propagated functions) */
     char           pad3e0[0x3e9 - 0x3e0];
@@ -177,9 +177,9 @@ typedef struct Actor {
     unsigned short branchJumpId200;      /* 0x426 was h426 (likely): Jump target of conditional branch bit 0x200. | 1 fn, census-uncertain (only propagated functions) */
     unsigned short branchJumpId400;      /* 0x428 was h428 (likely): Jump target of conditional branch bit 0x400. | 1 fn, census-uncertain (only propagated functions) */
     char           pad42a[0x42e - 0x42a];
-    unsigned short outcodeIgnoreMask;      /* 0x42E was h42e (guess): Mask set by a script command; outcode bits not covered by it end the script run early in FUN_00144c70. | 3 fns, census-uncertain (only propagated functions) */
-    short          rangeOffsetX;      /* 0x430 was s430 (likely): X value that FUN_00144c70 accumulates (posX - s434 base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
-    short          rangeOffsetY;      /* 0x432 was s432 (likely): Y value that FUN_00144c70 accumulates (posY - base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
+    unsigned short outcodeIgnoreMask;      /* 0x42E was h42e (guess): Mask set by a script command; outcode bits not covered by it end the script run early in bullet_stepAndDraw. | 3 fns, census-uncertain (only propagated functions) */
+    short          rangeOffsetX;      /* 0x430 was s430 (likely): X value that bullet_stepAndDraw accumulates (posX - s434 base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
+    short          rangeOffsetY;      /* 0x432 was s432 (likely): Y value that bullet_stepAndDraw accumulates (posY - base) and bullet_cmdJumpIfOffsetInRange compares with a scaled limit. | 3 fns, census-uncertain (only propagated functions) */
     short          rangeBaseX;      /* 0x434 was s434 (guess): Subtracted from posX before adding to the X range value; zeroed together with it. | 3 fns, census-uncertain (only propagated functions) */
     short          rangeBaseY;      /* 0x436 was s436 (guess): Subtracted from posY before adding to the Y range value; zeroed together with it. | 3 fns, census-uncertain (only propagated functions) */
     unsigned char  scriptCtrlFlags;      /* 0x438 was b438 (likely): Bit byte for script execution: step-advance request (2), jump-to-end request (4), outcode results (8, 0x10), script-ran (0x20). | 6 fns, 1 seeded */

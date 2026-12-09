@@ -2,7 +2,7 @@
 
 extern int actor_getSide(int a);
 extern unsigned char actor_findMaxSideLevel(void *a, int b);
-extern void FUN_001619d0(void *a, unsigned short b);
+extern void actor_startShake(void *a, unsigned short b);
 extern void actor_runParamLoader(int a, int b, unsigned short c, unsigned short d, int e);
 
 /* actor_checkReactionMove 0x1844E0, 544 bytes */
@@ -57,7 +57,7 @@ short actor_checkReactionMove(char *p)
         } else {
             *(unsigned char *)(p + 0x4f3) = 0x13;
         }
-        FUN_001619d0(p + 0x5f8, t2[i]);
+        actor_startShake(p + 0x5f8, t2[i]);
         actor_runParamLoader(1, 6, t1[i * 2], t1[i * 2 + 1], (int)p);
         actor_runParamLoader(2, 1, 0, 0, (int)p);
     }

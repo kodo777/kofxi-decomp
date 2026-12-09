@@ -13,8 +13,10 @@ extern void actor_queueCollision(char *a);
 extern void actor_updateColorEffect(char *a);
 extern void actor_stepAnimSubScript(Actor *a);
 
-/* FUN_00144c70 0x144c70, 416 bytes */
-int FUN_00144c70(void *unused, Actor *p, int b)
+/* bullet_stepAndDraw 0x144c70, 416 bytes */
+/* desc: Steps a bullet's animation, position and shake, returns 0x20 when it leaves the screen bounds, otherwise flushes both call
+ * queues and queues its draw and collision. */
+int bullet_stepAndDraw(void *unused, Actor *p, int b)
 {
     if (p->id & 0x1402800) {
         if (*(int *)((char *)actor_getOwnerActor(((char *)p)) + 0x494) & 0x8000000) {

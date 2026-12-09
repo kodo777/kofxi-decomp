@@ -2,7 +2,7 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_nextObjDepth FUN_0012f9c0_shared_h
 #define actor_initAnimWork FUN_0015ed70_shared_h
-#define FUN_00162940 FUN_00162940_shared_h
+#define aft_ghostTask FUN_00162940_shared_h
 #define FUN_00162b30 FUN_00162b30_shared_h
 #define aft_ghostFadeTask FUN_00162c20_shared_h
 #define aft_ghostTrailTask FUN_00162de0_shared_h
@@ -12,7 +12,7 @@
 #include "symbols.h"
 #undef gfx_nextObjDepth
 #undef actor_initAnimWork
-#undef FUN_00162940
+#undef aft_ghostTask
 #undef FUN_00162b30
 #undef aft_ghostFadeTask
 #undef aft_ghostTrailTask
@@ -58,8 +58,8 @@ extern void array_setS16(short *arr, int idx, short val);
 extern void actor_resetHitWork(void *p);
 extern void actor_copySpriteLayer(void *a, void *b);
 extern void actor_runVectorOp(int a, int b, int c, int d, void *out);
-extern void FUN_00162940(void);
-extern void FUN_00162a30(void);
+extern void aft_ghostTask(void);
+extern void aft_ghostBlinkTask(void);
 extern void FUN_00162b30(void);
 extern void aft_ghostFadeTask(void);
 extern void aft_ghostTrailTask(void);
@@ -114,8 +114,8 @@ void FUN_00162070(char *a0)
         return;
     if (s->cnt == 0) {
         switch (s->mode) {
-        case 0: t = task_create(FUN_00162940, s_3dd420, 54, 1548, a0); break;
-        case 1: t = task_create(FUN_00162a30, s_3dd420, 54, 1548, a0); break;
+        case 0: t = task_create(aft_ghostTask, s_3dd420, 54, 1548, a0); break;
+        case 1: t = task_create(aft_ghostBlinkTask, s_3dd420, 54, 1548, a0); break;
         case 2: t = task_create(FUN_00162b30, s_3dd420, 54, 1548, a0); break;
         case 3: t = task_create(aft_ghostFadeTask, s_3dd420, 54, 1548, a0); break;
         case 4:

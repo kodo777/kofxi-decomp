@@ -1,7 +1,9 @@
 #include "symbols.h"
 
-/* FUN_00160cd0 0x160CD0, 128 bytes */
-int FUN_00160cd0(short *a, int *p, unsigned char k)
+/* actor_vecLoadMode4 0x160CD0, 128 bytes */
+/* desc: Movement-vector loader that stores the value at +0x40/+0x44 for the selected axis, zeroes its speed and acceleration and
+ * sets the axis flags to 4. */
+int actor_vecLoadMode4(short *a, int *p, unsigned char k)
 {
     short v = *a;
     switch (k) {

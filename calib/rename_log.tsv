@@ -2737,3 +2737,13 @@
 1796809830	sym	FUN_0019f4f0	gfx_endDarkenStub	fn.py rename 0x19f4f0
 1796809830	sym	FUN_0019f750	gfx_registerImageStub	fn.py rename 0x19f750
 1796809831	sym	FUN_0019f290	gfx_setDrawFlagsStub	fn.py rename 0x19f290
+1796810293	sym	FUN_00144c70	bullet_stepAndDraw	fn.py rename 0x144c70
+1796810293	sym	FUN_0015d980	fx_clearSideScreenDim	fn.py rename 0x15d980
+1796810293	sym	FUN_00160cd0	actor_vecLoadMode4	fn.py rename 0x160cd0
+1796810294	sym	FUN_001619d0	actor_startShake	fn.py rename 0x1619d0
+1796810294	sym	FUN_00162940	aft_ghostTask	fn.py rename 0x162940
+1796810294	sym	FUN_00162a30	aft_ghostBlinkTask	fn.py rename 0x162a30
+1796810294	sym	FUN_0016b220	bullet_startPendingAttackAnim	fn.py rename 0x16b220
+1796810294	sym	FUN_0016f320	actor_enterStateC000	fn.py rename 0x16f320
+1796810294	sym	FUN_00170970	actor_enterStateReset	fn.py rename 0x170970
+1796810294	sym	FUN_001822c0	actor_branchCondOpponentFlag1	fn.py rename 0x1822c0

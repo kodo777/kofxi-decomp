@@ -21,7 +21,8 @@ extern Sub *side_getMemberActor(int a);
 extern void actor_addToDrawQueue(Obj *o);
 extern void actor_queueCollision(Obj *o);
 
-void FUN_00162a30(Task *p)
+/* desc: AFT ghost task like aft_ghostTask but drawing only when bit 1 of the parent work's h0C is set. */
+void aft_ghostBlinkTask(Task *p)
 {
     Info *info = task_getParentWork();
     Obj *o;

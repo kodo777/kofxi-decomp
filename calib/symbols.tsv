@@ -5118,3 +5118,13 @@
 0x19f500	gfx_beginDarkenStub	guess
 0x19f4f0	gfx_endDarkenStub	guess
 0x19f290	gfx_setDrawFlagsStub	guess
+0x144c70	bullet_stepAndDraw	likely
+0x15d980	fx_clearSideScreenDim	likely
+0x160cd0	actor_vecLoadMode4	likely
+0x1619d0	actor_startShake	likely
+0x162940	aft_ghostTask	guess
+0x162a30	aft_ghostBlinkTask	guess
+0x16b220	bullet_startPendingAttackAnim	guess
+0x16f320	actor_enterStateC000	likely
+0x170970	actor_enterStateReset	guess
+0x1822c0	actor_branchCondOpponentFlag1	likely

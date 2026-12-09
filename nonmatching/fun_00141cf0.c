@@ -1,11 +1,11 @@
 /* NON-MATCHING best attempt: best 98.7%: 96.8->98.7 by loading 0x482 into an int temp before the FUN_00141ca0 call and dropping volatile on its dc arg (non-volatile *(int*)(p+0xdc)). Left: join block order target lhu a2 482 / lw a1 dc / jal / lhu a0 ea, ours a0 ea / a1 dc / jal / a2 482 (temp declaration order c,b,e vs e,b,c and volatile ea did not change it); t+4 base still folded to lhu 6; extra nop after b at 0x141f0c; clamp daddiu vs addiu s0,31. opt_propagation off: 86.8% (worse, extra saved regs) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
-#define FUN_00144c70 FUN_00144c70_shared_h
+#define bullet_stepAndDraw FUN_00144c70_shared_h
 #define actor_checkFlagBranches FUN_00149df0_shared_h
 #define bullet_applyFlagBranches FUN_0014a6e0_shared_h
 #define bullet_deleteObjectTask FUN_00164a20_shared_h
 #include "symbols.h"
-#undef FUN_00144c70
+#undef bullet_stepAndDraw
 #undef actor_checkFlagBranches
 #undef bullet_applyFlagBranches
 #undef bullet_deleteObjectTask
@@ -15,7 +15,7 @@ extern int actor_checkFlagBranches(char *);
 extern void bullet_startPendingAnim(char *);
 extern void bullet_placeAtOwner(char *, int);
 extern void actor_updateAnimFreeze(char *, char *);
-extern void FUN_00144c70(int, char *, char *);
+extern void bullet_stepAndDraw(int, char *, char *);
 extern void bullet_applyFlagBranches(char *);
 extern unsigned short *actor_getAnimScript(int, int, int);
 extern unsigned short *FUN_00141ca0(int, int, int);
@@ -62,11 +62,11 @@ void FUN_00141cf0(char *a)
     actor_updateAnimFreeze(p, a);
     *(unsigned char *)(p + 0x438) &= 0x1f;
     if (*(unsigned int *)(p + 0x270) & 0x49200) {
-        FUN_00144c70(0, p, a);
+        bullet_stepAndDraw(0, p, a);
         goto tail;
     }
     if ((*(unsigned int *)(p + 0x494) & 0x8000000) && !(*(unsigned int *)(p + 0x498) & 0x20)) {
-        FUN_00144c70(0, p, a);
+        bullet_stepAndDraw(0, p, a);
         goto tail;
     }
     *(unsigned char *)(p + 0x438) |= 0x20;
