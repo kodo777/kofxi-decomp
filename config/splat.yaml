@@ -1272,7 +1272,7 @@ segments:
       - [0x8A8A0, c, fun_0018a7a0]   # game
       - [0x8A9C0, asm, game_18a8c0]   # game
       - [0x8AAF0, c, fun_0018a9f0]   # game
-      - [0x8AC50, asm, game_18ab50]   # game
+      - [0x8AC50, c, fun_0018ab50]   # game
       - [0x8AD80, c, fun_0018ac80]   # game
       - [0x8ADD0, c, fun_0018acd0]   # game
       - [0x8AE40, c, fun_0018ad40]   # game

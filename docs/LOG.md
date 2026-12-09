@@ -1352,3 +1352,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - Full test-batch on 61082a5b1 (naming round 3, rename history, all-empty fix, .gitignore guard): ALL PASS 220 (last_full 61082a5b1).
   Nightly started: make nightly-start N=150 HOURS=8 (naming round 3 on Opus first; permuter kept running).
 - match: FUN_00167c40 (0x167C40), parked 98.0% -> 100%: in the `short e` blocks write the compare with the field first and no `(short)e` cast (`a[1] <= e` / `!(a[1] < e)`); the cast plus e-first order put e's sign-extend in v1 instead of a0.
+- match: FUN_0018ab50 (0x18AB50), parked 95.9% -> 100% (no pragma needed): rewritten after its sibling side_getCommandShiftTarget (0x18A7A0): `Actor *`, `int idx = ((unsigned)(id & 0xC) >> 2) & 0xFF`, and pass the live a1 through as `side_getShiftMember(idx, a1)`; the 1-arg callee had freed a1, so every temp was one register low.
