@@ -48,10 +48,12 @@ extern void snd_loadBank(int);
 extern void debug_printHeapFree(void);
 extern void scene_WinQuoteDirectorLoop(int);
 
-/* FUN_0015dc30 0x15DC30, 1136 bytes */
+/* scene_WinQuoteDirectorTask 0x15DC30, 1136 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_0015dc30(int p)
+/* desc: Win quote director task created by scene_WinQuote_A/B (task name "LeaderDirector"): loads the WIN\ background and bust
+ * images, uploads textures, loads the message font and data, then advances g_9b4130. */
+void scene_WinQuoteDirectorTask(int p)
 {
     int h;
     char buf1[76];

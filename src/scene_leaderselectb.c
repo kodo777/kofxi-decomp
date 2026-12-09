@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_0015dc30(void);
+extern void scene_WinQuoteDirectorTask(void);
 extern unsigned char  g_9b4130;
 extern unsigned char  g_9b4138;
 extern unsigned char  g_9b4148;
@@ -18,7 +18,7 @@ void scene_WinQuote_A(int p)
     g_9b4138 = 0;
     g_9b4148 = 0;
     g_9b4140 = 0x96;
-    task_create(FUN_0015dc30, "LeaderDirector", 9, 4, 0);
+    task_create(scene_WinQuoteDirectorTask, "LeaderDirector", 9, 4, 0);
     scene_setNext(scene_dispatchNext);
     scene_change(scene_WinQuoteLoop, p);
 }
@@ -31,7 +31,7 @@ void scene_WinQuote_B(int p)
     g_9b4138 = 0;
     g_9b4148 = 1;
     g_9b4140 = 0x96;
-    task_create(FUN_0015dc30, "LeaderDirector", 9, 4, 0);
+    task_create(scene_WinQuoteDirectorTask, "LeaderDirector", 9, 4, 0);
     scene_setNext(scene_dispatchNext);
     scene_change(scene_WinQuoteLoop, p);
 }

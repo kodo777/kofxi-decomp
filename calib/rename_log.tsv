@@ -2720,3 +2720,10 @@
 1796800398	text	g_settings.opt0	g_settings.arcadeMode	hand bb5eb2b41
 1796800398	text	g_gameOpts.o0	g_gameOpts.arcadeMode	hand bb5eb2b41
 1796800398	text	GO(o0)	GO(arcadeMode)	hand bb5eb2b41
+1796808553	sym	FUN_0015dc30	scene_WinQuoteDirectorTask	fn.py rename 0x15dc30
+1796808554	sym	FUN_0019d0d0	actor_setVisibleFlag_2	fn.py rename 0x19d0d0
+1796808554	sym	FUN_0019d0f0	actor_clearVisibleFlag_2	fn.py rename 0x19d0f0
+1796808554	sym	FUN_0019d110	actor_setEntry100Type203Dur300	fn.py rename 0x19d110
+1796808554	sym	FUN_0019d130	actor_setFlag49cBit4000000_2	fn.py rename 0x19d130
+1796808554	sym	FUN_0019d160	actor_setEntry100Type2C0Dur0	fn.py rename 0x19d160
+1796808554	sym	FUN_0019d180	actor_setFlagFCBit5	fn.py rename 0x19d180

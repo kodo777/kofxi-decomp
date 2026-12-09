@@ -131,7 +131,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 119 | 0x19ce90 | FUN_0019ce90 | 16 | leaf | - |  | matched | src/fun_0019ce90.c |
 | 120 | 0x19cee0 | FUN_0019cee0 | 16 | leaf | - |  | matched | src/fun_0019cee0.c |
 | 121 | 0x19d150 | FUN_0019d150 | 16 | leaf | - |  | matched | src/fun_0019d150.c |
-| 122 | 0x19d180 | FUN_0019d180 | 16 | leaf | - |  | matched | src/fun_0019d180.c |
+| 122 | 0x19d180 | actor_setFlagFCBit5 | 16 | leaf | - |  | matched | src/fun_0019d180.c |
 | 123 | 0x19d190 | FUN_0019d190 | 16 | leaf | - |  | matched | src/fun_0019d190.c |
 | 124 | 0x19eae0 | side_keepWinnerStub | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
 | 125 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
@@ -294,11 +294,11 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 282 | 0x19cff0 | FUN_0019cff0 | 32 | leaf | - |  | matched | src/fun_0019cff0.c |
 | 283 | 0x19d010 | FUN_0019d010 | 32 | leaf | - |  | matched | src/fun_0019d010.c |
 | 284 | 0x19d050 | FUN_0019d050 | 32 | leaf | - |  | matched | src/fun_0019d050.c |
-| 285 | 0x19d0d0 | FUN_0019d0d0 | 32 | leaf | - |  | matched | src/fun_0019d0d0.c |
-| 286 | 0x19d0f0 | FUN_0019d0f0 | 32 | leaf | - |  | matched | src/fun_0019d0f0.c |
-| 287 | 0x19d110 | FUN_0019d110 | 32 | leaf | - |  | matched | src/fun_0019d110.c |
-| 288 | 0x19d130 | FUN_0019d130 | 32 | leaf | - |  | matched | src/fun_0019d130.c |
-| 289 | 0x19d160 | FUN_0019d160 | 32 | leaf | - |  | matched | src/fun_0019d160.c |
+| 285 | 0x19d0d0 | actor_setVisibleFlag_2 | 32 | leaf | - |  | matched | src/fun_0019d0d0.c |
+| 286 | 0x19d0f0 | actor_clearVisibleFlag_2 | 32 | leaf | - |  | matched | src/fun_0019d0f0.c |
+| 287 | 0x19d110 | actor_setEntry100Type203Dur300 | 32 | leaf | - |  | matched | src/fun_0019d110.c |
+| 288 | 0x19d130 | actor_setFlag49cBit4000000_2 | 32 | leaf | - |  | matched | src/fun_0019d130.c |
+| 289 | 0x19d160 | actor_setEntry100Type2C0Dur0 | 32 | leaf | - |  | matched | src/fun_0019d160.c |
 | 290 | 0x19f5d0 | time_ticksToMs | 32 | leaf | - |  | matched | src/fun_0019f5d0.c |
 | 291 | 0x19f660 | time_msToTicks | 32 | leaf | - |  | matched | src/fun_0019f660.c |
 | 292 | 0x1a0560 | FUN_001a0560 | 32 | leaf | - |  | asm-only | nop sled + 'b start' halt stub (5 nops, branch to self); no C equivalent, permanent asm. Callers pass args it ignores |
@@ -2931,7 +2931,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2919 | 0x306830 | pause_versusMenuPage | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool 00156380 001a01e0 00 | matched | src/fun_003059f0.c |
 | 2920 | 0x320900 | scene_GamePlayLoadStep | 1120 | rest | calls28,fpu,rodata2 | 001284a8 0012edd0 0014ba80 00150940 00150cc0 00153830 0015c2 | matched | src/fun_00320900.c |
 | 2921 | 0x3356c0 | FUN_003356c0 | 1120 | rest | calls8,rodata1 | 00302ae0 00302c50 00302e00 00302ea0 00330220 00335b20 00335b | parked | parked tier 20261127-132501: 93% -> 96% (gain) / batch note: best 96.0%: x+136 written as an expression in the inner FUN_00335bf0/FUN_00302ae0(base+900) calls (s2 kept only for the first call) gives the target arg order (a0/a1 before the delay-slot arg), but CW then does not CSE it, so those calls emit addiu aN,s4,0x88 instead of move aN,s2 and s2 vanishes (12 bytes short). Tried 2026-11-27: int s2 declared first (no change, 92.9%); x/y as short with x+136 everywhere: CSE into s2 does happen but adds dsll32/dsra32 sign extensions (80.5%). Untried: making x+136 CSE-able while x stays int (unsigned/long x, x+136 computed via a pointer or struct field, opt_common_subs pragma, an inline helper taking x+136 as a parameter) |
-| 2922 | 0x15dc30 | FUN_0015dc30 | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | matched | src/fun_0015dc30.c |
+| 2922 | 0x15dc30 | scene_WinQuoteDirectorTask | 1136 | rest | calls19,fpu,rodata6 | 001297c8 0014bc30 scene_change 0015e9e0 0018e750 0018f420 00 | matched | src/fun_0015dc30.c |
 | 2923 | 0x34fce0 | FUN_0034fce0 | 1136 | rest | calls11 | 00127120 001272d8 00129f70 002099d0 0020d6c0 0020fe58 clearB | parked | parked tier 20261126-042500: 91.1% -> 96.8% (gain) / batch note: best 96.8%: pragma opt_addtogetherconstantpartsoftreeexpressions off (89.2%) + extern char g_1dedddc0[] with h=(Hdr *)g_1dedddc0 (n0 now via s3, 91.4%) + packet word k chain (k=0;k+=eaa;<<8;+=v;<<8;+=ea9;<<8;+=ea8) computed BEFORE pk.b/pk.a/g_1de4308/pk.c stores, pk.v=k last (packet block now exact, 96.8%). Left: loop init (target: move s5,zero in blez delay slot, s2/s1 after; ours s5 before blez; tried i=0 first and p=h first) and loop increment order s2 before s1; t0 vs a4 for p->f38; sel block f44 addu a3,s0,v0 (off+base) and target reloads g_3d4088 for f48/f43 after g_1de4308 store, ours CSEs a3 (bnel); clamp slti at vs slti v1 (>=100 compare) |
 | 2924 | 0x165af0 | actor_tryCommandMoves | 1152 | rest | calls14 | 00165930 00165f70 00166240 001662c0 001662d0 001664f0 00166b | matched | src/fun_00165af0.c |
 | 2925 | 0x137710 | scene_LeaderSelectCursorTask | 1168 | rest | calls5,fpu | 0014e3f0 00171b30 rand_unitFloat 00351290 00351300 | matched | src/fun_00137710.c |

@@ -999,12 +999,12 @@ void FUN_0019d030(char *);                                                      
 void FUN_0019d050(char *, unsigned short);                                                 /* 0x19D050 */
 void FUN_0019d070(char *);                                                                 /* 0x19D070 */
 void FUN_0019d090(char *, unsigned short);                                                 /* 0x19D090 */
-void FUN_0019d0d0(char *);                                                                 /* 0x19D0D0 */
-void FUN_0019d0f0(char *);                                                                 /* 0x19D0F0 */
-void FUN_0019d110(char *, unsigned short);                                                 /* 0x19D110 */
-void FUN_0019d130(char *);                                                                 /* 0x19D130 */
+void actor_setVisibleFlag_2(char *);                                                                 /* 0x19D0D0 */
+void actor_clearVisibleFlag_2(char *);                                                                 /* 0x19D0F0 */
+void actor_setEntry100Type203Dur300(char *, unsigned short);                                                 /* 0x19D110 */
+void actor_setFlag49cBit4000000_2(char *);                                                                 /* 0x19D130 */
 void FUN_0019d150(void);                                                                   /* 0x19D150 */
-void FUN_0019d180(unsigned char *);                                                        /* 0x19D180 */
+void actor_setFlagFCBit5(unsigned char *);                                                        /* 0x19D180 */
 void FUN_0019d190(void);                                                                   /* 0x19D190 */
 void FUN_0019d1a0(void);                                                                   /* 0x19D1A0 */
 int scene_getBattleOutcome(void);                                                                    /* 0x19D250 */
