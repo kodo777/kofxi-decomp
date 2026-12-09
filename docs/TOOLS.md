@@ -315,7 +315,10 @@ Work for the nights when nothing is left to match (todo, retry and the parked ph
 `batch.sh --tier naming <rest of N>`. `naming.py build` groups the matched queue rows still named FUN_xxxxxxxx into bundles of 40
 (config/naming_bundles.tsv: id, subsystem guess, status todo|done|failed|empty, renames, addresses; scene, hud, gfx, cam first, then by
 address; 72 bundles from 2488 functions). Per bundle batch.sh writes the context (`naming.py context ID` -> build/naming/ID.md: each
-function's C, callers, callees, strings, globals and the naming rules), runs one Sonnet agent (NAMING_MODEL, NAMING_TIMEOUT 1800 s,
+function's C, callers, callees, strings, globals, its two named neighbours on each side by address with their descriptions, the Actor
+members (include/actor.h, name and comment) at offsets its code uses when it works with actors, and the naming rules; docs/AI-VM.md in
+full when a function is next to or calls into the com_/bullet_cmd* VMs, a pointer to it otherwise), runs one agent (NAMING_MODEL: opus
+since round 3, sonnet before; the commit trailer follows it; NAMING_TIMEOUT 1800 s,
 NAMING_TURNS 80; tools Read/Grep/Glob/Write and `fn.py info` only) that writes build/scratch/naming-ID.tsv
 (`ADDR<TAB>name<TAB>confirmed|likely|guess<TAB>reason`) and nothing else, applies the usual stray/tracked-file checks (a tracked edit ->
 exit 4, nothing applied), then `KOFXI_NAMING_APPLY=1 naming.py apply ID FILE`: each line is validated (address in the bundle and still

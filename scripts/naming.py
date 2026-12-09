@@ -135,6 +135,27 @@ def cstring(a):
     except UnicodeDecodeError: s = raw.decode('latin-1')
     return s if s and all(ch.isprintable() for ch in s) else None
 
+def actor_members():
+    """include/actor.h members: offset -> (name, comment without the census tail)."""
+    M = {}
+    for l in open('include/actor.h'):
+        m = re.match(r'\s+[\w ]+?\s+\**(\w+)(?:\[[^\]]*\])*;\s*/\* 0x([0-9A-Fa-f]+) (?:was \w+ )?(.*?)\s*\*/', l)
+        if m and not m.group(1).startswith('pad'):
+            M[int(m.group(2), 16)] = (m.group(1), m.group(3).split(' | ')[0])
+    return M
+def descs():
+    """name -> its description: the /* desc: */ comment above the definition in src/, or config/naming_desc.tsv."""
+    D = {}
+    for f in glob.glob('src/*.c'):
+        for m in re.finditer(r'/\* desc: (.*?) \*/\n[^\n(]*?\b(\w+)\s*\(', open(f).read()): D[m.group(2)] = m.group(1)
+    if os.path.exists('config/naming_desc.tsv'):
+        for l in open('config/naming_desc.tsv'):
+            r = l.rstrip('\n').split('\t')
+            if len(r) >= 3 and not l.startswith('#'): D.setdefault(r[1], r[2])
+    return D
+AIVM = 'docs/AI-VM.md'
+ACTORISH = {'actor', 'com', 'bullet', 'fx', 'side', 'cmd'}   # prefixes whose code works on Actor pointers
+
 def context(bid):
     B = {b['id']: b for b in bundles_read()}
     if bid not in B: sys.exit('no bundle %s' % bid)
@@ -146,6 +167,14 @@ def context(bid):
         if len(r) >= 3 and r[1].startswith('0x'): units[(int(r[1], 16), int(r[2], 16))] = r[0]
     def unit_of(a): return next((u for (lo, hi), u in units.items() if lo <= a < hi), None)
     os.makedirs('build/naming', exist_ok=True)
+    AM = actor_members(); D = descs()
+    funcs = sorted(int(l.split('\t')[0], 16) for l in open('build/fp.tsv') if not l.startswith('addr'))
+    namedf = [x for x in funcs if x in N and not unnamed(N[x])]
+    import bisect
+    addrs = [int(x, 16) for x in b['addrs'].split(',')]
+    def vmish(x): n = N.get(x, ''); return prefix(n) == 'com' or n.startswith('bullet_cmd') or x == 0x141cf0   # AI VM or object script VM
+    def nbrs(a): i = bisect.bisect_left(namedf, a); return namedf[max(0, i - 2):i + 2]
+    near_com = b['subsystem'] == 'com' or any(vmish(x) for a in addrs for x in callers[a] | callees[a] | set(nbrs(a)))
     out = ['# Naming bundle %s (subsystem guess: %s)' % (bid, b['subsystem']), '',
            'Propose a name for each function below. Write ONLY the file `build/scratch/naming-%s.tsv`, one line per function you can name:' % bid,
            '`ADDR<TAB>name<TAB>confidence<TAB>reason` (ADDR as in the headings, e.g. 0x13d0c0).', '',
@@ -155,7 +184,16 @@ def context(bid):
            '  `likely` from clear behaviour; `guess` otherwise. Skip a function rather than invent: no line is better than a wrong name.',
            '- Names must be new (not used by another function) and unique in your file. Do not edit any other file, do not run fn.py rename:',
            '  batch.sh applies and verifies the file after you stop. Tools: read src/, include/, docs/, and `python3 -I scripts/fn.py info ADDR`.',
-           '- reason: one sentence saying what the function does; it is kept as a comment above the function.', ''] + CONVENTION.split('\n') + ['']
+           '- reason: one sentence saying what the function does; it is kept as a comment above the function.', ''] + CONVENTION.split('\n') + ['',
+           '## Background', '',
+           '- Most of these functions were skipped by earlier naming rounds, so look past the body: how the callers use the result, the',
+           '  named neighbours (functions next to it by address are usually from the same source file; their descriptions are given), and',
+           '  the docs below. Still skip rather than invent.',
+           '- Actor (fighter/bullet/effect object, include/actor.h): its members are named with comments; where a function reaches an',
+           '  offset that is an Actor member, the member is listed under the function (only meaningful if the pointer is an Actor).',
+           '- docs/AI-VM.md: the CPU AI script VM (com_ prefix: g_comOpStart/Done/Cond handlers, control block actor +0x208..+0x260,',
+           '  object script ops g_opTable / bullet_cmd*). %s' % ('It is included in full at the end of this file.' if near_com else 'Read it if a function touches these.'),
+           '- Other docs worth a look when relevant: docs/ACTOR-CENSUS.md, docs/SCENES.md if present, and src/ around the neighbours.', '']
     for a in (int(x, 16) for x in b['addrs'].split(',')):
         u = unit_of(a); src = open('src/%s.c' % u).read() if u and os.path.exists('src/%s.c' % u) else ''
         body = ''
@@ -180,7 +218,13 @@ def context(bid):
                 'callees: %s' % (' '.join(sorted(nm(x) for x in callees[a])[:16]) or '-')]
         if strs: out.append('strings: ' + '; '.join(strs[:8]))
         if globs: out.append('globals: ' + ' '.join(globs))
+        for x in nbrs(a):
+            out.append('neighbour %s0x%x %s%s' % ('-' if x < a else '+', abs(x - a), N[x], (': ' + D[N[x]][:160]) if N[x] in D else ''))
+        if prefix(N.get(a, '')) in ACTORISH or any(prefix(N.get(x, '')) in ACTORISH for x in callers[a] | callees[a]) or 'Actor' in body:
+            offs = sorted({int(o, 16) for o in re.findall(r'0x([0-9a-fA-F]{2,3})\b', body)} & set(AM))
+            for o in offs[:10]: out.append('actor +0x%X = %s: %s' % (o, AM[o][0], AM[o][1][:140]))
         out += ['```c', body or '(definition not found)', '```', '']
+    if near_com and os.path.exists(AIVM): out += ['', '# Appendix: %s' % AIVM, ''] + open(AIVM).read().split('\n')
     p = 'build/naming/%s.md' % bid
     open(p, 'w').write('\n'.join(out) + '\n'); print(p)
 
@@ -294,8 +338,9 @@ def apply(bid, path):
     paths = ['src', 'include', 'nonmatching', 'calib', 'docs/QUEUE.md', 'config/symbol_addrs.txt', 'config/funcs_exclude.txt', DESC, BUN]
     sh(['git', 'add', '--'] + [p for p in paths if os.path.exists(p)])
     body = '\n'.join('0x%x %s (%s)' % (a, n, c) for a, n, c, _ in done)
-    sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' % (
-        bid, b['subsystem'], len(done), len(bad), (' (' + msg + ')') if msg else '', body)])
+    sh(['git', 'commit', '-q', '-m', 'naming: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude %s 5.5 <noreply@anthropic.com>' % (
+        bid, b['subsystem'], len(done), len(bad), (' (' + msg + ')') if msg else '', body,
+        {'opus': 'Opus', 'haiku': 'Haiku'}.get(os.environ.get('NAMING_MODEL', 'sonnet'), 'Sonnet'))])
     print('bundle %s: %s, %d renamed, %d rejected (build/naming/%s.result.txt)' % (bid, status, len(done), len(bad), bid))
     return 0 if status != 'failed' else 1
 

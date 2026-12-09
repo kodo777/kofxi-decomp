@@ -1303,3 +1303,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   - group 18: operand 0 is used once in the game, operands 1-10 never.
 - Renamed com_stepCounterAttack -> com_stepJumpResponse and com_pickCounterAttackType -> com_pickJumpResponseType: they pick jump
   operands 0/1/9/10. make verify MATCH, 250/250 nonmatching compile.
+
+## 2026-12-09 Naming round 3 (Opus, richer context)
+- `naming.py build`: 194 matched functions still unnamed (176 of them skipped by both earlier rounds) -> 21 bundles n103-n123 (scene 46,
+  actor 78, gfx 11, fx 11, net 10, file 7, ...; several bundles of 1-3 functions, as build groups by subsystem).
+- naming.py context now adds per function its two named neighbours on each side (with their desc text), the Actor members at the offsets
+  its code uses when it or a caller/callee is actor-like (actor/com/bullet/fx/side/cmd), and a background section; docs/AI-VM.md is
+  appended in full when a function calls or sits next to the com_/bullet_cmd* VMs (n107, n109, n113), otherwise referenced.
+- batch.sh NAMING_MODEL default sonnet -> opus (passed to apply, so the commit trailer names the model). Same validation, make verify and
+  commit/restore as before. Runs tonight via overnight.sh: todo, retry and parked tiers are empty, so the naming tier starts first.

@@ -16,7 +16,7 @@
 # `batch.sh --tier retry N` runs only the retry rows.
 # `batch.sh --tier naming N` (overnight.sh falls through to it after the parked tier): N bundles of config/naming_bundles.tsv (scripts/naming.py).
 # `batch.sh --tier members N` (after the naming tier): the same flow for struct member names, bundles of config/member_bundles.tsv (scripts/membername.py).
-#   For each: naming.py context writes build/naming/<id>.md; $NAMING_MODEL (sonnet) reads it and writes only build/scratch/naming-<id>.tsv
+#   For each: naming.py context writes build/naming/<id>.md; $NAMING_MODEL (opus since round 3) reads it and writes only build/scratch/naming-<id>.tsv
 #   (tools: Read/Grep/Glob/Write, fn.py info); then batch.sh itself runs `KOFXI_NAMING_APPLY=1 naming.py apply` (validates, fn.py rename,
 #   make split + verify, commits or restores to HEAD). Usage limit / timeout / sign-in exits as for items; a failed bundle does not stop the batch.
 # `batch.sh --tier parked N` (parked phase; overnight.sh falls through to it when todo and retry are empty): parked rows by best % (closest first,
@@ -49,7 +49,7 @@ TIER=""; if [ "${1:-}" = --tier ]; then TIER=${2:?usage: scripts/batch.sh --tier
 N=${1:?usage: scripts/batch.sh [--tier retry|todo|parked|naming|members] N [attempt-limit]}
 LIMIT=${2:-6}
 ITEM_TIMEOUT=${ITEM_TIMEOUT:-2400}
-NAMING_MODEL=${NAMING_MODEL:-sonnet}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
+NAMING_MODEL=${NAMING_MODEL:-opus}; NAMING_TIMEOUT=${NAMING_TIMEOUT:-1800}; NAMING_TURNS=${NAMING_TURNS:-80}   # naming tier (see --tier naming)
 NTOOL=scripts/naming.py; [ "$TIER" = members ] && NTOOL=scripts/membername.py   # --tier members: struct member names (scripts/membername.py), same flow
 ITEM_SCALE_MAX=${ITEM_SCALE_MAX:-3}
 ESC_MIN=${ESC_MIN:-95}
@@ -290,7 +290,7 @@ run_naming() {
     reason="naming bundle $bid: the agent changed tracked files or committed (it may only write $out), stopped (git status below)"; code=4; git status --short | tee -a "$SUMMARY"; return 1
   fi
   [ -s "$out" ] || say "    naming bundle $bid: no proposals file"
-  res=$(KOFXI_NAMING_APPLY=1 python3 -I $NTOOL apply "$bid" "$out" 2>&1); say "    $res"
+  res=$(KOFXI_NAMING_APPLY=1 NAMING_MODEL="$NAMING_MODEL" python3 -I $NTOOL apply "$bid" "$out" 2>&1); say "    $res"
   named_bundles=$((named_bundles + 1)); named=$((named + $(echo "$res" | sed -n 's/.*, \([0-9]*\) renamed.*/\1/p' | head -1 | grep . || echo 0)))
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then reason="dirty tree after naming bundle $bid, stopped"; code=4; git status --short | tee -a "$SUMMARY"; return 1; fi
   if ! make -s verify > "$log.verify" 2>&1; then reason="make verify FAILED after naming bundle $bid, stopped (see $log.verify)"; code=5; return 1; fi
