@@ -6,7 +6,7 @@ extern unsigned char *snd_getGroup0SeTable(void);
 extern unsigned char *snd_getGroup1SeTable(void);
 extern unsigned char *snd_getGroup4SeTable(void);
 extern void snd_startSeStub(int, int, int, int);
-extern void FUN_0019f6a0(int, int);
+extern void snd_setSeParamStub(int, int);
 extern void snd_setVolumeStub(int, int, int);
 
 /* snd_startSeOnChannel 0x14DFB0, 304 bytes */
@@ -25,7 +25,7 @@ void snd_startSeOnChannel(unsigned int a, unsigned int b, int c)
         p += (a & 0xff) * 8;
         q = &g_92ea30[b & 0xff];
         snd_startSeStub(*q, 0, (p[1] << 8) + p[0] & 0xffff, 0);
-        FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);
+        snd_setSeParamStub(*q, ((unsigned int)p[4] >> 1) - 127);
         if (c) {
             snd_setVolumeStub(*q, 127, 0);
         } else {

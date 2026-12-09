@@ -287,7 +287,7 @@ mem_copy  one-at-a-time retest: fun_00156280.c: compile error at `25: FUN_0019f5
 time_msToTicks  one-at-a-time retest: fun_00176cb0.c: compile error at `19: g_9ba7d8 = FUN_0019f660(0x3390);` (illegal implicit conversion from 'unsigned int' to 'void *')
 gfx_copyPaletteColors  one-at-a-time retest: fun_0012e9c0.c: compile error at `17: FUN_0019f680(q, (char *)src + ((unsigned char)c << 9), 256);` (illegal implicit conversion from 'char *' to 'int')
 snd_startSeStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `25: FUN_0019f690(*q, 0, (p[1] << 8) + p[0] & 0xffff, 0);` (function call 'FUN_0019f690(int, int, int, int)' does not match 'FUN_0019f690()')
-FUN_0019f6a0  one-at-a-time retest: fun_0014dfb0.c: compile error at `26: FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);` (function call 'FUN_0019f6a0(int, unsigned int)' does not match 'FUN_0019f6a0()')
+snd_setSeParamStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `26: FUN_0019f6a0(*q, ((unsigned int)p[4] >> 1) - 127);` (function call 'FUN_0019f6a0(int, unsigned int)' does not match 'FUN_0019f6a0()')
 snd_setVolumeStub  one-at-a-time retest: fun_0014dfb0.c: compile error at `28: FUN_0019f6b0(*q, 127, 0);` (function call 'FUN_0019f6b0(int, int, int)' does not match 'FUN_0019f6b0()')
 pad_getCreditsStub  one-at-a-time retest: fun_001745f0.c: compile error at `20: FUN_0019f6e0(0, s60.t[i]);` (function call 'FUN_0019f6e0(int, unsigned char[3])' does not match 'FUN_0019f6e0()')
 FUN_0019f6f0  one-at-a-time retest: fun_001745f0.c: compile error at `15: FUN_0019f6f0(sp60);` (function call 'FUN_0019f6f0(unsigned char[24])' does not match 'FUN_0019f6f0()')

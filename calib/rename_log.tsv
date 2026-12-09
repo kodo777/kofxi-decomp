@@ -2776,3 +2776,5 @@
 1796811190	sym	FUN_0019f3d0	gfx_endPrimStub	fn.py rename 0x19f3d0
 1796811190	sym	FUN_0019f410	gfx_drawPrimVertsStub	fn.py rename 0x19f410
 1796811190	sym	FUN_0019f3c0	gfx_drawPrimVerts2dStub	fn.py rename 0x19f3c0
+1796811610	sym	FUN_0014a9b0	bullet_scriptFuncNop	fn.py rename 0x14a9b0
+1796811610	sym	FUN_0019f6a0	snd_setSeParamStub	fn.py rename 0x19f6a0

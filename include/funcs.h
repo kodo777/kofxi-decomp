@@ -243,7 +243,7 @@ int bullet_cmdSetFlag8cBit10(int, unsigned char *);                             
 short actor_checkFlagBranches(char *);                                                                /* 0x149DF0 */
 void bullet_applyFlagBranches(Actor *);                                                                 /* 0x14A6E0 */
 void actor_updateListedFacing(void);                                                                   /* 0x14A930 */
-int FUN_0014a9b0(void);                                                                    /* 0x14A9B0 */
+int bullet_scriptFuncNop(void);                                                                    /* 0x14A9B0 */
 void snd_adxErrorCallback(void);                                                                   /* 0x14A9C0 */
 void snd_installVsyncCallback(void);                                                                   /* 0x14AC70 */
 void FUN_0014ac80(void);                                                                   /* 0x14AC80 */

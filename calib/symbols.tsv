@@ -5157,3 +5157,5 @@
 0x19f3d0	gfx_endPrimStub	guess
 0x19f410	gfx_drawPrimVertsStub	guess
 0x19f3c0	gfx_drawPrimVerts2dStub	guess
+0x14a9b0	bullet_scriptFuncNop	likely
+0x19f6a0	snd_setSeParamStub	guess

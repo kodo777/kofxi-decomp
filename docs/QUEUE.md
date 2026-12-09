@@ -51,7 +51,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 39 | 0x143c00 | bullet_cmdNop | 16 | leaf | - |  | matched | src/fun_00143c00.c |
 | 40 | 0x143fd0 | bullet_cmdResetFrameCount | 16 | leaf | - |  | matched | src/fun_00143fd0.c |
 | 41 | 0x1444b0 | bullet_cmdSkipWord | 16 | leaf | - |  | matched | src/fun_001444b0.c |
-| 42 | 0x14a9b0 | FUN_0014a9b0 | 16 | leaf | - |  | matched | src/fun_0014a9b0.c |
+| 42 | 0x14a9b0 | bullet_scriptFuncNop | 16 | leaf | - |  | matched | src/fun_0014a9b0.c |
 | 43 | 0x14b540 | snd_pollMemberLoadStub | 16 | leaf | - |  | matched | src/fun_0014b540.c |
 | 44 | 0x14ba70 | snd_pollStageBankStub | 16 | leaf | - |  | matched | src/fun_0014ba70.c |
 | 45 | 0x14df50 | snd_resolveSeGroup1First | 16 | leaf | - |  | matched | src/fun_0014df50.c |
@@ -173,7 +173,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 161 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
 | 162 | 0x19f5f0 | sys_getTimeDiff | 16 | leaf | - |  | matched | src/fun_0019f5f0.c |
 | 163 | 0x19f690 | snd_startSeStub | 16 | leaf | - |  | matched | src/fun_0019f690.c |
-| 164 | 0x19f6a0 | FUN_0019f6a0 | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
+| 164 | 0x19f6a0 | snd_setSeParamStub | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
 | 165 | 0x19f6b0 | snd_setVolumeStub | 16 | leaf | - |  | matched | src/fun_0019f6b0.c |
 | 166 | 0x19f6c0 | pad_getScene06RequestStub | 16 | leaf | - |  | matched | src/fun_0019f6c0.c |
 | 167 | 0x19f6d0 | FUN_0019f6d0 | 16 | leaf | - |  | matched | src/fun_0019f6d0.c |
