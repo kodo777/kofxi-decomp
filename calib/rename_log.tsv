@@ -2728,3 +2728,4 @@
 1796808554	sym	FUN_0019d160	actor_setEntry100Type2C0Dur0	fn.py rename 0x19d160
 1796808554	sym	FUN_0019d180	actor_setFlagFCBit5	fn.py rename 0x19d180
 1796808971	sym	FUN_00342e60	net_getMatchRule	fn.py rename 0x342e60
+1796809379	sym	FUN_0019f6c0	pad_getScene06RequestStub	fn.py rename 0x19f6c0

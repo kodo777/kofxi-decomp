@@ -1037,7 +1037,7 @@ void gfx_pollTextureLoadStub(void);                                             
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *mem_setBlocks32(void *, int, int);                                                      /* 0x19F5C0 */
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
-int FUN_0019f6c0(void);                                                                    /* 0x19F6C0 */
+int pad_getScene06RequestStub(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
 void pad_getCoinEventStub(void);                                                                   /* 0x19F710 */
 void FUN_0019f730(void);                                                                   /* 0x19F730 */

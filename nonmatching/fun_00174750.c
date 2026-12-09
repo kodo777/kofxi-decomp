@@ -6,7 +6,7 @@
 #define hud_updateCredits FUN_001755e0_shared_h
 #define scene_requestId06 FUN_00175e70_shared_h
 #define scene_NameEntryStepSides FUN_0017c2b0_shared_h
-#define FUN_0019f6c0 FUN_0019f6c0_shared_h
+#define pad_getScene06RequestStub FUN_0019f6c0_shared_h
 #define pad_getCoinEventStub FUN_0019f710_shared_h
 #include "symbols.h"
 #undef snd_playSe13eFullVolume
@@ -15,7 +15,7 @@
 #undef hud_updateCredits
 #undef scene_requestId06
 #undef scene_NameEntryStepSides
-#undef FUN_0019f6c0
+#undef pad_getScene06RequestStub
 #undef pad_getCoinEventStub
 
 extern unsigned char g_9bdad0;
@@ -32,7 +32,7 @@ extern S9b9e10 g_9b9e10;
 extern void FUN_0019f6f0(void *p);
 extern void FUN_0019f700(void *p);
 extern int pad_getCoinEventStub(void);
-extern int FUN_0019f6c0(void);
+extern int pad_getScene06RequestStub(void);
 extern void snd_playSe13eFullVolume(void);
 extern void result_commitRecordStub(int a);
 extern void scene_NameEntryStepSides(void);
@@ -126,7 +126,7 @@ void FUN_00174750(void)
             } while (i > 0);
         }
     }
-    if (FUN_0019f6c0() == 0) {
+    if (pad_getScene06RequestStub() == 0) {
         s3 = 0;
         {
             unsigned char j;

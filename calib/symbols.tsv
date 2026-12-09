@@ -5113,3 +5113,4 @@
 0x19d160	actor_setEntry100Type2C0Dur0	guess
 0x19d180	actor_setFlagFCBit5	likely
 0x342e60	net_getMatchRule	guess
+0x19f6c0	pad_getScene06RequestStub	likely
