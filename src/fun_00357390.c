@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinNoTimeLimit 0x357390, 144 bytes */
 /* desc: Challenge step handler that sets no time limit and requires a plain win. */
@@ -15,7 +15,7 @@ int challenge_judgeWinNoTimeLimit(void)
         break;
     }
     if (g_1d4d918 & 0x80) {
-        if (g_9e9720 == FUN_003114d0()) {
+        if (g_9e9720 == side_judgeMatchWinner()) {
             return 1;
         }
         return 2;

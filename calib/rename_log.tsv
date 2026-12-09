@@ -2813,3 +2813,4 @@
 1796814581	sym	FUN_0019f280	file_seekStub	fn.py rename 0x19f280
 1796814646	sym	FUN_0030adb0	stage_calcNodeBaseMatrices	fn.py rename 0x30adb0
 1796814646	sym	FUN_0030af70	stage_initNodeBaseMatrices	fn.py rename 0x30af70
+1796814685	sym	FUN_003114d0	side_judgeMatchWinner	fn.py rename 0x3114d0

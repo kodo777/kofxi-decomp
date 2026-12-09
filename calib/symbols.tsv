@@ -5193,3 +5193,4 @@
 0x19f280	file_seekStub	guess
 0x30adb0	stage_calcNodeBaseMatrices	likely
 0x30af70	stage_initNodeBaseMatrices	likely
+0x3114d0	side_judgeMatchWinner	likely

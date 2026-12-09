@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinHp0 0x356800, 192 bytes */
 /* desc: Challenge step handler that sets the player's per-side value (apparently health) to 0 and requires a win. */
@@ -14,7 +14,7 @@ int challenge_judgeWinHp0(void)
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
-            if (g_9e9720 == FUN_003114d0()) {
+            if (g_9e9720 == side_judgeMatchWinner()) {
                 return 1;
             }
             return 2;

@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 extern unsigned char g_3d986b;
 
 /* challenge_judgeExtendComboEitherMark 0x3561a0, 704 bytes */

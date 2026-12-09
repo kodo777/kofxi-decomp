@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* FUN_003551e0 0x3551E0, 224 bytes */
 int FUN_003551e0(void)
@@ -19,7 +19,7 @@ int FUN_003551e0(void)
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
-            if (g_9e9720 == FUN_003114d0()) {
+            if (g_9e9720 == side_judgeMatchWinner()) {
                 t = (*(volatile unsigned char *)&g_challenge.b0a) - 1;
                 (*(volatile unsigned char *)&g_challenge.b0a) = t;
                 return t == 0;

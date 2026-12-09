@@ -2,7 +2,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 extern int side_getPointActorByIndex(int i);
 extern void array_setS16(short *arr, int idx, short val);
 
@@ -32,7 +32,7 @@ int FUN_00356ec0(void)
             *(unsigned int *)((char *)p + 0x49c) |= 0x80;
             array_setS16((short *)((char *)p + 652), 0, 40);
             if (g_1d4d918 & 0x80) {
-                if (g_9e9720 == FUN_003114d0()) {
+                if (g_9e9720 == side_judgeMatchWinner()) {
                     (*(short *)&g_challenge.h32) = 0x2000;
                     return 1;
                 }

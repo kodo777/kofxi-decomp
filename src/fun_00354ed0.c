@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinUnlock0040 0x354ED0, 176 bytes */
 /* desc: Challenge step handler that keeps the player's gauges full and, on a win, sets clear-reward unlock mask 0x40. */
@@ -11,7 +11,7 @@ int challenge_judgeWinUnlock0040(void)
     g_sides[i].i3c = 224;
     g_sides[i].i38 = 560;
     if (g_1d4d918 & 0x80) {
-        if (i == FUN_003114d0()) {
+        if (i == side_judgeMatchWinner()) {
             g_challenge.h32 = 0x40;
             return 1;
         }

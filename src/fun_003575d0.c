@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinUnlock0200 0x3575D0, 192 bytes */
 /* desc: Challenge step handler that requires a win and grants unlock mask 0x200. */
@@ -18,7 +18,7 @@ int challenge_judgeWinUnlock0200(void)
         break;
     }
     if (g_1d4d918 & 0x80) {
-        if (g_9e9720 == FUN_003114d0()) {
+        if (g_9e9720 == side_judgeMatchWinner()) {
             g_challenge.h32 = 0x200;
             return 1;
         }

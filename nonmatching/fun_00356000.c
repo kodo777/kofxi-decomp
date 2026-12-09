@@ -3,7 +3,7 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 extern unsigned char g_3d986b;
 
 /* FUN_00356000 0x356000, 400 bytes */
@@ -40,7 +40,7 @@ int FUN_00356000(void)
                 }
             }
             if (g_1d4d918 & 0x80) {
-                if (g_9e9720 == FUN_003114d0()) {
+                if (g_9e9720 == side_judgeMatchWinner()) {
                     if (--g_challenge.b0a == 0) {
                         g_challenge.h32 = 0x80;
                         return 1;

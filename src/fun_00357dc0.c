@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinUnlock0400 0x357DC0, 256 bytes */
 #pragma push
@@ -27,7 +27,7 @@ int challenge_judgeWinUnlock0400(void)
     case 1:
       if (g_1d4d918 & 0x80)
     {
-      if (g_9e9720 == FUN_003114d0())
+      if (g_9e9720 == side_judgeMatchWinner())
       {
         *((short *) (&g_challenge.h32)) = 0x400;
         return 1;

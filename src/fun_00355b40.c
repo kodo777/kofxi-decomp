@@ -3,7 +3,7 @@
 
 extern short g_9bda62;
 extern short g_9bda64;
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* challenge_judgeWinByTimeOver 0x355B40, 256 bytes */
 /* desc: Challenge step handler that clears only when the player is the winner at time over and fails on KO. */
@@ -24,7 +24,7 @@ int challenge_judgeWinByTimeOver(void)
     case 2:
         (*(int *)&g_challenge.flags) |= 0x8000;
         if (g_1d4d918 & 0x40000) {
-            if (g_9e9720 == FUN_003114d0()) {
+            if (g_9e9720 == side_judgeMatchWinner()) {
                 return 1;
             }
             return 2;

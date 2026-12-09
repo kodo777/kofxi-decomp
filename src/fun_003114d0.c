@@ -12,11 +12,13 @@ extern unsigned char g_9bdaa0;
     return g_9bd9b8 < 0 ? 1 : 2; \
 } while (0)
 
-/* FUN_003114d0 0x3114D0, 1392 bytes */
+/* side_judgeMatchWinner 0x3114D0, 1392 bytes */
 #pragma push
 #pragma opt_rebuildconditionals off
 #pragma opt_dead_assignments off
-int FUN_003114d0(void)
+/* desc: Judges the winning side of a match from the members' remaining values and win flags per play style, returning 0 or 1 for
+ * the winning side or 2 for a draw. */
+int side_judgeMatchWinner(void)
 {
     short pos[4];
     short neg[4];

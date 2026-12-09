@@ -10,7 +10,7 @@ extern char s_403718[], s_403720[];
 extern void FUN_003112f0(void);
 extern void side_applyPendingTaskStates(int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_003114d0(void);
+extern int side_judgeMatchWinner(void);
 
 /* scene_GamePlayFightLoop 0x30FF20, 656 bytes */
 /* desc: Per-frame fight state that detects KO or time over, spawns the telop task, decides the winner and moves to the finish
@@ -43,7 +43,7 @@ void scene_GamePlayFightLoop(int arg)
     if (g_1d4d918 & 0x10100) {
         side_setReady();
         g_9bda50 = 3;
-        switch (FUN_003114d0()) {
+        switch (side_judgeMatchWinner()) {
         case 0:
             g_sides[0].b06 = 1;
             g_sides[1].b06 = 0;

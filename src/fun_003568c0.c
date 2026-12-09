@@ -2,7 +2,7 @@
 #include "challenge.h"
 #include "scene.h"
 
-extern int FUN_003114d0(int);
+extern int side_judgeMatchWinner(int);
 
 /* challenge_judgeWinFoeRegen 0x3568C0 */
 /* desc: Challenge step handler where the opponent's health slowly refills up to 37 and a win grants unlock mask 0x1000. */
@@ -19,7 +19,7 @@ int challenge_judgeWinFoeRegen(void)
         break;
     case 1:
         if (g_1d4d918 & 0x80) {
-            if (g_9e9720 == FUN_003114d0(1)) {
+            if (g_9e9720 == side_judgeMatchWinner(1)) {
                 (*(short *)&g_challenge.h32) = 0x1000;
                 return 1;
             }
