@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best ~95%: first block (fabsf/d) and return match; e blocks differ: target keeps e in a0 with sign-extend then re-extends at compare, ours reuses v1 (slt operand order/regs). tried short/int e, ushort/int u, flipped compares, !(x<y) forms */
 #include "symbols.h"
 
 extern short *side_getPointActor(int p);
@@ -29,9 +28,9 @@ int FUN_00167c40(short *a, unsigned char *b)
     if (u != 0) {
         e = (short)(0x2a0 - (unsigned short)u);
         if (b[0x27] & 1) {
-            if (!((short)e < a[1])) r |= 2;
+            if (a[1] <= e) r |= 2;
         } else {
-            if ((short)e <= a[1]) r |= 2;
+            if (!(a[1] < e)) r |= 2;
         }
     } else {
         r |= 2;
@@ -40,9 +39,9 @@ int FUN_00167c40(short *a, unsigned char *b)
     if (u != 0) {
         e = (short)(0x2a0 - (unsigned short)u);
         if (b[0x27] & 4) {
-            if (!((short)e < o[1])) r |= 4;
+            if (o[1] <= e) r |= 4;
         } else {
-            if ((short)e <= o[1]) r |= 4;
+            if (!(o[1] < e)) r |= 4;
         }
     } else {
         r |= 4;
