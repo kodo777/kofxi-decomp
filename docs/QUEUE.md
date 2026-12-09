@@ -135,7 +135,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 123 | 0x19d190 | FUN_0019d190 | 16 | leaf | - |  | matched | src/fun_0019d190.c |
 | 124 | 0x19eae0 | side_keepWinnerStub | 16 | leaf | - |  | matched | src/fun_0019eae0.c |
 | 125 | 0x19f270 | crash_unalignedStore | 16 | leaf | - |  | matched | src/fun_0019f270.c |
-| 126 | 0x19f280 | FUN_0019f280 | 16 | leaf | - |  | matched | src/fun_0019f280.c |
+| 126 | 0x19f280 | file_seekStub | 16 | leaf | - |  | matched | src/fun_0019f280.c |
 | 127 | 0x19f290 | gfx_setDrawFlagsStub | 16 | leaf | - |  | matched | src/fun_0019f290.c |
 | 128 | 0x19f2a0 | FUN_0019f2a0 | 16 | leaf | - |  | matched | src/fun_0019f2a0.c |
 | 129 | 0x19f2b0 | gfx_setRenderStateStub | 16 | leaf | - |  | matched | src/fun_0019f2b0.c |
@@ -169,8 +169,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 157 | 0x19f4f0 | gfx_endDarkenStub | 16 | leaf | - |  | matched | src/fun_0019f4f0.c |
 | 158 | 0x19f500 | gfx_beginDarkenStub | 16 | leaf | - |  | matched | src/fun_0019f500.c |
 | 159 | 0x19f550 | gfx_pollTextureLoadStub | 16 | leaf | - |  | matched | src/fun_0019f550.c |
-| 160 | 0x19f560 | FUN_0019f560 | 16 | leaf | - |  | matched | src/fun_0019f560.c |
-| 161 | 0x19f570 | FUN_0019f570 | 16 | leaf | - |  | matched | src/fun_0019f570.c |
+| 160 | 0x19f560 | file_bytesToSectorsStub | 16 | leaf | - |  | matched | src/fun_0019f560.c |
+| 161 | 0x19f570 | file_readSectorsStub | 16 | leaf | - |  | matched | src/fun_0019f570.c |
 | 162 | 0x19f5f0 | sys_getTimeDiff | 16 | leaf | - |  | matched | src/fun_0019f5f0.c |
 | 163 | 0x19f690 | snd_startSeStub | 16 | leaf | - |  | matched | src/fun_0019f690.c |
 | 164 | 0x19f6a0 | snd_setSeParamStub | 16 | leaf | - |  | matched | src/fun_0019f6a0.c |
@@ -1237,7 +1237,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1225 | 0x163bd0 | scene_ReturnToTitleResetSides | 64 | rest | calls2 | scene_change side_resetByMode | matched | src/fun_00163bd0.c |
 | 1226 | 0x163c10 | scene_ReturnToTitleExit | 64 | rest | calls3 | slots_releaseAll task_initPool 00155dc0 | matched | src/fun_00163c10.c |
 | 1227 | 0x163e00 | file_resetAsyncLoad | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
-| 1228 | 0x163e40 | FUN_00163e40 | 64 | rest | calls1 | crash_unalignedStore | matched | src/fun_00163e40.c |
+| 1228 | 0x163e40 | file_openPackHandle | 64 | rest | calls1 | crash_unalignedStore | matched | src/fun_00163e40.c |
 | 1229 | 0x167220 | actor_checkCmdMotion | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
 | 1230 | 0x1677c0 | actor_checkCmdCancel | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
 | 1231 | 0x169f60 | FUN_00169f60 | 64 | rest | calls1 | 001684e0 | matched | src/fun_00169f60.c |

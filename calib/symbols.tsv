@@ -5187,3 +5187,7 @@
 0x18ec60	file_parseCharResSections	likely
 0x163c50	sys_clearSceneWorkBuffers	likely
 0x19f770	sys_softResetStub	likely
+0x163e40	file_openPackHandle	guess
+0x19f560	file_bytesToSectorsStub	likely
+0x19f570	file_readSectorsStub	likely
+0x19f280	file_seekStub	guess
