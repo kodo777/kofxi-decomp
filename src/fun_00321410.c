@@ -13,7 +13,7 @@ int scene_GamePlayLoadMemberNow(unsigned char *p, int a)
     id = p[1];
     FUN_0018ea60(id);
     gfx_tryLoadCharaPalettes_2(p, a & 0xFF);
-    FUN_00163150(id, 0);
-    FUN_00163150(id, 1);
+    actor_loadPartnerChara(id, 0);
+    actor_loadPartnerChara(id, 1);
     return 0;
 }

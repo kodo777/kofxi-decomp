@@ -616,7 +616,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 604 | 0x188f90 | actor_isWallJumpBlocked | 112 | leaf | - |  | matched | src/fun_00188f90.c |
 | 605 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
 | 606 | 0x18dad0 | com_getCharRangeData | 112 | leaf | - |  | matched | src/fun_0018dad0.c |
-| 607 | 0x18e7a0 | FUN_0018e7a0 | 112 | leaf | - |  | matched | src/fun_0018e7a0.c |
+| 607 | 0x18e7a0 | file_findFreeCharResSlot | 112 | leaf | - |  | matched | src/fun_0018e7a0.c |
 | 608 | 0x1a50c0 | heap_getFreeStats | 112 | leaf | - |  | matched | src/fun_001a50c0.c |
 | 609 | 0x203cb0 | FUN_00203cb0 | 112 | leaf | - |  | matched | src/fun_00203cb0.c |
 | 610 | 0x208220 | FUN_00208220 | 112 | leaf | - |  | matched | src/fun_00208220.c |
@@ -907,7 +907,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 895 | 0x314ab0 | FUN_00314ab0 | 752 | leaf | fpu |  | parked | parked tier 20261126-092500: 92.4% -> 93.8% (gain) / batch note: best 93.8%: bounds test split into two chains 'if (x0 > 640 // xw < 0) return; if (y0 > 480 // yh < 0) return;' gives the target bgezl/b + bgez/b shape and equal length (92.4 -> 93.8; one nested if gave 91.0). t0-t3 vs a4-a7 lines are the same regs $8-$11 (ABI names). Left: g_1da29e0/e/sp block scheduling (ours loads g_1da29e0 before idx/sp, target after; bc1t vs bc1tl), sprite block slti a2/v1 vs at and bnel/beq vs bne/beql at s1c==1024. Tried: optsweep pragma opt_common_subs off = 86.4% (worse here); computing sp before e = 88.5% (with nested s1c==1024 if, unseparated). |
 | 896 | 0x3411b0 | scene_GalleryViewerBuildTilePacket | 752 | leaf | - |  | matched | done before the queue existed |
 | 897 | 0x3231a0 | director_setBattleDepthRamp | 848 | leaf | fpu |  | matched | src/fun_003231a0.c |
-| 898 | 0x18ec60 | FUN_0018ec60 | 864 | leaf | rodata1 |  | matched | src/fun_0018ec60.c |
+| 898 | 0x18ec60 | file_parseCharResSections | 864 | leaf | rodata1 |  | matched | src/fun_0018ec60.c |
 | 899 | 0x31eb30 | FUN_0031eb30 | 896 | leaf | - |  | parked | parked tier 20261126-042500: 77.7% -> 94.4% (gain) / batch note: best 94.4%: same length, only register allocation left (the a0/a1 temps of the first two sd constants 0x1000000000000004/14 are swapped, and a1/a3/v1 and the lui t-regs are swapped in the second half). Levers that worked: (1) then-branch as y=(b<<4)+0x7000; y-=0x8000; y=y*448/480+0x8000&~0xF with the else branch computing y separately keeps +0x7000/-0x8000 unfolded and keeps the beqzl (77.7->82.0%); (2) locals lo4=lo<<4 and u0=(lo<<8)+8 declared at the top, before p (82.0->94.4%). Worse: computing y before the if (merges the branches) plus #pragma opt_arithtransformation off (67.9%, beqz). Next: permuter, or the order of the lo4/u0/hi declarations |
 | 900 | 0x20b020 | FUN_0020b020 | 976 | leaf | - |  | parked | parked tier 20261126-092500: 83.6% -> 85% (gain) / batch note: best 85.0%: first block rewritten like matched sibling 0x20D130 (long *p = (long *)g_1c0a480; p[0..11] with 64-bit literals 0x1000000000000004L, lo/0x2000000661310000L/(hi<<37), 0x60ab400000008001L) 83.6->85.0% (956 vs 968 bytes). Still missing: target reloads g_1c0a480 (lw t5) right after the volatile lbu g_9cb280 and stores 0x30..0x58 via t5. Tried, no reload: re-assigning p = (long *)P after the flag read (CSE'd), second half as a static inline setMode() (identical code), a long long *q local for the first 6 dwords (identical). Long long/long stores never make CW reload P; only int stores do. Next: find what kills P between sd 0x28 and 0x30 (maybe an int/pointer-typed store or a second packet pointer global), or keep the flag as a char local before the first block. Skipped the optsweep no_branch_likely hint: target uses beqzl. |
 | 901 | 0x20b3f0 | FUN_0020b3f0 | 992 | leaf | - |  | matched | src/fun_0020b3f0.c |
@@ -1236,7 +1236,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1224 | 0x162030 | aft_requestStop | 64 | rest | calls1 | 00161e80 | matched | src/fun_00162030.c |
 | 1225 | 0x163bd0 | scene_ReturnToTitleResetSides | 64 | rest | calls2 | scene_change side_resetByMode | matched | src/fun_00163bd0.c |
 | 1226 | 0x163c10 | scene_ReturnToTitleExit | 64 | rest | calls3 | slots_releaseAll task_initPool 00155dc0 | matched | src/fun_00163c10.c |
-| 1227 | 0x163e00 | FUN_00163e00 | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
+| 1227 | 0x163e00 | file_resetAsyncLoad | 64 | rest | calls1 | 00163d80 | matched | src/fun_00163e00.c |
 | 1228 | 0x163e40 | FUN_00163e40 | 64 | rest | calls1 | crash_unalignedStore | matched | src/fun_00163e40.c |
 | 1229 | 0x167220 | actor_checkCmdMotion | 64 | rest | calls2 | 00167260 00171ab0 | matched | src/fun_00167220.c |
 | 1230 | 0x1677c0 | actor_checkCmdCancel | 64 | rest | calls1 | 00164c60 | matched | src/fun_001677c0.c |
@@ -1359,8 +1359,8 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1347 | 0x156640 | fx_scriptWaitAnimEnd | 80 | rest | calls1 | 001601a0 | matched | src/fun_00156640.c |
 | 1348 | 0x1585d0 | fx_releaseFlagsTask | 80 | rest | calls2 | 00164b80 00189fe0 | matched | src/fun_001585d0.c |
 | 1349 | 0x15dba0 | scene_WinQuoteLoop | 80 | rest | calls2 | scene_change side_setReady | matched | src/fun_0015dba0.c |
-| 1350 | 0x163100 | FUN_00163100 | 80 | rest | calls1 | 0018e810 | matched | src/fun_00163100.c |
-| 1351 | 0x163150 | FUN_00163150 | 80 | rest | calls1 | 0018ea60 | matched | src/fun_00163150.c |
+| 1350 | 0x163100 | actor_loadPartnerCharaStep | 80 | rest | calls1 | 0018e810 | matched | src/fun_00163100.c |
+| 1351 | 0x163150 | actor_loadPartnerChara | 80 | rest | calls1 | 0018ea60 | matched | src/fun_00163150.c |
 | 1352 | 0x1649d0 | bullet_deleteControlTask | 80 | rest | calls1 | 00155ca0 | matched | src/fun_001649d0.c |
 | 1353 | 0x168420 | pad_getSlotButtonsAndDir | 80 | rest | calls1 | 00171b30 | matched | src/fun_00168420.c |
 | 1354 | 0x168e10 | FUN_00168e10 | 80 | rest | calls1 | 001684e0 | matched | src/fun_00168e10.c |

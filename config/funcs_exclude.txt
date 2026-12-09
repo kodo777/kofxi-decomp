@@ -486,7 +486,7 @@ side_getBattleWinnerType  one-at-a-time retest: fun_0019d430.c: code changes; fu
 side_clampStockGauge  one-at-a-time retest: fun_001905b0.c: code changes
 actor_getCharHitValue  one-at-a-time retest: fun_00165f70.c: code changes
 actor_getCharSubScriptTable  one-at-a-time retest: fun_001899c0.c: code changes
-FUN_0018ec60  one-at-a-time retest: fun_0018ea60.c: code changes
+file_parseCharResSections  one-at-a-time retest: fun_0018ea60.c: code changes
 actor_checkBoxPairs  one-at-a-time retest: fun_00194950.c: code changes
 actor_checkDefenderBoxFlag  one-at-a-time retest: fun_00194ae0.c: code changes
 actor_setupCheckAttacker  one-at-a-time retest: fun_00194950.c: code changes

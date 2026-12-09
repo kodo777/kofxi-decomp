@@ -2800,3 +2800,8 @@
 1796813343	sym	FUN_0019f2e0	gfx_endOverlayDrawStub	fn.py rename 0x19f2e0
 1796813343	sym	FUN_0019f2f0	gfx_setDrawOffsetStub	fn.py rename 0x19f2f0
 1796813343	sym	FUN_0019f400	gfx_drawVertexStripStub	fn.py rename 0x19f400
+1796813760	sym	FUN_00163100	actor_loadPartnerCharaStep	fn.py rename 0x163100
+1796813760	sym	FUN_00163150	actor_loadPartnerChara	fn.py rename 0x163150
+1796813760	sym	FUN_00163e00	file_resetAsyncLoad	fn.py rename 0x163e00
+1796813760	sym	FUN_0018e7a0	file_findFreeCharResSlot	fn.py rename 0x18e7a0
+1796813760	sym	FUN_0018ec60	file_parseCharResSections	fn.py rename 0x18ec60

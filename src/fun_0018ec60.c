@@ -1,8 +1,10 @@
 #include "symbols.h"
 #include "charres.h"
 
-/* FUN_0018ec60 0x18EC60, 864 bytes */
-void FUN_0018ec60(int unused, unsigned char idx)
+/* file_parseCharResSections 0x18EC60, 864 bytes */
+/* desc: Takes the loaded character resource block from g_charRes[idx].f78 and fills the entry's section pointers and header values
+ * from its tagged offset table. */
+void file_parseCharResSections(int unused, unsigned char idx)
 {
     unsigned int *d;
     unsigned int n, i;

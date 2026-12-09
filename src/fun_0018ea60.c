@@ -2,7 +2,7 @@
 extern void file_buildCharaUniPath(void *a, int n);
 extern int file_getPackEntry(int, int);
 extern int file_loadDataSync(void *a, int b);
-extern void FUN_0018ec60(int a, int b);
+extern void file_parseCharResSections(int a, int b);
 
 #define F78(s) (*(int *)((char *)&g_charRes[0].f78 + (unsigned char)(s) * 0x98))
 
@@ -15,7 +15,7 @@ int FUN_0018ea60(int a)
     unsigned char *slot;
     int r;
 
-    s = FUN_0018e7a0() & 0xff;
+    s = file_findFreeCharResSlot() & 0xff;
     id = a;
     slot = &g_charSlot[id];
     if (*slot != 0xFF) {
@@ -39,7 +39,7 @@ int FUN_0018ea60(int a)
             file_loadDataSync(buf, F78(s));
         }
     }
-    FUN_0018ec60(a, s);
+    file_parseCharResSections(a, s);
     *slot = s;
     g_charResCount++;
     return 1;

@@ -10,7 +10,7 @@ extern void file_buildCharaUniPath(void *a, int n);
 extern int file_getPackEntry(int, int);
 extern int file_findCachedCharaData(int id);
 extern void file_createLoadFileToBufferTask(void *buf, int *tbl, int *out);
-extern void FUN_0018ec60(int a, int b);
+extern void file_parseCharResSections(int a, int b);
 
 #define ST(r) (*(unsigned char *)&(r)->f94)
 
@@ -26,7 +26,7 @@ int FUN_0018e810(int a)
     unsigned short id;
     int v;
 
-    s = FUN_0018e7a0();
+    s = file_findFreeCharResSlot();
     slot = &g_charSlot[(unsigned short)a];
     if (*slot == 0xFF) {
         g_9bbc40[(unsigned short)a] = s;
@@ -71,7 +71,7 @@ int FUN_0018e810(int a)
             }
             break;
         case 2:
-            FUN_0018ec60(a, s);
+            file_parseCharResSections(a, s);
             *slot = s;
             g_charResCount++;
             file_resetLoadStatus();

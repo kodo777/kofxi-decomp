@@ -22,10 +22,10 @@ int scene_GamePlayLoadMemberStep(unsigned char *p, int a1)
         }
         break;
     case 2:
-        if (FUN_00163100(id, 0)) g_1dc03d8++;
+        if (actor_loadPartnerCharaStep(id, 0)) g_1dc03d8++;
         break;
     case 3:
-        if (FUN_00163100(id, 1)) g_1dc03d8++;
+        if (actor_loadPartnerCharaStep(id, 1)) g_1dc03d8++;
         break;
     case 4:
         if (snd_pollMemberLoadStub(id, a1 & 0xff, p[16])) g_1dc03d8 = 5;

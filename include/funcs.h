@@ -388,8 +388,8 @@ unsigned char gfx_alphaByStageX(short);                                         
 void aft_ghostTrailTask(char *);                                                                 /* 0x162DE0 */
 short side_countFreeExtraSlots(unsigned int);                                                          /* 0x162FF0 */
 int side_findFreeExtraSlot(unsigned int);                                                            /* 0x163080 */
-int FUN_00163100(int, unsigned char);                                                      /* 0x163100 */
-int FUN_00163150(int, unsigned char);                                                      /* 0x163150 */
+int actor_loadPartnerCharaStep(int, unsigned char);                                                      /* 0x163100 */
+int actor_loadPartnerChara(int, unsigned char);                                                      /* 0x163150 */
 void actor_partnerInitWork(unsigned char *, unsigned char *);                                       /* 0x163500 */
 void actor_partnerHandleContact(char *);                                                                 /* 0x163630 */
 void actor_partnerFollowTask(int);                                                                    /* 0x163940 */
@@ -402,7 +402,7 @@ void FUN_00163ce0(void);                                                        
 void file_clearLoadHeap(void);                                                                   /* 0x163D70 */
 signed char FUN_00163de0(void);                                                            /* 0x163DE0 */
 int file_getLoadTarget(void);                                                                    /* 0x163DF0 */
-void FUN_00163e00(void);                                                                   /* 0x163E00 */
+void file_resetAsyncLoad(void);                                                                   /* 0x163E00 */
 void bullet_handleContact(char *);                                                                 /* 0x163E80 */
 short bullet_countFreeSlots(unsigned int);                                                          /* 0x1644C0 */
 short bullet_findFreeSlot(unsigned int);                                                          /* 0x164550 */
@@ -812,7 +812,7 @@ short actor_getDamageTableValue(int, int, int);                                 
 unsigned char actor_getAnimFrameAttr(int, int, int, int, int);                                       /* 0x18E180 */
 short actor_getCharBattleTable11Value(unsigned char);                                                         /* 0x18E2E0 */
 int file_loadDataToNewBlock(void *);                                                                  /* 0x18E750 */
-int FUN_0018e7a0(void);                                                                    /* 0x18E7A0 */
+int file_findFreeCharResSlot(void);                                                                    /* 0x18E7A0 */
 void FUN_0018efc0(unsigned short, int *, char *, char *, char *);                          /* 0x18EFC0 */
 void FUN_0018f1f0(unsigned short);                                                         /* 0x18F1F0 */
 void file_freeResGroup(unsigned short);                                                         /* 0x18F2B0 */

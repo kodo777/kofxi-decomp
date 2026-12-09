@@ -20,7 +20,7 @@ void scene_GamePlayNextRoundLoop(int arg0)
     switch (g_1d4d910) {
     case 0:
         scene_resetSystems();
-        FUN_00163e00();
+        file_resetAsyncLoad();
         g_1d4d910 += 1;
         break;
     case 1:

@@ -8,7 +8,7 @@ extern int g_9eb7e0;
 extern char *g_9eb7c8;
 extern unsigned char D_3998A0[];
 extern unsigned char D_9BF240[];
-extern void FUN_0018ec60(int a, int b);
+extern void file_parseCharResSections(int a, int b);
 extern void FUN_00203e40(unsigned short a);
 extern void FUN_00127120(void *d, void *s, int n);
 
@@ -26,7 +26,7 @@ void FUN_00203ea0(int a)
     g_charRes[0].f78 = g_9eb7e0;
     g_charSlot[a] = 0;
     file_loadDataSync(buf, g_9eb7e0);
-    FUN_0018ec60(a, 0);
+    file_parseCharResSections(a, 0);
     *(short *)((char *)g_menuCtx + 0x90e) = a;
     *(short *)((char *)g_menuCtx + 0xa98) = 0;
     g_sides[0].member[0].m01 = 0;

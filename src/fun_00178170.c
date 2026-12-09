@@ -43,7 +43,7 @@ void result_clearTask(int *arg)
         if (P68) {
             int r = file_getLoadTarget();
             if (r == (int) P68 && FUN_00163de0() != 1) {
-                FUN_00163e00();
+                file_resetAsyncLoad();
                 result_freeHeapPtr(&g_9baf68);
                 break;
             }

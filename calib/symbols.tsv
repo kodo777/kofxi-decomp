@@ -5180,3 +5180,8 @@
 0x19f2e0	gfx_endOverlayDrawStub	guess
 0x19f2f0	gfx_setDrawOffsetStub	guess
 0x19f400	gfx_drawVertexStripStub	guess
+0x163100	actor_loadPartnerCharaStep	likely
+0x163150	actor_loadPartnerChara	likely
+0x163e00	file_resetAsyncLoad	likely
+0x18e7a0	file_findFreeCharResSlot	likely
+0x18ec60	file_parseCharResSections	likely

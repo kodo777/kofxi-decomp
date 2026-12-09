@@ -1,7 +1,8 @@
 #include "symbols.h"
 
-/* FUN_0018e7a0 0x18E7A0, 112 bytes */
-int FUN_0018e7a0(void)
+/* file_findFreeCharResSlot 0x18E7A0, 112 bytes */
+/* desc: Returns the first resource index 0..31 not used by any of the 128 g_charSlot entries, or 255 if all are taken. */
+int file_findFreeCharResSlot(void)
 {
     int i;
     int j;
