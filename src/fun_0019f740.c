@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0019f740 0x19F740, 16 bytes */
-void FUN_0019f740(void)
+/* side_onJoinStub 0x19F740, 16 bytes */
+/* desc: Empty stub that side_join calls first with the joining side index. */
+void side_onJoinStub(void)
 {
 }

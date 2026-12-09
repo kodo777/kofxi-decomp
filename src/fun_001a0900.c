@@ -1,6 +1,7 @@
 #include "symbols.h"
 
-/* FUN_001a0900 0x1A0900, 16 bytes */
-void FUN_001a0900(void)
+/* side_entryPollDoneStub 0x1A0900, 16 bytes */
+/* desc: Empty stub called at the end of the per-side entry/join input handler FUN_00154ab0, just before side_saveEntryStates. */
+void side_entryPollDoneStub(void)
 {
 }

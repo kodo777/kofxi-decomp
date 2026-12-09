@@ -2789,3 +2789,6 @@
 1796812456	sym	FUN_0032b7c0	obj_scriptOpSetPos	fn.py rename 0x32b7c0
 1796812499	sym	FUN_001588e0	fx_cmdSpawnFollowAnimByKind	fn.py rename 0x1588e0
 1796812500	sym	FUN_0019c9e0	actor_setEntry100Type647Dur600	fn.py rename 0x19c9e0
+1796812906	sym	FUN_00158fb0	fx_opSetOwnerFlags10ClearOppSlot	fn.py rename 0x158fb0
+1796812906	sym	FUN_0019f740	side_onJoinStub	fn.py rename 0x19f740
+1796812906	sym	FUN_001a0900	side_entryPollDoneStub	fn.py rename 0x1a0900

@@ -916,7 +916,7 @@ extern int g_9bda10;         /* 0x9BDA10 */
 extern int  pad_checkPauseRequest(int);        /* 0x1745F0 */
 extern void side_incContinueCount(unsigned char);  /* 0x1A0870 */
 extern void side_setOtherEntryPrompt(unsigned char);  /* 0x1A08B0 */
-extern void FUN_001a0900(void);       /* 0x1A0900 */
+extern void side_entryPollDoneStub(void);       /* 0x1A0900 */
 extern void side_saveEntryStates(void);       /* 0x1A0790 */
 extern void pause_open();           /* 0x3054D0 */
 extern void menu_resetSelectTimers(void);       /* 0x130800 */

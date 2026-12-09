@@ -183,10 +183,10 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 171 | 0x19f710 | pad_getCoinEventStub | 16 | leaf | - |  | matched | src/fun_0019f710.c |
 | 172 | 0x19f720 | result_writeRecordNull | 16 | leaf | - |  | matched | src/fun_0019f720.c |
 | 173 | 0x19f730 | FUN_0019f730 | 16 | leaf | - |  | matched | src/fun_0019f730.c |
-| 174 | 0x19f740 | FUN_0019f740 | 16 | leaf | - |  | matched | src/fun_0019f740.c |
+| 174 | 0x19f740 | side_onJoinStub | 16 | leaf | - |  | matched | src/fun_0019f740.c |
 | 175 | 0x19f760 | FUN_0019f760 | 16 | leaf | - |  | matched | src/fun_0019f760.c |
 | 176 | 0x19f770 | FUN_0019f770 | 16 | leaf | - |  | matched | src/fun_0019f770.c |
-| 177 | 0x1a0900 | FUN_001a0900 | 16 | leaf | - |  | matched | src/fun_001a0900.c |
+| 177 | 0x1a0900 | side_entryPollDoneStub | 16 | leaf | - |  | matched | src/fun_001a0900.c |
 | 178 | 0x303600 | cam_setViewAngle | 16 | leaf | - |  | matched | src/fun_00303600.c |
 | 179 | 0x3036c0 | FUN_003036c0 | 16 | leaf | - |  | matched | src/fun_003036c0.c |
 | 180 | 0x3036d0 | gfx_requestTexUploadStub | 16 | leaf | - |  | matched | src/fun_003036d0.c |
@@ -1703,7 +1703,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1691 | 0x152150 | obj_markInsideBounds | 128 | rest | calls2 | stage_outcode cam_outcode | matched | src/fun_00152150.c |
 | 1692 | 0x154680 | stage_loadRandomOther | 128 | rest | calls3 | 00128ef8 0014b510 001543f0 | matched | src/fun_00154680.c |
 | 1693 | 0x156910 | fx_setScreenColor | 128 | rest | calls2 | 001527b0 gfx_setFadeColors | matched | src/fun_00156910.c |
-| 1694 | 0x158fb0 | FUN_00158fb0 | 128 | rest | calls1 | 00189e10 | matched | src/fun_00158fb0.c |
+| 1694 | 0x158fb0 | fx_opSetOwnerFlags10ClearOppSlot | 128 | rest | calls1 | 00189e10 | matched | src/fun_00158fb0.c |
 | 1695 | 0x15e550 | scene_WinQuoteRelease | 128 | rest | calls5 | 0018f420 0019acb0 0019adb0 0019f300 00322a70 | matched | src/fun_0015e550.c |
 | 1696 | 0x15ee10 | callQueueB_flush | 128 | rest | calls1 | 0015c870 | matched | src/fun_0015ee10.c |
 | 1697 | 0x15eff0 | actor_applyAnimRequest | 128 | rest | calls1 | 0015ed20 | matched | src/fun_0015eff0.c |

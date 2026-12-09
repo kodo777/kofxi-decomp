@@ -4,7 +4,7 @@
 #undef side_join
 
 extern unsigned char g_9bd9d8;
-extern void FUN_0019f740(int a);
+extern void side_onJoinStub(int a);
 
 static inline void FUN_00155780_body(unsigned char s)
 {
@@ -27,7 +27,7 @@ static inline void FUN_00155780_body(unsigned char s)
 /* desc: Marks a side as joined and active, resets its per-side state and plays the join sound. */
 void side_join(int side)
 {
-    FUN_0019f740((unsigned char)side);
+    side_onJoinStub((unsigned char)side);
     FUN_00155780_body(side);
     scene_setRankingPages(0, 0);
     g_9bd9d8 = 0;

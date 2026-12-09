@@ -293,7 +293,7 @@ pad_getCreditsStub  one-at-a-time retest: fun_001745f0.c: compile error at `20: 
 FUN_0019f6f0  one-at-a-time retest: fun_001745f0.c: compile error at `15: FUN_0019f6f0(sp60);` (function call 'FUN_0019f6f0(unsigned char[24])' does not match 'FUN_0019f6f0()')
 FUN_0019f700  one-at-a-time retest: fun_001745f0.c: compile error at `17: FUN_0019f700(sp30);` (function call 'FUN_0019f700(unsigned char[48])' does not match 'FUN_0019f700()')
 result_writeRecordNull  one-at-a-time retest: fun_001502a0.c: compile error at `14: FUN_0019f720(1, g_92ef40, 12);` (function call 'FUN_0019f720(int, char[], int)' does not match 'FUN_0019f720()')
-FUN_0019f740  one-at-a-time retest: fun_00155780.c: compile error at `28: FUN_0019f740((unsigned char)side);` (function call 'FUN_0019f740(unsigned char)' does not match 'FUN_0019f740()')
+side_onJoinStub  one-at-a-time retest: fun_00155780.c: compile error at `28: FUN_0019f740((unsigned char)side);` (function call 'FUN_0019f740(unsigned char)' does not match 'FUN_0019f740()')
 FUN_0019f760  one-at-a-time retest: fun_00320ef0.c: compile error at `92: FUN_0019f760(&s_3636e8);` (function call 'FUN_0019f760(struct  *)' does not match 'FUN_0019f760()')
 scene_Id06Loop  one-at-a-time retest: fun_001a0700.c: compile error at `15: scene_change(FUN_001a0760, p);` (illegal implicit conversion from 'void ()' to 'void (*)(int)')
 side_recordHitBonus  one-at-a-time retest: fun_001810e0.c: compile error at `237: FUN_001a0e50(s, 0);` (illegal implicit conversion from 'struct O1810 *' to 'char *')

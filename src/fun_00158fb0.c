@@ -2,8 +2,10 @@
 
 extern int side_getOpponentIndex(int);
 
-/* FUN_00158fb0 0x158FB0, 128 bytes */
-int FUN_00158fb0(int a0, char *a1)
+/* fx_opSetOwnerFlags10ClearOppSlot 0x158FB0, 128 bytes */
+/* desc: Sets bit 0x10 in the owner's four bytes 0x319 to 0x337 (like fx_opSetOwnerFlags8) and clears the opponent side's held
+ * effect slot g_sideWork[].i00, then returns 0. */
+int fx_opSetOwnerFlags10ClearOppSlot(int a0, char *a1)
 {
     if (a1) {
         unsigned char *p = *(unsigned char **)(a1 + 16);

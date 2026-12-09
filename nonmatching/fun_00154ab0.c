@@ -447,6 +447,6 @@ void FUN_00154ab0(void)
             continue;
         }
     }
-    FUN_001a0900();
+    side_entryPollDoneStub();
     side_saveEntryStates();
 }

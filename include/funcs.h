@@ -340,7 +340,7 @@ int FUN_00157970(void);                                                         
 void fx_releaseFlagsTask(int *);                                                                  /* 0x1585D0 */
 void fx_issueCodeTask(char *);                                                                 /* 0x1586B0 */
 int fx_opPlaySe(char *, char *, short *);                                                 /* 0x1588B0 */
-int FUN_00158fb0(int, char *);                                                             /* 0x158FB0 */
+int fx_opSetOwnerFlags10ClearOppSlot(int, char *);                                                             /* 0x158FB0 */
 int fx_cmdSelectScreenPreset(unsigned char);                                                           /* 0x159350 */
 void fx_resetScreenDimState(void);                                                                   /* 0x15C450 */
 void fx_scriptTask(void *);                                                                 /* 0x15C600 */

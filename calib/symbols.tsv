@@ -2943,7 +2943,7 @@
 0x1745f0	pad_checkPauseRequest	guess
 0x1a0870	side_incContinueCount	likely
 0x1a08b0	side_setOtherEntryPrompt	guess
-0x1a0900	FUN_001a0900	-
+0x1a0900	side_entryPollDoneStub	guess
 0x1a0790	side_saveEntryStates	likely
 0x3054d0	pause_open	likely
 0x163c10	scene_ReturnToTitleExit	likely
@@ -5170,3 +5170,5 @@
 0x32b7c0	obj_scriptOpSetPos	likely
 0x1588e0	fx_cmdSpawnFollowAnimByKind	guess
 0x19c9e0	actor_setEntry100Type647Dur600	likely
+0x158fb0	fx_opSetOwnerFlags10ClearOppSlot	likely
+0x19f740	side_onJoinStub	likely
