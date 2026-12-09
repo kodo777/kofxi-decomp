@@ -19,8 +19,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x13B890-0x13D540 | 34 | com | com_resetState .. com_getScriptOpIndex | 0x13C980-0x13DA20 not all matched | - |
 | 0x13D780-0x13D8C0 | 3 | com | com_getHealthRank .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x13E750 | 14 | com | com_updateRangeZone .. com_getMatchupLevelBonus | 0x13E1D0-0x13E6C0 all matched | - |
-| 0x13E7F0-0x13ED10 | 5 | com | com_canShiftToPartner .. com_checkSituationFlagCond | - | - |
-| 0x13EDB0-0x141340 | 27 | com | com_checkMemberValueCond .. com_checkAttackOpDone | - | - |
+| 0x13E7F0-0x141340 | 33 | com | com_canShiftToPartner .. com_checkJumpOpDone | - | - |
 | 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
 | 0x142BB0-0x143500 | 6 | bullet | bullet_initHoming .. bullet_isPastTopEdge | - | - |
@@ -184,9 +183,9 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x327C80-0x3282B0 | 6 | director | director_ctrlOpUnused .. director_spriteStopChild | - | - |
 | 0x328300-0x328760 | 12 | director | director_ctrlOpWait .. director_spriteOpSetPos | - | - |
 | 0x3287E0-0x328C50 | 12 | director | director_spriteOpSetSize .. director_spriteOpStartScriptTask | - | - |
-| 0x328E10-0x329270 | 7 | scene | scene_GameOver .. scene_Id307_F | 0x328F50-0x32A740 not all matched | - |
-| 0x329670-0x329FF0 | 9 | scene | scene_TitleToDemo .. scene_HowToRelease | 0x328F50-0x32A740 not all matched | - |
-| 0x329FF0-0x32A250 | 6 | obj | obj_animResetFrame .. obj_animStep | 0x328F50-0x32A740 not all matched | - |
+| 0x328E10-0x329270 | 7 | scene | scene_GameOver .. scene_Id307_F | 0x328F50-0x32A740 all matched | - |
+| 0x329670-0x329FF0 | 9 | scene | scene_TitleToDemo .. scene_HowToRelease | 0x328F50-0x32A740 all matched | - |
+| 0x329FF0-0x32A250 | 6 | obj | obj_animResetFrame .. obj_animStep | 0x328F50-0x32A740 all matched | - |
 | 0x32A740-0x32B7C0 | 44 | obj | obj_animIsLastFrameDone .. obj_scriptOpJumpIfParentVar | - | - |
 | 0x32B9C0-0x32C490 | 16 | obj | obj_scriptOpToggleFlipX .. obj_scriptOpStartDirectorCtrl | - | no (2026-12-08): table-only: 16 entries of one op table, no calls between units |
 | 0x32C610-0x32C790 | 3 | obj | obj_scriptOpJumpIfPlayerCrossedX .. obj_scriptOpJumpIfDirectorDone | - | - |
@@ -237,4 +236,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-229 runs, 1796 units; 10 reviewed (config/merge_review.tsv).
+228 runs, 1797 units; 10 reviewed (config/merge_review.tsv).
