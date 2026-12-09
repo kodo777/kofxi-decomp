@@ -19,7 +19,7 @@ signed char actor_findMaxSideLevel(char *self, int side)
             unsigned f = *(unsigned *)(o + 0x49c);
             if (!(f & 0x800)) {
                 if (!(f & 0x400) || (*(unsigned *)(self + 0x494) & 0x200)) {
-                    if (g_settings.opt0 == 1 && (*(unsigned *)(o + 0x494) & 0x40000)) {
+                    if (g_settings.arcadeMode == 1 && (*(unsigned *)(o + 0x494) & 0x40000)) {
                         unsigned char v = *(unsigned char *)(o + 0x4ea);
                         if ((signed char)best < (int)v) {
                             *(unsigned char *)(self + 0x4f5) = v;
@@ -30,7 +30,7 @@ signed char actor_findMaxSideLevel(char *self, int side)
             }
         }
     }
-    for (j = 0; j < (g_settings.opt0 == 1 ? 8 : 16); q++, j++) {
+    for (j = 0; j < (g_settings.arcadeMode == 1 ? 8 : 16); q++, j++) {
         if (q[64]) {
             char *o = *(char **)((char *)q[64] + 0x10);
             unsigned f = *(unsigned *)(o + 0x49c);

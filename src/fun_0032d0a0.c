@@ -12,7 +12,7 @@ int scene_GamePlayLoadPackSlot5Step(void)
     switch (g_1dcf370) {
     case 0:
         file_resetLoadStatus();
-        file_createLoadBcccFileTask((int)g_3d1820 + g_settings.opt0 * 20, g_9bd430, &g_1dcf368);
+        file_createLoadBcccFileTask((int)g_fightPackPaths + g_settings.arcadeMode * 20, g_9bd430, &g_1dcf368);
         g_1dcf370 = g_1dcf370 + 1;
     case 1:
         if (file_getLoadStatus(0, 1) != -2) {

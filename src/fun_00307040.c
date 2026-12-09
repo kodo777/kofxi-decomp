@@ -6,7 +6,7 @@
 int pause_getCommandListCharaId(int side)
 {
     int c =g_sides[side].member[g_sides[side].b03].m01;
-    if (g_settings.opt0 == 1) {
+    if (g_settings.arcadeMode == 1) {
         c += 0x30;
     }
     return c;

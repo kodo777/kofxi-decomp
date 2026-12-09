@@ -8,7 +8,7 @@ short bullet_findFreeSlot(unsigned int arg)
     int i = 0;
     unsigned char s = (arg & 0xc) >> 2;
     int *p = (int *)&g_sides[s];
-    while (i < (g_settings.opt0 == 1 ? 8 : 16)) {
+    while (i < (g_settings.arcadeMode == 1 ? 8 : 16)) {
         if (p[0xc0 / 4] == 0)
             return (short)i;
         p++;

@@ -29,7 +29,7 @@ typedef struct Settings {
     unsigned char optB;        /* 0x00 (0x92F358) = g_gameOpts.o2 at init (confirmed copy; meaning unknown) */
     unsigned char optA;        /* 0x01 (0x92F359) = g_gameOpts.o1 at init (confirmed copy; meaning unknown) */
     unsigned char playStyle;   /* 0x02 (0x92F35A) per game mode: 0 arcade/practice, 1 single, 2 team, 3 endless (confirmed, scene_ModeSetup) */
-    unsigned char opt0;        /* 0x03 (0x92F35B) = g_gameOpts.o0 when a mode starts (confirmed copy) */
+    unsigned char arcadeMode;  /* 0x03 (0x92F35B) Arcade/Arrange rules for this match: 1 Arcade, 0 Arrange (confirmed in PCSX2). = g_gameOpts.arcadeMode when a mode starts; forced 1 or 0 by some modes (scene_ModeSetup). 1: PACK\FIGHTA.BCC and DATA\PLA/PLA2 (the Arcade move and CPU data), 8 instead of 16 object slots per side (bullet_findFreeSlot and the slot loops) */
     unsigned char opt3;        /* 0x04 (0x92F35C) = g_gameOpts.o3 when a mode starts, 0 in endless (confirmed copy) */
     unsigned char opt4;        /* 0x05 (0x92F35D) = g_gameOpts.o4, single-play modes only (confirmed copy) */
     unsigned char b06;         /* 0x06 (0x92F35E) 0 at init */

@@ -130,7 +130,7 @@ void com_applyGuardInput(int mode, char *a)
         }
     }
     if (com_isSlotAttackInRange(a, side)) {
-        for (i = 0; i < (g_settings.opt0 == 1 ? 8 : 16); i++) {
+        for (i = 0; i < (g_settings.arcadeMode == 1 ? 8 : 16); i++) {
             if (g_sides[side].w100[i] != 0 && (q = (char *)((int *)g_sides[side].w100[i])[4]) != 0
                 && (*(unsigned int *)(q + 0x490) & 1)) {
                 com_getThreatRangeBand(a, q);

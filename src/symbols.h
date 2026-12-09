@@ -232,7 +232,7 @@ extern int g_1dedd80;      /* 0x1DEDD80 */
 void FUN_0034f690(void);   /* 0x34F690 */
 extern char s_4052c0[];    /* 0x4052C0 */
 extern int g_1dcf368;
-extern char g_3d1820[];
+extern char g_fightPackPaths[];
 extern int g_3d40b0;                    /* 0x3D40B0 */
 int file_loadCompressedToNewBlock(void *p, int a);
 void file_setPackSlot(int idx, int val);

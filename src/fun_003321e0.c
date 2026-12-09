@@ -9,7 +9,7 @@ extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartZAlpha(void *, int, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, unsigned short, unsigned short, unsigned short, unsigned short, int, int, int);
 extern V12 g_3d1b10[];
-extern unsigned char g_3d1e88[], g_3d1e48[], g_3d1e40[], g_3d1e80[];
+extern unsigned char g_arcadeModeLabelParts[], g_3d1e48[], g_3d1e40[], g_3d1e80[];
 extern char g_3d1ce4[], g_3d1cfc[];
 extern Col g_3d1cf0;
 
@@ -31,7 +31,7 @@ void scene_GameSettingsItemTask(Task *o)
     case 1:
         gfx_drawUiPart(&b[66], x - 136, y);
         gfx_drawUiPart(&b[8], x, y);
-        gfx_drawUiPart(&b[g_3d1e88[g_gameOpts.o0]], x + 32, y);
+        gfx_drawUiPart(&b[g_arcadeModeLabelParts[g_gameOpts.arcadeMode]], x + 32, y);
         break;
     case 2:
         gfx_drawUiPart(&b[1], x - 136, y);

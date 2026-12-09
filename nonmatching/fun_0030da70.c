@@ -175,7 +175,7 @@ void FUN_0030da70(int arg)
     if (g_gameMode == 8)
         g_1dde8d0 = 0;
 
-    if (g_settings.opt0 == 1) {
+    if (g_settings.arcadeMode == 1) {
         switch (g_gameOpts.o2) {
         case 0: g_9bda64 = 126; g_9bda62 = 126; break;
         case 1: g_9bda64 = 108; g_9bda62 = 108; break;
@@ -213,7 +213,7 @@ void FUN_0030da70(int arg)
         }
         break;
     case 13:
-        if (g_settings.opt0 == 1) {
+        if (g_settings.arcadeMode == 1) {
             g_9bda64 = 90; g_9bda62 = 90;
         } else {
             g_9bda64 = 108; g_9bda62 = 108;

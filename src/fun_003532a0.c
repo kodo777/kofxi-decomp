@@ -18,7 +18,7 @@ void challenge_updateFight(void)
     if (g_gameMode == 7 && g_9bd9d0 != 0xFF && (g_1d4d918 & 4)) {
         switch (g_challenge.b01) {
         case 0:
-            g_settings.opt0 = 1;
+            g_settings.arcadeMode = 1;
             g_settings.opt3 = 0;
             g_challenge.b34 = g_sides[0].b28;
             g_challenge.b37 = g_sides[1].b28;
@@ -29,7 +29,7 @@ void challenge_updateFight(void)
             g_challenge.b01 = g_challenge.b01 + 1;
             return;
         case 1:
-            g_settings.opt0 = 1;
+            g_settings.arcadeMode = 1;
             g_1dfbf20 = g_3d9870[g_challenge.b00];
             r = g_1dfbf20();
             g_challenge.b0b = r;

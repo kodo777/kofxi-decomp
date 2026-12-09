@@ -6,7 +6,7 @@ extern unsigned char g_9cb250[];
 extern unsigned char g_9cb290[];
 #include "practice.h"
 extern unsigned char g_9e9730;
-extern unsigned short g_3663d0[];
+extern unsigned short g_keyFuncButtons[];
 extern unsigned short g_3663f0[];
 extern unsigned char g_9be8c0[];
 extern unsigned short FUN_001a3420(int, int, int);
@@ -15,10 +15,10 @@ typedef struct { unsigned char b0; unsigned char b1; unsigned short h2; int *p4;
 #define g_9e8af0_t ((KEnt *)&g_9e8af0)
 #define g_9e8b10_t (&g_9e8b10)
 
-/* FUN_001a28b0 0x1A28B0, 1008 bytes */
+/* pad_mapKeyConfigButtons 0x1A28B0, 1008 bytes */
 #pragma push
 #pragma opt_repositioncode on
-unsigned short FUN_001a28b0(unsigned char pl_, unsigned short in)
+unsigned short pad_mapKeyConfigButtons(unsigned char pl_, unsigned short in)
 {
     unsigned short out = 0;
     int pl = pl_;
@@ -54,7 +54,7 @@ unsigned short FUN_001a28b0(unsigned char pl_, unsigned short in)
             switch (row[i]) {
             case 1: case 2: case 3: case 4: case 5: case 6:
             case 7: case 8: case 9: case 10: case 11:
-                out |= g_3663d0[row[i]];
+                out |= g_keyFuncButtons[row[i]];
                 break;
             case 12:
                 break;

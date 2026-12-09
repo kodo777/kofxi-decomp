@@ -13,7 +13,7 @@ int actor_getChildContactFlags(unsigned int *arg)
     unsigned int s = SIDE(arg);
     unsigned int t = SLOT(arg);
     int *p = (int *)&g_sides[s];
-    while (i < (g_settings.opt0 == 1 ? 8 : 16)) {
+    while (i < (g_settings.arcadeMode == 1 ? 8 : 16)) {
         int *o = (int *)p[0x100 / 4];
         if (o != 0 && (o = (int *)o[0x10 / 4], SIDE(arg) == s) && SLOT(arg) == t) {
             int f = o[0x494 / 4];

@@ -90,7 +90,7 @@ int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
             mask = (e->flags & 0x10000) ? mB : mA;
             if (e->id) {
                 if (!pad_checkSlotCommand(ow, e->id, 0)) { e++; continue; }
-            } else if (!g_settings.opt0 && ii >= 3) {
+            } else if (!g_settings.arcadeMode && ii >= 3) {
                 e++; continue;
             }
             if (e->flags) {

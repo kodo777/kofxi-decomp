@@ -8,7 +8,7 @@ void stage_loadRandomOther(void)
 {
     int r;
     do {
-        if (g_settings.opt0 == 1) {
+        if (g_settings.arcadeMode == 1) {
             r = FUN_00128ef8() % 9;
         } else {
             r = FUN_00128ef8() % 17;

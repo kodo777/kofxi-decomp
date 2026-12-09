@@ -99,17 +99,20 @@ Input goes through `pad_feedSlotCommand(slot, dir, buttons, frames)`:
   8 forward.
 - dir >= 0x23 plays input script dir-0x23 from gameplay pack 5 entry 5: 0x23 run (dash), 0x24 backstep, 0x30 is used before
   jumps.
-- Buttons are bits 0x100-0x2000. FUN_001a28b0 maps each of the 8 physical pad buttons to a key function (the key config row
-  g_9cb250, defaults at 0x366400 = {1,2,3,4,6,5,7,12}), and `g_3663d0[function]` gives the bits:
+- Buttons are bits 0x100-0x2000 (include/buttons.h: BTN_A..BTN_F). pad_mapKeyConfigButtons (0x1A28B0, was FUN_001a28b0) maps
+  each of the 8 physical pad buttons to a key function (the key config row g_9cb250, defaults at 0x366400 = {1,2,3,4,6,5,7,12}
+  for Square, Cross, Triangle, Circle, R1, L1, R2, L2), and `g_keyFuncButtons[function]` (0x3663D0, was g_3663d0) gives the bits:
 
   | Function | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
   | Bits | 0x100 | 0x200 | 0x400 | 0x800 | 0x2000 | 0x1000 | 0x300 | 0x500 | 0xA00 | 0x1C00 | 0x1400 | none |
 
-  So 0x100-0x800 are A-D (0x300 with forward/back is the roll), and **0x1000 (E here) and 0x2000 (F)** are two more real buttons,
-  on the 5th and 6th pad buttons by default. Command records press E in 129 records over the cast; scripts mostly use them right
-  after a power-gauge condition (supers such as 236236+E). F is in 3 records. Group 4's standalone "F" op (`combo F; end`, 53
-  uses) is probably the taunt *(inferred; not checked against the move it starts)*.
+  KOF XI is a 5-button Atomiswave game (confirmed in PCSX2, 2026-12-09): A LP (Square), B LK (Cross), C SP (Triangle),
+  D SK (Circle), **E 0x1000 = the 5th button, blowback** ("Blown off", replacing the Neo Geo C+D; R1), also in the inputs of
+  some specials and Leader supers, and **F 0x2000 = Provocation (taunt)** (L1). R2 is A+B, L2 key function 12 = Command (no
+  bits). 0x300 with forward/back is the roll. Command records press E in 129 records over the cast; scripts mostly use them
+  right after a power-gauge condition (supers such as 236236+E). F is in 3 records. Group 4's standalone `combo F` op
+  (`combo F; end`, 53 uses) is the taunt.
 - A command record's button word can hold several bits (0x500 A|C in 94 records, 0xA00 B|D in 59). com_inputCharCommand then
   presses one of them at random, unless the record's flag 2 asks for all of them together.
 
@@ -251,10 +254,10 @@ up, jump forward, super jump up, super jump forward. The weights depend on the a
 |---|---|
 | 0 | forward + 0x400 (C: throw?) |
 | 1 | forward + 0x800 (D: throw?) |
-| 2 | F (0x2000), probably the taunt |
+| 2 | F (0x2000), the taunt (Provocation) |
 | 3, 6 | forward + A+B (forward roll) |
 | 4, 7 | back + A+B (back roll) |
-| 5, 8 | E (0x1000) |
+| 5, 8 | E (0x1000), blowback |
 | 9 | A+C (0x500) |
 | 10 | B+D (0xA00) |
 | 11-14 | neutral only |
@@ -263,7 +266,7 @@ The timer is 2 frames, and the op sets +0x23C bit 0x20000 (waiting for the move 
 
 **Group 5, single button (0x3F-0x49).**
 - 0: release; clears the pending command state.
-- 1-5: buttons 0x100, 0x200, 0x400, 0x800, 0x1000 standing.
+- 1-5: buttons A, B, C, D, E (0x100-0x1000) standing (E = blowback).
 - 6-10: the same buttons crouching (with down).
 
 The op sets 0x238 bit 0x200, and the timer is 2.
@@ -448,9 +451,12 @@ is never committed.
     rows, class records, reaction table, and the 256 scripts with the mnemonics of this doc;
   - moves_fighter/bullet/effect.txt: object scripts split into frame steps, with the g_opTable handler names and their argument
     words;
-  - `*_a.txt`: the PLA/PLA2 variant, read when g_settings.opt0 = 1, written only when it differs. That is 10 characters' AI
-    data, e.g. Ash's range rows for CHICK.
-- common.txt: FIGHT.BCC and FIGHTA.BCC (pack slot 5; the LZ format of file_decompressLzChunk). It holds the input scripts
+  - `*_a.txt`: the PLA/PLA2 variant = the **Arcade** rules data, read when g_settings.arcadeMode = 1 (the default; 0 =
+    Arrange, the base files). Written only when it differs. That is 10 characters' AI data, e.g. Ash's range rows for CHICK.
+  - `--diff` writes BALANCE-DIFF.md: per character, Arrange -> Arcade changes in the battle table (resource type 3, records
+    with the field readers' labels), fighter/bullet/effect script steps, command records, and the other resource types that
+    differ (by size; type 10, charRes f18, differs for most characters and is not decoded yet).
+- common.txt: FIGHT.BCC (Arrange) and FIGHTA.BCC (Arcade) (pack slot 5, g_fightPackPaths[arcadeMode]; the LZ format of file_decompressLzChunk). It holds the input scripts
   (entry 5) and the CPU parameter and decision tables (entries 9 and 10).
 - stats.txt: opcode use over the cast.
 
@@ -469,5 +475,9 @@ Still open:
 - Side.h30 (no script uses that test);
 - what opponent +0x494 bit 0x200 means (the states that set it);
 - the exact rule behind own +0x494 bit 0x80000 (actor_isActivationUsable);
-- whether F (0x2000) is the taunt;
-- what g_settings.opt0 selects (FIGHTA/PLA: the slot-object count also halves, com_applyGuardInput).
+- what resource type 10 (charRes f18, actor_getCharScriptBase) holds; it differs between Arcade and Arrange for most characters.
+
+Closed (2026-12-09, PCSX2): F (0x2000) is Provocation (the taunt), E (0x1000) the blowback button. g_settings.opt0 is
+`arcadeMode` (g_gameOpts.arcadeMode, 0x9CB270, copied per mode): 1 Arcade (default), 0 Arrange. Arcade loads FIGHTA.BCC and
+DATA/PLA(2), and the per-side object slot loops (bullet_findFreeSlot, com_checkReactions, com_applyGuardInput, ...) run over 8
+slots instead of 16.

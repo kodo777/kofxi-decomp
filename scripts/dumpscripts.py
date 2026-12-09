@@ -1,15 +1,19 @@
 """Dump the game's scripts as text (CPU only, reads the disc image; writes nothing outside build/scripts/).
-  python3 -I scripts/dumpscripts.py [--iso PATH] [--chara ID,...]
+  python3 -I scripts/dumpscripts.py [--iso PATH] [--chara ID,...] [--diff]
 ISO: --iso, else $KOFXI_ISO, else ../kofxips2/original/kofxi.iso. The image is only read (a small ISO 9660 reader below; no extraction).
 Output, build/scripts/ (gitignored like the rest of build/; game data must never be committed):
   <id>_<NAME>/cpu.txt           CPU AI data of \\DATA\\PL(2)\\<id>.UNI: range table, command list, random rows, class records, reaction table,
                                 and every behaviour script decoded with the docs/AI-VM.md opcode names
   <id>_<NAME>/moves_<class>.txt the 16-bit object scripts (fighter / bullet / effect tables, char resource types 4/6/8) with the
                                 g_opTable handler names (config/symbol_addrs.txt) and their argument words
-  <id>_<NAME>/*_a.txt           the same from \\DATA\\PLA(2) (chosen by g_settings.opt0 = 1), only when it differs
-  common.txt                    FIGHT.BCC (pack slot 5; FIGHTA.BCC with opt0 = 1): input scripts (entry 5), CPU parameter tables (entry 9),
+  <id>_<NAME>/*_a.txt           the same from \\DATA\\PLA(2): the Arcade rules data (g_settings.arcadeMode = 1, the default); the base
+                                files are the Arrange data (\\DATA\\PL(2), arcadeMode = 0). Written only when it differs
+  common.txt                    FIGHT.BCC (pack slot 5, Arrange; FIGHTA.BCC under Arcade rules): input scripts (entry 5), CPU parameter tables (entry 9),
                                 CPU decision tables (entry 10)
   stats.txt                     opcode use over all characters (AI: per group and operand; object scripts: per op)
+  BALANCE-DIFF.md               with --diff: per character, what differs between the Arcade and Arrange data (battle table records,
+                                fighter/bullet/effect script steps, command records; other resource types by size)
+Buttons: A LP, B LK, C SP, D SK, E blowback (5th button), F provocation (taunt) (include/buttons.h).
 Names: the fixed-width name table at 0x3998F0 in the ELF (48 names, assumed in id order; ids past it are CHR<id>).
 Formats: docs/AI-VM.md (CPU AI VM, object script VM)."""
 import os, re, struct, sys
@@ -119,7 +123,7 @@ def motion(idx, ins):
 
 # ---------------------------------------------------------------- CPU AI decode
 STANCE_END = ['', ' end:threat', ' end:threat,abort', ' end:oppflag', ' end:oppflag,abort']
-COMBO = {0: '6+C', 1: '6+D', 2: 'F', 3: '6+AB', 4: '4+AB', 5: 'E', 6: '6+AB', 7: '4+AB', 8: 'E', 9: 'AC', 10: 'BD'}
+COMBO = {0: '6+C', 1: '6+D', 2: 'F(taunt)', 3: '6+AB', 4: '4+AB', 5: 'E', 6: '6+AB', 7: '4+AB', 8: 'E', 9: 'AC', 10: 'BD'}
 STATE = ['airborne', 'notBusy', 'f282', 'f281.10', 'vy<0', 'landed']
 def wait_frames(n):
     if n < 30: return '%d' % (n + 1)
@@ -232,21 +236,15 @@ def ai_dump(d, ents, ins, stats, out):
                 p += 1
             out.append('  script %3d (+0x%X, %d ops): %s' % (i, offs[i], len(line), '; '.join(line)))
 
-def moves_dump(d, ents, kind, stats, out):
-    tt, ot = {'fighter': (4, 5), 'bullet': (6, 7), 'effect': (8, 9)}[kind]
-    if tt not in ents: out.append('no %s table' % kind); return
+KINDTT = {'fighter': (4, 5), 'bullet': (6, 7), 'effect': (8, 9)}
+def script_steps(d, ents, kind, stats):
+    """[(offset, steps)] for every script of a fighter/bullet/effect table; a step is a list of op texts (EndStep splits steps)."""
+    tt = KINDTT[kind][0]
+    if tt not in ents: return []
     a = ents[tt]; n = u16(d, a); base = a + 2 + 2 * n
-    out.append('%s scripts: table at file +0x%X, %d scripts (char resource type %d; anim index table type %d)' % (kind, a, n, tt, ot))
-    if ot in ents:
-        b = ents[ot]; top = struct.unpack_from('<8H', d, b)
-        for v, off in enumerate(top):
-            if off == 0xffff: continue
-            t = b + off; cnt = u16(d, t)
-            out.append('  anim index table variant %d: %d entries (anim id -> script): %s' % (v, cnt, ' '.join('%d:%d' % (k, u16(d, t + 4 + 4 * k + 2)) for k in range(min(cnt, 4096)))))
-            break
     offs = [u16(d, a + 2 + 2 * i) for i in range(n)]
     tend = min([v for v in ents.values() if v > a] + [len(d)]) - base
-    srt = sorted(set(offs + [tend]))
+    srt = sorted(set(offs + [tend])); res = []
     for i in range(n):
         end = base + srt[srt.index(offs[i]) + 1]; p = base + offs[i]; steps = [[]]
         while p + 2 <= end:
@@ -259,20 +257,159 @@ def moves_dump(d, ents, kind, stats, out):
             if OPRET[op] == 0x10 and nm == 'EndStep': steps.append([]); continue
             if nm == 'BeginStep': continue
             steps[-1].append('%s(%s)' % (nm, ','.join('%X' % x for x in args)) if args else nm)
-        steps = [x for x in steps if x]
-        out.append('  script %d (+0x%X, %d steps)' % (i, offs[i], len(steps)))
+        res.append((offs[i], [x for x in steps if x]))
+    return res
+
+def moves_dump(d, ents, kind, stats, out):
+    tt, ot = {'fighter': (4, 5), 'bullet': (6, 7), 'effect': (8, 9)}[kind]
+    if tt not in ents: out.append('no %s table' % kind); return
+    a = ents[tt]; n = u16(d, a); base = a + 2 + 2 * n
+    out.append('%s scripts: table at file +0x%X, %d scripts (char resource type %d; anim index table type %d)' % (kind, a, n, tt, ot))
+    if ot in ents:
+        b = ents[ot]; top = struct.unpack_from('<8H', d, b)
+        for v, off in enumerate(top):
+            if off == 0xffff: continue
+            t = b + off; cnt = u16(d, t)
+            out.append('  anim index table variant %d: %d entries (anim id -> script): %s' % (v, cnt, ' '.join('%d:%d' % (k, u16(d, t + 4 + 4 * k + 2)) for k in range(min(cnt, 4096)))))
+            break
+    for i, (o, steps) in enumerate(script_steps(d, ents, kind, stats)):
+        out.append('  script %d (+0x%X, %d steps)' % (i, o, len(steps)))
         for k, st in enumerate(steps): out.append('    %3d: %s' % (k, ' '.join(st)))
 
 def same(x, y):   # equal apart from the title line and file offsets (the PLA files are laid out differently)
     f = lambda t: re.sub(r'file \+0x[0-9A-F]+', 'file +?', t.split('\n', 1)[-1])
     return f(x) == f(y)
 
+# ---------------------------------------------------------------- Arcade / Arrange diff (--diff)
+RESNAME = {0: 'anim attribute table (charRes f24, actor_getCharAnimAttrTable)', 1: 'parameter tables (f20, actor_getCharParamTableBase)',
+           2: 'charRes f40', 3: 'battle table (f44)', 4: 'fighter scripts', 5: 'fighter anim index', 6: 'bullet scripts', 7: 'bullet anim index',
+           8: 'effect scripts', 9: 'effect anim index', 10: 'charRes f18 (actor_getCharScriptBase)', 11: 'charRes f1c', 12: 'header words',
+           17: 'charRes f58', 18: 'CPU AI block', 19: 'charRes f60', 20: 'charRes f64', 22: 'charRes f00 (graphics)'}
+# battle table (resource type 3): u16 offset directory (actor_getCharBattleTable); record sizes and labels from the readers
+BATTLE = {0: (18, 'attack records (actor_getAttackParam: 18 bytes, gauge/score amounts and more)'),
+          1: (2, 'damage values (actor_getDamageTableValue: lo byte / hi byte, hi in single and endless play)'),
+          2: (2, 'jump velocity x, y, z (actor_loadJumpVelocity)'),
+          3: (6, 'entries (actor_getCharBattleTableEntry 0)'), 4: (6, 'entries (actor_getCharBattleTableEntry 1)'),
+          5: (2, 'close-range distance per button A-D (actor_isOpponentBeyondButtonRange)'),
+          6: (1, 'per-index bytes (FUN_0012e830, default g_35c2e0)'), 11: (2, 'first halfword (actor_getCharBattleTable11Value)')}
+def resblk(d, ents, t):
+    if t not in ents: return None
+    a = ents[t]; return d[a:min([v for v in ents.values() if v > a] + [len(d)])]
+def subtables(b):
+    offs = []
+    while 2 * len(offs) + 2 <= len(b):
+        v = u16(b, 2 * len(offs)); good = [o for o in offs if o != 0xffff]
+        if good and 2 * len(offs) >= min(good): break
+        offs.append(v)
+    good = sorted(set(o for o in offs if o != 0xffff)) + [len(b)]
+    return [(i, o, good[good.index(o) + 1]) if o != 0xffff else (i, None, None) for i, o in enumerate(offs)]
+def battle_diff(b0, b1):
+    out = []; s0 = subtables(b0); s1 = subtables(b1)
+    for (i, o0, e0), (_, o1, e1) in zip(s0, s1):
+        if o0 is None or o1 is None:
+            if (o0 is None) != (o1 is None): out.append('- sub-table %d: present only in %s' % (i, 'Arcade' if o0 is None else 'Arrange'))
+            continue
+        r0, r1 = b0[o0:e0], b1[o1:e1]
+        if r0 == r1: continue
+        size, label = BATTLE.get(i, (1, 'unknown'))
+        out.append('- sub-table %d, %s%s:' % (i, label, '' if len(r0) == len(r1) else ' (%d -> %d bytes)' % (len(r0), len(r1))))
+        for k in range(max(len(r0), len(r1)) // size):
+            x, y = r0[k * size:(k + 1) * size], r1[k * size:(k + 1) * size]
+            if x == y: continue
+            if i == 1 and len(x) == len(y) == 2: out.append('  - entry %d: lo %d -> %d, hi %d -> %d' % (k, x[0], y[0], x[1], y[1]))
+            elif i in (2, 5, 11) and len(x) == len(y) == 2: out.append('  - %s: %d -> %d' % ('xyz'[k] if i == 2 and k < 3 else 'ABCD'[k] if i == 5 and k < 4 else 'entry %d' % k, struct.unpack('<h', x)[0], struct.unpack('<h', y)[0]))
+            elif len(x) == len(y): out.append('  - record %d: %s' % (k, ', '.join('+%d %d -> %d' % (j, x[j], y[j]) for j in range(len(x)) if x[j] != y[j])))
+            else: out.append('  - record %d: %s -> %s' % (k, x.hex(' ') or '-', y.hex(' ') or '-'))
+    return out
+def animmap(d, ents, kind):
+    ot = KINDTT[kind][1]; m = defaultdict(list)
+    if ot in ents:
+        b = ents[ot]; top = struct.unpack_from('<8H', d, b)
+        for off in top:
+            if off == 0xffff: continue
+            t = b + off
+            for k in range(min(u16(d, t), 4096)): m[u16(d, t + 4 + 4 * k + 2)].append(k)
+            break
+    return m
+def opname(t): return t.split('(')[0]
+def step_diff(x, y):   # two steps (lists of op texts) -> short text
+    if len(x) == len(y) and all(opname(a) == opname(b) for a, b in zip(x, y)):
+        return ', '.join('%s -> (%s)' % (a, b.split('(', 1)[1][:-1] if '(' in b else '') for a, b in zip(x, y) if a != b)
+    return '%s  ->  %s' % (' '.join(x) or '-', ' '.join(y) or '-')
+def scripts_diff(d0, e0, d1, e1, kind, stats):
+    import difflib
+    S0 = script_steps(d0, e0, kind, stats); S1 = script_steps(d1, e1, kind, stats); am = animmap(d1, e1, kind); out = []
+    if len(S0) != len(S1): out.append('- %d scripts in Arrange, %d in Arcade' % (len(S0), len(S1)))
+    for i in range(max(len(S0), len(S1))):
+        a = S0[i][1] if i < len(S0) else None; b = S1[i][1] if i < len(S1) else None
+        if a == b: continue
+        anims = am.get(i, [])
+        head = '- script %d%s' % (i, ' (anim %s)' % ','.join(map(str, anims[:6])) if anims else '')
+        if a is None or b is None: out.append('%s: only in %s' % (head, 'Arcade' if a is None else 'Arrange')); continue
+        lines = []
+        for tag, i0, i1, j0, j1 in difflib.SequenceMatcher(None, [' '.join(x) for x in a], [' '.join(x) for x in b], autojunk=False).get_opcodes():
+            if tag == 'equal': continue
+            if tag == 'replace' and i1 - i0 == j1 - j0:
+                lines += ['step %d: %s' % (i0 + k, step_diff(a[i0 + k], b[j0 + k])) for k in range(i1 - i0)]
+            else:
+                lines += ['Arrange step %d: %s' % (k, ' '.join(a[k])) for k in range(i0, i1)]
+                lines += ['Arcade step %d: %s' % (k, ' '.join(b[k])) for k in range(j0, j1)]
+        out.append('%s, %d -> %d steps:' % (head, len(a), len(b)))
+        out += ['  - ' + l for l in lines[:14]] + (['  - ... %d more' % (len(lines) - 14)] if len(lines) > 14 else [])
+    return out
+def balance_diff(I, only, ins):
+    st = {'ai': Counter(), 'aig': Counter(), 'mv': Counter(), 'bad': 0}
+    md = ['# Arcade vs Arrange: per-character data differences', '',
+          'Generated by `python3 -I scripts/dumpscripts.py --diff` from the disc image (build/, never committed). The game loads',
+          '`DATA/PLA(2)/<id>.UNI` and `PACK/FIGHTA.BCC` under Arcade rules (`g_settings.arcadeMode` = 1, the default option) and',
+          '`DATA/PL(2)` and `PACK/FIGHT.BCC` under Arrange rules (0). Every change below reads `Arrange -> Arcade`. Script steps use',
+          'the g_opTable handler names (bullet_cmd prefix dropped), arguments in hex; `step k: Op(a) -> (b)` means only the arguments changed.', '']
+    summary = []; body = []
+    for cid in range(0x40):
+        if only is not None and cid not in only: continue
+        f = {}
+        for alt in (0, 1): f[alt] = I.get('data/%s/%04X.UNI' % (('pla' if alt else 'pl') + ('2' if cid >= 0x18 else ''), cid))
+        if f[0] is None or f[1] is None: continue
+        name = NAMES[cid] if cid < len(NAMES) else 'CHR%02X' % cid; e0, e1 = blobents(f[0]), blobents(f[1])
+        sec = []; counts = Counter(); other = []
+        b0, b1 = resblk(f[0], e0, 3), resblk(f[1], e1, 3)
+        if b0 != b1 and b0 and b1:
+            x = battle_diff(b0, b1); counts['battle'] = sum(1 for l in x if l.startswith('  - ')); sec += ['**Battle table**', ''] + x + ['']
+        for kind in ('fighter', 'bullet', 'effect'):
+            if resblk(f[0], e0, KINDTT[kind][0]) == resblk(f[1], e1, KINDTT[kind][0]): continue
+            x = scripts_diff(f[0], e0, f[1], e1, kind, st); counts[kind] = sum(1 for l in x if l.startswith('- script'))
+            if x: sec += ['**%s scripts**' % kind.capitalize(), ''] + x + ['']
+        r0, r1 = cmdrecords(f[0], e0), cmdrecords(f[1], e1); cx = []
+        for k in sorted(set(r0) | set(r1)):
+            a, b = r0.get(k), r1.get(k)
+            if a == b: continue
+            if a is None or b is None: cx.append('- record %d: only in %s' % (k, 'Arcade' if a is None else 'Arrange')); continue
+            cx.append('- record %d (move %d): %s' % (k, a['move'], ', '.join('%s %s -> %s' % (fk, motion(a[fk], ins) if fk == 'motion' else buttons(a[fk]) if fk == 'buttons' else a[fk],
+                       motion(b[fk], ins) if fk == 'motion' else buttons(b[fk]) if fk == 'buttons' else b[fk]) for fk in a if a[fk] != b[fk])))
+        counts['commands'] = len(cx)
+        if cx: sec += ['**Command records** (parameter table sub-table 4)', ''] + cx + ['']
+        for t in sorted(set(e0) | set(e1)):
+            if t in (3, 4, 6, 8): continue
+            x, y = resblk(f[0], e0, t), resblk(f[1], e1, t)
+            if x == y: continue
+            if x is None or y is None: other.append('type %d %s only in %s' % (t, RESNAME.get(t, ''), 'Arcade' if x is None else 'Arrange')); continue
+            nb = sum(1 for i in range(min(len(x), len(y))) if x[i] != y[i])
+            other.append('type %d %s: %s' % (t, RESNAME.get(t, ''), '%d bytes differ' % nb if len(x) == len(y) else '%d -> %d bytes' % (len(x), len(y))))
+        if other: sec += ['**Other resource types** (not decoded)', ''] + ['- ' + o for o in other] + ['']
+        summary.append('| %02X | %s | %d | %d | %d | %d | %d | %d |' % (cid, name, counts['battle'], counts['fighter'], counts['bullet'], counts['effect'], counts['commands'], len(other)))
+        body += ['## %02X %s' % (cid, name), ''] + (sec or ['No differences.', ''])
+    md += ['| id | character | battle records | fighter scripts | bullet scripts | effect scripts | command records | other types |',
+           '|---|---|---|---|---|---|---|---|'] + summary + [''] + body
+    open(os.path.join(OUT, 'BALANCE-DIFF.md'), 'w').write('\n'.join(md) + '\n')
+    print('wrote %s/BALANCE-DIFF.md: %d characters' % (OUT, len(summary)))
+
 def main():
-    args = sys.argv[1:]; iso = os.environ.get('KOFXI_ISO', os.path.join(os.path.dirname(R), 'kofxips2/original/kofxi.iso')); only = None
+    args = sys.argv[1:]; iso = os.environ.get('KOFXI_ISO', os.path.join(os.path.dirname(R), 'kofxips2/original/kofxi.iso')); only = None; diff = False
     while args:
         a = args.pop(0)
         if a == '--iso' and args: iso = args.pop(0)
         elif a == '--chara' and args: only = {int(x, 16) for x in args.pop(0).split(',')}
+        elif a == '--diff': diff = True
         else: sys.exit(__doc__)
     if not os.path.exists(iso): sys.exit('no disc image at %s (--iso PATH or KOFXI_ISO)' % iso)
     I = Iso(iso); os.makedirs(OUT, exist_ok=True)
@@ -281,7 +418,7 @@ def main():
     ins = com[0].inscripts()
     with open(os.path.join(OUT, 'common.txt'), 'w') as o:
         for k in (0, 1):
-            c = com[k]; o.write('==== %s (g_settings.opt0 = %d)\n-- input scripts (pack 5 entry 5; pad command 0x23 + index), numpad(frames), oldest first\n' % (['FIGHT.BCC', 'FIGHTA.BCC'][k], k))
+            c = com[k]; o.write('==== %s (g_settings.arcadeMode = %d)\n-- input scripts (pack 5 entry 5; pad command 0x23 + index), numpad(frames), oldest first\n' % (['FIGHT.BCC', 'FIGHTA.BCC'][k], k))
             for i, s in enumerate(c.inscripts()): o.write('  in%-3d (cmd 0x%02X): %s\n' % (i, 0x23 + i, s))
             for e, nm in ((9, 'CPU parameter tables (entry 9)'), (10, 'CPU decision tables (entry 10)')):
                 a, b = c.entry(e); offs = []; j = 0
@@ -309,10 +446,10 @@ def main():
             d = files[alt]
             if d is None: continue
             ents = blobents(d); st = stats if alt == 0 else {'ai': Counter(), 'aig': Counter(), 'mv': Counter(), 'bad': 0}
-            out = ['%s (id 0x%02X) %s' % (name, cid, ['DATA/PL', 'DATA/PLA'][alt])]
+            out = ['%s (id 0x%02X) %s' % (name, cid, ['DATA/PL (Arrange)', 'DATA/PLA (Arcade)'][alt])]
             ai_dump(d, ents, ins, st, out); texts[('cpu', alt)] = '\n'.join(out) + '\n'
             for kind in ('fighter', 'bullet', 'effect'):
-                out = ['%s (id 0x%02X) %s' % (name, cid, ['DATA/PL', 'DATA/PLA'][alt])]; moves_dump(d, ents, kind, st, out)
+                out = ['%s (id 0x%02X) %s' % (name, cid, ['DATA/PL (Arrange)', 'DATA/PLA (Arcade)'][alt])]; moves_dump(d, ents, kind, st, out)
                 texts[('moves_' + kind, alt)] = '\n'.join(out) + '\n'
         for (k, alt), t in texts.items():
             if alt == 1 and same(texts.get((k, 0), ''), t):
@@ -321,12 +458,13 @@ def main():
                 continue
             open(os.path.join(dd, k + ('_a' if alt else '') + '.txt'), 'w').write(t)
     with open(os.path.join(OUT, 'stats.txt'), 'w') as o:
-        o.write('%d characters (DATA/PL, opt0 = 0)\n\n-- AI ops per group\n' % chars)
+        o.write('%d characters (DATA/PL, the Arrange data)\n\n-- AI ops per group\n' % chars)
         for g in range(20): o.write('  group %2d: %d\n' % (g, stats['aig'][g]))
         o.write('\n-- AI ops per (group, operand)\n')
         for (g, n), c in sorted(stats['ai'].items()): o.write('  %2d.%-2d %-40s %d\n' % (g, n, aiop((GLAST[g - 1] + 1 if g else 0) + n, None, {}, None, ins)[2], c))
         o.write('\n-- object script ops (%d undecodable words)\n' % stats['bad'])
         for op in range(157): o.write('  0x%02X %-44s %d\n' % (op, SYM.get(OPT[op], hex(OPT[op])), stats['mv'][op]))
     print('wrote %s: %d characters' % (OUT, chars))
+    if diff: balance_diff(I, only, ins)
 
 main()

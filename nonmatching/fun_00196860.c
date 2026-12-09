@@ -27,7 +27,7 @@ int FUN_00196860(unsigned char *a0, unsigned char *a1)
   }
   if (g_gameMode == 7)
   {
-    for (i = 0; i < (g_settings.opt0 == 1 ? 8 : 16); i++)
+    for (i = 0; i < (g_settings.arcadeMode == 1 ? 8 : 16); i++)
     {
       if (!g_sides[g_9e9720 ^ 1].wc0[i])
       {

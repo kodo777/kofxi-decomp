@@ -57,7 +57,7 @@ int com_checkReactions(TA *a)
         i++;
         p++;
     } while (i < 6);
-    for (j = 0; j < (g_settings.opt0 == 1 ? 8 : 16); j++) {
+    for (j = 0; j < (g_settings.arcadeMode == 1 ? 8 : 16); j++) {
         if (com_checkAttackThreat(0, a, q[0x100 / 4], &out) != 0) {
             return 1;
         }

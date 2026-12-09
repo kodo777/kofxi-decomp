@@ -32,7 +32,7 @@ void stage_buildRandomOrder(void)
     out = g_92f310;
     do {
         n = *a;
-        if (g_settings.opt0 == 1) {
+        if (g_settings.arcadeMode == 1) {
             n = *b;
         }
         start = (short)(int)((float)n * rand_unitFloat());
@@ -40,7 +40,7 @@ void stage_buildRandomOrder(void)
             idx = n;
             idx = (start + j) % idx;
             v = a[idx + 1];
-            if (g_settings.opt0 == 1) {
+            if (g_settings.arcadeMode == 1) {
                 v = b[idx + 1];
             }
             if (g_92f320[v] == 0) {

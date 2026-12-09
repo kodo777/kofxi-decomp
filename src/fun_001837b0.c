@@ -28,7 +28,7 @@ int actor_getIncomingGuardClass(char *self, int side)
             }
         }
     }
-    for (j = 0; j < (g_settings.opt0 == 1 ? 8 : 16); q += 4, j++) {
+    for (j = 0; j < (g_settings.arcadeMode == 1 ? 8 : 16); q += 4, j++) {
         char *o = *(char **)(q + 0x100);
         if (o) {
             char *m = *(char **)(o + 0x10);

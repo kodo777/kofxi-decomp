@@ -3,7 +3,7 @@
 
 extern unsigned short g_charTbl[];
 extern unsigned short FUN_001a3420(int, int, int);
-extern unsigned short FUN_001a28b0(int, int);
+extern unsigned short pad_mapKeyConfigButtons(int, int);
 extern unsigned short FUN_0033b4f0(int, int);
 
 /* FUN_00172740 0x172740, 720 bytes
@@ -26,10 +26,10 @@ void FUN_00172740(int a)
     p = g_charTbl + a * 279;
     if (g_sceneId == 0x303) {
         if (g_gameMode == 14) {
-            out = FUN_001a28b0(g_9e9480, (unsigned short)pad);
+            out = pad_mapKeyConfigButtons(g_9e9480, (unsigned short)pad);
             out = FUN_0033b4f0(g_9e9480, out);
         } else {
-            out = FUN_001a28b0(a & 0xFF, (unsigned short)pad);
+            out = pad_mapKeyConfigButtons(a & 0xFF, (unsigned short)pad);
             out = FUN_0033b4f0(a, out);
         }
     } else {

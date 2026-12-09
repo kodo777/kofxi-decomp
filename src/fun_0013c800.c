@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "buttons.h"
 
 extern int side_getPointActor(int p);
 extern int com_rollDecision(int p);
@@ -16,6 +17,6 @@ int com_tryRecoveryRollDir8(int *a)
     if (com_rollDecision(5) == 0) {
         return 0;
     }
-    pad_feedSlotCommand(r, 8, 0x300, 1);
+    pad_feedSlotCommand(r, 8, BTN_AB, 1);
     return 1;
 }

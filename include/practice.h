@@ -26,12 +26,12 @@ typedef char PracticeOpts_size_check[sizeof(PracticeOpts) == 11 ? 1 : -1];
 extern PracticeOpts g_practice;       /* 0x9CB240 (guess) */
 
 /* 0x9CB270: another 11-byte option record (third struct pass). gameOpts_reset resets it (memset 11, then 1,3,2,1,1,3,3,0,0,0,0 for
- * o0..oA); scene_ModeSetup / scene_AttractLeaderSel copy o0/o3/o4 into g_settings.opt0/opt3/opt4 when a mode starts, FUN_001549b0
+ * o0..oA); scene_ModeSetup / scene_AttractLeaderSel copy arcadeMode/o3/o4 into g_settings.arcadeMode/opt3/opt4 when a mode starts, FUN_001549b0
  * copies o2/o1 into g_settings.optB/optA, practice_applySideControl copies o1 to g_415c58. The saved copy of the option area at 0x9E8AE0 has a
  * symbol at +0x30 (g_9e8b10) as well, so the area 0x9CB240..0x9CB288 mirrors 0x9E8AE0... (likely a config/save image).
  * Byte layout confirmed (memset size, sb offsets); meaning: the game's option menu (guess). Members are offset-named. */
 typedef struct GameOpts {
-    unsigned char o0;   /* 0x0 = 1 after reset; -> g_settings.opt0 */
+    unsigned char arcadeMode;   /* 0x0 Arcade/Arrange option: 1 Arcade (default after reset), 0 Arrange (confirmed in PCSX2); -> g_settings.arcadeMode */
     unsigned char o1;   /* 0x1 = 3; -> g_settings.optA, g_415c58 */
     unsigned char o2;   /* 0x2 = 2; -> g_settings.optB */
     unsigned char o3;   /* 0x3 = 1; -> g_settings.opt3 */

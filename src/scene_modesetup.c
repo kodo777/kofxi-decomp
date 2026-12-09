@@ -26,32 +26,32 @@ void scene_ModeSetup(int p)
     case GM_ARCADE:
     case GM_ARCADE_VS:
         g_settings.playStyle = 0;
-        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.arcadeMode = g_gameOpts.arcadeMode;
         g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_PRACTICE:
         g_settings.playStyle = 0;
-        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.arcadeMode = g_gameOpts.arcadeMode;
         g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_SINGLE_PLAY:
     case GM_SINGLE_PLAY_VS:
         g_settings.playStyle = 1;
-        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.arcadeMode = g_gameOpts.arcadeMode;
         g_settings.opt4 = g_gameOpts.o4;
         g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_TEAM_PLAY:
     case GM_TEAM_PLAY_VS:
         g_settings.playStyle = 2;
-        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.arcadeMode = g_gameOpts.arcadeMode;
         g_settings.opt3 = g_gameOpts.o3;
         break;
     case GM_ENDLESS:
     case GM_NETWORK_14:
         g_settings.flags &= ~SETF_2;
         g_settings.playStyle = 3;
-        g_settings.opt0 = g_gameOpts.o0;
+        g_settings.arcadeMode = g_gameOpts.arcadeMode;
         g_settings.opt3 = 0;
         break;
     case GM_NETWORK_13:
@@ -59,22 +59,22 @@ void scene_ModeSetup(int p)
         case 0:
         case 1:
             g_settings.playStyle = 0;
-            g_settings.opt0 = 1;
+            g_settings.arcadeMode = 1;
             g_settings.opt3 = 1;
             break;
         case 2:
             g_settings.playStyle = 0;
-            g_settings.opt0 = 0;
+            g_settings.arcadeMode = 0;
             g_settings.opt3 = 1;
             break;
         case 3:
             g_settings.playStyle = 2;
-            g_settings.opt0 = 0;
+            g_settings.arcadeMode = 0;
             g_settings.opt3 = 1;
             break;
         case 4:
             g_settings.playStyle = 1;
-            g_settings.opt0 = 0;
+            g_settings.arcadeMode = 0;
             g_settings.opt4 = 1;
             g_settings.opt3 = 1;
             break;

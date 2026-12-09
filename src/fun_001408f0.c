@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "buttons.h"
 extern void pad_feedSlotCommand(int a, int b, int c, int d);
 
 /* com_startButtonOp 0x1408F0, 448 bytes */
@@ -29,19 +30,19 @@ void com_startButtonOp(int a, char *b)
             pad_feedSlotCommand(s2, s0, 0, 1);
             switch (r) {
             case 0:
-                pad_feedSlotCommand(s2, s0, 0x100, 1);
+                pad_feedSlotCommand(s2, s0, BTN_A, 1);
                 break;
             case 1:
-                pad_feedSlotCommand(s2, s0, 0x200, 1);
+                pad_feedSlotCommand(s2, s0, BTN_B, 1);
                 break;
             case 2:
-                pad_feedSlotCommand(s2, s0, 0x400, 1);
+                pad_feedSlotCommand(s2, s0, BTN_C, 1);
                 break;
             case 3:
-                pad_feedSlotCommand(s2, s0, 0x800, 1);
+                pad_feedSlotCommand(s2, s0, BTN_D, 1);
                 break;
             case 4:
-                pad_feedSlotCommand(s2, s0, 0x1000, 1);
+                pad_feedSlotCommand(s2, s0, BTN_E, 1);
                 break;
             }
         }

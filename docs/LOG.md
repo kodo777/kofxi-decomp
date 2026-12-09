@@ -1312,3 +1312,20 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   appended in full when a function calls or sits next to the com_/bullet_cmd* VMs (n107, n109, n113), otherwise referenced.
 - batch.sh NAMING_MODEL default sonnet -> opus (passed to apply, so the commit trailer names the model). Same validation, make verify and
   commit/restore as before. Runs tonight via overnight.sh: todo, retry and parked tiers are empty, so the naming tier starts first.
+
+## 2026-12-09 Arcade/Arrange and the button set (PCSX2 results)
+- g_gameOpts.o0 (0x9CB270) and g_settings.opt0 (0x92F35B) -> `arcadeMode`: 1 Arcade (default after gameOpts_reset), 0 Arrange
+  (confirmed by the user in PCSX2). Arcade loads PACK\FIGHTA.BCC and DATA\PLA(2), so the dumper's `*_a` files are the Arcade
+  data and the base files Arrange. Renamed g_3d1820 -> g_fightPackPaths, g_3d1e88 -> g_arcadeModeLabelParts (settings screen
+  label parts), FUN_001a28b0 -> pad_mapKeyConfigButtons (deferred row), g_3663d0 -> g_keyFuncButtons; desc comments of
+  file_buildCharaUniPath / scene_GamePlayLoadCommonPack say which files each mode loads.
+- Buttons: include/buttons.h (BTN_A..BTN_F, BTN_AB/AC/BD): E 0x1000 = blowback (5th Atomiswave button, R1), F 0x2000 =
+  Provocation (L1). Used in com_inputComboCommand, com_startButtonOp and the two roll ops. AI-VM.md open questions on F and
+  opt0 closed; type 10 (charRes f18) added as open.
+- make verify MATCH; check-nonmatching 250/250 after fixing the 4 saved attempts that used opt0. The permuter work dirs keep
+  their own copies of the structs, so running jobs are unaffected; a score-0 result for FUN_0030da70, FUN_00196860 or
+  FUN_001684e0 written with `opt0` will fail permport and stay pending (port.txt): replace opt0 with arcadeMode by hand.
+- dumpscripts.py --diff -> build/scripts/BALANCE-DIFF.md (Arrange -> Arcade per character: battle-table records with field
+  labels, script step diffs with anim ids, command records, other types by size). Output of the plain dump is unchanged apart
+  from the Arcade/Arrange labels and `combo F(taunt)`. Most characters differ in battle sub-table 0 (attack records) and in type
+  10; Magaki, Shion, Elisabeth and Momoko also in many fighter scripts.

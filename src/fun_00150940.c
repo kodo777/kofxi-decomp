@@ -26,7 +26,7 @@ void stage_selectForFight(void)
     } else if (g_gameMode == 7) {
         g_stageId = FUN_00128ef8() % 9;
     } else if (g_sceneId == 258) {
-        if (g_settings.opt0 == 1) {
+        if (g_settings.arcadeMode == 1) {
             g_stageId = FUN_00128ef8() % 7;
         } else {
             g_stageId = FUN_00128ef8() % 15;
@@ -35,7 +35,7 @@ void stage_selectForFight(void)
             g_stageId += 2;
         }
     } else if ((g_9bdb10 & 3) == 3) {
-        if (g_settings.opt0 == 1) {
+        if (g_settings.arcadeMode == 1) {
             g_stageId = FUN_00128ef8() % 7;
         } else {
             g_stageId = (unsigned)(17.0 * FUN_00128ef8() / 2147483648.0);

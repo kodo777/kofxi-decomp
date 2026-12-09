@@ -61,7 +61,7 @@ void scene_GameSettings(void)
         s = FUN_001a3420(2, 0, 0);
         g_1dde808 = (signed char)menu_stepSelectionVertical(g_1dde808, 12);
         switch (g_1dde808) {
-        case 0: GO(o0) = menu_stepSelectionHorizontal(GO(o0), 2); break;
+        case 0: GO(arcadeMode) = menu_stepSelectionHorizontal(GO(arcadeMode), 2); break;
         case 1: GO(o1) = menu_stepSelectionHorizontal(GO(o1), 8); break;
         case 2: GO(o2) = menu_stepSelectionHorizontal(GO(o2), 6); break;
         case 3: GO(o4) = menu_stepSelectionHorizontal(GO(o4), 3); break;

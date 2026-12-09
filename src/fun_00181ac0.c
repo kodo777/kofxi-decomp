@@ -48,7 +48,7 @@ short actor_checkInterrupts(KO *o)
     if (t != -1) {
         r = t;
         o->f49c &= ~0x40000000;
-        if (g_settings.opt0 == 0) {
+        if (g_settings.arcadeMode == 0) {
             if (o->f48c & 0x1000000) o->f49c |= 0x40000000;
             else if (o->f48c & 0x2000000) o->f49c |= 0x40000000;
             else if (o->fec == 0x125) o->f49c |= 0x40000000;

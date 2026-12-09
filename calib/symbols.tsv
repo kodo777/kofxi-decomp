@@ -1119,7 +1119,7 @@
 0x1DA29D8	g_1da29d8	-
 0x1DCF368	g_1dcf368	-
 0x1DCF370	g_1dcf370	-
-0x3D1820	g_3d1820	-
+0x3D1820	g_fightPackPaths	confirmed
 0x3D40B0	g_3d40b0	-
 0x4050b8	s_4050b8	-
 0x345e00	FUN_00345e00	-
@@ -2407,7 +2407,7 @@
 0x9bcbd8	D_9bcbd8	-
 0x9bcbe4	D_9bcbe4	-
 0x9bcbfc	D_9bcbfc	-
-0x3663d0	g_3663d0	-
+0x3663d0	g_keyFuncButtons	confirmed
 0x3663f0	g_3663f0	-
 0x1dde8c0	g_1dde8c0	-
 0x1dde8a0	g_1dde8a0	-
@@ -2617,7 +2617,7 @@
 0x403710	s_403710	-
 0x3dd0d8	s_3dd0d8	-
 0x3dd0e8	s_3dd0e8	-
-0x3d1e88	g_3d1e88	-
+0x3d1e88	g_arcadeModeLabelParts	likely
 0x3d1e40	g_3d1e40	-
 0x415980	g_415980	-
 0x2249a0	FUN_002249a0	-
@@ -5104,3 +5104,4 @@
 0x13d540	com_calcAiLevel	likely
 0x141980	com_checkEndOpDone	likely
 0x1800f0	actor_markAttackContact	likely
+0x1a28b0	pad_mapKeyConfigButtons	likely

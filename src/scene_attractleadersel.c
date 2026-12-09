@@ -37,7 +37,7 @@ void scene_AttractLeaderSel(int p)
     menu_buildCharaUnlockMask(0);
     g_gameMode = GM_ARCADE;
     g_settings.playStyle = 0;
-    g_settings.opt0 = g_gameOpts.o0;
+    g_settings.arcadeMode = g_gameOpts.arcadeMode;
     g_settings.opt3 = g_gameOpts.o3;
     task_create(FUN_001354a0, "LeaderDirector", 9, 4, 0);
     setSceneId(0x104);

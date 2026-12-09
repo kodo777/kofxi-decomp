@@ -117,7 +117,7 @@ void s_352240(void)
         if (g_1dde810 & 8) {
             challenge_resetState();
             g_challenge.b00 = g_1dde808;
-            g_settings.opt0 = 1;
+            g_settings.arcadeMode = 1;
             g_settings.opt3 = 0;
             g_challenge.h3a = 99;
             g_challenge.b45 = 5;

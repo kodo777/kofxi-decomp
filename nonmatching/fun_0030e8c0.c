@@ -319,7 +319,7 @@ void FUN_0030e8d0(int arg)
     g_9bda60 = 99;
     g_9bda66 = 0;
     g_9bda68 = 0;
-    o0 = g_settings.opt0;
+    o0 = g_settings.arcadeMode;
     if (o0 == 1) {
         switch (g_gameOpts.o2) {
         case 0:

@@ -216,7 +216,7 @@ void actor_updateGuardInputs(void)
                 }
                 if (s3->hF0 != 0xffff && !(side_getH12(s3->id) & 0x2020)) {
                     actor_startPartnerAnim(s3);
-                    if (g_settings.opt0 == 0) {
+                    if (g_settings.arcadeMode == 0) {
                         s3->flags270 &= ~0x200;
                     }
                 }
