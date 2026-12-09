@@ -1273,3 +1273,15 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   review)" section apart from the evidence-backed files.
 - Full test-batch after these tool changes (filemerge preprocessor lines, mergetier Reviewed column): ALL PASS 217 (~58 min, no permuter
   running); build/test-batch/last_full.txt = 1b7bfb6d1 2026-12-08.
+
+## 2026-12-09: CPU AI script VM documented (docs/AI-VM.md)
+- The "177-entry op table g_35dd60" is two tables. The AI VM uses three 20-entry handler tables (start 0x35DCC0, done 0x35DD10,
+  condition 0x35DD60), indexed by opcode group: the 256 one-byte opcodes fall into 20 ranges (g_comOpGroupLast 0x3DCB70). The 157
+  pointers after them (g_opTable 0x35DDB0) belong to the 16-bit object/animation script VM. The debug-flag zone ops are there
+  (g_9ba208 bit 0x800 draws the zone), and they are listed in the doc. In the AI VM the only debug bit is 0x8000 (CPU control off).
+- The doc covers script storage and selection (char resource +0x5C sub-lists, reaction id x zone -> class record -> script), the
+  per-frame step loop and its return codes, and every group's operands. The script has no branch opcodes: control flow comes from
+  aborting on a failed condition, the replay of the previous action op during waits, and lookahead prestarts (cancels).
+- 12 renames (fn.py rename, make verify MATCH, 250/250 nonmatching compile). Among them, com_inputAttackButton -> com_startJumpOp:
+  its direction codes 2/3/9 are up/up-forward/up-back and it ends when airborne. com_stepCounterAttack and
+  com_pickCounterAttackType call it, so those names are suspect (left alone).
