@@ -2,8 +2,9 @@
 
 extern float rand_gameUnitFloat(void);
 
-/* FUN_0014dea0 0x14DEA0, 176 bytes */
-unsigned int FUN_0014dea0(unsigned int a)
+/* snd_resolveSeRandomGroup1 0x14DEA0, 176 bytes */
+/* desc: Replaces a sound code with group 1 effect 10 or 11 chosen at random. */
+unsigned int snd_resolveSeRandomGroup1(unsigned int a)
 {
     unsigned char t = 2.0f * rand_gameUnitFloat();
     unsigned char c;

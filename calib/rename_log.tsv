@@ -2785,3 +2785,5 @@
 1796812059	sym	FUN_00159190	fx_cmdSpawnFollowAnim15to17	fn.py rename 0x159190
 1796812059	sym	FUN_00159a70	fx_cmdSpawnFollowAnim35to39	fn.py rename 0x159a70
 1796812059	sym	FUN_00336d50	opts_resetAllDefaults	fn.py rename 0x336d50
+1796812455	sym	FUN_0014dea0	snd_resolveSeRandomGroup1	fn.py rename 0x14dea0
+1796812456	sym	FUN_0032b7c0	obj_scriptOpSetPos	fn.py rename 0x32b7c0

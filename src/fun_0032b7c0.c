@@ -6,8 +6,10 @@
 typedef struct { unsigned short a; unsigned short mode; short x; short y; } Arg0;
 typedef struct { short x; short y; char pad[0x74]; unsigned char f; } Arg1;
 
-/* FUN_0032b7c0 0x32B7C0, 512 bytes */
-int FUN_0032b7c0(Arg0 *p, unsigned char *q)
+/* obj_scriptOpSetPos 0x32B7C0, 512 bytes */
+/* desc: Script opcode that sets or offsets the object's position (screen or stage relative, optionally mirrored by its flip flags)
+ * and ends the step. */
+int obj_scriptOpSetPos(Arg0 *p, unsigned char *q)
 {
     Arg1 *o = (Arg1 *)q;
     int t = p->a;

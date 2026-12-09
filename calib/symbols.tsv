@@ -5166,3 +5166,5 @@
 0x159190	fx_cmdSpawnFollowAnim15to17	likely
 0x159a70	fx_cmdSpawnFollowAnim35to39	likely
 0x336d50	opts_resetAllDefaults	likely
+0x14dea0	snd_resolveSeRandomGroup1	likely
+0x32b7c0	obj_scriptOpSetPos	likely

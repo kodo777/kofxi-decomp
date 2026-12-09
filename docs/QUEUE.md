@@ -882,7 +882,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 870 | 0x20be50 | FUN_0020be50 | 496 | leaf | - |  | matched | src/fun_0020be50.c |
 | 871 | 0x20d130 | FUN_0020d130 | 496 | leaf | - |  | matched | src/fun_0020d130.c |
 | 872 | 0x356c20 | challenge_judgeSideFlag08Then10 | 496 | leaf | - |  | matched | src/fun_00356c20.c |
-| 873 | 0x32b7c0 | FUN_0032b7c0 | 512 | leaf | - |  | matched | src/fun_0032b7c0.c |
+| 873 | 0x32b7c0 | obj_scriptOpSetPos | 512 | leaf | - |  | matched | src/fun_0032b7c0.c |
 | 874 | 0x150570 | result_initStreakRankings | 560 | leaf | - |  | matched | src/fun_00150570.c |
 | 875 | 0x339ff0 | practice_clampOpts | 560 | leaf | rodata1 |  | matched | src/fun_00339ff0.c |
 | 876 | 0x160790 | gfx_stepAlphaRamp | 576 | leaf | - |  | matched | src/fun_00160790.c |
@@ -1945,7 +1945,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1933 | 0x14b190 | snd_loadAllMemberBanks | 176 | rest | calls1 | 0014b2f0 | matched | src/fun_0014b190.c |
 | 1934 | 0x14b240 | snd_reloadAllMemberBanks | 176 | rest | calls2 | 0014af50 0014b2f0 | matched | src/fun_0014b240.c |
 | 1935 | 0x14ddf0 | FUN_0014ddf0 | 176 | rest | calls1,fpu | 0019f230 | deferred | deferred: parked tier 20261125-232259: no gain (85.9% -> 85.9%) on a second opus attempt / was failed: best 85.9%: parked tier 20261126 (3 att): optsweep hint is wrong for this row, '#pragma no_branch_likely on' gives 78.2% (target uses bc1tl/bnezl; drop it); plain local 'u8 base=1' -> 85.9% (folded to addiu +1); static inline add8(u8 x,u8 y){return y+x;} called add8(v*2,1) -> 85.9% (folded). Target has sll a0=v*2 and daddiu a1,zero,1 in arg regs, and andi v0,v1 copies v on both paths, so a non-inlined-looking arg pass of (v*2, 1): untried: an inline with more params/statements, the 1 coming from a global const/enum or a struct field, a u64/long arg, the union{u32 w; bits} return |
-| 1936 | 0x14dea0 | FUN_0014dea0 | 176 | rest | calls1,fpu | 0019f230 | matched | src/fun_0014dea0.c |
+| 1936 | 0x14dea0 | snd_resolveSeRandomGroup1 | 176 | rest | calls1,fpu | 0019f230 | matched | src/fun_0014dea0.c |
 | 1937 | 0x153370 | FUN_00153370 | 176 | rest | calls2,fpu | 00153340 0019f230 | parked | parked tier 20261127-082030: 97.7% (structural 1 non-register, 6 register of 44 words) -> permuter / batch note: best 97.7%: head reg alloc unchanged (n/idx/tbl v1/a0/a1 vs a1/v1/a0, slt dest v1 vs v0, bnez vs bnezl); parked tier 20261127 tried: int n (97.7%), early return n<idx (80.1%, beqzl at+b), #pragma opt_common_subs off (worse, loop regs rotate + extra moves), static inline loop helper (worse, s1 spill), tbl assigned before n (97.7%, no effect); permuter candidate |
 | 1938 | 0x153470 | stage_drawScreenOverlay | 176 | rest | calls2 | 0019f2b0 0019f3a0 | matched | src/fun_00153470.c |
 | 1939 | 0x158800 | fx_cmdSpawnIssueCode | 176 | rest | calls1 | 00164aa0 | matched | src/fun_00158800.c |
