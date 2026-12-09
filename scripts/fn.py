@@ -272,6 +272,8 @@ elif cmd == 'rename':
     if os.path.exists('config/funcs_exclude.txt'):
         x = open('config/funcs_exclude.txt').read(); y = re.sub(r'(?m)^%s\b' % re.escape(old), new, x)
         if y != x: open('config/funcs_exclude.txt', 'w').write(y)
+    # rename history for text written against old names (permuter results: scripts/permport.py); calib/ is committed with the rename
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import renamelog; renamelog.append('sym', old, new, 'fn.py rename 0x%x' % addr)
     print('renamed %s -> %s (%s)' % (old, new, conf))
     if nosplit: sys.exit(0)
     r = make('split'); w = len(re.findall(r'(?m)^(?:Range check triggered|.*warning)', r.stdout + r.stderr))

@@ -3,9 +3,12 @@ For every build/permuter/FUN_x/output-0-*/source.c whose unit is still a nonmatc
   substitute the permuted function (the permuter re-prints the whole file, so no textual diff) for the one in nonmatching/<unit>.c  ->  fn.py start  ->  fn.py check (all functions 100%, make verify)  ->  fn.py done  ->  commit "match: ...".
 Anything that fails is rolled back completely (tree and image as before) and left pending: build/permuter/<name>/port.txt holds the sha1 of the output
 that was tried and the reason, so it is not retried until a different output appears. --retry tries those again.
+Names changed after the permuter dir was created (calib/rename_log.tsv entries newer than its base.c: fn.py rename, membername.py, hand entries)
+are applied to the result first, so a match found against old names still ports.
 Helper functions the permuter added (e.g. `inline T inline_fn(...)`) and the function uses are carried along as `static inline <fn>_inline`. Prints one line per candidate; exit 0 unless the rollback itself failed (exit 3).
 """
 import glob, hashlib, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import renamelog   # rename history (calib/rename_log.tsv)
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def fn(*a): return sh([PY, '-I', 'scripts/fn.py', *a])
@@ -83,7 +86,9 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
     nm = open('nonmatching/%s.c' % u).read(); fname = csym(name)
-    try: new = nm[:span(nm, fname)[0]] + with_helpers(open(outs[0]).read(), open(d + '/base.c').read(), nm, fname) + nm[span(nm, fname)[1]:]
+    # names changed since the permuter dir was made (calib/rename_log.tsv newer than its base.c) -> applied to the result and its base
+    since = int(os.path.getmtime(d + '/base.c')); out_t = renamelog.apply(open(outs[0]).read(), since); base_t = renamelog.apply(open(d + '/base.c').read(), since)
+    try: new = nm[:span(nm, fname)[0]] + with_helpers(out_t, base_t, nm, fname) + nm[span(nm, fname)[1]:]
     except ValueError as e: print('0x%X %s: %s' % (addr, u, pending(d, h, 'cannot substitute the function: %s; port by hand' % e))); continue
     open('nonmatching/%s.c' % u, 'w').write(new)
     r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)

@@ -1329,3 +1329,12 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   labels, script step diffs with anim ids, command records, other types by size). Output of the plain dump is unchanged apart
   from the Arcade/Arrange labels and `combo F(taunt)`. Most characters differ in battle sub-table 0 (attack records) and in type
   10; Magaki, Shion, Elisabeth and Momoko also in many fighter scripts.
+
+## 2026-12-09 permport applies the rename history
+- calib/rename_log.tsv + scripts/renamelog.py: every rename (fn.py rename `sym`, membername.py `member`, hand `text` entries), backfilled
+  from git (2721 entries: 2516 sym, 202 member, 3 text). permport.py applies the entries newer than the permuter dir's base.c to the
+  result and base before porting, so a score-0 result written against old names still ports (e.g. the opt0 -> arcadeMode rename of
+  today no longer needs a hand port). docs/TOOLS.md "Permuter results are ported by pre-flight".
+- scripts/test-permport-rename.sh (throwaway worktree): ALL PASS, 9 checks (control without entries not ported and rolled back; port
+  through the chain g_3d1820 -> g_fightPackPaths -> g_fightPackPathsTest, FUN_0032d170 -> scene_GamePlayLoadCommonPack,
+  g_settings.opt0 -> arcadeMode; committed `via permuter`, make verify MATCH). Main checkout untouched by it.

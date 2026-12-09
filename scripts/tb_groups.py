@@ -22,6 +22,8 @@ MAP = {
     'scripts/naming.py': ['naming'], 'scripts/membername.py': ['members'],
     'scripts/progress.py': ['parked'], 'scripts/diffkind.py': ['restart', 'parked', 'permute'],
     'scripts/permport.py': ['stray'],          # runs in every pre-flight; the stray group is the cheapest full pre-flight
+    'scripts/renamelog.py': ['stray', 'naming', 'members'],   # permport (pre-flight), fn.py rename (naming), membername.py (members)
+    'scripts/test-permport-rename.sh': [],     # its own worktree test, no batch scenario
     'scripts/tb_groups.py': ['guards'],
     'scripts/permstats.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
 }

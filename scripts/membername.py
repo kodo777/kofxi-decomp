@@ -161,7 +161,9 @@ def apply(bid, path):
         for old, new, conf, why, nf in done: f.write('renamed %s -> %s (%s, %d files): %s\n' % (old, new, conf, nf, why))
         for x in bad: f.write('rejected %s\n' % x)
         if msg: f.write(msg + '\n')
-    sh(['git', 'add', '--', 'src', 'include', 'nonmatching', BUN])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import renamelog   # rename history (permport.py ports old-name permuter results)
+    for x in done: renamelog.append('member', x[0], x[1], 'membername.py %s' % bid)
+    sh(['git', 'add', '--', 'src', 'include', 'nonmatching', BUN] + ([renamelog.LOG] if done else []))
     body = '\n'.join('%s -> %s (%s)' % (o, n, c) for o, n, c, _, _ in done)
     sh(['git', 'commit', '-q', '-m', 'members: bundle %s (%s): %d renamed, %d rejected%s\n\n%s\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' % (
         bid, STRUCT, len(done), len(bad), (' (' + msg + ')') if msg else '', body)])
