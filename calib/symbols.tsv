@@ -5168,3 +5168,5 @@
 0x336d50	opts_resetAllDefaults	likely
 0x14dea0	snd_resolveSeRandomGroup1	likely
 0x32b7c0	obj_scriptOpSetPos	likely
+0x1588e0	fx_cmdSpawnFollowAnimByKind	guess
+0x19c9e0	actor_setEntry100Type647Dur600	likely

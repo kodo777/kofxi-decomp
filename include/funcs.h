@@ -966,7 +966,7 @@ void actor_setEntry100Type203Dur300_3(char *, unsigned short);                  
 void actor_setArray28CEntry0To21(char *);                                                                 /* 0x19C980 */
 void actor_setEntry100Type203Dur300_4(char *, unsigned short);                                                 /* 0x19C9A0 */
 void actor_setArray28CEntry0To22(char *);                                                                 /* 0x19C9C0 */
-void FUN_0019c9e0(char *, unsigned short);                                                 /* 0x19C9E0 */
+void actor_setEntry100Type647Dur600(char *, unsigned short);                                                 /* 0x19C9E0 */
 void actor_setFlags49cMask70(char *);                                                                 /* 0x19CA40 */
 void actor_selectCharRes(char *, unsigned short);                                                 /* 0x19CA50 */
 void actor_setEntry100Type217(char *, unsigned short);                                                 /* 0x19CB00 */

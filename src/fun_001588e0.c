@@ -40,8 +40,10 @@ extern void fx_addFollowObject(Par *, short, short);
 
 #define SLOT(o) g_9b4088[((o)->st & 0xc) >> 2].v
 
-/* FUN_001588e0 0x1588E0, 1360 bytes */
-Par *FUN_001588e0(int k, Par *par, short *p)
+/* fx_cmdSpawnFollowAnimByKind 0x1588E0, 1360 bytes */
+/* desc: Spawns a script effect at a facing-adjusted offset with an animation chosen from the kind parameter and the owner state
+ * bits (0x27E), sets owner slot 0x10F with FUN_0015c870 calls for kinds 3-5/9-11, and registers it as a follow object. */
+Par *fx_cmdSpawnFollowAnimByKind(int k, Par *par, short *p)
 {
     short s8;
     short a0v;

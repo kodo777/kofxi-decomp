@@ -3,7 +3,9 @@
 extern char *side_getPointActor(int p);
 
 /* fun_0019c9e0 0x19C9E0, 112 bytes */
-void FUN_0019c9e0(char *a, unsigned short b)
+/* desc: Writes 0x647 and 600 into the indexed 8-byte entry at actor+0x100, sets bit 0x8000000 at 0x498, copies the point actor's
+ * +0xDC into +0xE0 and clears +0xE8. */
+void actor_setEntry100Type647Dur600(char *a, unsigned short b)
 {
     char *o;
     int off = b << 3;
