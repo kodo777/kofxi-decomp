@@ -2373,3 +2373,6 @@ batch	address	result	model
 20261206-021813	0x14dea0	matched	opus
 20261206-021813	0x32ea10	gain	opus
 20261206-181130	0x167380	permuter	opus
+20261209-201250	0x330d40	permuter	opus
+20261209-201250	0x167c40	matched	opus
+20261209-201250	0x18ab50	matched	opus
