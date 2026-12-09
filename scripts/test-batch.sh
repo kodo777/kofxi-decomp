@@ -820,7 +820,8 @@ for i, l in enumerate(L):
     if len(c) > 9 and c[1].isdigit() and c[8] in ('todo', 'retry'): c[8] = 'skip'; L[i] = ' | '.join(c).strip()
 open('docs/QUEUE.md', 'w').write('\n'.join(L))
 PY2
-printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt docs/QUEUE.md; git commit -qm "test: no todo/retry rows, parked phase done (only, no rows)"
+for f in config/naming_bundles.tsv config/member_bundles.tsv; do [ -f $f ] && sed -i 's/\ttodo\t/\tdone\t/' $f; done   # a queued naming round (e.g. n103-n123) is not 'empty'
+printf '# test: phase done\nonly\n' > config/parked_order.txt; git add config/parked_order.txt docs/QUEUE.md config/naming_bundles.tsv config/member_bundles.tsv; git commit -qm "test: no todo/retry rows, parked phase done (only, no rows), naming/member bundles done"
 printf 'zero\nzero\n' > "$BASE/actions"; echo "scenario overnight all tiers empty (stub worker, 20 s permuter-only)"; t0=$(date +%s)
 EMP="$(python3 -I scripts/fn.py peek) $(python3 -I scripts/fn.py peek --tier retry) $(python3 -I scripts/fn.py peek --tier parked) $(python3 -I scripts/naming.py peek) $(python3 -I scripts/membername.py peek)"
 [ "$EMP" = "none none none none none" ] || bad "all-empty setup: peeks are '$EMP' (todo retry parked naming members), not all none"

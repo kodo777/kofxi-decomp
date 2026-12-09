@@ -1338,3 +1338,7 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - scripts/test-permport-rename.sh (throwaway worktree): ALL PASS, 9 checks (control without entries not ported and rolled back; port
   through the chain g_3d1820 -> g_fightPackPaths -> g_fightPackPathsTest, FUN_0032d170 -> scene_GamePlayLoadCommonPack,
   g_settings.opt0 -> arcadeMode; committed `via permuter`, make verify MATCH). Main checkout untouched by it.
+- Full test-batch on 4df9431a2 (started before the later commits): 211 PASS, 2 kinds of FAIL. (1) "overnight all tiers empty": its
+  setup did not empty the naming tier, and round 3 (n103-n123 todo) made `naming.py peek` non-empty -> setup now marks queued
+  naming/member bundles done (test-batch.sh). (2) "main working tree changed": the main checkout was changed during the run (my
+  commits, plus `build/` un-ignored and staged outside this session at 18:23). Re-run --full once the main tree is clean.
