@@ -1,6 +1,9 @@
-/* NON-MATCHING best attempt: best 98.8%: int k=(unsigned char)(f()?11:9); x256=x+256 BEFORE e=&g_3d18f0[k] (95.8->97.2); e/x256/x32/y16 declared inside the if(p->t<3) block (->98.8, fixes o=s0,k/e=s3). Only s-regs differ now: ours p reuses o's s0, x=s1,y=s2,x32=s4,x256=s5,y16=s6; target o=s0,y16=s1,p=s2,x=s4,y=s5,x32=s6,x256=s0 (x256 takes o's reg, p does not). No gain (98.8): y16 at function scope; y16/x256 at function scope with the rest in a nested block; register on y16/x256. Next: permuter (register-only, >=95%). */
-/* NON-MATCHING best attempt: best 98.8%: int k=(unsigned char)(f()?11:9), x256 computed before e, e/x256/x32/y16 declared in the if block. Only regs differ: ours p=s0 (reuses o's reg), x=s1, y=s2, x32=s4, x256=s5, y16=s6; target o=s0,y16=s1,p=s2,k/e=s3,x=s4,y=s5,x32=s6,x256=s0. Tried (98.8%, no gain): y16 at function scope, y16/x256 at function scope with rest in a nested block, register keyword. */
+/* NON-MATCHING best attempt: best 99.5%: #pragma opt_returnloopdepthinstatementvalue on (98.5->99.4) + if-block decl order x32,y16,x256,e (->99.5; y16=s1,x256=s0 now right). Left: 3-cycle k/e=s6 (target s3), p=s3 (s2), x32=s2 (s6), plus 1st FUN_00302ea0 arg schedule (target c->d into a2, li a2,-22477 in delay slot). Function-scope decl order no effect; block orders y16,x256,e,x32 98.0, e,x32,y16,x256 99.4. Next: permuter on the pragma version (register-only). */
+/* NON-MATCHING best attempt: best 99.5% (2026-12-09): #pragma opt_returnloopdepthinstatementvalue on (98.5->99.4) + block decl order x32,y16,x256,e (->99.5, fixes y16=s1,x256=s0). Left: k/e=s6 (target s3), p=s3 (s2), x32=s2 (s6), and the 1st FUN_00302ea0 arg schedule (target loads c->d into a2 then li a2,-22477 in the delay slot; ours c->d in a4). Function-scope decl order: no effect. Block orders y16,x256,e,x32 (98.0) and e,x32,y16,x256 (99.4) worse.
+   Earlier: 98.8%: int k=(unsigned char)(f()?11:9), x256 computed before e, e/x256/x32/y16 declared in the if block. Only regs differ: ours p=s0 (reuses o's reg), x=s1, y=s2, x32=s4, x256=s5, y16=s6; target o=s0,y16=s1,p=s2,k/e=s3,x=s4,y=s5,x32=s6,x256=s0. Tried (98.8%, no gain): y16 at function scope, y16/x256 at function scope with rest in a nested block, register keyword. */
 #include "symbols.h"
+
+#pragma opt_returnloopdepthinstatementvalue on
 
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { char b[12]; } Ent3;
@@ -20,9 +23,9 @@ extern unsigned char g_3d1a50[][6];
 
 void FUN_00330d40(Obj *o)
 {
+    int k;
     int y;
     int x;
-    int k;
     Inf *p;
     volatile Col *c;
     k = (unsigned char)(pad_isAnyPortDisconnected() ? 11 : 9);
@@ -31,10 +34,10 @@ void FUN_00330d40(Obj *o)
     x = p->x;
     y = p->y;
     if (p->t < 3) {
-        Ent3 *e;
-        int x256;
         int x32;
         int y16;
+        int x256;
+        Ent3 *e;
         gfx_drawUiPartAlpha(g_3d1980, x, y, 160);
         y16 = y - 16;
         x32 = x + 32;
