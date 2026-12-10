@@ -102,7 +102,10 @@ permute-start:
 	@scripts/nightly.sh permute-start $(HOURS) $(JOBS)
 permute-stop:
 	@scripts/nightly.sh permute-stop
-.PHONY: nightly-start nightly-stop nightly-follow nightly-status permute-start permute-stop
+# make permute-status [DAY=YYYY-MM-DD]: turns done/left, what is running (elapsed, best score), today's finds and ports waiting, finds/hour this week (read-only)
+permute-status:
+	@python3 -I scripts/permstatus.py $(if $(DAY),--day $(DAY))
+.PHONY: nightly-start nightly-stop nightly-follow nightly-status permute-start permute-stop permute-status
 
 # compile every nonmatching/ attempt (run after every struct/naming pass: header changes can break saved attempts)
 check-nonmatching:

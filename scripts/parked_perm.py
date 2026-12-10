@@ -9,7 +9,7 @@ permuter improved it but found no match), still parked, by best score ascending;
 (before 2026-12-06, 3 h runs) count as done. permute_all.sh gives a second turn PARKED_H2 hours.
 Prints `FUN_x UNIT [SEED.c]` for the first candidate (SEED = the best earlier permuter output, copied to build/permuter_seeds/), or nothing.
 Usage: python3 -I scripts/parked_perm.py [--list]   (--list prints every candidate with its kind and %, chooses nothing)"""
-import glob, os, re, shutil, subprocess, sys
+import glob, hashlib, os, re, shutil, subprocess, sys
 PY = sys.executable
 def fn(*a): return subprocess.run([PY, '-I', 'scripts/fn.py', *a], capture_output=True, text=True).stdout.strip()
 rows = []
@@ -38,13 +38,26 @@ def claimed(name):   # another permute_all.sh worker is on it (its PID in build/
     except (OSError, ValueError, IndexError): return False
 reg, near, loop, two = [], [], [], []
 PMIN = float(os.environ.get('PERM_MIN', 95)); NRMAX = int(os.environ.get('PERM_NONREG_MAX', 4))
+# diffkind results cached by (nonmatching source, size, diffkind.py) in build/permuter/diffkind_cache.tsv: a compile per untried row made every
+# pick (and make permute-status) take ~30 s
+CF = 'build/permuter/diffkind_cache.tsv'; DK = hashlib.sha1(open('scripts/diffkind.py', 'rb').read()).hexdigest()[:12]
+cache = dict(l.rstrip('\n').split('\t', 1) for l in open(CF) if '\t' in l) if os.path.exists(CF) else {}
+def kind(unit, a, size):
+    key = '%s:%d:%s' % (hashlib.sha1(open('nonmatching/%s.c' % unit, 'rb').read()).hexdigest()[:16], size, DK)
+    if key not in cache:
+        cache[key] = subprocess.run([PY, '-I', 'scripts/diffkind.py', unit, hex(a), str(size)], capture_output=True, text=True).stdout.strip()
+        if cache[key] and cache[key] != 'error':
+            os.makedirs('build/permuter', exist_ok=True)
+            with open(CF, 'a') as f: f.write('%s\t%s\n' % (key, cache[key]))
+    return cache[key]
 for a, size in rows:
+    if a in tried and not (H2 > 0 and second(a) is not None): continue   # done in this tier: no unit lookup or compile needed
     name = 'FUN_%08x' % a; unit = fn('unitof', hex(a)); d = 'build/permuter/' + name
     if not os.path.exists('nonmatching/%s.c' % unit) or glob.glob(d + '/output-0-*/source.c') or claimed(name): continue
     if a in tried:
         if H2 > 0 and (b := second(a)) is not None: two.append((b, a, name, unit, 'turn 2 (turn 1: %s, %s)' % (recs[a][0][3], recs[a][0][2])))
         continue
-    k = subprocess.run([PY, '-I', 'scripts/diffkind.py', unit, hex(a), str(size)], capture_output=True, text=True).stdout.strip()
+    k = kind(unit, a, size)
     if k.startswith('register'): reg.append((pct.get(a, 0), a, name, unit, k))
     elif (m := re.match(r'structural (\d+) non-register', k)) and int(m.group(1)) <= NRMAX and pct.get(a, 0) >= PMIN: near.append((pct.get(a, 0), a, name, unit, k))
     elif a in listed and k != 'error': loop.append((pct.get(a, 0), a, name, unit, k))

@@ -27,7 +27,7 @@ MAP = {
     'scripts/renamelog.py': ['stray', 'naming', 'members'],   # permport (pre-flight), fn.py rename (naming), membername.py (members)
     'scripts/test-permport-rename.sh': [],     # its own worktree test, no batch scenario
     'scripts/tb_groups.py': ['guards'],
-    'scripts/permstats.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
+    'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [],
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
 def say(*a): print(*a, file=sys.stderr)

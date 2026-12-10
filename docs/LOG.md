@@ -1353,3 +1353,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   Nightly started: make nightly-start N=150 HOURS=8 (naming round 3 on Opus first; permuter kept running).
 - match: FUN_00167c40 (0x167C40), parked 98.0% -> 100%: in the `short e` blocks write the compare with the field first and no `(short)e` cast (`a[1] <= e` / `!(a[1] < e)`); the cast plus e-first order put e's sign-extend in v1 instead of a0.
 - match: FUN_0018ab50 (0x18AB50), parked 95.9% -> 100% (no pragma needed): rewritten after its sibling side_getCommandShiftTarget (0x18A7A0): `Actor *`, `int idx = ((unsigned)(id & 0xC) >> 2) & 0xFF`, and pass the live a1 through as `side_getShiftMember(idx, a1)`; the 1-arg callee had freed a1, so every temp was one register low.
+- 2026-12-10 make permute-status (scripts/permstatus.py, read-only, allowed while a batch runs): (a) parked-tier turns done/left (now: first
+  121 done / 0 left, second 23 done / 10 left), (b) live claims with tier/turn, elapsed of the cap, base/best score, iterations, (c) finds today
+  (or DAY=) with port state, score-0 outputs waiting for pre-flight, failed ports needing a hand port (5: 0x161680 0x171810 0x18feb0 0x311eb0
+  0x32c490, all "ported source did not verify"), (d) permstats for the last 7 days (0.06 finds/h overall). parked_perm.py now caches diffkind by
+  (nonmatching sha1, size, diffkind.py sha1) in build/permuter/diffkind_cache.tsv and skips the unit lookup for rows done in the tier:
+  --list 28 s -> 3 s, same output. kofxi-permute was stopped at 18:11:55 by a stop request, not by me; its 3 turn-2 items were cut short (not recorded, rerun next time).
