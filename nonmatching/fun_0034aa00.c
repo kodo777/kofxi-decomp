@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.0%: *(char **)&g_3d4098 (non-volatile view at use) fixes the whole inner body (82.3->92.0, g_1dfbe80 now loaded first); optsweep hint opt_rotateloops off is wrong here (83.1%, target loops are rotated). Remaining: prologue only - target keeps root in s0 and tests lw 4(s0) (ours folds to %lo(g_1dedddc0+4)), and i/g/j/it regs s4/s2/s3/s1 vs ours s3/s4/s2/s1 plus a nop after move s1; volatile Grp *root/g gave no change (92.0). Untried: root as a separate function-scope temp assigned after i=0, while loops, g index form root[i] */
+/* NON-MATCHING best attempt: best 96.0%: #pragma optimization_level 3 / reset around the function (92->95.6) plus declaring locals as 'int i, j; Grp *g; char *it;' (95.6->96.0) fixes every register (i/j/g/it = s4/s3/s2/s1; CW gives callee regs in reverse declaration order). Remaining: scheduling only - ours hoists i=0 above lw 4(s0) (target: i=0 in blez delay slot), and in the inner loop ours puts it=g before lw 0xe4 and j=0 after the blez (target: lw 0xe4(g), blez with j=0 in delay slot, then it=g + nop). for-init order (g=root,i=0 / it=g,j=0) made no change. Untried: while loops, it=g assigned inside the inner body guard, j declared in an inner block, root[i] index form */
 #include "symbols.h"
 
 extern unsigned int g_1dfbe80;
@@ -21,15 +21,15 @@ extern Grp g_1dedddc0;
 #define E() (g_1dfbe80 * 0x22 + *(char **)&g_3d4098)
 
 /* FUN_0034aa00 0x34AA00, 432 bytes */
+#pragma optimization_level 3
 void FUN_0034aa00(void)
 {
     Grp *root = &g_1dedddc0;
-    Grp *g;
     int i, j;
+    Grp *g;
     char *it;
-    for (i = 0, g = root; i < root->count; i++, g++) {
-        it = (char *)g;
-        for (j = 0; j < g->n; j++, it += 0x94) {
+    for (g = root, i = 0; i < root->count; i++, g++) {
+        for (it = (char *)g, j = 0; j < g->n; j++, it += 0x94) {
             FUN_0020d6c0(E() + 2, it + 0x110);
             if (net_isRecentEntryUnique(g_1dfbe80) != 0) {
                 if (*(unsigned short *)(E() + 2) != 0xffff) {
@@ -47,3 +47,4 @@ void FUN_0034aa00(void)
     }
     FUN_002099d0(net_recentListSelectLoop);
 }
+#pragma optimization_level reset
