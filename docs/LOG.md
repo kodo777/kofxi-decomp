@@ -1381,3 +1381,5 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   parked_tried.tsv before the record and checked the claim after its removal, so it ran the row again, unseeded (Y's setup had deleted
   the old outputs). Fixed: records and the claim's removal under pick.lock (also on setup failure), seeds renamed (above), a run with
   no base score logged as `permuter did not start`.
+- Full test-batch on 4b9e00cc6: ALL PASS 220. make nightly-start N=150 HOURS=10 at 21:02: every tier empty (todo, retry, parked phase 4,
+  naming, members), so overnight.sh runs the permuter only (1 worker, 3 jobs) until 07:02; first item FUN_0014d700 turn 2, seeded, started.
