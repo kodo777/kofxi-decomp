@@ -1404,3 +1404,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   rand_unitFloat). Modelled: host round-to-nearest changes 0.47% of damage results by 1 point; (int)(20*rand) differs on 6 of 1e6 RNG
   values, x30 (AI wait frames) on 2; jump constants 0.67/1.5/1.6 safe. math_vectorAngleDeg divides unguarded (dx = 0 homing edge
   case). Port: SSE + MXCSR round-toward-zero for game floats, round-to-nearest kept for the soft-double sites, PS2 libm not host libm.
+- 2026-12-10 Port step 1: function-level statcheck prototype, scripts/fnstat/ (docs/PORT-STATCHECK.md). actor_stepMoveVector (+
+  math_mulFixed16, math_fabsf) builds natively with gcc -m32 against the project headers (two gcc blockers: __int128 -> 16-byte struct
+  prelude, mode(TI) typedef rewritten in copies; Actor stays 0x60C). Freestanding runtime (no i686 glibc installed) maps EE RAM at its
+  addresses; a 52-word EE hook at 0xFE100 parks the EE at entry and after the call for PINE reads. selftest (fake PINE server) PASS:
+  planted 1-byte difference found and labelled Actor.velY; native output checked by hand. Not yet run against PCSX2: needs PINE on
+  (PCSX2.ini EnablePINE = false now) and the PINE side run inside the flatpak sandbox (socket not visible to the host; runtime has
+  python3). Quick test-batch (guards group, tb_groups mapping only) pending: the nightly was running.

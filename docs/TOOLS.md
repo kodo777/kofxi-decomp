@@ -385,3 +385,11 @@ info/exclude, so symlinked orig/analysis/tools entries, the user's global exclud
 On a miss it prints `!!!!!! .gitignore GUARD ...` with the paths and exits 1. Callers: batch.sh pre-flight, before any pre-flight
 commit (exit 3, loud line) and scripts/hooks/pre-commit (commit aborted; the hook is .git/hooks/pre-commit -> scripts/hooks/pre-commit).
 Tested in test-batch group guards (pre-flight refusal, hook refusal). To add a path: append it to MUST or MUSTNOT.
+
+## Function statcheck (scripts/fnstat/; 2026-12-10)
+
+`python3 -I scripts/fnstat/fnstat.py build|install|capture|uninstall|pnach|compare|selftest` runs one matched function natively
+(gcc -m32 freestanding, EE RAM mapped at the PS2 addresses, data symbols --defsym'd to them, callees without matched C stubbed) on a
+PCSX2 RAM image taken at its entry through a PINE-armed EE hook, and diffs the RAM with PCSX2's after the same call (rz and rn MXCSR
+modes). PINE-side commands are stdlib only and run inside the PCSX2 flatpak (`flatpak enter`). `selftest` needs no emulator (fake PINE
+server). Details, flatpak steps and limits: docs/PORT-STATCHECK.md. Outputs in build/fnstat/ (gitignored; captures are 31 MB each).
