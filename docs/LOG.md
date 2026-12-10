@@ -1398,3 +1398,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   above their recorded best, all by optimization_level: 0x34FCE0 96.8 -> 98.9 (level 4), 0x34AA00 92.0 -> 95.4 (3), 0x1A2570
   92.0 -> 95.1 (3). Parked phase 5 started with those 3 only (config/parked_order.txt); rescore notes now say how to apply each
   variant kind.
+- 2026-12-10 Float audit -> docs/FLOAT-AUDIT.md (scripts/fpu_census.py, scripts/fpu_roundcheck.py): 314 of 3027 game functions use
+  the FPU; positions/velocities are 16.16 fixed point, but damage, random rolls (AI, damage variance, bullet/obj scripts), homing and
+  hitbox scaling are float. Two regimes: EE single (round toward zero, no Inf/NaN) and libgcc soft double (IEEE RN, 25 functions incl.
+  rand_unitFloat). Modelled: host round-to-nearest changes 0.47% of damage results by 1 point; (int)(20*rand) differs on 6 of 1e6 RNG
+  values, x30 (AI wait frames) on 2; jump constants 0.67/1.5/1.6 safe. math_vectorAngleDeg divides unguarded (dx = 0 homing edge
+  case). Port: SSE + MXCSR round-toward-zero for game floats, round-to-nearest kept for the soft-double sites, PS2 libm not host libm.
