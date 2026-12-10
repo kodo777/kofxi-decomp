@@ -1424,3 +1424,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   FUN_001a3240, FUN_00196410; reported). gcc -std=gnu99 (C23 `f()`), wrapper inside the unit copy, atomic 64-bit entry write. Found:
   the flatpak's seccomp kills the i386 harness (SIGSYS), so compare runs on the host: either the whole batch on the host through
   /proc/<pid>/root (untested, PCSX2 not running) or run --no-compare in the sandbox + report on the host. Selftest 8 checks PASS.
+- 2026-12-10 match FUN_0034fce0 (parked, 96.8%): `#pragma optimization_level 4`/`reset` inside the push/pop (99.1%), loop indexed `((E0 *)h)[i]` with no pointer induction variable (fixes init/increment order, 100% objdiff), and `> 99` instead of `>= 100` (slti at, not v1: image MATCH).
