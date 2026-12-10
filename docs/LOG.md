@@ -1359,3 +1359,25 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   0x32c490, all "ported source did not verify"), (d) permstats for the last 7 days (0.06 finds/h overall). parked_perm.py now caches diffkind by
   (nonmatching sha1, size, diffkind.py sha1) in build/permuter/diffkind_cache.tsv and skips the unit lookup for rows done in the tier:
   --list 28 s -> 3 s, same output. kofxi-permute was stopped at 18:11:55 by a stop request, not by me; its 3 turn-2 items were cut short (not recorded, rerun next time).
+- 2026-12-10 The 5 failed permuter ports, by cause (none was the base.c-dated rename history alone):
+  - 0x32C490: a seeded second turn's base.c already held the permuter's `inline_fn`, so permport did not carry it (undefined inline_fn),
+    and the seed came from a 2026-11 run, older than the FUN_0018a040 -> side_getPointActorByIndex rename (base.c's mtime said 12-09).
+    Ported: match via permuter (56e24a203).
+  - 0x161680: same seed age problem (FUN_0031f480 -> stage_getCombinedSideFlags). Ported (867a27bf9).
+  - 0x18FEB0: needs the calib row 0x364D24 D_364D24 (removed when parked; its nonmatching note said so). Row added (f80ec48a0), ported
+    (0b06768f2, with config/symbol_addrs.txt, which permport did not stage).
+  - 0x171810: splat label D_9B48C0 from before g_padSlots was named (a first naming has no log entry); fn.py check refused it as an alias
+    inside a struct. Ported via the new address-based renaming (2eb5baf52).
+  - 0x311EB0: PERMUTER FALSE POSITIVE, not ported. The output's `int **new_var = &p` puts p on the stack: every instruction matches but the
+    frame is 0x20 vs 0x10, which the permuter's score ignores. Hand variants without the address-of (temp q, casts, the permuter form
+    without the stack slot) stay at 2 differing words, as the 94.6% attempt. Row stays deferred.
+  Fixes: permute_setup brings seeds up to date and writes `since`; parked_perm passes the seed's age; permport uses `since`, retries
+  with the whole history, judges helpers against the unit itself, stages symbol_addrs.txt, writes port.log and labels false positives;
+  renamelog skips sym entries whose old name is a current symbol and maps address-based names by address. test-permport-rename.sh
+  extended, ALL PASS (13).
+- 0x141340 duplicate: a claim race plus a stale seed. Worker Y picked the turn-2 row with its 12-08 seed (FUN_00141340, renamed since
+  to com_checkInputOpDone): the permuter exited at once ("Function com_checkInputOpDone not found in base.c", reproduced in
+  build/scratch), Y wrote a `turn 2` record and removed its claim; worker Z's pick, under pick.lock for ~20 s, had read
+  parked_tried.tsv before the record and checked the claim after its removal, so it ran the row again, unseeded (Y's setup had deleted
+  the old outputs). Fixed: records and the claim's removal under pick.lock (also on setup failure), seeds renamed (above), a run with
+  no base score logged as `permuter did not start`.

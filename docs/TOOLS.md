@@ -95,8 +95,31 @@ backfilled from git history (`renamelog.py backfill`: calib/symbols.tsv name cha
 that moved address in a struct rebase is not a rename). permport applies the entries newer than the dir's base.c mtime, in time
 order (chains A -> B -> C work), to the result and its base before substituting; make verify still decides. `renamelog.py show
 [SINCE]`, `renamelog.py apply SINCE FILE` show what would change. Test: `scripts/test-permport-rename.sh` (throwaway worktree in
-build/scratch/pprt: fail fun_0032d170, a result written with FUN_0032d170 / g_3d1820 / g_settings.opt0, a rename after the dir was
-made, a control without applicable entries that must not port, then the port, committed and verified).
+build/scratch/pprt).
+Seeds and the rest (2026-12-10, after 5 score-0 results failed to port): a seed (a second turn starts from the first turn's best output,
+which may itself come from a much older run) keeps its old names, so base.c's mtime said nothing about the text's age. Now:
+- `permute_setup.py` brings a seed up to date before using it (renamelog.apply with the seed's age from `<seed>.since`, written by
+  parked_perm.py; unknown = the whole history) and refuses a seed without the function; every dir gets `since` (the age of its names).
+  A stale seed used to make the permuter exit at once with "Function X not found" (0x141340).
+- permport uses `since` (else base.c's mtime), and a failed port is tried once more with the whole history. Every port is verified,
+  so an unneeded rename can only fail, never match.
+- renamelog.apply never applies a `sym` entry whose old name is a current symbol, and ends with `by_address`: an address-based name
+  (FUN_x, func_x, D_X, g_x, s_x) that is no symbol now becomes the one current name at that address (data symbols named for the first
+  time have no earlier row, so no log entry: D_9B48C0 -> g_padSlots).
+- Helpers (`inline_fn`) are judged against the unit preprocessed fresh, not against base.c (a seeded base.c already holds them).
+- `config/symbol_addrs.txt` is staged with the match (fn.py start regenerates it after a new calib row) and restored on rollback.
+- A failed port writes the check output to `build/permuter/<name>/port.log` and its first real error line into port.txt; every
+  function 100% with the image still different is labelled PERMUTER FALSE POSITIVE (the permuter's score ignores e.g. the stack
+  frame size: 0x311EB0, `int **v = &p` put p on the stack, frame 0x20 vs 0x10).
+Test: `scripts/test-permport-rename.sh` (throwaway worktree in build/scratch/pprt, ~10 min, fun_0032d170): a negative control with a
+name that exists nowhere (not ported, rolled back, port.log), a rename after the dir was made, then a result as a seeded second turn
+leaves it (FUN_0032d170 / g_3d1820 -> g_fightPackPaths -> g_fightPackPathsTest / g_settings.opt0 from the log, D_1DCF368 and
+FUN_0032cf90 by address, a permuter helper also in base.c, `since` newer than every entry) that must port through the whole-history
+retry, verified and committed with the newest names and the helper; and permute_setup.py with a stale seed.
+Worker records (permute_all.sh, 2026-12-10): the parked_tried/runs/summary record and the claim's removal are done under
+build/permuter/pick.lock, so a pick never sees neither (0x141340 was run twice: a pick read parked_tried.tsv before the record and
+checked the claim after its removal); a run whose log has no base score is logged `permuter did not start: <first log line>`, log
+kept as <name>.nostart.log.
 
 ## Library functions inside a unit range (INCLUDE_ASM stubs)
 A unit ends at the next 16-aligned function start, so 8-aligned library functions after the queued one are inside it and splat gives them no asm piece. `fn.py start` appends `INCLUDE_ASM("build/asm_inc", FUN_x);` for each of them (`scripts/inc_asm.py ADDR`, which writes `build/asm_inc/*.s` with asmgen --auto; D_ names are defined as absolute symbols, data-referenced code addresses inside get `alabel func_XXXXXXXX`). The Makefile calls `inc_asm.py --src` before compiling such a unit and `scripts/packtext.py` after: mwccgap leaves one 16-aligned .text per function and splat's `.main ... SUBALIGN(16)` would keep them 16-aligned, so packtext marks the code sections 8-aligned and merges them with `ld -r` into one .text (laid out 8-aligned inside). Keep the INCLUDE_ASM lines when matching the function. `config/false_starts.tsv` lists Ghidra function starts that are really mid-function (0x3328A4, 0x17AE9C); inc_asm.py and fn.py ignore them. Proven byte-identical (the whole unit as asm) for 0x1A58D0, 0x20ED00, 0x332800 and 0x17AAB0; 0x1A58D0 then matched in C. 0x17AAB0 stays blocked (the unit also holds callbacks referenced from a .data table).

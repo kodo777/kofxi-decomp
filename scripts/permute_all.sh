@@ -40,15 +40,20 @@ while :; do
     grep -q "^0x${n#FUN_}	.*	turn 1\$" build/permuter/parked_tried.tsv 2>/dev/null && { turn=2; hours=$PARKED_H2; tag=" (parked tier, turn 2)"; }
   fi
   echo $$ > "build/permuter/inflight/$n"; exec 7>&-
-  python3 -I scripts/permute_setup.py "$n" "$u" $seed >/dev/null || { echo "$(date +%F\ %T) $n setup failed ($tier)" >> build/permuter/summary.txt
-    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\t-\tdone\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; rm -f "build/permuter/inflight/$n"; continue; }
+  sm=$(python3 -I scripts/permute_setup.py "$n" "$u" $seed 2>&1 >/dev/null) || { exec 7>build/permuter/pick.lock; flock 7   # record + unclaim under the lock (below)
+    echo "$(date +%F\ %T) $n setup failed ($tier): $(echo "$sm" | tail -1 | cut -c1-160)" >> build/permuter/summary.txt
+    [ $tier = parked ] && printf '0x%s\t%s\tsetup failed\t-\tdone\n' "${n#FUN_}" "$(date +%F)" >> build/permuter/parked_tried.tsv; rm -f "build/permuter/inflight/$n"; exec 7>&-; continue; }
   t0=$(date +%s); timeout "${hours}h" nice -n "$nice" tools/dl/permuter/venv/bin/python tools/dl/permuter/src/permuter.py "build/permuter/$n" -j"$J" --best-only --stop-on-zero > "build/permuter/$n.log" 2>&1
   best=$(ls -d build/permuter/$n/output-* 2>/dev/null | sed 's|.*/output-||; s|-.*||' | sort -n | head -1); t1=$(date +%s)
   base=$(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1 | grep -o '[0-9]*$')
   [ -s $R ] || printf 'start\tend\tsecs\tname\ttier\tturn\thours\tjobs\tbase\tbest\n' > $R
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -d @$t0 +%F\ %T)" "$(date -d @$t1 +%F\ %T)" $((t1 - t0)) "$n" $tier $turn "$hours" "$J" "${base:--}" "${best:-none}" >> $R
-  echo "$(date +%F\ %T) $n done$tag: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}" >> build/permuter/summary.txt
+  # the record and the claim's removal happen under the pick lock: a pick running meanwhile sees the claim or the record, never neither (0x141340,
+  # 2026-12-10: a pick read parked_tried.tsv before the record and checked the claim after its removal, and ran the row a second time)
+  exec 7>build/permuter/pick.lock; flock 7
+  why=; [ -z "$base" ] && why=" (permuter did not start: $(tr '\r' '\n' < build/permuter/$n.log | grep -v '^\s*$' | head -1 | cut -c1-120); log kept as $n.nostart.log)" && cp "build/permuter/$n.log" "build/permuter/$n.nostart.log"
+  echo "$(date +%F\ %T) $n done$tag: base $(tr '\r' '\n' < build/permuter/$n.log | grep -o 'base score = [0-9]*' | head -1) best ${best:-none}$why" >> build/permuter/summary.txt
   if [ $tier = parked ]; then printf '0x%s\t%s\tbest %s (%sh)\tbase %s\tturn %s\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" "$hours" "${base:--}" $turn >> build/permuter/parked_tried.tsv
   else [ "${best:-none}" = 0 ] || printf '0x%s\tpermuter %s: no score-0 candidate (best %s, base score as logged in summary.txt)\n' "${n#FUN_}" "$(date +%F)" "${best:-none}" >> build/park_pending.tsv; fi
-  rm -f "build/permuter/inflight/$n"
+  rm -f "build/permuter/inflight/$n"; exec 7>&-
 done

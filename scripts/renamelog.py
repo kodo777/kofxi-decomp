@@ -7,7 +7,9 @@ Format: time (epoch s) <TAB> kind <TAB> old <TAB> new <TAB> source, applied in t
   sym     whole-word replacement (functions, globals: fn.py rename appends one per rename)
   member  `.old` / `->old` -> `.new` / `->new` (struct members: membername.py apply appends them)
   text    literal replacement (a member renamed by hand whose name is shared with another struct, e.g. g_settings.opt0)
-Used by scripts/permport.py: a permuter dir's result is brought up to date with the entries newer than the dir (its base.c mtime)."""
+Used by scripts/permport.py: a permuter dir's result is brought up to date with the entries newer than its text (build/permuter/<name>/since,
+else base.c's mtime; a failed port is retried with the whole history). A sym entry whose old name is a current symbol is never applied; then
+an address-based name (FUN_x, D_X, g_x, s_x) that is no symbol now becomes the one current name at that address (by_address)."""
 import os, re, subprocess, sys, time
 LOG = 'calib/rename_log.tsv'
 HEAD = '# rename history (scripts/renamelog.py): time\tkind\told\tnew\tsource\n'
@@ -31,12 +33,29 @@ def entries(since=0):
         if len(r) >= 4 and int(r[0]) >= since: out.append((int(r[0]), r[1], r[2], r[3]))
     return sorted(out, key=lambda e: e[0])   # stable: same-second entries keep file order
 
+def current():   # names that are symbols now (config/symbol_addrs.txt): a rename whose old name is one of them is not applied
+    try: return set(re.findall(r'^(\w+) = ', open('config/symbol_addrs.txt').read(), re.M))
+    except OSError: return set()
+AUTO = re.compile(r'\b(FUN_|func_|D_|g_|s_)([0-9A-Fa-f]{6,8})\b')
+def by_address(text, cur=None):   # an address-based name that is no symbol now -> the one current name at that address (any time: no log needed;
+    # data rows named for the first time have no earlier row in calib/symbols.tsv, e.g. splat's D_9B48C0 -> g_padSlots, 0x171810)
+    cur = current() if cur is None else cur; at = {}
+    try:
+        for m in re.finditer(r'^(\w+) = (0x[0-9A-Fa-f]+);', open('config/symbol_addrs.txt').read(), re.M): at.setdefault(int(m.group(2), 16), set()).add(m.group(1))
+    except OSError: return text
+    def sub(m):
+        if m.group(0) in cur: return m.group(0)
+        n = at.get(int(m.group(2), 16), set())
+        return next(iter(n)) if len(n) == 1 else m.group(0)
+    return AUTO.sub(sub, text)
 def apply(text, since=0):
+    cur = current()
     for _, kind, old, new in entries(since):
+        if kind == 'sym' and old in cur: continue   # the old name was given to another address later (g_9bdb1a, CameraState rebase)
         if kind == 'sym': text = re.sub(r'\b%s\b' % re.escape(old), new, text)
         elif kind == 'member': text = re.sub(r'(->|\.)(\s*)%s\b' % re.escape(old), lambda m: m.group(1) + m.group(2) + new, text)
         elif kind == 'text': text = text.replace(old, new)
-    return text
+    return by_address(text, cur)
 
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True).stdout
 def backfill():

@@ -68,4 +68,7 @@ for p, a, name, unit, k in first + sorted(two):   # every first turn before any 
     seed = ''
     if outs:   # keep the best earlier output (permute_setup deletes the work dir) and start from it
         os.makedirs('build/permuter_seeds', exist_ok=True); seed = 'build/permuter_seeds/%s.c' % name; shutil.copy(outs[0], seed)
+        try: age = open('build/permuter/%s/since' % name).read().split()[0]   # the seed's names are as old as its run's text (permport.py, rename history)
+        except (OSError, IndexError): age = '0'           # unknown (a dir from before 2026-12-10): the whole history
+        open(seed + '.since', 'w').write(age + '\n')
     print(name, unit, seed); break

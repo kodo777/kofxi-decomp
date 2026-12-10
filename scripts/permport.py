@@ -17,7 +17,7 @@ if os.path.exists('build/batch.lock') and 'BATCH_RUNNING' not in os.environ:
     except (OSError, ValueError, IndexError): pass
 if sh(['git', 'status', '--porcelain']).stdout.strip(): sys.exit('working tree not clean, refusing')
 units = {l.split('\t')[0] for l in open('config/cfiles.tsv')}
-TRACKED = ['config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/queue_pct.tsv']
+TRACKED = ['config/cfiles.tsv', 'config/splat.yaml', 'docs/QUEUE.md', 'config/queue_pct.tsv', 'config/symbol_addrs.txt']   # symbol_addrs: fn.py start regenerates it (a new calib row)
 # a definition head: column 0, no ';', name(...), then end of line or the opening brace on the same line (`int f(char *a) {`)
 DEF = r'(?m)^[A-Za-z_][^\n;{=]*?\b(%s)\s*\([^;{]*\)\s*(?:$|(?=\{))'
 def defs(t): return {m.group(1) for m in re.finditer(DEF % r'\w+', t)}   # names of the top-level function definitions in t
@@ -86,18 +86,38 @@ for d in sorted(glob.glob('build/permuter/FUN_*')):
     row = fn('status', hex(addr)).stdout.strip()
     if row == 'matched': continue
     nm = open('nonmatching/%s.c' % u).read(); fname = csym(name)
-    # names changed since the permuter dir was made (calib/rename_log.tsv newer than its base.c) -> applied to the result and its base
-    since = int(os.path.getmtime(d + '/base.c')); out_t = renamelog.apply(open(outs[0]).read(), since); base_t = renamelog.apply(open(d + '/base.c').read(), since)
-    try: new = nm[:span(nm, fname)[0]] + with_helpers(out_t, base_t, nm, fname) + nm[span(nm, fname)[1]:]
-    except ValueError as e: print('0x%X %s: %s' % (addr, u, pending(d, h, 'cannot substitute the function: %s; port by hand' % e))); continue
-    open('nonmatching/%s.c' % u, 'w').write(new)
-    r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)
-    c = fn('check', u) if ok else r
-    pcts = re.findall(r'match ([\d.]+|MISSING in C)', c.stdout)
-    good = ok and c.returncode == 0 and pcts and all(x == '100.0' for x in pcts) and 'MATCH' in c.stdout
-    if good: good = sh(['make', '-s', 'verify']).returncode == 0
+    # names changed since the permuter text was written (calib/rename_log.tsv): its age is build/permuter/<name>/since (permute_setup.py; a
+    # seeded run inherits its seed's age, which may be an earlier run's), else base.c's mtime. A seeded base.c is newer than its text
+    # (0x32C490: a 2026-11 output seeded both turns, so the 2026-12-03 rename of FUN_0018a040 was not applied), so a failed port is tried
+    # once more with the whole history; renames whose old name is a current symbol are never applied (renamelog.apply). Safe: every port
+    # is verified, so an unneeded rename can only make it fail, not match.
+    try: since0 = int(open(d + '/since').read().split()[0])
+    except (OSError, ValueError, IndexError): since0 = int(os.path.getmtime(d + '/base.c'))
+    # helpers are judged against the unit itself, preprocessed as permute_setup.py does without a seed: a seeded base.c already holds
+    # the permuter's helpers (inline_fn), which then were not carried along (0x32C490)
+    ref = sh(['gcc', '-E', '-P', '-Isrc', '-Iinclude', '-x', 'c', 'nonmatching/%s.c' % u]).stdout
+    for since in ([since0, 0] if since0 > 0 else [0]):
+        out_t = renamelog.apply(open(outs[0]).read(), since); base_t = renamelog.apply(open(d + '/base.c').read(), since)
+        try: new = nm[:span(nm, fname)[0]] + with_helpers(out_t, ref or base_t, nm, fname) + nm[span(nm, fname)[1]:]
+        except ValueError as e: why = 'cannot substitute the function: %s; port by hand' % e; good = None; break
+        open('nonmatching/%s.c' % u, 'w').write(new)
+        r = fn('start', hex(addr)); ok = os.path.exists('src/%s.c' % u)
+        c = fn('check', u) if ok else r
+        pcts = re.findall(r'match ([\d.]+|MISSING in C)', c.stdout)
+        good = ok and c.returncode == 0 and pcts and all(x == '100.0' for x in pcts) and 'MATCH' in c.stdout
+        if good: good = sh(['make', '-s', 'verify']).returncode == 0
+        if good: break
+        # the check output goes to port.log; its first error line into the reason
+        out = (c.stdout or '') + (c.stderr or ''); open(d + '/port.log', 'w').write(out)
+        errs = [l.strip() for l in out.splitlines() if re.search(r'error|Error|undefined|MISSING', l) and not re.fullmatch(r'#?\s*Error:\s*\^*\s*', l.strip())]
+        err = next((l for l in errs if re.search(r'undefined|identifier|not found|MISSING', l)), errs[0] if errs else '')
+        if pcts and all(x == '100.0' for x in pcts) and not err:   # instructions equal, image not: e.g. the frame size, which the permuter's score ignores
+            err = 'PERMUTER FALSE POSITIVE: every function 100%% but the image differs (%s)' % next((l.strip()[:100] for l in out.splitlines() if 'DIFF_ARG_MISMATCH' in l), 'see port.log')
+        why = 'ported source did not verify (%s)%s; output in port.log%s' % (','.join(pcts) or 'no match line', ': ' + err[:160] if err else '',
+              ', also with the whole rename history' if since == 0 and since0 > 0 else '')
+        rollback(u)
     if not good:
-        rollback(u); print('0x%X %s: %s' % (addr, u, pending(d, h, 'ported source did not verify (%s)' % (','.join(pcts) or 'no match line')))); continue
+        print('0x%X %s: %s' % (addr, u, pending(d, h, why))); continue
     dn = fn('done', u)
     if dn.returncode: rollback(u); print('0x%X %s: %s' % (addr, u, pending(d, h, 'fn.py done failed'))); continue
     sh(['git', 'add', 'src/%s.c' % u, *TRACKED])
