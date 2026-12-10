@@ -10,7 +10,8 @@ object), so a pragma name only counts once it is shown to change code:
                  build/optsweep/pragma_effect.tsv (pragma, setting, units changed, units compiled, example unit); a setting that changes
                  nothing on any unit is either the default or not a real pragma, and --parked does not use it.
   --parked       every parked/deferred queue row with a nonmatching/ attempt: -O4,p alone, then -O4,p plus each effective single pragma
-                 setting (from pragma_effect.tsv; run --verify first). Writes build/optsweep/parked_sweep.tsv (addr, status, group, base
+                 setting (from pragma_effect.tsv; run --verify first), `#pragma optimization_level 0..4` before the function with `reset`
+                 after it, and `-char unsigned` (2026-12-10). Writes build/optsweep/parked_sweep.tsv (addr, status, group, base
                  differing words, best variant, its differing words, every improving variant) and prints the improved rows, grouped by
                  pragma and by address range (neighbours sharing a pragma = file-boundary evidence: CW pragmas are set per file or pushed
                  around a function). Differing words: relocated fields masked; a length mismatch counts as 9999 + |words|.
@@ -78,12 +79,32 @@ for _l in open('config/symbol_addrs.txt'):   # renamed functions keep their addr
     _m = re.match(r'(\w+) = (0x[0-9A-Fa-f]+);', _l)
     if _m and not _m.group(1).startswith(('g_', 'D_')): SYMS.setdefault(int(_m.group(2), 16), _m.group(1))
 
+# a definition head at column 0 through its closing brace (as scripts/permport.py span())
+DEF = r'(?m)^[A-Za-z_][^\n;{=]*?\b(%s)\s*\([^;{]*\)\s*(?:$|(?=\{))'
+def fn_span(t, fname):
+    m = list(re.finditer(DEF % re.escape(fname), t))
+    if len(m) != 1: return None
+    i = t.index('{', m[0].end()); depth = 0
+    for k in range(i, len(t)):
+        depth += (t[k] == '{') - (t[k] == '}')
+        if depth == 0: return m[0].start(), k + 1
+    return None
+# variants beyond the boolean pragmas (2026-12-10, docs/PRIOR-ART.md): a per-function optimisation level and unsigned plain char
+def extra_variants():
+    v = [('optimization_level %d around the function' % n, ['-O4,p'], ('wrap', '#pragma optimization_level %d\n' % n, '\n#pragma optimization_level reset\n'))
+         for n in range(5)]
+    return v + [('-char unsigned', ['-O4,p', '-char', 'unsigned'], '')]
+
 def run(job):
     unit, addr, size, tag, flags, pragma = job
     d = '%s/%s' % (OUT, unit); os.makedirs(d, exist_ok=True)
     safe = re.sub(r'[^A-Za-z0-9]+', '_', tag); os.makedirs('%s/%s' % (d, safe), exist_ok=True); o = '%s/%s/%s.o' % (d, safe, unit)
     src = open('%s/nonmatching/%s.c' % (R, unit)).read()
     if 'build/asm_inc' in src: subprocess.run([sys.executable, '-I', R + '/scripts/inc_asm.py', '--src', 'nonmatching/%s.c' % unit], capture_output=True)
+    if isinstance(pragma, tuple):   # ('wrap', before, after): around the function's definition only (a merged unit's other functions keep -O4,p)
+        sp = fn_span(src, SYMS.get(addr) or 'FUN_%08x' % addr)
+        if sp is None: return tag, None
+        src = src[:sp[0]] + pragma[1] + src[sp[0]:sp[1]] + pragma[2] + src[sp[1]:]; pragma = ''
     if not compile_obj(pragma + src, o, flags, unit): return tag, None
     return tag, score(o, addr, size, SYMS.get(addr))
 
@@ -137,12 +158,14 @@ def parked():
         unit = 'fun_%08x' % a
         if st in ('parked', 'deferred') and os.path.exists('nonmatching/%s.c' % unit): rows.append((a, st, size, unit))
     jobs = []
+    ev = extra_variants()
     for a, st, size, unit in rows:
         jobs.append((unit, a, size, 'base', ['-O4,p'], ''))
         for p, s in eff: jobs.append((unit, a, size, '%s %s' % (p, s), ['-O4,p'], '#pragma %s %s\n' % (p, s)))
-    print('%d rows x %d variants = %d compiles' % (len(rows), len(eff) + 1, len(jobs)), flush=True)
+        for t, fl, pr in ev: jobs.append((unit, a, size, t, fl, pr))
+    print('%d rows x %d variants = %d compiles' % (len(rows), len(eff) + len(ev) + 1, len(jobs)), flush=True)
     with ThreadPoolExecutor(JOBS) as ex: res = list(ex.map(run, jobs))
-    k = len(eff) + 1; out = []; hits = []
+    k = len(eff) + len(ev) + 1; out = []; hits = []
     for i, (a, st, size, unit) in enumerate(rows):
         r = res[i * k:(i + 1) * k]; base = r[0][1]
         ok = [(b, t) for t, b in r[1:] if b is not None]

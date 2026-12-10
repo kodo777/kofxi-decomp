@@ -64,6 +64,16 @@ for a, st, u, rec, now, tag, pp in res:
     out.append((a, st, rec, now, tag, pp, best, better))
     if better: imp.append((a, st, rec, now, tag, pp, best))
 f2 = lambda x: '-' if x is None else '%.1f' % x
+def variant_note(tag, p):   # how to apply the winning optsweep.py --parked variant in the source
+    if tag.startswith('optimization_level'):
+        n = tag.split()[1]
+        return ('with `#pragma optimization_level %s` just before the function and `#pragma optimization_level reset` right after it, it scores %s%% '
+                '(optsweep.py --parked): try it, and if it matches, keep the pair (it is per function; level 4 is not the same as -O4,p)' % (n, p))
+    if tag == '-char unsigned':
+        return ('compiled with -char unsigned it scores %s%% (optsweep.py --parked): plain char behaves as unsigned here; the build has no per-unit '
+                'flags, so write `unsigned char` for the function\'s plain `char` variables, casts and pointers instead' % p)
+    return ('with `#pragma %s` at the top of the file it scores %s%% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around '
+            'the function if the unit is merged later)' % (tag, p))
 with open(OUT + '/parked_rescore.tsv', 'w') as f:
     f.write('addr\tstatus\trecorded_pct\tnow_pct\tpragma_variant\tpragma_pct\tnew_best\timproved\n')
     for a, st, rec, now, tag, pp, best, better in out:
@@ -81,7 +91,7 @@ if '--order' in sys.argv:
                 '# by the new best %%. `only`: unlisted rows are not picked this phase (they wait for a later one).\nonly\n' % __import__('datetime').date.today().isoformat())
         for a, st, rec, now, tag, pp, best in imp:
             why = 'rescore %s: the saved attempt scores %s%% now (recorded %s%%)' % (__import__('datetime').date.today().isoformat(), f2(now), f2(rec))
-            if pp is not None and pp > (now or 0): why += '; with `#pragma %s` at the top of the file it scores %s%% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around the function if the unit is merged later)' % (tag, f2(pp))
+            if pp is not None and pp > (now or 0): why += '; ' + variant_note(tag, f2(pp))
             f.write('0x%x\t%s\twas %s\t%s\n' % (a, f2(best), f2(rec), why))
     rv = [a for a, st, *_ in imp if st == 'deferred']   # the parked tier picks parked rows only: an improved deferred row is revived
     for a in rv: subprocess.run([PY, '-I', 'scripts/fn.py', 'revive', '0x%x' % a], capture_output=True)

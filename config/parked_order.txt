@@ -1,8 +1,7 @@
 # parked phase pick order (fn.py peek --tier parked takes listed rows first, in this order). Written by scripts/parked_rescore.py --order
-# on 2026-12-06: rows whose saved attempt (or its best single-pragma variant, optsweep.py --parked) now scores above the recorded best %,
+# on 2026-12-10: rows whose saved attempt (or its best single-pragma variant, optsweep.py --parked) now scores above the recorded best %,
 # by the new best %. `only`: unlisted rows are not picked this phase (they wait for a later one).
 only
-0x167380	99.5	was 98.6	rescore 2026-12-06: the saved attempt scores 98.4% now (recorded 98.6%); with `#pragma opt_dead_assignments off` at the top of the file it scores 99.5% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around the function if the unit is merged later)
-0x330d40	99.1	was 98.8	rescore 2026-12-06: the saved attempt scores 98.5% now (recorded 98.8%); with `#pragma opt_returnloopdepthinstatementvalue on` at the top of the file it scores 99.1% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around the function if the unit is merged later)
-0x167c40	98.0	was 95.0	rescore 2026-12-06: the saved attempt scores 98.0% now (recorded 95.0%)
-0x18ab50	96.7	was 95.9	rescore 2026-12-06: the saved attempt scores 95.5% now (recorded 95.9%); with `#pragma opt_common_subs off` at the top of the file it scores 96.7% (optsweep.py --parked): try it, and if it matches, keep it (push/pop around the function if the unit is merged later)
+0x34fce0	98.9	was 96.8	rescore 2026-12-10: the saved attempt scores 96.6% now (recorded 96.8%); with `#pragma optimization_level 4` just before the function and `#pragma optimization_level reset` right after it, it scores 98.9% (optsweep.py --parked): try it, and if it matches, keep the pair (it is per function; level 4 is not the same as -O4,p)
+0x34aa00	95.4	was 92.0	rescore 2026-12-10: the saved attempt scores 91.8% now (recorded 92.0%); with `#pragma optimization_level 3` just before the function and `#pragma optimization_level reset` right after it, it scores 95.4% (optsweep.py --parked): try it, and if it matches, keep the pair (it is per function; level 4 is not the same as -O4,p)
+0x1a2570	95.1	was 92.0	rescore 2026-12-10: the saved attempt scores 92.0% now (recorded 92.0%); with `#pragma optimization_level 3` just before the function and `#pragma optimization_level reset` right after it, it scores 95.1% (optsweep.py --parked): try it, and if it matches, keep the pair (it is per function; level 4 is not the same as -O4,p)

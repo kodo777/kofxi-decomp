@@ -1391,3 +1391,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   accepted; added to MATCHING-TIPS.md as untried levers; the stale "Open: varargs" section replaced by the solved recipe (confirmed by
   Metrowerks' mw_stdarg.h). Port sketch: same-address 32-bit runtime, GIF packet interpreter, CRI ADX API, PCSX2 (PINE) statcheck;
   library boundary from matched C: ~300 callees (91 SDK, 12 libc, 33 CRI, 78 network).
+- 2026-12-10 optsweep --parked: new variants `#pragma optimization_level 0..4` around the function (before it, `reset` after) and
+  `-char unsigned`; 227 rows x 41 variants. -char unsigned improved no row. optimization_level was the best variant for 0x1A2570
+  (length mismatch -> 66 words), 0x34FCE0 (-> 6 words at level 4), 0x32EA10, and improved 0x1A3130, 0x206DF0, 0x33BA50, 0x34AA00;
+  no outright match. `optimization_level 4` around a function is not -O4,p (0x167380: 1 word -> 11). parked_rescore --order: 3 rows
+  above their recorded best, all by optimization_level: 0x34FCE0 96.8 -> 98.9 (level 4), 0x34AA00 92.0 -> 95.4 (3), 0x1A2570
+  92.0 -> 95.1 (3). Parked phase 5 started with those 3 only (config/parked_order.txt); rescore notes now say how to apply each
+  variant kind.
