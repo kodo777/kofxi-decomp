@@ -12,7 +12,11 @@ friction through `math_mulFixed16`, float only in swing mode through `math_fabsf
   - the EE hook (assembled, relocated prologue checked in the disassembly);
   - the PINE client;
   - the whole flow against a fake PINE server (`fnstat.py selftest`: PASS). The planted one-byte difference is found and labelled `Actor.velY`, and the native result matches a hand calculation.
-- **Not yet run against PCSX2**: that needs the emulator running with PINE on and a fight on screen (below).
+- **First real run** (2026-12-10, capture 20261210-225334): the pipeline worked end to end (flatpak enter, hook, PINE reads, native
+  run), but the call was for an Actor at rest, so nothing was tested. PCSX2's other writes in that window were all background:
+  one-off counters around 0x36E71A/0x37A97A/0x37D089 and a 32 KB block at 0x924680-0x92C67F (probably a sound or stream buffer
+  filled by IOP DMA). They change *between* the before and after reads, not during one, so the two-read noise mask cannot catch
+  them; hence the scoped compare and the call filters (`--survey`, `--moving`, `--when`). The selftest covers all of it (6 checks).
 
 ## How it fits together
 
@@ -24,7 +28,7 @@ friction through `math_mulFixed16`, float only in swing mode through `math_fabsf
 | Hook | `fnstat.py build` → `hook.json` | 52 MIPS words at 0xFE100 (mailbox 0xFE000, below the ELF; `install` refuses unless it reads zero). The function's first two words become `j hook; nop`. On an armed call (optionally only for a given `a0`) it stores a0-t3, sp, ra and f12-f15, parks (state 1) until PINE says go, calls the function through a trampoline (the two relocated words plus `j func+8`), stores v0 and f0, and parks again (state 3) until released. Unarmed calls pass straight through. |
 | PINE client | `pine.py` | Read64 batched to PCSX2's reply cap (31 MB in about 70 requests). |
 | Capture | `fnstat.py capture` | Reads RAM before and after the call twice each. Bytes that differ between two reads of the same moment are interrupt noise (vblank handlers run while the EE is parked) and are masked. |
-| Compare | `fnstat.py compare DIR` | Runs the harness in `rz` and `rn` modes. Excluded: the noise mask, the mailbox page and 16 KB below `sp` (the EE stack frames; the native code uses the host stack). Prints PCSX2's writes and every native difference, labelled with the Actor member (inside `a0`'s Actor) or the nearest data symbol, plus the return value if any. Exit 1 on an `rz` mismatch. |
+| Compare | `fnstat.py compare DIR` | Runs the harness in `rz` and `rn` modes and compares **the function's data only**: the objects behind its pointer arguments (gcc `sizeof` of the pointee: the Actor, 0x60C), the data symbols it references (their `sizeof`, else the gap to the next symbol up to 0x100) and every byte the native run wrote. Everything else PCSX2 wrote is listed as background and not compared. Also excluded: the two-read noise mask, the mailbox page and 16 KB below `sp`. Differences are labelled with the Actor member or symbol, plus the return value if any. Ends with `RESULT: MATCH` (exit 0), `DIFFERENT` (exit 1, on an `rz` mismatch) or `NOTHING TESTED` (exit 4: the call changed nothing). |
 
 ## Running it against PCSX2
 
@@ -35,8 +39,10 @@ python3 3.13, and `~/re` is shared, so the scripts and build/fnstat are visible.
    as now). Start the game and get to a fight.
 2. Host: `python3 -I scripts/fnstat/fnstat.py build actor_stepMoveVector`
 3. Sandbox: `flatpak enter $(flatpak ps --columns=instance,application | awk '/PCSX2/{print $1}') python3 -I /home/z/re/kofxi-decomp/scripts/fnstat/fnstat.py install actor_stepMoveVector`,
-   then `... capture actor_stepMoveVector [--a0 0xACTOR]`. The game freezes for the few seconds of reading, then continues.
-   Then `... uninstall actor_stepMoveVector`.
+   then `... capture actor_stepMoveVector --survey 200` lists the Actors seen (a0, position, velocity, how often moving): hold
+   forward or jump with your fighter and note its a0. Then `... capture actor_stepMoveVector --moving [--a0 0xACTOR]` (or
+   `--when EXPR`, e.g. `"s32(a0+0x1c) != 0"` for a jump) takes the first such call; the others run normally, a few ms each.
+   The game freezes for the few seconds of reading, then continues. Then `... uninstall actor_stepMoveVector`.
 4. Host: `python3 -I scripts/fnstat/fnstat.py compare build/fnstat/actor_stepMoveVector/<stamp>`
 
 Untested so far:

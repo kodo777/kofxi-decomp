@@ -1411,3 +1411,9 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   planted 1-byte difference found and labelled Actor.velY; native output checked by hand. Not yet run against PCSX2: needs PINE on
   (PCSX2.ini EnablePINE = false now) and the PINE side run inside the flatpak sandbox (socket not visible to the host; runtime has
   python3). Quick test-batch (guards group, tb_groups mapping only) pending: the nightly was running.
+- 2026-12-10 fnstat first real run (capture 20261210-225334): flatpak enter + PINE hook + native run worked, but the Actor
+  (a0=0x9330B4) was at rest, and every PCSX2 write was background (counters, a 32 KB block at 0x924680, likely IOP DMA), landing
+  between the reads where the two-read noise mask cannot see it. Fixed: compare now covers only the function's data (pointer
+  arguments' objects by gcc sizeof, referenced data symbols, native writes) and prints RESULT MATCH / DIFFERENT / NOTHING TESTED
+  (exit 0/1/4; that capture is NOTHING TESTED); capture got --survey N, --moving (Actor velX/velY/stepX/stepY non-zero) and
+  --when EXPR (evaluated on the parked call; rejected calls run on). Selftest extended to 6 checks, PASS.

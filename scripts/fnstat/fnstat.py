@@ -4,12 +4,19 @@ PCSX2 leaves after the same call.
 
   build NAME [--cave 0xADDR] [--stub F,...]   host: compile the harness (build/fnstat/NAME/harness) and assemble the EE hook
   install NAME [--slot N]                     PINE side: write the hook (cave first, the function's entry last)
-  capture NAME [--a0 0xADDR] [--timeout S] [--no-noise]
-                                              PINE side: arm the hook, wait for a call, read RAM before and after it (and a
-                                              second read of each, for the interrupt-noise mask), release the EE
+  capture NAME [--a0 0xADDR] [--moving] [--when EXPR] [--max-calls N] [--timeout S] [--no-noise]
+                                              PINE side: arm the hook, wait for a call (only one whose a0 is ADDR; with --moving
+                                              one whose Actor has a non-zero velX/velY/stepX/stepY; with --when one where EXPR is
+                                              true, e.g. "s32(a0+0x18) != 0": names a0..t3 sp ra f12..f15, readers u8 s8 u16 s16
+                                              u32 s32 f32), read RAM before and after it (and a second read of each, for the
+                                              noise mask), release the EE
+  capture NAME --survey N [--timeout S]       PINE side: look at N calls and list the a0 values seen (Actor targets: position,
+                                              velocity, how often moving), to pick --a0
   uninstall NAME [--slot N]                   PINE side: restore the function's entry
   pnach NAME                                  the hook as a PCSX2 patch file instead of install (build/fnstat/NAME/fnstat.pnach)
-  compare DIR                                 host: run the harness in rz and rn modes, diff with PCSX2's after-image
+  compare DIR                                 host: run the harness in rz and rn modes, diff with PCSX2's after-image over the
+                                              function's data (pointer arguments' objects, referenced data symbols, native writes);
+                                              exit 0 MATCH, 1 DIFFERENT, 4 NOTHING TESTED
   selftest                                    host: the whole flow against a fake PINE server (no PCSX2)
 
 The PINE-side commands need only the standard library: with the flatpak PCSX2 the socket is inside the sandbox, so run them there
@@ -186,6 +193,22 @@ def assemble(src, at, d):
     data = open(os.path.join(d, 'hook.bin'), 'rb').read()
     return list(struct.unpack('<%dI' % (len(data) // 4), data))
 
+def sizes_of(ov, decl, exprs):
+    """sizeof each C expression, compiled with the units' headers (None where it does not compile, e.g. an incomplete array)"""
+    def run(items):
+        src = '#include "symbols.h"\n%s\n' % decl + ''.join('int fnstat_sz%d = sizeof(%s);\n' % (i, e) for i, e in items)
+        open(os.path.join(ov, 'sizes.c'), 'w').write(src)
+        r = subprocess.run(['gcc'] + CFLAGS + ['-I' + os.path.join(ROOT, 'include'), '-include', os.path.join(RT, 'prelude.h'),
+                            '-S', '-o', '-', os.path.join(ov, 'sizes.c')], capture_output=True, text=True)
+        if r.returncode: return None
+        return {int(k): int(v) for k, v in re.findall(r'fnstat_sz(\d+):\s*\n\s*\.long\s+(\d+)', r.stdout)}
+    items = list(enumerate(exprs))
+    got = run(items) if items else {}
+    if got is None:
+        got = {}
+        for it in items: got.update(run([it]) or {})
+    return [got.get(i) for i in range(len(exprs))]
+
 def cmd_build(name, cave=CAVE, stubs_forced=()):
     syms = symbols()
     if name not in syms or not syms[name][1]: die('%s is not a function in config/symbol_addrs.txt' % name)
@@ -228,6 +251,21 @@ def cmd_build(name, cave=CAVE, stubs_forced=()):
             args.append('(%s)a[%d]' % (t, ia)); ia += 1
         if ia > 8 or fa > 4: die('too many arguments for the prototype harness')
     decl = '%s %s(%s);' % (ret, name, ', '.join(params) or 'void')
+    # the function's data, for compare: objects behind pointer arguments (sizeof the pointee) and the data symbols it references
+    ptrs, ia = [], 0
+    for p in params:
+        t = ptype(p)
+        if is_float(t): continue
+        if t.endswith('*') and not re.fullmatch(r'(const\s+)?(unsigned\s+|signed\s+)?(void|char)\s*\*', t):
+            ptrs.append((ia, t))
+        ia += 1
+    order = sorted(syms[s][0] for s in syms)
+    def gap(a):
+        nxt = [x for x in order if x > a][:1]
+        return min(nxt[0] - a, 0x100) if nxt else 4
+    sz = sizes_of(ov, decl, ['*(%s)0' % t for _, t in ptrs] + list(sorted(data)))
+    scope_args = [{'reg': r, 'type': t, 'size': z} for (r, t), z in zip(ptrs, sz[:len(ptrs)]) if z]
+    scope_data = [{'sym': s, 'addr': data[s], 'size': z or gap(data[s]), 'sized': bool(z)} for s, z in zip(sorted(data), sz[len(ptrs):])]
     call = '%s(%s)' % (name, ', '.join(args))
     if ret == 'void': body = '%s; return 0;' % call
     elif is_float(ret): body = 'float r = %s; union { float f; u32 u; } x; x.f = r; return x.u;' % call
@@ -250,11 +288,14 @@ def cmd_build(name, cave=CAVE, stubs_forced=()):
     code = assemble(hook_source(name, faddr, w0, w1, cave), cave + 0x100, d)
     jw = (0x02 << 26) | (((cave + 0x100) >> 2) & 0x03FFFFFF)
     meta = {'name': name, 'addr': faddr, 'cave': cave, 'code': code, 'entry_orig': [w0, w1], 'entry_hook': [jw, 0],
-            'ret': ret, 'params': params, 'units': units, 'stubs': sorted(stubs), 'data': len(data), 'hostdata': hostdata}
+            'ret': ret, 'params': params, 'units': units, 'stubs': sorted(stubs), 'data': len(data), 'hostdata': hostdata,
+            'scope_args': scope_args, 'scope_data': scope_data}
     json.dump(meta, open(os.path.join(d, 'hook.json'), 'w'), indent=1)
     print('%s (0x%X): harness %s' % (name, faddr, os.path.relpath(harness, ROOT)))
     print('  units: %s' % ', '.join(units))
     print('  %d data symbols bound to their PS2 addresses; stubs: %s' % (len(data), ', '.join(sorted(stubs)) or 'none'))
+    print('  compared data: %s; %d data symbols, %d bytes' % (', '.join('a%d %s (0x%X bytes)' % (x['reg'], x['type'], x['size']) for x in scope_args) or 'no pointer arguments',
+                                                          len(scope_data), sum(x['size'] for x in scope_data)))
     if hostdata: print('  WARNING: the units define data in the host image (not at its PS2 address): %s' % ', '.join(hostdata))
     print('  hook: %d words at 0x%X, mailbox 0x%X; entry 0x%08X 0x%08X -> 0x%08X 0' % (len(code), cave + 0x100, cave, w0, w1, jw))
 
@@ -314,20 +355,81 @@ def read_image(p, tag):
     print('\r  %s %.1f s' % (tag, time.time() - t0))
     return img
 
+REGNAMES = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 'sp', 'ra', 'f12', 'f13', 'f14', 'f15']
+MOVING = 's32(a0+0x18) or s32(a0+0x1c) or s32(a0+0x28) or s32(a0+0x2c)'    # Actor velX, velY, stepX, stepY
+
+def take_call(p, cave, deadline):
+    """arm the hook and wait until the EE is parked at an entry (state 1): its registers, or None at the deadline"""
+    p.write32(cave + M_ARM, 1)
+    while p.read32(cave + M_STATE) != 1:
+        if time.time() > deadline:
+            p.write32(cave + M_ARM, 0)
+            if p.read32(cave + M_STATE) != 1: return None      # (a call may have landed just as we disarmed)
+        time.sleep(0.001)
+    return [p.read32(cave + M_ARGS + 4 * i) for i in range(NARGS)]
+
+def let_go(p, cave):
+    """run the parked call to its end and release the EE: (v0, f0)"""
+    p.write32(cave + M_STATE, 2)
+    while p.read32(cave + M_STATE) != 3: time.sleep(0.0005)
+    v = p.read32(cave + M_V0), p.read32(cave + M_F0)
+    p.write32(cave + M_STATE, 0)
+    return v
+
+def env_for(p, regs):
+    """names for --when: the registers (f12..f15 as floats) and memory readers u8 s8 u16 s16 u32 s32 f32 (EE addresses)"""
+    def word(a): return p.read32(a & ~3)
+    def u8(a): return (word(a) >> (8 * (a & 3))) & 0xFF
+    def u16(a): return (word(a) >> (8 * (a & 2))) & 0xFFFF
+    def sx(v, b): return v - (1 << b) if v >> (b - 1) else v
+    e = {'u8': u8, 's8': lambda a: sx(u8(a), 8), 'u16': u16, 's16': lambda a: sx(u16(a), 16), 'u32': word,
+         's32': lambda a: sx(word(a), 32), 'f32': lambda a: struct.unpack('<f', struct.pack('<I', word(a)))[0]}
+    for i, n in enumerate(REGNAMES):
+        e[n] = struct.unpack('<f', struct.pack('<I', regs[i]))[0] if n[0] == 'f' else regs[i]
+    return e
+
+def is_actor_target(m):
+    return any(x['reg'] == 0 and re.fullmatch(r'Actor\s*\*', x['type']) for x in m.get('scope_args', []))
+
+def cmd_survey(m, p, n, deadline):
+    cave, seen, k = m['cave'], {}, 0
+    actor = is_actor_target(m)
+    while k < n:
+        regs = take_call(p, cave, deadline)
+        if regs is None: break
+        e = env_for(p, regs)
+        row = seen.setdefault(regs[0], {'calls': 0, 'moving': 0})
+        row['calls'] += 1
+        if actor:
+            row['pos'] = (e['s16'](regs[0]), e['s16'](regs[0] + 2)); row['vel'] = (e['s32'](regs[0] + 0x18), e['s32'](regs[0] + 0x1c))
+            row['moving'] += bool(eval(MOVING, {'__builtins__': {}}, e))
+        let_go(p, cave); k += 1
+    print('%d calls, %d distinct a0:' % (k, len(seen)))
+    for a0, r in sorted(seen.items(), key=lambda x: -x[1]['calls']):
+        extra = '  pos %5d,%5d  vel %08X,%08X  moving in %d' % (*r['pos'], r['vel'][0] & 0xFFFFFFFF, r['vel'][1] & 0xFFFFFFFF, r['moving']) if actor else ''
+        print('  a0=%08X  %4d calls%s' % (a0, r['calls'], extra))
+
 def cmd_capture(name, args):
     m = load_meta(name); p = pine(args); cave = m['cave']
     if p.read32(m['addr']) != m['entry_hook'][0]: die('hook not installed (fnstat.py install %s)' % name)
     if p.read32(cave + M_STATE) != 0: die('mailbox state is %d, not idle' % p.read32(cave + M_STATE))
     p.write32(cave + M_A0, int(opt(args, '--a0', '0'), 0))
-    hits0 = p.read32(cave + M_HITS)
-    p.write32(cave + M_ARM, 1)
-    t0, timeout = time.time(), float(opt(args, '--timeout', '60'))
-    while p.read32(cave + M_STATE) != 1:
-        if time.time() - t0 > timeout:
-            p.write32(cave + M_ARM, 0)
-            die('no call within %d s (%d calls without a match since arming)' % (timeout, p.read32(cave + M_HITS) - hits0))
-        time.sleep(0.01)
-    regs = [p.read32(cave + M_ARGS + 4 * i) for i in range(NARGS)]
+    deadline = time.time() + float(opt(args, '--timeout', '60'))
+    if '--survey' in args: return cmd_survey(m, p, int(opt(args, '--survey', '200')), deadline)
+    when = opt(args, '--when', None)
+    if '--moving' in args:
+        if not is_actor_target(m): die('--moving needs a function whose first argument is an Actor *; use --when')
+        when = '(%s) and (%s)' % (MOVING, when) if when else MOVING
+    cond = compile(when, '--when', 'eval') if when else None
+    tried, maxcalls = 0, int(opt(args, '--max-calls', '20000'))
+    while True:
+        regs = take_call(p, cave, deadline)
+        if regs is None: die('no matching call within the timeout (%d calls looked at%s)' % (tried, ', --when ' + when if when else ''))
+        tried += 1
+        if cond is None or eval(cond, {'__builtins__': {}}, env_for(p, regs)): break
+        let_go(p, cave)
+        if tried >= maxcalls: die('%d calls, none matching --when %s' % (tried, when))
+    if when: print('call %d matched --when %s' % (tried, when))
     d = os.path.join(OUT, name, time.strftime('%Y%m%d-%H%M%S')); os.makedirs(d)
     print('call caught: a0=%08X a1=%08X a2=%08X a3=%08X sp=%08X ra=%08X -> %s' % (*regs[:4], regs[8], regs[9], os.path.relpath(d, ROOT)))
     noise = '--no-noise' not in args
@@ -335,7 +437,7 @@ def cmd_capture(name, args):
         before = read_image(p, 'before')
         before2 = read_image(p, 'before (2nd read)') if noise else before
         p.write32(cave + M_STATE, 2)
-        while p.read32(cave + M_STATE) != 3: time.sleep(0.001)
+        while p.read32(cave + M_STATE) != 3: time.sleep(0.0005)
         v0, f0 = p.read32(cave + M_V0), p.read32(cave + M_F0)
         after = read_image(p, 'after')
         after2 = read_image(p, 'after (2nd read)') if noise else after
@@ -347,7 +449,7 @@ def cmd_capture(name, args):
     if noise:
         open(os.path.join(d, 'noise.bin'), 'wb').write(noise_mask(before, before2, after, after2))
     open(os.path.join(d, 'args.bin'), 'wb').write(struct.pack('<%dI' % NARGS, *regs))
-    json.dump({'name': name, 'regs': regs, 'v0': v0, 'f0': f0, 'title': p.title(), 'time': time.time(), 'noise': noise},
+    json.dump({'name': name, 'regs': regs, 'v0': v0, 'f0': f0, 'title': p.title(), 'time': time.time(), 'noise': noise, 'when': when},
               open(os.path.join(d, 'capture.json'), 'w'), indent=1)
     print('released; compare on the host: python3 -I scripts/fnstat/fnstat.py compare %s' % os.path.relpath(d, ROOT))
 
@@ -375,16 +477,21 @@ def actor_members():
         if m: out.append((int(m.group(4), 16), m.group(2)))
     return sorted(out)
 
-def describe(a, regs, datasyms, members):
-    a0 = regs[0]
-    if a0 and a0 <= a < a0 + 0x60C and members:
-        mb = [x for x in members if x[0] <= a - a0][-1:]
-        return 'a0+0x%03X (Actor.%s%s)' % (a - a0, mb[0][1] if mb else '?', '+%d' % (a - a0 - mb[0][0]) if mb and a - a0 != mb[0][0] else '')
+def describe(a, regs, meta, datasyms, members):
+    for x in meta.get('scope_args', []):
+        base = regs[x['reg']]
+        if base <= a < base + x['size']:
+            o = a - base
+            if re.fullmatch(r'Actor\s*\*', x['type']) and members:
+                mb = [y for y in members if y[0] <= o][-1:]
+                return '%s+0x%03X (Actor.%s%s)' % (REGNAMES[x['reg']], o, mb[0][1] if mb else '?', '+%d' % (o - mb[0][0]) if mb and o != mb[0][0] else '')
+            return '%s+0x%X' % (REGNAMES[x['reg']], o)
     best = None
     for s, x in datasyms:
         if x <= a: best = (s, x)
         else: break
-    return '%s+0x%X' % best if best and a - best[1] < 0x1000 else ''
+    if not best or a - best[1] >= 0x1000: return ''
+    return best[0] if a == best[1] else '%s+0x%X' % (best[0], a - best[1])
 
 def ranges(offs):
     out = []
@@ -400,34 +507,69 @@ def cmd_compare(d):
     noise = open(os.path.join(d, 'noise.bin'), 'rb').read() if os.path.exists(os.path.join(d, 'noise.bin')) else bytes(IMG)
     syms = symbols(); datasyms = sorted(((s, a) for s, (a, f) in syms.items() if not f), key=lambda x: x[1]); members = actor_members()
     sp = regs[8]
+    def off_of(a):
+        if RAM_LO <= a < RAM_HI: return a - RAM_LO
+        if SPR_LO <= a < SPR_LO + SPR_SZ: return RAM_HI - RAM_LO + a - SPR_LO
+        return None
+    # the function's data: objects behind its pointer arguments and the data symbols it references; native writes join below
+    scope = bytearray(IMG); desc = []
+    for x in meta.get('scope_args', []):
+        o = off_of(regs[x['reg']])
+        if o is not None:
+            scope[o:o + x['size']] = b'\1' * len(scope[o:o + x['size']])
+            desc.append('%s %s at %08X (0x%X bytes)' % (REGNAMES[x['reg']], x['type'], regs[x['reg']], x['size']))
+    for x in meta.get('scope_data', []):
+        o = off_of(x['addr'])
+        if o is not None: scope[o:o + x['size']] = b'\1' * len(scope[o:o + x['size']])
+    if meta.get('scope_data'): desc.append('%d data symbols' % len(meta['scope_data']))
     def masked(o):
         a = addr_of(o)
         return noise[o] or meta['cave'] <= a < meta['cave'] + 0x1000 or sp - 0x4000 <= a < sp
-    ps2w = [o for o in diff_offsets(before, ps2) if not masked(o)]
-    print('%s: call a0=%08X a1=%08X a2=%08X sp=%08X ra=%08X (%s)' % (name, regs[0], regs[1], regs[2], sp, regs[9], os.path.relpath(d, ROOT)))
-    print('PCSX2 wrote %d bytes outside the stack frame and noise (%d noise bytes masked)' % (len(ps2w), sum(noise)))
-    for lo, hi in ranges(ps2w)[:40]:
-        print('  %08X..%08X %-32s %s -> %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, datasyms, members),
-                                                before[lo:hi + 1][:16].hex(), ps2[lo:hi + 1][:16].hex()))
-    rc = 0
+    natives, rc = {}, 0
     for mode in ('rz', 'rn'):
         outp = os.path.join(d, 'native_%s.bin' % mode)
         r = subprocess.run([harness, os.path.join(d, 'before.bin'), os.path.join(d, 'args.bin'), outp, mode], capture_output=True, text=True)
-        if r.returncode:
-            print('%s: harness exit %d: %s' % (mode, r.returncode, r.stderr.strip())); rc = 1; continue
-        nat = open(outp, 'rb').read(); nv0 = struct.unpack('<I', nat[IMG:IMG + 4])[0]; nat = nat[:IMG]
-        bad = [o for o in diff_offsets(nat, ps2) if not masked(o)]
-        retok = ''
+        if r.returncode: natives[mode] = 'harness exit %d: %s' % (r.returncode, r.stderr.strip()); continue
+        nat = open(outp, 'rb').read(); natives[mode] = (nat[:IMG], struct.unpack('<I', nat[IMG:IMG + 4])[0])
+        for o in diff_offsets(before, natives[mode][0]): scope[o] = 1
+    ps2all = [o for o in diff_offsets(before, ps2) if not masked(o)]
+    ps2w = [o for o in ps2all if scope[o]]; bg = [o for o in ps2all if not scope[o]]
+    noisy_in = sum(1 for o in range(IMG) if noise[o] and scope[o]) if any(noise) else 0
+    print('%s: call a0=%08X a1=%08X a2=%08X sp=%08X ra=%08X (%s)%s' % (name, regs[0], regs[1], regs[2], sp, regs[9], os.path.relpath(d, ROOT),
+                                                                    '\n  picked by --when ' + cap['when'] if cap.get('when') else ''))
+    print('compared: %s, plus every byte the native run wrote%s' % ('; '.join(desc) or 'no pointer arguments or data symbols',
+                                                                 '; %d noisy bytes in it excluded' % noisy_in if noisy_in else ''))
+    print('PCSX2 wrote %d bytes there:' % len(ps2w))
+    for lo, hi in ranges(ps2w)[:40]:
+        print('  %08X..%08X %-32s %s -> %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members),
+                                                before[lo:hi + 1][:16].hex(), ps2[lo:hi + 1][:16].hex()))
+    bgr = ranges(bg)
+    print('PCSX2 also wrote %d bytes in %d ranges elsewhere (background: interrupts, other EE threads, IOP DMA; not compared)%s'
+          % (len(bg), len(bgr), ', largest:' if bgr else ''))
+    for lo, hi in sorted(bgr, key=lambda r: r[0] - r[1])[:3]:
+        print('  %08X..%08X %-32s %d-byte span' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members), hi - lo + 1))
+    verdict = None
+    for mode in ('rz', 'rn'):
+        if isinstance(natives[mode], str):
+            print('native %s: %s' % (mode, natives[mode])); rc = 1; verdict = verdict or 'HARNESS FAILED'; continue
+        nat, nv0 = natives[mode]
+        wrote = sum(1 for _ in diff_offsets(before, nat))
+        bad = [o for o in diff_offsets(nat, ps2) if scope[o] and not masked(o)]
+        retok, retbad = '', False
         if meta['ret'] != 'void':
             want = cap['f0'] if is_float(meta['ret']) else cap['v0']
-            retok = '; return %08X vs PCSX2 %08X %s' % (nv0, want, 'same' if nv0 == want else 'DIFFERENT')
-            if nv0 != want: rc = 1
-        print('native %s: %s (%d bytes written)%s' % (mode, 'MATCH' if not bad else '%d bytes differ' % len(bad),
-                                                      sum(1 for _ in diff_offsets(before, nat)), retok))
+            retbad = nv0 != want
+            retok = '; return %08X, PCSX2 %08X: %s' % (nv0, want, 'DIFFERENT' if retbad else 'same')
+        print('native %s: wrote %d bytes; %s%s' % (mode, wrote, 'all equal to PCSX2' if not bad else '%d bytes differ from PCSX2' % len(bad), retok))
         for lo, hi in ranges(bad)[:20]:
-            print('  %08X..%08X %-32s PCSX2 %s native %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, datasyms, members),
+            print('  %08X..%08X %-32s PCSX2 %s native %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members),
                                                          ps2[lo:hi + 1][:16].hex(), nat[lo:hi + 1][:16].hex()))
-        if bad and mode == 'rz': rc = 1
+        if mode == 'rz':
+            if bad or retbad: verdict, rc = 'DIFFERENT (rz: %d bytes%s)' % (len(bad), ', return value' if retbad else ''), 1
+            elif not wrote and not ps2w and meta['ret'] == 'void':
+                verdict, rc = 'NOTHING TESTED: the call changed nothing (pick a call with capture --moving / --when)', 4
+            else: verdict = 'MATCH (rz: native wrote %d bytes, all equal to PCSX2%s)' % (wrote, ', return value same' if meta['ret'] != 'void' else '')
+    print('RESULT: %s' % verdict)
     return rc
 
 # ---------------------------------------------------------------- selftest: fake PINE server
@@ -438,7 +580,7 @@ def cmd_selftest():
     meta = load_meta(name); cave = meta['cave']; harness = os.path.join(OUT, name, 'harness')
     d = os.path.join(OUT, 'selftest'); os.makedirs(d, exist_ok=True)
     img = elf_image()
-    actor = 0x01E00000                       # above the ELF's bss: a scratch Actor for the test
+    still, actor = 0x01E00000, 0x01E01000     # above the ELF's bss: scratch Actors for the test (one at rest, one moving)
     def put(off, fmt, v): struct.pack_into(fmt, img, actor - RAM_LO + off, v)
     put(0x000, '<h', 120); put(0x002, '<h', -40); put(0x018, '<i', 0x18000); put(0x01C, '<i', -0x9000); put(0x020, '<i', 0x800)
     put(0x024, '<i', 0x1000); put(0x028, '<i', 3); put(0x030, '<B', 2); put(0x031, '<B', 1); put(0x048, '<i', 0x4000)
@@ -454,11 +596,13 @@ def cmd_selftest():
     if os.path.exists(sock): os.unlink(sock)
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); srv.bind(sock); srv.listen(1)
     plant = actor + 0x01C                    # the "emulator" result differs from native here, to test the report
+    st = {'calls': 0, 'plant': False}
     def ee_step():
-        """the hook's state machine, played by the fake emulator"""
+        """the hook's state machine, played by the fake emulator: calls alternate between the resting and the moving Actor"""
         if mem.get(cave + M_ARM) and rd(meta['addr'], 4) == struct.pack('<I', meta['entry_hook'][0]) and not mem.get(cave + M_STATE):
             mem[cave + M_ARM] = 0
-            regs = [actor, 0, 0x41, 0, 0, 0, 0, 0, 0x01FFF000, 0x161500] + [0] * 4
+            regs = [(still, actor)[st['calls'] % 2], 0, 0x41, 0, 0, 0, 0, 0, 0x01FFF000, 0x161500] + [0] * 4
+            st['calls'] += 1
             for i, v in enumerate(regs): mem[cave + M_ARGS + 4 * i] = v
             mem[cave + M_STATE] = 1
         if mem.get(cave + M_STATE) == 2:
@@ -466,7 +610,8 @@ def cmd_selftest():
             open(pre, 'wb').write(img); open(ab, 'wb').write(struct.pack('<%dI' % NARGS, *[mem.get(cave + M_ARGS + 4 * i, 0) for i in range(NARGS)]))
             subprocess.run([harness, pre, ab, post, 'rz'], check=True)
             img[:] = open(post, 'rb').read()[:IMG]
-            struct.pack_into('<i', img, plant - RAM_LO, struct.unpack_from('<i', img, plant - RAM_LO)[0] + 1)
+            if st['plant']: struct.pack_into('<i', img, plant - RAM_LO, struct.unpack_from('<i', img, plant - RAM_LO)[0] + 1)
+            img[0x36E71A - RAM_LO] ^= 1; img[0x924680 - RAM_LO:0x924690 - RAM_LO] = os.urandom(16)   # background activity
             mem[cave + M_V0] = 0; mem[cave + M_STATE] = 3
     lock = threading.Lock()
     def accept():
@@ -507,13 +652,32 @@ def cmd_selftest():
     a = ['--socket', sock]
     cmd_install(name, a)
     import io, contextlib
-    cmd_capture(name, a + ['--no-noise'])
-    caps = sorted(x for x in os.listdir(os.path.join(OUT, name)) if re.match(r'\d{8}-\d{6}$', x))
-    cap = os.path.join(OUT, name, caps[-1])
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf): rc = cmd_compare(cap)
-    out = buf.getvalue(); print(out)
-    ok = rc == 1 and 'native rz: 1 bytes differ' in out and 'Actor.velY' in out and 'PCSX2 wrote' in out
+    def run(f, *x):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): rc = f(*x)
+        print(buf.getvalue()); return rc, buf.getvalue()
+    def last_capture():
+        caps = sorted(x for x in os.listdir(os.path.join(OUT, name)) if re.match(r'\d{8}-\d{6}$', x))
+        return os.path.join(OUT, name, caps[-1])
+    checks = []
+    _, out = run(cmd_capture, name, a + ['--survey', '4'])
+    checks.append(('survey lists both actors', 'a0=01E00000' in out and 'a0=01E01000' in out and '2 distinct a0' in out))
+    st['plant'] = True; time.sleep(1.1)                     # (capture directories are named by the second)
+    _, out = run(cmd_capture, name, a + ['--no-noise', '--moving'])
+    checks.append(('--moving skips the resting actor', 'call 2 matched' in out))
+    rc, out = run(cmd_compare, last_capture())
+    checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (rz: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
+    checks.append(('background reported, not compared', 'elsewhere (background' in out and '00924680..0092468F' in out))
+    st['plant'] = False; time.sleep(1.1)
+    run(cmd_capture, name, a + ['--no-noise', '--moving'])
+    rc, out = run(cmd_compare, last_capture())
+    checks.append(('clean call matches', rc == 0 and 'RESULT: MATCH (rz: native wrote' in out))
+    time.sleep(1.1)
+    run(cmd_capture, name, a + ['--no-noise', '--a0', hex(still)])
+    rc, out = run(cmd_compare, last_capture())
+    checks.append(('a resting actor is NOTHING TESTED', rc == 4 and 'NOTHING TESTED' in out))
+    for c, ok in checks: print('  %-40s %s' % (c, 'ok' if ok else 'FAIL'))
+    ok = all(ok for _, ok in checks)
     print('SELFTEST %s' % ('PASS' if ok else 'FAIL')); return 0 if ok else 1
 
 def main(argv):
