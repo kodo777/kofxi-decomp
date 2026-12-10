@@ -51,6 +51,11 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - **A `beql` with `move a0,vN` (vN = the case constant) in its delay slot means the case body calls a function with the case value as its first argument.** CW treats `f(7)` in `case 7:` as `a0 = 7` taken from the compare register. Earlier cases calling `f(v)` with a0 already holding the switch value need no move. Check the callee's signature before blaming register allocation (FUN_0033c510: `FUN_0033cc90(int)`, 98.8% -> 100%).
 - **A temp allocated to t0 (or higher) while a1/a2 look unused means those parameters are live: they are passed through unchanged to a call.** No instruction touches a1/a2 because they already hold the callee's 2nd/3rd arguments. Check the callee's prototype in other units (FUN_0033c200: every `FUN_00302ae0(str)` became `FUN_00302ae0(str, b, c)`, 99.5% -> 100%; permuter and decl-order tries could not find it).
 
+## Untried levers (from docs/PRIOR-ART.md, accepted by b198 on a scratch file 2026-12-10)
+- **`#pragma optimization_level N` ... `#pragma optimization_level reset`** around one function (sotn-decomp's PSP build uses 0) gives it a lower optimisation level: a loop function shrank from 66 to 19 lines at level 1. Try it on parked rows that look less optimised than `-O4,p` (nothing unrolled, every global reloaded, no delay-slot fills).
+- **`-char unsigned`** (sotn PSP flag) makes plain `char` unsigned. Ours is signed by default. Only relevant where a row's sources use plain `char` and the diff is in sign handling. Per unit, never global.
+- `-opt nointrinsics`, `-str readonly` are accepted. No effect is known for our code.
+
 ## Tools
 - `scripts/cmp.py SYMBOL BUILD "FLAGS"` shows a unified diff of the normalised instruction text (relocation operands shown as `X`). `jal 0 X` vs `jal X` lines are only the relocation display.
 - `scripts/calibrate.py` for the whole build x flags sweep, `scripts/linkcheck.py` for an unmasked check against the original with relocations resolved.
@@ -92,12 +97,9 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 ## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
 The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. Untried: volatile operands, operands passed in from a caller, `-O` pragma changes around the function.
 
-## Open: varargs prologue (FUN_0015c870, nonmatching/fun_0015c870.c, 79.8%)
-Target: `li v1,2` then a runtime `slti v0,v1,8`, `sd a2..t3` into the save area at 96..136(sp), and va_start = address of the last named arg minus `(8-n)*8` when n<8 (n = number of named GPR args, 2 here).
-- Works: `char *ap = (char *)__builtin_next_arg(a1) - (n >= 8 ? 0 : (8 - n) * 8);` gets the save area and the offset right.
-- Fails: CW folds `n = 2` so the `li/slti` test disappears. `__builtin_args_info(0)` (what a stdarg.h would use for n) ICEs the compiler (CodeGen.c 897) in this setup.
-- Untried: `volatile int n`, passing n via a static, other `__builtin_*` spellings from the CW MIPS stdarg.h, `#include <stdarg.h>` with `va_start` (decomp.me builds under tools/compilers ship no headers, so the real header is not available here).
-- Research: web searches (CodeWarrior/mwcps2 + va_start, __builtin_args_info, stdarg) found no CW-specific write-up; only GCC-era va-mips.h, which also uses `__builtin_next_arg` plus `__builtin_args_info`. That suggests the original source used the stock `va_start` macro, so the real MIPS CW stdarg.h is the thing to find (a CodeWarrior for PS2 install or MSL headers).
+## Varargs (solved: 0x19B810, 0x19B8C0, 0x31EF60; 0x15C870 at 94.1% for other reasons)
+- **va_start = `(char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8)`**: the EABI GCC va-mips.h spelling. `__builtin_args_info(2)` keeps the runtime `li/slti 8` test that a folded constant drops. `__builtin_args_info(0)` ICEs CW (CodeGen.c 897). va_arg = `*(int *)((ap += 8) - 8)`. Pass the *first* named arg if `next_arg(a1)` spills a1. (docs/LOG.md 0x19B810)
+- Confirmed by Metrowerks' own `mw_stdarg.h` (3s-decomp/include, docs/PRIOR-ART.md), which defines va_start exactly this way. So the original used the stock CW `va_start`.
 
 ## Structs and flag bytes (struct recovery, 2026-10-29)
 - `li v0,0xff` as `addiu` (target) vs `daddiu` (ours) for a returned constant: the local and the return type are `int`, not `unsigned char`; a `u8` return/local gives `daddiu` (FUN_0018ba10, 97.9% -> 99.3%).

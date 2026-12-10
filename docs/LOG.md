@@ -1383,3 +1383,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   no base score logged as `permuter did not start`.
 - Full test-batch on 4b9e00cc6: ALL PASS 220. make nightly-start N=150 HOURS=10 at 21:02: every tier empty (todo, retry, parked phase 4,
   naming, members), so overnight.sh runs the permuter only (1 worker, 3 jobs) until 07:02; first item FUN_0014d700 turn 2, seeded, started.
+- 2026-12-10 Prior-art study -> docs/PRIOR-ART.md (clones in ~/re/prior-art, read-only, nothing built): 3s-decomp (mwcps2 3.0b38 -O0,p
+  debug build with DWARF, CRI with EE GCC, mwldps2 relink), 3SX/3SXW (SDL3 native port: core renderer/input interfaces, SDK API on the
+  host, software SPU2 + ADX, AFS reader, statcheck against FBNeo RAM dumps), sotn-decomp (PSP mwcc flags, per-function
+  `#pragma optimization_level`, dups/mipsmatch, psyz PC build, FIX_UB rule). All four AGPL-3.0; this repo has no LICENSE (user's
+  decision), so reference only. Tested on b198: `#pragma optimization_level`, -char unsigned, -opt nointrinsics, -str readonly
+  accepted; added to MATCHING-TIPS.md as untried levers; the stale "Open: varargs" section replaced by the solved recipe (confirmed by
+  Metrowerks' mw_stdarg.h). Port sketch: same-address 32-bit runtime, GIF packet interpreter, CRI ADX API, PCSX2 (PINE) statcheck;
+  library boundary from matched C: ~300 callees (91 SDK, 12 libc, 33 CRI, 78 network).
