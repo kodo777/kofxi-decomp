@@ -69,3 +69,54 @@ Untested so far:
    the native run touched (the harness can report them) to cut the 31 MB reads.
 3. Replace stubs with the port layer's library calls as it appears; feed the same harness from FBNeo-style recorded inputs later
    (3SX's statcheck in PRIOR-ART.md).
+
+## Batch mode (scripts/fnstat/batch.py, targets.tsv; 2026-12-10)
+
+`targets.tsv` lists 26 functions across movement, collision, damage, gauge/timer, AI and the RNG. Each has a capture count, a filter
+where the bare call would not do anything, build options and a note. The choice was: matched, builds without stubs on the usual
+path, relocatable entry, called during a fight. `batch.py build` (host) builds them all. `batch.py run` installs, captures and
+uninstalls each target in turn while a match is played. A target with no call by `--timeout` (120 s) is NO CALL and the batch moves
+on, and Ctrl-C releases the EE and restores the function. The report (`build/fnstat/batch-<stamp>/report.txt`) gives per function:
+- the verdicts;
+- whether the function has EE float (`float`) or soft double (`sd`) code in its call chain;
+- where the rz and rn runs differ, which one PCSX2 agrees with.
+
+### Where to run it
+
+- **The harness cannot run inside the flatpak.** It is an i386 binary, and the sandbox's seccomp filter kills 32-bit `int $0x80`
+  syscalls (SIGSYS, exit 159; checked with `flatpak run`).
+- **Host route.** `pine.py` now also tries PCSX2's socket from the host through `/proc/<pid>/root/run/user/<uid>/pcsx2.sock` of a
+  running `pcsx2-qt`. If that connects, run everything on the host:
+  `python3 -I scripts/fnstat/batch.py run`.
+- **Untested.** Whether the host can connect through `/proc` (PCSX2 was not running).
+- **Fallback.** Inside the sandbox, `batch.py run --no-compare` (the images stay, about 64 MB per capture). Then on the host,
+  `batch.py report build/fnstat/batch-<stamp>` compares them and deletes the images of MATCH and NOTHING TESTED captures.
+
+### Additions for the batch
+
+- **Three rounding modes.** `mx` is the port rule from FLOAT-AUDIT.md: round toward zero, but round to nearest inside the 25
+  software-double functions. Their definitions are renamed and wrapped in the unit copies, and `rt.c` switches MXCSR around them.
+  `mx` decides the verdict; `rz` and `rn` show which rounding PCSX2 agrees with.
+- **Offline check of the rule** on `rand_unitFloat`, over 200 random RNG states on the ELF's data image, against an exact model of
+  the PS2 path (newlib LCG, then a round-to-nearest double divide and narrowing):
+
+  | Mode | Equal to the PS2 |
+  |---|---|
+  | rz | 109 of 200 |
+  | rn | 200 of 200 |
+  | mx | 200 of 200 |
+
+  So round-toward-zero everywhere is wrong for the soft-double path, as the audit said. The single-precision side gets its test
+  from the batch.
+- **Port layer** (`rt/ps2lib.c`). The first library function in C is newlib `rand()` (0x128EF8: a 64-bit LCG, state at
+  `(*0x35BDE8)+0xA8`), running on the PS2's own state. This unblocks every RNG user.
+- **Nonmatching callees.** `build --nonmatching F,...` compiles a callee from its `nonmatching/` attempt. The report and the build
+  output name them. Used for `FUN_00183340` (com_*, parked 97.2%), `FUN_001a3240` (damage) and `FUN_00196410` (box pair).
+- **Compare scope** also covers a 0x60C window behind an untyped (`char *`, `int`) argument that holds a data address. For actor_ and
+  com_ functions, a0 offsets are labelled with Actor members, marked `?`.
+- **Install.** The function's two entry words go in as one 64-bit PINE write, so no call can see a half-written entry. A cave left
+  by an earlier fnstat hook is reused.
+- **gcc.** `-std=gnu99`, because the headers' `int f();` declarations mean "no arguments" in gcc 16's default C23. The call wrapper
+  is appended to the target's own unit copy, where its local types are visible.
+- **Selftest**: 8 checks, PASS. New: a batch run of two `--moving` captures (MATCH, entry restored, images dropped), and the
+  `--no-compare` plus `report` path.

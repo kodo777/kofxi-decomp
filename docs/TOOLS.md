@@ -392,4 +392,5 @@ Tested in test-batch group guards (pre-flight refusal, hook refusal). To add a p
 (gcc -m32 freestanding, EE RAM mapped at the PS2 addresses, data symbols --defsym'd to them, callees without matched C stubbed) on a
 PCSX2 RAM image taken at its entry through a PINE-armed EE hook, and diffs the RAM with PCSX2's after the same call (rz and rn MXCSR
 modes). PINE-side commands are stdlib only and run inside the PCSX2 flatpak (`flatpak enter`). `selftest` needs no emulator (fake PINE
-server). Details, flatpak steps and limits: docs/PORT-STATCHECK.md. Outputs in build/fnstat/ (gitignored; captures are 31 MB each).
+server). Batch: `scripts/fnstat/batch.py build|run|report` over scripts/fnstat/targets.tsv (26 functions; mx/rz/rn rounding modes;
+port-layer C in scripts/fnstat/rt/ps2lib.c). Details, flatpak steps and limits: docs/PORT-STATCHECK.md. Outputs in build/fnstat/ (gitignored; captures are 31 MB each).

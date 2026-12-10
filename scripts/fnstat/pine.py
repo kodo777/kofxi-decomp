@@ -10,16 +10,26 @@ READ8, READ16, READ32, READ64, WRITE8, WRITE16, WRITE32, WRITE64, VERSION, TITLE
 MAX_REPLY = 450000
 
 def socket_paths(slot=28011):
+    """where the socket may be: our own runtime dir (native PCSX2, or inside the flatpak sandbox), then the flatpak sandbox's runtime
+    dir seen from the host through /proc/<pid>/root of a running pcsx2-qt (works when the kernel lets us into its mount view)"""
     rt = os.environ.get('XDG_RUNTIME_DIR', '/run/user/%d' % os.getuid())
     name = 'pcsx2.sock' if slot == 28011 else 'pcsx2.sock.%d' % slot
-    return [os.path.join(rt, name), os.path.join(rt, 'app', 'net.pcsx2.PCSX2', name), os.path.join('/tmp', name)]
+    out = [os.path.join(rt, name), os.path.join(rt, 'app', 'net.pcsx2.PCSX2', name), os.path.join('/tmp', name)]
+    for pid in (x for x in os.listdir('/proc') if x.isdigit()):
+        try:
+            if open('/proc/%s/comm' % pid).read().strip().lower().startswith('pcsx2'):
+                out.append('/proc/%s/root/run/user/%d/%s' % (pid, os.getuid(), name))
+        except OSError: pass
+    return out
 
 class Pine:
     def __init__(self, slot=28011, path=None):
         cands = [path] if path else socket_paths(slot)
         for p in cands:
-            if p and os.path.exists(p):
-                self.s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); self.s.connect(p); self.path = p; return
+            try:
+                if p and os.path.exists(p):
+                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.connect(p); self.s, self.path = s, p; return
+            except OSError: continue
         raise ConnectionError('no PCSX2 PINE socket (enable PINE in PCSX2 settings; tried %s)' % ', '.join(c for c in cands if c))
 
     def _xfer(self, body, reply_len):
@@ -36,6 +46,7 @@ class Pine:
         r = self._xfer(bytes([TITLE]), 0); n = struct.unpack_from('<I', r)[0]; return r[4:4 + n].rstrip(b'\0').decode(errors='replace')
     def read32(self, a): return struct.unpack('<I', self._xfer(struct.pack('<BI', READ32, a), 4))[0]
     def write32(self, a, v): self._xfer(struct.pack('<BII', WRITE32, a, v & 0xFFFFFFFF), 0)
+    def write64(self, a, v): self._xfer(struct.pack('<BIQ', WRITE64, a, v & 0xFFFFFFFFFFFFFFFF), 0)   # one store: both words at once
 
     def read(self, addr, size, progress=None):
         """size bytes from EE address addr (8-byte aligned), Read64 commands batched up to the reply cap."""

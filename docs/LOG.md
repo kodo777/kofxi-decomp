@@ -1417,3 +1417,10 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   arguments' objects by gcc sizeof, referenced data symbols, native writes) and prints RESULT MATCH / DIFFERENT / NOTHING TESTED
   (exit 0/1/4; that capture is NOTHING TESTED); capture got --survey N, --moving (Actor velX/velY/stepX/stepY non-zero) and
   --when EXPR (evaluated on the parked call; rejected calls run on). Selftest extended to 6 checks, PASS.
+- 2026-12-10 fnstat batch: scripts/fnstat/batch.py + targets.tsv (26 functions: movement, collision, damage incl. float and
+  soft-double paths, gauge/timer, AI conditions/rolls, RNG; filters where needed), all build. New: mx rounding mode (toward zero,
+  nearest inside the 25 soft-double functions); offline on rand_unitFloat over 200 RNG states rz matches the PS2 model in 109, rn and
+  mx in 200. Port layer rt/ps2lib.c starts with newlib rand() (0x128EF8). build --nonmatching for parked callees (FUN_00183340,
+  FUN_001a3240, FUN_00196410; reported). gcc -std=gnu99 (C23 `f()`), wrapper inside the unit copy, atomic 64-bit entry write. Found:
+  the flatpak's seccomp kills the i386 harness (SIGSYS), so compare runs on the host: either the whole batch on the host through
+  /proc/<pid>/root (untested, PCSX2 not running) or run --no-compare in the sandbox + report on the host. Selftest 8 checks PASS.

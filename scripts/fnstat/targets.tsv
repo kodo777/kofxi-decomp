@@ -1,0 +1,29 @@
+# fnstat batch targets (scripts/fnstat/batch.py): name, subsystem, captures, capture options, build options, note
+# Chosen 2026-12-10: matched, builds with no stubs on the usual path, relocatable entry, called during a fight. Filters pick a call
+# that does something; without one, any call (the game only calls these when it matters: a hit, a jump, an AI check).
+actor_stepMoveVector	movement	3	--moving		per-frame 16.16 position/velocity step (swing mode uses float)
+actor_loadJumpVelocity	movement	2			jump start: velocity from the jump table x 0.67/1.5/1.6 (float)
+actor_applyPush	movement	3			pushes overlapping fighters apart (float distances)
+actor_vecLoadOffset	movement	2			movement-vector loader: one-off offset on one axis
+actor_testBoxOverlap	collision	3			box overlap with float box scales (hit detection)
+actor_checkBoxPair	collision	2		--nonmatching FUN_00196410	one attack box against the opponent's boxes
+actor_getOpponentDistanceX	collision	3			absolute X distance to the opponent (fabsf)
+actor_isPastOpponentOffsetX	collision	2			X distance past a signed, scaled limit (float)
+actor_calcAttackDamage	damage	5		--nonmatching FUN_001a3240	damage: base x combo scale x health scale x random variance (float + rand_unitFloat soft double)
+actor_getComboDamageScale	damage	3			combo damage scale (float return)
+actor_getHealthDamageScale	damage	2			low-health damage scale (float return)
+actor_getDamageLevel	damage	2	--when "a0 & 0xffff"		damage amount -> hit level 1/2/3
+actor_applyHealthDelta	damage	2			applies a damage record to health
+actor_scaleDamage	damage	3			mode/handicap damage scaling (soft double)
+actor_applyPendingStockGains	gauge	2	--when "s16(a0+0x4da) or s16(a0+0x4dc) or s16(a0+0x4de) or s16(a0+0x4e0) or s16(a0+0x4e2) or s16(a0+0x4e4)"		pending gauge gains into the side's stock gauges
+actor_tickHitCheckTimer	timer	2	--when "s16(a0+0x39a) != 0"		hit-check countdown
+actor_updateColorEffect	timer	2	--when "u16(a0+0x4f8) != 0"		colour effect code and its timer (hit flash)
+com_getTimeRank	timer	1			round timer -> rank 0..4 (AI)
+com_checkHealthCond	ai	2		--nonmatching FUN_00183340	AI condition: own vs opponent health
+com_checkRandomCond	ai	3		--nonmatching FUN_00183340	AI condition: random chance (rand_unitFloat)
+com_getThreatRangeBand	ai	3		--nonmatching FUN_00183340	AI: distance band of the opponent (float)
+com_isThreatInHeightRange	ai	2		--nonmatching FUN_00183340	AI: attacker height window
+com_checkSituationFlagCond	ai	2		--nonmatching FUN_00183340	AI condition: situation flags
+com_getScriptWaitFrames	ai	5	--when "a0 >= 30"	--nonmatching FUN_00183340	AI wait frames, the random (x9 / x30) operands
+com_rollDecision	ai	3		--nonmatching FUN_00183340	AI decision roll (256 x rand_unitFloat)
+rand_unitFloat	rng	5			RNG -> [0,1) float through soft double (rz/rn test)

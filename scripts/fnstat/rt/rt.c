@@ -5,7 +5,9 @@
  *   BEFORE.bin  EE 0x00100000..0x02000000 then scratchpad 16 KB (as fnstat.py capture writes it)
  *   ARGS.bin    u32 a0 a1 a2 a3 t0 t1 t2 t3 sp ra f12 f13 f14 f15 (the hook's mailbox copy)
  *   AFTER.bin   written the same way as BEFORE.bin after the call; then u32 v0 (return value, if any)
- *   rz|rn       MXCSR rounding for float code: rz = toward zero (the EE FPU), rn = nearest (a PC's default). FTZ/DAZ always on. */
+ *   rz|rn|mx    MXCSR rounding: rz = toward zero everywhere (the EE FPU), rn = nearest everywhere (a PC's default), mx = the port
+ *               rule of FLOAT-AUDIT.md: toward zero, but nearest inside the libgcc soft-double functions (their unit copies wrap
+ *               each in fnstat_sd_enter/leave). FTZ/DAZ always on. */
 #define RAM_LO 0x00100000u
 #define RAM_HI 0x02000000u
 #define SPR_LO 0x70000000u
@@ -58,10 +60,19 @@ static void write_all(long fd, const void *buf, u32 len) {
     u32 put = 0; while (put < len) { long r = sys3(SYS_write, fd, (long)buf + put, len - put); if (r <= 0) die("write failed"); put += r; }
 }
 
+static int rt_mode;   /* 0 rz, 1 rn, 2 mx */
 void rt_set_rounding(int toward_zero) {   /* MXCSR: RC bits 13-14 (11 = toward zero), FTZ bit 15, DAZ bit 6, exceptions masked */
     u32 m = 0x1F80u | 0x8000u | 0x40u | (toward_zero ? 0x6000u : 0);
     __asm__ volatile("ldmxcsr %0" : : "m"(m));
 }
+
+/* soft-double function wrappers (fnstat.py build): round to nearest inside them in mx mode, as libgcc's double helpers do */
+unsigned int fnstat_sd_enter(void) {
+    unsigned int m; __asm__ volatile("stmxcsr %0" : "=m"(m));
+    if (rt_mode == 2) rt_set_rounding(0);
+    return m;
+}
+void fnstat_sd_leave(unsigned int m) { __asm__ volatile("ldmxcsr %0" : : "m"(m)); }
 
 /* stubs.c (generated): a call to a function the harness has no C for ends the run with its name */
 void fnstat_stub_called(const char *name) { rt_puts("fnstat harness: STUB CALLED: "); rt_puts(name); rt_puts("\n"); rt_exit(3); }
@@ -70,7 +81,7 @@ u32 fnstat_call(const u32 *args);   /* call.c (generated): the target with its p
 
 int hmain(long *sp) {
     char **argv = (char **)(sp + 1);
-    if (sp[0] != 5) die("usage: harness BEFORE.bin ARGS.bin AFTER.bin rz|rn");
+    if (sp[0] != 5) die("usage: harness BEFORE.bin ARGS.bin AFTER.bin rz|rn|mx");
     static u32 args[16];
     map_fixed(RAM_LO, RAM_HI - RAM_LO); map_fixed(SPR_LO, SPR_SZ);
     read_all(argv[1], (void *)RAM_LO, RAM_HI - RAM_LO);
@@ -83,7 +94,8 @@ int hmain(long *sp) {
         sys3(SYS_close, fd, 0, 0);
     }
     read_all(argv[2], args, 14 * 4);
-    rt_set_rounding(argv[4][1] == 'z');
+    rt_mode = argv[4][0] == 'm' ? 2 : argv[4][1] == 'n' ? 1 : 0;
+    rt_set_rounding(rt_mode != 1);
     u32 v0 = fnstat_call(args);
     rt_set_rounding(0);
     long fd = sys3(SYS_open, (long)argv[3], 01 | 0100 | 01000 /* WRONLY|CREAT|TRUNC */, 0644); if (fd < 0) die("cannot create output");

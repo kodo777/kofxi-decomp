@@ -2,7 +2,9 @@
 EE RAM mapped at the PS2 addresses) on a PCSX2 RAM image taken at the function's entry, and compares the RAM it leaves with what
 PCSX2 leaves after the same call.
 
-  build NAME [--cave 0xADDR] [--stub F,...]   host: compile the harness (build/fnstat/NAME/harness) and assemble the EE hook
+  build NAME [--cave 0xADDR] [--stub F,...] [--nonmatching F,...|all]
+                                              host: compile the harness (build/fnstat/NAME/harness) and assemble the EE hook;
+                                              --nonmatching compiles those callees from their nonmatching/ attempt (reported)
   install NAME [--slot N]                     PINE side: write the hook (cave first, the function's entry last)
   capture NAME [--a0 0xADDR] [--moving] [--when EXPR] [--max-calls N] [--timeout S] [--no-noise]
                                               PINE side: arm the hook, wait for a call (only one whose a0 is ADDR; with --moving
@@ -14,7 +16,7 @@ PCSX2 leaves after the same call.
                                               velocity, how often moving), to pick --a0
   uninstall NAME [--slot N]                   PINE side: restore the function's entry
   pnach NAME                                  the hook as a PCSX2 patch file instead of install (build/fnstat/NAME/fnstat.pnach)
-  compare DIR                                 host: run the harness in rz and rn modes, diff with PCSX2's after-image over the
+  compare DIR                                 host: run the harness in mx, rz and rn modes (rt/rt.c), diff with PCSX2's after-image over the
                                               function's data (pointer arguments' objects, referenced data symbols, native writes);
                                               exit 0 MATCH, 1 DIFFERENT, 4 NOTHING TESTED
   selftest                                    host: the whole flow against a fake PINE server (no PCSX2)
@@ -30,11 +32,19 @@ OUT = os.path.join(ROOT, 'build', 'fnstat')
 ELF = os.path.join(ROOT, 'orig', 'SLPS_256.60')
 RAM_LO, RAM_HI, SPR_LO, SPR_SZ = 0x00100000, 0x02000000, 0x70000000, 0x4000
 IMG = RAM_HI - RAM_LO + SPR_SZ
+# game functions that call the libgcc soft-double helpers (0x1215E8-0x123140; FLOAT-AUDIT.md): IEEE round-to-nearest on the PS2
+SOFTDOUBLE = set('''FUN_0019c130 FUN_0019f060 FUN_00205960 FUN_0020aa20 FUN_0020ebb0 FUN_00302f50 FUN_003034b0 FUN_00304290 FUN_003046e0
+FUN_003112f0 FUN_00313590 FUN_00353890 actor_flushDrawQueue actor_scaleDamage challenge_updateDummy gfx_drawPrimCircle gfx_drawPrimQueue
+gfx_queueScaledSprite math_sinAngle16 practice_applyDummyAction rand_unitFloat scene_GalleryPlayDemo stage_selectForFight
+sys_getFrameElapsedMs sys_getTimeMicros'''.split())
+MODES = ('mx', 'rz', 'rn')   # mx (the port rule) decides the verdict; rz and rn show which rounding PCSX2 agrees with
+DATA_LO = 0x00305700         # first byte after the ELF's code: an untyped argument holding an address at or above it is data
+WINDOW = 0x60C               # bytes compared behind such an argument (an Actor's size; most untyped pointers are Actors)
 CAVE = 0x000FE000            # mailbox; hook code at CAVE + 0x100. Checked to be zero (or our own hook) before install.
 MAGIC = 0x54534E46           # 'FNST'
 M_ARM, M_STATE, M_V0, M_HITS, M_F0, M_A0, M_ARGS = 4, 8, 12, 16, 20, 24, 32
 NARGS = 14                   # a0 a1 a2 a3 t0 t1 t2 t3 sp ra f12 f13 f14 f15
-CFLAGS = ['-m32', '-ffreestanding', '-fno-pie', '-fno-pic', '-O2', '-msse2', '-mfpmath=sse', '-malign-double',
+CFLAGS = ['-std=gnu99', '-m32', '-ffreestanding', '-fno-pie', '-fno-pic', '-O2', '-msse2', '-mfpmath=sse', '-malign-double',
           '-fno-strict-aliasing', '-fwrapv', '-frounding-math', '-ffp-contract=off', '-fno-builtin', '-w']
 
 def die(m, code=1):
@@ -52,18 +62,18 @@ def symbols():
         if m: out[m.group(1)] = (int(m.group(2), 16), 'type:func' in m.group(3))
     return out
 
-def defining_unit(name):
-    """the src/*.c that defines function `name` (matched code only), or None"""
-    pat = re.compile(r'^[A-Za-z_][\w \t\*]*\b%s\s*\(([^;{]*)\)\s*$' % re.escape(name), re.M)
-    for f in sorted(os.listdir(os.path.join(ROOT, 'src'))):
+def defining_unit(name, where='src'):
+    """the <where>/*.c (src: matched code; nonmatching: a saved attempt) that defines function `name`, as 'dir/file.c', or None"""
+    pat = re.compile(r'^[A-Za-z_][\w \t\*]*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), re.M)
+    for f in sorted(os.listdir(os.path.join(ROOT, where))):
         if f.endswith('.c'):
-            t = open(os.path.join(ROOT, 'src', f), errors='replace').read()
-            if name in t and pat.search(t): return f
+            t = open(os.path.join(ROOT, where, f), errors='replace').read()
+            if name in t and pat.search(t): return where + '/' + f
     return None
 
 def signature(unit, name):
-    t = open(os.path.join(ROOT, 'src', unit), errors='replace').read()
-    m = re.search(r'^([A-Za-z_][\w \t\*]*?)\s*\b%s\s*\(([^;{]*)\)\s*$' % re.escape(name), t, re.M)
+    t = open(os.path.join(ROOT, unit), errors='replace').read()
+    m = re.search(r'^([A-Za-z_][\w \t\*]*?)\s*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), t, re.M)
     ret = m.group(1).strip(); params = [p.strip() for p in m.group(2).split(',') if p.strip() and p.strip() != 'void']
     return ret, params
 
@@ -74,13 +84,30 @@ def ptype(p):
 
 def is_float(t): return re.fullmatch(r'(const\s+)?float', t.strip()) is not None
 
-def overlay(dirpath, units):
-    """copies of the src/*.h and the units with the gcc-unfriendly bits rewritten (quoted includes find the copies)"""
+def overlay(dirpath, units, extra=None):
+    """copies of the src/*.h and the units (dir/file.c) with the gcc-unfriendly bits rewritten (quoted includes find the copies);
+    extra: {unit: text appended to its copy} (the call wrapper goes into the target's unit, where its local types are visible)"""
     os.makedirs(dirpath, exist_ok=True)
-    for f in [x for x in os.listdir(os.path.join(ROOT, 'src')) if x.endswith('.h')] + list(units):
-        t = open(os.path.join(ROOT, 'src', f), errors='replace').read()
+    for f in ['src/' + x for x in os.listdir(os.path.join(ROOT, 'src')) if x.endswith('.h')] + list(units):
+        t = open(os.path.join(ROOT, f), errors='replace').read()
         t = re.sub(r'typedef\s+int\s+(\w+)\s+__attribute__\(\(mode\(TI\)\)\);', r'typedef fnstat_u128 \1;', t)
-        open(os.path.join(dirpath, f), 'w').write(t)
+        if f.endswith('.c'): t = wrap_softdouble(t)
+        open(os.path.join(dirpath, os.path.basename(f)), 'w').write(t + (extra or {}).get(f, ''))
+
+def wrap_softdouble(t):
+    """rename each soft-double function defined here to NAME__fnstat_sd (noinline) and append NAME as a wrapper that rounds to
+    nearest around it in mx mode (rt.c fnstat_sd_enter/leave)"""
+    for name in sorted(SOFTDOUBLE):
+        m = re.search(r'^([A-Za-z_][\w \t\*]*?)\s*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), t, re.M)
+        if not m: continue
+        ret = m.group(1).strip(); params = [x.strip() for x in m.group(2).split(',') if x.strip() and x.strip() != 'void']
+        names = [re.match(r'.*?(\w+)$', x).group(1) for x in params]
+        t = t[:m.start()] + '__attribute__((noinline)) ' + t[m.start():m.end()].replace(name + '(', name + '__fnstat_sd(', 1).replace(name + ' (', name + '__fnstat_sd(', 1) + t[m.end():]
+        call = '%s__fnstat_sd(%s)' % (name, ', '.join(names))
+        body = ('%s; fnstat_sd_leave(m_);' % call) if ret == 'void' else ('%s r_ = %s; fnstat_sd_leave(m_); return r_;' % (ret, call))
+        t += ('\n/* fnstat: soft-double wrapper (round to nearest inside in mx mode) */\nunsigned int fnstat_sd_enter(void); void fnstat_sd_leave(unsigned int);\n'
+              '%s %s(%s) { unsigned int m_ = fnstat_sd_enter(); %s }\n' % (ret, name, ', '.join(params) or 'void', body))
+    return t
 
 def gcc(args, **kw):
     r = subprocess.run(['gcc'] + args, capture_output=True, text=True, **kw)
@@ -209,29 +236,68 @@ def sizes_of(ov, decl, exprs):
         for it in items: got.update(run([it]) or {})
     return [got.get(i) for i in range(len(exprs))]
 
-def cmd_build(name, cave=CAVE, stubs_forced=()):
+def cop1_counts():
+    """address -> COP1 instruction count of the original code (build/fp.tsv; empty if missing)"""
+    p, out = os.path.join(ROOT, 'build', 'fp.tsv'), {}
+    if os.path.exists(p):
+        rows = [l.rstrip('\n').split('\t') for l in open(p)]
+        k = rows[0].index('cop1')
+        for r in rows[1:]: out[int(r[0], 16)] = int(r[k])
+    return out
+
+def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
     syms = symbols()
     if name not in syms or not syms[name][1]: die('%s is not a function in config/symbol_addrs.txt' % name)
     faddr = syms[name][0]
     unit = defining_unit(name)
     if not unit: die('%s has no matched C in src/' % name)
-    d = os.path.join(OUT, name); ov = os.path.join(d, 'src'); os.makedirs(d, exist_ok=True)
-    units, stubs, data, todo = [], set(), {}, [unit]
-    rt_names = {'memcpy', 'memmove', 'memset', 'memcmp'}
+    d = os.path.join(OUT, name); ov = os.path.join(d, 'src')
+    if os.path.isdir(ov):
+        for f in os.listdir(ov): os.unlink(os.path.join(ov, f))
+    os.makedirs(d, exist_ok=True)
+    # the call wrapper: the target with its declared parameter types; ints/pointers from a0..t3, floats from f12..f15
+    ret, params = signature(unit, name)
+    ia, fa, args = 0, 0, []
+    for p in params:
+        t = ptype(p)
+        if is_float(t):
+            args.append('fnstat_f_(a[%d])' % (10 + fa)); fa += 1
+        else:
+            args.append('(%s)a[%d]' % (t, ia)); ia += 1
+        if ia > 8 or fa > 4: die('too many arguments for the prototype harness')
+    decl = '%s %s(%s);' % (ret, name, ', '.join(params) or 'void')
+    call = '%s(%s)' % (name, ', '.join(args))
+    if ret == 'void': body = '%s; return 0;' % call
+    elif is_float(ret): body = 'float r = %s; union { float f; unsigned int u; } x; x.f = r; return x.u;' % call
+    else: body = 'return (unsigned int)%s;' % call
+    wrapper = ('\n/* fnstat call wrapper (appended to this copy by fnstat.py build) */\n'
+               'static float fnstat_f_(unsigned int v) { union { unsigned int u; float f; } x; x.u = v; return x.f; }\n'
+               'unsigned int fnstat_call(const unsigned int *a) { %s }\n' % body)
+    # the port layer (rt/ps2lib.c): library functions provided in C
+    libobj = os.path.join(d, 'ps2lib.o')
+    gcc(CFLAGS + ['-c', os.path.join(RT, 'ps2lib.c'), '-o', libobj])
+    r = subprocess.run(['nm', '--defined-only', libobj], capture_output=True, text=True, check=True)
+    lib = {l.split()[-1] for l in r.stdout.splitlines() if l.split()}
+    units, stubs, data, todo, called, nm_used = [], set(), {}, [unit], set(), []   # nm_used: names, once each
+    rt_names = {'memcpy', 'memmove', 'memset', 'memcmp', 'fnstat_sd_enter', 'fnstat_sd_leave'}
     while todo:
         u = todo.pop()
         if u in units: continue
-        units.append(u); overlay(ov, units)
-        obj = os.path.join(d, u[:-2] + '.o')
-        gcc(CFLAGS + ['-I' + os.path.join(ROOT, 'include'), '-include', os.path.join(RT, 'prelude.h'), '-c', os.path.join(ov, u), '-o', obj])
+        units.append(u); overlay(ov, units, {unit: wrapper})
+        obj = os.path.join(d, os.path.basename(u)[:-2] + '.o')
+        gcc(CFLAGS + ['-I' + os.path.join(ROOT, 'include'), '-include', os.path.join(RT, 'prelude.h'), '-c', os.path.join(ov, os.path.basename(u)), '-o', obj])
         for s in undefined(obj):
             if s in rt_names or s.startswith('__'): continue
+            if s in lib: called.add(s); continue
             if s in syms and not syms[s][1]: data[s] = syms[s][0]; continue
             cu = None if s in stubs_forced else defining_unit(s)
-            if cu: todo.append(cu)
+            if not cu and (s in nonmatching or 'all' in nonmatching):
+                cu = defining_unit(s, 'nonmatching')
+                if cu and s not in nm_used: nm_used.append(s)
+            if cu: todo.append(cu); called.add(s)
             elif s in syms or re.match(r'(FUN|func)_[0-9a-f]{8}$', s): stubs.add(s)
             else: die('undefined symbol %s is neither in symbol_addrs nor matched C' % s)
-    objs = [os.path.join(d, u[:-2] + '.o') for u in units]
+    objs = [os.path.join(d, os.path.basename(u)[:-2] + '.o') for u in units] + [libobj]
     defined = set()
     for o in objs:
         r = subprocess.run(['nm', '--defined-only', o], capture_output=True, text=True, check=True)
@@ -240,48 +306,34 @@ def cmd_build(name, cave=CAVE, stubs_forced=()):
     for s in list(data):
         if s in defined: del data[s]
     hostdata = [s for o in objs for s in defined_data(o)]
-    # call.c: the target with its declared parameter types; ints/pointers from a0..t3, floats from f12..f15
-    ret, params = signature(unit, name)
-    ia, fa, args = 0, 0, []
-    for p in params:
-        t = ptype(p)
-        if is_float(t):
-            args.append('f_(a[%d])' % (10 + fa)); fa += 1
-        else:
-            args.append('(%s)a[%d]' % (t, ia)); ia += 1
-        if ia > 8 or fa > 4: die('too many arguments for the prototype harness')
-    decl = '%s %s(%s);' % (ret, name, ', '.join(params) or 'void')
     # the function's data, for compare: objects behind pointer arguments (sizeof the pointee) and the data symbols it references
-    ptrs, ia = [], 0
+    ptrs, untyped, ia = [], [], 0
     for p in params:
         t = ptype(p)
         if is_float(t): continue
         if t.endswith('*') and not re.fullmatch(r'(const\s+)?(unsigned\s+|signed\s+)?(void|char)\s*\*', t):
             ptrs.append((ia, t))
+        else: untyped.append({'reg': ia, 'type': t})   # char *, void *, int: compared as a window if it holds a data address
         ia += 1
     order = sorted(syms[s][0] for s in syms)
     def gap(a):
         nxt = [x for x in order if x > a][:1]
         return min(nxt[0] - a, 0x100) if nxt else 4
-    sz = sizes_of(ov, decl, ['*(%s)0' % t for _, t in ptrs] + list(sorted(data)))
+    sz = sizes_of(ov, '', ['*(%s)0' % t for _, t in ptrs] + list(sorted(data)))
     scope_args = [{'reg': r, 'type': t, 'size': z} for (r, t), z in zip(ptrs, sz[:len(ptrs)]) if z]
+    untyped += [{'reg': r, 'type': t} for (r, t), z in zip(ptrs, sz[:len(ptrs)]) if not z]
     scope_data = [{'sym': s, 'addr': data[s], 'size': z or gap(data[s]), 'sized': bool(z)} for s, z in zip(sorted(data), sz[len(ptrs):])]
     call = '%s(%s)' % (name, ', '.join(args))
     if ret == 'void': body = '%s; return 0;' % call
     elif is_float(ret): body = 'float r = %s; union { float f; u32 u; } x; x.f = r; return x.u;' % call
     else: body = 'return (u32)%s;' % call
-    open(os.path.join(ov, 'call.c'), 'w').write(
-        '#include "symbols.h"\ntypedef unsigned int u32;\n%s\n'
-        'static float f_(u32 v) { union { u32 u; float f; } x; x.u = v; return x.f; }\n'
-        'u32 fnstat_call(const u32 *a) { %s }\n' % (decl, body))
     open(os.path.join(ov, 'stubs.c'), 'w').write(
         'void fnstat_stub_called(const char *);\n' +
         ''.join('int %s() { fnstat_stub_called("%s"); return 0; }\n' % (s, s) for s in sorted(stubs)))
-    gcc(CFLAGS + ['-I' + os.path.join(ROOT, 'include'), '-include', os.path.join(RT, 'prelude.h'), '-c', os.path.join(ov, 'call.c'), '-o', os.path.join(d, 'call.o')])
     harness = os.path.join(d, 'harness')
-    gcc(CFLAGS + ['-nostdlib', '-static', '-no-pie', '-o', harness, os.path.join(RT, 'rt.c'),
-                  os.path.join(d, 'call.o'), os.path.join(ov, 'stubs.c')] + objs + ['-lgcc'] +
+    gcc(CFLAGS + ['-nostdlib', '-static', '-no-pie', '-o', harness, os.path.join(RT, 'rt.c'), os.path.join(ov, 'stubs.c')] + objs + ['-lgcc'] +
         ['-Wl,--defsym,%s=0x%X' % (s, a) for s, a in sorted(data.items())] + ['-Wl,-Ttext-segment=0x40000000'])
+    cop1 = cop1_counts()
     # the hook
     w0, w1 = read_elf_words(faddr, 2)
     if not (relocatable(w0) and relocatable(w1)): die('the first two instructions of %s cannot be relocated' % name)
@@ -289,11 +341,15 @@ def cmd_build(name, cave=CAVE, stubs_forced=()):
     jw = (0x02 << 26) | (((cave + 0x100) >> 2) & 0x03FFFFFF)
     meta = {'name': name, 'addr': faddr, 'cave': cave, 'code': code, 'entry_orig': [w0, w1], 'entry_hook': [jw, 0],
             'ret': ret, 'params': params, 'units': units, 'stubs': sorted(stubs), 'data': len(data), 'hostdata': hostdata,
-            'scope_args': scope_args, 'scope_data': scope_data}
+            'scope_args': scope_args, 'scope_untyped': untyped, 'scope_data': scope_data, 'nonmatching': nm_used, 'provided': sorted(called & lib),
+            'float_fns': [f for f in [name] + sorted(called) if f in syms and cop1.get(syms[f][0], 0)],
+            'softdouble_fns': [f for f in [name] + sorted(called) if f in SOFTDOUBLE]}
     json.dump(meta, open(os.path.join(d, 'hook.json'), 'w'), indent=1)
     print('%s (0x%X): harness %s' % (name, faddr, os.path.relpath(harness, ROOT)))
     print('  units: %s' % ', '.join(units))
-    print('  %d data symbols bound to their PS2 addresses; stubs: %s' % (len(data), ', '.join(sorted(stubs)) or 'none'))
+    print('  %d data symbols bound to their PS2 addresses; stubs: %s; port layer: %s%s' % (len(data), ', '.join(sorted(stubs)) or 'none',
+          ', '.join(meta['provided']) or 'none', '; NONMATCHING callees: ' + ', '.join(nm_used) if nm_used else ''))
+    print('  float (EE FPU) in: %s; soft double in: %s' % (', '.join(meta['float_fns']) or 'none', ', '.join(meta['softdouble_fns']) or 'none'))
     print('  compared data: %s; %d data symbols, %d bytes' % (', '.join('a%d %s (0x%X bytes)' % (x['reg'], x['type'], x['size']) for x in scope_args) or 'no pointer arguments',
                                                           len(scope_data), sum(x['size'] for x in scope_data)))
     if hostdata: print('  WARNING: the units define data in the host image (not at its PS2 address): %s' % ', '.join(hostdata))
@@ -322,12 +378,14 @@ def cmd_install(name, args):
     if entry == m['entry_hook']: print('already installed'); return
     if entry != m['entry_orig']: die('0x%X holds %08X %08X, not the ELF code %08X %08X: wrong game or patched' % (a, *entry, *m['entry_orig']))
     cur = [p.read32(cave + 4 * i) for i in range(0x40 + len(code))]
-    if any(cur[:0x40]) and cur[0] != MAGIC: die('mailbox 0x%X is in use (not zero); pick another with build --cave' % cave)
-    if any(cur[0x40:]) and cur[0x40:] != code: die('hook area 0x%X is in use (not zero)' % (cave + 0x100))
+    ours = cur[0] == MAGIC                   # an earlier fnstat hook (any function) left the cave: ours to reuse
+    if any(cur[:0x40]) and not ours: die('mailbox 0x%X is in use (not zero); pick another with build --cave' % cave)
+    if any(cur[0x40:]) and not ours: die('hook area 0x%X is in use (not zero)' % (cave + 0x100))
+    if ours and cur[M_STATE // 4] in (1, 3): die('the EE is parked in an fnstat hook: finish or abort that capture first')
     for i in range(1, 0x40): p.write32(cave + 4 * i, 0)
     p.write32(cave, MAGIC)
     for i, w in enumerate(code): p.write32(cave + 0x100 + 4 * i, w)
-    p.write32(a + 4, m['entry_hook'][1]); p.write32(a, m['entry_hook'][0])
+    write_entry(p, a, m['entry_hook'])
     print('installed: 0x%X -> hook at 0x%X' % (a, cave + 0x100))
 
 def cmd_pnach(name):
@@ -341,10 +399,15 @@ def cmd_pnach(name):
     p = os.path.join(OUT, name, 'fnstat.pnach'); open(p, 'w').write('\n'.join(lines) + '\n')
     print('wrote %s (%d patch lines)' % (os.path.relpath(p, ROOT), len(lines) - 2))
 
+def write_entry(p, a, words):
+    """both entry words in one 64-bit store when aligned, so a call never runs half of an old and half of a new entry"""
+    if a % 8 == 0: p.write64(a, words[0] | words[1] << 32)
+    else: p.write32(a + 4, words[1]); p.write32(a, words[0])
+
 def cmd_uninstall(name, args):
     m = load_meta(name); p = pine(args); a = m['addr']
     if p.read32(m['cave'] + M_STATE) in (1, 3): die('the EE is parked in the hook: finish or abort the capture first')
-    p.write32(a, m['entry_orig'][0]); p.write32(a + 4, m['entry_orig'][1]); p.write32(m['cave'] + M_ARM, 0)
+    p.write32(m['cave'] + M_ARM, 0); write_entry(p, a, m['entry_orig'])
     print('restored 0x%X' % a)
 
 def read_image(p, tag):
@@ -478,10 +541,15 @@ def actor_members():
     return sorted(out)
 
 def describe(a, regs, meta, datasyms, members):
-    for x in meta.get('scope_args', []):
+    actorish = re.match(r'(actor|com)_', meta['name']) is not None
+    wins = [dict(x, size=WINDOW, guess=True) for x in meta.get('scope_untyped', []) if DATA_LO <= regs[x['reg']] < RAM_HI]
+    for x in meta.get('scope_args', []) + wins:
         base = regs[x['reg']]
         if base <= a < base + x['size']:
             o = a - base
+            if x.get('guess') and x['reg'] == 0 and actorish and members:
+                mb = [y for y in members if y[0] <= o][-1:]
+                return '%s+0x%03X (Actor.%s%s?)' % (REGNAMES[x['reg']], o, mb[0][1] if mb else '?', '+%d' % (o - mb[0][0]) if mb and o != mb[0][0] else '')
             if re.fullmatch(r'Actor\s*\*', x['type']) and members:
                 mb = [y for y in members if y[0] <= o][-1:]
                 return '%s+0x%03X (Actor.%s%s)' % (REGNAMES[x['reg']], o, mb[0][1] if mb else '?', '+%d' % (o - mb[0][0]) if mb and o != mb[0][0] else '')
@@ -521,12 +589,17 @@ def cmd_compare(d):
     for x in meta.get('scope_data', []):
         o = off_of(x['addr'])
         if o is not None: scope[o:o + x['size']] = b'\1' * len(scope[o:o + x['size']])
+    for x in meta.get('scope_untyped', []):
+        v = regs[x['reg']]
+        if DATA_LO <= v < RAM_HI:
+            o = off_of(v); scope[o:o + WINDOW] = b'\1' * len(scope[o:o + WINDOW])
+            desc.append('%s (%s) window at %08X (0x%X bytes)' % (REGNAMES[x['reg']], x['type'], v, WINDOW))
     if meta.get('scope_data'): desc.append('%d data symbols' % len(meta['scope_data']))
     def masked(o):
         a = addr_of(o)
         return noise[o] or meta['cave'] <= a < meta['cave'] + 0x1000 or sp - 0x4000 <= a < sp
     natives, rc = {}, 0
-    for mode in ('rz', 'rn'):
+    for mode in MODES:
         outp = os.path.join(d, 'native_%s.bin' % mode)
         r = subprocess.run([harness, os.path.join(d, 'before.bin'), os.path.join(d, 'args.bin'), outp, mode], capture_output=True, text=True)
         if r.returncode: natives[mode] = 'harness exit %d: %s' % (r.returncode, r.stderr.strip()); continue
@@ -548,10 +621,13 @@ def cmd_compare(d):
           % (len(bg), len(bgr), ', largest:' if bgr else ''))
     for lo, hi in sorted(bgr, key=lambda r: r[0] - r[1])[:3]:
         print('  %08X..%08X %-32s %d-byte span' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members), hi - lo + 1))
-    verdict = None
-    for mode in ('rz', 'rn'):
+    verdict, res = None, {'name': name, 'float_fns': meta.get('float_fns', []), 'softdouble_fns': meta.get('softdouble_fns', []),
+                          'nonmatching': meta.get('nonmatching', []), 'when': cap.get('when'), 'a0': regs[0], 'ps2_wrote': len(ps2w), 'background': len(bg)}
+    for mode in MODES:
         if isinstance(natives[mode], str):
-            print('native %s: %s' % (mode, natives[mode])); rc = 1; verdict = verdict or 'HARNESS FAILED'; continue
+            print('native %s: %s' % (mode, natives[mode])); rc = 1
+            verdict = verdict or ('STUB CALLED ' + natives[mode].split('STUB CALLED:')[1].strip() if 'STUB CALLED' in natives[mode] else 'HARNESS FAILED')
+            res[mode] = {'error': natives[mode]}; continue
         nat, nv0 = natives[mode]
         wrote = sum(1 for _ in diff_offsets(before, nat))
         bad = [o for o in diff_offsets(nat, ps2) if scope[o] and not masked(o)]
@@ -560,15 +636,27 @@ def cmd_compare(d):
             want = cap['f0'] if is_float(meta['ret']) else cap['v0']
             retbad = nv0 != want
             retok = '; return %08X, PCSX2 %08X: %s' % (nv0, want, 'DIFFERENT' if retbad else 'same')
+        res[mode] = {'wrote': wrote, 'differ': len(bad), 'ret': nv0, 'ret_bad': retbad}
         print('native %s: wrote %d bytes; %s%s' % (mode, wrote, 'all equal to PCSX2' if not bad else '%d bytes differ from PCSX2' % len(bad), retok))
         for lo, hi in ranges(bad)[:20]:
             print('  %08X..%08X %-32s PCSX2 %s native %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members),
                                                          ps2[lo:hi + 1][:16].hex(), nat[lo:hi + 1][:16].hex()))
-        if mode == 'rz':
-            if bad or retbad: verdict, rc = 'DIFFERENT (rz: %d bytes%s)' % (len(bad), ', return value' if retbad else ''), 1
+        if mode == 'mx':
+            if bad or retbad: verdict, rc = 'DIFFERENT (mx: %d bytes%s)' % (len(bad), ', return value' if retbad else ''), 1
             elif not wrote and not ps2w and meta['ret'] == 'void':
                 verdict, rc = 'NOTHING TESTED: the call changed nothing (pick a call with capture --moving / --when)', 4
-            else: verdict = 'MATCH (rz: native wrote %d bytes, all equal to PCSX2%s)' % (wrote, ', return value same' if meta['ret'] != 'void' else '')
+            else: verdict = 'MATCH (mx: native wrote %d bytes, all equal to PCSX2%s)' % (wrote, ', return value same' if meta['ret'] != 'void' else '')
+    if not any(isinstance(natives[m], str) for m in natives):
+        res['rz_rn_same'] = natives['rz'] == natives['rn']
+        res['mx_is'] = 'rz' if natives['mx'] == natives['rz'] else 'rn' if natives['mx'] == natives['rn'] else 'neither'
+        if not res['rz_rn_same']:
+            dd = list(diff_offsets(natives['rz'][0], natives['rn'][0]))
+            print('rz and rn runs differ: %d bytes%s' % (len(dd), ', return value' if natives['rz'][1] != natives['rn'][1] else ''))
+            for lo, hi in ranges(dd)[:10]:
+                print('  %08X..%08X %-32s rz %s rn %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members),
+                                                       natives['rz'][0][lo:hi + 1][:16].hex(), natives['rn'][0][lo:hi + 1][:16].hex()))
+    res['verdict'], res['rc'] = verdict, rc
+    json.dump(res, open(os.path.join(d, 'result.json'), 'w'), indent=1)
     print('RESULT: %s' % verdict)
     return rc
 
@@ -642,6 +730,7 @@ def cmd_selftest():
                     a = struct.unpack_from('<I', body, i + 1)[0]; sz = 1 << (op - 4)
                     v = int.from_bytes(body[i + 5:i + 5 + sz], 'little'); i += 5 + sz
                     if op == 6: wr(a, v)
+                    if op == 7: wr(a, v & 0xFFFFFFFF); wr(a + 4, v >> 32)
                 elif op == 0x0B: t = b'fake PCSX2\0'; out += struct.pack('<I', len(t)) + t; i += 1
                 elif op == 0x0F: out += struct.pack('<I', 0); i += 1
                 else: out = None; break
@@ -666,16 +755,33 @@ def cmd_selftest():
     _, out = run(cmd_capture, name, a + ['--no-noise', '--moving'])
     checks.append(('--moving skips the resting actor', 'call 2 matched' in out))
     rc, out = run(cmd_compare, last_capture())
-    checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (rz: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
+    checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (mx: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
     checks.append(('background reported, not compared', 'elsewhere (background' in out and '00924680..0092468F' in out))
     st['plant'] = False; time.sleep(1.1)
     run(cmd_capture, name, a + ['--no-noise', '--moving'])
     rc, out = run(cmd_compare, last_capture())
-    checks.append(('clean call matches', rc == 0 and 'RESULT: MATCH (rz: native wrote' in out))
+    checks.append(('clean call matches', rc == 0 and 'RESULT: MATCH (mx: native wrote' in out))
     time.sleep(1.1)
     run(cmd_capture, name, a + ['--no-noise', '--a0', hex(still)])
     rc, out = run(cmd_compare, last_capture())
     checks.append(('a resting actor is NOTHING TESTED', rc == 4 and 'NOTHING TESTED' in out))
+    time.sleep(1.1)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
+    import batch as B
+    tf = os.path.join(d, 'targets.tsv')
+    open(tf, 'w').write('actor_stepMoveVector\tmovement\t2\t--moving\t\tselftest row\n')
+    rc, out = run(B.cmd_run, tf, a + ['--timeout', '20'])
+    restored = rd(meta['addr'], 8) == struct.pack('<2I', *meta['entry_orig'])
+    bdir = os.path.join(ROOT, out.split('results in ')[1].split()[0]) if 'results in ' in out else ''
+    caps = [l.split('\t')[1] for l in open(os.path.join(bdir, 'captures.tsv'))] if bdir else []
+    dropped = caps and not any(os.path.exists(os.path.join(c, f)) for c in caps for f in ('before.bin', 'after.bin', 'native_mx.bin'))
+    checks.append(('batch: 2 captures MATCH, entry restored', rc == 0 and 'MATCH x2' in out and restored and dropped))
+    time.sleep(1.1)
+    rc, out = run(B.cmd_run, tf, a + ['--timeout', '20', '--no-compare'])
+    bdir = os.path.join(ROOT, out.split('results in ')[1].split()[0])
+    kept = all(os.path.exists(os.path.join(l.split('\t')[1], 'before.bin')) for l in open(os.path.join(bdir, 'captures.tsv')))
+    rc2, out2 = run(B.report, bdir)
+    checks.append(('batch --no-compare, then report', rc == 0 and kept and 'MATCH x2' in out2))
     for c, ok in checks: print('  %-40s %s' % (c, 'ok' if ok else 'FAIL'))
     ok = all(ok for _, ok in checks)
     print('SELFTEST %s' % ('PASS' if ok else 'FAIL')); return 0 if ok else 1
@@ -684,7 +790,8 @@ def main(argv):
     if len(argv) < 2: usage()
     c = argv[1]
     if c == 'build' and len(argv) >= 3:
-        cmd_build(argv[2], int(opt(argv, '--cave', hex(CAVE)), 0), tuple(x for x in opt(argv, '--stub', '').split(',') if x)); return 0
+        cmd_build(argv[2], int(opt(argv, '--cave', hex(CAVE)), 0), tuple(x for x in opt(argv, '--stub', '').split(',') if x),
+                  tuple(x for x in opt(argv, '--nonmatching', '').split(',') if x)); return 0
     if c == 'install' and len(argv) >= 3: cmd_install(argv[2], argv); return 0
     if c == 'pnach' and len(argv) == 3: cmd_pnach(argv[2]); return 0
     if c == 'uninstall' and len(argv) >= 3: cmd_uninstall(argv[2], argv); return 0
