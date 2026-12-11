@@ -1,10 +1,10 @@
-/* NON-MATCHING best attempt: best 98.6%: same length (1308), only reg alloc left: r/p s0/s1 swap (target r=s1,p=s0; r assigned first -> r=s0; p assigned first -> p=s0 but r=s4, 96.0%; decl order and p=(Play*)&g+side make no difference), t0/t1 vs a4/a5 in /60 divide, li v1,8 vs a3 reuse in playback case 3. Fixes that helped this round: DROP the optsweep pragma (opt_dead_code off gave 98.8% but 4 bytes longer, reloads r->st/g_gameMode); playback case 3 as if (in!=0 && (mode!=8 || o0!=0 || o2!=7 || side!=(g^1))) { st=0 } else {...} (fixes else-block placement); g_1dde8c8=p->idx before p->st=0 in record tail (96.5 -> 98.6%). Permuter candidate. */
+/* NON-MATCHING best attempt: best 98.7%: group-D rule fully satisfied (branch layout, every branch-likely/copied slot incl. the mode!=8 bnel into the shared st=0 tail, matches); NOT a delay-slot difference. Left: pure colouring: r/p s0/s1 swap (target p=s0,r=s1), and li 8 into a3 (reuse of the top g_gameMode==8 constant vreg) vs fresh v1 in playback case 3. This round: Rec as 0x4B4 struct with buf[600] and r=(Rec*)&g+side (same code), tail compare as p->idx > p->p4[0] fixed the lw/lhu v0/v1 order (98.6->98.7). No effect: flag declared first, decl order. Worse: p assigned before r (96.0, p=s4), r as macro expression (91.5, not hoisted), r=&g; r+=side (96.5). Next: permuter on register colouring, or ubprobe.py residue check (register-only near miss). */
 #include "symbols.h"
 
 typedef struct Rec33b4f0 {
     unsigned char st;
     unsigned short idx;
-    unsigned short buf[1];
+    unsigned short buf[600];
 } Rec33b4f0;
 
 typedef struct Play33b4f0 {
@@ -27,15 +27,15 @@ extern char s_404e30[];
 /* FUN_0033b4f0 0x33B4F0, 1312 bytes */
 int FUN_0033b4f0(int side, int in)
 {
-    Play33b4f0 *p;
-    Rec33b4f0 *r;
-    int *m;
     int flag;
+    int *m;
+    Rec33b4f0 *r;
+    Play33b4f0 *p;
     int v;
     int t;
     int u;
 
-    r = (Rec33b4f0 *)(&g_9e8b10 + side * 0x4B4);
+    r = (Rec33b4f0 *)&g_9e8b10 + side;
     p = (Play33b4f0 *)&g_9e8af0 + side;
     if (side >= 2) {
         return in;
@@ -131,7 +131,7 @@ int FUN_0033b4f0(int side, int in)
                 }
                 in = (unsigned short)((unsigned short)(t & 0x3F00) | (u & 0xFF));
                 p->idx++;
-                if (p->p4[0] < p->idx) {
+                if (p->idx > p->p4[0]) {
                     p->st = 0;
                 }
             }
