@@ -1,7 +1,7 @@
-/* NON-MATCHING best attempt: best 97.5%: v from a[0] | (a[1]<<16) then t from a[2] (no lo local) fixes a[2] in v1 but now a[0]/a[1] swap (target a2 holds a[0], a1 holds a[1]); dead 'move a0,v0' at 0x1451c0 still missing (ours 176 bytes). 2026-11-25: no_branch_likely pragma 86.8% (target uses beqzl, the pragma is wrong here); (a[1]<<16)|a[0] 97.4; v from a[0], t, then v |= a[1]<<16 97.0; plus instead of or 96.3; inverted if (!(mask)) {dispatch} else {F;dispatch} 89.5 but 180 bytes: it keeps a dead delay-slot copy (bnezl to the F block), so the dead move comes from branch-target block layout */
+/* NON-MATCHING best attempt: best 97.8%: regs fixed (not a scheduler rule issue): side_getPointActor declared locally as (p, hi, lo) and called with a[1], a[0] (target leaves a1=a[1], a2=a[0] live at the jal 0x18a010; the call's arg preference decides colouring and makes a[0] load first). Only diff left: dead 'move a0,v0' at 0x1451c0 (else block head kept after the beqzl copy; ours drops it, 176 vs 180 bytes); rule part: not scheduling but branch-likely copy/delete, the else block seems to have had a second predecessor. 2026-12-12 tried with no gain: early return on the flag test 91.8 (separate li v0,3); return 3 inside if 91.8; single call with if (mask) o=owner(o) 88.8 (no tail dup); dispatch(owner(o),v) inline, p=o copy in else: both 97.8 */
 #include "symbols.h"
 
-extern int side_getPointActor(int p);
+extern int side_getPointActor(int p, int hi, int lo);
 extern int actor_getOwnerActor(int obj);
 extern void obj_dispatchFlagHandlers(int obj, int v);
 
@@ -9,7 +9,9 @@ extern void obj_dispatchFlagHandlers(int obj, int v);
 int FUN_00145130(unsigned short *a, int obj)
 {
     int o;
-    int v = a[0] | (a[1] << 16);
+    unsigned short lo = a[0];
+    unsigned short hi = a[1];
+    int v = lo | (hi << 16);
     unsigned short t = a[2];
     if (*(unsigned char *)(obj + 1080) & 2) {
         o = obj;
@@ -17,12 +19,11 @@ int FUN_00145130(unsigned short *a, int obj)
         case 0:
             break;
         case 1:
-            o = side_getPointActor(*(int *)(obj + 220));
+            o = side_getPointActor(*(int *)(obj + 220), hi, lo);
             break;
         }
         if (*(int *)(obj + 220) & 0x1e03c00) {
-            o = actor_getOwnerActor(o);
-            obj_dispatchFlagHandlers(o, v);
+            obj_dispatchFlagHandlers(actor_getOwnerActor(o), v);
         } else {
             obj_dispatchFlagHandlers(o, v);
         }
