@@ -2007,6 +2007,7 @@ segments:
       - [0x203C20, asm, game_303b20]   # game
       - [0x203E60, c, fun_00303d60]   # game
       - [0x204390, asm, game_304290]   # game
+      - [0x204C30, c, fun_00304b30]   # game
       - [0x205110, c, fun_00305010]   # game
       - [0x205160, c, fun_00305060]   # game
       - [0x205190, c, fun_00305090]   # game
