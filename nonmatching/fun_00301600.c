@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.0%: base still s4 (target s0, shares n's reg), induction temps s3..s0 (target s4..s1). Parked-tier retry 2026-11-27 tried, all 99.0 unless noted: static inline loop-body helper setup_one(i, base); i=1 assigned before base; register int base; g_1cb0cb0[i] = g_1cb0ce0[i] + 0x400 (forwarded, same code); base + (i-1)*0x20400 with base local (85.8, extra reg). Pragma sweep: no gain. Earlier: i/base decl order, char* base, int param as base (85.8), base in inner block, signed i. Untried: explicit store-pointer locals, do-while with if (n >= 2) guard. */
+/* NON-MATCHING attempt. THIS FILE is the 89.0% j-IV version (all registers equal to target, only IV increment scheduling differs); the 99.0% version (register int base; base += 0x20400; setup_one helper) is in git at 76c37945a:nonmatching/fun_00301600.c. Queue best stays 99.0%. 2026-12-11 F-rule retry: the remaining difference broke rule step 1 (creation order). base (a source var, assigned before the loop) is created before the strength-reduced induction temps, so it gets the higher reg (s4). In the target it is the LAST created, i.e. an IV created by loop opt and coloured first into s0. FIX FOR REGISTERS (89.0%, all registers equal to target, s0 base / s4..s1 temps / s5 i / s6,s7): int base, j; base = g_1cb0c80; for (i = 1, j = 0; i < g_1cb0c58; i++, j++) { ...calls...; g_1cb0ce0[i] = base + j * 0x20400; g_1cb0cb0[i] = g_1cb0ce0[i] + 0x400; }. Remaining diff is only scheduling: the s0 += 0x20400 increment (and the g_1cb0c58 reload) is emitted last (after s7) where the target interleaves it after s3 (order s5,s4,s3,s0,s2,s1,s6,s7). Next: keep the j-IV form but change where j++ / the base IV appears (j++ before i++, j as the loop counter with i derived, unsigned j, base + j*0x20400 as the first store in the body). Also tried: base + i*0x20400 with base = g_1cb0c80 - 0x20400 (95.5%, loop body and registers match but the preheader computes g-0x20400+0x20400), base + (i-1)*0x20400 either operand order (85.8), do-while with guard (88.5), base = g_1cb0ce0[i] + 0x20400 (99.0). */
 #include "symbols.h"
 
 extern unsigned int g_1cb0c58;
@@ -27,10 +27,13 @@ void FUN_00301600(unsigned char n)
     g_1cb0cb0[0] = (int)D_00E2D880 + 0x400;
     g_1cb0c58 = n;
     {
-    register int base = g_1cb0c80;
-    for (i = 1; i < g_1cb0c58; i++) {
-        setup_one(i, base);
-        base += 0x20400;
+    int base, j;
+    base = g_1cb0c80;
+    for (i = 1, j = 0; i < g_1cb0c58; i++, j++) {
+        FUN_001014c8(g_1cc2180 + i * 0x60, 0x3480 + i * 0x200, 4, 0x13, 0, 0, 0x100, 0x200);
+        FUN_001014c8(g_1cc1e80 + i * 0x60, 0x3E80 + i * 4, 1, 0, 0, 0, 0x10, 0x10);
+        g_1cb0ce0[i] = base + j * 0x20400;
+        g_1cb0cb0[i] = g_1cb0ce0[i] + 0x400;
     }
     }
     FUN_001014c8(g_1cc1e20, 0x3480, 10, 0x13, 0, 0, 0x280, 0x1e0);
