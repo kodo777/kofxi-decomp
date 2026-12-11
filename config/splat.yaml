@@ -376,7 +376,7 @@ segments:
       - [0x49120, c, fun_00149020]   # game
       - [0x492A0, c, fun_001491a0]   # game
       - [0x492C0, c, fun_001491c0]   # game
-      - [0x492E0, asm, game_1491e0]   # game
+      - [0x492E0, c, fun_001491e0]   # game
       - [0x49390, c, fun_00149290]   # game
       - [0x493E0, c, fun_001492e0]   # game
       - [0x49440, c, fun_00149340]   # game
