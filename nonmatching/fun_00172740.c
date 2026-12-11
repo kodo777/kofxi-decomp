@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.6%: early return; at top (mode==14&&a!=0, a>=2), after net_exchangeInputFrame and after tail p[5]=p[2] keeps CW's dead branch-likely copies (94.2->96.6, length now equal; tip 'return keeps dead copies'). Only left: andi v1,v0,0xffff right after jal and lui/lhu g_sceneId scheduled before sll a0,a3,3 (ours: andi+lhu after addu). Tried this round: #pragma no_branch_likely on (layout right, loses all beqzl), opt_repositioncode on (40%). Next: pad/p computation order, p via char* offset, g_sceneId into a local before p */
+/* NON-MATCHING best attempt: best 96.6%: the D delay-slot rule is fully met (every branch, beqzl copy and delay slot matches; no part of the rule is broken). What's left is list scheduling inside the first block after jal FUN_001a3420: the target puts andi v1,v0,0xffff right after the jal and lui/lhu g_sceneId before sll a0,a3,3; ours puts lui g_sceneId, andi, lhu after addu a3. No change (96.6) from: pad=call()&0xFFFF in one statement, int pad without a mask, p via a char* offset (a*558), g_sceneId read into an int local before p. Worse: unsigned short pad (an extra andi, reg shift), p computed before the call (91.4). Earlier: no_branch_likely on, opt_repositioncode on (40%). Next: permuter (register/schedule only), or p as a 558-byte struct pointer */
 #include "symbols.h"
 
 extern unsigned short g_charTbl[];
@@ -16,15 +16,16 @@ void FUN_00172740(int a)
     unsigned short out = 0;
     unsigned short *p;
     int pad;
+    int scene;
 
     if (g_gameMode == 14 && a != 0)
         return;
     if (a >= 2)
         return;
     pad = FUN_001a3420(a, 1, 0);
-    pad &= 0xFFFF;
+    scene = g_sceneId;
     p = g_charTbl + a * 279;
-    if (g_sceneId == 0x303) {
+    if (scene == 0x303) {
         if (g_gameMode == 14) {
             out = pad_mapKeyConfigButtons(g_9e9480, (unsigned short)pad);
             out = FUN_0033b4f0(g_9e9480, out);
