@@ -1443,3 +1443,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   COMMAND CLEAR / COMMAND EDIT past their counts with no handler case (cut feature); HOW TO PLAY gated by SETF_6. kofxi-international:
   file table, .MES, LZ fonts + cut tables, SPR00.GRC labels, 3-language cutscene blocks. Persona 4 (b210): 14 techniques compared,
   wrong-window detector finds 0 here. All untested on b198 so far; renames and the queue pocket wait for a batch-free window.
+- 2026-12-11 match FUN_001354a0 (parked group F, 99.9%): j/c swapped in the b2d loop fixed by reusing `c` for the earlier playStyle test (was its own `t`): the loop's range of `c` is no longer the variable's first, so it gets a later vreg and the lower register (declaration order had no effect); `c >= 41` instead of `c > 40` gives `slti v0` not `at`; inner switch is case 1..7 -> 0x21..0x27 with 0 in default (jtbl entry 0), --rodata 0x3dc620-0x3dc640.
