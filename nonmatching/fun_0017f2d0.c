@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.8%: parked retry 2026-11-27, all invariant at 98.8: g_9b4080 as 0x24-stride struct array (FadeEnt2.mode), 3rd loop reusing i instead of k, 3rd loop as do/while, Pos/P10/P1c struct chain for 2nd-loop t (still a5/a4 vs t1/t0); worse: e->d read inline without local (98.1, d load moves after b), 2nd loop moved to static inline helper (worse: its i/ptr swap like loop 3, i.e. a fresh loop var gives the swap). Remaining: loop-head lw order a,d,b; 2nd loop t1/t0 vs a5/a4; 3rd loop k/ptr a0/a1 swapped + lui g_9b4080 scheduled early. Candidate for permuter (register-only). */
+/* NON-MATCHING best attempt: best 98.8%: parked phase 2026-12-11: loop-head FIXED by source order b=e->b; d=e->d; a=e->a (target lw order a,d,b; the b load fills the beqz-a slot via rule 1, own block). 2nd loop t1/t0 vs a5/a4 is display-only (bytes identical, cmp -l). Only remaining diff is register colouring in loop 3 (k a0 / g_9b4070 IV a1 swapped, then lui g_9b4080 scheduled before vs after the k*9 sll): not a D delay-slot issue, the blezl slot (k++ moved, 1 predecessor) and b/li slot already match. Invariant: explicit signed char *p IV (slightly worse: addiu order), k declared first, for vs do/while, raw ((signed char*)g_9b4080)[k*0x24], reusing loop-1 j at function scope. Permuter candidate (register-only, 12 words in loop 3). */
 #include "symbols.h"
 
 extern float math_fabsf(float x);
@@ -41,6 +41,7 @@ typedef struct P1c { char pad[0x1c]; void *p; } P1c;
 /* FUN_0017f2d0 0x17F2D0, 1120 bytes */
 void FUN_0017f2d0(void)
 {
+    int j;
     signed char col = -2;
     int found = 0;
     int i = 0;
@@ -49,15 +50,14 @@ void FUN_0017f2d0(void)
     Ob *last = 0;
     unsigned char n = 0;
     Ent9bb860 *e;
-    int k;
 
     if (g_9bb858 > 0) {
         e = g_9bb860;
         do {
             int d;
+            b = (Ob *)e->b;
             d = e->d;
             a = (Ob *)e->a;
-            b = (Ob *)e->b;
             if (a == 0 || b == 0 || !(d & 0x300) || a == last)
                 break;
             last = a;
@@ -95,7 +95,6 @@ void FUN_0017f2d0(void)
             if (!((unsigned short)e->f & 0x2040)) {
                 e->f = 0;
             } else {
-                int j;
                 for (j = 0; j < i; j++) {
                     if (!!(unsigned short)g_9bb860[j].f) {
                         g_9bb860[j].a = e->a;
@@ -129,15 +128,13 @@ void FUN_0017f2d0(void)
             o->y = t->y - o->s5ee;
         }
     }
-    k = 0;
-    do {
-        if (g_9b4070[k] > 0) {
-            col = g_9b4080[k].mode;
+    for (j = 0; j < 4; j++) {
+        if (g_9b4070[j] > 0) {
+            col = g_9b4080[j].mode;
             found = 1;
             break;
         }
-        k++;
-    } while (k < 4);
+    }
     if (found) {
         switch (col) {
         case 2:
