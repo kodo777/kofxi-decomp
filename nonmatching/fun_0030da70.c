@@ -1,7 +1,9 @@
-/* NON-MATCHING best attempt: best 99.7%: same size. Fixed this round: last 2-side actor loop uses its own vars (Side *p; int k, m; instead of reusing s/i/j: target colours them separately, s-regs now match), c = member[j].m01 read before the w64[2+j] word (IV order), perSide via *(short *)&g_challenge.perSide[i] (lh, keeps g_challenge base +0x3c; ((short *)perSide)[i] gave base g_challenge+0x3c), clamp 'if (r > 7) r = 7' gives slti at (r >= 8 gave slti v0), base = (i<<2)&0xc; base = (i&3)|base gives andi 0xc first. Left: (1) mode-7/else block of g_415c58/50: target b45 a0/b46 a1, o1 a0/sceneId a1/9bda08 a2; ours a1/a0 and a2/a0/a1 (a shared u8 local o for b45/o1, declared first or last, changed nothing). (2) task loop 'or s0,v1,a0' (target) vs ours 'or s0,a0,v1' ((i&3)|((i&3)<<2) is worse: sll). (3) addiu s5,%lo(g_sides) one slot early in the task loop head. */
+/* NON-MATCHING best attempt: best 99.7% (1 word): only addiu s5,%lo(g_sides) one slot early in the task-loop preheader (target lui s5; move s2; move s7; addiu s5). Not group D: jal FUN_0012f7f0 delay slot is nop in both (rule 1/3 same), it is preheader scheduling of the IV inits. Fixed 2026-12-11: g_415c58/50 regs via g_3c0730[g_415c58][g_9bd9f8] (store forwarding, drop local o; fixes mode-7 b45/b46 too); or s0,v1,a0 via id = (i<<2)&0xc; base = (i&3)|id (base|=, single expr, base=base|x wrong). Next: s pointer/loop form (for with s++), declaration order of i/s for preheader. */
 /* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
- * 99.7%: left = g_415c58/50 block regs (b45/b46 and o1/sceneId/9bda08 one reg shifted; shared u8 local o,
- * declared first or last: no change), task-loop `or s0` operand order, addiu s5 %lo(g_sides) one slot early. */
+ * 99.7% (1 word off): only left = addiu s5,%lo(g_sides) scheduled before the move s2/move s7 inits in the
+ * task-loop preheader (target: lui s5; move s2; move s7; addiu s5). Fixed 2026-12-11: g_415c58/50 block regs by
+ * indexing g_3c0730[g_415c58] (stored value forwarded, no o local); `or s0` operands via id = (i<<2)&0xc;
+ * base = (i&3) | id (separate dst; base |= / single expr / base = base|x all gave the wrong order). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_nextObjDepth FUN_0012f9c0_shared_h
 #define actor_updateListedFacing FUN_0014a930_shared_h
@@ -288,13 +290,11 @@ void FUN_0030da70(int arg)
         g_415c50 = 0;
     } else if (g_gameMode == 7) {
         g_415c60 = 0;
-        o = g_challenge.b45;
-        g_415c58 = o;
+        g_415c58 = g_challenge.b45;
         g_415c50 = g_challenge.b46;
     } else {
         g_415c60 = 0;
-        o = g_gameOpts.o1;
-        g_415c58 = o;
+        g_415c58 = g_gameOpts.o1;
         if (g_sceneId == 0x102) {
             g_415c58 = 3;
             g_415c50 = 3;
@@ -303,7 +303,7 @@ void FUN_0030da70(int arg)
             if (n <= g_3c0770[g_9bda08][1])
                 n = g_3c0770[g_9bda08][1];
             g_415c68 = n;
-            r = n + g_3c0730[o][g_9bd9f8];
+            r = n + g_3c0730[g_415c58][g_9bd9f8];
             if (r < 0)
                 r = 0;
             if (r > 7)
@@ -358,8 +358,8 @@ void FUN_0030da70(int arg)
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->p = i;
         t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
-        base = (i << 2) & 0xc;
-        base = (i & 3) | base;
+        id = (i << 2) & 0xc;
+        base = (i & 3) | id;
         *(unsigned char *)t->p = base | 0x100;
         s->w64[1] = (int)task_create((void *)g_363c40[0], s_403628, i + 10, 36, 0);
         for (j = 0; j < s->b05; j++) {
