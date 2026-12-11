@@ -1435,3 +1435,11 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   Groups F/D/E mechanics from the source (colouring order, scheduler tie-breaks, delay-slot filler) added to MATCHING-TIPS.md and
   PARKED-GROUPS.md; 8 new ideas from Raikaru/MWCCPS2-Matching-Techniques (no licence: summarised only); Kazarov's mwccps2-debugger
   (GDB pass dumps, b210/2.4 only) and port.h macros noted. scripts/declsweep.py: declaration order x best pragma on parked rows.
+- 2026-12-11 Prior art round 3 -> docs/PRIOR-ART-3.md. Mad Gear Edition v1.7 PPF decoded against our ISO (ELF at LBA 1228545): network
+  libs 0x20ED00-0x2FC490 cut, zero cave 0x3A2D72-0x3B34BC, HIT BOX over dead stdio at 0x1141C0, 114 hooks in 77 of our functions (60
+  matched). Names: actor_getSide returns the opponent side (wrong name); practice_overrideActivationLevel is the COUNTER: ON hit-type
+  override; s_404658 is a mode table; g_9ba210 is a debug flag word (cleared, never set). Missed game code: 0x2FD030-0x2FDE60 (17 fns,
+  save build/read/checksums, labelled library by classify.py). Hidden menu entries: practice SELECT BUTTON code lists carry COMMAND /
+  COMMAND CLEAR / COMMAND EDIT past their counts with no handler case (cut feature); HOW TO PLAY gated by SETF_6. kofxi-international:
+  file table, .MES, LZ fonts + cut tables, SPR00.GRC labels, 3-language cutscene blocks. Persona 4 (b210): 14 techniques compared,
+  wrong-window detector finds 0 here. All untested on b198 so far; renames and the queue pocket wait for a batch-free window.
