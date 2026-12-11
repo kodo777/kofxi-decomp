@@ -46,6 +46,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x152EE0-0x153260 | 7 | stage | stage_getObjectCount .. stage_getTextureSize | - | - |
 | 0x1537D0-0x153930 | 3 | stage | stage_loadModelData .. stage_releaseResources | 0x1537D0-0x154680 not all matched | - |
 | 0x153EC0-0x154700 | 6 | stage | stage_WeatherParticleTask .. stage_loadRandomOther | 0x1537D0-0x154680 not all matched | - |
+| 0x1559E0-0x155DA0 | 5 | task | task_getParent .. task_destroy | - | - |
 | 0x156000-0x156280 | 5 | task | task_popFreeSlot .. task_mergeFreeWork | - | - |
 | 0x156280-0x1563D0 | 3 | scene | scene_setInitial .. scene_setLabel | - | - |
 | 0x156520-0x156A90 | 10 | fx | fx_stepFrame .. fx_opBeginScreenDim | - | - |
@@ -243,4 +244,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-235 runs, 1907 units; 6 reviewed (config/merge_review.tsv).
+236 runs, 1912 units; 6 reviewed (config/merge_review.tsv).
