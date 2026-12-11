@@ -2138,6 +2138,7 @@ segments:
       - [0x21EB20, c, fun_0031ea20]   # game
       - [0x21EB70, c, fun_0031ea70]   # game
       - [0x21EB90, asm, game_31ea90]   # game
+      - [0x21EC30, c, fun_0031eb30]   # game
       - [0x21EFB0, c, fun_0031eeb0]   # game
       - [0x21F060, c, fun_0031ef60]   # game
       - [0x21F1A0, c, fun_0031f0a0]   # game

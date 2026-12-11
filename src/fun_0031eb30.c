@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.4%: same length, only register allocation left (the a0/a1 temps of the first two sd constants 0x1000000000000004/14 are swapped, and a1/a3/v1 and the lui t-regs are swapped in the second half). Levers that worked: (1) then-branch as y=(b<<4)+0x7000; y-=0x8000; y=y*448/480+0x8000&~0xF with the else branch computing y separately keeps +0x7000/-0x8000 unfolded and keeps the beqzl (77.7->82.0%); (2) locals lo4=lo<<4 and u0=(lo<<8)+8 declared at the top, before p (82.0->94.4%). Worse: computing y before the if (merges the branches) plus #pragma opt_arithtransformation off (67.9%, beqz). Next: permuter, or the order of the lo4/u0/hi declarations */
+/* FUN_0031eb30 0x31EB30: matched 2026-12-11 by scripts/declsweep.py (parked attempt with `hi` declared after `lo4`). */
 /* this attempt keeps its own declaration of FUN_0031eb30 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define FUN_0031eb30 FUN_0031eb30_symbols_h
 #include "symbols.h"
@@ -13,8 +13,8 @@ void FUN_0031eb30(unsigned short *arg0)
     int b = arg0[1];
     int c = arg0[2];
     int lo = c & 0xF;
-    int hi = c & 0xF0;
     int lo4 = lo << 4;
+    int hi = c & 0xF0;
     int u0 = (lo << 8) + 8;
     long long *p = (long long *)g_1da2a98;
     int y;
