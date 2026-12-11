@@ -38,6 +38,29 @@ neighbour's string head (MATCHING-TIPS "Data ranges need not be 16-aligned"; 0x1
 objdiff may stay at 98-99% because a local template is `@7` in our object; `make verify` byte-identical is the match.
 
 ## D — branch layout (dead blocks, branch-likely, shared returns, switch order)
+**Rule (b198 BE_schedule.c, the delay-slot filler; checked against the native source 2026-12-11).** For each branch, in this order:
+1. An instruction of the branch's own block that the scheduler left for the slot goes in. Nothing else happens.
+2. Otherwise, with optimisation on, the target block's first instruction is used:
+   - **The target has exactly one predecessor:** it is *moved* into the slot. The target loses it, so no duplicate is visible.
+   - **The target has two or more predecessors:** it is *copied* into the slot. The target keeps its own copy for the other ways in,
+     and the branch skips past it. That kept copy is the "dead" instruction at the head of the target.
+   - **A conditional branch becomes branch-likely (`beqzl`, `bnezl`, ...) in both cases.** An unconditional `b`/`j` stays as it is.
+   - If the instruction after the used one is a plain `b L`, the branch is retargeted straight to `L`.
+3. Otherwise a `nop`. That happens when `no_branch_likely` is on, the target's first instruction is itself a branch, a label or
+   pinned, or (b198 only) it is marked kind 5.
+
+**How to steer it from C:**
+- **Want branch-likely plus a duplicate (target has it, ours doesn't):** give the target block a second predecessor. Make two
+  paths reach the same code: a shared tail (`goto` or the same statement after an if/else), a loop head also reached by `continue`, or
+  a `break` into code that the fall-through also reaches.
+- **Want a moved slot (target has no duplicate, ours does):** give the target block only one way in. Duplicate the shared tail into
+  each branch, use `return` in place of `break` + common exit, or split the `||`.
+- **Want a nop or a plain branch (target has no branch-likely):** `#pragma no_branch_likely on` around the function. Or make the
+  branch's own block supply an independent instruction (rule 1): an assignment the branch doesn't depend on, placed just before the
+  `if`.
+- **Want branch-likely but have a nop:** the target's first instruction is blocked (a label or call there, or it depends on the
+  branch). Reorder the statements at the head of the target.
+- The branch-likely forms in "Control-flow idioms" (MATCHING-TIPS) are all instances of this rule.
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
   `#pragma pop` and start from there (the hint gives the differing words before and after, built through gap.sh; MATCHING-TIPS "Per-function pragmas").
 - Sweep 2026-11-25 (19 D rows improved): `no_branch_likely on` (5) and `opt_repositioncode on` (4) are the usual levers for the
@@ -48,11 +71,33 @@ objdiff may stay at 98-99% because a local template is `@7` in our object; `make
 - `beqz a; move; b else-part` at the top = `switch (a & 0xff) { case 0: ...; return; }` then the other path (FUN_00180c40).
 - Tail `beqzl v0; li sN,-1; move v0,sN` = `x = call() ? x : -1; return x;` (FUN_001890f0).
 - 0x19C100 (9 forms) and 0x189E10 were studied in pass 5 without success: the dead blocks there did not appear from any form tried.
-- Mechanics (b198 BE_schedule.c): a delay slot takes the branch block's own instruction, else the target's first instruction, moved
-  if the branch is the target's only predecessor and copied (branch-likely) otherwise. A leftover dead copy means the target block has
-  another way in: change the predecessor count (return/break, shared tail).
 
 ## E — load/store scheduling around adjacent globals
+**Rule (b198 Scheduler.c, list scheduling per basic block; checked against the native source 2026-12-11).**
+- It runs twice: before colouring (registers still virtual) and after.
+- Of the instructions whose inputs are ready, the scheduler takes the first in **source order**, unless a later one is strictly
+  better by, in this order:
+  1. it has reached its latest start cycle while the current pick has not;
+  2. it uncovers more successors (instructions that wait only on it);
+  3. it has a greater height (longer path to the end of the block);
+  4. *before colouring only*, its class is lower: move < no-result (stores, branches) < other arithmetic < load < result-from-nothing
+     (`lui`/`li`).
+- **A tie keeps statement order.** When a register class is full before colouring, all of this is replaced by "take the
+  instruction that frees the most registers".
+- **Memory:** two accesses to *different named globals* never depend on each other (alias analysis), so their order is free and
+  decided by the rules above. An access through a pointer, or to a global that may be aliased (address taken, array, struct accessed
+  through a pointer), is ordered against the accesses it may alias. Volatile accesses keep their order.
+
+**How to steer it from C:**
+- **Two stores to different globals in the wrong order:** swap the two statements (equal height and class, so source order
+  decides).
+- **A load placed too early or too late:** change what depends on it. A load whose value feeds a longer chain has greater height and
+  goes first. Splitting `a = b = 0` or merging it changes which store "uncovers" the other.
+- **A reload after a store:** the store and the load may alias. Write through the struct member rather than a pointer, or the
+  target writes through a pointer here (then so must we).
+- **Order differs only before colouring** (a `lui` or `li` sinks next to its use): rule 4. A constant used once is class 4 and goes
+  last among ties.
+- For struct globals, use the struct member (`g_sides[0].field`), never an alias symbol inside the struct.
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
   `#pragma pop` and start from there (the hint gives the differing words before and after, built through gap.sh; MATCHING-TIPS "Per-function pragmas").
 - Sweep 2026-11-25 (13 E rows improved): `opt_propagation off` (3), `no_branch_likely on`, `opt_common_subs off`. For store/load order that
@@ -62,31 +107,43 @@ The target loads/stores neighbouring globals in a different order, or reloads on
   not crack with all 32 subsets of five globals: then the order comes from statement order, not volatility).
 - Statement order and chained assignment (`a = b = 0`) change the store order; a call result in a local first lets CW reload a global
   after the call (FUN_00178170).
-- Globals that are fields of one struct: use the struct member (`g_sides[0].field`), never an alias symbol inside the struct.
-- Mechanics (b198 Scheduler.c): equal-priority instructions keep source order, and stores to different globals never conflict, so
-  statement order decides their order; a load goes after a move/arithmetic of the same height.
 
 ## F — loop / register allocation
+**Rule (b198 Coloring.c, Chaitin colouring per register class; checked against the native source 2026-12-11).**
+1. **Simplify.** Virtual registers are numbered in **creation order** (roughly the order their first definition appears in the IR,
+   which follows source order). Simplify scans them by number, low to high, and pushes each one whose degree is below the number of
+   registers onto a stack. It repeats until none is left. When only high-degree ones remain, the one with the lowest cost/degree is
+   pushed as a spill candidate (loop-weighted use count; compared in x87 precision).
+2. **Select.** The stack is popped, so the **last-created register is coloured first**. Each gets the **lowest-numbered register**
+   that no already-coloured neighbour holds. The set of usable registers starts with the scratch registers and grows one at a time
+   in the class's allocation order (s-registers after the scratch ones) when nothing fits.
+3. **Consequence:** among values live at the same time, the earliest-created one ends up in the highest register (s2 > s1 > s0,
+   t-regs likewise). Coalesced moves share a node; a value never live across a call stays in a scratch register.
+
+**How to steer it from C:**
+- **Two values with swapped registers:** swap the order in which they are first *assigned* (not declared). The value whose first
+  assignment comes later gets the lower register. This gave 0x314AB0 its full register match, where declaration order had no effect.
+- **Declaration order matters only when it changes creation order:** initialised declarations are assignments, so
+  `int a = x, b = y;` vs `b` first swaps them (0x31EB30 matched this way: `hi` declared after `lo4`; FUN_00163500 `*s, *d`).
+  scripts/declsweep.py tries this mechanically.
+- **A value is in an s-register where the target has a t-register, or the reverse:** it is (or isn't) live across a call. Move its
+  computation after the call, or keep a copy across it.
+- **Saved registers wrong inside a loop:** move the loop body into a `static inline` helper called from the loop
+  (`static inline void pad_update(unsigned char i)`, 0x17D2E0: s0/s1/s2 fixed, 82.5% -> 96.2%). The inlined copy creates its
+  temporaries at the call site, which changes the creation order.
+- **Extra temporary in a register:** CSE or copy propagation created (or merged) a value. `#pragma opt_common_subs off` (6 F rows)
+  or `opt_dead_assignments off` changes which values exist.
+- **Residue:** b198 reads an uninitialised operand flag (stack residue), so a register-only difference can be layout, not C. Run
+  `python3 -I scripts/ubprobe.py ADDR` before spending attempts. The 2026-12-11 run found no parked row that matches by
+  residue alone.
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
   `#pragma pop` and start from there (the hint gives the differing words before and after, built through gap.sh; MATCHING-TIPS "Per-function pragmas").
 - Sweep 2026-11-25 (15 F rows improved): `opt_common_subs off` (6) is the main lever for register-rotation-only rows, then
   `opt_dead_assignments off`.
-- **Order of first assignment, not declaration, is what CW colours int locals by** (first assigned gets the high register): reordering
-  the statements `x0, y0, w = o->w, h = o->h, x1, y1` gave 0x314AB0 its full register match where declaration order had no effect;
-  0x330D40 likewise got descending s-regs in declaration order and reversing the declarations did not reverse them. Reorder the first
-  assignments (or the statements that start each live range) before permuting declarations.
-- **Saved registers wrong inside a loop: move the loop body into a `static inline` helper** called from the loop
-  (`static inline void pad_update(unsigned char i)`, 0x17D2E0: s0/s1/s2 fixed, 82.5% -> 96.2%). The inlined copy gets its own
-  live ranges, which changes the colouring the way no declaration order does.
-- Declaration order of locals can decide saved-register order where all are assigned together (`*s, *d` vs `*d, *s` swapped s0/s1,
-  FUN_00163500); try it after the first-assignment order.
 - Pointer vs index loops: `do { } while (i < N)` with an index matched where pointer increments needed more instructions (FUN_0031ff10);
   a pointer type change cracked FUN_00309710; one statement split cracked FUN_00148890 and siblings.
 - A rolled small constant-count loop with stray nops before `bnez` = `#pragma opt_unroll_loops off` (FUN_00197950).
 - Register-only rows go to the parked permuter first.
-- Mechanics (b198 source, MATCHING-TIPS "How b198 decides"): the latest-created value is coloured first and takes the lowest free
-  register, so earlier first assignments end up in higher registers. A register-only residue can also come from b198's stack residue
-  (layout, not C): `scripts/ubprobe.py ADDR` before spending attempts.
 
 ## G — g_sides accessors
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
