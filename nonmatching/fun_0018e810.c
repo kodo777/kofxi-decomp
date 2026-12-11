@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.5%: same size now; else-branch p = (int *)((int)&g_charRes[0].f78 + off) (int add, not char* add) defeats CW's CSE and gives the target's lui/addiu g_charRes+0x78 + addu s0,v1,s1 recompute (94.6 -> 98.5%). Only s-regs left: target s1=off s2=s/id s3=r, ours s1=r s2=off s3=s/id (plus a0/a1 swap for (u16)a and (u8)s at the top). Next: local declaration order (off/s/r), s as int, r computed before off, permuter */
+/* NON-MATCHING best attempt: best 99.1%: int s = (unsigned char)file_findFreeCharResSlot(); off = (unsigned char)s * 0x98 fixes the a0/a1 swap and the case-2 move a1,s2 (98.5 -> 99.1%). Only an s-reg rotation left: target s1=off s2=s/id s3=r, ours s1=r s2=off s3=s/id (residue probe says part of this may be stack-residue layout). Tried with no effect: local declaration order (3 orders), u16 index local for (u16)a; off before the g_9bbc40 store breaks scheduling (94.4%). Next: permuter on the 99.1% source */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define file_findCachedCharaData FUN_0032d2a0_shared_h
 #include "symbols.h"
@@ -18,19 +18,21 @@ extern void file_parseCharResSections(int a, int b);
 int FUN_0018e810(int a)
 {
     char buf[64];
-    unsigned char *slot;
     int off;
-    unsigned char s;
+    int s;
     CharRes *r;
+    unsigned char *slot;
     int *p;
     unsigned short id;
+    unsigned short i;
     int v;
 
-    s = file_findFreeCharResSlot();
-    slot = &g_charSlot[(unsigned short)a];
+    s = (unsigned char)file_findFreeCharResSlot();
+    i = a;
+    slot = &g_charSlot[i];
     if (*slot == 0xFF) {
-        g_9bbc40[(unsigned short)a] = s;
-        off = s * 0x98;
+        g_9bbc40[i] = s;
+        off = (unsigned char)s * 0x98;
         r = (CharRes *)((char *)g_charRes + off);
         switch (ST(r)) {
         case 0:
