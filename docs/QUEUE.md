@@ -724,7 +724,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 712 | 0x307f20 | stage_parseSection2 | 160 | leaf | - |  | matched | src/fun_00307a00.c |
 | 713 | 0x308480 | stage_parseSection8 | 160 | leaf | - |  | matched | src/fun_00307a00.c |
 | 714 | 0x330180 | menu_slideItemOut | 160 | leaf | - |  | matched | src/fun_00330180.c |
-| 715 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | parked | parked tier 20261127-222810: 97% (structural 2 non-register, 0 register of 40 words) -> permuter / batch note: best 97.0%: 'if (mode!=8) return v;' then 'switch (o0) { case 2: return v; }' (one-case switch) gives target's beql for o0 (90.5->97.0). Only diff left: o1==11 test is beql v0,v1,ret / move v0,a1 (threaded to the jr) where target has beq to the shared move + nop. Tried same 97.0%: o1 as 'if (o1==11) {} else if (...)', o1 as switch {case 11: break; default: ...}. Untried: per-function '#pragma opt_repositioncode on' or 'no_branch_likely' only around... (needs function-wide; would also lose o0's beql), o1 test as its own one-case switch with 'return v' moved after, permuter (2 words) |
+| 715 | 0x33aaa0 | FUN_0033aaa0 | 160 | leaf | - |  | matched | src/fun_0033aaa0.c |
 | 716 | 0x342800 | scene_GalleryUnlockClearEntry | 160 | leaf | - |  | matched | src/fun_00342800.c |
 | 717 | 0x3428a0 | scene_GalleryUnlockAll | 160 | leaf | - |  | matched | src/fun_003428a0.c |
 | 718 | 0x356b80 | challenge_judgeSurvive15Hp0 | 160 | leaf | - |  | matched | src/fun_00356b80.c |
