@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.6% (saved, unchanged); this session: optsweep opt_propagation off on the saved code gave only 77.2% objdiff (adds a loop-entry guard slti/beqz, target is a do-while shape) - drop it. Writing the clamp as r = (r + tr > 255) ? 255 : r + tr (divides first, tint added inside the clamp) gives the target's add-right-before-each-clamp order and the sum registers (t6 r, t5 g, t4 b, i in $9) match, 83.4%; what's left is register shifts: target tg/tr/tb = a0/a1/v1, multiplier 0x8421085 in v0, 255 in s2, 0x80000000 in t7, src a3, dst a2; ours keeps v0 as a loop temp so everything moves up one, and the loop schedules srl 5/andi b before srl 10 (target: srl 10, srl 5, andi r,g,b). A static inline loop-body helper gave identical code (83.4%). Next: combine the in-clamp form with the saved attempt's other shapes, then the permuter */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order swap5 gives 87.65% (was 87.59% as saved); best 87.6% (saved, unchanged); this session: optsweep opt_propagation off on the saved code gave only 77.2% objdiff (adds a loop-entry guard slti/beqz, target is a do-while shape) - drop it. Writing the clamp as r = (r + tr > 255) ? 255 : r + tr (divides first, tint added inside the clamp) gives the target's add-right-before-each-clamp order and the sum registers (t6 r, t5 g, t4 b, i in $9) match, 83.4%; what's left is register shifts: target tg/tr/tb = a0/a1/v1, multiplier 0x8421085 in v0, 255 in s2, 0x80000000 in t7, src a3, dst a2; ours keeps v0 as a loop temp so everything moves up one, and the loop schedules srl 5/andi b before srl 10 (target: srl 10, srl 5, andi r,g,b). A static inline loop-body helper gave identical code (83.4%). Next: combine the in-clamp form with the saved attempt's other shapes, then the permuter */
 #include "symbols.h"
 
 extern void FUN_001017f0(void *, void *);
@@ -12,8 +12,8 @@ void FUN_0032dc80(unsigned short *pal, unsigned int tint)
     int tg, tr, tb;
     int r, g, b;
     unsigned int c;
-    unsigned short *src;
     unsigned int *dst;
+    unsigned short *src;
 
     if (g_1da4780 != (int)pal || tint != g_1dcf398) {
         tr = (tint & 0xff0000) >> 16;

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.0% (unchanged). Parked phase 2, 3 attempts: (1) optsweep hint #pragma no_branch_likely on is WRONG here: target uses beqzl for both g_9cb280 tests, pragma gives beqz+nop, 78.6%. (2) (int)(((pc&0xff000000)>>24)+1)>>1 and (int)((pc&0xff)+1)>>1 now give sra like target (colour fields signed after +1), but scheduling shifted: 82.5%. Same attempt: ty via local t=y*16+0x7100 inside the if: CW still folds 0x7100-0x8000 to -0xf00 (target keeps addiu +0x7100 then addiu -0x8000 = the 6 missing words, 1664 vs 1688 bytes). (3) static inline scaleY(y*16+0x7100) helper: still folded, 82.5%. Open: find what stops the +0x7100/-0x8000 fold (maybe the 0x7100 add happens at a different type or the value goes through memory); target also computes sx1=x1*16+0x6c00 after the first ty (into s4), p in a0. */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 84.28% (was 82.98% as saved); best 83.0% (unchanged). Parked phase 2, 3 attempts: (1) optsweep hint #pragma no_branch_likely on is WRONG here: target uses beqzl for both g_9cb280 tests, pragma gives beqz+nop, 78.6%. (2) (int)(((pc&0xff000000)>>24)+1)>>1 and (int)((pc&0xff)+1)>>1 now give sra like target (colour fields signed after +1), but scheduling shifted: 82.5%. Same attempt: ty via local t=y*16+0x7100 inside the if: CW still folds 0x7100-0x8000 to -0xf00 (target keeps addiu +0x7100 then addiu -0x8000 = the 6 missing words, 1664 vs 1688 bytes). (3) static inline scaleY(y*16+0x7100) helper: still folded, 82.5%. Open: find what stops the +0x7100/-0x8000 fold (maybe the 0x7100 add happens at a different type or the value goes through memory); target also computes sx1=x1*16+0x6c00 after the first ty (into s4), p in a0. */
 #include "symbols.h"
 
 extern void FUN_0010cee0();
@@ -17,17 +17,17 @@ typedef struct {
 /* FUN_0031d8f0 0x31D8F0, 1696 bytes */
 void FUN_0031d8f0(T31d8 *a)
 {
-    int x0, x1, y0, y1;
-    float f;
-    int t5;
-    int c0, c1, c2, c3;
-    int u0, v0, u1, v1;
-    int sx0, sx1;
-    int ty;
-    long long *p;
-    unsigned int fl = a->p24;
-    float fx = a->p14;
     float fy = a->p18;
+    float fx = a->p14;
+    unsigned int fl = a->p24;
+    long long *p;
+    int ty;
+    int sx0, sx1;
+    int u0, v0, u1, v1;
+    int c0, c1, c2, c3;
+    int t5;
+    float f;
+    int x0, x1, y0, y1;
 
     if (!(fl & 1)) {
         x0 = fx - a->p1c * a->p38;

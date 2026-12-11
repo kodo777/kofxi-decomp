@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.6% (saved attempt kept): named ty/ty2/sy1/sy2 computed at inner-loop top + x2 assigned in the vis compares ((x2 = x + stepX) < 0) and ternaries g_9cb280 ? sy1 : ty: frame becomes 0x230 like target and size 2248 (target 2264) but 83.9%, hdr/nx/ny regs shift (s0 nx -> a2). Adding #pragma opt_propagation off on top: 70.0%, frame 0x2b0 (worse). Next: keep the named-var shape (fixes frame) and fix the nx/ny/hdr register assignment, e.g. read a->hdr->nx/ny directly or move the named-var block inside if (vis) */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order swap2 gives 85.86% (was 85.61% as saved); best 85.6% (saved attempt kept): named ty/ty2/sy1/sy2 computed at inner-loop top + x2 assigned in the vis compares ((x2 = x + stepX) < 0) and ternaries g_9cb280 ? sy1 : ty: frame becomes 0x230 like target and size 2248 (target 2264) but 83.9%, hdr/nx/ny regs shift (s0 nx -> a2). Adding #pragma opt_propagation off on top: 70.0%, frame 0x2b0 (worse). Next: keep the named-var shape (fixes frame) and fix the nx/ny/hdr register assignment, e.g. read a->hdr->nx/ny directly or move the named-var block inside if (vis) */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
 #undef FUN_001014c8
@@ -43,8 +43,8 @@ void FUN_00312cb0(SprArg *a)
 {
     SprHdr *hdr = a->hdr;
     unsigned char nx = hdr->nx;
-    unsigned char ny = hdr->ny;
     int w = hdr->w;
+    unsigned char ny = hdr->ny;
     int h = hdr->h;
     char *src = (char *)hdr + hdr->ofs;
     int stride;

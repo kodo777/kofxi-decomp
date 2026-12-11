@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.3%: optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off took 87.6% -> 91.3% (saved file has it). Saved code is 91.2%: moving 'unsigned int col' to the last local declaration puts col in a0 as in target (fixes all ori a0 lines); but the saved zero chain v[8].c=0; v[11]=v[10]=v[9]=v[8].c reloads v[8] (+1 insn) - next step: revert that to 'v[8].c=0; v[11].c=v[10].c=v[9].c=0;' (the 91.3% form) and keep the col move. Chain v[11]=v[10]=v[9]=v[8]=0 and col=MEMS(s0e) reuse changed nothing. Remaining: target keeps 0 in v0 (move v0,zero) for cc/dc/ec stores; v[10].x swc1 0xd0 before first div.s; FP regs t0/t1 f4/f7 (ours f3/f2) and t0..t3 int regs (ours a4..a7) */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 92.79% (was 91.18% as saved); best 91.3%: optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off took 87.6% -> 91.3% (saved file has it). Saved code is 91.2%: moving 'unsigned int col' to the last local declaration puts col in a0 as in target (fixes all ori a0 lines); but the saved zero chain v[8].c=0; v[11]=v[10]=v[9]=v[8].c reloads v[8] (+1 insn) - next step: revert that to 'v[8].c=0; v[11].c=v[10].c=v[9].c=0;' (the 91.3% form) and keep the col move. Chain v[11]=v[10]=v[9]=v[8]=0 and col=MEMS(s0e) reuse changed nothing. Remaining: target keeps 0 in v0 (move v0,zero) for cc/dc/ec stores; v[10].x swc1 0xd0 before first div.s; FP regs t0/t1 f4/f7 (ours f3/f2) and t0..t3 int regs (ours a4..a7) */
 #include "symbols.h"
 #include "scene.h"
 
@@ -29,15 +29,15 @@ extern int challenge_isFlag8000Set(void);
 #pragma opt_addtogetherconstantpartsoftreeexpressions off
 void FUN_0018f8d0(int side, int idx)
 {
-    GV v[12];
-    int i;
-    float t0, t1, ex, ey, x0, y0, y1, d, z;
-    unsigned char al;
-    unsigned char sel;
-    short sa, sb;
-    GV *p;
-    float e;
     unsigned int col;
+    float e;
+    GV *p;
+    short sa, sb;
+    unsigned char sel;
+    unsigned char al;
+    float t0, t1, ex, ey, x0, y0, y1, d, z;
+    int i;
+    GV v[12];
 
     if (challenge_isFlag8000Set() != 0) return;
     sel = *(idx + ((unsigned char *)&g_sides[0].b28 + side * 0x248));

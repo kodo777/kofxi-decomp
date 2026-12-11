@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.1%: structure identical, only s-reg permutation left (target s1=sub s2=a/in/i*2 s3=i*2 s4=entry s5=xx/k; ours s1=a/in/xx/k s2=entry s3=sub s4/s5=i*2) plus k-loop arg schedule. Tried this round: static inline drawText(x,y,str) wrapper for the loop calls 89.5% (inline args evaluated right-to-left, extra sext of x); local declaration order i/s/in/t/e/xx/k no change 94.1%; e->s. member access without s pointer local 93.9%. Untried: register keyword, k as int/short, pointer locals for &g_363888[i]/&g_363890[i], permuter. Earlier: y offset as static inline short calcY() computed once for both header calls and calcY(g_363890[i]+6) in the loop fixed size (2864) and the ternary/sext shape; slti at vs v0 in case 0x11 left. */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 94.52% (was 94.03% as saved); best 94.1%: structure identical, only s-reg permutation left (target s1=sub s2=a/in/i*2 s3=i*2 s4=entry s5=xx/k; ours s1=a/in/xx/k s2=entry s3=sub s4/s5=i*2) plus k-loop arg schedule. Tried this round: static inline drawText(x,y,str) wrapper for the loop calls 89.5% (inline args evaluated right-to-left, extra sext of x); local declaration order i/s/in/t/e/xx/k no change 94.1%; e->s. member access without s pointer local 93.9%. Untried: register keyword, k as int/short, pointer locals for &g_363888[i]/&g_363890[i], permuter. Earlier: y offset as static inline short calcY() computed once for both header calls and calcY(g_363890[i]+6) in the loop fixed size (2864) and the ternary/sext shape; slti at vs v0 in case 0x11 left. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_NameEntryInsertRecord FUN_0017cff0_shared_h
 #define scene_NameEntryCheckBannedName FUN_0017d260_shared_h
@@ -57,13 +57,13 @@ static inline short calcY(short y)
 /* FUN_0017c4c0 0x17C4C0, 2864 bytes */
 void FUN_0017c4c0(int a)
 {
-    NameSub *s;
-    unsigned char i;
-    NameEnt *e;
-    unsigned short in;
-    int t;
-    short xx;
     unsigned char k;
+    short xx;
+    int t;
+    unsigned short in;
+    NameEnt *e;
+    unsigned char i;
+    NameSub *s;
 
     i = a;
     e = &g_9bb6d0[i];
