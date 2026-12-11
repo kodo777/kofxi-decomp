@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.7%: fixed y store order (y[0]=y[2]=y, y[1]=y[3]=y+h), q computed+stored BEFORE ox/oy (90->98.7), q->x[i]/q->y[i] indexing, 2nd expr a*s+b*c (fixes mtc1 order). Remaining: reg allocation only - ox/oy/strength-reduced ptr s4/s3/s5 vs target s5/s4/s3, sin/cos results fs0/fs1 swapped. Untried: float decl order with this layout, ox/oy decl/placement inside loop scope, explicit ptr with new layout */
+/* NON-MATCHING best attempt: best 99.0%: parked phase 2026-12-12: float decl 'float s, c;' fixed sin/cos fs1/fs0 (98.7->99.0); explicit 'int *p' loop (p[0]/p[4], for(i=0,p=q->x;..;i++,p++)) same 99.0. Remaining: register colouring only, not the scheduler (rule E does not apply: instruction order is identical) - loop ptr s5 vs target s3, ox/oy s4/s3 vs s5/s4, tail temp a0 vs a2. Tried decl orders of p (before i: ox/oy right but q/p swap s0/s1, 98.0/98.8; after i or after ox/oy: 99.0). Untried: tail temp a2 hint (some value live/reused), ptr to y half (p=q->y, p[-4]), do-while, pragma optsweep settings */
 #include "symbols.h"
 
 extern float math_cosDeg(int a);
@@ -20,8 +20,9 @@ void FUN_00302f50(int x, int y, int p2, unsigned w, unsigned h, int p5, int p6, 
 {
     Quad *q;
     int i;
+    int *p;
     int ox, oy;
-    float c, s;
+    float s, c;
 
     q = &g_1cb0d00[g_1cb0c68];
     q->x[0] = q->x[1] = x;
@@ -32,16 +33,16 @@ void FUN_00302f50(int x, int y, int p2, unsigned w, unsigned h, int p5, int p6, 
     oy = y + (h >> 1);
     s = math_sinDeg(ang);
     c = math_cosDeg(ang);
-    for (i = 0; i < 4; i++) {
+    for (i = 0, p = q->x; i < 4; i++, p++) {
         int a, b;
-        q->x[i] -= ox;
-        b = q->y[i] - oy;
-        q->y[i] = b;
-        a = q->x[i];
-        q->x[i] = (unsigned)(a * c - b * s + 0.5);
-        q->y[i] = (unsigned)(a * s + b * c + 0.5);
-        q->x[i] += ox;
-        q->y[i] += oy;
+        p[0] -= ox;
+        b = p[4] - oy;
+        p[4] = b;
+        a = p[0];
+        p[0] = (unsigned)(a * c - b * s + 0.5);
+        p[4] = (unsigned)(a * s + b * c + 0.5);
+        p[0] += ox;
+        p[4] += oy;
     }
     q->w = w;
     q->h = h;
