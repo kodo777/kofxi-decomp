@@ -922,7 +922,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 910 | 0x155da0 | scene_change | 32 | scene-d1 | - |  | matched | src/scene_change.c |
 | 911 | 0x1a0530 | setSceneId | 48 | scene-d1 | - |  | matched | done before the queue existed |
 | 912 | 0x14d1f0 | slots_releaseAll | 176 | scene-d1 | calls3 | 0014ca70 001b9280 001bb010 | matched | src/fun_0014d1f0.c |
-| 913 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | parked | parked tier 20261126-142500: 86.8% -> 88% (gain) / batch note: best 88.0%: b = (Blk *)mem_setWords(&g_92f7c0, 0, 0x20202) (return value) beats b = &g_92f7c0 (86.8): loops match, tail uses v0 instead of s0 (frame 0x10 vs 0x20). #pragma opt_propagation off around the whole function gives the exact s0 tail (lui/addiu s0 before the call, sw via s0) but breaks both loops (index reg form); the same pragma on a static inline helper holding the tail is ignored (const-propagated again). opt_reverseloops on breaks the first loop. Try next: opt_propagation off with loops rewritten (pointer loops) to match under it, or a non-inline-able tail structure that keeps b live across the call (b used after via a second var) |
+| 913 | 0x155a10 | task_initPool | 320 | scene-d1 | calls1 | mem_setWords | matched | src/fun_00155a10.c |
 | 914 | 0x31e7f0 | gfx_setFadeColors | 48 | scene-d1 | - |  | matched | src/fun_0031e7f0.c |
 | 915 | 0x19b790 | gfx_loadFixFont | 112 | scene-d1 | calls4,rodata1 | 0019b800 0019f320 0019f330 0019f750 | matched | src/fun_0019b790.c |
 | 916 | 0x178450 | result_clearFlag | 16 | scene-d1 | - |  | matched | src/fun_00178450.c |
