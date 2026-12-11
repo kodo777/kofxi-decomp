@@ -176,7 +176,7 @@ segments:
       - [0x3E2D0, c, fun_0013e1d0]   # game
       - [0x3E7C0, c, fun_0013e6c0]   # game
       - [0x3E7F0, c, fun_0013e6f0]   # game
-      - [0x3E850, asm, game_13e750]   # game
+      - [0x3E850, c, fun_0013e750]   # game
       - [0x3E8F0, c, fun_0013e7f0]   # game
       - [0x3E950, c, fun_0013e850]   # game
       - [0x3E9B0, c, fun_0013e8b0]   # game
