@@ -1342,7 +1342,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1330 | 0x13afc0 | scene_OrderSelectDebugLoop | 80 | rest | calls3 | scene_change 00171b30 00175ee0 | matched | src/fun_0013afc0.c |
 | 1331 | 0x13cee0 | com_applyInput | 80 | rest | calls2 | 0016a220 00171ab0 | matched | src/fun_0013cee0.c |
 | 1332 | 0x13e4f0 | com_getGuardDecisionTime | 80 | rest | calls1 | 0018dcc0 | matched | src/fun_0013e1d0.c |
-| 1333 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | parked | parked tier 20261126-042500: 96.8% (register 7/17) -> permuter / batch note: best 96.8%: #pragma push/opt_common_subs off/pop around the original q=p+1; return (char*)(q+*p)+q[idx]; takes 85% -> 96.8% (7 register-only words: ours a0=n,a1=q,v0/v1 swapped in tail; target a1=n,a0=q, final addu v0,v0,v1). With the pragma, n=*p as a separate first local and char *base=(char*)(q+*p); return base+q[idx]; give identical code (no gain). Register-only: permuter candidate with the pragma kept |
+| 1333 | 0x141ca0 | FUN_00141ca0 | 80 | rest | calls1 | 0018d890 | matched | src/fun_00141ca0.c |
 | 1334 | 0x142270 | actor_getOwnerActor | 80 | rest | calls2 | 001635f0 00189fe0 | matched | src/fun_00142270.c |
 | 1335 | 0x145040 | bullet_cmdSetMemberExtraJump | 80 | rest | calls1 | 00162fc0 | matched | src/fun_00145040.c |
 | 1336 | 0x145460 | bullet_cmdSetOwnerVar | 80 | rest | calls1 | 00142270 | matched | src/fun_00145460.c |
