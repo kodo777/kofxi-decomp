@@ -15,6 +15,13 @@ R=$(cd "$(dirname "$0")/.." && pwd)
 INA=$(realpath "$IN"); OUTA=$(realpath -m "$OUT")
 [ "$INA" != "$OUTA" ] || die "input and output are the same file"
 [ -f "$R/tools/compilers/$B/mwccps2.exe" ] || die "unknown compiler build '$B' (tools/compilers/$B/mwccps2.exe)"
+# MWCC=native (optional backend, 2026-12-11; docs/PRIOR-ART-2.md): tools/compilers/$B/mwccps2.native, the native build of sozud/mwcc-decomp,
+# run directly instead of mwccps2.exe through wibo. Only for sweeps and the permuter: make verify keeps the exe (MWCC unset or exe).
+case "${MWCC:-exe}" in
+  exe) ;;
+  native) [ -x "$R/tools/compilers/$B/mwccps2.native" ] || die "MWCC=native: no tools/compilers/$B/mwccps2.native (docs/TOOLS.md 'Native compiler')";;
+  *) die "MWCC must be exe or native (got '$MWCC')";;
+esac
 if [ -e "$OUTA" ] && [ "$(head -c 4 "$OUTA" | od -An -c | tr -d ' ')" != '177ELF' ]; then die "'$OUT' exists and is not an ELF object; refusing to overwrite"; fi
 [ $# -eq 0 ] && set -- -O4,p
 # splat's include/macro.inc (glabel/jlabel/dlabel/endlabel/nonmatching...) when it exists, else the minimal one used by calib/gap
@@ -44,6 +51,10 @@ if [ "$FL" -gt 0 ] && [ "$SZ" -lt "$FL" ] && ! { [ -f "$R/config/size_small.txt"
   { cat "$INA"; printf '/*%s*/\n' "$(printf '%*s' $((N > 5 ? N - 5 : 0)) '' | tr ' ' x)"; } > "$T"; mv -f "$T" "$R/build/szf/$REL"
   INL=$L2/$REL; fi
 n=$#; while [ "$n" -gt 0 ]; do a=$1; shift; case "$a" in "$R"/*) a=$L${a#"$R"};; esac; set -- "$@" "$a"; n=$((n-1)); done
-exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" --mwcc-path "$L/tools/compilers/$B/mwccps2.exe" \
-  --use-wibo --wibo-path "$L/tools/bin/wibo" --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
+# the compiler (no spaces in $L: a fixed-length /tmp path, so the unquoted word split below is safe)
+# MWCC_UB_FILL (native only): the value the native uses where b198 reads stack residue (operand=0x.. etc., mwcc-decomp include/compiler/ub_probe.h)
+UBF=; if [ "${MWCC:-exe}" = native ]; then CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.native"; UBF=${MWCC_UB_FILL:+MWCC_UB_FILL=$MWCC_UB_FILL}
+else CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.exe --use-wibo --wibo-path $L/tools/bin/wibo"; fi
+exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" $UBF timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" $CCARGS \
+  --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \
   --macro-inc-path "$MACRO" --asm-dir-prefix "$L" -i "$L/calib/gap" -lang c -sdatathreshold 0 "$@" </dev/null

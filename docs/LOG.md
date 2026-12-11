@@ -1425,3 +1425,13 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   the flatpak's seccomp kills the i386 harness (SIGSYS), so compare runs on the host: either the whole batch on the host through
   /proc/<pid>/root (untested, PCSX2 not running) or run --no-compare in the sandbox + report on the host. Selftest 8 checks PASS.
 - 2026-12-10 match FUN_0034fce0 (parked, 96.8%): `#pragma optimization_level 4`/`reset` inside the push/pop (99.1%), loop indexed `((E0 *)h)[i]` with no pointer induction variable (fixes init/increment order, 100% objdiff), and `> 99` instead of `>= 100` (slti at, not v1: image MATCH).
+- 2026-12-11 Prior art round 2 -> docs/PRIOR-ART-2.md. sozud/mwcc-decomp's native mwccps2 b198 built locally from our exe (digest
+  matches; lld absent, three local edits in the clone's native_glue.py for GNU ld) into tools/compilers/<b198>/mwccps2.native;
+  gap.sh got an optional `MWCC=native` (+ `MWCC_UB_FILL`), the exe stays the reference. scripts/nativecheck.py over 2840 objects (all
+  units + saved attempts): 2774 identical, 62 differ (register allocation), 4 native crashes (IRO_UnpromoteTypesLinear missing): not
+  proven, so not used for sweeps/permuter. Cause of the 62: b198 leaves an operand's rclass/flags as stack residue and copy
+  propagation tests flags & 8; scripts/ubprobe.py records the exe's residue under ptrace and replaying it into the native reproduces
+  58 of 62 exactly, and FUN_00159030 at pads 930/2000 (residue words 0x6c23.. vs 0x6c26..). This is our env/argv/size sensitivity.
+  Groups F/D/E mechanics from the source (colouring order, scheduler tie-breaks, delay-slot filler) added to MATCHING-TIPS.md and
+  PARKED-GROUPS.md; 8 new ideas from Raikaru/MWCCPS2-Matching-Techniques (no licence: summarised only); Kazarov's mwccps2-debugger
+  (GDB pass dumps, b210/2.4 only) and port.h macros noted. scripts/declsweep.py: declaration order x best pragma on parked rows.

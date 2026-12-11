@@ -48,6 +48,9 @@ objdiff may stay at 98-99% because a local template is `@7` in our object; `make
 - `beqz a; move; b else-part` at the top = `switch (a & 0xff) { case 0: ...; return; }` then the other path (FUN_00180c40).
 - Tail `beqzl v0; li sN,-1; move v0,sN` = `x = call() ? x : -1; return x;` (FUN_001890f0).
 - 0x19C100 (9 forms) and 0x189E10 were studied in pass 5 without success: the dead blocks there did not appear from any form tried.
+- Mechanics (b198 BE_schedule.c): a delay slot takes the branch block's own instruction, else the target's first instruction, moved
+  if the branch is the target's only predecessor and copied (branch-likely) otherwise. A leftover dead copy means the target block has
+  another way in: change the predecessor count (return/break, shared tail).
 
 ## E — load/store scheduling around adjacent globals
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
@@ -60,6 +63,8 @@ The target loads/stores neighbouring globals in a different order, or reloads on
 - Statement order and chained assignment (`a = b = 0`) change the store order; a call result in a local first lets CW reload a global
   after the call (FUN_00178170).
 - Globals that are fields of one struct: use the struct member (`g_sides[0].field`), never an alias symbol inside the struct.
+- Mechanics (b198 Scheduler.c): equal-priority instructions keep source order, and stores to different globals never conflict, so
+  statement order decides their order; a load goes after a move/arithmetic of the same height.
 
 ## F — loop / register allocation
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
@@ -79,6 +84,9 @@ The target loads/stores neighbouring globals in a different order, or reloads on
   a pointer type change cracked FUN_00309710; one statement split cracked FUN_00148890 and siblings.
 - A rolled small constant-count loop with stray nops before `bnez` = `#pragma opt_unroll_loops off` (FUN_00197950).
 - Register-only rows go to the parked permuter first.
+- Mechanics (b198 source, MATCHING-TIPS "How b198 decides"): the latest-created value is coloured first and takes the lowest free
+  register, so earlier first assignments end up in higher registers. A register-only residue can also come from b198's stack residue
+  (layout, not C): `scripts/ubprobe.py ADDR` before spending attempts.
 
 ## G — g_sides accessors
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /

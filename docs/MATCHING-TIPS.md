@@ -278,3 +278,30 @@ With `#pragma readonly_strings on` CW gives a literal of <= 4 bytes (terminator 
 over 16 bytes). The original stage_createTasks pool has its 2-byte " " at 0x3DD0D0 right after "LensFlare" (ends 0x3DD0CA), i.e. at 8
 alignment; `" \0\0\0"` (5 bytes) reproduces it. When a merged file's string pool is off by 4 after a 1..4-byte literal, pad that literal
 to 5 bytes with `\0`. scripts/filemerge.py does not do this yet (it writes the literal as text).
+
+## How b198 decides (from the decompiled compiler, sozud/mwcc-decomp; 2026-12-11, docs/PRIOR-ART-2.md)
+- **Register colouring** (Coloring.c): simplify walks virtual registers in creation order and the stack colours the **latest-created
+  value first**, each taking the lowest free register of its class (a class grows one register at a time, so s0 comes first). Values
+  created earlier get the higher registers: hence "first assigned gets the high register" and "reverse declaration order".
+- **Scheduling** (Scheduler.c): among ready instructions the choice is, in order: deadline reached, uncovers more successors, longer
+  critical path, then (before colouring) class: move < no register result < other < load; otherwise **source order**. Stores to
+  different globals do not alias, so they keep statement order: reorder the statements, not the declarations.
+- **Delay slots** (BE_schedule.c): an instruction from the branch's own block, else the target's first instruction, which is moved when
+  the branch is the target's only way in and **copied** otherwise (then a conditional branch becomes branch-likely), else a nop. A dead
+  copy left behind = the target block has another predecessor: change that count (return vs break, shared tail, explicit `return;`).
+- **Stack residue** (VReg.c, CopyPropagation301.c): b198 never writes two fields of a memory/immediate operand, and copy propagation
+  refuses a copy when any operand has bit 3 set there. The bit comes from a stale pointer, so it depends on the process layout (pad,
+  argv, file size). A register-only near miss can be this, not the C: `scripts/ubprobe.py ADDR` says whether some residue gives 100%.
+
+## Ideas from MWCCPS2-Matching-Techniques (b210 evidence; untested here unless noted)
+- **Give a new value to a dead existing local** instead of a fresh one, or updating in place, when float `add.s` operands come out
+  swapped; the arithmetic stays the same.
+- **Write the native signed `/` and `%`**, not the shift/correction sequence the compiler emits for them; tune the branch shape after.
+- **Compound update on a narrow cursor** (`unsigned short n; ... n /= 10;`) kept a digit loop's register where `n = n / 10` spilled.
+- **At one select site try all three**: ternary, if/else, switch on the boolean; a materialised `ready = (x == 1); if (ready)` is a
+  fourth shape.
+- **Name both address terms** (under `opt_propagation off`) when swapping `base + off` in the source does not swap the `addu`.
+- **Pragma and declaration order together**: a pair can work where each alone did not (scripts/declsweep.py tries this on parked rows).
+- **A same-file helper made `static`** (only where nothing else references it) removed an extra move/save in its caller: relevant to
+  merged files only.
+- Already swept on b198 with no effect on matched units: `opt_scalarize off`, `opt_loop_invariants on` (the default).

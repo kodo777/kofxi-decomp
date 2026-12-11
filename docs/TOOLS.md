@@ -394,3 +394,38 @@ PCSX2 RAM image taken at its entry through a PINE-armed EE hook, and diffs the R
 modes). PINE-side commands are stdlib only and run inside the PCSX2 flatpak (`flatpak enter`). `selftest` needs no emulator (fake PINE
 server). Batch: `scripts/fnstat/batch.py build|run|report` over scripts/fnstat/targets.tsv (26 functions; mx/rz/rn rounding modes;
 port-layer C in scripts/fnstat/rt/ps2lib.c). Details, flatpak steps and limits: docs/PORT-STATCHECK.md. Outputs in build/fnstat/ (gitignored; captures are 31 MB each).
+
+## Native compiler (MWCC=native; tools/compilers/mwcps2-3.0.1b198-051011/mwccps2.native; 2026-12-11)
+
+The native x86-64 build of mwccps2 b198 from sozud/mwcc-decomp (CC0). Optional, never the reference: `make verify` and every tool keep
+`mwccps2.exe` unless `MWCC=native` is set. On 2840 objects (every unit and saved attempt) it agrees with the exe on 2774, differs on 62
+(register allocation, from b198's stack residue) and crashes on 4 (`not implemented: IRO_UnpromoteTypesLinear`). Findings and plan:
+docs/PRIOR-ART-2.md.
+- **Setup** (local, gitignored; no download: our exe has the SHA-256 the build checks):
+  1. `git clone https://github.com/sozud/mwcc-decomp ~/re/prior-art/mwcc-decomp`;
+  2. `mkdir -p orig/PS2_3_0_1_b198 && cp <repo>/tools/compilers/mwcps2-3.0.1b198-051011/{mwccps2.exe,LMGR8C.DLL,LMGR326B.DLL} orig/PS2_3_0_1_b198/`;
+     `python3 tools/mwccps2/b198/get_orig.py` then only verifies the digests;
+  3. without lld (not installed here), three edits in the clone's `tools/mwccpsp/native_glue.py`:
+     - `LINK = [os.environ.get("NATIVE_LD", "-fuse-ld=lld"), "-lstdc++", "-lm"]`;
+     - the undefined-symbol regex `undefined (?:symbol: |reference to \`)(...)`;
+     - skip `-Wl,--error-limit=0` when the linker is bfd;
+  4. `NATIVE_LD=-fuse-ld=bfd python3 tools/mwccps2/b198/native_b198.py -j 8 -o build/PS2_3_0_1_b198/mwccps2` (clang, about 3 min);
+  5. `cp build/PS2_3_0_1_b198/mwccps2 <repo>/tools/compilers/mwcps2-3.0.1b198-051011/mwccps2.native`.
+- **gap.sh**:
+  - `MWCC=native` runs the native through mwccgap without wibo; everything else is unchanged (fixed environment, symlinks, size floor,
+    pads).
+  - `MWCC_UB_FILL=operand=0xN` (native only) sets the value the native uses for the residue (default 0).
+  - The native ignores the environment pad.
+- **`python3 -I scripts/nativecheck.py [-j N] [--set src|nonmatching|all] [--only GLOB] [--pad N,...]`** builds every file with both
+  backends and compares the objects (build/nativecheck/report.tsv; objects kept only for differences). Rerun it after rebuilding the native.
+- **`python3 -I scripts/ubprobe.py [ADDR ...] [-j N]`**: residue probe for parked rows.
+  - It records the exe's residue words under ptrace, with the same argv and environment as gap.sh. The two read sites are 0x4D006F and
+    0x4D00A4.
+  - It checks that replaying them into the native gives the exe's object.
+  - It then searches residues on bit 3 of the operand flags and scores each new object against the target.
+  - Verdicts: RESIDUE_MATCH (the attempt matches under some residue, so the C is right and the layout is not: scan pads/sizes with the
+    exe), RESIDUE_GAIN, NO_EFFECT, SKIPPED (replay did not reproduce the exe).
+  - Output in build/ubprobe/report.tsv.
+- **`python3 -I scripts/declsweep.py [ADDR ...] [-j N]`** tries a parked attempt's declaration order (block reversed, adjacent swaps)
+  plain and combined with the row's best single pragma from build/optsweep/parked_sweep.tsv. Builds go through gap.sh with the exe.
+  Report in build/declsweep/report.tsv, the best source in build/declsweep/<unit>/best.c.
