@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: only register allocation differs (loop counter a1 vs target a3, temps a2/a0 vs t0/a2); tried i decl order, per-branch vars, register, pointer-walk vs indexed out */
+/* NON-MATCHING best attempt: best 99.3%: branch layout already matches the D rule (beqzl to the 2d else-part with move a3,zero moved: one predecessor, rule 2 moved case, correct), so the remaining difference breaks no part of the delay-slot rule: pure register allocation in the 2d (else) loop only: target i=a3, limit n-8=a2, walker t0, indexed ptr a2 (a0/a1 skipped as if live) vs ours a2/a0/a1/a0; 3d loop matches. Tried 2026-12-11: one shared int i for both loops (no change), if(g==0) 2d-first (70.5%, bnezl), 2d loop as static inline helper (both param orders, no change), float ox/oy locals hoisted (86.2%), #pragma opt_lifetimes off (no change). Earlier: i decl order, per-branch vars, register, pointer-walk vs indexed out. Permuter candidate */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_beginPrimStub FUN_0019f3b0_shared_h
 #define gfx_endPrimStub FUN_0019f3d0_shared_h
