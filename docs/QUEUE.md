@@ -787,7 +787,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 775 | 0x1a0790 | side_saveEntryStates | 224 | leaf | - |  | matched | src/fun_001a0790.c |
 | 776 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
 | 777 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
-| 778 | 0x2fd2c0 | save_computeChecksums | 224 | leaf | - |  | todo |  |
+| 778 | 0x2fd2c0 | save_computeChecksums | 224 | leaf | - |  | matched | src/fun_002fd2c0.c |
 | 779 | 0x307fc0 | stage_parseSection3 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 780 | 0x3083a0 | stage_parseSection7 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 781 | 0x336a10 | menu_isButtonPressedNoDir | 224 | leaf | - |  | matched | src/fun_00336a10.c |

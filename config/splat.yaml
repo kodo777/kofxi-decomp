@@ -1908,6 +1908,8 @@ segments:
       - [0x10EE00, asm, game_20ed00]   # game
       - [0x1FD130, c, fun_002fd030]   # game
       - [0x1FD160, asm, game_2fd060]   # game
+      - [0x1FD3C0, c, fun_002fd2c0]   # game
+      - [0x1FD4A0, asm, game_2fd3a0]   # game
       - [0x1FDF60, c, fun_002fde60]   # game
       - [0x1FE0A0, c, fun_002fdfa0]   # game
       - [0x1FE0F0, c, fun_002fdff0]   # game
