@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order swap5 gives 87.65% (was 87.59% as saved); best 87.6% (saved, unchanged); this session: optsweep opt_propagation off on the saved code gave only 77.2% objdiff (adds a loop-entry guard slti/beqz, target is a do-while shape) - drop it. Writing the clamp as r = (r + tr > 255) ? 255 : r + tr (divides first, tint added inside the clamp) gives the target's add-right-before-each-clamp order and the sum registers (t6 r, t5 g, t4 b, i in $9) match, 83.4%; what's left is register shifts: target tg/tr/tb = a0/a1/v1, multiplier 0x8421085 in v0, 255 in s2, 0x80000000 in t7, src a3, dst a2; ours keeps v0 as a loop temp so everything moves up one, and the loop schedules srl 5/andi b before srl 10 (target: srl 10, srl 5, andi r,g,b). A static inline loop-body helper gave identical code (83.4%). Next: combine the in-clamp form with the saved attempt's other shapes, then the permuter */
+/* NON-MATCHING best attempt: best 92.2% (was 87.7%), size now 600=600: mixed clamp form - r = div + tr then r = (r>255)?255:r (add early), but g = (g + tg > 255) ? 255 : g + tg and same for b (add inside the clamp) reproduces the target's add placement exactly (r add before the g/b divides finish, g/b adds after each preceding clamp). Remaining diff is register/schedule only: target dst in a2($6) and loop temp t0($8); ours dst in $8 and the temp in $6 - this breaks colouring rule step 2 (dst is created before the loop temps, so the later temp gets coloured first into the lowest free reg; target has dst lower, so in the original dst's vreg is created after the temp or the temp is coalesced differently); also the sum zero-inits go t6,t5,t4 instead of t4,t5,t6 and the loop tail schedules sb/sr adds and i++ before the store or-chain (target: or b|0x80000000, sr+=r, sll g, i++, or, sb+=b, or, sg+=g, sw). Tried this session: dropping c (direct *src, 3 loads, more s-regs, worse); opt_common_subs off on the all-in-clamp form (constants rematerialised, much worse). Next: permuter on this code; try dst assigned inside/after loop setup (e.g. dst = g_1dde4c0 + i form or pointer computed after sr/sg/sb init order swaps) */
 #include "symbols.h"
 
 extern void FUN_001017f0(void *, void *);
@@ -28,11 +28,11 @@ void FUN_0032dc80(unsigned short *pal, unsigned int tint)
         for (i = 1; i < 16; i++) {
             c = *src;
             r = ((c >> 10 & 0x1f) * 255) / 31 + tr;
-            g = ((c >> 5 & 0x1f) * 255) / 31 + tg;
-            b = ((c & 0x1f) * 255) / 31 + tb;
+            g = ((c >> 5 & 0x1f) * 255) / 31;
+            b = ((c & 0x1f) * 255) / 31;
             r = (r > 255) ? 255 : r;
-            g = (g > 255) ? 255 : g;
-            b = (b > 255) ? 255 : b;
+            g = (g + tg > 255) ? 255 : g + tg;
+            b = (b + tb > 255) ? 255 : b + tb;
             sr += r;
             sb += b;
             sg += g;
