@@ -12,8 +12,8 @@ extern char s_404e70[], s_404e80[];
 extern void practice_deleteInputAtCursor(void);
 extern void FUN_00127120(void *dst, void *src, int n);
 
-/* FUN_0033cc90 0x33CC90, 816 bytes */
-void FUN_0033cc90(int a)
+/* practice_updateCommandRecord 0x33CC90, 816 bytes */
+void practice_updateCommandRecord(int a)
 {
     int m;
     int s;

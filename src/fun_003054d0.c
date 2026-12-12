@@ -12,7 +12,7 @@ void FUN_0033ba50(void), pause_practiceSettingsPage(void), pause_practiceMenuPag
 #define D_3061F0 ((void *)pause_challengeMenuPage)
 #define D_305DF0 ((void *)pause_defaultMenuPage)
 extern char D_00403298[];
-int FUN_001a3420(int a, int b, int c);
+int pad_readButtons(int a, int b, int c);
 void practice_initSettingsMenu(int a);
 void pause_setPage(void *a);
 
@@ -31,7 +31,7 @@ void pause_open(void)
             }
             switch (g_9e95c0) {
             case 0:
-                if (FUN_001a3420(g_9e9748, 0, 8) == 0 && g_1d11d40 != 0) {
+                if (pad_readButtons(g_9e9748, 0, 8) == 0 && g_1d11d40 != 0) {
                     g_9e9738 = 0;
                 }
                 practice_initSettingsMenu(0);
@@ -93,7 +93,7 @@ void pause_open(void)
                 case 1:
                 case 3:
                 case 5:
-                    if (FUN_001a3420(1, 0, 8) != 0) {
+                    if (pad_readButtons(1, 0, 8) != 0) {
                         g_9e9730 = 1;
                     }
                     pause_setPage(D_306830);
@@ -103,13 +103,13 @@ void pause_open(void)
                         g_9e9738 = 0;
                         return;
                     }
-                    if (FUN_001a3420(1, 0, 8) != 0) {
+                    if (pad_readButtons(1, 0, 8) != 0) {
                         g_9e9730 = 1;
                     }
                     pause_setPage(D_3061F0);
                     break;
                 default:
-                    if (FUN_001a3420(1, 0, 8) != 0 &&(g_9bdb10 & 2)) {
+                    if (pad_readButtons(1, 0, 8) != 0 &&(g_9bdb10 & 2)) {
                         g_9e9730 = 1;
                     }
                     pause_setPage(D_305DF0);

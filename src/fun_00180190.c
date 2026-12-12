@@ -1,8 +1,8 @@
 #include "symbols.h"
 
-/* actor_selectActivationType 0x180190, 160 bytes */
-/* desc: Marks the activation type bit at 0x530 from the move kind and character flags, then applies the practice gauge mode. */
-int actor_selectActivationType(char *a, char *b)
+/* actor_resolveGuardContact 0x180190, 160 bytes */
+/* desc: Resolves a guard contact (type 0x1C standing / 0x1D crouching guard): the attacker's low (0x80) or overhead (0x40) flag at +0x280 turns it into a hit (type 2), otherwise sets guard stun (bit 0x400 at +0x530); then applies the practice gauge mode. */
+int actor_resolveGuardContact(char *a, char *b)
 {
     unsigned char k = (unsigned char)(*(unsigned char *)(b + 12) - 28);
     char *p = *(char **)(a + 0x518);

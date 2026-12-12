@@ -3,7 +3,7 @@
 extern void FUN_0019f6f0(void *);
 extern void FUN_0019f700(void *);
 extern void pad_getCreditsStub(int, void *);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 
 /* pad_checkPauseRequest 0x1745F0, 352 bytes */
 /* desc: Checks a slot's controller and lock state and returns nonzero when its pause (start) input should be acted on. */
@@ -27,12 +27,12 @@ int pad_checkPauseRequest(int slot)
     if (!(g_9bdad8 & (1 << (unsigned char)slot)) && !(g_9bda58[i] & 3)
         && ((v = g_9bdab8[i]) == 0 || v == 2 || g_sceneId == 0x303)) {
         if (g_gameMode == 0xE) {
-            return FUN_001a3420(g_9e9480, 0, 8) != 0;
+            return pad_readButtons(g_9e9480, 0, 8) != 0;
         }
         if (g_9e9478 != 0) {
             return 0;
         }
-        if (FUN_001a3420((unsigned char)slot, 0, 8) != 0) {
+        if (pad_readButtons((unsigned char)slot, 0, 8) != 0) {
             return 5;
         }
     }

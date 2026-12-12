@@ -21,7 +21,7 @@ extern Ent3 g_3d18f0[];
 extern unsigned char g_3d1a38[], g_3d1a48[];
 extern unsigned char g_3d1a50[][6];
 
-void FUN_00330d40(Obj *o)
+void scene_MainMenuDrawTask(Obj *o)
 {
     int k;
     int y;

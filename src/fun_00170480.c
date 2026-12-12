@@ -2,7 +2,7 @@
 extern void FUN_00141b90(void *);
 #include "actor.h"
 #include "scene.h"
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState20000KeepStateRefill 0x170480, 272 bytes */
@@ -21,7 +21,7 @@ void actor_enterState20000KeepStateRefill(int *arg)
     g_sides[j].h30[(obj->id & 0x30) >> 4] = 1200;
     obj->s4d4 = 0;
     obj->flags270 &= 0x600;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);

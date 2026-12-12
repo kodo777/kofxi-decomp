@@ -2,7 +2,7 @@
 #include "actor.h"
 
 typedef struct { unsigned short v; } H;
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_turnAroundIfNeeded(void *, int);
 extern void actor_clearBranchCallbacks(Actor *);
 extern void actor_resetBranchState(void *);
@@ -21,7 +21,7 @@ void actor_startBranchScript(int *arg)
         t = (short *)g_9bb848;
         *(short **)(p + 0x510) = (short *)((char *)t + (short)((unsigned int)((H *)((k << 1) + g_9bb848))[1].v >> 1) * 2);
         if ((unsigned int)(*(short *)(p + 0x50C) - 293) < 2) {
-            i = actor_getSide(o->id) & 0xff;
+            i = actor_getOpponentSide(o->id) & 0xff;
             g_sides[i].b07 = 0;
             actor_turnAroundIfNeeded(o, i);
         }

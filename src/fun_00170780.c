@@ -3,7 +3,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState40000 0x170780, 272 bytes */
@@ -23,7 +23,7 @@ void actor_enterState40000(int *arg)
     g_sides[s].h30[(obj->id & 0x30) >> 4] = 0;
     obj->s4d4 = 1200;
     obj->flags270 &= 0x600;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     obj->flipFlags |= 0x3c;
     actor_resetBranchContactState(obj, i);

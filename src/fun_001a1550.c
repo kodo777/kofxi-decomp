@@ -6,7 +6,7 @@ extern int FUN_001024e0(int);
 extern void FUN_0011ca10(int *);
 extern void *FUN_001265f8(int n);
 extern void FUN_00128ee0(int);
-extern void FUN_001a21d0(void);
+extern void pad_pollAll(void);
 extern void FUN_001a77f0(void);
 extern void FUN_001a7b70(void);
 extern void FUN_001a7d60(int);
@@ -137,7 +137,7 @@ void sys_main(int argc, char **argv)
         ;
     for (;;) {
         do {
-            FUN_001a21d0();
+            pad_pollAll();
             FUN_00343980();
         } while (sys_checkSoftReset() != 0);
         g_9bda70 += 1;
@@ -146,7 +146,7 @@ void sys_main(int argc, char **argv)
         if (g_9be498 != 0) {
             do {
                 FUN_001010b8(0);
-                FUN_001a21d0();
+                pad_pollAll();
             } while (--g_9be498 != 0);
         }
         FUN_001010b8(0);

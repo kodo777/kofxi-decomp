@@ -54,7 +54,7 @@ typedef struct Actor {
     char           pad08d[0x090 - 0x08d];
     float          scaleX;      /* 0x090 was f090 (guess): Float multiplied into an X distance limit before comparing it with the distance to the opponent. | 2 fns, census-uncertain (only propagated functions) */
     char           pad094[0x0dc - 0x094];
-    unsigned int   id;        /* 0x0DC lw; actor_getSide maps (id & 0xC) >> 2 through side_getOpponentIndex to the g_sides index (type confirmed, meaning likely) */
+    unsigned int   id;        /* 0x0DC lw; actor_getOpponentSide maps (id & 0xC) >> 2 through side_getOpponentIndex to the g_sides index (type confirmed, meaning likely) */
     char           pad0e0[0x0ea - 0x0e0];
     unsigned short charId;       /* 0x0EA was hea (likely): Used as the character index for the script base, animation scripts and character battle tables. | lhu; first argument of actor_loadJumpVelocity in the state entries (confirmed u16, meaning unknown) */
     unsigned short animId;      /* 0x0EC was h0ec (likely): bullet_startPendingAnim installs the pending id here and it indexes the current animation's frame attributes. | 4 fns, 1 seeded */

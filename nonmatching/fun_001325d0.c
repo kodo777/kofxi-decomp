@@ -51,7 +51,7 @@ extern unsigned short pad_getSlotInputPracticeSwap(int, int);
 extern int scene_CharaSelectMoveCursor(int, int, int);
 extern int menu_isCharaUnavailable(int, int, int);
 extern int FUN_0014e3f0(int, int);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int net_isLobbyTypeZero(void);
 extern int net_recvCharaSelect(void);
 extern int net_sendCharaSelect(void);
@@ -61,10 +61,10 @@ extern void gfx_addSpriteEntry(EL *l, int a, int b, int c, float f0, float f1, f
                          int s0, int s8, int s10, int s18, int s20, int i28, int i30, int i38, int i40);
 extern void gfx_drawSpriteList(char *s, char *buf, int n, float x, float y, float z);
 
-/* FUN_001325d0 0x1325D0, 3792 bytes */
+/* scene_CharaSelectCursorTask 0x1325D0, 3792 bytes */
 #pragma push
 #pragma opt_rebuildconditionals off
-void FUN_001325d0(Task *task)
+void scene_CharaSelectCursorTask(Task *task)
 {
     char buf[584];
     EL l;
@@ -263,7 +263,7 @@ void FUN_001325d0(Task *task)
                     if (g_415960)
                         s1 = 0x100;
                     s1 &= 0xDFFF;
-                    if (FUN_001a3420(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
+                    if (pad_readButtons(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
                         s1 |= 0x2000;
                     {
                         unsigned char r = menu_colorFromButtons(s1);

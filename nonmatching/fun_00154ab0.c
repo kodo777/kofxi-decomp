@@ -55,10 +55,10 @@ void scene_Id200(int);
 void scene_MainMenu_C(int);
 void scene_CntDemoB(int);
 
-/* FUN_00154ab0 0x154AB0, 3280 bytes */
+/* scene_dispatch 0x154AB0, 3280 bytes */
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void FUN_00154ab0(void)
+void scene_dispatch(void)
 {
     unsigned char i = 0;
     unsigned char last = 0;

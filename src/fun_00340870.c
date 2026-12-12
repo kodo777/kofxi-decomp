@@ -3,7 +3,7 @@
 
 extern int g_1ddea6c;
 extern int g_3d3ee8[];
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int menu_stepSelectionHorizontal(signed char, signed char);
 extern int menu_stepSelectionVertical(signed char, signed char);
@@ -13,7 +13,7 @@ extern char s_404f08[];
 /* desc: Gallery list input task that moves the cursor, changes pages and opens the selected unlocked entry. */
 void scene_GalleryCursorTask(int arg)
 {
-    unsigned v = FUN_001a3420(2, 2, 0) & 0xffff;
+    unsigned v = pad_readButtons(2, 2, 0) & 0xffff;
     int go = 0;
     if (v & 0x200) {
         FUN_0014e3f0(0x126, 0);

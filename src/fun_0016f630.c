@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *);
 extern void fx_clearSideScreenDim(Actor *);
 
@@ -20,7 +20,7 @@ void actor_enterState44000ClearMember(int *arg)
     obj->flipFlags |= 0x3C;
     obj->collisionFlags |= 0x80;
     obj->flags270 &= 0x600;
-    g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
+    g_sides[actor_getOpponentSide(obj->id) & 0xff].b07 = 0;
     o = (unsigned char)((obj->id & 0xC) >> 2) * 0x248;
     *(short *)((char *)&g_sides[0].h2e + o) = 1200;
     actor_resetBranchContactState(obj);

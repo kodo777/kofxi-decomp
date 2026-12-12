@@ -19,8 +19,8 @@ typedef struct Task192710 { int pad[4]; unsigned char *p; } Task192710;
 #define B8 (*(unsigned char *)((char *)&g_sides[0].b08 + side * 0x248))
 #define B9 (*(unsigned char *)((char *)&g_sides[0].b09 + side * 0x248))
 
-/* FUN_00192710 0x192710, 1616 bytes */
-void FUN_00192710(Task192710 *t)
+/* hud_hitComboTask 0x192710, 1616 bytes */
+void hud_hitComboTask(Task192710 *t)
 {
     unsigned char *p;
     int side;

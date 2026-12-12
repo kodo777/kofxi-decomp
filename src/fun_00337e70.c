@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00301ae0(int, int);
 extern void FUN_00330970(void);
-extern void FUN_0033cc90(int);
+extern void practice_updateCommandRecord(int);
 
 typedef struct {
     char  a;
@@ -130,7 +130,7 @@ void pause_practiceSettingsPage(void)
             menu_resetItemAnimState();
             practice_clearInputPlayFlags();
             FUN_00301ae0(0, 7);
-            FUN_0033cc90(10);
+            practice_updateCommandRecord(10);
             g_1dde818 = 1;
         }
         break;

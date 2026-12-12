@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(SceneFn fn);
 
@@ -8,7 +8,7 @@ extern void FUN_002099d0(SceneFn fn);
 /* desc: Waits for the confirm button on a network-config message, then switches to the stored next state. */
 void net_netcnfConfirmWaitLoop(void)
 {
-    if (FUN_001a3420(3, 0, 0x2000) != 0) {
+    if (pad_readButtons(3, 0, 0x2000) != 0) {
         FUN_0014e3f0(0x126, 0);
         FUN_002099d0(g_92f78c);
     }

@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "actor.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *);
 
 /* actor_enterState20000GroundRefill 0x170650, 304 bytes */
@@ -26,7 +26,7 @@ void actor_enterState20000GroundRefill(int *arg)
     *(short *)((char *)&g_sides[0].h30 + i * 0x248 + ((obj->id & 0x30) >> 4) * 2) = 1200;
     obj->s4d4 = 0;
     obj->flags270 &= 0x600;
-    *((unsigned char *)&g_sides[0].b07 + (actor_getSide(obj->id) & 0xff) * 0x248) = 0;
+    *((unsigned char *)&g_sides[0].b07 + (actor_getOpponentSide(obj->id) & 0xff) * 0x248) = 0;
     actor_resetBranchContactState(obj);
     FUN_00141b90(obj);
 }

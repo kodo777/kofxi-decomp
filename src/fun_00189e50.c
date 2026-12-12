@@ -2,8 +2,8 @@
 
 extern void side_getOpponentIndex(int);
 
-/* actor_getSide 0x189E50, 16 bytes */
-void actor_getSide(unsigned a)
+/* actor_getOpponentSide 0x189E50, 16 bytes */
+void actor_getOpponentSide(unsigned a)
 {
     side_getOpponentIndex((a & 0xc) >> 2);
 }

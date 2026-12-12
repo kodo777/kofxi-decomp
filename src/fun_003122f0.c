@@ -24,7 +24,7 @@ void FUN_00347280();
 extern void FUN_00273d78(void);
 extern int FUN_00273e90(int *p);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 void net_authInitLibrary(void);
 void net_authScreenTask(void);
 void func_00312370(void);
@@ -183,7 +183,7 @@ void net_authErrorDelayLoop(void)
 /* desc: Waits for confirm on the authentication error screen, then leaves or shows a Yes/No prompt. */
 void net_authErrorConfirmLoop(void)
 {
-    if (FUN_001a3420(3, 0, 0x2000) != 0) {
+    if (pad_readButtons(3, 0, 0x2000) != 0) {
         FUN_0014e3f0(0x126, 0);
         if (net_isLinkLost() != 0) {
             FUN_002099d0(net_linkLostErrorInit);
@@ -199,7 +199,7 @@ void net_authErrorConfirmLoop(void)
 /* desc: Yes/No prompt after an authentication error that either restarts authentication or leaves. */
 void net_authRetryPromptLoop(void)
 {
-    int v = (short)FUN_001a3420(3, 0, 0);
+    int v = (short)pad_readButtons(3, 0, 0);
     if (v & 0xa0) {
         FUN_0014e3f0(0x125, 0);
         g_1de4378 = !!g_1de4378 ^ 1;

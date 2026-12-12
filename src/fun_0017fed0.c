@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern unsigned char FUN_0033aaa0(void *a, unsigned char b);
+extern unsigned char practice_forceCounterOnOwnComboStart(void *a, unsigned char b);
 #include "actor.h"
 #include "scene.h"
 
@@ -26,7 +26,7 @@ short actor_applyHitEntry(Actor *a, unsigned char b, unsigned char c, unsigned s
         return -1;
     }
     if (b == 0) {
-        t = FUN_0033aaa0(a, k);
+        t = practice_forceCounterOnOwnComboStart(a, k);
         if (t == 3 || t == 4 || t == 6) {
             *(unsigned int *)(p + 0x530) |= 0x10000;
             g_sides[(a->id & 0xC) >> 2].flags0c |= 4;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void (*fn)(void));
 extern void net_netcnfLoadInit(int);
@@ -9,7 +9,7 @@ extern void net_netcnfLoadInit(int);
 /* desc: Handles the yes/no choice: yes starts reading the memory-card network config, no returns to the preceding menu. */
 void net_netcnfPromptLoop(void)
 {
-    int s = FUN_001a3420(3, 0, 0) & 0xFFFF;
+    int s = pad_readButtons(3, 0, 0) & 0xFFFF;
     if (s & 0xA0) {
         FUN_0014e3f0(0x125, 0);
         g_1de4378 = (g_1de4378 != 0) ^ 1;

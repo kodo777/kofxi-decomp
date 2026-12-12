@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00301ae0(int, int);
 extern void FUN_00330970(void);
-extern void FUN_0033cc90(int);
+extern void practice_updateCommandRecord(int);
 #include "practice.h"
 
 extern int g_1dde8b8;
@@ -11,7 +11,7 @@ extern unsigned char g_9e9730;
 extern unsigned char g_1dde880;
 extern int g_3d2800[];
 extern char s_404b90[];
-extern short FUN_001a3420(int, int, int);
+extern short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 extern void pause_setPage(void *);
@@ -43,7 +43,7 @@ void pause_practiceMenuPage(void)
         g_1dde818 = g_1dde818 + 1;
         break;
     case 1:
-        if (!FUN_001a3420(g_9e9730, 1, 0x6000)) {
+        if (!pad_readButtons(g_9e9730, 1, 0x6000)) {
             G_CUR = menu_moveCursorUpDown((signed char)G_CUR, 9, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x4000, (signed char)(g_9e9730 + 1))) {
@@ -93,7 +93,7 @@ void pause_practiceMenuPage(void)
         }
         break;
     case 2:
-        if (FUN_001a3420(g_9e9730, 0, 0) & 0xa0) {
+        if (pad_readButtons(g_9e9730, 0, 0) & 0xa0) {
             FUN_0014e3f0(0x125, 0);
             G_SEL = !G_SEL;
         } else if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) && g_1dde818 == 2) {
@@ -104,11 +104,11 @@ void pause_practiceMenuPage(void)
                 case 4:
                 case 5:
                 case 6:
-                    FUN_0033cc90(v);
+                    practice_updateCommandRecord(v);
                     g_1dde818 = 1;
                     break;
                 case 7:
-                    FUN_0033cc90(7);
+                    practice_updateCommandRecord(7);
                 case 8: {
                     T33c *t;
                     g_9bd590 = 0;

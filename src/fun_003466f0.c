@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern int FUN_0020f2a8(void *p);
 extern void FUN_002099d0(void (*fn)(void));
@@ -14,7 +14,7 @@ extern int g_1de00e0;
 /* desc: Waits for the confirm button on the network error message, then closes the first connection if it is open. */
 void net_errorConfirmLoop(void)
 {
-    if (FUN_001a3420(3, 0, 0) & 0x2000) {
+    if (pad_readButtons(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         if (FUN_0020f2a8(&g_1ddfe80) > 0) {
             g_1ddeab8 = (int)&g_1ddfe80;

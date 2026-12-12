@@ -687,7 +687,7 @@ void file_freeGamePlayBuffers(void);                                            
 void actor_updateLinkedPairs(void);                                                                   /* 0x17EC90 */
 void actor_updatePartnerCountdown(char *);                                                                 /* 0x17FA60 */
 void FUN_0017fc20(char *);                                                                 /* 0x17FC20 */
-int actor_selectActivationType(char *, char *);                                                          /* 0x180190 */
+int actor_resolveGuardContact(char *, char *);                                                          /* 0x180190 */
 int actor_branchCondNever(void);                                                                    /* 0x181CD0 */
 short actor_branchCondAnimEnd(char *);                                                                /* 0x181CE0 */
 short actor_branchCondLinkAnimEnd(char *);                                                                /* 0x181D10 */

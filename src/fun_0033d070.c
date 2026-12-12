@@ -12,7 +12,7 @@ extern unsigned short g_1dde8a0;
 extern unsigned char g_1dde888;
 extern int g_3d3700[][8];
 extern unsigned short g_3d3760[][8];
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 
@@ -30,7 +30,7 @@ void practice_updateInputPalette(void)
 {
     ListEnt33d070 *e = LIST;
     unsigned short n;
-    unsigned short pad = FUN_001a3420(g_9e9730, 6, 0);
+    unsigned short pad = pad_readButtons(g_9e9730, 6, 0);
 
     g_1dde8a0 = e->v[g_1dde8c8];
     if (g_sides[g_9e9730].memberPtr[g_sides[g_9e9730].b03] == 0) {

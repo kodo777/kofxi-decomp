@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_003019d0(int a, void *b);
+void gfx_loadTextureSlot(int a, void *b);
 
 extern int g_1ddea6c;
 extern unsigned char g_3d3f08[];
@@ -26,8 +26,8 @@ void scene_GalleryDemoSelect(void)
     switch (g_1dde818) {
     case 0:
         menu_createBackdropTask();
-        FUN_003019d0(2, D_0105E880);
-        FUN_003019d0(3, g_9ed840 + g_1ddea64 * 0x20400 + 0x691440);
+        gfx_loadTextureSlot(2, D_0105E880);
+        gfx_loadTextureSlot(3, g_9ed840 + g_1ddea64 * 0x20400 + 0x691440);
         g_1dde808 = 0;
         g_1dde800 = 0;
         g_1dde7f8 = 0;
@@ -76,7 +76,7 @@ void scene_GalleryDemoSelect(void)
                 g_1ddea64 = g_3d3f08[g_1ddea78] - 1;
             else if (g_1ddea64 >= g_3d3f08[g_1ddea78])
                 g_1ddea64 = 0;
-            FUN_003019d0(3, g_9ed840 + *(volatile int *)&g_1ddea64 * 0x20400 + 0x691440);
+            gfx_loadTextureSlot(3, g_9ed840 + *(volatile int *)&g_1ddea64 * 0x20400 + 0x691440);
             g_1ddea68 = 0;
             g_1dde810 = 0;
             g_1dde7d0 = 0;

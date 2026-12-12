@@ -3,7 +3,7 @@
 
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int menu_stepIndexUpDown(int, int, int);
 extern void net_startScreenExit(void *);
 extern void net_searchFoundInit(void);
@@ -32,7 +32,7 @@ void FUN_0034ef00(void)
         FUN_002099d0(net_requestRoomListPage);
         return;
     }
-    s1 = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    s1 = pad_readButtons(3, 2, 0) & 0xFFFF;
     s0 = g_1de4370;
     if (s1 & 0x200) {
         if (s0 < g_1de4368) {

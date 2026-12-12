@@ -1,10 +1,10 @@
-/* NON-MATCHING best attempt: best 96.6%: the D delay-slot rule is fully met (every branch, beqzl copy and delay slot matches; no part of the rule is broken). What's left is list scheduling inside the first block after jal FUN_001a3420: the target puts andi v1,v0,0xffff right after the jal and lui/lhu g_sceneId before sll a0,a3,3; ours puts lui g_sceneId, andi, lhu after addu a3. No change (96.6) from: pad=call()&0xFFFF in one statement, int pad without a mask, p via a char* offset (a*558), g_sceneId read into an int local before p. Worse: unsigned short pad (an extra andi, reg shift), p computed before the call (91.4). Earlier: no_branch_likely on, opt_repositioncode on (40%). Next: permuter (register/schedule only), or p as a 558-byte struct pointer */
+/* NON-MATCHING best attempt: best 96.6%: the D delay-slot rule is fully met (every branch, beqzl copy and delay slot matches; no part of the rule is broken). What's left is list scheduling inside the first block after jal pad_readButtons: the target puts andi v1,v0,0xffff right after the jal and lui/lhu g_sceneId before sll a0,a3,3; ours puts lui g_sceneId, andi, lhu after addu a3. No change (96.6) from: pad=call()&0xFFFF in one statement, int pad without a mask, p via a char* offset (a*558), g_sceneId read into an int local before p. Worse: unsigned short pad (an extra andi, reg shift), p computed before the call (91.4). Earlier: no_branch_likely on, opt_repositioncode on (40%). Next: permuter (register/schedule only), or p as a 558-byte struct pointer */
 #include "symbols.h"
 
 extern unsigned short g_charTbl[];
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern unsigned short pad_mapKeyConfigButtons(int, int);
-extern unsigned short FUN_0033b4f0(int, int);
+extern unsigned short practice_drawInputDisplay(int, int);
 
 /* FUN_00172740 0x172740, 720 bytes
  * best 96.6% (2026-11-25): early `return;`s (top, after net_exchangeInputFrame, tail p[5]=p[2]) keep CW's dead
@@ -22,16 +22,16 @@ void FUN_00172740(int a)
         return;
     if (a >= 2)
         return;
-    pad = FUN_001a3420(a, 1, 0);
+    pad = pad_readButtons(a, 1, 0);
     scene = g_sceneId;
     p = g_charTbl + a * 279;
     if (scene == 0x303) {
         if (g_gameMode == 14) {
             out = pad_mapKeyConfigButtons(g_9e9480, (unsigned short)pad);
-            out = FUN_0033b4f0(g_9e9480, out);
+            out = practice_drawInputDisplay(g_9e9480, out);
         } else {
             out = pad_mapKeyConfigButtons(a & 0xFF, (unsigned short)pad);
-            out = FUN_0033b4f0(a, out);
+            out = practice_drawInputDisplay(a, out);
         }
     } else {
         if (pad & 0x10) out |= 1;

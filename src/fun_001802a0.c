@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "scene.h"
-extern unsigned char practice_overrideActivationLevel(void *a, void *b, int c);
-extern unsigned char actor_getSide(unsigned int id);
+extern unsigned char practice_forceCounterHitType(void *a, void *b, int c);
+extern unsigned char actor_getOpponentSide(unsigned int id);
 
 typedef struct LA {
     char pad0[0xdc];
@@ -80,10 +80,10 @@ short actor_pickActivationMove(LA *a, LC *b)
     }
     if (k < 5) {
         practice_applyActivationGaugeMode();
-        c = practice_overrideActivationLevel(a, b, k) & 0xFF;
+        c = practice_forceCounterHitType(a, b, k) & 0xFF;
         if ((unsigned)(c - 3) < 2) {
             a->w530 = a->w530 | 0x10000;
-            *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getSide(a->id) & 0xFF) * 0x248) |= 4;
+            *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getOpponentSide(a->id) & 0xFF) * 0x248) |= 4;
             a->p518->w494 = a->p518->w494 | 0x400000;
         }
         idx += (unsigned short)((c - 1) * 15);
@@ -101,10 +101,10 @@ short actor_pickActivationMove(LA *a, LC *b)
         }
         return ((short *)g_9bb840)[idx];
     }
-    if ((practice_overrideActivationLevel(a, b, k) & 0xFF) == 6) {
+    if ((practice_forceCounterHitType(a, b, k) & 0xFF) == 6) {
         idx += 30;
         a->w530 = a->w530 | 0x10000;
-        *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getSide(a->id) & 0xFF) * 0x248) |= 4;
+        *(unsigned int *)((char *)&g_sides[0].flags0c + (actor_getOpponentSide(a->id) & 0xFF) * 0x248) |= 4;
         a->p518->w494 = a->p518->w494 | 0x400000;
     }
     idx += 6;

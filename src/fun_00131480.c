@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_001325d0(void);
+extern void scene_CharaSelectCursorTask(void);
 #include "../include/scene.h"
 
 typedef struct { int i0; unsigned short h4, h6, h8, ha; unsigned char bc, bd; unsigned char pe[5]; unsigned char b13; unsigned char pf[4]; float f18; } TA;
@@ -87,7 +87,7 @@ void scene_CharaSelectDirectorLoop(void)
     case 0x10:
         if (g_gameMode == 0xD)
             net_resetTimeout();
-        a = task_create(FUN_001325d0, s_3dc500, 12, 28, 0)->work;
+        a = task_create(scene_CharaSelectCursorTask, s_3dc500, 12, 28, 0)->work;
         a->i0 = 0;
         a->h6 = 0;
         a->h4 = 0;
@@ -101,7 +101,7 @@ void scene_CharaSelectDirectorLoop(void)
             scene_CharaSelectSetChallengeChara(0, a);
         if (g_gameMode == 0xD && net_isLobbyTypeZero() && g_sides[0].b0a == 1)
             a->bc = 1;
-        a = task_create(FUN_001325d0, s_3dc508, 12, 28, 0)->work;
+        a = task_create(scene_CharaSelectCursorTask, s_3dc508, 12, 28, 0)->work;
         a->i0 = 1;
         a->h6 = 0;
         a->h4 = 5;

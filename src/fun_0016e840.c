@@ -2,7 +2,7 @@
 extern void FUN_00141b90(void *);
 #include "actor.h"
 
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 extern void actor_beginStateEntry(Actor *);
 typedef struct { char a[0x248]; } Row;
@@ -21,7 +21,7 @@ void actor_enterState2000Slot92(int *arg)
     o->flipFlags &= 0xC3;
     *(short *)((char *)o + 2) = 0x2a0;
     o->flags270 &= 0x600;
-    i = actor_getSide(o->id) & 0xff;
+    i = actor_getOpponentSide(o->id) & 0xff;
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(o, i);
     stage_setSideFlag((o->id & 0xC) >> 2, 0);

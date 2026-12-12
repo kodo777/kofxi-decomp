@@ -1,8 +1,8 @@
 #include "symbols.h"
-extern void FUN_00330d40(void);
+extern void scene_MainMenuDrawTask(void);
 extern void FUN_00331180(void);
 
-extern char s_404658[];
+extern char g_mainMenuModes[];
 extern char s_404648[];
 extern void snd_playBgm(int id);
 extern void stage_playCameraAnimOnce();
@@ -25,7 +25,7 @@ void scene_MainMenu(void)
     switch (g_1dde818) {
     case 0:
         menu_createBackdropTask();
-        g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
+        g_1dde808 = (g_mainMenuModes + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
         p =(int *)((int *)task_create(FUN_00331180, s_404648, 0, 0x34, 0))[4];
         s0 = g_1dde808;
@@ -41,7 +41,7 @@ void scene_MainMenu(void)
         break;
     case 9:
         menu_createBackdropTask();
-        g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
+        g_1dde808 = (g_mainMenuModes + g_1dde7f8 * 6)[g_1dde800];
         g_1dde7c0 = 3;
         stage_playCameraAnimOnce(3);
         g_1dde818 = 1;
@@ -50,14 +50,14 @@ void scene_MainMenu(void)
     case 1:
         if (!(g_1dde7d0 & 3) && g_1dde7c8 < 6) {
             if (g_1dde7c8 == 5)
-                menu_createLastItemTask(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createLastItemTask(scene_MainMenuDrawTask, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
             else
-                menu_createItemTask(FUN_00330d40, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
+                menu_createItemTask(scene_MainMenuDrawTask, 0, g_1dde7c8, -288, g_1dde7c8 * 32 + 192, 32);
             g_1dde7c8 += 1;
         }
         if (!(g_1dde7d0 & 3)) {
             if (--g_1dde7c0 >= 0)
-                menu_createItemTask(FUN_00330d40, 1, g_1dde7c0 + 6, 640, g_1dde7c0 * 32 + 288, 352);
+                menu_createItemTask(scene_MainMenuDrawTask, 1, g_1dde7c0 + 6, 640, g_1dde7c0 * 32 + 288, 352);
         }
         if ((g_1dde810 & 1) && (g_1dde810 & 2))
             g_1dde818 += 1;
@@ -66,10 +66,10 @@ void scene_MainMenu(void)
     case 2:
         g_1dde800 = (signed char)menu_stepSelectionVertical(g_1dde800, 6);
         g_1dde7f8 = (signed char)menu_stepSelectionHorizontal(g_1dde7f8, 2);
-        g_1dde808 = (s_404658 + g_1dde7f8 * 6)[g_1dde800];
+        g_1dde808 = (g_mainMenuModes + g_1dde7f8 * 6)[g_1dde800];
         if (g_1dde800 < 3 && pad_isAnyPortDisconnected()) {
             g_1dde7f8 = 0;
-            g_1dde808 = s_404658[g_1dde800];
+            g_1dde808 = g_mainMenuModes[g_1dde800];
         }
         s0 = 0;
         if (menu_isButtonPressed(0x2000, 1))

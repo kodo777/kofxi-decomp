@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* FUN_0033aaa0 0x33AAA0, 160 bytes */
-unsigned char FUN_0033aaa0(unsigned *p, unsigned char v)
+/* practice_forceCounterOnOwnComboStart 0x33AAA0, 160 bytes */
+unsigned char practice_forceCounterOnOwnComboStart(unsigned *p, unsigned char v)
 {
     if (g_gameMode != 8) {
         return v;

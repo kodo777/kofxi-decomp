@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterStateNoBitSlot32 0x16CDA0, 272 bytes */
@@ -17,7 +17,7 @@ void actor_enterStateNoBitSlot32(int *arg)
     obj->state = obj->state & 0x80800000;
     obj->flags494 |= 0x200;
     obj->flags270 &= 0x600;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(obj, i);
     g_sides[(obj->id & 0xC) >> 2].member[(obj->id & 0x30) >> 4].m18 = 0;

@@ -19,10 +19,10 @@ extern unsigned char g_9bea18[][4];
 extern unsigned char g_9bea14;
 extern unsigned short g_9bea26, g_9bea32;
 
-/* FUN_001a21d0 0x1A21D0, 928 bytes */
+/* pad_pollAll 0x1A21D0, 928 bytes */
 #pragma push
 #pragma opt_propagation off
-void FUN_001a21d0(void)
+void pad_pollAll(void)
 {
     unsigned char i;
     i = 0;

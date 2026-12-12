@@ -4,8 +4,8 @@ extern int pad_getSlotInput(int a, int b);
 extern void actor_clearMoveVector(void *p);
 extern void side_directorRequestNextPhase(void *p);
 
-/* FUN_0017df70 0x17DF70, 864 bytes */
-void FUN_0017df70(void *arg0)
+/* scene_GamePlayIntroCtrlTask 0x17DF70, 864 bytes */
+void scene_GamePlayIntroCtrlTask(void *arg0)
 {
     int i;
     int flags = 0;

@@ -5,7 +5,7 @@ extern unsigned short g_1dfbe92, g_1dfbe94;
 extern char s_3d4ad0[];
 extern char *g_3d4060;
 extern unsigned short g_3d4c58[];
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int menu_moveCursorByTable(char *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(SceneFn);
@@ -20,7 +20,7 @@ void FUN_00347aa0(void)
     unsigned short a = g_1dfbe90;
     unsigned short b = g_1dfbe92;
     unsigned short c = g_1dfbe94;
-    unsigned short pad = FUN_001a3420(3, 2, 0);
+    unsigned short pad = pad_readButtons(3, 2, 0);
     unsigned short r;
     unsigned short s;
     unsigned int q;

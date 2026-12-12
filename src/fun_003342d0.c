@@ -7,7 +7,7 @@ extern void scene_DisplaySettingsItemTask();
 extern int menu_stepSelectionVertical(int, int);
 extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void sys_setMemoryLayout(int);
 extern char s_404648[];
 #define S8(x) (*(signed char *)&(x))
@@ -72,7 +72,7 @@ void scene_DisplaySettings(void)
         g_1dde7d0++;
         break;
     case 2:
-        s0 = FUN_001a3420(2, 0, 0);
+        s0 = pad_readButtons(2, 0, 0);
         g_1dde808 = (signed char)menu_stepSelectionVertical((signed char)g_1dde808, 8);
         switch (g_1dde808) {
         case 0:

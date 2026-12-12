@@ -1,0 +1,19 @@
+# addr	name	source of the name (name evidence only; nothing else taken from the source)
+0x189e50	actor_getOpponentSide	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; fix: body is side_getOpponentIndex(side of id); Mad Gear uses it as the opponent side
+0x33a9b0	practice_forceCounterHitType	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; fix: practice COUNTER: ON forces hit-record type 4/6 at combo start (opponent side's counter)
+0x33aaa0	practice_forceCounterOnOwnComboStart	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; practice COUNTER: ON returns 6 when its own side's combo counter is 0 (Mad Gear: the per-hit bug)
+0x180190	actor_resolveGuardContact	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; fix: guard contact 0x1C/0x1D fails on the attacker's low/overhead flag, else sets guard stun 0x400
+0x404658	g_mainMenuModes	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; fix: [2][6] game-mode table of the main menu rows/columns (not a string)
+0x192710	hud_hitComboTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; HitCombo task, one per side (arcade 0x8C0A8B88)
+0x154ab0	scene_dispatch	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; scene dispatcher (arcade 0x8C0DA0DC)
+0x1a21d0	pad_pollAll	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; per-frame pad poll
+0x1a3420	pad_readButtons	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; reads a side's buttons (side, kind, mask)
+0x3019d0	gfx_loadTextureSlot	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; texture-slot loader (slot, page pointer)
+0x3020a0	gfx_sendTextureSlots	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; sends the first g_1cb0c58 texture slots to VRAM
+0x3235f0	director_registerSprite	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; registers a Director Sprite actor and sets its visible byte
+0x330d40	scene_MainMenuDrawTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; main menu draw task (scene 0x202)
+0x33b1a0	practice_handleSelectButton	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; practice SELECT BUTTON handler (codes 0-2)
+0x33cc90	practice_updateCommandRecord	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; practice command record/playback states
+0x33b4f0	practice_drawInputDisplay	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; practice input/command display
+0x1325d0	scene_CharaSelectCursorTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; character-select cursor task
+0x17df70	scene_GamePlayIntroCtrlTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; round intro (entrance) controller; pad bits 0x1F00 skip the entrances

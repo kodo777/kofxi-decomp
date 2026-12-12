@@ -5,7 +5,7 @@ struct Ent348 { int a; char pad[0x24]; };
 struct Root348 { char pad[0xC8]; int unkC8; };
 
 extern struct Root348 *g_3d4068;
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
@@ -20,7 +20,7 @@ extern void FUN_00348af0(void);
 /* FUN_00348960 0x348960, 400 bytes */
 void FUN_00348960(void)
 {
-    int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    int pad = pad_readButtons(3, 2, 0) & 0xFFFF;
     char *name = D_3D58D0;
     int sel;
     unsigned char cur = g_1dedd90 + 4;

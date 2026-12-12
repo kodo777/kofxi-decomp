@@ -1,7 +1,7 @@
 #include "symbols.h"
 extern void FUN_00141b90(void *);
 #include "actor.h"
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterStateSetFlag800 0x16FEA0, 128 bytes */
@@ -13,7 +13,7 @@ void actor_enterStateSetFlag800(int *arg)
     actor_clearStateEntryFlags(obj);
     obj->flags270 &= 0x600;
     obj->flags270 |= 0x800;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     actor_resetBranchContactState(obj, i);
     FUN_00141b90(obj);

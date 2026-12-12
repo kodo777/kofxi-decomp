@@ -5,7 +5,7 @@ extern Slot44 g_1cb0d00[];
 extern unsigned int g_1cb0c68;
 extern unsigned int g_1cb0c60;
 extern void gfx_sortUiQuadsByDepth();
-extern void FUN_003020a0();
+extern void gfx_sendTextureSlots();
 extern void gfx_uploadUiEntryTexture();
 extern void gfx_buildUiQuadPacket();
 
@@ -26,7 +26,7 @@ void gfx_renderUiQuads(void)
             unsigned char f = p->flags;
             if (f & 0x10) {
                 if (g_1cb0c60 != 0) {
-                    FUN_003020a0();
+                    gfx_sendTextureSlots();
                     gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
@@ -35,7 +35,7 @@ void gfx_renderUiQuads(void)
                 gfx_resetUiPacketPtr();
             } else if (f & 0x20) {
                 if (g_1cb0c60 != 0) {
-                    FUN_003020a0();
+                    gfx_sendTextureSlots();
                     gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
@@ -44,7 +44,7 @@ void gfx_renderUiQuads(void)
                 gfx_resetUiPacketPtr();
             } else if (f & 0x40) {
                 if (g_1cb0c60 != 0) {
-                    FUN_003020a0();
+                    gfx_sendTextureSlots();
                     gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
@@ -55,7 +55,7 @@ void gfx_renderUiQuads(void)
                 gfx_buildUiQuadPacket(p);
                 g_1cb0c60 = g_1cb0c60 + 1;
                 if (g_1cb0c60 >= 0xb8) {
-                    FUN_003020a0();
+                    gfx_sendTextureSlots();
                     gfx_resetUiPacketPtr();
                     g_1cb0c60 = 0;
                 }
@@ -65,6 +65,6 @@ void gfx_renderUiQuads(void)
         } while (i < g_1cb0c68);
     }
     if (g_1cb0c60 != 0) {
-        FUN_003020a0();
+        gfx_sendTextureSlots();
     }
 }

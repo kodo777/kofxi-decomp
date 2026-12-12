@@ -1,5 +1,5 @@
 #include "symbols.h"
-void FUN_00154ab0(void);
+void scene_dispatch(void);
 void FUN_001721e0(void);
 void FUN_00174750(void);
 
@@ -10,7 +10,7 @@ void sys_updateFrame(void) {
     }
     if (g_9e9738 == 0) {
         FUN_001721e0();
-        FUN_00154ab0();
+        scene_dispatch();
     }
     if (g_9e9738 == 0) {
         FUN_00174750();

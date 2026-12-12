@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void net_loadMessageFile(int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(int);
@@ -22,7 +22,7 @@ void D_345850(void)
         task_setOrCreate(D_343FF0, 1);
         scene_setCurrentAndNext((int)net_netcnfConfirmWaitLoop, (SceneFn)net_netcnfPromptInit);
     } else {
-        r = FUN_001a3420(3, 0, 0);
+        r = pad_readButtons(3, 0, 0);
         if (r & 0xA0) {
             g_1de4378 = (g_1de4378 != 0) ^ 1;
         }

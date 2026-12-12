@@ -2,9 +2,9 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void pause_open(void);
-extern void FUN_0033b1a0(int);
+extern void practice_handleSelectButton(int);
 extern unsigned char g_9e9730;
 extern char g_9cb290[];
 extern short g_9e8af2;
@@ -28,7 +28,7 @@ void FUN_0033ae30(void)
                 i = 0;
                 do {
                     signed char c = i;
-                    if ((g_9bdb10 & (1 << c)) && FUN_001a3420(c, 0, 1)) {
+                    if ((g_9bdb10 & (1 << c)) && pad_readButtons(c, 0, 1)) {
                         g_9e95c0 = i != 0 ? 2 : 1;
                         pause_open();
                         return;
@@ -39,27 +39,27 @@ void FUN_0033ae30(void)
         } else if (g_gameMode == 8) {
             if (g_practice.o0 != 2) switch (g_practice.o0) {
             case 0:
-                if (FUN_001a3420(g_9e9748, 0, 1)) {
-                    FUN_0033b1a0(g_9e9748);
+                if (pad_readButtons(g_9e9748, 0, 1)) {
+                    practice_handleSelectButton(g_9e9748);
                 }
                 break;
             case 1:
-                if (FUN_001a3420(0, 0, 1)) {
+                if (pad_readButtons(0, 0, 1)) {
                     if (g_9e95c0 == 9) {
                         if (g_9e9730 == 0) {
-                            FUN_0033b1a0(0);
+                            practice_handleSelectButton(0);
                         }
                     } else {
-                        FUN_0033b1a0(0);
+                        practice_handleSelectButton(0);
                     }
                 }
-                if (FUN_001a3420(1, 0, 1)) {
+                if (pad_readButtons(1, 0, 1)) {
                     if (g_9e95c0 == 9) {
                         if (g_9e9730 == 1) {
-                            FUN_0033b1a0(1);
+                            practice_handleSelectButton(1);
                         }
                     } else {
-                        FUN_0033b1a0(1);
+                        practice_handleSelectButton(1);
                     }
                 }
                 break;

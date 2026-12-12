@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *);
 
 /* actor_enterState12000GroundRefillClear8c 0x16FAC0, 304 bytes */
@@ -18,7 +18,7 @@ void actor_enterState12000GroundRefillClear8c(int *arg)
     obj->flipFlags &= 0xC3;
     *(short *)((char *)obj + 2) = 0x2A0;
     obj->flags270 &= 0x600;
-    g_sides[actor_getSide(obj->id) & 0xff].b07 = 0;
+    g_sides[actor_getOpponentSide(obj->id) & 0xff].b07 = 0;
     g_sides[((obj->id & 0xC) >> 2)].h2e = 1200;
     g_sides[(obj->id & 0xC) >> 2].h30[(obj->id & 0x30) >> 4] = 1200;
     obj->s4d4 = 0;

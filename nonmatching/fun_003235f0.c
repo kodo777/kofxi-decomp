@@ -11,8 +11,8 @@ extern char g_1dc941c[];
 extern char g_1dc9424[];
 extern R3235f0 *director_getCtrlSlot(int a, int b);
 
-/* FUN_003235f0 0x3235F0, 224 bytes */
-int FUN_003235f0(int a0, int a1, Obj3235f0 *a2, int a3)
+/* director_registerSprite 0x3235F0, 224 bytes */
+int director_registerSprite(int a0, int a1, Obj3235f0 *a2, int a3)
 {
     Obj3235f0 *old;
     Obj3235f0 **p;

@@ -21,8 +21,8 @@ extern void pause_open(int);
 #define B03(i) (*((unsigned char *)&g_sides[0].b03 + (i) * 0x248))
 #define M01(i) (*((unsigned char *)&g_sides[0].member[0].m01 + (i) * 0x248 + (B03(i) << 5)))
 
-/* FUN_0033b1a0 0x33B1A0, 832 bytes */
-void FUN_0033b1a0(int side)
+/* practice_handleSelectButton 0x33B1A0, 832 bytes */
+void practice_handleSelectButton(int side)
 {
     int other = !(side != 0);
     if (g_9e95c0 == 9) {

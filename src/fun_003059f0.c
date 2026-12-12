@@ -18,7 +18,7 @@ extern char D_4035A0[];
 extern MenuEnt D_403430[6];
 extern char pause_challengeRetryPage[];
 extern char D_4035A8[];
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern signed char menu_moveCursorUpDown(int, int, int);
 extern void pause_setPage(void *);
@@ -49,7 +49,7 @@ void FUN_00305a00(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
+    if (pad_readButtons(g_9e9730, 0, 8) != 0) {
         pause_close();
         return;
     }
@@ -60,9 +60,9 @@ void FUN_00305a00(void)
             FUN_003396f0(p->x - 18, p->y, D_403598, 0);
         }
     }
-    pad = FUN_001a3420(g_9e9730, 0, 0);
+    pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
-        if (FUN_001a3420(g_9e9730, 1, 0x6000) == 0) {
+        if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {
             g_1dde8f0 = menu_moveCursorUpDown((signed char)g_1dde8f0, 5, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
@@ -127,7 +127,7 @@ void pause_defaultMenuPage(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
+    if (pad_readButtons(g_9e9730, 0, 8) != 0) {
         pause_close();
         return;
     }
@@ -139,9 +139,9 @@ void pause_defaultMenuPage(void)
         }
     }
     FUN_003396f0(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
-    pad = FUN_001a3420(g_9e9730, 0, 0);
+    pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
-        if (FUN_001a3420(g_9e9730, 1, 0x6000) == 0) {
+        if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {
             g_1dde8f0 = menu_moveCursorUpDown((signed char)g_1dde8f0, 4, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
@@ -195,14 +195,14 @@ void pause_challengeMenuPage(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
+    if (pad_readButtons(g_9e9730, 0, 8) != 0) {
         FUN_00301ae0(0, 9);
         pause_close();
         return;
     }
-    pad = FUN_001a3420(g_9e9730, 0, 0);
+    pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
-        if (FUN_001a3420(g_9e9730, 1, 0x6000) == 0) {
+        if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {
             g_1dde8f0 = menu_moveCursorUpDown(*(signed char *)&g_1dde8f0, 6, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {
@@ -285,7 +285,7 @@ void pause_challengeRetryPromptPage(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if ((short)FUN_001a3420(g_9e9730, 0, 0) & 0xA0) {
+    if ((short)pad_readButtons(g_9e9730, 0, 0) & 0xA0) {
         FUN_0014e3f0(0x125, 0);
         G_SEL = (G_SEL != 0) ^ 1;
     } else if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0) {
@@ -312,7 +312,7 @@ void pause_versusMenuPage(void)
     if (g_9bda40 > 0) {
         g_9bda40 = 300;
     }
-    if (FUN_001a3420(g_9e9730, 0, 8) != 0) {
+    if (pad_readButtons(g_9e9730, 0, 8) != 0) {
         pause_close();
         return;
     }
@@ -324,9 +324,9 @@ void pause_versusMenuPage(void)
         }
     }
     FUN_003396f0(D_403540[g_9e9730].x, D_403540[g_9e9730].y, D_403540[g_9e9730].text, 2);
-    pad = FUN_001a3420(g_9e9730, 0, 0);
+    pad = pad_readButtons(g_9e9730, 0, 0);
     if (g_1dde818 == 0) {
-        if (FUN_001a3420(g_9e9730, 1, 0x6000) == 0) {
+        if (pad_readButtons(g_9e9730, 1, 0x6000) == 0) {
             g_1dde8f0 = menu_moveCursorUpDown((signed char)g_1dde8f0, 5, (signed char)(g_9e9730 + 1));
         }
         if (menu_isButtonPressedNoDir(0x2000, (signed char)(g_9e9730 + 1)) != 0 && g_1dde8f0 == 0) {

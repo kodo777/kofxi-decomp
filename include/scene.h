@@ -72,7 +72,7 @@ typedef struct Side {
     unsigned char b40;         /* 0x040 lbu/sb, ++ with i38 carry on (b40 & 3) == 3 by hud_stockCtrlTask (likely) */
     unsigned char pad41[0x44 - 0x41];
     int           i44;        /* 0x044 passed to menu_findScoreRank (confirmed) */
-    int           i48;         /* 0x048 sum written by FUN_00192710 (guess) */
+    int           i48;         /* 0x048 sum written by hud_hitComboTask (guess) */
     int           i4c;         /* 0x04C lw/sw; += g_9bda90[side] when bit side of g_9bdb00 is set, copied to i44 by FUN_0030da70 (confirmed int) */
     unsigned char b50;         /* 0x050 bit 1 copied to g_4158a0[side] by menu_saveLeaderDoneFlags (confirmed) */
     unsigned char pad51[0x54 - 0x51];

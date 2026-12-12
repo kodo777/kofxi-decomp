@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int g_1dfbe88;
-extern int FUN_001a3420(int, int, int, int);
+extern int pad_readButtons(int, int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
 extern void FUN_002099d0(void *, int);
@@ -18,7 +18,7 @@ void net_listEditLoop(void)
     if (g_1dfbe88 == 1) e = g_9bef90; else e = g_9bece0;
     m = g_1de4378 % 20;
     c = g_1de4378 / 20;
-    s = FUN_001a3420(3, 2, 0, g_1de4378) & 0xffff;
+    s = pad_readButtons(3, 2, 0, g_1de4378) & 0xffff;
     if (s & 0x80) {
         FUN_0014e3f0(0x125, 0);
         c = g_3d6f60[c];

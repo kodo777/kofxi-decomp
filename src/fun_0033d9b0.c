@@ -7,7 +7,7 @@ extern unsigned short g_1dde8a0;
 extern unsigned short g_3d33d0[];
 extern int g_1dde8b0;
 extern unsigned char g_1dde888;
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int menu_moveCursorUpDown(int, int, int);
 extern void FUN_0014e3f0(int, int);
 
@@ -25,7 +25,7 @@ typedef struct List33d9b0 {
 void practice_updateInputComposer(void)
 {
     List33d9b0 *e = (List33d9b0 *)(&g_9e8b10 + g_9e9730 * 0x4B4);
-    unsigned short s0 = FUN_001a3420(g_9e9730, 2, 0);
+    unsigned short s0 = pad_readButtons(g_9e9730, 2, 0);
     unsigned short i;
     int n;
     unsigned char t;

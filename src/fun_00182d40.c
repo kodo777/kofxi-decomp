@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void array_setS16(short *arr, int idx, short val);
 extern void actor_resetMoveState(void *);
 extern void actor_resetContactState(void *);
@@ -94,7 +94,7 @@ void FUN_00182d40(A182D40 *o, int mode)
     if (o->f538 & 0x8000) {
         o->b514 = 1;
         if (o->b4f0 & 0x80) {
-            g_sides[actor_getSide(o->id) & 0xff].b07 = 0;
+            g_sides[actor_getOpponentSide(o->id) & 0xff].b07 = 0;
             o->f2 = o->p510[1];
             o->f49c &= 0xFFFDFFFF;
             o->i518 = 0;
@@ -123,7 +123,7 @@ void FUN_00182d40(A182D40 *o, int mode)
         }
         if ((unsigned)(o->f2 - 297) < 2) {
             array_setS16(o->a28c, 1, 0);
-            g_sides[actor_getSide(o->id) & 0xff].b07 = 0;
+            g_sides[actor_getOpponentSide(o->id) & 0xff].b07 = 0;
             o->b8c &= 0x7f;
             if (o->f490 & 0x2000) {
                 o->f2 = 0x142;

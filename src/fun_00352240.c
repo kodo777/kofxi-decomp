@@ -12,7 +12,7 @@ extern void menu_createItemTask(void (*fn)(void), int a, signed char b, int c, i
 extern void menu_createLastItemTask(void (*fn)(void), int a, signed char b, int c, int d, int e);
 extern int menu_stepSelectionVertical(signed char a, int b);
 extern int menu_stepSelectionHorizontal(signed char a, int b);
-extern int FUN_001a3420(int a, int b, int c);
+extern int pad_readButtons(int a, int b, int c);
 extern void FUN_0014e3f0(int a, int b);
 extern void scene_MainMenuStartMode(unsigned char p);
 extern void stage_playCameraAnimOnce(void);
@@ -67,7 +67,7 @@ void s_352240(void)
         }
         break;
     case 2:
-        s0 = FUN_001a3420(2, 0, 0);
+        s0 = pad_readButtons(2, 0, 0);
         s1 = g_1dde800;
         if (g_1dde7f8 < 4)
             g_1dde800 = (signed char)menu_stepSelectionHorizontal(g_1dde800, 10);
@@ -90,10 +90,10 @@ void s_352240(void)
         }
         break;
     case 3:
-        s0 = FUN_001a3420(2, 0, 0);
+        s0 = pad_readButtons(2, 0, 0);
         if (s0 & 0x2000) {
             FUN_0014e3f0(294, 0);
-            g_9e9720 = (FUN_001a3420(0, 0, 0x2000) != 0) ^ 1;
+            g_9e9720 = (pad_readButtons(0, 0, 0x2000) != 0) ^ 1;
             task_create(menu_closeBarsTask, s_405580, 0, 0, 0);
             g_1dde7e0 = 0;
             g_1dde810 = 0;

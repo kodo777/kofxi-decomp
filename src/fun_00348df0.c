@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int g_3d64a0[];
-extern int FUN_001a3420();
+extern int pad_readButtons();
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
@@ -13,7 +13,7 @@ extern void net_listMenuInit(void);
 /* desc: Handles the online option menu, changing four settings and opening the name lists, save or load. */
 void net_optionMenuLoop(void)
 {
-    int s0 = FUN_001a3420(3, 2, 0) & 0xffff;
+    int s0 = pad_readButtons(3, 2, 0) & 0xffff;
     if (g_1dfbea9 != 0) {
         g_1de4378 = (unsigned char)menu_stepIndexUpDown(7, g_1de4378, s0);
     } else {

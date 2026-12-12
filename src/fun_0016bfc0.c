@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *p);
 
 extern void actor_beginStateEntry(Actor *p);
 extern void actor_loadJumpVelocity(int a, int b, int c, Actor *d);
-extern unsigned int actor_getSide(int a);
+extern unsigned int actor_getOpponentSide(int a);
 extern void actor_resetBranchContactState(void *p);
 
 /* actor_enterState40000080 0x16BFC0, 192 bytes */
@@ -20,7 +20,7 @@ void actor_enterState40000080(int *arg0)
     s->state = t | 0x40000080;
     actor_loadJumpVelocity(s->charId, 2, 0, s);
     s->flags270 &= 0x600;
-    side = actor_getSide(s->id) & 0xFF;
+    side = actor_getOpponentSide(s->id) & 0xFF;
     g_sides[side].b07 = 0;
     s->flags270 |= 0x4000;
     actor_resetBranchContactState(s);

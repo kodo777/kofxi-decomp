@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void pause_drawPracticeConfirm(int);
 extern char s_404b90[];
@@ -13,9 +13,9 @@ void pause_practiceSettingsConfirmCharaSelect(int arg0)
 {
     int v;
     if (g_practice.o0 == 1) {
-        v = FUN_001a3420(2, 2, 0) & 0xffff;
+        v = pad_readButtons(2, 2, 0) & 0xffff;
     } else {
-        v = FUN_001a3420(g_9e9748, 0, 0) & 0xffff;
+        v = pad_readButtons(g_9e9748, 0, 0) & 0xffff;
     }
     if (v & 0x2000) {
         if (G_SEL == 0) {

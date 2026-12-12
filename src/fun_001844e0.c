@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int actor_getSide(int a);
+extern int actor_getOpponentSide(int a);
 extern unsigned char actor_findMaxSideLevel(void *a, int b);
 extern void actor_startShake(void *a, unsigned short b);
 extern void actor_runParamLoader(int a, int b, unsigned short c, unsigned short d, int e);
@@ -29,7 +29,7 @@ short actor_checkReactionMove(char *p)
     unsigned int n;
     int i;
 
-    s = actor_findMaxSideLevel(p, actor_getSide(*(int *)(p + 0xdc)) & 0xff);
+    s = actor_findMaxSideLevel(p, actor_getOpponentSide(*(int *)(p + 0xdc)) & 0xff);
     n = actor_getAnimGroup(p);
     if ((*(int *)(p + 0x494) & 0x1600) == 0x1600 && n < 4) {
         *(unsigned char *)(p + 0x4f1) = 0;

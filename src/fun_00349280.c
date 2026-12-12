@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern int menu_stepIndexUpDown(int, unsigned char, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
@@ -10,7 +10,7 @@ extern int g_1dfbe88;
 /* desc: Three-item menu that opens the recent list or one of the two registered name lists. */
 void net_listMenuLoop(void)
 {
-    unsigned int pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    unsigned int pad = pad_readButtons(3, 2, 0) & 0xFFFF;
     unsigned short b;
     int r = menu_stepIndexUpDown(3, g_1de4378, pad) & 0xFF;
     b = pad;

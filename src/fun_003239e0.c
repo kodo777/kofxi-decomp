@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_003235f0(int a, int b, void *t, int c);
+extern void director_registerSprite(int a, int b, void *t, int c);
 
 
 extern char s_403ef0[];
@@ -20,6 +20,6 @@ void director_createSpriteTask(int a0, int a1, int a2, int a3, int a4, int a5)
         *(short *)(d + 226) = a4;
         *(short *)(d + 222) = a2;
         *(short *)(d + 220) = a5;
-        FUN_003235f0(a0, a2, t, a5);
+        director_registerSprite(a0, a2, t, a5);
     }
 }

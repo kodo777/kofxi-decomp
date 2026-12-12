@@ -24,8 +24,8 @@ extern char s_404e18[];
 extern char s_404e20[];
 extern char s_404e30[];
 
-/* FUN_0033b4f0 0x33B4F0, 1312 bytes */
-int FUN_0033b4f0(int side, int in)
+/* practice_drawInputDisplay 0x33B4F0, 1312 bytes */
+int practice_drawInputDisplay(int side, int in)
 {
     int flag;
     int *m;

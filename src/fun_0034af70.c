@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern void FUN_00127120(void *, void *, int);
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0(void *);
 extern unsigned short g_1dfbe96;
@@ -26,7 +26,7 @@ void net_recentAddToList(void)
 
 void FUN_0034b030(void)
 {
-    if (FUN_001a3420(3, 0, 0) & 0x2000) {
+    if (pad_readButtons(3, 0, 0) & 0x2000) {
         FUN_0014e3f0(0x126, 0);
         task_setOrCreate(net_recentListSelectDraw, 1);
         FUN_002099d0(net_recentListSelectLoop);

@@ -4,7 +4,7 @@ extern void pad_feedSlotCommand(int a, int b, int c, int d);
 extern void practice_updateDummyJump(int a, char *o);
 extern void com_startComboOp(int a, char *o);
 extern int side_getPointActorByIndex(int a);
-extern int FUN_001a3420(int a, int b, int c);
+extern int pad_readButtons(int a, int b, int c);
 
 #define OI(off) (*(int *)(o + (off)))
 #define OU(off) (*(unsigned int *)(o + (off)))
@@ -106,7 +106,7 @@ void practice_applyDummyAction(char *o)
     if (g_practice.o1 == 0 && *(short *)(q + 0x4fe) != 0) {
         pad_feedSlotCommand(s0, 4, 0, 1);
     }
-    if (g_practice.oA == 0 && g_practice.o1 == 0 && FUN_001a3420(g_9e9748, 1, 1)) {
+    if (g_practice.oA == 0 && g_practice.o1 == 0 && pad_readButtons(g_9e9748, 1, 1)) {
         pad_feedSlotCommand(s0, 4, 0, 1);
     }
 

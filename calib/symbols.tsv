@@ -229,7 +229,7 @@
 0x9BD4E0	g_9bd4e0	-
 0x415D28	g_415d28	-
 0x1dde8e8	g_1dde8e8	-
-0x404658	s_404658	-
+0x404658	g_mainMenuModes	confirmed
 0x9bdac0	g_9bdac0	-
 0x9bda90	g_9bda90	-
 0x9e9738	g_9e9738	-
@@ -1361,7 +1361,7 @@
 0x1d4d960	g_1d4d960	-
 0x1da2aa0	g_1da2aa0	-
 0x1000a000	g_1000a000	-
-0x189e50	actor_getSide	likely
+0x189e50	actor_getOpponentSide	confirmed
 0x187000	actor_tickTimer	likely
 0x336c10	gameOpts_reset	likely
 0x15ed90	callQueueB_push	likely
@@ -1709,7 +1709,7 @@
 0x34cb30	FUN_0034cb30	-
 0x4052e0	s_4052e0	-
 0x177cf0	FUN_00177cf0	-
-0x1a21d0	FUN_001a21d0	-
+0x1a21d0	pad_pollAll	likely
 0x9bea10	g_9bea10	-
 0x9bea14	g_9bea14	-
 0x1d31f00	g_1d31f00	-
@@ -4371,7 +4371,7 @@
 0x18b4f0	actor_updateTurnFlag	likely
 0x18b5a0	actor_turnAroundIfNeeded	confirmed
 0x18cc50	actor_loadJumpVelocity	likely
-0x33a9b0	practice_overrideActivationLevel	guess
+0x33a9b0	practice_forceCounterHitType	likely
 0x33ab40	practice_applyActivationGaugeMode	guess
 0x14ad20	snd_pollAfsRead	likely
 0x14af50	snd_resetMemberBanks	likely
@@ -4912,7 +4912,7 @@
 0x156640	fx_scriptWaitAnimEnd	likely
 0x161570	actor_applyMirrorOffsets	guess
 0x180130	actor_applyActivationFlags	guess
-0x180190	actor_selectActivationType	likely
+0x180190	actor_resolveGuardContact	likely
 0x180230	actor_isActivationUsable	guess
 0x183c40	actor_updateGuardInputs	guess
 0x1860f0	actor_updatePartner	likely
@@ -5196,3 +5196,16 @@
 0x30af70	stage_initNodeBaseMatrices	likely
 0x3114d0	side_judgeMatchWinner	likely
 0x33b4e0	practice_pauseMenuStub	guess
+0x33aaa0	practice_forceCounterOnOwnComboStart	likely
+0x192710	hud_hitComboTask	likely
+0x154ab0	scene_dispatch	likely
+0x1a3420	pad_readButtons	likely
+0x3019d0	gfx_loadTextureSlot	likely
+0x3020a0	gfx_sendTextureSlots	likely
+0x3235f0	director_registerSprite	likely
+0x330d40	scene_MainMenuDrawTask	likely
+0x33b1a0	practice_handleSelectButton	likely
+0x33cc90	practice_updateCommandRecord	likely
+0x33b4f0	practice_drawInputDisplay	guess
+0x1325d0	scene_CharaSelectCursorTask	likely
+0x17df70	scene_GamePlayIntroCtrlTask	likely

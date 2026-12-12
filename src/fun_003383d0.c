@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "practice.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
 extern void task_destroy(int);
@@ -27,13 +27,13 @@ void pause_practiceSettingsTask(int a)
     unsigned char i;
 
     if (g_practice.o0 == 1) {
-        pad = FUN_001a3420(2, 2, 0);
+        pad = pad_readButtons(2, 2, 0);
         s = 3;
     } else {
-        pad = FUN_001a3420(g_9e9748, 2, 0);
+        pad = pad_readButtons(g_9e9748, 2, 0);
         s = g_9e9748 + 1;
     }
-    if (FUN_001a3420(g_9e9748, 0, 8)) {
+    if (pad_readButtons(g_9e9748, 0, 8)) {
         task_destroy(a);
         g_1dde818 = 3;
         return;
@@ -43,7 +43,7 @@ void pause_practiceSettingsTask(int a)
         FUN_0014e3f0(0x126, 0);
     }
     if (g_1dde8f0 == 0) {
-        if (!FUN_001a3420(2, 1, 0x2000)) {
+        if (!pad_readButtons(2, 1, 0x2000)) {
             g_1dde8f0 = menu_moveCursorUpDown(g_1dde8f0, 15, s);
         }
     } else {

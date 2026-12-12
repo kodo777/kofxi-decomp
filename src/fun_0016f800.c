@@ -4,7 +4,7 @@ extern void FUN_00141b90(void *);
 #include "scene.h"
 
 extern void actor_beginStateEntry(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int, int, int);
 extern void actor_loadVelAccel(int, int, int, int, int);
 
@@ -23,7 +23,7 @@ void actor_enterState44000StageFlag(int *arg)
     actor_loadVelAccel(0xF300, 0, 0xC00, 0xF600, (int)obj);
     obj->collisionFlags |= 0x80;
     obj->flags270 &= 0x600;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     j = ((obj->id & 0xC) >> 2) & 0xff;
     g_sides[j].h2e = 1200;

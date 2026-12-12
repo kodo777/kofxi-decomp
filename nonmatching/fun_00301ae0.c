@@ -2,7 +2,7 @@
 #include "symbols.h"
 
 extern void file_loadDataFile(char *name, char *dst, int size);
-extern void FUN_003019d0(int a, char *b);
+extern void gfx_loadTextureSlot(int a, char *b);
 extern int scene_GalleryIsAllUnlocked();
 extern void stage_loadMenuBg(char *s);
 extern void FUN_00127120(char *a, char *b, int c);
@@ -111,8 +111,8 @@ void FUN_00301ae0(unsigned char a, unsigned char mode)
             FUN_001297c8(buf, s_4031e0, a + 4);
             p = (char *)(int)D_0105E880;
             file_loadDataFile(buf, p, 0xa5000);
-            FUN_003019d0(2, p);
-            FUN_003019d0(3, p + 0x20400);
+            gfx_loadTextureSlot(2, p);
+            gfx_loadTextureSlot(3, p + 0x20400);
             D_01CB0C7C = a;
         } else {
             FUN_001297c8(buf, s_4031e0, a + 4);

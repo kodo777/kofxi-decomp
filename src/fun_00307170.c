@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern unsigned char g_9e9730;
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void pause_setPage(void *);
 extern char pause_returnToMenuPage[];
@@ -10,7 +10,7 @@ extern char pause_returnToMenuPage[];
 /* desc: Runs the command list page: changes the list with the pad and handles closing or going back. */
 void pause_commandListPage(void)
 {
-    int s = FUN_001a3420(g_9e9730, 0, 0) & 0xFFFF;
+    int s = pad_readButtons(g_9e9730, 0, 0) & 0xFFFF;
     if (s & 0x20) {
         FUN_0014e3f0(0x125, 0);
         pause_nextCommandListPage();

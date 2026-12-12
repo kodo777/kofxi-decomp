@@ -10,7 +10,7 @@ extern T353890 g_3d97b4[];
 extern char s_405580[];
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
 extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, int, int);
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 
 /* FUN_00353890 0x353890, 880 bytes */
 void FUN_00353890(void *arg)
@@ -38,7 +38,7 @@ void FUN_00353890(void *arg)
     case 1:
         FUN_00302ea0(0, 160, -22497, 640, 128, 0, 0, 32, 32, 160, 0, 65);
         s->cnt++;
-        if (s->cnt >= 301 || FUN_001a3420(g_9e9720, 0, 0x2000)) {
+        if (s->cnt >= 301 || pad_readButtons(g_9e9720, 0, 0x2000)) {
             if (!(g_1d4d918 & 0x100) && !(g_1d4d918 & 0x10000)) {
                 challenge_resetUiState();
                 g_1dde7e0 = 0;

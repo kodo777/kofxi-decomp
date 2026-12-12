@@ -7,14 +7,14 @@ extern unsigned short g_9bea26, g_9bea32;
 #define U(x) ((unsigned short)(x))
 #define E(base, i) (*(unsigned short *)((char *)&(base) + (i) * 12))
 
-/* FUN_001a3420 0x1A3420, 720 bytes
+/* pad_readButtons 0x1A3420, 720 bytes
  * Best 99.4%: only diff is `r &= c` emitting andi v1,a2,0xffff before the and
  * (target: and v0,v0,a2; andi v0,v0,0xffff).
  * Tried (parked tier, 2026-11-19): c unsigned int / long long (99.4%, same);
  * r = (unsigned short)(r & c) and ((int)r & c) (99.4%, extra andi instead);
  * int r with U() casts on the or-chains (worse, chain scheduling and return
  * andi change); return c ? r & c : r (98.8%). */
-unsigned short FUN_001a3420(int a, int b, int c)
+unsigned short pad_readButtons(int a, int b, int c)
 {
     unsigned short r;
 

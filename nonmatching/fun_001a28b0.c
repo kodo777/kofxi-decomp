@@ -9,7 +9,7 @@ extern unsigned char g_9e9730;
 extern unsigned short g_keyFuncButtons[];
 extern unsigned short g_3663f0[];
 extern unsigned char g_9be8c0[];
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 
 typedef struct { unsigned char b0; unsigned char b1; unsigned short h2; int *p4; int *p8; } KEnt;
 #define g_9e8af0_t ((KEnt *)&g_9e8af0)
@@ -61,7 +61,7 @@ unsigned short pad_mapKeyConfigButtons(unsigned char pl_, unsigned short in)
             }
         }
     }
-    r = FUN_001a3420(pl, 0, 0);
+    r = pad_readButtons(pl, 0, 0);
     hi = g_9e9478 & 0xff000000;
     busy = g_9bd590;
     mode = g_gameMode;

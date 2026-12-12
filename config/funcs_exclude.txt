@@ -445,7 +445,7 @@ net_resultPrepare  one-at-a-time retest: fun_0019d430.c: compile error at `39: s
 challenge_queuePlayCountUnlocks  one-at-a-time retest: fun_00353ce0.c: compile error at `20: FUN_00353c40(t, 32);` (function call 'FUN_00353c40(int, int)' does not match 'FUN_00353c40()')
 challenge_setActorClearFlags  one-at-a-time retest: fun_003532a0.c: compile error at `48: FUN_00353ec0(2);` (function call 'FUN_00353ec0(int)' does not match 'FUN_00353ec0()')
 scene_ChallengeSelectEnter  one-at-a-time retest: fun_003581e0.c: compile error at `22: scene_setNext(FUN_003540b0);` (illegal implicit conversion from 'void ()' to 'void (*)(int)')
-actor_getSide  one-at-a-time retest: fun_00147b20.c: compile error at `11: int s = FUN_0018a520(actor_getSide(((Actor *)b)->id) & 0xff);` (illegal operands 'void' & 'int')
+actor_getOpponentSide  one-at-a-time retest: fun_00147b20.c: compile error at `11: int s = FUN_0018a520(actor_getSide(((Actor *)b)->id) & 0xff);` (illegal operands 'void' & 'int')
 array_setS16  one-at-a-time retest: fun_001810e0.c: code changes
 callQueueA_flush  one-at-a-time retest: fun_00144c70.c: compile error at `44: callQueueA_flush(p);` (function call 'callQueueA_flush(char *)' does not match 'callQueueA_flush()')
 callQueueB_flush  one-at-a-time retest: fun_00144c70.c: compile error at `43: callQueueB_flush(p);` (function call 'callQueueB_flush(char *)' does not match 'callQueueB_flush()')
@@ -524,4 +524,4 @@ callQueueA_clear  one-at-a-time retest: fun_0015f340.c: compile error at `23: ca
 com_doShiftChange  one-at-a-time retest: fun_0013bcf0.c: compile error at `48: FUN_0013cfa0(a);` (illegal implicit conversion from 'int *' to 'struct Actor *')
 actor_tryGuardCancelCommands  one-at-a-time retest: fun_001882f0.c: compile error at `10: r = FUN_001699c0();` (function call 'FUN_001699c0()' does not match 'FUN_001699c0(struct Actor *)')
 actor_applyHitEntry  one-at-a-time retest: fun_001810e0.c: compile error at `167: r = FUN_0017fed0(o->f51c, 0, o->f36d - 0x70, &flags);` (illegal implicit conversion from 'struct O1810 *' to 'struct Actor *')
-practice_overrideActivationLevel  one-at-a-time retest: fun_001802a0.c: compile error at `81: c = FUN_0033a9b0(a, b, k) & 0xFF;` (illegal implicit conversion from 'struct LA *' to 'struct Actor *')
+practice_forceCounterHitType  one-at-a-time retest: fun_001802a0.c: compile error at `81: c = FUN_0033a9b0(a, b, k) & 0xFF;` (illegal implicit conversion from 'struct LA *' to 'struct Actor *')

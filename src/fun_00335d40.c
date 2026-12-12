@@ -7,7 +7,7 @@ extern signed char g_9cb288;
 extern void gfx_drawUiPart(void *, int, int);
 extern void menu_createItemTask(void *, int, int, int, int, int);
 extern void menu_createLastItemTask(void *, int, int, int, int, int);
-extern short FUN_001a3420(int, int, int);
+extern short pad_readButtons(int, int, int);
 extern int menu_stepSelectionVertical(int, int);
 extern int menu_stepSelectionHorizontal(int, int);
 extern void FUN_0014e3f0(int, int);
@@ -64,7 +64,7 @@ void FUN_00335d70(void)
         g_1dde7d0++;
         break;
     case 2: {
-        short pad = FUN_001a3420(2, 0, 0);
+        short pad = pad_readButtons(2, 0, 0);
         if ((g_1dde808 = (signed char)menu_stepSelectionVertical(*(signed char *)&g_1dde808, 4)) == 2) {
             g_9cb288 = menu_stepSelectionHorizontal(g_9cb288, 2);
         }

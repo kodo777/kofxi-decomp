@@ -2,7 +2,7 @@
 
 typedef struct E180740 { int v; int pad[8]; } E180740;
 extern E180740 g_9b4088[];
-extern int actor_getSide(unsigned int a);
+extern int actor_getOpponentSide(unsigned int a);
 extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_initDefaultContact(void *a);
 extern short actor_getActivationMove(void *a, void *b);
@@ -32,7 +32,7 @@ short actor_checkActivationRequests(char *a)
         if (*(int *)(a + 0x528) == 0) {
             actor_initDefaultContact(a);
         }
-        g_9b4088[actor_getSide(*(unsigned int *)(a + 0xdc)) & 0xff].v = k;
+        g_9b4088[actor_getOpponentSide(*(unsigned int *)(a + 0xdc)) & 0xff].v = k;
         FUN_0015c870(0x106, side_getOpponentPointTask(*(unsigned int *)(a + 0xdc)), 0, k);
         FUN_0014e3f0(0x2ff, a);
         *(unsigned int *)(a + 0x494) |= 0x10000;

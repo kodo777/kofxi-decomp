@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned int FUN_001a3420(int a, int b, int c);
+extern unsigned int pad_readButtons(int a, int b, int c);
 extern unsigned int menu_moveCursorByTable(void *p, int a, int b);
 extern void FUN_0014e3f0(int a, int b);
 extern void net_startScreenExit(void *p);
@@ -12,7 +12,7 @@ extern unsigned int g_1dfbe80;
 /* desc: Selects an entry in the 20-entry recent list to add or remove its registration, or cancels to the list menu. */
 void net_recentListSelectLoop(void)
 {
-    int s0 = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    int s0 = pad_readButtons(3, 2, 0) & 0xFFFF;
     unsigned short a1;
     int r;
     r = menu_moveCursorByTable(D_3D7680, (unsigned char)g_1de4378, s0) & 0xFF;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int FUN_001a3420(int, int, int);
+extern int pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
 extern int menu_stepIndexLeftRight(int, int, int);
@@ -14,7 +14,7 @@ extern int g_1de42e0[];
 void net_netcnfSelectLoop(void)
 {
   int s0 = g_1de4378;
-  int s1 = FUN_001a3420(3, 2, 0) & 0xffff;
+  int s1 = pad_readButtons(3, 2, 0) & 0xffff;
   int a1;
   if (s1 & 0x2000)
   {

@@ -5,7 +5,7 @@ extern void FUN_00141b90(void *);
 
 extern void actor_beginStateEntry(Actor *);
 extern void actor_loadState2000VelAccel(Actor *);
-extern int actor_getSide(int);
+extern int actor_getOpponentSide(int);
 extern void actor_resetBranchContactState(void *, int);
 
 /* actor_enterState2000Slot91 0x16E710, 304 bytes */
@@ -24,7 +24,7 @@ void actor_enterState2000Slot91(int *arg)
     actor_loadState2000VelAccel(obj);
     g_sides[k].h36 = 600;
     obj->flags270 &= 0x600;
-    i = actor_getSide(obj->id) & 0xff;
+    i = actor_getOpponentSide(obj->id) & 0xff;
     g_sides[i].b07 = 0;
     obj->flags270 |= 0x4000;
     obj->flipFlags |= 0x3C;

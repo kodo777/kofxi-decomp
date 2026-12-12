@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_001a21d0(void);
+extern void pad_pollAll(void);
 
 extern unsigned char g_9bea10, g_9bea14;
 extern unsigned char g_9e95b8;
@@ -10,16 +10,16 @@ extern int g_frameB;
 int sys_pollProgressiveCombo(void)
 {
     int t;
-    FUN_001a21d0();
+    pad_pollAll();
     if (g_9bea10 == 3) {
-        FUN_001a21d0();
+        pad_pollAll();
         if (((short)(g_9bea20 & 0x5000) ^ 0x5000) == 0) {
             g_9e95b8 = 1;
             return 0;
         }
     }
     if (g_9bea14 == 3) {
-        FUN_001a21d0();
+        pad_pollAll();
         if (((short)(g_9bea2c & 0x5000) ^ 0x5000) == 0) {
             g_9e95b8 = 1;
             return 0;

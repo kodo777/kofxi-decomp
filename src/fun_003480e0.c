@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern unsigned char menu_moveCursorByTable(void *, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(void *);
@@ -15,7 +15,7 @@ extern int g_1dfbe84;
 void net_serverSelectLoop(void) {
     int pad;
     unsigned p2;
-    pad = FUN_001a3420(3, 2, 0) & 0xFFFF;
+    pad = pad_readButtons(3, 2, 0) & 0xFFFF;
     g_1de4378 = menu_moveCursorByTable(D_3d4aa0, *(unsigned char *)&g_1de4378, pad);
     p2 = pad & 0xFFFF;
     if (p2 & 0x4000) {

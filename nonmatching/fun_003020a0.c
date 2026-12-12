@@ -7,8 +7,8 @@ extern int g_1cb0c60;
 void FUN_001017f0(void *, void *);
 void FUN_00101150(int, int);
 
-/* FUN_003020a0 0x3020A0, 304 bytes */
-void FUN_003020a0(void)
+/* gfx_sendTextureSlots 0x3020A0, 304 bytes */
+void gfx_sendTextureSlots(void)
 {
     unsigned i;
     int n;

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_001a3420(int, int, int);
+extern unsigned short pad_readButtons(int, int, int);
 extern void FUN_0014e3f0(int, int);
 extern void FUN_002099d0();
 extern unsigned short g_1dfbe96;
@@ -9,7 +9,7 @@ extern unsigned short g_1dfbe96;
 /* desc: Yes/no confirmation that deletes the selected list entry or returns to its edit popup. */
 void net_listDeleteConfirmLoop(void)
 {
-    unsigned int s = FUN_001a3420(3, 0, 0);
+    unsigned int s = pad_readButtons(3, 0, 0);
     if (s & 0xA0) {
         FUN_0014e3f0(0x125, 0);
         g_1de4378 = (g_1de4378 != 0) ^ 1;

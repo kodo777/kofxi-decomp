@@ -8,7 +8,7 @@ short actor_getActivationMove(char *a, char *b)
     short r = -1;
     int t = *(unsigned char *)(b + 12);
     if (t >= 27 && t < 32) {
-        r = actor_selectActivationType(a, b);
+        r = actor_resolveGuardContact(a, b);
     }
     if (!(*(int *)(a + 1328) & 0xc00)) {
         r = actor_pickActivationMove(a, b);
