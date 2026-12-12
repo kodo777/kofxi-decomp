@@ -2837,3 +2837,4 @@
 1797045742	sym	FUN_002fd3a0	save_verifyChecksums	fn.py rename 0x2fd3a0
 1797045742	sym	FUN_002fd4a0	save_buildFile	fn.py rename 0x2fd4a0
 1797045742	sym	FUN_002fd760	save_readFile	fn.py rename 0x2fd760
+1797045772	sym	g_9ba210	g_debugFlags	fn.py rename 0x9ba210

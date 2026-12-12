@@ -1,15 +1,15 @@
 #include "symbols.h"
 
-/* desc: Returns 1 if any of the tested unlock bits in g_9ba210 or the chara unlock mask g_415a98 is set. */
+/* desc: Returns 1 if any of the tested unlock bits in g_debugFlags or the chara unlock mask g_415a98 is set. */
 int menu_hasAnyCharaUnlock(void) {
     int r = 0;
-    if (g_9ba210 & 0x1) r = 1;
-    if (g_9ba210 & 0x2) r = 1;
-    if (g_9ba210 & 0x4) r = 1;
-    if (g_9ba210 & 0x8) r = 1;
-    if (g_9ba210 & 0x10) r = 1;
-    if (g_9ba210 & 0x20) r = 1;
-    if (g_9ba210 & 0x40) r = 1;
+    if (g_debugFlags & 0x1) r = 1;
+    if (g_debugFlags & 0x2) r = 1;
+    if (g_debugFlags & 0x4) r = 1;
+    if (g_debugFlags & 0x8) r = 1;
+    if (g_debugFlags & 0x10) r = 1;
+    if (g_debugFlags & 0x20) r = 1;
+    if (g_debugFlags & 0x40) r = 1;
     if (g_415a98 & 0x1) r = 1;
     if (g_415a98 & 0x2) r = 1;
     if (g_415a98 & 0x4) r = 1;

@@ -204,7 +204,7 @@ extern int            g_9ba200;       /* 0x9BA200 */
 extern int            g_9ba204;       /* 0x9BA204 */
 extern int            g_9ba208;       /* 0x9BA208 */
 extern int            g_9ba20c;       /* 0x9BA20C */
-extern int            g_9ba210;       /* 0x9BA210 */
+extern int            g_debugFlags;       /* 0x9BA210 */
 void side_clearDamageRecords(void);              /* 0x1760D0 */
 extern unsigned short g_9bec80;       /* 0x9BEC80 */
 extern unsigned short g_9bec78;       /* 0x9BEC78 */

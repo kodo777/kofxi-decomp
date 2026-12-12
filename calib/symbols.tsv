@@ -379,7 +379,7 @@
 0x415D85	g_415d85	-
 0x35dc90	g_35dc90	-
 0x35c550	g_35c550	-
-0x9ba210	g_9ba210	-
+0x9ba210	g_debugFlags	likely
 0x92f358	g_settings	likely	0xE
 0x92ed50	g_92ed50	-
 0x92edf0	g_92edf0	-

@@ -14,31 +14,31 @@ static inline int sub(unsigned short id, int flag)
         switch (id) {
         case 33:
             if (!(g_415a98 & 0x1)) r = 1;
-            if (g_9ba210 & 0x1) r = 0;
+            if (g_debugFlags & 0x1) r = 0;
             break;
         case 34:
             if (!(g_415a98 & 0x2)) r = 1;
-            if (g_9ba210 & 0x2) r = 0;
+            if (g_debugFlags & 0x2) r = 0;
             break;
         case 35:
             if (!(g_415a98 & 0x4)) r = 1;
-            if (g_9ba210 & 0x4) r = 0;
+            if (g_debugFlags & 0x4) r = 0;
             break;
         case 36:
             if (!(g_415a98 & 0x8)) r = 1;
-            if (g_9ba210 & 0x8) r = 0;
+            if (g_debugFlags & 0x8) r = 0;
             break;
         case 37:
             if (!(g_415a98 & 0x10)) r = 1;
-            if (g_9ba210 & 0x10) r = 0;
+            if (g_debugFlags & 0x10) r = 0;
             break;
         case 38:
             if (!(g_415a98 & 0x20)) r = 1;
-            if (g_9ba210 & 0x20) r = 0;
+            if (g_debugFlags & 0x20) r = 0;
             break;
         case 39:
             if (!(g_415a98 & 0x40)) r = 1;
-            if (g_9ba210 & 0x40) r = 0;
+            if (g_debugFlags & 0x40) r = 0;
             break;
         case 40:
             break;
@@ -72,7 +72,7 @@ static inline int team(int player, unsigned short id, int r)
 {
     int i;
 
-    if (r == 0 && !(g_9ba210 & 0x80)) {
+    if (r == 0 && !(g_debugFlags & 0x80)) {
         for (i = 0; i < 3; i++) {
             if (id == ((unsigned char *)g_sides)[player * 584 + i * 32 + 0x150]) r = 1;
         }
