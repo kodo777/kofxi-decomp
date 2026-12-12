@@ -2287,7 +2287,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2275 | 0x205650 | FUN_00205650 | 256 | rest | calls5 | 00203960 00203ba0 00205250 menu_stepValueLeftRightSe menu_st | matched | src/fun_00205650.c |
 | 2276 | 0x205860 | FUN_00205860 | 256 | rest | calls1 | 002076f0 | matched | src/fun_00205860.c |
 | 2277 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | matched | src/fun_0020d030.c |
-| 2278 | 0x2fd160 | FUN_002fd160 | 256 | rest | calls1 | save_bytesDiffer | todo |  |
+| 2278 | 0x2fd160 | FUN_002fd160 | 256 | rest | calls1 | save_bytesDiffer | matched | src/fun_002fd160.c |
 | 2279 | 0x2fdba0 | FUN_002fdba0 | 256 | rest | calls3 | 0014e3f0 pad_readButtons 002099d0 | todo |  |
 | 2280 | 0x2fdd60 | FUN_002fdd60 | 256 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
 | 2281 | 0x2fef50 | save_writeCheckSpace | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 menu_showMessageConfirm menu_show | matched | src/fun_002fef50.c |

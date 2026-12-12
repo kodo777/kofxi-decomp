@@ -1476,3 +1476,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x2FDCA0 FUN_002fdca0: sibling of 0x2FDB40 (installed by 0x2FE0D0; sets bit 0 of g_1cb0c40, on `(unsigned short)(g_9bea22 | g_9bea2e) & 0x2000` plays 0x126 and calls g_1dfbe80), reads the two pad words directly; first try 100%. Name kept.
 - 0x2FDD00 FUN_002fdd00: same shape as 0x2FDCA0 with mask 0x6000; first try 100%. Name kept.
 - 0x2FD0B0 FUN_002fd0b0: gathers six option blocks into a buffer at 0x115F080 (g_115f080) with FUN_00127120; `#pragma opt_propagation off` with `unsigned char *p = g_115f080;` kept the base in s0 (55% -> 100%; a struct, a constant address and a static inline all folded it). Name kept.
+- 0x2FD160 FUN_002fd160: returns 1 if any of the six option blocks differs from the buffer at g_115f080 (compare counterpart of 0x2FD0B0, same `opt_propagation off` base pointer); first try 100%. Name kept.
