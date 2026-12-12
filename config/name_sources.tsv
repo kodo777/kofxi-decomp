@@ -17,3 +17,7 @@
 0x33b4f0	practice_drawInputDisplay	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; practice input/command display
 0x1325d0	scene_CharaSelectCursorTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; character-select cursor task
 0x17df70	scene_GamePlayIntroCtrlTask	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; round intro (entrance) controller; pad bits 0x1F00 skip the entrances
+0x2fd2c0	save_computeChecksums	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; stores the four byte-sums at the start of the save image (called by the save build)
+0x2fd3a0	save_verifyChecksums	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; recomputes the four byte-sums and returns 1 when they match (called by the save read)
+0x2fd4a0	save_buildFile	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; builds the 169,400-byte memory-card save image from RAM
+0x2fd760	save_readFile	source: Mad Gear RE (names only), docs/PRIOR-ART-3.md; copies a loaded save image back to RAM after checking the sums

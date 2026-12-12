@@ -2833,3 +2833,7 @@
 1797044405	sym	FUN_0033b4f0	practice_drawInputDisplay	fn.py rename 0x33b4f0
 1797044405	sym	FUN_001325d0	scene_CharaSelectCursorTask	fn.py rename 0x1325d0
 1797044405	sym	FUN_0017df70	scene_GamePlayIntroCtrlTask	fn.py rename 0x17df70
+1797045741	sym	FUN_002fd2c0	save_computeChecksums	fn.py rename 0x2fd2c0
+1797045742	sym	FUN_002fd3a0	save_verifyChecksums	fn.py rename 0x2fd3a0
+1797045742	sym	FUN_002fd4a0	save_buildFile	fn.py rename 0x2fd4a0
+1797045742	sym	FUN_002fd760	save_readFile	fn.py rename 0x2fd760

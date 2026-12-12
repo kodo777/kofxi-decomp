@@ -1,5 +1,5 @@
 #include "symbols.h"
-extern void FUN_002fd4a0(void);
+extern void save_buildFile(void);
 extern void FUN_0011ee38(int a, int b, int *c, int d, int *e);
 extern void FUN_002099d0(void (*fn)(void));
 extern unsigned char g_1cb0c20;
@@ -18,7 +18,7 @@ void FUN_002fec70(void)
     int c;
     int i = 0;
 
-    FUN_002fd4a0();
+    save_buildFile();
     while (1) {
         FUN_0011ee38(0, 0, &a, 0, &b);
         FUN_0011ed18(0, 0, &c);

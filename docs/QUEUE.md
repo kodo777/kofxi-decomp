@@ -787,7 +787,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 775 | 0x1a0790 | side_saveEntryStates | 224 | leaf | - |  | matched | src/fun_001a0790.c |
 | 776 | 0x205c80 | FUN_00205c80 | 224 | leaf | - |  | matched | src/fun_00205c80.c |
 | 777 | 0x209870 | FUN_00209870 | 224 | leaf | - |  | matched | src/fun_00209870.c |
-| 778 | 0x2fd2c0 | FUN_002fd2c0 | 224 | leaf | - |  | todo |  |
+| 778 | 0x2fd2c0 | save_computeChecksums | 224 | leaf | - |  | todo |  |
 | 779 | 0x307fc0 | stage_parseSection3 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 780 | 0x3083a0 | stage_parseSection7 | 224 | leaf | - |  | matched | src/fun_00307a00.c |
 | 781 | 0x336a10 | menu_isButtonPressedNoDir | 224 | leaf | - |  | matched | src/fun_00336a10.c |
@@ -812,7 +812,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 800 | 0x13aec0 | gfx_addSpriteEntryEx | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 801 | 0x161ab0 | obj_applyWorldShiftWithCam | 256 | leaf | - |  | matched | done before the queue existed |
 | 802 | 0x1876a0 | actor_recoverReserveHealth | 256 | leaf | - |  | matched | src/fun_001876a0.c |
-| 803 | 0x2fd3a0 | FUN_002fd3a0 | 256 | leaf | - |  | todo |  |
+| 803 | 0x2fd3a0 | save_verifyChecksums | 256 | leaf | - |  | todo |  |
 | 804 | 0x145d20 | bullet_cmdSetHomingAngles | 272 | leaf | fpu |  | matched | src/fun_00145d20.c |
 | 805 | 0x161570 | actor_applyMirrorOffsets | 272 | leaf | - |  | matched | src/fun_00161570.c |
 | 806 | 0x1877a0 | actor_applyRecoverableHealthDelta | 272 | leaf | - |  | matched | src/fun_001877a0.c |
@@ -2829,7 +2829,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2817 | 0x1902f0 | FUN_001902f0 | 704 | rest | calls2 | director_createCtrlTask director_isCtrlDone | matched | src/fun_001902f0.c |
 | 2818 | 0x206b30 | FUN_00206b30 | 704 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | matched | src/fun_00206b30.c |
 | 2819 | 0x2083a0 | FUN_002083a0 | 704 | rest | calls7 | 001272d8 0014e3f0 scene_setCurrent 00205960 00208220 menu_st | matched | src/fun_002083a0.c |
-| 2820 | 0x2fd4a0 | FUN_002fd4a0 | 704 | rest | calls3 | 00127120 001272d8 002fd2c0 | todo |  |
+| 2820 | 0x2fd4a0 | save_buildFile | 704 | rest | calls3 | 00127120 001272d8 002fd2c0 | todo |  |
 | 2821 | 0x310dd0 | scene_GamePlayNextRoundLoop | 704 | rest | calls19 | stage_releaseResources scene_resetSystems scene_gotoNext fx_ | matched | src/fun_00310dd0.c |
 | 2822 | 0x3215d0 | scene_GamePlayLoadCommonSprite | 704 | rest | calls4,rodata1 | 0018ea60 0018efc0 00303610 gfx_requestTexUploadStub | matched | src/fun_00321490.c |
 | 2823 | 0x153ec0 | stage_WeatherParticleTask | 720 | rest | calls2,fpu | rand_gameUnitFloat fx_queueParticleLayers | matched | src/fun_00153ec0.c |
@@ -2895,7 +2895,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2883 | 0x175160 | FUN_00175160 | 896 | rest | calls4,fpu | pad_getButtons gfx_drawString 0019f6d0 side_setEntryGameOver | parked | parked tier 20261127-222810: 84.3% -> 87.3% (gain) / batch note: best 87.3%: one shared local char *s assigned before the 2nd and 3rd FUN_001788c0 calls (s = g_3660c0[tens+20] / [ones+20]) fixes the 2nd call's arg schedule (84.3 -> 87.3); s only for the 2nd call or also s = s_366158 for the 1st call falls back to 84.3. Left: 1st call (target lwc1 f12 hoisted into prologue, 17.0 in v1), 3rd call (target: ones+20 first, then x/y lwc1, then string; ours beqzl hoists s1+20 into delay slot). Try separate locals for x2/y2 of 3rd call with s, or s declared before floats. |
 | 2884 | 0x204510 | FUN_00204510 | 896 | rest | calls1,fpu | 00204480 | matched | src/fun_00204510.c |
 | 2885 | 0x2067b0 | FUN_002067b0 | 896 | rest | calls6,rodata1 | 0032e0f0 0032e360 0032e5e0 0032ea10 0032ee30 0032f250 | failed | best 99.8%: only the horizontal-flip tail differs: target does sll a2,t1,4 (t4=a2-8) then t1=u1+1, t2=t1<<4; ours shifts in place (a5) and uses a2 for u1+1. Tried decl order, statement order, temp vars; jump table needs --rodata 0x3ef7c0 0x3ef7e0 |
-| 2886 | 0x2fd760 | FUN_002fd760 | 896 | rest | calls3 | 00127120 002099d0 002fd3a0 | todo |  |
+| 2886 | 0x2fd760 | save_readFile | 896 | rest | calls3 | 00127120 002099d0 002fd3a0 | todo |  |
 | 2887 | 0x331760 | scene_OptionMenu | 896 | rest | calls9 | scene_setCurrentAndNext scene_setCurrent 002fd160 stage_stop | matched | src/fun_00331760.c |
 | 2888 | 0x15f340 | actor_tickAnimScript | 912 | rest | calls8 | 0012fdf0 callQueueB_clear callQueueA_clear actor_decodeAnimF | matched | src/fun_0015f340.c |
 | 2889 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | side_getMemberField10 | deferred | deferred: parked tier 20261126-092500: no gain (97.3% -> 97.3%) on a second opus attempt / was failed: best 97.3%: unchanged (parked phase 2, 6 checks). optsweep hint '#pragma opt_propagation off' is worse through gap.sh (91.6%: same 908 bytes but the loops get a top test and every s-reg shifts; tail dead copies still missing). Key finding: putting loop+switch in a parameterless 'static inline int calc(void)' whose cases 'return' a value, clamp in the caller, DOES reproduce the dead branch-likely copies (clamp's dead 'slti v0,s7,16' appears) - but with 'int res=0' inside the helper and 'res=x; return res;' (95.9%, 932 bytes) the case-body 'move s7,x' sits before 'b clamp' with a nop slot instead of in the slot, and the out&0xF==0 path gets 'beqzl ...; move s7,zero' (return copy of the propagated 0); direct 'return m/l/h/0' with res only for fall-through: 89.4% (result in v0, frame 0x90). Same 97.3% as saved: void inline writing *pres with bare return; inline with goto out + single return. Next: inline returning value where return temp coalesces with a res that is live from the top (e.g. outer 'int res = 0;' passed in and returned: 'static inline int calc(int res)'), or permuter on the 95.9% inline shape |

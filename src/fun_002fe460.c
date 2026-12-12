@@ -5,7 +5,7 @@ void FUN_0011e838(int a);
 void FUN_0011ea88(int a, void *b, int c);
 void FUN_0011eba0(int a, void *b, int c);
 void FUN_0011f208(int a, int b, char *c, int d);
-int FUN_002fd760(void);
+int save_readFile(void);
 extern void *g_1cb0c50;
 extern void *g_1cb0c48;
 extern char s_4030d8[];
@@ -168,5 +168,5 @@ int save_readSysFiles(void)
     if (r < 0) {
         return 0;
     }
-    return FUN_002fd760();
+    return save_readFile();
 }
