@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.9%: row is two functions (0x19adf0 init now 96.4%, 0x19aed0 script interpreter 89.2%, reached only as scene_change(FUN_0019aed0) pointer; split the row). Init: g_9bae00 = ((unsigned long long)(g_9bae00 & 0xffff7fff) << 33) >> 33; gives the target and-then-dsll32/dsrl32 1 order, only an extra dsll32/dsra32 0 sign-extend before the and remains (try a signed/int cast inside, or a long long typed global view); g = ((struct{unsigned a:31;}*)&g)->a & 0xffff7fff gives the dsll32/dsrl32 pair but before the and (88.7%). #pragma peephole off (optsweep hint) is much worse when built through check: init 63.2%, interpreter 68.7% (sign-extends everywhere), do not use. Interpreter untouched: CW folds (x>>1)<<1 on the script offset into and -2 (target keeps srl/sll); o->flags/ctrl compare-chain scheduling; x/y store order in cases 8/c; final bound-check operand order (slt a0,a3 vs a2,a0) */
+/* NON-MATCHING best attempt: best 89.9%: unchanged (init 96.4%, interpreter 89.2%). New finding: CW compiles g & 0x7fffffff as dsll32/dsrl32 1 (result_createMessTask 0x1765d0), so the init tail is and 0xffff7fff then a bit-31 clear; but g & 0xffff7fff & 0x7fffffff and two separate &= statements both constant-fold to one lui 0x7fff mask (92.7% init), and a {lo:31,top:1} bitfield store top=0 after the &= gives a byte lbu/sb sequence (83.1%). Untried: a temp passed through a call/volatile between the two masks, an unsigned long long typed global view. Interpreter levers from the earlier note still untried; row should still be split (0x19aed0 reached only via scene_change pointer) */
 #include "symbols.h"
 
 typedef struct { short pad0, pad2; short v; } ScrTbl6;
@@ -23,7 +23,6 @@ extern void gfx_queueMesTextDraw(float f, int a0, int a1, int a2);
 
 void FUN_0019aed0(ScrArg *arg0);
 typedef struct { unsigned a : 31; } Bf31;
-
 
 /* FUN_0019adf0 0x19ADF0 */
 void FUN_0019adf0(ScrArg *arg0)
