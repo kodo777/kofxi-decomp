@@ -476,7 +476,7 @@ void FUN_0030e8d0(int arg)
             p->w90[j] = 0;
             p->wa8[j] = 0;
         }
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j <= 15; j++) {
             p->wc0[j] = 0;
             p->w100[j] = 0;
         }
@@ -637,3 +637,4 @@ void FUN_0030e8d0(int arg)
     }
     scene_change(FUN_0030f970, arg);
 }
+

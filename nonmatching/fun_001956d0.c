@@ -12,7 +12,7 @@ int FUN_001956d0(int a0, unsigned char a1)
     if (g_9bd170 & 0xC00) {
         return -1;
     }
-    if (!((unsigned char)(a1 - 15) >= 14)) {
+    if (!((unsigned char)(a1 - 15) > 13)) {
         goto fail;
     }
     {
@@ -33,3 +33,4 @@ int FUN_001956d0(int a0, unsigned char a1)
 fail:
     return -1;
 }
+

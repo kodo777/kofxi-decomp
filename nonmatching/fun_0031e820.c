@@ -22,7 +22,7 @@ void FUN_0031e820(void)
         int g = (w & 0xff00) >> 8;
         int b = w & 0xff;
         int x = (i & 1) ? 0x280 : 0;
-        int y = (i >= 2) ? 0x1c0 : 0;
+        int y = (i > 1) ? 0x1c0 : 0;
         *(int *)(long)p = r;
         src++;
         g_1dc0370[1] = g;
@@ -45,3 +45,4 @@ void FUN_0031e820(void)
     FUN_00102810(g_9be688, &g_700000c0);
     while (*(volatile unsigned int *)0x1000a000 & 0x100) ;
 }
+

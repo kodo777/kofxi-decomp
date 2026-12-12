@@ -18,7 +18,7 @@ void FUN_00141b90(char *p)
     *(short *)(p + 0x434) = 0;
     *(short *)(p + 0x436) = 0;
     b = p + 0x3F0;
-    for (i = 0; i < 13; i++) {
+    for (i = 0; i <= 12; i++) {
         ((short *)b)[i + 18] = 0;
     }
     *(int *)(b + 0x20) = 0;
@@ -48,3 +48,4 @@ void FUN_00141b90(char *p)
     *(short *)(b + 0x78) = 0;
     *(short *)(b + 0x7A) = 0;
 }
+

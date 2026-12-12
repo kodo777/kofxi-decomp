@@ -13,7 +13,7 @@ int FUN_00196860(unsigned char *a0, unsigned char *a1)
   unsigned char i;
   u = a1[4] - 24;
   t = a0[4] - 15;
-  if (t >= 4)
+  if (t > 3)
   {
     return -1;
   }
@@ -41,3 +41,4 @@ int FUN_00196860(unsigned char *a0, unsigned char *a1)
   }
   return 0;
 }
+

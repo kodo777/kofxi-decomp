@@ -62,7 +62,7 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
     e->i3c = o->i58;
     e->fn = FUN_00314e40;
     if (e->i3c != 0) e->fn = FUN_00315700;
-    if (sp->s1c >= 257 || sp->s1e >= 257) {
+    if (sp->s1c >= 257 || sp->s1e > 256) {
         e->fn = FUN_00316bb0;
         if (sp->s1c == 1024 && *(unsigned char *)&sp->a18 != 2) {
             e->fn = FUN_003177c0;
@@ -76,3 +76,4 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
         e->fn = FUN_00316370;
     }
 }
+

@@ -33,7 +33,7 @@ int FUN_001a2570(int a0, int b0)
             unsigned short x;
             int t7 = g_9e9607[o1 + o2], t6;
             if (t7 < 0x30) x = 0x10;
-            else if (t7 >= 0xC1) x = 0x40;
+            else if (t7 > 0xC0) x = 0x40;
             else x = 0;
             t6 = g_9e9606[o1 + o2];
             if (t6 < 0x30) x |= 0x80;
@@ -80,3 +80,4 @@ int FUN_001a2570(int a0, int b0)
     return ret;
 }
 #pragma pop
+

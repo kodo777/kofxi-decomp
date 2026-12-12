@@ -108,7 +108,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
                     practice_drawInputIcon(0, j * 16 + 352, 48, 1);
                     i = i + 1;
                     j = j + 1;
-                } while (i < 6);
+                } while (i <= 5);
             }
         }
         gfx_drawUiPart(D_3D30B0 + 0xfc, (((j & 0xffff) + 1) & 0xffff) * 16 + 336, 48);
@@ -156,3 +156,4 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     } while (j < 10);
 }
 #pragma pop
+

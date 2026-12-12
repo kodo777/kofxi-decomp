@@ -96,7 +96,7 @@ void FUN_0017c4c0(int a)
         in = g_9bb6b0[i];
         if (in & 2) {
             FUN_0014e3f0(0x125, 0);
-            if (++s->sel >= 63) {
+            if (++s->sel > 62) {
                 if (s->pos < 3) {
                     s->sel = 0;
                 } else {
@@ -245,3 +245,4 @@ void FUN_0017c4c0(int a)
         e->flags |= 1;
     }
 }
+

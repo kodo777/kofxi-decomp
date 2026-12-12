@@ -22,7 +22,7 @@ void FUN_0013b290(void)
     FUN_00127120(g_415be1, s_35c518, 12);
     q = g_415be1 + 5;
     t = s_35c530 + 5;
-    for (i = 5; i < 12; i++, q++, t++) {
+    for (i = 5; i <= 11; i++, q++, t++) {
         if (!(*(volatile unsigned short *)&g_9bec80 & *t)) {
             *q = 0xFF;
         }
@@ -30,3 +30,4 @@ void FUN_0013b290(void)
     menu_shuffleBytes(b + 33, 12);
     FUN_00127120(b + 45, s_35c528, 2);
 }
+

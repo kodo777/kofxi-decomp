@@ -45,7 +45,7 @@ int FUN_00205960(int a, int b, unsigned int c)
             if (z) {
                 while (1) {
                     signed char step;
-                    if (lo < 39) {
+                    if (lo <= 38) {
                         step = 3;
                     } else {
                         step = 2;
@@ -106,3 +106,4 @@ int FUN_00205960(int a, int b, unsigned int c)
     }
     return b;
 }
+
