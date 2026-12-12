@@ -1997,7 +1997,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1985 | 0x20d950 | FUN_0020d950 | 176 | rest | calls2 | 0020d600 0020d650 | matched | src/fun_0020d950.c |
 | 1986 | 0x20db80 | FUN_0020db80 | 176 | rest | calls1 | 0020da70 | matched | src/fun_0020db80.c |
 | 1987 | 0x20dcf0 | FUN_0020dcf0 | 176 | rest | calls1 | 0020da00 | matched | src/fun_0020dcf0.c |
-| 1988 | 0x2fd0b0 | FUN_002fd0b0 | 176 | rest | calls1 | 00127120 | todo |  |
+| 1988 | 0x2fd0b0 | FUN_002fd0b0 | 176 | rest | calls1 | 00127120 | matched | src/fun_002fd0b0.c |
 | 1989 | 0x3003a0 | save_bootReadFiles | 176 | rest | calls5,rodata1 | 0011ed18 0011f028 menu_showMessageTimed menu_showMessageConf | matched | src/fun_003003a0.c |
 | 1990 | 0x3012f0 | menu_flushMessageTiles | 176 | rest | calls3 | 00102810 0010cee0 0020c0f0 | matched | src/fun_003012f0.c |
 | 1991 | 0x3021d0 | gfx_uploadUiSharedTexture | 176 | rest | calls4 | 00101150 001017f0 00102810 0010cee0 | matched | src/fun_003021d0.c |
