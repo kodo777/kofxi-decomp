@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.9%: local declaration order decides the s-regs: 'int h, g, d, a, o, b, e, c, f, r, gu, hu;' (o assigned after the decls) took 94.6->95.9, obj/g/d/a now right. Left: o s1/h s5 swapped (target o s5, h s1), so e6f0 arg moves are swapped, and stage 3/4 temps (target p a2, t a3, d*5 a0; ours a1/a2/v0). Separate gu/hu vars for the e6c0 results: no change; g computed before h: worse load order. Next: permute decl order of o vs h (e.g. 'int o, g, d, a, h, ...' or h after o), then stage-3 temps */
+/* NON-MATCHING best attempt: best 99.7%: stage 3/4 fixed by indexing p[d*5]/p[d*4] (signed char view for the g_ sum, unsigned for sum) instead of a q pointer (95.9->99.2->99.7); 't = *p' kept (dropping it reloads the global, 94.1). Left (7 words, register only, not the scheduler rule: allocation/colouring): o s1/h s5 swapped (target o s5 shared with sum, h s1), so the e6f0 arg moves are in a different order. Tried decl 'int o, g, d, a, h, ...' (much worse) and o moved to the end of the decl list (no change). Next: permuter on decl order/types of o and h, or o as char * pointer */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define com_getHealthRank FUN_0013d780_shared_h
 #define com_getHealthCompareRank FUN_0013d7e0_shared_h
@@ -36,7 +36,7 @@ extern unsigned char g_415ca0;
 
 int com_calcAiLevel(char *obj)
 {
-    int h, g, d, a, o, b, e, c, f, r, gu, hu;
+    int h, g, d, a, b, e, c, f, r, gu, hu, o;
     unsigned char t;
     signed char *q;
     unsigned char *p;
@@ -67,21 +67,19 @@ int com_calcAiLevel(char *obj)
     r = com_getCommonParamTable(2);
     if (r == 0) return 0;
     p = (unsigned char *)(r + e);
-    q = (signed char *)p + d * 5;
     t = *p;
     g_415c88 = t;
     sum += *p;
-    g_415c88 = t + *q;
-    sum += (unsigned char)*q;
+    g_415c88 = t + ((signed char *)p)[d * 5];
+    sum += p[d * 5];
     r = com_getCommonParamTable(3);
     if (r == 0) return 0;
     p = (unsigned char *)(r + c);
-    q = (signed char *)p + d * 4;
     t = *p;
     g_415c90 = t;
     sum += *p;
-    g_415c90 = t + *q;
-    sum += (unsigned char)*q;
+    g_415c90 = t + ((signed char *)p)[d * 4];
+    sum += p[d * 4];
     r = com_getCommonParamTable(4);
     if (r == 0) return 0;
     p = (unsigned char *)(r + (gu + (hu * 3)));
