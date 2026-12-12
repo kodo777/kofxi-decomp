@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order swap2 gives 93.22% (was 92.73% as saved); best 92.9% (saved ptr-loop code, current objdiff; 2 words short): target q=(&g_415be1 in v0)+5 unfolded, t folded D_35C53A, 0xFF in v1 loaded after pointer setup, nop after sb. Parked attempt 2026-11-26: peephole off (optsweep hint) 92.9->89.0% (adds andi 0xffff x2, length ok); static inline mask_entries(unsigned char *p) with p[i]/s_35c530[i] 86.7% (fixes v1=0xFF,a3=i but still folds +5, hoists g_9bec80 lhu before pointer setup); same with the copy call inside the helper: identical 86.7%. Untried: char/short induction, while/do-while, 2D view of g_415be1, permuter */
+/* NON-MATCHING best attempt: best 93.5% (saved ptr-loop, declsweep swap2): parked 2026-12-12, 3 attempts, all 86.7%: index loop g_415be1[i] i=5..11 with #pragma opt_unroll_loops off (without b local the sb nop matched, but b+33/b+45 lose s0); same with b local in s0 (nop gone); g_415bc0[33+i] (still folds base+5, sb 0x21(a1)). Colouring rule: the remaining difference is creation order, not register choice. The target creates q (unfolded g_415be1 base in v0, then +5) and t before the hoisted invariants g_9bec80/0xFF (v1). Ours creates the g_9bec80 load first and folds q's +5 into the address constant, so the loop-invariant hoist order breaks step 1 (creation order). The unfold suggests q is a pointer value that is not a link-time constant. Untried: q via a non-constant pointer (struct field / function-returned base), char/short induction, permuter */
 #include "symbols.h"
 
 extern unsigned char g_415bc0[];
@@ -9,25 +9,23 @@ extern char s_35c528[];
 extern unsigned short s_35c530[];
 void FUN_00127120(void *dst, void *src, int n);
 
+#pragma push
+#pragma opt_unroll_loops off
 /* FUN_0013b290 0x13B290, 208 bytes */
 void FUN_0013b290(void)
 {
     unsigned char *b = g_415bc0;
-    unsigned short *t;
     unsigned int i;
-    unsigned char *q;
 
     FUN_00127120(b, s_35c4f0, 33);
     menu_shuffleBytes(b, 33);
     FUN_00127120(g_415be1, s_35c518, 12);
-    q = g_415be1 + 5;
-    t = s_35c530 + 5;
-    for (i = 5; i <= 11; i++, q++, t++) {
-        if (!(*(volatile unsigned short *)&g_9bec80 & *t)) {
-            *q = 0xFF;
+    for (i = 5; i < 12; i++) {
+        if (!(g_9bec80 & s_35c530[i])) {
+            g_415bc0[33 + i] = 0xFF;
         }
     }
     menu_shuffleBytes(b + 33, 12);
     FUN_00127120(b + 45, s_35c528, 2);
 }
-
+#pragma pop
