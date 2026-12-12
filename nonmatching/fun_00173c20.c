@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.4%: (88.7->90.5) the 0x70000 test was written as & 7 (target lui 0x7) + long i with (int)i*0x28 for the side_getMemberTask index (target daddiu s0 / dsll32-dsra32 0) + tbl compare as *tbl <= e8; (90.5->91.4) Out declared before buf (frame now 0x1f0, offsets match), a240/a224 = (unsigned char)(w>>16/24), cr = *charRes_get(..) as int. Tried sx = x; sx -= ... (84.3%, x goes to stack: reverted). Left: sx/sy join into v0 then copied to s6/s7 (target writes s1/s2 directly, beqz not beqzl; target i in s0, x/y spilled by sq at 0x110/0x100); s5 = e[0x1d]==255 uses bne not beql (try unsigned char s5 or ternary); sb 0x14/0x17 order in w byte split; s6 (o+0x9c) in s0 vs s6; early-return bnez vs bnezl ld ra. */
+/* NON-MATCHING best attempt: best 92.7%: (91.4->92.7) sx/sy declared at function top as int, each assignment wrapped (short)(...) (x - (short)(e[0xc]*fx) etc., also the a240/a224 <<3 adjust): removes the v0->s6/s7 join copy and the extra ext before the call; now x/i/e regs differ less. Tried: short sx/sy at top (91.4, no change), ternary for sx/sy (92.2, join copy back). Left: sx/sy if/else branches use beqzl+lh hoist where target uses beqz+nop (target has a stray nop between then/else, 0x1742d4); call args: target computes sx-g_cam+0x18 into a2 then sign-extends after sd of p+4 (ordering of arg temps); sb 0x14 before srl 16 in w split (target srl a2 first); s5 = e[0x1d]==255 bne vs beql; early return bnez vs bnezl ld ra; jal selectColorEffect / sw s6 0x1b0 order. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
@@ -48,6 +48,7 @@ void FUN_00173c20(unsigned char *o)
     short x = *(short *)o;
     float fy = *(float *)(o + 0x94);
     short y = *(short *)(o + 2);
+    int sx, sy;
     unsigned char *s6;
     unsigned char *e;
     long i;
@@ -98,7 +99,6 @@ void FUN_00173c20(unsigned char *o)
             int s5;
             int i288;
             unsigned int w;
-            short sx, sy;
             int cr;
             if ((*(int *)(o + 0xdc) & 0x180000) && i)
                 continue;
@@ -170,13 +170,13 @@ void FUN_00173c20(unsigned char *o)
                 out.h8 = *(unsigned short *)(e + 8);
                 out.b30 = e[0x15] ^ o[0x8c];
                 if (out.b30 & 2)
-                    sx = x - (short)(*(short *)(e + 0xc) * fx);
+                    sx = (short)(x - (short)(*(short *)(e + 0xc) * fx));
                 else
-                    sx = x +(short)(*(short *)(e + 0xc) * fx);
+                    sx = (short)(x + (short)(*(short *)(e + 0xc) * fx));
                 if (out.b30 & 1)
-                    sy = y - (short)(*(short *)(e + 0xe) * fy);
+                    sy = (short)(y - (short)(*(short *)(e + 0xe) * fy));
                 else
-                    sy = y +(short)(*(short *)(e + 0xe) * fy);
+                    sy = (short)(y + (short)(*(short *)(e + 0xe) * fy));
                 out.b36 = 1;
                 out.x = *(short *)o;
                 out.y = *(short *)(o + 2);
@@ -197,9 +197,9 @@ void FUN_00173c20(unsigned char *o)
                     out.b36 = 0;
                 cr = *charRes_get(*(unsigned short *)(o + 0xea));
                 if (out.b30 & 2)
-                    sx = sx - fx * (a240 << 3);
+                    sx = (short)(sx - fx * (a240 << 3));
                 if (out.b30 & 1)
-                    sy = sy - fy * (a224 << 3);
+                    sy = (short)(sy - fy * (a224 << 3));
                 gfx_queueSpriteWithOverlay(fx, fy, fsel, (short)(sx - g_cam.viewLeft), (short)(sy - g_cam.viewTop), (unsigned char)e[0x14], a240, a224, out.b30, r316, cr, p + 4, &out, s7, s6[0x3d], s5, i288);
             }
             e += 0x28;
