@@ -1820,7 +1820,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1808 | 0x1895c0 | actor_checkMove8 | 144 | rest | calls1 | 00164c60 | matched | src/fun_001895c0.c |
 | 1809 | 0x1899c0 | actor_setAnimSubScript | 144 | rest | calls1 | actor_getCharSubScriptTable | matched | src/fun_001899c0.c |
 | 1810 | 0x18a490 | side_getBattleWinnerType | 144 | rest | calls2 | sides_getCpuMask sides_getB06Mask | matched | src/fun_0018a490.c |
-| 1811 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | actor_getAttackParam | parked | revived: deferred: parked tier 20261126-042500: no gain (95.3% -> 95.3%) on a second opus attempt / was failed: best 95.3%: saved switch form unchanged (case 3 r=0;break -> move in b slot, target 'move v0,zero; b end; nop'). Tried without gain: if(c==3//c==2) return 0 before switch (81.6%), case 2 r=0;break + case 3 return 0 (95.3%), case 3 r=c-3 (93.5%, not folded, slot filled with dsra32), case 3 r=0;return r (95.3%), #pragma opt_repositioncode on (95.3%), case 3 if(a) r=0; else r=0 (95.3%). Untried: int r, goto into case 3 from elsewhere, opt_* pragmas other than repositioncode/no_branch_likely, permuter |
+| 1811 | 0x18c090 | FUN_0018c090 | 144 | rest | calls1 | actor_getAttackParam | matched | src/fun_0018c090.c |
 | 1812 | 0x194d80 | actor_attackCheckRemapKind | 144 | rest | calls1 | actor_getCharHitTable | matched | src/fun_00194950.c |
 | 1813 | 0x19b970 | file_createMesFontLoadTask | 144 | rest | calls1,rodata1 | task_create | matched | src/fun_0019b970.c |
 | 1814 | 0x1a4810 | net_loadDnasMessageData | 144 | rest | calls2,rodata3 | 001297c8 file_loadDataSync | matched | src/fun_001a4810.c |
