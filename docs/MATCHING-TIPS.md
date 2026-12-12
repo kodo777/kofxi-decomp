@@ -305,3 +305,24 @@ to 5 bytes with `\0`. scripts/filemerge.py does not do this yet (it writes the l
 - **A same-file helper made `static`** (only where nothing else references it) removed an extra move/save in its caller: relevant to
   merged files only.
 - Already swept on b198 with no effect on matched units: `opt_scalarize off`, `opt_loop_invariants on` (the default).
+
+## Rules from the Persona 4 decomp, re-measured on b198 (2026-12-12; docs/PRIOR-ART-3.md §4)
+Probe files compiled with mwccps2.exe through gap.sh (copies in build/scratch/probe*.c). Only what held on b198 is listed as a rule.
+- **Comparison spelling picks the slt register** (held in if-bodies, loop back-edges and early returns): `<` and `>=` give
+  `slt(i) $vN` exactly when the emitted branch is `bnez`; `<=` and `>` always go through `$at`. So `x >= K` vs `x > K-1` (or `K <= x`)
+  is the lever for a lone `$at`/`$vN` difference; change only the comparison feeding that row. `a < b` and `b > a` compile the same;
+  `a >= b` (v1) vs `b <= a` (at) differ. `scripts/cmpsweep.py` tries every single respelling on parked rows (first run: no match,
+  11 small gains, 0x141B90 +3 points).
+- **`add.s` operand order:** `x += c` (sum assigned back to x) puts the variable first; `y = x + c` (a different variable) puts the
+  constant first.
+- **Array index vs byte arithmetic flips `addu`:** `base[i * 0x14 + 9]` gives `addu idx,base`; `*(T *)(base + i * 4 + 8)` gives
+  `addu base,idx`. A named temp for the index or an inline pointer copy `(m = p)[i]` changed nothing.
+- **Scalar float copy through pointers** (`float w, z, y, x; x = s->x; ... d->x = x; ...`) loads 4, 8, 12, 0 (rotated by one field);
+  `*d = *s` loads 0, 4, 8, 12. On *globals* b198 still emits `lq`/`sq` for both (the b210 suppression does not hold).
+- **A redundant `if (x >= 0)` before a bounded switch keeps the `bltz`**; a bare switch drops it.
+- **Arguments:** a call inside an argument is evaluated first and parked in a saved register; a constant both stored and passed is built
+  once, early, in the argument register (`s32 k = 0x40000; *d = k; f2(g, k)` gives `lui a1` first). Strict left-to-right loading in
+  parameter order did **not** hold (the scheduler reorders the loads: `f3(p[0], g, p[2])` loads a2 first), and a `u8` vs `s32`
+  parameter type made no difference to a narrowing byte argument.
+- Not reproduced on b198: the operand-cost lever (a heavier left side did not move the `lbu`), the shared-tail `result = work` recipe
+  (same code as plain returns in the probe).
