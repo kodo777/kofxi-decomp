@@ -1477,3 +1477,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x2FDD00 FUN_002fdd00: same shape as 0x2FDCA0 with mask 0x6000; first try 100%. Name kept.
 - 0x2FD0B0 FUN_002fd0b0: gathers six option blocks into a buffer at 0x115F080 (g_115f080) with FUN_00127120; `#pragma opt_propagation off` with `unsigned char *p = g_115f080;` kept the base in s0 (55% -> 100%; a struct, a constant address and a static inline all folded it). Name kept.
 - 0x2FD160 FUN_002fd160: returns 1 if any of the six option blocks differs from the buffer at g_115f080 (compare counterpart of 0x2FD0B0, same `opt_propagation off` base pointer); first try 100%. Name kept.
+- 0x2FDBA0 FUN_002fdba0: two-choice confirm handler (0xA0 buttons toggle g_1dfbe90, 0x2000 confirms and calls g_1dfbe80 or g_1dfbe84); untimed sibling of 0x2FDE60, same source shape, first try 100%. Name kept.
