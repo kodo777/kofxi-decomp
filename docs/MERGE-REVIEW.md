@@ -18,8 +18,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
 | 0x13B890-0x13D540 | 34 | com | com_resetState .. com_getScriptOpIndex | 0x13C980-0x13DA20 not all matched | - |
 | 0x13D780-0x13D8C0 | 3 | com | com_getHealthRank .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
-| 0x13DA20-0x13E750 | 14 | com | com_updateRangeZone .. com_getMatchupLevelBonus | 0x13E1D0-0x13E6C0 all matched | - |
-| 0x13E7F0-0x141340 | 33 | com | com_canShiftToPartner .. com_checkJumpOpDone | - | - |
+| 0x13DA20-0x141340 | 48 | com | com_updateRangeZone .. com_checkJumpOpDone | 0x13E1D0-0x13E6C0 all matched | - |
 | 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
 | 0x142BB0-0x143500 | 6 | bullet | bullet_initHoming .. bullet_isPastTopEdge | - | - |
@@ -211,8 +210,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x336FE0-0x337E70 | 3 | practice | practice_updateDummy .. practice_updateDummyJump | - | - |
 | 0x339A90-0x339E90 | 3 | pause | pause_practiceSettingsConfirmCharaSelect .. pause_drawPracticeConfirm | 0x3383D0-0x339F20 not all matched | - |
 | 0x339FF0-0x33A5F0 | 5 | practice | practice_clampOpts .. practice_quitToModeSetup | - | - |
-| 0x33A6F0-0x33AAA0 | 6 | practice | practice_reloadFight .. practice_overrideActivationLevel | - | - |
-| 0x33AB40-0x33AE30 | 4 | practice | practice_applyActivationGaugeMode .. practice_pickRandomStage | 0x33AD30-0x33DDA0 not all matched | - |
+| 0x33A6F0-0x33AE30 | 11 | practice | practice_reloadFight .. practice_pickRandomStage | 0x33AD30-0x33DDA0 not all matched | - |
 | 0x33CFC0-0x33DDA0 | 3 | practice | practice_deleteInputAtCursor .. practice_updateInputComposer | 0x33AD30-0x33DDA0 not all matched | - |
 | 0x33DF10-0x33E330 | 4 | practice | practice_releaseUnsharedMemberRes .. practice_applyRandomTeams | - | - |
 | 0x33E790-0x3404D0 | 5 | scene | scene_GalleryItemTask .. scene_GalleryPulseValue | 0x33F940-0x340FB0 conflict | - |
@@ -244,4 +242,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-236 runs, 1912 units; 6 reviewed (config/merge_review.tsv).
+234 runs, 1914 units; 6 reviewed (config/merge_review.tsv).
