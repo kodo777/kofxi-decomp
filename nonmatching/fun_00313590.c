@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.5%: parked tier retry, no gain. Tried volatile on w16/h16/r/g/b (to get target's sw spill slots) + unsuffixed 0xc0aa400000008001 literal (for pcpyld): 85.5%, volatile packs locals 4 bytes apart in a smaller frame (0x1f0 vs 0x220), so the target's sw slots are 16-byte spill slots, not stack locals. Target sw-spills h/stride/w16/x0/stepX/h16/y/stepY/al/r/g/b/j/x/i and sq-spills hdr/nx/ny/k<<35/y+stepY; ours sq-spills w16/h16/r/g/b (single-def values), so making them multi-def/merged webs is the open lever. Target header hoists li 0x3f before the p[0..3] sd sequence. Still untried: w16/h16/r/g/b with a conditional or split second def, p[6] via a 128-bit Q temp, colour statement order. */
+/* NON-MATCHING best attempt: best 91.1%: XY y-coord as ternary g_9cb280 ? ((py*16+0x7100-0x8000)*0x1c0/480+0x8000)&~0xF : py*16+0x7100 gives target's beqzl + lw py in delay slot (87.5 -> 91.1%). Left: target emits addiu 0x7100 then addiu -0x8000 in the then-arm, ours folds to -0xf00 (ours 3024 vs 3056 bytes); (py+0x710)*16 form 90.1% (sll/addiu order flips), comma v=...,v-=0x8000 inside ternary loses beqzl (87.5%). Still: w16/h16/r/g/b sq-spilled (target sw), see header. Untried: a macro/inline helper taking the y value, unsigned 0x8000u, 0x7100 via separate const var. */
 /* Rotated sprite-tile drawer; layout follows FUN_00312cb0 (nonmatching sibling) plus a 4-corner rotation. */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
@@ -63,13 +63,7 @@ float math_cosDeg(int a);
     t = g_1dc0370; \
     g_1dc0370 = t + 4; \
     t[4] = px[n] * 16 + 0x6c00; \
-    if (g_9cb280 != 0) { \
-        v = py[n] * 16 + 0x7100; \
-        v -= 0x8000; \
-        v = (v * 0x1c0 / 480 + 0x8000) & ~0xF; \
-    } else \
-        v = py[n] * 16 + 0x7100; \
-    g_1dc0370[1] = v; \
+    g_1dc0370[1] = g_9cb280 ? ((py[n] * 16 + 0x7100 - 0x8000) * 0x1c0 / 480 + 0x8000) & ~0xF : py[n] * 16 + 0x7100; \
     g_1dc0370[2] = -0x57cd; \
     g_1dc0370[3] = 0;
 
@@ -95,7 +89,6 @@ void FUN_00313590(SprArg *a)
     int n;
     int cx, cy;
     int tx, ty;
-    int v;
     float fc, fs;
     int px[4], py[4];
     int *t;
