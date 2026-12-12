@@ -812,7 +812,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 800 | 0x13aec0 | gfx_addSpriteEntryEx | 256 | leaf | fpu |  | matched | src/fun_0013aec0.c |
 | 801 | 0x161ab0 | obj_applyWorldShiftWithCam | 256 | leaf | - |  | matched | done before the queue existed |
 | 802 | 0x1876a0 | actor_recoverReserveHealth | 256 | leaf | - |  | matched | src/fun_001876a0.c |
-| 803 | 0x2fd3a0 | save_verifyChecksums | 256 | leaf | - |  | todo |  |
+| 803 | 0x2fd3a0 | save_verifyChecksums | 256 | leaf | - |  | matched | src/fun_002fd3a0.c |
 | 804 | 0x145d20 | bullet_cmdSetHomingAngles | 272 | leaf | fpu |  | matched | src/fun_00145d20.c |
 | 805 | 0x161570 | actor_applyMirrorOffsets | 272 | leaf | - |  | matched | src/fun_00161570.c |
 | 806 | 0x1877a0 | actor_applyRecoverableHealthDelta | 272 | leaf | - |  | matched | src/fun_001877a0.c |
