@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.1%: (90.8->93.1) swapping final arms to if (six != 0) =0xb else =0 gives the target beqzl and fixes size (612). Left: six li is addiu not daddiu (six++ on long long gives daddiu s,s,1 not zero-based and shifts regs to 90.8%; 1ULL/unsigned long long no change); s2/s3 swapped for i vs i*4 (six++ variant got i=s2 right); second task_create arg scheduling (target computes g_361f00+i*4 and FUN_00141cf0/a3 before the d1 stores). */
+/* NON-MATCHING best attempt: best 93.4%: (93.1->93.4) unsigned char six flag + if (six) tests gives the target daddiu s6,zero,1 (uchar with six != 0 added an andi s6,s2,0xff join copy, 89.6%). Left: register colouring, not the scheduler rule: i (andi s0,0xff) gets s3 and i*4 s2 (target i=s2, i*4=s3); the second task_create arg/d1-store order difference is a post-colouring consequence (ours must read i*4 from s2 before sll s2 = i*0x248 overwrites it, an anti-dependence the target lacks), so ties/height are not what breaks. Declaring i first moved it to s4 (93.2%); next try i declared after q (last), or indexing by side directly without i. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define side_countFreeExtraSlots FUN_00162ff0_shared_h
 #define side_findFreeExtraSlot FUN_00163080_shared_h
@@ -32,7 +32,7 @@ extern char s_3dd438[];
 /* FUN_00163290 0x163290, 624 bytes */
 O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
 {
-    unsigned long long six = 0;
+    unsigned char six = 0;
     char *pd = arg->p;
     unsigned char side = (*(unsigned *)(pd + 0xdc) & 0xc) >> 2;
     O163290 *t1, *t2;
@@ -45,8 +45,8 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
         return 0;
     q = side_getSlot1Actor((*(unsigned *)(pd + 0xdc) & 0xc) >> 2);
     if (q != 0 && q[((*(unsigned *)(pd + 0xdc) & 0x30) >> 4) + 4] == 5)
-        six = 1ULL;
-    if (six != 0) {
+        six = 1;
+    if (six) {
         i = side;
         t1 = task_create(actor_partnerFollowTask, s_3dd428, g_361ef0[i], 0x60c, arg);
     } else {
@@ -71,7 +71,7 @@ O163290 *FUN_00163290(O163290 *arg, int b, short dx, short dy)
     *(short *)(d2 + 0xea) = b & 0xff;
     *(unsigned char *)(d2 + 0x5f1) = slot;
     actor_partnerInitWork(t2, arg);
-    if (six != 0)
+    if (six)
         *(short *)(d2 + 0xf2) = 0xb;
     else
         *(short *)(d2 + 0xf2) = 0;
