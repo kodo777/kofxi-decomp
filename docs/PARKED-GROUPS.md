@@ -174,6 +174,7 @@ Loop shape: the target's loop is rolled where CW unrolls, or unrolled where CW k
   does not exist, a volatile n stores to the stack. Unsolved: skip the varargs members unless there is a new idea.
 
 ## J — sign/zero-extend temporaries, slti destination
+**Rule (b198, measured 2026-12-12):** `<` and `>=` give `slt(i) $vN` exactly when the emitted branch is `bnez`; `<=` and `>` always use `$at`. For a lone `$at`/`$vN` (or `slti` destination) difference, respell only that comparison: `x >= K` <-> `x > K-1` / `K <= x`, `x < K` <-> `x <= K-1` (`scripts/cmpsweep.py ADDR` tries every single respelling; MATCHING-TIPS "Rules from the Persona 4 decomp").
 - **Pragma hint first:** if the queue note carries an `optsweep 2026-11-25` hint, wrap the function in `#pragma push` / that setting /
   `#pragma pop` and start from there (the hint gives the differing words before and after, built through gap.sh; MATCHING-TIPS "Per-function pragmas").
 Extra or missing `andi 0xff`/`sll/sra` pairs, or `slti` into a different register.
