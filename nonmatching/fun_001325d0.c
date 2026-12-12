@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.8%: 90.4->91.8 via: #pragma opt_rebuildconditionals off (length now within 24 bytes, +0.1%); v&0xC block as if(bc) bc=0; else if(!h6){g 1 / g 3 / else 2} else bc=1 (+1.0%, target bnezl h6 to the bc=1 tail; side now s4 like target); n as switch(bc){case 2;case 1;case 0} (+0.3%, but target is beql bc,2 li s3,3 / beql bc,1 li s3,1 / beqz bc / b;nop / li s3,1: neither the if-chain nor this switch gives it). Moving the Side *sd decl (before/after s1,a2,v,t0) does not move sd off s2 (target s0; target s1=s1var, s2=i, s3=n). Remaining: sd/s1var/i reg alloc, t0&8 block store order (target loads charaId before sb b50), q[i] not strength-reduced in the m00 loop, a->ha |= call operand order (target or v0,ha,call), 24 bytes short. Untried: for-loop forms of n-loops, other n-block if-forms, no_branch_likely or opt_repositioncode on top of rebuildconditionals */
+/* NON-MATCHING best attempt: best 93.4% (parked tier 2026-12-12, 91.8 to 93.4, length now equal 3784). Fixes: icon tables are separate globals g_35c730/g_35c7f0 [][10] (target lui D_0035C7F0, +1.6%); t0&8 block stores g_4159a0[side] from charaId BEFORE the sd->b50 or-1 store (store order now exact); b05 branch reads sd->member[sd->b05 - 1].charaId (old code wrongly used side*32); else branch: v from pad(side,7) then a->ha |= v (gives target andi + or ha,call); n-switch source order case 0,1,2 (+8 bytes). default: in m00 switch had no effect. Rule D: in the n-switch target beql bc,2 / beql bc,1 are rule 2 moved slots (one predecessor, retargeted past b end), then beqz bc + nop and b end + nop are rule 3 (case-0 head blocked, end a label); ours emits beqzl bc to end and no default branch: ours folds case 0 into the fallthrough, target keeps an explicit default to end. m00 loop: target has an extra dead nop after case 2 (0x1327dc). Remaining: regalloc sd (target s0, ours s2), i, member ptr; q[i] not strength-reduced in m00 loop (target s1 +1); bc case 2 block target reloads lb g_35c4a0[k*3] for h4 and bd (ours CSEs); slt at vs slt v1 in the b05 vs h6 compare; or operand order in a2 from pad(side,7) | a->ha; gameMode 8 ternary layout (target li v1,8 before lbu, no b). Untried: n-switch with explicit default, q as incremented pointer, no_branch_likely / opt_repositioncode on top of rebuildconditionals */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
@@ -45,6 +45,7 @@ extern unsigned short g_415980[];
 extern unsigned short g_415960;
 extern unsigned char g_415bf8;
 extern signed char g_35c4a0[];
+extern unsigned char g_35c730[][10], g_35c7f0[][10];
 extern char s_35d840[];
 
 extern unsigned short pad_getSlotInputPracticeSwap(int, int);
@@ -85,8 +86,8 @@ void scene_CharaSelectCursorTask(Task *task)
         t0 = sd->b50;
         if (t0 & 1) {
             if (t0 & 8) {
-                sd->b50 = t0 | 1;
                 g_4159a0[side] = sd->member[0].charaId;
+                sd->b50 = t0 | 1;
                 g_415bf8 |= (1 << side) & 0xFF;
                 {
                     unsigned char *c = CID + off;
@@ -120,6 +121,8 @@ void scene_CharaSelectCursorTask(Task *task)
                             a->h4 = q[i];
                             e[i] = q[i];
                             break;
+                        default:
+                            break;
                         }
                     }
                     if (*p == 0)
@@ -147,7 +150,7 @@ void scene_CharaSelectCursorTask(Task *task)
                 }
             }
         } else if (sd->b05 <= a->h6) {
-            g_4159a0[side] = *((unsigned char *)sd + 0x130 + side * 32);
+            g_4159a0[side] = sd->member[sd->b05 - 1].charaId;
             if (g_gameMode == 13) {
                 int m = 1 << side;
                 if (!(g_415bf8 & m) && net_sendCharaSelect()) {
@@ -244,13 +247,14 @@ void scene_CharaSelectCursorTask(Task *task)
                 }
                 a->ha = 0;
             } else {
-                a->ha |= pad_getSlotInputPracticeSwap(side, 7);
+                v = pad_getSlotInputPracticeSwap(side, 7);
+                a->ha |= v;
             }
 
             switch (a->bc) {
-            case 2: n = 3; break;
-            case 1: n = 1; break;
             case 0: n = 1; break;
+            case 1: n = 1; break;
+            case 2: n = 3; break;
             }
 
             s1 = pad_getSlotInputPracticeSwap(side, 2);
@@ -284,9 +288,9 @@ void scene_CharaSelectCursorTask(Task *task)
                 short *s2;
                 a->h4 = (&a->bd)[i];
                 if (T550[a->h4].c0 == -1)
-                    s2 = (short *)((char *)g_35c550 + 0x2A0 + a->h4 * 10);
+                    s2 = (short *)g_35c7f0[a->h4];
                 else
-                    s2 = (short *)((char *)g_35c550 + 0x1E0 + a->h4 * 10);
+                    s2 = (short *)g_35c730[a->h4];
                 a->h14 = T550[a->h4].h2;
                 a->h16 = T550[a->h4].h4;
                 switch (side) {
