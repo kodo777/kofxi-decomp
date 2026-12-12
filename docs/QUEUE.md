@@ -2455,7 +2455,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2443 | 0x321490 | scene_GamePlayLoadCommonSpriteStep | 320 | rest | calls4,rodata1 | 0018e810 0018efc0 00303610 gfx_requestTexUploadStub | matched | src/fun_00321490.c |
 | 2444 | 0x32a110 | obj_animStep | 320 | rest | calls1 | 0032a250 | matched | src/fun_0032a110.c |
 | 2445 | 0x32cdd0 | file_LoadBcccFileTask | 320 | rest | calls6 | 0011c188 0011c3a8 scene_change file_findDiscEntry heap_alloc | matched | src/fun_0032cdd0.c |
-| 2446 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | parked | parked tier 20261126-193149: 84.2% -> 93.2% (gain) / batch note: best 93.2%: glyphU/glyphV static inline helpers (int c; c -= 32; as in sibling 0x335B20) fix the loop body (84.2% -> 93.2%); left: yy = y - 16 after base coalesces into y's s-reg (target: y s3, yy s0, 5 saved regs) and base ternary gives bnezl where target has bnez + li in delay. no_branch_likely on / opt_common_subs off both worse. Register-only, permuter candidate |
+| 2446 | 0x3397f0 | FUN_003397f0 | 320 | rest | calls2 | 0012a0f8 00302ea0 | matched | src/fun_003397f0.c |
 | 2447 | 0x3431f0 | net_initState | 320 | rest | calls6 | 001272d8 0020ed00 00220150 00224798 00225ef8 002eb928 | matched | src/fun_003431f0.c |
 | 2448 | 0x3443f0 | D_3443F0 | 320 | rest | calls6 | 0014e3f0 pad_readButtons menu_stepIndexUpDown menu_setConfir | matched | src/fun_003443f0.c |
 | 2449 | 0x13c2a0 | com_updateGuardDecision | 336 | rest | calls3 | com_chooseGuardResponse com_executeGuardResponse com_getGuar | matched | src/fun_0013c2a0.c |
