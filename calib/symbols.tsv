@@ -5214,3 +5214,6 @@
 0x2fd4a0	save_buildFile	likely
 0x2fd760	save_readFile	likely
 0x9e7ec0	g_9e7ec0	-
+0x11e200	FUN_0011e200	-
+0x1cb0c38	g_1cb0c38	-
+0x403060	s_403060	-

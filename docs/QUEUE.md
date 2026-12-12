@@ -1414,7 +1414,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1402 | 0x20a0d0 | FUN_0020a0d0 | 80 | rest | calls3 | net_loadMessageFile 002099d0 task_setOrCreate | matched | src/fun_0020a0d0.c |
 | 1403 | 0x20a1d0 | FUN_0020a1d0 | 80 | rest | calls6 | net_loadKddiMessageData 002099d0 task_setOrCreate 0020a220 0 | matched | src/fun_0020a1d0.c |
 | 1404 | 0x20bb80 | FUN_0020bb80 | 80 | rest | calls1 | 0020aa20 | matched | src/fun_0020bb80.c |
-| 1405 | 0x2fd060 | FUN_002fd060 | 80 | rest | calls2,rodata1 | 0011e200 001284a8 | todo |  |
+| 1405 | 0x2fd060 | FUN_002fd060 | 80 | rest | calls2,rodata1 | 0011e200 001284a8 | matched | src/fun_002fd060.c |
 | 1406 | 0x2fdfa0 | FUN_002fdfa0 | 80 | rest | calls2 | 002099d0 gfx_setFadeColors | matched | src/fun_002fdfa0.c |
 | 1407 | 0x2ff640 | save_readFiles | 80 | rest | calls3 | menu_showMessageTimed menu_showMessageConfirm save_readSysFi | matched | src/fun_002ff640.c |
 | 1408 | 0x302ba0 | gfx_drawUiPartAlpha | 80 | rest | calls1 | 00302ea0 | matched | src/fun_00302ba0.c |
