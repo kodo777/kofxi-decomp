@@ -1468,3 +1468,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - 0x2FD2C0 save_computeChecksums: 4 byte-sum checksums of 42349 bytes; plain nested loop with i,j,sum declared at function top matches (compiler unrolls 8x); locals in inner scope gave 96.6%
 - 0x2FD3A0 save_verifyChecksums: mirror of save_computeChecksums, compares *p++ with the byte sum and returns 0/1; same loop shape matched first try (100%).
 - 0x2FD280 FUN_002fd280: wrapper over save_bytesDiffer(g_9e7ec0, g_9cb250, 18) returning 0/1; must be written `r = call; if (r != 0) r = 1;` (a plain `if(call) return 1; return 0` gave 71.4% with sltu).
+- 0x2FDAE0 FUN_002fdae0: sets bit 0 of g_1cb0c40, decrements g_1dfbe90 and calls FUN_002099d0(g_1dfbe80) at 0; the reload needs a local `*(volatile unsigned short *)&g_1dfbe90` cast (71.1% -> 100%); a global volatile in symbols.h breaks other units that redeclare it.
