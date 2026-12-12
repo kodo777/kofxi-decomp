@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 86.1%: d9d0 before dad0/d9d8 (86.0->86.1); ours still pairs the last two stores (lui v1/lui v0) before li v1,255, target hoists li v1,255 + move a0/a1 so the last 3 stores are single lui v0/sb. Tried: 0xFF loop before the last stores (69.8%, every pair shifts), #pragma opt_propagation off (48.5%, loop not unrolled). Next: no_branch_likely/opt_common_subs pragmas, 0xFF in a local, call args in locals before the stores */
+/* NON-MATCHING best attempt: best 86.1%: unchanged. Rule part broken: after colouring the target has li v1,255 + move a0/a1 before the last three zero stores (so d9d8/dad0/d9d0 are single lui v0/sb), ours pairs dad0/d9d0 on v1/v0 first; so before colouring li 255 must be earlier than the lui of the last stores (rule 3 height or rule 1 latest-start), not a statement-order tie. Tried 2026-12-13 (all 86.1%, no change): 0xFF in a local set before the last stores (constant propagated), chained g_9bb820[i]=g_9bb828[i]=0xFF, chained g_9bd9d8=g_9bdad0=g_9bd9d0=0. Next: no_branch_likely/opt_common_subs pragmas, call args from globals/locals that cannot be propagated, unsigned char loop index, pointer walk for the 0xFF loop */
 #include "symbols.h"
 
 extern int g_9ba1f8;
@@ -34,12 +34,9 @@ void FUN_00154700(void)
     g_92f350 = 0;
     g_9bd9e8 = 0;
     g_9bdac8 = 0;
-    g_9bd9d0 = 0;
-    g_9bdad0 = 0;
-    g_9bd9d8 = 0;
+    g_9bd9d8 = g_9bdad0 = g_9bd9d0 = 0;
     for (i = 0; i < 4; i++) {
-        g_9bb828[i] = 0xFF;
-        g_9bb820[i] = 0xFF;
+        g_9bb820[i] = g_9bb828[i] = 0xFF;
     }
     scene_setRankingPages(0, 0);
     side_applyContinueLimit();
