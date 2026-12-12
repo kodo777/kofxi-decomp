@@ -1,0 +1,35 @@
+#include "symbols.h"
+
+extern void FUN_003046e0(float a, int col, int z, float *v, int n, float b);
+extern int *side_getOpponentPointTask(int);
+
+/* FUN_00143c60 0x143c60, 384 bytes */
+int FUN_00143c60(unsigned short *p, char *obj)
+{
+    short d;
+    short e;
+    *(int *)(obj + 0x470) |= 1;
+    *(unsigned short **)(obj + 0x478) = p;
+    d = (short)(p[1] * *(float *)(obj + 0x90));
+    side_getOpponentPointTask(*(int *)(obj + 0xdc));
+    if (*(unsigned char *)(obj + 0x8c) & 2) {
+        e = *(short *)obj + d;
+    } else {
+        e = *(short *)obj - d;
+    }
+    if (g_9ba208 & 0x800) {
+        float v[10];
+        v[0] = *(short *)obj;
+        v[2] = *(short *)obj;
+        v[4] = e;
+        v[6] = e;
+        v[8] = *(short *)obj;
+        v[1] = g_stage.outTop;
+        v[3] = g_stage.outBottom;
+        v[5] = g_stage.outBottom;
+        v[7] = g_stage.outTop;
+        v[9] = g_stage.outTop;
+        FUN_003046e0(1.0f, 0xffff00, 0, v, 5, *(float *)(obj + 4));
+    }
+    return 2;
+}
