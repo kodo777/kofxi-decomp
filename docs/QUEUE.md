@@ -2120,7 +2120,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2108 | 0x148990 | bullet_cmdSetParentVarRandom | 208 | rest | calls2,fpu | task_getParentWork rand_unitFloat | matched | src/fun_00148990.c |
 | 2109 | 0x14ad20 | snd_pollAfsRead | 208 | rest | calls5,rodata2 | 001284a8 snd_startAfsRead 001b04a0 001b12c0 001b1328 | matched | src/fun_0014ad20.c |
 | 2110 | 0x14ba80 | snd_pollStageBankLoad | 208 | rest | calls3,rodata2 | 001284a8 snd_startAfsRead snd_pollAfsRead | matched | src/fun_0014ba80.c |
-| 2111 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | parked | pass 4 (2026-11-08): retried with slot.h, slti fixed, register choice left / batch note: best 96.1%: pass-4 retry (95.9% in today's objdiff, which now counts D_00419F10 vs g_slots+0x4150 names as arg mismatches): 'v > 15' gives the target's slti at/bnezl; left: register choice only (target v0/fv1 and in-place andi a0 for idx, ours v1/fv0/a1). Tried f*-15.0f, (idx & 0xff)*0x4180, decl order, != 0 test / earlier: only register naming differs (ours v1/fv0/a1 vs target v0/fv1/in-place a0); tried u8 vs int param, offset var, int return, in-place cast |
+| 2111 | 0x14d700 | FUN_0014d700 | 208 | rest | calls1,fpu | 001b9d68 | matched | src/fun_0014d700.c |
 | 2112 | 0x14d830 | snd_resolveSeRandomGroup2 | 208 | rest | calls1,fpu | rand_gameUnitFloat | matched | src/fun_0014d830.c |
 | 2113 | 0x14dab0 | snd_resolveSurfaceSeByCode | 208 | rest | calls1 | snd_getStageSurfaceType | matched | src/fun_0014dab0.c |
 | 2114 | 0x14db80 | snd_resolveSurfaceSeByChara | 208 | rest | calls2 | snd_getCharaSeOffset snd_getStageSurfaceType | matched | src/fun_0014db80.c |

@@ -450,7 +450,7 @@ segments:
       - [0x4D3F0, c, fun_0014d2f0]   # game
       - [0x4D680, c, chara_switch]   # game
       - [0x4D760, c, fun_0014d660]   # game
-      - [0x4D800, asm, game_14d700]   # game
+      - [0x4D800, c, fun_0014d700]   # game
       - [0x4D8D0, c, fun_0014d7d0]   # game
       - [0x4D930, c, fun_0014d830]   # game
       - [0x4DA00, c, fun_0014d900]   # game
