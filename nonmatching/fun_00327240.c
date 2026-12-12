@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.5% (started with --rodata 0x3d0d20 0x3d0d40; keep it). Gains 82.8->90.8: r=&tbl[st] computed BEFORE o->sub.z=0 (reuses o->tbl reg a0 from the compares); mode switch with cases written ascending 0,1,2,3,4,0x119 (CW tests descending, bodies in source order, case 0 folded into beqzl delay slot). 90.8->92.2: range tests as st<=30 / st<=66 (gives slti at), i78 as switch(r->w2){case 0:0;case 1:0;case 2:0x2000} ascending. 92.2->93.5: unsigned short idx + case 0 s->s80=(short)idx gives the dsll32/dsra32 a1 sign-extend in both branches (short idx extends at load; s80=s80 is deleted). Remaining: callee-saved swap (target o=s1, rec/s=s0, e/idx=s2, r=s3; ours o=s0, s=s3, e/idx=s1, r=s2), arg regs a4-a7 vs t0-t3 in 323ba0 calls, 0x119 block loads g_cam.viewLeft into s1 early (target s2, later), ours 1 insn short (2620 vs 2624). Next: try declaration order of locals / declare s before rec/e for the s-register order. */
+/* NON-MATCHING best attempt: best 98.4% (keep --rodata 0x3d0d20 0x3d0d40; @6 vs D_3D0D20 template relocs are not real diffs). 93.5->97.5: (short)r->w6,(short)r->w8 in the else-branch director_setQuadUv (target lh, not lhu) + 'float *pv = s->v;' at the top of the final block, used for pv[2]/((int*)pv)[5]/[6] in the 31b0d0/31ad50 calls (target keeps v0=s+8 from the u/v conversion); this also fixed the callee-saved order and size (2624 now). 97.5->98.4: 0x119 block with (float)g_cam.viewLeft/viewTop inlined in each expression (no fl/ft locals) gives viewTop loaded late into s2. Local declaration order: no effect. a4-a7 vs t0-t3 are naming only (same reg numbers). Remaining: only the argument setup of the FUN_0031b0d0/FUN_0031ad50 calls (~lines 603-630): target loads lh a1,0x80(s0) (s->s80) before 'andi a2,a2,0xffff' and the andi regs a1/a2 are swapped (r->wa/wc/w8 zero-extends); try the s->s80 argument as a local/short temp, or the order of the r->w6/w8/wa/wc args (casts), or an unsigned short temp for them */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define director_setQuadUv FUN_00323ba0_shared_h
 #include "symbols.h"
@@ -77,12 +77,12 @@ typedef struct Obj327240 {
 void FUN_00327240(Obj327240 *o)
 {
     int tbl[8] = { 8, 16, 32, 64, 128, 256, 512, 1024 };
-    short *rec;
-    T_1dcd810 *e;
-    Sub327240 *s;
-    Rec327240 *r;
-    unsigned short idx;
     short *q;
+    unsigned short idx;
+    Rec327240 *r;
+    Sub327240 *s;
+    T_1dcd810 *e;
+    short *rec;
 
     director_getBankBase(o->dc);
     rec = (short *)director_getCtrlSlot(o->da, o->dc);
@@ -151,7 +151,7 @@ void FUN_00327240(Obj327240 *o)
         s->b8b = 3;
         s->b8c = 0;
     } else {
-        director_setQuadUv(p, r->w6, r->w8, (short)r->wa, (short)r->wc, q[0], q[1], o->i138);
+        director_setQuadUv(p, (short)r->w6, (short)r->w8,(short)r->wa, (short)r->wc, q[0], q[1], o->i138);
         FUN_00323c60(p, o->f10, o->x, o->y, (short)o->fx, (short)o->fy, o->d4, o->e0, o->e2, o->w28);
         director_setQuadAlpha((unsigned int *)p, o->b1c);
         if (o->w28 != 0)
@@ -194,19 +194,17 @@ void FUN_00327240(Obj327240 *o)
         s->s80 = g_9b4482;
         break;
     case 0x119: {
-        float fl = (float)g_cam.viewLeft;
-        float ft = (float)g_cam.viewTop;
-        g_9bc8a0 = p[0] - fl;
-        g_9bc8a4 = p[1] - ft;
+        g_9bc8a0 = p[0] - (float)g_cam.viewLeft;
+        g_9bc8a4 = p[1] - (float)g_cam.viewTop;
         g_9bc8a8 = p[2];
-        g_9bc8ac = p[7] - fl;
-        g_9bc8b0 = p[8] - ft;
+        g_9bc8ac = p[7] - (float)g_cam.viewLeft;
+        g_9bc8b0 = p[8] - (float)g_cam.viewTop;
         g_9bc8b4 = p[9];
-        g_9bc8b8 = p[14] - fl;
-        g_9bc8bc = p[15] - ft;
+        g_9bc8b8 = p[14] - (float)g_cam.viewLeft;
+        g_9bc8bc = p[15] - (float)g_cam.viewTop;
         g_9bc8c0 = p[16];
-        g_9bc8c4 = p[21] - fl;
-        g_9bc8c8 = p[22] - ft;
+        g_9bc8c4 = p[21] - (float)g_cam.viewLeft;
+        g_9bc8c8 = p[22] - (float)g_cam.viewTop;
         g_9bc8cc = p[23];
         g_9bc8dc = o->b1c;
         return;
@@ -217,6 +215,7 @@ void FUN_00327240(Obj327240 *o)
         g_9bc8d4 = p[1] - (float)g_cam.viewTop;
     }
     {
+        float *pv = s->v;
         int cx = (float)o->x - o->fx / 2.0f;
         int cy = (float)o->y - o->fy / 2.0f;
         float u = o->fx / (float)(unsigned int)r->wa;
@@ -232,9 +231,9 @@ void FUN_00327240(Obj327240 *o)
             p[22] -= (float)(g_cam.viewTop + 240);
             FUN_0031b310(p, s->b8b, g_92ef68, s->s80 + 1);
         } else if (s->b8b == 3) {
-            FUN_0031b0d0(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], p[2], u, v, s->s80, ((int *)p)[5], ((int *)p)[6], cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc);
+            FUN_0031b0d0(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc);
         } else {
-            FUN_0031ad50(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], p[2], u, v, s->s80, ((int *)p)[5], ((int *)p)[6], cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
+            FUN_0031ad50(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
         }
     }
 done:;
