@@ -28,11 +28,12 @@
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
   parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
-  inflight save ADDR | restore | clear   parked tier: keep the row's queue line while Opus works on it (build/parked_inflight.txt); `restore`
-                            (batch.sh pre-flight, before requeueing interrupted rows) puts it back if the item was cut off, so the row stays parked
+  inflight save ADDR [TIER] | restore | clear | tier ADDR   every tier: keep the row's queue line and % while an agent works on it
+                            (build/inflight.txt); `restore` (batch.sh right after a cut-off item, and pre-flight before requeueing) puts the row back
+                            exactly (status, note, %, saved attempt) unless the item matched; a better % recorded before the cut is kept
   requeue ADDR              marks a failed (or blocked, once the blocker is fixed) row `todo` again (note kept, prefixed 'retry:'); `start` then seeds src/ from nonmatching/
 Unit name = lower-case function name (fun_00163b80). The unit range is [addr, next 16-aligned function start)."""
-import os, csv, glob, json, re, subprocess, sys
+import os, csv, glob, json, re, subprocess, sys, time
 OFF = 0xFFF00
 PY = sys.executable
 def sh(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
@@ -370,19 +371,58 @@ elif cmd == 'parked-phase':   # parked-phase [new] : print the current phase / s
     if sys.argv[2:3] == ['new']:   # read before opening for write: open(..., 'w') truncates, and the old one-liner then read an empty file
         nxt = int(parked_phase()) + 1; open('config/parked_phase.txt', 'w').write('%d\n' % nxt)
     print(parked_phase())
-elif cmd == 'inflight':   # inflight save ADDR | restore | clear
-    f = 'build/parked_inflight.txt'; op = sys.argv[2]
+elif cmd == 'inflight':   # inflight save ADDR [TIER] | restore | clear | tier ADDR   (every tier; build/inflight.txt)
+    # an item cut off by a usage limit, timeout or signal leaves the row exactly as it was at the item's start (status and note), never
+    # `failed: interrupted run`: `restore` puts back the saved queue line and the recorded % (config/queue_pct.tsv), and the saved attempt
+    # nonmatching/<unit>.c as in HEAD, unless the attempt recorded a better % before the cut (then that attempt and % are kept, the line still restored).
+    # A partial attempt that is not kept goes to build/interrupted/. batch.sh restores right after the cut (run_item) and again in pre-flight.
+    f, old = 'build/inflight.txt', 'build/parked_inflight.txt'   # old: written by batch.sh before 2026-12-12 (parked tier only, 2 lines)
+    op = sys.argv[2] if len(sys.argv) > 2 else ''
+    def load():
+        g = f if os.path.exists(f) else old if os.path.exists(old) else None
+        if not g: return None
+        x = open(g).read().split('\n')
+        return int(x[0], 16), x[1], (x[2] if len(x) > 2 and x[2] else 'parked'), (x[3] if len(x) > 3 else '?')   # '?': old file, % unknown
+    def clear():
+        for g in (f, old):
+            if os.path.exists(g): os.remove(g)
     if op == 'save':
-        a = int(sys.argv[3], 0); L, R = rows(); i = next(i for i, c in R if int(c[2], 16) == a); open(f, 'w').write('%x\n%s\n' % (a, L[i]))
-    elif op == 'clear':
-        if os.path.exists(f): os.remove(f)
-    elif op == 'restore' and os.path.exists(f):
-        a_hex, line = open(f).read().split('\n')[:2]; a = int(a_hex, 16); L, R = rows()
+        a = int(sys.argv[3], 0); tier = sys.argv[4] if len(sys.argv) > 4 else 'todo'; L, R = rows()
+        i = next(i for i, c in R if int(c[2], 16) == a); P = read_pct()
+        clear(); open(f, 'w').write('%x\n%s\n%s\n%s\n' % (a, L[i], tier, repr(P[a]) if a in P else ''))
+    elif op == 'clear': clear()
+    elif op == 'tier':
+        d = load(); print(d[2] if d and d[0] == int(sys.argv[3], 0) else '')
+    elif op == 'restore':
+        d = load()
+        if d is None: sys.exit(0)
+        a, line, tier, spct = d; L, R = rows()
         i, c = next((i, c) for i, c in R if int(c[2], 16) == a)
-        if c[8] == 'failed' and c[9].startswith('interrupted run, never verified'):
-            L[i] = line; open('docs/QUEUE.md', 'w').write('\n'.join(L)); print('restored parked row 0x%X (parked-tier attempt was interrupted; not counted)' % a)
-            sh(['git', 'reset', '-q', '--', 'nonmatching/%s.c' % uname(a).lower()])   # never leave a staged deletion of the saved attempt (D + ??)
-        os.remove(f)
+        if c[8] == 'matched' or L[i] == line: clear(); sys.exit(0)   # a match (finish_done commits it) or nothing changed
+        u = uname(a).lower(); nm = 'nonmatching/%s.c' % u
+        P = read_pct(); before = float(spct) if spct not in ('', '?') else None; now = P.get(a)
+        better = now is not None and now > (before if before is not None else 0.0)
+        kept = ''
+        if spct == '?':   # old marker without the %: as before 2026-12-12 (keep the attempt and the %, unstage a deletion)
+            sh(['git', 'reset', '-q', '--', nm])
+        elif better:
+            sh(['git', 'reset', '-q', '--', nm]); kept = '; the attempt reached %g%% before the cut: kept in %s' % (now, nm)
+        else:
+            if before is None: P.pop(a, None)
+            else: P[a] = before
+            write_pct(P)
+            in_head = sh(['git', 'cat-file', '-e', 'HEAD:' + nm]).returncode == 0
+            cur = open(nm).read() if os.path.exists(nm) else None
+            head = sh(['git', 'show', 'HEAD:' + nm]).stdout if in_head else None
+            if cur is not None and cur != head:
+                os.makedirs('build/interrupted', exist_ok=True)
+                keep = 'build/interrupted/%s-%s.c' % (u, time.strftime('%Y%m%d-%H%M%S')); open(keep, 'w').write(cur); kept = '; partial attempt moved to ' + keep
+            if in_head: sh(['git', 'checkout', '-q', 'HEAD', '--', nm])   # also undoes a staged deletion (fn.py done's git rm): no D + ??
+            elif cur is not None: os.remove(nm)
+        L[i] = line; open('docs/QUEUE.md', 'w').write('\n'.join(L))
+        print('restored %s row 0x%X exactly (status %s; the interrupted attempt is not counted%s)' % (tier, a, line.split('|')[8].strip(), kept))
+        clear()
+    else: sys.exit('inflight save ADDR [TIER] | restore | clear | tier ADDR')
 elif cmd == 'requeue':
     a = int(sys.argv[2], 0); L, R = rows(); c = next((c for _, c in R if int(c[2], 16) == a), None)
     if c is None or c[8] not in ('failed', 'blocked'): sys.exit('0x%X is not a failed or blocked row' % a)

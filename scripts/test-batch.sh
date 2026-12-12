@@ -255,6 +255,12 @@ case "$act" in
             echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   startlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); python3 -I scripts/fn.py start "$a" >/dev/null 2>&1
             echo "You've hit your weekly limit · resets $LONG (Australia/Melbourne)"; exit 1;;
+  editlimit) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(python3 -I scripts/fn.py unitof "$a")   # started and edited, then cut off
+            python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; printf '\n/* test: partial edit before the limit */\n' >> "src/$u.c"
+            echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
+  startsleep) a=$(printf '%s' "$*" | grep -o '/match-function 0x[0-9a-f]*' | cut -d' ' -f2); u=$(python3 -I scripts/fn.py unitof "$a")   # started, edited, then waits to be killed
+            python3 -I scripts/fn.py start "$a" >/dev/null 2>&1; printf '\n/* test: partial edit before the signal */\n' >> "src/$u.c"
+            echo $$ > "$STUB_ACTIONS.pid"; exec sleep 120;;
   limitsoon) echo "You've hit your 5-hour limit · resets $SOON (Australia/Melbourne)"; exit 1;;
   doccommit) echo "- test tip committed by an agent" >> docs/MATCHING-TIPS.md; echo "- test LOG line of the match commit" >> docs/LOG.md
             echo "x" > docs/STRAYDOC.md; printf 'fun_00000000\t1\tset by an agent\n' >> config/gap_pad.tsv
@@ -280,13 +286,22 @@ chmod +x "$BASE/bin/claude"
 # run NAME N "actions..." EXPECTED_EXIT : one batch in the worktree
 run() {   # run NAME N "actions" EXPECTED_EXIT [SETUP_FUNCTION]
   local name=$1 n=$2 acts=$3 want=$4 setup=${5:-} out rc stamp
-  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt; [ -z "$setup" ] || $setup; : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
   echo "scenario $name (N=$n, actions: $acts)"
   out=$(STUB_ACTIONS="$BASE/actions" STUB_AUTH=${RUN_AUTH:-ok} PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=${RUN_OPUS_MAX:-0} PERM_PARKED_H=${RUN_PARKED_H:-0} ITEM_TIMEOUT=120 KOFXI_NIGHTLY= T scripts/batch.sh "$n" 2>&1); rc=$?
   echo "$out" | sed 's/^/    | /' | grep -E 'stray|stopped|batch 2|status:|infrastructure|working tree|dirty|pre-flight|requeued|SIGN-IN|WARNING' | cut -c1-200 | head -12
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
   stamp=$(ls -t build/stray 2>/dev/null | head -1)
   LAST_OUT=$out; LAST_STAMP=$stamp
+}
+row_snap() {   # row_snap ADDR : the row's queue line, its recorded % line and its saved attempt (sha1, `none`, plus git's status of the file)
+  local u; u=$(python3 -I scripts/fn.py unitof "$1")
+  grep "| $1 |" docs/QUEUE.md; awk -F'\t' -v a="$1" '$1 == a' config/queue_pct.tsv
+  if [ -f "nonmatching/$u.c" ]; then sha1sum < "nonmatching/$u.c" | cut -c1-40; else echo none; fi; git status --porcelain -- "nonmatching/$u.c"
+}
+expect_same_row() {   # expect_same_row ADDR SNAPSHOT WHEN
+  local now; [ -n "$1" ] && [ -n "$2" ] || { bad "no row or snapshot to compare ($3): setup failed"; return; }; now=$(row_snap "$1")
+  [ "$now" = "$2" ] && ok "$1 exactly as before the item $3 (status, note, %, saved attempt)" || { bad "$1 changed $3:"; diff <(echo "$2") <(echo "$now") | sed 's/^/      /' | cut -c1-180 | head -8; }
 }
 expect_moved() { ls build/stray/*/ 2>/dev/null | grep -q "$1" && ok "$1 moved to build/stray/" || bad "$1 not found in build/stray/"; }
 expect_count() { local c; c=$(ls build/stray/*/ 2>/dev/null | grep -c .); [ "$c" = "$1" ] && ok "$c file(s) moved" || bad "$c file(s) moved, expected $1"; }
@@ -384,6 +399,40 @@ grep "| $SROW |" docs/QUEUE.md | grep -q 'ended without a result' && ok "park no
 git log --format=%s "$WTHEAD"..HEAD | grep -q "^queue: park $SROW after interrupted retry" && ok "park committed" || bad "no 'queue: park $SROW after interrupted retry' commit"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || bad "tree dirty"
 
+# a todo row cut off by a usage limit after the agent had started and edited it: the row is back exactly (status todo, same note, no % line, no
+# nonmatching/ file) right after the cut, the partial source kept in build/interrupted/, and the next pre-flight does not requeue it as `retry:`
+snap_todo() { TROW=$(python3 -I scripts/fn.py peek); TSNAP=$(row_snap "$TROW"); }
+run todocut 1 "editlimit" 7 snap_todo
+echo "$LAST_OUT" | grep -q "restored todo row $(printf '0x%X' "$TROW") exactly" && ok "todo row restored right after the cut" || bad "no 'restored todo row ... exactly' line"
+expect_same_row "$TROW" "$TSNAP" "right after the cut"
+TU=$(python3 -I scripts/fn.py unitof "$TROW")
+if git cat-file -e "HEAD:nonmatching/$TU.c" 2>/dev/null; then ok "row had a saved attempt: kept as it was (checked above)"   # fn.py fail keeps the better saved attempt
+else ls build/interrupted/ 2>/dev/null | grep -q "^$TU-" && ok "partial source kept in build/interrupted/" || bad "no build/interrupted/$TU-*.c"; fi
+out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+[ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
+echo "$out" | grep -q "pre-flight: requeued" && bad "next pre-flight requeued the row (retry tier)" || ok "next pre-flight requeued nothing"
+expect_same_row "$TROW" "$TSNAP" "after the next pre-flight"
+[ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+
+# the same cut by SIGTERM (systemctl stop / make nightly-stop): batch.sh exits 143 at once; the next pre-flight recovers and restores the row exactly
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt "$BASE/actions.pid"
+snap_todo; echo startsleep > "$BASE/actions"; echo "scenario todosig (row $TROW, SIGTERM mid-item)"
+( STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= exec scripts/batch.sh 1 > "$BASE/sig.out" 2>&1 ) & SBP=$!
+for k in $(seq 120); do [ -s "$BASE/actions.pid" ] && break; sleep 0.5; done
+if [ -s "$BASE/actions.pid" ]; then
+  kill -TERM "$SBP"; kill -TERM "$(cat "$BASE/actions.pid")" 2>/dev/null; wait "$SBP"; rc=$?   # systemd signals the whole unit: the batch and the agent
+  [ "$rc" = 143 ] && ok "batch.sh exit 143 on SIGTERM" || bad "batch.sh exit $rc on SIGTERM, expected 143"
+  grep -q "stopped by signal TERM during $TROW" logs/batch-*.txt 2>/dev/null && ok "signal line names the item" || bad "no 'stopped by signal TERM during $TROW' line"
+  [ -f build/inflight.txt ] && ok "row saved for the next pre-flight" || bad "no build/inflight.txt after the signal"
+  out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
+  [ "$rc" = 0 ] && ok "next pre-flight: exit 0" || { bad "next pre-flight: exit $rc"; echo "$out" | tail -4 | sed 's/^/      /'; }
+  echo "$out" | grep -q "pre-flight: restored todo row $(printf '0x%X' "$TROW") exactly" && ok "pre-flight restored the row" || bad "no 'pre-flight: restored todo row' line"
+  echo "$out" | grep -q "pre-flight: requeued" && bad "pre-flight requeued the row (retry tier)" || ok "pre-flight requeued nothing"
+  expect_same_row "$TROW" "$TSNAP" "after the signal and the next pre-flight"
+  [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
+else bad "todosig: the stub never started"; kill -TERM "$SBP" 2>/dev/null; wait "$SBP"; fi
+rm -f "$BASE/actions.pid"
+
 fi  # restart
 if tb_group alias; then
 # struct alias guard (scripts/structguard.py): an uncommitted alias row (interrupted attempt) is dropped and the batch runs; a committed one stops pre-flight
@@ -412,14 +461,14 @@ echo "scenario permok (routing rule)"
 
 fi  # permok
 # parked tier (batch.sh --tier parked): the closest parked row gets one Opus attempt with its group notes in the prompt; the attempt is recorded
-# for the phase; a cut-off attempt leaves the row parked (pre-flight restores it, not requeued to todo); a low % alone does not defer, no gain on a
+# for the phase; a cut-off attempt leaves the row exactly as it was (restored at once, not requeued to todo); a low % alone does not defer, no gain on a
 # second attempt does (PSETUP: optional function run after the reset, before the batch)
 q_status() { python3 -I scripts/fn.py status "$1"; }
 run_parked() {   # run_parked NAME N "actions" EXPECTED_EXIT [env...] : batch.sh --tier parked in the worktree (state reset first)
   local name=$1 n=$2 acts=$3 want=$4; shift 4
-  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt "$BASE/args"
+  git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt "$BASE/args"
   : > "$BASE/actions"; for a in $acts; do echo "$a" >> "$BASE/actions"; done
-  PROW=$(python3 -I scripts/fn.py peek --tier parked); [ -n "${PSETUP:-}" ] && $PSETUP; echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
+  PROW=$(python3 -I scripts/fn.py peek --tier parked); [ -n "${PSETUP:-}" ] && $PSETUP; PSNAP=$(row_snap "$PROW"); echo "scenario $name (parked tier, N=$n, row $PROW, actions: $acts)"
   LAST_OUT=$(T env "$@" STUB_ACTIONS="$BASE/actions" STUB_ARGS="$BASE/args" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 ITEM_TIMEOUT=120 KOFXI_NIGHTLY= scripts/batch.sh --tier parked "$n" 2>&1); local rc=$?
   echo "$LAST_OUT" | grep -E '^\[|parked tier|deferred|restored|stopped' | sed 's/^/    | /' | head -6
   [ "$rc" = "$want" ] && ok "exit $rc" || bad "exit $rc, expected $want"
@@ -450,10 +499,18 @@ PSETUP=second_row run_parked parkeddefer 1 "none" 0
 python3 -I scripts/progress.py --ro | grep -q ", $((ndef0 + 1)) deferred" && ok "make status counts it ($((ndef0 + 1)) deferred)" || bad "progress line: $(python3 -I scripts/progress.py --ro | sed -n 3p)"
 python3 -I scripts/fn.py revive "$PROW" >/dev/null && [ "$(q_status "$PROW")" = parked ] && ok "revive -> parked" || bad "revive failed"
 run_parked parkedcut 1 "startlimit" 7
-[ -f build/parked_inflight.txt ] && ok "in-flight row saved" || bad "no build/parked_inflight.txt"
+echo "$LAST_OUT" | grep -q "restored parked row $(printf '0x%X' "$PROW") exactly" && ok "row restored right after the cut (no pre-flight needed)" || bad "no 'restored parked row ... exactly' line"
+expect_same_row "$PROW" "$PSNAP" "right after the cut"
+[ ! -f build/inflight.txt ] && ok "in-flight marker cleared by the restore" || bad "build/inflight.txt left after the restore"
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1)
-echo "$out" | grep -q "restored parked row" && ok "pre-flight restored the cut-off row" || bad "no 'restored parked row' line"
+echo "$out" | grep -q "pre-flight: requeued" && bad "next pre-flight requeued a row" || ok "next pre-flight requeued nothing"
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked (not requeued to todo)" || bad "row status $(q_status "$PROW") after pre-flight"
+expect_same_row "$PROW" "$PSNAP" "after the next pre-flight"
+# started and edited, then cut off (the 0x14B8A0 case, 2026-12-12): row, % and saved attempt unchanged before any pre-flight; the edit is not counted
+run_parked parkededit 1 "editlimit" 7
+expect_same_row "$PROW" "$PSNAP" "right after the cut"
+grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
+grep "| $PROW |" docs/QUEUE.md | grep -q 'interrupted run' && bad "row note says 'interrupted run'" || ok "no 'interrupted run' note"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
 
@@ -462,7 +519,7 @@ if tb_group merge; then
 # merge tier in pre-flight (scripts/mergetier.py) with a stub filemerge and injected candidates: an evidence-backed candidate that matches
 # is committed as "merge: ...", a failing one is recorded and not committed, ineligible ones (not all matched, conflict) are not tried,
 # nothing is tried twice, the review list is written, tree clean
-git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt
 mkdir -p "$BASE/merge"; cat > "$BASE/merge/stub.sh" <<'MEOF'
 #!/bin/bash
 if [ "$1" = 0xAAA ]; then printf '# stub merge %s\n' "$1" >> config/cfiles.tsv; echo "MATCH: stub $1-$2"; exit 0; fi
@@ -489,7 +546,7 @@ echo "$out" | grep -q "0 eligible to try (2 already tried)" && ok "second pre-fl
 # header comment, a trailing comment on a duplicate extern) -> committed `merge: ...`, every comment in the merged file, make verify MATCH,
 # tree clean. Then a merge that would lose a comment (one struct, a different comment inside it in each unit) -> filemerge REFUSED, exit 2,
 # the units untouched.
-git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt
 MCP=$(python3 -I - <<'PY3'
 import re, os
 Q = {}
@@ -563,8 +620,9 @@ RMU=$(python3 -I scripts/fn.py unitof "$PROW")
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 echo "$out" | grep -E 'restored|committing|not clean|^ *[DM?]' | sed 's/^/    | /' | head -6
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0 (no 'working tree not clean')" || bad "next pre-flight: exit $rc"
-echo "$out" | grep -q "restored parked row" && ok "row restored" || bad "no 'restored parked row' line"
+echo "$LAST_OUT" | grep -q "restored parked row" && ok "row restored right after the cut" || bad "no 'restored parked row' line"
 [ "$(q_status "$PROW")" = parked ] && ok "row still parked" || bad "row status $(q_status "$PROW")"
+expect_same_row "$PROW" "$PSNAP" "after the cut and the next pre-flight"
 git ls-files --error-unmatch "nonmatching/$RMU.c" >/dev/null 2>&1 && git cat-file -e "HEAD:nonmatching/$RMU.c" 2>/dev/null && ok "nonmatching/$RMU.c tracked and in HEAD" || bad "nonmatching/$RMU.c not tracked in HEAD"
 [ -z "$(git status --porcelain)" ] && ok "tree clean" || { bad "tree dirty:"; git status --short | head -4; }
 
@@ -585,7 +643,7 @@ git checkout -q -- config 2>/dev/null
 
 # parked tier, cut off after `fn.py done` passed: a real matched unit is turned into a parked row (fn.py fail + park, 99.99%), the stub runs start + done,
 # edits docs/MATCHING-TIPS.md, then hits the usage limit. batch.sh must commit the match (not save it as an attempt) and set the doc edit aside.
-git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt
 read -r DU DA < <(python3 -I - <<'PY2'
 rows = {c[2]: c for c in ([x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')) if len(c) > 9 and c[1].isdigit()}
 best = None
@@ -611,7 +669,7 @@ echo "$out" | grep -q "after $DA: committed the verified match $DU" && ok "batch
 git log -1 --format=%B | grep -q "Committed by batch.sh" && git cat-file -e "HEAD:src/$DU.c" && ok "match commit has src/$DU.c" || bad "no match commit with src/$DU.c"
 git cat-file -e "HEAD:nonmatching/$DU.c" 2>/dev/null && bad "stale nonmatching/$DU.c still in HEAD" || ok "stale attempt removed in the match commit"
 grep -q "^$DA	$PPHASE	.*	100	matched" config/parked_attempts.tsv && ok "parked-tier attempt recorded as matched" || bad "no matched parked_attempts line for $DA"
-[ ! -f build/parked_inflight.txt ] && ok "in-flight marker cleared" || bad "build/parked_inflight.txt left"
+[ ! -f build/inflight.txt ] && [ ! -f build/parked_inflight.txt ] && ok "in-flight marker cleared" || bad "build/inflight.txt left"
 out=$(STUB_ACTIONS="$BASE/actions" PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= T scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 0 ] && ok "next pre-flight: exit 0" || bad "next pre-flight: exit $rc"
 echo "$out" | grep -q 'uncommitted edit of docs/MATCHING-TIPS.md (pre-flight) saved as build/stray/.*/pre-flight-docs__MATCHING-TIPS.md.patch and reverted' && ok "doc edit: loud line" || bad "no doc-stray line"
@@ -696,7 +754,7 @@ echo "$out" | grep -q '!!!!!! STOPPING: claude sign-in/auth failure' && ok "over
 echo "$out" | grep -q 'sleeping until' && bad "overnight slept on an auth failure" || ok "no sleep, no restart ($(( $(date +%s) - t0 )) s)"
 
 # overnight.sh: todo and retry empty -> falls through to the parked tier with the rest of N
-git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt
+git reset -q --hard "$WTHEAD"; git clean -fdq -e build -e logs -e tmp; rm -rf build/stray build/park_pending.tsv build/parked_inflight.txt build/inflight.txt
 python3 -I - <<'PY'
 L = open('docs/QUEUE.md').read().split('\n')
 for i, l in enumerate(L):
