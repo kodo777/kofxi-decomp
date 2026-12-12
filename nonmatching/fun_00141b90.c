@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 88.7%: STRUCTURE SOLVED, register-only now: the loop is 13 iterations, not 7 (i=0,6 -> 12 + 1 remainder clears b+0x24..0x3C); 'for (i = 0; i < 13; i++) ((short *)b)[i + 18] = 0;' gives the exact x6+remainder code, same size 216 bytes; left: b gets a1 and the loop pointer a2 (target b=a2, ptr=a1, b computed after li 3), remainder addu operand order (a1,v1 vs v1,a2); moving b = p+0x3F0 right before the loop changed nothing; next: drop local b (inline p+0x3F0), opt_common_subs off, struct-typed b, then permuter */
+/* NON-MATCHING best attempt: best 94.3%: 'i = 0;' as the first statement (before the 0xF2 store) plus 'for (; i < 13; i++)' fixed c=a1, li 3=v1, i=a3 and the slti temp v1 (was at) (91.6 -> 93.7 -> 94.3); '<= 12' made the compare use at. Left: b and the loop pointer swapped (ours b=a1/ptr=a2, target b=a2/ptr=a1), so by the colouring rule ptr must be created after b but ours creates b last (ptr is probably coalesced with the copy of b); also 'move a3,zero' is scheduled before 'addiu b' in ours, after it in target; and the remainder addu operand order. Next: move b's assignment earlier (before the stores, right after i=0, or b first then i), static inline helper taking b for the loop + tail stores, opt_common_subs off, then permuter */
 #include "symbols.h"
 
 /* FUN_00141b90 0x141B90, 224 bytes */
@@ -8,6 +8,7 @@ void FUN_00141b90(char *p)
     char *b;
     int i;
 
+    i = 0;
     *(unsigned short *)(p + 0xF2) = c;
     *(char *)(p + 0x438) = 3;
     *(int *)(p + 0x3F8) = 0;
@@ -18,7 +19,7 @@ void FUN_00141b90(char *p)
     *(short *)(p + 0x434) = 0;
     *(short *)(p + 0x436) = 0;
     b = p + 0x3F0;
-    for (i = 0; i <= 12; i++) {
+    for (; i < 13; i++) {
         ((short *)b)[i + 18] = 0;
     }
     *(int *)(b + 0x20) = 0;
