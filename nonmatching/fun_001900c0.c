@@ -21,7 +21,7 @@ void FUN_001900c0(int i)
     p = i * 0x248;
     o = i * 0x38;
     x0 = FLD(float, g_bc11_0);
-    s = *(short *)((char *)&g_sides[0].member[0].s0c + p
+    s = *(short *)((char *)&g_sides[0].member[0].stunGauge + p
                    + *((unsigned char *)&g_sides[0].b28 + p) * 0x20);
     x1 = FLD(float, g_bc11_6);
     v[0][1] = FLD(float, g_bc11_1);

@@ -75,10 +75,10 @@ extern unsigned char FUN_0017fdd0(O1810 *p, unsigned char k);
 extern short actor_applyHitEntry(O1810 *a, unsigned char b, unsigned char c, unsigned short *out);
 extern short actor_applyAttackEntry(O1810 *a, int b, unsigned char c, unsigned short *out);
 extern signed char actor_lookupHitStopValue(O1810 *p, int a, int b);
-extern short actor_getActivationMove(O1810 *a, void *b);
+extern short actor_getContactReactionMove(O1810 *a, void *b);
 extern void actor_updateTurnFlag(O1810 *p);
 extern int actor_needsTurnAround(O1810 *p);
-extern void actor_applyActivationFlags(O1810 *p);
+extern void actor_applyGuardStunFlags(O1810 *p);
 extern void actor_clearContactRequests(O1810 *p);
 extern void actor_markAttackContact(Actor *p);
 extern void FUN_0018c780(O1810 *p, int a);
@@ -90,7 +90,7 @@ extern void side_recordHitBonus(O1810 *p, int flag);
 extern void FUN_0012fe90(unsigned int x, int a);
 extern void array_setS16(short *arr, int idx, int val);
 extern void actor_startShake(short *p, int mode);
-extern int actor_isActivationUsable(O1810 *a, O1810 *p, unsigned char c);
+extern int actor_guardHolds(O1810 *a, O1810 *p, unsigned char c);
 
 /* actor_checkContactType1 0x1810E0, 2368 bytes */
 /* desc: Handles contact requests of type 1 and returns the animation to start, or -1. */
@@ -192,7 +192,7 @@ short actor_checkContactType1(O1810 *o)
             o->f530 |= 0x1000;
             o->f57d = 0;
         } else {
-            r = o->f50c = actor_getActivationMove(o, &o->f36c);
+            r = o->f50c = actor_getContactReactionMove(o, &o->f36c);
             o->f57d = actor_lookupHitStopValue(o, 0, 1);
         }
         if (o->f530 & 0x400) {
@@ -203,7 +203,7 @@ short actor_checkContactType1(O1810 *o)
                 else
                     o->f8c = o->f8c | 0x80;
             }
-            actor_applyActivationFlags(o);
+            actor_applyGuardStunFlags(o);
             FUN_0018c780(o, 1);
             o->f57e = 1;
             o->f57d = actor_lookupHitStopValue(o, 0, 2);
@@ -217,7 +217,7 @@ short actor_checkContactType1(O1810 *o)
         }
         if (o->f530 & 0x800) {
             o->f8c &= 0x7f;
-            actor_applyActivationFlags(o);
+            actor_applyGuardStunFlags(o);
             FUN_0018c780(o, 2);
             o->f57e = 0;
             o->f57d = actor_lookupHitStopValue(o, 0, 0);
@@ -232,7 +232,7 @@ short actor_checkContactType1(O1810 *o)
             }
         } else {
             if (r != -1) {
-                actor_applyActivationFlags(o);
+                actor_applyGuardStunFlags(o);
                 actor_handleChar26Contact(o, k);
                 g_sides[(s->fdc & 0xc) >> 2].b07++;
             }
@@ -308,7 +308,7 @@ short actor_checkContactType1(O1810 *o)
             }
         }
         actor_markAttackContact((Actor *)o);
-        if (!actor_isActivationUsable(o->f364, o, o->f35d)) {
+        if (!actor_guardHolds(o->f364, o, o->f35d)) {
             o->f494 |= 0x80000;
             if (o->f368 >= 0x70)
                 o->f39a++;

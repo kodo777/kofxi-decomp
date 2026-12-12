@@ -2838,3 +2838,19 @@
 1797045742	sym	FUN_002fd4a0	save_buildFile	fn.py rename 0x2fd4a0
 1797045742	sym	FUN_002fd760	save_readFile	fn.py rename 0x2fd760
 1797045772	sym	g_9ba210	g_debugFlags	fn.py rename 0x9ba210
+1797047739	sym	actor_applyActivationFlags	actor_applyGuardStunFlags	fn.py rename 0x180130
+1797047739	sym	actor_isActivationUsable	actor_guardHolds	fn.py rename 0x180230
+1797047739	sym	actor_pickActivationMove	actor_pickHitReactionMove	fn.py rename 0x1802a0
+1797047739	sym	actor_getActivationMove	actor_getContactReactionMove	fn.py rename 0x180640
+1797047739	sym	actor_checkActivationRequests	actor_checkKoDizzyGuardCrush	fn.py rename 0x180740
+1797047739	sym	practice_applyActivationGaugeMode	practice_applyGuardOption	fn.py rename 0x33ab40
+1797047739	sym	actor_applyGaugeS0cDelta	actor_applyStunDamage	fn.py rename 0x187a20
+1797047739	sym	actor_regenGaugeS0c	actor_regenStunGauge	fn.py rename 0x187b50
+1797047739	sym	actor_applyGaugeS0eDelta	actor_applyGuardGaugeDamage	fn.py rename 0x187c20
+1797047740	sym	actor_regenGaugeS0e	actor_regenGuardGauge	fn.py rename 0x187ce0
+1797047740	sym	g_9bb840	g_hitReactionTable	fn.py rename 0x9bb840
+1797047979	member	s0c	stunGauge	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
+1797047979	member	s0e	guardGauge	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
+1797047979	member	activationReqBits	koDizzyCrushBits	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
+1797047979	member	activationFlags	attackHeightFlags	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md
+1797047979	member	timedModeTimer	dizzyTimer	hand: hit/guard reaction renames, docs/HIT-GUARD-REACTIONS.md

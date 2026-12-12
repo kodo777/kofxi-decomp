@@ -548,8 +548,8 @@ void FUN_0030e8d0(int arg)
     for (i = 0; i < 4; i++) {
         for (m = 0; m < 3; m++) {
             p->member[m].s0a = p->member[m].s08;
-            p->member[m].s0c = 112;
-            p->member[m].s0e = 112;
+            p->member[m].stunGauge = 112;
+            p->member[m].guardGauge = 112;
         }
         p++;
     }

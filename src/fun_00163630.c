@@ -1,10 +1,10 @@
 #include "symbols.h"
 
 extern void actor_resetContactState(char *p);
-extern void actor_applyActivationFlags(char *p);
+extern void actor_applyGuardStunFlags(char *p);
 extern void actor_clearContactRequests(char *p);
 extern void actor_markAttackContact(Actor *p);
-extern int actor_isActivationUsable(unsigned a, char *p, unsigned char c);
+extern int actor_guardHolds(unsigned a, char *p, unsigned char c);
 extern short actor_applyAttackEntry(char *obj, int unused, int idx, unsigned short *out);
 extern void actor_startPartnerAnim(char *p);
 extern void bullet_startPendingAttackAnim(char *p);
@@ -21,7 +21,7 @@ void actor_partnerHandleContact(char *p)
     if (*(unsigned char *)(p + 0x36c) == 1) {
         actor_resetContactState(p);
         *(int *)(p + 0x518) = *(int *)(p + 0x374);
-        actor_applyActivationFlags(p);
+        actor_applyGuardStunFlags(p);
         *(int *)(p + 0x494) |= 1;
         *(int *)(p + 0x530) |= 1;
         actor_clearContactRequests(p);
@@ -58,7 +58,7 @@ void actor_partnerHandleContact(char *p)
             }
         }
         actor_markAttackContact((Actor *)p);
-        if (actor_isActivationUsable(*(unsigned *)(p + 0x364), p, *(char *)(p + 0x35d)) == 0)
+        if (actor_guardHolds(*(unsigned *)(p + 0x364), p, *(char *)(p + 0x35d)) == 0)
             *(int *)(p + 0x494) |= 0x80000;
         actor_clearContactRequests(p);
     }

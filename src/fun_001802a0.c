@@ -31,9 +31,9 @@ typedef struct LC {
     unsigned char bc;
 } LC;
 
-/* actor_pickActivationMove 0x1802A0, 928 bytes */
-/* desc: Looks up the move id for an activation request in a per-character table from the request, buttons and actor flags. */
-short actor_pickActivationMove(LA *a, LC *b)
+/* actor_pickHitReactionMove 0x1802A0, 928 bytes */
+/* desc: Picks the hit-reaction move from g_hitReactionTable: 0x3C entries per attack class, +15 per hit level (counter type from practice_forceCounterHitType), +5 KO, +4 dizzy, +2/+1 stance bits. */
+short actor_pickHitReactionMove(LA *a, LC *b)
 {
     unsigned short idx;
     unsigned char k;
@@ -70,7 +70,7 @@ short actor_pickActivationMove(LA *a, LC *b)
             } else if (a->b4f0 & 0x40) {
                 idx += 1;
             }
-            return ((short *)g_9bb840)[idx];
+            return ((short *)g_hitReactionTable)[idx];
         }
         if (k >= 11) {
             k = 5;
@@ -79,7 +79,7 @@ short actor_pickActivationMove(LA *a, LC *b)
         }
     }
     if (k < 5) {
-        practice_applyActivationGaugeMode();
+        practice_applyGuardOption();
         c = practice_forceCounterHitType(a, b, k) & 0xFF;
         if ((unsigned)(c - 3) < 2) {
             a->w530 = a->w530 | 0x10000;
@@ -88,10 +88,10 @@ short actor_pickActivationMove(LA *a, LC *b)
         }
         idx += (unsigned short)((c - 1) * 15);
         if (a->b4f0 & 0x80) {
-            return ((short *)g_9bb840)[(unsigned short)(idx + 5)];
+            return ((short *)g_hitReactionTable)[(unsigned short)(idx + 5)];
         }
         if (a->b4f0 & 0x40) {
-            return ((short *)g_9bb840)[(unsigned short)(idx + 4)];
+            return ((short *)g_hitReactionTable)[(unsigned short)(idx + 4)];
         }
         if (a->p518->w490 & 0x1000) {
             idx += 2;
@@ -99,7 +99,7 @@ short actor_pickActivationMove(LA *a, LC *b)
         if (a->w48c & 8) {
             idx += 1;
         }
-        return ((short *)g_9bb840)[idx];
+        return ((short *)g_hitReactionTable)[idx];
     }
     if ((practice_forceCounterHitType(a, b, k) & 0xFF) == 6) {
         idx += 30;
@@ -113,5 +113,5 @@ short actor_pickActivationMove(LA *a, LC *b)
     } else if (a->b4f0 & 0x40) {
         idx += 1;
     }
-    return ((short *)g_9bb840)[idx];
+    return ((short *)g_hitReactionTable)[idx];
 }

@@ -1,10 +1,10 @@
 #include "symbols.h"
 
-/* actor_regenGaugeS0c 0x187B50, 208 bytes: per-frame regeneration of a team member's SideMember.s0c up to 0x70,
+/* actor_regenStunGauge 0x187B50, 208 bytes: per-frame regeneration of a team member's SideMember.stunGauge up to 0x70,
  * one step every a[13] frames (timer block at actor + 0x4A6). The member address is written as byte arithmetic
  * (member*0x20 + side base, then +0x14C) so CW keeps the target's add order. */
-/* desc: On a timer, refills member gauge s0c up to 0x70. */
-void actor_regenGaugeS0c(char *p)
+/* desc: On a timer, refills member stun gauge up to 0x70. */
+void actor_regenStunGauge(char *p)
 {
     unsigned v = *(unsigned *)(p + 0xdc);
     short *m = (short *)(((v & 0x30) >> 4) * 0x20 + ((char *)g_sides + ((v & 0xc) >> 2) * 0x248) + 0x14c);

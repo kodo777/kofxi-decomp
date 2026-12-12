@@ -2,9 +2,9 @@
  * practice_resetOpts clears all 11 (memset ..., 11) and sets oA = 2; practice_optsChanged compares the 11 bytes one by one with
  * g_practiceSaved (returns 1 when any differs: "options changed"); practice_clampOpts clamps o2/o4 depending on o0/o1.
  * Byte layout confirmed (memset size, lbu offsets); member meanings are guesses from the readers:
- *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].s0e = -1 (practice_applyActivationGaugeMode/practice_resetMemberSubValues), o4 == 2: g_1dde8d8 = 60
+ *   o4 == 3: the side not controlled by g_9e9748 gets member[b03].guardGauge = -1 (practice_applyGuardOption/practice_resetMemberSubValues), o4 == 2: g_1dde8d8 = 60
  *   o6: 1 -> skill gauges (Side.i3c) = 224, 2/3 -> power gauges = 560 and skill = 224 (practice_applyGaugeMode)
- *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (actor_regenGaugeS0e) */
+ *   o0 == 0 && o1 != 11: dummy-action condition used with o4 == 3 (actor_regenGuardGauge) */
 #ifndef PRACTICE_H
 #define PRACTICE_H
 typedef struct PracticeOpts {

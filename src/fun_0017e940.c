@@ -5,7 +5,7 @@
 void file_freeGamePlayBuffers(void)
 {
     g_9bb858 = 0;
-    heap_freeAndClear(&g_9bb840);
+    heap_freeAndClear(&g_hitReactionTable);
     heap_freeAndClear(&g_9bb850);
     heap_freeAndClear(&g_9bb848);
 }

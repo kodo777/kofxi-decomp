@@ -42,7 +42,7 @@ void practice_resetMemberSubValues(void)
         } while (j < 2);
         if (g_practice.o0 == 0 && g_practice.o1 != 0xB) {
             s = (signed char)(g_9e9748 ^ 1);
-            g_sides[s].member[(signed char)g_sides[s].b03].s0e = -1;
+            g_sides[s].member[(signed char)g_sides[s].b03].guardGauge = -1;
         }
     }
 }

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 /* actor_tickGaugeLockTimer 0x1879A0, 128 bytes */
-/* desc: Counts down the timer at 0x4ba and keeps flag 0x200 of 0x49c, which blocks changes to member gauge s0c, while it runs. */
+/* desc: Counts down the timer at 0x4ba and keeps flag 0x200 of 0x49c, which blocks changes to member stun gauge, while it runs. */
 void actor_tickGaugeLockTimer(char *p)
 {
     char *q = p + 0x4A6;

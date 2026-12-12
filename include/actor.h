@@ -90,7 +90,7 @@ typedef struct Actor {
     unsigned char  animFrameTimer;      /* 0x27C was b27c (confirmed): actor_tickAnimScript advances it each tick and decodes the next frame when it reaches the duration at 0x27D. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  animFrameDuration;      /* 0x27D was b27d (confirmed): Loaded from the frame record's first byte and compared with the frame timer. | 1 fn, census-uncertain (only propagated functions) */
     char           pad27e[0x280 - 0x27e];
-    unsigned char  activationFlags;      /* 0x280 was b280 (guess): Frame record byte whose bits 0x80 and 0x40 forbid activation move kinds 28 and 29. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  attackHeightFlags;    /* 0x280 was activationFlags (likely): the attack's height bits, 0x80 low (beats a standing guard, contact type 0x1C) and 0x40 overhead (beats a crouching guard, 0x1D); actor_guardHolds, actor_resolveGuardContact. | 2 fns, census-uncertain (only propagated functions) */
     unsigned char  animFrameBits;      /* 0x281 was b281 (likely): Flag byte decoded from the frame record; its bits control facing flip, sub-script stepping, script jumps and move sealing. | 3 fns, census-uncertain (only propagated functions) */
     unsigned char  cancelAllowBits;      /* 0x282 was b282 (likely): Frame record byte with one bit per move attribute class that lets actor_isMoveSealed permit that class. | 1 fn, census-uncertain (only propagated functions) */
     unsigned char  b283;      /* 0x283 1 fn, census-uncertain (only propagated functions) */
@@ -123,7 +123,7 @@ typedef struct Actor {
     signed char    box4OverrideId;      /* 0x345 was c345 (likely): Holds the index of the battle table entry loaded into the fifth box; values 0..3 are checked to clear the override bit. | 1 fn, census-uncertain (only propagated functions) */
     char           pad346[0x35c - 0x346];
     unsigned char  dealtContactRequest;      /* 0x35C was b35c (likely): Set from the contact record on the actor that made the contact; bullet_handleContact processes it when it is 1. | 2 fns, census-uncertain (only propagated functions) */
-    unsigned char  dealtContactKind;      /* 0x35D was b35d (guess): Second byte of the same request, used by bullet_handleContact as the activation move kind of the contact. | 2 fns, census-uncertain (only propagated functions) */
+    unsigned char  dealtContactKind;      /* 0x35D was b35d (guess): Second byte of the same request, used by bullet_handleContact as the contact type passed to actor_guardHolds. | 2 fns, census-uncertain (only propagated functions) */
     char           pad35e[0x35f - 0x35e];
     unsigned char  dealtContactParam;      /* 0x35F was b35f (guess): Fourth byte of the dealt contact request, copied from the second box byte in the catch record and cleared with the request. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad360[0x364 - 0x360];
@@ -236,7 +236,7 @@ typedef struct Actor {
     char           pad4e2[0x4ea - 0x4e2];
     unsigned char  attackLevel;      /* 0x4EA was b4ea (guess): 3-bit value taken from the anim frame attribute, compared across actors for the highest and used to pick hit bonus counters. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad4eb[0x4f0 - 0x4eb];
-    unsigned char  activationReqBits;      /* 0x4F0 was b4f0 (likely): Bits 0x80/0x40/0x20 are the pending activation requests handled by actor_checkActivationRequests. | 4 fns, 1 seeded */
+    unsigned char  koDizzyCrushBits;       /* 0x4F0 was activationReqBits (likely): 0x80 KO (actor_applyHealthDelta), 0x40 dizzy (actor_applyStunDamage), 0x20 guard crush (actor_applyGuardGaugeDamage); handled by actor_checkKoDizzyGuardCrush | 4 fns, 1 seeded */
     signed char    guardCancelTimer1;      /* 0x4F1 was c4f1 (likely): Signed countdown clamped to -1 that clears flags494 0x2000 on expiry; while >= 0 a guard cancel command list is checked. | 1 fn, 1 seeded */
     signed char    guardCancelTimer2;      /* 0x4F2 was c4f2 (likely): Signed countdown clamped to -1 that clears flags494 0x4000 on expiry; while >= 0 a guard cancel command list is checked. | 1 fn, 1 seeded */
     signed char    guardCancelTimer3;      /* 0x4F3 was c4f3 (likely): Signed countdown clamped to -1 that gates a guard cancel command list and the guard animation choice. | 1 fn, 1 seeded */
@@ -274,7 +274,7 @@ typedef struct Actor {
     char           pad578[0x57d - 0x578];
     signed char    hitStopValue;      /* 0x57D was c57d (likely): Receives actor_lookupHitStopValue's result on contact; FUN_001684e0 adds 3 to it to set the 0x39A and 0x39C counters. | 1 fn, 1 seeded */
     char           pad57e[0x582 - 0x57e];
-    unsigned short timedModeTimer;      /* 0x582 was h582 (likely): Set to 300 when activation request bit 0x40 starts, counted down (faster on input), and the mode flags are cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
+    unsigned short dizzyTimer;          /* 0x582 was timedModeTimer (likely): dizzy duration, set to 300 when dizzy (+0x4F0 bit 0x40) starts, 4 less per button press (mash-out), dizzy cleared when it expires. | sign unknown, 1 fn, census-uncertain (only propagated functions) */
     char           pad584[0x5a0 - 0x584];
     int            pendingIssueCode;      /* 0x5A0 was i5a0 (likely): Code stored by fx_cmdSetPendingCode and later passed to FUN_0014e3f0 by fx_issueCodeTask, with -1 meaning none. | 1 fn, 1 seeded */
     char           pad5a4[0x5dc - 0x5a4];

@@ -24,7 +24,7 @@ void actor_loadBranchEntry(Actor *p, int arg)
 
         if (p->contactResultBits & 0x100) {
             p->flags498 &= ~0x2000;
-        } else if (p->activationReqBits & 0xC0) {
+        } else if (p->koDizzyCrushBits & 0xC0) {
             p->flags498 &= ~0x2000;
         } else if (p->branchEntryBits & 0x2000) {
             p->flags498 |= 0x2000;

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 92.79% (was 91.18% as saved); best 91.3%: optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off took 87.6% -> 91.3% (saved file has it). Saved code is 91.2%: moving 'unsigned int col' to the last local declaration puts col in a0 as in target (fixes all ori a0 lines); but the saved zero chain v[8].c=0; v[11]=v[10]=v[9]=v[8].c reloads v[8] (+1 insn) - next step: revert that to 'v[8].c=0; v[11].c=v[10].c=v[9].c=0;' (the 91.3% form) and keep the col move. Chain v[11]=v[10]=v[9]=v[8]=0 and col=MEMS(s0e) reuse changed nothing. Remaining: target keeps 0 in v0 (move v0,zero) for cc/dc/ec stores; v[10].x swc1 0xd0 before first div.s; FP regs t0/t1 f4/f7 (ours f3/f2) and t0..t3 int regs (ours a4..a7) */
+/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 92.79% (was 91.18% as saved); best 91.3%: optsweep pragma opt_addtogetherconstantpartsoftreeexpressions off took 87.6% -> 91.3% (saved file has it). Saved code is 91.2%: moving 'unsigned int col' to the last local declaration puts col in a0 as in target (fixes all ori a0 lines); but the saved zero chain v[8].c=0; v[11]=v[10]=v[9]=v[8].c reloads v[8] (+1 insn) - next step: revert that to 'v[8].c=0; v[11].c=v[10].c=v[9].c=0;' (the 91.3% form) and keep the col move. Chain v[11]=v[10]=v[9]=v[8]=0 and col=MEMS(guardGauge) reuse changed nothing. Remaining: target keeps 0 in v0 (move v0,zero) for cc/dc/ec stores; v[10].x swc1 0xd0 before first div.s; FP regs t0/t1 f4/f7 (ours f3/f2) and t0..t3 int regs (ours a4..a7) */
 #include "symbols.h"
 #include "scene.h"
 
@@ -83,8 +83,8 @@ void FUN_0018f8d0(int side, int idx)
     } while (i < 12);
     al = g_bc1_s[side][idx].b;
     if (idx == 0) {
-        if (MEMS(s0e) < 12 && (g_9bda70 & 1)) col = 0xFFFFFF;
-        else if ((float)MEMS(s0e) <= 33.600002f && (g_9bda70 & 4)) col = 0xFFFFFF;
+        if (MEMS(guardGauge) < 12 && (g_9bda70 & 1)) col = 0xFFFFFF;
+        else if ((float)MEMS(guardGauge) <= 33.600002f && (g_9bda70 & 4)) col = 0xFFFFFF;
         else if (sel == SIDEB(b01)) col = 0x11FD43;
         else if (g_settings.playStyle != 0) col = 0x11FD43;
         else col = 0xFCB212;

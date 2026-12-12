@@ -1,7 +1,7 @@
 /* Challenge/lesson state at 0x1DFBED0 (third struct pass, 2026-11-06). Bytes 0xED0/0xED1/0xED2 and 0xED8..0xEDB and 0xF14..0xF16 sit
  * 1 apart, which only an aggregate gives (separate CW globals are 8-aligned), and two parked lesson functions matched only when the
  * store to 0xF0C[i] was written through the 0xED2 symbol (one object, docs/MATCHING-TIPS.md). Read by the GM_CHALLENGE (7) code:
- * the 0x3541D0..0x357AE0 state machines, actor_refillPracticeHealth/actor_applyGaugeS0cDelta (side == g_9e9720 tests). 0x1DFBE80..0x1DFBEC3 (callbacks
+ * the 0x3541D0..0x357AE0 state machines, actor_refillPracticeHealth/actor_applyStunDamage (side == g_9e9720 tests). 0x1DFBE80..0x1DFBEC3 (callbacks
  * 0x80/0x84/0x88, timers 0x90/0x92) is a separate group used by the screen-transition code (0x2FDxxx..0x300xxx) and stays scalars.
  * Types confirmed from matched code (lbu/lb/lhu/lw/sw), meanings mostly unknown: members are offset-named. */
 #ifndef CHALLENGE_H

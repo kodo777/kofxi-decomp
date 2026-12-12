@@ -5,7 +5,7 @@
 void file_resetGamePlayBufferPtrs(void)
 {
     g_9bbc00 = 0;
-    g_9bb840 = 0;
+    g_hitReactionTable = 0;
     g_9bb850 = 0;
     g_9bb848 = 0;
     g_9bbbf8 = 0;

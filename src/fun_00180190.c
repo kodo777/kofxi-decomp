@@ -26,6 +26,6 @@ int actor_resolveGuardContact(char *a, char *b)
         *(unsigned int *)(a + 0x530) |= 0x800;
         break;
     }
-    practice_applyActivationGaugeMode();
+    practice_applyGuardOption();
     return -1;
 }

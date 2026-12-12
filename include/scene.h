@@ -27,8 +27,8 @@ typedef struct SideMember {
     unsigned char pad07;
     short         s08;         /* 0x08 read as short by actor_getHealth (confirmed); = 0x70 with s0a in practice_resetMemberHealth when >= 0 */
     short         s0a;         /* 0x0A sh 0x70 by practice_resetMemberHealth (confirmed short) */
-    short         s0c;         /* 0x0C += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in actor_applyGaugeS0cDelta (confirmed short) */
-    short         s0e;         /* 0x0E = -1 by practice_applyActivationGaugeMode/practice_resetMemberSubValues (confirmed short) */
+    short         stunGauge;   /* 0x0C was s0c: stun gauge (empty -> dizzy, +0x4F0 bit 0x40; refilled to 0x70); += damage-like delta, clamped at 0 (then Side.flags0c |= 0x40) in actor_applyStunDamage (confirmed short) */
+    short         guardGauge;  /* 0x0E was s0e: guard gauge (empty while guarding -> guard crush, +0x4F0 bit 0x20; refilled to 0x70); = -1 by practice_applyGuardOption/practice_resetMemberSubValues (confirmed short) */
     unsigned char m10;         /* 0x10 lbu (likely) */
     unsigned char pad11[7];
     unsigned char m18;         /* 0x18 likely u8 */
@@ -52,7 +52,7 @@ typedef struct Side {
     unsigned char b09;         /* 0x009 lbu (likely) */
     unsigned char b0a;         /* 0x00A cleared by side_clearSlot / side_deactivateAll (confirmed) */
     unsigned char pad0b;
-    unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in actor_applyGaugeS0cDelta, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
+    unsigned int  flags0c;     /* 0x00C flag word: |= 0x40 in actor_applyStunDamage, bits 8/0x10/0x100 tested in parked 0x355740/0x3558B0/0x3555C0 (confirmed u32) */
     unsigned char pad10[0x12 - 0x10];
     unsigned short h12;        /* 0x012 lhu/sh (likely) */
     unsigned short h14;        /* 0x014 passed to menu_findStreakRank in endless mode (confirmed) */

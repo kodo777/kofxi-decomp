@@ -347,8 +347,8 @@ void FUN_0030da70(int arg)
             if (g_gameMode == 7)
                 s->member[j].s08 = *(short *)&g_challenge.perSide[i];
             s->member[j].s0a = s->member[j].s08;
-            s->member[j].s0c = 112;
-            s->member[j].s0e = 112;
+            s->member[j].stunGauge = 112;
+            s->member[j].guardGauge = 112;
         }
     }
     FUN_0012f7f0();

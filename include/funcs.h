@@ -1585,7 +1585,7 @@ void practice_reloadFight(void);                                                
 void practice_applySideControl(void);                                                                   /* 0x33A790 */
 void practice_applyGaugeMode(void);                                                        /* 0x33A8D0 */
 void practice_resetMemberHealth(void);                                                                   /* 0x33A950 */
-void practice_applyActivationGaugeMode(void);                                                                   /* 0x33AB40 */
+void practice_applyGuardOption(void);                                                                   /* 0x33AB40 */
 void practice_resetMemberSubValues(void);                                                                   /* 0x33AC10 */
 void practice_changeStage(void);                                                           /* 0x33AD30 */
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */

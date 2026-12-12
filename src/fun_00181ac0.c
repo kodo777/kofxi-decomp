@@ -21,12 +21,12 @@ typedef struct KO {
 extern unsigned char actor_isTaskRefStale(int v);
 extern short actor_checkContactType2(KO *o);
 extern short actor_checkContactType1(KO *o);
-extern short actor_checkActivationRequests(KO *o);
+extern short actor_checkKoDizzyGuardCrush(KO *o);
 extern void FUN_00182d40(KO *o, int a);
 extern void actor_updateGauges(KO *o);
 
 /* actor_checkInterrupts 0x181AC0, 528 bytes */
-/* desc: Runs the branch, contact and activation checks and returns the move id to switch to, or -1. */
+/* desc: Runs the branch, contact and KO/dizzy/guard-crush checks and returns the move id to switch to, or -1. */
 short actor_checkInterrupts(KO *o)
 {
     short r = -1;
@@ -57,7 +57,7 @@ short actor_checkInterrupts(KO *o)
     t = actor_checkContactType1(o);
     if (t != -1) r = t;
     actor_updateGauges(o);
-    t = actor_checkActivationRequests(o);
+    t = actor_checkKoDizzyGuardCrush(o);
     if (t != -1) r = t;
     return r;
 }

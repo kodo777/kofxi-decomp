@@ -216,7 +216,7 @@
 0x1DCF38C	g_1dcf38c	-
 0x1DCF390	g_1dcf390	-
 0x1DCF394	g_1dcf394	-
-0x9BB840	g_9bb840	-
+0x9BB840	g_hitReactionTable	guess
 0x9BB850	g_9bb850	-
 0x9BB848	g_9bb848	-
 0x9BBBF8	g_9bbbf8	-
@@ -4118,7 +4118,7 @@
 0x17aa50	result_cmdPlaySoundBank7	guess
 0x17aab0	result_cmdPlaySoundBank1	guess
 0x17e790	actor_stepAnimAndMove	guess
-0x180740	actor_checkActivationRequests	guess
+0x180740	actor_checkKoDizzyGuardCrush	likely
 0x180e00	actor_handleChar26Contact	guess
 0x186e10	actor_runPostUpdate	guess
 0x1897f0	actor_updateColorEffect	likely
@@ -4289,8 +4289,8 @@
 0x17e980	actor_clearBranchCallbacks	likely
 0x17ec50	actor_resetBranchContactState	likely
 0x17fa60	actor_updatePartnerCountdown	guess
-0x1802a0	actor_pickActivationMove	likely
-0x180640	actor_getActivationMove	likely
+0x1802a0	actor_pickHitReactionMove	likely
+0x180640	actor_getContactReactionMove	likely
 0x1806c0	actor_initDefaultContact	guess
 0x181ac0	actor_checkInterrupts	likely
 0x182330	actor_loadBranchEntry	likely
@@ -4319,10 +4319,10 @@
 0x1877a0	actor_applyRecoverableHealthDelta	guess
 0x1878b0	actor_regenRecoverableHealth	guess
 0x1879a0	actor_tickGaugeLockTimer	guess
-0x187a20	actor_applyGaugeS0cDelta	likely
-0x187b50	actor_regenGaugeS0c	likely
-0x187c20	actor_applyGaugeS0eDelta	likely
-0x187ce0	actor_regenGaugeS0e	likely
+0x187a20	actor_applyStunDamage	likely
+0x187b50	actor_regenStunGauge	likely
+0x187c20	actor_applyGuardGaugeDamage	likely
+0x187ce0	actor_regenGuardGauge	likely
 0x187e20	actor_updateGaugesStub	guess
 0x187f80	actor_takeQueuedMoveF2	likely
 0x187fc0	actor_takeQueuedMoveF4	likely
@@ -4372,7 +4372,7 @@
 0x18b5a0	actor_turnAroundIfNeeded	confirmed
 0x18cc50	actor_loadJumpVelocity	likely
 0x33a9b0	practice_forceCounterHitType	likely
-0x33ab40	practice_applyActivationGaugeMode	guess
+0x33ab40	practice_applyGuardOption	likely
 0x14ad20	snd_pollAfsRead	likely
 0x14af50	snd_resetMemberBanks	likely
 0x14bd10	snd_cancelAfsRead	likely
@@ -4911,9 +4911,9 @@
 0x156590	fx_scriptUpdateActor	likely
 0x156640	fx_scriptWaitAnimEnd	likely
 0x161570	actor_applyMirrorOffsets	guess
-0x180130	actor_applyActivationFlags	guess
+0x180130	actor_applyGuardStunFlags	likely
 0x180190	actor_resolveGuardContact	likely
-0x180230	actor_isActivationUsable	guess
+0x180230	actor_guardHolds	likely
 0x183c40	actor_updateGuardInputs	guess
 0x1860f0	actor_updatePartner	likely
 0x18c060	actor_getAttackParam9	likely

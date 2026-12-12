@@ -8,8 +8,8 @@ void actor_resetContactState(Actor *p)
     p->branchEntryBits &= 0xF0000;
     p->contactEffectBits = 0;
     if (p->flags494 & 0x80) {
-        p->timedModeTimer = 0;
-        p->activationReqBits &= 0xBF;
+        p->dizzyTimer = 0;
+        p->koDizzyCrushBits &= 0xBF;
         p->flags494 &= ~0x100;
         p->gaugeLockTimer = 0xF0;
     }

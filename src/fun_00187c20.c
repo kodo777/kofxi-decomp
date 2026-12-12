@@ -1,7 +1,7 @@
 #include "symbols.h"
 
-/* desc: Applies the pending delta at 0x4c4 to member gauge s0e and sets flag 0x20 of 0x4f0 when it drops below zero. */
-void actor_applyGaugeS0eDelta(char *p) {
+/* desc: Applies the pending delta at 0x4c4 to member guard gauge and sets flag 0x20 of 0x4f0 when it drops below zero. */
+void actor_applyGuardGaugeDamage(char *p) {
     unsigned int v = *(unsigned int *)(p + 0xDC);
     char *q = (char *)g_sides + ((v & 0xC) >> 2) * 0x248 + ((v & 0x30) >> 4) * 0x20 + 0x14C;
     short d = *(short *)(p + 0x4C4);

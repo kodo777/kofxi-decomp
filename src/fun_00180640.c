@@ -1,9 +1,9 @@
 #include "symbols.h"
-extern int actor_pickActivationMove(void *a, void *b);
+extern int actor_pickHitReactionMove(void *a, void *b);
 
-/* actor_getActivationMove 0x180640, 128 bytes */
-/* desc: Selects between the two activation move lookups according to the request kind and actor flags. */
-short actor_getActivationMove(char *a, char *b)
+/* actor_getContactReactionMove 0x180640, 128 bytes */
+/* desc: Reaction move for a contact: guard contacts (types 27..31) go to actor_resolveGuardContact; unless a guard held (+0x530 bit 0x400/0x800), the hit reaction from actor_pickHitReactionMove. */
+short actor_getContactReactionMove(char *a, char *b)
 {
     short r = -1;
     int t = *(unsigned char *)(b + 12);
@@ -11,7 +11,7 @@ short actor_getActivationMove(char *a, char *b)
         r = actor_resolveGuardContact(a, b);
     }
     if (!(*(int *)(a + 1328) & 0xc00)) {
-        r = actor_pickActivationMove(a, b);
+        r = actor_pickHitReactionMove(a, b);
     }
     return r;
 }

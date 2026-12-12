@@ -3,7 +3,7 @@ extern void FUN_0018f8d0(int a, int b);
 extern void FUN_001900c0(int a);
 
 /* hud_sideGaugeBarsTask 0x190C80, 160 bytes */
-/* desc: Per-side task that draws a gauge bar for each of up to three members, followed by the side's s0c gauge bar. */
+/* desc: Per-side task that draws a gauge bar for each of up to three members, followed by the side's stun gauge bar. */
 void hud_sideGaugeBarsTask(int *arg)
 {
     int s = *(int *)arg[4] & 1;

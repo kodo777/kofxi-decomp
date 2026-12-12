@@ -5,15 +5,15 @@ extern E180740 g_9b4088[];
 extern int actor_getOpponentSide(unsigned int a);
 extern int *side_getOpponentPointTask(unsigned int a);
 extern void actor_initDefaultContact(void *a);
-extern short actor_getActivationMove(void *a, void *b);
-extern short actor_pickActivationMove(void *a, void *b);
+extern short actor_getContactReactionMove(void *a, void *b);
+extern short actor_pickHitReactionMove(void *a, void *b);
 extern unsigned short pad_getSlotInput(int a, int b);
 extern void actor_setFlag276Bit40(void *a, int b);
 extern void FUN_0014e3f0(int a, void *b);
 
-/* actor_checkActivationRequests 0x180740, 1120 bytes */
-/* desc: Handles the pending activation request bits at +0x4f0 and returns the move id to start, or -1. */
-short actor_checkActivationRequests(char *a)
+/* actor_checkKoDizzyGuardCrush 0x180740, 1120 bytes */
+/* desc: Starts KO (+0x4F0 bit 0x80), dizzy (0x40; mash-out timer +0x582) or guard crush (0x20) and returns the move id to start, or -1. */
+short actor_checkKoDizzyGuardCrush(char *a)
 {
     short r = -1;
     int k = 0x10f;
@@ -55,7 +55,7 @@ short actor_checkActivationRequests(char *a)
             }
             return r;
         }
-        t = actor_getActivationMove(a, a + 0x520);
+        t = actor_getContactReactionMove(a, a + 0x520);
         *(short *)(a + 0x50c) = t;
         return t;
     }
@@ -64,13 +64,13 @@ short actor_checkActivationRequests(char *a)
             actor_initDefaultContact(a);
         }
         {
-            short *p = (short *)((char *)&g_sides[0].member[0].s0c + ((*(unsigned int *)(a + 0xdc) & 0xc) >> 2) * 0x248);
+            short *p = (short *)((char *)&g_sides[0].member[0].stunGauge + ((*(unsigned int *)(a + 0xdc) & 0xc) >> 2) * 0x248);
             *(short *)((char *)p + (((*(unsigned int *)(a + 0xdc) & 0x30) >> 4) << 5)) = 0x70;
         }
         *(short *)(a + 0x4ba) = 0xf0;
         *(short *)(a + 0x4bc) = 0;
         *(unsigned int *)(a + 0x494) |= 0x100;
-        t = actor_pickActivationMove(a, a + 0x520);
+        t = actor_pickHitReactionMove(a, a + 0x520);
         *(short *)(a + 0x50c) = t;
         *(short *)(a + 0x582) = 300;
         *(short *)(a + 0x39a) = 600;
@@ -94,7 +94,7 @@ short actor_checkActivationRequests(char *a)
     }
     if ((*(unsigned char *)(a + 0x4f0) & 0x20) && !(*(unsigned int *)(a + 0x494) & 0x20)) {
         g_sides[(*(unsigned int *)(a + 0xdc) & 0xc) >> 2].flags0c |= 1;
-        g_sides[(*(unsigned int *)(a + 0xdc) & 0xc) >> 2].member[(*(unsigned int *)(a + 0xdc) & 0x30) >> 4].s0e = 0x70;
+        g_sides[(*(unsigned int *)(a + 0xdc) & 0xc) >> 2].member[(*(unsigned int *)(a + 0xdc) & 0x30) >> 4].guardGauge = 0x70;
         *(short *)(a + 0x4c4) = 0;
         if (*(short *)(a + 2) >= 672) {
             t = 0x124;

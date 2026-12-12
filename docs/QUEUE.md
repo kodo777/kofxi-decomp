@@ -436,7 +436,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 424 | 0x176330 | result_setDataPointers | 64 | leaf | - |  | matched | src/fun_00176330.c |
 | 425 | 0x17dac0 | side_directorRequestNextPhase | 64 | leaf | - |  | matched | src/fun_0017dac0.c |
 | 426 | 0x17e980 | actor_clearBranchCallbacks | 64 | leaf | - |  | matched | src/fun_0017e980.c |
-| 427 | 0x180130 | actor_applyActivationFlags | 64 | leaf | - |  | matched | src/fun_00180130.c |
+| 427 | 0x180130 | actor_applyGuardStunFlags | 64 | leaf | - |  | matched | src/fun_00180130.c |
 | 428 | 0x181d50 | actor_branchCondLinkFlag498Bit20 | 64 | leaf | - |  | matched | src/fun_00181d50.c |
 | 429 | 0x187f80 | actor_takeQueuedMoveF2 | 64 | leaf | - |  | matched | src/fun_00187f80.c |
 | 430 | 0x187fc0 | actor_takeQueuedMoveF4 | 64 | leaf | - |  | matched | src/fun_00187fc0.c |
@@ -611,7 +611,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 599 | 0x160bb0 | actor_vecLoadAccel | 112 | leaf | - |  | matched | done before the queue existed |
 | 600 | 0x1619d0 | actor_startShake | 112 | leaf | - |  | matched | src/fun_001619d0.c |
 | 601 | 0x161a40 | actor_stepShake | 112 | leaf | - |  | matched | src/fun_00161a40.c |
-| 602 | 0x180230 | actor_isActivationUsable | 112 | leaf | - |  | matched | src/fun_00180230.c |
+| 602 | 0x180230 | actor_guardHolds | 112 | leaf | - |  | matched | src/fun_00180230.c |
 | 603 | 0x1820a0 | actor_branchCondLinkNearCamTop | 112 | leaf | - |  | matched | src/fun_001820a0.c |
 | 604 | 0x188f90 | actor_isWallJumpBlocked | 112 | leaf | - |  | matched | src/fun_00188f90.c |
 | 605 | 0x18acd0 | FUN_0018acd0 | 112 | leaf | - |  | matched | src/fun_0018acd0.c |
@@ -749,7 +749,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 737 | 0x1451f0 | bullet_cmdSetYFromBottom | 192 | leaf | fpu |  | matched | src/fun_001451f0.c |
 | 738 | 0x156140 | task_freeWork | 192 | leaf | - |  | matched | src/fun_00156140.c |
 | 739 | 0x176bf0 | result_fillResIndexTable | 192 | leaf | - |  | matched | src/fun_00176bf0.c |
-| 740 | 0x187c20 | actor_applyGaugeS0eDelta | 192 | leaf | - |  | matched | src/fun_00187c20.c |
+| 740 | 0x187c20 | actor_applyGuardGaugeDamage | 192 | leaf | - |  | matched | src/fun_00187c20.c |
 | 741 | 0x198080 | file_getLoadStatus | 192 | leaf | - |  | matched | src/fun_00198080.c |
 | 742 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 743 | 0x323ba0 | director_setQuadUv | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
@@ -765,7 +765,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 753 | 0x181e70 | actor_branchCondHitCamEdge | 208 | leaf | - |  | matched | src/fun_00181e70.c |
 | 754 | 0x182110 | actor_branchCondHitStageEdge | 208 | leaf | - |  | matched | src/fun_00182110.c |
 | 755 | 0x185420 | side_getPartnerCallMember | 208 | leaf | - |  | matched | src/fun_00185420.c |
-| 756 | 0x187b50 | actor_regenGaugeS0c | 208 | leaf | - |  | matched | src/fun_00187b50.c |
+| 756 | 0x187b50 | actor_regenStunGauge | 208 | leaf | - |  | matched | src/fun_00187b50.c |
 | 757 | 0x188930 | actor_isJumpStartBlocked | 208 | leaf | - |  | matched | src/fun_00188930.c |
 | 758 | 0x18afa0 | actor_runPartnerStateChecks | 208 | leaf | - |  | matched | src/fun_0018afa0.c |
 | 759 | 0x18d890 | actor_getCharMoveTable | 208 | leaf | - |  | matched | src/fun_0018d890.c |
@@ -775,7 +775,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 763 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
 | 764 | 0x321b50 | obj_paramLoadVelAccelMode16 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
 | 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
-| 766 | 0x33ab40 | practice_applyActivationGaugeMode | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
+| 766 | 0x33ab40 | practice_applyGuardOption | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 767 | 0x12ee10 | gfx_cyclePalettes | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
 | 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | revived: deferred: parked tier 20261127-222810: no gain (88.7% -> 88.7%) on a second opus attempt / was failed: best 88.7%: STRUCTURE SOLVED, register-only now: the loop is 13 iterations, not 7 (i=0,6 -> 12 + 1 remainder clears b+0x24..0x3C); 'for (i = 0; i < 13; i++) ((short *)b)[i + 18] = 0;' gives the exact x6+remainder code, same size 216 bytes; left: b gets a1 and the loop pointer a2 (target b=a2, ptr=a1, b computed after li 3), remainder addu operand order (a1,v1 vs v1,a2); moving b = p+0x3F0 right before the loop changed nothing; next: drop local b (inline p+0x3F0), opt_common_subs off, struct-typed b, then permuter |
 | 769 | 0x14d580 | snd_getStageSurfaceType | 224 | leaf | rodata1 |  | matched | done before the queue existed |
@@ -834,13 +834,13 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 822 | 0x1761c0 | side_pushDamageRecord | 304 | leaf | - |  | matched | src/fun_001761c0.c |
 | 823 | 0x17f730 | actor_isTaskRefStale | 304 | leaf | - |  | matched | src/fun_0017f730.c |
 | 824 | 0x185fc0 | side_setContactClass | 304 | leaf | - |  | matched | src/fun_00185fc0.c |
-| 825 | 0x187a20 | actor_applyGaugeS0cDelta | 304 | leaf | - |  | matched | src/fun_00187a20.c |
+| 825 | 0x187a20 | actor_applyStunDamage | 304 | leaf | - |  | matched | src/fun_00187a20.c |
 | 826 | 0x1969b0 | actor_recordBoxContact | 304 | leaf | - |  | matched | src/fun_001969b0.c |
 | 827 | 0x206190 | FUN_00206190 | 304 | leaf | - |  | parked | parked tier 20261125-232259: 76.6% -> 87.9% (gain) / batch note: best 87.9%: optsweep pragma (#pragma push / opt_dead_assignments off / pop) around the function took 76.6% -> 87.9%, same 296 bytes. Remaining: target sign-extends r before g after extraction and sign-extends b after the 'addu r+dr', ours sign-extends g first and b right after its andi; target puts the clamp compare in at (slti at,t2,32) with the clamped value in t2, ours slti into a6 with the value in a7; target i++ comes before the final writes and s++ before 'sll 10', ours both later. Tried: do-while with i++ before the writes (no change, 87.9%); if/return clamp in the inline (74.0%, 332 bytes, worse). Next: clamp on an int temp without the inline, declaration order of r/g/b, s++ folded into c=*s++ |
 | 828 | 0x354f80 | challenge_judgeEvent08x10 | 304 | leaf | - |  | matched | src/fun_00354f80.c |
 | 829 | 0x3550b0 | challenge_judgeEvent04x10 | 304 | leaf | - |  | matched | src/fun_003550b0.c |
 | 830 | 0x3552c0 | challenge_judgeSurvive30Unlock0100 | 304 | leaf | - |  | matched | src/fun_003552c0.c |
-| 831 | 0x187ce0 | actor_regenGaugeS0e | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
+| 831 | 0x187ce0 | actor_regenGuardGauge | 320 | leaf | - |  | matched | src/fun_00187ce0.c |
 | 832 | 0x1a0e50 | side_recordHitBonus | 320 | leaf | - |  | matched | src/fun_001a0e50.c |
 | 833 | 0x205d60 | FUN_00205d60 | 320 | leaf | - |  | matched | src/fun_00205d60.c |
 | 834 | 0x33a790 | practice_applySideControl | 320 | leaf | - |  | matched | src/fun_0033a790.c |
@@ -1729,7 +1729,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1717 | 0x17baa0 | FUN_0017baa0 | 128 | rest | calls4 | scene_gotoNext result_getClearState result_startClear gfx_se | matched | src/fun_0017baa0.c |
 | 1718 | 0x17c2b0 | scene_NameEntryStepSides | 128 | rest | calls1 | 0017c4c0 | matched | src/fun_0017c2b0.c |
 | 1719 | 0x17d260 | scene_NameEntryCheckBannedName | 128 | rest | calls1 | 00129e28 | matched | src/fun_0017d260.c |
-| 1720 | 0x180640 | actor_getActivationMove | 128 | rest | calls2 | actor_resolveGuardContact actor_pickActivationMove | matched | src/fun_00180640.c |
+| 1720 | 0x180640 | actor_getContactReactionMove | 128 | rest | calls2 | actor_resolveGuardContact actor_pickActivationMove | matched | src/fun_00180640.c |
 | 1721 | 0x1806c0 | actor_initDefaultContact | 128 | rest | calls1 | side_getPointActor | matched | src/fun_001806c0.c |
 | 1722 | 0x184c40 | actor_armFlagHandlerEnds | 128 | rest | calls1 | side_getPointActor | matched | src/fun_00184c40.c |
 | 1723 | 0x187060 | actor_updateGauges | 128 | rest | calls11 | actor_applyHealthDelta actor_refillPracticeHealth actor_reco | matched | src/fun_00187060.c |
@@ -2900,7 +2900,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2888 | 0x15f340 | actor_tickAnimScript | 912 | rest | calls8 | 0012fdf0 callQueueB_clear callQueueA_clear actor_decodeAnimF | matched | src/fun_0015f340.c |
 | 2889 | 0x31f660 | FUN_0031f660 | 912 | rest | calls1 | side_getMemberField10 | deferred | deferred: parked tier 20261126-092500: no gain (97.3% -> 97.3%) on a second opus attempt / was failed: best 97.3%: unchanged (parked phase 2, 6 checks). optsweep hint '#pragma opt_propagation off' is worse through gap.sh (91.6%: same 908 bytes but the loops get a top test and every s-reg shifts; tail dead copies still missing). Key finding: putting loop+switch in a parameterless 'static inline int calc(void)' whose cases 'return' a value, clamp in the caller, DOES reproduce the dead branch-likely copies (clamp's dead 'slti v0,s7,16' appears) - but with 'int res=0' inside the helper and 'res=x; return res;' (95.9%, 932 bytes) the case-body 'move s7,x' sits before 'b clamp' with a nop slot instead of in the slot, and the out&0xF==0 path gets 'beqzl ...; move s7,zero' (return copy of the propagated 0); direct 'return m/l/h/0' with res only for fall-through: 89.4% (result in v0, frame 0x90). Same 97.3% as saved: void inline writing *pres with bare return; inline with goto out + single return. Next: inline returning value where return temp coalesces with a res that is live from the top (e.g. outer 'int res = 0;' passed in and returned: 'static inline int calc(int res)'), or permuter on the 95.9% inline shape |
 | 2890 | 0x33e400 | FUN_0033e400 | 912 | rest | calls9 | scene_setCurrent 00301ae0 stage_playCameraAnimOnce stage_sto | deferred | deferred: parked tier 20261212-040500: no gain (97.5% -> 97.5%) on a second opus attempt / was failed: best 97.5%: parked phase 2026-12-11 (6 tries, none better): volatile casts on ea68/820 stores (identical), store order ea78,ea68,820,ea60,818 (worse: stores follow statement order, so the original order ea78,ea60,818,ea68,820 is right), early q=&g_1ddea68/r=&g_1dde820 locals (identical, propagated), block-scoped i/p (identical), p[i] instead of p+=i (worse, 818 store hoisted), register on i/p (identical). Which rule part breaks: not the scheduler. Pre-RA order matches (luis ea68/820 sink last as class 4, rule 4); in ours the colouring then reuses v1 for those two luis, so post-RA they can't move. Target coloured them a0/a2 (free after the jal), and the post-RA pass hoisted them by height (rule 3). The leftover diff is colour choice (vreg numbering/coalescing), not schedule order: permuter only. |
-| 2891 | 0x1802a0 | actor_pickActivationMove | 928 | rest | calls3 | actor_getOpponentSide practice_forceCounterHitType practice_ | matched | src/fun_001802a0.c |
+| 2891 | 0x1802a0 | actor_pickHitReactionMove | 928 | rest | calls3 | actor_getOpponentSide practice_forceCounterHitType practice_ | matched | src/fun_001802a0.c |
 | 2892 | 0x1a21d0 | pad_pollAll | 928 | rest | calls9 | 0011d3f0 0011d558 0011d5e8 0011d818 0011d950 0011dad0 001a25 | parked | parked tier 20261211-230501: 98.6% -> 98.6% (no-gain) / batch note: best 98.6%: unchanged. The 2 missing nops are at 0x1a232c (2nd nop after 'beq v,4') and 0x1a233c (after 'b end; sb 3,(s3)', before the v==7//v==4 body); they are NOT in case 1. Tried for the v test: if(v==7//v==4){A}else{*s3=3} (95.8, size 916 but else block placed after A), early '*s3=3; break;' (98.6, same), !(v==7//v==4) (98.6, same), goto A on each value (98.6, same), switch(v){case 7: case 4: A; default} (96.0). Declaring s3 before s7 (98.5). Untried: separate 'int k = i' local for the index and int-arg calls (target passes s5=i to the unsigned-char callees 1a3130/1a2570 and s4=i&0xff elsewhere), i as int with (unsigned char) casts; the nops may be residue (see residue probe) |
 | 2893 | 0x323c60 | FUN_00323c60 | 928 | rest | calls2,fpu | stage_getParallaxScroll math_rotatePointAroundPivot | parked | revived: deferred: parked tier 20261126-142500: no gain (93.8% -> 93.8%) on a second opus attempt / was failed: best 93.8%: (parked phase 2) optsweep hint opt_dead_code off REJECTED: it drops the attempt to 75.7% (frame grows to 0x160 with s7/s8 but locals/regs shift, many diffs), so the 93.8% seed stays without pragmas. Also no change at all (identical code): moving p[8]/p[22]=by before the z stores in the angle path, and plain out[1]=ay/out[15]=ay (no float temps) in the else path. Remaining diffs unchanged: angle-path ay cvt into fv1 with 0xb4/0xec stores delayed (target fv0, stored at once); else-path target mtc1 a1/a3 straight into f3/f2 (cvt in place) and converts bx before by. Statement order inside either branch seems irrelevant (scheduler output identical); untried: int vs short for ay/by, local declaration order, struct for vertices, other pragmas (opt_propagation off, scheduling) |
 | 2894 | 0x1667f0 | actor_isMoveSealed | 944 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_001667f0.c |
@@ -2942,7 +2942,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2930 | 0x3347c0 | scene_DisplaySettingsItemTask | 1104 | rest | calls7,rodata1 | 00203940 002076c0 gfx_drawUiPart gfx_drawUiPartZAlpha 00302e | matched | src/fun_003347c0.c |
 | 2931 | 0x161040 | actor_stepMoveVector | 1120 | rest | calls2,fpu | math_fabsf math_mulFixed16 | matched | src/fun_00161040.c |
 | 2932 | 0x17f2d0 | FUN_0017f2d0 | 1120 | rest | calls3,fpu | math_fabsf actor_getAnimGroup gfx_setFadeColors | parked | parked tier 20261211-230501: 98.8% (structural 4 non-register, 8 register of 277 words) -> permuter / batch note: best 98.8%: parked phase 2026-12-11: loop-head FIXED by source order b=e->b; d=e->d; a=e->a (target lw order a,d,b; the b load fills the beqz-a slot via rule 1, own block). 2nd loop t1/t0 vs a5/a4 is display-only (bytes identical, cmp -l). Only remaining diff is register colouring in loop 3 (k a0 / g_9b4070 IV a1 swapped, then lui g_9b4080 scheduled before vs after the k*9 sll): not a D delay-slot issue, the blezl slot (k++ moved, 1 predecessor) and b/li slot already match. Invariant: explicit signed char *p IV (slightly worse: addiu order), k declared first, for vs do/while, raw ((signed char*)g_9b4080)[k*0x24], reusing loop-1 j at function scope. Permuter candidate (register-only, 12 words in loop 3). |
-| 2933 | 0x180740 | actor_checkActivationRequests | 1120 | rest | calls12 | 0014e3f0 0015c870 actor_setFlag276Bit40 actor_getPadSlot pad | matched | src/fun_00180740.c |
+| 2933 | 0x180740 | actor_checkKoDizzyGuardCrush | 1120 | rest | calls12 | 0014e3f0 0015c870 actor_setFlag276Bit40 actor_getPadSlot pad | matched | src/fun_00180740.c |
 | 2934 | 0x208770 | FUN_00208770 | 1120 | rest | calls11 | 0014e3f0 scene_setCurrent 00203ea0 002041a0 002041d0 0020521 | matched | src/fun_00208770.c |
 | 2935 | 0x306830 | pause_versusMenuPage | 1120 | rest | calls12,rodata4 | slots_releaseAll 0014e3f0 task_initPool scene_setCurrent sid | matched | src/fun_003059f0.c |
 | 2936 | 0x320900 | scene_GamePlayLoadStep | 1120 | rest | calls28,fpu,rodata2 | 001284a8 gfx_loadCyclePalettes snd_pollStageBankLoad stage_s | matched | src/fun_00320900.c |

@@ -138,7 +138,7 @@ void FUN_00182d40(A182D40 *o, int mode)
                 o->f2 = 0x42;
                 o->h50c = o->f2;
                 if (o->b4f0 & 0x40) {
-                    g_sides[((o->id & 0xC) >> 2)].member[((o->id & 0x30) >> 4)].s0c = 1;
+                    g_sides[((o->id & 0xC) >> 2)].member[((o->id & 0x30) >> 4)].stunGauge = 1;
                     o->h4ba = 0;
                     o->h4bc = 0;
                     o->h582 = 0;
@@ -147,7 +147,7 @@ void FUN_00182d40(A182D40 *o, int mode)
                 }
             } else {
                 if (g_1d4d918 & 0x10100) {
-                    g_sides[(o->id & 0xC) >> 2].member[(o->id & 0x30) >> 4].s0c = 1;
+                    g_sides[(o->id & 0xC) >> 2].member[(o->id & 0x30) >> 4].stunGauge = 1;
                     o->h4ba = 0;
                     o->h4bc = 0;
                     o->h582 = 0;
