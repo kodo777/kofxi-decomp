@@ -950,7 +950,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 938 | 0x339fd0 | menu_drawYesNo | 32 | scene-d1 | calls1 | menu_drawYesNoAt | matched | src/fun_00339fd0.c |
 | 939 | 0x156350 | scene_setCurrentAndNext | 48 | scene-d1 | calls2 | scene_setNext scene_setCurrent | matched | done before the queue existed |
 | 940 | 0x1a0b80 | side_clearEntryState | 64 | scene-d1 | - |  | matched | src/fun_001a0b80.c |
-| 941 | 0x2fd280 | FUN_002fd280 | 64 | scene-d1 | calls1 | save_bytesDiffer | todo |  |
+| 941 | 0x2fd280 | FUN_002fd280 | 64 | scene-d1 | calls1 | save_bytesDiffer | matched | src/fun_002fd280.c |
 | 942 | 0x306fe0 | menu_setCursorFromGameMode | 96 | scene-d1 | rodata1 |  | matched | src/fun_00306fe0.c |
 | 943 | 0x1a0430 | side_resetAll | 128 | scene-d1 | calls1 | side_clearSlot | matched | src/fun_0019fdd0.c |
 | 944 | 0x305940 | pause_close | 160 | scene-d1 | calls1 | pad_resetKeyConfigState | matched | src/fun_00305940.c |

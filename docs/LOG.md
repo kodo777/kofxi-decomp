@@ -1467,3 +1467,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - match: FUN_002fd030 (0x2FD030) saves g_9eb7c0 to g_1cb0c50 and g_9eb7c0+0x295B8 to g_1cb0c48 (char* globals); first try 100%.
 - 0x2FD2C0 save_computeChecksums: 4 byte-sum checksums of 42349 bytes; plain nested loop with i,j,sum declared at function top matches (compiler unrolls 8x); locals in inner scope gave 96.6%
 - 0x2FD3A0 save_verifyChecksums: mirror of save_computeChecksums, compares *p++ with the byte sum and returns 0/1; same loop shape matched first try (100%).
+- 0x2FD280 FUN_002fd280: wrapper over save_bytesDiffer(g_9e7ec0, g_9cb250, 18) returning 0/1; must be written `r = call; if (r != 0) r = 1;` (a plain `if(call) return 1; return 0` gave 71.4% with sltu).

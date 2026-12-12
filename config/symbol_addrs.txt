@@ -12028,6 +12028,7 @@ g_9cb288 = 0x9CB288;
 g_9cb290 = 0x9CB290;
 g_ents_9cbd50 = 0x9CBD50;
 g_9cec80 = 0x9CEC80;
+g_9e7ec0 = 0x9E7EC0;
 D_9E7EE0 = 0x9E7EE0;
 g_practiceSaved = 0x9E8AE0; // size:0xB
 g_9e8af0 = 0x9E8AF0;
