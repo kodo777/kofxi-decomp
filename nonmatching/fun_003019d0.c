@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.1%: parked retry 2026-11-27 no gain. Tried: int slot=arg0&0xff + #pragma opt_common_subs off (49.5%, kills slot*0x60 CSE, 2 saved regs); separate int *p=&g_1cb0cb0[slot] for 2nd store (93.1%, same andi); static inline set_bufs(int i,int v) for the two stores (70.7%, CSEs slot*4 into s0). Remaining: andi v1,s1,0xff re-emitted before the stores; register-only candidate for permuter. */
+/* NON-MATCHING best attempt: best 93.1%: parked 2026-12-12 no gain. Not a colouring-order (rule step 2) difference: ours has an extra node (andi v1,s1,0xff re-zero-extends the uchar after the calls), so it breaks the 'which values exist' part (CSE/copy-prop), not select order; t0-t3 vs a4-a7 is only ABI naming. Tried: uchar parameter (worse, extra move + s3 saved); int slot=arg0&0xff no pragma (CSEs slot*4 into s0 across calls); off=slot*4 byte-offset stores (same CSE). Target recomputes sll a0,s1,2 from s1 with no andi: needs a uchar whose zero-extension is known after calls without a long-lived slot*4; permuter candidate. */
 #include "symbols.h"
 
 /* gfx_loadTextureSlot 0x3019D0, 240 bytes */
