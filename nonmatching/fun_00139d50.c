@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.1% (1976 vs 1968 bytes): with #pragma opt_propagation off (optsweep hint) the saved attempt is same length 86.8%; (unsigned char)m + 'q[3] != 0 -> 0x30 first' in 0x11/0x21 -> 88.2% but +2 words; 0x40 loop as 'if (b05 > 0) { i=0; j=0; do {... C(..,j) ...; j++;} while (++i < b05); }' -> 89.1%, now blez matches. Remaining: loop init still 'nop; daddu v0,0; daddu s2,0; sll s1,v0,2' vs target 'daddu s2,0 (delay); daddu s1,0' (s1 = byte-offset IV: try a pointer/int* into the C row or j += 4 byte offset); case bodies schedule fl (lb) before v (lw 0x8c) while target loads fl after v and computes c-base tid*72*8 before the 'li a1,1' */
+/* NON-MATCHING best attempt: best 89.3% (1968 = 1968 bytes): blez delay slot now matches by rule 1 (own block): 'i = 0;' before 'if (b05 > 0) { j = 0; do {...} while (++i < b05); }' puts move s2,zero in the slot and move s1,zero at the loop head (j=0 inside the if was the fix; both inits before the if hoists s2=0 far up, 89.1%; byte-offset j += 4 form loses both slots, 88.9%). Remaining (not a delay-slot rule break, scheduling/regalloc): loop body computes &g_sides[id] (a1) and c-row base before the lbu 0x28 with 'move a2,zero' early and 'li a1,1' in the jal slot, ours has li a1,1 early and a2=0 in the slot (argument materialisation order); case bodies 1/0x11/0x21 still load fl (lb) before v (lw 0x8c) and compute tid*72*8 c-base later than target. Kept #pragma opt_propagation off. */
 #include "symbols.h"
 
 typedef struct { int pad[4]; signed char *q; } E10;
@@ -100,12 +100,12 @@ void FUN_00139d50(int *arg0)
         v = A(p->id, g_sides[p->id].b05 - 1);
         director_createCtrlTask(v, 1, 0);
         p->v8 = v;
+        i = 0;
         if (g_sides[p->id].b05 > 0) {
-            i = 0;
             j = 0;
             do {
-                director_createCtrlTask(C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), j), 1, 0);
-                j++;
+                director_createCtrlTask(*(int *)(j + (char *)&C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), 0)), 1, 0);
+                j += 4;
             } while (++i < g_sides[p->id].b05);
         }
         p->st++;
