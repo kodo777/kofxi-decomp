@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.5%: only reg alloc left (target c=p->c in s2 though no call crosses its range, + sext copy s1; ours c in v0, 3 sq). Parked retry 2026-11-26, all no gain on the 96.4-96.5% structure: opt_propagation off (identical), register int c (identical), int c with (short)c at every call instead of a copy (identical), no_branch_likely on via gap.sh (92.1%, worse: target needs the bnel/beql), drawing tail as static inline draw(p, short b, short c) (94.8%, worse). Writing s0=p->b before s2=p->c in source gives the target's load order (lh c first, lh b in delay slot) at no % change. Permuter candidate (reg alloc) */
+/* NON-MATCHING best attempt: best 98.1%: FUN_00352ee0(s0, (short)s2) in the mode-7 branch (int c, instead of the short copy s1) keeps c live across the earlier draw calls: c now gets a callee-saved reg, 4 sq like target, same size (96.5 -> 98.1%). Not a group D (delay-slot) problem: branch-likely/slots all match; only register names differ. Left: s-reg order (target p=s3,c=s2,sy=s1,b=s0; ours p=s1,c=s3) and st held in v0 vs a1 through case 1 (target temps v1/a1/a2) - likely partly b198 stack residue. Tried this round, no gain: local decl order (2 orders, 96.4 identical before the fix), c load before b (98.0), (short)c also in the final draw call (93.1, 4 bytes larger). Permuter candidate (reg alloc) from this 98.1% source. */
 #include "symbols.h"
 
 extern char s_3d189c[], s_3d18a8[], s_3d18b4[], s_3d18c0[], s_3d18cc[], s_3d18d8[], s_3d18e4[];
@@ -20,11 +20,12 @@ typedef struct {
 /* FUN_00330970 0x330970, 976 bytes */
 void FUN_00330970(Arg *a)
 {
-    Slot *p = a->p;
-    short s0;
+    Slot *p;
     int s2;
     short s1;
+    short s0;
 
+    p = a->p;
     s0 = p->b;
     s2 = p->c;
     switch (p->st) {
@@ -84,7 +85,7 @@ void FUN_00330970(Arg *a)
         gfx_drawUiPartZ(s_3d18e4, s0 + 64, s1, -22457);
         gfx_drawUiPartZ(s_3d18a8, s0 + 288, s1, -22457);
     } else if (g_gameMode == 7) {
-        FUN_00352ee0(s0, s1);
+        FUN_00352ee0(s0, (short)s2);
     } else {
         gfx_drawUiPartZ(s_3d189c, p->b, s1, -22457);
         switch (g_1dde820) {
