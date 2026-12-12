@@ -2289,7 +2289,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 2277 | 0x20d030 | FUN_0020d030 | 256 | rest | calls7 | 00101150 001014c8 001017f0 00102810 0010cee0 0020c0f0 0020cd | matched | src/fun_0020d030.c |
 | 2278 | 0x2fd160 | FUN_002fd160 | 256 | rest | calls1 | save_bytesDiffer | matched | src/fun_002fd160.c |
 | 2279 | 0x2fdba0 | FUN_002fdba0 | 256 | rest | calls3 | 0014e3f0 pad_readButtons 002099d0 | matched | src/fun_002fdba0.c |
-| 2280 | 0x2fdd60 | FUN_002fdd60 | 256 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
+| 2280 | 0x2fdd60 | FUN_002fdd60 | 256 | rest | calls2 | 0014e3f0 002099d0 | matched | src/fun_002fdd60.c |
 | 2281 | 0x2fef50 | save_writeCheckSpace | 256 | rest | calls6,rodata1 | 0011ed18 0011ee38 0011f028 menu_showMessageConfirm menu_show | matched | src/fun_002fef50.c |
 | 2282 | 0x2ff940 | save_autoDisableExit | 256 | rest | calls6 | 0011ed18 0011ee38 002099d0 menu_showMessageBrief menu_showMe | matched | src/fun_002ff940.c |
 | 2283 | 0x307a90 | stage_clearModelPools | 256 | rest | calls1 | 001272d8 | matched | src/fun_00307a00.c |
