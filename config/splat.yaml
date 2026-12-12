@@ -1914,7 +1914,8 @@ segments:
       - [0x1FD380, c, fun_002fd280]   # game
       - [0x1FD3C0, c, fun_002fd2c0]   # game
       - [0x1FD4A0, c, fun_002fd3a0]   # game
-      - [0x1FD5A0, asm, game_2fd4a0]   # game
+      - [0x1FD5A0, c, fun_002fd4a0]   # game
+      - [0x1FD860, asm, game_2fd760]   # game
       - [0x1FDBE0, c, fun_002fdae0]   # game
       - [0x1FDC40, c, fun_002fdb40]   # game
       - [0x1FDCA0, c, fun_002fdba0]   # game
