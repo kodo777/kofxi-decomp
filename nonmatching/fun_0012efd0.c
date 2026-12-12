@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.6%: optsweep hint opt_repositioncode on is WRONG here (94.3 -> 40.2%, ours 2 words longer), dropped. Flag param a2 as unsigned char (target li via daddiu) -> 94.6%, length now equal (1684). remaining: (1) flag still in v1 not a2, 0x40000/0x20000/0x10000 beq+nop vs our beql+andi a0,s1 hoisted; next try a separate unsigned char local for the flag with int a2 param unused, decl position. (2) case 3: k=U8(665)%3 as unsigned char (target andi v0,0xff in beq delay, b3 loaded per body). (3) case 2: ori v1,v1,1 then lbu b9 before sb 666; try temp of U8(666). (4) t>>1 srl vs sra: unsigned t / cast. (2)-(4) not tried this round (3-attempt limit). */
+/* NON-MATCHING best attempt: best 96.8%: fixed: case 3 unsigned char k3=U8(665)%3 (andi in beq delay = rule 1 own-block instr), t/2 gives srl, case 2 read c=s3->b9 before U8(666)|=1 (load order). Remaining: flag lives in v1 not a2, so 0x40000/0x20000/0x10000 shared block (3 preds) starts with andi a0,s1 instead of lui v1 -> filler copies it (rule 2, copied, beql) where target's first instr is blocked (rule 3 nop, lui %hi with v1=branch operand); plus extra andi v1,0xff before beqzl flag (ours 1688 vs 1684). Separate unsigned char local f with int a2 param: same v1 + andi. case 2 regs v0/v1 swapped in 666/b9/667 (int c same). Next: flag as int param a2 assigned via a2=0/1 directly, or int local, ternary. */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "divcheck.h"
@@ -22,7 +22,9 @@ extern float math_fabsf(float x);
 #define S32(o) (*(int *)(self + (o)))
 #define TBL(s) (g_sides[((s) & 0xc) >> 2].member[((s) & 0x30) >> 4].m01)
 
-/* FUN_0012efd0 0x12EFD0, 1696 bytes */
+/* FUN_0012efd0 0x12EFD0, 1696 bytes
+ * 96.8% (2026-12-12): unsigned char k3 (case 3 andi in beq slot), t/2 (srl), c = s3->b9 read before the 666 store fixed.
+ * Left: flag in v1 not a2 (extra andi v1,0xff, 0x40000 beql vs beq+nop), case 2 v0/v1 swap. */
 #pragma push
 #pragma opt_repositioncode off
 char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
@@ -37,6 +39,8 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
     unsigned char r;
     int bit;
     int k;
+    unsigned char k3;
+    int c;
     unsigned char *q;
 
     if (!(U8(666) & 1)) {
@@ -127,8 +131,9 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
             case 2:
                 *(int *)(out + 4) = 0;
                 if (!(U8(666) & 1)) {
+                    c = s3->b9;
                     U8(666) |= 1;
-                    if (U8(667) % s3->b9 == 0) {
+                    if (U8(667) % c == 0) {
                         U8(665) = U8(665) + 1;
                     }
                     U8(667) = U8(667) + 1;
@@ -154,7 +159,7 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
                 if (!(U8(666) & 1)) {
                     U8(665) = U8(665) + 1;
                 }
-                k = U8(665) % 3;
+                k3 = U8(665) % 3;
                 switch (s3->b2) {
                 case 0:
                     s0 = (char *)&g_4121f0[s7 + (s3->b3 * 16 + s6 * 256)];
@@ -166,14 +171,14 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
                     s0 = g_411d20 + (s3->b3 << 5);
                     break;
                 }
-                if ((k & 0xff) == 1) {
+                if (k3 == 1) {
                     unsigned char t;
                     if (!(U8(666) & 1)) {
                         U16(662) = U16(662) + 10;
                         U16(662) = U16(662) % 360;
                     }
                     t = math_fabsf(200.0f * math_sinDeg(U16(662)));
-                    *(int *)(out + 4) = (t << 16) | ((t >> 1) << 8);
+                    *(int *)(out + 4) = (t << 16) | ((t / 2) << 8);
                 }
                 if (!(U8(666) & 1)) {
                     U8(666) = U8(666) | 1;
