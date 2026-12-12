@@ -1109,7 +1109,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1097 | 0x20e4e0 | FUN_0020e4e0 | 32 | rest | calls1 | 0020e050 | matched | src/fun_0020e4e0.c |
 | 1098 | 0x20e800 | FUN_0020e800 | 32 | rest | calls1 | 0020e6f0 | matched | src/fun_0020e800.c |
 | 1099 | 0x20eb80 | FUN_0020eb80 | 32 | rest | calls1,rodata1 | 001297c8 | matched | src/fun_0020eb80.c |
-| 1100 | 0x2fd260 | FUN_002fd260 | 32 | rest | calls1 | 00127120 | todo |  |
+| 1100 | 0x2fd260 | FUN_002fd260 | 32 | rest | calls1 | 00127120 | matched | src/fun_002fd260.c |
 | 1101 | 0x32a010 | obj_animInit | 32 | rest | calls1 | obj_animResetFrame | matched | src/fun_0032a010.c |
 | 1102 | 0x336500 | menu_enterCsetScreen | 32 | rest | calls1 | 00208290 | matched | src/fun_00336500.c |
 | 1103 | 0x339fb0 | pause_drawYesNo | 32 | rest | calls1 | menu_drawYesNoAt | matched | src/fun_00339fb0.c |
