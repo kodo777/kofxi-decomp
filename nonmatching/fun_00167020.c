@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.4%: same diffs (p[0]/a1 compare in v1 not at; andi s0 mask and p[t+1] addu order). Tried this round: positive if (u8)a1 < p[0] around body (worse), p[0] <= (u8)a1 (93.3, gets at but swaps operands and s-regs), p[0] in a local n with !(c < n) (no change), t before rec (no change), pragma opt_propagation off (88.5), opt_common_subs off (85.3). Likely permuter/register-allocation */
+/* NON-MATCHING best attempt: best 95.5%: a1 now unsigned char param and 'if (p[0] <= a1) return 0' gives slt at (was slt v1) with target operand order; left: c/n colouring swapped (target c=v1,n=a0; ours c=a0,n=v1), which shifts the post-colouring schedule (andi s0 mask and p[c+1] addu placed first in block) and addu p,t operand order of (p+1)[t]. Rule part broken: post-colouring pass (anti-dependences from register reuse), not source order/height; source tweaks don't reach it. Tried: (p+1)[t] (no change), int mask + u16 casts (94.9, addiu 0xff not daddiu: mask is u16), a1 >= p[0] (slt v1 again), positive if (p[0] > a1) around body (worse, block layout). Next: permuter on the c/n colouring. */
 #define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
 #undef g_padSlots
@@ -8,7 +8,7 @@ extern unsigned short pad_toDirBitInput(unsigned short a);
 extern unsigned char g_padSlots[]; /* 0x22E-byte records */
 
 /* FUN_00167020 0x167020, 512 bytes */
-int FUN_00167020(int a0, int a1, unsigned char a2)
+int FUN_00167020(int a0, unsigned char a1, unsigned char a2)
 {
     short tbl[16] = { 0, 1, 2, 0, 4, 0x10, 0x40, 0, 8, 0x20, 0x80, 0, 0, 0, 0, 0 };
     unsigned short mask;
@@ -36,18 +36,15 @@ int FUN_00167020(int a0, int a1, unsigned char a2)
     if (p == 0) {
         return 0;
     }
-    {
-        unsigned short n = p[0];
-        if (!((unsigned char)a1 < n)) {
-            return 0;
-        }
+    if (p[0] <= a1) {
+        return 0;
     }
     {
         {
-            t = (unsigned int)p[(unsigned char)a1 + 1] >> 1;
+            t = (unsigned int)p[a1 + 1] >> 1;
             rec = g_padSlots + a0 * 0x22e;
+            cost = (p + 1)[t] & 0x1f;
             mask = mask & 0xffff;
-            cost = p[t + 1] & 0x1f;
             for (i = 0; i < 64; i++) {
                 if (i != 0) {
                     cost -= *(unsigned short *)(rec + idx * 4 + 0x1c);
