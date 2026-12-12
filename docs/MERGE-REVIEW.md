@@ -155,6 +155,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1A4B80-0x1A4DB0 | 3 | heap | heap_allocFirstFit64 .. heap_allocArray | - | - |
 | 0x1A4E80-0x1A5130 | 3 | heap | heap_relocateBlock .. heap_getFreeStats | - | - |
 | 0x1A51F0-0x1A5870 | 7 | heap | heap_getArenaFreeStats .. heap_arenaClear | - | - |
+| 0x2FD2C0-0x2FDAE0 | 4 | save | save_computeChecksums .. save_readFile | - | - |
 | 0x2FDFF0-0x2FE460 | 8 | menu | menu_showMessageBrief .. menu_showChoiceAllModes | - | - |
 | 0x2FE460-0x2FF470 | 12 | save | save_writeSysFiles .. save_readCheckData | 0x2FE460-0x2FEA80 all matched | - |
 | 0x2FF640-0x300780 | 17 | save | save_readFiles .. save_argBootCheckData | - | - |
@@ -242,4 +243,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-234 runs, 1914 units; 6 reviewed (config/merge_review.tsv).
+235 runs, 1918 units; 6 reviewed (config/merge_review.tsv).
