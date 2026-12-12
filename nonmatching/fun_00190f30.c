@@ -1,4 +1,9 @@
-/* NON-MATCHING best attempt: best 93.0%: declaring 'short a1;' before 'short a0;' (rest in original order) fixes the table/clamp a0/a1 swap (92.9->93.0). Tried: optsweep pragma opt_returnloopdepthinstatementvalue on -> 91.1% (same length, but loop branch-likely slots break: beqz+nop become beqzl), not kept; reversing all decls (a1; s4,s3s,s2; a0; h...) -> 92.5% (fixes a0/a1 but shifts loop i/j/s3 to s3/s4/s1 and switch var to s5). Remaining: h in s2 vs s1 with switch var s1 vs s2; flag var (=1) lands v0 not a1 so s4 goes to a2 and s3s/s2 shift; clamp a0=0 scheduled before lh g_9bd9b8; ours 2 words longer in the opt3==1 call block. Next: separate int flag var, a distinct switch-target var declared before h */
+/* NON-MATCHING best attempt: best 95.5%: (1) prototype a2 short not unsigned short (unsigned added andi s3,a2,0xffff zero-extend: 2 words); (2) y = s3s + s2 as an int temp for calls 2/3 (target addu s2 then dsll/dsra per call) -> 93.0->95.5. Separate int flag var: no change. Ternary flag=(fba&4)?flag:0 folds to sltu (95.4), not kept. Remaining (rule part): if(!(fba&4)) flag=0 gives bnezl over the then-block with the join's lb copied (rule 2, copied: join has 2 preds) where target has beqzl straight to the join with move a1,zero in the slot (then-block moved into slot, no copy); flag lands v0 not a1; h s2 vs s1 / switch var s1 vs s2 colouring (likely residue); clamp a0=0 scheduled before lh g_9bd9b8; 0x40/0x80 arg-store scheduling in calls 2/3. Next: goto-form for the fba&4 test, flag as char/short */
+/* 95.5%: gfx_addSpriteEntryEx a2 is short (unsigned short added andi zero-extends),
+ * second/third call y-arg is an int temp (target addu s2 then sign-extends per call).
+ * Left: h s1/s2 colouring vs switch var; flag in v0 not a1; `if (!(fba&4)) flag=0`
+ * gives bnezl+copied lb (target beqzl to join with move in slot; ternary folds to sltu);
+ * clamp a0=0 scheduled before lh g_9bd9b8; 0x40/0x80 arg-store order in calls 2/3. */
 #include "symbols.h"
 
 typedef struct { char pad0[0x10]; short f10; char pad12[4]; short f16; char pad18[0xa0]; unsigned char fb8; char padb9; signed char fba; } Hud;
@@ -7,7 +12,7 @@ typedef struct { char pad[0x4ec]; short s4ec; short s4ee; } Memb;
 typedef struct { int count; char *ents; } L;
 
 extern Memb *side_getMemberField10(int side, int member);
-extern void gfx_addSpriteEntryEx(L *l, short a1, unsigned short a2, short a3, float f0,
+extern void gfx_addSpriteEntryEx(L *l, short a1, short a2, short a3, float f0,
                          short t0, short t1, short t2, short t3,
                          unsigned short p0, unsigned short p1, unsigned char p2,
                          float f1, float f2,
@@ -38,6 +43,8 @@ void FUN_00190f30(HudOwner *owner)
     short a1;
     short a0;
     short s2, s3s, s4;
+    int y;
+    int flag;
 
     h = owner->h;
     l.ents = buf;
@@ -144,23 +151,23 @@ void FUN_00190f30(HudOwner *owner)
     }
     if (g_9bd9b8 > 0) col = 0x80ff0000;
     if (g_9bd9b8 < 0) col = 0x800000ff;
-    a1 = 1;
+    flag = 1;
     s4 = g_9bc8a0;
     s3s = g_9bc8a4;
     s2 = (g_9bc8b0 - g_9bc8a4) / 2.0f;
     if (g_9bda60 < 11 && !(g_1d4d918 & 0x10100)) {
-        if (!(h->fba & 4)) a1 = 0;
+        if (!(h->fba & 4)) flag = 0;
         h->fba++;
     }
-    if (g_9bc8a8 == 0.0f) a1 = 0;
-    if (a1) {
+    if (g_9bc8a8 == 0.0f) flag = 0;
+    if (flag) {
         if (g_settings.opt3 == 1) {
             gfx_addSpriteEntryEx(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 64, 0, 0, 0, h->f10, 8192);
-            s2 = s3s + s2;
-            gfx_addSpriteEntryEx(&l, 1, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            y = s3s + s2;
+            gfx_addSpriteEntryEx(&l, 1, s4, y, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, col, col, col, col, 64, 0, 0, 0, 0, h->f10, 8192);
-            gfx_addSpriteEntryEx(&l, 3, s4, s2, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
+            gfx_addSpriteEntryEx(&l, 3, s4, y, 0.01f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
                          128, 128, -1, -1, -1, -1, 64, 0, 0, 0, 0, h->f10, 0);
         } else {
             gfx_addSpriteEntryEx(&l, 1, s4, s3s, 0.0f, 0, 0, 128, 64, 0, 0, 0, 1.0f, 1.0f,
