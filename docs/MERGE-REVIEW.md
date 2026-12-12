@@ -101,7 +101,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x17E790-0x17E940 | 4 | actor | actor_stepAnimAndMove .. actor_clearLinkedPairs | - | - |
 | 0x17E980-0x17F2D0 | 5 | actor | actor_clearBranchCallbacks .. actor_updateLinkedPairs | - | - |
 | 0x17FE30-0x1800D0 | 3 | actor | actor_applyAttackEntry .. actor_resetContactState | - | - |
-| 0x180130-0x181E10 | 21 | actor | actor_applyActivationFlags .. actor_branchCondLanded | - | - |
+| 0x180130-0x181E10 | 21 | actor | actor_applyGuardStunFlags .. actor_branchCondLanded | - | - |
 | 0x181E70-0x1829D0 | 9 | actor | actor_branchCondHitCamEdge .. actor_startBranchScript | - | - |
 | 0x183570-0x1837B0 | 4 | com | com_isMemberAttackInRange .. com_isAnyAttackInRange | 0x1829D0-0x185EB0 not all matched | - |
 | 0x1837B0-0x1847B0 | 6 | actor | actor_getIncomingGuardClass .. actor_resetFlagHandlers | 0x1829D0-0x185EB0 not all matched | - |
