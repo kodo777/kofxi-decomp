@@ -1,7 +1,9 @@
-/* NON-MATCHING best attempt: best 92.3%: separate extern symbol g_9b48a2 (0x9B48A2, [][2]) gives the target's second base (t0/a2), and volatile on both g_9b48a0/g_9b48a2 gives the serial load A/load B/or/store order (91.1 -> 91.8 -> 92.3). Loop: acc=0; j<2 {acc |= A[i][j]; A[i][j] = B[i][j];} B[i][0] = a. Remaining: andi a1,s1 for r=a (zero case) still hoisted above the loop (target does it in the else arm after b), acc zero init scheduled before the loads, clamp n>64 bnezl vs target beqzl (j=0 dup in delay slot), addu a0,v1,a0 operand order in e[head] address. Pragma opt_propagation off made it worse (89.7%). */
+/* NON-MATCHING best attempt: best 94.9%: param 'unsigned short a' (funcs.h proto hidden via #define FUN_00173330 FUN_00173330_funcs_h around the include) + acc reused as result ('if (a) acc |= a; else acc = a; p->cur = acc;') matches the whole A/B swap and r block incl. the b/else-andi shape (92.3 -> 94.9; acc-reuse alone with int a gave 92.1). Remaining, none of them a scheduler-tie issue: (1) prologue: target re-truncates a (andi v1,s1 / andi a0,v1,0xf0, and 0xff0f from raw s1) while the ushort param CSEs a single andi a1,s1 that also feeds 0xff0f -> try int param with an explicit (unsigned short)a only in the 0xF0 test, keeping acc reuse; g_padSlots lui/addiu scheduling follows from that. (2) clamp n>64: ours bnezl over 'li 64' with j=0 duplicated into both paths; target beqzl with li in the delay slot and j=0 in blez delay = branch shape/j-init placement, not scheduling (try while loop / j=0 after clamp / n = b > 64 ? 64 : b). (3) e[head] address addu v1,a0 vs target a0,v1 (direct p->e[p->head].b/.a gets the order but reloads head twice). */
 #define g_padSlots g_padSlots_symbols_h
+#define FUN_00173330 FUN_00173330_funcs_h
 #include "symbols.h"
 #undef g_padSlots
+#undef FUN_00173330
 
 typedef struct Slot173330 {
     char pad0[2];
@@ -29,7 +31,7 @@ extern volatile unsigned short g_9b48a2[][2];
 extern void pad_slotAccessStub(void);
 
 /* FUN_00173330 0x173330, 672 bytes */
-int FUN_00173330(int i, int a, int b)
+int FUN_00173330(int i, unsigned short a, int b)
 {
     unsigned short m;
     int acc2;
@@ -59,10 +61,10 @@ int FUN_00173330(int i, int a, int b)
         g_9b48a0[i][j] = g_9b48a2[i][j];
     }
     g_9b48a2[i][0] = a;
-    if (a) r = acc | a;
-    else r = a;
+    if (a) acc |= a;
+    else acc = a;
     p->prev = p->cur;
-    p->cur = r;
+    p->cur = acc;
     p->press = p->cur & (p->prev ^ p->cur);
     p->rel = p->prev & (p->prev ^ p->cur);
     if (p->press | p->rel) {
