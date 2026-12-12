@@ -394,7 +394,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 382 | 0x19f510 | debug_printfStub | 48 | leaf | - |  | matched | src/fun_0019f510.c |
 | 383 | 0x1a0630 | math_fixed16ToFloat | 48 | leaf | fpu |  | matched | src/fun_001a0630.c |
 | 384 | 0x1a3210 | pad_isAnyPortDisconnected | 48 | leaf | - |  | matched | src/fun_001a3210.c |
-| 385 | 0x2fd030 | FUN_002fd030 | 48 | leaf | - |  | todo |  |
+| 385 | 0x2fd030 | FUN_002fd030 | 48 | leaf | - |  | matched | src/fun_002fd030.c |
 | 386 | 0x303480 | cam_setEyePosition | 48 | leaf | - |  | matched | src/fun_00303480.c |
 | 387 | 0x305060 | gfx_setSpriteCornerColors | 48 | leaf | - |  | matched | src/fun_00305060.c |
 | 388 | 0x3087d0 | list_getLast | 48 | leaf | - |  | matched | src/fun_003087d0.c |

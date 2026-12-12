@@ -1464,3 +1464,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
   16 new todo rows. docs/CUT-CONTENT.md. Persona 4 rules probed on b198: slt spelling grid, add.s order, addu array-index flip,
   pointer float-copy rotation, redundant guard and two argument clauses hold; strict argument order, narrow-param, global lq/sq
   suppression, operand-cost and shared-tail did not. scripts/cmpsweep.py on 210 parked rows: 0 matches, 11 saved gains.
+- match: FUN_002fd030 (0x2FD030) saves g_9eb7c0 to g_1cb0c50 and g_9eb7c0+0x295B8 to g_1cb0c48 (char* globals); first try 100%.
