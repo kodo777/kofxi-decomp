@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.8%: bounds test split into two chains 'if (x0 > 640 || xw < 0) return; if (y0 > 480 || yh < 0) return;' gives the target bgezl/b + bgez/b shape and equal length (92.4 -> 93.8; one nested if gave 91.0). t0-t3 vs a4-a7 lines are the same regs $8-$11 (ABI names). Left: g_1da29e0/e/sp block scheduling (ours loads g_1da29e0 before idx/sp, target after; bc1t vs bc1tl), sprite block slti a2/v1 vs at and bnel/beq vs bne/beql at s1c==1024. Tried: optsweep pragma opt_common_subs off = 86.4% (worse here); computing sp before e = 88.5% (with nested s1c==1024 if, unseparated). */
+/* NON-MATCHING best attempt: best 94.9%: (1) last bounds test 'sp->s1e > 256' (was >= 257) gives target slti at (93.8->93.9); (2) 'unsigned char k = sp->a18 byte' read after e->fn=FUN_00316bb0 and before the s1c==1024 test (nested ifs) gives target bne+lbu-delay / beql shape (93.9->94.9): per the colouring rule k is created before s1c's compare and is live with it, so it cannot take a3 and goes to t0 like the target, but it adds an extra 'andi a3,a4,0xff' (char promotion); int k instead = 94.0%, 4 bytes short, e and sp swap a0/v1 (worse). Left: that andi (try int k = sp->a18 & 0xff, or comparing (unsigned char)k), and g_1da29e0/e/sp/key block scheduling (ours loads g_1da29e0 before idx/1000.0f, target after; bc1t vs bc1tl): scheduler/creation order of the e index vs float key, not colouring alone; f computed before e not yet tried. t0-t3 vs a4-a7 lines are the same regs. */
 #include "symbols.h"
 
 #pragma pack(1)
@@ -27,6 +27,7 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
     EntA *e;
     Spr *sp;
     float f;
+    unsigned char k;
 
     x0 = (int)fx + o->x;
     y0 = (int)fy + o->y;
@@ -64,14 +65,17 @@ void FUN_00314ab0(float fx, float fy, float fz, char *t, Src *o)
     if (e->i3c != 0) e->fn = FUN_00315700;
     if (sp->s1c >= 257 || sp->s1e > 256) {
         e->fn = FUN_00316bb0;
-        if (sp->s1c == 1024 && *(unsigned char *)&sp->a18 != 2) {
-            e->fn = FUN_003177c0;
-            if (g_sceneId == 0x303 || g_sceneId == 0x102) e->fn = FUN_00318350;
+        k = *(unsigned char *)&sp->a18;
+        if (sp->s1c == 1024) {
+            if (k != 2) {
+                e->fn = FUN_003177c0;
+                if (g_sceneId == 0x303 || g_sceneId == 0x102) e->fn = FUN_00318350;
+            }
         }
         if (e->i3c != 0) e->fn = FUN_00319010;
     }
     if ((sp->a18 & 0xff00) == 0x700) {
-        if (sp->s1c >= 257 || sp->s1e >= 257) ((Unal *)0)->v = 1;
+        if (sp->s1c >= 257 || sp->s1e > 256) ((Unal *)0)->v = 1;
         e->zero = g_1da4380[o->idx];
         e->fn = FUN_00316370;
     }
