@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.1%: #pragma optimization_level 3 inside the push/pop (with opt_returnloopdepthinstatementvalue on) fixes the size (820=820) and all the store/branch shapes (92->95.1). Remaining: s-reg allocation only (target b=s2,a=s3,p=s4; decl/assign order a,b,p gives p=s2,b=s3,a=s4; p declared first, then a,p,b gives b=s2,p=s3,a=s4, 94.1; p computed from (a0&0xFF) before a=,b= gives b=s2 but a=s4,p=s3, 95.1) plus slti v0 vs slti at for the two >=0xC1 tests (not tried: '> 0xC0', no t7/t6 temps). Permuter candidate (register-only). */
+/* NON-MATCHING best attempt: best 95.2%: slti fixed: 't6 > 0xC0' (was >= 0xC1) gives slti at like target; only remaining diff is a=s4/p=s3 swap (target a=s3,p=s4,b=s2) + resulting prologue schedule. Tried 2026-12-12: decl order a,b before p (no change); p=&((Pad1a*)&g_9bea20)[a] after a= (no change); p as macro (no CSE, 77.9%); unsigned char params (a=s3 but p=s2, b re-andi'd, 91.4%); unsigned char locals from int params (90.6%). Likely stack-residue swap (residue probe up to 97.8%); permuter candidate (register-only). */
 #include "symbols.h"
 
 extern char g_9e9600[];
@@ -14,14 +14,14 @@ typedef struct { volatile unsigned short cur, trig, prev, rep; volatile short de
 #pragma optimization_level 3
 int FUN_001a2570(int a0, int b0)
 {
-    Pad1a *p;
     int a, b;
+    Pad1a *p;
     int ret = 1;
     unsigned short lo = 0, hi = 0;
     int o2, o1;
     unsigned char *e;
-    p = (Pad1a *)((char *)&g_9bea20 + (a0 & 0xFF) * 12);
     a = a0 & 0xFF;
+    p = &((Pad1a *)&g_9bea20)[a];
     b = b0 & 0xFF;
     o2 = b << 5; o1 = a << 7;
     e = (unsigned char *)g_9e9600 + o1 + o2;
@@ -37,7 +37,7 @@ int FUN_001a2570(int a0, int b0)
             else x = 0;
             t6 = g_9e9606[o1 + o2];
             if (t6 < 0x30) x |= 0x80;
-            else if (t6 >= 0xC1) x |= 0x20;
+            else if (t6 > 0xC0) x |= 0x20;
             lo = g_9e9602[o1 + o2];
             if (lo == 0xFF) lo = (x & 0xFFFF) ^ 0xFF;
         } else {
