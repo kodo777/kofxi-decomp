@@ -1544,7 +1544,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1532 | 0x2fdae0 | FUN_002fdae0 | 96 | rest | calls1 | 002099d0 | matched | src/fun_002fdae0.c |
 | 1533 | 0x2fdb40 | FUN_002fdb40 | 96 | rest | calls3 | 0014e3f0 pad_readButtons 002099d0 | matched | src/fun_002fdb40.c |
 | 1534 | 0x2fdca0 | FUN_002fdca0 | 96 | rest | calls2 | 0014e3f0 002099d0 | matched | src/fun_002fdca0.c |
-| 1535 | 0x2fdd00 | FUN_002fdd00 | 96 | rest | calls2 | 0014e3f0 002099d0 | todo |  |
+| 1535 | 0x2fdd00 | FUN_002fdd00 | 96 | rest | calls2 | 0014e3f0 002099d0 | matched | src/fun_002fdd00.c |
 | 1536 | 0x2fe150 | menu_showMcMessage | 96 | rest | calls2 | menu_loadMcMessageData 002099d0 | matched | src/fun_002fe150.c |
 | 1537 | 0x300e50 | net_showBootMenuPrompt | 96 | rest | calls3 | sys_setMemoryLayout menu_showMcMessage menu_showChoiceDefaul | matched | src/fun_00300e50.c |
 | 1538 | 0x300f30 | net_destroyPromptTasks | 96 | rest | calls1 | task_destroy | matched | src/fun_00300f30.c |

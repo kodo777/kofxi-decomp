@@ -1474,3 +1474,4 @@ baseline build; full rebuild MATCH, saved attempts vs 82c1b4593 (nmcmp): 250/250
 - Phase 6 band baseline for the 90-95% scorecard: phase 2 matched 10/70 = 14% of rows that started at 90-95% (by the `before` %; 16% was quoted). Phase 6 has 28 rows there, not reached yet.
 - 0x2FDB40 FUN_002fdb40: mode-15 message confirm handler (sets bit 0 of g_1cb0c40, on confirm plays 0x126 and calls g_1dfbe80); `unsigned short buttons = pad_readButtons(3,0,0);` before the OR, first try 100%. Candidate name menu_waitMessageConfirm (rename refused: batch running).
 - 0x2FDCA0 FUN_002fdca0: sibling of 0x2FDB40 (installed by 0x2FE0D0; sets bit 0 of g_1cb0c40, on `(unsigned short)(g_9bea22 | g_9bea2e) & 0x2000` plays 0x126 and calls g_1dfbe80), reads the two pad words directly; first try 100%. Name kept.
+- 0x2FDD00 FUN_002fdd00: same shape as 0x2FDCA0 with mask 0x6000; first try 100%. Name kept.
