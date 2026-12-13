@@ -1749,7 +1749,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1737 | 0x204490 | FUN_00204490 | 128 | rest | calls1 | 00204480 | matched | src/fun_00204490.c |
 | 1738 | 0x205390 | FUN_00205390 | 128 | rest | calls2 | 00203a70 00205130 | matched | src/fun_00205390.c |
 | 1739 | 0x209950 | FUN_00209950 | 128 | rest | calls6 | net_loadKddiMessageData 00209870 002099d0 task_setOrCreate 0 | matched | src/fun_00209950.c |
-| 1740 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | failed | best 99.2%: loop temp for the u16 load lands in a0 (r4) instead of t1 (r9), 5th arg reg naming differs; tried while/for/do-while, int vs ushort temp, K&R callee decl, const local k=128 (worse) |
+| 1740 | 0x20db00 | FUN_0020db00 | 128 | rest | calls1 | 0020da70 | matched | src/fun_0020db00.c |
 | 1741 | 0x20dda0 | FUN_0020dda0 | 128 | rest | calls1 | 0020dcf0 | matched | src/fun_0020dda0.c |
 | 1742 | 0x20e440 | FUN_0020e440 | 128 | rest | calls1 | 0020e050 | matched | src/fun_0020e440.c |
 | 1743 | 0x20e910 | FUN_0020e910 | 128 | rest | calls1 | 0020e820 | matched | src/fun_0020e910.c |
