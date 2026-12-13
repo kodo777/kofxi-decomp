@@ -2005,7 +2005,8 @@ segments:
       - [0x202EB0, c, fun_00302db0]   # game
       - [0x202F00, c, fun_00302e00]   # game
       - [0x202F50, c, fun_00302e50]   # game
-      - [0x202FA0, asm, game_302ea0]   # game
+      - [0x202FA0, c, fun_00302ea0]   # game
+      - [0x203050, asm, game_302f50]   # game
       - [0x203270, c, fun_00303170]   # game
       - [0x203360, c, fun_00303260]   # game
       - [0x203540, c, fun_00303440]   # game
