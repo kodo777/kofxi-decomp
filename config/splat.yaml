@@ -1410,7 +1410,7 @@ segments:
       - [0x945E0, c, fun_001944e0]   # game
       - [0x94660, c, fun_00194560]   # game
       - [0x94A50, c, fun_00194950]   # game
-      - [0x957D0, asm, game_1956d0]   # game
+      - [0x957D0, c, fun_001956d0]   # game
       - [0x95870, c, fun_00195770]   # game
       - [0x95960, c, fun_00195860]   # game
       - [0x95A50, c, fun_00195950]   # game
