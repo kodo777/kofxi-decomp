@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 79.8%: (was 56.2%) struct S510 extern via 'register char *b' + opt_optimizecontrolflow off pragma + raw x=a1*16+0x7000 kept as a variable for the 3rd/4th scale (target's t8/a1 reuse) + do{}while tail (fixes the extra beqz under the pragma); left: register allocation: target base t7, a8..a10 in t6/t5/t4 with a10/a11 loaded late, s0 spill in 1st CV and 32-byte frame; ours base t4, stack args t8/t7/t6 loaded up front, no s0. b declared after locals gave 78.0% (base a0), register on b/x 79.8% */
+/* NON-MATCHING best attempt: best 79.8%: key finding: target's s0 spill comes from a11 being held in v0 from the W(0x7C) store across the 1st CV if to W(0xAC) (then reloaded from 56(sp) for s), which leaves no free temp for the CV; ours reloads a11 after the if. Tried (all 79.8%, unchanged): local copy 'int d=a11' for 0x7C/0xAC (CW copy-propagates back to the stack load), 'register int d', W(0xAC)=W(0x7C) (no cross-block store forwarding: emits lw 0x7c(b)). Next: make a11 live across the if some other way (pass it through the if/else, e.g. assigned inside both branches, or a10/a11 loaded into locals at a different point), and a10 loaded late into t4 after the Q(0x50) constant */
 /* FUN_0032ee30: GS packet builder at 0x1dde510 (group B) */
 #include "symbols.h"
 
@@ -24,7 +24,7 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     int v;
     int w;
     int s;
-    u = a0 * 16 + 0x6C00;
+    u =a0 * 16 + 0x6C00;
     Q(0x00) = 0x1000000000000004LL;
     Q(0x08) = 14;
     Q(0x10) = 0;
