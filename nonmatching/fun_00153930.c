@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.2% (was 75.2%): pragma opt_foldconstants off kept; hw/hh as int (not short) removes the extra sign-extend after /2; reading g_cam.scrollX directly in the k loop (no short sx local) reproduces the target's dsll32/dsra32 re-extend in the found branch (attempt 2, length 2 words off) but the attempt-3 build reloads lh scrollX inside the branch again; fx/fy computed before the vertex stores puts the g_cam+0x14/0x18 loads early like the target; vertex '-= fx/fy' as 8 explicit statements gives 77.2% but is 11 words shorter (target reads v[] back from the stack and loads all 8 before subtracting, so the j-loop form is probably right and the stores need another shape). Remain: k-loop temps in t-regs (t3/t2/t0) vs ours a6/a5/a4, slt into at, s-reg order (target s2=i,s3=7f0,s4=order,s5=7d0; ours reversed), vertex load/sub schedule */
+/* NON-MATCHING best attempt: best 77.9% (was 77.2%): 'if (sx <= g_35e830[k].x)' with short sx = g_cam.scrollX read once before the k loop gives the target's slt at + hoisted lh scrollX (only the dsll32/dsra32 re-extend of sx in the found branch is still missing; non-volatile (*(short*)&g_cam.scrollX) view gives the same hoist); vertex subtraction through 'Vtx *p = v' explicit statements 77.9%; j-loop form is NOT unrolled by CW (75.5%); float* view p[0],p[7].. reloads but 72.1% (longer). Remain: target reloads all 8 v[].x/y from the stack after the full stores (ours forwards), k-loop temps t-regs vs a4-a6, s-reg order (target s2=i,s3=7f0,s4=order,s5=7d0) */
 #include "symbols.h"
 #include "camera.h"
 
@@ -29,6 +29,8 @@ void FUN_00153930(unsigned char alpha)
     int s1, s6, s7, s8, i, k;
     unsigned int col;
     float t;
+    short sx;
+    Vtx *p;
 
     if (g_92f348 & 2) return;
     s1 = g_35e820;
@@ -36,9 +38,10 @@ void FUN_00153930(unsigned char alpha)
     t = (float)g_cam.viewLeft / 896.0f;
     s7 = (int)((float)(g_cam.viewLeft + g_35e810) + t * (float)(g_35e818 - g_35e810));
     s8 = (int)((float)(g_cam.viewTop + g_35e814) + t * (float)(g_35e81c - g_35e814));
+    sx = g_cam.scrollX;
     for (k = 1; k < 10; k++) {
-        if (g_35e830[k].x >= g_cam.scrollX) {
-            float f = (float)(g_cam.scrollX - g_35e82c[k].x) / (float)(g_35e830[k].x - g_35e82c[k].x);
+        if (sx <= g_35e830[k].x) {
+            float f = (float)(sx - g_35e82c[k].x) / (float)(g_35e830[k].x - g_35e82c[k].x);
             if (g_35e832[k].x < 0)
                 alpha = (float)g_35e82e[k].x + f * (float)(g_35e836[k].x - g_35e82e[k].x);
             else
@@ -75,10 +78,11 @@ void FUN_00153930(unsigned char alpha)
         v[2].u = 1.0f; v[2].v = 0; v[2].col = col; v[2].pad = 0;
         v[3].x = x1; v[3].y = y1; v[3].z = z;
         v[3].u = 1.0f; v[3].v = 1.0f; v[3].col = col; v[3].pad = 0;
-        v[0].x -= fx; v[0].y -= fy;
-        v[1].x -= fx; v[1].y -= fy;
-        v[2].x -= fx; v[2].y -= fy;
-        v[3].x -= fx; v[3].y -= fy;
+        p = v;
+        p[0].x -= fx; p[0].y -= fy;
+        p[1].x -= fx; p[1].y -= fy;
+        p[2].x -= fx; p[2].y -= fy;
+        p[3].x -= fx; p[3].y -= fy;
         FUN_0031b310(v, 0, g_92ef60, order[i]);
     }
 }
