@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 84.2% (saved attempt kept). Parked retry 2026-11-26, all worse: optsweep hint '#pragma opt_dead_code off' 73.9% (808 bytes, regs shift, g_1d509c0 still CSE'd); '#pragma opt_common_subs off' 55.2% (940 bytes); case 6 'if(s) p=(char*)g_1d509c0+0xE612; else p=(char*)g_1d509c0;' 81.3% (folds to lui/addiu g_1d509c0+0xe612, CSE into s0 remains). Target: s0=m, s1=s*1204, s2=s, s3=e; in case 10 f reuses s0 and d s3. g_1d509c0 (int[]) address still rematerialised per use in target; untried: different decl type for g_1d509c0 or file_loadDataSync arg type */
+/* NON-MATCHING best attempt: best 84.2% (saved attempt kept). Parked retry 2026-12-14: KEY LEAD: the s0 CSE of g_1d509c0 comes from the (int) cast arg: calling via '((int(*)(void*,void*))file_loadDataSync)(s_404e70, g_1d509c0)' removed the CSE (address rematerialised like target) but gives lui/addiu+jalr (83.4%). Next: make file_loadDataSync's 2nd param a pointer (void *base) in src/symbols.h and src/fun_001a3db0.c (+ its other callers' (int) casts), then pass g_1d509c0 uncast; expect regs s0=m,s2=s,s3=e to follow. Also worse: ternary inline in the copy src arg 81.3%; &g_1d509c0 / &g_1d509c0[0] variants 84.2% (still CSE'd). Earlier: opt_dead_code off 73.9%, opt_common_subs off 55.2%, if(s) p=...+0xE612 81.3%. */
 #include "symbols.h"
 #include "../include/scene.h"
 
@@ -52,12 +52,12 @@ void practice_updateCommandRecord(int a)
         break;
     case 6:
         g_1dde8c8 = 0;
-        file_loadDataSync(s_404e70, (int)g_1d509c0);
-        p = (char *)g_1d509c0;
+        ((int (*)(void *, void *))file_loadDataSync)(s_404e70, g_1d509c0);
+        p = (char *)&g_1d509c0[0];
         if (s)
             p += 0xE612;
         FUN_00127120(g_9cb290 + s * 0xE612 + m * 1202, p + m * 1202, 1202);
-        file_loadDataSync(s_404e80, (int)g_1d509c0);
+        ((int (*)(void *, void *))file_loadDataSync)(s_404e80, g_1d509c0);
         goto L10;
     case 8:
     case 9:
