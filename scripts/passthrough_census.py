@@ -9,7 +9,9 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
   reads      a function reads an argument register (a0..a3, t0..t3) on entry beyond the integer parameters its C declares
-  void-used  a function uses v0 after calling a function whose C definition is void (or returns it)
+  void-used  a function uses v0 or f0 after calling a function whose C definition is void (or returns it)
+  type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
+  (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
 Output: one line per finding (unit, function, kind, detail), then counts; a full run also writes build/passthrough/census.tsv. docs/PORT-STATCHECK.md 'Register pass-through'."""
@@ -50,6 +52,11 @@ def call_arg_counts(body, callee):
     return out
 
 def nint(params): return sum(1 for p in params if not F.is_float(F.ptype(p)))
+def nflt(params): return sum(1 for p in params if F.is_float(F.ptype(p)))
+def rkind(ret):
+    """'void', 'float' or 'int' (anything in v0, soft double included) for a C return type"""
+    t = re.sub(r'\b(static|extern|inline|const|volatile)\b', '', ret).strip()
+    return 'void' if t == 'void' else 'float' if t == 'float' else 'int'
 
 def at_call(rf, a, target, reg):
     """what register reg holds at the first call from the function at a to target, by a backward linear scan (no control
@@ -81,31 +88,45 @@ def main(argv):
     for n in alldefs:                             # local functions named by address (func_00346050): boundaries and checks too
         m = re.match(r'(?:func|FUN)_([0-9A-Fa-f]{8})$', n)
         if m and n not in syms: syms[n] = (int(m.group(1), 16), True)
-    voids = {n for n, (ret, _) in alldefs.items() if ret == 'void' or ret.endswith(' void')}
-    rf = F.RegFlow(syms, {n: nint(params) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
+    kinds = {n: rkind(ret) for n, (ret, _) in alldefs.items()}
+    rf = F.RegFlow(syms, {n: (nint(params), nflt(params)) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
     found = []
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue   # (definitions always come from both)
         for n, ret, params, body in ds:
             if n not in syms or not syms[n][1]: continue
             a = syms[n][0]
-            extra = sorted(x for x in rf.entry_args(a) if x >= 4 + nint(params))
+            extra = sorted(x for x in rf.entry_args(a) if 4 + nint(params) <= x < 12 or x >= 44 + nflt(params))
             if extra and not any('...' in p for p in params):        # (a variadic definition reads its variable arguments)
-                found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer parameter%s' % (
-                    ','.join(F.REGNAMES[x - 4] for x in extra), nint(params), '' if nint(params) == 1 else 's')))
-            for c in rf.void_results(a, voids, not (ret == 'void' or ret.endswith(' void'))):
-                found.append((d, f, n, 'void-used', 'uses the result of %s, whose C definition is void' % c))
+                found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer and %d float parameters' % (
+                    ','.join(F.regname(x) for x in extra), nint(params), nflt(params))))
+            for c, reg in rf.result_uses(a, kinds, kinds.get(n, 'int')):
+                if kinds[c] == 'void':
+                    found.append((d, f, n, 'void-used', 'uses the result of %s (%s), whose C definition is void' % (c, F.regname(reg))))
+                else:
+                    found.append((d, f, n, 'type-used', 'uses %s after calling %s, whose C definition returns %s' % (
+                        F.regname(reg), c, alldefs[c][0])))
             for c in sorted(set(re.findall(r'\b(\w+)\s*\(', body)) & set(alldefs)):
                 if c not in syms or not syms[c][1] or c == n: continue
                 reads = rf.passed_on(syms[c][0], 0)
-                need = max((x - 3 for x in reads), default=0)          # registers a0.. read -> arguments needed
                 calls = call_arg_counts(body, c)
-                short = [k for k in calls if k < need]
-                if short:
-                    miss = sorted(x for x in reads if x >= 4 + min(short))
+                if not calls: continue
+                k = min(calls)
+                miss = set()
+                if not any(x >= 44 for x in reads):                    # integer arguments only: count them
+                    miss = {x for x in reads if x >= 4 + k}
+                cps = alldefs[c][1]                                     # typed: the callee's own parameters past the call's
+                if not any('...' in q for q in cps) and k < len(cps):
+                    ni = nf = 0
+                    for idx, q in enumerate(cps):
+                        r = 44 + nf if F.is_float(F.ptype(q)) else 4 + ni
+                        if F.is_float(F.ptype(q)): nf += 1
+                        else: ni += 1
+                        if idx >= k and r in reads: miss.add(r)
+                if miss:
                     found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry; at the call: %s' % (
-                        c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)),
-                        ' '.join('%s=%s' % (F.REGNAMES[x - 4], at_call(rf, a, syms[c][0], x)) for x in miss))))
+                        c, k, '' if k == 1 else 's', ','.join(F.regname(x) for x in sorted(reads)),
+                        ' '.join('%s=%s' % (F.regname(x), at_call(rf, a, syms[c][0], x)) for x in sorted(miss)))))
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv:
         for l in lines: print(l)
@@ -115,7 +136,7 @@ def main(argv):
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
     if '--check' in argv:
         def subject(k, txt):
-            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of) (\w+)', txt).group(1)
+            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of|after calling) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
         for l in open(kp) if os.path.exists(kp) else []:

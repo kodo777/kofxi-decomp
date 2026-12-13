@@ -3,7 +3,7 @@ extern int FUN_00128ef8(void);
 float rand_unitFloat(void);
 void rand_fillFloatTable(void);
 float rand_nextTableFloat(void);
-void rand_gameUnitFloat(void);
+float rand_gameUnitFloat(void);
 
 /* rand_unitFloat 0x19F120, 96 bytes */
 float rand_unitFloat(void)
@@ -33,11 +33,11 @@ float rand_nextTableFloat(void)
 }
 /* rand_gameUnitFloat 0x19F230, 64 bytes */
 /* desc: Draws a random float, from the precomputed table in game mode 13 and from rand_unitFloat otherwise. */
-void rand_gameUnitFloat(void)
+float rand_gameUnitFloat(void)
 {
     if (g_gameMode != GM_NETWORK_13) {
-        rand_unitFloat();
+        return rand_unitFloat();
     } else {
-        rand_nextTableFloat();
+        return rand_nextTableFloat();
     }
 }

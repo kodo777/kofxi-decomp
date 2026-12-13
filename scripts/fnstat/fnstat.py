@@ -108,7 +108,34 @@ def signature(unit, name):
 
 # ---------------------------------------------------------------- register pass-through census (MIPS code vs the C prototypes)
 ARGREGS = list(range(4, 12))     # a0..a3 t0..t3: the integer argument registers, in order
+# FPRs are numbered 32 + n (f0 = 32: float results; f12..f19 = 44..51: float arguments, counted apart from the integer ones
+# as the EE ABI does), the FPU accumulator (madd/adda) 64
+F0, FARGREGS, ACC = 32, list(range(44, 52)), 64
+def regname(x):
+    return ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3'][x - 4] if 4 <= x < 12 else 'f%d' % (x - 32) if 32 <= x < 64 else 'r%d' % x
+def fpr_rw(w):
+    """(FPRs read, FPRs written) of one COP1 instruction or FPU load/store (numbered 32 + n)"""
+    op, rs, ft, fs, fd, fn = w >> 26, (w >> 21) & 31, 32 + ((w >> 16) & 31), 32 + ((w >> 11) & 31), 32 + ((w >> 6) & 31), w & 0x3F
+    if op == 0x31: return set(), {ft}                                  # lwc1
+    if op == 0x39: return {ft}, set()                                  # swc1
+    if op != 0x11: return set(), set()
+    if rs == 0: return {fs}, set()                                     # mfc1
+    if rs == 4: return set(), {fs}                                     # mtc1
+    if rs == 16:                                                       # .s
+        if fn in (0, 1, 2, 3, 0x16, 0x28, 0x29): return {fs, ft}, {fd}
+        if fn == 4: return {ft}, {fd}
+        if fn in (5, 6, 7, 0x24): return {fs}, {fd}
+        if fn in (0x18, 0x19, 0x1A): return {fs, ft}, {ACC}
+        if fn in (0x1C, 0x1D): return {fs, ft, ACC}, {fd}
+        if fn in (0x1E, 0x1F): return {fs, ft, ACC}, {ACC}
+        if fn >= 0x30: return {fs, ft}, set()
+    if rs == 20 and fn == 0x20: return {fs}, {fd}                      # cvt.s.w
+    return set(), set()
 def gpr_rw(w):
+    """general registers plus FPRs (fpr_rw), see reg_rw"""
+    r, wr, kind = _gpr_rw(w); fr, fw = fpr_rw(w)
+    return r | fr, wr | fw, kind
+def _gpr_rw(w):
     """(registers read, registers written, kind) of one EE instruction, for the pass-through census; kind: None, 'jal', 'j',
     'jr', 'jalr', 'branch' or 'unknown'"""
     op, rs, rt, rd, fn = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, w & 0x3F
@@ -132,6 +159,7 @@ def gpr_rw(w):
     if op in (6, 7, 0x16, 0x17): return {rs}, set(), 'branch'
     if op == 0xF: return set(), {rt}, None
     if 8 <= op <= 0xE or op in (0x18, 0x19): return {rs}, {rt}, None
+    if op == 0x11 and rs == 8: return set(), set(), 'branch'               # bc1f/bc1t (and the likely forms)
     if op in (0x11, 0x12):
         if rs in (0, 1, 2): return set(), {rt}, None
         if rs in (4, 5, 6): return {rt}, set(), None
@@ -148,7 +176,7 @@ class RegFlow:
     def __init__(self, syms, nparams=None):
         self.addrs = sorted(a for a, f in syms.values() if f); self.name = {a: n for n, (a, f) in syms.items() if f}
         self.elf = open(ELF, 'rb').read(); self.memo = {}
-        self.nparams = nparams or {}     # name -> integer parameters its C declares: a callee passes on only those registers
+        self.nparams = nparams or {}     # name -> (integer, float) parameters its C declares: a callee passes on only those registers
     def variadic(self, a):
         """a prologue that stores a3..t3 to the stack (a va_list spill): what it reads tells nothing about its callers"""
         spilled = set()
@@ -158,11 +186,13 @@ class RegFlow:
     def passed_on(self, t, depth):
         """argument registers a call to t needs from its caller"""
         n = self.name.get(t)
-        if n in self.nparams: return {x for x in self.entry_args(t, depth) if x < 4 + self.nparams[n]}
+        if n in self.nparams:
+            ni, nf = self.nparams[n]
+            return {x for x in self.entry_args(t, depth) if x < 4 + ni or 44 <= x < 44 + nf}
         if self.variadic(t): return set()
         # no C anywhere (library code, mostly GCC-built): its t0..t3 reads are va_list forwarding far more often than real
         # parameters, so only a0..a3 count (a real 5th+ argument to such a callee goes unreported)
-        return {x for x in self.entry_args(t, depth) if x < 8} if self.nparams else self.entry_args(t, depth)
+        return {x for x in self.entry_args(t, depth) if x < 8 or 44 <= x < 48} if self.nparams else self.entry_args(t, depth)
     def words(self, a):
         i = __import__('bisect').bisect_right(self.addrs, a)
         end = self.addrs[i] if i < len(self.addrs) else a + 4
@@ -175,7 +205,7 @@ class RegFlow:
         if depth > 6: return set()
         used, done, ws, k = set(), set(), self.words(a), 0
         def see(rr, ww):
-            used.update(x for x in rr if x in ARGREGS and x not in done); done.update(ww)
+            used.update(x for x in rr if (x in ARGREGS or x in FARGREGS) and x not in done); done.update(ww)
         while k < len(ws):
             pc, w = ws[k]; r, wr, kind = gpr_rw(w)
             if kind == 'unknown': break
@@ -189,7 +219,7 @@ class RegFlow:
                 if not (a <= t < a + 4 * len(ws)):
                     see(self.passed_on(t, depth + 1), set())
                     if kind == 'j': break
-                    done.update(ARGREGS)
+                    done.update(ARGREGS); done.update(FARGREGS)
             if kind in ('jr', 'jalr'): break
             if w >> 26 == 4 and (w >> 16) & 0x3FF == 0:                    # b (beq zero,zero): go on at its target
                 t = pc + 4 + (((w & 0xFFFF) ^ 0x8000) - 0x8000) * 4
@@ -198,42 +228,49 @@ class RegFlow:
             k += 2
         self.memo[a] = used
         return used
-    def void_results(self, a, void_names, returns_value):
-        """callees in void_names whose v0 this function uses after the call: read before written, or returned (jr ra) by a
-        function whose C returns a value"""
+    def result_uses(self, a, kinds, own):
+        """[(callee, reg)]: a call whose result register this function uses although the callee's C does not return it there:
+        v0 (reg 2) after a callee whose C returns void or float, f0 (32) after one returning void or a non-float. kinds:
+        {name: 'void' | 'int' | 'float'} (double counts as int: soft double, in v0); own: this function's kind (its jr ra
+        returns v0 or f0). Read before written on the fall-through path; delay slots run first; a b/j ends the path."""
         out, ws = [], self.words(a)
         for k, (pc, w) in enumerate(ws):
             if gpr_rw(w)[2] != 'jal': continue
             callee = self.name.get(((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2))
-            if callee not in void_names: continue
-            i = k + 2
-            while i < len(ws):
-                r2, wr2, kind2 = gpr_rw(ws[i][1])
-                if 2 in r2: out.append(callee); break
-                if kind2 == 'unknown' or 2 in wr2 and kind2 is None: break
-                if kind2 is None: i += 1; continue
-                # a jump or branch: its delay slot runs first (for a branch-likely only when taken: a read there still counts)
-                rd, wd, _ = gpr_rw(ws[i + 1][1]) if i + 1 < len(ws) else (set(), set(), None)
-                if 2 in rd: out.append(callee); break
-                likely = ws[i][1] >> 26 in (0x14, 0x15, 0x16, 0x17) or ws[i][1] >> 26 == 1 and (ws[i][1] >> 16) & 0x1F in (2, 3, 0x12, 0x13)
-                if kind2 == 'jr':
-                    if returns_value and 2 not in wd: out.append(callee)
-                    break
-                uncond = kind2 == 'j' or ws[i][1] >> 26 == 4 and (ws[i][1] >> 16) & 0x3FF == 0   # (b: beq zero,zero)
-                if kind2 in ('jal', 'jalr') or uncond or 2 in wd and not likely: break       # (code after a b/j is another path)
-                i += 2
+            if callee not in kinds: continue
+            for reg, ok in ((2, 'int'), (F0, 'float')):
+                if kinds[callee] == ok: continue
+                i = k + 2
+                while i < len(ws):
+                    r2, wr2, kind2 = gpr_rw(ws[i][1])
+                    if reg in r2: out.append((callee, reg)); break
+                    if kind2 == 'unknown' or reg in wr2 and kind2 is None: break
+                    if kind2 is None: i += 1; continue
+                    rd, wd, _ = gpr_rw(ws[i + 1][1]) if i + 1 < len(ws) else (set(), set(), None)
+                    if reg in rd: out.append((callee, reg)); break
+                    likely = ws[i][1] >> 26 in (0x14, 0x15, 0x16, 0x17) or ws[i][1] >> 26 == 1 and (ws[i][1] >> 16) & 0x1F in (2, 3, 0x12, 0x13)
+                    if kind2 == 'jr':
+                        if own == ok and reg not in wd: out.append((callee, reg))
+                        break
+                    uncond = kind2 == 'j' or ws[i][1] >> 26 == 4 and (ws[i][1] >> 16) & 0x3FF == 0
+                    if kind2 in ('jal', 'jalr') or uncond or reg in wd and not likely: break
+                    i += 2
         return sorted(set(out))
+    def void_results(self, a, void_names, returns_value):
+        """callees in void_names whose v0 this function uses after the call (result_uses, v0 only)"""
+        return sorted({c for c, r in self.result_uses(a, {n: 'void' for n in void_names}, 'int' if returns_value else 'void') if r == 2})
 
 def passthrough_census(syms, funcs):
     """funcs: {name: (ret, params)} as the harness compiles them (patches applied): the pass-through findings, as text lines"""
-    rf, found = RegFlow(syms, {n: sum(1 for p in params if not is_float(ptype(p))) for n, (_, params) in funcs.items()}), []
+    rf, found = RegFlow(syms, {n: (sum(1 for p in params if not is_float(ptype(p))), sum(1 for p in params if is_float(ptype(p))))
+                               for n, (_, params) in funcs.items()}), []
     voids = {n for n, (ret, _) in funcs.items() if ret == 'void'}
     for n, (ret, params) in sorted(funcs.items()):
         if n not in syms: continue
-        nint = sum(1 for p in params if not is_float(ptype(p)))
-        extra = sorted(x for x in rf.entry_args(syms[n][0]) if x >= 4 + nint)
-        if extra: found.append('%s reads %s on entry but its C declares %d integer parameter%s' % (
-            n, ','.join(REGNAMES[x - 4] for x in extra), nint, '' if nint == 1 else 's'))
+        nint, nflt = rf.nparams[n]
+        extra = sorted(x for x in rf.entry_args(syms[n][0]) if 4 + nint <= x < 12 or x >= 44 + nflt)
+        if extra: found.append('%s reads %s on entry but its C declares %d integer and %d float parameters' % (
+            n, ','.join(regname(x) for x in extra), nint, nflt))
         for c in rf.void_results(syms[n][0], voids, ret != 'void'):
             found.append('%s uses the result of %s, which its C declares void' % (n, c))
     return found
