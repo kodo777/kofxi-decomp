@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 83.5%: loop 1 is g_3d33d0[i] i=1..8 (real table, shared with practice_updateInputComposer; same code as g_3d33d2[i-1]); u16 param + explicit table ptr t assigned before p fixes loop-2 lui order (t then p) but loses the andi hoist (79.8%); locals mask/id declared first hoist andi too early + extra andi in loop 2; remaining: hoist andi 0xffff/0xff after g_1dde891 store, drop loop-1 nop, target nop after p++ in loop 2; next: u16 param + t pointer + locals, pragma sweep (opt_propagation off / opt_common_subs off) */
+/* NON-MATCHING best attempt: best 83.5%: parked 2026-12-14: int locals mask=arg&0xffff,id=arg&0xff (75.8%) fix both odd nops (loop-1 nop gone, loop-2 nop after p++ present) and the andi register pair a2/a1, but both andi schedule before the g_1dde891 store (target: after it, interleaved with lui 892) whether assigned in declarations or after the g_1dde891=0 statement -> source position is ignored: rule 2/3 (andi uncovers/has height via loop uses) beats statement order before colouring, so the andi must lose height or be created later (e.g. computed inside a block/after li i). Loop-2 lui order still p before table (rule: tie keeps statement order; table addr is created by the for-loop, after p). Next: int locals + explicit table pointer t assigned before p; pragma opt_propagation off / opt_common_subs off with the int-locals form */
 #include "symbols.h"
 
 /* FUN_0033c460 0x33C460, 176 bytes
@@ -14,21 +14,25 @@ void FUN_0033c460(int arg)
 {
     int i;
     unsigned char *p;
+    int mask;
+    int id;
 
     g_1dde890 = 0;
     g_1dde891 = 0;
+    mask = arg & 0xffff;
+    id = arg & 0xff;
     g_1dde892 = 0;
     g_1dde893 = 0;
     g_1dde894 = 0;
     g_1dde895 = 0;
     for (i = 1; i < 9; i++) {
-        if ((unsigned char)arg == g_3d33d0[i]) {
+        if (id == g_3d33d0[i]) {
             g_1dde890 = i;
         }
     }
     p = &g_1dde891;
     for (i = 0; i < 7; i++) {
-        if ((unsigned short)arg & g_3d33b8[i]) {
+        if (mask & g_3d33b8[i]) {
             *p++ = i;
         }
     }
