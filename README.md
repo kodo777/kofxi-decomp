@@ -1,3 +1,5 @@
+WIP, below needs to be edited so it's not slop.
+
 # KOF XI matching decompilation
 
 A matching decompilation of *The King of Fighters XI* for the PlayStation 2 (`SLPS_256.60`, NTSC-J, VER 1.03): C source that
