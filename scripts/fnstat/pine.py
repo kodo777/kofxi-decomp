@@ -3,7 +3,8 @@ Protocol: request = u32 total size (LE, includes itself) + commands (opcode byte
 + each command's answer in order. Opcodes: Read8..Read64 = 0..3 (u32 addr), Write8..Write64 = 4..7 (u32 addr + value), Version = 8,
 Title = 0xB, ID = 0xC, Status = 0xF (0 running, 1 paused, 2 shutdown). PCSX2 caps a request at 650000 bytes and a reply at 450000.
 Socket: $XDG_RUNTIME_DIR/pcsx2.sock (pcsx2.sock.<slot> for another slot); the flatpak also exposes it under
-$XDG_RUNTIME_DIR/app/net.pcsx2.PCSX2/. Read-only use plus single-word mailbox writes (scripts/fnstat/fnstat.py)."""
+$XDG_RUNTIME_DIR/app/net.pcsx2.PCSX2/. Read-only use plus single-word mailbox writes (scripts/fnstat/fnstat.py).
+PCSX2 serves one connection at a time (a second one gets no answer while the first is open): one Pine per process."""
 import os, socket, struct
 
 READ8, READ16, READ32, READ64, WRITE8, WRITE16, WRITE32, WRITE64, VERSION, TITLE, ID, STATUS = 0, 1, 2, 3, 4, 5, 6, 7, 8, 0xB, 0xC, 0xF
@@ -32,6 +33,10 @@ class Pine:
                     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.settimeout(TIMEOUT); s.connect(p); self.s, self.path = s, p; return
             except OSError: continue
         raise ConnectionError('no PCSX2 PINE socket (enable PINE in PCSX2 settings; tried %s)' % ', '.join(c for c in cands if c))
+
+    def close(self):
+        try: self.s.close()
+        except OSError: pass
 
     def _xfer(self, body, reply_len):
         self.s.sendall(struct.pack('<I', len(body) + 4) + body)

@@ -77,7 +77,9 @@ def cmd_run(path, args):
     bd = os.path.join(F.OUT, 'batch-' + time.strftime('%Y%m%d-%H%M%S')); os.makedirs(bd)
     p = F.pine(pargs)
     print('PCSX2: %s; %d targets; results in %s' % (p.title(), len(rows), os.path.relpath(bd, F.ROOT)))
-    with F.soft_sigint(): return run_rows(rows, bd, p, pargs, timeout, args)
+    try:
+        with F.soft_sigint(): return run_rows(rows, bd, p, pargs, timeout, args)   # one connection for the whole batch (F.session)
+    finally: p.close()
 
 def run_rows(rows, bd, p, pargs, timeout, args):
     log = open(os.path.join(bd, 'captures.tsv'), 'w')
@@ -87,14 +89,14 @@ def run_rows(rows, bd, p, pargs, timeout, args):
         if not os.path.exists(os.path.join(F.OUT, name, 'hook.json')):
             print('   NOT BUILT (batch.py build on the host)'); log.write('%s\t\tNOT BUILT\n' % name); continue
         m = F.load_meta(name)
-        r, out = quietly(F.cmd_install, name, pargs)
+        r, out = quietly(F.cmd_install, name, pargs, p)
         if r not in (None, 0):
             print('   install failed: %s' % out.strip().splitlines()[-1]); log.write('%s\t\tINSTALL FAILED\n' % name); continue
         try:
             for k in range(t['count']):
                 while time.strftime('%Y%m%d-%H%M%S') == getattr(cmd_run, 'last', ''): time.sleep(0.1)   # one directory per second
                 F.checkpoint()
-                r, out = quietly(F.cmd_capture, name, pargs + t['capture'] + ['--no-noise', '--timeout', timeout])
+                r, out = quietly(F.cmd_capture, name, pargs + t['capture'] + ['--no-noise', '--timeout', timeout], p)
                 cmd_run.last = time.strftime('%Y%m%d-%H%M%S')
                 d = next((l.split('compare ')[-1].strip() for l in out.splitlines() if 'compare on the host' in l), None)
                 if not d:

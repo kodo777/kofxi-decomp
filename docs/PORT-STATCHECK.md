@@ -88,21 +88,30 @@ on, and Ctrl-C releases the EE and restores the function. The report (`build/fns
 - **Host route.** `pine.py` now also tries PCSX2's socket from the host through `/proc/<pid>/root/run/user/<uid>/pcsx2.sock` of a
   running `pcsx2-qt`. If that connects, run everything on the host:
   `python3 -I scripts/fnstat/batch.py run`.
-- **The host route connects** (batch-20261213-005650): `batch.py run` printed the PCSX2 title and reached `[1/26]`, and the
-  install went through, which needs a working socket. That run then hung; see the next section.
-- **Fallback.** Inside the sandbox, `batch.py run --no-compare` (the images stay, about 64 MB per capture). Then on the host,
-  `batch.py report build/fnstat/batch-<stamp>` compares them and deletes the images of MATCH and NOTHING TESTED captures.
+- **The host route works**, as long as it uses one connection. On 2026-12-13, a process read titles, the 26 entries and
+  the mailbox through `/proc/<pid>/root`.
+- **PCSX2 serves one PINE client at a time.** Checked on the running game: while connection A is open, connection B gets no answer
+  (5 s timeout), and B is answered at once after A closes. `batch.py` used to open its own connection, then `cmd_install` and
+  `cmd_capture` opened another each. A command run on its own has one connection, which is why the single-target run of 12-10
+  worked. Now there is one connection per process: `batch.py` passes its connection to install, capture and uninstall
+  (`fnstat.session`), and the selftest's fake server serves one client at a time.
 
 ### The 2026-12-13 hang (fixed)
 
 `batch.py run` on the host sat on `[1/26] actor_stepMoveVector --moving` for a whole Arcade game. There was no capture, the 120 s
-timeout never fired, and PCSX2 ran at about 22 FPS instead of 60. PCSX2 was not running when this was looked at, so the hook counts
-of that run are unknown. The causes, read from the code and reproduced against the fake EE:
+timeout never fired, and PCSX2 ran at about 22 FPS instead of 60.
+
+**The cause, found later the same day:** `cmd_install` waited for an answer on a second PINE connection (see above). The socket
+had no timeout then, so it blocked for good. The hook was never installed: after two later failed runs, all 26 entries held the
+original code and the mailbox was zero. So the 22 FPS did not come from our hook, and its cause is unknown.
+
+The first diagnosis, below, was wrong about that run, but the bugs it found are real, are reproduced against the fake EE, and stay
+fixed:
 - **No timeout while calls keep coming.** `take_call` checked the deadline only while it waited for a call. A function that runs
   every frame always had one waiting, so a search whose calls were all rejected ended only at `--max-calls 20000`.
-- **The slowdown.** `--moving` was tested in Python: every rejected call parked the EE through about 20 PINE round trips.
-- **Probably why nothing qualified.** After a rejected call, the rest of that frame's calls ran before the hook was re-armed. In
-  practice the search kept seeing the same (first) call of each frame, an object that did not move.
+- **A slowdown.** `--moving` was tested in Python: every rejected call parked the EE through about 20 PINE round trips.
+- **Biased sampling.** After a rejected call, the rest of that frame's calls ran before the hook was re-armed, so the search
+  could keep seeing the same (first) call of each frame.
 - **A Ctrl-C bug on the way out.** `cmd_run` closed its log and then flushed it, so every Ctrl-C of a batch ended in a
   `ValueError` traceback (the EE had been released by then).
 

@@ -394,6 +394,17 @@ def pine(args):
     slot = int(opt(args, '--slot', '28011'))
     return P.Pine(slot=slot, path=opt(args, '--socket', None))
 
+class session:
+    """the PINE connection for one command: the caller's (batch.py passes its own, kept open) or a new one, closed at the end.
+    PCSX2 serves one client at a time: a second connection opened while one is open gets no answer until the first closes
+    (2026-12-13, checked on the running game), so a process must never hold two."""
+    def __init__(self, args, p=None): self.args, self.p, self.own = args, p, p is None
+    def __enter__(self):
+        if self.own: self.p = pine(self.args)
+        return self.p
+    def __exit__(self, *e):
+        if self.own: self.p.close()
+
 def opt(args, k, dflt):
     return args[args.index(k) + 1] if k in args else dflt
 
@@ -402,8 +413,11 @@ def load_meta(name):
     if not os.path.exists(p): die('no %s: run `fnstat.py build %s` on the host first' % (os.path.relpath(p, ROOT), name))
     return json.load(open(p))
 
-def cmd_install(name, args):
-    m = load_meta(name); p = pine(args)
+def cmd_install(name, args, p=None):
+    with session(args, p) as p: return install(name, args, p)
+
+def install(name, args, p):
+    m = load_meta(name)
     print('PCSX2: %s (status %d)' % (p.title(), p.status()))
     a, cave, code = m['addr'], m['cave'], m['code']
     entry = [p.read32(a), p.read32(a + 4)]
@@ -436,8 +450,11 @@ def write_entry(p, a, words):
     if a % 8 == 0: p.write64(a, words[0] | words[1] << 32)
     else: p.write32(a + 4, words[1]); p.write32(a, words[0])
 
-def cmd_uninstall(name, args):
-    m = load_meta(name); p = pine(args); a = m['addr']
+def cmd_uninstall(name, args, p=None):
+    with session(args, p) as p: return uninstall(name, args, p)
+
+def uninstall(name, args, p):
+    m = load_meta(name); a = m['addr']
     if p.read32(m['cave'] + M_STATE) in (1, 3): die('the EE is parked in the hook: finish or abort the capture first')
     p.write32(m['cave'] + M_ARM, 0); write_entry(p, a, m['entry_orig'])
     print('restored 0x%X' % a)
@@ -561,11 +578,11 @@ def filter_offsets(m, args):
         die('--nonzero: at most %d offsets (with --moving\'s 4 counted), each > 0, < 0x10000 and word aligned' % NFILT)
     return offs
 
-def cmd_capture(name, args):
-    with soft_sigint(): return capture(name, args)
+def cmd_capture(name, args, p=None):
+    with soft_sigint(), session(args, p) as p: return capture(name, args, p)
 
-def capture(name, args):
-    m = load_meta(name); p = pine(args); cave = m['cave']
+def capture(name, args, p):
+    m = load_meta(name); cave = m['cave']
     if p.read32(m['addr']) != m['entry_hook'][0]: die('hook not installed (fnstat.py install %s)' % name)
     if p.read32(cave + M_STATE) != 0: die('mailbox state is %d, not idle' % p.read32(cave + M_STATE))
     p.write32(cave + M_A0, int(opt(args, '--a0', '0'), 0))
@@ -853,7 +870,10 @@ def cmd_selftest():
     lock = threading.Lock()
     def accept():
         while True:
-            c, _ = srv.accept(); threading.Thread(target=serve, args=(c,), daemon=True).start()
+            c, _ = srv.accept()     # one client at a time, like PCSX2: the next connection waits until this one closes
+            try: serve(c)
+            except OSError: pass
+            finally: c.close()
     def serve(c):
         while True:
             hdr = c.recv(4, socket.MSG_WAITALL)
@@ -889,6 +909,12 @@ def cmd_selftest():
     # install writes into img (the function entry) and mem (the cave)
     a = ['--socket', sock]
     cmd_install(name, a)
+    import pine as P
+    A = P.Pine(path=sock); A.title(); B = P.Pine(path=sock); B.s.settimeout(1)
+    try: B.title(); served = True
+    except ConnectionError: served = False
+    A.close(); B.close()
+    checks0 = [('fake PINE: 2nd connection unserved (as PCSX2)', not served)]
     def run(f, *x):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): rc = f(*x)
@@ -896,7 +922,7 @@ def cmd_selftest():
     def last_capture():
         caps = sorted(x for x in os.listdir(os.path.join(OUT, name)) if re.match(r'\d{8}-\d{6}$', x))
         return os.path.join(OUT, name, caps[-1])
-    checks = []
+    checks = checks0
     _, out = run(cmd_capture, name, a + ['--survey', '4'])
     checks.append(('survey lists both actors', 'a0=01E00000' in out and 'a0=01E01000' in out and '2 distinct a0' in out))
     st['plant'] = True; time.sleep(1.1)                     # (capture directories are named by the second)
