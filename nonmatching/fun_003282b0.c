@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.1%: parked retry 2026-11-26: opt_common_subs off pragma alone on the saved attempt = 62.8% (same 72-byte length, but q is copied to a5 and sum is masked into a2 directly); p->x/p->y copied into locals first = 77.1% (no change); static inline helper taking the ushort sum + p,q = 77.1% (inlined into identical code). Target evaluates sum into a0 and q18/p2 into v1/v0 and moves them, so the args look like temps made before the call. Not tried: pragma + inline helper, pragma + int prototype with an (unsigned short) cast, K&R call, q/p as the same struct type */
+/* NON-MATCHING best attempt: best 77.1%: parked tier 2026-12-14: not a scheduler (group E) difference: the load order is close, the rest is register coalescing. Target puts sum in a0 and q->a/p->y in v1/v0 then moves them to a0/a1; ours colours q->a straight into a0 and saves p in a6. So the scheduler rule (statement order/height) is not what is broken. Tried: opt_propagation off pragma on the inline-helper attempt = 77.1% (identical); funcs.h int prototype + (unsigned short) cast on the sum = 63.1% (72 bytes but q->a goes a2->a0, p->y via a6); sum/p->y/q->a as ushort locals in target load order = 77.1% (identical). Still not tried: K&R call, q/p as the same struct type, permuter on the 77.1% saved form */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define director_createSpriteTask FUN_003239e0_shared_h
 #include "symbols.h"
@@ -21,13 +21,11 @@ typedef struct {
 extern void director_createSpriteTask(unsigned short a0, unsigned short a1, unsigned short a2, unsigned short a3, unsigned short a4, short a5);
 
 /* FUN_003282b0 0x3282B0, 80 bytes */
-static inline void call3282(unsigned short sum, Pt3282 *p, Obj3282 *q)
-{
-    director_createSpriteTask(q->a, p->y, sum, q->d, q->e, q->b);
-}
-
 int FUN_003282b0(Pt3282 *p, Obj3282 *q)
 {
-    call3282(p->x + q->c, p, q);
+    unsigned short sum = p->x + q->c;
+    unsigned short y = p->y;
+    unsigned short a = q->a;
+    director_createSpriteTask(a, y, sum, q->d, q->e, q->b);
     return 2;
 }
