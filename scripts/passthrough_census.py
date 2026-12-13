@@ -11,7 +11,8 @@ counted recursively; no control flow, so these are candidates to read, not proof
   reads      a function reads an argument register (a0..t3, f12..f19) on entry beyond the parameters its C declares, and a
              caller sets it (linear scan plus CFG liveness, RegFlow.live_args)
   uninit-local  the same, but no direct caller sets the register: an uninitialized local in the original or an impossible
-             path (informational, not gated by --check)
+             path. The port needs PORT_UNINIT(value) on that local (include/port.h; the value the PS2 has there, or 0 for an
+             impossible path): with one in the function the finding becomes uninit-marked (not gated by --check)
   void-used  a function uses v0 or f0 after calling a function whose C definition is void (or returns it)
   type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
@@ -20,6 +21,13 @@ counted recursively; no control flow, so these are candidates to read, not proof
   (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
+Port checklist (what each kind asks of the C; include/port.h):
+  reads / short-call / decl-short-call   pass the argument (the real parameter); or PORT_FIX/PORT_ONLY with the PS2 value
+  void-used / type-used / ret-kind       the real return type; or PORT_RETURN / PORT_TYPE + PORT_ONLY(return)
+  uninitialized local read (uninit-local) PORT_UNINIT(x) on the local: x = what the PS2 has in that register there
+                                         (trace the callers; port_regT0 for a t0 value set by an earlier call), or 0
+                                         for a path that cannot run; say which in a comment
+  decl-mismatch                          read both; harmless when a stub is called with extra arguments
 Output: one line per finding (unit, function, kind, detail), then counts; a full run also writes build/passthrough/census.tsv. docs/PORT-STATCHECK.md 'Register pass-through'."""
 import os, re, sys
 
@@ -159,7 +167,7 @@ def main(argv):
                 junk = [x for x in extra if x not in real]
                 if real: found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer and %d float parameters' % (
                     ','.join(F.regname(x) for x in real), nint(params), nflt(params))))
-                if junk: found.append((d, f, n, 'uninit-local', '%s live on entry on some path, but no caller sets it (%s): an '
+                if junk: found.append((d, f, n, 'uninit-marked' if 'PORT_UNINIT' in body else 'uninit-local', '%s live on entry on some path, but no caller sets it (%s): an '
                     'uninitialized local in the original, or an impossible path' % (','.join(F.regname(x) for x in junk),
                     ' '.join('%s=%s' % (F.regname(x), ','.join(sorted(set(held[x])))) for x in junk))))
             for c, reg in rf.result_uses(a, kinds, kinds.get(n, 'int')):
@@ -237,13 +245,13 @@ def main(argv):
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
     if '--check' in argv:
         def subject(k, txt):
-            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
+            return txt.split()[0] if k in ('reads', 'uninit-local') else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
-        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k not in ('decl-mismatch', 'uninit-local')}
+        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k not in ('decl-mismatch', 'uninit-marked')}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')

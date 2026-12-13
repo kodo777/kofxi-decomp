@@ -9,7 +9,12 @@
      PORT_ONLY(x)    an expression, argument or keyword only the native build has (empty under CodeWarrior), e.g.
                      `PORT_ONLY(return) f(a);` for a void function whose callers read the v0 that f left.
      PORT_TYPE(t)    a return type: void under CodeWarrior (the original is void and its callers read v0 anyway), t in
-                     the native build. */
+                     the native build.
+     PORT_UNINIT(x)  the initializer of a local the original reads uninitialized on some path (`int v PORT_UNINIT(0);`):
+                     x is what the PS2 has in that register there, or 0 for a path that cannot run. The census
+                     (scripts/passthrough_census.py, kind uninit-local) fails --check on such a read without one.
+     port_regT0      native stand-in for t0 where an uninitialized local lives in it: set by the functions whose t0 on
+                     return is read that way (each says so), read through PORT_UNINIT. Weak, so every unit may define it. */
 #ifndef PORT_H
 #define PORT_H
 #ifdef __MWERKS__
@@ -17,10 +22,13 @@
 #define PORT_FIX(...)
 #define PORT_ONLY(x)
 #define PORT_TYPE(t) void
+#define PORT_UNINIT(x)
 #else
 #define PORT_RETURN(x) return (x);
 #define PORT_FIX(...) __VA_ARGS__
 #define PORT_ONLY(x) x
 #define PORT_TYPE(t) t
+#define PORT_UNINIT(x) = (x)
+__attribute__((weak)) void *port_regT0;
 #endif
 #endif

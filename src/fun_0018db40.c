@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 typedef struct Mem18de { char pad[0x10]; struct Mem18de2 *p10; } Mem18de;
 struct Mem18de2 { char pad[0xdc]; int flags; };
 #include "practice.h"
@@ -23,9 +24,13 @@ int actor_getCharFrameAttrEntry(unsigned char a, unsigned char b);
 unsigned char *actor_getCharBattleTableEntry(unsigned char a, unsigned char b, unsigned char c);
 
 /* desc: Returns the indexed sub-script table from the character resource, chosen by the class flags. */
+/* p is read uninitialized (t0) when flags has none of 0x8300, 0x600C00, 0x1803000: a bug in the original. What the PS2
+   has there, traced through every path of the three callers of actor_setAnimSubScript (2026-12-13, docs/PORT-STATCHECK.md
+   'Uninitialized locals'): 0 from bullet_startPendingAttackAnim (the t argument of actor_getAnimFrameAttr), s_361f50 from
+   actor_startPartnerAnim and actor_startExtraAnim (actor_getAnimAttrType leaves t0 just past its table's initializer). */
 unsigned short *actor_getCharSubScriptTable(unsigned int flags, unsigned short idx, unsigned char sub) {
     unsigned char k = g_charSlot[idx];
-    unsigned short *p;
+    unsigned short *p PORT_UNINIT(port_regT0);
     unsigned int v;
     if (flags & 0x8300) {
         p = (unsigned short *)g_charRes[k].f60;
@@ -203,6 +208,7 @@ unsigned char actor_getAnimFrameAttr(int f, int id, int idx, int off, int t)
 {
     unsigned short *p;
     int o;
+    PORT_FIX(port_regT0 = (void *)t;)   /* t arrives in t0 and nothing here writes t0: the caller sees it after the call */
     switch (t & 0xff) {
     case 0:
         if (f & 0x8300) {
