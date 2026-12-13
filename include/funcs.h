@@ -380,7 +380,7 @@ int fx_paramLoadNone(void);                                                     
 int fx_paramLoadUnit(int, float *, int);                                                       /* 0x161CF0 */
 int fx_paramLoadFixed88(unsigned short *, float *, unsigned char);                                /* 0x161D40 */
 int fx_paramLoadVelAccel(short *, int *, unsigned char);                                           /* 0x161DB0 */
-void aft_createCtrlTask(int, int);                                                               /* 0x161ED0 */
+Task *aft_createCtrlTask(int, int);                                                               /* 0x161ED0 */
 void aft_ghostTask(unsigned char *);                                                        /* 0x162940 */
 void FUN_00162b30(unsigned char *);                                                        /* 0x162B30 */
 void aft_ghostFadeTask(unsigned char *);                                                        /* 0x162C20 */
@@ -1039,7 +1039,7 @@ void *mem_setBlocks32(void *, int, int);                                        
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
 int pad_getScene06RequestStub(void);                                                                    /* 0x19F6C0 */
 int FUN_0019f6d0(void);                                                                    /* 0x19F6D0 */
-void pad_getCoinEventStub(void);                                                                   /* 0x19F710 */
+int pad_getCoinEventStub(void);                                                                    /* 0x19F710 */
 void FUN_0019f730(void);                                                                   /* 0x19F730 */
 void sys_softResetStub(void);                                                                   /* 0x19F770 */
 int actor_scaleChallengeDamage(int, int);                                                                /* 0x19FD20 */
@@ -1134,7 +1134,7 @@ void FUN_00205800(int, int);                                                    
 int FUN_00205860(int, int);                                                                /* 0x205860 */
 void FUN_00205c30(int, int *, int *);                                                      /* 0x205C30 */
 void FUN_00205d60(unsigned char, unsigned char);                                           /* 0x205D60 */
-void FUN_002062c0(int);                                                                    /* 0x2062C0 */
+int FUN_002062c0(int);                                                                     /* 0x2062C0 */
 void FUN_00206490(void);                                                                   /* 0x206490 */
 void FUN_002064e0(void);                                                                   /* 0x2064E0 */
 void FUN_00206530(void);                                                                   /* 0x206530 */
@@ -1384,7 +1384,7 @@ int stage_setSideFlag(int, int);                                                
 unsigned char stage_getCombinedSideFlags(void);                                                          /* 0x31F480 */
 void cam_resetScroll(void);                                                                /* 0x31F610 */
 int cam_getScrollStepY(int);                                                                     /* 0x31FB40 */
-void cam_getMidpointScrollStepX(void);                                                                   /* 0x31FD50 */
+long cam_getMidpointScrollStepX(void);                                                                   /* 0x31FD50 */
 void cam_clampScrollX(void);                                                               /* 0x31FE00 */
 void cam_clampScrollY(void);                                                               /* 0x31FE50 */
 int cam_getScrollXModePriority(int);                                                                     /* 0x31FEA0 */

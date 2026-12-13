@@ -9,7 +9,7 @@ counted recursively; no control flow, so these are candidates to read, not proof
   void-used  a function uses v0 after calling a function whose C definition is void (or returns it)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
-Output: one line per finding (unit, function, kind, detail), then counts. docs/PORT-STATCHECK.md 'Register pass-through'."""
+Output: one line per finding (unit, function, kind, detail), then counts; a full run also writes build/passthrough/census.tsv. docs/PORT-STATCHECK.md 'Register pass-through'."""
 import os, re, sys
 
 sys.dont_write_bytecode = True
@@ -53,7 +53,7 @@ def main(argv):
     syms = F.symbols()
     dirs = ['src'] if '--src-only' in argv else ['nonmatching'] if '--nonmatching-only' in argv else ['src', 'nonmatching']
     only = {a for a in argv[1:] if not a.startswith('--')}
-    units = [(d, f) for d in dirs for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.c')]
+    units = [(d, f) for d in ('src', 'nonmatching') for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.c')]
     alldefs = {}                                  # name -> (ret, params), src first
     perunit = {}
     for d, f in units:
@@ -64,7 +64,7 @@ def main(argv):
     rf = F.RegFlow(syms, {n: nint(params) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
     found = []
     for (d, f), ds in perunit.items():
-        if only and f[:-2] not in only and f not in only: continue
+        if d not in dirs or only and f[:-2] not in only and f not in only: continue   # (definitions always come from both)
         for n, ret, params, body in ds:
             if n not in syms or not syms[n][1]: continue
             a = syms[n][0]
@@ -83,8 +83,12 @@ def main(argv):
                 if short:
                     found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry' % (
                         c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)))))
-    for d, f, n, k, txt in sorted(found):
-        print('%s/%s\t%s\t%s\t%s' % (d, f, n, k, txt))
+    lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
+    for l in lines: print(l)
+    if not only:                                  # the full census is kept in build/ (a partial run does not overwrite it)
+        os.makedirs(os.path.join(ROOT, 'build', 'passthrough'), exist_ok=True)
+        with open(os.path.join(ROOT, 'build', 'passthrough', 'census.tsv' if dirs == ['src', 'nonmatching'] else 'census-%s.tsv' % dirs[0]), 'w') as fh:
+            fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
     kinds = {}
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')

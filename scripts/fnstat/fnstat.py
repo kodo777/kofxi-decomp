@@ -196,10 +196,22 @@ class RegFlow:
             if gpr_rw(w)[2] != 'jal': continue
             callee = self.name.get(((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2))
             if callee not in void_names: continue
-            for pc2, w2 in ws[k + 2:]:
-                r2, wr2, kind2 = gpr_rw(w2)
-                if 2 in r2 or (kind2 == 'jr' and returns_value): out.append(callee); break
-                if 2 in wr2 or kind2 in ('jal', 'jalr', 'jr', 'j', 'unknown'): break
+            i = k + 2
+            while i < len(ws):
+                r2, wr2, kind2 = gpr_rw(ws[i][1])
+                if 2 in r2: out.append(callee); break
+                if kind2 == 'unknown' or 2 in wr2 and kind2 is None: break
+                if kind2 is None: i += 1; continue
+                # a jump or branch: its delay slot runs first (for a branch-likely only when taken: a read there still counts)
+                rd, wd, _ = gpr_rw(ws[i + 1][1]) if i + 1 < len(ws) else (set(), set(), None)
+                if 2 in rd: out.append(callee); break
+                likely = ws[i][1] >> 26 in (0x14, 0x15, 0x16, 0x17) or ws[i][1] >> 26 == 1 and (ws[i][1] >> 16) & 0x1F in (2, 3, 0x12, 0x13)
+                if kind2 == 'jr':
+                    if returns_value and 2 not in wd: out.append(callee)
+                    break
+                uncond = kind2 == 'j' or ws[i][1] >> 26 == 4 and (ws[i][1] >> 16) & 0x3FF == 0   # (b: beq zero,zero)
+                if kind2 in ('jal', 'jalr') or uncond or 2 in wd and not likely: break       # (code after a b/j is another path)
+                i += 2
         return sorted(set(out))
 
 def passthrough_census(syms, funcs):
