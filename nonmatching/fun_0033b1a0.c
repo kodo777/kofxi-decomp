@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 77.9%: control flow now matches. Fixes: 'return;' after the then-switch gives the unthreaded join 'b end; nop' at 0x33B3EC plus beqz/b-join default and bnezl-to-epilogue (75.1->76.1); then 'case 0: break;' first in the else-switch no longer loses it (->77.9). opt_repositioncode on (optsweep hint) reorders blocks: 17.2% by objdiff, do not use. Left: case 2 extra 'andi a0,a1,0xff' (target passes the 1/2 register straight to pause_open after sb g_9e95c0; untried: unsigned char local v, pause_open(g_9e95c0 = side?2:1)); side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side); case 0/3 scheduling of g_sides+0x3/+0x14d address pairs and the g_9e8af0/af2/af4 stores */
+/* NON-MATCHING best attempt: best 78.6%: case 2 fixed by 'int v = side ? 2 : 1; g_9e95c0 = v; pause_open(v);' (target reuses the li a0,2 of the switch compare; no andi; size now 832 = target) 77.9->78.6. Control flow and delay slots all match the D rule now (no remaining branch-likely/moved/copied slot difference). Left: register allocation and scheduling only: side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side, ours s4=q s0=off s2=p s3=side), case 3 order of the g_9e8b12 store vs the side*12 address calc for g_9e8af0/af2/af4, case 0 g_sides+0x3/+0x14d address pair order. An explicit 'int off = side*0x4b4' plus declaration order q,c,off,p in case 3 gave byte-identical output (no effect). Some of this may be stack residue (residue probe 2026-12-11). Untried: permuter on the register/scheduling residue, side copied to a local, other = side==0 */
 #include "symbols.h"
 #include "../include/scene.h"
 #include "../include/practice.h"
@@ -14,7 +14,6 @@ extern int g_1dde8b0;
 extern unsigned char g_1dde888;
 extern int g_9bda48;
 extern char s_404b90[];
-extern void menu_closeBarsTask(void);
 extern void FUN_00127120(void *, void *, int);
 extern void pause_open(int);
 
@@ -40,16 +39,18 @@ void practice_handleSelectButton(int side)
             return;
         case 3:
             if (g_9bd590 == 0) {
-                unsigned char c;
-                unsigned short *p;
                 char *q;
+                unsigned char c;
+                int off;
+                unsigned short *p;
                 practice_clearInputPlayFlags(3, other);
                 c = M01(side);
-                *(&g_9e8b11 + side * 0x4b4) = c;
+                off = side * 0x4b4;
+                *(&g_9e8b11 + off) = c;
                 p = (unsigned short *)(g_9cb290 + side * 0xe612 + c * 0x4b2);
-                q = &g_9e8b10 + side * 0x4b4;
+                q = &g_9e8b10 + off;
                 FUN_00127120(q + 4, p + 1, 1200);
-                *(unsigned short *)((char *)&g_9e8b12 + side * 0x4b4) = *p;
+                *(unsigned short *)((char *)&g_9e8b12 + off) = *p;
                 *q = 0;
                 *(&g_9e8af0 + side * 12) = 0;
                 *(short *)((char *)&g_9e8af2 + side * 12) = 0;
@@ -82,10 +83,12 @@ void practice_handleSelectButton(int side)
                 FUN_001272d8(&g_1dde868, 0xff, 11);
             }
             break;
-        case 2:
-            g_9e95c0 = side ? 2 : 1;
-            pause_open(g_9e95c0);
+        case 2: {
+            int v = side ? 2 : 1;
+            g_9e95c0 = v;
+            pause_open(v);
             break;
+        }
         }
     }
 }
