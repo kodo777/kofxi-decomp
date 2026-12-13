@@ -233,7 +233,7 @@ images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (
          Expected: no hit, or t0 = 0 / 0x00361F50 as traced.
       2. g_9b4530 (u8 at 0x009B4530) on each of stages 0..8, after the stage has loaded (memory view, or a PINE Read8):
          any value above 3 means FUN_0032f6e0 passes garbage there, to be recorded in its PORT_UNINIT comments.
-  - **Weekly:** `passthrough_census.py --check` runs in `scripts/test-batch.sh --full` and fails it on a finding not in
+  - **Every test-batch run:** `passthrough_census.py --check` runs in `scripts/test-batch.sh` (quick and full) and fails it on a finding not in
     config/passthrough_known.tsv (accepted findings with their reason: five, all reviewed: an asm-only row, two scan
     artifacts, a dead path, scratch parameters).
   - **The two DIFFERENTs** (`getOpponentDistanceX`, `getHealthDamageScale`) now MATCH. Their inputs are in FLOAT-AUDIT.md
