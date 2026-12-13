@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 98.6%: group D rule not broken: branch layout already identical (case heads beq+nop: the head instruction mtc1 t0 depends on dy computed before the switch, so no branch-likely; inlining (float)(py-y) per case gives 90.2% with beql/xori copies, confirming dy is a pre-switch local). Left is register allocation only: c lhu into a1 not coalesced with cw (lbu flags scheduled after sll in target) and case float coloring (target dy f1, v1-672 f3, g f4, 0.0f f2; ours dy f4, g f2, 0.0f f1). Tried 2026-12-12: top-level fl=p->flags + case fl^=1 (worse, fl to s-reg/stack); block-scoped case floats (worse); g_9b4534 inline without temp (98.6, no change); explicit int c=p->c temp (no change); inline (float)(py-y) (90.2%). Next: permuter on float block only, pragma sweep */
 #include "symbols.h"
+#include "port.h"
 #include "camera.h"
 
 typedef struct S32f6e0 {
@@ -31,11 +32,15 @@ void FUN_0032f6e0(S32f6e0 *p)
     int eh, cw;
     int s1, s6;
     int t1, t3;
-    int s0, s7, s8, a3;
+    /* s0, s7, s8, a3 and fl are set only for g_9b4530 (mode) 0..3: stage_loadShadowParams sets 1 or 3 for stages 9 and
+       up and takes the stage file's value (parameter section 3, +12) below 9. For another value the original passes
+       garbage (a3: what the caller left there; s0/s7/s8: the caller's own). 0 until the per-stage values are read
+       (docs/PORT-STATCHECK.md 'Uninitialized locals'). */
+    int s0 PORT_UNINIT(0), s7 PORT_UNINIT(0), s8 PORT_UNINIT(0), a3 PORT_UNINIT(0);
     int mode;
     int d;
     int v1;
-    int fl;
+    int fl PORT_UNINIT(0);
     int dy;
     float f4, f3, f1;
 

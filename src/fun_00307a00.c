@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "port.h"
 typedef struct Item307a00 {
     char pad[0x20];
     char name[1];
@@ -226,7 +227,7 @@ void stage_parseSection2(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;
-    Node307 *cur;
+    Node307 *cur PORT_UNINIT(0);   /* read uninitialized only if the loop runs after an empty first entry: it cannot */
 
     if (*p != 0) {
         cur = g_nodePool;
@@ -316,7 +317,7 @@ void stage_parseSection5(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;
-    ListNode *cur;
+    ListNode *cur PORT_UNINIT(0);   /* read uninitialized only if the loop runs after an empty first entry: it cannot */
 
     if (*p != 0) {
         cur = g_listPool;
@@ -409,7 +410,7 @@ void stage_parseSection8(unsigned char **arg0)
 {
     unsigned char *p = *arg0;
     unsigned int n = 0;
-    N308480 *cur;
+    N308480 *cur PORT_UNINIT(0);   /* read uninitialized only if the loop runs after an empty first entry: it cannot */
 
     if (*p != 0) {
         cur = g_poolB;

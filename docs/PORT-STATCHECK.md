@@ -211,6 +211,28 @@ images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (
     original (actor_getCharSubScriptTable's p, FUN_0032f6e0's a3) or an impossible path (stage_parseSection2/5/8's cur).
     A port gets garbage there either way, as the original does. A sweep of the 63 parked/deferred/failed rows below 90%
     found no register-level prototype mismatch.
+  - **Uninitialized locals (2026-12-13):** `uninit-local` fails `--check` until the local has `PORT_UNINIT(x)`
+    (include/port.h, empty under CodeWarrior), x being the PS2's value there; marked ones are `uninit-marked`.
+    - actor_getCharSubScriptTable's p (t0), read when flags has none of 0x8300, 0x600C00, 0x1803000 (an original bug).
+      Every path of the three callers of actor_setAnimSubScript was traced (no branch into the stretch, no call in it
+      writes t0 at any depth): bullet_startPendingAttackAnim -> 0 (actor_getAnimFrameAttr's t argument, set in the delay
+      slot, which nothing below writes), so p = 0 and the function returns 0; actor_startPartnerAnim and
+      actor_startExtraAnim -> 0x361F50 = s_361f50 (actor_getAnimAttrType's copy loop leaves t0 just past its 16-byte table
+      initializer at 0x361F40), which the PS2 would read as a sub-script table (`58 00 00 01 00 3f ...`). The port
+      emulates exactly that: port_regT0 is set by those two functions (what they leave in t0 on every call) and p is
+      `PORT_UNINIT(port_regT0)`.
+    - stage_parseSection2/5/8's cur: only on a path that cannot run (the loop needs a non-empty first entry, which sets
+      cur): `PORT_UNINIT(0)`.
+    - FUN_0032f6e0 (parked attempt): s0, s7, s8, a3 and fl are set only for g_9b4530 in 0..3. stage_loadShadowParams
+      sets 1 or 3 for stages 9 and up and copies the stage file's byte (parameter section 3, +12) below 9: `PORT_UNINIT(0)`
+      until those are read.
+    - **Runtime confirmation (PCSX2, not yet run):**
+      1. Debugger (Debug > Open Debugger): breakpoint at 0x0018DB40 with condition `(a0 & 0x1E0BF00) == 0` (none of the
+         three class groups). Play versus matches with strikers/partner attacks and projectiles. A hit: note t0 and the
+         caller (ra of actor_setAnimSubScript, saved in its frame) and step to 0x0018DC0C (v0 = the table returned).
+         Expected: no hit, or t0 = 0 / 0x00361F50 as traced.
+      2. g_9b4530 (u8 at 0x009B4530) on each of stages 0..8, after the stage has loaded (memory view, or a PINE Read8):
+         any value above 3 means FUN_0032f6e0 passes garbage there, to be recorded in its PORT_UNINIT comments.
   - **Weekly:** `passthrough_census.py --check` runs in `scripts/test-batch.sh --full` and fails it on a finding not in
     config/passthrough_known.tsv (accepted findings with their reason: five, all reviewed: an asm-only row, two scan
     artifacts, a dead path, scratch parameters).
