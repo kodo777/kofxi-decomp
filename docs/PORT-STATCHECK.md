@@ -150,8 +150,8 @@ The fixes:
   | rn | 200 of 200 |
   | mx | 200 of 200 |
 
-  So round-toward-zero everywhere is wrong for the soft-double path, as the audit said. The single-precision side gets its test
-  from the batch.
+  **Wrong, corrected 2026-12-13.** The "exact model" assumed the soft double rounds to nearest. It truncates (FLOAT-AUDIT.md
+  section 4), and PCSX2 agreed with rz on all 5 real captures. rz is now the verdict mode; mx stays as the old rule.
 - **Port layer** (`rt/ps2lib.c`). The first library function in C is newlib `rand()` (0x128EF8: a 64-bit LCG, state at
   `(*0x35BDE8)+0xA8`), running on the PS2's own state. This unblocks every RNG user.
 - **Nonmatching callees.** `build --nonmatching F,...` compiles a callee from its `nonmatching/` attempt. The report and the build
@@ -164,3 +164,49 @@ The fixes:
   is appended to the target's own unit copy, where its local types are visible.
 - **Selftest**: 8 checks, PASS. New: a batch run of two `--moving` captures (MATCH, entry restored, images dropped), and the
   `--no-compare` plus `report` path.
+
+## Batch 20261213-134712 and the harness fixes after it
+
+The first full run: MATCH 44, DIFFERENT 7, NOTHING TESTED 5, other 8. After the fixes below, the 11 captures that still had their
+images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (`report.orig.txt` keeps the first report).
+- **rand_unitFloat, DIFFERENT x5:** the soft double truncates. The verdict is now `rz` (FLOAT-AUDIT.md section 4).
+- **Register pass-through.** Matched C can rely on MIPS registers carrying a value between functions: a function declared
+  `(void)` uses its caller's a0, or a caller uses the v0 of a function declared `void`. Native code gets garbage there.
+  - `fnstat.py build` now scans the original code of everything it compiles in. It flags a function that reads an argument
+    register its C does not declare (callees reached first count, recursively; delay slots handled; a linear scan with no
+    control flow), and a caller that uses v0 after calling a function its C declares void. These show as `PASS-THROUGH:` lines
+    and as `passthrough` in hook.json.
+  - **Found:** `side_getOpponentPointTask`, `actor_getOpponentSide` (void with a used result), `side_getPointActor`,
+    `actor_getHealthDamageScale` and `versus_getHandicapDamageLevel`. They are in 12 of the 26 targets, including all the com_
+    targets.
+  - **`scripts/fnstat/passthrough.tsv`** gives them real parameters and returns in the harness copies only (src/ untouched). Each
+    old text must occur exactly once, or the build stops.
+  - **The two DIFFERENTs** (`getOpponentDistanceX`, `getHealthDamageScale`) now MATCH. Their inputs are in FLOAT-AUDIT.md
+    section 4.
+  - **MATCHes of those 12 targets from this batch** whose images were dropped were reached with garbage in these places. They
+    need a new run.
+  - **A port needs the same fixes** in its own source.
+- **HARNESS FAILED (`actor_loadJumpVelocity`, `actor_checkBoxPair`): calls through function-pointer tables in game data.**
+  `actor_runParamLoader` calls `g_361da0[idx & 0xf](...)`, and the box checks use tables at `D_365EA0` and `D_366040`. The
+  entries are PS2 addresses, so native code jumped into the (non-executable) image.
+  - The build now reads each data symbol the units use from the ELF. A leading run of code addresses is a pointer table, and
+    the matched functions it names are compiled in (`pointer_targets` in hook.json).
+  - The harness catches the fault. A PS2 function address goes on in its native version (`fnstat_ptrmap` in stubs.c).
+  - A PS2 function that only returns (`jr ra` with a nop, v0 = 0 or v0 = an immediate in the delay slot) is run in place:
+    0x194D30 returns -1.
+  - Any other address stops the run as `STUB CALLED: indirect call to ...`.
+  - Any other crash prints `CRASH signal N eip=... (in FUNC+0x..)` instead of a bare exit -11.
+  - Both targets now MATCH on their captures.
+- **NO CALL with 0 hook entries.** Reachability from the code and the decoded scripts (scripts/dumpscripts.py, build/scripts/):
+  - **`actor_vecLoadOffset`** is loader 9 of `g_361da0`. Only motion-frame data selects it (`actor_decodeAnimFrame`); every
+    static caller passes 1, 3, 4 or 6. Replaced by `actor_vecLoadVel` (loader 3: jumps, specials, motion data).
+  - **`actor_isPastOpponentOffsetX`** runs only after the object-script command `bullet_cmdSetOpponentOffsetBranchX` arms bit 2
+    of +0x470, and nothing else sets that bit. That command is used 0 times in every character's scripts (Arrange and Arcade
+    data), so the function is dead in the shipped game. The target is dropped (commented out in targets.tsv).
+  - **`com_checkHealthCond`** is AI condition group 13. The CPU must be one of the characters whose AI scripts use it: K' (17
+    uses), Magaki and Shingo (4), Clark (3), Malin, Vanessa and Ryo (2), Geese and Silber (1). Kept, with that in its note.
+- **NOTHING TESTED.** New filters:
+  - **`actor_applyHealthDelta`** acts only on a pending delta (short at +0x4A8): `--nonzero 0x4a8 --when "s16(a0+0x4a8) != 0"`.
+  - **`actor_applyPush`** acts on a push offset (12 shorts at +0x382..0x399) or bit 0x40 of +0x3A4. Hook prefilter on the
+    words of the first two sides' offsets (0x380-0x38C), then `--when` over all 12 and the bit.
+- **report** now takes each capture's latest result.json, so a capture compared again after a fix shows its new verdict.

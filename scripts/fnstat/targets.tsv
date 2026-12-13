@@ -3,23 +3,23 @@
 # that does something; without one, any call (the game only calls these when it matters: a hit, a jump, an AI check).
 actor_stepMoveVector	movement	3	--moving		per-frame 16.16 position/velocity step (swing mode uses float)
 actor_loadJumpVelocity	movement	2			jump start: velocity from the jump table x 0.67/1.5/1.6 (float)
-actor_applyPush	movement	3			pushes overlapping fighters apart (float distances)
-actor_vecLoadOffset	movement	2			movement-vector loader: one-off offset on one axis
+actor_applyPush	movement	3	--nonzero 0x380,0x384,0x388,0x38c --when "s16(a0+0x382) or s16(a0+0x384) or s16(a0+0x386) or s16(a0+0x388) or s16(a0+0x38a) or s16(a0+0x38c) or s16(a0+0x38e) or s16(a0+0x390) or s16(a0+0x392) or s16(a0+0x394) or s16(a0+0x396) or s16(a0+0x398) or (u16(a0+0x3a4) & 0x40)"		pushes overlapping fighters apart (float distances); filter: a push offset set (0x382-0x399) or 0x3A4 bit 0x40
+actor_vecLoadVel	movement	2			movement-vector loader 3 (velocity), from motion data and jump/special loads; replaces actor_vecLoadOffset (loader 9: reached only through motion-frame data, 0 calls in an Arcade run)
 actor_testBoxOverlap	collision	3			box overlap with float box scales (hit detection)
 actor_checkBoxPair	collision	2		--nonmatching FUN_00196410	one attack box against the opponent's boxes
 actor_getOpponentDistanceX	collision	3			absolute X distance to the opponent (fabsf)
-actor_isPastOpponentOffsetX	collision	2			X distance past a signed, scaled limit (float)
+# actor_isPastOpponentOffsetX	collision	2			X distance past a signed, scaled limit (float)	(dropped 2026-12-13: only reached after the object-script command bullet_cmdSetOpponentOffsetBranchX, used 0 times in every character's scripts: dead in the shipped data)
 actor_calcAttackDamage	damage	5		--nonmatching FUN_001a3240	damage: base x combo scale x health scale x random variance (float + rand_unitFloat soft double)
 actor_getComboDamageScale	damage	3			combo damage scale (float return)
 actor_getHealthDamageScale	damage	2			low-health damage scale (float return)
 actor_getDamageLevel	damage	2	--when "a0 & 0xffff"		damage amount -> hit level 1/2/3
-actor_applyHealthDelta	damage	2			applies a damage record to health
+actor_applyHealthDelta	damage	2	--nonzero 0x4a8 --when "s16(a0+0x4a8) != 0"		applies a damage record to health; filter: pending delta (0x4A8) non-zero
 actor_scaleDamage	damage	3			mode/handicap damage scaling (soft double)
 actor_applyPendingStockGains	gauge	2	--nonzero 0x4d8,0x4dc,0x4e0,0x4e4 --when "s16(a0+0x4da) or s16(a0+0x4dc) or s16(a0+0x4de) or s16(a0+0x4e0) or s16(a0+0x4e2) or s16(a0+0x4e4)"		pending gauge gains into the side's stock gauges
 actor_tickHitCheckTimer	timer	2	--nonzero 0x398 --when "s16(a0+0x39a) != 0"		hit-check countdown
 actor_updateColorEffect	timer	2	--nonzero 0x4f8 --when "u16(a0+0x4f8) != 0"		colour effect code and its timer (hit flash)
 com_getTimeRank	timer	1			round timer -> rank 0..4 (AI)
-com_checkHealthCond	ai	2		--nonmatching FUN_00183340	AI condition: own vs opponent health
+com_checkHealthCond	ai	2		--nonmatching FUN_00183340	AI condition: own vs opponent health; only CPU K' (17 uses), Magaki, Shingo, Clark (3-4), Malin, Vanessa, Ryo (2), Geese, Silber (1) use it: fight one of them
 com_checkRandomCond	ai	3		--nonmatching FUN_00183340	AI condition: random chance (rand_unitFloat)
 com_getThreatRangeBand	ai	3		--nonmatching FUN_00183340	AI: distance band of the opponent (float)
 com_isThreatInHeightRange	ai	2		--nonmatching FUN_00183340	AI: attacker height window

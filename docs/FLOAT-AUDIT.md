@@ -16,10 +16,13 @@ read in src/.
   - jump velocity and distance tests (both are exact).
 - **Two numeric regimes live side by side**:
   1. **EE single-precision FPU** (`add.s mul.s div.s madd.s cvt.w.s`): not IEEE. It rounds toward zero, has no Inf/NaN/denormals, and clamps to ±max on overflow and divide-by-zero.
-  2. **Software double from libgcc** (25 game functions; the double helpers at 0x1224c0-0x123140): plain IEEE double, round-to-nearest.
+  2. **Software double** (25 game functions; the double helpers at 0x1224c0-0x123140, fp-bit style: `fptodp`, `dpdiv`, `dptofp`).
+     **Corrected 2026-12-13:** these round toward zero too and flush denormals to zero (section 4). They are not IEEE round to
+     nearest, as this audit first said.
 
-  `rand_unitFloat` itself is `(float)(rng % 1000000) / 1000000.0` through the software double. A PC reproduces regime 2 exactly but regime 1 only with care.
-- **The main risk is rounding mode, not Inf/NaN.** With a PC's default round-to-nearest, **0.47% of damage calculations come out one point different** (modelled, below). The ×20 and ×30 random rolls differ on 6 and 2 of every 10⁶ RNG values. Running game single-float code with SSE in round-toward-zero mode removes this in the model. That mode must not leak into the soft-double paths.
+  `rand_unitFloat` itself is `(float)(rng % 1000000) / 1000000.0` through the software double.
+- **The main risk is rounding mode, not Inf/NaN.** With a PC's default round-to-nearest, **0.47% of damage calculations come out one point different** (modelled, below). The ×20 and ×30 random rolls differ on 6 and 2 of every 10⁶ RNG values. Running the game's float code with SSE in round-toward-zero mode removes this in the model. Since 2026-12-13 that means the
+  soft-double paths too: they round toward zero as well (section 4).
 
 ## 1. Gameplay vs rendering, by subsystem
 
@@ -47,13 +50,20 @@ The EE FPU rounds every single-precision operation toward zero. A PC rounds to n
     - `f` is the combo scale `(100 - (25 + 5·(hits/2))) / 100` from the 3rd hit on.
     - `rnd` = `(int)(9.0f * rand_unitFloat()) - 4`.
   - The model computes every step in both modes, for s1 1..399, tbl+rnd 56..144, 28 combo factors and 3 health scales: **14,043 of 2,982,924 cases (0.47%) differ by one point**. Example: s1 = 100, tbl+rnd = 56, no scaling: PC 56, PS2 55 (0.56f is just below 0.56).
-- **Random rolls** `(int)(K * rand_unitFloat())`, checked exhaustively over all 10⁶ RNG values (`fpu_roundcheck.py`):
+- **Random rolls** `(int)(K * rand_unitFloat())`, checked exhaustively over all 10⁶ RNG values (`fpu_roundcheck.py`). The
+  table was recomputed on 2026-12-13 with `rand_unitFloat` truncating, as the PS2 does (section 4). The first version modelled it
+  rounding to nearest and gave 6 and 2 for K = 20 and 30.
 
-  | K | Different RNG values (of 10⁶) |
-  |---|---|
-  | 2, 5, 9, 11, 16, 48, 255, 256 | 0 |
-  | 20 | 6 (n = 350000: PC 7, PS2 6) |
-  | 30 (`com_getScriptWaitFrames`) | 2 |
+  | K | RN host (a naive PC port) | Old port rule (single float RZ, soft double RN) |
+  |---|---|---|
+  | 2, 9, 11, 16, 48, 256 | 0 | 0 |
+  | 5 | 4 (n = 200000: PC 1, PS2 0) | 4 |
+  | 20 | 16 (n = 50000: PC 1, PS2 0) | 10 |
+  | 30 (`com_getScriptWaitFrames`) | 8 (n = 100000: PC 3, PS2 2) | 6 |
+  | 255 | 6 (n = 200000: PC 51, PS2 50) | 6 |
+
+  The cases are the round fractions. For example, n = 200000 gives x = 0.19999999 on the PS2 (0.2 truncated), so 5x < 1. A host
+  that rounds toward zero everywhere gives the PS2's value for all n (the product and both helpers are correctly rounded RZ).
 
   Script ops multiply by `(float)(hi - lo)` from the data (bullet/obj `*Random*`, `practice_`), so K is arbitrary there.
 - **Jump velocity**: `short × 0.67f / 1.5f / 1.6f` differs for **no** 16-bit input. A constant such as `0.7f` would differ for 10% of inputs, so each constant needs its own check.
@@ -76,7 +86,73 @@ The EE FPU rounds every single-precision operation toward zero. A PC rounds to n
 ## 3. What this means for a port (and for the statcheck)
 
 1. **Compile game C with SSE scalar float** (`-msse2 -mfpmath=sse` on i386; never x87, which uses extended precision). Run with MXCSR set to round-toward-zero plus FTZ/DAZ. In the model this makes the single-precision results equal the EE's (damage 0 differences instead of 0.47%).
-2. **Keep IEEE round-to-nearest for the 25 software-double functions** (callers of the helpers at 0x1215e8-0x123140: FUN_0019c130, FUN_0019f060, FUN_00205960, FUN_0020aa20, FUN_0020ebb0, FUN_00302f50, FUN_003034b0, FUN_00304290, FUN_003046e0, FUN_003112f0, FUN_00313590, FUN_00353890, actor_flushDrawQueue, actor_scaleDamage, challenge_updateDummy, gfx_drawPrimCircle, gfx_drawPrimQueue, gfx_queueScaledSprite, math_sinAngle16, practice_applyDummyAction, rand_unitFloat, scene_GalleryPlayDemo, stage_selectForFight, sys_getFrameElapsedMs, sys_getTimeMicros). Either switch MXCSR around them, or implement the libgcc double helpers with a soft-float library. In RZ mode the PC's double ops would round toward zero too, and `rand_unitFloat` would drift.
+2. **The 25 software-double functions round toward zero too** (corrected 2026-12-13; section 4). They are the callers of the
+   helpers at 0x1215e8-0x123140: FUN_0019c130, FUN_0019f060, FUN_00205960, FUN_0020aa20, FUN_0020ebb0, FUN_00302f50,
+   FUN_003034b0, FUN_00304290, FUN_003046e0, FUN_003112f0, FUN_00313590, FUN_00353890, actor_flushDrawQueue,
+   actor_scaleDamage, challenge_updateDummy, gfx_drawPrimCircle, gfx_drawPrimQueue, gfx_queueScaledSprite, math_sinAngle16,
+   practice_applyDummyAction, rand_unitFloat, scene_GalleryPlayDemo, stage_selectForFight, sys_getFrameElapsedMs and
+   sys_getTimeMicros.
+   - The same MXCSR setting as item 1 (round toward zero, FTZ, DAZ) covers them, and needs no switching around them.
+   - Plain host doubles reproduce divide, multiply and the conversions this way.
+   - Add and subtract match only if fp-bit keeps a sticky bit when it aligns the operands. That is not checked in this
+     build's code yet.
+   - The earlier advice (round to nearest inside these functions) was wrong. It would have put `rand_unitFloat` 1 ulp high
+     whenever rounding goes up, which is about half the time.
 3. **EE edge semantics**: divide (x/0 → ±max), `cvt.w.s` saturation and min/max clamping go in a few inline helpers used at the sites above, starting with `math_vectorAngleDeg`.
 4. **Reference settings**: PCSX2's EE rounding defaults to "chop" (toward zero) with normal clamping. Use those for statcheck recordings. PCSX2 is itself an emulation of the EE FPU, so any mismatch statcheck finds in the sites above should be checked on hardware before the port is "fixed" to match the emulator.
 5. **Statcheck fields for floats**: HP after each hit (catches the damage rounding), AI wait counters and decision results, bullet positions and velocities, hitbox overlap results.
+
+## 4. The soft double rounds toward zero (2026-12-13)
+
+**What was seen.** fnstat batch 20261213-134712 captured `rand_unitFloat` five times. In all five, PCSX2 returned the value our `rz`
+run gives. The `rn` run, and the old port rule (`mx`), came out 1 ulp higher every time. That contradicted the offline "exact model"
+(rn and mx 200 of 200), which had assumed the soft double is IEEE round to nearest.
+
+**Where they diverge: the library, not PCSX2.**
+- `rand_unitFloat` (0x19F120) runs `mfhi` (the remainder), then `cvt.s.w` on the FPU. That is exact, since the value is below 2^24.
+- Then three software helpers, all integer code:
+  - `fptodp` (0x1224C0): float to double, exact;
+  - `dpdiv` (0x122C28): the divide;
+  - `dptofp` (0x123048): double to float.
+- They are gcc's fp-bit shape: unpack to a fraction with guard bits, operate, pack. The packers decide the rounding:
+  - **`pack_f` (0x122380)** shifts the guard bits away (`srl $t5, $t5, 7`) and never adds a rounding constant;
+  - **`pack_d` (0x122598)** does the same (`dsrl $t4, $t4, 8`);
+  - both flush an underflowing result to zero (exponent below the normal range: fraction 0).
+
+  So divide and narrowing both **round toward zero**, with **denormals flushed**. This looks like fp-bit built with its
+  round-toward-zero option, matching the EE FPU, but which configuration it was is a guess.
+- **Checked by hand on all five captures.** From the RNG state in the before-image, x = rng % 10⁶. Round-toward-zero of x/10⁶ to
+  float gives exactly PCSX2's result, and round to nearest gives 1 ulp more:
+
+  | x | PCSX2 | RZ | RN |
+  |---|---|---|---|
+  | 247572 | 3E7D8383 | 3E7D8383 | 3E7D8384 |
+  | 457033 | 3EEA003A | 3EEA003A | 3EEA003B |
+  | 804669 | 3F4DFEC9 | 3F4DFEC9 | 3F4DFECA |
+  | 795726 | 3F4BB4B2 | 3F4BB4B2 | 3F4BB4B3 |
+  | 921566 | 3F6BEBBF | 3F6BEBBF | 3F6BEBC0 |
+
+**Real PS2 or PCSX2?** The port should follow the real PS2. On this path the two cannot differ: the helpers are integer
+instructions, which PCSX2 runs bit-exactly, and the only FPU step is an exact conversion. So PCSX2 is a faithful witness here, and
+the PS2 rounds toward zero. It is different for code on the EE FPU (`add.s`, `mul.s`, `div.s`, `madd.s`, clamping). There PCSX2
+emulates the FPU with its own rounding and clamp settings, so a disagreement with our model should be checked on hardware before the
+port follows PCSX2 (section 3, item 4).
+
+**Consequences.**
+- **The port rule is simpler:** round toward zero with FTZ/DAZ for all game float code, single and double.
+- **fnstat's verdict mode is now `rz`.** `mx` stays in the report as "old rule", to show where it would have gone wrong.
+- **The random-roll table above** was recomputed with this model.
+- **The damage model's 0.47%** is unchanged: it does not depend on how `rand_unitFloat` rounds, since the variance is an integer
+  from `(int)(9.0f * x)`, and K = 9 has no differing n either way.
+
+**The other two DIFFERENTs of that batch were not FPU effects.**
+- `actor_getOpponentDistanceX`, a0 = 0x215 (side 1, member 1): own X 479, the opponent's point actor 576, so PCSX2 gave 97. The
+  harness gave 0.
+- `actor_getHealthDamageScale`, a0 = 0x225 (side 1, member 2): HP 42, so 100·(42/112) = 37.5 is below 40 and PCSX2 gave 0.75.
+  The harness gave 1.0.
+- Both callees are matched C that leans on MIPS register pass-through. `side_getOpponentPointTask(void)` and
+  `actor_getHealthDamageScale(void)` use the a0 their caller left, and `actor_getOpponentSide` is declared void although its caller
+  uses v0. In the i386 harness those values were garbage, so it measured an actor against itself and read a full-health member.
+- With the values passed explicitly (scripts/fnstat/passthrough.tsv), both match. Every float step in them is exact (37.5 and
+  |dx| = 97), with no denormals or Inf, and `math_fabsf`'s -0 for 0 converts to 0. So no FPU quirk is involved. Details:
+  docs/PORT-STATCHECK.md.

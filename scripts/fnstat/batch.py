@@ -12,7 +12,8 @@ binary and the sandbox's seccomp filter refuses 32-bit syscalls (SIGSYS), so `re
 A --no-compare capture keeps 64 MB of images until then.
 
 Float column: float = EE FPU code in the call chain, sd = libgcc soft double (IEEE round to nearest on the PS2). Verdicts come from
-the mx run (round toward zero, nearest inside soft-double functions: the port rule of FLOAT-AUDIT.md); rz and rn runs show which
+the rz run (round toward zero everywhere: the EE FPU and the game's fp-bit soft double, the port rule of FLOAT-AUDIT.md since
+2026-12-13); the rn run is a PC's default and mx the old rule (soft double to nearest, wrong: the library truncates); they show which
 rounding PCSX2 agrees with whenever they differ.
 TARGETS defaults to scripts/fnstat/targets.tsv: name, subsystem, captures, capture options (fnstat.py capture: --moving, --when,
 --a0), build options (--nonmatching ...), note. `run` takes `captures` calls per target, each up to --timeout s (default 120) to
@@ -137,7 +138,7 @@ def report(bd, keep=False, compare_now=True):
         name, d, v = c[0], c[1], c[2]
         if name not in rows: rows[name] = []; order.append(name)
         res = json.load(open(os.path.join(d, 'result.json'))) if d and os.path.exists(os.path.join(d, 'result.json')) else None
-        if v == 'CAPTURED' and res: v = res['verdict']
+        if res: v = res['verdict']        # the latest compare (a capture compared again after a harness fix shows its new verdict)
         elif v == 'CAPTURED' and compare_now and os.path.exists(os.path.join(d, 'before.bin')):
             v = compare(d)
             if v.startswith(('MATCH', 'NOTHING')) and not keep: drop_images(d)
@@ -145,7 +146,7 @@ def report(bd, keep=False, compare_now=True):
         rows[name].append((v, res))
     targets = {t['name']: t for t in load_targets(TARGETS)} if os.path.exists(TARGETS) else {}
     out, tsv = [], ['name\tsubsystem\tfloat\tcaptures\tmatch\tdifferent\tnothing\tother\trz_vs_rn']
-    out.append('%-34s %-10s %-8s %s' % ('function', 'subsystem', 'float', 'verdicts (mx = port rule)  | rz vs rn'))
+    out.append('%-34s %-10s %-8s %s' % ('function', 'subsystem', 'float', 'verdicts (rz = port rule)  | rz vs rn'))
     for name in order:
         caps = rows[name]
         meta = json.load(open(os.path.join(F.OUT, name, 'hook.json'))) if os.path.exists(os.path.join(F.OUT, name, 'hook.json')) else {}
@@ -160,7 +161,7 @@ def report(bd, keep=False, compare_now=True):
         elif fl and not diff: rzrn = 'rz = rn in all %d runs (no rounding-sensitive input seen)' % len(rs)
         elif diff:
             ok = lambda r, m: not r[m].get('differ') and not r[m].get('ret_bad')
-            rzrn = 'rz != rn in %d of %d runs: PCSX2 agrees with rz in %d, rn in %d, mx (port rule) in %d' % (
+            rzrn = 'rz != rn in %d of %d runs: PCSX2 agrees with rz (port rule) in %d, rn in %d, mx (old rule) in %d' % (
                 len(diff), len(rs), sum(ok(r, 'rz') for r in diff), sum(ok(r, 'rn') for r in diff), sum(ok(r, 'mx') for r in diff))
         summ = ', '.join('%s x%d' % (k, kinds.count(k)) for k in dict.fromkeys(kinds)) or 'no captures'
         nm = ' [nonmatching callee: %s]' % ','.join(meta['nonmatching']) if meta.get('nonmatching') else ''

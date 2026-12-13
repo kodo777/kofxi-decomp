@@ -1,0 +1,17 @@
+# fnstat pass-through patches (fnstat.py passthrough_patches): unit, old text (once in the unit), new text, note.
+# Matched C that relies on MIPS register pass-through (an argument register read by a function whose C declares fewer
+# parameters, or the v0 of a call its C declares void) is given a real parameter or return in the harness copy only.
+# fnstat.py build lists what is left (PASS-THROUGH lines). A port needs the same fixes in its own source.
+src/fun_00189f60.c	extern unsigned char actor_getOpponentSide(void);	extern unsigned char actor_getOpponentSide(unsigned int);	side_getOpponentPointTask: a0 (actor id) passed on to actor_getOpponentSide
+src/fun_00189f60.c	int side_getOpponentPointTask(void)	int side_getOpponentPointTask(unsigned int fnstat_a0)	reads a0
+src/fun_00189f60.c	g_sides[actor_getOpponentSide()]	g_sides[actor_getOpponentSide(fnstat_a0)]	passes it on
+src/fun_00189e50.c	extern void side_getOpponentIndex(int);	extern int side_getOpponentIndex(int);	actor_getOpponentSide: its v0 is side_getOpponentIndex's
+src/fun_00189e50.c	void actor_getOpponentSide(unsigned a)	unsigned char actor_getOpponentSide(unsigned a)	returns it
+src/fun_00189e50.c	    side_getOpponentIndex((a & 0xc) >> 2);	    return side_getOpponentIndex((a & 0xc) >> 2);	returns it
+src/fun_0018c1f0.c	float actor_getHealthDamageScale(void)	float actor_getHealthDamageScale(unsigned int fnstat_a0)	actor_getHealthDamageScale: a0 (actor id) passed on to actor_getHealth
+src/fun_0018c1f0.c	(float)actor_getHealth()	(float)actor_getHealth(fnstat_a0)	passes it on
+src/fun_00342f70.c	int versus_getHandicapDamageLevel(void)	int versus_getHandicapDamageLevel(int fnstat_a0)	versus_getHandicapDamageLevel: a0 (side) passed on to versus_clampedDiff
+src/fun_00342f70.c	d = versus_clampedDiff();	d = versus_clampedDiff(fnstat_a0);	passes it on
+src/fun_0018a010.c	extern int *side_getOpponentPointTask(void);	extern int *side_getOpponentPointTask(unsigned int);	side_getPointActor: a0 passed on to side_getOpponentPointTask
+src/fun_0018a010.c	int side_getPointActor(void)	int side_getPointActor(unsigned int fnstat_a0)	reads a0
+src/fun_0018a010.c	int *p = side_getOpponentPointTask();	int *p = side_getOpponentPointTask(fnstat_a0);	passes it on

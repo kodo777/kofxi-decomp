@@ -19,7 +19,7 @@ PCSX2 leaves after the same call.
                                               velocity, how often moving), to pick --a0
   uninstall NAME [--slot N]                   PINE side: restore the function's entry
   pnach NAME                                  the hook as a PCSX2 patch file instead of install (build/fnstat/NAME/fnstat.pnach)
-  compare DIR                                 host: run the harness in mx, rz and rn modes (rt/rt.c), diff with PCSX2's after-image over the
+  compare DIR                                 host: run the harness in rz (the verdict), rn and mx modes (rt/rt.c), diff with PCSX2's after-image over the
                                               function's data (pointer arguments' objects, referenced data symbols, native writes);
                                               exit 0 MATCH, 1 DIFFERENT, 4 NOTHING TESTED
   selftest                                    host: the whole flow against a fake PINE server (no PCSX2)
@@ -40,7 +40,8 @@ SOFTDOUBLE = set('''FUN_0019c130 FUN_0019f060 FUN_00205960 FUN_0020aa20 FUN_0020
 FUN_003112f0 FUN_00313590 FUN_00353890 actor_flushDrawQueue actor_scaleDamage challenge_updateDummy gfx_drawPrimCircle gfx_drawPrimQueue
 gfx_queueScaledSprite math_sinAngle16 practice_applyDummyAction rand_unitFloat scene_GalleryPlayDemo stage_selectForFight
 sys_getFrameElapsedMs sys_getTimeMicros'''.split())
-MODES = ('mx', 'rz', 'rn')   # mx (the port rule) decides the verdict; rz and rn show which rounding PCSX2 agrees with
+MODES = ('mx', 'rz', 'rn')   # rz (the port rule) decides the verdict; rn shows a PC's default, mx the old rule (soft double to nearest)
+VERDICT = 'rz'               # toward zero everywhere: the EE FPU, and the game's fp-bit soft double (pack_f/pack_d truncate; FLOAT-AUDIT.md)
 DATA_LO = 0x00305700         # first byte after the ELF's code: an untyped argument holding an address at or above it is data
 WINDOW = 0x60C               # bytes compared behind such an argument (an Actor's size; most untyped pointers are Actors)
 CAVE = 0x000FE000            # mailbox; hook code at CAVE + 0x100. Checked to be zero (or our own hook) before install.
@@ -76,11 +77,130 @@ def defining_unit(name, where='src'):
             if name in t and pat.search(t): return where + '/' + f
     return None
 
+PASSTHROUGH = os.path.join(ROOT, 'scripts', 'fnstat', 'passthrough.tsv')
+def passthrough_patches():
+    """scripts/fnstat/passthrough.tsv: unit, old text, new text, note. Matched C that leans on MIPS register pass-through (a function
+    declared with fewer parameters than the argument registers its code reads, or a void call whose v0 the caller uses) gets the
+    value through a real parameter or return in the harness's copy of the unit only; src/ is untouched"""
+    out = {}
+    if os.path.exists(PASSTHROUGH):
+        for line in open(PASSTHROUGH):
+            if not line.strip() or line.startswith('#'): continue
+            c = line.rstrip('\n').split('\t')
+            out.setdefault(c[0], []).append((c[1].replace('\\n', '\n'), c[2].replace('\\n', '\n')))
+    return out
+
+def patched(unit, t):
+    for old, new in passthrough_patches().get(unit, []):
+        if t.count(old) != 1: die('passthrough.tsv: %r occurs %d times in %s (expected once): update the row' % (old, t.count(old), unit))
+        t = t.replace(old, new)
+    return t
+
 def signature(unit, name):
-    t = open(os.path.join(ROOT, unit), errors='replace').read()
+    t = patched(unit, open(os.path.join(ROOT, unit), errors='replace').read())
     m = re.search(r'^([A-Za-z_][\w \t\*]*?)\s*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), t, re.M)
     ret = m.group(1).strip(); params = [p.strip() for p in m.group(2).split(',') if p.strip() and p.strip() != 'void']
     return ret, params
+
+# ---------------------------------------------------------------- register pass-through census (MIPS code vs the C prototypes)
+ARGREGS = list(range(4, 12))     # a0..a3 t0..t3: the integer argument registers, in order
+def gpr_rw(w):
+    """(registers read, registers written, kind) of one EE instruction, for the pass-through census; kind: None, 'jal', 'j',
+    'jr', 'jalr', 'branch' or 'unknown'"""
+    op, rs, rt, rd, fn = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, w & 0x3F
+    if w == 0: return set(), set(), None
+    if op == 0:
+        if fn in (0, 2, 3, 0x38, 0x3A, 0x3B, 0x3C, 0x3E, 0x3F): return {rt}, {rd}, None
+        if fn in (4, 6, 7, 0x14, 0x16, 0x17): return {rs, rt}, {rd}, None
+        if fn == 8: return {rs}, set(), 'jr'
+        if fn == 9: return {rs}, {rd}, 'jalr'
+        if fn in (0xA, 0xB): return {rs, rt, rd}, {rd}, None
+        if fn in (0xC, 0xD, 0xF): return set(), set(), None
+        if fn in (0x10, 0x12): return set(), {rd}, None
+        if fn in (0x11, 0x13): return {rs}, set(), None
+        if fn in (0x18, 0x19, 0x1A, 0x1B): return {rs, rt}, {rd}, None
+        if 0x20 <= fn <= 0x2F: return {rs, rt}, {rd}, None
+        return set(), set(), 'unknown'
+    if op == 1: return {rs}, ({31} if rt in (0x10, 0x11, 0x12, 0x13) else set()), 'branch'
+    if op == 2: return set(), set(), 'j'
+    if op == 3: return set(), {31}, 'jal'
+    if op in (4, 5, 0x14, 0x15): return {rs, rt}, set(), 'branch'
+    if op in (6, 7, 0x16, 0x17): return {rs}, set(), 'branch'
+    if op == 0xF: return set(), {rt}, None
+    if 8 <= op <= 0xE or op in (0x18, 0x19): return {rs}, {rt}, None
+    if op in (0x11, 0x12):
+        if rs in (0, 1, 2): return set(), {rt}, None
+        if rs in (4, 5, 6): return {rt}, set(), None
+        return set(), set(), None
+    if op == 0x1C: return {rs, rt}, {rd}, None
+    if op in (0x1A, 0x1B, 0x22, 0x26): return {rs, rt}, {rt}, None
+    if op in (0x1E, 0x20, 0x21, 0x23, 0x24, 0x25, 0x27, 0x37): return {rs}, {rt}, None
+    if op in (0x1F, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x3F): return {rs, rt}, set(), None
+    if op in (0x31, 0x33, 0x35, 0x36, 0x39, 0x3D, 0x3E): return {rs}, set(), None
+    return set(), set(), 'unknown'
+
+class RegFlow:
+    """linear scans of the original code (no control flow: a first approximation) for the pass-through census"""
+    def __init__(self, syms):
+        self.addrs = sorted(a for a, f in syms.values() if f); self.name = {a: n for n, (a, f) in syms.items() if f}
+        self.elf = open(ELF, 'rb').read(); self.memo = {}
+    def words(self, a):
+        i = __import__('bisect').bisect_right(self.addrs, a)
+        end = self.addrs[i] if i < len(self.addrs) else a + 4
+        return [(a + 4 * k, struct.unpack_from('<I', self.elf, a + 4 * k - 0xFFF00)[0]) for k in range(min((end - a) // 4, 4096))]
+    def entry_args(self, a, depth=0):
+        """argument registers the function at a reads before writing them (a callee reached first counts, recursively)"""
+        if a in self.memo: return self.memo[a]
+        self.memo[a] = set()
+        if depth > 6: return set()
+        used, done, ws, k = set(), set(), self.words(a), 0
+        def see(rr, ww):
+            used.update(x for x in rr if x in ARGREGS and x not in done); done.update(ww)
+        while k < len(ws):
+            pc, w = ws[k]; r, wr, kind = gpr_rw(w)
+            if kind == 'unknown': break
+            if kind is None: see(r, wr); k += 1; continue
+            slot = gpr_rw(ws[k + 1][1]) if k + 1 < len(ws) else (set(), set(), None)
+            if slot[2] == 'unknown': break
+            if kind == 'branch': see(r, wr); see(slot[0], slot[1])           # the condition is read before the delay slot runs
+            else: see(slot[0], slot[1]); see(r, wr)                          # a jump's delay slot runs before its target
+            if kind in ('jal', 'j'):
+                t = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
+                if not (a <= t < a + 4 * len(ws)):
+                    see(self.entry_args(t, depth + 1), set())
+                    if kind == 'j': break
+                    done.update(ARGREGS)
+            if kind in ('jr', 'jalr'): break
+            k += 2
+        self.memo[a] = used
+        return used
+    def void_results(self, a, void_names, returns_value):
+        """callees in void_names whose v0 this function uses after the call: read before written, or returned (jr ra) by a
+        function whose C returns a value"""
+        out, ws = [], self.words(a)
+        for k, (pc, w) in enumerate(ws):
+            if gpr_rw(w)[2] != 'jal': continue
+            callee = self.name.get(((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2))
+            if callee not in void_names: continue
+            for pc2, w2 in ws[k + 2:]:
+                r2, wr2, kind2 = gpr_rw(w2)
+                if 2 in r2 or (kind2 == 'jr' and returns_value): out.append(callee); break
+                if 2 in wr2 or kind2 in ('jal', 'jalr', 'jr', 'j', 'unknown'): break
+        return sorted(set(out))
+
+def passthrough_census(syms, funcs):
+    """funcs: {name: (ret, params)} as the harness compiles them (patches applied): the pass-through findings, as text lines"""
+    rf, found = RegFlow(syms), []
+    voids = {n for n, (ret, _) in funcs.items() if ret == 'void'}
+    for n, (ret, params) in sorted(funcs.items()):
+        if n not in syms: continue
+        nint = sum(1 for p in params if not is_float(ptype(p)))
+        extra = sorted(x for x in rf.entry_args(syms[n][0]) if x >= 4 + nint)
+        if extra: found.append('%s reads %s on entry but its C declares %d integer parameter%s' % (
+            n, ','.join(REGNAMES[x - 4] for x in extra), nint, '' if nint == 1 else 's'))
+        for c in rf.void_results(syms[n][0], voids, ret != 'void'):
+            found.append('%s uses the result of %s, which its C declares void' % (n, c))
+    return found
 
 def ptype(p):
     """parameter declaration -> its type (drop the trailing name)"""
@@ -96,7 +216,7 @@ def overlay(dirpath, units, extra=None):
     for f in ['src/' + x for x in os.listdir(os.path.join(ROOT, 'src')) if x.endswith('.h')] + list(units):
         t = open(os.path.join(ROOT, f), errors='replace').read()
         t = re.sub(r'typedef\s+int\s+(\w+)\s+__attribute__\(\(mode\(TI\)\)\);', r'typedef fnstat_u128 \1;', t)
-        if f.endswith('.c'): t = wrap_softdouble(t)
+        if f.endswith('.c'): t = wrap_softdouble(patched(f, t))
         open(os.path.join(dirpath, os.path.basename(f)), 'w').write(t + (extra or {}).get(f, ''))
 
 def wrap_softdouble(t):
@@ -312,7 +432,11 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
     lib = {l.split()[-1] for l in r.stdout.splitlines() if l.split()}
     units, stubs, data, todo, called, nm_used = [], set(), {}, [unit], set(), []   # nm_used: names, once each
     rt_names = {'memcpy', 'memmove', 'memset', 'memcmp', 'fnstat_sd_enter', 'fnstat_sd_leave'}
+    funcaddr = {a: n for n, (a, f) in syms.items() if f}
+    symorder = sorted(a for a, _ in syms.values())
+    eimg, ptr_targets, scanned = None, [], set()
     while todo:
+      while todo:
         u = todo.pop()
         if u in units: continue
         units.append(u); overlay(ov, units, {unit: wrapper})
@@ -329,12 +453,40 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
             if cu: todo.append(cu); called.add(s)
             elif s in syms or re.match(r'(FUN|func)_[0-9a-f]{8}$', s): stubs.add(s)
             else: die('undefined symbol %s is neither in symbol_addrs nor matched C' % s)
+      # function-pointer tables among the data the units use: a leading run of function addresses (zeros allowed) in the ELF's
+      # copy of the symbol. Their targets are compiled in too, and the harness redirects a call to their PS2 address (rt.c)
+      eimg = eimg or elf_image()
+      for s in sorted(set(data) - scanned):
+        scanned.add(s); a = data[s]
+        nxt = next((x for x in symorder if x > a), a + 4)
+        if not (RAM_LO <= a < RAM_HI): continue
+        for off in range(0, min(nxt - a, 0x400) // 4 * 4, 4):
+            w = struct.unpack_from('<I', eimg, a - RAM_LO + off)[0]
+            if w == 0: continue
+            if not (RAM_LO <= w < DATA_LO and w % 4 == 0): break
+            if w not in funcaddr: continue      # code with no symbol (e.g. an empty splat func_): the harness handles it at run time
+            f = funcaddr[w]
+            if f in called or f in lib or f == name: continue
+            cu = None if f in stubs_forced else defining_unit(f)
+            if not cu and (f in nonmatching or 'all' in nonmatching):
+                cu = defining_unit(f, 'nonmatching')
+                if cu and f not in nm_used: nm_used.append(f)
+            if cu: todo.append(cu); called.add(f); ptr_targets.append('%s (in %s)' % (f, s))
+            else: stubs.add(f)
     objs = [os.path.join(d, os.path.basename(u)[:-2] + '.o') for u in units] + [libobj]
     defined = set()
     for o in objs:
         r = subprocess.run(['nm', '--defined-only', o], capture_output=True, text=True, check=True)
         defined |= {l.split()[-1] for l in r.stdout.splitlines() if l.split()}
     stubs -= defined
+    # the pass-through census over the code compiled into the harness (its C as compiled, passthrough.tsv applied)
+    funcs = {}
+    for f in [name] + sorted(called - lib):
+        u = next((x for x in (defining_unit(f), defining_unit(f, 'nonmatching')) if x in units), None)
+        if u:
+            try: funcs[f] = signature(u, f)
+            except AttributeError: pass
+    pthru = passthrough_census(syms, funcs)
     for s in list(data):
         if s in defined: del data[s]
     hostdata = [s for o in objs for s in defined_data(o)]
@@ -359,9 +511,12 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
     if ret == 'void': body = '%s; return 0;' % call
     elif is_float(ret): body = 'float r = %s; union { float f; u32 u; } x; x.f = r; return x.u;' % call
     else: body = 'return (u32)%s;' % call
+    native = sorted(f for f in (defined | stubs) if f in syms and syms[f][1])   # PS2 address -> native code, for indirect calls
     open(os.path.join(ov, 'stubs.c'), 'w').write(
         'void fnstat_stub_called(const char *);\n' +
-        ''.join('int %s() { fnstat_stub_called("%s"); return 0; }\n' % (s, s) for s in sorted(stubs)))
+        ''.join('int %s() { fnstat_stub_called("%s"); return 0; }\n' % (s, s) for s in sorted(stubs)) +
+        ''.join('extern void %s(void);\n' % f for f in native if f not in stubs) +
+        'const unsigned int fnstat_ptrmap[] = {\n' + ''.join('  0x%X, (unsigned int)%s,\n' % (syms[f][0], f) for f in native) + '  0, 0 };\n')
     harness = os.path.join(d, 'harness')
     gcc(CFLAGS + ['-nostdlib', '-static', '-no-pie', '-o', harness, os.path.join(RT, 'rt.c'), os.path.join(ov, 'stubs.c')] + objs + ['-lgcc'] +
         ['-Wl,--defsym,%s=0x%X' % (s, a) for s, a in sorted(data.items())] + ['-Wl,-Ttext-segment=0x40000000'])
@@ -375,7 +530,8 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
             'ret': ret, 'params': params, 'units': units, 'stubs': sorted(stubs), 'data': len(data), 'hostdata': hostdata,
             'scope_args': scope_args, 'scope_untyped': untyped, 'scope_data': scope_data, 'nonmatching': nm_used, 'provided': sorted(called & lib),
             'float_fns': [f for f in [name] + sorted(called) if f in syms and cop1.get(syms[f][0], 0)],
-            'softdouble_fns': [f for f in [name] + sorted(called) if f in SOFTDOUBLE]}
+            'softdouble_fns': [f for f in [name] + sorted(called) if f in SOFTDOUBLE], 'passthrough': pthru,
+            'pointer_targets': ptr_targets}
     json.dump(meta, open(os.path.join(d, 'hook.json'), 'w'), indent=1)
     print('%s (0x%X): harness %s' % (name, faddr, os.path.relpath(harness, ROOT)))
     print('  units: %s' % ', '.join(units))
@@ -385,6 +541,8 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
     print('  compared data: %s; %d data symbols, %d bytes' % (', '.join('a%d %s (0x%X bytes)' % (x['reg'], x['type'], x['size']) for x in scope_args) or 'no pointer arguments',
                                                           len(scope_data), sum(x['size'] for x in scope_data)))
     if hostdata: print('  WARNING: the units define data in the host image (not at its PS2 address): %s' % ', '.join(hostdata))
+    if ptr_targets: print('  compiled in as function-pointer targets: %s' % ', '.join(ptr_targets))
+    for x in pthru: print('  PASS-THROUGH: %s (the native build gets garbage there: add a row to scripts/fnstat/passthrough.tsv)' % x)
     print('  hook: %d words at 0x%X, mailbox 0x%X; entry 0x%08X 0x%08X -> 0x%08X 0' % (len(code), cave + 0x100, cave, w0, w1, jw))
 
 # ---------------------------------------------------------------- PINE side (stdlib only)
@@ -572,7 +730,8 @@ def filter_offsets(m, args):
     offs = list(MOVING_OFFS) if '--moving' in args else []
     offs += [int(x, 0) for x in opt(args, '--nonzero', '').split(',') if x]
     if not offs: return []
-    if not any(x['reg'] == 0 for x in m.get('scope_args', [])): die('--moving/--nonzero need a function whose first argument is a pointer; use --when')
+    ints = [ptype(x) for x in m.get('params', []) if not is_float(ptype(x))]
+    if not (ints and ints[0].endswith('*')): die('--moving/--nonzero need a function whose first argument is a pointer; use --when')
     offs = list(dict.fromkeys(offs))
     if len(offs) > NFILT or any(o <= 0 or o % 4 or o >= 0x10000 for o in offs):
         die('--nonzero: at most %d offsets (with --moving\'s 4 counted), each > 0, < 0x10000 and word aligned' % NFILT)
@@ -646,6 +805,16 @@ def capture(name, args, p):
                'hook_filter': hookside, 'calls_looked_at': tried},
               open(os.path.join(d, 'capture.json'), 'w'), indent=1)
     print('released; compare on the host: python3 -I scripts/fnstat/fnstat.py compare %s' % os.path.relpath(d, ROOT))
+
+def crash_site(harness, err):
+    """' (in FUNC+0xOFF)' for a CRASH line's eip, from the harness's symbols"""
+    m = re.search(r'eip=([0-9a-f]{8})', err)
+    if not m: return ''
+    eip = int(m.group(1), 16); best = None
+    for l in subprocess.run(['nm', '-n', harness], capture_output=True, text=True).stdout.splitlines():
+        c = l.split()
+        if len(c) == 3 and c[1] in 'tT' and int(c[0], 16) <= eip: best = (c[2], eip - int(c[0], 16))
+    return ' (in %s+0x%x)' % best if best else ''
 
 def noise_mask(*imgs):
     """1 where any two reads of the same moment differ (interrupt handlers writing while the EE is parked)"""
@@ -733,7 +902,7 @@ def cmd_compare(d):
     for mode in MODES:
         outp = os.path.join(d, 'native_%s.bin' % mode)
         r = subprocess.run([harness, os.path.join(d, 'before.bin'), os.path.join(d, 'args.bin'), outp, mode], capture_output=True, text=True)
-        if r.returncode: natives[mode] = 'harness exit %d: %s' % (r.returncode, r.stderr.strip()); continue
+        if r.returncode: natives[mode] = 'harness exit %d: %s%s' % (r.returncode, r.stderr.strip(), crash_site(harness, r.stderr)); continue
         nat = open(outp, 'rb').read(); natives[mode] = (nat[:IMG], struct.unpack('<I', nat[IMG:IMG + 4])[0])
         for o in diff_offsets(before, natives[mode][0]): scope[o] = 1
     ps2all = [o for o in diff_offsets(before, ps2) if not masked(o)]
@@ -772,11 +941,11 @@ def cmd_compare(d):
         for lo, hi in ranges(bad)[:20]:
             print('  %08X..%08X %-32s PCSX2 %s native %s' % (addr_of(lo), addr_of(hi), describe(addr_of(lo), regs, meta, datasyms, members),
                                                          ps2[lo:hi + 1][:16].hex(), nat[lo:hi + 1][:16].hex()))
-        if mode == 'mx':
-            if bad or retbad: verdict, rc = 'DIFFERENT (mx: %d bytes%s)' % (len(bad), ', return value' if retbad else ''), 1
+        if mode == VERDICT:
+            if bad or retbad: verdict, rc = 'DIFFERENT (%s: %d bytes%s)' % (VERDICT, len(bad), ', return value' if retbad else ''), 1
             elif not wrote and not ps2w and meta['ret'] == 'void':
                 verdict, rc = 'NOTHING TESTED: the call changed nothing (pick a call with capture --moving / --when)', 4
-            else: verdict = 'MATCH (mx: native wrote %d bytes, all equal to PCSX2%s)' % (wrote, ', return value same' if meta['ret'] != 'void' else '')
+            else: verdict = 'MATCH (%s: native wrote %d bytes, all equal to PCSX2%s)' % (VERDICT, wrote, ', return value same' if meta['ret'] != 'void' else '')
     if not any(isinstance(natives[m], str) for m in natives):
         res['rz_rn_same'] = natives['rz'] == natives['rn']
         res['mx_is'] = 'rz' if natives['mx'] == natives['rz'] else 'rn' if natives['mx'] == natives['rn'] else 'neither'
@@ -931,12 +1100,12 @@ def cmd_selftest():
     checks.append(('--moving: the hook skips the resting actor', 'call 1 matched' in out and '(filter in the hook)' in out
                    and st['parked'][k:] == [actor] and st['calls'] > 2))
     rc, out = run(cmd_compare, last_capture())
-    checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (mx: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
+    checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (rz: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
     checks.append(('background reported, not compared', 'elsewhere (background' in out and '00924680..0092468F' in out))
     st['plant'] = False; time.sleep(1.1)
     run(cmd_capture, name, a + ['--no-noise', '--moving'])
     rc, out = run(cmd_compare, last_capture())
-    checks.append(('clean call matches', rc == 0 and 'RESULT: MATCH (mx: native wrote' in out))
+    checks.append(('clean call matches', rc == 0 and 'RESULT: MATCH (rz: native wrote' in out))
     time.sleep(1.1)
     run(cmd_capture, name, a + ['--no-noise', '--a0', hex(still)])
     rc, out = run(cmd_compare, last_capture())
