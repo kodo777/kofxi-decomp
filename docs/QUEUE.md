@@ -1915,7 +1915,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1903 | 0x203da0 | FUN_00203da0 | 160 | rest | calls2 | 00203cb0 00203d20 | matched | src/fun_00203da0.c |
 | 1904 | 0x205410 | FUN_00205410 | 160 | rest | calls2 | 00203b00 00205130 | matched | src/fun_00205410.c |
 | 1905 | 0x209e60 | FUN_00209e60 | 160 | rest | calls7 | scene_setCurrentAndNext net_loadKddiMessageData net_loadMess | matched | src/fun_00209e60.c |
-| 1906 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | failed | best 99.6%: only the lhu temp register differs (ours a0, target t1); tried while/for/continue, int/ushort/unsigned temp local, const local for 128, for(;;) with break |
+| 1906 | 0x20dee0 | FUN_0020dee0 | 160 | rest | calls1 | 0020dcf0 | matched | src/fun_0020dee0.c |
 | 1907 | 0x20e6f0 | FUN_0020e6f0 | 160 | rest | calls2 | 0020a510 0020bb80 | matched | src/fun_0020e6f0.c |
 | 1908 | 0x2fe330 | menu_showChoiceTimeout | 160 | rest | calls2 | menu_loadMcMessageData 002099d0 | matched | src/fun_002fe330.c |
 | 1909 | 0x2ff3d0 | save_readCheckData | 160 | rest | calls4,rodata1 | 0011ed18 0011f028 002099d0 menu_showMessageConfirm | matched | src/fun_002ff3d0.c |
