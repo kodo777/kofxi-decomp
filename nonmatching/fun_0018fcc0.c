@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 58.6%: optsweep hint 'peephole off' is wrong here (54.9%, 492 bytes: adds andi 0xff/0xffff zero-extends after lbu/lhu the target lacks); swapping madd operand order (frac*(x1-x0)) changes nothing; y as six pairwise statements v[2].y=v[0].y; v[3].y=v[1].y; ... now gives target's y store order 34,44,54,74,64,84 (kept, still 58.6%). Remaining: target computes idx (sra+srl sign add, kept in v0 to the beqz) right after the x loads and before the y0 load, and does mfhi for t%112 after the g_9cb280 lbu; ours computes idx late, t in a4 vs t0, i<<7 in a1 vs a3; D[idx+1] loaded (a2) before the lhu of g_bc7_s in target */
+/* NON-MATCHING best attempt: best 58.6%: parked phase 2026-12-11 (3 tries): rule part broken is the source-order tie among the first-block loads: target issues x0,x1 loads then the t/112 mult+sra/srl (idx) before the y0 load and stores x0 (0x10,0x20) and y0 before x1, ours issues y0 and the x1 store first and idx after the t%112 mfhi; target is 488 bytes vs ours 484 (one extra instruction, not located). Tried: declaring idx after x0/x1 (37.1%); writing x0/x1 straight into v[] and reading v[0].x/v[6].x back for the mid point (44.8%); (x1-x0)*frac instead of frac*(x1-x0) (58.6%, no change). Next: no x0/x1 locals with a separate frac local, or t%112 in its own local before idx */
 #include "symbols.h"
 
 typedef struct GV {
@@ -39,7 +39,7 @@ void FUN_0018fcc0(int i)
     v[7].x = v[6].x = x1;
     v[1].y = D_9BC9D0[i].f;
     v[5].x = v[4].x = v[3].x = v[2].x =
-        x0 + ((float)(t % 112) / 112.0f) * (x1 - x0);
+        x0 + (x1 - x0) * ((float)(t % 112) / 112.0f);
     if (g_9cb280 == 1) v[1].y += 1.0f;
     v[2].y = v[0].y;
     v[3].y = v[1].y;
