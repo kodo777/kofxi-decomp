@@ -1,5 +1,7 @@
-/* NON-MATCHING best attempt: best 98.8%: with versus_clampedDiff(i) real arg, order i=(id&0xc)>>2; s=&g_sides[i]; p=a+0x4a6; m=(id&0x30)>>4 fixes s0=p/s1=s and all instruction order (96.8 -> 98.8%). Left: pure colouring, target g_sides base in a1 and a->id in a2, ours swapped (a2/a1). Tried: id local (same 98.8%). Next: permuter (register-only), or m before s after i, decl order of i/m/b, pragma opt_common_subs off */
-/* Body below: 98.8% (2026-12-13): i, s, p, m order with the real versus_clampedDiff(i) argument; only a1/a2 colouring of g_sides base vs a->id differs. */
+/* NON-MATCHING best attempt: best 98.8%: only a1/a2 colouring of the g_sides base vs a->id (target base a1, id a2). Invariant at 98.8% this run: id local, Side *sides = g_sides local, (char *)g_sides + i*sizeof(Side), s = g_sides; s += i (all copy-propagated to identical IR). opt_common_subs off worse (reloads g_1d4d918, +2 insns). Register-allocation only: permuter candidate */
+/* Body below: 98.8% (2026-12-13): i, s, p, m order with the real versus_clampedDiff(i) argument; only a1/a2 colouring of g_sides base vs a->id differs.
+   2026-12-14: invariant at 98.8% under an id local, a Side *sides = g_sides local, (char *)g_sides + i*sizeof(Side), s = g_sides; s += i;
+   opt_common_subs off is worse (reloads g_1d4d918). */
 #include "symbols.h"
 #include "scene.h"
 #include "actor.h"
