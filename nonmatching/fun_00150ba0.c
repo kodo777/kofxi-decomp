@@ -1,5 +1,4 @@
-/* NON-MATCHING best attempt: best 77.5%: unsigned char idx PARAM + unsigned int count local c + return 0.01f*c+v + opt_addtogetherconstantpartsoftreeexpressions off pragma: length now matches (280) and 0.01f lui/ori/mtc1 f3 hoisted before lbu like target, idx in a1 (was 71.5% with pragma alone, 71% without; inline helper(float k, n*, v*) identical to 71%). Left: ours does c=n; n++ before the float math (second lbu+sb scheduled early), target increments after the madd inputs -> next try r=0.01f*c+v; n++; return r; with c from the same lbu; also target bases n via g_92f144+1 and v via 0x92f140 per-branch (ours folds +1/+4 into lbu/lwc1 offsets) - try &g_92f144[idx].n[1] pointer local / opt_propagation off */
-/* NON-MATCHING best attempt: best ~71.5%: struct stride 0x18 {float v[2]; volatile u8 n[2]}; 0.01f*(float)n+v gives adda/madd but CW hoists const lui/ori/mtc1 before lbu in target and shares different address calc; tried single/two symbols (0x92f13c vals, 0x92f144 counts), local k, volatile ptr, inline helper(float k, n*, v*), opt_addtogetherconstantpartsoftreeexpressions off (71.5%), u8 param + unsigned int count local */
+/* NON-MATCHING best attempt: best 91.3% (was 77.5%): c=n; r=0.01f*c+v; n++; return r (store after float math: +14%) and strided field addressing *(T*)((char*)&g_92f144[0].n[1]+idx*0x18) (same for v[1]) so the +1/+4 sits in the lui/addiu base like target (a0 shared by lbu/reload/sb). Left (both branches, 2 words each, the 4-word length gap): post-colouring scheduler fills the mtc1-zero->adda.s hazard slot with the sb (n++ store), target keeps the nop and does adda; sb; madd. Under the b198 rule the sb is ready and adda is not (mtc1 latency), so target's sb must depend on adda/the f-reg chain or be issued after it in another block/statement; operand order v+0.01f*c changed nothing. Next: no volatile on n with explicit reload via pointer, n++ after return value in a float global/inline helper, opt_propagation off, no_branch_likely */
 #include "symbols.h"
 
 /* FUN_00150ba0 0x150BA0, 288 bytes */
@@ -8,13 +7,16 @@
 float FUN_00150ba0(unsigned char idx, int sel)
 {
     unsigned int c;
+    float r;
     if (sel) {
-        c = g_92f144[idx].n[1];
-        g_92f144[idx].n[1]++;
-        return 0.01f * c + g_92f13c[idx].v[1];
+        c = *(volatile unsigned char *)((char *)&g_92f144[0].n[1] + idx * 0x18);
+        r = *(float *)((char *)&g_92f13c[0].v[1] + idx * 0x18) + 0.01f * c;
+        (*(volatile unsigned char *)((char *)&g_92f144[0].n[1] + idx * 0x18))++;
+        return r;
     }
     c = g_92f144[idx].n[0];
+    r = g_92f13c[idx].v[0] + 0.01f * c;
     g_92f144[idx].n[0]++;
-    return 0.01f * c + g_92f13c[idx].v[0];
+    return r;
 }
 #pragma pop
