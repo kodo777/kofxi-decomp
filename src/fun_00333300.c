@@ -9,7 +9,7 @@ extern int g_1dde7f4;
 extern unsigned char g_9cb250[];
 extern void scene_KeyConfigItemTask(void);
 extern void pause_returnToMenuPage(void);
-extern void practice_initSettingsMenu(void);
+extern void practice_initSettingsMenu(int arg);
 extern void pause_setPage(void (*)(void));
 extern void pause_createItemTask(void (*)(void), int, int, int, int, int);
 extern signed char menu_moveCursorUpDown(int, int, signed char);
@@ -134,7 +134,7 @@ void pause_keyConfigPage(void)
             g_1dde7f8 = 0;
             g_1dde818 = 1;
             if (g_gameMode == 8) {
-                practice_initSettingsMenu();
+                practice_initSettingsMenu(1);
                 pause_setPage(pause_practiceSettingsPage);
                 FUN_00301ae0(0, 3);
                 menu_resetItemAnimState();

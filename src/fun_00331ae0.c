@@ -3,7 +3,7 @@
 typedef struct { unsigned short a, b, c, d; } Col;
 typedef struct { signed char id; char pad; short x; short y; } SelEnt;
 
-extern void menu_updateItemExit(void);
+extern void menu_updateItemExit(void *a);
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, int);
 extern void FUN_00302ea0(int, int, int, int, int, int, int, int, int, int, int, int);
@@ -23,7 +23,7 @@ void scene_OptionMenuItemTask(int *obj)
     int x, y, w;
     volatile Col *c;
 
-    menu_updateItemExit();
+    menu_updateItemExit(obj);
     e = (SelEnt *)obj[4];
     x = e->x;
     y = e->y;

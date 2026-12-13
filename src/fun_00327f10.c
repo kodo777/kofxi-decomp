@@ -72,7 +72,7 @@ void director_spriteTask(Obj327f10 *obj)
     int r;
 
     if (c->flags & 0x40) {
-        task_destroy();
+        task_destroy(obj);
         return;
     }
     if (c->flags & 0x20) {

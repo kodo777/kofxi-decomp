@@ -4,7 +4,7 @@ extern void actor_initCommonWork();
 extern int actor_initColorEffectState();
 extern void actor_initSpriteLayer();
 extern void actor_runVectorOp();
-extern unsigned char *side_getMemberActor();
+extern unsigned char *side_getMemberActor(int a);
 extern char g_3d0a18[];
 
 /* bullet_initWork 0x1641B0, 784 bytes */
@@ -69,7 +69,7 @@ void bullet_initWork(unsigned char *a0, unsigned char *s2, int a2)
         } else {
 c2:
             if (a & 0x1e08000) {
-                a = *(int *)(side_getMemberActor() + 220);
+                a = *(int *)(side_getMemberActor(a) + 220);
             }
         }
         actor_initColorEffectState(s0 + 652, actor_getColorSlotBase(a));

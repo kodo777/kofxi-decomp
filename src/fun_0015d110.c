@@ -131,7 +131,7 @@ void fx_toolBackTask(int *arg)
         }
     } else {
         g_9b4074 = 0;
-        task_destroy();
+        task_destroy(arg);
     }
 }
 /* fx_createToolBackTask 0x15D790, 496 bytes */

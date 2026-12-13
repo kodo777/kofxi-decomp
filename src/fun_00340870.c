@@ -20,21 +20,21 @@ void scene_GalleryCursorTask(int arg)
         g_1ddea6c = 1;
         g_1dde818 = 3;
         g_1dde810 = 0;
-        task_destroy(arg, 1);
+        task_destroy((void *)arg);
         return;
     } else if (v & 0x100) {
         FUN_0014e3f0(0x126, 0);
         g_1ddea6c = -1;
         g_1dde818 = 3;
         g_1dde810 = 0;
-        task_destroy(arg, -1);
+        task_destroy((void *)arg);
         return;
     } else if (v & 0x2000) {
         if (g_1ddea7c) {
             FUN_0014e3f0(0x126, 0);
             g_1dde818 = 10;
             g_1dde810 = 0;
-            task_destroy(arg, 10);
+            task_destroy((void *)arg);
             return;
         }
         switch (g_1dde820) {
@@ -45,7 +45,7 @@ void scene_GalleryCursorTask(int arg)
                 g_1dde7e8 = 0;
                 g_1dde818 = 9;
                 g_1dde810 = 0;
-                task_destroy(arg, 9);
+                task_destroy((void *)arg);
                 task_create(menu_fadeOutTask, s_404f08, 0, 0, 0);
                 return;
             }
@@ -62,7 +62,7 @@ void scene_GalleryCursorTask(int arg)
                 g_1dde7e8 = 0;
                 g_1dde818 = 9;
                 g_1dde810 = 0;
-                task_destroy(arg, 9);
+                task_destroy((void *)arg);
                 task_create(menu_fadeOutTask, s_404f08, 0, 0, 0);
                 return;
             }
@@ -72,7 +72,7 @@ void scene_GalleryCursorTask(int arg)
         FUN_0014e3f0(0x13e, 0);
         g_1dde818 = 10;
         g_1dde810 = 0;
-        task_destroy(arg, 10);
+        task_destroy((void *)arg);
         return;
     }
     {

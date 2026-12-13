@@ -31,5 +31,5 @@ void scene_KeyConfigCursorTask(int a0)
         gfx_drawUiPartZ(g_3d20b8, x + 208, y, -22487);
     }
     if (g_1dde818 >= 3)
-        task_destroy(a0);
+        task_destroy((void *)a0);
 }

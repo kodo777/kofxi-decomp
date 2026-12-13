@@ -3,7 +3,7 @@ extern void FUN_00302f50(int, int, int, int, int, int, int, int, int, int, int, 
 
 /* scene_ChallengeSelectDetailTask 0x352F40, 432 bytes */
 /* desc: task that zooms in the selected challenge's detail panel while it is being confirmed */
-void scene_ChallengeSelectDetailTask(void)
+void scene_ChallengeSelectDetailTask(Task *task)
 {
   float t;
   int w;
@@ -13,7 +13,7 @@ void scene_ChallengeSelectDetailTask(void)
   int x;
   if (!((g_1dde818 > 2) && (g_1dde818 <= (5 - 1))))
   {
-    task_destroy();
+    task_destroy(task);
     return;
   }
   if (g_1dfbf28 >= 0.05f)

@@ -25,7 +25,7 @@ void pause_practiceSettingsConfirmCharaSelect(int arg0)
             FUN_0014e3f0(0x126, 0);
             slots_resetGlobals();
             task_create(menu_closeBarsTask, s_404b90, 0, 0, 0);
-            task_destroy(arg0);
+            task_destroy((void *)arg0);
             g_1dde818 = 4;
         }
     } else if (v & 0x4000) {

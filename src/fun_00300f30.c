@@ -9,7 +9,7 @@ void net_destroyPromptTasks(void)
 
     for (i = 0; i < 3; i++, p++) {
         if (*p != 0) {
-            task_destroy(*p);
+            task_destroy((void *)*p);
             *p = 0;
         }
     }

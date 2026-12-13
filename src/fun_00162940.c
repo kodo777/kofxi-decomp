@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *task_getParentWork();
+extern unsigned char *task_getParentWork(void *p);
 extern unsigned char *side_getMemberActor();
 extern void actor_addToDrawQueue();
 extern void actor_queueCollision();
@@ -10,7 +10,7 @@ extern void actor_queueCollision();
  * collision. */
 void aft_ghostTask(unsigned char *a0)
 {
-    unsigned char *t = task_getParentWork();
+    unsigned char *t = task_getParentWork(a0);
     unsigned char *p;
     if (t[16] & 1) {
         task_destroy(a0);

@@ -10,7 +10,7 @@ void result_loadCheckData(int *arg)
     if (result_isDataLoaded() == 0) {
         g_9ba220 = 1;
         *(int *)g_9ba240 = 0;
-        task_destroy(arg, 1);
+        task_destroy(arg);
         return;
     }
     scene_change((SceneFn)result_loadSetupData,(int)arg);

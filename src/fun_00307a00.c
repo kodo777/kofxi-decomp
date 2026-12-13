@@ -75,7 +75,7 @@ void stage_allocTextureBuffers(int *p);
 int stage_findSiblingData(char *self, char *key);
 void stage_linkObjectRefs(void);
 Tree308730 *stage_findNodeInTree();
-void stage_findNode(int *p);
+Tree308730 *stage_findNode(int *p, char *key);
 
 /* stage_findChildByName 0x307A00, 144 bytes */
 /* desc: Returns the n-th entry with a matching name in the list at offset 8 of a stage data node. */
@@ -569,7 +569,7 @@ char *key;
 }
 /* stage_findNode 0x3087C0, 16 bytes */
 /* desc: Searches the node tree from the root held at the given pointer. */
-void stage_findNode(int *p)
+Tree308730 *stage_findNode(int *p, char *key)
 {
-    stage_findNodeInTree(*p);
+    return stage_findNodeInTree(*p, key);
 }

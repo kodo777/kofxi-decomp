@@ -7,9 +7,9 @@ extern char D_343FF0[];
 
 /* net_getIfState 0x345DF0 */
 /* desc: Queries the state of the current interface id. */
-void net_getIfState(void)
+int net_getIfState(void)
 {
-    FUN_00221a58(g_3d40a8);
+    return FUN_00221a58(g_3d40a8);
 }
 
 /* FUN_00345e00 0x345E00 */

@@ -86,7 +86,7 @@ void hud_koMessageTask(void *arg)
             char *q = task_create(hud_roundWinnerTask, s_3de8c0, 0x39, 3, 0)->work;
             q[1] = 0;
             g_1d4d918 |= 0x10;
-            task_destroy(arg, q);
+            task_destroy(arg);
         }
         break;
     }

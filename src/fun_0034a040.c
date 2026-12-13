@@ -9,7 +9,7 @@ void net_destroyTaskSlot(int idx)
     int *p = &g_1dfbeb0 + idx;
 
     if (*p != 0) {
-        task_destroy(*p);
+        task_destroy((void *)*p);
         *p = 0;
     }
 }

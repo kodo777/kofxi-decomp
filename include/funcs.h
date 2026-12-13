@@ -262,7 +262,7 @@ int snd_stepMatchBankLoad(void);                                                
 void snd_applySoundOptions(void);                                                                   /* 0x14C130 */
 void snd_updateFrame(void);                                                                   /* 0x14C6E0 */
 void snd_playBgmByListIndex(int);                                                                    /* 0x14CAF0 */
-void snd_playBgmFromMemory(void);                                                                   /* 0x14CB20 */
+void snd_playBgmFromMemory(unsigned char);                                                                   /* 0x14CB20 */
 unsigned char snd_findSeSlot(unsigned char, unsigned char, unsigned char);                   /* 0x14CE20 */
 int snd_checkSeSlotFree(int);                                                                     /* 0x14CEF0 */
 void slots_releaseIndex(int, int);                                                               /* 0x14D080 */
@@ -1528,11 +1528,11 @@ void scene_MainMenu_D(void);                                                    
 void scene_MainMenu_E(void);                                                               /* 0x32FC40 */
 void menu_createBackdropTask(void);                                                                   /* 0x32FCD0 */
 int menu_stepFadeIn(void);                                                                    /* 0x32FD40 */
-void menu_fadeOutTask(void);                                                                   /* 0x32FDC0 */
-void menu_closeBarsTask(void);                                                                   /* 0x32FE70 */
+void menu_fadeOutTask(Task *);                                                                   /* 0x32FDC0 */
+void menu_closeBarsTask(Task *);                                                                   /* 0x32FE70 */
 void menu_resetItemAnimState(void);                                                                   /* 0x3302F0 */
 void pause_createOverlayTask(void);                                                                   /* 0x330330 */
-void FUN_00330350(void);                                                                   /* 0x330350 */
+void FUN_00330350(Task *);                                                                 /* 0x330350 */
 void scene_OptionMenu(void);                                                                   /* 0x331760 */
 void scene_OptionMenuItemTask(int *);                                                                  /* 0x331AE0 */
 void scene_GameSettings(void);                                                                   /* 0x331CA0 */
@@ -1552,7 +1552,7 @@ void scene_RecordsDrawScore(int, int, int);                                     
 void scene_RecordsDrawCharaIcon(int, int, unsigned short);                                               /* 0x335D40 */
 void FUN_00335d70(void);                                                                   /* 0x335D70 */
 void scene_SaveDataMenuCursorTask(int);                                                                    /* 0x3363A0 */
-void menu_enterCsetScreen(void);                                                                   /* 0x336500 */
+void menu_enterCsetScreen(int);                                                                   /* 0x336500 */
 signed char menu_moveCursorLeftRight(signed char, signed char, signed char);                           /* 0x3366D0 */
 void scene_SoundSettingsStepOutput(void);                                                                   /* 0x336880 */
 int scene_DisplaySettingsStepValue(int, int);                                                                /* 0x336920 */
@@ -1591,7 +1591,7 @@ void practice_changeStage(void);                                                
 void practice_pickRandomStage(void);                                                       /* 0x33ADB0 */
 void practice_pauseMenuStub(void);                                                                   /* 0x33B4E0 */
 void practice_applySettingsStub(void);                                                                   /* 0x33BA40 */
-void practice_inputPaletteOpenExit(void);                                                                   /* 0x33BB30 */
+void practice_inputPaletteOpenExit(Task *);                                                                   /* 0x33BB30 */
 void practice_drawInputIcon(unsigned int, int, int, int);                                            /* 0x33C200 */
 void pause_practiceMenuPage(void);                                                                   /* 0x33C510 */
 void practice_menuOverlayTask(void *);                                                                 /* 0x33C9C0 */
@@ -1839,10 +1839,10 @@ void net_bootNtguiExit(void);                                                   
 void net_bootNf25Init(void);                                                                   /* 0x3520F0 */
 void net_bootNf25DelayLoop(void);                                                                   /* 0x352120 */
 void net_bootNf25Exit(void);                                                                   /* 0x352150 */
-void scene_ChallengeSelectCursorTask(void);                                                                   /* 0x352DC0 */
+void scene_ChallengeSelectCursorTask(Task *);                                                                   /* 0x352DC0 */
 void FUN_00352ee0(int, int);                                                               /* 0x352EE0 */
-void scene_ChallengeSelectDetailTask(void);                                                                   /* 0x352F40 */
-void pause_challengeDetailTask(void);                                                                   /* 0x3530F0 */
+void scene_ChallengeSelectDetailTask(Task *);                                                                   /* 0x352F40 */
+void pause_challengeDetailTask(Task *);                                                                   /* 0x3530F0 */
 void challenge_updateFight(void);                                                                   /* 0x3532A0 */
 void challenge_resetState(void);                                                                   /* 0x353470 */
 void challenge_resetForRetry(void);                                                                   /* 0x3536A0 */

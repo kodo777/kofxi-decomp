@@ -60,6 +60,6 @@ void fx_toolBackStripeTask(int *arg)
         }
     } else {
         g_9b4074 = 0;
-        task_destroy();
+        task_destroy(arg);
     }
 }

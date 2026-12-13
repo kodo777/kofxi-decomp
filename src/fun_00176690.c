@@ -39,7 +39,7 @@ void result_messLoop(Arg176 *arg)
     if (c->fb8 & 1) {
         g_9ba220 = 1;
         *(int *)g_9ba240 = 0;
-        task_destroy(arg, 1);
+        task_destroy(arg);
     } else {
         result_runScript(c);
     }

@@ -181,7 +181,7 @@ extern char           g_92f7b1;       /* 0x92F7B1 */
 void FUN_0012a598(char *dst, char *src, int n);  /* 0x12A598 */
 void gfx_setFadeColors();  /* 0x31E7F0 */
 void task_initPool(void);              /* 0x155A10 */
-void task_destroy();             /* 0x155CA0 */
+void task_destroy(void *t);      /* 0x155CA0 */
 void slots_resetGlobals(void);              /* 0x14CC60 */
 void slots_releaseAll(void);              /* 0x14D1F0 */
 extern unsigned char g_35e060;    /* 0x35E060 */

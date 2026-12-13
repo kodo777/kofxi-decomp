@@ -29,6 +29,6 @@ void scene_SoundSettingsCursorTask(int a)
         gfx_drawUiPartZ(g_3d1e1c, 480, y, -22487);
     }
     if (g_1dde818 >= 3) {
-        task_destroy(a);
+        task_destroy((void *)a);
     }
 }

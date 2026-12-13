@@ -10,11 +10,11 @@ extern void gfx_drawUiPart(unsigned short *, int, int);
 
 /* scene_ChallengeSelectCursorTask 0x352DC0, 288 bytes */
 /* desc: task that draws the challenge grid cursor, or the extra entry past number 40 */
-void scene_ChallengeSelectCursorTask(void)
+void scene_ChallengeSelectCursorTask(Task *task)
 {
     int x, y, z;
     if (4 < g_1dde818 && g_1dde818 != 5) {
-        task_destroy();
+        task_destroy(task);
         return;
     }
     if (g_1dde808 >= 40) {

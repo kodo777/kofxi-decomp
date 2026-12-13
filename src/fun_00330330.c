@@ -9,10 +9,10 @@ void pause_createOverlayTask(void)
     task_create(FUN_00330350, s_404650, 0, 0, 0);
 }
 
-void FUN_00330350(void)
+void FUN_00330350(Task *task)
 {
     if (g_9e9738 == 0) {
-        task_destroy();
+        task_destroy(task);
     }
     if (g_gameMode == 8) {
         if (g_9e95c0 == 9) {

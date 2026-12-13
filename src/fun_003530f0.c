@@ -8,11 +8,11 @@ static inline int center(int c, int s)
 
 /* pause_challengeDetailTask 0x3530F0, 432 bytes */
 /* desc: task created from the challenge pause menu that zooms in the current challenge's detail panel */
-void pause_challengeDetailTask(void)
+void pause_challengeDetailTask(Task *task)
 {
     int h, w, y, x;
     if (g_1dde818 != 1 || g_9e9738 == 0) {
-        task_destroy();
+        task_destroy(task);
         return;
     }
     if (g_1dfbf28 >= 0.05f) {

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned char *task_getParentWork();
+extern unsigned char *task_getParentWork(void *p);
 extern unsigned char *side_getMemberActor();
 extern void actor_addToDrawQueue();
 extern void actor_queueCollision();
@@ -9,7 +9,7 @@ extern void actor_queueCollision();
 /* desc: AFT ghost task that also lowers three byte values by 15 per frame */
 void aft_ghostFadeTask(unsigned char *a0)
 {
-    unsigned char *t = task_getParentWork();
+    unsigned char *t = task_getParentWork(a0);
     unsigned char *p;
     if (t[16] & 1) {
         task_destroy(a0);

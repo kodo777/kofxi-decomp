@@ -4,7 +4,7 @@ extern void com_forceGuard(char *o);
 extern int com_canShiftToPartner(char *o, int a);
 extern void com_startComboOp(int a, char *o);
 extern unsigned char side_getShiftTarget(char *o, int a);
-extern void practice_applyDummyAction(void);
+extern void practice_applyDummyAction(char *o);
 
 
 /* practice_updateDummy 0x336FE0, 592 bytes */
@@ -16,7 +16,7 @@ int practice_updateDummy(char *o)
     if (g_9e9738 || g_9bd590) return 0;
     if (g_practice.o0 == 0) {
     if (g_practice.o1 == 11) return 1;
-    practice_applyDummyAction();
+    practice_applyDummyAction(o);
     if (g_practice.o2 == 7) return 1;
     switch (g_practice.o4) {
     case 1:

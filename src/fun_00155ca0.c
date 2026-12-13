@@ -7,8 +7,9 @@ void FUN_001a0560(void);
 
 /* task_destroy 0x155CA0, 256 bytes: unlink task from per-id list */
 /* desc: Unlinks a task from its priority list, frees its work and returns it to the free slots. */
-void task_destroy(Task *t)
+void task_destroy(void *task)   /* (void *: every task function passes its own work-typed pointer) */
 {
+    Task *t = task;
     Task *head;
     Task *tail;
     Task **pHead;

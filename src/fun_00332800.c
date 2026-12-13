@@ -28,5 +28,5 @@ void scene_GameSettingsCursorTask(int a0)
         gfx_drawUiPartZ(g_3d1e1c, x + 480, y, -22487);
     }
     if (g_1dde818 >= 3)
-        task_destroy(a0);
+        task_destroy((void *)a0);
 }

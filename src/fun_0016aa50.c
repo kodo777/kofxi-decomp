@@ -14,7 +14,7 @@ void gfx_slideBoxTask(int *arg)
     int r0, r1, px, py;
     float fx, fy;
     if (g_9b4820 & 2) {
-        task_destroy();
+        task_destroy(arg);
         return;
     }
     b = *(Box **)(arg + 4);

@@ -2,7 +2,7 @@
 extern int FUN_0014b730(int, int, int);
 
 extern int FUN_0018e810(int);
-extern int gfx_tryLoadCharaPalettes(void);
+extern int gfx_tryLoadCharaPalettes(unsigned char *p, int kind);
 extern int snd_pollMemberLoadStub(int, int, int);
 
 /* scene_GamePlayLoadMemberStep 0x3212A0, 368 bytes */
@@ -18,7 +18,7 @@ int scene_GamePlayLoadMemberStep(unsigned char *p, int a1)
         break;
     case 1:
         if (g_3663c0 == -1) {
-            if (gfx_tryLoadCharaPalettes()) g_1dc03d8++;
+            if (gfx_tryLoadCharaPalettes(p, a1)) g_1dc03d8++;
         }
         break;
     case 2:

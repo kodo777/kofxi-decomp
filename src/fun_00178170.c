@@ -87,6 +87,6 @@ void result_clearTask(int *arg)
     g_3637e8 = -1;
     st[4] = 5;
     g_9bace8 = 5;
-    task_destroy(arg, 5);
+    task_destroy(arg);
     file_clearLoadHeap();
 }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void FUN_003300b0();
+extern void FUN_003300b0(char *p);
 extern int menu_slideItemOut();
 
 typedef struct { int pad[4]; char *p; } S330220;
@@ -11,7 +11,7 @@ void menu_updateItemExit(S330220 *a)
     char *p = a->p;
     switch (p[1]) {
     case 0:
-        FUN_003300b0();
+        FUN_003300b0(p);
         break;
     case 1:
         if (g_gameMode == 7) {

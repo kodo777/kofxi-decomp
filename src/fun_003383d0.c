@@ -4,7 +4,6 @@
 extern int pad_readButtons(int, int, int);
 extern signed char menu_moveCursorUpDown(signed char, signed char, signed char);
 extern void FUN_0014e3f0(int, int);
-extern void task_destroy(int);
 extern int *side_getPointActorByIndex(int);
 extern unsigned short g_9bea26;
 extern unsigned char *g_3d2e90[];
@@ -34,7 +33,7 @@ void pause_practiceSettingsTask(int a)
         s = g_9e9748 + 1;
     }
     if (pad_readButtons(g_9e9748, 0, 8)) {
-        task_destroy(a);
+        task_destroy((void *)a);
         g_1dde818 = 3;
         return;
     }
@@ -117,7 +116,7 @@ void pause_practiceSettingsTask(int a)
         if (menu_isButtonPressedNoDir(0x2000, g_9e9748 + 1) && g_1dde8f0 == 0) {
             if (g_1dde818 == 2) {
                 FUN_0014e3f0(0x126, 0);
-                task_destroy(a);
+                task_destroy((void *)a);
                 g_1dde818 = 3;
                 return;
             }
@@ -137,7 +136,7 @@ void pause_practiceSettingsTask(int a)
                 FUN_0014e3f0(0x126, 0);
                 g_1dde818 = 6;
                 menu_resetItemAnimState();
-                task_destroy(a);
+                task_destroy((void *)a);
                 break;
             case 11: {
                 int *x = side_getPointActorByIndex(0);
@@ -166,7 +165,7 @@ void pause_practiceSettingsTask(int a)
                         }
                         g_9e9730 = g_9e9748;
                     }
-                    task_destroy(a);
+                    task_destroy((void *)a);
                 }
                 break;
             }

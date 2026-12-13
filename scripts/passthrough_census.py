@@ -74,6 +74,9 @@ def main(argv):
         ds = defs_in(os.path.join(ROOT, d, f)); perunit[(d, f)] = ds
         for n, ret, params, _ in ds:
             if d == 'src' or n not in alldefs: alldefs[n] = (ret, params)
+    for n in alldefs:                             # local functions named by address (func_00346050): boundaries and checks too
+        m = re.match(r'(?:func|FUN)_([0-9A-Fa-f]{8})$', n)
+        if m and n not in syms: syms[n] = (int(m.group(1), 16), True)
     voids = {n for n, (ret, _) in alldefs.items() if ret == 'void' or ret.endswith(' void')}
     rf = F.RegFlow(syms, {n: nint(params) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
     found = []

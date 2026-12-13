@@ -48,7 +48,7 @@ void result_objTask(Task *t)
         Obj *p = o->link->work;
         p->flags |= 1;
         ((int *)g_9ba240)[o->slot] = 0;
-        task_destroy(t, p);
+        task_destroy(t);
     } else if (*s == 12) {
         ((int *)g_9ba240)[o->slot] = 0;
         task_destroy(t);

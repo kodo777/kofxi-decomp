@@ -28,13 +28,14 @@ extern unsigned char g_9bb581[];
 
 /* result_runScript 0x17A650, 672 bytes */
 /* desc: Runs demo script commands through the handler table until one sets the yield flag. */
-void result_runScript(Obj17a *obj)
+short *result_runScript(Obj17a *obj)
 {
     short *p = *(short **)((char *)obj + 12);
     do {
         p = g_363810[*p](p, obj);
     } while (!(obj->fb8 & 4));
     obj->fb8 &= ~4;
+    return p;
 }
 
 short *FUN_0017a6c0(short *p, Obj17a *o)
