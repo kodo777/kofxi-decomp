@@ -7,6 +7,9 @@
  * andi hoisted too early plus an extra andi in loop 2 (worse). u16 param + explicit table pointer t set
  * before p: loop-2 lui order (t, then p) now like target but the andi pair is no longer hoisted (79.8%).
  * Earlier: locals placed after the six stores 65.8%, int locals 71.1%.
+ * The code below is the 75.8% int-locals form (closer in structure: nops and andi registers right).
+ * The 83.5% form is the same without mask/id: (unsigned char)arg == g_3d33d0[i] and
+ * (unsigned short)arg & g_3d33b8[i] (as saved in commit cab6938e7).
  */
 extern unsigned short g_3d33d0[];
 
