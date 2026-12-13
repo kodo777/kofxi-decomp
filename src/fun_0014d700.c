@@ -4,6 +4,8 @@
 extern void FUN_001b9d68(int, int, int);
 
 /* FUN_0014d700 0x14D700, 208 bytes */
+/* Declared float but returns nothing (the original leaves f0 as it is; no caller reads it): CodeWarrior allocates
+   registers differently for a void function, so the type stays. A port may make it void. */
 float FUN_0014d700(unsigned char idx, float f)
 {
     int v;

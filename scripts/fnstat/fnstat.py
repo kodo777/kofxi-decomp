@@ -112,7 +112,7 @@ ARGREGS = list(range(4, 12))     # a0..a3 t0..t3: the integer argument registers
 # as the EE ABI does), the FPU accumulator (madd/adda) 64
 F0, FARGREGS, ACC = 32, list(range(44, 52)), 64
 def regname(x):
-    return ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3'][x - 4] if 4 <= x < 12 else 'f%d' % (x - 32) if 32 <= x < 64 else 'r%d' % x
+    return 'v0' if x == 2 else ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3'][x - 4] if 4 <= x < 12 else 'f%d' % (x - 32) if 32 <= x < 64 else 'r%d' % x
 def fpr_rw(w):
     """(FPRs read, FPRs written) of one COP1 instruction or FPU load/store (numbered 32 + n)"""
     op, rs, ft, fs, fd, fn = w >> 26, (w >> 21) & 31, 32 + ((w >> 16) & 31), 32 + ((w >> 11) & 31), 32 + ((w >> 6) & 31), w & 0x3F

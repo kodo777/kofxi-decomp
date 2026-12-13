@@ -11,6 +11,9 @@ counted recursively; no control flow, so these are candidates to read, not proof
   reads      a function reads an argument register (a0..a3, t0..t3) on entry beyond the integer parameters its C declares
   void-used  a function uses v0 or f0 after calling a function whose C definition is void (or returns it)
   type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
+  decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
+             it implies: integer or float parameter counts, or a float vs integer return; textual, so either may be wrong.
+             Not gated by --check (matched code calls many stubs with extra arguments); for sweeping saved attempts
   (float registers count everywhere: f12..f19 are the float arguments, numbered apart from a0..t3; f0 the float result)
   short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
              the call: the callee gets whatever the caller left there (usually the caller's own argument)
@@ -50,6 +53,45 @@ def call_arg_counts(body, callee):
             i += 1
         out.append(n + 1 if seen else 0)
     return out
+
+PROTO = re.compile(r'^[ \t]*(?:extern[ \t]+)?([A-Za-z_][\w \t\*]*?)[ \t\*]*\b(\w+)[ \t]*\(([^;{()]*)\)[ \t]*;', re.M)
+def decls_in(path):
+    """{name: (ret, params or None for an old-style `f()`)} of the unit's own function declarations"""
+    t = re.sub(r'/\*.*?\*/', '', open(path, errors='replace').read(), flags=re.S)
+    out = {}
+    for m in PROTO.finditer(t):
+        if m.group(1).strip() in ('return', 'else', 'goto', 'case') or m.group(2) in ('if', 'while', 'for', 'switch', 'return', 'sizeof'): continue
+        ret = m.group(1) + ('*' if '*' in m.group(0)[:m.start(2) - m.start(0)] else '')
+        ps = m.group(3).strip()
+        out[m.group(2)] = (ret, None if not ps else [q.strip() for q in ps.split(',') if q.strip() != 'void'])
+    return out
+
+EPI = lambda w: (w >> 26 in (0x23, 0x37, 0x1E) and (w >> 21) & 31 == 29) or (w >> 16) == 0x27BD   # lw/ld/lq from sp, addiu sp
+def own_return(rf, a):
+    """'int' / 'float' when a jr ra of the function at a is directly preceded (epilogue and delay slot skipped) by an instruction
+    that writes v0 / f0 (not a call); None otherwise"""
+    ws = rf.words(a); out = set()
+    for k, (pc, w) in enumerate(ws):
+        if w != 0x03E00008: continue                      # jr ra
+        ds = ws[k + 1][1] if k + 1 < len(ws) else 0
+        cand = [ds] if ds and not EPI(ds) else []
+        i = k - 1
+        while not cand and i >= 0:
+            w2 = ws[i][1]
+            if not EPI(w2): cand = [w2]
+            i -= 1
+        j = k if cand == [ds] else i + 1                  # (an instruction in a branch delay slot is not "just before")
+        if j > 0 and F.gpr_rw(ws[j - 1][1])[2]: continue
+        for w2 in cand:
+            r, wr, kind = F.gpr_rw(w2)
+            if kind: continue
+            if 2 in wr: out.add('int')
+            if F.F0 in wr: out.add('float')
+    return out
+
+def spills_args(rf, a):
+    """the function at a stores a1..a3 or t0..t3 to the stack in its first 16 instructions (a variadic prologue)"""
+    return any(w >> 26 in (0x2B, 0x3F, 0x1F) and (w >> 21) & 31 == 29 and 5 <= (w >> 16) & 31 <= 11 for _, w in rf.words(a)[:16])
 
 def nint(params): return sum(1 for p in params if not F.is_float(F.ptype(p)))
 def nflt(params): return sum(1 for p in params if F.is_float(F.ptype(p)))
@@ -93,6 +135,7 @@ def main(argv):
     found = []
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue   # (definitions always come from both)
+        udecl = decls_in(os.path.join(ROOT, d, f))
         for n, ret, params, body in ds:
             if n not in syms or not syms[n][1]: continue
             a = syms[n][0]
@@ -106,6 +149,26 @@ def main(argv):
                 else:
                     found.append((d, f, n, 'type-used', 'uses %s after calling %s, whose C definition returns %s' % (
                         F.regname(reg), c, alldefs[c][0])))
+            dk = {c: rkind(r) for c, (r, _) in udecl.items() if c in syms and c not in alldefs}
+            for c, reg in rf.result_uses(a, dk, kinds.get(n, 'int')) if dk else []:
+                found.append((d, f, n, 'decl-void-used' if dk[c] == 'void' else 'decl-type-used',
+                    'uses %s after calling %s, which this unit declares %s (no C definition)' % (F.regname(reg), c, udecl[c][0].strip())))
+            for k_ in own_return(rf, a):
+                if k_ != kinds.get(n, 'int') and not (k_ == 'int' and kinds.get(n) == 'float'):
+                    found.append((d, f, n, 'ret-kind', 'sets %s just before returning; its C returns %s' % ('v0' if k_ == 'int' else 'f0', ret)))
+            for c in sorted(set(re.findall(r'\b(\w+)\s*\(', body)) & set(udecl) - set(alldefs)):
+                if c not in syms or not syms[c][1] or c == n: continue
+                calls = call_arg_counts(body, c)
+                if not calls or spills_args(rf, syms[c][0]): continue
+                reads = {x for x in rf.entry_args(syms[c][0]) if x < 8 or 44 <= x < 48}
+                k = min(calls); ps = udecl[c][1] or []
+                miss = {x for x in reads if x < 44 and x >= 4 + min(k, nint(ps) if ps else k) and x >= 4 + k}
+                if ps and nflt(ps) > nflt(ps[:k]): miss |= {x for x in reads if x >= 44 + nflt(ps[:k])}
+                miss |= {x for x in reads if x >= 44 + (nflt(ps) if udecl[c][1] is not None else 0)}   # (old-style: floats go as doubles in a0..)
+                if miss:
+                    found.append((d, f, n, 'decl-short-call', 'calls %s (no C definition) with %d argument%s, but it reads %s on entry; at the call: %s' % (
+                        c, k, '' if k == 1 else 's', ','.join(F.regname(x) for x in sorted(reads)),
+                        ' '.join('%s=%s' % (F.regname(x), at_call(rf, a, syms[c][0], x)) for x in sorted(miss)))))
             for c in sorted(set(re.findall(r'\b(\w+)\s*\(', body)) & set(alldefs)):
                 if c not in syms or not syms[c][1] or c == n: continue
                 reads = rf.passed_on(syms[c][0], 0)
@@ -127,6 +190,25 @@ def main(argv):
                     found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry; at the call: %s' % (
                         c, k, '' if k == 1 else 's', ','.join(F.regname(x) for x in sorted(reads)),
                         ' '.join('%s=%s' % (F.regname(x), at_call(rf, a, syms[c][0], x)) for x in sorted(miss)))))
+    # decl-mismatch: a unit's own declaration of a function with a C definition elsewhere disagrees with it in parameter
+    # count, a parameter's float-ness (f12.. vs a0..) or the return kind (v0 / f0 / none). Old-style `f()` is left to short-call.
+    for (d, f), ds in perunit.items():
+        if d not in dirs or only and f[:-2] not in only and f not in only: continue
+        t = re.sub(r'/\*.*?\*/', '', open(os.path.join(ROOT, d, f), errors='replace').read(), flags=re.S)
+        own = {n for n, *_ in ds}
+        for m in PROTO.finditer(t):
+            c, ps = m.group(2), m.group(3).strip()
+            if c in own or c not in alldefs or not ps or c not in syms: continue
+            dret, dps = alldefs[c]
+            if any('...' in q for q in dps) or '...' in ps: continue
+            ret = m.group(1) + ('*' if '*' in m.group(0)[:m.start(2) - m.start(0)] else '')
+            mine = [q.strip() for q in ps.split(',') if q.strip() != 'void']
+            why = []                                                # (the EE ABI numbers float and integer arguments apart:
+            if (nint(mine), nflt(mine)) != (nint(dps), nflt(dps)):   #  only the two counts decide the registers)
+                why.append('%d integer + %d float parameters, the definition %d + %d' % (nint(mine), nflt(mine), nint(dps), nflt(dps)))
+            rk = 'int' if '*' in ret else rkind(ret)
+            if {rk, rkind(dret)} == {'int', 'float'}: why.append('returns %s, the definition %s' % (rk, rkind(dret)))
+            if why: found.append((d, f, c, 'decl-mismatch', 'declares %s: %s' % (c, '; '.join(why))))
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     if '--check' not in argv:
         for l in lines: print(l)
@@ -136,13 +218,13 @@ def main(argv):
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
     if '--check' in argv:
         def subject(k, txt):
-            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of|after calling) (\w+)', txt).group(1)
+            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of|after calling|declares) (\w+)', txt).group(1)
         known = {}
         kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
-        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found}
+        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k != 'decl-mismatch'}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
