@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 84.28% (was 82.98% as saved); best 83.0% (unchanged). Parked phase 2, 3 attempts: (1) optsweep hint #pragma no_branch_likely on is WRONG here: target uses beqzl for both g_9cb280 tests, pragma gives beqz+nop, 78.6%. (2) (int)(((pc&0xff000000)>>24)+1)>>1 and (int)((pc&0xff)+1)>>1 now give sra like target (colour fields signed after +1), but scheduling shifted: 82.5%. Same attempt: ty via local t=y*16+0x7100 inside the if: CW still folds 0x7100-0x8000 to -0xf00 (target keeps addiu +0x7100 then addiu -0x8000 = the 6 missing words, 1664 vs 1688 bytes). (3) static inline scaleY(y*16+0x7100) helper: still folded, 82.5%. Open: find what stops the +0x7100/-0x8000 fold (maybe the 0x7100 add happens at a different type or the value goes through memory); target also computes sx1=x1*16+0x6c00 after the first ty (into s4), p in a0. */
+/* NON-MATCHING best attempt: best 85.0%: FOLD SOLVED: 'if (g_9cb280) { ty = y*16+0x7100; ty = (((ty-0x8000)*448)/480+0x8000)&~0xf; } else ty = y*16+0x7100;' (two statements on the same var) keeps addiu +0x7100 then -0x8000 like target (84.3->85.0%, 1672 of 1688 bytes); pre-assigning ty before the if also unfolds but loses the else recompute (82.3%). sx1=x1*16+0x6c00 moved after the first ty block. Remaining 4 words: tail scratchpad stores - target has its own lui 0x7000 per access (5 luis: value + sq/sw for 0x190 and 0xc0, sq190,sw190,sq c0,sw c0 interleaved). Using extern __int128 g_70000190/g_700000c0 (symbols.h) gives the separate luis (1692 bytes, 84.1%) but (int)g_70000000 as value adds addiu %lo: next try literal 0x70000000 as value with the symbol stores, and check the sq/sw order. Also header GIF block p[] sd order/regs differ (s0-s2 consts). */
 #include "symbols.h"
 
 extern void FUN_0010cee0();
@@ -85,7 +85,6 @@ void FUN_0031d8f0(T31d8 *a)
     p[10] = 0x8001LL | (0x60ab4000LL << 32);
     p[11] = 0x513513LL;
     sx0 = x0 * 16 + 27648;
-    sx1 = x1 * 16 + 27648;
     {
         int *q;
         q = g_1dc0370; g_1dc0370 = q + 24; q[24] = u0;
@@ -97,10 +96,12 @@ void FUN_0031d8f0(T31d8 *a)
         g_1dc0370[2] = c0;
         g_1dc0370[3] = c3;
         q = g_1dc0370; g_1dc0370 = q + 4; q[4] = sx0;
-        if (g_9cb280)
-            ty = (((y0 * 16 + 0x7100 - 0x8000) * 448) / 480 + 0x8000) & ~0xf;
-        else
+        if (g_9cb280) {
             ty = y0 * 16 + 0x7100;
+            ty = (((ty - 0x8000) * 448) / 480 + 0x8000) & ~0xf;
+        } else
+            ty = y0 * 16 + 0x7100;
+        sx1 = x1 * 16 + 27648;
         g_1dc0370[1] = ty;
         g_1dc0370[2] = -22477;
         g_1dc0370[3] = 0;
@@ -113,9 +114,10 @@ void FUN_0031d8f0(T31d8 *a)
         g_1dc0370[2] = c0;
         g_1dc0370[3] = c3;
         q = g_1dc0370; g_1dc0370 = q + 4; q[4] = sx1;
-        if (g_9cb280)
-            ty = (((y1 * 16 + 0x7100 - 0x8000) * 448) / 480 + 0x8000) & ~0xf;
-        else
+        if (g_9cb280) {
+            ty = y1 * 16 + 0x7100;
+            ty = (((ty - 0x8000) * 448) / 480 + 0x8000) & ~0xf;
+        } else
             ty = y1 * 16 + 0x7100;
         g_1dc0370[1] = ty;
         g_1dc0370[2] = -22477;
