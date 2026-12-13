@@ -6,12 +6,15 @@ PCSX2 leaves after the same call.
                                               host: compile the harness (build/fnstat/NAME/harness) and assemble the EE hook;
                                               --nonmatching compiles those callees from their nonmatching/ attempt (reported)
   install NAME [--slot N]                     PINE side: write the hook (cave first, the function's entry last)
-  capture NAME [--a0 0xADDR] [--moving] [--when EXPR] [--max-calls N] [--timeout S] [--no-noise]
+  capture NAME [--a0 0xADDR] [--moving] [--nonzero OFF,...] [--when EXPR] [--max-calls N] [--timeout S] [--no-noise]
                                               PINE side: arm the hook, wait for a call (only one whose a0 is ADDR; with --moving
-                                              one whose Actor has a non-zero velX/velY/stepX/stepY; with --when one where EXPR is
-                                              true, e.g. "s32(a0+0x18) != 0": names a0..t3 sp ra f12..f15, readers u8 s8 u16 s16
-                                              u32 s32 f32), read RAM before and after it (and a second read of each, for the
-                                              noise mask), release the EE
+                                              one whose Actor has a non-zero velX/velY/stepX/stepY; with --nonzero one where a word
+                                              at a0+OFF is non-zero (up to 4, both tested in the EE hook, so other calls are not
+                                              parked); with --when one where EXPR is true, e.g. "s32(a0+0x18) != 0": names a0..t3
+                                              sp ra f12..f15, readers u8 s8 u16 s16 u32 s32 f32; tested here, so each rejected call
+                                              parks the EE for a few PINE round trips), read RAM before and after it (and a second
+                                              read of each, for the noise mask), release the EE. --timeout S (default 60) bounds the
+                                              whole search, rejected calls included
   capture NAME --survey N [--timeout S]       PINE side: look at N calls and list the a0 values seen (Actor targets: position,
                                               velocity, how often moving), to pick --a0
   uninstall NAME [--slot N]                   PINE side: restore the function's entry
@@ -24,7 +27,7 @@ PCSX2 leaves after the same call.
 The PINE-side commands need only the standard library: with the flatpak PCSX2 the socket is inside the sandbox, so run them there
 (`flatpak enter <instance> python3 -I scripts/fnstat/fnstat.py capture ...`; docs/PORT-STATCHECK.md). Only matched functions
 (src/) are compiled; a callee without matched C becomes a stub that ends the run with its name (exit 3)."""
-import json, os, re, struct, subprocess, sys, time
+import json, os, random, re, struct, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RT = os.path.join(ROOT, 'scripts', 'fnstat', 'rt')
@@ -43,6 +46,8 @@ WINDOW = 0x60C               # bytes compared behind such an argument (an Actor'
 CAVE = 0x000FE000            # mailbox; hook code at CAVE + 0x100. Checked to be zero (or our own hook) before install.
 MAGIC = 0x54534E46           # 'FNST'
 M_ARM, M_STATE, M_V0, M_HITS, M_F0, M_A0, M_ARGS = 4, 8, 12, 16, 20, 24, 32
+M_FILT, NFILT = 0x60, 4      # hook-side filter: offsets (> 0, word aligned; 0 ends the list); a call is taken only if a word at a0+off is non-zero
+WAIT_DONE = 10.0             # seconds a released call gets to reach its end (state 3)
 NARGS = 14                   # a0 a1 a2 a3 t0 t1 t2 t3 sp ra f12 f13 f14 f15
 CFLAGS = ['-std=gnu99', '-m32', '-ffreestanding', '-fno-pie', '-fno-pic', '-O2', '-msse2', '-mfpmath=sse', '-malign-double',
           '-fno-strict-aliasing', '-fwrapv', '-frounding-math', '-ffp-contract=off', '-fno-builtin', '-w']
@@ -145,6 +150,14 @@ def relocatable(w):
 
 def hook_source(name, faddr, w0, w1, cave):
     m = cave
+    slots = ''.join((f"""	lw	$24, {M_FILT + 4 * k}($25)
+	beq	$24, $0, tramp
+	nop
+""" if k else '') + f"""	addu	$24, $24, $4
+	lw	$24, 0($24)
+	bne	$24, $0, take
+	nop
+""" for k in range(NFILT))
     return f"""	.set noreorder
 	.set noat
 	.text
@@ -159,9 +172,28 @@ hook:
 	beq	$24, $0, tramp
 	nop
 	lw	$24, {M_A0}($25)
-	beq	$24, $0, take
+	beq	$24, $0, filt
 	nop
 	bne	$24, $4, tramp
+	nop
+# the filter (capture --moving / --nonzero), tested here so that a rejected call never parks the EE: a0 must be a word-aligned
+# RAM address, then the first non-zero word at a0+off takes the call
+filt:
+	lw	$24, {M_FILT}($25)
+	beq	$24, $0, take
+	nop
+	andi	$1, $4, 3
+	bne	$1, $0, tramp
+	nop
+	lui	$1, 0x{RAM_LO >> 16:x}
+	sltu	$1, $4, $1
+	bne	$1, $0, tramp
+	nop
+	lui	$1, 0x{(RAM_HI >> 16) - 1:x}
+	sltu	$1, $4, $1
+	beq	$1, $0, tramp
+	nop
+{slots}	beq	$0, $0, tramp
 	nop
 take:
 	sw	$0, {M_ARM}($25)
@@ -339,7 +371,7 @@ def cmd_build(name, cave=CAVE, stubs_forced=(), nonmatching=()):
     if not (relocatable(w0) and relocatable(w1)): die('the first two instructions of %s cannot be relocated' % name)
     code = assemble(hook_source(name, faddr, w0, w1, cave), cave + 0x100, d)
     jw = (0x02 << 26) | (((cave + 0x100) >> 2) & 0x03FFFFFF)
-    meta = {'name': name, 'addr': faddr, 'cave': cave, 'code': code, 'entry_orig': [w0, w1], 'entry_hook': [jw, 0],
+    meta = {'name': name, 'addr': faddr, 'cave': cave, 'code': code, 'entry_orig': [w0, w1], 'entry_hook': [jw, 0], 'hook_filter': NFILT,
             'ret': ret, 'params': params, 'units': units, 'stubs': sorted(stubs), 'data': len(data), 'hostdata': hostdata,
             'scope_args': scope_args, 'scope_untyped': untyped, 'scope_data': scope_data, 'nonmatching': nm_used, 'provided': sorted(called & lib),
             'float_fns': [f for f in [name] + sorted(called) if f in syms and cop1.get(syms[f][0], 0)],
@@ -419,7 +451,29 @@ def read_image(p, tag):
     return img
 
 REGNAMES = ['a0', 'a1', 'a2', 'a3', 't0', 't1', 't2', 't3', 'sp', 'ra', 'f12', 'f13', 'f14', 'f15']
-MOVING = 's32(a0+0x18) or s32(a0+0x1c) or s32(a0+0x28) or s32(a0+0x2c)'    # Actor velX, velY, stepX, stepY
+MOVING_OFFS = (0x18, 0x1C, 0x28, 0x2C)       # Actor velX, velY, stepX, stepY
+MOVING = ' or '.join('s32(a0+0x%x)' % o for o in MOVING_OFFS)
+
+STOP = {'asked': False}
+def checkpoint():
+    """raise KeyboardInterrupt here if Ctrl-C was pressed: never in the middle of a PINE request and its reply"""
+    if STOP['asked']: STOP['asked'] = False; raise KeyboardInterrupt
+
+class soft_sigint:
+    """while active, the first Ctrl-C only sets a flag that checkpoint() turns into KeyboardInterrupt (a second one interrupts at
+    once); a KeyboardInterrupt inside a PINE exchange could lose its reply and leave the next request reading it"""
+    def __enter__(self):
+        import signal, threading
+        self.old = None
+        if threading.current_thread() is threading.main_thread() and signal.getsignal(signal.SIGINT) is signal.default_int_handler:
+            def h(sig, frm):
+                if STOP['asked']: raise KeyboardInterrupt
+                STOP['asked'] = True
+            self.old = signal.signal(signal.SIGINT, h)
+        return self
+    def __exit__(self, *e):
+        import signal
+        if self.old is not None: signal.signal(signal.SIGINT, self.old); STOP['asked'] = False
 
 def take_call(p, cave, deadline):
     """arm the hook and wait until the EE is parked at an entry (state 1): its registers, or None at the deadline"""
@@ -428,16 +482,36 @@ def take_call(p, cave, deadline):
         if time.time() > deadline:
             p.write32(cave + M_ARM, 0)
             if p.read32(cave + M_STATE) != 1: return None      # (a call may have landed just as we disarmed)
+            break
+        if STOP['asked']: p.write32(cave + M_ARM, 0); checkpoint()
         time.sleep(0.001)
     return [p.read32(cave + M_ARGS + 4 * i) for i in range(NARGS)]
+
+def wait_done(p, cave):
+    """after state 2 is written: wait (WAIT_DONE s at most) for the call to reach its end (state 3)"""
+    t = time.time() + WAIT_DONE
+    while p.read32(cave + M_STATE) != 3:
+        if time.time() > t: die('the released call did not reach its end within %d s (mailbox state %d): is the EE still running?' % (WAIT_DONE, p.read32(cave + M_STATE)))
+        time.sleep(0.0005)
 
 def let_go(p, cave):
     """run the parked call to its end and release the EE: (v0, f0)"""
     p.write32(cave + M_STATE, 2)
-    while p.read32(cave + M_STATE) != 3: time.sleep(0.0005)
+    wait_done(p, cave)
     v = p.read32(cave + M_V0), p.read32(cave + M_F0)
     p.write32(cave + M_STATE, 0)
     return v
+
+def unpark(p, cave):
+    """disarm, and run a parked call (state 1) on and release it (state 3), so the EE is left running whatever state the hook is in"""
+    p.write32(cave + M_ARM, 0)
+    for _ in range(400):
+        st = p.read32(cave + M_STATE)
+        if st == 1: p.write32(cave + M_STATE, 2)
+        elif st == 3: p.write32(cave + M_STATE, 0)
+        elif st == 0: return True
+        time.sleep(0.005)
+    return False
 
 def env_for(p, regs):
     """names for --when: the registers (f12..f15 as floats) and memory readers u8 s8 u16 s16 u32 s32 f32 (EE addresses)"""
@@ -457,9 +531,11 @@ def is_actor_target(m):
 def cmd_survey(m, p, n, deadline):
     cave, seen, k = m['cave'], {}, 0
     actor = is_actor_target(m)
-    while k < n:
+    while k < n and time.time() <= deadline:
         regs = take_call(p, cave, deadline)
         if regs is None: break
+        try: checkpoint()
+        except KeyboardInterrupt: unpark(p, cave); raise
         e = env_for(p, regs)
         row = seen.setdefault(regs[0], {'calls': 0, 'moving': 0})
         row['calls'] += 1
@@ -467,32 +543,71 @@ def cmd_survey(m, p, n, deadline):
             row['pos'] = (e['s16'](regs[0]), e['s16'](regs[0] + 2)); row['vel'] = (e['s32'](regs[0] + 0x18), e['s32'](regs[0] + 0x1c))
             row['moving'] += bool(eval(MOVING, {'__builtins__': {}}, e))
         let_go(p, cave); k += 1
+        checkpoint()
     print('%d calls, %d distinct a0:' % (k, len(seen)))
     for a0, r in sorted(seen.items(), key=lambda x: -x[1]['calls']):
         extra = '  pos %5d,%5d  vel %08X,%08X  moving in %d' % (*r['pos'], r['vel'][0] & 0xFFFFFFFF, r['vel'][1] & 0xFFFFFFFF, r['moving']) if actor else ''
         print('  a0=%08X  %4d calls%s' % (a0, r['calls'], extra))
 
+def filter_offsets(m, args):
+    """the hook-side filter for this capture: --moving (Actor velX/velY/stepX/stepY) and --nonzero OFF,... ([] = none)"""
+    if '--moving' in args and not is_actor_target(m): die('--moving needs a function whose first argument is an Actor *; use --nonzero or --when')
+    offs = list(MOVING_OFFS) if '--moving' in args else []
+    offs += [int(x, 0) for x in opt(args, '--nonzero', '').split(',') if x]
+    if not offs: return []
+    if not any(x['reg'] == 0 for x in m.get('scope_args', [])): die('--moving/--nonzero need a function whose first argument is a pointer; use --when')
+    offs = list(dict.fromkeys(offs))
+    if len(offs) > NFILT or any(o <= 0 or o % 4 or o >= 0x10000 for o in offs):
+        die('--nonzero: at most %d offsets (with --moving\'s 4 counted), each > 0, < 0x10000 and word aligned' % NFILT)
+    return offs
+
 def cmd_capture(name, args):
+    with soft_sigint(): return capture(name, args)
+
+def capture(name, args):
     m = load_meta(name); p = pine(args); cave = m['cave']
     if p.read32(m['addr']) != m['entry_hook'][0]: die('hook not installed (fnstat.py install %s)' % name)
     if p.read32(cave + M_STATE) != 0: die('mailbox state is %d, not idle' % p.read32(cave + M_STATE))
     p.write32(cave + M_A0, int(opt(args, '--a0', '0'), 0))
-    deadline = time.time() + float(opt(args, '--timeout', '60'))
-    if '--survey' in args: return cmd_survey(m, p, int(opt(args, '--survey', '200')), deadline)
-    when = opt(args, '--when', None)
-    if '--moving' in args:
-        if not is_actor_target(m): die('--moving needs a function whose first argument is an Actor *; use --when')
-        when = '(%s) and (%s)' % (MOVING, when) if when else MOVING
-    cond = compile(when, '--when', 'eval') if when else None
-    tried, maxcalls = 0, int(opt(args, '--max-calls', '20000'))
-    while True:
-        regs = take_call(p, cave, deadline)
-        if regs is None: die('no matching call within the timeout (%d calls looked at%s)' % (tried, ', --when ' + when if when else ''))
-        tried += 1
-        if cond is None or eval(cond, {'__builtins__': {}}, env_for(p, regs)): break
-        let_go(p, cave)
-        if tried >= maxcalls: die('%d calls, none matching --when %s' % (tried, when))
-    if when: print('call %d matched --when %s' % (tried, when))
+    offs = [] if '--survey' in args else filter_offsets(m, args)
+    if offs and not m.get('hook_filter'):
+        print('note: this hook predates the hook-side filter (rebuild: fnstat.py build %s); filtering here instead, each rejected call parks the EE' % name)
+    hookside = offs if m.get('hook_filter') else []
+    for k in range(NFILT): p.write32(cave + M_FILT + 4 * k, hookside[k] if k < len(hookside) else 0)
+    t0 = time.time(); deadline = t0 + float(opt(args, '--timeout', '60'))
+    hits0 = p.read32(cave + M_HITS)
+    def seen(): return 'hook entered %d times' % ((p.read32(cave + M_HITS) - hits0) & 0xFFFFFFFF)
+    tried = 0
+    try:
+        if '--survey' in args: return cmd_survey(m, p, int(opt(args, '--survey', '200')), deadline)
+        when = opt(args, '--when', None)
+        if offs:            # (checked here as well: the reads are cheap once a call is parked, and an old hook does not filter)
+            w = ' or '.join('u32(a0+0x%x)' % o for o in offs)
+            when = '(%s) and (%s)' % (w, when) if when else w
+        cond = compile(when, '--when', 'eval') if when else None
+        tried, maxcalls, last = 0, int(opt(args, '--max-calls', '20000')), t0
+        while True:
+            # (the deadline is checked here too: take_call only checks it while it waits, and a function called every frame
+            # always has a call waiting, so a search whose calls were all rejected never timed out; 2026-12-13)
+            regs = take_call(p, cave, deadline) if time.time() <= deadline else None
+            if regs is None:
+                die('no matching call within %s s (%d calls looked at, %s%s%s)' % (opt(args, '--timeout', '60'), tried, seen(),
+                    '; filter in the hook: a0+' + ',a0+'.join('0x%x' % o for o in hookside) + ' non-zero' if hookside else '',
+                    '; --when ' + when if when else ''))
+            tried += 1
+            checkpoint()
+            if cond is None or eval(cond, {'__builtins__': {}}, env_for(p, regs)): break
+            let_go(p, cave)
+            if tried >= maxcalls: die('%d calls, none matching --when %s' % (tried, when))
+            if time.time() - last >= 5:
+                last = time.time(); print('  looking: %d calls looked at, %s, %d s left' % (tried, seen(), deadline - last), flush=True)
+            time.sleep(random.random() / 60)   # re-arm at a random point of the frame: the call order inside a frame is fixed, so
+                                               # re-arming at once would see the same (first) call of every frame
+    except KeyboardInterrupt:
+        print('interrupted: %d calls looked at, %s' % (tried, seen())); unpark(p, cave); raise
+    except BaseException:
+        unpark(p, cave); raise
+    if when: print('call %d matched %s%s' % (tried, '--when ' + when, ' (filter in the hook)' if hookside else ''))
     d = os.path.join(OUT, name, time.strftime('%Y%m%d-%H%M%S')); os.makedirs(d)
     print('call caught: a0=%08X a1=%08X a2=%08X a3=%08X sp=%08X ra=%08X -> %s' % (*regs[:4], regs[8], regs[9], os.path.relpath(d, ROOT)))
     noise = '--no-noise' not in args
@@ -500,19 +615,18 @@ def cmd_capture(name, args):
         before = read_image(p, 'before')
         before2 = read_image(p, 'before (2nd read)') if noise else before
         p.write32(cave + M_STATE, 2)
-        while p.read32(cave + M_STATE) != 3: time.sleep(0.0005)
+        wait_done(p, cave)
         v0, f0 = p.read32(cave + M_V0), p.read32(cave + M_F0)
         after = read_image(p, 'after')
         after2 = read_image(p, 'after (2nd read)') if noise else after
     finally:
-        st = p.read32(cave + M_STATE)
-        if st == 1: p.write32(cave + M_STATE, 2); time.sleep(0.05); st = p.read32(cave + M_STATE)
-        if st == 3: p.write32(cave + M_STATE, 0)
+        unpark(p, cave)
     for f, b in (('before.bin', before), ('after.bin', after)): open(os.path.join(d, f), 'wb').write(b)
     if noise:
         open(os.path.join(d, 'noise.bin'), 'wb').write(noise_mask(before, before2, after, after2))
     open(os.path.join(d, 'args.bin'), 'wb').write(struct.pack('<%dI' % NARGS, *regs))
-    json.dump({'name': name, 'regs': regs, 'v0': v0, 'f0': f0, 'title': p.title(), 'time': time.time(), 'noise': noise, 'when': when},
+    json.dump({'name': name, 'regs': regs, 'v0': v0, 'f0': f0, 'title': p.title(), 'time': time.time(), 'noise': noise, 'when': when,
+               'hook_filter': hookside, 'calls_looked_at': tried},
               open(os.path.join(d, 'capture.json'), 'w'), indent=1)
     print('released; compare on the host: python3 -I scripts/fnstat/fnstat.py compare %s' % os.path.relpath(d, ROOT))
 
@@ -662,7 +776,7 @@ def cmd_compare(d):
 
 # ---------------------------------------------------------------- selftest: fake PINE server
 def cmd_selftest():
-    import socket, threading
+    import socket, threading, io, contextlib
     name = 'actor_stepMoveVector'
     cmd_build(name)
     meta = load_meta(name); cave = meta['cave']; harness = os.path.join(OUT, name, 'harness')
@@ -684,23 +798,58 @@ def cmd_selftest():
     if os.path.exists(sock): os.unlink(sock)
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); srv.bind(sock); srv.listen(1)
     plant = actor + 0x01C                    # the "emulator" result differs from native here, to test the report
-    st = {'calls': 0, 'plant': False}
-    def ee_step():
-        """the hook's state machine, played by the fake emulator: calls alternate between the resting and the moving Actor"""
-        if mem.get(cave + M_ARM) and rd(meta['addr'], 4) == struct.pack('<I', meta['entry_hook'][0]) and not mem.get(cave + M_STATE):
-            mem[cave + M_ARM] = 0
-            regs = [(still, actor)[st['calls'] % 2], 0, 0x41, 0, 0, 0, 0, 0, 0x01FFF000, 0x161500] + [0] * 4
-            st['calls'] += 1
-            for i, v in enumerate(regs): mem[cave + M_ARGS + 4 * i] = v
-            mem[cave + M_STATE] = 1
-        if mem.get(cave + M_STATE) == 2:
-            pre = os.path.join(d, 'ee_before.bin'); post = os.path.join(d, 'ee_after.bin'); ab = os.path.join(d, 'ee_args.bin')
-            open(pre, 'wb').write(img); open(ab, 'wb').write(struct.pack('<%dI' % NARGS, *[mem.get(cave + M_ARGS + 4 * i, 0) for i in range(NARGS)]))
-            subprocess.run([harness, pre, ab, post, 'rz'], check=True)
-            img[:] = open(post, 'rb').read()[:IMG]
-            if st['plant']: struct.pack_into('<i', img, plant - RAM_LO, struct.unpack_from('<i', img, plant - RAM_LO)[0] + 1)
-            img[0x36E71A - RAM_LO] ^= 1; img[0x924680 - RAM_LO:0x924690 - RAM_LO] = os.urandom(16)   # background activity
-            mem[cave + M_V0] = 0; mem[cave + M_STATE] = 3
+    st = {'calls': 0, 'plant': False, 'parked': [], 'ee': None}
+    jback = (0x02 << 26) | (((meta['addr'] + 8) >> 2) & 0x03FFFFFF)      # the trampoline: entry word 0, then `j entry+8`
+    tramp = next(cave + 0x100 + 4 * i for i in range(len(meta['code']) - 1)
+                 if meta['code'][i] == meta['entry_orig'][0] and meta['code'][i + 1] == jback)
+    CALLER = 0x00161500
+    def body():
+        """the function itself, at the hook's trampoline: the native harness for a parked call (state 2), nothing for the rest"""
+        if mem.get(cave + M_STATE) != 2: return
+        pre = os.path.join(d, 'ee_before.bin'); post = os.path.join(d, 'ee_after.bin'); ab = os.path.join(d, 'ee_args.bin')
+        open(pre, 'wb').write(img); open(ab, 'wb').write(struct.pack('<%dI' % NARGS, *[mem.get(cave + M_ARGS + 4 * i, 0) for i in range(NARGS)]))
+        subprocess.run([harness, pre, ab, post, 'rz'], check=True)
+        img[:] = open(post, 'rb').read()[:IMG]
+        if st['plant']: struct.pack_into('<i', img, plant - RAM_LO, struct.unpack_from('<i', img, plant - RAM_LO)[0] + 1)
+        img[0x36E71A - RAM_LO] ^= 1; img[0x924680 - RAM_LO:0x924690 - RAM_LO] = os.urandom(16)   # background activity
+    def ee_step(budget=400):
+        """the fake EE: calls one after another (a0 alternating between the resting and the moving Actor), each entering at the
+        function's entry and running the hook's real words (a MIPS interpreter for the instructions the hook uses), so the filter
+        and the mailbox protocol are the assembled ones. A request lets it run `budget` instructions."""
+        for _ in range(budget):
+            e = st['ee']
+            if e is None:
+                r = [0] * 32; r[4] = (still, actor)[st['calls'] % 2]; r[6] = 0x41; r[29] = 0x01FFF000; r[31] = CALLER
+                st['calls'] += 1; e = st['ee'] = {'r': r, 'pc': meta['addr'], 'npc': meta['addr'] + 4}
+            r, pc = e['r'], e['pc']
+            if pc == CALLER: st['ee'] = None; continue
+            if pc == tramp or (pc == meta['addr'] and rd(pc, 4) != struct.pack('<I', meta['entry_hook'][0])):
+                body(); r[2] = 0; e['pc'], e['npc'] = r[31], r[31] + 4; continue
+            w = struct.unpack('<I', rd(pc, 4))[0]
+            op, rs, rt, rdg, imm = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, w & 0xFFFF
+            simm = imm - 0x10000 if imm & 0x8000 else imm
+            nxt, target = e['npc'], e['npc'] + 4
+            was = mem.get(cave + M_STATE)
+            if op == 0 and w & 0x3F == 0x00 and w == 0: pass                                       # nop
+            elif op == 0 and w & 0x3F == 0x21: r[rdg] = (r[rs] + r[rt]) & 0xFFFFFFFF                # addu
+            elif op == 0 and w & 0x3F == 0x2B: r[rdg] = int(r[rs] < r[rt])                          # sltu
+            elif op == 0 and w & 0x3F == 0x08: target = r[rs]                                      # jr
+            elif op == 0x0F: r[rt] = imm << 16                                                     # lui
+            elif op == 0x0D: r[rt] = r[rs] | imm                                                   # ori
+            elif op == 0x0C: r[rt] = r[rs] & imm                                                   # andi
+            elif op == 0x09: r[rt] = (r[rs] + simm) & 0xFFFFFFFF                                   # addiu
+            elif op == 0x23: r[rt] = struct.unpack('<I', rd((r[rs] + simm) & 0xFFFFFFFF, 4))[0]    # lw
+            elif op == 0x2B: wr((r[rs] + simm) & 0xFFFFFFFF, r[rt])                                # sw
+            elif op == 0x39: wr((r[rs] + simm) & 0xFFFFFFFF, 0)                                    # swc1 (no FPU: 0)
+            elif op in (0x04, 0x05):                                                               # beq bne
+                if (r[rs] == r[rt]) == (op == 0x04): target = (pc + 4 + (simm << 2)) & 0xFFFFFFFF
+            elif op in (0x02, 0x03):                                                               # j jal
+                target = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
+                if op == 0x03: r[31] = pc + 8
+            else: raise RuntimeError('fake EE: instruction %08X at 0x%X not modelled' % (w, pc))
+            r[0] = 0
+            e['pc'], e['npc'] = nxt, target
+            if mem.get(cave + M_STATE) == 1 and was != 1: st['parked'].append(r[4])
     lock = threading.Lock()
     def accept():
         while True:
@@ -740,7 +889,6 @@ def cmd_selftest():
     # install writes into img (the function entry) and mem (the cave)
     a = ['--socket', sock]
     cmd_install(name, a)
-    import io, contextlib
     def run(f, *x):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): rc = f(*x)
@@ -752,8 +900,10 @@ def cmd_selftest():
     _, out = run(cmd_capture, name, a + ['--survey', '4'])
     checks.append(('survey lists both actors', 'a0=01E00000' in out and 'a0=01E01000' in out and '2 distinct a0' in out))
     st['plant'] = True; time.sleep(1.1)                     # (capture directories are named by the second)
+    k = len(st['parked'])
     _, out = run(cmd_capture, name, a + ['--no-noise', '--moving'])
-    checks.append(('--moving skips the resting actor', 'call 2 matched' in out))
+    checks.append(('--moving: the hook skips the resting actor', 'call 1 matched' in out and '(filter in the hook)' in out
+                   and st['parked'][k:] == [actor] and st['calls'] > 2))
     rc, out = run(cmd_compare, last_capture())
     checks.append(('planted difference found', rc == 1 and 'RESULT: DIFFERENT (mx: 1 bytes)' in out and 'a0+0x01C (Actor.velY)' in out))
     checks.append(('background reported, not compared', 'elsewhere (background' in out and '00924680..0092468F' in out))
@@ -765,6 +915,22 @@ def cmd_selftest():
     run(cmd_capture, name, a + ['--no-noise', '--a0', hex(still)])
     rc, out = run(cmd_compare, last_capture())
     checks.append(('a resting actor is NOTHING TESTED', rc == 4 and 'NOTHING TESTED' in out))
+    def dies(*x):
+        t = time.time(); buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf): f = x[0](*x[1:])
+            code = 0
+        except SystemExit as e: code = e.code
+        print(buf.getvalue()); return code, buf.getvalue(), time.time() - t
+    # the 2026-12-13 hang: calls keep arriving, none qualifies; the search must still end at --timeout
+    k = len(st['parked'])
+    code, out, t = dies(cmd_capture, name, a + ['--no-noise', '--when', 'a0 == 0x1234', '--timeout', '3'])
+    checks.append(('--when never true: timeout with calls arriving', code == 1 and t < 8 and 'no matching call within 3 s' in out
+                   and len(st['parked']) - k > 1 and rd(cave + M_STATE, 4) == bytes(4)))
+    k, n0 = len(st['parked']), st['calls']
+    code, out, t = dies(cmd_capture, name, a + ['--no-noise', '--nonzero', '0x100', '--timeout', '2'])
+    checks.append(('--nonzero never true: no call parked', code == 1 and t < 6 and '0 calls looked at' in out
+                   and len(st['parked']) == k and st['calls'] - n0 > 10 and rd(cave + M_STATE, 4) == bytes(4)))
     time.sleep(1.1)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
     import batch as B
@@ -782,6 +948,18 @@ def cmd_selftest():
     kept = all(os.path.exists(os.path.join(l.split('\t')[1], 'before.bin')) for l in open(os.path.join(bdir, 'captures.tsv')))
     rc2, out2 = run(B.report, bdir)
     checks.append(('batch --no-compare, then report', rc == 0 and kept and 'MATCH x2' in out2))
+    time.sleep(1.1)
+    open(tf, 'w').write('actor_stepMoveVector\tmovement\t2\t--when "a0 == 0x1234"\t\tnever true\n')
+    t = time.time(); rc, out = run(B.cmd_run, tf, a + ['--timeout', '3'])
+    restored = rd(meta['addr'], 8) == struct.pack('<2I', *meta['entry_orig'])
+    checks.append(('batch: NO CALL at --timeout, next target', rc == 0 and time.time() - t < 10 and 'NO CALL (no matching call within 3 s' in out and restored))
+    time.sleep(1.1)
+    import signal
+    threading.Timer(2.0, os.kill, (os.getpid(), signal.SIGINT)).start()
+    t = time.time(); rc, out = run(B.cmd_run, tf, a + ['--timeout', '60'])
+    restored = rd(meta['addr'], 8) == struct.pack('<2I', *meta['entry_orig'])
+    checks.append(('batch: Ctrl-C shows the search, restores', rc == 130 and time.time() - t < 10 and '| interrupted: ' in out and 'calls looked at' in out
+                   and restored and rd(cave + M_STATE, 4) == bytes(4) and rd(cave + M_ARM, 4) == bytes(4)))
     for c, ok in checks: print('  %-40s %s' % (c, 'ok' if ok else 'FAIL'))
     ok = all(ok for _, ok in checks)
     print('SELFTEST %s' % ('PASS' if ok else 'FAIL')); return 0 if ok else 1

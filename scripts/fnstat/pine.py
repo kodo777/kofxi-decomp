@@ -8,6 +8,7 @@ import os, socket, struct
 
 READ8, READ16, READ32, READ64, WRITE8, WRITE16, WRITE32, WRITE64, VERSION, TITLE, ID, STATUS = 0, 1, 2, 3, 4, 5, 6, 7, 8, 0xB, 0xC, 0xF
 MAX_REPLY = 450000
+TIMEOUT = 15          # seconds for one reply (a 450000-byte read is well under that)
 
 def socket_paths(slot=28011):
     """where the socket may be: our own runtime dir (native PCSX2, or inside the flatpak sandbox), then the flatpak sandbox's runtime
@@ -28,18 +29,29 @@ class Pine:
         for p in cands:
             try:
                 if p and os.path.exists(p):
-                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.connect(p); self.s, self.path = s, p; return
+                    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.settimeout(TIMEOUT); s.connect(p); self.s, self.path = s, p; return
             except OSError: continue
         raise ConnectionError('no PCSX2 PINE socket (enable PINE in PCSX2 settings; tried %s)' % ', '.join(c for c in cands if c))
 
     def _xfer(self, body, reply_len):
         self.s.sendall(struct.pack('<I', len(body) + 4) + body)
-        buf = b''
-        while len(buf) < 4: buf += self.s.recv(65536)
-        n = struct.unpack_from('<I', buf)[0]
-        while len(buf) < n: buf += self.s.recv(1 << 20)
+        buf, intr = b'', False
+        while True:             # a Ctrl-C while waiting still takes this reply in, so the next request does not read it as its own
+            try:
+                while len(buf) < 4: buf += self._recv(65536)
+                n = struct.unpack_from('<I', buf)[0]
+                while len(buf) < n: buf += self._recv(min(1 << 20, n - len(buf)))
+                break
+            except KeyboardInterrupt: intr = True
+        if intr: raise KeyboardInterrupt
         if buf[4] != 0: raise IOError('PINE command failed')
         return buf[5:n]
+
+    def _recv(self, n):
+        try: r = self.s.recv(n)
+        except socket.timeout: raise ConnectionError('PCSX2 did not answer a PINE request within %d s (%s)' % (TIMEOUT, self.path)) from None
+        if not r: raise ConnectionError('PCSX2 closed the PINE socket (%s)' % self.path)
+        return r
 
     def status(self): return self._xfer(bytes([STATUS]), 4)[0]
     def title(self):

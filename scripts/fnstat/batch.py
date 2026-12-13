@@ -16,7 +16,10 @@ the mx run (round toward zero, nearest inside soft-double functions: the port ru
 rounding PCSX2 agrees with whenever they differ.
 TARGETS defaults to scripts/fnstat/targets.tsv: name, subsystem, captures, capture options (fnstat.py capture: --moving, --when,
 --a0), build options (--nonmatching ...), note. `run` takes `captures` calls per target, each up to --timeout s (default 120) to
-appear; a target with no call by then is reported NO CALL and the batch moves on. Captures whose result is MATCH or NOTHING TESTED
+appear, rejected calls included (the 2026-12-13 hang: a per-frame function always had a call waiting, so the old wait never timed
+out); a target with no qualifying call by then is reported NO CALL with the calls looked at and the hook entries, and the batch moves
+on. --moving and --nonzero are tested in the EE hook (rejected calls run on unparked); --when is tested here, one parked call at a
+time, which slows the game while it searches. Captures whose result is MATCH or NOTHING TESTED
 lose their 64 MB images (--keep keeps them). The report (BATCHDIR/report.txt, report.tsv): per target the verdicts, and for targets
 with float code (EE census) whether the rz and rn runs differ and which of them PCSX2 agrees with. Ctrl-C releases the EE and
 restores the function before exiting."""
@@ -45,6 +48,9 @@ def quietly(f, *a):
     try:
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf): r = f(*a)
     except SystemExit as e: r = e.code if isinstance(e.code, int) else 1
+    except KeyboardInterrupt:
+        for l in buf.getvalue().strip().splitlines()[-4:]: print('   | ' + l)    # where the capture was (calls looked at, hook entries)
+        raise
     return r, buf.getvalue()
 
 def cmd_build(path):
@@ -59,14 +65,8 @@ def cmd_build(path):
 
 def release(p, m):
     """leave the EE running and the function restored, whatever state the hook is in"""
-    cave = m['cave']
-    p.write32(cave + F.M_ARM, 0)
-    for _ in range(200):
-        st = p.read32(cave + F.M_STATE)
-        if st == 1: p.write32(cave + F.M_STATE, 2)
-        elif st == 3: p.write32(cave + F.M_STATE, 0)
-        elif st == 0: break
-        time.sleep(0.005)
+    if not F.unpark(p, m['cave']): print('   WARNING: mailbox state %d after 2 s: the EE may still be parked' % p.read32(m['cave'] + F.M_STATE))
+    for k in range(F.NFILT): p.write32(m['cave'] + F.M_FILT + 4 * k, 0)
     F.write_entry(p, m['addr'], m['entry_orig'])
 
 def cmd_run(path, args):
@@ -77,6 +77,9 @@ def cmd_run(path, args):
     bd = os.path.join(F.OUT, 'batch-' + time.strftime('%Y%m%d-%H%M%S')); os.makedirs(bd)
     p = F.pine(pargs)
     print('PCSX2: %s; %d targets; results in %s' % (p.title(), len(rows), os.path.relpath(bd, F.ROOT)))
+    with F.soft_sigint(): return run_rows(rows, bd, p, pargs, timeout, args)
+
+def run_rows(rows, bd, p, pargs, timeout, args):
     log = open(os.path.join(bd, 'captures.tsv'), 'w')
     for i, t in enumerate(rows, 1):
         name = t['name']
@@ -90,6 +93,7 @@ def cmd_run(path, args):
         try:
             for k in range(t['count']):
                 while time.strftime('%Y%m%d-%H%M%S') == getattr(cmd_run, 'last', ''): time.sleep(0.1)   # one directory per second
+                F.checkpoint()
                 r, out = quietly(F.cmd_capture, name, pargs + t['capture'] + ['--no-noise', '--timeout', timeout])
                 cmd_run.last = time.strftime('%Y%m%d-%H%M%S')
                 d = next((l.split('compare ')[-1].strip() for l in out.splitlines() if 'compare on the host' in l), None)
@@ -106,7 +110,7 @@ def cmd_run(path, args):
             print('\ninterrupted: releasing the EE and restoring %s' % name); release(p, m); log.close()
             report(bd, '--keep' in args, '--no-compare' not in args); return 130
         finally:
-            log.flush()
+            if not log.closed: log.flush()     # (the Ctrl-C path above has closed it: flushing raised ValueError after the report)
         release(p, m)
     log.close()
     report(bd, '--keep' in args, '--no-compare' not in args)
@@ -144,7 +148,7 @@ def report(bd, keep=False, compare_now=True):
         caps = rows[name]
         meta = json.load(open(os.path.join(F.OUT, name, 'hook.json'))) if os.path.exists(os.path.join(F.OUT, name, 'hook.json')) else {}
         fl = 'float+sd' if meta.get('float_fns') and meta.get('softdouble_fns') else 'sd' if meta.get('softdouble_fns') else 'float' if meta.get('float_fns') else ''
-        kinds = [v.split(' ')[0] for v, _ in caps]
+        kinds = ['NO CALL' if v.startswith('NO CALL') else v.split(' ')[0] for v, _ in caps]
         n = lambda k: sum(1 for x in kinds if x == k)
         other = len(kinds) - n('MATCH') - n('DIFFERENT') - n('NOTHING')
         rzrn = ''

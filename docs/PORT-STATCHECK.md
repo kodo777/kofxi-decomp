@@ -88,9 +88,44 @@ on, and Ctrl-C releases the EE and restores the function. The report (`build/fns
 - **Host route.** `pine.py` now also tries PCSX2's socket from the host through `/proc/<pid>/root/run/user/<uid>/pcsx2.sock` of a
   running `pcsx2-qt`. If that connects, run everything on the host:
   `python3 -I scripts/fnstat/batch.py run`.
-- **Untested.** Whether the host can connect through `/proc` (PCSX2 was not running).
+- **The host route connects** (batch-20261213-005650): `batch.py run` printed the PCSX2 title and reached `[1/26]`, and the
+  install went through, which needs a working socket. That run then hung; see the next section.
 - **Fallback.** Inside the sandbox, `batch.py run --no-compare` (the images stay, about 64 MB per capture). Then on the host,
   `batch.py report build/fnstat/batch-<stamp>` compares them and deletes the images of MATCH and NOTHING TESTED captures.
+
+### The 2026-12-13 hang (fixed)
+
+`batch.py run` on the host sat on `[1/26] actor_stepMoveVector --moving` for a whole Arcade game. There was no capture, the 120 s
+timeout never fired, and PCSX2 ran at about 22 FPS instead of 60. PCSX2 was not running when this was looked at, so the hook counts
+of that run are unknown. The causes, read from the code and reproduced against the fake EE:
+- **No timeout while calls keep coming.** `take_call` checked the deadline only while it waited for a call. A function that runs
+  every frame always had one waiting, so a search whose calls were all rejected ended only at `--max-calls 20000`.
+- **The slowdown.** `--moving` was tested in Python: every rejected call parked the EE through about 20 PINE round trips.
+- **Probably why nothing qualified.** After a rejected call, the rest of that frame's calls ran before the hook was re-armed. In
+  practice the search kept seeing the same (first) call of each frame, an object that did not move.
+- **A Ctrl-C bug on the way out.** `cmd_run` closed its log and then flushed it, so every Ctrl-C of a batch ended in a
+  `ValueError` traceback (the EE had been released by then).
+
+The fixes:
+- **The deadline covers the whole search.** Rejected calls count against it. The `NO CALL` line gives the calls looked at and
+  `hook entered N times`; 0 means the hook is not firing.
+- **`--moving` and the new `--nonzero OFF,...` (up to 4 word offsets) are tested in the EE hook.** a0 must be a word-aligned
+  RAM address, and a call is taken only if a word at a0+OFF is non-zero. Rejected calls run on without parking, so the game keeps
+  its speed. `hook.json` has `hook_filter`; an older build falls back to the Python filter with a note.
+- **`--when` stays in Python.** After each rejected call it waits a random fraction of a frame before re-arming. Three targets got
+  a `--nonzero` prefilter in front of their `--when`.
+- **Ctrl-C only sets a flag.** It is acted on between PINE requests (a KeyboardInterrupt inside one could lose its reply and leave
+  the next request waiting). The capture prints the calls looked at and the hook entries, and `batch.py` shows those lines and
+  restores the function. A second Ctrl-C interrupts at once.
+- **PINE replies have a 15 s socket timeout.**
+- **The selftest's fake EE runs the hook's assembled words.** A small MIPS interpreter covers the instructions the hook uses,
+  with calls arriving continuously. Four new checks:
+  - a never-true `--when` ends at its timeout;
+  - a never-true `--nonzero` parks no call;
+  - batch NO CALL moves on to the next target;
+  - Ctrl-C reports the search and restores the function.
+
+  Before the fix, the first of these hung just as the real run did.
 
 ### Additions for the batch
 

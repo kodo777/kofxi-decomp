@@ -15,9 +15,9 @@ actor_getHealthDamageScale	damage	2			low-health damage scale (float return)
 actor_getDamageLevel	damage	2	--when "a0 & 0xffff"		damage amount -> hit level 1/2/3
 actor_applyHealthDelta	damage	2			applies a damage record to health
 actor_scaleDamage	damage	3			mode/handicap damage scaling (soft double)
-actor_applyPendingStockGains	gauge	2	--when "s16(a0+0x4da) or s16(a0+0x4dc) or s16(a0+0x4de) or s16(a0+0x4e0) or s16(a0+0x4e2) or s16(a0+0x4e4)"		pending gauge gains into the side's stock gauges
-actor_tickHitCheckTimer	timer	2	--when "s16(a0+0x39a) != 0"		hit-check countdown
-actor_updateColorEffect	timer	2	--when "u16(a0+0x4f8) != 0"		colour effect code and its timer (hit flash)
+actor_applyPendingStockGains	gauge	2	--nonzero 0x4d8,0x4dc,0x4e0,0x4e4 --when "s16(a0+0x4da) or s16(a0+0x4dc) or s16(a0+0x4de) or s16(a0+0x4e0) or s16(a0+0x4e2) or s16(a0+0x4e4)"		pending gauge gains into the side's stock gauges
+actor_tickHitCheckTimer	timer	2	--nonzero 0x398 --when "s16(a0+0x39a) != 0"		hit-check countdown
+actor_updateColorEffect	timer	2	--nonzero 0x4f8 --when "u16(a0+0x4f8) != 0"		colour effect code and its timer (hit flash)
 com_getTimeRank	timer	1			round timer -> rank 0..4 (AI)
 com_checkHealthCond	ai	2		--nonmatching FUN_00183340	AI condition: own vs opponent health
 com_checkRandomCond	ai	3		--nonmatching FUN_00183340	AI condition: random chance (rand_unitFloat)
