@@ -201,6 +201,16 @@ images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (
     dead path), actor_getCharCmdList's missing case, `PORT_TYPE(int)` + `PORT_ONLY(return)` for actor_dispatchStateCommands
     (void, its checks return int or unsigned short), `PORT_ONLY(0)` for FUN_0033bb40's argument-less call. The harness
     compiles them as the port would, so passthrough.tsv lists them as comments only.
+  - **Kinds since the float pass (2026-12-13):** float registers are tracked (f12..f19 arguments counted apart from
+    a0..t3, f0 results; `type-used` = f0 after a non-float callee or v0 after a float one: rand_gameUnitFloat and
+    math_sinAngle16 were void with the float left in f0). Callees with no C are judged by the unit's own declaration
+    (`decl-void-used`, `decl-short-call`; variadic callees, which spill a1..t3 in the prologue, are skipped), `ret-kind`
+    flags a v0/f0 write just before a return the C does not declare, and `decl-mismatch` (textual, not gated) compares a
+    unit's declaration of a defined function with the definition. Entry reads use CFG liveness (RegFlow.live_args) besides
+    the linear scan; a register no direct caller sets is `uninit-local` (informational): an uninitialized local in the
+    original (actor_getCharSubScriptTable's p, FUN_0032f6e0's a3) or an impossible path (stage_parseSection2/5/8's cur).
+    A port gets garbage there either way, as the original does. A sweep of the 63 parked/deferred/failed rows below 90%
+    found no register-level prototype mismatch.
   - **Weekly:** `passthrough_census.py --check` runs in `scripts/test-batch.sh --full` and fails it on a finding not in
     config/passthrough_known.tsv (accepted findings with their reason: five, all reviewed: an asm-only row, two scan
     artifacts, a dead path, scratch parameters).

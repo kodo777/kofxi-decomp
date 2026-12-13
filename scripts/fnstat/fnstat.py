@@ -228,6 +228,51 @@ class RegFlow:
             k += 2
         self.memo[a] = used
         return used
+    CLOBBERED = set(range(1, 16)) | {24, 25, 31} | set(range(32, 52)) | {ACC}   # caller-saved: at v0..t7 t8 t9 ra, f0..f19
+    def live_args(self, a):
+        """argument registers (a0..t3, f12..f19) live on entry to the function at a: backward liveness over its control flow
+        graph (branch delay slots, likely branches, calls using the registers passed_on gives and clobbering the caller-saved
+        ones, jr ending a path). Path-sensitive where entry_args is linear, but feasibility is not judged: a register read
+        only on an impossible path still counts."""
+        ws = self.words(a); n = len(ws)
+        if not n: return set()
+        at = {pc: i for i, (pc, _) in enumerate(ws)}
+        U, D, S = [], [], [[] for _ in range(n)]
+        for i, (pc, w) in enumerate(ws):
+            r, wr, kind = gpr_rw(w); U.append(set(r)); D.append(set(wr))
+            S[i] = [i + 1] if i + 1 < n else []
+        for i, (pc, w) in enumerate(ws):
+            kind = gpr_rw(w)[2]
+            if i + 1 >= n or kind not in ('jal', 'jalr', 'jr', 'branch', 'j'): continue
+            op = w >> 26
+            if kind == 'jal':                         # the call happens after the delay slot: fold its effect into the slot
+                t = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
+                cu = self.passed_on(t, 0) if t in self.name else set()
+                U[i + 1] |= cu - D[i + 1]; D[i + 1] |= self.CLOBBERED; D[i] = set()
+                continue
+            if kind == 'jalr':
+                D[i + 1] |= self.CLOBBERED; continue
+            if kind == 'jr':
+                S[i + 1] = []; continue
+            if kind == 'j': tgt = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2); uncond = True
+            else:
+                off = w & 0xFFFF; off -= 0x10000 if off & 0x8000 else 0
+                tgt = pc + 4 + (off << 2); uncond = op == 4 and (w >> 16) & 0x3FF == 0
+            likely = op in (0x14, 0x15, 0x16, 0x17) or op == 1 and (w >> 16) & 0x1F in (2, 3, 0x12, 0x13) or op == 0x11 and (w >> 17) & 1
+            t = [at[tgt]] if tgt in at else []        # (a target outside the function ends the path)
+            fall = [] if uncond or i + 2 >= n else [i + 2]
+            S[i + 1] = t if likely else t + fall      # the slot leads to the target (and the fall-through)
+            if likely: S[i] = [i + 1] + fall          # a likely branch not taken skips its slot
+        L = [set() for _ in range(n)]
+        changed = True
+        while changed:
+            changed = False
+            for i in range(n - 1, -1, -1):
+                out = set().union(*(L[j] for j in S[i])) if S[i] else set()
+                v = U[i] | (out - D[i])
+                if v != L[i]: L[i] = v; changed = True
+        return {x for x in L[0] if x in ARGREGS or x in FARGREGS}
+
     def result_uses(self, a, kinds, own):
         """[(callee, reg)]: a call whose result register this function uses although the callee's C does not return it there:
         v0 (reg 2) after a callee whose C returns void or float, f0 (32) after one returning void or a non-float. kinds:

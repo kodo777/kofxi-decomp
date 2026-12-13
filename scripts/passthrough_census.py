@@ -8,7 +8,10 @@ right bytes only because MIPS registers carry a value the C does not name. Nativ
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
-  reads      a function reads an argument register (a0..a3, t0..t3) on entry beyond the integer parameters its C declares
+  reads      a function reads an argument register (a0..t3, f12..f19) on entry beyond the parameters its C declares, and a
+             caller sets it (linear scan plus CFG liveness, RegFlow.live_args)
+  uninit-local  the same, but no direct caller sets the register: an uninitialized local in the original or an impossible
+             path (informational, not gated by --check)
   void-used  a function uses v0 or f0 after calling a function whose C definition is void (or returns it)
   type-used  ... uses v0 after a callee whose C returns float, or f0 after one returning a non-float
   decl-mismatch  a unit's own declaration of a function defined elsewhere disagrees with the definition in the registers
@@ -133,16 +136,32 @@ def main(argv):
     kinds = {n: rkind(ret) for n, (ret, _) in alldefs.items()}
     rf = F.RegFlow(syms, {n: (nint(params), nflt(params)) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
     found = []
+    calls_to = {}                                 # direct callers, for callers_hold
+    for nm, (ad, isf) in syms.items():
+        if not isf: continue
+        for pc, w in rf.words(ad):
+            if w >> 26 in (2, 3): calls_to.setdefault(((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2), []).append(ad)
+    def callers_hold(reg, t):
+        """at_call of every direct caller of t for reg ('entry' / 'set@pc' / 'after-call@pc'); [] when there is none
+        (called through a pointer only)"""
+        return [at_call(rf, c, t, reg) for c in sorted(set(calls_to.get(t, [])))]
     for (d, f), ds in perunit.items():
         if d not in dirs or only and f[:-2] not in only and f not in only: continue   # (definitions always come from both)
         udecl = decls_in(os.path.join(ROOT, d, f))
         for n, ret, params, body in ds:
             if n not in syms or not syms[n][1]: continue
             a = syms[n][0]
-            extra = sorted(x for x in rf.entry_args(a) if 4 + nint(params) <= x < 12 or x >= 44 + nflt(params))
+            beyond = lambda x: 4 + nint(params) <= x < 12 or x >= 44 + nflt(params)
+            extra = sorted(x for x in rf.entry_args(a) | rf.live_args(a) if beyond(x))
             if extra and not any('...' in p for p in params):        # (a variadic definition reads its variable arguments)
-                found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer and %d float parameters' % (
-                    ','.join(F.regname(x) for x in extra), nint(params), nflt(params))))
+                held = {x: callers_hold(x, a) for x in extra}          # what the callers have in it at the call
+                real = [x for x in extra if not held[x] or any(h.startswith('set') for h in held[x])]
+                junk = [x for x in extra if x not in real]
+                if real: found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer and %d float parameters' % (
+                    ','.join(F.regname(x) for x in real), nint(params), nflt(params))))
+                if junk: found.append((d, f, n, 'uninit-local', '%s live on entry on some path, but no caller sets it (%s): an '
+                    'uninitialized local in the original, or an impossible path' % (','.join(F.regname(x) for x in junk),
+                    ' '.join('%s=%s' % (F.regname(x), ','.join(sorted(set(held[x])))) for x in junk))))
             for c, reg in rf.result_uses(a, kinds, kinds.get(n, 'int')):
                 if kinds[c] == 'void':
                     found.append((d, f, n, 'void-used', 'uses the result of %s (%s), whose C definition is void' % (c, F.regname(reg))))
@@ -224,7 +243,7 @@ def main(argv):
         for l in open(kp) if os.path.exists(kp) else []:
             c = l.rstrip('\n').split('\t')
             if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
-        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k != 'decl-mismatch'}
+        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found if k not in ('decl-mismatch', 'uninit-local')}
         new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
         for x in new: print('NEW\t' + '\t'.join(x))
         for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
