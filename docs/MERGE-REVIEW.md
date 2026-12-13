@@ -186,8 +186,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x3208D0-0x321890 | 8 | scene | scene_GamePlayResetLoadStep .. scene_GamePlayLoadCommonSpriteStep | 0x31F4C0-0x3211F0 not all matched; 0x321490-0x321890 all matched | - |
 | 0x321890-0x321EC0 | 8 | obj | obj_paramLoadVelScale .. obj_paramStep | - | - |
 | 0x322AE0-0x322C00 | 4 | director | director_getBankSpriteBase .. director_resetSlots | - | - |
-| 0x322E60-0x3235F0 | 6 | director | director_getSpriteDepth .. director_setCtrlTask | - | - |
-| 0x3236D0-0x323C60 | 11 | director | director_killAllTasks .. director_setQuadUv | - | - |
+| 0x322E60-0x323C60 | 18 | director | director_getSpriteDepth .. director_setQuadUv | - | - |
 | 0x327C80-0x3282B0 | 6 | director | director_ctrlOpUnused .. director_spriteStopChild | - | - |
 | 0x328300-0x328760 | 12 | director | director_ctrlOpWait .. director_spriteOpSetPos | - | - |
 | 0x3287E0-0x328C50 | 12 | director | director_spriteOpSetSize .. director_spriteOpStartScriptTask | - | - |
@@ -243,4 +242,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-235 runs, 1918 units; 6 reviewed (config/merge_review.tsv).
+234 runs, 1919 units; 6 reviewed (config/merge_review.tsv).
