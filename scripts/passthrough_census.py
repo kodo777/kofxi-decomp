@@ -2,6 +2,9 @@
 right bytes only because MIPS registers carry a value the C does not name. Native code (fnstat harness, a port) gets garbage there.
 
   python3 -I scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]
+  python3 -I scripts/passthrough_census.py --check     weekly (scripts/test-batch.sh --full): exit 1 on a finding that is
+        not in config/passthrough_known.tsv (accepted findings with their reason: unit, function, kind, subject, reason;
+        subject = the callee, or the registers for `reads`); a known entry no longer found is listed (remove it)
 
 Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
 counted recursively; no control flow, so these are candidates to read, not proofs):
@@ -67,6 +70,7 @@ def main(argv):
     syms = F.symbols()
     dirs = ['src'] if '--src-only' in argv else ['nonmatching'] if '--nonmatching-only' in argv else ['src', 'nonmatching']
     only = {a for a in argv[1:] if not a.startswith('--')}
+    if '--check' in argv and (only or len(dirs) == 1): print('--check takes no other arguments'); return 2
     units = [(d, f) for d in ('src', 'nonmatching') for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.c')]
     alldefs = {}                                  # name -> (ret, params), src first
     perunit = {}
@@ -103,11 +107,26 @@ def main(argv):
                         c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)),
                         ' '.join('%s=%s' % (F.REGNAMES[x - 4], at_call(rf, a, syms[c][0], x)) for x in miss))))
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
-    for l in lines: print(l)
+    if '--check' not in argv:
+        for l in lines: print(l)
     if not only:                                  # the full census is kept in build/ (a partial run does not overwrite it)
         os.makedirs(os.path.join(ROOT, 'build', 'passthrough'), exist_ok=True)
         with open(os.path.join(ROOT, 'build', 'passthrough', 'census.tsv' if dirs == ['src', 'nonmatching'] else 'census-%s.tsv' % dirs[0]), 'w') as fh:
             fh.write('unit\tfunction\tkind\tdetail\n' + ''.join(l + '\n' for l in lines))
+    if '--check' in argv:
+        def subject(k, txt):
+            return txt.split()[0] if k == 'reads' else re.search(r'(?:calls|result of) (\w+)', txt).group(1)
+        known = {}
+        kp = os.path.join(ROOT, 'config', 'passthrough_known.tsv')
+        for l in open(kp) if os.path.exists(kp) else []:
+            c = l.rstrip('\n').split('\t')
+            if len(c) >= 5 and not l.startswith('#'): known[tuple(c[:4])] = c[4]
+        keys = {('%s/%s' % (d, f), n, k, subject(k, txt)) for d, f, n, k, txt in found}
+        new = sorted(keys - set(known)); gone = sorted(set(known) - keys)
+        for x in new: print('NEW\t' + '\t'.join(x))
+        for x in gone: print('GONE\t' + '\t'.join(x) + '\t(no longer found: remove it from config/passthrough_known.tsv)')
+        print('# passthrough census: %d finding%s, %d known, %d new' % (len(keys), '' if len(keys) == 1 else 's', len(keys & set(known)), len(new)))
+        return 1 if new else 0
     kinds = {}
     for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
     print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')

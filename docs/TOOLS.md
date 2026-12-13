@@ -430,3 +430,13 @@ docs/PRIOR-ART-2.md.
 - **`python3 -I scripts/declsweep.py [ADDR ...] [-j N]`** tries a parked attempt's declaration order (block reversed, adjacent swaps)
   plain and combined with the row's best single pragma from build/optsweep/parked_sweep.tsv. Builds go through gap.sh with the exe.
   Report in build/declsweep/report.tsv, the best source in build/declsweep/<unit>/best.c.
+
+## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
+Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
+register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with
+fewer arguments than the callee reads (`short-call`, with what the register holds at the call). `python3 -I
+scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]` (under a second; build/passthrough/census.tsv).
+`--check` exits 1 on a finding not in config/passthrough_known.tsv; `scripts/test-batch.sh --full` runs it (weekly).
+Fix a finding in the C (the real parameter or return; `make verify`), or, when that cannot match, mark the place with
+include/port.h (PORT_RETURN / PORT_ONLY / PORT_TYPE / PORT_FIX: empty under CodeWarrior) and say why. Only a reviewed
+false positive goes into passthrough_known.tsv. docs/PORT-STATCHECK.md 'Register pass-through'.

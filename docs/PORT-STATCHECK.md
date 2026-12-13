@@ -186,10 +186,24 @@ images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (
   - **`scripts/fnstat/passthrough.tsv`** is kept for a case that cannot be fixed in src/ without losing the match: it gives
     real parameters and returns in the harness copies only (a port marks such a place PORT_FIX-style). It is empty now. Each
     old text must occur exactly once, or the build stops.
-  - **`scripts/passthrough_census.py`** runs the same scan over all of src/ and nonmatching/, plus a third kind: a C call
-    with fewer arguments than the callee reads on entry. Variadic functions are skipped, and a callee passes on only the
-    registers its C declares. It is a linear scan, so a finding is a candidate to read, not a proof. 2026-12-13 counts: src
-    reads 41, short-call 65, void-used 52; nonmatching reads 4, short-call 11, void-used 17.
+  - **`scripts/passthrough_census.py`** runs the same scan over all of src/ and nonmatching/ (definitions always from both),
+    with a third kind: a C call passing fewer arguments than the callee reads, and what the register holds at the call
+    (`entry` = the caller's own incoming argument, `set@PC`, `after-call@PC` = garbage left by an earlier callee). Scans
+    are linear (no control flow; a forward `b` is followed, a backward one ends the scan; delay slots handled; variadic
+    callees skipped; a callee with no C anywhere counts only a0..a3, as library t0..t3 reads are va_list forwarding), so a
+    finding is a lead to read. Output: build/passthrough/census.tsv.
+  - **Prototype honesty pass (2026-12-13):** about 120 leads, all fixed in the C, byte-identical, except the ones below.
+    nonmatching/: four rows matched outright once the missing argument was passed (0x20DB00, 0x20DEE0, 0x34E2B0,
+    0x19F060), two improved (0x330970 98.1 -> 99.0, 0x187E30 94.7 -> 96.8; parked phase 7). src/: about 80 functions
+    got their real parameters or returns; `task_destroy` is a real prototype (`void task_destroy(void *t)`).
+  - **What cannot match honestly** is marked with include/port.h (empty under CodeWarrior): `PORT_RETURN(x)` for an
+    empty stub whose caller reads v0 (pad_getCoinEventStub 0, gfx_pollTextureLoadStub 1, file_bytesToSectorsStub on a
+    dead path), actor_getCharCmdList's missing case, `PORT_TYPE(int)` + `PORT_ONLY(return)` for actor_dispatchStateCommands
+    (void, its checks return int or unsigned short), `PORT_ONLY(0)` for FUN_0033bb40's argument-less call. The harness
+    compiles them as the port would, so passthrough.tsv lists them as comments only.
+  - **Weekly:** `passthrough_census.py --check` runs in `scripts/test-batch.sh --full` and fails it on a finding not in
+    config/passthrough_known.tsv (accepted findings with their reason: five, all reviewed: an asm-only row, two scan
+    artifacts, a dead path, scratch parameters).
   - **The two DIFFERENTs** (`getOpponentDistanceX`, `getHealthDamageScale`) now MATCH. Their inputs are in FLOAT-AUDIT.md
     section 4.
   - **MATCHes of those 12 targets from this batch** whose images were dropped were reached with garbage in these places. They

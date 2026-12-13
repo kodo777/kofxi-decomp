@@ -5,3 +5,11 @@
 # 2026-12-13: the five functions first patched here (side_getOpponentPointTask, actor_getOpponentSide, side_getPointActor,
 # actor_getHealthDamageScale, versus_getHandicapDamageLevel) were fixed in src/ (real parameters and returns, still byte-identical);
 # their rows are gone. Add a row only for a case that cannot be fixed in src/ without breaking the match.
+# Places that cannot match honestly are marked in the source with include/port.h instead (PORT_RETURN / PORT_ONLY /
+# PORT_TYPE: empty under CodeWarrior, the native behaviour under gcc), so the harness needs no row for them:
+#   src/fun_0019f710.c pad_getCoinEventStub        empty stub, caller reads v0: PORT_RETURN(0)
+#   src/fun_00166240.c actor_getCharCmdList         no case for b > 3: PORT_RETURN(0)
+#   src/fun_00168e60.c actor_dispatchStateCommands  void, caller reads the check's v0 (int or unsigned short): PORT_TYPE(int), PORT_ONLY(return)
+#   src/fun_0019f560.c file_bytesToSectorsStub      empty stub on a dead path: PORT_RETURN((n + 2047) >> 11)
+#   src/fun_0019f550.c gfx_pollTextureLoadStub      empty stub, polled: PORT_RETURN(1)
+#   nonmatching/fun_0033bb40.c FUN_0033bb40         FUN_0033c460 called with nothing (garbage a0): PORT_ONLY(0)

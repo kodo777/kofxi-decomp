@@ -996,6 +996,11 @@ cd "$ROOT" || exit 2
 touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "$MARK" -type f 2>/dev/null | head -5)
 [ -z "$touched" ] && ok "nothing modified under the real tools/, orig/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
 [ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
+# ---- weekly (--full only): register pass-through census of the real tree (build/ only; docs/PORT-STATCHECK.md) ----
+if [ "$TB_GROUPS" = all ]; then
+  pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
+  [ $rc = 0 ] && ok "passthrough census: ${pt##*# passthrough census: }" || { bad "passthrough census: new findings, not in config/passthrough_known.tsv (exit $rc):"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
+fi
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"
 if [ $fail = 0 ] && [ "$TB_GROUPS" = all ]; then echo "$(git -C "$ROOT" rev-parse HEAD) $(date +%F)" > "$BASE/last_full.txt"; fi

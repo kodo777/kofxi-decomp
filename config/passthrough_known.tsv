@@ -1,0 +1,8 @@
+# Register pass-through findings accepted after review (scripts/passthrough_census.py --check, run weekly by
+# scripts/test-batch.sh --full: a finding not listed here fails it). unit, function, kind, subject (callee, or the
+# registers for `reads`), reason. Fix the C instead where it can match; docs/PORT-STATCHECK.md 'Register pass-through'.
+nonmatching/fun_00309e80.c	FUN_00309e80	reads	a0,a1	asm-only row: the saved file is not C for this function
+nonmatching/fun_0032f6e0.c	FUN_0032f6e0	reads	a3	scan artifact: a3 is written on the other branch before the merge the linear scan reaches
+src/fun_00163e40.c	file_openPackHandle	void-used	crash_unalignedStore	dead path: crash_unalignedStore faults (an unaligned store to address 1; a routine compiled out of the release); the original reads v0 after it too
+src/fun_00339a90.c	pause_practiceSettingsConfirmCharaSelect	short-call	pause_drawPracticeConfirm	the callee's b and c are scratch: cases 0 and 1 overwrite them, case 2 does not use them, and its callers pass only 0..2
+src/fun_00339be0.c	pause_practiceSettingsConfirmMainMenu	short-call	pause_drawPracticeConfirm	as above
