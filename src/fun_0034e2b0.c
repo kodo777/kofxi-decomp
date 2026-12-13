@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: only the pointer temp in the two unk42 flag tests differs (target addu t1,v0,s1; lbu 0x42(t1), ours uses v0). Tried: char* /uchar* p, separate q local, inline cast. Decl order i,first,mode,off,y and for(i,off,y) init fixed regs. */
 #include "symbols.h"
 
 extern char g_3d9090[];
@@ -12,7 +11,7 @@ extern unsigned short s_3d9590[];
 extern char *g_3d4088;
 extern int g_1de4368;
 extern void FUN_0020e230(char *, int, int, int, int, int, int, int, int);
-extern void FUN_0020db80(int, int, int, int, int);
+extern void FUN_0020db80(int, int, int, int, int, unsigned short *);
 extern void net_drawRoomRowFrame(int, int, int);
 
 /* FUN_0034e2b0 0x34E2B0, 1248 bytes */
@@ -44,9 +43,9 @@ void FUN_0034e2b0(void)
             } else {
                 FUN_0020a660(mode, 0);
                 if (g_1dfbeaa != 0 && ((p = (unsigned char *)(g_3d4088 + off))[0x42] & 1)) {
-                    FUN_0020db80(64, y, 255, 64, 64);
+                    FUN_0020db80(64, y, 255, 64, 64, (unsigned short *)p);
                 } else if (g_1dfbeab != 0 && ((p = (unsigned char *)(g_3d4088 + off))[0x42] & 2)) {
-                    FUN_0020db80(64, y, 64, 255, 64);
+                    FUN_0020db80(64, y, 64, 255, 64, (unsigned short *)p);
                 } else {
                     FUN_0020db00(64, y, g_3d4088 + off);
                 }
