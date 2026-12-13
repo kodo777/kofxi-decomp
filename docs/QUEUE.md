@@ -1528,7 +1528,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1516 | 0x19be10 | file_createMesDataLoadTask | 96 | rest | calls1,rodata1 | task_create | matched | src/fun_0019be10.c |
 | 1517 | 0x19c570 | actor_setVisible28CTo23Flag4000000 | 96 | rest | calls1 | array_setS16 | matched | src/fun_0019c570.c |
 | 1518 | 0x19c9e0 | actor_setEntry100Type647Dur600 | 96 | rest | calls1 | side_getPointActor | matched | src/fun_0019c9e0.c |
-| 1519 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 dpmul litodp dptofp | failed | best 31.2%: target evaluates the 64-bit const (lui/ori/dsll32/dsll/or into s0) before calling FUN_00122ec8, ours calls it first and keeps const in arg regs; tried double literal, local double, long long const, long long locals |
+| 1519 | 0x19f060 | FUN_0019f060 | 96 | rest | calls4,fpu | 0011ab20 dpmul litodp dptofp | matched | src/fun_0019f060.c |
 | 1520 | 0x19f0c0 | math_sinAngle16 | 96 | rest | calls4,fpu | 0011ad70 dpmul litodp dptofp | matched | src/fun_0019f0c0.c |
 | 1521 | 0x19f180 | rand_fillFloatTable | 96 | rest | calls1 | rand_unitFloat | matched | src/fun_0019f120.c |
 | 1522 | 0x19f600 | sys_getTimeMicros | 96 | rest | calls2 | 001215e8 001a6a40 | matched | src/fun_0019f600.c |
