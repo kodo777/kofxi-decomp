@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern unsigned short FUN_00168e10();
+extern unsigned short FUN_00168e10(void *a0);
 
 /* FUN_00188360 0x188360, 96 bytes */
 short FUN_00188360(void *arg0)
@@ -9,7 +9,7 @@ short FUN_00188360(void *arg0)
     if (*(unsigned int *)((char *)arg0 + 0x49c) & 0x08000100) {
         return -1;
     }
-    r = FUN_00168e10();
+    r = FUN_00168e10(arg0);
     if (r == 0xffff) {
         return -1;
     }

@@ -160,7 +160,9 @@ class RegFlow:
         n = self.name.get(t)
         if n in self.nparams: return {x for x in self.entry_args(t, depth) if x < 4 + self.nparams[n]}
         if self.variadic(t): return set()
-        return self.entry_args(t, depth)
+        # no C anywhere (library code, mostly GCC-built): its t0..t3 reads are va_list forwarding far more often than real
+        # parameters, so only a0..a3 count (a real 5th+ argument to such a callee goes unreported)
+        return {x for x in self.entry_args(t, depth) if x < 8} if self.nparams else self.entry_args(t, depth)
     def words(self, a):
         i = __import__('bisect').bisect_right(self.addrs, a)
         end = self.addrs[i] if i < len(self.addrs) else a + 4
@@ -189,6 +191,10 @@ class RegFlow:
                     if kind == 'j': break
                     done.update(ARGREGS)
             if kind in ('jr', 'jalr'): break
+            if w >> 26 == 4 and (w >> 16) & 0x3FF == 0:                    # b (beq zero,zero): go on at its target
+                t = pc + 4 + (((w & 0xFFFF) ^ 0x8000) - 0x8000) * 4
+                if not (pc < t < a + 4 * len(ws)): break                     # (backward: a loop; the rest is reached from elsewhere)
+                k = (t - a) // 4; continue
             k += 2
         self.memo[a] = used
         return used

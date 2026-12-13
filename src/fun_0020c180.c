@@ -3,7 +3,7 @@ extern void FUN_0020bbd0(int, int, int);
 
 extern void FUN_00101150(int, int);
 extern void FUN_001017f0(void *, int);
-extern void FUN_0020c110(void);
+extern void FUN_0020c110(int arg);
 
 /* FUN_0020c180 0x20C180, 352 bytes */
 void FUN_0020c180(int arg)
@@ -14,7 +14,7 @@ void FUN_0020c180(int arg)
     int a, b;
 
     g_1c0a498 = 0;
-    FUN_0020c110();
+    FUN_0020c110(arg);
     p = arg + 0x400;
     FUN_0020c0f0();
     for (i = 0, a = 0; i < 20; i++, a += 32) {

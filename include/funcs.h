@@ -1033,7 +1033,7 @@ float f32_roundAwayFromZero(float);                                             
 float math_truncFloat(float);                                                                 /* 0x19F4D0 */
 void gfx_endDarkenStub(void);                                                                   /* 0x19F4F0 */
 void gfx_beginDarkenStub(void);                                                                   /* 0x19F500 */
-void gfx_pollTextureLoadStub(void);                                                                   /* 0x19F550 */
+int gfx_pollTextureLoadStub(void *);                                                                    /* 0x19F550 */
 void *mem_setBytes(void *, unsigned char, int);                                            /* 0x19F590 */
 void *mem_setBlocks32(void *, int, int);                                                      /* 0x19F5C0 */
 unsigned int time_ticksToMs(int);                                                            /* 0x19F5D0 */
@@ -1048,7 +1048,7 @@ void side_clearBonusCounters(int);                                              
 void side_clearDamageHistory(int);                                                                    /* 0x19FF00 */
 void side_resetSlot(int);                                                                    /* 0x1A01E0 */
 void side_resetAll(void);                                                                   /* 0x1A0430 */
-void sys_getFrameElapsedMs(void);                                                                   /* 0x1A04B0 */
+double sys_getFrameElapsedMs(void);                                                                   /* 0x1A04B0 */
 float fx_fixed88ToFloat(unsigned short);                                                        /* 0x1A0580 */
 int floatToFixed16(float);                                                                 /* 0x1A0610 */
 float math_fixed16ToFloat(int);                                                                   /* 0x1A0630 */

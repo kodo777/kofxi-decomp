@@ -10,7 +10,7 @@ unsigned char FUN_00167e00(unsigned short a, int b, int c, int d, unsigned int e
 {
     unsigned char r = 0;
     unsigned short t1, t2;
-    t1 = actor_getAnimAttrType(a) & 0xf0;
+    t1 = actor_getAnimAttrType(a, b, c) & 0xf0;
     t2 = actor_getAnimAttrType(a, b, d) & 0xf0;
     switch (t1) {
     case 0x0: break;
