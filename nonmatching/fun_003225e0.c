@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 76.3%: parked retry 2026-11-26: optsweep #pragma opt_strength_reduction off on the saved attempt measured 71.7% by objdiff (fewer words differ but lower %); explicit header pointer q=&base->e[idx+2], q++ gives 73.9% with or without the pragma. Target walks the header with a pointer (t1=a0+i*4, lw 0x4(t1), t1+=0x20 unrolled; s0+=4 in tail) and loads &g_1dcd810 into v1 inside the preheader after t1; ours puts g_1dcd810 in a1/a5 and offA+2/offB+2 in a3/a4 vs target a1/a3. Left: unrolled-body register allocation, preheader order */
+/* NON-MATCHING best attempt: best 76.3%: parked retry 2026-12-14: restored indexed base->e[i].off (76.3%; the saved q-pointer attempt was the 73.9% one). Tried: e=&g[cnt++] (70.7%, frame grows 0x10, worse); hoisting base+offB+2/base+offA+2 into body temporaries before e (copy-propagated away, identical 76.3%). Still differs: idx+2 scheduled early (ours t6 at word 29 vs target after g_1dcf018 addiu), n in $12 vs $8, preheader hoist order g_1dcd810 first (a5) vs target last (v1) after offB+2(a3)/offA+2(a1), so unrolled body is reallocated; addu operand order idx*4+a0 vs a0+idx*4 for p */
 /* this unit keeps its own declaration of T_1dcd810, g_1dcd810 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define T_1dcd810 T_1dcd810_symbols_h
 #define g_1dcd810 g_1dcd810_symbols_h
@@ -21,7 +21,6 @@ void FUN_003225e0(H_3225e0 *base, int idx, int arg, int slot, int arg5)
     int n;
     unsigned int offA, offB;
     E_3225e0 *p;
-    E_3225e0 *q;
     g_1dcf040[slot].p = (int)base;
     if (idx == 0) {
         g_1dcf044[slot].f = 1;
@@ -34,10 +33,9 @@ void FUN_003225e0(H_3225e0 *base, int idx, int arg, int slot, int arg5)
     n = base->n;
     offA = p[1].off;
     offB = p[2].off;
-    q = &base->e[idx + 2];
-    for (i = idx + 2; i < n; i++, q++) {
+    for (i = idx + 2; i < n; i++) {
         T_1dcd810 *e = &g_1dcd810[*(unsigned short *)&g_1dcf010];
-        e->a = (int)((char *)base + q->off);
+        e->a = (int)((char *)base + base->e[i].off);
         e->f = (int)((char *)base + offB + 2);
         e->b = arg;
         (*(unsigned short *)&g_1dcf010)++;
