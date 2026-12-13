@@ -1,0 +1,94 @@
+"""Register pass-through census over the C in src/ (matched) and nonmatching/ (parked attempts): places where the C compiles to the
+right bytes only because MIPS registers carry a value the C does not name. Native code (fnstat harness, a port) gets garbage there.
+
+  python3 -I scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]
+
+Three kinds, read from the original code (scripts/fnstat/fnstat.py RegFlow: linear scans, delay slots, callees reached first
+counted recursively; no control flow, so these are candidates to read, not proofs):
+  reads      a function reads an argument register (a0..a3, t0..t3) on entry beyond the integer parameters its C declares
+  void-used  a function uses v0 after calling a function whose C definition is void (or returns it)
+  short-call a C call passes fewer arguments than the callee reads on entry, and the caller has not written that register before
+             the call: the callee gets whatever the caller left there (usually the caller's own argument)
+Output: one line per finding (unit, function, kind, detail), then counts. docs/PORT-STATCHECK.md 'Register pass-through'."""
+import os, re, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fnstat'))
+import fnstat as F
+
+ROOT = F.ROOT
+DEF = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(([^;{)]*)\)\s*\{', re.M)
+
+def defs_in(path):
+    """[(name, ret, params, body text)] for the function definitions of a unit (top-level: the body ends at a '}' in column 0)"""
+    t = open(path, errors='replace').read()
+    out = []
+    for m in DEF.finditer(t):
+        if m.group(1).strip() in ('if', 'while', 'for', 'switch', 'return', 'else') or m.group(2) in ('if', 'while', 'for', 'switch'):
+            continue
+        end = t.find('\n}', m.end())
+        params = [p.strip() for p in m.group(3).split(',') if p.strip() and p.strip() != 'void']
+        out.append((m.group(2), m.group(1).strip(), params, t[m.end():end if end > 0 else len(t)]))
+    return out
+
+def call_arg_counts(body, callee):
+    """argument counts of every call `callee(...)` in body (top-level commas)"""
+    out = []
+    for m in re.finditer(r'\b%s\s*\(' % re.escape(callee), body):
+        i, depth, n, seen = m.end(), 1, 0, False
+        while i < len(body) and depth:
+            c = body[i]
+            if c in '([': depth += 1
+            elif c in ')]': depth -= 1
+            elif c == ',' and depth == 1: n += 1
+            if depth and not c.isspace(): seen = True
+            i += 1
+        out.append(n + 1 if seen else 0)
+    return out
+
+def nint(params): return sum(1 for p in params if not F.is_float(F.ptype(p)))
+
+def main(argv):
+    if '-h' in argv or '--help' in argv: print(__doc__); return 2
+    syms = F.symbols()
+    dirs = ['src'] if '--src-only' in argv else ['nonmatching'] if '--nonmatching-only' in argv else ['src', 'nonmatching']
+    only = {a for a in argv[1:] if not a.startswith('--')}
+    units = [(d, f) for d in dirs for f in sorted(os.listdir(os.path.join(ROOT, d))) if f.endswith('.c')]
+    alldefs = {}                                  # name -> (ret, params), src first
+    perunit = {}
+    for d, f in units:
+        ds = defs_in(os.path.join(ROOT, d, f)); perunit[(d, f)] = ds
+        for n, ret, params, _ in ds:
+            if d == 'src' or n not in alldefs: alldefs[n] = (ret, params)
+    voids = {n for n, (ret, _) in alldefs.items() if ret == 'void' or ret.endswith(' void')}
+    rf = F.RegFlow(syms, {n: nint(params) for n, (_, params) in alldefs.items() if not any('...' in p for p in params)})
+    found = []
+    for (d, f), ds in perunit.items():
+        if only and f[:-2] not in only and f not in only: continue
+        for n, ret, params, body in ds:
+            if n not in syms or not syms[n][1]: continue
+            a = syms[n][0]
+            extra = sorted(x for x in rf.entry_args(a) if x >= 4 + nint(params))
+            if extra and not any('...' in p for p in params):        # (a variadic definition reads its variable arguments)
+                found.append((d, f, n, 'reads', '%s on entry; its C declares %d integer parameter%s' % (
+                    ','.join(F.REGNAMES[x - 4] for x in extra), nint(params), '' if nint(params) == 1 else 's')))
+            for c in rf.void_results(a, voids, not (ret == 'void' or ret.endswith(' void'))):
+                found.append((d, f, n, 'void-used', 'uses the result of %s, whose C definition is void' % c))
+            for c in sorted(set(re.findall(r'\b(\w+)\s*\(', body)) & set(alldefs)):
+                if c not in syms or not syms[c][1] or c == n: continue
+                reads = rf.passed_on(syms[c][0], 0)
+                need = max((x - 3 for x in reads), default=0)          # registers a0.. read -> arguments needed
+                calls = call_arg_counts(body, c)
+                short = [k for k in calls if k < need]
+                if short:
+                    found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry' % (
+                        c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)))))
+    for d, f, n, k, txt in sorted(found):
+        print('%s/%s\t%s\t%s\t%s' % (d, f, n, k, txt))
+    kinds = {}
+    for d, _, _, k, _ in found: kinds[(d, k)] = kinds.get((d, k), 0) + 1
+    print('# ' + ', '.join('%s %s: %d' % (d, k, v) for (d, k), v in sorted(kinds.items())) if found else '# no findings')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

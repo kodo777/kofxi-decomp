@@ -141,13 +141,27 @@ def gpr_rw(w):
 
 class RegFlow:
     """linear scans of the original code (no control flow: a first approximation) for the pass-through census"""
-    def __init__(self, syms):
+    def __init__(self, syms, nparams=None):
         self.addrs = sorted(a for a, f in syms.values() if f); self.name = {a: n for n, (a, f) in syms.items() if f}
         self.elf = open(ELF, 'rb').read(); self.memo = {}
+        self.nparams = nparams or {}     # name -> integer parameters its C declares: a callee passes on only those registers
+    def variadic(self, a):
+        """a prologue that stores a3..t3 to the stack (a va_list spill): what it reads tells nothing about its callers"""
+        spilled = set()
+        for pc, w in self.words(a)[:24]:
+            if w >> 26 in (0x2B, 0x3F, 0x1F) and (w >> 21) & 31 == 29: spilled.add((w >> 16) & 31)
+        return {7, 8, 9, 10, 11} <= spilled
+    def passed_on(self, t, depth):
+        """argument registers a call to t needs from its caller"""
+        n = self.name.get(t)
+        if n in self.nparams: return {x for x in self.entry_args(t, depth) if x < 4 + self.nparams[n]}
+        if self.variadic(t): return set()
+        return self.entry_args(t, depth)
     def words(self, a):
         i = __import__('bisect').bisect_right(self.addrs, a)
         end = self.addrs[i] if i < len(self.addrs) else a + 4
-        return [(a + 4 * k, struct.unpack_from('<I', self.elf, a + 4 * k - 0xFFF00)[0]) for k in range(min((end - a) // 4, 4096))]
+        n = min((end - a) // 4, 4096, (len(self.elf) - (a - 0xFFF00)) // 4) if a >= 0x100000 else 0   # (outside the file: nothing)
+        return [(a + 4 * k, struct.unpack_from('<I', self.elf, a + 4 * k - 0xFFF00)[0]) for k in range(max(n, 0))]
     def entry_args(self, a, depth=0):
         """argument registers the function at a reads before writing them (a callee reached first counts, recursively)"""
         if a in self.memo: return self.memo[a]
@@ -167,7 +181,7 @@ class RegFlow:
             if kind in ('jal', 'j'):
                 t = ((pc + 4) & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
                 if not (a <= t < a + 4 * len(ws)):
-                    see(self.entry_args(t, depth + 1), set())
+                    see(self.passed_on(t, depth + 1), set())
                     if kind == 'j': break
                     done.update(ARGREGS)
             if kind in ('jr', 'jalr'): break
@@ -190,7 +204,7 @@ class RegFlow:
 
 def passthrough_census(syms, funcs):
     """funcs: {name: (ret, params)} as the harness compiles them (patches applied): the pass-through findings, as text lines"""
-    rf, found = RegFlow(syms), []
+    rf, found = RegFlow(syms, {n: sum(1 for p in params if not is_float(ptype(p))) for n, (_, params) in funcs.items()}), []
     voids = {n for n, (ret, _) in funcs.items() if ret == 'void'}
     for n, (ret, params) in sorted(funcs.items()):
         if n not in syms: continue

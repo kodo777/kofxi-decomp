@@ -766,7 +766,7 @@ void actor_initGaugeParams(int, unsigned short, char *);                        
 void actor_clearTimerBlock(char *);                                                                 /* 0x189C20 */
 int side_getSlot1Actor(int);                                                                     /* 0x189EF0 */
 int side_getOpponentActor(void);                                                                    /* 0x18A070 */
-unsigned char side_getOpponentTeamId(void);                                                          /* 0x18A0E0 */
+unsigned char side_getOpponentTeamId(unsigned int);                                                  /* 0x18A0E0 */
 unsigned char side_getCharaId(int);                                                           /* 0x18A130 */
 unsigned char result_getSideClearVariant(void);                                                          /* 0x18A160 */
 unsigned char sides_getCpuMask(void);                                                          /* 0x18A1C0 */
@@ -777,7 +777,7 @@ int side_getCommandShiftTarget(Actor *, int);                                   
 int actor_isAirborneAboveHeight(Actor *);                                                                  /* 0x18AC80 */
 unsigned char FUN_0018acd0(char *);                                                        /* 0x18ACD0 */
 unsigned short actor_getOpponentDistanceX(int);                                                          /* 0x18AD40 */
-int side_setH12ByActor(int, unsigned short);                                                     /* 0x18AEA0 */
+int side_setH12ByActor(unsigned int, unsigned short);                                            /* 0x18AEA0 */
 short actor_runStateChecks(void *);                                                                /* 0x18AEF0 */
 int actor_runPartnerChecks(int);                                                                     /* 0x18B070 */
 int side_isMemberFieldNonPositive(unsigned int);                                           /* 0x18B420 */
@@ -893,19 +893,19 @@ int actor_boxCheckP4OnNo2000OrAttr70F80Off(int, int);                           
 int actor_boxCheckParam4OnAttr70Flag80Off(int, unsigned char);                                                      /* 0x196240 */
 int actor_boxCheckParam4OnNoBit2000OrAttr70(int, unsigned char);                                                      /* 0x196300 */
 int actor_boxCheckParam4On(int, unsigned char);                                                      /* 0x1963B0 */
-void actor_clashCheckRanked(void);                                                                   /* 0x196680 */
-void actor_clashCheckRanked_2(void);                                                                   /* 0x196690 */
-void actor_clashCheckRanked_3(void);                                                                   /* 0x1966A0 */
-void actor_clashCheckRanked_4(void);                                                                   /* 0x1966B0 */
-void actor_clashCheckRanked_5(void);                                                                   /* 0x1966C0 */
-void actor_clashCheckRanked_6(void);                                                                   /* 0x1966D0 */
-void actor_clashCheckRanked_7(void);                                                                   /* 0x1966E0 */
-void actor_clashCheckRanked_8(void);                                                                   /* 0x1966F0 */
-void actor_clashCheckRanked_9(void);                                                                   /* 0x196700 */
-void actor_clashCheckThreshold(void);                                                                   /* 0x196710 */
-void actor_clashCheckThreshold_2(void);                                                                   /* 0x196720 */
-void actor_clashCheckThreshold_3(void);                                                                   /* 0x196730 */
-void actor_clashCheckThreshold_4(void);                                                                   /* 0x196740 */
+int actor_clashCheckRanked(unsigned char *, unsigned char *);                                        /* 0x196680 */
+int actor_clashCheckRanked_2(unsigned char *, unsigned char *);                                        /* 0x196690 */
+int actor_clashCheckRanked_3(unsigned char *, unsigned char *);                                        /* 0x1966A0 */
+int actor_clashCheckRanked_4(unsigned char *, unsigned char *);                                        /* 0x1966B0 */
+int actor_clashCheckRanked_5(unsigned char *, unsigned char *);                                        /* 0x1966C0 */
+int actor_clashCheckRanked_6(unsigned char *, unsigned char *);                                        /* 0x1966D0 */
+int actor_clashCheckRanked_7(unsigned char *, unsigned char *);                                        /* 0x1966E0 */
+int actor_clashCheckRanked_8(unsigned char *, unsigned char *);                                        /* 0x1966F0 */
+int actor_clashCheckRanked_9(unsigned char *, unsigned char *);                                        /* 0x196700 */
+int actor_clashCheckThreshold(unsigned char *, unsigned char *);                                        /* 0x196710 */
+int actor_clashCheckThreshold_2(unsigned char *, unsigned char *);                                        /* 0x196720 */
+int actor_clashCheckThreshold_3(unsigned char *, unsigned char *);                                        /* 0x196730 */
+int actor_clashCheckThreshold_4(unsigned char *, unsigned char *);                                        /* 0x196740 */
 int actor_testBoxOverlap(short *, short *, short);                                                 /* 0x196AE0 */
 void actor_recordHitPoint(void);                                                                   /* 0x196F10 */
 void actor_loadAttackParam(unsigned char *);                                                        /* 0x197070 */

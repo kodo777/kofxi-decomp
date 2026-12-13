@@ -1,9 +1,9 @@
 #include "symbols.h"
-extern void FUN_00196860(void);
+extern int FUN_00196860(unsigned char *a0, unsigned char *a1);
 
 /* actor_clashCheckThreshold_4 0x196740, 16 bytes */
 /* desc: identical body to actor_clashCheckThreshold */
-void actor_clashCheckThreshold_4(void)
+int actor_clashCheckThreshold_4(unsigned char *a0, unsigned char *a1)
 {
-    FUN_00196860();
+    return FUN_00196860(a0, a1);
 }

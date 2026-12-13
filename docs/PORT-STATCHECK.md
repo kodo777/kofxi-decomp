@@ -179,8 +179,17 @@ images were compared again: 55 MATCH, 0 DIFFERENT, 5 NOTHING TESTED, 4 NO CALL (
   - **Found:** `side_getOpponentPointTask`, `actor_getOpponentSide` (void with a used result), `side_getPointActor`,
     `actor_getHealthDamageScale` and `versus_getHandicapDamageLevel`. They are in 12 of the 26 targets, including all the com_
     targets.
-  - **`scripts/fnstat/passthrough.tsv`** gives them real parameters and returns in the harness copies only (src/ untouched). Each
+  - **Fixed in src/ (2026-12-13), all byte-identical:** the five above, their four other callers that relied on the same
+    register (`actor_updateAnimFreeze`, `side_getOpponentTeamId`, `side_getH12ByActor`, `side_setH12ByActor`) and the 13
+    `actor_clashCheck*` thunks (a bare `j` passing a0/a1 to `FUN_00196750` / `FUN_00196860`; now `int f(unsigned char *,
+    unsigned char *)` returning the callee). The census over the 25 targets now finds nothing.
+  - **`scripts/fnstat/passthrough.tsv`** is kept for a case that cannot be fixed in src/ without losing the match: it gives
+    real parameters and returns in the harness copies only (a port marks such a place PORT_FIX-style). It is empty now. Each
     old text must occur exactly once, or the build stops.
+  - **`scripts/passthrough_census.py`** runs the same scan over all of src/ and nonmatching/, plus a third kind: a C call
+    with fewer arguments than the callee reads on entry. Variadic functions are skipped, and a callee passes on only the
+    registers its C declares. It is a linear scan, so a finding is a candidate to read, not a proof. 2026-12-13 counts: src
+    reads 41, short-call 65, void-used 52; nonmatching reads 4, short-call 11, void-used 17.
   - **The two DIFFERENTs** (`getOpponentDistanceX`, `getHealthDamageScale`) now MATCH. Their inputs are in FLOAT-AUDIT.md
     section 4.
   - **MATCHes of those 12 targets from this batch** whose images were dropped were reached with garbage in these places. They

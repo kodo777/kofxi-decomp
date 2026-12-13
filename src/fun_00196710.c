@@ -1,9 +1,9 @@
 #include "symbols.h"
-extern void FUN_00196860(void);
+extern int FUN_00196860(unsigned char *a0, unsigned char *a1);
 
 /* actor_clashCheckThreshold 0x196710, 16 bytes */
 /* desc: Box pair handler thunk that tail-calls the threshold check FUN_00196860. */
-void actor_clashCheckThreshold(void)
+int actor_clashCheckThreshold(unsigned char *a0, unsigned char *a1)
 {
-    FUN_00196860();
+    return FUN_00196860(a0, a1);
 }

@@ -1,7 +1,7 @@
 #include "symbols.h"
 
 extern int side_getH12(int a);
-extern char *side_getPointActor(void);
+extern char *side_getPointActor(unsigned int a);
 
 /* actor_updateAnimFreeze 0x15F0A0, 672 bytes */
 /* desc: Sets or clears the animation freeze bits from the side flags of the actor and its point actor. */
@@ -37,7 +37,7 @@ int actor_updateAnimFreeze(Actor *p, short *q)
         if (q[0x10] == 0) {
             p->flags498 &= 0xFDFFFFFF;
         } else if (!(p->flags498 & 0x02000000)) {
-            if (!((unsigned short)side_getH12(*(int *)(side_getPointActor() + 0xdc)) & 0x20)) {
+            if (!((unsigned short)side_getH12(*(int *)(side_getPointActor(p->id) + 0xdc)) & 0x20)) {
                 p->flags498 |= 0x02000000;
             }
         }
@@ -48,7 +48,7 @@ int actor_updateAnimFreeze(Actor *p, short *q)
     if (p->id & 0x300) {
         a = side_getH12(p->id);
     } else if (p->id & 0x01E5BC00) {
-        int s = (unsigned short)side_getH12(*(int *)(side_getPointActor() + 0xdc));
+        int s = (unsigned short)side_getH12(*(int *)(side_getPointActor(p->id) + 0xdc));
         a = s | side_getH12(p->id);
     } else {
         a = 0;

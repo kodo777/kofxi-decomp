@@ -1,9 +1,9 @@
 #include "symbols.h"
-extern void FUN_00196750(void);
+extern int FUN_00196750(unsigned char *a0, unsigned char *a1);
 
 /* actor_clashCheckRanked_9 0x196700, 16 bytes */
 /* desc: identical body to actor_clashCheckRanked */
-void actor_clashCheckRanked_9(void)
+int actor_clashCheckRanked_9(unsigned char *a0, unsigned char *a1)
 {
-    FUN_00196750();
+    return FUN_00196750(a0, a1);
 }

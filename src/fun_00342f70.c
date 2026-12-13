@@ -1,16 +1,16 @@
 #include "symbols.h"
 
-extern int versus_clampedDiff();
+extern int versus_clampedDiff(int side);
 
 /* versus_getHandicapDamageLevel 0x342F70, 144 bytes */
 /* desc: Returns the damage scale level for a side from the rating difference, or the neutral level outside lobby type 4. */
-int versus_getHandicapDamageLevel(void)
+int versus_getHandicapDamageLevel(int side)
 {
     int d;
     if (g_1dedd90 != 4) {
         return 3;
     }
-    d = versus_clampedDiff();
+    d = versus_clampedDiff(side);
     switch (d) {
     case 7:
     case 8:
