@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.1%: FUN_00352ee0(s0, (short)s2) in the mode-7 branch (int c, instead of the short copy s1) keeps c live across the earlier draw calls: c now gets a callee-saved reg, 4 sq like target, same size (96.5 -> 98.1%). Not a group D (delay-slot) problem: branch-likely/slots all match; only register names differ. Left: s-reg order (target p=s3,c=s2,sy=s1,b=s0; ours p=s1,c=s3) and st held in v0 vs a1 through case 1 (target temps v1/a1/a2) - likely partly b198 stack residue. Tried this round, no gain: local decl order (2 orders, 96.4 identical before the fix), c load before b (98.0), (short)c also in the final draw call (93.1, 4 bytes larger). Permuter candidate (reg alloc) from this 98.1% source. */
+/* NON-MATCHING best attempt: best 98.1%: FUN_00352ee0(s0, (short)s2) in the mode-7 branch (int c, instead of the short copy s1) keeps c live across the earlier draw calls: c now gets a callee-saved reg, 4 sq like target, same size (96.5 -> 98.1%). Not a group D (delay-slot) problem: branch-likely/slots all match; only register names differ. Left: s-reg order (target p=s3,c=s2,sy=s1,b=s0; ours p=s1,c=s3) and st held in v0 vs a1 through case 1 (target temps v1/a1/a2) - likely partly b198 stack residue. Tried this round, no gain: local decl order (2 orders, 96.4 identical before the fix), c load before b (98.0), (short)c also in the final draw call (93.1, 4 bytes larger). Permuter candidate (reg alloc) from this 98.1% source. [2026-12-13: task_destroy(a): the original passes the task in a0 (passthrough census), 98.1 -> 99.0%] */
 #include "symbols.h"
 
 extern char s_3d189c[], s_3d18a8[], s_3d18b4[], s_3d18c0[], s_3d18cc[], s_3d18d8[], s_3d18e4[];
@@ -56,7 +56,7 @@ void FUN_00330970(Arg *a)
                 if (g_1dde818 == 9) {
                     p->st++;
                 } else if (g_1dde818 >= 10) {
-                    task_destroy();
+                    task_destroy(a);
                     return;
                 }
                 break;
@@ -71,7 +71,7 @@ void FUN_00330970(Arg *a)
         s2 = (short)(s2 - 6);
         if (s2 < -63) {
             g_1dde810 |= 1;
-            task_destroy();
+            task_destroy(a);
             return;
         }
         break;

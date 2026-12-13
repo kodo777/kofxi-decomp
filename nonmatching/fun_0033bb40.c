@@ -1,5 +1,6 @@
-/* NON-MATCHING best attempt: best 93.7%: opt_unpromotetypes pragma around helper+function applied (93.2 -> 93.7%, ours 1728 vs 1720 bytes). Every u16 loop (1,2,2b,3,4,drawBtn) still keeps the andi'd copy of the counter in the s-reg and computes j+1 from it (copy-propagates j -> (u16)j); target keeps raw j in s3, n in s2, andi into a temp at each use. Tried with no change at all: plain j instead of (j & 0xffff) everywhere (CW normalises both), static inline drawPrev/drawNext(struct L33 *, unsigned short k) helpers for loops 3/4. Untested: int counter with j=(unsigned short)(j+1) and (unsigned short)j at uses, drawBtn(int i), counter declared per block / different decl order of j,n,i */
+/* NON-MATCHING best attempt: best 93.7%: opt_unpromotetypes pragma around helper+function applied (93.2 -> 93.7%, ours 1728 vs 1720 bytes). Every u16 loop (1,2,2b,3,4,drawBtn) still keeps the andi'd copy of the counter in the s-reg and computes j+1 from it (copy-propagates j -> (u16)j); target keeps raw j in s3, n in s2, andi into a temp at each use. Tried with no change at all: plain j instead of (j & 0xffff) everywhere (CW normalises both), static inline drawPrev/drawNext(struct L33 *, unsigned short k) helpers for loops 3/4. Untested: int counter with j=(unsigned short)(j+1) and (unsigned short)j at uses, drawBtn(int i), counter declared per block / different decl order of j,n,i [2026-12-13: FUN_0033c460(PORT_ONLY(0)): the original passes nothing (garbage a0); score unchanged] */
 #include "symbols.h"
+#include "port.h"
 
 extern char D_3D30B0[];
 extern unsigned short g_1dde8a0;
@@ -13,7 +14,7 @@ extern char D_3D3480[];
 extern char D_3D35C0[];
 extern void gfx_drawUiPart(void *, int, int);
 extern void gfx_drawUiPartAlpha(void *, int, int, unsigned char);
-extern void FUN_0033c460();
+extern void FUN_0033c460(); /* old-style on purpose: one call passes nothing (port.h PORT_ONLY) */
 
 /* FUN_0033bb40 0x33BB40, 1728 bytes */
 struct L33 { unsigned short a, cnt, e[1]; };
@@ -70,7 +71,9 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         default:
             j = 36;
             if (!(flag & 0xff)) {
-                FUN_0033c460();
+                /* the original passes no argument: FUN_0033c460 gets whatever gfx_drawUiPart left in a0 (it compares the low
+                   byte with a table); the port passes 0, as FUN_0033d070's default case does */
+                FUN_0033c460(PORT_ONLY(0));
             }
             flag = 1;
         draw:
