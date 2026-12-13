@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order reverse gives 94.52% (was 94.03% as saved); best 94.1%: structure identical, only s-reg permutation left (target s1=sub s2=a/in/i*2 s3=i*2 s4=entry s5=xx/k; ours s1=a/in/xx/k s2=entry s3=sub s4/s5=i*2) plus k-loop arg schedule. Tried this round: static inline drawText(x,y,str) wrapper for the loop calls 89.5% (inline args evaluated right-to-left, extra sext of x); local declaration order i/s/in/t/e/xx/k no change 94.1%; e->s. member access without s pointer local 93.9%. Untried: register keyword, k as int/short, pointer locals for &g_363888[i]/&g_363890[i], permuter. Earlier: y offset as static inline short calcY() computed once for both header calls and calcY(g_363890[i]+6) in the loop fixed size (2864) and the ternary/sext shape; slti at vs v0 in case 0x11 left. */
+/* NON-MATCHING best attempt: best 94.6%: parked retry 2026-12-14 (3 attempts, Opus): seed rescored 94.6%. Moving 'in' into a case 0x11 block scope: identical code. Loop y as a short local (short y = calcY(...)) before each call instead of inline in the args: identical code (the k-loop schedule, where target loads 17.0f/512.0f after lb ch[k], is not decided by arg-expression vs local). Remaining diffs: s-reg colouring (target s2=a/in/2nd i*2, s3=1st i*2 then &g_363888[i], s4=e, s5=xx/k; ours s2=e s3=a/in/k s4=2nd i*2 s5=1st i*2); case 0x10 constant regs (target -4/60/30/1200 in a3/a2/a1/a0 with x in v0, ours x in a3 and 30 in v1 late); case 0x30 li 32 before lui g_9bda58; k-loop constant schedule. t0/a4 and ft10/fa2 lines are naming only. Untried: permuter (register-only + schedule), k as int */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_NameEntryInsertRecord FUN_0017cff0_shared_h
 #define scene_NameEntryCheckBannedName FUN_0017d260_shared_h
@@ -60,7 +60,6 @@ void FUN_0017c4c0(int a)
     unsigned char k;
     short xx;
     int t;
-    unsigned short in;
     NameEnt *e;
     unsigned char i;
     NameSub *s;
@@ -92,8 +91,8 @@ void FUN_0017c4c0(int a)
         e->flags = 0;
         s->state = 0x11;
         break;
-    case 0x11:
-        in = g_9bb6b0[i];
+    case 0x11: {
+        unsigned short in = g_9bb6b0[i];
         if (in & 2) {
             FUN_0014e3f0(0x125, 0);
             if (++s->sel > 62) {
@@ -133,6 +132,7 @@ void FUN_0017c4c0(int a)
             }
         }
         break;
+    }
     case 0x20: {
         char buf[4];
         unsigned char p = s->pos;
@@ -225,10 +225,12 @@ void FUN_0017c4c0(int a)
     for (k = 0; k < 4; k++) {
         if (k == s->pos) {
             if (e->flags & 1) {
-                gfx_drawString(g_363888[i] + 96 + k * 16, calcY(g_363890[i] + 6), 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
+                short y = calcY(g_363890[i] + 6);
+                gfx_drawString(g_363888[i] + 96 + k * 16, y, 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
             }
         } else {
-            gfx_drawString(g_363888[i] + 96 + k * 16, calcY(g_363890[i] + 6), 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
+            short y = calcY(g_363890[i] + 6);
+            gfx_drawString(g_363888[i] + 96 + k * 16, y, 17.0f, 512.0f, g_363930[s->ch[k]], g_9bd538, 0, 1, -1, 0);
         }
     }
 
