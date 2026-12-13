@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int actor_dispatchStateCommands(void);
+extern int actor_dispatchStateCommands(char *a);
 
 /* fun_001883c0 0x1883C0, 112 bytes */
 /* desc: State check that runs the command handler chosen by the actor's current state bits through actor_dispatchStateCommands. */
@@ -13,7 +13,7 @@ short actor_checkStateCommands(char *a)
     if (*(int *)(a + 1172) & 1) {
         return -1;
     }
-    r = actor_dispatchStateCommands();
+    r = actor_dispatchStateCommands(a);
     if (r == 0xffff) {
         return -1;
     }

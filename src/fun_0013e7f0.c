@@ -1,13 +1,13 @@
 #include "symbols.h"
 extern unsigned char FUN_0018ab50(int a, int b);
 
-extern unsigned char side_getShiftTarget(int a);
+extern unsigned char side_getShiftTarget(int a, int b);
 
 /* fun_0013e7f0 0x13E7F0, 96 bytes */
 /* desc: Returns whether either of two shift checks allows switching to the given partner slot. */
 int com_canShiftToPartner(int a, int b)
 {
-    if (side_getShiftTarget(a) != 0xFF) {
+    if (side_getShiftTarget(a, b) != 0xFF) {
         return 1;
     }
     if (FUN_0018ab50(a, b) == 0xFF) {

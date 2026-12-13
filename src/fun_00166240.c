@@ -1,23 +1,22 @@
 #include "symbols.h"
+#include "port.h"
 
-extern void actor_getCharParamTable(int a, int b);
+extern int actor_getCharParamTable(int a, int b);
 
 /* actor_getCharCmdList 0x166240, 128 bytes */
 /* desc: Fetches one of the character's four command lists (parameter tables 0 to 3). */
-void actor_getCharCmdList(unsigned char a, unsigned char b)
+int actor_getCharCmdList(unsigned char a, unsigned char b)
 {
     switch (b) {
     case 0:
-        actor_getCharParamTable(a, 0);
-        break;
+        return actor_getCharParamTable(a, 0);
     case 1:
-        actor_getCharParamTable(a, 1);
-        break;
+        return actor_getCharParamTable(a, 1);
     case 2:
-        actor_getCharParamTable(a, 2);
-        break;
+        return actor_getCharParamTable(a, 2);
     case 3:
-        actor_getCharParamTable(a, 3);
-        break;
+        return actor_getCharParamTable(a, 3);
     }
+    /* b > 3: the PS2 returns whatever v0 holds (no caller passes one) */
+    PORT_RETURN(0)
 }

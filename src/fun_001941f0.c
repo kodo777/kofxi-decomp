@@ -3,7 +3,7 @@
 extern int g_9bd170;
 extern int g_9bd0f0;
 extern int (*g_365ce0[])(char *, char *);
-extern int side_getPointActorByIndex(void);
+extern int side_getPointActorByIndex(int i);
 extern char *actor_getCharHitTable(unsigned short a, unsigned char b);
 
 struct E10 { unsigned char v0, v1, v2, pad[7]; };
@@ -41,7 +41,7 @@ int actor_tryRecordCatch(char *a, char *b, unsigned char *c, unsigned char d)
             }
             if (g_365ce0[k](a, b) == 0) return 0;
             if (g_gameMode == 7 && g_sides[g_9e9720].b07 == 0) {
-                int p = side_getPointActorByIndex();
+                int p = side_getPointActorByIndex(g_9e9720);
                 if (p == (int)a && (*(unsigned int *)(p + 0x49C) & 0x80)) return 0;
             }
             c[0] = 1;

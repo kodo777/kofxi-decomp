@@ -21,7 +21,7 @@ DEF = re.compile(r'^([A-Za-z_][\w \t\*]*?)\s*\b(\w+)\s*\(([^;{)]*)\)\s*\{', re.M
 
 def defs_in(path):
     """[(name, ret, params, body text)] for the function definitions of a unit (top-level: the body ends at a '}' in column 0)"""
-    t = open(path, errors='replace').read()
+    t = re.sub(r'\bPORT_TYPE\((\w[\w \*]*)\)', r'\1', open(path, errors='replace').read())   # (port.h: the port's return type)
     out = []
     for m in DEF.finditer(t):
         if m.group(1).strip() in ('if', 'while', 'for', 'switch', 'return', 'else') or m.group(2) in ('if', 'while', 'for', 'switch'):
@@ -47,6 +47,20 @@ def call_arg_counts(body, callee):
     return out
 
 def nint(params): return sum(1 for p in params if not F.is_float(F.ptype(p)))
+
+def at_call(rf, a, target, reg):
+    """what register reg holds at the first call from the function at a to target, by a backward linear scan (no control
+    flow): 'entry' (never written before: the function's own incoming argument), 'after-call@PC' (an earlier call
+    clobbered it: whatever that callee left) or 'set@PC' (written for something else)"""
+    ws = rf.words(a)
+    k = next((i for i, (pc, w) in enumerate(ws) if w >> 26 in (2, 3) and ((pc + 4) & 0xF0000000 | (w & 0x3FFFFFF) << 2) == target), None)
+    if k is None: return '?'
+    if k + 1 < len(ws) and reg in F.gpr_rw(ws[k + 1][1])[1]: return 'set@%x' % ws[k + 1][0]   # (the delay slot)
+    for pc, w in reversed(ws[:k]):
+        r, wr, kind = F.gpr_rw(w)
+        if kind in ('jal', 'jalr'): return 'after-call@%x' % pc
+        if reg in wr: return 'set@%x' % pc
+    return 'entry'
 
 def main(argv):
     if '-h' in argv or '--help' in argv: print(__doc__); return 2
@@ -81,8 +95,10 @@ def main(argv):
                 calls = call_arg_counts(body, c)
                 short = [k for k in calls if k < need]
                 if short:
-                    found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry' % (
-                        c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)))))
+                    miss = sorted(x for x in reads if x >= 4 + min(short))
+                    found.append((d, f, n, 'short-call', 'calls %s with %d argument%s, but it reads %s on entry; at the call: %s' % (
+                        c, min(short), '' if min(short) == 1 else 's', ','.join(F.REGNAMES[x - 4] for x in sorted(reads)),
+                        ' '.join('%s=%s' % (F.REGNAMES[x - 4], at_call(rf, a, syms[c][0], x)) for x in miss))))
     lines = ['%s/%s\t%s\t%s\t%s' % x for x in sorted(found)]
     for l in lines: print(l)
     if not only:                                  # the full census is kept in build/ (a partial run does not overwrite it)

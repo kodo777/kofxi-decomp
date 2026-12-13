@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern int com_findNextActionOp(void);
+extern int com_findNextActionOp(void *o);
 extern int com_getScriptOpIndex(int a, int i);
 extern void (*g_comOpStart[])(int, void *);
 
@@ -24,7 +24,7 @@ typedef struct Obj13f8a0 {
 /* desc: Runs the setup handler of the next action opcode early while preserving the current op's timers and flags. */
 void com_prestartNextAction(Obj13f8a0 *o)
 {
-    int i = com_findNextActionOp();
+    int i = com_findNextActionOp(o);
     unsigned char *p = o->p230;
     int s3 = o->i214;
     short s2 = o->s20c;

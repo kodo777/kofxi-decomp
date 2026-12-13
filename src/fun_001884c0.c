@@ -1,7 +1,7 @@
 #include "symbols.h"
 #include "challenge.h"
 
-extern unsigned short actor_checkRunStopCommands();
+extern unsigned short actor_checkRunStopCommands(void *a0);
 extern unsigned short pad_getSlotInput(int a, int b);
 extern int FUN_00164c60(void *a, int b, int c);
 
@@ -15,7 +15,7 @@ short actor_checkRunStop(void *arg0)
     char *p = (char *)arg0;
 
     if (!(*(unsigned int *)(p + 0x49c) & 0x08000100)) {
-        r = actor_checkRunStopCommands();
+        r = actor_checkRunStopCommands(arg0);
         if (r != 0xffff) {
             return r;
         }

@@ -1,6 +1,6 @@
 #include "symbols.h"
 
-extern void actor_applyPendingStockGains(void);
+extern void actor_applyPendingStockGains(Actor *o);
 extern void actor_runBoxMaskHandlerBits67(Actor *p);
 extern void actor_runBoxMaskHandlerBits23(Actor *p);
 
@@ -9,7 +9,7 @@ extern void actor_runBoxMaskHandlerBits23(Actor *p);
 void actor_runPostUpdate(Actor *p)
 {
     if (p->id & 0x300) {
-        actor_applyPendingStockGains();
+        actor_applyPendingStockGains(p);
     }
     actor_applyCamOffsetX((Actor *)(((char *)p)));
     actor_tickHitCheckTimer((Actor *)(((char *)p)));

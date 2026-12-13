@@ -68,13 +68,17 @@ def symbols():
         if m: out[m.group(1)] = (int(m.group(2), 16), 'type:func' in m.group(3))
     return out
 
+def port_types(t):
+    """include/port.h PORT_TYPE(t) return types read as t (what the native build compiles)"""
+    return re.sub(r'\bPORT_TYPE\((\w[\w \*]*)\)', r'\1', t)
+
 def defining_unit(name, where='src'):
     """the <where>/*.c (src: matched code; nonmatching: a saved attempt) that defines function `name`, as 'dir/file.c', or None"""
     pat = re.compile(r'^[A-Za-z_][\w \t\*]*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), re.M)
     for f in sorted(os.listdir(os.path.join(ROOT, where))):
         if f.endswith('.c'):
             t = open(os.path.join(ROOT, where, f), errors='replace').read()
-            if name in t and pat.search(t): return where + '/' + f
+            if name in t and pat.search(port_types(t)): return where + '/' + f
     return None
 
 PASSTHROUGH = os.path.join(ROOT, 'scripts', 'fnstat', 'passthrough.tsv')
@@ -97,7 +101,7 @@ def patched(unit, t):
     return t
 
 def signature(unit, name):
-    t = patched(unit, open(os.path.join(ROOT, unit), errors='replace').read())
+    t = port_types(patched(unit, open(os.path.join(ROOT, unit), errors='replace').read()))
     m = re.search(r'^([A-Za-z_][\w \t\*]*?)\s*\b%s\s*\(([^;{]*)\)\s*(?:\{.*)?$' % re.escape(name), t, re.M)
     ret = m.group(1).strip(); params = [p.strip() for p in m.group(2).split(',') if p.strip() and p.strip() != 'void']
     return ret, params

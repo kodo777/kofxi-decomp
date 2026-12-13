@@ -680,7 +680,7 @@ void side_directorIdle(void);                                                   
 void actor_updatePartnerBranches(char *);                                                                 /* 0x17E6E0 */
 void FUN_0017e780(void);                                                                   /* 0x17E780 */
 void actor_stepAnimAndMove(char *, int);                                                            /* 0x17E790 */
-void actor_queueDraw(void);                                                                   /* 0x17E800 */
+void actor_queueDraw(Actor *);                                                                /* 0x17E800 */
 void actor_finishFrameUpdate(int);                                                                    /* 0x17E810 */
 void actor_clearLinkedPairs(void);                                                                   /* 0x17E850 */
 void file_freeGamePlayBuffers(void);                                                                   /* 0x17E940 */
@@ -765,7 +765,7 @@ void actor_setAnimSubScript(Actor *, int);                                      
 void actor_initGaugeParams(int, unsigned short, char *);                                            /* 0x189AA0 */
 void actor_clearTimerBlock(char *);                                                                 /* 0x189C20 */
 int side_getSlot1Actor(int);                                                                     /* 0x189EF0 */
-int side_getOpponentActor(void);                                                                    /* 0x18A070 */
+int side_getOpponentActor(int);                                                                     /* 0x18A070 */
 unsigned char side_getOpponentTeamId(unsigned int);                                                  /* 0x18A0E0 */
 unsigned char side_getCharaId(int);                                                           /* 0x18A130 */
 unsigned char result_getSideClearVariant(void);                                                          /* 0x18A160 */
