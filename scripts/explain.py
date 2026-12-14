@@ -239,7 +239,11 @@ def main():
     ap.add_argument('--keep', action='store_true')
     ap.add_argument('--all', action='store_true')
     ap.add_argument('--no-residue', action='store_true', help='the native with residue 0, no exe recording')
+    ap.add_argument('--json', help='also write the findings to this file (scripts/explain_all.py)')
+    ap.add_argument('--quiet', dest='json_only', action='store_true', help='with --json: print nothing')
     a = ap.parse_args()
+    if a.json_only:
+        sys.stdout = open(os.devnull, 'w')
     try:
         addr = int(a.addr, 16)
     except ValueError:
@@ -362,33 +366,34 @@ def main():
     def explain_reg(j, field, cls, ours_r, want_r):
         bn, ins = seq[j] if j < len(seq) else (None, None)
         if ins is None:
-            return 'no pcode for this word (padding)'
+            return 'reg-nopcode', 'no pcode for this word (padding)'
         out = []
         pre = vregs.get(ins['id'])
         if ins['flags'] & 0x40000000 and ins['id'] in slot_of:
             pass
         if not pre:
-            return ('%s=%s: instruction @%s was made after colouring (peephole/CSE/delay-slot copy), no virtual register' %
-                    (field, rname(cls, ours_r), ins['id']))
+            return 'reg-postcolour', ('%s=%s: instruction @%s was made after colouring (peephole/CSE/delay-slot copy), no '
+                                      'virtual register' % (field, rname(cls, ours_r), ins['id']))
         # the operand of this class whose final register is ours_r
         fin = reg_operands(ins['args'])
         cand = [(p, c, r, f) for (p, c, r, f) in fin if c == cls and r == ours_r]
         if not cand:
-            return '%s=%s: no operand of @%s holds it' % (field, rname(cls, ours_r), ins['id'])
+            return 'reg-nopcode', '%s=%s: no operand of @%s holds it' % (field, rname(cls, ours_r), ins['id'])
         p = cand[0][0]
         m = re.match(r'r(\d+):(-?\d+)', pre[p]) if p < len(pre) else None
         if not m:
-            return '%s: operand %d of @%s has no virtual register' % (field, p, ins['id'])
+            return 'reg-nopcode', '%s: operand %d of @%s has no virtual register' % (field, p, ins['id'])
         v = int(m.group(2))
         rec = nodes.get((cls, v))
         if not rec:
-            return ('%s=%s comes from n%d, a physical register before colouring (an argument/return/call register): '
+            return 'reg-physical', ('%s=%s comes from n%d, a physical register before colouring (an argument/return/call register): '
                     'the target uses %s there, so the value is in another register when the code is selected' %
                     (field, rname(cls, ours_r), v, rname(cls, want_r)))
         rd, n = rec
         out.append('%s: %s got %s (colour order #%d of %d in class %d), target wants %s' %
                    (field, describe_vreg(cls, v), rname(cls, ours_r), n['pos'] + 1, len(rd['nodes']), cls,
                     rname(cls, want_r)))
+        cat = 'reg-taken'
         holders = [nb for (c, nb) in n['taken'] if c == want_r]
         free_at = bool(n['avail'] >> want_r & 1)
         if holders:
@@ -401,21 +406,24 @@ def main():
                            'pops the last pushed first; ties in simplify go by creation number)' %
                            (describe_vreg(cls, v), describe_vreg(cls, hb)))
             else:
+                cat = 'reg-physical'
                 out.append('   %s is held by n%d (a precoloured/physical register live across it): the target has no '
                            'such overlap there' % (rname(cls, want_r), hb))
         elif free_at:
+            cat = 'reg-lowerfree'
             out.append('   %s was free when it was coloured; %s was chosen because it is lower in the allocation order' %
                        (rname(cls, want_r), rname(cls, ours_r)))
             out.append('   -> fix: in the target %s is busy at that point: a node interfering with it is coloured '
                        'earlier there (or it interferes with one more value, e.g. a longer live range)' %
                        rname(cls, ours_r))
         else:
+            cat = 'reg-callee-order'
             g = rd['grow'].get(v)
             out.append('   %s was not yet in the class\'s register set%s' %
                        (rname(cls, want_r), ' (this node added %s)' % ', '.join(rname(cls, x) for x in g) if g else ''))
             out.append('   -> fix: the callee-saved registers are handed out in colour order: the node that gets %s '
                        'in the target must be coloured before this one' % rname(cls, want_r))
-        return '\n'.join(out)
+        return cat, '\n'.join(out)
 
     def explain_slot(j, ti):
         bn, ins = seq[j]
@@ -425,6 +433,7 @@ def main():
         if not recs:
             return None
         s = recs[0]
+        cat = 'slot-own'
         kind = 'copied from the branch target block (the branch became branch-likely)' if s['copy'] else \
             'its own block\'s instruction' if s['own'] else 'moved from another block'
         line = 'delay slot of B%d\'s %s: ours %s (%s)' % (s['block'], s['op'], ot[j], kind)
@@ -434,9 +443,11 @@ def main():
             if s['copy'] or not s['own']:
                 elsewhere = [k for k in range(len(tt)) if tt[k] == tt[ti] and k != ti]
                 if elsewhere:
+                    cat = 'slot-copy'
                     line += ('\n   -> the target copied "%s" (it is also at +%x): the branch target block begins with it '
                              'there; make ours begin with that value' % (tt[ti], 4 * elsewhere[0]))
                 else:
+                    cat = 'slot-move'
                     line += ('\n   -> the target MOVED "%s" into the slot (it is nowhere else): in the target the branch '
                              'goes to a block of its own (reached only by this branch, b198 moves then folds its jump) that '
                              'starts with it, where ours %s. Give that path its own statement: an else branch / a result '
@@ -444,7 +455,7 @@ def main():
                                                                  'moves another instruction'))
             else:
                 line += '\n   -> the slot filler took another instruction of the block: compare the block\'s schedule'
-        return line
+        return cat, line
 
     def explain_order(ti, j):
         """ours has instruction j where the target has a different one: find the scheduler pick"""
@@ -459,7 +470,7 @@ def main():
         k = min(others, key=lambda x: abs(x - j))
         bk, other = seq[k] if k < len(seq) else (None, None)
         if not other or bk != bn:
-            return '%s is at word %d in ours (another block)' % (want, k)
+            return 'order-block', '%s is at word %d in ours (another block)' % (want, k)
         for pas in reversed(F.sched):
             sb = pas['blocks'].get(bn)
             if not sb:
@@ -493,15 +504,28 @@ def main():
                                'live value fewer)' % want)
                     else:
                         fix = '\n   -> fix: the dependence graph differs (height/latency): change what feeds the two'
-                    return ('scheduler (pass %s) at t%d picked ours "%s" over "%s" [%s]; values ours %s, target\'s %s%s' %
+                    cat = 'sched-tie' if 'original order' in rule else 'sched-pressure' if 'p ' in rule else 'sched-dag'
+                    return cat, ('scheduler (pass %s) at t%d picked ours "%s" over "%s" [%s]; values ours %s, target\'s %s%s' %
                             ('before colouring' if pas['coloring'] else 'after colouring', t, ot[j], want, rule,
                              {k2: x[k2] for k2 in 'Luhkp'}, {k2: y[k2] for k2 in 'Luhkp'}, fix))
                 if pk['pick'] == ins['id'] and other['id'] in pk['waiting']:
-                    return ('scheduler at t%d picked "%s"; "%s" was not ready yet (earliest t%d: latency of its input)' %
+                    return 'sched-notready', ('scheduler at t%d picked "%s"; "%s" was not ready yet (earliest t%d: latency of its input)' %
                             (pk['t'], ot[j], want, pk['waiting'][other['id']]))
-        return 'order: "%s" is at word %d in ours' % (want, k)
+        return 'order', 'order: "%s" is at word %d in ours' % (want, k)
 
-    nshown = 0
+    out = []   # findings: {cat, t, o, text, head}
+
+    def add(cat, head, text):
+        out.append({'cat': cat, 'head': head, 'text': text})
+        if not a.json_only:
+            print(head)
+            for l in (text or '').split('\n'):
+                if l:
+                    print('      ' + l)
+
+    def regs_of(t):
+        return re.findall(r'\b(%s|f\d+)\b' % '|'.join(GPR), t)
+
     for ti, j in pairs:
         if ti is not None and j is not None:
             same = tw[ti] == ow[j]
@@ -509,55 +533,112 @@ def main():
                 m = 0xFC000000 if (tw[ti] >> 26) in (2, 3) else 0xFFFF0000
                 same = (tw[ti] & m) == (ow[j] & m)
             if same:
-                if a.all:
+                if a.all and not a.json_only:
                     print('   %4x  %-34s | %s' % (4 * ti, tt[ti], ot[j]))
                 continue
-            if len(tw) != len(ow) and is_branch(tw[ti]) and (tw[ti] & 0xFFFF0000) == (ow[j] & 0xFFFF0000):
-                if a.all:
+            if (ti != j or len(tw) != len(ow)) and is_branch(tw[ti]) and (tw[ti] & 0xFFFF0000) == (ow[j] & 0xFFFF0000):
+                if a.all and not a.json_only:
                     print('~  %4x  %-34s | %s   (offset: follows the length difference)' % (4 * ti, tt[ti], ot[j]))
                 continue
-            print('*  %4x  %-34s | %s' % (4 * ti, tt[ti], ot[j]))
-            nshown += 1
+            head = '*  %4x  %-34s | %s' % (4 * ti, tt[ti], ot[j])
             bn, ins = seq[j] if j < len(seq) else (None, None)
-            msg = None
-            regonly = mn(tt[ti]) == mn(ot[j]) and (tw[ti] >> 26) == (ow[j] >> 26) and \
-                re.sub(r'\b(%s|f\d+)\b' % '|'.join(GPR), 'R', tt[ti]) == re.sub(r'\b(%s|f\d+)\b' % '|'.join(GPR), 'R', ot[j])
-            if ins and ins['flags'] & 0x40000000 and not regonly:
-                msg = explain_slot(j, ti)
-            if msg is None and mn(tt[ti]) == mn(ot[j]) and (tw[ti] >> 26) == (ow[j] >> 26):
+            res = None
+            norm = lambda t: re.sub(r'\b(%s|f\d+)\b' % '|'.join(GPR), 'R', t)
+            regonly = mn(tt[ti]) == mn(ot[j]) and (tw[ti] >> 26) == (ow[j] >> 26) and norm(tt[ti]) == norm(ot[j])
+            if j in rel and mn(tt[ti]) == mn(ot[j]) and (tw[ti] >> 26) == (ow[j] >> 26):
+                regonly = True   # a relocated immediate (0 in our object until the link): compare the registers only
+            if tt[ti] == ot[j] and ti != j and is_branch(tw[ti]):
+                continue         # the same branch target from another position
+            if tt[ti] == ot[j]:
+                res = ('opcode', 'the same disassembly, another encoding (e.g. move as addu/daddu/or): the operation\'s type '
+                       'differs (int vs long/pointer width)')
+            elif regonly and sorted(regs_of(tt[ti])) == sorted(regs_of(ot[j])):
+                res = ('operand-order', 'the same registers in another order: operand order (group A: swap the operands '
+                       'of the C expression, or the compare)')
+            if res is None and ins and ins['flags'] & 0x40000000 and not regonly:
+                res = explain_slot(j, ti)
+            if res is None and regonly:
                 ft, fo = fields(tw[ti]), fields(ow[j])
-                parts = []
-                for k in fo:
-                    if k in ft and ft[k] != fo[k]:
-                        parts.append(explain_reg(j, k, fo[k][0], fo[k][1], ft[k][1]))
-                msg = '\n'.join(parts) if parts else None
-            if msg is None:
-                msg = explain_order(ti, j)
-            for l in (msg or 'no diagnosis').split('\n'):
-                print('      ' + l)
+                parts = [explain_reg(j, k, fo[k][0], fo[k][1], ft[k][1]) for k in fo if k in ft and ft[k] != fo[k]]
+                if parts:
+                    res = (parts[0][0], '\n'.join(p[1] for p in parts))
+            if res is None:
+                res = explain_order(ti, j)
+            if res is None:
+                if is_branch(tw[ti]) and is_branch(ow[j]) and mn(tt[ti]).rstrip('l') == mn(ot[j]).rstrip('l'):
+                    res = ('branch-likely', '%s where the target has %s: the delay-slot filler %s (b198 copies the target '
+                           'block\'s first instruction into a branch-likely slot when that block has two or more '
+                           'predecessors, moves it when it has one; group D)' % (mn(ot[j]), mn(tt[ti]), 'copied in the '
+                           'target' if mn(tt[ti]).endswith('l') else 'copied in ours'))
+                elif mn(tt[ti]) != mn(ot[j]):
+                    pair = {mn(tt[ti]), mn(ot[j])}
+                    signy = any(pair == set(x) for x in (('slt', 'sltu'), ('slti', 'sltiu'), ('lb', 'lbu'), ('lh', 'lhu'),
+                                                          ('sra', 'srl'), ('div', 'divu'), ('mult', 'multu')))
+                    res = ('sign' if signy else 'opcode', 'another instruction: %s where the target has %s%s' %
+                           (mn(ot[j]), mn(tt[ti]), ' (signedness: group J)' if signy else ''))
+                else:
+                    res = ('imm', 'same instruction, another immediate/offset')
+            add(res[0], head, res[1])
         elif ti is not None:
-            print('-  %4x  %-34s | (missing in ours)' % (4 * ti, tt[ti]))
-            nshown += 1
-            copied = [k for k in range(len(tw)) if is_branch(tw[k]) and k + 1 < len(tw) and tt[k + 1] == tt[ti]
+            head = '-  %4x  %-34s | (missing in ours)' % (4 * ti, tt[ti])
+            copied = [k for k in range(len(tw)) if tt[ti] != 'nop' and is_branch(tw[k]) and k + 1 < len(tw) and tt[k + 1] == tt[ti]
                       and btarget(tw[k], addr + 4 * k) == addr + 4 * ti + 4]
             if copied:
                 k = copied[0]
-                print('      the target COPIED "%s" into the slot of "%s" at +%x and branches one instruction further, so '
-                      'the block keeps its first instruction; ours moves it (the block has a single predecessor in ours: '
-                      'b198 moves when the target block has one way in, copies when it has two or more)' %
-                      (tt[ti], tt[k], 4 * k))
-                print('      -> fix: give that block a second predecessor in the flow graph (another path that reaches '
-                      'the same statement: a shared tail, a goto/fall-through into it, a case or an if without else that '
-                      'ends there)')
+                add('missing-copied-slot', head,
+                    'the target COPIED "%s" into the slot of "%s" at +%x and branches one instruction further, so the block '
+                    'keeps its first instruction; ours moves it (the block has a single predecessor in ours: b198 moves when '
+                    'the target block has one way in, copies when it has two or more)\n-> fix: give that block a second '
+                    'predecessor in the flow graph (another path that reaches the same statement: a shared tail, a '
+                    'goto/fall-through into it, a case or an if without else that ends there)' % (tt[ti], tt[k], 4 * k))
             elif tt[ti] == 'nop':
                 prev = tt[ti - 1] if ti else ''
-                print('      a nop the target has after "%s": %s' % (prev, 'a branch delay slot nop: the slot filler '
-                      'found nothing in the target (ours filled it)' if re.match(r'(b|j)', mn(prev)) else 'a load-delay/'
-                      'hazard nop: in the target the next instruction depends on it'))
+                prevprev = tt[ti - 2] if ti > 1 else ''
+                load = re.match(r'(l[bhwdq]u?|lwc1|ld[lr]|lw[lr]|mfc1|mult|div|mflo|mfhi)\b', mn(prev))
+                if (addr + 4 * ti + 4) % 8 == 0 and not load:
+                    add('nop-align', head, 'padding before an 8-aligned address: label alignment (CW aligns a label in a '
+                        'loop block, weight >= 8, to 8 bytes): in the target the next instruction starts a block at a label '
+                        '(a case/else/loop/goto label), in ours that block is a fall-through without one')
+                elif re.match(r'(b|j)', mn(prev)):
+                    add('nop-branch', head, 'a branch delay slot nop: the slot filler found nothing in the target (ours '
+                        'filled it)')
+                elif re.match(r'(b|j)', mn(prevprev)) and prev == 'nop':
+                    add('nop-branch', head, 'a nop after a branch\'s nop slot')
+                else:
+                    add('nop-hazard', head, 'a load-delay/hazard nop: in the target the next instruction depends on "%s"' %
+                        prev)
+            else:
+                add('missing', head, '')
         else:
-            print('+  %4s  %-34s | %s (extra in ours)' % ('', '', ot[j]))
-            nshown += 1
-    if not nshown:
+            add('extra-nop' if ot[j] == 'nop' else 'extra', '+  %4s  %-34s | %s (extra in ours)' % ('', '', ot[j]), '')
+    # a missing and an extra word with the same text (registers aside) is one instruction at another position
+    def key(h):
+        m = re.match(r'[-+]\s+\w*\s+(.*?)\s*\|\s*(.*)', h)
+        t = m.group(1) if h.startswith('-') else re.sub(r' \(extra in ours\)$', '', m.group(2))
+        return re.sub(r'\b(%s|f\d+)\b' % '|'.join(GPR), 'R', re.sub(r'0x[0-9a-f]+', 'X', t.strip()))
+    miss = [f for f in out if f['cat'] in ('missing', 'nop-hazard', 'nop-branch')]
+    extra = [f for f in out if f['cat'] in ('extra', 'extra-nop')]
+    used = set()
+    key2 = lambda h: re.sub(r'-?\b\d+\b', 'N', key(h))   # second pass: immediates aside (relocated %lo/%hi are 0 in ours)
+    for kf in (key, key2):
+        for f in miss:
+            if f['cat'] == 'moved':
+                continue
+            for g in extra:
+                if id(g) in used or kf(f['head']) != kf(g['head']):
+                    continue
+                used.add(id(g)); f['cat'] = 'moved'; g['cat'] = 'moved-pair'
+                f['text'] = ('the same instruction is elsewhere in ours (%s): scheduling order (group E); see the '
+                             'neighbouring findings for the scheduler pick' % g['head'].split('|')[-1].strip())
+                break
+    out[:] = [f for f in out if f['cat'] != 'moved-pair']
+    nshown = len(out)
+    if a.json:
+        import json
+        json.dump({'addr': '0x%x' % addr, 'sym': sym, 'size': size, 'src': os.path.relpath(src, R),
+                   'replayed': replayed, 'native_is_exe': new == exe, 'words_target': len(tw), 'words_ours': len(ow),
+                   'findings': out}, open(a.json, 'w'), indent=1)
+    if not nshown and not a.json_only:
         print('no differences (the native matches the target)')
     if not a.keep:
         shutil.rmtree(work, ignore_errors=True)

@@ -27,6 +27,8 @@
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
+  explain ADDR [--all] [--src FILE]  what the compiler decided, word by word, for the working copy (src/<unit>.c after `start`, else the
+                            saved attempt in nonmatching/): scripts/explain.py with the logging native (patches/mwcc-diag); a few seconds
   parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
   inflight save ADDR [TIER] | restore | clear | tier ADDR   every tier: keep the row's queue line and % while an agent works on it
                             (build/inflight.txt); `restore` (batch.sh right after a cut-off item, and pre-flight before requeueing) puts the row back
@@ -346,6 +348,17 @@ elif cmd == 'revive':   # revive ADDR : deferred -> parked (the parked tier can 
 elif cmd == 'deferred':
     D = [c for _, c in rows()[1] if c[8] == 'deferred']; print('%d deferred' % len(D))
     for c in D: print('0x%s %-14s %4sB  %s' % (c[2][2:], c[3], c[4], c[9]))
+elif cmd == 'explain':   # explain ADDR [--all] [--src FILE] : scripts/explain.py on the working copy (agents may run fn.py only)
+    a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
+    if c is None: sys.exit('0x%X is not in the queue' % a)
+    ex = sys.argv[3:]
+    if '--src' not in ex:
+        u = uname(a)
+        src = next((f for f in ('src/%s.c' % u, 'src/%s.c' % u.lower(), 'nonmatching/fun_%08x.c' % a, 'nonmatching/%s.c' % u.lower())
+                    if os.path.exists(f)), None)
+        if src is None: sys.exit('0x%X: no src/ or nonmatching/ attempt (fn.py start first)' % a)
+        ex += ['--src', src]
+    sys.exit(subprocess.run([PY, '-I', 'scripts/explain.py', '0x%x' % a, '--size', c[4]] + ex).returncode)
 elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes + the row's notes)
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None: sys.exit('0x%X is not in the queue' % a)
@@ -362,6 +375,13 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
         o = next((l.rstrip('\n').split('\t') for l in open('config/parked_order.txt') if l.startswith('0x') and int(l.split()[0], 16) == a), None)
         if o and len(o) > 3: print('Why this row now: ' + o[3])
     print(sec or 'No group notes; read docs/MATCHING-TIPS.md for the difference kind you see.')
+    if os.path.exists('config/parked_diag.tsv'):   # scripts/explain_all.py: what the compiler decided, word by word
+        d = next((l.rstrip('\n').split('\t') for l in open('config/parked_diag.tsv') if l.startswith('0x') and int(l.split('\t')[0], 16) == a), None)
+        if d and len(d) > 4 and d[3] != 'error':
+            print('Compiler diagnosis (scripts/explain.py on the saved attempt; run `python3 -I scripts/fn.py explain 0x%x` after each change: '
+                  'it compiles src/ with the logging native and explains every differing word, in seconds)%s: findings %s. %s'
+                  % (a, ' [EASY: few explained differences]' if d[2] == 'easy' else ' [register-only, few words]' if d[2] == 'swap' else '', d[3],
+                     d[4].replace(' || ', ' | ')))
 elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
     a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')
     with open('config/parked_attempts.tsv', 'a') as f:

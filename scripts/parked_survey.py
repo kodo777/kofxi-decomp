@@ -3,7 +3,8 @@ One row per parked row, ordered by best % descending (the order the parked tier 
   addr name size best_pct kind diff group group_src opus_attempts parked_perm note
   kind/diff   scripts/diffkind.py on nonmatching/<unit>.c (through gap.sh, like the build): register / structural / exact / error, and its detail
   group       cause group (docs/PASS-PLAN.md section 4e letters A..M); group_src says where it came from:
-              `hand` config/parked_groups.tsv (addr<TAB>group, overrides), `plan` the PASS-PLAN 4e table, `notes` keywords in the queue note, `-` none
+              `hand` config/parked_groups.tsv (addr<TAB>group, overrides), `explain` config/parked_diag.tsv (scripts/explain_all.py,
+              the compiler's own decisions), `plan` the PASS-PLAN 4e table, `notes` keywords in the queue note, `-` none
   opus_attempts  Opus attempts on record (docs/MODELS.tsv rows with model opus), parked_perm  yes if run in the parked-permuter tier
 Usage: python3 -I scripts/parked_survey.py [--check]    (--check: exit 1 if docs/PARKED.tsv differs from a fresh survey; writes nothing)
        python3 -I scripts/parked_survey.py --summary    (also print counts by size, best %, kind and group)"""
@@ -40,6 +41,11 @@ def main():
             p = l.split('\t')
             if len(p) >= 2 and p[0].startswith('0x'): hand[int(p[0], 16)] = p[1].strip()
     plan = plan_groups()
+    diag = {}   # scripts/explain_all.py: the cause from the compiler's own decisions
+    if os.path.exists('config/parked_diag.tsv'):
+        for l in open('config/parked_diag.tsv'):
+            p = l.rstrip('\n').split('\t')
+            if len(p) >= 2 and p[0].startswith('0x') and p[1] not in ('-', 'error', 'match'): diag[int(p[0], 16)] = p[1]
     opus = collections.Counter()
     if os.path.exists('docs/MODELS.tsv'):
         for l in open('docs/MODELS.tsv'):
@@ -64,6 +70,7 @@ def main():
     for c, (k, d) in zip(rows, kinds):
         a = int(c[2], 16); note = re.sub(r'\s+', ' ', c[9]).replace('\t', ' ')
         if a in hand: g, gs = hand[a], 'hand'
+        elif a in diag: g, gs = diag[a], 'explain'
         elif a in plan: g, gs = plan[a], 'plan'
         else:
             g, gs = next(((x, 'notes') for x, p in KW if re.search(p, note, re.I)), ('-', '-'))

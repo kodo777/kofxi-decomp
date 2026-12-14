@@ -452,6 +452,27 @@ fill. Off, it is the same compiler (nativecheck: identical objects on all 2856 b
   - branch offsets that follow a length difference are not listed (shown with `--all`).
   Output on stdout; `--keep` leaves the record and objects in build/explain/<unit>/. Pilot results: docs/LOG.md 2026-12-14.
 
+### Every parked row (scripts/explain_all.py, config/parked_diag.tsv; fn.py explain)
+`python3 -I scripts/explain_all.py [-j 8] [--notes] [--deferred] [--only ADDR,...]` runs explain.py on every parked row with a
+saved attempt (about 8 s for 129 rows at -j 8, CPU only) and writes config/parked_diag.tsv: addr, group, easy, finding categories
+with counts, and the first finding per category on one line. explain.py `--json FILE [--quiet]` gives the findings, each with a
+category: `reg-taken` (the wanted register was held by an earlier-coloured interfering node), `reg-lowerfree` (free, but a lower one
+was chosen), `reg-callee-order` (callee-saved registers handed out in colour order), `reg-physical` (an argument/return register
+before colouring), `reg-postcolour` (an instruction made after colouring); `slot-move` / `slot-copy` / `slot-own` /
+`missing-copied-slot` / `branch-likely` (delay-slot filler: b198 moves a single-predecessor target block's first instruction,
+copies it into a branch-likely slot when the block has two or more predecessors); `nop-align` (label alignment, PARKED-GROUPS N),
+`nop-branch`, `nop-hazard`; `sched-tie` / `sched-pressure` / `sched-dag` / `sched-notready` (the scheduler's pick rule), `moved`
+(a missing and an extra word that are the same instruction, registers and relocated immediates aside), `order`/`order-block`;
+`operand-order`, `sign`; and the unexplained `opcode`, `imm`, `missing`, `extra`, `extra-nop`. The row's group: the most frequent
+structural group (register findings decide only a register-only row, F; operand order is ignored next to register findings), or `-`
+when unexplained words outnumber explained ones; `easy` = at most 3 findings, all explained, at least one structural; `swap` =
+register-only, at most 3 findings. parked_survey.py takes the group from it (group_src `explain`) after config/parked_groups.tsv
+and before the PASS-PLAN table and note keywords. `--notes` puts a `[explain DATE: group ...; categories; first finding]` prefix on
+each row's queue note (replacing the previous one). `fn.py brief` prints the row's diagnosis; batch agents rerun it with
+`python3 -I scripts/fn.py explain ADDR [--all]` (src/<unit>.c after `start`, else nonmatching/), since their allowed tools are fn.py
+and dis.py. Rows the native cannot compile (`#pragma opt_unpromotetypes`: IRO_UnpromoteTypesLinear is not implemented in the
+native) are `error` with that reason.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with
