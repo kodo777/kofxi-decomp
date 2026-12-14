@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 extern void FUN_00100230(int, int, int, int);
 extern void FUN_00100dc0(void *, int, int, int, int, int, int);
 extern void FUN_00102000(void *f);
@@ -83,8 +84,8 @@ void sys_main(int argc, char **argv)
     FUN_0011ca10(sp);
     FUN_00128ee0(sp[0] / 256);
     FUN_001a5908(2);
-    *(volatile int *)0x10000010 = 0x83;
-    *(volatile int *)0x10000000 = 0;
+    EE_HW_W32(T0_MODE, 0x83);
+    EE_HW_W32(T0_COUNT, 0);
     FUN_001284a8(s_3df3c8);
     for (i = 0; i < argc; i++)
         FUN_001284a8(s_3df3d8, i, *(int *)(argv + i));
@@ -170,6 +171,6 @@ void sys_main(int argc, char **argv)
         FUN_001a7d60(g_frameB & 1);
         g_frameB += 1;
         g_9be490 ^= 1;
-        *(volatile int *)0x10000000;
+        EE_HW_R32(T0_COUNT);
     }
 }

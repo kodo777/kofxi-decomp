@@ -150,14 +150,14 @@ The fnstat harness already does this for single functions (`rt.c`). The port reu
 - **The trap** (also the coverage tool): the MIPS code range is mapped readable, not executable, and so is every library function
   with no host version. A jump into it (an unrewritten table entry, or a call to an unimplemented SDK function) faults. The
   handler then prints the MIPS address, its symbol name and the caller, and stops.
-- **Hardware registers.** The 28 functions that touch `D2_CHCR` (and the Timer 0 reads/writes in `sys_main` and the SDK pocket) use
-  literal addresses. Two options:
-  - (a) Map a page at 0x10000000 and emulate it: reads return idle (the CHCR busy bit clear), and a write that starts a transfer is
-    caught by a write-protect fault and fed to the DMA walker. This needs no source change.
-  - (b) An accessor macro in the matched sources (`EE_HW32(a)`: `*(volatile u32 *)(a)` under CodeWarrior, a call natively). This
-    changes ~30 matched files, byte-identically.
-
-  Recommendation: (a) for the first milestones, (b) later if the fault cost shows in profiles.
+- **Hardware registers** (decided 2026-12-14: accessor macros, no fault handler). `include/ee_hw.h`: `EE_HW_R32(addr)` and
+  `EE_HW_W32(addr, v)` with `D2_CHCR`, `T0_COUNT`, `T0_MODE`; under CodeWarrior they are the plain volatile access, natively
+  calls to `ee_hw_read32` / `ee_hw_write32` in the platform layer, which emulates CHCR (STR reads idle once the DMA walker has run
+  the chain) and Timer 0. A scan of the ELF finds 29 game functions that load or store through a `lui 0x1000/0x1001/0x1200` base:
+  the 8 matched ones (7 GIF CHCR polls, `sys_main`'s Timer 0) are converted (make verify: byte-identical; the four that used the
+  absolute symbol `g_1000a000` match with the literal form too); the 21 unmatched ones (13 parked, 7 deferred, 1 failed; all CHCR
+  polls) take the macros when they match. A DMA *start* goes
+  through the SDK (`sceDmaSend`-style library calls), which the platform layer reimplements, so no write needs trapping.
 - **64-bit build: later.** It needs typed pointer members everywhere (or 32-bit handles in structs), so it comes after the
   struct recovery is complete and statcheck can prove each step.
 
@@ -323,10 +323,9 @@ rollback netplay, and the 64-bit build.
 
 1. **Licence and home.** The repo still has no LICENSE (PRIOR-ART.md section 6). Should the port live in this repo (`port/`,
    sharing `src/`) or in a separate repo that uses this one as a submodule? Which licence for each?
-2. **32-bit host.** The same-address layout needs `-m32`: Fedora's i686 glibc-devel and an i686 SDL3. May I install those (the
-   rules say ask before downloading tools)? Or do you prefer to start 64-bit with 32-bit handles, which delays M0 by the
-   pointer-typing work?
-3. **Hardware registers**: the trap page (no source edits) or the `EE_HW32` accessor in ~30 matched files?
+2. ~~**32-bit host.**~~ Decided 2026-12-14: 32-bit (`-m32`); glibc-devel.i686 and SDL3-devel.i686 3.4.20 are installed.
+3. ~~**Hardware registers**~~ Decided 2026-12-14: accessor macros, no fault handler (section 4; `include/ee_hw.h`, 8 matched
+   files converted).
 4. **Unverified attempts**: may structural `nonmatching/` attempts run in the port before their fnstat MATCH (flagged at startup),
    or must the path to M1/M3 use only matched or verified code?
 5. **Reference platform**: PCSX2 is the reference everywhere. For the VU0 and FPU edge cases FLOAT-AUDIT.md lists, do you have

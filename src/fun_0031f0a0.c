@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 
 extern __int128 g_1da2a20, g_1da2a80;
 extern long g_1da2a30, g_1da2a38;
@@ -33,6 +34,6 @@ void gfx_drawBlackOverlay(float f)
     *(int *)&g_1da2a80 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1da2a20);
-    while (g_1000a000 & 0x100) {
+    while (EE_HW_R32(D2_CHCR) & 0x100) {
     }
 }
