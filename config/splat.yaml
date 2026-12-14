@@ -56,7 +56,7 @@ segments:
       - [0x2F0D0, asm, game_12efd0]   # game
       - [0x2F770, c, fun_0012f670]   # game
       - [0x2F800, c, fun_0012f700]   # game
-      - [0x2F8F0, asm, game_12f7f0]   # game
+      - [0x2F8F0, c, fun_0012f7f0]   # game
       - [0x2FA60, c, fun_0012f960]   # game
       - [0x2FAC0, c, fun_0012f9c0]   # game
       - [0x2FC50, c, fun_0012fb50]   # game
