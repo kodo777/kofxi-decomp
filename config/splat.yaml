@@ -1201,7 +1201,7 @@ segments:
       - [0x87D20, c, fun_00187c20]   # game
       - [0x87DE0, c, fun_00187ce0]   # game
       - [0x87F20, c, fun_00187e20]   # game
-      - [0x87F30, asm, game_187e30]   # game
+      - [0x87F30, c, fun_00187e30]   # game
       - [0x88080, c, fun_00187f80]   # game
       - [0x880C0, c, fun_00187fc0]   # game
       - [0x88100, c, fun_00188000]   # game
