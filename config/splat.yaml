@@ -680,7 +680,7 @@ segments:
       - [0x63200, c, fun_00163100]   # game
       - [0x63250, c, fun_00163150]   # game
       - [0x632A0, c, fun_001631a0]   # game
-      - [0x63390, asm, game_163290]   # game
+      - [0x63390, c, fun_00163290]   # game
       - [0x63600, c, fun_00163500]   # game
       - [0x636F0, c, fun_001635f0]   # game
       - [0x63730, c, fun_00163630]   # game
