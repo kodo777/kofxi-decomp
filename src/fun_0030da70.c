@@ -1,7 +1,6 @@
-/* NON-MATCHING best attempt: best 99.7% (1 word): only addiu s5,%lo(g_sides) one slot early in the task-loop preheader (target lui s5; move s2; move s7; addiu s5). Not group D: jal FUN_0012f7f0 delay slot is nop in both (rule 1/3 same), it is preheader scheduling of the IV inits. Fixed 2026-12-11: g_415c58/50 regs via g_3c0730[g_415c58][g_9bd9f8] (store forwarding, drop local o; fixes mode-7 b45/b46 too); or s0,v1,a0 via id = (i<<2)&0xc; base = (i&3)|id (base|=, single expr, base=base|x wrong). Next: s pointer/loop form (for with s++), declaration order of i/s for preheader. */
 /* FUN_0030da70 0x30DA70, 3664 bytes: battle scene init (scene fn, called through scene_change)
- * 99.7% (1 word off): only left = addiu s5,%lo(g_sides) scheduled before the move s2/move s7 inits in the
- * task-loop preheader (target: lui s5; move s2; move s7; addiu s5). Fixed 2026-12-11: g_415c58/50 block regs by
+ * Matched 2026-12-15: in the task loop `s = &g_sides[i]` comes after the id/base computation, so the s IV is
+ * initialised after the i and i<<2 IVs in the preheader (lui s5; move s2; move s7; addiu s5). Fixed 2026-12-11: g_415c58/50 block regs by
  * indexing g_3c0730[g_415c58] (stored value forwarded, no o local); `or s0` operands via id = (i<<2)&0xc;
  * base = (i&3) | id (separate dst; base |= / single expr / base = base|x all gave the wrong order). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
@@ -354,12 +353,12 @@ void FUN_0030da70(int arg)
     FUN_0012f7f0();
 
     for (i = 0; i < 2; i++) {
-        s = &g_sides[i];
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->p = i;
         t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
         id = (i << 2) & 0xc;
         base = (i & 3) | id;
+        s = &g_sides[i];
         *(unsigned char *)t->p = base | 0x100;
         s->w64[1] = (int)task_create((void *)g_363c40[0], s_403628, i + 10, 36, 0);
         for (j = 0; j < s->b05; j++) {
