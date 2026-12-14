@@ -14,13 +14,10 @@ void FUN_00207cf0(short *a, short *b, unsigned char c, unsigned char d, unsigned
     int p;
     int v;
     int t;
-    int r;
-    __int128 w;
 
     long *q = (long *)g_700000d0;
-    w = 0x8026400000008001L;
     g_1dc0370 = (int)q;
-    q[0] = w;
+    *(__int128 *)q = 0x8026400000008001L;
     q[1] = 0x51515151;
     p = g_1dc0370 + 16;
     g_1dc0370 = p;
@@ -29,18 +26,15 @@ void FUN_00207cf0(short *a, short *b, unsigned char c, unsigned char d, unsigned
         G[1] = d;
         G[2] = e;
         G[3] = f;
-        r = g_1dc0370;
-        g_1dc0370 = r + 16;
-        ((int *)r)[4] = *a * 16 + 0x6c00;
+        p = g_1dc0370;
+        g_1dc0370 = p + 16;
+        ((int *)p)[4] = *a * 16 + 0x6c00;
         v = g_9cb280 ? (int)((unsigned int)(*b * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000 : *b * 16 + 0x7100;
         a++;
         b++;
-        p = g_1dc0370;
-        ((int *)p)[1] = v;
-        p = g_1dc0370;
-        ((int *)p)[2] = -0x57cd;
-        p = g_1dc0370;
-        ((int *)p)[3] = 0;
+        G[1] = v;
+        G[2] = -0x57cd;
+        G[3] = 0;
         p = g_1dc0370 + 16;
         g_1dc0370 = p;
     }
