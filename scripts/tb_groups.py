@@ -66,6 +66,8 @@ for f in files:
                 if g is None: say('%s: line %d is outside every scenario group (shared code): all' % (f, i)); out('all')
                 gs.add(g)
         say('%s: changed in groups %s' % (f, ','.join(sorted(gs)))); need |= gs
+    elif f.startswith('patches/mwcc-diag/'):   # the diagnostic native's patches: built outside the repo, used by explain.py only
+        say('%s -> no scenario' % f)
     elif f in MAP:
         say('%s -> %s' % (f, ','.join(MAP[f]) or 'no scenario')); need |= set(MAP[f])
     elif f.startswith(('scripts/', 'patches/', 'tools/')) or f == 'Makefile':
