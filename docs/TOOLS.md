@@ -431,6 +431,27 @@ docs/PRIOR-ART-2.md.
   plain and combined with the row's best single pragma from build/optsweep/parked_sweep.tsv. Builds go through gap.sh with the exe.
   Report in build/declsweep/report.tsv, the best source in build/declsweep/<unit>/best.c.
 
+## Compiler-guided diagnosis (scripts/explain.py, patches/mwcc-diag; 2026-12-14)
+The native compiler built with patches/mwcc-diag (README there: local clone `~/re/mwcc-diag`, installed as the usual
+`mwccps2.native`) records its back-end decisions when `MWCC_DIAG=<absolute file>` is set (gap.sh passes it through for
+`MWCC=native`): pcode after every pass and after layout (byte offsets), the colouring order with each node's register and
+the registers its neighbours already held, every scheduler pick with the ready list's tie-break values, every delay-slot
+fill. Off, it is the same compiler (nativecheck: identical objects on all 2856 builds, with the record off and on).
+- **`python3 -I scripts/explain.py ADDR [--src FILE] [--size N] [--all] [--keep] [--no-residue]`**: compiles the attempt
+  (default nonmatching/fun_<addr>.c; `--src` takes any copy inside the repo with the same file name, for variants in
+  build/scratch/) with the exe, records the exe's stack residue under ptrace and replays it into the diagnostic native (as
+  ubprobe.py; it says so when the replayed object is the exe's, and warns when not), lines the object up with the target
+  word by word (by the final layout offsets) and explains each differing word:
+  - a register: the virtual register and C variable behind it, its colouring position, who already held the target's
+    register (and so which of the two must be created later), or that a callee-saved register was added in colour order;
+  - a delay slot: own block, moved, or copied from the branch target, against what the target's slot holds and whether
+    the target moved or copied it (a target block with one predecessor is moved into the slot, two or more copied);
+  - a missing word that the target copied into a branch-likely slot (the target's block had a second predecessor);
+  - an order difference: the scheduler pick that put ours first, both instructions' ready-list values and the first rule
+    that separated them;
+  - branch offsets that follow a length difference are not listed (shown with `--all`).
+  Output on stdout; `--keep` leaves the record and objects in build/explain/<unit>/. Pilot results: docs/LOG.md 2026-12-14.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with

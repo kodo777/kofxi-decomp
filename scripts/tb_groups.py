@@ -27,7 +27,7 @@ MAP = {
     'scripts/renamelog.py': ['stray', 'naming', 'members'],   # permport (pre-flight), fn.py rename (naming), membername.py (members)
     'scripts/test-permport-rename.sh': [],     # its own worktree test, no batch scenario
     'scripts/tb_groups.py': ['guards'],
-    'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': [],  # run by test-batch.sh itself on every pass, no scenario
+    'scripts/permstats.py': [], 'scripts/permstatus.py': [], 'scripts/dumpscripts.py': [], 'scripts/parked_rescore.py': [], 'scripts/parked_survey.py': [], 'scripts/optsweep.py': [], 'scripts/fpu_census.py': [], 'scripts/fnstat/fnstat.py': [], 'scripts/fnstat/pine.py': [], 'scripts/fnstat/batch.py': [], 'scripts/fnstat/targets.tsv': [], 'scripts/fnstat/rt/ps2lib.c': [], 'scripts/fnstat/rt/rt.c': [], 'scripts/fnstat/rt/prelude.h': [], 'scripts/fpu_roundcheck.py': [], 'scripts/passthrough_census.py': [], 'scripts/explain.py': [], 'scripts/nativecheck.py': [], 'scripts/ubprobe.py': [],  # run by test-batch.sh itself on every pass, no scenario
 }
 def git(*a): return subprocess.run(['git', *a], capture_output=True, text=True)
 def say(*a): print(*a, file=sys.stderr)

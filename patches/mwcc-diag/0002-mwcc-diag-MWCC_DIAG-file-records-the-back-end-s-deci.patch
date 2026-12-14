@@ -1,0 +1,403 @@
+From bb04aa3531ff8305e5ebd47645cd6e27c00ad9c2 Mon Sep 17 00:00:00 2001
+From: kodo777 <noreply@localhost>
+Date: Mon, 14 Dec 2026 21:47:28 +1100
+Subject: [PATCH 2/2] mwcc-diag: MWCC_DIAG=<file> records the back end's
+ decisions (pcode per pass, final layout offsets, colouring order and choices,
+ scheduler picks, delay-slot fills); read-only
+
+---
+ include/psp/Diag.h            | 13 +++++
+ src/native/ps2/diag.c         | 94 +++++++++++++++++++++++++++++++++++
+ src/psp/backend/BE_schedule.c | 39 +++++++++++++++
+ src/psp/backend/CodeGen.c     | 13 +++++
+ src/psp/backend/Coloring.c    | 30 +++++++++++
+ src/psp/backend/Scheduler.c   | 57 +++++++++++++++++++++
+ tools/mwccpsp/native.py       |  1 +
+ 7 files changed, 247 insertions(+)
+ create mode 100644 include/psp/Diag.h
+ create mode 100644 src/native/ps2/diag.c
+
+diff --git a/include/psp/Diag.h b/include/psp/Diag.h
+new file mode 100644
+index 0000000..a5a77a0
+--- /dev/null
++++ b/include/psp/Diag.h
+@@ -0,0 +1,13 @@
++#ifndef PSP_DIAG_H
++#define PSP_DIAG_H
++// kofxi-decomp diagnostics (patches/mwcc-diag): with MWCC_DIAG=<file> in the
++// environment the native compiler appends a record of its back-end decisions
++// (pcode after each pass, coloring order and register choices, scheduler
++// picks, delay-slot fills). Read-only: nothing here may change the object.
++#include <stdio.h>
++extern FILE* mwcc_diag_fp;
++void mwcc_diag_pcode(const char* name, const char* label);
++const char* mwcc_diag_opname(int op);
++void mwcc_diag_operands(struct MPCode* pc);
++#define MWCC_DIAG (mwcc_diag_fp)
++#endif
+diff --git a/src/native/ps2/diag.c b/src/native/ps2/diag.c
+new file mode 100644
+index 0000000..6c708b9
+--- /dev/null
++++ b/src/native/ps2/diag.c
+@@ -0,0 +1,94 @@
++// kofxi-decomp diagnostics for the native mwccps2 (patches/mwcc-diag).
++// MWCC_DIAG=<file>: append a record of the back end's decisions to <file>.
++// The stream is opened (with a static buffer: no allocation during the
++// compile) before main, so turning it on cannot change the object.
++#include <stdlib.h>
++#include <string.h>
++#include "compiler/mwcc_core.h"
++#include "compiler/common.h"
++#include "psp/BE.h"
++#include "compiler/InlineAsmMIPS.h"
++#include "compiler/objects.h"
++#include "psp/Diag.h"
++
++FILE* mwcc_diag_fp;
++static char diag_buf[1 << 16];
++
++__attribute__((constructor)) static void mwcc_diag_open(void) {
++    const char* path = getenv("MWCC_DIAG");
++    if (path && *path) {
++        mwcc_diag_fp = fopen(path, "a");
++        if (mwcc_diag_fp) {
++            setvbuf(mwcc_diag_fp, diag_buf, _IOFBF, sizeof(diag_buf));
++        }
++    }
++}
++
++__attribute__((destructor)) static void mwcc_diag_close(void) {
++    if (mwcc_diag_fp) {
++        fflush(mwcc_diag_fp);
++    }
++}
++
++const char* mwcc_diag_opname(int op) {
++    if (op >= 0 && op < BE_NUM_OPDEFS && data_006115F8[op].name) {
++        return data_006115F8[op].name;
++    }
++    return "?";
++}
++
++static const char* objname(void* p) {
++    Object* o = (Object*)p;
++    if (o && o->name && o->name->name) {
++        return o->name->name;
++    }
++    return "-";
++}
++
++void mwcc_diag_operands(MPCode* pc) {
++    FILE* f = mwcc_diag_fp;
++    int i;
++    MOperand* op;
++
++    for (i = 0, op = pc->args; i < pc->argcount; i++, op++) {
++        switch (op->kind) {
++            case 0:
++                fprintf(f, " r%d:%d/%x", op->rclass, op->reg, op->flags);
++                break;
++            case 6:
++                fprintf(f, " L%d", op->ptr ? (int)((MPCodeLabel*)op->ptr)->block->number : -1);
++                break;
++            case 4:
++                fprintf(f, " m:%s+%d/%x", objname(MOP_OBJ(*op)), (int)op->value, op->flags);
++                break;
++            default:
++                fprintf(f, " k%d:%d,%d/%x", op->kind, (int)op->value, (int)op->value2, op->flags);
++                break;
++        }
++    }
++}
++
++void mwcc_diag_pcode(const char* name, const char* label) {
++    FILE* f = mwcc_diag_fp;
++    MPCodeBlock* block;
++    MPCode* pc;
++    MPBlockLink* l;
++
++    if (!f) {
++        return;
++    }
++    fprintf(f, "== %s | %s\n", name ? name : "?", label);
++    for (block = data_00624FD0; block; block = block->next) {
++        fprintf(f, "B%d w%d f%x ->", (int)block->number, (int)block->weight, (unsigned)block->flags2E);
++        for (l = block->successors; l; l = l->next) {
++            fprintf(f, " %d", (int)l->block->number);
++        }
++        fprintf(f, "\n");
++        for (pc = block->first; pc; pc = pc->next) {
++            fprintf(f, "  @%lx %s f%08x u%d o%d", (unsigned long)(PtrInt)pc & 0xFFFFFF, mwcc_diag_opname(pc->op),
++                    (unsigned)pc->flags, (int)pc->unk38, (int)pc->offset);
++            mwcc_diag_operands(pc);
++            fprintf(f, "\n");
++        }
++    }
++}
+diff --git a/src/psp/backend/BE_schedule.c b/src/psp/backend/BE_schedule.c
+index 99d7ad4..fdce810 100644
+--- a/src/psp/backend/BE_schedule.c
++++ b/src/psp/backend/BE_schedule.c
+@@ -7,6 +7,9 @@
+ #include "compiler/CParser.h"
+ #include "compiler/objects.h"
+ #include "compiler/CompilerTools.h"
++#if MWCCPS2_DIAG
++#include "psp/Diag.h"
++#endif
+ 
+ // mwccpsp 3.0.1 branch delay slots (around 0x4B7D80; the unit name is a
+ // guess). Unscheduled code gets a nop after every branch; a branch to the
+@@ -1166,7 +1169,43 @@ void BE_InsertNops(Object* func, int scheduled, Boolean special) {
+     } else {
+         func_004C34A0();
+         for (block = data_00624FD0; block; block = block->next) {
++#if MWCCPS2_DIAG
++            MPCode* dbr = block->last;
++            UInt16 dop = dbr ? dbr->op : 0;
++            UInt32 dfl = dbr ? dbr->flags : 0;
++            MPCode* dprev = dbr ? dbr->prev : NULL;
++#endif
+             func_004B7E20(block, special);
++#if MWCCPS2_DIAG
++            if (MWCC_DIAG && dbr && (dfl & 0x20000000)) {
++                // the branch (if still there: block->last or its slot), what
++                // its slot holds and where that came from (the pcode
++                // listing's ids: own block, target block, or a new copy)
++                MPCode* pc;
++                MPCode* slot = NULL;
++                int alive = 0;
++                for (pc = block->first; pc; pc = pc->next) {
++                    if (pc == dbr) {
++                        alive = 1;
++                        slot = pc->prev;
++                    }
++                }
++                fprintf(MWCC_DIAG, "SLOT B%d @%lx %s", (int)block->number, (unsigned long)(PtrInt)dbr & 0xFFFFFF,
++                        mwcc_diag_opname(dop));
++                if (!alive) {
++                    fprintf(MWCC_DIAG, " deleted\n");
++                } else {
++                    fprintf(MWCC_DIAG, " -> %s f%08x", mwcc_diag_opname(dbr->op), (unsigned)dbr->flags);
++                    if (slot && (slot->flags & 0x40000000)) {
++                        fprintf(MWCC_DIAG, " slot @%lx %s%s%s\n", (unsigned long)(PtrInt)slot & 0xFFFFFF,
++                                mwcc_diag_opname(slot->op), slot == dprev ? " (was before it)" : "",
++                                (dbr->flags & 0x4000000) && !(dfl & 0x4000000) ? " (copy)" : "");
++                    } else {
++                        fprintf(MWCC_DIAG, " slot ?\n");
++                    }
++                }
++            }
++#endif
+         }
+         freeoheap();
+     }
+diff --git a/src/psp/backend/CodeGen.c b/src/psp/backend/CodeGen.c
+index 9b69367..d8a780f 100644
+--- a/src/psp/backend/CodeGen.c
++++ b/src/psp/backend/CodeGen.c
+@@ -117,8 +117,20 @@ extern SInt16 data_00625E3E;
+ #endif
+ 
+ #if !MWCC_CORE || MWCC_CORE > MWCC_CORE_B52
++#if MWCCPS2_DIAG
++#include "psp/Diag.h"
++#define DIAG_PCODE(label) \
++    do { \
++        if (MWCC_DIAG) { \
++            mwcc_diag_pcode(name, (label)); \
++        } \
++    } while (0)
++#else
++#define DIAG_PCODE(label) ((void)0)
++#endif
+ #define DUMP(label) \
+     do { \
++        DIAG_PCODE(label); \
+         if (copts.debuglisting) { \
+             BE_DumpPCode(name, (label)); \
+         } \
+@@ -553,6 +565,7 @@ if (opt && copts.peephole && COPTS_FIELD(late_conditional_move, 0) && copts.mips
+         BE_InsertNops(func, copts.schedule && optimize, special);
+         DUMP("After NOP");
+         BE_LayoutAndEncode(func);
++        DIAG_PCODE("Final layout");
+         func_00461DF0(func);
+ 
+         size = data_006241D8->codewords << 2;
+diff --git a/src/psp/backend/Coloring.c b/src/psp/backend/Coloring.c
+index 7e52afd..7b9d314 100644
+--- a/src/psp/backend/Coloring.c
++++ b/src/psp/backend/Coloring.c
+@@ -12,6 +12,9 @@
+ #include "compiler/CParser.h"
+ #include "compiler/BitVectors.h"
+ #include "compiler/CMachine.h"
++#if MWCCPS2_DIAG
++#include "psp/Diag.h"
++#endif
+ 
+ // mwccpsp 3.0.1 register coloring (functions near BE_binary.c in the link;
+ // the original unit name is not known). So far: the simplify step.
+@@ -271,6 +274,12 @@ SInt32 BE_AssignColors(IGNode* node) {
+     data_00625478[data_00625ECC] = data_00603F68;
+     ok = 1;
+     freeregs = func_004620D0(data_00625ECC);
++#if MWCCPS2_DIAG
++    if (MWCC_DIAG) {
++        fprintf(MWCC_DIAG, "COLOR class %d round %d free %08x\n", (int)data_00625ECC, (int)data_006242FC,
++                (unsigned)freeregs);
++    }
++#endif
+     while (node) {
+         avail = freeregs;
+         for (e = node->edges; e; e = (node->index < e->hi) ? e->next_lo : e->next_hi) {
+@@ -302,6 +311,11 @@ SInt32 BE_AssignColors(IGNode* node) {
+         }
+         if (node->color == -1) {
+             reg = (SInt16)func_00462090(data_00625ECC);
++#if MWCCPS2_DIAG
++            if (MWCC_DIAG) {
++                fprintf(MWCC_DIAG, "  grow n%d +r%d\n", (int)node->index, (int)reg);
++            }
++#endif
+             if (reg != -1) {
+                 freeregs |= 1 << reg;
+                 continue; // try this node again with one more register
+@@ -311,6 +325,22 @@ SInt32 BE_AssignColors(IGNode* node) {
+             node->flags |= 1;
+             ok = 0;
+         }
++#if MWCCPS2_DIAG
++        if (MWCC_DIAG) {
++            Object* o = node->object;
++            fprintf(MWCC_DIAG, "  n%d -> r%d cost %d deg %d fl %x var %s def @%lx avail %08x taken",
++                    (int)node->index, (int)node->color, (int)node->cost, (int)node->degree, (unsigned)node->flags,
++                    (o && o->name) ? o->name->name : "-", (unsigned long)(PtrInt)node->def & 0xFFFFFF,
++                    (unsigned)avail);
++            for (e = node->edges; e; e = (node->index < e->hi) ? e->next_lo : e->next_hi) {
++                nb = &data_0062520C[(node->index < e->hi) ? e->hi : e->lo];
++                if (nb->color != -1) {
++                    fprintf(MWCC_DIAG, " %d:n%d", (int)nb->color, (int)nb->index);
++                }
++            }
++            fprintf(MWCC_DIAG, "\n");
++        }
++#endif
+ #if MWCC_CORE && MWCC_CORE <= MWCC_CORE_B52
+         BE_TRACE(
+             (stderr,
+diff --git a/src/psp/backend/Scheduler.c b/src/psp/backend/Scheduler.c
+index 149817c..ea61735 100644
+--- a/src/psp/backend/Scheduler.c
++++ b/src/psp/backend/Scheduler.c
+@@ -17,6 +17,9 @@
+ #endif
+ #include "psp/Liveness.h"
+ #include "compiler/Registers.h"
++#if MWCCPS2_DIAG
++#include "psp/Diag.h"
++#endif
+ #if MWCC_CORE && MWCC_CORE <= MWCC_CORE_B52
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -133,6 +136,10 @@ static int func_004B5F30(MPCode* instr);
+ static void func_004B60F0(MPCode* instr);
+ static void func_004B61E0(MPCodeBlock* block);
+ static void scheduleblock(MPCodeBlock* block);
++#if MWCCPS2_DIAG
++static inline Boolean overpressure(void);
++static inline int uncovers(DGNode* node);
++#endif
+ #if MWCC_CORE == MWCC_CORE_B233
+ static Object* b233_memobject(MPCode* instr);
+ #endif
+@@ -147,6 +154,11 @@ void func_004B5210(void) {
+ #endif
+     gather_alias_info();
+     func_004C34A0();
++#if MWCCPS2_DIAG
++    if (MWCC_DIAG) {
++        fprintf(MWCC_DIAG, "SCHED coloring %d width %d\n", (int)coloring, MI->issue_width);
++    }
++#endif
+     for (block = data_00624FD0; block; block = block->next) {
+ #if MWCC_CORE && MWCC_CORE <= MWCC_CORE_B52
+         // b69 (0x4AE360) skips only blocks flagged 2 or 8
+@@ -247,6 +259,23 @@ static void scheduleblock(MPCodeBlock* block) {
+     for (n = head; n; n = n->next) {
+         n->latest = criticalpath - n->height;
+     }
++#if MWCCPS2_DIAG
++    if (MWCC_DIAG) {
++        int k = 0;
++        fprintf(MWCC_DIAG, "SBLOCK %d cp %d\n", (int)block->number, (int)criticalpath);
++        for (n = head; n; n = n->next, k++) {
++            fprintf(MWCC_DIAG, "  d%d @%lx %s lat %d kind %d h %d L %d preds %d ->", k,
++                    (unsigned long)(PtrInt)n->instr & 0xFFFFFF, mwcc_diag_opname(n->instr->op), n->latency, n->kind,
++                    n->height, n->latest, n->predCount);
++            for (succ = n->successors; succ; succ = succ->next) {
++                fprintf(MWCC_DIAG, " @%lx:%d", (unsigned long)(PtrInt)succ->node->instr & 0xFFFFFF, succ->latency);
++            }
++            fprintf(MWCC_DIAG, " |");
++            mwcc_diag_operands(n->instr);
++            fprintf(MWCC_DIAG, "\n");
++        }
++    }
++#endif
+ #if MWCC_CORE && MWCC_CORE <= MWCC_CORE_B52
+     if (getenv("MWCCPS2_SCHEDDUMP")) {
+ #endif
+@@ -341,7 +370,35 @@ static void scheduleblock(MPCodeBlock* block) {
+             if (!head) {
+                 break;
+             }
++#if MWCCPS2_DIAG
++            if (MWCC_DIAG) {
++                DGNode* r;
++                Boolean press = coloring && overpressure();
++                fprintf(MWCC_DIAG, "  t%d%s ready", (int)counter, press ? " P" : "");
++                for (r = head; r; r = r->next) {
++                    if (r->predCount == 0 && r->earliest <= counter && MI->can_issue(r->instr)) {
++                        fprintf(MWCC_DIAG, " @%lx(L%d u%d h%d k%d", (unsigned long)(PtrInt)r->instr & 0xFFFFFF,
++                                r->latest, uncovers(r), r->height, r->kind);
++                        if (press) {
++                            fprintf(MWCC_DIAG, " p%d", func_004B5F30(r->instr));
++                        }
++                        fprintf(MWCC_DIAG, ")");
++                    } else if (r->predCount == 0) {
++                        fprintf(MWCC_DIAG, " [@%lx e%d]", (unsigned long)(PtrInt)r->instr & 0xFFFFFF, r->earliest);
++                    }
++                }
++            }
++#endif
+             node = selectinstruction(head, counter);
++#if MWCCPS2_DIAG
++            if (MWCC_DIAG) {
++                if (node) {
++                    fprintf(MWCC_DIAG, " => @%lx\n", (unsigned long)(PtrInt)node->instr & 0xFFFFFF);
++                } else {
++                    fprintf(MWCC_DIAG, " => none\n");
++                }
++            }
++#endif
+             if (!node) {
+                 break;
+             }
+diff --git a/tools/mwccpsp/native.py b/tools/mwccpsp/native.py
+index 45ac710..1159422 100644
+--- a/tools/mwccpsp/native.py
++++ b/tools/mwccpsp/native.py
+@@ -78,6 +78,7 @@ PS2_GEN_DIR = "src/native/ps2" if PS2_BUILD == 210 else f"src/native/ps2/b{PS2_B
+ PS2_FLAGS = [
+     "-DMWCCPS2=1",
+     f"-DMWCCPS2_BUILD={PS2_BUILD}",
++    "-DMWCCPS2_DIAG=1",
+     "-finstrument-functions-after-inlining",
+ ]
+ 
+-- 
+2.56.1
+

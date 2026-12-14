@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 extern void FUN_0010fec8(void);
 extern int FUN_00114a18(char *a, int b, int c, int d, int e, int f);
 extern void FUN_00117510(char *a, int b, char *c);
@@ -14,7 +15,7 @@ extern unsigned char g_9e95d0;
 /* desc: shuts down and executes cdrom0:\NTGUI2.ELF */
 void net_bootNtguiExit(void)
 {
-    while (g_1000a000 & 0x100) {
+    while (EE_HW_R32(D2_CHCR) & 0x100) {
     }
     snd_shutdown();
     FUN_0011cd60();

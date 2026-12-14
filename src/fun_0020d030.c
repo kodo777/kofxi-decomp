@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 void FUN_0020cde0(int);
 
 extern char g_1c0a3f0[];
@@ -25,6 +26,6 @@ void FUN_0020d030(int arg)
     *(int *)&p[11] = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, g_1c0a490p);
-    while (*(volatile unsigned int *)0x1000a000 & 0x100)
+    while (EE_HW_R32(D2_CHCR) & 0x100)
         ;
 }
