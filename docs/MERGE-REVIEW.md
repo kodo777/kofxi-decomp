@@ -16,8 +16,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 not all matched | - |
 | 0x1334A0-0x134660 | 3 | scene | scene_CharaSelectPortraitTask .. scene_CharaSelectPickedTeamTask | - | - |
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
-| 0x13B890-0x13D540 | 34 | com | com_resetState .. com_getScriptOpIndex | 0x13C980-0x13DA20 not all matched | - |
-| 0x13D780-0x13D8C0 | 3 | com | com_getHealthRank .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
+| 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x141340 | 48 | com | com_updateRangeZone .. com_checkJumpOpDone | 0x13E1D0-0x13E6C0 all matched | - |
 | 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
@@ -242,4 +241,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-234 runs, 1919 units; 6 reviewed (config/merge_review.tsv).
+233 runs, 1920 units; 6 reviewed (config/merge_review.tsv).
