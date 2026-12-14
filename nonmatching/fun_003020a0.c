@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.7%: lw g_1cb0c60 still scheduled after addiu %lo(g_1cc24a0) (target before). Parked retry tried: p = g_1cc24a0 + n*18 pointer arith (same 94.7), n = g_1cb0c60*18 local after the sq clear (same 94.7), base p = g_1cc24a0 before n read then p += n (worse, regs shift). Order is insensitive to expression shape; maybe needs a pragma/optsweep or a struct for 0x1cc2490 tag+buffer */
+/* NON-MATCHING best attempt: best 94.7%: lw g_1cb0c60 still after addiu %lo(g_1cc24a0) (target before; only 2 words). Parked phase 3 tried: #pragma opt_propagation off (worse: loop recomputes g_1cc1e80 base), *(volatile int *)&g_1cb0c60 read into n (same 94.7), n = g_1cb0c60*18 before the sq clear (worse, sq moves down). Untried: struct for 0x1cc2490 tag+GsQ buffer, opt_common_subs off, no_branch_likely, permuter. */
 #include "symbols.h"
 
 extern __int128 g_1cc2490;
