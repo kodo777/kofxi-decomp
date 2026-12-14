@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9% (seed; saved code is 98.6% objdiff but structurally closer): int *p = w.idx; n = 0; for (i = 0, p = w.idx; ...) p[n++] = i; fixes the idx base (addiu sp,0x38 + sw 0(v1)) and loop 2 is now exact. Remaining: loop 1 schedules addiu v1,sp,0x38 before move a0,t0 (target after), and addu v0,a4,v0 operand order at &a->member[idx]. Tried: *p++ form (right base, wrong regs), m pointer walk (98.1%), p decl before i (worse), p=w.idx before n=0 (97.3%). Next: different init order only in loop 1 (p = w.idx after loop-1 setup of a, e.g. compute a after p), or m = a->member + w.idx[..] with a temp for a->member */
+/* NON-MATCHING best attempt: best 99.9% (saved code: objdiff 99.7%, register-only): instruction stream now exact. Fixes: m = (SideMember *)((char *)a->member + (idx << 5)) gives target addu v0,v0,t0 order (98.6->98.7); loop 1 as for (i = 0, b2 = a, p = w.idx; i < 3; i++, b2 = (Side *)((char *)b2 + sizeof(SideMember))) if (b2->member[0].m05 >= 12) p[n++] = i; puts move a0,t0 before addiu v1,sp,0x38 (98.7->99.7). Remaining: i and b2 swap a0/a1 (target i=a1, walker=a0). Tried: SideMember *m walk (folds to addiu a0,t0,0x14c, 98.6), p = w.idx before loop / inside body (no gain). Next: declaration order of b2 vs i/n, or the permuter on this saved code (register-only now). */
 #include "symbols.h"
 
 extern void net_tickTimeout(void);
@@ -18,6 +18,7 @@ void FUN_003516e0(void)
 {
     Side *a;
     Side *b;
+    Side *b2;
     struct {
         int pad[2];
         int idx[4];
@@ -36,12 +37,12 @@ void FUN_003516e0(void)
     b = &g_sides[g_9e9488];
     if (g_1dfbe80 != 0) {
         n = 0;
-        for (i = 0, p = w.idx; i < 3; i++) {
-            if (a->member[i].m05 >= 12) {
+        for (i = 0, b2 = a, p = w.idx; i < 3; i++, b2 = (Side *)((char *)b2 + sizeof(SideMember))) {
+            if (b2->member[0].m05 >= 12) {
                 p[n++] = i;
             }
         }
-        m = &a->member[w.idx[(unsigned int)g_1dfbe84 >> 4]];
+        m = (SideMember *)((char *)a->member + (w.idx[(unsigned int)g_1dfbe84 >> 4] << 5));
         t = (unsigned char)(m->m05 - 12);
         FUN_00127120(w.buf1, D_9BF240 + (m->charaId << 10) + ((t << 8) + ((g_1dfbe84 & 15) << 4)) * 2, 32);
         if (FUN_002ed460(w.buf1, 32) != 0) {
