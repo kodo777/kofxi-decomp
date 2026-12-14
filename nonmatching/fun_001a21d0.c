@@ -1,3 +1,4 @@
+/* NON-MATCHING best attempt: 2026-12-14 compiler-guided pilot (scripts/explain.py): the 2 missing nops were label alignment (p2alignl, loop blocks of weight >= 8 start 8-aligned at a label): the target's '*s3 = 3' block starts at a label. 'switch (v) { default: *s3 = 3; break; case 4: case 7: ... }' (default FIRST) gives the target length (229 words, diffkind register). Left: one s3/s4 swap: the pointer s3 (n34) and the compiler temp @72 = i & 0xff (n44); @72 is coloured first and takes s3. Moving the s3 declaration (8 positions) does not fix it: try how i & 0xff is formed (int k = i, casts). */
 /* NON-MATCHING best attempt: best 98.6%: unchanged. The 2 missing nops are at 0x1a232c (2nd nop after 'beq v,4') and 0x1a233c (after 'b end; sb 3,(s3)', before the v==7||v==4 body); they are NOT in case 1. Tried for the v test: if(v==7||v==4){A}else{*s3=3} (95.8, size 916 but else block placed after A), early '*s3=3; break;' (98.6, same), !(v==7||v==4) (98.6, same), goto A on each value (98.6, same), switch(v){case 7: case 4: A; default} (96.0). Declaring s3 before s7 (98.5). Untried: separate 'int k = i' local for the index and int-arg calls (target passes s5=i to the unsigned-char callees 1a3130/1a2570 and s4=i&0xff elsewhere), i as int with (unsigned char) casts; the nops may be residue (see residue probe) */
 #include "symbols.h"
 
@@ -51,14 +52,18 @@ void pad_pollAll(void)
                     if (v > 0) w = v;
                     *s1 = w;
                     *s6 = 0;
-                    if (v != 7 && v != 4) {
+                    switch (v) {
+                    default:
                         *s3 = 3;
-                    } else {
+                        break;
+                    case 4:
+                    case 7:
                         if (FUN_0011d818(i, 0, 4, -1) != 0) {
                             if (FUN_0011d950(i, 0, 1, 3) != 1) break;
                             *s1 = 7;
                         }
                         *s3 = 1;
+                        break;
                     }
                 }
             }
