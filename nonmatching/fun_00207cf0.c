@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.9%: (1) the -0xf00 fold is FIXED by an unsigned cast inside the ternary: v = g_9cb280 ? (int)((unsigned int)(*b*16+0x7100) - 0x8000)*448/480 + 0x8000 : *b*16+0x7100; (97.8->98.6%; (*b+0x710)<<4 also stops the fold but loses the sll/addiu 0x7100 distribution; else-first if/else keeps the beqzl layout but folds again). (2) *(__int128 *)q = 0x8026400000008001L; gives the pcpyld and the right schedule but stores with sq instead of sd (98.9%); next: try __int128 t=...; q[0]=(long)t or a union {__int128;long[2]} with the new ternary. (3) Remaining: p in v1 instead of s5 (target: q=g; g=q+16 puts q+16 in s5, slti in v1), regalloc only. opt_rotateloops off pragma hint is WRONG here (target loop is rotated; 67.2%). */
+/* NON-MATCHING best attempt: best 98.9% (saved sq version kept). Retry 2026-12-15, 6 attempts: (a) __int128 local then q[0]=(long)w (block-local or top-declared) gives pcpyld+sd (opcode fixed) but stores q[1] 0x5151 before q[0] (schedule swap, 97.8%). (b) separate var r for the mid-loop reload, explicit p=g reloads for the second-half G[] writes, while-loop with i++ before a++: no change to s5/v1 swap. (c) do{...k=++i<4;...}while(k) with a user var k: second-half p/s5 now MATCHES target but k takes its own callee reg, shifting everything (88.8%). Next: combine (a) with a schedule fix, and find a way to create the slti before the loop-end lw g without a long-lived user var (colorsolve: n106 lw must be later-created than slti). */
 /* symbols.h declares these with other types; this attempt keeps its own (scripts/nmref.sh: SAME) */
 #define g_1dc0370 g_1dc0370_symbols_h
 #include "symbols.h"
@@ -14,10 +14,13 @@ void FUN_00207cf0(short *a, short *b, unsigned char c, unsigned char d, unsigned
     int p;
     int v;
     int t;
+    int r;
+    __int128 w;
 
     long *q = (long *)g_700000d0;
+    w = 0x8026400000008001L;
     g_1dc0370 = (int)q;
-    *(__int128 *)q = 0x8026400000008001L;
+    q[0] = w;
     q[1] = 0x51515151;
     p = g_1dc0370 + 16;
     g_1dc0370 = p;
@@ -26,15 +29,18 @@ void FUN_00207cf0(short *a, short *b, unsigned char c, unsigned char d, unsigned
         G[1] = d;
         G[2] = e;
         G[3] = f;
-        p = g_1dc0370;
-        g_1dc0370 = p + 16;
-        ((int *)p)[4] = *a * 16 + 0x6c00;
+        r = g_1dc0370;
+        g_1dc0370 = r + 16;
+        ((int *)r)[4] = *a * 16 + 0x6c00;
         v = g_9cb280 ? (int)((unsigned int)(*b * 16 + 0x7100) - 0x8000) * 448 / 480 + 0x8000 : *b * 16 + 0x7100;
         a++;
         b++;
-        G[1] = v;
-        G[2] = -0x57cd;
-        G[3] = 0;
+        p = g_1dc0370;
+        ((int *)p)[1] = v;
+        p = g_1dc0370;
+        ((int *)p)[2] = -0x57cd;
+        p = g_1dc0370;
+        ((int *)p)[3] = 0;
         p = g_1dc0370 + 16;
         g_1dc0370 = p;
     }
