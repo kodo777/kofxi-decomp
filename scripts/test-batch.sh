@@ -65,7 +65,10 @@ if [ -z "${TB_INNER:-}" ]; then
   else TB_GROUPS=$(python3 -I scripts/tb_groups.py ${TBB:+--base "$TBB"} 2> build/test-batch/groups.why) || { cat build/test-batch/groups.why; exit 2; }
     sed 's/^/quick: /' build/test-batch/groups.why
     [ "$TB_GROUPS" = all ] && MODE=full
-    [ "$TB_GROUPS" = none ] && { echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+    if [ "$TB_GROUPS" = none ]; then   # still run the ~3 s census: src/ prototype changes are exactly what it checks
+      pt=$(python3 -I scripts/passthrough_census.py --check 2>&1) && { echo "ok: passthrough census: ${pt##*# passthrough census: }"; echo "quick: no scenario needed for the files changed (test-batch.sh --full runs everything)"; exit 0; }
+      echo "FAIL: passthrough census: new findings, not in config/passthrough_known.tsv:"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; echo "SOME FAILED (quick: none)"; exit 1
+    fi
   fi
   export TB_GROUPS TB_MODE=$MODE; echo "test-batch: $MODE run, groups: $TB_GROUPS"
   # one run at a time: build/test-batch.lock holds the outer run's PID. A lock whose PID is gone (power cut, kill -9) or now belongs to
@@ -996,11 +999,9 @@ cd "$ROOT" || exit 2
 touched=$(find tools orig/ $([ -e analysis ] && echo analysis/) -follow -newer "$MARK" -type f 2>/dev/null | head -5)
 [ -z "$touched" ] && ok "nothing modified under the real tools/, orig/ or analysis/" || { bad "modified since the test started:"; echo "$touched" | sed 's/^/    /'; }
 [ -z "$(git status --porcelain)" ] && ok "main working tree still clean" || bad "main working tree changed"
-# ---- weekly (--full only): register pass-through census of the real tree (build/ only; docs/PORT-STATCHECK.md) ----
-if [ "$TB_GROUPS" = all ]; then
-  pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
-  [ $rc = 0 ] && ok "passthrough census: ${pt##*# passthrough census: }" || { bad "passthrough census: new findings, not in config/passthrough_known.tsv (exit $rc):"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
-fi
+# ---- every run (quick and full, ~3 s): register pass-through census of the real tree (build/ only; docs/PORT-STATCHECK.md) ----
+pt=$(python3 -I scripts/passthrough_census.py --check 2>&1); rc=$?
+[ $rc = 0 ] && ok "passthrough census: ${pt##*# passthrough census: }" || { bad "passthrough census: new findings, not in config/passthrough_known.tsv (exit $rc):"; echo "$pt" | grep -v '^#' | head -20 | sed 's/^/    /'; }
 if [ $KEEP = 0 ]; then git worktree remove --force "$WT" 2>/dev/null || rm -rf "$WT"; git worktree prune; else echo "kept $WT"; fi
 [ -s "$BASE/timeouts" ] && bad "$(grep -c . "$BASE/timeouts") call(s) timed out: $(tr '\n' ';' < "$BASE/timeouts" | cut -c1-200)"
 if [ $fail = 0 ] && [ "$TB_GROUPS" = all ]; then echo "$(git -C "$ROOT" rev-parse HEAD) $(date +%F)" > "$BASE/last_full.txt"; fi

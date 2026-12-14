@@ -2,7 +2,10 @@
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define file_stepLoadMesFile FUN_0019bf50_shared_h
 #define gfx_stepUploadMesImage FUN_0019c060_shared_h
+#define task_destroy task_destroy_proto   /* headers say (void *); this attempt passes the registers the original leaves set */
 #include "symbols.h"
+#undef task_destroy
+void task_destroy();
 #undef file_stepLoadMesFile
 #undef gfx_stepUploadMesImage
 
