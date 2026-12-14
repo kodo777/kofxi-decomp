@@ -95,6 +95,7 @@ class Func:
         self.sched = []         # passes: {'coloring': c, 'blocks': {bn: {'dag': {id: info}, 'picks': [...]}}}
         self.color = []         # rounds: {'class': c, 'round': r, 'nodes': [...], 'grow': [...]}
         self.slots = []         # SLOT records
+        self.slotcfg = {}       # SLOTCFG: block -> [(successor, [predecessor, ...])] as the delay-slot filler sees them ('B11/0' = empty)
 
 
 def parse_log(path):
@@ -170,6 +171,11 @@ def parse_log(path):
                                     'def': m.group(7), 'avail': int(m.group(8), 16),
                                     'taken': [(int(a), int(b)) for a, b in re.findall(r'(-?\d+):n(\d+)', m.group(9))],
                                     'pos': len(cround['nodes'])})
+            continue
+        if line.startswith('SLOTCFG '):
+            p = line.split()
+            cur.slotcfg[int(p[1][1:])] = [(x.split('<-')[0], x.split('<-')[1].split(',') if '<-' in x else [])
+                                          for x in p[2:]]
             continue
         m = re.match(r'SLOT B(\d+) @([0-9a-f]+) (\S+)(.*)', line)
         if m:
@@ -356,6 +362,18 @@ def main():
     findings = []
     slot_of = {s['slot']: s for s in F.slots if s['slot']}
 
+    def preds_rule(s):
+        """the predecessor rule for slot record s: what the filler saw (patches/mwcc-diag 0003)"""
+        cfg = F.slotcfg.get(s['block'])
+        if not cfg:
+            return ''
+        tgt, preds = cfg[0]
+        empty = [p for p in preds if p.endswith('/0')]
+        return (' [the branch target %s has predecessors %s%s: %s]' %
+                (tgt, ','.join(preds) or 'none', ' (/0 = an empty block, e.g. the rest of a branch after a call)'
+                 if empty else '', 'one, so its first instruction is MOVED into a branch-likely slot' if len(preds) == 1
+                 else 'two or more, so its first instruction is COPIED and the branch skips it'))
+
     def describe_vreg(cls, v):
         rec = nodes.get((cls, v))
         if not rec:
@@ -436,7 +454,7 @@ def main():
         cat = 'slot-own'
         kind = 'copied from the branch target block (the branch became branch-likely)' if s['copy'] else \
             'its own block\'s instruction' if s['own'] else 'moved from another block'
-        line = 'delay slot of B%d\'s %s: ours %s (%s)' % (s['block'], s['op'], ot[j], kind)
+        line = 'delay slot of B%d\'s %s: ours %s (%s)%s' % (s['block'], s['op'], ot[j], kind, preds_rule(s))
         if ti is not None:
             line += '; target slot: %s' % tt[ti]
             # where would the target's instruction come from in ours?
@@ -585,12 +603,19 @@ def main():
                       and btarget(tw[k], addr + 4 * k) == addr + 4 * ti + 4]
             if copied:
                 k = copied[0]
+                ours = [x for x in F.slots if x['slot'] and not x['copy'] and not x['own'] and x['rest'].split()[1:2] and
+                        x['rest'].split()[1] != x['op'] and x['rest'].split()[1].endswith('l')]
+                if ours:
+                    head += '\n      ours: ' + '; '.join('B%d %s -> %s moved %s%s' % (x['block'], x['op'], x['rest'].split()[1],
+                                                                                  x['slotop'], preds_rule(x)) for x in ours)
                 add('missing-copied-slot', head,
                     'the target COPIED "%s" into the slot of "%s" at +%x and branches one instruction further, so the block '
                     'keeps its first instruction; ours moves it (the block has a single predecessor in ours: b198 moves when '
                     'the target block has one way in, copies when it has two or more)\n-> fix: give that block a second '
                     'predecessor in the flow graph (another path that reaches the same statement: a shared tail, a '
-                    'goto/fall-through into it, a case or an if without else that ends there)' % (tt[ti], tt[k], 4 * k))
+                    'goto/fall-through into it, a case or an if without else that ends there). In the matched code (2654 units) '
+                    'the commonest invisible second predecessor is an EMPTY block falling into it: the rest of a branch whose last '
+                    'statement is a call, e.g. `if (c) { f(); }` right before the block (246 of 1672 conditional branch-likely copies; 2320 moves)' % (tt[ti], tt[k], 4 * k))
             elif tt[ti] == 'nop':
                 prev = tt[ti - 1] if ti else ''
                 prevprev = tt[ti - 2] if ti > 1 else ''

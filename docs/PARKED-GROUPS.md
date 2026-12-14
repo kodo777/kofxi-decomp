@@ -123,6 +123,12 @@ The target loads/stores neighbouring globals in a different order, or reloads on
    in the class's allocation order (s-registers after the scratch ones) when nothing fits.
 3. **Consequence:** among values live at the same time, the earliest-created one ends up in the highest register (s2 > s1 > s0,
    t-regs likewise). Coalesced moves share a node; a value never live across a call stays in a scratch register.
+4. **Numbering, measured (2026-12-14, the IGRAPH record):** user variables first, in **declaration** order, then the compiler
+   temporaries `@NN` (CSE, zero-extension of an `unsigned char`, address constants), then the code generator's values. So no
+   declaration move puts a variable after a temporary; to colour a variable before a temporary, turn the temporary into a variable
+   declared before it. pad_pollAll (0x1A21D0) matched that way: `@72 = i & 0xff` (zext) -> `int k = i;` first in the loop body,
+   used for the index and the int arguments (the `unsigned char` callees still take `i`). `fn.py colorsolve ADDR` replays
+   simplify exactly from the compiler's own graph and says which value must be created first, or whose use count must change.
 
 **How to steer it from C:**
 - **Two values with swapped registers:** swap the order in which they are first *assigned* (not declared). The value whose first

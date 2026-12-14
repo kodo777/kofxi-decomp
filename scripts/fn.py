@@ -27,6 +27,8 @@
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
+  colorsolve ADDR [--src FILE]  register swaps: which value must be created first, or whose use count must change, so the colouring
+                            order flips (scripts/colorsolve.py replays the compiler's simplify from the logging native)
   explain ADDR [--all] [--src FILE]  what the compiler decided, word by word, for the working copy (src/<unit>.c after `start`, else the
                             saved attempt in nonmatching/): scripts/explain.py with the logging native (patches/mwcc-diag); a few seconds
   parked-attempt ADDR BEFORE AFTER RESULT   record a parked-tier attempt (batch.sh); parked-phase [new]  print / start the next phase
@@ -359,6 +361,15 @@ elif cmd == 'explain':   # explain ADDR [--all] [--src FILE] : scripts/explain.p
         if src is None: sys.exit('0x%X: no src/ or nonmatching/ attempt (fn.py start first)' % a)
         ex += ['--src', src]
     sys.exit(subprocess.run([PY, '-I', 'scripts/explain.py', '0x%x' % a, '--size', c[4]] + ex).returncode)
+elif cmd == 'colorsolve':   # colorsolve ADDR [--src FILE] : scripts/colorsolve.py on the working copy
+    a = int(sys.argv[2], 0); ex = sys.argv[3:]
+    if '--src' not in ex:
+        u = uname(a)
+        src = next((f for f in ('src/%s.c' % u, 'src/%s.c' % u.lower(), 'nonmatching/fun_%08x.c' % a, 'nonmatching/%s.c' % u.lower())
+                    if os.path.exists(f)), None)
+        if src is None: sys.exit('0x%X: no src/ or nonmatching/ attempt (fn.py start first)' % a)
+        ex += ['--src', src]
+    sys.exit(subprocess.run([PY, '-I', 'scripts/colorsolve.py', '0x%x' % a] + ex).returncode)
 elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes + the row's notes)
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None: sys.exit('0x%X is not in the queue' % a)
@@ -382,6 +393,10 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
                   'it compiles src/ with the logging native and explains every differing word, in seconds)%s: findings %s. %s'
                   % (a, ' [EASY: few explained differences]' if d[2] == 'easy' else ' [register-only, few words]' if d[2] == 'swap' else '', d[3],
                      d[4].replace(' || ', ' | ')))
+            if len(d) > 5 and d[5] not in ('-', '', 'no single-pair solution'):
+                print('Colouring solver (scripts/colorsolve.py replays the compiler\'s simplify exactly; `python3 -I scripts/fn.py colorsolve 0x%x` '
+                      'for the details on your copy): %s. Values are numbered user variables first (declaration order), then compiler '
+                      'temporaries (@NN); among values that leave simplify together the later-numbered is coloured first.' % (a, d[5]))
 elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
     a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')
     with open('config/parked_attempts.tsv', 'a') as f:

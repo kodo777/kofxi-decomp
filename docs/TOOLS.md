@@ -473,6 +473,24 @@ each row's queue note (replacing the previous one). `fn.py brief` prints the row
 and dis.py. Rows the native cannot compile (`#pragma opt_unpromotetypes`: IRO_UnpromoteTypesLinear is not implemented in the
 native) are `error` with that reason.
 
+### Solvers (scripts/colorsolve.py, SLOTCFG; patches/mwcc-diag 0003-0004; 2026-12-14)
+Two more records from the diagnostic native: `SLOTCFG B<n> B<succ><-B<pred>,...` before each delay-slot fill (the predecessor lists
+the filler sees; `/0` marks an empty block), and `IGRAPH class C k K first F end E` with one `g<i> cost deg fl var adj ...` line
+per node (the interference graph simplify starts from) plus `IGCOST i:cost ...` (the spill costs, computed after the first
+simplify scan).
+- Delay slots: explain.py states the rule against the real lists (`[the branch target B10 has predecessors B6: one, so its first
+  instruction is MOVED ...]`). Over the 2654 matched units: 1672 conditional branch-likely copies, 2320 moves, all following
+  "one predecessor: move, two or more: copy"; in 246 copies the second predecessor is an empty block, the rest of a branch whose
+  last statement is a call (`if (c) { f(); }` before the join). 0x145130 is still open: its else block needs a second
+  predecessor and none of 20 shapes tried gives one (docs/LOG.md).
+- `python3 -I scripts/colorsolve.py ADDR [--src FILE] [--summary]` (agents: `fn.py colorsolve ADDR`): compiles with explain.py,
+  replays BE_SimplifyGraph in Python (float32 cost/degree ratios, index-order scans, spill list from the last scanned) and checks
+  that the replay gives the logged colour order (it did on all 92 parked rows with register findings). Then for every "colour X
+  before Y" finding it tries a creation-order change (Y numbered before X) and the smallest single spill-cost change of X or Y,
+  and prints the C-level fix: a temporary to turn into a declared variable (with the temporary's defining instruction, e.g.
+  `zext @72, i, 8`), a declaration to move, or a use count to change. explain_all.py puts the summary in config/parked_diag.tsv
+  (6th column) and fn.py brief prints it.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with

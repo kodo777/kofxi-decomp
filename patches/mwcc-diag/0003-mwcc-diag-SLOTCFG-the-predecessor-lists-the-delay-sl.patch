@@ -1,0 +1,40 @@
+From 045eb7234754fdd6f4fae55d16160093a5bc1fd2 Mon Sep 17 00:00:00 2001
+From: kodo777 <119827060+kodo777@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:14:19 +1100
+Subject: [PATCH] mwcc-diag: SLOTCFG, the predecessor lists the delay-slot
+ filler sees
+
+---
+ src/psp/backend/BE_schedule.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/src/psp/backend/BE_schedule.c b/src/psp/backend/BE_schedule.c
+index fdce810..4f35a36 100644
+--- a/src/psp/backend/BE_schedule.c
++++ b/src/psp/backend/BE_schedule.c
+@@ -1174,6 +1174,22 @@ void BE_InsertNops(Object* func, int scheduled, Boolean special) {
+             UInt16 dop = dbr ? dbr->op : 0;
+             UInt32 dfl = dbr ? dbr->flags : 0;
+             MPCode* dprev = dbr ? dbr->prev : NULL;
++            if (MWCC_DIAG && dbr && (dfl & 0x20000000)) {
++                // the flow graph the filler sees: each successor's predecessor
++                // list (one predecessor: move; two or more: copy), `/0` for an
++                // empty block
++                MPBlockLink* sl;
++                MPBlockLink* pl;
++                fprintf(MWCC_DIAG, "SLOTCFG B%d", (int)block->number);
++                for (sl = block->successors; sl; sl = sl->next) {
++                    fprintf(MWCC_DIAG, " B%d<-", (int)sl->block->number);
++                    for (pl = sl->block->predecessors; pl; pl = pl->nextpred) {
++                        fprintf(MWCC_DIAG, "%sB%d%s", pl == sl->block->predecessors ? "" : ",", (int)pl->from->number,
++                                pl->from->pcodecount ? "" : "/0");
++                    }
++                }
++                fprintf(MWCC_DIAG, "\n");
++            }
+ #endif
+             func_004B7E20(block, special);
+ #if MWCCPS2_DIAG
+-- 
+2.56.1
+

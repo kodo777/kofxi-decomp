@@ -1,0 +1,58 @@
+From f5c169000cd33d3565b0a1e73517dafe16935fc9 Mon Sep 17 00:00:00 2001
+From: kodo777 <119827060+kodo777@users.noreply.github.com>
+Date: Mon, 14 Dec 2026 23:44:06 +1100
+Subject: [PATCH] mwcc-diag: IGRAPH/IGCOST, the interference graph and spill
+ costs simplify starts from
+
+---
+ src/psp/backend/Coloring.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/src/psp/backend/Coloring.c b/src/psp/backend/Coloring.c
+index 7b9d314..22f11ab 100644
+--- a/src/psp/backend/Coloring.c
++++ b/src/psp/backend/Coloring.c
+@@ -112,9 +112,40 @@ IGNode* BE_SimplifyGraph(void) {
+ 
+     k = func_00462160(data_00625ECC);
+     stack = NULL;
++#if MWCCPS2_DIAG
++    if (MWCC_DIAG) {
++        // the graph simplify starts from (scripts/colorsolve.py replays it):
++        // per node its cost, degree, flags and neighbours
++        UInt32 di;
++        IGEdge* de;
++        IGNode* dn;
++        fprintf(MWCC_DIAG, "IGRAPH class %d k %d first %d end %d\n", (int)data_00625ECC, (int)k,
++                (int)data_00624744[data_00625ECC], (int)data_00625A98[data_00625ECC]);
++        for (di = data_00624744[data_00625ECC]; di < data_00625A98[data_00625ECC]; di++) {
++            dn = &data_0062520C[di];
++            fprintf(MWCC_DIAG, "  g%d cost %d deg %d fl %x var %s adj", (int)di, (int)dn->cost, (int)dn->degree,
++                    (unsigned)dn->flags, (dn->object && dn->object->name) ? dn->object->name->name : "-");
++            for (de = dn->edges; de; de = (dn->index < de->hi) ? de->next_lo : de->next_hi) {
++                fprintf(MWCC_DIAG, " %d", (int)((dn->index < de->hi) ? de->hi : de->lo));
++            }
++            fprintf(MWCC_DIAG, "\n");
++        }
++    }
++#endif
+     SIMPLIFY(stack, spill, k);
+     if (spill) {
+         func_0054C170();
++#if MWCCPS2_DIAG
++        if (MWCC_DIAG) {
++            // the spill costs, computed only now (when some node is left with degree >= k)
++            UInt32 di;
++            fprintf(MWCC_DIAG, "IGCOST");
++            for (di = data_00624744[data_00625ECC]; di < data_00625A98[data_00625ECC]; di++) {
++                fprintf(MWCC_DIAG, " %d:%d", (int)di, (int)data_0062520C[di].cost);
++            }
++            fprintf(MWCC_DIAG, "\n");
++        }
++#endif
+     }
+ 
+     best = 0.0f;
+-- 
+2.56.1
+
