@@ -965,7 +965,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 953 | 0x342e60 | net_getMatchRule | 48 | scene-d1 | - |  | matched | src/fun_00342e60.c |
 | 954 | 0x130800 | menu_resetSelectTimers | 64 | scene-d1 | - |  | matched | src/fun_00130800.c |
 | 955 | 0x1347f0 | menu_shouldSkipLeaderSelect | 96 | scene-d1 | - |  | matched | src/scene_attractleadersel.c |
-| 956 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | menu_isCharaUnavailable side_resetTeamWithChara 0013b010 men | retry | retry (Opus first): queued 2026-12-14 for a focused session (never attempted; skip was a budget call). The port needs C for it: a complete, functionally faithful attempt saved in nonmatching/ is valuable even below a match. Was: 2864 bytes, 8-way jump-table switch, inlined float->u8/u16 conversions (rand*scale), 5 loops over 584-byte structs |
+| 956 | 0x134970 | FUN_00134970 | 2864 | scene-d1 | calls8,fpu,rodata1 | menu_isCharaUnavailable side_resetTeamWithChara 0013b010 men | matched | src/fun_00134970.c |
 | 957 | 0x197ff0 | file_resetLoadStatus | 144 | scene-d1 | - |  | matched | src/fun_00197ff0.c |
 | 958 | 0x17c0a0 | scene_NameEntryInit | 528 | scene-d1 | calls2 | menu_findScoreRank menu_findStreakRank | matched | src/fun_0017c0a0.c |
 | 959 | 0x14ca70 | slots_clearEntry | 128 | scene-d2 | - |  | matched | src/fun_0014ca70.c |
