@@ -53,7 +53,8 @@ if [ "$FL" -gt 0 ] && [ "$SZ" -lt "$FL" ] && ! { [ -f "$R/config/size_small.txt"
 n=$#; while [ "$n" -gt 0 ]; do a=$1; shift; case "$a" in "$R"/*) a=$L${a#"$R"};; esac; set -- "$@" "$a"; n=$((n-1)); done
 # the compiler (no spaces in $L: a fixed-length /tmp path, so the unquoted word split below is safe)
 # MWCC_UB_FILL (native only): the value the native uses where b198 reads stack residue (operand=0x.. etc., mwcc-decomp include/compiler/ub_probe.h)
-UBF=; if [ "${MWCC:-exe}" = native ]; then CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.native"; UBF=${MWCC_UB_FILL:+MWCC_UB_FILL=$MWCC_UB_FILL}
+# MWCC_DIAG=<absolute file> (native only, a native built with patches/mwcc-diag): append the back end's decisions to the file (scripts/explain.py)
+UBF=; if [ "${MWCC:-exe}" = native ]; then CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.native"; UBF="${MWCC_UB_FILL:+MWCC_UB_FILL=$MWCC_UB_FILL} ${MWCC_DIAG:+MWCC_DIAG=$MWCC_DIAG}"
 else CCARGS="--mwcc-path $L/tools/compilers/$B/mwccps2.exe --use-wibo --wibo-path $L/tools/bin/wibo"; fi
 exec env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=/nonexistent GAP_PAD="$PAD" $UBF timeout "${GAP_TIMEOUT:-300}" python3 "$L/tools/mwccgap/mwccgap.py" "$INL" "$OUTL" $CCARGS \
   --as-path mips64-linux-gnu-as --as-march r5900 --as-mabi o64 --as-flags -G0 \

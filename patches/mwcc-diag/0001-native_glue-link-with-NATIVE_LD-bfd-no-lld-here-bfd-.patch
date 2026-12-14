@@ -1,0 +1,39 @@
+From c0065b93898e2c2a4a72abc9be8f9298fd3e7a8f Mon Sep 17 00:00:00 2001
+From: kodo777 <noreply@localhost>
+Date: Mon, 14 Dec 2026 21:47:28 +1100
+Subject: [PATCH 1/2] native_glue: link with NATIVE_LD (bfd: no lld here),
+ bfd's undefined-reference message
+
+---
+ tools/mwccpsp/native_glue.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/tools/mwccpsp/native_glue.py b/tools/mwccpsp/native_glue.py
+index 30fb1fc..b682861 100644
+--- a/tools/mwccpsp/native_glue.py
++++ b/tools/mwccpsp/native_glue.py
+@@ -85,18 +85,18 @@ def address_of(name, addr):
+ DARWIN = sys.platform == "darwin"
+ # Mach-O prefixes C symbols with an underscore, ELF does not
+ PFX = "_" if DARWIN else ""
+-LINK = ["-lc++"] if DARWIN else ["-fuse-ld=lld", "-lstdc++", "-lm"]
++LINK = ["-lc++"] if DARWIN else [os.environ.get("NATIVE_LD", "-fuse-ld=lld"), "-lstdc++", "-lm"]
+ 
+ 
+ def undefined(out, extra):
+     objs = native.objects(ARCH, ASAN)
+     args = ["clang", *native.arch_flags(ARCH), "-o", os.path.join(out, native.name()), *objs, *extra, *LINK]
+-    if not DARWIN:
++    if not DARWIN and "bfd" not in LINK[0]:
+         args.append("-Wl,--error-limit=0")
+     p = subprocess.run(args, capture_output=True, text=True)
+     if DARWIN:
+         return sorted({m[1:] for m in re.findall(r'^  "(_[^"]+)", referenced from:', p.stderr, re.M)}), objs
+-    return sorted(set(re.findall(r"undefined symbol: ([A-Za-z_][\w$@?]*)", p.stderr))), objs
++    return sorted(set(re.findall(r"undefined (?:symbol: |reference to `)([A-Za-z_][\w$@?]*)", p.stderr))), objs
+ 
+ 
+ def defined(objs):
+-- 
+2.56.1
+
