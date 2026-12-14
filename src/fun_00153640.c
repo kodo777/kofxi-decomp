@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.8%: manual guard if (n != 0) { i = 0; do {...; e++; i++;} while (i < n); } with e = base set before n = *base puts i=0 in the beqz delay slot (98->99.8%); left: move s1,s2 (e=base) is scheduled before move s3,zero; target has i=0 first. Tried: e = base inside the if after i=0 (98%, extra nop), i=0 before the if (98%), e[i+1] indexing (worse), e declared before n/i (regs shift, worse). Next: permuter, or e = base after the if condition via a different temp. a4 vs t0 is objdiff naming only */
 #include "symbols.h"
 
 void FUN_003225e0();
@@ -32,10 +31,10 @@ int FUN_00153640(void)
         g_92ef60 = 0;
     }
     base = (char *)g_92ef70;
-    e = (Entry153640 *)base;
     n = *(unsigned int *)base;
+    i = 0;
     if (n != 0) {
-        i = 0;
+        e = (Entry153640 *)base;
         do {
             off = e[1].off;
             switch ((unsigned char)(((unsigned int *)e)[1] >> 24)) {
