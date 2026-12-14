@@ -16,6 +16,10 @@ stays read-only). The result is installed as `tools/compilers/mwcps2-3.0.1b198-0
     priority in pressure mode `P`) and instructions waiting on latency;
   - `SLOT`: every delay-slot fill of a scheduled block (the branch before and after, the slot instruction, and whether it
     was the block's own instruction or a copy).
+- `0003-...SLOTCFG...patch`: `SLOTCFG B<n> B<succ><-B<pred>,...` before each fill: the predecessor lists the filler decides
+  move/copy on (`/0` = an empty block).
+- `0004-...IGRAPH...patch`: `IGRAPH`/`g<i>` lines (the interference graph, degrees, flags, neighbours) at the start of
+  BE_SimplifyGraph and `IGCOST` (spill costs, once computed); scripts/colorsolve.py replays simplify from them.
   The stream is opened before main with a static buffer, and nothing is allocated or written to the compiler's state, so the
   object is the same with or without it. Built with `-DMWCCPS2_DIAG=1` (tools/mwccpsp/native.py); everything is under
   `#if MWCCPS2_DIAG`.

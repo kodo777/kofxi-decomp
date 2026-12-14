@@ -452,6 +452,45 @@ fill. Off, it is the same compiler (nativecheck: identical objects on all 2856 b
   - branch offsets that follow a length difference are not listed (shown with `--all`).
   Output on stdout; `--keep` leaves the record and objects in build/explain/<unit>/. Pilot results: docs/LOG.md 2026-12-14.
 
+### Every parked row (scripts/explain_all.py, config/parked_diag.tsv; fn.py explain)
+`python3 -I scripts/explain_all.py [-j 8] [--notes] [--deferred] [--only ADDR,...]` runs explain.py on every parked row with a
+saved attempt (about 8 s for 129 rows at -j 8, CPU only) and writes config/parked_diag.tsv: addr, group, easy, finding categories
+with counts, and the first finding per category on one line. explain.py `--json FILE [--quiet]` gives the findings, each with a
+category: `reg-taken` (the wanted register was held by an earlier-coloured interfering node), `reg-lowerfree` (free, but a lower one
+was chosen), `reg-callee-order` (callee-saved registers handed out in colour order), `reg-physical` (an argument/return register
+before colouring), `reg-postcolour` (an instruction made after colouring); `slot-move` / `slot-copy` / `slot-own` /
+`missing-copied-slot` / `branch-likely` (delay-slot filler: b198 moves a single-predecessor target block's first instruction,
+copies it into a branch-likely slot when the block has two or more predecessors); `nop-align` (label alignment, PARKED-GROUPS N),
+`nop-branch`, `nop-hazard`; `sched-tie` / `sched-pressure` / `sched-dag` / `sched-notready` (the scheduler's pick rule), `moved`
+(a missing and an extra word that are the same instruction, registers and relocated immediates aside), `order`/`order-block`;
+`operand-order`, `sign`; and the unexplained `opcode`, `imm`, `missing`, `extra`, `extra-nop`. The row's group: the most frequent
+structural group (register findings decide only a register-only row, F; operand order is ignored next to register findings), or `-`
+when unexplained words outnumber explained ones; `easy` = at most 3 findings, all explained, at least one structural; `swap` =
+register-only, at most 3 findings. parked_survey.py takes the group from it (group_src `explain`) after config/parked_groups.tsv
+and before the PASS-PLAN table and note keywords. `--notes` puts a `[explain DATE: group ...; categories; first finding]` prefix on
+each row's queue note (replacing the previous one). `fn.py brief` prints the row's diagnosis; batch agents rerun it with
+`python3 -I scripts/fn.py explain ADDR [--all]` (src/<unit>.c after `start`, else nonmatching/), since their allowed tools are fn.py
+and dis.py. Rows the native cannot compile (`#pragma opt_unpromotetypes`: IRO_UnpromoteTypesLinear is not implemented in the
+native) are `error` with that reason.
+
+### Solvers (scripts/colorsolve.py, SLOTCFG; patches/mwcc-diag 0003-0004; 2026-12-14)
+Two more records from the diagnostic native: `SLOTCFG B<n> B<succ><-B<pred>,...` before each delay-slot fill (the predecessor lists
+the filler sees; `/0` marks an empty block), and `IGRAPH class C k K first F end E` with one `g<i> cost deg fl var adj ...` line
+per node (the interference graph simplify starts from) plus `IGCOST i:cost ...` (the spill costs, computed after the first
+simplify scan).
+- Delay slots: explain.py states the rule against the real lists (`[the branch target B10 has predecessors B6: one, so its first
+  instruction is MOVED ...]`). Over the 2654 matched units: 1672 conditional branch-likely copies, 2320 moves, all following
+  "one predecessor: move, two or more: copy"; in 246 copies the second predecessor is an empty block, the rest of a branch whose
+  last statement is a call (`if (c) { f(); }` before the join). 0x145130 is still open: its else block needs a second
+  predecessor and none of 20 shapes tried gives one (docs/LOG.md).
+- `python3 -I scripts/colorsolve.py ADDR [--src FILE] [--summary]` (agents: `fn.py colorsolve ADDR`): compiles with explain.py,
+  replays BE_SimplifyGraph in Python (float32 cost/degree ratios, index-order scans, spill list from the last scanned) and checks
+  that the replay gives the logged colour order (it did on all 92 parked rows with register findings). Then for every "colour X
+  before Y" finding it tries a creation-order change (Y numbered before X) and the smallest single spill-cost change of X or Y,
+  and prints the C-level fix: a temporary to turn into a declared variable (with the temporary's defining instruction, e.g.
+  `zext @72, i, 8`), a declaration to move, or a use count to change. explain_all.py puts the summary in config/parked_diag.tsv
+  (6th column) and fn.py brief prints it.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with
