@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.8%: fixed: case 3 unsigned char k3=U8(665)%3 (andi in beq delay = rule 1 own-block instr), t/2 gives srl, case 2 read c=s3->b9 before U8(666)|=1 (load order). Remaining: flag lives in v1 not a2, so 0x40000/0x20000/0x10000 shared block (3 preds) starts with andi a0,s1 instead of lui v1 -> filler copies it (rule 2, copied, beql) where target's first instr is blocked (rule 3 nop, lui %hi with v1=branch operand); plus extra andi v1,0xff before beqzl flag (ours 1688 vs 1684). Separate unsigned char local f with int a2 param: same v1 + andi. case 2 regs v0/v1 swapped in 666/b9/667 (int c same). Next: flag as int param a2 assigned via a2=0/1 directly, or int local, ternary. */
+/* NON-MATCHING best attempt: best 97.0%: int local flag a2 (param int p2 unused) drops the extra andi (1684 bytes = target); in case 0x40000 put a2 = 0 after s0 = g_411de0+... (96.8->97.0). Left: flag n34 coloured #12 (degree 29 > k=25) so gets v1 not a2 -> 0x40000 shared block beql+copied andi vs beq+nop, arm temps a1/a0 vs v1; case 2 v0/v1 swap. Tried: ushort local, uchar param (both +andi, 96.9%), flag decl first/last (no change). Target daddiu for li 1 suggests uchar/ushort flag yet no andi at beqzl: try uninitialised uchar local whose test is folded, or lowering the flag's degree */
 #pragma divbyzerocheck on
 #include "symbols.h"
 #include "divcheck.h"
@@ -24,11 +24,14 @@ extern float math_fabsf(float x);
 
 /* FUN_0012efd0 0x12EFD0, 1696 bytes
  * 96.8% (2026-12-12): unsigned char k3 (case 3 andi in beq slot), t/2 (srl), c = s3->b9 read before the 666 store fixed.
- * Left: flag in v1 not a2 (extra andi v1,0xff, 0x40000 beql vs beq+nop), case 2 v0/v1 swap. */
+ * 97.0% (2026-12-15): int local flag a2 (unused int param p2) removes the andi (1684 bytes); in case 0x40000 write a2 = 0 AFTER s0.
+ * Left: flag coloured early (#12, degree 29 > k) so it takes v1 not a2; 0x40000 beql vs beq+nop; case 2 v0/v1 swap.
+ * Tried: ushort local / uchar param flag (+andi, 96.9%), flag declaration first/last (no change). */
 #pragma push
 #pragma opt_repositioncode off
-char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
+char *FUN_0012efd0(char *self, char *out, int p2, unsigned char kind)
 {
+    int a2;
     unsigned short s6;
     int s7 = 0;
     TblEnt3ec *s3;
@@ -86,8 +89,8 @@ char *FUN_0012efd0(char *self, char *out, unsigned char a2, unsigned char kind)
     case 0x10000:
     case 0x20000:
     case 0x40000:
-        a2 = 0;
         s0 = (char *)g_411de0 + (s1 << 5);
+        a2 = 0;
         break;
     case 0x4000:
         a2 = 0;
