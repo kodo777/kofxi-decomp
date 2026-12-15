@@ -1,11 +1,7 @@
-/* NON-MATCHING best attempt: best 99.8%: not a colouring difference (registers all match: a1/a2/a3 are real call args, the one-arg task_destroy(arg) form recolours them to a1/v0/v1 and loses), it is scheduling: target store order i4,f0,iC,sb 4f8,sw zero 4d8 with the zero store's lui created early (v1, right after lw a2). When g_9bd4d8=0 comes after iC in source (variants: i4,f0,iC=t,4f8,4d8=0; t read first then fully in source order; b8 before/after 4d8=0; *(volatile int*)&g_9bd4d8=0) its lui is created late and the store drops below b8 (97.5%, all identical output). When it comes before iC (seeded; t,iC,4d8=0,i4,f0,4f8) the scheduler puts it before iC (99.8%). Rule part broken: none of Coloring.c; the remaining step is the scheduler's tie-break between two ready independent stores. Untried: g opaque (pointer from a non-constant source, so the stores alias and keep source order), real struct type for g_9bd500, permuter on store order */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define file_stepLoadMesFile FUN_0019bf50_shared_h
 #define gfx_stepUploadMesImage FUN_0019c060_shared_h
-#define task_destroy task_destroy_proto   /* headers say (void *); this attempt passes the registers the original leaves set */
 #include "symbols.h"
-#undef task_destroy
-void task_destroy();
 #undef file_stepLoadMesFile
 #undef gfx_stepUploadMesImage
 
@@ -23,14 +19,13 @@ extern void FUN_0019f310(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
 
 #define BODY41 \
-    int t = g_9bd4d8; \
+    g->iC = g_9bd4d8; \
     g_9bd4d8 = 0; \
-    g->iC = t; \
     g->i4 = 1; \
     g->f0 = 0x40800000; \
     g_9bd4f8 = 1; \
     g->b8 = 0; \
-    task_destroy(arg, 0x40800000, t, 1);
+    task_destroy(arg);
 
 /* FUN_0019ba00 0x19BA00, 1040 bytes */
 void FUN_0019ba00(void *arg)
