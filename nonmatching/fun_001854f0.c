@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.7%: #pragma opt_rebuildconditionals off (92.0->92.2) + d=-0x4e0; if(b13&2) d=0x4e0; instead of ternary gives target's beqz/li a1 and h14 order (92.2->95.7); lo declared before hi. Only prologue left: target sign-extends v and andi v&0xf before lui g_sides+0x28 (ours computes lo late, regs a4/a5/a6 vs t0/t1/t2), addu a1,a2,a1 order of b28 index, and q=idx+arg addu a3,s3 vs s3,a3. Untried: q=(char*)arg+idx+10, lo as unsigned char, lo inlined into b28 index; permuter candidate */
+/* NON-MATCHING best attempt: best 95.7%: unchanged this round. Tried (no effect, all 95.7%): lo inlined into the b28 index (v & 0xf), lo as unsigned char, register int lo, q = arg->b0a + idx (addu a3,s3 vs s3,a3 is canonicalised, operand order in C does not change it). colorsolve: andi n70 (lo) must be created before addu n69 (g_sides.b28 base + s); lo is always folded into a temp after the base temp. Remaining idea: different base/stride expression for b28 (side struct pointer, or s computed after lo through a separate statement), permuter */
 #include "symbols.h"
 #include "scene.h"
 
@@ -45,7 +45,7 @@ extern unsigned short tbl_363e90[];
 #pragma opt_rebuildconditionals off
 void FUN_001854f0(F1854f0Arg *arg, short v)
 {
-    int lo = v & 0xf;
+    register int lo = v & 0xf;
     unsigned char hi = (v & 0xf0) >> 4;
     int s = arg->side * 0x248;
     F1854f0Obj **mp = (F1854f0Obj **)((char *)&g_sides[0].memberPtr[0] + s);
@@ -56,7 +56,7 @@ void FUN_001854f0(F1854f0Arg *arg, short v)
     unsigned char *q;
 
     if (((int *)((char *)&g_sides[0].w64[2] + s))[idx] != 0 && o2 != 0) {
-        q = idx + arg->b0a;
+        q = arg->b0a + idx;
         *q = 7;
         s1->hf2 = tbl_363e90[hi];
         s1->h3a4 |= 0x20;
