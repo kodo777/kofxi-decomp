@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0% (was 94.4%): opt_unpromotetypes pragma gives the right length (94.8%); c++/c-- instead of c = c +/- 1 makes the increments use raw s2 like the target (96.0%); inlining the g_3d4c58[a] temp made no change. Remaining: in the v<90 store the target loads g_3d4c58[a] before g_3d4060 and does andi c after both loads (ours does andi c+slti first); case 95 sll/lw registers swapped (a0/a1); the 0x4000 path addu a1 is c*2+base in the target, base+c*2 in ours (writing g + c*2 or (ushort*)g + c changed nothing); the jump table needs its own --rodata (@91 vs jtbl_00405210). Next: permuter on the v<90 block, or try writing the store address as a separate pointer temp after the g_3d4c58 load */
+/* NON-MATCHING best attempt: best 99.9% (objdiff shows 100.0%, image differs by one word; start with --rodata 0x405210 0x405230 for the jump table). NameBuf struct view plus pointer temps fixed the v<90 store (t = g_3d4c58[a] first, then nb = (NameBuf *)g_3d4060; nb->name[c] = v + t: 96 -> 99.9%) and the case 95 a0/a1 swap (nb temp inside if (c < 7)). Remaining: 0x4000 path at 0x347d54, target addu a1,a0,a3 (c*2 first), ours addu a1,a3,a0; operand order in the source changes nothing; p = ((NameBuf *)g)->name + c with a g temp was worse (98.4%, +4 bytes); &p->name[c] / &p->name[c+1] was worse (95.2%). Next: permuter on the 0x4000 block. */
 #include "symbols.h"
 
 extern unsigned short g_1dfbe92, g_1dfbe94;
@@ -11,6 +11,11 @@ extern void FUN_0014e3f0(int, int);
 extern void net_startScreenExit(SceneFn);
 extern void FUN_00127120(void *, void *, int);
 extern void *FUN_001272d8(void *, int, int);
+
+typedef struct {
+    char pad[0x220];
+    unsigned short name[8];
+} NameBuf;
 
 /* FUN_00347aa0 0x347AA0, 816 bytes */
 #pragma push
@@ -35,7 +40,9 @@ void FUN_00347aa0(void)
         else
             FUN_0014e3f0(318, 0);
         if (v < 90) {
-            *(unsigned short *)(g_3d4060 + c * 2 + 0x220) = v + g_3d4c58[a];
+            unsigned short t = g_3d4c58[a];
+            NameBuf *nb = (NameBuf *)g_3d4060;
+            nb->name[c] = v + t;
             if (c < 7)
                 c++;
         } else {
@@ -54,8 +61,11 @@ void FUN_00347aa0(void)
                     c = c - 1;
                 break;
             case 95:
-                if (c < 7 && *(unsigned short *)(g_3d4060 + c * 2 + 0x220) != 0xffff)
-                    c++;
+                if (c < 7) {
+                    NameBuf *nb = (NameBuf *)g_3d4060;
+                    if (nb->name[c] != 0xffff)
+                        c++;
+                }
                 break;
             case 96:
                 net_startScreenExit(g_1dfbea0);
