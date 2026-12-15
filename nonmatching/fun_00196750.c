@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.3%: #pragma opt_dead_assignments off (push/pop) + original form gives 96.3% (from 96.2). Left: t1 addiu scheduled before slti (target after, with lbu into a0) and tbl loads / slt operands swapped. Tried this run: mirrored compare tbl[t0]<tbl[t1] (fixes slt/load order but swaps a0/a1 for t0&0xF/t1&0xF), t1 assigned after the t0>8 check (longer), t1 declared first (96.2), int t1 with (unsigned short) casts (longer), param copies to locals (no change), unsigned char * params (no change). Target's t1 gets andi 0xffff twice (delay slot + again): maybe an inline helper taking unsigned short, untried. Good permuter candidate (register-only). */
+/* NON-MATCHING best attempt: best 96.6%: pragma opt_dead_assignments off + int i,j locals assigned AFTER the g_9bd188 &= statement (i=t0&0xF, j=t1&0xF; compare g[i] < g[j]) fixes tbl load/slt order and the a1/a0 colours of i/j (96.3->96.6). Left only the top block: t1's addiu is scheduled before slti (target after) and the a0[4] chain gets v1 instead of v0 (a1[4] load should land in a0); explain says n44/n47/n48 (t0 chain) must be coloured before n50 (a1[4] load). Tried: t1 assigned before t0 (96.5, load order ok but colours swap), i/j assigned before the &= (96.2-ish, i/j get a4/a3), no pragma (96.5), j declared before i (no change). Untried: inline helper taking unsigned short, t1 via separate unsigned char local, permuter on this form. */
 #include "symbols.h"
 
 extern int g_9bd170;
@@ -11,18 +11,24 @@ extern unsigned char g_366078[];
 #pragma opt_dead_assignments off
 int FUN_00196750(unsigned char *a0, unsigned char *a1)
 {
-  unsigned short t0 = a0[4] - 15;
-  unsigned short t1 = a1[4] - 15;
+  unsigned short t0;
+  unsigned short t1;
+  int j;
+  int i;
+  t0 = a0[4] - 15;
+  t1 = a1[4] - 15;
   if (t0 > 8)
   {
     return -1;
   }
   *(int *) (g_9bd188 + 0x494) &= 0xFDFFFFFF;
-  if (g_366078[t1 & 0xF] > g_366078[t0 & 0xF])
+  i = t0 & 0xF;
+  j = t1 & 0xF;
+  if (g_366078[i] < g_366078[j])
   {
     return -1;
   }
-  if ((t0 & 0xF) == 8 && (t1 & 0xF) == 8)
+  if (i == 8 && j == 8)
   {
     return -1;
   }
