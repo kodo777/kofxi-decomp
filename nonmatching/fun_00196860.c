@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.9%: only t/u reg swap left (target t=(a0[4]-15) in a2, u=(a1[4]-24) in a1; ours swapped, so slti v0 vs at). Fix that got 89->98.9: both ushort locals, assign u = a1[4]-24 BEFORE t = a0[4]-15 (schedule then matches), no hand-hoisting of g_9bd178/opt0 (loop regs t0-t3 now match; objdiff a4-a7 names are same regs). Next: declaration order of t/u, permuter */
+/* NON-MATCHING best attempt: best 99.6%: only v0/v1 swap of the two lbu at entry left (target lbu a0[4]->v0, a1[4]->v1; colorsolve: lbu a1[4] must be created before lbu a0[4] while t stays computed first). Got 99.0->99.6: assign t = a0[4]-15 BEFORE u = a1[4]-24 (now t=a2,u=a1 like target) and write the compare as g_366078[t] > u (la node created before u zext). Tried without effect: decl order t/u, unsigned char copy of a1[4]/a0[4] first (copy-propagated); u=a1[4]; t=a0[4]; t-=15; u-=24 -> 94%. Next: permuter, other ways to load a1[4] first */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -8,11 +8,11 @@ extern unsigned char g_366078[];
 
 int FUN_00196860(unsigned char *a0, unsigned char *a1)
 {
-  unsigned short u;
   unsigned short t;
+  unsigned short u;
   unsigned char i;
-  u = a1[4] - 24;
   t = a0[4] - 15;
+  u = a1[4] - 24;
   if (t > 3)
   {
     return -1;
@@ -21,7 +21,7 @@ int FUN_00196860(unsigned char *a0, unsigned char *a1)
   {
     return -1;
   }
-  if (u < g_366078[t])
+  if (g_366078[t] > u)
   {
     return -1;
   }
