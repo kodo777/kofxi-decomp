@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.4% (keep --rodata 0x3d0d20 0x3d0d40; @6 vs D_3D0D20 template relocs are not real diffs). 93.5->97.5: (short)r->w6,(short)r->w8 in the else-branch director_setQuadUv (target lh, not lhu) + 'float *pv = s->v;' at the top of the final block, used for pv[2]/((int*)pv)[5]/[6] in the 31b0d0/31ad50 calls (target keeps v0=s+8 from the u/v conversion); this also fixed the callee-saved order and size (2624 now). 97.5->98.4: 0x119 block with (float)g_cam.viewLeft/viewTop inlined in each expression (no fl/ft locals) gives viewTop loaded late into s2. Local declaration order: no effect. a4-a7 vs t0-t3 are naming only (same reg numbers). Remaining: only the argument setup of the FUN_0031b0d0/FUN_0031ad50 calls (~lines 603-630): target loads lh a1,0x80(s0) (s->s80) before 'andi a2,a2,0xffff' and the andi regs a1/a2 are swapped (r->wa/wc/w8 zero-extends); try the s->s80 argument as a local/short temp, or the order of the r->w6/w8/wa/wc args (casts), or an unsigned short temp for them */
+/* NON-MATCHING best attempt: best 98.6%: locals 'unsigned short wc = r->wc; unsigned short wa = r->wa;' (wc declared first) used for u/v and the wa/wc args fixes the zext order in the 31b0d0/31ad50 arg setup (andi a0,a1 / andi a2,a2 now match), but wa/wc regs are swapped (ours wa=a1, wc=a2) and the wc load is hoisted early (lhu a1,0xc at +0x758 instead of before its conversion) with an extra andi v1 before the wc unsigned->float. Declaring wa first: 98.2% (zext order wrong again). Tried, no gain: inline assignment (wa = r->wa) in the u/v expressions (copy-propagated, = 98.4 baseline); only wc as local after u (98.4); 'unsigned int wc' local inside the b0d0 branch (98.5, changes loads, 4 bytes short); u without (unsigned int) cast (no change). Next: keep wc-first locals, make the wc conversion not need andi (e.g. int/unsigned int local for wc only in the conversion) or permuter on this 98.6 base. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define director_setQuadUv FUN_00323ba0_shared_h
 #include "symbols.h"
@@ -218,8 +218,10 @@ void FUN_00327240(Obj327240 *o)
         float *pv = s->v;
         int cx = (float)o->x - o->fx / 2.0f;
         int cy = (float)o->y - o->fy / 2.0f;
-        float u = o->fx / (float)(unsigned int)r->wa;
-        float v = o->fy / (float)(unsigned int)r->wc;
+        unsigned short wc = r->wc;
+        unsigned short wa = r->wa;
+        float u = o->fx / (float)(unsigned int)wa;
+        float v = o->fy / (float)(unsigned int)wc;
         if (o->e0 == 2) {
             p[0] -= (float)(g_cam.viewLeft + 320);
             p[1] -= (float)(g_cam.viewTop + 240);
@@ -231,9 +233,9 @@ void FUN_00327240(Obj327240 *o)
             p[22] -= (float)(g_cam.viewTop + 240);
             FUN_0031b310(p, s->b8b, g_92ef68, s->s80 + 1);
         } else if (s->b8b == 3) {
-            FUN_0031b0d0(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc);
+            FUN_0031b0d0(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, wa, wc);
         } else {
-            FUN_0031ad50(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, r->wa, r->wc, o->w28, o->de);
+            FUN_0031ad50(((int *)(**(char ***)&s->ptr + s->s80 * 12))[2], pv[2], u, v, s->s80, ((int *)pv)[5], ((int *)pv)[6],cx, cy, o->d4, r->w6, r->w8, wa, wc, o->w28, o->de);
         }
     }
 done:;
