@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.7%: 96.8->98.7 by loading 0x482 into an int temp before the FUN_00141ca0 call and dropping volatile on its dc arg (non-volatile *(int*)(p+0xdc)). Left: join block order target lhu a2 482 / lw a1 dc / jal / lhu a0 ea, ours a0 ea / a1 dc / jal / a2 482 (temp declaration order c,b,e vs e,b,c and volatile ea did not change it); t+4 base still folded to lhu 6; extra nop after b at 0x141f0c; clamp daddiu vs addiu s0,31. opt_propagation off: 86.8% (worse, extra saved regs) */
+/* NON-MATCHING best attempt: best 99.7%: 98.7->99.7 by (1) int c = *(volatile u16*)(p+0x482) before the FUN_00141ca0 call with *(volatile int*)(p+0xdc) as its 2nd arg (volatile ordering gives target's a2/a1/jal/a0 arg order), (2) in the k<t[0] body: e = (Entry141*)(t+2); e += k; ... = e->b (keeps addiu v1,v0,4 unfolded, lhu 2; also restores the 848-byte size/nop). Only diff left: clamp at 0x141fc8 target daddiu s0,zero,31 vs ours addiu s0,zero,31 (i = 0x1f in the loop's i>=0x20 clamp). Not yet tried for it: i as long/unsigned short/u32, clamp via ternary or separate temp, constant 31L. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define bullet_stepAndDraw FUN_00144c70_shared_h
 #define actor_checkFlagBranches FUN_00149df0_shared_h
@@ -29,6 +29,11 @@ typedef struct { unsigned short a, b; } Entry141;
 static inline unsigned short entry_b(unsigned short *e, unsigned int k)
 {
     return ((Entry141 *)e)[k].b;
+}
+
+static inline unsigned short *getScript141(int a, int b, int c)
+{
+    return FUN_00141ca0(a, b, c);
 }
 
 /* FUN_00141cf0 0x141CF0, 848 bytes */
@@ -75,12 +80,15 @@ void FUN_00141cf0(char *a)
     if (*(unsigned char *)(p + 0x438) & 1) {
         unsigned short *t = actor_getAnimScript(*(volatile int *)(p + 0xdc), *(unsigned short *)(p + 0xea), *(unsigned char *)(p + 0xf7));
         unsigned int k = *(unsigned short *)(p + 0xec);
+        Entry141 *e;
         if (k < (unsigned int)t[0]) {
-            *(unsigned short *)(p + 0x482) = entry_b(t + 2, k);
+            e = (Entry141 *)(t + 2);
+            e += k;
+            *(unsigned short *)(p + 0x482) = e->b;
         }
         {
-            int c = *(unsigned short *)(p + 0x482);
-            t = FUN_00141ca0(*(volatile unsigned short *)(p + 0xea), *(int *)(p + 0xdc), c);
+            int c = *(volatile unsigned short *)(p + 0x482);
+            t = FUN_00141ca0(*(unsigned short *)(p + 0xea), *(volatile int *)(p + 0xdc), c);
         }
         *(unsigned short **)(p + 0x3f8) = t;
         *(unsigned short **)(p + 0x3fc) = t;
