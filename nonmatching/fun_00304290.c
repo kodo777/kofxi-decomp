@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: branch layout already matches the D rule (beqzl to the 2d else-part with move a3,zero moved: one predecessor, rule 2 moved case, correct), so the remaining difference breaks no part of the delay-slot rule: pure register allocation in the 2d (else) loop only: target i=a3, limit n-8=a2, walker t0, indexed ptr a2 (a0/a1 skipped as if live) vs ours a2/a0/a1/a0; 3d loop matches. Tried 2026-12-11: one shared int i for both loops (no change), if(g==0) 2d-first (70.5%, bnezl), 2d loop as static inline helper (both param orders, no change), float ox/oy locals hoisted (86.2%), #pragma opt_lifetimes off (no change). Earlier: i decl order, per-branch vars, register, pointer-walk vs indexed out. Permuter candidate */
+/* NON-MATCHING best attempt: best 99.3%: unchanged, register allocation in the 2d (else) unrolled loop only (target j=a3, limit=a2, walker t0, so a0/a1 look busy; ours a2/a0/a1). colorsolve: no colour-before findings. Tried 2026-12-15: #pragma opt_common_subs off (42.0%, 1488 bytes), opt_dead_assignments off (99.0%), pts[j*2] indexing instead of pts+=2 (95.7%), register int j, pts+=2 in the for increment, float buf[16][2] with buf[j][0] (all 99.3%, no change). The target probably has a value live through the 2d loop in a0/a1 that the C does not have yet */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_beginPrimStub FUN_0019f3b0_shared_h
 #define gfx_endPrimStub FUN_0019f3d0_shared_h
@@ -22,7 +22,7 @@ extern void gfx_drawPolygonVerts2dStub(float *p, long d, int n);
 void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
 {
     float buf2[48];
-    float buf[32];
+    float buf[16][2];
     gfx_beginPrimStub(fptodp(f), a, b);
     if (g_1d11500 != 0) {
         register int i;
@@ -34,13 +34,12 @@ void FUN_00304290(int a, int b, float *pts, int n, float f, float z)
         }
         gfx_drawPolygonVertsStub(buf2, n);
     } else {
-        int j;
-        for (j = 0; j < n; j++) {
-            buf[j * 2] = pts[0] - g_cam.viewLeft;
-            buf[j * 2 + 1] = pts[1] - g_cam.viewTop;
-            pts += 2;
+        register int j;
+        for (j = 0; j < n; j++, pts += 2) {
+            buf[j][0] = pts[0] - g_cam.viewLeft;
+            buf[j][1] = pts[1] - g_cam.viewTop;
         }
-        gfx_drawPolygonVerts2dStub(buf, fptodp(z), n);
+        gfx_drawPolygonVerts2dStub(buf[0], fptodp(z), n);
     }
     gfx_endPrimStub();
 }
