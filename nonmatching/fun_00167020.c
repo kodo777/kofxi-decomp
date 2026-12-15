@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.5%: a1 now unsigned char param and 'if (p[0] <= a1) return 0' gives slt at (was slt v1) with target operand order; left: c/n colouring swapped (target c=v1,n=a0; ours c=a0,n=v1), which shifts the post-colouring schedule (andi s0 mask and p[c+1] addu placed first in block) and addu p,t operand order of (p+1)[t]. Rule part broken: post-colouring pass (anti-dependences from register reuse), not source order/height; source tweaks don't reach it. Tried: (p+1)[t] (no change), int mask + u16 casts (94.9, addiu 0xff not daddiu: mask is u16), a1 >= p[0] (slt v1 again), positive if (p[0] > a1) around body (worse, block layout). Next: permuter on the c/n colouring. */
+/* NON-MATCHING best attempt: best 99.8%: int a1 param, compare 'p[0] <= (unsigned char)a1' but index 'p[(a1 & 0xff) + 1]' (two zext spellings: no shared CSE temp, so the lhu p[0] is created before the zext and the c/n colouring flips to target; 95.5 -> 99.8, whole schedule fixed). Left: one word, addu v0,v1,v0 vs target addu v0,v0,v1 for the p[t+1] address (p + t*2); (p+1)[t] and p[t+1] give the same. Next: *(p + t + 1), ((u16*)((char*)p + t*2))[1], t*2 in a temp, or swap operands t+1/1+t; also tried opt_propagation off (worse), 'n = p[0]' local (no effect, harmless). */
 #define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
 #undef g_padSlots
@@ -8,7 +8,7 @@ extern unsigned short pad_toDirBitInput(unsigned short a);
 extern unsigned char g_padSlots[]; /* 0x22E-byte records */
 
 /* FUN_00167020 0x167020, 512 bytes */
-int FUN_00167020(int a0, unsigned char a1, unsigned char a2)
+int FUN_00167020(int a0, int a1, unsigned char a2)
 {
     short tbl[16] = { 0, 1, 2, 0, 4, 0x10, 0x40, 0, 8, 0x20, 0x80, 0, 0, 0, 0, 0 };
     unsigned short mask;
@@ -19,6 +19,7 @@ int FUN_00167020(int a0, unsigned char a1, unsigned char a2)
     int i;
     int cost;
     int v;
+    unsigned short n;
 
     if (a2 == 0) {
         return 1;
@@ -36,14 +37,15 @@ int FUN_00167020(int a0, unsigned char a1, unsigned char a2)
     if (p == 0) {
         return 0;
     }
-    if (p[0] <= a1) {
+    n = p[0];
+    if (n <= (unsigned char)a1) {
         return 0;
     }
     {
         {
-            t = (unsigned int)p[a1 + 1] >> 1;
+            t = (unsigned int)p[(a1 & 0xff) + 1] >> 1;
             rec = g_padSlots + a0 * 0x22e;
-            cost = (p + 1)[t] & 0x1f;
+            cost = p[t + 1] & 0x1f;
             mask = mask & 0xffff;
             for (i = 0; i < 64; i++) {
                 if (i != 0) {
