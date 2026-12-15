@@ -1,9 +1,8 @@
-/* NON-MATCHING best attempt: best 96.5%: (94.7->96.5) the inner xor branch written as 'return (ua & 2) ? (short)-c : c;' fixes the beqz/nop, negate-into-a2 and b-end-with-move tail. Left: (1) if(v) a=b gives beqz+nop (target bnezl v1; move a0,a1). Both 'a = v ? b : a' and 'a = !v ? a : b' give beqzl v1 move a1,a0: the select result is coalesced with b's register, not a's (96.4). (2) li t2,2 is scheduled after dsra32 r: putting t=2 before m=g_9b452c had no effect. (3) In the if, r=-c goes to a1 and v0 is used for lui g_9b4528 (target: r in v0, lui a1). Rule part broken: the select/copy coalescing picks the wrong partner (Coalesce, not colouring order), and (3) is colouring of the -c temp vs the hi-address temp (creation order). Try: opt_common_subs off, a separate pointer p = v ? b : a, permuter */
+/* NON-MATCHING best attempt: best 96.5%: parked retry 2026-12-15 (6 attempts, no gain): 'if (v != 0)', unsigned v, opt_common_subs off (90.2), m=g_9b4528 before r=-c in the if (95.3), 'r = -r' in the if (copy-propagated to -c, identical 96.5), full if/else for r/m/t (89.4). colorsolve: the -c temps n105/n106 must colour before the late codegen lui n126 (hi g_9b4528); no cost change up to 4096 fixes it, so only creation order (a value for the g_9b4528 address created before -c) can. bnezl v1/move a0,a1 still beqz+nop. Left for permuter. */
 #include "symbols.h"
 #include "camera.h"
 
-/* FUN_00197620 0x197620, 656 bytes */
-short FUN_00197620(short *a, short *b, short c)
+/* FUN_00197620 0x197620, 656 bytes */short FUN_00197620(short *a, short *b, short c)
 {
     int fa, fb;
     unsigned char ua, ub;
