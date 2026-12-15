@@ -120,7 +120,7 @@ segments:
       - [0x3B390, asm, game_13b290]   # game
       - [0x3B460, c, fun_0013b360]   # game
       - [0x3B520, c, fun_0013b420]   # game
-      - [0x3B560, asm, game_13b460]   # game
+      - [0x3B560, c, fun_0013b460]   # game
       - [0x3B6E0, c, fun_0013b5e0]   # game
       - [0x3B820, c, fun_0013b720]   # game
       - [0x3B990, c, fun_0013b890]   # game
