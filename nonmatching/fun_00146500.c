@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.9%: phase 2026-12-11 colouring rule: target has cvt(w1) created before the obj+0x90/0x94 reload (cvt gets f5, load f4); ours always creates the load vreg first, so the madd breaks rule step 1 (creation order), not select. Creation order of cvt vs load does not follow source: tried float sc local for early loads (no change), per-branch temps fw=w1 then s=load (madd args swap, regs don't), volatile early loads to rule out CSE linkage with the early f90/f94 (no change, so not CSE), struct member view ->sx/sy (99.8%), (float)(short)w1 (adds sext, 96.3%), float w1/h1 (90.4%, f20/f21). cvt of a GPR var seems to get its vreg after the FPU load operand in instruction selection; target needs w1's float value created earlier. ubprobe.py not runnable in this session (needs approval) - try it next */
+/* NON-MATCHING best attempt: best 99.9%: 2026-12-15 lead: per-branch user float temp in braces { fw = w1; x = obj->x + fw * obj->scale; } else { fw = w1; x = obj->x - fw*scale; } (same for fh/h1, float fw, fh declared first) FIXES all 8 FPU cvt/lwc1 register diffs (user var numbered before the load), but drops the re-sext of x after the join (dsll32/dsra32 v1 at 0x146798) and puts y in s0 instead of a0 (98.7%); next: keep the braced temps and recover the extra sext (e.g. x as int temp then short, or a short tmp assigned in each branch). Hoisting fw=w1 before the if hoists the cvt (94.4%); (fw = w1) inside the expression is propagated away (99.9%, regs unchanged); w1*scale+obj->x only swaps madd args; short w1/h1 == (short) int (99.9%). Separate GPR diff at the v[] block (t2/t1/t0 vs a6/a5/a4) disappears under explain's residue replay, so it is likely stack residue/layout, not C */
 #include "symbols.h"
 
 extern int actor_getOwnerActor(int);
@@ -9,11 +9,12 @@ extern float math_fabsf(float x);
 /* FUN_00146500 0x146500, 1616 bytes */
 int FUN_00146500(unsigned short *p, char *obj)
 {
+    float fw, fh;
     char *t;
     short hit = 0;
     unsigned short a = p[0];
-    int w1 = (short)(p[1] * *(float *)(obj + 0x90));
-    int h1 = (short)(p[2] * *(float *)(obj + 0x90));
+    short w1 = p[1] * *(float *)(obj + 0x90);
+    short h1 = p[2] * *(float *)(obj + 0x90);
     short w2 = p[3] * *(float *)(obj + 0x90);
     short h2 = p[4] * *(float *)(obj + 0x94);
     short flag = *(short *)(p + 5);
@@ -26,13 +27,13 @@ int FUN_00146500(unsigned short *p, char *obj)
     qw = *(unsigned char *)(t + 0x357) * *(float *)(t + 0x90);
     qh = *(unsigned char *)(t + 0x358) * *(float *)(t + 0x94);
     if (*(unsigned char *)(obj + 0x8c) & 2)
-        x = *(short *)obj + *(float *)(obj + 0x90) * w1;
+        x = *(short *)obj + (fw = w1) * *(float *)(obj + 0x90);
     else
-        x = *(short *)obj - *(float *)(obj + 0x90) * w1;
+        x = *(short *)obj - (fw = w1) * *(float *)(obj + 0x90);
     if (*(unsigned char *)(obj + 0x8c) & 1)
-        y = *(short *)(obj + 2) + *(float *)(obj + 0x94) * h1;
+        y = *(short *)(obj + 2) + (fh = h1) * *(float *)(obj + 0x94);
     else
-        y = *(short *)(obj + 2) - *(float *)(obj + 0x94) * h1;
+        y = *(short *)(obj + 2) - (fh = h1) * *(float *)(obj + 0x94);
     {
         short tx, ty;
         if (*(unsigned char *)(t + 0x8c) & 2)
