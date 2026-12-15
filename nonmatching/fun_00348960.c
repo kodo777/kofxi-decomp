@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.9%: unsigned char cur = g_1dedd90+4 declared before the if is still best. Parked phase 2 tried: int cur + (unsigned char)cur at the call (93.9, 392 bytes, same entry order), (unsigned char)(g_1dedd90+4) inline in the call (86.2: g load sinks after the if), cur assigned after the if (86.2, same). Left: entry order (target D_3D58D0 addr first, then g_1dedd90, then g_3d4068) + andi a1 in beqz delay slot, and the dead andi 0x2000 after the 0x4000 block's b */
+/* NON-MATCHING best attempt: best 94.9%: unsigned char cur before the if + else-if is still best. Parked tier 20261215 tried: early return in the 0x4000 block instead of else (94.9, identical code: the dead andi 0x2000 copy still missing), ternary name + (unsigned char)(g+4) inline in the call (84.0: branch before g load, 400 bytes), int cur through a cast prototype with unsigned char param (91.1, becomes jalr). Left: entry order (D_3D58D0 addr first, then g_1dedd90, then g_3d4068), andi a1 in the beqz delay slot, dead andi 0x2000 after the 0x4000 block's b */
 #include "symbols.h"
 
 struct Ent348 { int a; char pad[0x24]; };
