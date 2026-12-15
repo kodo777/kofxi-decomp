@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.3%: (90.7->96.6->98.3) #pragma opt_unpromotetypes on at file top (+5.9) and the random-pick block written with q=perm[r] and q[0..2] used directly (no a/b/c locals) (+1.7; pick block now identical). Remaining: (1) 3x 'MEMB(...) = t->step | s0': target lb a2,0x1(s1), ours lbu under unpromotetypes; '(int)t->step | s0' no change, next try a signed char/int local or s0 typed signed char, or push/pop the pragma off around these statements; (2) prologue btn[] init: target lui a1 for btn1, lh btn0->t1, lh btn1->t0, then sh both; ours interleaves sh after each lh; (3) btn-scan loop regs t1-t3 vs ours a5-a7 (regs 8-11 vs 12-15) */
+/* NON-MATCHING best attempt: best 99.8%: CODE MATCHES (only reloc-name diffs @11/@13 vs D_0035DC58/DC60), image differs only because the unit does not own its local-array templates: next step is just 'fn.py start 0x13a500 --rodata 0x35DC58 <end>' (btn@DC58, col@DC60, perm@DC70; end ~0x35DC84, check next symbol) and fn.py check. Fixes this run (98.3->99.8): MEMB as stride view '((signed char *)((char *)&g_sides[0].member[0].m10 + i*sizeof(Side)))[c*sizeof(member)]' gives target lb (volatile signed char read of t->step still gave lbu: load signedness follows the store type); declaring 'int s0 = 0;' before 'unsigned short btn[3]' (after s2,t,v3,n) fixed the prologue lh/sh order without rotating s-regs. a4-a7 vs t0-t3 diffs are objdiff naming only. */
 #pragma opt_unpromotetypes on
 #include "symbols.h"
 #include "../include/scene.h"
@@ -22,17 +22,17 @@ extern void FUN_0014e3f0(int, int);
 
 #define SLOT(i, n) (((unsigned char *)((char *)&g_sides[0].b28 + (i) * sizeof(Side)))[n])
 #define SLOTP(i, n) (((unsigned char (*)[sizeof(Side)])&g_sides[0].b28)[i][n])
-#define MEMB(i, c) (g_sides[i].member[c].m10)
+#define MEMB(i, c) (((signed char *)((char *)&g_sides[0].member[0].m10 + (i) * sizeof(Side)))[(c) * sizeof(g_sides[0].member[0])])
 
 /* FUN_0013a500 0x13A500, 2288 bytes */
 void FUN_0013a500(PickObj *obj)
 {
-    unsigned short btn[3] = { 0x200, 0x500, 0x700 };
     unsigned short s2;
     PickTask *t;
     unsigned short v3;
     int n;
     int s0 = 0;
+    unsigned short btn[3] = { 0x200, 0x500, 0x700 };
     unsigned char col[3][3] = { {0,0,0}, {0,1,0}, {1,2,0} };
     unsigned char perm[6][3] = { {0,1,2}, {0,2,1}, {1,0,2}, {1,2,0}, {2,0,1}, {2,1,0} };
 
@@ -95,7 +95,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x100) && !(t->mask & 1)) {
                     if (btn[last] & 0x100) {
                         SLOTP(t->side, t->step) = col[last][0];
-                        MEMB(t->side, col[last][0]) = (int)t->step | s0;
+                        MEMB(t->side, col[last][0]) = t->step | s0;
                         t->mask |= 1;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -105,7 +105,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x200) && !(t->mask & 2)) {
                     if (btn[last] & 0x200) {
                         SLOTP(t->side, t->step) = col[last][1];
-                        MEMB(t->side, col[last][1]) = (int)t->step | s0;
+                        MEMB(t->side, col[last][1]) = t->step | s0;
                         t->mask |= 2;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
@@ -115,7 +115,7 @@ void FUN_0013a500(PickObj *obj)
                 if ((s2 & 0x400) && !(t->mask & 4)) {
                     if (btn[last] & 0x400) {
                         SLOTP(t->side, t->step) = col[last][2];
-                        MEMB(t->side, col[last][2]) = (int)t->step | s0;
+                        MEMB(t->side, col[last][2]) = t->step | s0;
                         t->mask |= 4;
                         FUN_0014e3f0(0x126, 0);
                         t->step = t->step + 1;
