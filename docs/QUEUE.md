@@ -1906,7 +1906,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1894 | 0x18e360 | actor_getCharBattleTableEntry | 160 | rest | calls1 | actor_getCharBattleTable | matched | src/fun_0018db40.c |
 | 1895 | 0x190c80 | hud_sideGaugeBarsTask | 160 | rest | calls2 | 0018f8d0 001900c0 | matched | src/fun_00190c80.c |
 | 1896 | 0x193de0 | actor_queueCollision | 160 | rest | calls1 | side_getMemberActor | matched | src/fun_00193de0.c |
-| 1897 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | actor_getAnimAttrType | parked | parked tier 20261127-082030: 99.8% (register 2/40) -> permuter / batch note: best 99.8%: goto-fail form with 'switch (t & 0xF0) { case 0x20: r = 1; break; }' instead of if((t&0xF0)==0x20) r=1 gives the beql+daddiu s0 flag (95.8 -> 99.8%); only left: slti v0,v0,14/bnezl v0 vs target slti at/bnezl at for the a1 test. Tried for that: 'return -1' (worse, reorders), switch a1 cases 15..28 (worse), '!(x>=14)' (same 99.8). int r loses beql. untried: a1 test via temp, int/signed a1 param, a1 test placed in the switch form, permuter |
+| 1897 | 0x1956d0 | FUN_001956d0 | 160 | rest | calls1 | actor_getAnimAttrType | matched | src/fun_001956d0.c |
 | 1898 | 0x1978b0 | actor_applyAllPushes | 160 | rest | calls1 | actor_applyPush | matched | src/fun_001978b0.c |
 | 1899 | 0x19c060 | gfx_stepUploadMesImage | 160 | rest | calls2 | file_getLoadStatus 0019c130 | matched | src/fun_0019c060.c |
 | 1900 | 0x19ee70 | side_registerStreakRank | 160 | rest | calls1 | menu_findStreakRank | matched | src/fun_0019ee70.c |
