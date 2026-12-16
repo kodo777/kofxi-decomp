@@ -170,6 +170,12 @@ doc_strays pre-flight
 finish_done pre-flight
 python3 -I scripts/fn.py recover | grep -v '^recovered 0 ' | tee -a "$SUMMARY"
 python3 -I scripts/fn.py inflight restore | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"   # an item cut off by a signal (run_item restores the others at once): row back exactly as it was
+# the restore puts config/cfiles.tsv and config/splat.yaml back, but build/slps.ld is only rewritten by `make split`: a unit the cut-off agent had
+# started (fn.py start) would stay in the link and `make verify` would fail (2026-12-16, 0x14AAF0). Re-split whenever the split config is newer.
+if [ ! -e build/split.stamp ] || [ config/cfiles.tsv -nt build/split.stamp ] || [ config/splat.yaml -nt build/split.stamp ]; then
+  say "pre-flight: config/cfiles.tsv or config/splat.yaml is newer than the last split (an interrupted item's unit was reverted): make split"
+  make -s split > "logs/$STAMP-preflight-split.txt" 2>&1 || say "pre-flight: make split FAILED (logs/$STAMP-preflight-split.txt)"
+fi
 for a in $(python3 -I scripts/fn.py interrupted); do python3 -I scripts/fn.py requeue "$a" | sed 's/^/pre-flight: /' | tee -a "$SUMMARY"; done
 if [ -s build/park_pending.tsv ]; then say "pre-flight: park-pending:"; cut -f1 build/park_pending.tsv | sed 's/^/    /' | tee -a "$SUMMARY"; python3 -I scripts/fn.py park-pending | tee -a "$SUMMARY"; fi
 # struct aliases (scripts/structguard.py, ranges from include/*.h): an interrupted attempt's uncommitted alias rows are dropped (logged); a COMMITTED
