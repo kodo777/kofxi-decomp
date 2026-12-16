@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.7%: 87.8->88.5 by explicit int *p pointer in the 0x10 loop and declaring src/dst before the counter in 0x20 (fixed s0/s1 and a1/a2 there); 88.5->89.7 by 'int st = g_415958; unsigned char ps;' declared first, switch(st), ps = g_settings.playStyle hoisted before the case-0 loop (dispatch now a2/a1/a0 like target). Remaining: case-0 store scheduling/regs (target 1=a3, 0xff=a2, 3=a1, ps=a0, loop t0/t1 v0; ours v0/a3/a1/.. with v1) and the 0x20 loop counter daddu a0 placed 3 slots later - permuter candidate */
+/* NON-MATCHING best attempt: best 89.8%: 89.7->89.8 by making the ten case-0 byte globals (g_4159a0..b8) volatile in the unit: stores now in source order like target. Remaining: constant colouring in case 0 - target 1=a3, 0xff=a2, 3=a1, ps=a0; ours 1=v0 because its CSE temp n50 has degree 28 >= k=25 so it is coloured first. Tried: reading g_settings.playStyle directly in the loop (90.5% but dispatch reg a1 vs a2, 1 still v0); #pragma opt_propagation off (83.7%, code grows). Next: find what extends the 1-constant's live range (fallthrough into case 0x10?) or permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_CharaSelectDirectorLoop FUN_00131480_shared_h
 #define snd_cancelAfsRead FUN_0014bd10_shared_h
@@ -11,8 +11,8 @@
 #undef gfx_requestTexUploadStub
 
 extern int           g_415958;
-extern unsigned char g_4159a0, g_4159a1, g_4159a2, g_4159a3, g_4159a9, g_4159aa;
-extern unsigned char g_4159a8, g_4159b0, g_4159b1, g_4159b8;
+extern volatile unsigned char g_4159a0, g_4159a1, g_4159a2, g_4159a3, g_4159a9, g_4159aa;
+extern volatile unsigned char g_4159a8, g_4159b0, g_4159b1, g_4159b8;
 extern int           g_4159c0[];
 extern int           g_415608;
 typedef struct T610 { int a, b, c; } T610;
