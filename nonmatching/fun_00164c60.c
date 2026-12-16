@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 82.8%: unsigned short return type adds the target's andi in the final return delay slot (82.4 -> 82.8). Tried and worse: #pragma no_branch_likely (optsweep hint) 77.3%, target uses bnel/beql/bnezl so the hint is wrong; early-return 'if (!(j < hi-lo)) return 0' + while((e=q[0])!=0xffff) with hit=0 inside + u16 r 73.5% (regs shift s1/s2->s0/s1, c moves to s7). Still left: target computes hi-lo and base+hi eagerly before the j<cnt test (sw base@0xc0, sq 0xa0/0xb0); ours computes them lazily; e==0xffff break should be beql s7++. Untried: goto-shaped loops, permuter */
+/* NON-MATCHING best attempt: best 97.2%: early return 'if (j >= n) return 0' with locals n=hi-lo, tbl=base+hi computed before it, and hit=0 after the 0xffff break test (82.8 -> 97.2: target's eager spills and beql s7++ now right). Left: base spilled sw/lw @0xc0 in target but sq/lq in ours; n/tbl spill slots swapped (target n@0xa0 tbl@0xb0; swapping their declaration order changed nothing); target 'slt at' for j>=n where ours uses v0; addiu s8,sp,0xd0 scheduled 2 words later in target. Tried and worse: hi-lo/base+hi inline (CSE temps) 86.6%. Untried: base as int/unsigned (sw spill), n as unsigned short/unsigned, permuter (near-miss register/spill only) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_getCancelCondition FUN_00164ea0_shared_h
 #define actor_getSlotCancelCondition FUN_001651b0_shared_h
@@ -19,6 +19,8 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
     unsigned char *base;
     unsigned char *s0;
     unsigned short lo, hi;
+    unsigned char *tbl;
+    int n;
     int t[3];
     int i;
     int *tp;
@@ -34,7 +36,12 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
     lo = *(unsigned short *)base;
     hi = *(unsigned short *)(base + 2);
     s0 = base + lo;
-    if (j < hi - lo) {
+    n = hi - lo;
+    tbl = base + hi;
+    if (j >= n) {
+        return 0;
+    }
+    {
         unsigned char v = s0[j];
         t[0] = ((v >> 4) & 0xf) + 0x40;
         t[1] = ((v >> 4) & 0xf) * 4;
@@ -45,16 +52,17 @@ unsigned short FUN_00164c60(unsigned char *a, unsigned short b, int c)
         tp = t;
         for (i = 0; i < 3; i++, tp++) {
             unsigned short *q;
-            if (!(*tp < hi - lo)) {
+            if (!(*tp < n)) {
                 return 0x8000;
             }
-            q = (unsigned short *)(base + *(unsigned short *)(base + hi + *tp * 2));
+            q = (unsigned short *)(base + *(unsigned short *)(tbl + *tp * 2));
             for (;;) {
                 unsigned short e = q[0];
                 unsigned short arg;
-                int hit = 0;
+                int hit;
                 if (e == 0xffff) break;
                 arg = q[1];
+                hit = 0;
                 q += 2;
                 if (e < 0x51) {
                     unsigned char x = s0[e];
