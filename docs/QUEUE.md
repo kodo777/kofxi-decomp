@@ -1621,7 +1621,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1609 | 0x161e10 | fx_paramStep | 112 | rest | calls1,fpu | math_fixed16ToFloat | matched | src/fun_00161e10.c |
 | 1610 | 0x161ed0 | aft_createCtrlTask | 112 | rest | calls1,rodata1 | task_create | matched | src/fun_00161ed0.c |
 | 1611 | 0x1664f0 | actor_pollCmdSlots | 112 | rest | calls1 | actor_isCmdSlotWaiting | matched | src/fun_001664f0.c |
-| 1612 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 actor_isMoveSealed | failed | best 99.8% (saved). retry2 tried: ushort r + early return (34%), if/else r=0 (95.2%), if(r){if(call)r=0;}else return 0; return r (95.6%: first beqzl v0=0 now MATCHES, but inner if becomes beqzl v0,+move v0,s0 instead of beqz/nop/move s0,zero). Combine: need else-return outer with a non-likely inner branch (try temp for call result, or r as ushort in that shape) |
+| 1612 | 0x168470 | FUN_00168470 | 112 | rest | calls2 | 00164c60 actor_isMoveSealed | matched | src/fun_00168470.c |
 | 1613 | 0x16fe30 | actor_enterStateClearFlags270 | 112 | rest | calls4 | 00141b90 actor_clearStateEntryFlags actor_resetBranchContact | matched | src/fun_0016fe30.c |
 | 1614 | 0x1732c0 | pad_clearSlotFlags | 112 | rest | calls1 | pad_slotAccessStub | matched | src/fun_001732c0.c |
 | 1615 | 0x173ac0 | actor_initSpriteLayers | 112 | rest | calls2 | actor_resetSpriteLayer actor_initSpriteLayer | matched | src/fun_00173ac0.c |
