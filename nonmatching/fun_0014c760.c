@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.3%: if (g) instead of 0.0f != g fixes c.eq.s operand order (93.2->93.3). Remaining: only the 128.0f*g -> ushort block (target lui 0x4f00 after mtc1/mul, lw a1,f414c in bc1t delay slot, ours bc1tl + late lw v0). Tried with no change: int a = s->f414c temp before the conversion; inline (unsigned short)(unsigned short)(128.0f*g) in the call arg; g != 0.0f. Next: v as int/unsigned int, a different f414c member type (unsigned/short view), pragma/permuter */
+/* NON-MATCHING best attempt: best 99.9%: fixed the 128.0f*g block with 'j = s->f414c; j += (unsigned short)(128.0f * g) - 128; FUN_001ba088(*h, j);' (load before conversion -> lw a1 in bc1t slot, 93.3->99.9). Inline arg and a static inline helper gave no change. Only remaining diff (attempt limit hit, unverified): first test reads 0x419F04 = g_slots[0].f4144, ours g_slots[1].f4144 -> change the index [1] to [0] in the first if; should be a full match */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define snd_calcStagePan FUN_0014d660_shared_h
 #define snd_calcPanGain FUN_0014d7d0_shared_h
@@ -66,8 +66,9 @@ int FUN_0014c760(void)
                             if (*fl & 0x20000000) {
                                 g = snd_calcPanGain(f);
                                 if (g) {
-                                    v = 128.0f * g;
-                                    FUN_001ba088(*h, s->f414c + (v - 128));
+                                    j = s->f414c;
+                                    j += (unsigned short)(128.0f * g) - 128;
+                                    FUN_001ba088(*h, j);
                                 }
                             }
                         }
