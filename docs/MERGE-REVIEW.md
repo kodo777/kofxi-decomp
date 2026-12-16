@@ -84,7 +84,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1731C0-0x173330 | 3 | pad | pad_clearUnflaggedHoldTimes .. pad_clearSlotFlags | - | - |
 | 0x1738A0-0x173C20 | 6 | actor | actor_resetDrawQueue .. actor_copySpriteLayer | - | - |
 | 0x174C70-0x175160 | 3 | hud | hud_drawEntryPrompts .. hud_drawGameEntryPrompts | - | - |
-| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | 0x175160-0x175E70 not all matched | - |
+| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | 0x175160-0x175E70 all matched | - |
 | 0x1762F0-0x176930 | 13 | result | result_resetState .. result_createTask | - | - |
 | 0x1769B0-0x176DB0 | 7 | result | result_freeHeapPtr .. result_checkUsesClearMesData | 0x1769F0-0x176AB0 all matched | - |
 | 0x177350-0x1775A0 | 3 | result | result_getNextReadIndex .. result_onUnpackDone | 0x176DB0-0x178560 not all matched | - |
