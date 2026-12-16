@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.7%: opt_unpromotetypes pragma around helper+function applied (93.2 -> 93.7%, ours 1728 vs 1720 bytes). Every u16 loop (1,2,2b,3,4,drawBtn) still keeps the andi'd copy of the counter in the s-reg and computes j+1 from it (copy-propagates j -> (u16)j); target keeps raw j in s3, n in s2, andi into a temp at each use. Tried with no change at all: plain j instead of (j & 0xffff) everywhere (CW normalises both), static inline drawPrev/drawNext(struct L33 *, unsigned short k) helpers for loops 3/4. Untested: int counter with j=(unsigned short)(j+1) and (unsigned short)j at uses, drawBtn(int i), counter declared per block / different decl order of j,n,i [2026-12-13: FUN_0033c460(PORT_ONLY(0)): the original passes nothing (garbage a0); score unchanged] */
+/* NON-MATCHING best attempt: best 98.2%: int i,j counters with (unsigned short) casts at every use and j=(unsigned short)(j+1) (94.2 -> 95.3%: target keeps raw j/i in s3/s2, andi at each use), i=j init in loop 1, a separate unsigned short k for the switch draw index plus j++ before i++ in loops 1/2b (95.3 -> 98.2%). Left: g_1dde8a0 sits in a1 (target a0) in the a/b condition chain and target has one extra 'andi v1,a0,2' there (b recomputed, not CSE'd: try g_1dde8a0 & 2 inline at its second use, which also fixes all the +4 branch offsets); loop 1 j=1 is daddiu in target (addiu ours); one extra nop at word 218 (loop 2b entry); loop 4 bound compares t-g_1dde8c8 with regs swapped (slt at,v1,v0). */
 #include "symbols.h"
 #include "port.h"
 
@@ -34,7 +34,8 @@ static inline void drawBtn(unsigned short i)
 void FUN_0033bb40(struct L33 *p, unsigned char flag)
 {
     unsigned char pct;
-    unsigned short i, j, n, x, y;
+    unsigned short n, x, y;
+    int i, j;
     unsigned int m = (unsigned int)g_9bda70 % 30;
     pct = (m * 255) / 30;
 
@@ -61,15 +62,16 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         else v = 37;
         gfx_drawUiPart(D_3D30B0 + (v & 0xffff) * 12, 304, 24);
     } else {
+        unsigned short k;
         switch (g_1dde8a0 & 0x3f00) {
-        case 0x100: j = 31; goto draw;
-        case 0x200: j = 33; goto draw;
-        case 0x400: j = 30; goto draw;
-        case 0x800: j = 32; goto draw;
-        case 0x1000: j = 34; goto draw;
-        case 0x2000: j = 35; goto draw;
+        case 0x100: k = 31; goto draw;
+        case 0x200: k = 33; goto draw;
+        case 0x400: k = 30; goto draw;
+        case 0x800: k = 32; goto draw;
+        case 0x1000: k = 34; goto draw;
+        case 0x2000: k = 35; goto draw;
         default:
-            j = 36;
+            k = 36;
             if (!(flag & 0xff)) {
                 /* the original passes no argument: FUN_0033c460 gets whatever gfx_drawUiPart left in a0 (it compares the low
                    byte with a table); the port passes 0, as FUN_0033d070's default case does */
@@ -77,7 +79,7 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
             }
             flag = 1;
         draw:
-            gfx_drawUiPart(D_3D30B0 + (j & 0xffff) * 12, 304, 24);
+            gfx_drawUiPart(D_3D30B0 + k * 12, 304, 24);
             break;
         case 0:
             gfx_drawUiPart(D_3D30B0 + 0x1bc, 304, 24);
@@ -89,32 +91,32 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
         practice_drawInputIcon((unsigned char)g_1dde8a0, 352, 48, 1);
         j = 1;
         if (g_1dde888 != 0) {
-            i = 1;
+            i = j;
             do {
-                practice_drawInputIcon(g_3d33b8[(&g_1dde890)[i]], j * 16 + 352, 48, 1);
-                i = i + 1;
-                j = j + 1;
+                practice_drawInputIcon(g_3d33b8[(&g_1dde890)[(unsigned short)i]], (unsigned short)j * 16 + 352, 48, 1);
+                j = (unsigned short)(j + 1);
+                i = (unsigned short)(i + 1);
             } while (i < 6);
         } else {
             i = 0;
             do {
-                int t = g_1dde8a0 & D_3D33A8[i];
+                int t = g_1dde8a0 & D_3D33A8[(unsigned short)i];
                 if (t) {
-                    practice_drawInputIcon(t & 0xffff, j * 16 + 352, 48, 1);
-                    j = j + 1;
+                    practice_drawInputIcon(t & 0xffff, (unsigned short)j * 16 + 352, 48, 1);
+                    j = (unsigned short)(j + 1);
                 }
-                i = i + 1;
+                i = (unsigned short)(i + 1);
             } while (i < 6);
-            i = j;
+            i = (unsigned short)j;
             if (i < 6) {
                 do {
-                    practice_drawInputIcon(0, j * 16 + 352, 48, 1);
-                    i = i + 1;
-                    j = j + 1;
+                    practice_drawInputIcon(0, (unsigned short)j * 16 + 352, 48, 1);
+                    j = (unsigned short)(j + 1);
+                    i = (unsigned short)(i + 1);
                 } while (i <= 5);
             }
         }
-        gfx_drawUiPart(D_3D30B0 + 0xfc, (((j & 0xffff) + 1) & 0xffff) * 16 + 336, 48);
+        gfx_drawUiPart(D_3D30B0 + 0xfc, (((unsigned short)j + 1) & 0xffff) * 16 + 336, 48);
     }
     gfx_drawUiPart(D_3D30B0 + 0x1c8, 272, 24);
     gfx_drawUiPart(D_3D30B0 + 0x1d4, 336, 24);
@@ -127,8 +129,8 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - j], 280 - j * 16, 32, 0);
-            j = j + 1;
+            practice_drawInputIcon(p->e[g_1dde8c8 - 1 - (unsigned short)j], 280 - (unsigned short)j * 16, 32, 0);
+            j = (unsigned short)(j + 1);
         } while (j < n);
     }
     {
@@ -141,8 +143,8 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     j = 0;
     if (n > 0) {
         do {
-            practice_drawInputIcon(p->e[g_1dde8c8 + j + 1], j * 16 + 344, 32, 0);
-            j = j + 1;
+            practice_drawInputIcon(p->e[g_1dde8c8 + (unsigned short)j + 1], (unsigned short)j * 16 + 344, 32, 0);
+            j = (unsigned short)(j + 1);
         } while (j < n);
     }
     gfx_drawUiPart(D_3D30B0 + 0xc0, 16, 32);
@@ -154,8 +156,8 @@ void FUN_0033bb40(struct L33 *p, unsigned char flag)
     }
     j = 0;
     do {
-        drawBtn(j);
-        j = j + 1;
+        drawBtn((unsigned short)j);
+        j = (unsigned short)(j + 1);
     } while (j < 10);
 }
 #pragma pop
