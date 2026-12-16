@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.0%: FOLD SOLVED: 'if (g_9cb280) { ty = y*16+0x7100; ty = (((ty-0x8000)*448)/480+0x8000)&~0xf; } else ty = y*16+0x7100;' (two statements on the same var) keeps addiu +0x7100 then -0x8000 like target (84.3->85.0%, 1672 of 1688 bytes); pre-assigning ty before the if also unfolds but loses the else recompute (82.3%). sx1=x1*16+0x6c00 moved after the first ty block. Remaining 4 words: tail scratchpad stores - target has its own lui 0x7000 per access (5 luis: value + sq/sw for 0x190 and 0xc0, sq190,sw190,sq c0,sw c0 interleaved). Using extern __int128 g_70000190/g_700000c0 (symbols.h) gives the separate luis (1692 bytes, 84.1%) but (int)g_70000000 as value adds addiu %lo: next try literal 0x70000000 as value with the symbol stores, and check the sq/sw order. Also header GIF block p[] sd order/regs differ (s0-s2 consts). */
+/* NON-MATCHING best attempt: best 85.8%: tail now same size (1688 bytes) using symbol stores 'g_70000190 = 0; *(int *)&g_70000190 = 0x70000000; g_1dc0370 += 4; g_700000c0 = 0; *(int *)&g_700000c0 = 0x1000000c;' (literal value, g+=4 moved between the pairs: 85.0->85.8%). Now ours emits the c0 pair, lw g, then the 190 pair: the reverse of target (190 pair, lw g, c0 pair): next try writing the c0 pair first in source (c0; g+=4; 190). volatile literal pointers do not split the shared lui 0x7000 (no change). Rest is register colouring (fy/fx lwc1 order, header GIF p[] sd regs s0-s2). */
 #include "symbols.h"
 
 extern void FUN_0010cee0();
@@ -123,11 +123,11 @@ void FUN_0031d8f0(T31d8 *a)
         g_1dc0370[2] = -22477;
         g_1dc0370[3] = 0;
     }
-    *(__int128 *)0x70000190 = 0;
-    *(int *)0x70000190 = 0x70000000;
-    *(__int128 *)0x700000c0 = 0;
-    *(int *)0x700000c0 = 0x1000000c;
+    g_70000190 = 0;
+    *(int *)&g_70000190 = 0x70000000;
     g_1dc0370 += 4;
+    g_700000c0 = 0;
+    *(int *)&g_700000c0 = 0x1000000c;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_700000c0);
     while (*(volatile int *)0x1000a000 & 0x100) ;
