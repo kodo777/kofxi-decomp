@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: with pragma opt_dead_assignments off before the function (98.4 to 99.8) and fl = w0 & 0x4000 assigned between the w0 and w1 reads (99.8 to 99.9; fixes fl in a1, w1 a0, w2 v1). Only diff left: word 79 'and v0,v1,v0' (target) vs 'and v0,v0,v1' in mask2 = msk & pad_toDirBitInput(e->code). Tried: swapped C operands (no change); mask2 = call then mask2 &= msk (fixes operand order but adds andi zext, 98.8); mask2 = msk then mask2 &= call (frame +0x10, worse); no fl variable (worse). Next: int temp for the call result, msk as unsigned short or unsigned int, or permuter (register only). */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define pad_getDirectionSubMotion FUN_00167670_shared_h
 #define pad_getLastSlotDirection FUN_00171f40_shared_h
@@ -33,6 +32,7 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
     int n = *p;
     int i, cnt;
     unsigned short mask2;
+    unsigned short cv;
     unsigned char done = 0;
     unsigned short *sub;
     t = (HistBuf *)((char *)g_padSlots + a * 0x22e);
@@ -53,7 +53,8 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
                 }
                 idx = (t->pos - (used + off) + 64) % 64;
                 e = (HistEnt *)((char *)t + idx * 4);
-                mask2 = msk & pad_toDirBitInput(e->code);
+                cv = pad_toDirBitInput(e->code);
+                mask2 = cv & msk;
                 if (m == 0 && mask2 == m) {
                     hit = 1;
                     s5 -= e->len;
