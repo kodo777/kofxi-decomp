@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 79.8%: key finding: target's s0 spill comes from a11 being held in v0 from the W(0x7C) store across the 1st CV if to W(0xAC) (then reloaded from 56(sp) for s), which leaves no free temp for the CV; ours reloads a11 after the if. Tried (all 79.8%, unchanged): local copy 'int d=a11' for 0x7C/0xAC (CW copy-propagates back to the stack load), 'register int d', W(0xAC)=W(0x7C) (no cross-block store forwarding: emits lw 0x7c(b)). Next: make a11 live across the if some other way (pass it through the if/else, e.g. assigned inside both branches, or a10/a11 loaded into locals at a different point), and a10 loaded late into t4 after the Q(0x50) constant */
+/* NON-MATCHING best attempt: best 79.8%: a11 must stay in v0 from the W(0x7C) store across the 1st CV if to W(0xAC) (forces target's s0 spill); CW reloads stack param a11 per block. Tried this round: a 4th use of a11 (s written as two (a11<<5)/128 expressions: 71.1%, still per-block reloads), stores straight to g_1dde510 without b (47.0%, absolute %lo addressing per store), non-register char *b + 'W(0x7C) = d = a11; W(0xAC) = d' (79.8%, d copy-propagated to a reload). Earlier: int d / register int d / W(0xAC)=W(0x7C). Untried: a11 passed through both if branches, changing a11's type (e.g. a struct/long long stack arg), permuter */
 /* FUN_0032ee30: GS packet builder at 0x1dde510 (group B) */
 #include "symbols.h"
 
@@ -17,7 +17,8 @@ extern __int128 g_1dde690;
 void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
-    register char *b = (char *)&g_1dde510;
+    char *b = (char *)&g_1dde510;
+    int d;
     int u;
     register int x;
     int y;
@@ -45,7 +46,7 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x50) = 0x60AB400000008001LL;
     Q(0x58) = 0x513513LL;
     W(0x78) = a10;
-    W(0x7C) = a11;
+    W(0x7C) = d = a11;
     if (g_9cb280) {
         x = a1 * 16 + 0x7000;
         v = CV(x);
@@ -53,7 +54,7 @@ void FUN_0032ee30(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
         x = a1 * 16 + 0x7000;
         v = x;
     }
-    W(0xAC) = a11;
+    W(0xAC) = d;
     W(0x84) = v;
     W(0x88) = -22477;
     W(0x8C) = 0;
