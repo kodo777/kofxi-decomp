@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: registers FIXED: under '#pragma opt_propagation off' copy all params at the top in order 'int b=a1; int d=a3; H *h=a0;' and use only the copies -> s4=a1,s3=a3,s2=a0 exactly (a coalesced copy takes the copy's creation number, so h created last gets the lowest reg; b/d alone or h alone did nothing). Remaining: beqzl delay 'move v0,zero' (target) vs 'move v0,s1' = the return shape, not colouring (rule not broken). Next: keep this code and try 'if (v) {...; return v;} return 0;' or a result var r=0. No effect: register on a0, opt_common_subs off, early 'if(v==0) return 0' (89.1%). */
 /* NON-MATCHING best attempt: best 99.4%: lead: 'char *d = a0->data;' hoisted to the top gives target s4=a1,s3=a3 (then d=s1,v=s2 and an early addiu, 93.3%), so a0's live range decides the colouring. No gain: late copy 'H *h = a0' (also under opt_propagation off), static inline helper for the task setup, a0->data store last, 'if (v==0) return 0;' (89.1%). Register-only: permuter */
 #include "symbols.h"
 
@@ -32,6 +31,8 @@ void *FUN_001985d0(H1985d0 *a0, int a1, void *a2, int a3)
         *(int *)(p + 16) = b;
         *(int *)(p + 24) = d;
         g_9baf65 = 0;
+    } else {
+        return 0;
     }
     return v;
 }
