@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: declsweep 2026-12-11: declaration order swap0 gives 84.66% (was 84.42% as saved); best 84.4% (saved, peephole on). Parked retry 2026-11-26, 3 attempts with #pragma peephole off: 78.5%, same size. Peephole off leaves a redundant second dsll32/dsra32 pair on p (target has one), so the saved code is better. *(int*)p drops the sext entirely; (long long)p gives two. Swapping the 0x8001|hi<<32 operands changed nothing. Symbols g_700000c0/g_70000160 give the per-access lui shape but relocated (target is unrelocated); volatile literal casts still CSE one lui. Still open: p a7 vs s5, h in a1 vs a0 (0x1c0/0x280 rematerialised before FUN_0010cee0), h[1] stored before h[0] */
+/* NON-MATCHING best attempt: best 84.7%: target is 8 bytes longer: the FUN_0010cee0 args reuse the loop-hoisted a1=0x1c0/a2=0x280 (no li) while all four post-loop 0x7000 luis stay separate (ours CSEs them to one and rematerialises the args). Tried 2026-12-16 (no change, byte-identical output each): locals width/height shared by loop and call (constant-propagated away), volatile casts on all four post-loop stores, post-loop stores+call in an inline helper taking (h,w). Untried: post-loop block as a real non-inline-expanded macro/asm-free form that defeats lui CSE, -O level pragma on the tail */
 #include "symbols.h"
 
 /* FUN_0031e820 0x31e820, 512 bytes */
@@ -45,4 +45,3 @@ void FUN_0031e820(void)
     FUN_00102810(g_9be688, &g_700000c0);
     while (*(volatile unsigned int *)0x1000a000 & 0x100) ;
 }
-
