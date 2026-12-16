@@ -753,7 +753,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 741 | 0x198080 | file_getLoadStatus | 192 | leaf | - |  | matched | src/fun_00198080.c |
 | 742 | 0x20d850 | FUN_0020d850 | 192 | leaf | - |  | matched | src/fun_0020d850.c |
 | 743 | 0x323ba0 | director_setQuadUv | 192 | leaf | fpu |  | matched | src/fun_00323ba0.c |
-| 744 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | failed | best 98.4%: min(a,b) select; target defaults to b(f0) and bc1tl overrides with a(f2); ours defaults a and bc1fl. tried ternary both orders, if-assign (nop, 96.7%), if/else (87.9%), local decl order |
+| 744 | 0x3410b0 | FUN_003410b0 | 192 | leaf | fpu |  | matched | src/fun_003410b0.c |
 | 745 | 0x351510 | net_resolveColorClash | 192 | leaf | - |  | matched | src/fun_00351510.c |
 | 746 | 0x13adf0 | gfx_addSpriteEntry | 208 | leaf | - |  | matched | src/fun_0013adf0.c |
 | 747 | 0x1432f0 | bullet_isPastBackEdge | 208 | leaf | - |  | matched | src/fun_001432f0.c |
