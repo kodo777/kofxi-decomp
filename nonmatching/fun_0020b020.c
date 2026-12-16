@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 85.0%: first block rewritten like matched sibling 0x20D130 (long *p = (long *)g_1c0a480; p[0..11] with 64-bit literals 0x1000000000000004L, lo|0x2000000661310000L|(hi<<37), 0x60ab400000008001L) 83.6->85.0% (956 vs 968 bytes). Still missing: target reloads g_1c0a480 (lw t5) right after the volatile lbu g_9cb280 and stores 0x30..0x58 via t5. Tried, no reload: re-assigning p = (long *)P after the flag read (CSE'd), second half as a static inline setMode() (identical code), a long long *q local for the first 6 dwords (identical). Long long/long stores never make CW reload P; only int stores do. Next: find what kills P between sd 0x28 and 0x30 (maybe an int/pointer-typed store or a second packet pointer global), or keep the flag as a char local before the first block. Skipped the optsweep no_branch_likely hint: target uses beqzl. */
+/* NON-MATCHING best attempt: best 85.4%: second-block reload of P now reproduced with p = (long *)*(__int128 *volatile *)&P; after the flag read (85.0->85.4, the lw lands after lbu g_9cb280 as in target). Remaining: first-block scheduling/regs: ours loads P into t5 (target v1) and target builds p[4] constant as 0x61310000|(6<<32) sharing li t7,6 with p[5], then |lo, |hi<<37, |0x2000<<48. Tried p[4] = lo | 0x661310000L | (hi<<37) | 0x2000000000000000L: same OR chain as target but frame shrank 0x60->0x50 (84.0%). Next: keep volatile reload, try that split constant with p[5]=6 via a long local shared with the constant, or reorder p[4]/p[5] statements. */
 #include "symbols.h"
 
 #define P g_1c0a480
@@ -29,7 +29,7 @@ void FUN_0020b020(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     }
     p[5] = 6;
     f = g_9cb280 != 0;
-    p = (long *)P;
+    p = (long *)*(__int128 *volatile *)&P;
     p[6] = (f << 5) | (f << 6);
     p[7] = 0x14;
     p[8] = 5;
