@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.1%: XY y-coord as ternary g_9cb280 ? ((py*16+0x7100-0x8000)*0x1c0/480+0x8000)&~0xF : py*16+0x7100 gives target's beqzl + lw py in delay slot (87.5 -> 91.1%). Left: target emits addiu 0x7100 then addiu -0x8000 in the then-arm, ours folds to -0xf00 (ours 3024 vs 3056 bytes); (py+0x710)*16 form 90.1% (sll/addiu order flips), comma v=...,v-=0x8000 inside ternary loses beqzl (87.5%). Still: w16/h16/r/g/b sq-spilled (target sw), see header. Untried: a macro/inline helper taking the y value, unsigned 0x8000u, 0x7100 via separate const var. */
+/* NON-MATCHING best attempt: best 91.9%: (int)(py[n]*16+0x7100-0x8000u) in the XY then-arm keeps target's separate addiu 0x7100/addiu -0x8000 (91.1 -> 91.9; ours 3040 vs 3056 bytes). Left: r/g/b/w16/h16 still sq-spilled where target uses sw (target computes al/r/b/g straight to sw slots), GIF tag block order around g_1dc0370 differs, f8&0xffffff is dsll32/dsrl32 in target. Tried: static inline adjY() helper 82.2%, al/r/b/g as single expressions 91.7%. Untried: unsigned f8/col, r/g/b as unsigned char/short. */
 /* Rotated sprite-tile drawer; layout follows FUN_00312cb0 (nonmatching sibling) plus a 4-corner rotation. */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
@@ -63,10 +63,12 @@ float math_cosDeg(int a);
     t = g_1dc0370; \
     g_1dc0370 = t + 4; \
     t[4] = px[n] * 16 + 0x6c00; \
-    g_1dc0370[1] = g_9cb280 ? ((py[n] * 16 + 0x7100 - 0x8000) * 0x1c0 / 480 + 0x8000) & ~0xF : py[n] * 16 + 0x7100; \
+    g_1dc0370[1] = g_9cb280 ? ((int)(py[n] * 16 + 0x7100 - 0x8000u) * 0x1c0 / 480 + 0x8000) & ~0xF : py[n] * 16 + 0x7100; \
     g_1dc0370[2] = -0x57cd; \
     g_1dc0370[3] = 0;
 
+/* 91.9%: (int)(py*16 + 0x7100 - 0x8000u) keeps the target's separate addiu 0x7100 / addiu -0x8000 (91.1 -> 91.9).
+ * Tried: static inline adjY(v) helper (82.2%), r/g/b/al as one expression each (91.7%). */
 /* FUN_00313590 0x313590, 3056 bytes */
 void FUN_00313590(SprArg *a)
 {
