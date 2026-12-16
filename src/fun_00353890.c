@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.8%: fixed the delay-slot sw by writing the compares as v > 128 / v > 255 on an int temp (like matched menu_fadeOutTask; >= 129 / >= 256 materialise slti into v0/v1 and put sw before it) 98.2->98.6; dropping the optimize_for_size pragma (it moves 0.05f into rodata) 98.6->99.8. Only diff left: ours computes h = f*512.0 first (into s0) and w = f*128.0 second; target the reverse. No change from: w/h declaration order, reading g_1dfbf28 directly instead of f, h statements before w statements. Untried: short/char x/y, a double temp for f, permuter (register/order only, good candidate) [2026-12-13: task_destroy(arg) passes the task explicitly (passthrough census; score unchanged)] */
 #include "symbols.h"
 #include "challenge.h"
 
@@ -19,7 +18,8 @@ void FUN_00353890(void *arg)
     T353890 *t;
     float f;
     int v;
-    unsigned int w, h;
+    int w;
+    unsigned int h;
     int x, y;
 
     if (g_1dde810 & 8) {
@@ -62,7 +62,7 @@ void FUN_00353890(void *arg)
     f = g_1dfbf28;
     h = f * 512.0;
     y = 240 - (int)h / 2;
-    w = f * 128.0;
+    w = (int)(unsigned int)(f * 128.0);
     x = 320 - (int)w / 2;
     FUN_00302f50(x, y - 16, -22477, w, h, t->a, t->b, t->c, t->d, (unsigned char)g_1dde7e8, 0, t->e, 90);
     v = g_1dde7e8 + 8;
