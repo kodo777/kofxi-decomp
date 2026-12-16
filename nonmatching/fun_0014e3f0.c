@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.0% (3 attempts, functionally complete C): jump tables owned with --rodata 0x3dd060 0x3dd0b0; funcs.h prototypes of snd_checkSeSlotFree/snd_playBgmFromMemory hidden by #define rename so the 3-arg/full-code calls stay jal. Matched by: for(;;){if(tbl[i]==0xFFFF)break;...} table scans (91.3->93.0 with the others), 'if (sa>=384||sa==56){if(sa==56)..} else {search}' (93.0->94.0). Remaining: (1) slot-range switch on (b5>>5)&7 - target keeps start=8/0 in a register and emits start+4/+5/+10 unfolded, ours constant-folds to 12/13 (cases 1/7, 2, 8; ~50 bytes, try an inline helper or a non-constant base); (2) bit test in the rand loop is sltu/xori/bnezl in target ((mask&(1<<k))!=0 as a value), ours beqzl (tried ==0, (x!=0)==0, int bit var); (3) stageFlag==1 branch sense beql+b vs bnel; (4) prologue: sw of the address-taken actor copy lands in the first delay slot in ours; (5) the case-2 range code ('end-8' folded in target) and cnt>=7 slti at vs v0. Unnamed Actor offsets 0x135/0x59C/0x5A4 accessed by casts. */
+/* NON-MATCHING best attempt: best 96.0% (parked retry, 3 attempts): compound assignments 'start += 5; start += lo; end += 5' in the slot-range blocks stop CW constant-folding the 8/0 base (94.0 to 94.8 on case 8 alone, 96.0 applied to all; a local struct {s,e} did NOT help). Remaining: 'end = start + 4' (cases 1/7 and range2 switch) and 'end = start + 2' (cases 9/10/4) are still folded to 12 or computed differently in ours - try 'end = start; end += 4' or similar compound forms; case-8 lo/end a2 vs a3 swap (target: start=0 before lo extraction, end=0 after hi); case 1/7 start lives in s4 vs s2 in target; plus older items: rand-loop bit test sltu/xori/bnezl, stageFlag==1 branch sense, prologue sw s5 delay slot, cnt GE 7 slti at vs v0, table-scan i in a4 vs v1. */
 /* called here with the full code / three arguments: hide the narrower funcs.h prototypes */
 #define snd_checkSeSlotFree snd_checkSeSlotFree_proto
 #define snd_playBgmFromMemory snd_playBgmFromMemory_proto
@@ -312,7 +312,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             end = start + 4;
             break;
         case 1:
-            start = start + 5;
+            start += 5;
             end = start;
             break;
         case 2:
@@ -326,7 +326,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         if (hi == 1) {
@@ -428,7 +428,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         if (idx == 37 || idx == 38 || idx == 56 || idx == 62) {
@@ -505,7 +505,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         n = FUN_0014cf30(start, end + 1, e->b3);
@@ -577,7 +577,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         n = FUN_0014cf30(start, end + 1, e->b3);
@@ -649,7 +649,7 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         n = FUN_0014cf30(start, end + 1, e->b3);
@@ -725,25 +725,25 @@ int FUN_0014e3f0(unsigned int code, Actor *actor)
         end = 0;
         switch (hi) {
         case 0:
-            end = end + 5;
+            end += 5;
             break;
         case 1:
-            start = start + 5;
+            start += 5;
             end = start;
             break;
         case 2:
-            start = start + 10;
-            end = end + 5;
+            start += 10;
+            end += 5;
             break;
         default:
-            end = end + 5;
+            end += 5;
             break;
         }
         if (lo != 31) {
             if (end - start < lo) {
                 lo = end - start;
             }
-            start = start + lo;
+            start += lo;
             end = start;
         }
         n = FUN_0014cf30(start, end + 1, e->b3);
