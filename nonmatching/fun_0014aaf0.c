@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 72.4% (140 B, size matches): float m=999.0f, d=255.0f locals under #pragma push/opt_propagation off/opt_common_subs off/pop keep div.s at run time; return f - 999.0f rematerialises. opt_foldconstants off alone still folds (59.8%); opt_propagation off alone 60.7% (999 CSE'd into ft1). Left: register/schedule diffs (ours mtc1 v0,fv1/v1,fv0 swapped, 250.0f loaded earlier, f=0.0f re-mtc1 zero instead of mov.s from the compare 0). Untried: opt_common_subs off only, 250.0f as a local, mul written 250.0f*(m/d), other pragma combos (optsweep). */
+/* NON-MATCHING best attempt: best 81.2% (132 B vs 140): locals m=999,s=250,d=255,z=0 (decl order m,s,d,z) under push/opt_propagation off/opt_common_subs off/pop; f=m/d*s - tbl; if (f<z) f=z; return f-999.0f. z local gives the target's mov.s from the compare zero (72.4->81.2). Left: target mtc1s 250 late (after the table address, then nop + mul.s right before lwc1), ours does mtc1+mul.s early, so 2 nops missing; lui order 999,250,255 in target vs ours 255,999,250. Tried: 250 literal with z local 74.1%; decl order s,m,d,z 75.2%. Untried: f computed in two statements (f=m/d; f=f*s-tbl), s used via a separate temp after the load, other pragma combos. */
 #include "symbols.h"
 
 #pragma push
@@ -9,10 +9,12 @@
 int FUN_0014aaf0(void)
 {
     float m = 999.0f;
+    float s = 250.0f;
     float d = 255.0f;
-    float f = m / d * 250.0f - g_35e0e0[*(unsigned char *)&g_9cb26b & 7];
-    if (f < 0.0f) {
-        f = 0.0f;
+    float z = 0.0f;
+    float f = m / d * s -g_35e0e0[*(unsigned char *)&g_9cb26b & 7];
+    if (f < z) {
+        f = z;
     }
     return f - 999.0f;
 }
