@@ -2400,7 +2400,7 @@ segments:
       - [0x22FF70, c, fun_0032fe70]   # game
       - [0x230070, c, fun_0032ff70]   # game
       - [0x230110, c, fun_00330010]   # game
-      - [0x2301B0, asm, game_3300b0]   # game
+      - [0x2301B0, c, fun_003300b0]   # game
       - [0x230280, c, fun_00330180]   # game
       - [0x230320, c, fun_00330220]   # game
       - [0x2303F0, c, fun_003302f0]   # game

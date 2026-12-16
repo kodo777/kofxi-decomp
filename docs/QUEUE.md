@@ -774,7 +774,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 762 | 0x204050 | FUN_00204050 | 208 | leaf | - |  | matched | src/fun_00204050.c |
 | 763 | 0x309ca0 | FUN_00309ca0 | 208 | leaf | - |  | skip | VU0 macro-mode asm only (lqc2/qmtc2/vmadd/vdiv/cfc2); not expressible as plain C |
 | 764 | 0x321b50 | obj_paramLoadVelAccelMode16 | 208 | leaf | - |  | matched | src/fun_00321b50.c |
-| 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | failed | best 99.8%: only addu operand order differs (addu v1,v1,a1 vs ours addu v1,a1,v1) in the add arm; tried h2+step, step+h2, += , local temp, -= in else arm |
+| 765 | 0x3300b0 | FUN_003300b0 | 208 | leaf | - |  | matched | src/fun_003300b0.c |
 | 766 | 0x33ab40 | practice_applyGuardOption | 208 | leaf | - |  | matched | src/fun_0033ab40.c |
 | 767 | 0x12ee10 | gfx_cyclePalettes | 224 | leaf | - |  | matched | src/fun_0012ee10.c |
 | 768 | 0x141b90 | FUN_00141b90 | 224 | leaf | - |  | parked | parked tier 20261212-225500: 91.6% -> 94.3% (gain) / batch note: best 94.3%: 'i = 0;' as the first statement (before the 0xF2 store) plus 'for (; i < 13; i++)' fixed c=a1, li 3=v1, i=a3 and the slti temp v1 (was at) (91.6 -> 93.7 -> 94.3); '<= 12' made the compare use at. Left: b and the loop pointer swapped (ours b=a1/ptr=a2, target b=a2/ptr=a1), so by the colouring rule ptr must be created after b but ours creates b last (ptr is probably coalesced with the copy of b); also 'move a3,zero' is scheduled before 'addiu b' in ours, after it in target; and the remainder addu operand order. Next: move b's assignment earlier (before the stores, right after i=0, or b first then i), static inline helper taking b for the loop + tail stores, opt_common_subs off, then permuter |
