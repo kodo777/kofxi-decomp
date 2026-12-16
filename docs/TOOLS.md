@@ -479,9 +479,7 @@ the filler sees; `/0` marks an empty block), and `IGRAPH class C k K first F end
 per node (the interference graph simplify starts from) plus `IGCOST i:cost ...` (the spill costs, computed after the first
 simplify scan).
 - Delay slots: explain.py states the rule against the real lists (`[the branch target B10 has predecessors B6: one, so its first
-  instruction is MOVED ...]`). Over the 2654 matched units: 1672 conditional branch-likely copies, 2320 moves, all following
-  "one predecessor: move, two or more: copy"; in 246 copies the second predecessor is an empty block, the rest of a branch whose
-  last statement is a call (`if (c) { f(); }` before the join). 0x145130 is still open: its else block needs a second
+  instruction is MOVED ...]`). `scripts/slotcorpus.py [-j N] [--no-build] [--examples KIND]` re-measures it over the matched code (2026-12-16: 2690 units, 1726 conditional branch-likely copies, 2400 moves, 95% following "one predecessor: move, two or more: copy"; 215 do not and are not understood yet, `--examples "move preds=2 other-code"` lists them); in 371 copies the second predecessor is an empty block, the rest of a branch whose last statement is a call (`if (c) { f(); }` before the join). 0x145130 is still open: its else block needs a second
   predecessor and none of 20 shapes tried gives one (docs/LOG.md).
 - `python3 -I scripts/colorsolve.py ADDR [--src FILE] [--summary]` (agents: `fn.py colorsolve ADDR`): compiles with explain.py,
   replays BE_SimplifyGraph in Python (float32 cost/degree ratios, index-order scans, spill list from the last scanned) and checks

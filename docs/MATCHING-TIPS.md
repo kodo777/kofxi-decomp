@@ -309,7 +309,7 @@ code, not from trial and error. `python3 -I scripts/fn.py explain ADDR` explains
   that one is coloured last. More uses (or uses in a loop) of a value = coloured earlier = lower register among the callee-saved ones.
 - **Delay slot: move or copy is a predecessor count.** A conditional branch whose slot takes the target block's first instruction
   makes it branch-likely; with one way into that block the instruction is moved, with two or more it is copied and the branch skips it
-  (the original keeps a dead copy at the block start). Over 2654 matched units: 1672 copies, 2320 moves, consistent with the rule (the ~120 apparent exceptions in that count come from the tally guessing which successor is the branch target). The invisible
+  (the original keeps a dead copy at the block start). Over the 2690 matched units (2026-12-16, `scripts/slotcorpus.py`): 1726 copies, 2400 moves; 95% follow this count. The other 215 (e.g. a move into a branch-likely slot whose target has two predecessors, com_getScriptOpMoveDirection 0x13E0F0) take another fill path that is not understood yet: if the count does not explain your slot, look there. The invisible
   second way in is most often an empty block: the rest of a branch whose last statement is a call, falling into the join
   (`if (c) { f(); }` right before it). A `beq`/`beql` difference is the same decision.
 - **Label alignment nops.** CW aligns a label whose block is in a loop (block weight >= 8) to 8 bytes (relative to the function

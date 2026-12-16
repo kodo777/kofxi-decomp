@@ -613,9 +613,9 @@ def main():
                     'keeps its first instruction; ours moves it (the block has a single predecessor in ours: b198 moves when '
                     'the target block has one way in, copies when it has two or more)\n-> fix: give that block a second '
                     'predecessor in the flow graph (another path that reaches the same statement: a shared tail, a '
-                    'goto/fall-through into it, a case or an if without else that ends there). In the matched code (2654 units) '
+                    'goto/fall-through into it, a case or an if without else that ends there). In the matched code (2690 units) '
                     'the commonest invisible second predecessor is an EMPTY block falling into it: the rest of a branch whose last '
-                    'statement is a call, e.g. `if (c) { f(); }` right before the block (246 of 1672 conditional branch-likely copies; 2320 moves)' % (tt[ti], tt[k], 4 * k))
+                    'statement is a call, e.g. `if (c) { f(); }` right before the block (371 of 1726 conditional branch-likely copies, scripts/slotcorpus.py 2026-12-16)' % (tt[ti], tt[k], 4 * k))
             elif tt[ti] == 'nop':
                 prev = tt[ti - 1] if ti else ''
                 prevprev = tt[ti - 2] if ti > 1 else ''
