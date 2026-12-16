@@ -1,5 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: only clamp 'li a0,99; sb a0' (ours v1). Parked retry tried (all still v1): reuse function-level r for lvl, g_9e9500 = r = 99, inline setLv(99), whole clamp in inline setLv(int v) (kept); setLv(unsigned char v) worse (size change). Earlier: g_9e9500=99 direct, uchar lvl. Permuter base score 10 found nothing twice */
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00193980 FUN_00193980_shared_h
 #define net_compareName32 FUN_00343020_shared_h
 #define net_checkLinkTimeout FUN_00343100_shared_h
@@ -71,19 +69,6 @@ struct SV {
 };
 extern struct SV g_1dedddc0;
 
-static inline void setLv(int v)
-{
-    g_9e9500 = v;
-    if (g_9e9500 <= 0) {
-        v = 1;
-        g_9e9500 = 1;
-    }
-    if (g_1dedd90 && (v & 0xFF) > 99) {
-        v = 99;
-        g_9e9500 = v;
-    }
-}
-
 /* FUN_00343980 0x343980, 1648 bytes */
 void FUN_00343980(void)
 {
@@ -139,7 +124,13 @@ void FUN_00343980(void)
                                 int a2;
                                 unsigned char v;
                                 FUN_00129f70(D_9e9570, s->name);
-                                setLv(s->unk4c);
+                                g_9e9500 = s->unk4c;
+                                if (g_9e9500 <= 0) {
+                                    g_9e9500 = 1;
+                                }
+                                if (g_1dedd90 && g_9e9500 > 99) {
+                                    g_9e9500 = 99;
+                                }
                                 FUN_0020d6c0(s_9e9530, D_9e9570);
                                 v = net_getNameListFlagsFiltered(s_9e9530);
                                 a2 = g_1dedd90;
