@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 68.0%: '#pragma opt_common_subs off' (+propagation off, branchlessexpensivethandiv on) 55.6->66.2%; CONV as inline function conv(v){if(g_9cb280) v=...; return v;} 66.4% (target's second-half shape is exactly 'if(g) t8=scale(t8)' in place, first half both branches recompute a1*16+0x7000 into t8 => inline fn whose arg is the expression); y0/x1/y1 assigned at first use (W(0x84)=conv(y0=a1*16+0x7000), W(0xB0)=x1=...) 68.0%. Remaining: ours still hoists y0 (sll/addiu t4) to the very top before x0 and loads a10/a11 early, keeps base in a0 not t7; target computes only x0 at entry, y0 inside each branch of the first conv, a10/a11 loaded after sd 0x58. next: try conv as a macro with an if-statement block, or pass a1*16+0x7000 directly without the y0 assignment and reuse via a second expression */
+/* NON-MATCHING best attempt: best 73.5%: CONV as a MACRO with the assignment as its argument, W(0x84)=CONV(y0=a1*16+0x7000) (ternary, y0 recomputed in both arms = target's first-half shape), and the second-half ones as in-place 'if(g_9cb280) y0=scale(y0); W(0x144)=y0;' 68.0->73.5% (branches now match); pragmas (opt_common_subs/propagation off, branchlessexpensivethandiv on) still needed (without: 67.9%, 1136 bytes); x0 computed in place into a0 = no change. Remaining: prologue order (ours puts lui 0x1000/dsll32 first, base in a0 not t7) and a8-a11 stack loads: target loads a10/a11 late (after sd 0x58) and RELOADS a11 from 56(sp) for h=(a11<<6)/128, i.e. a11's range is split under pressure (s0 used in first conv branch); ours holds a8..a11 in t5-t8 for the whole function. next: steer a11 reload (separate expression/local for h, or read the stack arg via a second param-like path), then colorsolve on the prologue temps */
 #include "symbols.h"
 
 extern char g_1dde510[];
@@ -7,7 +7,8 @@ extern __int128 g_1dde690;
 
 #define Q(off) (*(long long *)(p + (off)))
 #define W(off) (*(int *)(p + (off)))
-#define CONV(v) conv(v)
+#define CONV(v) (g_9cb280 ? ((((v) - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF) : (v))
+#define SCALE(v) if (g_9cb280) { v = (((v) - 0x8000) * 0x1C0 / 480 + 0x8000) & ~0xF; }
 
 inline int conv(int v)
 {
@@ -25,12 +26,14 @@ inline int conv(int v)
 void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11)
 {
-    char *p = g_1dde510;
-    int x0 = a0 * 16 + 0x6C00;
+    char *p;
     int y0;
     int x1;
     int y1;
     int h;
+
+    a0 = a0 * 16 + 0x6C00;
+    p = g_1dde510;
 
     Q(0x00) = 0x1000000000000004LL;
     Q(0x08) = 14;
@@ -44,7 +47,7 @@ void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x28) = 6;
     Q(0x20) = 0x2007D00665423480LL;
     Q(0x38) = 20;
-    W(0x80) = x0;
+    W(0x80) = a0;
     Q(0x40) = 5;
     W(0x70) = a8;
     Q(0x48) = 8;
@@ -88,9 +91,10 @@ void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     Q(0x110) = 0x60AB400000008001LL;
     Q(0x118) = 0x513513LL;
     h = (a11 << 6) / 128;
-    W(0x140) = x0;
+    W(0x140) = a0;
     W(0x13C) = h;
-    W(0x144) = CONV(y0);
+    SCALE(y0);
+    W(0x144) = y0;
     W(0x16C) = h;
     W(0x148) = -22477;
     W(0x150) = a6;
@@ -102,7 +106,8 @@ void FUN_0032ea10(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7
     W(0x14C) = 0;
     W(0x158) = 0;
     W(0x15C) = 0;
-    W(0x174) = CONV(y1);
+    SCALE(y1);
+    W(0x174) = y1;
     W(0x178) = -22477;
     g_1dde500 = 0;
     *(int *)&g_1dde500 = 0x10000018;
