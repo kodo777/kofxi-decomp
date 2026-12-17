@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 91.4% (was 73.2%; size now equal 1532): fixes: (1) the !=0 Y path is the fall-through: if (g_9cb280 != 0) { t = Y*16+28928; t -= 32768; t = ((t*448)/480 + 32768) & ~15; } else { t = Y*16+28928; } (old C was missing +32768 and folded -0xf00; the beqzl here is rule 2 moved slot, one predecessor); (2) loop: X[i]-=cx; Y[i]-=cy; b=X[i]; a=Y[i]; gives the target's X[i] reload; (3) counter++ before the pointer store at the end; p[10]=(unsigned __int128)K gives pcpyld. No D-rule (branch) difference remains. Remaining is register allocation only: arg homes target x=s4,y=s3,w=s1,h=s0,p=s2 (ours x=s2,y=s1,w=s0,h=s3,p=s4), init order (target computes x+w and stores X[3],X[2] first), s/c f21/f20 swapped, p[6]/p[11] temporaries in t0/t3 vs ours a6/a2 (residue-sensitive?). Untried: X/Y init order, a 2D array, permuter (register-only now) */
+/* NON-MATCHING best attempt: best 92.3% (was 91.4%): init order X[3]=X[2]=x+w; X[1]=X[0]=x; then cy, Y[2],Y[0],Y[3],Y[1] (after cx) gained 0.9; px=X/py=Y user vars indexed px[i]/py[i] declared before p did NOT replace the strength-reduced temp @64 (colorsolve unchanged); a pointer loop (*px++) gets fully unrolled (52.8%, 2000 bytes) - keep the indexed loop. Remaining is register colouring only: arg homes target x=s4,y=s3,w=s1,h=s0,p=s2 (ours x=s2,y=s1,w=s0,h=s3,p=s4); colorsolve says p's cost 126 (all the stores through q/p) must drop to ~5, i.e. in the target the store base is probably a different variable than the one loaded from g_1c0a470/460 (untried: separate non-coalescing pointer for the stores), and the X/Y stores still schedule X[1],X[0] before X[3],X[2]. Untried: permuter. */
 #include "symbols.h"
 
 extern int g_39a850[];
@@ -15,6 +15,8 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     int cy;
     int c1 = u1;
     int c2 = u2;
+    int *px;
+    int *py;
     long long *p;
     int *q;
     int idx;
@@ -35,27 +37,26 @@ void FUN_0020aa20(int x, int y, unsigned w, unsigned h, int c0, int id, int u1, 
     s = math_sinDeg(ang);
     c = math_cosDeg(ang);
     cx = x + (w >> 1);
+    X[3] = X[2] = x + w;
+    X[1] = X[0] = x;
     cy = y + (h >> 1);
-    /* regs */
-    X[0] = x;
-    X[1] = x;
-    X[2] = x + w;
-    X[3] = x + w;
-    Y[0] = y;
-    Y[1] = y + h;
     Y[2] = y;
+    Y[0] = y;
     Y[3] = y + h;
+    Y[1] = y + h;
+    px = X;
+    py = Y;
     for (i = 0; i < 4; i++) {
         int a;
         int b;
-        X[i] -= cx;
-        Y[i] -= cy;
-        b = X[i];
-        a = Y[i];
-        X[i] = (unsigned)(0.5 + ((float)b * c - (float)a * s));
-        Y[i] = (unsigned)(0.5 + ((float)a * c + (float)b * s));
-        X[i] += cx;
-        Y[i] += cy;
+        px[i] -= cx;
+        py[i] -= cy;
+        b = px[i];
+        a = py[i];
+        px[i] = (unsigned)(0.5 + ((float)b * c - (float)a * s));
+        py[i] = (unsigned)(0.5 + ((float)a * c + (float)b * s));
+        px[i] += cx;
+        py[i] += cy;
     }
     q = (int *)p;
     p[0] = 0x1000000000000004LL;

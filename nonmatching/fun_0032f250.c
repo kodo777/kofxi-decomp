@@ -1,5 +1,7 @@
-/* NON-MATCHING best attempt: best 64.4%: static inline scaleY(v){if(g_9cb280) return ((v-0x8000)*448/480+0x8000)&-16; return v;} called as scaleY(b*16+0x7000) gives the target's separate addiu 0x7000/-0x8000 and the shared store after the join (56.5->64.4%). Left: base reg is v0 with %lo folded (target lui/addiu into t4, all temps in v0/v1), stack args i/j/k/l reloaded per use (target loads each once). register p = &g_1dde510 50.3% (per-store %hi/%lo); local copies ii/jj/kk/ll no change. Untried: opt_common_subs off pragma with the inline helper */
-/* NON-MATCHING best attempt: best 56.5%: 12-arg DMA packet builder at 0x1dde510; target keeps base in t4 and emits stores in source order, ours schedules/reloads differently. Tried direct struct global (34%), &global pointer (37%), (struct*)0x1dde510 register ptr (56.5%), &g+0 (56%) */
+/* NON-MATCHING best attempt: best 64.4%: kept scaleY inline helper + &g_1dde510 pointer; wait loop is a literal *(volatile int *)0x1000a000 (target has no reloc there, but %hi/%lo reloc on g_1dde510). Still left: base in t4 vs ours v0 (explain: our base made after colouring), temps in v0/v1, stack args i/j/k/l loaded once in target vs reloaded per use. Tried this round: (struct*)0x1dde510 literal base 55.3%, opt_common_subs off pragma 63.6%, direct struct global with scaleY 36.5%. Untried: params i..l passed through a struct/array view, register on p, opt_propagation off */
+/* NON-MATCHING best attempt: best 64.4%: 12-arg DMA packet builder at 0x1dde510 (static inline scaleY helper). Target keeps base in t4 (lui/addiu with %hi/%lo reloc of g_1dde510), temps in v0/v1, stack args i/j/k/l loaded once; ours folds base into v0 and reloads args per use.
+ * The final wait loop reads a literal 0x1000a000 in the target (no reloc), so it is written as *(volatile int *)0x1000a000.
+ * Tried: direct struct global (34%, 36.5% with scaleY), (struct*)0x1dde510 literal base (55.3%: target has the reloc), opt_common_subs off (63.6%), local copies ii..ll (no change). */
 #include "symbols.h"
 
 struct Pkt32f250 {
@@ -71,6 +73,6 @@ void FUN_0032f250(int a, int b, int c, int d, int e, int f, int g, int h, int i,
     *(int *)&g_1dde5d0 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1dde500);
-    while (g_1000a000 & 0x100) {
+    while (*(volatile int *)0x1000a000 & 0x100) {
     }
 }

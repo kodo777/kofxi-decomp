@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 93.4% (parked tier 2026-12-12, 91.8 to 93.4, length now equal 3784). Fixes: icon tables are separate globals g_35c730/g_35c7f0 [][10] (target lui D_0035C7F0, +1.6%); t0&8 block stores g_4159a0[side] from charaId BEFORE the sd->b50 or-1 store (store order now exact); b05 branch reads sd->member[sd->b05 - 1].charaId (old code wrongly used side*32); else branch: v from pad(side,7) then a->ha |= v (gives target andi + or ha,call); n-switch source order case 0,1,2 (+8 bytes). default: in m00 switch had no effect. Rule D: in the n-switch target beql bc,2 / beql bc,1 are rule 2 moved slots (one predecessor, retargeted past b end), then beqz bc + nop and b end + nop are rule 3 (case-0 head blocked, end a label); ours emits beqzl bc to end and no default branch: ours folds case 0 into the fallthrough, target keeps an explicit default to end. m00 loop: target has an extra dead nop after case 2 (0x1327dc). Remaining: regalloc sd (target s0, ours s2), i, member ptr; q[i] not strength-reduced in m00 loop (target s1 +1); bc case 2 block target reloads lb g_35c4a0[k*3] for h4 and bd (ours CSEs); slt at vs slt v1 in the b05 vs h6 compare; or operand order in a2 from pad(side,7) | a->ha; gameMode 8 ternary layout (target li v1,8 before lbu, no b). Untried: n-switch with explicit default, q as incremented pointer, no_branch_likely / opt_repositioncode on top of rebuildconditionals */
+/* NON-MATCHING best attempt: best 93.6%: colorsolve hints worked: lower-part s1 split into its own unsigned short b2 and the CF00 menu loop given its own counter j, both declared BEFORE sd (declared order b2, j, sd, s1,a2,v): sd now s0 as in target (93.4->93.6). Next (untried, colorsolve 2026-12-15): b2 coloured before j -> declare j before b2; then n143 (addu n142,n141) before @231 (addu n138,n137 / addiu 1, the m00-loop q/e pointer): q[i] strength-reduction in m00 loop still differs (target s1 +1); n440 (lbu g_gameMode, gameMode 8 ternary) before n442 (li 0). Remaining from earlier note: bc case 2 reloads g_35c4a0[k*3], n-switch explicit default, slt order in b05 vs h6. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define menu_colorFromButtons FUN_0013b150_shared_h
 #define pad_getSlotInputPracticeSwap FUN_00171be0_shared_h
@@ -71,6 +71,8 @@ void scene_CharaSelectCursorTask(Task *task)
     EL l;
     TA *a;
     int side, i, n, off;
+    unsigned short b2;
+    int j;
     Side *sd;
     unsigned short s1, a2, v;
     unsigned char t0;
@@ -257,20 +259,20 @@ void scene_CharaSelectCursorTask(Task *task)
             case 2: n = 3; break;
             }
 
-            s1 = pad_getSlotInputPracticeSwap(side, 2);
+            b2 = pad_getSlotInputPracticeSwap(side, 2);
             if (g_415960)
-                s1 = 0x100;
-            for (i = 0; i < n; i++) {
-                a->h4 = (&a->bd)[i];
-                if ((s1 & 0xCF00) && !menu_isCharaUnavailable(side, a->h4, 1)) {
-                    s1 = pad_getSlotInputPracticeSwap(side, 1);
+                b2 = 0x100;
+            for (j = 0; j < n; j++) {
+                a->h4 = (&a->bd)[j];
+                if ((b2 & 0xCF00) && !menu_isCharaUnavailable(side, a->h4, 1)) {
+                    b2 = pad_getSlotInputPracticeSwap(side, 1);
                     if (g_415960)
-                        s1 = 0x100;
-                    s1 &= 0xDFFF;
+                        b2 = 0x100;
+                    b2 &= 0xDFFF;
                     if (pad_readButtons(g_gameMode == 8 ? g_9f9748 : side, 1, 0x400))
-                        s1 |= 0x2000;
+                        b2 |= 0x2000;
                     {
-                        unsigned char r = menu_colorFromButtons(s1);
+                        unsigned char r = menu_colorFromButtons(b2);
                         unsigned char *m = (unsigned char *)sd;
                         unsigned char w;
                         m[0x151 + a->h6 * 32] = 255;
@@ -279,7 +281,7 @@ void scene_CharaSelectCursorTask(Task *task)
                         m[0x150 + a->h6 * 32] = a->h4;
                         m[0x151 + a->h6 * 32] = w;
                         m[0x152 + a->h6 * 32] = w;
-                        m[0x14C + a->h6 * 32] = (&a->b10)[i];
+                        m[0x14C + a->h6 * 32] = (&a->b10)[j];
                         a->h6++;
                     }
                 }
@@ -315,7 +317,7 @@ void scene_CharaSelectCursorTask(Task *task)
             g_4159a0[side] = a->h4;
             g_415bf8 &= ~(1 << side) & 0xFF;
             g_415998[side] = a->bc & 3;
-            if (s1 & 0xCF00) {
+            if (b2 & 0xCF00) {
                 if (T550[a->h4].c0 != -1)
                     FUN_0014e3f0(0x138, 0);
                 else if (g_415960 == 0)

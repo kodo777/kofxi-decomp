@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6%: group D rule not broken: branch layout already identical (case heads beq+nop: the head instruction mtc1 t0 depends on dy computed before the switch, so no branch-likely; inlining (float)(py-y) per case gives 90.2% with beql/xori copies, confirming dy is a pre-switch local). Left is register allocation only: c lhu into a1 not coalesced with cw (lbu flags scheduled after sll in target) and case float coloring (target dy f1, v1-672 f3, g f4, 0.0f f2; ours dy f4, g f2, 0.0f f1). Tried 2026-12-12: top-level fl=p->flags + case fl^=1 (worse, fl to s-reg/stack); block-scoped case floats (worse); g_9b4534 inline without temp (98.6, no change); explicit int c=p->c temp (no change); inline (float)(py-y) (90.2%). Next: permuter on float block only, pragma sweep */
+/* NON-MATCHING best attempt: best 98.6%: same 18 words (c lhu a2 vs a1 + lbu flags scheduled before sll; case floats dy f4/g f2/zero f1 vs f1/f4/f2). Tried 2026-12-15: the case '0.0f +' terms are compiler-generated (ACC zero for adda/madd), dropping them gives identical code (kept dropped); target colour order needs creation g < zero < dy, but inlining (float)dy after the first madd statement (either position) gives 87.3% (beql/xori: dy cvt is no longer the case head); pragma opt_propagation off 98.5%, opt_common_subs off 78.6%; eh before cw no change. Next: find a way to number the dy cvt after the codegen zero while keeping it first in source order (zero is a codegen value; maybe a float user var for g declared first) */
 #include "symbols.h"
 #include "port.h"
 #include "camera.h"
@@ -67,8 +67,8 @@ void FUN_0032f6e0(S32f6e0 *p)
             f3 = (float)(v1 - 672);
             fl = p->flags;
             f4 = g_9b4534;
-            py = 0.0f + 672.0f + f3 * f4;
-            y = 0.0f + (float)py - f1 * f4;
+            py = 672.0f + f3 * f4;
+            y = (float)py - f1 * f4;
             break;
         case 1:
         case 3:
@@ -76,8 +76,8 @@ void FUN_0032f6e0(S32f6e0 *p)
             f3 = (float)(v1 - 672);
             fl = p->flags ^ 1;
             f4 = g_9b4534;
-            y = 0.0f + 672.0f - f3 * f4;
-            py = 0.0f + (float)y + f1 * f4;
+            y = 672.0f - f3 * f4;
+            py = (float)y + f1 * f4;
             break;
         }
         y -= d;

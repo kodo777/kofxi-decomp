@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.6%: parked retry 2026-12-14 (3 attempts, Opus): seed rescored 94.6%. Moving 'in' into a case 0x11 block scope: identical code. Loop y as a short local (short y = calcY(...)) before each call instead of inline in the args: identical code (the k-loop schedule, where target loads 17.0f/512.0f after lb ch[k], is not decided by arg-expression vs local). Remaining diffs: s-reg colouring (target s2=a/in/2nd i*2, s3=1st i*2 then &g_363888[i], s4=e, s5=xx/k; ours s2=e s3=a/in/k s4=2nd i*2 s5=1st i*2); case 0x10 constant regs (target -4/60/30/1200 in a3/a2/a1/a0 with x in v0, ours x in a3 and 30 in v1 late); case 0x30 li 32 before lui g_9bda58; k-loop constant schedule. t0/a4 and ft10/fa2 lines are naming only. Untried: permuter (register-only + schedule), k as int */
+/* NON-MATCHING best attempt: best 94.9%: parked retry 2026-12-15 (3 attempts): declaring 'NameEnt *e' FIRST (e,k,xx,t,i,s) gains 94.6->94.9: a now gets s2 and the entry prologue matches; e still s3 (target s4), so the i*2 temps (target s3) are coloured after e. Order e,s,i,t,xx,k worse (94.1%, a in s1). Dropping e (g_9bb6d0[i].flags inline) much worse (90.8%, +100 bytes, base not CSE'd). Remaining: e vs 1st i*2 colour order, case 0x10 constant regs, k-loop schedule. Untried: other declaration permutations with e first (e.g. e,i,s,k,xx / e,xx,k), permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define scene_NameEntryInsertRecord FUN_0017cff0_shared_h
 #define scene_NameEntryCheckBannedName FUN_0017d260_shared_h
@@ -57,10 +57,10 @@ static inline short calcY(short y)
 /* FUN_0017c4c0 0x17C4C0, 2864 bytes */
 void FUN_0017c4c0(int a)
 {
+    NameEnt *e;
     unsigned char k;
     short xx;
     int t;
-    NameEnt *e;
     unsigned char i;
     NameSub *s;
 

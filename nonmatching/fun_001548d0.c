@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 95.6% (saved loop-before shape). Session 2026-12-12 vs b198 scheduler rule: target = [9 zero stores in source order, unswapped][li 0xff][f0,e0,92f350 + a0/a1 moves][8 FF stores][calls]. The loop-before shape reproduces block 1 (li hoisted to the loop preheader = LICM, so a block boundary after da08) but puts f0/e0/350 after the FF stores by tie/source order (rule: ties keep statement order). Any source with f0/e0/350 before the loop puts them in the first block (invariant stores in the loop body get hoisted to the preheader too), and that block comes out pair-swapped with li sunk below f0/e0 (rule 4 class sinking): i=0 before the stores + for(;i<4;) 78.8, if(i==0){3 stores} in body (loop not unrolled) worse, empty for loop / label before f0 78.8 (merged away), 3 stores unconditionally in body 78.8 (hoisted), volatile f0/e0/350 + loop after 83.7. Broken part of the rule: f0/e0/350 must sit in the unrolled-loop block ahead of the FF stores, i.e. after the preheader but before the body in schedule order; no source tried puts them there. Untried: a body whose f0/e0/350 stores depend on i so they are not hoisted but fold away after unrolling, a second (non-hoistable) loop or inline holding f0/e0/350, opt_loop_invariants off */
+/* NON-MATCHING best attempt: best 95.6%: f0/e0/350 must sit in the unrolled FF-loop block ahead of the FF stores. Session 2026-12-15: opt_loop_invariants off + f0/e0/350 at top of loop body 95.6 (kept in the body, but dead-store elimination keeps only the last iteration's copy -> lands before 828[3]); invariants off + stores before loop 78.8; separate 4-trip loop for f0/e0/350 before FF loop 78.8 (merged into block 1); 86.5 swapped single-block variant + invariants off 86.5 (li 0xff and a0/a1 moves still scheduled after f0/e0); opt_unroll_loops on + if(i==0){3 stores} 42.8 (not unrolled). Untried: anything that keeps only the FIRST iteration's copy (peeling), opt_dead_assignments off with body stores */
 #include "symbols.h"
 
 extern unsigned int g_9ba1f8;
@@ -42,4 +42,10 @@ void FUN_001548d0(void)
     g_sceneId = 0; g_9bd9e8 = 0; g_9bda08 = 0; g_9bd9d8 = 0;
     g_9bd9e0 = 0; g_9bd9f0 = 0; g_92f350 = 0;
     for (i = 0; i < 4; i++) { g_9bb828[i] = 0xFF; g_9bb820[i] = 0xFF; }
+   Session 2026-12-15 (all opt_loop_invariants off unless noted):
+    f0/e0/350 before loop 78.8; f0/e0/350 at top of the loop body 95.6 (not hoisted, but dead-store
+    elimination keeps only the LAST iteration's copy, so they land before 828[3]/820[3]);
+    separate 4-trip loop holding f0/e0/350 then FF loop 78.8 (merged into block 1);
+    86.5 variant + invariants off 86.5 (li/a0/a1 still after f0/e0); opt_unroll_loops on +
+    if (i == 0) {3 stores} in body 42.8 (still not unrolled).
 */

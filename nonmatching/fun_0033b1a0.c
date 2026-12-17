@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 78.6%: case 2 fixed by 'int v = side ? 2 : 1; g_9e95c0 = v; pause_open(v);' (target reuses the li a0,2 of the switch compare; no andi; size now 832 = target) 77.9->78.6. Control flow and delay slots all match the D rule now (no remaining branch-likely/moved/copied slot difference). Left: register allocation and scheduling only: side in s3 not s4 (target s0=q s1=c s2=side*0x4b4 s3=p s4=side, ours s4=q s0=off s2=p s3=side), case 3 order of the g_9e8b12 store vs the side*12 address calc for g_9e8af0/af2/af4, case 0 g_sides+0x3/+0x14d address pair order. An explicit 'int off = side*0x4b4' plus declaration order q,c,off,p in case 3 gave byte-identical output (no effect). Some of this may be stack residue (residue probe 2026-12-11). Untried: permuter on the register/scheduling residue, side copied to a local, other = side==0 */
+/* NON-MATCHING best attempt: best 78.6%: register colouring only (target colour order q=s0,c=s1,off=s2,p=s3,side=s4; ours off(CSE temp n100)=s0 first, side s3, q(temp n112) s4) plus case 0/3 scheduling. No effect (byte-identical, 78.6%): side copied to a local declared after q,c,off,p (copy coalesces into the param n32); q removed (already a temp n112); #pragma opt_propagation off. colorsolve wants side coloured before p and n100 (side*0x4b4 CSE) later; untried: permuter on the residue, off not CSE-shared (recompute side*0x4b4 per use / volatile off), opt_common_subs off */
 #include "symbols.h"
 #include "../include/scene.h"
 #include "../include/practice.h"
@@ -21,8 +21,13 @@ extern void pause_open(int);
 #define M01(i) (*((unsigned char *)&g_sides[0].member[0].m01 + (i) * 0x248 + (B03(i) << 5)))
 
 /* practice_handleSelectButton 0x33B1A0, 832 bytes */
-void practice_handleSelectButton(int side)
+void practice_handleSelectButton(int arg)
 {
+    char *q;
+    unsigned char c;
+    int off;
+    unsigned short *p;
+    int side = arg;
     int other = !(side != 0);
     if (g_9e95c0 == 9) {
         switch (g_1dde8b8) {
@@ -39,10 +44,6 @@ void practice_handleSelectButton(int side)
             return;
         case 3:
             if (g_9bd590 == 0) {
-                char *q;
-                unsigned char c;
-                int off;
-                unsigned short *p;
                 practice_clearInputPlayFlags(3, other);
                 c = M01(side);
                 off = side * 0x4b4;

@@ -1,0 +1,171 @@
+#include "symbols.h"
+
+typedef struct TData {
+    unsigned char b0;          /* 0x00 */
+    signed char   b1;          /* 0x01 */
+    unsigned char pad2[2];
+    short         h4;          /* 0x04 */
+    short         h6;          /* 0x06 */
+    int           w8;          /* 0x08 */
+    int           wc, w10, w14, w18;
+    int           w1c, w20, w24;
+    short         h28, h2a;
+    int           w2c;
+    unsigned char pad30[0x90 - 0x30];
+    short         h90;
+    unsigned char b92;
+} TData;
+
+typedef struct T3 {
+    int i, j, n, m1, m2, v, w18, w1c, w20, w24;
+    short h28, h2a;
+    int w2c;
+} T3;
+extern char s_3dc640[];
+extern char s_3dc650[];
+extern char s_3dc678[];
+extern char s_3dc688[];
+extern int director_isCtrlDone(int, int);
+extern Task *g_415c00[2];
+extern Task *g_415c08[2];
+extern Task *g_415c30[2][3];
+extern Task *g_415c4c;
+extern unsigned char g_1dcf360;
+extern unsigned char g_4158c0;
+extern unsigned char g_4158b8;
+extern Task *g_415c48;
+
+/* FUN_001369a0 0x1369A0, 1808 bytes */
+void FUN_001369a0(void)
+{
+    int tabC[6][3] = { 0x34, 0, 0, 0x96, 0x96, 0, 0x96, 0x34, 0x96, 0x1bc, 0, 0, 0x15a, 0x15a, 0, 0x15a, 0x1bc, 0x15a };
+    int tabB[6][3] = { 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1, 0x89, 0, 0, 0x20, 0xf1, 0, 0x20, 0x89, 0xf1 };
+    int tabA[6] = { 2, 3, 4, 0x1f, 0x20, 0x21 };
+    int tabD[6] = { 0x45, 0x49, 0x49, 0x4b, 0x4f, 0x4f };
+    int tabE[2][3][3] ={ 1, 1, 1, 0, 2, 0, 0, 1, 2, 4, 4, 4, 3, 5, 3, 3, 4, 5 };
+    int i, j;
+    Side *sd;
+    int i3;
+    int k;
+    int n;
+    int (*q)[3];
+    Task *t;
+    TData *d;
+    T3 *e;
+
+    switch (g_4158c0) {
+    case 0:
+        side_resetByMode();
+        gfx_setFadeColors(0xffffff, 0xffffff, 0xffffff);
+        director_resetSlots();
+        director_createCtrlTask(0, 1, 0);
+        director_createCtrlTask(0x3c, 1, 0);
+        director_createCtrlTask(0x51, 1, 0);
+        director_createCtrlTask(tabA[g_sides[0].b05 - 1], 1, 0);
+        director_createCtrlTask(tabA[g_sides[1].b05 + 2], 1, 0);
+        if (((signed char *)g_4158a0)[0] == 0) {
+            director_createCtrlTask(tabD[g_sides[0].b05 - 1], 1, 0);
+        }
+        if (((signed char *)g_4158a0)[1] == 0) {
+            director_createCtrlTask(tabD[g_sides[1].b05 + 2], 1, 0);
+        }
+        g_4158c0 = 1;
+        return;
+    case 1:
+        if (director_isCtrlDone(tabA[g_sides[0].b05 - 1], 0) && director_isCtrlDone(tabA[g_sides[1].b05 + 2], 0)) {
+            g_4158c0++;
+        case 2:
+            director_killAllTasks();
+            g_4158c0 = 0x10;
+            g_415d28 = 1;
+            g_1dcf360 = 0;
+            task_create(scene_LeaderSelectCharaLoadTask, s_3dc640, 13, 0, 0);
+        case 16:
+            director_createCtrlTask(1, 1, 0);
+            director_createCtrlTask(0x3d, 1, 0);
+            director_createCtrlTask(0x52, 1, 0);
+            t = task_create(scene_LeaderSelectSideSpritesTask, s_3dc640, 12, 0x90, 0);
+            d = t->work;
+            d->b0 = 0;
+            d->b1 = -1;
+            d->h4 = 0;
+            d->h6 = 0;
+            d->w8 = 0x41200000;
+            g_415c00[d->b0] = t;
+            t = task_create(scene_LeaderSelectSideSpritesTask, s_3dc678, 12, 0x90, 0);
+            d = t->work;
+            d->b0 = 1;
+            d->b1 = -1;
+            d->h4 = 0;
+            d->h6 = 0;
+            d->w8 = 0x41200000;
+            g_415c00[d->b0] = t;
+            for (i = 0, sd = g_sides, i3 = 0, q = tabE[0]; i < 2; i++, sd++, i3 += 3, q += 3) {
+                j = 0;
+                if (j < (n = sd->b05)) {
+                k = 0;
+                do {
+                    t = task_create(scene_LeaderSelectMemberTask, s_3dc650, 13, 0xb4, 0);
+                    e = (T3 *)t->work;
+                    e->i = i;
+                    e->j = j;
+                    e->n = i + 1;
+                    e->m1 = -1;
+                    e->m2 = -1;
+                    e->v = *(int *)((char *)q + sd->b05 * 12 + k - 12);
+                    e->h28 = *(int *)((char *)tabC[i3 + (n - 1)] + k);
+                    e->h2a = *(int *)((char *)tabB[i3 + (n - 1)] + k);
+                    e->w2c = 0x3f99999a;
+                    e->w1c = 0xff;
+                    e->w20 = -1;
+                    g_415c30[e->i][e->j] = t;
+                    j++;
+                    k += 4;
+                } while (j < (n = sd->b05));
+                }
+            }
+            t = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
+            d = t->work;
+            d->b0 = 0;
+            d->b1 = -1;
+            d->h4 = 3;
+            d->h6 = 0x18f;
+            d->w8 = 0x41700000;
+            d->b92 = 0;
+            d->h90 = 0xf8;
+            g_415c48 = t;
+            t = task_create(scene_LeaderSelectSideCtrlTask, s_3dc688, 14, 0x94, 0);
+            d = t->work;
+            d->b0 = 1;
+            d->b1 = -1;
+            d->h4 = 0x185;
+            d->h6 = 0x18f;
+            d->w8 = 0x41700000;
+            d->b92 = 2;
+            d->h90 = 0xf8;
+            g_415c4c = t;
+            t = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
+            d = t->work;
+            d->b0 = 0;
+            d->b1 = 0;
+            d->h4 = 0xe0;
+            d->h6 = 0x199;
+            d->w8 = 0x41700000;
+            g_415c08[d->b0] = t;
+            t = task_create(scene_LeaderSelectChoiceCtrlTask, s_3dc688, 15, 0x90, 0);
+            d = t->work;
+            d->b0 = 1;
+            d->b1 = 0;
+            d->h4 = 0x156;
+            d->h6 = 0x199;
+            d->w8 = 0x41700000;
+            g_415c08[d->b0] = t;
+            g_sides[0].b01 = 0xff;
+            g_sides[1].b01 = 0xff;
+            g_4158c0 = 0x20;
+        case 32:
+            g_4158b8 = 1;
+        }
+        return;
+    }
+}

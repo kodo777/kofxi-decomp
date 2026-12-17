@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.1%: f < 2u fixed slti->sltiu (98.7->99.1). Only remaining diff: 3-cycle of regs v0/v2/o (ours s4/s7/s0, target s7/s0/s4). Tried (all worse or no change): o declared first assigned later 97.9%, r/one/m declared first 97.2%, v0..v2 as int 96.0%, register on o 99.1% no change. Untested: struct copy of p, reordered tail ifs. Good permuter candidate (pure regalloc). */
+/* NON-MATCHING best attempt: best 99.1%: same 3-cycle v0/v2/o (ours s4/s7/s0, target s7/s0/s4); target regs follow pure creation order v0>v1>f>o>r>one>m>v2 (s7..s0) but ours is spill-cost driven (o cost 45). Tried 2026-12-15: all decls uninitialised in order v0,v1,f,o,r,one,m,v2 97.2% (o got s3); same with r/one/m initialised 97.2%; (unsigned short) cast on v2 call arg no change; v2 declared last (after o, assigned v2=p[2] after decls) 99.1% and colorsolve then says v2 cost +1 suffices (instead of o cost -43) -> find a free extra use/def of v2; dead init v2=0 no effect (removed before costing). Untested: opt_dead_assignments off with v2 last, extra v2 use in a hotter block, struct copy of p. */
 #include "symbols.h"
 
 extern char *actor_getOwnerActor(int a);
@@ -9,12 +9,16 @@ int FUN_00147c80(unsigned short *p, int b)
 {
     unsigned short v0 = p[0];
     unsigned short v1 = p[1];
-    unsigned short v2 = p[2];
-    unsigned short f = p[3];
+    unsigned short f;
     unsigned char r = 0;
     unsigned char one = 0;
     unsigned short m = 0;
-    char *o =actor_getOwnerActor(b);
+    char *o;
+    unsigned short v2;
+
+    v2 = p[2];
+    f = p[3];
+    o = actor_getOwnerActor(b);
 
     if (f < 2u) {
         r = 1;

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 99.3%: same else-loop regalloc shift (target i a3/limit a2/ptr t0, ours i a1-a2/limit a0/ptr a1-a2). Parked retry 2026-11-27 tried: inverted if (g==0 first: 70.6%, layout flips), else loop inline with shared function-scope i (i a1), per-element static inline cv(&buf[i],pts) (no change), indexed pts[i] (95.6%, new induction ptr), explicit P2 *d=buf pointer walk (95.4%), both branches as static inlines conv3/conv2 (99.3%, unchanged). Not tried: buf/buf2 declaration swap, register keyword, pragma sweep. */
+/* NON-MATCHING best attempt: best 99.3%: else-loop regs still shifted (target i a3/limit a2/ptr t0 => a0,a1 busy across the else loop in target; ours i a1-a2/limit a0/ptr a1-a2). Parked retry 2026-12-15 tried: both loops inline with shared i (i a1, 99.3%), separate j declared before i for else loop (99.3%, unchanged), P2 *d=buf non-walking alias in else (93.6%, d lives across call -> s regs), float *p3/p2 = buf2/buf assigned after begin call (94.1%, not rematerialised), #pragma opt_common_subs off (42.0%), opt_dead_assignments off (99.0%, f-reg swap). colorsolve: no findings. Not tried: buf/buf2 decl swap, register keyword, finding what two values sit in a0/a1 across the target's else loop. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_beginPrimStub FUN_0019f3b0_shared_h
 #define gfx_drawPrimVerts2dStub FUN_0019f3c0_shared_h
@@ -45,15 +45,25 @@ static inline void conv2(P2 *s, int n, P2 *d)
 
 void FUN_003046e0(int a, int b, P2 *pts, int n, float f, float z)
 {
+    int j;
     int i;
     P3 buf2[16];
     P2 buf[16];
     gfx_beginPrimStub(fptodp(f), a, b);
     if (g_1d11500 != 0) {
-        conv3(pts, n, buf2, z);
+        for (i = 0; i < n; i++) {
+            buf2[i].x = pts->x - g_cam.viewLeft;
+            buf2[i].y = 480.0f - (pts->y - g_cam.viewTop);
+            buf2[i].z = z;
+            pts++;
+        }
         gfx_drawPrimVertsStub((float *)buf2, n);
     } else {
-        conv2(pts, n, buf);
+        for (j = 0; j < n; j++) {
+            buf[j].x = pts->x - g_cam.viewLeft;
+            buf[j].y = pts->y - g_cam.viewTop;
+            pts++;
+        }
         gfx_drawPrimVerts2dStub((float *)buf, fptodp(z), n);
     }
     gfx_endPrimStub();

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.0%: case 1/2 'int x = e020(..); if (x) { short v = (short)x / 4;' fixed the missing re-sext, length now equal (94.5% -> 96.0%). Left: s1 (kind flag) / s3 (189fe0 result) register swap, and arg7 a->f36F lbu scheduled first in each c2d0/c600/c4d0 call (ours last). Tried this round: s1 as unsigned char (92.8%, adds andi), 7th callee param unsigned char (no change). Untried: optsweep no_branch_likely pragma (hint says 257 words differ), other decl permutations, permuter (only register words differ besides the lbu order) */
+/* NON-MATCHING best attempt: best 96.0%: '#pragma opt_propagation off' (push/pop around the function) fixes the a->f36F lbu order in all 4 calls; only register words left (s1 kind flag vs s3 = side_getMemberActor result swapped, 36 words). colorsolve: n37 (var s1, cost 16, deg 69) must colour before n54 (temp of the 189fe0 call, cost 31, deg 73); needs n54 cost ~8. Tried this round: opt_common_subs off (84%), register int s1 (no change), s1=2/3 after a->f4DC+1 (no change), ternary for s1 in case 0 (93.9%). Next: permuter (register-only diffs) */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_calcAttackDamage FUN_0018c2d0_shared_h
 #define actor_calcAttackParam9Loss FUN_0018c4d0_shared_h
@@ -65,6 +65,8 @@ extern void side_addI44(int side, int n);
 extern void side_pushDamageRecord(int side, void *p);
 
 /* FUN_0018c780 0x18C780, 1184 bytes */
+#pragma push
+#pragma opt_propagation off
 void FUN_0018c780(Ob18c *a, unsigned char kind)
 {
     Buf18c buf;
@@ -114,8 +116,8 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
                     s3->f4DC = s3->f4DC + 1;
                 }
             }
-            s1 = 2;
             a->f4DC = a->f4DC + 1;
+            s1 = 2;
             s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             s7 = (short) actor_calcAttackParam9Loss(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             break;
@@ -130,8 +132,8 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
                     s3->f4DC = s3->f4DC + 1;
                 }
             }
-            s1 = 3;
             a->f4DC = a->f4DC + 1;
+            s1 = 3;
             s2 = (short) actor_calcAttackDamage(actor_getDamageSourceId(a), a->fEA, a->fF8, actor_getDamageSourceId(s4), s4->fEA, s3->fF8, a->f36F, s1, &buf);
             s7 = 0;
             break;
@@ -155,3 +157,4 @@ void FUN_0018c780(Ob18c *a, unsigned char kind)
         side_pushDamageRecord((s4->fDC & 0xc) >> 2, &buf);
     }
 }
+#pragma pop

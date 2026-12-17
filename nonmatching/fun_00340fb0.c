@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 87.1%: retry 20261127: char* local a = D_0105E880; a += 0x500000; a += 0x100000 -> 87.1% but CW folds the symbol (lui %hi(D+0x500000)) instead of lui at/addu; literal (char*)0x0105E880 80.5% (folds to 0x155e880 ori); read-back of g_1ddea58 again 83.2% (base v1). Untried: base via a non-constant source (function-static ptr, array-of-pointer table), -O sweep pragma, volatile on g_1ddea58 */
+/* NON-MATCHING best attempt: best 87.1% (saved): parked 20261216: base (char *)(int)D_0105E880 (idiom of fun_00301ae0) stops symbol folding -> lui at,0x50/addu appears but +0x100000 folds to 0x60 (83.7%); a=(char*)(int)(a+0x500000); a+=0x100000 gives both chained lui at/addu like target but D lui/addiu scheduled first in v1, not a0 after lui v1 g68 (83.2%); chained-assignment form 81.8%. Next: keep the double-cast chain, vary locals/decl order so base gets a0 and the D lui is scheduled after g68's */
 #include "symbols.h"
 
 extern char *g_1ddea50;

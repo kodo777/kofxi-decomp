@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.0%: full body written (thunk 100%, 0x30E8D0 97.0%, 4264 vs 4256 bytes); own rodata --rodata 0x403680 0x4036b8 (two 6-entry jump tables, CW emits them in reverse source order); 0x9CB271/0x9CB272 are g_gameOpts.o1/.o2. 84.0 -> 93.9% from nested loops (CW only unrolls innermost: write for m<3 inside the side loops), gameMode switch cases in order 8/14/6, 7, 13, and the s08 >= 0 branch first; 93.9 -> 97.0% from p->memberPtr[m - 3] for the 0x6C task array (one IV p+4m with 0x78) plus local volatile g_9bda62 (target reloads it) and int sides_getB06Mask. Left: playStyle==2 branch has 2 extra andi s1,t7,0xff (target indexes member[] with the raw lbu t6, branches 1/3 do have the andi: try p->b28 expressions only there, keeping c for b03); g_sides lui/addiu order at the 4-side loop and the 2-side create loop heads; in the last 2-side loop base = (i&3)|((i*4)&0xc) is computed before side_initDirectorWork in ours, after it in the target (sq spill at 0xa0 either way); a0/a1 swapped for p and i in the mode-8 loop. optsweep schedule-off hint not used: the target is clearly scheduled */
+/* NON-MATCHING best attempt: best 98.6% (size now equal 4256): 97.0 -> 98.0% inlining base=(i&3)|((i*4)&0xc) in the last 2-side loop (target hoists it to the inner-loop preheader, after the b05 guard) and tbl as ((short(*)[3][2])g_363e60)[i][m][0] (fixes 0xd0/0xe0 spill slots and IV order); 98.1% inlining base in the create loop too (fixes or-operand order); 98.4% indexing p->member[p->b28] (not c) in the playStyle==2 >=0 path (removes both extra andi); 98.6% for(i=0,p=g_sides;..;i++,p++) in mode-8 loop. Left: p/i register swap in mode-8 loop (a0/a1) and 4-side loop (t5/t7 + g_sides lui/addiu order), p/m swap in create loop (s2/s5), last-loop register colouring (p s3, i s5, m s4 in target). 'or s0,v0' operand swap was not fixed by writing base first. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_nextObjDepth FUN_0012f9c0_shared_h
 #define side_setRandomCpuTripleChara FUN_0013b5e0_shared_h
@@ -305,12 +305,10 @@ void FUN_0030e8d0(int arg)
         g_1dde8d0 = 0;
         practice_pickRandomStage();
         practice_applyRandomTeams(sides_getB06Mask());
-        p = g_sides;
-        for (i = 0; i < 2; i++) {
+        for (i = 0, p = g_sides; i < 2; i++, p++) {
             for (m = 0; m < 3; m++) {
                 p->member[m].s08 = 112;
             }
-            p++;
         }
     }
     stage_createTasks();
@@ -413,7 +411,7 @@ void FUN_0030e8d0(int arg)
         if (g_settings.playStyle == 2) {
             c = p->b28;
             if (g_9bda00 != -1) {
-                s = &p->member[c].s08;
+                s = &p->member[p->b28].s08;
                 if (*s >= 0) {
                     *s += 28;
                     if (*s > 112) {
@@ -560,16 +558,15 @@ void FUN_0030e8d0(int arg)
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->data = i;
         t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
-        base = (i & 3) | ((i * 4) & 0xc);
-        *(char *)t->data = base | 0x100;
+        *(char *)t->data = ((i & 3) | ((i * 4) & 0xc)) | 0x100;
         p->w64[1] = (int)task_create((void (*)(void))g_363c40[0], s_403628, i + 10, 36, 0);
         for (m = 0; m < p->b05; m++) {
             if (g_gameMode == 13) {
-                id = ((m * 16) & 0x30) | base | 0x100;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
             } else if (p->b0a == 1) {
-                id = ((m * 16) & 0x30) | base | 0x100;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
             } else {
-                id = ((m * 16) & 0x30) | base | 0x200;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x200;
             }
             p->memberPtr[m - 3] = (int *)task_create(actor_updatePartner, s_403628, i + 14, 1548, 0);
             p->memberPtr[m] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 1548, 0);
@@ -580,19 +577,17 @@ void FUN_0030e8d0(int arg)
     }
 
     p = g_sides;
-    tbl = (short *)g_363e60;
     for (i = 0; i < 2; i++) {
         side_initDirectorWork(((Task *)p->w64[1])->data, i);
-        base = (i & 3) | ((i * 4) & 0xc);
         for (m = 0; m < p->b05; m++) {
             if (g_gameMode == 13) {
-                id = ((m * 16) & 0x30) | base | 0x100;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
             } else if (p->b0a == 1) {
-                id = ((m * 16) & 0x30) | base | 0x100;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
             } else {
-                id = ((m * 16) & 0x30) | base | 0x200;
+                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x200;
             }
-            d = ((Task *)p->memberPtr[m - 3])->data;
+            d =((Task *)p->memberPtr[m - 3])->data;
             c = p->member[m].m01;
             d->id = id;
             d->hea = c;
@@ -605,7 +600,7 @@ void FUN_0030e8d0(int arg)
             t = (Task *)p->memberPtr[m];
             o = t->data;
             actor_initCommonWork(id, c, o);
-            actor_setPosition(o, tbl[m * 2], 672);
+            actor_setPosition(o, ((short (*)[3][2])g_363e60)[i][m][0], 672);
             o->b08 = 0;
             o->f04 = gfx_nextObjDepth(o->id, o->b08);
             *(float *)&o->i90 = 2.0f;
@@ -623,7 +618,6 @@ void FUN_0030e8d0(int arg)
         d = ((Task *)p->w64[0])->data;
         d->b8c &= 3;
         side_updateTeamId(i);
-        tbl += 6;
         p++;
     }
     if (g_gameMode == 8) {

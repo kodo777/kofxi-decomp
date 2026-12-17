@@ -1,4 +1,5 @@
 #include "symbols.h"
+#include "ee_hw.h"
 
 extern volatile int g_1cb0c30;
 
@@ -26,7 +27,7 @@ void menu_flushMessageTiles(void)
     }
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, g_1c0a490p);
-    while (*(volatile unsigned int *)0x1000a000 & 0x100)
+    while (EE_HW_R32(D2_CHCR) & 0x100)
         ;
     FUN_0020c0f0();
 }

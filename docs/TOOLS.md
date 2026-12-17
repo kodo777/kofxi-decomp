@@ -127,7 +127,7 @@ A unit ends at the next 16-aligned function start, so 8-aligned library function
 ## scripts/test-batch.sh (regression test for batch.sh housekeeping)
 `scripts/test-batch.sh [--fresh] [--clean]` runs the real `scripts/batch.sh` in a throwaway worktree of HEAD (`build/test-batch/wt`) with a stub `claude` on PATH. Scenarios: a 0-byte stray and a `.tmpnote` stray are moved to `build/stray/<stamp>/` (exit 0), a non-empty untracked file in src/ stops the batch (exit 4), three strays in a row stop it at STRAY_MAX (exit 4, nothing overwritten), a note in build/scratch/ is left alone, and two restart scenarios: an item interrupted mid-attempt plus a pending park entry (pre-flight must recover, requeue, park, commit that bookkeeping and go on, exit 0), and the same with an untracked src/oops.c pre-flight did not produce (nothing committed, exit 3). The permuter is disabled (PERM_MIN=101, OPUS_MAX=0, PERM_PARKED_H=0, no build/permuter in the worktree; the restart scenario checks no worker was started), and `parked_perm.py` must pick a parked row with a nonmatching/ attempt without touching the tree; tools/ entries and analysis are symlinked read-only and the script fails if anything under them changed or the main tree became dirty. The main tree must be clean (the worktree is built from HEAD). The worktree is reused and kept by default (the first run copies build/ and checks the image, a minute or two); `--fresh` recreates it, `--clean` removes it afterwards (or `git worktree remove --force build/test-batch/wt`). Only one run at a time: it holds an flock on build/test-batch.lock and a second run exits 9 (two concurrent runs share build/test-batch/ and both fail).
 Guards (2026-12-07): one run at a time through build/test-batch.lock, which holds the outer run's PID; a lock whose PID is gone or now belongs to something that is not a test-batch.sh (power cut, reused PID) is removed with a `stale ...` line. The inner run is a session of its own (setsid); at exit, timeout (TB_TIMEOUT, default 7200 s; a full run takes ~80 min) or Ctrl-C/TERM every process left in it is killed, including a scenario's batch.sh that its `timeout` put in a process group of its own. Permuter workers of the checkout (bash/sh running scripts/permute_all.sh, never the run's own ancestors) are paused with SIGSTOP for the run and resumed with SIGCONT at exit (TB_PERMUTER=pause, the default; refuse: exit 9; run: leave them, warning); the pause goes to build/permuter/pauses.tsv and scripts/permstats.py subtracts it, but the paused item's hour cap keeps counting, so that run is cut short. batch.sh removes a stale build/batch.lock the same way and logs it in the batch summary.
-Quick mode (2026-12-07, the default): `scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF]`. The scenarios are in 13 groups (blocks `if tb_group NAME; then` ... `fi  # NAME`: stray restart alias permok parked merge auth overnight permute guards naming members doccommit); `scripts/tb_groups.py` maps the files changed since the base to groups: on master the base is the last full pass (build/test-batch/last_full.txt: commit and date, written by a passing `--full`), on a branch its merge-base with master; batch.sh and fn.py need every batch group, overnight.sh `overnight`, the permuter scripts `permute`, mergetier/filemerge `merge`, naming.py/membername.py their tier, and so on (MAP in tb_groups.py); a change to test-batch.sh needs the groups whose blocks hold its hunks (shared code: all); any other file under scripts/, patches/ or tools/, or the Makefile, needs all; src/, docs/, config/ need none (quick exits 0 at once). A quick run leaves the permuter workers running (TB_PERMUTER=pause to pause them) and ends with the date of the last full pass and a loud line once it is a week old. Run `--full` (pauses the workers by default; ~60 min unloaded) before merging tool changes to master and weekly.
+Quick mode (2026-12-07, the default): `scripts/test-batch.sh [--quick | --full | --only=GROUP,...] [--base=REF]`. The scenarios are in 13 groups (blocks `if tb_group NAME; then` ... `fi  # NAME`: stray restart alias permok parked merge auth overnight permute guards naming members doccommit); `scripts/tb_groups.py` maps the files changed since the base to groups: on master the base is the last full pass (build/test-batch/last_full.txt: commit and date, written by a passing `--full`), on a branch its merge-base with master; batch.sh and fn.py need every batch group, overnight.sh `overnight`, the permuter scripts `permute`, mergetier/filemerge `merge`, naming.py/membername.py their tier, and so on (MAP in tb_groups.py); a change to test-batch.sh needs the groups whose blocks hold its hunks (shared code: all); any other file under scripts/, patches/ or tools/, or the Makefile, needs all; src/, docs/, config/ need none (quick runs only the ~3 s pass-through census and exits). A quick run leaves the permuter workers running (TB_PERMUTER=pause to pause them) and ends with the date of the last full pass and a loud line once it is a week old. Run `--full` (pauses the workers by default; ~60 min unloaded) before merging tool changes to master and weekly.
 Hang guard (2026-11-19): the whole run is under `timeout` (TB_TIMEOUT, default 2700 s: a full run takes ~35 min, mostly the pre-flight rebuilds of the restart scenarios; the whole process group is killed and a loud `TIMED OUT ... SOME FAILED` line printed), and every batch.sh/overnight.sh/permute_only.sh call under SCEN_TIMEOUT (600 s; a loud `TIMEOUT` line, counted as a failure). Stub usage-limit reset times are relative to now (weekly: now + 7 days, always past the cap; 5-hour: now + 2 min), never fixed dates: a fixed "Nov 20, 5am" fell inside the cap on 11-19 and overnight.sh really slept 8.7 h. Scenario "overnight within-cap limit" (MARGIN=-180) checks the sleep/restart path without waiting.
 Committed shared-doc edits (2026-11-19): batch.sh `commit_doc_guard` amends any docs/ change in the item's commits (except QUEUE.md, MODELS.tsv, and a LOG.md change that only adds at most LOG_ADD_MAX=4 lines) out of HEAD, saving it as build/stray/<stamp>/<addr>-committed-docs__<file>.patch; scenario doccommit.
 
@@ -431,6 +431,64 @@ docs/PRIOR-ART-2.md.
   plain and combined with the row's best single pragma from build/optsweep/parked_sweep.tsv. Builds go through gap.sh with the exe.
   Report in build/declsweep/report.tsv, the best source in build/declsweep/<unit>/best.c.
 
+## Compiler-guided diagnosis (scripts/explain.py, patches/mwcc-diag; 2026-12-14)
+The native compiler built with patches/mwcc-diag (README there: local clone `~/re/mwcc-diag`, installed as the usual
+`mwccps2.native`) records its back-end decisions when `MWCC_DIAG=<absolute file>` is set (gap.sh passes it through for
+`MWCC=native`): pcode after every pass and after layout (byte offsets), the colouring order with each node's register and
+the registers its neighbours already held, every scheduler pick with the ready list's tie-break values, every delay-slot
+fill. Off, it is the same compiler (nativecheck: identical objects on all 2856 builds, with the record off and on).
+- **`python3 -I scripts/explain.py ADDR [--src FILE] [--size N] [--all] [--keep] [--no-residue]`**: compiles the attempt
+  (default nonmatching/fun_<addr>.c; `--src` takes any copy inside the repo with the same file name, for variants in
+  build/scratch/) with the exe, records the exe's stack residue under ptrace and replays it into the diagnostic native (as
+  ubprobe.py; it says so when the replayed object is the exe's, and warns when not), lines the object up with the target
+  word by word (by the final layout offsets) and explains each differing word:
+  - a register: the virtual register and C variable behind it, its colouring position, who already held the target's
+    register (and so which of the two must be created later), or that a callee-saved register was added in colour order;
+  - a delay slot: own block, moved, or copied from the branch target, against what the target's slot holds and whether
+    the target moved or copied it (a target block with one predecessor is moved into the slot, two or more copied);
+  - a missing word that the target copied into a branch-likely slot (the target's block had a second predecessor);
+  - an order difference: the scheduler pick that put ours first, both instructions' ready-list values and the first rule
+    that separated them;
+  - branch offsets that follow a length difference are not listed (shown with `--all`).
+  Output on stdout; `--keep` leaves the record and objects in build/explain/<unit>/. Pilot results: docs/LOG.md 2026-12-14.
+
+### Every parked row (scripts/explain_all.py, config/parked_diag.tsv; fn.py explain)
+`python3 -I scripts/explain_all.py [-j 8] [--notes] [--deferred] [--only ADDR,...]` runs explain.py on every parked row with a
+saved attempt (about 8 s for 129 rows at -j 8, CPU only) and writes config/parked_diag.tsv: addr, group, easy, finding categories
+with counts, and the first finding per category on one line. explain.py `--json FILE [--quiet]` gives the findings, each with a
+category: `reg-taken` (the wanted register was held by an earlier-coloured interfering node), `reg-lowerfree` (free, but a lower one
+was chosen), `reg-callee-order` (callee-saved registers handed out in colour order), `reg-physical` (an argument/return register
+before colouring), `reg-postcolour` (an instruction made after colouring); `slot-move` / `slot-copy` / `slot-own` /
+`missing-copied-slot` / `branch-likely` (delay-slot filler: b198 moves a single-predecessor target block's first instruction,
+copies it into a branch-likely slot when the block has two or more predecessors); `nop-align` (label alignment, PARKED-GROUPS N),
+`nop-branch`, `nop-hazard`; `sched-tie` / `sched-pressure` / `sched-dag` / `sched-notready` (the scheduler's pick rule), `moved`
+(a missing and an extra word that are the same instruction, registers and relocated immediates aside), `order`/`order-block`;
+`operand-order`, `sign`; and the unexplained `opcode`, `imm`, `missing`, `extra`, `extra-nop`. The row's group: the most frequent
+structural group (register findings decide only a register-only row, F; operand order is ignored next to register findings), or `-`
+when unexplained words outnumber explained ones; `easy` = at most 3 findings, all explained, at least one structural; `swap` =
+register-only, at most 3 findings. parked_survey.py takes the group from it (group_src `explain`) after config/parked_groups.tsv
+and before the PASS-PLAN table and note keywords. `--notes` puts a `[explain DATE: group ...; categories; first finding]` prefix on
+each row's queue note (replacing the previous one). `fn.py brief` prints the row's diagnosis; batch agents rerun it with
+`python3 -I scripts/fn.py explain ADDR [--all]` (src/<unit>.c after `start`, else nonmatching/), since their allowed tools are fn.py
+and dis.py. Rows the native cannot compile (`#pragma opt_unpromotetypes`: IRO_UnpromoteTypesLinear is not implemented in the
+native) are `error` with that reason.
+
+### Solvers (scripts/colorsolve.py, SLOTCFG; patches/mwcc-diag 0003-0004; 2026-12-14)
+Two more records from the diagnostic native: `SLOTCFG B<n> B<succ><-B<pred>,...` before each delay-slot fill (the predecessor lists
+the filler sees; `/0` marks an empty block), and `IGRAPH class C k K first F end E` with one `g<i> cost deg fl var adj ...` line
+per node (the interference graph simplify starts from) plus `IGCOST i:cost ...` (the spill costs, computed after the first
+simplify scan).
+- Delay slots: explain.py states the rule against the real lists (`[the branch target B10 has predecessors B6: one, so its first
+  instruction is MOVED ...]`). `scripts/slotcorpus.py [-j N] [--no-build] [--examples KIND]` re-measures it over the matched code (2026-12-16: 2690 units, 1726 conditional branch-likely copies, 2400 moves, 95% following "one predecessor: move, two or more: copy"; 215 do not and are not understood yet, `--examples "move preds=2 other-code"` lists them); in 371 copies the second predecessor is an empty block, the rest of a branch whose last statement is a call (`if (c) { f(); }` before the join). 0x145130 is still open: its else block needs a second
+  predecessor and none of 20 shapes tried gives one (docs/LOG.md).
+- `python3 -I scripts/colorsolve.py ADDR [--src FILE] [--summary]` (agents: `fn.py colorsolve ADDR`): compiles with explain.py,
+  replays BE_SimplifyGraph in Python (float32 cost/degree ratios, index-order scans, spill list from the last scanned) and checks
+  that the replay gives the logged colour order (it did on all 92 parked rows with register findings). Then for every "colour X
+  before Y" finding it tries a creation-order change (Y numbered before X) and the smallest single spill-cost change of X or Y,
+  and prints the C-level fix: a temporary to turn into a declared variable (with the temporary's defining instruction, e.g.
+  `zext @72, i, 8`), a declaration to move, or a use count to change. explain_all.py puts the summary in config/parked_diag.tsv
+  (6th column) and fn.py brief prints it.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with
@@ -439,7 +497,7 @@ scripts/passthrough_census.py [--src-only | --nonmatching-only] [UNIT ...]` (und
 Float registers count (f12..f19, f0); callees without C are judged by the unit's own declaration (decl-* kinds); entry
 reads use CFG liveness too, and a register no caller sets is reported as `uninit-local` (informational).
 `--check` exits 1 on a finding not in config/passthrough_known.tsv (decl-mismatch and uninit-local are not gated);
-`scripts/test-batch.sh --full` runs it (weekly).
+`scripts/test-batch.sh` runs it on every run, quick (also when no scenario is needed) and full (2026-12-14; the script maps to no scenario in tb_groups.py).
 Fix a finding in the C (the real parameter or return; `make verify`), or, when that cannot match, mark the place with
 include/port.h (PORT_RETURN / PORT_ONLY / PORT_TYPE / PORT_FIX: empty under CodeWarrior) and say why. Only a reviewed
 false positive goes into passthrough_known.tsv. docs/PORT-STATCHECK.md 'Register pass-through'.

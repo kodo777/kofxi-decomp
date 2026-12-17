@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 89.3% (1968 = 1968 bytes): blez delay slot now matches by rule 1 (own block): 'i = 0;' before 'if (b05 > 0) { j = 0; do {...} while (++i < b05); }' puts move s2,zero in the slot and move s1,zero at the loop head (j=0 inside the if was the fix; both inits before the if hoists s2=0 far up, 89.1%; byte-offset j += 4 form loses both slots, 88.9%). Remaining (not a delay-slot rule break, scheduling/regalloc): loop body computes &g_sides[id] (a1) and c-row base before the lbu 0x28 with 'move a2,zero' early and 'li a1,1' in the jal slot, ours has li a1,1 early and a2=0 in the slot (argument materialisation order); case bodies 1/0x11/0x21 still load fl (lb) before v (lw 0x8c) and compute tid*72*8 c-base later than target. Kept #pragma opt_propagation off. */
+/* NON-MATCHING best attempt: best 89.3%: parked retry 2026-12-16 (3 attempts, no gain): case 0x40 loop plain C(id,B(..),i) index instead of j+=4 byte offset 89.1% (worse); loop value via local v first 89.3% (no change); i[&g_sides[id].b28] to get target's 'addu v0,s2(i),a1' operand order 89.3% (no change, CW canonicalises). Remaining loop diff: target computes c-base (id*9*4+sp) before 'move a2,zero' and the i+&g_sides add, so a2/a1 are free early and li a1,1 lands in the jal slot; ours computes c-base late, so a2 (id*9) stays live and move a2,zero goes to the slot. Not tried: opt_propagation on/other pragmas for just this loop, a row pointer local for c[id]. */
 #include "symbols.h"
 
 typedef struct { int pad[4]; signed char *q; } E10;
@@ -104,7 +104,8 @@ void FUN_00139d50(int *arg0)
         if (g_sides[p->id].b05 > 0) {
             j = 0;
             do {
-                director_createCtrlTask(*(int *)(j + (char *)&C(p->id, B(g_sides[p->id].b05 - 1, (&g_sides[p->id].b28)[i]), 0)), 1, 0);
+                v = *(int *)(j + (char *)&C(p->id, B(g_sides[p->id].b05 - 1, i[&g_sides[p->id].b28]), 0));
+                director_createCtrlTask(v, 1, 0);
                 j += 4;
             } while (++i < g_sides[p->id].b05);
         }

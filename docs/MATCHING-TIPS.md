@@ -95,7 +95,7 @@ Lessons from the calibration functions. Add to this as we learn. Each item names
 - **Several `lhu` args from one rodata table (`lui t3; addiu t3; lhu 6(t3); lhu 0(t3)...`)**: `extern struct {u16 a,b,c,d;} g; volatile Col *c = (volatile Col *)&g;` with the explicit cast (without the cast CW still folds `%lo(g+n)` into each load). (FUN_00334170)
 
 ## Open: float constant folding (FUN_0014aaf0, FUN_0014ab80)
-The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. Untried: volatile operands, operands passed in from a caller, `-O` pragma changes around the function.
+The original does `div.s` of two `lui`-loaded immediates at runtime (e.g. 999.0f/255.0f); our CW folds it. Literals, float/int locals and a static inline helper did not stop the fold. What does keep `div.s` at run time (FUN_0014aaf0, 72.4% -> 81.2% as measured by the cut-off parked-tier attempt of 2026-12-16): float locals for the constants (`float m = 999.0f, d = 255.0f;`) inside `#pragma push` / `#pragma opt_propagation off` / `#pragma opt_common_subs off` / `#pragma pop`; a local for the compare constant too (`float z = 0.0f; if (f < z) f = z;`) gives the target's `mov.s` from the compare zero. Still open there: the order of the `lui`s and where `mtc1` of 250.0f is scheduled.
 
 ## Varargs (solved: 0x19B810, 0x19B8C0, 0x31EF60; 0x15C870 at 94.1% for other reasons)
 - **va_start = `(char *)__builtin_next_arg(last) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8)`**: the EABI GCC va-mips.h spelling. `__builtin_args_info(2)` keeps the runtime `li/slti 8` test that a folded constant drops. `__builtin_args_info(0)` ICEs CW (CodeGen.c 897). va_arg = `*(int *)((ap += 8) - 8)`. Pass the *first* named arg if `next_arg(a1)` spills a1. (docs/LOG.md 0x19B810)
@@ -292,6 +292,32 @@ to 5 bytes with `\0`. scripts/filemerge.py does not do this yet (it writes the l
 - **Stack residue** (VReg.c, CopyPropagation301.c): b198 never writes two fields of a memory/immediate operand, and copy propagation
   refuses a copy when any operand has bit 3 set there. The bit comes from a stale pointer, so it depends on the process layout (pad,
   argv, file size). A register-only near miss can be this, not the C: `scripts/ubprobe.py ADDR` says whether some residue gives 100%.
+
+## Measured with the diagnostic compiler (2026-12-14; docs/TOOLS.md "Compiler-guided diagnosis", "Solvers")
+These come from the compiler's own record of its decisions (a native b198 with logging, patches/mwcc-diag), checked on the matched
+code, not from trial and error. `python3 -I scripts/fn.py explain ADDR` explains every differing word of an attempt in seconds;
+`fn.py colorsolve ADDR` answers register swaps. The rules hold without the tools:
+- **Variables before temporaries.** Virtual registers are numbered: user variables first, in declaration order, then compiler
+  temporaries (`@NN`: CSE results, the zero-extension of an `unsigned char` used as an int, address constants), then the code
+  generator's values. Values that leave simplify in the same scan are coloured highest number first. So a declaration move can never
+  put a variable after a temporary. If a temporary takes the register the target gives to one of your variables, turn the temporary
+  into a variable declared **before** that one. pad_pollAll (0x1A21D0): the loop index `unsigned char i` was zero-extended into a
+  temporary used for the indexing and the int arguments; `int k = i;` as the first declaration of the loop body, used in those places
+  (the `unsigned char` callees still take `i`), fixed a 23-word s3/s4 swap that 8 declaration orders had not.
+- **Spill cost decides among high-degree values.** When every remaining value interferes with more registers than exist (typical for
+  values live across calls), simplify pushes the one with the lowest cost/degree first, cost = loop-weighted uses + definitions, and
+  that one is coloured last. More uses (or uses in a loop) of a value = coloured earlier = lower register among the callee-saved ones.
+- **Delay slot: move or copy is a predecessor count.** A conditional branch whose slot takes the target block's first instruction
+  makes it branch-likely; with one way into that block the instruction is moved, with two or more it is copied and the branch skips it
+  (the original keeps a dead copy at the block start). Over the 2690 matched units (2026-12-16, `scripts/slotcorpus.py`): 1726 copies, 2400 moves; 95% follow this count. The other 215 (e.g. a move into a branch-likely slot whose target has two predecessors, com_getScriptOpMoveDirection 0x13E0F0) take another fill path that is not understood yet: if the count does not explain your slot, look there. The invisible
+  second way in is most often an empty block: the rest of a branch whose last statement is a call, falling into the join
+  (`if (c) { f(); }` right before it). A `beq`/`beql` difference is the same decision.
+- **Label alignment nops.** CW aligns a label whose block is in a loop (block weight >= 8) to 8 bytes (relative to the function
+  start). A target `nop` right before an 8-aligned address, not after a branch or load, means the target starts a block at a label
+  there and ours falls through: make that point a label the way the original did (pad_pollAll: `switch (v) { default: ...;
+  break; case 4: case 7: ... }` with `default` first instead of `if (v != 4 && v != 7)`).
+- **Operand order** (`addu v0,v1,v0` vs `addu v0,v0,v1`) with no other register difference is the C operand order; with other
+  register differences around it, fix those first: it usually follows them.
 
 ## Ideas from MWCCPS2-Matching-Techniques (b210 evidence; untested here unless noted)
 - **Give a new value to a dead existing local** instead of a fresh one, or updating in place, when float `add.s` operands come out

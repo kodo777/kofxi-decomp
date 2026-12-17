@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 90.3%: parked retry 2026-11-27 (3 attempts, no gain). New observation: target a<32 path is beqzl v0 / delay 'move v0,s0' then 'sll v1,v0,2' (p = D+t*4 built from a v0 copy of t=a-24, s0) vs ours beqz+nop and sll from s0; tried k=t copy temp (copy-propagated away) and (unsigned)t*4 cast: no change. Register map target: a/b params and loop best/bestd in s2/s1, found s3, i s4, p s5, c s6, step s7; ours a/b s5/s4, i s2, found s1, p s3. End 'if(a==127)a=255' gives bnel vs target bne+nop. Untried: separate best/bestd locals instead of reusing params a/b, t declared as another type, ternary return for 127. */
+/* NON-MATCHING best attempt: best 94.1%: parked 2026-12-16 (3 attempts). Gain 90.3->94.1 from writing p = D_39A200 + (a - 24) * 4 as its own expression (t = a-24 kept only for the call arg): fixes the beqzl/'move v0,s0' copy block. Separate best/bestd locals instead of reusing params a/b: 89.0% (target keeps param a in the loop-best register s2, so reuse is right). 'p = step + p' and 'q = c + (D+...)' operand swaps: no change (addu s0,v0,s6 / addu s5,s7,s5 still reversed). Remaining: colouring only, a/b s5/s4 vs s2/s1, i/found s2/s1 vs s4/s3, p s3 vs s5; colorsolve wants a before i (i cost 329 -> 37) and b before found; step if/else gives bnezl+v0 vs target bnez+v1. Untried: ternary step, ternary return for 127, i/found as a different loop shape lowering i's cost. */
 #include "symbols.h"
 
 extern int FUN_002076f0(int c);
@@ -28,7 +28,7 @@ int FUN_00205960(int a, int b, unsigned int c)
             if (FUN_002076f0(D_3998A0[b]) != 0) {
                 return b;
             }
-            p = D_39A200 + (unsigned int)t * 4;
+            p = D_39A200 + (a - 24) * 4;
             FUN_00205c30(t, &hi, &lo);
         } else {
             q = (signed char *)D_39A200 + (a - 32) * 4 + c;
@@ -106,4 +106,3 @@ int FUN_00205960(int a, int b, unsigned int c)
     }
     return b;
 }
-

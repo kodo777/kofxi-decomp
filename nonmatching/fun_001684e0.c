@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 61.1%: length now matches (2044 = 2044): the e->mask check needs 'unsigned short m = e->a4 | e->mask; if (~m & q)' (gives target's or/andi/not/and; the inline ~(a|b)&q was nor, 2 words short). The optsweep pragma no_branch_likely is WRONG for this row: target uses beqzl/bnezl, the pragma drops to 58.2% and breaks the 0x2000..0x200 tail blocks. Left: regalloc only. Target spills the call(2)&0x3F00 value (sq 0xb0) and keeps mA/mB in stack slots 0xe0/0xf0, s0=mask s1=ow s2=s2 s3=e s7=ii; ours keeps the call(2) value in s7 (a block-local t2 temp gave identical code), s0=e s3=ow s6=ii, frame 0x100 vs 0x110. Next: permuter (register-only now), or local declaration order */
+/* NON-MATCHING best attempt: best 62.3%: declaring i, j before s2/ow (colorsolve hint) fixed ow=s1, i=s4, s2=s2 (61.1 -> 62.3%). Left: target spills the call(2)&0x3F00 temp n95 (sq 0xb0, frame 0x110); ours gives it s7 because our call8 value (s3) and loop mask (s7) are separate webs and j shares s3 with the call8 value; target has mask=s0 for both, e=s3, j=s6, ii=s7, so a 9th value is live across n95 there. Hoisting j=0 above the calls gives frame 0x110 but j=0 stays above the calls (+8 bytes, 62.4%), so not that. Next: find what joins the call8 value and the loop mask into one web (or another value live across call(2)..call(1)), then permuter */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define pad_checkSlotCommand FUN_00167260_shared_h
 #define actor_isOpponentBeyondButtonRange FUN_00168d60_shared_h
@@ -50,13 +50,13 @@ extern int FUN_0018e400(int a, int b, unsigned short c);
 /* FUN_001684e0 0x1684E0, 2048 bytes */
 int FUN_001684e0(char *self, XEnt *e0, int n, int skipcnt)
 {
+    unsigned short i;
+    unsigned short j;
     unsigned char s2 = 255;
     short extra = 0;
     int ow;
     unsigned int k;
     unsigned short cnt;
-    unsigned short i;
-    unsigned short j;
     unsigned short mA;
     unsigned short mB;
     unsigned short mask;

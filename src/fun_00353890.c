@@ -18,8 +18,7 @@ void FUN_00353890(void *arg)
     T353890 *t;
     float f;
     int v;
-    int w;
-    unsigned int h;
+    int w, h;
     int x, y;
 
     if (g_1dde810 & 8) {
@@ -60,10 +59,10 @@ void FUN_00353890(void *arg)
     else
         g_1dfbf28 = 1.0f;
     f = g_1dfbf28;
-    h = f * 512.0;
-    y = 240 - (int)h / 2;
-    w = (int)(unsigned int)(f * 128.0);
-    x = 320 - (int)w / 2;
+    w = (unsigned int)(f * 128.0);
+    x = 320 - w / 2;
+    h = (unsigned int)(f * 512.0);
+    y = 240 - h / 2;
     FUN_00302f50(x, y - 16, -22477, w, h, t->a, t->b, t->c, t->d, (unsigned char)g_1dde7e8, 0, t->e, 90);
     v = g_1dde7e8 + 8;
     g_1dde7e8 = v;

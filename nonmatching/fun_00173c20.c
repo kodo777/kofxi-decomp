@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 92.7%: (91.4->92.7) sx/sy declared at function top as int, each assignment wrapped (short)(...) (x - (short)(e[0xc]*fx) etc., also the a240/a224 <<3 adjust): removes the v0->s6/s7 join copy and the extra ext before the call; now x/i/e regs differ less. Tried: short sx/sy at top (91.4, no change), ternary for sx/sy (92.2, join copy back). Left: sx/sy if/else branches use beqzl+lh hoist where target uses beqz+nop (target has a stray nop between then/else, 0x1742d4); call args: target computes sx-g_cam+0x18 into a2 then sign-extends after sd of p+4 (ordering of arg temps); sb 0x14 before srl 16 in w split (target srl a2 first); s5 = e[0x1d]==255 bne vs beql; early return bnez vs bnezl ld ra; jal selectColorEffect / sw s6 0x1b0 order. */
+/* NON-MATCHING best attempt: best 93.3%: (92.7->93.3) declared e before sx (colorsolve hint, 93.0); w split as a240 = w>>16; e[0x16]=a240; ...; a240=(unsigned char)a240 puts srl w>>16 before sb 0x14 like target (93.3) but adds andi 0xffff (a240 is ushort); same with an int temp (cr) loses the order again (93.0). Left: that andi; addu operand order at 359; s5==255 bne vs beql; bnez offsets; jtbl name; arg temps/reg order (y/e colour order) as before. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
@@ -48,9 +48,9 @@ void FUN_00173c20(unsigned char *o)
     short x = *(short *)o;
     float fy = *(float *)(o + 0x94);
     short y = *(short *)(o + 2);
+    unsigned char *e;
     int sx, sy;
     unsigned char *s6;
-    unsigned char *e;
     long i;
     Out out;
     unsigned char buf[0x70];
@@ -152,9 +152,10 @@ void FUN_00173c20(unsigned char *o)
                 w = *(unsigned int *)p;
                 e[0x13] = w;
                 e[0x14] = w >> 8;
-                e[0x16] = w >> 16;
+                a240 = w >> 16;
+                e[0x16] = a240;
                 e[0x17] = w >> 24;
-                a240 = (unsigned char)(w >> 16);
+                a240 = (unsigned char)a240;
                 a224 = (unsigned char)(w >> 24);
                 r316 = FUN_0012efd0(o, e, o[0x298], *(unsigned short *)(o + 0x292));
                 i288 = *(int *)(s6 + 0x28);

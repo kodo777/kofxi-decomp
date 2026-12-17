@@ -19,8 +19,7 @@ extern void FUN_0019f310(int a, int b);
 extern void pool_freeBlockCoalesce(int p);
 
 #define BODY41 \
-    int t = g_9bd4d8; \
-    g->iC = t; \
+    g->iC = g_9bd4d8; \
     g_9bd4d8 = 0; \
     g->i4 = 1; \
     g->f0 = 0x40800000; \

@@ -42,8 +42,15 @@ Without an address take the first `todo` row of docs/QUEUE.md.
    and the objdiff table (`target:` original vs `ours:` per differing instruction).
    - Compile error: fix the C. Treat each check as one attempt; stop after N attempts.
    - Target reloads a global that ours keeps in a register (extra `dsll32/dsra32` sign-extend, missing second `lh`/`lw`): make the global `volatile` in `src/symbols.h` (MATCHING-TIPS.md, "volatile"); run `make verify` since all users change.
+   - **Ask the compiler first** (if `tools/compilers/mwcps2-3.0.1b198-051011/mwccps2.native` is the diagnostic build, patches/mwcc-diag/README.md):
+     `python3 -I scripts/fn.py explain 0xADDR` compiles your src/ copy with the logging compiler and explains every differing word in a few seconds:
+     which delay-slot fill (move or copy, and the target block's predecessor list), label-alignment nop, scheduler pick and tie-break, or register
+     choice (which node held the wanted register, and whether it is a variable or a compiler temporary `@NN`). For register swaps,
+     `python3 -I scripts/fn.py colorsolve 0xADDR` replays the colouring and names the value that must be created first or whose use count must
+     change. Follow what they say before trying levers blind; the rules they rest on are in MATCHING-TIPS.md "Measured with the diagnostic compiler".
    - Register/ordering differences: try the usual levers (see MATCHING-TIPS.md): declaration order of locals, `int` vs `short`/`char`, `if/else` order, `for` vs `while`,
-     temporaries, `register`, constant folding order, argument evaluation order, signed vs unsigned compare, putting a call in a condition.
+     temporaries, `register`, constant folding order, argument evaluation order, signed vs unsigned compare, putting a call in a condition. A compiler
+     temporary that takes your variable's register cannot be fixed by declaration order: make it a variable declared before yours (pad_pollAll 0x1A21D0).
    - Instruction-count differences usually mean a wrong type or a missing/extra local.
 6. **On match** (`MATCH` + 100%):
    a. `python3 -I scripts/fn.py done <unit>`  (re-verifies, updates QUEUE.md, prints the new progress line).

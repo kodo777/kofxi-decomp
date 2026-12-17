@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 97.4%: (was 93.0%) #pragma opt_rebuildconditionals off (93->94), compound 'x += o->ex * sx' / 'y -= o->ey * sy' for the 0x600/0x604 adjustments (94->97.1: fixes the beqzl+lwc1 shape and the pre-loop x/y webs into callee-saved regs), 's = o->spr;' moved before actor_selectColorEffect(o) (97.4: addiu s3 now in the jal delay slot). bx/by int copies of x/y after FUN_0019f2c0 were neutral. Remaining: x in s2 (target s1) and s in s1 (target s3); 'if (o->f270 & 4) return;' gives bnezl+ld ra, target is bnez to the shared epilogue (try wrapping the loop in if (!(o->f270 & 4)) {...}); c spill sq 0xc0 / d andi s7 order; pal/res slots 0x100/0x110 swapped; i++ daddiu. Next try: compound += for the dx/dy blocks too, the if-wrap for the return */
+/* NON-MATCHING best attempt: best 98.5%: (was 97.4%) declare 's' before px/py (colorsolve hint: x->s1, s->s3, 97.7), 'short py, px' order (px s1/py s2, 97.9), wrap the loop in 'if (!(o->f270 & 4)) {...}' instead of early return (bnez to shared epilogue, 98.5), 'int res' declared before pal (fixes 0x100/0x110 slots). unsigned short i gave daddiu but adds andi masks (97.8, reverted). Remaining: w in a1 (target a2) with c/d split order (target: srl a1,w,16; andi v0,a1,0xff; sb a1; sq v0,0xc0; srl v0,w,24; andi s7 - try c=(u8)(w>>16) separate from s->w, or s->w = c after); alpha block delay slots (target lw v0,0x30(a0) of g_menuCtx->f30 hoisted into both arms of the b5!=255 if; we have nops); i++ is daddiu in target (int gives addiu; ushort adds masks: try long/u8 w/o masks); continue-target nop before daddiu; 8 bytes long overall */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define actor_selectColorEffect FUN_0012eef0_shared_h
 #define gfx_nextLayerDepth FUN_0012fb50_shared_h
@@ -104,19 +104,19 @@ void FUN_00206df0(MenuObj *o)
     float sy = o->sy;
     float scale = 1.0f;
     short x, y;
-    short px, py;
-    int i;
     MenuSpr *s;
+    short py, px;
+    int i;
     unsigned int *tbl;
     int off;
     char *p;
     unsigned int w;
     unsigned short c, d;
+    int res;
     unsigned short *pal;
     int alpha;
     unsigned char fl;
     int fx, fy;
-    int res;
     int bx, by;
 
     if (g_menuCtx->f18) {
@@ -155,9 +155,7 @@ void FUN_00206df0(MenuObj *o)
     }
     s = o->spr;
     actor_selectColorEffect(o);
-    if (o->f270 & 4) {
-        return;
-    }
+    if (!(o->f270 & 4)) {
     FUN_0019f2c0(0x18000);
     bx = x;
     by = y;
@@ -253,6 +251,7 @@ void FUN_00206df0(MenuObj *o)
             }
         }
         s++;
+    }
     }
 }
 #pragma pop

@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 71.7% (was 69.0%): assigning p3=base+base[3] BEFORE p2=base+base[2] fixes the prologue load order (lw 8 then 0xc) and p3=s0, 69->71.7%. optsweep pragma opt_common_subs off made it worse here (63.8%, frame 0x170 vs 0x1c0: target keeps the hoisted lui/g_1dc0370 spills, so no CSE-off). Moving h=e[48] after x: no gain. Declaring i/s0 before e: still 71.7%, just swaps which of e/p3 gets s0/s1. Left: e must be s1 and loop counter i must reuse p2's s2 (target: move s2,zero in beqz delay slot, then move s0,s1); ours allocates i to a fresh reg with an extra move before beqz; loop-head scheduling (target lhu idx/lwc1/lq gb/lw e+12 first) and 16 bytes short (1504 vs 1520) in the packet stores */
+/* NON-MATCHING best attempt: best 71.8% (was 71.7%): call arg must be the symbol: FUN_00102810(g_9be688, &g_700000c0) gives target lui/addiu %hi/%lo (was ori of literal), +0.1%. Stores must stay literal *(__int128*)0x70000190 etc: making all four tail stores via g_70000190/g_700000c0 symbols hoisted their luis with the g_1dc0370 ones and spilled (frame 0x1f0, 1544 bytes, 70.0%). Target uses four separate lui 0x7000 bases in the tail (s7 hoisted for sw 0x190, v0 for sq 0x190, a1 for sq 0xc0, v1 for sw 0xc0) where ours CSEs them into one v0: perhaps each store is through a distinct (volatile?) pointer expression. Still open: e must be s1/iterator s0, i reuses s2 (move s2,zero in beqz slot), loop-head schedule, 16 bytes short */
 /* NON-MATCHING best attempt: best 64.7%: twin of 0x31c9d0 GS packet writer; frame 0x1a0 vs 0x1c0, s-reg allocation and per-store g_1dc0370 reload/hoist differ; 1 attempt, same levers as twin */
 #include "symbols.h"
 
@@ -101,7 +101,7 @@ void FUN_0031cfa0(int *a)
             *(int *)0x700000c0 = 0x1000000c;
             g_1dc0370 += 4;
             FUN_0010cee0(0);
-            FUN_00102810(g_9be688, (void *)0x700000c0);
+            FUN_00102810(g_9be688, &g_700000c0);
             while (g_1000a000 & 0x100) ;
         }
     }

@@ -32,7 +32,6 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
     int n = *p;
     int i, cnt;
     unsigned short mask2;
-    unsigned short cv;
     unsigned char done = 0;
     unsigned short *sub;
     t = (HistBuf *)((char *)g_padSlots + a * 0x22e);
@@ -53,8 +52,10 @@ int FUN_00167380(int a, unsigned short *p, int off, int flag)
                 }
                 idx = (t->pos - (used + off) + 64) % 64;
                 e = (HistEnt *)((char *)t + idx * 4);
-                cv = pad_toDirBitInput(e->code);
-                mask2 = cv & msk;
+                {
+                    unsigned int r = pad_toDirBitInput(e->code);
+                    mask2 = r & msk;
+                }
                 if (m == 0 && mask2 == m) {
                     hit = 1;
                     s5 -= e->len;

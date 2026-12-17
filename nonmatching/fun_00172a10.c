@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 96.5%: optsweep pragma (push / opt_addtogetherconstantpartsoftreeexpressions off / pop) took 94.4% -> 96.5%, same length; built with --rodata 0x363630 0x3636e8. Prologue and body match except: (1) ring writes 0x1730a8/0x173114/0x173154: target loads index into a0 first and computes idx*4 + p (addu a0,a0,s4), ours p + idx*4 with a0/a1 swapped; also the else-if addu v1,v1,s4. The pragma caused this (it matched without it). Writing idx + p->r1 / p->a1A + p->r1 changed nothing. (2) tail 0x172fa8-0x173030: target stores p->a4 right after p->a2 and loads p->a4/p->a2 for a6 before the hb[1]/ha[1] stores; ours sinks the p->a4 store and loads after. Taking p->a4/p->a2 into temps c/d before the stores gave identical code (96.5%). Moving the ha/hb pointers + n=0 before prev=p->a4 gave 96.4% (worse). Next: try the pragma only around a split (or a different opt_ pragma) so the ring part stays as before; try s5 stored via p->a4 = s5 before p->a2 = prev, or prev kept in p->a2 directly */
+/* NON-MATCHING best attempt: best 96.5%: saved version drops the pragma and uses row pointers ha (g_9b48a0[i]) and hb (g_9b489e[i]) for the hb[1]/ha[1] copy and the n reads. This also reaches 96.5% and fixes the else-if addu v1,v1,s4, so the pragma is not needed. Without the pragma and without the pointers it is 94.4%, 1980 bytes, because the address of g_9b48a0[i] is computed twice. Still differs: (1) ring writes 0x1730a8/0x173114/0x173154 swap a0/a1 (target loads idx into a0 first). Writing (Ring *)(idx*4 + (char *)p + 0x1c) gives identical code. (2) tail 0x172fac-0x173030: target stores p->a4 (sh v1,4(s4)) before the xor/and of t1 and loads p->a4/p->a2 for a6 before the hb/ha stores; ours sinks both. Moving the p->a6 statement before the g_9b48 stores gives identical code. Next: target's and v1,v1,a0 reuses s5's register after the store, so try t1 from a p->a4 reload or s5 as int; colorsolve pairs n298/n307 */
 #define g_padSlots g_padSlots_symbols_h
 #include "symbols.h"
 #undef g_padSlots
@@ -29,7 +29,6 @@ extern unsigned short g_9b48a0[][2];
 extern unsigned short g_9b489e[][2];
 
 #pragma push
-#pragma opt_addtogetherconstantpartsoftreeexpressions off
 /* FUN_00172a10 0x172A10, 1968 bytes */
 void FUN_00172a10(int i)
 {
@@ -112,11 +111,13 @@ void FUN_00172a10(int i)
     p->a2 = prev;
     p->a4 = s5;
     t1 = s5 & (prev ^ s5);
-    g_9b489e[i][1] = g_9b48a0[i][1];
-    g_9b48a0[i][1] = t1 & 0x3f00;
+    ha = g_9b48a0[i];
+    hb = g_9b489e[i];
+    hb[1] = ha[1];
+    ha[1] = t1 & 0x3f00;
     p->a6 = p->a4 & (p->a2 ^ p->a4);
-    n |= g_9b48a0[i][0];
-    n |= g_9b48a0[i][1];
+    n |= ha[0];
+    n |= ha[1];
     p->a8 = p->a2 & (p->a2 ^ p->a4);
     p->aC = 0;
     if (t1) p->aC = n;
@@ -129,19 +130,19 @@ void FUN_00172a10(int i)
     idx = p->a1A;
     if ((p->a2 ^ p->a4) != 0) {
         p->a1A = (unsigned short)(idx + 1) % 64;
-        e = &p->r1[p->a1A];
+        e = (Ring *)(p->a1A * 4 + (char *)p + 0x1c);
         e->b = p->a4;
         e->a = 1;
     } else if (p->r1[idx].a < 0x8000) {
         p->r1[idx].a++;
     } else {
         p->a1A = (unsigned short)(idx + 1) % 64;
-        e = &p->r1[p->a1A];
+        e = (Ring *)(p->a1A * 4 + (char *)p + 0x1c);
         e->b = p->a4;
         e->a = 1;
     }
     p->a11C = (unsigned short)(p->a11C + 1) % 64;
-    e = &p->r2[p->a11C];
+    e = (Ring *)(p->a11C * 4 + (char *)p + 0x11e);
     e->b = p->a4;
     e->a = 1;
     p->a21E++;

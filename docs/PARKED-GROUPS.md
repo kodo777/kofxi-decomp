@@ -2,7 +2,11 @@
 
 `python3 -I scripts/fn.py brief ADDR` prints the section for a row's group (from docs/PARKED.tsv, overridden by config/parked_groups.tsv)
 plus the row's own notes; `batch.sh --tier parked` puts that text into the Opus prompt. Group letters are those of docs/PASS-PLAN.md
-section 4e. One section per letter, starting `## <letter>`; keep each short and concrete: what the difference looks like, what has
+section 4e (N: label alignment, added with the compiler diagnosis). Since 2026-12-14 most rows' group comes from the diagnostic
+compiler (scripts/explain_all.py, group_src `explain` in docs/PARKED.tsv): it names the back-end mechanism (delay-slot fill D,
+scheduler pick E, colouring F, operand order A), which can differ from the source-level guess the plan/notes gave (e.g. a constant
+kept in a register, K, shows up as moved instructions, E); brief also prints the row's word-by-word diagnosis, and
+`fn.py explain ADDR` reruns it on the working copy. One section per letter, starting `## <letter>`; keep each short and concrete: what the difference looks like, what has
 matched before (with the function), what is known not to work. Tips in full: docs/MATCHING-TIPS.md.
 
 ## A — operand order only
@@ -119,6 +123,12 @@ The target loads/stores neighbouring globals in a different order, or reloads on
    in the class's allocation order (s-registers after the scratch ones) when nothing fits.
 3. **Consequence:** among values live at the same time, the earliest-created one ends up in the highest register (s2 > s1 > s0,
    t-regs likewise). Coalesced moves share a node; a value never live across a call stays in a scratch register.
+4. **Numbering, measured (2026-12-14, the IGRAPH record):** user variables first, in **declaration** order, then the compiler
+   temporaries `@NN` (CSE, zero-extension of an `unsigned char`, address constants), then the code generator's values. So no
+   declaration move puts a variable after a temporary; to colour a variable before a temporary, turn the temporary into a variable
+   declared before it. pad_pollAll (0x1A21D0) matched that way: `@72 = i & 0xff` (zext) -> `int k = i;` first in the loop body,
+   used for the index and the int arguments (the `unsigned char` callees still take `i`). `fn.py colorsolve ADDR` replays
+   simplify exactly from the compiler's own graph and says which value must be created first, or whose use count must change.
 
 **How to steer it from C:**
 - **Two values with swapped registers:** swap the order in which they are first *assigned* (not declared). The value whose first
@@ -207,3 +217,11 @@ The target repeats a computation (no CSE) or shows the shape of an inlined helpe
 - Write the helper as a `static inline` function or a macro and call it twice; CW does not CSE across the inlined copies the way it does
   within one expression.
 - A load CW CSEs in ours but the target repeats: split into two statements on the element (`int r = (a[i] >> sh) & 3; a[i] |= 1 << sh;`).
+
+## N — label alignment nops
+A `nop` the target has right before an 8-aligned address, not after a branch or load: CW aligns a label whose block is in a loop
+(block weight >= 8) to 8 bytes (p2alignl 3, relative to the function start; PCodeInfo.c func_00490370, not with optimizesize).
+The target has a label there and ours falls through without one (or the reverse: an extra nop in ours). Make that point a label in the
+same way as the original: a case/else/loop head/goto target, e.g. `switch` with `default` first instead of an `if` (0x1A21D0, pad_pollAll:
+the alignment nops went away with `switch (v) { default: ...; case 4: case 7: ...; }`). `fn.py explain ADDR` marks these
+`nop-align`.

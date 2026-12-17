@@ -16,8 +16,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x131CD0-0x132290 | 3 | menu | menu_hasAnyCharaUnlock .. menu_clearRandomTeamWork | 0x131170-0x1334A0 not all matched | - |
 | 0x1334A0-0x134660 | 3 | scene | scene_CharaSelectPortraitTask .. scene_CharaSelectPickedTeamTask | - | - |
 | 0x137710-0x139D50 | 10 | scene | scene_LeaderSelectCursorTask .. scene_OrderSelectDirectorTask | 0x137260-0x13B890 conflict | - |
-| 0x13B890-0x13D540 | 34 | com | com_resetState .. com_getScriptOpIndex | 0x13C980-0x13DA20 not all matched | - |
-| 0x13D780-0x13D8C0 | 3 | com | com_getHealthRank .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
+| 0x13B890-0x13D8C0 | 38 | com | com_resetState .. com_getTimeRank | 0x13C980-0x13DA20 not all matched | - |
 | 0x13DA20-0x141340 | 48 | com | com_updateRangeZone .. com_checkJumpOpDone | 0x13E1D0-0x13E6C0 all matched | - |
 | 0x141510-0x1419A0 | 4 | com | com_checkRangeOpDone .. com_checkCondOpDone | - | - |
 | 0x1427D0-0x142BB0 | 4 | math | math_vectorAngleDeg .. math_wrapDegrees | - | - |
@@ -85,7 +84,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x1731C0-0x173330 | 3 | pad | pad_clearUnflaggedHoldTimes .. pad_clearSlotFlags | - | - |
 | 0x1738A0-0x173C20 | 6 | actor | actor_resetDrawQueue .. actor_copySpriteLayer | - | - |
 | 0x174C70-0x175160 | 3 | hud | hud_drawEntryPrompts .. hud_drawGameEntryPrompts | - | - |
-| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | 0x175160-0x175E70 not all matched | - |
+| 0x1754E0-0x175E70 | 4 | hud | hud_stepEntryCountdown .. hud_drawCredits | 0x175160-0x175E70 all matched | - |
 | 0x1762F0-0x176930 | 13 | result | result_resetState .. result_createTask | - | - |
 | 0x1769B0-0x176DB0 | 7 | result | result_freeHeapPtr .. result_checkUsesClearMesData | 0x1769F0-0x176AB0 all matched | - |
 | 0x177350-0x1775A0 | 3 | result | result_getNextReadIndex .. result_onUnpackDone | 0x176DB0-0x178560 not all matched | - |
@@ -120,7 +119,7 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x18D740-0x18DA90 | 8 | actor | actor_getCharFrameAttrTable .. actor_getCharAnimAttrTable | - | - |
 | 0x18F460-0x18F5F0 | 3 | file | file_clearLoadBuffers .. file_freeLoadSlots | - | - |
 | 0x1905B0-0x190D20 | 3 | hud | hud_stockCtrlTask .. hud_sideGaugeBarsTask | 0x18FCC0-0x1944E0 not all matched | - |
-| 0x1918C0-0x192710 | 13 | hud | hud_sideMessageTask .. hud_syncComboTaskPause | 0x18FCC0-0x1944E0 not all matched | - |
+| 0x1918C0-0x192DA0 | 15 | hud | hud_sideMessageTask .. hud_isVersusMode | 0x18FCC0-0x1944E0 not all matched | - |
 | 0x193A30-0x193D60 | 5 | scene | scene_Id30ALoop .. scene_Id30ARelease | 0x18FCC0-0x1944E0 not all matched | - |
 | 0x193D60-0x194560 | 15 | actor | actor_resetCollisionQueue .. actor_resolveMutualCatch | 0x18FCC0-0x1944E0 not all matched | - |
 | 0x195770-0x195A70 | 4 | actor | actor_boxCheckBit2000OrAttr3To6Flag80Off .. actor_boxCheckStateC00Off | - | - |
@@ -242,4 +241,4 @@ Reviewed: the decision recorded in config/merge_review.tsv for this exact range 
 | 0x357EC0-0x358030 | 4 | unlock | unlock_queueFlag .. unlock_queueByGameCount | - | - |
 | 0x358030-0x358350 | 3 | scene | scene_NewChallenger .. scene_NewChallengerAllUnlockedWait | 0x358030-0x3581E0 all matched | - |
 
-234 runs, 1919 units; 6 reviewed (config/merge_review.tsv).
+233 runs, 1922 units; 6 reviewed (config/merge_review.tsv).

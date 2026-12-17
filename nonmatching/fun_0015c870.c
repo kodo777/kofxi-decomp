@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.1%: 0x19B810 recipe applied, NO pragma: va_start = __builtin_next_arg(a0) (a0, not a1: next_arg(a1) spills a1 to 0x50(sp)) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8); opt_propagation+opt_common_subs off together 76.2%. Left: (1) 0x1000 branch: target andi 0xefff then andi 0xffff and passes move a0,s2; ours andi 0xffff,0xefff and andi a0,s2,0xffff -> try int/short a0 param or a local for the masked value; (2) (o2&0x100)==0x100 test: target beql to call block + b to else, ours bnel -> try swapping that if/else or != form */
+/* NON-MATCHING best attempt: best 97.2%: (o2&0x100)==0x100 if/else -> 'else switch (o2 & 0x100) { case 0x100: ...; break; default: ... }' fixes the beql/b layout (94.1 -> 97.2%, same length). Left: only the 0x1000 branch: target andi v0,s2,0xefff; andi s2,v0,0xffff; move a0,s2 (mask after the and, no mask at the call); ours andi 0xffff then 0xefff, andi a0,s2,0xffff. Tried (no change or worse): a0 &= 0xefff, a0 &= ~0x1000, callee first param int/unsigned short (same), short (sign-extend, worse), int/unsigned int a0 param (gives efff-then-ffff + move a0 but sign-extends elsewhere, worse), local copy of a u16 param (worse), assignment inside the call arg (worse). Next idea: int a0 param with the other uses cast so the int extension disappears */
 /* this attempt keeps its own declaration of FUN_0015c870 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define FUN_0015c870 FUN_0015c870_symbols_h
 #include "symbols.h"
@@ -25,10 +25,11 @@ Ret *FUN_0015c870(unsigned short a0, long a1, ...)
     if (o2 & 0x1000) {
         a0 = (unsigned short)(a0 & 0xefff);
         FUN_0015c7c0(a0, (int)a1, *(short *)ap, *(short *)(ap + 8));
-    } else if ((o2 & 0x100) == 0x100) {
+    } else switch (o2 & 0x100) {
+    case 0x100:
         r = g_35e940[id]((unsigned char)id, (int)a1, ap);
-    } else {
-        Ret *o = (Ret *)(int)a1;
+        break;
+    default: {
         Obj2 *p = ((Ret *)(int)a1)->p;
         if (id < 0xe0) {
             if (o2 & 0x800) p->f59c |= 4;
@@ -38,6 +39,8 @@ Ret *FUN_0015c870(unsigned short a0, long a1, ...)
             unsigned short k = id - 0xe0;
             r = g_360c50[p->f_ea][k]((unsigned char)k, (int)a1, ap);
         }
+        break;
+    }
     }
     if (r) r->p->f60a = a0;
     return r;
