@@ -25,6 +25,7 @@
                             `retry ADDR` sends it to the retry tier; `deferred` lists them
   peek [--tier retry|todo|parked]  next address a batch would take; parked tier: rows listed in config/parked_order.txt first (file order; with an `only` line, listed rows only), then parked rows by best % (closest first, then smaller), skipping rows
                             already attempted in the current phase (config/parked_phase.txt, attempts in config/parked_attempts.tsv)
+  similar ADDR [-n N] [--c K]  matched functions whose target code is most similar (scripts/similar.py), --c K: with the C of the top K
   brief ADDR                the parked tier's prompt context: group cause and techniques (docs/PARKED-GROUPS.md, group from docs/PARKED.tsv /
                             config/parked_groups.tsv) and the row's own notes
   colorsolve ADDR [--src FILE]  register swaps: which value must be created first, or whose use count must change, so the colouring
@@ -94,6 +95,10 @@ def info(addr):
         w = struct.unpack_from('<I', elf, p - OFF)[0]
         if w >> 26 in (2, 3) and (w & 0x3FFFFFF) << 2 == addr: callers.append(p)
     A = starts(); print('callers:', ', '.join('%s+0x%x' % (uname(max(a for a in A if a <= p)), p - max(a for a in A if a <= p)) for p in callers) or 'none (maybe via function pointer / scene table)')
+    r = sh([PY, '-I', 'scripts/similar.py', '--brief', hex(addr), '-n', '3'])   # matched functions with the most similar target code
+    if r.returncode == 0 and r.stdout.strip():
+        print('similar matched functions (scripts/similar.py: opcode-sequence similarity, >= 0.45 is usually the same helper family; their C in src/ is byte-identical, '
+              'a reference for types, idioms and declaration order; `fn.py similar %s --c 2` prints it):\n' % hex(addr) + r.stdout.rstrip())
     d = sh([PY, '-I', 'scripts/draft.py', hex(addr)])
     print('--- m2c draft (a starting point only; it does not match CodeWarrior output as is) ---\n' + (d.stdout or d.stderr).strip() + '\n---')
     print('stub: src/%s.c  #include "symbols.h"   (shared externs live in src/symbols.h; addresses of new names go to calib/symbols.tsv)' % uname(addr).lower())
@@ -397,6 +402,11 @@ elif cmd == 'brief':    # brief ADDR : parked-tier prompt context (group notes +
                 print('Colouring solver (scripts/colorsolve.py replays the compiler\'s simplify exactly; `python3 -I scripts/fn.py colorsolve 0x%x` '
                       'for the details on your copy): %s. Values are numbered user variables first (declaration order), then compiler '
                       'temporaries (@NN); among values that leave simplify together the later-numbered is coloured first.' % (a, d[5]))
+    r = sh([PY, '-I', 'scripts/similar.py', '--prompt', hex(a), '--c', '2', '--max-chars', '4000'])   # the C of the most similar matched functions
+    if r.returncode == 0 and r.stdout.strip(): print(r.stdout.rstrip())
+elif cmd == 'similar':   # similar ADDR [similar.py options] : matched functions with the most similar target code (scripts/similar.py)
+    int(sys.argv[2], 0)   # a missing / non-numeric ADDR is a usage error (exit 2)
+    sys.exit(subprocess.run([PY, '-I', 'scripts/similar.py'] + sys.argv[2:]).returncode)
 elif cmd == 'parked-attempt':   # parked-attempt ADDR BEFORE AFTER RESULT : record one parked-tier attempt in the current phase
     a = int(sys.argv[2], 0); new = not os.path.exists('config/parked_attempts.tsv')
     with open('config/parked_attempts.tsv', 'a') as f:

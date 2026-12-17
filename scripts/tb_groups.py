@@ -12,7 +12,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 GROUPS = ['stray', 'restart', 'alias', 'permok', 'parked', 'merge', 'auth', 'overnight', 'permute', 'guards', 'naming', 'members', 'doccommit']
 BATCH = [g for g in GROUPS if g != 'permute']   # every group that runs batch.sh (guards: its stale batch.lock check)
 MAP = {
-    'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH,
+    'scripts/batch.sh': BATCH, 'scripts/fn.py': BATCH, 'scripts/similar.py': BATCH,   # similar.py: fn.py info / brief (the parked-tier prompt)
     'scripts/overnight.sh': ['overnight'],
     'scripts/permute_only.sh': ['permute', 'overnight'], 'scripts/permute_all.sh': ['permute'], 'scripts/parked_perm.py': ['permute'],
     'scripts/nightly.sh': ['permute'],

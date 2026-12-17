@@ -489,6 +489,21 @@ simplify scan).
   `zext @72, i, 8`), a declaration to move, or a use count to change. explain_all.py puts the summary in config/parked_diag.tsv
   (6th column) and fn.py brief prints it.
 
+## Similar matched functions (scripts/similar.py; 2026-12-17)
+The idea comes from the Snowboard Kids 2 decomp ("The Long Tail of LLM-Assisted Decompilation"): late in a project, the C of the
+*matched* functions most similar to an unmatched one is the best reference an agent can get (the same compiler wrote both).
+`python3 -I scripts/similar.py ADDR [-n N] [--c K] [--max-chars C]` (agents: `fn.py similar ADDR ...`) turns each function's target
+words into normalised opcodes (mnemonic only: primary opcode plus the funct/fmt/sub-op fields; registers, immediates, offsets and
+call targets dropped) and ranks the `matched` queue rows whose C is in src/ by Levenshtein distance normalised to 0..1 (score = 1 -
+distance / longer length, as ethteck/coddog), bit-parallel (Myers/Hyyro) on Python ints. Prefilter: length ratio >= 0.5, call counts
+within half (at least 2 apart), same fpu flag (dropped if it leaves fewer than N). One query takes ~0.2 s; `--open` writes the top N
+of every open row to build/similar_open.tsv in under a second.
+- Check on 20 random matched functions: a top score >= 0.45 was the same family every time (scene_Id307_* screens, MainMenu_A/B/F,
+  challenge_judge*, actor partner checks, KeyConfig/settings pages, net_draw* lists, heap_alloc*); below 0.4 the hits are generic
+  look-alikes. 2026-12-17: 51 of 163 open rows have a hit >= 0.45 (26 >= 0.6).
+- Wired in: `fn.py info` lists the top 3 (`(weak)` below 0.45); `fn.py brief` (the parked-tier prompt) appends the C of the top 2
+  scoring >= 0.45 (`similar.py --prompt`, 4000 chars each at most); the match-function skill says to read them first.
+
 ## Register pass-through census (scripts/passthrough_census.py, config/passthrough_known.tsv; 2026-12-13)
 Finds C that matches only because a MIPS register carries a value the C does not name: a function reading an argument
 register its C does not declare (`reads`), a caller using the v0 of a function whose C is void (`void-used`), a call with
