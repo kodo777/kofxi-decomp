@@ -128,7 +128,8 @@ def solve_one(a, addr, size=None, sym=None):
             cmd += ['--size', str(size)]
         p = subprocess.run(cmd, capture_output=True, text=True)
         if not os.path.exists(j):
-            raise SolveError('explain.py failed: %s' % p.stderr.strip()[-500:])
+            ni = re.search(r"not implemented: [^\n]*", p.stdout + p.stderr)
+            raise SolveError("explain.py failed: %s" % (ni.group(0) if ni else p.stderr.strip()[-500:]))
         d = json.load(open(j))
         findings = d['findings']
         log = os.path.join(R, 'build/explain', unit, 'diag.log')

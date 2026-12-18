@@ -269,7 +269,10 @@ def solve(addr, rounds, log):
         if not os.path.exists(j):
             log.append('  round %d: colorsolve failed: %s' % (rnd + 1, (p.stdout + p.stderr).strip()[-200:])); break
         sg = json.load(open(j))
-        if sg['errors']: log.append('  round %d: colorsolve: %s' % (rnd + 1, '; '.join(e[:150] for e in sg['errors'])))
+        if sg['errors']:
+            ni = re.search(r'not implemented: \w+', ' '.join(sg['errors']))
+            log.append('  round %d: colorsolve: %s' % (rnd + 1, 'the diagnostic compiler cannot build this source (%s; '
+                       'e.g. #pragma opt_unpromotetypes, docs/TOOLS.md)' % ni.group(0) if ni else '; '.join(e[:150] for e in sg['errors'])))
         V, notes = variants(text, sg['suggestions'], syms)
         for n in notes: log.append('  round %d: not applied: %s' % (rnd + 1, n))
         if not V:
