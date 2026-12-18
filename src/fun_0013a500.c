@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.8%: CODE MATCHES (only reloc-name diffs @11/@13 vs D_0035DC58/DC60), image differs only because the unit does not own its local-array templates: next step is just 'fn.py start 0x13a500 --rodata 0x35DC58 <end>' (btn@DC58, col@DC60, perm@DC70; end ~0x35DC84, check next symbol) and fn.py check. Fixes this run (98.3->99.8): MEMB as stride view '((signed char *)((char *)&g_sides[0].member[0].m10 + i*sizeof(Side)))[c*sizeof(member)]' gives target lb (volatile signed char read of t->step still gave lbu: load signedness follows the store type); declaring 'int s0 = 0;' before 'unsigned short btn[3]' (after s2,t,v3,n) fixed the prologue lh/sh order without rotating s-regs. a4-a7 vs t0-t3 diffs are objdiff naming only. */
 #pragma opt_unpromotetypes on
 #include "symbols.h"
 #include "../include/scene.h"
@@ -33,7 +32,7 @@ void FUN_0013a500(PickObj *obj)
     int n;
     int s0 = 0;
     unsigned short btn[3] = { 0x200, 0x500, 0x700 };
-    unsigned char col[3][3] = { {0,0,0}, {0,1,0}, {1,2,0} };
+    unsigned char col[3][3] = { {0,0,0}, {0,0,1}, {0,1,2} };
     unsigned char perm[6][3] = { {0,1,2}, {0,2,1}, {1,0,2}, {1,2,0}, {2,0,1}, {2,1,0} };
 
     t = obj->task;
@@ -70,9 +69,9 @@ void FUN_0013a500(PickObj *obj)
             {
                 unsigned short last = n - 1;
                 if (t->sel4 & 0x80) {
+                    int i = 0;
                     unsigned char *p = perm[t->sel4 & 0x7f];
                     unsigned short *bp = &btn[last];
-                    int i = 0;
                     do {
                         switch (*p) {
                         case 0:
