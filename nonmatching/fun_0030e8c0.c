@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 98.6% (size now equal 4256): 97.0 -> 98.0% inlining base=(i&3)|((i*4)&0xc) in the last 2-side loop (target hoists it to the inner-loop preheader, after the b05 guard) and tbl as ((short(*)[3][2])g_363e60)[i][m][0] (fixes 0xd0/0xe0 spill slots and IV order); 98.1% inlining base in the create loop too (fixes or-operand order); 98.4% indexing p->member[p->b28] (not c) in the playStyle==2 >=0 path (removes both extra andi); 98.6% for(i=0,p=g_sides;..;i++,p++) in mode-8 loop. Left: p/i register swap in mode-8 loop (a0/a1) and 4-side loop (t5/t7 + g_sides lui/addiu order), p/m swap in create loop (s2/s5), last-loop register colouring (p s3, i s5, m s4 in target). 'or s0,v0' operand swap was not fixed by writing base first. */
+/* NON-MATCHING best attempt: 2026-12-18 (fn.py explain on FUN_0030e8d0 + similar.py ref FUN_0030da70, 0.689): best 98.8%: the 2-side task_create loop in the sibling's form (id = (i << 2) & 0xc; base = (i & 3) | id; p = &g_sides[i]; *(unsigned char *)t->data = base | 0x100; inner ids from base) 98.6 -> 98.8. Left (explain): the first 8-store loop's i gets a0 (target a1); the j <= 15 zeroing loop's pointer copy @301 gets t7 (target s2, callee-saved: in the target a t-register is busy there); @371 t6/t7. Tried for the first loop: p,i order, p set before the loop, g_sides[i] indexing: no gain. Note: explain/colorsolve on this unit need the second function (explain.py 0x30e8d0 --size 4256 --src ...; colorsolve.py picks the first function of the log). | earlier: best 98.6% (size now equal 4256): 97.0 -> 98.0% inlining base=(i&3)|((i*4)&0xc) in the last 2-side loop (target hoists it to the inner-loop preheader, after the b05 guard) and tbl as ((short(*)[3][2])g_363e60)[i][m][0] (fixes 0xd0/0xe0 spill slots and IV order); 98.1% inlining base in the create loop too (fixes or-operand order); 98.4% indexing p->member[p->b28] (not c) in the playStyle==2 >=0 path (removes both extra andi); 98.6% for(i=0,p=g_sides;..;i++,p++) in mode-8 loop. Left: p/i register swap in mode-8 loop (a0/a1) and 4-side loop (t5/t7 + g_sides lui/addiu order), p/m swap in create loop (s2/s5), last-loop register colouring (p s3, i s5, m s4 in target). 'or s0,v0' operand swap was not fixed by writing base first. */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define gfx_nextObjDepth FUN_0012f9c0_shared_h
 #define side_setRandomCpuTripleChara FUN_0013b5e0_shared_h
@@ -553,27 +553,27 @@ void FUN_0030e8d0(int arg)
     }
     FUN_0012f7f0();
 
-    p = g_sides;
     for (i = 0; i < 2; i++) {
         t = task_create(com_updateMemberControl, s_403628, i + 2, 2, 0);
         *(short *)t->data = i;
         t = task_create(side_ageH12Flags, s_403630, i + 6, 1, 0);
-        *(char *)t->data = ((i & 3) | ((i * 4) & 0xc)) | 0x100;
+        id = (i << 2) & 0xc;
+        base = (i & 3) | id;
+        p = &g_sides[i];
+        *(unsigned char *)t->data = base | 0x100;
         p->w64[1] = (int)task_create((void (*)(void))g_363c40[0], s_403628, i + 10, 36, 0);
         for (m = 0; m < p->b05; m++) {
-            if (g_gameMode == 13) {
-                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
-            } else if (p->b0a == 1) {
-                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x100;
-            } else {
-                id = ((m * 16) & 0x30) | ((i & 3) | ((i * 4) & 0xc)) | 0x200;
-            }
+            if (g_gameMode == 13)
+                id = ((m << 4) & 0x30) | base | 0x100;
+            else if (p->b0a == 1)
+                id = ((m << 4) & 0x30) | base | 0x100;
+            else
+                id = ((m << 4) & 0x30) | base | 0x200;
             p->memberPtr[m - 3] = (int *)task_create(actor_updatePartner, s_403628, i + 14, 1548, 0);
             p->memberPtr[m] = (int *)task_create(FUN_00141cf0, s_403628, i + 19, 1548, 0);
             p->objTbl[m] = aft_createCtrlTask((Task *)p->memberPtr[m], id);
         }
         p->w64[0] = (int)p->memberPtr[p->b03];
-        p++;
     }
 
     p = g_sides;
