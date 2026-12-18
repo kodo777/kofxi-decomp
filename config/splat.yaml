@@ -322,7 +322,7 @@ segments:
       - [0x46530, c, fun_00146430]   # game
       - [0x46550, c, fun_00146450]   # game
       - [0x46590, c, fun_00146490]   # game
-      - [0x46600, asm, game_146500]   # game
+      - [0x46600, c, fun_00146500]   # game
       - [0x46C50, c, fun_00146b50]   # game
       - [0x470E0, c, fun_00146fe0]   # game
       - [0x47100, c, fun_00147000]   # game
