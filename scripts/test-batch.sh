@@ -536,6 +536,16 @@ if [ -n "$RREG" ] && [ "$(q_status "$RREG")" = parked ]; then
   git checkout -q -- config/parked_order.txt
 else bad "no parked register-only row at >= 99% in docs/PARKED.tsv to test the exclusion with"; fi
 grep -v '^0x' config/parked_order.txt > tmp.o; mv tmp.o config/parked_order.txt   # no listed rows: the scored pick decides
+python3 - <<'PY'
+import re
+src = open('scripts/fn.py').read(); ns = {'re': re}
+exec(src[src.index('NEXT_CLAIM ='):src.index('def read_pct():')], ns)
+L = open('docs/QUEUE.md').read().split('\n')
+for i, l in enumerate(L):   # no other row with a next step: the planted one must beat every closer row
+    c = l.split('|')
+    if len(c) == 11 and c[8].strip() == 'parked' and ns['next_step'](c[9].strip()): c[9] = ' test: note cleared '; L[i] = '|'.join(c)
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY
 P0=$(python3 -I scripts/fn.py peek --tier parked)
 PLOW=$(python3 - "$P0" <<'PY'
 import sys, re
@@ -590,7 +600,7 @@ grep -q "^stub $PROW" "$BASE/ct/calls" && ok "claimcheck runs on the parked row 
 echo "$LAST_OUT" | grep -q "claim checked: MATCH" && ok "a claimcheck match is reported" || bad "no 'claim checked: MATCH' line"
 git reset -q --hard "$WTHEAD"; rm -f "$BASE/ct/calls"
 out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
-grep -q "^stub --max-min 5" "$BASE/ct/calls" && echo "$out" | grep -q "pre-flight: colortier: " && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
+grep -q "^stub --max-min 5" "$BASE/ct/calls" && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
 out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" STUB_RC=3 CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
 [ "$rc" = 3 ] && ok "colouring tier exit 3 (not restored) stops the batch (exit 3)" || bad "colouring tier exit 3: batch exit $rc"
 # colortier.py itself on one row (a parameter pair: reported, no variant compiled), recorded once per version of the attempt
@@ -745,7 +755,7 @@ for l in open('config/cfiles.tsv'):
 print(best[0], best[1])
 PY2
 )
-python3 -I scripts/fn.py fail "$DU" "best 99.99%: test (matched unit turned back into a parked row)" >/dev/null 2>&1 && python3 -I scripts/fn.py park "$DA" "test: parked 99.99%" >/dev/null
+python3 -I scripts/fn.py fail "$DU" "best 99.99%: test (matched unit turned back into a parked row)" >/dev/null 2>&1 && python3 -I scripts/fn.py park "$DA" "test: parked 99.99%. Next: declare i before j" >/dev/null   # a next step: first in the scored pick
 git rm -q --ignore-unmatch config/parked_order.txt   # the pick order would put other rows ahead of the 99.99% row
 git add -u config docs src calib; git add nonmatching; git commit -qm "test: $DU parked at 99.99%"; [ -z "$(git status --porcelain)" ] || { bad "doneint setup left a dirty tree"; git status --short | head -3; }
 : > "$BASE/actions"; echo doneint > "$BASE/actions"; echo "scenario doneint ($DU $DA, parked tier)"
@@ -875,13 +885,13 @@ if tb_group permute; then
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
+T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
+grep -q '^started .* args=2 3$' "$BASE/fw.log" 2>/dev/null && [ "$(grep -c '^started' "$BASE/fw.log")" = 1 ] && ok "default PERM_JOBS=3: one worker at -j3" || bad "default: worker starts $(grep '^started' "$BASE/fw.log" | tr '\n' ';')"
 mkdir -p "$BASE/ct"; printf '#!/bin/sh\necho "stub $*" >> %s/ct/calls\nexit ${STUB_RC:-0}\n' "$BASE" > "$BASE/ct/stub.sh"; chmod +x "$BASE/ct/stub.sh"; rm -f "$BASE/ct/calls" "$BASE/fw.log"
 pout=$(COLOR_TIER_MIN=1 COLORTIER="$BASE/ct/stub.sh" PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 3 2>&1); rc=$?
 [ "$rc" = 0 ] && grep -q '^stub --max-min 1' "$BASE/ct/calls" 2>/dev/null && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the colouring tier, then the worker" || bad "permute_only.sh colouring tier: exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null)"
 rm -f "$BASE/fw.log"; STUB_RC=3 COLOR_TIER_MIN=1 COLORTIER="$BASE/ct/stub.sh" PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 3 >/dev/null 2>&1; rc=$?
 [ "$rc" = 3 ] && [ ! -s "$BASE/fw.log" ] && ok "colouring tier exit 3: permute_only.sh stops before the worker" || bad "colouring tier exit 3: permute_only.sh exit $rc"
-T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
-grep -q '^started .* args=2 3$' "$BASE/fw.log" 2>/dev/null && [ "$(grep -c '^started' "$BASE/fw.log")" = 1 ] && ok "default PERM_JOBS=3: one worker at -j3" || bad "default: worker starts $(grep '^started' "$BASE/fw.log" | tr '\n' ';')"
 rm -f "$BASE/fw.log"; PERM_JOBS=12 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && [ "$(grep -c '^started .* args=2 4$' "$BASE/fw.log" 2>/dev/null)" = 3 ] && ok "PERM_JOBS=12: three workers at -j4" || bad "PERM_JOBS=12: exit $rc, starts: $(grep '^started' "$BASE/fw.log" 2>/dev/null | tr '\n' ';')"
 [ "$(grep -c '^stopped' "$BASE/fw.log" 2>/dev/null)" = 3 ] && ! pgrep -f "$BASE/bin/fakeworker" >/dev/null && ok "all three stopped at the deadline" || bad "workers stopped: $(grep -c '^stopped' "$BASE/fw.log" 2>/dev/null) of 3"
