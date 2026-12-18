@@ -1128,7 +1128,7 @@ segments:
       - [0x81E40, c, fun_00181d40]   # game
       - [0x81E50, c, fun_00181d50]   # game
       - [0x81E90, c, fun_00181d90]   # game
-      - [0x81F10, asm, game_181e10]   # game
+      - [0x81F10, c, fun_00181e10]   # game
       - [0x81F70, c, fun_00181e70]   # game
       - [0x82040, c, fun_00181f40]   # game
       - [0x82120, c, fun_00182020]   # game
