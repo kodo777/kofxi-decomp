@@ -223,6 +223,7 @@ def solve_one(a, addr, size=None, sym=None):
                                                 'make the temporary a variable declared before it' if ty.startswith('@') and
                                                 not tx.startswith('@') else 'create %s first' % (ty if ty != '-' else 'n%d' % y)))
             sugg.append(dict(func=sym, x=tx if tx != '-' else 'n%d' % x, y=ty if ty != '-' else 'n%d' % y, ydef=dy[0] if dy else '',
+                             xdef=(defs.get(x) or [''])[0],
                              kind='temp-to-var' if ty.startswith('@') and not tx.startswith('@') else
                                   'decl-before' if tx != '-' and ty != '-' and not tx.startswith('@') and not ty.startswith('@') else 'create-first'))
             print('   creation order: with n%d created before n%d (now %d > %d) the order flips%s.' %

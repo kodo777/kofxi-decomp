@@ -176,6 +176,48 @@ def move_after(text, fname, x, y):
 
 def is_var(n): return n and n != '-' and not n.startswith('@') and not re.fullmatch(r'n\d+', n)
 
+REGS = {'zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 'sp', 'ra', 'gp', 'fp', 's8'} | {'t%d' % i for i in range(10)} | {'s%d' % i for i in range(8)}
+def symbols_of(defn):
+    """source names an instruction listing mentions: user variables and globals (m:NAME+off), not nodes, temporaries or registers"""
+    if not defn: return []
+    ops = defn.split(None, 1)[1] if ' ' in defn else ''
+    out = []
+    for t in re.findall(r'm:([A-Za-z_]\w*)|\b([A-Za-z_]\w*)\b', ops):
+        n = t[0] or t[1]
+        if n in REGS or re.fullmatch(r'n\d+|[kr]\d+', n) or n in out: continue
+        out.append(n)
+    return out
+
+def stmt_lines(text, span):
+    """indices of simple statement lines in the function body (one statement ending in ';', no braces, not a declaration)"""
+    lines = text.split('\n'); out = []; pos = 0
+    for li, l in enumerate(lines):
+        start, pos = pos, pos + len(l) + 1
+        if start < span[0] or start >= span[1]: continue
+        st = l.strip()
+        if not st.endswith(';') or '{' in st or '}' in st or st.startswith(('return', 'break', 'continue', 'goto', 'case', 'default')): continue
+        m = LINE.match(l)
+        if m and m.group(2).split()[0] not in KEYWORDS and not re.match(r'[A-Za-z_]\w*\s*(?:\[|\.|->|=|\+\+|--|\()', st): continue   # a declaration
+        out.append(li)
+    return out
+
+def moves(text, fname, name, up):
+    """variants moving the first statements that mention `name` up (or down) by one and two statements in the same block"""
+    span = body_span(text, fname)
+    if not span: return []
+    lines = text.split('\n'); S = stmt_lines(text, span); Sset = set(S); out = []
+    hits = [li for li in S if re.search(r'\b%s\b' % re.escape(name), lines[li])][:3]
+    ind = lambda l: len(l) - len(l.lstrip())
+    for li in hits:
+        for k in (1, 2):
+            L = list(lines); cur = li; ok = True
+            for _ in range(k):
+                nb = cur - 1 if up else cur + 1
+                if nb not in Sset or ind(L[nb]) != ind(L[cur]): ok = False; break
+                L[cur], L[nb] = L[nb], L[cur]; cur = nb
+            if ok: out.append(('%s: statement %d mentioning %s %s by %d' % (fname, li + 1, name, 'up' if up else 'down', k), '\n'.join(L)))
+    return out
+
 def variants(text, sugg, funcs_by_sym):
     out = []; seen = set(); combined = text; notes = []
     for s in sugg:
@@ -183,7 +225,14 @@ def variants(text, sugg, funcs_by_sym):
         if s['kind'] == 'cost':
             notes.append('cost %+d on %s (%s before %s): a use-count change, no mechanical source form' % (s['delta'], s['node'], x, y)); continue
         if not (is_var(x) and is_var(y)):
-            notes.append('%s: %s before %s (%s): no declared variable pair to move' % (s['kind'], x, y, s.get('ydef', ''))); continue
+            # values with no declared variable: they are created in statement order, so move the statement that makes y's
+            # source operands earlier, or x's later (any byte-identical result is right by definition)
+            mv = [v for n in symbols_of(s.get('ydef', '')) for v in moves(text, f, n, True)] + \
+                 [v for n in symbols_of(s.get('xdef', '')) for v in moves(text, f, n, False)]
+            if not mv: notes.append('%s: %s before %s (%s): no declared variable pair and no statement to move' % (s['kind'], x, y, s.get('ydef', '')))
+            for label, t in mv[:8]:
+                if t != text and t not in seen: seen.add(t); out.append((label, t))
+            continue
         for label, t in (('%s: declare %s before %s' % (f, y, x), move_before(text, f, y, x)),
                          ('%s: declare %s after %s' % (f, x, y), move_after(text, f, x, y))):
             if t and t != text and t not in seen: seen.add(t); out.append((label, t))
@@ -218,7 +267,9 @@ def solve(addr, rounds, log):
         if sg['errors']: log.append('  round %d: colorsolve: %s' % (rnd + 1, '; '.join(e[:150] for e in sg['errors'])))
         V, notes = variants(text, sg['suggestions'], syms)
         for n in notes: log.append('  round %d: not applied: %s' % (rnd + 1, n))
-        if not V: log.append('  round %d: no variant to try' % (rnd + 1)); break
+        if not V:
+            log.append('  round %d: no variant to try%s' % (rnd + 1, '' if sg['suggestions'] or sg['errors'] else
+                       ' (colorsolve found no "colour X before Y" pair: the differing registers come from lower-free/callee-saved order or a physical register)')); break
         best = None
         for label, t in V:
             sc = score(u, t, funcs)
