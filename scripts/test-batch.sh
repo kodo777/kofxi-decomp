@@ -582,6 +582,7 @@ PY
 python3 -I scripts/fn.py brief "$PROW" 2>/dev/null | grep -q '^UNVERIFIED CLAIM' && ok "brief flags a 'code matches' claim as unverified" || bad "no UNVERIFIED CLAIM line in fn.py brief"
 # claimcheck builds the claimed attempt: not a match -> the note says what it built to, committed; a second run is skipped (same attempt)
 git add docs/QUEUE.md; git commit -qm "test: claim in a note"
+rm -f build/claimcheck.tsv   # its cache (one check per attempt version) outlives the reset: an earlier pass may have checked this attempt
 cout=$(T python3 -I scripts/claimcheck.py "$PROW" 2>&1); crc=$?
 echo "$cout" | sed 's/^/    | /' | head -3
 if [ "$crc" = 10 ]; then ok "claimcheck: $PROW matched (committed)"
