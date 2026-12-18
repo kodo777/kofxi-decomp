@@ -1,4 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: fixed the 128.0f*g block with 'j = s->f414c; j += (unsigned short)(128.0f * g) - 128; FUN_001ba088(*h, j);' (load before conversion -> lw a1 in bc1t slot, 93.3->99.9). Inline arg and a static inline helper gave no change. Only remaining diff (attempt limit hit, unverified): first test reads 0x419F04 = g_slots[0].f4144, ours g_slots[1].f4144 -> change the index [1] to [0] in the first if; should be a full match */
 /* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define snd_calcStagePan FUN_0014d660_shared_h
 #define snd_calcPanGain FUN_0014d7d0_shared_h
@@ -35,7 +34,7 @@ int FUN_0014c760(void)
     float g;
     unsigned short v;
 
-    if ((*(unsigned char *)&g_slots[1].f4144) != 47 && (*(unsigned char *)&g_slots[4].f4144) != 47) {
+    if ((*(unsigned char *)&g_slots[0].f4144) != 47 && (*(unsigned char *)&g_slots[4].f4144) != 47) {
         g_415d18 = 0;
     }
     for (i = 0; i < 14; i = (i + 1) & 0xff) {
