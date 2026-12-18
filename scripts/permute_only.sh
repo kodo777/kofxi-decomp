@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Permuter-only run: scripts/permute_only.sh SECONDS
 # Keeps one permuter worker (scripts/permute_all.sh: its queue, then the parked tier) running until SECONDS have passed, then stops it.
-# No Claude calls and no git writes; score-0 outputs are ported by the next batch pre-flight (scripts/permport.py) as usual.
+# No Claude calls; score-0 outputs are ported by the next batch pre-flight (scripts/permport.py) as usual. Before the workers start, the colouring
+# tier (scripts/colortier.py, CPU only: colorsolve suggestions applied to register-only rows, a verified match committed `match: ... via colortier`)
+# runs for COLOR_TIER_MIN minutes at most (default 20, 0 skips; only on a clean tree with no batch running); its only git writes are those commits.
 # Used by overnight.sh when a usage limit resets after the runtime cap (e.g. the weekly limit), and by the kofxi-permute unit
 # (make permute-start HOURS=n, scripts/nightly.sh). The compiles go through scripts/gap.sh (fixed environment and path), as in a batch.
 # Environment: PERM_H (2), PERM_JOBS (3), PERM_PARKED_H (0.5), PERM_PARKED_H2 (2) as in batch.sh; PERMUTE_LOG (append the output there too);
@@ -29,6 +31,16 @@ stop_worker() {   # TERM the worker tree, wait up to 10 s for it to exit, then K
   kill -KILL $ps 2>/dev/null; return 0
 }
 trap 'say "signal: stopping the worker"; stop_worker; exit 143' TERM INT
+if [ "${COLOR_TIER_MIN:-20}" != 0 ] && [ -z "$(mine)" ]; then
+  bl=$(cut -d' ' -f1 build/batch.lock 2>/dev/null)
+  if [ -n "$bl" ] && kill -0 "$bl" 2>/dev/null; then say "colouring tier skipped: a batch is running"
+  elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then say "colouring tier skipped: tree not clean"
+  else
+    say "colouring tier (at most ${COLOR_TIER_MIN:-20} min)"
+    ${COLORTIER:-python3 -I scripts/colortier.py} --max-min "${COLOR_TIER_MIN:-20}" 2>&1 | sed 's/^/    colortier: /'
+    [ "${PIPESTATUS[0]}" -eq 3 ] && { say "colortier could not restore the tree or image: not starting the permuter"; exit 3; }
+  fi
+fi
 if [ -n "$(mine)" ]; then
   say "worker already running; keeping it until $(date -d @"$END" '+%F %T')"
 else

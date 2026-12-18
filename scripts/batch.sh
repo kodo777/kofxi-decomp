@@ -213,6 +213,18 @@ if [ "${MERGE_TIER:-1}" = 1 ]; then
   python3 -I scripts/mergetier.py 2>&1 | sed 's/^/pre-flight: merge: /' | tee -a "$SUMMARY"
   if [ "${PIPESTATUS[0]}" -ne 0 ]; then say "merge tier failed (tree not clean or make verify not MATCH), refusing to start"; exit 3; fi
 fi
+# references for the parked pick order: matched functions with similar target code (scripts/similar.py --open -> build/similar_open.tsv, < 1 s)
+python3 -I scripts/similar.py --open > /dev/null 2>&1 || say "pre-flight: similar.py --open failed (the parked pick order goes without references)"
+# claims in notes ("CODE MATCHES", "should be a full match", "unverified") are built: a match is committed, else the note says what the build gave
+# (scripts/claimcheck.py; once per version of an attempt). CLAIMCHECK replaces the command (test-batch.sh).
+${CLAIMCHECK:-python3 -I scripts/claimcheck.py} --all 2>&1 | sed 's/^/pre-flight: claimcheck: /' | tee -a "$SUMMARY"
+[ "${PIPESTATUS[0]}" -eq 3 ] && { say "claimcheck could not restore the tree or image, refusing to start"; exit 3; }
+# colouring tier (CPU only, no Claude): scripts/colorsolve.py's suggestions applied to register-only rows as variants, a match committed
+# `match: ... via colortier` (scripts/colortier.py; once per version of an attempt); COLOR_TIER_MIN minutes at most (default 20, 0 skips).
+if [ "${COLOR_TIER_MIN:-20}" != 0 ]; then
+  ${COLORTIER:-python3 -I scripts/colortier.py} --max-min "${COLOR_TIER_MIN:-20}" 2>&1 | sed 's/^/pre-flight: colortier: /' | tee -a "$SUMMARY"
+  [ "${PIPESTATUS[0]}" -eq 3 ] && { say "colortier could not restore the tree or image, refusing to start"; exit 3; }
+fi
 if [ -n "$(git status --porcelain)" ] || ! make -s verify > /dev/null 2>&1; then say "tree dirty or make verify FAILED after permport, refusing to start"; exit 3; fi
 if [ -z "${KOFXI_NIGHTLY:-}" ]; then
   awk -v h="$PERM_PARKED_H" 'BEGIN{exit !(h+0 > 0)}' && say "pre-flight: one-off batch, no permuter started (nightly only; routed rows wait in build/permuter_queue.tsv)"
@@ -351,6 +363,12 @@ $(python3 -I scripts/fn.py brief "$addr")" run_item "$OPUS_MODEL" "$addr" "$lim"
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
       [ "$st" = tooling ] || st=$res
+      # a claim the agent left in its note ("should be a full match", "unverified", "CODE MATCHES") is built before the row rests (scripts/claimcheck.py)
+      ${CLAIMCHECK:-python3 -I scripts/claimcheck.py} "$addr" 2>&1 | sed 's/^/    /' | tee -a "$SUMMARY"
+      case "${PIPESTATUS[0]}" in
+        10) st=matched; matched=$((matched + 1)); say "    $addr: the note's claim checked: MATCH (committed)";;
+        3) reason="claimcheck could not restore the tree or image after $addr, stopped"; code=3; break;;
+      esac
     else
       python3 -I scripts/fn.py parked-attempt "$addr" "$pbefore" 100 matched
       git add config/parked_attempts.tsv && git commit -q -m "queue: parked tier $addr matched

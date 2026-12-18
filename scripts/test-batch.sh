@@ -139,6 +139,7 @@ if [ -n "${TB_LOCKTEST:-}" ]; then   # test hook (scenario "guards"): the outer 
   exit 0
 fi
 export MERGE_TIER=0   # the merge tier (pre-flight) is tested in scenario "merge" only (a real filemerge is a split + verify)
+export COLOR_TIER_MIN=0   # the colouring tier (pre-flight, minutes of real compiles) is tested in group "parked" only, with a stub and on one row
 bp=$(cut -d' ' -f1 build/batch.lock 2>/dev/null)
 if [ -n "$bp" ] && kill -0 "$bp" 2>/dev/null && tr '\0' ' ' < "/proc/$bp/cmdline" 2>/dev/null | grep -q 'scripts/batch\.sh'; then echo "a real batch is running, refusing"; exit 9; fi
 BASE=$ROOT/build/test-batch; WT=$BASE/wt; mkdir -p "$BASE"
@@ -525,6 +526,84 @@ if [ "$(q_status "$PROW")" = parked ]; then
   git checkout -q -- docs/QUEUE.md
 else bad "park --keep-note test: $PROW is $(q_status "$PROW"), not parked"; fi
 
+# parked pick order: a register-only row at >= 99% gets no Opus attempt even when parked_order.txt lists it first; a row whose newest note
+# names a concrete untried change is taken before closer rows
+git reset -q --hard "$WTHEAD"
+RREG=$(awk -F'\t' '$5 == "register" && $4 + 0 >= 99 {print $1; exit}' docs/PARKED.tsv)
+if [ -n "$RREG" ] && [ "$(q_status "$RREG")" = parked ]; then
+  { echo "$RREG"; cat config/parked_order.txt; } > tmp.o && mv tmp.o config/parked_order.txt
+  [ "$(python3 -I scripts/fn.py peek --tier parked)" != "$RREG" ] && ok "register-only row $RREG at >= 99%: no Opus attempt (peek skips it although listed first)" || bad "peek returned the register-only row $RREG at >= 99%"
+  git checkout -q -- config/parked_order.txt
+else bad "no parked register-only row at >= 99% in docs/PARKED.tsv to test the exclusion with"; fi
+grep -v '^0x' config/parked_order.txt > tmp.o; mv tmp.o config/parked_order.txt   # no listed rows: the scored pick decides
+P0=$(python3 -I scripts/fn.py peek --tier parked)
+PLOW=$(python3 - "$P0" <<'PY'
+import sys, re
+sys.path.insert(0, 'scripts'); src = open('scripts/fn.py').read(); ns = {'re': re}
+exec(src[src.index('NEXT_CLAIM ='):src.index('def read_pct():')], ns)
+P = {l.split('\t')[0]: float(l.split('\t')[1]) for l in open('config/queue_pct.tsv') if l.startswith('0x')}
+K = {l.split('\t')[0]: l.split('\t')[4] for l in open('docs/PARKED.tsv') if l.startswith('0x')}
+rows = [[x.strip() for x in l.split('|')] for l in open('docs/QUEUE.md')]
+c = [r for r in rows if len(r) > 9 and r[8] == 'parked' and r[2] != sys.argv[1] and not ns['next_step'](r[9]) and K.get(r[2]) == 'structural' and 50 < P.get(r[2], 0) < 90]
+print(min(c, key=lambda r: P.get(r[2], 0))[2] if c else '')
+PY
+)
+if [ -n "$PLOW" ]; then
+  python3 - "$PLOW" <<'PY'
+import sys
+L = open('docs/QUEUE.md').read().split('\n')
+for i, l in enumerate(L):
+    c = l.split('|')
+    if len(c) > 10 and c[2].strip() == sys.argv[1]: c[9] = ' test: Next: declare k as unsigned short before i '; L[i] = '|'.join(c)
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY
+  [ "$(python3 -I scripts/fn.py peek --tier parked)" = "$PLOW" ] && ok "a row whose note names an untried change ($PLOW) goes before closer rows (was $P0)" || bad "peek gave $(python3 -I scripts/fn.py peek --tier parked), expected the next-step row $PLOW"
+else bad "no structural parked row between 50 and 90% to plant a next step on"; fi
+git checkout -q -- docs/QUEUE.md config/parked_order.txt
+# fn.py brief warns about a claim in the note
+python3 - "$PROW" <<'PY'
+import sys
+L = open('docs/QUEUE.md').read().split('\n')
+for i, l in enumerate(L):
+    c = l.split('|')
+    if len(c) > 10 and c[2].strip() == sys.argv[1]: c[9] = ' test: code matches except reloc names; ' + c[9].strip() + ' '; L[i] = '|'.join(c)
+open('docs/QUEUE.md', 'w').write('\n'.join(L))
+PY
+python3 -I scripts/fn.py brief "$PROW" 2>/dev/null | grep -q '^UNVERIFIED CLAIM' && ok "brief flags a 'code matches' claim as unverified" || bad "no UNVERIFIED CLAIM line in fn.py brief"
+# claimcheck builds the claimed attempt: not a match -> the note says what it built to, committed; a second run is skipped (same attempt)
+git add docs/QUEUE.md; git commit -qm "test: claim in a note"
+cout=$(T python3 -I scripts/claimcheck.py "$PROW" 2>&1); crc=$?
+echo "$cout" | sed 's/^/    | /' | head -3
+if [ "$crc" = 10 ]; then ok "claimcheck: $PROW matched (committed)"
+else
+  [ "$crc" = 0 ] && grep "| $PROW |" docs/QUEUE.md | grep -q '\[claimcheck ' && ok "claimcheck: not a match, note annotated" || bad "claimcheck exit $crc, note: $(grep "| $PROW |" docs/QUEUE.md | cut -c1-160)"
+  git log -1 --format=%s | grep -q "^queue: claimcheck $PROW" && ok "claimcheck commit" || bad "no claimcheck commit: $(git log -1 --format=%s)"
+  ch=$(git rev-parse HEAD); T python3 -I scripts/claimcheck.py "$PROW" >/dev/null 2>&1
+  [ "$(git rev-parse HEAD)" = "$ch" ] && [ -z "$(git status --porcelain)" ] && ok "second claimcheck run on the same attempt: nothing done" || bad "second claimcheck run changed the tree or committed"
+fi
+[ -z "$(git status --porcelain)" ] && ok "tree clean after claimcheck" || bad "tree dirty after claimcheck"
+# batch.sh hooks: claimcheck after a parked attempt (exit 10 = a verified match, counted) and in pre-flight; the colouring tier in pre-flight (exit 3 stops)
+mkdir -p "$BASE/ct"; printf '#!/bin/sh\necho "stub $*" >> %s/ct/calls\nexit ${STUB_RC:-0}\n' "$BASE" > "$BASE/ct/stub.sh"; chmod +x "$BASE/ct/stub.sh"; rm -f "$BASE/ct/calls"
+STUB_RC=10 run_parked parkedclaim 1 "none" 0 CLAIMCHECK="$BASE/ct/stub.sh" STUB_RC=10
+grep -q "^stub --all" "$BASE/ct/calls" && ok "pre-flight runs claimcheck --all" || bad "no claimcheck --all in pre-flight"
+grep -q "^stub $PROW" "$BASE/ct/calls" && ok "claimcheck runs on the parked row after its attempt" || bad "no claimcheck call for $PROW: $(cat "$BASE/ct/calls" 2>/dev/null | tr '\n' ';')"
+echo "$LAST_OUT" | grep -q "claim checked: MATCH" && ok "a claimcheck match is reported" || bad "no 'claim checked: MATCH' line"
+git reset -q --hard "$WTHEAD"; rm -f "$BASE/ct/calls"
+out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+grep -q "^stub --max-min 5" "$BASE/ct/calls" && echo "$out" | grep -q "pre-flight: colortier: " && [ "$rc" = 0 ] && ok "pre-flight runs the colouring tier (COLOR_TIER_MIN=5)" || bad "colouring tier not run in pre-flight (exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null))"
+out=$(T env COLOR_TIER_MIN=5 COLORTIER="$BASE/ct/stub.sh" STUB_RC=3 CLAIMCHECK=true PATH="$BASE/bin:$PATH" PERM_MIN=101 OPUS_MAX=0 PERM_PARKED_H=0 KOFXI_NIGHTLY= scripts/batch.sh 0 2>&1); rc=$?
+[ "$rc" = 3 ] && ok "colouring tier exit 3 (not restored) stops the batch (exit 3)" || bad "colouring tier exit 3: batch exit $rc"
+# colortier.py itself on one row (a parameter pair: reported, no variant compiled), recorded once per version of the attempt
+git reset -q --hard "$WTHEAD"; rm -f build/colortier.tsv
+CT=0x3034b0
+if [ "$(q_status "$CT")" = parked ]; then
+  cout=$(T python3 -I scripts/colortier.py "$CT" --rounds 1 2>&1); crc=$?
+  echo "$cout" | sed 's/^/    | /' | head -2
+  [ "$crc" = 0 ] && echo "$cout" | grep -q "^0x3034B0: no match" && grep -q 'a parameter' build/colortier/fun_003034b0.txt && ok "colortier: parameter pair reported, no match, exit 0" || bad "colortier on $CT: exit $crc, $(echo "$cout" | tail -1)"
+  grep -q "^$CT	" build/colortier.tsv && ! python3 -I scripts/colortier.py --list | grep -q "^$CT" && ok "colortier: the tried attempt is not listed again" || bad "colortier: $CT not recorded or still listed"
+  [ -z "$(git status --porcelain)" ] && ok "tree clean after colortier" || bad "tree dirty after colortier"
+else bad "colortier test row $CT is $(q_status "$CT"), not parked"; fi
+
 fi  # parked
 if tb_group merge; then
 # merge tier in pre-flight (scripts/mergetier.py) with a stub filemerge and injected candidates: an evidence-backed candidate that matches
@@ -796,6 +875,11 @@ if tb_group permute; then
 # permute_only.sh on its own (what the kofxi-permute unit runs) and the permute-start argument check
 rm -f "$BASE/fw.log"; PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
 [ "$rc" = 0 ] && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the worker and stops it after 5 s" || bad "permute_only.sh: exit $rc, worker log: $(cat "$BASE/fw.log" 2>/dev/null)"
+mkdir -p "$BASE/ct"; printf '#!/bin/sh\necho "stub $*" >> %s/ct/calls\nexit ${STUB_RC:-0}\n' "$BASE" > "$BASE/ct/stub.sh"; chmod +x "$BASE/ct/stub.sh"; rm -f "$BASE/ct/calls" "$BASE/fw.log"
+pout=$(COLOR_TIER_MIN=1 COLORTIER="$BASE/ct/stub.sh" PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 3 2>&1); rc=$?
+[ "$rc" = 0 ] && grep -q '^stub --max-min 1' "$BASE/ct/calls" 2>/dev/null && grep -q '^stopped' "$BASE/fw.log" 2>/dev/null && ok "permute_only.sh runs the colouring tier, then the worker" || bad "permute_only.sh colouring tier: exit $rc, calls: $(cat "$BASE/ct/calls" 2>/dev/null)"
+rm -f "$BASE/fw.log"; STUB_RC=3 COLOR_TIER_MIN=1 COLORTIER="$BASE/ct/stub.sh" PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 3 >/dev/null 2>&1; rc=$?
+[ "$rc" = 3 ] && [ ! -s "$BASE/fw.log" ] && ok "colouring tier exit 3: permute_only.sh stops before the worker" || bad "colouring tier exit 3: permute_only.sh exit $rc"
 T scripts/nightly.sh permute-start 0 >/dev/null 2>&1; [ $? = 2 ] && ok "permute-start rejects HOURS=0 (no unit started)" || bad "permute-start accepted HOURS=0"
 grep -q '^started .* args=2 3$' "$BASE/fw.log" 2>/dev/null && [ "$(grep -c '^started' "$BASE/fw.log")" = 1 ] && ok "default PERM_JOBS=3: one worker at -j3" || bad "default: worker starts $(grep '^started' "$BASE/fw.log" | tr '\n' ';')"
 rm -f "$BASE/fw.log"; PERM_JOBS=12 PERMUTE_WORKER="$BASE/bin/fakeworker" T scripts/permute_only.sh 5 >/dev/null 2>&1; rc=$?
