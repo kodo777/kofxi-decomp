@@ -319,20 +319,21 @@ rollback netplay, and the 64-bit build.
 
 ---
 
-## 12. Open questions for you
+## 12. Decisions (answered 2026-12-19; the questions of 2026-12-14 are kept in git history)
 
-1. **Licence and home.** The repo still has no LICENSE (PRIOR-ART.md section 6). Should the port live in this repo (`port/`,
-   sharing `src/`) or in a separate repo that uses this one as a submodule? Which licence for each?
-2. ~~**32-bit host.**~~ Decided 2026-12-14: 32-bit (`-m32`); glibc-devel.i686 and SDL3-devel.i686 3.4.20 are installed.
-3. ~~**Hardware registers**~~ Decided 2026-12-14: accessor macros, no fault handler (section 4; `include/ee_hw.h`, 8 matched
-   files converted).
-4. **Unverified attempts**: may structural `nonmatching/` attempts run in the port before their fnstat MATCH (flagged at startup),
-   or must the path to M1/M3 use only matched or verified code?
-5. **Reference platform**: PCSX2 is the reference everywhere. For the VU0 and FPU edge cases FLOAT-AUDIT.md lists, do you have
-   (or want) a real PS2 for the occasional check?
-6. **Network mode**: stub it so the menu reaches its "no adapter" error path (proposal), or hide the menu entries in the port?
-7. **HDD**: ATAD.IRX is loaded and module state 4 sets a flag (`g_9e97b0`) when the HDD is present. It probably serves the network
-   setup only. Should we confirm that there is no HDD install or cache feature, or simply report no HDD?
-8. **Saves**: keep the PS2 save image format byte-for-byte (importable from real cards with the usual PS2 save tools)? That is
-   the proposal.
-9. **Renderer order**: CPU software renderer first (exact, the reference), as proposed, or go straight to a GPU backend?
+1. **Licence and home**: private. The port lives in this repo under `port/` and shares `src/`; the licence is decided later.
+2. **32-bit host** (2026-12-14): `-m32`; glibc-devel.i686 and SDL3-devel.i686 3.4.20 are installed.
+3. **Hardware registers** (2026-12-14): accessor macros, no fault handler (section 4; `include/ee_hw.h`).
+4. **Unverified attempts**: structural `nonmatching/` attempts may run in the port with the startup flag, each only once it passes
+   fnstat. Register-only attempts run as they are (section 5).
+5. **Reference platform**: PCSX2 everywhere. A real Japanese PS2 (FreeMcBoot / wLaunchELF) can run small test ELFs for the
+   FLOAT-AUDIT.md edge cases when one is needed.
+6. **Network**: stubbed so the menu reaches its "no adapter" error path (the entries stay).
+7. **HDD**: reported absent. *Assumption to confirm later*: ATAD.IRX and `g_9e97b0` serve only the network setup, and the game has
+   no HDD install or cache feature.
+8. **Saves**: the PS2 save image format is kept byte-for-byte (0x295B8 bytes), so saves move to and from real cards.
+9. **Renderer**: CPU software renderer first (the reference), GPU backend later (section 6).
+10. **Disc image** (M0): read in place from the path in the gitignored `port/local.cfg` (`iso = /path/kofxi.iso`), sha1 checked at
+    startup (5df730fae1e8f13294cd497f2b0939497038033e), never copied or extracted into the repo.
+11. **Code-pointer relocations** (M0): `scripts/portcensus.py` classifies the 1851 code-pointer words; only the ambiguous ones are
+    listed for review, and the boot-state comparison catches mistakes.
