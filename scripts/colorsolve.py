@@ -172,6 +172,20 @@ def solve_one(a, addr, size=None, sym=None):
                     m = re.match(r'r(\d+):(-?\d+)/([0-9a-f]+)', x)
                     if m and int(m.group(1)) == a.cls and int(m.group(3), 16) & 2:
                         defs.setdefault(int(m.group(2)), []).append('%s %s' % (ins['op'], ', '.join(opnd(y) for y in ins['args'])))
+    REGN = {'zero', 'at', 'v0', 'v1', 'a0', 'a1', 'a2', 'a3', 'sp', 'ra', 'gp', 'fp', 's8'} | {'t%d' % i for i in range(10)} | {'s%d' % i for i in range(8)}
+    def srcnames(n, depth=4, seen=None):
+        """source names (variables, globals) a node's value is made from, through other nodes' definitions: what a
+        statement move can act on when the node has no variable of its own"""
+        seen = set() if seen is None else seen
+        if n in seen or depth < 0: return []
+        seen.add(n); out = []
+        for d in defs.get(n, []):
+            ops = d.split(None, 1)[1] if ' ' in d else ''
+            for i, t in enumerate(re.findall(r'm:([A-Za-z_]\w*)|\b(n\d+)\b|\b([A-Za-z_]\w*)\b', ops)):
+                if i == 0 and not t[0]: continue        # the first operand is the node itself
+                if t[0] or (t[2] and t[2] not in REGN and not re.fullmatch(r'[kr]\d+|m', t[2])): nm = t[0] or t[2]; out += [nm] if nm not in out else []
+                elif t[1]: out += [x for x in srcnames(int(t[1][1:]), depth - 1, seen) if x not in out]
+        return out
     print('%s class %d: %d nodes, k %d; replay = logged colour order (%d coloured)' %
           (sym, a.cls, len(g['nodes']), g['k'], len(logged)))
 
@@ -223,7 +237,7 @@ def solve_one(a, addr, size=None, sym=None):
                                                 'make the temporary a variable declared before it' if ty.startswith('@') and
                                                 not tx.startswith('@') else 'create %s first' % (ty if ty != '-' else 'n%d' % y)))
             sugg.append(dict(func=sym, x=tx if tx != '-' else 'n%d' % x, y=ty if ty != '-' else 'n%d' % y, ydef=dy[0] if dy else '',
-                             xdef=(defs.get(x) or [''])[0],
+                             xdef=(defs.get(x) or [''])[0], ysrc=srcnames(y), xsrc=srcnames(x),
                              kind='temp-to-var' if ty.startswith('@') and not tx.startswith('@') else
                                   'decl-before' if tx != '-' and ty != '-' and not tx.startswith('@') and not ty.startswith('@') else 'create-first'))
             print('   creation order: with n%d created before n%d (now %d > %d) the order flips%s.' %

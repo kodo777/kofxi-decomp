@@ -227,11 +227,16 @@ def variants(text, sugg, funcs_by_sym):
         if not (is_var(x) and is_var(y)):
             # values with no declared variable: they are created in statement order, so move the statement that makes y's
             # source operands earlier, or x's later (any byte-identical result is right by definition)
-            mv = [v for n in symbols_of(s.get('ydef', '')) for v in moves(text, f, n, True)] + \
-                 [v for n in symbols_of(s.get('xdef', '')) for v in moves(text, f, n, False)]
+            ys = s.get('ysrc') or symbols_of(s.get('ydef', '')); xs = s.get('xsrc') or symbols_of(s.get('xdef', ''))
+            mv = [v for n in ys for v in moves(text, f, n, True)] + [v for n in xs for v in moves(text, f, n, False)]
             if not mv: notes.append('%s: %s before %s (%s): no declared variable pair and no statement to move' % (s['kind'], x, y, s.get('ydef', '')))
             for label, t in mv[:8]:
                 if t != text and t not in seen: seen.add(t); out.append((label, t))
+            continue
+        span = body_span(text, f); D = decls(text, span) if span else {}
+        if x not in D or y not in D:
+            notes.append('%s: %s before %s: %s' % (s['kind'], x, y, 'a parameter (its number is its place in the parameter list: the ABI fixes it)'
+                         if span and re.search(r'\b(%s|%s)\b' % (re.escape(x), re.escape(y)), text[text.rfind('(', 0, span[0]):span[0]]) else 'declaration not found as a simple declaration line'))
             continue
         for label, t in (('%s: declare %s before %s' % (f, y, x), move_before(text, f, y, x)),
                          ('%s: declare %s after %s' % (f, x, y), move_after(text, f, x, y))):
