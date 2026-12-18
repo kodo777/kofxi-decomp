@@ -43,3 +43,15 @@ void ee_hw_write32(unsigned int addr, unsigned int v)
     port_log("TRAP: write of 0x%X to unemulated EE register 0x%08X", v, addr);
     exit(3);
 }
+
+/* SetGsCrt: the display mode the game chose (M1 opens the window from it) */
+static int crt_inter, crt_omode, crt_ffmode;
+void port_gs_crt(int inter, int omode, int ffmode)
+{
+    crt_inter = inter; crt_omode = omode; crt_ffmode = ffmode;
+    port_log("display mode: %s, omode 0x%X, %s", inter ? "interlaced" : "progressive", omode, ffmode ? "frame" : "field");
+}
+
+/* GIF transfers: M0 counts them (M1's GS interpreter reads the packets) */
+unsigned int port_gif_transfers, port_gif_qwords;
+void port_gif_send(unsigned int addr, unsigned int qwc) { (void)addr; port_gif_transfers++; port_gif_qwords += qwc; }

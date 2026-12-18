@@ -9,4 +9,6 @@ const char *port_mips_name(unsigned int addr, unsigned int *start);
 void port_stub(unsigned int mips, const char *name, void *caller) __attribute__((noreturn));
 int sha1_file(const char *path, char hex[41]);
 void port_platform_init(const char *iso);
+void port_gs_crt(int inter, int omode, int ffmode);   /* the display mode (SetGsCrt) */
+void port_gif_send(unsigned int addr, unsigned int qwc);   /* a GIF transfer (normal mode): M1 interprets it */
 #endif
