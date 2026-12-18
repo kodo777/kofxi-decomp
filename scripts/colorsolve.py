@@ -110,44 +110,35 @@ def colour_order(g, cost, scan=None):
     return [i for i in reversed(simplify(g, cost, scan)) if not g['nodes'][i]['fl'] & 4]
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('addr')
-    ap.add_argument('--src')
-    ap.add_argument('--log')
-    ap.add_argument('--class', dest='cls', type=int, default=0)
-    ap.add_argument('--summary', action='store_true', help='one line (scripts/explain_all.py, fn.py brief)')
-    a = ap.parse_args()
-    summary = []
-    if a.summary:
-        real = sys.stdout
-        sys.stdout = open(os.devnull, 'w')
-    addr = int(a.addr, 16)
+def solve_one(a, addr, size=None, sym=None):
+    """solve one function; returns (summary lines, structured suggestions); prints the report unless a.summary"""
+    summary = []; sugg = []
     unit = 'fun_%08x' % addr
     findings = []
-    if not a.log:
+    log = a.log
+    if not log:
         import json
         j = os.path.join(R, 'build/explain', unit + '.colorsolve.json')
         if os.path.exists(j):
             os.unlink(j)
-        cmd = [sys.executable, '-I', os.path.join(R, 'scripts/explain.py'), a.addr, '--keep', '--json', j, '--quiet']
+        cmd = [sys.executable, '-I', os.path.join(R, 'scripts/explain.py'), '0x%x' % addr, '--keep', '--json', j, '--quiet']
         if a.src:
             cmd += ['--src', a.src]
+        if size:
+            cmd += ['--size', str(size)]
         p = subprocess.run(cmd, capture_output=True, text=True)
         if not os.path.exists(j):
-            sys.exit('explain.py failed: %s' % p.stderr.strip()[-500:])
+            raise SolveError('explain.py failed: %s' % p.stderr.strip()[-500:])
         d = json.load(open(j))
         findings = d['findings']
-        a.log = os.path.join(R, 'build/explain', unit, 'diag.log')
+        log = os.path.join(R, 'build/explain', unit, 'diag.log')
         sym = d['sym']
-    else:
-        sym = None
-    funcs = parse(a.log, a.cls)
-    if sym is None:
+    funcs = parse(log, a.cls)
+    if sym is None or sym not in funcs:
         sym = next(iter(funcs))
     rounds = [g for g in funcs.get(sym, []) if g['cost'] is not None or g['order']]
     if not rounds:
-        sys.exit('no IGRAPH records for %s (a native built without patches/mwcc-diag 0004?)' % sym)
+        raise SolveError('no IGRAPH records for %s (a native built without patches/mwcc-diag 0004?)' % sym)
     g = rounds[-1]
     cost = g['cost'] or {i: g['nodes'][i]['cost'] for i in g['nodes']}
     order = colour_order(g, cost)
@@ -156,13 +147,13 @@ def main():
         k = next((x for x in range(min(len(order), len(logged))) if order[x] != logged[x]), None)
         print('replay MISMATCH at colour #%s: replay %s, log %s' % (k, order[k:k + 5] if k is not None else order[:5],
                                                                    logged[k:k + 5] if k is not None else logged[:5]))
-        sys.exit(1)
+        raise SolveError('replay mismatch (%s)' % sym)
     pos = {n: i for i, n in enumerate(order)}
     # what each node computes: its definitions in the listing just before colouring (explain.py's parser)
     import explain as E
     defs = {}
     try:
-        L = E.parse_log(a.log)[sym].listings
+        L = E.parse_log(log)[sym].listings
         pre = next((L[i - 1] for i in range(1, len(L)) if L[i][0].startswith('After register coloring')), None)
     except Exception:
         pre = None
@@ -198,10 +189,7 @@ def main():
                 pairs.append(p)
     if not pairs:
         print('no "colour X before Y" findings (explain.py): nothing to solve')
-        if a.summary:
-            sys.stdout = real
-            print('-')
-        return
+        return ['-'], sugg
     for x, y in pairs:
         if x not in pos or y not in pos:
             continue
@@ -234,6 +222,9 @@ def main():
                                                 (' (%s)' % dy[0] if dy and (ty == '-' or ty.startswith('@')) else ''),
                                                 'make the temporary a variable declared before it' if ty.startswith('@') and
                                                 not tx.startswith('@') else 'create %s first' % (ty if ty != '-' else 'n%d' % y)))
+            sugg.append(dict(func=sym, x=tx if tx != '-' else 'n%d' % x, y=ty if ty != '-' else 'n%d' % y, ydef=dy[0] if dy else '',
+                             kind='temp-to-var' if ty.startswith('@') and not tx.startswith('@') else
+                                  'decl-before' if tx != '-' and ty != '-' and not tx.startswith('@') and not ty.startswith('@') else 'create-first'))
             print('   creation order: with n%d created before n%d (now %d > %d) the order flips%s.' %
                   (y, x, y, x, '' if not moved else ' (%d other nodes change place too)' % moved))
             print('      Nodes are numbered: user variables in declaration order, then the compiler temporaries (@NN, made '
@@ -251,6 +242,10 @@ def main():
             print('   no single cost change up to 4096 does it')
             continue
         sols.sort(key=lambda s: (s[4], s[0]))
+        for d, node, sign, newc, moved in sols[:2]:
+            v = g['nodes'][node]['var']
+            sugg.append(dict(func=sym, x=g['nodes'][x]['var'], y=g['nodes'][y]['var'], kind='cost', node=v if v != '-' else 'n%d' % node,
+                             delta=sign * d, moved=moved, ndef=(defs.get(node) or [''])[0]))
         if not any(i.startswith(g['nodes'][x]['var'] + ' before') for i in summary):
             d, node, sign, newc, moved = sols[0]
             v = g['nodes'][node]['var']
@@ -263,10 +258,75 @@ def main():
                                                   '' if not moved else '; %d other nodes change place too' % moved))
         print('   (cost = weighted uses + definitions: +N = more uses or uses in a hotter block, -N = fewer; a use in '
               'straight-line code weighs 1 per block weight, loop bodies more)')
+    return summary, sugg
+
+
+class SolveError(Exception):
+    pass
+
+DEF = re.compile(r'^[A-Za-z_][^;{}()=#]*?\b([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{', re.M)
+def functions_in(src):
+    """[(addr, size)] of the functions defined in a source file (a multi-function unit has several); the address from
+    FUN_xxxxxxxx or calib/symbols.tsv, the size up to the next function start (build/labels.json)"""
+    import json
+    names = {}
+    for l in open(os.path.join(R, 'calib/symbols.tsv')):
+        c = l.rstrip('\n').split('\t')
+        if len(c) >= 2 and c[0].startswith('0x'): names[c[1]] = int(c[0], 16)
+    starts = sorted(int(k, 16) for k in json.load(open(os.path.join(R, 'build/labels.json'))))
+    fs = set(int(l.split('\t')[0], 0) for l in open(os.path.join(R, 'config/false_starts.tsv')) if l.strip()) \
+        if os.path.exists(os.path.join(R, 'config/false_starts.tsv')) else set()
+    starts = [x for x in starts if x not in fs]
+    ads = []
+    for m in DEF.finditer(open(src, errors='replace').read()):
+        n = m.group(1)
+        ad = int(n[4:], 16) if re.fullmatch(r'FUN_[0-9A-Fa-f]{8}', n) else names.get(n)
+        if ad is not None and ad not in ads: ads.append(ad)
+    starts = sorted(set(starts) | set(ads))   # the unit's own functions bound each other even where labels.json has no start
+    out = []
+    for ad in sorted(ads):
+        nxt = next((x for x in starts if x > ad), None)
+        out.append((ad, (nxt - ad) if nxt else None))
+    return out
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('addr')
+    ap.add_argument('--src')
+    ap.add_argument('--log')
+    ap.add_argument('--size', type=int, help='function size (default: up to the next function start)')
+    ap.add_argument('--class', dest='cls', type=int, default=0)
+    ap.add_argument('--summary', action='store_true', help='one line (scripts/explain_all.py, fn.py brief)')
+    ap.add_argument('--json', help='write the structured suggestions here (scripts/colortier.py)')
+    a = ap.parse_args()
+    addr = int(a.addr, 16)
+    real = sys.stdout
+    if a.summary:
+        sys.stdout = open(os.devnull, 'w')
+    jobs = [(addr, a.size)]
+    src = a.src or os.path.join(R, 'nonmatching', 'fun_%08x.c' % addr)
+    if not a.log and os.path.exists(src):   # every function the source defines (a multi-function unit: each one is solved)
+        a.src = src
+        fl = functions_in(src)
+        if any(f[0] == addr for f in fl) and len(fl) > 1:
+            jobs = [(f, a.size if f == addr and a.size else s) for f, s in fl]
+    summary = []; sugg = []; err = []
+    for f, s in jobs:
+        if len(jobs) > 1: print('\n== 0x%x (%s bytes)' % (f, s))
+        try:
+            sm, sg = solve_one(a, f, s)
+        except SolveError as e:
+            err.append(str(e)); print(e); continue
+        summary += [x for x in sm if x != '-']; sugg += sg
+    if a.json:
+        import json
+        json.dump(dict(addr='0x%x' % addr, suggestions=sugg, errors=err), open(a.json, 'w'), indent=1)
     if a.summary:
         sys.stdout = real
         print('; '.join(summary[:4]) + (' (+%d more pairs)' % (len(summary) - 4) if len(summary) > 4 else '') if summary
-              else 'no single-pair solution')
+              else ('error: ' + err[0][:200]) if err and not sugg else 'no single-pair solution')
+    elif err and len(err) == len(jobs):
+        sys.exit(1)
 
 
 if __name__ == '__main__':

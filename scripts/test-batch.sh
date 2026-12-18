@@ -516,6 +516,14 @@ grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off
 grep "| $PROW |" docs/QUEUE.md | grep -q 'interrupted run' && bad "row note says 'interrupted run'" || ok "no 'interrupted run' note"
 grep -q "^$PROW	$PPHASE	" config/parked_attempts.tsv 2>/dev/null && bad "cut-off attempt was recorded" || ok "cut-off attempt not counted"
 [ -z "$(git status --porcelain)" ] && ok "tree clean after pre-flight" || bad "tree dirty after pre-flight"
+# fn.py park --keep-note on a row that is already parked keeps the old note (it was dropped before 2026-12-18)
+if [ "$(q_status "$PROW")" = parked ]; then
+  pold=$(grep "| $PROW |" docs/QUEUE.md | awk -F'|' '{gsub(/^ +| +$/, "", $10); print $10}')
+  python3 -I scripts/fn.py park "$PROW" "test: keep-note on a parked row" --keep-note >/dev/null
+  pnew=$(grep "| $PROW |" docs/QUEUE.md | awk -F'|' '{gsub(/^ +| +$/, "", $10); print $10}')
+  [ -n "$pold" ] && [ "$pnew" = "test: keep-note on a parked row | $pold" ] && ok "park --keep-note on a parked row keeps its note" || bad "park --keep-note on a parked row: note now '${pnew:0:120}'"
+  git checkout -q -- docs/QUEUE.md
+else bad "park --keep-note test: $PROW is $(q_status "$PROW"), not parked"; fi
 
 fi  # parked
 if tb_group merge; then
