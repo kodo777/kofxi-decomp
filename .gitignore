@@ -32,3 +32,6 @@ tmp/
 *.pnach
 # Claude Code agent worktrees (isolated sessions)
 .claude/worktrees/
+
+# the port: local paths (disc image) stay out of git
+port/local.cfg

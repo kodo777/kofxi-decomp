@@ -1,0 +1,4 @@
+# Copy to port/local.cfg (gitignored) and set the path of your own disc image. It is read in place and never copied into
+# the repo; its sha1 is checked at startup (5df730fae1e8f13294cd497f2b0939497038033e).
+iso = /path/to/kofxi.iso
+# elf = /path/to/SLPS_256.60   (default: orig/SLPS_256.60 of this checkout)

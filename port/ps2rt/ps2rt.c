@@ -1,0 +1,240 @@
+/* ps2rt: the "same-address" runtime of the native port (docs/PORT-DESIGN.md section 4, docs/PORT.md).
+ *  - maps the EE RAM the game uses (0x00100000-0x01FFFFFF) and the scratchpad (0x70000000, 16 KB) at their PS2 addresses,
+ *    readable and writable, never executable: a jump into MIPS code faults and is reported as a trap with the MIPS name
+ *  - loads the ELF's one segment unchanged and clears its BSS, so data and tables are at their original addresses
+ *    (globals are bound there at link time: build/port/gen/defsym.ld)
+ *  - rewrites the code-pointer words of build/port/gen/relocs.c to host functions
+ *  - reads port/local.cfg (iso = PATH, elf = PATH), checks the sha1 of both, then calls sys_main with the EE's rounding rule
+ *    (docs/FLOAT-AUDIT.md: toward zero, FTZ/DAZ)
+ * Options: --attempts  let nonmatching/ attempts that config/port_verified.tsv lists (an fnstat MATCH) run; others trap
+ *          --frames N  stop cleanly after N frames (sceGsSyncV calls; M0's done condition), default: run until a trap
+ *          --no-sha1   skip the image checks (tests only) */
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <errno.h>
+#include <signal.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <ucontext.h>
+#include <unistd.h>
+#include "ps2rt.h"
+
+#define RAM_LO 0x00100000u
+#define RAM_HI 0x02000000u
+#define SPR_LO 0x70000000u
+#define SPR_SZ 0x4000u
+
+extern const struct { unsigned int at, mips; void (*fn)(void); } port_relocs[];
+extern const unsigned int port_nrelocs;
+extern const struct { unsigned int addr; const char *name; char game; } port_mips_names[];
+extern const unsigned int port_nmips_names;
+extern const struct { const char *name, *unit; char verified; } port_attempts[];
+extern const unsigned int port_nattempts;
+extern unsigned char port_attempt_ok[];
+extern void sys_main(int argc, char **argv);
+
+static char cfg_iso[4096], cfg_elf[4096];
+unsigned int port_frames, port_max_frames;
+int port_log_traps;
+
+/* ---------------------------------------------------------------- messages */
+void port_log(const char *fmt, ...)
+{
+    va_list v; va_start(v, fmt);
+    fprintf(stderr, "[port %5u] ", port_frames); vfprintf(stderr, fmt, v); fputc('\n', stderr);
+    va_end(v);
+}
+
+const char *port_mips_name(unsigned int a, unsigned int *start)
+{
+    int lo = 0, hi = (int)port_nmips_names - 1, best = -1;
+    while (lo <= hi) { int m = (lo + hi) / 2; if (port_mips_names[m].addr <= a) { best = m; lo = m + 1; } else hi = m - 1; }
+    if (best < 0) return "?";
+    if (start) *start = port_mips_names[best].addr;
+    return port_mips_names[best].name;
+}
+
+static void host_name(void *p, char *buf, size_t n)
+{
+    Dl_info d;
+    if (dladdr(p, &d) && d.dli_sname) snprintf(buf, n, "%s+0x%x", d.dli_sname, (unsigned)((char *)p - (char *)d.dli_saddr));
+    else snprintf(buf, n, "%p", p);
+}
+
+static void backtrace_frames(void)
+{
+    void **fp = __builtin_frame_address(0);
+    for (int i = 0; i < 12 && fp && (unsigned)fp > 0x1000; i++) {
+        void *ret = fp[1]; char b[160];
+        if (!ret) break;
+        host_name(ret, b, sizeof b); fprintf(stderr, "      from %s\n", b);
+        fp = (void **)fp[0];
+    }
+}
+
+void port_stub(unsigned int mips, const char *name, void *caller)
+{
+    char b[160]; host_name(caller, b, sizeof b);
+    port_log("TRAP: %s (0x%X) has no host version yet; called from %s", name, mips, b);
+    backtrace_frames();
+    exit(3);
+}
+
+void port_attempt_trap(unsigned int idx, void *caller)
+{
+    char b[160]; host_name(caller, b, sizeof b);
+    port_log("TRAP: %s is a non-matching attempt (nonmatching/%s.c) %s; called from %s", port_attempts[idx].name, port_attempts[idx].unit,
+             port_attempts[idx].verified ? "and runs only with --attempts" : "not verified by fnstat (config/port_verified.tsv)", b);
+    exit(3);
+}
+
+static void on_segv(int sig, siginfo_t *si, void *ctx)
+{
+    ucontext_t *uc = ctx;
+    unsigned int eip = uc->uc_mcontext.gregs[REG_EIP], addr = (unsigned int)si->si_addr;
+    char b[160];
+    if (eip == addr && eip >= RAM_LO && eip < RAM_HI) {   /* a jump into MIPS code */
+        unsigned int st = 0; const char *n = port_mips_name(eip, &st);
+        unsigned int ret = *(unsigned int *)uc->uc_mcontext.gregs[REG_ESP];
+        host_name((void *)ret, b, sizeof b);
+        fprintf(stderr, "[port %5u] TRAP: jump into MIPS code at 0x%X (%s%s), from %s: an unrelocated code pointer or a missing "
+                "host function\n", port_frames, eip, n, eip == st ? "" : " + offset", b);
+    } else {
+        host_name((void *)eip, b, sizeof b);
+        fprintf(stderr, "[port %5u] TRAP: %s at address 0x%X in %s\n", port_frames, sig == SIGSEGV ? "bad memory access" : "fault", addr, b);
+    }
+    _exit(4);
+}
+
+/* ---------------------------------------------------------------- startup */
+static void read_cfg(const char *root)
+{
+    char p[4200], line[4200];
+    snprintf(p, sizeof p, "%s/port/local.cfg", root);
+    snprintf(cfg_elf, sizeof cfg_elf, "%s/orig/SLPS_256.60", root);
+    FILE *f = fopen(p, "r");
+    if (!f) { fprintf(stderr, "port: %s is missing; copy port/local.cfg.example and set iso = /path/to/kofxi.iso\n", p); exit(2); }
+    while (fgets(line, sizeof line, f)) {
+        char k[64], v[4096];
+        if (line[0] == '#' || sscanf(line, " %63[a-z_] = %4095[^\n]", k, v) != 2) continue;
+        if (!strcmp(k, "iso")) snprintf(cfg_iso, sizeof cfg_iso, "%s", v);
+        else if (!strcmp(k, "elf")) snprintf(cfg_elf, sizeof cfg_elf, "%s", v);
+    }
+    fclose(f);
+    if (!cfg_iso[0]) { fprintf(stderr, "port: no `iso = ...` line in %s\n", p); exit(2); }
+}
+
+/* sha1 of a file, cached by (size, mtime, inode) in build/port/sha1.cache so the 2.5 GB image is hashed once */
+static int check_sha1(const char *root, const char *path, const char *want)
+{
+    struct stat st; char cache[4200], key[4400], line[4400], got[41];
+    if (stat(path, &st)) { fprintf(stderr, "port: cannot open %s: %s\n", path, strerror(errno)); return 0; }
+    snprintf(cache, sizeof cache, "%s/build/port/sha1.cache", root);
+    snprintf(key, sizeof key, "%s %lld %lld %llu", path, (long long)st.st_size, (long long)st.st_mtime, (unsigned long long)st.st_ino);
+    FILE *f = fopen(cache, "r");
+    if (f) {
+        while (fgets(line, sizeof line, f)) {
+            size_t n = strlen(key);
+            if (!strncmp(line, key, n) && line[n] == ' ') { fclose(f); return !strncmp(line + n + 1, want, 40); }
+        }
+        fclose(f);
+    }
+    if (!sha1_file(path, got)) { fprintf(stderr, "port: cannot read %s\n", path); return 0; }
+    if ((f = fopen(cache, "a"))) { fprintf(f, "%s %s\n", key, got); fclose(f); }
+    if (strcmp(got, want)) { fprintf(stderr, "port: %s has sha1 %s, expected %s\n", path, got, want); return 0; }
+    return 1;
+}
+
+static void map_fixed(unsigned int at, unsigned int size)
+{
+    void *p = mmap((void *)at, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
+    if (p != (void *)at) { fprintf(stderr, "port: cannot map 0x%08X-0x%08X: %s\n", at, at + size, strerror(errno)); exit(2); }
+}
+
+static void load_elf(void)
+{
+    FILE *f = fopen(cfg_elf, "rb");
+    unsigned char h[52], ph[32];
+    if (!f || fread(h, 1, 52, f) != 52 || memcmp(h, "\177ELF", 4)) { fprintf(stderr, "port: cannot read the ELF %s\n", cfg_elf); exit(2); }
+    unsigned int phoff = *(unsigned int *)(h + 28), phnum = *(unsigned short *)(h + 44), loaded = 0;
+    for (unsigned int i = 0; i < phnum; i++) {
+        fseek(f, phoff + i * 32, SEEK_SET);
+        if (fread(ph, 1, 32, f) != 32) break;
+        unsigned int type = *(unsigned int *)ph, off = *(unsigned int *)(ph + 4), va = *(unsigned int *)(ph + 8);
+        unsigned int filesz = *(unsigned int *)(ph + 16), memsz = *(unsigned int *)(ph + 20);
+        if (type != 1) continue;   /* PT_LOAD */
+        if (va < RAM_LO || va + memsz > RAM_HI) { fprintf(stderr, "port: segment 0x%X+0x%X is outside the arena\n", va, memsz); exit(2); }
+        fseek(f, off, SEEK_SET);
+        if (fread((void *)va, 1, filesz, f) != filesz) { fprintf(stderr, "port: short read of the ELF segment\n"); exit(2); }
+        memset((void *)(va + filesz), 0, memsz - filesz);
+        port_log("ELF segment 0x%08X-0x%08X loaded, BSS to 0x%08X", va, va + filesz, va + memsz);
+        loaded++;
+    }
+    fclose(f);
+    if (!loaded) { fprintf(stderr, "port: no loadable segment in %s\n", cfg_elf); exit(2); }
+}
+
+static void apply_relocs(void)
+{
+    for (unsigned int i = 0; i < port_nrelocs; i++) {
+        unsigned int *w = (unsigned int *)port_relocs[i].at;
+        if (*w != port_relocs[i].mips) {
+            fprintf(stderr, "port: relocation at 0x%X expects 0x%X, finds 0x%X (stale build/port/gen?)\n", port_relocs[i].at,
+                    port_relocs[i].mips, *w);
+            exit(2);
+        }
+        *w = (unsigned int)port_relocs[i].fn;
+    }
+    port_log("%u code-pointer words relocated", port_nrelocs);
+}
+
+int main(int argc, char **argv)
+{
+    int attempts = 0, nosha = 0;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--attempts")) attempts = 1;
+        else if (!strcmp(argv[i], "--no-sha1")) nosha = 1;
+        else if (!strcmp(argv[i], "--frames") && i + 1 < argc) port_max_frames = (unsigned)atoi(argv[++i]);
+        else { fprintf(stderr, "usage: %s [--attempts] [--frames N] [--no-sha1]\n", argv[0]); return 2; }
+    }
+    read_cfg(PORT_ROOT);
+    if (!nosha) {
+        if (!check_sha1(PORT_ROOT, cfg_elf, PORT_ELF_SHA1) || !check_sha1(PORT_ROOT, cfg_iso, PORT_ISO_SHA1)) return 2;
+        port_log("ELF and disc image sha1 checked");
+    }
+    struct sigaction sa; memset(&sa, 0, sizeof sa);
+    sa.sa_sigaction = on_segv; sa.sa_flags = SA_SIGINFO;
+    sigaction(SIGSEGV, &sa, 0); sigaction(SIGBUS, &sa, 0); sigaction(SIGILL, &sa, 0); sigaction(SIGFPE, &sa, 0);
+    map_fixed(RAM_LO, RAM_HI - RAM_LO);
+    map_fixed(SPR_LO, SPR_SZ);
+    load_elf();
+    apply_relocs();
+    unsigned int ok = 0;
+    for (unsigned int i = 0; i < port_nattempts; i++) if ((port_attempt_ok[i] = attempts && port_attempts[i].verified)) ok++;
+    port_log("%u attempt functions gated, %u allowed%s", port_nattempts, ok, attempts ? "" : " (no --attempts)");
+    port_platform_init(cfg_iso);
+    /* the EE FPU's rule (docs/FLOAT-AUDIT.md): round toward zero, flush denormals (FTZ) and treat them as zero (DAZ) */
+    unsigned int mx = (0x1F80 & ~0x6000) | 0x6000 | 0x8000 | 0x0040;
+    __asm__ volatile("ldmxcsr %0" : : "m"(mx));
+    static char a0[] = "cdrom0:\\SLPS_256.60;1";
+    static char *ps2argv[] = {a0, 0};
+    port_log("calling sys_main");
+    sys_main(1, ps2argv);
+    port_log("sys_main returned");
+    return 0;
+}
+
+/* ---------------------------------------------------------------- PORT_VA_PTR (include/port.h) */
+char *port_va_slots(va_list v)
+{
+    static long long ring[16][16];
+    static unsigned int next;
+    long long *s = ring[next++ & 15];
+    for (int i = 0; i < 16; i++) s[i] = va_arg(v, int);
+    return (char *)s;
+}

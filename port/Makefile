@@ -1,0 +1,58 @@
+# The native port (docs/PORT.md). From the repo root: `make -C port -j16` (or `make port`); output build/port/kofxi.
+# Game C (src/, nonmatching/, port/game/fix/) is compiled unchanged for i386 with the fnstat rules (docs/PORT-STATCHECK.md);
+# scripts/portgen.py turns what is left undefined into PS2-address data symbols and trapping stubs, gates the non-matching
+# attempts and writes the code-pointer relocation table; port/ps2rt and port/platform are the runtime.
+R      := $(abspath ..)
+B      := $(R)/build/port
+CC     := gcc
+PY     := python3 -I
+# game: gnu99 as written; SSE floats with the EE's layout and rounding rules; implicit declarations are errors (port_protos.h)
+GAMEFLAGS := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malign-double -fno-strict-aliasing -fwrapv \
+             -frounding-math -ffp-contract=off -fno-builtin -fcommon -w -Wno-error=return-mismatch -Wno-error=int-conversion \
+             -Wno-error=incompatible-pointer-types \
+             -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
+HOSTFLAGS := -std=gnu11 -m32 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
+             -DPORT_ROOT='"$(R)"' -MMD -MP
+LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
+LDLIBS    := -lm
+
+UNITS  := $(shell cd $(R) && $(PY) scripts/portgen.py units)
+GOBJS  := $(patsubst %.c,$(B)/gobj/%.o,$(UNITS))
+PSRC   := $(wildcard ps2rt/*.c platform/*.c sdk/*.c cri/*.c net/*.c)
+POBJS  := $(patsubst %.c,$(B)/obj/port/%.o,$(PSRC))
+GEN    := $(B)/gen
+GENC   := $(GEN)/stubs.c $(GEN)/relocs.c $(GEN)/names.c $(GEN)/attempts.c
+
+all: $(B)/kofxi
+
+$(B)/gobj/%.o: $(R)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(GAMEFLAGS) -DPORT_UNIT_$(basename $(notdir $<)) -c $< -o $@
+
+$(B)/obj/port/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(HOSTFLAGS) -c $< -o $@
+
+$(GEN)/codeptrs.tsv: $(R)/scripts/portcensus.py $(R)/config/port_relocs_review.tsv $(R)/build/labels.json
+	cd $(R) && $(PY) scripts/portcensus.py --summary
+
+# portgen writes the gen sources and the final object list (attempts renamed and gated)
+$(GEN)/stamp: $(GOBJS) $(POBJS) $(GEN)/codeptrs.tsv $(R)/scripts/portgen.py $(R)/config/symbol_addrs.txt
+	@mkdir -p $(GEN)
+	$(file >$(GEN)/game_objs.txt,$(GOBJS))
+	$(file >$(GEN)/plat_objs.txt,$(POBJS))
+	cd $(R) && $(PY) scripts/portgen.py link $(GEN)/game_objs.txt $(GEN)/plat_objs.txt
+	@touch $@
+
+$(GEN)/%.o: $(GEN)/stamp
+	$(CC) $(HOSTFLAGS) -w -c $(GEN)/$*.c -o $@
+
+$(B)/kofxi: $(GEN)/stamp $(GENC:.c=.o)
+	$(CC) $(LDFLAGS) -o $@ @$(GEN)/objects.txt $(GENC:.c=.o) $(GEN)/defsym.ld $(LDLIBS)
+	@echo "built $@ ($$(grep -c '' $(GEN)/objects.txt) objects); $$(head -1 $(GEN)/report.txt)"
+
+clean:
+	rm -rf $(B)/obj $(B)/gobj $(GEN) $(B)/kofxi
+
+-include $(GOBJS:.o=.d) $(POBJS:.o=.d)
+.PHONY: all clean
