@@ -7,7 +7,7 @@
 typedef struct { char pad; int v; } Unal;
 #pragma pack()
 
-typedef int Q __attribute__((mode(TI)));
+typedef __int128 Q;
 
 typedef struct {
     char pad[0xc];

@@ -761,7 +761,7 @@ void FUN_00102810(int, void *);
 extern int g_1c0a498;            /* 0x1C0A498 */
 void FUN_0010cee0();
 void gfx_resetStillPacket(void);
-typedef int Q128_1da __attribute__((mode(TI)));
+typedef __int128 Q128_1da;   /* was `typedef int Q128_1da __attribute__((mode(TI)))`: the same type to CodeWarrior (make verify), and gcc -m32 has no TImode */
 extern volatile unsigned int g_1000a000;  /* 0x1000A000 */
 extern Q128_1da g_1da2aa0;  /* 0x1DA2AA0 */
 void challenge_resetUiState(void);
