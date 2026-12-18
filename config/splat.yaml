@@ -1698,6 +1698,7 @@ segments:
       - [0xA3280, c, fun_001a3180]   # game
       - [0xA3310, c, fun_001a3210]   # game
       - [0xA3340, asm, game_1a3240]   # game
+      - [0xA3520, c, fun_001a3420]   # game
       - [0xA37F0, c, fun_001a36f0]   # game
       - [0xA3D40, c, fun_001a3c40]   # game
       - [0xA3E10, c, fun_001a3d10]   # game
