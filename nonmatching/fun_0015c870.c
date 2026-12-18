@@ -2,6 +2,7 @@
 /* this attempt keeps its own declaration of FUN_0015c870 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define FUN_0015c870 FUN_0015c870_symbols_h
 #include "symbols.h"
+#include "port.h"
 #undef FUN_0015c870
 
 typedef struct Obj2 { char pad[0xea]; unsigned short f_ea; char pad2[0x59c-0xec]; unsigned char f59c; char pad3[0x60a-0x59d]; unsigned short f60a; } Obj2;
@@ -19,7 +20,7 @@ Ret *FUN_0015c870(unsigned short a0, long a1, ...)
     Ret *r = 0;
     unsigned short op = (unsigned short)(a0 & 0xff00);
     unsigned short id = a0 & 0xff;
-    char *ap = (char *)__builtin_next_arg(a0) - (__builtin_args_info(2) >= 8 ? 0 : (8 - __builtin_args_info(2)) * 8);
+    char *ap = PORT_VA_PTR(a0);
     unsigned short o2 = op;
 
     if (o2 & 0x1000) {

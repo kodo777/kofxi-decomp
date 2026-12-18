@@ -7,6 +7,7 @@
 #define P ((char *)g_1c0a480)
 #define Q64(o) (*(long long *)(P + (o)))
 #define W(o) (*(int *)(P + (o)))
+#define ADV(n) (*(char **)&g_1c0a480 += (n))   /* was `P += n`: CodeWarrior takes a cast as an lvalue, gcc does not; same code */
 
 /* FUN_0020c760 0x20C760, 1008 bytes */
 void FUN_0020c760(int a0, int a1, unsigned short a2)
@@ -36,17 +37,17 @@ void FUN_0020c760(int a0, int a1, unsigned short a2)
     Q64(72) = 8;
     Q64(80) = 0x8001LL | (0x60AB4000LL << 32);
     Q64(88) = 0x413413;
-    P += 96;
+    ADV(96);
     W(0) = x * 256 + 8;
     W(4) = w * 256 + 8;
     W(8) = 0;
     W(12) = 0;
-    P += 16;
+    ADV(16);
     W(0) = 128;
     W(4) = 128;
     W(8) = 128;
     W(12) = 128;
-    P += 16;
+    ADV(16);
     W(0) = a0 * 16 + 27648;
     if (g_9cb280 != 0) {
         int t = a1 * 16 + 28928;
@@ -57,17 +58,17 @@ void FUN_0020c760(int a0, int a1, unsigned short a2)
     W(4) = y;
     W(8) = -1;
     W(12) = 0;
-    P += 16;
+    ADV(16);
     W(0) = (x * 16 + 16) * 16;
     W(4) = (w * 16 + 16) * 16;
     W(8) = 0;
     W(12) = 0;
-    P += 16;
+    ADV(16);
     W(0) = 128;
     W(4) = 128;
     W(8) = 128;
     W(12) = 128;
-    P += 16;
+    ADV(16);
     W(0) = (a0 + 16) * 16 + 27648;
     if (g_9cb280 != 0) {
         int t = (a1 + 16) * 16 + 28928;
@@ -78,6 +79,6 @@ void FUN_0020c760(int a0, int a1, unsigned short a2)
     W(4) = y;
     W(8) = -1;
     W(12) = 0;
-    P += 16;
+    ADV(16);
 }
 #pragma pop
