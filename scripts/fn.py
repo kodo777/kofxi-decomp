@@ -314,7 +314,7 @@ elif cmd == 'park':     # park ADDR "note" [--keep-note] : stop-loss after the b
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)
     if c is None or c[8] == 'matched': sys.exit('0x%X is not in the queue or already matched' % a)
     old = c[9]   # --keep-note keeps the old note on every row, an already parked one too (it was dropped there before 2026-12-18)
-    sep = ' | ' if c[8] == 'parked' else ' | batch note: '
+    sep = ' / ' if c[8] == 'parked' else ' | batch note: '   # setrow writes every '|' as '/' (the cell separator)
     setrow(a, 'parked', (sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--keep-note' else 'stop-loss') + (sep + old if '--keep-note' in sys.argv and old else ''))
 elif cmd == 'block':    # block ADDR "reason" : blocked by tooling/data layout, not by source shape; never picked, shown separately in make status
     a = int(sys.argv[2], 0); c = next((c for _, c in rows()[1] if int(c[2], 16) == a), None)

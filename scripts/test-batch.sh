@@ -521,7 +521,7 @@ if [ "$(q_status "$PROW")" = parked ]; then
   pold=$(grep "| $PROW |" docs/QUEUE.md | awk -F'|' '{gsub(/^ +| +$/, "", $10); print $10}')
   python3 -I scripts/fn.py park "$PROW" "test: keep-note on a parked row" --keep-note >/dev/null
   pnew=$(grep "| $PROW |" docs/QUEUE.md | awk -F'|' '{gsub(/^ +| +$/, "", $10); print $10}')
-  [ -n "$pold" ] && [ "$pnew" = "test: keep-note on a parked row | $pold" ] && ok "park --keep-note on a parked row keeps its note" || bad "park --keep-note on a parked row: note now '${pnew:0:120}'"
+  [ -n "$pold" ] && [ "$pnew" = "test: keep-note on a parked row / $pold" ] && ok "park --keep-note on a parked row keeps its note" || bad "park --keep-note on a parked row: note now '${pnew:0:120}'"
   git checkout -q -- docs/QUEUE.md
 else bad "park --keep-note test: $PROW is $(q_status "$PROW"), not parked"; fi
 
