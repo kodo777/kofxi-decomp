@@ -12,6 +12,7 @@
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <errno.h>
+#include <execinfo.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -68,13 +69,27 @@ static void host_name(void *p, char *buf, size_t n)
 
 static void backtrace_frames(void)
 {
-    void **fp = __builtin_frame_address(0);
-    for (int i = 0; i < 12 && fp && (unsigned)fp > 0x1000; i++) {
-        void *ret = fp[1]; char b[160];
-        if (!ret) break;
-        host_name(ret, b, sizeof b); fprintf(stderr, "      from %s\n", b);
-        fp = (void **)fp[0];
-    }
+    void *f[16]; int n = backtrace(f, 16);
+    for (int i = 2; i < n; i++) { char b[160]; host_name(f[i], b, sizeof b); fprintf(stderr, "      from %s\n", b); }
+}
+
+int port_stub_log = -1;   /* PORT_STUBS=log: exploration only (each stub logs once and returns 0; nothing after it counts) */
+unsigned int port_stub_seen[64];
+
+static unsigned int frames_seen_log(unsigned int mips)
+{
+    unsigned int h = (mips >> 2) * 2654435761u >> 26;   /* 64-bit set of seen stubs, collisions only lose a log line */
+    unsigned int bit = 1u << (mips & 31), r = port_stub_seen[h] & bit;
+    port_stub_seen[h] |= bit;
+    return r;
+}
+
+unsigned int port_stub_soft(unsigned int mips, const char *name, void *caller)
+{
+    if (port_stub_log < 0) { const char *e = getenv("PORT_STUBS"); port_stub_log = e && !strcmp(e, "log"); }
+    if (!port_stub_log) port_stub(mips, name, caller);
+    if (!frames_seen_log(mips)) { char b[160]; host_name(caller, b, sizeof b); port_log("stub: %s (0x%X) from %s, returning 0", name, mips, b); }
+    return 0;
 }
 
 void port_stub(unsigned int mips, const char *name, void *caller)
@@ -109,6 +124,14 @@ static void on_segv(int sig, siginfo_t *si, void *ctx)
         fprintf(stderr, "[port %5u] TRAP: %s at address 0x%X in %s\n", port_frames, sig == SIGSEGV ? "bad memory access" : "fault", addr, b);
     }
     _exit(4);
+}
+
+static void on_term(int sig)   /* `timeout` or ^C: say where the game was (a hang: usually a wait loop on a stub's result) */
+{
+    fprintf(stderr, "[port %5u] stopped by signal %d in:\n", port_frames, sig);
+    void *f[24]; int n = backtrace(f, 24);
+    for (int i = 2; i < n; i++) { char b[160]; host_name(f[i], b, sizeof b); fprintf(stderr, "      %s\n", b); }
+    _exit(5);
 }
 
 /* ---------------------------------------------------------------- startup */
@@ -167,8 +190,8 @@ static void load_elf(void)
         if (fread(ph, 1, 32, f) != 32) break;
         unsigned int type = *(unsigned int *)ph, off = *(unsigned int *)(ph + 4), va = *(unsigned int *)(ph + 8);
         unsigned int filesz = *(unsigned int *)(ph + 16), memsz = *(unsigned int *)(ph + 20);
-        if (type != 1) continue;   /* PT_LOAD */
-        if (va < RAM_LO || va + memsz > RAM_HI) { fprintf(stderr, "port: segment 0x%X+0x%X is outside the arena\n", va, memsz); exit(2); }
+        if (type != 1 || !memsz) continue;   /* PT_LOAD; the scratchpad has one too (0x70000000, BSS only) */
+        if (!((va >= RAM_LO && va + memsz <= RAM_HI) || (va >= SPR_LO && va + memsz <= SPR_LO + SPR_SZ))) { fprintf(stderr, "port: segment 0x%X+0x%X is outside the arena\n", va, memsz); exit(2); }
         fseek(f, off, SEEK_SET);
         if (fread((void *)va, 1, filesz, f) != filesz) { fprintf(stderr, "port: short read of the ELF segment\n"); exit(2); }
         memset((void *)(va + filesz), 0, memsz - filesz);
@@ -209,6 +232,7 @@ int main(int argc, char **argv)
     }
     struct sigaction sa; memset(&sa, 0, sizeof sa);
     sa.sa_sigaction = on_segv; sa.sa_flags = SA_SIGINFO;
+    signal(SIGTERM, on_term); signal(SIGINT, on_term);
     sigaction(SIGSEGV, &sa, 0); sigaction(SIGBUS, &sa, 0); sigaction(SIGILL, &sa, 0); sigaction(SIGFPE, &sa, 0);
     map_fixed(RAM_LO, RAM_HI - RAM_LO);
     map_fixed(SPR_LO, SPR_SZ);

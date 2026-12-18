@@ -11,7 +11,7 @@ GAMEFLAGS := -std=gnu99 -m32 -fno-pie -fno-pic -O2 -g -msse2 -mfpmath=sse -malig
              -frounding-math -ffp-contract=off -fno-builtin -fcommon -w -Wno-error=return-mismatch -Wno-error=int-conversion \
              -Wno-error=incompatible-pointer-types \
              -include $(R)/port/include/port_prelude.h -include $(R)/port/include/port_protos.h -I$(R)/src -I$(R)/include -MMD -MP
-HOSTFLAGS := -std=gnu11 -m32 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
+HOSTFLAGS := -std=gnu11 -m32 -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -fno-pie -O2 -g -msse2 -mfpmath=sse -Wall -Wno-unused-function -I$(R)/port/ps2rt -I$(R)/include \
              -DPORT_ROOT='"$(R)"' -MMD -MP
 LDFLAGS   := -m32 -no-pie -rdynamic -Wl,-Ttext-segment=0x40000000
 LDLIBS    := -lm

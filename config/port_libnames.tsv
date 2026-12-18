@@ -1,0 +1,19 @@
+# Library functions the port implements: address, name, subsystem (scripts/portcensus.py adds the names to build/port/gen/libcalls.tsv)
+0x127120	memcpy	libc
+0x1272d8	memset	libc
+0x1284a8	printf	libc
+0x1297c8	sprintf	libc
+0x128ee0	srand	libc
+0x128ef8	rand	libc
+0x129e28	strcmp	libc
+0x129f70	strcpy	libc
+0x12a0f8	strlen	libc
+0x12e610	vsprintf	libc
+0x10f948	scePrintf	kernel	varargs, '0123456789abcdef' digit tables in its callee
+0x1103a8	sceSifInitRpc	sif	first call of sys_initIop, before the IOP reboot
+0x116518	sceSifRebootIop	sif	string 'rom0:UDNL ', argument DNAS310.IMG
+0x1164c8	sceSifSyncIop	sif	polled after the reboot
+0x115778	sceSifInitIopHeap	sif	after the reboot, before the module loads (shape)
+0x111f08	sceFsReset	sif	after the reboot (shape)
+0x115098	sceSifLoadFileReset	sif	binds an RPC (SceSifrpcBind) before the module loads
+0x115fe8	sceSifLoadModule	sif	(path, arglen, args) over the module table g_366440; result > 0 = loaded
