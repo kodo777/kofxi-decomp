@@ -98,6 +98,7 @@ class EE:
         self.sema_next = 1; self.poll_fail = 0; self.poll_n = 0
         self.libmap = None; self.lib_entry = 0           # bytearray per code word: 1 = library code
         self.stack_win = None; self.stack_written = set(); self.uninit = 0; self.uninit_pc = 0   # uninitialised stack reads (see mipsdiff)
+        self.ccover = None
         self.cmplog = None; self.prov = {}                # comparison log (see _cmplog_step)
 
     # memory
@@ -160,7 +161,7 @@ class EE:
                 if pc & 3 or not any(lo <= pc < hi for lo, hi in self.code_ranges): raise Fault('jump to 0x%X (not code)' % pc)
                 f = cache[pc] = dec(pc)
             self.cur_pc = pc
-            if self.cmplog is not None and self.cover is not None and self.cover[0] <= pc < self.cover[1]:
+            if self.cmplog is not None and self._cmp_here(pc):
                 t = self._cmplog_step(pc, f)
             else:
                 t = f()
@@ -168,15 +169,18 @@ class EE:
             if t is None: pc += 4; continue
             if self.steps > self.max_steps: raise Timeout('more than %d instructions' % self.max_steps)
             kind, tgt = t
-            if self.cover is not None and kind != 'j' and self.cover[0] <= pc < self.cover[1]:
-                c = self.cover[2].setdefault(pc, [0, 0]); c[1 if tgt is not None else 0] += 1
+            if self.cover is not None and kind != 'j':
+                if self.cover[0] <= pc < self.cover[1]:
+                    c = self.cover[2].setdefault(pc, [0, 0]); c[1 if tgt is not None else 0] += 1
+                elif self.ccover is not None and self._cmp_here(pc):   # game-code callees: their directions steer the hints
+                    c = self.ccover.setdefault(pc, [0, 0]); c[1 if tgt is not None else 0] += 1
             if tgt is None:                              # branch not taken
                 pc += 8 if kind == 'l' else 4            # likely: the delay slot is skipped; otherwise it runs next
                 continue
             d = cache.get(pc + 4)
             if d is None: d = cache[pc + 4] = dec(pc + 4)
             self.cur_pc = pc + 4
-            if (self._cmplog_step(pc + 4, d) if self.cmplog is not None and self.cover[0] <= pc + 4 < self.cover[1] else d()) is not None: raise Unsupported('branch in a delay slot at 0x%X' % (pc + 4))
+            if (self._cmplog_step(pc + 4, d) if self.cmplog is not None and self._cmp_here(pc + 4) else d()) is not None: raise Unsupported('branch in a delay slot at 0x%X' % (pc + 4))
             self.steps += 1
             if self.libmap is not None and kind == 'j':  # the library entry point the run is under (opaque calls, mipsdiff)
                 t2 = tgt & M32
@@ -186,6 +190,11 @@ class EE:
             pc = tgt & M32
 
     LOADW = {32: 1, 33: 2, 35: 4, 36: 1, 37: 2, 39: 4, 55: 8}
+    def _cmp_here(self, pc):
+        """comparison logging here: the function under test, and (with a library map) the game code it calls"""
+        if self.cover is not None and self.cover[0] <= pc < self.cover[1]: return True
+        return self.libmap is not None and 0x100000 <= pc < 0x358400 and not self.libmap[(pc - 0x100000) >> 2]
+
     def _cmplog_step(self, pc, f):
         """runs one instruction of the function under test, remembering which address each register was loaded from and, at a
         conditional branch on such a register, logging (pc, address, width, wanted value) in self.cmplog"""
@@ -201,12 +210,28 @@ class EE:
         if op in (10, 11):                              # slti/sltiu on a loaded value: the flag carries (address, threshold)
             p = valid(rs); imm = sx16(w & 0xFFFF)
             t = f()
-            if p and rt: prov[rt] = (p[0], p[1], g[rt], imm & M64)
+            if p and rt: prov[rt] = (p[0], p[1], g[rt], imm & M64, op == 11)   # sltiu: a switch bound check (all values below)
+            return t
+        if op == 0 and (w & 63) in (37, 33, 45, 42, 43):  # or/addu/daddu with zero (a move); slt/sltu between registers
+            fn_ = w & 63; rd = (w >> 11) & 31
+            pa, pb = valid(rs), valid(rt); va, vb = g[rs], g[rt]
+            t = f()
+            if rd:
+                if fn_ in (42, 43):
+                    if pa: prov[rd] = (pa[0], pa[1], g[rd], vb & M64)
+                    elif pb: prov[rd] = (pb[0], pb[1], g[rd], va & M64)
+                elif rt == 0 and pa: prov[rd] = (pa[0], pa[1], g[rd]) + tuple(pa[3:])
+                elif rs == 0 and pb: prov[rd] = (pb[0], pb[1], g[rd]) + tuple(pb[3:])
+            return t
+        if op in (12, 9, 25):                           # andi (a zero-extension), addiu/daddiu: the value keeps its source
+            p = valid(rs)
+            t = f()
+            if p and rt and (op == 12 or sx16(w & 0xFFFF) == 0): prov[rt] = (p[0], p[1], g[rt])
             return t
         if op in (4, 5, 20, 21):
             for a_, b_ in ((rs, rt), (rt, rs)):
                 p = valid(a_)
-                if p: self.cmplog.append((pc, p[0], p[1], p[3] if len(p) > 3 else g[b_] & M64))
+                if p: self.cmplog.append((pc, p[0], p[1], p[3] if len(p) > 3 else g[b_] & M64) + (('range',) if len(p) > 4 and p[4] else ()))
         elif op in (6, 7, 22, 23) or (op == 1 and rt in (0, 1, 2, 3)):
             p = valid(rs)
             if p: self.cmplog.append((pc, p[0], p[1], 0))

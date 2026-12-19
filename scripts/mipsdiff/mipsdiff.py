@@ -625,7 +625,7 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
         # early-stop floor: 1000 runs per conditional branch of the function, at least 500, at most 20000 (a function with
         # few branches runs one path; the inputs vary only the data through it)
         floor = min_runs if min_runs is not None else min(20000, max(500, 1000 * len(brs)))
-        t0 = time.time(); ok_steps = []
+        t0 = time.time(); ok_steps = []; ccov = {}; mach.m.ccover = ccov
         for k in range(runs):
             inp = hints.pop() if hints and rnd.random() < .5 else fresh() if not corpus or rnd.random() < .1 else mutate(rnd.choice(corpus))
             iargs = [inp['args'][i] for i in ints][:8]; fargs = [inp['args'][i] for i in flts][:8]
@@ -692,13 +692,15 @@ def check(unit, runs, base, seed, record, verbose, src=None, min_runs=None):
             if new and a.status == 'ok': corpus.append(inp)
             if (new and k >= floor or k == floor) and all(cover.get(pc, [0, 0])[t] or (pc, t) in just0 for pc in brs for t in (0, 1)): break
             if a.status == 'ok':                            # comparison hints toward directions still uncovered
-                for pc, addr, width, want in clog:
-                    c = cover.get(pc, [0, 0])
+                for e_ in clog:
+                    pc, addr, width, want = e_[:4]
+                    c = cover.get(pc) or ccov.get(pc, [0, 0])
                     if c[0] and c[1] or (CODE_LO <= addr < CODE_HI) or (STACK_SP - STACK_WINDOW <= addr < STACK_SP + 0x400) or any(l <= addr < h for l, h in shadow): continue
                     key = (pc, addr, want)
                     if key in hinted: continue
                     hinted.add(key)
-                    for v in ((want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)):
+                    vals = list(range(want + 1)) if len(e_) > 4 and 0 < want <= 64 else (want, want + 1, want - 1) if want else (0, 1, -1, 0x80, -0x80)
+                    for v in vals:
                         n = {'args': list(inp['args']), 'mem': dict(inp['mem'])}
                         for q in range(width): n['mem'][addr + q] = (v >> (8 * q)) & 255
                         hints.append(n)
