@@ -211,7 +211,7 @@ segments:
       - [0x411D0, c, fun_001410d0]   # game
       - [0x41330, c, fun_00141230]   # game
       - [0x41380, c, fun_00141280]   # game
-      - [0x41440, asm, game_141340]   # game
+      - [0x41440, c, fun_00141340]   # game
       - [0x41610, c, fun_00141510]   # game
       - [0x41930, c, fun_00141830]   # game
       - [0x419B0, c, fun_001418b0]   # game
