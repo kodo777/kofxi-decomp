@@ -3,6 +3,7 @@
  * The final wait loop reads a literal 0x1000a000 in the target (no reloc), so it is written as *(volatile int *)0x1000a000.
  * Tried: direct struct global (34%, 36.5% with scaleY), (struct*)0x1dde510 literal base (55.3%: target has the reloc), opt_common_subs off (63.6%), local copies ii..ll (no change). */
 #include "symbols.h"
+#include "ee_hw.h"
 
 struct Pkt32f250 {
     long l00, l08, l10, l18, l20, l28, l30, l38, l40, l48, l50, l58;
@@ -73,6 +74,6 @@ void FUN_0032f250(int a, int b, int c, int d, int e, int f, int g, int h, int i,
     *(int *)&g_1dde5d0 = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1dde500);
-    while (*(volatile int *)0x1000a000 & 0x100) {
+    while (EE_HW_R32(D2_CHCR) & 0x100) {
     }
 }

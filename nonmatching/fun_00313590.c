@@ -2,6 +2,7 @@
 /* Rotated sprite-tile drawer; layout follows FUN_00312cb0 (nonmatching sibling) plus a 4-corner rotation. */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
+#include "ee_hw.h"
 #undef FUN_001014c8
 
 #pragma pack(1)
@@ -214,7 +215,7 @@ void FUN_00313590(SprArg *a)
             g_1dc0370 += 4;
             FUN_0010cee0(0);
             FUN_00102810(g_9be688, &g_700000c0);
-            while (*(volatile int *)0x1000a000 & 0x100)
+            while (EE_HW_R32(D2_CHCR) & 0x100)
                 ;
             x += stepX;
         }

@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 84.7%: target is 8 bytes longer: the FUN_0010cee0 args reuse the loop-hoisted a1=0x1c0/a2=0x280 (no li) while all four post-loop 0x7000 luis stay separate (ours CSEs them to one and rematerialises the args). Tried 2026-12-16 (no change, byte-identical output each): locals width/height shared by loop and call (constant-propagated away), volatile casts on all four post-loop stores, post-loop stores+call in an inline helper taking (h,w). Untried: post-loop block as a real non-inline-expanded macro/asm-free form that defeats lui CSE, -O level pragma on the tail */
 #include "symbols.h"
+#include "ee_hw.h"
 
 /* FUN_0031e820 0x31e820, 512 bytes */
 void FUN_0031e820(void)
@@ -43,5 +44,5 @@ void FUN_0031e820(void)
     *(int *)0x70000160 = 0x70000000;
     FUN_0010cee0(0, 0x1c0, 0x280);
     FUN_00102810(g_9be688, &g_700000c0);
-    while (*(volatile unsigned int *)0x1000a000 & 0x100) ;
+    while (EE_HW_R32(D2_CHCR) & 0x100) ;
 }

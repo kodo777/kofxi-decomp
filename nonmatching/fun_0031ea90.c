@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 94.3%: unchanged, only diff is addiu a1,%lo(g_1da2ab0) right after sq (ours) vs after lui a3/lui v0 (target). Parked phase 2 tries: FUN_0010cee0(0) one-arg call (identical 94.3%, a1 still holds p, so a1 is not tied to an arg), shared n=i*3 with n*4/n*0x40 and constant-first operands (identical 94.3%), p computed before the g_1da2aa0 stores (worse, the stores get rescheduled). Scheduling of this addiu does not respond to expression shape; untried: typed extern Q128 g_1da2ab0[] in symbols.h, permuter */
 #include "symbols.h"
+#include "ee_hw.h"
 
 /* FUN_0031ea90 0x31EA90, 160 bytes */
 void FUN_0031ea90(void)
@@ -12,5 +13,5 @@ void FUN_0031ea90(void)
     *(unsigned int *)p = 0x70000000;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_1da2aa0);
-    while (*(volatile unsigned int *)0x1000a000 & 0x100) ;
+    while (EE_HW_R32(D2_CHCR) & 0x100) ;
 }

@@ -3,6 +3,7 @@
 /* this attempt keeps its own declaration of FUN_0010cee0 (it clashes with symbols.h): symbols.h's is renamed out of the way */
 #define FUN_0010cee0 FUN_0010cee0_symbols_h
 #include "symbols.h"
+#include "ee_hw.h"
 #undef FUN_0010cee0
 extern void FUN_0010cee0(int, void *);
 extern void pause_resetCommandListPacket(void);
@@ -22,6 +23,6 @@ void FUN_00311eb0(void)
     *p = 0x70000000;
     FUN_0010cee0(0, p);
     FUN_00102810(g_9be688, &g_1d4d960);
-    while (*(volatile int *)0x1000A000 & 0x100) {}
+    while (EE_HW_R32(D2_CHCR) & 0x100) {}
     pause_resetCommandListPacket();
 }

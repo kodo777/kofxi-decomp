@@ -1,6 +1,7 @@
 /* NON-MATCHING best attempt: best 85.9% (saved attempt, declsweep swap2 kept): the remaining difference is register allocation and spills, not group-E scheduling. The scheduler order matches except one: in the flags&2 block the target loads a->dy before negating stepY (rule 3, height). The rest: frame 0x240 vs 0x230 (one extra slot); target keeps nx in s0 and spills hdr (sq 0x110) right after the nx load (register class full); ours keeps nx in a2. Spill width: target spills w16, h16, r, g, b with sw, ours with sq (0x110-0x150); in both, only hdr, ny and compiler temps (k<<35, stepY*16, y+stepY) are sq, so ours treats w16/h16/r/g/b like temps. Tried 2026-12-13: prologue in target load order nx,ny,w,h 85.6%; single-expression r/g/b/al 84.5% (still sq); #pragma opt_propagation off on this shape 71.0%, frame 0x2c0. Next: find what makes CW spill a single-def arithmetic named var with sw instead of sq (h, a load, is sw in both); permuter on register allocation */
 #define FUN_001014c8 FUN_001014c8_symbols_h
 #include "symbols.h"
+#include "ee_hw.h"
 #undef FUN_001014c8
 
 #pragma pack(1)
@@ -195,7 +196,7 @@ void FUN_00312cb0(SprArg *a)
                 g_1dc0370 += 4;
                 FUN_0010cee0(0);
                 FUN_00102810(g_9be688, &g_700000c0);
-                while (*(volatile int *)0x1000a000 & 0x100)
+                while (EE_HW_R32(D2_CHCR) & 0x100)
                     ;
             }
             src += stride;

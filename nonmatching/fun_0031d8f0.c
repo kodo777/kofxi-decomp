@@ -1,5 +1,6 @@
 /* NON-MATCHING best attempt: best 85.8%: tail now same size (1688 bytes) using symbol stores 'g_70000190 = 0; *(int *)&g_70000190 = 0x70000000; g_1dc0370 += 4; g_700000c0 = 0; *(int *)&g_700000c0 = 0x1000000c;' (literal value, g+=4 moved between the pairs: 85.0->85.8%). Now ours emits the c0 pair, lw g, then the 190 pair: the reverse of target (190 pair, lw g, c0 pair): next try writing the c0 pair first in source (c0; g+=4; 190). volatile literal pointers do not split the shared lui 0x7000 (no change). Rest is register colouring (fy/fx lwc1 order, header GIF p[] sd regs s0-s2). */
 #include "symbols.h"
+#include "ee_hw.h"
 
 extern void FUN_0010cee0();
 
@@ -130,5 +131,5 @@ void FUN_0031d8f0(T31d8 *a)
     *(int *)&g_700000c0 = 0x1000000c;
     FUN_0010cee0(0);
     FUN_00102810(g_9be688, &g_700000c0);
-    while (*(volatile int *)0x1000a000 & 0x100) ;
+    while (EE_HW_R32(D2_CHCR) & 0x100) ;
 }
