@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 94.7%: parked retry 2026-12-15 (3 attempts): seeded file lacked its opening /* (fixed); commuted sp[0x37] sum (ea8 + (ea9 + (v + (..)<<8)<<8)<<8) gives identical code (operand order is normalised, not from source); #pragma opt_propagation off worse (extra saved reg, frame 0x400). Real gap: in ours a0/a1 for FUN_00129f70 (sp+0xc0, s_9e9550) and li 1/sw sp[0] are scheduled before the sum chain, target computes eaa/ea9/ea8 sum first and sets the args last. Untried: sum into a local before sp[0]=1, args via locals, permuter on the else branch */
+/* NON-MATCHING best attempt: best 95.9% (was 94.7%): declare unsigned int sum at else-block top, compute sp[0x37] expression into sum after sp[1]=0 and before sp[0]=1, assign sp[0x37]=sum later; improved to 95.87/1224B. sum local after sp0 94.65, args locals 94.65. Remaining addu operand order and sum store/lui schedule. */
 /* Earlier: local char *b = g_3d4088 for the 0x44/0x41 reads and the 129f70 arg fixed the tail reload (91.3->93.7); 99 < g_9e9500 fixed slti at; sp[0x37] index fixed (was 0x4c), sp[1]+eaa gives the move a3,zero (size now equal). Left: addu a3,s0,v0 operand order (o+b and b+o both give v0,s0) at 0x34fa00/0x34fa44; else-branch scheduling of sp stores/ea8 load vs target. */
 #include "symbols.h"
 
@@ -94,13 +94,15 @@ void FUN_0034f790(void)
             FUN_002099d0(net_autoMatchRetryRequestPage);
         } else {
             int sp[0xdf];
+            unsigned int sum;
             unsigned char v = g_1dedd90 == 0 ? g_9e94f0 : g_9e94f8;
             FUN_001272d8(sp, 0, 0x37c);
             sp[1] = 0;
+            sum = ((((((sp[1] + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
             sp[0] = 1;
             g_1de4308 = g_1dfbea8;
             sp[2] = 0;
-            sp[0x37] = ((((((sp[1] + g_1dfbeaa) << 8) + v) << 8) + g_1dfbea9) << 8) + g_1dfbea8;
+            sp[0x37] = sum;
             FUN_00129f70((char *)sp + 0x50, s_9e9550);
             FUN_0020fe58(g_1ddeab8, 0x1110, sp, 0x37c);
             net_setAwaitReplyNext(net_createRoomReply);
