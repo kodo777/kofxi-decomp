@@ -1,4 +1,4 @@
-/* NON-MATCHING best attempt: best 81.7% (136 B vs 140): C89 statements under push/opt_propagation off/opt_common_subs off/pop: m=999; d=255; f=m/d; p=&g_35e0e0[(u8)g_9cb26b&7]; s=250; f=f*s-*p; z=0; if(f<z)f=z; return f-999.0f. Assigning s=250 after the pointer moves the mtc1 250 + mul.s after the address calc like the target (81.2->81.7), but its lui sinks there too (target luis 999,250,255 all at the top, mtc1 250 late with a nop) and the target's 2nd nop (after mtc1 zero) is missing; registers differ (target div into f1, mul into f2). Tried: f=m/d then f=f*s-tbl as two statements with the old decl-init locals 81.2% (no change); s=250 assigned at the top with the pointer form 80.7%. Untried: s as an int-bit-pattern / volatile local to keep lui early, z assigned before the load, int t=*p temp, optsweep on this form. */
+/* NON-MATCHING best attempt: best 84.5% (was 81.7%): declaration-initialized float s = 250.0f (constant materialized early instead of after pointer) moved 250 lui to top, matching 3 target luis in sequence better; still missing 8 bytes and FP/reg schedule. tried 2026-12-19: cast_int, sbits local, union bitcast, volatile s (70-82.7%, stack/extra); s=250 statement after pointer was 81.7. */
 #include "symbols.h"
 
 #pragma push
@@ -9,7 +9,7 @@
 int FUN_0014aaf0(void)
 {
     float m;
-    float s;
+    float s = 250.0f;
     float d;
     float z;
     float f;
@@ -18,7 +18,6 @@ int FUN_0014aaf0(void)
     d = 255.0f;
     f = m / d;
     p = &g_35e0e0[*(unsigned char *)&g_9cb26b & 7];
-    s = 250.0f;
     f = f * s - *p;
     z = 0.0f;
     if (f < z) {
