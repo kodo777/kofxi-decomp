@@ -1942,7 +1942,7 @@ Status: `todo`, `matched`, `failed` (best attempt in nonmatching/<name>.c), `ski
 | 1930 | 0x34a8a0 | net_findNameOrFreeSlot | 160 | rest | calls1 | net_compareWideStrings | matched | src/fun_0034a8a0.c |
 | 1931 | 0x34f670 | net_autoMatchInit | 160 | rest | calls5,rodata1 | 0010f948 001272d8 002099d0 0020fe58 net_setAwaitReplyNext | matched | src/fun_0034f670.c |
 | 1932 | 0x353c40 | challenge_queuePlayCountUnlocks | 160 | rest | calls1 | unlock_queueFlag | matched | src/fun_00353c40.c |
-| 1933 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors challenge_resetUiState | failed | best 94.6% (was 93.3%): introduce int r; r=0 after first branch; combine conditions into if (b08 !=0 && b0a==0) { body; r=1; } return r; now size 156 matches and branches go shared return0; remaining target beqzl/bnezl with move zero delay vs ours beqz/bnez (regs v1 vs v0). |
+| 1933 | 0x353f20 | FUN_00353f20 | 160 | rest | calls3 | scene_change gfx_setFadeColors challenge_resetUiState | matched | src/fun_00353f20.c |
 | 1934 | 0x357f90 | unlock_queueByGameCount | 160 | rest | calls1 | unlock_queueFlag | matched | src/fun_00357f90.c |
 | 1935 | 0x358140 | scene_NewChallengerAllUnlocked | 160 | rest | calls6,rodata2 | 001297c8 task_initPool task_create scene_change file_loadDat | matched | src/fun_00358030.c |
 | 1936 | 0x1394b0 | scene_OrderSelectLoop | 176 | rest | calls2 | scene_change side_setReady | matched | src/fun_001394b0.c |
