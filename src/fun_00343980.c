@@ -1,5 +1,3 @@
-/* NON-MATCHING best attempt: best 99.9%: only clamp 'li a0,99; sb a0' (ours v1; reg-lowerfree, v1 must be busy in target). Parked retry 2026-12-15 tried (all exactly unchanged, no other word moved): pragma opt_dead_assignments off; opt_propagation off; both together with setLv returning v into a2 (keep v live past the 99); level var shared with w (unk48, a0 node) so 99 is a def of an a0 user var. opt_common_subs off worse (li 7 at end also flips). Earlier: reuse r, g=r=99, inline setLv(int) kept, setLv(uchar) worse, g=99 direct, uchar lvl. Permuter x2 nothing. Likely needs a hidden v1 neighbour live over the clamp (an address/CSE temp or residue) */
-/* shared declarations renamed out of the way: this attempt keeps its own (docs/TOOLS.md, check-nonmatching) */
 #define FUN_00193980 FUN_00193980_shared_h
 #define net_compareName32 FUN_00343020_shared_h
 #define net_checkLinkTimeout FUN_00343100_shared_h
@@ -71,24 +69,7 @@ struct SV {
 };
 extern struct SV g_1dedddc0;
 
-static inline int setLv(int v)
-{
-    g_9e9500 = v;
-    if (g_9e9500 <= 0) {
-        v = 1;
-        g_9e9500 = 1;
-    }
-    if (g_1dedd90 && (v & 0xFF) > 99) {
-        v = 99;
-        g_9e9500 = v;
-    }
-    return v;
-}
-
 /* FUN_00343980 0x343980, 1648 bytes */
-#pragma push
-#pragma opt_dead_assignments off
-#pragma opt_propagation off
 void FUN_00343980(void)
 {
     char buf[1024];
@@ -142,17 +123,13 @@ void FUN_00343980(void)
                             if (net_compareName32(g_1dedda0, s) && s->unk40 == 0) {
                                 int a2;
                                 unsigned char v;
-                                int w;
                                 FUN_00129f70(D_9e9570, s->name);
-                                w = s->unk4c;
-                                g_9e9500 = w;
+                                g_9e9500 = s->unk4c;
                                 if (g_9e9500 <= 0) {
-                                    w = 1;
                                     g_9e9500 = 1;
                                 }
-                                if (g_1dedd90 && (w & 0xFF) > 99) {
-                                    w = 99;
-                                    g_9e9500 = w;
+                                if (g_1dedd90 && g_9e9500 > 99) {
+                                    g_9e9500 = 99;
                                 }
                                 FUN_0020d6c0(s_9e9530, D_9e9570);
                                 v = net_getNameListFlagsFiltered(s_9e9530);
@@ -169,9 +146,9 @@ void FUN_00343980(void)
                                     }
                                 }
                                 {
+                                    int w = s->unk48;
                                     int hi;
                                     int ww;
-                                    w = s->unk48;
                                     g_1de4308 = g_1dfbea8;
                                     hi = (w >> 8) & 0xFF;
                                     ww = w & 0xFF;
@@ -256,4 +233,3 @@ void FUN_00343980(void)
         }
     }
 }
-#pragma pop
